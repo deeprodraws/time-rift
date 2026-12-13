@@ -21,7 +21,7 @@ import { sfx } from '../core/sfx.js';
 export default class CutsceneScene extends Phaser.Scene {
   constructor() { super('Cutscene'); }
 
-  init(data) { this.shots = data.shots || []; this.next = data.next; }
+  init(data) { this.shots = data.shots || []; this.next = data.next; this.track = data.music || 'story'; }
 
   create() {
     fitCamera(this);
@@ -34,7 +34,7 @@ export default class CutsceneScene extends Phaser.Scene {
     this.dialog = new DialogBox(this, { y: 200, h: 66 });
     button(this, W - 62, 2, 58, 14, 'Skip >>', () => this.finish(), { fill: 0x000000, stroke: 0x6d6796, color: '#9c96c8' }).setDepth(310);
     this.input.keyboard.on('keydown-ESC', () => this.finish());
-    music.play('story');
+    music.play(this.track);
     this.nextShot();
   }
 

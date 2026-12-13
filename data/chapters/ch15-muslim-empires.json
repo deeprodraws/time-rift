@@ -1,0 +1,3067 @@
+{
+ "id": "ch15-muslim-empires",
+ "title": "Chapter 15: The Muslim Empires",
+ "boss": {
+  "name": "The Gunpowder Wraith",
+  "hp": 2000
+ },
+ "storyMusic": "caravan",
+ "vocab": [
+  {
+   "term": "Ottomans",
+   "definition": "Turkic dynasty from Asia Minor that took Constantinople and ruled three continents for 600 years"
+  },
+  {
+   "term": "Mehmed II",
+   "definition": "Ottoman sultan, \"the Conqueror\", who captured Constantinople in 1453"
+  },
+  {
+   "term": "Janissaries",
+   "definition": "Ottoman infantry conscripted as boys in the Balkans; legally slaves, they controlled the firearms"
+  },
+  {
+   "term": "Vizier",
+   "definition": "Head of the Ottoman bureaucracy, often more powerful than the sultan"
+  },
+  {
+   "term": "Dhimmis",
+   "definition": "\"People of the book\": Christians and Jews protected under Ottoman rule"
+  },
+  {
+   "term": "Suleymaniye",
+   "definition": "Great domed mosque in Constantinople built for Suleyman the Magnificent"
+  },
+  {
+   "term": "Safavid dynasty",
+   "definition": "Dynasty of Sufi origin that conquered Persia and made Shi'a Islam its faith; fell in 1722"
+  },
+  {
+   "term": "Sail al-Din",
+   "definition": "Early 1300s Sufi mystic who began a campaign to purify Islam; first of the Safavid line"
+  },
+  {
+   "term": "Red Heads",
+   "definition": "Name for the Safavids' followers, from their distinctive red headgear"
+  },
+  {
+   "term": "Isma'il",
+   "definition": "Sufi commander who took Tabriz in 1501 and became the first Safavid shah"
+  },
+  {
+   "term": "Chaldiran",
+   "definition": "1514 battle where Ottoman guns crushed the Safavids and checked the spread of Shi'ism"
+  },
+  {
+   "term": "Abbas the Great",
+   "definition": "Safavid shah (1587-1629) who led the empire to its height and armed slave regiments with guns"
+  },
+  {
+   "term": "Imams",
+   "definition": "In Shi'a belief, rulers who could trace descent from the successors of Ali"
+  },
+  {
+   "term": "Mullahs",
+   "definition": "Local mosque officials and prayer leaders who helped convert Persia to Shi'ism"
+  },
+  {
+   "term": "Isfahan",
+   "definition": "Safavid capital planned by Abbas the Great around a great square"
+  },
+  {
+   "term": "Nadir Khan Afshar",
+   "definition": "Soldier-adventurer who proclaimed himself shah in 1736 after the Safavids fell"
+  },
+  {
+   "term": "Mughal Empire",
+   "definition": "Empire founded in India by Babur in 1526; weakened after Aurangzeb"
+  },
+  {
+   "term": "Babur",
+   "definition": "Turkic warrior descended from Timur who founded the Mughal dynasty in 1526"
+  },
+  {
+   "term": "Humayan",
+   "definition": "Babur's son; expelled from India in 1540, he restored Mughal rule by 1556"
+  },
+  {
+   "term": "Akbar",
+   "definition": "Mughal emperor who built its army and administration and worked with Hindu princes"
+  },
+  {
+   "term": "Din-i-Ilahi",
+   "definition": "Faith created by Akbar to unite Hindus and Muslims; it failed"
+  },
+  {
+   "term": "Jizya",
+   "definition": "Head tax on non-Muslims; abolished by Akbar, restored by Aurangzeb"
+  },
+  {
+   "term": "Sati",
+   "definition": "The burning of high-caste Hindu widows on their husbands' funeral pyres"
+  },
+  {
+   "term": "Purdah",
+   "definition": "The seclusion of Indian women in their homes"
+  },
+  {
+   "term": "Taj Mahal",
+   "definition": "Marble tomb built by Shah Jahan for his wife Mumtaz Mahal"
+  },
+  {
+   "term": "Nur Jahan",
+   "definition": "Wife of Jahangir who built a court faction of her male relatives and ran the empire"
+  },
+  {
+   "term": "Mumtaz Mahal",
+   "definition": "Wife of Shah Jahan, active in court politics, entombed in the Taj Mahal"
+  },
+  {
+   "term": "Aurangzeb",
+   "definition": "Mughal emperor after Shah Jahan, known for religious zeal and endless wars"
+  },
+  {
+   "term": "Marattas",
+   "definition": "People of western India who rebelled against Mughal control"
+  },
+  {
+   "term": "Sikhs",
+   "definition": "Sect of north-west India that turned anti-Muslim after Mughal persecution"
+  }
+ ],
+ "timeline": [
+  {
+   "event": "Mongols invade Asia Minor",
+   "year": 1243
+  },
+  {
+   "event": "Ottoman dynasty founded",
+   "year": 1281
+  },
+  {
+   "event": "Ottomans cross into Europe",
+   "year": 1350
+  },
+  {
+   "event": "Timur's invasion sets the Ottomans back",
+   "year": 1402
+  },
+  {
+   "event": "Ottomans capture Constantinople",
+   "year": 1453
+  },
+  {
+   "event": "Isma'il takes Tabriz and is proclaimed shah",
+   "year": 1501
+  },
+  {
+   "event": "Battle of Chaldiran",
+   "year": 1514
+  },
+  {
+   "event": "Ottomans take Syria and Egypt",
+   "year": 1517
+  },
+  {
+   "event": "Suleyman the Magnificent becomes sultan",
+   "year": 1520
+  },
+  {
+   "event": "Battle of Panipat: Babur conquers North India",
+   "year": 1526
+  },
+  {
+   "event": "First Ottoman siege of Vienna",
+   "year": 1529
+  },
+  {
+   "event": "Humayan driven from India",
+   "year": 1540
+  },
+  {
+   "event": "Mughal rule restored in North India",
+   "year": 1556
+  },
+  {
+   "event": "Battle of Lepanto",
+   "year": 1571
+  },
+  {
+   "event": "Akbar proclaims his new religion",
+   "year": 1582
+  },
+  {
+   "event": "Death of Abbas the Great",
+   "year": 1629
+  },
+  {
+   "event": "Aurangzeb becomes emperor",
+   "year": 1658
+  },
+  {
+   "event": "Last Ottoman siege of Vienna",
+   "year": 1683
+  },
+  {
+   "event": "Treaty of Carlowitz: Ottomans cede land in Europe",
+   "year": 1699
+  },
+  {
+   "event": "Fall of the Safavid dynasty",
+   "year": 1722
+  },
+  {
+   "event": "Nadir Shah sacks Delhi",
+   "year": 1739
+  }
+ ],
+ "regions": [
+  {
+   "term": "Janissaries",
+   "region": "Ottoman"
+  },
+  {
+   "term": "Constantinople",
+   "region": "Ottoman"
+  },
+  {
+   "term": "Suleymaniye mosque",
+   "region": "Ottoman"
+  },
+  {
+   "term": "Grand vizier",
+   "region": "Ottoman"
+  },
+  {
+   "term": "Sieges of Vienna",
+   "region": "Ottoman"
+  },
+  {
+   "term": "Battle of Lepanto",
+   "region": "Ottoman"
+  },
+  {
+   "term": "Mehmed the Conqueror",
+   "region": "Ottoman"
+  },
+  {
+   "term": "Coffeehouses and guilds",
+   "region": "Ottoman"
+  },
+  {
+   "term": "Red Heads",
+   "region": "Safavid"
+  },
+  {
+   "term": "Isfahan",
+   "region": "Safavid"
+  },
+  {
+   "term": "Abbas the Great",
+   "region": "Safavid"
+  },
+  {
+   "term": "Shi'a Islam as state faith",
+   "region": "Safavid"
+  },
+  {
+   "term": "Tabriz",
+   "region": "Safavid"
+  },
+  {
+   "term": "Mullahs",
+   "region": "Safavid"
+  },
+  {
+   "term": "Blue-tiled mosques",
+   "region": "Safavid"
+  },
+  {
+   "term": "Sufi shrine at Ardabil",
+   "region": "Safavid"
+  },
+  {
+   "term": "Akbar",
+   "region": "Mughal"
+  },
+  {
+   "term": "Taj Mahal",
+   "region": "Mughal"
+  },
+  {
+   "term": "Din-i-Ilahi",
+   "region": "Mughal"
+  },
+  {
+   "term": "Rajput alliances",
+   "region": "Mughal"
+  },
+  {
+   "term": "Babur",
+   "region": "Mughal"
+  },
+  {
+   "term": "Aurangzeb",
+   "region": "Mughal"
+  },
+  {
+   "term": "Cotton textile exports",
+   "region": "Mughal"
+  },
+  {
+   "term": "Battle of Panipat",
+   "region": "Mughal"
+  }
+ ],
+ "causeEffect": [
+  {
+   "cause": "Mongols shatter the Seljuk kingdom in Anatolia",
+   "effect": "Turkic peoples flood in and the Ottomans rise to the top"
+  },
+  {
+   "cause": "Mehmed II's siege cannon batter the walls in 1453",
+   "effect": "Constantinople falls and the Byzantine Empire ends"
+  },
+  {
+   "cause": "Janissaries control the artillery and firearms",
+   "effect": "They become the strongest force in army and court"
+  },
+  {
+   "cause": "Ottoman rules of succession stay vague",
+   "effect": "A sultan's death often brings war among his sons"
+  },
+  {
+   "cause": "Later Ottoman princes are kept shut in the palace",
+   "effect": "Sultans reach the throne unprepared to rule"
+  },
+  {
+   "cause": "Ottoman conquests run out",
+   "effect": "The empire struggles to pay its huge army and bureaucracy"
+  },
+  {
+   "cause": "Janissaries block changes that threaten their power",
+   "effect": "Ottoman armies fall behind European rivals"
+  },
+  {
+   "cause": "Portuguese ships carry spices around Africa",
+   "effect": "Ottoman merchants and tax collectors lose revenue"
+  },
+  {
+   "cause": "American silver pours into Ottoman lands",
+   "effect": "Long-term inflation weakens the empire's finances"
+  },
+  {
+   "cause": "Isma'il throws cavalry against Ottoman guns at Chaldiran",
+   "effect": "The Safavids suffer a devastating defeat"
+  },
+  {
+   "cause": "The Ottomans win at Chaldiran",
+   "effect": "Shi'ism stays concentrated in Persia and southern Iraq"
+  },
+  {
+   "cause": "Safavid shahs fear the Turkic warrior chiefs",
+   "effect": "They recruit Persians and slave regiments as a counterweight"
+  },
+  {
+   "cause": "Abbas I builds roads, rest houses and workshops",
+   "effect": "Persia becomes a centre of trade in silk and carpets"
+  },
+  {
+   "cause": "State-backed mullahs preach and teach",
+   "effect": "Most Iranians convert to Shi'ism"
+  },
+  {
+   "cause": "Abbas I kills or blinds his possible heirs",
+   "effect": "A weak grandson succeeds him and Safavid decline begins"
+  },
+  {
+   "cause": "Babur's cannon panic the Lodi war elephants",
+   "effect": "He takes Delhi and founds the Mughal dynasty"
+  },
+  {
+   "cause": "Akbar ends the jizya and allies with Rajput princes",
+   "effect": "The Hindu majority is reconciled to Mughal rule"
+  },
+  {
+   "cause": "Jahangir and Shah Jahan neglect daily government",
+   "effect": "Wives such as Nur Jahan gain power at court"
+  },
+  {
+   "cause": "Aurangzeb fights for decades to conquer all India",
+   "effect": "The treasury is drained and the empire overstretched"
+  },
+  {
+   "cause": "Aurangzeb restores the head tax on non-Muslims",
+   "effect": "Akbar's alliances weaken and revolts spread"
+  },
+  {
+   "cause": "Europeans crave Indian cotton cloth",
+   "effect": "India becomes a major destination for European traders"
+  },
+  {
+   "cause": "The Muslim empires ignore Europe's new technology",
+   "effect": "They fall behind in trade and in war"
+  }
+ ],
+ "cutscenes": {
+  "intro": [
+   {
+    "bg": "city",
+    "actors": [
+     {
+      "sprite": "suleyman",
+      "x": 240
+     },
+     {
+      "sprite": "janissary",
+      "x": 180
+     },
+     {
+      "sprite": "vizier",
+      "x": 300,
+      "flip": true
+     }
+    ],
+    "text": "Three great Muslim empires rise in the Early Modern age: Ottoman, Safavid and Mughal. Each is founded by Turkic warriors from Central Asia. Each is built with gunpowder."
+   },
+   {
+    "bg": "city",
+    "fx": "shake",
+    "actors": [
+     {
+      "sprite": "gunner",
+      "x": 150
+     },
+     {
+      "sprite": "janissary",
+      "x": 520,
+      "toX": 230,
+      "flip": true
+     },
+     {
+      "sprite": "janissary",
+      "x": 560,
+      "toX": 270,
+      "flip": true
+     }
+    ],
+    "text": "1453. Mehmed II turns his siege cannon on the walls of Constantinople. The old Byzantine capital becomes the heart of the Ottoman Empire."
+   },
+   {
+    "bg": "plain",
+    "fx": "shake",
+    "actors": [
+     {
+      "sprite": "selim",
+      "x": 130
+     },
+     {
+      "sprite": "gunner",
+      "x": 180
+     },
+     {
+      "sprite": "rider_red",
+      "x": 520,
+      "toX": 330,
+      "flip": true
+     },
+     {
+      "sprite": "ismail",
+      "x": 400,
+      "flip": true
+     }
+    ],
+    "text": "1514, Chaldiran. The Sunni Ottomans meet the Shi'a Safavids of Persia. Cannon and muskets tear the Safavid cavalry apart."
+   },
+   {
+    "bg": "plain",
+    "actors": [
+     {
+      "sprite": "babur",
+      "x": 150
+     },
+     {
+      "sprite": "elephant",
+      "x": 330,
+      "toX": 420
+     }
+    ],
+    "text": "1526, Panipat. Babur's guns panic a thousand war elephants. He takes Delhi and founds the Mughal dynasty in India."
+   },
+   {
+    "bg": "garden",
+    "actors": [
+     {
+      "sprite": "akbar",
+      "x": 150
+     },
+     {
+      "sprite": "shahjahan",
+      "x": 330,
+      "flip": true
+     }
+    ],
+    "text": "The empires fill their capitals with domes, gardens and markets. But the gunpowder that built them is changing the world faster than they are."
+   },
+   {
+    "bg": "rift",
+    "fx": "flash",
+    "actors": [
+     {
+      "sprite": "hero_knight",
+      "x": 200
+     },
+     {
+      "sprite": "hero_mage",
+      "x": 280,
+      "flip": true
+     }
+    ],
+    "text": "A rift has torn through all three empires. Walk their capitals, learn how they rose, and find out why they fell."
+   }
+  ],
+  "outro": [
+   {
+    "bg": "garden",
+    "actors": [
+     {
+      "sprite": "aurangzeb",
+      "x": 240
+     }
+    ],
+    "text": "By the early 1700s the Safavids have fallen and the Mughal Empire is breaking apart. The Ottomans endure, but they are in retreat."
+   },
+   {
+    "bg": "city",
+    "actors": [
+     {
+      "sprite": "portuguese",
+      "x": 180
+     },
+     {
+      "sprite": "bernier",
+      "x": 300,
+      "flip": true
+     }
+    ],
+    "text": "Europe's trading empires are moving in. The balance of world power is shifting. The rift is closed, and you know why."
+   }
+  ]
+ },
+ "world": {
+  "name": "The Muslim Empires",
+  "start": "constantinople",
+  "shardsNeeded": 12,
+  "zoom": 1.5,
+  "music": "bazaar",
+  "gateAt": "the Taj Mahal gardens",
+  "intro": "Find 12 time shards to open the rift. Start with the grand vizier at the palace, in the east of the city. Press J for your journal.",
+  "quests": [
+   {
+    "id": "court",
+    "title": "The Sultan's Court",
+    "steps": [
+     {
+      "text": "Speak with the grand vizier at the palace",
+      "done": "viz_start"
+     },
+     {
+      "text": "Visit the Janissary, the inspector and Sinan",
+      "done": [
+       "know_jan",
+       "know_guild",
+       "know_sinan"
+      ]
+     },
+     {
+      "text": "Return to the grand vizier",
+      "done": "viz_done"
+     },
+     {
+      "text": "Stand before Sultan Suleyman",
+      "done": "sul_done"
+     }
+    ]
+   },
+   {
+    "id": "chaldiran",
+    "title": "Fire and Horse",
+    "start": "sul_done",
+    "steps": [
+     {
+      "text": "Take the east gate to Chaldiran, 1514",
+      "done": "seen_chaldiran"
+     },
+     {
+      "text": "Find three powder kegs for the gunner",
+      "done": "kegs_given"
+     },
+     {
+      "text": "Hear Shah Isma'il's plan",
+      "done": "ismail_heard"
+     },
+     {
+      "text": "Tell Sultan Selim the guns are ready",
+      "done": "chaldiran_done"
+     }
+    ]
+   },
+   {
+    "id": "isfahan",
+    "title": "The Shah's Capital",
+    "start": "chaldiran_done",
+    "steps": [
+     {
+      "text": "Travel east to Isfahan",
+      "done": "seen_isfahan"
+     },
+     {
+      "text": "Present yourself to Shah Abbas",
+      "done": "abbas_start"
+     },
+     {
+      "text": "Visit the weaver, the Englishman and the mullah",
+      "done": [
+       "know_weaver",
+       "know_sherley",
+       "know_mullah"
+      ]
+     },
+     {
+      "text": "Return to Shah Abbas",
+      "done": "abbas_done"
+     }
+    ]
+   },
+   {
+    "id": "akbar",
+    "title": "Akbar's India",
+    "start": "abbas_done",
+    "steps": [
+     {
+      "text": "Take the east road to Mughal India",
+      "done": "seen_agra"
+     },
+     {
+      "text": "Meet the emperor Akbar",
+      "done": "akbar_start"
+     },
+     {
+      "text": "Take the decree to the tax collector",
+      "done": "jizya_done"
+     },
+     {
+      "text": "Win over the Rajput prince",
+      "done": "rajput_done"
+     },
+     {
+      "text": "Report to Akbar",
+      "done": "akbar_mid"
+     },
+     {
+      "text": "Ask the three scholars about the new faith",
+      "done": [
+       "ask_pandit",
+       "ask_christian",
+       "ask_muslim"
+      ]
+     },
+     {
+      "text": "Tell Akbar what they said",
+      "done": "akbar_done"
+     }
+    ]
+   },
+   {
+    "id": "taj",
+    "title": "Paradise on Earth",
+    "start": "akbar_done",
+    "steps": [
+     {
+      "text": "Step forward to Agra in the 1650s",
+      "done": "seen_taj"
+     },
+     {
+      "text": "Hear Shah Jahan at the Taj Mahal",
+      "done": "jahan_done"
+     },
+     {
+      "text": "Speak with Prince Aurangzeb",
+      "done": "aur_done"
+     }
+    ]
+   },
+   {
+    "id": "rift",
+    "title": "Into the Rift",
+    "start": "seen_taj",
+    "steps": [
+     {
+      "text": "Collect 12 time shards",
+      "done": "shards>=12"
+     },
+     {
+      "text": "Enter the rift in the Taj gardens",
+      "done": "never"
+     }
+    ]
+   },
+   {
+    "id": "goods",
+    "title": "Lost in the Bazaar",
+    "start": "goods_start",
+    "steps": [
+     {
+      "text": "Find the spice, the ivory and the carpet",
+      "done": "goods>=3"
+     },
+     {
+      "text": "Return to the bazaar merchant",
+      "done": "goods_done"
+     }
+    ]
+   },
+   {
+    "id": "tiles",
+    "title": "Blue for the Dome",
+    "start": "tiles_start",
+    "steps": [
+     {
+      "text": "Find four blue tiles around Isfahan",
+      "done": "tiles>=4"
+     },
+     {
+      "text": "Return to the tile master",
+      "done": "tiles_done"
+     }
+    ]
+   },
+   {
+    "id": "sati",
+    "title": "The Widow",
+    "start": "sati_start",
+    "steps": [
+     {
+      "text": "Ask Emperor Akbar about sati",
+      "done": "sati_decree"
+     },
+     {
+      "text": "Bring his answer to the widow",
+      "done": "sati_done"
+     }
+    ]
+   },
+   {
+    "id": "gems",
+    "title": "Flowers in Stone",
+    "start": "gems_start",
+    "steps": [
+     {
+      "text": "Find three inlay stones in the gardens",
+      "done": "gems>=3"
+     },
+     {
+      "text": "Return to the marble mason",
+      "done": "gems_done"
+     }
+    ]
+   }
+  ],
+  "areas": {
+   "constantinople": {
+    "name": "Constantinople, 1550s",
+    "sub": "Capital of the Ottoman Empire",
+    "birds": {
+     "sprite": "gull",
+     "n": 5
+    },
+    "map": [
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~XyX~~~~~~~~~~~~~~~~",
+     "~~~~~~XyX~~~~~~~~~~~~~~~~~~~~~~~XyX~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "H__Q___________Q___________Q_________*_H",
+     "H_________8_________@__________p_______H",
+     "H_mmmmmmmmmmmmm_______________HOHHHHOH_H",
+     "H_CmmmmmmmmmmmC_______________HHHHHHHH_H",
+     "H_mmmXXXXXXXmmm___NNNN__NNNN__HHHHjHHH_H",
+     "H_mmmXXXXXXXmmm___aaaaaaaaaa__mmmm1mmm_H",
+     "H_mmmXXXXXXXmmm___aa5aaaaa6a__mmmmammm_H",
+     "H_mmmXXXXXXXmmm___aaaaaaaaaa__mFmmammm_H",
+     "H_mmmXXX&XXXmmm___NNNN__NNNN__mmmmmm2m_H",
+     "H_mmmmmmmmmmmmm_______________QmmmmmmQ_H",
+     "H_mmm4mmmmmmFmm__Q..J.gg.J..Q__________H",
+     "H_CmmmmmmmmmmmC__............__________H",
+     "H_gggmmmmmmmggg________________________>",
+     "H______________________w_______________>",
+     "H_HHHHHH_______________________________H",
+     "H_HHjHHH_Q__w_______________Z_t__t__t__H",
+     "H_aaaa7a_______________________________H",
+     "H_aaaaaa___q___*_______________(_3_(___H",
+     "H____________________________________u_H",
+     "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH"
+    ],
+    "scrolls": [
+     "The Ottomans were a sea power as well as a land power. Galley fleets took Rhodes, Crete and Cyprus and drove Venice and Genoa from much of the eastern Mediterranean.",
+     "After 1453 Mehmed II rebuilt Constantinople: Saint Sophia became a mosque, aqueducts brought water, markets reopened. Later sultans added mosques, schools, hospitals and gardens."
+    ],
+    "exits": {
+     ">": {
+      "to": "chaldiran",
+      "at": "<",
+      "if": [
+       "sul_done"
+      ],
+      "name": "City gate",
+      "locked": "The gate guards will not let a stranger out on the east road. Earn the Sultan's trust first.",
+      "travel": "The rift pulls you back in time and far to the east...\n\nChaldiran, north-west Persia. August 1514."
+     }
+    },
+    "props": {
+     "(": {
+      "sprite": "cannon",
+      "solid": true
+     }
+    },
+    "items": {
+     "p": {
+      "sprite": "spice",
+      "if": [
+       "goods_start"
+      ],
+      "name": "Found",
+      "text": "A sack of spice from the East Indies.",
+      "do": {
+       "add": {
+        "goods": 1
+       }
+      }
+     },
+     "q": {
+      "sprite": "ivory",
+      "if": [
+       "goods_start"
+      ],
+      "name": "Found",
+      "text": "A tusk of African ivory.",
+      "do": {
+       "add": {
+        "goods": 1
+       }
+      }
+     },
+     "u": {
+      "sprite": "carpetroll",
+      "if": [
+       "goods_start"
+      ],
+      "name": "Found",
+      "text": "A fine carpet from Persia.",
+      "do": {
+       "add": {
+        "goods": 1
+       }
+      }
+     }
+    },
+    "walkers": [
+     {
+      "sprite": "porter",
+      "path": [
+       [
+        3,
+        5
+       ],
+       [
+        36,
+        5
+       ]
+      ],
+      "speed": 24
+     },
+     {
+      "sprite": "townsman",
+      "path": [
+       [
+        18,
+        10
+       ],
+       [
+        27,
+        10
+       ],
+       [
+        27,
+        13
+       ],
+       [
+        16,
+        13
+       ]
+      ],
+      "speed": 18
+     },
+     {
+      "sprite": "townswoman",
+      "path": [
+       [
+        16,
+        6
+       ],
+       [
+        16,
+        21
+       ],
+       [
+        26,
+        21
+       ]
+      ],
+      "speed": 17
+     },
+     {
+      "sprite": "janissary",
+      "path": [
+       [
+        29,
+        15
+       ],
+       [
+        38,
+        15
+       ]
+      ],
+      "speed": 20,
+      "pause": 1500
+     },
+     {
+      "sprite": "porter",
+      "path": [
+       [
+        22,
+        7
+       ],
+       [
+        22,
+        13
+       ],
+       [
+        29,
+        17
+       ]
+      ],
+      "speed": 21
+     },
+     {
+      "sprite": "cat",
+      "path": [
+       [
+        9,
+        21
+       ],
+       [
+        14,
+        22
+       ],
+       [
+        10,
+        18
+       ]
+      ],
+      "speed": 30,
+      "pause": 2600,
+      "beat": 120
+     }
+    ],
+    "npcs": {
+     "1": {
+      "name": "Sultan Suleyman",
+      "sprite": "suleyman",
+      "talk": [
+       {
+        "lines": [
+         "(The Sultan looks straight through you. A guard mutters: \"No one reaches him except through the grand vizier.\")"
+        ],
+        "if": [
+         "!viz_done"
+        ]
+       },
+       {
+        "lines": [
+         "I am Suleyman. My armies stand in Hungary, Egypt and Arabia, and my galleys rule the eastern sea.",
+         "Yet something is tearing at time itself. In 1514 Sultan Selim met the Safavid shah at Chaldiran. That day is coming undone.",
+         "Take this shard and the east road. See that the day ends as it should."
+        ],
+        "if": [
+         "viz_done",
+         "!sul_done"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "sul_done"
+         ],
+         "shards": 1
+        }
+       },
+       {
+        "lines": [
+         "An empire built on conquest must keep conquering, or learn to live without it. That is the question I leave my sons."
+        ]
+       }
+      ]
+     },
+     "2": {
+      "name": "Grand Vizier",
+      "sprite": "vizier",
+      "talk": [
+       {
+        "lines": [
+         "Halt. I am the grand vizier. I head the Sultan's government, and little reaches him that does not pass through me.",
+         "Before you stand before Suleyman, learn what holds his empire up.",
+         "Ask the Janissary at the barracks, the inspector in the bazaar, and Sinan at the great mosque."
+        ],
+        "if": [
+         "!viz_start"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "viz_start"
+         ]
+        }
+       },
+       {
+        "lines": [
+         "You have listened well. Soldiers, markets and stone: an empire needs all three.",
+         "Go. The Sultan will hear you."
+        ],
+        "if": [
+         "know_jan",
+         "know_guild",
+         "know_sinan",
+         "!viz_done"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "viz_done"
+         ],
+         "note": "The grand vizier headed the Ottoman bureaucracy and often held more real power than the sultan, though early sultans led their own armies and took an active part in decisions."
+        }
+       },
+       {
+        "lines": [
+         "The barracks are in the south-east, the bazaar in the middle of the city, and the mosque to the west."
+        ],
+        "if": [
+         "!viz_done"
+        ]
+       },
+       {
+        "lines": [
+         "Sultans are absolute in name. In truth they keep power by playing the warrior nobles, the Janissaries and the scholars against each other."
+        ]
+       }
+      ]
+     },
+     "3": {
+      "name": "Janissary",
+      "sprite": "janissary",
+      "talk": [
+       {
+        "lines": [
+         "We were Christian boys from the Balkans: taken young, schooled, converted to Islam. By law we are the Sultan's slaves.",
+         "But we hold the muskets and the cannon. No army wins without us, and no sultan forgets it.",
+         "Show me you were listening."
+        ],
+        "if": [
+         "viz_start",
+         "!know_jan"
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "cause",
+         "count": 1,
+         "win": {
+          "lines": [
+           "Good. Tell the vizier the Janissaries send their regards."
+          ],
+          "do": {
+           "set": [
+            "know_jan"
+           ],
+           "shards": 1,
+           "note": "Janissaries were infantry conscripted as boys from conquered Balkan lands. Because they controlled artillery and firearms, they became the strongest force in the army and later in court politics."
+          }
+         },
+         "lose": {
+          "lines": [
+           "Wrong. Come back when you can think under fire."
+          ]
+         }
+        }
+       },
+       {
+        "lines": [
+         "The old Turkic cavalry were paid in land and peasants. We are paid in coin, and in a say over who sits on the throne."
+        ]
+       }
+      ]
+     },
+     "4": {
+      "name": "Sinan the Architect",
+      "sprite": "sinan",
+      "wander": 1,
+      "talk": [
+       {
+        "lines": [
+         "I am Sinan, architect to the Sultan. This is the Suleymaniye, one of the largest domed buildings in the world.",
+         "We learned from the Byzantines and their Saint Sophia, then went further. See the thin minarets? That is our own mark.",
+         "Now, a question for you."
+        ],
+        "if": [
+         "viz_start",
+         "!know_sinan"
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "vocab",
+         "count": 1,
+         "win": {
+          "lines": [
+           "Just so. A good eye and a good memory."
+          ],
+          "do": {
+           "set": [
+            "know_sinan"
+           ],
+           "shards": 1,
+           "note": "Sinan designed the Suleymaniye mosque for Suleyman the Magnificent in the 1550s. Ottoman builders drew on Byzantine architecture; slim minarets around a great central dome became their signature."
+          }
+         },
+         "lose": {
+          "lines": [
+           "Not quite. Look again, and ask me once more."
+          ]
+         }
+        }
+       },
+       {
+        "lines": [
+         "In architecture and engineering we Ottomans have carried Islamic civilization to new heights."
+        ]
+       }
+      ]
+     },
+     "5": {
+      "name": "Bazaar Merchant",
+      "sprite": "dhimmi",
+      "talk": [
+       {
+        "lines": [
+         "I am a merchant of this city, and a Christian. The law calls us dhimmis, \"people of the book\". The Sultan protects us and we trade freely.",
+         "Three bundles of mine have gone astray: spice from the Indies, African ivory, and a Persian carpet. Could you find them?"
+        ],
+        "if": [
+         "!goods_start"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "goods_start"
+         ]
+        }
+       },
+       {
+        "lines": [
+         "All three! This city links Asia and Europe, the Black Sea and the Mediterranean. Everything passes through our hands."
+        ],
+        "if": [
+         "goods>=3",
+         "!goods_done"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "goods_done"
+         ],
+         "shards": 1,
+         "note": "Christian and Jewish merchants, protected as dhimmis, handled much Ottoman trade. Constantinople's bazaars sold spices from the East Indies, African ivory, Russian forest goods and Persian carpets."
+        }
+       },
+       {
+        "lines": [
+         "Try along the quay, near the Janissary tents, and down in the south-west of the city."
+        ],
+        "if": [
+         "!goods_done"
+        ]
+       },
+       {
+        "lines": [
+         "Merchants come here from as far as England and Malaya."
+        ]
+       }
+      ]
+     },
+     "6": {
+      "name": "Market Inspector",
+      "sprite": "inspector",
+      "wander": 2,
+      "talk": [
+       {
+        "lines": [
+         "I inspect the bazaar for the government. Honest weights, honest measures, and no shop opens without a licence.",
+         "The artisans belong to guilds. Guild officers set the standards of each craft, settle disputes and help members who fall on hard times."
+        ],
+        "if": [
+         "viz_start",
+         "!know_guild"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "know_guild"
+         ],
+         "note": "The Ottoman state closely regulated trade: inspectors checked weights and measures and licensed shops. Artisans were organized in guilds that set craft standards and supported their members."
+        }
+       },
+       {
+        "lines": [
+         "Weights and measures, weights and measures. An empire runs on them."
+        ]
+       }
+      ]
+     },
+     "7": {
+      "name": "Coffeehouse Poet",
+      "sprite": "poet",
+      "talk": [
+       {
+        "lines": [
+         "Welcome to the coffeehouse! Here men drink, play chess, talk business and argue politics while poets read their newest work.",
+         "That would be me. Two riddles for my guest."
+        ],
+        "if": [
+         "!poet_done"
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "vocab",
+         "count": 2,
+         "win": {
+          "lines": [
+           "Ha! You may sit at my table any day."
+          ],
+          "do": {
+           "set": [
+            "poet_done"
+           ],
+           "shards": 1,
+           "note": "Coffeehouses were central to social and cultural life in Constantinople: places to do business, play chess, and hear poets and scholars read and debate."
+          }
+         },
+         "lose": {
+          "lines": [
+           "No, no. Have some coffee, clear your head, and try again."
+          ]
+         }
+        }
+       },
+       {
+        "lines": [
+         "Our first poets wrote in Persian. Now Turkish is the language of the court, the poets and the government."
+        ]
+       }
+      ]
+     },
+     "8": {
+      "name": "Galley Captain",
+      "sprite": "captain",
+      "wander": 2,
+      "talk": [
+       {
+        "lines": [
+         "Our galleys took Rhodes, Crete and Cyprus. Venice and Genoa fear us.",
+         "But the Portuguese now sail around Africa, straight to the spices of India. If that trade stops flowing through our ports, the treasury will feel it.",
+         "You look sharp. Which came first?"
+        ],
+        "if": [
+         "!cap_done"
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "timeline",
+         "count": 1,
+         "win": {
+          "lines": [
+           "A navigator's memory. Fair winds to you."
+          ],
+          "do": {
+           "set": [
+            "cap_done"
+           ],
+           "charge": 12
+          }
+         },
+         "lose": {
+          "lines": [
+           "Wrong tack. Ask me again."
+          ]
+         }
+        }
+       },
+       {
+        "lines": [
+         "Galleys ram and board. Out on the great oceans, they say, ships fight with cannon instead."
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "chaldiran": {
+    "name": "Chaldiran, 1514",
+    "sub": "Ottoman guns against Safavid horse",
+    "ambient": "dust",
+    "tint": [
+     6969904,
+     0.1
+    ],
+    "enter": {
+     "set": [
+      "seen_chaldiran"
+     ]
+    },
+    "map": [
+     "dKKKKKKdKKKKKKdKKKKKKdKKKKKKdKKKKd",
+     "dddddddddddddddddddddddddddddddddd",
+     "ddedddddddddddddddeddddddddddddddd",
+     "dddddddddZdd(ddddddddddddd\"ddddddd",
+     "dddtdddddddddddddddddddddddddddddd",
+     "dddddddddddd(dddddddwddddddddKdddd",
+     "ddddddtddd2dddKddddddddddddddddddd",
+     "dddddddddddd(ddddddddddddddddddddd",
+     "<ddddddd1ddddddddwddddddd3ddddddd>",
+     "<dddddddddddddddddddddddddddddddd>",
+     "dddddddddddd(ddddddddddddddddddddd",
+     "ddddddtddddddddddddKdddddddddddddd",
+     "dddddddddddd(dddddddddd4dddddddddd",
+     "dddtddddddddddddKddddddddddddddddd",
+     "dddddddddZdd(ddddddddddddd\"ddddddd",
+     "dddddddddddddddedddddKddddddddd*dd",
+     "dddddddddddddddddddddddddddddddddd",
+     "dKKdKKKKKdKKKKKdKKKKKdKKKKKdKKKKKd"
+    ],
+    "scrolls": [
+     "Sunnis accept the first successors to Muhammad as rightful. The Shi'a hold that only Ali, his cousin and son-in-law, had the right to succeed him. The Ottoman-Safavid rivalry sharpened this old split."
+    ],
+    "exits": {
+     "<": {
+      "to": "constantinople",
+      "at": ">"
+     },
+     ">": {
+      "to": "isfahan",
+      "at": "<",
+      "if": [
+       "chaldiran_done"
+      ],
+      "name": "The road east",
+      "locked": "Two armies block the road east. This day has to end first.",
+      "travel": "A century passes. The Safavids recover, and a great shah builds a new capital...\n\nIsfahan, Persia. The 1620s."
+     }
+    },
+    "props": {
+     "(": {
+      "sprite": "cannon",
+      "solid": true
+     }
+    },
+    "items": {
+     "e": {
+      "sprite": "keg",
+      "if": [
+       "kegs_start"
+      ],
+      "name": "Found",
+      "text": "A keg of gunpowder.",
+      "do": {
+       "add": {
+        "kegs": 1
+       }
+      }
+     }
+    },
+    "walkers": [
+     {
+      "sprite": "rider_red",
+      "path": [
+       [
+        28,
+        3
+       ],
+       [
+        28,
+        14
+       ]
+      ],
+      "speed": 34,
+      "pause": 500,
+      "beat": 130,
+      "if": [
+       "!chaldiran_done"
+      ]
+     },
+     {
+      "sprite": "rider_red",
+      "path": [
+       [
+        30,
+        13
+       ],
+       [
+        30,
+        4
+       ]
+      ],
+      "speed": 30,
+      "pause": 700,
+      "beat": 130,
+      "if": [
+       "!chaldiran_done"
+      ]
+     },
+     {
+      "sprite": "rider_red",
+      "path": [
+       [
+        21,
+        9
+       ],
+       [
+        31,
+        9
+       ]
+      ],
+      "speed": 38,
+      "pause": 400,
+      "beat": 120,
+      "if": [
+       "!chaldiran_done"
+      ]
+     },
+     {
+      "sprite": "rider_sipahi",
+      "path": [
+       [
+        5,
+        2
+       ],
+       [
+        5,
+        15
+       ]
+      ],
+      "speed": 26,
+      "pause": 900,
+      "beat": 140
+     },
+     {
+      "sprite": "gunner",
+      "path": [
+       [
+        11,
+        4
+       ],
+       [
+        11,
+        13
+       ]
+      ],
+      "speed": 16,
+      "pause": 1400
+     },
+     {
+      "sprite": "janissary",
+      "path": [
+       [
+        10,
+        11
+       ],
+       [
+        10,
+        15
+       ],
+       [
+        7,
+        15
+       ]
+      ],
+      "speed": 16
+     }
+    ],
+    "npcs": {
+     "1": {
+      "name": "Sultan Selim",
+      "sprite": "selim",
+      "talk": [
+       {
+        "lines": [
+         "The guns are ready, and the shah means to charge them? Then stand well back.",
+         "FIRE!"
+        ],
+        "if": [
+         "kegs_given",
+         "ismail_heard",
+         "!chaldiran_done"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "chaldiran_done"
+         ],
+         "fx": 1,
+         "shards": 1,
+         "note": "Chaldiran, 1514: Ottoman cannon and massed muskets shattered the Safavid cavalry. The Ottomans could not hold Tabriz, but the defeat stopped Shi'ism spreading west. It stayed centred on Persia."
+        }
+       },
+       {
+        "lines": [
+         "Winter is close and Tabriz is too far from our supplies. We cannot stay.",
+         "But the shah will not come west again. The road east is open to you."
+        ],
+        "if": [
+         "chaldiran_done"
+        ]
+       },
+       {
+        "lines": [
+         "I am Selim, sultan of the Ottomans. The Safavids' Shi'a teaching spreads among the Turkic tribes on my border. It ends here.",
+         "See to my gunner, and find out what the shah intends."
+        ]
+       }
+      ]
+     },
+     "2": {
+      "name": "Ottoman Gunner",
+      "sprite": "gunner",
+      "talk": [
+       {
+        "lines": [
+         "Cannon in the centre, muskets massed beside them. But my powder kegs are scattered across the field!",
+         "Three kegs. Bring them and we are ready."
+        ],
+        "if": [
+         "!kegs_start"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "kegs_start"
+         ]
+        }
+       },
+       {
+        "lines": [
+         "That is all three. Now the cannon can speak. Tell the Sultan."
+        ],
+        "if": [
+         "kegs>=3",
+         "!kegs_given"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "kegs_given"
+         ],
+         "note": "By the 1500s firearms decided battles and built empires. Janissary musketeers and heavy artillery drove Ottoman expansion; the Safavids' lack of artillery at Chaldiran was critical."
+        }
+       },
+       {
+        "lines": [
+         "Three kegs, somewhere around the field."
+        ],
+        "if": [
+         "!kegs_given"
+        ]
+       },
+       {
+        "lines": [
+         "Horsemen against cannon. It was never a fair fight."
+        ]
+       }
+      ]
+     },
+     "3": {
+      "name": "Shah Isma'il",
+      "sprite": "ismail",
+      "talk": [
+       {
+        "lines": [
+         "Beaten. My riders, broken by powder and shot. I have no heart left for conquest."
+        ],
+        "if": [
+         "chaldiran_done"
+        ]
+       },
+       {
+        "lines": [
+         "I am Isma'il, shah of Persia. I took Tabriz in 1501, and my Red Heads drove the Ozbegs back into the steppe.",
+         "My own cannon are far to the east, fighting other enemies. No matter. My horsemen will ride the Ottomans down."
+        ],
+        "if": [
+         "!ismail_heard"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "ismail_heard"
+         ],
+         "note": "Isma'il led the Safavids, a Sufi order that had turned to Shi'ism, to conquer Persia after 1501. At Chaldiran his artillery was away in the east, so he threw cavalry against Ottoman guns."
+        }
+       },
+       {
+        "lines": [
+         "The sultan slaughters Shi'a in his lands, and Sunnis suffer in mine. Today the matter is decided."
+        ]
+       }
+      ]
+     },
+     "4": {
+      "name": "Red Head Warrior",
+      "sprite": "redhead",
+      "wander": 1,
+      "talk": [
+       {
+        "lines": [
+         "They call us Red Heads, for our caps. The shah's family were Sufi mystics at Ardabil long before they were kings.",
+         "Do you know whose world this is? Answer me."
+        ],
+        "if": [
+         "!red_done"
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "region",
+         "count": 1,
+         "win": {
+          "lines": [
+           "You know your empires, stranger."
+          ],
+          "do": {
+           "set": [
+            "red_done"
+           ],
+           "shards": 1
+          }
+         },
+         "lose": {
+          "lines": [
+           "No. You know nothing of us."
+          ]
+         }
+        }
+       },
+       {
+        "lines": [
+         "We ride for our faith as much as for our shah."
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "isfahan": {
+    "name": "Isfahan, 1620s",
+    "sub": "Capital of Safavid Persia",
+    "birds": {
+     "sprite": "pigeon",
+     "n": 6
+    },
+    "enter": {
+     "set": [
+      "seen_isfahan"
+     ]
+    },
+    "map": [
+     "iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii",
+     "iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii",
+     "iffffffffffffffffffffffffffffffffffffffi",
+     "iffffffffffffefffXXXXXXXfffffffffffff*fi",
+     "iffffffffffffffffXXXXXXXfffffffffffffffi",
+     "ifffiiOiiiiiOiiffXXXXXXXffiiOiiiiiOiiffi",
+     "ifffiiiiiiiiiiiffXXXXXXXffiiiiiiiiiiiffi",
+     "iffffffffffffffffXXX%XXXfffffffffffffffi",
+     "iffffffffffffffff9)fffffffffffffNNfNNffi",
+     "iffffffffff:NNNNN::::::2:NNNNNffaaaaaffi",
+     "ifiiOiiifff:::::::::::::::::::ffaa3aaffi",
+     "ifiiiiiifff:::::::::::::::::::ffaaaaaefi",
+     "ifiiijiifff:::::::lllll:::::::fffffffffi",
+     "ifffa1affff:::F:::lllll:::F:::ffffff5ffi",
+     "ifffaaaffff:::::::lllll:::::::fff4fffffi",
+     "ifffaaaffff::::w::::::::::::::ffff(f(ffi",
+     "<feffffffff::::::::::::::::8::fffffffff>",
+     "<ffffffffff:::::::::::::::::::fffffffff>",
+     "i..C...........C........C...........C..i",
+     "i......llllll.......7......llllll......i",
+     "i......llllll....gggggg....llllll......i",
+     "i....J....6...J..gggggg..J....w...J....i",
+     "i*Q.................e................Q.i",
+     "iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii"
+    ],
+    "scrolls": [
+     "Isfahan was laid out around a great square lined with two-storey shops, mosques, government offices and soaring arches that opened onto formal gardens.",
+     "Ottoman and Safavid society had much in common: warrior aristocrats supported by peasant villages, rulers who sponsored workshops and public works, and growing hardship for peasants over time."
+    ],
+    "exits": {
+     "<": {
+      "to": "chaldiran",
+      "at": ">"
+     },
+     ">": {
+      "to": "agra",
+      "at": "<",
+      "if": [
+       "abbas_done"
+      ],
+      "name": "The road to India",
+      "locked": "The shah's guards hold the eastern road. Finish your business with Shah Abbas first.",
+      "travel": "You follow the road Prince Humayan once took home from his Persian exile...\n\nAgra, Mughal India. 1582."
+     }
+    },
+    "props": {
+     "(": {
+      "sprite": "cannon",
+      "solid": true
+     },
+     ")": {
+      "sprite": "gap",
+      "alt": {
+       "if": [
+        "tiles_done"
+       ],
+       "sprite": "bluetile"
+      }
+     }
+    },
+    "items": {
+     "e": {
+      "sprite": "bluetile",
+      "if": [
+       "tiles_start"
+      ],
+      "name": "Found",
+      "text": "A glazed blue tile, painted with flowers.",
+      "do": {
+       "add": {
+        "tiles": 1
+       }
+      }
+     }
+    },
+    "walkers": [
+     {
+      "sprite": "townsman",
+      "path": [
+       [
+        11,
+        11
+       ],
+       [
+        29,
+        11
+       ]
+      ],
+      "speed": 18
+     },
+     {
+      "sprite": "porter",
+      "path": [
+       [
+        29,
+        16
+       ],
+       [
+        11,
+        16
+       ],
+       [
+        11,
+        10
+       ]
+      ],
+      "speed": 22
+     },
+     {
+      "sprite": "ghulam",
+      "path": [
+       [
+        9,
+        17
+       ],
+       [
+        9,
+        9
+       ]
+      ],
+      "speed": 18,
+      "pause": 1500
+     },
+     {
+      "sprite": "townswoman",
+      "path": [
+       [
+        25,
+        18
+       ],
+       [
+        25,
+        22
+       ],
+       [
+        16,
+        22
+       ]
+      ],
+      "speed": 16
+     },
+     {
+      "sprite": "lady",
+      "path": [
+       [
+        31,
+        12
+       ],
+       [
+        31,
+        17
+       ],
+       [
+        38,
+        17
+       ]
+      ],
+      "speed": 17
+     },
+     {
+      "sprite": "cat",
+      "path": [
+       [
+        14,
+        19
+       ],
+       [
+        22,
+        18
+       ],
+       [
+        18,
+        22
+       ]
+      ],
+      "speed": 30,
+      "pause": 2400,
+      "beat": 120
+     }
+    ],
+    "npcs": {
+     "1": {
+      "name": "Shah Abbas",
+      "sprite": "abbas",
+      "talk": [
+       {
+        "lines": [
+         "I am Abbas. When I took the throne this empire was pressed on every side. Look at it now.",
+         "See my capital for yourself: the carpet workshops, my new musketeers, and the mullahs who teach my people.",
+         "Then come and tell me what you make of it."
+        ],
+        "if": [
+         "!abbas_start"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "abbas_start"
+         ]
+        }
+       },
+       {
+        "lines": [
+         "You have seen it. Roads, rest houses, safe merchants, and a standing army of nearly forty thousand.",
+         "And yet I trust no one. I have had my own sons killed or blinded, so that none could take my throne. Who rules after me?",
+         "...Take this, and go east."
+        ],
+        "if": [
+         "know_weaver",
+         "know_sherley",
+         "know_mullah",
+         "!abbas_done"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "abbas_done"
+         ],
+         "shards": 1,
+         "note": "Abbas the Great (1587-1629) brought the Safavids to their peak. But he killed or blinded his heirs; a weak grandson followed, and decline set in. In 1722 Afghan tribes took Isfahan and the dynasty fell."
+        }
+       },
+       {
+        "lines": [
+         "The workshops are east of the square, the soldiers by the gun foundry, the mullah at the mosque."
+        ],
+        "if": [
+         "!abbas_done"
+        ]
+       },
+       {
+        "lines": [
+         "India lies to the east. A Mughal prince, Humayan, once sheltered at our court before he won back his throne."
+        ]
+       }
+      ]
+     },
+     "2": {
+      "name": "Mullah",
+      "sprite": "mullah",
+      "talk": [
+       {
+        "lines": [
+         "The Safavids began as Sufi mystics. Now Shi'a Islam is the faith of the state, and the shah claims descent from the imams.",
+         "We mullahs lead prayers and teach in the mosque schools. The state supervises and supports us.",
+         "Tell me what you have learned."
+        ],
+        "if": [
+         "abbas_start",
+         "!know_mullah"
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "vocab",
+         "count": 1,
+         "win": {
+          "lines": [
+           "Good. Knowledge is a kind of prayer."
+          ],
+          "do": {
+           "set": [
+            "know_mullah"
+           ],
+           "note": "Under the Safavids, state-supervised mullahs and mosque schools converted most Iranians to Shi'ism. It became part of Iranian identity, setting Persia apart from its Arab and Turkic neighbours."
+          }
+         },
+         "lose": {
+          "lines": [
+           "That is not right. Reflect, and return."
+          ]
+         }
+        }
+       },
+       {
+        "lines": [
+         "Every Friday the sermon names the shah. Faith and throne hold each other up."
+        ]
+       }
+      ]
+     },
+     "3": {
+      "name": "Carpet Weaver",
+      "sprite": "weaver",
+      "talk": [
+       {
+        "lines": [
+         "The shah set up these workshops. Our silks and carpets sell as far away as Europe and Southeast Asia.",
+         "He tells our merchants to trade with everyone: India, China, and the Portuguese, Dutch and English too."
+        ],
+        "if": [
+         "abbas_start",
+         "!know_weaver"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "know_weaver"
+         ],
+         "note": "Abbas I built roads and rest houses, kept merchants and travellers safe, and set up workshops for silk textiles and carpets. He encouraged trade with India, China and European sea traders."
+        }
+       },
+       {
+        "lines": [
+         "A good carpet takes a year. A great one takes a lifetime."
+        ]
+       }
+      ]
+     },
+     "4": {
+      "name": "Robert Sherley",
+      "sprite": "sherley",
+      "talk": [
+       {
+        "lines": [
+         "Sherley, of England. The shah has my brother and me teaching his men to cast cannon and drill with muskets.",
+         "His slave regiments carry the firearms: boys captured in southern Russia, then schooled and converted. Rather like the Sultan's Janissaries.",
+         "Now then. What follows from what?"
+        ],
+        "if": [
+         "abbas_start",
+         "!know_sherley"
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "cause",
+         "count": 1,
+         "win": {
+          "lines": [
+           "Capital. You have a head for this."
+          ],
+          "do": {
+           "set": [
+            "know_sherley"
+           ],
+           "shards": 1,
+           "note": "Abbas's slave regiments, captured as boys in southern Russia, monopolized firearms much as the Janissaries did. English advisers, the Sherley brothers, helped cast cannon and train his infantry."
+          }
+         },
+         "lose": {
+          "lines": [
+           "Afraid not. Do have another go."
+          ]
+         }
+        }
+       },
+       {
+        "lines": [
+         "The Persians had guns long before we Europeans turned up. But they do not mind borrowing an expert."
+        ]
+       }
+      ]
+     },
+     "5": {
+      "name": "Slave Soldier",
+      "sprite": "ghulam",
+      "talk": [
+       {
+        "lines": [
+         "I was taken as a boy in the north. Now I carry the shah's musket, and men like me govern provinces.",
+         "The old Turkic chiefs hate us for it. That is exactly why the shah raised us up."
+        ]
+       }
+      ]
+     },
+     "6": {
+      "name": "Miniature Painter",
+      "sprite": "painter",
+      "wander": 1,
+      "talk": [
+       {
+        "lines": [
+         "In the shah's workshops we paint miniatures: tiny, brilliant, every leaf in its place.",
+         "A steady hand needs a steady mind. Which of these came first?"
+        ],
+        "if": [
+         "!paint_done"
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "timeline",
+         "count": 1,
+         "win": {
+          "lines": [
+           "Precisely placed."
+          ],
+          "do": {
+           "set": [
+            "paint_done"
+           ],
+           "charge": 12
+          }
+         },
+         "lose": {
+          "lines": [
+           "Smudged. Try again."
+          ]
+         }
+        }
+       },
+       {
+        "lines": [
+         "Painters and styles travel between the Ottoman, Safavid and Mughal courts. We all learn from each other."
+        ]
+       }
+      ]
+     },
+     "7": {
+      "name": "Woman of Isfahan",
+      "sprite": "lady",
+      "wander": 2,
+      "talk": [
+       {
+        "lines": [
+         "Travellers stare because we wear bright robes and many of us do not cover our faces. Let them stare.",
+         "Women here trade and lend money, and the courts uphold our rights to inheritance. Still, most women's lives are kept within the household."
+        ],
+        "if": [
+         "!lady_done"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "lady_done"
+         ],
+         "note": "Under the Ottomans and Safavids women faced seclusion, veiling and legal limits. Yet many traded and lent money, and used Islamic law courts to protect inheritance and fair treatment."
+        }
+       },
+       {
+        "lines": [
+         "The wives of shahs and sultans have long had influence behind the throne."
+        ]
+       }
+      ]
+     },
+     "8": {
+      "name": "Portuguese Trader",
+      "sprite": "portuguese",
+      "talk": [
+       {
+        "lines": [
+         "We reached these waters by sailing around Africa. Now the spices go straight to Lisbon.",
+         "The shah welcomes our trade. The Ottomans, who used to tax it all, are less pleased."
+        ],
+        "if": [
+         "!port_done"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "port_done"
+         ],
+         "note": "Portuguese ships sailing around Africa carried spices directly to Europe, bypassing Muslim trading centres. Ottoman merchants and tax collectors lost critical revenue."
+        }
+       },
+       {
+        "lines": [
+         "Your Muslim galleys could not drive us from the Indian Ocean. That mattered more than any battle in the Mediterranean."
+        ]
+       }
+      ]
+     },
+     "9": {
+      "name": "Tile Master",
+      "sprite": "tiler",
+      "talk": [
+       {
+        "lines": [
+         "The Shah Mosque must gleam. Blue tiles turn our domes and minarets into a glimpse of paradise in this dry, dusty land.",
+         "I am four tiles short for this panel. They have been carried off around the city."
+        ],
+        "if": [
+         "!tiles_start"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "tiles_start"
+         ]
+        }
+       },
+       {
+        "lines": [
+         "Geometry, flowers, and verses of the Qur'an in fine script. There. Finished."
+        ],
+        "if": [
+         "tiles>=4",
+         "!tiles_done"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "tiles_done"
+         ],
+         "shards": 1,
+         "note": "Safavid mosques were covered in vivid blue ceramic tiles with geometric designs, floral patterns and Qur'anic verses. Gardens and reflecting pools made cool refuges in a dry land."
+        }
+       },
+       {
+        "lines": [
+         "Four tiles. Look behind the shops, in the gardens, and at the edges of the square."
+        ],
+        "if": [
+         "!tiles_done"
+        ]
+       },
+       {
+        "lines": [
+         "Look up at the dome when the sun hits it."
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "agra": {
+    "name": "Agra, 1582",
+    "sub": "Court of the Mughal emperor Akbar",
+    "birds": {
+     "sprite": "parrot",
+     "n": 5
+    },
+    "enter": {
+     "set": [
+      "seen_agra"
+     ]
+    },
+    "map": [
+     "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+     "RssssssssssssssssssssssssssssssssssssR",
+     "RsssssssssssRRORRRRRRRRORRsssssssss*sR",
+     "RsssssssssssRRRRRRRRRRRRRRssRRRRRRsssR",
+     "RsssstsstsssRRRRRRRjRRRRRRssRRRjRRsssR",
+     "RssZsssssssssssssaa1aasssssssssssssssR",
+     "Rssssssssssssssssaaaaasssssssss6sssssR",
+     "Rsssss2ssssssssssaaaaasssssssssssssssR",
+     "Rsssssssssssssss3aaaaa4ssssssssssssssR",
+     "RssssssssssssssssaaaaasssssssssssssssR",
+     "Rssssssssswssssssaa5aasssssssssssssssR",
+     "<ssssssssssssssssssssssssssssssssssss>",
+     "<ssssssssssssssssssssssssssssssssssss>",
+     "RssssssssssssssssssssssssssssssssssssR",
+     "Rsssssssssssssssssssssssss.Q.......QsR",
+     "RsssNNNNssNNNNssssssssssss.......8..sR",
+     "Rsssaaaaaaaaaassssssssssss....lll...sR",
+     "Rsssaaaaa7aaaasssssswsssss....lll...sR",
+     "Rsssssssssssssssssssssssss..J.....J.sR",
+     "Rs*sssssssssssssssssssssss.gggggggg.sR",
+     "RssssssssssssssssssssssssssssssssssssR",
+     "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+    ],
+    "scrolls": [
+     "Babur, founder of the Mughal dynasty, was descended from Timur. At Panipat in 1526 his cannon panicked the Lodi sultan's war elephants, and he went on to take Delhi.",
+     "Humayan, Babur's son, was driven from India in 1540 and lived for years at the Safavid court. He restored Mughal rule by 1556, then died after a fall on his library steps."
+    ],
+    "exits": {
+     "<": {
+      "to": "isfahan",
+      "at": ">"
+     },
+     ">": {
+      "to": "taj",
+      "at": "<",
+      "if": [
+       "akbar_done"
+      ],
+      "name": "The rift",
+      "locked": "The way forward shimmers and will not open. Akbar's story is not finished.",
+      "travel": "Seventy years slip by. Akbar's grandson rules, and by the river a white tomb is rising...\n\nAgra, the 1650s."
+     }
+    },
+    "walkers": [
+     {
+      "sprite": "elephant",
+      "path": [
+       [
+        3,
+        12
+       ],
+       [
+        34,
+        12
+       ]
+      ],
+      "speed": 13,
+      "pause": 2200,
+      "beat": 260
+     },
+     {
+      "sprite": "sepoy",
+      "path": [
+       [
+        15,
+        13
+       ],
+       [
+        24,
+        13
+       ]
+      ],
+      "speed": 18,
+      "pause": 1200
+     },
+     {
+      "sprite": "marketwoman",
+      "path": [
+       [
+        4,
+        18
+       ],
+       [
+        14,
+        18
+       ],
+       [
+        14,
+        13
+       ]
+      ],
+      "speed": 17
+     },
+     {
+      "sprite": "townsman",
+      "path": [
+       [
+        26,
+        9
+       ],
+       [
+        35,
+        9
+       ],
+       [
+        35,
+        12
+       ]
+      ],
+      "speed": 18
+     },
+     {
+      "sprite": "cat",
+      "path": [
+       [
+        3,
+        9
+       ],
+       [
+        9,
+        12
+       ],
+       [
+        3,
+        14
+       ]
+      ],
+      "speed": 30,
+      "pause": 2500,
+      "beat": 120
+     }
+    ],
+    "npcs": {
+     "1": {
+      "name": "Emperor Akbar",
+      "sprite": "akbar",
+      "talk": [
+       {
+        "lines": [
+         "Sati? I have outlawed it. No widow in my empire is to be forced onto a pyre. I once rode out myself to stop one.",
+         "Tell her she is under my protection."
+        ],
+        "if": [
+         "sati_start",
+         "!sati_decree"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "sati_decree"
+         ]
+        }
+       },
+       {
+        "lines": [
+         "I am Akbar. I became emperor at thirteen, and every enemy of my house thought India was theirs for the taking. They were wrong.",
+         "Most of my subjects are Hindu. No empire lasts if its ruler treats most of his people as enemies.",
+         "Carry my decree to the tax collector: the jizya, the head tax on non-Muslims, is abolished. Then speak with the Rajput prince."
+        ],
+        "if": [
+         "!akbar_start"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "akbar_start"
+         ]
+        }
+       },
+       {
+        "lines": [
+         "The tax is ended and the Rajputs ride with us. Hindus hold the highest offices in my government.",
+         "But tolerance is only a beginning. I have made a new faith, the Din-i-Ilahi, drawn from all the religions of India.",
+         "Ask the three scholars at my court what they think of it."
+        ],
+        "if": [
+         "jizya_done",
+         "rajput_done",
+         "!akbar_mid"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "akbar_mid"
+         ],
+         "shards": 1,
+         "note": "Akbar reconciled the Hindu majority to Mughal rule: he abolished the jizya, encouraged marriage with Rajput families, promoted Hindus to high office and allowed new temples."
+        }
+       },
+       {
+        "lines": [
+         "None of them? Not the Hindus, and not the Muslims...",
+         "Then it will die with me. Still, the peace holds.",
+         "Take this. Go and see what my grandson builds."
+        ],
+        "if": [
+         "ask_pandit",
+         "ask_christian",
+         "ask_muslim",
+         "!akbar_done"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "akbar_done"
+         ],
+         "shards": 1,
+         "note": "Akbar's Din-i-Ilahi blended elements of many faiths to end quarrels between Hindus and Muslims. Both rejected it, and it did not outlast him."
+        }
+       },
+       {
+        "lines": [
+         "The tax collector keeps his office to the east. The Rajput prince is camped to the west."
+        ],
+        "if": [
+         "!akbar_mid"
+        ]
+       },
+       {
+        "lines": [
+         "The scholars stand around my carpet. Ask each of them."
+        ],
+        "if": [
+         "!akbar_done"
+        ]
+       },
+       {
+        "lines": [
+         "I sleep three hours a night. There is an empire to run."
+        ]
+       }
+      ]
+     },
+     "2": {
+      "name": "Rajput Prince",
+      "sprite": "rajput",
+      "talk": [
+       {
+        "lines": [
+         "I am a Rajput prince, and a Hindu. My fathers fought the Muslim sultans of Delhi.",
+         "Akbar offers marriage between our houses and high rank in his service. Show me you understand what he is building."
+        ],
+        "if": [
+         "akbar_start",
+         "!rajput_done"
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "cause",
+         "count": 1,
+         "win": {
+          "lines": [
+           "Then my house will ride with the Mughals."
+          ],
+          "do": {
+           "set": [
+            "rajput_done"
+           ],
+           "shards": 1
+          }
+         },
+         "lose": {
+          "lines": [
+           "You do not understand it yet. Think again."
+          ]
+         }
+        }
+       },
+       {
+        "lines": [
+         "We are granted villages for our support. In return we bring cavalry whenever the emperor calls."
+        ]
+       }
+      ]
+     },
+     "3": {
+      "name": "Hindu Scholar",
+      "sprite": "pandit",
+      "talk": [
+       {
+        "lines": [
+         "The emperor ended the ban on new temples, and has told Muslims to respect the cow. For that we honour him.",
+         "But a new religion, invented at court? No. We will keep our own."
+        ],
+        "if": [
+         "akbar_mid",
+         "!ask_pandit"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "ask_pandit"
+         ]
+        }
+       },
+       {
+        "lines": [
+         "Akbar cannot read, yet he has books read aloud to him and forgets nothing."
+        ]
+       }
+      ]
+     },
+     "4": {
+      "name": "Christian Scholar",
+      "sprite": "jesuit",
+      "talk": [
+       {
+        "lines": [
+         "I came from Europe to debate before the emperor. He questions Christians, Muslims and Hindus alike.",
+         "His new creed takes a piece of each faith. It is none of ours, and I doubt it will outlive him."
+        ],
+        "if": [
+         "akbar_mid",
+         "!ask_christian"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "ask_christian"
+         ]
+        }
+       },
+       {
+        "lines": [
+         "I have never met a ruler so curious."
+        ]
+       }
+      ]
+     },
+     "5": {
+      "name": "Muslim Scholar",
+      "sprite": "mullah",
+      "talk": [
+       {
+        "lines": [
+         "He ended the head tax and lets new temples rise. Now this Din-i-Ilahi. Many of us believe he goes too far.",
+         "The faithful will not follow him there."
+        ],
+        "if": [
+         "akbar_mid",
+         "!ask_muslim"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "ask_muslim"
+         ]
+        }
+       },
+       {
+        "lines": [
+         "Earlier Muslim rulers of India all collected the jizya. Akbar is something new."
+        ]
+       }
+      ]
+     },
+     "6": {
+      "name": "Tax Collector",
+      "sprite": "collector",
+      "talk": [
+       {
+        "lines": [
+         "A decree? ...The head tax on unbelievers, ended. Every Muslim ruler before him levied it.",
+         "The Hindu villages will bless his name. Very well. It is done."
+        ],
+        "if": [
+         "akbar_start",
+         "!jizya_done"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "jizya_done"
+         ]
+        }
+       },
+       {
+        "lines": [
+         "Local notables, many of them Hindu, keep their posts as long as they swear loyalty and pay their taxes on time."
+        ]
+       }
+      ]
+     },
+     "7": {
+      "name": "Market Woman",
+      "sprite": "marketwoman",
+      "talk": [
+       {
+        "lines": [
+         "Today the market is for women only! The emperor asked the merchants to set days aside for women kept in purdah.",
+         "Buying? No? Then answer me this instead."
+        ],
+        "if": [
+         "!market_done"
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "vocab",
+         "count": 1,
+         "win": {
+          "lines": [
+           "Clever! Come back on market day."
+          ],
+          "do": {
+           "set": [
+            "market_done"
+           ],
+           "charge": 12,
+           "note": "Purdah was the seclusion of women in their homes. Akbar encouraged merchants to hold special market days for women only."
+          }
+         },
+         "lose": {
+          "lines": [
+           "Wrong! Ask me again."
+          ]
+         }
+        }
+       },
+       {
+        "lines": [
+         "Cotton, spices, brass, sweets. What do you need?"
+        ]
+       }
+      ]
+     },
+     "8": {
+      "name": "Rajput Widow",
+      "sprite": "widow",
+      "talk": [
+       {
+        "lines": [
+         "My husband is dead. His family say a widow of our caste should follow him onto the funeral pyre. They call it sati.",
+         "I do not want to die. They say the emperor has forbidden it. Is that true? Please, ask him."
+        ],
+        "if": [
+         "!sati_start"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "sati_start"
+         ]
+        }
+       },
+       {
+        "lines": [
+         "Under his protection... Then I will live. Thank you."
+        ],
+        "if": [
+         "sati_decree",
+         "!sati_done"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "sati_done"
+         ],
+         "shards": 1,
+         "note": "Akbar prohibited sati, the burning of high-caste Hindu widows, and encouraged widow remarriage. He also discouraged child marriage, though with little effect."
+        }
+       },
+       {
+        "lines": [
+         "Please. Ask the emperor."
+        ],
+        "if": [
+         "!sati_done"
+        ]
+       },
+       {
+        "lines": [
+         "I am learning what it is to have a life of my own."
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "taj": {
+    "name": "Agra, 1650s",
+    "sub": "The Taj Mahal",
+    "ambient": "petals",
+    "birds": {
+     "sprite": "parrot",
+     "n": 4
+    },
+    "enter": {
+     "set": [
+      "seen_taj"
+     ]
+    },
+    "map": [
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "R......................................R",
+     "R...............XXXXXXXXX..............R",
+     "R..C...C...C....XXXXXXXXX....C...C...*.R",
+     "R...............XXXXXXXXX..............R",
+     "R...............XXXXXXXXX..............R",
+     "R...............XXXX$XXXX..............R",
+     "R.........mmmmmmmmmmmmmmmmmmmmm........R",
+     "R.........mmm2mmmmmmmm1mmmm6mmm........R",
+     "R................mmmmmmm...............R",
+     "R....ggggggggg..Cm.lll.mC..ggggggggg...R",
+     "R....ggegggggg...m.lll.m...gggggggggJ..R",
+     "R.......F........m.lll.m.......F.......R",
+     "<mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmR",
+     "<................m.lll.m.w....4........R",
+     "R....ggggggggg..Cm.lll.mC..ggggggggg...R",
+     "R..J.ggggggggg...m.lll.m...ggggggegg...R",
+     "R...........w...Cm.lll.mC..............R",
+     "R...mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm...R",
+     "R.....3.....................5..........R",
+     "R.NNN.......e.......G...............*..R",
+     "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+    ],
+    "scrolls": [
+     "Europeans came to the Muslim empires mainly as traders seeking warehouses and small forts. None of the three empires closely followed the technological changes under way in Europe.",
+     "All three empires weakened in similar ways: rulers raised in palace seclusion, warrior elites keeping revenue for themselves, peasant revolts, and rivals who made better use of gunpowder."
+    ],
+    "exits": {
+     "<": {
+      "to": "agra",
+      "at": ">"
+     }
+    },
+    "items": {
+     "e": {
+      "sprite": "gem",
+      "if": [
+       "gems_start"
+      ],
+      "name": "Found",
+      "text": "A polished green stone, cut for inlay.",
+      "do": {
+       "add": {
+        "gems": 1
+       }
+      }
+     }
+    },
+    "walkers": [
+     {
+      "sprite": "sepoy",
+      "path": [
+       [
+        25,
+        21
+       ],
+       [
+        35,
+        21
+       ]
+      ],
+      "speed": 18,
+      "pause": 1500
+     },
+     {
+      "sprite": "townswoman",
+      "path": [
+       [
+        4,
+        15
+       ],
+       [
+        16,
+        15
+       ]
+      ],
+      "speed": 16
+     },
+     {
+      "sprite": "mason",
+      "path": [
+       [
+        11,
+        9
+       ],
+       [
+        18,
+        9
+       ]
+      ],
+      "speed": 16,
+      "pause": 2000
+     },
+     {
+      "sprite": "townsman",
+      "path": [
+       [
+        35,
+        20
+       ],
+       [
+        23,
+        20
+       ],
+       [
+        23,
+        12
+       ]
+      ],
+      "speed": 17
+     },
+     {
+      "sprite": "cat",
+      "path": [
+       [
+        30,
+        17
+       ],
+       [
+        34,
+        19
+       ],
+       [
+        26,
+        19
+       ]
+      ],
+      "speed": 30,
+      "pause": 2500,
+      "beat": 120
+     }
+    ],
+    "npcs": {
+     "1": {
+      "name": "Shah Jahan",
+      "sprite": "shahjahan",
+      "talk": [
+       {
+        "lines": [
+         "I built this for Mumtaz Mahal, my wife. She lies at its heart.",
+         "My father Jahangir and I added little land to Akbar's empire. We gave it beauty instead: paintings, gardens, marble.",
+         "They say my people have paid dearly for it. Perhaps. Take this shard."
+        ],
+        "if": [
+         "!jahan_done"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "jahan_done"
+         ],
+         "shards": 1,
+         "note": "Under Jahangir and Shah Jahan, Mughal India reached its peak of splendour. But the bureaucracy and army grew bloated and backward, and ordinary people paid heavily for wonders like the Taj Mahal."
+        }
+       },
+       {
+        "lines": [
+         "I planned a second tomb for myself, in black marble, across the river. My sons had other ideas."
+        ]
+       }
+      ]
+     },
+     "2": {
+      "name": "Marble Mason",
+      "sprite": "mason",
+      "talk": [
+       {
+        "lines": [
+         "White marble, and into it we set flowers cut from coloured stone. The Persians cover their domes in tile; we do this.",
+         "I need three more stones for this panel. They were dropped somewhere in the gardens."
+        ],
+        "if": [
+         "!gems_start"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "gems_start"
+         ]
+        }
+       },
+       {
+        "lines": [
+         "Persian domes and arches, and the Hindu love of ornament. Put them together and you get this."
+        ],
+        "if": [
+         "gems>=3",
+         "!gems_done"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "gems_done"
+         ],
+         "shards": 1,
+         "note": "Mughal architecture blended Persian and Hindu traditions: domes, arches and minarets finished in white marble inlaid with semiprecious stones, in place of Persian ceramic tile."
+        }
+       },
+       {
+        "lines": [
+         "Three stones, somewhere in the gardens."
+        ],
+        "if": [
+         "!gems_done"
+        ]
+       },
+       {
+        "lines": [
+         "The pools are there so the marble can see itself."
+        ]
+       }
+      ]
+     },
+     "3": {
+      "name": "Cloth Seller",
+      "sprite": "clothmaker",
+      "talk": [
+       {
+        "lines": [
+         "Our cotton cloth goes to Europe by the shipload. Calico, chintz, muslin: even their words for it are ours.",
+         "Their traders bring little that we want, so they pay in silver."
+        ],
+        "if": [
+         "!cloth_done"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "cloth_done"
+         ],
+         "note": "Indian cotton textiles were in great demand in Europe; calico, chintz, muslin and pajamas are words from this trade. Europeans brought few goods India wanted and paid largely in American silver."
+        }
+       },
+       {
+        "lines": [
+         "Light, washable and cheap. No wonder they want it."
+        ]
+       }
+      ]
+     },
+     "4": {
+      "name": "Francois Bernier",
+      "sprite": "bernier",
+      "wander": 1,
+      "talk": [
+       {
+        "lines": [
+         "Bernier, a traveller from France. Such wealth at this court! Yet the poor live in misery, and the soldiers, for all their numbers, lack discipline.",
+         "In science and invention India has fallen behind Europe, and no one here seems troubled by it.",
+         "Tell me, what follows?"
+        ],
+        "if": [
+         "!bern_done"
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "cause",
+         "count": 1,
+         "win": {
+          "lines": [
+           "Exactly as I would have written it."
+          ],
+          "do": {
+           "set": [
+            "bern_done"
+           ],
+           "shards": 1
+          }
+         },
+         "lose": {
+          "lines": [
+           "Hmm, no. Consider it again."
+          ]
+         }
+        }
+       },
+       {
+        "lines": [
+         "Their armies are vast: elephants, artillery, cavalry without number. But size is not everything."
+        ]
+       }
+      ]
+     },
+     "5": {
+      "name": "Prince Aurangzeb",
+      "sprite": "aurangzeb",
+      "talk": [
+       {
+        "lines": [
+         "I am Aurangzeb, the emperor's son. My father and grandfather neglected the state for their pleasures. I will not.",
+         "I will bring all of India under Mughal rule, and cleanse our faith of Hindu influence. The head tax on unbelievers will return.",
+         "(You have already seen where that road leads.)"
+        ],
+        "if": [
+         "!aur_done"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "aur_done"
+         ],
+         "shards": 1,
+         "note": "Aurangzeb (1658-1707) conquered most of India but drained the treasury. He restored the jizya and limited Hindus at court, undoing Akbar's alliances. Marattas and Sikhs rose against Mughal rule."
+        }
+       },
+       {
+        "lines": [
+         "Duty first. Always."
+        ]
+       }
+      ]
+     },
+     "6": {
+      "name": "Court Chronicler",
+      "sprite": "chronicler",
+      "talk": [
+       {
+        "lines": [
+         "I keep the court's history. In Jahangir's day his wife Nur Jahan ran the empire while he drank, and filled the court with her relatives.",
+         "Mumtaz Mahal also took part in politics. Yet outside the palace life grew harder for women: child marriage spread and seclusion tightened.",
+         "Now, let me test your own memory."
+        ],
+        "if": [
+         "!chron_done"
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "vocab",
+         "count": 1,
+         "win": {
+          "lines": [
+           "I shall write that you answered well."
+          ],
+          "do": {
+           "set": [
+            "chron_done"
+           ],
+           "shards": 1
+          }
+         },
+         "lose": {
+          "lines": [
+           "I shall leave that answer out. Try again."
+          ]
+         }
+        }
+       },
+       {
+        "lines": [
+         "On the audience hall at Delhi it is written: \"If there is paradise on earth, it is here.\""
+        ]
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

@@ -305,7 +305,7 @@ export default class BattleScene extends Phaser.Scene {
     const results = { key: 'Results', data: { summary, cfg: this.cfg } };
     const outro = won && this.cfg.story && this.cfg.chapter.cutscenes && this.cfg.chapter.cutscenes.outro;
     this.time.delayedCall(1900, () => {
-      if (outro) this.scene.start('Cutscene', { shots: outro, next: results });
+      if (outro) this.scene.start('Cutscene', { shots: outro, music: this.cfg.chapter.storyMusic, next: results });
       else this.scene.start(results.key, results.data);
     });
   }

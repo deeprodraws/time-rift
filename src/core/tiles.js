@@ -13,6 +13,13 @@
 //   n  torii gate (walk through the middle; put [ and ] either side for the pillars)
 //   Y  pagoda, U  great Buddha, V  ship  (three tiles wide: put X either side)
 //   X  nothing drawn, but blocks walking
+// The Islamic world (Chapter 15):
+//   m  marble   f  brick and blue tile   s  red sandstone   a  carpet   g  flower bed   d  dry steppe
+//   l  garden pool *
+//   H R i  walls (grey stone, red sandstone, tiled brick)   j  arched gate   O  dome on a wall   |  minaret
+//   Q  date palm   C  cypress   J  rose bush   F  fountain   N  bazaar stall   t  tent
+//   Z "  red / green army standard     y  war galley (three wide: put X either side)
+//   &  great Ottoman mosque   %  blue Persian mosque   $  Taj Mahal  (seven wide, five tall: surround with X)
 //
 // Any other character is an entity that WorldScene places (people, items, exits).
 // Things and entities stand on the ground type found to their left in the row.
@@ -23,9 +30,9 @@
 
 export const TILE = 16;
 
-const GROUNDS = new Set(['.', ',', ':', '_', 'v', 'r', '=', '~', 'z']);
-const SOLID = new Set(['~', 'z', 'T', 'S', 'P', 'B', 'M', 'K', 'o', 'L', 'b', 'h', 'W', 'E', '#', 'I', '^', 'A', 'Y', 'U', 'V', 'X', '[', ']']);
-const THINGS = new Set(['T', 'S', 'P', 'B', 'M', 'K', 'o', 'L', 'b', 'h', 'W', 'E', '#', 'I', 'D', '^', 'A', 'n', 'Y', 'U', 'V']);
+const GROUNDS = new Set(['.', ',', ':', '_', 'v', 'r', '=', '~', 'z', 'm', 's', 'a', 'g', 'd', 'l', 'f']);
+const SOLID = new Set(['~', 'z', 'T', 'S', 'P', 'B', 'M', 'K', 'o', 'L', 'b', 'h', 'W', 'E', '#', 'I', '^', 'A', 'Y', 'U', 'V', 'X', '[', ']', 'l', 'F', 'Q', 'C', 'J', 'H', 'R', 'i', 'j', 'O', 'N', 't', 'y', '&', '%', '$', '|', 'Z', '"']);
+const THINGS = new Set(['T', 'S', 'P', 'B', 'M', 'K', 'o', 'L', 'b', 'h', 'W', 'E', '#', 'I', 'D', '^', 'A', 'n', 'Y', 'U', 'V', 'F', 'Q', 'C', 'J', 'H', 'R', 'i', 'j', 'O', 'N', 't', 'y', '&', '%', '$', '|', 'Z', '"']);
 export const TILE_CHARS = new Set([...GROUNDS, ...SOLID, ...THINGS]);
 
 export const isBlocked = ch => SOLID.has(ch);
@@ -41,7 +48,7 @@ function groundAt(rows, tx, ty) {
   if (!row) return '.';
   const ch = row[tx];
   if (GROUNDS.has(ch)) return ch;
-  if (ch === 'V') return '~';
+  if (ch === 'V' || ch === 'y') return '~';
   if (ch === 'o') return 'z';
   if (ch === '#' || ch === 'I' || ch === 'D' || ch === '^' || ch === 'A' || ch === 'M' || ch === 'E') return '.';
   for (let x = tx - 1; x >= 0; x--) if (GROUNDS.has(row[x])) return row[x] === '=' ? '~' : row[x];
@@ -82,6 +89,64 @@ function paintGround(c, g, px, py, tx, ty, nb, f) {
   };
 
   switch (g) {
+    case 'm': {   // cream marble with inlaid diamonds
+      R('#e9e1cf', 0, 0, 16, 16);
+      for (let y = 0; y < 16; y += 8) for (let x = 0; x < 16; x += 8) {
+        R((x + y) % 16 ? '#f3ecdc' : '#e2d8c2', x, y, 8, 8); R('#cfc3a8', x, y + 7, 8, 1); R('#cfc3a8', x + 7, y, 1, 8);
+      }
+      R('#3f86b5', 7, 7, 2, 2); R('#c79a2e', 7, 6, 2, 1); R('#c79a2e', 7, 9, 2, 1); R('#c79a2e', 6, 7, 1, 2); R('#c79a2e', 9, 7, 1, 2);
+      break;
+    }
+    case 'f': {   // brick paving set with turquoise tiles
+      R('#cdb089', 0, 0, 16, 16);
+      for (let y = 0; y < 16; y += 4) { R('#b3966f', 0, y + 3, 16, 1); for (let x = (y % 8 ? 4 : 0); x < 16; x += 8) R('#b3966f', x, y, 1, 3); }
+      if ((tx + ty) % 2 === 0) { R('#2f8fb8', 6, 5, 4, 4); R('#8fd0ee', 7, 6, 2, 1); R('#f4d03f', 7, 7, 1, 1); }
+      dots(['#dcc29c'], 4, 5);
+      break;
+    }
+    case 's': {   // red sandstone flags
+      R('#b9654a', 0, 0, 16, 16);
+      for (let y = 0; y < 16; y += 8) for (let x = 0; x < 16; x += 8) {
+        R(rnd(tx * 2 + x, ty * 2 + y, 9) < 0.5 ? '#c27156' : '#b05c42', x, y, 8, 8); R('#8f4530', x, y + 7, 8, 1); R('#8f4530', x + 7, y, 1, 8);
+      }
+      dots(['#d08469'], 3, 7);
+      break;
+    }
+    case 'a': {   // carpet
+      R('#a8262e', 0, 0, 16, 16);
+      R('#c8444a', 2, 2, 12, 12); R('#a8262e', 4, 4, 8, 8); R('#e8b84a', 7, 7, 2, 2); R('#2a4f7a', 5, 5, 2, 2); R('#2a4f7a', 9, 5, 2, 2); R('#2a4f7a', 5, 9, 2, 2); R('#2a4f7a', 9, 9, 2, 2);
+      if (nb.u !== 'a') { R('#e8b84a', 0, 0, 16, 1); for (let x = 1; x < 16; x += 3) R('#f4ead0', x, 1, 1, 1); }
+      if (nb.d !== 'a') { R('#e8b84a', 0, 15, 16, 1); for (let x = 1; x < 16; x += 3) R('#f4ead0', x, 14, 1, 1); }
+      if (nb.l !== 'a') R('#e8b84a', 0, 0, 1, 16);
+      if (nb.r !== 'a') R('#e8b84a', 15, 0, 1, 16);
+      break;
+    }
+    case 'g': {   // flower bed
+      R(GRASS[(tx + ty) % 2], 0, 0, 16, 16);
+      dots([GRASS_D], 6, 3);
+      const fl = ['#e8455a', '#f4d03f', '#ffffff', '#f08fb0', '#e8802e'];
+      for (let i = 0; i < 7; i++) {
+        const x = 1 + Math.floor(rnd(tx, ty, 40 + i) * 13), y = 2 + Math.floor(rnd(tx, ty, 60 + i) * 12);
+        R('#2f7a3c', x, y + 1, 1, 2); R(fl[(i + tx + ty) % 5], x - (f && i % 2 ? 1 : 0), y, 2, 2);
+      }
+      break;
+    }
+    case 'd': {   // dry steppe
+      R((tx + ty) % 2 ? '#bfa46a' : '#c4a970', 0, 0, 16, 16);
+      dots(['#a88f58', '#d3ba82'], 8, 11);
+      if (rnd(tx, ty, 5) < 0.3) { const x = 2 + Math.floor(rnd(tx, ty, 6) * 10), y = 4 + Math.floor(rnd(tx, ty, 7) * 8); R('#8a8a4a', x, y, 1, 3); R('#9c9c52', x + 1, y + 1, 1, 2); R('#8a8a4a', x + 2, y, 1, 3); }
+      break;
+    }
+    case 'l': {   // garden pool with a stone rim
+      R('#3fb5c4', 0, 0, 16, 16);
+      R('#6fd0d8', 0, 0, 16, 3);
+      for (let i = 0; i < 3; i++) R('#bff0f0', (Math.floor(rnd(tx, ty, 20 + i) * 12) + f * 3) % 13, 4 + i * 4, 3, 1);
+      if (nb.u !== 'l') { R('#e9e1cf', 0, 0, 16, 3); R('#b8ae96', 0, 3, 16, 1); }
+      if (nb.d !== 'l') { R('#e9e1cf', 0, 13, 16, 3); R('#cfc3a8', 0, 13, 16, 1); }
+      if (nb.l !== 'l') { R('#e9e1cf', 0, 0, 3, 16); R('#b8ae96', 3, 3, 1, 10); }
+      if (nb.r !== 'l') { R('#e9e1cf', 13, 0, 3, 16); R('#cfc3a8', 12, 3, 1, 10); }
+      break;
+    }
     case ',':
       R('#d8bd8e', 0, 0, 16, 16);
       dots(['#c6a877', '#e8d3aa'], 7, 0, 2);
@@ -194,7 +259,192 @@ function canopy(R, tx, ty, top, widths, cols) {
 
 const BLOSSOM = [8, 12, 16, 18, 20, 20, 20, 20, 20, 18, 18, 16, 14, 10, 6];
 
-function paintThing(ch, R, tx, ty, nb) {
+
+// ---------- the Islamic world: walls, gardens and great buildings ----------
+
+const WALLS = {
+  H: { a: '#dcd6c8', d: '#b9b2a2', l: '#efeadf', line: '#948d7e', cap: '#8b93a3', capL: '#b7bfcc', capD: '#69717f' },
+  R: { a: '#b5523a', d: '#8f3a28', l: '#cf6b4f', line: '#6f2a1c', cap: '#f1ebe0', capL: '#ffffff', capD: '#cfc7b8' },
+  i: { a: '#cba672', d: '#a98452', l: '#dfc091', line: '#86663c', cap: '#27a3b8', capL: '#7fe0e6', capD: '#17708a' }
+};
+const wallOf = (ch, nb) => WALLS[ch] || WALLS[nb.lc] || WALLS[nb.rc] || WALLS[nb.uc] || WALLS.H;
+
+// A dome sitting on baseY, centred on cx. bulge > 0 gives the onion shape.
+function dome(R, cx, baseY, r, p, bulge = 0) {
+  for (let y = 0; y <= r; y++) {
+    let w = Math.round(Math.sqrt(r * r - y * y));
+    if (bulge && y < r * 0.45) w = Math.round(w * (0.86 + 0.14 * (y / (r * 0.45))) + bulge * Math.sin((y / (r * 0.45)) * Math.PI) * 0.5);
+    if (w < 1) w = 1;
+    R(p.cap, cx - w, baseY - y, w * 2, 1);
+    R(p.capL, cx - w + 1, baseY - y, Math.max(1, Math.round(w * 0.35)), 1);
+    R(p.capD, cx + Math.round(w * 0.45), baseY - y, w - Math.round(w * 0.45), 1);
+  }
+  R('#e8b84a', cx - 1, baseY - r - 4, 2, 4); R('#e8b84a', cx - 2, baseY - r - 2, 4, 1);
+}
+
+function minaret(R, x, topY, baseY, p, wide = 4) {
+  R(p.a, x, topY + 8, wide, baseY - topY - 8); R(p.d, x + wide - 1, topY + 8, 1, baseY - topY - 8); R(p.l, x, topY + 8, 1, baseY - topY - 8);
+  const h = baseY - topY;
+  [0.3, 0.62].forEach(k => { const y = Math.round(topY + 8 + h * k); R(p.d, x - 1, y, wide + 2, 2); R(p.l, x - 1, y, wide + 2, 1); });
+  for (let i = 0; i < 8; i++) { const w = Math.max(1, Math.round(wide * (i + 1) / 8)); R(i < 3 ? p.capL : p.cap, x + Math.floor((wide - w) / 2), topY + i, w, 1); }
+  R('#e8b84a', x + Math.floor(wide / 2) - (wide % 2 ? 0 : 1), topY - 3, wide % 2 ? 1 : 2, 3);
+}
+
+// A pointed arch recess: wide at the bottom, closing to a point.
+function arch(R, x, y, w, h, col, edge) {
+  const rise = Math.min(h, Math.ceil(w / 2) + 1);
+  for (let i = 0; i < rise; i++) { const inset = Math.round((w / 2) * Math.pow(1 - i / rise, 1.6)); if (edge) R(edge, x + inset - 1, y + i, w - inset * 2 + 2, 1); R(col, x + inset, y + i, w - inset * 2, 1); }
+  if (edge) R(edge, x - 1, y + rise, w + 2, h - rise);
+  R(col, x, y + rise, w, h - rise);
+}
+
+function paintThing2(ch, R, tx, ty, nb, f) {
+  switch (ch) {
+    case 'H': case 'R': case 'i': case 'j': case 'O': {
+      const p = wallOf(ch, nb);
+      const isWall = c => 'HRijO'.includes(c);
+      const top = !isWall(nb.uc), bottom = !isWall(nb.dc);
+      R(p.a, 0, 0, 16, 16);
+      for (let y = 3; y < 16; y += 4) { R(p.d, 0, y, 16, 1); for (let x = ((y >> 2) % 2 ? 4 : 0) + (tx % 2 ? 2 : 0); x < 16; x += 8) R(p.d, x, y - 3, 1, 3); }
+      R(p.l, 0, 0, 16, 1);
+      if (ch === 'i' || p === WALLS.i) { R(p.cap, 0, 1, 16, 3); for (let x = 1; x < 16; x += 4) { R(p.capL, x, 2, 2, 1); R('#f4d03f', x + 2, 2, 1, 1); } }
+      if (p === WALLS.R) { R(p.cap, 0, 1, 16, 1); }
+      if (bottom) {
+        if (ch === 'j') {
+          arch(R, 2, -8, 12, 24, '#2a1c18', p.cap); R('#6b4630', 3, 2, 10, 14); R('#4a3226', 8, 2, 1, 14); R('#e8b84a', 6, 9, 1, 2); R('#e8b84a', 10, 9, 1, 2);
+        } else {
+          arch(R, 4, 4, 8, 12, p.line, null); arch(R, 5, 5, 6, 11, p.d, null);
+          if ((tx + ty) % 3 === 0) { R('#3a2a22', 6, 8, 4, 5); R(f ? '#ffd27a' : '#f0b050', 7, 9, 2, 3); }
+        }
+        R('rgba(0,0,0,0.25)', 0, 15, 16, 1);
+      }
+      if (top) {
+        R(p.l, 0, -3, 16, 3); R(p.d, 0, -1, 16, 1);
+        for (let x = 0; x < 16; x += 6) { R(p.a, x, -7, 4, 4); R(p.l, x, -7, 4, 1); R(p.d, x + 3, -6, 1, 3); }
+      }
+      if (ch === 'O') dome(R, 8, -3, 10, p, p === WALLS.H ? 0 : 3);
+      return true;
+    }
+    case '|': { const p = wallOf(ch, nb); R('rgba(0,0,0,0.18)', 3, 13, 11, 3); minaret(R, 6, -44, 15, p, 5); return true; }
+    case 'Q': {   // date palm
+      R('rgba(0,0,0,0.16)', 3, 13, 11, 2);
+      for (let i = 0; i < 9; i++) { R(i % 2 ? '#8a6a44' : '#7a5a38', 7 + (i > 5 ? 1 : 0), 13 - i * 3, 3, 3); R('#5e4429', 9 + (i > 5 ? 1 : 0), 13 - i * 3, 1, 3); }
+      const sway = f ? 1 : 0;
+      [[-1, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [1, 1]].forEach(([sx, k], n) => {
+        for (let i = 1; i < 11; i++) {
+          const x = 9 + sx * i + (sx > 0 ? 0 : -1), y = -16 + Math.round(i * i * (0.05 + (k + 1) * 0.045)) + (i > 6 ? sway * (n % 2 ? 1 : -1) : 0);
+          R(n % 2 ? '#3f8f4a' : '#2f7a3c', x, y, 2, 2); R('#59ad5f', x, y, 1, 1);
+        }
+      });
+      R('#2f7a3c', 7, -18, 4, 3); R('#c9792a', 7, -13, 2, 2); R('#c9792a', 10, -13, 2, 2);
+      return true;
+    }
+    case 'C': {   // cypress
+      R('rgba(0,0,0,0.16)', 4, 13, 9, 2); R(WOOD_D, 7, 11, 2, 4);
+      [1, 2, 3, 3, 4, 4, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 5, 5, 5, 4, 4, 3, 3].forEach((w, i) => {
+        const y = -12 + i, x0 = 8 - Math.floor(w / 2);
+        R('#24552f', x0, y, w, 1); if (w > 2) R('#356f3f', x0, y, Math.ceil(w / 3), 1); if (w > 3) R('#173d20', x0 + w - 1, y, 1, 1);
+      });
+      return true;
+    }
+    case 'J': {   // rose bush
+      R('rgba(0,0,0,0.14)', 2, 13, 12, 2); R('#2f7a3c', 2, 5, 12, 9); R('#3f8f4a', 3, 4, 10, 2); R('#24552f', 2, 12, 12, 2);
+      [[4, 6], [9, 5], [11, 9], [6, 10], [3, 9]].forEach(([x, y], i) => { R(i % 2 ? '#e8455a' : '#f08fb0', x, y, 2, 2); R('#ffd0dc', x, y, 1, 1); });
+      return true;
+    }
+    case 'F': {   // fountain
+      R('rgba(0,0,0,0.16)', 0, 13, 16, 3);
+      R('#d6cdb8', 1, 7, 14, 8); R('#efe8d8', 1, 7, 14, 2); R('#b8ae96', 1, 13, 14, 2); R('#3fb5c4', 3, 8, 10, 3); R('#8fe0e6', 4, 8, 4, 1);
+      R('#d6cdb8', 7, 2, 2, 6); R('#efe8d8', 5, 2, 6, 2); R('#3fb5c4', 6, 1, 4, 1);
+      const j = f ? 1 : 0;
+      R('#dff7f8', 7, -3 - j, 2, 4 + j); R('#bff0f0', 5 - j, 0, 1, 5); R('#bff0f0', 10 + j, 0, 1, 5); R('#dff7f8', 4 - j, 5, 1, 2); R('#dff7f8', 11 + j, 5, 1, 2);
+      return true;
+    }
+    case 'N': {   // bazaar stall under a striped awning
+      const cols = [['#c8262c', '#f4ead0'], ['#2a6f9a', '#f4ead0'], ['#e8a02e', '#7a2f3a'], ['#2f7a5a', '#f4d03f']][(tx * 3 + ty) % 4];
+      R('rgba(0,0,0,0.18)', 0, 13, 16, 3);
+      R('#6b4630', 1, -6, 1, 20); R('#6b4630', 14, -6, 1, 20);
+      R('#8a5a36', 1, 7, 14, 7); R('#6b4630', 1, 12, 14, 2); R('#a87048', 1, 7, 14, 1);
+      const goods = ['#e8802e', '#f4d03f', '#b8242c', '#3f86b5', '#f4f1e8', '#7a4a2a'];
+      for (let i = 0; i < 4; i++) { const g = goods[(tx + i * 2 + ty) % 6]; R(g, 2 + i * 3, 4, 3, 3); R('rgba(255,255,255,0.35)', 2 + i * 3, 4, 1, 1); }
+      for (let x = 0; x < 16; x += 4) { R(cols[(x >> 2) % 2], x, -9, 4, 6); R(cols[(x >> 2) % 2], x, -3, 4, f && (x >> 2) % 2 ? 2 : 1); }
+      R('rgba(0,0,0,0.2)', 0, -4, 16, 1); R('rgba(255,255,255,0.25)', 0, -9, 16, 1);
+      return true;
+    }
+    case 't': {   // campaign tent
+      const c1 = (tx + ty) % 2 ? '#c8262c' : '#2a6f9a';
+      R('rgba(0,0,0,0.18)', -2, 13, 20, 3);
+      for (let i = 0; i < 12; i++) { const w = 2 + i * 1.5; R(i % 4 < 2 ? '#f1e6d0' : c1, Math.round(8 - w / 2), -10 + i, Math.round(w), 1); }
+      R('#f1e6d0', -2, 2, 20, 12); for (let x = -2; x < 18; x += 5) R(c1, x, 2, 2, 12); R('#d8ccb2', -2, 12, 20, 2); R('#3a2a22', 6, 5, 4, 9);
+      R('#6b4630', 8, -14, 1, 4); R(c1, 9, -14 + (f ? 1 : 0), 4, 2);
+      return true;
+    }
+    case 'Z': case '"': {   // army standard: red (Z) or green (")
+      const c = ch === 'Z' ? '#c8262c' : '#2f8f4a';
+      R('rgba(0,0,0,0.16)', 5, 13, 6, 2); R('#6b4630', 7, -16, 2, 30); R('#e8b84a', 6, -18, 4, 2);
+      const w = f ? 9 : 10;
+      R(c, 9, -15, w, 8); R('rgba(0,0,0,0.2)', 9, -9, w, 2); R('#f4ead0', 12, -13, 3, 3); R(c, 13, -13, 2, 2); R(c, 9 + w, -14 + (f ? 1 : 0), 2, 5);
+      return true;
+    }
+    case 'y': {   // war galley (three tiles wide)
+      const b = f ? 1 : 0;
+      R('#5a3d24', -14, 5 + b, 44, 6); R('#3a2718', -12, 10 + b, 40, 2); R('#7a5636', -14, 5 + b, 44, 1); R('#5a3d24', 28, 2 + b, 5, 4); R('#e8b84a', 32, 1 + b, 2, 2);
+      for (let x = -11; x < 26; x += 4) { R('#c9b48a', x + (f ? 1 : 0), 11 + b, 1, 4); }
+      R('#6b4630', 7, -22 + b, 2, 28);
+      for (let i = 0; i < 16; i++) { const w = 4 + i * 1.4; R(i % 6 < 3 ? '#f1e6d0' : '#c8262c', Math.round(8 - w * 0.25), -20 + i + b, Math.round(w), 1); }
+      R('#c8262c', 9, -25 + b, 5 - b, 3);
+      return true;
+    }
+    case '&': {   // great Ottoman mosque: lead domes, pencil minarets
+      const p = WALLS.H;
+      R('rgba(0,0,0,0.2)', -48, 13, 112, 3);
+      minaret(R, -47, -70, 15, p, 4); minaret(R, 59, -70, 15, p, 4); minaret(R, -33, -52, 0, p, 3); minaret(R, 46, -52, 0, p, 3);
+      R(p.a, -40, -14, 96, 30); R(p.l, -40, -14, 96, 2); R(p.d, 40, -14, 16, 30);
+      for (let x = -37; x < 54; x += 13) { arch(R, x, -2, 9, 18, p.line, null); arch(R, x + 1, -1, 7, 17, '#4a4658', null); R('#f0c060', x + 3, 6, 3, 5); }
+      R(p.a, -26, -30, 68, 16); R(p.l, -26, -30, 68, 2); R(p.d, 30, -30, 12, 16);
+      for (let x = -22; x < 38; x += 8) R('#4a4658', x, -25, 3, 6);
+      dome(R, -30, -14, 9, p); dome(R, 46, -14, 9, p); dome(R, -14, -30, 9, p); dome(R, 30, -30, 9, p);
+      R(p.d, -10, -38, 36, 8); R(p.l, -10, -38, 36, 1); for (let x = -8; x < 26; x += 5) R('#4a4658', x, -36, 2, 4);
+      dome(R, 8, -38, 19, p);
+      arch(R, 2, -2, 12, 18, p.cap, null); arch(R, 4, 1, 8, 15, '#2a1c18', null);
+      return true;
+    }
+    case '%': {   // Persian mosque: blue-tiled portal and turquoise dome
+      const p = WALLS.i, blue = '#2f7fb8', bl = '#5aa9dc', bd = '#1f5a86';
+      R('rgba(0,0,0,0.2)', -42, 13, 100, 3);
+      dome(R, 8, -40, 20, p, 5);
+      for (let y = -56; y < -40; y += 5) for (let x = -8; x < 26; x += 5) R('#f4d03f', x + ((y / 5) % 2 ? 2 : 0), y, 1, 1);
+      R(blue, -6, -44, 28, 6); R(bl, -6, -44, 28, 1); for (let x = -5; x < 22; x += 3) R('#f4f1e8', x, -41, 1, 2);
+      R(p.a, -40, -12, 96, 28); R(p.l, -40, -12, 96, 1); R(p.cap, -40, -10, 96, 3); for (let x = -39; x < 56; x += 4) R(p.capL, x, -9, 2, 1);
+      for (let x = -37; x < 54; x += 12) { if (x > -18 && x < 26) continue; arch(R, x, -3, 9, 19, bd, null); arch(R, x + 1, -2, 7, 18, '#2a2440', null); }
+      minaret(R, -20, -62, -34, { a: blue, d: bd, l: bl, cap: p.cap, capL: p.capL }, 4); minaret(R, 32, -62, -34, { a: blue, d: bd, l: bl, cap: p.cap, capL: p.capL }, 4);
+      R(blue, -16, -38, 48, 54); R(bl, -16, -38, 48, 2); R(bd, 28, -38, 4, 54); R('#f4d03f', -16, -36, 48, 1);
+      for (let y = -33; y < 14; y += 4) for (let x = -14; x < 30; x += 4) { R((x + y) % 8 ? bl : '#8fe0e6', x, y, 2, 2); if ((x + y) % 12 === 0) R('#f4d03f', x + 1, y + 1, 1, 1); }
+      arch(R, -6, -28, 28, 44, '#f4d03f', null); arch(R, -5, -27, 26, 43, bd, null); arch(R, -2, -22, 20, 38, '#141c38', null);
+      for (let i = 0; i < 5; i++) R('#2a3a6a', 0 + i * 4, -6 - (i % 2) * 3, 3, 2);
+      R('#6b4630', 3, 0, 10, 16); R('#4a3226', 8, 0, 1, 16);
+      return true;
+    }
+    case '$': {   // the Taj Mahal
+      const p = { a: '#f6f3ec', d: '#d5d0c4', l: '#ffffff', line: '#b3ad9f', cap: '#f6f3ec', capL: '#ffffff', capD: '#cfc9bc' };
+      R('rgba(0,0,0,0.2)', -58, 14, 132, 2);
+      [-56, 66].forEach(x => minaret(R, x, -52, 4, p, 5)); [-40, 51].forEach(x => minaret(R, x, -40, 4, p, 4));
+      R(p.a, -60, 4, 136, 12); R(p.l, -60, 4, 136, 2); R(p.d, -60, 13, 136, 3); for (let x = -56; x < 74; x += 9) arch(R, x, 7, 5, 6, p.line, null);
+      dome(R, 8, -40, 17, p, 6); R(p.a, -6, -42, 28, 6); R(p.d, 16, -42, 6, 6); R(p.l, -6, -42, 28, 1);
+      dome(R, -15, -34, 6, p, 2); dome(R, 31, -34, 6, p, 2); R(p.d, -19, -34, 8, 4); R(p.d, 27, -34, 8, 4);
+      R(p.a, -26, -30, 68, 34); R(p.l, -26, -30, 68, 2); R(p.d, 34, -30, 8, 34); R(p.d, -26, 2, 68, 2);
+      arch(R, -2, -24, 20, 28, p.line, null); arch(R, 0, -22, 16, 26, '#8f8a9a', null); arch(R, 3, -16, 10, 20, '#3a3648', null);
+      [[-22, -24], [-22, -8], [26, -24], [26, -8]].forEach(([x, y]) => { arch(R, x, y, 12, 12, p.line, null); arch(R, x + 2, y + 2, 8, 10, '#8f8a9a', null); });
+      for (let x = -24; x < 40; x += 6) R('#c79a2e', x, -27, 2, 1);
+      R('#e8455a', -1, -26, 1, 1); R('#2fa66a', 17, -26, 1, 1);
+      return true;
+    }
+  }
+  return false;
+}
+
+function paintThing(ch, R, tx, ty, nb, f) {
+  if (paintThing2(ch, R, tx, ty, nb, f)) return;
   switch (ch) {
     case 'T': {
       R('rgba(0,0,0,0.16)', 3, 13, 11, 2);
@@ -405,7 +655,7 @@ export function paintMap(scene, key, rows) {
         // Walls and roofs next to a tile should not grow grass into it.
         [['u', 0, -1], ['d', 0, 1], ['l', -1, 0], ['r', 1, 0]].forEach(([k, dx, dy]) => {
           const n = raw(tx + dx, ty + dy);
-          if (n === '#' || n === 'I' || n === 'D' || n === '^' || n === 'A' || n === 'E') nb[k] = 'x';
+          if ('#ID^AEHRijO'.includes(n)) nb[k] = 'x';
         });
         paintGround(c, gAt(tx, ty), tx * TILE, ty * TILE, tx, ty, nb, f);
       }
@@ -423,7 +673,7 @@ export function paintMap(scene, key, rows) {
             if (rh > upper) { c.fillStyle = col; c.fillRect(px + x, py, rw, rh - upper); }
           } else { c.fillStyle = col; c.fillRect(px + x, py + y, rw, rh); }
         };
-        paintThing(ch, R, tx, ty, { uc: raw(tx, ty - 1), dc: raw(tx, ty + 1), lc: raw(tx - 1, ty), rc: raw(tx + 1, ty) });
+        paintThing(ch, R, tx, ty, { uc: raw(tx, ty - 1), dc: raw(tx, ty + 1), lc: raw(tx - 1, ty), rc: raw(tx + 1, ty) }, f);
       }
     }
     tex.refresh();

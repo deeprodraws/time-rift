@@ -46,6 +46,8 @@ export default class WorldScene extends Phaser.Scene {
     this.chapter = chapter;
     this.world = world;
     this.need = world.shardsNeeded || 5;
+    this.Z = world.zoom || 1.5;                 // how far the map is zoomed in
+    this.VW = W / this.Z; this.VH = H / this.Z;
     this.quiz = null;
     this.overlay = null;      // journal or the continue / start over prompt
     this.invuln = 0;
@@ -54,6 +56,7 @@ export default class WorldScene extends Phaser.Scene {
     this.layer = this.topLayer = this.ground = this.banner = null;   // the scene object is reused between visits
     this.deck = new QuestionDeck(chapter.vocab);
     this.myCls = this.cfg.players.find(p => p.id === this.cfg.localPlayerId).cls;
+    this.heroKey = this.textures.exists('hero_' + this.myCls) ? 'hero_' + this.myCls : this.myCls;
 
     const saved = this.cfg.fresh ? null : loadSave(chapter.id);
     this.state = saved || { area: world.start, x: null, y: null, flags: {}, taken: {}, shards: 0, charge: 0, notes: [] };
@@ -83,7 +86,7 @@ export default class WorldScene extends Phaser.Scene {
     this.time.addEvent({ delay: 4000, loop: true, callback: () => this.save() });
     this.events.once('shutdown', () => { if (!this.leaving) this.save(); });
 
-    music.play('world');
+    music.play(world.music || 'world');
     this.cameras.main.fadeIn(400, 0, 0, 0);
     this.enterArea(this.state.area, saved && saved.x != null ? { x: saved.x, y: saved.y } : null);
     if (saved) this.askContinue();
@@ -121,9 +124,10 @@ export default class WorldScene extends Phaser.Scene {
     if (act.shards) {
       s.shards += act.shards;
       sfx.play('pickup');
-      burst(this, this.px - this.camX, this.py - 10 - this.camY, 0x7df0ff, 12, 30);
-      floatText(this, this.px - this.camX, this.py - 22 - this.camY, `Time shard +${act.shards}`, '#7df0ff');
+      burst(this, this.sx(this.px), this.sy(this.py - 10), 0x7df0ff, 12, 30);
+      floatText(this, this.sx(this.px), this.sy(this.py - 22), `Time shard +${act.shards}`, '#7df0ff');
     }
+    if (act.fx) { this.cameras.main.shake(900, 0.008); this.cameras.main.flash(300, 255, 236, 190); sfx.play('phase'); }
     if (act.charge) s.charge = Math.min(COMBO_CAP, s.charge + act.charge);
     this.refresh();
     this.save();
@@ -141,14 +145,15 @@ export default class WorldScene extends Phaser.Scene {
 
     // Map: pre-painted pictures inside layers we slide around as the "camera".
     this.map = paintMap(this, 'worldmap', this.rows);
-    this.layer = this.add.container(0, 0);
+    this.layer = this.add.container(0, 0).setScale(this.Z);
     this.ground = this.add.image(0, 0, 'worldmap').setOrigin(0);
     this.layer.add(this.ground);
-    this.topLayer = this.add.container(0, 0).setDepth(50);
+    this.topLayer = this.add.container(0, 0).setDepth(50).setScale(this.Z);
     this.topLayer.add(this.add.image(0, 0, 'worldmap_top').setOrigin(0));
     this.waterFrame = 0;
 
     this.npcs = [];
+    this.walkers = [];
     this.shards = [];
     this.wisps = [];
     this.items = [];
@@ -187,9 +192,8 @@ export default class WorldScene extends Phaser.Scene {
         } else if (area.npcs && area.npcs[ch]) {
           const def = area.npcs[ch];
           const img = this.add.image(x, y, this.textures.exists(def.sprite) ? def.sprite : 'healer').setOrigin(0.5, 1);
-          const mark = txt(this, x, y - 30, '!', { ox: 0.5, color: '#ffd75e', title: true });
-          this.tweens.add({ targets: mark, y: y - 33, duration: 450, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
-          const npc = { def, img, mark, x, y };
+          const mark = txt(this, x, y - 34, '!', { ox: 0.5, color: '#ffd75e', title: true });
+          const npc = { def, img, mark, x, y, home: { x, y }, wait: rand(500, 2500), goal: null, t: 0 };
           img.setInteractive({ useHandCursor: true }).on('pointerdown', () => { if (this.near(npc, 34)) this.talk(npc); });
           this.npcs.push(npc);
           this.layer.add(img);
@@ -231,13 +235,22 @@ export default class WorldScene extends Phaser.Scene {
     this.exitArmed = false;
     this.gateArmed = false;
     this.walkT = 0;
-    this.player = this.add.image(this.px, this.py, this.myCls).setOrigin(0.5, 1);
+    this.player = this.add.image(this.px, this.py, this.heroKey).setOrigin(0.5, 1);
     this.layer.add(this.player);
+
+    // People and animals who just go about their day along a path.
+    (area.walkers || []).forEach((def, i) => {
+      const pts = def.path.map(([tx, ty]) => ({ x: tx * TILE + 8, y: ty * TILE + 14 }));
+      const img = this.add.image(pts[0].x, pts[0].y, def.sprite).setOrigin(0.5, 1);
+      this.layer.add(img);
+      this.walkers.push({ def, img, pts, x: pts[0].x, y: pts[0].y, to: 1, dir: 1, wait: i * 400, t: i * 90 });
+    });
 
     this.areaText.setText(area.name);
     const tint = area.tint || [0, 0];
     this.tintRect.setFillStyle(tint[0], tint[1]);
     this.buildAmbient(area.ambient);
+    this.buildBirds(area.birds);
     this.refresh();
     this.moveCamera();
     this.showBanner(area);
@@ -259,11 +272,13 @@ export default class WorldScene extends Phaser.Scene {
     this.ambient.removeAll(true);
     this.motes = [];
     this.ambientKind = kind;
-    const n = { petals: 26, leaves: 18, rain: 46, fireflies: 14 }[kind] || 0;
+    const n = { petals: 26, leaves: 18, rain: 46, fireflies: 14, dust: 26, smoke: 18 }[kind] || 0;
     for (let i = 0; i < n; i++) {
       const m = { x: rand(0, W), y: rand(16, H - 16), ph: rand(0, 6.28) };
       if (kind === 'rain') { m.img = this.add.rectangle(0, 0, 1, 4 + (i % 3) * 2, 0xd6e8f6, 0.6); m.vx = -70; m.vy = rand(240, 300); }
       else if (kind === 'fireflies') { m.img = this.add.rectangle(0, 0, 1, 1, 0xfff3a0); m.vx = rand(-6, 6); m.vy = rand(-5, 5); }
+      else if (kind === 'dust') { m.img = this.add.rectangle(0, 0, i % 4 ? 1 : 2, 1, [0xe9d7a8, 0xd3ba82, 0xf6ead0][i % 3], 0.8); m.vx = rand(-46, -20); m.vy = rand(-3, 5); }
+      else if (kind === 'smoke') { m.img = this.add.rectangle(0, 0, 3 + (i % 3) * 2, 3 + (i % 2) * 2, [0xd8d8d8, 0xb0b0b0, 0xf0e8d0][i % 3], 0.22); m.vx = rand(-16, -5); m.vy = rand(-16, -6); }
       else {
         const cols = kind === 'petals' ? [0xffd9e6, 0xf4a9c6, 0xffffff] : [0xf39a48, 0xd9532b, 0xe8b84a];
         m.img = this.add.rectangle(0, 0, 2, i % 3 ? 1 : 2, cols[i % 3], 0.95); m.vx = rand(-22, -8); m.vy = rand(9, 22);
@@ -272,6 +287,20 @@ export default class WorldScene extends Phaser.Scene {
       this.motes.push(m);
     }
   }
+
+  // A few birds wheeling across the sky, in front of everything on the map.
+  buildBirds(def) {
+    this.birds = [];
+    if (!def) return;
+    for (let i = 0; i < (def.n || 4); i++) {
+      const img = this.add.image(0, 0, def.sprite).setScale(this.Z);
+      this.ambient.add(img);
+      this.birds.push({ img, key: def.sprite, x: rand(0, W), y: rand(24, H * 0.6), vx: rand(26, 46) * (i % 2 ? 1 : -1), ph: rand(0, 6.28) });
+    }
+  }
+
+  sx(x) { return (x - this.camX) * this.Z; }
+  sy(y) { return (y - this.camY) * this.Z; }
 
   shimmer() {
     if (!this.ground) return;
@@ -344,7 +373,7 @@ export default class WorldScene extends Phaser.Scene {
       const step = q.steps.find(s => !this.ok(s.done));
       if (step) return step.text;
     }
-    return this.state.shards >= this.need ? 'Enter the rift at Hakata Bay' : 'Explore, and find more time shards';
+    return this.state.shards >= this.need ? `Enter the rift at ${this.world.gateAt || 'the gate'}` : 'Explore, and find more time shards';
   }
 
   // Redraw everything that depends on progress.
@@ -360,16 +389,19 @@ export default class WorldScene extends Phaser.Scene {
       const alt = p.def.alt && this.ok(p.def.alt.if);
       p.img.setTexture(alt ? p.def.alt.sprite : p.def.sprite);
     });
+    this.walkers.forEach(w => w.img.setVisible(this.ok(w.def.if)));
     this.goalText = this.goal();
   }
 
   moveCamera() {
-    const cx = clamp(this.px - W / 2, 0, Math.max(0, this.map.width - W));
-    const cy = clamp(this.py - H / 2, 0, Math.max(0, this.map.height - H));
+    // The HUD bars cover a strip at the top and bottom, so let the map scroll out from under them.
+    const Z = this.Z, top = 16 / Z, bot = 15 / Z;
+    const cx = clamp(this.px - this.VW / 2, 0, Math.max(0, this.map.width - this.VW));
+    const cy = clamp(this.py - 8 - this.VH / 2, -top, Math.max(-top, this.map.height - this.VH + bot));
     this.camX = cx;
     this.camY = cy;
-    this.layer.setPosition(-Math.round(cx), -Math.round(cy));
-    this.topLayer.setPosition(-Math.round(cx), -Math.round(cy));
+    this.layer.setPosition(-Math.round(cx * Z), -Math.round(cy * Z));
+    this.topLayer.setPosition(-Math.round(cx * Z), -Math.round(cy * Z));
   }
 
   busy() { return this.dialog.active || this.dialog.justClosed || !!this.quiz || !!this.overlay || this.leaving; }
@@ -415,7 +447,7 @@ export default class WorldScene extends Phaser.Scene {
     const s = this.state;
     const pages = [];
     if (shard.text) pages.push({ name: `Time shard ${s.shards}/${this.need}`, text: shard.text });
-    if (s.shards === this.need) pages.push({ name: 'The rift stirs', text: 'You have enough shards. The rift at Hakata Bay will open for you. Step in when you are ready for the boss.' });
+    if (s.shards === this.need) pages.push({ name: 'The rift stirs', text: `You have enough shards. The rift at ${this.world.gateAt || 'the gate'} will open for you. Step in when you are ready for the boss.` });
     if (pages.length) this.dialog.say(pages);
   }
 
@@ -424,7 +456,7 @@ export default class WorldScene extends Phaser.Scene {
     it.img.destroy();
     this.state.taken[it.eid] = 1;
     sfx.play('pickup');
-    burst(this, it.x - this.camX, it.y - 6 - this.camY, 0xffd75e, 8, 22);
+    burst(this, this.sx(it.x), this.sy(it.y - 6), 0xffd75e, 8, 22);
     this.apply(it.def.do);
     if (it.def.text) this.dialog.say([{ name: it.def.name || 'Found', text: it.def.text }]);
   }
@@ -521,10 +553,10 @@ export default class WorldScene extends Phaser.Scene {
     this.ask(this.makeQuestion('mixed'), ok => {
       if (!ok) { this.invuln = 2500; return; }   // the wisp stays; walk away or try again
       this.wisps.splice(this.wisps.indexOf(w), 1);
-      burst(this, w.x - this.camX, w.y - 6 - this.camY, 0xb06bff, 12, 30);
+      burst(this, this.sx(w.x), this.sy(w.y - 6), 0xb06bff, 12, 30);
       w.img.destroy();
       this.state.taken[w.eid] = 1;
-      floatText(this, this.px - this.camX, this.py - 22 - this.camY, `Combo +${COMBO_PER_WISP}%`, '#ffd75e');
+      floatText(this, this.sx(this.px), this.sy(this.py - 22), `Combo +${COMBO_PER_WISP}%`, '#ffd75e');
       this.apply({ charge: COMBO_PER_WISP, add: { ['wisps_' + this.state.area]: 1 } });
     });
   }
@@ -595,7 +627,7 @@ export default class WorldScene extends Phaser.Scene {
       this.fresh = true;   // do not write the old progress back on the way out
       const cfg = { ...this.cfg, fresh: true };
       const intro = this.chapter.cutscenes && this.chapter.cutscenes.intro;
-      if (intro) this.scene.start('Cutscene', { shots: intro, next: { key: 'World', data: cfg } });
+      if (intro) this.scene.start('Cutscene', { shots: intro, music: this.chapter.storyMusic, next: { key: 'World', data: cfg } });
       else this.scene.restart(cfg);
     }));
   }
@@ -622,6 +654,29 @@ export default class WorldScene extends Phaser.Scene {
       m.img.setPosition(Math.round(m.x + sway), Math.round(m.y));
     }
 
+    for (const b of this.birds || []) {
+      b.x += b.vx * dt / 1000;
+      if (b.x < -20) { b.x = W + 20; b.y = rand(24, H * 0.6); }
+      if (b.x > W + 20) { b.x = -20; b.y = rand(24, H * 0.6); }
+      b.img.setTexture(Math.floor(time / 180 + b.ph) % 2 ? b.key + '_w' : b.key).setFlipX(b.vx < 0);
+      b.img.setPosition(Math.round(b.x), Math.round(b.y + Math.sin(time / 700 + b.ph) * 6));
+    }
+
+    // Passers-by keep walking even while you read.
+    for (const w of this.walkers) {
+      if (w.wait > 0) { w.wait -= dt; continue; }
+      const to = w.pts[w.to], dxw = to.x - w.x, dyw = to.y - w.y, dist = Math.hypot(dxw, dyw), sp = (w.def.speed || 22) * dt / 1000;
+      if (dist <= sp) {
+        w.x = to.x; w.y = to.y;
+        if (w.to + w.dir < 0 || w.to + w.dir >= w.pts.length) { w.dir = -w.dir; w.wait = w.def.pause ?? 900; }
+        w.to += w.dir;
+      } else { w.x += dxw / dist * sp; w.y += dyw / dist * sp; if (Math.abs(dxw) > 0.5) w.img.setFlipX(dxw < 0); }
+      w.t += dt;
+      const fr = Math.floor(w.t / (w.def.beat || 170)) % 2 === 1 && this.textures.exists(w.def.sprite + '_w');
+      w.img.setTexture(fr ? w.def.sprite + '_w' : w.def.sprite).setPosition(Math.round(w.x), Math.round(w.y));
+    }
+    for (const n of this.npcs) n.mark.setPosition(n.x, n.y - 34 + Math.sin(time / 220) * 1.5);
+
     if (this.busy() || time - (this.closedOverlayAt || 0) < 200) return;
     const step = SPEED * dt / 1000;
 
@@ -632,7 +687,7 @@ export default class WorldScene extends Phaser.Scene {
     if (!dx && !dy) {
       const p = this.input.activePointer;
       if (p.isDown && p.worldY > 16 && p.worldY < H - 15) {
-        const tx = p.worldX + this.camX - this.px, ty = p.worldY + this.camY - (this.py - 6);
+        const tx = p.worldX / this.Z + this.camX - this.px, ty = p.worldY / this.Z + this.camY - (this.py - 6);
         const d = Math.hypot(tx, ty);
         if (d > 4) { dx = tx / d; dy = ty / d; }
       }
@@ -644,7 +699,7 @@ export default class WorldScene extends Phaser.Scene {
     const moving = ox !== this.px || oy !== this.py;
     this.walkT = moving ? this.walkT + dt : 0;
     const stepFrame = moving && Math.floor(this.walkT / 150) % 2 === 1;
-    this.player.setTexture(stepFrame ? this.myCls + '_w' : this.myCls);
+    this.player.setTexture(stepFrame ? this.heroKey + '_w' : this.heroKey);
     this.player.setPosition(Math.round(this.px), Math.round(this.py) - (stepFrame ? 1 : 0));
 
     // Blink while safe from wisps.
@@ -683,7 +738,27 @@ export default class WorldScene extends Phaser.Scene {
     }
 
     // People turn to face you when you are close.
-    for (const n of this.npcs) if (this.near(n, 40)) n.img.setFlipX(this.px < n.x);
+    for (const n of this.npcs) {
+      const close = this.near(n, 30);
+      if (close) n.img.setFlipX(this.px < n.x);
+      if (!n.def.wander) continue;
+      let walking = false;
+      if (!close) {
+        if (n.wait > 0) n.wait -= dt;
+        else if (!n.goal) {
+          const r = n.def.wander * TILE, gx = n.home.x + rand(-r, r), gy = n.home.y + rand(-r, r);
+          if (this.free(gx, gy)) n.goal = { x: gx, y: gy }; else n.wait = 300;
+        } else {
+          const gx = n.goal.x - n.x, gy = n.goal.y - n.y, d = Math.hypot(gx, gy), sp = 20 * dt / 1000;
+          const nx = n.x + gx / (d || 1) * sp, ny = n.y + gy / (d || 1) * sp;
+          if (d < 2 || !this.free(nx, ny) || Math.hypot(nx - this.px, ny - this.py) < 14) { n.goal = null; n.wait = rand(900, 3200); }
+          else { n.x = nx; n.y = ny; n.img.setFlipX(gx < 0); walking = true; }
+        }
+      }
+      n.t = walking ? n.t + dt : 0;
+      const fr = walking && Math.floor(n.t / 180) % 2 === 1 && this.textures.exists(n.def.sprite + '_w');
+      n.img.setTexture(fr ? n.def.sprite + '_w' : n.def.sprite).setPosition(Math.round(n.x), Math.round(n.y));
+    }
 
     // Draw order by feet position (the map image is first in the list and stays there).
     const list = this.layer.list;

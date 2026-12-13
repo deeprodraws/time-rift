@@ -3,6 +3,7 @@
 
 import { fitCamera } from '../core/pixel.js';
 import { makePlaceholders } from '../core/textures.js';
+import { makePeople } from '../core/people.js';
 import { txt } from '../core/ui.js';
 import { W, H } from '../config.js';
 
@@ -23,6 +24,7 @@ export default class BootScene extends Phaser.Scene {
     const keys = Object.keys(images);
     const done = () => {
       makePlaceholders(this);
+      makePeople(this);
       this.scene.start('Menu');
     };
     if (!keys.length) { done(); return; }

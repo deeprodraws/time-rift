@@ -1,6 +1,12 @@
 {
   "chapters": [
     {
+      "id": "ch15-muslim-empires",
+      "title": "Chapter 15: The Muslim Empires",
+      "subtitle": "Ottomans, Safavids, Mughals",
+      "file": "ch15-muslim-empires.json"
+    },
+    {
       "id": "feudal-japan",
       "title": "Feudal Japan: Rise of the Samurai",
       "subtitle": "story mode",

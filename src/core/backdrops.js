@@ -137,6 +137,44 @@ const PAINT = {
     scene.time.addEvent({ delay: 1700, loop: true, callback: () => scene.cameras.main.flash(120, 220, 230, 255) });
   },
 
+  // A skyline of domes and minarets at dusk.
+  city(scene, layer, g) {
+    sky(g, 0x2a2f6a, 0xf2a66a);
+    g.fillStyle(0xffe9b0, 1).fillCircle(380, 70, 16);
+    const dome = (x, r, col) => { g.fillStyle(col, 1).fillCircle(x, GROUND_Y - 22, r).fillRect(x - r, GROUND_Y - 22, r * 2, 22); g.fillStyle(0xe8b84a, 1).fillRect(x - 1, GROUND_Y - 22 - r - 6, 2, 6); };
+    const tower = (x, h, col) => { g.fillStyle(col, 1).fillRect(x, GROUND_Y - h, 5, h).fillTriangle(x - 1, GROUND_Y - h, x + 2.5, GROUND_Y - h - 12, x + 6, GROUND_Y - h); g.fillRect(x - 2, GROUND_Y - h * 0.6, 9, 2); };
+    [[60, 70], [118, 96], [200, 60], [282, 100], [362, 96], [430, 66]].forEach(([x, h]) => tower(x, h, 0x3a3558));
+    dome(160, 26, 0x4a456a); dome(240, 40, 0x57527a); dome(320, 26, 0x4a456a); dome(90, 16, 0x3a3558); dome(400, 16, 0x3a3558);
+    g.fillStyle(0x2a2644, 1).fillRect(0, GROUND_Y - 22, W, 22);
+    for (let x = 8; x < W; x += 14) g.fillStyle(0xffd27a, 1).fillRect(x, GROUND_Y - 14 - (x % 3) * 3, 2, 3);
+    ground(g, 0xc9b48a);
+    for (let x = 0; x < W; x += 24) g.fillStyle(0xb39c72, 1).fillRect(x, GROUND_Y + 8 + (x % 48 ? 8 : 0), 14, 1);
+  },
+  // An open plain under gun smoke.
+  plain(scene, layer, g) {
+    sky(g, 0x8a8f9a, 0xe9d7a8);
+    hills(g, 0xa89a78, GROUND_Y, 3); hills(g, 0x8f8262, GROUND_Y, 7);
+    ground(g, 0xbfa46a);
+    for (let i = 0; i < 9; i++) {
+      const puff = scene.add.graphics();
+      puff.fillStyle(0xe8e4dc, 0.55).fillCircle(0, 0, 9 + (i % 3) * 4).fillCircle(10, -4, 7);
+      puff.setPosition(40 + i * 50, GROUND_Y - 30 - (i % 4) * 14);
+      layer.add(puff);
+      scene.tweens.add({ targets: puff, x: puff.x - 40, y: puff.y - 16, alpha: 0.2, duration: 3600 + i * 300, yoyo: true, repeat: -1 });
+    }
+    for (let x = 30; x < W; x += 60) { g.fillStyle(0x3a3a44, 1).fillRect(x, GROUND_Y - 6, 18, 5); g.fillStyle(0x5a3d24, 1).fillCircle(x + 5, GROUND_Y + 1, 4); }
+  },
+  // A walled garden with a white marble tomb and its reflection.
+  garden(scene, layer, g) {
+    sky(g, 0x8fc7e8, 0xffe6c8);
+    g.fillStyle(0xf6f3ec, 1).fillRect(190, GROUND_Y - 60, 100, 60).fillCircle(240, GROUND_Y - 66, 26).fillRect(160, GROUND_Y - 8, 160, 8);
+    g.fillStyle(0xd5d0c4, 1).fillRect(270, GROUND_Y - 60, 20, 60).fillTriangle(226, GROUND_Y - 6, 240, GROUND_Y - 40, 254, GROUND_Y - 6);
+    [150, 176, 300, 326].forEach(x => { g.fillStyle(0xf6f3ec, 1).fillRect(x, GROUND_Y - 78, 5, 78).fillCircle(x + 2.5, GROUND_Y - 80, 4); });
+    g.fillStyle(0xe8b84a, 1).fillRect(239, GROUND_Y - 102, 2, 10);
+    ground(g, 0x5d9c4b);
+    g.fillStyle(0x3fb5c4, 1).fillRect(214, GROUND_Y + 2, 52, 26); g.fillStyle(0xdff7f8, 0.6).fillRect(226, GROUND_Y + 4, 28, 20);
+    [40, 90, 130, 350, 390, 440].forEach(x => { g.fillStyle(0x24552f, 1).fillTriangle(x - 7, GROUND_Y + 2, x, GROUND_Y - 44, x + 7, GROUND_Y + 2); });
+  },
   // The tear in time itself.
   rift(scene, layer, g) {
     g.fillStyle(0x0b0816, 1).fillRect(0, TOP, W, BOTTOM - TOP);

@@ -107,7 +107,7 @@ export default class MenuScene extends Phaser.Scene {
       // A saved journey skips the opening cutscene and resumes in the overworld.
       const resume = first === 'World' && !!loadSave(chapter.id);
       const intro = !resume && this.story && chapter.cutscenes && chapter.cutscenes.intro;
-      if (intro) this.scene.start('Cutscene', { shots: intro, next: { key: first, data: cfg } });
+      if (intro) this.scene.start('Cutscene', { shots: intro, music: chapter.storyMusic, next: { key: first, data: cfg } });
       else this.scene.start(first, cfg);
     } catch (err) {
       this.busy = false;

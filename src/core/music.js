@@ -32,6 +32,35 @@ const TRACKS = {
   },
 
   // Boss fight: driving E minor.
+  // Chapter 15 cutscenes: a slow oud-like line in the Hijaz scale (D Eb F# G A Bb C).
+  caravan: {
+    bpm: 80, spb: 2, loop: true,
+    voices: [
+      { wave: 'triangle', vol: 0.21, len: 2.6, notes:
+        'D4 - Eb4 F#4 G4 - F#4 Eb4  D4 - A4 - G4 F#4 Eb4 D4 ' +
+        'A4 - Bb4 A4 G4 F#4 G4 A4  D5 - C5 Bb4 A4 - G4 F#4 ' +
+        'G4 - A4 Bb4 C5 - Bb4 A4  G4 F#4 Eb4 F#4 D4 - - -' },
+      { wave: 'sine', vol: 0.22, len: 7, notes:
+        'D2 - - - - - - -  D2 - - - A2 - - -  D2 - - - - - - -  G2 - - - D2 - - - ' +
+        'G2 - - - - - - -  D2 - - - - - - -' }
+    ],
+    drums: { kick: 'x-----x---------', hat: '----x-----x-x---' }
+  },
+
+  // Chapter 15 overworld: a brisk bazaar tune on the same scale, with a hand-drum pattern.
+  bazaar: {
+    bpm: 112, spb: 2, loop: true,
+    voices: [
+      { wave: 'square', vol: 0.085, len: 1.3, notes:
+        'D5 - Eb5 D5 C5 Bb4 A4 -  G4 A4 Bb4 A4 G4 F#4 Eb4 D4  F#4 - G4 A4 Bb4 - A4 G4  A4 - - G4 F#4 Eb4 D4 - ' +
+        'A4 - Bb4 C5 D5 - Eb5 D5  C5 Bb4 A4 Bb4 C5 - D5 -  Eb5 D5 C5 Bb4 A4 G4 F#4 G4  A4 - F#4 Eb4 D4 - - -' },
+      { wave: 'triangle', vol: 0.22, len: 2.2, notes:
+        'D3 - A2 - D3 - A2 -  G2 - D3 - G2 - D3 -  D3 - A2 - D3 - A2 -  A2 - E3 - D3 - A2 - ' +
+        'D3 - A2 - D3 - A2 -  C3 - G2 - C3 - G2 -  G2 - D3 - G2 - D3 -  A2 - E3 - D3 - - -' }
+    ],
+    drums: { kick: 'x--x--x-', snare: '----x---', hat: '-xx-xx-x' }
+  },
+
   battle: {
     bpm: 164, spb: 2, loop: true,
     voices: [
