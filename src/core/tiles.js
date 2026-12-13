@@ -5,10 +5,10 @@
 // Ground (walkable unless marked *):
 //   .  grass      ,  dirt path    :  sand        _  stone paving   v  wooden veranda
 //   r  rice paddy =  red bridge   ~  water *     z  raked gravel *
-// Things standing on the ground (all block walking, except n and D):
+// Things standing on the ground (all block walking, except n):
 //   T  pine       S  sakura       P  maple       B  bamboo         M  mountain
 //   K  boulder    o  garden rock  L  stone lantern   b  war banner h  rice bales
-//   W  fence      E  sea wall     #  plaster wall    I  shoji wall D  door (noren)
+//   W  fence      E  sea wall     #  plaster wall    I  shoji wall D  door (noren; see "as" in README to make it enterable)
 //   ^  tiled roof A  thatched roof
 //   n  torii gate (walk through the middle; put [ and ] either side for the pillars)
 //   Y  pagoda, U  great Buddha, V  ship  (three tiles wide: put X either side)
@@ -31,7 +31,7 @@
 export const TILE = 16;
 
 const GROUNDS = new Set(['.', ',', ':', '_', 'v', 'r', '=', '~', 'z', 'm', 's', 'a', 'g', 'd', 'l', 'f']);
-const SOLID = new Set(['~', 'z', 'T', 'S', 'P', 'B', 'M', 'K', 'o', 'L', 'b', 'h', 'W', 'E', '#', 'I', '^', 'A', 'Y', 'U', 'V', 'X', '[', ']', 'l', 'F', 'Q', 'C', 'J', 'H', 'R', 'i', 'j', 'O', 'N', 't', 'y', '&', '%', '$', '|', 'Z', '"']);
+const SOLID = new Set(['~', 'z', 'T', 'S', 'P', 'B', 'M', 'K', 'o', 'L', 'b', 'h', 'W', 'E', '#', 'I', 'D', '^', 'A', 'Y', 'U', 'V', 'X', '[', ']', 'l', 'F', 'Q', 'C', 'J', 'H', 'R', 'i', 'j', 'O', 'N', 't', 'y', '&', '%', '$', '|', 'Z', '"']);
 const THINGS = new Set(['T', 'S', 'P', 'B', 'M', 'K', 'o', 'L', 'b', 'h', 'W', 'E', '#', 'I', 'D', '^', 'A', 'n', 'Y', 'U', 'V', 'F', 'Q', 'C', 'J', 'H', 'R', 'i', 'j', 'O', 'N', 't', 'y', '&', '%', '$', '|', 'Z', '"']);
 export const TILE_CHARS = new Set([...GROUNDS, ...SOLID, ...THINGS]);
 
@@ -147,6 +147,17 @@ function paintGround(c, g, px, py, tx, ty, nb, f) {
       if (nb.r !== 'l') { R('#e9e1cf', 13, 0, 3, 16); R('#cfc3a8', 12, 3, 1, 10); }
       break;
     }
+    case 'tatami': {
+      const flip = (tx + ty) % 2;
+      R('#b9c48a', 0, 0, 16, 16);
+      for (let i = 1; i < 16; i += 2) flip ? R('#a9b47a', i, 0, 1, 16) : R('#a9b47a', 0, i, 16, 1);
+      R('#c9d49a', 0, 0, 16, 1); R('#3f4a36', 0, 15, 16, 1); R('#3f4a36', 15, 0, 1, 16); R('#55614a', 0, 14, 15, 1);
+      break;
+    }
+    case 'planks':
+      R('#a8743f', 0, 0, 16, 16);
+      for (let y = 0; y < 16; y += 4) { R('#8a5a2c', 0, y + 3, 16, 1); R('#bd8850', 0, y, 16, 1); R('#8a5a2c', (tx * 5 + y * 3) % 13 + 1, y, 1, 3); }
+      break;
     case ',':
       R('#d8bd8e', 0, 0, 16, 16);
       dots(['#c6a877', '#e8d3aa'], 7, 0, 2);
@@ -631,12 +642,194 @@ function paintThing(ch, R, tx, ty, nb, f) {
   }
 }
 
+// ---------- indoors ----------
+//
+// A room (an area with "indoor": true) uses its own small set of characters:
+//   (space) nothing   #  top of a wall   W  wall face   V  window   H  hanging   S  shelf   A  arched niche
+//   .  floor (depends on the room's "style")   ,  wooden planks   a  carpet   m  marble
+//   T  low table   C  cushion (walkable)   B  bed   P  vase   L  lamp   K  chest   J  jars
+//   N  counter     R  weapon rack   O  throne   F  fountain   M  marble tomb   I  pillar
+//   D  doorway (use it as the "as" of an exit in the bottom wall)
+const ROOMS = {
+  japan: { wall: '#efe6cf', wallD: '#d9cfb5', trim: '#4a3226', top: '#2c2622', topL: '#4a4038', floor: 'tatami', accent: '#b0303a', wood: '#6b4630' },
+  ottoman: { wall: '#e4dccb', wallD: '#c9bfaa', trim: '#2a6f9a', top: '#34303e', topL: '#544e62', floor: 'm', accent: '#c8262c', wood: '#6b4630' },
+  persian: { wall: '#d9bb8a', wallD: '#b99866', trim: '#27a3b8', top: '#3a2f2a', topL: '#5c4c42', floor: 'f', accent: '#2f7fb8', wood: '#7a5636' },
+  mughal: { wall: '#c46a4e', wallD: '#9c4a34', trim: '#f1ebe0', top: '#3a2220', topL: '#5e3a34', floor: 's', accent: '#e8b84a', wood: '#6b4630' },
+  taj: { wall: '#f3efe6', wallD: '#d5d0c4', trim: '#c79a2e', top: '#4a4658', topL: '#6a6680', floor: 'm', accent: '#2fa66a', wood: '#8a8478' }
+};
+const IN_FLOOR = new Set(['.', ',', 'a', 'm']);
+const IN_WALL = new Set(['#', 'W', 'V', 'H', 'S', 'A']);
+const IN_SOLID = new Set([' ', '#', 'W', 'V', 'H', 'S', 'A', 'T', 'B', 'P', 'L', 'K', 'J', 'N', 'R', 'O', 'F', 'M', 'I']);
+const IN_CHARS = new Set([...IN_SOLID, ...IN_FLOOR, 'C', 'D']);
+
+// Which characters are map tiles, and which of them block walking.
+export function tilesFor(indoor) {
+  return indoor ? { chars: IN_CHARS, blocked: ch => IN_SOLID.has(ch) } : { chars: TILE_CHARS, blocked: isBlocked };
+}
+
+function paintRoomThing(ch, R, tx, ty, nb, f, p) {
+  const shade = (x, y, w) => R('rgba(20,10,40,0.22)', x, y, w, 2);
+  const face = () => {
+    R(p.wall, 0, 0, 16, 16); R(p.trim, 0, 0, 16, 2); R('rgba(255,255,255,0.25)', 0, 2, 16, 1);
+    R(p.wallD, 0, 10, 16, 4); R('rgba(0,0,0,0.12)', 0, 10, 16, 1); R(p.top, 0, 14, 16, 2); R(p.topL, 0, 14, 16, 1);
+    if (p === ROOMS.japan) { R(p.trim, 0, 2, 1, 12); R(p.trim, 15, 2, 1, 12); }
+    else if (tx % 2 === 0) { R('rgba(0,0,0,0.07)', 0, 2, 1, 8); }
+  };
+  switch (ch) {
+    case '#': {
+      R(p.top, 0, 0, 16, 16);
+      if (!IN_WALL.has(nb.dc) || nb.dc !== '#') R(p.topL, 0, 13, 16, 3);
+      if (nb.lc !== '#' && !IN_WALL.has(nb.lc) && nb.lc !== ' ' && nb.lc !== undefined) R(p.topL, 0, 0, 2, 16);
+      if (nb.rc !== '#' && !IN_WALL.has(nb.rc) && nb.rc !== ' ' && nb.rc !== undefined) R(p.topL, 14, 0, 2, 16);
+      R('rgba(255,255,255,0.06)', 0, 0, 16, 1);
+      break;
+    }
+    case 'W': face(); break;
+    case 'V':   // window: light comes in
+      face();
+      if (p === ROOMS.japan) { R('#4a3226', 2, 3, 12, 8); R('#fbf6e2', 3, 4, 10, 6); for (let x = 5; x < 13; x += 3) R('#b89b72', x, 4, 1, 6); R('#b89b72', 3, 6, 10, 1); }
+      else { arch(R, 3, 2, 10, 9, p.trim, null); arch(R, 4, 3, 8, 8, f ? '#bfe8f6' : '#a9dcf0', null); R(p.trim, 7, 4, 1, 7); R(p.trim, 4, 7, 8, 1); R('#fff6c8', 5, 5, 1, 1); }
+      break;
+    case 'H':   // something hanging on the wall
+      face();
+      if (p === ROOMS.japan) { R('#3a2a22', 4, 2, 8, 1); R('#f7f1df', 5, 3, 6, 9); R('#2a2a33', 7, 4, 1, 3); R('#2a2a33', 8, 6, 1, 3); R('#2a2a33', 6, 8, 3, 1); R('#b0303a', 9, 10, 1, 1); R('#3a2a22', 4, 12, 8, 1); }
+      else { R(p.accent, 3, 3, 10, 8); R('#e8b84a', 3, 3, 10, 1); R('#e8b84a', 3, 10, 10, 1); R('rgba(255,255,255,0.3)', 5, 5, 2, 2); R('#f4ead0', 7, 6, 2, 2); R('rgba(0,0,0,0.2)', 11, 4, 2, 6); for (let x = 3; x < 13; x += 2) R('#e8b84a', x, 11, 1, 1); }
+      break;
+    case 'S':   // shelf
+      face();
+      R(p.wood, 1, 2, 14, 12); R('rgba(0,0,0,0.3)', 2, 3, 12, 4); R('rgba(0,0,0,0.3)', 2, 9, 12, 4); R('rgba(255,255,255,0.18)', 1, 2, 14, 1);
+      ['#b8242c', '#2a6f9a', '#e8b84a', '#2f7a5a', '#f4ead0', '#7a2f6a'].forEach((col, i) => { R(col, 2 + i * 2, 4 - (i % 2), 2, 3 + (i % 2)); });
+      R('#c9a26a', 3, 10, 3, 3); R('#e8d3aa', 3, 10, 1, 1); R('#8fb8c8', 8, 9, 2, 4); R('#f4ead0', 11, 11, 3, 2);
+      break;
+    case 'A':   // arched niche
+      face();
+      arch(R, 2, 1, 12, 13, p.trim, null); arch(R, 3, 2, 10, 12, 'rgba(20,14,40,0.55)', null); R('#e8b84a', 7, 3, 2, 1);
+      R(f ? '#ffd27a' : '#f0b050', 7, 8, 2, 3); R('#6b4630', 6, 11, 4, 1);
+      break;
+    case 'D':   // the way out
+      R('#0d0a12', 0, 6, 16, 10); R(p.accent, 2, 1, 12, 7); R('#e8b84a', 2, 1, 12, 1); R('#e8b84a', 2, 7, 12, 1); R('rgba(255,236,170,0.5)', 4, 8, 8, 3); R('rgba(255,236,170,0.25)', 3, 11, 10, 3);
+      break;
+    case 'I':   // pillar
+      shade(1, 14, 15);
+      R(p.wallD, 4, 11, 8, 4); R(p.wall, 5, -14, 6, 26); R('rgba(255,255,255,0.35)', 5, -14, 2, 26); R('rgba(0,0,0,0.2)', 9, -14, 2, 26);
+      R(p.trim, 3, -17, 10, 3); R('rgba(255,255,255,0.3)', 3, -17, 10, 1); R(p.trim, 4, 10, 8, 1);
+      break;
+    case 'T':
+      shade(1, 13, 15);
+      R(p.wood, 1, 5, 14, 7); R('rgba(255,255,255,0.22)', 1, 5, 14, 1); R('rgba(0,0,0,0.3)', 1, 11, 14, 1); R('rgba(0,0,0,0.35)', 2, 12, 2, 2); R('rgba(0,0,0,0.35)', 12, 12, 2, 2);
+      R('#f4f1e8', 4, 2, 4, 4); R('#cfc8b8', 7, 2, 1, 4); R(p.accent, 4, 3, 4, 1); R('#f4f1e8', 8, 3, 2, 1); R('#f4f1e8', 10, 6, 2, 2); R('#3f7a43', 10, 6, 2, 1);
+      if (f) R('rgba(255,255,255,0.5)', 5, 0, 1, 2); else R('rgba(255,255,255,0.5)', 6, -1, 1, 2);
+      break;
+    case 'C':
+      R('rgba(20,10,40,0.18)', 3, 12, 11, 2); R(p.accent, 3, 5, 10, 7); R(p.accent, 4, 4, 8, 9); R('rgba(255,255,255,0.28)', 4, 5, 5, 2); R('rgba(0,0,0,0.22)', 4, 11, 8, 2); R('#e8b84a', 7, 7, 2, 2);
+      break;
+    case 'B':
+      shade(0, 14, 16);
+      R(p.wood, 0, 1, 16, 14); R('#f4f1e8', 1, 2, 14, 12); R('#ffffff', 3, 3, 10, 3); R('#d8d2c0', 3, 5, 10, 1); R(p.accent, 1, 7, 14, 7); R('rgba(255,255,255,0.2)', 1, 7, 14, 1); R('rgba(0,0,0,0.2)', 1, 12, 14, 2); R('#e8b84a', 3, 9, 10, 1);
+      break;
+    case 'P':
+      shade(3, 14, 11);
+      R('#2f7a3c', 6, -6, 2, 8); R('#3f8f4a', 3, -4, 4, 2); R('#3f8f4a', 9, -5, 4, 2); R('#2f7a3c', 8, -2, 3, 2);
+      R('#e8455a', 5, -8, 3, 3); R('#ffd0dc', 5, -8, 1, 1); R('#f4d03f', 10, -7, 2, 2); R('#f08fb0', 2, -5, 2, 2);
+      R('#3f86b5', 5, 3, 6, 2); R('#2a6f9a', 4, 5, 8, 8); R('#8fd0ee', 5, 5, 2, 6); R('#f4f1e8', 4, 8, 8, 1); R('#1f5a86', 5, 13, 6, 1);
+      break;
+    case 'L': {
+      R(f ? 'rgba(255,214,120,0.16)' : 'rgba(255,214,120,0.11)', -6, 2, 28, 16);
+      shade(4, 14, 9);
+      R('#3a2a22', 7, 2, 2, 12); R('#3a2a22', 5, 13, 6, 2); R('#6b4630', 4, -6, 8, 8); R('#fff3b8', 5, -5, 6, 6); R(f ? '#ffd76a' : '#ffbf4a', 6, -4, 4, 4); R('#ffffff', 7, -3 - f, 2, 2); R('#3a2a22', 4, -7, 8, 1);
+      break;
+    }
+    case 'K':
+      shade(1, 14, 15);
+      R(p.wood, 1, 4, 14, 10); R('rgba(255,255,255,0.2)', 1, 4, 14, 2); R('rgba(0,0,0,0.3)', 1, 8, 14, 1); R('rgba(0,0,0,0.25)', 1, 12, 14, 2); R('#e8b84a', 7, 7, 2, 3); R('#8a94a0', 1, 4, 1, 10); R('#8a94a0', 14, 4, 1, 10);
+      break;
+    case 'J':
+      shade(1, 14, 15);
+      [[1, 5, '#b9744a'], [8, 2, '#c98a5a']].forEach(([x, y, col]) => { R(col, x + 1, y, 5, 2); R(col, x, y + 2, 7, 10 - (y > 3 ? 1 : 0)); R('rgba(255,255,255,0.3)', x + 1, y + 3, 1, 6); R('rgba(0,0,0,0.25)', x + 5, y + 2, 2, 9); R('#3a2a22', x + 2, y, 3, 1); });
+      break;
+    case 'N':
+      shade(0, 14, 16);
+      R(p.wood, 0, 3, 16, 11); R('rgba(255,255,255,0.22)', 0, 3, 16, 2); R('rgba(0,0,0,0.28)', 0, 8, 16, 6); R('rgba(0,0,0,0.2)', 7, 8, 1, 6);
+      R('#f4f1e8', 2, 0, 3, 3); R('#5a3420', 2, 0, 3, 1); R('#c79a2e', 7, -2, 3, 5); R('#e8c860', 7, -2, 1, 5); R('#f4f1e8', 12, 1, 2, 2);
+      break;
+    case 'R':
+      shade(1, 14, 15);
+      R(p.wood, 1, 3, 14, 2); R(p.wood, 1, 10, 14, 2); R(p.wood, 2, 3, 2, 12); R(p.wood, 12, 3, 2, 12);
+      [5, 8, 11].forEach((x, i) => { R('#8a6a44', x, -10 + i * 2, 1, 22 - i * 2); R('#dfe6ee', x, -13 + i * 2, 1, 4); R('#ffffff', x, -13 + i * 2, 1, 1); });
+      break;
+    case 'O':
+      shade(0, 14, 16);
+      R('#e8b84a', 1, -10, 14, 14); R(p.accent, 3, -8, 10, 11); R('rgba(255,255,255,0.25)', 3, -8, 3, 11); R('#e8b84a', 6, -13, 4, 3); R('#fff3b8', 7, -12, 2, 1);
+      R(p.accent, 1, 4, 14, 8); R('rgba(255,255,255,0.2)', 1, 4, 14, 2); R('#e8b84a', 0, 2, 2, 12); R('#e8b84a', 14, 2, 2, 12); R('rgba(0,0,0,0.25)', 1, 11, 14, 3);
+      break;
+    case 'M':
+      shade(-1, 14, 18);
+      R('#d5d0c4', -1, 6, 18, 9); R('#f6f3ec', 0, 2, 16, 10); R('#ffffff', 0, 2, 16, 2); R('#d5d0c4', 12, 4, 4, 8);
+      R('#e8455a', 3, 6, 1, 1); R('#2fa66a', 4, 7, 1, 1); R('#c79a2e', 7, 6, 2, 2); R('#2fa66a', 11, 7, 1, 1); R('#e8455a', 12, 6, 1, 1); R('#c79a2e', 1, 10, 14, 1);
+      break;
+    case 'F': paintThing2('F', R, tx, ty, nb, f); break;
+  }
+}
+
+function paintRoom(scene, key, rows, style) {
+  const p = ROOMS[style] || ROOMS.ottoman;
+  const w = Math.max(...rows.map(r => r.length)), h = rows.length;
+  const make = k => { if (scene.textures.exists(k)) scene.textures.remove(k); return scene.textures.createCanvas(k, w * TILE, h * TILE); };
+  const texA = make(key), texB = make(key + '_b'), texTop = make(key + '_top');
+  const top = texTop.getContext();
+  const raw = (tx, ty) => (rows[ty] && rows[ty][tx]) || ' ';
+  // The floor under a tile: its own, or the nearest one to the left.
+  const floorAt = (tx, ty) => {
+    const ch = raw(tx, ty);
+    if (ch === ' ' || IN_WALL.has(ch)) return null;
+    if (IN_FLOOR.has(ch)) return ch;
+    for (let x = tx - 1; x >= 0; x--) if (IN_FLOOR.has(raw(x, ty))) return raw(x, ty);
+    for (let x = tx + 1; x < w; x++) if (IN_FLOOR.has(raw(x, ty))) return raw(x, ty);
+    return '.';
+  };
+  const kind = fl => (fl === '.' ? p.floor : fl === ',' ? 'planks' : fl);
+  [texA, texB].forEach((tex, f) => {
+    const c = tex.getContext();
+    c.fillStyle = '#0d0a12'; c.fillRect(0, 0, w * TILE, h * TILE);
+    for (let ty = 0; ty < h; ty++) for (let tx = 0; tx < w; tx++) {
+      const fl = floorAt(tx, ty);
+      if (!fl) continue;
+      const k = fl2 => (fl2 ? kind(fl2) : 'x');
+      paintGround(c, kind(fl), tx * TILE, ty * TILE, tx, ty, { u: k(floorAt(tx, ty - 1)), d: k(floorAt(tx, ty + 1)), l: k(floorAt(tx - 1, ty)), r: k(floorAt(tx + 1, ty)) }, f);
+      // Depth: the wall above throws a shadow, a window throws light.
+      const up = raw(tx, ty - 1);
+      if (IN_WALL.has(up)) { c.fillStyle = 'rgba(20,10,40,0.28)'; c.fillRect(tx * TILE, ty * TILE, 16, 3); c.fillStyle = 'rgba(20,10,40,0.13)'; c.fillRect(tx * TILE, ty * TILE + 3, 16, 3); }
+      if (IN_WALL.has(raw(tx - 1, ty)) || raw(tx - 1, ty) === ' ') { c.fillStyle = 'rgba(20,10,40,0.16)'; c.fillRect(tx * TILE, ty * TILE, 3, 16); }
+      for (let k2 = 1; k2 <= 3; k2++) if (raw(tx, ty - k2) === 'V') {
+        c.fillStyle = `rgba(255,240,180,${0.2 - k2 * 0.04})`; c.fillRect(tx * TILE + 2 - k2, ty * TILE, 12 + k2 * 2, 16);
+      } else if (!floorAt(tx, ty - k2)) break;
+    }
+    for (let ty = 0; ty < h; ty++) for (let tx = 0; tx < w; tx++) {
+      const ch = raw(tx, ty);
+      if (ch === ' ' || IN_FLOOR.has(ch) || !IN_CHARS.has(ch)) continue;
+      const px = tx * TILE, py = ty * TILE;
+      const R = (col, x, y, rw, rh) => {
+        if (y < 0) {
+          const upper = Math.min(rh, -y);
+          if (f === 0) { top.fillStyle = col; top.fillRect(px + x, py + y, rw, upper); }
+          if (rh > upper) { c.fillStyle = col; c.fillRect(px + x, py, rw, rh - upper); }
+        } else { c.fillStyle = col; c.fillRect(px + x, py + y, rw, rh); }
+      };
+      paintRoomThing(ch, R, tx, ty, { uc: raw(tx, ty - 1), dc: raw(tx, ty + 1), lc: raw(tx - 1, ty), rc: raw(tx + 1, ty) }, f, p);
+    }
+    tex.refresh();
+  });
+  texTop.refresh();
+  return { width: w * TILE, height: h * TILE, cols: w, rows: h };
+}
+
 // ---------- the painter ----------
 
 // Paints rows into textures `key` (ground), `key + '_b'` (ground with the water
 // one step along, for a slow shimmer) and `key + '_top'` (tall parts, drawn
 // over the characters). Returns the map's pixel size.
-export function paintMap(scene, key, rows) {
+export function paintMap(scene, key, rows, o = {}) {
+  if (o.indoor) return paintRoom(scene, key, rows, o.style);
   const w = Math.max(...rows.map(r => r.length)), h = rows.length;
   const make = k => {
     if (scene.textures.exists(k)) scene.textures.remove(k);
@@ -658,6 +851,21 @@ export function paintMap(scene, key, rows) {
           if ('#ID^AEHRijO'.includes(n)) nb[k] = 'x';
         });
         paintGround(c, gAt(tx, ty), tx * TILE, ty * TILE, tx, ty, nb, f);
+      }
+    }
+    // Depth: walls and roofs throw a shadow south and east, trees a long soft one.
+    const TALL = '#ID^AHRijOE', TREES = 'TSPQCB|';
+    const dark = (a, x, y, rw, rh) => { c.fillStyle = `rgba(24,12,48,${a})`; c.fillRect(x, y, rw, rh); };
+    for (let ty = 0; ty < h; ty++) {
+      for (let tx = 0; tx < w; tx++) {
+        const ch = raw(tx, ty), px = tx * TILE, py = ty * TILE;
+        if (TALL.includes(ch)) {
+          const below = raw(tx, ty + 1), right = raw(tx + 1, ty);
+          if (!TALL.includes(below) && !THINGS.has(below)) { dark(0.26, px, py + 16, 16, 3); dark(0.13, px, py + 19, 16, 3); }
+          if (!TALL.includes(right) && !THINGS.has(right)) { dark(0.2, px + 16, py + 3, 3, 13); dark(0.1, px + 19, py + 6, 2, 10); }
+        } else if (TREES.includes(ch)) {
+          dark(0.14, px + 5, py + 12, 15, 3); dark(0.1, px + 9, py + 15, 14, 2);
+        }
       }
     }
     for (let ty = 0; ty < h; ty++) {

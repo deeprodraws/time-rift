@@ -173,6 +173,32 @@ Optional extras a world can use:
 Characters are drawn in `src/core/people.js`; buildings, trees and landmarks
 in `src/core/tiles.js`.
 
+### Buildings you can walk into
+
+A door is an exit that is painted as a door. In the outdoor area:
+
+    "exits": { "{": { "to": "palace", "at": "x", "as": "D" } }
+
+`as` is the tile the exit is drawn as (`D` Japanese door, `j` arched door, or a
+landmark such as `&`). The room is its own area with `"indoor": true` and a
+`"style"` (`japan`, `ottoman`, `persian`, `mughal`, `taj`), and an exit back
+out, also with `"as": "D"`. `"step": [dx, dy]` on an exit moves where the
+player appears on arrival. Rooms use their own tile letters (walls `#`, wall
+face `W`, window `V`, hanging `H`, shelf `S`, niche `A`, floors `. , a m`,
+furniture `T B P L K J N R O F M I`, cushion `C`); see `paintRoom` in
+`src/core/tiles.js`. In the builders, `tools/rooms.py` makes a room in two
+lines. Add `"clouds": false` to an area to turn off drifting cloud shadows.
+
+### Testing by playing
+
+`tools/autoplay.js` is a robot player for a local copy. It holds W A S D to
+walk, presses Space to talk and 1-3 to answer, all through the real keyboard
+input, so it gets stuck wherever a player would. In the browser console:
+
+    const bot = (await import('/tools/autoplay.js')).default;
+    bot.run([['talk', 'Grand Vizier'], ['exit', '{'], ['items'], ['shards'], ['gate']]);
+    bot.log
+
 ## Music
 
 Music is generated in the browser by `src/core/music.js` (no audio files).

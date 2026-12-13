@@ -14,9 +14,11 @@ import random
 import sys
 from collections import deque
 
+from rooms import Room, area, IN_TILES, IN_SOLID
+
 W, H = 40, 24
 GROUND = set('.,:_vr=~z')
-SOLID = set('~zTSPBMKoLbhWE#I^AYUVX[]')
+SOLID = set('~zTSPBMKoLbhWE#ID^AYUVX[]')
 THINGS = set('TSPBMKoLbhWE#ID^AnYUV')
 TILES = GROUND | SOLID | THINGS
 
@@ -87,7 +89,7 @@ def kyoto():
     m.put(12, 9, 'S'); m.put(22, 9, 'S')
     for y in (7, 9, 11):
         m.put(6, y, 'S'); m.put(28, y, 'S')
-    m.put(17, 6, '1')            # Emperor on the veranda
+    m.put(17, 5, '{')            # the way into the throne hall
     m.put(20, 9, '2')            # Fujiwara regent
     m.put(14, 8, '3')            # Lady Murasaki
     # Roads
@@ -149,7 +151,7 @@ def estate():
     m.row(2, 15, 27, 'W'); m.col(15, 3, 9, 'W'); m.col(27, 3, 9, 'W')
     m.row(9, 15, 27, 'W'); m.put(21, 9, ',,')
     m.col(21, 10, 11, ','); m.col(22, 10, 11, ',')
-    m.put(22, 7, '2')            # estate lord on his veranda
+    m.put(21, 6, '{')            # the manor door
     m.put(24, 10, '3')           # samurai at the gate
     m.put(16, 8, 'h'); m.put(25, 8, 'h'); m.put(18, 8, 'S')
     # Farmhouses
@@ -188,7 +190,7 @@ def kamakura():
     m.row(8, 14, 25, 'v')
     m.rect(13, 9, 14, 3, '_')
     m.put(12, 9, 'b'); m.put(27, 9, 'b'); m.put(12, 11, 'b'); m.put(27, 11, 'b')
-    m.put(20, 8, '1')            # Hojo Tokimune
+    m.put(19, 7, '{')            # the door of the shogunate's hall
     m.put(23, 10, '4')           # Mongol envoy
     # Roads: west road and the great avenue south
     m.row(12, 1, 20, ',')
@@ -487,6 +489,43 @@ QUESTS = [
 ]
 
 
+# ---------------------------------------------------------------- Rooms
+
+def add_rooms():
+    """Buildings you can enter. Their owners move indoors."""
+    def door(to, locked=None, cond=None):
+        d = {'to': to, 'at': 'x', 'as': 'D'}
+        if cond: d.update({'if': cond, 'locked': locked, 'name': 'The door'})
+        return d
+
+    hall = Room(15, 9, 'VWHWVWAWVWHWV')
+    hall.put(7, 2, 'O').put(7, 3, '1').each('L', (2, 2), (12, 2)).each('P', (4, 2), (10, 2))
+    hall.each('T', (3, 5), (11, 5)).each('C', (3, 6), (11, 6), (6, 5), (8, 5))
+    AREAS['kyoto'].setdefault('exits', {})['{'] = door('palace')
+    AREAS['palace'] = area('The Throne Hall', 'Inside the imperial palace', 'japan', hall, 'kyoto', '{',
+                           npcs={'1': AREAS['kyoto']['npcs'].pop('1')},
+                           walkers=[{'sprite': 'regentNoble', 'path': [[2, 7], [5, 7]], 'speed': 14, 'pause': 2600},
+                                    {'sprite': 'lady', 'path': [[12, 7], [9, 7]], 'speed': 13, 'pause': 3200}])
+
+    manor = Room(13, 8, 'SWVWHWHWVWS')
+    manor.put(6, 3, '2').each('K', (1, 2), (11, 2)).put(9, 2, 'L').each('J', (10, 5), (11, 5))
+    manor.put(3, 4, 'T').each('C', (2, 4), (4, 4), (3, 5)).put(1, 6, 'B')
+    AREAS['estate'].setdefault('exits', {})['{'] = door('manor')
+    AREAS['manor'] = area("The Lord's Manor", 'Rice, records and armour', 'japan', manor, 'estate', '{',
+                          npcs={'2': AREAS['estate']['npcs'].pop('2')})
+
+    bakufu = Room(15, 9, 'HWVWHWAWHWVWH')
+    bakufu.put(7, 3, '1').each('R', (1, 2), (13, 2)).each('L', (4, 2), (10, 2))
+    bakufu.each('T', (3, 5), (11, 5)).each('C', (3, 6), (11, 6), (5, 3), (9, 3))
+    AREAS['kamakura'].setdefault('exits', {})['{'] = door('bakufu')
+    AREAS['bakufu'] = area('The Bakufu', "The shogunate's headquarters", 'japan', bakufu, 'kamakura', '{',
+                           npcs={'1': AREAS['kamakura']['npcs'].pop('1')},
+                           walkers=[{'sprite': 'vassal', 'path': [[5, 7], [9, 7]], 'speed': 16, 'pause': 2200}])
+
+
+add_rooms()
+
+
 # ---------------------------------------------------------------- Checks
 
 def check():
@@ -495,16 +534,18 @@ def check():
     for aid, a in AREAS.items():
         rows = a['map'].rows()
         grids[aid] = rows
-        if len(rows) != H or any(len(r) != W for r in rows):
+        indoor = a.get('indoor')
+        if not indoor and (len(rows) != H or any(len(r) != W for r in rows)):
             errors.append(f'{aid}: wrong size')
-        known = TILES | set('@*wGck') | set(a.get('npcs', {})) | set(a.get('items', {})) | set(a.get('props', {})) | set(a.get('exits', {}))
+        tiles = IN_TILES if indoor else TILES
+        known = tiles | set('@*wGck') | set(a.get('npcs', {})) | set(a.get('items', {})) | set(a.get('props', {})) | set(a.get('exits', {}))
         for y, r in enumerate(rows):
             for x, ch in enumerate(r):
                 if ch not in known:
                     errors.append(f'{aid}: unknown character {ch!r} at {x},{y}')
         for group in ('npcs', 'items', 'props', 'exits'):
             for ch in a.get(group, {}):
-                if ch in TILES:
+                if ch in tiles:
                     errors.append(f'{aid}: {group} key {ch!r} is a tile character')
                 if not any(ch in r for r in rows):
                     errors.append(f'{aid}: {group} key {ch!r} is not on the map')
@@ -513,10 +554,10 @@ def check():
             errors.append(f'{aid}: {n_shards} shards but {len(a.get("scrolls", []))} scrolls')
 
     def walkable(aid, x, y):
-        if not (0 <= x < W and 0 <= y < H):
+        if not (0 <= y < len(grids[aid]) and 0 <= x < len(grids[aid][0])):
             return False
         ch = grids[aid][y][x]
-        if ch in SOLID:
+        if ch in (IN_SOLID if AREAS[aid].get('indoor') else SOLID):
             return False
         if AREAS[aid].get('props', {}).get(ch, {}).get('solid'):
             return False

@@ -23,8 +23,8 @@ export default class BootScene extends Phaser.Scene {
     const images = manifest.images || {};
     const keys = Object.keys(images);
     const done = () => {
+      makePeople(this);          // first, so these win over the older 16x16 placeholders
       makePlaceholders(this);
-      makePeople(this);
       this.scene.start('Menu');
     };
     if (!keys.length) { done(); return; }

@@ -20,6 +20,11 @@ export class DialogBox {
     this.more = txt(scene, W - 30, this.y + this.h - 16, '>', { color: '#ffd75e' });
     this.root.add([bg, this.name, this.body, this.more]);
 
+    // How many lines fit under a speaker's name.
+    this.body.setText('A'); const one = this.body.height; this.body.setText('A\nA');
+    this.lineH = Math.max(8, this.body.height - one);
+    this.body.setText('');
+
     scene.input.on('pointerdown', () => this.advance());
     scene.input.keyboard.on('keydown-SPACE', () => this.advance());
     scene.input.keyboard.on('keydown-ENTER', () => this.advance());
@@ -27,7 +32,13 @@ export class DialogBox {
 
   // pages: [{ name, text }]
   say(pages, onDone) {
-    this.pages = pages;
+    // Text that is too long for the box is split over extra pages.
+    this.pages = [];
+    pages.forEach(p => {
+      const lines = this.body.getWrappedText(p.text);
+      const max = Math.max(1, Math.floor((this.h - (p.name ? 18 : 7) - 4) / this.lineH));
+      for (let i = 0; i < lines.length; i += max) this.pages.push({ name: p.name, text: lines.slice(i, i + max).join('\n') });
+    });
     this.i = 0;
     this.onDone = onDone;
     this.active = true;

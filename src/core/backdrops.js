@@ -193,3 +193,72 @@ export function paintBackdrop(scene, layer, key) {
   (PAINT[key] || PAINT.rift)(scene, layer, g);
   return g;
 }
+
+// Life and depth on top of a painted backdrop: drifting clouds, a flock of
+// birds, dust in the light, and dark shapes close to the "camera" that slide a
+// little against the scene behind them. `back` is behind the actors, `front`
+// is in front of them.
+export function paintAtmosphere(scene, back, front, key, n = 0) {
+  const day = ['court', 'estate', 'kamakura', 'city', 'plain', 'garden'].includes(key);
+  if (day) {
+    const tint = key === 'city' ? 0xffc8a8 : key === 'plain' ? 0xd8d2c4 : 0xffffff;
+    for (let i = 0; i < 3; i++) {
+      const c = scene.add.graphics();
+      c.fillStyle(tint, 0.42).fillEllipse(0, 0, 54 + i * 14, 10).fillEllipse(-12, -5, 30, 9).fillEllipse(14, -4, 26, 8);
+      c.fillStyle(0xffffff, 0.3).fillEllipse(-10, -7, 18, 4);
+      c.setPosition(60 + i * 150 + (n % 2) * 40, TOP + 18 + (i * 17) % 34);
+      back.addAt(c, 1);
+      scene.tweens.add({ targets: c, x: c.x + 36, duration: 15000 + i * 2500, yoyo: true, repeat: -1 });
+    }
+  }
+  if (['city', 'garden', 'estate', 'court', 'sea'].includes(key)) {
+    const flock = scene.add.container(-40, TOP + 30 + (n % 3) * 10);
+    for (let i = 0; i < 5; i++) {
+      const b = scene.add.graphics();
+      b.fillStyle(key === 'sea' ? 0xe8e8f0 : 0x2a2440, 0.9).fillRect(-3, 0, 2, 1).fillRect(-1, 1, 2, 1).fillRect(1, 0, 2, 1);
+      b.setPosition(-i * 9 + (i % 2) * 3, (i % 3) * 5 - i);
+      flock.add(b);
+      scene.tweens.add({ targets: b, scaleY: -1, duration: 260 + i * 30, yoyo: true, repeat: -1 });
+    }
+    back.add(flock);
+    scene.tweens.add({ targets: flock, x: W + 60, y: flock.y - 14, duration: 16000, repeat: -1, repeatDelay: 3000 });
+  }
+  // where feet meet the ground
+  const seat = scene.add.graphics();
+  seat.fillStyle(0x180c30, 0.16).fillRect(0, GROUND_Y - 3, W, 5);
+  seat.fillStyle(0xffffff, 0.08).fillRect(0, GROUND_Y + 2, W, 1);
+  back.add(seat);
+  if (key !== 'storm') {
+    for (let i = 0; i < 12; i++) {
+      const m = scene.add.rectangle((i * 83 + n * 31) % W, GROUND_Y - 10 - (i * 29) % 110, 1, 1, key === 'rift' ? 0xc9b8ff : 0xfff2c8, 0.7);
+      front.add(m);
+      scene.tweens.add({ targets: m, x: m.x - 18, y: m.y - 22, alpha: 0, duration: 5200 + i * 380, repeat: -1, delay: i * 240 });
+    }
+  }
+  // dark shapes near the camera
+  const f = scene.add.graphics(), ink = 0x140c22;
+  f.fillStyle(ink, 0.94);
+  if (key === 'city') {
+    f.fillRect(-16, TOP, 34, BOTTOM - TOP).fillRect(W - 18, TOP, 34, BOTTOM - TOP);
+    f.fillTriangle(18, TOP, 62, TOP, 18, TOP + 46).fillTriangle(W - 18, TOP, W - 62, TOP, W - 18, TOP + 46);
+    f.fillRect(40, TOP, 1, 26); f.fillStyle(0xffd27a, 1).fillRect(38, TOP + 26, 5, 7); f.fillStyle(0xfff3b8, 1).fillRect(39, TOP + 28, 3, 3);
+  } else if (key === 'plain' || key === 'battle') {
+    for (let x = -6; x < W + 6; x += 9) f.fillTriangle(x, BOTTOM, x + 4, BOTTOM - 8 - (x * 7 % 9), x + 8, BOTTOM);
+    [14, 26, W - 22].forEach((x, i) => { f.fillRect(x, TOP + 30 + i * 12, 2, BOTTOM - TOP); f.fillTriangle(x - 2, TOP + 30 + i * 12, x + 1, TOP + 18 + i * 12, x + 4, TOP + 30 + i * 12); });
+  } else if (key === 'garden') {
+    [[-4, 30], [20, 14], [W - 22, 18], [W + 2, 34]].forEach(([x, w]) => f.fillTriangle(x - w / 2, BOTTOM, x, TOP + 6, x + w / 2, BOTTOM));
+    f.fillStyle(0xe8455a, 1); for (let x = 40; x < W - 30; x += 46) f.fillRect(x, BOTTOM - 5, 2, 2);
+    f.fillStyle(ink, 0.94); for (let x = 30; x < W - 20; x += 46) f.fillTriangle(x + 6, BOTTOM, x + 11, BOTTOM - 7, x + 16, BOTTOM);
+  } else if (key === 'sea' || key === 'storm') {
+    f.fillRect(0, BOTTOM - 10, W, 10); for (let x = 20; x < W; x += 70) f.fillRect(x, BOTTOM - 22, 4, 14);
+    f.fillRect(0, BOTTOM - 18, W, 2);
+  } else if (key !== 'rift') {
+    // a branch leaning in from the top corner
+    f.fillRect(-4, TOP + 16, 70, 3).fillRect(40, TOP + 10, 40, 2).fillRect(20, TOP + 19, 3, 16);
+    const leaf = key === 'court' ? 0xf4a9c6 : key === 'kamakura' ? 0xd9532b : 0x3f8f4a;
+    for (let i = 0; i < 16; i++) { f.fillStyle(i % 3 ? leaf : ink, i % 3 ? 0.95 : 0.9); f.fillCircle((i * 23) % 84 - 2, TOP + 6 + (i * 13) % 30, 5 + (i % 3) * 2); }
+    f.fillStyle(ink, 0.94); f.fillRect(W - 12, TOP, 12, BOTTOM - TOP); f.fillRect(W - 22, TOP, 10, 6);
+  }
+  front.add(f);
+  if (scene.textures.exists('vignette')) front.add(scene.add.image(0, TOP, 'vignette').setOrigin(0).setDisplaySize(W, BOTTOM - TOP));
+}

@@ -577,7 +577,7 @@
       "done": "viz_done"
      },
      {
-      "text": "Stand before Sultan Suleyman",
+      "text": "Enter the palace and meet the Sultan",
       "done": "sul_done"
      }
     ]
@@ -615,7 +615,7 @@
       "done": "seen_isfahan"
      },
      {
-      "text": "Present yourself to Shah Abbas",
+      "text": "Find Shah Abbas in his palace",
       "done": "abbas_start"
      },
      {
@@ -642,7 +642,7 @@
       "done": "seen_agra"
      },
      {
-      "text": "Meet the emperor Akbar",
+      "text": "Meet Akbar in his audience hall",
       "done": "akbar_start"
      },
      {
@@ -681,7 +681,7 @@
       "done": "seen_taj"
      },
      {
-      "text": "Hear Shah Jahan at the Taj Mahal",
+      "text": "Find Shah Jahan inside the Taj Mahal",
       "done": "jahan_done"
      },
      {
@@ -783,26 +783,25 @@
      "H_________8_________@__________p_______H",
      "H_mmmmmmmmmmmmm_______________HOHHHHOH_H",
      "H_CmmmmmmmmmmmC_______________HHHHHHHH_H",
-     "H_mmmXXXXXXXmmm___NNNN__NNNN__HHHHjHHH_H",
-     "H_mmmXXXXXXXmmm___aaaaaaaaaa__mmmm1mmm_H",
+     "H_mmmXXXXXXXmmm___NNNN__NNNN__HHHH{HHH_H",
+     "H_mmmXXXXXXXmmm___aaaaaaaaaa__mmmmammm_H",
      "H_mmmXXXXXXXmmm___aa5aaaaa6a__mmmmammm_H",
      "H_mmmXXXXXXXmmm___aaaaaaaaaa__mFmmammm_H",
-     "H_mmmXXX&XXXmmm___NNNN__NNNN__mmmmmm2m_H",
+     "H_mmmXXX?XXXmmm___NNNN__NNNN__mmmmmm2m_H",
      "H_mmmmmmmmmmmmm_______________QmmmmmmQ_H",
      "H_mmm4mmmmmmFmm__Q..J.gg.J..Q__________H",
      "H_CmmmmmmmmmmmC__............__________H",
      "H_gggmmmmmmmggg________________________>",
      "H______________________w_______________>",
      "H_HHHHHH_______________________________H",
-     "H_HHjHHH_Q__w_______________Z_t__t__t__H",
-     "H_aaaa7a_______________________________H",
-     "H_aaaaaa___q___*_______________(_3_(___H",
+     "H_HH}HHH_Q__w_______________Z_t__t__t__H",
+     "H_aaaaaa_______________________________H",
+     "H_aaaaaa___q___________________(_3_(___H",
      "H____________________________________u_H",
      "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH"
     ],
     "scrolls": [
-     "The Ottomans were a sea power as well as a land power. Galley fleets took Rhodes, Crete and Cyprus and drove Venice and Genoa from much of the eastern Mediterranean.",
-     "After 1453 Mehmed II rebuilt Constantinople: Saint Sophia became a mosque, aqueducts brought water, markets reopened. Later sultans added mosques, schools, hospitals and gardens."
+     "The Ottomans were a sea power as well as a land power. Galley fleets took Rhodes, Crete and Cyprus and drove Venice and Genoa from much of the eastern Mediterranean."
     ],
     "exits": {
      ">": {
@@ -814,6 +813,26 @@
       "name": "City gate",
       "locked": "The gate guards will not let a stranger out on the east road. Earn the Sultan's trust first.",
       "travel": "The rift pulls you back in time and far to the east...\n\nChaldiran, north-west Persia. August 1514."
+     },
+     "{": {
+      "to": "throne",
+      "at": "x",
+      "as": "j",
+      "if": [
+       "viz_done"
+      ],
+      "name": "Palace guard",
+      "locked": "The guards cross their spears. \"No one sees the Sultan unless the grand vizier allows it.\""
+     },
+     "}": {
+      "to": "coffeehouse",
+      "at": "x",
+      "as": "j"
+     },
+     "?": {
+      "to": "suleymaniye",
+      "at": "x",
+      "as": "&"
      }
     },
     "props": {
@@ -973,43 +992,6 @@
      }
     ],
     "npcs": {
-     "1": {
-      "name": "Sultan Suleyman",
-      "sprite": "suleyman",
-      "talk": [
-       {
-        "lines": [
-         "(The Sultan looks straight through you. A guard mutters: \"No one reaches him except through the grand vizier.\")"
-        ],
-        "if": [
-         "!viz_done"
-        ]
-       },
-       {
-        "lines": [
-         "I am Suleyman. My armies stand in Hungary, Egypt and Arabia, and my galleys rule the eastern sea.",
-         "Yet something is tearing at time itself. In 1514 Sultan Selim met the Safavid shah at Chaldiran. That day is coming undone.",
-         "Take this shard and the east road. See that the day ends as it should."
-        ],
-        "if": [
-         "viz_done",
-         "!sul_done"
-        ],
-        "mark": true,
-        "do": {
-         "set": [
-          "sul_done"
-         ],
-         "shards": 1
-        }
-       },
-       {
-        "lines": [
-         "An empire built on conquest must keep conquering, or learn to live without it. That is the question I leave my sons."
-        ]
-       }
-      ]
-     },
      "2": {
       "name": "Grand Vizier",
       "sprite": "vizier",
@@ -1055,6 +1037,14 @@
         ],
         "if": [
          "!viz_done"
+        ]
+       },
+       {
+        "lines": [
+         "The Sultan is in his hall, through the palace gate behind me."
+        ],
+        "if": [
+         "!sul_done"
         ]
        },
        {
@@ -1229,48 +1219,6 @@
        {
         "lines": [
          "Weights and measures, weights and measures. An empire runs on them."
-        ]
-       }
-      ]
-     },
-     "7": {
-      "name": "Coffeehouse Poet",
-      "sprite": "poet",
-      "talk": [
-       {
-        "lines": [
-         "Welcome to the coffeehouse! Here men drink, play chess, talk business and argue politics while poets read their newest work.",
-         "That would be me. Two riddles for my guest."
-        ],
-        "if": [
-         "!poet_done"
-        ],
-        "mark": true,
-        "quiz": {
-         "kind": "vocab",
-         "count": 2,
-         "win": {
-          "lines": [
-           "Ha! You may sit at my table any day."
-          ],
-          "do": {
-           "set": [
-            "poet_done"
-           ],
-           "shards": 1,
-           "note": "Coffeehouses were central to social and cultural life in Constantinople: places to do business, play chess, and hear poets and scholars read and debate."
-          }
-         },
-         "lose": {
-          "lines": [
-           "No, no. Have some coffee, clear your head, and try again."
-          ]
-         }
-        }
-       },
-       {
-        "lines": [
-         "Our first poets wrote in Persian. Now Turkish is the language of the court, the poets and the government."
         ]
        }
       ]
@@ -1692,13 +1640,13 @@
      "iffffffffffffffffXXXXXXXfffffffffffffffi",
      "ifffiiOiiiiiOiiffXXXXXXXffiiOiiiiiOiiffi",
      "ifffiiiiiiiiiiiffXXXXXXXffiiiiiiiiiiiffi",
-     "iffffffffffffffffXXX%XXXfffffffffffffffi",
+     "iffffffffffffffffXXX?XXXfffffffffffffffi",
      "iffffffffffffffff9)fffffffffffffNNfNNffi",
-     "iffffffffff:NNNNN::::::2:NNNNNffaaaaaffi",
+     "iffffffffff:NNNNN::::::::NNNNNffaaaaaffi",
      "ifiiOiiifff:::::::::::::::::::ffaa3aaffi",
      "ifiiiiiifff:::::::::::::::::::ffaaaaaefi",
-     "ifiiijiifff:::::::lllll:::::::fffffffffi",
-     "ifffa1affff:::F:::lllll:::F:::ffffff5ffi",
+     "ifiii{iifff:::::::lllll:::::::fffffffffi",
+     "ifffaaaffff:::F:::lllll:::F:::ffffff5ffi",
      "ifffaaaffff:::::::lllll:::::::fff4fffffi",
      "ifffaaaffff::::w::::::::::::::ffff(f(ffi",
      "<feffffffff::::::::::::::::8::fffffffff>",
@@ -1728,6 +1676,16 @@
       "name": "The road to India",
       "locked": "The shah's guards hold the eastern road. Finish your business with Shah Abbas first.",
       "travel": "You follow the road Prince Humayan once took home from his Persian exile...\n\nAgra, Mughal India. 1582."
+     },
+     "{": {
+      "to": "shahpalace",
+      "at": "x",
+      "as": "j"
+     },
+     "?": {
+      "to": "shahmosque",
+      "at": "x",
+      "as": "%"
      }
     },
     "props": {
@@ -1827,7 +1785,7 @@
       "speed": 16
      },
      {
-      "sprite": "lady",
+      "sprite": "pe_lady",
       "path": [
        [
         31,
@@ -1866,105 +1824,6 @@
      }
     ],
     "npcs": {
-     "1": {
-      "name": "Shah Abbas",
-      "sprite": "abbas",
-      "talk": [
-       {
-        "lines": [
-         "I am Abbas. When I took the throne this empire was pressed on every side. Look at it now.",
-         "See my capital for yourself: the carpet workshops, my new musketeers, and the mullahs who teach my people.",
-         "Then come and tell me what you make of it."
-        ],
-        "if": [
-         "!abbas_start"
-        ],
-        "mark": true,
-        "do": {
-         "set": [
-          "abbas_start"
-         ]
-        }
-       },
-       {
-        "lines": [
-         "You have seen it. Roads, rest houses, safe merchants, and a standing army of nearly forty thousand.",
-         "And yet I trust no one. I have had my own sons killed or blinded, so that none could take my throne. Who rules after me?",
-         "...Take this, and go east."
-        ],
-        "if": [
-         "know_weaver",
-         "know_sherley",
-         "know_mullah",
-         "!abbas_done"
-        ],
-        "mark": true,
-        "do": {
-         "set": [
-          "abbas_done"
-         ],
-         "shards": 1,
-         "note": "Abbas the Great (1587-1629) brought the Safavids to their peak. But he killed or blinded his heirs; a weak grandson followed, and decline set in. In 1722 Afghan tribes took Isfahan and the dynasty fell."
-        }
-       },
-       {
-        "lines": [
-         "The workshops are east of the square, the soldiers by the gun foundry, the mullah at the mosque."
-        ],
-        "if": [
-         "!abbas_done"
-        ]
-       },
-       {
-        "lines": [
-         "India lies to the east. A Mughal prince, Humayan, once sheltered at our court before he won back his throne."
-        ]
-       }
-      ]
-     },
-     "2": {
-      "name": "Mullah",
-      "sprite": "mullah",
-      "talk": [
-       {
-        "lines": [
-         "The Safavids began as Sufi mystics. Now Shi'a Islam is the faith of the state, and the shah claims descent from the imams.",
-         "We mullahs lead prayers and teach in the mosque schools. The state supervises and supports us.",
-         "Tell me what you have learned."
-        ],
-        "if": [
-         "abbas_start",
-         "!know_mullah"
-        ],
-        "mark": true,
-        "quiz": {
-         "kind": "vocab",
-         "count": 1,
-         "win": {
-          "lines": [
-           "Good. Knowledge is a kind of prayer."
-          ],
-          "do": {
-           "set": [
-            "know_mullah"
-           ],
-           "note": "Under the Safavids, state-supervised mullahs and mosque schools converted most Iranians to Shi'ism. It became part of Iranian identity, setting Persia apart from its Arab and Turkic neighbours."
-          }
-         },
-         "lose": {
-          "lines": [
-           "That is not right. Reflect, and return."
-          ]
-         }
-        }
-       },
-       {
-        "lines": [
-         "Every Friday the sermon names the shah. Faith and throne hold each other up."
-        ]
-       }
-      ]
-     },
      "3": {
       "name": "Carpet Weaver",
       "sprite": "weaver",
@@ -2093,7 +1952,7 @@
      },
      "7": {
       "name": "Woman of Isfahan",
-      "sprite": "lady",
+      "sprite": "pe_lady",
       "wander": 2,
       "talk": [
        {
@@ -2216,13 +2075,13 @@
      "RssssssssssssssssssssssssssssssssssssR",
      "RsssssssssssRRORRRRRRRRORRsssssssss*sR",
      "RsssssssssssRRRRRRRRRRRRRRssRRRRRRsssR",
-     "RsssstsstsssRRRRRRRjRRRRRRssRRRjRRsssR",
-     "RssZsssssssssssssaa1aasssssssssssssssR",
-     "Rssssssssssssssssaaaaasssssssss6sssssR",
-     "Rsssss2ssssssssssaaaaasssssssssssssssR",
-     "Rsssssssssssssss3aaaaa4ssssssssssssssR",
+     "RsssstsstsssRRRRRRR{RRRRRRssRRR}RRsssR",
+     "RssZsssssssssssssaaaaasssssssssssssssR",
      "RssssssssssssssssaaaaasssssssssssssssR",
-     "Rssssssssswssssssaa5aasssssssssssssssR",
+     "Rsssss2ssssssssssaaaaasssssssssssssssR",
+     "RssssssssssssssssaaaaasssssssssssssssR",
+     "RssssssssssssssssaaaaasssssssssssssssR",
+     "RssssssssswssssssaaaaasssssssssssssssR",
      "<ssssssssssssssssssssssssssssssssssss>",
      "<ssssssssssssssssssssssssssssssssssss>",
      "RssssssssssssssssssssssssssssssssssssR",
@@ -2253,6 +2112,16 @@
       "name": "The rift",
       "locked": "The way forward shimmers and will not open. Akbar's story is not finished.",
       "travel": "Seventy years slip by. Akbar's grandson rules, and by the river a white tomb is rising...\n\nAgra, the 1650s."
+     },
+     "{": {
+      "to": "akbarhall",
+      "at": "x",
+      "as": "j"
+     },
+     "}": {
+      "to": "taxoffice",
+      "at": "x",
+      "as": "j"
      }
     },
     "walkers": [
@@ -2345,106 +2214,6 @@
      }
     ],
     "npcs": {
-     "1": {
-      "name": "Emperor Akbar",
-      "sprite": "akbar",
-      "talk": [
-       {
-        "lines": [
-         "Sati? I have outlawed it. No widow in my empire is to be forced onto a pyre. I once rode out myself to stop one.",
-         "Tell her she is under my protection."
-        ],
-        "if": [
-         "sati_start",
-         "!sati_decree"
-        ],
-        "mark": true,
-        "do": {
-         "set": [
-          "sati_decree"
-         ]
-        }
-       },
-       {
-        "lines": [
-         "I am Akbar. I became emperor at thirteen, and every enemy of my house thought India was theirs for the taking. They were wrong.",
-         "Most of my subjects are Hindu. No empire lasts if its ruler treats most of his people as enemies.",
-         "Carry my decree to the tax collector: the jizya, the head tax on non-Muslims, is abolished. Then speak with the Rajput prince."
-        ],
-        "if": [
-         "!akbar_start"
-        ],
-        "mark": true,
-        "do": {
-         "set": [
-          "akbar_start"
-         ]
-        }
-       },
-       {
-        "lines": [
-         "The tax is ended and the Rajputs ride with us. Hindus hold the highest offices in my government.",
-         "But tolerance is only a beginning. I have made a new faith, the Din-i-Ilahi, drawn from all the religions of India.",
-         "Ask the three scholars at my court what they think of it."
-        ],
-        "if": [
-         "jizya_done",
-         "rajput_done",
-         "!akbar_mid"
-        ],
-        "mark": true,
-        "do": {
-         "set": [
-          "akbar_mid"
-         ],
-         "shards": 1,
-         "note": "Akbar reconciled the Hindu majority to Mughal rule: he abolished the jizya, encouraged marriage with Rajput families, promoted Hindus to high office and allowed new temples."
-        }
-       },
-       {
-        "lines": [
-         "None of them? Not the Hindus, and not the Muslims...",
-         "Then it will die with me. Still, the peace holds.",
-         "Take this. Go and see what my grandson builds."
-        ],
-        "if": [
-         "ask_pandit",
-         "ask_christian",
-         "ask_muslim",
-         "!akbar_done"
-        ],
-        "mark": true,
-        "do": {
-         "set": [
-          "akbar_done"
-         ],
-         "shards": 1,
-         "note": "Akbar's Din-i-Ilahi blended elements of many faiths to end quarrels between Hindus and Muslims. Both rejected it, and it did not outlast him."
-        }
-       },
-       {
-        "lines": [
-         "The tax collector keeps his office to the east. The Rajput prince is camped to the west."
-        ],
-        "if": [
-         "!akbar_mid"
-        ]
-       },
-       {
-        "lines": [
-         "The scholars stand around my carpet. Ask each of them."
-        ],
-        "if": [
-         "!akbar_done"
-        ]
-       },
-       {
-        "lines": [
-         "I sleep three hours a night. There is an empire to run."
-        ]
-       }
-      ]
-     },
      "2": {
       "name": "Rajput Prince",
       "sprite": "rajput",
@@ -2483,114 +2252,6 @@
        {
         "lines": [
          "We are granted villages for our support. In return we bring cavalry whenever the emperor calls."
-        ]
-       }
-      ]
-     },
-     "3": {
-      "name": "Hindu Scholar",
-      "sprite": "pandit",
-      "talk": [
-       {
-        "lines": [
-         "The emperor ended the ban on new temples, and has told Muslims to respect the cow. For that we honour him.",
-         "But a new religion, invented at court? No. We will keep our own."
-        ],
-        "if": [
-         "akbar_mid",
-         "!ask_pandit"
-        ],
-        "mark": true,
-        "do": {
-         "set": [
-          "ask_pandit"
-         ]
-        }
-       },
-       {
-        "lines": [
-         "Akbar cannot read, yet he has books read aloud to him and forgets nothing."
-        ]
-       }
-      ]
-     },
-     "4": {
-      "name": "Christian Scholar",
-      "sprite": "jesuit",
-      "talk": [
-       {
-        "lines": [
-         "I came from Europe to debate before the emperor. He questions Christians, Muslims and Hindus alike.",
-         "His new creed takes a piece of each faith. It is none of ours, and I doubt it will outlive him."
-        ],
-        "if": [
-         "akbar_mid",
-         "!ask_christian"
-        ],
-        "mark": true,
-        "do": {
-         "set": [
-          "ask_christian"
-         ]
-        }
-       },
-       {
-        "lines": [
-         "I have never met a ruler so curious."
-        ]
-       }
-      ]
-     },
-     "5": {
-      "name": "Muslim Scholar",
-      "sprite": "mullah",
-      "talk": [
-       {
-        "lines": [
-         "He ended the head tax and lets new temples rise. Now this Din-i-Ilahi. Many of us believe he goes too far.",
-         "The faithful will not follow him there."
-        ],
-        "if": [
-         "akbar_mid",
-         "!ask_muslim"
-        ],
-        "mark": true,
-        "do": {
-         "set": [
-          "ask_muslim"
-         ]
-        }
-       },
-       {
-        "lines": [
-         "Earlier Muslim rulers of India all collected the jizya. Akbar is something new."
-        ]
-       }
-      ]
-     },
-     "6": {
-      "name": "Tax Collector",
-      "sprite": "collector",
-      "talk": [
-       {
-        "lines": [
-         "A decree? ...The head tax on unbelievers, ended. Every Muslim ruler before him levied it.",
-         "The Hindu villages will bless his name. Very well. It is done."
-        ],
-        "if": [
-         "akbar_start",
-         "!jizya_done"
-        ],
-        "mark": true,
-        "do": {
-         "set": [
-          "jizya_done"
-         ]
-        }
-       },
-       {
-        "lines": [
-         "Local notables, many of them Hindu, keep their posts as long as they swear loyalty and pay their taxes on time."
         ]
        }
       ]
@@ -2712,9 +2373,9 @@
      "R..C...C...C....XXXXXXXXX....C...C...*.R",
      "R...............XXXXXXXXX..............R",
      "R...............XXXXXXXXX..............R",
-     "R...............XXXX$XXXX..............R",
+     "R...............XXXX?XXXX..............R",
      "R.........mmmmmmmmmmmmmmmmmmmmm........R",
-     "R.........mmm2mmmmmmmm1mmmm6mmm........R",
+     "R.........mmm2mmmmmmmmmmmmm6mmm........R",
      "R................mmmmmmm...............R",
      "R....ggggggggg..Cm.lll.mC..ggggggggg...R",
      "R....ggegggggg...m.lll.m...gggggggggJ..R",
@@ -2737,6 +2398,11 @@
      "<": {
       "to": "agra",
       "at": ">"
+     },
+     "?": {
+      "to": "tomb",
+      "at": "x",
+      "as": "$"
      }
     },
     "items": {
@@ -2785,7 +2451,7 @@
       "speed": 16
      },
      {
-      "sprite": "mason",
+      "sprite": "mu_mason",
       "path": [
        [
         11,
@@ -2839,38 +2505,9 @@
      }
     ],
     "npcs": {
-     "1": {
-      "name": "Shah Jahan",
-      "sprite": "shahjahan",
-      "talk": [
-       {
-        "lines": [
-         "I built this for Mumtaz Mahal, my wife. She lies at its heart.",
-         "My father Jahangir and I added little land to Akbar's empire. We gave it beauty instead: paintings, gardens, marble.",
-         "They say my people have paid dearly for it. Perhaps. Take this shard."
-        ],
-        "if": [
-         "!jahan_done"
-        ],
-        "mark": true,
-        "do": {
-         "set": [
-          "jahan_done"
-         ],
-         "shards": 1,
-         "note": "Under Jahangir and Shah Jahan, Mughal India reached its peak of splendour. But the bureaucracy and army grew bloated and backward, and ordinary people paid heavily for wonders like the Taj Mahal."
-        }
-       },
-       {
-        "lines": [
-         "I planned a second tomb for myself, in black marble, across the river. My sons had other ideas."
-        ]
-       }
-      ]
-     },
      "2": {
       "name": "Marble Mason",
-      "sprite": "mason",
+      "sprite": "mu_mason",
       "talk": [
        {
         "lines": [
@@ -3056,6 +2693,734 @@
        {
         "lines": [
          "On the audience hall at Delhi it is written: \"If there is paradise on earth, it is here.\""
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "throne": {
+    "name": "The Sultan's Hall",
+    "sub": "Inside the palace",
+    "indoor": true,
+    "style": "ottoman",
+    "map": [
+     "###############",
+     "#WVWHWAWAWHWVW#",
+     "#L...P.O.P...L#",
+     "#......1......#",
+     "#..I...a...I..#",
+     "#....C.a.C....#",
+     "#......a......#",
+     "#..I...a...I..#",
+     "#K.....a.....K#",
+     "#######x#######"
+    ],
+    "exits": {
+     "x": {
+      "to": "constantinople",
+      "at": "{",
+      "as": "D"
+     }
+    },
+    "npcs": {
+     "1": {
+      "name": "Sultan Suleyman",
+      "sprite": "suleyman",
+      "talk": [
+       {
+        "lines": [
+         "(The Sultan looks straight through you. A guard mutters: \"No one reaches him except through the grand vizier.\")"
+        ],
+        "if": [
+         "!viz_done"
+        ]
+       },
+       {
+        "lines": [
+         "I am Suleyman. My armies stand in Hungary, Egypt and Arabia, and my galleys rule the eastern sea.",
+         "Yet something is tearing at time itself. In 1514 Sultan Selim met the Safavid shah at Chaldiran. That day is coming undone.",
+         "Take this shard and the east road. See that the day ends as it should."
+        ],
+        "if": [
+         "viz_done",
+         "!sul_done"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "sul_done"
+         ],
+         "shards": 1
+        }
+       },
+       {
+        "lines": [
+         "An empire built on conquest must keep conquering, or learn to live without it. That is the question I leave my sons."
+        ]
+       }
+      ]
+     }
+    },
+    "walkers": [
+     {
+      "sprite": "janissary",
+      "path": [
+       [
+        4,
+        8
+       ],
+       [
+        10,
+        8
+       ]
+      ],
+      "speed": 14,
+      "pause": 2600
+     }
+    ]
+   },
+   "coffeehouse": {
+    "name": "A Coffeehouse",
+    "sub": "Chess, gossip and poetry",
+    "indoor": true,
+    "style": "ottoman",
+    "map": [
+     "#############",
+     "#SWVWHWHWVWS#",
+     "#NNN,,L,,,JJ#",
+     "#,,,,,,,,,,,#",
+     "#,,,,a7a,,,,#",
+     "#CTC,aaa,CTC#",
+     "#,C,,,,,,,C,#",
+     "#,,,,,,,,,,,#",
+     "######x######"
+    ],
+    "exits": {
+     "x": {
+      "to": "constantinople",
+      "at": "}",
+      "as": "D"
+     }
+    },
+    "npcs": {
+     "7": {
+      "name": "Coffeehouse Poet",
+      "sprite": "ot_poet",
+      "talk": [
+       {
+        "lines": [
+         "Welcome to the coffeehouse! Here men drink, play chess, talk business and argue politics while poets read their newest work.",
+         "That would be me. Two riddles for my guest."
+        ],
+        "if": [
+         "!poet_done"
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "vocab",
+         "count": 2,
+         "win": {
+          "lines": [
+           "Ha! You may sit at my table any day."
+          ],
+          "do": {
+           "set": [
+            "poet_done"
+           ],
+           "shards": 1,
+           "note": "Coffeehouses were central to social and cultural life in Constantinople: places to do business, play chess, and hear poets and scholars read and debate."
+          }
+         },
+         "lose": {
+          "lines": [
+           "No, no. Have some coffee, clear your head, and try again."
+          ]
+         }
+        }
+       },
+       {
+        "lines": [
+         "Our first poets wrote in Persian. Now Turkish is the language of the court, the poets and the government."
+        ]
+       }
+      ]
+     }
+    },
+    "walkers": [
+     {
+      "sprite": "porter",
+      "path": [
+       [
+        4,
+        3
+       ],
+       [
+        9,
+        3
+       ]
+      ],
+      "speed": 16,
+      "pause": 2400
+     },
+     {
+      "sprite": "townsman",
+      "path": [
+       [
+        4,
+        7
+       ],
+       [
+        8,
+        7
+       ]
+      ],
+      "speed": 13,
+      "pause": 3600
+     }
+    ]
+   },
+   "suleymaniye": {
+    "name": "The Suleymaniye",
+    "sub": "Under the great dome",
+    "indoor": true,
+    "style": "ottoman",
+    "map": [
+     "#################",
+     "#VWHWVWAAAWVWHWV#",
+     "#L.............L#",
+     "#....aaa*aaa....#",
+     "#..I.aaaaaaa.I..#",
+     "#....aaaaaaa....#",
+     "#....aaaaaa1....#",
+     "#..I.aaaaaaa.I..#",
+     "#....aaaaaaa....#",
+     "#...............#",
+     "########x########"
+    ],
+    "exits": {
+     "x": {
+      "to": "constantinople",
+      "at": "?",
+      "as": "D"
+     }
+    },
+    "scrolls": [
+     "After 1453 Mehmed II rebuilt Constantinople: Saint Sophia became a mosque, aqueducts brought water, markets reopened. Later sultans added mosques, schools, hospitals and gardens."
+    ],
+    "npcs": {
+     "1": {
+      "name": "Student",
+      "sprite": "townsman",
+      "wander": 1,
+      "talk": [
+       {
+        "lines": [
+         "A great mosque is more than a prayer hall. Schools and hospitals stand around this one, paid for by the Sultan."
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "shahpalace": {
+    "name": "The Shah's Palace",
+    "sub": "Court of Abbas the Great",
+    "indoor": true,
+    "style": "persian",
+    "map": [
+     "###############",
+     "#WVWHWAWAWHWVW#",
+     "#P.....O.....P#",
+     "#.....a1a.....#",
+     "#....CaaaC....#",
+     "#..F..aaa..F..#",
+     "#.....aaa.....#",
+     "#.....aaa.....#",
+     "#..I..aaa..I..#",
+     "#######x#######"
+    ],
+    "exits": {
+     "x": {
+      "to": "isfahan",
+      "at": "{",
+      "as": "D"
+     }
+    },
+    "npcs": {
+     "1": {
+      "name": "Shah Abbas",
+      "sprite": "abbas",
+      "talk": [
+       {
+        "lines": [
+         "I am Abbas. When I took the throne this empire was pressed on every side. Look at it now.",
+         "See my capital for yourself: the carpet workshops, my new musketeers, and the mullahs who teach my people.",
+         "Then come and tell me what you make of it."
+        ],
+        "if": [
+         "!abbas_start"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "abbas_start"
+         ]
+        }
+       },
+       {
+        "lines": [
+         "You have seen it. Roads, rest houses, safe merchants, and a standing army of nearly forty thousand.",
+         "And yet I trust no one. I have had my own sons killed or blinded, so that none could take my throne. Who rules after me?",
+         "...Take this, and go east."
+        ],
+        "if": [
+         "know_weaver",
+         "know_sherley",
+         "know_mullah",
+         "!abbas_done"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "abbas_done"
+         ],
+         "shards": 1,
+         "note": "Abbas the Great (1587-1629) brought the Safavids to their peak. But he killed or blinded his heirs; a weak grandson followed, and decline set in. In 1722 Afghan tribes took Isfahan and the dynasty fell."
+        }
+       },
+       {
+        "lines": [
+         "The workshops are east of the square, the soldiers by the gun foundry, the mullah inside the mosque."
+        ],
+        "if": [
+         "!abbas_done"
+        ]
+       },
+       {
+        "lines": [
+         "India lies to the east. A Mughal prince, Humayan, once sheltered at our court before he won back his throne."
+        ]
+       }
+      ]
+     }
+    },
+    "walkers": [
+     {
+      "sprite": "ghulam",
+      "path": [
+       [
+        2,
+        7
+       ],
+       [
+        5,
+        7
+       ]
+      ],
+      "speed": 14,
+      "pause": 2800
+     }
+    ]
+   },
+   "shahmosque": {
+    "name": "The Shah Mosque",
+    "sub": "Blue tile and quiet",
+    "indoor": true,
+    "style": "persian",
+    "map": [
+     "###############",
+     "#VWAWVAAAVWAWV#",
+     "#L...........L#",
+     "#...aaa2aaa...#",
+     "#.I.aaaaaaa.I.#",
+     "#...aaaaaaa...#",
+     "#...aaaaaaa...#",
+     "#.I.aaaaaaa.I.#",
+     "#.............#",
+     "#######x#######"
+    ],
+    "exits": {
+     "x": {
+      "to": "isfahan",
+      "at": "?",
+      "as": "D"
+     }
+    },
+    "npcs": {
+     "2": {
+      "name": "Mullah",
+      "sprite": "mullah",
+      "talk": [
+       {
+        "lines": [
+         "The Safavids began as Sufi mystics. Now Shi'a Islam is the faith of the state, and the shah claims descent from the imams.",
+         "We mullahs lead prayers and teach in the mosque schools. The state supervises and supports us.",
+         "Tell me what you have learned."
+        ],
+        "if": [
+         "abbas_start",
+         "!know_mullah"
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "vocab",
+         "count": 1,
+         "win": {
+          "lines": [
+           "Good. Knowledge is a kind of prayer."
+          ],
+          "do": {
+           "set": [
+            "know_mullah"
+           ],
+           "note": "Under the Safavids, state-supervised mullahs and mosque schools converted most Iranians to Shi'ism. It became part of Iranian identity, setting Persia apart from its Arab and Turkic neighbours."
+          }
+         },
+         "lose": {
+          "lines": [
+           "That is not right. Reflect, and return."
+          ]
+         }
+        }
+       },
+       {
+        "lines": [
+         "Every Friday the sermon names the shah. Faith and throne hold each other up."
+        ]
+       }
+      ]
+     }
+    },
+    "walkers": [
+     {
+      "sprite": "townsman",
+      "path": [
+       [
+        5,
+        8
+       ],
+       [
+        9,
+        8
+       ]
+      ],
+      "speed": 12,
+      "pause": 4000
+     }
+    ]
+   },
+   "akbarhall": {
+    "name": "Akbar's Audience Hall",
+    "sub": "Where every faith is heard",
+    "indoor": true,
+    "style": "mughal",
+    "map": [
+     "#################",
+     "#WVWHWVWAWVWHWVW#",
+     "#..L....O....L..#",
+     "#...C.aa1aa.C...#",
+     "#.I...aaaaa...I.#",
+     "#....3aaaaa4....#",
+     "#.....aaaaa.....#",
+     "#.....aaaaa.....#",
+     "#.I..5aaaaaC..I.#",
+     "#.....aaaaa.....#",
+     "########x########"
+    ],
+    "exits": {
+     "x": {
+      "to": "agra",
+      "at": "{",
+      "as": "D"
+     }
+    },
+    "npcs": {
+     "1": {
+      "name": "Emperor Akbar",
+      "sprite": "akbar",
+      "talk": [
+       {
+        "lines": [
+         "Sati? I have outlawed it. No widow in my empire is to be forced onto a pyre. I once rode out myself to stop one.",
+         "Tell her she is under my protection."
+        ],
+        "if": [
+         "sati_start",
+         "!sati_decree"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "sati_decree"
+         ]
+        }
+       },
+       {
+        "lines": [
+         "I am Akbar. I became emperor at thirteen, and every enemy of my house thought India was theirs for the taking. They were wrong.",
+         "Most of my subjects are Hindu. No empire lasts if its ruler treats most of his people as enemies.",
+         "Carry my decree to the tax collector: the jizya, the head tax on non-Muslims, is abolished. Then speak with the Rajput prince."
+        ],
+        "if": [
+         "!akbar_start"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "akbar_start"
+         ]
+        }
+       },
+       {
+        "lines": [
+         "The tax is ended and the Rajputs ride with us. Hindus hold the highest offices in my government.",
+         "But tolerance is only a beginning. I have made a new faith, the Din-i-Ilahi, drawn from all the religions of India.",
+         "Ask the three scholars at my court what they think of it."
+        ],
+        "if": [
+         "jizya_done",
+         "rajput_done",
+         "!akbar_mid"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "akbar_mid"
+         ],
+         "shards": 1,
+         "note": "Akbar reconciled the Hindu majority to Mughal rule: he abolished the jizya, encouraged marriage with Rajput families, promoted Hindus to high office and allowed new temples."
+        }
+       },
+       {
+        "lines": [
+         "None of them? Not the Hindus, and not the Muslims...",
+         "Then it will die with me. Still, the peace holds.",
+         "Take this. Go and see what my grandson builds."
+        ],
+        "if": [
+         "ask_pandit",
+         "ask_christian",
+         "ask_muslim",
+         "!akbar_done"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "akbar_done"
+         ],
+         "shards": 1,
+         "note": "Akbar's Din-i-Ilahi blended elements of many faiths to end quarrels between Hindus and Muslims. Both rejected it, and it did not outlast him."
+        }
+       },
+       {
+        "lines": [
+         "The tax collector keeps his office east of this hall. The Rajput prince is camped to the west."
+        ],
+        "if": [
+         "!akbar_mid"
+        ]
+       },
+       {
+        "lines": [
+         "The scholars stand here in my hall. Ask each of them."
+        ],
+        "if": [
+         "!akbar_done"
+        ]
+       },
+       {
+        "lines": [
+         "I sleep three hours a night. There is an empire to run."
+        ]
+       }
+      ]
+     },
+     "3": {
+      "name": "Hindu Scholar",
+      "sprite": "pandit",
+      "talk": [
+       {
+        "lines": [
+         "The emperor ended the ban on new temples, and has told Muslims to respect the cow. For that we honour him.",
+         "But a new religion, invented at court? No. We will keep our own."
+        ],
+        "if": [
+         "akbar_mid",
+         "!ask_pandit"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "ask_pandit"
+         ]
+        }
+       },
+       {
+        "lines": [
+         "Akbar cannot read, yet he has books read aloud to him and forgets nothing."
+        ]
+       }
+      ]
+     },
+     "4": {
+      "name": "Christian Scholar",
+      "sprite": "jesuit",
+      "talk": [
+       {
+        "lines": [
+         "I came from Europe to debate before the emperor. He questions Christians, Muslims and Hindus alike.",
+         "His new creed takes a piece of each faith. It is none of ours, and I doubt it will outlive him."
+        ],
+        "if": [
+         "akbar_mid",
+         "!ask_christian"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "ask_christian"
+         ]
+        }
+       },
+       {
+        "lines": [
+         "I have never met a ruler so curious."
+        ]
+       }
+      ]
+     },
+     "5": {
+      "name": "Muslim Scholar",
+      "sprite": "mullah",
+      "talk": [
+       {
+        "lines": [
+         "He ended the head tax and lets new temples rise. Now this Din-i-Ilahi. Many of us believe he goes too far.",
+         "The faithful will not follow him there."
+        ],
+        "if": [
+         "akbar_mid",
+         "!ask_muslim"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "ask_muslim"
+         ]
+        }
+       },
+       {
+        "lines": [
+         "Earlier Muslim rulers of India all collected the jizya. Akbar is something new."
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "taxoffice": {
+    "name": "The Tax Office",
+    "sub": "Ledgers and strongboxes",
+    "indoor": true,
+    "style": "mughal",
+    "map": [
+     "###########",
+     "#SWVWHWVWS#",
+     "#K.......K#",
+     "#....6....#",
+     "#....T....#",
+     "#J......L.#",
+     "#.........#",
+     "#####x#####"
+    ],
+    "exits": {
+     "x": {
+      "to": "agra",
+      "at": "}",
+      "as": "D"
+     }
+    },
+    "npcs": {
+     "6": {
+      "name": "Tax Collector",
+      "sprite": "collector",
+      "talk": [
+       {
+        "lines": [
+         "A decree? ...The head tax on unbelievers, ended. Every Muslim ruler before him levied it.",
+         "The Hindu villages will bless his name. Very well. It is done."
+        ],
+        "if": [
+         "akbar_start",
+         "!jizya_done"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "jizya_done"
+         ]
+        }
+       },
+       {
+        "lines": [
+         "Local notables, many of them Hindu, keep their posts as long as they swear loyalty and pay their taxes on time."
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "tomb": {
+    "name": "Inside the Taj Mahal",
+    "sub": "The tomb of Mumtaz Mahal",
+    "indoor": true,
+    "style": "taj",
+    "map": [
+     "#############",
+     "#AWVWAAAWVWA#",
+     "#L.........L#",
+     "#..I.....I..#",
+     "#.....M.....#",
+     "#...P...P...#",
+     "#.....1.....#",
+     "#..I.....I..#",
+     "#...........#",
+     "######x######"
+    ],
+    "exits": {
+     "x": {
+      "to": "taj",
+      "at": "?",
+      "as": "D"
+     }
+    },
+    "npcs": {
+     "1": {
+      "name": "Shah Jahan",
+      "sprite": "shahjahan",
+      "talk": [
+       {
+        "lines": [
+         "I built this for Mumtaz Mahal, my wife. She lies at its heart.",
+         "My father Jahangir and I added little land to Akbar's empire. We gave it beauty instead: paintings, gardens, marble.",
+         "They say my people have paid dearly for it. Perhaps. Take this shard."
+        ],
+        "if": [
+         "!jahan_done"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "jahan_done"
+         ],
+         "shards": 1,
+         "note": "Under Jahangir and Shah Jahan, Mughal India reached its peak of splendour. But the bureaucracy and army grew bloated and backward, and ordinary people paid heavily for wonders like the Taj Mahal."
+        }
+       },
+       {
+        "lines": [
+         "I planned a second tomb for myself, in black marble, across the river. My sons had other ideas."
         ]
        }
       ]

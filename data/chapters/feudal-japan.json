@@ -658,8 +658,8 @@
      "S....S.S.^^^^^^^^^^^^^^^^^.......B...BBT",
      "T.P..S...^^^^^^^^^^^^^^^^^.......B..*.BT",
      "T...S....^^^^^^^^^^^^^^^^^.............T",
-     "T....S...#II#II#DDD#II#II#.p..P........S",
-     "T........vvvvvvvv1vvvvvvvv......P..B...T",
+     "T....S...#II#II#D{D#II#II#.p..P........S",
+     "T........vvvvvvvvvvvvvvvvv......P..B...T",
      "T.S...S._L_______________L_.S.S..S..T..T",
      "B.......______3____________............T",
      "T....SS.____S_______2_S____.S..XYX.....T",
@@ -687,6 +687,11 @@
       "to": "estate",
       "at": "<",
       "travel": "You leave the capital and follow the road east into the provinces, where the court's orders grow faint."
+     },
+     "{": {
+      "to": "palace",
+      "at": "x",
+      "as": "D"
      }
     },
     "items": {
@@ -705,61 +710,6 @@
      }
     },
     "npcs": {
-     "1": {
-      "name": "The Emperor",
-      "sprite": "emperor",
-      "talk": [
-       {
-        "if": [
-         "!tax_start"
-        ],
-        "mark": true,
-        "lines": [
-         "I am the Son of Heaven, descended from Amaterasu, the sun goddess.",
-         "Yet my treasury is empty. The great estates send me no rice.",
-         "Carry this tax order east to the estate lord. Remind him who rules Japan."
-        ],
-        "do": {
-         "set": [
-          "tax_start"
-         ]
-        }
-       },
-       {
-        "if": [
-         "tax_refused",
-         "!tax_done"
-        ],
-        "mark": true,
-        "lines": [
-         "He refused? And showed you a charter of immunity...",
-         "So it is true. I reign, but I do not rule.",
-         "Take this shard. I have little else left to give."
-        ],
-        "do": {
-         "set": [
-          "tax_done"
-         ],
-         "shards": 1,
-         "note": "Shoen estates held charters that made them immune from imperial taxes and officials. The emperor reigned, but real power moved to those who held land."
-        }
-       },
-       {
-        "if": [
-         "tax_start",
-         "!tax_refused"
-        ],
-        "lines": [
-         "The estate lies east along the road. Go."
-        ]
-       },
-       {
-        "lines": [
-         "Poetry, incense, moon-viewing. That is what remains for an emperor."
-        ]
-       }
-      ]
-     },
      "2": {
       "name": "Fujiwara Regent",
       "sprite": "regentNoble",
@@ -896,8 +846,8 @@
      "T......P.......W.^^^^^^^^^^W.~~........T",
      "T.*......AAAA..W.^^^^^^^^^^W~~~~...T...T",
      "T..AAAA..AAAA..W.^^^^^^^^^^W~~~~...S...T",
-     "T..AAAA..##D#..W.#II#DD#II#W.~~........T",
-     "T..#D##....,...W.vvvvv2vvvvW.~~...S.P..T",
+     "T..AAAA..##D#..W.#II#{D#II#W.~~........T",
+     "T..#D##....,...W.vvvvvvvvvvW.~~...S.P..T",
      "P...,......,.K.Wh.S......h.W.~~.....P..T",
      "T...,..h...,.P.WWWWWW,,WWWWW.~~........T",
      "T...,.4..P.,.........,,.3....~~....P...T",
@@ -934,6 +884,11 @@
       "name": "Barrier guard",
       "locked": "No one travels the road to Kamakura without a warrior's letter. Ask the samurai at the manor gate.",
       "travel": "You walk the eastern sea road for twelve days. The court's world of poetry fades behind you. Ahead lies a city of warriors."
+     },
+     "{": {
+      "to": "manor",
+      "at": "x",
+      "as": "D"
      }
     },
     "npcs": {
@@ -986,35 +941,6 @@
        {
         "lines": [
          "We plant, we weed, we harvest. The lord takes his share. That is the shoen."
-        ]
-       }
-      ]
-     },
-     "2": {
-      "name": "Estate Lord",
-      "sprite": "lord",
-      "talk": [
-       {
-        "if": [
-         "tax_start",
-         "!tax_refused"
-        ],
-        "mark": true,
-        "lines": [
-         "A tax order? From the emperor? Ha!",
-         "See this charter. My shoen is immune: no tax, and no imperial official may even set foot here.",
-         "Take your paper back to Heian-kyo. The rice stays with me."
-        ],
-        "do": {
-         "set": [
-          "tax_refused"
-         ]
-        }
-       },
-       {
-        "lines": [
-         "Welcome to my shoen. Nobles and temples hold estates like this all over Japan.",
-         "The more land we shelter from taxes, the poorer the throne becomes. Such a pity."
         ]
        }
       ]
@@ -1100,8 +1026,8 @@
      "TMM...T.......^^^^^^^^^^^^.........*.MMT",
      "TM.TP....T.T..^^^^^^^^^^^^....^^^^^...MT",
      "TM............^^^^^^^^^^^^....^^^^^...MT",
-     "T..P.......PT.#II#IDDI#II#.S..#DI##...MT",
-     "P.....XUX.....vvvvvv1vvvvv............MT",
+     "T..P.......PT.#II#I{DI#II#.S..#DI##...MT",
+     "P.....XUX.....vvvvvvvvvvvv............MT",
      "T...L_____L.b______________b.....P.....T",
      "T..._____6_..__________4___............T",
      "P...........b______________b...........T",
@@ -1137,66 +1063,14 @@
       "name": "Gate guard",
       "locked": "The southern road is closed by order of the regent. Speak with Hojo Tokimune first.",
       "travel": "You travel many days south-west, by road and by ship, to the island of Kyushu. On the horizon: sails. Hundreds of them."
+     },
+     "{": {
+      "to": "bakufu",
+      "at": "x",
+      "as": "D"
      }
     },
     "npcs": {
-     "1": {
-      "name": "Hojo Tokimune",
-      "sprite": "regent",
-      "talk": [
-       {
-        "if": [
-         "demand",
-         "!refused"
-        ],
-        "mark": true,
-        "lines": [
-         "I am Hojo Tokimune, shikken: regent to the shogun.",
-         "The shogun is a figurehead. The emperor writes poems. I decide.",
-         "The Khan wants Japan to kneel? He will get no reply. Go to Hakata Bay and help raise the wall."
-        ],
-        "do": {
-         "set": [
-          "refused"
-         ],
-         "shards": 1,
-         "note": "The Hojo family ruled the Kamakura bakufu as shikken, regents for the shogun. Hojo Tokimune rejected Kublai Khan's demands for tribute."
-        }
-       },
-       {
-        "if": [
-         "wall_done",
-         "!reward"
-        ],
-        "mark": true,
-        "lines": [
-         "The wall stands? Good.",
-         "And still I have no new land to give the men who built it and will bleed on it.",
-         "Remember that. Victory without reward makes angry warriors."
-        ],
-        "do": {
-         "set": [
-          "reward"
-         ],
-         "shards": 1,
-         "note": "Defending Japan won no new land, so the bakufu could not reward its warriors. Samurai loyalty weakened, and the Kamakura shogunate fell in 1333."
-        }
-       },
-       {
-        "if": [
-         "!demand"
-        ],
-        "lines": [
-         "I am busy. If the foreign envoy in my courtyard has a message, bring it to me."
-        ]
-       },
-       {
-        "lines": [
-         "Hakata Bay, on Kyushu. The southern road is open to you."
-        ]
-       }
-      ]
-     },
      "2": {
       "name": "Zen Monk",
       "sprite": "monk",
@@ -1448,6 +1322,273 @@
       ]
      }
     }
+   },
+   "palace": {
+    "name": "The Throne Hall",
+    "sub": "Inside the imperial palace",
+    "indoor": true,
+    "style": "japan",
+    "map": [
+     "###############",
+     "#VWHWVWAWVWHWV#",
+     "#.L.P..O..P.L.#",
+     "#......1......#",
+     "#.............#",
+     "#..T..C.C..T..#",
+     "#..C.......C..#",
+     "#.............#",
+     "#######x#######"
+    ],
+    "exits": {
+     "x": {
+      "to": "kyoto",
+      "at": "{",
+      "as": "D"
+     }
+    },
+    "npcs": {
+     "1": {
+      "name": "The Emperor",
+      "sprite": "emperor",
+      "talk": [
+       {
+        "if": [
+         "!tax_start"
+        ],
+        "mark": true,
+        "lines": [
+         "I am the Son of Heaven, descended from Amaterasu, the sun goddess.",
+         "Yet my treasury is empty. The great estates send me no rice.",
+         "Carry this tax order east to the estate lord. Remind him who rules Japan."
+        ],
+        "do": {
+         "set": [
+          "tax_start"
+         ]
+        }
+       },
+       {
+        "if": [
+         "tax_refused",
+         "!tax_done"
+        ],
+        "mark": true,
+        "lines": [
+         "He refused? And showed you a charter of immunity...",
+         "So it is true. I reign, but I do not rule.",
+         "Take this shard. I have little else left to give."
+        ],
+        "do": {
+         "set": [
+          "tax_done"
+         ],
+         "shards": 1,
+         "note": "Shoen estates held charters that made them immune from imperial taxes and officials. The emperor reigned, but real power moved to those who held land."
+        }
+       },
+       {
+        "if": [
+         "tax_start",
+         "!tax_refused"
+        ],
+        "lines": [
+         "The estate lies east along the road. Go."
+        ]
+       },
+       {
+        "lines": [
+         "Poetry, incense, moon-viewing. That is what remains for an emperor."
+        ]
+       }
+      ]
+     }
+    },
+    "walkers": [
+     {
+      "sprite": "regentNoble",
+      "path": [
+       [
+        2,
+        7
+       ],
+       [
+        5,
+        7
+       ]
+      ],
+      "speed": 14,
+      "pause": 2600
+     },
+     {
+      "sprite": "lady",
+      "path": [
+       [
+        12,
+        7
+       ],
+       [
+        9,
+        7
+       ]
+      ],
+      "speed": 13,
+      "pause": 3200
+     }
+    ]
+   },
+   "manor": {
+    "name": "The Lord's Manor",
+    "sub": "Rice, records and armour",
+    "indoor": true,
+    "style": "japan",
+    "map": [
+     "#############",
+     "#SWVWHWHWVWS#",
+     "#K.......L.K#",
+     "#.....2.....#",
+     "#.CTC.......#",
+     "#..C......JJ#",
+     "#B..........#",
+     "######x######"
+    ],
+    "exits": {
+     "x": {
+      "to": "estate",
+      "at": "{",
+      "as": "D"
+     }
+    },
+    "npcs": {
+     "2": {
+      "name": "Estate Lord",
+      "sprite": "lord",
+      "talk": [
+       {
+        "if": [
+         "tax_start",
+         "!tax_refused"
+        ],
+        "mark": true,
+        "lines": [
+         "A tax order? From the emperor? Ha!",
+         "See this charter. My shoen is immune: no tax, and no imperial official may even set foot here.",
+         "Take your paper back to Heian-kyo. The rice stays with me."
+        ],
+        "do": {
+         "set": [
+          "tax_refused"
+         ]
+        }
+       },
+       {
+        "lines": [
+         "Welcome to my shoen. Nobles and temples hold estates like this all over Japan.",
+         "The more land we shelter from taxes, the poorer the throne becomes. Such a pity."
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "bakufu": {
+    "name": "The Bakufu",
+    "sub": "The shogunate's headquarters",
+    "indoor": true,
+    "style": "japan",
+    "map": [
+     "###############",
+     "#HWVWHWAWHWVWH#",
+     "#R..L.....L..R#",
+     "#....C.1.C....#",
+     "#.............#",
+     "#..T.......T..#",
+     "#..C.......C..#",
+     "#.............#",
+     "#######x#######"
+    ],
+    "exits": {
+     "x": {
+      "to": "kamakura",
+      "at": "{",
+      "as": "D"
+     }
+    },
+    "npcs": {
+     "1": {
+      "name": "Hojo Tokimune",
+      "sprite": "regent",
+      "talk": [
+       {
+        "if": [
+         "demand",
+         "!refused"
+        ],
+        "mark": true,
+        "lines": [
+         "I am Hojo Tokimune, shikken: regent to the shogun.",
+         "The shogun is a figurehead. The emperor writes poems. I decide.",
+         "The Khan wants Japan to kneel? He will get no reply. Go to Hakata Bay and help raise the wall."
+        ],
+        "do": {
+         "set": [
+          "refused"
+         ],
+         "shards": 1,
+         "note": "The Hojo family ruled the Kamakura bakufu as shikken, regents for the shogun. Hojo Tokimune rejected Kublai Khan's demands for tribute."
+        }
+       },
+       {
+        "if": [
+         "wall_done",
+         "!reward"
+        ],
+        "mark": true,
+        "lines": [
+         "The wall stands? Good.",
+         "And still I have no new land to give the men who built it and will bleed on it.",
+         "Remember that. Victory without reward makes angry warriors."
+        ],
+        "do": {
+         "set": [
+          "reward"
+         ],
+         "shards": 1,
+         "note": "Defending Japan won no new land, so the bakufu could not reward its warriors. Samurai loyalty weakened, and the Kamakura shogunate fell in 1333."
+        }
+       },
+       {
+        "if": [
+         "!demand"
+        ],
+        "lines": [
+         "I am busy. If the foreign envoy in my courtyard has a message, bring it to me."
+        ]
+       },
+       {
+        "lines": [
+         "Hakata Bay, on Kyushu. The southern road is open to you."
+        ]
+       }
+      ]
+     }
+    },
+    "walkers": [
+     {
+      "sprite": "vassal",
+      "path": [
+       [
+        5,
+        7
+       ],
+       [
+        9,
+        7
+       ]
+      ],
+      "speed": 16,
+      "pause": 2200
+     }
+    ]
    }
   }
  }

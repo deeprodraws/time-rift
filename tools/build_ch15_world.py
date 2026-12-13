@@ -9,6 +9,8 @@ import json
 import sys
 from collections import deque
 
+from rooms import Room, area, IN_TILES, IN_SOLID
+
 GROUND = set('.,:_vr=~zmsagdlf')
 SOLID = set('~zTSPBMKoLbhWE#I^AYUVX[]lFQCJHRijONty&%$|Z"')
 THINGS = set('TSPBMKoLbhWE#ID^AnYUVFQCJHRijONty&%$|Z"')
@@ -50,7 +52,7 @@ def constantinople():
     m.rect(0, 4, 1, 20, 'H'); m.rect(39, 4, 1, 20, 'H'); m.rect(0, 23, 40, 1, 'H')
     for x in (3, 15, 27): m.put(x, 4, 'Q')
     # the Suleymaniye and its precinct
-    m.rect(2, 6, 13, 11, 'm'); m.land('&', 8, 12)
+    m.rect(2, 6, 13, 11, 'm'); m.land('&', 8, 12); m.put(8, 12, '?')
     for x, y in ((2, 7), (14, 7), (2, 15), (14, 15)): m.put(x, y, 'C')
     m.put(12, 14, 'F'); m.rect(2, 16, 3, 1, 'g'); m.rect(12, 16, 3, 1, 'g')
     m.put(5, 14, '4')
@@ -62,10 +64,10 @@ def constantinople():
     m.put(20, 10, '5'); m.put(26, 10, '6')
     m.rect(17, 14, 12, 2, '.'); m.put(17, 14, 'Q'); m.put(28, 14, 'Q'); m.put(20, 14, 'J'); m.put(25, 14, 'J'); m.rect(22, 14, 2, 1, 'g')
     # the palace
-    m.rect(30, 6, 8, 3, 'H'); m.put(31, 6, 'O'); m.put(36, 6, 'O'); m.put(34, 8, 'j')
-    m.rect(30, 9, 8, 5, 'm'); m.rect(34, 9, 1, 3, 'a'); m.put(34, 9, '1'); m.put(31, 11, 'F'); m.put(30, 13, 'Q'); m.put(37, 13, 'Q'); m.put(36, 12, '2')
+    m.rect(30, 6, 8, 3, 'H'); m.put(31, 6, 'O'); m.put(36, 6, 'O'); m.put(34, 8, '{')
+    m.rect(30, 9, 8, 5, 'm'); m.rect(34, 9, 1, 3, 'a'); m.put(31, 11, 'F'); m.put(30, 13, 'Q'); m.put(37, 13, 'Q'); m.put(36, 12, '2')
     # coffeehouse
-    m.rect(2, 18, 6, 2, 'H'); m.put(4, 19, 'j'); m.rect(2, 20, 6, 2, 'a'); m.put(6, 20, '7'); m.put(9, 19, 'Q')
+    m.rect(2, 18, 6, 2, 'H'); m.put(4, 19, '}'); m.rect(2, 20, 6, 2, 'a'); m.put(9, 19, 'Q')
     # Janissary barracks
     for x in (30, 33, 36): m.put(x, 19, 't')
     m.put(28, 19, 'Z'); m.put(31, 21, '('); m.put(35, 21, '('); m.put(33, 21, '3')
@@ -73,7 +75,7 @@ def constantinople():
     m.put(10, 5, '8'); m.put(20, 5, '@')
     m.put(39, 16, '>'); m.put(39, 17, '>')
     m.put(31, 5, 'p'); m.put(11, 21, 'q'); m.put(37, 22, 'u')
-    m.put(37, 4, '*'); m.put(15, 21, '*')
+    m.put(37, 4, '*')
     m.put(23, 17, 'w'); m.put(12, 19, 'w')
     return m.rows()
 
@@ -98,14 +100,14 @@ def chaldiran():
 def isfahan():
     m = Map(40, 24, 'f')
     m.rect(0, 0, 40, 2, 'i'); m.rect(0, 23, 40, 1, 'i'); m.rect(0, 2, 1, 21, 'i'); m.rect(39, 2, 1, 21, 'i')
-    m.land('%', 20, 7)
+    m.land('%', 20, 7); m.put(20, 7, '?')
     m.rect(4, 5, 11, 2, 'i'); m.put(6, 5, 'O'); m.put(12, 5, 'O')
     m.rect(26, 5, 11, 2, 'i'); m.put(28, 5, 'O'); m.put(34, 5, 'O')
     # the great square
     m.rect(11, 9, 19, 9, ':'); m.rect(18, 12, 5, 3, 'l'); m.put(14, 13, 'F'); m.put(26, 13, 'F')
     for x in list(range(12, 17)) + list(range(25, 30)): m.put(x, 9, 'N')
     # the palace
-    m.rect(2, 10, 6, 3, 'i'); m.put(4, 10, 'O'); m.put(5, 12, 'j'); m.rect(4, 13, 3, 3, 'a'); m.put(5, 13, '1')
+    m.rect(2, 10, 6, 3, 'i'); m.put(4, 10, 'O'); m.put(5, 12, '{'); m.rect(4, 13, 3, 3, 'a')
     # workshops and the gun foundry
     m.rect(32, 9, 5, 3, 'a'); m.put(34, 10, '3')
     for x in (32, 33, 35, 36): m.put(x, 8, 'N')
@@ -115,7 +117,7 @@ def isfahan():
     for x in (3, 15, 24, 36): m.put(x, 18, 'C')
     for x in (5, 14, 25, 34): m.put(x, 21, 'J')
     m.put(2, 22, 'Q'); m.put(37, 22, 'Q')
-    m.put(23, 9, '2'); m.put(17, 8, '9'); m.put(18, 8, ')')
+    m.put(17, 8, '9'); m.put(18, 8, ')')
     m.put(10, 21, '6'); m.put(20, 19, '7'); m.put(27, 16, '8')
     m.put(2, 16, 'e'); m.put(37, 11, 'e'); m.put(20, 22, 'e'); m.put(13, 3, 'e')
     m.put(37, 3, '*'); m.put(1, 22, '*'); m.put(15, 15, 'w'); m.put(30, 21, 'w')
@@ -126,10 +128,10 @@ def isfahan():
 def agra():
     m = Map(38, 22, 's')
     m.rect(0, 0, 38, 1, 'R'); m.rect(0, 21, 38, 1, 'R'); m.rect(0, 1, 1, 20, 'R'); m.rect(37, 1, 1, 20, 'R')
-    m.rect(12, 2, 14, 3, 'R'); m.put(14, 2, 'O'); m.put(23, 2, 'O'); m.put(19, 4, 'j')
-    m.rect(17, 5, 5, 6, 'a'); m.put(19, 5, '1'); m.put(16, 8, '3'); m.put(22, 8, '4'); m.put(19, 10, '5')
+    m.rect(12, 2, 14, 3, 'R'); m.put(14, 2, 'O'); m.put(23, 2, 'O'); m.put(19, 4, '{')
+    m.rect(17, 5, 5, 6, 'a')
     m.put(5, 4, 't'); m.put(8, 4, 't'); m.put(3, 5, 'Z'); m.put(6, 7, '2')
-    m.rect(28, 3, 6, 2, 'R'); m.put(31, 4, 'j'); m.put(31, 6, '6')
+    m.rect(28, 3, 6, 2, 'R'); m.put(31, 4, '}')
     for x in range(4, 14):
         if x not in (8, 9): m.put(x, 15, 'N')
     m.rect(4, 16, 10, 2, 'a'); m.put(9, 17, '7')
@@ -144,7 +146,7 @@ def taj():
     m = Map(40, 24, '.')
     m.rect(0, 0, 40, 3, '~')
     m.rect(0, 3, 1, 21, 'R'); m.rect(39, 3, 1, 21, 'R'); m.rect(0, 23, 40, 1, 'R')
-    m.rect(10, 9, 21, 2, 'm'); m.land('$', 20, 8, half=4)
+    m.rect(10, 9, 21, 2, 'm'); m.land('$', 20, 8, half=4); m.put(20, 8, '?')
     for x in (3, 7, 11, 29, 33, 37): m.put(x, 5, 'C')
     # the garden of four parts
     m.rect(19, 12, 3, 8, 'l')
@@ -154,7 +156,7 @@ def taj():
     for x, y in ((5, 12), (27, 12), (5, 17), (27, 17)): m.rect(x, y, 9, 2, 'g')
     m.put(8, 14, 'F'); m.put(31, 14, 'F'); m.put(3, 18, 'J'); m.put(36, 13, 'J')
     m.put(2, 22, 'N'); m.put(3, 22, 'N'); m.put(4, 22, 'N')
-    m.put(22, 10, '1'); m.put(13, 10, '2'); m.put(6, 21, '3'); m.put(30, 16, '4'); m.put(28, 21, '5'); m.put(27, 10, '6')
+    m.put(13, 10, '2'); m.put(6, 21, '3'); m.put(30, 16, '4'); m.put(28, 21, '5'); m.put(27, 10, '6')
     m.put(7, 13, 'e'); m.put(33, 18, 'e'); m.put(12, 22, 'e')
     m.put(20, 22, 'G')
     m.put(37, 5, '*'); m.put(36, 22, '*'); m.put(25, 16, 'w'); m.put(12, 19, 'w')
@@ -218,6 +220,7 @@ AREAS = {
                   ['know_jan', 'know_guild', 'know_sinan', '!viz_done'], True,
                   {'set': ['viz_done'], 'note': 'The grand vizier headed the Ottoman bureaucracy and often held more real power than the sultan, though early sultans led their own armies and took an active part in decisions.'}),
                 T(['The barracks are in the south-east, the bazaar in the middle of the city, and the mosque to the west.'], ['!viz_done']),
+                T(['The Sultan is in his hall, through the palace gate behind me.'], ['!sul_done']),
                 T(['Sultans are absolute in name. In truth they keep power by playing the warrior nobles, the Janissaries and the scholars against each other.'])]},
             '3': {'name': 'Janissary', 'sprite': 'janissary', 'talk': [
                 T(['We were Christian boys from the Balkans: taken young, schooled, converted to Islam. By law we are the Sultan\'s slaves.',
@@ -247,7 +250,7 @@ AREAS = {
                    'The artisans belong to guilds. Guild officers set the standards of each craft, settle disputes and help members who fall on hard times.'], ['viz_start', '!know_guild'], True,
                   {'set': ['know_guild'], 'note': 'The Ottoman state closely regulated trade: inspectors checked weights and measures and licensed shops. Artisans were organized in guilds that set craft standards and supported their members.'}),
                 T(['Weights and measures, weights and measures. An empire runs on them.'])]},
-            '7': {'name': 'Coffeehouse Poet', 'sprite': 'poet', 'talk': [
+            '7': {'name': 'Coffeehouse Poet', 'sprite': 'ot_poet', 'talk': [
                 T(['Welcome to the coffeehouse! Here men drink, play chess, talk business and argue politics while poets read their newest work.',
                    'That would be me. Two riddles for my guest.'], ['!poet_done'], True, None,
                   Q('vocab', ['Ha! You may sit at my table any day.'],
@@ -323,7 +326,7 @@ AREAS = {
             {'sprite': 'porter', 'path': [[29, 16], [11, 16], [11, 10]], 'speed': 22},
             {'sprite': 'ghulam', 'path': [[9, 17], [9, 9]], 'speed': 18, 'pause': 1500},
             {'sprite': 'townswoman', 'path': [[25, 18], [25, 22], [16, 22]], 'speed': 16},
-            {'sprite': 'lady', 'path': [[31, 12], [31, 17], [38, 17]], 'speed': 17},
+            {'sprite': 'pe_lady', 'path': [[31, 12], [31, 17], [38, 17]], 'speed': 17},
             {'sprite': 'cat', 'path': [[14, 19], [22, 18], [18, 22]], 'speed': 30, 'pause': 2400, 'beat': 120}],
         'npcs': {
             '1': {'name': 'Shah Abbas', 'sprite': 'abbas', 'talk': [
@@ -334,7 +337,7 @@ AREAS = {
                    'And yet I trust no one. I have had my own sons killed or blinded, so that none could take my throne. Who rules after me?',
                    '...Take this, and go east.'], ['know_weaver', 'know_sherley', 'know_mullah', '!abbas_done'], True,
                   {'set': ['abbas_done'], 'shards': 1, 'note': 'Abbas the Great (1587-1629) brought the Safavids to their peak. But he killed or blinded his heirs; a weak grandson followed, and decline set in. In 1722 Afghan tribes took Isfahan and the dynasty fell.'}),
-                T(['The workshops are east of the square, the soldiers by the gun foundry, the mullah at the mosque.'], ['!abbas_done']),
+                T(['The workshops are east of the square, the soldiers by the gun foundry, the mullah inside the mosque.'], ['!abbas_done']),
                 T(['India lies to the east. A Mughal prince, Humayan, once sheltered at our court before he won back his throne.'])]},
             '2': {'name': 'Mullah', 'sprite': 'mullah', 'talk': [
                 T(['The Safavids began as Sufi mystics. Now Shi\'a Islam is the faith of the state, and the shah claims descent from the imams.',
@@ -362,7 +365,7 @@ AREAS = {
                 T(['In the shah\'s workshops we paint miniatures: tiny, brilliant, every leaf in its place.', 'A steady hand needs a steady mind. Which of these came first?'], ['!paint_done'], True, None,
                   Q('timeline', ['Precisely placed.'], {'set': ['paint_done'], 'charge': 12}, 'Smudged. Try again.')),
                 T(['Painters and styles travel between the Ottoman, Safavid and Mughal courts. We all learn from each other.'])]},
-            '7': {'name': 'Woman of Isfahan', 'sprite': 'lady', 'wander': 2, 'talk': [
+            '7': {'name': 'Woman of Isfahan', 'sprite': 'pe_lady', 'wander': 2, 'talk': [
                 T(['Travellers stare because we wear bright robes and many of us do not cover our faces. Let them stare.',
                    'Women here trade and lend money, and the courts uphold our rights to inheritance. Still, most women\'s lives are kept within the household.'], ['!lady_done'], True,
                   {'set': ['lady_done'], 'note': 'Under the Ottomans and Safavids women faced seclusion, veiling and legal limits. Yet many traded and lent money, and used Islamic law courts to protect inheritance and fair treatment.'}),
@@ -410,8 +413,8 @@ AREAS = {
                 T(['None of them? Not the Hindus, and not the Muslims...', 'Then it will die with me. Still, the peace holds.',
                    'Take this. Go and see what my grandson builds.'], ['ask_pandit', 'ask_christian', 'ask_muslim', '!akbar_done'], True,
                   {'set': ['akbar_done'], 'shards': 1, 'note': 'Akbar\'s Din-i-Ilahi blended elements of many faiths to end quarrels between Hindus and Muslims. Both rejected it, and it did not outlast him.'}),
-                T(['The tax collector keeps his office to the east. The Rajput prince is camped to the west.'], ['!akbar_mid']),
-                T(['The scholars stand around my carpet. Ask each of them.'], ['!akbar_done']),
+                T(['The tax collector keeps his office east of this hall. The Rajput prince is camped to the west.'], ['!akbar_mid']),
+                T(['The scholars stand here in my hall. Ask each of them.'], ['!akbar_done']),
                 T(['I sleep three hours a night. There is an empire to run.'])]},
             '2': {'name': 'Rajput Prince', 'sprite': 'rajput', 'talk': [
                 T(['I am a Rajput prince, and a Hindu. My fathers fought the Muslim sultans of Delhi.',
@@ -456,7 +459,7 @@ AREAS = {
         'walkers': [
             {'sprite': 'sepoy', 'path': [[25, 21], [35, 21]], 'speed': 18, 'pause': 1500},
             {'sprite': 'townswoman', 'path': [[4, 15], [16, 15]], 'speed': 16},
-            {'sprite': 'mason', 'path': [[11, 9], [18, 9]], 'speed': 16, 'pause': 2000},
+            {'sprite': 'mu_mason', 'path': [[11, 9], [18, 9]], 'speed': 16, 'pause': 2000},
             {'sprite': 'townsman', 'path': [[35, 20], [23, 20], [23, 12]], 'speed': 17},
             {'sprite': 'cat', 'path': [[30, 17], [34, 19], [26, 19]], 'speed': 30, 'pause': 2500, 'beat': 120}],
         'npcs': {
@@ -466,7 +469,7 @@ AREAS = {
                    'They say my people have paid dearly for it. Perhaps. Take this shard.'], ['!jahan_done'], True,
                   {'set': ['jahan_done'], 'shards': 1, 'note': 'Under Jahangir and Shah Jahan, Mughal India reached its peak of splendour. But the bureaucracy and army grew bloated and backward, and ordinary people paid heavily for wonders like the Taj Mahal.'}),
                 T(['I planned a second tomb for myself, in black marble, across the river. My sons had other ideas.'])]},
-            '2': {'name': 'Marble Mason', 'sprite': 'mason', 'talk': [
+            '2': {'name': 'Marble Mason', 'sprite': 'mu_mason', 'talk': [
                 T(['White marble, and into it we set flowers cut from coloured stone. The Persians cover their domes in tile; we do this.',
                    'I need three more stones for this panel. They were dropped somewhere in the gardens.'], ['!gems_start'], True, {'set': ['gems_start']}),
                 T(['Persian domes and arches, and the Hindu love of ornament. Put them together and you get this.'], ['gems>=3', '!gems_done'], True,
@@ -496,12 +499,96 @@ AREAS = {
                 T(['On the audience hall at Delhi it is written: "If there is paradise on earth, it is here."'])]}}},
 }
 
+
+# --------------------------------------------------------------------------
+# Rooms: the buildings you can walk into. Their owners live inside.
+# --------------------------------------------------------------------------
+
+def add_rooms():
+    def move(src, key):
+        return AREAS[src]['npcs'].pop(key)
+
+    def door(a, ch, to, as_, **more):
+        AREAS[a].setdefault('exits', {})[ch] = dict({'to': to, 'at': 'x', 'as': as_}, **more)
+
+    # Constantinople
+    r = Room(15, 10, 'WVWHWAWAWHWVW')
+    r.rect(7, 3, 1, 6, 'a').put(7, 2, 'O').put(7, 3, '1')
+    r.each('I', (3, 4), (11, 4), (3, 7), (11, 7)).each('L', (1, 2), (13, 2)).each('P', (5, 2), (9, 2)).each('C', (5, 5), (9, 5)).each('K', (1, 8), (13, 8))
+    door('constantinople', '{', 'throne', 'j', **{'if': ['viz_done'], 'name': 'Palace guard',
+         'locked': 'The guards cross their spears. "No one sees the Sultan unless the grand vizier allows it."'})
+    AREAS['throne'] = area("The Sultan's Hall", 'Inside the palace', 'ottoman', r, 'constantinople', '{',
+                           npcs={'1': move('constantinople', '1')},
+                           walkers=[{'sprite': 'janissary', 'path': [[4, 8], [10, 8]], 'speed': 14, 'pause': 2600}])
+
+    r = Room(13, 9, 'SWVWHWHWVWS', floor=',')
+    r.put(1, 2, 'NNN').put(10, 2, 'JJ').put(6, 2, 'L').rect(5, 4, 3, 2, 'a').put(6, 4, '7')
+    r.each('T', (2, 5), (10, 5)).each('C', (1, 5), (3, 5), (2, 6), (9, 5), (11, 5), (10, 6))
+    door('constantinople', '}', 'coffeehouse', 'j')
+    AREAS['coffeehouse'] = area('A Coffeehouse', 'Chess, gossip and poetry', 'ottoman', r, 'constantinople', '}',
+                                npcs={'7': move('constantinople', '7')},
+                                walkers=[{'sprite': 'porter', 'path': [[4, 3], [9, 3]], 'speed': 16, 'pause': 2400},
+                                         {'sprite': 'townsman', 'path': [[4, 7], [8, 7]], 'speed': 13, 'pause': 3600}])
+
+    r = Room(17, 11, 'VWHWVWAAAWVWHWV')
+    r.rect(5, 3, 7, 6, 'a').each('I', (3, 4), (13, 4), (3, 7), (13, 7)).each('L', (1, 2), (15, 2)).put(8, 3, '*').put(11, 6, '1')
+    door('constantinople', '?', 'suleymaniye', '&')
+    AREAS['suleymaniye'] = area('The Suleymaniye', 'Under the great dome', 'ottoman', r, 'constantinople', '?',
+                                scrolls=['After 1453 Mehmed II rebuilt Constantinople: Saint Sophia became a mosque, aqueducts brought water, markets reopened. Later sultans added mosques, schools, hospitals and gardens.'],
+                                npcs={'1': {'name': 'Student', 'sprite': 'townsman', 'wander': 1, 'talk': [T([
+                                    'A great mosque is more than a prayer hall. Schools and hospitals stand around this one, paid for by the Sultan.'])]}})
+    c = AREAS['constantinople']
+    c['scrolls'] = c['scrolls'][:1]
+
+    # Isfahan
+    r = Room(15, 10, 'WVWHWAWAWHWVW')
+    r.rect(6, 3, 3, 6, 'a').put(7, 2, 'O').put(7, 3, '1').each('F', (3, 5), (11, 5)).each('P', (1, 2), (13, 2)).each('C', (5, 4), (9, 4)).each('I', (3, 8), (11, 8))
+    door('isfahan', '{', 'shahpalace', 'j')
+    AREAS['shahpalace'] = area("The Shah's Palace", 'Court of Abbas the Great', 'persian', r, 'isfahan', '{',
+                               npcs={'1': move('isfahan', '1')},
+                               walkers=[{'sprite': 'ghulam', 'path': [[2, 7], [5, 7]], 'speed': 14, 'pause': 2800}])
+
+    r = Room(15, 10, 'VWAWVAAAVWAWV')
+    r.rect(4, 3, 7, 5, 'a').each('I', (2, 4), (12, 4), (2, 7), (12, 7)).each('L', (1, 2), (13, 2)).put(7, 3, '2')
+    door('isfahan', '?', 'shahmosque', '%')
+    AREAS['shahmosque'] = area('The Shah Mosque', 'Blue tile and quiet', 'persian', r, 'isfahan', '?',
+                               npcs={'2': move('isfahan', '2')},
+                               walkers=[{'sprite': 'townsman', 'path': [[5, 8], [9, 8]], 'speed': 12, 'pause': 4000}])
+
+    # Akbar's Agra
+    r = Room(17, 11, 'WVWHWVWAWVWHWVW')
+    r.rect(6, 3, 5, 7, 'a').put(8, 2, 'O').put(8, 3, '1').put(5, 5, '3').put(11, 5, '4').put(5, 8, '5')   # apart, so it is always clear who you are facing
+    r.each('I', (2, 4), (14, 4), (2, 8), (14, 8)).each('L', (3, 2), (13, 2)).each('C', (11, 8), (12, 3), (4, 3))
+    door('agra', '{', 'akbarhall', 'j')
+    AREAS['akbarhall'] = area("Akbar's Audience Hall", 'Where every faith is heard', 'mughal', r, 'agra', '{',
+                              npcs={k: move('agra', k) for k in '1345'})
+
+    r = Room(11, 8, 'SWVWHWVWS')
+    r.each('K', (1, 2), (9, 2)).put(1, 5, 'J').put(5, 4, 'T').put(5, 3, '6').put(8, 5, 'L')
+    door('agra', '}', 'taxoffice', 'j')
+    AREAS['taxoffice'] = area('The Tax Office', 'Ledgers and strongboxes', 'mughal', r, 'agra', '}',
+                              npcs={'6': move('agra', '6')})
+
+    # the Taj Mahal
+    r = Room(13, 10, 'AWVWAAAWVWA')
+    r.put(6, 4, 'M').each('I', (3, 3), (9, 3), (3, 7), (9, 7)).each('L', (1, 2), (11, 2)).each('P', (4, 5), (8, 5)).put(6, 6, '1')
+    door('taj', '?', 'tomb', '$')
+    AREAS['tomb'] = area('Inside the Taj Mahal', 'The tomb of Mumtaz Mahal', 'taj', r, 'taj', '?',
+                         npcs={'1': move('taj', '1')})
+
+
+add_rooms()
+for _a in AREAS.values():
+    if not isinstance(_a['map'], list):
+        _a['map'] = _a['map'].rows()
+
+
 QUESTS = [
     {'id': 'court', 'title': 'The Sultan\'s Court', 'steps': [
         {'text': 'Speak with the grand vizier at the palace', 'done': 'viz_start'},
         {'text': 'Visit the Janissary, the inspector and Sinan', 'done': ['know_jan', 'know_guild', 'know_sinan']},
         {'text': 'Return to the grand vizier', 'done': 'viz_done'},
-        {'text': 'Stand before Sultan Suleyman', 'done': 'sul_done'}]},
+        {'text': 'Enter the palace and meet the Sultan', 'done': 'sul_done'}]},
     {'id': 'chaldiran', 'title': 'Fire and Horse', 'start': 'sul_done', 'steps': [
         {'text': 'Take the east gate to Chaldiran, 1514', 'done': 'seen_chaldiran'},
         {'text': 'Find three powder kegs for the gunner', 'done': 'kegs_given'},
@@ -509,12 +596,12 @@ QUESTS = [
         {'text': 'Tell Sultan Selim the guns are ready', 'done': 'chaldiran_done'}]},
     {'id': 'isfahan', 'title': 'The Shah\'s Capital', 'start': 'chaldiran_done', 'steps': [
         {'text': 'Travel east to Isfahan', 'done': 'seen_isfahan'},
-        {'text': 'Present yourself to Shah Abbas', 'done': 'abbas_start'},
+        {'text': 'Find Shah Abbas in his palace', 'done': 'abbas_start'},
         {'text': 'Visit the weaver, the Englishman and the mullah', 'done': ['know_weaver', 'know_sherley', 'know_mullah']},
         {'text': 'Return to Shah Abbas', 'done': 'abbas_done'}]},
     {'id': 'akbar', 'title': 'Akbar\'s India', 'start': 'abbas_done', 'steps': [
         {'text': 'Take the east road to Mughal India', 'done': 'seen_agra'},
-        {'text': 'Meet the emperor Akbar', 'done': 'akbar_start'},
+        {'text': 'Meet Akbar in his audience hall', 'done': 'akbar_start'},
         {'text': 'Take the decree to the tax collector', 'done': 'jizya_done'},
         {'text': 'Win over the Rajput prince', 'done': 'rajput_done'},
         {'text': 'Report to Akbar', 'done': 'akbar_mid'},
@@ -522,7 +609,7 @@ QUESTS = [
         {'text': 'Tell Akbar what they said', 'done': 'akbar_done'}]},
     {'id': 'taj', 'title': 'Paradise on Earth', 'start': 'akbar_done', 'steps': [
         {'text': 'Step forward to Agra in the 1650s', 'done': 'seen_taj'},
-        {'text': 'Hear Shah Jahan at the Taj Mahal', 'done': 'jahan_done'},
+        {'text': 'Find Shah Jahan inside the Taj Mahal', 'done': 'jahan_done'},
         {'text': 'Speak with Prince Aurangzeb', 'done': 'aur_done'}]},
     {'id': 'rift', 'title': 'Into the Rift', 'start': 'seen_taj', 'steps': [
         {'text': 'Collect 12 time shards', 'done': 'shards>=12'},
@@ -685,11 +772,12 @@ def check():
         w = len(rows[0])
         if any(len(r) != w for r in rows): errs.append(f'{aid}: ragged rows')
         defs = set(a.get('npcs', {})) | set(a.get('items', {})) | set(a.get('props', {})) | set(a.get('exits', {}))
+        tiles, solids = (IN_TILES, IN_SOLID) if a.get('indoor') else (TILES, SOLID)
         for y, r in enumerate(rows):
             for x, ch in enumerate(r):
-                if ch not in TILES and ch not in BUILTIN and ch not in defs: errs.append(f'{aid}: unknown "{ch}" at {x},{y}')
+                if ch not in tiles and ch not in BUILTIN and ch not in defs: errs.append(f'{aid}: unknown "{ch}" at {x},{y}')
         for k in defs:
-            if k in TILES or k in BUILTIN: errs.append(f'{aid}: "{k}" collides with a tile')
+            if k in tiles or k in BUILTIN: errs.append(f'{aid}: "{k}" collides with a tile')
             if not any(k in r for r in rows): errs.append(f'{aid}: "{k}" is defined but not on the map')
         if sum(r.count('*') for r in rows) != len(a.get('scrolls', [])): errs.append(f'{aid}: scrolls do not match shards')
         note_do(a.get('enter'))
@@ -701,7 +789,7 @@ def check():
         for wk in a.get('walkers', []):
             note_if(wk.get('if'))
             for x, y in wk['path']:
-                if rows[y][x] in SOLID: errs.append(f'{aid}: walker {wk["sprite"]} path hits a wall at {x},{y}')
+                if rows[y][x] in solids or rows[y][x] in a.get('npcs', {}): errs.append(f'{aid}: walker {wk["sprite"]} path hits a wall at {x},{y}')
         for n in a.get('npcs', {}).values():
             for t in n['talk']:
                 note_if(t.get('if')); note_do(t.get('do'))
@@ -736,7 +824,7 @@ def check():
         if not (0 <= y < len(rows) and 0 <= x < len(rows[0])): return True
         ch = rows[y][x]
         a = AREAS[aid]
-        return ch in SOLID or (ch in a.get('props', {}) and a['props'][ch].get('solid')) or ch in a.get('npcs', {})
+        return ch in (IN_SOLID if a.get('indoor') else SOLID) or (ch in a.get('props', {}) and a['props'][ch].get('solid')) or ch in a.get('npcs', {})
 
     start = CHAPTER['world']['start']
     seen, todo = set(), deque()
