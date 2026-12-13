@@ -25,6 +25,17 @@ export function button(scene, x, y, w, h, label, onClick, o = {}) {
   const c = scene.add.container(x, y);
   const r = scene.add.rectangle(0, 0, w, h, fill).setOrigin(0).setStrokeStyle(1, o.stroke ?? 0xffffff);
   const t = txt(scene, Math.round(w / 2), Math.round(h / 2), label, { ox: 0.5, oy: 0.5, size: o.size, color: o.color, title: o.title });
+  // A label never leaves its button: it shrinks until it fits, here and
+  // whenever the text is changed later.
+  const base = o.size || (o.title ? 8 : 16);
+  const fit = () => {
+    let size = base;
+    t.setFontSize(size);
+    while (t.width > w - 8 && size > 8) t.setFontSize(--size);
+  };
+  fit();
+  const setText = t.setText.bind(t);
+  t.setText = v => { setText(v); fit(); return t; };
   c.add([r, t]);
   r.setInteractive({ useHandCursor: true })
     .on('pointerover', () => r.setFillStyle(o.hover ?? 0x3a2d6a))

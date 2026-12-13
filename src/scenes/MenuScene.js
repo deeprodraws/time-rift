@@ -52,9 +52,25 @@ export default class MenuScene extends Phaser.Scene {
         this.status.setText('No chapters found in data/chapters/index.json');
         return;
       }
-      chapters.slice(0, 6).forEach((meta, i) => {
-        const label = meta.subtitle ? `${meta.title}  (${meta.subtitle})` : meta.title;
-        this.page.add(button(this, W / 2 - 170, 96 + i * 26, 340, 22, label, () => this.showClasses(meta)));
+      // With few chapters each gets a tall button: title on top, subtitle
+      // under it. With many, one line each (the button shrinks long labels).
+      const list = chapters.slice(0, 6), tall = list.length <= 3;
+      list.forEach((meta, i) => {
+        const bw = 340, x = W / 2 - bw / 2;
+        if (!tall) {
+          const label = meta.subtitle ? `${meta.title}  (${meta.subtitle})` : meta.title;
+          this.page.add(button(this, x, 94 + i * 19, bw, 17, label, () => this.showClasses(meta)));
+          return;
+        }
+        const b = button(this, x, 94 + i * 38, bw, 34, meta.title, () => this.showClasses(meta));
+        if (meta.subtitle) {
+          b.label.setY(11);
+          const sub = txt(this, bw / 2, 24, meta.subtitle, { ox: 0.5, oy: 0.5, color: '#9c96c8' });
+          let size = 16;
+          while (sub.width > bw - 8 && size > 8) sub.setFontSize(--size);
+          b.add(sub);
+        }
+        this.page.add(b);
       });
       this.page.add(txt(this, W / 2, H - 58, 'Pick a chapter to play solo or to host a room.', { ox: 0.5, oy: 0.5, color: '#6d6796' }));
       this.page.add(button(this, W / 2 - 100, H - 46, 200, 22, 'JOIN A ROOM WITH A CODE', () => this.scene.start('Lobby', { role: 'join' }), { stroke: 0x7df0ff, color: '#7df0ff' }));
@@ -63,7 +79,7 @@ export default class MenuScene extends Phaser.Scene {
 
   showClasses(meta) {
     this.setPage(() => {
-      this.page.add(txt(this, W / 2, 78, meta.title + '  -  CHOOSE YOUR CLASS', { ox: 0.5, oy: 0.5, color: '#9c96c8' }));
+      this.page.add(txt(this, W / 2, 78, meta.title + '  -  CHOOSE YOUR CLASS', { ox: 0.5, oy: 0.5, color: '#9c96c8', wrap: W - 16, align: 'center', spacing: -3 }));
       const cw = 108, gap = 8, x0 = (W - (cw * 4 + gap * 3)) / 2;
       CLASS_ORDER.forEach((id, i) => {
         const c = CLASSES[id];
