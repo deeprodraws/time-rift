@@ -1,0 +1,167 @@
+// Chiptune music, generated live with WebAudio (no audio files to download).
+//
+// A track is a few voices of note tokens ("A4", "F#5", "-" = rest) plus
+// optional drum patterns ("x" = hit). To write your own tune, add an entry to
+// TRACKS and call music.play('name').
+
+const TRACKS = {
+  // Title + cutscenes: slow plucked arpeggios in the Japanese "in" scale (D Eb G A Bb).
+  story: {
+    bpm: 76, spb: 2, loop: true,
+    voices: [
+      { wave: 'triangle', vol: 0.20, len: 3, notes:
+        'D4 A4 D5 Eb5 D5 A4 G4 A4  Bb3 G4 Bb4 D5 Bb4 A4 G4 Eb4 ' +
+        'D4 A4 D5 G5 Eb5 D5 Bb4 A4  G4 A4 Bb4 A4 D4 - - -' },
+      { wave: 'sine', vol: 0.22, len: 7, notes:
+        'D2 - - - - - - -  G2 - - - - - - -  D2 - - - - - - -  G2 - - - D2 - - -' }
+    ]
+  },
+
+  // Overworld: a calm walking tune in the same family of scales (A B C E F).
+  world: {
+    bpm: 100, spb: 2, loop: true,
+    voices: [
+      { wave: 'square', vol: 0.09, len: 1.6, notes:
+        'A4 - B4 C5 E5 - C5 B4  A4 - F4 E4 F4 A4 B4 -  C5 - E5 F5 E5 - C5 B4  A4 B4 C5 B4 A4 - - - ' +
+        'E5 - F5 E5 C5 - B4 A4  B4 - C5 B4 A4 F4 E4 -  F4 - A4 B4 C5 - E5 C5  B4 A4 F4 E4 A4 - - -' },
+      { wave: 'triangle', vol: 0.22, len: 3.5, notes:
+        'A2 - - - E3 - - -  F2 - - - E2 - - -  A2 - - - C3 - - -  E2 - - - A2 - - - ' +
+        'A2 - - - E3 - - -  E2 - - - E3 - - -  F2 - - - A2 - - -  E2 - - - A2 - - -' }
+    ],
+    drums: { kick: 'x-----x-', hat: '--x---x-' }
+  },
+
+  // Boss fight: driving E minor.
+  battle: {
+    bpm: 164, spb: 2, loop: true,
+    voices: [
+      { wave: 'square', vol: 0.085, len: 0.9, notes:
+        'E5 B4 E5 G5 F#5 E5 D5 B4  C5 E5 G5 B5 A5 G5 F#5 D5 ' +
+        'E5 B4 E5 G5 A5 B5 D6 B5  C6 B5 A5 G5 F#5 D5 B4 D#5' },
+      { wave: 'triangle', vol: 0.26, len: 0.8, notes:
+        'E2 E2 E3 E2 E2 E2 E3 E2  C2 C2 C3 C2 C2 C2 C3 C2 ' +
+        'E2 E2 E3 E2 E2 E2 E3 E2  C2 C2 C3 C2 B1 B1 B2 B1' }
+    ],
+    drums: { kick: 'x---x---', snare: '--x---x-', hat: '-x-x-x-x' }
+  },
+
+  victory: {
+    bpm: 150, spb: 4, loop: false,
+    voices: [
+      { wave: 'square', vol: 0.1, len: 2, notes: 'C5 E5 G5 C6 - G5 C6 - E6 - - - - - - -' },
+      { wave: 'triangle', vol: 0.24, len: 4, notes: 'C3 - - - G2 - - - C3 - - - - - - -' }
+    ]
+  }
+};
+
+const SEMI = { C: 0, 'C#': 1, Db: 1, D: 2, 'D#': 3, Eb: 3, E: 4, F: 5, 'F#': 6, Gb: 6, G: 7, 'G#': 8, Ab: 8, A: 9, 'A#': 10, Bb: 10, B: 11 };
+function freq(tok) {
+  const m = /^([A-G][#b]?)(\d)$/.exec(tok);
+  return m ? 440 * Math.pow(2, (SEMI[m[1]] + (m[2] - 4) * 12 - 9) / 12) : 0;
+}
+
+const VOLUME = 0.6;
+let ctx = null, master = null, noise = null, timer = null;
+let wanted = null, cur = null, step = 0, nextT = 0, rate = 1, muted = false;
+
+function parse(def) {
+  const voices = def.voices.map(v => ({ ...v, freqs: v.notes.trim().split(/\s+/).map(freq) }));
+  return { ...def, voices, len: Math.max(...voices.map(v => v.freqs.length)) };
+}
+
+function tone(v, f, t, stepDur) {
+  const osc = ctx.createOscillator(), g = ctx.createGain();
+  const dur = Math.max(0.05, v.len * stepDur);
+  osc.type = v.wave;
+  osc.frequency.value = f;
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.linearRampToValueAtTime(v.vol, t + 0.008);
+  g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+  osc.connect(g).connect(master);
+  osc.start(t);
+  osc.stop(t + dur + 0.02);
+}
+
+function drum(kind, t) {
+  if (kind === 'kick') {
+    const osc = ctx.createOscillator(), g = ctx.createGain();
+    osc.frequency.setValueAtTime(130, t);
+    osc.frequency.exponentialRampToValueAtTime(40, t + 0.12);
+    g.gain.setValueAtTime(0.35, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+    osc.connect(g).connect(master);
+    osc.start(t); osc.stop(t + 0.15);
+    return;
+  }
+  const src = ctx.createBufferSource(), filt = ctx.createBiquadFilter(), g = ctx.createGain();
+  const snare = kind === 'snare';
+  src.buffer = noise;
+  filt.type = snare ? 'bandpass' : 'highpass';
+  filt.frequency.value = snare ? 1800 : 7000;
+  const dur = snare ? 0.12 : 0.04;
+  g.gain.setValueAtTime(snare ? 0.16 : 0.06, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  src.connect(filt).connect(g).connect(master);
+  src.start(t); src.stop(t + dur + 0.01);
+}
+
+function tick() {
+  if (!cur || !ctx || ctx.state !== 'running') return;
+  if (nextT < ctx.currentTime - 0.25) nextT = ctx.currentTime + 0.05;   // tab was asleep
+  const stepDur = 60 / cur.bpm / cur.spb;
+  while (cur && nextT < ctx.currentTime + 0.18) {
+    for (const v of cur.voices) {
+      const f = v.freqs[step % v.freqs.length];
+      if (f) tone(v, f, nextT, stepDur / rate);
+    }
+    if (cur.drums) {
+      for (const kind in cur.drums) {
+        const pat = cur.drums[kind];
+        if (pat[step % pat.length] === 'x') drum(kind, nextT);
+      }
+    }
+    step++;
+    nextT += stepDur / rate;
+    if (!cur.loop && step >= cur.len) cur = null;
+  }
+}
+
+function begin() {
+  if (!ctx || !wanted || !TRACKS[wanted]) return;
+  cur = parse(TRACKS[wanted]);
+  step = 0;
+  rate = 1;
+  nextT = ctx.currentTime + 0.08;
+  if (!timer) timer = setInterval(tick, 40);
+}
+
+export const music = {
+  // Safe to call before the first click: the track starts as soon as audio unlocks.
+  play(name) {
+    if (wanted === name && cur) return;
+    wanted = name;
+    begin();
+  },
+  stop() { wanted = null; cur = null; },
+  setRate(r) { rate = r; },
+  setMuted(m) {
+    muted = m;
+    if (master) master.gain.value = m ? 0 : VOLUME;
+  },
+  // Browsers only allow sound after a user gesture; main.js calls this on the first one.
+  unlock() {
+    try {
+      if (!ctx) {
+        ctx = new (window.AudioContext || window.webkitAudioContext)();
+        master = ctx.createGain();
+        master.gain.value = muted ? 0 : VOLUME;
+        master.connect(ctx.destination);
+        noise = ctx.createBuffer(1, ctx.sampleRate * 0.2, ctx.sampleRate);
+        const d = noise.getChannelData(0);
+        for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+        begin();
+      }
+      if (ctx.state === 'suspended') ctx.resume();
+    } catch (e) { /* audio is optional */ }
+  }
+};

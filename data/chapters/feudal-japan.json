@@ -1,0 +1,583 @@
+{
+ "id": "feudal-japan",
+ "title": "Feudal Japan: Rise of the Samurai",
+ "boss": {
+  "name": "The Typhoon Wraith",
+  "hp": 2000
+ },
+ "vocab": [
+  {
+   "term": "Shogun",
+   "definition": "Military ruler who held real power in Japan while the emperor reigned"
+  },
+  {
+   "term": "Bakufu",
+   "definition": "The shogun's military government, literally 'tent government'"
+  },
+  {
+   "term": "Samurai",
+   "definition": "Warriors who served a lord in exchange for land or income"
+  },
+  {
+   "term": "Bushi",
+   "definition": "Japanese word for the warrior class that rose in the provinces"
+  },
+  {
+   "term": "Bushido",
+   "definition": "Warrior code stressing loyalty, honor, and courage"
+  },
+  {
+   "term": "Daimyo",
+   "definition": "Powerful regional lords who commanded private armies"
+  },
+  {
+   "term": "Shoen",
+   "definition": "Private landed estates that were free from imperial taxes"
+  },
+  {
+   "term": "Shikken",
+   "definition": "Regent who ruled for the shogun; a post held by the Hojo family"
+  },
+  {
+   "term": "Heian Period",
+   "definition": "Era of refined court culture centered on Kyoto, 794 to 1185"
+  },
+  {
+   "term": "Kamakura Shogunate",
+   "definition": "Japan's first warrior government, founded by Minamoto Yoritomo"
+  },
+  {
+   "term": "Fujiwara Clan",
+   "definition": "Court family that ruled through marriage ties to the emperors"
+  },
+  {
+   "term": "Feudalism",
+   "definition": "System trading land and protection for loyalty and military service"
+  },
+  {
+   "term": "Kamikaze",
+   "definition": "'Divine wind': the storms said to have wrecked the Mongol fleets"
+  },
+  {
+   "term": "Zen Buddhism",
+   "definition": "Buddhist school stressing meditation and self-discipline"
+  },
+  {
+   "term": "Shinto",
+   "definition": "Japan's native religion honoring kami, the spirits of nature"
+  },
+  {
+   "term": "Seppuku",
+   "definition": "Ritual suicide performed by a warrior to preserve honor"
+  },
+  {
+   "term": "Tale of Genji",
+   "definition": "Heian court novel by Murasaki Shikibu, often called the first novel"
+  },
+  {
+   "term": "Gokenin",
+   "definition": "Vassals sworn directly to the Kamakura shogun"
+  },
+  {
+   "term": "Sengoku",
+   "definition": "'Warring States' era when rival lords fought for control of Japan"
+  },
+  {
+   "term": "Tenno",
+   "definition": "Title of Japan's emperor, a sacred figure who reigned but rarely ruled"
+  }
+ ],
+ "timeline": [
+  {
+   "event": "Taika Reforms centralize rule",
+   "year": 645
+  },
+  {
+   "event": "Capital established at Nara",
+   "year": 710
+  },
+  {
+   "event": "Capital moves to Heian (Kyoto)",
+   "year": 794
+  },
+  {
+   "event": "Tale of Genji is written",
+   "year": 1010
+  },
+  {
+   "event": "Genpei War begins",
+   "year": 1180
+  },
+  {
+   "event": "Minamoto win at Dan-no-ura",
+   "year": 1185
+  },
+  {
+   "event": "Yoritomo named shogun",
+   "year": 1192
+  },
+  {
+   "event": "Hojo regents take control",
+   "year": 1203
+  },
+  {
+   "event": "Jokyu War: court loses to bakufu",
+   "year": 1221
+  },
+  {
+   "event": "Joei Code sets warrior law",
+   "year": 1232
+  },
+  {
+   "event": "Tokimune becomes regent",
+   "year": 1268
+  },
+  {
+   "event": "First Mongol invasion",
+   "year": 1274
+  },
+  {
+   "event": "Second Mongol invasion",
+   "year": 1281
+  },
+  {
+   "event": "Kamakura shogunate falls",
+   "year": 1333
+  },
+  {
+   "event": "Ashikaga shogunate founded",
+   "year": 1336
+  },
+  {
+   "event": "Golden Pavilion built",
+   "year": 1397
+  },
+  {
+   "event": "Onin War begins",
+   "year": 1467
+  },
+  {
+   "event": "Portuguese reach Japan",
+   "year": 1543
+  },
+  {
+   "event": "Battle of Sekigahara",
+   "year": 1600
+  },
+  {
+   "event": "Tokugawa shogunate founded",
+   "year": 1603
+  }
+ ],
+ "regions": [
+  {
+   "term": "Fujiwara regents",
+   "region": "Heian Court"
+  },
+  {
+   "term": "Tale of Genji",
+   "region": "Heian Court"
+  },
+  {
+   "term": "Murasaki Shikibu",
+   "region": "Heian Court"
+  },
+  {
+   "term": "Kyoto nobles",
+   "region": "Heian Court"
+  },
+  {
+   "term": "Minamoto Yoritomo",
+   "region": "Kamakura Bakufu"
+  },
+  {
+   "term": "Hojo Tokimune",
+   "region": "Kamakura Bakufu"
+  },
+  {
+   "term": "Shikken",
+   "region": "Kamakura Bakufu"
+  },
+  {
+   "term": "Gokenin",
+   "region": "Kamakura Bakufu"
+  },
+  {
+   "term": "Joei Code",
+   "region": "Kamakura Bakufu"
+  },
+  {
+   "term": "Kublai Khan",
+   "region": "Mongol Empire"
+  },
+  {
+   "term": "Yuan dynasty",
+   "region": "Mongol Empire"
+  },
+  {
+   "term": "Invasion fleet of 1281",
+   "region": "Mongol Empire"
+  },
+  {
+   "term": "Neo-Confucianism",
+   "region": "Song China"
+  },
+  {
+   "term": "Civil service exams",
+   "region": "Song China"
+  },
+  {
+   "term": "Champa rice",
+   "region": "Song China"
+  },
+  {
+   "term": "Chan Buddhism",
+   "region": "Song China"
+  },
+  {
+   "term": "Onin War",
+   "region": "Sengoku Japan"
+  },
+  {
+   "term": "Oda Nobunaga",
+   "region": "Sengoku Japan"
+  },
+  {
+   "term": "Castle towns",
+   "region": "Sengoku Japan"
+  },
+  {
+   "term": "Arquebus firearms",
+   "region": "Sengoku Japan"
+  }
+ ],
+ "causeEffect": [
+  {
+   "cause": "Nobles and temples win tax-free status for their estates",
+   "effect": "Imperial income shrinks as shoen spread across Japan"
+  },
+  {
+   "cause": "The court cannot police the distant provinces",
+   "effect": "Landowners arm their own warriors, giving rise to the samurai"
+  },
+  {
+   "cause": "The Fujiwara marry their daughters to emperors",
+   "effect": "Fujiwara regents control the court from behind the throne"
+  },
+  {
+   "cause": "The Minamoto defeat the Taira in the Genpei War",
+   "effect": "Yoritomo founds a warrior government at Kamakura"
+  },
+  {
+   "cause": "Yoritomo places stewards and constables in the provinces",
+   "effect": "The bakufu gains control over land and local order"
+  },
+  {
+   "cause": "Yoritomo's heirs prove weak after his death",
+   "effect": "Hojo regents rule in the shogun's name"
+  },
+  {
+   "cause": "Retired emperor Go-Toba rebels in the Jokyu War",
+   "effect": "The bakufu wins and tightens its grip on the court"
+  },
+  {
+   "cause": "Kublai Khan demands that Japan submit and pay tribute",
+   "effect": "Hojo Tokimune refuses and prepares defenses in Kyushu"
+  },
+  {
+   "cause": "Samurai build a stone wall along Hakata Bay",
+   "effect": "The Mongol army cannot secure a landing in 1281"
+  },
+  {
+   "cause": "Typhoons strike the Mongol fleets",
+   "effect": "The invasions fail and the 'kamikaze' legend is born"
+  },
+  {
+   "cause": "Defending against the Mongols wins no new land",
+   "effect": "Unrewarded samurai grow resentful of the Hojo regents"
+  },
+  {
+   "cause": "Angry warriors back Emperor Go-Daigo's revolt",
+   "effect": "The Kamakura shogunate collapses in 1333"
+  },
+  {
+   "cause": "Zen teaches discipline and calm in the face of death",
+   "effect": "Zen becomes popular among the samurai class"
+  },
+  {
+   "cause": "Ashikaga shoguns cannot control powerful lords",
+   "effect": "The Onin War opens a century of warring states"
+  },
+  {
+   "cause": "Central authority breaks down in the Sengoku era",
+   "effect": "Daimyo build castles and rule their domains on their own"
+  },
+  {
+   "cause": "Japan borrows ideas from Tang China",
+   "effect": "The court adopts Buddhism, Chinese writing, and a planned capital"
+  },
+  {
+   "cause": "Court women write in the kana script",
+   "effect": "Classics such as The Tale of Genji are produced"
+  },
+  {
+   "cause": "Lords grant land rights to their warriors",
+   "effect": "Samurai owe loyalty and military service in return"
+  },
+  {
+   "cause": "Portuguese traders bring firearms in 1543",
+   "effect": "Daimyo adopt guns, changing Japanese warfare"
+  },
+  {
+   "cause": "Warriors hold the land and the armies",
+   "effect": "The emperor remains a figurehead without real power"
+  }
+ ],
+ "cutscenes": {
+  "intro": [
+   {
+    "bg": "court",
+    "actors": [
+     {
+      "sprite": "emperor",
+      "x": 240
+     },
+     {
+      "sprite": "lord",
+      "x": 170
+     },
+     {
+      "sprite": "lord",
+      "x": 310,
+      "flip": true
+     }
+    ],
+    "text": "Kyoto, the Heian court. The emperor is sacred, a descendant of the sun goddess. But poetry and ceremony fill his days. Power does not."
+   },
+   {
+    "bg": "estate",
+    "actors": [
+     {
+      "sprite": "lord",
+      "x": 150
+     },
+     {
+      "sprite": "farmer",
+      "x": 300,
+      "toX": 250
+     }
+    ],
+    "text": "Far from the capital, nobles and temples gather tax-free estates called shoen. Every new estate is rice the emperor will never collect."
+   },
+   {
+    "bg": "estate",
+    "actors": [
+     {
+      "sprite": "lord",
+      "x": 150
+     },
+     {
+      "sprite": "samurai",
+      "x": 500,
+      "toX": 210,
+      "flip": true
+     },
+     {
+      "sprite": "samurai",
+      "x": 540,
+      "toX": 250,
+      "flip": true
+     }
+    ],
+    "text": "To guard their land, the estate lords arm warriors: the bushi. They call themselves samurai, 'those who serve'."
+   },
+   {
+    "bg": "battle",
+    "fx": "shake",
+    "actors": [
+     {
+      "sprite": "samurai",
+      "x": 120,
+      "toX": 215
+     },
+     {
+      "sprite": "regent",
+      "x": 360,
+      "toX": 265,
+      "flip": true
+     }
+    ],
+    "text": "1185. The Minamoto clan crushes its rivals. Yoritomo builds a government of warriors at Kamakura: the bakufu. He takes the title shogun."
+   },
+   {
+    "bg": "kamakura",
+    "actors": [
+     {
+      "sprite": "regent",
+      "x": 240
+     },
+     {
+      "sprite": "samurai",
+      "x": 170
+     },
+     {
+      "sprite": "samurai",
+      "x": 310,
+      "flip": true
+     }
+    ],
+    "speaker": "Hojo Tokimune",
+    "text": "The shogun rules in the emperor's name. And we Hojo regents rule in the shogun's. Such is the order of things."
+   },
+   {
+    "bg": "sea",
+    "actors": [
+     {
+      "sprite": "mongol",
+      "x": 90
+     }
+    ],
+    "text": "1274. Across the sea, Kublai Khan demands tribute from Japan. Tokimune's answer is silence... and then steel."
+   },
+   {
+    "bg": "storm",
+    "fx": "shake",
+    "actors": [],
+    "text": "The fleets come. So do the storms. One day people will call them kamikaze, the divine wind."
+   },
+   {
+    "bg": "rift",
+    "fx": "flash",
+    "actors": [
+     {
+      "sprite": "boss",
+      "x": 240,
+      "y": 136,
+      "scale": 1
+     }
+    ],
+    "text": "But something else rides that wind. A rift in time is tearing this age apart. Gather the time shards and seal it!"
+   }
+  ],
+  "outro": [
+   {
+    "bg": "sea",
+    "actors": [],
+    "text": "The rift closes. The storm scatters the last ships, and Japan stands."
+   },
+   {
+    "bg": "kamakura",
+    "actors": [
+     {
+      "sprite": "regent",
+      "x": 240
+     }
+    ],
+    "speaker": "Hojo Tokimune",
+    "text": "Victory... yet we won no land to reward our warriors. That debt will one day bring Kamakura down."
+   },
+   {
+    "bg": "court",
+    "actors": [
+     {
+      "sprite": "emperor",
+      "x": 240
+     }
+    ],
+    "text": "History flows on: to the Ashikaga, to warring states, to the Tokugawa. But that is another rift."
+   }
+  ]
+ },
+ "world": {
+  "name": "Japan, 1274",
+  "shardsNeeded": 5,
+  "intro": "Find 5 time shards to open the rift on the north-east shore. Talk to the people of this age. Beat rift wisps to charge your team's combo.",
+  "map": [
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~~~~~~~",
+   "T..................MMMMMM...:::~~~~~~~~~",
+   "T..S^^^^^^^^.S...*.MMMMMM.T.::*~~~~~~~~~",
+   "T...^^^^^^^^................::::~~~~~~~~",
+   "T...###DD###....T..........w::::~~~~~~~~",
+   "T.S....,,....*...T....T.....::G:~~~~~~~~",
+   "T......,,.1...S......5......::::~~~~~~~~",
+   "T......,,...................:6::~~~~~~~~",
+   "T..,,,,,,,,,,,,,@,,,,,,,,,,,,,:~~~~~~~~~",
+   "T....T..,,...T........w.,,..:::~~~~~~~~~",
+   "T..*....,,..T.....T.....,,.......~~~~~~T",
+   "T~~~~~~~==~~~~~~~~~~~~~~==~~~~~~~~~~~~~T",
+   "T~~~~~~~==~~~~~~~~~~~~~~==~~~~~~~~~~~~~T",
+   "T.......,,.....T........,,....T.....T..T",
+   "T.S..w..,,.......w.T....,,........w..S.T",
+   "T...,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,...T",
+   "T............2.....3....,,..........*..T",
+   "T..rrrrrrrrrr.^^^^...*..,,.^^^^^^^^....T",
+   "T..rrrrrrrrrr.#D##......,,.^^^^^^^^..T.T",
+   "T..rrr*rrrrrr.......T...,,.###D####....T",
+   "T.Trrrrrrrrrr........T..,,,,,,,,4......T",
+   "T..rrrrrrrrrr.....T..w..............*..T",
+   "T.....................T.............T..T",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  ],
+  "npcs": {
+   "1": {
+    "name": "The Emperor",
+    "sprite": "emperor",
+    "lines": [
+     "I am the Son of Heaven. All of Japan bows to me.",
+     "...Yet my storehouses are empty. The estates pay me nothing, and the warriors obey Kamakura."
+    ]
+   },
+   "2": {
+    "name": "Estate Lord",
+    "sprite": "lord",
+    "lines": [
+     "Welcome to my shoen. No tax collector may set foot here.",
+     "The more estates like mine, the poorer the throne becomes. Such a pity!"
+    ]
+   },
+   "3": {
+    "name": "Samurai",
+    "sprite": "samurai",
+    "lines": [
+     "I am bushi. My lord grants me land. I grant him my sword.",
+     "Loyalty, honor, courage. That is the way of the warrior."
+    ]
+   },
+   "4": {
+    "name": "Hojo Tokimune",
+    "sprite": "regent",
+    "lines": [
+     "I am Hojo Tokimune, regent to the shogun.",
+     "Kublai Khan's envoys demand that we kneel. I sent them no reply.",
+     "Raise the wall at Hakata Bay. Let the Mongols come."
+    ]
+   },
+   "5": {
+    "name": "Zen Monk",
+    "sprite": "monk",
+    "lines": [
+     "Sit. Breathe. A calm mind does not fear death.",
+     "That is why so many warriors come to Zen."
+    ]
+   },
+   "6": {
+    "name": "Mongol Scout",
+    "sprite": "mongol",
+    "lines": [
+     "The Great Khan rules from Korea to Persia.",
+     "His fleet carries thousands of soldiers. Your islands are next."
+    ]
+   }
+  },
+  "scrolls": [
+   "The Heian court prized poetry and ritual. Around 1010, Murasaki Shikibu wrote The Tale of Genji here.",
+   "Shoen were private estates free from imperial taxes. As they spread, the emperor's income drained away.",
+   "The court could not keep order in the provinces, so landowners armed their own warriors: the bushi.",
+   "In 1185 the Minamoto won the Genpei War. Yoritomo set up the bakufu, a 'tent government', at Kamakura.",
+   "After Yoritomo, the Hojo family ruled as shikken: regents who governed in the shogun's name.",
+   "Samurai followed a code of loyalty and honor. Many practiced Zen for its discipline.",
+   "The Mongols invaded in 1274 and 1281. Both times, storms helped destroy their fleets.",
+   "Driving off the Mongols won no new land. Unrewarded samurai turned against the Hojo, and Kamakura fell in 1333."
+  ]
+ }
+}

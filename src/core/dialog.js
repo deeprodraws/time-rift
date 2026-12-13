@@ -1,0 +1,87 @@
+// Undertale-style text box with a typewriter effect. Used by cutscenes and
+// the overworld. Advance with Space, Enter or a click / tap.
+
+import { W, H } from '../config.js';
+import { txt } from './ui.js';
+
+const CHARS_PER_MS = 0.05;
+
+export class DialogBox {
+  constructor(scene, o = {}) {
+    this.scene = scene;
+    this.y = o.y ?? H - 74;
+    this.h = o.h ?? 66;
+    this.active = false;
+    this.closedAt = -1000;
+    this.root = scene.add.container(0, 0).setDepth(300).setVisible(false);
+    const bg = scene.add.rectangle(16, this.y, W - 32, this.h, 0x000000).setOrigin(0).setStrokeStyle(2, 0xffffff);
+    this.name = txt(scene, 26, this.y + 4, '', { color: '#ffd75e' });
+    this.body = txt(scene, 26, this.y + 19, '', { wrap: W - 56, spacing: -2 });
+    this.more = txt(scene, W - 30, this.y + this.h - 16, '>', { color: '#ffd75e' });
+    this.root.add([bg, this.name, this.body, this.more]);
+
+    scene.input.on('pointerdown', () => this.advance());
+    scene.input.keyboard.on('keydown-SPACE', () => this.advance());
+    scene.input.keyboard.on('keydown-ENTER', () => this.advance());
+  }
+
+  // pages: [{ name, text }]
+  say(pages, onDone) {
+    this.pages = pages;
+    this.i = 0;
+    this.onDone = onDone;
+    this.active = true;
+    this.root.setVisible(true);
+    this.showPage();
+  }
+
+  showPage() {
+    const p = this.pages[this.i];
+    this.openedAt = this.scene.time.now;
+    this.name.setText(p.name || '');
+    this.body.y = this.y + (p.name ? 18 : 7);
+    // Wrap up front so words do not jump lines while typing.
+    this.full = this.body.getWrappedText(p.text).join('\n');
+    this.count = 0;
+    this.shown = 0;
+    this.body.setText('');
+    this.more.setVisible(false);
+  }
+
+  update(dt) {
+    if (!this.active || this.shown >= this.full.length) return;
+    this.count += dt * CHARS_PER_MS;
+    const n = Math.min(this.full.length, Math.floor(this.count));
+    if (n !== this.shown) {
+      this.shown = n;
+      this.body.setText(this.full.slice(0, n));
+      if (n >= this.full.length) this.more.setVisible(true);
+    }
+  }
+
+  advance() {
+    if (!this.active || this.scene.time.now - this.openedAt < 180) return;
+    if (this.shown < this.full.length) {
+      this.shown = this.count = this.full.length;
+      this.body.setText(this.full);
+      this.more.setVisible(true);
+      return;
+    }
+    this.i++;
+    if (this.i < this.pages.length) { this.showPage(); return; }
+    this.close();
+    const cb = this.onDone;
+    this.onDone = null;
+    if (cb) cb();
+  }
+
+  // True for a moment after closing, so the key press or click that closed the
+  // box cannot also start a new conversation.
+  get justClosed() { return this.scene.time.now - this.closedAt < 250; }
+
+  close() {
+    this.active = false;
+    this.closedAt = this.scene.time.now;
+    this.root.setVisible(false);
+  }
+}

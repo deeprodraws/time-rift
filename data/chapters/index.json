@@ -1,0 +1,16 @@
+{
+  "chapters": [
+    {
+      "id": "feudal-japan",
+      "title": "Feudal Japan: Rise of the Samurai",
+      "subtitle": "story mode",
+      "file": "feudal-japan.json"
+    },
+    {
+      "id": "unit3-land-based-empires",
+      "title": "Unit 3: Land-Based Empires",
+      "subtitle": "c. 1450 - 1750",
+      "file": "unit3-land-based-empires.json"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+// Shared UI helpers: crisp text, buttons, bars.
+
+import { FONT_BODY, FONT_TITLE } from '../config.js';
+import { zoom } from './pixel.js';
+import { clamp } from './util.js';
+import { sfx } from './sfx.js';
+
+// o: { size, color, title, wrap, align, ox, oy, spacing }
+export function txt(scene, x, y, str, o = {}) {
+  const style = {
+    fontFamily: o.title ? FONT_TITLE : FONT_BODY,
+    fontSize: (o.size || (o.title ? 8 : 16)) + 'px',
+    color: o.color || '#ffffff',
+    align: o.align || 'left'
+  };
+  if (o.wrap) style.wordWrap = { width: o.wrap };
+  const t = scene.add.text(x, y, str, style).setOrigin(o.ox ?? 0, o.oy ?? 0);
+  t.setResolution(zoom);
+  if (o.spacing != null) t.setLineSpacing(o.spacing);
+  return t;
+}
+
+export function button(scene, x, y, w, h, label, onClick, o = {}) {
+  const fill = o.fill ?? 0x1a1430;
+  const c = scene.add.container(x, y);
+  const r = scene.add.rectangle(0, 0, w, h, fill).setOrigin(0).setStrokeStyle(1, o.stroke ?? 0xffffff);
+  const t = txt(scene, Math.round(w / 2), Math.round(h / 2), label, { ox: 0.5, oy: 0.5, size: o.size, color: o.color, title: o.title });
+  c.add([r, t]);
+  r.setInteractive({ useHandCursor: true })
+    .on('pointerover', () => r.setFillStyle(o.hover ?? 0x3a2d6a))
+    .on('pointerout', () => r.setFillStyle(fill))
+    .on('pointerdown', () => { sfx.play('select'); onClick(); });
+  c.rect = r;
+  c.label = t;
+  return c;
+}
+
+export class Bar {
+  constructor(scene, x, y, w, h, color, bg = 0x241c3d) {
+    this.back = scene.add.rectangle(x, y, w, h, bg).setOrigin(0);
+    this.fill = scene.add.rectangle(x, y, w, h, color).setOrigin(0);
+    this.frame = scene.add.rectangle(x, y, w, h).setOrigin(0).setStrokeStyle(1, 0xffffff);
+    this.parts = [this.back, this.fill, this.frame];
+  }
+  set(frac) { this.fill.scaleX = clamp(frac, 0, 1); return this; }
+  setColor(c) { this.fill.setFillStyle(c); return this; }
+  setDepth(d) { this.parts.forEach(p => p.setDepth(d)); return this; }
+}
+
+// A handful of 2x2 squares flying outward. Cheap enough for a Chromebook.
+export function burst(scene, x, y, color, n = 8, dist = 34) {
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * Math.PI * 2;
+    const d = dist * (0.5 + Math.random() * 0.5);
+    const p = scene.add.rectangle(x, y, 2, 2, color).setDepth(60);
+    scene.tweens.add({
+      targets: p, x: x + Math.cos(a) * d, y: y + Math.sin(a) * d, alpha: 0,
+      duration: 350 + Math.random() * 200, onComplete: () => p.destroy()
+    });
+  }
+}
+
+export function floatText(scene, x, y, str, color = '#ffffff', o = {}) {
+  const t = txt(scene, x, y, str, { ox: 0.5, oy: 0.5, color, ...o }).setDepth(60);
+  scene.tweens.add({ targets: t, y: y - 16, alpha: 0, duration: 800, ease: 'Quad.easeOut', onComplete: () => t.destroy() });
+  return t;
+}

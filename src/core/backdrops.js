@@ -1,0 +1,157 @@
+// Cutscene backgrounds, painted with rectangles so they need no image files.
+// A chapter's cutscene shot picks one with "bg": "<name>".
+// The visible stage is the area between the letterbox bars: y 18 .. 196.
+// Characters stand on GROUND_Y.
+
+import { W } from '../config.js';
+
+export const GROUND_Y = 168;
+const TOP = 18, BOTTOM = 196;
+
+function sky(g, top, bottom) {
+  const bands = 6, h = (GROUND_Y - TOP) / bands;
+  for (let i = 0; i < bands; i++) {
+    const c = Phaser.Display.Color.Interpolate.ColorWithColor(
+      Phaser.Display.Color.ValueToColor(top), Phaser.Display.Color.ValueToColor(bottom), bands - 1, i);
+    g.fillStyle(Phaser.Display.Color.GetColor(c.r, c.g, c.b), 1).fillRect(0, TOP + i * h, W, h + 1);
+  }
+}
+const ground = (g, color) => g.fillStyle(color, 1).fillRect(0, GROUND_Y, W, BOTTOM - GROUND_Y);
+
+function hills(g, color, baseY, seed) {
+  g.fillStyle(color, 1);
+  for (let x = -20; x < W + 20; x += 40) {
+    const h = 18 + ((x * 7 + seed * 53) % 23);
+    g.fillTriangle(x - 30, baseY, x + 20, baseY - h, x + 70, baseY);
+  }
+}
+
+function waves(scene, layer, color, alt) {
+  for (let row = 0; row < 5; row++) {
+    const y = GROUND_Y - 30 + row * 12;
+    const strip = scene.add.graphics();
+    strip.fillStyle(row % 2 ? color : alt, 1).fillRect(-20, y, W + 40, 14);
+    strip.fillStyle(0xffffff, 0.25);
+    for (let x = -20 + row * 9; x < W + 20; x += 34) strip.fillRect(x, y + 2, 12, 1);
+    layer.add(strip);
+    scene.tweens.add({ targets: strip, x: row % 2 ? 10 : -10, duration: 1500 + row * 200, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+  }
+}
+
+function ships(scene, layer, count, tilt) {
+  for (let i = 0; i < count; i++) {
+    const s = scene.add.graphics();
+    s.fillStyle(0x2a1a12, 1).fillRect(-14, 0, 28, 6).fillRect(-10, 6, 20, 2);
+    s.fillStyle(0x5a3d24, 1).fillRect(-1, -18, 2, 18);
+    s.fillStyle(0xb0303a, 1).fillRect(-9, -16, 18, 11);
+    s.setPosition(W - 150 + i * 46, GROUND_Y - 26 + (i % 3) * 13).setScale(1 + (i % 3) * 0.3);
+    layer.add(s);
+    scene.tweens.add({ targets: s, x: s.x - 170, duration: 9000, ease: 'Sine.easeOut' });
+    scene.tweens.add({ targets: s, angle: { from: -tilt, to: tilt }, duration: 700 + i * 90, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+  }
+}
+
+const PAINT = {
+  // The Heian court in Kyoto: vermilion pillars under a sunset sky.
+  court(scene, layer, g) {
+    sky(g, 0xf2a66a, 0xffe2a8);
+    hills(g, 0xc98a7a, GROUND_Y, 1);
+    g.fillStyle(0x2a2a3a, 1).fillTriangle(60, 86, 240, 40, 420, 86).fillRect(80, 84, 320, 8);
+    g.fillStyle(0xe8b84a, 1).fillRect(60, 86, 360, 2);
+    g.fillStyle(0xf4ecd8, 1).fillRect(96, 92, 288, GROUND_Y - 92);
+    g.fillStyle(0xb0303a, 1);
+    for (let x = 96; x <= 376; x += 40) g.fillRect(x, 92, 8, GROUND_Y - 92);
+    ground(g, 0x7a4a2a);
+    g.fillStyle(0x5a3520, 1);
+    for (let x = 0; x < W; x += 24) g.fillRect(x, GROUND_Y, 1, BOTTOM - GROUND_Y);
+    [[30, 120], [450, 124]].forEach(([x, y]) => {
+      g.fillStyle(0x5a3d24, 1).fillRect(x - 2, y, 4, GROUND_Y - y);
+      g.fillStyle(0xf2a0c0, 1).fillCircle(x, y - 6, 20).fillCircle(x - 14, y + 4, 12).fillCircle(x + 14, y + 2, 13);
+    });
+  },
+
+  // A private estate (shoen): rice paddies far from the capital.
+  estate(scene, layer, g) {
+    sky(g, 0x7fc4ee, 0xd8f0ff);
+    g.fillStyle(0xfff2b0, 1).fillCircle(390, 52, 14);
+    hills(g, 0x5a9a6a, 132, 2);
+    hills(g, 0x3f8f4a, 150, 5);
+    g.fillStyle(0x3f7f8a, 1).fillRect(0, 138, W, GROUND_Y - 138);
+    g.fillStyle(0x8fd67a, 1);
+    for (let y = 142; y < GROUND_Y; y += 6) for (let x = (y % 12) / 2; x < W; x += 8) g.fillRect(x, y, 2, 3);
+    g.fillStyle(0x6b5a3a, 1);
+    for (let x = 0; x < W; x += 96) g.fillRect(x, 138, 3, GROUND_Y - 138);
+    g.fillStyle(0xe8dcc0, 1).fillRect(40, 112, 60, 30);
+    g.fillStyle(0x8a6a3a, 1).fillTriangle(30, 114, 70, 92, 110, 114);
+    ground(g, 0x6b5a3a);
+  },
+
+  // Dusk on a battlefield, clan banners flying.
+  battle(scene, layer, g) {
+    sky(g, 0x3a1424, 0xd0503a);
+    g.fillStyle(0xffd0a0, 1).fillCircle(240, GROUND_Y - 6, 26);
+    hills(g, 0x2a1820, GROUND_Y, 3);
+    ground(g, 0x3a2a2a);
+    [[40, 0xf4f0ff], [84, 0xf4f0ff], [392, 0xb0303a], [436, 0xb0303a]].forEach(([x, c]) => {
+      g.fillStyle(0x14101f, 1).fillRect(x, 96, 2, GROUND_Y - 96);
+      g.fillStyle(c, 1).fillRect(x + 2, 98, 12, 30);
+    });
+  },
+
+  // Kamakura: the shogun's wooden headquarters under the mountains.
+  kamakura(scene, layer, g) {
+    sky(g, 0x5a7fb8, 0xc4dcf4);
+    hills(g, 0x6a7a9a, 130, 4);
+    hills(g, 0x4a6a5a, 150, 7);
+    g.fillStyle(0x6b4a2a, 1).fillRect(60, 110, 360, GROUND_Y - 110);
+    g.fillStyle(0x4a321c, 1);
+    for (let x = 60; x < 420; x += 12) g.fillRect(x, 110, 1, GROUND_Y - 110);
+    g.fillStyle(0x2a2a3a, 1).fillTriangle(180, 100, 240, 72, 300, 100).fillRect(190, 98, 100, 6);
+    g.fillStyle(0x14101f, 1).fillRect(214, 120, 52, GROUND_Y - 120);
+    [[120, 0x3b5fc4], [352, 0x3b5fc4]].forEach(([x, c]) => {
+      g.fillStyle(0x14101f, 1).fillRect(x, 78, 2, 60);
+      g.fillStyle(c, 1).fillRect(x + 2, 80, 14, 34);
+      g.fillStyle(0xf4f0ff, 1).fillTriangle(x + 4, 100, x + 9, 90, x + 14, 100);
+    });
+    ground(g, 0x8a7a5a);
+  },
+
+  // The Mongol fleet crossing toward Kyushu.
+  sea(scene, layer, g) {
+    sky(g, 0x1c2a4a, 0xd88a5a);
+    waves(scene, layer, 0x1f3f7a, 0x2a52a0);
+    ships(scene, layer, 6, 3);
+    g.fillStyle(0x12203a, 1).fillRect(0, GROUND_Y + 28, W, BOTTOM - GROUND_Y - 28);
+  },
+
+  // The typhoon.
+  storm(scene, layer, g) {
+    sky(g, 0x0b0f1c, 0x2a3450);
+    waves(scene, layer, 0x14284a, 0x1c3866);
+    ships(scene, layer, 6, 16);
+    const rain = scene.add.graphics();
+    rain.fillStyle(0xc4dcf4, 0.5);
+    for (let i = 0; i < 90; i++) rain.fillRect((i * 53) % (W + 60) - 30, TOP - 40 + (i * 37) % 220, 1, 7);
+    layer.add(rain);
+    scene.tweens.add({ targets: rain, y: 40, x: -14, duration: 260, repeat: -1 });
+    scene.time.addEvent({ delay: 1700, loop: true, callback: () => scene.cameras.main.flash(120, 220, 230, 255) });
+  },
+
+  // The tear in time itself.
+  rift(scene, layer, g) {
+    g.fillStyle(0x0b0816, 1).fillRect(0, TOP, W, BOTTOM - TOP);
+    for (let i = 0; i < 80; i++) g.fillStyle([0x3a2d6a, 0x7b3fe4, 0xc9b8ff][i % 3], 1).fillRect((i * 97) % W, TOP + (i * 61) % (BOTTOM - TOP), 1, 1);
+    [[150, 0x1c1236], [116, 0x2a1b52], [84, 0x3a2470], [50, 0x5a34a8]].forEach(([r, c]) => {
+      g.fillStyle(c, 1).fillEllipse(W / 2, 104, r * 2.2, r * 1.05);
+    });
+  }
+};
+
+export const BACKDROPS = Object.keys(PAINT);
+
+export function paintBackdrop(scene, layer, key) {
+  const g = scene.add.graphics();
+  layer.add(g);
+  (PAINT[key] || PAINT.rift)(scene, layer, g);
+  return g;
+}
