@@ -50,26 +50,22 @@ npx serve -l 8080
 
 Then open http://localhost:8080
 
-## Deploy to GitHub Pages
+## Deploy (Firebase Hosting)
 
-1. Create a repository on GitHub and push this folder to it:
+The game is live at **https://time-rift-f093b.web.app**. To publish a new
+version, run this from the project folder:
 
-   ```
-   git init
-   git add .
-   git commit -m "Time Rift"
-   git branch -M main
-   git remote add origin https://github.com/<you>/<repo>.git
-   git push -u origin main
-   ```
+```
+npx firebase-tools deploy --only hosting
+```
 
-2. On GitHub: **Settings -> Pages -> Build and deployment**. Set Source to
-   "Deploy from a branch", Branch to `main`, folder `/ (root)`, and save.
-3. After a minute the game is live at `https://<you>.github.io/<repo>/`.
+The first time on a new computer, run `npx firebase-tools login` first.
+`firebase.json` says which files are published (everything except the README,
+the rules file and hidden files).
 
-All paths in the project are relative, so it works from a sub-folder URL
-without changes. The empty `.nojekyll` file tells Pages to serve the files
-as they are.
+All paths in the project are relative, so any static host works. GitHub Pages
+is not used: this GitHub account has a custom domain, so a Pages site would
+appear under that domain instead of `github.io`.
 
 ## Add a chapter (no code)
 
