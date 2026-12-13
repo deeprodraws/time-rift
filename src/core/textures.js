@@ -81,6 +81,134 @@ const WIZARD = [
 ];
 const EMPEROR = ['......oooo......', '.....ohhhho.....', '....ohhhhhho....', ...ROBE.slice(3)];
 
+// Japanese story characters.
+const KABUTO = [
+  '...p......p.....',
+  '....p....p......',
+  '....pooooop.....',
+  '....ohhphho.....',
+  '...ohhhhhhho....',
+  '...ohsssssho....',
+  '....oseeseo.....',
+  '....osssso...w..',
+  '...oobbbboo..w..',
+  '..obcbbbbcbo.w..',
+  '..obcbddbcbo.w..',
+  '..osobccbos.ooo.',
+  '...oobddboo..d..',
+  '....obbobbo.....',
+  '....oddoddo.....',
+  '....ooo.ooo.....'
+];
+const KASA = [
+  '................',
+  '.......hh.......',
+  '.....hhhhhh.....',
+  '...hhhhhhhhhh...',
+  '..hhhhhhhhhhhh..',
+  '....osssssso....',
+  '....oseeseo.....',
+  '....osssso......',
+  '....obbbbbo.....',
+  '...obbbbbbbo....',
+  '..osobbbbbos....',
+  '..osobcccbos....',
+  '....obbbbbo.....',
+  '....odd.ddo.....',
+  '....oss.sso.....',
+  '....ooo.ooo.....'
+];
+const LADY = [
+  '................',
+  '.....hhhhhh.....',
+  '....hhhhhhhh....',
+  '....hsssssshh...',
+  '....hseesesh....',
+  '....hssssshh....',
+  '...hhobbbohh....',
+  '...hobbbbbohh...',
+  '..hobbcbcbbohh..',
+  '..obbbcbcbbboh..',
+  '.obbbccbccbbboh.',
+  '.obbcccbcccbbo..',
+  'obbccdcbcdccbbo.',
+  'obccddcbcddccbo.',
+  'occdddcbcdddcco.',
+  'ooooooooooooooo.'
+];
+const MIKO = [
+  '................',
+  '.....hhhhhh.....',
+  '....hhhhhhhh....',
+  '....hsssssh.....',
+  '....hseeseh.....',
+  '....hsssssh.....',
+  '...hhowwwohh....',
+  '...hobwwwboh....',
+  '..osowwwwwos....',
+  '..osowwwwwos....',
+  '....orrrrro.....',
+  '...orrrrrrro....',
+  '...orrrrrrro....',
+  '...orrrrrrro....',
+  '...orrrrrrro....',
+  '...ooooooooo....'
+];
+const BONZE = [
+  '................',
+  '.....oooo.....p.',
+  '....osssso...pwp',
+  '...osssssso...w.',
+  '...osssssso...w.',
+  '....oseeseo...w.',
+  '....osssso....w.',
+  '.....oooo.....w.',
+  '....obbcbbo...w.',
+  '...obbbcbbbo.ow.',
+  '..osobbbcbbos.w.',
+  '..osobbbbcbo..w.',
+  '...oobbbbbo...w.',
+  '...obbbbbbbo..w.',
+  '...obbbbbbbo..w.',
+  '...ooooooooo....'
+];
+const NOBLE = [
+  '......hhh.......',
+  '......hhhh......',
+  '.....hhhhh......',
+  '....ohhhhho.....',
+  '....osssssso....',
+  '....oseeseo.....',
+  '....osssso......',
+  '.....oooo.......',
+  '..oobbbbbboo....',
+  '.obbbbbcbbbbo...',
+  '.obbsbbcbbsbo...',
+  '.oboobbcbboobo..',
+  '..o.obbbbbo.o...',
+  '...obbbbbbbo....',
+  '...obbbbbbbo....',
+  '...ooooooooo....'
+];
+const STEPPE = [
+  '.......p........',
+  '......ohho......',
+  '....ohhhhhho....',
+  '...ohhhhhhhho...',
+  '....osssssso..w.',
+  '....oseeseo..w.o',
+  '....osssso...w.o',
+  '.....oooo....w.o',
+  '....obbcbbo..w.o',
+  '...obbbcbbbo.w.o',
+  '..osobbcbbos.w.o',
+  '..osobbcbbo...w.',
+  '....occcccco....',
+  '....obbo.obbo...',
+  '....oddo.oddo...',
+  '....ooo..ooo....'
+];
+
 const SPRITES = {
   // heroes
   knight: { rows: ARMOR, pal: { ...BASE, h: '#9aa3b8', b: '#c4ccde', c: '#e35d5d', d: '#6b7389' } },
@@ -88,13 +216,49 @@ const SPRITES = {
   mage: { rows: WIZARD, pal: { ...BASE, h: '#3b5fc4', b: '#6fa8ff', w: '#a8743a' } },
   healer: { rows: ROBE, pal: { ...BASE, h: '#f4f0ff', b: '#f2e6b8', c: '#e35d5d' } },
   // story characters
-  emperor: { rows: EMPEROR, pal: { ...BASE, h: '#14101f', b: '#e8b84a', c: '#b0303a' } },
-  lord: { rows: ROBE, pal: { ...BASE, h: '#2a1b52', b: '#7b3fe4', c: '#c9b8ff' } },
-  monk: { rows: ROBE, pal: { ...BASE, h: '#f2c9a0', b: '#e0882f', c: '#a85a1a' } },
-  farmer: { rows: ROBE, pal: { ...BASE, h: '#e8d28a', b: '#8a9a6a', c: '#6b7a4f' } },
-  samurai: { rows: ARMOR, pal: { ...BASE, h: '#3a2d2d', b: '#a8303a', c: '#e8b84a', d: '#5a1c22', p: '#e8b84a' } },
-  regent: { rows: ARMOR, pal: { ...BASE, h: '#1c2a52', b: '#3b5fc4', c: '#e8b84a', d: '#1c2a52', p: '#e8b84a' } },
-  mongol: { rows: SCOUT, pal: { ...BASE, h: '#7a5a3a', b: '#a8743a', d: '#5a3d24', w: '#5a3d24' } },
+  emperor: { rows: NOBLE, pal: { ...BASE, h: '#14101f', b: '#e8b84a', c: '#b0303a' } },
+  lord: { rows: NOBLE, pal: { ...BASE, h: '#14101f', b: '#6a4fb0', c: '#c9b8ff' } },
+  regentNoble: { rows: NOBLE, pal: { ...BASE, h: '#14101f', b: '#8a2f4a', c: '#e8b84a' } },
+  poet: { rows: NOBLE, pal: { ...BASE, h: '#14101f', b: '#4f8a8a', c: '#d8f0e8' } },
+  lady: { rows: LADY, pal: { ...BASE, h: '#14101f', b: '#c8402c', c: '#f2c14e', d: '#4f9a6a' } },
+  miko: { rows: MIKO, pal: { ...BASE, h: '#14101f', w: '#f7f3ea', b: '#e2dccb', r: '#c8342a' } },
+  monk: { rows: BONZE, pal: { ...BASE, b: '#3a3540', c: '#d08a2f', w: '#8a6a42', p: '#e8b84a' } },
+  farmer: { rows: KASA, pal: { ...BASE, h: '#d9bd6a', b: '#5f7a9a', c: '#3f5670', d: '#4a3a2a' } },
+  fisher: { rows: KASA, pal: { ...BASE, h: '#c9a85a', b: '#8a6a4a', c: '#e9e4d6', d: '#3f5670' } },
+  mason: { rows: KASA, pal: { ...BASE, h: '#b89a55', b: '#7a7a82', c: '#55565e', d: '#4a3a2a' } },
+  samurai: { rows: KABUTO, pal: { ...BASE, h: '#2b2b33', b: '#a8303a', c: '#e8b84a', d: '#5a1c22', p: '#e8b84a', w: '#d6d8e0' } },
+  vassal: { rows: KABUTO, pal: { ...BASE, h: '#2b2b33', b: '#3f6a4a', c: '#d8d2c0', d: '#24402c', p: '#c9c9d6', w: '#d6d8e0' } },
+  regent: { rows: KABUTO, pal: { ...BASE, h: '#1c2a52', b: '#2f4d7a', c: '#e8b84a', d: '#1c2a52', p: '#e8b84a', w: '#d6d8e0' } },
+  mongol: { rows: STEPPE, pal: { ...BASE, h: '#7a5a3a', b: '#3f6a8a', c: '#e8b84a', d: '#5a3d24', w: '#5a3d24', p: '#c8342a' } },
+  // overworld items and creatures
+  page: {
+    pal: { w: '#f7f1df', l: '#b89b72', r: '#c8342a', o: '#6b4630' },
+    rows: ['.oooooooo.', 'owwwwwwwwo', 'owllwllwwo', 'owwwwwwwwo', 'owlwllwlwo', 'owwwwwwwwo', 'owllwlwrwo', 'owwwwwwwwo', '.oooooooo.']
+  },
+  stone: {
+    pal: { a: '#b9bac1', b: '#8e8f96', c: '#6c6d75' },
+    rows: ['...aaaa...', '.aaaabbbb.', 'aaabbbbbbc', 'abbbbbbbcc', 'bbbbbbbccc', '.bbbccccc.']
+  },
+  rubble: {
+    pal: { a: '#b9bac1', b: '#8e8f96', c: '#6c6d75', d: '#8a6a42' },
+    rows: ['................', '................', '................', '................', '................', '................', '................', '................', '................', '......aa........', '..d..abbc...d...', '.ddd.bbcc..ddd..', 'dddddd..aabddddd', 'ddddddd.bbcddddd', 'dddddddddddddddd', 'dddddddddddddddd']
+  },
+  wallblock: {
+    pal: { a: '#b9bac1', b: '#8e8f96', c: '#6c6d75', d: '#55565e' },
+    rows: ['aaaaaaaaaaaaaaaa', 'aaaaaaaaaaaaaaaa', 'bbbbbbbcbbbbbbbb', 'bbbbbbbcbbbbbbbb', 'bbbbbbbcbbbbbbbb', 'bbbbbbbcbbbbbbbb', 'cccccccccccccccc', 'bbbcbbbbbbbcbbbb', 'bbbcbbbbbbbcbbbb', 'bbbcbbbbbbbcbbbb', 'bbbcbbbbbbbcbbbb', 'cccccccccccccccc', 'bbbbbbbcbbbbbbbb', 'bbbbbbbcbbbbbbbb', 'bbbbbbbcbbbbbbbb', 'bbbbbbbcbbbbbbbb', 'cccccccccccccccc', 'bbbcbbbbbbbcbbbb', 'bbbcbbbbbbbcbbbb', 'bbbcbbbbbbbcbbbb', 'dddddddddddddddd']
+  },
+  sign: {
+    pal: { w: '#c9a06a', d: '#6b4630', l: '#4a3226' },
+    rows: ['.dddddddddd.', 'dwwwwwwwwwwd', 'dwllwlllwlwd', 'dwwwwwwwwwwd', 'dwlllwllwwwd', 'dwwwwwwwwwwd', '.dddddddddd.', '.....dd.....', '.....dd.....', '.....dd.....', '.....dd.....', '....dddd....']
+  },
+  crane: {
+    pal: { w: '#f7f3ea', k: '#14101f', r: '#c8342a', g: '#b9bac1', y: '#d08a2f' },
+    rows: ['....r.......', '...wwyy.....', '...kw.......', '...kw.......', '....ww......', '....wwwwwk..', '...wwwwwwkk.', '...wwwwwgkk.', '....wwwgg...', '.....g.g....', '.....g.g....', '.....g.g....', '....gg.gg...']
+  },
+  koi: {
+    pal: { o: '#f08a3c', w: '#f7f3ea', r: '#c8342a' },
+    rows: ['..oow.....', 'owowwroo.o', 'oowwwrrooo', '..oww....o']
+  },
   // overworld things
   wisp: {
     pal: { p: '#b06bff', q: '#7b3fe4', w: '#ffffff', k: '#14101f' },
@@ -192,9 +356,20 @@ function drawGate(scene, key) {
   tex.refresh();
 }
 
+// A second frame for anything 16 wide and 16 tall: the same picture with the
+// bottom three rows mirrored, so the legs swap. Used for the walking animation.
+function walkFrame(def) {
+  const rows = def.rows.map((r, y) => (y < def.rows.length - 3 ? r : r.padEnd(16, '.').split('').reverse().join('')));
+  return { rows, pal: def.pal };
+}
+
 export function makePlaceholders(scene) {
   Object.keys(SPRITES).forEach(key => {
-    if (!scene.textures.exists(key)) drawGrid(scene, key, SPRITES[key]);
+    const def = SPRITES[key];
+    if (!scene.textures.exists(key)) drawGrid(scene, key, def);
+    if (def.rows.length === 16 && def.rows[0].length === 16 && key !== 'rubble' && !scene.textures.exists(key + '_w')) {
+      drawGrid(scene, key + '_w', walkFrame(def));
+    }
   });
   if (!scene.textures.exists('boss')) drawBoss(scene, 'boss');
   if (!scene.textures.exists('gate')) drawGate(scene, 'gate');

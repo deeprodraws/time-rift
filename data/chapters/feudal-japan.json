@@ -489,95 +489,966 @@
   ]
  },
  "world": {
-  "name": "Japan, 1274",
-  "shardsNeeded": 5,
-  "intro": "Find 5 time shards to open the rift on the north-east shore. Talk to the people of this age. Beat rift wisps to charge your team's combo.",
-  "map": [
-   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~~~~~~~",
-   "T..................MMMMMM...:::~~~~~~~~~",
-   "T..S^^^^^^^^.S...*.MMMMMM.T.::*~~~~~~~~~",
-   "T...^^^^^^^^................::::~~~~~~~~",
-   "T...###DD###....T..........w::::~~~~~~~~",
-   "T.S....,,....*...T....T.....::G:~~~~~~~~",
-   "T......,,.1...S......5......::::~~~~~~~~",
-   "T......,,...................:6::~~~~~~~~",
-   "T..,,,,,,,,,,,,,@,,,,,,,,,,,,,:~~~~~~~~~",
-   "T....T..,,...T........w.,,..:::~~~~~~~~~",
-   "T..*....,,..T.....T.....,,.......~~~~~~T",
-   "T~~~~~~~==~~~~~~~~~~~~~~==~~~~~~~~~~~~~T",
-   "T~~~~~~~==~~~~~~~~~~~~~~==~~~~~~~~~~~~~T",
-   "T.......,,.....T........,,....T.....T..T",
-   "T.S..w..,,.......w.T....,,........w..S.T",
-   "T...,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,...T",
-   "T............2.....3....,,..........*..T",
-   "T..rrrrrrrrrr.^^^^...*..,,.^^^^^^^^....T",
-   "T..rrrrrrrrrr.#D##......,,.^^^^^^^^..T.T",
-   "T..rrr*rrrrrr.......T...,,.###D####....T",
-   "T.Trrrrrrrrrr........T..,,,,,,,,4......T",
-   "T..rrrrrrrrrr.....T..w..............*..T",
-   "T.....................T.............T..T",
-   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
-  ],
-  "npcs": {
-   "1": {
-    "name": "The Emperor",
-    "sprite": "emperor",
-    "lines": [
-     "I am the Son of Heaven. All of Japan bows to me.",
-     "...Yet my storehouses are empty. The estates pay me nothing, and the warriors obey Kamakura."
+  "name": "Japan, age of the samurai",
+  "start": "kyoto",
+  "shardsNeeded": 8,
+  "intro": "Find 8 time shards to open the rift. Start by speaking with the Emperor at the palace. Press J at any time for your journal.",
+  "quests": [
+   {
+    "id": "audience",
+    "title": "An Audience",
+    "steps": [
+     {
+      "text": "Speak with the Emperor at the palace",
+      "done": "tax_start"
+     }
     ]
    },
-   "2": {
-    "name": "Estate Lord",
-    "sprite": "lord",
-    "lines": [
-     "Welcome to my shoen. No tax collector may set foot here.",
-     "The more estates like mine, the poorer the throne becomes. Such a pity!"
+   {
+    "id": "tax",
+    "title": "The Empty Treasury",
+    "start": "tax_start",
+    "steps": [
+     {
+      "text": "Carry the tax order east to the estate lord",
+      "done": "tax_refused"
+     }
     ]
    },
-   "3": {
-    "name": "Samurai",
-    "sprite": "samurai",
-    "lines": [
-     "I am bushi. My lord grants me land. I grant him my sword.",
-     "Loyalty, honor, courage. That is the way of the warrior."
+   {
+    "id": "road",
+    "title": "The Road to Kamakura",
+    "start": "tax_refused",
+    "steps": [
+     {
+      "text": "Earn a letter from the estate's samurai",
+      "done": "letter"
+     },
+     {
+      "text": "Take the east road from the estate",
+      "done": "seen_kamakura"
+     }
     ]
    },
-   "4": {
-    "name": "Hojo Tokimune",
-    "sprite": "regent",
-    "lines": [
-     "I am Hojo Tokimune, regent to the shogun.",
-     "Kublai Khan's envoys demand that we kneel. I sent them no reply.",
-     "Raise the wall at Hakata Bay. Let the Mongols come."
+   {
+    "id": "khan",
+    "title": "The Khan's Demand",
+    "start": "seen_kamakura",
+    "steps": [
+     {
+      "text": "Speak to the Mongol envoy in Kamakura",
+      "done": "demand"
+     },
+     {
+      "text": "Bring the Khan's letter to Hojo Tokimune",
+      "done": "refused"
+     },
+     {
+      "text": "Take the south road to Hakata Bay",
+      "done": "seen_hakata"
+     }
     ]
    },
-   "5": {
-    "name": "Zen Monk",
-    "sprite": "monk",
-    "lines": [
-     "Sit. Breathe. A calm mind does not fear death.",
-     "That is why so many warriors come to Zen."
+   {
+    "id": "wall",
+    "title": "Raise the Wall",
+    "start": "seen_hakata",
+    "steps": [
+     {
+      "text": "Talk to the wall mason",
+      "done": "wall_start"
+     },
+     {
+      "text": "Find 4 stones around the camp",
+      "done": "stones>=4"
+     },
+     {
+      "text": "Bring the stones to the mason",
+      "done": "wall_done"
+     }
     ]
    },
-   "6": {
-    "name": "Mongol Scout",
-    "sprite": "mongol",
-    "lines": [
-     "The Great Khan rules from Korea to Persia.",
-     "His fleet carries thousands of soldiers. Your islands are next."
+   {
+    "id": "rift",
+    "title": "Into the Rift",
+    "start": "wall_done",
+    "steps": [
+     {
+      "text": "Collect 8 time shards",
+      "done": "shards>=8"
+     },
+     {
+      "text": "Step into the rift on the beach",
+      "done": "rift_entered"
+     }
+    ]
+   },
+   {
+    "id": "report",
+    "title": "The Emperor's Answer",
+    "start": "tax_refused",
+    "steps": [
+     {
+      "text": "Report back to the Emperor in Heian-kyo",
+      "done": "tax_done"
+     }
+    ]
+   },
+   {
+    "id": "genji",
+    "title": "The Scattered Tale",
+    "start": "genji_start",
+    "steps": [
+     {
+      "text": "Find 3 pages of Genji in the capital",
+      "done": "pages>=3"
+     },
+     {
+      "text": "Return the pages to Lady Murasaki",
+      "done": "genji_done"
+     }
+    ]
+   },
+   {
+    "id": "paddy",
+    "title": "Wisps in the Paddies",
+    "start": "paddy_start",
+    "steps": [
+     {
+      "text": "Defeat 2 wisps at the estate",
+      "done": "wisps_estate>=2"
+     },
+     {
+      "text": "Tell the farmer",
+      "done": "paddy_done"
+     }
+    ]
+   },
+   {
+    "id": "zen",
+    "title": "A Quiet Mind",
+    "start": "seen_kamakura",
+    "steps": [
+     {
+      "text": "Pass the Zen monk's test in Kamakura",
+      "done": "zen_done"
+     }
+    ]
+   },
+   {
+    "id": "lesson",
+    "title": "The Regent's Lesson",
+    "start": "wall_done",
+    "steps": [
+     {
+      "text": "Tell Tokimune the wall is finished",
+      "done": "reward"
+     }
     ]
    }
-  },
-  "scrolls": [
-   "The Heian court prized poetry and ritual. Around 1010, Murasaki Shikibu wrote The Tale of Genji here.",
-   "Shoen were private estates free from imperial taxes. As they spread, the emperor's income drained away.",
-   "The court could not keep order in the provinces, so landowners armed their own warriors: the bushi.",
-   "In 1185 the Minamoto won the Genpei War. Yoritomo set up the bakufu, a 'tent government', at Kamakura.",
-   "After Yoritomo, the Hojo family ruled as shikken: regents who governed in the shogun's name.",
-   "Samurai followed a code of loyalty and honor. Many practiced Zen for its discipline.",
-   "The Mongols invaded in 1274 and 1281. Both times, storms helped destroy their fleets.",
-   "Driving off the Mongols won no new land. Unrewarded samurai turned against the Hojo, and Kamakura fell in 1333."
-  ]
+  ],
+  "areas": {
+   "kyoto": {
+    "name": "Heian-kyo",
+    "sub": "The imperial capital",
+    "ambient": "petals",
+    "map": [
+     "TTTTSTTTTTTTTBTTTTTSTTSBTTTTBTTTTSTSTBTS",
+     "B................................BBBBBBT",
+     "S....S.S.^^^^^^^^^^^^^^^^^.......B...BBT",
+     "T.P..S...^^^^^^^^^^^^^^^^^.......B..*.BT",
+     "T...S....^^^^^^^^^^^^^^^^^.............T",
+     "T....S...#II#II#DDD#II#II#.p..P........S",
+     "T........vvvvvvvv1vvvvvvvv......P..B...T",
+     "T.S...S._L_______________L_.S.S..S..T..T",
+     "B.......______3____________............T",
+     "T....SS.____S_______2_S____.S..XYX.....T",
+     "S.......___________________..P.....P...S",
+     "B.....S._L_______________L_.S..........S",
+     "T................,,....................T",
+     "T..p.............@,..................6.T",
+     "T,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,>",
+     "SS...............,,............,.......T",
+     "B..~~~~~k~.S.....,,............,..^^^^.B",
+     "T.~~k~~~~~~..4.S.,,...........[n].^^^^.T",
+     "B.~~~.*.===......,,.....w......,..#DD#.B",
+     "S.~~~~~~~~~L..c..,,...........L,L..,,..B",
+     "T..~~k~~~~..S....,,.......P....,,5,,,..B",
+     "T...........S..............T.........p.S",
+     "B......................................T",
+     "BBTTTTTTTTTTTBTTTTTTTTTTTBSTTTTBTTTSTTTS"
+    ],
+    "scrolls": [
+     "The Heian period (794-1185) was a golden age of court culture: poetry, calligraphy, incense, and elaborate ceremony.",
+     "The Fujiwara clan dominated the Heian court by marrying their daughters to emperors and ruling as regents for the children."
+    ],
+    "exits": {
+     ">": {
+      "to": "estate",
+      "at": "<",
+      "travel": "You leave the capital and follow the road east into the provinces, where the court's orders grow faint."
+     }
+    },
+    "items": {
+     "p": {
+      "sprite": "page",
+      "if": [
+       "genji_start"
+      ],
+      "name": "A page of Genji",
+      "text": "A page of flowing kana script, a little damp. You tuck it away.",
+      "do": {
+       "add": {
+        "pages": 1
+       }
+      }
+     }
+    },
+    "npcs": {
+     "1": {
+      "name": "The Emperor",
+      "sprite": "emperor",
+      "talk": [
+       {
+        "if": [
+         "!tax_start"
+        ],
+        "mark": true,
+        "lines": [
+         "I am the Son of Heaven, descended from Amaterasu, the sun goddess.",
+         "Yet my treasury is empty. The great estates send me no rice.",
+         "Carry this tax order east to the estate lord. Remind him who rules Japan."
+        ],
+        "do": {
+         "set": [
+          "tax_start"
+         ]
+        }
+       },
+       {
+        "if": [
+         "tax_refused",
+         "!tax_done"
+        ],
+        "mark": true,
+        "lines": [
+         "He refused? And showed you a charter of immunity...",
+         "So it is true. I reign, but I do not rule.",
+         "Take this shard. I have little else left to give."
+        ],
+        "do": {
+         "set": [
+          "tax_done"
+         ],
+         "shards": 1,
+         "note": "Shoen estates held charters that made them immune from imperial taxes and officials. The emperor reigned, but real power moved to those who held land."
+        }
+       },
+       {
+        "if": [
+         "tax_start",
+         "!tax_refused"
+        ],
+        "lines": [
+         "The estate lies east along the road. Go."
+        ]
+       },
+       {
+        "lines": [
+         "Poetry, incense, moon-viewing. That is what remains for an emperor."
+        ]
+       }
+      ]
+     },
+     "2": {
+      "name": "Fujiwara Regent",
+      "sprite": "regentNoble",
+      "talk": [
+       {
+        "if": [
+         "!fuji_done"
+        ],
+        "mark": true,
+        "lines": [
+         "I am a Fujiwara. We do not take the throne. We marry our daughters to it.",
+         "Every emperor is our grandson. Why seize power when you can inherit it?",
+         "Let us see whether you know where things belong in this world."
+        ],
+        "quiz": {
+         "kind": "region",
+         "count": 2,
+         "win": {
+          "lines": [
+           "Sharp. The court could use you."
+          ],
+          "do": {
+           "set": [
+            "fuji_done"
+           ],
+           "shards": 1
+          }
+         },
+         "lose": {
+          "lines": [
+           "Hm. Study the realm more closely, then return."
+          ]
+         }
+        }
+       },
+       {
+        "lines": [
+         "The emperor performs the rituals. We Fujiwara handle everything else."
+        ]
+       }
+      ]
+     },
+     "3": {
+      "name": "Lady Murasaki",
+      "sprite": "lady",
+      "talk": [
+       {
+        "if": [
+         "!genji_start"
+        ],
+        "mark": true,
+        "lines": [
+         "I am called Murasaki Shikibu. I am writing a tale of a shining prince named Genji.",
+         "The wind scattered three pages of it across the capital. Would you find them for me?"
+        ],
+        "do": {
+         "set": [
+          "genji_start"
+         ]
+        }
+       },
+       {
+        "if": [
+         "genji_start",
+         "pages>=3",
+         "!genji_done"
+        ],
+        "mark": true,
+        "lines": [
+         "All three pages! You have rescued my tale.",
+         "We court ladies write in kana, our own Japanese script. The men still labor away in Chinese."
+        ],
+        "do": {
+         "set": [
+          "genji_done"
+         ],
+         "shards": 1,
+         "note": "Around 1010 the court lady Murasaki Shikibu wrote The Tale of Genji, often called the world's first novel, in the Japanese kana script."
+        }
+       },
+       {
+        "if": [
+         "genji_start",
+         "!genji_done"
+        ],
+        "lines": [
+         "Three pages are missing. Try the pond, the palace wall, and the shrine."
+        ]
+       },
+       {
+        "lines": [
+         "Read it someday. It has fifty-four chapters."
+        ]
+       }
+      ]
+     },
+     "4": {
+      "name": "Court Poet",
+      "sprite": "poet",
+      "lines": [
+       "The blossoms fall so soon. That is why they are beautiful.",
+       "We call it mono no aware: the gentle sadness of things that pass."
+      ]
+     },
+     "5": {
+      "name": "Shrine Maiden",
+      "sprite": "miko",
+      "lines": [
+       "Pass under the torii and you step out of the everyday world, into the world of the kami.",
+       "Shinto is the way of the kami: spirits of mountains, rivers and ancestors. The emperor's line descends from the greatest of them."
+      ]
+     },
+     "6": {
+      "name": "Signpost",
+      "sprite": "sign",
+      "lines": [
+       "East: the provinces and the great estates. Beyond them, far Kamakura."
+      ]
+     }
+    }
+   },
+   "estate": {
+    "name": "A Shoen Estate",
+    "sub": "Tax-free land, far from the court",
+    "ambient": "leaves",
+    "tint": [
+     16756832,
+     0.05
+    ],
+    "map": [
+     "TTTTTTTTTTTTTPTTTTTTTTTPTTTTPTTTTTTTTPTT",
+     "PMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMT",
+     "TMMMMMM........WWWWWWWWWWWWW.....MMMMMMT",
+     "T......P.......W.^^^^^^^^^^W.~~........T",
+     "T.*......AAAA..W.^^^^^^^^^^W~~~~...T...T",
+     "T..AAAA..AAAA..W.^^^^^^^^^^W~~~~...S...T",
+     "T..AAAA..##D#..W.#II#DD#II#W.~~........T",
+     "T..#D##....,...W.vvvvv2vvvvW.~~...S.P..T",
+     "P...,......,.K.Wh.S......h.W.~~.....P..T",
+     "T...,..h...,.P.WWWWWW,,WWWWW.~~........T",
+     "T...,.4..P.,.........,,.3....~~....P...T",
+     "P...,......,.........,,......~~......5.T",
+     "<,,,,,,,,,,,,,,,,,,,,,,,,,,,,==,,,,,,,,>",
+     "T........,...................~~........T",
+     "T........1.................T.~~..BB.BBBT",
+     "T..rrrrrr,rrrrrr.S.^^^^......~~..BB.BBBT",
+     "P..rrrrrr,rrwrrr...^^^^..T...~~..BB.BBBP",
+     "T..rrcrrr,rrrrrr...#DD#h.....~~..BB.BBBT",
+     "P..rrrrrr,rrrrrr..h.....h....~~..BB.BBBP",
+     "T..rrrrrr,rrrrrr.....T.......~~..BB..*BP",
+     "T..rrrwrr,rrrcrr.............~~..BBBBBBP",
+     "T..rrrrrr,rrrrrr..........P..~~..BBBBBBT",
+     "P............................~~........T",
+     "PPTTTTTTTTTTTPTTTTTTTTTTTPTTTTTPTTTTTTTT"
+    ],
+    "scrolls": [
+     "Shoen were private estates. Nobles and temples won charters freeing them from imperial taxes, and peasants farmed the land for the estate's lord.",
+     "As shoen spread, less and less of Japan's rice reached the emperor. The court grew poor while provincial landholders grew strong."
+    ],
+    "exits": {
+     "<": {
+      "to": "kyoto",
+      "at": ">",
+      "travel": "You follow the road west, back to the capital."
+     },
+     ">": {
+      "to": "kamakura",
+      "at": "<",
+      "if": [
+       "letter"
+      ],
+      "name": "Barrier guard",
+      "locked": "No one travels the road to Kamakura without a warrior's letter. Ask the samurai at the manor gate.",
+      "travel": "You walk the eastern sea road for twelve days. The court's world of poetry fades behind you. Ahead lies a city of warriors."
+     }
+    },
+    "npcs": {
+     "1": {
+      "name": "Farmer",
+      "sprite": "farmer",
+      "talk": [
+       {
+        "if": [
+         "!paddy_start"
+        ],
+        "mark": true,
+        "lines": [
+         "Rift wisps are spoiling the paddies! We cannot plant.",
+         "Drive off the two wisps in the fields and I will give you what I found in the mud."
+        ],
+        "do": {
+         "set": [
+          "paddy_start"
+         ]
+        }
+       },
+       {
+        "if": [
+         "paddy_start",
+         "wisps_estate>=2",
+         "!paddy_done"
+        ],
+        "mark": true,
+        "lines": [
+         "The fields are quiet again. Thank you!",
+         "Here. It glows. Half our rice goes to the lord, but this is yours."
+        ],
+        "do": {
+         "set": [
+          "paddy_done"
+         ],
+         "shards": 1
+        }
+       },
+       {
+        "if": [
+         "paddy_start",
+         "!paddy_done"
+        ],
+        "lines": [
+         "Two wisps haunt the paddies. Touch one and answer its riddle."
+        ]
+       },
+       {
+        "lines": [
+         "We plant, we weed, we harvest. The lord takes his share. That is the shoen."
+        ]
+       }
+      ]
+     },
+     "2": {
+      "name": "Estate Lord",
+      "sprite": "lord",
+      "talk": [
+       {
+        "if": [
+         "tax_start",
+         "!tax_refused"
+        ],
+        "mark": true,
+        "lines": [
+         "A tax order? From the emperor? Ha!",
+         "See this charter. My shoen is immune: no tax, and no imperial official may even set foot here.",
+         "Take your paper back to Heian-kyo. The rice stays with me."
+        ],
+        "do": {
+         "set": [
+          "tax_refused"
+         ]
+        }
+       },
+       {
+        "lines": [
+         "Welcome to my shoen. Nobles and temples hold estates like this all over Japan.",
+         "The more land we shelter from taxes, the poorer the throne becomes. Such a pity."
+        ]
+       }
+      ]
+     },
+     "3": {
+      "name": "Samurai",
+      "sprite": "samurai",
+      "talk": [
+       {
+        "if": [
+         "!letter"
+        ],
+        "mark": true,
+        "lines": [
+         "I am bushi, a warrior. My lord grants me land; I give him my sword.",
+         "The court cannot keep order out here, so lords arm men like me.",
+         "You want the road to Kamakura? First show me you know the warrior's world."
+        ],
+        "quiz": {
+         "kind": "vocab",
+         "count": 2,
+         "win": {
+          "lines": [
+           "Good. Take this letter of introduction to the shogun's capital."
+          ],
+          "do": {
+           "set": [
+            "letter"
+           ],
+           "shards": 1,
+           "note": "The court could not police the provinces, so landowners armed their own warriors: the bushi, or samurai, who served a lord in exchange for land."
+          }
+         },
+         "lose": {
+          "lines": [
+           "Not yet. Learn more, then ask me again."
+          ]
+         }
+        }
+       },
+       {
+        "lines": [
+         "Loyalty, courage, honor. Kamakura lies east. Show your letter at the barrier."
+        ]
+       }
+      ]
+     },
+     "4": {
+      "name": "Villager",
+      "sprite": "fisher",
+      "lines": [
+       "Tax collectors from the capital used to come. Not anymore. The lord's charter keeps them out.",
+       "So we answer to him now, not to the emperor."
+      ]
+     },
+     "5": {
+      "name": "Signpost",
+      "sprite": "sign",
+      "lines": [
+       "East: Kamakura, twelve days on foot. West: Heian-kyo."
+      ]
+     }
+    }
+   },
+   "kamakura": {
+    "name": "Kamakura",
+    "sub": "Seat of the shogun's bakufu",
+    "ambient": "leaves",
+    "tint": [
+     16744512,
+     0.06
+    ],
+    "enter": {
+     "set": [
+      "seen_kamakura"
+     ]
+    },
+    "map": [
+     "TTTTTTTTTTTTTPTTTTTTTTTPTTTTPTTTTTTTTPTT",
+     "PMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMT",
+     "TMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMT",
+     "TMM..................................MMT",
+     "TMM...T.......^^^^^^^^^^^^.........*.MMT",
+     "TM.TP....T.T..^^^^^^^^^^^^....^^^^^...MT",
+     "TM............^^^^^^^^^^^^....^^^^^...MT",
+     "T..P.......PT.#II#IDDI#II#.S..#DI##...MT",
+     "P.....XUX.....vvvvvv1vvvvv............MT",
+     "T...L_____L.b______________b.....P.....T",
+     "T..._____6_..__________4___............T",
+     "P...........b______________b...........T",
+     "<,,,,,,,,,,,,,,,,,,,,..................T",
+     "T..................,,.P.....^^^^^^...T.T",
+     "T..P........B.S....,,.......^^^^^^.....T",
+     "T...zzzzzzzz.......,,.......#ID#I#.S...T",
+     "P...zzozzzzz.2.T.L.,,.L................P",
+     "T...zzzzzozz.......,,.....WWWW.WWWWW...T",
+     "P...zozzzzzz......[n]..................P",
+     "T..B........P......,,..........3.......P",
+     "T................L.,,.L................P",
+     "T.*.....w..........,,........P...w.....T",
+     "P..................,,.5................T",
+     "PPTTTTTTTTTTTPTTTTT++TTTTPTTTTTPTTTTTTTT"
+    ],
+    "scrolls": [
+     "In 1185 Minamoto no Yoritomo won the Genpei War. He set up the bakufu, a 'tent government' of warriors, at Kamakura, and took the title shogun in 1192.",
+     "The emperor stayed in Kyoto with his court, but the shogun's government now made the real decisions. Japan had two centers: one of ceremony, one of power."
+    ],
+    "exits": {
+     "<": {
+      "to": "estate",
+      "at": ">",
+      "travel": "You walk the long road west, back to the estates."
+     },
+     "+": {
+      "to": "hakata",
+      "at": "+",
+      "if": [
+       "refused"
+      ],
+      "name": "Gate guard",
+      "locked": "The southern road is closed by order of the regent. Speak with Hojo Tokimune first.",
+      "travel": "You travel many days south-west, by road and by ship, to the island of Kyushu. On the horizon: sails. Hundreds of them."
+     }
+    },
+    "npcs": {
+     "1": {
+      "name": "Hojo Tokimune",
+      "sprite": "regent",
+      "talk": [
+       {
+        "if": [
+         "demand",
+         "!refused"
+        ],
+        "mark": true,
+        "lines": [
+         "I am Hojo Tokimune, shikken: regent to the shogun.",
+         "The shogun is a figurehead. The emperor writes poems. I decide.",
+         "The Khan wants Japan to kneel? He will get no reply. Go to Hakata Bay and help raise the wall."
+        ],
+        "do": {
+         "set": [
+          "refused"
+         ],
+         "shards": 1,
+         "note": "The Hojo family ruled the Kamakura bakufu as shikken, regents for the shogun. Hojo Tokimune rejected Kublai Khan's demands for tribute."
+        }
+       },
+       {
+        "if": [
+         "wall_done",
+         "!reward"
+        ],
+        "mark": true,
+        "lines": [
+         "The wall stands? Good.",
+         "And still I have no new land to give the men who built it and will bleed on it.",
+         "Remember that. Victory without reward makes angry warriors."
+        ],
+        "do": {
+         "set": [
+          "reward"
+         ],
+         "shards": 1,
+         "note": "Defending Japan won no new land, so the bakufu could not reward its warriors. Samurai loyalty weakened, and the Kamakura shogunate fell in 1333."
+        }
+       },
+       {
+        "if": [
+         "!demand"
+        ],
+        "lines": [
+         "I am busy. If the foreign envoy in my courtyard has a message, bring it to me."
+        ]
+       },
+       {
+        "lines": [
+         "Hakata Bay, on Kyushu. The southern road is open to you."
+        ]
+       }
+      ]
+     },
+     "2": {
+      "name": "Zen Monk",
+      "sprite": "monk",
+      "talk": [
+       {
+        "if": [
+         "!zen_done"
+        ],
+        "mark": true,
+        "lines": [
+         "Sit. Breathe. A warrior who has faced his own mind does not fear the sword.",
+         "Zen came to us from China. Now answer me from stillness, not from haste."
+        ],
+        "quiz": {
+         "kind": "cause",
+         "count": 2,
+         "win": {
+          "lines": [
+           "Mm. Your mind is clear."
+          ],
+          "do": {
+           "set": [
+            "zen_done"
+           ],
+           "shards": 1,
+           "note": "Zen Buddhism stressed meditation and self-discipline. It appealed strongly to the samurai of the Kamakura period."
+          }
+         },
+         "lose": {
+          "lines": [
+           "Too much noise in your head. Sit longer, then try again."
+          ]
+         }
+        }
+       },
+       {
+        "lines": [
+         "Rake the gravel. Watch the stones. That is all."
+        ]
+       }
+      ]
+     },
+     "3": {
+      "name": "Gokenin",
+      "sprite": "vassal",
+      "lines": [
+       "I am gokenin, a houseman of the shogun. My family fought for Yoritomo.",
+       "We serve for land. If a war brings no land... do not ask me what happens then."
+      ]
+     },
+     "4": {
+      "name": "Mongol Envoy",
+      "sprite": "mongol",
+      "talk": [
+       {
+        "if": [
+         "!demand"
+        ],
+        "mark": true,
+        "lines": [
+         "I carry the words of Kublai Khan, ruler of the Mongols, master of China and Korea.",
+         "Japan will send tribute and call him lord. Or Japan will see his fleet.",
+         "Take this letter to your regent. I await his answer."
+        ],
+        "do": {
+         "set": [
+          "demand"
+         ]
+        }
+       },
+       {
+        "lines": [
+         "The Khan's realm runs from Korea to Persia. Your islands are very small."
+        ]
+       }
+      ]
+     },
+     "5": {
+      "name": "Signpost",
+      "sprite": "sign",
+      "lines": [
+       "South: the road to Kyushu and Hakata Bay."
+      ]
+     },
+     "6": {
+      "name": "Great Buddha",
+      "sprite": "sign",
+      "lines": [
+       "The Great Buddha of Kamakura: Amida, cast in bronze beginning in 1252. Pure Land Buddhism promised salvation to anyone who called his name."
+      ]
+     }
+    }
+   },
+   "hakata": {
+    "name": "Hakata Bay",
+    "sub": "Kyushu. The Khan's fleet is here.",
+    "ambient": "rain",
+    "tint": [
+     793144,
+     0.34
+    ],
+    "enter": {
+     "set": [
+      "seen_hakata"
+     ]
+    },
+    "map": [
+     "TTTTTTTTTTTTTTTTTTT++TTTTTTTTTTTTTTTTTTT",
+     "T..................,,..................T",
+     "T.TT....T.T........,,.....q..........*.T",
+     "T............q.K...,,.......AAAAA......T",
+     "T...AAAA...........,,.......AAAAA..T...T",
+     "T...AAAA...T.......,,.......##D##..T.T.T",
+     "T...#D##...........,,..................T",
+     "T........hh....T...,,....h....K.T.h....T",
+     "T..................,,...............q..T",
+     "T....q....b.....b..,,..b......b........T",
+     "T..,,,,,,,,,,,,,,1,,,,,,,,,,,,,,,,,,,..T",
+     "T..................,,..2...............T",
+     "EEEEEEEeEEEEEeEEEEE,,EEEEEeEEEEEEeEEEEEE",
+     "K::::::::::::::::::::::::::::::::::::::K",
+     "K:::K:::w::::::::::::::::::::::::::::K:K",
+     "K:::::::::::3:::::::::::::::::G::::::::K",
+     "K:*:::::::::::::K:::::::::w::::::::4:::K",
+     "K::::::::::::::::::::::::::::::::::::::K",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~V~~~~~~",
+     "~~~~~~~~V~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~V~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~V~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    ],
+    "scrolls": [
+     "Kublai Khan's forces attacked Japan in 1274 and again in 1281. Both times, storms wrecked much of the invasion fleet.",
+     "The Japanese called the storms kamikaze, 'divine wind', and came to believe their islands were protected by the kami."
+    ],
+    "exits": {
+     "+": {
+      "to": "kamakura",
+      "at": "+",
+      "travel": "You make the long journey back north-east to Kamakura."
+     }
+    },
+    "items": {
+     "q": {
+      "sprite": "stone",
+      "if": [
+       "wall_start"
+      ],
+      "name": "A wall stone",
+      "text": "A heavy, squared stone. Just what the mason needs.",
+      "do": {
+       "add": {
+        "stones": 1
+       }
+      }
+     }
+    },
+    "props": {
+     "e": {
+      "sprite": "rubble",
+      "solid": true,
+      "alt": {
+       "if": [
+        "wall_done"
+       ],
+       "sprite": "wallblock"
+      }
+     }
+    },
+    "npcs": {
+     "1": {
+      "name": "Wall Mason",
+      "sprite": "mason",
+      "talk": [
+       {
+        "if": [
+         "!wall_start"
+        ],
+        "mark": true,
+        "lines": [
+         "The regent wants a stone wall along the whole bay before the Mongols land.",
+         "We are four stones short. Find them around the camp and I will close the gaps."
+        ],
+        "do": {
+         "set": [
+          "wall_start"
+         ]
+        }
+       },
+       {
+        "if": [
+         "wall_start",
+         "stones>=4",
+         "!wall_done"
+        ],
+        "mark": true,
+        "lines": [
+         "Four good stones! There. The wall is whole.",
+         "Let their horses try to climb that."
+        ],
+        "do": {
+         "set": [
+          "wall_done"
+         ],
+         "shards": 1,
+         "note": "After the first invasion, the bakufu ordered a stone wall built along Hakata Bay. In 1281 it kept the Mongol army from landing easily."
+        }
+       },
+       {
+        "if": [
+         "wall_start",
+         "!wall_done"
+        ],
+        "lines": [
+         "Still short. Look around the camp, north of the wall."
+        ]
+       },
+       {
+        "lines": [
+         "Twenty kilometers of stone. Every vassal on Kyushu hauled his share."
+        ]
+       }
+      ]
+     },
+     "2": {
+      "name": "Samurai Captain",
+      "sprite": "samurai",
+      "lines": [
+       "Last time we rode out one by one, calling out our names and ancestors.",
+       "They answered with gongs, volleys of arrows, and iron balls that burst like thunder.",
+       "This time we hold the wall, and strike their ships by night."
+      ]
+     },
+     "3": {
+      "name": "Fisherman",
+      "sprite": "fisher",
+      "lines": [
+       "The old ones say a great wind guards these islands. Kamikaze: the divine wind.",
+       "Look at that sky. I would not want to be at anchor in the bay tonight."
+      ]
+     },
+     "4": {
+      "name": "Mongol Scout",
+      "sprite": "mongol",
+      "lines": [
+       "So many ships. Built in a hurry, by conquered shipwrights.",
+       "I do not trust them in a storm."
+      ]
+     }
+    }
+   }
+  }
  }
 }

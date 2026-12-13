@@ -1,6 +1,7 @@
 // Title -> chapter select -> class select. Builds the same config object a
 // multiplayer lobby will build later, then starts BattleScene.
 
+import { loadSave } from '../core/save.js';
 import { W, H, CLASSES, CLASS_ORDER, BOT_NAMES } from '../config.js';
 import { fitCamera } from '../core/pixel.js';
 import { txt, button } from '../core/ui.js';
@@ -103,7 +104,9 @@ export default class MenuScene extends Phaser.Scene {
       ];
       const cfg = { mode: 'local', chapter, players, localPlayerId: 'p1', story: this.story };
       const first = this.story && chapter.world ? 'World' : 'Battle';
-      const intro = this.story && chapter.cutscenes && chapter.cutscenes.intro;
+      // A saved journey skips the opening cutscene and resumes in the overworld.
+      const resume = first === 'World' && !!loadSave(chapter.id);
+      const intro = !resume && this.story && chapter.cutscenes && chapter.cutscenes.intro;
       if (intro) this.scene.start('Cutscene', { shots: intro, next: { key: first, data: cfg } });
       else this.scene.start(first, cfg);
     } catch (err) {

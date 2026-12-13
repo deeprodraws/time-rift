@@ -1,31 +1,38 @@
-// The overworld: walk around the chapter's map before the boss fight.
+// The overworld: several connected areas to explore before the boss fight.
 //
-//  - Talk to people (they explain the history in their own words).
+//  - Talk to people. What they say depends on what you have done so far, and
+//    some of them give quests or test you with a question.
 //  - Collect time shards (each one is a short scroll of notes). Enough shards
 //    open the rift gate, which leads to the boss.
-//  - Rift wisps wander the map. Touch one and you get a vocab question; beat
-//    it and the team starts the boss fight with combo already charged.
+//  - Rift wisps wander the map. Touch one and you get a question; beat it and
+//    the team starts the boss fight with combo already charged.
+//  - J opens the journal (quests and the scrolls you have read).
+//  - Progress is saved in this browser as you play.
 //
-// Everything comes from the "world" block of the chapter JSON. The map is rows
-// of characters: tiles are listed in core/tiles.js, and these place things:
-//   @ player start   * time shard   w rift wisp   G rift gate   1-9 a person from world.npcs
+// Everything comes from the "world" block of the chapter JSON; README.md
+// documents the format. Tile characters are listed in core/tiles.js, and
+// these place things on a map:
+//   @ start   * time shard   w rift wisp   G rift gate   c crane   k koi
+//   plus any character named in the area's npcs / items / props / exits.
 //
 // Started with the same config BattleScene takes, and hands it on with startCombo added.
 
-import { W, H, CLASSES } from '../config.js';
+import { W, H } from '../config.js';
 import { fitCamera } from '../core/pixel.js';
-import { txt, burst, floatText } from '../core/ui.js';
+import { txt, button, burst, floatText } from '../core/ui.js';
 import { DialogBox } from '../core/dialog.js';
-import { paintMap, isBlocked, TILE } from '../core/tiles.js';
+import { paintMap, isBlocked, TILE, TILE_CHARS } from '../core/tiles.js';
 import { music } from '../core/music.js';
 import { sfx } from '../core/sfx.js';
+import { loadSave, storeSave, clearSave } from '../core/save.js';
 import { QuestionDeck } from '../data/QuestionDeck.js';
-import { clamp, shuffle, rand } from '../core/util.js';
+import { clamp, shuffle, rand, pick } from '../core/util.js';
 
 const SPEED = 78;
 const WISP_SPEED = 24;
 const COMBO_PER_WISP = 12;
 const COMBO_CAP = 60;
+const QUIZ_KINDS = ['vocab', 'cause', 'region', 'timeline'];
 
 export default class WorldScene extends Phaser.Scene {
   constructor() { super('World'); }
@@ -36,83 +43,266 @@ export default class WorldScene extends Phaser.Scene {
     fitCamera(this);
     const chapter = this.cfg.chapter;
     const world = chapter.world;
+    this.chapter = chapter;
     this.world = world;
-    this.rows = world.map;
     this.need = world.shardsNeeded || 5;
-    this.got = 0;
-    this.charge = 0;
     this.quiz = null;
+    this.overlay = null;      // journal or the continue / start over prompt
     this.invuln = 0;
     this.leaving = false;
-    this.gateArmed = true;
+    this.fresh = false;
+    this.layer = this.topLayer = this.ground = this.banner = null;   // the scene object is reused between visits
     this.deck = new QuestionDeck(chapter.vocab);
-    const myCls = this.cfg.players.find(p => p.id === this.cfg.localPlayerId).cls;
+    this.myCls = this.cfg.players.find(p => p.id === this.cfg.localPlayerId).cls;
 
-    // Map: one big pre-painted image inside a layer we slide around as the "camera".
-    this.map = paintMap(this, 'worldmap', this.rows);
-    this.layer = this.add.container(0, 0);
-    this.layer.add(this.add.image(0, 0, 'worldmap').setOrigin(0));
+    const saved = this.cfg.fresh ? null : loadSave(chapter.id);
+    this.state = saved || { area: world.start, x: null, y: null, flags: {}, taken: {}, shards: 0, charge: 0, notes: [] };
+    if (!world.areas[this.state.area]) this.state.area = world.start;
 
-    this.npcs = [];
-    this.shards = [];
-    this.wisps = [];
-    let start = { x: 40, y: 40 };
-    const scrolls = world.scrolls || [];
-    this.rows.forEach((row, ty) => {
-      for (let tx = 0; tx < row.length; tx++) {
-        const ch = row[tx];
-        const x = tx * TILE + 8, y = ty * TILE + 14;
-        if (ch === '@') start = { x, y };
-        else if (ch === '*') {
-          const img = this.add.image(x, y, 'shard').setOrigin(0.5, 1);
-          this.tweens.add({ targets: img, y: y - 3, duration: 700, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
-          this.shards.push({ img, x, y, text: scrolls[this.shards.length] });
-          this.layer.add(img);
-        } else if (ch === 'w') {
-          const img = this.add.image(x, y, 'wisp').setOrigin(0.5, 1);
-          this.wisps.push({ img, x, y, vx: 0, vy: 0, think: 0 });
-          this.layer.add(img);
-        } else if (ch === 'G') {
-          this.gate = { x, y, img: this.add.image(x, y + 2, 'gate').setOrigin(0.5, 1).setAlpha(0.45) };
-          this.tweens.add({ targets: this.gate.img, scaleX: 0.86, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
-          this.layer.add(this.gate.img);
-        } else if (world.npcs && world.npcs[ch]) {
-          const def = world.npcs[ch];
-          const key = this.textures.exists(def.sprite) ? def.sprite : 'healer';
-          const img = this.add.image(x, y, key).setOrigin(0.5, 1);
-          const npc = { def, img, x, y };
-          img.setInteractive({ useHandCursor: true }).on('pointerdown', () => { if (this.near(npc, 34)) this.talk(npc); });
-          this.npcs.push(npc);
-          this.layer.add(img);
-        }
-      }
-    });
-    this.need = Math.min(this.need, this.shards.length);
-
-    this.px = start.x;
-    this.py = start.y;
-    this.player = this.add.image(this.px, this.py, myCls).setOrigin(0.5, 1);
-    this.layer.add(this.player);
-
-    // HUD (not inside the layer, so it stays put)
+    // HUD: fixed on screen, above everything in the map.
     this.add.rectangle(0, 0, W, 16, 0x000000, 0.72).setOrigin(0).setDepth(100);
-    txt(this, 4, 0, world.name || chapter.title, { color: '#c9b8ff' }).setDepth(101);
+    this.areaText = txt(this, 4, 0, '', { color: '#c9b8ff' }).setDepth(101);
     this.shardText = txt(this, W / 2, 0, '', { ox: 0.5, color: '#7df0ff' }).setDepth(101);
     this.chargeText = txt(this, W - 4, 0, '', { ox: 1, color: '#ffd75e' }).setDepth(101);
     this.add.rectangle(0, H - 15, W, 15, 0x000000, 0.72).setOrigin(0).setDepth(100);
-    this.hint = txt(this, W / 2, H - 16, '', { ox: 0.5, color: '#ffffff' }).setDepth(101);
-    this.refreshHud();
+    this.hint = txt(this, 6, H - 16, '', { color: '#ffffff' }).setDepth(101);
+    const jb = txt(this, W - 4, H - 16, '[J] Journal', { ox: 1, color: '#ffd75e' }).setDepth(101);
+    jb.setInteractive({ useHandCursor: true }).on('pointerdown', () => this.toggleJournal());
+    this.tintRect = this.add.rectangle(0, 16, W, H - 31, 0x000000, 0).setOrigin(0).setDepth(70);
+    this.ambient = this.add.container(0, 0).setDepth(60);
+    this.motes = [];
 
     this.dialog = new DialogBox(this, { y: H - 86 });
     this.keys = this.input.keyboard.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT');
     this.input.keyboard.on('keydown-SPACE', () => this.interact());
     this.input.keyboard.on('keydown-ENTER', () => this.interact());
+    this.input.keyboard.on('keydown-J', () => this.toggleJournal());
+    this.input.keyboard.on('keydown-ESC', () => this.toggleJournal());
     this.input.keyboard.on('keydown', ev => { if (ev.key >= '1' && ev.key <= '3') this.answer(Number(ev.key) - 1); });
+    this.time.addEvent({ delay: 650, loop: true, callback: () => this.shimmer() });
+    this.time.addEvent({ delay: 4000, loop: true, callback: () => this.save() });
+    this.events.once('shutdown', () => { if (!this.leaving) this.save(); });
 
     music.play('world');
     this.cameras.main.fadeIn(400, 0, 0, 0);
+    this.enterArea(this.state.area, saved && saved.x != null ? { x: saved.x, y: saved.y } : null);
+    if (saved) this.askContinue();
+    else if (world.intro) this.dialog.say([{ name: world.name, text: world.intro }]);
+  }
+
+  // ---------- state ----------
+
+  save() {
+    if (this.fresh) return;
+    this.state.x = Math.round(this.px);
+    this.state.y = Math.round(this.py);
+    storeSave(this.chapter.id, this.state);
+  }
+
+  // conds: ["flag", "!flag", "count>=3", "shards>=6"]. All must hold.
+  ok(conds) {
+    if (!conds) return true;
+    return (Array.isArray(conds) ? conds : [conds]).every(c => {
+      const m = /^(\w+)>=(\d+)$/.exec(c);
+      if (m) return this.value(m[1]) >= Number(m[2]);
+      return c[0] === '!' ? !this.value(c.slice(1)) : !!this.value(c);
+    });
+  }
+
+  value(name) { return name === 'shards' ? this.state.shards : (this.state.flags[name] || 0); }
+
+  // act: { set: [flags], add: { counter: n }, shards: n, charge: n, note: "text" }
+  apply(act) {
+    if (!act) return;
+    const s = this.state;
+    (act.set || []).forEach(f => { s.flags[f] = 1; });
+    Object.keys(act.add || {}).forEach(k => { s.flags[k] = (s.flags[k] || 0) + act.add[k]; });
+    if (act.note && !s.notes.includes(act.note)) s.notes.push(act.note);
+    if (act.shards) {
+      s.shards += act.shards;
+      sfx.play('pickup');
+      burst(this, this.px - this.camX, this.py - 10 - this.camY, 0x7df0ff, 12, 30);
+      floatText(this, this.px - this.camX, this.py - 22 - this.camY, `Time shard +${act.shards}`, '#7df0ff');
+    }
+    if (act.charge) s.charge = Math.min(COMBO_CAP, s.charge + act.charge);
+    this.refresh();
+    this.save();
+  }
+
+  // ---------- areas ----------
+
+  enterArea(id, pos, fromExit) {
+    const area = this.world.areas[id];
+    this.area = area;
+    this.state.area = id;
+    this.rows = area.map;
+    if (this.layer) this.layer.destroy(true);
+    if (this.topLayer) this.topLayer.destroy(true);
+
+    // Map: pre-painted pictures inside layers we slide around as the "camera".
+    this.map = paintMap(this, 'worldmap', this.rows);
+    this.layer = this.add.container(0, 0);
+    this.ground = this.add.image(0, 0, 'worldmap').setOrigin(0);
+    this.layer.add(this.ground);
+    this.topLayer = this.add.container(0, 0).setDepth(50);
+    this.topLayer.add(this.add.image(0, 0, 'worldmap_top').setOrigin(0));
+    this.waterFrame = 0;
+
+    this.npcs = [];
+    this.shards = [];
+    this.wisps = [];
+    this.items = [];
+    this.props = [];
+    this.exits = {};
+    this.gate = null;
+    this.solid = new Set();   // extra blocked tiles (solid props)
+    let start = null;
+    const scrolls = area.scrolls || [];
+    let shardNo = 0;
+    this.rows.forEach((row, ty) => {
+      for (let tx = 0; tx < row.length; tx++) {
+        const ch = row[tx];
+        if (TILE_CHARS.has(ch)) continue;
+        const x = tx * TILE + 8, y = ty * TILE + 14;
+        const eid = `${id}:${tx},${ty}`;
+        if (ch === '@') start = { x, y };
+        else if (ch === '*') {
+          const text = scrolls[shardNo++];
+          if (this.state.taken[eid]) continue;
+          const img = this.add.image(x, y, 'shard').setOrigin(0.5, 1);
+          this.tweens.add({ targets: img, y: y - 3, duration: 700, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+          this.shards.push({ img, x, y, text, eid });
+          this.layer.add(img);
+        } else if (ch === 'w') {
+          if (this.state.taken[eid]) continue;
+          const img = this.add.image(x, y, 'wisp').setOrigin(0.5, 1);
+          this.wisps.push({ img, x, y, vx: 0, vy: 0, think: 0, eid });
+          this.layer.add(img);
+        } else if (ch === 'G') {
+          this.gate = { x, y, img: this.add.image(x, y + 2, 'gate').setOrigin(0.5, 1).setAlpha(0.45) };
+          this.tweens.add({ targets: this.gate.img, scaleX: 0.86, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+          this.layer.add(this.gate.img);
+        } else if (area.exits && area.exits[ch]) {
+          (this.exits[ch] = this.exits[ch] || []).push({ tx, ty, x, y });
+        } else if (area.npcs && area.npcs[ch]) {
+          const def = area.npcs[ch];
+          const img = this.add.image(x, y, this.textures.exists(def.sprite) ? def.sprite : 'healer').setOrigin(0.5, 1);
+          const mark = txt(this, x, y - 30, '!', { ox: 0.5, color: '#ffd75e', title: true });
+          this.tweens.add({ targets: mark, y: y - 33, duration: 450, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+          const npc = { def, img, mark, x, y };
+          img.setInteractive({ useHandCursor: true }).on('pointerdown', () => { if (this.near(npc, 34)) this.talk(npc); });
+          this.npcs.push(npc);
+          this.layer.add(img);
+          this.topLayer.add(mark);
+        } else if (area.items && area.items[ch]) {
+          if (this.state.taken[eid]) continue;
+          const def = area.items[ch];
+          const img = this.add.image(x, y, def.sprite).setOrigin(0.5, 1);
+          this.tweens.add({ targets: img, y: y - 2, duration: 600, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+          this.items.push({ def, img, x, y, eid });
+          this.layer.add(img);
+        } else if (area.props && area.props[ch]) {
+          const img = this.add.image(x, ty * TILE + 16, area.props[ch].sprite).setOrigin(0.5, 1);
+          this.props.push({ def: area.props[ch], img });
+          if (area.props[ch].solid) this.solid.add(tx + ',' + ty);
+          this.layer.add(img);
+        } else if (ch === 'c') {
+          const img = this.add.image(x, y, 'crane').setOrigin(0.5, 1).setFlipX(tx % 2 === 0);
+          this.tweens.add({ targets: img, y: y - 1, duration: 1400, yoyo: true, repeat: -1, ease: 'Sine.easeInOut', delay: tx * 90 });
+          this.layer.add(img);
+        } else if (ch === 'k') {
+          const img = this.add.image(x - 9, y - 6, 'koi').setAlpha(0.9);
+          this.tweens.add({ targets: img, x: x + 9, duration: 2600 + (tx % 3) * 500, yoyo: true, repeat: -1, ease: 'Sine.easeInOut', onYoyo: () => img.setFlipX(true), onRepeat: () => img.setFlipX(false) });
+          this.layer.add(img);
+        }
+      }
+    });
+
+    // Where the player appears: a saved spot, the far side of an exit, or the start mark.
+    let at = pos || start || { x: 40, y: 40 };
+    if (fromExit && this.exits[fromExit]) {
+      const e = this.exits[fromExit][Math.floor(this.exits[fromExit].length / 2)];
+      const dx = e.tx === 0 ? 1 : e.tx >= this.map.cols - 1 ? -1 : 0;
+      const dy = e.ty === 0 ? 1 : e.ty >= this.map.rows - 1 ? -1 : 0;
+      at = { x: e.x + dx * TILE, y: e.y + dy * TILE };
+    }
+    this.px = at.x;
+    this.py = at.y;
+    this.exitArmed = false;
+    this.gateArmed = false;
+    this.walkT = 0;
+    this.player = this.add.image(this.px, this.py, this.myCls).setOrigin(0.5, 1);
+    this.layer.add(this.player);
+
+    this.areaText.setText(area.name);
+    const tint = area.tint || [0, 0];
+    this.tintRect.setFillStyle(tint[0], tint[1]);
+    this.buildAmbient(area.ambient);
+    this.refresh();
     this.moveCamera();
-    if (world.intro) this.dialog.say([{ name: world.name, text: world.intro }]);
+    this.showBanner(area);
+    if (area.enter) this.apply(area.enter);
+    this.save();
+  }
+
+  showBanner(area) {
+    if (this.banner) this.banner.destroy(true);
+    const c = this.add.container(0, 0).setDepth(90).setAlpha(0);
+    c.add(this.add.rectangle(W / 2, 58, 280, 40, 0x000000, 0.6).setStrokeStyle(1, 0xe8b84a));
+    c.add(txt(this, W / 2, 50, area.name, { title: true, size: 8, ox: 0.5, oy: 0.5, color: '#ffd75e' }));
+    c.add(txt(this, W / 2, 66, area.sub || '', { ox: 0.5, oy: 0.5, color: '#f3ecdc' }));
+    this.banner = c;
+    this.tweens.add({ targets: c, alpha: 1, duration: 400, hold: 2200, yoyo: true, onComplete: () => { c.destroy(true); if (this.banner === c) this.banner = null; } });
+  }
+
+  buildAmbient(kind) {
+    this.ambient.removeAll(true);
+    this.motes = [];
+    this.ambientKind = kind;
+    const n = { petals: 26, leaves: 18, rain: 46, fireflies: 14 }[kind] || 0;
+    for (let i = 0; i < n; i++) {
+      const m = { x: rand(0, W), y: rand(16, H - 16), ph: rand(0, 6.28) };
+      if (kind === 'rain') { m.img = this.add.rectangle(0, 0, 1, 4 + (i % 3) * 2, 0xd6e8f6, 0.6); m.vx = -70; m.vy = rand(240, 300); }
+      else if (kind === 'fireflies') { m.img = this.add.rectangle(0, 0, 1, 1, 0xfff3a0); m.vx = rand(-6, 6); m.vy = rand(-5, 5); }
+      else {
+        const cols = kind === 'petals' ? [0xffd9e6, 0xf4a9c6, 0xffffff] : [0xf39a48, 0xd9532b, 0xe8b84a];
+        m.img = this.add.rectangle(0, 0, 2, i % 3 ? 1 : 2, cols[i % 3], 0.95); m.vx = rand(-22, -8); m.vy = rand(9, 22);
+      }
+      this.ambient.add(m.img);
+      this.motes.push(m);
+    }
+  }
+
+  shimmer() {
+    if (!this.ground) return;
+    this.waterFrame = 1 - this.waterFrame;
+    this.ground.setTexture(this.waterFrame ? 'worldmap_b' : 'worldmap');
+  }
+
+  travel(ch) {
+    const def = this.area.exits[ch];
+    if (!this.ok(def.if)) {
+      this.dialog.say([{ name: def.name || 'The road', text: def.locked || 'You cannot go this way yet.' }]);
+      return;
+    }
+    this.leaving = true;
+    sfx.play('select');
+    const cam = this.cameras.main;
+    cam.fadeOut(350, 0, 0, 0);
+    cam.once('camerafadeoutcomplete', () => {
+      const arrive = () => {
+        this.enterArea(def.to, null, def.at);
+        this.leaving = false;
+        cam.fadeIn(350, 0, 0, 0);
+      };
+      if (!def.travel) { arrive(); return; }
+      // A short "journey" card between distant places.
+      cam.fadeIn(1, 0, 0, 0);
+      const card = this.add.container(0, 0).setDepth(500);
+      card.add(this.add.rectangle(0, 0, W, H, 0x000000).setOrigin(0));
+      card.add(txt(this, W / 2, H / 2, def.travel, { ox: 0.5, oy: 0.5, wrap: 340, align: 'center', color: '#f3ecdc' }));
+      this.time.delayedCall(2600, () => { card.destroy(true); arrive(); });
+    });
   }
 
   // ---------- helpers ----------
@@ -120,8 +310,9 @@ export default class WorldScene extends Phaser.Scene {
   blockedAt(x, y) {
     const row = this.rows[Math.floor(y / TILE)];
     if (!row) return true;
-    const ch = row[Math.floor(x / TILE)];
-    return ch === undefined || isBlocked(ch);
+    const tx = Math.floor(x / TILE);
+    const ch = row[tx];
+    return ch === undefined || isBlocked(ch) || this.solid.has(tx + ',' + Math.floor(y / TILE));
   }
 
   // Can something with its feet at (x, y) stand there?
@@ -129,13 +320,47 @@ export default class WorldScene extends Phaser.Scene {
     return !this.blockedAt(x - 4, y - 6) && !this.blockedAt(x + 4, y - 6) && !this.blockedAt(x - 4, y - 1) && !this.blockedAt(x + 4, y - 1);
   }
 
+  // People are solid, but you can always step away from one.
+  canStep(x, y) {
+    if (!this.free(x, y)) return false;
+    return !this.npcs.some(n => {
+      const d = Math.hypot(n.x - x, n.y - y);
+      return d < 9 && d < Math.hypot(n.x - this.px, n.y - this.py);
+    });
+  }
+
   near(o, dist) { return Math.hypot(o.x - this.px, o.y - this.py) < dist; }
 
-  refreshHud() {
-    const open = this.got >= this.need;
-    this.shardText.setText(open ? 'The rift is OPEN - head north-east!' : `Time shards ${this.got}/${this.need}`);
-    this.chargeText.setText(this.charge ? `Combo charge +${this.charge}%` : '');
+  tileAt(x, y) { const row = this.rows[Math.floor((y - 3) / TILE)]; return row ? row[Math.floor(x / TILE)] : undefined; }
+
+  // First matching entry of a person's "talk" list, else their plain lines.
+  pickTalk(npc) {
+    return (npc.def.talk || []).find(t => this.ok(t.if)) || { lines: npc.def.lines || ['...'] };
+  }
+
+  goal() {
+    for (const q of this.world.quests || []) {
+      if (q.start && !this.ok(q.start)) continue;
+      const step = q.steps.find(s => !this.ok(s.done));
+      if (step) return step.text;
+    }
+    return this.state.shards >= this.need ? 'Enter the rift at Hakata Bay' : 'Explore, and find more time shards';
+  }
+
+  // Redraw everything that depends on progress.
+  refresh() {
+    const s = this.state;
+    const open = s.shards >= this.need;
+    this.shardText.setText(open ? 'The rift is OPEN' : `Time shards ${s.shards}/${this.need}`);
+    this.chargeText.setText(s.charge ? `Combo +${s.charge}%` : '');
     if (this.gate) this.gate.img.setAlpha(open ? 1 : 0.45);
+    this.npcs.forEach(n => n.mark.setVisible(!!this.pickTalk(n).mark));
+    this.items.forEach(it => it.img.setVisible(this.ok(it.def.if)));
+    this.props.forEach(p => {
+      const alt = p.def.alt && this.ok(p.def.alt.if);
+      p.img.setTexture(alt ? p.def.alt.sprite : p.def.sprite);
+    });
+    this.goalText = this.goal();
   }
 
   moveCamera() {
@@ -144,11 +369,12 @@ export default class WorldScene extends Phaser.Scene {
     this.camX = cx;
     this.camY = cy;
     this.layer.setPosition(-Math.round(cx), -Math.round(cy));
+    this.topLayer.setPosition(-Math.round(cx), -Math.round(cy));
   }
 
-  busy() { return this.dialog.active || this.dialog.justClosed || !!this.quiz || this.leaving; }
+  busy() { return this.dialog.active || this.dialog.justClosed || !!this.quiz || !!this.overlay || this.leaving; }
 
-  // ---------- interactions ----------
+  // ---------- people ----------
 
   interact() {
     if (this.busy()) return;
@@ -159,87 +385,219 @@ export default class WorldScene extends Phaser.Scene {
   talk(npc) {
     if (this.busy()) return;
     sfx.play('talk');
-    this.dialog.say(npc.def.lines.map(text => ({ name: npc.def.name, text })));
+    const t = this.pickTalk(npc);
+    const name = npc.def.name;
+    const say = (lines, then) => {
+      if (lines && lines.length) this.dialog.say(lines.map(text => ({ name, text })), then);
+      else if (then) then();
+    };
+    say(t.lines, () => {
+      if (!t.quiz) { this.apply(t.do); return; }
+      // A test: every question must be right.
+      let left = t.quiz.count || 1, wrong = 0;
+      const next = () => this.ask(this.makeQuestion(t.quiz.kind, name), ok => {
+        if (!ok) wrong++;
+        if (--left > 0) { next(); return; }
+        const res = wrong ? t.quiz.lose : t.quiz.win;
+        say(res && res.lines, () => this.apply(res && res.do));
+      });
+      next();
+    });
   }
+
+  // ---------- pickups and the gate ----------
 
   collect(shard) {
     this.shards.splice(this.shards.indexOf(shard), 1);
     shard.img.destroy();
-    this.got++;
-    sfx.play('pickup');
-    burst(this, shard.x - this.camX, shard.y - 8 - this.camY, 0x7df0ff, 10, 26);
-    this.refreshHud();
-    const title = `Time shard ${this.got}/${this.need}`;
+    this.state.taken[shard.eid] = 1;
+    this.apply({ shards: 1, note: shard.text });
+    const s = this.state;
     const pages = [];
-    if (shard.text) pages.push({ name: title, text: shard.text });
-    if (this.got === this.need) pages.push({ name: 'The rift stirs', text: 'You have enough shards. The rift on the north-east shore is open. Step in when you are ready for the boss.' });
+    if (shard.text) pages.push({ name: `Time shard ${s.shards}/${this.need}`, text: shard.text });
+    if (s.shards === this.need) pages.push({ name: 'The rift stirs', text: 'You have enough shards. The rift at Hakata Bay will open for you. Step in when you are ready for the boss.' });
     if (pages.length) this.dialog.say(pages);
   }
 
+  takeItem(it) {
+    this.items.splice(this.items.indexOf(it), 1);
+    it.img.destroy();
+    this.state.taken[it.eid] = 1;
+    sfx.play('pickup');
+    burst(this, it.x - this.camX, it.y - 6 - this.camY, 0xffd75e, 8, 22);
+    this.apply(it.def.do);
+    if (it.def.text) this.dialog.say([{ name: it.def.name || 'Found', text: it.def.text }]);
+  }
+
   enterGate() {
-    if (this.got < this.need) {
-      const left = this.need - this.got;
+    if (this.state.shards < this.need) {
+      const left = this.need - this.state.shards;
       this.dialog.say([{ name: 'The rift', text: `It is sealed. Find ${left} more time shard${left === 1 ? '' : 's'}.` }]);
       return;
     }
+    this.save();
     this.leaving = true;
     sfx.play('phase');
     this.cameras.main.flash(300, 200, 170, 255);
     this.cameras.main.fadeOut(700, 20, 10, 40);
     this.cameras.main.once('camerafadeoutcomplete', () => {
-      this.scene.start('Battle', { ...this.cfg, startCombo: this.charge });
+      this.scene.start('Battle', { ...this.cfg, startCombo: this.state.charge });
     });
   }
 
-  // ---------- wisp quiz ----------
+  // ---------- questions ----------
 
-  startQuiz(wisp) {
+  // Returns { title, prompt, options, answer, reveal?, done(ok)? }.
+  makeQuestion(kind, who) {
+    const ch = this.chapter;
+    if (!kind || kind === 'mixed') kind = pick(QUIZ_KINDS);
+    const title = who ? `${who} tests you` : 'A rift wisp blocks your way!';
+    if (kind === 'cause') {
+      const it = pick(ch.causeEffect);
+      const wrong = shuffle(ch.causeEffect.filter(o => o !== it)).slice(0, 2).map(o => o.effect);
+      const options = shuffle([it.effect, ...wrong]);
+      return { title, prompt: 'What did this lead to?  ' + it.cause, options, answer: options.indexOf(it.effect) };
+    }
+    if (kind === 'region') {
+      const it = pick(ch.regions);
+      const others = shuffle([...new Set(ch.regions.map(o => o.region))].filter(r => r !== it.region)).slice(0, 2);
+      const options = shuffle([it.region, ...others]);
+      return { title, prompt: 'Where does this belong?  ' + it.term, options, answer: options.indexOf(it.region) };
+    }
+    if (kind === 'timeline') {
+      const three = [];
+      for (const it of shuffle(ch.timeline.slice())) {
+        if (!three.some(o => o.year === it.year)) three.push(it);
+        if (three.length === 3) break;
+      }
+      const first = three.reduce((a, b) => (b.year < a.year ? b : a));
+      return { title, prompt: 'Which of these happened FIRST?', options: three.map(o => o.event), answer: three.indexOf(first), reveal: three.map(o => `${o.event} (${o.year})`) };
+    }
     const e = this.deck.next();
     const wrong = this.deck.distractors(e.id, 2, it => it.definition).map(d => d.it.definition);
-    const opts = shuffle([e.it.definition, ...wrong]);
+    const options = shuffle([e.it.definition, ...wrong]);
+    return { title, prompt: 'What is: ' + e.it.term + '?', options, answer: options.indexOf(e.it.definition), done: ok => this.deck.mark(e.id, ok) };
+  }
+
+  ask(q, onDone) {
     const root = this.add.container(0, 0).setDepth(200);
-    const x = 60, y = 44, w = W - 120;
+    const x = 56, y = 28, w = W - 112;
     root.add(this.add.rectangle(0, 0, W, H, 0x000000, 0.55).setOrigin(0));
-    root.add(this.add.rectangle(x, y, w, 178, 0x000000).setOrigin(0).setStrokeStyle(2, 0xb06bff));
-    root.add(this.add.image(x + 16, y + 16, 'wisp').setScale(2));
-    root.add(txt(this, x + 36, y + 4, 'A rift wisp blocks your way!', { color: '#b06bff' }));
-    root.add(txt(this, x + 36, y + 18, 'What is: ' + e.it.term + '?', { color: '#ffd75e' }));
-    const rows = opts.map((str, i) => {
-      const ry = y + 42 + i * 44;
-      const bg = this.add.rectangle(x + 8, ry, w - 16, 40, 0x14102a).setOrigin(0).setStrokeStyle(1, 0x8a84b8);
-      const num = txt(this, x + 14, ry + 20, String(i + 1), { oy: 0.5, color: '#ffd75e' });
-      const label = txt(this, x + 28, ry + 20, str, { oy: 0.5, wrap: w - 44, spacing: -2 });
+    root.add(this.add.rectangle(x, y, w, 204, 0x000000).setOrigin(0).setStrokeStyle(2, 0xb06bff));
+    root.add(txt(this, x + 10, y + 4, q.title, { color: '#b06bff' }));
+    root.add(txt(this, x + 10, y + 19, q.prompt, { color: '#ffd75e', wrap: w - 20, spacing: -2 }));
+    const labels = [];
+    const rows = q.options.map((str, i) => {
+      const ry = y + 62 + i * 46;
+      const bg = this.add.rectangle(x + 8, ry, w - 16, 42, 0x14102a).setOrigin(0).setStrokeStyle(1, 0x8a84b8);
+      const num = txt(this, x + 14, ry + 21, String(i + 1), { oy: 0.5, color: '#ffd75e' });
+      const label = txt(this, x + 28, ry + 21, str, { oy: 0.5, wrap: w - 44, spacing: -2 });
       bg.setInteractive({ useHandCursor: true }).on('pointerdown', () => this.answer(i));
       root.add([bg, num, label]);
+      labels.push(label);
       return bg;
     });
-    this.quiz = { wisp, e, root, rows, answer: opts.indexOf(e.it.definition), done: false };
+    this.quiz = { q, root, rows, labels, onDone, done: false, openedAt: this.time.now };
   }
 
   answer(i) {
-    const q = this.quiz;
-    if (!q || q.done || i < 0 || i >= q.rows.length) return;
-    q.done = true;
-    const ok = i === q.answer;
-    this.deck.mark(q.e.id, ok);
-    q.rows[q.answer].setFillStyle(0x1f6b3a);
-    if (!ok) q.rows[i].setFillStyle(0x7a1f2a);
+    const z = this.quiz;
+    if (!z || z.done || i < 0 || i >= z.rows.length || this.time.now - z.openedAt < 250) return;
+    z.done = true;
+    const ok = i === z.q.answer;
+    if (z.q.done) z.q.done(ok);
+    z.rows[z.q.answer].setFillStyle(0x1f6b3a);
+    if (!ok) z.rows[i].setFillStyle(0x7a1f2a);
+    if (z.q.reveal) z.q.reveal.forEach((str, k) => z.labels[k].setText(str));
     sfx.play(ok ? 'ok' : 'bad');
-    this.time.delayedCall(ok ? 800 : 2200, () => {
-      q.root.destroy(true);
+    this.time.delayedCall(ok ? (z.q.reveal ? 1500 : 800) : 2400, () => {
+      z.root.destroy(true);
       this.quiz = null;
-      const w = q.wisp;
-      if (ok) {
-        this.wisps.splice(this.wisps.indexOf(w), 1);
-        burst(this, w.x - this.camX, w.y - 6 - this.camY, 0xb06bff, 12, 30);
-        w.img.destroy();
-        this.charge = Math.min(COMBO_CAP, this.charge + COMBO_PER_WISP);
-        floatText(this, this.px - this.camX, this.py - 22 - this.camY, `Combo +${COMBO_PER_WISP}%`, '#ffd75e');
-        this.refreshHud();
-      } else {
-        this.invuln = 2500;   // the wisp stays; walk away or try again
-      }
+      z.onDone(ok);
     });
+  }
+
+  meetWisp(w) {
+    this.ask(this.makeQuestion('mixed'), ok => {
+      if (!ok) { this.invuln = 2500; return; }   // the wisp stays; walk away or try again
+      this.wisps.splice(this.wisps.indexOf(w), 1);
+      burst(this, w.x - this.camX, w.y - 6 - this.camY, 0xb06bff, 12, 30);
+      w.img.destroy();
+      this.state.taken[w.eid] = 1;
+      floatText(this, this.px - this.camX, this.py - 22 - this.camY, `Combo +${COMBO_PER_WISP}%`, '#ffd75e');
+      this.apply({ charge: COMBO_PER_WISP, add: { ['wisps_' + this.state.area]: 1 } });
+    });
+  }
+
+  // ---------- journal and the continue prompt ----------
+
+  panel(title) {
+    const root = this.add.container(0, 0).setDepth(400);
+    root.add(this.add.rectangle(0, 0, W, H, 0x000000, 0.6).setOrigin(0).setInteractive());
+    root.add(this.add.rectangle(40, 24, W - 80, H - 48, 0x120e1c).setOrigin(0).setStrokeStyle(2, 0xe8b84a));
+    root.add(txt(this, W / 2, 38, title, { title: true, size: 8, ox: 0.5, oy: 0.5, color: '#ffd75e' }));
+    this.overlay = root;
+    return root;
+  }
+
+  closeOverlay() {
+    if (this.overlay) this.overlay.destroy(true);
+    this.overlay = null;
+    this.closedOverlayAt = this.time.now;
+  }
+
+  toggleJournal() {
+    if (this.overlay) { if (this.overlay.isJournal) this.closeOverlay(); return; }
+    if (this.busy()) return;
+    this.journalPage = 0;
+    this.drawJournal();
+  }
+
+  drawJournal() {
+    if (this.overlay) this.overlay.destroy(true);
+    const s = this.state;
+    const notePages = Math.ceil(s.notes.length / 2);
+    const page = clamp(this.journalPage, 0, notePages);
+    const root = this.panel(page === 0 ? 'JOURNAL: QUESTS' : `JOURNAL: SCROLLS ${page}/${notePages}`);
+    root.isJournal = true;
+    const add = o => { root.add(o); return o; };
+    if (page === 0) {
+      // Unfinished quests first, then the finished ones.
+      const pending = q => q.steps.find(st => !this.ok(st.done));
+      const started = (this.world.quests || []).filter(q => !q.start || this.ok(q.start));
+      const quests = [...started.filter(q => pending(q)), ...started.filter(q => !pending(q))];
+      if (!quests.length) add(txt(this, 56, 60, 'No quests yet. Talk to people!', { color: '#9c96c8' }));
+      quests.slice(0, 6).forEach((q, i) => {
+        const step = pending(q);
+        const y = 48 + i * 25;
+        add(txt(this, 56, y, (step ? '> ' : '* ') + q.title, { color: step ? '#ffffff' : '#6fcf6f' }));
+        add(txt(this, 70, y + 11, step ? step.text : 'Complete', { color: step ? '#c9b8ff' : '#4f8a57' }));
+      });
+      add(txt(this, W / 2, 205, `Shards ${s.shards}/${this.need}    Scrolls ${s.notes.length}    Combo +${s.charge}%`, { ox: 0.5, oy: 0.5, color: '#7df0ff' }));
+    } else {
+      s.notes.slice((page - 1) * 2, page * 2).forEach((note, i) => {
+        add(txt(this, 56, 58 + i * 72, note, { wrap: W - 112, spacing: -1, color: '#f3ecdc' }));
+      });
+    }
+    if (page > 0) add(button(this, 48, H - 48, 70, 18, '< Back', () => { this.journalPage = page - 1; this.drawJournal(); }));
+    if (page < notePages) add(button(this, 124, H - 48, 96, 18, 'Scrolls >', () => { this.journalPage = page + 1; this.drawJournal(); }));
+    add(button(this, W - 222, H - 48, 96, 18, 'Quit to menu', () => { this.save(); this.scene.start('Menu'); }));
+    add(button(this, W - 120, H - 48, 72, 18, 'Close', () => this.closeOverlay()));
+  }
+
+  askContinue() {
+    const root = this.panel('WELCOME BACK');
+    root.add(txt(this, W / 2, 84, `Your journey is saved at ${this.area.name}.`, { ox: 0.5, oy: 0.5, color: '#f3ecdc' }));
+    root.add(txt(this, W / 2, 102, `Time shards ${this.state.shards}/${this.need}`, { ox: 0.5, oy: 0.5, color: '#7df0ff' }));
+    root.add(button(this, W / 2 - 90, 126, 180, 26, 'CONTINUE', () => this.closeOverlay(), { fill: 0x1f6b3a, hover: 0x2f8f52 }));
+    root.add(button(this, W / 2 - 90, 164, 180, 22, 'Start over', () => {
+      clearSave(this.chapter.id);
+      this.fresh = true;   // do not write the old progress back on the way out
+      const cfg = { ...this.cfg, fresh: true };
+      const intro = this.chapter.cutscenes && this.chapter.cutscenes.intro;
+      if (intro) this.scene.start('Cutscene', { shots: intro, next: { key: 'World', data: cfg } });
+      else this.scene.restart(cfg);
+    }));
   }
 
   // ---------- frame ----------
@@ -247,7 +605,24 @@ export default class WorldScene extends Phaser.Scene {
   update(time, delta) {
     const dt = Math.min(delta, 100);
     this.dialog.update(dt);
-    if (this.busy()) return;
+
+    // Petals, leaves, rain: drift across the screen and wrap around.
+    for (const m of this.motes) {
+      m.x += m.vx * dt / 1000;
+      m.y += m.vy * dt / 1000;
+      if (this.ambientKind === 'fireflies') {
+        m.img.setAlpha(0.35 + 0.65 * Math.abs(Math.sin(time / 600 + m.ph)));
+        if (Math.random() < 0.01) { m.vx = rand(-7, 7); m.vy = rand(-6, 6); }
+      }
+      const sway = this.ambientKind === 'rain' ? 0 : Math.sin(time / 500 + m.ph) * 3;
+      if (m.y > H - 16) { m.y = 16; m.x = rand(0, W + 40); }
+      if (m.y < 16) m.y = H - 16;
+      if (m.x < -4) m.x = W + 4;
+      if (m.x > W + 44) m.x = 0;
+      m.img.setPosition(Math.round(m.x + sway), Math.round(m.y));
+    }
+
+    if (this.busy() || time - (this.closedOverlayAt || 0) < 200) return;
     const step = SPEED * dt / 1000;
 
     // Player: keyboard first, otherwise walk toward a held pointer.
@@ -262,10 +637,15 @@ export default class WorldScene extends Phaser.Scene {
         if (d > 4) { dx = tx / d; dy = ty / d; }
       }
     } else if (dx && dy) { dx *= 0.7071; dy *= 0.7071; }
-    if (dx && this.free(this.px + dx * step, this.py)) this.px += dx * step;
-    if (dy && this.free(this.px, this.py + dy * step)) this.py += dy * step;
+    const ox = this.px, oy = this.py;
+    if (dx && this.canStep(this.px + dx * step, this.py)) this.px += dx * step;
+    if (dy && this.canStep(this.px, this.py + dy * step)) this.py += dy * step;
     if (dx) this.player.setFlipX(dx < 0);
-    this.player.setPosition(Math.round(this.px), Math.round(this.py));
+    const moving = ox !== this.px || oy !== this.py;
+    this.walkT = moving ? this.walkT + dt : 0;
+    const stepFrame = moving && Math.floor(this.walkT / 150) % 2 === 1;
+    this.player.setTexture(stepFrame ? this.myCls + '_w' : this.myCls);
+    this.player.setPosition(Math.round(this.px), Math.round(this.py) - (stepFrame ? 1 : 0));
 
     // Blink while safe from wisps.
     if (this.invuln > 0) this.invuln -= dt;
@@ -282,19 +662,28 @@ export default class WorldScene extends Phaser.Scene {
         w.vy = idle ? 0 : Math.sin(a) * WISP_SPEED;
       }
       const nx = w.x + w.vx * dt / 1000, ny = w.y + w.vy * dt / 1000;
-      if (this.free(nx, ny)) { w.x = nx; w.y = ny; } else { w.think = 0; }
+      if (this.free(nx, ny) && !this.area.exits?.[this.tileAt(nx, ny)]) { w.x = nx; w.y = ny; } else { w.think = 0; }
       w.img.setPosition(Math.round(w.x), Math.round(w.y + Math.sin(time / 260 + w.x) * 1.5));
-      if (this.invuln <= 0 && this.near(w, 11)) { this.startQuiz(w); break; }
+      if (this.invuln <= 0 && this.near(w, 11)) { this.meetWisp(w); break; }
     }
 
-    // Shards and the gate.
+    // Shards, items, exits and the gate.
     const shard = this.shards.find(s => this.near(s, 10));
     if (shard && !this.busy()) this.collect(shard);
+    const item = this.items.find(it => it.img.visible && this.near(it, 10));
+    if (item && !this.busy()) this.takeItem(item);
+    const here = this.tileAt(this.px, this.py);
+    const onExit = !!(this.area.exits && this.area.exits[here]);
+    if (onExit && this.exitArmed && !this.busy()) { this.exitArmed = false; this.travel(here); }
+    if (!onExit) this.exitArmed = true;
     if (this.gate) {
       const close = this.near(this.gate, 14);
       if (close && this.gateArmed && !this.busy()) { this.gateArmed = false; this.enterGate(); }
       if (!close) this.gateArmed = true;
     }
+
+    // People turn to face you when you are close.
+    for (const n of this.npcs) if (this.near(n, 40)) n.img.setFlipX(this.px < n.x);
 
     // Draw order by feet position (the map image is first in the list and stays there).
     const list = this.layer.list;
@@ -306,7 +695,7 @@ export default class WorldScene extends Phaser.Scene {
     }
 
     const talkTo = this.npcs.find(n => this.near(n, 24));
-    this.hint.setText(talkTo ? `SPACE or tap: talk to ${talkTo.def.name}` : 'Move: arrows / WASD or hold click');
+    this.hint.setText(talkTo ? `SPACE: talk to ${talkTo.def.name}` : 'Goal: ' + this.goalText);
     this.moveCamera();
   }
 }
