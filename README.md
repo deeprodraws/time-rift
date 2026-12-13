@@ -207,6 +207,11 @@ There are four tracks: `story` (title and cutscenes), `world`, `battle`
 so you can edit the tunes or add your own in the `TRACKS` block. `M` mutes
 music and sound effects.
 
+Recorded tracks: list a file in `FILES` at the bottom of `src/core/music.js`
+under a track name and it plays instead of the chiptune of that name (the
+chiptune stays as the fallback). Chapter 15's theme, "Bazaar Breeze", was made
+with ElevenMusic.
+
 ## Use your own sprites
 
 See [assets/README.md](assets/README.md). Short version: drop PNGs in

@@ -156,7 +156,7 @@ function tick() {
 }
 
 function begin() {
-  if (!ctx || !wanted || !TRACKS[wanted]) return;
+  if (!ctx || !wanted || !TRACKS[wanted] || (typeof tape !== 'undefined' && tape)) return;
   cur = parse(TRACKS[wanted]);
   step = 0;
   rate = 1;
@@ -164,17 +164,47 @@ function begin() {
   if (!timer) timer = setInterval(tick, 40);
 }
 
+// Recorded tracks. A name listed here plays its file instead of the chiptune
+// of the same name; if the file cannot load or play, the chiptune takes over.
+// "Bazaar Breeze" was made with ElevenMusic.
+const FILES = { caravan: 'assets/music/bazaar-breeze.mp3' };
+const FILE_VOLUME = 0.45;
+let tape = null, tapeName = null;
+
+function stopTape() { if (tape) { tape.pause(); tape = null; tapeName = null; } }
+function playTape(name) {
+  if (tapeName === name && tape) { if (tape.paused) tape.play().catch(() => {}); return true; }
+  stopTape();
+  try {
+    const a = new Audio(FILES[name]);
+    a.loop = true; a.preload = 'auto'; a.volume = muted ? 0 : FILE_VOLUME;
+    a.addEventListener('error', () => { if (tape === a) { delete FILES[name]; tape = null; tapeName = null; if (wanted === name) begin(); } });
+    tape = a; tapeName = name;
+    a.play().catch(() => {});      // before the first click this is refused; unlock() tries again
+    return true;
+  } catch (e) { return false; }
+}
+
 export const music = {
   // Safe to call before the first click: the track starts as soon as audio unlocks.
   play(name) {
+    if (FILES[name]) {
+      if (wanted === name && tape) return;
+      wanted = name; cur = null;
+      if (playTape(name)) return;
+    }
+    stopTape();
     if (wanted === name && cur) return;
     wanted = name;
     begin();
   },
-  stop() { wanted = null; cur = null; },
+  stop() { wanted = null; cur = null; stopTape(); },
+  // For tests: what is playing right now.
+  state() { return { wanted, file: tapeName, playing: !!tape && !tape.paused, seconds: tape ? tape.currentTime : 0, chiptune: !!cur }; },
   setRate(r) { rate = r; },
   setMuted(m) {
     muted = m;
+    if (tape) tape.volume = m ? 0 : FILE_VOLUME;
     if (master) master.gain.value = m ? 0 : VOLUME;
   },
   // Browsers only allow sound after a user gesture; main.js calls this on the first one.
@@ -191,6 +221,7 @@ export const music = {
         begin();
       }
       if (ctx.state === 'suspended') ctx.resume();
+      if (tape && tape.paused) tape.play().catch(() => {});
     } catch (e) { /* audio is optional */ }
   }
 };

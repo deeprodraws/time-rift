@@ -1,8 +1,8 @@
 // Overworld characters, painted from a short description instead of a pixel grid.
 //
 // Each person is { skin, robe | tunic, hat, hatCol, ... } and comes out as a
-// 18x24 sprite with shading and a dark outline, plus a second walking frame
-// (key + '_w'). Add a person by adding one line to PEOPLE.
+// 26x33 sprite with shading and a dark outline, a walking frame (key + '_w')
+// and back views (key + '_u', '_uw'). Add a person by adding one line to PEOPLE.
 //
 // To use your own art instead, drop a PNG in assets/sprites/ and list it in
 // assets/manifest.json under the same key: anything already loaded is skipped.
@@ -50,111 +50,187 @@ function canvas(scene, key, w, h, paint, plain) {
   tex.refresh();
 }
 
-function hat(P, o, back) {
-  const c = o.hatCol || '#f1ece0', d = mix(c, 0.78), l = mix(c, 1.12);
-  const wrap = (y0) => { P(c, 5, y0, 8, 1); P(c, 4, y0 + 1, 10, 3); P(d, 11, y0 + 1, 3, 3); P(l, 5, y0 + 1, 3, 1); P(d, 6, y0 + 3, 6, 1); };
+// ---- people -------------------------------------------------------------
+// Chibi 16-bit proportions: the head is nearly half the figure, eyes are 2x2
+// with a highlight, and the outline is almost black. Shapes are painted in
+// flat colours on a 24x30 grid; shade() then turns every flat area into four
+// tones (lit from the top left), so nothing here picks shading by hand.
+const GW = 26, GH = 33, OX = 1, OY = 2;
+
+function sprite(scene, key, paint) {
+  if (scene.textures.exists(key)) return;
+  const px = new Array(GW * GH).fill(null);
+  const set = (col, x, y, raw) => { x += OX; y += OY; if (x >= 0 && y >= 0 && x < GW && y < GH) px[y * GW + x] = { col, raw }; };
+  const P = (col, x, y, w = 1, h = 1, raw) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) set(col, x + i, y + j, raw); };
+  // a filled ellipse, optionally cut off below row ymax
+  const E = (col, cx, cy, rx, ry, raw, ymax = 99) => {
+    for (let y = Math.floor(cy - ry); y <= Math.ceil(cy + ry) && y <= ymax; y++) for (let x = Math.floor(cx - rx); x <= Math.ceil(cx + rx); x++) {
+      const dx = (x - cx) / rx, dy = (y - cy) / ry;
+      if (dx * dx + dy * dy <= 1) set(col, x, y, raw);
+    }
+  };
+  paint(P, E);
+  const tex = scene.textures.createCanvas(key, GW, GH), c = tex.getContext();
+  const at = (x, y) => (x < 0 || y < 0 || x >= GW || y >= GH ? null : px[y * GW + x]);
+  const run = (x, y, dx, dy, col) => { let n = 0; while (n < 4) { const q = at(x + dx * (n + 1), y + dy * (n + 1)); if (!q || q.col !== col) break; n++; } return n; };
+  for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) {
+    const q = at(x, y);
+    if (!q) continue;
+    let col = q.col;
+    if (!q.raw) {
+      const R = run(x, y, 1, 0, col), L = run(x, y, -1, 0, col), B = run(x, y, 0, 1, col), T = run(x, y, 0, -1, col);
+      if ((R === 0 && L >= 2) || (B === 0 && T >= 2)) col = mix(col, 0.7);          // far edge: core shadow
+      else if ((R === 1 && L >= 3) || (B === 1 && T >= 3)) col = mix(col, 0.86);    // next to it: half tone
+      else if ((T === 0 && B >= 2 && L >= 1) || (L === 0 && R >= 3 && T >= 1)) col = mix(col, 1.14);   // lit edge
+    }
+    c.fillStyle = col; c.fillRect(x, y, 1, 1);
+  }
+  // outline: nearly black, with a breath of the colour it wraps
+  for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) {
+    if (at(x, y)) continue;
+    const n = at(x, y - 1) || at(x - 1, y) || at(x + 1, y) || at(x, y + 1);
+    if (!n) continue;
+    const v = parseInt(n.col.slice(1), 16);
+    c.fillStyle = `rgb(${Math.round(((v >> 16) & 255) * 0.1 + 6)},${Math.round(((v >> 8) & 255) * 0.07 + 3)},${Math.round((v & 255) * 0.12 + 12)})`;
+    c.fillRect(x, y, 1, 1);
+  }
+  tex.refresh();
+}
+
+const GOLD = '#e8b84a', STEEL = '#b9c2cc', INK = '#22202e', WOOD = '#7a5236', PAPER = '#f4ead0';
+
+// Head goes from x 7..16; hats sit on rows -1..9, the face is rows 10..15.
+function hat(P, E, o, back) {
+  const c = o.hatCol || '#f1ece0', d = mix(c, 0.74);
+  const hair = o.hair || o.beard || o.moustache || '#2a1c18';
+  const locks = () => { P(hair, 6, 10, 1, 3); P(hair, 17, 10, 1, 3); };
+  const folds = () => { P(d, 8, 3, 1, 3, true); P(d, 11, 5, 1, 4, true); P(d, 14, 3, 1, 4, true); P(d, 16, 6, 1, 2, true); };
   switch (o.hat) {
-    case 'turban': wrap(3); P(c, 7, 2, 4, 1); break;
+    case 'turban': E(c, 11.5, 5.5, 6.5, 4.5, false, 9); folds(); break;
     case 'kavuk':   // the sultan's great turban, with a jewel and an egret plume
-      P(c, 6, 0, 6, 1); P(c, 5, 1, 8, 1); P(c, 4, 2, 10, 5); P(d, 11, 2, 3, 5); P(l, 5, 2, 3, 2); P(d, 6, 5, 6, 1);
-      P('#d6432e', 8, 4, 2, 2); P('#ffe9a0', 8, 4, 1, 1); P('#2b2b33', 9, -0, 1, 1); break;
-    case 'bork':    // Janissary: tall white felt cap, flap down the back
-      P(c, 6, 0, 6, 6); P(d, 10, 0, 2, 6); P('#e8b84a', 6, 5, 6, 1); P('#c79a2e', 8, 3, 2, 2); P(c, 12, 2, 2, 9); P(d, 13, 2, 1, 9); break;
+      E(c, 11.5, 4.5, 7.6, 5.4, false, 9); folds(); P(d, 6, 5, 1, 3, true);
+      if (!back) { P(GOLD, 11, 2, 2, 1, true); P('#d6432e', 11, 3, 2, 3, true); P('#ff9a8a', 11, 3, 1, 1, true); }
+      P('#e8a030', 13, -1, 1, 3, true); P('#f4d03f', 14, -1, 2, 1, true); break;
+    case 'bork':    // Janissary: tall white felt cap with a flap down the back
+      E(c, 11.5, 2, 4, 3); P(c, 8, 2, 8, 6); P(GOLD, 8, 8, 8, 2); if (!back) P('#c79a2e', 11, 5, 2, 2, true);
+      P(c, 17, 4, 2, 13); locks(); break;
     case 'taj':     // Safavid Red Head: scarlet cap rising out of a white turban
-      P('#c8262c', 8, 0, 2, 2); P('#c8262c', 7, 2, 4, 1); P('#8f1a22', 10, 0, 1, 3); wrap(3); break;
+      P('#c8262c', 10, -1, 4, 5); E(c, 11.5, 6, 6.2, 3.6, false, 9); P(d, 9, 5, 1, 3, true); P(d, 14, 5, 1, 3, true); break;
     case 'helmet':
-      P('#b9c2cc', 8, 1, 2, 1); P('#b9c2cc', 6, 2, 6, 1); P('#b9c2cc', 5, 3, 8, 4); P('#8a94a0', 10, 3, 3, 4); P('#e9eef3', 6, 3, 2, 1);
-      P('#8a94a0', 8, 6, 2, 3); P('#77808c', 4, 7, 1, 5); P('#77808c', 13, 7, 1, 5); break;
+      P(STEEL, 11, -1, 2, 3); E(STEEL, 11.5, 6, 5.6, 5, false, 9); P('#7c8692', 11, 9, 2, 4, true);
+      P('#8a94a0', 6, 10, 1, 5); P('#8a94a0', 17, 10, 1, 5); break;
     case 'plume':   // Mughal court turban with a jewelled feather
-      wrap(3); P(c, 7, 2, 4, 1); P('#2fa66a', 8, 4, 2, 2); P('#f4f1e8', 9, 0, 1, 3); P('#f4f1e8', 10, 0, 1, 1); break;
+      E(c, 11.5, 5.5, 6.5, 4.5, false, 9); folds(); if (!back) { P('#2fa66a', 11, 5, 2, 2, true); P('#9af0c0', 11, 5, 1, 1, true); }
+      P('#f4f1e8', 12, -1, 1, 5, true); P('#f4f1e8', 13, -1, 1, 2, true); break;
     case 'pagri':   // Rajput turban, wide with a tail
-      P(c, 4, 2, 10, 1); P(c, 3, 3, 12, 4); P(d, 11, 3, 4, 4); P(l, 4, 3, 4, 1); P(d, 5, 6, 8, 1); P(c, 14, 6, 1, 4); break;
+      E(c, 11.5, 5.5, 7.4, 4.5, false, 9); folds(); P(c, 18, 8, 2, 7); break;
     case 'scarf':   // head covering that falls to the shoulders
-      P(c, 5, 3, 8, 2); P(c, 4, 5, 10, 3); P(c, 4, 8, 2, 6); P(c, 12, 8, 2, 6); P(d, 12, 5, 2, 9); P(l, 5, 4, 2, 1); break;
-    case 'cap': P(c, 6, 4, 6, 2); P(d, 10, 4, 2, 2); P(c, 7, 3, 4, 1); break;
+      E(c, 11.5, 7, 6.2, 5.2, false, 9); P(c, 5, 9, 2, 10); P(c, 17, 9, 2, 10);
+      if (back) P(c, 6, 9, 12, 9); break;
+    case 'cap': E(c, 11.5, 7.6, 5.2, 3, false, 9); locks(); break;
     case 'brim':    // European traveller's hat
-      P(c, 6, 2, 6, 4); P(d, 10, 2, 2, 4); P(c, 3, 6, 12, 1); P('#b0303a', 6, 5, 6, 1); break;
-    case 'hood': P(c, 5, 3, 8, 3); P(c, 4, 5, 2, 7); P(c, 12, 5, 2, 7); P(d, 12, 4, 2, 8); break;
-    case 'visor':   // the hero knight
-      P('#c9c9d6', 5, 3, 8, 5); P('#9a9aa8', 10, 3, 3, 5); P('#f4f4fa', 6, 3, 2, 1); P('#ff5d6c', 8, 1, 2, 2); P('#ff5d6c', 9, 0, 1, 1); break;
+      E(c, 11.5, 3, 4.4, 2.4); P(c, 8, 3, 8, 5); P('#b0303a', 8, 7, 8, 1, true); P(c, 4, 8, 16, 2); locks(); break;
+    case 'hood':
+      E(c, 11.5, 7, 6.4, 5.6, false, 9); P(c, 5, 9, 2, 8); P(c, 17, 9, 2, 8);
+      if (back) P(c, 6, 9, 12, 8); break;
+    case 'visor':   // the hero knight: a closed helm with a red crest
+      E('#c9c9d6', 11.5, 8.5, 6, 6.8); P('#c9c9d6', 7, 10, 10, 6);
+      if (!back) { P('#2a2a3a', 8, 11, 8, 2, true); P('#7df0ff', 9, 11, 1, 1, true); P('#7df0ff', 14, 11, 1, 1, true); P('#8f8fa0', 11, 13, 2, 3, true); }
+      P('#ff5d6c', 11, -1, 2, 4); P('#ff5d6c', 13, 0, 2, 3); break;
     case 'wizard':
-      P(c, 9, -0, 1, 1); P(c, 8, 1, 2, 1); P(c, 7, 2, 4, 2); P(c, 6, 4, 6, 2); P(d, 10, 2, 1, 4); P(c, 3, 6, 12, 1); P('#ffd75e', 6, 5, 6, 1); break;
+      for (let i = 0; i < 9; i++) P(c, 11 - Math.floor(i * 0.55), i - 1, 2 + Math.floor(i * 1.1), 1);
+      P('#ffd75e', 7, 7, 10, 1, true); P(c, 4, 8, 16, 2); P('#ffd75e', 12, 2, 1, 1, true); locks(); break;
     // ---- Japan ----
     case 'eboshi':   // tall black court cap
-      P('#1e1c28', 7, -0, 4, 2); P('#1e1c28', 6, 2, 6, 4); P('#3a3848', 7, 0, 1, 5); P('#0f0e16', 10, 1, 2, 5); P('#1e1c28', 5, 5, 8, 1); break;
+      P(INK, 9, -1, 6, 3); P(INK, 8, 2, 8, 7); P(INK, 7, 9, 10, 1); P('#4a4860', 9, 0, 1, 7, true); locks(); break;
     case 'kanmuri':  // the emperor's cap with its upright tail
-      P('#1e1c28', 6, 3, 6, 3); P('#3a3848', 7, 3, 2, 1); P('#1e1c28', 10, -0, 2, 4); P('#3a3848', 10, 0, 1, 3); P('#e8b84a', 6, 5, 6, 1); break;
-    case 'kabuto':   // samurai helmet: crest, bowl and neck guard
-      P('#2a2a3a', 5, 2, 8, 5); P('#4a4a5e', 6, 2, 3, 1); P('#1a1a26', 10, 2, 3, 5); P('#2a2a3a', 3, 6, 2, 5); P('#2a2a3a', 13, 6, 2, 5); P('#b0303a', 3, 8, 2, 1); P('#b0303a', 13, 8, 2, 1);
-      P('#e8b84a', 6, 0, 1, 3); P('#e8b84a', 11, 0, 1, 3); P('#e8b84a', 5, -0, 1, 1); P('#e8b84a', 12, -0, 1, 1); P('#e8b84a', 8, 3, 2, 2); break;
+      P(INK, 8, 5, 8, 5); P(INK, 13, -1, 3, 7); P('#4a4860', 13, 0, 1, 5, true); P(GOLD, 8, 9, 8, 1, true); locks(); break;
+    case 'kabuto':   // samurai helmet: horns, bowl and neck guard
+      E('#2e2e40', 11.5, 6, 6.6, 5, false, 9); P('#2e2e40', 4, 9, 3, 7); P('#2e2e40', 17, 9, 3, 7);
+      P('#b0303a', 4, 12, 3, 1, true); P('#b0303a', 17, 12, 3, 1, true);
+      P(GOLD, 7, 0, 1, 4, true); P(GOLD, 6, -1, 1, 2, true); P(GOLD, 16, 0, 1, 4, true); P(GOLD, 17, -1, 1, 2, true); if (!back) P(GOLD, 11, 5, 2, 3, true);
+      if (back) P('#2e2e40', 7, 9, 10, 7); break;
     case 'kasa':     // wide straw hat
-      P('#d8b860', 8, 1, 2, 1); P('#d8b860', 6, 2, 6, 1); P('#d8b860', 4, 3, 10, 1); P('#d8b860', 2, 4, 14, 1); P('#b8963f', 1, 5, 16, 1); P('#ecd48a', 5, 3, 3, 1); P('#8a6a2c', 3, 6, 12, 1); break;
-    case 'bald': { const sk = SKIN[o.skin] || SKIN.tan; P(sk, 6, 5, 6, 1); P(mix(sk, 1.15), 7, 5, 2, 1); if (back) P(sk, 5, 6, 8, 5); break; }
+      for (let i = 0; i < 7; i++) P('#d8b860', 11 - Math.floor(i * 1.5), 2 + i, 2 + Math.floor(i * 1.5) * 2, 1);
+      P('#8a6a2c', 3, 9, 18, 1, true); P('#ecd48a', 8, 5, 3, 1, true); break;
+    case 'bald': { const sk = SKIN[o.skin] || SKIN.tan; E(sk, 11.5, 8.5, 5, 4.5, false, 9); if (back) P(sk, 7, 10, 10, 6); break; }
     case 'longhair': { // a court lady's hair, falling past the waist
       const h = o.hair || '#1e1a24';
-      P(h, 5, 4, 8, 3); P(mix(h, 1.5), 6, 4, 3, 1); P(h, 4, 6, 1, 12); P(h, 13, 6, 1, 12); P(h, 3, 12, 1, 6); P(h, 14, 12, 1, 6);
-      if (back) { P(h, 5, 6, 8, 14); P(mix(h, 1.4), 6, 8, 1, 10); P('#f4f1e8', 7, 13, 4, 1); }
+      E(h, 11.5, 7, 6.2, 5.2, false, 10); P(h, 5, 9, 2, 15); P(h, 17, 9, 2, 15);
+      if (back) { P(h, 6, 9, 12, 17); P('#f4f1e8', 10, 18, 4, 1, true); }
+      else { P(SKIN[o.skin] || SKIN.tan, 9, 10, 6, 1); }
       break;
     }
-    case 'topknot': { const h = o.hair || '#1e1a24'; P(h, 5, 4, 8, 3); P(h, 4, 6, 1, 3); P(h, 13, 6, 1, 3); P(h, 8, 2, 2, 2); P(mix(h, 1.5), 8, 2, 1, 1); break; }
-    case 'band': { const h = o.hair || '#2a1c18'; P(h, 5, 4, 8, 3); P(h, 4, 6, 1, 3); P(h, 13, 6, 1, 3); P(c, 4, 6, 10, 1); P(c, 14, 7, 1, 2); break; }
+    case 'topknot': E(hair, 11.5, 7.5, 6, 4.5, false, 9); P(hair, 10, 0, 4, 4); locks(); break;
+    case 'band': E(hair, 11.5, 7.5, 6, 4.5, false, 9); P(c, 6, 8, 12, 1, true); P(c, 18, 9, 1, 4); locks(); break;
     case 'fur':      // steppe rider's fur-trimmed cap
-      P('#b8242c', 6, 2, 6, 3); P('#8f1a22', 10, 2, 2, 3); P('#e8b84a', 8, 1, 2, 1); P('#7a5a38', 4, 5, 10, 2); P('#9a7a50', 5, 5, 4, 1); P('#7a5a38', 4, 7, 1, 3); P('#7a5a38', 13, 7, 1, 3); break;
-    default: P(o.hair || '#2a1c18', 5, 4, 8, 3); P(o.hair || '#2a1c18', 4, 6, 1, 3); P(o.hair || '#2a1c18', 13, 6, 1, 3);
+      E('#b8242c', 11.5, 4, 4.5, 3.4); P(GOLD, 11, 0, 2, 1, true); P('#7a5a38', 5, 6, 14, 4); P('#a08058', 7, 7, 2, 1, true); P('#a08058', 12, 6, 2, 1, true);
+      P('#7a5a38', 5, 10, 2, 5); P('#7a5a38', 17, 10, 2, 5); break;
+    default: E(hair, 11.5, 7.5, 6, 4.6, false, 9); locks(); if (!back) P(hair, 7, 10, 2, 1);
   }
 }
 
-function person(P, o, walk, back) {
-  const skin = SKIN[o.skin] || o.skin || SKIN.tan, sd = mix(skin, 0.82);
-  const body = o.robe || o.tunic || '#8a5a36', bd = mix(body, 0.74), bl = mix(body, 1.16);
-  const long = !!o.robe;
-  // legs or hem
+function person(P, E, o, walk, back) {
+  const skin = SKIN[o.skin] || o.skin || SKIN.tan;
+  const body = o.robe || o.tunic || '#8a5a36', seam = mix(body, 0.5);
+  const long = !!o.robe, boots = o.boots || '#3a2a22';
+  const sleeve = o.top || body;
+  // legs, or the skirt of a robe
   if (long) {
-    P(body, 4, 19, 10, 3); P(bd, 11, 19, 3, 3); P(bd, 4, 21, 10, 1);
-    if (o.trim) P(o.trim, 4, 21, 10, 1);
-    P(o.boots || '#3a2a22', walk ? 4 : 5, 22, 3, 1); P(o.boots || '#3a2a22', walk ? 11 : 10, 22, 3, 1);
+    P(boots, walk ? 7 : 8, 28, 3, 2); P(boots, 13, walk ? 27 : 28, 3, walk ? 2 : 2);
+    P(body, 6, 22, 12, 6);
+    if (o.trim) P(o.trim, 6, 27, 12, 1, true);
+    P(seam, 11, 23, 1, 4, true);
   } else {
-    const leg = o.legs || '#4a4458', ld = mix(leg, 0.75);
-    P(leg, walk ? 4 : 5, 19, 3, 3); P(ld, walk ? 11 : 10, 19, 3, 3);
-    P(o.boots || '#3a2a22', walk ? 3 : 5, 22, 3, 1); P(o.boots || '#3a2a22', walk ? 12 : 10, 22, 3, 1);
+    const leg = o.legs || '#4a4458';
+    P(leg, walk ? 7 : 8, 24, 3, 4); P(leg, 13, 24, 3, walk ? 3 : 4);
+    P(boots, walk ? 6 : 7, 28, 4, 2); P(boots, 13, walk ? 27 : 28, 4, 2);
   }
-  // torso and arms
-  P(body, 4, 12, 10, 7); P(bd, 11, 12, 3, 7); P(bl, 5, 12, 2, 3);
-  P(body, 2, 13, 2, 4); P(bd, 14, 13, 2, 4);
-  P(skin, 2, walk ? 16 : 17, 2, 1); P(sd, 14, walk ? 18 : 17, 2, 1);
-  if (o.top) { P(o.top, 4, 12, 10, 5); P(mix(o.top, 0.8), 11, 12, 3, 5); P(o.top, 2, 13, 2, 3); P(mix(o.top, 0.8), 14, 13, 2, 3); }
-  if (o.vest) { P(o.vest, 4, 12, back ? 10 : 3, 6); P(o.vest, 11, 12, 3, 6); P(mix(o.vest, 0.75), 12, 12, 2, 6); }
-  if (o.sash) { P(o.sash, 4, 17, 10, 1); P(mix(o.sash, 0.75), 11, 17, 3, 1); if (!back) P(o.sash, 6, 18, 2, 2); }
-  if (o.collar && !back) { P(o.collar, 7, 12, 4, 1); P(o.collar, 8, 13, 2, 3); }
-  if (o.armor) { P('#b9c2cc', 5, 12, 8, 5); P('#8a94a0', 10, 12, 3, 5); P('#e9eef3', 6, 13, 2, 1); P('#77808c', 5, 15, 8, 1); }
-  // a fold of shadow under the arm and the chin gives the body some roundness
-  P(mix(body, 0.62), 4, 12, 1, 6); if (!o.armor && !back) P(bd, 6, 12, 6, 1);
+  // torso, arms, hands
+  P(body, 7, 16, 10, long ? 7 : 8);
+  const la = walk ? 1 : 0, ra = walk ? -1 : 0;
+  P(sleeve, 4, 17 + la, 3, 6); P(sleeve, 17, 17 + ra, 3, 6);
+  P(skin, 4, 23 + la, 3, 2); P(skin, 17, 23 + ra, 3, 2);
+  if (o.top) P(o.top, 7, 16, 10, 6);
+  if (o.vest) { if (back) P(o.vest, 7, 16, 10, long ? 11 : 8); else { P(o.vest, 7, 16, 3, long ? 11 : 8); P(o.vest, 14, 16, 3, long ? 11 : 8); } }
+  if (o.armor) { P(STEEL, 7, 16, 10, 6); P(STEEL, 4, 16, 3, 3); P(STEEL, 17, 16, 3, 3); P('#5c6672', 7, 22, 10, 1, true); P('#e9eef3', 9, 17, 2, 1, true); }
+  if (o.sash) { P(o.sash, 7, 22, 10, 2); if (!back) P(o.sash, 9, 24, 2, 2); }
+  if (o.collar && !back) { P(o.collar, 10, 16, 4, 1); P(o.collar, 11, 17, 2, 3); }
+  // the lines that separate arm from body, and the shadow under the chin
+  P(seam, 7, 18, 1, 4, true); P(seam, 16, 18, 1, 4, true);
+  if (!o.collar || back) P(seam, 8, 16, 8, 1, true);
   // head
-  P(skin, 5, 6, 8, 6); P(sd, 11, 6, 2, 6); P(sd, 6, 11, 6, 1);
+  P(skin, 7, 10, 10, 5); P(skin, 8, 15, 8, 1);
   if (back) {
     const hair = o.hair || o.beard || o.moustache || '#2a1c18';
-    P(hair, 5, 6, 8, 5); P(mix(hair, 0.75), 11, 6, 2, 5); P(mix(hair, 1.25), 6, 6, 2, 1);
+    P(hair, 7, 10, 10, 5); P(hair, 8, 15, 8, 1);
   } else {
-    P(mix(skin, 1.12), 6, 6, 3, 1);
-    P('#1b1422', 7, 8, 1, 2); P('#1b1422', 10, 8, 1, 2); P('#ffffff', 7, 8, 1, 1); P('#ffffff', 10, 8, 1, 1);
-    P('rgba(226,110,110,0.45)', 6, 10, 1, 1); P('rgba(226,110,110,0.45)', 11, 10, 1, 1);
+    const ink = '#2b1d22', brow = o.beard || o.moustache;
+    P(ink, 9, 11, 2, 2, true); P('#ffffff', 9, 11, 1, 1, true);
+    P(ink, 13, 11, 2, 2, true); P('#ffffff', 13, 11, 1, 1, true);
+    if (brow) { P(mix(brow, 0.8), 9, 10, 2, 1, true); P(mix(brow, 0.8), 13, 10, 2, 1, true); }
+    P('#f08a78', 8, 13, 1, 1, true); P('#f08a78', 15, 13, 1, 1, true);
+    P(mix(skin, 0.72), 11, 14, 2, 1, true);
     if (o.beard) {
-      P(o.beard, 5, 10, 8, 2); P(skin, 8, 10, 2, 1); P(o.beard, 6, 12, 6, o.beard2 ? 3 : 1); P(mix(o.beard, 0.75), 11, 10, 2, 2);
-    } else if (o.moustache) P(o.moustache, 7, 10, 4, 1);
+      P(o.beard, 7, 13, 2, 2); P(o.beard, 15, 13, 2, 2); P(o.beard, 8, 14, 8, 2); P(skin, 11, 14, 2, 1, true);
+      P(o.beard, 10, 13, 4, 1, true);
+      if (o.beard2) P(o.beard, 9, 16, 6, 4);
+    } else if (o.moustache) P(o.moustache, 10, 13, 4, 1, true);
   }
-  hat(P, o, back);
+  hat(P, E, o, back);
   if (back) return;
   // something in the hand
-  const it = o.item;
-  if (it === 'musket') { for (let i = 0; i < 12; i++) P(i < 4 ? '#8a94a0' : '#6b4630', 15 - Math.floor(i / 6), 6 + i, 1, 1); P('#6b4630', 14, 17, 2, 2); }
-  if (it === 'staff') { P('#6b4630', 15, 5, 1, 17); P('#e8b84a', 15, 4, 1, 2); }
-  if (it === 'sword') { P('#dfe6ee', 16, 9, 1, 8); P('#e8b84a', 15, 16, 3, 1); }
-  if (it === 'scroll') { P('#f4ead0', 0, 15, 3, 4); P('#c9b48a', 0, 15, 3, 1); P('#c9b48a', 0, 18, 3, 1); }
-  if (it === 'book') { P('#7a2f3a', 0, 15, 3, 4); P('#f4ead0', 1, 16, 1, 2); }
-  if (it === 'tray') { P('#c79a2e', 0, 15, 4, 1); P('#f4ead0', 1, 13, 2, 2); }
-  if (it === 'bow') { P('#6b4630', 16, 8, 1, 10); P('#6b4630', 15, 7, 1, 2); P('#6b4630', 15, 17, 1, 2); }
-  if (it === 'brush') { P('#6b4630', 15, 12, 1, 6); P('#3f86b5', 15, 11, 1, 2); }
-  if (it === 'hammer') { P('#6b4630', 15, 12, 1, 6); P('#8a94a0', 14, 11, 3, 2); }
+  const it = o.item, ry = 23 + ra;
+  if (it === 'musket') { P('#8a94a0', 21, 3, 1, 8); P(WOOD, 21, 11, 1, 14); P(WOOD, 20, 21, 2, 4); }
+  if (it === 'staff') { P(WOOD, 21, 4, 1, 25); P(GOLD, 20, 1, 3, 3); P('#fff3b8', 21, 2, 1, 1, true); }
+  if (it === 'sword') { P('#dfe6ee', 21, 9, 2, 13); P('#ffffff', 21, 9, 1, 12, true); P(GOLD, 20, 22, 4, 1, true); P(WOOD, 21, 23, 1, 2); }
+  if (it === 'scroll') { P(PAPER, 0, 20, 4, 6); P('#c9b48a', 0, 20, 4, 1, true); P('#c9b48a', 0, 25, 4, 1, true); P('#8a7a5a', 1, 22, 2, 1, true); }
+  if (it === 'book') { P('#7a2f3a', 0, 20, 4, 6); P(PAPER, 1, 21, 2, 4, true); P(GOLD, 0, 23, 1, 1, true); }
+  if (it === 'tray') { P('#c79a2e', 0, 23, 6, 1, true); P(PAPER, 1, 20, 3, 3); P('#b8242c', 1, 21, 3, 1, true); }
+  if (it === 'bow') { P(WOOD, 22, 10, 1, 14); P(WOOD, 21, 9, 1, 2); P(WOOD, 21, 23, 1, 2); P('#e8e0d0', 21, 11, 1, 12, true); }
+  if (it === 'brush') { P(WOOD, 21, 15, 1, 9); P('#3f86b5', 21, 13, 1, 2, true); }
+  if (it === 'hammer') { P(WOOD, 21, 16, 1, 10); P('#8a94a0', 19, 13, 5, 3); }
+  void ry;
 }
 
 // ---- who is who ----
@@ -275,11 +351,8 @@ const SMALL = {
 
 export function makePeople(scene) {
   Object.keys(PEOPLE).forEach(key => {
-    canvas(scene, key, 18, 24, P => person((c, x, y, w, h) => P(c, x + 1, y + 1, w, h), PEOPLE[key], false));
-    canvas(scene, key + '_w', 18, 24, P => person((c, x, y, w, h) => P(c, x + 1, y + 1, w, h), PEOPLE[key], true));
-    // walking away from the camera
-    canvas(scene, key + '_u', 18, 24, P => person((c, x, y, w, h) => P(c, x + 1, y + 1, w, h), PEOPLE[key], false, true));
-    canvas(scene, key + '_uw', 18, 24, P => person((c, x, y, w, h) => P(c, x + 1, y + 1, w, h), PEOPLE[key], true, true));
+    [['', false, false], ['_w', true, false], ['_u', false, true], ['_uw', true, true]].forEach(([suf, walk, back]) =>
+      sprite(scene, key + suf, (P, E) => person(P, E, PEOPLE[key], walk, back)));
   });
   // Soft shapes used for depth: ground shadows, drifting cloud shadows, a vignette.
   const blob = (key, w, h, a, col = '24,12,48') => canvas(scene, key, w, h, (P, c) => {
