@@ -109,7 +109,7 @@ def hidalgo():
     m.rect(1, 13, 42, 2, ',')
     m.rect(21, 15, 3, 12, ',')
     m.deco('c19_church', 22, 7, half=4, up=4)
-    m.put(22, 12, 'F')
+    m.put(17, 15, 'F')
     m.deco('c19_adobe', 6, 8, half=2, up=2)
     m.deco('c19_adobe', 38, 8, half=2, up=2)
     m.deco('c19_adobe', 35, 22, half=2, up=2)
@@ -123,6 +123,11 @@ def hidalgo():
     m.who('official', 33, 15); m.who('villager', 17, 19); m.who('woman', 27, 18)
     m.put(2, 3, '*'); m.put(41, 27, '*'); m.put(3, 27, '*')
     m.put(22, 16, '@')
+    # the church stands on a raised terrace, reached by a broad stair
+    m.rect(13, 12, 19, 1, 'H'); m.rect(20, 12, 5, 1, 's')
+    # an irrigation ditch with plank bridges, and a huddle of houses that makes an alley
+    m.rect(1, 18, 17, 1, '~'); m.rect(7, 18, 2, 1, 'v'); m.rect(15, 18, 2, 1, 'v')
+    m.deco('c19_adobe', 30, 26, half=2, up=2)
     return m
 
 
@@ -143,10 +148,10 @@ HIDALGO_PEOPLE = {
     ]),
     'creole': NPC("Creole Plotter", 'c19_creole', [
         T(["We Creoles are whites born here in America. We have begun to question how Spain runs things.",
-           "You have heard the news from abroad? Then match each spark to what it was. Let us see what stuck."],
+           "You have heard the news from abroad? So has all of New Spain. Ring the Father's bell and see who answers."],
           ['la_news>=3', '!la_sparks_played'], True, {'mod': 'game:sparks'}),
-        T(["Hear the three with news first. Then I will test you."], ['la_hid_met', 'la_news<3']),
-        T(["Well matched. Go and tell Father Hidalgo."], ['la_sparks_played', '!la_sparks_won']),
+        T(["Hear the three with news first. Then we ring the bell."], ['la_hid_met', 'la_news<3']),
+        T(["The square is full. Go and speak with Father Hidalgo."], ['la_sparks_played', '!la_sparks_won']),
         T(["Between us, many Creoles fear a rising of the poor more than they want independence. I hope the Father knows what he is doing."]),
     ]),
     'sailor': voice("Sailor from the Caribbean", 'c19_sailor', 'sailor', 'la_hid_met', 'la_news',
@@ -205,6 +210,11 @@ def andes():
     m.who('sanmartin', 20, 11); m.who('quarter', 12, 20); m.who('scout', 27, 16); m.who('porteno', 7, 10)
     m.who('messenger', 37, 11); m.who('chilean', 38, 17); m.who('brazilian', 16, 19)
     m.put(3, 4, '*'); m.put(41, 26, '*'); m.put(3, 26, '*')
+    # a mountain river in a gorge, crossed only by one bridge, and spurs that pinch the pass
+    m.rect(34, 10, 1, 18, '~'); m.rect(34, 13, 1, 2, 'v')
+    m.rect(17, 2, 2, 6, 'M'); m.rect(19, 2, 1, 3, 'M')
+    m.rect(17, 22, 2, 6, 'M'); m.rect(19, 25, 2, 3, 'M')
+    m.rect(1, 16, 8, 1, 'H'); m.rect(4, 16, 2, 1, 's')
     return m
 
 
@@ -228,9 +238,9 @@ ANDES_PEOPLE = {
     ]),
     'scout': NPC("Army Scout", 'c19_scout', [
         T(["I carry word between the armies. Bolivar in the north, San Martin here, and in Brazil a prince named Pedro.",
-           "Ride with me. I will call a leader, and you grab only what belongs to him."],
+           "The general needs someone to lead a column over the pass. Watch the food, the men and their spirit."],
           ['la_packs_won', '!la_riders_played'], True, {'mod': 'game:riders'}),
-        T(["You ride well and you know who is who. By 1825 all of Spanish South America will be free, mark my words.",
+        T(["You brought them down into Chile. By 1825 all of Spanish South America will be free, mark my words.",
            "Here. I found it glowing in the snow."],
           ['la_riders_played', '!la_riders_won'], True,
           {'set': ['la_riders_won'], 'shards': 1, 'note': "San Martin's forces entered Peru, and royalist forces were beaten in battles such as Ayacucho in 1824. By 1825 all of Spanish South America had won its political independence."}),
@@ -296,6 +306,8 @@ def mexico():
     m.who('juarez', 13, 10); m.who('envoy', 24, 12); m.who('lawyer', 17, 17); m.who('priest', 34, 23)
     m.who('veteran', 25, 20); m.who('peasant', 11, 22); m.who('maximilian', 34, 8); m.who('guard', 38, 10)
     m.put(2, 2, '*'); m.put(41, 27, '*'); m.put(24, 3, '*')
+    # the Hill of Bells rises above the road: one stair up
+    m.rect(26, 12, 17, 1, 'H'); m.rect(30, 12, 3, 1, 's'); m.rect(26, 3, 1, 9, 'H')
     return m
 
 
@@ -412,13 +424,13 @@ BA_PEOPLE = {
     ]),
     'british': NPC("British Merchant", 'c19_british', [
         T(["Britain backed your independence, and in return we trade freely. We sell manufactured goods. You sell us raw materials.",
-           "Every nation here has its specialty. I will show four things. Point to the one that does not belong."],
+           "Every nation here has its specialty. Load my ship, and watch the prices. They are set far from here."],
           ['la_beef_won', '!la_exports_played'], True, {'mod': 'game:exports'}),
-        T(["Splendid. You know the trade better than my clerks.",
+        T(["Splendid. A fine cargo, and fine prices today.",
            "A little bonus, as we say. Mind you, prices are set far away. A bad year abroad can ruin a nation here."],
           ['la_exports_played', '!la_exports_won'], True,
           {'set': ['la_exports_won'], 'shards': 1, 'note': 'Export-led growth was risky. World prices for Latin American goods were set by conditions outside the region, so these economies were vulnerable and in some ways dependent.'}),
-        T(["Help the port master first. Business before quizzes."], ['!la_beef_won']),
+        T(["Help the port master first. Crates before profits."], ['!la_beef_won']),
         T(["More than half the foreign investment in Latin America is British. Railroads, mines, banks."]),
     ]),
     'gaucho': NPC("Gaucho", 'c19_gaucho', [
@@ -481,11 +493,14 @@ def rio():
     m.rect(29, 15, 3, 7, ','); m.rect(29, 22, 3, 4, 'v')
     m.deco('c19_sailship', 14, 28, half=4, up=3)
     m.deco('c19_steamer', 37, 28, half=5, up=3)
-    for x, y in ((6, 17), (20, 4), (24, 17), (40, 17), (2, 20), (12, 20)): m.put(x, y, 'Q')
+    for x, y in ((6, 17), (20, 4), (24, 17), (40, 16), (2, 20), (12, 20)): m.put(x, y, 'Q')
     for x, y in ((22, 6), (5, 11), (17, 17), (36, 16)): m.deco('c19_tuft', x, y, solid=False)
-    m.who('pedro2', 10, 9); m.who('courtier', 15, 10); m.who('planter', 35, 12); m.who('worker', 38, 16)
+    m.who('pedro2', 10, 9); m.who('courtier', 15, 10); m.who('planter', 36, 10); m.who('worker', 38, 16)
     m.who('abolitionist', 22, 12); m.who('officer', 20, 18); m.who('writer', 7, 16)
     m.put(2, 2, '*'); m.put(41, 20, '*'); m.put(3, 18, '*')
+    # coffee grows on terraced hills, stair by stair
+    m.rect(23, 12, 20, 1, 'H'); m.rect(28, 12, 3, 1, 's'); m.rect(37, 12, 2, 1, 's')
+    m.rect(33, 17, 10, 1, 'H'); m.rect(36, 17, 2, 1, 's')
     return m
 
 
@@ -557,12 +572,19 @@ RIO_PEOPLE = {
 def panama():
     m = Map(44, 30, '.')
     m.border('Q')
-    m.rect(1, 27, 42, 2, 'Q')
     m.put(0, 13, 'x'); m.put(0, 14, 'x')
     m.rect(1, 12, 42, 3, ',')
     # the cut: a deep channel of water with a ship in it
-    m.rect(1, 16, 42, 1, 'E'); m.rect(1, 17, 42, 9, '~'); m.rect(1, 26, 42, 1, 'E')
-    m.deco('c19_steamer', 14, 23, half=5, up=3)
+    m.rect(1, 16, 42, 1, 'E'); m.rect(1, 17, 42, 6, '~'); m.rect(1, 23, 42, 1, 'E')
+    m.rect(1, 24, 42, 5, '.')
+    # lock gates you can walk across, and the far bank with its raw spoil
+    m.rect(31, 16, 2, 8, 'v')
+    for x, y in ((8, 26), (38, 26)): m.deco('c19_spoil', x, y, half=1)
+    m.deco('c19_shovel', 19, 27, half=2, up=2)
+    for x, y in ((3, 25), (14, 27), (27, 25), (41, 27)): m.put(x, y, 'Q')
+    # the cut steps down in benches
+    m.rect(22, 10, 19, 1, 'H'); m.rect(26, 10, 2, 1, 's'); m.rect(37, 10, 2, 1, 's')
+    m.deco('c19_steamer', 14, 22, half=5, up=3)
     m.deco('c19_office', 9, 7, half=3, up=3)
     m.deco('c19_shovel', 30, 8, half=2, up=2)
     m.deco('c19_spoil', 25, 9, half=1)
@@ -655,7 +677,7 @@ AREAS = {
         exits={
             'p': {'to': 'andes', 'at': 'x', 'if': ['la_sparks_won'], 'locked': 'Father Hidalgo is waiting to hear what you learned.',
                   'travel': "South, far south, and seven years on...\n\nThe rift sets you down high in the Andes, 1817."}},
-        c19={}),
+        c19={'theme': 'hidalgo'}),
     'andes': area(andes(), ANDES_PEOPLE,
         name='The Andes, 1817', sub="San Martin's army crosses to Chile", ambient='dust', birds={'sprite': 'pigeon', 'n': 1},
         scrolls=[
@@ -666,7 +688,7 @@ AREAS = {
             'x': {'to': 'hidalgo', 'at': 'p', 'travel': 'Back north...\n\nMexico, 1810.'},
             'p': {'to': 'mexico', 'at': 'x', 'if': ['la_riders_won'], 'locked': 'The scout has news for you before you go.',
                   'travel': "The wars are won. The arguments begin.\n\nThe rift carries you fifty years on, to Mexico in 1867."}},
-        c19={'stations': [{'at': [31, 21], 'name': 'Mule train', 'id': 'mules'}]}),
+        c19={'theme': 'andes', 'stations': [{'at': [31, 21], 'name': 'Mule train', 'id': 'mules'}]}),
     'mexico': area(mexico(), MEXICO_PEOPLE,
         name='Mexico, 1867', sub='The Hill of Bells, outside Queretaro', ambient='dust', birds={'sprite': 'pigeon', 'n': 2},
         scrolls=[
@@ -677,7 +699,7 @@ AREAS = {
             'x': {'to': 'andes', 'at': 'p', 'travel': 'Back to the mountains...\n\nThe Andes, 1817.'},
             'p': {'to': 'buenosaires', 'at': 'x', 'if': ['la_sides_won'], 'locked': 'The lawyer in the village wants a word first.',
                   'travel': "South again, to the far end of the hemisphere...\n\nBuenos Aires, 1890."}},
-        c19={'stations': [{'at': [17, 11], 'name': "The president's desk", 'id': 'desk'}]}),
+        c19={'theme': 'mexico', 'stations': [{'at': [17, 11], 'name': "The president's desk", 'id': 'desk'}]}),
     'buenosaires': area(buenosaires(), BA_PEOPLE,
         name='Buenos Aires, 1890', sub='The great port of the pampas', birds={'sprite': 'gull', 'n': 3},
         scrolls=[
@@ -688,7 +710,7 @@ AREAS = {
             'x': {'to': 'mexico', 'at': 'p', 'travel': 'North again...\n\nMexico, 1867.'},
             'p': {'to': 'rio', 'at': 'x', 'if': ['la_exports_won'], 'locked': 'The British merchant has not finished with you.',
                   'travel': "Up the coast by steamship...\n\nRio de Janeiro, capital of the Brazilian Empire, 1888."}},
-        c19={'stations': [{'at': [21, 25], 'name': 'Refrigerated ship', 'id': 'ship'}]}),
+        c19={'theme': 'buenosaires', 'stations': [{'at': [21, 25], 'name': 'Refrigerated ship', 'id': 'ship'}]}),
     'rio': area(rio(), RIO_PEOPLE,
         name='Rio de Janeiro, 1888', sub='Coffee, the emperor and abolition', ambient='leaves', birds={'sprite': 'gull', 'n': 3},
         scrolls=[
@@ -699,7 +721,7 @@ AREAS = {
             'x': {'to': 'buenosaires', 'at': 'p', 'travel': 'Back down the coast...\n\nBuenos Aires, 1890.'},
             'p': {'to': 'panama', 'at': 'x', 'if': ['la_story_won'], 'locked': 'The army officer has something to show you first.',
                   'travel': "North to the narrow waist of the Americas...\n\nPanama, 1914."}},
-        c19={'stations': [{'at': [30, 24], 'name': 'Coffee wharf', 'id': 'wharf'}]}),
+        c19={'theme': 'rio', 'stations': [{'at': [30, 24], 'name': 'Coffee wharf', 'id': 'wharf'}]}),
     'panama': area(panama(), PANAMA_PEOPLE,
         name='Panama, 1914', sub='The canal opens', ambient='leaves', birds={'sprite': 'gull', 'n': 2},
         scrolls=[
@@ -707,20 +729,20 @@ AREAS = {
             "Latin America was the first non-Western region to face the problems of decolonization. Its struggles to build nations previewed what other lands would meet in the 1900s."],
         exits={
             'x': {'to': 'rio', 'at': 'p', 'travel': 'Back south...\n\nRio de Janeiro, 1888.'}},
-        c19={}),
+        c19={'theme': 'panama'}),
 }
 
 QUESTS = [
     {'id': 'sparks', 'title': 'Why Now?', 'steps': [
         {'text': 'Meet Father Hidalgo', 'done': 'la_hid_met'},
         {'text': 'Hear 3 people with news', 'done': 'la_news>=3'},
-        {'text': "Match the sparks for the Creole", 'done': 'la_sparks_played'},
+        {'text': 'Ring the bell for Hidalgo', 'done': 'la_sparks_played'},
         {'text': 'Report to Father Hidalgo', 'done': 'la_sparks_won'}]},
     {'id': 'andes', 'title': 'Over the Andes', 'start': 'la_sparks_won', 'steps': [
         {'text': 'Go east and meet San Martin', 'done': 'la_sm_met'},
         {'text': 'Carry 3 packs to the mule train', 'done': 'la_packs_done'},
         {'text': 'Tell San Martin', 'done': 'la_packs_won'},
-        {'text': 'Ride with the army scout', 'done': 'la_riders_played'},
+        {'text': 'Lead the march over the Andes', 'done': 'la_riders_played'},
         {'text': "Hear the scout's news", 'done': 'la_riders_won'}]},
     {'id': 'mexico', 'title': 'Hands Off Mexico', 'start': 'la_riders_won', 'steps': [
         {'text': 'Go east and meet Benito Juarez', 'done': 'la_jua_met'},
@@ -732,7 +754,7 @@ QUESTS = [
         {'text': 'Go east and meet the port master', 'done': 'la_port_met'},
         {'text': 'Carry 3 beef crates to the ship', 'done': 'la_beef_done'},
         {'text': 'Tell the port master', 'done': 'la_beef_won'},
-        {'text': "Play the British merchant's game", 'done': 'la_exports_played'},
+        {'text': "Load the British merchant's ship", 'done': 'la_exports_played'},
         {'text': 'Collect from the merchant', 'done': 'la_exports_won'}]},
     {'id': 'coffee', 'title': 'The Coffee Empire', 'start': 'la_exports_won', 'steps': [
         {'text': 'Go east and meet Dom Pedro II', 'done': 'la_ped_met'},

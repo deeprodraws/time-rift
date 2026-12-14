@@ -4,22 +4,24 @@
 // by tools/build_ch19_world.py) puts a "c19" block on each area. This module
 // reads it and adds what makes each place play differently:
 //   hidalgo      Mexico, 1810: hear three people with news of the Atlantic
-//                revolutions, then match each spark to what it was
+//                revolutions, then ring the church bell to call the people
 //   andes        San Martin's camp, 1817: carry packs to the mule train, then
-//                ride with the scout and catch what belongs to each liberator
+//                lead the march over the mountains (supplies and morale)
 //   mexico       1867: carry pleas for mercy to Juarez's desk, then sort
 //                liberal ideas from conservative ones
-//   buenosaires  1890: load beef on the refrigerated ship, then spot the
-//                export that does not belong
+//   buenosaires  1890: load beef on the refrigerated ship, then work the
+//                dock crane while export prices move
 //   rio          1888: carry coffee to the wharf, then put Brazil's story in order
 //   panama       1914: hear three views of the United States, then match names
-// All six games are learning games (src/minigames/learn/ch19.js).
+// Those three games are this chapter's own (games.js). The other three are
+// learning templates (src/minigames/learn/ch19.js).
 //
 // launch.js imports this file (world.module) and calls boot. WorldScene calls
 // create, enterArea, update and act (an "act" is {mod: "..."} in the data).
 // Every flag this chapter sets starts with "la_".
 
-import { paintArt } from './art.js';
+import { paintArt, paintFx, paintMap as paintGround } from './art.js';
+import { playGame, GAMES } from './games.js';
 import { TILE } from '../../core/tiles.js';
 import { txt, burst, floatText } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
@@ -48,12 +50,19 @@ const ty = y => y * TILE + 14;
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const flags = S => S.state.flags;
 
-export function boot(scene) { paintArt(scene); }
+export function boot(scene) { paintArt(scene); paintFx(scene); }
+
+// Replaces the shared grass and stone with this chapter's own ground and walls.
+export function paintMap(scene, key, rows) {
+  const theme = scene.area && scene.area.c19 && scene.area.c19.theme;
+  return paintGround(scene, key, rows, theme);
+}
 
 // ---------------------------------------------------------------- set up
 
 export function create(S) {
   paintArt(S);   // already painted at boot; this is a cheap safety net
+  paintFx(S);
   const st = S.c19 = { people: [], decor: [], stations: [], marks: [] };
   st.hudBg = S.add.rectangle(2, 17, 10, 13, 0x000000, 0.55).setOrigin(0).setDepth(100).setVisible(false);
   st.hud = txt(S, 6, 16, '', { color: '#ffd75e' }).setDepth(101);
@@ -97,7 +106,8 @@ export function enterArea(S, id) {
   const st = S.c19;
   const area = S.area || S.world.areas[id];
   const c = area.c19;
-  Object.assign(st, { id, c, people: [], decor: [], stations: [], marks: [], carryImg: null, game: null });
+  (st.fx || []).forEach(o => { S.tweens.killTweensOf(o); o.destroy(); });
+  Object.assign(st, { id, c, people: [], decor: [], stations: [], marks: [], carryImg: null, game: null, fx: [] });
   if (!c) { setHud(S, ''); return; }
   const f = flags(S);
 
@@ -145,10 +155,63 @@ export function enterArea(S, id) {
     }
   }
 
+  atmosphere(S, c.theme);
+
   // what you carry floats over your head
   st.carryImg = S.add.image(S.px, S.py - 30, 'c19_' + (f.la_carryItem || 'pack')).setVisible(!!f.la_carrying);
   S.topLayer.add(st.carryImg);
   refresh(S);
+}
+
+// ---------------------------------------------------------------- the air
+
+// Paper banners over the streets, and whatever drifts through each place.
+const BANNERS = {
+  hidalgo: [[15, 14], [21, 14], [27, 14], [18, 10], [24, 10]],
+  mexico: [[5, 11], [11, 11], [19, 17], [25, 17], [20, 23]],
+  buenosaires: [[10, 9], [16, 9], [22, 9], [28, 9], [34, 9]],
+  rio: [[4, 10], [10, 10], [16, 10], [26, 16]],
+  panama: [[5, 9], [11, 9]],
+};
+
+function atmosphere(S, theme) {
+  const st = S.c19, mw = S.map.width, mh = S.map.height;
+  const add = o => { st.fx.push(o); return o; };
+  const top = o => { S.topLayer.add(o); return add(o); };
+  (BANNERS[theme] || []).forEach(([x, y], i) => {
+    const b = top(S.add.image(x * TILE + 48, y * TILE - 30, 'c19_picado').setOrigin(0.5, 0));
+    S.tweens.add({ targets: b, scaleY: { from: 0.9, to: 1.1 }, angle: { from: -1, to: 1 }, duration: 900 + i * 130, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+  });
+  // things that fall
+  const fall = (key, n, ms, drift, alpha) => {
+    for (let i = 0; i < n; i++) {
+      const x = rand(0, mw), y = rand(-10, mh), p = top(S.add.image(x, y, key).setAlpha(alpha));
+      S.tweens.add({ targets: p, x: x + drift, y: y + 160, duration: ms + rand(0, ms), repeat: -1 });
+    }
+  };
+  if (theme === 'andes') fall('c19_flake', 60, 6000, -90, 0.85);
+  if (theme === 'hidalgo' || theme === 'rio' || theme === 'mexico') fall('c19_petal', 30, 6000, 100, 1);
+  if (theme === 'panama') fall('c19_drop', 80, 600, -40, 0.45);
+  // things that fly across
+  const fly = (key, n, ms) => {
+    for (let i = 0; i < n; i++) {
+      const y = rand(40, mh * 0.6), b = top(S.add.image(-30, y, key));
+      S.tweens.add({ targets: b, x: mw + 30, y: y + rand(-60, 60), duration: ms + i * 2500, delay: i * 1800, repeat: -1 });
+      S.tweens.add({ targets: b, scaleY: 0.5, duration: key === 'c19_gull' ? 260 : 900, yoyo: true, repeat: -1 });
+    }
+  };
+  if (theme === 'andes') fly('c19_condor', 2, 16000);
+  if (theme === 'buenosaires' || theme === 'rio') fly('c19_gull', 4, 11000);
+  // smoke and steam
+  const smoke = { andes: [[11, 9]], panama: [[30, 6], [14, 19]], buenosaires: [[31, 23]], rio: [[37, 24]] }[theme] || [];
+  smoke.forEach(([x, y]) => {
+    for (let i = 0; i < 4; i++) {
+      const p = top(S.add.image(tx(x), y * TILE, 'c19_puff').setAlpha(0));
+      S.tweens.add({ targets: p, y: y * TILE - 56, x: tx(x) + 22, scale: { from: 0.4, to: 1.5 }, alpha: { from: 0.7, to: 0 }, duration: 3200, delay: i * 800, repeat: -1 });
+    }
+  });
+  // the colour of the day, over everything but the interface
+  add(S.add.image(0, 0, 'c19_warm').setOrigin(0).setDepth(60).setAlpha(theme === 'panama' ? 0.06 : theme === 'andes' ? 0.08 : 0.13));
 }
 
 // ---------------------------------------------------------------- acts
@@ -233,13 +296,13 @@ function stations(S) {
 
 const OWNERS = { sparks: 'creole', riders: 'scout', sides: 'lawyer', exports: 'british', story: 'officer', uncle: 'reporter' };
 const TITLES = {
-  sparks: 'Sparks of independence', riders: 'The liberators', sides: 'Liberal or conservative?',
-  exports: 'Which one does not belong?', story: 'From colony to republic', uncle: 'Uncle Sam goes south',
+  sparks: 'The bell of Dolores', riders: 'Over the Andes', sides: 'Liberal or conservative?',
+  exports: 'The export docks', story: 'From colony to republic', uncle: 'Uncle Sam goes south',
 };
 
 function minigame(S, kind) {
   const st = S.c19;
-  if (!LEARN[kind] || S.overlay) return;
+  if ((!LEARN[kind] && !GAMES[kind]) || S.overlay) return;
   const root = S.panel(TITLES[kind] || 'Test');
   const g = { kind, root, over: false };
   st.game = g;
@@ -261,7 +324,8 @@ function minigame(S, kind) {
     });
   };
   g.finish = finish;
-  playLearn(S, root, LEARN[kind], finish);
+  if (GAMES[kind]) playGame(S, root, kind, finish);
+  else playLearn(S, root, LEARN[kind], finish);
 }
 
 // ---------------------------------------------------------------- the gold arrow

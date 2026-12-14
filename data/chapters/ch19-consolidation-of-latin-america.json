@@ -640,7 +640,7 @@
       "done": "la_news>=3"
      },
      {
-      "text": "Match the sparks for the Creole",
+      "text": "Ring the bell for Hidalgo",
       "done": "la_sparks_played"
      },
      {
@@ -667,7 +667,7 @@
       "done": "la_packs_won"
      },
      {
-      "text": "Ride with the army scout",
+      "text": "Lead the march over the Andes",
       "done": "la_riders_played"
      },
      {
@@ -721,7 +721,7 @@
       "done": "la_beef_won"
      },
      {
-      "text": "Play the British merchant's game",
+      "text": "Load the British merchant's ship",
       "done": "la_exports_played"
      },
      {
@@ -834,26 +834,27 @@
      "C..........._____________________..........C",
      "C..........._____________________..........C",
      "C..X........_____________________........K.C",
-     "C...........__________F__________..........C",
+     "C..........._HHHHHHHsssssHHHHHHH_..........C",
      "C,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
      "C,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
-     "C..........._________,,,_________..........C",
+     "C..........._____F___,,,_________..........C",
      "C..........._________,@,_________..........C",
      "C.K...........N......,,,......N............C",
-     "C....................,,,................X..C",
+     "C~~~~~~vv~~~~~~vv~...,,,................X..C",
      "C....................,,,...................C",
      "C...XXX.XXX..........,,,.........XXXXX.....C",
      "C....................,,,.........XXXXX.....C",
      "C...........XXX......,,,.........XXXXX.....C",
      "C....................,,,...................C",
-     "C...XXX.XXX..........,,,...X...............C",
-     "C....................,,,...................C",
-     "C...............X....,,,......K.........X..C",
+     "C...XXX.XXX..........,,,...XXXXXX..........C",
+     "C....................,,,....XXXXX..........C",
+     "C...............X....,,,....XXXXX.......X..C",
      "C..*.....................................*.C",
      "C..........................................C",
      "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
     ],
     "c19": {
+     "theme": "hidalgo",
      "decor": [
       [
        "c19_church",
@@ -958,6 +959,11 @@
        {
         "flat": true
        }
+      ],
+      [
+       "c19_adobe",
+       30,
+       26
       ]
      ],
      "people": [
@@ -1038,7 +1044,7 @@
         {
          "lines": [
           "We Creoles are whites born here in America. We have begun to question how Spain runs things.",
-          "You have heard the news from abroad? Then match each spark to what it was. Let us see what stuck."
+          "You have heard the news from abroad? So has all of New Spain. Ring the Father's bell and see who answers."
          ],
          "if": [
           "la_news>=3",
@@ -1051,7 +1057,7 @@
         },
         {
          "lines": [
-          "Hear the three with news first. Then I will test you."
+          "Hear the three with news first. Then we ring the bell."
          ],
          "if": [
           "la_hid_met",
@@ -1060,7 +1066,7 @@
         },
         {
          "lines": [
-          "Well matched. Go and tell Father Hidalgo."
+          "The square is full. Go and speak with Father Hidalgo."
          ],
          "if": [
           "la_sparks_played",
@@ -1316,36 +1322,37 @@
     "map": [
      "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
      "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
-     "MMMdddddddddddddddddMMdddddddddddddddddddMMM",
-     "MddddddddddddddddddddddddddddddddddddddddddM",
-     "Mdd*ddddddddddddddddddddddddKddddddddddddddM",
-     "Mdddd........XXX...ddddddddddddddddddddddddM",
-     "Mdddd..XXX...XXX...dddddddddddddddddddddKddM",
-     "Mdddd..XXX.........dddddddddddddddXXXddddddM",
+     "MMMddddddddddddddMMMMMdddddddddddddddddddMMM",
+     "MddddddddddddddddMMMdddddddddddddddddddddddM",
+     "Mdd*dddddddddddddMMMddddddddKddddddddddddddM",
+     "Mdddd........XXX.MMddddddddddddddddddddddddM",
+     "Mdddd..XXX...XXX.MMdddddddddddddddddddddKddM",
+     "Mdddd..XXX.......MMdddddddddddddddXXXddddddM",
      "MddTd..............dddddXXXdddddddXXXddddddM",
      "Mdddd..............ddddddddddddddddddddddddM",
-     "Mdddd......X.......dddXddddddddddddddddddddM",
-     "Mdddd..............dddddddddddTddddddddddddM",
-     "MddddddddddddddddddddddddddddddddddddddddddM",
-     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
-     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
-     "MddddddddddddddddddddddddddddddddddddddddddM",
-     "MddddddddddddddddddddddddddddddddddddddddddM",
-     "MdddddddddddddddTddddddd..............dddddM",
-     "MdddKddddddddddddddddddd..............dddddM",
-     "MdddddddddddddddddddKddd.....XXXXX....dddddM",
-     "Mddddddddddddddddddddddd.....XXXXX....ddTddM",
-     "MdddddddXXXddddddddddddd..............dddddM",
-     "Mddddddddddddddddddddddd..............dddddM",
-     "Mddddddddddddddddddddddd..............dddddM",
-     "MddddddddddddddddKdddddd..............dddddM",
-     "MddddddddddddddddddddddddddddddddddddddKdddM",
-     "Mdd*ddKddddddddddddddddTddddddddddddddddd*dM",
-     "MddddddddddddddddddddddddddddddddddddddddddM",
+     "Mdddd......X.......dddXddddddddddd~ddddddddM",
+     "Mdddd..............dddddddddddTddd~ddddddddM",
+     "Mddddddddddddddddddddddddddddddddd~ddddddddM",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,v,,,,,,,,p",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,v,,,,,,,,p",
+     "Mddddddddddddddddddddddddddddddddd~ddddddddM",
+     "MHHHssHHHddddddddddddddddddddddddd~ddddddddM",
+     "MdddddddddddddddTddddddd..........~...dddddM",
+     "MdddKddddddddddddddddddd..........~...dddddM",
+     "MdddddddddddddddddddKddd.....XXXXX~...dddddM",
+     "Mddddddddddddddddddddddd.....XXXXX~...ddTddM",
+     "MdddddddXXXddddddddddddd..........~...dddddM",
+     "MddddddddddddddddMMddddd..........~...dddddM",
+     "MddddddddddddddddMMddddd..........~...dddddM",
+     "MddddddddddddddddMMddddd..........~...dddddM",
+     "MddddddddddddddddMMMMddddddddddddd~ddddKdddM",
+     "Mdd*ddKddddddddddMMMMddTdddddddddd~dddddd*dM",
+     "MddddddddddddddddMMMMddddddddddddd~ddddddddM",
      "MMMdddddddddMdddddddddddddddddMMddddddddddMM",
      "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
     ],
     "c19": {
+     "theme": "andes",
      "stations": [
       {
        "at": [
@@ -1554,7 +1561,7 @@
         {
          "lines": [
           "I carry word between the armies. Bolivar in the north, San Martin here, and in Brazil a prince named Pedro.",
-          "Ride with me. I will call a leader, and you grab only what belongs to him."
+          "The general needs someone to lead a column over the pass. Watch the food, the men and their spirit."
          ],
          "if": [
           "la_packs_won",
@@ -1567,7 +1574,7 @@
         },
         {
          "lines": [
-          "You ride well and you know who is who. By 1825 all of Spanish South America will be free, mark my words.",
+          "You brought them down into Chile. By 1825 all of Spanish South America will be free, mark my words.",
           "Here. I found it glowing in the snow."
          ],
          "if": [
@@ -1797,16 +1804,16 @@
      "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
      "C..........................................C",
      "C.*........................................C",
-     "C.......................*..ddddddddddddddd.C",
-     "C.K..XXXXXXXXXXX...........ddddddddddddddX.C",
-     "C....XXXXXXXXXXX.......K...ddXdXXXXXXXXXdd.C",
-     "C....XXXXXXXXXXX...........ddXdXXXXXXXXXdd.C",
-     "C....XXXXXXXXXXX...........ddddddddddddddd.C",
-     "C....XXXXXXXXXXX...........ddddddddddddddd.C",
-     "C..J_______________J.......dddddddddddddXd.C",
-     "C.._____________XXX_.......dXddddddddddddd.C",
-     "C.._________________.......ddddddddddddddd.C",
-     "C.._________________.......................C",
+     "C.......................*.Hddddddddddddddd.C",
+     "C.K..XXXXXXXXXXX..........HddddddddddddddX.C",
+     "C....XXXXXXXXXXX.......K..HddXdXXXXXXXXXdd.C",
+     "C....XXXXXXXXXXX..........HddXdXXXXXXXXXdd.C",
+     "C....XXXXXXXXXXX..........Hddddddddddddddd.C",
+     "C....XXXXXXXXXXX..........Hddddddddddddddd.C",
+     "C..J_______________J......HdddddddddddddXd.C",
+     "C.._____________XXX_......HdXddddddddddddd.C",
+     "C.._________________......Hddddddddddddddd.C",
+     "C.._________________......HHHHsssHHHHHHHHHHC",
      "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
      "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
      "C....................,,,...................C",
@@ -1826,6 +1833,7 @@
      "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
     ],
     "c19": {
+     "theme": "mexico",
      "stations": [
       {
        "at": [
@@ -2364,6 +2372,7 @@
      "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
     ],
     "c19": {
+     "theme": "buenosaires",
      "stations": [
       {
        "at": [
@@ -2544,7 +2553,7 @@
         {
          "lines": [
           "Britain backed your independence, and in return we trade freely. We sell manufactured goods. You sell us raw materials.",
-          "Every nation here has its specialty. I will show four things. Point to the one that does not belong."
+          "Every nation here has its specialty. Load my ship, and watch the prices. They are set far from here."
          ],
          "if": [
           "la_beef_won",
@@ -2557,7 +2566,7 @@
         },
         {
          "lines": [
-          "Splendid. You know the trade better than my clerks.",
+          "Splendid. A fine cargo, and fine prices today.",
           "A little bonus, as we say. Mind you, prices are set far away. A bad year abroad can ruin a nation here."
          ],
          "if": [
@@ -2575,7 +2584,7 @@
         },
         {
          "lines": [
-          "Help the port master first. Business before quizzes."
+          "Help the port master first. Crates before profits."
          ],
          "if": [
           "!la_beef_won"
@@ -2858,12 +2867,12 @@
      "Q..________________.......XXX.XXX.....XXX..Q",
      "Q..________________........................Q",
      "Q..________________.......XXX....XXX..XXX..Q",
-     "Q..________________........................Q",
+     "Q..________________....HHHHHsssHHHHHHssHHHHQ",
      "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
      "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
      "Q............................,,,...........Q",
-     "Q............................,,,...........Q",
-     "Q.....Q.................Q....,,,........Q..Q",
+     "Q............................,,,........Q..Q",
+     "Q.....Q.................Q....,,,.HHHssHHHHHQ",
      "Q..*.........................,,,...........Q",
      "Q::::::::::::::::::::::::::::,,,:::::::::::Q",
      "Q:Q:::::::::Q::::::::::::::::,,,:::::::::*:Q",
@@ -2878,6 +2887,7 @@
      "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
     ],
     "c19": {
+     "theme": "rio",
      "stations": [
       {
        "at": [
@@ -3101,8 +3111,8 @@
        ],
        "id": "planter",
        "at": [
-        35,
-        12
+        36,
+        10
        ]
       },
       {
@@ -3353,33 +3363,49 @@
      "Q.....XXXXXXX...............XXXXX..........Q",
      "Q...........................XXXXX......G...Q",
      "Q.......................XXX................Q",
-     "Q.Q.....................................Q..Q",
+     "Q.Q...................HHHHssHHHHHHHHHssHQ..Q",
      "Q..........................................Q",
      "Q,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Q",
      "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Q",
      "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Q",
      "Q....Q...............................Q...*.Q",
-     "QEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEQ",
-     "Q~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~Q",
-     "Q~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~Q",
-     "Q~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~Q",
-     "Q~~~~~~~~XXXXXXXXXXX~~~~~~~~~~~~~~~~~~~~~~~Q",
-     "Q~~~~~~~~XXXXXXXXXXX~~~~~~~~~~~~~~~~~~~~~~~Q",
-     "Q~~~~~~~~XXXXXXXXXXX~~~~~~~~~~~~~~~~~~~~~~~Q",
-     "Q~~~~~~~~XXXXXXXXXXX~~~~~~~~~~~~~~~~~~~~~~~Q",
-     "Q~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~Q",
-     "Q~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~Q",
-     "QEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEQ",
-     "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ",
-     "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ",
+     "QEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEvvEEEEEEEEEEQ",
+     "Q~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~vv~~~~~~~~~~Q",
+     "Q~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~vv~~~~~~~~~~Q",
+     "Q~~~~~~~~XXXXXXXXXXX~~~~~~~~~~~vv~~~~~~~~~~Q",
+     "Q~~~~~~~~XXXXXXXXXXX~~~~~~~~~~~vv~~~~~~~~~~Q",
+     "Q~~~~~~~~XXXXXXXXXXX~~~~~~~~~~~vv~~~~~~~~~~Q",
+     "Q~~~~~~~~XXXXXXXXXXX~~~~~~~~~~~vv~~~~~~~~~~Q",
+     "QEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEvvEEEEEEEEEEQ",
+     "Q..........................................Q",
+     "Q..Q.............XXXXX.....Q...............Q",
+     "Q......XXX.......XXXXX...............XXX...Q",
+     "Q.............Q..XXXXX...................Q.Q",
+     "Q..........................................Q",
      "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ"
     ],
     "c19": {
+     "theme": "panama",
      "decor": [
+      [
+       "c19_spoil",
+       8,
+       26
+      ],
+      [
+       "c19_spoil",
+       38,
+       26
+      ],
+      [
+       "c19_shovel",
+       19,
+       27
+      ],
       [
        "c19_steamer",
        14,
-       23
+       22
       ],
       [
        "c19_office",
