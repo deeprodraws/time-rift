@@ -1,0 +1,9632 @@
+{
+ "id": "ch22-world-war-one",
+ "title": "Chapter 22: Descent into the Abyss: World War I and the Crisis of the European Global Order",
+ "boss": {
+  "name": "The Endless Stalemate",
+  "hp": 2400,
+  "sprite": "c22_stalemate",
+  "bullets": {
+   "rain": "c22_b_shell",
+   "side": "c22_b_wire",
+   "aimed": "c22_b_shot",
+   "fan": "c22_b_gas"
+  }
+ },
+ "storyMusic": "story",
+ "vocab": [
+  {
+   "term": "Franz Ferdinand",
+   "definition": "Austro-Hungarian heir whose assassination started the war"
+  },
+  {
+   "term": "Sarajevo",
+   "definition": "Bosnian city where the Archduke was shot in 1914"
+  },
+  {
+   "term": "Triple Entente",
+   "definition": "Alliance of Britain, France and Russia"
+  },
+  {
+   "term": "Central Powers",
+   "definition": "Alliance of Germany, Austria-Hungary and later the Ottomans"
+  },
+  {
+   "term": "Jingoism",
+   "definition": "Warlike nationalism popular before the war"
+  },
+  {
+   "term": "Western Front",
+   "definition": "Trench line from Belgium to Switzerland"
+  },
+  {
+   "term": "Eastern Front",
+   "definition": "Most mobile front, where the tsar's armies broke"
+  },
+  {
+   "term": "Nicholas II",
+   "definition": "Russian tsar overthrown by revolution in 1917"
+  },
+  {
+   "term": "Total war",
+   "definition": "War that draws in whole societies, not just armies"
+  },
+  {
+   "term": "Gallipoli",
+   "definition": "Turkish victory over Australians and New Zealanders in 1915"
+  },
+  {
+   "term": "Armenian genocide",
+   "definition": "1915 assault in which up to a million Armenians died"
+  },
+  {
+   "term": "Georges Clemenceau",
+   "definition": "French premier who wanted heavy German payments"
+  },
+  {
+   "term": "David Lloyd George",
+   "definition": "British prime minister during the war and peace talks"
+  },
+  {
+   "term": "Self-determination",
+   "definition": "Right of a people to choose its own government"
+  },
+  {
+   "term": "League of Nations",
+   "definition": "Peace organization made by the Versailles Treaty"
+  },
+  {
+   "term": "National Congress Party",
+   "definition": "Led India's movement for independence"
+  },
+  {
+   "term": "B. G. Tilak",
+   "definition": "Built Indian nationalism on appeals to Hindu religion"
+  },
+  {
+   "term": "Satyagraha",
+   "definition": "Gandhi's truth-force, strong but nonviolent protest"
+  },
+  {
+   "term": "Rowlatt Act",
+   "definition": "1919 law that cut Indian rights such as a free press"
+  },
+  {
+   "term": "Dinshawai incident",
+   "definition": "1906 clash that led to harsh British reprisals in Egypt"
+  },
+  {
+   "term": "Effendi",
+   "definition": "Egypt's business and professional families"
+  },
+  {
+   "term": "Ayan",
+   "definition": "Great landlords of rural Egypt"
+  },
+  {
+   "term": "Wafd Party",
+   "definition": "Egyptian nationalist party born of a refused delegation"
+  },
+  {
+   "term": "Sa'd Zaghlul",
+   "definition": "Leader of Egypt's Wafd Party"
+  },
+  {
+   "term": "Ataturk",
+   "definition": "Leader who built the Turkish republic"
+  },
+  {
+   "term": "Mandates",
+   "definition": "Lands Britain and France ruled under the League"
+  },
+  {
+   "term": "Balfour Declaration",
+   "definition": "1917 British support for a Jewish homeland in Palestine"
+  },
+  {
+   "term": "Zionism",
+   "definition": "Movement for Jews to return to a Middle Eastern homeland"
+  },
+  {
+   "term": "Theodor Herzl",
+   "definition": "Founded the World Zionist Organization"
+  },
+  {
+   "term": "Négritude",
+   "definition": "Literary movement that celebrated African culture"
+  },
+  {
+   "term": "W. E. B. Du Bois",
+   "definition": "African American thinker who inspired African nationalists"
+  }
+ ],
+ "timeline": [
+  {
+   "event": "Congress Party formed",
+   "year": 1885
+  },
+  {
+   "event": "World Zionist Organization",
+   "year": 1897
+  },
+  {
+   "event": "Dinshawai incident",
+   "year": 1906
+  },
+  {
+   "event": "Morley-Minto reforms",
+   "year": 1909
+  },
+  {
+   "event": "World War I begins",
+   "year": 1914
+  },
+  {
+   "event": "Italy joins the Entente",
+   "year": 1915
+  },
+  {
+   "event": "United States enters the war",
+   "year": 1917
+  },
+  {
+   "event": "Armistice",
+   "year": 1918
+  },
+  {
+   "event": "Egypt rises in revolt",
+   "year": 1919
+  },
+  {
+   "event": "Egypt wins partial independence",
+   "year": 1922
+  },
+  {
+   "event": "Turkish republic",
+   "year": 1923
+  }
+ ],
+ "regions": [
+  {
+   "term": "Sarajevo",
+   "region": "Balkans"
+  },
+  {
+   "term": "Gavrilo Princip",
+   "region": "Balkans"
+  },
+  {
+   "term": "Marne River",
+   "region": "Western Europe"
+  },
+  {
+   "term": "Versailles",
+   "region": "Western Europe"
+  },
+  {
+   "term": "Satyagraha",
+   "region": "India"
+  },
+  {
+   "term": "Rowlatt Act",
+   "region": "India"
+  },
+  {
+   "term": "B. G. Tilak",
+   "region": "India"
+  },
+  {
+   "term": "Wafd Party",
+   "region": "Egypt"
+  },
+  {
+   "term": "Dinshawai",
+   "region": "Egypt"
+  },
+  {
+   "term": "Suez Canal",
+   "region": "Egypt"
+  },
+  {
+   "term": "Gallipoli",
+   "region": "Turkey"
+  },
+  {
+   "term": "Ataturk",
+   "region": "Turkey"
+  },
+  {
+   "term": "Sharif of Mecca",
+   "region": "Arabia"
+  },
+  {
+   "term": "Senghor",
+   "region": "West Africa"
+  }
+ ],
+ "causeEffect": [
+  {
+   "cause": "Germany built a navy to rival Britain",
+   "effect": "Britain moved closer to France and Russia"
+  },
+  {
+   "cause": "Russia vowed to support Serbia",
+   "effect": "The alliances turned a Balkan quarrel into a great war"
+  },
+  {
+   "cause": "Germany planned to strike France through Belgium",
+   "effect": "Britain entered the war"
+  },
+  {
+   "cause": "Machine guns and artillery favored defense",
+   "effect": "The Western Front became a stalemate"
+  },
+  {
+   "cause": "Germany resumed unrestricted submarine warfare",
+   "effect": "The United States entered in 1917"
+  },
+  {
+   "cause": "Men left factories to fight",
+   "effect": "Women took industrial jobs in great numbers"
+  },
+  {
+   "cause": "Germany had no say in the treaty",
+   "effect": "Germans set out to reverse it"
+  },
+  {
+   "cause": "Britain broke wartime promises to India",
+   "effect": "Gandhi led mass nonviolent protest"
+  },
+  {
+   "cause": "Egyptian delegates were barred from Versailles",
+   "effect": "Mass revolt broke out in 1919"
+  },
+  {
+   "cause": "Britain promised Palestine to two peoples",
+   "effect": "Hostility grew between Arabs and Zionists"
+  }
+ ],
+ "cutscenes": {
+  "intro": [
+   {
+    "bg": "city",
+    "actors": [
+     {
+      "sprite": "c22_student",
+      "x": 200,
+      "id": "stu"
+     },
+     {
+      "sprite": "c22_editor",
+      "x": 280,
+      "id": "ed",
+      "flip": true
+     }
+    ],
+    "lines": [
+     {
+      "text": "Europe has split into two armed camps, rivals in colonies, warships and armies."
+     },
+     {
+      "text": "Then a shot in Sarajevo kills the heir to the Austro-Hungarian throne."
+     }
+    ],
+    "cam": {
+     "from": [
+      190,
+      104,
+      1.2
+     ],
+     "to": [
+      290,
+      104,
+      1.2
+     ],
+     "dur": 8500
+    },
+    "time": "smoke",
+    "title": "Descent into the Abyss",
+    "sub": "Sarajevo, July 1914"
+   },
+   {
+    "bg": "storm",
+    "actors": [
+     {
+      "sprite": "c22_german",
+      "x": 190,
+      "id": "g"
+     },
+     {
+      "sprite": "c22_french",
+      "x": 290,
+      "id": "f",
+      "flip": true
+     }
+    ],
+    "lines": [
+     {
+      "text": "One power mobilizes, then another. Within weeks the great powers and their empires are at war."
+     }
+    ],
+    "cam": {
+     "from": [
+      190,
+      104,
+      1.2
+     ],
+     "to": [
+      290,
+      104,
+      1.2
+     ],
+     "dur": 8500
+    },
+    "time": "dark",
+    "cut": "wipe",
+    "title": "The alliances lock",
+    "sub": "August 1914",
+    "props": [
+     {
+      "kind": "cannon",
+      "x": 130
+     },
+     {
+      "kind": "cannon",
+      "x": 350,
+      "flip": true
+     }
+    ]
+   },
+   {
+    "bg": "battle",
+    "actors": [
+     {
+      "sprite": "c22_sergeant",
+      "x": 210,
+      "id": "s"
+     },
+     {
+      "sprite": "c22_african",
+      "x": 270,
+      "id": "a",
+      "flip": true
+     }
+    ],
+    "lines": [
+     {
+      "text": "Most expected a short war. Instead millions dig into the mud."
+     },
+     {
+      "text": "Above the wire a rift tears open, and the heroes fall into the trenches of time.",
+      "do": [
+       {
+        "at": 0,
+        "do": "flash",
+        "color": 13220095
+       }
+      ]
+     }
+    ],
+    "cam": {
+     "from": [
+      190,
+      104,
+      1.2
+     ],
+     "to": [
+      290,
+      104,
+      1.2
+     ],
+     "dur": 8500
+    },
+    "time": "smoke",
+    "cut": "wipe",
+    "title": "Stalemate",
+    "sub": "The Western Front"
+   }
+  ],
+  "outro": [
+   {
+    "bg": "desert",
+    "actors": [
+     {
+      "sprite": "c22_gandhi",
+      "x": 200,
+      "id": "gan"
+     },
+     {
+      "sprite": "c22_hamida",
+      "x": 250,
+      "id": "ham"
+     },
+     {
+      "sprite": "c22_zaghlul",
+      "x": 300,
+      "id": "zag",
+      "flip": true
+     }
+    ],
+    "lines": [
+     {
+      "text": "The war drained Europe and lifted the United States and Japan."
+     },
+     {
+      "text": "The winners kept their empires for now, but the fight to end them had gathered strength."
+     }
+    ],
+    "cam": {
+     "from": [
+      190,
+      104,
+      1.2
+     ],
+     "to": [
+      290,
+      104,
+      1.2
+     ],
+     "dur": 8500
+    },
+    "time": "dusk",
+    "title": "A world shaken",
+    "sub": "Europe's grip begins to slip"
+   },
+   {
+    "bg": "seanight",
+    "weather": "stars",
+    "cam": {
+     "from": [
+      240,
+      100,
+      1.1
+     ],
+     "to": [
+      240,
+      90,
+      1.25
+     ],
+     "dur": 4000
+    },
+    "props": [
+     {
+      "kind": "rift",
+      "x": 240,
+      "id": "rift",
+      "y": 82,
+      "open": true
+     }
+    ],
+    "actors": [
+     {
+      "sprite": "hero_knight",
+      "x": 150,
+      "hidden": false
+     },
+     {
+      "sprite": "hero_archer",
+      "x": 210,
+      "hidden": false
+     },
+     {
+      "sprite": "hero_mage",
+      "x": 270,
+      "hidden": false,
+      "flip": true
+     },
+     {
+      "sprite": "hero_healer",
+      "x": 330,
+      "hidden": false,
+      "flip": true
+     }
+    ],
+    "beats": [
+     {
+      "at": 900,
+      "do": "hop",
+      "who": "hero*"
+     },
+     {
+      "at": 1300,
+      "do": "rift",
+      "prop": "rift",
+      "close": true
+     },
+     {
+      "at": 2400,
+      "do": "flash",
+      "color": 13220095
+     }
+    ],
+    "lines": [
+     {
+      "text": "The rift closes over the Nile. Many of those promises are still waiting."
+     }
+    ]
+   }
+  ]
+ },
+ "world": {
+  "name": "World War I",
+  "start": "sarajevo",
+  "shardsNeeded": 18,
+  "zoom": 1.5,
+  "music": "europe",
+  "gateAt": "the south-east corner of Cairo",
+  "module": "chapters/ch22/mod.js",
+  "intro": "Find 18 time shards to open the rift. Start with the newspaper editor. Follow the gold arrow. Press J for your journal.",
+  "quests": [
+   {
+    "id": "sar",
+    "title": "The Spark",
+    "steps": [
+     {
+      "text": "Meet the newspaper editor",
+      "done": "c22_ed_met"
+     },
+     {
+      "text": "Hear 3 pressures building up",
+      "done": "c22_causes>=3"
+     },
+     {
+      "text": "Sort the alliances with the diplomat",
+      "done": "sides_played"
+     },
+     {
+      "text": "Return to the editor",
+      "done": "c22_news_job"
+     },
+     {
+      "text": "Carry 3 news bundles to the train",
+      "done": "c22_news_done"
+     },
+     {
+      "text": "Report to the editor",
+      "done": "c22_sar_done"
+     }
+    ]
+   },
+   {
+    "id": "front",
+    "title": "The Trench Line",
+    "steps": [
+     {
+      "text": "Meet the British sergeant",
+      "done": "c22_wf_met"
+     },
+     {
+      "text": "Carry 3 crates to the dugout",
+      "done": "c22_supply_done"
+     },
+     {
+      "text": "Run messages for the French runner",
+      "done": "trench_played"
+     },
+     {
+      "text": "Report to the sergeant",
+      "done": "c22_wf_done"
+     }
+    ],
+    "start": "c22_sar_done"
+   },
+   {
+    "id": "home",
+    "title": "Total War",
+    "steps": [
+     {
+      "text": "Meet the munitions worker",
+      "done": "c22_home_met"
+     },
+     {
+      "text": "Load 3 shells on the wagon",
+      "done": "c22_shell_done"
+     },
+     {
+      "text": "Take the censor's stamp",
+      "done": "home_played"
+     },
+     {
+      "text": "Return to the munitions worker",
+      "done": "c22_home_done"
+     }
+    ],
+    "start": "c22_wf_done"
+   },
+   {
+    "id": "paris",
+    "title": "A Peace That Failed",
+    "steps": [
+     {
+      "text": "Meet the conference clerk",
+      "done": "c22_paris_met"
+     },
+     {
+      "text": "Hear the big three",
+      "done": "c22_three>=3"
+     },
+     {
+      "text": "Sort the clerk's files",
+      "done": "peace_played"
+     },
+     {
+      "text": "Hear 3 who were turned away",
+      "done": "c22_pet>=3"
+     },
+     {
+      "text": "Report to the clerk",
+      "done": "c22_paris_done"
+     }
+    ],
+    "start": "c22_home_done"
+   },
+   {
+    "id": "india",
+    "title": "Truth-Force",
+    "steps": [
+     {
+      "text": "Meet Gandhi",
+      "done": "c22_gandhi_met"
+     },
+     {
+      "text": "Carry 3 bundles of homespun",
+      "done": "c22_cloth_done"
+     },
+     {
+      "text": "Lead the march",
+      "done": "raj_played"
+     },
+     {
+      "text": "Return to Gandhi",
+      "done": "c22_raj_done"
+     }
+    ],
+    "start": "c22_paris_done"
+   },
+   {
+    "id": "egypt",
+    "title": "The Nile Rises",
+    "steps": [
+     {
+      "text": "Meet Hamida Khalil",
+      "done": "c22_cairo_met"
+     },
+     {
+      "text": "Hear 3 grievances",
+      "done": "c22_griev>=3"
+     },
+     {
+      "text": "Help Sa'd Zaghlul",
+      "done": "nile_played"
+     },
+     {
+      "text": "Return to Hamida",
+      "done": "c22_cairo_done"
+     }
+    ],
+    "start": "c22_raj_done"
+   },
+   {
+    "id": "rift",
+    "title": "Out of the Abyss",
+    "steps": [
+     {
+      "text": "Collect 18 time shards",
+      "done": "shards>=18"
+     },
+     {
+      "text": "Enter the rift in Cairo",
+      "done": "never"
+     }
+    ],
+    "start": "c22_ed_met"
+   }
+  ],
+  "areas": {
+   "sarajevo": {
+    "name": "Sarajevo, July 1914",
+    "sub": "A shot in the Balkans",
+    "scrolls": [
+     "The Balkans were a knot of peoples and rival states. Russia backed Serbia against the advance of Austria-Hungary.",
+     "Italy was a shaky partner of Germany and Austria. It claimed lands Austria held, and in 1915 it joined the other side.",
+     "Many leaders expected a short war, and some thought it would settle old quarrels for good."
+    ],
+    "exits": {
+     "p": {
+      "to": "front",
+      "at": "x",
+      "travel": "West across Europe to France...\n\nThe Western Front, two years later.",
+      "if": [
+       "c22_sar_done"
+      ],
+      "locked": "The editor still needs your help."
+     }
+    },
+    "map": [
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "X........................................X",
+     "X.*.......XXXX...............XXXXX.....*.X",
+     "X.........XXXX...............XXXXX.......X",
+     "X..XXXXXX.XXXX..XXXXXXXXXXX..XXXXX..XXX..X",
+     "X..XXXXXX.XXXX..XXXXXXXXXXX.........XXX..X",
+     "X...............XXXXXXXXXXX..............X",
+     "X...............XXXXXXXXXXX..............p",
+     "X..............,,,,,,,,,,,,,.............p",
+     "X..XXXX...XXXX.,,,,,,,,,,,,,..XXXXXX.....X",
+     "X..XXXX...XXXX.,,,,,,,,,,,,,..XXXXXX.....X",
+     "X..............,,,,,,@,,,,,,.........XXX.X",
+     "X.............X,,,,,,,,,,,,X.............X",
+     "X::::::::::::::::::::::::::::::::::::::::X",
+     "X::::::::::::::::::::::::::::::::::::::::X",
+     "~~~~~~~~XvvvX~~~~~~~~~~~~~~~~XvvvX~~~~~~~~",
+     "~~~~~~~~XvvvX~~~~~~~~~~~~~~~~XvvvX~~~~~~~~",
+     "~~~~~~~~XvvvX~~~~~~~~~~~~~~~~XvvvX~~~~~~~~",
+     "~~~~~~~~XvvvX~~~~~~~~~~~~~~~~XvvvX~~~~~~~~",
+     "~~~~~~~~XvvvX~~~~~~~~~~~~~~~~XvvvX~~~~~~~~",
+     "X::::::::::::::::::::::::::::::::::::::::X",
+     "X::::::::::::::::::::::::::::::::::::::::X",
+     "X...XXXXXXXXX...........XXXXX..XXXXX.....X",
+     "X...XXXXXXXXX...........XXXXX..XXXXX...*.X",
+     "X...XXXXXXXXX...........XXXXX..XXXXX.....X",
+     "X...XXXXXXXXX............................X",
+     "XrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+    ],
+    "c22": {
+     "walls": [
+      [
+       "rail",
+       8,
+       15,
+       1,
+       5
+      ],
+      [
+       "rail",
+       12,
+       15,
+       1,
+       5
+      ],
+      [
+       "rail",
+       29,
+       15,
+       1,
+       5
+      ],
+      [
+       "rail",
+       33,
+       15,
+       1,
+       5
+      ],
+      [
+       "stone",
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       2,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       3,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       4,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       5,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       6,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       7,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       8,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       9,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       10,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       11,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       12,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       13,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       14,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       15,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       16,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       17,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       18,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       19,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       20,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       21,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       22,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       23,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       24,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       25,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       26,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       27,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       28,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       29,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       30,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       31,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       32,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       33,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       34,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       35,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       36,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       37,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       38,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       39,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       40,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       41,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       "stone",
+       41,
+       1,
+       1,
+       1
+      ],
+      [
+       "stone",
+       0,
+       2,
+       1,
+       1
+      ],
+      [
+       "stone",
+       41,
+       2,
+       1,
+       1
+      ],
+      [
+       "stone",
+       0,
+       3,
+       1,
+       1
+      ],
+      [
+       "stone",
+       41,
+       3,
+       1,
+       1
+      ],
+      [
+       "stone",
+       0,
+       4,
+       1,
+       1
+      ],
+      [
+       "stone",
+       41,
+       4,
+       1,
+       1
+      ],
+      [
+       "stone",
+       0,
+       5,
+       1,
+       1
+      ],
+      [
+       "stone",
+       41,
+       5,
+       1,
+       1
+      ],
+      [
+       "stone",
+       0,
+       6,
+       1,
+       1
+      ],
+      [
+       "stone",
+       41,
+       6,
+       1,
+       1
+      ],
+      [
+       "stone",
+       0,
+       7,
+       1,
+       1
+      ],
+      [
+       "stone",
+       0,
+       8,
+       1,
+       1
+      ],
+      [
+       "stone",
+       0,
+       9,
+       1,
+       1
+      ],
+      [
+       "stone",
+       41,
+       9,
+       1,
+       1
+      ],
+      [
+       "stone",
+       0,
+       10,
+       1,
+       1
+      ],
+      [
+       "stone",
+       41,
+       10,
+       1,
+       1
+      ],
+      [
+       "stone",
+       0,
+       11,
+       1,
+       1
+      ],
+      [
+       "stone",
+       41,
+       11,
+       1,
+       1
+      ],
+      [
+       "stone",
+       0,
+       12,
+       1,
+       1
+      ],
+      [
+       "stone",
+       41,
+       12,
+       1,
+       1
+      ],
+      [
+       "stone",
+       0,
+       13,
+       1,
+       1
+      ],
+      [
+       "stone",
+       41,
+       13,
+       1,
+       1
+      ],
+      [
+       "stone",
+       0,
+       14,
+       1,
+       1
+      ],
+      [
+       "stone",
+       41,
+       14,
+       1,
+       1
+      ],
+      [
+       "stone",
+       0,
+       20,
+       1,
+       1
+      ],
+      [
+       "stone",
+       41,
+       20,
+       1,
+       1
+      ],
+      [
+       "stone",
+       0,
+       21,
+       1,
+       1
+      ],
+      [
+       "stone",
+       41,
+       21,
+       1,
+       1
+      ],
+      [
+       "stone",
+       0,
+       22,
+       1,
+       1
+      ],
+      [
+       "stone",
+       41,
+       22,
+       1,
+       1
+      ],
+      [
+       "stone",
+       0,
+       23,
+       1,
+       1
+      ],
+      [
+       "stone",
+       41,
+       23,
+       1,
+       1
+      ],
+      [
+       "stone",
+       0,
+       24,
+       1,
+       1
+      ],
+      [
+       "stone",
+       41,
+       24,
+       1,
+       1
+      ],
+      [
+       "stone",
+       0,
+       25,
+       1,
+       1
+      ],
+      [
+       "stone",
+       41,
+       25,
+       1,
+       1
+      ],
+      [
+       "stone",
+       0,
+       26,
+       1,
+       1
+      ],
+      [
+       "stone",
+       41,
+       26,
+       1,
+       1
+      ],
+      [
+       "stone",
+       0,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       1,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       2,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       3,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       4,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       5,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       6,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       7,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       8,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       9,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       10,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       11,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       12,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       13,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       14,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       15,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       16,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       17,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       18,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       19,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       20,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       21,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       22,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       23,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       24,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       25,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       26,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       27,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       28,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       29,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       30,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       31,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       32,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       33,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       34,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       35,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       36,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       37,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       38,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       39,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       40,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       41,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       3,
+       4,
+       6,
+       2
+      ],
+      [
+       "stone",
+       10,
+       2,
+       4,
+       4
+      ],
+      [
+       "stone",
+       29,
+       2,
+       5,
+       3
+      ],
+      [
+       "stone",
+       36,
+       4,
+       3,
+       2
+      ],
+      [
+       "stone",
+       3,
+       9,
+       4,
+       2
+      ],
+      [
+       "stone",
+       10,
+       9,
+       4,
+       2
+      ],
+      [
+       "stone",
+       30,
+       9,
+       6,
+       2
+      ],
+      [
+       "stone",
+       37,
+       11,
+       3,
+       1
+      ]
+     ],
+     "decor": [
+      [
+       "c22_hall",
+       21,
+       7
+      ],
+      [
+       "c22_station",
+       8,
+       25
+      ],
+      [
+       "c22_house",
+       26,
+       24
+      ],
+      [
+       "c22_house2",
+       33,
+       24
+      ],
+      [
+       "c22_lamp",
+       14,
+       12
+      ],
+      [
+       "c22_lamp",
+       27,
+       12
+      ],
+      [
+       "c22_cobble",
+       4,
+       7,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_cobble",
+       17,
+       4,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_cobble",
+       27,
+       7,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_cobble",
+       20,
+       23,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_cobble",
+       36,
+       9,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_papers",
+       20,
+       11,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_papers",
+       13,
+       21,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_papers",
+       33,
+       13,
+       {
+        "flat": true
+       }
+      ]
+     ],
+     "moving": [
+      [
+       "flag",
+       16,
+       8
+      ],
+      [
+       "flag",
+       27,
+       8
+      ],
+      [
+       "crowd",
+       2,
+       13,
+       [
+        "c22_student",
+        7
+       ]
+      ],
+      [
+       "crowd",
+       39,
+       21,
+       [
+        "c22_clerk",
+        34
+       ]
+      ],
+      [
+       "crowd",
+       14,
+       14,
+       [
+        "c22_worker",
+        27
+       ]
+      ]
+     ],
+     "stations": [
+      {
+       "at": [
+        15,
+        25
+       ],
+       "name": "the news train",
+       "id": "train"
+      }
+     ],
+     "people": [
+      {
+       "name": "Newspaper Editor",
+       "sprite": "c22_editor",
+       "talk": [
+        {
+         "lines": [
+          "Sarajevo, July 1914. A Serbian nationalist, Gavrilo Princip, has shot Archduke Franz Ferdinand and his wife.",
+          "He was heir to the Austro-Hungarian throne. But one shot needs dry wood to start a fire.",
+          "Ask the admiral, the worker and the colonial clerk what has been piling up."
+         ],
+         "if": [
+          "!c22_ed_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c22_ed_met"
+          ],
+          "note": "In July 1914 Gavrilo Princip, a Serbian nationalist, assassinated Archduke Franz Ferdinand, heir to the Austro-Hungarian throne, and his wife in Sarajevo."
+         }
+        },
+        {
+         "lines": [
+          "Now you know the dry wood. The old diplomat can show you who stands with whom."
+         ],
+         "if": [
+          "c22_causes>=3",
+          "!sides_played"
+         ],
+         "mark": true
+        },
+        {
+         "lines": [
+          "Two camps, and both armed. My papers must get on the train. Take three bundles from the newsboy."
+         ],
+         "if": [
+          "sides_played",
+          "!c22_news_job"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c22_news_job"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "All aboard with the news. Russia backs Serbia, Germany must mobilize, and Europe is locked into war.",
+          "Take this glowing stone. It landed in my ink pot."
+         ],
+         "if": [
+          "c22_news_done",
+          "!c22_sar_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c22_sar_done"
+          ],
+          "note": "Russia vowed to support Serbia against Austria. For Germany mobilization meant war: its plan struck France first through neutral Belgium, and Britain then entered.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "Hear all three first: the admiral, the worker and the clerk."
+         ],
+         "if": [
+          "c22_ed_met"
+         ]
+        },
+        {
+         "lines": [
+          "Three bundles to the train at the station, across the river."
+         ],
+         "if": [
+          "c22_news_job",
+          "!c22_news_done"
+         ]
+        },
+        {
+         "lines": [
+          "East of here the war has dug itself into the ground. Go carefully."
+         ]
+        }
+       ],
+       "id": "editor",
+       "at": [
+        18,
+        11
+       ]
+      },
+      {
+       "name": "Old Admiral",
+       "sprite": "c22_admiral",
+       "talk": [
+        {
+         "lines": [
+          "Germany built a navy to challenge British rule of the seas. Britain answered with giant ships like the Dreadnought.",
+          "The greatest arms race in history. Armies grew too."
+         ],
+         "if": [
+          "c22_ed_met",
+          "!seen_admiral"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_admiral"
+          ],
+          "add": {
+           "c22_causes": 1
+          },
+          "note": "An arms race, above all the naval rivalry between Germany and Britain (the Dreadnought of 1906), pushed Europe toward war and ended hopes of arms limits."
+         }
+        },
+        {
+         "lines": [
+          "Ships, guns, bigger armies. Somebody was bound to want to use them."
+         ]
+        }
+       ],
+       "id": "admiral",
+       "at": [
+        6,
+        13
+       ]
+      },
+      {
+       "name": "Striking Worker",
+       "sprite": "c22_worker",
+       "talk": [
+        {
+         "lines": [
+          "Strikes, unions, socialist votes. The bosses are nervous.",
+          "So leaders wave the flag and point at foreign enemies, to stop us looking at troubles at home."
+         ],
+         "if": [
+          "c22_ed_met",
+          "!seen_worker"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_worker"
+          ],
+          "add": {
+           "c22_causes": 1
+          },
+          "note": "Labor unrest worried the ruling classes. They used quarrels with rival powers to distract people from problems at home, and arms spending gave jobs and profits."
+         }
+        },
+        {
+         "lines": [
+          "Funny how there is always money for a new battleship."
+         ]
+        }
+       ],
+       "id": "worker",
+       "at": [
+        37,
+        13
+       ]
+      },
+      {
+       "name": "Colonial Clerk",
+       "sprite": "c22_clerk",
+       "talk": [
+        {
+         "lines": [
+          "A great power must have colonies, they say. But by 1900 most of the land was taken.",
+          "So France and Germany quarreled over Morocco, twice. Germany had to be bought off."
+         ],
+         "if": [
+          "c22_ed_met",
+          "!seen_clerk"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_clerk"
+          ],
+          "add": {
+           "c22_causes": 1
+          },
+          "note": "Colonial rivalry raised tensions. Germany twice threatened war over French moves into Morocco, and jingoism, warlike nationalism, spread among ordinary people."
+         }
+        },
+        {
+         "lines": [
+          "Loud, warlike national pride. We call it jingoism."
+         ]
+        }
+       ],
+       "id": "clerk",
+       "at": [
+        29,
+        12
+       ]
+      },
+      {
+       "name": "Old Diplomat",
+       "sprite": "c22_diplomat",
+       "talk": [
+        {
+         "lines": [
+          "Since the 1890s two alliances have grown. France wants back Alsace and Lorraine, lost in 1870.",
+          "Put each friend in the right camp for me."
+         ],
+         "if": [
+          "c22_causes>=3",
+          "!sides_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:sides"
+         }
+        },
+        {
+         "lines": [
+          "Austria holds a blank check from the kaiser. Serbia cannot accept its demands."
+         ],
+         "if": [
+          "sides_played"
+         ]
+        },
+        {
+         "lines": [
+          "Come back when you have heard what is piling up in this town."
+         ]
+        }
+       ],
+       "id": "diplomat",
+       "at": [
+        25,
+        9
+       ]
+      },
+      {
+       "name": "Newsboy",
+       "sprite": "c22_student",
+       "talk": [
+        {
+         "lines": [
+          "Here, one bundle. The station is over the river. Mind the bridge!"
+         ],
+         "if": [
+          "c22_news_job",
+          "!c22_news_done",
+          "!carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:news"
+         }
+        },
+        {
+         "lines": [
+          "Get that one where it belongs first."
+         ],
+         "if": [
+          "carrying"
+         ]
+        },
+        {
+         "lines": [
+          "Test me! What do the words of the war mean? Get it right and I will give you my lucky stone."
+         ],
+         "if": [
+          "c22_ed_met",
+          "!c22_q1"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "vocab",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Correct! A deal is a deal."
+           ],
+           "do": {
+            "set": [
+             "c22_q1"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Not quite. Ask me again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Extra! Extra! Some say a war would sort out all the quarrels. I doubt it."
+         ]
+        }
+       ],
+       "id": "student",
+       "at": [
+        17,
+        23
+       ]
+      }
+     ]
+    },
+    "clouds": false
+   },
+   "front": {
+    "name": "Western Front, 1916",
+    "sub": "Trenches from Belgium to Switzerland",
+    "ambient": "rain",
+    "scrolls": [
+     "Machine guns, heavy artillery, barbed wire and poison gas made attack deadly and favored the defender.",
+     "War spread to the Middle East, West and East Africa, the oceans, China and the Pacific.",
+     "Britain's navy blockaded the Central Powers. At Jutland in 1916 the German fleet was driven back into port."
+    ],
+    "exits": {
+     "x": {
+      "to": "sarajevo",
+      "at": "p",
+      "travel": "Back to the Balkans...\n\nSarajevo."
+     },
+     "p": {
+      "to": "home",
+      "at": "x",
+      "travel": "Across the Channel...\n\nA British factory town, 1917.",
+      "if": [
+       "c22_wf_done"
+      ],
+      "locked": "The sergeant is not done with you."
+     }
+    },
+    "map": [
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "X::::::::::::::::::::::::::::::::::::::::::X",
+     "X:*:::::::::::::::X::::::::::::::::::::::*:X",
+     "X:::::XXXX:::::::::::::::::::::X:::::::::::X",
+     "X::::::::::::::::::::::::::::::::::XXXXXX::X",
+     "X::::X::::::::XXXXXXXX:::::::::::::::::::::X",
+     "X::::::::::::::::::::::::::::::::::::::::::X",
+     "X::XXXXXXX::::::::::::::::XXXXXX:::::::::::X",
+     "X:::::::::::X::::::::::::::::::::::::::X:::X",
+     "X::::::::::::::::::::::::::::::::::::::::::X",
+     "XXXXXXXXX...............XXXXXXXXXX...XXXXXXX",
+     "X.......X...............X..................X",
+     "X.......XXXXXXX...XXXXXXX..................X",
+     "X,,,,,,,,,,,,,,,,,,XXXXX,,,,,,,,,,,,,,,,,,,X",
+     "X,*,,,,,,,,,,,,,,,,XXXXX,,,,,,,,,,,,,,,,,,,X",
+     "X,,,,,,,,,,,,,,,,,,XXXXX,,,,,,,,,,,,,,,,,,,p",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X",
+     "XXXXXX...XXXXXX..............XXXXX...XXXXXXX",
+     "X.............XXXXXX...XXXXXX..............X",
+     "X..........................................X",
+     "X__________________________________________X",
+     "X__________________________________________X",
+     "x______________________________________XX__X",
+     "x............XX......XXXXX........XXXXX....X",
+     "X.XXX........XX......XXXXX........XXXXX....X",
+     "X..........................................X",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+    ],
+    "c22": {
+     "walls": [
+      [
+       "bags",
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       "bags",
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       "bags",
+       2,
+       0,
+       1,
+       1
+      ],
+      [
+       "bags",
+       3,
+       0,
+       1,
+       1
+      ],
+      [
+       "bags",
+       4,
+       0,
+       1,
+       1
+      ],
+      [
+       "bags",
+       5,
+       0,
+       1,
+       1
+      ],
+      [
+       "bags",
+       6,
+       0,
+       1,
+       1
+      ],
+      [
+       "bags",
+       7,
+       0,
+       1,
+       1
+      ],
+      [
+       "bags",
+       8,
+       0,
+       1,
+       1
+      ],
+      [
+       "bags",
+       9,
+       0,
+       1,
+       1
+      ],
+      [
+       "bags",
+       10,
+       0,
+       1,
+       1
+      ],
+      [
+       "bags",
+       11,
+       0,
+       1,
+       1
+      ],
+      [
+       "bags",
+       12,
+       0,
+       1,
+       1
+      ],
+      [
+       "bags",
+       13,
+       0,
+       1,
+       1
+      ],
+      [
+       "bags",
+       14,
+       0,
+       1,
+       1
+      ],
+      [
+       "bags",
+       15,
+       0,
+       1,
+       1
+      ],
+      [
+       "bags",
+       16,
+       0,
+       1,
+       1
+      ],
+      [
+       "bags",
+       17,
+       0,
+       1,
+       1
+      ],
+      [
+       "bags",
+       18,
+       0,
+       1,
+       1
+      ],
+      [
+       "bags",
+       19,
+       0,
+       1,
+       1
+      ],
+      [
+       "bags",
+       20,
+       0,
+       1,
+       1
+      ],
+      [
+       "bags",
+       21,
+       0,
+       1,
+       1
+      ],
+      [
+       "bags",
+       22,
+       0,
+       1,
+       1
+      ],
+      [
+       "bags",
+       23,
+       0,
+       1,
+       1
+      ],
+      [
+       "bags",
+       24,
+       0,
+       1,
+       1
+      ],
+      [
+       "bags",
+       25,
+       0,
+       1,
+       1
+      ],
+      [
+       "bags",
+       26,
+       0,
+       1,
+       1
+      ],
+      [
+       "bags",
+       27,
+       0,
+       1,
+       1
+      ],
+      [
+       "bags",
+       28,
+       0,
+       1,
+       1
+      ],
+      [
+       "bags",
+       29,
+       0,
+       1,
+       1
+      ],
+      [
+       "bags",
+       30,
+       0,
+       1,
+       1
+      ],
+      [
+       "bags",
+       31,
+       0,
+       1,
+       1
+      ],
+      [
+       "bags",
+       32,
+       0,
+       1,
+       1
+      ],
+      [
+       "bags",
+       33,
+       0,
+       1,
+       1
+      ],
+      [
+       "bags",
+       34,
+       0,
+       1,
+       1
+      ],
+      [
+       "bags",
+       35,
+       0,
+       1,
+       1
+      ],
+      [
+       "bags",
+       36,
+       0,
+       1,
+       1
+      ],
+      [
+       "bags",
+       37,
+       0,
+       1,
+       1
+      ],
+      [
+       "bags",
+       38,
+       0,
+       1,
+       1
+      ],
+      [
+       "bags",
+       39,
+       0,
+       1,
+       1
+      ],
+      [
+       "bags",
+       40,
+       0,
+       1,
+       1
+      ],
+      [
+       "bags",
+       41,
+       0,
+       1,
+       1
+      ],
+      [
+       "bags",
+       42,
+       0,
+       1,
+       1
+      ],
+      [
+       "bags",
+       43,
+       0,
+       1,
+       1
+      ],
+      [
+       "bags",
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       "bags",
+       43,
+       1,
+       1,
+       1
+      ],
+      [
+       "bags",
+       0,
+       2,
+       1,
+       1
+      ],
+      [
+       "bags",
+       43,
+       2,
+       1,
+       1
+      ],
+      [
+       "bags",
+       0,
+       3,
+       1,
+       1
+      ],
+      [
+       "bags",
+       43,
+       3,
+       1,
+       1
+      ],
+      [
+       "bags",
+       0,
+       4,
+       1,
+       1
+      ],
+      [
+       "bags",
+       43,
+       4,
+       1,
+       1
+      ],
+      [
+       "bags",
+       0,
+       5,
+       1,
+       1
+      ],
+      [
+       "bags",
+       43,
+       5,
+       1,
+       1
+      ],
+      [
+       "bags",
+       0,
+       6,
+       1,
+       1
+      ],
+      [
+       "bags",
+       43,
+       6,
+       1,
+       1
+      ],
+      [
+       "bags",
+       0,
+       7,
+       1,
+       1
+      ],
+      [
+       "bags",
+       43,
+       7,
+       1,
+       1
+      ],
+      [
+       "bags",
+       0,
+       8,
+       1,
+       1
+      ],
+      [
+       "bags",
+       43,
+       8,
+       1,
+       1
+      ],
+      [
+       "bags",
+       0,
+       9,
+       1,
+       1
+      ],
+      [
+       "bags",
+       43,
+       9,
+       1,
+       1
+      ],
+      [
+       "bags",
+       0,
+       10,
+       1,
+       1
+      ],
+      [
+       "bags",
+       43,
+       10,
+       1,
+       1
+      ],
+      [
+       "bags",
+       0,
+       11,
+       1,
+       1
+      ],
+      [
+       "bags",
+       43,
+       11,
+       1,
+       1
+      ],
+      [
+       "bags",
+       0,
+       12,
+       1,
+       1
+      ],
+      [
+       "bags",
+       43,
+       12,
+       1,
+       1
+      ],
+      [
+       "bags",
+       0,
+       13,
+       1,
+       1
+      ],
+      [
+       "bags",
+       43,
+       13,
+       1,
+       1
+      ],
+      [
+       "bags",
+       0,
+       14,
+       1,
+       1
+      ],
+      [
+       "bags",
+       43,
+       14,
+       1,
+       1
+      ],
+      [
+       "bags",
+       0,
+       15,
+       1,
+       1
+      ],
+      [
+       "bags",
+       0,
+       16,
+       1,
+       1
+      ],
+      [
+       "bags",
+       0,
+       17,
+       1,
+       1
+      ],
+      [
+       "bags",
+       43,
+       17,
+       1,
+       1
+      ],
+      [
+       "bags",
+       0,
+       18,
+       1,
+       1
+      ],
+      [
+       "bags",
+       43,
+       18,
+       1,
+       1
+      ],
+      [
+       "bags",
+       0,
+       19,
+       1,
+       1
+      ],
+      [
+       "bags",
+       43,
+       19,
+       1,
+       1
+      ],
+      [
+       "bags",
+       0,
+       20,
+       1,
+       1
+      ],
+      [
+       "bags",
+       43,
+       20,
+       1,
+       1
+      ],
+      [
+       "bags",
+       0,
+       21,
+       1,
+       1
+      ],
+      [
+       "bags",
+       43,
+       21,
+       1,
+       1
+      ],
+      [
+       "bags",
+       0,
+       22,
+       1,
+       1
+      ],
+      [
+       "bags",
+       43,
+       22,
+       1,
+       1
+      ],
+      [
+       "bags",
+       43,
+       23,
+       1,
+       1
+      ],
+      [
+       "bags",
+       43,
+       24,
+       1,
+       1
+      ],
+      [
+       "bags",
+       0,
+       25,
+       1,
+       1
+      ],
+      [
+       "bags",
+       43,
+       25,
+       1,
+       1
+      ],
+      [
+       "bags",
+       0,
+       26,
+       1,
+       1
+      ],
+      [
+       "bags",
+       43,
+       26,
+       1,
+       1
+      ],
+      [
+       "bags",
+       0,
+       27,
+       1,
+       1
+      ],
+      [
+       "bags",
+       1,
+       27,
+       1,
+       1
+      ],
+      [
+       "bags",
+       2,
+       27,
+       1,
+       1
+      ],
+      [
+       "bags",
+       3,
+       27,
+       1,
+       1
+      ],
+      [
+       "bags",
+       4,
+       27,
+       1,
+       1
+      ],
+      [
+       "bags",
+       5,
+       27,
+       1,
+       1
+      ],
+      [
+       "bags",
+       6,
+       27,
+       1,
+       1
+      ],
+      [
+       "bags",
+       7,
+       27,
+       1,
+       1
+      ],
+      [
+       "bags",
+       8,
+       27,
+       1,
+       1
+      ],
+      [
+       "bags",
+       9,
+       27,
+       1,
+       1
+      ],
+      [
+       "bags",
+       10,
+       27,
+       1,
+       1
+      ],
+      [
+       "bags",
+       11,
+       27,
+       1,
+       1
+      ],
+      [
+       "bags",
+       12,
+       27,
+       1,
+       1
+      ],
+      [
+       "bags",
+       13,
+       27,
+       1,
+       1
+      ],
+      [
+       "bags",
+       14,
+       27,
+       1,
+       1
+      ],
+      [
+       "bags",
+       15,
+       27,
+       1,
+       1
+      ],
+      [
+       "bags",
+       16,
+       27,
+       1,
+       1
+      ],
+      [
+       "bags",
+       17,
+       27,
+       1,
+       1
+      ],
+      [
+       "bags",
+       18,
+       27,
+       1,
+       1
+      ],
+      [
+       "bags",
+       19,
+       27,
+       1,
+       1
+      ],
+      [
+       "bags",
+       20,
+       27,
+       1,
+       1
+      ],
+      [
+       "bags",
+       21,
+       27,
+       1,
+       1
+      ],
+      [
+       "bags",
+       22,
+       27,
+       1,
+       1
+      ],
+      [
+       "bags",
+       23,
+       27,
+       1,
+       1
+      ],
+      [
+       "bags",
+       24,
+       27,
+       1,
+       1
+      ],
+      [
+       "bags",
+       25,
+       27,
+       1,
+       1
+      ],
+      [
+       "bags",
+       26,
+       27,
+       1,
+       1
+      ],
+      [
+       "bags",
+       27,
+       27,
+       1,
+       1
+      ],
+      [
+       "bags",
+       28,
+       27,
+       1,
+       1
+      ],
+      [
+       "bags",
+       29,
+       27,
+       1,
+       1
+      ],
+      [
+       "bags",
+       30,
+       27,
+       1,
+       1
+      ],
+      [
+       "bags",
+       31,
+       27,
+       1,
+       1
+      ],
+      [
+       "bags",
+       32,
+       27,
+       1,
+       1
+      ],
+      [
+       "bags",
+       33,
+       27,
+       1,
+       1
+      ],
+      [
+       "bags",
+       34,
+       27,
+       1,
+       1
+      ],
+      [
+       "bags",
+       35,
+       27,
+       1,
+       1
+      ],
+      [
+       "bags",
+       36,
+       27,
+       1,
+       1
+      ],
+      [
+       "bags",
+       37,
+       27,
+       1,
+       1
+      ],
+      [
+       "bags",
+       38,
+       27,
+       1,
+       1
+      ],
+      [
+       "bags",
+       39,
+       27,
+       1,
+       1
+      ],
+      [
+       "bags",
+       40,
+       27,
+       1,
+       1
+      ],
+      [
+       "bags",
+       41,
+       27,
+       1,
+       1
+      ],
+      [
+       "bags",
+       42,
+       27,
+       1,
+       1
+      ],
+      [
+       "bags",
+       43,
+       27,
+       1,
+       1
+      ],
+      [
+       "bags",
+       1,
+       10,
+       8,
+       1
+      ],
+      [
+       "bags",
+       8,
+       11,
+       1,
+       2
+      ],
+      [
+       "bags",
+       9,
+       12,
+       6,
+       1
+      ],
+      [
+       "bags",
+       18,
+       12,
+       7,
+       1
+      ],
+      [
+       "bags",
+       24,
+       10,
+       1,
+       2
+      ],
+      [
+       "bags",
+       25,
+       10,
+       9,
+       1
+      ],
+      [
+       "bags",
+       37,
+       10,
+       6,
+       1
+      ],
+      [
+       "bags",
+       1,
+       18,
+       5,
+       1
+      ],
+      [
+       "bags",
+       9,
+       18,
+       6,
+       1
+      ],
+      [
+       "bags",
+       14,
+       19,
+       6,
+       1
+      ],
+      [
+       "bags",
+       23,
+       19,
+       6,
+       1
+      ],
+      [
+       "bags",
+       29,
+       18,
+       5,
+       1
+      ],
+      [
+       "bags",
+       37,
+       18,
+       6,
+       1
+      ],
+      [
+       "wire",
+       3,
+       7,
+       7,
+       1
+      ],
+      [
+       "wire",
+       14,
+       5,
+       8,
+       1
+      ],
+      [
+       "wire",
+       26,
+       7,
+       6,
+       1
+      ],
+      [
+       "wire",
+       35,
+       4,
+       6,
+       1
+      ],
+      [
+       "wire",
+       6,
+       3,
+       4,
+       1
+      ],
+      [
+       "crate",
+       2,
+       25,
+       3,
+       1
+      ],
+      [
+       "crate",
+       13,
+       24,
+       2,
+       2
+      ],
+      [
+       "crate",
+       39,
+       23,
+       2,
+       1
+      ]
+     ],
+     "decor": [
+      [
+       "c22_dugout",
+       21,
+       15
+      ],
+      [
+       "c22_gun",
+       36,
+       25
+      ],
+      [
+       "c22_gun",
+       23,
+       25
+      ],
+      [
+       "c22_stump",
+       5,
+       5
+      ],
+      [
+       "c22_stump",
+       18,
+       2
+      ],
+      [
+       "c22_stump",
+       31,
+       3
+      ],
+      [
+       "c22_stump",
+       12,
+       8
+      ],
+      [
+       "c22_stump",
+       39,
+       8
+      ],
+      [
+       "c22_crater",
+       10,
+       5,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_crater",
+       23,
+       3,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_crater",
+       33,
+       6,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_crater",
+       17,
+       8,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_crater",
+       3,
+       9,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_crater",
+       29,
+       9,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_crater",
+       38,
+       2,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_crater",
+       26,
+       24,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_crater",
+       8,
+       22,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_mud",
+       5,
+       15,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_mud",
+       14,
+       16,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_mud",
+       31,
+       14,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_mud",
+       20,
+       22,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_mud",
+       37,
+       21,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_puddle",
+       16,
+       3,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_puddle",
+       28,
+       5,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_puddle",
+       11,
+       17,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_puddle",
+       35,
+       16,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_trench",
+       5,
+       8,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_trench",
+       33,
+       8,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_trench",
+       19,
+       9,
+       {
+        "flat": true
+       }
+      ]
+     ],
+     "moving": [
+      [
+       "flare",
+       9,
+       8
+      ],
+      [
+       "flare",
+       30,
+       7,
+       1700
+      ],
+      [
+       "flare",
+       41,
+       6,
+       3400
+      ],
+      [
+       "smoke",
+       22,
+       3
+      ],
+      [
+       "smoke",
+       40,
+       2
+      ],
+      [
+       "crowd",
+       3,
+       21,
+       [
+        "c22_african",
+        9
+       ]
+      ],
+      [
+       "crowd",
+       40,
+       14,
+       [
+        "c22_german",
+        34
+       ]
+      ]
+     ],
+     "stations": [
+      {
+       "at": [
+        22,
+        16
+       ],
+       "name": "the dugout",
+       "id": "dugout"
+      }
+     ],
+     "people": [
+      {
+       "name": "British Sergeant",
+       "sprite": "c22_sergeant",
+       "talk": [
+        {
+         "lines": [
+          "The Western Front, 1916. The German plan was to knock out France fast. At the river Marne they were stopped.",
+          "Then everyone dug. Bring three crates from the quartermaster to our dugout."
+         ],
+         "if": [
+          "!c22_wf_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c22_wf_met"
+          ],
+          "note": "Germany's plan for a quick win over France failed. Belgian resistance, a small British army and a French stand at the Marne halted it, and both sides dug trenches."
+         }
+        },
+        {
+         "lines": [
+          "Crates dry, messages through. A year like this one costs hundreds of thousands of men to each army.",
+          "Keep this. I dug it out of the trench wall."
+         ],
+         "if": [
+          "trench_played",
+          "!c22_wf_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c22_wf_done"
+          ],
+          "note": "In 1916 alone, on the Western Front, Germany lost about 850,000 troops, France 700,000 and Britain over 400,000. Neither side could break through.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "Three crates to the dugout. The quartermaster is behind the lines."
+         ],
+         "if": [
+          "c22_wf_met",
+          "!c22_supply_done"
+         ]
+        },
+        {
+         "lines": [
+          "The French runner needs help with messages. Keep your head down."
+         ],
+         "if": [
+          "c22_supply_done",
+          "!trench_played"
+         ]
+        },
+        {
+         "lines": [
+          "Rats, lice, cold rain. And we were told it would be short."
+         ]
+        }
+       ],
+       "id": "sergeant",
+       "at": [
+        12,
+        15
+       ]
+      },
+      {
+       "name": "Quartermaster",
+       "sprite": "c22_quarter",
+       "talk": [
+        {
+         "lines": [
+          "One crate. Boots, bread and shells. An army short of these slows right down."
+         ],
+         "if": [
+          "c22_wf_met",
+          "!c22_supply_done",
+          "!carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:supply"
+         }
+        },
+        {
+         "lines": [
+          "Get that one where it belongs first."
+         ],
+         "if": [
+          "carrying"
+         ]
+        },
+        {
+         "lines": [
+          "Quick question for a quick reward. What does this word mean?"
+         ],
+         "if": [
+          "c22_wf_met",
+          "!c22_q2"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "vocab",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Right. Here, extra ration. It glows."
+           ],
+           "do": {
+            "set": [
+             "c22_q2"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Not quite. Ask me again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "By the Marne the Germans were tired and short of boots, food and ammunition."
+         ]
+        }
+       ],
+       "id": "quarter",
+       "at": [
+        7,
+        23
+       ]
+      },
+      {
+       "name": "French Runner",
+       "sprite": "c22_french",
+       "talk": [
+        {
+         "lines": [
+          "Three messages must cross the line. Run in the dark, freeze in the flare light, hide from shells."
+         ],
+         "if": [
+          "c22_supply_done",
+          "!trench_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:trench"
+         }
+        },
+        {
+         "lines": [
+          "Cab drivers from Paris once rushed soldiers to the front. Now we all just wait in the mud."
+         ],
+         "if": [
+          "trench_played"
+         ]
+        },
+        {
+         "lines": [
+          "The sergeant has crates to move first."
+         ]
+        }
+       ],
+       "id": "french",
+       "at": [
+        28,
+        15
+       ]
+      },
+      {
+       "name": "German Soldier",
+       "sprite": "c22_german",
+       "talk": [
+        {
+         "lines": [
+          "The front is a cage. We wait under the shells and do not know where chance will fall.",
+          "At home they cheer. They have no idea."
+         ],
+         "if": [
+          "!c22_german_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c22_german_met"
+          ],
+          "note": "Soldiers lived in constant fear in rat and lice infested trenches, and grew angry at cheering civilians and leaders who had little idea of the horror."
+         }
+        },
+        {
+         "lines": [
+          "Few generals understand that charging machine guns is suicide."
+         ]
+        }
+       ],
+       "id": "german",
+       "at": [
+        40,
+        16
+       ]
+      },
+      {
+       "name": "West African Soldier",
+       "sprite": "c22_african",
+       "talk": [
+        {
+         "lines": [
+          "France brought many of us from North and West Africa. We serve well, for scant reward.",
+          "Here I learned that the white men can be afraid too."
+         ],
+         "if": [
+          "!c22_african_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c22_african_met"
+          ],
+          "note": "France recruited tens of thousands of soldiers, mainly in North and West Africa, for the Western Front. War showed colonized soldiers that Europeans were divided and vulnerable."
+         }
+        },
+        {
+         "lines": [
+          "In East Africa, African soldiers under German officers held out until after the war ended in Europe."
+         ]
+        }
+       ],
+       "id": "african",
+       "at": [
+        18,
+        22
+       ]
+      },
+      {
+       "name": "Canadian Soldier",
+       "sprite": "c22_canadian",
+       "talk": [
+        {
+         "lines": [
+          "Canada, Australia, New Zealand, India: the empire is all here or on the way.",
+          "In the east it is worse. Russia sends peasants with poor training against better guns."
+         ],
+         "if": [
+          "!c22_canadian_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c22_canadian_met"
+          ],
+          "note": "Britain's empire joined the war. On the Eastern Front, poorly led Russian peasant armies suffered the most, feeding the revolution that toppled Tsar Nicholas II in 1917."
+         }
+        },
+        {
+         "lines": [
+          "Italy joined our side in 1915 and attacked uphill in the Alps. It went badly."
+         ]
+        }
+       ],
+       "id": "canadian",
+       "at": [
+        31,
+        22
+       ]
+      }
+     ]
+    },
+    "clouds": false
+   },
+   "home": {
+    "name": "British Home Front, 1917",
+    "sub": "A munitions town at total war",
+    "ambient": "smoke",
+    "scrolls": [
+     "Executives took power from parliaments. In Germany the General Staff was practically running the country by late 1916.",
+     "Britain was best at propaganda, much of it aimed at drawing in the United States.",
+     "American firms sold food and arms, and loans made the United States the world's largest creditor."
+    ],
+    "exits": {
+     "x": {
+      "to": "front",
+      "at": "p",
+      "travel": "Back to the lines...\n\nThe Western Front."
+     },
+     "p": {
+      "to": "paris",
+      "at": "x",
+      "travel": "The war ends. Delegates pour into France...\n\nParis, 1919.",
+      "if": [
+       "c22_home_done"
+      ],
+      "locked": "The factory still needs you."
+     }
+    },
+    "map": [
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "X......................................X",
+     "X......................................X",
+     "X..............XXXXXXXXXXX.............X",
+     "X..............XXXXXXXXXXX.............X",
+     "X..............XXXXXXXXXXX.............X",
+     "X..............XXXXXXXXXXX.............X",
+     "XXXXXXXXXX....................XXXXXXXXXX",
+     "X::::::::::::::::::::::::::::::::::::::X",
+     "X:*::::::::::::::::::::::::::::::::::*:X",
+     "X:::XXXXXXXXXXXX:::XX:::XXXXXXXXXXXX:::X",
+     "X::::::::::::::::::XX::::::::::::::::::X",
+     "X:XX:::::::::::::::XX:::::::::::::::XX:X",
+     "X:XX::XXX::::::::::XX::::::::::XXX::XX:X",
+     "X::::::::::::::::::::::::::::::::::::::X",
+     "X:::XXXXXXXXXXXX::::::::XXXXXXXXXXXX:::X",
+     "X::::::::::::::::::::::::::::::::::::::X",
+     "X::::::::::::::::::::::::::::::::::::::X",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
+     "X......................................X",
+     "X..X...............X.........XXXXX.....X",
+     "X............................XXXXX.....X",
+     "XrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrX",
+     "X...XXXXX..XXXXX..................XXXXXX",
+     "X...XXXXX..XXXXX....*.............XXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+    ],
+    "c22": {
+     "walls": [
+      [
+       "brick",
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       2,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       3,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       4,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       5,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       6,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       7,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       8,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       9,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       10,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       11,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       12,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       13,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       14,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       15,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       16,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       17,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       18,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       19,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       20,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       21,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       22,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       23,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       24,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       25,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       26,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       27,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       28,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       29,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       30,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       31,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       32,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       33,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       34,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       35,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       36,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       37,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       38,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       39,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       "brick",
+       39,
+       1,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       2,
+       1,
+       1
+      ],
+      [
+       "brick",
+       39,
+       2,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       3,
+       1,
+       1
+      ],
+      [
+       "brick",
+       39,
+       3,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       4,
+       1,
+       1
+      ],
+      [
+       "brick",
+       39,
+       4,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       5,
+       1,
+       1
+      ],
+      [
+       "brick",
+       39,
+       5,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       6,
+       1,
+       1
+      ],
+      [
+       "brick",
+       39,
+       6,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       7,
+       1,
+       1
+      ],
+      [
+       "brick",
+       39,
+       7,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       8,
+       1,
+       1
+      ],
+      [
+       "brick",
+       39,
+       8,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       9,
+       1,
+       1
+      ],
+      [
+       "brick",
+       39,
+       9,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       10,
+       1,
+       1
+      ],
+      [
+       "brick",
+       39,
+       10,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       11,
+       1,
+       1
+      ],
+      [
+       "brick",
+       39,
+       11,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       12,
+       1,
+       1
+      ],
+      [
+       "brick",
+       39,
+       12,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       13,
+       1,
+       1
+      ],
+      [
+       "brick",
+       39,
+       13,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       14,
+       1,
+       1
+      ],
+      [
+       "brick",
+       39,
+       14,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       15,
+       1,
+       1
+      ],
+      [
+       "brick",
+       39,
+       15,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       16,
+       1,
+       1
+      ],
+      [
+       "brick",
+       39,
+       16,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       17,
+       1,
+       1
+      ],
+      [
+       "brick",
+       39,
+       17,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       18,
+       1,
+       1
+      ],
+      [
+       "brick",
+       39,
+       18,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       21,
+       1,
+       1
+      ],
+      [
+       "brick",
+       39,
+       21,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       22,
+       1,
+       1
+      ],
+      [
+       "brick",
+       39,
+       22,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       23,
+       1,
+       1
+      ],
+      [
+       "brick",
+       39,
+       23,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       24,
+       1,
+       1
+      ],
+      [
+       "brick",
+       39,
+       24,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       25,
+       1,
+       1
+      ],
+      [
+       "brick",
+       39,
+       25,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       26,
+       1,
+       1
+      ],
+      [
+       "brick",
+       39,
+       26,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       1,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       2,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       3,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       4,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       5,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       6,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       7,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       8,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       9,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       10,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       11,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       12,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       13,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       14,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       15,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       16,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       17,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       18,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       19,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       20,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       21,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       22,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       23,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       24,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       25,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       26,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       27,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       28,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       29,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       30,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       31,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       32,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       33,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       34,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       35,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       36,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       37,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       38,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       39,
+       27,
+       1,
+       1
+      ],
+      [
+       "belt",
+       4,
+       10,
+       12,
+       1
+      ],
+      [
+       "belt",
+       24,
+       10,
+       12,
+       1
+      ],
+      [
+       "belt",
+       4,
+       15,
+       12,
+       1
+      ],
+      [
+       "belt",
+       24,
+       15,
+       12,
+       1
+      ],
+      [
+       "brick",
+       1,
+       7,
+       9,
+       1
+      ],
+      [
+       "brick",
+       30,
+       7,
+       9,
+       1
+      ],
+      [
+       "brick",
+       19,
+       10,
+       2,
+       4
+      ],
+      [
+       "crate",
+       2,
+       12,
+       2,
+       2
+      ],
+      [
+       "crate",
+       36,
+       12,
+       2,
+       2
+      ]
+     ],
+     "decor": [
+      [
+       "c22_factory",
+       20,
+       6
+      ],
+      [
+       "c22_bench",
+       7,
+       13
+      ],
+      [
+       "c22_bench",
+       32,
+       13
+      ],
+      [
+       "c22_wagon",
+       31,
+       23
+      ],
+      [
+       "c22_house3",
+       6,
+       26
+      ],
+      [
+       "c22_house",
+       13,
+       26
+      ],
+      [
+       "c22_house2",
+       36,
+       26
+      ],
+      [
+       "c22_lamp",
+       3,
+       22
+      ],
+      [
+       "c22_lamp",
+       19,
+       22
+      ],
+      [
+       "c22_papers",
+       9,
+       21,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_papers",
+       27,
+       19,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_puddle",
+       16,
+       22,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_puddle",
+       24,
+       26,
+       {
+        "flat": true
+       }
+      ]
+     ],
+     "moving": [
+      [
+       "smoke",
+       14,
+       1
+      ],
+      [
+       "smoke",
+       17,
+       2
+      ],
+      [
+       "smoke",
+       25,
+       0
+      ],
+      [
+       "crowd",
+       3,
+       9,
+       [
+        "c22_munitions",
+        16
+       ]
+      ],
+      [
+       "crowd",
+       36,
+       18,
+       [
+        "c22_union",
+        25
+       ]
+      ]
+     ],
+     "stations": [
+      {
+       "at": [
+        27,
+        23
+       ],
+       "name": "the goods wagon",
+       "id": "wagon"
+      }
+     ],
+     "people": [
+      {
+       "name": "Munitions Worker",
+       "sprite": "c22_munitions",
+       "talk": [
+        {
+         "lines": [
+          "Britain, 1917. With the men at the front, women run these machines. Munitions are dangerous work.",
+          "Load three shells on the wagon. The filler has them."
+         ],
+         "if": [
+          "!c22_home_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c22_home_met"
+          ],
+          "note": "Women joined the labor force in great numbers, above all in Germany, Britain and the United States, doing heavy and dangerous work such as making munitions."
+         }
+        },
+        {
+         "lines": [
+          "Well run. Better pay and hard skills give us confidence. Many of us will want the vote after this.",
+          "Here, it was in the sweepings."
+         ],
+         "if": [
+          "home_played",
+          "!c22_home_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c22_home_done"
+          ],
+          "note": "War work sparked new freedoms for women. Many lost jobs when men returned, but in Britain, Germany and the United States women gained the vote.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "Three shells to the goods wagon, down by the tracks."
+         ],
+         "if": [
+          "c22_home_met",
+          "!c22_shell_done"
+         ]
+        },
+        {
+         "lines": [
+          "The man from the ministry wants a censor. Go and see him."
+         ],
+         "if": [
+          "c22_shell_done",
+          "!home_played"
+         ]
+        },
+        {
+         "lines": [
+          "Shorter hems, smoking in public, going out without a chaperone. Gran is shocked."
+         ]
+        }
+       ],
+       "id": "munitions",
+       "at": [
+        10,
+        12
+       ]
+      },
+      {
+       "name": "Shell Filler",
+       "sprite": "c22_union",
+       "talk": [
+        {
+         "lines": [
+          "One shell. Do not drop it. Please."
+         ],
+         "if": [
+          "c22_home_met",
+          "!c22_shell_done",
+          "!carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:shell"
+         }
+        },
+        {
+         "lines": [
+          "Get that one where it belongs first."
+         ],
+         "if": [
+          "carrying"
+         ]
+        },
+        {
+         "lines": [
+          "Union chiefs now sit on boards that run production. Some workers say our leaders went too far to the government side."
+         ],
+         "if": [
+          "!c22_union_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c22_union_met"
+          ],
+          "note": "Governments gave socialist and union leaders seats on boards running war industry. Some workers rejected them and became louder critics of the war."
+         }
+        },
+        {
+         "lines": [
+          "In Russia and Germany the protests keep growing."
+         ]
+        }
+       ],
+       "id": "union",
+       "at": [
+        11,
+        17
+       ]
+      },
+      {
+       "name": "Suffrage Campaigner",
+       "sprite": "c22_suffragist",
+       "talk": [
+        {
+         "lines": [
+          "We fought for the vote for decades before 1914. Now look who keeps the country running.",
+          "In Germany, women march over food shortages."
+         ],
+         "if": [
+          "!c22_suff_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c22_suff_met"
+          ],
+          "note": "In Germany, food shortages, sharpened by the British naval blockade, and anti-war feeling drew tens of thousands of women into political protest."
+         }
+        },
+        {
+         "lines": [
+          "The new woman is coming. Watch the 1920s."
+         ]
+        }
+       ],
+       "id": "suffragist",
+       "at": [
+        29,
+        12
+       ]
+      },
+      {
+       "name": "War Nurse",
+       "sprite": "c22_nurse",
+       "talk": [
+        {
+         "lines": [
+          "I nursed at the front. Soldiers come home resenting people who cheer and do not know.",
+          "Test yourself on what these words mean."
+         ],
+         "if": [
+          "c22_home_met",
+          "!c22_q3"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "vocab",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Good. Take this, and take care."
+           ],
+           "do": {
+            "set": [
+             "c22_q3"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Not quite. Ask me again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "This is total war. Factories, families and even bombed towns are all part of it."
+         ]
+        }
+       ],
+       "id": "nurse",
+       "at": [
+        30,
+        17
+       ]
+      },
+      {
+       "name": "Man from the Ministry",
+       "sprite": "c22_minister",
+       "talk": [
+        {
+         "lines": [
+          "We ration food, run the railways and watch the news. The public must stay cheerful.",
+          "Take the censor's stamp. Decide what gets printed."
+         ],
+         "if": [
+          "c22_shell_done",
+          "!home_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:home"
+         }
+        },
+        {
+         "lines": [
+          "Splendid. In Germany the generals hid so much that defeat came as a shock."
+         ],
+         "if": [
+          "home_played"
+         ]
+        },
+        {
+         "lines": [
+          "Come back when those shells are loaded."
+         ]
+        }
+       ],
+       "id": "minister",
+       "at": [
+        22,
+        19
+       ]
+      }
+     ]
+    },
+    "clouds": false
+   },
+   "paris": {
+    "name": "Paris and Versailles, 1919",
+    "sub": "The peace that failed",
+    "scrolls": [
+     "In 1918 a huge German offensive nearly reached Paris. Tanks, counterattacks and fresh American troops turned it back.",
+     "Across Belgium, northern France, Italy and east central Europe, farms and cities lay in ruins.",
+     "Russia's new Bolshevik leaders were not invited to the peace conference."
+    ],
+    "exits": {
+     "x": {
+      "to": "home",
+      "at": "p",
+      "travel": "Back to England...\n\nThe factory town."
+     },
+     "p": {
+      "to": "bombay",
+      "at": "x",
+      "travel": "A long voyage east...\n\nBombay, India, 1919.",
+      "if": [
+       "c22_paris_done"
+      ],
+      "locked": "The clerk still has files for you."
+     }
+    },
+    "map": [
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "X________________________________________X",
+     "X______________________________________*_X",
+     "X______________XXXXXXXXXXXXX_____________X",
+     "X______________XXXXXXXXXXXXX_____________X",
+     "X______________XXXXXXXXXXXXX_____________X",
+     "X_______XXXXX__XXXXXXXXXXXXX__XXXXX______X",
+     "X________________________________________X",
+     "X_*______________________________________X",
+     "X_________________ssssss_________________X",
+     "XXXXXXXXXXXXXXXXXXssssssXXXXXXXXXXXXXXXXXX",
+     "X.................ssssss.................X",
+     "X,,,,,,,,,,,,,,,X,,,,,,,,X,,,,,,,,,,,,,,,X",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X",
+     "X....XXXXXXXXXX....,,,,....XXXXXXXXXX....X",
+     "X....X:::::::::....~~~~.....::::::::X....X",
+     "X....X:::::::::....~~~~.....::::::::X....X",
+     "X....X:::::::::....~~~~.....::::::::X....X",
+     "X....X:::::::::....~~~~.....::::::::X....X",
+     "X....X:::::::::....~~~~.....::::::::X....X",
+     "X....X:::::::::....~~~~.....::::::::X....X",
+     "X....XXXXXXXXXX....~~~~....XXXXXXXXXX....X",
+     "X..................~~~~..................X",
+     "X...............X..,,,,..X...............X",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
+     "X........................................X",
+     "XXXXXXXXXXXXXXXXXX......XXXXXXXXXXXXXXXXXX",
+     "X....................*...................X",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+    ],
+    "c22": {
+     "walls": [
+      [
+       "balustrade",
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       2,
+       0,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       3,
+       0,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       4,
+       0,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       5,
+       0,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       6,
+       0,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       7,
+       0,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       8,
+       0,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       9,
+       0,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       10,
+       0,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       11,
+       0,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       12,
+       0,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       13,
+       0,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       14,
+       0,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       15,
+       0,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       16,
+       0,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       17,
+       0,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       18,
+       0,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       19,
+       0,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       20,
+       0,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       21,
+       0,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       22,
+       0,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       23,
+       0,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       24,
+       0,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       25,
+       0,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       26,
+       0,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       27,
+       0,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       28,
+       0,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       29,
+       0,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       30,
+       0,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       31,
+       0,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       32,
+       0,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       33,
+       0,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       34,
+       0,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       35,
+       0,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       36,
+       0,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       37,
+       0,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       38,
+       0,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       39,
+       0,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       40,
+       0,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       41,
+       0,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       41,
+       1,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       0,
+       2,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       41,
+       2,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       0,
+       3,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       41,
+       3,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       0,
+       4,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       41,
+       4,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       0,
+       5,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       41,
+       5,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       0,
+       6,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       41,
+       6,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       0,
+       7,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       41,
+       7,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       0,
+       8,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       41,
+       8,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       0,
+       9,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       41,
+       9,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       0,
+       10,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       41,
+       10,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       0,
+       11,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       41,
+       11,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       0,
+       12,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       41,
+       12,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       0,
+       13,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       41,
+       13,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       0,
+       14,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       41,
+       14,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       0,
+       15,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       41,
+       15,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       0,
+       16,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       41,
+       16,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       0,
+       17,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       41,
+       17,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       0,
+       18,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       41,
+       18,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       0,
+       19,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       41,
+       19,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       0,
+       20,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       41,
+       20,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       0,
+       21,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       41,
+       21,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       0,
+       22,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       41,
+       22,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       0,
+       23,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       41,
+       23,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       0,
+       26,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       41,
+       26,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       0,
+       27,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       41,
+       27,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       0,
+       28,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       41,
+       28,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       0,
+       29,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       1,
+       29,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       2,
+       29,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       3,
+       29,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       4,
+       29,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       5,
+       29,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       6,
+       29,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       7,
+       29,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       8,
+       29,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       9,
+       29,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       10,
+       29,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       11,
+       29,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       12,
+       29,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       13,
+       29,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       14,
+       29,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       15,
+       29,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       16,
+       29,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       17,
+       29,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       18,
+       29,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       19,
+       29,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       20,
+       29,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       21,
+       29,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       22,
+       29,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       23,
+       29,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       24,
+       29,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       25,
+       29,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       26,
+       29,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       27,
+       29,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       28,
+       29,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       29,
+       29,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       30,
+       29,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       31,
+       29,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       32,
+       29,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       33,
+       29,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       34,
+       29,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       35,
+       29,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       36,
+       29,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       37,
+       29,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       38,
+       29,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       39,
+       29,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       40,
+       29,
+       1,
+       1
+      ],
+      [
+       "balustrade",
+       41,
+       29,
+       1,
+       1
+      ],
+      [
+       "ledge",
+       1,
+       10,
+       17,
+       1
+      ],
+      [
+       "ledge",
+       24,
+       10,
+       17,
+       1
+      ],
+      [
+       "hedge",
+       5,
+       14,
+       10,
+       1
+      ],
+      [
+       "hedge",
+       5,
+       15,
+       1,
+       6
+      ],
+      [
+       "hedge",
+       5,
+       21,
+       10,
+       1
+      ],
+      [
+       "hedge",
+       27,
+       14,
+       10,
+       1
+      ],
+      [
+       "hedge",
+       36,
+       15,
+       1,
+       6
+      ],
+      [
+       "hedge",
+       27,
+       21,
+       10,
+       1
+      ],
+      [
+       "balustrade",
+       1,
+       27,
+       17,
+       1
+      ],
+      [
+       "balustrade",
+       24,
+       27,
+       17,
+       1
+      ]
+     ],
+     "decor": [
+      [
+       "c22_palace",
+       21,
+       6
+      ],
+      [
+       "c22_table",
+       10,
+       6
+      ],
+      [
+       "c22_table",
+       32,
+       6
+      ],
+      [
+       "c22_lamp",
+       16,
+       23
+      ],
+      [
+       "c22_lamp",
+       16,
+       12
+      ],
+      [
+       "c22_lamp",
+       25,
+       23
+      ],
+      [
+       "c22_lamp",
+       25,
+       12
+      ],
+      [
+       "c22_papers",
+       13,
+       8,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_papers",
+       30,
+       9,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_papers",
+       23,
+       24,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_papers",
+       7,
+       13,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_tuft",
+       8,
+       17,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_tuft",
+       12,
+       19,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_tuft",
+       31,
+       18,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_tuft",
+       34,
+       16,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_tuft",
+       3,
+       18,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_tuft",
+       39,
+       17,
+       {
+        "flat": true
+       }
+      ]
+     ],
+     "moving": [
+      [
+       "flag",
+       14,
+       9
+      ],
+      [
+       "flag",
+       28,
+       9
+      ],
+      [
+       "fountain",
+       20,
+       16
+      ],
+      [
+       "fountain",
+       20,
+       21
+      ],
+      [
+       "leaves",
+       8,
+       13
+      ],
+      [
+       "leaves",
+       34,
+       13
+      ],
+      [
+       "leaves",
+       20,
+       6
+      ],
+      [
+       "crowd",
+       3,
+       26,
+       [
+        "c22_clerk",
+        16
+       ]
+      ]
+     ],
+     "stations": [],
+     "people": [
+      {
+       "name": "Conference Clerk",
+       "sprite": "c22_clerk",
+       "talk": [
+        {
+         "lines": [
+          "Paris, 1919. The guns stopped on November 11, 1918. About 10 million soldiers are dead and 20 million wounded.",
+          "Now three men dominate the peace. Hear Wilson, Clemenceau and Lloyd George on the terrace."
+         ],
+         "if": [
+          "!c22_paris_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c22_paris_met"
+          ],
+          "note": "Germany agreed to an armistice on November 11, 1918. At least 10 million soldiers had died and 20 million were wounded. An influenza pandemic then killed millions more."
+         }
+        },
+        {
+         "lines": [
+          "You heard the big three. Now sort my files: who wanted what?"
+         ],
+         "if": [
+          "c22_three>=3",
+          "!peace_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:peace"
+         }
+        },
+        {
+         "lines": [
+          "So many promises, so few kept. Many watching say this is how not to end a war.",
+          "This fell out of the treaty folder. You keep it."
+         ],
+         "if": [
+          "c22_pet>=3",
+          "!c22_paris_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c22_paris_done"
+          ],
+          "note": "The Versailles peace failed: Germany was dictated to, Russia was left out, colonized peoples were ignored, and the U.S. Congress later rejected the League and made a separate peace.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "Some people crossed the world to be heard. Find Prince Feisal, Ho Chi Minh and the Chinese delegate."
+         ],
+         "if": [
+          "peace_played"
+         ]
+        },
+        {
+         "lines": [
+          "The three are waiting up the stairs."
+         ],
+         "if": [
+          "c22_paris_met"
+         ]
+        },
+        {
+         "lines": [
+          "The next stop is India. They were promised something too."
+         ]
+        }
+       ],
+       "id": "envoy",
+       "at": [
+        21,
+        13
+       ]
+      },
+      {
+       "name": "President Wilson",
+       "sprite": "c22_wilson",
+       "talk": [
+        {
+         "lines": [
+          "I call for self-determination: peoples choosing their own government. And a League of Nations.",
+          "Peoples such as the Poles. No, I did not mean Arabs or Vietnamese."
+         ],
+         "if": [
+          "c22_paris_met",
+          "!seen_wilson"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_wilson"
+          ],
+          "add": {
+           "c22_three": 1
+          },
+          "note": "Woodrow Wilson called for self-determination and a League of Nations, but meant mainly white groups such as Poles, not colonized peoples."
+         }
+        },
+        {
+         "lines": [
+          "The United States entered in April 1917, after German submarines returned to unlimited attacks."
+         ]
+        }
+       ],
+       "id": "wilson",
+       "at": [
+        11,
+        8
+       ]
+      },
+      {
+       "name": "Georges Clemenceau",
+       "sprite": "c22_clemenceau",
+       "talk": [
+        {
+         "lines": [
+          "France suffered most. Germany must be called the aggressor, pay huge sums and be cut down to size."
+         ],
+         "if": [
+          "c22_paris_met",
+          "!seen_clemenceau"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_clemenceau"
+          ],
+          "add": {
+           "c22_three": 1
+          },
+          "note": "French premier Clemenceau pushed to brand Germany the aggressor, to make it pay huge reparations and to shrink it."
+         }
+        },
+        {
+         "lines": [
+          "Mark my words. They will attack us again."
+         ]
+        }
+       ],
+       "id": "clemenceau",
+       "at": [
+        31,
+        8
+       ]
+      },
+      {
+       "name": "David Lloyd George",
+       "sprite": "c22_lloyd",
+       "talk": [
+        {
+         "lines": [
+          "My voters want Germany to pay. But crush it too hard and communist revolution may spread there.",
+          "I try to stand between these two gentlemen. With little success."
+         ],
+         "if": [
+          "c22_paris_met",
+          "!seen_lloyd"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_lloyd"
+          ],
+          "add": {
+           "c22_three": 1
+          },
+          "note": "British prime minister Lloyd George tried to mediate between Clemenceau and Wilson, fearing a weakened Germany might turn to communism."
+         }
+        },
+        {
+         "lines": [
+          "Our empire, I should add, is not up for discussion."
+         ]
+        }
+       ],
+       "id": "lloyd",
+       "at": [
+        36,
+        4
+       ]
+      },
+      {
+       "name": "German Delegate",
+       "sprite": "c22_envoy",
+       "talk": [
+        {
+         "lines": [
+          "We came in by the servants' entrance and stood while the treaty was read. We may not change a word.",
+          "A dictated peace. Germans will try to overturn it."
+         ],
+         "if": [
+          "!c22_germ_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c22_germ_met"
+          ],
+          "note": "Germany had no part in drafting the Versailles Treaty. Many Germans later believed a false story of betrayal at home, which Hitler and the Nazis used."
+         }
+        },
+        {
+         "lines": [
+          "Austria-Hungary is gone. Czechoslovakia, Hungary, Yugoslavia and Poland are on the new map."
+         ]
+        }
+       ],
+       "id": "german",
+       "at": [
+        3,
+        3
+       ]
+      },
+      {
+       "name": "Prince Feisal",
+       "sprite": "c22_feisal",
+       "talk": [
+        {
+         "lines": [
+          "Britain promised Arabs independence if we rose against the Turks. Sharif Hussein believed it.",
+          "Now Britain and France rule our lands as mandates."
+         ],
+         "if": [
+          "peace_played",
+          "!seen_feisal"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_feisal"
+          ],
+          "add": {
+           "c22_pet": 1
+          },
+          "note": "Arabs revolted against Ottoman rule on British promises to Sharif Hussein. After the war Britain and France split the region into 'mandates', new colonies in all but name."
+         }
+        },
+        {
+         "lines": [
+          "My British friend Lawrence knows what was promised."
+         ]
+        }
+       ],
+       "id": "feisal",
+       "at": [
+        10,
+        18
+       ]
+      },
+      {
+       "name": "Ho Chi Minh",
+       "sprite": "c22_ho",
+       "talk": [
+        {
+         "lines": [
+          "I am young and from Vietnam. I asked to see President Wilson about my people. I was turned away."
+         ],
+         "if": [
+          "peace_played",
+          "!seen_ho"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_ho"
+          ],
+          "add": {
+           "c22_pet": 1
+          },
+          "note": "A young Ho Chi Minh, later leader of Vietnam, was rudely refused a meeting with Wilson."
+         }
+        },
+        {
+         "lines": [
+          "If they will not listen here, people will find other ways."
+         ]
+        }
+       ],
+       "id": "ho",
+       "at": [
+        32,
+        18
+       ]
+      },
+      {
+       "name": "Chinese Delegate",
+       "sprite": "c22_china",
+       "talk": [
+        {
+         "lines": [
+          "Japan seized German holdings in Shandong. We asked for protection. Our plea was dismissed."
+         ],
+         "if": [
+          "peace_played",
+          "!seen_china"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_china"
+          ],
+          "add": {
+           "c22_pet": 1
+          },
+          "note": "Japan took German colonies in China and the Pacific during the war. China's appeal over the Shandong peninsula was dismissed at Versailles."
+         }
+        },
+        {
+         "lines": [
+          "Japan asked for a mild line against racism. Even that was left out."
+         ]
+        }
+       ],
+       "id": "china",
+       "at": [
+        15,
+        25
+       ]
+      },
+      {
+       "name": "Zionist Delegate",
+       "sprite": "c22_herzlfan",
+       "talk": [
+        {
+         "lines": [
+          "Attacks on Jews in Russia led Pinsker and others to seek a homeland. The Dreyfus affair moved Herzl too.",
+          "In 1917 the Balfour Declaration promised British support for a Jewish home in Palestine."
+         ],
+         "if": [
+          "!c22_zion_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c22_zion_met"
+          ],
+          "note": "Zionism grew from persecution. Herzl formed the World Zionist Organization in 1897. In 1917 the Balfour Declaration backed a Jewish homeland in Palestine, where Arabs also had British promises."
+         }
+        },
+        {
+         "lines": [
+          "Both we and the Arabs believe Palestine was promised to us. That will not end quietly."
+         ]
+        }
+       ],
+       "id": "zionist",
+       "at": [
+        39,
+        13
+       ]
+      },
+      {
+       "name": "W. E. B. Du Bois",
+       "sprite": "c22_dubois",
+       "talk": [
+        {
+         "lines": [
+          "Pan-African meetings gather in Paris. We speak against racism and for Africans and people of African descent."
+         ],
+         "if": [
+          "!c22_du_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c22_du_met"
+          ],
+          "note": "African American leaders such as W. E. B. Du Bois and Marcus Garvey inspired young African nationalists. The Pan-African meetings in Paris stirred anticolonial feeling."
+         }
+        },
+        {
+         "lines": [
+          "Unity for all Africa is hard when each colony has a different master."
+         ]
+        }
+       ],
+       "id": "dubois",
+       "at": [
+        27,
+        25
+       ]
+      },
+      {
+       "name": "Léopold Senghor",
+       "sprite": "c22_senghor",
+       "talk": [
+        {
+         "lines": [
+          "In the years to come I will write poems with friends in this city. Our movement, négritude, says black is beautiful.",
+          "Africa had its own strengths before Europe came."
+         ],
+         "if": [
+          "!c22_sen_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c22_sen_met"
+          ],
+          "note": "In the years after the war, writers such as Senghor and Césaire built the négritude movement in Paris, celebrating African culture against racist stereotypes."
+         }
+        },
+        {
+         "lines": [
+          "You time travellers arrive early. The poems are not finished."
+         ]
+        }
+       ],
+       "id": "senghor",
+       "at": [
+        6,
+        25
+       ]
+      }
+     ]
+    },
+    "clouds": false
+   },
+   "bombay": {
+    "name": "Bombay, India, 1919",
+    "sub": "Truth-force in the rain",
+    "ambient": "rain",
+    "scrolls": [
+     "Indian soldiers bore the brunt of Britain's war effort in East Africa and the Middle East.",
+     "The war forced Britain to let India build more industry, the largest in the colonized world.",
+     "Some young Bengalis formed secret societies and used bombs. The British crushed them before the war."
+    ],
+    "exits": {
+     "x": {
+      "to": "paris",
+      "at": "p",
+      "travel": "Back to Europe...\n\nParis, 1919."
+     },
+     "p": {
+      "to": "cairo",
+      "at": "x",
+      "travel": "West over the sea to the Nile...\n\nCairo, spring 1919.",
+      "if": [
+       "c22_raj_done"
+      ],
+      "locked": "Gandhi would like a word first."
+     }
+    },
+    "map": [
+     "~~~~~~~XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "~~~~~~~ss................................X",
+     "~~~~~~~ss*..............................*X",
+     "~~~~~~~ss..XXXXX...XXXXXXXXXXX...XXXXXX..X",
+     "~~~~~~~ssXXXXXXX...XXXXXXXXXXX...XXXXXX..X",
+     "~~~~~~~ss..XXXXX...XXXXXXXXXXX...XXXXXX..X",
+     "~~~~~~~ss..........XXXXXXXXXXX...........X",
+     "~~~~~~~ss................................X",
+     "~~~~~~~ss,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X",
+     "~~~~~~~ss,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X",
+     "~~~~~~~ss........,,............,,........X",
+     "~~~~~~~ss........,,............,,..XXXX..X",
+     "~~~~~~~ss..XXXX..,,._________..,,..XXXX..X",
+     "~~~~~~~ss..XXXX..,,._________..,,..XXXX..p",
+     "~~~~~~~ss..XXXX..,,._________..,,........p",
+     "~~~~~~~ss........,,._________..,,........X",
+     "~~~~~~~ss......XXX,._________..,XXX......X",
+     "~~~~~~~ss,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X",
+     "~~~~~~~ss,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X",
+     "~~~vvvvvv........,,......................X",
+     "~~~vvvvvv........,,......................X",
+     "~~~vvvvvv..XXXX..,,...............XXXXX..X",
+     "~~~~~~~ss..XXXX..,,...XXXXXX......XXXXX..X",
+     "~~~~~~~ss..XXXX..,,...XXXXXX......XXXXX..X",
+     "~~~~~~~ss........,,...XXXXXX.............X",
+     "~~~~~~~ssX.XXXXXX,,......................X",
+     "~~~~~~~ss........,,.....................*X",
+     "~~~~~~~XXXXXXXXXXXXxxXXXXXXXXXXXXXXXXXXXXX"
+    ],
+    "c22": {
+     "walls": [
+      [
+       "stucco",
+       7,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       8,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       9,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       10,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       11,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       12,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       13,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       14,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       15,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       16,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       17,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       18,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       19,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       20,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       21,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       22,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       23,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       24,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       25,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       26,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       27,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       28,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       29,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       30,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       31,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       32,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       33,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       34,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       35,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       36,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       37,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       38,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       39,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       40,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       1,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       2,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       3,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       4,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       5,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       6,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       7,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       8,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       9,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       10,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       11,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       12,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       15,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       16,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       17,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       18,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       19,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       20,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       21,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       22,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       23,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       24,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       25,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       26,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       7,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       8,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       9,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       10,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       11,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       12,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       13,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       14,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       15,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       16,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       17,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       18,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       21,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       22,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       23,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       24,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       25,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       26,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       27,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       28,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       29,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       30,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       31,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       32,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       33,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       34,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       35,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       36,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       37,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       38,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       39,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       40,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       11,
+       3,
+       5,
+       3
+      ],
+      [
+       "stucco",
+       33,
+       3,
+       6,
+       3
+      ],
+      [
+       "stucco",
+       11,
+       12,
+       4,
+       3
+      ],
+      [
+       "stucco",
+       35,
+       11,
+       4,
+       3
+      ],
+      [
+       "stucco",
+       11,
+       21,
+       4,
+       3
+      ],
+      [
+       "stucco",
+       34,
+       21,
+       5,
+       3
+      ],
+      [
+       "stucco",
+       22,
+       22,
+       6,
+       3
+      ]
+     ],
+     "decor": [
+      [
+       "c22_bombay",
+       24,
+       6
+      ],
+      [
+       "c22_stall",
+       16,
+       16
+      ],
+      [
+       "c22_stall",
+       33,
+       16
+      ],
+      [
+       "c22_stall",
+       15,
+       25
+      ],
+      [
+       "c22_wheel",
+       12,
+       25
+      ],
+      [
+       "c22_wheel",
+       9,
+       25
+      ],
+      [
+       "c22_crates",
+       10,
+       4
+      ],
+      [
+       "c22_puddle",
+       13,
+       9,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_puddle",
+       26,
+       19,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_puddle",
+       37,
+       18,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_puddle",
+       20,
+       25,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_puddle",
+       29,
+       9,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_mud",
+       30,
+       24,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_mud",
+       38,
+       8,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_mud",
+       10,
+       18,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_cobble",
+       22,
+       10,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_cobble",
+       27,
+       20,
+       {
+        "flat": true
+       }
+      ]
+     ],
+     "moving": [
+      [
+       "washing",
+       12,
+       8
+      ],
+      [
+       "washing",
+       36,
+       17
+      ],
+      [
+       "washing",
+       30,
+       24
+      ],
+      [
+       "boat",
+       2,
+       8,
+       10
+      ],
+      [
+       "boat",
+       1,
+       25,
+       -8
+      ],
+      [
+       "crowd",
+       10,
+       10,
+       [
+        "c22_peasant",
+        29
+       ]
+      ],
+      [
+       "crowd",
+       38,
+       19,
+       [
+        "c22_spinner",
+        22
+       ]
+      ]
+     ],
+     "stations": [
+      {
+       "at": [
+        24,
+        15
+       ],
+       "name": "the meeting ground",
+       "id": "ground"
+      }
+     ],
+     "people": [
+      {
+       "name": "Mohandas Gandhi",
+       "sprite": "c22_gandhi",
+       "talk": [
+        {
+         "lines": [
+          "India gave soldiers and loans to this war. We were promised steps to self-government.",
+          "My answer to broken promises is satyagraha, truth-force. Strong, but without violence.",
+          "Bring three bundles of homespun cloth from the spinners."
+         ],
+         "if": [
+          "!c22_gandhi_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c22_gandhi_met"
+          ],
+          "note": "Gandhi first worked out satyagraha, or truth-force, among Indians in South Africa: boycotts, strikes, noncooperation and mass demonstrations without violence."
+         }
+        },
+        {
+         "lines": [
+          "You walked without striking back. That is how a movement grows.",
+          "Take this. I have no use for shiny things."
+         ],
+         "if": [
+          "raj_played",
+          "!c22_raj_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c22_raj_done"
+          ],
+          "note": "Gandhi joined the skills of a Western-educated lawyer with the image of a holy man, so he won both the educated politicians and the peasants and laborers.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "The spinners are by the sea steps, south of here."
+         ],
+         "if": [
+          "c22_gandhi_met",
+          "!c22_cloth_done"
+         ]
+        },
+        {
+         "lines": [
+          "Speak with the lawyer. Our march needs a steady hand."
+         ],
+         "if": [
+          "c22_cloth_done",
+          "!raj_played"
+         ]
+        },
+        {
+         "lines": [
+          "Cloth we spin ourselves means we need not buy what Britain makes."
+         ]
+        }
+       ],
+       "id": "gandhi",
+       "at": [
+        24,
+        13
+       ]
+      },
+      {
+       "name": "Spinner",
+       "sprite": "c22_spinner",
+       "talk": [
+        {
+         "lines": [
+          "One bundle of our own cloth. Every thread spun by hand, much of it by women."
+         ],
+         "if": [
+          "c22_gandhi_met",
+          "!c22_cloth_done",
+          "!carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:cloth"
+         }
+        },
+        {
+         "lines": [
+          "Get that one where it belongs first."
+         ],
+         "if": [
+          "carrying"
+         ]
+        },
+        {
+         "lines": [
+          "Women do the spinning, and more and more of us march too."
+         ]
+        }
+       ],
+       "id": "spinner",
+       "at": [
+        11,
+        26
+       ]
+      },
+      {
+       "name": "Congress Lawyer",
+       "sprite": "c22_lawyer",
+       "talk": [
+        {
+         "lines": [
+          "The Congress Party began in 1885 like a study club. Now we face the police.",
+          "Lead the march. Keep every temper cool."
+         ],
+         "if": [
+          "c22_cloth_done",
+          "!raj_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:raj"
+         }
+        },
+        {
+         "lines": [
+          "In 1919 Britain gave reforms with one hand, and took away rights with the Rowlatt Act with the other."
+         ],
+         "if": [
+          "raj_played"
+         ],
+         "do": {
+          "note": "The Montagu-Chelmsford reforms of 1919 gave Indians more power, but the Rowlatt Act the same year restricted rights such as freedom of the press."
+         }
+        },
+        {
+         "lines": [
+          "First the cloth. Then the march."
+         ]
+        }
+       ],
+       "id": "lawyer",
+       "at": [
+        29,
+        10
+       ]
+      },
+      {
+       "name": "Indian Peasant",
+       "sprite": "c22_peasant",
+       "talk": [
+        {
+         "lines": [
+          "They capped the price of my crops while everything else grew dear. Some villages starved.",
+          "My bosses in the war factories? Rich."
+         ],
+         "if": [
+          "!c22_peas_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c22_peas_met"
+          ],
+          "note": "Wartime inflation, price ceilings on farm produce, falling real wages, shipping shortages and famine spread unrest through India."
+         }
+        },
+        {
+         "lines": [
+          "I walked many miles to see Gandhi. He looks like a holy man to me."
+         ]
+        }
+       ],
+       "id": "peasant",
+       "at": [
+        19,
+        18
+       ]
+      },
+      {
+       "name": "Indian Businessman",
+       "sprite": "c22_merchant",
+       "talk": [
+        {
+         "lines": [
+          "British rules favor British investors. Our taxes pay their army and their pensions.",
+          "We call it the drain of India's wealth."
+         ],
+         "if": [
+          "!c22_merch_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c22_merch_met"
+          ],
+          "note": "Indian nationalists attacked the 'drain' of wealth: India paid for the army and British officials, and the government bought British goods."
+         }
+        },
+        {
+         "lines": [
+          "I help pay for the Congress Party. Someone must."
+         ]
+        }
+       ],
+       "id": "merchant",
+       "at": [
+        33,
+        14
+       ]
+      },
+      {
+       "name": "Rabindranath Tagore",
+       "sprite": "c22_tagore",
+       "talk": [
+        {
+         "lines": [
+          "Europe's war shows what comes of worshipping efficiency while the human soul goes hungry.",
+          "Why should the West be our only teacher?"
+         ],
+         "if": [
+          "!c22_tag_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c22_tag_met"
+          ],
+          "note": "The slaughter of the war undermined European claims to be more rational and civilized. Writers such as the Bengali poet Tagore questioned the Western model."
+         }
+        },
+        {
+         "lines": [
+          "A poet may win a great prize and still ask hard questions."
+         ]
+        }
+       ],
+       "id": "tagore",
+       "at": [
+        4,
+        20
+       ]
+      },
+      {
+       "name": "Tilak's Follower",
+       "sprite": "c22_tilakfan",
+       "talk": [
+        {
+         "lines": [
+          "B. G. Tilak built a mass following with Hindu festivals and boycotts. He demanded full independence.",
+          "But Muslims and others felt shut out, and the British jailed him."
+         ],
+         "if": [
+          "!c22_tilak_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c22_tilak_met"
+          ],
+          "note": "B. G. Tilak, the first Indian nationalist with a mass following, appealed to Hindu religion. This alarmed Muslims and moderates, and the British exiled him to Burma."
+         }
+        },
+        {
+         "lines": [
+          "The Morley-Minto reforms of 1909 drew many toward the peaceful, legal path."
+         ]
+        }
+       ],
+       "id": "tilak",
+       "at": [
+        16,
+        5
+       ]
+      }
+     ]
+    },
+    "clouds": false
+   },
+   "cairo": {
+    "name": "Cairo, Egypt, 1919",
+    "sub": "A country rises",
+    "ambient": "dust",
+    "scrolls": [
+     "Britain took Egypt in 1882. Lord Cromer's reforms and irrigation works mostly enriched a small upper class.",
+     "The effendi, prosperous business and professional families, gave Egypt many of its nationalists.",
+     "When the war began, Britain declared Egypt a protectorate and put it under martial law."
+    ],
+    "exits": {
+     "x": {
+      "to": "bombay",
+      "at": "p",
+      "travel": "East to India...\n\nBombay."
+     }
+    },
+    "map": [
+     "XXXXXXXXX~~~~~~XXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "X::::::::~~~~~~............................X",
+     "X:*::::::~~~~~~.....XXX...................*X",
+     "X::::::::~~~~~~.....XXX......XXXXXXXXXXX...X",
+     "X:::::::::~~~~~~....XXX......XXXXXXXXXXX...X",
+     "X::XXX::::~~~~~~.............XXXXXXXXXXX...X",
+     "X::XXX::::~~~~~~....XX.......XXXXXXXXXXX...X",
+     "X::::::::::~~~~~~..........................X",
+     "X::::::::::~~~~~~...XXXX...................X",
+     "X::::::::::~~~~~~...XXXX..XXXX........XXXX.X",
+     "X:::::::::::~~~~~~..XXXX..XXXX..XXX...XXXX.X",
+     "X:::::::::::~~~~~~..............XXX...XXXX.X",
+     "X:::::::::::~~~~~~..........XXX............X",
+     "X,,,,,,,,,,vvvvvvvvv,,,,,,,,,,,,,,,,,,,,,,,X",
+     "x,,,,,,,,,,vvvvvvvvv,,,,,,,,,,,,,,,,,,,,,,,X",
+     "x,,,,,,,,,,vvvvvvvvv,,,,,,,,,,,,,,,,,,,,,,,X",
+     "X::::::::::::~~~~~~........................X",
+     "X:::::::::::::~~~~~~.........XXX....XXXXXX.X",
+     "X:::::::::::::~~~~~~..XXXXX..XXX.......XXX.X",
+     "X:XXX:::::::::~~~~~~..XXXXX..XXX..XXX..XXX.X",
+     "X:XXX::::::::::~~~~~~........XXX..XXX......X",
+     "X::::XXX:::::::~~~~~~.XXXXXXX.....XXX......X",
+     "X::::XXX:::::::~~~~~~.XXXXXXX..............X",
+     "X::::::::::::::~~~~~~.XXXXXXX..XXXXX.......X",
+     "X:::::::::::::::~~~~~~XXXXXXX..XXXXX.......X",
+     "X:::::::::::::::~~~~~~.....................X",
+     "X:*:::::::::::::~~~~~~..................G..X",
+     "XXXXXXXXXXXXXXXXX~~~~~~XXXXXXXXXXXXXXXXXXXXX"
+    ],
+    "c22": {
+     "walls": [
+      [
+       "mud",
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       "mud",
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       "mud",
+       2,
+       0,
+       1,
+       1
+      ],
+      [
+       "mud",
+       3,
+       0,
+       1,
+       1
+      ],
+      [
+       "mud",
+       4,
+       0,
+       1,
+       1
+      ],
+      [
+       "mud",
+       5,
+       0,
+       1,
+       1
+      ],
+      [
+       "mud",
+       6,
+       0,
+       1,
+       1
+      ],
+      [
+       "mud",
+       7,
+       0,
+       1,
+       1
+      ],
+      [
+       "mud",
+       8,
+       0,
+       1,
+       1
+      ],
+      [
+       "mud",
+       15,
+       0,
+       1,
+       1
+      ],
+      [
+       "mud",
+       16,
+       0,
+       1,
+       1
+      ],
+      [
+       "mud",
+       17,
+       0,
+       1,
+       1
+      ],
+      [
+       "mud",
+       18,
+       0,
+       1,
+       1
+      ],
+      [
+       "mud",
+       19,
+       0,
+       1,
+       1
+      ],
+      [
+       "mud",
+       20,
+       0,
+       1,
+       1
+      ],
+      [
+       "mud",
+       21,
+       0,
+       1,
+       1
+      ],
+      [
+       "mud",
+       22,
+       0,
+       1,
+       1
+      ],
+      [
+       "mud",
+       23,
+       0,
+       1,
+       1
+      ],
+      [
+       "mud",
+       24,
+       0,
+       1,
+       1
+      ],
+      [
+       "mud",
+       25,
+       0,
+       1,
+       1
+      ],
+      [
+       "mud",
+       26,
+       0,
+       1,
+       1
+      ],
+      [
+       "mud",
+       27,
+       0,
+       1,
+       1
+      ],
+      [
+       "mud",
+       28,
+       0,
+       1,
+       1
+      ],
+      [
+       "mud",
+       29,
+       0,
+       1,
+       1
+      ],
+      [
+       "mud",
+       30,
+       0,
+       1,
+       1
+      ],
+      [
+       "mud",
+       31,
+       0,
+       1,
+       1
+      ],
+      [
+       "mud",
+       32,
+       0,
+       1,
+       1
+      ],
+      [
+       "mud",
+       33,
+       0,
+       1,
+       1
+      ],
+      [
+       "mud",
+       34,
+       0,
+       1,
+       1
+      ],
+      [
+       "mud",
+       35,
+       0,
+       1,
+       1
+      ],
+      [
+       "mud",
+       36,
+       0,
+       1,
+       1
+      ],
+      [
+       "mud",
+       37,
+       0,
+       1,
+       1
+      ],
+      [
+       "mud",
+       38,
+       0,
+       1,
+       1
+      ],
+      [
+       "mud",
+       39,
+       0,
+       1,
+       1
+      ],
+      [
+       "mud",
+       40,
+       0,
+       1,
+       1
+      ],
+      [
+       "mud",
+       41,
+       0,
+       1,
+       1
+      ],
+      [
+       "mud",
+       42,
+       0,
+       1,
+       1
+      ],
+      [
+       "mud",
+       43,
+       0,
+       1,
+       1
+      ],
+      [
+       "mud",
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       "mud",
+       43,
+       1,
+       1,
+       1
+      ],
+      [
+       "mud",
+       0,
+       2,
+       1,
+       1
+      ],
+      [
+       "mud",
+       43,
+       2,
+       1,
+       1
+      ],
+      [
+       "mud",
+       0,
+       3,
+       1,
+       1
+      ],
+      [
+       "mud",
+       43,
+       3,
+       1,
+       1
+      ],
+      [
+       "mud",
+       0,
+       4,
+       1,
+       1
+      ],
+      [
+       "mud",
+       43,
+       4,
+       1,
+       1
+      ],
+      [
+       "mud",
+       0,
+       5,
+       1,
+       1
+      ],
+      [
+       "mud",
+       43,
+       5,
+       1,
+       1
+      ],
+      [
+       "mud",
+       0,
+       6,
+       1,
+       1
+      ],
+      [
+       "mud",
+       43,
+       6,
+       1,
+       1
+      ],
+      [
+       "mud",
+       0,
+       7,
+       1,
+       1
+      ],
+      [
+       "mud",
+       43,
+       7,
+       1,
+       1
+      ],
+      [
+       "mud",
+       0,
+       8,
+       1,
+       1
+      ],
+      [
+       "mud",
+       43,
+       8,
+       1,
+       1
+      ],
+      [
+       "mud",
+       0,
+       9,
+       1,
+       1
+      ],
+      [
+       "mud",
+       43,
+       9,
+       1,
+       1
+      ],
+      [
+       "mud",
+       0,
+       10,
+       1,
+       1
+      ],
+      [
+       "mud",
+       43,
+       10,
+       1,
+       1
+      ],
+      [
+       "mud",
+       0,
+       11,
+       1,
+       1
+      ],
+      [
+       "mud",
+       43,
+       11,
+       1,
+       1
+      ],
+      [
+       "mud",
+       0,
+       12,
+       1,
+       1
+      ],
+      [
+       "mud",
+       43,
+       12,
+       1,
+       1
+      ],
+      [
+       "mud",
+       0,
+       13,
+       1,
+       1
+      ],
+      [
+       "mud",
+       43,
+       13,
+       1,
+       1
+      ],
+      [
+       "mud",
+       43,
+       14,
+       1,
+       1
+      ],
+      [
+       "mud",
+       43,
+       15,
+       1,
+       1
+      ],
+      [
+       "mud",
+       0,
+       16,
+       1,
+       1
+      ],
+      [
+       "mud",
+       43,
+       16,
+       1,
+       1
+      ],
+      [
+       "mud",
+       0,
+       17,
+       1,
+       1
+      ],
+      [
+       "mud",
+       43,
+       17,
+       1,
+       1
+      ],
+      [
+       "mud",
+       0,
+       18,
+       1,
+       1
+      ],
+      [
+       "mud",
+       43,
+       18,
+       1,
+       1
+      ],
+      [
+       "mud",
+       0,
+       19,
+       1,
+       1
+      ],
+      [
+       "mud",
+       43,
+       19,
+       1,
+       1
+      ],
+      [
+       "mud",
+       0,
+       20,
+       1,
+       1
+      ],
+      [
+       "mud",
+       43,
+       20,
+       1,
+       1
+      ],
+      [
+       "mud",
+       0,
+       21,
+       1,
+       1
+      ],
+      [
+       "mud",
+       43,
+       21,
+       1,
+       1
+      ],
+      [
+       "mud",
+       0,
+       22,
+       1,
+       1
+      ],
+      [
+       "mud",
+       43,
+       22,
+       1,
+       1
+      ],
+      [
+       "mud",
+       0,
+       23,
+       1,
+       1
+      ],
+      [
+       "mud",
+       43,
+       23,
+       1,
+       1
+      ],
+      [
+       "mud",
+       0,
+       24,
+       1,
+       1
+      ],
+      [
+       "mud",
+       43,
+       24,
+       1,
+       1
+      ],
+      [
+       "mud",
+       0,
+       25,
+       1,
+       1
+      ],
+      [
+       "mud",
+       43,
+       25,
+       1,
+       1
+      ],
+      [
+       "mud",
+       0,
+       26,
+       1,
+       1
+      ],
+      [
+       "mud",
+       43,
+       26,
+       1,
+       1
+      ],
+      [
+       "mud",
+       0,
+       27,
+       1,
+       1
+      ],
+      [
+       "mud",
+       1,
+       27,
+       1,
+       1
+      ],
+      [
+       "mud",
+       2,
+       27,
+       1,
+       1
+      ],
+      [
+       "mud",
+       3,
+       27,
+       1,
+       1
+      ],
+      [
+       "mud",
+       4,
+       27,
+       1,
+       1
+      ],
+      [
+       "mud",
+       5,
+       27,
+       1,
+       1
+      ],
+      [
+       "mud",
+       6,
+       27,
+       1,
+       1
+      ],
+      [
+       "mud",
+       7,
+       27,
+       1,
+       1
+      ],
+      [
+       "mud",
+       8,
+       27,
+       1,
+       1
+      ],
+      [
+       "mud",
+       9,
+       27,
+       1,
+       1
+      ],
+      [
+       "mud",
+       10,
+       27,
+       1,
+       1
+      ],
+      [
+       "mud",
+       11,
+       27,
+       1,
+       1
+      ],
+      [
+       "mud",
+       12,
+       27,
+       1,
+       1
+      ],
+      [
+       "mud",
+       13,
+       27,
+       1,
+       1
+      ],
+      [
+       "mud",
+       14,
+       27,
+       1,
+       1
+      ],
+      [
+       "mud",
+       15,
+       27,
+       1,
+       1
+      ],
+      [
+       "mud",
+       16,
+       27,
+       1,
+       1
+      ],
+      [
+       "mud",
+       23,
+       27,
+       1,
+       1
+      ],
+      [
+       "mud",
+       24,
+       27,
+       1,
+       1
+      ],
+      [
+       "mud",
+       25,
+       27,
+       1,
+       1
+      ],
+      [
+       "mud",
+       26,
+       27,
+       1,
+       1
+      ],
+      [
+       "mud",
+       27,
+       27,
+       1,
+       1
+      ],
+      [
+       "mud",
+       28,
+       27,
+       1,
+       1
+      ],
+      [
+       "mud",
+       29,
+       27,
+       1,
+       1
+      ],
+      [
+       "mud",
+       30,
+       27,
+       1,
+       1
+      ],
+      [
+       "mud",
+       31,
+       27,
+       1,
+       1
+      ],
+      [
+       "mud",
+       32,
+       27,
+       1,
+       1
+      ],
+      [
+       "mud",
+       33,
+       27,
+       1,
+       1
+      ],
+      [
+       "mud",
+       34,
+       27,
+       1,
+       1
+      ],
+      [
+       "mud",
+       35,
+       27,
+       1,
+       1
+      ],
+      [
+       "mud",
+       36,
+       27,
+       1,
+       1
+      ],
+      [
+       "mud",
+       37,
+       27,
+       1,
+       1
+      ],
+      [
+       "mud",
+       38,
+       27,
+       1,
+       1
+      ],
+      [
+       "mud",
+       39,
+       27,
+       1,
+       1
+      ],
+      [
+       "mud",
+       40,
+       27,
+       1,
+       1
+      ],
+      [
+       "mud",
+       41,
+       27,
+       1,
+       1
+      ],
+      [
+       "mud",
+       42,
+       27,
+       1,
+       1
+      ],
+      [
+       "mud",
+       43,
+       27,
+       1,
+       1
+      ],
+      [
+       "mud",
+       20,
+       2,
+       3,
+       3
+      ],
+      [
+       "mud",
+       20,
+       8,
+       4,
+       3
+      ],
+      [
+       "mud",
+       26,
+       9,
+       4,
+       2
+      ],
+      [
+       "mud",
+       32,
+       10,
+       3,
+       2
+      ],
+      [
+       "mud",
+       38,
+       9,
+       4,
+       3
+      ],
+      [
+       "mud",
+       22,
+       18,
+       5,
+       2
+      ],
+      [
+       "mud",
+       29,
+       17,
+       3,
+       4
+      ],
+      [
+       "mud",
+       34,
+       19,
+       3,
+       3
+      ],
+      [
+       "mud",
+       39,
+       17,
+       3,
+       3
+      ],
+      [
+       "mud",
+       31,
+       23,
+       5,
+       2
+      ],
+      [
+       "mud",
+       20,
+       6,
+       2,
+       1
+      ]
+     ],
+     "decor": [
+      [
+       "c22_govhouse",
+       34,
+       6
+      ],
+      [
+       "c22_mosque",
+       25,
+       24
+      ],
+      [
+       "c22_mudhouse",
+       4,
+       6
+      ],
+      [
+       "c22_mudhouse",
+       6,
+       22
+      ],
+      [
+       "c22_mudhouse",
+       3,
+       20
+      ],
+      [
+       "c22_stall",
+       29,
+       12
+      ],
+      [
+       "c22_stall",
+       37,
+       17
+      ],
+      [
+       "c22_sand",
+       25,
+       7,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_sand",
+       31,
+       15,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_sand",
+       40,
+       13,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_sand",
+       37,
+       25,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_sand",
+       28,
+       3,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_tuft",
+       3,
+       3,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_tuft",
+       7,
+       10,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_tuft",
+       4,
+       18,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_tuft",
+       10,
+       25,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c22_tuft",
+       2,
+       24,
+       {
+        "flat": true
+       }
+      ]
+     ],
+     "moving": [
+      [
+       "boat",
+       11,
+       8,
+       26
+      ],
+      [
+       "boat",
+       15,
+       22,
+       -20
+      ],
+      [
+       "smoke",
+       4,
+       4
+      ],
+      [
+       "washing",
+       25,
+       12
+      ],
+      [
+       "washing",
+       37,
+       22
+      ],
+      [
+       "crowd",
+       24,
+       16,
+       [
+        "c22_elite",
+        41
+       ]
+      ],
+      [
+       "crowd",
+       40,
+       13,
+       [
+        "c22_hamida",
+        30
+       ]
+      ]
+     ],
+     "stations": [],
+     "people": [
+      {
+       "name": "Hamida Khalil",
+       "sprite": "c22_hamida",
+       "talk": [
+        {
+         "lines": [
+          "Cairo, 1919. I work with my hands, unveiled but well covered, and I march.",
+          "Find out why everyone is angry: a peasant in the fields, the bread seller and a journalist."
+         ],
+         "if": [
+          "!c22_cairo_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c22_cairo_met"
+          ],
+          "note": "In 1919 thousands of Egyptian women, both veiled elite women and working women like Hamida Khalil and Shafika Muhammad, joined mass protests against British rule."
+         }
+        },
+        {
+         "lines": [
+          "Now you know why we rose. Shafika Muhammad was shot on March 14. We do not forget.",
+          "Take this through your rift, and take her name with it."
+         ],
+         "if": [
+          "nile_played",
+          "!c22_cairo_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c22_cairo_done"
+          ],
+          "note": "British troops restored control at the cost of many lives, but had to listen. Egypt won limited independence from 1922, while the British kept rights around the Suez Canal.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "Sa'd Zaghlul is by the government house. He wants a sharp delegate."
+         ],
+         "if": [
+          "c22_griev>=3",
+          "!nile_played"
+         ]
+        },
+        {
+         "lines": [
+          "The fields are across the bridge. The others are in these lanes."
+         ],
+         "if": [
+          "c22_cairo_met"
+         ]
+        },
+        {
+         "lines": [
+          "Women who march will not quietly go back indoors."
+         ]
+        }
+       ],
+       "id": "hamida",
+       "at": [
+        23,
+        14
+       ]
+      },
+      {
+       "name": "Egyptian Peasant",
+       "sprite": "c22_fellah",
+       "talk": [
+        {
+         "lines": [
+          "The army took our animals and made men into porters. Great landlords grow rich on cotton.",
+          "Most of us are left with little land or none."
+         ],
+         "if": [
+          "c22_cairo_met",
+          "!seen_fellah"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_fellah"
+          ],
+          "add": {
+           "c22_griev": 1
+          },
+          "note": "In wartime Egypt, forced labor and seizure of draft animals enraged peasants. The great landlords, the ayan, had gained most under British rule."
+         }
+        },
+        {
+         "lines": [
+          "Without my donkey, how do I plough?"
+         ]
+        }
+       ],
+       "id": "fellah",
+       "at": [
+        5,
+        9
+       ]
+      },
+      {
+       "name": "Bread Seller",
+       "sprite": "c22_baker",
+       "talk": [
+        {
+         "lines": [
+          "Bread, cloth, lamp oil: every price runs away. Soldiers from all over the empire eat our food.",
+          "Some people have starved."
+         ],
+         "if": [
+          "c22_cairo_met",
+          "!seen_baker"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_baker"
+          ],
+          "add": {
+           "c22_griev": 1
+          },
+          "note": "Runaway inflation and food shortages hit ordinary Egyptians as large British and empire forces were stationed there. Some died of malnutrition."
+         }
+        },
+        {
+         "lines": [
+          "Cotton jobs came with the war, but the pay could not keep up."
+         ]
+        }
+       ],
+       "id": "baker",
+       "at": [
+        29,
+        14
+       ]
+      },
+      {
+       "name": "Egyptian Journalist",
+       "sprite": "c22_journalist",
+       "talk": [
+        {
+         "lines": [
+          "1906, Dinshawai. Officers shooting pigeons hit a woman. A fight followed, and four villagers were hanged.",
+          "After that, many swore never to cooperate with the British."
+         ],
+         "if": [
+          "c22_cairo_met",
+          "!seen_journalist"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_journalist"
+          ],
+          "add": {
+           "c22_griev": 1
+          },
+          "note": "The harsh British reprisals after the 1906 Dinshawai incident turned Egyptians of many classes against the occupation. Journalists led Egyptian nationalism."
+         }
+        },
+        {
+         "lines": [
+          "In India lawyers lead. Here it is we journalists."
+         ]
+        }
+       ],
+       "id": "journalist",
+       "at": [
+        36,
+        13
+       ]
+      },
+      {
+       "name": "Sa'd Zaghlul",
+       "sprite": "c22_zaghlul",
+       "talk": [
+        {
+         "lines": [
+          "We asked to send a delegation, a wafd, to the peace conference. Britain said no. The country rose.",
+          "Show me you know one nationalist road from another."
+         ],
+         "if": [
+          "c22_griev>=3",
+          "!nile_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:nile"
+         }
+        },
+        {
+         "lines": [
+          "Our Wafd Party now speaks with one strong voice. Freedom will come in stages."
+         ],
+         "if": [
+          "nile_played"
+         ]
+        },
+        {
+         "lines": [
+          "Hear the people first. A leader who does not listen leads nobody."
+         ]
+        }
+       ],
+       "id": "zaghlul",
+       "at": [
+        34,
+        8
+       ]
+      },
+      {
+       "name": "Australian Soldier",
+       "sprite": "c22_anzac",
+       "talk": [
+        {
+         "lines": [
+          "Egypt was our base. In 1915 we went to Gallipoli in Turkey. The Turks held, and we paid dearly.",
+          "Guarding the Suez Canal mattered most to London."
+         ],
+         "if": [
+          "!c22_anzac_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c22_anzac_met"
+          ],
+          "note": "Egypt was a staging ground for British, Australian and New Zealand forces. In 1915 the Turks defeated the British-led landing at Gallipoli."
+         }
+        },
+        {
+         "lines": [
+          "My country is a British Dominion. We came when called."
+         ]
+        }
+       ],
+       "id": "anzac",
+       "at": [
+        25,
+        4
+       ]
+      },
+      {
+       "name": "Turkish Veteran",
+       "sprite": "c22_turk",
+       "talk": [
+        {
+         "lines": [
+          "The Ottoman Empire is gone. But Mustafa Kemal, Ataturk, rallied us against invasion.",
+          "By 1923 we had a republic. Later came new letters and votes for women."
+         ],
+         "if": [
+          "!c22_turk_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c22_turk_met"
+          ],
+          "note": "Ataturk drove back Greek armies and founded the Turkish republic by 1923, expelling many Greeks. His reforms included a Latin alphabet and votes for women."
+         }
+        },
+        {
+         "lines": [
+          "Much of what he changes began under the Ottomans."
+         ]
+        }
+       ],
+       "id": "turk",
+       "at": [
+        31,
+        21
+       ]
+      },
+      {
+       "name": "Armenian Refugee",
+       "sprite": "c22_armenian",
+       "talk": [
+        {
+         "lines": [
+          "In 1915 the Young Turk leaders blamed our people for their own defeats and attacked us.",
+          "As many as a million Armenians died. I fled. Please remember it."
+         ],
+         "if": [
+          "!c22_arm_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c22_arm_met"
+          ],
+          "note": "The Armenian genocide of 1915: Ottoman leaders covering military failures attacked the Armenians. As many as a million died and hundreds of thousands fled."
+         }
+        },
+        {
+         "lines": [
+          "Most of us had been loyal or had taken no side at all."
+         ]
+        }
+       ],
+       "id": "armenian",
+       "at": [
+        41,
+        23
+       ]
+      }
+     ]
+    },
+    "clouds": false
+   }
+  }
+ }
+}
