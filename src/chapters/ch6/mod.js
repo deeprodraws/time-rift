@@ -169,6 +169,11 @@ export function act(S, str) {
 
 function dropLoad(S) {
   const f = flags(S);
+  // A dropped fur goes back to its trapper, or the tribute could run short of furs.
+  if (f.carrying && f.carryItem === 'fur') {
+    const got = [1, 2, 3].filter(i => f['got_fur' + i]);
+    while (got.length > (f.furs || 0)) delete f['got_fur' + got.pop()];
+  }
   delete f.carrying; delete f.carryItem; delete f.carryArea;
   if (S.c6.carryImg) S.c6.carryImg.setVisible(false);
   S.speedMul = 1;

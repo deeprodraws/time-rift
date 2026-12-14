@@ -140,8 +140,8 @@ export default class WorldScene extends Phaser.Scene {
   ok(conds) {
     if (!conds) return true;
     return (Array.isArray(conds) ? conds : [conds]).every(c => {
-      const m = /^(\w+)>=(\d+)$/.exec(c);
-      if (m) return this.value(m[1]) >= Number(m[2]);
+      const m = /^(\w+)(>=|<)(\d+)$/.exec(c);   // "count>=3" or "count<3"
+      if (m) return m[2] === '<' ? this.value(m[1]) < Number(m[3]) : this.value(m[1]) >= Number(m[3]);
       return c[0] === '!' ? !this.value(c.slice(1)) : !!this.value(c);
     });
   }
