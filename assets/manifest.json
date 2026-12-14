@@ -20,5 +20,27 @@
     "hero_mage_u": "people/hero_mage_u.png",
     "hero_mage_uw": "people/hero_mage_uw.png",
     "mage": "people/mage.png"
+  },
+  "sheets": {
+    "hero_knight_8": {
+      "file": "people/hero_knight_8.png",
+      "w": 32,
+      "h": 32
+    },
+    "hero_healer_8": {
+      "file": "people/hero_healer_8.png",
+      "w": 32,
+      "h": 32
+    },
+    "hero_archer_8": {
+      "file": "people/hero_archer_8.png",
+      "w": 32,
+      "h": 32
+    },
+    "hero_mage_8": {
+      "file": "people/hero_mage_8.png",
+      "w": 32,
+      "h": 31
+    }
   }
 }

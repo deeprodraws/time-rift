@@ -14,6 +14,7 @@ import { txt, button } from '../core/ui.js';
 import { DialogBox } from '../core/dialog.js';
 import { tilesFor, TILE } from '../core/tiles.js';
 import { music } from '../core/music.js';
+import { dirOf, heroFrame, sheetFor, DIR_SOUTH } from '../core/heroanim.js';
 import { sfx } from '../core/sfx.js';
 import { clamp, rand, pick } from '../core/util.js';
 import { loadChapter } from '../data/chapters.js';
@@ -188,6 +189,9 @@ export default class HubScene extends Phaser.Scene {
     this.walkT = 0;
     this.faceUp = false;
     this.player = this.add.image(this.px, this.py, this.heroKey).setOrigin(0.5, 1);
+    this.sheet8 = sheetFor(this, this.heroKey);
+    this.dir8 = this.faceUp ? 6 : DIR_SOUTH;
+    if (this.sheet8) this.player.setTexture(this.sheet8, heroFrame(this.dir8, 0));
     this.playerSh = this.shadow(this.px, this.py);
     this.layer.add(this.player);
 
@@ -466,13 +470,17 @@ export default class HubScene extends Phaser.Scene {
     const ox = this.px, oy = this.py;
     if (dx && this.canStep(this.px + dx * step, this.py)) this.px += dx * step;
     if (dy && this.canStep(this.px, this.py + dy * step)) this.py += dy * step;
-    if (dx) this.player.setFlipX(dx < 0);
-    if (dx || dy) this.faceUp = dy < 0 && Math.abs(dy) >= Math.abs(dx);
+    if (dx || dy) { this.faceUp = dy < 0 && Math.abs(dy) >= Math.abs(dx); this.dir8 = dirOf(dx, dy); }
     const moving = ox !== this.px || oy !== this.py;
     this.walkT = moving ? this.walkT + dt : 0;
-    const fr = moving && Math.floor(this.walkT / 150) % 2 === 1;
-    this.player.setTexture(this.frame(this.heroKey, fr, this.faceUp));
-    this.player.setPosition(Math.round(this.px), Math.round(this.py) - (fr ? 1 : 0));
+    if (this.sheet8) {   // 8 directions, with the bob drawn into the frames
+      this.player.setTexture(this.sheet8, heroFrame(this.dir8, this.walkT)).setPosition(Math.round(this.px), Math.round(this.py));
+    } else {
+      if (dx) this.player.setFlipX(dx < 0);
+      const fr = moving && Math.floor(this.walkT / 150) % 2 === 1;
+      this.player.setTexture(this.frame(this.heroKey, fr, this.faceUp));
+      this.player.setPosition(Math.round(this.px), Math.round(this.py) - (fr ? 1 : 0));
+    }
     this.playerSh.setPosition(Math.round(this.px), Math.round(this.py) - 1);
 
     // Step into a portal's mouth. You have to walk out and back in to use it again.
