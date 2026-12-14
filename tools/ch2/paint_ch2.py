@@ -361,14 +361,34 @@ DH = 48          # dhow cell size
 DN = 16          # headings in the sheet
 
 
+def hull2d(pts):
+    """Convex hull of 2D points (monotone chain), in drawing order."""
+    pts = sorted(set(pts))
+    if len(pts) < 3:
+        return pts
+
+    def cross(o, a, b):
+        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+    lo, hi = [], []
+    for q in pts:
+        while len(lo) >= 2 and cross(lo[-2], lo[-1], q) <= 0:
+            lo.pop()
+        lo.append(q)
+    for q in reversed(pts):
+        while len(hi) >= 2 and cross(hi[-2], hi[-1], q) <= 0:
+            hi.pop()
+        hi.append(q)
+    return lo[:-1] + hi[:-1]
+
+
 def dhow_frame(heading, sail_side, scale=4):
     """A dhow in 3/4 view heading at `heading` radians (0 = east, pi/2 = south on screen).
-    Pointed bow, square stern, a raised hull side for depth, one mast and a lateen sail
-    swung out to `sail_side` (-1 or 1)."""
+    The hull sits IN the water: we only draw it down to the waterline, darken the wet planks,
+    put a dark patch of displaced water around it and a line of foam where wood meets sea."""
     S = DH * scale
     big = Image.new('RGBA', (S, S), (0, 0, 0, 0))
     dr = ImageDraw.Draw(big)
-    cx, cy = S / 2, S / 2 + 8 * scale
+    cx, cy = S / 2, S / 2 + 10 * scale
     ca, sa = math.cos(heading), math.sin(heading)
 
     def P(fx, fy, z=0.0):     # forward, sideways, height (hull units) -> screen px
@@ -377,53 +397,79 @@ def dhow_frame(heading, sail_side, scale=4):
         return (cx + X * scale, cy + (Y * 0.62 - z) * scale)
 
     outline_pts = [(13, 0), (9, 3.4), (2, 4.4), (-6, 4.2), (-10, 3.6), (-10, -3.6), (-6, -4.2), (2, -4.4), (9, -3.4)]
-    deck = [P(fx, fy, 3) for fx, fy in outline_pts]
-    bottom = [P(fx * 0.9, fy * 0.75, 0) for fx, fy in outline_pts]
-    # hull sides: quads between deck edge and keel edge, darker on the side facing away from the light
+    DECK = 2.4
+    deck = [P(fx, fy, DECK) for fx, fy in outline_pts]
+    water = [P(fx, fy, 0) for fx, fy in outline_pts]       # the waterline: nothing below this is drawn
+    wet = [P(fx, fy, 0.8) for fx, fy in outline_pts]
     n = len(outline_pts)
     quads = []
     for i in range(n):
         j = (i + 1) % n
-        q = [deck[i], deck[j], bottom[j], bottom[i]]
         mid_y = (deck[i][1] + deck[j][1]) / 2
-        quads.append((mid_y, q, i))
-    for _, q, i in sorted(quads):
+        quads.append((mid_y, i, j))
+    for _, i, j in sorted(quads):
         fx, fy = outline_pts[i]
         nx = fx * ca - fy * sa
         lit = nx < 0.5            # light comes from the upper left
-        dr.polygon(q, fill=(122, 80, 48, 255) if lit else (86, 56, 36, 255))
+        dr.polygon([deck[i], deck[j], wet[j], wet[i]], fill=(122, 80, 48, 255) if lit else (86, 56, 36, 255))
+        dr.polygon([wet[i], wet[j], water[j], water[i]], fill=(70, 52, 44, 255) if lit else (52, 40, 36, 255))
     dr.polygon(deck, fill=(190, 142, 92, 255))
-    inner = [P(fx * 0.8, fy * 0.7, 3) for fx, fy in outline_pts]
+    inner = [P(fx * 0.8, fy * 0.7, DECK) for fx, fy in outline_pts]
     dr.polygon(inner, fill=(168, 122, 78, 255))
     for k in (-6, -2, 2, 6):  # planks
-        dr.line([P(k, -2.8, 3), P(k, 2.8, 3)], fill=(150, 106, 66, 255), width=max(1, scale // 2))
-    dr.polygon([P(-10, 3.6, 3), P(-10, -3.6, 3), P(-10, -3.6, 6), P(-10, 3.6, 6)], fill=(110, 72, 44, 255))  # raised stern
-    # cargo bales on deck
+        dr.line([P(k, -2.8, DECK), P(k, 2.8, DECK)], fill=(150, 106, 66, 255), width=max(1, scale // 2))
+    dr.polygon([P(-10, 3.6, DECK), P(-10, -3.6, DECK), P(-10, -3.6, DECK + 3), P(-10, 3.6, DECK + 3)], fill=(110, 72, 44, 255))  # raised stern
     for bx, by, col in ((-4, 1.2, (196, 70, 60, 255)), (-5, -1.4, (70, 120, 170, 255))):
-        dr.polygon([P(bx - 1.4, by - 1, 3), P(bx + 1.4, by - 1, 3), P(bx + 1.4, by + 1, 3), P(bx - 1.4, by + 1, 3)], fill=col)
-    # mast and lateen sail
-    sw = sail_side * 0.55
+        dr.polygon([P(bx - 1.4, by - 1, DECK), P(bx + 1.4, by - 1, DECK), P(bx + 1.4, by + 1, DECK), P(bx - 1.4, by + 1, DECK)], fill=col)
+    # mast and lateen sail, swung well out so it never shows edge-on as a thin stick
+    sw = sail_side * 0.95
     ux, uy = math.cos(sw), math.sin(sw)
 
     def Q(f, z):              # along the swung sail line
         return P(f * ux, f * uy, z)
-    tack, peak, clew = Q(11, 6), Q(-9, 27), Q(-6, 6)
-    belly = Q(-1, 9)
-    bx = belly[0] + sail_side * 2.5 * scale * (-sa)
-    by = belly[1] + sail_side * 2.5 * scale * ca * 0.62
-    sail = [tack, peak, clew, (bx, by)]
-    mast_base, mast_top = P(1, 0, 3), P(1, 0, 22)
-    front = (ux * ca - uy * sa) * 0 + math.sin(heading) > 0   # sail is drawn in front of the mast when heading down-screen
+    tack, peak, clew = Q(11, DECK + 3), Q(-9, DECK + 24), Q(-6, DECK + 3)
+    belly = Q(-1, DECK + 6)
+    # The wind pushes the cloth out to the downwind side. Seen end-on that push is almost all
+    # up and down the screen, so we always add some sideways billow to keep the sail wide.
+    ox = sail_side * (-uy * ca - ux * sa)
+    oy = sail_side * (-uy * sa + ux * ca) * 0.62
+    if abs(ox) < 0.7:
+        ox += (0.7 - abs(ox)) * (1 if ox >= 0 else -1) if ox else 0.7 * sail_side
+    bx = belly[0] + ox * 7 * scale
+    by = belly[1] + oy * 7 * scale
+    peak = (peak[0] + ox * 4 * scale, peak[1] + oy * 4 * scale)
+    sail = hull2d([tack, peak, clew, (bx, by)])   # convex outline, so the cloth never folds through itself
+    mast_base, mast_top = P(1, 0, DECK), P(1, 0, DECK + 19)
+    front = math.sin(heading) > 0   # sail is drawn in front of the mast when heading down-screen
     if not front:
         dr.line([mast_base, mast_top], fill=(70, 48, 30, 255), width=scale)
     dr.polygon(sail, fill=(242, 232, 208, 255))
     dr.polygon([tack, (bx, by), clew], fill=(214, 198, 166, 255))        # shaded belly
-    dr.line([Q(9, 6.5), Q(-7, 24.5)], fill=(226, 212, 184, 255), width=max(1, scale // 2))   # a seam
-    dr.line([Q(13, 4.5), peak], fill=(110, 76, 46, 255), width=scale)  # the long yard
+    dr.line([Q(9, DECK + 3.5), Q(-7, DECK + 21.5)], fill=(226, 212, 184, 255), width=max(1, scale // 2))   # a seam
+    dr.line([Q(13, DECK + 1.5), peak], fill=(110, 76, 46, 255), width=scale)  # the long yard
     if front:
         dr.line([mast_base, mast_top], fill=(70, 48, 30, 255), width=scale)
-    small = big.resize((DH, DH), Image.NEAREST)
-    return outline(small)
+    hull = outline(big.resize((DH, DH), Image.NEAREST))
+
+    # Water around the hull, drawn at full size then shrunk: a dark ring of pushed-aside water
+    # under the boat and a broken line of foam hugging the waterline in front.
+    halo = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    hd = ImageDraw.Draw(halo)
+    hd.polygon([P(fx * 1.25 + 1.5, fy * 1.6, 0) for fx, fy in outline_pts], fill=(10, 40, 70, 120))
+    hd.polygon([P(fx * 1.1 + 0.5, fy * 1.25, 0) for fx, fy in outline_pts], fill=(8, 30, 56, 150))
+    foam = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    fd = ImageDraw.Draw(foam)
+    ring = [P(fx * 1.06, fy * 1.12, 0) for fx, fy in outline_pts]
+    for i in range(n):
+        a, b = ring[i], ring[(i + 1) % n]
+        if (a[1] + b[1]) / 2 >= cy - 0.6 * scale:     # only the near side of the hull shows its foam
+            fd.line([a, b], fill=(236, 248, 255, 235), width=scale)
+    bow = P(13.6, 0, 0)
+    fd.ellipse([bow[0] - 2 * scale, bow[1] - scale, bow[0] + 2 * scale, bow[1] + scale], fill=(236, 248, 255, 220))
+    out = halo.resize((DH, DH), Image.BILINEAR)
+    out.alpha_composite(hull)
+    out.alpha_composite(foam.resize((DH, DH), Image.NEAREST))
+    return out
 
 
 def make_dhow_sheet():

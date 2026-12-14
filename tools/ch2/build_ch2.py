@@ -526,31 +526,31 @@ cause_effect = [
 # ---------------------------------------------------------------- quests
 quests = [
     {'id': 'ivory', 'title': 'The Ivory Run', 'steps': [
-        {'text': 'Talk to the ivory merchant in the Zenj market', 'done': 'ivory_start'},
-        {'text': 'Sail east to Hangzhou and trade the ivory for porcelain', 'done': 'porcelain_got'},
-        {'text': 'Bring the porcelain back to the Zenj coast', 'done': 'ivory_done'},
+        {'text': 'Talk to the ivory merchant in the Zenj market', 'done': 'ivory_start', 'go': {'area': 'zenj', 'npc': '2'}},
+        {'text': 'Sail east to Hangzhou and trade the ivory for porcelain', 'done': 'porcelain_got', 'go': {'area': 'hangzhou', 'npc': '2'}},
+        {'text': 'Bring the porcelain back to the Zenj coast', 'done': 'ivory_done', 'go': {'area': 'zenj', 'npc': '2'}},
     ]},
     {'id': 'exam', 'title': 'The Examination', 'start': 'ivory_start', 'steps': [
-        {'text': 'Pass the chief examiner\'s test in Hangzhou', 'done': 'exam_done'},
+        {'text': 'Pass the chief examiner\'s test in Hangzhou', 'done': 'exam_done', 'go': {'area': 'hangzhou', 'npc': '1'}},
     ]},
     {'id': 'numbers', 'title': 'Numbers on the Wind', 'start': 'porcelain_got', 'steps': [
-        {'text': 'Sail to Sind in India and meet the mathematician', 'done': ['has_numerals']},
-        {'text': 'Hear the Sufi saint and the Hindu holy man in Sind', 'done': 'music_done'},
-        {'text': 'Carry the numbers to the scholar of the stars in Baghdad', 'done': 'numerals_done'},
+        {'text': 'Sail to Sind in India and meet the mathematician', 'done': ['has_numerals'], 'go': {'area': 'sind', 'npc': '5'}},
+        {'text': 'Hear the Sufi saint and the Hindu holy man in Sind', 'done': 'music_done', 'go': {'area': 'sind', 'npc': ['1', '2']}},
+        {'text': 'Carry the numbers to the scholar of the stars in Baghdad', 'done': 'numerals_done', 'go': {'area': 'baghdad', 'npc': '4'}},
     ]},
     {'id': 'stamps', 'title': 'Three Stamps', 'start': 'numerals_done', 'steps': [
-        {'text': 'Reach Constantinople. Take the caravan from the Red Sea to Egypt', 'done': 'stamps_start'},
-        {'text': 'Collect three stamps', 'done': ['stamp1', 'stamp2', 'stamp3']},
-        {'text': 'Return to the Chief of the Office of Stamps', 'done': 'stamps_done'},
+        {'text': 'Reach Constantinople. Take the caravan from the Red Sea to Egypt', 'done': 'stamps_start', 'go': {'area': 'constantinople', 'npc': '1'}},
+        {'text': 'Collect three stamps', 'done': ['stamp1', 'stamp2', 'stamp3'], 'go': {'area': 'constantinople', 'npc': ['2', '3', '9']}},
+        {'text': 'Return to the Chief of the Office of Stamps', 'done': 'stamps_done', 'go': {'area': 'constantinople', 'npc': '1'}},
     ]},
     {'id': 'gold', 'title': 'Salt for Gold', 'start': 'stamps_done', 'steps': [
-        {'text': 'Sail west to the Maghrib and ride the caravan to Mali', 'done': 'salt_got'},
-        {'text': 'Trade the salt for gold', 'done': 'gold_done'},
-        {'text': 'Hear the griot sing of Sundiata', 'done': 'griot_done'},
+        {'text': 'Sail west to the Maghrib and ride the caravan to Mali', 'done': 'salt_got', 'go': {'area': 'mali', 'npc': '3'}},
+        {'text': 'Trade the salt for gold', 'done': 'gold_done', 'go': {'area': 'mali', 'npc': '2'}},
+        {'text': 'Hear the griot sing of Sundiata', 'done': 'griot_done', 'go': {'area': 'mali', 'npc': '5'}},
     ]},
     {'id': 'storm', 'title': 'The Steppe Storm', 'steps': [
-        {'text': f'Gather {NEED} time shards', 'done': f'shards>={NEED}'},
-        {'text': 'Enter the rift in Baghdad', 'done': 'never'},
+        {'text': f'Gather {NEED} time shards', 'done': f'shards>={NEED}', 'go': {'shards': True}},
+        {'text': 'Enter the rift in Baghdad', 'done': 'never', 'go': {'area': 'baghdad', 'npc': 'gate'}},
     ]},
 ]
 # Quest "done" for numbers step 1: has_numerals is cleared when delivered, so also count the delivery.

@@ -39,10 +39,12 @@ SHAPES = [
     ('desert', [(58, 3), (92, 3), (94, 13), (80, 15), (62, 15)]),                # the steppe and Central Asian deserts
     ('mount', [(78, 15), (99, 16), (98, 21), (90, 21), (80, 20)]),               # the Himalaya
     ('mount', [(66, 13), (74, 13), (76, 18), (68, 19)]),                         # the mountains above Persia
+    ('desert', [(51.5, 21.6), (57.5, 20.5), (58, 25.6), (54.4, 25.2), (52.8, 23.6)]),    # Sinai: the land bridge camels cross
     # Water cut back into the land
     ('water', [(50, 3), (63, 2), (65, 6), (60, 10), (52, 10), (49, 7)]),         # the Black Sea
     ('water', [(48.6, 9), (50.2, 9), (50.2, 13), (48.6, 13)]),                  # the strait at Constantinople
-    ('water', [(53.5, 23.6), (56.2, 24), (63.5, 40.5), (61.5, 41.5)]),          # the Red Sea
+    # the Red Sea: closed to the Mediterranean in the north (no canal, camels cross), open to the ocean in the south
+    ('water', [(54.8, 25.3), (56.8, 25.5), (63.5, 40.5), (63.4, 45.2), (61.2, 45.2), (61.5, 41.5)]),
     ('water', [(65.5, 22.5), (68.5, 22.5), (75.5, 35), (73, 36.5), (69, 28)]),  # the Persian Gulf
     ('water', [(43, 11), (48, 11), (48, 14), (44, 15)]),                         # the Aegean
     # The Atlantic edge: fog, no dhow goes past it
@@ -56,7 +58,7 @@ PORTS = [
     {'id': 'constantinople', 'name': 'Constantinople', 'kind': 'port', 'at': (49.4, 12.6), 'sub': 'Byzantine Empire'},
     {'id': 'maghrib', 'name': 'The Maghrib', 'kind': 'caravan', 'at': (18, 21.2), 'to': 'mali', 'sub': 'Camel caravans to Mali'},
     {'id': 'egypt', 'name': 'Egypt', 'kind': 'caravan', 'at': (51, 21.3), 'to': 'redsea', 'sub': 'Overland to the Red Sea'},
-    {'id': 'redsea', 'name': 'Red Sea', 'kind': 'caravan', 'at': (55, 25), 'to': 'egypt', 'sub': 'Overland to the Mediterranean'},
+    {'id': 'redsea', 'name': 'Red Sea', 'kind': 'caravan', 'at': (56, 26.6), 'to': 'egypt', 'sub': 'Overland to the Mediterranean'},
     {'id': 'baghdad', 'name': 'Baghdad', 'kind': 'port', 'at': (67, 23.6), 'sub': 'Abbasid caliphate'},
     {'id': 'india', 'name': 'Indian coast', 'kind': 'port', 'at': (78.6, 33), 'sub': 'Delhi sultanate'},
     {'id': 'zenj', 'name': 'The Zenj coast', 'kind': 'port', 'at': (57.4, 52), 'sub': 'Swahili trading towns'},

@@ -23,6 +23,7 @@ import { sfx } from '../../core/sfx.js';
 import { loadSave, storeSave } from '../../core/save.js';
 import { QuestionDeck } from '../../data/QuestionDeck.js';
 import { clamp, shuffle, rand, pick } from '../../core/util.js';
+import { currentStep } from '../../core/guide.js';
 
 const TOP = 16, BOT = 15;                // HUD bars
 const MAX_SPEED = 74;                    // px per second at the best angle
@@ -125,7 +126,12 @@ export default class SailScene extends Phaser.Scene {
       this.layer.add([glow, img]);
       this.wisps.push({ img, glow, x, y, hx: x, hy: y, vx: 0, vy: 0, think: 0, eid });
     });
-    this.boatSh = this.add.ellipse(0, 0, 26, 8, 0x0a1e3c, 0.32);
+    // A ring of ripples where the hull meets the water (the dark water and foam are painted on the sprite).
+    this.boatSh = this.add.ellipse(0, 0, 30, 10).setStrokeStyle(1, 0xeefaff, 0.55);
+    this.tweens.add({ targets: this.boatSh, scaleX: 1.45, scaleY: 1.45, alpha: 0, duration: 1300, repeat: -1 });
+    // Gold arrow over the harbour you need next.
+    this.beacon = this.add.triangle(0, 0, -6, 0, 6, 0, 0, 10, 0xffd75e).setStrokeStyle(1, 0x3a2600).setVisible(false);
+    this.layer.add(this.beacon);
     this.boat = this.add.sprite(0, 0, 'ch2_dhow', 0).setOrigin(0.5, 0.75);
     this.layer.add([this.boatSh, this.boat]);
 
@@ -165,6 +171,9 @@ export default class SailScene extends Phaser.Scene {
     this.cargoLabel = txt(this, 8, H - BOT - 30, 'CARGO', { color: '#ffd75e' }).setFontSize(13).setDepth(103);
     this.cargoText = txt(this, 8, H - BOT - 19, '', { color: '#f3ecdc' }).setFontSize(13).setDepth(103);
 
+    this.guideArrow = this.add.triangle(0, 0, 0, -6, 0, 6, 13, 0, 0xffd75e).setStrokeStyle(1, 0x3a2600).setDepth(60).setVisible(false);
+    this.guideLabel = txt(this, 0, 0, '', { ox: 0.5, oy: 0.5, color: '#ffd75e' }).setFontSize(13).setDepth(60).setVisible(false);
+    this.buildRoutes();
     this.dialog = new DialogBox(this, { y: H - 100, h: 82 });
     this.keys = this.input.keyboard.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT');
     this.input.keyboard.on('keydown-SPACE', () => this.interact());
@@ -262,6 +271,78 @@ export default class SailScene extends Phaser.Scene {
     this.camX = clamp(this.bx - W / 2, 0, mw - W);
     this.camY = clamp(this.by - (H + TOP - BOT) / 2, -TOP, mh - H + BOT);
     this.layer.setPosition(-Math.round(this.camX), -Math.round(this.camY));
+  }
+
+  // Which stretch of sea each harbour is on. The Mediterranean and the Indian Ocean only join
+  // through a caravan, so the arrow sends you to that caravan first.
+  buildRoutes() {
+    const d = this.data8, c = d.cell, G = d.grid, h = G.length, w = G[0].length;
+    const comp = new Int32Array(w * h).fill(-1);
+    let n = 0;
+    for (let i = 0; i < w * h; i++) {
+      if (comp[i] >= 0 || G[(i / w) | 0][i % w] !== '0') continue;
+      const stack = [i]; comp[i] = n;
+      while (stack.length) {
+        const k = stack.pop(), x = k % w, y = (k / w) | 0;
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+          const X = x + dx, Y = y + dy;
+          if (X < 0 || Y < 0 || X >= w || Y >= h) continue;
+          const j = Y * w + X;
+          if (comp[j] < 0 && G[Y][X] === '0') { comp[j] = n; stack.push(j); }
+        }
+      }
+      n++;
+    }
+    this.compAt = (px, py) => {
+      const cx = Math.floor(px / c), cy = Math.floor(py / c);
+      for (let r = 0; r < 6; r++) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
+        const X = cx + dx, Y = cy + dy;
+        if (X >= 0 && Y >= 0 && X < w && Y < h && comp[Y * w + X] >= 0) return comp[Y * w + X];
+      }
+      return -1;
+    };
+    this.portComp = {};
+    Object.entries(d.ports).forEach(([id, p]) => {    // judge each harbour from where a boat leaving it lands
+      const t = p.town || [p.x, p.y - 20], a = Math.atan2(p.y - t[1], p.x - t[0]);
+      this.portComp[id] = this.compAt(p.x + Math.cos(a) * 16, p.y + Math.sin(a) * 16);
+    });
+  }
+
+  // The harbour to head for now: the town of the current quest step, or the caravan that leads there.
+  nextPort() {
+    const step = currentStep(this), go = step && step.go;
+    if (!go) return null;
+    const P = this.seaDef.ports, here = this.compAt(this.bx, this.by);
+    const portFor = area => Object.keys(P).find(id => P[id].area === area && this.data8.ports[id]);
+    let dests = go.area ? [portFor(go.area)] : [];
+    if (go.shards) {      // every town that still hides a time shard scroll, nearest first
+      const left = Object.entries(this.world.areas).filter(([aid, a]) => a.map.some((row, ty) =>
+        [...row].some((ch, tx) => ch === '*' && !this.state.taken[`${aid}:${tx},${ty}`])));
+      dests = left.map(([aid]) => portFor(aid));
+    }
+    dests = dests.filter(Boolean).sort((a, b) => (this.portComp[a] !== here) - (this.portComp[b] !== here) ||
+      Math.hypot(this.data8.ports[a].x - this.bx, this.data8.ports[a].y - this.by) - Math.hypot(this.data8.ports[b].x - this.bx, this.data8.ports[b].y - this.by));
+    const dest = dests[0];
+    if (!dest) return null;
+    if (this.portComp[dest] === here) return dest;
+    return Object.keys(P).find(id => P[id].hop && this.portComp[id] === here && this.portComp[P[id].hop] === this.portComp[dest]) || dest;
+  }
+
+  updateGuide(time) {
+    const id = this.nextPort(), p = id && this.data8.ports[id];
+    const m = p && this.markers.find(mk => mk.id === id);
+    this.markers.forEach(mk => mk.bg.setStrokeStyle(mk === m ? 2 : 1, mk === m ? 0xffd75e : 0xe8b84a));
+    this.beacon.setVisible(!!p);
+    const dist = p ? Math.hypot(p.x - this.bx, p.y - this.by) : 0;
+    const show = p && !this.busy() && dist > 40;
+    this.guideArrow.setVisible(!!show); this.guideLabel.setVisible(!!show);
+    if (!p) return;
+    this.beacon.setPosition(p.x, p.y - 58 + Math.sin(time / 180) * 3);
+    if (!show) return;
+    const a = Math.atan2(p.y - this.by, p.x - this.bx);
+    const sx = this.bx - this.camX, sy = this.by - this.camY - 10, r = 34 + Math.sin(time / 200) * 2;
+    this.guideArrow.setPosition(sx + Math.cos(a) * r, sy + Math.sin(a) * r).setRotation(a);
+    this.guideLabel.setText(m ? m.def.label : '').setPosition(sx + Math.cos(a) * (r + 22), sy + Math.sin(a) * (r + 12));
   }
 
   nearPort() {
@@ -506,9 +587,9 @@ export default class SailScene extends Phaser.Scene {
     // Draw the dhow: nearest of 16 headings, sail swung to the side the wind blows it.
     const fr = Math.round(wrapA(this.heading) / (TAU / DN)) % DN;
     const side = Math.sin(diffA(w.to, this.heading)) > 0 ? 0 : 1;   // the sail swings out on the downwind side
-    const bob = Math.sin(time / 380) * 1.2;
-    this.boat.setFrame(side * DN + fr).setPosition(Math.round(this.bx), Math.round(this.by + bob));
-    this.boatSh.setPosition(Math.round(this.bx + 2), Math.round(this.by + 4));
+    this.boat.setFrame(side * DN + fr).setPosition(Math.round(this.bx), Math.round(this.by));
+    this.boatSh.setPosition(Math.round(this.bx), Math.round(this.by - 2));
+    this.updateGuide(time);
     if (this.speed > 12) {
       this.wakeT -= dt;
       if (this.wakeT <= 0) {

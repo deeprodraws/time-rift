@@ -24,6 +24,7 @@ import { DialogBox } from '../core/dialog.js';
 import { paintMap, tilesFor, TILE } from '../core/tiles.js';
 import { music } from '../core/music.js';
 import { makePerson } from '../core/people.js';
+import { Guide } from '../core/guide.js';
 import { dirOf, heroFrame, sheetFor, DIR_SOUTH } from '../core/heroanim.js';
 import { sfx } from '../core/sfx.js';
 import { loadSave, storeSave, clearSave } from '../core/save.js';
@@ -51,6 +52,7 @@ export default class WorldScene extends Phaser.Scene {
 
   create() {
     fitCamera(this);
+    this.guide = new Guide(this);    // gold arrow to the next quest step (steps with "go")
     const chapter = this.cfg.chapter;
     const world = chapter.world;
     this.chapter = chapter;
@@ -231,7 +233,7 @@ export default class WorldScene extends Phaser.Scene {
           const def = area.npcs[ch];
           const img = this.add.image(x, y, this.textures.exists(def.sprite) ? def.sprite : 'healer').setOrigin(0.5, 1);
           const mark = txt(this, x, y - 34, '!', { ox: 0.5, color: '#ffd75e', title: true });
-          const npc = { def, img, mark, x, y, home: { x, y }, wait: rand(500, 2500), goal: null, t: 0, sh: def.sprite === 'sign' ? null : this.shadow(x, y) };
+          const npc = { key: ch, def, img, mark, x, y, home: { x, y }, wait: rand(500, 2500), goal: null, t: 0, sh: def.sprite === 'sign' ? null : this.shadow(x, y) };
           img.setInteractive({ useHandCursor: true }).on('pointerdown', () => { if (this.near(npc, 34)) this.talk(npc); });
           this.npcs.push(npc);
           this.layer.add(img);
@@ -469,6 +471,7 @@ export default class WorldScene extends Phaser.Scene {
     });
     this.walkers.forEach(w => { w.img.setVisible(this.ok(w.def.if)); w.sh.setVisible(w.img.visible); });
     this.goalText = this.goal();
+    this.guide.refresh();
   }
 
   moveCamera() {
@@ -880,5 +883,6 @@ export default class WorldScene extends Phaser.Scene {
     const talkTo = this.npcs.find(n => this.near(n, 24));
     this.hint.setText(talkTo ? `SPACE: talk to ${talkTo.def.name}` : 'Goal: ' + this.goalText);
     this.moveCamera();
+    this.guide.update(time);
   }
 }

@@ -680,15 +680,27 @@
     "steps": [
      {
       "text": "Talk to the ivory merchant in the Zenj market",
-      "done": "ivory_start"
+      "done": "ivory_start",
+      "go": {
+       "area": "zenj",
+       "npc": "2"
+      }
      },
      {
       "text": "Sail east to Hangzhou and trade the ivory for porcelain",
-      "done": "porcelain_got"
+      "done": "porcelain_got",
+      "go": {
+       "area": "hangzhou",
+       "npc": "2"
+      }
      },
      {
       "text": "Bring the porcelain back to the Zenj coast",
-      "done": "ivory_done"
+      "done": "ivory_done",
+      "go": {
+       "area": "zenj",
+       "npc": "2"
+      }
      }
     ]
    },
@@ -699,7 +711,11 @@
     "steps": [
      {
       "text": "Pass the chief examiner's test in Hangzhou",
-      "done": "exam_done"
+      "done": "exam_done",
+      "go": {
+       "area": "hangzhou",
+       "npc": "1"
+      }
      }
     ]
    },
@@ -710,15 +726,30 @@
     "steps": [
      {
       "text": "Sail to Sind in India and meet the mathematician",
-      "done": "saw_math"
+      "done": "saw_math",
+      "go": {
+       "area": "sind",
+       "npc": "5"
+      }
      },
      {
       "text": "Hear the Sufi saint and the Hindu holy man in Sind",
-      "done": "music_done"
+      "done": "music_done",
+      "go": {
+       "area": "sind",
+       "npc": [
+        "1",
+        "2"
+       ]
+      }
      },
      {
       "text": "Carry the numbers to the scholar of the stars in Baghdad",
-      "done": "numerals_done"
+      "done": "numerals_done",
+      "go": {
+       "area": "baghdad",
+       "npc": "4"
+      }
      }
     ]
    },
@@ -729,7 +760,11 @@
     "steps": [
      {
       "text": "Reach Constantinople. Take the caravan from the Red Sea to Egypt",
-      "done": "stamps_start"
+      "done": "stamps_start",
+      "go": {
+       "area": "constantinople",
+       "npc": "1"
+      }
      },
      {
       "text": "Collect three stamps",
@@ -737,11 +772,23 @@
        "stamp1",
        "stamp2",
        "stamp3"
-      ]
+      ],
+      "go": {
+       "area": "constantinople",
+       "npc": [
+        "2",
+        "3",
+        "9"
+       ]
+      }
      },
      {
       "text": "Return to the Chief of the Office of Stamps",
-      "done": "stamps_done"
+      "done": "stamps_done",
+      "go": {
+       "area": "constantinople",
+       "npc": "1"
+      }
      }
     ]
    },
@@ -752,15 +799,27 @@
     "steps": [
      {
       "text": "Sail west to the Maghrib and ride the caravan to Mali",
-      "done": "salt_got"
+      "done": "salt_got",
+      "go": {
+       "area": "mali",
+       "npc": "3"
+      }
      },
      {
       "text": "Trade the salt for gold",
-      "done": "gold_done"
+      "done": "gold_done",
+      "go": {
+       "area": "mali",
+       "npc": "2"
+      }
      },
      {
       "text": "Hear the griot sing of Sundiata",
-      "done": "griot_done"
+      "done": "griot_done",
+      "go": {
+       "area": "mali",
+       "npc": "5"
+      }
      }
     ]
    },
@@ -770,11 +829,18 @@
     "steps": [
      {
       "text": "Gather 10 time shards",
-      "done": "shards>=10"
+      "done": "shards>=10",
+      "go": {
+       "shards": true
+      }
      },
      {
       "text": "Enter the rift in Baghdad",
-      "done": "never"
+      "done": "never",
+      "go": {
+       "area": "baghdad",
+       "npc": "gate"
+      }
      }
     ]
    }
