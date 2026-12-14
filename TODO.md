@@ -13,7 +13,7 @@ Last updated 2026-12-14. A new chat can start from this file: "Read TODO.md in t
 - [x] 16 (by Duet), merged
 - [x] 19 merged locally, needs on-screen check
 - [ ] 18 merged locally, needs on-screen check
-- [ ] 17 partly built (only minigames) in `worktrees/agent-aa4c2e66ff9329957`
+- [ ] 17 merged locally with its own look, needs playtest
 - [ ] 20 merged locally, needs on-screen check
 - [ ] 21 merged locally, needs on-screen check
 - [ ] 22 to 30 not started (at most 2 builders at once, on Sonnet)

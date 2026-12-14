@@ -149,6 +149,15 @@
       "file": "ch16-asian-transitions.json"
     },
     {
+      "id": "ch17-industrial-west",
+      "title": "Chapter 17: The Emergence of Industrial Society in the West",
+      "subtitle": "Revolution, steam and the road to war",
+      "file": "ch17-industrial-west.json",
+      "number": 17,
+      "years": "1750-1900",
+      "color": "#c8662e"
+    },
+    {
       "id": "ch18-industrialization-imperialism",
       "title": "Chapter 18: Industrialization and Imperialism: The Making of the European Global Order",
       "subtitle": "Europe's empires and the machines behind them",
