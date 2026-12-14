@@ -121,7 +121,8 @@ export default class WorldScene extends Phaser.Scene {
     if (this.code && this.code.create) this.code.create(this);
 
     // Playing in a multiplayer room: show the others and share the rift gate.
-    this.peers = this.cfg.room ? new WorldPeers(this) : null;
+    this.peers = null;
+    try { if (this.cfg.room) this.peers = new WorldPeers(this); } catch (err) { console.error('Open-world multiplayer:', err); }
 
     music.play(world.music || 'world');
     this.cameras.main.fadeIn(400, 0, 0, 0);

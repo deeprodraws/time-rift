@@ -101,7 +101,14 @@ export class WorldPeers {
 
   // ---------- every frame ----------
 
+  // A problem drawing the others must never freeze your own game.
   update(time, delta) {
+    try { this.step(time, delta); } catch (err) {
+      if (!this.broke) { this.broke = true; console.error('Open-world multiplayer:', err); }
+    }
+  }
+
+  step(time, delta) {
     const s = this.scene;
     if (!s.layer || !s.state) return;
     const dt = Math.min(delta, 100);
