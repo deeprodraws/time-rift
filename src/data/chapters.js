@@ -10,6 +10,12 @@ export async function loadChapter(meta) {
   ch.id = ch.id || meta.id;
   ch.title = ch.title || meta.title;
   validate(ch);
+  // A chapter can bring its own look and gameplay: world.mod is a module path under src/.
+  if (ch.world && ch.world.mod) {
+    const mod = await import('../' + ch.world.mod);
+    ch.mod = mod.default;
+    if (mod.prepare) mod.prepare();
+  }
   cache[meta.id] = ch;
   return ch;
 }

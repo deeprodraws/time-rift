@@ -11,6 +11,9 @@ import { loadChapter } from '../data/chapters.js';
 
 export async function startChapter(scene, meta, cls, opts = {}) {
   const chapter = await loadChapter(meta);
+  // A chapter can bring its own code (art and gameplay): world.module, relative to src/.
+  if (chapter.world && chapter.world.module && !chapter.code) chapter.code = await import('../' + chapter.world.module);
+  if (chapter.code && chapter.code.boot) chapter.code.boot(scene);
   const others = CLASS_ORDER.filter(c => c !== cls);
   const players = [
     { id: 'p1', name: 'YOU', cls, isBot: false },
@@ -19,9 +22,9 @@ export async function startChapter(scene, meta, cls, opts = {}) {
   const story = opts.story !== false;
   const cfg = { mode: 'local', chapter, players, localPlayerId: 'p1', story };
   if (opts.hub) cfg.hub = opts.hub;
-  const first = story && chapter.world ? 'World' : 'Battle';
+  const first = story && chapter.world ? (chapter.world.scene || 'World') : 'Battle';
   // A saved journey skips the opening cutscene and resumes in the overworld.
-  const resume = first === 'World' && !!loadSave(chapter.id);
+  const resume = first !== 'Battle' && !!loadSave(chapter.id);
   const intro = !resume && story && chapter.cutscenes && chapter.cutscenes.intro;
   if (intro) scene.scene.start('Cutscene', { shots: intro, music: chapter.storyMusic, next: { key: first, data: cfg } });
   else scene.scene.start(first, cfg);
