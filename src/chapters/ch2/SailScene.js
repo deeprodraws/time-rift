@@ -412,7 +412,7 @@ export default class SailScene extends Phaser.Scene {
     root.add(this.add.rectangle(0, 0, W, H, 0x000000, 0.6).setOrigin(0).setInteractive());
     root.add(this.add.rectangle(W / 2 - 120, 70, 240, 120, 0x120e1c).setOrigin(0).setStrokeStyle(2, 0xe8b84a));
     root.add(txt(this, W / 2, 88, 'AT SEA', { title: true, size: 8, ox: 0.5, oy: 0.5, color: '#ffd75e' }));
-    root.add(txt(this, W / 2, 106, `Time shards ${this.state.shards}/${this.need}`, { ox: 0.5, oy: 0.5, color: '#7df0ff' }));
+    root.add(txt(this, W / 2, 106, `Time shards ${Math.min(this.state.shards, this.need)}/${this.need}`, { ox: 0.5, oy: 0.5, color: '#7df0ff' }));
     root.add(button(this, W / 2 - 90, 124, 180, 22, 'Keep sailing', () => { root.destroy(true); this.overlay = null; }, { fill: 0x1f6b3a, hover: 0x2f8f52 }));
     root.add(button(this, W / 2 - 90, 154, 180, 20, 'Quit to menu', () => { this.save(); this.leaving = true; this.scene.start('Menu'); }));
     this.overlay = root;

@@ -352,7 +352,7 @@
  "cutscenes": {
   "intro": [
    {
-    "bg": "plain",
+    "bg": "steppe",
     "time": "dusk",
     "weather": "sand",
     "title": "1260 - 1368",
@@ -443,7 +443,7 @@
     ]
    },
    {
-    "bg": "city",
+    "bg": "china",
     "title": "Dadu",
     "sub": "Present-day Beijing",
     "cut": "fade",
@@ -509,7 +509,7 @@
   ],
   "outro": [
    {
-    "bg": "garden",
+    "bg": "china",
     "time": "dusk",
     "weather": "petals",
     "title": "About 1281",
@@ -552,7 +552,7 @@
     ]
    },
    {
-    "bg": "plain",
+    "bg": "china",
     "title": "1368",
     "sub": "The Ming",
     "cut": "wipe",
@@ -608,7 +608,7 @@
     ]
    },
    {
-    "bg": "city",
+    "bg": "china",
     "time": "night",
     "weather": "stars",
     "cam": {
@@ -688,7 +688,7 @@
   "start": "dadu",
   "shardsNeeded": 18,
   "zoom": 1.5,
-  "music": "caravan",
+  "music": "eastasia",
   "gateAt": "the palace terrace in Dadu",
   "module": "chapters/ch4/mod.js",
   "intro": "Find 18 time shards to open the rift. Start with the registrar beside you, by the south gate. Press J for your journal.",
@@ -2599,7 +2599,7 @@
         },
         {
          "lines": [
-          "We need three sacks from the storehouse to the north-east. Watch the road. Bandits."
+          "We need three sacks from the storehouse to the north-east. Set each one down here, at the granary door. Watch the road. Bandits."
          ],
          "if": [
           "zhu_met",
@@ -2675,6 +2675,15 @@
        "name": "Storehouse Clerk",
        "sprite": "c4_clerk",
        "talk": [
+        {
+         "lines": [
+          "That makes three sacks. Any more and the master will notice. Go and see the elder at the granary."
+         ],
+         "if": [
+          "rice>=3",
+          "!rice_done"
+         ]
+        },
         {
          "lines": [
           "My master skims tax rice and stacks it here. Half of it was taken from that village.",
@@ -3336,7 +3345,20 @@
         20
        ]
       }
-     ]
+     ],
+     "stations": [
+      {
+       "item": "rice",
+       "at": [
+        9,
+        25
+       ],
+       "name": "village granary",
+       "flag": false
+      }
+     ],
+     "count": "rice",
+     "countOf": 3
     }
    },
    "fort": {

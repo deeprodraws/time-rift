@@ -785,5 +785,307 @@ export function paintArt(scene) {
   paintSmall(scene);
   paintBoss(scene);
   paintDark(scene);
+  paintDropSpot(scene);
   paintPeople(scene, CAST);
+}
+
+// ================================================================ wear on the paving
+//
+// One picture the size of the map, laid over the paving stones (made again each
+// time you enter a place, so only one is ever kept): the shade thrown by walls
+// and buildings, damp and moss along the water, cracks, worn patches, puddles
+// and drains. Nothing here blocks the way.
+
+const FX_SHADE = '#1a0c2a', FX_LIGHT = '#fff4d8';
+
+export function paintFloor(scene, key, rows) {
+  if (scene.textures.exists(key)) scene.textures.remove(key);
+  const cols = Math.max(...rows.map(r => r.length)), T = 16;
+  const at = (x, y) => (rows[y] || '')[x];
+  const tall = ch => ch === 'X' || ch === 'T' || ch === 'E' || ch === 'H';
+  const wet = ch => ch === '~' || ch === 'E';
+  tex(scene, key, cols * T, rows.length * T, ({ R, A, E }) => {
+    for (let y = 0; y < rows.length; y++) for (let x = 0; x < cols; x++) {
+      if (at(x, y) !== '_') continue;
+      const px = x * T, py = y * T, r = hash(x, y, 31), r2 = hash(x, y, 57), r3 = hash(x, y, 83);
+      // broad lighter and darker stretches, so no two parts of the quay look alike
+      const n = (Math.sin(x * 0.7 + 1.3) + Math.sin(y * 0.9 + x * 0.25) + Math.sin((x + y) * 0.37)) / 3;
+      if (n > 0.12) A(FX_LIGHT, Math.min(0.13, n * 0.2), px, py, T, T); else if (n < -0.12) A(FX_SHADE, Math.min(0.11, -n * 0.17), px, py, T, T);
+      // shade thrown by walls and buildings: the light comes from the top left
+      if (tall(at(x, y - 1))) { A(FX_SHADE, 0.3, px, py, T, 2); A(FX_SHADE, 0.2, px, py + 2, T, 3); A(FX_SHADE, 0.1, px, py + 5, T, 4); }
+      if (tall(at(x - 1, y))) { A(FX_SHADE, 0.26, px, py, 2, T); A(FX_SHADE, 0.16, px + 2, py, 3, T); A(FX_SHADE, 0.08, px + 5, py, 3, T); }
+      else if (tall(at(x - 1, y - 1)) && !tall(at(x, y - 1))) { A(FX_SHADE, 0.16, px, py, 4, 3); A(FX_SHADE, 0.08, px, py + 3, 3, 3); }
+      if (tall(at(x + 1, y))) A(FX_LIGHT, 0.14, px + T - 1, py, 1, T);
+      // damp stone and moss where the paving meets the water or the foot of a wall
+      const below = at(x, y + 1);
+      if (wet(below) || below === 'v' || tall(below)) {
+        A(FX_SHADE, 0.1, px, py + T - 5, T, 2); A(FX_SHADE, 0.18, px, py + T - 3, T, 3);
+        for (let i = 0; i < 6; i++) { const h = hash(px + i, y, 3); if (h < 0.55) R(h < 0.25 ? '#4a7a3a' : '#6a9a4a', px + Math.floor(hash(px + i, y, 4) * 15), py + T - 1 - (h < 0.18 ? 1 : 0), 1 + (h < 0.1 ? 1 : 0), 1); }
+        continue;
+      }
+      if (r < 0.06) {            // a crack running across the stones
+        let cx = px + 2 + Math.floor(r2 * 5), cy = py + 3 + Math.floor(r3 * 6);
+        for (let i = 0; i < 9; i++) { A(FX_SHADE, 0.5, cx, cy, 1, 1); A(FX_LIGHT, 0.3, cx, cy + 1, 1, 1); cx++; if (hash(cx, cy, 9) < 0.45) cy += hash(cx, cy, 11) < 0.5 ? 1 : -1; }
+      } else if (r < 0.11) {     // stone worn pale by feet
+        E(FX_LIGHT, px + 8, py + 8, 6.5, 4, 0.14); E(FX_LIGHT, px + 7, py + 7, 3.5, 2, 0.12);
+      } else if (r < 0.15) {     // an old stain
+        E(FX_SHADE, px + 7, py + 9, 5.5, 3, 0.1); E(FX_SHADE, px + 6, py + 9, 2.5, 1.5, 0.1);
+      } else if (r < 0.166) {    // a puddle holding a bit of sky
+        const cx = px + 8, cy = py + 9;
+        E(FX_SHADE, cx, cy + 1, 6.5, 3.2, 0.25); E('#4a6488', cx, cy, 6, 2.8, 0.8); E('#8ab0d8', cx - 1, cy - 1, 3.5, 1.2, 0.7); A('#f4fbff', 0.85, cx - 3, cy - 1, 2, 1);
+      } else if (r < 0.176) {    // an iron drain
+        R('#3a3640', px + 4, py + 5, 8, 7); R('#6a6674', px + 4, py + 5, 8, 1); R('#22202a', px + 4, py + 11, 8, 1);
+        for (let i = 0; i < 3; i++) R('#0e0a14', px + 5 + i * 2 + (i ? 1 : 0), py + 7, 1, 4);
+        A(FX_SHADE, 0.25, px + 5, py + 12, 8, 1); A(FX_SHADE, 0.2, px + 12, py + 6, 1, 7);
+      } else if (r < 0.21) {     // grit and straw
+        for (let i = 0; i < 4; i++) A(i % 2 ? '#8a7a5a' : '#e8d8a0', 0.7, px + 2 + Math.floor(hash(x + i, y, 13) * 12), py + 2 + Math.floor(hash(x, y + i, 17) * 12), 1 + (i === 1 ? 1 : 0), 1);
+      } else if (r < 0.228) {    // a tuft of grass between two stones
+        const gx = px + 3 + Math.floor(r2 * 9), gy = py + 7;
+        R('#4a7a3a', gx, gy, 1, 2); R('#6a9a4a', gx + 1, gy - 1, 1, 3); R('#4a7a3a', gx + 2, gy, 1, 2); A(FX_SHADE, 0.2, gx, gy + 2, 4, 1);
+      }
+    }
+  }, { noLine: true });
+  return key;
+}
+
+// the place on the jetty where fittings are stowed: a painted ring and a sign
+function paintDropSpot(scene) {
+  tex(scene, 'c10_dropspot', 44, 22, ({ R, A, E }) => {
+    E('#ffd75e', 22, 11, 21, 10, 0.16); E('#ffd75e', 22, 11, 14, 6.5, 0.12);
+    for (let i = 0; i < 28; i++) {
+      if (i % 4 === 3) continue;
+      const a = i / 28 * Math.PI * 2, x = 22 + Math.cos(a) * 19.5, y = 11 + Math.sin(a) * 8.5;
+      A(FX_SHADE, 0.4, x, y + 1, 2, 1); R(Math.sin(a) < 0 ? '#fff2b0' : '#ffd75e', x, y, 2, 1);
+    }
+    for (let i = 0; i < 3; i++) { R('#ffd75e', 21 - i, 9 + i, 2 + i * 2, 1); }   // a small arrowhead: here
+    R('#fff2b0', 21, 6, 2, 3);
+  }, { noLine: true });
+  tex(scene, 'c10_dropsign', 22, 30, ({ R, A, E, planks }) => {
+    E(FX_SHADE, 13, 28, 8, 2, 0.28);
+    R('#5a3a26', 10, 12, 2, 17); R('#7a5232', 10, 12, 1, 17);
+    planks('#a8784a', 1, 1, 20, 13, false);
+    R('#3a2414', 6, 9, 10, 2); R('#3a2414', 8, 7, 6, 2); R('#efe4c8', 10, 2, 5, 5); R('#b8312a', 12, 3, 1, 3); R('#5a3a26', 9, 2, 1, 7);   // a little ship
+    R('#e8c880', 1, 1, 20, 1);
+  });
+}
+
+// ================================================================ minigame panels
+//
+// Each minigame gets one painted backdrop that fills the inside of the panel
+// (painted the first time the game is opened, then kept), plus a few pieces
+// with their own shading. The paint functions use screen coordinates.
+
+const PX = 42, PY = 26, PW = 396, PH = 218;
+
+function panel(scene, key, paint, fade = 196) {
+  tex(scene, key, PW, PH, p => {
+    const { R, A, c } = p;
+    c.save(); c.translate(-PX, -PY);
+    p.grad = (x, y, w, h, top, bot, step = 2) => { for (let j = 0; j < h; j += step) R(mixc(top, bot, j / Math.max(1, h - step)), x, y + j, w, Math.min(step, h - j)); };
+    p.path = pts => { c.beginPath(); pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.closePath(); };
+    p.poly = (col, pts, a = 1) => { c.globalAlpha = a; c.fillStyle = col; p.path(pts); c.fill(); c.globalAlpha = 1; };
+    p.inside = (pts, fn) => { c.save(); p.path(pts); c.clip(); fn(); c.restore(); };
+    // big soft ellipses (glows, shadows) are filled as one shape, not pixel by pixel
+    const dot = p.E;
+    p.E = (col, cx, cy, rx, ry, a = 1) => { if (rx * ry < 150) return dot(col, cx, cy, rx, ry, a); c.globalAlpha = a; c.fillStyle = col; c.beginPath(); c.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); c.fill(); c.globalAlpha = 1; };
+    p.plaque = (x, y, w, h) => { A('#0a0612', 0.55, x, y, w, h); A('#ffe6a8', 0.25, x, y + h, w, 1); A('#000000', 0.5, x, y, w, 1); };
+    paint(p);
+    // the title plate, a darker foot for the message line, the frame's inner shadow
+    A('#0a0612', 0.6, PX, PY, PW, 20); A('#0a0612', 0.3, PX, PY + 20, PW, 2); A('#ffe6a8', 0.2, PX, PY + 22, PW, 1);
+    for (let j = fade; j < PY + PH; j += 2) A('#0a0612', Math.min(0.62, (j - fade) / 26 * 0.62), PX, j, PW, 2);
+    A('#000000', 0.5, PX, PY, PW, 2); A('#000000', 0.25, PX, PY + 2, PW, 2); A('#000000', 0.5, PX, PY, 2, PH); A('#000000', 0.25, PX + 2, PY, 2, PH);
+    A('#ffe6a8', 0.18, PX, PY + PH - 1, PW, 1); A('#ffe6a8', 0.18, PX + PW - 1, PY, 1, PH);
+    for (const [x, y] of [[PX + 4, PY + 4], [PX + PW - 7, PY + 4], [PX + 4, PY + PH - 7], [PX + PW - 7, PY + PH - 7]]) { R('#8a6a2a', x, y, 3, 3); R('#ffe08a', x, y, 1, 1); R('#3a2808', x + 2, y + 2, 1, 1); }
+    c.restore();
+  }, { noLine: true });
+  return key;
+}
+
+// a small ship seen from the side, for backdrops
+function shipSide(p, x, y, s = 1, flip = false) {
+  const { R, A } = p, X = (dx, w) => (flip ? x - dx * s - w * s : x + dx * s);
+  const B = (col, dx, dy, w, h) => R(col, X(dx, w), y + dy * s, w * s, h * s);
+  A('#0a1830', 0.35, X(-2, 34), y + 13 * s, 34 * s, 2 * s);
+  B('#5a3a22', 0, 8, 30, 5); B('#7a5232', 0, 8, 30, 1); B('#3a2414', 2, 12, 26, 1); B('#5a3a22', 24, 5, 6, 3); B('#5a3a22', 0, 6, 4, 2);
+  B('#3a2414', 9, -12, 1, 20); B('#3a2414', 20, -8, 1, 16);
+  B('#efe4c8', 4, -10, 11, 9); B('#d8c8a0', 12, -10, 3, 9); B('#fff8e0', 4, -10, 2, 9); B('#b8312a', 8, -8, 3, 1); B('#b8312a', 9, -9, 1, 3);
+  B('#efe4c8', 17, -6, 8, 7); B('#d8c8a0', 23, -6, 2, 7); B('#b8312a', 9, -14, 3, 2);
+}
+
+const PANELS = {
+  // a chart spread on the cabin table, a brass wind dial beside it
+  voyage: p => {
+    const { R, A, E, c } = p;
+    for (let y = PY; y < PY + PH; y += 18) {
+      p.grad(PX, y, PW, 18, '#6e4a2c', '#553620', 3);
+      A('#ffe6a8', 0.08, PX, y, PW, 1); R('#2e1c10', PX, y + 17, PW, 1);
+      for (let i = 0; i < 26; i++) A('#2e1c10', 0.22, PX + hash(i, y, 4) * PW, y + 2 + Math.floor(hash(i, y, 5) * 13), 6 + hash(i, y, 6) * 22, 1);
+      R('#2e1c10', PX + 30 + Math.floor(hash(y, 1, 7) * (PW - 60)), y, 1, 17);
+    }
+    E('#ffb050', 96, 70, 110, 70, 0.07); E('#ffb050', 96, 70, 60, 38, 0.07);        // lamplight
+    // the chart: shadow, parchment edge, sea
+    A('#000000', 0.4, 247, 56, 198, 162); A('#000000', 0.2, 245, 54, 198, 162);
+    p.grad(240, 48, 204, 168, '#ecdcb0', '#cdb684', 3);
+    for (let i = 0; i < 60; i++) A('#8a6a3a', 0.18, 240 + hash(i, 2, 21) * 200, 48 + hash(i, 3, 22) * 166, 2, 1);
+    R('#8a6a3a', 243, 51, 198, 162);
+    p.grad(244, 52, 196, 160, '#24598a', '#173e66', 4);
+    for (let i = 0; i < 90; i++) { const wx = 246 + hash(i, 5, 23) * 186, wy = 56 + hash(i, 6, 24) * 152; A('#7ab0d8', 0.35, wx, wy, 4, 1); A('#7ab0d8', 0.25, wx + 2, wy + 1, 3, 1); }
+    for (let x = 268; x < 440; x += 28) A('#bcd8f0', 0.1, x, 52, 1, 160);
+    for (let y = 76; y < 212; y += 28) A('#bcd8f0', 0.1, 244, y, 196, 1);
+    // the compass rose and its rhumb lines
+    p.inside([[244, 52], [440, 52], [440, 212], [244, 212]], () => {
+      c.strokeStyle = '#e8c880'; c.globalAlpha = 0.16; c.lineWidth = 1;
+      for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8; c.beginPath(); c.moveTo(264.5, 190.5); c.lineTo(264.5 + Math.cos(a) * 240, 190.5 + Math.sin(a) * 240); c.stroke(); }
+      c.globalAlpha = 1;
+    });
+    for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, L = i % 2 ? 6 : 11; p.poly(i % 2 ? '#c9a860' : '#f4e2a8', [[264, 190], [264 + Math.cos(a - 0.22) * 3, 190 + Math.sin(a - 0.22) * 3], [264 + Math.cos(a) * L, 190 + Math.sin(a) * L], [264 + Math.cos(a + 0.22) * 3, 190 + Math.sin(a + 0.22) * 3]]); }
+    R('#b8312a', 263, 177, 2, 3);
+    // the land: a drop shadow on the sea, then shaded land with hills and scrub
+    const LANDS = [
+      [[280, 52], [330, 52], [334, 70], [300, 72], [286, 74], [282, 60]],
+      [[284, 84], [350, 80], [372, 100], [362, 140], [352, 168], [330, 194], [318, 202], [314, 180], [304, 156], [288, 140], [276, 124], [274, 104]],
+      [[372, 80], [404, 84], [396, 104], [376, 100]],
+      [[410, 84], [440, 84], [440, 104], [428, 132], [420, 118]],
+    ];
+    p.inside([[244, 52], [440, 52], [440, 212], [244, 212]], () => {
+      for (const pts of LANDS) p.poly('#0a2038', pts.map(([x, y]) => [x + 2, y + 3]), 0.55);
+      LANDS.forEach((pts, n) => {
+        p.poly('#cdb47c', pts);
+        p.inside(pts, () => {
+          A('#f4e2b0', 0.35, 244, 52, 196, 160);
+          for (const [x, y] of pts) E('#a8905a', x + 6, y + 6, 12, 10, 0.16);
+          for (let i = 0; i < 70; i++) { const gx = 246 + hash(i, n, 31) * 190, gy = 54 + hash(i, n, 32) * 156, k = hash(i, n, 33); if (k < 0.4) { R('#7a9a52', gx, gy, 2, 1); R('#5a7a3e', gx, gy + 1, 2, 1); } else if (k < 0.6) { R('#a88a58', gx, gy, 1, 1); R('#8a6e44', gx + 1, gy + 1, 2, 1); R('#e8d8a8', gx + 1, gy, 1, 1); } }
+        });
+        c.strokeStyle = '#6a5230'; c.lineWidth = 1; c.globalAlpha = 0.9; p.path(pts); c.stroke(); c.globalAlpha = 1;
+      });
+      p.poly('#9a8250', [[318, 202], [330, 194], [352, 168], [362, 140], [366, 142], [356, 172], [334, 200]], 0.8);
+    });
+    A('#000000', 0.3, 244, 52, 196, 2); A('#000000', 0.3, 244, 52, 2, 160);
+    // the dial's seat: a turned wooden base with brass studs
+    E('#000000', 144, 148, 52, 52, 0.3); E('#3a2414', 140, 142, 51, 51); E('#5a3a22', 139, 141, 48, 48); E('#2a180c', 140, 142, 45, 45);
+    for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 + Math.PI / 8; R('#e8b84a', 140 + Math.cos(a) * 47.5 - 1, 142 + Math.sin(a) * 47.5 - 1, 2, 2); R('#fff2b0', 140 + Math.cos(a) * 47.5 - 1, 142 + Math.sin(a) * 47.5 - 1, 1, 1); }
+    p.plaque(54, 46, 172, 50);
+    // dividers and an inkwell on the table
+    R('#b5c7d8', 60, 206, 22, 1); R('#8a94a4', 62, 207, 20, 1); R('#b5c7d8', 60, 206, 1, 8); E('#22202e', 208, 200, 6, 4); E('#4a4860', 207, 199, 3, 1.5); A('#000000', 0.3, 204, 204, 12, 2);
+  },
+  // the dock: the Americas to the left, the open sea east to the right
+  exchange: p => {
+    const { R, A, E } = p;
+    p.grad(PX, PY, PW, 86, '#4f86c0', '#f0c890', 2);
+    E('#fff0c0', 404, 110, 26, 26, 0.25); E('#fff6d8', 404, 110, 13, 13, 0.9);
+    for (let i = 0; i < 7; i++) { const cx = 60 + hash(i, 1, 41) * 340, cy = 52 + hash(i, 2, 42) * 34; E('#ffffff', cx, cy, 16, 3, 0.5); E('#ffffff', cx + 6, cy - 2, 9, 3, 0.55); }
+    p.grad(PX, 112, PW, 132, '#3a7aa8', '#153a5c', 2);
+    A('#fff0c0', 0.35, PX, 112, PW, 1);
+    for (let i = 0; i < 120; i++) { const wx = PX + hash(i, 3, 43) * PW, wy = 114 + hash(i, 4, 44) * 126; A('#bfe0f4', 0.12 + (wy - 114) / 700, wx, wy, 5 + (wy - 114) / 14, 1); }
+    for (let j = 0; j < 30; j++) A('#fff0c0', 0.3 - j * 0.008, 396 - j * 0.6 + hash(j, 1, 45) * 8, 113 + j * 3, 14 + j * 0.8, 1);
+    // the island: hills, beach, palms
+    p.poly('#3f7a52', [[42, 112], [42, 84], [70, 72], [104, 82], [130, 70], [168, 90], [200, 112]]);
+    p.poly('#5a9a62', [[42, 112], [42, 88], [70, 76], [96, 86], [84, 100], [60, 112]]);
+    p.poly('#2f6044', [[130, 70], [168, 90], [200, 112], [150, 112]], 0.6);
+    p.poly('#e8d49a', [[42, 112], [206, 112], [186, 120], [42, 124]]); A('#fff6d8', 0.5, 42, 112, 160, 1);
+    for (const [x, h] of [[66, 30], [92, 24], [150, 22]]) {
+      for (let j = 0; j < h; j++) { R('#6b4a30', x + Math.round(Math.sin(j / 7) * 2), 114 - j, 2, 1); R('#8a6a44', x + Math.round(Math.sin(j / 7) * 2), 114 - j, 1, 1); }
+      const tx0 = x + Math.round(Math.sin(h / 7) * 2), ty0 = 114 - h;
+      for (const [dx, dy] of [[-10, 2], [-8, -4], [0, -7], [8, -4], [10, 2]]) { for (let k = 0; k <= 8; k++) { R(k < 4 ? '#3f8a4a' : '#2f6a3a', tx0 + dx * k / 8, ty0 + dy * k / 8 + (k * k) / 20, 3, 2); } }
+      A('#1a0c2a', 0.22, x + 2, 115, 12, 2);
+    }
+    shipSide(p, 316, 122, 2);
+    // the pier down the middle, wider toward you, with posts and its shadow on the water
+    p.poly('#0a1830', [[206, 60], [278, 60], [300, 244], [190, 244]], 0.3);
+    const PIER = [[204, 58], [276, 58], [292, 244], [188, 244]];
+    p.poly('#8a6038', PIER);
+    p.inside(PIER, () => {
+      for (let y = 58; y < 244; y += 9) { p.grad(180, y, 120, 8, '#a47848', '#7a5230', 2); R('#3a2414', 180, y + 8, 120, 1); A('#ffe6a8', 0.14, 180, y, 120, 1); for (let i = 0; i < 4; i++) A('#3a2414', 0.3, 190 + hash(i, y, 46) * 96, y + 2 + Math.floor(hash(i, y, 47) * 5), 8, 1); }
+      A('#1a0c2a', 0.22, 262, 58, 40, 186);
+    });
+    for (const y of [70, 122, 182]) for (const s of [-1, 1]) {
+      const x = 240 + s * (38 + (y - 58) * 0.085) - 3;
+      A('#0a1830', 0.3, x + 2, y + 2, 7, 16); R('#5a3a22', x, y - 4, 6, 20); R('#7a5232', x, y - 4, 2, 20); R('#3a2414', x + 5, y - 4, 1, 20); R('#c9a870', x, y - 5, 6, 2); R('#8a6a3a', x, y + 4, 6, 1);
+    }
+  },
+  // a porcelain shop in Macao: rosewood wall, lattice windows on the harbour, a shelf
+  porcelain: p => {
+    const { R, A, E } = p;
+    p.grad(PX, PY, PW, PH, '#4e2622', '#2a1414', 3);
+    for (let x = PX + 4; x < PX + PW; x += 44) { A('#000000', 0.35, x, PY, 1, PH); A('#ffb080', 0.1, x + 1, PY, 1, PH); for (let i = 0; i < 10; i++) A('#000000', 0.16, x + 4 + hash(i, x, 51) * 34, PY + hash(i, x, 52) * PH, 1, 10 + hash(i, x, 53) * 20); }
+    for (const wx of [58, 344]) {
+      A('#000000', 0.4, wx + 3, 55, 80, 62);
+      R('#2a1410', wx - 3, 49, 86, 68); R('#7a3a28', wx - 2, 50, 84, 66); R('#a85a3a', wx - 2, 50, 84, 1);
+      p.grad(wx, 52, 80, 38, '#3a4a8a', '#f0a868', 2); p.grad(wx, 90, 80, 24, '#3a6a9a', '#1c3a5c', 2);
+      A('#fff0c0', 0.5, wx, 90, 80, 1);
+      p.poly('#2a2438', [[wx, 90], [wx, 80], [wx + 22, 74], [wx + 44, 84], [wx + 80, 78], [wx + 80, 90]], 0.8);
+      const jx = wx + 44;                                                           // a junk at anchor
+      R('#2a1c18', jx, 96, 22, 4); R('#2a1c18', jx - 2, 94, 4, 3); R('#2a1c18', jx + 20, 93, 4, 4); R('#2a1c18', jx + 9, 78, 1, 18);
+      for (let j = 0; j < 5; j++) R(j % 2 ? '#b8603a' : '#c8744a', jx + 3, 79 + j * 3, 12, 2);
+      A('#0a1830', 0.4, jx - 2, 101, 28, 1);
+      for (let x = wx + 9; x < wx + 80; x += 10) { R('#5a2a1e', x, 52, 2, 62); R('#8a4a30', x, 52, 1, 62); }
+      for (let y = 62; y < 114; y += 13) { R('#5a2a1e', wx, y, 80, 2); R('#8a4a30', wx, y, 80, 1); }
+      A('#000000', 0.35, wx, 52, 80, 3); A('#000000', 0.3, wx, 52, 2, 62);
+    }
+    for (const lx of [154, 326]) {                                                   // red lanterns
+      R('#2a1410', lx, PY, 1, 30); E('#ffb050', lx, 68, 26, 22, 0.1); E('#ffb050', lx, 68, 14, 13, 0.12);
+      E('#b8312a', lx, 68, 8, 10); E('#d6513e', lx - 2, 66, 4, 7); E('#ffb080', lx - 3, 64, 1.5, 3);
+      R('#e8b84a', lx - 4, 57, 9, 2); R('#e8b84a', lx - 4, 78, 9, 2); R('#e8b84a', lx, 80, 1, 8); R('#b8312a', lx - 1, 86, 3, 4);
+    }
+    // the shelf: lit top, dark face, shadow under, brackets
+    A('#000000', 0.32, 52, 187, 380, 5); A('#000000', 0.16, 52, 192, 380, 4);
+    R('#c08a4c', 50, 178, 380, 3); R('#e8b878', 50, 178, 380, 1); R('#7a4a28', 50, 181, 380, 6); R('#4a2a14', 50, 186, 380, 1);
+    for (let i = 0; i < 30; i++) A('#3a2010', 0.3, 52 + hash(i, 1, 54) * 370, 182 + Math.floor(hash(i, 2, 55) * 4), 10, 1);
+    for (const bx of [64, 240, 416]) { for (let j = 0; j < 10; j++) R('#5a3418', bx - 5 + Math.floor(j / 2), 187 + j, 10 - j, 1); R('#8a5a30', bx - 5, 187, 1, 8); }
+    for (let i = 0; i < 6; i++) { E('#000000', 84 + i * 62 + 3, 179, 22, 2.5, 0.35); }
+    // a silk runner on the counter below
+    p.grad(PX, 204, PW, 40, '#7a1c22', '#4a0e16', 2); R('#e8b84a', PX, 204, PW, 1); R('#8a6a2a', PX, 205, PW, 1);
+    for (let x = PX + 6; x < PX + PW; x += 12) { R('#e8b84a', x, 208, 2, 2); R('#e8b84a', x + 6, 212, 2, 2); }
+  },
+};
+
+const PANEL_FADE = { voyage: 198, exchange: 192, porcelain: 196 };
+
+// The backdrop for a minigame: returns the texture key.
+export function panelArt(scene, kind) {
+  const key = 'c10_pn_' + kind;
+  if (!scene.textures.exists(key)) {
+    panel(scene, key, PANELS[kind], PANEL_FADE[kind]);
+    paintPieces(scene);
+  }
+  return key;
+}
+
+function paintPieces(scene) {
+  const S = (key, w, h, fn, o) => tex(scene, key, w, h, fn, o);
+  // the caravel that sails along the chart
+  S('c10_mg_ship', 22, 20, ({ R, E }) => {
+    E('#0a1830', 11, 18, 10, 1.6, 0.4);
+    R('#5a3a22', 2, 12, 18, 4); R('#8a5a30', 2, 12, 18, 1); R('#5a3a22', 16, 10, 4, 2); R('#5a3a22', 1, 11, 3, 1); R('#3a2414', 4, 16, 14, 1);
+    R('#3a2414', 8, 1, 1, 11); R('#3a2414', 14, 4, 1, 8);
+    R('#efe4c8', 4, 3, 8, 7); R('#fff8e0', 4, 3, 2, 7); R('#cdbd98', 10, 3, 2, 7); R('#b8312a', 7, 5, 3, 1); R('#b8312a', 8, 4, 1, 3);
+    R('#efe4c8', 13, 6, 5, 5); R('#cdbd98', 16, 6, 2, 5); R('#b8312a', 8, 0, 3, 1);
+  });
+  // the crate the cargo comes in: an open side for the goods, a name board beside it
+  S('c10_mg_crate', 140, 60, ({ R, A, planks }) => {
+    A('#000000', 0.35, 7, 7, 132, 52); A('#000000', 0.2, 4, 4, 132, 52);
+    planks('#a07850', 0, 0, 132, 52);
+    planks('#8a6038', 0, 0, 132, 4, false); planks('#8a6038', 0, 48, 132, 4, false); planks('#8a6038', 0, 0, 4, 52); planks('#8a6038', 128, 0, 4, 52);
+    R('#c9a06a', 0, 0, 132, 1); R('#c9a06a', 0, 0, 1, 52); R('#5a3a20', 0, 51, 132, 1); R('#5a3a20', 131, 0, 1, 52);
+    R('#2a1c1c', 4, 4, 44, 44); A('#000000', 0.45, 4, 4, 44, 4); A('#000000', 0.3, 4, 8, 3, 40); A('#ffe6a8', 0.12, 4, 47, 44, 1);
+    for (let i = 0; i < 12; i++) A('#c9a870', 0.5, 6 + hash(i, 1, 61) * 38, 43 + Math.floor(hash(i, 2, 62) * 4), 5, 1);      // straw
+    R('#3a2414', 52, 10, 76, 32); R('#5a3a20', 52, 10, 76, 1); A('#000000', 0.35, 52, 41, 76, 1); A('#ffe6a8', 0.1, 52, 42, 76, 1);
+    for (const [x, y] of [[53, 11], [125, 11], [53, 39], [125, 39]]) { R('#8a8694', x, y, 2, 2); R('#3a3640', x + 1, y + 1, 1, 1); }
+  }, { noLine: true });
+  // the order slip, face up and face down
+  S('c10_mg_slip', 158, 80, ({ R, A }) => {
+    A('#000000', 0.4, 6, 6, 152, 74); A('#000000', 0.2, 4, 4, 152, 74);
+    for (let j = 0; j < 72; j += 3) R(mixc('#f8efd6', '#e4d4ac', j / 72), 0, j, 150, 3);
+    R('#fffbe8', 0, 0, 150, 1); R('#c9b480', 0, 71, 150, 1); R('#c9b480', 149, 0, 1, 72);
+    for (let i = 0; i < 40; i++) A('#b89a60', 0.25, hash(i, 1, 63) * 146, hash(i, 2, 64) * 70, 2, 1);
+    R('#b8312a', 132, 54, 10, 10); R('#f8efd6', 134, 56, 6, 1); R('#f8efd6', 134, 59, 6, 1); R('#f8efd6', 136, 56, 1, 6);          // the buyer's seal
+    A('#8a6a3a', 0.5, 8, 18, 134, 1);
+  }, { noLine: true });
+  S('c10_mg_slipback', 158, 80, ({ R, A }) => {
+    A('#000000', 0.4, 6, 6, 152, 74); A('#000000', 0.2, 4, 4, 152, 74);
+    for (let j = 0; j < 72; j += 3) R(mixc('#9a7a46', '#7a5a30', j / 72), 0, j, 150, 3);
+    R('#c9a870', 0, 0, 150, 1); R('#4a3418', 0, 71, 150, 1); R('#4a3418', 149, 0, 1, 72);
+    for (let j = 6; j < 68; j += 6) A('#4a3418', 0.25, 4, j, 142, 1);
+    R('#5a3a1c', 6, 6, 138, 1); R('#5a3a1c', 6, 65, 138, 1); R('#5a3a1c', 6, 6, 1, 60); R('#5a3a1c', 143, 6, 1, 60);
+  }, { noLine: true });
 }

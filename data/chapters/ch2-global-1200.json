@@ -353,7 +353,7 @@
  "cutscenes": {
   "intro": [
    {
-    "bg": "sea",
+    "bg": "ocean",
     "time": "dawn",
     "title": "Around 1200 C.E.",
     "sub": "The Global System",
@@ -372,7 +372,7 @@
     },
     "props": [
      {
-      "kind": "ship",
+      "kind": "dhow",
       "x": -60,
       "id": "dhow",
       "y": 168,
@@ -398,7 +398,7 @@
     ]
    },
    {
-    "bg": "city",
+    "bg": "china",
     "title": "Song China",
     "sub": "Scholars and inventions",
     "cut": "wipe",
@@ -481,7 +481,7 @@
     ]
    },
    {
-    "bg": "plain",
+    "bg": "steppe",
     "weather": "sand",
     "title": "On the steppe",
     "sub": "A storm gathers",
@@ -619,7 +619,7 @@
     ]
    },
    {
-    "bg": "sea",
+    "bg": "ocean",
     "time": "dusk",
     "title": "The dhows sail on",
     "cut": "wipe",
@@ -638,7 +638,7 @@
     },
     "props": [
      {
-      "kind": "ship",
+      "kind": "dhow",
       "x": 420,
       "id": "dhow",
       "y": 168,

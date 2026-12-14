@@ -214,9 +214,8 @@
  "cutscenes": {
   "intro": [
    {
-    "bg": "plain",
+    "bg": "steppe",
     "time": "dawn",
-    "weather": "sand",
     "title": "1206",
     "sub": "The Mongolian steppe",
     "cam": {
@@ -233,14 +232,6 @@
      "dur": 11000
     },
     "props": [
-     {
-      "kind": "tent",
-      "x": 70
-     },
-     {
-      "kind": "tent",
-      "x": 390
-     },
      {
       "kind": "banner",
       "x": 240
@@ -411,7 +402,7 @@
   "start": "steppe",
   "shardsNeeded": 18,
   "zoom": 1.5,
-  "music": "caravan",
+  "music": "steppe",
   "gateAt": "the western inn on the Silk Road",
   "intro": "Find 18 time shards to open the rift. Start with Temujin on the big felt carpet south of the camp. Press J for your journal.",
   "quests": [

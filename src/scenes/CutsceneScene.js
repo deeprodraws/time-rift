@@ -5,13 +5,15 @@
 //
 // A directed shot can use any of these:
 //   "bg": "city"                     backdrop from core/backdrops.js
-//   "time": "night"                  colour wash: night dusk dawn smoke gold blood dark
+//            court estate battle kamakura sea storm city plain garden walls hall camp shelter steppe china
+//            castle harbor ocean seanight savanna desert lake aztec andes rift
+//   "time": "night"                  colour wash: night dusk dawn smoke gold blood dark (the cast gets a rim light in the dark)
 //   "weather": "embers"              embers petals sand rain ash stars
 //   "cut": "fade"                    how the shot arrives: fade (default) flash wipe hard
 //   "title": "1453", "sub": "..."    a title card before anything is said
 //   "cam": { "from": [x, y, zoom], "to": [x, y, zoom], "dur": 9000 }     a slow camera move
 //   "props": [{ "kind": "cannon", "id": "gun", "x": 90, "flip": false, "front": false }]
-//            kinds: cannon wall tent banner torch dome minaret throne chest ship crate goods rift
+//            kinds: cannon wall tent banner torch dome minaret throne chest ship dhow junk crate goods rift
 //   "actors": [{ "sprite": "janissary", "id": "jan", "x": 200, "flip": true,
 //                "row": 4, "gap": 24,        a rank of them, ids jan0 jan1 ...
 //                "back": true,               smaller and dimmer, behind the leads
@@ -41,7 +43,7 @@ import { fitCamera } from '../core/pixel.js';
 import { button, txt } from '../core/ui.js';
 import { clamp } from '../core/util.js';
 import { DialogBox } from '../core/dialog.js';
-import { paintBackdrop, paintAtmosphere, GROUND_Y } from '../core/backdrops.js';
+import { paintBackdrop, paintAtmosphere, GROUND_Y, NIGHT_BG } from '../core/backdrops.js';
 import { GRADES, makeProp, puff, boom, shot as cannonShot, crack, emote, sparkle, weather, speedLines } from '../core/cine.js';
 import { music } from '../core/music.js';
 import { sfx } from '../core/sfx.js';
@@ -62,8 +64,11 @@ export default class CutsceneScene extends Phaser.Scene {
     this.cast = this.add.container(0, 0);      // props, actors and their shadows
     this.fx = this.add.container(0, 0);        // smoke, shots, bubbles
     this.front = this.add.container(0, 0);     // things near the camera
+    // The colour wash is split in two: most of it lies on the scenery behind the cast, and only
+    // a little over everything, so the people stay readable at night.
+    this.washBack = this.add.rectangle(0, TOP, W, BOTTOM - TOP, 0x000000, 0).setOrigin(0);
     this.wash = this.add.rectangle(0, TOP, W, BOTTOM - TOP, 0x000000, 0).setOrigin(0);
-    this.view = this.add.container(0, 0, [this.stage, this.cast, this.fx, this.front, this.wash]);   // what the camera looks at
+    this.view = this.add.container(0, 0, [this.stage, this.washBack, this.cast, this.fx, this.front, this.wash]);   // what the camera looks at
     this.over = this.add.container(0, 0).setDepth(150);   // title cards and close-ups
     this.cam = { x: W / 2, y: CY, z: 1 };
     this.shakeAmt = 0;
@@ -109,8 +114,13 @@ export default class CutsceneScene extends Phaser.Scene {
     paintBackdrop(this, this.stage, shot.bg);
     paintAtmosphere(this, this.stage, this.front, shot.bg, this.idx);
     if (shot.weather) weather(this, this.front, shot.weather);
-    const g = GRADES[shot.time];
-    this.wash.setFillStyle(g ? g[0] : 0x000000, g ? g[1] : 0);
+    this.bg = shot.bg;
+    const g = this.grade(shot.time);
+    this.washBack.setFillStyle(g[0], g[1]);
+    this.wash.setFillStyle(g[0], g[2]);
+    // In low light the cast gets a thin rim of moonlight or firelight so it never sinks into the dark.
+    const dim = NIGHT_BG.includes(shot.bg) || ['night', 'dark', 'smoke', 'blood'].includes(shot.time);
+    this.rimCol = dim ? (shot.time === 'smoke' || shot.time === 'blood' ? 0xffd9a8 : 0xbcd0ff) : null;
 
     (shot.props || []).forEach((p, i) => {
       const c = makeProp(this, p);
@@ -149,6 +159,14 @@ export default class CutsceneScene extends Phaser.Scene {
     else begin();
   }
 
+  // [colour, strength on the scenery, strength over everything] for a time of day.
+  grade(time) {
+    const g = GRADES[time];
+    if (!g) return [0x000000, 0, 0];
+    const k = NIGHT_BG.includes(this.bg) && (time === 'night' || time === 'dark') ? 0.35 : 1;   // already a dark picture
+    return [g[0], g[1] * 0.78 * k, g[1] * 0.3 * k];
+  }
+
   addActors(shot) {
     const list = [];
     (shot.actors || []).forEach(a => {
@@ -165,9 +183,12 @@ export default class CutsceneScene extends Phaser.Scene {
     list.forEach((a, i) => {
       const img = this.add.image(a.x, a.y, a.sprite).setOrigin(0.5, 1).setScale(a.sc).setFlipX(!!a.flip);
       const sh = this.add.ellipse(a.x, a.y - 1, img.displayWidth * 0.78, 2 * a.sc + 1, 0x180c30, 0.34);
-      this.cast.add([sh, img]);
-      const rec = { img, sh, key: a.sprite, y: a.y, tint: a.back ? 0xa69fc0 : 0xffffff, i };
-      if (a.dark) { rec.tint = 0x4a4468; img.setTint(rec.tint); } else if (a.back) img.setTint(rec.tint);
+      const rimCol = this.rimCol ?? (a.dark ? 0xffe2b8 : null);
+      const rim = rimCol == null ? null : this.add.image(a.x - 1, a.y - 1, a.sprite).setOrigin(0.5, 1).setScale(a.sc).setFlipX(!!a.flip).setTintFill(rimCol).setAlpha(0);
+      this.cast.add(rim ? [sh, rim, img] : [sh, img]);
+      const rec = { img, sh, rim, key: a.sprite, y: a.y, tint: a.back ? 0xc2bcd8 : 0xffffff, i };
+      // "dark" is a figure in shadow, not a black cut-out: dimmed, but its colours still show.
+      if (a.dark) { rec.tint = 0x8f88b8; img.setTint(rec.tint); } else if (a.back) img.setTint(rec.tint);
       // Keep an id that another actor already uses reachable by number, as the simple shots expect.
       this.act[this.act[a.id] ? a.id + '#' + i : a.id] = rec;
       this.order.push(rec);
@@ -321,7 +342,13 @@ export default class CutsceneScene extends Phaser.Scene {
       case 'cam': this.tweens.killTweensOf(this.cam); this.tweens.add({ targets: this.cam, x: b.to[0], y: b.to[1], z: b.to[2] ?? this.cam.z, duration: b.dur ?? 900, ease: b.ease || 'Cubic.easeOut' }); break;
       case 'shake': this.shake(b.amt, b.dur); break;
       case 'flash': { const c = Phaser.Display.Color.IntegerToColor(b.color ?? 0xffffff); this.cameras.main.flash(b.dur ?? 260, c.red, c.green, c.blue); break; }
-      case 'grade': { const g = GRADES[b.time] || [0x000000, 0]; this.wash.setFillStyle(g[0], this.wash.fillAlpha); this.tweens.add({ targets: this.wash, fillAlpha: g[1], duration: b.dur ?? 1500 }); break; }
+      case 'grade': {
+        const g = this.grade(b.time);
+        this.washBack.setFillStyle(g[0], this.washBack.fillAlpha); this.wash.setFillStyle(g[0], this.wash.fillAlpha);
+        this.tweens.add({ targets: this.washBack, fillAlpha: g[1], duration: b.dur ?? 1500 });
+        this.tweens.add({ targets: this.wash, fillAlpha: g[2], duration: b.dur ?? 1500 });
+        break;
+      }
       case 'sfx': sfx.play(b.name); break;
     }
   }
@@ -368,20 +395,26 @@ export default class CutsceneScene extends Phaser.Scene {
     this.tweens.add({ targets: face, x: face.x + (right ? -6 : 6), duration: 5000 });
   }
 
-  // "1453 / Constantinople": big date, a rule that draws itself, a place.
+  // "1453 / Constantinople": big date, a rule that draws itself, a place. It sits in the top
+  // third of the picture on a soft dark band, clear of the cast standing below.
   card(title, sub, then) {
-    const c = this.add.container(0, 0);
-    const dim = this.add.rectangle(0, TOP, W, BOTTOM - TOP, 0x000000, 0.62).setOrigin(0);
-    const big = txt(this, W / 2, CY - 14, title, { title: true, size: 24, color: '#ffd75e', ox: 0.5, oy: 0.5 });
-    const shade = txt(this, W / 2 + 2, CY - 12, title, { title: true, size: 24, color: '#5a2a8a', ox: 0.5, oy: 0.5 });
-    const rule = this.add.rectangle(W / 2, CY + 8, 2, 2, 0xffffff).setScale(0, 1);
-    const small = txt(this, W / 2, CY + 24, sub || '', { ox: 0.5, oy: 0.5, color: '#f3ecdc', size: 16 });
-    c.add([dim, shade, big, rule, small]);
+    const c = this.add.container(0, 0), y = TOP + 21;
+    const band = this.add.graphics();
+    band.fillStyle(0x0a0616, 0.68).fillRect(0, TOP, W, 62);
+    for (let k = 0; k < 6; k++) band.fillStyle(0x0a0616, 0.68 * (1 - (k + 1) / 7)).fillRect(0, TOP + 62 + k * 3, W, 3);
+    const big = txt(this, W / 2, y, title, { title: true, size: 24, color: '#ffd75e', ox: 0.5, oy: 0.5 });
+    const shade = txt(this, W / 2 + 2, y + 2, title, { title: true, size: 24, color: '#5a2a8a', ox: 0.5, oy: 0.5 });
+    const fit = Math.min(1, (W - 28) / Math.max(1, big.width));      // a long title shrinks to fit
+    const rule = this.add.rectangle(W / 2, y + 18, 2, 2, 0xffffff).setScale(0, 1);
+    const small = txt(this, W / 2, y + 32, sub || '', { ox: 0.5, oy: 0.5, color: '#f3ecdc', size: 16 });
+    c.add([band, shade, big, rule, small]);
     this.over.add(c);
-    [big, shade].forEach(t => { t.setScale(1.5).setAlpha(0); this.tweens.add({ targets: t, scale: 1, alpha: 1, duration: 260, ease: 'Back.easeOut' }); });
+    band.setAlpha(0);
+    this.tweens.add({ targets: band, alpha: 1, duration: 220 });
+    [big, shade].forEach(t => { t.setScale(1.5 * fit).setAlpha(0); this.tweens.add({ targets: t, scale: fit, alpha: 1, duration: 260, ease: 'Back.easeOut' }); });
     small.setAlpha(0);
-    this.tweens.add({ targets: rule, scaleX: (Math.max(big.width, small.width) + 24) / 2, duration: 420, delay: 200, ease: 'Cubic.easeOut' });
-    this.tweens.add({ targets: small, alpha: 1, y: CY + 22, duration: 300, delay: 420 });
+    this.tweens.add({ targets: rule, scaleX: (Math.max(big.width * fit, small.width) + 24) / 2, duration: 420, delay: 200, ease: 'Cubic.easeOut' });
+    this.tweens.add({ targets: small, alpha: 1, y: y + 30, duration: 300, delay: 420 });
     sfx.play('drum');
     let done = false;
     const go = () => {
@@ -416,5 +449,12 @@ export default class CutsceneScene extends Phaser.Scene {
   update(time, delta) {
     this.dialog.update(delta);
     this.applyCam();
+    // rim lights follow their actors through walks, hops, falls and fades
+    for (const a of this.order || []) {
+      const r = a.rim, m = a.img;
+      if (!r || !r.active || !m.active) continue;
+      if (r.texture.key !== m.texture.key) r.setTexture(m.texture.key);
+      r.setPosition(m.x - 1, m.y - 1).setFlipX(m.flipX).setAngle(m.angle).setVisible(m.visible).setAlpha(m.alpha * (a.down ? 0.3 : 0.85));
+    }
   }
 }

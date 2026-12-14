@@ -368,7 +368,7 @@
  "cutscenes": {
   "intro": [
    {
-    "bg": "plain",
+    "bg": "lake",
     "time": "dawn",
     "title": "About 1325",
     "sub": "Lake Texcoco",
@@ -427,7 +427,7 @@
     ]
    },
    {
-    "bg": "plain",
+    "bg": "aztec",
     "time": "dusk",
     "title": "About 1510",
     "sub": "Tenochtitlan",
@@ -567,7 +567,7 @@
   ],
   "outro": [
    {
-    "bg": "plain",
+    "bg": "aztec",
     "time": "dusk",
     "title": "The stone is still",
     "sub": "Tenochtitlan",
@@ -622,7 +622,8 @@
     ]
    },
    {
-    "bg": "storm",
+    "bg": "ocean",
+    "time": "dusk",
     "title": "1492",
     "sub": "The end of isolation",
     "cut": "wipe",
@@ -737,7 +738,7 @@
   "start": "tenoch",
   "shardsNeeded": 18,
   "zoom": 1.5,
-  "music": "caravan",
+  "music": "americas",
   "gateAt": "the steps of the Great Temple",
   "module": "chapters/ch8/mod.js",
   "intro": "Find 18 time shards to open the rift. Start with the tribute steward beside you on the quay. Press J for your journal.",

@@ -20,6 +20,7 @@ import { txt, burst, floatText, button } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
 import { rand } from '../../core/util.js';
 import { W, H } from '../../config.js';
+import { dressPanel, backdrop, sweepLine, goldMark, tugBar, groundShadow } from '../ch4/gamepanel.js';
 
 const ITEM_NAMES = { wool: 'a bale of wool', goods: "a crate of Godric's goods", alms: 'a purse of coins for the poor', fur: 'a fur for the tribute' };
 
@@ -437,6 +438,7 @@ function minigame(S, key) {
   const st = S.c6, G = GAMES[key];
   if (!G) return;
   const root = S.panel(G.title);
+  dressPanel(S, root);
   const g = { key, root, t: 0, over: false };
   st.game = g;
 
@@ -469,24 +471,18 @@ function minigame(S, key) {
   if (G.kind === 'timing') {
     // A line sweeps back and forth over a picture of the job. Hit the gold mark three times.
     const x0 = 90, x1 = W - 90, y0 = 64, y1 = 176;
-    const bg = { clock: 0x2a2030, buttress: 0x5a6a8a, icon: 0x3a2420 }[key];
-    root.add(S.add.rectangle(x0, y0, x1 - x0, y1 - y0, bg).setOrigin(0).setStrokeStyle(1, 0xe8b84a));
+    // The picture of the job is painted once: the clock in its tower, the
+    // cathedral wall under scaffolding, the icon on the painter's bench.
+    backdrop(S, root, key, x0, y0);
     const art = [];
     if (key === 'clock') {
-      root.add(S.add.circle(W / 2, y0 + 40, 30, 0xf4ead0).setStrokeStyle(2, 0x3a3448));
-      for (let i = 0; i < 12; i++) { const a = i / 6 * Math.PI; root.add(S.add.rectangle(W / 2 + Math.cos(a) * 25, y0 + 40 + Math.sin(a) * 25, 2, 2, 0x3a3448)); }
-      art.push(S.add.rectangle(W / 2, y0 + 40, 2, 20, 0x1a1420).setOrigin(0.5, 1));
-      root.add(art);
-    } else if (key === 'buttress') {
-      root.add(S.add.rectangle(x1 - 70, y0 + 6, 40, y1 - y0 - 6, 0xd8ceb4).setOrigin(0));
-      for (let j = 0; j < 7; j++) root.add(S.add.rectangle(x1 - 70, y0 + 10 + j * 14, 40, 1, 0x9a907a).setOrigin(0));
-    } else {
-      root.add(S.add.rectangle(W / 2 - 40, y0 + 8, 80, y1 - y0 - 16, 0xe8dcc0).setOrigin(0).setStrokeStyle(2, 0x5a3a1a));
-      root.add(S.add.circle(W / 2, y0 + 36, 14, 0xf4d27a, 0.4));
+      // the hand swings over the painted dial: its shadow, the hand, a brass hub
+      const hand = (dx, dy, col, a) => S.add.rectangle(W / 2 + dx, y0 + 40 + dy, 3, 22, col, a).setOrigin(0.5, 1);
+      art.push(hand(0, 0, 0x1a1420, 1), hand(2, 2, 0x000000, 0.25));
+      root.add([art[1], art[0], S.add.circle(W / 2, y0 + 40, 3, 0xd8a840).setStrokeStyle(1, 0x3a2a10)]);
     }
-    const mark = S.add.rectangle(0, y0 + 2, 8, y1 - y0 - 4, 0xffd75e, 0.55).setOrigin(0.5, 0);
-    const line = S.add.rectangle(x0, y0, 2, y1 - y0, 0x7df0ff, 0.9).setOrigin(0.5, 0);
-    root.add([mark, line]);
+    const mark = goldMark(S, root, y0 + 2, y1 - y0 - 4);
+    const line = sweepLine(S, root, x0, y0, y1 - y0);
     const info = txt(S, W / 2, 190, '', { ox: 0.5, color: '#ffd75e' });
     root.add(info);
     const built = [];
@@ -499,13 +495,21 @@ function minigame(S, key) {
       x += dir * speed * dt / 1000;
       if (x > x1) { x = x1; dir = -1; } else if (x < x0) { x = x0; dir = 1; }
       line.setX(x);
-      if (key === 'clock' && art[0]) art[0].setRotation((x - W / 2) / (x1 - x0) * 1.6);
+      if (key === 'clock' && art[0]) { const r = (x - W / 2) / (x1 - x0) * 1.6; art[0].setRotation(r); art[1].setRotation(r); }
     };
     g.press = () => {
       if (Math.abs(x - mark.x) <= 9) {
         hits++; sfx.play('ok');
-        if (key === 'buttress') { const s = S.add.rectangle(x1 - 72 - hits * 22, y1 - 14 - hits * 26, 24, 12, 0xe0d4b8).setOrigin(0).setStrokeStyle(1, 0x5a5040); root.add(s); built.push(s); }
-        if (key === 'icon') root.add(S.add.rectangle(W / 2 - 30 + hits * 15, y0 + 70, 12, 30, [0x3f5ab8, 0xb8312a, 0xe8b84a][hits - 1]));
+        if (key === 'buttress') {   // a cut stone, lit on top, dark below, with its shadow on the scaffold
+          const sx = x1 - 72 - hits * 22, sy = y1 - 14 - hits * 26;
+          root.add(S.add.rectangle(sx + 3, sy + 3, 24, 12, 0x000000, 0.3).setOrigin(0));
+          const s = S.add.rectangle(sx, sy, 24, 12, 0xe0d4b8).setOrigin(0).setStrokeStyle(1, 0x5a5040); root.add(s); built.push(s);
+          root.add([S.add.rectangle(sx + 1, sy + 1, 22, 2, 0xfaf2dc).setOrigin(0), S.add.rectangle(sx + 1, sy + 9, 22, 2, 0xb0a488).setOrigin(0), S.add.rectangle(sx + 12, sy + 3, 1, 6, 0xb0a488).setOrigin(0)]);
+        }
+        if (key === 'icon') {       // a fold of the robe laid in colour, with a lit edge and a gold hem
+          const col = [0x3f5ab8, 0xb8312a, 0xe8b84a][hits - 1], ix = W / 2 - 30 + hits * 15;
+          root.add([S.add.rectangle(ix, y0 + 70, 12, 30, col), S.add.rectangle(ix - 4, y0 + 70, 2, 28, 0xffffff, 0.35), S.add.rectangle(ix + 4.5, y0 + 70, 3, 30, 0x000000, 0.22), S.add.rectangle(ix, y0 + 84, 12, 2, 0xfff2b0, 0.9)]);
+        }
         speed += 28; place();
         if (hits >= 3) { msg.setText({ clock: 'The clock keeps perfect time!', buttress: 'The buttress holds the wall!', icon: 'A beautiful icon!' }[key]); finish(true); }
       } else {
@@ -518,23 +522,21 @@ function minigame(S, key) {
     // A debate: your arguments push the marker right, the other scholar pushes it back.
     const push = 0.22, gain = 0.055;
     const bx = 100, bw = W - 200, by = 150;
-    root.add(S.add.rectangle(bx, by, bw, 12, 0x2a2030).setOrigin(0).setStrokeStyle(1, 0xe8b84a));
-    root.add(S.add.rectangle(bx + bw - 2, by - 3, 2, 18, 0x7ad65a).setOrigin(0));
-    root.add(S.add.rectangle(bx, by - 3, 2, 18, 0xd6432e).setOrigin(0));
-    const fill = S.add.rectangle(bx + 1, by + 1, bw / 2, 10, 0x3f86b5).setOrigin(0);
-    const knob = S.add.rectangle(bx + bw / 2, by - 2, 4, 16, 0xffffff).setOrigin(0.5, 0);
+    backdrop(S, root, 'hall', 60, 52);   // the lecture hall, painted once
+    const bar = tugBar(S, root, bx, by, bw, 0x3f86b5);
+    const youSh = groundShadow(S, root, W / 2 - 40, 128), themSh = groundShadow(S, root, W / 2 + 40, 128);
     const you = S.add.image(W / 2 - 40, 128, S.player.texture.key, S.player.frame.name).setOrigin(0.5, 1).setScale(2);
     const them = S.add.image(W / 2 + 40, 128, 'c6_debater').setOrigin(0.5, 1).setScale(2).setFlipX(true);
-    root.add([fill, knob, you, them]);
+    root.add([you, them]);
     const words = ['Faith first, then reason!', 'Aristotle says...', 'Reason has a wide scope!', 'I read it in the Summa!', 'Logic proves it!'];
     const theirs = ['How many angels on a pin?', 'Seven hundred!', 'No, a thousand!', 'Define your terms!', 'Prove it!'];
     let v = 0.5, said = 0;
-    const timer = txt(S, W / 2, 168, '', { ox: 0.5, color: '#ffd75e' });
+    const timer = txt(S, W / 2, 170, '', { ox: 0.5, color: '#ffd75e' });
     root.add(timer);
     const draw = () => {
-      fill.setSize(Math.max(1, (bw - 2) * v), 10);
-      knob.setX(bx + bw * v);
+      bar.set(v);
       you.setX(W / 2 - 40 + (v - 0.5) * 30); them.setX(W / 2 + 40 + (v - 0.5) * 30);
+      youSh.setX(you.x); themSh.setX(them.x);
     };
     g.tick = dt => {
       if (g.over) return;

@@ -28,7 +28,7 @@
 // launch.js imports this file (world.module) and calls boot. WorldScene calls
 // create, enterArea, update and act (an "act" is {mod: "..."} in the data).
 
-import { paintArt } from './art.js';
+import { paintArt, paintFloor, panelArt } from './art.js';
 import { TILE } from '../../core/tiles.js';
 import { txt, burst, floatText, button } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
@@ -107,6 +107,9 @@ export function enterArea(S, id) {
   // A load does not travel between times and places.
   if (f.carrying && f.carryArea !== id) dropLoad(S);
 
+  // Wear on the paving: shade under the buildings, damp at the foot of walls, cracks, puddles.
+  if (S.rows.some(r => r.includes('_'))) S.shadows.addAt(S.add.image(0, 0, paintFloor(S, 'c9_floorfx', S.rows)).setOrigin(0), 0);
+
   // Buildings and props, each painted with its own shading and cast shadow.
   for (const [key, x, y, opt] of c.decor || []) {
     const img = S.add.image(tx(x) + ((opt && opt.dx) || 0), y * TILE + 16 + ((opt && opt.dy) || 0), key).setOrigin(0.5, 1);
@@ -138,7 +141,9 @@ export function enterArea(S, id) {
     }
   }
 
-  if (c.stations) st.stations = c.stations.map(s => ({ ...s, x: tx(s.at[0]), y: ty(s.at[1]) }));
+  // each station takes its load once: "got_<id>" says it has been served
+  if (c.stations) st.stations = c.stations.map(s => ({ ...s, x: tx(s.at[0]), y: ty(s.at[1]), once: true, key: 'got_' + s.id }));
+  st.hinted = 0;
   if (c.herd) makeHerd(S);
   if (c.shift && f[c.shift.flag]) shift(S, false);
 
@@ -231,8 +236,10 @@ function checkpoints(S) {
 
 function stations(S) {
   const st = S.c9, f = flags(S);
+  let served = null;
   for (const s of st.stations) {
-    if (s.item !== f.carryItem || f['got_' + s.id] || Math.hypot(s.x - S.px, s.y - S.py) > 26) continue;
+    if (s.item !== f.carryItem || Math.hypot(s.x - S.px, s.y - S.py) > 26) continue;
+    if (f['got_' + s.id]) { served = s; continue; }
     S.apply({ set: ['got_' + s.id], add: { [st.c.count]: 1 } });
     dropLoad(S);
     S.refresh();
@@ -240,6 +247,12 @@ function stations(S) {
     burst(S, S.sx(s.x), S.sy(s.y - 10), 0xffd75e, 12, 26);
     floatText(S, S.sx(s.x), S.sy(s.y - 30), `${f[st.c.count]}/${st.stations.length}`, '#ffd75e');
     return;
+  }
+  // Standing at one that has had its share already: say so (now and then), so
+  // it is plain why the load is still in your hands.
+  if (served && S.time.now - (st.hinted || 0) > 2600) {
+    st.hinted = S.time.now;
+    floatText(S, S.sx(served.x), S.sy(served.y - 30), 'This one is done. Follow the arrow to the next', '#ffd75e');
   }
 }
 
@@ -394,6 +407,8 @@ function minigame(S, kind) {
   g.finish = finish;
   S.input.keyboard.on('keydown', onKey);
   root.add(button(S, W - 120, H - 46, 72, 16, 'Stop', () => { if (!g.over) finish(false); }));
+  // the painted backdrop goes in just above the panel's own plain rectangle
+  root.addAt(S.add.image(42, 26, panelArt(S, kind)).setOrigin(0), 2);
   g.msg = txt(S, W / 2, H - 62, '', { ox: 0.5, color: '#f3ecdc' });
   root.add(g.msg);
   ({ sort: gameSort, dome: gameDome, fly: gameFly, sail: gameSail, chant: gameChant, wrote: gameWrote })[kind](S, g);
@@ -404,19 +419,19 @@ function choiceGame(S, g, cards, leftLabel, rightLabel, leftKey, need, maxMiss, 
   const root = g.root;
   const deck = shuffle(cards.slice()).slice(0, need + maxMiss);
   let i = 0, hits = 0, misses = 0;
-  const card = S.add.rectangle(W / 2, 112, 230, 52, 0x2a2030).setStrokeStyle(1, 0xe8b84a);
-  const pic = sprite ? S.add.image(W / 2, 98, sprite) : null;
-  const word = txt(S, W / 2, sprite ? 124 : 112, '', { ox: 0.5, oy: 0.5, color: '#ffffff', align: 'center' });
-  const score = txt(S, W / 2, 62, '', { ox: 0.5, color: '#ffd75e' });
+  // Sorting: a crate with a paper label. Who wrote it: a sheet of parchment,
+  // the line written at the size of the game's other text and wrapped to fit.
+  const card = sprite ? S.add.image(W / 2, 112, 'c9_mg_crate').setOrigin(119 / 246, 30 / 68)
+    : S.add.image(W / 2, 112, 'c9_mg_parch').setOrigin(152 / 312, 36 / 80);
+  const word = txt(S, W / 2, 112, '', { ox: 0.5, oy: 0.5, color: '#2a1c12', align: 'center', wrap: sprite ? 142 : 278 });
+  const score = txt(S, W / 2, 58, '', { ox: 0.5, color: '#ffd75e' });
   root.add([card, word, score]);
-  if (pic) root.add(pic);
   const lb = button(S, 64, 160, 150, 24, '< ' + leftLabel, () => pick('L'));
   const rb = button(S, W - 214, 160, 150, 24, rightLabel + ' >', () => pick('R'));
   root.add([lb, rb]);
   const show = () => {
     score.setText(`Right ${hits}/${need}     Wrong ${misses}/${maxMiss}`);
     word.setText(i < deck.length ? deck[i][0] : '');
-    if (word.width > 220) word.setScale(220 / word.width); else word.setScale(1);
   };
   const pick = side => {
     if (g.over || i >= deck.length) return;
@@ -452,19 +467,33 @@ function gameDome(S, g) {
   const ribs = 8;
   const slots = [];
   for (let i = 0; i < ribs; i++) slots.push(Math.PI + Math.PI * (i + 0.5) / ribs);
-  const arm = S.add.rectangle(cx, cy, 70, 3, 0xc9a870).setOrigin(0, 0.5);
-  const hook = S.add.rectangle(0, 0, 6, 6, 0xffd75e);
-  const score = txt(S, W / 2, 56, '', { ox: 0.5, color: '#ffd75e' });
-  root.add([arm, hook, score]);
+  // the crane: a timber arm with its shadow, a brass hook
+  const armSh = S.add.rectangle(cx + 2, cy + 2, 70, 4, 0x1a0c2a, 0.3).setOrigin(0, 0.5);
+  const arm = S.add.rectangle(cx, cy, 70, 4, 0xa87848).setOrigin(0, 0.5).setStrokeStyle(1, 0x4a3020);
+  const hook = S.add.rectangle(0, 0, 8, 8, 0xffd75e).setStrokeStyle(1, 0x3a2808);
+  const score = txt(S, W / 2, 52, '', { ox: 0.5, color: '#ffd75e' });
+  root.add([armSh, arm, hook, score]);
   let placed = 0, misses = 0, ang = Math.PI, dir = 1, speed = 1.4;
+  // The drum and the scaffolds are on the backdrop. Only the dome itself is
+  // drawn here: the upper half of an ellipse, standing on the drum.
+  const arc = (rx, ry, a0 = Math.PI, a1 = Math.PI * 2, n = 18) => { const pts = []; for (let i = 0; i <= n; i++) { const a = a0 + (a1 - a0) * i / n; pts.push({ x: cx + Math.cos(a) * rx, y: cy + Math.sin(a) * ry }); } return pts; };
+  const RINGS = [1, 2, 3].map(r => arc(80 * r / 3.4, 70 * r / 3.4)), SHELL = arc(74, 66), TILES = arc(72, 64);
+  const LIT = [{ x: cx, y: cy }].concat(arc(70, 62, Math.PI * 1.08, Math.PI * 1.42, 8));
   const draw = () => {
     dome.clear();
-    // drum of the cathedral
-    dome.fillStyle(0xb7a68a, 1).fillRect(cx - 80, cy, 160, 22);
-    dome.fillStyle(0x8a7a62, 1).fillRect(cx - 80, cy + 18, 160, 4);
+    if (placed >= ribs) {
+      // finished: red tiles, the light on the left flank, white ribs, the lantern
+      dome.fillStyle(0x7a3020, 1).fillPoints(SHELL, true).fillStyle(0xb8563a, 1).fillPoints(TILES, true);
+      dome.fillStyle(0xe08a62, 0.55).fillPoints(LIT, true);
+      dome.fillStyle(0x1a0c2a, 0.22).fillPoints([{ x: cx, y: cy }].concat(arc(72, 64, Math.PI * 1.7, Math.PI * 2, 6)), true);
+      dome.fillStyle(0xf1ece0, 1).fillRect(cx - 4, cy - 76, 8, 13).fillStyle(0xc9b89a, 1).fillRect(cx + 2, cy - 76, 2, 13);
+      dome.fillStyle(0xffd75e, 1).fillCircle(cx, cy - 79, 3);
+    } else {
+      dome.fillStyle(0x2a2030, 0.22).fillPoints(TILES, true);        // the hollow where the dome will stand
+    }
     // ties drawn as rings
-    dome.lineStyle(1, 0x6a5a44, 0.7);
-    for (let r = 1; r <= 3; r++) dome.strokeEllipse(cx, cy, 160 * r / 3.4, 140 * r / 3.4);
+    dome.lineStyle(1, placed >= ribs ? 0x7a3020 : 0x6a5a44, 0.7);
+    for (const ring of RINGS) dome.strokePoints(ring, false);
     // the next slot glows
     const nx = slots[placed];
     if (nx !== undefined) {
@@ -472,11 +501,11 @@ function gameDome(S, g) {
       dome.lineBetween(cx, cy, cx + Math.cos(nx) * 72, cy + Math.sin(nx) * 64);
     }
     for (let i = 0; i < placed; i++) {
-      const a = slots[i];
-      dome.lineStyle(4, 0xb8563a, 1).lineBetween(cx, cy, cx + Math.cos(a) * 72, cy + Math.sin(a) * 64);
-      dome.lineStyle(1, 0xe08a62, 1).lineBetween(cx, cy - 1, cx + Math.cos(a) * 70, cy + Math.sin(a) * 62 - 1);
+      const a = slots[i], done = placed >= ribs;
+      if (!done) dome.lineStyle(4, 0x1a0c2a, 0.3).lineBetween(cx + 2, cy + 1, cx + Math.cos(a) * 72 + 2, cy + Math.sin(a) * 64 + 1);
+      dome.lineStyle(4, done ? 0xe8e0cc : 0xb8563a, 1).lineBetween(cx, cy, cx + Math.cos(a) * 72, cy + Math.sin(a) * 64);
+      dome.lineStyle(1, done ? 0xffffff : 0xe08a62, 1).lineBetween(cx, cy - 1, cx + Math.cos(a) * 70, cy + Math.sin(a) * 62 - 1);
     }
-    if (placed >= ribs) { dome.fillStyle(0xb8563a, 1).fillEllipse(cx, cy - 2, 146, 128).fillStyle(0x000000, 0).fillRect(0, 0, 1, 1); }
     score.setText(`Ribs ${placed}/${ribs}     Misses ${misses}/3`);
   };
   g.msg.setText('Press SPACE (or tap) when the crane lines up with the glowing slot');
@@ -484,7 +513,7 @@ function gameDome(S, g) {
     if (g.over) return;
     ang += dir * speed * dt / 1000;
     if (ang > Math.PI * 2) { ang = Math.PI * 2; dir = -1; } else if (ang < Math.PI) { ang = Math.PI; dir = 1; }
-    arm.setRotation(ang);
+    arm.setRotation(ang); armSh.setRotation(ang);
     hook.setPosition(cx + Math.cos(ang) * 72, cy + Math.sin(ang) * 64);
     draw();
   };
@@ -510,9 +539,9 @@ function gameDome(S, g) {
 function gameFly(S, g) {
   const root = g.root;
   const pic = S.add.image(W / 2, 140, 'c9_portrait').setScale(2);
-  const fly = S.add.image(0, 0, 'c9_fly');
-  const lens = S.add.circle(0, 0, 12).setStrokeStyle(2, 0xffd75e);
-  const score = txt(S, W / 2, 56, '', { ox: 0.5, color: '#ffd75e' });
+  const fly = S.add.image(0, 0, 'c9_fly').setScale(2);
+  const lens = S.add.image(0, 0, 'c9_mg_lens').setOrigin(15 / 42, 15 / 42);   // the ring's centre is the lens's position
+  const score = txt(S, W / 2, 52, '', { ox: 0.5, color: '#ffd75e' });
   root.add([pic, fly, lens, score]);
   const x0 = W / 2 - 60, x1 = W / 2 + 60, y0 = 84, y1 = 196;
   let hits = 0, misses = 0, lx = x0, ly = y0, vx = 70, vy = 52;
@@ -548,13 +577,16 @@ function gameFly(S, g) {
 // The astrolabe: keep the guide star at the right height while the ship sails.
 function gameSail(S, g) {
   const root = g.root;
-  const sky = S.add.rectangle(70, 54, W - 140, 120, 0x0a0a24).setOrigin(0).setStrokeStyle(1, 0x3a3a6a);
+  // The night sky and the sea are on the backdrop. This is the frame of the
+  // astrolabe's sight, between its two brass scales.
+  const sky = S.add.rectangle(70, 54, W - 140, 120).setOrigin(0).setStrokeStyle(1, 0xc9a860);
   root.add(sky);
-  for (let i = 0; i < 50; i++) root.add(S.add.rectangle(rand(72, W - 72), rand(56, 172), 1, 1, 0xffffff, rand(0.3, 0.9)));
-  const band = S.add.rectangle(70, 0, W - 140, 16, 0x7df0ff, 0.18).setOrigin(0, 0.5);
-  const line = S.add.rectangle(70, 0, W - 140, 1, 0x7df0ff, 0.8).setOrigin(0, 0.5);
-  const star = S.add.star(W / 2, 110, 5, 3, 7, 0xffd75e);
-  const ship = S.add.image(90, 192, 'c9_caravel_icon');
+  const band = S.add.rectangle(70, 0, W - 140, 16, 0x7df0ff, 0.2).setOrigin(0, 0.5);
+  const line = S.add.rectangle(70, 0, W - 140, 1, 0x7df0ff, 0.9).setOrigin(0, 0.5);
+  const halo = S.add.image(W / 2, 110, 'glow').setTint(0xffd75e).setAlpha(0.55).setScale(0.7);
+  const star = S.add.star(W / 2, 110, 5, 4, 9, 0xffd75e).setStrokeStyle(1, 0x8a5a10);
+  const ship = S.add.image(90, 205, 'c9_mg_ship').setOrigin(0.5, 1);
+  root.add(halo);
   const barBg = S.add.rectangle(100, 206, W - 200, 6, 0x2a2030).setOrigin(0).setStrokeStyle(1, 0xe8b84a);
   const bar = S.add.rectangle(101, 207, 1, 4, 0x7ad65a).setOrigin(0);
   const up = button(S, W - 64, 70, 26, 22, 'UP', () => { push = -1; });
@@ -575,7 +607,7 @@ function gameSail(S, g) {
     v += (p * 220 + Math.sin(g.t / 300) * 60) * dt / 1000;   // swell
     v *= 0.94;
     y = Math.max(60, Math.min(168, y + v * dt / 1000 * 10));
-    star.setY(y);
+    star.setY(y); halo.setY(y);
     const onLine = Math.abs(y - target) < 9;
     star.setFillStyle(onLine ? 0xffd75e : 0xff8a5e);
     if (onLine) progress += dt / 18000; else off += dt;
@@ -593,15 +625,19 @@ function gameChant(S, g) {
   const root = g.root;
   const dirs = ['ArrowUp', 'ArrowRight', 'ArrowDown', 'ArrowLeft'];
   const pos = [[W / 2, 84], [W / 2 + 46, 124], [W / 2, 164], [W / 2 - 46, 124]];
-  const drums = pos.map(([x, y], i) => {
-    const d = S.add.image(x, y, 'c9_drum').setInteractive({ useHandCursor: true });
+  // Each drum is drawn twice: the small one is what you tap (the same size as
+  // ever, and all but invisible), the large one on the mat is what you see.
+  const taps = pos.map(([x, y], i) => {
+    const d = S.add.image(x, y, 'c9_drum').setAlpha(0.01).setInteractive({ useHandCursor: true });
     d.on('pointerdown', () => press(i));
     return d;
   });
-  const arrows = ['^', '>', 'v', '<'].map((s, i) => txt(S, pos[i][0], pos[i][1] + 16, s, { ox: 0.5, color: '#f3ecdc' }));
+  const drums = pos.map(([x, y]) => S.add.image(x, y + 2, 'c9_mg_drum'));
+  const arrows = ['^', '>', 'v', '<'].map((s, i) => txt(S, pos[i][0], pos[i][1] - 10, s, { ox: 0.5, oy: 0.5, color: '#5a3020' }));
+  const canoeSh = S.add.ellipse(W / 2 + 2, 134, 40, 6, 0x000000, 0.3);
   const canoe = S.add.image(W / 2, 124, 'c9_canoe_icon');
-  const score = txt(S, W / 2, 56, '', { ox: 0.5, color: '#ffd75e' });
-  root.add([...drums, ...arrows, canoe, score]);
+  const score = txt(S, W / 2, 48, '', { ox: 0.5, color: '#ffd75e' });
+  root.add([...taps, ...drums, ...arrows, canoeSh, canoe, score]);
   const seq = [];
   let round = 0, showing = true, at = 0, timer = 0, misses = 0;
   const ROUNDS = 4;
@@ -695,7 +731,13 @@ function pickGoal(S) {
   const here = real.find(x => (GOALS[stepKey(x)] || [])[0] === st.id);
   const away = real.find(x => (GOALS[stepKey(x)] || [])[0]);
   const pick = here || away || steps[0];
-  if (pick) { st.goal = GOALS[stepKey(pick)] || null; S.goalText = pick.text; }
+  if (pick) {
+    st.goal = GOALS[stepKey(pick)] || null;
+    S.goalText = pick.text;
+    // with a load in your hands, the goal line says where it goes
+    const f = flags(S), left = st.stations.filter(s => s.item === f.carryItem && !f['got_' + s.id]);
+    if (f.carrying && left.length && st.goal && st.goal[0] === st.id) S.goalText = `${pick.text}: take it to the ${left[0].name || 'spot'} under the arrow`;
+  }
   else st.goal = S.state.shards >= S.need ? GOALS.never : GOALS['shards>=22'];
 }
 

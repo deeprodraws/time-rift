@@ -19,6 +19,7 @@ import { txt, burst, floatText, button } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
 import { rand } from '../../core/util.js';
 import { W, H } from '../../config.js';
+import { dressPanel, backdrop, sweepLine, tugBar, groundShadow } from './gamepanel.js';
 
 const RANKS = ['', 'Rank 1: Mongol guest', 'Rank 2: Muslim ally', 'Rank 3: northern Chinese', 'Rank 4: southern peoples'];
 const ITEM_NAMES = { rice: 'a sack of rice', charcoal: 'a basket of charcoal', hay: 'a bale of hay', arrows: 'a bundle of arrows', rope: 'a coil of rope' };
@@ -88,9 +89,11 @@ function refresh(S) {
   const f = flags(S);
   if (f.carrying) setHud(S, 'Carrying ' + (ITEM_NAMES[f.carryItem] || 'a load'));
   else if (st.c.rank) setHud(S, 'Your papers: ' + RANKS[rank(S)]);
+  else if (st.c.ponies && f[st.c.ponies.if] && !f[st.c.ponies.done]) setHud(S, `Ponies in the pen: ${st.ponies.filter(o => o.penned).length}/${st.c.ponies.n}`);
   else setHud(S, '');
   S.speedMul = f.carrying ? 0.85 : 1;
   if (st.carryImg) st.carryImg.setVisible(!!f.carrying);
+  dropMarks(S);
   pickGoal(S);
 }
 
@@ -100,7 +103,7 @@ export function enterArea(S, id) {
   const st = S.c4;
   const area = S.area || S.world.areas[id];
   const c = area.c4;
-  Object.assign(st, { id, c, crops: [], people: [], decor: [], tears: [], censors: [], ponies: [], bandits: [], soldiers: [], paddies: [], stations: [], carryImg: null, torchImg: null, cone: null });
+  Object.assign(st, { id, c, crops: [], people: [], decor: [], tears: [], censors: [], ponies: [], bandits: [], soldiers: [], paddies: [], stations: [], carryImg: null, torchImg: null, cone: null, penMark: null });
   st.barBg.setVisible(false); st.bar.setVisible(false); st.barText.setVisible(false);
   if (!c) { setHud(S, ''); return; }
   const f = flags(S);
@@ -156,7 +159,18 @@ export function enterArea(S, id) {
   if (c.censors) makeCensors(S);
   if (c.ponies) makePonies(S);
   if (c.bandits) makeBandits(S);
-  if (c.stations) st.stations = c.stations.map(s => ({ ...s, x: tx(s.at[0]), y: ty(s.at[1]) }));
+  if (c.stations) {
+    // Each place a load can be set down gets a gold ring on the ground and a
+    // label, shown only while you carry the thing that belongs there.
+    st.stations = c.stations.map(s => {
+      const x = tx(s.at[0]), y = ty(s.at[1]);
+      const ring = S.add.image(x, y - 2, 'c4_drop').setVisible(false);
+      S.shadows.add(ring);
+      const label = txt(S, x, y - 30, 'Drop here', { ox: 0.5, color: '#ffd75e' }).setVisible(false);
+      S.topLayer.add(label);
+      return { ...s, x, y, ring, label };
+    });
+  }
   if (c.column) makeColumn(S);
   if (c.ming && f.ming) toMing(S, false);
 
@@ -177,6 +191,8 @@ export function act(S, str) {
     if (st.carryImg) st.carryImg.setTexture('c4_' + arg).setVisible(true);
     sfx.play('pickup');
     floatText(S, S.sx(S.px), S.sy(S.py - 34), 'Picked up ' + (ITEM_NAMES[arg] || arg), '#ffd75e');
+    dropMarks(S);
+    pickGoal(S);
   } else if (what === 'drop') {
     dropLoad(S);
     sfx.play('ok');
@@ -204,6 +220,17 @@ function dropLoad(S) {
   delete f.carrying; delete f.carryItem; delete f.carryArea;
   if (S.c4.carryImg) S.c4.carryImg.setVisible(false);
   S.speedMul = 1;
+  dropMarks(S);
+}
+
+// The ring and label over the place your load belongs, while you carry it.
+function dropMarks(S) {
+  const st = S.c4, f = flags(S);
+  for (const s of st.stations || []) {
+    const on = !!f.carrying && s.item === f.carryItem;
+    if (s.ring) s.ring.setVisible(on);
+    if (s.label) s.label.setVisible(on);
+  }
 }
 
 // ---------------------------------------------------------------- the frame
@@ -221,6 +248,8 @@ export function update(S, time, dt) {
     st.torchImg.setVisible(on).setPosition(Math.round(S.px + 7), Math.round(S.py - 4));
   }
   goalArrow(S, time);
+  for (const s of st.stations) if (s.ring.visible) s.ring.setAlpha(0.7 + 0.3 * Math.sin(time / 180));
+  if (st.penMark && st.penMark.visible) st.penMark.setY(st.penMark.baseY + Math.round(2 * Math.sin(time / 200)));
   if (S.busy()) return;
 
   if (st.c.checks) checkpoints(S);
@@ -357,6 +386,14 @@ function makePonies(S) {
     S.layer.add(img);
     st.ponies.push({ img, x, y, vx: 0, vy: 0, think: rand(0, 1500), t: rand(0, 400), penned: !!f[p.done], sh: S.shadow(x, y, 'shadow') });
   }
+  // A sign over the pen gate while the ponies are loose: this is where to drive them.
+  const gx = (tx(qx0) + tx(qx1)) / 2, gy = ty(qy1 + 1);
+  const mark = S.add.container(gx, gy - 30);
+  mark.add([S.add.rectangle(0, 0, 44, 13, 0x000000, 0.6).setStrokeStyle(1, 0xffd75e), txt(S, 0, 0, 'The pen', { ox: 0.5, oy: 0.5, color: '#ffd75e' }), S.add.image(0, 13, 'c4_goal').setRotation(-Math.PI / 2)]);
+  mark.baseY = gy - 30;
+  mark.setVisible(!!f[p.if] && !f[p.done]);
+  S.topLayer.add(mark);
+  st.penMark = mark;
 }
 
 function inPen(S, o) {
@@ -375,6 +412,7 @@ function ponies(S, time, dt) {
   const st = S.c4, p = st.c.ponies, f = flags(S);
   const gate = { x: (tx(p.pen[0]) + tx(p.pen[2])) / 2, y: ty(p.pen[3] + 1) };
   let all = true;
+  if (st.penMark) st.penMark.setVisible(!!f[p.if] && !f[p.done]);
   for (const o of st.ponies) {
     const d = Math.hypot(o.x - S.px, o.y - S.py);
     let sp = 14, fleeing = false;
@@ -407,6 +445,7 @@ function ponies(S, time, dt) {
       sfx.play('ok');
       const left = st.ponies.filter(q => !q.penned).length;
       if (left) floatText(S, S.sx(o.x), S.sy(o.y - 24), `Penned! ${left} to go`, '#ffd75e');
+      S.refresh();
     }
     if (!o.penned) all = false;
     o.t += dt;
@@ -477,12 +516,12 @@ function stations(S) {
   const st = S.c4, f = flags(S);
   for (const s of st.stations) {
     if (s.item !== f.carryItem || Math.hypot(s.x - S.px, s.y - S.py) > 24) continue;
-    S.apply({ set: ['got_' + s.item], add: { [st.c.count]: 1 } });
+    S.apply({ set: s.flag === false ? [] : ['got_' + s.item], add: { [st.c.count]: 1 } });
     dropLoad(S);
     S.refresh();
     sfx.play('pickup');
     burst(S, S.sx(s.x), S.sy(s.y - 10), 0xffd75e, 12, 26);
-    floatText(S, S.sx(s.x), S.sy(s.y - 30), `Delivered to the ${s.name} (${f[st.c.count]}/5)`, '#ffd75e');
+    floatText(S, S.sx(s.x), S.sy(s.y - 30), `Delivered to the ${s.name} (${Math.min(f[st.c.count], st.c.countOf || 5)}/${st.c.countOf || 5})`, '#ffd75e');
     return;
   }
 }
@@ -654,6 +693,7 @@ function minigame(S, kind) {
   const owner = { stars: 'astronomer', wrestle: 'kinswoman', shout: 'champion' }[kind];
   const title = { stars: 'Three sightings', wrestle: 'A wrestling bout', shout: 'Shout your lineage' }[kind];
   const root = S.panel(title);
+  dressPanel(S, root);
   const g = { kind, root, t: 0, over: false };
   st.game = g;
 
@@ -685,16 +725,18 @@ function minigame(S, kind) {
 
   if (kind === 'stars') {
     const x0 = 80, x1 = W - 80, y0 = 60, y1 = 180;
-    root.add(S.add.rectangle(x0, y0, x1 - x0, y1 - y0, 0x0a0a24).setOrigin(0).setStrokeStyle(1, 0x3a3a6a));
-    for (let i = 0; i < 70; i++) root.add(S.add.rectangle(rand(x0 + 2, x1 - 2), rand(y0 + 2, y1 - 2), 1, 1, 0xffffff, rand(0.3, 0.9)));
-    const star = S.add.star(0, 0, 5, 3, 7, 0xffd75e);
-    const ring = S.add.circle(0, 0, 10).setStrokeStyle(1, 0xffd75e);
-    const line = S.add.rectangle(x0, y0, 2, y1 - y0, 0x7df0ff, 0.8).setOrigin(0.5, 0);
-    root.add([star, ring, line]);
+    backdrop(S, root, 'stars', x0, y0);   // the night sky over the observatory, painted once
+    // the star to sight: a halo, a gold star with a white heart, a ring that breathes
+    const halo = S.add.image(0, 0, 'glow').setTint(0xffd75e).setAlpha(0.55).setScale(0.9);
+    const star = S.add.star(0, 0, 5, 4, 9, 0xffd75e).setStrokeStyle(1, 0x7a4a10);
+    const core = S.add.star(0, 0, 4, 1.5, 4, 0xfffbe0);
+    const ring = S.add.circle(0, 0, 12).setStrokeStyle(1, 0xffd75e);
+    root.add([halo, star, core, ring]);
+    const line = sweepLine(S, root, x0, y0, y1 - y0);
     const info = txt(S, W / 2, 190, '', { ox: 0.5, color: '#ffd75e' });
     root.add(info);
     let hits = 0, misses = 0, speed = 95, dir = 1, x = x0;
-    const place = () => { const sx = rand(x0 + 30, x1 - 30), sy = rand(y0 + 20, y1 - 20); star.setPosition(sx, sy); ring.setPosition(sx, sy); };
+    const place = () => { const sx = rand(x0 + 30, x1 - 30), sy = rand(y0 + 20, y1 - 20); for (const o of [star, core, ring, halo]) o.setPosition(sx, sy); };
     const show = () => info.setText(`Sightings ${hits}/3     Misses ${misses}/4`);
     place(); show();
     msg.setText('Press SPACE (or tap) when the line crosses the gold star');
@@ -704,6 +746,8 @@ function minigame(S, kind) {
       if (x > x1) { x = x1; dir = -1; } else if (x < x0) { x = x0; dir = 1; }
       line.setX(x);
       ring.setScale(1 + 0.15 * Math.sin(S.time.now / 120));
+      halo.setAlpha(0.45 + 0.15 * Math.sin(S.time.now / 180));
+      core.setRotation(S.time.now / 900);
     };
     g.press = () => {
       if (Math.abs(x - star.x) <= 9) {
@@ -720,27 +764,26 @@ function minigame(S, kind) {
     // a tug of war: your presses push the marker right, they push it back
     const push = kind === 'wrestle' ? 0.2 : 0.24, gain = 0.055;
     const bx = 100, bw = W - 200, by = 150;
-    root.add(S.add.rectangle(bx, by, bw, 12, 0x2a2030).setOrigin(0).setStrokeStyle(1, 0xe8b84a));
-    root.add(S.add.rectangle(bx + bw - 2, by - 3, 2, 18, 0x7ad65a).setOrigin(0));
-    root.add(S.add.rectangle(bx, by - 3, 2, 18, 0xd6432e).setOrigin(0));
-    const fill = S.add.rectangle(bx + 1, by + 1, bw / 2, 10, kind === 'wrestle' ? 0xd6782e : 0x3f86b5).setOrigin(0);
-    const knob = S.add.rectangle(bx + bw / 2, by - 2, 4, 16, 0xffffff).setOrigin(0.5, 0);
+    // the wrestling ground among the tents, or the bridge between the two houses
+    backdrop(S, root, kind === 'wrestle' ? 'ring' : 'bridge', 60, 52);
+    const bar = tugBar(S, root, bx, by, bw, kind === 'wrestle' ? 0xd6782e : 0x3f86b5);
     const opp = kind === 'wrestle' ? 'c4_wrestler' : 'c4_champion';
+    const youSh = groundShadow(S, root, W / 2 - 40, 128), themSh = groundShadow(S, root, W / 2 + 40, 128);
     const you = S.add.image(W / 2 - 40, 128, S.player.texture.key, S.player.frame.name).setOrigin(0.5, 1).setScale(2);
     const them = S.add.image(W / 2 + 40, 128, opp).setOrigin(0.5, 1).setScale(2).setFlipX(true);
-    root.add([fill, knob, you, them]);
+    root.add([you, them]);
     const words = kind === 'shout'
       ? ['Son of a hundred lords!', 'My grandfather held the river ford!', 'Our house served the shogun!', 'My line goes back ten generations!', 'We never lost a bridge!']
       : ['Hup!', 'Push!', 'Hold!', 'Ha!'];
     const theirs = kind === 'shout' ? ['MY line is older!', 'My father\'s father\'s father...', 'Louder!', 'Ha! Is that all?'] : ['Hmph!', 'Ha!', 'Not yet!'];
     let v = 0.5, said = 0;
     msg.setText('Mash SPACE (or tap fast) to push the bar to the green end');
-    const timer = txt(S, W / 2, 168, '', { ox: 0.5, color: '#ffd75e' });
+    const timer = txt(S, W / 2, 170, '', { ox: 0.5, color: '#ffd75e' });
     root.add(timer);
     const draw = () => {
-      fill.setSize(Math.max(1, (bw - 2) * v), 10);
-      knob.setX(bx + bw * v);
+      bar.set(v);
       you.setX(W / 2 - 40 + (v - 0.5) * 30); them.setX(W / 2 + 40 + (v - 0.5) * 30);
+      youSh.setX(you.x); themSh.setX(them.x);
     };
     g.tick = dt => {
       if (g.over) return;
@@ -766,23 +809,34 @@ function minigame(S, kind) {
 // Where each quest step happens: [area, what to point at]. "what" is a
 // person's id (or a list, nearest wins), a special target, or a function of
 // the flags for steps that move around (carrying a load, a tug of war...).
+// A third entry, (flags, state) => text, replaces the goal line while you are
+// in that area, so it can say exactly where to go next.
 const SUPPLY = [['rice', 'serf'], ['charcoal', 'burner'], ['hay', 'haycutter'], ['arrows', 'fletcher'], ['rope', 'roper']];
 const GOALS = {
   reg_met: ['dadu', 'registrar'],
   rank3: ['dadu', f => f.actors_start && !(f.actors >= 3) ? ['lost1', 'lost2', 'lost3'] : 'manager'],
   rank2: ['dadu', 'astronomer'],
   rank1: ['fields', 'chabi'],
-  ponies_herded: ['fields', 'pony'],
+  ponies_herded: ['fields', 'pony', (f, st) => `Drive the ponies into the pen (north-east)  ${st.ponies.filter(o => o.penned).length}/${st.ponies.length || 4}`],
   khan_met: ['dadu', 'khan'],
   zhu_met: ['country', 'zhu'],
-  rice_done: ['country', f => f.carrying || f.rice >= 3 ? 'elder' : 'storeclerk'],
+  rice_done: ['country', f => f.carrying ? 'station' : f.rice >= 3 ? 'elder' : 'storeclerk',
+    f => f.carrying ? 'Carry the rice to the village granary (south-west)'
+      : f.rice >= 3 ? 'Tell the Village Elder the granary is full'
+        : `Get rice from the Storehouse Clerk (north-east)  ${f.rice || 0}/3`],
   lotus_met: ['country', f => f.lotus_met ? 'rebel1' : 'lotus'],
   zhu_gone: ['country', 'zhu'],
   ming: ['country', 'ripple'],
   hw_done: ['country', f => !f.hw_start || (f.boards >= 4 && f.plots >= 4) ? 'hongwu'
     : [1, 2, 3, 4].flatMap(i => [f['board' + i] ? null : 'board' + i, f['wild' + i] ? null : 'wild' + i]).filter(Boolean)],
   stock_start: ['fort', 'steward'],
-  stock_done: ['fort', f => f.carrying ? 'station' : (SUPPLY.find(([it]) => !f['got_' + it]) || [0, 'steward'])[1]],
+  stock_done: ['fort', f => f.carrying ? 'station' : (SUPPLY.find(([it]) => !f['got_' + it]) || [0, 'steward'])[1],
+    (f, st) => {
+      const s = f.carrying && st.stations.find(x => x.item === f.carryItem);
+      if (s) return `Carry the ${f.carryItem} to the ${s.name}, inside the fort`;
+      const next = SUPPLY.find(([it]) => !f['got_' + it]);
+      return next ? `Fetch the ${next[0]} for the fort  ${f.stocked || 0}/5` : 'Tell the Fort Steward the fort is stocked';
+    }],
   lord_done: ['fort', f => f.shout_won ? 'lord' : 'champion'],
   war_start: ['river', 'general'],
   mongols_tired: ['river', f => f.torch ? 'paddy' : 'general'],
@@ -804,7 +858,11 @@ function pickGoal(S) {
     if (step) steps.push(step);
   }
   const pick = steps.find(x => (GOALS[stepKey(x)] || [])[0] === st.id) || steps[0];
-  if (pick) { st.goal = GOALS[stepKey(pick)] || null; S.goalText = pick.text; }
+  if (pick) {
+    st.goal = GOALS[stepKey(pick)] || null;
+    const say = st.goal && st.goal[2] && st.goal[0] === st.id && st.goal[2](flags(S), st);
+    S.goalText = say || pick.text;
+  }
   else st.goal = S.state.shards >= S.need ? GOALS.never : GOALS['shards>=18'];
 }
 
@@ -840,7 +898,11 @@ export function goalTarget(S) {
   }
   const me = { x: S.px, y: S.py };
   const near = list => list.sort((a, b) => dist(a, me) - dist(b, me))[0] || null;
-  if (what === 'pony') return near(st.ponies.filter(o => !o.penned).map(o => ({ x: o.x, y: o.y, h: 20 })));
+  if (what === 'pony') {
+    const t = near(st.ponies.filter(o => !o.penned).map(o => ({ x: o.x, y: o.y, h: 20 })));
+    if (t && dist(t, me) < 60 && st.c.ponies) { const q = st.c.ponies.pen; return { x: (tx(q[0]) + tx(q[2])) / 2, y: ty(q[3] + 1), h: 4 }; }
+    return t;
+  }
   if (what === 'paddy') return near(st.paddies.filter(p => !paddyState(S, p.i)).map(p => ({ x: (p.x + p.w / 2) * TILE, y: (p.y + p.h / 2) * TILE, h: 4 })));
   if (what === 'station') { const s = st.stations.find(x => x.item === f.carryItem); return s ? { x: s.x, y: s.y, h: 18 } : null; }
   if (what === 'ripple') return near(S.items.filter(it => it.def.sprite === 'c4_ripple' && it.img.visible).map(it => ({ x: it.x, y: it.y, h: 16 })));

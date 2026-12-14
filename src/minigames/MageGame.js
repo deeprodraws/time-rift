@@ -30,7 +30,7 @@ export class MageGame extends Minigame {
     shuffle(all).forEach(r => { if (regions.length < 4 && !regions.includes(r)) regions.push(r); });
     shuffle(regions);
 
-    this.root.add(txt(scene, b.x + 6, b.y + 1, 'Link each term to its empire!', { color: '#9c96c8' }));
+    this.root.add(txt(scene, b.x + 6, b.y + 1, 'Link each term to where it belongs!', { color: '#9c96c8' }));
     this.bar = this.timerBar(b.y + 19);
     this.lines = scene.add.graphics();
     this.root.add(this.lines);

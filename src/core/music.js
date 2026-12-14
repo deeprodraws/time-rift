@@ -77,6 +77,93 @@ const TRACKS = {
     drums: { kick: 'x--x--x-', snare: '----x---', hat: '-xx-xx-x' }
   },
 
+  // Regional tunes, so each chapter's world sounds like its own place.
+  // The steppe (chapter 3): A minor pentatonic over a galloping drum.
+  steppe: {
+    bpm: 108, spb: 2, loop: true,
+    voices: [
+      { wave: 'sawtooth', vol: 0.05, len: 1.8, notes:
+        'A4 - C5 D5 E5 - D5 C5  A4 - G4 A4 C5 - A4 -  E5 - G5 E5 D5 - C5 D5  E5 D5 C5 A4 G4 - A4 - ' +
+        'A5 - G5 E5 D5 - E5 G5  A5 - E5 D5 C5 - D5 -  E5 - D5 C5 A4 - G4 A4  C5 A4 G4 E4 A4 - - -' },
+      { wave: 'triangle', vol: 0.2, len: 6, notes:
+        'A2 - - - E3 - - -  A2 - - - E3 - - -  A2 - - - E3 - - -  G2 - - - A2 - - - ' +
+        'A2 - - - E3 - - -  A2 - - - E3 - - -  G2 - - - D3 - - -  G2 - - - A2 - - -' }
+    ],
+    drums: { kick: 'x-xxx-xx', hat: '--x---x-' }
+  },
+
+  // East Asia (chapter 4, Japan): a plucked five-note tune (D E G A B).
+  eastasia: {
+    bpm: 88, spb: 2, loop: true,
+    voices: [
+      { wave: 'triangle', vol: 0.2, len: 2.4, notes:
+        'D5 - E5 G5 A5 - G5 E5  D5 - B4 A4 B4 D5 E5 -  G5 - A5 B5 A5 - G5 E5  D5 E5 G5 E5 D5 - - - ' +
+        'A4 - B4 D5 E5 - D5 B4  A4 - G4 E4 G4 A4 B4 -  D5 - E5 G5 E5 - D5 B4  A4 B4 A4 G4 D4 - - -' },
+      { wave: 'sine', vol: 0.2, len: 7, notes:
+        'D3 - - - A2 - - -  G2 - - - D3 - - -  G2 - - - A2 - - -  D3 - - - - - - - ' +
+        'A2 - - - E3 - - -  G2 - - - E2 - - -  D3 - - - G2 - - -  A2 - - - D3 - - -' },
+      { wave: 'sine', vol: 0.05, len: 5, notes:
+        'A5 - - - - - - -  - - - - B5 - - -  - - - - - - - -  D6 - - - - - - -' }
+    ],
+    drums: { hat: '------x-' }
+  },
+
+  // Medieval Europe (chapters 6 and 9): a round dance in D Dorian over a drone.
+  europe: {
+    bpm: 104, spb: 2, loop: true,
+    voices: [
+      { wave: 'square', vol: 0.075, len: 1.5, notes:
+        'D5 - E5 F5 G5 - A5 -  G5 F5 E5 F5 D5 - - -  F5 - G5 A5 B5 - C6 -  A5 G5 F5 G5 A5 - - - ' +
+        'A5 - G5 F5 E5 - F5 G5  A5 - D5 E5 F5 - E5 D5  C5 - D5 E5 F5 E5 D5 C5  D5 - A4 - D5 - - -' },
+      { wave: 'triangle', vol: 0.2, len: 4, notes:
+        'D3 - A3 - D3 - A3 -  D3 - A3 - D3 - A3 -  F3 - C4 - G3 - D4 -  A3 - E3 - A2 - - - ' +
+        'D3 - A3 - C3 - G3 -  D3 - A3 - D3 - A3 -  C3 - G3 - F3 - C3 -  D3 - A2 - D3 - - -' }
+    ],
+    drums: { kick: 'x-----x-', hat: '--x-x---' }
+  },
+
+  // Africa (chapter 7): a thumb-piano pattern that loops against hand drums (F G A C D).
+  africa: {
+    bpm: 116, spb: 2, loop: true,
+    voices: [
+      { wave: 'sine', vol: 0.2, len: 1.6, notes:
+        'F4 C5 A4 - D5 C5 A4 G4  F4 C5 A4 - G4 A4 C5 -  D4 A4 F4 - C5 A4 G4 F4  G4 D5 C5 - A4 G4 F4 - ' +
+        'F4 C5 A4 - D5 C5 F5 D5  C5 A4 G4 - A4 C5 D5 -  D4 A4 F4 - C5 D5 C5 A4  G4 A4 G4 - F4 - - -' },
+      { wave: 'triangle', vol: 0.2, len: 2.2, notes:
+        'F2 - - F2 - - C3 -  F2 - - F2 - - C3 -  D2 - - D2 - - A2 -  G2 - - G2 - - C3 - ' +
+        'F2 - - F2 - - C3 -  F2 - - F2 - - C3 -  D2 - - D2 - - A2 -  C3 - - G2 - F2 - -' }
+    ],
+    drums: { kick: 'x--x--x-', snare: '-----x--', hat: 'x-xx-xx-' }
+  },
+
+  // The Americas (chapter 8): a slow flute over a heartbeat drum (E G A B D).
+  americas: {
+    bpm: 84, spb: 2, loop: true,
+    voices: [
+      { wave: 'sine', vol: 0.2, len: 3.2, notes:
+        'E5 - - G5 A5 - G5 E5  D5 - E5 - B4 - - -  A4 - B4 D5 E5 - G5 -  E5 - D5 B4 A4 - - - ' +
+        'B5 - - A5 G5 - E5 G5  A5 - G5 - E5 - - -  D5 - E5 G5 E5 - D5 B4  A4 - B4 - E4 - - -' },
+      { wave: 'triangle', vol: 0.19, len: 7, notes:
+        'E2 - - - - - - -  E2 - - - B2 - - -  A2 - - - - - - -  E2 - - - - - - - ' +
+        'E2 - - - - - - -  A2 - - - E2 - - -  G2 - - - - - - -  A2 - - - E2 - - -' }
+    ],
+    drums: { kick: 'x-x-----', hat: '------x-' }
+  },
+
+  // The open ocean (chapter 10): a rolling deck tune in G.
+  ocean: {
+    bpm: 100, spb: 2, loop: true,
+    voices: [
+      { wave: 'square', vol: 0.075, len: 1.6, notes:
+        'G4 - B4 D5 G5 - D5 B4  C5 - E5 D5 B4 - G4 -  A4 - C5 E5 D5 - B4 G4  A4 B4 A4 F#4 G4 - - - ' +
+        'D5 - E5 G5 B5 - A5 G5  E5 - G5 E5 D5 - B4 -  C5 - B4 A4 G4 - B4 D5  E5 D5 B4 A4 G4 - - -' },
+      { wave: 'triangle', vol: 0.2, len: 3.5, notes:
+        'G2 - D3 - G2 - D3 -  C3 - G2 - G2 - D3 -  A2 - E3 - G2 - D3 -  D3 - A2 - G2 - - - ' +
+        'G2 - D3 - G2 - D3 -  C3 - G2 - G2 - D3 -  C3 - G2 - E3 - B2 -  D3 - A2 - G2 - - -' }
+    ],
+    drums: { kick: 'x---x---', hat: '--x---xx' }
+  },
+
   battle: {
     bpm: 164, spb: 2, loop: true,
     voices: [

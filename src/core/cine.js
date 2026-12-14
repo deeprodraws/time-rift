@@ -133,6 +133,44 @@ const PROPS = {
     c.add(g);
     s.tweens.add({ targets: c, angle: { from: -2, to: 2 }, duration: 1500, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
   },
+  // An Arab trading dhow: a deep curved hull and one great triangular sail.
+  dhow(s, c, o) {
+    const g = s.add.graphics(), P = pts => pts.map(([x, y]) => new Phaser.Geom.Point(x, y));
+    g.fillStyle(INK, 1).fillPoints(P([[-31, -16], [-22, -9], [20, -9], [31, -21], [35, -20], [26, 0], [-22, 0]]), true);
+    g.fillStyle(0x6b4a2a, 1).fillPoints(P([[-28, -13], [-21, -8], [20, -8], [31, -18], [25, -1], [-21, -1]]), true);
+    g.fillStyle(0x9a7444, 1).fillRect(-21, -8, 41, 1);
+    g.fillStyle(0x3a2814, 1).fillRect(-20, -4, 44, 3);
+    g.fillStyle(INK, 1).fillRect(-3, -52, 2, 44);
+    g.fillStyle(INK, 1).fillPoints(P([[-28, -21], [17, -65], [20, -62], [17, -11], [12, -12]]), true);
+    g.fillStyle(0xf4ecd8, 1).fillPoints(P([[-25, -21], [17, -62], [15, -14]]), true);
+    g.fillStyle(0xcfc3a6, 1).fillPoints(P([[5, -50], [17, -62], [15, -14], [7, -17]]), true);
+    g.fillStyle(0xffffff, 0.5).fillPoints(P([[-25, -21], [17, -62], [14, -58], [-20, -22]]), true);
+    g.fillStyle(o.color ?? 0xb0303a, 1).fillRect(-2, -57, 7, 4);
+    c.add(g);
+    s.tweens.add({ targets: c, angle: { from: -2, to: 2 }, duration: 1500, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+  },
+  // A Chinese junk: a high stern and stiff sails ribbed with bamboo battens.
+  junk(s, c, o) {
+    const g = s.add.graphics(), P = pts => pts.map(([x, y]) => new Phaser.Geom.Point(x, y));
+    g.fillStyle(INK, 1).fillPoints(P([[-31, -13], [-24, -9], [17, -9], [21, -24], [33, -24], [27, 0], [-24, 0]]), true);
+    g.fillStyle(0x7a4a2a, 1).fillPoints(P([[-28, -11], [-23, -8], [18, -8], [22, -22], [31, -22], [26, -1], [-23, -1]]), true);
+    g.fillStyle(0xa8703c, 1).fillRect(-23, -8, 41, 1).fillRect(22, -22, 9, 1);
+    g.fillStyle(0x3a2814, 1).fillRect(-22, -4, 47, 3);
+    g.fillStyle(0xffd27a, 1).fillRect(25, -17, 3, 3);
+    g.fillStyle(INK, 1).fillRect(-11, -58, 2, 50).fillRect(9, -48, 2, 40);
+    const sail = (x, y, w, h) => {
+      g.fillStyle(INK, 1).fillRect(x - 1, y - 1, w + 2, h + 2);
+      g.fillStyle(o.color ?? 0xb8553a, 1).fillRect(x, y, w, h);
+      g.fillStyle(0xe08a5a, 1).fillRect(x, y, 5, h);
+      g.fillStyle(0x000000, 0.22).fillRect(x + w - 6, y, 6, h);
+      g.fillStyle(0x6a2c20, 1); for (let k = 5; k < h; k += 6) g.fillRect(x, y + k, w, 1);
+    };
+    sail(-23, -54, 25, 37); sail(3, -45, 18, 28);
+    g.fillStyle(0xe8b84a, 1).fillRect(-10, -63, 7, 4);
+    c.add(g);
+    if (s.textures.exists('glow')) c.add(s.add.image(26, -16, 'glow').setScale(0.7).setAlpha(0.45).setTint(0xffb060));
+    s.tweens.add({ targets: c, angle: { from: -2, to: 2 }, duration: 1700, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+  },
   crate(s, c) {
     const g = s.add.graphics();
     g.fillStyle(INK, 1).fillRect(-9, -15, 18, 15);

@@ -492,6 +492,7 @@
   "name": "Japan, age of the samurai",
   "start": "kyoto",
   "shardsNeeded": 8,
+  "music": "eastasia",
   "intro": "Find 8 time shards to open the rift. Start by speaking with the Emperor at the palace. Press J at any time for your journal.",
   "quests": [
    {

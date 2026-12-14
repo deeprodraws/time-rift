@@ -824,3 +824,176 @@ export function paintArt(scene) {
   paintBoss(scene);
   paintPeople(scene, CAST);
 }
+
+// ================================================================ minigame panels
+//
+// Each minigame gets one painted backdrop that fills the inside of the panel
+// (painted the first time the game is opened, then kept), plus a few pieces
+// with their own shading. The paint functions use screen coordinates.
+
+const PX = 42, PY = 26, PW = 396, PH = 218;
+
+function panel(scene, key, paint, fade = 196) {
+  tex(scene, key, PW, PH, p => {
+    const { R, A, c } = p;
+    c.save(); c.translate(-PX, -PY);
+    p.grad = (x, y, w, h, top, bot, step = 2) => { for (let j = 0; j < h; j += step) R(mixc(top, bot, j / Math.max(1, h - step)), x, y + j, w, Math.min(step, h - j)); };
+    p.path = pts => { c.beginPath(); pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.closePath(); };
+    p.poly = (col, pts, a = 1) => { c.globalAlpha = a; c.fillStyle = col; p.path(pts); c.fill(); c.globalAlpha = 1; };
+    p.inside = (pts, fn) => { c.save(); p.path(pts); c.clip(); fn(); c.restore(); };
+    // big soft ellipses (glows, shadows) are filled as one shape, not pixel by pixel
+    const dot = p.E;
+    p.E = (col, cx, cy, rx, ry, a = 1) => { if (rx * ry < 150) return dot(col, cx, cy, rx, ry, a); c.globalAlpha = a; c.fillStyle = col; c.beginPath(); c.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); c.fill(); c.globalAlpha = 1; };
+    p.plaque = (x, y, w, h) => { A('#0a0612', 0.55, x, y, w, h); A('#ffe6a8', 0.25, x, y + h, w, 1); A('#000000', 0.5, x, y, w, 1); };
+    paint(p);
+    // the title plate, a darker foot for the message line, the frame's inner shadow
+    A('#0a0612', 0.6, PX, PY, PW, 20); A('#0a0612', 0.3, PX, PY + 20, PW, 2); A('#ffe6a8', 0.2, PX, PY + 22, PW, 1);
+    for (let j = fade; j < PY + PH; j += 2) A('#0a0612', Math.min(0.62, (j - fade) / 26 * 0.62), PX, j, PW, 2);
+    A('#000000', 0.5, PX, PY, PW, 2); A('#000000', 0.25, PX, PY + 2, PW, 2); A('#000000', 0.5, PX, PY, 2, PH); A('#000000', 0.25, PX + 2, PY, 2, PH);
+    A('#ffe6a8', 0.18, PX, PY + PH - 1, PW, 1); A('#ffe6a8', 0.18, PX + PW - 1, PY, 1, PH);
+    for (const [x, y] of [[PX + 4, PY + 4], [PX + PW - 7, PY + 4], [PX + 4, PY + PH - 7], [PX + PW - 7, PY + PH - 7]]) { R('#8a6a2a', x, y, 3, 3); R('#ffe08a', x, y, 1, 1); R('#3a2808', x + 2, y + 2, 1, 1); }
+    c.restore();
+  }, { noLine: true });
+  return key;
+}
+
+function mixc(a, b, t) { const x = rgb(a), y = rgb(b); return hexOf(x[0] + (y[0] - x[0]) * t, x[1] + (y[1] - x[1]) * t, x[2] + (y[2] - x[2]) * t); }
+
+const P8 = {
+  // a house in the ward: adobe wall, the doorway bright with morning, the metate on a reed mat
+  metate: p => {
+    const { R, A, E } = p;
+    p.grad(PX, PY, PW, 134, '#cfa070', '#8a5e3e', 3);
+    for (let y = PY + 6; y < 160; y += 10) { A('#4a2e1c', 0.16, PX, y + 9, PW, 1); A('#ffe6c0', 0.06, PX, y, PW, 1); for (let x = PX + ((y / 10) % 2 ? 4 : 18); x < PX + PW; x += 28) A('#4a2e1c', 0.14, x, y, 1, 9); }
+    for (let i = 0; i < 160; i++) A(i % 2 ? '#4a2e1c' : '#ffe6c0', 0.1, PX + hash(i, 1, 201) * PW, PY + hash(i, 2, 202) * 132, 2 + hash(i, 3, 203) * 3, 1);
+    // roof beams with the shadow they throw
+    for (let x = PX + 20; x < PX + PW; x += 58) { R('#5a3a26', x, PY + 22, 12, 8); R('#7a5236', x, PY + 22, 12, 2); R('#3a2414', x + 10, PY + 22, 2, 8); A('#000000', 0.25, x + 2, PY + 30, 12, 4); }
+    // the doorway: sky, a garden wall, a strip of sun on the floor
+    A('#000000', 0.35, 58, 60, 58, 100); R('#4a2e1c', 54, 58, 58, 102); R('#e8c8a0', 54, 58, 58, 2);
+    p.grad(58, 62, 50, 60, '#7ab8e8', '#e8f0e0', 2); E('#ffffff', 76, 78, 12, 3, 0.8); E('#ffffff', 94, 92, 9, 2.5, 0.7);
+    R('#ece4d0', 58, 122, 50, 22); R('#b84a32', 58, 122, 50, 3); R('#c9c0aa', 58, 141, 50, 3);
+    for (const x of [64, 82, 98]) { E('#3f8a4a', x, 120, 6, 5); E('#5aa85a', x - 2, 118, 3, 2); }
+    R('#b89a6a', 58, 144, 50, 16); A('#fff4d0', 0.5, 58, 144, 50, 2);
+    A('#000000', 0.35, 58, 62, 4, 98); A('#000000', 0.3, 58, 62, 50, 3);
+    // things hung on the wall: dried corn, chillies, a gourd
+    for (let i = 0; i < 4; i++) { const x = 352 + i * 9; R('#8a6a3a', x + 2, 60, 1, 8 + i % 2 * 4); E('#e8c040', x + 2, 76 + i % 2 * 4, 3, 8); E('#f8e080', x + 1, 73 + i % 2 * 4, 1, 4); R('#c9b480', x, 66 + i % 2 * 4, 5, 3); }
+    for (let i = 0; i < 5; i++) { R('#8a6a3a', 404, 60, 1, 34); E('#b8312a', 402 + (i % 2) * 5, 68 + i * 6, 2.5, 4); E('#e0604a', 401 + (i % 2) * 5, 66 + i * 6, 1, 2); }
+    A('#000000', 0.2, 356, 90, 36, 3); A('#000000', 0.2, 408, 96, 6, 3);
+    // the floor of beaten earth, and the mat
+    p.grad(PX, 160, PW, 84, '#7e563a', '#3e2a1e', 2); A('#000000', 0.35, PX, 160, PW, 3); A('#000000', 0.15, PX, 163, PW, 4);
+    for (let i = 0; i < 120; i++) A(i % 2 ? '#2a1a10' : '#c8a078', 0.14, PX + hash(i, 4, 204) * PW, 164 + hash(i, 5, 205) * 78, 3, 1);
+    p.poly('#fff0c0', [[58, 160], [108, 160], [150, 200], [70, 200]], 0.16);
+    A('#000000', 0.3, 84, 198, 318, 4);
+    for (let y = 164; y < 196; y += 4) for (let x = 80; x < 400; x += 8) { const d = (Math.floor(x / 8) + Math.floor(y / 4)) % 2; R(d ? '#d8c088' : '#b89c62', x, y, 8, 4); R(d ? '#e8d4a0' : '#c8ac72', x, y, 8, 1); }
+    R('#8a6a3a', 80, 164, 320, 1); R('#8a6a3a', 80, 195, 320, 1); R('#8a6a3a', 80, 164, 1, 32); R('#8a6a3a', 399, 164, 1, 32);
+    // the hearth: three stones, a clay griddle, embers
+    E('#ff9a3a', 408, 190, 34, 22, 0.1); E('#ffb050', 408, 192, 18, 12, 0.14);
+    for (const [x, y] of [[394, 196], [420, 196], [407, 188]]) { E('#5a5460', x, y, 7, 5); E('#8a8494', x - 2, y - 2, 3, 1.5); }
+    E('#ff7a2a', 407, 195, 6, 3); E('#ffd58a', 406, 194, 3, 1.5); E('#000000', 408, 203, 22, 3, 0.3);
+    E('#8a4a2e', 407, 184, 18, 4); E('#b8683e', 405, 183, 13, 2); E('#e8d8a8', 400, 183, 4, 1.5); E('#e8d8a8', 411, 184, 4, 1.5);
+    // the metate: a slab of dark lava on short legs, its top lit, its shadow on the mat
+    E('#000000', 244, 164, 146, 6, 0.4);
+    for (const x of [106, 364]) { R('#4a4654', x, 150, 12, 12); R('#6a6474', x, 150, 3, 12); R('#2e2a36', x + 9, 150, 3, 12); }
+    R('#3a3644', 232, 152, 14, 8);
+    p.grad(100, 126, 280, 20, '#9a94a6', '#6e6878', 2); R('#c0bacb', 100, 126, 280, 1); R('#b0aabb', 100, 127, 280, 1);
+    R('#4a4654', 100, 146, 280, 7); R('#5a5664', 100, 146, 280, 1); R('#2e2a36', 100, 152, 280, 1); R('#2e2a36', 378, 126, 2, 27); R('#b0aabb', 100, 126, 1, 20);
+    for (let i = 0; i < 150; i++) { const x = 102 + hash(i, 6, 206) * 274, y = 128 + hash(i, 7, 207) * 16; R('#565060', x, y, 1, 1); if (i % 3 === 0) R('#b0aabb', x + 1, y + 1, 1, 1); }
+    for (let i = 0; i < 9; i++) for (const [dx, dy] of [[0, 0], [5, 2], [-4, 3], [2, 6], [-2, -2]]) {      // heaps of soaked corn along the stone
+      const x = 130 + i * 26 + dx, y = 137 + dy;
+      A('#000000', 0.3, x - 1, y + 2, 4, 1); R('#e8b830', x - 1, y - 1, 3, 3); R('#f8dc70', x - 1, y - 1, 2, 1); R('#b88a20', x + 1, y + 1, 1, 1);
+    }
+    // a gourd bowl for the meal
+    E('#000000', 243, 192, 50, 5, 0.35); E('#8a5a30', 240, 184, 48, 9); E('#b8824a', 236, 181, 36, 4); E('#5a3418', 240, 179, 42, 5); E('#3a200e', 240, 180, 38, 3.5);
+    p.plaque(150, 50, 180, 20);
+  },
+  // the floating gardens from above: eight beds in the canal, willows at the corners
+  harvest: p => {
+    const { R, A, E } = p;
+    p.grad(PX, PY, PW, PH, '#3f8f8a', '#1c4c5c', 3);
+    for (let i = 0; i < 220; i++) { const x = PX + hash(i, 1, 211) * PW, y = PY + hash(i, 2, 212) * PH; A('#bfeee0', 0.14, x, y, 5 + hash(i, 3, 213) * 9, 1); if (i % 5 === 0) A('#0a2a3a', 0.2, x + 3, y + 2, 8, 1); }
+    for (let i = 0; i < 14; i++) { const x = PX + 10 + hash(i, 4, 214) * (PW - 20), y = PY + 30 + hash(i, 5, 215) * (PH - 70); if (x > 84 && x < 356 && y > 72 && y < 188) continue; E('#0a2a3a', x + 1, y + 2, 5, 3, 0.3); E('#3f8a4a', x, y, 5, 3); E('#6ab86a', x - 1, y - 1, 3, 1.5); R('#1c4c5c', x, y, 3, 1); if (i % 3 === 0) { R('#f4a8c8', x + 2, y - 2, 2, 2); R('#fff0f8', x + 2, y - 2, 1, 1); } }
+    // the eight beds: a shadow on the water, a rim of stakes and wattle, dark mud in furrows
+    for (let i = 0; i < 8; i++) {
+      const bx = 96 + (i % 4) * 66, by = 82 + Math.floor(i / 4) * 54;
+      A('#0a2030', 0.4, bx + 2, by + 3, 54, 44); A('#0a2030', 0.2, bx - 1, by, 58, 48);
+      R('#6b4a2a', bx - 3, by - 3, 56, 46); R('#a8824e', bx - 3, by - 3, 56, 1); R('#a8824e', bx - 3, by - 3, 1, 46); R('#3a2614', bx - 3, by + 42, 56, 1); R('#3a2614', bx + 52, by - 3, 1, 46);
+      for (let x = bx - 2; x < bx + 52; x += 5) { R('#c9a868', x, by - 3, 2, 2); R('#c9a868', x, by + 41, 2, 2); }
+      for (let y = by; y < by + 40; y += 5) { R('#c9a868', bx - 3, y, 2, 2); R('#c9a868', bx + 51, y, 2, 2); }
+      p.grad(bx, by, 50, 40, '#7e5636', '#573822', 2);
+      for (let y = by + 4; y < by + 40; y += 7) { A('#2a1a0e', 0.4, bx + 1, y, 48, 2); A('#c89a68', 0.25, bx + 1, y + 2, 48, 1); }
+      for (let k = 0; k < 14; k++) A(k % 2 ? '#2a1a0e' : '#c89a68', 0.3, bx + 2 + hash(k, i, 216) * 45, by + 2 + hash(k, i, 217) * 36, 2, 1);
+      A('#000000', 0.3, bx, by, 50, 2); A('#000000', 0.25, bx, by, 2, 40);
+      E('#000000', bx + 28, by + 37, 17, 3, 0.35);
+    }
+    // willows that hold the banks, seen from above, and a canoe with baskets of mud
+    for (const [x, y] of [[66, 70], [66, 196], [374, 196]]) { E('#0a2030', x + 4, y + 5, 20, 15, 0.35); E('#2f6a3a', x, y, 19, 14); E('#4e8a4a', x - 3, y - 3, 13, 9); E('#7ab86a', x - 6, y - 5, 6, 4); for (let k = 0; k < 14; k++) R('#2f6a3a', x - 16 + hash(k, x, 218) * 32, y - 11 + hash(k, y, 219) * 22, 2, 2); }
+    E('#0a2030', 398, 124, 12, 40, 0.3); E('#6b4226', 394, 118, 11, 38); E('#8a5a34', 393, 116, 8, 33); E('#4a2c16', 394, 118, 6, 28);
+    for (const y of [102, 120, 136]) { E('#8a6a3a', 394, y, 5, 4); E('#5a3a22', 394, y, 3.5, 2.5); }
+    p.plaque(150, 50, 180, 20);
+  },
+  // a storehouse in Cuzco: fitted stone, a beam for the quipu, dark cloth behind the cords
+  quipu: p => {
+    const { R, A, E } = p;
+    p.grad(PX, PY, PW, PH, '#9a9486', '#5e584e', 3);
+    // big stones, each one cut to fit its neighbours, lit along the top and left
+    let y = PY;
+    for (let row = 0; y < PY + PH; row++) {
+      const h = 22 + Math.floor(hash(row, 1, 221) * 12);
+      let x = PX - Math.floor(hash(row, 2, 222) * 30);
+      while (x < PX + PW) {
+        const w = 34 + Math.floor(hash(x, row, 223) * 34), k = hash(x, row, 224);
+        A(k < 0.5 ? '#000000' : '#ffffff', 0.06 * Math.abs(k - 0.5) * 2 + 0.01, x, y, w, h);
+        A('#fff8e0', 0.22, x + 1, y + 1, w - 2, 1); A('#fff8e0', 0.14, x + 1, y + 2, 1, h - 3);
+        A('#1a1410', 0.4, x, y + h - 1, w, 1); A('#1a1410', 0.4, x + w - 1, y, 1, h); A('#1a1410', 0.16, x + 1, y + h - 3, w - 2, 2);
+        for (let i = 0; i < 6; i++) A('#1a1410', 0.14, x + 3 + hash(i, x, 225) * (w - 8), y + 3 + hash(i, y, 226) * (h - 6), 2, 1);
+        x += w;
+      }
+      y += h;
+    }
+    // two niches, wider at the foot than the head, with a gold llama and a painted jar
+    for (const [nx, what] of [[62, 0], [392, 1]]) {
+      const N = [[nx - 3, 150], [nx + 2, 96], [nx + 24, 96], [nx + 29, 150]];
+      p.poly('#fff8e0', N.map(([x, yy]) => [x + 1, yy + 2]), 0.2); p.poly('#1c1814', N);
+      p.inside(N, () => { A('#000000', 0.5, nx - 4, 96, 36, 8); E('#ffb050', nx + 13, 140, 16, 12, 0.14); R('#3a342c', nx - 4, 146, 36, 4); });
+      if (!what) { R('#e8b84a', nx + 7, 132, 10, 6); R('#e8b84a', nx + 15, 124, 3, 9); R('#e8b84a', nx + 15, 122, 5, 3); R('#fff2b0', nx + 7, 132, 10, 1); R('#fff2b0', nx + 15, 122, 1, 8); R('#b8862e', nx + 8, 138, 2, 6); R('#b8862e', nx + 14, 138, 2, 6); R('#e8b84a', nx + 15, 120, 1, 2); R('#e8b84a', nx + 18, 120, 1, 2); }
+      else { E('#b8563a', nx + 13, 136, 8, 9); E('#d87a5a', nx + 10, 133, 3, 4); R('#b8563a', nx + 9, 122, 8, 6); R('#e8e0cc', nx + 6, 134, 14, 2); R('#2a2030', nx + 6, 137, 14, 1); R('#8a3a26', nx + 8, 121, 10, 2); }
+    }
+    // the cloth the cords hang against, a border of squares woven into it
+    A('#000000', 0.4, 126, 86, 238, 106); R('#241e3a', 120, 80, 240, 108); p.grad(122, 82, 236, 104, '#342c52', '#1e1830', 3);
+    for (let x = 124; x < 356; x += 4) A('#000000', 0.12, x, 82, 1, 104);
+    for (let x = 122; x < 356; x += 12) for (const yy of [82, 176]) { const c1 = ['#d6432e', '#e8b84a', '#3fb2a8', '#f1ece0'][Math.floor(x / 12) % 4]; R(c1, x + 1, yy + 1, 10, 8); R('#1e1830', x + 4, yy + 4, 4, 2); A('#ffffff', 0.3, x + 1, yy + 1, 10, 1); A('#000000', 0.3, x + 1, yy + 8, 10, 1); }
+    for (let x = 122; x < 358; x += 6) { R('#342c52', x, 186, 2, 5); R('#e8b84a', x, 190, 2, 2); }
+    // the beam, pegged into the wall, and its shadow
+    A('#000000', 0.4, 98, 82, 290, 5);
+    R('#5a3a22', 94, 70, 292, 10); R('#8a5e38', 94, 70, 292, 2); R('#a87848', 94, 70, 292, 1); R('#33200f', 94, 78, 292, 2);
+    for (let i = 0; i < 26; i++) A('#33200f', 0.4, 98 + hash(i, 3, 227) * 280, 72 + Math.floor(hash(i, 4, 228) * 5), 12, 1);
+    for (const x of [98, 378]) { R('#2a2420', x, 66, 6, 16); R('#6a6258', x, 66, 2, 16); }
+    p.plaque(62, 50, 356, 20);
+  },
+};
+
+// The backdrop for a minigame: returns the texture key.
+export function panelArt(scene, kind) {
+  const key = 'c8_pn_' + kind;
+  if (!scene.textures.exists(key)) {
+    panel(scene, key, P8[kind], 198);
+    paintPieces(scene);
+  }
+  return key;
+}
+
+function paintPieces(scene) {
+  const S = (key, w, h, fn, o) => tex(scene, key, w, h, fn, o);
+  // the mano: the hand stone, with two hands on it and its shadow on the metate
+  S('c8_mg_mano', 26, 42, ({ R, A, E }) => {
+    E('#000000', 15, 36, 10, 4, 0.4);
+    for (let j = 0; j < 30; j++) { const w = j < 3 ? 5 + j : j > 26 ? 5 + (29 - j) : 8; R('#8a8494', 13 - w, 4 + j, w * 2, 1); R('#b8b2c4', 13 - w, 4 + j, 3, 1); R('#a09aac', 13 - w + 3, 4 + j, 2, 1); R('#5a5464', 13 + w - 4, 4 + j, 4, 1); }
+    for (let i = 0; i < 16; i++) R('#6a6474', 7 + hash(i, 1, 231) * 11, 6 + hash(i, 2, 232) * 26, 1, 1);
+    for (const y of [8, 24]) { E('#c98a5a', 13, y + 3, 9, 4); E('#e0a878', 11, y + 2, 5, 2); R('#9a6238', 6, y + 6, 14, 1); for (let k = 0; k < 3; k++) R('#9a6238', 9 + k * 4, y + 1, 1, 5); }
+  });
+  // cornmeal heaping up in the bowl
+  S('c8_mg_meal', 84, 26, ({ R, A, E }) => {
+    for (let j = 0; j < 24; j++) { const t = j / 23, w = Math.round(6 + 34 * Math.pow(t, 0.7)); R('#f4e8b0', 42 - w, 2 + j, w * 2, 1); R('#fff8d8', 42 - w, 2 + j, Math.round(w * 0.6), 1); R('#d8c888', 42 + w - Math.round(w * 0.4), 2 + j, Math.round(w * 0.4), 1); }
+    for (let i = 0; i < 40; i++) { const y = 4 + hash(i, 1, 233) * 20, w = 6 + 34 * Math.pow((y - 2) / 23, 0.7); R(i % 2 ? '#c8b470' : '#ffffff', 42 - w + 2 + hash(i, 2, 234) * (w * 2 - 4), y, 1, 1); }
+  }, { noLine: true });
+}

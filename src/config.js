@@ -16,7 +16,7 @@ export const CLASSES = {
   archer: { id: 'archer', name: 'Archer', skill: 'Timeline', kind: 'timeline', color: 0x6fcf6f, css: '#8fe88f',
     desc: 'Shoot falling events, oldest first.' },
   mage: { id: 'mage', name: 'Mage', skill: 'Match-up', kind: 'regions', color: 0x6fa8ff, css: '#9cc4ff',
-    desc: 'Link each term to its empire, fast.' },
+    desc: 'Link each term to where it belongs, fast.' },
   healer: { id: 'healer', name: 'Healer', skill: 'Cause & Effect', kind: 'causeEffect', color: 0xf2d35b, css: '#ffe27a',
     desc: 'Right effect heals all. Wrong hurts all.' }
 };

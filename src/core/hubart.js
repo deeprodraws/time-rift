@@ -41,7 +41,7 @@ export const PORTALS = {
   japan:  { x: 62,  y: 186, sc: 1.15, inner: ['#d6432e', '#ffb14a', '#ffd9e6', '#5a1a2a'], stone: ['#c8262c', '#e8452e', '#8a1a12'], glow: [255, 140, 110], tint: 0xff7a5a },
   islam:  { x: 468, y: 186, sc: 1.15, inner: ['#2a6fd0', '#3fe0ff', '#bff4ff', '#0d1a4a'], stone: ['#e4dccb', '#f3efe6', '#9a9182'], glow: [110, 200, 255], tint: 0x5ac8ff },
   empire: { x: 176, y: 66,  sc: 1.15, inner: ['#c88a1a', '#ffd75e', '#fff3b8', '#5a3a0a'], stone: ['#8a8478', '#b5ad9e', '#5a5448'], glow: [255, 200, 90], tint: 0xffc84a },
-  sealed: { x: 340, y: 66,  sc: 1.15, inner: ['#3a3448', '#4a4458', '#5a5468', '#2a2438'], stone: ['#6a6478', '#7a7488', '#4a4458'], glow: null, tint: 0x6a6478 }
+  sealed: { x: 340, y: 66,  sc: 1.15, inner: ['#6a3fd0', '#b48aff', '#ecdcff', '#1d0d4a'], stone: ['#6a6478', '#8a84a0', '#4a4458'], glow: [180, 140, 255], tint: 0xb48aff }
 };
 export const portalBox = p => {
   const w = Math.round(40 * p.sc), h = Math.round(46 * p.sc);

@@ -41,7 +41,14 @@ const QUIZ_KINDS = ['vocab', 'cause', 'region', 'timeline'];
 export default class WorldScene extends Phaser.Scene {
   constructor() { super('World'); }
 
-  init(cfg) { this.cfg = cfg; }
+  init(cfg) {
+    this.cfg = cfg;
+    // This scene object is reused for every chapter. A chapter may have swapped in its own
+    // refresh or save on the last visit, so put the real ones back before starting again.
+    for (const k of Object.keys(this)) {
+      if (typeof this[k] === 'function' && typeof Object.getPrototypeOf(this)[k] === 'function') delete this[k];
+    }
+  }
 
   // A chapter can bring its own pictures (painted areas, sprite sheets): world.assets
   // is { key: path } and world.sheets is { key: { file, w, h } }. Loaded once.
@@ -339,9 +346,10 @@ export default class WorldScene extends Phaser.Scene {
   showBanner(area) {
     if (this.banner) this.banner.destroy(true);
     const c = this.add.container(0, 0).setDepth(90).setAlpha(0);
-    c.add(this.add.rectangle(W / 2, 58, 280, 40, 0x000000, 0.6).setStrokeStyle(1, 0xe8b84a));
-    c.add(txt(this, W / 2, 50, area.name, { title: true, size: 8, ox: 0.5, oy: 0.5, color: '#ffd75e' }));
-    c.add(txt(this, W / 2, 66, area.sub || '', { ox: 0.5, oy: 0.5, color: '#f3ecdc' }));
+    // A slim plate tucked under the top bars, so it does not cover the people or the first lines of talk.
+    c.add(this.add.rectangle(W / 2, 47, 240, 28, 0x000000, 0.7).setStrokeStyle(1, 0xe8b84a));
+    c.add(txt(this, W / 2, 41, area.name, { title: true, size: 8, ox: 0.5, oy: 0.5, color: '#ffd75e' }));
+    c.add(txt(this, W / 2, 53, area.sub || '', { ox: 0.5, oy: 0.5, color: '#f3ecdc' }));
     this.banner = c;
     this.tweens.add({ targets: c, alpha: 1, duration: 400, hold: 2200, yoyo: true, onComplete: () => { c.destroy(true); if (this.banner === c) this.banner = null; } });
   }
@@ -726,7 +734,7 @@ export default class WorldScene extends Phaser.Scene {
   askContinue() {
     const root = this.panel('WELCOME BACK');
     root.add(txt(this, W / 2, 84, `Your journey is saved at ${this.area.name}.`, { ox: 0.5, oy: 0.5, color: '#f3ecdc' }));
-    root.add(txt(this, W / 2, 102, `Time shards ${this.state.shards}/${this.need}`, { ox: 0.5, oy: 0.5, color: '#7df0ff' }));
+    root.add(txt(this, W / 2, 102, `Time shards ${Math.min(this.state.shards, this.need)}/${this.need}`, { ox: 0.5, oy: 0.5, color: '#7df0ff' }));
     root.add(button(this, W / 2 - 90, 126, 180, 26, 'CONTINUE', () => this.closeOverlay(), { fill: 0x1f6b3a, hover: 0x2f8f52 }));
     root.add(button(this, W / 2 - 90, 164, 180, 22, 'Start over', () => {
       clearSave(this.chapter.id);

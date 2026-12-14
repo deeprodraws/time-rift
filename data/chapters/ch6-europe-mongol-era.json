@@ -411,7 +411,8 @@
     ]
    },
    {
-    "bg": "camp",
+    "bg": "steppe",
+    "weather": "stars",
     "time": "night",
     "title": "1237 to 1242",
     "sub": "Russia",
@@ -460,7 +461,7 @@
     ]
    },
    {
-    "bg": "hall",
+    "bg": "castle",
     "title": "England and France",
     "sub": "Kings, nobles and Parliament",
     "cut": "fade",
@@ -520,7 +521,7 @@
   ],
   "outro": [
    {
-    "bg": "plain",
+    "bg": "castle",
     "time": "dusk",
     "weather": "rain",
     "title": "1337 to 1453",
@@ -569,7 +570,9 @@
     ]
    },
    {
-    "bg": "storm",
+    "bg": "castle",
+    "weather": "rain",
+    "time": "smoke",
     "title": "1347",
     "sub": "The Black Death",
     "cut": "wipe",
@@ -596,7 +599,7 @@
     ]
    },
    {
-    "bg": "city",
+    "bg": "castle",
     "time": "night",
     "weather": "stars",
     "cam": {
@@ -676,7 +679,7 @@
   "start": "london",
   "shardsNeeded": 22,
   "zoom": 1.5,
-  "music": "world",
+  "music": "europe",
   "gateAt": "the Parliament hall in London",
   "module": "chapters/ch6/mod.js",
   "intro": "Find 22 time shards to open the rift. Start with the guild warden beside you on the quay. Press J for your journal.",

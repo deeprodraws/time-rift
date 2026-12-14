@@ -14,7 +14,7 @@
 // launch.js imports this file (world.module) and calls boot. WorldScene calls
 // create, enterArea, update and act (an "act" is {mod: "..."} in the data).
 
-import { paintArt } from './art.js';
+import { paintArt, panelArt } from './art.js';
 import { TILE } from '../../core/tiles.js';
 import { txt, burst, floatText, button } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
@@ -120,7 +120,7 @@ export function enterArea(S, id) {
   const area = S.area || S.world.areas[id];
   const c = area.c8;
   if (st.canoe) leaveCanoe(S, false);
-  Object.assign(st, { id, c, people: [], decor: [], crops: [], tears: [], columns: [], eagle: null, relay: null, carryImg: null, canoeImg: null, roof: null, push: null });
+  Object.assign(st, { id, c, people: [], decor: [], crops: [], tears: [], columns: [], marks: [], eagle: null, relay: null, carryImg: null, canoeImg: null, roof: null, push: null });
   showBar(S, false);
   if (!c) { setHud(S, ''); return; }
   const f = flags(S);
@@ -216,6 +216,11 @@ export function update(S, time, dt) {
 
   const f = flags(S);
   if (st.carryImg && f.carrying) st.carryImg.setPosition(Math.round(S.px), Math.round(S.py - 30 + Math.sin(time / 200)));
+  for (const m of st.marks) {      // landings still to visit glow; the storehouse glows once the canoe is full
+    const on = m.store ? (f.mantles || 0) >= 3 && !f.tribute_done : !f[m.key];
+    m.img.setVisible(on);
+    if (on) m.img.setAlpha(0.5 + 0.3 * Math.sin(time / 220));
+  }
   if (st.canoeImg) {
     // y sits just above the paddler's feet so the canoe sorts under them,
     // while its origin puts the hull a few pixels lower, round their legs
@@ -260,7 +265,8 @@ function placePlayer(S, x, y) {
 
 function onWater(S, x, y) {
   const ok = (px, py) => WATER.has((S.rows[Math.floor(py / TILE)] || '')[Math.floor(px / TILE)]);
-  return ok(x - 5, y - 6) && ok(x + 5, y - 6) && ok(x - 5, y) && ok(x + 5, y);
+  // a narrow hull, so slipping under a one-tile bridge does not take perfect aim
+  return ok(x - 4, y - 5) && ok(x + 4, y - 5) && ok(x - 4, y - 1) && ok(x + 4, y - 1);
 }
 
 function boardCanoe(S) {
@@ -274,8 +280,13 @@ function boardCanoe(S) {
   st.canoeImg = S.add.image(S.px, S.py - 0.5, 'c8_canoe').setOrigin(0.5, 1 - 4.5 / 14);
   S.layer.add(st.canoeImg);
   S.playerSh.setVisible(false);
+  // a ring of light on the water at each landing and at the storehouse, so
+  // the places to paddle to can be seen from far off
+  for (const m of st.marks) m.img.destroy();
+  st.marks = cn.landings.map((l, i) => ({ key: 'land' + (i + 1), p: at(l.at) })).concat([{ store: true, p: at(cn.store) }]);
+  for (const m of st.marks) { m.img = S.add.image(m.p.x, m.p.y - 3, 'glow').setTint(m.store ? 0x7df0ff : 0xffd75e).setScale(0.9, 0.55); S.shadows.add(m.img); }
   sfx.play('whoosh');
-  floatText(S, S.sx(S.px), S.sy(S.py - 34), 'Paddle to the piles of mantles', '#ffd75e');
+  floatText(S, S.sx(S.px), S.sy(S.py - 34), 'Paddle to the piles of mantles. You can pass under bridges', '#ffd75e');
   S.refresh();
 }
 
@@ -285,6 +296,8 @@ function leaveCanoe(S, toDock = true) {
   st.canoe = null;
   if (st.canoeImg) st.canoeImg.destroy();
   st.canoeImg = null;
+  for (const m of st.marks) m.img.destroy();
+  st.marks = [];
   for (const d of st.decor) if (d.key === 'c8_canoe_moored') d.img.setVisible(true);
   S.playerSh.setVisible(true);
   if (toDock) { const l = at(st.c.canoe.land); placePlayer(S, l.x, l.y); sfx.play('ok'); S.refresh(); }
@@ -519,25 +532,26 @@ function minigame(S, kind) {
   root.add(button(S, W - 120, H - 48, 72, 18, 'Stop', () => { if (!g.over) finish(false); }));
   const msg = txt(S, W / 2, H - 64, '', { ox: 0.5, color: '#f3ecdc' });
   root.add(msg);
-  const info = txt(S, W / 2, 56, '', { ox: 0.5, color: '#ffd75e' });
+  const info = txt(S, W / 2, 52, '', { ox: 0.5, color: '#ffd75e' });
   root.add(info);
+  // the painted backdrop goes in just above the panel's own plain rectangle
+  root.addAt(S.add.image(42, 26, panelArt(S, kind)).setOrigin(0), 2);
 
   if (kind === 'metate') {
     // The hand stone slides along the metate. Press as it reaches the glowing
     // end: push away, pull back, again and again.
     const x0 = 110, x1 = W - 110, y = 130;
-    root.add(S.add.rectangle(x0 - 10, y - 4, x1 - x0 + 20, 26, 0x6a6474).setOrigin(0).setStrokeStyle(1, 0x9a94a4));
-    root.add(S.add.rectangle(x0 - 10, y - 4, x1 - x0 + 20, 3, 0x9a94a4).setOrigin(0));
-    const zones = [S.add.rectangle(x0, y, 34, 18, 0xffd75e, 0.35).setOrigin(0), S.add.rectangle(x1 - 34, y, 34, 18, 0xffd75e, 0.35).setOrigin(0)];
-    const mano = S.add.rectangle(x0, y - 8, 14, 32, 0x8a8494).setOrigin(0.5, 0).setStrokeStyle(1, 0x2a2434);
-    const meal = S.add.rectangle(W / 2, y + 40, 4, 8, 0xf4e8b0).setOrigin(0.5, 1);
-    root.add([...zones, mano, meal]);
-    for (let i = 0; i < 9; i++) root.add(S.add.circle(x0 + 20 + i * 26, y + 8, 3, 0xf4d03f));
+    // The stone slab, the corn on it and the bowl are on the backdrop. Live:
+    // the two glowing ends, the hand stone, and the meal heaping up in the bowl.
+    const zones = [S.add.rectangle(x0, y, 34, 18, 0xffd75e, 0.35).setOrigin(0).setStrokeStyle(1, 0xfff2b0, 0.8), S.add.rectangle(x1 - 34, y, 34, 18, 0xffd75e, 0.35).setOrigin(0).setStrokeStyle(1, 0xfff2b0, 0.8)];
+    const mano = S.add.image(x0, y - 12, 'c8_mg_mano').setOrigin(0.5, 0);
+    const meal = S.add.image(W / 2, y + 54, 'c8_mg_meal').setOrigin(0.5, 1);
+    root.add([...zones, meal, mano]);
     let x = x0 + 40, dir = 1, speed = 120, hits = 0, misses = 0, want = 1;
     const show = () => {
       info.setText(`Strokes ${hits}/8     Misses ${misses}/4`);
       zones[0].setFillStyle(0xffd75e, want === 0 ? 0.55 : 0.12); zones[1].setFillStyle(0xffd75e, want === 1 ? 0.55 : 0.12);
-      meal.setSize(4 + hits * 10, 4 + hits * 2);
+      meal.setScale(0.12 + hits * 0.11).setVisible(hits > 0);
     };
     msg.setText('Press SPACE (or tap) when the stone is in the glowing end');
     show();
@@ -564,7 +578,7 @@ function minigame(S, kind) {
     const beds = [];
     for (let i = 0; i < 8; i++) {
       const bx = 96 + (i % 4) * 66, by = 82 + Math.floor(i / 4) * 54;
-      const r = S.add.rectangle(bx, by, 50, 40, 0x6b4a30).setOrigin(0).setStrokeStyle(1, 0x3a2a1a);
+      const r = S.add.rectangle(bx, by, 50, 40, 0x6b4a30, 0).setOrigin(0);   // the bed itself is painted on the backdrop: this is the part you tap
       const c = S.add.image(bx + 25, by + 38, 'c8_corn').setOrigin(0.5, 1).setScale(2);
       root.add([r, c]);
       const b = { r, c, ripe: false, i };
@@ -610,7 +624,9 @@ function minigame(S, kind) {
     const names = ['1000s', '100s', '10s', '1s'], colours = [0xd6432e, 0xe8b84a, 0xf1ece0, 0x3f7ab8];
     let round = 0, wrong = 0, knots = [0, 0, 0, 0];
     const top = 76;
-    root.add(S.add.rectangle(110, top, W - 220, 4, 0x8a5230).setOrigin(0));
+    root.add(S.add.rectangle(112, top + 2, W - 220, 4, 0x000000, 0.4).setOrigin(0));
+    root.add(S.add.rectangle(110, top, W - 220, 4, 0xc9a870).setOrigin(0));
+    root.add(S.add.rectangle(110, top, W - 220, 1, 0xf4e2b0).setOrigin(0));
     const cordGfx = S.add.graphics();
     root.add(cordGfx);
     const xs = [150, 210, 270, 330].map(v => v * (W / 480));
@@ -623,8 +639,19 @@ function minigame(S, kind) {
     const draw = () => {
       cordGfx.clear();
       names.forEach((n, i) => {
-        cordGfx.fillStyle(colours[i], 1).fillRect(xs[i] - 1, top + 4, 3, 100);
-        for (let k = 0; k < knots[i]; k++) cordGfx.fillStyle(0x2a1c18, 1).fillCircle(xs[i] + 0.5, top + 16 + k * 10, 3.5);
+        // each cord with its shadow on the cloth and a lit edge; each knot a
+        // fat bead of the cord's own colour, outlined, with a glint
+        cordGfx.fillStyle(0x000000, 0.4).fillRect(xs[i] + 2, top + 6, 4, 100);
+        cordGfx.fillStyle(colours[i], 1).fillRect(xs[i] - 2, top + 4, 5, 100);
+        cordGfx.fillStyle(0xffffff, 0.4).fillRect(xs[i] - 2, top + 4, 1, 100);
+        cordGfx.fillStyle(0x000000, 0.3).fillRect(xs[i] + 2, top + 4, 1, 100);
+        for (let k = 0; k < knots[i]; k++) {
+          const kx = xs[i] + 0.5, ky = top + 16 + k * 10;
+          cordGfx.fillStyle(0x000000, 0.4).fillCircle(kx + 2, ky + 2, 5);
+          cordGfx.fillStyle(0x120a18, 1).fillCircle(kx, ky, 5);
+          cordGfx.fillStyle(colours[i], 1).fillCircle(kx, ky, 4);
+          cordGfx.fillStyle(0xffffff, 0.7).fillCircle(kx - 1.5, ky - 1.5, 1.2);
+        }
       });
       const [label, n] = targets[round] || targets[2];
       info.setText(`${label}: ${n.toLocaleString('en-US')}     Cord ${round + 1}/3`);
@@ -694,8 +721,19 @@ function pickGoal(S) {
     if (step) steps.push(step);
   }
   const pick = steps.find(x => (GOALS[stepKey(x)] || [])[0] === st.id) || steps[0];
-  if (pick) { st.goal = GOALS[stepKey(pick)] || null; S.goalText = pick.text; }
+  if (pick) { st.goal = GOALS[stepKey(pick)] || null; S.goalText = goalLine(S, pick); }
   else st.goal = S.state.shards >= S.need ? GOALS.never : GOALS['shards>=18'];
+}
+
+// The goal line for a step. The canoe steps say what to do next: ask for the
+// canoe when you are on foot, and where to paddle when you are in it.
+function goalLine(S, step) {
+  const st = S.c8, f = flags(S), k = stepKey(step);
+  if (st.id !== 'tenoch' || !st.c || !st.c.canoe) return step.text;
+  if (k === 'mantles>=3') return st.canoe ? `Paddle to the glowing landings: mantles ${Math.min(3, f.mantles || 0)}/3` : step.text + ': ask the steward for the canoe';
+  if (k === 'tribute_done') return st.canoe ? 'Paddle to the blue glow by the palace storehouse' : step.text + ': ask the steward for the canoe';
+  if (k === 'steward_paid' && st.canoe) return 'Paddle back to the dock, then report to the steward';
+  return step.text;
 }
 
 // Which exit of area "from" starts the shortest way to area "to".

@@ -88,6 +88,17 @@ function paintGround(c, g, px, py, tx, ty, nb, f) {
     }
   };
 
+  // A ragged, shaded lip along every side whose neighbour passes the test.
+  const softEdge = (cols, test) => {
+    for (let i = 0; i < 16; i++) {
+      const c = cols[i % cols.length];
+      if (test(nb.u)) R(c, i, 0, 1, rnd(tx * 16 + i, ty, 81) < 0.5 ? 2 : 1);
+      if (test(nb.d)) { const d = rnd(tx * 16 + i, ty, 82) < 0.5 ? 2 : 1; R(c, i, 16 - d, 1, d); }
+      if (test(nb.l)) R(c, 0, i, rnd(tx, ty * 16 + i, 83) < 0.5 ? 2 : 1, 1);
+      if (test(nb.r)) { const d = rnd(tx, ty * 16 + i, 84) < 0.5 ? 2 : 1; R(c, 16 - d, i, d, 1); }
+    }
+  };
+
   switch (g) {
     case 'm': {   // cream marble with inlaid diamonds
       R('#e9e1cf', 0, 0, 16, 16);
@@ -158,26 +169,91 @@ function paintGround(c, g, px, py, tx, ty, nb, f) {
       R('#a8743f', 0, 0, 16, 16);
       for (let y = 0; y < 16; y += 4) { R('#8a5a2c', 0, y + 3, 16, 1); R('#bd8850', 0, y, 16, 1); R('#8a5a2c', (tx * 5 + y * 3) % 13 + 1, y, 1, 3); }
       break;
-    case ',':
-      R('#d8bd8e', 0, 0, 16, 16);
+    case ',': {   // a trodden dirt path: packed earth, ruts, pebbles
+      const v = rnd(tx >> 1, ty >> 1, 21) * 0.6 + rnd(tx, ty, 22) * 0.4;
+      R(v < 0.34 ? '#d3b786' : v < 0.7 ? '#d8bd8e' : '#dcc396', 0, 0, 16, 16);
       dots(['#c6a877', '#e8d3aa'], 7, 0, 2);
-      if (rnd(tx, ty, 9) < 0.3) R('#a89272', 3 + Math.floor(rnd(tx, ty, 10) * 10), 3 + Math.floor(rnd(tx, ty, 11) * 10), 2, 1);
+      dots(['#bd9f6e'], 3, 70);
+      // worn patches where feet have polished the earth, and a rut or two
+      if (rnd(tx, ty, 23) < 0.45) { const x = 2 + Math.floor(rnd(tx, ty, 24) * 8), y = 2 + Math.floor(rnd(tx, ty, 25) * 10); R('#e4cfa4', x, y, 5, 1); R('#e4cfa4', x + 1, y + 1, 5, 1); R('#c4a674', x + 1, y + 2, 4, 1); }
+      if (rnd(tx, ty, 26) < 0.3) { const y = 3 + Math.floor(rnd(tx, ty, 27) * 10), x = Math.floor(rnd(tx, ty, 28) * 6); R('#bb9d6c', x, y, 7, 1); R('#e6d2a8', x + 1, y + 1, 6, 1); }
+      if (rnd(tx, ty, 9) < 0.3) { const x = 3 + Math.floor(rnd(tx, ty, 10) * 10), y = 3 + Math.floor(rnd(tx, ty, 11) * 10); R('#a89272', x, y, 2, 1); R('#8f7a5c', x, y + 1, 2, 1); R('#efe0bc', x, y - 1, 1, 1); }
+      // the path sinks a little: a shaded lip along any side that meets sand or paving
+      softEdge(['#c2a473', '#cdb181'], n => n === ':' || n === '_' || n === 'd');
       fringe();
       break;
-    case ':':
-      R('#ecdcae', 0, 0, 16, 16);
+    }
+    case ':': {   // sand: drifts of two tones, wind ripples, a pebble now and then
+      const tone = (x, y) => { const v = rnd(x >> 1, y >> 1, 31) * 0.4 + rnd((x + 1) >> 2, (y + 3) >> 2, 32) * 0.6; return v < 0.36 ? 0 : v < 0.66 ? 1 : 2; };
+      const SAND = ['#e3cf9c', '#ecdcae', '#f3e6bd'], me = tone(tx, ty);
+      R(SAND[me], 0, 0, 16, 16);
+      // the paler drift spills raggedly into the darker one, so no tile shows a square edge
+      const spill = (n, t, put) => { if (n !== ':' || t <= me) return; for (let i = 0; i < 16; i++) put(SAND[t], i, 1 + Math.floor(rnd(tx * 16 + i, ty * 16 + t, 33) * 3.4)); };
+      spill(nb.r, tone(tx + 1, ty), (c, i, d) => R(c, 16 - d, i, d, 1));
+      spill(nb.l, tone(tx - 1, ty), (c, i, d) => R(c, 0, i, d, 1));
+      spill(nb.d, tone(tx, ty + 1), (c, i, d) => R(c, i, 16 - d, 1, d));
+      spill(nb.u, tone(tx, ty - 1), (c, i, d) => R(c, i, 0, 1, d));
       dots(['#dccb98', '#f6ebc6'], 6, 0, 2);
+      // wind ripples: a lit crest with its shadow just below, bent in the middle
+      const nr = 1 + Math.floor(rnd(tx, ty, 37) * 2.4);
+      for (let i = 0; i < nr; i++) {
+        const x = Math.floor(rnd(tx, ty, 40 + i) * 8), y = 2 + Math.floor(rnd(tx, ty, 44 + i) * 11), w = 5 + Math.floor(rnd(tx, ty, 48 + i) * 4), k = 2 + Math.floor(rnd(tx, ty, 52 + i) * 3);
+        R('#f8efcf', x, y, k, 1); R('#f8efcf', x + k, y + 1, w - k, 1);
+        R('#d6c38f', x, y + 1, k, 1); R('#d6c38f', x + k, y + 2, w - k, 1);
+      }
+      // a low dune now and then: a broad soft shadow on its lee side
+      if (rnd(tx >> 1, ty >> 1, 56) < 0.16 && (tx & 1) === 0) { R('rgba(120,92,52,0.10)', 3, 9, 13, 3); R('rgba(120,92,52,0.07)', 6, 12, 10, 2); R('rgba(255,250,224,0.35)', 2, 7, 11, 1); }
       if (rnd(tx, ty, 9) < 0.12) { const x = 3 + Math.floor(rnd(tx, ty, 10) * 9), y = 3 + Math.floor(rnd(tx, ty, 11) * 9); R('#f7f1e4', x, y, 2, 1); R('#d9a9a0', x, y + 1, 2, 1); }
+      else if (rnd(tx, ty, 57) < 0.14) { const x = 2 + Math.floor(rnd(tx, ty, 58) * 11), y = 3 + Math.floor(rnd(tx, ty, 59) * 10); R('#b9a47a', x, y, 2, 2); R('#d9c9a0', x, y, 1, 1); R('rgba(90,64,40,0.28)', x + 1, y + 2, 2, 1); }
+      else if (rnd(tx, ty, 61) < 0.06) { const x = 3 + Math.floor(rnd(tx, ty, 62) * 9), y = 6 + Math.floor(rnd(tx, ty, 63) * 7); R('#a89a58', x, y - 3, 1, 3); R('#bdae68', x + 1, y - 2, 1, 2); R('#a89a58', x + 2, y - 4, 1, 4); R('rgba(90,64,40,0.22)', x + 1, y, 4, 1); }
+      // wet, darker sand where it meets water
+      if (nb.d === '~') { R('#d9c690', 0, 12, 16, 4); R('#cdb884', 0, 14, 16, 2); for (let x = 0; x < 16; x += 2) R('#d9c690', x + (tx & 1), 11, 1, 1); }
+      if (nb.u === '~') { R('#d9c690', 0, 0, 16, 3); R('#cdb884', 0, 0, 16, 1); }
+      if (nb.l === '~') { R('#d9c690', 0, 0, 3, 16); R('#cdb884', 0, 0, 1, 16); }
+      if (nb.r === '~') { R('#d9c690', 13, 0, 3, 16); R('#cdb884', 15, 0, 1, 16); }
       fringe();
       break;
-    case '_':
-      R('#c4beb0', 0, 0, 16, 16);
-      R('#a8a294', 0, 7, 16, 1); R('#a8a294', 0, 15, 16, 1);
-      R('#a8a294', 7, 0, 1, 7); R('#a8a294', 15, 8, 1, 7); R('#a8a294', 3, 8, 1, 7);
-      R('#d4cfc2', 0, 0, 16, 1); R('#d4cfc2', 0, 8, 16, 1);
-      dots(['#b3ad9f'], 3, 0);
+    }
+    case '_': {   // stone paving: slabs of slightly different stone, bevelled, cracked and worn
+      const SL = ['#bdb7a8', '#c4beb0', '#cac4b6', '#c0b9ad', '#c7c2b7'];
+      const JOINT = '#9d9788', LIT = '#d9d4c8', DEEP = '#8a8476';
+      // [x, y, w, h] of the three slabs in a tile; the joints are the gaps between them
+      const slabs = [[0, 0, 7, 7], [8, 0, 8, 7], [0, 8, 3, 7], [4, 8, 11, 7]];
+      R(JOINT, 0, 0, 16, 16);
+      slabs.forEach(([x, y, w, h], i) => {
+        const r = rnd(tx * 4 + i, ty, 12), col = SL[Math.floor(r * SL.length)];
+        R(col, x, y, w, h);
+        R(LIT, x, y, w, 1); if (w > 3) R(LIT, x, y + 1, 1, h - 2);            // lit top and left edge
+        R('rgba(60,50,70,0.16)', x, y + h - 1, w, 1);                             // the far edge sinks into shade
+        const q = rnd(tx, ty * 4 + i, 13);
+        if (w < 5) return;
+        if (q < 0.05) {            // a crack running across the slab
+          let cx = x + 2 + Math.floor(rnd(tx, ty, 14 + i) * (w - 4)), cy = y + 1;
+          for (let k = 0; k < h - 2; k++) { R(DEEP, cx, cy + k, 1, 1); R(LIT, cx + 1, cy + k, 1, 1); if (rnd(tx * 7 + k, ty * 3 + i, 15) < 0.45) cx += rnd(tx + k, ty + i, 16) < 0.5 ? 1 : -1; cx = Math.max(x + 1, Math.min(x + w - 3, cx)); }
+        } else if (q < 0.22) {     // a patch worn smooth and pale by feet
+          const wx = x + 1 + Math.floor(rnd(tx, ty, 17 + i) * Math.max(1, w - 5));
+          R('rgba(255,252,240,0.30)', wx, y + 2, 4, 2); R('rgba(255,252,240,0.18)', wx + 1, y + 4, 3, 1);
+        } else if (q < 0.3) {      // a chipped corner
+          R(JOINT, x + w - 2, y + h - 2, 2, 2); R(DEEP, x + w - 2, y + h - 2, 1, 1);
+        } else if (q < 0.4) {      // lichen or damp in the stone
+          const wx = x + 1 + Math.floor(rnd(tx, ty, 18 + i) * Math.max(1, w - 4));
+          R('rgba(96,110,84,0.22)', wx, y + 3, 3, 2); R('rgba(96,110,84,0.14)', wx + 1, y + 2, 3, 1);
+        }
+      });
+      dots(['#b3ad9f', '#d2ccbf'], 4, 0);
+      if (rnd(tx, ty, 19) < 0.18) { R('#7f8a5c', 7, 7, 1, 1); R('#93a06a', 3, 15, 2, 1); }        // moss in a joint
+      // broad, soft variation so a big square is not one flat colour
+      const big = rnd(tx >> 1, ty >> 1, 20) * 0.6 + rnd((tx + 2) >> 2, (ty + 1) >> 2, 29) * 0.4;
+      if (big < 0.3) R('rgba(52,44,70,0.07)', 0, 0, 16, 16); else if (big > 0.72) R('rgba(255,244,214,0.07)', 0, 0, 16, 16);
+      // a kerb: where the paving stops it shows its thickness
+      const edge = n => n !== '_' && n !== 'x' && n !== 'm' && n !== 'f' && n !== 's';
+      if (edge(nb.d)) { R('#8f897b', 0, 14, 16, 2); R('#777164', 0, 15, 16, 1); }
+      if (edge(nb.r)) { R('#8f897b', 15, 0, 1, 16); }
+      if (edge(nb.u)) R(LIT, 0, 0, 16, 1);
+      if (edge(nb.l)) R(LIT, 0, 0, 1, 16);
       fringe();
       break;
+    }
     case 'v':
       R('#b8834f', 0, 0, 16, 16);
       for (let x = 3; x < 16; x += 4) R('#9a6a3c', x, 0, 1, 16);

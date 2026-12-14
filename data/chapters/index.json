@@ -4,14 +4,16 @@
       "id": "ch1-foundations",
       "title": "Chapter 1: Foundations of the Human Experience",
       "subtitle": "Early humans, farming, first civilizations",
-      "file": "ch1-foundations.json"
+      "file": "ch1-foundations.json",
+      "years": "Starts about 10,000 years ago"
     },
     {
       "id": "ch15-muslim-empires",
       "title": "Chapter 15: The Muslim Empires",
       "subtitle": "Ottomans, Safavids, Mughals",
       "file": "ch15-muslim-empires.json",
-      "portal": "islam"
+      "portal": "islam",
+      "years": "1514 - 1650s"
     },
     {
       "id": "feudal-japan",
@@ -31,25 +33,29 @@
       "id": "ch2-global-1200",
       "title": "Chapter 2: The Global System around 1200",
       "subtitle": "Sail the monsoon sea, from Song China to Mali",
-      "file": "ch2-global-1200.json"
+      "file": "ch2-global-1200.json",
+      "years": "Around 1200"
     },
     {
       "id": "ch3-mongol-empire",
       "title": "Chapter 3: The Mongol Empire",
       "subtitle": "story mode",
-      "file": "ch3-mongol-empire.json"
+      "file": "ch3-mongol-empire.json",
+      "years": "1206 - late 1200s"
     },
     {
       "id": "ch5-islamic-expressionism",
       "title": "Chapter 5: The Age of Islamic Expressionism",
       "subtitle": "Middle East, South and Southeast Asia",
-      "file": "ch5-islamic-expressionism.json"
+      "file": "ch5-islamic-expressionism.json",
+      "years": "900s - 1400s"
     },
     {
       "id": "ch4-east-asia-warlords",
       "title": "Chapter 4: East Asia in the Era of Warlords",
       "subtitle": "Yuan, Ming, samurai, Vietnam",
-      "file": "ch4-east-asia-warlords.json"
+      "file": "ch4-east-asia-warlords.json",
+      "years": "1280s - 1350s"
     },
     {
       "id": "ch6-europe-mongol-era",
@@ -65,7 +71,7 @@
       "title": "Chapter 10: The World Economy",
       "subtitle": "Caravels, silver and the Columbian Exchange",
       "number": 10,
-      "years": "1450-1750",
+      "years": "1450 - 1750",
       "color": "#c9d4de",
       "file": "ch10-world-economy.json"
     },

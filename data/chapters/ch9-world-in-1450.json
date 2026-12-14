@@ -372,8 +372,7 @@
  "cutscenes": {
   "intro": [
    {
-    "bg": "sea",
-    "time": "night",
+    "bg": "seanight",
     "weather": "stars",
     "title": "About 1100",
     "sub": "A needle and a magnet",
@@ -392,7 +391,7 @@
     },
     "props": [
      {
-      "kind": "ship",
+      "kind": "junk",
       "x": 240,
       "id": "junk"
      }
@@ -407,7 +406,7 @@
     ]
    },
    {
-    "bg": "plain",
+    "bg": "steppe",
     "time": "dusk",
     "weather": "sand",
     "title": "The 1300s",
@@ -453,7 +452,7 @@
     ]
    },
    {
-    "bg": "city",
+    "bg": "harbor",
     "title": "Genoa",
     "sub": "About 1400",
     "cut": "fade",
@@ -549,7 +548,7 @@
     ]
    },
    {
-    "bg": "sea",
+    "bg": "ocean",
     "title": "1498",
     "sub": "Around Africa",
     "cut": "wipe",
@@ -583,7 +582,7 @@
     ]
    },
    {
-    "bg": "city",
+    "bg": "harbor",
     "time": "night",
     "weather": "stars",
     "cam": {
@@ -663,7 +662,7 @@
   "start": "genoa",
   "shardsNeeded": 22,
   "zoom": 1.5,
-  "music": "bazaar",
+  "music": "europe",
   "gateAt": "the end of the long pier in Genoa",
   "module": "chapters/ch9/mod.js",
   "intro": "Find 22 time shards to open the rift. Start with the mapmaker in his workshop, just north of you. Press J for your journal.",

@@ -671,6 +671,88 @@ function paintZimbabwe(scene) {
 
 // ---------------------------------------------------------------- small things
 
+// ---------------------------------------------------------------- street life
+
+// Small things that fill the open sand of a town: drifts and trodden ground
+// (flat, drawn under everyone's feet), and jars, baskets, a well and thorn
+// bushes (standing, each with its own shading and cast shadow).
+function paintStreet(scene) {
+  const SAND_L = '#fbf3d6', SAND_D = '#8a6a3a';
+  // a low dune: a lit crest that curves, the windward slope pale, the lee slope in shade
+  const dune = (key, w, h) => tex(scene, key, w, h, ({ A }) => {
+    for (let x = 2; x < w - 2; x++) {
+      const t = Math.sin(Math.PI * x / w), crest = Math.round(h * 0.42 - t * h * 0.28 + Math.sin(x / 7) * 0.8), deep = Math.round(t * h * 0.42);
+      if (t < 0.12) continue;
+      A(SAND_L, 0.16 * t, x, crest - 4, 1, 2); A(SAND_L, 0.34 * t, x, crest - 2, 1, 1); A(SAND_L, 0.75 * t, x, crest - 1, 1, 1);
+      A(SAND_D, 0.30 * t, x, crest, 1, Math.max(1, Math.round(deep * 0.35)));
+      A(SAND_D, 0.18 * t, x, crest + Math.round(deep * 0.35), 1, Math.max(1, Math.round(deep * 0.35)));
+      if ((x + crest) % 2) A(SAND_D, 0.12 * t, x, crest + Math.round(deep * 0.7), 1, Math.max(1, Math.round(deep * 0.3)));
+    }
+    for (let i = 0; i < w / 6; i++) { const x = 6 + hash(i, 1, w) * (w - 16), y = h * 0.6 + hash(i, 2, w) * h * 0.3; A(SAND_L, 0.5, x, y, 4, 1); A(SAND_D, 0.2, x + 1, y + 1, 4, 1); }
+  }, { noLine: true });
+  dune('c7_dune', 96, 40); dune('c7_dune2', 56, 26);
+  // ground trodden dark and hard in front of a door
+  tex(scene, 'c7_trod', 46, 18, ({ A, E }) => {
+    E('#a8844e', 23, 9, 22, 8, 0.14); E('#a8844e', 23, 9, 16, 5.5, 0.16); E('#a8844e', 22, 8, 9, 3, 0.14);
+    for (let i = 0; i < 16; i++) { const x = 6 + hash(i, 3, 5) * 34, y = 4 + hash(i, 4, 5) * 10; A('#7a5a30', 0.3, x, y, 2, 1); A(SAND_L, 0.5, x, y - 1, 1, 1); }
+  }, { noLine: true });
+  // the prints of a caravan that passed
+  tex(scene, 'c7_tracks', 52, 12, ({ A }) => {
+    for (let i = 0; i < 8; i++) { const x = 2 + i * 6, y = i % 2 ? 7 : 2; A('#7a5a30', 0.32, x, y, 3, 2); A('#7a5a30', 0.2, x + 1, y + 2, 2, 1); A(SAND_L, 0.6, x, y - 1, 3, 1); }
+  }, { noLine: true });
+  // a woven mat spread with things to sell
+  tex(scene, 'c7_mat', 34, 20, ({ R, A, E }) => {
+    A('#1a0c2a', 0.22, 4, 5, 28, 13);
+    R(THATCH, 2, 3, 28, 13); for (let y = 4; y < 16; y += 2) R(sh(THATCH, -0.5), 2, y, 28, 1);
+    R('#2f3f7a', 2, 5, 28, 1); R('#b8312a', 2, 13, 28, 1); R(sh(THATCH, 0.8), 2, 3, 28, 1);
+    for (let y = 3; y < 16; y += 2) { R(sh(THATCH, -0.9), 1, y, 1, 1); R(sh(THATCH, -0.9), 30, y, 1, 1); }
+    E('#c9a050', 8, 9, 3.5, 3); E(sh('#c9a050', 0.9), 7, 8, 1.5, 1.2); E('#3a2418', 8, 8.5, 1.6, 1);
+    E('#b8683a', 15, 10, 2.5, 2.5); E(sh('#b8683a', 0.9), 14.3, 9.2, 1, 1);
+    R('#2f7ab8', 20, 7, 7, 5); R(sh('#2f7ab8', 0.8), 20, 7, 7, 1); R('#f4d03f', 20, 9, 7, 1); R(sh('#2f7ab8', -0.9), 20, 11, 7, 1);
+    for (const [x, y] of [[12, 13], [14, 14], [23, 14], [25, 13]]) R('#7a2a1e', x, y, 2, 1);
+  });
+  // water jars of fired clay
+  tex(scene, 'c7_pots', 28, 24, ({ R, A, E, cast }) => {
+    cast(2, 22, 22, 2.5);
+    const jar = (cx, base, rx, ry, col) => {
+      E(col, cx, base - ry, rx, ry); E(sh(col, 0.7), cx - rx * 0.35, base - ry * 1.15, rx * 0.45, ry * 0.55); E(sh(col, 1.2), cx - rx * 0.45, base - ry * 1.3, rx * 0.18, ry * 0.25);
+      for (let y = Math.round(base - ry * 2); y < base; y++) R(sh(col, -0.9), Math.round(cx + rx * 0.55), y, Math.max(1, Math.round(rx * 0.3)), 1);
+      R(col, cx - rx * 0.5, base - ry * 2 - 2, rx, 3); R(sh(col, 0.8), cx - rx * 0.5, base - ry * 2 - 2, rx, 1); R('#2a1810', cx - rx * 0.5 + 1, base - ry * 2 - 1, rx - 2, 1);
+      R(sh(col, -1.3), cx - rx * 0.6, base - 1, rx * 1.2, 1);
+    };
+    jar(9, 20, 6, 7, '#b8683a'); jar(20, 19, 5, 5.5, '#a85a30'); jar(14.5, 22, 3.5, 4, '#c47a48');
+    R('#f1ece0', 6, 12, 6, 1); R('#2f3f7a', 6, 14, 6, 1);
+  });
+  // baskets of grain and kola
+  tex(scene, 'c7_baskets', 26, 18, ({ R, A, E, cast }) => {
+    cast(2, 16, 20, 2.5);
+    const basket = (cx, base, rx, hgt, fill) => {
+      for (let j = 0; j < hgt; j++) { const w = Math.round(rx * (0.75 + 0.25 * (1 - j / hgt))); R(j % 2 ? '#c9a050' : '#a88438', cx - w, base - hgt + j, w * 2, 1); R(sh('#c9a050', 0.8), cx - w, base - hgt + j, 2, 1); R(sh('#c9a050', -1), cx + w - 2, base - hgt + j, 2, 1); }
+      E(fill, cx, base - hgt, rx - 0.5, 2.2); E(sh(fill, 0.9), cx - 1.5, base - hgt - 0.6, rx * 0.4, 1); R(sh('#c9a050', 0.6), cx - rx, base - hgt, rx * 2, 1);
+    };
+    basket(8, 15, 6, 8, '#e8c860'); basket(19, 16, 5, 6, '#8a3a2a');
+  });
+  // a dry thorn bush
+  tex(scene, 'c7_shrub', 20, 16, ({ R, E }) => {
+    E('#1a0c2a', 12, 14, 8, 1.8, 0.2);
+    for (let i = 0; i < 9; i++) { const a = -2.7 + i * 0.28, len = 6 + hash(i, 1, 9) * 5; for (let k = 2; k < len; k++) R(k < 4 ? '#6a5630' : '#8a7446', Math.round(10 + Math.cos(a) * k), Math.round(13 + Math.sin(a) * k), 1, 1); }
+    for (let i = 0; i < 12; i++) { const x = 3 + hash(i, 2, 9) * 14, y = 3 + hash(i, 3, 9) * 7; R(i % 3 ? '#8a9a4a' : '#a8b45a', x, y, 2, 1); }
+    R('#5a4626', 9, 12, 3, 2);
+  }, { noLine: true });
+  // a town well: a ring of clay, forked posts, a calabash on a rope
+  tex(scene, 'c7_well', 34, 36, p => {
+    const { R, A, E, cast } = p;
+    cast(4, 33, 24, 3);
+    E(sh(CLAY, -0.8), 17, 30, 12, 4); R(CLAY, 5, 22, 24, 8); E(CLAY_L, 17, 22, 12, 4); E('#1a1420', 17, 22, 9, 2.6); E('#2f5a7a', 17, 22.6, 6, 1.4); R('#8fd0ee', 14, 22, 3, 1);
+    R(sh(CLAY, 0.6), 5, 22, 3, 8); R(sh(CLAY, -0.8), 24, 22, 5, 8); R(sh(CLAY, -1.3), 5, 29, 24, 1);
+    for (let x = 9; x < 26; x += 5) R(sh(CLAY, -0.5), x, 25, 1, 4);
+    for (const x of [4, 28]) { R(WOOD, x, 6, 2, 24); R(sh(WOOD, 0.9), x, 6, 1, 24); R(WOOD, x - 2, 4, 2, 3); R(WOOD, x + 2, 4, 2, 3); }
+    R(WOOD, 3, 7, 28, 2); R(sh(WOOD, 0.9), 3, 7, 28, 1); A('#1a0c2a', 0.3, 5, 9, 24, 1);
+    for (let y = 9; y < 16; y++) R('#c9b48a', 17, y, 1, 1);
+    E('#c9a050', 17, 18, 3, 2.5); E(sh('#c9a050', 0.9), 16, 17, 1.2, 1); R('#3a2418', 15, 16, 5, 1);
+  });
+}
+
 function paintSmall(scene) {
   const S = (key, w, h, fn, o) => tex(scene, key, w, h, fn, o);
   // the goal pointer: a gold arrowhead pointing right (rotated in play)
@@ -831,6 +913,7 @@ function paintBoss(scene) {
 
 export function paintArt(scene) {
   paintMali(scene);
+  paintStreet(scene);
   paintVillage(scene);
   paintKilwa(scene);
   paintZimbabwe(scene);

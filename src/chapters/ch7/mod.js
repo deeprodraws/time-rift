@@ -19,6 +19,7 @@ import { txt, burst, floatText, button } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
 import { rand } from '../../core/util.js';
 import { W, H } from '../../config.js';
+import { dressPanel, backdrop, sweepLine, groundShadow } from '../ch4/gamepanel.js';
 
 const ITEM_NAMES = { ivory: 'ivory tusks', gold: 'a bag of gold', wood: 'rare wood' };
 
@@ -109,6 +110,14 @@ export function enterArea(S, id) {
     const img = S.add.image(tx(x) + ((opt && opt.dx) || 0), y * TILE + 16, key).setOrigin(0.5, 1);
     S.layer.add(img);
     st.decor.push({ img, key, opt });
+  }
+
+  // Flat things on the ground (drifts of sand, trodden earth, mats): drawn under
+  // every shadow and every pair of feet.
+  for (const [key, x, y, opt] of c.ground || []) {
+    const img = S.add.image(tx(x) + ((opt && opt.dx) || 0), y * TILE + 8 + ((opt && opt.dy) || 0), key);
+    if (opt && opt.flip) img.setFlipX(true);
+    S.shadows.addAt(img, 0);
   }
 
   // People, made exactly like the ones WorldScene makes from the map.
@@ -383,6 +392,7 @@ function minigame(S, kind) {
   const title = { clay: 'Patch the clay wall', ravine: "Sundiata's mare", wall: 'A wall with no mortar' }[kind];
   if (!owner || S.overlay) return;
   const root = S.panel(title);
+  dressPanel(S, root);
   const g = { kind, root, t: 0, over: false };
   st.game = g;
 
@@ -422,23 +432,32 @@ function minigame(S, kind) {
 // A trowel slides along a clay wall. Press when it is over a crack.
 function clayGame(S, g, root, msg, info, finish) {
   const x0 = 70, x1 = W - 70, y0 = 72, y1 = 168;
-  root.add(S.add.rectangle(x0, y0, x1 - x0, y1 - y0, 0xb77a48).setOrigin(0).setStrokeStyle(1, 0x5a3424));
-  for (let x = x0 + 8; x < x1 - 4; x += 22) root.add(S.add.rectangle(x, y0 + 4, 3, y1 - y0 - 8, 0xc98e58, 0.8).setOrigin(0));
-  for (const y of [y0 + 24, y0 + 64]) for (let x = x0 + 6; x < x1 - 4; x += 16) root.add(S.add.rectangle(x, y, 5, 4, 0x6b4630).setOrigin(0));
+  backdrop(S, root, 'claywall', x0, y0);   // the wall, its ribs and beams, painted once
   const cracks = [];
   const n = 5;
   for (let k = 0; k < n; k++) {
     const cx = x0 + 30 + k * (x1 - x0 - 60) / (n - 1) + rand(-12, 12);
     const parts = [];
     let y = y0 + 10, x = cx;
-    while (y < y1 - 12) { const h = rand(5, 9), dx = rand(-3, 3); parts.push(S.add.rectangle(x, y, 2, h, 0x2a1810).setOrigin(0)); x += dx; y += h; }
-    const patch = S.add.ellipse(cx + 1, (y0 + y1) / 2, 18, y1 - y0 - 18, 0xd39a62).setVisible(false).setStrokeStyle(1, 0x8a5a36);
+    // each stretch of the crack: a dark split, a lit lip on its right, a little shade on its left
+    while (y < y1 - 12) {
+      const h = rand(5, 9), dx = rand(-3, 3);
+      parts.push(S.add.rectangle(x - 2, y, 2, h, 0x000000, 0.18).setOrigin(0), S.add.rectangle(x, y, 3, h, 0x1e0f0a).setOrigin(0), S.add.rectangle(x + 3, y, 1, h, 0xe8b880, 0.8).setOrigin(0));
+      x += dx; y += h;
+    }
+    // fresh wet clay smoothed over it: darker than the dry wall, with a shine
+    const patch = S.add.container(cx + 1, (y0 + y1) / 2).setVisible(false);
+    patch.add([S.add.ellipse(1, 1, 20, y1 - y0 - 16, 0x000000, 0.2), S.add.ellipse(0, 0, 18, y1 - y0 - 18, 0xa8683a).setStrokeStyle(1, 0x7a4a2a),
+      S.add.ellipse(-3, -8, 6, y1 - y0 - 44, 0xd9a26a, 0.7), S.add.ellipse(-4, -18, 2, 14, 0xfff0d0, 0.6)]);
     root.add(parts); root.add(patch);
     cracks.push({ x: cx, parts, patch, done: false });
   }
-  const line = S.add.rectangle(x0, y0 - 6, 2, y1 - y0 + 12, 0xfff2b0, 0.9).setOrigin(0.5, 0);
-  const trowel = S.add.triangle(x0, y0 - 8, -6, -6, 6, -6, 0, 2, 0xc9d2dc).setStrokeStyle(1, 0x3a3440);
-  root.add([line, trowel]);
+  const line = sweepLine(S, root, x0, y0, y1 - y0, 0xfff2b0);
+  // the trowel riding along the top of the wall: a steel blade and a wooden grip
+  const trowel = S.add.container(x0, y0 - 6);
+  trowel.add([S.add.rectangle(2, 3, 12, 3, 0x000000, 0.3), S.add.rectangle(0, -9, 4, 8, 0x8a5230).setStrokeStyle(1, 0x2a180e), S.add.rectangle(-1, -9, 1, 6, 0xc98e58),
+    S.add.triangle(0, 0, -8, -5, 8, -5, 0, 5, 0xc9d2dc).setOrigin(0).setStrokeStyle(1, 0x3a3440), S.add.triangle(0, 0, -6, -4, 0, -4, 0, 3, 0xffffff, 0.6).setOrigin(0)]);
+  root.add(trowel);
   let hits = 0, misses = 0, speed = 110, dir = 1, x = x0;
   const show = () => info.setText(`Cracks patched ${hits}/${n}     Misses ${misses}/4`);
   show();
@@ -468,10 +487,12 @@ function clayGame(S, g, root, msg, info, finish) {
 // Sundiata's mare gallops toward the ravines. Press to jump.
 function ravineGame(S, g, root, msg, info, finish, say) {
   const x0 = 44, x1 = W - 44, gy = 176, need = 8;
-  root.add(S.add.rectangle(x0, 50, x1 - x0, gy - 50, 0x3a2a4a).setOrigin(0));
-  root.add(S.add.rectangle(x0, 120, x1 - x0, gy - 120, 0x6a4a3a, 0.5).setOrigin(0));
+  backdrop(S, root, 'savanna', x0, 50);   // the savanna at dusk, painted once
   const ground = S.add.graphics();
   root.add(ground);
+  root.add(S.add.rectangle(x0, gy, x1 - x0, 46).setOrigin(0).setStrokeStyle(1, 0xe8b84a));
+  const mareSh = groundShadow(S, root, 110, gy + 2, 34, 6);
+  for (const t of [msg, info]) { root.bringToTop(t); t.setStroke('#120a18', 3); }   // the words stay above the picture
   const mare = S.add.image(110, gy, 'c7_mare').setOrigin(0.5, 1).setScale(1.5);
   const rider = S.add.image(108, gy - 18, 'c7_sundiata').setOrigin(0.5, 1).setScale(1.2);
   root.add([mare, rider]);
@@ -517,15 +538,28 @@ function ravineGame(S, g, root, msg, info, finish, say) {
     while (far < scroll + 700) addGap();
     segs = segs.filter(sg => sg.b > scroll - 40);
     // redraw the ground and the gaps
+    // (a handful of rectangles a frame: the ravines falling into the dark,
+    // the earth in bands, lit along the top, its cliff faces lit and shaded)
     ground.clear();
-    ground.fillStyle(0x1a0c10, 1); ground.fillRect(x0, gy, x1 - x0, 46);
+    ground.fillStyle(0x2a1026, 1); ground.fillRect(x0 + 1, gy - 2, x1 - x0 - 2, 2);
+    ground.fillStyle(0x2c1420, 1); ground.fillRect(x0, gy, x1 - x0, 12);
+    ground.fillStyle(0x1c0c14, 1); ground.fillRect(x0, gy + 12, x1 - x0, 16);
+    ground.fillStyle(0x0e0508, 1); ground.fillRect(x0, gy + 28, x1 - x0, 18);
     for (const { a, b } of segs) {
       const sa = Math.max(x0, a - scroll), sb = Math.min(x1, b - scroll);
       if (sb <= sa) continue;
-      ground.fillStyle(0xa8703e, 1); ground.fillRect(sa, gy, sb - sa, 46);
-      ground.fillStyle(0xc98e58, 1); ground.fillRect(sa, gy, sb - sa, 3);
-      ground.fillStyle(0x6a4428, 1); ground.fillRect(sa, gy + 20, sb - sa, 2);
+      const w = sb - sa;
+      ground.fillStyle(0xa8703e, 1); ground.fillRect(sa, gy, w, 46);
+      ground.fillStyle(0x8f5c32, 1); ground.fillRect(sa, gy + 16, w, 14);
+      ground.fillStyle(0x744826, 1); ground.fillRect(sa, gy + 30, w, 16);
+      ground.fillStyle(0x6a4428, 1); ground.fillRect(sa, gy + 14, w, 2); ground.fillRect(sa, gy + 29, w, 1);
+      ground.fillStyle(0xd9a868, 1); ground.fillRect(sa, gy, w, 3);
+      ground.fillStyle(0xf4cf94, 1); ground.fillRect(sa, gy, w, 1);
+      ground.fillStyle(0x000000, 0.22); ground.fillRect(sa, gy + 38, w, 8);
+      if (a - scroll > x0) { ground.fillStyle(0xe0b47a, 1); ground.fillRect(sa, gy + 1, 2, 45); }                        // the cliff face that catches the light
+      if (b - scroll < x1) { ground.fillStyle(0x000000, 0.35); ground.fillRect(sb - 4, gy + 3, 4, 43); ground.fillStyle(0x000000, 0.2); ground.fillRect(sb - 8, gy + 3, 4, 43); }
     }
+    mareSh.setVisible(!falling && onGround(scroll + 110)).setScale(Math.max(0.4, 1 + y / 90), 1).setAlpha(Math.max(0.12, 0.38 + y / 160));
     const leg = Math.floor(g.t / 120) % 2;
     mare.setTexture(y < -1 || leg ? 'c7_mare_w' : 'c7_mare').setY(gy + y);
     rider.setY(gy - 18 + y);
@@ -537,14 +571,16 @@ function ravineGame(S, g, root, msg, info, finish, say) {
 // What hangs over the edge falls away, as there is no mortar to hold it.
 function wallGame(S, g, root, msg, info, finish, say) {
   const base = 184, bh = 12, need = 8;
-  root.add(S.add.rectangle(44, 50, W - 88, base - 50, 0x4a5a6a).setOrigin(0));
-  root.add(S.add.rectangle(44, base, W - 88, 14, 0x6a5a3a).setOrigin(0));
+  backdrop(S, root, 'kopje', 44, 50);   // the granite hills and the building ground, painted once
+  root.bringToTop(info); info.setStroke('#120a18', 3);
   const blocks = [];
   const stone = (x, y, w) => {
+    // a block of cut granite: lit along the top, in shade along the bottom
     const r = S.add.rectangle(x, y, w, bh, 0x9a9284).setOrigin(0).setStrokeStyle(1, 0x3a3440);
-    const lit = S.add.rectangle(x + 1, y + 1, Math.max(1, w - 2), 2, 0xc8c0b0).setOrigin(0);
-    root.add([r, lit]);
-    return { r, lit, x, w };
+    const lit = S.add.rectangle(x + 1, y + 1, Math.max(1, w - 2), 2, 0xcfc8b8).setOrigin(0);
+    const dk = S.add.rectangle(x + 1, y + bh - 4, Math.max(1, w - 2), 3, 0x6e685e).setOrigin(0);
+    root.add([r, lit, dk]);
+    return { r, lit, dk, x, w };
   };
   let below = { x: W / 2 - 50, w: 100 };
   blocks.push(stone(below.x, base - bh, below.w));
@@ -557,7 +593,7 @@ function wallGame(S, g, root, msg, info, finish, say) {
     if (g.over) return;
     x += dir * speed * dt / 1000;
     if (x + cur.w > W - 50) { x = W - 50 - cur.w; dir = -1; } else if (x < 50) { x = 50; dir = 1; }
-    cur.r.setX(x); cur.lit.setX(x + 1);
+    cur.r.setX(x); cur.lit.setX(x + 1); cur.dk.setX(x + 1);
   };
   g.press = () => {
     let a = Math.max(x, below.x), b = Math.min(x + cur.w, below.x + below.w);
@@ -565,7 +601,7 @@ function wallGame(S, g, root, msg, info, finish, say) {
     const w = Math.round(b - a);
     if (w < 6) {
       sfx.play('bad'); S.cameras.main.shake(200, 0.005);
-      S.tweens.add({ targets: [cur.r, cur.lit], y: '+=80', alpha: 0, duration: 500 });
+      S.tweens.add({ targets: [cur.r, cur.lit, cur.dk], y: '+=80', alpha: 0, duration: 500 });
       msg.setText('The stone slid off and the course fell. Try again.');
       finish(false); return;
     }
@@ -576,7 +612,9 @@ function wallGame(S, g, root, msg, info, finish, say) {
       root.add(off);
       S.tweens.add({ targets: off, y: '+=90', angle: x < a ? -40 : 40, alpha: 0, duration: 600 });
     }
-    cur.r.setPosition(a, cur.r.y).setSize(w, bh); cur.lit.setPosition(a + 1, cur.lit.y).setSize(Math.max(1, w - 2), 2);
+    cur.r.setPosition(a, cur.r.y).setSize(w, bh); cur.lit.setPosition(a + 1, cur.lit.y).setSize(Math.max(1, w - 2), 2); cur.dk.setPosition(a + 1, cur.dk.y).setSize(Math.max(1, w - 2), 3);
+    // joints cut into the set stone
+    for (let jx = a + 9 + (level % 2) * 6; jx < a + w - 4; jx += 14) root.add(S.add.rectangle(jx, cur.r.y + 2, 1, bh - 4, 0x5a544c).setOrigin(0));
     sfx.play('hit');
     below = { x: a, w };
     level++; show();

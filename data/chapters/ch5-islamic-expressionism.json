@@ -452,8 +452,8 @@
     ]
    },
    {
-    "bg": "court",
-    "time": "night",
+    "bg": "hall",
+    "time": "gold",
     "title": "945",
     "sub": "Baghdad",
     "cut": "wipe",
@@ -560,7 +560,7 @@
     ]
    },
    {
-    "bg": "plain",
+    "bg": "desert",
     "time": "smoke",
     "weather": "ash",
     "title": "1258",

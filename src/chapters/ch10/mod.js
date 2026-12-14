@@ -15,7 +15,7 @@
 // launch.js imports this file (world.module) and calls boot. WorldScene calls
 // create, enterArea, update and act (an "act" is {mod: "..."} in the data).
 
-import { paintArt } from './art.js';
+import { paintArt, paintFloor, panelArt } from './art.js';
 import { TILE } from '../../core/tiles.js';
 import { txt, burst, floatText, button } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
@@ -23,6 +23,7 @@ import { rand, shuffle } from '../../core/util.js';
 import { W, H } from '../../config.js';
 
 const ITEM_NAMES = { hull: 'hull timbers', sails: 'a bundle of sails', compass: 'a compass and maps', guns: 'two guns' };
+const DROP_R = 28;   // how near the jetty mark a load is stowed
 const PARTS = 4;
 const TORCH_MS = 45000;
 
@@ -71,7 +72,7 @@ function torchBar(fuel) {
 function hudText(S) {
   const st = S.c10, f = flags(S);
   if (st.c && st.c.dark) return `Torch [${torchBar(st.fuel)}]   Ore ${Math.min(5, f.ore || 0)}/5`;
-  if (f.carrying) return 'Carrying ' + (ITEM_NAMES[f.carryItem] || 'a load');
+  if (f.carrying) return 'Carrying ' + (ITEM_NAMES[f.carryItem] || 'a load') + (st.stations.length ? ': take it to the caravel' : '');
   if (f.silver && !f.silver_sold) return `Silver bars: ${f.silver}`;
   if (f.crew_start && !f.crew_done) return `Crew hired: ${Math.min(3, f.crew || 0)}/3`;
   if (f.henry_met && !f.outfit_done && st.id === 'harbor') return `Fittings aboard: ${f.parts || 0}/${PARTS}`;
@@ -92,6 +93,9 @@ function refresh(S) {
   setHud(S, hudText(S));
   S.speedMul = f.carrying ? 0.85 : 1;
   if (st.carryImg) st.carryImg.setVisible(!!f.carrying);
+  // the mark on the jetty shows while the caravel is being fitted out
+  const marking = !!f.henry_met && !f.outfit_done;
+  for (const m of st.marks) m.setVisible(marking);
   pickGoal(S);
 }
 
@@ -103,12 +107,15 @@ export function enterArea(S, id) {
   if (st.light) { st.light.destroy(true); st.light = null; }
   const area = S.area || S.world.areas[id];
   const c = area.c10;
-  Object.assign(st, { id, c, people: [], decor: [], sheep: [], sconces: [], glints: [], stations: [], carryImg: null, game: null });
+  Object.assign(st, { id, c, people: [], decor: [], sheep: [], sconces: [], glints: [], stations: [], marks: [], dropMark: null, carryImg: null, game: null });
   if (!c) { setHud(S, ''); return; }
   const f = flags(S);
 
   // A load does not travel between times and places.
   if (f.carrying && f.carryArea !== id) dropLoad(S);
+
+  // Wear on the paving: shade under the buildings, damp by the water, cracks, puddles.
+  if (!c.dark && S.rows.some(r => r.includes('_'))) S.shadows.addAt(S.add.image(0, 0, paintFloor(S, 'c10_floorfx', S.rows)).setOrigin(0), 0);
 
   // Buildings, ships and props, each with its own shading and cast shadow.
   for (const [key, x, y, opt] of c.decor || []) {
@@ -157,7 +164,25 @@ export function enterArea(S, id) {
     }
   }
 
-  if (c.stations) st.stations = c.stations.map(s => ({ ...s, x: tx(s.at[0]), y: ty(s.at[1]) }));
+  // A station takes every kind of load, once each. (One entry per load, so
+  // anything that asks "which station takes this?" finds an answer.)
+  if (c.stations) {
+    st.stations = c.stations.flatMap(s => {
+      const p = { ...s, x: tx(s.at[0]), y: ty(s.at[1]) };
+      return s.item ? [p] : Object.keys(ITEM_NAMES).map(item => ({ ...p, item, once: true, key: 'got_' + item }));
+    });
+    // a painted ring on the planks and a signpost, so the spot is easy to find
+    for (const s of c.stations) {
+      const ring = S.add.image(tx(s.at[0]), ty(s.at[1]) - 3, 'c10_dropspot');
+      S.shadows.add(ring);
+      const sign = S.add.image(tx(s.at[0]) + 30, s.at[1] * TILE + 12, 'c10_dropsign').setOrigin(0.5, 1);
+      S.layer.add(sign);
+      st.marks.push(ring, sign);
+      st.dropMark = ring;
+    }
+    const marking = !!f.henry_met && !f.outfit_done;
+    for (const m of st.marks) m.setVisible(marking);
+  }
   if (c.dark) makeDark(S);
 
   // what you carry floats over your head
@@ -198,6 +223,7 @@ export function update(S, time, dt) {
 
   const f = flags(S);
   if (st.carryImg && f.carrying) st.carryImg.setPosition(Math.round(S.px), Math.round(S.py - 30 + Math.sin(time / 200)));
+  if (st.dropMark) st.dropMark.setAlpha(f.carrying ? 0.75 + 0.25 * Math.sin(time / 160) : 0.5);
   if (st.sheep.length) sheep(S, time, dt);
   if (st.c.dark) darkness(S, time, dt);
   goalArrow(S, time);
@@ -223,7 +249,7 @@ function depthSort(S) {
 function stations(S) {
   const st = S.c10, f = flags(S);
   for (const s of st.stations) {
-    if (Math.hypot(s.x - S.px, s.y - S.py) > 24) continue;
+    if (Math.hypot(s.x - S.px, s.y - S.py) > DROP_R) continue;
     const item = f.carryItem;
     dropLoad(S);
     const done = (f.parts || 0) + 1 >= PARTS;
@@ -361,6 +387,8 @@ function minigame(S, kind) {
   g.on = on;
   g.say = (x, y, str, col) => floatText(S, x, y, str, col).setDepth(450);
   root.add(button(S, W - 120, H - 46, 72, 18, 'Stop', () => { if (!g.over) finish(false); }));
+  // the painted backdrop goes in just above the panel's own plain rectangle
+  root.addAt(S.add.image(42, 26, panelArt(S, kind)).setOrigin(0), 2);
   g.msg = txt(S, W / 2, H - 66, '', { ox: 0.5, color: '#f3ecdc', wrap: 380, align: 'center' });
   root.add(g.msg);
   if (kind === 'voyage') voyageGame(S, g);
@@ -388,47 +416,47 @@ function routePoint(p) {
 
 function voyageGame(S, g) {
   const { root } = g;
-  // the map: sea, Iberia, Africa, Arabia and India
-  const m = S.add.graphics();
-  m.fillStyle(0x1c4a78, 1).fillRect(244, 52, 196, 160);
-  m.lineStyle(1, 0xe8b84a, 1).strokeRect(244, 52, 196, 160);
-  m.fillStyle(0xc9b07a, 1);
-  m.fillPoints([{ x: 280, y: 52 }, { x: 330, y: 52 }, { x: 334, y: 70 }, { x: 300, y: 72 }, { x: 286, y: 74 }, { x: 282, y: 60 }], true);  // Iberia
-  m.fillPoints([{ x: 284, y: 84 }, { x: 350, y: 80 }, { x: 372, y: 100 }, { x: 362, y: 140 }, { x: 352, y: 168 }, { x: 330, y: 194 }, { x: 318, y: 202 }, { x: 314, y: 180 }, { x: 304, y: 156 }, { x: 288, y: 140 }, { x: 276, y: 124 }, { x: 274, y: 104 }], true);  // Africa
-  m.fillPoints([{ x: 372, y: 80 }, { x: 404, y: 84 }, { x: 396, y: 104 }, { x: 376, y: 100 }], true);   // Arabia
-  m.fillPoints([{ x: 410, y: 84 }, { x: 440, y: 84 }, { x: 440, y: 104 }, { x: 428, y: 132 }, { x: 420, y: 118 }], true);   // India
-  m.fillStyle(0xa8905a, 1);
-  m.fillPoints([{ x: 318, y: 202 }, { x: 330, y: 194 }, { x: 352, y: 168 }, { x: 362, y: 140 }, { x: 366, y: 142 }, { x: 356, y: 172 }, { x: 334, y: 200 }], true);
-  root.add(m);
-  const lbl = (x, y, s) => root.add(txt(S, x, y, s, { size: 8, color: '#f3ecdc', ox: 0.5 }));
-  lbl(306, 55, 'Portugal'); lbl(326, 110, 'Africa'); lbl(424, 88, 'India'); lbl(318, 204, 'Cape of Good Hope');
+  // the map (sea, Iberia, Africa, Arabia and India) is painted on the backdrop:
+  // a chart on the cabin table. Only the names, the course and the ship are live.
+  const lbl = (x, y, s, col = '#3a2414') => root.add(txt(S, x, y, s, { size: 12, color: col, ox: 0.5 }));
+  lbl(306, 53, 'Portugal'); lbl(322, 108, 'Africa'); lbl(425, 86, 'India'); lbl(330, 200, 'Cape of Good Hope', '#f3ecdc');
   const path = S.add.graphics(); root.add(path);
-  const ship = S.add.image(ROUTE[0][0], ROUTE[0][1], 'c10_sails').setScale(1); root.add(ship);
+  const ship = S.add.image(ROUTE[0][0], ROUTE[0][1], 'c10_mg_ship').setOrigin(0.5, 0.7); root.add(ship);
 
-  // the dial
-  const cx = 140, cy = 132, r = 46;
+  // the dial: a brass ring on its wooden seat
+  const cx = 140, cy = 142, r = 38;
   const dial = S.add.graphics(); root.add(dial);
   const needle = S.add.graphics(); root.add(needle);
-  const head = txt(S, 140, 58, '', { ox: 0.5, color: '#ffd75e' }); root.add(head);
-  const sub = txt(S, 140, 72, '', { ox: 0.5, size: 8, color: '#c9b8ff', wrap: 190, align: 'center' }); root.add(sub);
-  const info = txt(S, 140, 186, '', { ox: 0.5, color: '#f3ecdc' }); root.add(info);
+  const head = txt(S, 140, 47, '', { ox: 0.5, color: '#ffd75e' }); root.add(head);
+  const sub = txt(S, 140, 62, '', { ox: 0.5, size: 12, color: '#d8ccff', wrap: 164, align: 'center' }); root.add(sub);
+  const info = txt(S, 140, 187, '', { ox: 0.5, color: '#f3ecdc' }); root.add(info);
 
   let leg = -1, caught = 0, morale = 4, ang = 0, zoneAt = 0, zoneW = 0.7, speed = 2.4, p = 0, pause = 0, after = null;
   const show = () => info.setText(`Wind caught ${caught}/${LEGS[leg].catches}    Morale ${'*'.repeat(morale)}${'.'.repeat(4 - morale)}`);
   const newZone = () => { zoneAt = rand(0, Math.PI * 2); };
   const drawDial = () => {
     dial.clear();
-    dial.fillStyle(0x0c1a2a, 1).fillCircle(cx, cy, r + 4);
-    dial.lineStyle(2, 0xe8b84a, 1).strokeCircle(cx, cy, r + 4);
-    dial.fillStyle(0x3fbf6a, 0.85).slice(cx, cy, r, zoneAt - zoneW / 2, zoneAt + zoneW / 2, false).fillPath();
+    dial.fillStyle(0x000000, 0.35).fillCircle(cx + 2, cy + 4, r + 6);                 // its shadow on the wood
+    dial.fillStyle(0x8a6a2a, 1).fillCircle(cx, cy, r + 6);                            // brass ring: dark rim,
+    dial.fillStyle(0xe8b84a, 1).fillCircle(cx, cy, r + 5);                            // bright face,
+    dial.fillStyle(0xfff2b0, 1).slice(cx, cy, r + 5, Math.PI * 1.05, Math.PI * 1.5, false).fillPath();   // a glint top left
+    dial.fillStyle(0x8a6a2a, 1).slice(cx, cy, r + 5, Math.PI * 0.05, Math.PI * 0.5, false).fillPath();   // shade bottom right
+    dial.fillStyle(0x0a1622, 1).fillCircle(cx, cy, r + 2);                            // the well of the dial
+    dial.fillStyle(0x14304c, 1).fillCircle(cx, cy + 1, r);
+    dial.fillStyle(0x1c4268, 1).fillCircle(cx - 3, cy - 3, r - 10);
+    dial.fillStyle(0x2a8a4a, 1).slice(cx, cy, r, zoneAt - zoneW / 2, zoneAt + zoneW / 2, false).fillPath();
+    dial.fillStyle(0x4fd67a, 1).slice(cx, cy, r - 3, zoneAt - zoneW / 2 + 0.04, zoneAt + zoneW / 2 - 0.04, false).fillPath();
     dial.fillStyle(0xf3ecdc, 1);
-    for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; dial.fillRect(cx + Math.cos(a) * (r + 1) - 1, cy + Math.sin(a) * (r + 1) - 1, 2, 2); }
+    for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, k = i % 2 ? 2 : 3; dial.fillRect(cx + Math.cos(a) * (r + 3.5) - k / 2, cy + Math.sin(a) * (r + 3.5) - k / 2, k, k); }
   };
   const drawPath = () => {
-    path.clear().lineStyle(1, 0xffd75e, 0.8).beginPath();
-    path.moveTo(ROUTE[0][0], ROUTE[0][1]);
-    for (let q = 0.25; q <= p; q += 0.25) { const [x, y] = routePoint(q); path.lineTo(x, y); }
-    path.strokePath();
+    path.clear();
+    for (const [w, col, a, o] of [[3, 0x0a1830, 0.5, 1], [1, 0xffd75e, 1, 0]]) {      // the course, with a shadow under it
+      path.lineStyle(w, col, a).beginPath();
+      path.moveTo(ROUTE[0][0], ROUTE[0][1] + o);
+      for (let q = 0.25; q <= p; q += 0.25) { const [x, y] = routePoint(q); path.lineTo(x, y + o); }
+      path.strokePath();
+    }
     const [x, y] = routePoint(p); ship.setPosition(x, y);
   };
   const startLeg = i => {
@@ -446,8 +474,11 @@ function voyageGame(S, g) {
     if (g.over) return;
     if (pause > 0) { pause -= dt; if (pause <= 0 && after) { const f = after; after = null; f(); } return; }
     ang = (ang + speed * dt / 1000) % (Math.PI * 2);
-    needle.clear().lineStyle(3, 0xffffff, 1).lineBetween(cx, cy, cx + Math.cos(ang) * (r - 2), cy + Math.sin(ang) * (r - 2));
-    needle.fillStyle(0xffd75e, 1).fillCircle(cx, cy, 3);
+    const nx = Math.cos(ang) * (r - 2), ny = Math.sin(ang) * (r - 2);
+    needle.clear().lineStyle(3, 0x000000, 0.4).lineBetween(cx + 1, cy + 3, cx + nx + 1, cy + ny + 3);
+    needle.lineStyle(3, 0xffffff, 1).lineBetween(cx, cy, cx + nx, cy + ny);
+    needle.fillStyle(0xd6432e, 1).fillCircle(cx + nx, cy + ny, 2.5);
+    needle.fillStyle(0x8a6a2a, 1).fillCircle(cx, cy, 4).fillStyle(0xffd75e, 1).fillCircle(cx, cy, 3).fillStyle(0xfff2b0, 1).fillCircle(cx - 1, cy - 1, 1);
   };
   g.press = () => {
     if (g.over || pause > 0) return;
@@ -505,15 +536,20 @@ function exchangeGame(S, g) {
   cards.splice(4, 0, SICK);
   // two ships at the sides
   const zone = (x, label, col) => {
-    root.add(S.add.rectangle(x, 60, 150, 130, col, 0.18).setOrigin(0).setStrokeStyle(1, col));
-    root.add(txt(S, x + 75, 66, label, { ox: 0.5, size: 8, color: '#f3ecdc', wrap: 140, align: 'center' }));
+    root.add(S.add.rectangle(x, 60, 150, 130, col, 0.16).setOrigin(0).setStrokeStyle(1, col));
+    root.add(S.add.rectangle(x + 4, 64, 142, 43, 0x0a0612, 0.6).setOrigin(0));
+    root.add(S.add.rectangle(x + 4, 107, 142, 1, col, 0.9).setOrigin(0));
+    root.add(txt(S, x + 75, 65, label, { ox: 0.5, size: 12, color: '#f3ecdc', wrap: 138, align: 'center' }));
   };
   zone(48, '< LEFT\nStays in the Americas', 0x3fbf6a);
   zone(W - 198, 'RIGHT >\nSails east to Europe, Africa and Asia', 0x3f86b5);
   const card = S.add.container(W / 2, 70); root.add(card);
-  const box = S.add.rectangle(0, 0, 96, 50, 0x2a2030).setStrokeStyle(1, 0xe8b84a); card.add(box);
-  const icon = S.add.image(0, -8, 'c10_i_corn').setScale(1.4); card.add(icon);
-  const name = txt(S, 0, 10, '', { ox: 0.5, size: 8, color: '#ffd75e' }); card.add(name);
+  // a crate with its own shadow: the goods show in the open side, the name on the board
+  card.add(S.add.image(0, 0, 'c10_mg_crate').setOrigin(66 / 140, 26 / 60));
+  const box = S.add.rectangle(0, 0, 132, 52).setStrokeStyle(1, 0xe8b84a); card.add(box);
+  card.add(S.add.ellipse(-40, 17, 30, 6, 0x000000, 0.4));
+  const icon = S.add.image(-40, -1, 'c10_i_corn').setScale(2); card.add(icon);
+  const name = txt(S, 24, 0, '', { ox: 0.5, oy: 0.5, size: 12, color: '#ffd75e', wrap: 72, align: 'center' }); card.add(name);
   const score = txt(S, W / 2, 200, '', { ox: 0.5, color: '#f3ecdc' }); root.add(score);
   let i = -1, right = 0, wrong = 0, y = 70, busy = 0, fall = 16;
   const show = () => score.setText(`Right ${right}    Wrong ${wrong}    (need 7 of 9)`);
@@ -571,22 +607,26 @@ const SHAPES = ['bowl', 'vase', 'plate'], PATTERNS = ['band', 'rings', 'dots'];
 
 function porcelainGame(S, g) {
   const { root } = g;
-  const slip = S.add.container(W / 2, 92); root.add(slip);
-  slip.add(S.add.rectangle(0, 0, 110, 66, 0xf4ead0).setStrokeStyle(1, 0x8a6a3a));
-  const slipT = txt(S, 0, -28, '', { ox: 0.5, size: 8, color: '#3a2418' }); slip.add(slipT);
-  const slipImg = S.add.image(0, 8, 'c10_pc_bowl_band').setScale(1.4); slip.add(slipImg);
-  const hide = S.add.rectangle(W / 2, 92, 110, 66, 0x8a6a3a).setStrokeStyle(1, 0x5a3a22); root.add(hide);
-  const hideT = txt(S, W / 2, 92, 'order slip', { ox: 0.5, oy: 0.5, size: 8, color: '#f4ead0' }); root.add(hideT);
-  root.add(S.add.rectangle(56, 176, W - 112, 3, 0x8a5a32).setOrigin(0));
+  // the order slip: paper with a shadow, turned face down when it is time to choose
+  const slip = S.add.container(W / 2, 86); root.add(slip);
+  slip.add(S.add.image(0, 0, 'c10_mg_slip').setOrigin(75 / 158, 36 / 80));
+  const slipT = txt(S, 0, -33, '', { ox: 0.5, size: 12, color: '#3a2418' }); slip.add(slipT);
+  const slipImg = S.add.image(0, 7, 'c10_pc_bowl_band').setScale(2); slip.add(slipImg);
+  const hide = S.add.image(W / 2, 86, 'c10_mg_slipback').setOrigin(75 / 158, 36 / 80); root.add(hide);
+  const hideT = txt(S, W / 2, 86, 'order slip', { ox: 0.5, oy: 0.5, color: '#f4ead0' }); root.add(hideT);
+  // The shelf is painted on the backdrop. Each piece is drawn twice: the small
+  // one is what you tap (the same size as ever, and all but invisible), the
+  // large one standing on the shelf is what you see.
   const pieces = [];
   for (let i = 0; i < 6; i++) {
     const x = 84 + i * 62;
-    const img = S.add.image(x, 162, 'c10_pc_bowl_band').setScale(1.3).setInteractive({ useHandCursor: true });
+    const img = S.add.image(x, 162, 'c10_pc_bowl_band').setScale(1.3).setAlpha(0.01).setInteractive({ useHandCursor: true });
     img.on('pointerdown', () => { sel = i; drawSel(); pickIt(); });
-    root.add(img); pieces.push({ img, x });
+    const big = S.add.image(x, 180, 'c10_pc_bowl_band').setOrigin(0.5, 27 / 28).setScale(2);
+    root.add([img, big]); pieces.push({ img, big, x });
   }
-  const cursor = S.add.rectangle(0, 162, 44, 44).setStrokeStyle(2, 0xffd75e); root.add(cursor);
-  const score = txt(S, W / 2, 190, '', { ox: 0.5, color: '#f3ecdc' }); root.add(score);
+  const cursor = S.add.rectangle(0, 152, 58, 60).setStrokeStyle(2, 0xffd75e); root.add(cursor);
+  const score = txt(S, W / 2, 189, '', { ox: 0.5, color: '#f3ecdc' }); root.add(score);
   let order = 0, mistakes = 0, sel = 0, want = null, open = false, done = 0;
   const show = () => score.setText(`Orders filled ${done}/3    Mistakes ${mistakes}/2`);
   const drawSel = () => cursor.setX(pieces[sel].x);
@@ -601,11 +641,11 @@ function porcelainGame(S, g) {
     const all = [];
     for (const s of SHAPES) for (const p of PATTERNS) if (s !== want.s || p !== want.p) all.push({ s, p });
     const opts = shuffle(all).slice(0, 5).concat([want]);
-    shuffle(opts).forEach((o, i) => { pieces[i].o = o; pieces[i].img.setTexture(`c10_pc_${o.s}_${o.p}`).setVisible(false); });
+    shuffle(opts).forEach((o, i) => { pieces[i].o = o; pieces[i].img.setTexture(`c10_pc_${o.s}_${o.p}`).setVisible(false); pieces[i].big.setTexture(`c10_pc_${o.s}_${o.p}`).setVisible(false); });
     S.time.delayedCall(Math.max(1400, 2600 - order * 300), () => {
       if (g.over) return;
       hide.setVisible(true); hideT.setVisible(true);
-      pieces.forEach(p => p.img.setVisible(true));
+      pieces.forEach(p => { p.img.setVisible(true); p.big.setVisible(true); });
       open = true;
       g.msg.setText('Which piece matches the order? LEFT/RIGHT and SPACE, or tap it');
     });
@@ -675,9 +715,20 @@ function pickGoal(S) {
   const here = steps.find(x => (GOALS[stepKey(x)] || [])[0] === st.id);
   // shards are everywhere: chase them only when nothing else is left
   const pick = here || steps.find(x => stepKey(x) !== 'shards>=15' && stepKey(x) !== 'never') || steps[0];
-  if (pick) { st.goal = GOALS[stepKey(pick)] || null; S.goalText = pick.text; }
+  if (pick) { st.goal = GOALS[stepKey(pick)] || null; S.goalText = goalLine(S, pick); }
   else st.goal = S.state.shards >= S.need ? GOALS.never : GOALS['shards>=15'];
   if (st.goal === GOALS['shards>=15'] && S.state.shards >= S.need) st.goal = GOALS.never;
+}
+
+// The goal line for a step. While the caravel is fitted out it says where the
+// next load is, and where to take the one in your hands.
+function goalLine(S, step) {
+  const f = flags(S), st = S.c10;
+  if (stepKey(step) !== 'outfit_done' || st.id !== 'harbor') return step.text;
+  if (f.carrying) return 'Take ' + (ITEM_NAMES[f.carryItem] || 'the load') + ' south to the gold ring on the jetty';
+  const next = MAKERS.find(([it]) => !f['got_' + it]);
+  const who = next && (S.npcs.find(n => n.def.id === next[1]) || { def: {} }).def.name;
+  return who ? `${step.text} (${f.parts || 0}/${PARTS}): see the ${who}` : step.text;
 }
 
 // Which exit of area "from" starts the shortest way to area "to".

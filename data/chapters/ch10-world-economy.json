@@ -292,7 +292,7 @@
  "cutscenes": {
   "intro": [
    {
-    "bg": "sea",
+    "bg": "harbor",
     "time": "dawn",
     "title": "1450 - 1750",
     "sub": "The world economy",
@@ -313,7 +313,8 @@
      {
       "kind": "ship",
       "x": 120,
-      "id": "ship"
+      "id": "ship",
+      "y": 165
      }
     ],
     "lines": [
@@ -326,9 +327,8 @@
     ]
    },
    {
-    "bg": "plain",
+    "bg": "andes",
     "time": "dusk",
-    "weather": "sand",
     "title": "About 1600",
     "sub": "Potosi, Bolivia",
     "cut": "wipe",
@@ -382,7 +382,7 @@
   ],
   "outro": [
    {
-    "bg": "sea",
+    "bg": "ocean",
     "time": "dusk",
     "title": "The world shrinks",
     "sub": "Silver goes round the globe",
@@ -416,7 +416,7 @@
     ]
    },
    {
-    "bg": "city",
+    "bg": "harbor",
     "time": "night",
     "weather": "stars",
     "cam": {
@@ -496,7 +496,7 @@
   "start": "harbor",
   "shardsNeeded": 15,
   "zoom": 1.5,
-  "music": "caravan",
+  "music": "ocean",
   "gateAt": "the plaza in Macao",
   "module": "chapters/ch10/mod.js",
   "intro": "Find 15 time shards to open the rift. Start with Prince Henry, just above you. Follow the gold arrow. Press J for your journal.",

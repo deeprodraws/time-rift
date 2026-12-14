@@ -23,7 +23,8 @@ import { HUB_ROWS, PORTALS, SPAWN, SKY_PAD, portalBox, onIsland, paintHub, bakeL
 
 const SPEED = 78;
 const Z = 1.25;
-const GATE_COLOR = { japan: 'Red', islam: 'Blue', empire: 'Gold' };
+const GATE_COLOR = { japan: 'Red', islam: 'Blue', empire: 'Gold', sealed: 'Violet' };
+const chapNo = m => { const k = /Chapter (\d+)/.exec(m.title || ''); return k ? +k[1] : (m.number || 99); };
 
 // The people on the island. `talks` are said in turn, one set per chat.
 const PEOPLE = [
@@ -31,7 +32,7 @@ const PEOPLE = [
     ['Oh! A traveler. The rifts spat you out too? Happens to the best of us.',
       'This is Rift Island. Every era that cracked open left a door here. Walk into a glowing one and you land in its time.',
       'Red goes to Feudal Japan. Blue goes to the Muslim empires. Gold goes to the land empires of 1450 to 1750.',
-      'The dark one up north is locked. I lost the key. Twice.'],
+      'The violet one up north is the Timestream gate. Every other chapter waits behind it. Step in and pick one.'],
     ['The clock in my tower runs backwards on Thursdays. I stopped asking why.'],
     ['Beat a boss and the rift drops you right back here. Rude, but reliable.'],
     ['Press ESC if you want to leave the island. I will not take it personally. Much.']
@@ -71,7 +72,7 @@ const PEOPLE = [
   ] },
   { name: 'Clock the cat', sprite: 'hub_cat', x: 318, y: 262, small: true, talks: [
     ['Mrrp.', 'The tag on its collar says CLOCK. It has never once been on time.'],
-    ['The cat is staring at the sealed gate. It knows something.']
+    ['The cat is staring at the violet gate. It knows something.']
   ] }
 ];
 
@@ -105,6 +106,8 @@ export default class HubScene extends Phaser.Scene {
     const index = this.cache.json.get('chapterIndex');
     this.gates = {};
     ((index && index.chapters) || []).forEach(meta => { if (meta.portal && PORTALS[meta.portal]) this.gates[meta.portal] = meta; });
+    // Every chapter without a gate of its own waits behind the violet Timestream gate.
+    this.stream = ((index && index.chapters) || []).filter(m => !(m.portal && PORTALS[m.portal])).sort((a, b) => chapNo(a) - chapNo(b));
 
     this.cameras.main.setBackgroundColor('#0d0a1e');
 
@@ -290,8 +293,9 @@ export default class HubScene extends Phaser.Scene {
       const m = this.gates[id];
       if (m) lines.push(`${GATE_COLOR[id]} gate: ${m.title}.`);
     });
+    if (this.stream.length) lines.push(`Violet gate: the Timestream. ${this.stream.length} more chapters.`);
     lines.push('Walk into a glowing gate to pick a mode. Story mode saves as you go.');
-    lines.push('LOST: one key to the sealed gate. If found, return it to the Keeper.');
+    lines.push('FOUND: one key to the violet gate. The Keeper says thanks.');
     return lines;
   }
 
@@ -326,7 +330,24 @@ export default class HubScene extends Phaser.Scene {
     this.closedAt = this.time.now;
   }
 
-  async enterPortal(pt) {
+  // The violet gate: a list of every chapter that has no gate of its own.
+  openStream(pt) {
+    sfx.play('phase');
+    const root = this.panel('THE TIMESTREAM', pt.p.tint);
+    root.add(txt(this, W / 2, 70, 'Pick a chapter', { ox: 0.5, oy: 0.5, color: '#c9b8ff' }));
+    const bw = 168, rows = Math.ceil(this.stream.length / 2);
+    this.stream.forEach((m, i) => {
+      const col = i < rows ? 0 : 1, row = i < rows ? i : i - rows;
+      const name = (m.title || '').replace(/^Chapter \d+:\s*/, '');
+      const label = `${chapNo(m)}. ${name.length > 22 ? name.slice(0, 20).replace(/\s+\S*$/, '') + '...' : name}`;
+      root.add(button(this, 68 + col * (bw + 8), 80 + row * 22, bw, 19, label, () => { this.closeOverlay(); this.enterPortal(pt, m); }));
+    });
+    root.add(button(this, W / 2 - 60, 80 + rows * 22 + 4, 120, 18, 'Not yet', () => this.closeOverlay()));
+  }
+
+  async enterPortal(pt, meta = pt.meta) {
+    if (!meta && pt.id === 'sealed' && this.stream.length) { this.openStream(pt); return; }
+    pt = { ...pt, meta };
     if (!pt.meta) {
       sfx.play('bad');
       this.dialog.say([{ name: 'Sealed rift', text: 'The gate is cold and locked tight. Some other era is still on its way.' }]);
@@ -451,7 +472,7 @@ export default class HubScene extends Phaser.Scene {
     const sign = !npc && this.signs.find(s => this.near(s, 20));
     const gate = this.portals.find(pt => Math.abs(this.px - pt.cx) < 30 && this.py > pt.base - 10 && this.py < pt.base + 40);
     this.hint.setText(npc ? `SPACE: talk to ${npc.def.name}` : sign ? `SPACE: read the ${sign.name.toLowerCase()}`
-      : gate ? (gate.meta ? `${GATE_COLOR[gate.id]} gate: ${gate.meta.title}` : 'The sealed gate') : 'Explore the island, or step into a portal');
+      : gate ? (gate.meta ? `${GATE_COLOR[gate.id]} gate: ${gate.meta.title}` : this.stream.length ? 'Violet gate: the Timestream, every other chapter' : 'The sealed gate') : 'Explore the island, or step into a portal');
     this.moveCamera();
   }
 
