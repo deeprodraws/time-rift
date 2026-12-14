@@ -20,7 +20,8 @@
 // create, enterArea, update and act (an "act" is {mod: "..."} in the data).
 // Every flag this chapter sets starts with "la_".
 
-import { paintArt, paintFx, paintMap as paintGround } from './art.js';
+import { paintArt, paintFx } from './art.js';
+import { ground, farLayers, paintScenery, DRAG } from './scenery.js';
 import { playGame, GAMES } from './games.js';
 import { TILE } from '../../core/tiles.js';
 import { txt, burst, floatText } from '../../core/ui.js';
@@ -50,19 +51,14 @@ const ty = y => y * TILE + 14;
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const flags = S => S.state.flags;
 
-export function boot(scene) { paintArt(scene); paintFx(scene); }
-
-// Replaces the shared grass and stone with this chapter's own ground and walls.
-export function paintMap(scene, key, rows) {
-  const theme = scene.area && scene.area.c19 && scene.area.c19.theme;
-  return paintGround(scene, key, rows, theme);
-}
+export function boot(scene) { paintArt(scene); paintFx(scene); paintScenery(scene); }
 
 // ---------------------------------------------------------------- set up
 
 export function create(S) {
   paintArt(S);   // already painted at boot; this is a cheap safety net
   paintFx(S);
+  paintScenery(S);
   const st = S.c19 = { people: [], decor: [], stations: [], marks: [] };
   st.hudBg = S.add.rectangle(2, 17, 10, 13, 0x000000, 0.55).setOrigin(0).setDepth(100).setVisible(false);
   st.hud = txt(S, 6, 16, '', { color: '#ffd75e' }).setDepth(101);
@@ -107,12 +103,14 @@ export function enterArea(S, id) {
   const area = S.area || S.world.areas[id];
   const c = area.c19;
   (st.fx || []).forEach(o => { S.tweens.killTweensOf(o); o.destroy(); });
-  Object.assign(st, { id, c, people: [], decor: [], stations: [], marks: [], carryImg: null, game: null, fx: [] });
+  Object.assign(st, { id, c, people: [], decor: [], stations: [], marks: [], carryImg: null, game: null, fx: [], far: [], bunting: [] });
   if (!c) { setHud(S, ''); return; }
   const f = flags(S);
 
   // A load does not travel between times and places.
   if (f.la_carrying && f.la_carryArea !== id) dropLoad(S);
+
+  ownGround(S, c, area);
 
   // Buildings, ships and props, each with its own shading and shadow.
   for (const [key, x, y, opt] of c.decor || []) {
@@ -163,24 +161,48 @@ export function enterArea(S, id) {
   refresh(S);
 }
 
+// ---------------------------------------------------------------- the ground
+
+// This chapter's own ground replaces the shared grass and stone, with its far
+// mountains or hills in layers above it.
+function ownGround(S, c, area) {
+  const key = ground(S, c.theme, area.map, c.decor);
+  S.groundKey = key;
+  S.ground.setTexture(key);
+  const old = S.topLayer.list.find(o => o.texture && o.texture.key === 'worldmap_top');
+  if (old) old.setTexture(key + '_top');
+  farLayers(S, c.theme).forEach((tx_, n) => {
+    const img = S.add.image(0, 0, tx_).setOrigin(0);
+    img.zy = -9e7 + n;
+    S.layer.add(img);
+    S.c19.far.push({ img, drag: DRAG[n] });
+    S.c19.fx.push(img);
+  });
+}
+
 // ---------------------------------------------------------------- the air
 
-// Paper banners over the streets, and whatever drifts through each place.
-const BANNERS = {
-  hidalgo: [[15, 14], [21, 14], [27, 14], [18, 10], [24, 10]],
-  mexico: [[5, 11], [11, 11], [19, 17], [25, 17], [20, 23]],
-  buenosaires: [[10, 9], [16, 9], [22, 9], [28, 9], [34, 9]],
-  rio: [[4, 10], [10, 10], [16, 10], [26, 16]],
-  panama: [[5, 9], [11, 9]],
+// Bunting strung from house to house: [left end x, right end x, height], in tiles.
+const BUNTING = {
+  hidalgo: [[10, 12, 10], [16, 18, 10], [26, 28, 10], [32, 34, 10], [13, 18, 17], [27, 31, 17]],
+  mexico: [[8, 11, 16.5], [15, 28, 16], [32, 37, 16.5]],
+  buenosaires: [[7, 9, 10], [35, 37, 10]],
+  rio: [[7, 9, 13.5], [13, 15, 13.5], [19, 21, 13.5], [37, 38, 13.5]],
+  panama: [],
+  andes: [],
 };
 
 function atmosphere(S, theme) {
   const st = S.c19, mw = S.map.width, mh = S.map.height;
   const add = o => { st.fx.push(o); return o; };
   const top = o => { S.topLayer.add(o); return add(o); };
-  (BANNERS[theme] || []).forEach(([x, y], i) => {
-    const b = top(S.add.image(x * TILE + 48, y * TILE - 30, 'c19_picado').setOrigin(0.5, 0));
-    S.tweens.add({ targets: b, scaleY: { from: 0.9, to: 1.1 }, angle: { from: -1, to: 1 }, duration: 900 + i * 130, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+  (BUNTING[theme] || []).forEach(([x0, x1, y]) => {
+    // posts at both ends, so a cord never hangs from nothing
+    for (const x of [x0, x1]) top(S.add.rectangle(x * TILE + 8, y * TILE - 2, 2, 8, 0x5a3622).setOrigin(0.5, 0));
+    const w = (x1 - x0) * TILE, n = Math.max(1, Math.round(w / 96));
+    for (let i = 0; i < n; i++) {
+      st.bunting.push(top(S.add.image(x0 * TILE + 8 + i * w / n, y * TILE - 3, 'c19_bunting0').setOrigin(0).setDisplaySize(w / n, 20)));
+    }
   });
   // things that fall
   const fall = (key, n, ms, drift, alpha) => {
@@ -203,7 +225,7 @@ function atmosphere(S, theme) {
   if (theme === 'andes') fly('c19_condor', 2, 16000);
   if (theme === 'buenosaires' || theme === 'rio') fly('c19_gull', 4, 11000);
   // smoke and steam
-  const smoke = { andes: [[11, 9]], panama: [[30, 6], [14, 19]], buenosaires: [[31, 23]], rio: [[37, 24]] }[theme] || [];
+  const smoke = { andes: [[10, 20]], panama: [[30, 6], [14, 19]], buenosaires: [[31, 23]], rio: [[37, 5]] }[theme] || [];
   smoke.forEach(([x, y]) => {
     for (let i = 0; i < 4; i++) {
       const p = top(S.add.image(tx(x), y * TILE, 'c19_puff').setAlpha(0));
@@ -211,7 +233,7 @@ function atmosphere(S, theme) {
     }
   });
   // the colour of the day, over everything but the interface
-  add(S.add.image(0, 0, 'c19_warm').setOrigin(0).setDepth(60).setAlpha(theme === 'panama' ? 0.06 : theme === 'andes' ? 0.08 : 0.13));
+  add(S.add.image(0, 0, theme === 'andes' ? 'c19_cold' : 'c19_warm').setOrigin(0).setDepth(60).setAlpha(theme === 'panama' ? 0.06 : theme === 'andes' ? 0.14 : 0.1));
 }
 
 // ---------------------------------------------------------------- acts
@@ -245,6 +267,9 @@ export function update(S, time, dt) {
   const st = S.c19;
   if (!st || !st.c) return;
   depthSort(S);
+  for (const l of st.far) l.img.x = Math.round(S.camX * l.drag);
+  const flap = Math.floor(time / 420) % 2 ? 'c19_bunting1' : 'c19_bunting0';
+  for (const b of st.bunting) if (b.texture.key !== flap) b.setTexture(flap).setDisplaySize(b.displayWidth, 20);
   if (st.game && S.overlay !== st.game.root) st.game = null;   // closed some other way
   if (st.game) return;
   const f = flags(S);

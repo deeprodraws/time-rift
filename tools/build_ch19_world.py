@@ -102,32 +102,26 @@ def voice(name, sprite, key, gate, counter, first, again, note):
 def hidalgo():
     m = Map(44, 30, '.')
     m.border('C')
-    m.rect(1, 0, 42, 1, 'M')
+    m.rect(0, 0, 44, 6, 'M')                       # sky and far hills
     m.put(43, 13, 'p'); m.put(43, 14, 'p')
-    # the church and the plaza in front of it
-    m.rect(12, 8, 21, 9, '_')
-    m.rect(1, 13, 42, 2, ',')
-    m.rect(21, 15, 3, 12, ',')
-    m.deco('c19_church', 22, 7, half=4, up=4)
-    m.put(17, 15, 'F')
-    m.deco('c19_adobe', 6, 8, half=2, up=2)
-    m.deco('c19_adobe', 38, 8, half=2, up=2)
-    m.deco('c19_adobe', 35, 22, half=2, up=2)
-    m.put(14, 17, 'N'); m.put(30, 17, 'N')
-    # fields of maize and maguey
-    for x, y in ((5, 20), (9, 20), (5, 24), (9, 24), (13, 22)): m.deco('c19_corn', x, y, half=1)
-    for x, y in ((3, 11), (15, 5), (30, 4), (40, 18), (27, 24), (16, 26), (40, 26)): m.deco('c19_maguey', x, y)
-    for x, y in ((11, 4), (33, 4), (2, 17), (41, 11), (30, 26)): m.put(x, y, 'K')
+    # a paved plaza closed in by the church and painted houses
+    m.rect(6, 12, 33, 7, '_')
+    m.rect(39, 13, 4, 2, ','); m.rect(1, 13, 5, 2, ',')
+    m.rect(21, 19, 3, 10, ',')
+    m.deco('c19_church', 22, 12, half=4, up=4)
+    for spr, x in (('c19_h0', 8), ('c19_h1', 14), ('c19_h2', 30), ('c19_h3', 36)): m.deco(spr, x, 12, half=2, up=3)
+    m.put(15, 15, 'F')
+    m.put(12, 17, 'N'); m.put(31, 17, 'N')
+    for spr, x, y in (('c19_h2', 9, 24), ('c19_h0', 35, 23), ('c19_h1', 29, 27)): m.deco(spr, x, y, half=2, up=2)
+    m.rect(1, 20, 17, 1, '~'); m.rect(4, 20, 2, 1, 'v'); m.rect(15, 20, 2, 1, 'v')
+    for x, y in ((3, 25), (15, 25), (17, 23), (4, 28), (14, 28)): m.deco('c19_corn', x, y, half=1)
+    for x, y in ((2, 11), (41, 11), (2, 17), (40, 19), (27, 22), (17, 27), (40, 27)): m.deco('c19_maguey', x, y)
+    for x, y in ((41, 17), (26, 25)): m.put(x, y, 'K')
     for x, y in ((18, 21), (26, 20), (38, 16)): m.deco('c19_tuft', x, y, solid=False)
-    m.who('hidalgo', 22, 9); m.who('creole', 17, 11); m.who('sailor', 9, 15); m.who('student', 28, 11)
+    m.who('hidalgo', 24, 13); m.who('creole', 18, 14); m.who('sailor', 9, 15); m.who('student', 28, 14)
     m.who('official', 33, 15); m.who('villager', 17, 19); m.who('woman', 27, 18)
-    m.put(2, 3, '*'); m.put(41, 27, '*'); m.put(3, 27, '*')
-    m.put(22, 16, '@')
-    # the church stands on a raised terrace, reached by a broad stair
-    m.rect(13, 12, 19, 1, 'H'); m.rect(20, 12, 5, 1, 's')
-    # an irrigation ditch with plank bridges, and a huddle of houses that makes an alley
-    m.rect(1, 18, 17, 1, '~'); m.rect(7, 18, 2, 1, 'v'); m.rect(15, 18, 2, 1, 'v')
-    m.deco('c19_adobe', 30, 26, half=2, up=2)
+    m.put(2, 7, '*'); m.put(41, 27, '*'); m.put(2, 28, '*')
+    m.put(22, 14, '@')
     return m
 
 
@@ -190,31 +184,28 @@ HIDALGO_PEOPLE = {
 # ==========================================================================
 
 def andes():
-    m = Map(44, 30, 'd')
+    m = Map(44, 30, '.')
     m.border('M')
-    m.rect(1, 1, 42, 1, 'M')
-    for x, y in ((1, 2), (2, 2), (42, 2), (41, 2), (1, 28), (2, 28), (42, 28), (20, 2), (21, 2), (30, 28), (31, 28), (12, 28)): m.put(x, y, 'M')
-    m.put(0, 13, 'x'); m.put(0, 14, 'x'); m.put(43, 13, 'p'); m.put(43, 14, 'p')
-    m.rect(1, 13, 42, 2, ',')
-    m.rect(5, 5, 14, 7, '.'); m.rect(24, 17, 14, 8, '.')
-    for x, y in ((8, 7), (14, 6)): m.deco('c19_tent', x, y, half=1, up=1)
-    m.deco('c19_tent', 35, 8, half=1, up=1)
-    m.deco('c19_fire', 11, 10)
-    m.deco('c19_cannon', 25, 8, half=1)
-    m.deco('c19_packs', 9, 21, half=1)
-    m.deco('c19_mules', 31, 20, half=2, up=1)
-    m.deco('c19_banner', 22, 10)
-    for x, y in ((4, 18), (17, 24), (40, 6), (28, 4), (39, 25), (6, 26), (20, 19)): m.put(x, y, 'K')
-    for x, y in ((3, 8), (30, 11), (16, 17), (40, 20), (23, 26)): m.put(x, y, 'T')
-    for x, y in ((6, 3), (32, 3), (14, 22), (36, 26), (26, 11), (4, 23)): m.deco('c19_snow', x, y, solid=False)
-    m.who('sanmartin', 20, 11); m.who('quarter', 12, 20); m.who('scout', 27, 16); m.who('porteno', 7, 10)
-    m.who('messenger', 37, 11); m.who('chilean', 38, 17); m.who('brazilian', 16, 19)
-    m.put(3, 4, '*'); m.put(41, 26, '*'); m.put(3, 26, '*')
-    # a mountain river in a gorge, crossed only by one bridge, and spurs that pinch the pass
-    m.rect(34, 10, 1, 18, '~'); m.rect(34, 13, 1, 2, 'v')
-    m.rect(17, 2, 2, 6, 'M'); m.rect(19, 2, 1, 3, 'M')
-    m.rect(17, 22, 2, 6, 'M'); m.rect(19, 25, 2, 3, 'M')
-    m.rect(1, 16, 8, 1, 'H'); m.rect(4, 16, 2, 1, 's')
+    m.rect(0, 0, 44, 7, 'M')                       # sky and the high range
+    m.rect(1, 7, 42, 2, 'H')                       # the cliff over the road
+    m.rect(1, 9, 42, 2, ',')                       # a narrow ledge
+    m.rect(1, 12, 42, 4, '~')                      # the gorge
+    for x in (8, 30): m.rect(x, 12, 2, 4, 'v')     # two rope bridges
+    for y in (9, 10): m.put(0, y, 'x'); m.put(43, y, 'p')
+    for x, y in ((6, 19), (13, 19), (39, 19)): m.deco('c19_tent', x, y, half=1, up=1)
+    m.deco('c19_fire', 10, 21)
+    m.deco('c19_cannon', 25, 18, half=1)
+    m.deco('c19_banner', 22, 19)
+    m.deco('c19_packs', 9, 26, half=1)
+    m.deco('c19_mules', 33, 24, half=2, up=1)
+    for x, y in ((3, 28), (23, 27), (41, 28)): m.deco('c19_crag', x, y, half=2, up=2)
+    m.deco('c19_crag', 16, 24, half=2, up=2)
+    for x, y in ((3, 11), (19, 11), (26, 11), (40, 11), (5, 17), (28, 22), (37, 27), (12, 28)): m.put(x, y, 'K')
+    for x, y in ((2, 22), (36, 17), (21, 25)): m.put(x, y, 'T')
+    for x, y in ((11, 17), (30, 19), (19, 25), (36, 22), (7, 23)): m.deco('c19_snow', x, y, solid=False)
+    m.who('sanmartin', 19, 19); m.who('quarter', 12, 26); m.who('scout', 27, 19); m.who('porteno', 3, 20)
+    m.who('messenger', 36, 20); m.who('chilean', 39, 23); m.who('brazilian', 19, 27)
+    m.put(2, 17, '*'); m.put(41, 25, '*'); m.put(6, 28, '*')
     return m
 
 
@@ -282,32 +273,32 @@ ANDES_PEOPLE = {
 def mexico():
     m = Map(44, 30, '.')
     m.border('C')
-    m.put(0, 13, 'x'); m.put(0, 14, 'x'); m.put(43, 13, 'p'); m.put(43, 14, 'p')
+    m.rect(0, 0, 44, 4, 'M')                       # sky and volcanoes
+    for y in (13, 14): m.put(0, y, 'x'); m.put(43, y, 'p')
     m.rect(1, 13, 42, 2, ',')
-    # the president's office
-    m.rect(3, 9, 17, 4, '_')
-    m.deco('c19_palace', 10, 8, half=5, up=4)
-    m.deco('c19_desk', 17, 10, half=1)
-    for x in (3, 19): m.put(x, 9, 'J')
-    # the Hill of Bells
-    m.rect(27, 3, 15, 9, 'd')
-    m.deco('c19_hillwall', 35, 6, half=4, up=1)
-    m.deco('c19_bell', 29, 6, up=1)
-    for x, y in ((28, 10), (40, 9), (41, 4)): m.deco('c19_maguey', x, y)
-    # the village to the south
-    m.rect(21, 15, 3, 12, ',')
-    m.deco('c19_adobe', 7, 21, half=2, up=2)
-    m.deco('c19_adobe', 15, 24, half=2, up=2)
-    m.deco('c19_chapel', 34, 22, half=2, up=3)
-    for x, y in ((28, 19), (28, 24), (40, 24)): m.deco('c19_corn', x, y, half=1)
-    for x, y in ((3, 17), (12, 18), (25, 27), (40, 17), (2, 26)): m.deco('c19_maguey', x, y)
-    for x, y in ((23, 5), (2, 4), (11, 27), (38, 27)): m.put(x, y, 'K')
-    for x, y in ((18, 19), (31, 16), (6, 26)): m.deco('c19_tuft', x, y, solid=False)
-    m.who('juarez', 13, 10); m.who('envoy', 24, 12); m.who('lawyer', 17, 17); m.who('priest', 34, 23)
-    m.who('veteran', 25, 20); m.who('peasant', 11, 22); m.who('maximilian', 34, 8); m.who('guard', 38, 10)
-    m.put(2, 2, '*'); m.put(41, 27, '*'); m.put(24, 3, '*')
-    # the Hill of Bells rises above the road: one stair up
-    m.rect(26, 12, 17, 1, 'H'); m.rect(30, 12, 3, 1, 's'); m.rect(26, 3, 1, 9, 'H')
+    m.rect(1, 15, 42, 1, '_')
+    # the president's office and its patio
+    m.rect(3, 9, 18, 4, '_')
+    m.deco('c19_palace', 10, 9, half=5, up=4)
+    m.deco('c19_desk', 17, 11, half=1)
+    for x in (3, 20): m.put(x, 10, 'J')
+    # the Hill of Bells: a high terrace with one stair
+    m.rect(26, 4, 17, 7, 'd')
+    m.rect(26, 11, 17, 2, 'H'); m.rect(30, 11, 3, 2, 's')
+    m.deco('c19_hillwall', 36, 7, half=4, up=1)
+    m.deco('c19_bell', 29, 7, up=1)
+    # a painted street to the south
+    m.rect(21, 16, 3, 13, ',')
+    for spr, x in (('c19_h1', 6), ('c19_h2', 13), ('c19_h0', 30), ('c19_h3', 39)): m.deco(spr, x, 18, half=2, up=2)
+    m.deco('c19_h3', 15, 26, half=2, up=2)
+    m.deco('c19_chapel', 34, 24, half=2, up=3)
+    for x, y in ((28, 22), (28, 27), (40, 26)): m.deco('c19_corn', x, y, half=1)
+    for x, y in ((2, 17), (25, 6), (27, 10), (41, 10), (4, 24), (25, 27), (2, 27)): m.deco('c19_maguey', x, y)
+    for x, y in ((23, 6), (11, 28), (38, 27)): m.put(x, y, 'K')
+    for x, y in ((18, 21), (31, 27), (6, 26)): m.deco('c19_tuft', x, y, solid=False)
+    m.who('juarez', 13, 11); m.who('envoy', 24, 12); m.who('lawyer', 18, 17); m.who('priest', 34, 25)
+    m.who('veteran', 25, 20); m.who('peasant', 9, 23); m.who('maximilian', 34, 9); m.who('guard', 39, 9)
+    m.put(2, 5, '*'); m.put(41, 28, '*'); m.put(24, 5, '*')
     return m
 
 
@@ -387,6 +378,7 @@ def buenosaires():
     m.deco('c19_townhouse', 8, 6, half=3, up=3)
     m.deco('c19_cafe', 36, 6, half=3, up=3)
     m.put(22, 10, 'F')
+    for spr, x in (('c19_b0', 5), ('c19_b1', 11), ('c19_b2', 33), ('c19_b0', 39)): m.deco(spr, x, 11, half=2, up=2)
     for x, y in ((15, 3), (29, 3), (2, 9), (41, 9)): m.put(x, y, 'J')
     for x, y in ((14, 9), (30, 9), (5, 15), (38, 15)): m.deco('c19_lamp', x, y)
     # the quay
@@ -476,31 +468,33 @@ BA_PEOPLE = {
 def rio():
     m = Map(44, 30, '.')
     m.border('Q', bottom=False)
-    m.put(0, 13, 'x'); m.put(0, 14, 'x'); m.put(43, 13, 'p'); m.put(43, 14, 'p')
-    m.rect(1, 13, 42, 2, ',')
-    m.rect(3, 8, 16, 5, '_')
-    m.deco('c19_ipalace', 10, 7, half=5, up=4)
-    for x in (3, 18): m.put(x, 8, 'J')
-    # the coffee estate
-    m.deco('c19_fazenda', 35, 6, half=4, up=3)
-    for x, y in ((27, 9), (31, 9), (39, 9), (27, 11), (39, 11)): m.deco('c19_coffee', x, y, half=1)
-    m.deco('c19_sacks', 34, 11, half=1)
-    m.deco('c19_beans', 23, 10, solid=False)
-    m.deco('c19_beans', 30, 16, solid=False)
-    # the bay and the coffee wharf
-    m.rect(1, 19, 42, 3, ':')
-    m.rect(0, 22, 44, 8, '~'); m.rect(1, 22, 28, 1, 'E'); m.rect(32, 22, 11, 1, 'E')
-    m.rect(29, 15, 3, 7, ','); m.rect(29, 22, 3, 4, 'v')
-    m.deco('c19_sailship', 14, 28, half=4, up=3)
-    m.deco('c19_steamer', 37, 28, half=5, up=3)
-    for x, y in ((6, 17), (20, 4), (24, 17), (40, 16), (2, 20), (12, 20)): m.put(x, y, 'Q')
-    for x, y in ((22, 6), (5, 11), (17, 17), (36, 16)): m.deco('c19_tuft', x, y, solid=False)
-    m.who('pedro2', 10, 9); m.who('courtier', 15, 10); m.who('planter', 36, 10); m.who('worker', 38, 16)
-    m.who('abolitionist', 22, 12); m.who('officer', 20, 18); m.who('writer', 7, 16)
-    m.put(2, 2, '*'); m.put(41, 20, '*'); m.put(3, 18, '*')
-    # coffee grows on terraced hills, stair by stair
-    m.rect(23, 12, 20, 1, 'H'); m.rect(28, 12, 3, 1, 's'); m.rect(37, 12, 2, 1, 's')
-    m.rect(33, 17, 10, 1, 'H'); m.rect(36, 17, 2, 1, 's')
+    m.rect(0, 0, 44, 9, '~')                       # the bay under the hills
+    m.rect(29, 6, 3, 3, 'v')                       # the coffee wharf runs out into it
+    m.rect(1, 9, 42, 1, '_'); m.rect(29, 9, 3, 1, 'v')
+    m.rect(1, 10, 42, 2, ',')
+    m.rect(1, 12, 42, 1, '_')
+    for y in (10, 11): m.put(0, y, 'x'); m.put(43, y, 'p')
+    m.deco('c19_sailship', 7, 8, half=4, up=3)
+    m.deco('c19_isle', 18, 8, half=3, up=2)
+    m.deco('c19_steamer', 37, 8, half=5, up=3)
+    for spr, x in (('c19_a0', 5), ('c19_a1', 11), ('c19_a2', 17), ('c19_a0', 23), ('c19_a1', 35), ('c19_a2', 40)):
+        m.deco(spr, x, 15, half=2, up=2)
+    m.rect(1, 16, 42, 2, '_')
+    m.deco('c19_ipalace', 10, 23, half=5, up=4)
+    for x in (3, 18): m.put(x, 23, 'J')
+    # coffee on terraces up the hillside
+    m.rect(20, 20, 23, 1, 'H'); m.rect(24, 20, 2, 1, 's'); m.rect(36, 20, 2, 1, 's')
+    m.rect(20, 24, 13, 1, 'H'); m.rect(24, 24, 2, 1, 's'); m.rect(30, 24, 2, 1, 's')
+    for x, y in ((21, 19), (28, 19), (32, 19), (41, 19), (21, 23), (28, 23), (34, 23), (21, 27), (25, 27), (29, 27)):
+        m.deco('c19_coffee', x, y, half=1)
+    m.deco('c19_fazenda', 38, 28, half=4, up=3)
+    m.deco('c19_sacks', 31, 28, half=1)
+    for x, y in ((23, 22), (38, 18)): m.deco('c19_beans', x, y, solid=False)
+    for x, y in ((2, 20), (17, 27), (2, 17), (19, 18)): m.put(x, y, 'Q')
+    for x, y in ((6, 26), (13, 28), (8, 17), (33, 17)): m.deco('c19_tuft', x, y, solid=False)
+    m.who('pedro2', 10, 25); m.who('courtier', 15, 25); m.who('planter', 30, 22); m.who('worker', 39, 22)
+    m.who('abolitionist', 28, 16); m.who('officer', 21, 17); m.who('writer', 5, 27)
+    m.put(2, 13, '*'); m.put(42, 17, '*'); m.put(2, 28, '*')
     return m
 
 
@@ -572,6 +566,7 @@ RIO_PEOPLE = {
 def panama():
     m = Map(44, 30, '.')
     m.border('Q')
+    m.rect(0, 0, 44, 3, 'M')
     m.put(0, 13, 'x'); m.put(0, 14, 'x')
     m.rect(1, 12, 42, 3, ',')
     # the cut: a deep channel of water with a ship in it
@@ -591,12 +586,12 @@ def panama():
     m.deco('c19_spoil', 35, 5, half=1)
     m.deco('c19_track', 22, 11, solid=False)
     m.deco('c19_track', 30, 11, solid=False)
-    for x, y in ((3, 4), (16, 3), (20, 6), (41, 5), (40, 10), (2, 10), (5, 15), (37, 15)): m.put(x, y, 'Q')
-    for x, y in ((14, 10), (18, 15), (28, 15), (33, 3)): m.deco('c19_tuft', x, y, solid=False)
+    for x, y in ((3, 4), (16, 4), (20, 6), (41, 5), (40, 10), (2, 10), (5, 15), (37, 15)): m.put(x, y, 'Q')
+    for x, y in ((14, 10), (18, 15), (28, 15), (33, 4)): m.deco('c19_tuft', x, y, solid=False)
     m.who('engineer', 13, 9); m.who('cuban', 20, 9); m.who('reader', 26, 13); m.who('colombian', 6, 11)
     m.who('reporter', 17, 13); m.who('mexican', 34, 11)
     m.put(39, 8, 'G')
-    m.put(2, 2, '*'); m.put(41, 15, '*')
+    m.put(2, 4, '*'); m.put(41, 15, '*')
     return m
 
 
@@ -688,7 +683,7 @@ AREAS = {
             'x': {'to': 'hidalgo', 'at': 'p', 'travel': 'Back north...\n\nMexico, 1810.'},
             'p': {'to': 'mexico', 'at': 'x', 'if': ['la_riders_won'], 'locked': 'The scout has news for you before you go.',
                   'travel': "The wars are won. The arguments begin.\n\nThe rift carries you fifty years on, to Mexico in 1867."}},
-        c19={'theme': 'andes', 'stations': [{'at': [31, 21], 'name': 'Mule train', 'id': 'mules'}]}),
+        c19={'theme': 'andes', 'stations': [{'at': [33, 25], 'name': 'Mule train', 'id': 'mules'}]}),
     'mexico': area(mexico(), MEXICO_PEOPLE,
         name='Mexico, 1867', sub='The Hill of Bells, outside Queretaro', ambient='dust', birds={'sprite': 'pigeon', 'n': 2},
         scrolls=[
@@ -699,7 +694,7 @@ AREAS = {
             'x': {'to': 'andes', 'at': 'p', 'travel': 'Back to the mountains...\n\nThe Andes, 1817.'},
             'p': {'to': 'buenosaires', 'at': 'x', 'if': ['la_sides_won'], 'locked': 'The lawyer in the village wants a word first.',
                   'travel': "South again, to the far end of the hemisphere...\n\nBuenos Aires, 1890."}},
-        c19={'theme': 'mexico', 'stations': [{'at': [17, 11], 'name': "The president's desk", 'id': 'desk'}]}),
+        c19={'theme': 'mexico', 'stations': [{'at': [17, 12], 'name': "The president's desk", 'id': 'desk'}]}),
     'buenosaires': area(buenosaires(), BA_PEOPLE,
         name='Buenos Aires, 1890', sub='The great port of the pampas', birds={'sprite': 'gull', 'n': 3},
         scrolls=[
@@ -721,7 +716,7 @@ AREAS = {
             'x': {'to': 'buenosaires', 'at': 'p', 'travel': 'Back down the coast...\n\nBuenos Aires, 1890.'},
             'p': {'to': 'panama', 'at': 'x', 'if': ['la_story_won'], 'locked': 'The army officer has something to show you first.',
                   'travel': "North to the narrow waist of the Americas...\n\nPanama, 1914."}},
-        c19={'theme': 'rio', 'stations': [{'at': [30, 24], 'name': 'Coffee wharf', 'id': 'wharf'}]}),
+        c19={'theme': 'rio', 'stations': [{'at': [30, 6], 'name': 'Coffee wharf', 'id': 'wharf'}]}),
     'panama': area(panama(), PANAMA_PEOPLE,
         name='Panama, 1914', sub='The canal opens', ambient='leaves', birds={'sprite': 'gull', 'n': 2},
         scrolls=[
@@ -933,8 +928,10 @@ ASCII_ONLY = re.compile(r'[^\x20-\x7e\n]')
 
 # sprites painted by src/chapters/ch19/art.js (the check reads the file itself)
 def art_keys():
-    with open('src/chapters/ch19/art.js', encoding='utf-8') as f:
-        return set(re.findall(r"\b(c19_[a-z0-9_]+)", f.read()))
+    src = ''
+    for name in ('art.js', 'scenery.js'):
+        with open('src/chapters/ch19/' + name, encoding='utf-8') as f: src += f.read()
+    return set(re.findall(r"\b(c19_[a-z0-9_]+)", src))
 
 
 def player_text():
