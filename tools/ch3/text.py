@@ -1,0 +1,105 @@
+"""Chapter 3 study lists and the opening cutscene. Every line comes from the
+chapter 3 text (Stearns, The Mongol Empire). See tools/build_ch3_world.py."""
+
+VOCAB = [
+    ('kuriltai', 'Meeting of all Mongol chieftains that chose the supreme ruler'),
+    ('khagan', 'Title of the supreme ruler of all the Mongol tribes'),
+    ('tumen', 'Basic Mongol fighting unit, made up of 10,000 warriors'),
+    ('Karakorum', 'Capital of the Mongol Empire under Chinggis Khan'),
+    ('Golden Horde', 'Mongol khanate ruled by Batu, covering south-central Russia'),
+    ('khanates', 'Four regional Mongol kingdoms formed after Chinggis died'),
+    ('Tatars', 'Russian name for the Mongols, meaning people from hell'),
+    ('Prester John', 'Mythical rich Christian king some Europeans hoped the khan was'),
+    ('Mamluks', 'Slave dynasty of Egypt whose army stopped the Mongols in 1260'),
+    ('Yuan', 'Chinese-language dynasty name Kubilai gave his Mongol regime'),
+    ('shamanistic', 'Beliefs focused on nature spirits, followed by Chinggis Khan'),
+    ('Black Death', 'Bubonic plague carried west by fleas on rats in saddle bags'),
+]
+
+TIMELINE = [
+    (1182, 'Temujin is taken prisoner'),
+    (1206, 'Temujin is elected khagan'),
+    (1207, 'Xi Xia becomes a Mongol vassal'),
+    (1218, 'Mongol caravan slain in Khwarazm'),
+    (1227, 'Death of Chinggis Khan'),
+    (1236, 'Batu begins invading Russia'),
+    (1245, 'The pope sends Piano Carpini'),
+    (1258, 'Mongols destroy Baghdad'),
+    (1260, 'Mamluks beat Mongols at Ain Jalut'),
+    (1271, 'Kubilai names the Yuan dynasty'),
+    (1347, 'Plague reaches Constantinople'),
+    (1405, 'Death of Timur'),
+]
+
+REGIONS = [
+    ('Felt tents and ox wagons', 'Steppe homeland'),
+    ('Karakorum', 'Steppe homeland'),
+    ('Samarkand', 'Khwarazm'),
+    ('Gurganj floodgates', 'Khwarazm'),
+    ('Bukhara', 'Khwarazm'),
+    ('Kiev and Saint Sophia', 'Russia'),
+    ('Novgorod', 'Russia'),
+    ('Sarai on the Volga', 'Russia'),
+    ('Xi Xia', 'China'),
+    ('Jin empire', 'China'),
+    ('Yuan dynasty', 'China'),
+    ('Baghdad', 'Middle East'),
+    ('Ain Jalut', 'Middle East'),
+]
+
+CAUSE = [
+    ('Muhammad Shah ignored demands over the slain caravan',
+     'The Mongols invaded Khwarazm and ruined its cities'),
+    ('A leader grew old and feeble or suffered reverses',
+     'His followers quickly abandoned him'),
+    ('Captured Chinese artisans worked for the Mongol armies',
+     'The Mongols gained battering rams, catapults and bamboo rockets'),
+    ('Muslim scholars refused to encourage resistance',
+     'The scholars were usually left unharmed'),
+    ('Frozen earth and rivers gave the horses good footing',
+     'The Mongols made the only successful winter invasions of Russia'),
+    ('The spring thaw turned the ground to treacherous mud',
+     "Batu's armies pulled back from Russia until the next winter"),
+    ('Kiev threw the Mongol envoys from its walls',
+     'The Mongols ruined Kiev and spared only Saint Sophia'),
+    ('Alexander Nevsky agreed to submit to Mongol demands',
+     'Novgorod was spared from destruction'),
+    ('Khagan Ogedei died at Karakorum',
+     'Batu withdrew and the conquest of Europe was never resumed'),
+    ('Berke threatened Hulegu and the Mamluks grew stronger',
+     'Hulegu settled for the kingdom he already ruled'),
+    ('The Mongols failed twice to conquer Japan',
+     'Japanese leaders gained new confidence in their own ways'),
+    ('Fleas rode on rats in Mongol saddle bags',
+     'The Black Death spread from Central Asia to the Black Sea and Europe'),
+]
+
+INTRO = [
+    {'bg': 'plain', 'time': 'dawn', 'weather': 'sand', 'title': '1206', 'sub': 'The Mongolian steppe',
+     'cam': {'from': [150, 104, 1.25], 'to': [300, 100, 1.25], 'dur': 11000},
+     'props': [{'kind': 'tent', 'x': 70}, {'kind': 'tent', 'x': 390}, {'kind': 'banner', 'x': 240}],
+     'actors': [{'sprite': 'chief', 'x': 150, 'id': 'c1'}, {'sprite': 'chief2', 'x': 190, 'id': 'c2'},
+                {'sprite': 'temujin', 'x': 250, 'id': 'tem', 'flip': True}, {'sprite': 'chief3', 'x': 300, 'id': 'c3', 'flip': True}],
+     'lines': [
+         {'text': 'On the grasslands of Central Asia, the Mongol clans live with their herds, their round felt tents and their tough little ponies.'},
+         {'text': 'Mongol boys and girls can ride as soon as they can walk. A warrior can ride for days, sleeping and eating in the saddle.'},
+         {'text': 'In 1206 the chieftains meet at a kuriltai. They choose Temujin as khagan, and he takes the name Chinggis Khan.',
+          'do': [{'at': 300, 'do': 'hop', 'who': 'c1'}, {'at': 500, 'do': 'hop', 'who': 'c2'}, {'at': 700, 'do': 'hop', 'who': 'c3'},
+                 {'at': 900, 'do': 'emote', 'who': 'tem', 'mark': '!'}]},
+     ]},
+    {'bg': 'walls', 'time': 'smoke', 'weather': 'embers', 'title': '1218', 'sub': 'Khwarazm', 'cut': 'wipe',
+     'cam': {'from': [160, 110, 1.15], 'to': [250, 106, 1.0], 'dur': 6000},
+     'props': [{'kind': 'wall', 'x': 400, 'id': 'wall', 'w': 110, 'h': 92}, {'kind': 'banner', 'x': 40}],
+     'actors': [{'sprite': 'shah', 'x': 360, 'id': 'shah', 'flip': True}, {'sprite': 'messenger', 'x': 120, 'id': 'env'}],
+     'lines': [
+         {'text': 'Chinggis Khan sends a caravan to Khwarazm, a rich state on the Silk Roads, as a sign that he wants trade and friendship.'},
+         {'text': 'The caravan is plundered and its men are slaughtered. Muhammad Shah scoffs at the demand for justice.',
+          'do': [{'at': 400, 'do': 'emote', 'who': 'shah', 'mark': '?'}, {'at': 1200, 'do': 'exit', 'who': 'env', 'side': 'left', 'dur': 1600}]},
+         {'text': 'That is a mistake. The Mongol armies turn west.', 'do': [{'at': 200, 'do': 'shake'}, {'at': 200, 'do': 'sfx', 'name': 'drum'}]},
+     ]},
+    {'bg': 'rift', 'time': 'dark', 'title': 'A rift opens', 'cut': 'flash',
+     'lines': [
+         {'text': 'A rift tears across the Mongol world. Ride from the steppe to the Silk Road and gather the time shards.'},
+         {'text': 'Something waits at the far end of the trade road. It travels in saddle bags, and it is not cargo.'},
+     ]},
+]

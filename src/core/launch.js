@@ -19,9 +19,9 @@ export async function startChapter(scene, meta, cls, opts = {}) {
   const story = opts.story !== false;
   const cfg = { mode: 'local', chapter, players, localPlayerId: 'p1', story };
   if (opts.hub) cfg.hub = opts.hub;
-  const first = story && chapter.world ? 'World' : 'Battle';
+  const first = story && chapter.world ? (chapter.world.scene || 'World') : 'Battle';
   // A saved journey skips the opening cutscene and resumes in the overworld.
-  const resume = first === 'World' && !!loadSave(chapter.id);
+  const resume = first !== 'Battle' && !!loadSave(chapter.id);
   const intro = !resume && story && chapter.cutscenes && chapter.cutscenes.intro;
   if (intro) scene.scene.start('Cutscene', { shots: intro, music: chapter.storyMusic, next: { key: first, data: cfg } });
   else scene.scene.start(first, cfg);

@@ -32,6 +32,12 @@
       "title": "Chapter 2: The Global System around 1200",
       "subtitle": "Sail the monsoon sea, from Song China to Mali",
       "file": "ch2-global-1200.json"
+    },
+    {
+      "id": "ch3-mongol-empire",
+      "title": "Chapter 3: The Mongol Empire",
+      "subtitle": "story mode",
+      "file": "ch3-mongol-empire.json"
     }
   ]
 }

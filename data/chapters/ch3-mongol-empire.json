@@ -1,0 +1,3893 @@
+{
+ "id": "ch3-mongol-empire",
+ "title": "Chapter 3: The Mongol Empire",
+ "boss": {
+  "name": "The Black Death",
+  "hp": 2000,
+  "sprite": "boss_plague"
+ },
+ "storyMusic": "caravan",
+ "vocab": [
+  {
+   "term": "kuriltai",
+   "definition": "Meeting of all Mongol chieftains that chose the supreme ruler"
+  },
+  {
+   "term": "khagan",
+   "definition": "Title of the supreme ruler of all the Mongol tribes"
+  },
+  {
+   "term": "tumen",
+   "definition": "Basic Mongol fighting unit, made up of 10,000 warriors"
+  },
+  {
+   "term": "Karakorum",
+   "definition": "Capital of the Mongol Empire under Chinggis Khan"
+  },
+  {
+   "term": "Golden Horde",
+   "definition": "Mongol khanate ruled by Batu, covering south-central Russia"
+  },
+  {
+   "term": "khanates",
+   "definition": "Four regional Mongol kingdoms formed after Chinggis died"
+  },
+  {
+   "term": "Tatars",
+   "definition": "Russian name for the Mongols, meaning people from hell"
+  },
+  {
+   "term": "Prester John",
+   "definition": "Mythical rich Christian king some Europeans hoped the khan was"
+  },
+  {
+   "term": "Mamluks",
+   "definition": "Slave dynasty of Egypt whose army stopped the Mongols in 1260"
+  },
+  {
+   "term": "Yuan",
+   "definition": "Chinese-language dynasty name Kubilai gave his Mongol regime"
+  },
+  {
+   "term": "shamanistic",
+   "definition": "Beliefs focused on nature spirits, followed by Chinggis Khan"
+  },
+  {
+   "term": "Black Death",
+   "definition": "Bubonic plague carried west by fleas on rats in saddle bags"
+  }
+ ],
+ "timeline": [
+  {
+   "year": 1182,
+   "event": "Temujin is taken prisoner"
+  },
+  {
+   "year": 1206,
+   "event": "Temujin is elected khagan"
+  },
+  {
+   "year": 1207,
+   "event": "Xi Xia becomes a Mongol vassal"
+  },
+  {
+   "year": 1218,
+   "event": "Mongol caravan slain in Khwarazm"
+  },
+  {
+   "year": 1227,
+   "event": "Death of Chinggis Khan"
+  },
+  {
+   "year": 1236,
+   "event": "Batu begins invading Russia"
+  },
+  {
+   "year": 1245,
+   "event": "The pope sends Piano Carpini"
+  },
+  {
+   "year": 1258,
+   "event": "Mongols destroy Baghdad"
+  },
+  {
+   "year": 1260,
+   "event": "Mamluks beat Mongols at Ain Jalut"
+  },
+  {
+   "year": 1271,
+   "event": "Kubilai names the Yuan dynasty"
+  },
+  {
+   "year": 1347,
+   "event": "Plague reaches Constantinople"
+  },
+  {
+   "year": 1405,
+   "event": "Death of Timur"
+  }
+ ],
+ "regions": [
+  {
+   "term": "Felt tents and ox wagons",
+   "region": "Steppe homeland"
+  },
+  {
+   "term": "Karakorum",
+   "region": "Steppe homeland"
+  },
+  {
+   "term": "Samarkand",
+   "region": "Khwarazm"
+  },
+  {
+   "term": "Gurganj floodgates",
+   "region": "Khwarazm"
+  },
+  {
+   "term": "Bukhara",
+   "region": "Khwarazm"
+  },
+  {
+   "term": "Kiev and Saint Sophia",
+   "region": "Russia"
+  },
+  {
+   "term": "Novgorod",
+   "region": "Russia"
+  },
+  {
+   "term": "Sarai on the Volga",
+   "region": "Russia"
+  },
+  {
+   "term": "Xi Xia",
+   "region": "China"
+  },
+  {
+   "term": "Jin empire",
+   "region": "China"
+  },
+  {
+   "term": "Yuan dynasty",
+   "region": "China"
+  },
+  {
+   "term": "Baghdad",
+   "region": "Middle East"
+  },
+  {
+   "term": "Ain Jalut",
+   "region": "Middle East"
+  }
+ ],
+ "causeEffect": [
+  {
+   "cause": "Muhammad Shah ignored demands over the slain caravan",
+   "effect": "The Mongols invaded Khwarazm and ruined its cities"
+  },
+  {
+   "cause": "A leader grew old and feeble or suffered reverses",
+   "effect": "His followers quickly abandoned him"
+  },
+  {
+   "cause": "Captured Chinese artisans worked for the Mongol armies",
+   "effect": "The Mongols gained battering rams, catapults and bamboo rockets"
+  },
+  {
+   "cause": "Muslim scholars refused to encourage resistance",
+   "effect": "The scholars were usually left unharmed"
+  },
+  {
+   "cause": "Frozen earth and rivers gave the horses good footing",
+   "effect": "The Mongols made the only successful winter invasions of Russia"
+  },
+  {
+   "cause": "The spring thaw turned the ground to treacherous mud",
+   "effect": "Batu's armies pulled back from Russia until the next winter"
+  },
+  {
+   "cause": "Kiev threw the Mongol envoys from its walls",
+   "effect": "The Mongols ruined Kiev and spared only Saint Sophia"
+  },
+  {
+   "cause": "Alexander Nevsky agreed to submit to Mongol demands",
+   "effect": "Novgorod was spared from destruction"
+  },
+  {
+   "cause": "Khagan Ogedei died at Karakorum",
+   "effect": "Batu withdrew and the conquest of Europe was never resumed"
+  },
+  {
+   "cause": "Berke threatened Hulegu and the Mamluks grew stronger",
+   "effect": "Hulegu settled for the kingdom he already ruled"
+  },
+  {
+   "cause": "The Mongols failed twice to conquer Japan",
+   "effect": "Japanese leaders gained new confidence in their own ways"
+  },
+  {
+   "cause": "Fleas rode on rats in Mongol saddle bags",
+   "effect": "The Black Death spread from Central Asia to the Black Sea and Europe"
+  }
+ ],
+ "cutscenes": {
+  "intro": [
+   {
+    "bg": "plain",
+    "time": "dawn",
+    "weather": "sand",
+    "title": "1206",
+    "sub": "The Mongolian steppe",
+    "cam": {
+     "from": [
+      150,
+      104,
+      1.25
+     ],
+     "to": [
+      300,
+      100,
+      1.25
+     ],
+     "dur": 11000
+    },
+    "props": [
+     {
+      "kind": "tent",
+      "x": 70
+     },
+     {
+      "kind": "tent",
+      "x": 390
+     },
+     {
+      "kind": "banner",
+      "x": 240
+     }
+    ],
+    "actors": [
+     {
+      "sprite": "chief",
+      "x": 150,
+      "id": "c1"
+     },
+     {
+      "sprite": "chief2",
+      "x": 190,
+      "id": "c2"
+     },
+     {
+      "sprite": "temujin",
+      "x": 250,
+      "id": "tem",
+      "flip": true
+     },
+     {
+      "sprite": "chief3",
+      "x": 300,
+      "id": "c3",
+      "flip": true
+     }
+    ],
+    "lines": [
+     {
+      "text": "On the grasslands of Central Asia, the Mongol clans live with their herds, their round felt tents and their tough little ponies."
+     },
+     {
+      "text": "Mongol boys and girls can ride as soon as they can walk. A warrior can ride for days, sleeping and eating in the saddle."
+     },
+     {
+      "text": "In 1206 the chieftains meet at a kuriltai. They choose Temujin as khagan, and he takes the name Chinggis Khan.",
+      "do": [
+       {
+        "at": 300,
+        "do": "hop",
+        "who": "c1"
+       },
+       {
+        "at": 500,
+        "do": "hop",
+        "who": "c2"
+       },
+       {
+        "at": 700,
+        "do": "hop",
+        "who": "c3"
+       },
+       {
+        "at": 900,
+        "do": "emote",
+        "who": "tem",
+        "mark": "!"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "bg": "walls",
+    "time": "smoke",
+    "weather": "embers",
+    "title": "1218",
+    "sub": "Khwarazm",
+    "cut": "wipe",
+    "cam": {
+     "from": [
+      160,
+      110,
+      1.15
+     ],
+     "to": [
+      250,
+      106,
+      1.0
+     ],
+     "dur": 6000
+    },
+    "props": [
+     {
+      "kind": "wall",
+      "x": 400,
+      "id": "wall",
+      "w": 110,
+      "h": 92
+     },
+     {
+      "kind": "banner",
+      "x": 40
+     }
+    ],
+    "actors": [
+     {
+      "sprite": "shah",
+      "x": 360,
+      "id": "shah",
+      "flip": true
+     },
+     {
+      "sprite": "messenger",
+      "x": 120,
+      "id": "env"
+     }
+    ],
+    "lines": [
+     {
+      "text": "Chinggis Khan sends a caravan to Khwarazm, a rich state on the Silk Roads, as a sign that he wants trade and friendship."
+     },
+     {
+      "text": "The caravan is plundered and its men are slaughtered. Muhammad Shah scoffs at the demand for justice.",
+      "do": [
+       {
+        "at": 400,
+        "do": "emote",
+        "who": "shah",
+        "mark": "?"
+       },
+       {
+        "at": 1200,
+        "do": "exit",
+        "who": "env",
+        "side": "left",
+        "dur": 1600
+       }
+      ]
+     },
+     {
+      "text": "That is a mistake. The Mongol armies turn west.",
+      "do": [
+       {
+        "at": 200,
+        "do": "shake"
+       },
+       {
+        "at": 200,
+        "do": "sfx",
+        "name": "drum"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "bg": "rift",
+    "time": "dark",
+    "title": "A rift opens",
+    "cut": "flash",
+    "lines": [
+     {
+      "text": "A rift tears across the Mongol world. Ride from the steppe to the Silk Road and gather the time shards."
+     },
+     {
+      "text": "Something waits at the far end of the trade road. It travels in saddle bags, and it is not cargo."
+     }
+    ]
+   }
+  ]
+ },
+ "world": {
+  "scene": "Ch3World",
+  "name": "The Mongol Empire",
+  "start": "steppe",
+  "shardsNeeded": 18,
+  "zoom": 1.5,
+  "music": "caravan",
+  "gateAt": "the western inn on the Silk Road",
+  "intro": "Find 18 time shards to open the rift. Start with Temujin on the big felt carpet south of the camp. Press J for your journal.",
+  "quests": [
+   {
+    "id": "kuriltai",
+    "title": "The Kuriltai of 1206",
+    "steps": [
+     {
+      "text": "Speak with Temujin by the big felt carpet",
+      "done": "tem_ask",
+      "at": {
+       "area": "steppe",
+       "ch": [
+        "t"
+       ]
+      }
+     },
+     {
+      "text": "Get a pony from the herd boy at the corral",
+      "done": "horse",
+      "at": {
+       "area": "steppe",
+       "ch": [
+        "b"
+       ]
+      }
+     },
+     {
+      "text": "Win over the river chief and the far chief",
+      "done": [
+       "chief2",
+       "chief3"
+      ],
+      "at": {
+       "area": "steppe",
+       "ch": [
+        "2",
+        "3"
+       ]
+      }
+     },
+     {
+      "text": "Get a bow from Jebe by the north ford",
+      "done": "bow",
+      "at": {
+       "area": "steppe",
+       "ch": [
+        "j"
+       ]
+      }
+     },
+     {
+      "text": "Ride (R) and shoot (F) three antelope across the river",
+      "done": "hunt>=3",
+      "at": {
+       "area": "steppe",
+       "ch": [
+        "g"
+       ]
+      }
+     },
+     {
+      "text": "Win over the chief of the hunters",
+      "done": "chief1",
+      "at": {
+       "area": "steppe",
+       "ch": [
+        "1"
+       ]
+      }
+     },
+     {
+      "text": "Face the elder at the kuriltai",
+      "done": "kuriltai",
+      "at": {
+       "area": "steppe",
+       "ch": [
+        "e"
+       ]
+      }
+     },
+     {
+      "text": "Speak with Chinggis Khan",
+      "done": "west",
+      "at": {
+       "area": "steppe",
+       "ch": [
+        "y"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "siege",
+    "title": "The Walls of Samarkand",
+    "start": "west",
+    "steps": [
+     {
+      "text": "Ride east to Khwarazm and find the commander",
+      "done": "siege_ask",
+      "at": {
+       "area": "khwarazm",
+       "ch": [
+        "n"
+       ]
+      }
+     },
+     {
+      "text": "Find the three Chinese artisans in the camp",
+      "done": [
+       "art1",
+       "art2",
+       "art3"
+      ],
+      "at": {
+       "area": "khwarazm",
+       "ch": [
+        "l",
+        "p",
+        "q"
+       ]
+      }
+     },
+     {
+      "text": "Bring them to the siege workshop",
+      "done": "rockets",
+      "at": {
+       "area": "khwarazm",
+       "ch": [
+        "f"
+       ]
+      }
+     },
+     {
+      "text": "Fire the catapult at the gate tower",
+      "done": "tower_down",
+      "at": {
+       "area": "khwarazm",
+       "ch": [
+        "x"
+       ]
+      }
+     },
+     {
+      "text": "Send in the battering ram from the workshop",
+      "done": "gate_open",
+      "at": {
+       "area": "khwarazm",
+       "ch": [
+        "f"
+       ]
+      }
+     },
+     {
+      "text": "Open both floodgates on the river",
+      "done": [
+       "fg1",
+       "fg2"
+      ],
+      "at": {
+       "area": "khwarazm",
+       "ch": [
+        "7",
+        "8"
+       ]
+      }
+     },
+     {
+      "text": "Report to the Mongol engineer by the bridge",
+      "done": "flood",
+      "at": {
+       "area": "khwarazm",
+       "ch": [
+        "9"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "court",
+    "title": "The Khan's Court",
+    "start": "flood",
+    "steps": [
+     {
+      "text": "Ride north to Karakorum and see Chinggis Khan",
+      "done": "adv_ask",
+      "at": {
+       "area": "karakorum",
+       "ch": [
+        "y"
+       ]
+      }
+     },
+     {
+      "text": "Find a Confucian scholar, a Muslim engineer and a Daoist",
+      "done": [
+       "adv_conf",
+       "adv_eng",
+       "adv_dao"
+      ],
+      "at": {
+       "area": "karakorum",
+       "ch": [
+        "q",
+        "e",
+        "d"
+       ]
+      }
+     },
+     {
+      "text": "Bring them to Chinggis Khan",
+      "done": "adv_done",
+      "at": {
+       "area": "karakorum",
+       "ch": [
+        "y"
+       ]
+      }
+     },
+     {
+      "text": "Help the policeman with the khan's law",
+      "done": "law",
+      "at": {
+       "area": "karakorum",
+       "ch": [
+        {
+         "ch": "g",
+         "if": [
+          "thief_on",
+          "!thief_caught"
+         ]
+        },
+        "p"
+       ]
+      }
+     },
+     {
+      "text": "Help the scribe check the new script",
+      "done": "script",
+      "at": {
+       "area": "karakorum",
+       "ch": [
+        "x"
+       ]
+      }
+     },
+     {
+      "text": "Speak with Chinggis Khan",
+      "done": "east",
+      "at": {
+       "area": "karakorum",
+       "ch": [
+        "y"
+       ]
+      }
+     },
+     {
+      "text": "Hear the messenger's news",
+      "done": "kh_dead",
+      "at": {
+       "area": "karakorum",
+       "ch": [
+        "m"
+       ]
+      }
+     },
+     {
+      "text": "Meet the new khagan",
+      "done": "ogedei",
+      "at": {
+       "area": "karakorum",
+       "ch": [
+        "o"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "winter",
+    "title": "The Winter War",
+    "start": "ogedei",
+    "steps": [
+     {
+      "text": "Ride west to Russia and find Batu",
+      "done": "batu1",
+      "at": {
+       "area": "rus",
+       "ch": [
+        "b"
+       ]
+      }
+     },
+     {
+      "text": "Cross the frozen river to Novgorod on horseback",
+      "done": "nevsky",
+      "at": {
+       "area": "rus",
+       "ch": [
+        "n"
+       ]
+      }
+     },
+     {
+      "text": "Report to Batu",
+      "done": "thaw",
+      "at": {
+       "area": "rus",
+       "ch": [
+        "b"
+       ]
+      }
+     },
+     {
+      "text": "Wait out the spring thaw with Batu",
+      "done": "kiev",
+      "at": {
+       "area": "rus",
+       "ch": [
+        "b"
+       ]
+      }
+     },
+     {
+      "text": "Visit Saint Sophia in Kiev",
+      "done": "sophia",
+      "at": {
+       "area": "rus",
+       "ch": [
+        "p"
+       ]
+      }
+     },
+     {
+      "text": "Carry the khan's demands to King Bela",
+      "done": "bela",
+      "at": {
+       "area": "rus",
+       "ch": [
+        "L"
+       ]
+      }
+     },
+     {
+      "text": "Hear the news from Karakorum",
+      "done": "ogedei_dead",
+      "at": {
+       "area": "rus",
+       "ch": [
+        "m"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "peace",
+    "title": "The Golden Platter",
+    "start": "ogedei_dead",
+    "steps": [
+     {
+      "text": "Find the merchant at the east end of the Silk Road",
+      "done": "platter_try",
+      "at": {
+       "area": "silk",
+       "ch": [
+        "m"
+       ]
+      }
+     },
+     {
+      "text": "Carry the golden platter to the western inn",
+      "done": "platter_done",
+      "at": {
+       "area": "silk",
+       "ch": [
+        {
+         "ch": "n",
+         "if": [
+          "platter_on"
+         ]
+        },
+        "m"
+       ]
+      }
+     },
+     {
+      "text": "Find out what is wrong with the sick cavalryman",
+      "done": "plague",
+      "at": {
+       "area": "silk",
+       "ch": [
+        "z"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "travel",
+    "title": "Travellers of the Road",
+    "start": "ogedei_dead",
+    "steps": [
+     {
+      "text": "Meet Kubilai, Marco Polo, Piano Carpini, Baibars and Ibn Battuta",
+      "done": [
+       "kubilai",
+       "polo",
+       "friar",
+       "baibars",
+       "battuta"
+      ],
+      "at": {
+       "area": "silk",
+       "ch": [
+        "D",
+        "p",
+        "f",
+        "B",
+        "b"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "rift",
+    "title": "Into the Rift",
+    "start": "plague",
+    "steps": [
+     {
+      "text": "Find more time shards (glowing scrolls and helpful people)",
+      "done": "shards>=18"
+     },
+     {
+      "text": "Enter the rift by the western inn",
+      "done": "never",
+      "at": {
+       "area": "silk",
+       "ch": [
+        "G"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "hunt",
+    "title": "Jebe's Question",
+    "start": "hunt>=3",
+    "steps": [
+     {
+      "text": "Answer Jebe's question by the north ford",
+      "done": "jebe_test",
+      "at": {
+       "area": "steppe",
+       "ch": [
+        "j"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "scholar",
+    "title": "The Scholar of Samarkand",
+    "start": "gate_open",
+    "steps": [
+     {
+      "text": "Find the scholar inside Samarkand",
+      "done": "scholar",
+      "at": {
+       "area": "khwarazm",
+       "ch": [
+        "s"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "areas": {
+   "steppe": {
+    "name": "The Mongolian steppe, 1206",
+    "sub": "Homeland of the Mongol clans",
+    "look": "steppe",
+    "map": [
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "MM...........M.MMMMM.::::....MMMMM....~~~............*..",
+     "MMMMMM......MMMMMMM:::::::.::.MMM:....~~~.............MM",
+     "MMMMMM......MMMMMMMM::::::.:::::::....~~~............M.M",
+     "MMMMMM.......MTXXM.::::::::::::::::...~~~.K.....K.w...MM",
+     "MM......TXX.......:::TXX::::::::::....~~~...............",
+     "MM..................:::::::TXX::::.....~~~.:....K.......",
+     "MM.......1..............::.::..........~~~:::g:.........",
+     "MM..WX...................:::.2.WX....::~~~::::::........",
+     "MM.............FFFFFFFFF.............::~~~.::.::........",
+     "MM.............F.......F...........j.:.~~~::::::........",
+     "MMM...TXX......F.......F....TXX...:::,,,,,::::::...g....",
+     "MMMM......m....F.......F.........::::,,,,,::::::........",
+     "MMM............FFFF.FFFF......o.:.:.::~~~..::::.........",
+     "MM..,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,:~~~:::.....K......",
+     "MM.................,@.............:::.~~~..............>",
+     "MM...............b.,.....TXX..........~~~...g..........>",
+     "MM.......TXX.......,.....:::::........~~~........K.....>",
+     "MM.................,....:::::::.......~~~..............>",
+     "MM.................,...:.:::::::..R...~~~...:::.....g...",
+     "MM.....h.........:.,::::::::.:.:.z.....~~~.:.:::.K......",
+     "MM..........WX..:.:t:::::::.::::.......~~~:.::::3.......",
+     "MM.MMM..........:.:,:::e:::::::........~~~.:::::........",
+     "MMMMMM......QaaaaaaaaaaaaaQ:.:.........~~~..:::.........",
+     "MMM.M........aaaaaayaaaaaa.............~~~.....g........",
+     "MM...........aaaaaaaaaaaaa.............~~~..............",
+     "MM..O........aa4a5aaaa6aaa...........,,,,,:.............",
+     "MMMMMM.......aaaaaaaaaaaaa...........,,,,,::::..........",
+     "MMMM.M.......aaaaaaaaaaaaa..........::~~~::w:::.........",
+     "MMMMMM.............,................::~~~::::::R........",
+     "MM.....K...........,................::~~~::::::.........",
+     "MM............K....,..........w.....::~~~:::..:.........",
+     "MM.*...............,................::~~~::::::......w..",
+     "MM...............K...................:~~~:::::..........",
+     "MM.....................................~~~:............."
+    ],
+    "npcs": {
+     "b": {
+      "name": "Herd boy",
+      "sprite": "herdboy",
+      "talk": [
+       {
+        "if": [
+         "!horse"
+        ],
+        "lines": [
+         "You walked here? On your own two feet? Out here even the babies ride.",
+         "Mongol boys and girls can ride as soon as they can walk. Take this pony. She is small and tough, like all of ours.",
+         "Press R to get on or off. Hold SHIFT to gallop, but watch her strength. A tired pony is a slow pony."
+        ],
+        "mark": true,
+        "do": {
+         "horse": 1,
+         "set": [
+          "met_boy"
+         ]
+        }
+       },
+       {
+        "if": [],
+        "lines": [
+         "Ride for days, eat in the saddle, sleep in the saddle. That is how the warriors do it.",
+         "If she gets tired, a relay post has fresh horses. The messengers swap horses there and keep going."
+        ]
+       }
+      ]
+     },
+     "m": {
+      "name": "Temujin's mother",
+      "sprite": "hoelun",
+      "wander": 1,
+      "talk": [
+       {
+        "if": [],
+        "lines": [
+         "My son was born in the 1170s into a small clan fighting to survive after the death of Kabul Khan.",
+         "His father was poisoned by agents of a rival group. Most chiefs would not follow a mere boy.",
+         "In 1182 he was taken prisoner and locked in a wooden collar. Then one night he escaped and came back to us.",
+         "Women here are heard in the tribal councils. So hear this: he will not lose again."
+        ]
+       }
+      ]
+     },
+     "o": {
+      "name": "Old herder",
+      "sprite": "herder",
+      "talk": [
+       {
+        "if": [],
+        "lines": [
+         "Kabul Khan was Temujin's great-grandfather. He led a Mongol alliance that beat an army sent by the Jin kingdom of North China.",
+         "Soon after, he fell ill and died. His successors could not hold the alliance together, and the Mongols fell on hard times.",
+         "Now everyone wants to ride with Temujin. Funny how a winner makes friends."
+        ]
+       }
+      ]
+     },
+     "h": {
+      "name": "Herder",
+      "sprite": "herder",
+      "talk": [
+       {
+        "if": [],
+        "lines": [
+         "Our tents are round and made of felt, from the wool of our sheep. Our boots come from sheep hides too.",
+         "When we move, the tents go up on enormous wagons. So heavy, it takes a whole team of oxen to pull one.",
+         "The ponies round up the herds, hunt and make war. The sheep mostly complain."
+        ]
+       }
+      ]
+     },
+     "z": {
+      "name": "Messenger",
+      "sprite": "messenger",
+      "talk": [
+       {
+        "if": [],
+        "lines": [
+         "I ride for the messenger force. We bandage our bodies tight so we can stay in the saddle for days.",
+         "At each post I switch to a fresh horse and keep going. Try it. Ride your pony past the red flag.",
+         "Scouts out on the hills send news with flags and signal fires. Nothing moves on the steppe without us knowing."
+        ]
+       }
+      ]
+     },
+     "t": {
+      "name": "Temujin",
+      "sprite": "temujin",
+      "if": [
+       "!kuriltai"
+      ],
+      "talk": [
+       {
+        "if": [
+         "!tem_ask"
+        ],
+        "lines": [
+         "You are the stranger who fell out of the sky? Good. I need someone fast.",
+         "I have beaten my rivals. Now the chiefs must meet at a kuriltai, a meeting of all the Mongol chieftains, to choose one supreme ruler.",
+         "Three chiefs still sit in their tents and wait to see who is strongest. Ride out and bring them here.",
+         "Get a horse from the herd boy by the corral first. Nobody follows a man on foot."
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "tem_ask"
+         ]
+        }
+       },
+       {
+        "if": [
+         "chief1",
+         "chief2",
+         "chief3"
+        ],
+        "lines": [
+         "They came. Now the elder will test whether you are worth following. Speak to him."
+        ]
+       },
+       {
+        "if": [],
+        "lines": [
+         "Bring me the three chiefs. A strong leader gathers allies. A weak one gets left behind."
+        ]
+       }
+      ]
+     },
+     "e": {
+      "name": "Kuriltai elder",
+      "sprite": "shaman",
+      "if": [
+       "!kuriltai"
+      ],
+      "talk": [
+       {
+        "if": [
+         "chief1",
+         "chief2",
+         "chief3",
+         "!kuriltai"
+        ],
+        "lines": [
+         "All the chiefs are here. Before we raise anyone up, I will test the one who brought them.",
+         "Get these wrong and the chiefs will ride home. They follow strength, not good manners."
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "mixed",
+         "count": 2,
+         "win": {
+          "lines": [
+           "The chiefs bang their cups. It is decided.",
+           "In 1206, at this kuriltai, Temujin is renamed Chinggis Khan and elected khagan, supreme ruler of the Mongol tribes."
+          ],
+          "do": {
+           "set": [
+            "kuriltai"
+           ],
+           "shards": 1,
+           "fx": 1,
+           "note": "In 1206, at a kuriltai (a meeting of all Mongol chieftains), Temujin was renamed Chinggis Khan and elected khagan, supreme ruler of the Mongol tribes."
+          }
+         },
+         "lose": {
+          "lines": [
+           "The chiefs look at each other. One of them shrugs, climbs on his horse and leaves.",
+           "If a leader looks weak, his followers abandon him and feel no remorse. Go and win that chief back."
+          ],
+          "do": {
+           "leave": [
+            "chief1",
+            "chief2",
+            "chief3"
+           ]
+          }
+         }
+        }
+       },
+       {
+        "if": [],
+        "lines": [
+         "When all three chiefs stand here, come and see me."
+        ]
+       }
+      ]
+     },
+     "y": {
+      "name": "Chinggis Khan",
+      "sprite": "chinggis",
+      "if": [
+       "kuriltai"
+      ],
+      "talk": [
+       {
+        "if": [
+         "!west"
+        ],
+        "lines": [
+         "Khagan. Hm. It suits me.",
+         "Now the quarrels between clans end. Loyalty goes to the khagan, and our energy goes into conquest and tribute.",
+         "Our army is split into tumens of 10,000 warriors. Heavy cavalry with lances and some metal armor. Light cavalry with the bow.",
+         "Next I go after Xi Xia and the Jin empire in North China. But first, a matter in the west.",
+         "I sent a caravan to Khwarazm to open trade. Its men were slaughtered. The shah laughed at me. Ride to the river crossing in the east when you are ready."
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "west"
+         ]
+        }
+       },
+       {
+        "if": [],
+        "lines": [
+         "Khwarazm is through the east, past the river. Our armies are already there."
+        ]
+       }
+      ]
+     },
+     "1": {
+      "name": "Chief of the hunters",
+      "sprite": "chief",
+      "if": [
+       "!chief1",
+       "!kuriltai"
+      ],
+      "talk": [
+       {
+        "if": [
+         "tem_ask",
+         "hunt>=3"
+        ],
+        "lines": [
+         "Three antelope, shot from the saddle. You have courage.",
+         "Answer me one thing, and I ride with you."
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "cause",
+         "count": 1,
+         "win": {
+          "lines": [
+           "Good. My clan follows."
+          ],
+          "do": {
+           "set": [
+            "chief1"
+           ]
+          }
+         },
+         "lose": {
+          "lines": [
+           "No. Think again, then ask me again."
+          ]
+         }
+        }
+       },
+       {
+        "if": [
+         "tem_ask"
+        ],
+        "lines": [
+         "Courage in battle shows first in the hunt. Go to Jebe by the river. Bring down three antelope with your bow, then come back."
+        ]
+       },
+       {
+        "if": [],
+        "lines": [
+         "Who are you? Go away, I am counting my sheep."
+        ]
+       }
+      ]
+     },
+     "2": {
+      "name": "Chief of the river clans",
+      "sprite": "chief2",
+      "if": [
+       "!chief2",
+       "!kuriltai"
+      ],
+      "talk": [
+       {
+        "if": [
+         "tem_ask"
+        ],
+        "lines": [
+         "Temujin wants my clan? Everyone wants my clan.",
+         "Show me you know where the world is. Then we talk."
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "region",
+         "count": 1,
+         "win": {
+          "lines": [
+           "Fine. My riders are yours."
+          ],
+          "do": {
+           "set": [
+            "chief2"
+           ]
+          }
+         },
+         "lose": {
+          "lines": [
+           "Ha. You would get lost in your own tent."
+          ]
+         }
+        }
+       },
+       {
+        "if": [],
+        "lines": [
+         "Busy. Very busy. Lying down is hard work."
+        ]
+       }
+      ]
+     },
+     "3": {
+      "name": "Chief of the far camps",
+      "sprite": "chief3",
+      "if": [
+       "!chief3",
+       "!kuriltai"
+      ],
+      "talk": [
+       {
+        "if": [
+         "tem_ask"
+        ],
+        "lines": [
+         "You rode all the way out here? On that pony? Brave or silly.",
+         "Prove you are not silly."
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "vocab",
+         "count": 1,
+         "win": {
+          "lines": [
+           "Brave, then. I come."
+          ],
+          "do": {
+           "set": [
+            "chief3"
+           ]
+          }
+         },
+         "lose": {
+          "lines": [
+           "Silly, then. Try again."
+          ]
+         }
+        }
+       },
+       {
+        "if": [],
+        "lines": [
+         "The raiders out here steal horses. Keep yours close."
+        ]
+       }
+      ]
+     },
+     "4": {
+      "name": "Chief",
+      "sprite": "chief",
+      "if": [
+       "kuriltai"
+      ],
+      "still": 1,
+      "talk": [
+       {
+        "if": [],
+        "lines": [
+         "Chinggis Khan! Chinggis Khan!"
+        ]
+       }
+      ]
+     },
+     "5": {
+      "name": "Chief",
+      "sprite": "chief2",
+      "if": [
+       "kuriltai"
+      ],
+      "still": 1,
+      "talk": [
+       {
+        "if": [],
+        "lines": [
+         "Chinggis Khan! Chinggis Khan!"
+        ]
+       }
+      ]
+     },
+     "6": {
+      "name": "Chief",
+      "sprite": "chief3",
+      "if": [
+       "kuriltai"
+      ],
+      "still": 1,
+      "talk": [
+       {
+        "if": [],
+        "lines": [
+         "Chinggis Khan! Chinggis Khan!"
+        ]
+       }
+      ]
+     },
+     "j": {
+      "name": "Jebe the Arrow",
+      "sprite": "jebe",
+      "talk": [
+       {
+        "if": [
+         "horse",
+         "!bow"
+        ],
+        "lines": [
+         "They call me Jebe, the Arrow. When my troops broke and ran, I stood my ground and shot Temujin's horse out from under him.",
+         "Instead of killing me, he gave me a high post. He likes brave enemies.",
+         "Here, take a short bow. A Mongol warrior can fire a whole quiver without breaking his horse's stride.",
+         "Ride with R, then press F to shoot the way you are facing. The antelope are across the river."
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "bow"
+         ]
+        }
+       },
+       {
+        "if": [
+         "!horse"
+        ],
+        "lines": [
+         "A bow is no use to someone without a horse. See the herd boy."
+        ]
+       },
+       {
+        "if": [
+         "hunt>=3",
+         "!jebe_test"
+        ],
+        "lines": [
+         "You hit three on the run! Now one question, like a real officer."
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "vocab",
+         "count": 1,
+         "win": {
+          "lines": [
+           "Ha! The khan will want you."
+          ],
+          "do": {
+           "set": [
+            "jebe_test"
+           ],
+           "shards": 1,
+           "note": "Jebe, nicknamed the Arrow, won Chinggis Khan's favor by standing his ground after his troops were routed and shooting the khan's horse out from under him."
+          }
+         },
+         "lose": {
+          "lines": [
+           "Wrong. Even I miss sometimes. Not often."
+          ]
+         }
+        }
+       },
+       {
+        "if": [],
+        "lines": [
+         "Shoot from the saddle. Standing still is for sheep."
+        ]
+       }
+      ]
+     }
+    },
+    "exits": {
+     ">": {
+      "to": "khwarazm",
+      "at": "<",
+      "if": [
+       "west"
+      ],
+      "name": "The east road",
+      "locked": "The east road leads to war. Speak with Temujin first, and help him become khagan.",
+      "travel": "Twelve years pass.\n\nKhwarazm, Central Asia. 1220.\nThe Mongol armies have come for the shah."
+     }
+    },
+    "ambient": "dust",
+    "clouds": true,
+    "birds": {
+     "sprite": "pigeon",
+     "n": 2
+    },
+    "scrolls": [
+     "Mongol leaders were elected by the free men of the group. Women had influence in the family and the right to be heard in tribal councils, but men held the leading positions.",
+     "Mongol warriors used lances, hatchets and iron maces, but their deadliest weapon was the short bow. They could hit enemy soldiers 350 yards away."
+    ],
+    "runner": {
+     "sprite": "game",
+     "name": "Antelope",
+     "if": [
+      "bow"
+     ],
+     "speed": 104,
+     "flee": 80,
+     "catch": "arrow",
+     "caught": "Good shot!",
+     "do": {
+      "add": {
+       "hunt": 1
+      }
+     }
+    },
+    "enemy": {
+     "sprite": "raider",
+     "name": "A rival raider",
+     "chase": 70,
+     "speed": 40,
+     "scared": "Raider scared off!",
+     "beaten": "Raider driven off!"
+    },
+    "followers": [
+     {
+      "sprite": "chief",
+      "if": [
+       "chief1",
+       "!kuriltai"
+      ],
+      "rides": true,
+      "coat": "black"
+     },
+     {
+      "sprite": "chief2",
+      "if": [
+       "chief2",
+       "!kuriltai"
+      ],
+      "rides": true,
+      "coat": "dun"
+     },
+     {
+      "sprite": "chief3",
+      "if": [
+       "chief3",
+       "!kuriltai"
+      ],
+      "rides": true,
+      "coat": "grey"
+     }
+    ],
+    "walkers": [
+     {
+      "sprite": "sheep",
+      "path": [
+       [
+        17,
+        11
+       ],
+       [
+        22,
+        12
+       ],
+       [
+        18,
+        13
+       ]
+      ],
+      "speed": 8,
+      "pause": 2400
+     },
+     {
+      "sprite": "sheep",
+      "path": [
+       [
+        21,
+        11
+       ],
+       [
+        17,
+        12
+       ]
+      ],
+      "speed": 7,
+      "pause": 3000
+     },
+     {
+      "sprite": "goat",
+      "path": [
+       [
+        16,
+        12
+       ],
+       [
+        21,
+        13
+       ],
+       [
+        20,
+        11
+       ]
+      ],
+      "speed": 9,
+      "pause": 2000
+     },
+     {
+      "sprite": "ox",
+      "path": [
+       [
+        5,
+        25
+       ],
+       [
+        10,
+        31
+       ],
+       [
+        3,
+        31
+       ]
+      ],
+      "speed": 6,
+      "pause": 3000
+     },
+     {
+      "sprite": "sheep",
+      "path": [
+       [
+        26,
+        30
+       ],
+       [
+        32,
+        33
+       ],
+       [
+        27,
+        33
+       ]
+      ],
+      "speed": 8,
+      "pause": 2600
+     },
+     {
+      "sprite": "herder",
+      "path": [
+       [
+        11,
+        16
+       ],
+       [
+        26,
+        16
+       ]
+      ],
+      "speed": 16,
+      "pause": 1500
+     }
+    ]
+   },
+   "khwarazm": {
+    "name": "Khwarazm, 1220",
+    "sub": "Samarkand, and Gurganj across the river",
+    "look": "khwarazm",
+    "map": [
+     "MMMMMMM^^^^MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM~~~MMMMMMMMM",
+     "MMMMMM:::::MM:::::::::::::::::::::::::::::::::~~~,,,,,,,,,",
+     ":M::M::::::M::::::::::::HHHHHHHHHHHHHHHHHHHHHH~~~,,,,,,,,,",
+     ":::::::::TXX::::::::::::H____________________H~~~,,,,,,,,,",
+     ":::TXX::::::::::O:::::::H____________________H~~~,,HHH,HH,",
+     "::::::::::::::::::::::::H__HHHH__HHHHH_______H~~~,,HHH,HH,",
+     "::::::::.......::::q::::H__HHHH__HHHHH_______H~~~,,HHH,HH,",
+     ":::::::...:.....::::::::H__HHHH__HHHHH_______H~~~,,,,,,HH,",
+     "...:::..:...TXX..:::::::H____________________7~E~,,,,,,,,,",
+     "...:::...........:::::::Q________________d___H~~~,,,,,,,,,",
+     "...:TXX..........::::w::H____________________H~~~,,HHHH,,,",
+     "....:::.........::::::::H__HHHH______________H~~~,,HHHH,,,",
+     "..::::::.:....:WX:::::::H__HHHH______________H~~~,,HHHH,,,",
+     ":::::::::::::::::::::.w.H__HHHH___N_N_N_N____H~~~,,,,,,,,,",
+     "::::::::::::::::::......H____________________H~~~,,,,,,,,,",
+     ":::::l:....:::::::...r..H_____________________,,,,,,,,,,,,",
+     "::::::..:....:::::...:..Q__________________9__,,,,,,,,,,,,",
+     "<::::......n..::::::....H______s_____________H~~~,,,,,,,,,",
+     "<::::.@.......:::::x::::J____________________H~~~,,,,,,,,,",
+     "<::::...:.....::::::::::H_________N_N_N______H~~~,,,,,,,,,",
+     "<:::::...........f::::::H____________________H~~~,,HHH,,,,",
+     ":::::::............:::::H____________________H~~~,,HHH,,,,",
+     "::::::::::..........::::H__HHHH______________H~~~,,HHH,HH,",
+     ":::.....:...........::::H__HHHH________v_____H~~~,,,,,,HH,",
+     "::....WX............::w:H__HHHH__HHHH________H~~~,,,,,,HH,",
+     ":....:...............:::H__HHHH__HHHH________8~E~,,,,,,,,,",
+     ":...:....:::......w..:::H________HHHH________H~~~,,,,,,,,,",
+     ":.........::::...:..::::Q____________________H~~~,,,,,,,,,",
+     "::.:.....:::::p.....::::H____________________H~~~,,HHHH,,,",
+     ":::....:::::::::::::::::H__HHHHHH_____HHHH___H~~~,,HHHH,,,",
+     ":::TXX::.....:::::::w:::H__HHHHHH_____HHHH___H~~~,,HHHH,,,",
+     ":::::::..:....::::::::::H__HHHHHH_____HHHH_z_H~~~,,,,,,,,,",
+     ":::::::...TXX.::::::::::H____________________H~~~,,,,,,,,,",
+     "::::::::......::::::::::H____________________H~~~,,,,,,,,,",
+     "::::::::.....:::::::::::H____________________H~~~,,,,,,,,,",
+     "::::::::::::::::::::::::HHHHHHHHHHHHHHHHHHHHHH~~~,,,,,,,,,",
+     "::*:::::::::::::::::::::::::::::::::::::::::::~~~,,,,,,,*,",
+     "::::::::::::::::::::::::::::::::::::::::::::::~~~:::::::::"
+    ],
+    "npcs": {
+     "n": {
+      "name": "Tumen commander",
+      "sprite": "chief3",
+      "talk": [
+       {
+        "if": [
+         "!siege_ask"
+        ],
+        "lines": [
+         "You are the rider from the kuriltai? Good timing.",
+         "The shah of Khwarazm ignored our demands after the caravan was destroyed. That was a declaration of war.",
+         "He was frozen with fear at first, and then he ran. His people are left to fend for themselves behind these walls.",
+         "In North China we met big walled cities for the first time. Captured Chinese artisans built siege weapons for us. Three of them are in this camp.",
+         "Find all three. They will build what we need."
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "siege_ask"
+         ]
+        }
+       },
+       {
+        "if": [
+         "tower_down",
+         "gate_open",
+         "!city_talk"
+        ],
+        "lines": [
+         "The gate is down. Towns that surrender are usually spared and pay tribute. Towns that fight are usually sacked.",
+         "Go in. Find the scholars who would not stir up resistance. The khan wants useful people kept alive."
+        ],
+        "do": {
+         "set": [
+          "city_talk"
+         ]
+        }
+       },
+       {
+        "if": [],
+        "lines": [
+         "Bukhara fell early this year after its Turkish garrison was wiped out. Samarkand is next."
+        ]
+       }
+      ]
+     },
+     "l": {
+      "name": "Chinese artisan",
+      "sprite": "artisan",
+      "if": [
+       "!art1"
+      ],
+      "wander": 1,
+      "talk": [
+       {
+        "if": [
+         "siege_ask"
+        ],
+        "lines": [
+         "I was a craftsman in North China. Now I build for the Mongols. Life is strange.",
+         "Answer my question and I will come to the workshop."
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "vocab",
+         "count": 1,
+         "win": {
+          "lines": [
+           "Very well. Lead the way."
+          ],
+          "do": {
+           "set": [
+            "art1"
+           ]
+          }
+         },
+         "lose": {
+          "lines": [
+           "No. I will wait for someone who listens."
+          ]
+         }
+        }
+       },
+       {
+        "if": [],
+        "lines": [
+         "I was a craftsman in North China. Now I build for the Mongols. Life is strange."
+        ]
+       }
+      ]
+     },
+     "p": {
+      "name": "Chinese carpenter",
+      "sprite": "artisan2",
+      "if": [
+       "!art2"
+      ],
+      "wander": 1,
+      "talk": [
+       {
+        "if": [
+         "siege_ask"
+        ],
+        "lines": [
+         "A ram, you say? I can build a ram. I can build a very good ram.",
+         "Answer my question and I will come to the workshop."
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "cause",
+         "count": 1,
+         "win": {
+          "lines": [
+           "Very well. Lead the way."
+          ],
+          "do": {
+           "set": [
+            "art2"
+           ]
+          }
+         },
+         "lose": {
+          "lines": [
+           "No. I will wait for someone who listens."
+          ]
+         }
+        }
+       },
+       {
+        "if": [],
+        "lines": [
+         "A ram, you say? I can build a ram. I can build a very good ram."
+        ]
+       }
+      ]
+     },
+     "q": {
+      "name": "Chinese engineer",
+      "sprite": "artisan3",
+      "if": [
+       "!art3"
+      ],
+      "wander": 1,
+      "talk": [
+       {
+        "if": [
+         "siege_ask"
+        ],
+        "lines": [
+         "Rockets are only bamboo, powder and a lot of hope. Mostly powder.",
+         "Answer my question and I will come to the workshop."
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "timeline",
+         "count": 1,
+         "win": {
+          "lines": [
+           "Very well. Lead the way."
+          ],
+          "do": {
+           "set": [
+            "art3"
+           ]
+          }
+         },
+         "lose": {
+          "lines": [
+           "No. I will wait for someone who listens."
+          ]
+         }
+        }
+       },
+       {
+        "if": [],
+        "lines": [
+         "Rockets are only bamboo, powder and a lot of hope. Mostly powder."
+        ]
+       }
+      ]
+     },
+     "f": {
+      "name": "Siege workshop",
+      "sprite": "artisan",
+      "talk": [
+       {
+        "if": [
+         "art1",
+         "art2",
+         "art3",
+         "!rockets"
+        ],
+        "lines": [
+         "All three of us! Then we start with bamboo rockets. They spread fire and fear.",
+         "Stand back."
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "rockets"
+         ],
+         "rout": 1,
+         "fx": 1
+        }
+       },
+       {
+        "if": [
+         "rockets",
+         "!tower_down"
+        ],
+        "lines": [
+         "The defenders ran. Now the catapult. Knock down the tower by the gate, or its archers will shoot the ram crew.",
+         "Talk to the catapult to fire it. Three hits should do it."
+        ],
+        "mark": true
+       },
+       {
+        "if": [
+         "tower_down",
+         "!gate_open"
+        ],
+        "lines": [
+         "The tower is down. Now the battering ram!"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "gate_open"
+         ],
+         "fx": 1
+        }
+       },
+       {
+        "if": [
+         "gate_open"
+        ],
+        "lines": [
+         "Battering rams, catapults that throw rocks and exploding balls, and bamboo rockets. That is our whole show."
+        ]
+       },
+       {
+        "if": [],
+        "lines": [
+         "A workshop without workers. Find the three Chinese artisans in the camp."
+        ]
+       }
+      ]
+     },
+     "x": {
+      "name": "Catapult",
+      "sprite": "catapult",
+      "still": 1,
+      "talk": [
+       {
+        "if": [
+         "rockets",
+         "!tower_down"
+        ],
+        "lines": [
+         "Aim for the tower beside the gate."
+        ],
+        "do": {
+         "catapult": {
+          "target": [
+           24,
+           16
+          ],
+          "counter": "hits",
+          "need": 3,
+          "after": {
+           "set": [
+            "tower_down"
+           ],
+           "shards": 1,
+           "fx": 1,
+           "note": "With help from captured Chinese artisans, the Mongols built battering rams, catapults that hurled rocks and explosive balls, and bamboo rockets."
+          }
+         }
+        }
+       },
+       {
+        "if": [],
+        "lines": [
+         "A catapult. It throws rocks and exploding balls. Not toys."
+        ]
+       }
+      ]
+     },
+     "r": {
+      "name": "Battering ram",
+      "sprite": "ram",
+      "still": 1,
+      "if": [
+       "!gate_open"
+      ],
+      "talk": [
+       {
+        "if": [],
+        "lines": [
+         "A ram on wheels. It needs the tower down first."
+        ]
+       }
+      ]
+     },
+     "s": {
+      "name": "Muslim scholar",
+      "sprite": "khw_scholar",
+      "talk": [
+       {
+        "if": [
+         "!scholar"
+        ],
+        "lines": [
+         "Peace. I told the people not to fight. I did not stir anyone up.",
+         "Where the scholars and mosque attendants refused to encourage resistance, the Mongols usually left them alone. I am counting on that.",
+         "Test me if you must."
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "mixed",
+         "count": 1,
+         "win": {
+          "lines": [
+           "You see? A scholar is more useful alive."
+          ],
+          "do": {
+           "set": [
+            "scholar"
+           ],
+           "shards": 1,
+           "note": "In Samarkand and other cities, Muslim scholars and mosque attendants who refused to encourage resistance were usually left unharmed."
+          }
+         },
+         "lose": {
+          "lines": [
+           "Hm. Even scholars get it wrong. Ask again."
+          ]
+         }
+        }
+       },
+       {
+        "if": [],
+        "lines": [
+         "The Mongols often spared famous scholars, and used them as advisors."
+        ]
+       }
+      ]
+     },
+     "v": {
+      "name": "Weaver",
+      "sprite": "khw_weaver",
+      "talk": [
+       {
+        "if": [],
+        "lines": [
+         "The soldiers took one look at my cloth and wrote my name on a list. Skilled artisans are spared, by the thousands.",
+         "Some of us are being sent to the Mongol capital at Karakorum. Others will carry their skills all over the empire.",
+         "I have never been to Karakorum. I hear the palace is a tent. A very nice tent."
+        ]
+       }
+      ]
+     },
+     "d": {
+      "name": "Merchant of Samarkand",
+      "sprite": "merchant3",
+      "talk": [
+       {
+        "if": [],
+        "lines": [
+         "Khwarazm sits on the Silk Roads. Trade made us rich. Bukhara, Samarkand, the finest cities in the world.",
+         "And the shah? He scoffed at the khan. Now look at us."
+        ]
+       }
+      ]
+     },
+     "z": {
+      "name": "Muhammad Shah",
+      "sprite": "shah",
+      "if": [
+       "!shah_gone"
+      ],
+      "talk": [
+       {
+        "if": [],
+        "lines": [
+         "I am not running away. I am advancing in the other direction.",
+         "Yes I ignored the khan. It seemed a good idea at the time.",
+         "Excuse me. I hear there is a lovely island in the Caspian Sea."
+        ],
+        "do": {
+         "set": [
+          "shah_gone"
+         ],
+         "note": "Muhammad Shah fled across his empire. Within two years his kingdom was in Mongol hands, and he died on a desolate island in the Caspian Sea."
+        }
+       }
+      ]
+     },
+     "7": {
+      "name": "North floodgate",
+      "sprite": "lever",
+      "still": 1,
+      "talk": [
+       {
+        "if": [
+         "gate_open",
+         "!fg1"
+        ],
+        "lines": [
+         "A wheel that opens the floodgate. It is stiff. Answer to put your back into it."
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "cause",
+         "count": 1,
+         "win": {
+          "lines": [
+           "The gate creaks open."
+          ],
+          "do": {
+           "set": [
+            "fg1"
+           ]
+          }
+         },
+         "lose": {
+          "lines": [
+           "It does not budge."
+          ]
+         }
+        }
+       },
+       {
+        "if": [
+         "fg1"
+        ],
+        "lines": [
+         "Open."
+        ]
+       },
+       {
+        "if": [],
+        "lines": [
+         "A floodgate on the river beside Gurganj."
+        ]
+       }
+      ]
+     },
+     "8": {
+      "name": "South floodgate",
+      "sprite": "lever",
+      "still": 1,
+      "talk": [
+       {
+        "if": [
+         "gate_open",
+         "!fg2"
+        ],
+        "lines": [
+         "The second floodgate. The wheel is rusty."
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "region",
+         "count": 1,
+         "win": {
+          "lines": [
+           "It turns. Water roars."
+          ],
+          "do": {
+           "set": [
+            "fg2"
+           ]
+          }
+         },
+         "lose": {
+          "lines": [
+           "It does not budge."
+          ]
+         }
+        }
+       },
+       {
+        "if": [
+         "fg2"
+        ],
+        "lines": [
+         "Open."
+        ]
+       },
+       {
+        "if": [],
+        "lines": [
+         "A floodgate on the river beside Gurganj."
+        ]
+       }
+      ]
+     },
+     "9": {
+      "name": "Mongol engineer",
+      "sprite": "scout",
+      "talk": [
+       {
+        "if": [
+         "fg1",
+         "fg2",
+         "!flood"
+        ],
+        "lines": [
+         "Both gates are open. Gurganj, the old capital of Khwarazm, will be drowned by its own river.",
+         "The khan's revenge for the caravan is terrible. Death and ruin on a huge scale, all from one shah's arrogance."
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "flood"
+         ],
+         "shards": 1,
+         "fx": 1,
+         "note": "The Mongols flooded Gurganj, the former capital of Khwarazm, by opening the floodgates of a nearby river."
+        }
+       },
+       {
+        "if": [
+         "flood"
+        ],
+        "lines": [
+         "Khwarazm is finished. The road north goes back to Karakorum. The khan wants you there."
+        ]
+       },
+       {
+        "if": [
+         "gate_open"
+        ],
+        "lines": [
+         "Open the two floodgates on the river, north and south."
+        ]
+       },
+       {
+        "if": [],
+        "lines": [
+         "Gurganj is over the river. Not yet."
+        ]
+       }
+      ]
+     }
+    },
+    "exits": {
+     "<": {
+      "to": "steppe",
+      "at": ">",
+      "name": "The road home"
+     },
+     "^": {
+      "to": "karakorum",
+      "at": "v",
+      "if": [
+       "flood"
+      ],
+      "name": "The north road",
+      "locked": "The commander wants Khwarazm finished first. Help with the siege.",
+      "travel": "The artisans of Khwarazm travel east with you.\n\nKarakorum, capital of the Mongol Empire. 1220s."
+     }
+    },
+    "changes": [
+     {
+      "if": [
+       "tower_down"
+      ],
+      "tiles": [
+       [
+        24,
+        16,
+        "U"
+       ]
+      ]
+     },
+     {
+      "if": [
+       "gate_open"
+      ],
+      "tiles": [
+       [
+        24,
+        18,
+        "Z"
+       ]
+      ]
+     },
+     {
+      "if": [
+       "flood"
+      ],
+      "rects": [
+       [
+        49,
+        1,
+        9,
+        36,
+        "~"
+       ]
+      ]
+     }
+    ],
+    "ambient": "smoke",
+    "props": {
+     "U": {
+      "sprite": "rubble",
+      "solid": true
+     },
+     "Z": {
+      "sprite": "gate_broken"
+     }
+    },
+    "scrolls": [
+     "Bamian, where Chinggis Khan's much-loved grandson was killed by a defender's arrow, was wiped out and given the name \"accursed city\".",
+     "The Mongols' victories over Khwarazm let Chinggis Khan bring tens of thousands of Turkic horsemen into his armies."
+    ],
+    "enemy": {
+     "sprite": "defender",
+     "name": "A city defender",
+     "chase": 64,
+     "speed": 36,
+     "scared": "Defender falls back!",
+     "beaten": "Defender gives up!"
+    },
+    "followers": [
+     {
+      "sprite": "artisan",
+      "if": [
+       "art1",
+       "!rockets"
+      ],
+      "rides": true,
+      "coat": "grey"
+     },
+     {
+      "sprite": "artisan2",
+      "if": [
+       "art2",
+       "!rockets"
+      ],
+      "rides": true,
+      "coat": "dun"
+     },
+     {
+      "sprite": "artisan3",
+      "if": [
+       "art3",
+       "!rockets"
+      ],
+      "rides": true,
+      "coat": "bay"
+     }
+    ],
+    "walkers": [
+     {
+      "sprite": "camel",
+      "path": [
+       [
+        30,
+        15
+       ],
+       [
+        43,
+        15
+       ]
+      ],
+      "speed": 12,
+      "pause": 2000
+     },
+     {
+      "sprite": "khw_weaver",
+      "path": [
+       [
+        26,
+        20
+       ],
+       [
+        32,
+        20
+       ],
+       [
+        32,
+        27
+       ]
+      ],
+      "speed": 14,
+      "pause": 1800
+     },
+     {
+      "sprite": "ox",
+      "path": [
+       [
+        8,
+        22
+       ],
+       [
+        14,
+        22
+       ]
+      ],
+      "speed": 6,
+      "pause": 3000
+     }
+    ]
+   },
+   "karakorum": {
+    "name": "Karakorum, 1220s",
+    "sub": "Capital of the Mongol Empire",
+    "look": "karakorum",
+    "map": [
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "M...........MMMM............M.......................",
+     "MM..........MMM............MMM..................O...",
+     "M...........MMM.............M.......................",
+     "....TXX...............................TXX...........",
+     "..........TXX..........XXXXXXX......................",
+     ".......................XXXXXXX..............TXX.....",
+     ".......................XXXXXXX......................",
+     ".......................XXXYXXX..............:.:::...",
+     "................____________________::::...:::::::..",
+     "..............s.__________y_________:::::::::::::::.",
+     "...:::..........____________________::::.:::::.:::..",
+     "..:::::................o____..FFFFFF.:::..:.::::::.:",
+     "..::::::................____..F...:F::.::::....:::.:",
+     "..:::.:...........WX....____..F....F:::.::....R:::::",
+     "...:::..N.N.N.N.........____..FF_FFFN:N:N......:::::",
+     "........................____....................::::",
+     "<...____________________________________________....",
+     "<...____________________________________________....",
+     "<...____________________________________________....",
+     "........q.:.:.:.........____............e...........",
+     "...........:::..........____........................",
+     ".....................R..__m_.....p.............w....",
+     "....TXX.................____...........TXX..........",
+     "..................x.....____........................",
+     "........................____..h.....................",
+     "...........TXX..........____........................",
+     "........................____................TXX.....",
+     "........................____........................",
+     "........................____...TXX..................",
+     "................TXX.....____...:.::.................",
+     "......w.................____.:::::::..........d.....",
+     "........................____::::::::w...............",
+     "........................__@_:.::..:::....g..........",
+     "..*.....................____::::.::::...............",
+     "........................vvvv.::::.::................"
+    ],
+    "npcs": {
+     "y": {
+      "name": "Chinggis Khan",
+      "sprite": "chinggis",
+      "if": [
+       "!east"
+      ],
+      "talk": [
+       {
+        "if": [
+         "!adv_ask"
+        ],
+        "lines": [
+         "Welcome to Karakorum, my capital. Yes, the palace is a tent. Look at the gilded pillars and say something nice.",
+         "I bring the wise and clever here from every corner of the empire. I like to question them, and argue about their beliefs.",
+         "Three questions trouble me. How do I rule China? How do I build siege weapons and trade with the lands to the west? And how do I live forever?",
+         "Find me the right three people."
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "adv_ask"
+         ]
+        }
+       },
+       {
+        "if": [
+         "adv_conf",
+         "adv_eng",
+         "adv_dao",
+         "!adv_done"
+        ],
+        "lines": [
+         "The Confucian scholar says rule China with order and with officials. The Muslim engineer has drawings of catapults and a map of the trade roads west.",
+         "The Daoist says the elixir of immortality is nearly ready. He has said that before.",
+         "Good. Muslim and Chinese advisors together will help run this empire."
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "adv_done"
+         ],
+         "shards": 1,
+         "note": "At Karakorum, Chinggis Khan consulted Confucian scholars about ruling China, Muslim engineers about siege weapons and trade to the west, and Daoist holy men about an elixir of immortality."
+        }
+       },
+       {
+        "if": [
+         "adv_done",
+         "law",
+         "script",
+         "!east"
+        ],
+        "lines": [
+         "My wars in the west are won. In 1226 I turn east again, to finish the conquest of China.",
+         "Look after Karakorum while I am gone."
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "east"
+         ]
+        }
+       },
+       {
+        "if": [
+         "adv_done"
+        ],
+        "lines": [
+         "Before I ride east, see that my law is kept and my scribes can write it down. Talk to the policeman and the scribe."
+        ]
+       },
+       {
+        "if": [],
+        "lines": [
+         "A Confucian scholar, a Muslim engineer and a Daoist holy man. They are all somewhere in the city."
+        ]
+       }
+      ]
+     },
+     "q": {
+      "name": "Confucian scholar",
+      "sprite": "confucian",
+      "if": [
+       "!adv_conf"
+      ],
+      "talk": [
+       {
+        "if": [
+         "adv_ask"
+        ],
+        "lines": [
+         "To rule China you need officials, order and very good paperwork.",
+         "The khan sent you? Then answer me first."
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "cause",
+         "count": 1,
+         "win": {
+          "lines": [
+           "Lead me to the palace."
+          ],
+          "do": {
+           "set": [
+            "adv_conf"
+           ]
+          }
+         },
+         "lose": {
+          "lines": [
+           "I think I will wait for a cleverer messenger."
+          ]
+         }
+        }
+       },
+       {
+        "if": [],
+        "lines": [
+         "To rule China you need officials, order and very good paperwork."
+        ]
+       }
+      ]
+     },
+     "e": {
+      "name": "Muslim engineer",
+      "sprite": "engineer",
+      "if": [
+       "!adv_eng"
+      ],
+      "talk": [
+       {
+        "if": [
+         "adv_ask"
+        ],
+        "lines": [
+         "Siege engines and trade roads. I can do both before lunch.",
+         "The khan sent you? Then answer me first."
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "region",
+         "count": 1,
+         "win": {
+          "lines": [
+           "Lead me to the palace."
+          ],
+          "do": {
+           "set": [
+            "adv_eng"
+           ]
+          }
+         },
+         "lose": {
+          "lines": [
+           "I think I will wait for a cleverer messenger."
+          ]
+         }
+        }
+       },
+       {
+        "if": [],
+        "lines": [
+         "Siege engines and trade roads. I can do both before lunch."
+        ]
+       }
+      ]
+     },
+     "d": {
+      "name": "Daoist holy man",
+      "sprite": "daoist",
+      "if": [
+       "!adv_dao"
+      ],
+      "talk": [
+       {
+        "if": [
+         "adv_ask"
+        ],
+        "lines": [
+         "An elixir to live forever? Of course. Almost. Nearly. Soon.",
+         "The khan sent you? Then answer me first."
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "vocab",
+         "count": 1,
+         "win": {
+          "lines": [
+           "Lead me to the palace."
+          ],
+          "do": {
+           "set": [
+            "adv_dao"
+           ]
+          }
+         },
+         "lose": {
+          "lines": [
+           "I think I will wait for a cleverer messenger."
+          ]
+         }
+        }
+       },
+       {
+        "if": [],
+        "lines": [
+         "An elixir to live forever? Of course. Almost. Nearly. Soon."
+        ]
+       }
+      ]
+     },
+     "p": {
+      "name": "Policeman",
+      "sprite": "policeman",
+      "talk": [
+       {
+        "if": [
+         "!thief_on"
+        ],
+        "lines": [
+         "I am one of the specially chosen policemen who enforce the khan's legal code.",
+         "The code ends the old quarrels between clans. Grazing lands are given to each tribe, and stealing horses brings harsh punishment.",
+         "Speaking of which. Someone just stole a horse from the corral. He went south. Ride him down!"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "thief_on"
+         ]
+        }
+       },
+       {
+        "if": [
+         "thief_caught",
+         "!law"
+        ],
+        "lines": [
+         "You caught him! The law is the law, even in a city made of tents."
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "law"
+         ],
+         "shards": 1,
+         "note": "Chinggis Khan's legal code was enforced by special policemen. It allotted grazing lands to tribes and set harsh penalties for rustling livestock or stealing horses."
+        }
+       },
+       {
+        "if": [
+         "law"
+        ],
+        "lines": [
+         "Quiet day. I like quiet days."
+        ]
+       },
+       {
+        "if": [],
+        "lines": [
+         "The thief went south. He is fast on foot, so gallop."
+        ]
+       }
+      ]
+     },
+     "x": {
+      "name": "Scribe",
+      "sprite": "scribe",
+      "talk": [
+       {
+        "if": [
+         "!script"
+        ],
+        "lines": [
+         "The khan had a script made for the Mongolian language, for keeping records and making the laws the same everywhere.",
+         "Now I write all day. Help me check my copy."
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "mixed",
+         "count": 1,
+         "win": {
+          "lines": [
+           "Perfect. Ink for everyone!"
+          ],
+          "do": {
+           "set": [
+            "script"
+           ],
+           "shards": 1,
+           "note": "A script was devised for the Mongolian language to help with record keeping and the standardization of laws."
+          }
+         },
+         "lose": {
+          "lines": [
+           "A blot. Start again."
+          ]
+         }
+        }
+       },
+       {
+        "if": [],
+        "lines": [
+         "Muslim and Chinese officials both work here. I translate a lot."
+        ]
+       }
+      ]
+     },
+     "s": {
+      "name": "Shaman",
+      "sprite": "shaman",
+      "wander": 1,
+      "talk": [
+       {
+        "if": [],
+        "lines": [
+         "The khan follows the old shamanistic beliefs of his ancestors. We honor the spirits of nature.",
+         "But here every religion is tolerated. Monks, imams, priests, they all argue at his table, and he loves it."
+        ]
+       }
+      ]
+     },
+     "h": {
+      "name": "Weaver from Khwarazm",
+      "sprite": "khw_weaver",
+      "talk": [
+       {
+        "if": [],
+        "lines": [
+         "You again! They sent me here, to the capital. My workshop is busy every day.",
+         "Under Mongol rule, craft work and trade are thriving. Strange how things turn out."
+        ]
+       }
+      ]
+     },
+     "m": {
+      "name": "Messenger",
+      "sprite": "messenger",
+      "if": [
+       "east",
+       "!kh_dead"
+      ],
+      "talk": [
+       {
+        "if": [],
+        "lines": [
+         "News from the east, I rode without stopping.",
+         "The khan beat a much bigger Tangut army on the frozen Yellow River and overran Xi Xia. But he was hurt in a skirmish.",
+         "Chinggis Khan is dead. It is 1227.",
+         "A kuriltai will meet here at Karakorum to choose the next khagan."
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "kh_dead"
+         ],
+         "note": "Chinggis Khan died in 1227. A kuriltai at Karakorum then chose his successor."
+        }
+       }
+      ]
+     },
+     "o": {
+      "name": "Ogedei Khan",
+      "sprite": "ogedei",
+      "if": [
+       "kh_dead"
+      ],
+      "talk": [
+       {
+        "if": [
+         "!ogedei"
+        ],
+        "lines": [
+         "I am Ogedei, third son of Chinggis Khan. As my father wished, the kuriltai elected me khagan.",
+         "My brothers and nephews are better generals. I am the better diplomat. Someone has to keep the family from fighting.",
+         "The empire is splitting into four khanates. My nephew Batu will lead the Golden Horde west into Russia.",
+         "Answer me, and then ride with him."
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "vocab",
+         "count": 1,
+         "win": {
+          "lines": [
+           "Go. Batu leaves for the west."
+          ],
+          "do": {
+           "set": [
+            "ogedei"
+           ],
+           "shards": 1,
+           "note": "Ogedei, third son of Chinggis Khan, was elected khagan. He was a crafty diplomat. The empire divided into four khanates, one of them the Golden Horde led by Batu."
+          }
+         },
+         "lose": {
+          "lines": [
+           "No. Diplomats listen carefully. Try again."
+          ]
+         }
+        }
+       },
+       {
+        "if": [],
+        "lines": [
+         "Batu waits on the west road."
+        ]
+       }
+      ]
+     }
+    },
+    "exits": {
+     "v": {
+      "to": "khwarazm",
+      "at": "^",
+      "name": "The road to Khwarazm"
+     },
+     "<": {
+      "to": "rus",
+      "at": ">",
+      "if": [
+       "ogedei"
+      ],
+      "name": "The west road",
+      "locked": "The west road is for Batu's army. Not yet.",
+      "travel": "Batu, ruler of the Golden Horde, rides west with more than 120,000 warriors.\n\nRussia. Winter, 1237."
+     }
+    },
+    "ambient": "smoke",
+    "clouds": true,
+    "scrolls": [
+     "Mongol rule brought a peace to much of Asia that lasted for generations in some areas. Craft work and scholarship flourished in the towns of the empire."
+    ],
+    "enemy": {
+     "sprite": "raider",
+     "name": "A drunk brawler",
+     "chase": 56,
+     "speed": 34,
+     "scared": "He staggers off!",
+     "beaten": "He goes home to sleep!"
+    },
+    "runner": {
+     "sprite": "thief",
+     "name": "Horse thief",
+     "if": [
+      "thief_on"
+     ],
+     "speed": 96,
+     "flee": 90,
+     "catch": "touch",
+     "caught": "Caught!",
+     "do": {
+      "set": [
+       "thief_caught"
+      ]
+     },
+     "text": "You ride the horse thief down. The policeman will want to hear about this."
+    },
+    "followers": [
+     {
+      "sprite": "confucian",
+      "if": [
+       "adv_conf",
+       "!adv_done"
+      ]
+     },
+     {
+      "sprite": "engineer",
+      "if": [
+       "adv_eng",
+       "!adv_done"
+      ]
+     },
+     {
+      "sprite": "daoist",
+      "if": [
+       "adv_dao",
+       "!adv_done"
+      ]
+     }
+    ],
+    "walkers": [
+     {
+      "sprite": "camel",
+      "path": [
+       [
+        5,
+        18
+       ],
+       [
+        22,
+        18
+       ]
+      ],
+      "speed": 12,
+      "pause": 2400
+     },
+     {
+      "sprite": "merchant3",
+      "path": [
+       [
+        30,
+        18
+       ],
+       [
+        46,
+        18
+       ]
+      ],
+      "speed": 15,
+      "pause": 1800
+     },
+     {
+      "sprite": "artisan",
+      "path": [
+       [
+        25,
+        13
+       ],
+       [
+        25,
+        30
+       ]
+      ],
+      "speed": 14,
+      "pause": 1500
+     },
+     {
+      "sprite": "sheep",
+      "path": [
+       [
+        31,
+        13
+       ],
+       [
+        34,
+        14
+       ]
+      ],
+      "speed": 7,
+      "pause": 3000
+     }
+    ]
+   },
+   "rus": {
+    "name": "Russia, 1237 to 1241",
+    "sub": "The Golden Horde in winter",
+    "look": "rus",
+    "map": [
+     "---------------------------P-----------------------P------",
+     "-P----------------P--P--P---------P-----P----P-P----------",
+     "--------------P--P--------------------------------------*-",
+     "-------------P---P----FFFFFFFFFFFFFFFFFF------------------",
+     "----------------------F----------------F------------------",
+     "------P---------------F-VX--VX----VX---F--------------P---",
+     "-----P----------------F----------------F----w-------------",
+     "--------------P-------F--------n-------F------P-----------",
+     "-P--------------------F-VX---------VX--F-----------------P",
+     "-----P----------w-----F----------f-----F------------------",
+     "--P-------------------F----------------F-------------P----",
+     "-P--------P-P---------FFFFFFF---FFFFFFFF-P-P--------------",
+     "-------------PP---------------------------------P----w----",
+     "----L--e--------------------------------------------------",
+     "----------------------------------------------------------",
+     "iiiiiiiii---------iiiiiiiii---------iiiiiiiii---------iiii",
+     "iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii",
+     "iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii",
+     "iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii",
+     "---------iiiiiiiii---------iiiiiiiii---------iiiiiiiii--->",
+     "----------------------------------------------------@---->",
+     "----------m---------------------------------------------->",
+     "----TXX------------P----------------HHHHHHHHHHHHHHHHHHHHH-",
+     "-P---P---------R--P-----------------H___________________H-",
+     "--------P---P-----------------------Q___VX____XXXXX_____H-",
+     "-P--P----TXX----P-------------------H_________XXXXX_____H-",
+     "-----P------------------------------H_________XX&XX_____H-",
+     "-----------PP-b---P-----------w-----H___________________H-",
+     "------------------------------------J___________________H-",
+     "------------------------------------H_______p___________H-",
+     "-P--TXX-----WX-----P----------------H___________________H-",
+     "-P---P-------------------------q----H__VX__________VX___H-",
+     "--P-------P-------------------------Q___________________H-",
+     "------------------P------w----------H______VX___________H-",
+     "<--PP-------------------------------H___________________H-",
+     "<---------------P--P----------------HHHHHHHHHHHHHHHHHHHHH-",
+     "<--PP-----------P-----------------------------------------",
+     "-----P--------P-------------------------------------------"
+    ],
+    "npcs": {
+     "b": {
+      "name": "Batu",
+      "sprite": "batu",
+      "talk": [
+       {
+        "if": [
+         "!batu1"
+        ],
+        "lines": [
+         "I am Batu, grandson of Chinggis Khan and ruler of the Golden Horde. The Russians call us Tatars. It means people from hell.",
+         "We like winter. Frozen ground gives our horses good footing, and frozen rivers are roads straight to our enemies.",
+         "On foot you will slide all over that ice. On a horse it is solid. Remember that.",
+         "Ryazan, Moscow and Vladimir refused to surrender, and they are destroyed. Ride north across the river to Novgorod and see what its prince will do."
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "batu1"
+         ]
+        }
+       },
+       {
+        "if": [
+         "nevsky",
+         "!thaw"
+        ],
+        "lines": [
+         "Novgorod submits? Good. And just in time.",
+         "Feel that? The air is warm. The spring thaw is coming. The ice melts, the snow turns to mud, and mud is where horsemen lose battles.",
+         "We pull back for now."
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "thaw"
+         ],
+         "fx": 1
+        }
+       },
+       {
+        "if": [
+         "thaw",
+         "!winter2"
+        ],
+        "lines": [
+         "Look at this mud. My horse sinks to the knees. The priests are thanking God, and I am blaming the weather.",
+         "We return when the ground freezes. Ride around if you like, then talk to me again and we will skip to winter."
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "winter2"
+         ],
+         "note": "The Mongol commanders blamed the spring thaw for their first pullback from Russia. It slowed their horsemen and raised the risk of defeat in the treacherous mud. They returned in the winter of 1240."
+        }
+       },
+       {
+        "if": [
+         "winter2",
+         "!kiev"
+        ],
+        "lines": [
+         "Winter, 1240. We are back.",
+         "Kiev's ruler had our envoys thrown from the city walls. The greatest city in Russia will pay for it.",
+         "Go to Kiev. The gate is open now."
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "kiev"
+         ],
+         "fx": 1
+        }
+       },
+       {
+        "if": [
+         "ogedei_dead"
+        ],
+        "lines": [
+         "Ogedei is dead, so we ride home for the struggle over who comes next.",
+         "Me? I will rule the Golden Horde from my new capital, Sarai, on the Volga River. Ride east and see what our peace has made."
+        ]
+       },
+       {
+        "if": [],
+        "lines": [
+         "Novgorod is north, over the frozen river."
+        ]
+       }
+      ]
+     },
+     "n": {
+      "name": "Alexander Nevsky",
+      "sprite": "nevsky",
+      "talk": [
+       {
+        "if": [
+         "batu1",
+         "!nevsky"
+        ],
+        "lines": [
+         "I am Alexander Nevsky, prince of Novgorod. Russia is split into many small kingdoms. Kiev is in decline. No one can unite us against you.",
+         "So I will submit to your demands. For now. Prove you speak for Batu."
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "cause",
+         "count": 1,
+         "win": {
+          "lines": [
+           "Then Novgorod bends, and Novgorod survives."
+          ],
+          "do": {
+           "set": [
+            "nevsky"
+           ],
+           "shards": 1,
+           "note": "Novgorod was spared largely because its prince, Alexander Nevsky, was willing to submit, at least for a while, to Mongol demands."
+          }
+         },
+         "lose": {
+          "lines": [
+           "That is not how Batu talks. Again."
+          ]
+         }
+        }
+       },
+       {
+        "if": [],
+        "lines": [
+         "The chronicles will say Novgorod was spared by a miracle. I will let them."
+        ]
+       }
+      ]
+     },
+     "q": {
+      "name": "Village priest",
+      "sprite": "rus_priest",
+      "talk": [
+       {
+        "if": [
+         "thaw",
+         "!kiev"
+        ],
+        "lines": [
+         "The Tatars have gone! The snow melted and they rode away. We thank God for it.",
+         "Our chronicler wrote that the Mongols came like locusts."
+        ]
+       },
+       {
+        "if": [],
+        "lines": [
+         "Ryazan, Moscow and Vladimir would not surrender. A chronicler wrote that no eye remained to weep for the dead.",
+         "Pray for Russia, traveller. Pray for Kiev."
+        ]
+       }
+      ]
+     },
+     "f": {
+      "name": "Townswoman",
+      "sprite": "rus_woman",
+      "talk": [
+       {
+        "if": [],
+        "lines": [
+         "A pilgrim told me that in the west some think your khan is Prester John.",
+         "Prester John is a rich and powerful Christian king from the old legends, cut off from Europe by the Muslims.",
+         "Your khan is not very Christian. Or very interested in Christians. Or in anyone who gets in his way."
+        ]
+       }
+      ]
+     },
+     "p": {
+      "name": "Priest of Saint Sophia",
+      "sprite": "rus_priest",
+      "if": [
+       "kiev"
+      ],
+      "talk": [
+       {
+        "if": [
+         "!sophia"
+        ],
+        "lines": [
+         "Kiev had more than 100,000 people. Now the city is looted and burned.",
+         "Only this cathedral, Saint Sophia, was spared. Ask me what you came to ask."
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "timeline",
+         "count": 1,
+         "win": {
+          "lines": [
+           "Remember Kiev, traveller."
+          ],
+          "do": {
+           "set": [
+            "sophia"
+           ],
+           "shards": 1,
+           "note": "Angry that Kiev's ruler had their envoys thrown from the walls, the Mongols destroyed Kiev in their second campaign. The cathedral of Saint Sophia was spared."
+          }
+         },
+         "lose": {
+          "lines": [
+           "No. Sit with it a while, and ask again."
+          ]
+         }
+        }
+       },
+       {
+        "if": [],
+        "lines": [
+         "Ring the bells for those who are gone."
+        ]
+       }
+      ]
+     },
+     "L": {
+      "name": "King Bela of Hungary",
+      "sprite": "bela",
+      "talk": [
+       {
+        "if": [
+         "kiev",
+         "!bela"
+        ],
+        "lines": [
+         "Mongol envoys at my court? Demanding I hand over the nomads who fled here from Russia?",
+         "I dismiss you. And I will not submit either. Hungary is not afraid of horse people."
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "bela"
+         ]
+        }
+       },
+       {
+        "if": [
+         "bela"
+        ],
+        "lines": [
+         "Still here? The rulers of Europe have better things to worry about. Probably."
+        ]
+       },
+       {
+        "if": [],
+        "lines": [
+         "The border of Hungary. The king is not receiving visitors."
+        ]
+       }
+      ]
+     },
+     "e": {
+      "name": "Mongol envoy",
+      "sprite": "polo",
+      "talk": [
+       {
+        "if": [],
+        "lines": [
+         "Yes, I am a Mongol envoy. Yes, I am also an Englishman. It is a long story and the king did not want to hear it either.",
+         "The kings of Europe are slow to see how big the danger is."
+        ]
+       }
+      ]
+     },
+     "m": {
+      "name": "Messenger from Karakorum",
+      "sprite": "messenger",
+      "if": [
+       "bela"
+      ],
+      "talk": [
+       {
+        "if": [
+         "!ogedei_dead"
+        ],
+        "lines": [
+         "Batu! Batu! The khagan Ogedei is dead, in Karakorum.",
+         "Every prince must come home for the fight over who rules next."
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "ogedei_dead"
+         ],
+         "shards": 1,
+         "note": "The death of the khagan Ogedei forced Batu to withdraw from Europe to prepare for the struggle over succession. The conquest of Europe was never resumed."
+        }
+       },
+       {
+        "if": [],
+        "lines": [
+         "Europe is spared. Nobody there knows why."
+        ]
+       }
+      ]
+     }
+    },
+    "exits": {
+     ">": {
+      "to": "karakorum",
+      "at": "<",
+      "name": "The road back east"
+     },
+     "<": {
+      "to": "silk",
+      "at": ">",
+      "if": [
+       "ogedei_dead"
+      ],
+      "name": "The trade road",
+      "locked": "Batu has more to do here. Talk to him.",
+      "travel": "The Mongol khanates now stretch from Russia and Persia to China.\n\nThe Silk Road, late 1200s.\nThe age of the Mongol peace."
+     }
+    },
+    "changes": [
+     {
+      "if": [
+       "thaw",
+       "!winter2"
+      ],
+      "swap": {
+       "i": "~",
+       "-": "u"
+      }
+     },
+     {
+      "if": [
+       "kiev"
+      ],
+      "tiles": [
+       [
+        36,
+        28,
+        "Z"
+       ]
+      ]
+     }
+    ],
+    "ambient": "snow",
+    "props": {
+     "Z": {
+      "sprite": "gate_broken"
+     }
+    },
+    "scrolls": [
+     "The Golden Horde was named after the golden tent of the early khans of the western part of the Mongol Empire."
+    ],
+    "enemy": {
+     "sprite": "rusguard",
+     "name": "A Russian soldier",
+     "if": [
+      "!ogedei_dead"
+     ],
+     "chase": 64,
+     "speed": 38,
+     "scared": "Soldier retreats!",
+     "beaten": "Soldier surrenders!"
+    },
+    "walkers": [
+     {
+      "sprite": "rus_woman",
+      "path": [
+       [
+        25,
+        10
+       ],
+       [
+        37,
+        10
+       ]
+      ],
+      "speed": 14,
+      "pause": 2000
+     },
+     {
+      "sprite": "ox",
+      "path": [
+       [
+        3,
+        27
+       ],
+       [
+        8,
+        33
+       ]
+      ],
+      "speed": 6,
+      "pause": 3000
+     }
+    ]
+   },
+   "silk": {
+    "name": "The Silk Road, late 1200s",
+    "sub": "The Mongol peace",
+    "look": "silk",
+    "map": [
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "MMM::::::::::::..:...:::::::::::MMMMMM.........::::::::.........::",
+     "MM::::::::MMM:.........::::::::::MM:M:....:....::::::MMM.......M*:",
+     "::::::::::MMM:........QHHHHHHQ::::::::.:.......:::::MMMMM.....MM::",
+     "::::::::::MMM:........H::::::H:::::::::.......:::::::MMMTXX:::::::",
+     ":::TXX:::::::::.......H::::::H::::::::::::.::::::::::::::::::TXX::",
+     ":::::::::::::::::...::H::::::H::::::::::::::::::::::::::::::::::::",
+     "::::::::::::K:::::::::HHH,HHHH::::::::::::R:::::::::::::::::::::::",
+     "::::::w::::::::::::::::::::::::::::::::::::::::::::::::...:::K::::",
+     ":::::::::%::::::::::::::::::::::::,,,,,,,,,,,,,,,,,,:......:::::::",
+     "::::G:::::::::::::%:::::::::::::::,,,,,,,,,,,,,,,,,,......:..:::::",
+     ":::::::::::::::::::::w:::::K::::::,,:::::b::::::::,,.......:.:::::",
+     "::::::::::::R:::::::::::::::::::::,,::::::::K:w:::,,.........:::::",
+     "::::::::::::::::::::::::::::::::::,,%:::::::::::::,,:.....R.::::::",
+     "::,,,,,,,,,,,,,,,,:::::::::::::K::,,::::::::::::::,,:::...:::::::>",
+     "::,,,,,,,,,n,,,,,,::::::::::::::::,,::::::::::::::,,,,,,,,,,,,,,,>",
+     "::::::::::::::::,,::::::::::::::::,,:::K::::::::::,,,,,,,,,,m,,,,>",
+     "::::::::::::::z:,,:::K:::::::::::f,,::w:::::::::::::p..::..:::@::>",
+     ":::::N:N:N::::::,,:::::::::w::::::,,:::::::::::::::.....:...::::::",
+     "::::::K:::::::::,,::B:K:::::::::::,,::::::::::::::.....N:N.N.:::::",
+     "::::::::::::::::,,::::::::::::::::,,::::::::::::::.......:...:::::",
+     "::::::::h:::::::,,,,,,,,,,,,,,,,,,,,:::::::::::::::......D...:::::",
+     "::::::::::::::::,,,,,,,,,,,,,,,,,,,::::::::::::::::.........::::::",
+     "::::::%:::::::::::::::::::::::R:::::::::::::::::::::....:..:::::::",
+     "::::::::TXX:::::::::::::::::::::::::::::::::::::::::::::::::::::::",
+     "::::::::::::::::::::::::%:::::::::::::::::::::::::::::::::::::::::",
+     "::MMMM::::::::::::MMM:::::::::::::::::::::::::::::::::::::::::::::",
+     ":MMMMM::::::::::::MMMM::::::::::::::::::::::::::::::::::::::::::::",
+     ":MMMM:::::::::::::MMM:::::::::.:.:::::::::M::::::MMM::::::::::::::",
+     "::*:::::::::::::::::::::::MM.......::::::MM::::::M:M::::::::::::::",
+     ":::::::::::::::::::::::::MM.........::::::M::::::MMM::::::::::::::",
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+    ],
+    "npcs": {
+     "m": {
+      "name": "Merchant of the east",
+      "sprite": "merchant3",
+      "talk": [
+       {
+        "if": [
+         "!platter_done",
+         "!platter_on"
+        ],
+        "lines": [
+         "A Muslim historian wrote that in the Mongol Empire a man could travel from the land of sunrise to the land of sunset with a golden platter on his head, and nobody would harm him.",
+         "Let us test it. Carry this golden platter to the innkeeper at the rest station in the far west.",
+         "Bandits still hide in the hills. If one catches you and you stumble, the platter is gone. Ride fast. Use the rest stations."
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "platter_on",
+          "platter_try"
+         ],
+         "timer": {
+          "secs": 95,
+          "label": "Golden platter",
+          "name": "The golden platter",
+          "fail": {
+           "unset": [
+            "platter_on"
+           ]
+          },
+          "failText": "Too slow. The innkeeper has given up waiting. Go back to the merchant in the east and try again.",
+          "foes": "A bandit knocks the platter off your head and runs off with it. Go back to the merchant and try again."
+         }
+        }
+       },
+       {
+        "if": [
+         "platter_on"
+        ],
+        "lines": [
+         "Go! West! The platter is not getting any lighter."
+        ]
+       },
+       {
+        "if": [],
+        "lines": [
+         "The rest stations for tired merchants and the fortified outposts against bandits turned the empire into one big trade road."
+        ]
+       }
+      ]
+     },
+     "n": {
+      "name": "Innkeeper of the west",
+      "sprite": "innkeeper",
+      "talk": [
+       {
+        "if": [
+         "platter_on"
+        ],
+        "lines": [
+         "A golden platter, carried all the way from the east, and not a scratch on it!",
+         "The Mongol peace really works."
+        ],
+        "mark": true,
+        "do": {
+         "stopTimer": 1,
+         "unset": [
+          "platter_on"
+         ],
+         "set": [
+          "platter_done"
+         ],
+         "shards": 1,
+         "note": "Under Mongol rule, roads were so safe that, as one Muslim historian wrote, a man could travel from the land of sunrise to the land of sunset with a golden platter on his head without suffering violence."
+        }
+       },
+       {
+        "if": [
+         "platter_done"
+        ],
+        "lines": [
+         "Merchants from all over stay here now. Rest, eat, sleep, ride on."
+        ]
+       },
+       {
+        "if": [],
+        "lines": [
+         "The merchant in the far east has a challenge for you. Fast riders only."
+        ]
+       }
+      ]
+     },
+     "D": {
+      "name": "Kubilai Khan",
+      "sprite": "kubilai",
+      "talk": [
+       {
+        "if": [
+         "!kubilai"
+        ],
+        "lines": [
+         "I am Kubilai, grandson of Chinggis Khan. I led the war against the Song of South China, and I rule China from 1260.",
+         "In 1271, on the advice of my Chinese advisors, I gave my regime a Chinese name. The Yuan.",
+         "Answer me, and I will tell the scribes you were here."
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "timeline",
+         "count": 1,
+         "win": {
+          "lines": [
+           "Well answered."
+          ],
+          "do": {
+           "set": [
+            "kubilai"
+           ],
+           "shards": 1,
+           "note": "Kubilai Khan, a grandson of Chinggis Khan, ruled China from 1260 to 1294. In 1271 he renamed his Mongol regime the Yuan dynasty on the advice of Chinese advisors."
+          }
+         },
+         "lose": {
+          "lines": [
+           "No. My Confucian officials would be ashamed of you."
+          ]
+         }
+        }
+       },
+       {
+        "if": [],
+        "lines": [
+         "Twice we sailed for Japan, and twice we failed. Now the Japanese think they are special. Maybe they are."
+        ]
+       }
+      ]
+     },
+     "p": {
+      "name": "Marco Polo",
+      "sprite": "polo",
+      "talk": [
+       {
+        "if": [
+         "!polo"
+        ],
+        "lines": [
+         "Marco Polo, from Venice! I am going all the way to China. 1271 to 1295, that is my plan.",
+         "Traders from Northern Italy have posts in the eastern Mediterranean, on the Black Sea and out to the Caspian. Quiz me back, I dare you."
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "region",
+         "count": 1,
+         "win": {
+          "lines": [
+           "Bravo! You could write a travel book."
+          ],
+          "do": {
+           "set": [
+            "polo"
+           ],
+           "shards": 1,
+           "note": "Marco Polo travelled to Central Asia and China from 1271 to 1295. He was one of the most famous observers of the Mongol lands."
+          }
+         },
+         "lose": {
+          "lines": [
+           "Hm. You would get lost in Venice."
+          ]
+         }
+        }
+       },
+       {
+        "if": [],
+        "lines": [
+         "Europeans are learning about Chinese products. Explosive powder and printing, most of all."
+        ]
+       }
+      ]
+     },
+     "f": {
+      "name": "Friar Piano Carpini",
+      "sprite": "friar",
+      "talk": [
+       {
+        "if": [
+         "!friar"
+        ],
+        "lines": [
+         "I am Giovanni de Piano Carpini, a Franciscan friar. In 1245 Pope Innocent IV sent me to the Great Khan.",
+         "I came to protest the attacks on Christian Europe. The protest did very little. But I wrote down everything I saw."
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "vocab",
+         "count": 1,
+         "win": {
+          "lines": [
+           "I will put you in my report."
+          ],
+          "do": {
+           "set": [
+            "friar"
+           ],
+           "shards": 1,
+           "note": "In 1245 Pope Innocent IV sent the Franciscan friar Giovanni de Piano Carpini as an envoy to the Great Khan, to protest Mongol attacks on Christian Europe."
+          }
+         },
+         "lose": {
+          "lines": [
+           "No, no. Write that down again."
+          ]
+         }
+        }
+       },
+       {
+        "if": [],
+        "lines": [
+         "The Mongols are tolerant of every faith. I was expecting much worse food, too."
+        ]
+       }
+      ]
+     },
+     "B": {
+      "name": "Baibars",
+      "sprite": "baibars",
+      "talk": [
+       {
+        "if": [
+         "!baibars"
+        ],
+        "lines": [
+         "I am Baibars, commander of the Mamluks of Egypt. The Mongols once enslaved me and sold me in Egypt. I rose through the army.",
+         "In 1260 at Ain Jalut, we defeated them. Their drive west ended there.",
+         "Even the Christians let my army cross their lands unopposed. The old crusader states have learned to get along with their Muslim neighbors."
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "cause",
+         "count": 1,
+         "win": {
+          "lines": [
+           "Ha! You would make a good Mamluk."
+          ],
+          "do": {
+           "set": [
+            "baibars"
+           ],
+           "shards": 1,
+           "note": "In 1260 the Mamluk army of Egypt, led by Baibars, defeated the Mongols at Ain Jalut. Baibars had once been enslaved by the Mongols."
+          }
+         },
+         "lose": {
+          "lines": [
+           "Wrong. Back to training."
+          ]
+         }
+        }
+       },
+       {
+        "if": [],
+        "lines": [
+         "Egypt stands. Tell Hulegu I said hello."
+        ]
+       }
+      ]
+     },
+     "h": {
+      "name": "Hulegu",
+      "sprite": "hulegu",
+      "talk": [
+       {
+        "if": [],
+        "lines": [
+         "I am Hulegu, grandson of Chinggis Khan, ruler of the Ilkhan lands. In 1258 we took Baghdad and ended the Abbasid caliphate.",
+         "Then the Mamluks beat us, and my cousin Berke, khan of the Golden Horde, became a Muslim and threatened me.",
+         "So I will keep the kingdom I already have. Plenty of khans would be happy with that."
+        ]
+       }
+      ]
+     },
+     "b": {
+      "name": "Ibn Battuta",
+      "sprite": "battuta",
+      "talk": [
+       {
+        "if": [
+         "!battuta"
+        ],
+        "lines": [
+         "Ibn Battuta, born in Morocco! I set out on the pilgrimage to Mecca and simply never stopped travelling.",
+         "I came after the Mongol decline began, in the middle of the 1300s. Still, the roads they opened carry me far."
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "mixed",
+         "count": 1,
+         "win": {
+          "lines": [
+           "A fellow traveller!"
+          ],
+          "do": {
+           "set": [
+            "battuta"
+           ],
+           "shards": 1,
+           "note": "Ibn Battuta, born in Morocco, began with a pilgrimage to Mecca and became perhaps the most ambitious traveller of his age, setting out after the Mongol decline had begun."
+          }
+         },
+         "lose": {
+          "lines": [
+           "Hm. Even I get lost sometimes. Ask again."
+          ]
+         }
+        }
+       },
+       {
+        "if": [],
+        "lines": [
+         "Merchants, missionaries, spies. Everyone is on this road."
+        ]
+       }
+      ]
+     },
+     "z": {
+      "name": "Sick cavalryman",
+      "sprite": "scout",
+      "if": [
+       "platter_done"
+      ],
+      "talk": [
+       {
+        "if": [
+         "!plague"
+        ],
+        "lines": [
+         "Stay back. Something came with us from the east. Fleas on the rats that nest in our saddle bags.",
+         "The same roads that carry silk and silver carry the sickness. Across Central Asia to the Black Sea, then by ship to the Mediterranean and Europe.",
+         "Look. The rats are everywhere now. They are heading for that glowing rift."
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "plague"
+         ],
+         "fx": 1,
+         "note": "Some historians believe the Black Death was carried from China by fleas on rats nesting in Mongol saddle bags, across Central Asia to the Black Sea, then by ship to the Mediterranean and Europe. Constantinople was hit by 1347."
+        }
+       },
+       {
+        "if": [],
+        "lines": [
+         "It devastated the nomads of Central Asia most of all. They took centuries to recover."
+        ]
+       }
+      ]
+     }
+    },
+    "exits": {
+     ">": {
+      "to": "rus",
+      "at": "<",
+      "name": "The road to Russia"
+     }
+    },
+    "ambient": "dust",
+    "clouds": true,
+    "carry": {
+     "if": [
+      "platter_on"
+     ]
+    },
+    "scrolls": [
+     "Under the Mongols, China was opened to influences from Arab and Persian lands, and even to contacts with Europe.",
+     "The first true guns were used in China in the 1290s."
+    ],
+    "enemy": [
+     {
+      "sprite": "plaguerat",
+      "name": "A plague rat",
+      "at": "%",
+      "if": [
+       "plague"
+      ],
+      "small": true,
+      "chase": 70,
+      "speed": 46,
+      "scared": "Rat scurries off!",
+      "beaten": "Rat gone!"
+     },
+     {
+      "sprite": "raider",
+      "name": "A bandit",
+      "chase": 66,
+      "speed": 40,
+      "scared": "Bandit flees!",
+      "beaten": "Bandit runs off!"
+     }
+    ],
+    "walkers": [
+     {
+      "sprite": "camel",
+      "path": [
+       [
+        60,
+        16
+       ],
+       [
+        50,
+        16
+       ],
+       [
+        50,
+        10
+       ]
+      ],
+      "speed": 12,
+      "pause": 2000
+     },
+     {
+      "sprite": "camel",
+      "path": [
+       [
+        16,
+        22
+       ],
+       [
+        33,
+        22
+       ]
+      ],
+      "speed": 11,
+      "pause": 2400
+     },
+     {
+      "sprite": "merchant3",
+      "path": [
+       [
+        5,
+        15
+       ],
+       [
+        15,
+        15
+       ]
+      ],
+      "speed": 14,
+      "pause": 1800
+     },
+     {
+      "sprite": "camel",
+      "path": [
+       [
+        35,
+        11
+       ],
+       [
+        35,
+        21
+       ]
+      ],
+      "speed": 12,
+      "pause": 2200
+     }
+    ]
+   }
+  }
+ }
+}
