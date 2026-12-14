@@ -768,7 +768,7 @@
       "done": "c18_natal>=3"
      },
      {
-      "text": "Run the veld with the elder",
+      "text": "Hold the border on the elder's map",
       "done": "c18_veld_played"
      },
      {
@@ -795,7 +795,7 @@
       "done": "c18_cane_won"
      },
      {
-      "text": "Sort the mission teacher's colonies",
+      "text": "Sail the mission teacher's steamer",
       "done": "c18_kinds_played"
      },
      {
@@ -859,9 +859,9 @@
      "Q._________==_________.........Qggggggggg.QQ",
      "Q._________~~_________...........J.....J...Q",
      "Q,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Q",
-     "Q,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
-     "Q,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
-     "Q.....................@....................Q",
+     "Q,,,,,,,,,,,,,,,,,,............,,,,,,,,,,,,p",
+     "Q,,,,,.........,,,,,,,,,,,,,,,,,,,....,,,,,p",
+     "Q..................,,,@,,,,,,,,............Q",
      "Q..Q..........Q............................Q",
      "Q.......................................Q..Q",
      "Q::::::::::::::::::::::::::::::::::::::::::Q",
@@ -1405,34 +1405,34 @@
     },
     "map": [
      "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ",
-     "Q..........................................Q",
-     "Q.*......................................*.Q",
-     "Q...............ddddddddd..................Q",
-     "Q........t......dBddddddd..Q..XXXXXXXXX..Q.Q",
-     "Q....t.......Z..ddddddddd.....XXXXXXXXX....Q",
-     "Q...............dddddQddd.....XXXXXXXXX....Q",
-     "Q......Z........ddddddddd.....XXXXXXXXX....Q",
-     "Q..........t....ddddddddd......aaaaaaa.....Q",
-     "Q...t...........dddddddBd....\".aaaaaaa.\"...Q",
-     "Q............XXXdddddddddXXX...aaaaaaa.....Q",
-     "Q..........................................Q",
-     "Q..........................................Q",
-     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
-     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
-     "Q..........................................Q",
-     "Q..........................................Q",
-     "Q..Q.............dddddddddd................Q",
-     "Q............XXX.ddddddddBd......\"......t..Q",
-     "Q................dddQdddddd...t............Q",
-     "Q....XXXXXXX.....dddddddddd................Q",
-     "Q....XXXXXXX.....dddddddQdd.........t......Q",
-     "Q....XXXXXXX.....dBdddddddd................Q",
-     "Q................dddddddddd................Q",
-     "Q................ddQddddddd..............Q.Q",
-     "Q................dddddddddd................Q",
-     "Q.Q..........Q.............................Q",
-     "Q.....................*....Q...............Q",
-     "Q..........................................Q",
+     "Q.......................~~.................Q",
+     "Q.*.....................~~...............*.Q",
+     "Q...............dddddddd~~.................Q",
+     "Q........t......dBdddddd==.Q..XXXXXXXXX..Q.Q",
+     "Q....t.......Z..dddddddd~~....XXXXXXXXX....Q",
+     "Q...............dddddQd~~.....XXXXXXXXX....Q",
+     "Q......Z........ddddddd~~.....XXXXXXXXX....Q",
+     "Q..........t....dddddd~~d......aaaaaaa.....Q",
+     "Q...t...........dddddd~Bd....\".aaaaaaa.\"...Q",
+     "Q............XXXddddd==ddXXX...aaaaaaa.....Q",
+     "Q................,,,,==,,,,................Q",
+     "Q..............,,,,,==.,,,,,,..............Q",
+     "x,,,,........,,,,...==.....,,,,........,,,,p",
+     "x,,,,,,....,,,,.....~~.......,,,,....,,,,,,p",
+     "Q....,,,,,,,,.......~~.........,,,,,,,,....Q",
+     "Q......,,,,.........~~...........,,,,......Q",
+     "Q..Q.............ddd~~ddddd................Q",
+     "Q............XXX.dddd~~ddBd......\"......t..Q",
+     "Q................dddQ~~dddd...t............Q",
+     "Q....XXXXXXX.....dddd~~dddd................Q",
+     "Q....XXXXXXX.....ddddd~~Qdd.........t......Q",
+     "Q....XXXXXXX.....dBddd==ddd................Q",
+     "Q................dddddd~~dd................Q",
+     "Q................ddQddd~~dd..............Q.Q",
+     "Q................ddddddd~~d................Q",
+     "Q.Q..........Q..........~~.................Q",
+     "Q.....................*.~~.Q...............Q",
+     "Q.......................~~.................Q",
      "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ"
     ],
     "c18": {
@@ -1487,7 +1487,7 @@
         },
         {
          "lines": [
-          "You have seen how it works. Now sit down and plan the day with me."
+          "You have seen how it works. Now creep into the nawab's camp tonight and buy his commanders."
          ],
          "if": [
           "c18_plassey>=3",
@@ -1815,10 +1815,10 @@
      "C________________ggg__F__ggg______XXXXX____C",
      "C_C_____________J___________J_____XXXXX____C",
      "C_________________________________XXXXX____C",
-     "C__________________________________________C",
-     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
-     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
-     "C..........................................C",
+     "C__________,,,,,,,,,,,,____________________C",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,...........,,,,,,p",
+     "x,,,,,,,,,,............,,,,,,,,,,,,,,,,,,,,p",
+     "C.........................,,,,,,,,,,,......C",
      "C.rrrrrrrrr..Q................Q.........Q..C",
      "C.rrrrrrrrr................................C",
      "C.rrrrrrrrr.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,.C",
@@ -2360,12 +2360,12 @@
      "RssssssssssssssssssssssssssssssssssssssssssR",
      "RsssssssssssssssssssssssssssssssNsssNsssNssR",
      "RssssssssssssssssssssssssssssssssssssssssssR",
-     "RssXssssssssssXsssssssssssssssXssssssssssXsR",
-     "R..........................................R",
-     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
-     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
-     "R..........................................R",
-     "R..........................................R",
+     "RssXssssssssssXssssssssssss,,,X,,,sssssssXsR",
+     "R.......................,,,,,,,,,,,,.......R",
+     "x,,,,,,,.............,,,,,,.......,,,,,,,,,p",
+     "x,,,,,,,,,,.......,,,,,,............,,,,,,,p",
+     "R.......,,,,,,,,,,,,,......................R",
+     "R..........,,,,,,,.........................R",
      "R.dddddddddddddddddd.....Q...CmmmmmmmmmmC..R",
      "R.dddddddddddddddddd.........mmmmmmmmmmmm..R",
      "R.dddXXXXXXXXXddddZd.........mmmmmmmmmmmm..R",
@@ -2807,33 +2807,33 @@
     "map": [
      "KMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMK",
      "KddddddddddddddddddddddddddddddddddddddddddK",
-     "Kd*..................dddddddddddddddddddd*dK",
-     "Kd........XXX........ddddddddodddddddddddddK",
-     "Kd...XXX..XXX........dKdddddddddXXXXXXXddddK",
-     "Kd...XXX.......XXX...dddddddddddXXXXXXXdZddK",
-     "Kd...................dddddddddddXXXXXXXddddK",
-     "Kd...................ddddddddddddddddddddddK",
-     "Kd.....XXX...........ddddKdddddWWWWdWWWWdddK",
-     "Kd.....XXX.......XXX.ddddddddddddddddddddddK",
-     "Kd.XXX...............ddKdddddddddddddddddddK",
-     "Kd............o......ddddddXddddddddddddXddK",
-     "KddddddddddddddddddddddddddddddddddddddddddK",
-     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
-     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
-     "KddddddddddddddddddddddddddddddddddddddddddK",
-     "KdKddddddddddddddddddddd.............o....dK",
-     "Kdd............ddddddddd.................KdK",
-     "Kdd............ddddddddd..................dK",
-     "Kdd............ddddddKdd..................dK",
-     "Kdd.....XXXXX..ddddddddd...........t......dK",
-     "KdddddddXXXXXddddddddddd......XXX.........dK",
-     "Kdddoddddddddddddddddddd..................dK",
-     "Kddddddddddddddddddddddd...............t..dK",
-     "KdddddddddddddXXXXXddddd..................dK",
-     "KdddddddddddddXXXXXddddd.........t........dK",
-     "KddddKdddddddddddddddddd....K.............dK",
-     "Kdddddddddddddddddddoddd.................*dK",
-     "KddddddddddddddddddddddddddddddddddddddddddK",
+     "Kd*..................~~dddddddddddddddddd*dK",
+     "Kd........XXX........~~ddddddodddddddddddddK",
+     "Kd...XXX..XXX........=KdddddddddXXXXXXXddddK",
+     "Kd...XXX.......XXX...~~dddddddddXXXXXXXdZddK",
+     "Kd...................d~dddddddddXXXXXXXddddK",
+     "Kd...................d~ddddddddddddddddddddK",
+     "Kd.....XXX...........d~ddKdddddWWWWdWWWWdddK",
+     "Kd.....XXX.......XXX.d~~dddddddddddddddddddK",
+     "Kd.XXX...............d~KdddddddddddddddddddK",
+     "Kd.......,,,,,o,,,...dd~~ddXddddddddddddXddK",
+     "Kdddddd,,,,,,,,,,,,,dddd~~dddddddddddddddddK",
+     "x,,,,,,,,ddddddddd,,,,dd==ddddddddd,,,,,,,,p",
+     "x,,,,,,ddddddddddddd,,,,d~~dddddd,,,,,,,,,,p",
+     "Kddddddddddddddddddddd,,,==,,,,,,,,ddddddddK",
+     "KdKddddddddddddddddddddd,==,,,,,,....o....dK",
+     "Kdd............ddddddddd.~~..............KdK",
+     "Kdd............ddddddddd.~~...............dK",
+     "Kdd............ddddddKdd.~~...............dK",
+     "Kdd.....XXXXX..ddddddddd.~~........t......dK",
+     "KdddddddXXXXXddddddddddd.~~...XXX.........dK",
+     "Kdddoddddddddddddddddddd==................dK",
+     "Kdddddddddddddddddddddd~~..............t..dK",
+     "KdddddddddddddXXXXXdddd~~.................dK",
+     "KdddddddddddddXXXXXddd~~.........t........dK",
+     "KddddKdddddddddddddddd~~....K.............dK",
+     "Kdddddddddddddddddddo~~d.................*dK",
+     "Kdddddddddddddddddddd~~ddddddddddddddddddddK",
      "KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK"
     ],
     "c18": {
@@ -2923,7 +2923,7 @@
         },
         {
          "lines": [
-          "Our elder keeps the memory of this land. Run with him across the veld and show what you have learned."
+          "Our elder keeps the memory of this land. Sit with him over his map and show how you would hold our border."
          ],
          "if": [
           "c18_natal>=3",
@@ -2976,7 +2976,7 @@
         {
          "lines": [
           "Zulu, Boer and British. Three peoples want this land. Do you know which is which?",
-          "Run the veld with me. When I call a name, catch only what belongs to it."
+          "Here is our land on a map. Red pushes from the coast, the wagons from inland. Show me how you would hold them back."
          ],
          "if": [
           "c18_natal>=3",
@@ -2989,7 +2989,7 @@
         },
         {
          "lines": [
-          "Well run. Go and tell the commander."
+          "Well held. Go and tell the commander."
          ],
          "if": [
           "c18_veld_played",
@@ -2998,7 +2998,7 @@
         },
         {
          "lines": [
-          "First the commander, then the three strangers. After that, come and run with me."
+          "First the commander, then the three strangers. After that, come and sit at my map."
          ],
          "if": [
           "!c18_veld_played"
@@ -3308,25 +3308,25 @@
     },
     "map": [
      "QMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMQ",
-     "Q..........................................Q",
-     "Q.*............................,,,,,,,,,,,.Q",
-     "Q............Q...XXXXXXXXXXX...,XXX,,XXX,,.Q",
-     "Q...XXXXXXX......XXXXXXXXXXX..Q,XXX,,XXX,,.Q",
-     "Q...XXXXXXX......XXXXXXXXXXX...,,,,,,,,,,,.Q",
-     "Q...XXXXXXX......XXXXXXXXXXX...,,,,,,,,,,,.Q",
-     "Q...XXXXXXX......XXXXXXXXXXX...,,,,,,,,,,,.Q",
-     "Q..............ggggg.,,,.gggg..,XXX,,XXX,,.Q",
-     "Q..............ggggg.,,,.gggg..,XXX,,XXX,,.Q",
-     "Q..Q...........ggggg.,,,.gggg..,,,,,,,,,,,.Q",
-     "Q...............J....,,,....J..............Q",
-     "Q....................,,,.................*.Q",
-     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Q",
-     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Q",
-     "Q..........................................Q",
-     "Q................................XXXXXXX.Q.Q",
-     "Q...........Q...............Q....XXXXXXX...Q",
-     "Q...G...............Q............XXXXXXX...Q",
-     "Q................................XXXXXXX...Q",
+     "Q...........................~~.............Q",
+     "Q.*..........................==,,,,,,,,,,,.Q",
+     "Q............Q...XXXXXXXXXXX.==,XXX,,XXX,,.Q",
+     "Q...XXXXXXX......XXXXXXXXXXX.=Q,XXX,,XXX,,.Q",
+     "Q...XXXXXXX......XXXXXXXXXXX.==,,,,,,,,,,,.Q",
+     "Q...XXXXXXX......XXXXXXXXXXX.==,,,,,,,,,,,.Q",
+     "Q...XXXXXXX......XXXXXXXXXXX.==,,,,,,,,,,,.Q",
+     "Q..............ggggg.,,,.gggg==,XXX,,XXX,,.Q",
+     "Q..............ggggg.,,,.gggg==,XXX,,XXX,,.Q",
+     "Q..Q...........ggggg.,,,.gggg==,,,,,,,,,,,.Q",
+     "Q...............J....,,,....J...,,,,.......Q",
+     "Q....,,,,,,..........,,,....=,,,,,,,,,,..*.Q",
+     "x,,,,,,,,,,,,.............,,=,,,....,,,,,,,Q",
+     "x,,,,......,,,,,.......,,,,==..........,,,,Q",
+     "Q............,,,,,,,,,,,,,.~~..............Q",
+     "Q...............,,,,,,,....~~....XXXXXXX.Q.Q",
+     "Q...........Q..............~Q....XXXXXXX...Q",
+     "Q...G...............Q.......~....XXXXXXX...Q",
+     "Q...........................~....XXXXXXX...Q",
      "Q::::::::::::::::::::::::::::::::::::::::::Q",
      "Q::::::Q:::::::::::::::::::::::Q:::::::::*:Q",
      "Q::::::::::::::::::::::::::::::::::::::::::Q",
@@ -3508,7 +3508,7 @@
         {
          "lines": [
           "Class, the empires hold two kinds of colony. In one, a few Europeans rule many local people.",
-          "In the other, Europeans arrive in great numbers and stay for good. Sort these for me."
+          "In the other, Europeans arrive in great numbers and stay for good. Take the steamer and land each party in the right kind of colony."
          ],
          "if": [
           "c18_cane_won",

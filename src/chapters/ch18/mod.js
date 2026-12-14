@@ -5,20 +5,22 @@
 // reads it and adds what makes each place play differently:
 //   batavia   the Dutch headquarters on Java, 1750s: hear three witnesses, put
 //             the mapmaker's story in order, carry chests out to the villa
-//   plassey   Bengal, 1757: walk Clive's camp, then plan the battle his way
+//   plassey   Bengal, 1757: walk Clive's camp, then buy the nawab's commanders
 //   calcutta  the 1830s: carry English books to the school, then the
 //             schoolmaster's matching lesson
 //   delhi     1857: hear three sides of the rebellion, then spot the odd one out
-//   natal     South Africa, 1879: Zulu, Boer and British, then a run on the veld
-//   honolulu  Hawaii, 1893: carry cane to the sugar mill, then sort the two
-//             kinds of colony. The rift gate is here.
-// All six games are learning games (src/minigames/learn/ch18.js).
+//   natal     South Africa, 1879: Zulu, Boer and British, then hold the border
+//   honolulu  Hawaii, 1893: carry cane to the sugar mill, then sail the steamer
+//             between the two kinds of colony. The rift gate is here.
+// Three games are this chapter's own (games.js: the camp at Plassey, the Natal
+// border map, the Honolulu steamer), three are learning templates
+// (src/minigames/learn/ch18.js).
 //
 // launch.js imports this file (world.module) and calls boot. WorldScene calls
 // create, enterArea, update and act (an "act" is {mod: "..."} in the data).
 // Every flag this chapter keeps starts with "c18_".
 
-import { paintArt } from './art.js';
+import { paintArt, paintGround, PAL } from './art.js';
 import { TILE } from '../../core/tiles.js';
 import { txt, burst, floatText } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
@@ -26,6 +28,7 @@ import { rand } from '../../core/util.js';
 import { W, H } from '../../config.js';
 import { playLearn } from '../../minigames/learn.js';
 import { LEARN } from '../../minigames/learn/ch18.js';
+import { playGame, GAMES } from './games.js';
 
 const ITEM_NAMES = { chest: 'a sea chest', book: 'English books', cane: 'a bundle of sugar cane' };
 // Each load has one place to go, a counter, a "done" flag and the flag that starts the job.
@@ -120,8 +123,13 @@ export function enterArea(S, id) {
   const area = S.area || S.world.areas[id];
   const c = area.c18;
   Object.assign(st, { id, c, people: [], decor: [], stations: [], marks: [], carryImg: null, game: null });
+  if (st.fx) st.fx.forEach(o => o.destroy());
+  Object.assign(st, { fx: [], drops: [], cloudy: [], flash: null, flashT: rand(3, 9) });
   if (!c) { setHud(S, ''); return; }
   const f = flags(S);
+
+  ownGround(S, id, area);
+  weather(S, id);
 
   // A load does not travel between times and places.
   if (f.c18_carrying && f.c18_carryArea !== id) dropLoad(S);
@@ -132,6 +140,7 @@ export function enterArea(S, id) {
     if (opt && opt.flat) img.zy = -5e7;   // laid on the ground: everyone walks over it
     S.layer.add(img);
     st.decor.push({ img, key, x, y, opt });
+    if (SMOKE[key]) smoke(S, img.x + SMOKE[key][0], img.y - SMOKE[key][1]);
     // ships ride the swell
     if (/ship/.test(key)) {
       S.tweens.add({ targets: img, y: img.y + 1, angle: { from: -0.6, to: 0.6 }, duration: 1300 + x * 37, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
@@ -172,6 +181,76 @@ export function enterArea(S, id) {
   S.topLayer.add(st.carryImg);
 }
 
+// ---------------------------------------------------------------- the world around you
+
+// This chapter's own ground and walls replace the shared ones.
+function ownGround(S, id, area) {
+  const key = 'c18_ground_' + id;
+  paintGround(S, key, area.map, id);
+  for (const o of [...S.topLayer.list]) if (o.texture && o.texture.key === S.groundKey + '_top') o.destroy();
+  S.groundKey = key;
+  S.ground.setTexture(key);
+  S.topLayer.addAt(S.add.image(0, 0, key + '_top').setOrigin(0), 0);
+  // banner cloth on every pole
+  area.map.forEach((row, y) => [...row].forEach((ch, x) => {
+    if (ch !== 'Z' && ch !== '"') return;
+    const flag = S.add.image(x * TILE + 9, y * TILE - 22, ch === 'Z' ? 'c18_flag_uk' : 'c18_flag_na').setOrigin(0, 0);
+    S.topLayer.add(flag);
+    S.tweens.add({ targets: flag, scaleX: 0.72, duration: 420 + x * 9, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+  }));
+}
+
+// Where smoke leaves a big picture: [right of centre, above the foot].
+const SMOKE = { c18_steamship: [0, 62], c18_mill: [14, 78], c18_hut: [0, 34], c18_barracks: [30, 50] };
+function smoke(S, x, y) {
+  for (let i = 0; i < 3; i++) {
+    const p = S.add.image(x, y, 'c18_puff').setAlpha(0);
+    S.topLayer.add(p);
+    S.tweens.add({ targets: p, x: x + 24, y: y - 40, scale: { from: 0.5, to: 1.9 }, alpha: { from: 0.8, to: 0 }, duration: 3000, delay: i * 1000, repeat: -1 });
+  }
+}
+
+// Screen-wide layers: light, monsoon rain or blown dust, drifting cloud shadow
+// and palm fronds hanging in front.
+const SKY = {
+  batavia: { tint: 0xffb46a, a: 0.07, n: 22 }, plassey: { tint: 0x14283c, a: 0.2, n: 55 },
+  calcutta: { tint: 0x2a5a70, a: 0.13, n: 40 }, delhi: { tint: 0xff6a2a, a: 0.11, n: 22, dust: 0xffb46a },
+  natal: { tint: 0xffd27a, a: 0.07, n: 22, dust: 0xe8d09a }, honolulu: { tint: 0x6ad0ff, a: 0.05, n: 18, dust: 0xffb0c4 },
+};
+function weather(S, id) {
+  const st = S.c18, k = SKY[id] || SKY.batavia, keep = o => { st.fx.push(o); return o; };
+  keep(S.add.rectangle(0, 0, W, H, k.tint, k.a).setOrigin(0).setDepth(61));
+  for (let i = 0; i < 2; i++) st.cloudy.push(keep(S.add.ellipse(i * 320, 80 + i * 110, 190, 90, 0x0a1420, 0.13).setDepth(61)));
+  for (let i = 0; i < k.n; i++) {
+    const o = keep(!k.dust ? S.add.rectangle(rand(0, W), rand(16, H), 1, 7, 0xbfe0ea, 0.45).setAngle(16)
+      : S.add.rectangle(rand(0, W), rand(16, H), 2, id === 'honolulu' ? 2 : 1, k.dust, 0.75));
+    o.setDepth(63);
+    st.drops.push({ o, vx: k.dust ? rand(18, 48) : -70, vy: k.dust ? rand(-4, 16) : rand(230, 300) });
+  }
+  if (!k.dust) st.flash = keep(S.add.rectangle(0, 0, W, H, 0xdff0ff, 0).setOrigin(0).setDepth(64));
+  if (id !== 'delhi') for (const flip of [false, true]) {
+    const frond = keep(S.add.image(flip ? W + 8 : -8, H + 6, 'c18_frond').setOrigin(flip ? 1 : 0, 1).setFlip(flip, true).setDepth(66).setAlpha(0.92));
+    S.tweens.add({ targets: frond, angle: flip ? -3 : 3, duration: flip ? 2500 : 2100, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+  }
+  keep(S.add.image(0, 0, 'vignette').setOrigin(0).setDisplaySize(W, H).setDepth(67).setAlpha(0.7));
+  keep(S.add.rectangle(0, 0, W, 2, parseInt(PAL.iron.slice(1), 16)).setOrigin(0).setDepth(68));
+}
+
+function animate(S, dt) {
+  const st = S.c18, s = Math.min(dt, 50) / 1000;
+  st.cloudy.forEach((c, i) => { c.x += (9 + i * 5) * s; if (c.x > W + 100) c.x = -100; });
+  for (const d of st.drops) {
+    d.o.x += d.vx * s; d.o.y += d.vy * s;
+    if (d.o.y > H - 8 || d.o.y < 14) { d.o.y = d.vy > 100 ? 16 : rand(16, H - 8); d.o.x = rand(0, W + 40); }
+    if (d.o.x < 0) d.o.x += W;
+    if (d.o.x > W + 40) d.o.x -= W;
+  }
+  if (st.flash) {
+    st.flashT -= s;
+    if (st.flashT <= 0) { st.flashT = rand(7, 15); st.flash.setAlpha(0.35); S.tweens.add({ targets: st.flash, alpha: 0, duration: 350 }); }
+  }
+}
+
 // ---------------------------------------------------------------- acts
 
 export function act(S, str) {
@@ -204,6 +283,7 @@ export function update(S, time, dt) {
   const st = S.c18;
   if (!st || !st.c) return;
   depthSort(S);
+  animate(S, dt);
   if (st.game && S.overlay !== st.game.root) st.game = null;   // closed some other way
   if (st.game) return;
   const f = flags(S);
@@ -251,15 +331,15 @@ function stations(S) {
 const OWNERS = { java: 'mapmaker', plan: 'clive', reform: 'teacher', rising: 'scribe', veld: 'elder', kinds: 'mteacher' };
 const TITLES = {
   java: 'How a company took an island', plan: 'Plassey: won before it began', reform: "The schoolmaster's lesson",
-  rising: 'The rising of 1857', veld: 'Three peoples on the veld', kinds: 'Two kinds of colony',
+  rising: 'The rising of 1857', veld: 'Hold the border of Zululand', kinds: 'The steamer and the two colonies',
 };
-const BACKDROPS = { java: 'c18_bg_java', plan: 'c18_bg_plan', reform: 'c18_bg_reform', rising: 'c18_bg_rising', kinds: 'c18_bg_kinds' };
+const BACKDROPS = { java: 'c18_bg_java', reform: 'c18_bg_reform', rising: 'c18_bg_rising' };
 
 function minigame(S, kind) {
   const st = S.c18;
-  if (!LEARN[kind] || S.overlay) return;
+  if (!(GAMES[kind] || LEARN[kind]) || S.overlay) return;
   const root = S.panel(TITLES[kind] || 'Test');
-  // a painted backdrop inside the frame (the veld run paints its own moving one)
+  // a painted backdrop behind the learning games (games.js paints its own fields)
   const bg = BACKDROPS[kind];
   if (bg && S.textures.exists(bg)) root.add(S.add.image(44, 46, bg).setOrigin(0));
   const g = { kind, root, over: false };
@@ -282,7 +362,8 @@ function minigame(S, kind) {
     });
   };
   g.finish = finish;
-  playLearn(S, root, LEARN[kind], finish);
+  if (GAMES[kind]) playGame(S, root, kind, finish);
+  else playLearn(S, root, LEARN[kind], finish);
 }
 
 // ---------------------------------------------------------------- the gold arrow
