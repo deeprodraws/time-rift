@@ -211,6 +211,8 @@ Recorded tracks: list a file in `FILES` at the bottom of `src/core/music.js`
 under a track name and it plays instead of the chiptune of that name (the
 chiptune stays as the fallback). The adventure theme "Sands of Home" and the
 battle theme "Boss Blitzfire" were made with ElevenMusic.
+Chapter 2 registers its own cutscene and sailing tracks (assets/music/ch2/,
+also made with ElevenMusic) with `music.addFiles` in `src/chapters/ch2/SailScene.js`.
 
 ## Which music plays where
 

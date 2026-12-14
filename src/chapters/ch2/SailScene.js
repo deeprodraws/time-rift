@@ -25,6 +25,11 @@ import { QuestionDeck } from '../../data/QuestionDeck.js';
 import { clamp, shuffle, rand, pick } from '../../core/util.js';
 import { currentStep } from '../../core/guide.js';
 
+// Chapter 2's own recordings (made with ElevenMusic). Registered when the game loads this file.
+music.addFiles(
+  { ch2_story: 'assets/music/ch2/ch2-story.mp3', ch2_sail: 'assets/music/ch2/ch2-sail.mp3' },
+  { ch2_story: 'story', ch2_sail: 'caravan' });
+
 const TOP = 16, BOT = 15;                // HUD bars
 const MAX_SPEED = 74;                    // px per second at the best angle
 const TURN = 2.4;                        // radians per second

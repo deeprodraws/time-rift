@@ -5,7 +5,7 @@
   "name": "The Steppe Storm",
   "hp": 2000
  },
- "storyMusic": "story",
+ "storyMusic": "ch2_story",
  "vocab": [
   {
    "term": "Dhow",
@@ -670,7 +670,7 @@
   "start": "zenj",
   "shardsNeeded": 10,
   "zoom": 1.5,
-  "music": "caravan",
+  "music": "ch2_sail",
   "gateAt": "Baghdad",
   "intro": "Find 10 time shards across the Monsoon Sea, then enter the rift in Baghdad. Start with the ivory merchant in the Zenj market. Press J for your journal.",
   "quests": [
