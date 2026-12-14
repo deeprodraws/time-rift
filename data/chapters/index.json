@@ -1,6 +1,14 @@
 {
   "chapters": [
     {
+      "id": "ch9-world-in-1450",
+      "title": "Chapter 9: The World in 1450",
+      "subtitle": "Ming fleets, plague, Renaissance, Polynesia",
+      "file": "ch9-world-in-1450.json",
+      "number": 9,
+      "years": "1300 - 1453"
+    },
+    {
       "id": "ch15-muslim-empires",
       "title": "Chapter 15: The Muslim Empires",
       "subtitle": "Ottomans, Safavids, Mughals",

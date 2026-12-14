@@ -11,6 +11,9 @@ import { loadChapter } from '../data/chapters.js';
 
 export async function startChapter(scene, meta, cls, opts = {}) {
   const chapter = await loadChapter(meta);
+  // A chapter can bring its own code (art and gameplay): world.module, relative to src/.
+  if (chapter.world && chapter.world.module && !chapter.code) chapter.code = await import('../' + chapter.world.module);
+  if (chapter.code && chapter.code.boot) chapter.code.boot(scene);
   const others = CLASS_ORDER.filter(c => c !== cls);
   const players = [
     { id: 'p1', name: 'YOU', cls, isBot: false },
