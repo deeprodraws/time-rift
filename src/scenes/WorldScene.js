@@ -73,6 +73,7 @@ export default class WorldScene extends Phaser.Scene {
     this.deck = new QuestionDeck(chapter.vocab);
     this.myCls = this.cfg.players.find(p => p.id === this.cfg.localPlayerId).cls;
     this.heroKey = this.textures.exists('hero_' + this.myCls) ? 'hero_' + this.myCls : this.myCls;
+    this.mod = chapter.mod ? new chapter.mod(this) : null;   // a chapter's own look and gameplay, if it has one
 
     // A chapter's own cast: world.cast is { key: person description } (see core/people.js).
     Object.entries(world.cast || {}).forEach(([k, o]) => makePerson(this, k, o));
@@ -156,6 +157,7 @@ export default class WorldScene extends Phaser.Scene {
     }
     if (act.fx) { this.cameras.main.shake(900, 0.008); this.cameras.main.flash(300, 255, 236, 190); sfx.play('phase'); }
     if (act.charge) s.charge = Math.min(COMBO_CAP, s.charge + act.charge);
+    if (act.mod && this.mod) this.mod.action(act.mod, act);
     this.refresh();
     this.save();
   }
@@ -168,7 +170,7 @@ export default class WorldScene extends Phaser.Scene {
     this.state.area = id;
     this.rows = area.map;
     this.indoor = !!area.indoor;
-    this.tiles = this.tileSet(this.indoor);
+    this.tiles = (this.mod && this.mod.tilesFor) ? this.mod.tilesFor(this.indoor) : this.tileSet(this.indoor);
     if (this.layer) this.layer.destroy(true);
     if (this.topLayer) this.topLayer.destroy(true);
 
@@ -183,6 +185,8 @@ export default class WorldScene extends Phaser.Scene {
     if (area.image) {
       const cols = Math.max(...this.rows.map(r => r.length)), rows = this.rows.length;
       this.map = { width: cols * TILE, height: rows * TILE, cols, rows };
+    } else if (this.mod && this.mod.paintMap) {
+      this.map = this.mod.paintMap(this, 'worldmap', painted, { indoor: this.indoor, style: area.style });
     } else this.map = this.paintArea(painted, area);
     this.layer = this.add.container(0, 0).setScale(this.Z);
     this.ground = this.add.image(0, 0, this.groundKey).setOrigin(0);
@@ -318,6 +322,7 @@ export default class WorldScene extends Phaser.Scene {
     this.moveCamera();
     this.showBanner(area);
     if (area.enter) this.apply(area.enter);
+    if (this.mod) this.mod.enterArea(id, area, fromExit);
     this.save();
   }
 
@@ -495,7 +500,7 @@ export default class WorldScene extends Phaser.Scene {
     this.topLayer.setPosition(-Math.round(cx * Z), -Math.round(cy * Z));
   }
 
-  busy() { return this.dialog.active || this.dialog.justClosed || !!this.quiz || !!this.overlay || this.leaving; }
+  busy() { return this.dialog.active || this.dialog.justClosed || !!this.quiz || !!this.overlay || this.leaving || !!(this.mod && this.mod.busy()); }
 
   // ---------- people ----------
 
@@ -732,6 +737,7 @@ export default class WorldScene extends Phaser.Scene {
   update(time, delta) {
     const dt = Math.min(delta, 100);
     this.dialog.update(dt);
+    if (this.mod) this.mod.update(time, dt);
 
     // Petals, leaves, rain: drift across the screen and wrap around.
     for (const m of this.motes) {

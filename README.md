@@ -231,6 +231,10 @@ battle theme "Boss Blitzfire" were made with ElevenMusic.
 Chapter 2 registers its own cutscene and sailing tracks (assets/music/ch2/,
 also made with ElevenMusic) with `music.addFiles` in `src/chapters/ch2/SailScene.js`.
 
+A chapter can register its own recorded tracks with `music.addFiles(...)`, for
+example Chapter 5 registers `ch5_story` (its cutscene track, in
+`assets/music/ch5/`) when it loads. Music made with ElevenMusic.
+
 ## Which music plays where
 
 `src/core/music.js` maps track names to files: menus and cutscenes share the

@@ -38,6 +38,12 @@
       "title": "Chapter 3: The Mongol Empire",
       "subtitle": "story mode",
       "file": "ch3-mongol-empire.json"
+    },
+    {
+      "id": "ch5-islamic-expressionism",
+      "title": "Chapter 5: The Age of Islamic Expressionism",
+      "subtitle": "Middle East, South and Southeast Asia",
+      "file": "ch5-islamic-expressionism.json"
     }
   ]
 }
