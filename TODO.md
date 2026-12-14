@@ -12,7 +12,7 @@ Last updated 2026-12-14. A new chat can start from this file: "Read TODO.md in t
 ## Chapters 16 to 30
 - [x] 16 (by Duet), merged
 - [x] 19 merged locally, needs on-screen check
-- [ ] 18 built on branch `chapter-18`, merge and check
+- [ ] 18 merged locally, needs on-screen check
 - [ ] 17 partly built (only minigames) in `worktrees/agent-aa4c2e66ff9329957`
 - [ ] 20 being finished in `worktrees/agent-a53a8de255651cebe`
 - [ ] 21 being finished in `worktrees/agent-a398f026f261a4d4f`

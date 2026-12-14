@@ -149,6 +149,15 @@
       "file": "ch16-asian-transitions.json"
     },
     {
+      "id": "ch18-industrialization-imperialism",
+      "title": "Chapter 18: Industrialization and Imperialism: The Making of the European Global Order",
+      "subtitle": "Europe's empires and the machines behind them",
+      "file": "ch18-industrialization-imperialism.json",
+      "number": 18,
+      "years": "1750-1914",
+      "color": "#5a6a80"
+    },
+    {
       "id": "ch19-consolidation-of-latin-america",
       "title": "Chapter 19: The Consolidation of Latin America, 1810-1920",
       "subtitle": "Liberators, caudillos, coffee and the canal",
