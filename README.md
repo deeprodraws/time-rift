@@ -75,7 +75,7 @@ appear under that domain instead of `github.io`.
 
    ```json
    { "id": "unit4-transoceanic", "title": "Unit 4: Transoceanic Connections",
-     "subtitle": "c. 1450 - 1750", "file": "unit4-transoceanic.json" }
+     "subtitle": "c. 1450 - 1750", "file": "unit4-transoceanic.json", "portal": "empire" }
    ```
 
 Chapter file format:
@@ -199,10 +199,27 @@ input, so it gets stuck wherever a player would. In the browser console:
     bot.run([['talk', 'Grand Vizier'], ['exit', '{'], ['items'], ['shards'], ['gate']]);
     bot.log
 
+## Rift Island (the hub)
+
+"Explore Rift Island" on the title screen lets you pick a hero and walk around
+a floating island at night. Each glowing portal leads to a chapter, people on
+the island talk, and when a chapter ends you land back in front of the portal
+you used.
+
+- Which chapter is behind which portal: add `"portal"` to its entry in
+  `data/chapters/index.json`. The slots are `japan` (red, west), `islam`
+  (blue, east) and `empire` (gold, north). The fourth portal is sealed.
+- The art is drawn in code by `src/core/hubart.js` (map, props, cliff, and the
+  night lighting). Move things by editing the `put(...)` lines and the
+  `sprite(...)` lines there.
+- People and what they say are in the `PEOPLE` list at the top of
+  `src/scenes/HubScene.js`. Each talk is the next set of lines in `talks`.
+- Its music is the `hub` track in `src/core/music.js`.
+
 ## Music
 
 Music is generated in the browser by `src/core/music.js` (no audio files).
-There are four tracks: `story` (title and cutscenes), `world`, `battle`
+There are several tracks: `story` (title and cutscenes), `hub` (Rift Island), `world`, `battle`
 (speeds up each boss phase) and `victory`. A track is just rows of note names,
 so you can edit the tunes or add your own in the `TRACKS` block. `M` mutes
 music and sound effects.
@@ -256,7 +273,7 @@ src/
   data/                     chapter loading, spaced-repetition question deck
   net/                      session layer (see below)
   minigames/                Knight, Archer, Mage, Healer, DodgePhase
-  scenes/                   Boot, Menu, Cutscene, World, Battle, Results
+  scenes/                   Boot, Menu, Hub, Cutscene, World, Battle, Results
 ```
 
 ## Multiplayer

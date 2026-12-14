@@ -17,6 +17,22 @@ const TRACKS = {
     ]
   },
 
+  // Rift Island: a slow, dreamy arpeggio in C Lydian (the F# makes it float).
+  hub: {
+    bpm: 84, spb: 2, loop: true,
+    voices: [
+      { wave: 'triangle', vol: 0.17, len: 2.2, notes:
+        'C4 G4 E5 G4 D5 G4 F#5 G4  A3 E4 C5 E4 B4 E4 C5 E4  F3 C4 A4 C4 G4 C4 A4 C4  G3 D4 B4 D4 F#5 D4 B4 D4 ' +
+        'C4 G4 E5 G4 D5 G4 B5 G4  A3 E4 C5 E4 B4 E4 G5 E4  F3 C4 A4 C4 E5 C4 D5 C4  G3 D4 F#4 A4 B4 - - -' },
+      { wave: 'sine', vol: 0.22, len: 7.5, notes:
+        'C2 - - - - - - -  A1 - - - - - - -  F1 - - - - - - -  G1 - - - - - - - ' +
+        'C2 - - - - - - -  A1 - - - - - - -  F1 - - - - - - -  G1 - - - D2 - - -' },
+      { wave: 'sine', vol: 0.06, len: 6, notes:
+        'E6 - - - - - - -  - - - - - - - -  C6 - - - - - - -  - - - - - - - - ' +
+        'G6 - - - - - - -  - - - - - - - -  A5 - - - - - - -  B5 - - - - - - -' }
+    ]
+  },
+
   // Overworld: a calm walking tune in the same family of scales (A B C E F).
   world: {
     bpm: 100, spb: 2, loop: true,

@@ -1,16 +1,18 @@
-// Title -> chapter select -> class select. Builds the same config object a
-// multiplayer lobby will build later, then starts BattleScene.
+// Title -> chapter select -> class select, then core/launch.js starts the
+// chapter. "Explore Rift Island" picks a class and goes to the hub instead,
+// where the portals lead to the chapters.
 
-import { loadSave } from '../core/save.js';
-import { W, H, CLASSES, CLASS_ORDER, BOT_NAMES } from '../config.js';
+import { W, H, CLASSES, CLASS_ORDER } from '../config.js';
 import { fitCamera } from '../core/pixel.js';
 import { txt, button } from '../core/ui.js';
 import { sfx } from '../core/sfx.js';
 import { music } from '../core/music.js';
-import { loadChapter } from '../data/chapters.js';
+import { startChapter } from '../core/launch.js';
 
 export default class MenuScene extends Phaser.Scene {
   constructor() { super('Menu'); }
+
+  init(data) { this.pickHero = !!(data && data.pickHero); }
 
   create() {
     fitCamera(this);
@@ -26,7 +28,8 @@ export default class MenuScene extends Phaser.Scene {
 
     this.page = this.add.container(0, 0);
     this.status = txt(this, W / 2, H - 10, '', { ox: 0.5, oy: 0.5, color: '#ff8a8a' });
-    this.showChapters();
+    if (this.pickHero) this.showClasses(null);
+    else this.showChapters();
   }
 
   drawBackdrop() {
@@ -72,15 +75,19 @@ export default class MenuScene extends Phaser.Scene {
         }
         this.page.add(b);
       });
-      this.page.add(txt(this, W / 2, H - 58, 'Pick a chapter to play solo or to host a room.', { ox: 0.5, oy: 0.5, color: '#6d6796' }));
+      this.page.add(txt(this, W / 2, H - 58, 'Pick a chapter, or explore the island and walk into its portals.', { ox: 0.5, oy: 0.5, color: '#6d6796' }));
       this.page.add(txt(this, W / 2, H - 14, 'Music made with ElevenMusic', { ox: 0.5, oy: 0.5, color: '#4f4a72' }));
-      this.page.add(button(this, W / 2 - 100, H - 46, 200, 22, 'JOIN A ROOM WITH A CODE', () => this.scene.start('Lobby', { role: 'join' }), { stroke: 0x7df0ff, color: '#7df0ff' }));
+      const explore = button(this, W / 2 - 206, H - 46, 200, 22, 'EXPLORE RIFT ISLAND', () => this.showClasses(null), { stroke: 0xffd75e, color: '#ffd75e', fill: 0x2a1a4a, hover: 0x4a2d7a });
+      this.tweens.add({ targets: explore.rect, alpha: 0.75, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+      this.page.add(explore);
+      this.page.add(button(this, W / 2 + 6, H - 46, 200, 22, 'JOIN A ROOM WITH A CODE', () => this.scene.start('Lobby', { role: 'join' }), { stroke: 0x7df0ff, color: '#7df0ff' }));
     });
   }
 
+  // meta = null: picking a hero for Rift Island.
   showClasses(meta) {
     this.setPage(() => {
-      this.page.add(txt(this, W / 2, 78, meta.title + '  -  CHOOSE YOUR CLASS', { ox: 0.5, oy: 0.5, color: '#9c96c8', wrap: W - 16, align: 'center', spacing: -3 }));
+      this.page.add(txt(this, W / 2, 78, (meta ? meta.title : 'RIFT ISLAND') + '  -  CHOOSE YOUR CLASS', { ox: 0.5, oy: 0.5, color: '#9c96c8', wrap: W - 16, align: 'center', spacing: -3 }));
       const cw = 108, gap = 8, x0 = (W - (cw * 4 + gap * 3)) / 2;
       CLASS_ORDER.forEach((id, i) => {
         const c = CLASSES[id];
@@ -93,10 +100,11 @@ export default class MenuScene extends Phaser.Scene {
         card.setInteractive({ useHandCursor: true })
           .on('pointerover', () => { card.setFillStyle(0x2a2356); sprite.y = y + 28; })
           .on('pointerout', () => { card.setFillStyle(0x14102a); sprite.y = y + 30; })
-          .on('pointerdown', () => { sfx.play('select'); this.begin(meta, id); });
+          .on('pointerdown', () => { sfx.play('select'); if (meta) this.begin(meta, id); else this.scene.start('Hub', { cls: id }); });
         this.page.add([card, sprite, name, skill, desc]);
       });
       this.page.add(button(this, 8, H - 22, 60, 18, '< Back', () => this.showChapters()));
+      if (!meta) return;
       // Story mode plays the chapter's cutscene and overworld first (if it has them).
       const label = () => 'Mode: ' + (this.story ? 'STORY + BOSS' : 'BOSS ONLY');
       const mode = button(this, W - 148, H - 22, 140, 18, label(), () => {
@@ -113,19 +121,7 @@ export default class MenuScene extends Phaser.Scene {
     this.busy = true;
     this.status.setColor('#c9b8ff').setText('Opening the rift...');
     try {
-      const chapter = await loadChapter(meta);
-      const others = CLASS_ORDER.filter(c => c !== cls);
-      const players = [
-        { id: 'p1', name: 'YOU', cls, isBot: false },
-        ...others.map((c, i) => ({ id: 'bot' + (i + 1), name: BOT_NAMES[i], cls: c, isBot: true }))
-      ];
-      const cfg = { mode: 'local', chapter, players, localPlayerId: 'p1', story: this.story };
-      const first = this.story && chapter.world ? 'World' : 'Battle';
-      // A saved journey skips the opening cutscene and resumes in the overworld.
-      const resume = first === 'World' && !!loadSave(chapter.id);
-      const intro = !resume && this.story && chapter.cutscenes && chapter.cutscenes.intro;
-      if (intro) this.scene.start('Cutscene', { shots: intro, music: chapter.storyMusic, next: { key: first, data: cfg } });
-      else this.scene.start(first, cfg);
+      await startChapter(this, meta, cls, { story: this.story });
     } catch (err) {
       this.busy = false;
       this.status.setColor('#ff8a8a').setText('Chapter error: ' + err.message);

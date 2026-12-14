@@ -1,0 +1,34 @@
+// Starting a chapter, shared by the menu and Rift Island.
+//
+// Builds the same config a multiplayer lobby builds (you plus three bots),
+// then plays the intro cutscene, the overworld or the boss fight.
+// opts: { story: true/false, hub: { cls, from } }. With `hub` set, the end
+// screen and the journal offer "Back to island" instead of the main menu.
+
+import { CLASS_ORDER, BOT_NAMES } from '../config.js';
+import { loadSave } from './save.js';
+import { loadChapter } from '../data/chapters.js';
+
+export async function startChapter(scene, meta, cls, opts = {}) {
+  const chapter = await loadChapter(meta);
+  const others = CLASS_ORDER.filter(c => c !== cls);
+  const players = [
+    { id: 'p1', name: 'YOU', cls, isBot: false },
+    ...others.map((c, i) => ({ id: 'bot' + (i + 1), name: BOT_NAMES[i], cls: c, isBot: true }))
+  ];
+  const story = opts.story !== false;
+  const cfg = { mode: 'local', chapter, players, localPlayerId: 'p1', story };
+  if (opts.hub) cfg.hub = opts.hub;
+  const first = story && chapter.world ? 'World' : 'Battle';
+  // A saved journey skips the opening cutscene and resumes in the overworld.
+  const resume = first === 'World' && !!loadSave(chapter.id);
+  const intro = !resume && story && chapter.cutscenes && chapter.cutscenes.intro;
+  if (intro) scene.scene.start('Cutscene', { shots: intro, music: chapter.storyMusic, next: { key: first, data: cfg } });
+  else scene.scene.start(first, cfg);
+}
+
+// Where to go when a chapter ends: back to the island you came from, or the menu.
+export function goHome(scene, cfg) {
+  if (cfg && cfg.hub) scene.scene.start('Hub', cfg.hub);
+  else scene.scene.start('Menu');
+}

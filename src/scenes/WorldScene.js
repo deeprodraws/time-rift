@@ -23,6 +23,7 @@ import { txt, button, burst, floatText } from '../core/ui.js';
 import { DialogBox } from '../core/dialog.js';
 import { paintMap, tilesFor, TILE } from '../core/tiles.js';
 import { music } from '../core/music.js';
+import { goHome } from '../core/launch.js';
 import { sfx } from '../core/sfx.js';
 import { loadSave, storeSave, clearSave } from '../core/save.js';
 import { QuestionDeck } from '../data/QuestionDeck.js';
@@ -662,7 +663,7 @@ export default class WorldScene extends Phaser.Scene {
     }
     if (page > 0) add(button(this, 48, H - 48, 70, 18, '< Back', () => { this.journalPage = page - 1; this.drawJournal(); }));
     if (page < notePages) add(button(this, 124, H - 48, 96, 18, 'Scrolls >', () => { this.journalPage = page + 1; this.drawJournal(); }));
-    add(button(this, W - 222, H - 48, 96, 18, 'Quit to menu', () => { this.save(); this.scene.start('Menu'); }));
+    add(button(this, W - 222, H - 48, 96, 18, this.cfg.hub ? 'Back to island' : 'Quit to menu', () => { this.save(); goHome(this, this.cfg); }));
     add(button(this, W - 120, H - 48, 72, 18, 'Close', () => this.closeOverlay()));
   }
 
