@@ -212,6 +212,10 @@ under a track name and it plays instead of the chiptune of that name (the
 chiptune stays as the fallback). The adventure theme "Sands of Home" and the
 battle theme "Boss Blitzfire" were made with ElevenMusic.
 
+A chapter can register its own recorded tracks with `music.addFiles(...)`, for
+example Chapter 5 registers `ch5_story` (its cutscene track, in
+`assets/music/ch5/`) when it loads. Music made with ElevenMusic.
+
 ## Which music plays where
 
 `src/core/music.js` maps track names to files: menus and cutscenes share the

@@ -1047,7 +1047,7 @@ CHAPTER = {
     'id': 'ch5-islamic-expressionism',
     'title': 'Chapter 5: The Age of Islamic Expressionism',
     'boss': {'name': 'Hulegu, the Mongol Khan', 'hp': 2000, 'sprite': 'b5_hulegu'},
-    'storyMusic': 'caravan',
+    'storyMusic': 'ch5_story',
     'vocab': [{'term': t, 'definition': d} for t, d in VOCAB],
     'timeline': [{'event': e, 'year': y} for e, y in TIMELINE],
     'regions': [{'term': t, 'region': r} for t, r in REGIONS],

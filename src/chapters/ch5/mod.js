@@ -15,11 +15,14 @@
 import { paintMap, tilesFor, TILE } from '../../core/tiles.js';
 import { txt, burst, floatText } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
+import { music } from '../../core/music.js';
 import { W, H } from '../../config.js';
 import { paintCh5Map, ch5Tiles, WATER } from './painter.js';
 import { makeCh5Art, BUILDINGS } from './art.js';
 
 export function prepare() {
+  // Recorded cutscene track (made with ElevenMusic). Falls back to the chiptune if the file fails.
+  if (music.addFiles) music.addFiles({ ch5_story: 'assets/music/ch5/ch5-story.mp3' }, { ch5_story: 'caravan' });
   if (window.timeRift) makeCh5Art(window.timeRift);
 }
 
