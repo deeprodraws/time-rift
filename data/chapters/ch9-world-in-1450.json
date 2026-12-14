@@ -2492,7 +2492,7 @@
          "lines": [
           "Filippo Brunelleschi, architect. The nave of this cathedral was finished last century. The dome? Nobody could work out how to build it.",
           "Until me. No wooden scaffolding at all. Eight big ribs, eight pairs of thinner ribs, tied together by nine sets of horizontal ties.",
-          "The ribs hold the workers up as the dome rises. Help me set them? Press SPACE when the crane swings each rib into place."
+          "The ribs hold the workers up as the dome rises. Help me set them? Each rib goes up when you match a name to what they did."
          ],
          "if": [
           "!dome_won"
@@ -2574,7 +2574,7 @@
         {
          "lines": [
           "Shh! My master Cimabue is about to come back. I painted a fly on the nose of his portrait. Can you spot it?",
-          "Press SPACE when the magnifier passes over the painted fly."
+          "Find the one card that does not fit, the way you would spot a painted fly."
          ],
          "if": [
           "!fly_won"
@@ -3004,7 +3004,7 @@
          "lines": [
           "A compass tells us north. This astrolabe tells us how far north, our latitude, by reckoning from the stars.",
           "We learned of both through Arab merchants and the Chinese. Take the helm with me tonight. Steer to the Azores!",
-          "UP and DOWN keep the guide star on the line."
+          "First, the story of how we got here. Put each chain of events in order."
          ],
          "if": [
           "!sail_won"
@@ -3502,7 +3502,7 @@
         {
          "lines": [
           "We have no writing. So we remember. I chant the families of our chiefs, all the way back to the first war canoes.",
-          "Chant with me. Watch the drum, then repeat the beats with the arrow keys."
+          "Paddle with me. Catch what fits the region I call, and let the rest pass."
          ],
          "if": [
           "!chant_won"

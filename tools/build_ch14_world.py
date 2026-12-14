@@ -155,7 +155,7 @@ MOSCOW_PEOPLE = {
     'architect': NPC('Italian Architect', 'c14_architect', [
         T(['The tsars brought us from Italy to design their churches, and the royal palace you see here in the Kremlin.',
            'We take Renaissance styles and bend them to Russian building traditions. The result is a dome shaped like an onion.',
-           'The drums are built. Drop each dome onto its drum as it swings. Gently!'],
+           'Before the domes go up, tell me how Russia got here. Put each story in order.'],
           ['ivan_met', '!domes_played'], True,
           {'mod': 'game:domes', 'note': 'The tsars imported Italian artists and architects to design churches and the royal palace in the Kremlin. They adapted Renaissance styles to Russian traditions, producing the ornate onion-shaped domes.'}),
         T(['Five domes, gold and bright. A Russian church, built with Italian skill. Take this, with my thanks.'],
@@ -417,7 +417,7 @@ PETER_PEOPLE = {
            'I brought scores of Western artisans home with me. Now Russia has its first navy, and a new capital by the sea.'],
           ['!peter_met'], True, {'set': ['peter_met'], 'note': 'Peter the Great (r. 1689-1725), six feet eight inches tall, traveled to the West in disguise, worked as a ship\'s carpenter in Holland, and brought scores of Western artisans back to Russia.'}),
         T(['My nobles still look like Mongols. Long beards, long sleeves. Here they come now.',
-           'Trim the beards and the sleeves of the nobles. Leave the peasants alone. These changes are for the upper class only.'],
+           'Sort what I Westernized from what stayed the same. My changes were for the upper class, not the peasants.'],
           ['peter_met', '!beards_played'], True, {'mod': 'game:beards'}),
         T(['Clean chins and short sleeves. Western clothes for the nobles. Take this.',
            'The peasants keep their beards and their old ways. I care about the elite, and about power.'],

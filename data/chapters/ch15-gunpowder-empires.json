@@ -1241,7 +1241,7 @@
         },
         {
          "lines": [
-          "Four sellers have shown their weights. Now, the scales. Tell me which weights are honest."
+          "Four sellers have shown their weights. Now, the scales. Weigh each name against what they did."
          ],
          "if": [
           "rounds>=4",
@@ -1974,7 +1974,7 @@
         },
         {
          "lines": [
-          "Silk is here. Now watch the pattern, then tie the knots row by row."
+          "Silk is here. Each row of knots tells part of a story. Tie the rows in order."
          ],
          "if": [
           "silk_done",
@@ -2544,7 +2544,7 @@
         {
          "lines": [
           "A game of pachis? We play on a life-sized board. The palace dancers are the pieces.",
-          "Throw, and move your dancers home before mine."
+          "Each move is a choice an emperor made. Advise them well and keep the empire strong."
          ],
          "if": [
           "ice_done",

@@ -1851,7 +1851,7 @@
         {
          "lines": [
           "I want to draw the human body as it really is. Every muscle, every bone.",
-          "Hold the sketch steady while I draw. Press SPACE when the line crosses each gold mark."
+          "While I draw, sort each card. Italian Renaissance or Northern?"
          ],
          "if": [
           "!sketch_won"
@@ -2953,7 +2953,7 @@
          "lines": [
           "A Polish monk, Copernicus, showed that the planets move around the sun, not the earth. The Greeks had it wrong.",
           "Galileo used improved telescopes and was condemned by the church for it. Let us look for ourselves.",
-          "Keep the lens on the planet. Press SPACE when the line crosses each gold mark."
+          "Before you look, put each story of the new science in order."
          ],
          "if": [
           "!telescope_won"
@@ -3067,7 +3067,7 @@
         {
          "lines": [
           "Rene Descartes says to doubt everything we have been taught, and test it with reason.",
-          "This old schoolman says the ancients knew it all. Help me argue! Press SPACE fast to push your case."
+          "This old schoolman says the ancients knew it all. Help me argue! Sort each idea into the movement it came from."
          ],
          "if": [
           "!descartes_won"
@@ -3680,7 +3680,7 @@
         {
          "lines": [
           "It is the 1770s! In the coffeehouses, artisans and businessmen argue about the latest reform ideas.",
-          "This fellow says reason is dangerous. Help me win! Press SPACE fast to push our argument."
+          "This fellow says reason is dangerous. Help me win! Match each thinker to their big idea."
          ],
          "if": [
           "!coffee_won"
@@ -4146,7 +4146,7 @@
         {
          "lines": [
           "It is 1733 and I have built the flying shuttle. It crosses the threads on the loom automatically.",
-          "Let us test it. Press SPACE when the shuttle crosses each gold mark."
+          "Let us test it. Find the one card that does not fit."
          ],
          "if": [
           "!shuttle_won"

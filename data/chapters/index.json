@@ -140,12 +140,13 @@
       "file": "ch12-early-latin-america.json"
     },
     {
-      "id": "ch15-muslim-empires",
-      "title": "Chapter 15: The Muslim Empires",
-      "subtitle": "Ottomans, Safavids, Mughals",
-      "file": "ch15-muslim-empires.json",
-      "portal": "islam",
-      "years": "1514 - 1650s"
+      "id": "ch16-asian-transitions",
+      "title": "Chapter 16: Asian Transitions in an Age of Global Change",
+      "subtitle": "Spice forts, Ming China and Japan's closed door",
+      "number": 16,
+      "years": "1450-1750",
+      "color": "#c9783a",
+      "file": "ch16-asian-transitions.json"
     }
   ]
 }

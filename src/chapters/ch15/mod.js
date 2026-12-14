@@ -22,6 +22,8 @@ import { txt, burst, floatText, button } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
 import { rand } from '../../core/util.js';
 import { W, H } from '../../config.js';
+import { playLearn } from '../../minigames/learn.js';
+import { LEARN } from '../../minigames/learn/ch15.js';
 
 const ITEM_NAMES = { strips: 'leather strips', silk: 'a bale of silk', ice: 'a pot of ice' };
 const GUNS = 4, SILK = 3, ICES = 3;
@@ -275,7 +277,7 @@ function minigame(S, kind) {
     if (g.over) return;
     g.over = true;
     for (const [ev, fn] of g.keys) S.input.keyboard.off(ev, fn);
-    S.time.delayedCall(won ? 1400 : 1500, () => {
+    S.time.delayedCall(g.quick ? 120 : (won ? 1400 : 1500), () => {
       st.game = null;
       S.closeOverlay();
       if (won) {
@@ -292,6 +294,8 @@ function minigame(S, kind) {
   g.finish = finish;
   g.on = on;
   g.say = (x, y, str, col) => floatText(S, x, y, str, col).setDepth(450);
+  // The learning version of this game (src/minigames/learn/ch15.js) replaces the old one.
+  if (LEARN[kind]) { g.press = g.tick = g.key = () => {}; playLearn(S, root, LEARN[kind], won => { g.quick = true; finish(won); }); return; }
   root.add(button(S, W - 120, H - 46, 72, 18, 'Stop', () => { if (!g.over) finish(false); }));
   g.msg = txt(S, W / 2, H - 66, '', { ox: 0.5, color: '#f3ecdc', wrap: 380, align: 'center' });
   root.add(g.msg);

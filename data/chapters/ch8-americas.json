@@ -1400,7 +1400,7 @@
         {
          "lines": [
           "No wheel, no mill, no animals to turn a stone. So every morning we grind the corn by hand, on a metate.",
-          "Six hours a day. Grind with me? Press SPACE (or tap) each time the stone reaches the end of the board."
+          "Six hours a day. Grind with me, and tell me what you know. Is each thing Aztec or Inca?"
          ],
          "if": [
           "!metate_won"
@@ -2303,7 +2303,7 @@
         {
          "lines": [
           "A new chinampa! The water reaches every root because it is so narrow. Now we plant corn.",
-          "Four harvests a year, if you are quick. Press SPACE (or tap) when the corn turns gold."
+          "Four harvests a year. While the corn grows, tap each step of the story in order."
          ],
          "if": [
           "plot4",
@@ -3533,7 +3533,7 @@
           "Each cord is a place: thousands, hundreds, tens, ones. Help me knot today's census. Get three right."
          ],
          "if": [
-          "!quipu_done"
+          "!quipu_won"
          ],
          "mark": true,
          "do": {

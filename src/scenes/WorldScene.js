@@ -85,7 +85,10 @@ export default class WorldScene extends Phaser.Scene {
     // A chapter's own cast: world.cast is { key: person description } (see core/people.js).
     Object.entries(world.cast || {}).forEach(([k, o]) => makePerson(this, k, o));
 
-    const saved = this.cfg.fresh ? null : loadSave(chapter.id);
+    // A chapter scene that played part of the story (the ch4 river march) hands
+    // the state back in cfg.resume, so it survives even where storage is blocked.
+    const saved = this.cfg.resume || (this.cfg.fresh ? null : loadSave(chapter.id));
+    if (this.cfg.resume) this.cfg = { ...this.cfg, resume: null };
     this.state = saved || { area: world.start, x: null, y: null, flags: {}, taken: {}, shards: 0, charge: 0, notes: [] };
     // A chapter with a sea (world.sea) keeps the player on its sailing scene between towns.
     const arrive = this.cfg.arrive;
@@ -144,8 +147,8 @@ export default class WorldScene extends Phaser.Scene {
   ok(conds) {
     if (!conds) return true;
     return (Array.isArray(conds) ? conds : [conds]).every(c => {
-      const m = /^(\w+)>=(\d+)$/.exec(c);
-      if (m) return this.value(m[1]) >= Number(m[2]);
+      const m = /^(\w+)(>=|<)(\d+)$/.exec(c);   // "count>=3" or "count<3"
+      if (m) return m[2] === '<' ? this.value(m[1]) < Number(m[3]) : this.value(m[1]) >= Number(m[3]);
       return c[0] === '!' ? !this.value(c.slice(1)) : !!this.value(c);
     });
   }
@@ -478,7 +481,9 @@ export default class WorldScene extends Phaser.Scene {
     for (const q of this.world.quests || []) {
       if (q.start && !this.ok(q.start)) continue;
       const step = q.steps.find(s => !this.ok(s.done));
-      if (step) return step.text;
+      // A step can say what to do once its task is finished early ("then"), so the
+      // goal never asks for something that is already done.
+      if (step) return step.then && (step.where || []).some(w => w.until && this.ok(w.until)) ? step.then : step.text;
     }
     return this.state.shards >= this.need ? `Enter the rift at ${this.world.gateAt || 'the gate'}` : 'Explore, and find more time shards';
   }

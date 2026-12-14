@@ -19,6 +19,8 @@ import { txt, burst, floatText, button } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
 import { rand, shuffle } from '../../core/util.js';
 import { W, H } from '../../config.js';
+import { playLearn } from '../../minigames/learn.js';
+import { LEARN } from '../../minigames/learn/ch14.js';
 
 const RUNAWAYS = ['r1', 'r2', 'r3'];
 const HORSE_SPEED = 1.6;
@@ -320,7 +322,7 @@ function minigame(S, kind) {
     if (g.over) return;
     g.over = true;
     for (const [ev, fn] of g.keys) S.input.keyboard.off(ev, fn);
-    S.time.delayedCall(won ? 1400 : 1500, () => {
+    S.time.delayedCall(g.quick ? 120 : (won ? 1400 : 1500), () => {
       st.game = null;
       S.closeOverlay();
       if (won) {
@@ -337,6 +339,8 @@ function minigame(S, kind) {
   g.finish = finish;
   g.on = on;
   g.say = (x, y, str, col) => floatText(S, x, y, str, col).setDepth(450);
+  // The learning version of this game (src/minigames/learn/ch14.js) replaces the old one.
+  if (LEARN[kind]) { g.press = g.tick = g.key = () => {}; playLearn(S, root, LEARN[kind], won => { g.quick = true; finish(won); }); return; }
   root.add(button(S, W - 120, H - 46, 72, 18, 'Stop', () => { if (!g.over) finish(false); }));
   g.msg = txt(S, W / 2, H - 66, '', { ox: 0.5, color: '#f3ecdc', wrap: 380, align: 'center' });
   root.add(g.msg);
@@ -547,16 +551,16 @@ function sortGame(S, g) {
   const order = shuffle(cards);
   const zone = (x, label, col) => {
     root.add(S.add.rectangle(x, 60, 150, 130, col, 0.18).setOrigin(0).setStrokeStyle(1, col));
-    root.add(txt(S, x + 75, 66, label, { ox: 0.5, size: 8, color: '#f3ecdc', wrap: 140, align: 'center' }));
+    root.add(txt(S, x + 75, 66, label, { ox: 0.5, size: 10, color: '#f3ecdc', wrap: 140, align: 'center' }));
   };
   zone(48, '< LEFT\nHer enlightened image', 0xc9b8ff);
   zone(W - 198, 'RIGHT >\nHow she ruled', 0xb8312a);
   const card = S.add.container(W / 2, 70); root.add(card);
-  const box = S.add.rectangle(0, 0, 112, 54, 0x2a2030).setStrokeStyle(1, 0xe8b84a); card.add(box);
-  const name = txt(S, 0, 0, '', { ox: 0.5, oy: 0.5, size: 8, color: '#ffd75e', wrap: 104, align: 'center' }); card.add(name);
+  const box = S.add.rectangle(0, 0, 124, 62, 0x2a2030).setStrokeStyle(1, 0xe8b84a); card.add(box);
+  const name = txt(S, 0, 0, '', { ox: 0.5, oy: 0.5, size: 10, color: '#ffd75e', wrap: 116, align: 'center' }); card.add(name);
   const score = txt(S, W / 2, 200, '', { ox: 0.5, color: '#f3ecdc' }); root.add(score);
   let i = -1, right = 0, wrong = 0, y = 70, busy = 0;
-  const fall = 15;
+  const fall = 11;   // about 9 s per card, time to read it
   const show = () => score.setText(`Right ${right}    Wrong ${wrong}    (need 8 of 10)`);
   const next = () => {
     i++;
@@ -579,14 +583,14 @@ function sortGame(S, g) {
     const ok = c.left === left;
     if (ok) { right++; sfx.play('ok'); } else { wrong++; sfx.play('bad'); g.msg.setText(c.why); }
     g.say(left ? 123 : W - 123, 140, ok ? 'Right!' : 'Wrong side', ok ? '#7ad65a' : '#ff8a8a');
-    S.tweens.add({ targets: card, x: left ? 123 : W - 123, alpha: 0.3, duration: 300, onComplete: () => S.time.delayedCall(ok ? 250 : 1800, () => { busy = 0; next(); }) });
+    S.tweens.add({ targets: card, x: left ? 123 : W - 123, alpha: 0.3, duration: 300, onComplete: () => S.time.delayedCall(ok ? 250 : 3000, () => { busy = 0; next(); }) });
     show();
   };
   g.tick = dt => {
     if (g.over || busy || i >= order.length) return;
     y += fall * dt / 1000;
     card.setY(y);
-    if (y > 170) { wrong++; sfx.play('bad'); busy = 1; g.msg.setText('Too slow. ' + order[i].why); show(); S.time.delayedCall(1800, () => { busy = 0; next(); }); }
+    if (y > 170) { wrong++; sfx.play('bad'); busy = 1; g.msg.setText('Too slow. ' + order[i].why); show(); S.time.delayedCall(3000, () => { busy = 0; next(); }); }
   };
   g.on('keydown-LEFT', () => choose(true)); g.on('keydown-A', () => choose(true));
   g.on('keydown-RIGHT', () => choose(false)); g.on('keydown-D', () => choose(false));

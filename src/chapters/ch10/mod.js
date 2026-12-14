@@ -21,6 +21,8 @@ import { txt, burst, floatText, button } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
 import { rand, shuffle } from '../../core/util.js';
 import { W, H } from '../../config.js';
+import { playLearn } from '../../minigames/learn.js';
+import { LEARN } from '../../minigames/learn/ch10.js';
 
 const ITEM_NAMES = { hull: 'hull timbers', sails: 'a bundle of sails', compass: 'a compass and maps', guns: 'two guns' };
 const DROP_R = 28;   // how near the jetty mark a load is stowed
@@ -369,7 +371,7 @@ function minigame(S, kind) {
     if (g.over) return;
     g.over = true;
     for (const [ev, fn] of g.keys) S.input.keyboard.off(ev, fn);
-    S.time.delayedCall(won ? 1400 : 1500, () => {
+    S.time.delayedCall(g.quick ? 120 : (won ? 1400 : 1500), () => {
       st.game = null;
       S.closeOverlay();
       if (won) {
@@ -386,6 +388,8 @@ function minigame(S, kind) {
   g.finish = finish;
   g.on = on;
   g.say = (x, y, str, col) => floatText(S, x, y, str, col).setDepth(450);
+  // The learning version of this game (src/minigames/learn/ch10.js) replaces the old one.
+  if (LEARN[kind]) { g.press = g.tick = g.key = () => {}; playLearn(S, root, LEARN[kind], won => { g.quick = true; finish(won); }); return; }
   root.add(button(S, W - 120, H - 46, 72, 18, 'Stop', () => { if (!g.over) finish(false); }));
   // the painted backdrop goes in just above the panel's own plain rectangle
   root.addAt(S.add.image(42, 26, panelArt(S, kind)).setOrigin(0), 2);
@@ -536,22 +540,17 @@ function exchangeGame(S, g) {
   cards.splice(4, 0, SICK);
   // two ships at the sides
   const zone = (x, label, col) => {
-    root.add(S.add.rectangle(x, 60, 150, 130, col, 0.16).setOrigin(0).setStrokeStyle(1, col));
-    root.add(S.add.rectangle(x + 4, 64, 142, 43, 0x0a0612, 0.6).setOrigin(0));
-    root.add(S.add.rectangle(x + 4, 107, 142, 1, col, 0.9).setOrigin(0));
-    root.add(txt(S, x + 75, 65, label, { ox: 0.5, size: 12, color: '#f3ecdc', wrap: 138, align: 'center' }));
+    root.add(S.add.rectangle(x, 60, 150, 130, col, 0.18).setOrigin(0).setStrokeStyle(1, col));
+    root.add(txt(S, x + 75, 66, label, { ox: 0.5, size: 10, color: '#f3ecdc', wrap: 140, align: 'center' }));
   };
-  zone(48, '< LEFT\nStays in the Americas', 0x3fbf6a);
-  zone(W - 198, 'RIGHT >\nSails east to Europe, Africa and Asia', 0x3f86b5);
+  zone(48, '< LEFT\nShip to the Americas', 0x3fbf6a);
+  zone(W - 198, 'RIGHT >\nShip to Europe, Africa and Asia', 0x3f86b5);
   const card = S.add.container(W / 2, 70); root.add(card);
-  // a crate with its own shadow: the goods show in the open side, the name on the board
-  card.add(S.add.image(0, 0, 'c10_mg_crate').setOrigin(66 / 140, 26 / 60));
-  const box = S.add.rectangle(0, 0, 132, 52).setStrokeStyle(1, 0xe8b84a); card.add(box);
-  card.add(S.add.ellipse(-40, 17, 30, 6, 0x000000, 0.4));
-  const icon = S.add.image(-40, -1, 'c10_i_corn').setScale(2); card.add(icon);
-  const name = txt(S, 24, 0, '', { ox: 0.5, oy: 0.5, size: 12, color: '#ffd75e', wrap: 72, align: 'center' }); card.add(name);
+  const box = S.add.rectangle(0, 0, 112, 54, 0x2a2030).setStrokeStyle(1, 0xe8b84a); card.add(box);
+  const icon = S.add.image(0, -8, 'c10_i_corn').setScale(1.4); card.add(icon);
+  const name = txt(S, 0, 10, '', { ox: 0.5, size: 10, color: '#ffd75e' }); card.add(name);
   const score = txt(S, W / 2, 200, '', { ox: 0.5, color: '#f3ecdc' }); root.add(score);
-  let i = -1, right = 0, wrong = 0, y = 70, busy = 0, fall = 16;
+  let i = -1, right = 0, wrong = 0, y = 70, busy = 0, fall = 11;   // about 9 s per crate, time to read it
   const show = () => score.setText(`Right ${right}    Wrong ${wrong}    (need 7 of 9)`);
   const next = () => {
     i++;
@@ -585,14 +584,14 @@ function exchangeGame(S, g) {
     const ok = c.west === west;
     if (ok) { right++; sfx.play('ok'); } else { wrong++; sfx.play('bad'); g.msg.setText(c.why); }
     g.say(west ? 123 : W - 123, 140, ok ? 'Right ship!' : 'Wrong ship', ok ? '#7ad65a' : '#ff8a8a');
-    S.tweens.add({ targets: card, x: west ? 123 : W - 123, alpha: 0.3, duration: 300, onComplete: () => S.time.delayedCall(ok ? 250 : 1600, () => { busy = 0; next(); }) });
+    S.tweens.add({ targets: card, x: west ? 123 : W - 123, alpha: 0.3, duration: 300, onComplete: () => S.time.delayedCall(ok ? 250 : 3000, () => { busy = 0; next(); }) });
     show();
   };
   g.tick = dt => {
     if (g.over || busy || i >= cards.length) return;
     y += fall * dt / 1000;
     card.setY(y);
-    if (y > 170) { wrong++; sfx.play('bad'); busy = 1; g.msg.setText('It sat on the dock. ' + cards[i].why); show(); S.time.delayedCall(1600, () => { busy = 0; next(); }); }
+    if (y > 170) { wrong++; sfx.play('bad'); busy = 1; g.msg.setText('It sat on the dock. ' + cards[i].why); show(); S.time.delayedCall(3000, () => { busy = 0; next(); }); }
   };
   g.on('keydown-LEFT', () => choose(true)); g.on('keydown-A', () => choose(true));
   g.on('keydown-RIGHT', () => choose(false)); g.on('keydown-D', () => choose(false));

@@ -8,14 +8,19 @@
 // Actions (all carry playerId):
 //   { type:'answer', correct, kind, label, detail, power }   power 1 = a full question, 0.5 = a partial (one link / one arrow)
 //   { type:'hit', dmg }                                      the player's soul touched a bullet
+//   { type:'rift', id, pick }                                answer to a History Strike (see Mechanics.js)
 //
 // Events:
 //   answer {playerId, correct}      bossDamaged {amount, by, super}   heal {amount, by}
 //   playerHit {playerId, amount, source}   playerDown {playerId}      playerRevive {playerId}
 //   combo {value}   super {damage}   phase {phase}   bossPulse {dmg}  end {result, summary}
+//   mech {type, ...}  the boss's phase rules (Mechanics.js)
+//   riftCall {id, prompt, options, ms}   riftResult {playerId, correct, slow}   riftEnd {id, answer}
 //   state (something changed; re-read session.state)
 
 import { BALANCE as B } from '../config.js';
+import { Mechanics } from './Mechanics.js';
+import { bossDef } from '../fight/bosses.js';
 
 export class FightState {
   constructor({ chapter, players, startCombo }, emit) {
@@ -42,6 +47,8 @@ export class FightState {
       };
     });
     this.nextPulse = now + B.bossPulse[0].every + 3000;
+    const def = bossDef(chapter);
+    this.mech = def ? new Mechanics(this, def, chapter, now) : null;
   }
 
   get fighting() { return this.state.status === 'fighting'; }
@@ -52,6 +59,7 @@ export class FightState {
     if (!p || p.down) return;
     if (a.type === 'answer') this.answer(p, a);
     else if (a.type === 'hit') { p.hitsTaken++; this.damagePlayer(p, a.dmg || B.bulletDamage, 'bullet'); }
+    else if (a.type === 'rift' && this.mech && this.state.rift && this.state.rift.id === a.id) this.mech.answerRift(p, a.pick, Date.now());
     this.emit('state');
   }
 
@@ -66,10 +74,11 @@ export class FightState {
       const mult = 1 + Math.min(p.streak, B.streakCap) * B.streakBonus;
       if (p.cls === 'healer') {
         this.healAll(Math.round(B.healAmount * power), p);
-        this.damageBoss(Math.round(B.healerDamage * power * mult), p);
+        this.hitBoss(B.healerDamage * power * mult, p);
       } else {
-        this.damageBoss(Math.round(B.damage * power * mult), p);
+        this.hitBoss(B.damage * power * mult, p);
       }
+      if (this.mech && this.fighting) this.mech.onCorrect(p, Date.now(), power);
       this.addCombo(B.comboGain * power);
     } else {
       p.streak = 0;
@@ -108,18 +117,34 @@ export class FightState {
     if (this.state.order.every(id => this.state.players[id].down)) this.end('lost');
   }
 
-  damageBoss(amount, by, isSuper = false) {
+  // A right answer's hit: the phase rules change how much lands, and helpers
+  // standing in front of the boss take it first.
+  hitBoss(amount, by) {
+    if (!this.fighting) return;
+    if (!this.mech) { this.damageBoss(Math.round(amount), by); return; }
+    const now = Date.now();
+    const dmg = Math.max(1, Math.round(this.mech.modify(by, amount, now)));
+    const left = this.mech.absorb(by, dmg, now);
+    if (left < dmg && by) by.damage += dmg - left;
+    if (left > 0) this.damageBoss(left, by);
+  }
+
+  damageBoss(amount, by, isSuper = false, isRift = false) {
     if (!this.fighting) return;
     const boss = this.state.boss;
     boss.hp = Math.max(0, boss.hp - amount);
     if (by) by.damage += amount;
-    this.emit('bossDamaged', { amount, by: by ? by.id : null, super: isSuper });
+    this.emit('bossDamaged', { amount, by: by ? by.id : null, super: isSuper, rift: isRift });
     if (boss.hp <= 0) { this.end('won'); return; }
     const frac = boss.hp / boss.maxHp;
     const phase = frac <= B.phaseAt[1] ? 3 : frac <= B.phaseAt[0] ? 2 : 1;
     if (phase > boss.phase) {
       boss.phase = phase;
       this.nextPulse = Date.now() + B.bossPulse[phase - 1].every;
+      if (this.mech) {
+        if (this.state.rift) { this.emit('riftEnd', { id: this.state.rift.id, answer: this.state.rift.answer }); this.state.rift = null; }
+        this.mech.start(phase, Date.now());
+      }
       this.emit('phase', { phase });
     }
   }
@@ -155,6 +180,7 @@ export class FightState {
       this.eachPlayer(p => this.damagePlayer(p, pulse.dmg, 'boss'));
       changed = true;
     }
+    if (this.mech && this.fighting && this.mech.update(now)) changed = true;
     if (changed) this.emit('state');
   }
 

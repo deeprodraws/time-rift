@@ -28,6 +28,8 @@ import { txt, burst, floatText, button } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
 import { clearSave } from '../../core/save.js';
 import { clamp, rand, pick, shuffle } from '../../core/util.js';
+import { playLearn } from '../../minigames/learn.js';
+import { LEARN } from '../../minigames/learn/ch3.js';
 import { dirOf, heroFrame, sheetFor, DIR_SOUTH } from '../../core/heroanim.js';
 import { PEOPLE } from '../../core/people.js';
 import { CH3_TILES, CH3_PEOPLE, paintCh3Map, makeCh3Sprites } from './art.js';
@@ -363,6 +365,15 @@ export default class Ch3World extends WorldScene {
 
   aimCatapult(def) {
     if (this.overlay) return;
+    // The learning version (src/minigames/learn/ch3.js) replaces the timing bar.
+    if (LEARN.catapult) {
+      const root = this.panel('LOAD THE CATAPULT');
+      playLearn(this, root, LEARN.catapult, won => {
+        this.closeOverlay();
+        if (won) this.towerFalls(def);
+      });
+      return;
+    }
     const root = this.add.container(0, 0).setDepth(300);
     const x = 120, y = 186, w = 240;
     root.add(this.add.rectangle(x - 8, y - 26, w + 16, 52, 0x000000, 0.8).setOrigin(0).setStrokeStyle(1, 0xe8b84a));
@@ -377,6 +388,30 @@ export default class Ch3World extends WorldScene {
     root.addAt(hit, 0);
     this.overlay = root;
     this.aim = { def, x, w, zx, zw, mark, t: 0, openedAt: this.time.now };
+  }
+
+  // A won sorting round sends the stones in and knocks the tower down.
+  towerFalls(def) {
+    const from = this.npcs.find(n => n.def.sprite === 'catapult') || { x: this.px, y: this.py };
+    const [tx, ty] = def.target;
+    const ex = tx * TILE + 8, ey = ty * TILE + 4, peak = Math.min(from.y, ey) - 70;
+    const stone = this.add.image(from.x, from.y - 20, 'stone3');
+    this.layer.add(stone);
+    sfx.play('whoosh');
+    this.tweens.addCounter({
+      from: 0, to: 1, duration: 900,
+      onUpdate: tw => { const t = tw.getValue(); stone.setPosition(from.x + (ex - from.x) * t, (1 - t) * (1 - t) * (from.y - 20) + 2 * (1 - t) * t * peak + t * t * ey); },
+      onComplete: () => {
+        stone.destroy();
+        burst(this, this.sx(ex), this.sy(ey), 0xdcbc88, 18, 40);
+        sfx.play('boom');
+        this.cameras.main.shake(400, 0.012);
+        floatText(this, this.sx(ex), this.sy(ey - 10), 'DIRECT HIT!', '#ffd75e');
+        const left = def.need - this.value(def.counter);
+        if (left > 0) this.apply({ add: { [def.counter]: left } });
+        if (def.after) this.apply(def.after);
+      }
+    });
   }
 
   fireCatapult() {

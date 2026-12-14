@@ -213,7 +213,7 @@ TENOCH_PEOPLE = {
     ]),
     'mother': NPC('Mother at the Metate', 'c8_mother', [
         T(['No wheel, no mill, no animals to turn a stone. So every morning we grind the corn by hand, on a metate.',
-           'Six hours a day. Grind with me? Press SPACE (or tap) each time the stone reaches the end of the board.'], ['!metate_won'], True, {'mod': 'game:metate'}),
+           'Six hours a day. Grind with me, and tell me what you know. Is each thing Aztec or Inca?'], ['!metate_won'], True, {'mod': 'game:metate'}),
         T(['Smooth as river sand! You have strong arms. Take this, it was hiding in the corn.'], ['metate_won', '!metate_paid'], True,
           {'set': ['metate_paid'], 'shards': 1, 'note': 'Mesoamerican women spent about six hours a day grinding corn on stone metates. Without the wheel or animals to power mills, food took 30 to 40 hours of work a week.'}),
         T(['Thirty or forty hours a week, just to prepare the corn. A miller in Rome could do the work of hundreds of us.']),
@@ -363,7 +363,7 @@ GARDEN_PEOPLE = {
         T(['Mud and earth next. The digger in the west canal has plenty.'], ['plot2', '!plot3']),
         T(['Last, willow saplings for the corners. The nursery is on the east side.'], ['plot3', '!plot4']),
         T(['A new chinampa! The water reaches every root because it is so narrow. Now we plant corn.',
-           'Four harvests a year, if you are quick. Press SPACE (or tap) when the corn turns gold.'], ['plot4', '!harvest_won'], True, {'mod': 'game:harvest'}),
+           'Four harvests a year. While the corn grows, tap each step of the story in order.'], ['plot4', '!harvest_won'], True, {'mod': 'game:harvest'}),
         T(['Four crops in one year! The city will eat well. Take this, it grew between the rows.'], ['harvest_won', '!garden_paid'], True,
           {'set': ['garden_paid'], 'shards': 1, 'note': 'Chinampas were beds of aquatic weeds, mud and earth in cane frames rooted to the lake floor. Willows held the roots, and four corn crops a year were possible.'}),
         T(['More than 20,000 acres of chinampas at this end of the lake. Every one built by hand.']),
@@ -604,7 +604,7 @@ CUZCO_PEOPLE = {
     ]),
     'quipu': NPC('Quipu Keeper', 'c8_quipukeeper', [
         T(['No writing, no problem. We record numbers on a quipu, knotted strings. It works like an abacus.',
-           'Each cord is a place: thousands, hundreds, tens, ones. Help me knot today\'s census. Get three right.'], ['!quipu_done'], True, {'mod': 'game:quipu'}),
+           'Each cord is a place: thousands, hundreds, tens, ones. Help me knot today\'s census. Get three right.'], ['!quipu_won'], True, {'mod': 'game:quipu'}),
         T(['Every knot in its place! The Inca will hear of this. Take this.'], ['quipu_won', '!quipu_done'], True,
           {'set': ['quipu_done'], 'shards': 1, 'note': 'The Incas had no writing. They recorded numbers on quipu, knotted strings that worked like an abacus, to take censuses and keep financial records in decimal units.'}),
         T(['Now take a census to the road. The tambo keeper east of the city needs a runner.'], ['quipu_done', '!relay_done']),

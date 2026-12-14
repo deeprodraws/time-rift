@@ -597,7 +597,8 @@
         "area": "shelter",
         "npc": "Gatherer"
        }
-      ]
+      ],
+      "then": "Bring the baskets back to the gatherer"
      },
      {
       "text": "Use the torch to chase off three wild animals",
@@ -615,7 +616,8 @@
         "area": "shelter",
         "npc": "Hunter"
        }
-      ]
+      ],
+      "then": "The animals are gone. Tell the hunter"
      },
      {
       "text": "Talk to the elder about moving on",
@@ -734,7 +736,8 @@
         "area": "village",
         "npc": "Granary Keeper"
        }
-      ]
+      ],
+      "then": "The raiders are caught. Tell the granary keeper"
      },
      {
       "text": "Take the rift east, to the first cities",
@@ -766,7 +769,8 @@
         "area": "village",
         "npc": "Herder"
        }
-      ]
+      ],
+      "then": "The goats are penned. Tell the herder"
      }
     ]
    },
@@ -932,7 +936,7 @@
         "lines": [
          "The fire went out in the night. Everyone is blaming me. Everyone is correct.",
          "Here is the kit: a yucca bloom stalk, a fire-starting stick with holes worn into it, and a pile of dried yucca leaves.",
-         "Twirl the stalk between your hands in one of the holes. Smoke, then sparks, then glowing embers. Then the leaves. Do not stop in the middle!"
+         "While you twirl, tell me what you know. Is each thing hunter-gatherer life or farming life?"
         ],
         "do": {
          "game": "firedrill"
@@ -1678,7 +1682,7 @@
         "lines": [
          "Five villages share these canals. Each one wants water first. Nobody wants a flooded house.",
          "That is why irrigation needs coordination among villages and clear rules about whose land is whose.",
-         "Set the gates so every field gets water and no house floods."
+         "Show me you understand. Put each chain in order, cause first."
         ],
         "do": {
          "game": "canals"
@@ -1703,7 +1707,7 @@
         "lines": [
          "Another student? Sit. We write cuneiform: wedge marks pressed into wet clay with a stylus.",
          "Writing takes years to master. Lazy students get the whip. Or the cage in the square, so everyone can laugh.",
-         "Copy my marks exactly. Watch the tablet."
+         "Show me what writing and the other inventions did. Match each one."
         ],
         "do": {
          "game": "cuneiform"

@@ -174,7 +174,7 @@ TIMBUKTU_PEOPLE = {
     'ishak': NPC('Ishak al-Sahili', 'c7_ishak', [
         T(['Ishak al-Sahili, poet and architect, from Muslim Spain. The mansa brought me back from Mecca.',
            'Here we build with beaten clay, with wood beams for support and decoration. A new style, made from what this land gives.',
-           'But the rains crack the clay. Help me patch the wall? Press SPACE when the trowel is over a crack.'], ['!clay_won'], True, {'mod': 'game:clay'}),
+           'But the rains crack the clay. Help me patch the wall? Each crack closes when you match a name to its story.'], ['!clay_won'], True, {'mod': 'game:clay'}),
         T(['Perfect patches. This mosque will outlive us both. Take this, it fell out of the wall.'], ['clay_won', '!clay_done'], True,
           {'set': ['clay_done'], 'shards': 1, 'note': 'Ishak al-Sahili, a poet and architect from Muslim Spain, came to Mali with Mansa Musa. A distinctive Sudanic style of mosque made of beaten clay grew from his work. It can still be seen at Djenne.'}),
         T(['Clay, wood, an open courtyard and a mihrab tower. Not like the mosques of Cairo. Just as beautiful.'])
@@ -302,7 +302,7 @@ VILLAGE_PEOPLE = {
            'Sit, and hear how Mali began. Sundiata, the Lion Prince, came home from exile to fight Sumaworo, king of the Sosos.',
            'Sumaworo was a sorcerer. He boasted he was like hot ashes around Manden. Any child who crossed him would be burned.',
            'The armies met. Sundiata rode up the hill, and Sumaworo followed. Then came the ravine...',
-           'You ride Sundiata\'s mare now. Press SPACE to jump each gap!'], ['!ravine_won'], True, {'mod': 'game:ravine'}),
+           'You ride Sundiata\'s mare now. Catch only what fits the call!'], ['!ravine_won'], True, {'mod': 'game:ravine'}),
         T(['Sundiata\'s mare jumped the ravine. Sumaworo\'s horse fell to the bottom.',
            'Fakoli, a king and the founder of many blacksmith families, went back and struck Sumaworo with his axe.',
            'And so, as we sing, laughter returned to Manden. Take this, young listener.'], ['ravine_won', '!epic_won'], True,
@@ -452,7 +452,7 @@ ZIM_PEOPLE = {
     ]),
     'mason': NPC('Stonemason', 'c7_mason', [
         T(['These walls are 15 feet thick and 30 feet high. And we use no mortar at all. Cut stone, stacked just right.',
-           'Your turn. Stack a wall. Press SPACE to drop each stone. Whatever hangs over the edge falls off!'], ['!wall_won'], True, {'mod': 'game:wall'}),
+           'Your turn. Each stone is a fact. Sort it by what shaped that kingdom.'], ['!wall_won'], True, {'mod': 'game:wall'}),
         T(['A wall with no mortar that stands straight! You have a mason\'s eye. Here, I found this in the quarry.'], ['wall_won', '!wall_done'], True,
           {'set': ['wall_done'], 'shards': 1, 'note': 'Great Zimbabwe had stone walls 15 feet thick and 30 feet high, a large conical tower, and cut-stone buildings made without mortar. Its finest building was done in the 1300s and 1400s.'}),
         T(['In the far future, some visitors will say we could not have built this. They will be wrong.'])

@@ -377,7 +377,7 @@ HAVANA_PEOPLE = {
           ['silk_got', '!goods_loaded'], True,
           {'set': ['goods_loaded'], 'note': 'To beat foreign rivals and pirates, Spain used a convoy system. Two fleets sailed each year from Spain, traded for precious metals, and met at Havana before sailing home.'}),
         T(['Two fleets meet here every year. Come back when you have cargo for us.'], ['!silk_got']),
-        T(['Silk is stowed, silver is stowed. Take the helm and keep the convoy together all the way to Spain.'],
+        T(['Silk is stowed, silver is stowed. Take the helm, and catch only the cargo that fits the call.'],
           ['goods_loaded', '!convoy_played'], True, {'mod': 'game:convoy'}),
         T(['Home safe, every galleon! Spain will have its silver. Take this memory back with you.'],
           ['convoy_played', '!convoy_won'], True,

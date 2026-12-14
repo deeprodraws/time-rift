@@ -20,9 +20,13 @@ import { sfx } from '../../core/sfx.js';
 import { rand } from '../../core/util.js';
 import { W, H } from '../../config.js';
 import { dressPanel, backdrop, sweepLine, tugBar, groundShadow } from './gamepanel.js';
+import { playLearn } from '../../minigames/learn.js';
+import { LEARN } from '../../minigames/learn/ch4.js';
 
 const RANKS = ['', 'Rank 1: Mongol guest', 'Rank 2: Muslim ally', 'Rank 3: northern Chinese', 'Rank 4: southern peoples'];
 const ITEM_NAMES = { rice: 'a sack of rice', charcoal: 'a basket of charcoal', hay: 'a bale of hay', arrows: 'a bundle of arrows', rope: 'a coil of rope' };
+
+const FIELD_SCENE = true;   // the river march plays in FieldScene.js
 
 const tx = x => x * TILE + 8;
 const ty = y => y * TILE + 14;
@@ -208,11 +212,29 @@ export function act(S, str) {
     st.colS = 0; st.used = new Set();
     showSoldiers(S, true);
     sfx.play('drum');
+    toField(S);
+  } else if (what === 'field') {
+    toField(S);
   } else if (what === 'rout') {
     st.routing = true;
     sfx.play('boom');
     S.cameras.main.shake(400, 0.006);
   }
+}
+
+// The march on the river road plays side-on in its own scene (FieldScene.js).
+// Go once the general has finished talking.
+function toField(S) {
+  const go = () => {
+    if (S.leaving) return;
+    if (S.busy()) { S.time.delayedCall(150, go); return; }
+    S.save();
+    S.leaving = true;
+    sfx.play('drum');
+    S.cameras.main.fadeOut(400, 0, 0, 0);
+    S.cameras.main.once('camerafadeoutcomplete', () => S.scene.start('C4Field', { ...S.cfg, fresh: false, resume: S.state }));
+  };
+  S.time.delayedCall(200, go);
 }
 
 function dropLoad(S) {
@@ -611,6 +633,10 @@ function column(S, time, dt) {
     st.soldiers.forEach((o, i) => o.img.setTexture('c4_soldier').setAngle(i % 2 ? 6 : -4));
     return;
   }
+  // The march itself now plays side-on in FieldScene.js (the general sends you
+  // there). Here the column only waits at the head of the road. The old map
+  // version stays below, switched off, in case it is wanted back.
+  if (FIELD_SCENE) { placeSoldiers(S, 0); st.bar.setSize(118 * f.c4stam / 100, 6); return; }
 
   st.colS += 18 * dt / 1000;
   placeSoldiers(S, dt);
@@ -701,7 +727,7 @@ function minigame(S, kind) {
     if (g.over) return;
     g.over = true;
     S.input.keyboard.off('keydown-SPACE', press);
-    S.time.delayedCall(won ? 900 : 1300, () => {
+    S.time.delayedCall(g.quick ? 120 : (won ? 900 : 1300), () => {
       st.game = null;
       S.closeOverlay();
       if (won) {
@@ -719,6 +745,8 @@ function minigame(S, kind) {
   const say = (x, y, str, col) => floatText(S, x, y, str, col).setDepth(450);
   S.input.keyboard.on('keydown-SPACE', press);
   root.list[0].on('pointerdown', press);
+  // The learning version of this game (src/minigames/learn/ch4.js) replaces the old one.
+  if (LEARN[kind]) { g.press = g.tick = g.key = () => {}; playLearn(S, root, LEARN[kind], won => { g.quick = true; finish(won); }); return; }
   root.add(button(S, W - 120, H - 48, 72, 18, 'Stop', () => { if (!g.over) finish(false); }));
   const msg = txt(S, W / 2, H - 64, '', { ox: 0.5, color: '#f3ecdc' });
   root.add(msg);
