@@ -94,6 +94,15 @@
       "number": 7,
       "years": "1200 - 1600",
       "color": "#d9822e"
+    },
+    {
+      "id": "ch13-atlantic-africa",
+      "title": "Chapter 13: Africa and the Atlantic Slave Trade",
+      "subtitle": "Kongo, Benin, Asante, the Middle Passage, Palmares",
+      "number": 13,
+      "years": "1450-1850",
+      "color": "#d9a75a",
+      "file": "ch13-atlantic-africa.json"
     }
   ]
 }
