@@ -213,6 +213,34 @@ const PAINT = {
     [[50, 0x3a2a4a], [120, 0x4a2a3a], [360, 0x3a2a4a], [430, 0x4a2a3a]].forEach(([x, c]) => { g.fillStyle(c, 1).fillTriangle(x - 20, GROUND_Y, x, GROUND_Y - 30, x + 20, GROUND_Y); g.fillStyle(0xffb060, 0.8).fillRect(x - 2, GROUND_Y - 8, 4, 8); });
     ground(g, 0x3a3428);
   },
+  // A limestone rock shelter over a river at dusk, with yucca on the flats (Chapter 1).
+  shelter(scene, layer, g) {
+    sky(g, 0x2a1f4a, 0xe89a5a);
+    g.fillStyle(0xffd59a, 0.9).fillCircle(392, GROUND_Y - 30, 13);
+    hills(g, 0x6a4a5a, GROUND_Y, 4); hills(g, 0x5a3e48, GROUND_Y, 9);
+    // the cliff: stacked limestone bands, lit on top, with a dark hollow under the overhang
+    for (let k = 0; k < 10; k++) {
+      const w = 200 - Math.abs(k - 2) * 9, y = TOP + k * 15;
+      g.fillStyle(k % 2 ? 0x8a7258 : 0x9c8466, 1).fillRect(0, y, w, 16);
+      g.fillStyle(0xc2aa86, 1).fillRect(0, y, w - 4, 2);
+      g.fillStyle(0x5a4636, 1).fillRect(w - 3, y, 3, 16);
+    }
+    g.fillStyle(0x3a2820, 1).fillEllipse(86, GROUND_Y - 22, 170, 66);
+    g.fillStyle(0x2a1c18, 1).fillEllipse(86, GROUND_Y - 16, 140, 46);
+    ground(g, 0xb08a5a);
+    for (let x = 0; x < W; x += 22) g.fillStyle(0x9c7848, 1).fillRect(x + (x % 44 ? 6 : 0), GROUND_Y + 6, 10, 1);
+    // the river along the front
+    g.fillStyle(0x2f5a74, 1).fillRect(0, GROUND_Y + 16, W, BOTTOM - GROUND_Y - 16);
+    for (let x = 4; x < W; x += 30) g.fillStyle(0x8ec0d0, 0.7).fillRect(x, GROUND_Y + 19 + (x % 60 ? 4 : 0), 10, 1);
+    // yucca: spiky leaves and a tall white bloom stalk
+    [236, 288, 352, 448].forEach((x, i) => {
+      g.fillStyle(0x4a6a32, 1).fillTriangle(x - 7, GROUND_Y, x - 1, GROUND_Y - 9, x + 1, GROUND_Y);
+      g.fillStyle(0x5f8240, 1).fillTriangle(x - 1, GROUND_Y, x + 1, GROUND_Y - 11, x + 7, GROUND_Y);
+      const top = GROUND_Y - 30 - (i % 2) * 8;
+      g.fillStyle(0x7a6a3a, 1).fillRect(x, top, 1, GROUND_Y - top - 6);
+      g.fillStyle(0xf0ead0, 1).fillRect(x - 1, top - 6, 3, 8);
+    });
+  },
   // The tear in time itself.
   rift(scene, layer, g) {
     g.fillStyle(0x0b0816, 1).fillRect(0, TOP, W, BOTTOM - TOP);

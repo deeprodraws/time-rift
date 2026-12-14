@@ -235,6 +235,11 @@ A chapter can register its own recorded tracks with `music.addFiles(...)`, for
 example Chapter 5 registers `ch5_story` (its cutscene track, in
 `assets/music/ch5/`) when it loads. Music made with ElevenMusic.
 
+Credits: Music made with ElevenMusic.
+
+Chapters can add their own recorded tracks with `music.addFiles(...)`.
+Chapter 1 plays `assets/music/ch1/ch1-story.mp3` for its cutscenes (`ch1_story`).
+
 ## Which music plays where
 
 `src/core/music.js` maps track names to files: menus and cutscenes share the
