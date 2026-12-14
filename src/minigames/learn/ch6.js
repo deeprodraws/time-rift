@@ -100,7 +100,7 @@ export const LEARN = {
       // p-04: dazzling mosaics, Figure 6.2
       { t: "Dazzling mosaics of Christ", b: 0, why: "Byzantine religious art is famous for its mosaics, like the militant Christ." },
       // p-03: Byzantine economy and government deteriorated
-      { t: "Economy and government decayed", b: 0, why: "The Byzantine economy and political system clearly deteriorated in this period." },
+      { t: "The old Orthodox empire decays", b: 0, why: "The Byzantine economy and political system clearly deteriorated in this period." },
       // p-04: local rulers kept their thrones but paid tribute
       { t: "Princes paid tribute to Tatars", b: 1, why: "Russian rulers kept their thrones but had to visit the Mongol court and pay tribute." },
       // p-04: peasants sought protection from landowners and became serfs

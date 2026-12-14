@@ -161,9 +161,9 @@ export const LEARN = {
       // p-13: Newton's gravity
       { t: "Gravity acts on the whole universe", b: 0, why: "Newton showed that the whole universe responds to the force of gravity." },
       // p-13: Descartes
-      { t: "Doubt all received wisdom", b: 0, why: "Descartes argued for doubting old wisdom so reason could find nature's laws." },
+      { t: "Descartes: doubt old wisdom", b: 0, why: "Descartes argued for doubting old wisdom so reason could find nature's laws." },
       // p-13: Bacon
-      { t: "Careful research brings progress", b: 0, why: "Francis Bacon said careful study of facts would steadily improve knowledge and technology." },
+      { t: "Bacon: careful study brings progress", b: 0, why: "Francis Bacon said careful study of facts would steadily improve knowledge and technology." },
       // p-13: Newton's laws of motion
       { t: "A body in motion keeps moving", b: 0, why: "Newton's laws said motion continues unless a force like friction acts on it." },
       // p-19: Adam Smith, Wealth of Nations

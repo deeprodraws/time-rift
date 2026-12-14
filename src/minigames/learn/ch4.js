@@ -16,7 +16,7 @@ export const LEARN = {
       // p.105: Mongols forbidden to marry ethnic Chinese
       { t: 'No marrying ethnic Chinese', b: 0, why: 'Kubilai banned Mongols from marrying ethnic Chinese to keep the two groups apart.' },
       // p.105: Mongol military forces stayed separate
-      { t: 'A separate Mongol army', b: 0, why: 'Mongol military forces were kept separate from the Chinese.' },
+      { t: 'Mongol army kept separate', b: 0, why: 'Mongol military forces were kept separate from the Chinese.' },
       // p.105: a tent camp in traditional Mongol style in the imperial city
       { t: 'A tent camp inside the imperial city', b: 0, why: 'Kubilai kept Mongol customs, including a traditional tent camp in the imperial city.' },
       // p.105: refused to bring back the civil service exams
@@ -24,29 +24,29 @@ export const LEARN = {
       // p.106: Mongols on top of the new social structure
       { t: 'Mongols at the top of society', b: 0, why: 'The Yuan social order put Mongols on top and ethnic Chinese below their allies.' },
       // p.106: capital at Dadu on the site of earlier dynasties
-      { t: 'A capital built on old dynasty land', b: 1, why: 'Kubilai built his capital at Dadu, the site earlier Chinese dynasties had used.' },
+      { t: 'Capital on old Chinese dynasty land', b: 1, why: 'Kubilai built his capital at Dadu, the site earlier Chinese dynasties had used.' },
       // p.106: Chinese rituals and classical music at court
       { t: 'Chinese rituals and classical music', b: 1, why: 'Kubilai brought Chinese rituals and classical music into his court.' },
       // p.106: left his tent enclosure for an imperial palace
       { t: 'Living in a palace, not a tent', b: 1, why: 'Kubilai himself gave up his tent enclosure to live in an imperial palace.' },
       // p.106: adopted the Chinese calendar
-      { t: 'Adopting the Chinese calendar', b: 1, why: 'Kubilai adopted the Chinese calendar for the Yuan Empire.' },
+      { t: 'Kubilai adopts the Chinese calendar', b: 1, why: 'Kubilai adopted the Chinese calendar for the Yuan Empire.' },
       // p.106: son educated by the best Confucian scholars
       { t: 'His son taught by Confucian scholars', b: 1, why: 'Kubilai had his son taught by top Confucian scholars to be a proper emperor.' },
       // p.106: sacrifices to ancestors at a special temple
       { t: 'Sacrifices at an ancestor temple', b: 1, why: 'Kubilai offered sacrifices to his ancestors at a temple in the imperial city.' },
       // p.107: Muslims designed and supervised the imperial city
-      { t: 'Designing the new imperial city', b: 2, why: "Muslims designed and supervised the building of Kubilai's Chinese-style city." },
+      { t: 'Muslim designers plan the capital', b: 2, why: "Muslims designed and supervised the building of Kubilai's Chinese-style city." },
       // p.107: Muslims proposed new tax collection systems
-      { t: 'More efficient ways to collect tax', b: 2, why: 'Muslim advisors proposed new systems to collect taxes more efficiently.' },
+      { t: 'Muslim advisors: better tax systems', b: 2, why: 'Muslim advisors proposed new systems to collect taxes more efficiently.' },
       // p.107: Persian astronomers brought advanced instruments
-      { t: 'Advanced sky-watching instruments', b: 2, why: 'Persian astronomers brought Middle Eastern instruments to watch the sky.' },
+      { t: 'Middle Eastern star instruments', b: 2, why: 'Persian astronomers brought Middle Eastern instruments to watch the sky.' },
       // p.108: Persian astronomers corrected the Chinese calendar
-      { t: 'Correcting the Chinese calendar', b: 2, why: 'Kubilai adopted the Chinese calendar, but Persian astronomers corrected it.' },
+      { t: 'Persian astronomers fix the calendar', b: 2, why: 'Kubilai adopted the Chinese calendar, but Persian astronomers corrected it.' },
       // p.108: the most accurate maps the Chinese had seen
-      { t: 'The most accurate maps yet', b: 2, why: 'Persian astronomers made some of the most accurate maps China had ever seen.' },
+      { t: 'Persian maps, the most accurate yet', b: 2, why: 'Persian astronomers made some of the most accurate maps China had ever seen.' },
       // p.108: Muslim doctors ran the imperial hospitals
-      { t: 'Running the imperial hospitals', b: 2, why: 'Muslim doctors ran the imperial hospitals and added 36 volumes of medicine.' },
+      { t: 'Muslim doctors run the hospitals', b: 2, why: 'Muslim doctors ran the imperial hospitals and added 36 volumes of medicine.' },
     ],
     learn: [
       'Kubilai took up Chinese ways but kept Mongols separate and on top',

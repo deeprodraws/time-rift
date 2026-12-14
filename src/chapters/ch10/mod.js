@@ -510,16 +510,16 @@ function exchangeGame(S, g) {
   // two ships at the sides
   const zone = (x, label, col) => {
     root.add(S.add.rectangle(x, 60, 150, 130, col, 0.18).setOrigin(0).setStrokeStyle(1, col));
-    root.add(txt(S, x + 75, 66, label, { ox: 0.5, size: 8, color: '#f3ecdc', wrap: 140, align: 'center' }));
+    root.add(txt(S, x + 75, 66, label, { ox: 0.5, size: 10, color: '#f3ecdc', wrap: 140, align: 'center' }));
   };
-  zone(48, '< LEFT\nStays in the Americas', 0x3fbf6a);
-  zone(W - 198, 'RIGHT >\nSails east to Europe, Africa and Asia', 0x3f86b5);
+  zone(48, '< LEFT\nShip to the Americas', 0x3fbf6a);
+  zone(W - 198, 'RIGHT >\nShip to Europe, Africa and Asia', 0x3f86b5);
   const card = S.add.container(W / 2, 70); root.add(card);
-  const box = S.add.rectangle(0, 0, 96, 50, 0x2a2030).setStrokeStyle(1, 0xe8b84a); card.add(box);
+  const box = S.add.rectangle(0, 0, 112, 54, 0x2a2030).setStrokeStyle(1, 0xe8b84a); card.add(box);
   const icon = S.add.image(0, -8, 'c10_i_corn').setScale(1.4); card.add(icon);
-  const name = txt(S, 0, 10, '', { ox: 0.5, size: 8, color: '#ffd75e' }); card.add(name);
+  const name = txt(S, 0, 10, '', { ox: 0.5, size: 10, color: '#ffd75e' }); card.add(name);
   const score = txt(S, W / 2, 200, '', { ox: 0.5, color: '#f3ecdc' }); root.add(score);
-  let i = -1, right = 0, wrong = 0, y = 70, busy = 0, fall = 16;
+  let i = -1, right = 0, wrong = 0, y = 70, busy = 0, fall = 11;   // about 9 s per crate, time to read it
   const show = () => score.setText(`Right ${right}    Wrong ${wrong}    (need 7 of 9)`);
   const next = () => {
     i++;
@@ -553,14 +553,14 @@ function exchangeGame(S, g) {
     const ok = c.west === west;
     if (ok) { right++; sfx.play('ok'); } else { wrong++; sfx.play('bad'); g.msg.setText(c.why); }
     g.say(west ? 123 : W - 123, 140, ok ? 'Right ship!' : 'Wrong ship', ok ? '#7ad65a' : '#ff8a8a');
-    S.tweens.add({ targets: card, x: west ? 123 : W - 123, alpha: 0.3, duration: 300, onComplete: () => S.time.delayedCall(ok ? 250 : 1600, () => { busy = 0; next(); }) });
+    S.tweens.add({ targets: card, x: west ? 123 : W - 123, alpha: 0.3, duration: 300, onComplete: () => S.time.delayedCall(ok ? 250 : 3000, () => { busy = 0; next(); }) });
     show();
   };
   g.tick = dt => {
     if (g.over || busy || i >= cards.length) return;
     y += fall * dt / 1000;
     card.setY(y);
-    if (y > 170) { wrong++; sfx.play('bad'); busy = 1; g.msg.setText('It sat on the dock. ' + cards[i].why); show(); S.time.delayedCall(1600, () => { busy = 0; next(); }); }
+    if (y > 170) { wrong++; sfx.play('bad'); busy = 1; g.msg.setText('It sat on the dock. ' + cards[i].why); show(); S.time.delayedCall(3000, () => { busy = 0; next(); }); }
   };
   g.on('keydown-LEFT', () => choose(true)); g.on('keydown-A', () => choose(true));
   g.on('keydown-RIGHT', () => choose(false)); g.on('keydown-D', () => choose(false));

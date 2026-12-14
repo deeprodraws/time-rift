@@ -184,45 +184,55 @@ const GAMES = {
     const { S, spec } = E;
     const n = spec.bins.length;
     const bw = (R - L - (n - 1) * 8) / n;
+    // Cards drop from just under the goal all the way to the bins, slowly
+    // enough to read: about 10 s for the first card, never under 7 s.
+    const BIN_Y = 180, BIN_H = 34, START_Y = 84, CARD_W = 220, CARD_H = 34;
+    const END_Y = BIN_Y - CARD_H / 2 - 2;
     const bins = spec.bins.map((name, i) => {
       const x = L + i * (bw + 8);
-      const r = E.add(S.add.rectangle(x, 160, bw, 50, BIN_COLS[i], 0.16).setOrigin(0).setStrokeStyle(1, BIN_COLS[i]));
-      const keyName = n === 2 ? ['< LEFT', 'RIGHT >'][i] : ['1 / LEFT', '2 / DOWN', '3 / RIGHT'][i];
-      E.t(x + bw / 2, 166, name, 12, C.ink, { ox: 0.5, wrap: bw - 8, align: 'center' });
-      E.t(x + bw / 2, 198, keyName, 10, C.dim, { ox: 0.5 });
+      const r = E.add(S.add.rectangle(x, BIN_Y, bw, BIN_H, BIN_COLS[i], 0.2).setOrigin(0).setStrokeStyle(1, BIN_COLS[i]));
+      const keyName = n === 2 ? ['<', '>'][i] : ['1', '2', '3'][i];
+      const label = E.t(x + bw / 2, BIN_Y + BIN_H / 2, name, 12, C.ink, { ox: 0.5, oy: 0.5, wrap: bw - 22, align: 'center' });
+      let size = 12;
+      while (label.height > BIN_H - 4 && size > 9) label.setFontSize(--size);
+      E.t(x + 4, BIN_Y + 2, keyName, 10, C.gold);
       tap(r, () => choose(i));
       return { x: x + bw / 2, r };
     });
+    // a faint guide from the card down to the bins
+    E.add(S.add.rectangle(MID, (START_Y + END_Y) / 2, 1, END_Y - START_Y, C.line, 0.35));
     const list = balanced(spec.items, n, spec.count || 10);
-    const c = card(E, MID, 86, 160, 30, '');
-    let i = -1, y = 86, busy = false, speed = spec.speed || 12;
+    const c = card(E, MID, START_Y, CARD_W, CARD_H, '', { size: 13 });
+    let i = -1, y = START_Y, busy = false, speed = 10;
     const next = () => {
       i++;
       if (i >= list.length) { E.win(); return; }
-      y = 86; busy = false;
+      y = START_Y; busy = false;
       c.setPosition(MID, y).setAlpha(1).setScale(0.6);
       S.tweens.add({ targets: c, scale: 1, duration: 140 });
       c.label.setText(list[i].t);
-      c.label.setFontSize(12);
-      while ((c.label.height > 28 || c.label.width > 156) && c.label.style.fontSize.replace('px', '') > 9) c.label.setFontSize(Number(c.label.style.fontSize.replace('px', '')) - 1);
-      speed = (spec.speed || 12) + i * 1.6;
+      let size = 13;
+      c.label.setFontSize(size);
+      while ((c.label.height > CARD_H - 2 || c.label.width > CARD_W - 6) && size > 9) c.label.setFontSize(--size);
+      const secs = Math.max(7, 10 - i * 0.35) * (spec.slow || 1);
+      speed = (END_Y - START_Y) / secs;
     };
     const choose = b => {
       if (E.over || busy || i < 0 || i >= list.length) return;
       busy = true;
       const it = list[i], ok = it.b === b;
-      S.tweens.add({ targets: c, x: bins[b].x, y: 176, scale: 0.6, alpha: 0.2, duration: 220 });
-      if (ok) { E.good(bins[b].x, 168, it.why ? 'Yes. ' + it.why : ''); E.later(450, next); }
-      else if (E.bad(it.why)) {
-        S.tweens.add({ targets: bins[it.b].r, alpha: 0.4, yoyo: true, repeat: 2, duration: 160 });
-        E.later(2100, next);
+      S.tweens.add({ targets: c, x: bins[b].x, y: BIN_Y + BIN_H / 2, scale: 0.6, alpha: 0.2, duration: 220 });
+      if (ok) { E.good(bins[b].x, BIN_Y - 8, it.why ? 'Yes. ' + it.why : ''); E.later(600, next); }
+      else if (E.bad(`It goes in ${spec.bins[it.b]}. ${it.why || ''}`)) {
+        S.tweens.add({ targets: bins[it.b].r, alpha: 0.4, yoyo: true, repeat: 3, duration: 180 });
+        E.later(3200, next);   // time to read why
       }
     };
     E.tick = dt => {
       if (busy || i < 0 || i >= list.length) return;
       y += speed * dt / 1000;
       c.setY(y);
-      if (y > 148) { busy = true; if (E.bad('Too slow. ' + list[i].why)) E.later(2100, next); }
+      if (y > END_Y) { busy = true; if (E.bad(`Too slow. It goes in ${spec.bins[list[i].b]}. ${list[i].why || ''}`)) E.later(3200, next); }
     };
     E.key = code => {
       if (n === 2) { if (code === 'ArrowLeft' || code === 'KeyA' || code === 'Digit1') choose(0); if (code === 'ArrowRight' || code === 'KeyD' || code === 'Digit2') choose(1); }
