@@ -25,6 +25,7 @@ import { DodgePhase } from '../minigames/DodgePhase.js';
 import { Stage, FEET_Y } from '../fight/stage.js';
 import { paintFoes } from '../fight/sprites.js';
 import { bossDef } from '../fight/bosses.js';
+import { sealRift, SEAL_MS } from '../fight/riftseal.js';
 
 const GAMES = { knight: KnightGame, archer: ArcherGame, mage: MageGame, healer: HealerGame };
 const BOSS_X = 380, BOSS_FEET = FEET_Y + 2;
@@ -740,26 +741,42 @@ export default class BattleScene extends Phaser.Scene {
     this.downText.setVisible(false);
     this.dirty = true;
     const won = result === 'won';
+    const say = () => {
+      const t = txt(this, BOX.x + BOX.w / 2, BOX.y + BOX.h / 2, won ? 'THE RIFT IS SEALED!' : 'THE TEAM HAS FALLEN...', { ox: 0.5, oy: 0.5, color: won ? '#ffd75e' : '#ff6b6b' }).setDepth(30);
+      if (won) { t.setScale(1.8).setAlpha(0); this.tweens.add({ targets: t, scale: 1, alpha: 1, duration: 260, ease: 'Back.easeOut' }); }
+    };
+    let wait = 2200;
     if (won) {
+      // the boss breaks, then the rift drags it in and slams shut
       this.bossBob.stop();
       const m = this.bossMid();
-      this.stage.flash(0xffffff, 0.7, 600);
-      this.stage.shake(3, 900);
-      this.stage.punch(0.12, 700);
+      this.stage.flash(0xffffff, 0.6, 400);
+      this.stage.shake(2, 500);
+      this.stage.punch(0.1, 500);
       sfx.play('boom');
-      for (let i = 0; i < 5; i++) this.time.delayedCall(i * 160, () => this.stage.impact(m.x + Phaser.Math.Between(-20, 20), m.y + Phaser.Math.Between(-20, 20), 0xffd75e, 1.6));
-      burst(this, m.x, m.y, 0xffd75e, 24, 70);
-      this.tweens.add({ targets: this.boss, alpha: 0, angle: 30, y: BOSS_FEET + 20, duration: 1400 });
-      Object.values(this.heroes).forEach((h, i) => this.tweens.add({ targets: h.s, y: h.y - 8, duration: 200, delay: 600 + i * 90, yoyo: true, repeat: 2 }));
+      for (let i = 0; i < 4; i++) this.time.delayedCall(i * 120, () => this.stage.impact(m.x + Phaser.Math.Between(-20, 20), m.y + Phaser.Math.Between(-20, 20), 0xffd75e, 1.4));
+      burst(this, m.x, m.y, 0xffd75e, 18, 60);
+      this.tweens.add({ targets: this.bossShadow, alpha: 0, delay: 450, duration: 800 });
+      this.tweens.add({ targets: this.boss, angle: 8, duration: 70, yoyo: true, repeat: 3 });
+      this.time.delayedCall(450, () => sealRift(this, this.stage.fx, m.x, m.y, {
+        pull: this.boss, pullGlow: this.bossGlow, size: 1.2,
+        shake: (p, ms) => this.stage.shake(p, ms),
+        flash: (c, a, ms) => { this.stage.flash(c, a, ms); this.stage.punch(0.08, 500); },
+        onSealed: () => {
+          say();
+          Object.values(this.heroes).forEach((h, i) => this.tweens.add({ targets: h.s, y: h.y - 8, duration: 200, delay: 300 + i * 90, yoyo: true, repeat: 2 }));
+        }
+      }));
+      wait = 450 + SEAL_MS + 1600;
     } else {
       this.stage.flash(0x000000, 0.5, 900);
       this.tweens.add({ targets: this.boss, scaleX: this.boss.scaleX * 1.2, scaleY: this.boss.scaleY * 1.2, duration: 600 });
+      say();
     }
-    txt(this, BOX.x + BOX.w / 2, BOX.y + BOX.h / 2, won ? 'THE RIFT IS SEALED!' : 'THE TEAM HAS FALLEN...', { ox: 0.5, oy: 0.5, color: won ? '#ffd75e' : '#ff6b6b' }).setDepth(30);
     music.stop();
     const results = { key: 'Results', data: { summary, cfg: this.cfg } };
     const outro = won && this.cfg.story && this.cfg.chapter.cutscenes && this.cfg.chapter.cutscenes.outro;
-    this.time.delayedCall(2200, () => {
+    this.time.delayedCall(wait, () => {
       if (outro) this.scene.start('Cutscene', { shots: outro, music: this.cfg.chapter.storyMusic, next: results });
       else this.scene.start(results.key, results.data);
     });

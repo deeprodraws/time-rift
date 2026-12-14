@@ -45,6 +45,7 @@ import { paintBackdrop, paintAtmosphere, GROUND_Y } from '../core/backdrops.js';
 import { GRADES, makeProp, puff, boom, shot as cannonShot, crack, emote, sparkle, weather, speedLines } from '../core/cine.js';
 import { music } from '../core/music.js';
 import { sfx } from '../core/sfx.js';
+import { sealRift } from '../fight/riftseal.js';
 
 const TOP = 18, BOTTOM = 196, CY = (TOP + BOTTOM) / 2;
 const DIM = 0xcfc8dc;
@@ -305,11 +306,10 @@ export default class CutsceneScene extends Phaser.Scene {
       case 'rift': {
         const p = this.props[b.prop];
         if (!p) break;
-        sfx.play(b.close ? 'heal' : 'phase');
         if (b.close) {
-          this.tweens.killTweensOf(p);
-          this.tweens.add({ targets: p, scaleX: 0.02, alpha: 0, duration: 900, ease: 'Quad.easeIn', onComplete: () => sparkle(this, this.fx, p.x, p.y, 0xc9b8ff) });
+          sealRift(this, this.fx, p.x, p.y, { rift: p, size: 1.2, shake: (a, ms) => this.shake(a * 2, ms) });
         } else {
+          sfx.play('phase');
           p.setAlpha(1);
           this.tweens.add({ targets: p, scaleX: 1, duration: 520, ease: 'Back.easeOut', onComplete: () => this.tweens.add({ targets: p, scaleX: 1.14, scaleY: 1.05, duration: 700, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' }) });
           this.cameras.main.flash(300, 200, 170, 255);

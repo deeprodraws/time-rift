@@ -17,7 +17,8 @@ export default class ResultsScene extends Phaser.Scene {
   create() {
     fitCamera(this);
     const s = this.summary;
-    music.play(s.result === 'won' ? 'victory' : 'story');
+    // No jingle after a win: the rift sealing in the fight is the payoff (D asked).
+    if (s.result === 'won') music.stop(); else music.play('story');
     const won = s.result === 'won';
     const secs = Math.round(s.durationMs / 1000);
     const time = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`;

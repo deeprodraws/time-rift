@@ -19,7 +19,7 @@ import { themeOf, paintGround, LAYER_H, GROUND_Y, FEET_Y } from './themes.js';
 
 export { GROUND_Y, FEET_Y };
 
-function ensureFx(scene) {
+export function ensureFx(scene) {
   const T = scene.textures;
   if (!T.exists('fx_dot')) canvasTex(scene, 'fx_dot', 2, 2, p => p.R('#ffffff', 0, 0, 2, 2));
   if (!T.exists('fx_line')) canvasTex(scene, 'fx_line', 1, 5, p => { p.R('#ffffff', 0, 0, 1, 5); });
