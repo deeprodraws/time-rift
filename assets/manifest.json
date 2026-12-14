@@ -42,5 +42,19 @@
       "w": 32,
       "h": 31
     }
+  },
+  "atlases": {
+    "kit_terrain": {
+      "image": "kit/kit_terrain.png",
+      "json": "kit/kit_terrain.json"
+    },
+    "kit_props": {
+      "image": "kit/kit_props.png",
+      "json": "kit/kit_props.json"
+    },
+    "kit_buildings": {
+      "image": "kit/kit_buildings.png",
+      "json": "kit/kit_buildings.json"
+    }
   }
 }

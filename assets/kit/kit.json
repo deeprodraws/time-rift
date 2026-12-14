@@ -1,0 +1,1447 @@
+{
+ "about": "Time Rift art kit. 16px tiles, light from the top left. See docs/ART-STYLE.md.",
+ "tile": 16,
+ "sheets": {
+  "kit_terrain": {
+   "image": "kit/kit_terrain.png",
+   "json": "kit/kit_terrain.json"
+  },
+  "kit_props": {
+   "image": "kit/kit_props.png",
+   "json": "kit/kit_props.json"
+  },
+  "kit_buildings": {
+   "image": "kit/kit_buildings.png",
+   "json": "kit/kit_buildings.json"
+  }
+ },
+ "anims": {
+  "water": {
+   "frames": [
+    "water_0",
+    "water_1"
+   ],
+   "ms": 600
+  },
+  "shore_n": {
+   "frames": [
+    "shore_n_0",
+    "shore_n_1"
+   ],
+   "ms": 600
+  },
+  "shore_s": {
+   "frames": [
+    "shore_s_0",
+    "shore_s_1"
+   ],
+   "ms": 600
+  },
+  "shore_w": {
+   "frames": [
+    "shore_w_0",
+    "shore_w_1"
+   ],
+   "ms": 600
+  },
+  "shore_e": {
+   "frames": [
+    "shore_e_0",
+    "shore_e_1"
+   ],
+   "ms": 600
+  }
+ },
+ "frames": {
+  "cobble_0": {
+   "sheet": "kit_terrain",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "tile"
+  },
+  "cobble_1": {
+   "sheet": "kit_terrain",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "tile"
+  },
+  "cobble_2": {
+   "sheet": "kit_terrain",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "tile"
+  },
+  "dirt_0": {
+   "sheet": "kit_terrain",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "tile"
+  },
+  "dirt_1": {
+   "sheet": "kit_terrain",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "tile"
+  },
+  "dirt_2": {
+   "sheet": "kit_terrain",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "tile"
+  },
+  "edge_grass_e": {
+   "sheet": "kit_terrain",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "overlay"
+  },
+  "edge_grass_n": {
+   "sheet": "kit_terrain",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "overlay"
+  },
+  "edge_grass_ne": {
+   "sheet": "kit_terrain",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "overlay"
+  },
+  "edge_grass_nw": {
+   "sheet": "kit_terrain",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "overlay"
+  },
+  "edge_grass_s": {
+   "sheet": "kit_terrain",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "overlay"
+  },
+  "edge_grass_se": {
+   "sheet": "kit_terrain",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "overlay"
+  },
+  "edge_grass_sw": {
+   "sheet": "kit_terrain",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "overlay"
+  },
+  "edge_grass_w": {
+   "sheet": "kit_terrain",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "overlay"
+  },
+  "flagstone_0": {
+   "sheet": "kit_terrain",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "tile"
+  },
+  "flagstone_1": {
+   "sheet": "kit_terrain",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "tile"
+  },
+  "grass_0": {
+   "sheet": "kit_terrain",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "tile"
+  },
+  "grass_1": {
+   "sheet": "kit_terrain",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "tile"
+  },
+  "grass_2": {
+   "sheet": "kit_terrain",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "tile"
+  },
+  "planks_0": {
+   "sheet": "kit_terrain",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "tile"
+  },
+  "planks_1": {
+   "sheet": "kit_terrain",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "tile"
+  },
+  "sand_0": {
+   "sheet": "kit_terrain",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "tile"
+  },
+  "sand_1": {
+   "sheet": "kit_terrain",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "tile"
+  },
+  "sand_2": {
+   "sheet": "kit_terrain",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "tile"
+  },
+  "shore_e_0": {
+   "sheet": "kit_terrain",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "overlay"
+  },
+  "shore_e_1": {
+   "sheet": "kit_terrain",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "overlay"
+  },
+  "shore_n_0": {
+   "sheet": "kit_terrain",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "overlay"
+  },
+  "shore_n_1": {
+   "sheet": "kit_terrain",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "overlay"
+  },
+  "shore_s_0": {
+   "sheet": "kit_terrain",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "overlay"
+  },
+  "shore_s_1": {
+   "sheet": "kit_terrain",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "overlay"
+  },
+  "shore_w_0": {
+   "sheet": "kit_terrain",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "overlay"
+  },
+  "shore_w_1": {
+   "sheet": "kit_terrain",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "overlay"
+  },
+  "water_0": {
+   "sheet": "kit_terrain",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "tile"
+  },
+  "water_1": {
+   "sheet": "kit_terrain",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "tile"
+  },
+  "amphora": {
+   "sheet": "kit_props",
+   "w": 12,
+   "h": 18,
+   "foot": [
+    6,
+    16
+   ],
+   "kind": "sprite"
+  },
+  "barrel": {
+   "sheet": "kit_props",
+   "w": 14,
+   "h": 17,
+   "foot": [
+    6,
+    15
+   ],
+   "kind": "sprite"
+  },
+  "bush": {
+   "sheet": "kit_props",
+   "w": 18,
+   "h": 15,
+   "foot": [
+    9,
+    13
+   ],
+   "kind": "sprite"
+  },
+  "bush_flower": {
+   "sheet": "kit_props",
+   "w": 18,
+   "h": 15,
+   "foot": [
+    9,
+    13
+   ],
+   "kind": "sprite"
+  },
+  "crate": {
+   "sheet": "kit_props",
+   "w": 18,
+   "h": 17,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "sprite"
+  },
+  "crate_stack": {
+   "sheet": "kit_props",
+   "w": 18,
+   "h": 24,
+   "foot": [
+    8,
+    22
+   ],
+   "kind": "sprite"
+  },
+  "fence_gate": {
+   "sheet": "kit_props",
+   "w": 16,
+   "h": 18,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "sprite"
+  },
+  "fence_h": {
+   "sheet": "kit_props",
+   "w": 16,
+   "h": 18,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "sprite"
+  },
+  "fence_post": {
+   "sheet": "kit_props",
+   "w": 16,
+   "h": 18,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "sprite"
+  },
+  "fence_v": {
+   "sheet": "kit_props",
+   "w": 16,
+   "h": 18,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "sprite"
+  },
+  "goods_cloth": {
+   "sheet": "kit_props",
+   "w": 16,
+   "h": 12,
+   "foot": [
+    8,
+    11
+   ],
+   "kind": "sprite"
+  },
+  "goods_fish": {
+   "sheet": "kit_props",
+   "w": 16,
+   "h": 12,
+   "foot": [
+    8,
+    11
+   ],
+   "kind": "sprite"
+  },
+  "goods_fruit": {
+   "sheet": "kit_props",
+   "w": 16,
+   "h": 12,
+   "foot": [
+    8,
+    11
+   ],
+   "kind": "sprite"
+  },
+  "goods_grain": {
+   "sheet": "kit_props",
+   "w": 16,
+   "h": 12,
+   "foot": [
+    8,
+    11
+   ],
+   "kind": "sprite"
+  },
+  "goods_pots": {
+   "sheet": "kit_props",
+   "w": 16,
+   "h": 12,
+   "foot": [
+    8,
+    11
+   ],
+   "kind": "sprite"
+  },
+  "goods_rug": {
+   "sheet": "kit_props",
+   "w": 16,
+   "h": 12,
+   "foot": [
+    8,
+    11
+   ],
+   "kind": "sprite"
+  },
+  "goods_spice": {
+   "sheet": "kit_props",
+   "w": 16,
+   "h": 12,
+   "foot": [
+    8,
+    11
+   ],
+   "kind": "sprite"
+  },
+  "jar_cream": {
+   "sheet": "kit_props",
+   "w": 12,
+   "h": 14,
+   "foot": [
+    6,
+    12
+   ],
+   "kind": "sprite"
+  },
+  "pot": {
+   "sheet": "kit_props",
+   "w": 12,
+   "h": 14,
+   "foot": [
+    6,
+    12
+   ],
+   "kind": "sprite"
+  },
+  "rock_l": {
+   "sheet": "kit_props",
+   "w": 28,
+   "h": 22,
+   "foot": [
+    13,
+    20
+   ],
+   "kind": "sprite"
+  },
+  "rock_m": {
+   "sheet": "kit_props",
+   "w": 16,
+   "h": 14,
+   "foot": [
+    7,
+    12
+   ],
+   "kind": "sprite"
+  },
+  "rock_m_moss": {
+   "sheet": "kit_props",
+   "w": 16,
+   "h": 14,
+   "foot": [
+    7,
+    12
+   ],
+   "kind": "sprite"
+  },
+  "rock_s": {
+   "sheet": "kit_props",
+   "w": 12,
+   "h": 10,
+   "foot": [
+    5,
+    8
+   ],
+   "kind": "sprite"
+  },
+  "sack": {
+   "sheet": "kit_props",
+   "w": 14,
+   "h": 14,
+   "foot": [
+    6,
+    12
+   ],
+   "kind": "sprite"
+  },
+  "sack_grain": {
+   "sheet": "kit_props",
+   "w": 14,
+   "h": 14,
+   "foot": [
+    6,
+    12
+   ],
+   "kind": "sprite"
+  },
+  "shadow_ao_s": {
+   "sheet": "kit_props",
+   "w": 16,
+   "h": 3,
+   "foot": [
+    0,
+    0
+   ],
+   "kind": "overlay"
+  },
+  "shadow_ell_12": {
+   "sheet": "kit_props",
+   "w": 14,
+   "h": 6,
+   "foot": [
+    7,
+    3
+   ],
+   "kind": "overlay"
+  },
+  "shadow_ell_16": {
+   "sheet": "kit_props",
+   "w": 18,
+   "h": 6,
+   "foot": [
+    9,
+    3
+   ],
+   "kind": "overlay"
+  },
+  "shadow_ell_24": {
+   "sheet": "kit_props",
+   "w": 26,
+   "h": 8,
+   "foot": [
+    13,
+    4
+   ],
+   "kind": "overlay"
+  },
+  "shadow_ell_32": {
+   "sheet": "kit_props",
+   "w": 34,
+   "h": 10,
+   "foot": [
+    17,
+    5
+   ],
+   "kind": "overlay"
+  },
+  "shadow_ell_48": {
+   "sheet": "kit_props",
+   "w": 50,
+   "h": 14,
+   "foot": [
+    25,
+    7
+   ],
+   "kind": "overlay"
+  },
+  "shadow_ell_8": {
+   "sheet": "kit_props",
+   "w": 10,
+   "h": 6,
+   "foot": [
+    5,
+    3
+   ],
+   "kind": "overlay"
+  },
+  "shadow_wall_e": {
+   "sheet": "kit_props",
+   "w": 6,
+   "h": 16,
+   "foot": [
+    0,
+    0
+   ],
+   "kind": "overlay"
+  },
+  "shadow_wall_s": {
+   "sheet": "kit_props",
+   "w": 16,
+   "h": 6,
+   "foot": [
+    0,
+    0
+   ],
+   "kind": "overlay"
+  },
+  "tree_cypress": {
+   "sheet": "kit_props",
+   "w": 14,
+   "h": 38,
+   "foot": [
+    6,
+    36
+   ],
+   "kind": "sprite"
+  },
+  "tree_palm": {
+   "sheet": "kit_props",
+   "w": 38,
+   "h": 44,
+   "foot": [
+    19,
+    42
+   ],
+   "kind": "sprite"
+  },
+  "tree_pine": {
+   "sheet": "kit_props",
+   "w": 26,
+   "h": 46,
+   "foot": [
+    13,
+    44
+   ],
+   "kind": "sprite"
+  },
+  "tree_round": {
+   "sheet": "kit_props",
+   "w": 36,
+   "h": 44,
+   "foot": [
+    17,
+    42
+   ],
+   "kind": "sprite"
+  },
+  "wall_low_end": {
+   "sheet": "kit_props",
+   "w": 16,
+   "h": 18,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "sprite"
+  },
+  "wall_low_h": {
+   "sheet": "kit_props",
+   "w": 16,
+   "h": 18,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "sprite"
+  },
+  "wall_low_v": {
+   "sheet": "kit_props",
+   "w": 16,
+   "h": 18,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "sprite"
+  },
+  "well": {
+   "sheet": "kit_props",
+   "w": 26,
+   "h": 30,
+   "foot": [
+    12,
+    26
+   ],
+   "kind": "sprite"
+  },
+  "bridge_h": {
+   "sheet": "kit_buildings",
+   "w": 48,
+   "h": 28,
+   "foot": [
+    24,
+    21
+   ],
+   "kind": "sprite"
+  },
+  "bridge_v": {
+   "sheet": "kit_buildings",
+   "w": 28,
+   "h": 48,
+   "foot": [
+    14,
+    47
+   ],
+   "kind": "sprite"
+  },
+  "city_gate": {
+   "sheet": "kit_buildings",
+   "w": 54,
+   "h": 56,
+   "foot": [
+    24,
+    52
+   ],
+   "kind": "sprite"
+  },
+  "city_tower": {
+   "sheet": "kit_buildings",
+   "w": 38,
+   "h": 56,
+   "foot": [
+    16,
+    52
+   ],
+   "kind": "sprite"
+  },
+  "city_wall": {
+   "sheet": "kit_buildings",
+   "w": 16,
+   "h": 42,
+   "foot": [
+    8,
+    38
+   ],
+   "kind": "sprite"
+  },
+  "city_wall_b": {
+   "sheet": "kit_buildings",
+   "w": 16,
+   "h": 42,
+   "foot": [
+    8,
+    38
+   ],
+   "kind": "sprite"
+  },
+  "dock_edge": {
+   "sheet": "kit_buildings",
+   "w": 16,
+   "h": 26,
+   "foot": [
+    8,
+    16
+   ],
+   "kind": "sprite"
+  },
+  "dock_post": {
+   "sheet": "kit_buildings",
+   "w": 10,
+   "h": 22,
+   "foot": [
+    4,
+    17
+   ],
+   "kind": "sprite"
+  },
+  "door_east": {
+   "sheet": "kit_buildings",
+   "w": 16,
+   "h": 24,
+   "foot": [
+    8,
+    23
+   ],
+   "kind": "sprite"
+  },
+  "door_mudbrick": {
+   "sheet": "kit_buildings",
+   "w": 16,
+   "h": 24,
+   "foot": [
+    8,
+    23
+   ],
+   "kind": "sprite"
+  },
+  "door_stone": {
+   "sheet": "kit_buildings",
+   "w": 16,
+   "h": 24,
+   "foot": [
+    8,
+    23
+   ],
+   "kind": "sprite"
+  },
+  "door_tile": {
+   "sheet": "kit_buildings",
+   "w": 16,
+   "h": 24,
+   "foot": [
+    8,
+    23
+   ],
+   "kind": "sprite"
+  },
+  "door_timber": {
+   "sheet": "kit_buildings",
+   "w": 16,
+   "h": 24,
+   "foot": [
+    8,
+    23
+   ],
+   "kind": "sprite"
+  },
+  "house_east_m": {
+   "sheet": "kit_buildings",
+   "w": 74,
+   "h": 59,
+   "foot": [
+    32,
+    52
+   ],
+   "kind": "sprite"
+  },
+  "house_east_s": {
+   "sheet": "kit_buildings",
+   "w": 58,
+   "h": 59,
+   "foot": [
+    24,
+    52
+   ],
+   "kind": "sprite"
+  },
+  "house_mudbrick_m": {
+   "sheet": "kit_buildings",
+   "w": 74,
+   "h": 62,
+   "foot": [
+    32,
+    55
+   ],
+   "kind": "sprite"
+  },
+  "house_mudbrick_s": {
+   "sheet": "kit_buildings",
+   "w": 58,
+   "h": 62,
+   "foot": [
+    24,
+    55
+   ],
+   "kind": "sprite"
+  },
+  "house_stone_m": {
+   "sheet": "kit_buildings",
+   "w": 74,
+   "h": 59,
+   "foot": [
+    32,
+    52
+   ],
+   "kind": "sprite"
+  },
+  "house_stone_s": {
+   "sheet": "kit_buildings",
+   "w": 58,
+   "h": 59,
+   "foot": [
+    24,
+    52
+   ],
+   "kind": "sprite"
+  },
+  "house_tile_m": {
+   "sheet": "kit_buildings",
+   "w": 74,
+   "h": 59,
+   "foot": [
+    32,
+    52
+   ],
+   "kind": "sprite"
+  },
+  "house_tile_s": {
+   "sheet": "kit_buildings",
+   "w": 58,
+   "h": 59,
+   "foot": [
+    24,
+    52
+   ],
+   "kind": "sprite"
+  },
+  "house_timber_m": {
+   "sheet": "kit_buildings",
+   "w": 74,
+   "h": 59,
+   "foot": [
+    32,
+    52
+   ],
+   "kind": "sprite"
+  },
+  "house_timber_s": {
+   "sheet": "kit_buildings",
+   "w": 58,
+   "h": 59,
+   "foot": [
+    24,
+    52
+   ],
+   "kind": "sprite"
+  },
+  "roof_east": {
+   "sheet": "kit_buildings",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "tile"
+  },
+  "roof_east_eave": {
+   "sheet": "kit_buildings",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "tile"
+  },
+  "roof_slate": {
+   "sheet": "kit_buildings",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "tile"
+  },
+  "roof_slate_eave": {
+   "sheet": "kit_buildings",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "tile"
+  },
+  "roof_terra": {
+   "sheet": "kit_buildings",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "tile"
+  },
+  "roof_terra_eave": {
+   "sheet": "kit_buildings",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "tile"
+  },
+  "roof_thatch": {
+   "sheet": "kit_buildings",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "tile"
+  },
+  "roof_thatch_eave": {
+   "sheet": "kit_buildings",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "tile"
+  },
+  "sea_wall": {
+   "sheet": "kit_buildings",
+   "w": 16,
+   "h": 24,
+   "foot": [
+    8,
+    19
+   ],
+   "kind": "sprite"
+  },
+  "sea_wall_b": {
+   "sheet": "kit_buildings",
+   "w": 16,
+   "h": 24,
+   "foot": [
+    8,
+    19
+   ],
+   "kind": "sprite"
+  },
+  "stall_blue_l": {
+   "sheet": "kit_buildings",
+   "w": 56,
+   "h": 46,
+   "foot": [
+    24,
+    42
+   ],
+   "kind": "sprite"
+  },
+  "stall_blue_s": {
+   "sheet": "kit_buildings",
+   "w": 40,
+   "h": 46,
+   "foot": [
+    16,
+    42
+   ],
+   "kind": "sprite"
+  },
+  "stall_gold_l": {
+   "sheet": "kit_buildings",
+   "w": 56,
+   "h": 46,
+   "foot": [
+    24,
+    42
+   ],
+   "kind": "sprite"
+  },
+  "stall_gold_s": {
+   "sheet": "kit_buildings",
+   "w": 40,
+   "h": 46,
+   "foot": [
+    16,
+    42
+   ],
+   "kind": "sprite"
+  },
+  "stall_green_l": {
+   "sheet": "kit_buildings",
+   "w": 56,
+   "h": 46,
+   "foot": [
+    24,
+    42
+   ],
+   "kind": "sprite"
+  },
+  "stall_green_s": {
+   "sheet": "kit_buildings",
+   "w": 40,
+   "h": 46,
+   "foot": [
+    16,
+    42
+   ],
+   "kind": "sprite"
+  },
+  "stall_purple_l": {
+   "sheet": "kit_buildings",
+   "w": 56,
+   "h": 46,
+   "foot": [
+    24,
+    42
+   ],
+   "kind": "sprite"
+  },
+  "stall_purple_s": {
+   "sheet": "kit_buildings",
+   "w": 40,
+   "h": 46,
+   "foot": [
+    16,
+    42
+   ],
+   "kind": "sprite"
+  },
+  "stall_red_l": {
+   "sheet": "kit_buildings",
+   "w": 56,
+   "h": 46,
+   "foot": [
+    24,
+    42
+   ],
+   "kind": "sprite"
+  },
+  "stall_red_s": {
+   "sheet": "kit_buildings",
+   "w": 40,
+   "h": 46,
+   "foot": [
+    16,
+    42
+   ],
+   "kind": "sprite"
+  },
+  "stall_tile_blue": {
+   "sheet": "kit_buildings",
+   "w": 16,
+   "h": 30,
+   "foot": [
+    8,
+    28
+   ],
+   "kind": "sprite"
+  },
+  "stall_tile_gold": {
+   "sheet": "kit_buildings",
+   "w": 16,
+   "h": 30,
+   "foot": [
+    8,
+    28
+   ],
+   "kind": "sprite"
+  },
+  "stall_tile_green": {
+   "sheet": "kit_buildings",
+   "w": 16,
+   "h": 30,
+   "foot": [
+    8,
+    28
+   ],
+   "kind": "sprite"
+  },
+  "stall_tile_purple": {
+   "sheet": "kit_buildings",
+   "w": 16,
+   "h": 30,
+   "foot": [
+    8,
+    28
+   ],
+   "kind": "sprite"
+  },
+  "stall_tile_red": {
+   "sheet": "kit_buildings",
+   "w": 16,
+   "h": 30,
+   "foot": [
+    8,
+    28
+   ],
+   "kind": "sprite"
+  },
+  "wall_east": {
+   "sheet": "kit_buildings",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "tile"
+  },
+  "wall_east_b": {
+   "sheet": "kit_buildings",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "tile"
+  },
+  "wall_mudbrick": {
+   "sheet": "kit_buildings",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "tile"
+  },
+  "wall_mudbrick_b": {
+   "sheet": "kit_buildings",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "tile"
+  },
+  "wall_stone": {
+   "sheet": "kit_buildings",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "tile"
+  },
+  "wall_stone_b": {
+   "sheet": "kit_buildings",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "tile"
+  },
+  "wall_tile": {
+   "sheet": "kit_buildings",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "tile"
+  },
+  "wall_tile_b": {
+   "sheet": "kit_buildings",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "tile"
+  },
+  "wall_timber": {
+   "sheet": "kit_buildings",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "tile"
+  },
+  "wall_timber_b": {
+   "sheet": "kit_buildings",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "tile"
+  },
+  "window_east": {
+   "sheet": "kit_buildings",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "sprite"
+  },
+  "window_mudbrick": {
+   "sheet": "kit_buildings",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "sprite"
+  },
+  "window_stone": {
+   "sheet": "kit_buildings",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "sprite"
+  },
+  "window_tile": {
+   "sheet": "kit_buildings",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "sprite"
+  },
+  "window_timber": {
+   "sheet": "kit_buildings",
+   "w": 16,
+   "h": 16,
+   "foot": [
+    8,
+    15
+   ],
+   "kind": "sprite"
+  }
+ }
+}

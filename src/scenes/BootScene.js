@@ -22,7 +22,8 @@ export default class BootScene extends Phaser.Scene {
     const manifest = this.cache.json.get('manifest') || {};
     const images = manifest.images || {};
     const sheets = manifest.sheets || {};   // spritesheets: { key: { file, w, h } }
-    const keys = Object.keys(images).concat(Object.keys(sheets));
+    const atlases = manifest.atlases || {}; // art kit atlases: { key: { image, json } }
+    const keys = Object.keys(images).concat(Object.keys(sheets), Object.keys(atlases));
     const done = () => {
       makePeople(this);          // first, so these win over the older 16x16 placeholders
       makePlaceholders(this);
@@ -31,6 +32,7 @@ export default class BootScene extends Phaser.Scene {
     if (!keys.length) { done(); return; }
     Object.keys(images).forEach(key => this.load.image(key, 'assets/' + images[key]));
     Object.entries(sheets).forEach(([key, sh]) => this.load.spritesheet(key, 'assets/' + sh.file, { frameWidth: sh.w, frameHeight: sh.h }));
+    Object.entries(atlases).forEach(([key, a]) => this.load.atlas(key, 'assets/' + a.image, 'assets/' + a.json));
     this.load.once('complete', done);
     this.load.start();
   }
