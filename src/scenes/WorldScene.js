@@ -23,6 +23,7 @@ import { txt, button, burst, floatText } from '../core/ui.js';
 import { DialogBox } from '../core/dialog.js';
 import { paintMap, tilesFor, TILE } from '../core/tiles.js';
 import { music } from '../core/music.js';
+import { makePerson } from '../core/people.js';
 import { dirOf, heroFrame, sheetFor, DIR_SOUTH } from '../core/heroanim.js';
 import { sfx } from '../core/sfx.js';
 import { loadSave, storeSave, clearSave } from '../core/save.js';
@@ -39,6 +40,14 @@ export default class WorldScene extends Phaser.Scene {
   constructor() { super('World'); }
 
   init(cfg) { this.cfg = cfg; }
+
+  // A chapter can bring its own pictures (painted areas, sprite sheets): world.assets
+  // is { key: path } and world.sheets is { key: { file, w, h } }. Loaded once.
+  preload() {
+    const world = this.cfg.chapter.world || {};
+    Object.entries(world.assets || {}).forEach(([k, f]) => { if (!this.textures.exists(k)) this.load.image(k, f); });
+    Object.entries(world.sheets || {}).forEach(([k, sh]) => { if (!this.textures.exists(k)) this.load.spritesheet(k, sh.file, { frameWidth: sh.w, frameHeight: sh.h }); });
+  }
 
   create() {
     fitCamera(this);
@@ -59,8 +68,15 @@ export default class WorldScene extends Phaser.Scene {
     this.myCls = this.cfg.players.find(p => p.id === this.cfg.localPlayerId).cls;
     this.heroKey = this.textures.exists('hero_' + this.myCls) ? 'hero_' + this.myCls : this.myCls;
 
+    // A chapter's own cast: world.cast is { key: person description } (see core/people.js).
+    Object.entries(world.cast || {}).forEach(([k, o]) => makePerson(this, k, o));
+
     const saved = this.cfg.fresh ? null : loadSave(chapter.id);
     this.state = saved || { area: world.start, x: null, y: null, flags: {}, taken: {}, shards: 0, charge: 0, notes: [] };
+    // A chapter with a sea (world.sea) keeps the player on its sailing scene between towns.
+    const arrive = this.cfg.arrive;
+    if (arrive) { this.state.area = arrive.area; this.state.atSea = 0; this.cfg = { ...this.cfg, arrive: null }; }
+    else if (world.sea && this.state.atSea) { this.scene.start(world.sea.scene, this.cfg); return; }
     if (!world.areas[this.state.area]) this.state.area = world.start;
 
     // HUD: fixed on screen, above everything in the map.
@@ -91,6 +107,7 @@ export default class WorldScene extends Phaser.Scene {
 
     music.play(world.music || 'world');
     this.cameras.main.fadeIn(400, 0, 0, 0);
+    if (arrive) { this.enterArea(this.state.area, null, arrive.at); return; }
     this.enterArea(this.state.area, saved && saved.x != null ? { x: saved.x, y: saved.y } : null);
     if (saved) this.askContinue();
     else if (world.intro) this.dialog.say([{ name: world.name, text: world.intro }]);
@@ -122,6 +139,7 @@ export default class WorldScene extends Phaser.Scene {
     if (!act) return;
     const s = this.state;
     (act.set || []).forEach(f => { s.flags[f] = 1; });
+    (act.clear || []).forEach(f => { delete s.flags[f]; });
     Object.keys(act.add || {}).forEach(k => { s.flags[k] = (s.flags[k] || 0) + act.add[k]; });
     if (act.note && !s.notes.includes(act.note)) s.notes.push(act.note);
     if (act.shards) {
@@ -153,14 +171,20 @@ export default class WorldScene extends Phaser.Scene {
     const painted = this.rows.map(row => row.replace(/./g, ch => (exits[ch] && exits[ch].as) || ch));
 
     // Map: pre-painted pictures inside layers we slide around as the "camera".
-    this.map = paintMap(this, 'worldmap', painted, { indoor: this.indoor, style: area.style });
+    // A painted area (area.image) brings its own pictures: key, key + '_b' (water
+    // one step along, optional) and key + '_top' (drawn over the characters, optional).
+    this.groundKey = area.image || 'worldmap';
+    if (area.image) {
+      const cols = Math.max(...this.rows.map(r => r.length)), rows = this.rows.length;
+      this.map = { width: cols * TILE, height: rows * TILE, cols, rows };
+    } else this.map = paintMap(this, 'worldmap', painted, { indoor: this.indoor, style: area.style });
     this.layer = this.add.container(0, 0).setScale(this.Z);
-    this.ground = this.add.image(0, 0, 'worldmap').setOrigin(0);
+    this.ground = this.add.image(0, 0, this.groundKey).setOrigin(0);
     this.layer.add(this.ground);
     this.shadows = this.add.container(0, 0);     // everything that walks or floats throws one
     this.layer.add(this.shadows);
     this.topLayer = this.add.container(0, 0).setDepth(50).setScale(this.Z);
-    this.topLayer.add(this.add.image(0, 0, 'worldmap_top').setOrigin(0));
+    if (this.textures.exists(this.groundKey + '_top')) this.topLayer.add(this.add.image(0, 0, this.groundKey + '_top').setOrigin(0));
     this.waterFrame = 0;
 
     this.npcs = [];
@@ -351,8 +375,9 @@ export default class WorldScene extends Phaser.Scene {
 
   shimmer() {
     if (!this.ground) return;
+    if (!this.textures.exists(this.groundKey + '_b')) return;
     this.waterFrame = 1 - this.waterFrame;
-    this.ground.setTexture(this.waterFrame ? 'worldmap_b' : 'worldmap');
+    this.ground.setTexture(this.waterFrame ? this.groundKey + '_b' : this.groundKey);
   }
 
   travel(ch) {
@@ -365,6 +390,12 @@ export default class WorldScene extends Phaser.Scene {
     sfx.play('select');
     const cam = this.cameras.main;
     cam.fadeOut(350, 0, 0, 0);
+    if (def.scene) {   // out of the overworld, to another scene of this chapter (a sea to sail)
+      this.state.from = this.state.area;
+      this.save();
+      cam.once('camerafadeoutcomplete', () => this.scene.start(def.scene, { ...this.cfg, from: this.state.area }));
+      return;
+    }
     cam.once('camerafadeoutcomplete', () => {
       const arrive = () => {
         this.enterArea(def.to, null, def.at);

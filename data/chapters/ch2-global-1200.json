@@ -1,0 +1,3155 @@
+{
+ "id": "ch2-global-1200",
+ "title": "Chapter 2: The Global System around 1200",
+ "boss": {
+  "name": "The Steppe Storm",
+  "hp": 2000
+ },
+ "storyMusic": "story",
+ "vocab": [
+  {
+   "term": "Dhow",
+   "definition": "Small Arab trading ship with triangular sails, built for long sea trips"
+  },
+  {
+   "term": "Lateen sail",
+   "definition": "Triangular sail that lets a ship zigzag, or tack, into the wind"
+  },
+  {
+   "term": "Monsoon",
+   "definition": "Winds that blow toward the sea or the land depending on the season"
+  },
+  {
+   "term": "Sufis",
+   "definition": "Muslim mystics who carried Islam by dhow to India, Java and Malaya"
+  },
+  {
+   "term": "Scholar-gentry",
+   "definition": "Chinese officials, often called mandarins, chosen by exams"
+  },
+  {
+   "term": "Civil service exams",
+   "definition": "Hard tests that decided who could become an official in China"
+  },
+  {
+   "term": "Song dynasty",
+   "definition": "Chinese dynasty of great inventions, pushed south by the Jurchens"
+  },
+  {
+   "term": "Moveable type",
+   "definition": "Chinese printing with a separate block for each character"
+  },
+  {
+   "term": "Jurchens",
+   "definition": "Northern people who forced the Song court south to the Yangzi"
+  },
+  {
+   "term": "Abbasid caliphate",
+   "definition": "Muslim empire ruled from Baghdad, later run by Turkish overlords"
+  },
+  {
+   "term": "Seljuks",
+   "definition": "Turks who took over the Abbasid state and held eastern Anatolia"
+  },
+  {
+   "term": "People of the book",
+   "definition": "Faiths that Muslim rulers tolerated, such as Jews and Christians"
+  },
+  {
+   "term": "Delhi sultanate",
+   "definition": "Turkish Muslim kingdom in India from Sind in the west to Bengal"
+  },
+  {
+   "term": "Arabic numerals",
+   "definition": "Hindu way of writing numbers, passed through Baghdad to the West"
+  },
+  {
+   "term": "Zenj",
+   "definition": "Arab name for the Muslim-led trading towns of the East African coast"
+  },
+  {
+   "term": "Swahili",
+   "definition": "Coastal language of East Africa that mixes Arabic and Bantu"
+  },
+  {
+   "term": "Griots",
+   "definition": "Oral historians of Mali who kept traditions and advised kings"
+  },
+  {
+   "term": "Sundiata",
+   "definition": "Lion Prince of the Keita clan who united the state that became Mali"
+  },
+  {
+   "term": "Maghrib",
+   "definition": "Mountainous North African land along the Mediterranean shore"
+  },
+  {
+   "term": "Greek fire",
+   "definition": "Flame weapon that Byzantine warships used against enemy fleets"
+  },
+  {
+   "term": "Icons",
+   "definition": "Holy paintings that tied Byzantium to Russia, Greece and the Balkans"
+  },
+  {
+   "term": "Fourth Crusade",
+   "definition": "Crusade paid for by Venice whose knights sacked Constantinople"
+  },
+  {
+   "term": "Cyrillic",
+   "definition": "Slavic alphabet the Rus' used to copy Greek church texts"
+  },
+  {
+   "term": "Ibn Battuta",
+   "definition": "Muslim traveller who praised the safety and craftsmen of Mali"
+  }
+ ],
+ "timeline": [
+  {
+   "event": "Vietnam wins independence",
+   "year": 939
+  },
+  {
+   "event": "Song dynasty begins in China",
+   "year": 960
+  },
+  {
+   "event": "Christian reconquest of Iberia",
+   "year": 1018
+  },
+  {
+   "event": "First dynasty of Rus",
+   "year": 1019
+  },
+  {
+   "event": "Latin and Orthodox churches split",
+   "year": 1054
+  },
+  {
+   "event": "Normans conquer England",
+   "year": 1066
+  },
+  {
+   "event": "First Crusade begins",
+   "year": 1096
+  },
+  {
+   "event": "Gunpowder invented in China",
+   "year": 1100
+  },
+  {
+   "event": "Chinese use compasses at sea",
+   "year": 1119
+  },
+  {
+   "event": "Toltec capital at Tula falls",
+   "year": 1150
+  },
+  {
+   "event": "Kamakura shogunate founded",
+   "year": 1185
+  },
+  {
+   "event": "Mongols conquer the Tangut",
+   "year": 1226
+  },
+  {
+   "event": "Mongols reach Baghdad",
+   "year": 1258
+  },
+  {
+   "event": "Song dynasty ends",
+   "year": 1279
+  },
+  {
+   "event": "Ibn Battuta is born",
+   "year": 1304
+  },
+  {
+   "event": "Timur defeats Delhi sultanate",
+   "year": 1398
+  }
+ ],
+ "regions": [
+  {
+   "term": "Scholar-gentry",
+   "region": "Song China"
+  },
+  {
+   "term": "Moveable type",
+   "region": "Song China"
+  },
+  {
+   "term": "Jurchens",
+   "region": "Song China"
+  },
+  {
+   "term": "Hangzhou",
+   "region": "Song China"
+  },
+  {
+   "term": "Baghdad",
+   "region": "Abbasid"
+  },
+  {
+   "term": "Seljuks",
+   "region": "Abbasid"
+  },
+  {
+   "term": "Buyids",
+   "region": "Abbasid"
+  },
+  {
+   "term": "Caliph as puppet",
+   "region": "Abbasid"
+  },
+  {
+   "term": "Delhi sultanate",
+   "region": "India"
+  },
+  {
+   "term": "Sind",
+   "region": "India"
+  },
+  {
+   "term": "Hindu numbering",
+   "region": "India"
+  },
+  {
+   "term": "Rajas",
+   "region": "India"
+  },
+  {
+   "term": "Zenj",
+   "region": "East Africa"
+  },
+  {
+   "term": "Swahili",
+   "region": "East Africa"
+  },
+  {
+   "term": "Ivory exports",
+   "region": "East Africa"
+  },
+  {
+   "term": "Bantu majority",
+   "region": "East Africa"
+  },
+  {
+   "term": "Sundiata",
+   "region": "West Africa"
+  },
+  {
+   "term": "Griots",
+   "region": "West Africa"
+  },
+  {
+   "term": "Djenne",
+   "region": "West Africa"
+  },
+  {
+   "term": "Gold for salt",
+   "region": "West Africa"
+  },
+  {
+   "term": "Greek fire",
+   "region": "Byzantium"
+  },
+  {
+   "term": "Hagia Sophia",
+   "region": "Byzantium"
+  },
+  {
+   "term": "Icons",
+   "region": "Byzantium"
+  },
+  {
+   "term": "Triple walls",
+   "region": "Byzantium"
+  }
+ ],
+ "causeEffect": [
+  {
+   "cause": "The monsoon winds change direction with the seasons",
+   "effect": "Dhows sail out in winter and come home in summer"
+  },
+  {
+   "cause": "Lateen sails let dhows tack against the wind",
+   "effect": "Dhows could sail into the wind, unlike square-rigged ships"
+  },
+  {
+   "cause": "Dhows carried Sufi teachers across the Indian Ocean",
+   "effect": "Islam spread to India, Java, Malaya and the Philippines"
+  },
+  {
+   "cause": "Chinese writing used thousands of characters",
+   "effect": "Only well schooled men could pass the civil service exams"
+  },
+  {
+   "cause": "Song rulers put the army under Confucian officials",
+   "effect": "The Song military weakened and northern peoples took land"
+  },
+  {
+   "cause": "Foreigners wanted Chinese silk, tea and porcelain",
+   "effect": "China sold far more than it bought, a trade surplus"
+  },
+  {
+   "cause": "Buyids and then Seljuks took over the Abbasid state",
+   "effect": "The caliphs became puppets of Persian and Turkish overlords"
+  },
+  {
+   "cause": "Muslim rulers tolerated Jews and Christians",
+   "effect": "Muslim, Jewish and Christian merchants traded side by side"
+  },
+  {
+   "cause": "Jewish and Muslim scholars translated Greek texts",
+   "effect": "Greek learning reached Christian Europe in Latin"
+  },
+  {
+   "cause": "Hindu scholars shared their numbers with Abbasid scholars",
+   "effect": "The West came to know them as Arabic numerals"
+  },
+  {
+   "cause": "Indian rajas failed to combine against the Turks",
+   "effect": "The Delhi sultanate came to rule from Sind to Bengal"
+  },
+  {
+   "cause": "India's mountains and stable rule stood in the way",
+   "effect": "The Mongols did not conquer India"
+  },
+  {
+   "cause": "Swahili rulers wanted to look legitimate",
+   "effect": "They used Islamic ceremonies and legal codes"
+  },
+  {
+   "cause": "Ghana controlled the oases of the Sahara",
+   "effect": "Ghana dominated the trans-Saharan trade routes"
+  },
+  {
+   "cause": "Triple walls and Greek fire defended Constantinople",
+   "effect": "The city held off every attacker for centuries"
+  },
+  {
+   "cause": "Rome and Constantinople disagreed even on bread",
+   "effect": "The Christian church split into Latin and Orthodox"
+  },
+  {
+   "cause": "Venice wanted to weaken its Byzantine trade rival",
+   "effect": "Venetians paid for the Fourth Crusade"
+  },
+  {
+   "cause": "Crusaders could not get the bribes they wanted",
+   "effect": "The crusaders sacked Constantinople"
+  },
+  {
+   "cause": "Vladimir I made his subjects Christian",
+   "effect": "Rus' copied Byzantine churches, rituals and laws"
+  },
+  {
+   "cause": "The Mongols reached Baghdad",
+   "effect": "The Abbasid caliph was deposed and the dynasty ended"
+  }
+ ],
+ "cutscenes": {
+  "intro": [
+   {
+    "bg": "sea",
+    "time": "dawn",
+    "title": "Around 1200 C.E.",
+    "sub": "The Global System",
+    "cam": {
+     "from": [
+      140,
+      104,
+      1.3
+     ],
+     "to": [
+      300,
+      100,
+      1.05
+     ],
+     "dur": 11000
+    },
+    "props": [
+     {
+      "kind": "ship",
+      "x": -60,
+      "id": "dhow",
+      "y": 168,
+      "scale": 1.3
+     }
+    ],
+    "lines": [
+     {
+      "text": "Around 1200, the great civilizations of Asia, Africa and Europe are linked as never before.",
+      "do": [
+       {
+        "at": 0,
+        "do": "slide",
+        "prop": "dhow",
+        "x": 300,
+        "dur": 9000
+       }
+      ]
+     },
+     {
+      "text": "Small Arab ships called dhows ride the monsoon winds across the Indian Ocean, loaded with goods and travellers."
+     }
+    ]
+   },
+   {
+    "bg": "city",
+    "title": "Song China",
+    "sub": "Scholars and inventions",
+    "cut": "wipe",
+    "cam": {
+     "from": [
+      200,
+      108,
+      1.2
+     ],
+     "to": [
+      260,
+      104,
+      1.0
+     ],
+     "dur": 6000
+    },
+    "actors": [
+     {
+      "sprite": "monk",
+      "x": 200,
+      "id": "monk"
+     },
+     {
+      "sprite": "farmer",
+      "x": 300,
+      "id": "farmer",
+      "flip": true
+     }
+    ],
+    "lines": [
+     {
+      "text": "In Song China, officials win their posts through hard examinations."
+     },
+     {
+      "text": "China invents paper, porcelain, compasses, gunpowder and moveable type. The whole world wants its silk and tea.",
+      "do": [
+       {
+        "at": 400,
+        "do": "emote",
+        "who": "farmer",
+        "mark": "!"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "bg": "walls",
+    "time": "dusk",
+    "title": "Constantinople",
+    "sub": "The Byzantine Empire",
+    "cut": "wipe",
+    "cam": {
+     "from": [
+      150,
+      110,
+      1.2
+     ],
+     "to": [
+      260,
+      104,
+      1.0
+     ],
+     "dur": 6000
+    },
+    "props": [
+     {
+      "kind": "dome",
+      "x": 330
+     },
+     {
+      "kind": "banner",
+      "x": 60
+     }
+    ],
+    "lines": [
+     {
+      "text": "From Baghdad to Constantinople to Mali, cities grow rich on trade, learning and faith."
+     }
+    ]
+   },
+   {
+    "bg": "plain",
+    "weather": "sand",
+    "title": "On the steppe",
+    "sub": "A storm gathers",
+    "cut": "wipe",
+    "cam": {
+     "from": [
+      120,
+      108,
+      1.25
+     ],
+     "to": [
+      240,
+      104,
+      1.0
+     ],
+     "dur": 5000
+    },
+    "actors": [
+     {
+      "sprite": "mongol",
+      "x": 60,
+      "id": "riders",
+      "row": 4,
+      "gap": 34,
+      "dark": true,
+      "from": "left"
+     }
+    ],
+    "lines": [
+     {
+      "text": "But far to the north, the Mongols are uniting the herders of the steppe.",
+      "do": [
+       {
+        "at": 0,
+        "do": "run",
+        "who": "riders*",
+        "x": 200,
+        "gap": 40,
+        "dur": 2000
+       },
+       {
+        "at": 1500,
+        "do": "shake",
+        "amt": 4,
+        "dur": 600
+       }
+      ]
+     },
+     {
+      "text": "Soon they will challenge every civilization from China to Central Europe.",
+      "do": [
+       {
+        "at": 0,
+        "do": "grade",
+        "time": "smoke",
+        "dur": 2000
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "bg": "rift",
+    "title": "The Monsoon Sea",
+    "sub": "Chapter 2",
+    "cut": "wipe",
+    "cam": {
+     "from": [
+      240,
+      104,
+      1.2
+     ],
+     "to": [
+      240,
+      104,
+      1.0
+     ],
+     "dur": 5000
+    },
+    "lines": [
+     {
+      "text": "A time rift has torn open over the Monsoon Sea. The Steppe Storm is pouring through it.",
+      "do": [
+       {
+        "at": 200,
+        "do": "flash"
+       },
+       {
+        "at": 300,
+        "do": "shake",
+        "amt": 5,
+        "dur": 700
+       }
+      ]
+     },
+     {
+      "text": "Sail the dhow. Visit the trading towns. Gather time shards, then face the storm in Baghdad."
+     }
+    ]
+   }
+  ],
+  "outro": [
+   {
+    "bg": "storm",
+    "title": "The storm breaks",
+    "sub": "For now",
+    "cam": {
+     "from": [
+      240,
+      110,
+      1.3
+     ],
+     "to": [
+      240,
+      104,
+      1.0
+     ],
+     "dur": 8000
+    },
+    "lines": [
+     {
+      "text": "The Steppe Storm is pushed back through the rift. But history cannot be stopped."
+     },
+     {
+      "text": "Within decades the Mongols sweep across Asia. In 1258 they reach Baghdad and end the Abbasid caliphate.",
+      "do": [
+       {
+        "at": 0,
+        "do": "grade",
+        "time": "dark",
+        "dur": 2500
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "bg": "sea",
+    "time": "dusk",
+    "title": "The dhows sail on",
+    "cut": "wipe",
+    "cam": {
+     "from": [
+      300,
+      104,
+      1.1
+     ],
+     "to": [
+      200,
+      100,
+      1.0
+     ],
+     "dur": 8000
+    },
+    "props": [
+     {
+      "kind": "ship",
+      "x": 420,
+      "id": "dhow",
+      "y": 168,
+      "scale": 1.3
+     }
+    ],
+    "lines": [
+     {
+      "text": "Still, the links of 1200 survive. Goods, faiths, numbers and ideas keep moving across the seas.",
+      "do": [
+       {
+        "at": 0,
+        "do": "slide",
+        "prop": "dhow",
+        "x": 160,
+        "dur": 7000
+       }
+      ]
+     },
+     {
+      "text": "Chapter complete."
+     }
+    ]
+   }
+  ]
+ },
+ "world": {
+  "name": "The Monsoon Sea",
+  "start": "zenj",
+  "shardsNeeded": 10,
+  "zoom": 1.5,
+  "music": "caravan",
+  "gateAt": "Baghdad",
+  "intro": "Find 10 time shards across the Monsoon Sea, then enter the rift in Baghdad. Start with the ivory merchant in the Zenj market. Press J for your journal.",
+  "quests": [
+   {
+    "id": "ivory",
+    "title": "The Ivory Run",
+    "steps": [
+     {
+      "text": "Talk to the ivory merchant in the Zenj market",
+      "done": "ivory_start"
+     },
+     {
+      "text": "Sail east to Hangzhou and trade the ivory for porcelain",
+      "done": "porcelain_got"
+     },
+     {
+      "text": "Bring the porcelain back to the Zenj coast",
+      "done": "ivory_done"
+     }
+    ]
+   },
+   {
+    "id": "exam",
+    "title": "The Examination",
+    "start": "ivory_start",
+    "steps": [
+     {
+      "text": "Pass the chief examiner's test in Hangzhou",
+      "done": "exam_done"
+     }
+    ]
+   },
+   {
+    "id": "numbers",
+    "title": "Numbers on the Wind",
+    "start": "porcelain_got",
+    "steps": [
+     {
+      "text": "Sail to Sind in India and meet the mathematician",
+      "done": "saw_math"
+     },
+     {
+      "text": "Hear the Sufi saint and the Hindu holy man in Sind",
+      "done": "music_done"
+     },
+     {
+      "text": "Carry the numbers to the scholar of the stars in Baghdad",
+      "done": "numerals_done"
+     }
+    ]
+   },
+   {
+    "id": "stamps",
+    "title": "Three Stamps",
+    "start": "numerals_done",
+    "steps": [
+     {
+      "text": "Reach Constantinople. Take the caravan from the Red Sea to Egypt",
+      "done": "stamps_start"
+     },
+     {
+      "text": "Collect three stamps",
+      "done": [
+       "stamp1",
+       "stamp2",
+       "stamp3"
+      ]
+     },
+     {
+      "text": "Return to the Chief of the Office of Stamps",
+      "done": "stamps_done"
+     }
+    ]
+   },
+   {
+    "id": "gold",
+    "title": "Salt for Gold",
+    "start": "stamps_done",
+    "steps": [
+     {
+      "text": "Sail west to the Maghrib and ride the caravan to Mali",
+      "done": "salt_got"
+     },
+     {
+      "text": "Trade the salt for gold",
+      "done": "gold_done"
+     },
+     {
+      "text": "Hear the griot sing of Sundiata",
+      "done": "griot_done"
+     }
+    ]
+   },
+   {
+    "id": "storm",
+    "title": "The Steppe Storm",
+    "steps": [
+     {
+      "text": "Gather 10 time shards",
+      "done": "shards>=10"
+     },
+     {
+      "text": "Enter the rift in Baghdad",
+      "done": "never"
+     }
+    ]
+   }
+  ],
+  "assets": {
+   "ch2_zenj": "assets/ch2/ch2_zenj.png",
+   "ch2_zenj_top": "assets/ch2/ch2_zenj_top.png",
+   "ch2_hangzhou": "assets/ch2/ch2_hangzhou.png",
+   "ch2_hangzhou_top": "assets/ch2/ch2_hangzhou_top.png",
+   "ch2_baghdad": "assets/ch2/ch2_baghdad.png",
+   "ch2_baghdad_top": "assets/ch2/ch2_baghdad_top.png",
+   "ch2_sind": "assets/ch2/ch2_sind.png",
+   "ch2_sind_top": "assets/ch2/ch2_sind_top.png",
+   "ch2_constantinople": "assets/ch2/ch2_constantinople.png",
+   "ch2_constantinople_top": "assets/ch2/ch2_constantinople_top.png",
+   "ch2_mali": "assets/ch2/ch2_mali.png",
+   "ch2_mali_top": "assets/ch2/ch2_mali_top.png"
+  },
+  "cast": {
+   "c2_official": {
+    "skin": "dark",
+    "robe": "#f1ece0",
+    "hat": "cap",
+    "hatCol": "#c8262c",
+    "trim": "#e8b84a",
+    "beard": "#2a1c18",
+    "item": "scroll"
+   },
+   "c2_ivory": {
+    "skin": "brown",
+    "robe": "#2f7d6d",
+    "hat": "turban",
+    "hatCol": "#f1ece0",
+    "sash": "#e8b84a",
+    "beard": "#2a1c18",
+    "item": "tray"
+   },
+   "c2_gems": {
+    "skin": "dark",
+    "robe": "#8e3fa8",
+    "hat": "scarf",
+    "hatCol": "#f4d03f",
+    "trim": "#f4d03f"
+   },
+   "c2_captain": {
+    "skin": "brown",
+    "tunic": "#3f6fa8",
+    "legs": "#f1ece0",
+    "hat": "turban",
+    "hatCol": "#c8262c",
+    "beard": "#3a2a20",
+    "sash": "#c8262c",
+    "item": "staff"
+   },
+   "c2_bantu": {
+    "skin": "dark",
+    "tunic": "#b5652b",
+    "legs": "#5a3a22",
+    "sash": "#f4d03f",
+    "item": "staff"
+   },
+   "c2_grandma": {
+    "skin": "dark",
+    "robe": "#d9532b",
+    "hat": "scarf",
+    "hatCol": "#2f7d6d",
+    "trim": "#2f7d6d",
+    "hair": "#d8d8d8"
+   },
+   "c2_kid": {
+    "skin": "dark",
+    "tunic": "#f4d03f",
+    "legs": "#3f6fa8"
+   },
+   "c2_examiner": {
+    "skin": "fair",
+    "robe": "#7a1f2b",
+    "hat": "kanmuri",
+    "hatCol": "#1a1a1a",
+    "beard": "#d8d8d8",
+    "beard2": 1,
+    "collar": "#e8b84a",
+    "item": "scroll"
+   },
+   "c2_porcelain": {
+    "skin": "fair",
+    "robe": "#3f6fa8",
+    "hat": "cap",
+    "hatCol": "#1a1a1a",
+    "moustache": "#1a1a1a",
+    "item": "tray"
+   },
+   "c2_printer": {
+    "skin": "fair",
+    "tunic": "#5a5a66",
+    "legs": "#2a2a3a",
+    "hat": "topknot",
+    "hair": "#1a1a1a",
+    "item": "book"
+   },
+   "c2_compass": {
+    "skin": "fair",
+    "robe": "#2f7d6d",
+    "hat": "brim",
+    "hatCol": "#c79a2e",
+    "item": "tray"
+   },
+   "c2_tea": {
+    "skin": "fair",
+    "robe": "#b5652b",
+    "hat": "topknot",
+    "hair": "#1a1a1a",
+    "trim": "#f1ece0"
+   },
+   "c2_scholar": {
+    "skin": "fair",
+    "robe": "#1f3f6f",
+    "hat": "kanmuri",
+    "hatCol": "#1a1a1a",
+    "collar": "#f1ece0",
+    "item": "book"
+   },
+   "c2_guard": {
+    "skin": "fair",
+    "tunic": "#7a1f2b",
+    "legs": "#2a2a3a",
+    "hat": "helmet",
+    "armor": "#6a6a74",
+    "item": "sword"
+   },
+   "c2_caliph": {
+    "skin": "tan",
+    "robe": "#1a1a1a",
+    "hat": "turban",
+    "hatCol": "#1a1a1a",
+    "trim": "#e8b84a",
+    "beard": "#3a2a20",
+    "beard2": 1
+   },
+   "c2_seljuk": {
+    "skin": "tan",
+    "tunic": "#2f7d6d",
+    "legs": "#5a3a22",
+    "hat": "fur",
+    "hatCol": "#6a4a2a",
+    "moustache": "#2a1c18",
+    "boots": "#3a2a20",
+    "item": "sword"
+   },
+   "c2_doctor": {
+    "skin": "tan",
+    "robe": "#f1ece0",
+    "hat": "turban",
+    "hatCol": "#3f6fa8",
+    "beard": "#5a4a40",
+    "item": "book"
+   },
+   "c2_numscholar": {
+    "skin": "tan",
+    "robe": "#3f6fa8",
+    "hat": "turban",
+    "hatCol": "#f1ece0",
+    "beard": "#d8d8d8",
+    "item": "scroll"
+   },
+   "c2_rugmaker": {
+    "skin": "tan",
+    "tunic": "#c8262c",
+    "legs": "#2a2a3a",
+    "hat": "cap",
+    "hatCol": "#f1ece0",
+    "beard": "#2a1c18"
+   },
+   "c2_tapestry": {
+    "skin": "tan",
+    "robe": "#5a3a6a",
+    "hat": "cap",
+    "hatCol": "#2a2a3a",
+    "beard": "#3a2a20",
+    "beard2": 1,
+    "item": "scroll"
+   },
+   "c2_textile": {
+    "skin": "tan",
+    "robe": "#6a8a3a",
+    "hat": "hood",
+    "hatCol": "#4a5a2a",
+    "beard": "#3a2a20"
+   },
+   "c2_translator": {
+    "skin": "tan",
+    "robe": "#8a6a3a",
+    "hat": "turban",
+    "hatCol": "#e8b84a",
+    "item": "book"
+   },
+   "c2_holyman": {
+    "skin": "brown",
+    "robe": "#e8802e",
+    "hat": "longhair",
+    "hair": "#2a1c18",
+    "beard": "#5a4a40",
+    "beard2": 1,
+    "item": "staff"
+   },
+   "c2_sufi": {
+    "skin": "tan",
+    "robe": "#6a5a4a",
+    "hat": "turban",
+    "hatCol": "#2f7d6d",
+    "beard": "#d8d8d8",
+    "beard2": 1
+   },
+   "c2_turk": {
+    "skin": "tan",
+    "tunic": "#7a1f2b",
+    "legs": "#2a2a3a",
+    "hat": "turban",
+    "hatCol": "#f1ece0",
+    "moustache": "#2a1c18",
+    "boots": "#3a2a20",
+    "item": "sword"
+   },
+   "c2_cotton": {
+    "skin": "brown",
+    "robe": "#f1ece0",
+    "hat": "pagri",
+    "hatCol": "#c8262c",
+    "moustache": "#1a1a1a"
+   },
+   "c2_mathematician": {
+    "skin": "brown",
+    "robe": "#f4d03f",
+    "hair": "#1a1a1a",
+    "sash": "#c8262c",
+    "item": "scroll"
+   },
+   "c2_villager": {
+    "skin": "brown",
+    "tunic": "#f1ece0",
+    "legs": "#f1ece0",
+    "hat": "pagri",
+    "hatCol": "#e8b84a",
+    "item": "staff"
+   },
+   "c2_stamps": {
+    "skin": "fair",
+    "robe": "#5a2a7a",
+    "hat": "cap",
+    "hatCol": "#e8b84a",
+    "trim": "#e8b84a",
+    "beard": "#5a4a40",
+    "item": "scroll"
+   },
+   "c2_clerk1": {
+    "skin": "fair",
+    "robe": "#3f6fa8",
+    "hat": "cap",
+    "hatCol": "#2a2a3a",
+    "item": "book"
+   },
+   "c2_clerk2": {
+    "skin": "fair",
+    "robe": "#6a8a3a",
+    "hat": "cap",
+    "hatCol": "#2a2a3a",
+    "beard": "#3a2a20",
+    "item": "book"
+   },
+   "c2_icon": {
+    "skin": "fair",
+    "robe": "#1a1a2a",
+    "hat": "hood",
+    "hatCol": "#1a1a2a",
+    "beard": "#5a4a40",
+    "beard2": 1,
+    "item": "brush"
+   },
+   "c2_greekfire": {
+    "skin": "fair",
+    "tunic": "#c8262c",
+    "legs": "#5a3a22",
+    "hat": "cap",
+    "hatCol": "#3f6fa8",
+    "beard": "#3a2a20"
+   },
+   "c2_venetian": {
+    "skin": "fair",
+    "robe": "#c8262c",
+    "hat": "cap",
+    "hatCol": "#7a1f2b",
+    "trim": "#e8b84a"
+   },
+   "c2_carpet": {
+    "skin": "tan",
+    "tunic": "#e8b84a",
+    "legs": "#5a3a22",
+    "hat": "cap",
+    "hatCol": "#c8262c",
+    "moustache": "#2a1c18"
+   },
+   "c2_rus": {
+    "skin": "pale",
+    "tunic": "#6a4a2a",
+    "legs": "#3a3a44",
+    "hat": "fur",
+    "hatCol": "#8a6a4a",
+    "beard": "#c79a2e",
+    "beard2": 1,
+    "boots": "#3a2a20"
+   },
+   "c2_wallguard": {
+    "skin": "fair",
+    "tunic": "#3f6fa8",
+    "legs": "#3a3a44",
+    "hat": "helmet",
+    "armor": "#8a8a94",
+    "item": "staff"
+   },
+   "c2_imam": {
+    "skin": "dark",
+    "robe": "#f1ece0",
+    "hat": "turban",
+    "hatCol": "#f1ece0",
+    "beard": "#d8d8d8",
+    "beard2": 1,
+    "item": "book"
+   },
+   "c2_goldtrader": {
+    "skin": "dark",
+    "robe": "#2f7d6d",
+    "hat": "cap",
+    "hatCol": "#e8b84a",
+    "trim": "#e8b84a",
+    "item": "tray"
+   },
+   "c2_salttrader": {
+    "skin": "brown",
+    "robe": "#3f6fa8",
+    "hat": "turban",
+    "hatCol": "#1f3f6f",
+    "item": "staff"
+   },
+   "c2_smith": {
+    "skin": "dark",
+    "tunic": "#5a3a22",
+    "legs": "#3a2a20",
+    "vest": "#3a2a20",
+    "item": "hammer"
+   },
+   "c2_griot": {
+    "skin": "dark",
+    "robe": "#c8262c",
+    "hat": "cap",
+    "hatCol": "#f4d03f",
+    "trim": "#f4d03f",
+    "beard": "#d8d8d8"
+   },
+   "c2_dates": {
+    "skin": "dark",
+    "robe": "#e8802e",
+    "hat": "scarf",
+    "hatCol": "#8e3fa8",
+    "item": "tray"
+   },
+   "c2_traveller": {
+    "skin": "tan",
+    "robe": "#8a7a6a",
+    "hat": "turban",
+    "hatCol": "#f1ece0",
+    "beard": "#3a2a20",
+    "item": "staff"
+   }
+  },
+  "sea": {
+   "scene": "Sail",
+   "image": "assets/ch2/sea.png",
+   "data": "assets/ch2/sea.json",
+   "dhow": "assets/ch2/dhow.png",
+   "name": "The Monsoon Sea",
+   "captain": "Dhow Captain",
+   "tutorial": [
+    "Welcome aboard! Steer with the arrow keys or WASD. You can also click where you want to go.",
+    "Watch the wind arrow. Sailing across the wind is fastest. Straight into the wind, we barely move, so zigzag.",
+    "The monsoon turns with the seasons. In winter it blows out to sea, in summer back toward the land. The bar shows when it will turn.",
+    "Rift wisps float on the water. Touch one and answer its question. Sail into a harbor and press SPACE to go ashore."
+   ],
+   "cargo": [
+    {
+     "name": "Ivory",
+     "if": [
+      "has_ivory"
+     ]
+    },
+    {
+     "name": "Porcelain",
+     "if": [
+      "has_porcelain"
+     ]
+    },
+    {
+     "name": "Number scroll",
+     "if": [
+      "has_numerals"
+     ]
+    }
+   ],
+   "ports": {
+    "zenj": {
+     "area": "zenj",
+     "at": "+",
+     "label": "Zenj coast"
+    },
+    "hangzhou": {
+     "area": "hangzhou",
+     "at": "+",
+     "label": "Hangzhou"
+    },
+    "baghdad": {
+     "area": "baghdad",
+     "at": "+",
+     "label": "Baghdad"
+    },
+    "india": {
+     "area": "sind",
+     "at": "+",
+     "label": "Sind, India"
+    },
+    "constantinople": {
+     "area": "constantinople",
+     "at": "+",
+     "label": "Constantinople"
+    },
+    "maghrib": {
+     "area": "mali",
+     "at": "+",
+     "label": "The Maghrib",
+     "travel": "Your cargo goes onto camels. The caravan crosses the Sahara from oasis to oasis...\n\nMali, West Africa."
+    },
+    "egypt": {
+     "hop": "redsea",
+     "label": "Egypt",
+     "travel": "Camels carry your goods overland from the Mediterranean to the Red Sea."
+    },
+    "redsea": {
+     "hop": "egypt",
+     "label": "Red Sea",
+     "travel": "Camels carry your goods overland from the Red Sea to Egypt and the Mediterranean."
+    },
+    "malaya": {
+     "label": "Malaya",
+     "sign": [
+      "Malaya. Dhows carry Sufi teachers here, and from the early 1200s Islam is spreading through these islands and ports.",
+      "No quest here today. The rift pulls harder to the west."
+     ]
+    },
+    "atlantic": {
+     "label": "The Atlantic",
+     "sign": [
+      "Fog and open ocean. Dhows do not sail out here.",
+      "Far across this ocean lie the Americas, which had no lasting contact with the rest of the world around 1200."
+     ]
+    }
+   },
+   "wisps": [
+    [
+     1884,
+     276
+    ],
+    [
+     132,
+     324
+    ],
+    [
+     1740,
+     1068
+    ],
+    [
+     252,
+     1068
+    ],
+    [
+     852,
+     84
+    ],
+    [
+     1500,
+     612
+    ],
+    [
+     1308,
+     1068
+    ],
+    [
+     1140,
+     396
+    ],
+    [
+     132,
+     732
+    ],
+    [
+     492,
+     300
+    ],
+    [
+     1812,
+     564
+    ],
+    [
+     1260,
+     780
+    ],
+    [
+     852,
+     1068
+    ],
+    [
+     1524,
+     900
+    ]
+   ]
+  },
+  "areas": {
+   "zenj": {
+    "name": "The Zenj Coast",
+    "sub": "Swahili trading towns, East Africa",
+    "image": "ch2_zenj",
+    "map": [
+     "........................................",
+     "....................5...................",
+     "........................................",
+     "..............XXXXXXXXXXXX..............",
+     "..XXXXXXX.....XXXXXXXXXXXX...XXXXXXXX...",
+     "..XXXXXXX.....XXXXXXXXXXXX...XXXXXXXX...",
+     "..XXXXXXX.....XXXXXXXXXXXX...XXXXXXXX...",
+     "..XXXXXXX.....XXXXXXXXXXXX...XXXXXXXX...",
+     "..X...........XXXXXXXXXXXX...........X..",
+     "........................................",
+     ".........XXXXX........1.................",
+     "..XXXXXX.XXXXXXXX..XXX...XXX...XXXXXXX..",
+     "..XXXXXX.XXXXX..2.........3....XXXXXXX..",
+     "..XXXXXX.......................XXXXXXX..",
+     "..XXXXXX.....................XXXXXXXXX..",
+     "....................@...................",
+     "......6..........................7......",
+     "............*...........................",
+     ".....X.........X.............X.....X....",
+     "........................................",
+     "..~~~~~~~~~~............~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~..~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~..~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~.4....~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~+++~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    ],
+    "scrolls": [
+     "Arabs called the East African trading coast Zenj. Its towns exported gold, ivory and precious stones, and slaves taken from the Bantu peoples of the interior."
+    ],
+    "exits": {
+     "+": {
+      "scene": "Sail",
+      "name": "Back to the dhow",
+      "step": [
+       0,
+       -2
+      ]
+     }
+    },
+    "npcs": {
+     "1": {
+      "name": "Town Official",
+      "sprite": "c2_official",
+      "talk": [
+       {
+        "lines": [
+         "Welcome to the Zenj coast. That is what the Arabs call us.",
+         "Our rulers use Islamic ceremonies and Islamic law, like the great cities of the Abbasid caliphate. Most people in town are not Muslim, though.",
+         "Ships come here from Arabia, the Persian Gulf and India. Lately even from Malaya and China. Trade is everything."
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "met_official"
+         ]
+        },
+        "if": [
+         "!met_official"
+        ]
+       },
+       {
+        "lines": [
+         "A sharp visitor is a welcome visitor. Let me see how much you know about the world beyond our harbor."
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "region",
+         "count": 2,
+         "win": {
+          "lines": [
+           "Very good. Take this blessing for the sea."
+          ],
+          "do": {
+           "set": [
+            "official_quiz"
+           ],
+           "charge": 12,
+           "note": "The Swahili towns drew their buildings, ceremonies and legal codes from Islamic models in the Abbasid world, though most townspeople were not Muslim."
+          }
+         },
+         "lose": {
+          "lines": [
+           "Not quite. Walk the market and come back."
+          ]
+         }
+        },
+        "if": [
+         "met_official",
+         "!official_quiz"
+        ]
+       },
+       {
+        "lines": [
+         "Our language is Swahili. It means coastal. A good name for a town that lives off its harbor."
+        ]
+       }
+      ]
+     },
+     "2": {
+      "name": "Ivory Merchant",
+      "sprite": "c2_ivory",
+      "talk": [
+       {
+        "lines": [
+         "Ivory! The finest tusks on the coast, carried down from the interior.",
+         "Buyers in China want ivory. And I want Chinese porcelain. You see where this is going.",
+         "Take this tusk east to Hangzhou in Song China. Trade it for porcelain and bring it back to me. I will make the trip worth your while."
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "ivory_start",
+          "has_ivory"
+         ]
+        },
+        "if": [
+         "!ivory_start"
+        ]
+       },
+       {
+        "lines": [
+         "The porcelain merchant has a stall in the Hangzhou market. Sail east, and mind the monsoon."
+        ],
+        "if": [
+         "has_ivory"
+        ]
+       },
+       {
+        "lines": [
+         "Porcelain from China! Look at that glaze. Everyone wants it, from here to the Persian Gulf.",
+         "A deal is a deal. Here, for your trouble."
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "ivory_done"
+         ],
+         "clear": [
+          "has_porcelain"
+         ],
+         "shards": 1,
+         "note": "The Zenj coast traded with Arabia, the Persian Gulf and India, and by the 1200s with Malaya and China. Its towns exported gold, ivory and precious stones."
+        },
+        "if": [
+         "has_porcelain",
+         "!ivory_done"
+        ]
+       },
+       {
+        "lines": [
+         "Gold, ivory and precious stones leave this coast on every dhow. That is how a little harbor town gets rich."
+        ]
+       }
+      ]
+     },
+     "3": {
+      "name": "Gem Seller",
+      "sprite": "c2_gems",
+      "talk": [
+       {
+        "lines": [
+         "Precious stones! Gold! The prettiest things on the whole coast. Apart from me.",
+         "Ships from Arabia, Persia and India all stop here. I have learned to haggle in every language they speak. Mostly the word for no."
+        ]
+       }
+      ]
+     },
+     "4": {
+      "name": "Dhow Captain",
+      "sprite": "c2_captain",
+      "talk": [
+       {
+        "lines": [
+         "That is my dhow out there. Small, but she has crossed to India more times than I can count.",
+         "Talk to the ivory merchant in the market first. He has a job for us."
+        ],
+        "mark": true,
+        "if": [
+         "!ivory_start"
+        ]
+       },
+       {
+        "lines": [
+         "The monsoon is our master. In winter it blows out to sea. In summer it blows back toward the land.",
+         "Our sail is a triangle, a lateen sail. It lets us zigzag into the wind. Square-rigged ships cannot do that.",
+         "Walk to the end of the pier when you are ready to sail."
+        ]
+       }
+      ]
+     },
+     "5": {
+      "name": "Trader from the Interior",
+      "sprite": "c2_bantu",
+      "talk": [
+       {
+        "lines": [
+         "I came down from the interior, many days' walk inland. My people speak Bantu.",
+         "Here on the coast they mix it with Arabic and call it Swahili. I understand half of what they say. The rude half, mostly.",
+         "Ivory and gold come down to the coast with traders like me. So do captives, sold as slaves by the coast merchants. Not everything on this coast is something to be proud of."
+        ]
+       }
+      ]
+     },
+     "6": {
+      "name": "Grandmother",
+      "sprite": "c2_grandma",
+      "talk": [
+       {
+        "lines": [
+         "In my family, everything passes through the mothers. That is the Bantu way, and most people in this town are Bantu.",
+         "The Muslim merchant families pass things through the fathers. Two kinds of family, side by side in one town."
+        ],
+        "do": {
+         "set": [
+          "met_grandma"
+         ]
+        },
+        "if": [
+         "!met_grandma"
+        ]
+       },
+       {
+        "lines": [
+         "You look like a traveller who listens. Let us see if you listened."
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "cause",
+         "count": 2,
+         "win": {
+          "lines": [
+           "Good child. Here, take this, and eat something before you sail."
+          ],
+          "do": {
+           "set": [
+            "grandma_quiz"
+           ],
+           "charge": 12
+          }
+         },
+         "lose": {
+          "lines": [
+           "Hmm. Sit down and think a little longer."
+          ]
+         }
+        },
+        "if": [
+         "met_grandma",
+         "!grandma_quiz"
+        ]
+       },
+       {
+        "lines": [
+         "My grandson speaks Arabic words and Bantu words in the same sentence. Then he says the sentence is mine."
+        ]
+       }
+      ]
+     },
+     "7": {
+      "name": "Kid",
+      "sprite": "c2_kid",
+      "talk": [
+       {
+        "lines": [
+         "Did you know Swahili means coastal? It is half Arabic and half Bantu.",
+         "My teacher says that makes me twice as clever. My sister says it makes me twice as loud."
+        ]
+       }
+      ]
+     }
+    },
+    "birds": {
+     "sprite": "gull",
+     "n": 5
+    },
+    "walkers": [
+     {
+      "sprite": "townsman",
+      "path": [
+       [
+        3,
+        9
+       ],
+       [
+        36,
+        9
+       ]
+      ],
+      "speed": 20
+     },
+     {
+      "sprite": "marketwoman",
+      "path": [
+       [
+        10,
+        15
+       ],
+       [
+        30,
+        15
+       ]
+      ],
+      "speed": 16
+     },
+     {
+      "sprite": "porter",
+      "path": [
+       [
+        19,
+        19
+       ],
+       [
+        19,
+        22
+       ]
+      ],
+      "speed": 18
+     }
+    ]
+   },
+   "hangzhou": {
+    "name": "Hangzhou",
+    "sub": "Southern Song China",
+    "image": "ch2_hangzhou",
+    "map": [
+     "........................................",
+     "........................................",
+     ".............XXXXXXXXXXXXXX.............",
+     ".............XXXXXXXXXXXXXX.............",
+     ".XXXXXXXX....XXXXXXXXXXXXXX....XXXXXXXX.",
+     ".XXXXXXXX....XXXXXXXXXXXXXX....XXXXXXXX.",
+     ".XXXXXXXX....XXXXXXXXXXXXXX....XXXXXXXX.",
+     ".XXXXXXXX....XXXXXXXXXXXXXX....XXXXXXXX.",
+     "........................................",
+     "....................1...................",
+     "...........XXX..XXX...XXX..XXX..........",
+     "............2....3.....4....5...........",
+     "........................................",
+     ".....6............................7.....",
+     "........................................",
+     "........................................",
+     "....................@...................",
+     "...XXX..................................",
+     "...XXX..X....X............X.....X...*X..",
+     ".........8~~~~~~~~....~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~....~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~....~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~....~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~....~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~.+++~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    ],
+    "scrolls": [
+     "Song China gave the world horse collars, wheelbarrows, kites, paper, porcelain, compasses, gunpowder and moveable type. It also had acupuncture and a calendar of 365 and a half days."
+    ],
+    "exits": {
+     "+": {
+      "scene": "Sail",
+      "name": "Back to the dhow",
+      "step": [
+       0,
+       -1
+      ]
+     }
+    },
+    "npcs": {
+     "1": {
+      "name": "Chief Examiner",
+      "sprite": "c2_examiner",
+      "talk": [
+       {
+        "lines": [
+         "Halt. This is the examination hall. Young men sit here and write answers on the works of Confucius.",
+         "Pass, and you join the scholar-gentry who run the empire. Foreigners call us mandarins.",
+         "Just learning to read takes years of school. Our writing has thousands of characters. Still, you want to try? Very well."
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "vocab",
+         "count": 3,
+         "win": {
+          "lines": [
+           "Hm. Not bad for a sailor. You pass."
+          ],
+          "do": {
+           "set": [
+            "exam_done"
+           ],
+           "shards": 1,
+           "note": "Song China chose officials by rigorous civil service exams. Those who passed were the scholar-gentry, often called mandarins."
+          }
+         },
+         "lose": {
+          "lines": [
+           "Fail. Go home and read some more."
+          ]
+         }
+        },
+        "if": [
+         "!exam_done"
+        ]
+       },
+       {
+        "lines": [
+         "The Song emperors trust scholars more than generals. Some say that is our weakness. Those people did not pass the exam."
+        ]
+       }
+      ]
+     },
+     "2": {
+      "name": "Porcelain Merchant",
+      "sprite": "c2_porcelain",
+      "talk": [
+       {
+        "lines": [
+         "Is that ivory from the Zenj coast? I will take it. In return, the finest porcelain in the world.",
+         "Carry it gently. Foreigners will pay anything for Chinese porcelain, silk and tea. That is why China sells far more than it buys."
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "porcelain_got",
+          "has_porcelain"
+         ],
+         "clear": [
+          "has_ivory"
+         ],
+         "note": "Foreign demand for Chinese silk, tea and fine porcelain gave Song China a large trade surplus."
+        },
+        "if": [
+         "has_ivory"
+        ]
+       },
+       {
+        "lines": [
+         "Porcelain! Silk! Merchants come over the Silk Road and across the sea just to see my stall."
+        ],
+        "if": [
+         "!porcelain_got"
+        ]
+       },
+       {
+        "lines": [
+         "Your ivory sold in an hour. Come back with more and I will make you rich. Well, richer."
+        ]
+       }
+      ]
+     },
+     "3": {
+      "name": "Printer",
+      "sprite": "c2_printer",
+      "talk": [
+       {
+        "lines": [
+         "Moveable type! Each character is its own little block. Set them in a row, ink them, and print page after page.",
+         "The trouble is we have thousands of characters. My workshop is mostly very small boxes."
+        ]
+       }
+      ]
+     },
+     "4": {
+      "name": "Compass Seller",
+      "sprite": "c2_compass",
+      "talk": [
+       {
+        "lines": [
+         "Compasses! Ship captains use them to find their way at sea.",
+         "Also kites, wheelbarrows and horse collars. We invent things the way other people sneeze.",
+         "Gunpowder is not for sale. The guards get nervous."
+        ]
+       }
+      ]
+     },
+     "5": {
+      "name": "Tea Seller",
+      "sprite": "c2_tea",
+      "talk": [
+       {
+        "lines": [
+         "Tea, friend? Foreign merchants cannot get enough of it.",
+         "The Daoists say to live simply and enjoy nature. I say enjoy nature with a hot cup in your hand."
+        ]
+       }
+      ]
+     },
+     "6": {
+      "name": "Scholar-Official",
+      "sprite": "c2_scholar",
+      "talk": [
+       {
+        "lines": [
+         "I passed the exams on my third try. Now I am an official. My mother tells everyone. Every day.",
+         "We study Confucius to learn how to govern. Some of us also read the Daoists and the Buddhist teachers."
+        ],
+        "do": {
+         "set": [
+          "met_scholar"
+         ]
+        },
+        "if": [
+         "!met_scholar"
+        ]
+       },
+       {
+        "lines": [
+         "Shall we test you the way I was tested? Only two questions. I am feeling generous."
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "cause",
+         "count": 2,
+         "win": {
+          "lines": [
+           "Excellent reasoning. You would make a fine official."
+          ],
+          "do": {
+           "set": [
+            "scholar_quiz"
+           ],
+           "charge": 12
+          }
+         },
+         "lose": {
+          "lines": [
+           "Hm. The exam hall would eat you alive."
+          ]
+         }
+        },
+        "if": [
+         "met_scholar",
+         "!scholar_quiz"
+        ]
+       },
+       {
+        "lines": [
+         "Even the great Confucian thinker Xunzi wrote about war. We read him. We just prefer not to do it."
+        ]
+       }
+      ]
+     },
+     "7": {
+      "name": "Worried Guard",
+      "sprite": "c2_guard",
+      "talk": [
+       {
+        "lines": [
+         "You came by sea? Good. The north is not safe.",
+         "The Jurchens took our northern lands and pushed the Song court south to the Yangzi basin. Tangut tribes hold a kingdom near the Great Wall.",
+         "And now travellers talk about new riders on the steppe. Mongols. I do not like the sound of that."
+        ]
+       }
+      ]
+     },
+     "8": {
+      "name": "Buddhist Monk",
+      "sprite": "monk",
+      "talk": [
+       {
+        "lines": [
+         "Buddhism came to China from India a long time ago. Now it feels as Chinese as the hills.",
+         "Confucius tells you how to behave. The Daoists tell you to enjoy nature. The Buddha tells you not to worry so much. Between the three, we are doing fine."
+        ]
+       }
+      ]
+     }
+    },
+    "birds": {
+     "sprite": "pigeon",
+     "n": 4
+    },
+    "walkers": [
+     {
+      "sprite": "townsman",
+      "path": [
+       [
+        3,
+        15
+       ],
+       [
+        37,
+        15
+       ]
+      ],
+      "speed": 18
+     },
+     {
+      "sprite": "townswoman",
+      "path": [
+       [
+        8,
+        12
+       ],
+       [
+        32,
+        12
+       ]
+      ],
+      "speed": 15
+     }
+    ]
+   },
+   "baghdad": {
+    "name": "Baghdad",
+    "sub": "Abbasid caliphate",
+    "image": "ch2_baghdad",
+    "map": [
+     "........................................",
+     "........................................",
+     "..............XXXXXXXXXXXX..............",
+     "..............XXXXXXXXXXXX..............",
+     ".XXXXXXXXX....XXXXXXXXXXXX....XXXXXXXXX.",
+     ".XXXXXXXXX....XXXXXXXXXXXX....XXXXXXXXX.",
+     ".XXXXXXXXX....XXXXXXXXXXXX....XXXXXXXXX.",
+     ".XXXXXXXXX....XXXXXXXXXXXX....XXXXXXXXX.",
+     ".....3............................4..X..",
+     "...........XXXX...1..2..XXXX............",
+     ".............5............6.............",
+     ".XXXXXXX........................XXXXXXX.",
+     ".XXXXXXX........................XXXXXXX.",
+     ".XXXXXXX.....................7..XXXXXXX.",
+     "........................................",
+     "....................@...................",
+     "........................................",
+     "........8......*..................G.....",
+     "..X....X....X................X.....X....",
+     "........................................",
+     "....~~~~~~~~~~~~~~~...~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~...~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~...~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~...~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~+++~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    ],
+    "scrolls": [
+     "The Abbasid caliphate lasted for centuries while its caliphs became puppets of Buyid and then Seljuk overlords. Slave soldiers rioted in the towns and peasants rebelled."
+    ],
+    "exits": {
+     "+": {
+      "scene": "Sail",
+      "name": "Back to the dhow",
+      "step": [
+       0,
+       -1
+      ]
+     }
+    },
+    "npcs": {
+     "1": {
+      "name": "The Caliph",
+      "sprite": "c2_caliph",
+      "talk": [
+       {
+        "lines": [
+         "I am the caliph, ruler of all the faithful. Officially.",
+         "In truth the Seljuk sultan over there makes the decisions. Before him it was the Buyids. I mostly wave from the balcony.",
+         "Please do not tell him I said that."
+        ]
+       }
+      ]
+     },
+     "2": {
+      "name": "Seljuk Sultan",
+      "sprite": "c2_seljuk",
+      "talk": [
+       {
+        "lines": [
+         "We Seljuks are Turks. We took over the Abbasid state and kept the caliph on his throne. It looks good for everyone.",
+         "We hold eastern Anatolia too, right on the edge of Byzantium."
+        ],
+        "do": {
+         "set": [
+          "met_seljuk"
+         ]
+        },
+        "if": [
+         "!met_seljuk"
+        ]
+       },
+       {
+        "lines": [
+         "A sultan must know his world. Do you? Two questions."
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "region",
+         "count": 2,
+         "win": {
+          "lines": [
+           "Hah. You would make a decent vizier."
+          ],
+          "do": {
+           "set": [
+            "seljuk_quiz"
+           ],
+           "charge": 12
+          }
+         },
+         "lose": {
+          "lines": [
+           "No. Go and learn your maps."
+          ]
+         }
+        },
+        "if": [
+         "met_seljuk",
+         "!seljuk_quiz"
+        ]
+       },
+       {
+        "lines": [
+         "The caliph prays. I rule. It is a good arrangement. For me."
+        ]
+       }
+      ]
+     },
+     "3": {
+      "name": "Hospital Doctor",
+      "sprite": "c2_doctor",
+      "talk": [
+       {
+        "lines": [
+         "Welcome to the hospital of Baghdad. Cities from the Mediterranean all the way to China build hospitals copied from ours and the ones in Cairo.",
+         "We test things here. Experiments, we call them. Mostly on medicine. Occasionally on my assistant."
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "timeline",
+         "count": 2,
+         "win": {
+          "lines": [
+           "Healthy mind. Keep it that way."
+          ],
+          "do": {
+           "set": [
+            "doctor_quiz"
+           ],
+           "charge": 12,
+           "note": "Hospitals in Baghdad and Cairo were models for those in cities from the Mediterranean to China."
+          }
+         },
+         "lose": {
+          "lines": [
+           "Your timeline needs medicine. Come back later."
+          ]
+         }
+        },
+        "if": [
+         "!doctor_quiz"
+        ]
+       },
+       {
+        "lines": [
+         "Wash your hands before you sail. Doctor's orders."
+        ]
+       }
+      ]
+     },
+     "4": {
+      "name": "Scholar of the Stars",
+      "sprite": "c2_numscholar",
+      "talk": [
+       {
+        "lines": [
+         "Is that a scroll from India? Let me see. Ah! This is how the Hindu scholars write their numbers!",
+         "With these I can finish my star tables in half the time. My students will spread them everywhere.",
+         "The Christians in the West will probably call them Arabic numerals. Funny, since they came from India."
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "numerals_done"
+         ],
+         "clear": [
+          "has_numerals"
+         ],
+         "shards": 1,
+         "note": "Indian scholars shared their Hindu numbering system with Abbasid scholars. It reached the Christian West as Arabic numerals."
+        },
+        "if": [
+         "has_numerals",
+         "!numerals_done"
+        ]
+       },
+       {
+        "lines": [
+         "I work on trigonometry, star tables and better maps. Europe and China both want our maps.",
+         "But writing large numbers is a pain. I hear the scholars of India have a cleverer way. If only someone would bring it here."
+        ],
+        "if": [
+         "!numerals_done"
+        ]
+       },
+       {
+        "lines": [
+         "With Indian numbers my star tables go twice as fast. My students are twice as unhappy."
+        ]
+       }
+      ]
+     },
+     "5": {
+      "name": "Rug Maker",
+      "sprite": "c2_rugmaker",
+      "talk": [
+       {
+        "lines": [
+         "My rugs sell from Venice to China. Every knot tied by hand.",
+         "My neighbors are a Jewish tapestry merchant and a Christian textile trader. In Baghdad we work side by side. Business is business."
+        ]
+       }
+      ]
+     },
+     "6": {
+      "name": "Tapestry Merchant",
+      "sprite": "c2_tapestry",
+      "talk": [
+       {
+        "lines": [
+         "The caliphs treat Jews and Christians as people of the book. We are protected, and we trade.",
+         "My cousin works with Muslim scholars to put old Greek books into Latin. Someday Christian Europe will read them and act like it found them all by itself."
+        ]
+       }
+      ]
+     },
+     "7": {
+      "name": "Textile Trader",
+      "sprite": "c2_textile",
+      "talk": [
+       {
+        "lines": [
+         "Silk Road merchants come here from China. Sea traders come up from India and Southeast Asia. Everyone ends up in Baghdad sooner or later."
+        ],
+        "do": {
+         "set": [
+          "met_textile"
+         ]
+        },
+        "if": [
+         "!met_textile"
+        ]
+       },
+       {
+        "lines": [
+         "Two questions, and if you get them right I will give you a trader's luck."
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "vocab",
+         "count": 2,
+         "win": {
+          "lines": [
+           "Sharp! Fair winds to you."
+          ],
+          "do": {
+           "set": [
+            "textile_quiz"
+           ],
+           "charge": 12
+          }
+         },
+         "lose": {
+          "lines": [
+           "Ah, a pity. Try again later."
+          ]
+         }
+        },
+        "if": [
+         "met_textile",
+         "!textile_quiz"
+        ]
+       },
+       {
+        "lines": [
+         "Muslim, Jewish and Christian weavers, all in one city. Our cloth is better for it."
+        ]
+       }
+      ]
+     },
+     "8": {
+      "name": "Translator",
+      "sprite": "c2_translator",
+      "talk": [
+       {
+        "lines": [
+         "Jewish and Muslim scholars work together here and in Egypt. We turn the old Greek texts into Latin.",
+         "One day those books will help wake up Christian Europe. You are welcome, Europe."
+        ]
+       }
+      ]
+     }
+    },
+    "birds": {
+     "sprite": "pigeon",
+     "n": 6
+    },
+    "walkers": [
+     {
+      "sprite": "townsman",
+      "path": [
+       [
+        3,
+        14
+       ],
+       [
+        37,
+        14
+       ]
+      ],
+      "speed": 18
+     },
+     {
+      "sprite": "porter",
+      "path": [
+       [
+        10,
+        19
+       ],
+       [
+        30,
+        19
+       ]
+      ],
+      "speed": 20
+     }
+    ]
+   },
+   "sind": {
+    "name": "Sind",
+    "sub": "Delhi sultanate, India",
+    "image": "ch2_sind",
+    "map": [
+     "........................................",
+     "........................................",
+     "........................................",
+     "....XXXXXXXX.XXXXXX..XXXXXX.............",
+     "....XXXXXXXX.XXXXXX..XXXXXX.XXXXXXXX....",
+     "....XXXXXXXX.XXXXXX..XXXXXX.XXXXXXXX....",
+     "....XXXXXXXX................XXXXXXXX....",
+     "....XXXXXXXX................XXXXXXXX....",
+     "........................................",
+     "........1....XXX.......XXX.....2........",
+     "..............4.........5...............",
+     "..XXXXXX........................XXXXXX..",
+     "..XXXXXX..........3.............XXXXXX..",
+     "..XXXXXX........................XXXXXX..",
+     "........................................",
+     "....................@...................",
+     "........................................",
+     "..................................*.....",
+     "...X..6..X.....X..........X...X.....X...",
+     "........................................",
+     "~~~~~~~~~~~~~~~~~~....~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~....~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~....~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~....~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~.+++~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    ],
+    "scrolls": [
+     "Muslim rule spread in India after the armies of a Turkish slave dynasty pushed in from Afghanistan at the end of the 10th century. Its sultans built the Delhi sultanate."
+    ],
+    "exits": {
+     "+": {
+      "scene": "Sail",
+      "name": "Back to the dhow",
+      "step": [
+       0,
+       -1
+      ]
+     }
+    },
+    "npcs": {
+     "1": {
+      "name": "Hindu Holy Man",
+      "sprite": "c2_holyman",
+      "talk": [
+       {
+        "lines": [
+         "Listen. I sing the sacred songs in the language people speak at home, so everyone can understand.",
+         "The Sufi saint across the square does the same. Some days we sing together. The crowd cannot tell where his songs end and mine begin."
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "heard_hindu"
+         ]
+        },
+        "if": [
+         "!heard_hindu"
+        ]
+       },
+       {
+        "lines": [
+         "You have heard us both. Now tell me what you have learned on your travels."
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "region",
+         "count": 2,
+         "win": {
+          "lines": [
+           "You listen well. The songs go with you."
+          ],
+          "do": {
+           "set": [
+            "music_done"
+           ],
+           "shards": 1,
+           "note": "In India, Sufi saints and Hindu holy men shared philosophy, poetry and sacred music in the regional languages people spoke."
+          }
+         },
+         "lose": {
+          "lines": [
+           "Not yet. Listen a little longer."
+          ]
+         }
+        },
+        "if": [
+         "heard_hindu",
+         "heard_sufi",
+         "!music_done"
+        ]
+       },
+       {
+        "lines": [
+         "Go and hear the Sufi too, then come back to me."
+        ],
+        "if": [
+         "!heard_sufi"
+        ]
+       },
+       {
+        "lines": [
+         "Philosophy, poetry, music. Sometimes all three in one song."
+        ]
+       }
+      ]
+     },
+     "2": {
+      "name": "Sufi Saint",
+      "sprite": "c2_sufi",
+      "talk": [
+       {
+        "lines": [
+         "I came to India the same way Islam reached Malaya and Java. On a dhow.",
+         "We Sufis teach with poetry and music. Many Hindus come to listen. I go and listen to them too."
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "heard_sufi"
+         ]
+        },
+        "if": [
+         "!heard_sufi"
+        ]
+       },
+       {
+        "lines": [
+         "You have heard us both. Now tell me what you have learned on your travels."
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "region",
+         "count": 2,
+         "win": {
+          "lines": [
+           "You listen well. The songs go with you."
+          ],
+          "do": {
+           "set": [
+            "music_done"
+           ],
+           "shards": 1,
+           "note": "In India, Sufi saints and Hindu holy men shared philosophy, poetry and sacred music in the regional languages people spoke."
+          }
+         },
+         "lose": {
+          "lines": [
+           "Not yet. Listen a little longer."
+          ]
+         }
+        },
+        "if": [
+         "heard_hindu",
+         "heard_sufi",
+         "!music_done"
+        ]
+       },
+       {
+        "lines": [
+         "Go and hear the holy man at the temple too, then come back."
+        ],
+        "if": [
+         "!heard_hindu"
+        ]
+       },
+       {
+        "lines": [
+         "A song travels further than a sword."
+        ]
+       }
+      ]
+     },
+     "3": {
+      "name": "Turkish Official",
+      "sprite": "c2_turk",
+      "talk": [
+       {
+        "lines": [
+         "This land belongs to the Delhi sultanate now, from Sind in the west to Bengal in the east.",
+         "The Hindu rajas never joined forces against us, so they fell one by one.",
+         "Funny thing, though. We came to rule India, and now half of us dress and live like Indians. The high-caste Hindus still will not eat with us."
+        ]
+       }
+      ]
+     },
+     "4": {
+      "name": "Cotton Seller",
+      "sprite": "c2_cotton",
+      "talk": [
+       {
+        "lines": [
+         "Fine cotton cloth, for the dhows! Captains carry it all across the Arabian Sea.",
+         "Feel that. Softer than a sultan's pillow. I would know. I sold him the pillow."
+        ]
+       }
+      ]
+     },
+     "5": {
+      "name": "Mathematician",
+      "sprite": "c2_mathematician",
+      "talk": [
+       {
+        "lines": [
+         "A traveller! Have you seen how we Hindus write numbers? It is quicker and cleverer than any other way.",
+         "The scholars of Baghdad keep asking about it. Take this scroll to them. Numbers should travel."
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "has_numerals",
+          "saw_math"
+         ]
+        },
+        "if": [
+         "!has_numerals",
+         "!numerals_done"
+        ]
+       },
+       {
+        "lines": [
+         "Take the scroll to the scholar of the stars in Baghdad. Sail west, then up the Persian Gulf."
+        ],
+        "if": [
+         "has_numerals"
+        ]
+       },
+       {
+        "lines": [
+         "Numbers travel faster than armies. Mine went to Baghdad on a dhow."
+        ]
+       }
+      ]
+     },
+     "6": {
+      "name": "Villager",
+      "sprite": "c2_villager",
+      "talk": [
+       {
+        "lines": [
+         "Turks rule in Delhi now. Out here, life goes on. We plant, we harvest, we listen to the singers.",
+         "The old people say the steppe riders will never reach India. The mountains are too high, they say."
+        ]
+       }
+      ]
+     }
+    },
+    "birds": {
+     "sprite": "parrot",
+     "n": 5
+    },
+    "walkers": [
+     {
+      "sprite": "farmer",
+      "path": [
+       [
+        3,
+        14
+       ],
+       [
+        37,
+        14
+       ]
+      ],
+      "speed": 16
+     },
+     {
+      "sprite": "marketwoman",
+      "path": [
+       [
+        10,
+        19
+       ],
+       [
+        30,
+        19
+       ]
+      ],
+      "speed": 15
+     }
+    ]
+   },
+   "constantinople": {
+    "name": "Constantinople",
+    "sub": "Byzantine Empire",
+    "image": "ch2_constantinople",
+    "map": [
+     "XXXXX.....................................",
+     "XXXXX.....................................",
+     "XXXXX...........XXXXXXXXXXXXXXX...........",
+     "XXXXX...........XXXXXXXXXXXXXXX...........",
+     "XXXXX...........XXXXXXXXXXXXXXX..XXXXXXXX.",
+     "XXXXX...........XXXXXXXXXXXXXXX..XXXXXXXX.",
+     "XXXXX...........XXXXXXXXXXXXXXX..XXXXXXXX.",
+     "XXXXX...........XXXXXXXXXXXXXXX..XXXXXXXX.",
+     "XXXXX.X.................................X.",
+     "XXXXX..................5..........2.1.3...",
+     "XXXXX............XXX..XXX..XXX............",
+     "XXXXX.XXXXXXX.....7.........6....XXXXXXXX.",
+     "XXXXX.XXXXXXX....................XXXXXXXX.",
+     "XXXXX.XXXXXXX....................XXXXXXXX.",
+     "XXXXX.....................................",
+     "XXXXX....4............@..............8....",
+     "XXXXX.....................................",
+     "XXXXX..........*..........................",
+     "XXXXX...X....X.................X.....X....",
+     "XXXXX.....................................",
+     "XXXXX9....~~~~~~~~~~~...~~~~~~~~~~~~~~~~~~",
+     "XXXXX~~~~~~~~~~~~~~~~...~~~~~~~~~~~~~~~~~~",
+     "XXXXX~~~~~~~~~~~~~~~~...~~~~~~~~~~~~~~~~~~",
+     "XXXXX~~~~~~~~~~~~~~~~...~~~~~~~~~~~~~~~~~~",
+     "XXXXX~~~~~~~~~~~~~~~~+++~~~~~~~~~~~~~~~~~~",
+     "XXXXX~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    ],
+    "scrolls": [
+     "In 1054 the Latin church of Rome and the Orthodox church of Constantinople split apart. They argued over many things, even what sort of bread to use in communion."
+    ],
+    "exits": {
+     "+": {
+      "scene": "Sail",
+      "name": "Back to the dhow",
+      "step": [
+       0,
+       -1
+      ]
+     }
+    },
+    "npcs": {
+     "1": {
+      "name": "Chief of the Office of Stamps",
+      "sprite": "c2_stamps",
+      "talk": [
+       {
+        "lines": [
+         "A visitor! You wish to trade in Constantinople? Wonderful.",
+         "You will need a permit. For a permit you need three stamps. One from each clerk beside me, and one from the guard at the land walls.",
+         "Some people call our way of doing things byzantine. We call it thorough."
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "stamps_start"
+         ]
+        },
+        "if": [
+         "!stamps_start"
+        ]
+       },
+       {
+        "lines": [
+         "Three stamps! In the right order? It does not matter. Nobody checks the order. Here is your permit."
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "stamps_done"
+         ],
+         "shards": 1,
+         "note": "Byzantium ran a huge, complicated bureaucracy. That is where the word byzantine, meaning tangled and slow, comes from."
+        },
+        "if": [
+         "stamp1",
+         "stamp2",
+         "stamp3",
+         "!stamps_done"
+        ]
+       },
+       {
+        "lines": [
+         "Three stamps. Two clerks beside me, one guard at the walls. Then come back."
+        ],
+        "if": [
+         "!stamps_done"
+        ]
+       },
+       {
+        "lines": [
+         "The empire sits between three continents. Everything passes through here, and everything needs a stamp."
+        ]
+       }
+      ]
+     },
+     "2": {
+      "name": "Clerk",
+      "sprite": "c2_clerk1",
+      "talk": [
+       {
+        "lines": [
+         "Stamp? Of course. First, a short form. By form I mean a question."
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "vocab",
+         "count": 1,
+         "win": {
+          "lines": [
+           "Correct. Stamp!"
+          ],
+          "do": {
+           "set": [
+            "stamp1"
+           ]
+          }
+         },
+         "lose": {
+          "lines": [
+           "Incorrect. Please queue again."
+          ]
+         }
+        },
+        "if": [
+         "stamps_start",
+         "!stamp1"
+        ]
+       },
+       {
+        "lines": [
+         "Next!"
+        ]
+       }
+      ]
+     },
+     "3": {
+      "name": "Clerk",
+      "sprite": "c2_clerk2",
+      "talk": [
+       {
+        "lines": [
+         "The second stamp. Answer this question about dates. We love dates here. Mostly the ones on forms."
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "timeline",
+         "count": 1,
+         "win": {
+          "lines": [
+           "Correct. Stamp!"
+          ],
+          "do": {
+           "set": [
+            "stamp2"
+           ]
+          }
+         },
+         "lose": {
+          "lines": [
+           "Incorrect. Please queue again."
+          ]
+         }
+        },
+        "if": [
+         "stamps_start",
+         "!stamp2"
+        ]
+       },
+       {
+        "lines": [
+         "I have stamped four hundred forms today. My hand has its own bureaucracy now."
+        ]
+       }
+      ]
+     },
+     "4": {
+      "name": "Icon Painter",
+      "sprite": "c2_icon",
+      "talk": [
+       {
+        "lines": [
+         "Icons. Holy pictures of Christ and the saints. They sell to Russia, Greece and the Balkans faster than I can paint them.",
+         "Since the split with Rome, our Orthodox church follows the patriarch here. The Latin church follows the pope. We even argue about what bread to use in communion."
+        ]
+       }
+      ]
+     },
+     "5": {
+      "name": "Fleet Sailor",
+      "sprite": "c2_greekfire",
+      "talk": [
+       {
+        "lines": [
+         "See those warships? They spray Greek fire, flames shot right at the enemy. No fleet has taken this city."
+        ],
+        "do": {
+         "set": [
+          "met_sailor"
+         ]
+        },
+        "if": [
+         "!met_sailor"
+        ]
+       },
+       {
+        "lines": [
+         "Want to try your luck against a sailor's questions? Two of them."
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "cause",
+         "count": 2,
+         "win": {
+          "lines": [
+           "Ha! You would survive on my ship."
+          ],
+          "do": {
+           "set": [
+            "sailor_quiz"
+           ],
+           "charge": 12
+          }
+         },
+         "lose": {
+          "lines": [
+           "Overboard! Try again later."
+          ]
+         }
+        },
+        "if": [
+         "met_sailor",
+         "!sailor_quiz"
+        ]
+       },
+       {
+        "lines": [
+         "Walls on land, fire at sea. Constantinople does not like visitors with swords."
+        ]
+       }
+      ]
+     },
+     "6": {
+      "name": "Venetian Merchant",
+      "sprite": "c2_venetian",
+      "talk": [
+       {
+        "lines": [
+         "Venice used to belong to this empire. Now we are its biggest trade rival, and we are winning.",
+         "Between you and me, I would not cry if someone knocked this city down a peg. Bad for them. Good for Venice."
+        ]
+       }
+      ]
+     },
+     "7": {
+      "name": "Market Seller",
+      "sprite": "c2_carpet",
+      "talk": [
+       {
+        "lines": [
+         "Carpets, linen, silk, incense and amphora jars! All made right here in Constantinople.",
+         "Europe, Asia and Africa all meet at this stall. Mostly to argue about the price."
+        ]
+       }
+      ]
+     },
+     "8": {
+      "name": "Visitor from Rus'",
+      "sprite": "c2_rus",
+      "talk": [
+       {
+        "lines": [
+         "I came down the rivers from Rus'. My grandfathers were Viking traders. Furs, beeswax, and slaves.",
+         "Our prince Vladimir made us all Christians, the Byzantine way. Now we copy their churches, their chants and their laws, and we write in the Cyrillic alphabet.",
+         "We even copied their bureaucracy. A smaller one, thank goodness."
+        ]
+       }
+      ]
+     },
+     "9": {
+      "name": "Wall Guard",
+      "sprite": "c2_wallguard",
+      "talk": [
+       {
+        "lines": [
+         "The third stamp? That is the Gate Stamp. I keep it out here at the walls. Tell me something first."
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "region",
+         "count": 1,
+         "win": {
+          "lines": [
+           "Fine. Stamp!"
+          ],
+          "do": {
+           "set": [
+            "stamp3"
+           ]
+          }
+         },
+         "lose": {
+          "lines": [
+           "Wrong. The walls have heard better answers."
+          ]
+         }
+        },
+        "if": [
+         "stamps_start",
+         "!stamp3"
+        ]
+       },
+       {
+        "lines": [
+         "Three rows of walls. Nobody has broken through in centuries. Nobody from outside, anyway."
+        ]
+       }
+      ]
+     }
+    },
+    "birds": {
+     "sprite": "gull",
+     "n": 6
+    },
+    "walkers": [
+     {
+      "sprite": "townsman",
+      "path": [
+       [
+        8,
+        14
+       ],
+       [
+        39,
+        14
+       ]
+      ],
+      "speed": 18
+     },
+     {
+      "sprite": "townswoman",
+      "path": [
+       [
+        12,
+        19
+       ],
+       [
+        36,
+        19
+       ]
+      ],
+      "speed": 15
+     }
+    ]
+   },
+   "mali": {
+    "name": "Mali",
+    "sub": "West Africa, across the Sahara",
+    "image": "ch2_mali",
+    "map": [
+     "........................................",
+     "........................................",
+     "........................................",
+     ".............XXXXXXXXXXXXXX.............",
+     ".XXXXXXXX....XXXXXXXXXXXXXX....XXXXXXXX.",
+     ".XXXXXXXX....XXXXXXXXXXXXXX....XXXXXXXX.",
+     ".XXXXXXXX....XXXXXXXXXXXXXX....XXXXXXXX.",
+     ".XXXXXXXX....XXXXXXXXXXXXXX....XXXXXXXX.",
+     ".............XXXXXXXXXXXXXX.............",
+     "....................1...................",
+     "............XXX...XXX...XXX.............",
+     ".............3.....2.....6..............",
+     "........................................",
+     "..XXXXXX........................XXXXXX..",
+     "..XXXXXX........................XXXXXX..",
+     "..XXXXXX............@...........XXXXXX..",
+     "........................................",
+     "........................................",
+     ".......XX...........................7...",
+     ".........4...................X5.........",
+     "........................................",
+     "........................................",
+     "....*...................................",
+     "...X...........X........................",
+     "................................X.......",
+     "...................+++.................."
+    ],
+    "scrolls": [
+     "Mali blended African and Islamic ways. The idea of the ruler as divine was African. The court rituals and the religion of the elite were Muslim."
+    ],
+    "exits": {
+     "+": {
+      "scene": "Sail",
+      "name": "Caravan road north"
+     }
+    },
+    "npcs": {
+     "1": {
+      "name": "Imam",
+      "sprite": "c2_imam",
+      "talk": [
+       {
+        "lines": [
+         "Welcome to the mosque. Its walls are wood and beaten clay, like the great walls of Djenne.",
+         "Islam came to us across the desert, from Egypt and the Maghrib, with the traders.",
+         "Our king is seen as divine, as kings were here long before Islam. But his court follows Muslim ways. We keep both."
+        ]
+       }
+      ]
+     },
+     "2": {
+      "name": "Gold Trader",
+      "sprite": "c2_goldtrader",
+      "talk": [
+       {
+        "lines": [
+         "Salt! From the desert! Here, gold from the rainforest in the south. A fair trade."
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "gold_done"
+         ],
+         "clear": [
+          "has_salt"
+         ],
+         "shards": 1,
+         "note": "West African kingdoms traded gold from the southern rainforest for salt and dates carried by caravans across the Sahara."
+        },
+        "if": [
+         "has_salt",
+         "!gold_done"
+        ]
+       },
+       {
+        "lines": [
+         "Gold, straight from the rainforest to the south. I only trade it for salt. Everyone needs salt, and nobody here has any."
+        ],
+        "if": [
+         "!gold_done"
+        ]
+       },
+       {
+        "lines": [
+         "The caravans take our gold north across the Sahara. Everyone wants it."
+        ]
+       }
+      ]
+     },
+     "3": {
+      "name": "Salt Trader",
+      "sprite": "c2_salttrader",
+      "talk": [
+       {
+        "lines": [
+         "This salt crossed the Sahara by camel, oasis to oasis. Take a slab to the gold trader and watch his face light up.",
+         "Pay me back with a good story some day."
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "salt_got",
+          "has_salt"
+         ]
+        },
+        "if": [
+         "!salt_got"
+        ]
+       },
+       {
+        "lines": [
+         "Salt and dates go south. Gold goes north. Ghana once ruled this trade from the desert oases."
+        ]
+       }
+      ]
+     },
+     "4": {
+      "name": "Blacksmith",
+      "sprite": "c2_smith",
+      "talk": [
+       {
+        "lines": [
+         "Iron, fire, hammer. Blacksmiths are the most valued craftsmen in these lands."
+        ],
+        "do": {
+         "set": [
+          "met_smith"
+         ]
+        },
+        "if": [
+         "!met_smith"
+        ]
+       },
+       {
+        "lines": [
+         "A smith tests metal. Let me test you. Two questions."
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "cause",
+         "count": 2,
+         "win": {
+          "lines": [
+           "Strong. Good metal in you."
+          ],
+          "do": {
+           "set": [
+            "smith_quiz"
+           ],
+           "charge": 12
+          }
+         },
+         "lose": {
+          "lines": [
+           "Soft. Back in the fire with you."
+          ]
+         }
+        },
+        "if": [
+         "met_smith",
+         "!smith_quiz"
+        ]
+       },
+       {
+        "lines": [
+         "Clang. Clang. Sorry, did you say something?"
+        ]
+       }
+      ]
+     },
+     "5": {
+      "name": "Griot",
+      "sprite": "c2_griot",
+      "talk": [
+       {
+        "lines": [
+         "I am a griot. I keep the memory of Mali in songs, and I advise the king.",
+         "Shall I sing of Sundiata, the Lion Prince of the Keita clan, who united Mali? First answer my questions. A good listener earns a good song."
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "mixed",
+         "count": 3,
+         "win": {
+          "lines": [
+           "Then hear it. Sundiata, the Lion Prince, joined the clans together and made one great state. That state became the Mali Empire."
+          ],
+          "do": {
+           "set": [
+            "griot_done"
+           ],
+           "shards": 1,
+           "note": "Sundiata, the Lion Prince of the Keita clan, created the unified state that became the Mali Empire. Griots kept his story alive in song."
+          }
+         },
+         "lose": {
+          "lines": [
+           "You were not listening. Griots always know."
+          ]
+         }
+        },
+        "if": [
+         "!griot_done"
+        ]
+       },
+       {
+        "lines": [
+         "A people without a griot forgets who it is."
+        ]
+       }
+      ]
+     },
+     "6": {
+      "name": "Dates Seller",
+      "sprite": "c2_dates",
+      "talk": [
+       {
+        "lines": [
+         "Dates! Sweet desert dates! The caravans bring them south and trade them for gold.",
+         "Try one. First one is free. The second one costs a little gold."
+        ]
+       }
+      ]
+     },
+     "7": {
+      "name": "Traveller from Later",
+      "sprite": "c2_traveller",
+      "talk": [
+       {
+        "lines": [
+         "I am... from later. The rift threw me here.",
+         "In my time a famous Muslim traveller named Ibn Battuta writes about Mali. He praises how safe it is, and the skill of its craftsmen, especially the blacksmiths.",
+         "Do not ask me how I know. Time is confusing."
+        ]
+       }
+      ]
+     }
+    },
+    "walkers": [
+     {
+      "sprite": "marketwoman",
+      "path": [
+       [
+        5,
+        12
+       ],
+       [
+        35,
+        12
+       ]
+      ],
+      "speed": 15
+     },
+     {
+      "sprite": "porter",
+      "path": [
+       [
+        8,
+        22
+       ],
+       [
+        32,
+        22
+       ]
+      ],
+      "speed": 18
+     }
+    ]
+   }
+  }
+ }
+}

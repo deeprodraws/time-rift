@@ -421,6 +421,13 @@ const SMALL = {
   }
 };
 
+// One person from a description (same fields as PEOPLE), for a chapter that
+// brings its own cast: makes key, key_w, key_u and key_uw.
+export function makePerson(scene, key, o) {
+  [['', false, false], ['_w', true, false], ['_u', false, true], ['_uw', true, true]].forEach(([suf, walk, back]) =>
+    sprite(scene, key + suf, (P, E) => person(P, E, o, walk, back)));
+}
+
 export function makePeople(scene) {
   Object.keys(PEOPLE).forEach(key => {
     [['', false, false], ['_w', true, false], ['_u', false, true], ['_uw', true, true]].forEach(([suf, walk, back]) =>

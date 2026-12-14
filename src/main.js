@@ -7,6 +7,7 @@ import ResultsScene from './scenes/ResultsScene.js';
 import CutsceneScene from './scenes/CutsceneScene.js';
 import WorldScene from './scenes/WorldScene.js';
 import LobbyScene from './scenes/LobbyScene.js';
+import SailScene from './chapters/ch2/SailScene.js';
 import { music } from './core/music.js';
 import { sfx } from './core/sfx.js';
 
@@ -23,7 +24,7 @@ function start() {
     fps: { target: 60 },
     render: { antialias: false, powerPreference: 'high-performance' },
     banner: false,
-    scene: [BootScene, MenuScene, LobbyScene, CutsceneScene, WorldScene, BattleScene, ResultsScene]
+    scene: [BootScene, MenuScene, LobbyScene, CutsceneScene, WorldScene, BattleScene, ResultsScene, SailScene]
   });
   installScaling(game);
   window.timeRift = game;   // handy in the dev console
