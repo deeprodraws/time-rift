@@ -85,6 +85,15 @@
       "number": 8,
       "years": "968 - 1527",
       "color": "#3fc2a8"
+    },
+    {
+      "id": "ch7-african-civilizations",
+      "title": "Chapter 7: African Civilizations and the Spread of Islam",
+      "subtitle": "Mali, the Swahili coast, Great Zimbabwe",
+      "file": "ch7-african-civilizations.json",
+      "number": 7,
+      "years": "1200 - 1600",
+      "color": "#d9822e"
     }
   ]
 }
