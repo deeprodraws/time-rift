@@ -103,6 +103,15 @@
       "years": "1450-1850",
       "color": "#d9a75a",
       "file": "ch13-atlantic-africa.json"
+    },
+    {
+      "id": "ch14-rise-of-russia",
+      "title": "Chapter 14: The Rise of Russia",
+      "subtitle": "Tsars, Cossacks and the first Westernization",
+      "number": 14,
+      "years": "1462-1796",
+      "color": "#e0b0a8",
+      "file": "ch14-rise-of-russia.json"
     }
   ]
 }
