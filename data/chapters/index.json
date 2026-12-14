@@ -8,12 +8,14 @@
       "years": "Starts about 10,000 years ago"
     },
     {
-      "id": "ch15-muslim-empires",
-      "title": "Chapter 15: The Muslim Empires",
-      "subtitle": "Ottomans, Safavids, Mughals",
-      "file": "ch15-muslim-empires.json",
-      "portal": "islam",
-      "years": "1514 - 1650s"
+      "id": "ch15-gunpowder-empires",
+      "title": "Chapter 15: The Gunpowder Empires",
+      "subtitle": "Cannon, carpets and the Taj Mahal",
+      "number": 15,
+      "years": "1450-1750",
+      "color": "#3fb5a8",
+      "file": "ch15-gunpowder-empires.json",
+      "portal": "islam"
     },
     {
       "id": "feudal-japan",
@@ -71,7 +73,7 @@
       "title": "Chapter 10: The World Economy",
       "subtitle": "Caravels, silver and the Columbian Exchange",
       "number": 10,
-      "years": "1450 - 1750",
+      "years": "1450-1750",
       "color": "#c9d4de",
       "file": "ch10-world-economy.json"
     },
@@ -100,6 +102,50 @@
       "number": 7,
       "years": "1200 - 1600",
       "color": "#d9822e"
+    },
+    {
+      "id": "ch13-atlantic-africa",
+      "title": "Chapter 13: Africa and the Atlantic Slave Trade",
+      "subtitle": "Kongo, Benin, Asante, the Middle Passage, Palmares",
+      "number": 13,
+      "years": "1450-1850",
+      "color": "#d9a75a",
+      "file": "ch13-atlantic-africa.json"
+    },
+    {
+      "id": "ch14-rise-of-russia",
+      "title": "Chapter 14: The Rise of Russia",
+      "subtitle": "Tsars, Cossacks and the first Westernization",
+      "number": 14,
+      "years": "1462-1796",
+      "color": "#e0b0a8",
+      "file": "ch14-rise-of-russia.json"
+    },
+    {
+      "id": "ch11-transformation-of-the-west",
+      "title": "Chapter 11: The Transformation of the West",
+      "subtitle": "Renaissance, Reformation, science, kings, Enlightenment",
+      "file": "ch11-transformation-of-the-west.json",
+      "number": 11,
+      "years": "1450 - 1750",
+      "color": "#e0a85a"
+    },
+    {
+      "id": "ch12-early-latin-america",
+      "title": "Chapter 12: Early Latin America",
+      "subtitle": "Conquest, silver fleets, sugar and gold",
+      "number": 12,
+      "years": "1492-1800",
+      "color": "#e8b84a",
+      "file": "ch12-early-latin-america.json"
+    },
+    {
+      "id": "ch15-muslim-empires",
+      "title": "Chapter 15: The Muslim Empires",
+      "subtitle": "Ottomans, Safavids, Mughals",
+      "file": "ch15-muslim-empires.json",
+      "portal": "islam",
+      "years": "1514 - 1650s"
     }
   ]
 }

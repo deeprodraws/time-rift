@@ -1,0 +1,3246 @@
+{
+ "id": "ch14-rise-of-russia",
+ "title": "Chapter 14: The Rise of Russia",
+ "boss": {
+  "name": "The Autocrat of All the Russias",
+  "hp": 2400,
+  "sprite": "c14_autocrat",
+  "bullets": {
+   "rain": "c14_bsheaf",
+   "side": "c14_bdome",
+   "aimed": "c14_bdome",
+   "fan": "c14_bsheaf"
+  }
+ },
+ "storyMusic": "story",
+ "vocab": [
+  {
+   "term": "Tsar",
+   "definition": "Russian title meaning caesar, taken by Ivan III"
+  },
+  {
+   "term": "Third Rome",
+   "definition": "Idea of Russia as heir to Rome and Byzantium"
+  },
+  {
+   "term": "Ivan III",
+   "definition": "Ivan the Great, who freed much of Russia from the Tatars"
+  },
+  {
+   "term": "Ivan IV",
+   "definition": "Ivan the Terrible, who killed or exiled many boyars"
+  },
+  {
+   "term": "Boyars",
+   "definition": "The great nobles of Russia"
+  },
+  {
+   "term": "Cossacks",
+   "definition": "Peasant-adventurers who farmed and fought on horseback"
+  },
+  {
+   "term": "Khan of the North",
+   "definition": "Title the tsar used to impress Central Asian peoples"
+  },
+  {
+   "term": "Time of Troubles",
+   "definition": "Years of noble rivalry and Swedish and Polish attacks"
+  },
+  {
+   "term": "Romanov dynasty",
+   "definition": "Family chosen to rule in 1613, which ruled until 1917"
+  },
+  {
+   "term": "Old Believers",
+   "definition": "Church conservatives exiled for refusing the reforms of Alexis"
+  },
+  {
+   "term": "Stepan Razin",
+   "definition": "Leader of the great serf revolt of 1670"
+  },
+  {
+   "term": "Peter the Great",
+   "definition": "Tsar from 1689 to 1725 who brought in Western ways"
+  },
+  {
+   "term": "St. Petersburg",
+   "definition": "Peter's new capital on the Baltic, his window on the West"
+  },
+  {
+   "term": "Westernization",
+   "definition": "Copying Western ways, as Peter did for the upper class"
+  },
+  {
+   "term": "Catherine the Great",
+   "definition": "Empress from 1762 to 1796 who gave nobles more power over serfs"
+  },
+  {
+   "term": "Pugachev",
+   "definition": "Cossack chief who claimed to be tsar and led a revolt in the 1770s"
+  },
+  {
+   "term": "Serfs",
+   "definition": "Peasants bound to the land, taxed, policed and even sold"
+  },
+  {
+   "term": "Instruction of 1767",
+   "definition": "Catherine's document that called Russia a European State"
+  },
+  {
+   "term": "Radishchev",
+   "definition": "Noble who urged an end to serfdom and was harassed by police"
+  },
+  {
+   "term": "Partitions of Poland",
+   "definition": "Division of Poland by Russia, Prussia and Austria"
+  },
+  {
+   "term": "Secret police",
+   "definition": "Peter's force to stop dissent and watch the officials"
+  },
+  {
+   "term": "Onion domes",
+   "definition": "Ornate church domes from Italian and Russian styles mixed"
+  }
+ ],
+ "timeline": [
+  {
+   "event": "Ivan the Great begins to rule",
+   "year": 1462
+  },
+  {
+   "event": "Moscow region freed from Tatars",
+   "year": 1480
+  },
+  {
+   "event": "Ivan IV becomes tsar",
+   "year": 1533
+  },
+  {
+   "event": "Tatars sack Moscow",
+   "year": 1571
+  },
+  {
+   "event": "Romanovs chosen to rule",
+   "year": 1613
+  },
+  {
+   "event": "Russian pioneers reach the Pacific",
+   "year": 1637
+  },
+  {
+   "event": "Serfdom made hereditary",
+   "year": 1649
+  },
+  {
+   "event": "Razin's serf revolt",
+   "year": 1670
+  },
+  {
+   "event": "Peter the Great begins to rule",
+   "year": 1689
+  },
+  {
+   "event": "St. Petersburg founded",
+   "year": 1703
+  },
+  {
+   "event": "Catherine the Great takes power",
+   "year": 1762
+  },
+  {
+   "event": "Catherine's Instruction",
+   "year": 1767
+  },
+  {
+   "event": "First partition of Poland",
+   "year": 1772
+  },
+  {
+   "event": "Pugachev revolt begins",
+   "year": 1773
+  },
+  {
+   "event": "Law lets landlords punish harshly",
+   "year": 1785
+  }
+ ],
+ "regions": [
+  {
+   "term": "St. Petersburg",
+   "region": "The west"
+  },
+  {
+   "term": "Baltic coast",
+   "region": "The west"
+  },
+  {
+   "term": "Kiev and part of Ukraine",
+   "region": "The west"
+  },
+  {
+   "term": "Partitions of Poland",
+   "region": "The west"
+  },
+  {
+   "term": "Caspian Sea area",
+   "region": "The south"
+  },
+  {
+   "term": "The Crimea",
+   "region": "The south"
+  },
+  {
+   "term": "Central Asia",
+   "region": "The south"
+  },
+  {
+   "term": "Western Siberia",
+   "region": "The east"
+  },
+  {
+   "term": "Alaska",
+   "region": "The east"
+  },
+  {
+   "term": "Amur River border",
+   "region": "The east"
+  },
+  {
+   "term": "Pioneers at the Pacific",
+   "region": "The east"
+  },
+  {
+   "term": "Northern California",
+   "region": "The east"
+  }
+ ],
+ "causeEffect": [
+  {
+   "cause": "Moscow's princes collected taxes for the Mongols",
+   "effect": "Moscow gained experience and moved toward independence"
+  },
+  {
+   "cause": "Ivan III married into the Byzantine royal family",
+   "effect": "He claimed to rule all Orthodox churches, the third Rome"
+  },
+  {
+   "cause": "Russia had vast plains and few natural barriers",
+   "effect": "The early tsars pushed south and east to expand"
+  },
+  {
+   "cause": "Landlords pressed their peasants harder",
+   "effect": "Many peasants fled to the border regions"
+  },
+  {
+   "cause": "Ivan IV suspected the boyars of plotting",
+   "effect": "He killed or exiled many of them"
+  },
+  {
+   "cause": "Nobles fought for power and Sweden and Poland attacked",
+   "effect": "Russia went through the Time of Troubles"
+  },
+  {
+   "cause": "Alexis reformed the Church",
+   "effect": "The Old Believers were exiled to Siberia"
+  },
+  {
+   "cause": "Peter wanted to change Russia's elite",
+   "effect": "Nobles had to shave their beards and wear Western clothes"
+  },
+  {
+   "cause": "Peter won land on the Baltic from Sweden",
+   "effect": "He moved the capital to St. Petersburg"
+  },
+  {
+   "cause": "The French Revolution broke out in 1789",
+   "effect": "Catherine shut out seditious Western writing"
+  },
+  {
+   "cause": "The growing fur trade",
+   "effect": "Russia pushed across the sea to claim Alaska"
+  },
+  {
+   "cause": "Polish nobles could veto any law",
+   "effect": "A weak Poland was divided by its neighbors"
+  },
+  {
+   "cause": "Catherine gave nobles new powers over serfs",
+   "effect": "Serfdom grew harsher in the eighteenth century"
+  }
+ ],
+ "cutscenes": {
+  "intro": [
+   {
+    "bg": "city",
+    "time": "dawn",
+    "title": "1462 - 1796",
+    "sub": "The rise of Russia",
+    "cam": {
+     "from": [
+      140,
+      100,
+      1.2
+     ],
+     "to": [
+      320,
+      100,
+      1.2
+     ],
+     "dur": 10000
+    },
+    "actors": [
+     {
+      "sprite": "c14_ivan3",
+      "x": 220,
+      "id": "ivan"
+     },
+     {
+      "sprite": "c14_boyar",
+      "x": 270,
+      "id": "boyar",
+      "flip": true
+     }
+    ],
+    "lines": [
+     {
+      "text": "For two centuries the Mongols ruled the Russian lands and took their tribute. Then the princes of Moscow broke free."
+     },
+     {
+      "text": "A new ruler calls himself tsar, caesar, and calls Moscow the third Rome. Russia is about to grow, and grow, and grow."
+     }
+    ]
+   },
+   {
+    "bg": "plain",
+    "time": "dusk",
+    "weather": "sand",
+    "title": "The frontier",
+    "sub": "Toward the Urals",
+    "cut": "wipe",
+    "cam": {
+     "from": [
+      240,
+      110,
+      1.3
+     ],
+     "to": [
+      240,
+      100,
+      1.1
+     ],
+     "dur": 8000
+    },
+    "actors": [
+     {
+      "sprite": "c14_ataman",
+      "x": 200,
+      "id": "a"
+     },
+     {
+      "sprite": "c14_cossack",
+      "x": 250,
+      "id": "c"
+     },
+     {
+      "sprite": "c14_runaway",
+      "x": 310,
+      "id": "r",
+      "flip": true
+     }
+    ],
+    "lines": [
+     {
+      "text": "Peasants run from their landlords and become Cossacks. Tsars bring in Western builders, then Western beards come off."
+     },
+     {
+      "text": "And all that power is tearing at time. The heroes arrive in the Kremlin, in the days of Ivan the Great.",
+      "do": [
+       {
+        "at": 0,
+        "do": "flash",
+        "color": 13220095
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "outro": [
+   {
+    "bg": "hall",
+    "time": "gold",
+    "title": "A great power",
+    "sub": "From Moscow to the Pacific",
+    "cam": {
+     "from": [
+      240,
+      110,
+      1.3
+     ],
+     "to": [
+      240,
+      104,
+      1.0
+     ],
+     "dur": 9000
+    },
+    "actors": [
+     {
+      "sprite": "c14_catherine",
+      "x": 240,
+      "id": "cat"
+     },
+     {
+      "sprite": "c14_courtier",
+      "x": 190,
+      "id": "c"
+     },
+     {
+      "sprite": "c14_lady",
+      "x": 290,
+      "id": "l",
+      "flip": true
+     }
+    ],
+    "lines": [
+     {
+      "text": "Russia now stretches from Poland to the Pacific, and across the sea to Alaska. Its rulers wear Western clothes and speak French."
+     },
+     {
+      "text": "But half its peasants are serfs, bought and sold with the land. The anger in the villages has not gone away."
+     }
+    ]
+   },
+   {
+    "bg": "garden",
+    "time": "night",
+    "weather": "stars",
+    "cam": {
+     "from": [
+      240,
+      100,
+      1.1
+     ],
+     "to": [
+      240,
+      90,
+      1.25
+     ],
+     "dur": 4000
+    },
+    "props": [
+     {
+      "kind": "rift",
+      "x": 240,
+      "id": "rift",
+      "y": 82,
+      "open": true
+     }
+    ],
+    "actors": [
+     {
+      "sprite": "hero_knight",
+      "x": 150,
+      "hidden": false
+     },
+     {
+      "sprite": "hero_archer",
+      "x": 210,
+      "hidden": false
+     },
+     {
+      "sprite": "hero_mage",
+      "x": 270,
+      "hidden": false,
+      "flip": true
+     },
+     {
+      "sprite": "hero_healer",
+      "x": 330,
+      "hidden": false,
+      "flip": true
+     }
+    ],
+    "beats": [
+     {
+      "at": 900,
+      "do": "hop",
+      "who": "hero*"
+     },
+     {
+      "at": 1300,
+      "do": "rift",
+      "prop": "rift",
+      "close": true
+     },
+     {
+      "at": 2400,
+      "do": "flash",
+      "color": 13220095
+     }
+    ],
+    "lines": [
+     {
+      "text": "The rift closes. The tsars rule on, and the empire keeps growing."
+     }
+    ]
+   }
+  ]
+ },
+ "world": {
+  "name": "The Rise of Russia",
+  "start": "moscow",
+  "shardsNeeded": 15,
+  "zoom": 1.5,
+  "music": "world",
+  "gateAt": "the garden of Catherine's palace",
+  "module": "chapters/ch14/mod.js",
+  "intro": "Find 15 time shards to open the rift. Start with Ivan III, by the palace to your right. Follow the gold arrow. Press J for your journal.",
+  "quests": [
+   {
+    "id": "rome",
+    "title": "The Third Rome",
+    "steps": [
+     {
+      "text": "Meet Ivan III by the palace",
+      "done": "ivan_met"
+     },
+     {
+      "text": "Raise the domes with the architect",
+      "done": "domes_won"
+     },
+     {
+      "text": "Hear 3 people of Moscow",
+      "done": "heard>=3"
+     },
+     {
+      "text": "Report to Ivan III",
+      "done": "moscow_done"
+     }
+    ]
+   },
+   {
+    "id": "frontier",
+    "title": "Peasant-Adventurers",
+    "start": "moscow_done",
+    "steps": [
+     {
+      "text": "Meet Ivan IV on the frontier",
+      "done": "ivan4_met"
+     },
+     {
+      "text": "Lead 3 runaways to the Cossacks",
+      "done": "freed>=3"
+     },
+     {
+      "text": "Earn a horse from the Cossack chief",
+      "done": "horse"
+     },
+     {
+      "text": "Take the oath of the Muslim leader",
+      "done": "oath"
+     },
+     {
+      "text": "Report to Ivan IV",
+      "done": "steppe_done"
+     }
+    ]
+   },
+   {
+    "id": "land",
+    "title": "Bound to the Land",
+    "start": "steppe_done",
+    "steps": [
+     {
+      "text": "Meet the village elder",
+      "done": "elder_met"
+     },
+     {
+      "text": "Report to the landlord's steward",
+      "done": "quota_start"
+     },
+     {
+      "text": "Harvest 4 sheaves",
+      "done": "sheaves>=4"
+     },
+     {
+      "text": "Hand them to the steward",
+      "done": "quota2"
+     },
+     {
+      "text": "Harvest 3 more sheaves",
+      "done": "sheaves>=7"
+     },
+     {
+      "text": "Hand those in too",
+      "done": "quota_done"
+     },
+     {
+      "text": "Hear the elder's news",
+      "done": "village_done"
+     }
+    ]
+   },
+   {
+    "id": "window",
+    "title": "A Window on the West",
+    "start": "village_done",
+    "steps": [
+     {
+      "text": "Meet Peter the Great at the shipyard",
+      "done": "peter_met"
+     },
+     {
+      "text": "Trim the nobles' beards",
+      "done": "beards_won"
+     },
+     {
+      "text": "Pass the mathematics test",
+      "done": "math_won"
+     },
+     {
+      "text": "Report to Peter",
+      "done": "petersburg_done"
+     }
+    ]
+   },
+   {
+    "id": "image",
+    "title": "An Enlightened Image",
+    "start": "petersburg_done",
+    "steps": [
+     {
+      "text": "Meet Catherine the Great",
+      "done": "cat_met"
+     },
+     {
+      "text": "Help her French guest sort it out",
+      "done": "sort_won"
+     },
+     {
+      "text": "Hear Radishchev",
+      "done": "rad_met"
+     },
+     {
+      "text": "Meet the prisoner Pugachev",
+      "done": "pug_met"
+     },
+     {
+      "text": "Report to Catherine",
+      "done": "court_done"
+     }
+    ]
+   },
+   {
+    "id": "rift",
+    "title": "Close the Rift",
+    "start": "moscow_done",
+    "steps": [
+     {
+      "text": "Collect 15 time shards",
+      "done": "shards>=15"
+     },
+     {
+      "text": "Enter the rift in Catherine's garden",
+      "done": "never"
+     }
+    ]
+   }
+  ],
+  "areas": {
+   "moscow": {
+    "name": "Moscow, 1480s to 1550s",
+    "sub": "The Kremlin of the first tsars",
+    "birds": {
+     "sprite": "pigeon",
+     "n": 3
+    },
+    "scrolls": [
+     "The tsars traced their right to rule back to the Rurik dynasty, the legendary founders of Russia. Ivan IV had huge genealogy books prepared.",
+     "Russia is a country of vast plains with few natural barriers to invasion. The early tsars pushed south toward the Caspian Sea and east into the Urals.",
+     "Ivan III was eager to send diplomatic missions to the leading states of Western Europe."
+    ],
+    "exits": {
+     "x": {
+      "to": "steppe",
+      "at": "x",
+      "step": [
+       -1,
+       0
+      ],
+      "if": [
+       "moscow_done"
+      ],
+      "locked": "The tsar has not given you leave to go yet.",
+      "travel": "East out of Moscow, then south...\n\nThe rift carries you on. The southern frontier, under Ivan the Terrible."
+     }
+    },
+    "map": [
+     "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+     "T____________________________________________T",
+     "T_*________________________________________*_T",
+     "T_______________________X____________________T",
+     "T__X_________________________________________T",
+     "T___________________________XXXXXXXXXXX______T",
+     "T_______XXXXXXXXX___________XXXXXXXXXXX______T",
+     "T_______XXXXXXXXX___________XXXXXXXXXXX______T",
+     "T_______XXXXXXXXX___________XXXXXXXXXXX______T",
+     "T_______XXXXXXXXX____X_______________________T",
+     "T____________________________________________T",
+     "T_________________________________________X__T",
+     "T___X_________________@______________________T",
+     "T_________________X__________________________T",
+     "T__________________XXX,,XXX__________________T",
+     "XXXXXXXXXXXXXXXXXXXXXX,,XXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXX,,XXXXXXXXXXXXXXXXXXXXXX",
+     "T.....................,,.....................T",
+     "T.*...................,,.....................T",
+     "T,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,x",
+     "T,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,x",
+     "T.....................,,.....................T",
+     "T.....................,,........XXXXX........T",
+     "T....XXXXXXXXX........,,........XXXXX.......XT",
+     "T....XXXXXXXXX........,,.....................T",
+     "T....XXXXXXXXX........,,..XXXXX.......XXXXX..T",
+     "T....XXXXXXXXX........,,..XXXXX.......XXXXX..T",
+     "T..X............X.....,,..XXXXX.......XXXXX..T",
+     "T.....................,,.....................T",
+     "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+    ],
+    "c14": {
+     "decor": [
+      [
+       "c14_cathedral_bare",
+       12,
+       9,
+       {
+        "swap": "c14_cathedral",
+        "when": "domes_played"
+       }
+      ],
+      [
+       "c14_palace",
+       33,
+       8
+      ],
+      [
+       "c14_iconstand",
+       21,
+       9
+      ],
+      [
+       "c14_birch",
+       3,
+       4
+      ],
+      [
+       "c14_birch",
+       42,
+       11
+      ],
+      [
+       "c14_birch",
+       4,
+       12
+      ],
+      [
+       "c14_birch",
+       24,
+       3
+      ],
+      [
+       "c14_birch",
+       18,
+       13
+      ],
+      [
+       "c14_kwall",
+       2,
+       16
+      ],
+      [
+       "c14_kwall",
+       7,
+       16
+      ],
+      [
+       "c14_kwall",
+       12,
+       16
+      ],
+      [
+       "c14_kwall",
+       17,
+       16
+      ],
+      [
+       "c14_ktower",
+       20,
+       16
+      ],
+      [
+       "c14_ktower",
+       25,
+       16
+      ],
+      [
+       "c14_kwall",
+       29,
+       16
+      ],
+      [
+       "c14_kwall",
+       34,
+       16
+      ],
+      [
+       "c14_kwall",
+       39,
+       16
+      ],
+      [
+       "c14_kwall",
+       43,
+       16
+      ],
+      [
+       "c14_boyarhouse",
+       9,
+       26
+      ],
+      [
+       "c14_furstall",
+       34,
+       23
+      ],
+      [
+       "c14_izba",
+       40,
+       27
+      ],
+      [
+       "c14_izba2",
+       28,
+       27
+      ],
+      [
+       "c14_fir",
+       16,
+       27
+      ],
+      [
+       "c14_fir",
+       3,
+       27
+      ],
+      [
+       "c14_fir",
+       44,
+       23
+      ]
+     ],
+     "people": [
+      {
+       "name": "Ivan III, the Great",
+       "sprite": "c14_ivan3",
+       "talk": [
+        {
+         "lines": [
+          "I am Ivan, Grand Prince of Moscow. Since 1462 I have been gathering the Russian lands under one ruler.",
+          "In 1480 the Moscow region was freed from the Tatars. Now I call myself tsar, which means caesar. Autocrat of all the Russias.",
+          "I married the niece of the last Byzantine emperor. After Rome and Byzantium, Moscow is the third Rome, and its cathedral must look the part.",
+          "My Italian architect is at the cathedral. Help him. And listen to my people while you are here."
+         ],
+         "if": [
+          "!ivan_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "ivan_met"
+          ],
+          "note": "Ivan III, the Great (r. 1462-1505), freed much of Russia from the Tatars. He married the niece of the last Byzantine emperor, called himself tsar (caesar), and spoke of Russia as the third Rome."
+         }
+        },
+        {
+         "lines": [
+          "Gold domes over the Kremlin, and you have heard what the Mongol years did to us.",
+          "Under the Mongols we fell behind the West in trade and culture. Now we catch up, and we grow. Take this, and ride for the southern frontier."
+         ],
+         "if": [
+          "domes_won",
+          "heard>=3",
+          "!moscow_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "moscow_done"
+          ],
+          "shards": 1,
+          "note": "The tsars knew that rule by the Mongols had left Russia at a commercial and cultural disadvantage. They carefully managed contacts with Western Europe while they expanded their territory."
+         }
+        },
+        {
+         "lines": [
+          "The cathedral still waits for its domes. My architect is standing in front of it."
+         ],
+         "if": [
+          "!domes_won"
+         ]
+        },
+        {
+         "lines": [
+          "Walk among my people first. Hear what the Mongol years left behind."
+         ],
+         "if": [
+          "!moscow_done"
+         ]
+        },
+        {
+         "lines": [
+          "The road east leads out of Moscow. Russia will grow in every direction."
+         ]
+        }
+       ],
+       "id": "ivan3",
+       "at": [
+        33,
+        10
+       ]
+      },
+      {
+       "name": "Italian Architect",
+       "sprite": "c14_architect",
+       "talk": [
+        {
+         "lines": [
+          "The tsars brought us from Italy to design their churches, and the royal palace you see here in the Kremlin.",
+          "We take Renaissance styles and bend them to Russian building traditions. The result is a dome shaped like an onion.",
+          "The drums are built. Drop each dome onto its drum as it swings. Gently!"
+         ],
+         "if": [
+          "ivan_met",
+          "!domes_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:domes",
+          "note": "The tsars imported Italian artists and architects to design churches and the royal palace in the Kremlin. They adapted Renaissance styles to Russian traditions, producing the ornate onion-shaped domes."
+         }
+        },
+        {
+         "lines": [
+          "Five domes, gold and bright. A Russian church, built with Italian skill. Take this, with my thanks."
+         ],
+         "if": [
+          "domes_played",
+          "!domes_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "domes_won"
+          ],
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "I work for the tsar. Speak with him first. He is near the palace."
+         ],
+         "if": [
+          "!ivan_met"
+         ]
+        },
+        {
+         "lines": [
+          "Looking to the West for art and for status. The upper class here is starting to make a habit of it."
+         ]
+        }
+       ],
+       "id": "architect",
+       "at": [
+        12,
+        11
+       ]
+      },
+      {
+       "name": "Boyar",
+       "sprite": "c14_boyar",
+       "talk": [
+        {
+         "lines": [
+          "We are the boyars, the great nobles of Russia.",
+          "You stare at my robe? Many of us took up Mongol styles of dress during the long years of Tatar rule. Old habits."
+         ],
+         "if": [
+          "ivan_met",
+          "!boyar_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "boyar_met"
+          ],
+          "add": {
+           "heard": 1
+          },
+          "note": "Russia's nobles were called boyars. During Mongol rule, many Russian landlords adopted Mongol styles of dress."
+         }
+        },
+        {
+         "lines": [
+          "We are the boyars, the great nobles of Russia.",
+          "You stare at my robe? Many of us took up Mongol styles of dress during the long years of Tatar rule. Old habits."
+         ],
+         "if": [
+          "!ivan_met"
+         ]
+        },
+        {
+         "lines": [
+          "The tsar gives land to the nobles who fight for him. The peasants on that land feel it."
+         ]
+        }
+       ],
+       "id": "boyar",
+       "at": [
+        9,
+        27
+       ]
+      },
+      {
+       "name": "Old Muscovite",
+       "sprite": "c14_prince",
+       "talk": [
+        {
+         "lines": [
+          "When I was young, the Mongols took tribute from us. They wanted tribute, not to govern us.",
+          "The princes of Moscow collected the taxes for them. That is how Moscow learned to rule, and grew strong enough to break free."
+         ],
+         "if": [
+          "ivan_met",
+          "!old_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "old_met"
+          ],
+          "add": {
+           "heard": 1
+          },
+          "note": "The Mongols wanted tribute, not full government. The princes of Moscow gained experience as tax collectors for the Mongols, then moved toward regional independence."
+         }
+        },
+        {
+         "lines": [
+          "When I was young, the Mongols took tribute from us. They wanted tribute, not to govern us.",
+          "The princes of Moscow collected the taxes for them. That is how Moscow learned to rule, and grew strong enough to break free."
+         ],
+         "if": [
+          "!ivan_met"
+         ]
+        },
+        {
+         "lines": [
+          "Free of the Tatars at last. I lived to see it."
+         ]
+        }
+       ],
+       "id": "muscovite",
+       "at": [
+        17,
+        23
+       ]
+      },
+      {
+       "name": "Orthodox Priest",
+       "sprite": "c14_priest",
+       "talk": [
+        {
+         "lines": [
+          "In the Mongol times, fewer of us priests learned to read. The Church is still recovering.",
+          "The tsar has married into the family of the Byzantine emperors. He means to protect the Orthodox faith everywhere."
+         ],
+         "if": [
+          "ivan_met",
+          "!priest_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "priest_met"
+          ],
+          "add": {
+           "heard": 1
+          },
+          "note": "The Mongol period reduced the vigor of Russian cultural life. Levels of literacy fell, even among the priesthood."
+         }
+        },
+        {
+         "lines": [
+          "In the Mongol times, fewer of us priests learned to read. The Church is still recovering.",
+          "The tsar has married into the family of the Byzantine emperors. He means to protect the Orthodox faith everywhere."
+         ],
+         "if": [
+          "!ivan_met"
+         ]
+        },
+        {
+         "lines": [
+          "God keep the tsar, protector of the faith."
+         ]
+        }
+       ],
+       "id": "priest",
+       "at": [
+        6,
+        11
+       ]
+      },
+      {
+       "name": "Icon Painter",
+       "sprite": "c14_iconpainter",
+       "talk": [
+        {
+         "lines": [
+          "This is an icon of Mary and the Christ Child. We paint in the style handed down from Byzantine art.",
+          "Flat gold, long faces, solemn eyes. That is how an icon should look. For now, anyway."
+         ],
+         "if": [
+          "ivan_met",
+          "!icon_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "icon_met"
+          ],
+          "add": {
+           "heard": 1
+          },
+          "note": "The Russian icon tradition used styles taken from Byzantine art. By the seventeenth century, under Western influence, icons had become more naturalistic."
+         }
+        },
+        {
+         "lines": [
+          "This is an icon of Mary and the Christ Child. We paint in the style handed down from Byzantine art.",
+          "Flat gold, long faces, solemn eyes. That is how an icon should look. For now, anyway."
+         ],
+         "if": [
+          "!ivan_met"
+         ]
+        },
+        {
+         "lines": [
+          "Gold leaf first, then the faces. Slowly."
+         ]
+        }
+       ],
+       "id": "iconpainter",
+       "at": [
+        21,
+        10
+       ]
+      },
+      {
+       "name": "Moscow Townswoman",
+       "sprite": "c14_townwoman",
+       "talk": [
+        {
+         "lines": [
+          "Trade is down, and few things are made in Moscow. Nearly everyone lives by farming.",
+          "The peasants work the land, and the land feeds us all."
+         ],
+         "if": [
+          "ivan_met",
+          "!town_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "town_met"
+          ],
+          "add": {
+           "heard": 1
+          },
+          "note": "With trade down and manufacturing limited after the Mongol period, Russia had become a more purely agricultural economy, dependent on peasant labor."
+         }
+        },
+        {
+         "lines": [
+          "Trade is down, and few things are made in Moscow. Nearly everyone lives by farming.",
+          "The peasants work the land, and the land feeds us all."
+         ],
+         "if": [
+          "!ivan_met"
+         ]
+        },
+        {
+         "lines": [
+          "Bread, cabbage and more bread. That is Moscow."
+         ]
+        }
+       ],
+       "id": "townwoman",
+       "at": [
+        37,
+        26
+       ]
+      },
+      {
+       "name": "English Merchant",
+       "sprite": "c14_english",
+       "talk": [
+        {
+         "lines": [
+          "Good day! We came from England to trade.",
+          "We bring manufactured goods. Russia pays us in furs and other raw materials."
+         ],
+         "if": [
+          "ivan_met",
+          "!english_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "english_met"
+          ],
+          "add": {
+           "heard": 1
+          },
+          "note": "During the reign of Ivan IV, British merchants traded with Russia, selling manufactured products for furs and raw materials. Western merchants soon set up outposts in Moscow."
+         }
+        },
+        {
+         "lines": [
+          "Good day! We came from England to trade.",
+          "We bring manufactured goods. Russia pays us in furs and other raw materials."
+         ],
+         "if": [
+          "!ivan_met"
+         ]
+        },
+        {
+         "lines": [
+          "Sable, fox and squirrel. London will pay well for these."
+         ]
+        }
+       ],
+       "id": "english",
+       "at": [
+        34,
+        24
+       ]
+      },
+      {
+       "name": "Kremlin Guard",
+       "sprite": "c14_guard",
+       "talk": [
+        {
+         "lines": [
+          "The tsar sends envoys to the leading states of the West. Strange visitors come and go through this gate."
+         ]
+        }
+       ],
+       "id": "guard",
+       "at": [
+        25,
+        13
+       ]
+      }
+     ]
+    }
+   },
+   "steppe": {
+    "name": "The southern frontier, 1550s",
+    "sub": "Steppe, Cossacks and the road to the Urals",
+    "ambient": "dust",
+    "birds": {
+     "sprite": "pigeon",
+     "n": 2
+    },
+    "scrolls": [
+     "Mongol attacks were still a real danger. A Tatar group sacked Moscow as late as 1571.",
+     "Russia's early expansion, with that of the Ottoman Empire to the south, ended independent Central Asia, the old source of nomadic invasions.",
+     "Of all the new multinational empires of the Early Modern period, Russia's lasted longest, until 1991."
+    ],
+    "exits": {
+     "x": {
+      "to": "moscow",
+      "at": "x",
+      "step": [
+       1,
+       0
+      ],
+      "travel": "Back north to Moscow..."
+     },
+     "q": {
+      "to": "village",
+      "at": "x",
+      "step": [
+       0,
+       -1
+      ],
+      "if": [
+       "steppe_done"
+      ],
+      "locked": "Ivan IV has work for you on the frontier first.",
+      "travel": "Into the farmlands...\n\nThe rift pulls you a century ahead. A serf village, 1670."
+     }
+    },
+    "map": [
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "MddddddddddddddddddddddddddddddddddddddddddddddXXXXXXXddddddMMMM",
+     "Mddddddddddddddddddddddddddddd*ddddddddddddddddXXXXXXXddddddMMMM",
+     "Mdd*dddddddddddddddddddddddddddddddddddddddddddXXXXXXXddddddMMMM",
+     "MdddddddddddddddddddddddddddddddddddddddddXXXXXXXXXXXXddddddMMMM",
+     "MdddddddddddddXXXXXdddddddddddddddddddddddddddddddddddddddddMMMM",
+     "MdddddddddddddddddddddddddddddddddddddddddddddddddddddXXXXXXXMMM",
+     "MddddddddddddddddddddddddddddddddXXXXXddXXXXXdddddddddXXXXXXXMMM",
+     "MddddddddddddddddddddddddddddddddXXXXXddXXXXXdddddddddXXXXXXXMMM",
+     "MddddddddddddddddddddddddddddddddddddddddddddXXXddddddXXXXXXXMMM",
+     "MddXddddddddddddddddddddddddddddddddddddddddddddddddddddddddMMMM",
+     "MddddddddddddddddddddddddddddddddddddddXddddddddddddXdddddddMMMM",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,dddddddMMMM",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,dddddddMMMM",
+     "Mddddddd,,dddddddddddddddddddddddddddddddddddddddddddddddd*dMMMM",
+     "Mddddddd,,ddddddddddddddddddddddddddddddddddddddddddddddddddMMMM",
+     "Mddddddd,,dddddddddddddddddddddddXXXXXddddddddddddddddddddddMMMM",
+     "Mddddddd,,ddddddddddddddddddddddddddddddddddddddddddddddddddMMMM",
+     "Mddddddd,,ddddddddddddddddddddddddddd:::::::::::::::::::::::::::",
+     "Mddddddd,,dddddddddddddddddddddddddddd~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "Mddddddd,,dddddddddddddddddddddddddddd~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "Mddddddd,,ddddddddddddddddddXXXXXddddd~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "Mddddddd,,dddddddddddddddddddddddddddd~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "Mddddddd,,dddddddddddddddddddddddddddd~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "Mddddddd,,dddddddddddddddddddddddddddd~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "MMMMMMMMqqMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+    ],
+    "c14": {
+     "stations": [
+      {
+       "at": [
+        39,
+        12
+       ],
+       "name": "the campfire"
+      }
+     ],
+     "decor": [
+      [
+       "c14_urals",
+       57,
+       9
+      ],
+      [
+       "c14_urals",
+       50,
+       4
+      ],
+      [
+       "c14_kurgan",
+       16,
+       5
+      ],
+      [
+       "c14_kurgan",
+       30,
+       21
+      ],
+      [
+       "c14_kurgan",
+       44,
+       4
+      ],
+      [
+       "c14_post",
+       3,
+       10
+      ],
+      [
+       "c14_post",
+       52,
+       11
+      ],
+      [
+       "c14_tent",
+       35,
+       8
+      ],
+      [
+       "c14_tent",
+       42,
+       8
+      ],
+      [
+       "c14_wagon",
+       35,
+       16
+      ],
+      [
+       "c14_fire0",
+       39,
+       11
+      ],
+      [
+       "c14_horse",
+       46,
+       9
+      ],
+      [
+       "c14_grass",
+       2,
+       1
+      ],
+      [
+       "c14_grass",
+       20,
+       23
+      ],
+      [
+       "c14_grass",
+       57,
+       11
+      ],
+      [
+       "c14_grass",
+       19,
+       10
+      ],
+      [
+       "c14_grass",
+       37,
+       9
+      ],
+      [
+       "c14_grass",
+       18,
+       20
+      ],
+      [
+       "c14_grass",
+       36,
+       19
+      ],
+      [
+       "c14_grass",
+       17,
+       7
+      ],
+      [
+       "c14_grass",
+       35,
+       6
+      ],
+      [
+       "c14_grass",
+       16,
+       17
+      ],
+      [
+       "c14_grass",
+       53,
+       5
+      ],
+      [
+       "c14_grass",
+       15,
+       4
+      ],
+      [
+       "c14_grass",
+       52,
+       15
+      ],
+      [
+       "c14_grass",
+       33,
+       3
+      ],
+      [
+       "c14_grass",
+       14,
+       14
+      ],
+      [
+       "c14_grass",
+       13,
+       1
+      ],
+      [
+       "c14_grass",
+       31,
+       23
+      ],
+      [
+       "c14_grass",
+       12,
+       11
+      ],
+      [
+       "c14_grass",
+       30,
+       10
+      ],
+      [
+       "c14_grass",
+       11,
+       21
+      ],
+      [
+       "c14_grass",
+       48,
+       9
+      ],
+      [
+       "c14_grass",
+       29,
+       20
+      ],
+      [
+       "c14_grass",
+       10,
+       8
+      ],
+      [
+       "c14_grass",
+       28,
+       7
+      ],
+      [
+       "c14_grass",
+       46,
+       6
+      ],
+      [
+       "c14_grass",
+       27,
+       17
+      ],
+      [
+       "c14_grass",
+       8,
+       5
+      ],
+      [
+       "c14_grass",
+       45,
+       16
+      ]
+     ],
+     "people": [
+      {
+       "name": "Ivan IV, the Terrible",
+       "sprite": "c14_ivan4",
+       "talk": [
+        {
+         "lines": [
+          "I am Ivan, tsar since 1533. They call me the Terrible, and I have earned it.",
+          "I suspected the boyars of plotting against me, so I killed or exiled many of them. Once, in a rage, I killed my own son and heir.",
+          "But my conquests go well. Peasants flee south to escape their landlords. Lead three of them to the Cossack camp, and the frontier grows."
+         ],
+         "if": [
+          "!ivan4_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "ivan4_met"
+          ],
+          "note": "Ivan IV (r. 1533-1584), justly called the Terrible, killed or exiled many boyars he suspected of conspiracy. His conquests were largely successful, and he brought printing to Russia."
+         }
+        },
+        {
+         "lines": [
+          "Peasants turned pioneers, and a Muslim leader sworn to me on the Qur'an. The frontier is ours.",
+          "And remember, I brought the printing press to Russia too. Take this. The road south leads you on."
+         ],
+         "if": [
+          "freed>=3",
+          "oath",
+          "!steppe_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "steppe_done"
+          ],
+          "shards": 1,
+          "note": "Ivan III and Ivan IV recruited peasants to settle newly seized lands, especially in the south. Peasants fleeing serfdom added to the flow."
+         }
+        },
+        {
+         "lines": [
+          "Three runaways for the Cossacks. Then ride east and take the oath of the Muslim leaders."
+         ],
+         "if": [
+          "!steppe_done"
+         ]
+        },
+        {
+         "lines": [
+          "The Cossacks will push on across the Urals. Siberia is next."
+         ]
+        }
+       ],
+       "id": "ivan4",
+       "at": [
+        5,
+        10
+       ]
+      },
+      {
+       "name": "Runaway Peasant",
+       "sprite": "c14_runaway",
+       "talk": [
+        {
+         "lines": [
+          "We fled our landlord. The tsar gives estates to his soldiers, and the peasants on them are pressed harder every year.",
+          "The Cossacks take anyone who can farm and fight. Will you lead us to their camp?"
+         ],
+         "if": [
+          "ivan4_met",
+          "!follow_r1"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "follow:r1",
+          "note": "The tsars gave lands to military nobles, and the landlords pressed their peasants harder. Many peasants fled to the border regions."
+         }
+        },
+        {
+         "lines": [
+          "Lead on. We are right behind you. The campfire is in the middle of the camp."
+         ],
+         "if": [
+          "follow_r1",
+          "!freed_r1"
+         ]
+        },
+        {
+         "lines": [
+          "Free land, and a horse of my own one day. This is a life."
+         ],
+         "if": [
+          "freed_r1"
+         ]
+        },
+        {
+         "lines": [
+          "Shh. Are you from the landlord? Leave us be."
+         ]
+        }
+       ],
+       "camp": [
+        36,
+        10
+       ],
+       "id": "r1",
+       "at": [
+        12,
+        18
+       ]
+      },
+      {
+       "name": "Runaway Peasant",
+       "sprite": "c14_runaway2",
+       "talk": [
+        {
+         "lines": [
+          "My family farmed for a landlord. When we could not pay, we ran.",
+          "The Cossacks take anyone who can farm and fight. Will you lead us to their camp?"
+         ],
+         "if": [
+          "ivan4_met",
+          "!follow_r2"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "follow:r2",
+          "note": "Peasants who fled serfdom helped settle the new southern lands. Cossack colonies were formed from independent peasant fighting men."
+         }
+        },
+        {
+         "lines": [
+          "Lead on. We are right behind you. The campfire is in the middle of the camp."
+         ],
+         "if": [
+          "follow_r2",
+          "!freed_r2"
+         ]
+        },
+        {
+         "lines": [
+          "Free land, and a horse of my own one day. This is a life."
+         ],
+         "if": [
+          "freed_r2"
+         ]
+        },
+        {
+         "lines": [
+          "Shh. Are you from the landlord? Leave us be."
+         ]
+        }
+       ],
+       "camp": [
+        41,
+        10
+       ],
+       "id": "r2",
+       "at": [
+        20,
+        4
+       ]
+      },
+      {
+       "name": "Runaway Peasant",
+       "sprite": "c14_runaway3",
+       "talk": [
+        {
+         "lines": [
+          "They say there is free land in the south, for anyone who can hold it.",
+          "The Cossacks take anyone who can farm and fight. Will you lead us to their camp?"
+         ],
+         "if": [
+          "ivan4_met",
+          "!follow_r3"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "follow:r3",
+          "note": "Russia was a country of vast plains with few natural barriers. The early tsars pushed south toward the Caspian Sea and east into the Urals."
+         }
+        },
+        {
+         "lines": [
+          "Lead on. We are right behind you. The campfire is in the middle of the camp."
+         ],
+         "if": [
+          "follow_r3",
+          "!freed_r3"
+         ]
+        },
+        {
+         "lines": [
+          "Free land, and a horse of my own one day. This is a life."
+         ],
+         "if": [
+          "freed_r3"
+         ]
+        },
+        {
+         "lines": [
+          "Shh. Are you from the landlord? Leave us be."
+         ]
+        }
+       ],
+       "camp": [
+        37,
+        14
+       ],
+       "id": "r3",
+       "at": [
+        27,
+        16
+       ]
+      },
+      {
+       "name": "Cossack Chief",
+       "sprite": "c14_ataman",
+       "talk": [
+        {
+         "lines": [
+          "We Cossacks are peasants who came south to be free. We farm, and we fight on horseback.",
+          "Bring us more hands and we will push the frontier on. Down to the Caspian Sea, and over the Urals into Siberia."
+         ],
+         "if": [
+          "!ataman_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "ataman_met"
+          ],
+          "note": "The Cossacks were peasant-adventurers, Russian pioneers who combined agriculture with daring military feats on horseback. They conquered the Caspian Sea area and crossed the Urals into Western Siberia."
+         }
+        },
+        {
+         "lines": [
+          "Three new Cossacks! You have earned a horse. On the open steppe, nothing is faster.",
+          "Ride east, past the camp. The Muslim leader by the sea will swear loyalty to the tsar."
+         ],
+         "if": [
+          "freed>=3",
+          "!horse"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "horse"
+          ],
+          "note": "Many frontier pioneers chafed under detailed tsarist control and were eager to move on to new settlements. The Cossack spirit provided volunteers for further expansion."
+         }
+        },
+        {
+         "lines": [
+          "Bring the runaways to the campfire. They will find a place here."
+         ],
+         "if": [
+          "!horse"
+         ]
+        },
+        {
+         "lines": [
+          "Ride well. Out here, the tsar's officials are a long way off."
+         ]
+        }
+       ],
+       "id": "ataman",
+       "at": [
+        38,
+        10
+       ]
+      },
+      {
+       "name": "Cossack Rider",
+       "sprite": "c14_cossack",
+       "talk": [
+        {
+         "lines": [
+          "We took the Caspian Sea area. Next we ride over the Urals.",
+          "The land beyond is huge, and hardly anyone lives there but nomads."
+         ]
+        }
+       ],
+       "id": "cossack",
+       "at": [
+        44,
+        11
+       ]
+      },
+      {
+       "name": "Cossack Scout",
+       "sprite": "c14_cossack2",
+       "talk": [
+        {
+         "lines": [
+          "Those are the Ural Mountains. Beyond them lies Western Siberia.",
+          "Want to ride with the pioneers? Show me you know which way the empire grows."
+         ],
+         "if": [
+          "!scout_quiz"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "region",
+          "count": 1,
+          "win": {
+           "lines": [
+            "You know your directions, pioneer. Take this."
+           ],
+           "do": {
+            "set": [
+             "scout_quiz"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Wrong way, pioneer. Ask again when you are ready."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "West, south and east. Russia grows wherever its riders go."
+         ]
+        }
+       ],
+       "id": "scout",
+       "at": [
+        54,
+        11
+       ]
+      },
+      {
+       "name": "Muslim Leader",
+       "sprite": "c14_khan",
+       "talk": [
+        {
+         "lines": [
+          "You came on foot across all this steppe? Come back when you ride like a Cossack."
+         ],
+         "if": [
+          "!horse"
+         ]
+        },
+        {
+         "lines": [
+          "A rider from the tsar. Very well. We keep our faith and our customs, and he does not press us to change them.",
+          "On the Qur'an, I swear loyalty to the tsar. To us he will be the Khan of the North."
+         ],
+         "if": [
+          "horse",
+          "!oath"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "oath"
+          ],
+          "note": "To impress Central Asian peoples, the tsar called himself Khan of the North and took oaths of loyalty from Muslim leaders on the Qur'an. The large Muslim minority was not pressed to integrate."
+         }
+        },
+        {
+         "lines": [
+          "Russia now rules many peoples. It is becoming an empire of many nations."
+         ]
+        }
+       ],
+       "id": "khan",
+       "at": [
+        52,
+        16
+       ]
+      }
+     ]
+    }
+   },
+   "village": {
+    "name": "A serf village, 1670",
+    "sub": "Bound to the land",
+    "ambient": "smoke",
+    "birds": {
+     "sprite": "pigeon",
+     "n": 2
+    },
+    "scrolls": [
+     "In the Time of Troubles (1604-1613), nobles fought each other for power while Sweden and Poland attacked. In 1613 an assembly of boyars chose a Romanov tsar.",
+     "The first Romanov, Michael, restored order, drove out the invaders, and won part of Ukraine, including Kiev, in a war with Poland.",
+     "Tsar Alexis abolished the assemblies of nobles. New laws bound peasants to the land and limited their chances to travel."
+    ],
+    "items": {
+     "+": {
+      "sprite": "c14_sheaf",
+      "if": [
+       "quota_start"
+      ],
+      "do": {
+       "add": {
+        "sheaves": 1
+       }
+      }
+     }
+    },
+    "exits": {
+     "x": {
+      "to": "steppe",
+      "at": "q",
+      "step": [
+       0,
+       1
+      ],
+      "travel": "Back to the southern frontier..."
+     },
+     "q": {
+      "to": "petersburg",
+      "at": "x",
+      "step": [
+       -1,
+       0
+      ],
+      "if": [
+       "village_done"
+      ],
+      "locked": "The elder wants a word before you go.",
+      "travel": "North to the Baltic...\n\nThe rift drops you in a brand new city. St. Petersburg, the 1710s."
+     }
+    },
+    "map": [
+     "TTTTTTTTTTTTTTTTTTTTTTxxTTTTTTTTTTTTTTTTTTTTTT",
+     "T.....................,,.....................T",
+     "T.....................,,...................*.T",
+     "T.X...................,,.....................T",
+     "T...................X.,,.X.................X.T",
+     "T.....................,,.....................T",
+     "T.*...................,,.........XXXXXXXXX...T",
+     "T..XXXXX..............,,.........XXXXXXXXX...T",
+     "T..XXXXX.XXXXX.XXXXX..,,..XXXXX..XXXXXXXXX...T",
+     "T..XXXXX.XXXXX.XXXXX..,,..XXXXX..XXXXXXXXX...T",
+     "T........XXXXX.XXXXX..,,..XXXXX..............T",
+     "T.....................,,.....................T",
+     "T.....................,,.....................T",
+     "T.....................,,.....................T",
+     "T,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,q",
+     "T,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,q",
+     "T.....................,,.....................T",
+     "T.....................,,..X..................T",
+     "T.:::::::::::::::::...,,...................X.T",
+     "T.::+:::::::::+::::...,,.....XXXXX...........T",
+     "T.:::::::+:::::::::...,,.....XXXXX.XXX.......T",
+     "T.:::::::::::::::::...,,.....XXXXX...........T",
+     "T.:::::::::::::::+:...,,.....................T",
+     "T.::::+::::::::::::...,,..............XXX....T",
+     "T.::::::::::+::::::...,,.....................T",
+     "T.:::::::::::::::::...,,....XXXXX.....XXXXX..T",
+     "T.:+:::::::::::::X:...,,....XXXXX.....XXXXX..T",
+     "T.::::::::X::::::::...,,....XXXXX.....XXXXX*.T",
+     "T.....................,,.....................T",
+     "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+    ],
+    "c14": {
+     "fields": [
+      [
+       2,
+       18,
+       17,
+       10
+      ]
+     ],
+     "decor": [
+      [
+       "c14_fence",
+       3,
+       17
+      ],
+      [
+       "c14_fence",
+       6,
+       17
+      ],
+      [
+       "c14_fence",
+       9,
+       17
+      ],
+      [
+       "c14_fence",
+       12,
+       17
+      ],
+      [
+       "c14_fence",
+       15,
+       17
+      ],
+      [
+       "c14_fence",
+       18,
+       17
+      ],
+      [
+       "c14_stook",
+       10,
+       27
+      ],
+      [
+       "c14_stook",
+       17,
+       26
+      ],
+      [
+       "c14_woodchurch",
+       5,
+       9
+      ],
+      [
+       "c14_izba",
+       11,
+       10
+      ],
+      [
+       "c14_izba2",
+       17,
+       10
+      ],
+      [
+       "c14_izba",
+       28,
+       10
+      ],
+      [
+       "c14_manor",
+       37,
+       9
+      ],
+      [
+       "c14_well",
+       26,
+       17
+      ],
+      [
+       "c14_barn",
+       31,
+       21
+      ],
+      [
+       "c14_haystack",
+       36,
+       20
+      ],
+      [
+       "c14_haystack",
+       39,
+       23
+      ],
+      [
+       "c14_izba2",
+       40,
+       27
+      ],
+      [
+       "c14_izba",
+       30,
+       27
+      ],
+      [
+       "c14_birch",
+       2,
+       3
+      ],
+      [
+       "c14_birch",
+       43,
+       4
+      ],
+      [
+       "c14_birch",
+       20,
+       4
+      ],
+      [
+       "c14_birch",
+       25,
+       4
+      ],
+      [
+       "c14_birch",
+       43,
+       18
+      ]
+     ],
+     "people": [
+      {
+       "name": "Village Elder",
+       "sprite": "c14_elder",
+       "talk": [
+        {
+         "lines": [
+          "Our grandfathers' grandfathers were free farmers, long before the Mongols. Then came debts, and the landlords.",
+          "In 1649 a new law made serfdom hereditary. Our children are born serfs, and so will theirs be.",
+          "The landlord's steward is waiting by the manor. Go, before he comes looking for you."
+         ],
+         "if": [
+          "!elder_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "elder_met"
+          ],
+          "note": "Before the Mongols, Russian peasants were largely free farmers. Many fell into debt and had to accept servile status. In 1649 serfdom became hereditary."
+         }
+        },
+        {
+         "lines": [
+          "You did the work, and the landlord took it all. More grain does us no good. The landlord or the state takes it.",
+          "And news from the south. Stepan Razin has risen against the landlords and declared freedom from their control. They crushed him."
+         ],
+         "if": [
+          "quota_done",
+          "!village_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "village_done"
+          ],
+          "shards": 1,
+          "note": "In 1670 a great serf revolt under Stepan Razin declared freedom from landlord control, but it was put down. Extra production usually went to the state or the landlord, not to the serfs."
+         }
+        },
+        {
+         "lines": [
+          "The steward will not wait. Do what he asks."
+         ],
+         "if": [
+          "!quota_done"
+         ]
+        },
+        {
+         "lines": [
+          "We run the village ourselves, through our village government. But the landlord has the last word."
+         ]
+        }
+       ],
+       "id": "elder",
+       "at": [
+        26,
+        18
+       ]
+      },
+      {
+       "name": "Landlord's Steward",
+       "sprite": "c14_steward",
+       "talk": [
+        {
+         "lines": [
+          "You there. The landlord wants four sheaves brought in from the field. Today.",
+          "Serfs owe him their labor. That is the law."
+         ],
+         "if": [
+          "elder_met",
+          "!quota_start"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "quota_start"
+          ],
+          "note": "Serfs owed labor to their landlords. Landlords could tax them, police them and even sell them."
+         }
+        },
+        {
+         "lines": [
+          "Four. Good. And the master says the quota is raised. Three more."
+         ],
+         "if": [
+          "sheaves>=4",
+          "!quota2"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "quota2"
+          ],
+          "note": "The labor obligation of Russian serfs tended to increase steadily."
+         }
+        },
+        {
+         "lines": [
+          "Seven sheaves. The master will be pleased. Off with you."
+         ],
+         "if": [
+          "quota2",
+          "sheaves>=7",
+          "!quota_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "quota_done"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "Four sheaves, from the field by the fence. Get moving."
+         ],
+         "if": [
+          "quota_start",
+          "!quota2"
+         ]
+        },
+        {
+         "lines": [
+          "Three more. The field is not going anywhere."
+         ],
+         "if": [
+          "quota2",
+          "!quota_done"
+         ]
+        },
+        {
+         "lines": [
+          "Get back to work."
+         ]
+        }
+       ],
+       "id": "steward",
+       "at": [
+        37,
+        11
+       ]
+      },
+      {
+       "name": "Old Believer",
+       "sprite": "c14_oldbeliever",
+       "talk": [
+        {
+         "lines": [
+          "Tsar Alexis changes our prayers and our church books. He says he is cleaning out errors from the Mongol times.",
+          "We will not accept it. So they are sending us away, to Siberia. We will keep the old faith there."
+         ],
+         "if": [
+          "!ob_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "ob_met"
+          ],
+          "note": "Tsar Alexis Romanov gained new powers over the church. Religious conservatives who refused his reforms, the Old Believers, were exiled to Siberia or Southern Russia."
+         }
+        },
+        {
+         "lines": [
+          "In Siberia we will build new villages. Even exiles push Russia outward."
+         ]
+        }
+       ],
+       "id": "oldbeliever",
+       "at": [
+        5,
+        11
+       ]
+      },
+      {
+       "name": "Tax Collector",
+       "sprite": "c14_taxman",
+       "talk": [
+        {
+         "lines": [
+          "Taxes for the tsar. Every household pays, and pays more every year.",
+          "Do not look at me like that. If the serfs did not pay, who would?"
+         ]
+        }
+       ],
+       "id": "taxman",
+       "at": [
+        14,
+        12
+       ]
+      },
+      {
+       "name": "Serf",
+       "sprite": "c14_peasant",
+       "talk": [
+        {
+         "lines": [
+          "Can I read? No. Nobody here can. And there is not much to buy, with no money."
+         ]
+        }
+       ],
+       "id": "peasant",
+       "at": [
+        11,
+        21
+       ]
+      },
+      {
+       "name": "Serf Woman",
+       "sprite": "c14_peasantw",
+       "talk": [
+        {
+         "lines": [
+          "Serfs can be bought and sold, like cattle. Whole villages have been sold."
+         ]
+        }
+       ],
+       "id": "peasantw",
+       "at": [
+        15,
+        25
+       ]
+      },
+      {
+       "name": "Serf Woman",
+       "sprite": "c14_peasantw2",
+       "talk": [
+        {
+         "lines": [
+          "Harvest for the landlord first. Then, if there is daylight left, our own little plots."
+         ]
+        }
+       ],
+       "id": "peasantw2",
+       "at": [
+        6,
+        21
+       ]
+      },
+      {
+       "name": "Serf Boy",
+       "sprite": "c14_boy",
+       "talk": [
+        {
+         "lines": [
+          "Mother says runaways who get caught are punished hard. So we stay."
+         ]
+        }
+       ],
+       "id": "boy",
+       "at": [
+        19,
+        12
+       ]
+      },
+      {
+       "name": "Angry Serf",
+       "sprite": "c14_rebel",
+       "talk": [
+        {
+         "lines": [
+          "The tsar is good. It is the landlords who rob us, and take land that is rightfully ours.",
+          "One day we will burn their record books and see how they like it."
+         ]
+        }
+       ],
+       "id": "rebel",
+       "at": [
+        41,
+        17
+       ]
+      }
+     ]
+    }
+   },
+   "petersburg": {
+    "name": "St. Petersburg, 1710s",
+    "sub": "A window on the West",
+    "ambient": "rain",
+    "birds": {
+     "sprite": "gull",
+     "n": 3
+    },
+    "scrolls": [
+     "Peter fought the Ottoman Empire, and fought Sweden from 1700 to 1721.",
+     "Peter did away with the councils of nobles, issued new law codes, and raised taxes on the peasants to pay for his plans.",
+     "Peter's Chancery of Secret Police lasted, under other names, into the twentieth century."
+    ],
+    "exits": {
+     "x": {
+      "to": "village",
+      "at": "q",
+      "step": [
+       1,
+       0
+      ],
+      "travel": "Back to the village..."
+     },
+     "q": {
+      "to": "court",
+      "at": "x",
+      "step": [
+       -1,
+       0
+      ],
+      "if": [
+       "petersburg_done"
+      ],
+      "locked": "Tsar Peter is not finished with you yet.",
+      "travel": "Fifty years go by in a blink...\n\nThe court of Catherine the Great."
+     }
+    },
+    "map": [
+     "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+     "T________________________________________________T",
+     "T*_______________________________________________T",
+     "T__XXXXXXX_XXXXXXX___XXX___________XXXXXXXXXXXXXXT",
+     "T__XXXXXXX_XXXXXXX___XXX____XXXXX__XXXXXXXXXXXXXXT",
+     "T__XXXXXXX_XXXXXXX___XXX____XXXXX__XXXXXXXXXXXXXXT",
+     "T__XXXXXXX_XXXXXXX___XXX____XXXXX__XXXXXXXXXXXXXXT",
+     "T________________________________________________T",
+     "T________________________________________________T",
+     "T________________________________________________T",
+     "x________________________________________________q",
+     "x________________________X_______________________q",
+     "T________________________X_______________________T",
+     "T________________________________________________T",
+     "T_____________*__________________________________T",
+     "T________________________________________________T",
+     "T____XXXXXXXXXXX_________________________________T",
+     "T____XXXXXXXXXXX____XXX__________________________T",
+     "T____XXXXXXXXXXX____________X____________________T",
+     "T____XXXXXXXXXXX________XXX______________________T",
+     "T_______________________________________________*T",
+     "T________________________________________________T",
+     "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    ],
+    "c14": {
+     "decor": [
+      [
+       "c14_house_y",
+       6,
+       6
+      ],
+      [
+       "c14_house_r",
+       14,
+       6
+      ],
+      [
+       "c14_spire",
+       22,
+       6
+      ],
+      [
+       "c14_school",
+       30,
+       6
+      ],
+      [
+       "c14_house_b",
+       38,
+       6
+      ],
+      [
+       "c14_house_y",
+       45,
+       6
+      ],
+      [
+       "c14_statue",
+       25,
+       12
+      ],
+      [
+       "c14_shipyard",
+       10,
+       19
+      ],
+      [
+       "c14_timber",
+       21,
+       17
+      ],
+      [
+       "c14_timber",
+       25,
+       19
+      ],
+      [
+       "c14_anchor",
+       28,
+       18
+      ]
+     ],
+     "people": [
+      {
+       "name": "Peter the Great",
+       "sprite": "c14_peter",
+       "talk": [
+        {
+         "lines": [
+          "I am Peter, tsar of Russia. Yes, I am tall. Six feet eight inches.",
+          "I went to the West myself, in disguise, looking for allies against the Turks. In Holland I worked as a ship's carpenter.",
+          "I brought scores of Western artisans home with me. Now Russia has its first navy, and a new capital by the sea."
+         ],
+         "if": [
+          "!peter_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "peter_met"
+          ],
+          "note": "Peter the Great (r. 1689-1725), six feet eight inches tall, traveled to the West in disguise, worked as a ship's carpenter in Holland, and brought scores of Western artisans back to Russia."
+         }
+        },
+        {
+         "lines": [
+          "My nobles still look like Mongols. Long beards, long sleeves. Here they come now.",
+          "Trim the beards and the sleeves of the nobles. Leave the peasants alone. These changes are for the upper class only."
+         ],
+         "if": [
+          "peter_met",
+          "!beards_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:beards"
+         }
+        },
+        {
+         "lines": [
+          "Clean chins and short sleeves. Western clothes for the nobles. Take this.",
+          "The peasants keep their beards and their old ways. I care about the elite, and about power."
+         ],
+         "if": [
+          "beards_played",
+          "!beards_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "beards_won"
+          ],
+          "shards": 1,
+          "note": "Peter required male nobles to shave their beards and wear Western clothes, and cut off long Mongol-type sleeves. Only the upper class was involved. The peasants kept their old ways."
+         }
+        },
+        {
+         "lines": [
+          "Now see the mathematics teacher by the school. Every noble child must learn numbers."
+         ],
+         "if": [
+          "!math_won"
+         ]
+        },
+        {
+         "lines": [
+          "The teacher says you know your lessons. Russia needs officials who can count.",
+          "We fought Sweden and won land on the Baltic. This city is my window on the West. Go on, the road east leads on through time."
+         ],
+         "if": [
+          "!petersburg_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "petersburg_done"
+          ],
+          "shards": 1,
+          "note": "Peter's wars with Sweden won Russia land on the Baltic Sea, with a largely ice-free port. He moved the capital to St. Petersburg, his window on the West."
+         }
+        },
+        {
+         "lines": [
+          "Russia must learn from the West, and fast."
+         ]
+        }
+       ],
+       "id": "peter",
+       "at": [
+        17,
+        18
+       ]
+      },
+      {
+       "name": "Mathematics Teacher",
+       "sprite": "c14_teacher",
+       "talk": [
+        {
+         "lines": [
+          "By the tsar's decree of 1714, children of nobles, clerks and officials, aged ten to fifteen, must learn mathematics.",
+          "No certificate, no marriage. A noble who has not passed may not marry. I am paid three altyns and two dengas a day to teach you.",
+          "So. Are you ready for your test?"
+         ],
+         "if": [
+          "peter_met",
+          "!math_won"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "vocab",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Passed! Here is your certificate. You may marry."
+           ],
+           "do": {
+            "set": [
+             "math_won"
+            ],
+            "shards": 1,
+            "note": "Peter's decree of 1714 required children of the nobility, clerks and officials, aged 10 to 15, to learn mathematics. Without a certificate they could not get a marriage certificate."
+           }
+          },
+          "lose": {
+           "lines": [
+            "Not yet. Study, and try again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "I teach the tsar's children of nobles. Speak to the tsar first, at the shipyard."
+         ],
+         "if": [
+          "!peter_met"
+         ]
+        },
+        {
+         "lines": [
+          "Remember your sums. The tsar does."
+         ]
+        }
+       ],
+       "id": "teacher",
+       "at": [
+        30,
+        8
+       ]
+      },
+      {
+       "name": "Western Shipwright",
+       "sprite": "c14_shipwright",
+       "talk": [
+        {
+         "lines": [
+          "The tsar worked in a Dutch shipyard with his own hands. Now he has brought scores of us here to teach.",
+          "The state builds ships and makes guns, and serfs are put to work in the new factories."
+         ]
+        }
+       ],
+       "id": "shipwright",
+       "at": [
+        8,
+        20
+       ]
+      },
+      {
+       "name": "Russian Sailor",
+       "sprite": "c14_sailor",
+       "talk": [
+        {
+         "lines": [
+          "Russia's first navy! Western advisers taught us everything.",
+          "And the port here is free of ice for most of the year."
+         ]
+        }
+       ],
+       "id": "sailor",
+       "at": [
+        31,
+        20
+       ]
+      },
+      {
+       "name": "Secret Police Officer",
+       "sprite": "c14_police",
+       "talk": [
+        {
+         "lines": [
+          "The Chancery of Secret Police. We stop dissent, and we keep an eye on the officials too.",
+          "Move along. Nothing to see."
+         ]
+        }
+       ],
+       "id": "police",
+       "at": [
+        20,
+        9
+       ]
+      },
+      {
+       "name": "Noblewoman",
+       "sprite": "c14_noblewoman",
+       "talk": [
+        {
+         "lines": [
+          "At weddings, a bride's father used to hand the groom a small whip. Tsar Peter abolished that custom.",
+          "Now women like me wear Western clothes and go to public events. The peasant women? Nothing has changed for them."
+         ]
+        }
+       ],
+       "id": "noblewoman",
+       "at": [
+        36,
+        10
+       ]
+      },
+      {
+       "name": "Noble in a Wig",
+       "sprite": "c14_newnoble",
+       "talk": [
+        {
+         "lines": [
+          "Ballet from the French royal court, Christmas trees from Germany. The tsar takes what he likes from the West.",
+          "And scientific academies, of course. Very modern."
+         ]
+        }
+       ],
+       "id": "newnoble",
+       "at": [
+        40,
+        14
+       ]
+      },
+      {
+       "name": "Western Merchant",
+       "sprite": "c14_merchant",
+       "talk": [
+        {
+         "lines": [
+          "I buy Russian grain and sell the landlords Western luxury goods.",
+          "Russia sells what it grows, and buys what others make. Most of the trade is in Western hands."
+         ]
+        }
+       ],
+       "id": "merchant",
+       "at": [
+        44,
+        19
+       ]
+      },
+      {
+       "name": "Grumbling Priest",
+       "sprite": "c14_grumbler",
+       "talk": [
+        {
+         "lines": [
+          "A priest once wrote to Tsar Alexis: You feed the foreigners too well, instead of bidding your folk to cling to the old customs.",
+          "Beards cut, sleeves cut. What will they cut next?"
+         ]
+        }
+       ],
+       "id": "grumbler",
+       "at": [
+        6,
+        9
+       ]
+      }
+     ]
+    }
+   },
+   "court": {
+    "name": "Catherine's court, 1760s to 1790s",
+    "sub": "The palace gardens",
+    "ambient": "leaves",
+    "birds": {
+     "sprite": "pigeon",
+     "n": 2
+    },
+    "scrolls": [
+     "From Catherine's Instruction of 1767: 6. Russia is a European State. 9. The Sovereign is absolute.",
+     "Russia's population doubled in the eighteenth century, to 36 million. Most of the country has a harsh climate.",
+     "A law of 1785 let landlords punish harshly any serfs found guilty of crimes or rebellion. By 1800, half of Russia's peasants were serfs of landlords."
+    ],
+    "exits": {
+     "x": {
+      "to": "petersburg",
+      "at": "q",
+      "step": [
+       1,
+       0
+      ],
+      "travel": "Back to Peter's St. Petersburg..."
+     }
+    },
+    "map": [
+     "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+     "T............................................T",
+     "T.*........................................*.T",
+     "T..ggggggggg......................ggggggggg..T",
+     "T..ggggggggg......................ggggggggg..T",
+     "T..ggggggggg....XXXXXXXXXXXXXXX...ggggggggg..T",
+     "T..ggggggggg....XXXXXXXXXXXXXXX...ggggggggg..T",
+     "T...............XXXXXXXXXXXXXXX..............T",
+     "T...............XXXXXXXXXXXXXXX..............T",
+     "T.X..................____..................X.T",
+     "T....................____....................T",
+     "T.........X..........____...........X........T",
+     "T.........X..........____...........X........T",
+     "T....................____....................T",
+     "x____________________________________________T",
+     "x____________________________________________T",
+     "T....................____....................T",
+     "T....................____....................T",
+     "T...................._XXX....................T",
+     "T..ggggggggg.........____.........ggggggggg..T",
+     "T..ggggggggg.........____.........ggggggggg.*T",
+     "T..ggggggggg.........____.........ggggggggg..T",
+     "T..ggggggggg.........____.........ggggggggg..T",
+     "T..ggggggggg.........____.........ggggggggg..T",
+     "T....................____....................T",
+     "T....................__G_....................T",
+     "T.............X......____......X.............T",
+     "T.X..................____..................X.T",
+     "T....................____....................T",
+     "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+    ],
+    "c14": {
+     "decor": [
+      [
+       "c14_bigpalace",
+       23,
+       8
+      ],
+      [
+       "c14_fountain",
+       23,
+       18
+      ],
+      [
+       "c14_statue",
+       10,
+       12
+      ],
+      [
+       "c14_statue",
+       36,
+       12
+      ],
+      [
+       "c14_fir",
+       2,
+       9
+      ],
+      [
+       "c14_fir",
+       43,
+       9
+      ],
+      [
+       "c14_fir",
+       14,
+       26
+      ],
+      [
+       "c14_fir",
+       31,
+       26
+      ],
+      [
+       "c14_fir",
+       2,
+       27
+      ],
+      [
+       "c14_fir",
+       43,
+       27
+      ],
+      [
+       "c14_cage",
+       40,
+       25
+      ]
+     ],
+     "people": [
+      {
+       "name": "Catherine the Great",
+       "sprite": "c14_catherine",
+       "talk": [
+        {
+         "lines": [
+          "I am Catherine. I was born a Prussian princess. I became Orthodox, and in 1762 the palace guard made me empress.",
+          "I read the French philosophers. I wrote an Instruction for my lawmakers. Russia is a European State, it says.",
+          "My guest from France wants to know what kind of ruler I am. Do talk to him."
+         ],
+         "if": [
+          "!cat_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "cat_met"
+          ],
+          "note": "Catherine the Great (r. 1762-1796) was born a Prussian princess and converted to Orthodoxy. She came to power after her husband was killed, put on the throne by the palace guard."
+         }
+        },
+        {
+         "lines": [
+          "You have seen my Russia. Poland divided, the Crimea taken, Alaska claimed.",
+          "And that rift in my garden sits there like a rebellion waiting to happen. Gather your shards and close it."
+         ],
+         "if": [
+          "sort_won",
+          "rad_met",
+          "pug_met",
+          "!court_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "court_done"
+          ],
+          "shards": 1,
+          "note": "Under Catherine, Russia took the Crimea from the Ottomans, claimed Alaska, and with Prussia and Austria divided Poland in 1772, 1793 and 1795, taking the largest share."
+         }
+        },
+        {
+         "lines": [
+          "Speak with my French guest, and with anyone else you like. I have nothing to hide."
+         ],
+         "if": [
+          "!court_done"
+         ]
+        },
+        {
+         "lines": [
+          "Russia is a European State. It says so in my Instruction."
+         ]
+        }
+       ],
+       "id": "catherine",
+       "at": [
+        23,
+        10
+       ]
+      },
+      {
+       "name": "French Philosopher",
+       "sprite": "c14_philosopher",
+       "talk": [
+        {
+         "lines": [
+          "The empress invited me from France. She speaks of reason, and of gentler laws.",
+          "But what does she do? Help me sort what she shows Europe from how she rules."
+         ],
+         "if": [
+          "cat_met",
+          "!sort_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:sort",
+          "note": "Catherine flirted with Enlightenment ideas and set up commissions to discuss new law codes, but she gave nobles new powers over their serfs and made the punishments nobles could decree harsher."
+         }
+        },
+        {
+         "lines": [
+          "An enlightened image, and an iron hand. I shall write that down. Quietly. Take this, my friend."
+         ],
+         "if": [
+          "sort_played",
+          "!sort_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "sort_won"
+          ],
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "I am the empress's guest. Have you met her yet? She is by the palace door."
+         ],
+         "if": [
+          "!cat_met"
+         ]
+        },
+        {
+         "lines": [
+          "She set up commissions to reform the law codes. Their ideas were never put into practice."
+         ]
+        }
+       ],
+       "id": "philosopher",
+       "at": [
+        19,
+        12
+       ]
+      },
+      {
+       "name": "Radishchev",
+       "sprite": "c14_radishchev",
+       "talk": [
+        {
+         "lines": [
+          "I am Radishchev, a noble. I want serfdom ended, and a freer government.",
+          "I have seen peasants barely able to work their own plots. I wrote: Tremble, hard-hearted landlord! On the brow of each of your peasants I see your condemnation.",
+          "The empress's police hound me for it."
+         ],
+         "if": [
+          "!rad_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "rad_met"
+          ],
+          "note": "Radishchev, a noble inspired by Western ideas, urged the abolition of serfdom and more liberal rule. Catherine's police harassed him."
+         }
+        },
+        {
+         "lines": [
+          "After the French Revolution of 1789, the empress shut Russia's doors to seditious writing. Mine among it."
+         ]
+        }
+       ],
+       "id": "radishchev",
+       "at": [
+        7,
+        25
+       ]
+      },
+      {
+       "name": "Emelian Pugachev",
+       "sprite": "c14_pugachev",
+       "talk": [
+        {
+         "lines": [
+          "I am Pugachev, a Cossack chief. I said I was the true tsar, and thousands believed me.",
+          "I promised an end to serfdom, to taxes, and to being dragged into the army. We roamed all over Southern Russia.",
+          "Now they are taking me to Moscow, to be executed in a public square. An example to others."
+         ],
+         "if": [
+          "!pug_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "pug_met"
+          ],
+          "note": "Pugachev, a Cossack chieftain who claimed to be the legitimate tsar, promised an end to serfdom, taxes and conscription in the 1770s. His revolt was crushed, and he was executed in Moscow."
+         }
+        },
+        {
+         "lines": [
+          "The peasants still love the tsar. It is the landlords they hate. Remember that."
+         ]
+        }
+       ],
+       "id": "pugachev",
+       "at": [
+        40,
+        25
+       ]
+      },
+      {
+       "name": "General",
+       "sprite": "c14_general",
+       "talk": [
+        {
+         "lines": [
+          "We beat the Ottomans and took the Crimea, on the Black Sea.",
+          "A soldier must know how one thing leads to another. Can you?"
+         ],
+         "if": [
+          "!gen_quiz"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "cause",
+          "count": 1,
+          "win": {
+           "lines": [
+            "A fine head for strategy. Take this."
+           ],
+           "do": {
+            "set": [
+             "gen_quiz"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "No, no. Think it through and come back."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "The Black Sea! The empress is pleased with her army."
+         ]
+        }
+       ],
+       "id": "general",
+       "at": [
+        30,
+        12
+       ]
+      },
+      {
+       "name": "Envoy to Poland",
+       "sprite": "c14_envoy",
+       "talk": [
+        {
+         "lines": [
+          "In Poland any noble can block a law with his veto. A weak state.",
+          "So Russia, Prussia and Austria divide it among themselves. In 1772, 1793 and 1795.",
+          "Diplomats live by dates. Put these in order for me."
+         ],
+         "if": [
+          "!env_quiz"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "timeline",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Exactly right. Take this for your trouble."
+           ],
+           "do": {
+            "set": [
+             "env_quiz"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Muddled. Try again later."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "By 1795 there is no Poland left on the map."
+         ]
+        }
+       ],
+       "id": "envoy",
+       "at": [
+        14,
+        17
+       ]
+      },
+      {
+       "name": "Explorer",
+       "sprite": "c14_explorer",
+       "talk": [
+        {
+         "lines": [
+          "I am back from across the sea to the east. Russia claims Alaska now. The fur trade pulled us there.",
+          "Some of our explorers sailed down to Northern California. Others went as far as Hawaii."
+         ]
+        }
+       ],
+       "id": "explorer",
+       "at": [
+        33,
+        17
+       ]
+      },
+      {
+       "name": "Courtier",
+       "sprite": "c14_courtier",
+       "talk": [
+        {
+         "lines": [
+          "The empress likes Western art and buildings. Nobles tour the West and send their children there to study."
+         ]
+        }
+       ],
+       "id": "courtier",
+       "at": [
+        28,
+        21
+       ]
+      },
+      {
+       "name": "Lady of the Court",
+       "sprite": "c14_lady",
+       "talk": [
+        {
+         "lines": [
+          "Some landlords speak only French now. Russian is for the servants, they say."
+         ]
+        }
+       ],
+       "id": "lady",
+       "at": [
+        17,
+        22
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

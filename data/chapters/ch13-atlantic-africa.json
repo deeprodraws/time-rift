@@ -1,0 +1,3829 @@
+{
+ "id": "ch13-atlantic-africa",
+ "title": "Chapter 13: Africa and the Atlantic Slave Trade",
+ "boss": {
+  "name": "The Gun and Slave Cycle",
+  "hp": 2400,
+  "sprite": "c13_cycle",
+  "bullets": {
+   "rain": "c13_cowrie",
+   "side": "c13_bar",
+   "aimed": "c13_ball",
+   "fan": "c13_ring"
+  }
+ },
+ "storyMusic": "story",
+ "vocab": [
+  {
+   "term": "Atlantic system",
+   "definition": "Network of trade linking Africa, Europe and the Americas"
+  },
+  {
+   "term": "Factories",
+   "definition": "Portuguese forts and trading posts with resident merchants"
+  },
+  {
+   "term": "El Mina",
+   "definition": "Portuguese fort of 1482 in the gold region, seized by the Dutch"
+  },
+  {
+   "term": "Nzinga Mvemba",
+   "definition": "Christian king of Kongo, also called Alfonso I"
+  },
+  {
+   "term": "Luanda",
+   "definition": "Portuguese post south of Kongo, base of the colony of Angola"
+  },
+  {
+   "term": "Middle Passage",
+   "definition": "The slave voyage from Africa to the Americas"
+  },
+  {
+   "term": "Indies piece",
+   "definition": "Spanish unit of value: one healthy man, others as fractions"
+  },
+  {
+   "term": "Royal African Company",
+   "definition": "English company chartered in the 1660s for the slave trade"
+  },
+  {
+   "term": "Triangular trade",
+   "definition": "Slaves to America, sugar and tobacco to Europe, goods to Africa"
+  },
+  {
+   "term": "Gun and slave cycle",
+   "definition": "Guns won captives, and captives were traded for more guns"
+  },
+  {
+   "term": "Asante",
+   "definition": "Akan empire around Kumasi, the strongest state of the Gold Coast"
+  },
+  {
+   "term": "Osei Tutu",
+   "definition": "Oyoko leader who united the Asante clans"
+  },
+  {
+   "term": "Asantehene",
+   "definition": "Asante ruler: supreme civil and religious leader"
+  },
+  {
+   "term": "Golden stool",
+   "definition": "Symbol of the union of the Asante clans"
+  },
+  {
+   "term": "Kente cloth",
+   "definition": "Asante cloth whose colors and patterns carry meanings"
+  },
+  {
+   "term": "Benin",
+   "definition": "Kingdom famous for bronze casting, with roots in Ife"
+  },
+  {
+   "term": "Dahomey",
+   "definition": "Fon kingdom at Abomey that seized the port of Whydah in 1727"
+  },
+  {
+   "term": "Usman Dan Fodio",
+   "definition": "Fulani scholar whose 1804 jihad created the Sokoto state"
+  },
+  {
+   "term": "Cape Colony",
+   "definition": "Dutch East India Company colony at the Cape, founded 1652"
+  },
+  {
+   "term": "Great Trek",
+   "definition": "Boer move north after Britain abolished slavery in 1834"
+  },
+  {
+   "term": "Shaka",
+   "definition": "Zulu leader who reorganized his forces into regiments"
+  },
+  {
+   "term": "Mfecane",
+   "definition": "Wars of crushing and wandering as Zulu power spread"
+  },
+  {
+   "term": "Saltwater slaves",
+   "definition": "Enslaved people born in Africa"
+  },
+  {
+   "term": "Creole slaves",
+   "definition": "Enslaved people born in the Americas"
+  },
+  {
+   "term": "Manumission",
+   "definition": "The voluntary freeing of slaves"
+  },
+  {
+   "term": "Palmares",
+   "definition": "Kingdom of runaway slaves in Brazil, with five main villages"
+  },
+  {
+   "term": "Maroons",
+   "definition": "Runaway slaves who formed free communities, as in Suriname"
+  },
+  {
+   "term": "Candomble",
+   "definition": "African religious practices in Brazil, mainly Yoruba"
+  },
+  {
+   "term": "Vodun",
+   "definition": "African religious practices of slaves' descendants in Haiti"
+  },
+  {
+   "term": "Obeah",
+   "definition": "African religious practices in the English and French Caribbean"
+  },
+  {
+   "term": "William Wilberforce",
+   "definition": "British leader of the movement that ended the slave trade"
+  },
+  {
+   "term": "Econocide",
+   "definition": "Calling the end of the slave trade economic suicide"
+  }
+ ],
+ "timeline": [
+  {
+   "event": "First slaves taken to Portugal",
+   "year": 1441
+  },
+  {
+   "event": "Portuguese build El Mina",
+   "year": 1482
+  },
+  {
+   "event": "Portuguese reach the Cape",
+   "year": 1487
+  },
+  {
+   "event": "Nzinga Mvemba becomes king",
+   "year": 1507
+  },
+  {
+   "event": "Benin limits the slave trade",
+   "year": 1516
+  },
+  {
+   "event": "Dutch seize El Mina",
+   "year": 1637
+  },
+  {
+   "event": "Cape Colony founded",
+   "year": 1652
+  },
+  {
+   "event": "Zumbi of Palmares killed",
+   "year": 1694
+  },
+  {
+   "event": "Osei Tutu dies",
+   "year": 1717
+  },
+  {
+   "event": "Dahomey seizes Whydah",
+   "year": 1727
+  },
+  {
+   "event": "Equiano is kidnapped",
+   "year": 1756
+  },
+  {
+   "event": "Equiano publishes his book",
+   "year": 1789
+  },
+  {
+   "event": "Haiti becomes independent",
+   "year": 1804
+  },
+  {
+   "event": "Britain ends its slave trade",
+   "year": 1807
+  },
+  {
+   "event": "Shaka is assassinated",
+   "year": 1828
+  },
+  {
+   "event": "Largest revolt in Bahia",
+   "year": 1835
+  },
+  {
+   "event": "Amistad revolt",
+   "year": 1839
+  },
+  {
+   "event": "Baquaqua publishes his life",
+   "year": 1854
+  },
+  {
+   "event": "Brazil abolishes slavery",
+   "year": 1888
+  }
+ ],
+ "regions": [
+  {
+   "term": "El Mina fort",
+   "region": "West Africa"
+  },
+  {
+   "term": "Benin bronzes",
+   "region": "West Africa"
+  },
+  {
+   "term": "Asante golden stool",
+   "region": "West Africa"
+  },
+  {
+   "term": "Dahomey",
+   "region": "West Africa"
+  },
+  {
+   "term": "Sokoto caliphate",
+   "region": "West Africa"
+  },
+  {
+   "term": "Kumasi",
+   "region": "West Africa"
+  },
+  {
+   "term": "Kingdom of Kongo",
+   "region": "Central Africa"
+  },
+  {
+   "term": "Nzinga Mvemba",
+   "region": "Central Africa"
+  },
+  {
+   "term": "Luanda",
+   "region": "Central Africa"
+  },
+  {
+   "term": "Zanzibar cloves",
+   "region": "East Africa"
+  },
+  {
+   "term": "Buganda",
+   "region": "East Africa"
+  },
+  {
+   "term": "Swahili coast",
+   "region": "East Africa"
+  },
+  {
+   "term": "Cape Colony",
+   "region": "Southern Africa"
+  },
+  {
+   "term": "Great Trek",
+   "region": "Southern Africa"
+  },
+  {
+   "term": "Shaka and the Zulu",
+   "region": "Southern Africa"
+  },
+  {
+   "term": "Palmares",
+   "region": "The Americas"
+  },
+  {
+   "term": "Candomble",
+   "region": "The Americas"
+  },
+  {
+   "term": "Suriname Maroons",
+   "region": "The Americas"
+  },
+  {
+   "term": "Vodun",
+   "region": "The Americas"
+  },
+  {
+   "term": "Royal African Company",
+   "region": "Europe"
+  },
+  {
+   "term": "Liverpool slave ships",
+   "region": "Europe"
+  },
+  {
+   "term": "William Wilberforce",
+   "region": "Europe"
+  }
+ ],
+ "causeEffect": [
+  {
+   "cause": "Sugar plantations spread to Madeira and Sao Tome",
+   "effect": "Demand grew for enslaved African workers"
+  },
+  {
+   "cause": "Brazil's plantations developed after 1550",
+   "effect": "The slave trade grew in volume and complexity"
+  },
+  {
+   "cause": "Portugal was not strong enough to force West Africa",
+   "effect": "Forts were built with the consent of local rulers"
+  },
+  {
+   "cause": "Nzinga Mvemba's subjects were being enslaved",
+   "effect": "He tried to end the slave trade and limit Portugal"
+  },
+  {
+   "cause": "Portugal controlled Kongo's trade and contacts",
+   "effect": "Nzinga Mvemba was only partly successful"
+  },
+  {
+   "cause": "The Dutch seized El Mina in 1637",
+   "effect": "The Dutch became major competitors of Portugal"
+  },
+  {
+   "cause": "England wanted slaves for Barbados and Jamaica",
+   "effect": "The Royal African Company was chartered"
+  },
+  {
+   "cause": "Firearms let states conquer their neighbors",
+   "effect": "More captives were sold to buy more guns"
+  },
+  {
+   "cause": "Osei Tutu linked the clans under the golden stool",
+   "effect": "The Asante became one powerful state"
+  },
+  {
+   "cause": "The ruler of Benin limited the slave trade",
+   "effect": "Benin traded mostly pepper, textiles and ivory"
+  },
+  {
+   "cause": "Britain abolished slavery in 1834",
+   "effect": "Boers left on the Great Trek"
+  },
+  {
+   "cause": "Shaka built regiments with short stabbing spears",
+   "effect": "The Zulu set off the Mfecane"
+  },
+  {
+   "cause": "Ex-slaves like Equiano published their stories",
+   "effect": "Public opinion turned against slavery"
+  },
+  {
+   "cause": "Britain abolished its slave trade in 1807",
+   "effect": "The British navy pressed others to stop the trade"
+  }
+ ],
+ "cutscenes": {
+  "intro": [
+   {
+    "bg": "sea",
+    "time": "dawn",
+    "title": "1450 - 1850",
+    "sub": "Africa and the Atlantic",
+    "cam": {
+     "from": [
+      140,
+      100,
+      1.2
+     ],
+     "to": [
+      320,
+      100,
+      1.2
+     ],
+     "dur": 10000
+    },
+    "props": [
+     {
+      "kind": "ship",
+      "x": 300,
+      "id": "ship",
+      "flip": true
+     }
+    ],
+    "lines": [
+     {
+      "text": "Portuguese ships work their way down the coast of Africa. They build forts, trade for gold, ivory and pepper."
+     },
+     {
+      "text": "Soon the Atlantic becomes an inland sea, and the ships begin to carry people. About twelve million, in four hundred years."
+     }
+    ]
+   },
+   {
+    "bg": "court",
+    "time": "gold",
+    "title": "The 1520s",
+    "sub": "The kingdom of Kongo",
+    "cut": "wipe",
+    "cam": {
+     "from": [
+      240,
+      110,
+      1.3
+     ],
+     "to": [
+      240,
+      100,
+      1.1
+     ],
+     "dur": 8000
+    },
+    "actors": [
+     {
+      "sprite": "c13_king",
+      "x": 240,
+      "id": "king"
+     },
+     {
+      "sprite": "c13_advisor",
+      "x": 290,
+      "id": "adv",
+      "flip": true
+     },
+     {
+      "sprite": "c13_guardk",
+      "x": 190,
+      "id": "g"
+     }
+    ],
+    "lines": [
+     {
+      "text": "In Kongo, a Christian king watches his own people being taken away. He decides to fight it."
+     },
+     {
+      "text": "And the trade is tearing at time itself. The heroes fall out of the rift beside his throne.",
+      "do": [
+       {
+        "at": 0,
+        "do": "flash",
+        "color": 13220095
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "outro": [
+   {
+    "bg": "sea",
+    "time": "dusk",
+    "title": "1807 - 1888",
+    "sub": "The end of the trade",
+    "cam": {
+     "from": [
+      240,
+      110,
+      1.3
+     ],
+     "to": [
+      240,
+      104,
+      1.0
+     ],
+     "dur": 9000
+    },
+    "props": [
+     {
+      "kind": "ship",
+      "x": 240,
+      "id": "ship"
+     }
+    ],
+    "lines": [
+     {
+      "text": "Writers like Baquaqua and Equiano, and people who resisted, like those of Palmares, turn opinion against the trade."
+     },
+     {
+      "text": "Britain ends its slave trade in 1807. The last slavery in the Americas ends in Brazil in 1888. The memory remains."
+     }
+    ]
+   },
+   {
+    "bg": "plain",
+    "time": "night",
+    "weather": "stars",
+    "cam": {
+     "from": [
+      240,
+      100,
+      1.1
+     ],
+     "to": [
+      240,
+      90,
+      1.25
+     ],
+     "dur": 4000
+    },
+    "props": [
+     {
+      "kind": "rift",
+      "x": 240,
+      "id": "rift",
+      "y": 82,
+      "open": true
+     }
+    ],
+    "actors": [
+     {
+      "sprite": "hero_knight",
+      "x": 150,
+      "hidden": false
+     },
+     {
+      "sprite": "hero_archer",
+      "x": 210,
+      "hidden": false
+     },
+     {
+      "sprite": "hero_mage",
+      "x": 270,
+      "hidden": false,
+      "flip": true
+     },
+     {
+      "sprite": "hero_healer",
+      "x": 330,
+      "hidden": false,
+      "flip": true
+     }
+    ],
+    "beats": [
+     {
+      "at": 900,
+      "do": "hop",
+      "who": "hero*"
+     },
+     {
+      "at": 1300,
+      "do": "rift",
+      "prop": "rift",
+      "close": true
+     },
+     {
+      "at": 2400,
+      "do": "flash",
+      "color": 13220095
+     }
+    ],
+    "lines": [
+     {
+      "text": "The rift closes. The voices stay with the heroes: Kongo, Benin, Asante, Palmares, and the millions who crossed."
+     }
+    ]
+   }
+  ]
+ },
+ "world": {
+  "name": "Africa and the Atlantic",
+  "start": "kongo",
+  "shardsNeeded": 15,
+  "zoom": 1.5,
+  "music": "caravan",
+  "gateAt": "the clearing south of Palmares",
+  "module": "chapters/ch13/mod.js",
+  "intro": "Find 15 time shards to open the rift. Start with the king of Kongo, just above you. Follow the gold arrow. Press J for your journal.",
+  "quests": [
+   {
+    "id": "kongo",
+    "title": "The King of Kongo",
+    "steps": [
+     {
+      "text": "Meet King Nzinga Mvemba",
+      "done": "king_met",
+      "go": {
+       "area": "kongo",
+       "npc": "king"
+      }
+     },
+     {
+      "text": "Hear 3 voices of the court",
+      "done": "heard>=3",
+      "go": {
+       "area": "kongo",
+       "npc": [
+        "advisor",
+        "missionary",
+        "ambassador",
+        "mother"
+       ]
+      }
+     },
+     {
+      "text": "Get past the guards to the boatman",
+      "done": "msg_sent",
+      "go": {
+       "area": "kongo",
+       "npc": "boatman"
+      }
+     },
+     {
+      "text": "Tell the king what happened",
+      "done": "kongo_done",
+      "go": {
+       "area": "kongo",
+       "npc": "king"
+      }
+     }
+    ]
+   },
+   {
+    "id": "benin",
+    "title": "The Bronzes of Benin",
+    "start": "kongo_done",
+    "steps": [
+     {
+      "text": "Meet the ruler of Benin",
+      "done": "benin_met",
+      "go": {
+       "area": "benin",
+       "npc": "ruler"
+      }
+     },
+     {
+      "text": "Cast 3 plaques at the foundry",
+      "done": "cast_played",
+      "go": {
+       "area": "benin",
+       "npc": "caster"
+      }
+     },
+     {
+      "text": "Show the plaques to the ruler",
+      "done": "benin_done",
+      "go": {
+       "area": "benin",
+       "npc": "ruler"
+      }
+     }
+    ]
+   },
+   {
+    "id": "asante",
+    "title": "The Golden Stool",
+    "start": "benin_done",
+    "steps": [
+     {
+      "text": "Meet Osei Tutu in Kumasi",
+      "done": "osei_met",
+      "go": {
+       "area": "kumasi",
+       "npc": "osei"
+      }
+     },
+     {
+      "text": "Lead 4 clan chiefs to the stool",
+      "done": "clans>=4",
+      "go": {
+       "area": "kumasi",
+       "npc": [
+        "chief1",
+        "chief2",
+        "chief3",
+        "chief4"
+       ]
+      }
+     },
+     {
+      "text": "Tell Osei Tutu the council sits",
+      "done": "council_done",
+      "go": {
+       "area": "kumasi",
+       "npc": "osei"
+      }
+     },
+     {
+      "text": "Weave kente for the asantehene",
+      "done": "kente_played",
+      "go": {
+       "area": "kumasi",
+       "npc": "weaver"
+      }
+     },
+     {
+      "text": "Show the kente to Osei Tutu",
+      "done": "kumasi_done",
+      "go": {
+       "area": "kumasi",
+       "npc": "osei"
+      }
+     }
+    ]
+   },
+   {
+    "id": "coast",
+    "title": "Voices on the Coast",
+    "start": "kumasi_done",
+    "steps": [
+     {
+      "text": "Find the voice at El Mina fort",
+      "done": "baq_met",
+      "go": {
+       "area": "elmina",
+       "npc": "baquaqua"
+      }
+     },
+     {
+      "text": "Mark the map of the Atlantic trade",
+      "done": "baq_told",
+      "go": {
+       "area": "elmina",
+       "npc": "baquaqua"
+      }
+     },
+     {
+      "text": "Listen to the second voice",
+      "done": "equiano_heard",
+      "go": {
+       "area": "elmina",
+       "npc": "equiano"
+      }
+     }
+    ]
+   },
+   {
+    "id": "palmares",
+    "title": "Palmares",
+    "start": "equiano_heard",
+    "steps": [
+     {
+      "text": "Cross the ocean and meet Zumbi",
+      "done": "zumbi_met",
+      "go": {
+       "area": "palmares",
+       "npc": "zumbi"
+      }
+     },
+     {
+      "text": "Defend the five villages",
+      "done": "defend_played",
+      "go": {
+       "area": "palmares",
+       "npc": "zumbi"
+      }
+     },
+     {
+      "text": "Talk to Zumbi",
+      "done": "palmares_done",
+      "go": {
+       "area": "palmares",
+       "npc": "zumbi"
+      }
+     }
+    ]
+   },
+   {
+    "id": "rift",
+    "title": "Close the Rift",
+    "start": "kongo_done",
+    "steps": [
+     {
+      "text": "Collect 15 time shards",
+      "done": "shards>=15",
+      "go": {
+       "shards": true
+      }
+     },
+     {
+      "text": "Enter the rift at Palmares",
+      "done": "never",
+      "go": {
+       "area": "palmares",
+       "npc": "gate"
+      }
+     }
+    ]
+   }
+  ],
+  "areas": {
+   "kongo": {
+    "name": "The court of Kongo, 1520s",
+    "sub": "South of the Zaire River",
+    "birds": {
+     "sprite": "gull",
+     "n": 2
+    },
+    "ambient": "leaves",
+    "scrolls": [
+     "Beginning in the sixteenth century the Atlantic Ocean became an \"inland sea\" linking Africa, Europe and the Americas. Before 1800, at least twice as many Africans as Europeans crossed it.",
+     "Portuguese ships pushed down the west African coast and reached the Cape of Good Hope in 1487.",
+     "The Portuguese set up a trading post at Luanda, south of Kongo. A settlement founded there in the 1570s became the base of their colony of Angola."
+    ],
+    "exits": {
+     "q": {
+      "to": "benin",
+      "at": "x",
+      "name": "Road to Benin",
+      "if": [
+       "kongo_done"
+      ],
+      "locked": "The king of Kongo still needs your help.",
+      "travel": "North along the coast...\n\nThe rift slips back a few years. Benin City, 1516."
+     }
+    },
+    "map": [
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XX........................................XX",
+     "XX......................................*.XX",
+     "XX..............XXXXXXXXXXXXX.............XX",
+     "XX...XXXXXXX....XXXXXXXXXXXXX.............XX",
+     "XX...XXXXXXX....XXXXXXXXXXXXX.............XX",
+     "XX...XXXXXXX....XXXXXXXXXXXXX...XXXXX.....XX",
+     "XX...XXXXXXX....XXXXXXXXXXXXX...XXXXXXXXX.XX",
+     "XX...................,,,......X.....XXXXX.XX",
+     "XX...................,,,..................XX",
+     "XX...................,@,..................XX",
+     "XX,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,q",
+     "XX,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,q",
+     "XX...................,,,..................XX",
+     "XX...................,,,..................XX",
+     "XX.XXXXX............X,,,...........XXXXX..XX",
+     "XX.XXXXX.............,,,*..........XXXXX..XX",
+     "XX...........X.......,,,..................XX",
+     "XX.....X.............,,,..X.......X.......XX",
+     "XX...............X...,,,................X.XX",
+     "XX.*.................,,,......X...........XX",
+     "XX:::::::vvv::::::::::::::::::::::::::::::XX",
+     "XX:::::::vvv:::::::::::::::XXX::::::::::::XX",
+     "~~~~~~~~~vvv~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    ],
+    "c13": {
+     "guards": [
+      {
+       "path": [
+        [
+         4,
+         19
+        ],
+        [
+         24,
+         19
+        ]
+       ],
+       "speed": 20
+      },
+      {
+       "path": [
+        [
+         22,
+         21
+        ],
+        [
+         40,
+         21
+        ]
+       ],
+       "speed": 24
+      },
+      {
+       "path": [
+        [
+         32,
+         15
+        ],
+        [
+         32,
+         21
+        ]
+       ],
+       "speed": 18
+      }
+     ],
+     "safe": [
+      22,
+      13
+     ],
+     "decor": [
+      [
+       "c13_tree",
+       2,
+       1
+      ],
+      [
+       "c13_tree",
+       6,
+       1
+      ],
+      [
+       "c13_tree",
+       10,
+       1
+      ],
+      [
+       "c13_tree",
+       14,
+       1
+      ],
+      [
+       "c13_tree",
+       18,
+       1
+      ],
+      [
+       "c13_tree",
+       22,
+       1
+      ],
+      [
+       "c13_tree",
+       26,
+       1
+      ],
+      [
+       "c13_tree",
+       30,
+       1
+      ],
+      [
+       "c13_tree",
+       34,
+       1
+      ],
+      [
+       "c13_tree",
+       38,
+       1
+      ],
+      [
+       "c13_tree",
+       42,
+       1
+      ],
+      [
+       "c13_tree",
+       1,
+       5
+      ],
+      [
+       "c13_tree",
+       42,
+       5
+      ],
+      [
+       "c13_tree",
+       1,
+       9
+      ],
+      [
+       "c13_tree",
+       42,
+       9
+      ],
+      [
+       "c13_tree",
+       1,
+       17
+      ],
+      [
+       "c13_tree",
+       42,
+       17
+      ],
+      [
+       "c13_tree",
+       1,
+       21
+      ],
+      [
+       "c13_tree",
+       42,
+       21
+      ],
+      [
+       "c13_tree",
+       1,
+       25
+      ],
+      [
+       "c13_tree",
+       42,
+       25
+      ],
+      [
+       "c13_tree",
+       1,
+       29
+      ],
+      [
+       "c13_tree",
+       42,
+       29
+      ],
+      [
+       "c13_palace",
+       22,
+       8
+      ],
+      [
+       "c13_church",
+       8,
+       8
+      ],
+      [
+       "c13_hut",
+       34,
+       8
+      ],
+      [
+       "c13_hut",
+       38,
+       9
+      ],
+      [
+       "c13_hut",
+       5,
+       17
+      ],
+      [
+       "c13_hut",
+       37,
+       17
+      ],
+      [
+       "c13_granary",
+       30,
+       9
+      ],
+      [
+       "c13_bush",
+       7,
+       19
+      ],
+      [
+       "c13_bush",
+       13,
+       18
+      ],
+      [
+       "c13_bush",
+       17,
+       20
+      ],
+      [
+       "c13_bush",
+       26,
+       19
+      ],
+      [
+       "c13_bush",
+       30,
+       21
+      ],
+      [
+       "c13_bush",
+       34,
+       19
+      ],
+      [
+       "c13_bush",
+       40,
+       20
+      ],
+      [
+       "c13_bush",
+       20,
+       16
+      ],
+      [
+       "c13_crates",
+       28,
+       23
+      ],
+      [
+       "c13_canoe",
+       10,
+       26
+      ],
+      [
+       "c13_ship",
+       33,
+       28
+      ],
+      [
+       "c13_tree",
+       1,
+       13
+      ]
+     ],
+     "people": [
+      {
+       "name": "King Nzinga Mvemba",
+       "sprite": "c13_king",
+       "talk": [
+        {
+         "lines": [
+          "Welcome to Kongo, travelers. I am Nzinga Mvemba. Since 1507 I have ruled this kingdom, south of the Zaire River.",
+          "I was baptized and took the name Alfonso I. With Portuguese advisors and missionaries I brought my whole kingdom to Christianity.",
+          "Portugal and Kongo exchange ambassadors, and for now we deal with each other with a certain equality. But something is wrong. Speak with my court."
+         ],
+         "if": [
+          "!king_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "king_met"
+          ],
+          "note": "Nzinga Mvemba ruled Kongo from 1507 to 1543. He became a Christian, took the title Alfonso I, and with Portuguese advisors and missionaries brought his whole kingdom to Christianity."
+         }
+        },
+        {
+         "lines": [
+          "So you have heard it too. My own subjects are being taken and enslaved.",
+          "I will try to end the slave trade and limit what the Portuguese may do in Kongo. Carry this message to my boatman at the river.",
+          "Stay out of sight of the Portuguese guards on the bank. Their king does not want my words to travel without him."
+         ],
+         "if": [
+          "heard>=3",
+          "!msg_carry",
+          "!msg_sent"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "msg_carry"
+          ],
+          "note": "The enslavement of his subjects led Nzinga Mvemba to try to end the slave trade and limit Portuguese activities in Kongo."
+         }
+        },
+        {
+         "lines": [
+          "The boatman waits at the landing stage on the river. Keep to the bushes, away from the guards."
+         ],
+         "if": [
+          "msg_carry"
+         ]
+        },
+        {
+         "lines": [
+          "It reached the river? Good. But the Portuguese control our trade, and every ship that carries our words to the outside world.",
+          "So I will only partly succeed. Remember Kongo, travelers. Remember that we tried. And take these. They fell from the sky the day you came."
+         ],
+         "if": [
+          "msg_sent",
+          "!kongo_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "kongo_done"
+          ],
+          "shards": 2,
+          "fx": true,
+          "note": "Nzinga Mvemba was only partially successful, because Portugal controlled Kongo's ability to communicate with the outside world and dominated its trade."
+         }
+        },
+        {
+         "lines": [
+          "Listen to my advisor, the missionary, my ambassador and the mothers of my towns. Then come back."
+         ],
+         "if": [
+          "king_met",
+          "!kongo_done"
+         ]
+        },
+        {
+         "lines": [
+          "The rift is pulling at time all along this coast. Follow it east, to Benin. Its ruler has made a choice of his own."
+         ]
+        }
+       ],
+       "id": "king",
+       "at": [
+        22,
+        10
+       ]
+      },
+      {
+       "name": "Portuguese advisor",
+       "sprite": "c13_advisor",
+       "talk": [
+        {
+         "lines": [
+          "I advise the king for Portugal. We built forts and trading posts along the coast. We call them factories.",
+          "Our ships also need workers for the sugar plantations on the islands of Madeira and Sao Tome. So the slave trade grows, even here."
+         ],
+         "if": [
+          "king_met",
+          "!heard_advisor"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "heard_advisor"
+          ],
+          "add": {
+           "heard": 1
+          },
+          "note": "The Portuguese built factories along the African coast: forts and trading posts with resident merchants. Sugar plantations on Madeira, the Canaries and Sao Tome demanded many workers."
+         }
+        },
+        {
+         "lines": [
+          "The king wants Kongo to look like a European kingdom. Churches, titles, letters to Lisbon. It is a strange thing to watch."
+         ]
+        }
+       ],
+       "id": "advisor",
+       "at": [
+        27,
+        10
+       ]
+      },
+      {
+       "name": "Missionary",
+       "sprite": "c13_missionary",
+       "talk": [
+        {
+         "lines": [
+          "We came to convert the rulers of Benin, of Kongo and of other African kingdoms. In Kongo, members of the royal family were converted first.",
+          "But some of the same ships that bring priests take Kongo's people away. The king sees it, and so do I."
+         ],
+         "if": [
+          "king_met",
+          "!heard_missionary"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "heard_missionary"
+          ],
+          "add": {
+           "heard": 1
+          },
+          "note": "Missionaries tried to convert the rulers of Benin, Kongo and other African kingdoms. Their major success was in Kongo, where members of the royal family were converted."
+         }
+        },
+        {
+         "lines": [
+          "The church is the newest building in the royal town. The king wants one in every town."
+         ]
+        }
+       ],
+       "id": "missionary",
+       "at": [
+        9,
+        10
+       ]
+      },
+      {
+       "name": "Kongo ambassador",
+       "sprite": "c13_ambassador",
+       "talk": [
+        {
+         "lines": [
+          "I have been to Lisbon as the king's ambassador. They sent their own to us. For now we meet each other almost as equals.",
+          "But to sail anywhere, I need a Portuguese ship. Our words reach the world only if Portugal carries them."
+         ],
+         "if": [
+          "king_met",
+          "!heard_ambassador"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "heard_ambassador"
+          ],
+          "add": {
+           "heard": 1
+          },
+          "note": "Portugal and Kongo exchanged ambassadors and at first dealt with each other with a certain equality."
+         }
+        },
+        {
+         "lines": [
+          "You were with the king. Let me see how much you understood about this coast."
+         ],
+         "if": [
+          "heard_ambassador",
+          "!amb_quiz"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "vocab",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Well done. Take this glowing stone. It washed up at the landing stage."
+           ],
+           "do": {
+            "set": [
+             "amb_quiz"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Not quite. Ask me again when you have thought it over."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "South of us the Portuguese have a trading post at Luanda. In time it will become their colony of Angola."
+         ]
+        }
+       ],
+       "id": "ambassador",
+       "at": [
+        17,
+        10
+       ]
+      },
+      {
+       "name": "Mother from the river towns",
+       "sprite": "c13_mother",
+       "talk": [
+        {
+         "lines": [
+          "My son went to trade at the river and did not come home. He was taken and sold to a ship.",
+          "The king's own subjects are being enslaved. Please, tell him so."
+         ],
+         "if": [
+          "king_met",
+          "!heard_mother"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "heard_mother"
+          ],
+          "add": {
+           "heard": 1
+          },
+          "note": "In Kongo the enslavement of the king's own subjects turned Nzinga Mvemba against the slave trade."
+         }
+        },
+        {
+         "lines": [
+          "The king listened. That is something. Thank you for carrying his word."
+         ],
+         "if": [
+          "msg_sent"
+         ]
+        },
+        {
+         "lines": [
+          "I wait by the road every day."
+         ]
+        }
+       ],
+       "id": "mother",
+       "at": [
+        40,
+        14
+       ]
+      },
+      {
+       "name": "Kongo boatman",
+       "sprite": "c13_boatman",
+       "talk": [
+        {
+         "lines": [
+          "The king's message? You got past the guards. I will take it downriver myself, as far as my canoe can go.",
+          "Past that, only Portuguese ships sail. We will see whose hands it ends up in."
+         ],
+         "if": [
+          "msg_carry"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "msg_sent"
+          ],
+          "clear": [
+           "msg_carry"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "It is on its way. Go and tell the king."
+         ],
+         "if": [
+          "msg_sent",
+          "!kongo_done"
+         ]
+        },
+        {
+         "lines": [
+          "The river is wide here. The big ship belongs to the Portuguese captain."
+         ]
+        }
+       ],
+       "id": "boatman",
+       "at": [
+        10,
+        22
+       ]
+      },
+      {
+       "name": "Portuguese captain",
+       "sprite": "c13_captain",
+       "talk": [
+        {
+         "lines": [
+          "Every message from this king to the world goes on my ship, or on another ship of Portugal. That is how we like it."
+         ],
+         "if": [
+          "msg_carry"
+         ]
+        },
+        {
+         "lines": [
+          "We trade for ivory, pepper, animal skins and gold. And more and more, for people.",
+          "The plantations of Brazil will want many more. You will see."
+         ]
+        }
+       ],
+       "id": "captain",
+       "at": [
+        33,
+        22
+       ]
+      },
+      {
+       "name": "Court drummer",
+       "sprite": "c13_drummer",
+       "talk": [
+        {
+         "lines": [
+          "The king holds court here every day. Merchants, priests, ambassadors. Kongo is a great kingdom."
+         ]
+        }
+       ],
+       "id": "drummer",
+       "at": [
+        14,
+        10
+       ]
+      },
+      {
+       "name": "Child",
+       "sprite": "c13_child",
+       "talk": [
+        {
+         "lines": [
+          "The guards walk up and down the river bank all day. They cannot see through the bushes, though!"
+         ]
+        }
+       ],
+       "id": "child",
+       "at": [
+        31,
+        15
+       ]
+      },
+      {
+       "name": "Farmer",
+       "sprite": "c13_farmer",
+       "talk": [
+        {
+         "lines": [
+          "The Portuguese came along the coast and then up our river. At first they came only to trade."
+         ]
+        }
+       ],
+       "id": "farmer",
+       "at": [
+        5,
+        13
+       ]
+      },
+      {
+       "name": "Royal guard",
+       "sprite": "c13_guardk",
+       "talk": [
+        {
+         "lines": [
+          "I guard the king's house. The men on the river bank are not ours. They are Portugal's."
+         ]
+        }
+       ],
+       "id": "guard_k",
+       "at": [
+        25,
+        14
+       ]
+      }
+     ]
+    }
+   },
+   "benin": {
+    "name": "Benin City, 1516",
+    "sub": "A kingdom at the height of its power",
+    "ambient": "dust",
+    "scrolls": [
+     "The Portuguese were not powerful enough to force their will on the larger West African states. Most of their forts were built with the consent of local rulers.",
+     "The slave trade grew after 1550 as Brazil's plantations developed. By 1600 it was the main trade on the African coast.",
+     "In the 1720s King Agaja of Dahomey, a kingdom of the Fon people centered at Abomey, seized the port of Whydah. His armies included a regiment of women."
+    ],
+    "exits": {
+     "x": {
+      "to": "kongo",
+      "at": "q",
+      "name": "Road to Kongo",
+      "travel": "South along the coast...\n\nKongo, the 1520s."
+     },
+     "q": {
+      "to": "kumasi",
+      "at": "x",
+      "name": "Road to Kumasi",
+      "if": [
+       "benin_done"
+      ],
+      "locked": "The ruler of Benin has asked something of you first.",
+      "travel": "West, into the forests of the Gold Coast...\n\nThe rift carries you forward almost two hundred years. Kumasi, about 1700."
+     }
+    },
+    "map": [
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XX,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,XX",
+     "XX,,,,,,,,,,,,,XXXXXXXXXXXXXXX,,,,,,,,,,*,XX",
+     "XX,,,,,,,,,,,,,XXXXXXXXXXXXXXX,,,,,,,,,,,,XX",
+     "XX,,,,,,,,,,,,,XXXXXXXXXXXXXXX,,,,,,,,,,,,XX",
+     "XX,,,,,,,,,,,,,XXXXXXXXXXXXXXX,,,,,,,,,,,,XX",
+     "XX,,XXXXXXXXX,,XXXXXXXXXXXXXXX,,,,,,,,,,,,XX",
+     "XX,,XXXXXXXXX,,XXXXXXXXXXXXXXX,,,,,,,,,,,,XX",
+     "XX,,XXXXXXXXX,,,,,,_______,,,,,,,,,,,,,,,,XX",
+     "XX,,XXXXXXXXX,,XXX,_______,,,,,,,,,,,,,,,,XX",
+     "XX,,,,,,,,,,,,,,,,,_______,,,,,,,,,,,,,,,,XX",
+     "XX,,X,,,,,,,,,,,,,,_______,,,,XXX,XXX,XXX,XX",
+     "XX,,,,,,,,,,,,,,,,,_______,,,,,,,,,,,,,,,,XX",
+     "XX,,,,,,,,,,,,,,,,,_______,,,,,,,,,,,,,,,,XX",
+     "x,,,,,,,,,,,,,,,,,,_______,,,,,,,,,,,,,,,,,q",
+     "x,,@,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,q",
+     "XX,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,XX",
+     "XX,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,XX",
+     "XX,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,XX",
+     "XX,.........,,,,,,,,,,,,,,X,,,,,,,,,,,,,,,XX",
+     "XX,.........,,,,,,,,,,,,,,,,,,..........,,XX",
+     "XX,...X.....,,,,,,,,,,,,,,,,,,..........,,XX",
+     "XX,.........,,,........,,,,,,,....X.....,,XX",
+     "XX,.........,,,...X....,,,,,,,..........,,XX",
+     "XX,*........,,,.......*,,,,,,,..........,,XX",
+     "XX,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,XX",
+     "XX,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,XX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+    ],
+    "c13": {
+     "cast": true,
+     "decor": [
+      [
+       "c13_tree",
+       2,
+       1
+      ],
+      [
+       "c13_tree",
+       6,
+       1
+      ],
+      [
+       "c13_tree",
+       10,
+       1
+      ],
+      [
+       "c13_tree",
+       14,
+       1
+      ],
+      [
+       "c13_tree",
+       18,
+       1
+      ],
+      [
+       "c13_tree",
+       22,
+       1
+      ],
+      [
+       "c13_tree",
+       26,
+       1
+      ],
+      [
+       "c13_tree",
+       30,
+       1
+      ],
+      [
+       "c13_tree",
+       34,
+       1
+      ],
+      [
+       "c13_tree",
+       38,
+       1
+      ],
+      [
+       "c13_tree",
+       42,
+       1
+      ],
+      [
+       "c13_tree",
+       3,
+       29
+      ],
+      [
+       "c13_tree",
+       7,
+       29
+      ],
+      [
+       "c13_tree",
+       11,
+       29
+      ],
+      [
+       "c13_tree",
+       15,
+       29
+      ],
+      [
+       "c13_tree",
+       19,
+       29
+      ],
+      [
+       "c13_tree",
+       23,
+       29
+      ],
+      [
+       "c13_tree",
+       27,
+       29
+      ],
+      [
+       "c13_tree",
+       31,
+       29
+      ],
+      [
+       "c13_tree",
+       35,
+       29
+      ],
+      [
+       "c13_tree",
+       39,
+       29
+      ],
+      [
+       "c13_tree",
+       1,
+       5
+      ],
+      [
+       "c13_tree",
+       42,
+       5
+      ],
+      [
+       "c13_tree",
+       1,
+       9
+      ],
+      [
+       "c13_tree",
+       42,
+       9
+      ],
+      [
+       "c13_tree",
+       1,
+       13
+      ],
+      [
+       "c13_tree",
+       42,
+       13
+      ],
+      [
+       "c13_tree",
+       1,
+       21
+      ],
+      [
+       "c13_tree",
+       42,
+       21
+      ],
+      [
+       "c13_tree",
+       1,
+       25
+      ],
+      [
+       "c13_tree",
+       42,
+       25
+      ],
+      [
+       "c13_beninpalace",
+       22,
+       8
+      ],
+      [
+       "c13_foundry",
+       8,
+       10
+      ],
+      [
+       "c13_stall_pepper",
+       31,
+       12
+      ],
+      [
+       "c13_stall_cloth",
+       35,
+       12
+      ],
+      [
+       "c13_stall_ivory",
+       39,
+       12
+      ],
+      [
+       "c13_bronzes",
+       16,
+       10
+      ],
+      [
+       "c13_pots",
+       4,
+       12
+      ],
+      [
+       "c13_tree",
+       6,
+       22
+      ],
+      [
+       "c13_tree",
+       34,
+       23
+      ],
+      [
+       "c13_tree",
+       18,
+       24
+      ],
+      [
+       "c13_tree",
+       26,
+       20
+      ]
+     ],
+     "people": [
+      {
+       "name": "Ruler of Benin",
+       "sprite": "c13_ruler",
+       "talk": [
+        {
+         "lines": [
+          "You come from Kongo? Then you know what the slave trade does to a kingdom.",
+          "Benin is at the height of its power. The Portuguese were impressed by my court, and they want to trade.",
+          "So this year, 1516, I limit the slave trade from Benin. Trade with Europeans goes through me, and it is in pepper, textiles and ivory.",
+          "Go to my bronze casters. Make me plaques for the palace that show what has come to our shores."
+         ],
+         "if": [
+          "!benin_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "benin_met"
+          ],
+          "note": "As early as 1516 the ruler of Benin limited the slave trade. For a long time most trade with Europeans was controlled directly by the king and was in pepper, textiles and ivory rather than slaves."
+         }
+        },
+        {
+         "lines": [
+          "The casters work at the foundry, on the west side of the city."
+         ],
+         "if": [
+          "benin_met",
+          "!cast_played"
+         ]
+        },
+        {
+         "lines": [
+          "A Portuguese soldier, in bronze, on the walls of my palace. And a trader, and your own ruler beside them.",
+          "These newcomers are in our art now. Take these, and carry on east, to the Gold Coast, where a new power is rising."
+         ],
+         "if": [
+          "cast_played",
+          "!benin_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "benin_done"
+          ],
+          "shards": 2,
+          "fx": true,
+          "note": "Images of Portuguese soldiers and traders began to appear in the bronzes of Benin and the carved ivory sculptures of other African peoples."
+         }
+        },
+        {
+         "lines": [
+          "Later rulers may give in to European pressure and the wishes of the nobles. But Benin will never make the slave trade its main source of wealth."
+         ]
+        }
+       ],
+       "id": "ruler",
+       "at": [
+        22,
+        10
+       ]
+      },
+      {
+       "name": "Master bronze caster",
+       "sprite": "c13_caster",
+       "talk": [
+        {
+         "lines": [
+          "The ruler wants plaques? Then you will pour the bronze yourself. Our guild trains for years, but you can try.",
+          "Pour until the mould is full to the line, and no further. Three plaques."
+         ],
+         "if": [
+          "benin_met",
+          "!cast_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:cast"
+         }
+        },
+        {
+         "lines": [
+          "Fine work. Take the plaques to the ruler."
+         ],
+         "if": [
+          "cast_played",
+          "!benin_done"
+         ]
+        },
+        {
+         "lines": [
+          "Our guild of casters works for the royal court. The best artisans always do."
+         ]
+        }
+       ],
+       "id": "caster",
+       "at": [
+        8,
+        12
+       ]
+      },
+      {
+       "name": "Bronze caster",
+       "sprite": "c13_caster2",
+       "talk": [
+        {
+         "lines": [
+          "Benin is famous for casting bronze. The ruler honors his family with our work, and it shows his authority."
+         ]
+        }
+       ],
+       "id": "caster2",
+       "at": [
+        12,
+        12
+       ]
+      },
+      {
+       "name": "Portuguese trader",
+       "sprite": "c13_trader",
+       "talk": [
+        {
+         "lines": [
+          "The king here is powerful, and his court is magnificent. We cannot force anything on him.",
+          "So we trade on his terms. Pepper, cloth and ivory."
+         ],
+         "if": [
+          "!benin_met"
+         ]
+        },
+        {
+         "lines": [
+          "A traveler with an interest in history? Let us see if you have your dates straight."
+         ],
+         "if": [
+          "benin_met",
+          "!trader_quiz"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "timeline",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Very good. Here, I found this strange stone on the road."
+           ],
+           "do": {
+            "set": [
+             "trader_quiz"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Ha. No. Come back and try again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Our ships reached the Cape of Good Hope in 1487. Since then, the whole coast has opened up."
+         ]
+        }
+       ],
+       "id": "trader",
+       "at": [
+        27,
+        11
+       ]
+      },
+      {
+       "name": "Portuguese soldier",
+       "sprite": "c13_soldier",
+       "talk": [
+        {
+         "lines": [
+          "The casters keep staring at me and my helmet. They say I will end up in bronze."
+         ]
+        }
+       ],
+       "id": "soldier",
+       "at": [
+        18,
+        13
+       ]
+      },
+      {
+       "name": "Pepper seller",
+       "sprite": "c13_seller1",
+       "talk": [
+        {
+         "lines": [
+          "Pepper for the Portuguese. They pay well, and the king takes his share."
+         ]
+        }
+       ],
+       "id": "pepper",
+       "at": [
+        31,
+        14
+       ]
+      },
+      {
+       "name": "Cloth seller",
+       "sprite": "c13_seller2",
+       "talk": [
+        {
+         "lines": [
+          "Textiles from our looms. The Europeans buy cloth here, not only gold and ivory."
+         ]
+        }
+       ],
+       "id": "cloth",
+       "at": [
+        35,
+        14
+       ]
+      },
+      {
+       "name": "Ivory carver",
+       "sprite": "c13_carver",
+       "talk": [
+        {
+         "lines": [
+          "I carve ivory. Lately the Portuguese order saltcellars, little containers with Portuguese soldiers carved round the base.",
+          "Things like this show two cultures meeting. The ruler gets my best pieces, of course."
+         ],
+         "do": {
+          "note": "West African craftsmen carved ivory saltcellars with Portuguese soldiers on them, objects that show the contact of European and African cultures."
+         }
+        }
+       ],
+       "id": "ivory",
+       "at": [
+        39,
+        14
+       ]
+      },
+      {
+       "name": "Elder of the city",
+       "sprite": "c13_elder",
+       "talk": [
+        {
+         "lines": [
+          "Benin traces its beginnings to the city of Ife, and to the Yoruba peoples who are our neighbors.",
+          "But Benin became a kingdom of its own, with its own way of ruling and its own art."
+         ],
+         "do": {
+          "note": "Benin traced its origins to the city of Ife and to the Yoruba peoples, but became a separate kingdom with its own political and artistic traditions, especially bronze casting."
+         }
+        }
+       ],
+       "id": "elder",
+       "at": [
+        13,
+        18
+       ]
+      },
+      {
+       "name": "Missionary",
+       "sprite": "c13_missionary",
+       "talk": [
+        {
+         "lines": [
+          "I came to convert the ruler of Benin, as my brothers did in Kongo. He listens politely. That is all."
+         ]
+        }
+       ],
+       "id": "missionary_b",
+       "at": [
+        27,
+        17
+       ]
+      },
+      {
+       "name": "Courtier",
+       "sprite": "c13_courtier",
+       "talk": [
+        {
+         "lines": [
+          "The ruler surrounds himself with ritual and splendor. It reminds everyone who holds power here."
+         ]
+        }
+       ],
+       "id": "courtier",
+       "at": [
+        25,
+        9
+       ]
+      },
+      {
+       "name": "Foundry worker",
+       "sprite": "c13_worker",
+       "talk": [
+        {
+         "lines": [
+          "We melt the metal in that furnace. Hot work, all day long."
+         ]
+        }
+       ],
+       "id": "servant",
+       "at": [
+        4,
+        18
+       ]
+      }
+     ]
+    }
+   },
+   "kumasi": {
+    "name": "Kumasi, about 1700",
+    "sub": "Land of gold and kola nuts",
+    "birds": {
+     "sprite": "gull",
+     "n": 1
+    },
+    "ambient": "leaves",
+    "scrolls": [
+     "Some historians speak of a gun and slave cycle: firearms let states expand over their neighbors, producing captives who were traded for more guns.",
+     "Despite the protests of legal scholars like Ahmad Baba of Timbuktu (1556-1627) against enslaving Muslims, many Sudanic states enslaved both pagan and Muslim captives.",
+     "In the Yoruba state of Oyo, a governing council shared power with the ruler. Oyo's cavalry and archers made it strong."
+    ],
+    "exits": {
+     "x": {
+      "to": "benin",
+      "at": "q",
+      "name": "Road to Benin",
+      "travel": "Back east...\n\nBenin City, 1516."
+     },
+     "q": {
+      "to": "elmina",
+      "at": "x",
+      "name": "Road to the coast",
+      "if": [
+       "kumasi_done"
+      ],
+      "locked": "Osei Tutu has not finished with you yet.",
+      "travel": "South to the sea...\n\nEl Mina fort, on the Gold Coast. The 1700s."
+     }
+    },
+    "map": [
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XX...................,,,..................XX",
+     "XX.*.................,,,..................XX",
+     "XX..........XXXXXXX..,,,...XXXXXXX........XX",
+     "XX...XXXXXXXXXXXXXX..,,,...XXXXXXXXXXXXXX.XX",
+     "XX...XXXXXXXXXXXXXX..,,,...XXXXXXXXXXXXXX.XX",
+     "XX...XXXXXXX.........,,,..........XXXXXXX.XX",
+     "XX...................,,,..................XX",
+     "XX..............,,,,,,,,,,,,,.............XX",
+     "XX..X...........,,,,,,,,,,,,,.............XX",
+     "XX..............,,,,,XXX,,,,,.............XX",
+     "XX..............,,,,,,,,,,,,,.............XX",
+     "XX..............,,,,,,,,,,,,,...X.........XX",
+     "XX..............,,,,,,,,,,,,,.............XX",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,q",
+     "x,,@,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,q",
+     "XX..............,,,,,,,,,,,,,.............XX",
+     "XX..............,,,,,,,,,,,,,.............XX",
+     "XX..............XXX.......XXX.XXX.........XX",
+     "XX..XXXXXXX.......................XXXXXXX.XX",
+     "XX..XXXXXXX.......................XXXXXXX.XX",
+     "XX..XXXXXXX.XXX...................XXXXXXX.XX",
+     "XX....................X...................XX",
+     "XX........................................XX",
+     "XX........................................XX",
+     "XX...........................X............XX",
+     "XX..................*....................*XX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+    ],
+    "c13": {
+     "stool": [
+      22,
+      13
+     ],
+     "decor": [
+      [
+       "c13_tree",
+       2,
+       1
+      ],
+      [
+       "c13_tree",
+       6,
+       1
+      ],
+      [
+       "c13_tree",
+       10,
+       1
+      ],
+      [
+       "c13_tree",
+       14,
+       1
+      ],
+      [
+       "c13_tree",
+       18,
+       1
+      ],
+      [
+       "c13_tree",
+       22,
+       1
+      ],
+      [
+       "c13_tree",
+       26,
+       1
+      ],
+      [
+       "c13_tree",
+       30,
+       1
+      ],
+      [
+       "c13_tree",
+       34,
+       1
+      ],
+      [
+       "c13_tree",
+       38,
+       1
+      ],
+      [
+       "c13_tree",
+       42,
+       1
+      ],
+      [
+       "c13_tree",
+       3,
+       29
+      ],
+      [
+       "c13_tree",
+       7,
+       29
+      ],
+      [
+       "c13_tree",
+       11,
+       29
+      ],
+      [
+       "c13_tree",
+       15,
+       29
+      ],
+      [
+       "c13_tree",
+       19,
+       29
+      ],
+      [
+       "c13_tree",
+       23,
+       29
+      ],
+      [
+       "c13_tree",
+       27,
+       29
+      ],
+      [
+       "c13_tree",
+       31,
+       29
+      ],
+      [
+       "c13_tree",
+       35,
+       29
+      ],
+      [
+       "c13_tree",
+       39,
+       29
+      ],
+      [
+       "c13_tree",
+       1,
+       5
+      ],
+      [
+       "c13_tree",
+       42,
+       5
+      ],
+      [
+       "c13_tree",
+       1,
+       9
+      ],
+      [
+       "c13_tree",
+       42,
+       9
+      ],
+      [
+       "c13_tree",
+       1,
+       13
+      ],
+      [
+       "c13_tree",
+       42,
+       13
+      ],
+      [
+       "c13_tree",
+       1,
+       21
+      ],
+      [
+       "c13_tree",
+       42,
+       21
+      ],
+      [
+       "c13_tree",
+       1,
+       25
+      ],
+      [
+       "c13_tree",
+       42,
+       25
+      ],
+      [
+       "c13_stool",
+       22,
+       11
+      ],
+      [
+       "c13_asantehouse",
+       8,
+       7
+      ],
+      [
+       "c13_asantehouse",
+       15,
+       6
+      ],
+      [
+       "c13_asantehouse",
+       30,
+       6
+      ],
+      [
+       "c13_asantehouse",
+       37,
+       7
+      ],
+      [
+       "c13_asantehouse",
+       7,
+       22
+      ],
+      [
+       "c13_asantehouse",
+       37,
+       22
+      ],
+      [
+       "c13_loom",
+       13,
+       22
+      ],
+      [
+       "c13_yams",
+       27,
+       19
+      ],
+      [
+       "c13_yams",
+       31,
+       19
+      ],
+      [
+       "c13_drums",
+       17,
+       19
+      ],
+      [
+       "c13_kola",
+       32,
+       13
+      ],
+      [
+       "c13_tree",
+       22,
+       23
+      ],
+      [
+       "c13_tree",
+       29,
+       26
+      ],
+      [
+       "c13_tree",
+       4,
+       10
+      ]
+     ],
+     "people": [
+      {
+       "name": "Osei Tutu",
+       "sprite": "c13_osei",
+       "talk": [
+        {
+         "lines": [
+          "I am Osei Tutu, of the Oyoko clan of the Akan people. Kumasi lies between the coast and the trading towns of the north, in a land of gold and kola nuts.",
+          "There are at least twenty small Akan states here, each built on its clans. Divided, we are weak.",
+          "I will be asantehene, the supreme civil and religious leader of a union of all the clans. The golden stool is its symbol.",
+          "Bring four clan chiefs to the stool. Their towns keep their own affairs, but they will sit together in an all-Asante council."
+         ],
+         "if": [
+          "!osei_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "osei_met"
+          ],
+          "note": "Osei Tutu of the Oyoko clan created the title asantehene, the supreme civil and religious leader of the Asante. His golden stool became the symbol of a union of the Akan clans."
+         }
+        },
+        {
+         "lines": [
+          "Four clans sit at the stool. The council will advise me, and unity will overcome the old clan divisions.",
+          "Now a union needs a cloth worthy of it. Go to the weaver by the loom."
+         ],
+         "if": [
+          "clans>=4",
+          "!council_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "council_done"
+          ],
+          "note": "An all-Asante council advised the ruler, and an ideology of unity was used to overcome the traditional clan divisions."
+         }
+        },
+        {
+         "lines": [
+          "Find the chiefs. One lives west of the town, one east, and two to the south."
+         ],
+         "if": [
+          "osei_met",
+          "!council_done"
+         ]
+        },
+        {
+         "lines": [
+          "The weaver is waiting by the loom."
+         ],
+         "if": [
+          "council_done",
+          "!kente_played"
+         ]
+        },
+        {
+         "lines": [
+          "That is kente fit for the asantehene. By 1700 the Dutch on the coast will see that a new power has risen here, and they will deal with us directly.",
+          "But be warned. Our muskets come from the coast, and they are paid for in captives. Go and see the coast for yourselves."
+         ],
+         "if": [
+          "kente_played",
+          "!kumasi_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "kumasi_done"
+          ],
+          "shards": 2,
+          "fx": true,
+          "note": "Asante controlled the gold fields and the trade routes. With firearms and a constant supply of prisoners to be sold as slaves, it was the dominant state of the Gold Coast until the 1820s."
+         }
+        },
+        {
+         "lines": [
+          "El Mina fort is on the coast, past the eastern road. Go carefully."
+         ]
+        }
+       ],
+       "id": "osei",
+       "at": [
+        24,
+        12
+       ]
+      },
+      {
+       "name": "Council elder",
+       "sprite": "c13_elderk",
+       "talk": [
+        {
+         "lines": [
+          "A union of clans needs people who know the wider world. Let me test you."
+         ],
+         "if": [
+          "council_done",
+          "!elder_quiz"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "region",
+          "count": 1,
+          "win": {
+           "lines": [
+            "You know your map. Take this, it glows like the stool itself."
+           ],
+           "do": {
+            "set": [
+             "elder_quiz"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Not quite. Come and try again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Clans are traced through the mother here, as among all the Akan peoples."
+         ]
+        }
+       ],
+       "id": "elder_k",
+       "at": [
+        19,
+        12
+       ]
+      },
+      {
+       "name": "Kente weaver",
+       "sprite": "c13_weaver",
+       "talk": [
+        {
+         "lines": [
+          "Cloth for the asantehene? Then the colors must mean the right things.",
+          "Blue is peacefulness. Silver is purity. Red is sacrifice. Some patterns are only for the king. Weave the strips I ask for."
+         ],
+         "if": [
+          "council_done",
+          "!kente_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:kente"
+         }
+        },
+        {
+         "lines": [
+          "Most of my thread is local cotton. The silk comes by trade, from the Europeans or across the Sahara, and so do some new dyes."
+         ],
+         "do": {
+          "note": "Kente cloth was usually woven from local cotton. Silk came by trade with Europeans or across the Sahara. Blue meant peacefulness, silver purity, red sacrifice, and some patterns were for the king alone."
+         }
+        }
+       ],
+       "id": "weaver",
+       "at": [
+        15,
+        22
+       ]
+      },
+      {
+       "name": "Chief of the western towns",
+       "sprite": "c13_chief1",
+       "talk": [
+        {
+         "lines": [
+          "The Oyoko want us all under one stool? Our clans have always been separate.",
+          "I will walk with you to the golden stool. Lead the way."
+         ],
+         "if": [
+          "osei_met",
+          "!follow_c1"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "follow_c1"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "I am right behind you. Take me to the stool."
+         ],
+         "if": [
+          "follow_c1",
+          "!seated_c1"
+         ]
+        },
+        {
+         "lines": [
+          "My clan keeps its own ways, and the asantehene is above us all. That is the union."
+         ],
+         "if": [
+          "seated_c1"
+         ]
+        },
+        {
+         "lines": [
+          "The Oyoko have grown strong. Everyone talks about their leader."
+         ]
+        }
+       ],
+       "seat": [
+        21,
+        13
+       ],
+       "follow": "c1",
+       "id": "chief1",
+       "at": [
+        4,
+        13
+       ]
+      },
+      {
+       "name": "Chief of the eastern towns",
+       "sprite": "c13_chief2",
+       "talk": [
+        {
+         "lines": [
+          "Since 1650 the Oyoko have had firearms. With them, they could take our towns. Better to join.",
+          "I will walk with you to the golden stool. Lead the way."
+         ],
+         "if": [
+          "osei_met",
+          "!follow_c2"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "follow_c2"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "I am right behind you. Take me to the stool."
+         ],
+         "if": [
+          "follow_c2",
+          "!seated_c2"
+         ]
+        },
+        {
+         "lines": [
+          "My clan keeps its own ways, and the asantehene is above us all. That is the union."
+         ],
+         "if": [
+          "seated_c2"
+         ]
+        },
+        {
+         "lines": [
+          "The Oyoko have grown strong. Everyone talks about their leader."
+         ]
+        }
+       ],
+       "seat": [
+        23,
+        14
+       ],
+       "follow": "c2",
+       "id": "chief2",
+       "at": [
+        40,
+        11
+       ]
+      },
+      {
+       "name": "Chief of the southern towns",
+       "sprite": "c13_chief3",
+       "talk": [
+        {
+         "lines": [
+          "If my clan keeps its own affairs, I can accept one ruler over all of us.",
+          "I will walk with you to the golden stool. Lead the way."
+         ],
+         "if": [
+          "osei_met",
+          "!follow_c3"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "follow_c3"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "I am right behind you. Take me to the stool."
+         ],
+         "if": [
+          "follow_c3",
+          "!seated_c3"
+         ]
+        },
+        {
+         "lines": [
+          "My clan keeps its own ways, and the asantehene is above us all. That is the union."
+         ],
+         "if": [
+          "seated_c3"
+         ]
+        },
+        {
+         "lines": [
+          "The Oyoko have grown strong. Everyone talks about their leader."
+         ]
+        }
+       ],
+       "seat": [
+        20,
+        14
+       ],
+       "follow": "c3",
+       "id": "chief3",
+       "at": [
+        11,
+        26
+       ]
+      },
+      {
+       "name": "Chief of the gold towns",
+       "sprite": "c13_chief4",
+       "talk": [
+        {
+         "lines": [
+          "Our gold fields are the richest around Kumasi. A union could control the trade routes.",
+          "I will walk with you to the golden stool. Lead the way."
+         ],
+         "if": [
+          "osei_met",
+          "!follow_c4"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "follow_c4"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "I am right behind you. Take me to the stool."
+         ],
+         "if": [
+          "follow_c4",
+          "!seated_c4"
+         ]
+        },
+        {
+         "lines": [
+          "My clan keeps its own ways, and the asantehene is above us all. That is the union."
+         ],
+         "if": [
+          "seated_c4"
+         ]
+        },
+        {
+         "lines": [
+          "The Oyoko have grown strong. Everyone talks about their leader."
+         ]
+        }
+       ],
+       "seat": [
+        24,
+        14
+       ],
+       "follow": "c4",
+       "id": "chief4",
+       "at": [
+        34,
+        26
+       ]
+      },
+      {
+       "name": "Kola trader",
+       "sprite": "c13_kola",
+       "talk": [
+        {
+         "lines": [
+          "Kola nuts and gold. That is Kumasi. The traders of the north come for both."
+         ]
+        }
+       ],
+       "id": "kola",
+       "at": [
+        33,
+        14
+       ]
+      },
+      {
+       "name": "Dutch trader",
+       "sprite": "c13_dutch",
+       "talk": [
+        {
+         "lines": [
+          "The Dutch hold El Mina fort now. We want gold, and more and more, captives.",
+          "Gold is still sent to the coast. But by the end of this century, slaves make up almost two-thirds of Asante's trade."
+         ],
+         "do": {
+          "note": "Gold remained a major export of Asante, but by the end of the seventeenth century slaves made up almost two-thirds of its trade."
+         }
+        }
+       ],
+       "id": "dutch",
+       "at": [
+        38,
+        18
+       ]
+      },
+      {
+       "name": "Yam festival dancer",
+       "sprite": "c13_dancer",
+       "talk": [
+        {
+         "lines": [
+          "The annual yam harvest festival! It is when the ruler shows all his power and authority."
+         ]
+        }
+       ],
+       "id": "festival",
+       "at": [
+        29,
+        21
+       ]
+      },
+      {
+       "name": "Goldsmith",
+       "sprite": "c13_goldsmith",
+       "talk": [
+        {
+         "lines": [
+          "Gold is the wealth of this land. The coast is even called the Gold Coast by the Europeans."
+         ]
+        }
+       ],
+       "id": "goldsmith",
+       "at": [
+        10,
+        10
+       ]
+      }
+     ]
+    }
+   },
+   "elmina": {
+    "name": "El Mina, the 1700s",
+    "sub": "A fort on the Gold Coast",
+    "birds": {
+     "sprite": "gull",
+     "n": 3
+    },
+    "tint": [
+     3156042,
+     0.1
+    ],
+    "scrolls": [
+     "The eighteenth century was the great age of the Atlantic slave trade. More than 7 million people, over 80 percent of all those shipped, were taken between 1700 and 1800.",
+     "Brazil received perhaps 42 percent of all the Africans who reached the Americas. Jamaica and St. Domingue (Haiti) each took more than a million.",
+     "In a triangular trade, slaves were carried to the Americas, sugar and tobacco to Europe, and European goods back to Africa."
+    ],
+    "exits": {
+     "x": {
+      "to": "kumasi",
+      "at": "q",
+      "name": "Road to Kumasi",
+      "travel": "Inland, back to the forest...\n\nKumasi."
+     },
+     "q": {
+      "to": "palmares",
+      "at": "x",
+      "name": "Across the ocean",
+      "step": [
+       0,
+       -1
+      ],
+      "if": [
+       "equiano_heard"
+      ],
+      "locked": "The voices on this beach still have something to tell you.",
+      "travel": "West across the Atlantic, the way millions were taken against their will...\n\nThe rift drops you in Brazil, in the 1690s. A free kingdom."
+     }
+    },
+    "map": [
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XX...........XXXXXXXXXXXXXXXXXXX..........XX",
+     "XX...........XXXXXXXXXXXXXXXXXXX..........XX",
+     "XX...........XXXXXXXXXXXXXXXXXXX........*.XX",
+     "XX...........XXXXXXXXXXXXXXXXXXX..........XX",
+     "XX...........XXXXXXXXXXXXXXXXXXX..........XX",
+     "XX...........XXXXXXXXXXXXXXXXXXX..........XX",
+     "XX...........XXXXXXXXXXXXXXXXXXX..........XX",
+     "XX...........XXXXXXXXXXXXXXXXXXX..........XX",
+     "XX..................,,,,..................XX",
+     "XX..................,,,,..................XX",
+     "x,,,,,,,,,,,,,,,,,,,,,,,..................XX",
+     "x,,@,,,,,,,,,,,,,,,,,,,,..................XX",
+     "XX..................,,,,..................XX",
+     "XX..................,,,,....XXX........X..XX",
+     "XX...X..............,,,,..................XX",
+     "XX::::::::::::::::::,,,,::::::::::::::::::XX",
+     "XX::::::::::::::::::,,,,::::::::::::::::::XX",
+     "XX::::::::::::::::::::::::::::::::::::::::XX",
+     "XX:::::::::::X::::::::::::::::::::::::::::XX",
+     "XX:*:::::::::::::::::::::::::::::::::X::::XX",
+     "XX:::::::X::::::X:::vvvv::::X::::X::::::*:XX",
+     "XX::::::::::::::::::vvvv::::::::::::::::::XX",
+     "~~~~~~~~~~~~~~~~~~~~vqqv~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    ],
+    "c13": {
+     "ghosts": [
+      "baquaqua",
+      "equiano"
+     ],
+     "decor": [
+      [
+       "c13_palm",
+       2,
+       1
+      ],
+      [
+       "c13_palm",
+       6,
+       1
+      ],
+      [
+       "c13_palm",
+       10,
+       1
+      ],
+      [
+       "c13_palm",
+       14,
+       1
+      ],
+      [
+       "c13_palm",
+       18,
+       1
+      ],
+      [
+       "c13_palm",
+       22,
+       1
+      ],
+      [
+       "c13_palm",
+       26,
+       1
+      ],
+      [
+       "c13_palm",
+       30,
+       1
+      ],
+      [
+       "c13_palm",
+       34,
+       1
+      ],
+      [
+       "c13_palm",
+       38,
+       1
+      ],
+      [
+       "c13_palm",
+       42,
+       1
+      ],
+      [
+       "c13_palm",
+       1,
+       5
+      ],
+      [
+       "c13_palm",
+       42,
+       5
+      ],
+      [
+       "c13_palm",
+       1,
+       9
+      ],
+      [
+       "c13_palm",
+       42,
+       9
+      ],
+      [
+       "c13_palm",
+       1,
+       17
+      ],
+      [
+       "c13_palm",
+       42,
+       17
+      ],
+      [
+       "c13_palm",
+       1,
+       21
+      ],
+      [
+       "c13_palm",
+       42,
+       21
+      ],
+      [
+       "c13_palm",
+       1,
+       25
+      ],
+      [
+       "c13_palm",
+       42,
+       25
+      ],
+      [
+       "c13_palm",
+       1,
+       29
+      ],
+      [
+       "c13_palm",
+       42,
+       29
+      ],
+      [
+       "c13_fort",
+       22,
+       9
+      ],
+      [
+       "c13_canoe",
+       9,
+       22
+      ],
+      [
+       "c13_canoe",
+       33,
+       22
+      ],
+      [
+       "c13_canoe",
+       37,
+       21
+      ],
+      [
+       "c13_nets",
+       13,
+       20
+      ],
+      [
+       "c13_crates",
+       29,
+       15
+      ],
+      [
+       "c13_palm",
+       5,
+       16
+      ],
+      [
+       "c13_palm",
+       39,
+       15
+      ],
+      [
+       "c13_palm",
+       16,
+       22
+      ],
+      [
+       "c13_palm",
+       28,
+       22
+      ]
+     ],
+     "people": [
+      {
+       "name": "A voice in the rift: Baquaqua",
+       "sprite": "c13_baquaqua",
+       "talk": [
+        {
+         "lines": [
+          "Travelers. You can hear me? The rift carries voices. I am Mahommah Gardo Baquaqua. I was born in Djougou, far inland, and I am a Muslim.",
+          "Around 1845 I was sold into the Atlantic slave trade, carried to Brazil, and later to New York. With the help of abolitionists I escaped to Boston.",
+          "In 1854 I wrote my life down, so that people would understand. Help me show them the whole system. Mark the map."
+         ],
+         "if": [
+          "!baq_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "baq_met"
+          ],
+          "note": "Mahommah Gardo Baquaqua, a Muslim from Djougou, was sold into the Atlantic slave trade around 1845, taken to Brazil and then New York, escaped to Boston with abolitionists, and published his autobiography in 1854."
+         }
+        },
+        {
+         "lines": [
+          "Show how the trade went round the ocean. Every leg of it."
+         ],
+         "if": [
+          "baq_met",
+          "!map_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:map"
+         }
+        },
+        {
+         "lines": [
+          "Now they can see it. Here is what I wrote about the ship:",
+          "\"O the loathsomeness and filth of that horrible place will never be effaced from my memory.\"",
+          "Let anyone who favors slavery take the slave's place in that hold for one voyage. If they do not come out abolitionists, I have nothing more to say.",
+          "There is another voice here. Listen for it near the water."
+         ],
+         "if": [
+          "map_played",
+          "!baq_told"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "baq_told"
+          ],
+          "note": "Baquaqua wrote that anyone who favored slavery should take the slave's position in the hold of a slave ship for one voyage. If they did not come out abolitionists, he had nothing more to say."
+         }
+        },
+        {
+         "lines": [
+          "We do not know if I ever saw Africa again. But my story stands for millions."
+         ]
+        }
+       ],
+       "id": "baquaqua",
+       "at": [
+        22,
+        15
+       ]
+      },
+      {
+       "name": "A voice in the rift: Equiano",
+       "sprite": "c13_equiano",
+       "talk": [
+        {
+         "lines": [
+          "I am Olaudah Equiano. I wrote that I am an Ibo, from what you call eastern Nigeria. In 1756 my sister and I were kidnapped and sold to British traders.",
+          "When I was carried on board, I thought I had entered a world of bad spirits. I was put below the decks, and I wished for death.",
+          "I was taken to the West Indies, then Virginia. A Quaker merchant in Philadelphia let me buy my freedom. In England I joined the fight to end the slave trade.",
+          "My book came out in 1789. Some now ask whether I was really born in Africa. But many people read it, and it changed minds. Go to Palmares, across the sea."
+         ],
+         "if": [
+          "baq_told",
+          "!equiano_heard"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "equiano_heard"
+          ],
+          "shards": 1,
+          "note": "Olaudah Equiano said he was an Ibo, kidnapped in 1756. He bought his freedom, joined the movement to end slavery in England, and published his story in 1789. Some historians question where he was born."
+         }
+        },
+        {
+         "lines": [
+          "The jetty leads out to sea. Across it lies Brazil, and a kingdom that refused to be enslaved."
+         ]
+        }
+       ],
+       "showIf": "baq_told",
+       "id": "equiano",
+       "at": [
+        26,
+        19
+       ]
+      },
+      {
+       "name": "Dutch company agent",
+       "sprite": "c13_factor",
+       "talk": [
+        {
+         "lines": [
+          "The Portuguese built El Mina in 1482, in the heart of the gold region, with the consent of the local rulers. We Dutch seized it in 1637."
+         ],
+         "if": [
+          "!factor_met"
+         ],
+         "do": {
+          "set": [
+           "factor_met"
+          ],
+          "note": "The Portuguese built El Mina in 1482 in the gold-producing region. The Dutch seized it in 1637."
+         }
+        },
+        {
+         "lines": [
+          "You ask good questions. Do you understand why all this happened?"
+         ],
+         "if": [
+          "baq_met",
+          "!factor_quiz"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "cause",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Sharp. Take this, it has been glowing in my desk for days."
+           ],
+           "do": {
+            "set": [
+             "factor_quiz"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "No. Think it through and ask me again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "We pay the local rulers in iron bars, brass rings and cowrie shells. Without their consent we could not stay a week."
+         ]
+        }
+       ],
+       "id": "factor",
+       "at": [
+        17,
+        11
+       ]
+      },
+      {
+       "name": "English company agent",
+       "sprite": "c13_agent",
+       "talk": [
+        {
+         "lines": [
+          "I serve the Royal African Company, chartered in the 1660s so that England could have its own source of slaves for Barbados, Jamaica and Virginia.",
+          "In negotiations, the Africans here keep telling us that \"the country belongs to them.\" My employers complain of it."
+         ],
+         "do": {
+          "note": "The English Royal African Company was chartered in the 1660s. In 1784 English merchants on the Gold Coast complained that Africans insisted \"the country belongs to them.\""
+         }
+        }
+       ],
+       "id": "agent",
+       "at": [
+        30,
+        12
+       ]
+      },
+      {
+       "name": "Gold Coast merchant",
+       "sprite": "c13_merchant",
+       "talk": [
+        {
+         "lines": [
+          "Both Europeans and Africans are in this trade. Rulers inland send captives to the coast. They buy guns with them.",
+          "Then the guns win wars that bring more captives. Some call it the gun and slave cycle."
+         ],
+         "do": {
+          "note": "In the gun and slave cycle, firearms let states expand over their neighbors, producing captives that were traded for more guns."
+         }
+        }
+       ],
+       "id": "merchant",
+       "at": [
+        10,
+        15
+       ]
+      },
+      {
+       "name": "Sick company clerk",
+       "sprite": "c13_clerk",
+       "talk": [
+        {
+         "lines": [
+          "Fever again. For us Europeans this coast is a graveyard. Fewer than one in ten of the company's men ever go home.",
+          "But at least we chose to come here. The captives in the fort had no choice at all."
+         ],
+         "do": {
+          "note": "Fewer than 10 percent of Royal African Company employees who went to Africa returned to England. Some Europeans had a choice. The enslaved Africans had none."
+         }
+        }
+       ],
+       "id": "clerk",
+       "at": [
+        36,
+        10
+       ]
+      },
+      {
+       "name": "Fisher",
+       "sprite": "c13_fisher",
+       "talk": [
+        {
+         "lines": [
+          "Between 1450 and 1850, they say, about twelve million people were shipped from this coast and others like it. One in ten or more died on the ships."
+         ]
+        }
+       ],
+       "id": "fisher",
+       "at": [
+        6,
+        20
+       ]
+      }
+     ]
+    }
+   },
+   "palmares": {
+    "name": "Palmares, 1690s",
+    "sub": "A kingdom of runaways in Brazil",
+    "ambient": "fireflies",
+    "birds": {
+     "sprite": "gull",
+     "n": 1
+    },
+    "scrolls": [
+     "In 1835 in Bahia, Muslim Yoruba and Hausa slaves organized the largest slave rebellion in Brazil.",
+     "The slave revolt in the French Caribbean ended with the independence of Haiti in 1804. The Amistad revolt of 1839 went to the United States Supreme Court.",
+     "Rousseau and Adam Smith wrote against slavery. Led by John Wesley and William Wilberforce, Britain abolished its slave trade in 1807. Brazil ended slavery in 1888."
+    ],
+    "exits": {
+     "x": {
+      "to": "elmina",
+      "at": "q",
+      "name": "Back across the ocean",
+      "travel": "East across the Atlantic...\n\nEl Mina, the Gold Coast."
+     }
+    },
+    "map": [
+     "XXMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMXX",
+     "XXMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMXX",
+     "XXMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMXX",
+     "XX........................................XX",
+     "XX....................................XXX.XX",
+     "XX.*.X................................XXX.XX",
+     "XX........................................XX",
+     "XX.....XXXXXXXXX.............XXXXXXXXX....XX",
+     "XX..................,,,,..................XX",
+     "XX..................,,,,XXX...............XX",
+     "XX.......XXXXX......,,,,........XXXXX.....XX",
+     "XX.......XXXXX.XXXXX,,,,..XXXXX.XXXXX.....XX",
+     "XX.............XXXXX,,,,..XXXXX...........XX",
+     "XX..................,,,,..................XX",
+     "XX..................,,,,..................XX",
+     "XX.....XXX..........,,,,...........XXX....XX",
+     "XX..................,,,,..................XX",
+     "XX..................,,,,..................XX",
+     "XX..................,,,,.................XXX",
+     "XX...,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,...XX",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,...XX",
+     "x,,,@,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,...XX",
+     "XX...,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,...XX",
+     "XX........................................XX",
+     "XX.........XXXXX......G......XXXXX........XX",
+     "XX.........XXXXX.............XXXXX........XX",
+     "XX....X..............X......*............*XX",
+     "XX........................................XX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+    ],
+    "c13": {
+     "defend": true,
+     "decor": [
+      [
+       "c13_tree",
+       3,
+       29
+      ],
+      [
+       "c13_tree",
+       7,
+       29
+      ],
+      [
+       "c13_tree",
+       11,
+       29
+      ],
+      [
+       "c13_tree",
+       15,
+       29
+      ],
+      [
+       "c13_tree",
+       19,
+       29
+      ],
+      [
+       "c13_tree",
+       23,
+       29
+      ],
+      [
+       "c13_tree",
+       27,
+       29
+      ],
+      [
+       "c13_tree",
+       31,
+       29
+      ],
+      [
+       "c13_tree",
+       35,
+       29
+      ],
+      [
+       "c13_tree",
+       39,
+       29
+      ],
+      [
+       "c13_tree",
+       1,
+       5
+      ],
+      [
+       "c13_tree",
+       42,
+       5
+      ],
+      [
+       "c13_tree",
+       1,
+       9
+      ],
+      [
+       "c13_tree",
+       42,
+       9
+      ],
+      [
+       "c13_tree",
+       1,
+       13
+      ],
+      [
+       "c13_tree",
+       42,
+       13
+      ],
+      [
+       "c13_tree",
+       1,
+       17
+      ],
+      [
+       "c13_tree",
+       42,
+       17
+      ],
+      [
+       "c13_tree",
+       1,
+       25
+      ],
+      [
+       "c13_tree",
+       42,
+       25
+      ],
+      [
+       "c13_palisade",
+       8,
+       7
+      ],
+      [
+       "c13_palisade",
+       11,
+       7
+      ],
+      [
+       "c13_palisade",
+       14,
+       7
+      ],
+      [
+       "c13_palisade",
+       30,
+       7
+      ],
+      [
+       "c13_palisade",
+       33,
+       7
+      ],
+      [
+       "c13_palisade",
+       36,
+       7
+      ],
+      [
+       "c13_palisade",
+       8,
+       15
+      ],
+      [
+       "c13_palisade",
+       36,
+       15
+      ],
+      [
+       "c13_hut",
+       11,
+       11
+      ],
+      [
+       "c13_hut",
+       17,
+       12
+      ],
+      [
+       "c13_hut",
+       28,
+       12
+      ],
+      [
+       "c13_hut",
+       34,
+       11
+      ],
+      [
+       "c13_hut",
+       13,
+       25
+      ],
+      [
+       "c13_hut",
+       31,
+       25
+      ],
+      [
+       "c13_watch",
+       39,
+       5
+      ],
+      [
+       "c13_fields",
+       27,
+       17
+      ],
+      [
+       "c13_drums",
+       25,
+       9
+      ],
+      [
+       "c13_tree",
+       5,
+       5
+      ],
+      [
+       "c13_tree",
+       41,
+       18
+      ],
+      [
+       "c13_tree",
+       6,
+       26
+      ],
+      [
+       "c13_tree",
+       21,
+       26
+      ],
+      [
+       "c13_tree",
+       42,
+       21
+      ]
+     ],
+     "people": [
+      {
+       "name": "Zumbi, king of Palmares",
+       "sprite": "c13_zumbi",
+       "talk": [
+        {
+         "lines": [
+          "You crossed the ocean to find us? Welcome to Palmares. We are people who ran from slavery, and we built a kingdom of our own.",
+          "Five main villages, eight or ten thousand people. For almost a century the Portuguese and the Dutch have sent armies to destroy us.",
+          "Another expedition is coming now. Help us hold all five villages."
+         ],
+         "if": [
+          "!zumbi_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "zumbi_met"
+          ],
+          "note": "Palmares was an enormous kingdom of runaway slaves in seventeenth-century Brazil, with five main villages and perhaps 8,000 to 10,000 people. Its leadership was Angolan."
+         }
+        },
+        {
+         "lines": [
+          "Watch every road. Send the defenders where the soldiers come."
+         ],
+         "if": [
+          "zumbi_met",
+          "!defend_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:defend"
+         }
+        },
+        {
+         "lines": [
+          "The villages hold! Not one fell today.",
+          "I know they will come again. One day I will fall, and Palmares with me. But we were free, and people will remember.",
+          "Take these. And look at the rift, south of the village. It is wide open now."
+         ],
+         "if": [
+          "defend_played",
+          "!palmares_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "palmares_done"
+          ],
+          "shards": 2,
+          "fx": true,
+          "note": "Palmares resisted Portuguese and Dutch attempts to destroy it for a century, until its last king, Zumbi, was killed in 1694."
+         }
+        },
+        {
+         "lines": [
+          "Go well, travelers. Tell the world about Palmares."
+         ]
+        }
+       ],
+       "id": "zumbi",
+       "at": [
+        22,
+        10
+       ]
+      },
+      {
+       "name": "Elder from Angola",
+       "sprite": "c13_elderp",
+       "talk": [
+        {
+         "lines": [
+          "Many of us here came from Angola, and our leaders are Angolan. On the ships, people from many lands were mixed together.",
+          "We could not bring our priests or temples. But we brought our ideas, our languages and our memories."
+         ],
+         "if": [
+          "!elderp_met"
+         ],
+         "do": {
+          "set": [
+           "elderp_met"
+          ],
+          "note": "The Middle Passage did not strip Africans of their culture. They arrived in the Americas keeping their languages, beliefs, artistic traditions and memories."
+         }
+        },
+        {
+         "lines": [
+          "Will you answer an old man's questions?"
+         ],
+         "if": [
+          "zumbi_met",
+          "!elderp_quiz"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "vocab",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Good. You listened. Take this."
+           ],
+           "do": {
+            "set": [
+             "elderp_quiz"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Not yet. Come back to me."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "On the ships, people from many lands were mixed together. Here we made one people again."
+         ]
+        }
+       ],
+       "id": "elder_p",
+       "at": [
+        16,
+        9
+       ]
+      },
+      {
+       "name": "Lookout",
+       "sprite": "c13_lookout",
+       "talk": [
+        {
+         "lines": [
+          "From the tower I can see the roads to all five villages. When soldiers come, the drums tell everyone."
+         ]
+        }
+       ],
+       "id": "lookout",
+       "at": [
+        39,
+        7
+       ]
+      },
+      {
+       "name": "Runaway, just arrived",
+       "sprite": "c13_newcomer",
+       "talk": [
+        {
+         "lines": [
+          "I ran from a sugar plantation. Three nights in the forest. They said if I could reach Palmares, I would be free.",
+          "People were running away even in the first years. As early as 1508, runaways disrupted the roads on Hispaniola."
+         ],
+         "do": {
+          "note": "Resistance was present wherever slaves were held. As early as 1508, African runaways disrupted communications on Hispaniola."
+         }
+        }
+       ],
+       "id": "newcomer",
+       "at": [
+        4,
+        22
+       ]
+      },
+      {
+       "name": "Mother of Palmares",
+       "sprite": "c13_motherp",
+       "talk": [
+        {
+         "lines": [
+          "My children were born here, free. On the plantations, families could be split up by a sale or a master's whim."
+         ]
+        }
+       ],
+       "id": "mother_p",
+       "at": [
+        9,
+        17
+       ]
+      },
+      {
+       "name": "Man from Bahia",
+       "sprite": "c13_brother",
+       "talk": [
+        {
+         "lines": [
+          "In the towns, many Africans became Catholics and joined Black brotherhoods, some organized by where in Africa they came from.",
+          "Others keep the old gods. Yoruba ways live on in Brazil, and in other places people mix the new faith with the old."
+         ],
+         "do": {
+          "note": "Africans in the Americas formed Black Catholic brotherhoods. Candomble (Yoruba) in Brazil, vodun (Aja) in Haiti and obeah in the Caribbean kept African religious ideas alive."
+         }
+        }
+       ],
+       "id": "brother",
+       "at": [
+        34,
+        17
+       ]
+      },
+      {
+       "name": "Child of Palmares",
+       "sprite": "c13_kidp",
+       "talk": [
+        {
+         "lines": [
+          "Zumbi is the bravest person in the whole world. Even the soldiers are scared of him."
+         ]
+        }
+       ],
+       "id": "kid_p",
+       "at": [
+        26,
+        22
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}
