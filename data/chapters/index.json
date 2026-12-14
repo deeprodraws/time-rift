@@ -7,10 +7,13 @@
       "file": "ch1-foundations.json"
     },
     {
-      "id": "ch15-muslim-empires",
-      "title": "Chapter 15: The Muslim Empires",
-      "subtitle": "Ottomans, Safavids, Mughals",
-      "file": "ch15-muslim-empires.json",
+      "id": "ch15-gunpowder-empires",
+      "title": "Chapter 15: The Gunpowder Empires",
+      "subtitle": "Cannon, carpets and the Taj Mahal",
+      "number": 15,
+      "years": "1450-1750",
+      "color": "#3fb5a8",
+      "file": "ch15-gunpowder-empires.json",
       "portal": "islam"
     },
     {
