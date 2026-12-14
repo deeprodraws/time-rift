@@ -6,6 +6,8 @@ export const LEARN = {
   // in the Americas. Traps are true goods from the other two groups.
   convoy: {
     mode: "lanes",
+    scene: "sea",
+    sprite: "ff_ship",
     goal: "Sail and catch only the cargo that fits the call",
     rider: "Galleon",
     riderColor: 0x7a4a24,

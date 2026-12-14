@@ -5,6 +5,8 @@ export const LEARN = {
   // only what belongs to the empire called out at the top.
   panipat: {
     mode: "lanes",
+    scene: "gunpowder_plain",
+    sprite: "ff_rider",
     goal: "Ride and catch only what fits the call",
     rider: "Babur",
     riderColor: 0x8a5a3a,

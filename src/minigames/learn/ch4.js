@@ -59,6 +59,8 @@ export const LEARN = {
   // her, so the rider is 'You'. Each wave asks for one group of women.
   wrestle: {
     mode: 'lanes',
+    scene: 'steppe',
+    sprite: 'hero',
     goal: 'Catch only the women the sign names. Dodge the rest.',
     rider: 'You',
     riderColor: 0xd6782e,

@@ -94,6 +94,8 @@ export const LEARN = {
   // Porcelain Merchant, Macao. A galleon carries cargo. Catch what fits the flow named each wave.
   porcelain: {
     mode: "lanes",
+    scene: "sea",
+    sprite: "ff_ship",
     goal: "Catch the cargo that fits the order at the top",
     rider: "Galleon",
     riderColor: 0x8a5a3a,

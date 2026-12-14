@@ -24,6 +24,7 @@ import { W, H } from '../config.js';
 import { txt, button, burst } from '../core/ui.js';
 import { sfx } from '../core/sfx.js';
 import { shuffle, clamp } from '../core/util.js';
+import { laneScene, SCENE_LANES, SCENE_LANE_H } from '../fight/lanescene.js';
 
 const C = {
   ink: '#f3ecdc', gold: '#ffd75e', soft: '#c9b8ff', good: '#7ad65a', bad: '#ff8a8a', dim: '#9c96c8',
@@ -236,24 +237,36 @@ const GAMES = {
   // { mode:'lanes', goal, rider:'Mare', cats:[{name, items:[{t, why}]}], waves:3, perWave:6, speed:70, learn }
   // Each wave says CATCH one category. Items of that category are good, the
   // others are traps. Catch a trap and you lose a heart. Miss a good one and the streak ends.
+  // spec.scene (a fight theme) swaps the plain tracks for a painted, moving
+  // place and spec.sprite picks who rides (see src/fight/lanescene.js).
   lanes(E) {
     const { S, spec } = E;
-    const lanesY = [104, 140, 176];
-    lanesY.forEach(ly => {
+    const scene = spec.scene ? laneScene(E, L, R, TOP) : null;
+    const lanesY = scene ? SCENE_LANES : [104, 140, 176];
+    const laneH = scene ? SCENE_LANE_H : 30;
+    if (!scene) lanesY.forEach(ly => {
       E.add(S.add.rectangle(L, ly - 15, R - L, 30, 0x1c1630).setOrigin(0));
       for (let x = L + 8; x < R; x += 22) E.add(S.add.rectangle(x, ly + 14, 10, 1, 0x3a3060).setOrigin(0));
     });
-    lanesY.forEach((ly, i) => tap(E.add(S.add.rectangle(L, ly - 15, R - L, 30, 0xffffff, 0.001).setOrigin(0)), () => move(i)));
+    lanesY.forEach((ly, i) => tap(E.add(S.add.rectangle(L, ly - laneH / 2, R - L, laneH, 0xffffff, 0.001).setOrigin(0)), () => move(i)));
     const banner = E.t(MID, 82, '', 12, C.gold, { ox: 0.5 });
+    if (scene) banner.setStroke('#120a18', 3);
     // the runner
     const rx = L + 30;
     const rider = S.add.container(rx, lanesY[1]);
-    const body = S.add.rectangle(0, 2, 22, 10, spec.riderColor ?? 0x8a5a3a).setStrokeStyle(1, 0x2a1a10);
-    const head = S.add.rectangle(10, -5, 7, 7, spec.riderColor ?? 0x8a5a3a).setStrokeStyle(1, 0x2a1a10);
-    const man = S.add.rectangle(-2, -8, 6, 9, 0xe8d8b0).setStrokeStyle(1, 0x2a1a10);
-    const legs = [S.add.rectangle(-8, 9, 2, 5, 0x2a1a10), S.add.rectangle(7, 9, 2, 5, 0x2a1a10)];
-    rider.add([body, ...legs, head, man]);
-    const nameT = txt(S, 0, -20, spec.rider || 'You', { ox: 0.5, oy: 0.5, size: 10, color: C.gold });
+    let legs = [{ y: 0 }, { y: 0 }], riderImg = null;
+    if (scene) {
+      riderImg = scene.makeRider();
+      rider.add(S.add.ellipse(1, 12, 22, 5, 0x120a18, 0.4));
+      rider.add(riderImg);
+    } else {
+      const body = S.add.rectangle(0, 2, 22, 10, spec.riderColor ?? 0x8a5a3a).setStrokeStyle(1, 0x2a1a10);
+      const head = S.add.rectangle(10, -5, 7, 7, spec.riderColor ?? 0x8a5a3a).setStrokeStyle(1, 0x2a1a10);
+      const man = S.add.rectangle(-2, -8, 6, 9, 0xe8d8b0).setStrokeStyle(1, 0x2a1a10);
+      legs = [S.add.rectangle(-8, 9, 2, 5, 0x2a1a10), S.add.rectangle(7, 9, 2, 5, 0x2a1a10)];
+      rider.add([body, ...legs, head, man]);
+    }
+    const nameT = txt(S, 0, scene ? -30 : -20, spec.rider || 'You', { ox: 0.5, oy: 0.5, size: 10, color: C.gold });
     rider.add(nameT);
     E.add(rider);
     let lane = 1, legT = 0;
@@ -281,6 +294,7 @@ const GAMES = {
     E.tick = dt => {
       legT += dt;
       legs[0].y = 9 + Math.sin(legT / 70) * 1.5; legs[1].y = 9 - Math.sin(legT / 70) * 1.5;
+      if (scene) scene.update(dt, pause > 0 ? speed * 0.5 : speed, riderImg);
       if (pause > 0) { pause -= dt; return; }
       spawnAt -= dt;
       if (spawnAt <= 0 && queue.length) {
@@ -298,7 +312,11 @@ const GAMES = {
           const good = o.it.cat === E.target;
           S.tweens.add({ targets: o.c, alpha: 0, scale: 0.4, duration: 200 });
           if (good) E.good(rx, lanesY[lane] - 10, 'Got it. ' + (o.it.why || ''));
-          else { if (!E.bad(`Wrong one. ${o.it.why || ''}`)) return; pause = 900; }
+          else {
+            if (scene) { S.tweens.add({ targets: rider, x: rx - 8, duration: 80, yoyo: true }); S.cameras.main.shake(160, 0.006); }
+            if (!E.bad(`Wrong one. ${o.it.why || ''}`)) return;
+            pause = 900;
+          }
         } else if (o.c.x < L - 40) {
           o.done = true; o.c.destroy();
           if (o.it.cat === E.target) { goodMissed++; if (!E.bad(`Missed: ${o.it.t}. ${o.it.why || ''}`)) return; }

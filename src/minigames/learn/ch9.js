@@ -152,6 +152,8 @@ export const LEARN = {
   // Keeper of Genealogies, Hawaii. Catch what fits the region named each wave.
   chant: {
     mode: "lanes",
+    scene: "sea",
+    sprite: "canoe",
     goal: "Catch what fits the region at the top",
     rider: "Canoe",
     riderColor: 0x8a5a3a,

@@ -108,6 +108,8 @@ export const LEARN = {
   // resisted, African culture that survived in the Americas, or steps toward abolition.
   defend: {
     mode: "lanes",
+    scene: "jungle",
+    sprite: "ff_spear",
     goal: "Guard Palmares and catch only what fits the call",
     rider: "Zumbi",
     riderColor: 0x5a3a22,

@@ -43,6 +43,8 @@ export const LEARN = {
   // and catch only the things from the region called out at the top.
   ravine: {
     mode: "lanes",
+    scene: "savanna",
+    sprite: "ff_rider",
     goal: "Ride and catch only what fits the call",
     rider: "Sundiata",
     riderColor: 0x8a5a3a,
