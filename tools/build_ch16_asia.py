@@ -113,13 +113,18 @@ def calicut():
     m = Map(44, 30, '.')
     m.rect(0, 0, 44, 1, 'Q'); m.rect(0, 0, 1, 23, 'Q'); m.rect(43, 0, 1, 23, 'Q')
     m.put(43, 13, 'p'); m.put(43, 14, 'p')
+    m.rect(0, 0, 44, 3, 'X')                       # sky and the far hills
+    m.rect(1, 7, 42, 2, 'H'); m.rect(14, 7, 3, 2, 'd'); m.rect(28, 7, 3, 2, 'd')   # the palace stands on a laterite terrace
     # the Hindu ruler's hall above the market
     m.deco('c16_kpalace', 22, 6, half=5, up=3)
     m.rect(4, 9, 36, 9, ',')
     for x in (6, 12, 31, 37): m.put(x, 10, 'N')
     m.deco('c16_jars', 8, 16, half=1)
     m.deco('c16_bales', 36, 16, half=1)
-    for x, y in ((3, 5), (8, 3), (35, 3), (40, 6), (3, 13), (40, 20), (5, 19)): m.put(x, y, 'Q')
+    m.deco('c16_kshop', 10, 6, half=2, up=2)
+    m.deco('c16_kshop', 33, 6, half=2, up=2)
+    m.deco('c16_kshop', 3, 17, half=2, up=2)
+    for x, y in ((3, 5), (6, 4), (37, 4), (40, 6), (3, 13), (40, 20), (5, 19)): m.put(x, y, 'Q')
     # the shore and the sea
     m.rect(1, 19, 42, 3, ':')
     m.rect(0, 22, 44, 8, '~'); m.rect(1, 22, 18, 1, 'E'); m.rect(24, 22, 19, 1, 'E')
@@ -129,7 +134,7 @@ def calicut():
     m.who('dagama', 22, 18); m.who('sailor', 26, 20); m.who('pilot', 16, 20)
     m.who('arab', 6, 11); m.who('weaver', 12, 11); m.who('chinese', 31, 11); m.who('spicer', 37, 11)
     m.who('headman', 22, 10); m.who('ivory', 40, 17)
-    m.put(2, 2, '*'); m.put(41, 2, '*'); m.put(2, 20, '*')
+    m.put(2, 4, '*'); m.put(41, 4, '*'); m.put(2, 20, '*')
     m.put(21, 16, '@')
     return m
 
@@ -147,7 +152,7 @@ CALICUT_PEOPLE = {
            "But the merchants sneer at what we brought. Cast-iron pots, coarse cloth, glass and coral beads. They want none of it.",
            "Go and see who makes the fine goods in this market. Three makers. Then tell me what we are up against."],
           ['!dagama_met'], True, {'set': ['dagama_met'], 'note': "In 1498 Vasco da Gama's four ships reached Calicut. The local merchants had little interest in the Portuguese goods, so the crew had to pay with the small supply of silver they had brought for emergencies."}),
-        T(["Three makers, three parts of the sea trade. The market master keeps the stalls. Help him sort his goods, and you will know this place."],
+        T(["Three makers, three parts of the sea trade. The market master has a ship. Carry his goods, and you will know this place."],
           ['zones>=3', '!zones_played'], True),
         T(["Arab glass, Indian cotton, Chinese silk. And all we have is a little silver.",
            "We cannot buy what we want. So we will come back with more ships and more guns. Take this, it fell from the sky as we landed."],
@@ -158,10 +163,10 @@ CALICUT_PEOPLE = {
     ]),
     'headman': NPC("Market Master", 'c16_headman', [
         T(["This market belongs to our ruler, a Hindu king. Your captain thought he might be a Christian. He is not.",
-           "Goods come here from every shore. Can you tell which part of the trade each one comes from? Sort them for me."],
+           "Goods come here from every shore. Ride the monsoon between the three zones and bring each port what it wants."],
           ['zones>=3', '!zones_played'], True, {'mod': 'game:zones'}),
         T(["Meet the makers first. The Arab, the weaver and the man from China. Then come back to me."], ['dagama_met', 'zones<3']),
-        T(["Well sorted. Your captain should hear about this."], ['zones_played', '!zones_won']),
+        T(["Well sailed. Your captain should hear about this."], ['zones_played', '!zones_won']),
         T(["Trade here is peaceful. Ships carry a few weapons only against pirates. Nobody here fights over the market."]),
     ]),
     'arab': maker("Arab Merchant", 'c16_arab', 'arab',
@@ -215,6 +220,7 @@ def malacca():
     m = Map(44, 30, '.')
     m.rect(0, 0, 44, 1, 'Q'); m.rect(0, 0, 1, 22, 'Q'); m.rect(43, 0, 1, 22, 'Q')
     m.put(0, 13, 'x'); m.put(0, 14, 'x'); m.put(43, 13, 'p'); m.put(43, 14, 'p')
+    m.rect(0, 0, 44, 2, 'X')
     # the fort: walls, a tower keep and the factory
     m.rect(4, 2, 23, 15, '_')
     m.rect(4, 2, 23, 1, 'H'); m.rect(4, 16, 23, 1, 'H'); m.rect(4, 2, 1, 15, 'H'); m.rect(26, 2, 1, 15, 'H')
@@ -230,7 +236,11 @@ def malacca():
     m.deco('c16_carrack', 31, 27, half=4, up=3)
     m.deco('c16_dutchship', 39, 25, half=3, up=2, dx=-6)
     m.deco('c16_junk', 9, 27, half=3, up=2)
-    for x, y in ((31, 3), (40, 4), (35, 14), (29, 9)): m.put(x, y, 'Q')
+    for x, y in ((29, 3), (42, 5), (35, 15), (28, 15)): m.put(x, y, 'Q')
+    m.rect(13, 7, 5, 1, 'd')                       # steps up to the keep
+    m.deco('c16_stilt', 34, 5, half=2, up=2)
+    m.deco('c16_stilt', 40, 12, half=2, up=2)
+    m.deco('c16_stilt', 31, 11, half=2, up=2)
     m.who('captain', 15, 9); m.who('clerk', 12, 14); m.who('dock', 23, 19); m.who('xavier', 32, 7)
     m.who('friar', 37, 9); m.who('junk', 9, 20); m.who('cinnamon', 31, 13); m.who('english', 40, 16)
     m.who('dutch', 35, 19)
@@ -265,9 +275,9 @@ MALACCA_PEOPLE = {
     'dutch': NPC("Dutch Captain", 'c16_dutch', [
         T(["The Portuguese are tired, and they cheat their own king. We Dutch have more ships and better guns.",
            "One day we will take this fort, and build our own port on Java. Batavia, we will call it.",
-           "Sail with me. Show me you know who did what in these waters."],
+           "Sail with me. We uproot spice plants we do not rule, so our price stays high."],
           ['crates_won', '!sail_played'], True, {'mod': 'game:sail'}),
-        T(["Not bad. You know these seas. In time our merchants will grow rich here, and Holland will have its golden age.",
+        T(["A hard trade, but it pays. In time our merchants will grow rich here, and Holland will have its golden age.",
            "Here. A little something from the Spice Islands."],
           ['sail_played', '!dutch_won'], True,
           {'set': ['dutch_won'], 'shards': 1, 'note': 'The Dutch captured Malacca from the Portuguese and built Batavia on Java in 1620. They uprooted clove, nutmeg and mace plants on islands they did not control.'}),
@@ -286,7 +296,7 @@ MALACCA_PEOPLE = {
           ['!friar_met'], True, {'set': ['friar_met'], 'note': 'Spain invaded the Philippines in the 1560s and conquered Luzon, but the Muslim kingdom of Mindanao fought off every Spanish expedition.'}),
         T(["The people there pray the rosary, but they keep their old ways too. Public bathing, ritual drinking, all of it."]),
     ]),
-    'junk': NPC("Junk Captain", 'c16_junk', [
+    'junk': NPC("Junk Captain", 'c16_junkman', [
         T(["Look at my junk. Thick walls, watertight rooms. Only ships like ours can take a Portuguese cannon shot.",
            "Long ago, the admiral Zheng He sailed dragon ships over 400 feet long."],
           ['!junk_met'], True, {'set': ['junk_met'], 'note': "Stout-walled Chinese junks were the only Asian ships that could stand up to the first Portuguese cannon. Some of Zheng He's ships were over 400 feet long."}),
@@ -316,6 +326,8 @@ def beijing():
     m = Map(44, 30, '_')
     m.rect(0, 0, 44, 1, 'R'); m.rect(0, 29, 44, 1, 'R'); m.rect(0, 0, 1, 30, 'R'); m.rect(43, 0, 1, 30, 'R')
     m.put(0, 13, 'x'); m.put(0, 14, 'x'); m.put(43, 13, 'q'); m.put(43, 14, 'q')
+    m.rect(0, 0, 44, 3, 'X')
+    m.rect(1, 7, 42, 2, 'H'); m.rect(11, 7, 3, 2, 'd'); m.rect(31, 7, 3, 2, 'd')   # the marble terrace below the gate
     # the gate of the Forbidden City
     m.deco('c16_gate', 22, 6, half=7, up=4)
     for x in (12, 32): m.put(x, 5, 'L')
@@ -331,7 +343,10 @@ def beijing():
     m.put(29, 27, 'L')
     m.who('ricci', 30, 22); m.who('eunuch', 27, 9); m.who('examiner', 9, 16); m.who('candidate', 5, 22)
     m.who('farmer', 21, 26); m.who('silver', 38, 12); m.who('story', 16, 12); m.who('official', 25, 15)
-    m.put(2, 2, '*'); m.put(41, 2, '*'); m.put(41, 28, '*')
+    m.deco('c16_hutong', 6, 6, half=2, up=2)
+    m.deco('c16_hutong', 38, 6, half=2, up=2)
+    m.deco('c16_pagoda', 41, 19, half=1, up=1)
+    m.put(2, 3, '*'); m.put(41, 3, '*'); m.put(41, 28, '*')
     return m
 
 
@@ -410,7 +425,10 @@ def nagasaki():
     m = Map(44, 30, '.')
     m.rect(0, 0, 44, 1, 'T'); m.rect(0, 0, 1, 19, 'T'); m.rect(43, 0, 1, 19, 'T')
     m.put(0, 13, 'x'); m.put(0, 14, 'x')
-    # the town
+    # the town, stepped up the hillside
+    m.rect(0, 0, 44, 3, 'X')
+    m.rect(1, 8, 18, 1, 'H'); m.rect(25, 8, 18, 1, 'H')
+    m.rect(8, 8, 3, 1, 'd'); m.rect(33, 8, 3, 1, 'd')
     m.deco('c16_hall', 22, 7, half=5, up=3)
     m.deco('c16_jhouse', 8, 6, half=3, up=2)
     m.deco('c16_jhouse', 36, 6, half=3, up=2)
@@ -419,6 +437,10 @@ def nagasaki():
     for x, y in ((14, 3), (30, 3), (3, 16), (41, 10)): m.put(x, y, 'T')
     for x, y in ((16, 9), (28, 9)): m.put(x, y, 'L')
     m.put(13, 16, 'n')
+    m.deco('c16_pagoda', 14, 6, half=1, up=1)
+    m.deco('c16_machiya', 30, 6, half=2, up=2)
+    m.deco('c16_machiya', 37, 17, half=2, up=2)
+    m.deco('c16_machiya', 5, 17, half=2, up=1)
     # the bay and Deshima island
     m.rect(0, 19, 44, 11, '~'); m.rect(0, 18, 44, 1, 'E')
     m.rect(29, 18, 2, 4, 'v')
@@ -429,7 +451,7 @@ def nagasaki():
     m.who('magistrate', 22, 11); m.who('retainer', 17, 12); m.who('gunsmith', 9, 11); m.who('veteran', 12, 15)
     m.who('dutch2', 28, 23); m.who('doctor', 37, 26); m.who('chinese2', 21, 17); m.who('potter', 36, 11)
     m.put(39, 23, 'G')
-    m.put(2, 2, '*'); m.put(41, 2, '*'); m.put(26, 27, '*')
+    m.put(2, 3, '*'); m.put(41, 3, '*'); m.put(26, 27, '*')
     return m
 
 
@@ -443,6 +465,8 @@ NAGASAKI_PEOPLE = {
            "Take this. And then go, before someone asks where you came from."],
           ['unify_played', '!unify_won'], True,
           {'set': ['unify_won'], 'shards': 1, 'note': 'Ieyasu banned Christianity in 1614. In 1616 foreign traders were confined to a few cities, and in the 1630s Japanese ships were forbidden to sail overseas.'}),
+        T(["First, work the harbor gate for me. Send each ship where our law says it must go."],
+          ['mag_met', '!harbor_played'], True, {'mod': 'game:harbor'}),
         T(["Visit Deshima, and the old samurai. Then come back."], ['mag_met', '!unify_played']),
         T(["Western books are banned here. Christian ideas must not come back in."]),
     ]),
@@ -561,13 +585,13 @@ QUESTS = [
     {'id': 'market', 'title': 'The Market at Calicut', 'steps': [
         {'text': 'Meet Vasco da Gama', 'done': 'dagama_met'},
         {'text': 'Meet 3 makers of fine goods', 'done': 'zones>=3'},
-        {'text': "Sort the market master's goods", 'done': 'zones_played'},
+        {'text': "Ship the market master's goods", 'done': 'zones_played'},
         {'text': 'Report to da Gama', 'done': 'zones_won'}]},
     {'id': 'fort', 'title': 'Spices for the Factory', 'start': 'zones_won', 'steps': [
         {'text': 'Go east and meet the captain', 'done': 'cap_met'},
         {'text': 'Carry 3 crates to the factory', 'done': 'crates_done'},
         {'text': 'Tell the captain', 'done': 'crates_won'},
-        {'text': 'Sail with the Dutch captain', 'done': 'sail_played'},
+        {'text': 'Guard the Dutch spice price', 'done': 'sail_played'},
         {'text': 'Hear the Dutch plan', 'done': 'dutch_won'}]},
     {'id': 'court', 'title': 'Clocks for the Ming Court', 'start': 'dutch_won', 'steps': [
         {'text': 'Go north and meet Matteo Ricci', 'done': 'ricci_met'},
@@ -577,6 +601,7 @@ QUESTS = [
         {'text': 'Get the examiner\'s seal', 'done': 'exam_won'}]},
     {'id': 'japan', 'title': 'The Closing of Japan', 'start': 'exam_won', 'steps': [
         {'text': 'Go east and meet the magistrate', 'done': 'mag_met'},
+        {'text': 'Mind the harbor gate', 'done': 'harbor_played'},
         {'text': 'Visit the Dutch on Deshima', 'done': 'deshima_seen'},
         {'text': 'Tell the old samurai his story', 'done': 'unify_played'},
         {'text': 'Report to the magistrate', 'done': 'unify_won'}]},
@@ -743,7 +768,7 @@ def player_text():
     return out
 
 
-MOD_FLAGS = {'never', 'carrying', 'crates_done', 'clocks_done', 'zones_played', 'sail_played', 'exam_played', 'unify_played',
+MOD_FLAGS = {'harbor_played', 'never', 'carrying', 'crates_done', 'clocks_done', 'zones_played', 'sail_played', 'exam_played', 'unify_played',
              'crates', 'clocks'}
 
 

@@ -4,19 +4,23 @@
 // tools/build_ch16_asia.py) puts a "c16" block on each area. This module
 // reads it and adds what makes each place play differently:
 //   calicut   da Gama's market, 1498: meet the makers of the three trade
-//             zones, then sort goods with the market master
+//             zones, then carry their goods on the monsoon
 //   malacca   the Portuguese fort: carry spice crates into the factory, then
-//             sail with the Dutch captain who will take it from them
+//             uproot rival spice plants for the Dutch captain
 //   beijing   the Ming capital: carry broken clocks to Matteo Ricci, then
 //             sit the exam
-//   nagasaki  Japan closes its doors: visit the Dutch on Deshima and put the
-//             story of the three unifiers in order
-// All four games are learning games (src/minigames/learn/ch16.js).
+//   nagasaki  Japan closes its doors: work the harbor gate, visit Deshima and
+//             put the story of the three unifiers in order
+// The monsoon, monopoly and harbor games are this chapter's own (games.js); the
+// exam and the unifiers are learning templates (src/minigames/learn/ch16.js).
+// The look of each place is in scenery.js.
 //
 // launch.js imports this file (world.module) and calls boot. WorldScene calls
 // create, enterArea, update and act (an "act" is {mod: "..."} in the data).
 
 import { paintArt } from './art.js';
+import { paintScenery, dress, animate } from './scenery.js';
+import { playGame, GAMES } from './games.js';
 import { TILE } from '../../core/tiles.js';
 import { txt, burst, floatText } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
@@ -40,12 +44,12 @@ const ty = y => y * TILE + 14;
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const flags = S => S.state.flags;
 
-export function boot(scene) { paintArt(scene); }
+export function boot(scene) { paintArt(scene); paintScenery(scene); }
 
 // ---------------------------------------------------------------- set up
 
 export function create(S) {
-  paintArt(S);   // already painted at boot; this is a cheap safety net
+  boot(S);       // already painted at boot; this is a cheap safety net
   const st = S.c16 = { people: [], decor: [], stations: [] };
   st.hudBg = S.add.rectangle(2, 17, 10, 13, 0x000000, 0.55).setOrigin(0).setDepth(100).setVisible(false);
   st.hud = txt(S, 6, 16, '', { color: '#ffd75e' }).setDepth(101);
@@ -98,12 +102,18 @@ export function enterArea(S, id) {
   const st = S.c16;
   const area = S.area || S.world.areas[id];
   const c = area.c16;
+  (st.fx || []).forEach(o => { S.tweens.killTweensOf(o); o.destroy(); });
+  st.fx = []; st.anim = null;
   Object.assign(st, { id, c, people: [], decor: [], stations: [], carryImg: null, game: null });
   if (!c) { setHud(S, ''); return; }
   const f = flags(S);
 
   // A load does not travel between times and places.
   if (f.carrying && f.carryArea !== id) dropLoad(S);
+
+  // This chapter's ground, skies, foreground and moving things.
+  dress(S, id, area);
+  unstick(S);
 
   // Buildings, ships and props, each with its own shading and shadow.
   for (const [key, x, y, opt] of c.decor || []) {
@@ -137,6 +147,18 @@ export function enterArea(S, id) {
   S.topLayer.add(st.carryImg);
 }
 
+// A spot saved before the terraces were built may now be inside a wall.
+function unstick(S) {
+  if (S.free(S.px, S.py)) return;
+  for (let r = 1; r < 20; r++) for (const [dx, dy] of [[0, 1], [0, -1], [1, 0], [-1, 0]]) {
+    const x = S.px + dx * r * TILE, y = S.py + dy * r * TILE;
+    if (!S.free(x, y)) continue;
+    S.px = x; S.py = y;
+    S.player.setPosition(x, y); S.playerSh.setPosition(x, y - 1);
+    return;
+  }
+}
+
 // ---------------------------------------------------------------- acts
 
 export function act(S, str) {
@@ -168,6 +190,7 @@ export function update(S, time, dt) {
   const st = S.c16;
   if (!st || !st.c) return;
   depthSort(S);
+  animate(S, time);
   if (st.game && S.overlay !== st.game.root) st.game = null;   // closed some other way
   if (st.game) return;
   const f = flags(S);
@@ -211,12 +234,12 @@ function stations(S) {
 
 // ---------------------------------------------------------------- minigames
 
-const OWNERS = { zones: 'headman', sail: 'dutch', exam: 'examiner', unify: 'veteran' };
-const TITLES = { zones: 'The three zones of trade', sail: 'Who sailed where?', exam: 'The Ming exam', unify: 'Japan united, Japan closed' };
+const OWNERS = { zones: 'headman', sail: 'dutch', exam: 'examiner', unify: 'veteran', harbor: 'magistrate' };
+const TITLES = { zones: 'Ride the monsoon', sail: 'The spice monopoly', harbor: 'The harbor gate', exam: 'The Ming exam', unify: 'Japan united, Japan closed' };
 
 function minigame(S, kind) {
   const st = S.c16;
-  if (!LEARN[kind]) return;
+  if ((!LEARN[kind] && !GAMES[kind]) || S.overlay) return;
   const root = S.panel(TITLES[kind] || 'Test');
   const g = { kind, root, over: false };
   st.game = g;
@@ -238,7 +261,8 @@ function minigame(S, kind) {
     });
   };
   g.finish = finish;
-  playLearn(S, root, LEARN[kind], finish);
+  if (GAMES[kind]) playGame(S, root, kind, finish);
+  else playLearn(S, root, LEARN[kind], finish);
 }
 
 // ---------------------------------------------------------------- the gold arrow
@@ -263,6 +287,7 @@ const GOALS = {
   exam_played: ['beijing', 'examiner'],
   exam_won: ['beijing', 'examiner'],
   mag_met: ['nagasaki', 'magistrate'],
+  harbor_played: ['nagasaki', 'magistrate'],
   deshima_seen: ['nagasaki', 'dutch2'],
   unify_played: ['nagasaki', 'veteran'],
   unify_won: ['nagasaki', 'magistrate'],

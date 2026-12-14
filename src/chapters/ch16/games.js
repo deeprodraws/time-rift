@@ -1,0 +1,385 @@
+// Chapter 16's own minigames. The action itself is the history:
+//   zones   Calicut: carry goods between the three zones of trade on the monsoon
+//   sail    Malacca: uproot rival spice plants to hold the Dutch price
+//   harbor  Nagasaki: send each ship where Japan's closing laws say it must go
+// The keys match the flags (zones_played and so on).
+//
+// Use:  playGame(scene, root, kind, won => ...)   root is WorldScene.panel.
+// Everything draws inside x 44-436, y 48-242 and cleans up with root.
+
+import { txt, button } from '../../core/ui.js';
+import { sfx } from '../../core/sfx.js';
+import { clamp, rand } from '../../core/util.js';
+
+const L = 48, R = 432, MID = 240, TOP = 62, BOT = 208;
+const INK = '#fff4dc', GOLD = '#ffd75e', GOOD = '#8ade6a', BAD = '#ff8a7a', DIM = '#bfe4e0';
+
+export function playGame(S, root, kind, onEnd) {
+  const g = GAMES[kind];
+  const E = { S, root, kind, over: false, layer: null, off: [] };
+  window.__learn = E;   // for the test robot
+
+  const keyDown = e => { if (!E.over) { if (E.key) E.key(e.code); } else if (E.endKey) E.endKey(e.code); };
+  const keyUp = e => { if (E.keyUp) E.keyUp(e.code); };
+  const upd = (time, delta) => { if (E.tick && !E.over) E.tick(Math.min(delta, 50) / 1000, time); };
+  let timer = null;
+  S.input.keyboard.on('keydown', keyDown);
+  S.input.keyboard.on('keyup', keyUp);
+  S.events.on('update', upd);
+  root.once('destroy', () => {
+    S.input.keyboard.off('keydown', keyDown);
+    S.input.keyboard.off('keyup', keyUp);
+    S.events.off('update', upd);
+    if (timer) timer.remove(false);
+    if (window.__learn === E) window.__learn = null;
+  });
+
+  E.add = o => { E.layer.add(o); return o; };
+  E.t = (x, y, s, size = 12, color = INK, o = {}) => E.add(txt(S, x, y, s, { size, color, ...o }));
+  E.say = (s, col = INK) => {
+    if (!E.feed || !E.feed.active) return;
+    let size = 12;
+    E.feed.setFontSize(size).setText(s).setColor(col);
+    while (E.feed.height > 27 && size > 10) E.feed.setFontSize(--size);
+  };
+  E.pop = (x, y, s, col = GOLD) => {
+    const f = E.t(x, y, s, 12, col, { ox: 0.5, oy: 0.5 }).setStroke('#101828', 3);
+    S.tweens.add({ targets: f, y: y - 18, alpha: 0, duration: 900, onComplete: () => f.destroy() });
+  };
+  E.win = why => end(true, why);
+  E.lose = why => end(false, why);
+  const fresh = () => { if (E.layer) E.layer.destroy(true); E.layer = S.add.container(0, 0); root.add(E.layer); E.feed = null; };
+
+  const end = (won, why, quit) => {
+    if (E.ended) return;
+    E.over = true; E.ended = true; E.tick = null; E.key = null;
+    if (quit) { onEnd(false); return; }
+    sfx.play(won ? 'phase' : 'bad');
+    timer = S.time.delayedCall(800, () => {
+      if (!E.layer || !E.layer.active) return;
+      fresh();
+      E.t(MID, 58, won ? 'Done!' : 'Not yet', 16, won ? GOLD : BAD, { ox: 0.5 });
+      const w = E.t(MID, 80, why || '', 12, INK, { ox: 0.5, wrap: 360, align: 'center' });
+      let y = 92 + w.height;
+      E.t(MID, y, 'What you just learned', 12, DIM, { ox: 0.5 });
+      y += 16;
+      g.learn.forEach(s => { const t = E.t(L + 14, y, '- ' + s, 12, INK, { wrap: R - L - 28 }); y += t.height + 3; });
+      const go = () => { E.endKey = null; onEnd(won); };
+      const again = () => { E.endKey = null; start(); };
+      if (won) {
+        E.add(button(S, MID - 40, 222, 80, 16, 'Continue', go));
+        E.endKey = code => { if (code === 'Space' || code === 'Enter') go(); };
+      } else {
+        E.add(button(S, MID - 92, 222, 84, 16, 'Try again', again));
+        E.add(button(S, MID + 8, 222, 84, 16, 'Leave', go));
+        E.endKey = code => { if (code === 'Space' || code === 'Enter') again(); else if (code === 'Escape') go(); };
+      }
+      E.peek = () => ({ ended: true, won });
+      E.act = () => (won ? go() : again());
+    });
+  };
+
+  const start = () => {
+    fresh();
+    Object.assign(E, { over: false, ended: false, tick: null, key: null, keyUp: null, endKey: null, peek: null, act: null });
+    E.t(MID, 50, g.goal, 12, DIM, { ox: 0.5 });
+    E.feed = E.t(MID, 212, '', 12, INK, { ox: 0.5, wrap: 388, align: 'center' });
+    E.add(button(S, R - 36, 28, 40, 12, 'Quit', () => { if (!E.over) end(false, '', true); }, { size: 10 }));
+    g.run(E);
+  };
+  start();
+  return E;
+}
+
+// a painted stretch of sea inside the panel
+function sea(E, top, mid, low) {
+  const S = E.S;
+  E.add(S.add.rectangle(L - 4, TOP, R - L + 8, BOT - TOP, top).setOrigin(0));
+  E.add(S.add.rectangle(L - 4, TOP + 40, R - L + 8, BOT - TOP - 40, mid).setOrigin(0));
+  E.add(S.add.rectangle(L - 4, BOT - 30, R - L + 8, 30, low).setOrigin(0));
+  for (let i = 0; i < 34; i++) E.add(S.add.rectangle(L + (i * 97) % (R - L - 12), TOP + 44 + (i * 37) % (BOT - TOP - 52), 9, 1, 0xbfe4e0, 0.45).setOrigin(0));
+}
+
+// a little ship: hull, mast and a sail or flag that names its people
+function ship(E, x, y, kind) {
+  const S = E.S, c = E.add(S.add.container(x, y));
+  const sail = { spanish: 0xf4e0a0, chinese: 0xc4623a, japanese: 0xd8c8a0 }[kind] || 0xf4f1e8;
+  const box = (bx, by, w, h, col) => S.add.rectangle(bx, by, w, h, col);
+  c.add([S.add.ellipse(0, 9, 34, 6, 0x0a1420, 0.45), box(0, 4, 30, 8, 0x6a3e24).setStrokeStyle(1, 0x1a0c10),
+    box(-13, -1, 8, 4, 0x8a5a34), box(0, -8, 2, 20, 0x3a2416), box(0, -9, 18, 13, sail).setStrokeStyle(1, 0x1a0c10)]);
+  if (kind === 'chinese') for (const dy of [-12, -8, -4]) c.add(box(0, dy, 20, 1, 0x3a2416));
+  if (kind === 'portuguese') c.add([box(0, -9, 3, 11, 0xc8262c), box(0, -9, 11, 3, 0xc8262c)]);
+  if (kind === 'spanish') c.add([box(0, -9, 20, 2, 0xc8262c).setAngle(35), box(0, -9, 20, 2, 0xc8262c).setAngle(-35)]);
+  if (kind === 'english') c.add([box(6, -20, 10, 7, 0xf4f1e8), box(6, -20, 10, 1, 0xc8262c), box(6, -20, 1, 7, 0xc8262c)]);
+  if (kind === 'dutch') [0xe8802e, 0xf4f1e8, 0x2f5fa8].forEach((col, i) => c.add(box(6, -22 + i * 3, 10, 3, col)));
+  if (kind === 'japanese') c.add(S.add.circle(0, -9, 3, 0x22202e));
+  return c;
+}
+
+// ---------------------------------------------------------------- 1. the monsoon
+
+const PORTS = [
+  { name: 'Arab zone', good: 'glass and carpets', x: 92, col: 0xe8a02c },
+  { name: 'India', good: 'cotton', x: MID, col: 0xc4623a },
+  { name: 'China', good: 'silk and porcelain', x: 388, col: 0x3c8a6a },
+];
+
+const monsoon = {
+  goal: 'Sell 7 cargoes before the year ends. Dodge the storms',
+  learn: [
+    'Asian trade had three zones: Arab in the west, India in the middle, China in the east',
+    'Sailors timed their voyages by the seasonal monsoon winds',
+    'No one power ruled this trade, and it was mostly peaceful',
+  ],
+  run(E) {
+    const S = E.S, NEED = 7, SEASONS = 16;
+    sea(E, 0x5a8a9a, 0x2a7a80, 0x1c5a68);
+    const want = i => [0, 1, 2].filter(k => k !== i)[Math.floor(Math.random() * 2)];
+    let at = 1, goal = 1, x = PORTS[1].x, cargo = -1, done = 0, hull = 3, wind = 1, left = 7, season = 0, warned = false;
+    const wants = [want(0), want(1), want(2)];
+    const cards = PORTS.map((p, i) => {
+      E.add(S.add.ellipse(p.x, 182, 92, 24, 0xd8b078).setStrokeStyle(1, 0x5a3622));
+      E.add(S.add.rectangle(p.x - 24, 170, 22, 14, 0xefe0c0)); E.add(S.add.triangle(p.x - 24, 160, 0, 10, 14, 0, 28, 10, p.col));
+      E.add(S.add.rectangle(p.x + 28, 164, 3, 22, 0x6a4630)); E.add(S.add.ellipse(p.x + 28, 152, 24, 9, 0x3c7a46));
+      E.t(p.x, 184, p.name, 12, INK, { ox: 0.5 }).setStroke('#2a1a10', 3);
+      E.t(p.x, 196, 'sells ' + p.good, 10, GOLD, { ox: 0.5 }).setStroke('#2a1a10', 3);
+      const w = E.t(p.x, 90, '', 10, INK, { ox: 0.5, wrap: 104, align: 'center' }).setStroke('#101828', 3);
+      E.add(S.add.rectangle(p.x, 160, 104, 92, 0, 0).setInteractive({ useHandCursor: true })).on('pointerdown', () => press(i));
+      return w;
+    });
+    const vane = E.t(MID, 66, '', 12, INK, { ox: 0.5 }).setStroke('#101828', 3);
+    const score = E.t(L, 68, '', 12, GOLD), hp = E.t(R, 68, '', 12, BAD, { ox: 1 });
+    const boat = ship(E, x, 140, 'trader');
+    const load = E.t(x, 112, '', 10, GOLD, { ox: 0.5 }).setStroke('#101828', 3);
+    const streaks = [];
+    for (let i = 0; i < 14; i++) streaks.push(E.add(S.add.rectangle(L + (i * 61) % (R - L), 114 + (i * 29) % 44, 14, 1, 0xffffff, 0.5)));
+    const show = () => {
+      vane.setText(wind > 0 ? 'WIND >>> to China' : '<<< WIND to the west');
+      score.setText(`Cargoes ${done}/${NEED}  Seasons left ${SEASONS - season}`); hp.setText('Hull ' + hull);
+      cards.forEach((c, i) => c.setText('wants ' + PORTS[wants[i]].good).setColor(cargo === wants[i] ? GOOD : INK));
+      load.setText(cargo < 0 ? 'empty hold' : PORTS[cargo].good);
+    };
+    const docked = () => at >= 0;
+    // pick a port: sail to it, or load there if you are already in it
+    const press = i => {
+      if (E.over) return;
+      if (docked() && i === at) {
+        if (cargo === at) return E.say('That cargo is already aboard.');
+        cargo = at; sfx.play('pickup'); E.say(`Loaded ${PORTS[at].good}. Now find a port that wants it.`, GOLD); show();
+      } else { goal = i; at = -1; sfx.play('select'); }
+    };
+    const arrive = i => {
+      at = i;
+      if (cargo === wants[i]) {
+        done++; cargo = -1; wants[i] = want(i); sfx.play('phase'); E.pop(PORTS[i].x, 126, 'Sold!', GOOD);
+        show();
+        if (done >= NEED) return E.win('Seven cargoes across three zones, all without a war.');
+      }
+      E.say(`In port at ${PORTS[i].name}. Press Space to load ${PORTS[i].good}.`);
+      show();
+    };
+    E.key = code => {
+      if (code === 'ArrowLeft' || code === 'KeyA') press(clamp((docked() ? at : goal) - 1, 0, 2));
+      else if (code === 'ArrowRight' || code === 'KeyD') press(clamp((docked() ? at : goal) + 1, 0, 2));
+      else if ((code === 'Space' || code === 'ArrowUp' || code === 'KeyW') && docked()) press(at);
+    };
+    E.tick = dt => {
+      left -= dt;
+      if (left < 2 && !warned) { warned = true; sfx.play('bad'); E.say('The season is turning! Get into a port before the storm.', BAD); }
+      if (left <= 0) {
+        if (!docked()) {
+          hull--; S.cameras.main.shake(250, 0.008); E.pop(x, 120, 'STORM!', BAD);
+          if (hull <= 0) { show(); return E.lose('Three storms caught you at sea. Wait in port when the season turns.'); }
+        }
+        if (++season >= SEASONS) { show(); return E.lose('The trading year is over and your hold is still not sold.'); }
+        wind = -wind; left = Math.max(4.6, 7 - season * 0.3); warned = false; show();
+      }
+      if (!docked()) {
+        const d = Math.sign(PORTS[goal].x - x) || 1, speed = d === wind ? 105 : 26;
+        x += d * speed * dt;
+        boat.setScale(d < 0 ? -1 : 1, 1);
+        if ((PORTS[goal].x - x) * d <= 0) { x = PORTS[goal].x; arrive(goal); }
+        else if (d !== wind && !warned) E.say('Sailing against the monsoon is slow. Turn back, or wait in port.', DIM);
+      }
+      boat.setPosition(x, 140 + Math.sin(left * 5) * (left < 2 ? 3 : 1));
+      load.setPosition(x, 112);
+      vane.setColor(left < 2 ? BAD : INK);
+      for (const s of streaks) { s.x += wind * (left < 2 ? 190 : 80) * dt; if (s.x > R - 8) s.x = L + 6; if (s.x < L + 6) s.x = R - 8; }
+    };
+    E.say('Left and right, or click a port, to sail. Space loads cargo.');
+    show();
+    E.peek = () => ({ at, goal, x, cargo, wants: wants.slice(), wind, left, done, hull });
+    // the robot only ever sails with the wind, and only if it can make port in time
+    E.act = () => {
+      if (!docked()) return;
+      const ok = i => i >= 0 && Math.sign(PORTS[i].x - x) === wind && Math.abs(PORTS[i].x - x) / 105 < left - 0.3;
+      const buyer = wants.findIndex((w, i) => w === cargo && i !== at);
+      if (buyer >= 0) { if (ok(buyer)) press(buyer); }
+      else if (cargo !== at && wants.includes(at)) press(at);
+      else press([0, 1, 2].find(i => ok(i) && wants.includes(i)) ?? at);
+    };
+  },
+};
+
+// ---------------------------------------------------------------- 2. the monopoly
+
+const ISLES = [[96, 100, true], [112, 178, false], [216, 126, false], [272, 182, false], [328, 100, false], [388, 158, false]];
+
+const monopoly = {
+  goal: 'Hold the Dutch spice price until the fleet sails home',
+  learn: [
+    'The Dutch held a monopoly on cloves, nutmeg and mace',
+    'They uprooted spice plants on islands they did not control',
+    'Later they relied on fees for carrying goods between Asian ports',
+  ],
+  run(E) {
+    const S = E.S, TIME = 50;
+    sea(E, 0x3a7a80, 0x2a6a74, 0x1c4a5c);
+    let price = 70, time = TIME, next = 0.4, sx = 96, sy = 126, tx = sx, ty = sy;
+    const isles = ISLES.map(([x, y, ours]) => {
+      E.add(S.add.ellipse(x + 3, y + 5, 58, 24, 0x0a1a24, 0.5));
+      E.add(S.add.ellipse(x, y, 56, 24, 0xd8b078));
+      E.add(S.add.ellipse(x, y - 3, 42, 16, ours ? 0x3c8a4a : 0x2c6a3a));
+      if (ours) {
+        E.add(S.add.rectangle(x - 1, y - 14, 2, 20, 0x3a2416));
+        [0xe8802e, 0xf4f1e8, 0x2f5fa8].forEach((c, i) => E.add(S.add.rectangle(x + 6, y - 22 + i * 3, 12, 3, c)));
+        E.t(x, y + 2, 'Ours', 10, INK, { ox: 0.5 }).setStroke('#101828', 3);
+      }
+      const plant = E.add(S.add.container(x, y - 4).setVisible(false));
+      const crown = S.add.circle(0, -9, 8, 0x58a848).setStrokeStyle(1, 0x10281c);
+      const fruit = [[-4, -11], [3, -7], [1, -14]].map(([a, b]) => S.add.circle(a, b, 2, 0xc8262c));
+      const bar = S.add.rectangle(-14, 6, 28, 3, 0xffd75e).setOrigin(0, 0.5);
+      plant.add([S.add.rectangle(0, -2, 3, 10, 0x6a4630), crown, ...fruit, bar]);
+      if (!ours) E.add(S.add.rectangle(x, y - 6, 60, 40, 0, 0).setInteractive({ useHandCursor: true })).on('pointerdown', () => { tx = x; ty = y + 12; });
+      return { x, y, ours, plant, bar, fruit, grow: -1, pull: 0 };
+    });
+    const boat = ship(E, sx, sy, 'dutch');
+    E.add(S.add.rectangle(L, 74, 122, 10, 0x101828).setOrigin(0, 0.5).setStrokeStyle(1, 0xfff4dc));
+    const meter = E.add(S.add.rectangle(L + 1, 74, 84, 8, 0x8ade6a).setOrigin(0, 0.5));
+    E.t(L + 128, 68, 'Price', 12, GOLD);
+    const clock = E.t(R, 68, '', 12, INK, { ox: 1 });
+    const held = {};
+    E.key = code => { held[code] = true; };
+    E.keyUp = code => { held[code] = false; };
+    const axis = (a, b) => (held[a] ? 1 : 0) - (held[b] ? 1 : 0);
+    E.tick = dt => {
+      time -= dt; next -= dt;
+      const age = 1 - time / TIME;
+      if (next <= 0) {
+        const free = isles.filter(i => !i.ours && i.grow < 0);
+        if (free.length) { const i = free[Math.floor(Math.random() * free.length)]; i.grow = 0; i.pull = 0; i.plant.setVisible(true); }
+        next = 2.5 - age * 1.5;
+      }
+      const kx = clamp(axis('ArrowRight', 'ArrowLeft') + axis('KeyD', 'KeyA'), -1, 1), ky = clamp(axis('ArrowDown', 'ArrowUp') + axis('KeyS', 'KeyW'), -1, 1);
+      if (kx || ky) { tx = clamp(sx + kx * 14, L + 12, R - 12); ty = clamp(sy + ky * 14, TOP + 26, BOT - 8); }
+      const d = Math.hypot(tx - sx, ty - sy);
+      if (d > 1) { const m = Math.min(d, 118 * dt); boat.setScale(tx < sx ? -1 : 1, 1); sx += (tx - sx) / d * m; sy += (ty - sy) / d * m; }
+      boat.setPosition(sx, sy);
+      for (const i of isles) {
+        if (i.grow < 0) continue;
+        if (Math.hypot(i.x - sx, i.y + 8 - sy) < 24) {
+          i.pull += dt;
+          i.plant.setAngle(Math.sin(i.pull * 40) * 14);
+          if (i.pull > 0.5) { i.grow = -1; i.plant.setVisible(false).setAngle(0); price = Math.min(100, price + 4); sfx.play('pickup'); E.pop(i.x, i.y - 20, 'Uprooted', GOOD); }
+          continue;
+        }
+        i.pull = 0; i.plant.setAngle(0);
+        i.grow += dt / (8.5 - age * 3);
+        i.bar.width = 28 * Math.min(1, i.grow);
+        i.bar.setFillStyle(i.grow > 0.7 ? 0xff6a5a : 0xffd75e);
+        i.fruit.forEach((f, n) => f.setVisible(i.grow > 0.3 + n * 0.2));
+        if (i.grow >= 1) {
+          i.grow = -1; i.plant.setVisible(false); price -= 14; sfx.play('bad');
+          E.pop(i.x, i.y - 20, 'Sold by a rival', BAD); E.say('More spice reached the market, so your price fell.', BAD);
+        }
+      }
+      meter.width = Math.max(0, price * 1.2);
+      meter.setFillStyle(price < 30 ? 0xff6a5a : 0x8ade6a);
+      clock.setText('Fleet sails in ' + Math.ceil(Math.max(0, time)));
+      if (price <= 0) E.lose('Spice flooded the market and your price collapsed.');
+      else if (time <= 0) E.win('The price held. The islanders paid for it with their plants.');
+    };
+    E.say('Arrows, WASD or click an island. Stay there to uproot its plant.');
+    E.peek = () => ({ price, time, x: sx, y: sy, plants: isles.filter(i => i.grow >= 0).map(i => ({ x: i.x, y: i.y, grow: i.grow })) });
+    E.act = () => { const i = isles.filter(p => p.grow >= 0).sort((a, b) => b.grow - a.grow)[0]; if (i) { tx = i.x; ty = i.y + 12; } };
+  },
+};
+
+// ---------------------------------------------------------------- 3. the harbor gate
+
+const FLAGS = {
+  dutch: ['Dutch ship', 'to'], chinese: ['Chinese junk', 'town'], portuguese: ['Portuguese ship', 'away'],
+  spanish: ['Spanish ship', 'away'], english: ['English ship', 'away'], japanese: ['Japanese ship\nheading out', 'away'],
+  books: ['Dutch ship with\nWestern books', 'away'],
+};
+const WHY = {
+  dutch: 'The Dutch may still trade, but only from Deshima.',
+  chinese: 'Chinese ships may still trade at Nagasaki.',
+  portuguese: 'The Portuguese are shut out of Japan.',
+  spanish: 'The Spanish are shut out of Japan.',
+  english: 'The English gave up this trade. They have no place here.',
+  japanese: 'Japanese ships may no longer sail overseas.',
+  books: 'Western books are banned, so Christian ideas stay out.',
+};
+// every kind comes up, and the book carriers only once you know the rules
+const EARLY = ['dutch', 'chinese', 'portuguese', 'dutch', 'japanese', 'chinese'];
+const LATE = ['spanish', 'books', 'english', 'dutch', 'chinese', 'japanese', 'books', 'portuguese'];
+const WAYS = { to: ['1 Deshima', 92], town: ['2 Town dock', 135], away: ['3 Turn back', 178] };
+
+const harbor = {
+  goal: 'Send 14 ships where the law says. 3 mistakes and you fail',
+  learn: [
+    'By the 1640s only Dutch and Chinese ships traded, and only at Nagasaki',
+    'The Dutch were confined to Deshima, an island in the bay',
+    'Japanese ships were kept home, and Western books were banned',
+  ],
+  run(E) {
+    const S = E.S, GATE = 190;
+    sea(E, 0x4a4478, 0x24406a, 0x182c50);
+    E.add(S.add.rectangle(GATE, TOP + 20, 2, BOT - TOP - 26, 0xffd75e, 0.7).setOrigin(0));
+    for (const [way, [label, y]] of Object.entries(WAYS)) E.add(button(S, L, y - 9, 92, 18, label, () => send(way), { size: 10 }));
+    const mix = list => list.map(k => [Math.random(), k]).sort((a, b) => a[0] - b[0]).map(p => p[1]);
+    const order = mix(EARLY).concat(mix(LATE));
+    const ships = [];
+    let next = 0, spawned = 0, sent = 0, wrong = 0;
+    const score = E.t(MID, 68, '', 12, GOLD, { ox: 0.5 }), bad = E.t(R, 68, '', 12, BAD, { ox: 1 });
+    const show = () => { score.setText(`Ships ${sent}/${order.length}`); bad.setText('Mistakes ' + wrong + '/3'); };
+    const spawn = () => {
+      const kind = order[spawned++];
+      const x = R - 30, c = ship(E, x, 134 + rand(-8, 8), kind === 'books' ? 'dutch' : kind);
+      if (kind === 'books') c.add([S.add.rectangle(10, -1, 11, 8, 0xa8743f).setStrokeStyle(1, 0x1a0c10), S.add.rectangle(10, -2, 7, 4, 0xc8262c)]);
+      if (kind === 'japanese') c.add(S.add.triangle(24, 2, 0, 0, 8, 5, 0, 10, 0xffd75e));
+      c.add(txt(S, 0, 14, FLAGS[kind][0], { size: 10, color: INK, ox: 0.5, align: 'center' }).setStroke('#101828', 3));
+      ships.push({ kind, c, x });
+    };
+    const judge = (s, way) => {
+      const right = FLAGS[s.kind][1] === way;
+      sent++;
+      if (right) { sfx.play('pickup'); E.pop(s.x, 100, 'Correct', GOOD); E.say(WHY[s.kind], GOOD); }
+      else { wrong++; sfx.play('bad'); E.pop(s.x, 100, 'Wrong', BAD); E.say(WHY[s.kind], BAD); }
+      S.tweens.add({ targets: s.c, x: way === 'away' ? R - 20 : 150, y: way ? WAYS[way][1] : 134, alpha: 0, duration: 800, onComplete: () => s.c.destroy() });
+      show();
+      if (wrong >= 3) E.lose('The shogun needs a sharper eye at this gate.');
+      else if (sent >= order.length) E.win('The bay is in order. The door stays almost shut.');
+    };
+    const send = way => { if (E.over) return; const s = ships.shift(); if (s) judge(s, way); };
+    E.key = code => {
+      if (code === 'Digit1' || code === 'ArrowUp' || code === 'KeyW') send('to');
+      else if (code === 'Digit2' || code === 'ArrowLeft' || code === 'KeyA') send('town');
+      else if (code === 'Digit3' || code === 'ArrowDown' || code === 'KeyS') send('away');
+    };
+    E.tick = dt => {
+      next -= dt;
+      const speed = 30 + spawned * 2.2;
+      if (next <= 0 && spawned < order.length && (!ships.length || ships[ships.length - 1].x < R - 120)) { spawn(); next = Math.max(1.3, 3 - spawned * 0.12); }
+      for (const s of ships) { s.x -= speed * dt; s.c.x = s.x; }
+      if (ships.length && ships[0].x <= GATE) judge(ships.shift(), null);
+    };
+    E.say('Dutch to Deshima. Chinese to the town. Turn the others back.');
+    show();
+    E.peek = () => ({ sent, wrong, front: ships[0] && { kind: ships[0].kind, x: ships[0].x, way: FLAGS[ships[0].kind][1] } });
+    E.act = () => { if (ships[0]) send(FLAGS[ships[0].kind][1]); };
+  },
+};
+
+export const GAMES = { zones: monsoon, sail: monopoly, harbor };

@@ -526,7 +526,7 @@
       "done": "zones>=3"
      },
      {
-      "text": "Sort the market master's goods",
+      "text": "Ship the market master's goods",
       "done": "zones_played"
      },
      {
@@ -553,7 +553,7 @@
       "done": "crates_won"
      },
      {
-      "text": "Sail with the Dutch captain",
+      "text": "Guard the Dutch spice price",
       "done": "sail_played"
      },
      {
@@ -597,6 +597,10 @@
      {
       "text": "Go east and meet the magistrate",
       "done": "mag_met"
+     },
+     {
+      "text": "Mind the harbor gate",
+      "done": "harbor_played"
      },
      {
       "text": "Visit the Dutch on Deshima",
@@ -653,24 +657,24 @@
      }
     },
     "map": [
-     "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ",
-     "Q..........................................Q",
-     "Q.*......................................*.Q",
-     "Q.......Q........XXXXXXXXXXX.......Q.......Q",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
      "Q................XXXXXXXXXXX...............Q",
-     "Q..Q.............XXXXXXXXXXX...............Q",
-     "Q................XXXXXXXXXXX............Q..Q",
-     "Q..........................................Q",
-     "Q..........................................Q",
+     "Q.*...Q.XXXXX....XXXXXXXXXXX...XXXXX.Q...*.Q",
+     "Q..Q....XXXXX....XXXXXXXXXXX...XXXXX.......Q",
+     "Q.......XXXXX....XXXXXXXXXXX...XXXXX....Q..Q",
+     "QHHHHHHHHHHHHHdddHHHHHHHHHHHdddHHHHHHHHHHHHQ",
+     "QHHHHHHHHHHHHHdddHHHHHHHHHHHdddHHHHHHHHHHHHQ",
      "Q...,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,...Q",
      "Q...,,N,,,,,N,,,,,,,,,,,,,,,,,,N,,,,,N,,...Q",
      "Q...,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,...Q",
      "Q...,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,...Q",
      "Q..Q,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,...p",
      "Q...,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,...p",
-     "Q...,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,...Q",
-     "Q...,,,XXX,,,,,,,,,,,@,,,,,,,,,,,,,XXX,,...Q",
-     "Q...,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,...Q",
+     "QXXXXX,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,...Q",
+     "QXXXXX,XXX,,,,,,,,,,,@,,,,,,,,,,,,,XXX,,...Q",
+     "QXXXXX,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,...Q",
      "Q..........................................Q",
      "Q::::::::::::::::::::::::::::::::::::::::::Q",
      "Q:*::::::::::::::::::::::::::::::::::::::::Q",
@@ -702,6 +706,21 @@
        16
       ],
       [
+       "c16_kshop",
+       10,
+       6
+      ],
+      [
+       "c16_kshop",
+       33,
+       6
+      ],
+      [
+       "c16_kshop",
+       3,
+       17
+      ],
+      [
        "c16_carrack",
        32,
        27
@@ -731,7 +750,7 @@
         },
         {
          "lines": [
-          "Three makers, three parts of the sea trade. The market master keeps the stalls. Help him sort his goods, and you will know this place."
+          "Three makers, three parts of the sea trade. The market master has a ship. Carry his goods, and you will know this place."
          ],
          "if": [
           "zones>=3",
@@ -784,7 +803,7 @@
         {
          "lines": [
           "This market belongs to our ruler, a Hindu king. Your captain thought he might be a Christian. He is not.",
-          "Goods come here from every shore. Can you tell which part of the trade each one comes from? Sort them for me."
+          "Goods come here from every shore. Ride the monsoon between the three zones and bring each port what it wants."
          ],
          "if": [
           "zones>=3",
@@ -805,7 +824,7 @@
         },
         {
          "lines": [
-          "Well sorted. Your captain should hear about this."
+          "Well sailed. Your captain should hear about this."
          ],
          "if": [
           "zones_played",
@@ -1123,22 +1142,22 @@
      }
     },
     "map": [
-     "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ",
-     "Q..........................................Q",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
      "Q.*.HHHHHHHHHHHHHHHHHHHHHHH..............*.Q",
-     "Q...H______XXXXXXXXX______H....Q...........Q",
-     "Q...H_____ZXXXXXXXXX____*_H.............Q..Q",
+     "Q...H______XXXXXXXXX______H..Q..XXXXX......Q",
+     "Q...H_____ZXXXXXXXXX____*_H.....XXXXX......Q",
+     "Q...H______XXXXXXXXX______H.....XXXXX.....QQ",
      "Q...H______XXXXXXXXX______H................Q",
-     "Q...H______XXXXXXXXX______H................Q",
+     "Q...H________ddddd________H................Q",
      "Q...H_____________________H................Q",
-     "Q...H_____________________H................Q",
-     "Q...H_____________________H..Q.............Q",
-     "Q...HXXXXXXX______________H................Q",
-     "Q...HXXXXXXX______________H................Q",
-     "Q...HXXXXXXX______________H................Q",
+     "Q...H_____________________H..XXXXX.........Q",
+     "Q...HXXXXXXX______________H..XXXXX....XXXXXQ",
+     "Q...HXXXXXXX______________H..XXXXX....XXXXXQ",
+     "Q...HXXXXXXX______________H...........XXXXXQ",
      "x...H________________Z____H................p",
-     "x...H_____________________H........Q.......p",
-     "Q...H_____________________H................Q",
+     "x...H_____________________H................p",
+     "Q...H_____________________H.Q......Q.......Q",
      "Q...HHHHHHHHHH___HHHHHHHHHH................Q",
      "Q,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Q",
      "Q,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Q",
@@ -1198,6 +1217,21 @@
        "c16_junk",
        9,
        27
+      ],
+      [
+       "c16_stilt",
+       34,
+       5
+      ],
+      [
+       "c16_stilt",
+       40,
+       12
+      ],
+      [
+       "c16_stilt",
+       31,
+       11
       ]
      ],
      "people": [
@@ -1341,7 +1375,7 @@
          "lines": [
           "The Portuguese are tired, and they cheat their own king. We Dutch have more ships and better guns.",
           "One day we will take this fort, and build our own port on Java. Batavia, we will call it.",
-          "Sail with me. Show me you know who did what in these waters."
+          "Sail with me. We uproot spice plants we do not rule, so our price stays high."
          ],
          "if": [
           "crates_won",
@@ -1354,7 +1388,7 @@
         },
         {
          "lines": [
-          "Not bad. You know these seas. In time our merchants will grow rich here, and Holland will have its golden age.",
+          "A hard trade, but it pays. In time our merchants will grow rich here, and Holland will have its golden age.",
           "Here. A little something from the Spice Islands."
          ],
          "if": [
@@ -1456,7 +1490,7 @@
       },
       {
        "name": "Junk Captain",
-       "sprite": "c16_junk",
+       "sprite": "c16_junkman",
        "talk": [
         {
          "lines": [
@@ -1613,15 +1647,15 @@
      }
     },
     "map": [
-     "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
-     "R__________________________________________R",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
      "R_*____________XXXXXXXXXXXXXXX___________*_R",
-     "R______________XXXXXXXXXXXXXXX_____________R",
-     "R__T___________XXXXXXXXXXXXXXX__________T__R",
-     "R___________L__XXXXXXXXXXXXXXX__L__________R",
-     "R______________XXXXXXXXXXXXXXX_____________R",
-     "R__________________________________________R",
-     "R__________________________________________R",
+     "R__TXXXXX______XXXXXXXXXXXXXXX______XXXXX__R",
+     "R___XXXXX___L__XXXXXXXXXXXXXXX__L___XXXXX__R",
+     "R___XXXXX______XXXXXXXXXXXXXXX______XXXXX__R",
+     "RHHHHHHHHHHdddHHHHHHHHHHHHHHHHHdddHHHHHHHHHR",
+     "RHHHHHHHHHHdddHHHHHHHHHHHHHHHHHdddHHHHHHHHHR",
      "R__________________________________________R",
      "R__________________________________________R",
      "R,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R",
@@ -1631,8 +1665,8 @@
      "R__________________________________________R",
      "R__________________________________________R",
      "Rssssssssssssssssss________________________R",
-     "Rssssssssssssssssss______T____XXXXXXXXX____R",
-     "RssXXXXXXXXXXXXXsss___________XXXXXXXXX____R",
+     "Rssssssssssssssssss______T____XXXXXXXXX_XXXR",
+     "RssXXXXXXXXXXXXXsss___________XXXXXXXXX_XXXR",
      "RssXXXXXXXXXXXXXsss___________XXXXXXXXX____R",
      "Rssssssssssssssssss___________XXXXXXXXX____R",
      "RsssssssssssssssXXX________________________R",
@@ -1680,6 +1714,21 @@
        "c16_workshop",
        34,
        21
+      ],
+      [
+       "c16_hutong",
+       6,
+       6
+      ],
+      [
+       "c16_hutong",
+       38,
+       6
+      ],
+      [
+       "c16_pagoda",
+       41,
+       19
       ]
      ],
      "people": [
@@ -2084,24 +2133,24 @@
      }
     },
     "map": [
-     "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-     "T..........................................T",
-     "T.*......................................*.T",
-     "T.............T...............T............T",
-     "T....XXXXXXX.....XXXXXXXXXXX.....XXXXXXX...T",
-     "T....XXXXXXX.....XXXXXXXXXXX.....XXXXXXX...T",
-     "T....XXXXXXX.....XXXXXXXXXXX.....XXXXXXX...T",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "T.*...........T...............T..........*.T",
+     "T....XXXXXXX.....XXXXXXXXXXXXXXXXXXXXXXX...T",
+     "T....XXXXXXX.XXX.XXXXXXXXXXXXXXXXXXXXXXX...T",
+     "T....XXXXXXX.XXX.XXXXXXXXXXXXXXXXXXXXXXX...T",
      "T................XXXXXXXXXXX...............T",
-     "T...................,,,,...................T",
+     "THHHHHHHdddHHHHHHHH.,,,,.HHHHHHHHdddHHHHHHHT",
      "T...............L...,,,,....L..............T",
      "T...XXXXX...........,,,,.................T.T",
      "T...XXXXX...........,,,,...................T",
      "T...................,,,,...................T",
      "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,T",
      "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,T",
-     "T..........................................T",
-     "T..T.........n.............................T",
-     "T..........................................T",
+     "T..................................XXXXX...T",
+     "T..XXXXX.....n.....................XXXXX...T",
+     "T..XXXXX...........................XXXXX...T",
      "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEvvEEEEEEEEEEEEE",
      "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~vv~~~~~~~~~~~~~",
      "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~vv~~~~~~~~~~~~~",
@@ -2136,6 +2185,26 @@
        "c16_forge",
        6,
        11
+      ],
+      [
+       "c16_pagoda",
+       14,
+       6
+      ],
+      [
+       "c16_machiya",
+       30,
+       6
+      ],
+      [
+       "c16_machiya",
+       37,
+       17
+      ],
+      [
+       "c16_machiya",
+       5,
+       17
       ],
       [
        "c16_dutchhouse",
@@ -2191,6 +2260,19 @@
           ],
           "shards": 1,
           "note": "Ieyasu banned Christianity in 1614. In 1616 foreign traders were confined to a few cities, and in the 1630s Japanese ships were forbidden to sail overseas."
+         }
+        },
+        {
+         "lines": [
+          "First, work the harbor gate for me. Send each ship where our law says it must go."
+         ],
+         "if": [
+          "mag_met",
+          "!harbor_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:harbor"
          }
         },
         {

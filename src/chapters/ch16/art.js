@@ -6,12 +6,23 @@
 // some texture (stone courses, brick, tiles, planks). A dark outline goes
 // round the solid parts the way it does on the people.
 import { paintPeople } from '../../core/people.js';
+
+// ---------------------------------------------------------------- palette
+// Monsoon sea light over spice ports. Five main colours and a light.
+export const PAL = {
+  laterite: '#b4553a',   // red earth and roof tile
+  saffron: '#e8a02c',    // spice heaps, silk, lanterns
+  monsoon: '#2a7a80',    // wet-season sea
+  palm: '#3c7a46',       // coconut and banana leaf
+  indigo: '#34406e',     // deep water, night cloth, far hills
+  light: '#ffdfa0',      // low sun through cloud
+};
 // ---------------------------------------------------------------- colour
 
 function rgb(hex) { const n = parseInt(hex.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
 function hexOf(r, g, b) { const c = v => Math.max(0, Math.min(255, Math.round(v))); return '#' + ((1 << 24) | (c(r) << 16) | (c(g) << 8) | c(b)).toString(16).slice(1); }
 // k < 0: into shadow, cooler and a little purple. k > 0: into light, warmer.
-function sh(hex, k) {
+export function sh(hex, k) {
   const [r, g, b] = rgb(hex);
   if (k < 0) { const f = 1 + k * 0.32; return hexOf(r * f * 0.95, g * f * 0.92, b * f * 1.04 + 6 * -k); }
   const t = k * 0.28;
@@ -20,13 +31,13 @@ function sh(hex, k) {
 function mixc(a, b, t) { const x = rgb(a), y = rgb(b); return hexOf(x[0] + (y[0] - x[0]) * t, x[1] + (y[1] - x[1]) * t, x[2] + (y[2] - x[2]) * t); }
 
 // a repeatable "random" so every painting comes out the same
-function hash(x, y, s = 0) { let h = (x * 374761393 + y * 668265263 + s * 2147483647) | 0; h = (h ^ (h >>> 13)) * 1274126177; return ((h ^ (h >>> 16)) >>> 0) / 4294967295; }
+export function hash(x, y, s = 0) { let h = (x * 374761393 + y * 668265263 + s * 2147483647) | 0; h = (h ^ (h >>> 13)) * 1274126177; return ((h ^ (h >>> 16)) >>> 0) / 4294967295; }
 
 // ---------------------------------------------------------------- painter
 
 const LINE = '#120a18';
 
-function tex(scene, key, w, h, paint, o = {}) {
+export function tex(scene, key, w, h, paint, o = {}) {
   if (scene.textures.exists(key)) return;
   const t = scene.textures.createCanvas(key, w, h), c = t.getContext();
   const R = (col, x, y, ww = 1, hh = 1) => { if (ww <= 0 || hh <= 0) return; c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), Math.round(ww), Math.round(hh)); };
@@ -569,7 +580,7 @@ export const CAST = {
   c16_dutch: { skin: 'pale', tunic: '#22202e', legs: '#3a3a52', hat: feltHat('#22202e', '#e8802e'), collar: '#ffffff', moustache: '#c9a860', beard: '#c9a860', item: 'sword', boots: '#2a1c18' },
   c16_xavier: { skin: 'fair', robe: '#1e1e26', hat: 'cap', hatCol: '#1e1e26', beard: '#3a2a22', beard2: 1, collar: '#f4f1e8', item: cross },
   c16_friar: { skin: 'fair', robe: '#6a4a32', hat: 'hood', hatCol: '#6a4a32', beard: '#5a4a3a', sash: '#f1ece0', item: 'book' },
-  c16_junk: { skin: 'pale', tunic: '#3a4a6a', legs: '#22202e', hat: 'kasa', hatCol: '#c9a860', moustache: '#2a1c18', item: 'staff' },
+  c16_junkman: { skin: 'pale', tunic: '#3a4a6a', legs: '#22202e', hat: 'kasa', hatCol: '#c9a860', moustache: '#2a1c18', item: 'staff' },
   c16_cinnamon: { skin: 'brown', tunic: '#e8dcc0', legs: '#2f6a5a', hair: '#1a1018', hat: 'topknot', moustache: '#2a1c18', item: cinnamonSticks },
   c16_english: { skin: 'pale', tunic: '#5a2a3a', legs: '#3a3a52', hat: feltHat('#3a2a22'), collar: '#ffffff', moustache: '#a8784a', item: cloth, boots: '#2a1c18' },
   // Beijing
