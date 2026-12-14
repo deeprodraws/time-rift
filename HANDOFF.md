@@ -1,0 +1,35 @@
+# Time Rift handoff (written 2026-12-14)
+
+Read this, then `TODO.md`, then `docs/chapter-style.md`. `README.md` explains how the code is built.
+
+## The game
+Co-op AP World History game. Phaser 3.80.1, plain JavaScript, no build step. Story, exploration and cutscenes matter most. Pixel art with depth. Must run on 4GB school Chromebooks. GitHub `deeprodraws/time-rift`, live site https://time-rift-f093b.web.app (Firebase). Main focus is chapters 16 to 30.
+
+## Rules
+- Work only in `C:\Users\mikic\Misson AP\.claude\worktrees\all-chapters` (branch `all-chapters`). The main folder is used by Claude Duet, which switches its branch.
+- Never push to main or deploy without asking. Ask before every push.
+- History only from the Stearns textbook, in our own words: `C:\Users\mikic\OneDrive\Documents\School\AP World\Textbook.pdf` (read with pymupdf, contents on PDF page 7). Never commit it.
+- No passwords, secrets or payments. The user handles those. Ask before security changes (database rules).
+- Not on the user's personal .com site.
+- Original art only. References set mood, never copy.
+- Keep messages short and simple. No em dashes or semicolons.
+
+## What the user wants
+- Every chapter is its own world: own theme, personality, layered depth, and new fun games that teach. Chapter 17's mood board: a Little Nightmares smog factory where everything is huge, plus the layered grey city from Undertale.
+- Boss fights redone later, not Undertale style, several phases, unique mechanics.
+- Pictures of progress sent to their phone now and then (Remote Control is on per chat, turn it on again in a new one).
+
+## State
+- Chapters 16 to 22 are on local `all-chapters`. Nothing pushed since chapters 11 to 16.
+- Rebuilt to the style guide: 17, 18, 19, 20, 22. In progress when written: 21 (branch `redo-21`) and 16 (branch `redo-16`). Merge each branch, then look at it.
+- 23 to 30 not started.
+- Nobody has played the new chapters or their games. Chapter 19's maps changed.
+- ElevenMusic: a scheduled task `daily-music-download` runs at about 4:14 PM every day.
+
+## How to build and check
+- At most 2 builder agents at once, `model: sonnet`, `isolation: worktree`. Base brief: `docs/chapter-brief.md`. First step for them: `git switch -c chapter-N all-chapters`.
+- Show builders good screenshots as the bar (chapter 17, 19 and 20). For module chapters `paintMap` is never called, paint from `enterArea` (see `src/chapters/ch19/scenery.js`).
+- After merging, add the chapter to `data/chapters/index.json`.
+- Builders may not run a web server. The lead takes pictures: run `python -m http.server 8081` in the worktree in the background, then, one at a time:
+  `"/c/Program Files/Google/Chrome/Application/chrome.exe" --headless=new --disable-gpu --hide-scrollbars --window-size=960,558 --virtual-time-budget=240000 --disk-cache-size=1 --user-data-dir=<new scratch folder> --screenshot=<out.png> "http://localhost:8081/tools/shot.html?id=<chapter id>&area=<area>"`
+- `tools/shot.html` is a local test tool, not committed. Its `act=game:` option does not reliably open games yet.
