@@ -1,0 +1,2493 @@
+{
+ "id": "ch16-asian-transitions",
+ "title": "Chapter 16: Asian Transitions in an Age of Global Change",
+ "boss": {
+  "name": "The Iron Carrack",
+  "hp": 2300,
+  "sprite": "c16_ironcarrack",
+  "bullets": {
+   "rain": "c16_ball",
+   "side": "c16_nutmeg",
+   "aimed": "c16_shot",
+   "fan": "c16_nutmeg"
+  }
+ },
+ "storyMusic": "story",
+ "vocab": [
+  {
+   "term": "Vasco da Gama",
+   "definition": "Portuguese captain who reached India by sea in 1498"
+  },
+  {
+   "term": "Calicut",
+   "definition": "Great market port on India's Malabar Coast"
+  },
+  {
+   "term": "Mercantilists",
+   "definition": "Thinkers who said a kingdom's power came from its gold and silver"
+  },
+  {
+   "term": "Monsoon winds",
+   "definition": "Seasonal winds that shaped the old sea routes of Asia"
+  },
+  {
+   "term": "Coasting",
+   "definition": "Sailing along the shore and steering by towns and landmarks"
+  },
+  {
+   "term": "Factories",
+   "definition": "Warehouses where spices were stored until they were shipped"
+  },
+  {
+   "term": "Ormuz",
+   "definition": "Portuguese fort town at the south end of the Persian Gulf"
+  },
+  {
+   "term": "Goa",
+   "definition": "Portuguese fort town on India's west coast, taken in 1510"
+  },
+  {
+   "term": "Malacca",
+   "definition": "Port at the tip of the Malay peninsula, stormed in 1511"
+  },
+  {
+   "term": "Batavia",
+   "definition": "Dutch port on the island of Java, built in 1620"
+  },
+  {
+   "term": "Tribute regime",
+   "definition": "Rule where conquered leaders paid set amounts of crops"
+  },
+  {
+   "term": "Luzon",
+   "definition": "Northern Philippine island conquered by Spain in the 1560s"
+  },
+  {
+   "term": "Mindanao",
+   "definition": "Southern Philippine island whose Muslim rulers resisted Spain"
+  },
+  {
+   "term": "Francis Xavier",
+   "definition": "Jesuit who converted low-caste fishers in India from the 1540s"
+  },
+  {
+   "term": "Robert di Nobili",
+   "definition": "Jesuit who tried to convert high-caste Hindus first"
+  },
+  {
+   "term": "Hongwu",
+   "definition": "Peasant leader who drove out the Mongols and founded the Ming"
+  },
+  {
+   "term": "Yongle",
+   "definition": "Third Ming emperor, who sent out the Zheng He voyages"
+  },
+  {
+   "term": "Zheng He",
+   "definition": "Admiral who led seven great Ming voyages from 1405 to 1433"
+  },
+  {
+   "term": "Scholar-gentry",
+   "definition": "Confucian elite who ran China and owned much of its land"
+  },
+  {
+   "term": "Macao and Canton",
+   "definition": "The only two ports where Europeans could trade in Ming China"
+  },
+  {
+   "term": "Matteo Ricci",
+   "definition": "Jesuit at the Ming court who fixed clocks and calendars"
+  },
+  {
+   "term": "Oda Nobunaga",
+   "definition": "First of the unifiers of Japan, who made wide use of guns"
+  },
+  {
+   "term": "Toyotomi Hideyoshi",
+   "definition": "Peasant's son who became master of Japan and invaded Korea"
+  },
+  {
+   "term": "Tokugawa Ieyasu",
+   "definition": "Became shogun in 1603 and ruled Japan from Edo"
+  },
+  {
+   "term": "Edo",
+   "definition": "Tokugawa capital city, later called Tokyo"
+  },
+  {
+   "term": "Deshima",
+   "definition": "Island in Nagasaki Bay where the Dutch traders were kept"
+  },
+  {
+   "term": "National Learning",
+   "definition": "Ideas that praised Japan's own past over Chinese imports"
+  }
+ ],
+ "timeline": [
+  {
+   "event": "Zheng He's first voyage",
+   "year": 1405
+  },
+  {
+   "event": "Zheng He's last voyage",
+   "year": 1433
+  },
+  {
+   "event": "Da Gama reaches Calicut",
+   "year": 1498
+  },
+  {
+   "event": "Portuguese take Goa",
+   "year": 1510
+  },
+  {
+   "event": "Portuguese storm Malacca",
+   "year": 1511
+  },
+  {
+   "event": "Portuguese wrecked on Kyushu",
+   "year": 1543
+  },
+  {
+   "event": "Nobunaga deposes last Ashikaga",
+   "year": 1573
+  },
+  {
+   "event": "Nobunaga is killed",
+   "year": 1582
+  },
+  {
+   "event": "Hideyoshi invades Korea",
+   "year": 1592
+  },
+  {
+   "event": "Ieyasu becomes shogun",
+   "year": 1603
+  },
+  {
+   "event": "Japan bans Christianity",
+   "year": 1614
+  },
+  {
+   "event": "The Dutch build Batavia",
+   "year": 1620
+  },
+  {
+   "event": "The Ming dynasty falls",
+   "year": 1644
+  }
+ ],
+ "regions": [
+  {
+   "term": "Calicut",
+   "region": "India"
+  },
+  {
+   "term": "Goa",
+   "region": "India"
+  },
+  {
+   "term": "Xavier's fisher converts",
+   "region": "India"
+  },
+  {
+   "term": "Di Nobili's mission",
+   "region": "India"
+  },
+  {
+   "term": "Malacca",
+   "region": "Southeast Asia"
+  },
+  {
+   "term": "Batavia",
+   "region": "Southeast Asia"
+  },
+  {
+   "term": "Luzon",
+   "region": "Southeast Asia"
+  },
+  {
+   "term": "Mindanao",
+   "region": "Southeast Asia"
+  },
+  {
+   "term": "Forbidden City",
+   "region": "China"
+  },
+  {
+   "term": "Macao",
+   "region": "China"
+  },
+  {
+   "term": "Exam cubicles",
+   "region": "China"
+  },
+  {
+   "term": "Great Wall rebuilt",
+   "region": "China"
+  },
+  {
+   "term": "Deshima",
+   "region": "Japan"
+  },
+  {
+   "term": "Edo",
+   "region": "Japan"
+  },
+  {
+   "term": "Kyushu shipwreck of 1543",
+   "region": "Japan"
+  }
+ ],
+ "causeEffect": [
+  {
+   "cause": "Calicut's merchants sneered at Portuguese goods",
+   "effect": "Da Gama had to pay with the silver he brought for emergencies"
+  },
+  {
+   "cause": "Mercantilists said a kingdom must keep its gold",
+   "effect": "The Portuguese decided to take by force what they could not buy"
+  },
+  {
+   "cause": "Portuguese ships had better guns and sails",
+   "effect": "Sea warfare broke into a peaceful trading system"
+  },
+  {
+   "cause": "Patrols and raids could not control the spice trade",
+   "effect": "From 1507 the Portuguese took ports and built forts"
+  },
+  {
+   "cause": "Corruption and overloaded ships weakened Portugal",
+   "effect": "Dutch and English fleets broke the Portuguese trading empire"
+  },
+  {
+   "cause": "The Dutch uprooted spice plants they did not control",
+   "effect": "They held a monopoly on cloves, nutmeg and mace"
+  },
+  {
+   "cause": "Spice demand fell and pepper grew in many places",
+   "effect": "The Dutch turned to fees for carrying goods inside Asia"
+  },
+  {
+   "cause": "High-caste converts would not worship with low castes",
+   "effect": "Di Nobili's rivals won, and the pope stopped him preaching"
+  },
+  {
+   "cause": "Maize, sweet potatoes and peanuts grew on poor soil",
+   "effect": "China's population rose to as many as 150 million by 1600"
+  },
+  {
+   "cause": "Everyone wanted China's silk, tea and porcelain",
+   "effect": "China got more American silver than any other society"
+  },
+  {
+   "cause": "The pope banned ancestral rites for Chinese converts",
+   "effect": "The emperor said he and his people would not become Christian"
+  },
+  {
+   "cause": "Eunuchs cut weak Ming emperors off from the world",
+   "effect": "Corruption spread and the Ming empire decayed"
+  },
+  {
+   "cause": "Portuguese guns reached Japan in the 1540s",
+   "effect": "Japan made its own, and guns helped the unifiers win"
+  },
+  {
+   "cause": "Japanese converts refused their overlords' orders",
+   "effect": "Hideyoshi ordered the Christian missionaries to leave Japan"
+  },
+  {
+   "cause": "Daimyo had to live half of each year at Edo",
+   "effect": "The shogun could watch them, and the cost drained their wealth"
+  }
+ ],
+ "cutscenes": {
+  "intro": [
+   {
+    "bg": "sea",
+    "time": "dawn",
+    "title": "1450 - 1750",
+    "sub": "Asian transitions in an age of global change",
+    "cam": {
+     "from": [
+      140,
+      100,
+      1.2
+     ],
+     "to": [
+      320,
+      100,
+      1.2
+     ],
+     "dur": 10000
+    },
+    "actors": [
+     {
+      "sprite": "c16_dagama",
+      "x": 220,
+      "id": "gama"
+     },
+     {
+      "sprite": "c16_pilot",
+      "x": 270,
+      "id": "pilot",
+      "flip": true
+     }
+    ],
+    "lines": [
+     {
+      "text": "Nearly five months at sea. Four small ships round the Cape of Good Hope and sail into the Indian Ocean."
+     },
+     {
+      "text": "A pilot from Malindi guides them across the Arabian Sea. Ahead lies India, and the riches of Asia."
+     }
+    ]
+   },
+   {
+    "bg": "city",
+    "time": "day",
+    "title": "Calicut",
+    "sub": "India's Malabar Coast, 1498",
+    "cut": "wipe",
+    "cam": {
+     "from": [
+      240,
+      110,
+      1.3
+     ],
+     "to": [
+      240,
+      100,
+      1.1
+     ],
+     "dur": 8000
+    },
+    "actors": [
+     {
+      "sprite": "c16_dagama",
+      "x": 220,
+      "id": "gama"
+     },
+     {
+      "sprite": "c16_headman",
+      "x": 280,
+      "id": "head",
+      "flip": true
+     }
+    ],
+    "lines": [
+     {
+      "text": "The great market is full of spices, cloth and silk. But nobody wants what the Portuguese brought."
+     },
+     {
+      "text": "And as the sails come down, a rift tears open over the harbor. The heroes land on the beach.",
+      "do": [
+       {
+        "at": 0,
+        "do": "flash",
+        "color": 13220095
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "outro": [
+   {
+    "bg": "sea",
+    "time": "dusk",
+    "title": "The world shrinks",
+    "sub": "Ships, silver and closed doors",
+    "cam": {
+     "from": [
+      240,
+      110,
+      1.3
+     ],
+     "to": [
+      240,
+      104,
+      1.0
+     ],
+     "dur": 9000
+    },
+    "actors": [
+     {
+      "sprite": "c16_magistrate",
+      "x": 240,
+      "id": "mag"
+     }
+    ],
+    "lines": [
+     {
+      "text": "The Europeans won the seas, but on land the great Asian states kept them in their place."
+     },
+     {
+      "text": "China turned inward, and Japan shut its doors. Only a little Dutch island in Nagasaki Bay stayed open."
+     }
+    ]
+   },
+   {
+    "bg": "sea",
+    "time": "night",
+    "weather": "stars",
+    "cam": {
+     "from": [
+      240,
+      100,
+      1.1
+     ],
+     "to": [
+      240,
+      90,
+      1.25
+     ],
+     "dur": 4000
+    },
+    "props": [
+     {
+      "kind": "rift",
+      "x": 240,
+      "id": "rift",
+      "y": 82,
+      "open": true
+     }
+    ],
+    "actors": [
+     {
+      "sprite": "hero_knight",
+      "x": 150,
+      "hidden": false
+     },
+     {
+      "sprite": "hero_archer",
+      "x": 210,
+      "hidden": false
+     },
+     {
+      "sprite": "hero_mage",
+      "x": 270,
+      "hidden": false,
+      "flip": true
+     },
+     {
+      "sprite": "hero_healer",
+      "x": 330,
+      "hidden": false,
+      "flip": true
+     }
+    ],
+    "beats": [
+     {
+      "at": 900,
+      "do": "hop",
+      "who": "hero*"
+     },
+     {
+      "at": 1300,
+      "do": "rift",
+      "prop": "rift",
+      "close": true
+     },
+     {
+      "at": 2400,
+      "do": "flash",
+      "color": 13220095
+     }
+    ],
+    "lines": [
+     {
+      "text": "The rift closes over Nagasaki Bay. The ships sail on without you."
+     }
+    ]
+   }
+  ]
+ },
+ "world": {
+  "name": "Asian Transitions",
+  "start": "calicut",
+  "shardsNeeded": 15,
+  "zoom": 1.5,
+  "music": "caravan",
+  "gateAt": "Deshima island",
+  "module": "chapters/ch16/mod.js",
+  "intro": "Find 15 time shards to open the rift. Start with Vasco da Gama, just below you. Follow the gold arrow. Press J for your journal.",
+  "quests": [
+   {
+    "id": "market",
+    "title": "The Market at Calicut",
+    "steps": [
+     {
+      "text": "Meet Vasco da Gama",
+      "done": "dagama_met"
+     },
+     {
+      "text": "Meet 3 makers of fine goods",
+      "done": "zones>=3"
+     },
+     {
+      "text": "Sort the market master's goods",
+      "done": "zones_played"
+     },
+     {
+      "text": "Report to da Gama",
+      "done": "zones_won"
+     }
+    ]
+   },
+   {
+    "id": "fort",
+    "title": "Spices for the Factory",
+    "start": "zones_won",
+    "steps": [
+     {
+      "text": "Go east and meet the captain",
+      "done": "cap_met"
+     },
+     {
+      "text": "Carry 3 crates to the factory",
+      "done": "crates_done"
+     },
+     {
+      "text": "Tell the captain",
+      "done": "crates_won"
+     },
+     {
+      "text": "Sail with the Dutch captain",
+      "done": "sail_played"
+     },
+     {
+      "text": "Hear the Dutch plan",
+      "done": "dutch_won"
+     }
+    ]
+   },
+   {
+    "id": "court",
+    "title": "Clocks for the Ming Court",
+    "start": "dutch_won",
+    "steps": [
+     {
+      "text": "Go north and meet Matteo Ricci",
+      "done": "ricci_met"
+     },
+     {
+      "text": "Carry 3 clocks to his workshop",
+      "done": "clocks_done"
+     },
+     {
+      "text": "Talk to Ricci",
+      "done": "clocks_won"
+     },
+     {
+      "text": "Pass the exam",
+      "done": "exam_played"
+     },
+     {
+      "text": "Get the examiner's seal",
+      "done": "exam_won"
+     }
+    ]
+   },
+   {
+    "id": "japan",
+    "title": "The Closing of Japan",
+    "start": "exam_won",
+    "steps": [
+     {
+      "text": "Go east and meet the magistrate",
+      "done": "mag_met"
+     },
+     {
+      "text": "Visit the Dutch on Deshima",
+      "done": "deshima_seen"
+     },
+     {
+      "text": "Tell the old samurai his story",
+      "done": "unify_played"
+     },
+     {
+      "text": "Report to the magistrate",
+      "done": "unify_won"
+     }
+    ]
+   },
+   {
+    "id": "rift",
+    "title": "Follow the Ships",
+    "start": "dagama_met",
+    "steps": [
+     {
+      "text": "Collect 15 time shards",
+      "done": "shards>=15"
+     },
+     {
+      "text": "Enter the rift on Deshima",
+      "done": "never"
+     }
+    ]
+   }
+  ],
+  "areas": {
+   "calicut": {
+    "name": "Calicut, 1498",
+    "sub": "A great market on India's Malabar Coast",
+    "birds": {
+     "sprite": "gull",
+     "n": 3
+    },
+    "scrolls": [
+     "The Asian sea trade ran from the Middle East and Africa along every coast of Asia. Its goods and routes had been set for centuries.",
+     "There was no central control of the trade, and armies rarely took part in it. Every people had something to sell, so trade was mostly peaceful.",
+     "By sailing round Africa, da Gama beat Spain to the Indies. The Portuguese said this proved Columbus had failed to reach them."
+    ],
+    "exits": {
+     "p": {
+      "to": "malacca",
+      "at": "x",
+      "if": [
+       "zones_won"
+      ],
+      "locked": "Da Gama wants to hear about the market first.",
+      "travel": "East, hugging the coast as the pilots do...\n\nThe rift carries you to the Straits of Malacca, after 1511."
+     }
+    },
+    "map": [
+     "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ",
+     "Q..........................................Q",
+     "Q.*......................................*.Q",
+     "Q.......Q........XXXXXXXXXXX.......Q.......Q",
+     "Q................XXXXXXXXXXX...............Q",
+     "Q..Q.............XXXXXXXXXXX...............Q",
+     "Q................XXXXXXXXXXX............Q..Q",
+     "Q..........................................Q",
+     "Q..........................................Q",
+     "Q...,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,...Q",
+     "Q...,,N,,,,,N,,,,,,,,,,,,,,,,,,N,,,,,N,,...Q",
+     "Q...,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,...Q",
+     "Q...,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,...Q",
+     "Q..Q,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,...p",
+     "Q...,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,...p",
+     "Q...,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,...Q",
+     "Q...,,,XXX,,,,,,,,,,,@,,,,,,,,,,,,,XXX,,...Q",
+     "Q...,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,...Q",
+     "Q..........................................Q",
+     "Q::::::::::::::::::::::::::::::::::::::::::Q",
+     "Q:*::::::::::::::::::::::::::::::::::::::::Q",
+     "Q::::::::::::::::::::::::::::::::::::::::::Q",
+     "~EEEEEEEEEEEEEEEEEE:::::EEEEEEEEEEEEEEEEEEE~",
+     "~~~~~~~~~~~~~~~~~~~~vvv~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~vvv~~~~~XXXXXXXXX~~~~~~~",
+     "~~~~~~~~XVX~~~~~~~~~vvv~~~~~XXXXXXXXX~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~vvv~~~~~XXXXXXXXX~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~XXXXXXXXX~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    ],
+    "c16": {
+     "decor": [
+      [
+       "c16_kpalace",
+       22,
+       6
+      ],
+      [
+       "c16_jars",
+       8,
+       16
+      ],
+      [
+       "c16_bales",
+       36,
+       16
+      ],
+      [
+       "c16_carrack",
+       32,
+       27
+      ]
+     ],
+     "people": [
+      {
+       "name": "Vasco da Gama",
+       "sprite": "c16_dagama",
+       "talk": [
+        {
+         "lines": [
+          "I am Vasco da Gama. Nearly five months at sea, round the Cape of Good Hope, and here we are. Calicut, on India's Malabar Coast.",
+          "But the merchants sneer at what we brought. Cast-iron pots, coarse cloth, glass and coral beads. They want none of it.",
+          "Go and see who makes the fine goods in this market. Three makers. Then tell me what we are up against."
+         ],
+         "if": [
+          "!dagama_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "dagama_met"
+          ],
+          "note": "In 1498 Vasco da Gama's four ships reached Calicut. The local merchants had little interest in the Portuguese goods, so the crew had to pay with the small supply of silver they had brought for emergencies."
+         }
+        },
+        {
+         "lines": [
+          "Three makers, three parts of the sea trade. The market master keeps the stalls. Help him sort his goods, and you will know this place."
+         ],
+         "if": [
+          "zones>=3",
+          "!zones_played"
+         ],
+         "mark": true
+        },
+        {
+         "lines": [
+          "Arab glass, Indian cotton, Chinese silk. And all we have is a little silver.",
+          "We cannot buy what we want. So we will come back with more ships and more guns. Take this, it fell from the sky as we landed."
+         ],
+         "if": [
+          "zones_played",
+          "!zones_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "zones_won"
+          ],
+          "shards": 1,
+          "note": "The Asian sea trade had three main zones: an Arab zone of glass, carpets and tapestries, India with its cotton textiles, and China with its paper, porcelain and silk."
+         }
+        },
+        {
+         "lines": [
+          "Talk to the makers of the fine goods. Three of them, in the market."
+         ],
+         "if": [
+          "dagama_met"
+         ]
+        },
+        {
+         "lines": [
+          "East of here the trade goes on to Malacca. Follow the coast, the way the sailors do."
+         ]
+        }
+       ],
+       "id": "dagama",
+       "at": [
+        22,
+        18
+       ]
+      },
+      {
+       "name": "Market Master",
+       "sprite": "c16_headman",
+       "talk": [
+        {
+         "lines": [
+          "This market belongs to our ruler, a Hindu king. Your captain thought he might be a Christian. He is not.",
+          "Goods come here from every shore. Can you tell which part of the trade each one comes from? Sort them for me."
+         ],
+         "if": [
+          "zones>=3",
+          "!zones_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:zones"
+         }
+        },
+        {
+         "lines": [
+          "Meet the makers first. The Arab, the weaver and the man from China. Then come back to me."
+         ],
+         "if": [
+          "dagama_met"
+         ]
+        },
+        {
+         "lines": [
+          "Well sorted. Your captain should hear about this."
+         ],
+         "if": [
+          "zones_played",
+          "!zones_won"
+         ]
+        },
+        {
+         "lines": [
+          "Trade here is peaceful. Ships carry a few weapons only against pirates. Nobody here fights over the market."
+         ]
+        }
+       ],
+       "id": "headman",
+       "at": [
+        22,
+        10
+       ]
+      },
+      {
+       "name": "Arab Merchant",
+       "sprite": "c16_arab",
+       "talk": [
+        {
+         "lines": [
+          "Glass, carpets and tapestries. They come from the Islamic lands at the head of the Red Sea and the Persian Gulf.",
+          "That is the western zone of this trade. Arab sailors are found in ports all along it."
+         ],
+         "if": [
+          "dagama_met",
+          "!seen_arab"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_arab"
+          ],
+          "add": {
+           "zones": 1
+          },
+          "note": "The western end of the Asian sea trade was an Arab zone, built on the glass, carpets and tapestries of the Islamic heartlands at the head of the Red Sea and the Persian Gulf."
+         }
+        },
+        {
+         "lines": [
+          "We Arabs were here long before your Portuguese. There is no one ruler of this sea, and we like it that way."
+         ]
+        }
+       ],
+       "id": "arab",
+       "at": [
+        6,
+        11
+       ]
+      },
+      {
+       "name": "Indian Weaver",
+       "sprite": "c16_weaver",
+       "talk": [
+        {
+         "lines": [
+          "Feel this cotton. India's cloth is the finest anywhere, and it fills the middle of the whole trade.",
+          "Ships from east and west both come for it."
+         ],
+         "if": [
+          "dagama_met",
+          "!seen_weaver"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_weaver"
+          ],
+          "add": {
+           "zones": 1
+          },
+          "note": "India, with its superb cotton textiles, dominated the central part of the Asian sea trading network."
+         }
+        },
+        {
+         "lines": [
+          "Cotton for the world. My loom never stops."
+         ]
+        }
+       ],
+       "id": "weaver",
+       "at": [
+        12,
+        11
+       ]
+      },
+      {
+       "name": "Chinese Trader",
+       "sprite": "c16_chinese",
+       "talk": [
+        {
+         "lines": [
+          "Paper, porcelain and silk. China makes them best, and this is the eastern end of the trade.",
+          "Our big ships have compasses. We can cross open water, but we still like the old coastal routes."
+         ],
+         "if": [
+          "dagama_met",
+          "!seen_chinese"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_chinese"
+          ],
+          "add": {
+           "zones": 1
+          },
+          "note": "China, which excelled at making paper, porcelain and silk, formed the eastern pole of the Asian trade. The Arabs and Chinese had compasses and large ships."
+         }
+        },
+        {
+         "lines": [
+          "Mind the porcelain. One crack and it is worth nothing."
+         ]
+        }
+       ],
+       "id": "chinese",
+       "at": [
+        31,
+        11
+       ]
+      },
+      {
+       "name": "Spice Seller",
+       "sprite": "c16_spicer",
+       "talk": [
+        {
+         "lines": [
+          "Spices fetch the highest prices of all. Cinnamon comes from Ceylon. Cloves and nutmeg come from islands far to the east.",
+          "Your captain wants them badly. Everyone does."
+         ],
+         "if": [
+          "!spicer_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "spicer_met"
+          ],
+          "note": "Spices drew the highest prices in the Asian trade. Most came from Ceylon and the islands at the eastern end of what is now Indonesia."
+         }
+        },
+        {
+         "lines": [
+          "Smell that. Pepper, cinnamon, cloves. Worth more than gold in Lisbon, they say."
+         ]
+        }
+       ],
+       "id": "spicer",
+       "at": [
+        37,
+        11
+       ]
+      },
+      {
+       "name": "Pilot from Malindi",
+       "sprite": "c16_pilot",
+       "talk": [
+        {
+         "lines": [
+          "The sultan of Malindi lent me to your captain. I guided his ships across the Arabian Sea to here.",
+          "We sail by the monsoon winds. Mostly we keep the shore in sight and steer by towns and landmarks."
+         ],
+         "if": [
+          "!pilot_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "pilot_met"
+          ],
+          "note": "The friendly sultan of Malindi gave da Gama a pilot to guide him across the Arabian Sea. Monsoon winds and coasting, sailing along the shore by landmarks, shaped the old trade routes."
+         }
+        },
+        {
+         "lines": [
+          "Do you know the words of the sea trade? Answer me, and I will give you a stone I found on the beach."
+         ],
+         "if": [
+          "pilot_met",
+          "!pilot_quiz"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "vocab",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Well answered. Here, it glows like the moon on the water."
+           ],
+           "do": {
+            "set": [
+             "pilot_quiz"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Not quite. Ask me again when you have learned more."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "The winds turn with the seasons. A wise sailor waits for them."
+         ]
+        }
+       ],
+       "id": "pilot",
+       "at": [
+        16,
+        20
+       ]
+      },
+      {
+       "name": "Da Gama's Sailor",
+       "sprite": "c16_sailor",
+       "talk": [
+        {
+         "lines": [
+          "They laughed at our beads! I carried these pots all the way from Lisbon for nothing.",
+          "Our thinkers say a kingdom is strong if it keeps its gold and silver. So we cannot just pay with silver."
+         ],
+         "if": [
+          "!sailor_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "sailor_met"
+          ],
+          "note": "Mercantilists taught that a kingdom's power depended on how much gold and silver it held, so sending silver to Asia seemed unthinkable to the Portuguese."
+         }
+        },
+        {
+         "lines": [
+          "We beat Spain to the Indies. Columbus only found some islands nobody knew. That is what our captain says."
+         ]
+        }
+       ],
+       "id": "sailor",
+       "at": [
+        26,
+        20
+       ]
+      },
+      {
+       "name": "Ivory Trader",
+       "sprite": "c16_ivory",
+       "talk": [
+        {
+         "lines": [
+          "I bring ivory from Africa. On the way north your captain met trouble at Mombasa.",
+          "The Arabs there turned hostile when they found out he was Christian. Malindi was much friendlier."
+         ],
+         "if": [
+          "!ivory_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "ivory_met"
+          ],
+          "note": "On the East African coast, the Arabs at Mombasa turned hostile once they learned the Portuguese were Christians. The sultan and traders at Malindi were much friendlier."
+         }
+        },
+        {
+         "lines": [
+          "Ivory, gems, spices. The precious things travel far. Rice and timber stay close to home."
+         ]
+        }
+       ],
+       "id": "ivory",
+       "at": [
+        40,
+        17
+       ]
+      }
+     ]
+    }
+   },
+   "malacca": {
+    "name": "Malacca, after 1511",
+    "sub": "A Portuguese fort on the Straits",
+    "ambient": "petals",
+    "birds": {
+     "sprite": "gull",
+     "n": 3
+    },
+    "scrolls": [
+     "In 1502 da Gama came back with more ships. He forced ports on the African and Indian coasts to pay tribute to Portugal and attacked towns that refused.",
+     "In 1509 an Egyptian and Indian fleet came to fight the Portuguese. It was beaten off Diu, on the west coast of India.",
+     "The Dutch moved from Batavia into the hills of western Java, where coffee grew well. By the 1700s they were the strongest power on Java."
+    ],
+    "exits": {
+     "x": {
+      "to": "calicut",
+      "at": "p",
+      "travel": "West along the coast...\n\nCalicut, 1498."
+     },
+     "p": {
+      "to": "beijing",
+      "at": "x",
+      "if": [
+       "dutch_won"
+      ],
+      "locked": "The Dutch captain wants a word before you go.",
+      "travel": "North on a Chinese junk, to Macao and then overland...\n\nBeijing, the capital of Ming China. Around 1600."
+     }
+    },
+    "map": [
+     "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ",
+     "Q..........................................Q",
+     "Q.*.HHHHHHHHHHHHHHHHHHHHHHH..............*.Q",
+     "Q...H______XXXXXXXXX______H....Q...........Q",
+     "Q...H_____ZXXXXXXXXX____*_H.............Q..Q",
+     "Q...H______XXXXXXXXX______H................Q",
+     "Q...H______XXXXXXXXX______H................Q",
+     "Q...H_____________________H................Q",
+     "Q...H_____________________H................Q",
+     "Q...H_____________________H..Q.............Q",
+     "Q...HXXXXXXX______________H................Q",
+     "Q...HXXXXXXX______________H................Q",
+     "Q...HXXXXXXX______________H................Q",
+     "x...H________________Z____H................p",
+     "x...H_____________________H........Q.......p",
+     "Q...H_____________________H................Q",
+     "Q...HHHHHHHHHH___HHHHHHHHHH................Q",
+     "Q,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Q",
+     "Q,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Q",
+     "Q,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Q",
+     "Q,,,,,,,,,,,,,,,,,,,,,,,XXX,,,,,,,,,,,,,,,,Q",
+     "Q,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Q",
+     "~EEEEEEEEEEEEEEEEE,,,,EEEEEEEEEEEEEEEEEEEEE~",
+     "~~~~~~~~~~~~~~~~~~~vvv~~~~~~~~~~~~~~XXXXXXX~",
+     "~~~~~~~~~~~~~~~~~~~vvv~~~~~XXXXXXXXXXXXXXXX~",
+     "~~~~~~XXXXXXX~~~~~~vvv~~~~~XXXXXXXXXXXXXXXX~",
+     "~~~~~~XXXXXXX~~~~~~vvv~~~~~XXXXXXXXX~~~~~~~~",
+     "~~~~~~XXXXXXX~~~~~~~~~~~~~~XXXXXXXXX~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    ],
+    "c16": {
+     "stations": [
+      {
+       "at": [
+        8,
+        13
+       ],
+       "name": "the factory",
+       "id": "factory"
+      }
+     ],
+     "decor": [
+      [
+       "c16_fort",
+       15,
+       6
+      ],
+      [
+       "c16_factory",
+       8,
+       12
+      ],
+      [
+       "c16_crates",
+       25,
+       20
+      ],
+      [
+       "c16_carrack",
+       31,
+       27
+      ],
+      [
+       "c16_dutchship",
+       39,
+       25,
+       {
+        "dx": -6
+       }
+      ],
+      [
+       "c16_junk",
+       9,
+       27
+      ]
+     ],
+     "people": [
+      {
+       "name": "Portuguese Captain",
+       "sprite": "c16_captain",
+       "talk": [
+        {
+         "lines": [
+          "Welcome to Malacca. We stormed it in 1511. Before that, Ormuz in 1507 and Goa in 1510.",
+          "Raids at sea were not enough to control the spices. So now we hold the ports with forts.",
+          "Crates of spice are on the dock. Carry three into our factory, the warehouse by the wall."
+         ],
+         "if": [
+          "!cap_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "cap_met"
+          ],
+          "note": "From 1507 the Portuguese took towns and built forts at key points: Ormuz in 1507, Goa in 1510 and Malacca in 1511. These ports were naval bases and factories, or warehouses."
+         }
+        },
+        {
+         "lines": [
+          "Three crates in the factory. Good. Nutmeg and cinnamon, all ours, sold at the price we name.",
+          "Take this for your trouble. Now, that Dutch captain on the dock keeps staring at my fort."
+         ],
+         "if": [
+          "crates_done",
+          "!crates_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "crates_won"
+          ],
+          "shards": 1,
+          "note": "The Portuguese aimed for a monopoly on key spices such as nutmeg and cinnamon, shipped only in their own vessels and sold at prices they could dictate."
+         }
+        },
+        {
+         "lines": [
+          "Three crates, from the dock to the factory."
+         ],
+         "if": [
+          "cap_met",
+          "!crates_done"
+         ]
+        },
+        {
+         "lines": [
+          "We have too few soldiers and too few ships. Some days I wonder how long we can hold all this."
+         ]
+        }
+       ],
+       "id": "captain",
+       "at": [
+        15,
+        9
+       ]
+      },
+      {
+       "name": "Dock Hand",
+       "sprite": "c16_dock",
+       "talk": [
+        {
+         "lines": [
+          "For the factory? Here, take a crate. Mind your back."
+         ],
+         "if": [
+          "cap_met",
+          "!crates_done",
+          "!carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:crate"
+         }
+        },
+        {
+         "lines": [
+          "Your hands are full. Take that one in first."
+         ],
+         "if": [
+          "cap_met",
+          "!crates_done",
+          "carrying"
+         ]
+        },
+        {
+         "lines": [
+          "Our ships are loaded too heavy and built badly. We lose so many of them at sea."
+         ]
+        }
+       ],
+       "id": "dock",
+       "at": [
+        23,
+        19
+       ]
+      },
+      {
+       "name": "Factory Clerk",
+       "sprite": "c16_clerk",
+       "talk": [
+        {
+         "lines": [
+          "I keep the books for the king of Portugal. Every ship in this ocean is meant to buy a license from us.",
+          "Most of them never do. We cannot catch them all."
+         ],
+         "if": [
+          "!clerk_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "clerk_met"
+          ],
+          "note": "The Portuguese tried, with little success, to make every merchant ship in the Indian Ocean buy a license from them."
+         }
+        },
+        {
+         "lines": [
+          "We hold nutmeg and mace, which grow in only a few places. Pepper and cloves slip through our fingers."
+         ]
+        }
+       ],
+       "id": "clerk",
+       "at": [
+        12,
+        14
+       ]
+      },
+      {
+       "name": "Dutch Captain",
+       "sprite": "c16_dutch",
+       "talk": [
+        {
+         "lines": [
+          "The Portuguese are tired, and they cheat their own king. We Dutch have more ships and better guns.",
+          "One day we will take this fort, and build our own port on Java. Batavia, we will call it.",
+          "Sail with me. Show me you know who did what in these waters."
+         ],
+         "if": [
+          "crates_won",
+          "!sail_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:sail"
+         }
+        },
+        {
+         "lines": [
+          "Not bad. You know these seas. In time our merchants will grow rich here, and Holland will have its golden age.",
+          "Here. A little something from the Spice Islands."
+         ],
+         "if": [
+          "sail_played",
+          "!dutch_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "dutch_won"
+          ],
+          "shards": 1,
+          "note": "The Dutch captured Malacca from the Portuguese and built Batavia on Java in 1620. They uprooted clove, nutmeg and mace plants on islands they did not control."
+         }
+        },
+        {
+         "lines": [
+          "Help the Portuguese first, if you must. I can wait."
+         ],
+         "if": [
+          "!crates_won"
+         ]
+        },
+        {
+         "lines": [
+          "Further east is China. Their emperors let us trade only at Macao and Canton."
+         ]
+        }
+       ],
+       "id": "dutch",
+       "at": [
+        35,
+        19
+       ]
+      },
+      {
+       "name": "Francis Xavier",
+       "sprite": "c16_xavier",
+       "talk": [
+        {
+         "lines": [
+          "I am Francis Xavier, a Jesuit. On India's southwest coast I preach to poor fishermen and untouchables.",
+          "Tens of thousands have become Christian. But the high castes will not even come near us."
+         ],
+         "if": [
+          "!xavier_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "xavier_met"
+          ],
+          "note": "From the 1540s Francis Xavier and other missionaries converted tens of thousands of low-caste fishers and untouchables in southwest India, but made little headway with high-caste groups."
+         }
+        },
+        {
+         "lines": [
+          "An Italian brother, di Nobili, will try another way. He will dress like a brahman and read Sanskrit."
+         ]
+        }
+       ],
+       "id": "xavier",
+       "at": [
+        32,
+        7
+       ]
+      },
+      {
+       "name": "Spanish Friar",
+       "sprite": "c16_friar",
+       "talk": [
+        {
+         "lines": [
+          "I sail for the Philippines. Spain took Luzon and the northern islands in the 1560s.",
+          "Mindanao, in the south, is a Muslim kingdom. Our expeditions there fail again and again."
+         ],
+         "if": [
+          "!friar_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "friar_met"
+          ],
+          "note": "Spain invaded the Philippines in the 1560s and conquered Luzon, but the Muslim kingdom of Mindanao fought off every Spanish expedition."
+         }
+        },
+        {
+         "lines": [
+          "The people there pray the rosary, but they keep their old ways too. Public bathing, ritual drinking, all of it."
+         ]
+        }
+       ],
+       "id": "friar",
+       "at": [
+        37,
+        9
+       ]
+      },
+      {
+       "name": "Junk Captain",
+       "sprite": "c16_junk",
+       "talk": [
+        {
+         "lines": [
+          "Look at my junk. Thick walls, watertight rooms. Only ships like ours can take a Portuguese cannon shot.",
+          "Long ago, the admiral Zheng He sailed dragon ships over 400 feet long."
+         ],
+         "if": [
+          "!junk_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "junk_met"
+          ],
+          "note": "Stout-walled Chinese junks were the only Asian ships that could stand up to the first Portuguese cannon. Some of Zheng He's ships were over 400 feet long."
+         }
+        },
+        {
+         "lines": [
+          "You know why things happen in this sea? Tell me, and I will pay you in starlight."
+         ],
+         "if": [
+          "junk_met",
+          "!junk_quiz"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "cause",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Sharp mind. Here, it was stuck to my anchor."
+           ],
+           "do": {
+            "set": [
+             "junk_quiz"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "No. Think it over and try me again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Silk and porcelain below deck. My hold is worth more than this whole fort."
+         ]
+        }
+       ],
+       "id": "junk",
+       "at": [
+        9,
+        20
+       ]
+      },
+      {
+       "name": "Cinnamon Peeler",
+       "sprite": "c16_cinnamon",
+       "talk": [
+        {
+         "lines": [
+          "I come from Ceylon. Cinnamon grows in our southwest forests. The Portuguese took our coast to control it.",
+          "Now we pay them tribute in cinnamon bark, picked by our own villages."
+         ],
+         "if": [
+          "!cinnamon_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "cinnamon_met"
+          ],
+          "note": "The Portuguese, and the Dutch after them, conquered the coast of Ceylon to control cinnamon. Conquered peoples paid tribute in crops such as cinnamon bark."
+         }
+        },
+        {
+         "lines": [
+          "Our own leaders still run our villages. As long as the tribute is paid, the foreigners leave us alone."
+         ]
+        }
+       ],
+       "id": "cinnamon",
+       "at": [
+        31,
+        13
+       ]
+      },
+      {
+       "name": "English Trader",
+       "sprite": "c16_english",
+       "talk": [
+        {
+         "lines": [
+          "We English fought for the Spice Islands too, and lost. So we will fall back to India.",
+          "Cotton cloth along the Indian coast. That is where our money will be."
+         ],
+         "if": [
+          "!english_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "english_met"
+          ],
+          "note": "The English lost the struggle for the Spice Islands and fell back to India, where they traded along the coasts, mostly in cotton cloth."
+         }
+        },
+        {
+         "lines": [
+          "The Dutch and the Portuguese can fight over cloves. I will take cotton."
+         ]
+        }
+       ],
+       "id": "english",
+       "at": [
+        40,
+        16
+       ]
+      }
+     ]
+    }
+   },
+   "beijing": {
+    "name": "Beijing, around 1600",
+    "sub": "The capital of Ming China",
+    "ambient": "petals",
+    "birds": {
+     "sprite": "pigeon",
+     "n": 3
+    },
+    "scrolls": [
+     "Hongwu, an ethnic Chinese peasant leader, drove out the Mongols and became the first Ming emperor. Confucian scholars rose with him.",
+     "Ming novels such as The Water Margin, Monkey and The Golden Lotus are still classics. Painters like Xu Wei kept the old ink brush style.",
+     "The pope sided with the Jesuits' rivals and banned ancestral rites for converts. Angered, the emperor rejected Christianity for himself and his people."
+    ],
+    "exits": {
+     "x": {
+      "to": "malacca",
+      "at": "p",
+      "travel": "South to the sea...\n\nMalacca."
+     },
+     "q": {
+      "to": "nagasaki",
+      "at": "x",
+      "if": [
+       "exam_won"
+      ],
+      "locked": "The examiner has not finished with you.",
+      "travel": "East across the sea to Japan...\n\nNagasaki, the 1640s."
+     }
+    },
+    "map": [
+     "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+     "R__________________________________________R",
+     "R_*____________XXXXXXXXXXXXXXX___________*_R",
+     "R______________XXXXXXXXXXXXXXX_____________R",
+     "R__T___________XXXXXXXXXXXXXXX__________T__R",
+     "R___________L__XXXXXXXXXXXXXXX__L__________R",
+     "R______________XXXXXXXXXXXXXXX_____________R",
+     "R__________________________________________R",
+     "R__________________________________________R",
+     "R__________________________________________R",
+     "R__________________________________________R",
+     "R,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R",
+     "R,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,q",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,q",
+     "R__________________________________________R",
+     "R__________________________________________R",
+     "Rssssssssssssssssss________________________R",
+     "Rssssssssssssssssss______T____XXXXXXXXX____R",
+     "RssXXXXXXXXXXXXXsss___________XXXXXXXXX____R",
+     "RssXXXXXXXXXXXXXsss___________XXXXXXXXX____R",
+     "Rssssssssssssssssss___________XXXXXXXXX____R",
+     "RsssssssssssssssXXX________________________R",
+     "RsssssssssssssssXXX________________________R",
+     "RssXXXXXXXXXXXXXsss________________________R",
+     "RssXXXXXXXXXXXXXsss______T_________________R",
+     "Rssssssssssssssssss______________________T_R",
+     "Rssssssssssssssssss__________L_____________R",
+     "R________________________________________*_R",
+     "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+    ],
+    "c16": {
+     "stations": [
+      {
+       "at": [
+        34,
+        22
+       ],
+       "name": "Ricci's workshop",
+       "id": "workshop"
+      }
+     ],
+     "decor": [
+      [
+       "c16_gate",
+       22,
+       6
+      ],
+      [
+       "c16_cells",
+       9,
+       20
+      ],
+      [
+       "c16_cells",
+       9,
+       25
+      ],
+      [
+       "c16_tower",
+       17,
+       23
+      ],
+      [
+       "c16_workshop",
+       34,
+       21
+      ]
+     ],
+     "people": [
+      {
+       "name": "Matteo Ricci",
+       "sprite": "c16_ricci",
+       "talk": [
+        {
+         "lines": [
+          "I am Matteo Ricci, a Jesuit from Italy. I wear the robes of a Chinese scholar so the scholars will listen.",
+          "At court I correct the calendars and mend the clocks from Europe. The palace eunuch has three broken ones for me. Bring them here?"
+         ],
+         "if": [
+          "!ricci_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "ricci_met"
+          ],
+          "note": "From the 1580s Jesuits such as Matteo Ricci and Adam Schall worked at the Ming court, correcting calendars, forging cannons and fixing clocks imported from Europe."
+         }
+        },
+        {
+         "lines": [
+          "Three clocks, ticking again. The court will be pleased, and pleased courts let us stay.",
+          "We hope to win the emperor first, and then all of China. Take this, for your help."
+         ],
+         "if": [
+          "clocks_done",
+          "!clocks_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "clocks_won"
+          ],
+          "shards": 1,
+          "note": "The Jesuits followed a top-down plan: convert the emperor and his advisors, and the rest of China would follow. They astonished scholars by predicting eclipses, but won few converts."
+         }
+        },
+        {
+         "lines": [
+          "Three clocks, from the eunuch by the gate to my workshop."
+         ],
+         "if": [
+          "ricci_met",
+          "!clocks_done"
+         ]
+        },
+        {
+         "lines": [
+          "Some officials hate us. Our corrections to the calendar embarrassed them."
+         ]
+        }
+       ],
+       "id": "ricci",
+       "at": [
+        30,
+        22
+       ]
+      },
+      {
+       "name": "Palace Eunuch",
+       "sprite": "c16_eunuch",
+       "talk": [
+        {
+         "lines": [
+          "Clocks for the foreigner? Take one. Quickly, before someone sees."
+         ],
+         "if": [
+          "ricci_met",
+          "!clocks_done",
+          "!carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:clock"
+         }
+        },
+        {
+         "lines": [
+          "You already have one. Go on."
+         ],
+         "if": [
+          "ricci_met",
+          "!clocks_done",
+          "carrying"
+         ]
+        },
+        {
+         "lines": [
+          "Thousands of us eunuchs live inside the Forbidden City. The emperor sees almost no one but us.",
+          "Gifts open every door here. That is just how things work now."
+         ],
+         "if": [
+          "!eunuch_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "eunuch_met"
+          ],
+          "note": "In the late Ming, thousands of eunuchs came to dominate life inside the Forbidden City and cut weak emperors off from the world, while corruption spread."
+         }
+        },
+        {
+         "lines": [
+          "The palace women wait their whole lives for the emperor to notice them. Most never get a glance."
+         ]
+        }
+       ],
+       "id": "eunuch",
+       "at": [
+        27,
+        9
+       ]
+      },
+      {
+       "name": "Chief Examiner",
+       "sprite": "c16_examiner",
+       "talk": [
+        {
+         "lines": [
+          "Silence! This is the exam compound. Thousands of candidates, each in his own cell, for several days.",
+          "Some years 4,000 men sit the provincial exam for 150 degrees. Show me what you know of the Ming."
+         ],
+         "if": [
+          "clocks_won",
+          "!exam_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:exam"
+         }
+        },
+        {
+         "lines": [
+          "You passed. Few do. This seal says you know your history."
+         ],
+         "if": [
+          "exam_played",
+          "!exam_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "exam_won"
+          ],
+          "shards": 1,
+          "note": "County exams were held two years out of three, provincial exams every three years, and imperial exams in the capital every three years. Those who passed the last held the highest posts."
+         }
+        },
+        {
+         "lines": [
+          "Talking during the exam means you are out. Come back when the Jesuit has finished with you."
+         ],
+         "if": [
+          "!clocks_won"
+         ]
+        },
+        {
+         "lines": [
+          "Those who pass the imperial exams are the most respected men in China, after the royal family."
+         ]
+        }
+       ],
+       "id": "examiner",
+       "at": [
+        9,
+        16
+       ]
+      },
+      {
+       "name": "Exam Candidate",
+       "sprite": "c16_candidate",
+       "talk": [
+        {
+         "lines": [
+          "I have been in this cell for days. I eat here, I sleep here, I write here.",
+          "If they catch me talking, I am thrown out. Shh!"
+         ],
+         "if": [
+          "!candidate_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "candidate_met"
+          ],
+          "note": "Exam candidates were shut in small cubicles for days, brought their own food, slept there, and were disqualified if caught talking to others."
+         }
+        },
+        {
+         "lines": [
+          "My brushwork has to be perfect. Good calligraphy can decide everything."
+         ]
+        }
+       ],
+       "id": "candidate",
+       "at": [
+        5,
+        22
+       ]
+      },
+      {
+       "name": "Hill Farmer",
+       "sprite": "c16_farmer",
+       "talk": [
+        {
+         "lines": [
+          "Maize, sweet potatoes, peanuts. New crops from across the ocean, brought by Spanish and Portuguese merchants.",
+          "They grow on poor hillsides with no irrigation, and they do not fail in a drought."
+         ],
+         "if": [
+          "!farmer_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "farmer_met"
+          ],
+          "note": "New American crops, maize, sweet potatoes and peanuts, grew on poor soils without irrigation. By 1600 China had as many as 150 million people."
+         }
+        },
+        {
+         "lines": [
+          "More food, more children. There are so many of us now."
+         ]
+        }
+       ],
+       "id": "farmer",
+       "at": [
+        21,
+        26
+       ]
+      },
+      {
+       "name": "Silver Merchant",
+       "sprite": "c16_silvermerchant",
+       "talk": [
+        {
+         "lines": [
+          "Everyone wants our silk, our tea, our porcelain. So the foreigners pay in silver from the Americas.",
+          "China gets more of that silver than anyone. Europeans may trade only at Macao and Canton."
+         ],
+         "if": [
+          "!silver_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "silver_met"
+          ],
+          "note": "China received more American silver than any other society, because its silk, tea, ceramics and lacquer ware were wanted everywhere. Europeans could trade only at Macao and Canton."
+         }
+        },
+        {
+         "lines": [
+          "Ask me about the empire. If you know it, I will pay you."
+         ],
+         "if": [
+          "silver_met",
+          "!silver_quiz"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "region",
+          "count": 1,
+          "win": {
+           "lines": [
+            "You know your map. Here, I took this in trade and cannot sell it."
+           ],
+           "do": {
+            "set": [
+             "silver_quiz"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Wrong. Come back when you know where things are."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "I bought land with my profits. Land, not trade, is what makes a family respected."
+         ]
+        }
+       ],
+       "id": "silver",
+       "at": [
+        38,
+        12
+       ]
+      },
+      {
+       "name": "Storyteller",
+       "sprite": "c16_story",
+       "talk": [
+        {
+         "lines": [
+          "Gather round! The tale of Zheng He, the admiral of the Yongle emperor.",
+          "From 1405 to 1433 he led seven great voyages, as far as Persia, Arabia and the coast of Africa."
+         ],
+         "if": [
+          "!story_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "story_met"
+          ],
+          "note": "Between 1405 and 1433 the admiral Zheng He led seven expeditions for the Yongle emperor. The last three reached Persia, southern Arabia and East Africa."
+         }
+        },
+        {
+         "lines": [
+          "And then? The emperors stopped the voyages. They spent the money on the Great Wall instead.",
+          "Now no ship may have too many masts. Strange, is it not?"
+         ],
+         "if": [
+          "story_met",
+          "!story_more"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "story_more"
+          ],
+          "note": "After 1433 Ming rulers gave up overseas voyages, rebuilt the Great Wall, and limited the size and number of masts of seagoing ships."
+         }
+        },
+        {
+         "lines": [
+          "I also tell The Water Margin, and Monkey. The great novels of our age."
+         ]
+        }
+       ],
+       "id": "story",
+       "at": [
+        16,
+        12
+       ]
+      },
+      {
+       "name": "Scholar-Gentry Official",
+       "sprite": "c16_official",
+       "talk": [
+        {
+         "lines": [
+          "I passed the exams, so my family pays no land tax. I may ride in a sedan chair and carry a fan and umbrella.",
+          "The peasants call us greedy. We call them lazy."
+         ],
+         "if": [
+          "!official_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "official_met"
+          ],
+          "note": "Scholar-gentry families with members in government paid no land taxes and could ride in sedan chairs. Many grew rich buying or foreclosing on peasant land."
+         }
+        },
+        {
+         "lines": [
+          "Hongwu, our first Ming emperor, drove out the Mongols. A peasant leader, can you believe it?"
+         ]
+        }
+       ],
+       "id": "official",
+       "at": [
+        25,
+        15
+       ]
+      }
+     ]
+    }
+   },
+   "nagasaki": {
+    "name": "Nagasaki, 1640s",
+    "sub": "The last open port of Japan",
+    "ambient": "petals",
+    "birds": {
+     "sprite": "gull",
+     "n": 2
+    },
+    "scrolls": [
+     "Nobunaga was killed in 1582 when a vassal general trapped him in a Kyoto temple and burned it down. His general Hideyoshi took over.",
+     "Hideyoshi, a peasant's son, was master of Japan by 1590. He dreamed of ruling China and even India. He died in 1598.",
+     "Ieyasu became shogun in 1603 and ruled from Edo, later called Tokyo. Tokugawa rule kept Japan isolated for nearly two and a half centuries."
+    ],
+    "exits": {
+     "x": {
+      "to": "beijing",
+      "at": "q",
+      "travel": "West across the sea...\n\nBeijing."
+     }
+    },
+    "map": [
+     "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+     "T..........................................T",
+     "T.*......................................*.T",
+     "T.............T...............T............T",
+     "T....XXXXXXX.....XXXXXXXXXXX.....XXXXXXX...T",
+     "T....XXXXXXX.....XXXXXXXXXXX.....XXXXXXX...T",
+     "T....XXXXXXX.....XXXXXXXXXXX.....XXXXXXX...T",
+     "T................XXXXXXXXXXX...............T",
+     "T...................,,,,...................T",
+     "T...............L...,,,,....L..............T",
+     "T...XXXXX...........,,,,.................T.T",
+     "T...XXXXX...........,,,,...................T",
+     "T...................,,,,...................T",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,T",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,T",
+     "T..........................................T",
+     "T..T.........n.............................T",
+     "T..........................................T",
+     "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEvvEEEEEEEEEEEEE",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~vv~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~vv~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~vv~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~XXXXXXX~~,,,,,XXXXXXX,,,,~~~",
+     "~~~~~~~~~~~~~~~~XXXXXXX~~,,,,,XXXXXXX,,G,~~~",
+     "~~~~~~~~~~~~~~~~XXXXXXX~~,,,,,XXXXXXX,,,,~~~",
+     "~~~~~~~XXXXXXX~~~~~~~~~~~,,,,,,,,,,,,,,,,~~~",
+     "~~~~~~~XXXXXXX~~~~~~~~~~~,,,,,,,,,,,,,,,,~~~",
+     "~~~~~~~XXXXXXX~~~~~~~~~~~,*,,,,,,,,,,,,,,~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    ],
+    "c16": {
+     "decor": [
+      [
+       "c16_hall",
+       22,
+       7
+      ],
+      [
+       "c16_jhouse",
+       8,
+       6
+      ],
+      [
+       "c16_jhouse",
+       36,
+       6
+      ],
+      [
+       "c16_forge",
+       6,
+       11
+      ],
+      [
+       "c16_dutchhouse",
+       33,
+       24
+      ],
+      [
+       "c16_dutchship",
+       10,
+       27
+      ],
+      [
+       "c16_junk",
+       19,
+       24
+      ]
+     ],
+     "people": [
+      {
+       "name": "Shogun's Magistrate",
+       "sprite": "c16_magistrate",
+       "talk": [
+        {
+         "lines": [
+          "I serve the Tokugawa shogun. Japan is closing its doors, and Nagasaki is the last one left open.",
+          "Only Dutch and Chinese ships may come, and only here. The Dutch must stay on Deshima, the little island in the bay.",
+          "Go and look at them, then tell me. And speak with the old samurai by the road."
+         ],
+         "if": [
+          "!mag_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "mag_met"
+          ],
+          "note": "By the 1640s only a few Dutch and Chinese ships could trade in Japan, and only at Nagasaki. The Dutch were confined to Deshima, a small island in Nagasaki Bay."
+         }
+        },
+        {
+         "lines": [
+          "You know how Japan was united, and why we shut out the foreigners. Good.",
+          "Take this. And then go, before someone asks where you came from."
+         ],
+         "if": [
+          "unify_played",
+          "!unify_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "unify_won"
+          ],
+          "shards": 1,
+          "note": "Ieyasu banned Christianity in 1614. In 1616 foreign traders were confined to a few cities, and in the 1630s Japanese ships were forbidden to sail overseas."
+         }
+        },
+        {
+         "lines": [
+          "Visit Deshima, and the old samurai. Then come back."
+         ],
+         "if": [
+          "mag_met",
+          "!unify_played"
+         ]
+        },
+        {
+         "lines": [
+          "Western books are banned here. Christian ideas must not come back in."
+         ]
+        }
+       ],
+       "id": "magistrate",
+       "at": [
+        22,
+        11
+       ]
+      },
+      {
+       "name": "Dutch Merchant",
+       "sprite": "c16_dutch2",
+       "talk": [
+        {
+         "lines": [
+          "Welcome to Deshima, our little cage in the bay. We may not leave it.",
+          "Our orders say to go armed in modesty and humility. Always being the lesser. That is how we keep our trade here."
+         ],
+         "if": [
+          "mag_met",
+          "!deshima_seen"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "deshima_seen"
+          ],
+          "note": "A Dutch envoy told his men that at the Japanese court they must go armed in modesty, humility, courtesy and friendship, always being the lesser."
+         }
+        },
+        {
+         "lines": [
+          "The Portuguese and the Spanish are gone. The English gave up. Only we remain, and the Chinese."
+         ]
+        }
+       ],
+       "id": "dutch2",
+       "at": [
+        28,
+        23
+       ]
+      },
+      {
+       "name": "Old Samurai",
+       "sprite": "c16_veteran",
+       "talk": [
+        {
+         "lines": [
+          "I am old. I saw three great men bring Japan together. Nobunaga, Hideyoshi and Ieyasu.",
+          "Put their deeds in order for me, and the closing of our ports too. Then I will know you listened."
+         ],
+         "if": [
+          "deshima_seen",
+          "!unify_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:unify"
+         }
+        },
+        {
+         "lines": [
+          "Go to Deshima first and see the Dutch. Then come back to me."
+         ],
+         "if": [
+          "mag_met",
+          "!deshima_seen"
+         ]
+        },
+        {
+         "lines": [
+          "Well done. Tell the magistrate."
+         ],
+         "if": [
+          "unify_played",
+          "!unify_won"
+         ]
+        },
+        {
+         "lines": [
+          "Nobunaga deposed the last Ashikaga shogun in 1573. Hideyoshi sent nearly 150,000 men to Korea, twice. Ieyasu outlived them all."
+         ]
+        }
+       ],
+       "id": "veteran",
+       "at": [
+        12,
+        15
+       ]
+      },
+      {
+       "name": "Gunsmith",
+       "sprite": "c16_gunsmith",
+       "talk": [
+        {
+         "lines": [
+          "In 1543 a Portuguese ship was wrecked on Kyushu. They had guns. Within a few years we made our own.",
+          "Lord Nobunaga used them more than anyone. Guns changed the way we fight."
+         ],
+         "if": [
+          "!gunsmith_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "gunsmith_met"
+          ],
+          "note": "In 1543 shipwrecked Portuguese sailors washed up on Kyushu. The Japanese soon made their own firearms, which helped the three unifiers win."
+         }
+        },
+        {
+         "lines": [
+          "Ask me how things came to be. Answer well and I will give you something hot from my forge."
+         ],
+         "if": [
+          "gunsmith_met",
+          "!gun_quiz"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "timeline",
+          "count": 1,
+          "win": {
+           "lines": [
+            "You have a good memory. Here, careful, it glows."
+           ],
+           "do": {
+            "set": [
+             "gun_quiz"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "No. Come back and try again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Clang, clang. A good barrel takes patience."
+         ]
+        }
+       ],
+       "id": "gunsmith",
+       "at": [
+        9,
+        11
+       ]
+      },
+      {
+       "name": "Daimyo's Retainer",
+       "sprite": "c16_retainer",
+       "talk": [
+        {
+         "lines": [
+          "My lord must live half of every year in Edo, the shogun's city. We march there and back with his whole household.",
+          "It costs a fortune. That is the point. A lord with no money cannot raise an army."
+         ],
+         "if": [
+          "!retainer_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "retainer_met"
+          ],
+          "note": "The Tokugawa made daimyo spend half of each year at Edo. It let the shogun watch them, and the cost of moving drained money they might have used against him."
+         }
+        },
+        {
+         "lines": [
+          "Peace at last, after so many years of war. I do not miss the battles."
+         ]
+        }
+       ],
+       "id": "retainer",
+       "at": [
+        17,
+        12
+       ]
+      },
+      {
+       "name": "Japanese Doctor",
+       "sprite": "c16_doctor",
+       "talk": [
+        {
+         "lines": [
+          "I come to Deshima to learn Western medicine from the Dutch. Their books on the body are amazing.",
+          "In China the scholars ignore the hairy barbarians. Here, some of us want to know everything."
+         ],
+         "if": [
+          "!doctor_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "doctor_met"
+          ],
+          "note": "Through the Dutch at Deshima, members of the Japanese elite kept up with Western science and medicine, while Chinese scholars ignored the hairy barbarians."
+         }
+        },
+        {
+         "lines": [
+          "Others want only Japan's own old ways. They call it National Learning."
+         ]
+        }
+       ],
+       "id": "doctor",
+       "at": [
+        37,
+        26
+       ]
+      },
+      {
+       "name": "Chinese Ship Captain",
+       "sprite": "c16_chinese2",
+       "talk": [
+        {
+         "lines": [
+          "Mine is one of the few Chinese ships allowed in. At home the Ming have fallen. Rebels took Beijing in 1644.",
+          "Now the Manchus rule as the Qing. A Ming general opened the way for them."
+         ],
+         "if": [
+          "!chinese2_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "chinese2_met"
+          ],
+          "note": "In 1644 rebels from within toppled the Ming. A Ming general then joined the Manchus, who founded the Qing dynasty and kept Chinese officials and standards."
+         }
+        },
+        {
+         "lines": [
+          "Japanese pirates raided our coast for years. Now Japanese ships may not even leave port."
+         ]
+        }
+       ],
+       "id": "chinese2",
+       "at": [
+        21,
+        17
+       ]
+      },
+      {
+       "name": "Lacquer Seller",
+       "sprite": "c16_potter",
+       "talk": [
+        {
+         "lines": [
+          "The foreigners bring silk from China. We pay in silver and copper, pottery and lacquerware.",
+          "The shogun now limits how much silver and copper may leave."
+         ],
+         "if": [
+          "!potter_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "potter_met"
+          ],
+          "note": "Europeans brought Japan goods made mainly in India, China and Southeast Asia, and took silver, copper, pottery and lacquerware. Later, silver and copper exports were greatly restricted."
+         }
+        },
+        {
+         "lines": [
+          "Pottery and lacquerware for the foreign ships. In return, silk from China."
+         ]
+        }
+       ],
+       "id": "potter",
+       "at": [
+        36,
+        11
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

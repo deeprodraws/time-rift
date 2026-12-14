@@ -141,6 +141,15 @@ export const BOSSES = {
       { name: "Battle of Panipat", mech: "charge", line: "Over a thousand Lodi war elephants charged Babur's cannon. Fire fast before they reach you.", foe: "war elephants", sprite: "elephant" },   // ch15/chapter15-text.txt:108 "of the Lodi sultan, Ibrahim, were more than a thousand war elephants t"
     ]
   },
+  'ch16-asian-transitions': {
+    theme: 'coast_fort', intro: "Calicut, 1498. Da Gama's ships have reached India, and the rift opens over the harbor.",
+    riftKeys: ["vasco da gama", "calicut", "malacca", "batavia", "zheng he", "deshima", "tokugawa"],
+    phases: [
+      { name: "Sea Warfare Arrives", mech: "charge", line: "The Portuguese brought sea warfare to a peaceful trading system. Sink their ships before they close in.", foe: "Portuguese warships", sprite: "ship" },   // ch16/chapter16-text.txt:449 "Asian waters and their interjection of sea warfare into a peaceful trading system"
+      { name: "The Fortress of Malacca", mech: "adds", line: "The Portuguese took towns and built forts. Beat the fort's gunners to reach the ship.", foe: "fort gunners", sprite: "gunner" },   // ch16/chapter16-text.txt:494 "they strove to capture towns and build fortresses at a number"
+      { name: "The Spice Monopoly", mech: "drain", line: "To control cloves, nutmeg and mace, the Dutch uprooted the plants. Healers, push the monopoly back.", hazard: "monopoly", color: 9067058 },   // ch16/chapter16-text.txt:592 "regulate the supply of cloves, nutmeg, and mace, for example, they uprooted the plants"
+    ]
+  },
   'feudal-japan': {
     theme: 'typhoon_sea', intro: "Japan hailed the typhoon as a divine wind, or kamikaze",
     riftKeys: ["kamikaze", "typhoons", "kublai khan", "hojo tokimune", "kyushu", "samurai", "invasion fleet", "mongol"],

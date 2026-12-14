@@ -133,6 +133,15 @@
       "years": "1492-1800",
       "color": "#e8b84a",
       "file": "ch12-early-latin-america.json"
+    },
+    {
+      "id": "ch16-asian-transitions",
+      "title": "Chapter 16: Asian Transitions in an Age of Global Change",
+      "subtitle": "Spice forts, Ming China and Japan's closed door",
+      "number": 16,
+      "years": "1450-1750",
+      "color": "#c9783a",
+      "file": "ch16-asian-transitions.json"
     }
   ]
 }
