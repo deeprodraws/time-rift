@@ -822,35 +822,35 @@
      }
     },
     "map": [
-     "CMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMC",
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
      "C..........................................C",
-     "C..........................................C",
-     "C.*...............XXXXXXXXX................C",
-     "C..........K......XXXXXXXXX...X..K.........C",
-     "C..............X..XXXXXXXXX................C",
-     "C...XXXXX.........XXXXXXXXX.........XXXXX..C",
-     "C...XXXXX.........XXXXXXXXX.........XXXXX..C",
-     "C...XXXXX..._____________________...XXXXX..C",
-     "C..........._____________________..........C",
-     "C..........._____________________..........C",
-     "C..X........_____________________........K.C",
-     "C..........._HHHHHHHsssssHHHHHHH_..........C",
-     "C,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
-     "C,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
-     "C..........._____F___,,,_________..........C",
-     "C..........._________,@,_________..........C",
-     "C.K...........N......,,,......N............C",
-     "C~~~~~~vv~~~~~~vv~...,,,................X..C",
-     "C....................,,,...................C",
-     "C...XXX.XXX..........,,,.........XXXXX.....C",
+     "C.*........................................C",
+     "C.................XXXXXXXXX................C",
+     "C.....XXXXX.XXXXX.XXXXXXXXX.XXXXX.XXXXX....C",
+     "C.....XXXXX.XXXXX.XXXXXXXXX.XXXXX.XXXXX....C",
+     "C.X...XXXXX.XXXXX.XXXXXXXXX.XXXXX.XXXXX..X.C",
+     "C.....XXXXX_XXXXX_XXXXXXXXX_XXXXX_XXXXX....C",
+     "C,,,,,_________________________________,,,,p",
+     "C,,,,,________________@________________,,,,p",
+     "C....._________F_______________________....C",
+     "C....._________________________________....C",
+     "C.X...______N__________________N_______..K.C",
+     "C....._________________________________....C",
+     "C....................,,,................X..C",
+     "C~~~vv~~~~~~~~~vv~...,,,...................C",
      "C....................,,,.........XXXXX.....C",
-     "C...........XXX......,,,.........XXXXX.....C",
-     "C....................,,,...................C",
-     "C...XXX.XXX..........,,,...XXXXXX..........C",
-     "C....................,,,....XXXXX..........C",
-     "C...............X....,,,....XXXXX.......X..C",
-     "C..*.....................................*.C",
-     "C..........................................C",
+     "C......XXXXX.........,,,...X.....XXXXX.....C",
+     "C......XXXXX....XXX..,,,.........XXXXX.....C",
+     "C......XXXXX.........,,,...................C",
+     "C.XXX.........XXX....,,,..KXXXXX...........C",
+     "C....................,,,...XXXXX...........C",
+     "C................X...,,,...XXXXX........X*.C",
+     "C.*XXX.......XXX.....,,,...................C",
      "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
     ],
     "c19": {
@@ -859,82 +859,102 @@
       [
        "c19_church",
        22,
-       7
+       12
       ],
       [
-       "c19_adobe",
-       6,
-       8
+       "c19_h0",
+       8,
+       12
       ],
       [
-       "c19_adobe",
-       38,
-       8
+       "c19_h1",
+       14,
+       12
       ],
       [
-       "c19_adobe",
+       "c19_h2",
+       30,
+       12
+      ],
+      [
+       "c19_h3",
+       36,
+       12
+      ],
+      [
+       "c19_h2",
+       9,
+       24
+      ],
+      [
+       "c19_h0",
        35,
-       22
+       23
+      ],
+      [
+       "c19_h1",
+       29,
+       27
       ],
       [
        "c19_corn",
-       5,
-       20
+       3,
+       25
       ],
       [
        "c19_corn",
-       9,
-       20
+       15,
+       25
       ],
       [
        "c19_corn",
-       5,
-       24
+       17,
+       23
       ],
       [
        "c19_corn",
-       9,
-       24
+       4,
+       28
       ],
       [
        "c19_corn",
-       13,
-       22
+       14,
+       28
       ],
       [
        "c19_maguey",
-       3,
+       2,
        11
       ],
       [
        "c19_maguey",
-       15,
-       5
+       41,
+       11
       ],
       [
        "c19_maguey",
-       30,
-       4
+       2,
+       17
       ],
       [
        "c19_maguey",
        40,
-       18
+       19
       ],
       [
        "c19_maguey",
        27,
-       24
+       22
       ],
       [
        "c19_maguey",
-       16,
-       26
+       17,
+       27
       ],
       [
        "c19_maguey",
        40,
-       26
+       27
       ],
       [
        "c19_tuft",
@@ -959,11 +979,6 @@
        {
         "flat": true
        }
-      ],
-      [
-       "c19_adobe",
-       30,
-       26
       ]
      ],
      "people": [
@@ -1033,8 +1048,8 @@
        ],
        "id": "hidalgo",
        "at": [
-        22,
-        9
+        24,
+        13
        ]
       },
       {
@@ -1081,8 +1096,8 @@
        ],
        "id": "creole",
        "at": [
-        17,
-        11
+        18,
+        14
        ]
       },
       {
@@ -1154,7 +1169,7 @@
        "id": "student",
        "at": [
         28,
-        11
+        14
        ]
       },
       {
@@ -1322,33 +1337,33 @@
     "map": [
      "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
      "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
-     "MMMddddddddddddddMMMMMdddddddddddddddddddMMM",
-     "MddddddddddddddddMMMdddddddddddddddddddddddM",
-     "Mdd*dddddddddddddMMMddddddddKddddddddddddddM",
-     "Mdddd........XXX.MMddddddddddddddddddddddddM",
-     "Mdddd..XXX...XXX.MMdddddddddddddddddddddKddM",
-     "Mdddd..XXX.......MMdddddddddddddddXXXddddddM",
-     "MddTd..............dddddXXXdddddddXXXddddddM",
-     "Mdddd..............ddddddddddddddddddddddddM",
-     "Mdddd......X.......dddXddddddddddd~ddddddddM",
-     "Mdddd..............dddddddddddTddd~ddddddddM",
-     "Mddddddddddddddddddddddddddddddddd~ddddddddM",
-     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,v,,,,,,,,p",
-     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,v,,,,,,,,p",
-     "Mddddddddddddddddddddddddddddddddd~ddddddddM",
-     "MHHHssHHHddddddddddddddddddddddddd~ddddddddM",
-     "MdddddddddddddddTddddddd..........~...dddddM",
-     "MdddKddddddddddddddddddd..........~...dddddM",
-     "MdddddddddddddddddddKddd.....XXXXX~...dddddM",
-     "Mddddddddddddddddddddddd.....XXXXX~...ddTddM",
-     "MdddddddXXXddddddddddddd..........~...dddddM",
-     "MddddddddddddddddMMddddd..........~...dddddM",
-     "MddddddddddddddddMMddddd..........~...dddddM",
-     "MddddddddddddddddMMddddd..........~...dddddM",
-     "MddddddddddddddddMMMMddddddddddddd~ddddKdddM",
-     "Mdd*ddKddddddddddMMMMddTdddddddddd~dddddd*dM",
-     "MddddddddddddddddMMMMddddddddddddd~ddddddddM",
-     "MMMdddddddddMdddddddddddddddddMMddddddddddMM",
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "MHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHM",
+     "MHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHM",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
+     "M..K...............K......K.............K..M",
+     "M~~~~~~~vv~~~~~~~~~~~~~~~~~~~~vv~~~~~~~~~~~M",
+     "M~~~~~~~vv~~~~~~~~~~~~~~~~~~~~vv~~~~~~~~~~~M",
+     "M~~~~~~~vv~~~~~~~~~~~~~~~~~~~~vv~~~~~~~~~~~M",
+     "M~~~~~~~vv~~~~~~~~~~~~~~~~~~~~vv~~~~~~~~~~~M",
+     "M..........................................M",
+     "M.*..K..............................T......M",
+     "M....XXX....XXX.........XXX...........XXX..M",
+     "M....XXX....XXX.......X...............XXX..M",
+     "M..........................................M",
+     "M.........X................................M",
+     "M.T...........XXXXX.........K..............M",
+     "M.............XXXXX............XXXXX.......M",
+     "M.............XXXXX............XXXXX.......M",
+     "M....................TXXXX...............*.M",
+     "MXXXXX..XXX..........XXXXX.............XXXXX",
+     "MXXXXX...............XXXXX...........K.XXXXX",
+     "MXXXXX*.....K..........................XXXXX",
      "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
     ],
     "c19": {
@@ -1356,8 +1371,8 @@
      "stations": [
       {
        "at": [
-        31,
-        21
+        33,
+        25
        ],
        "name": "Mule train",
        "id": "mules"
@@ -1366,64 +1381,84 @@
      "decor": [
       [
        "c19_tent",
-       8,
-       7
+       6,
+       19
       ],
       [
        "c19_tent",
-       14,
-       6
+       13,
+       19
       ],
       [
        "c19_tent",
-       35,
-       8
+       39,
+       19
       ],
       [
        "c19_fire",
-       11,
-       10
+       10,
+       21
       ],
       [
        "c19_cannon",
        25,
-       8
-      ],
-      [
-       "c19_packs",
-       9,
-       21
-      ],
-      [
-       "c19_mules",
-       31,
-       20
+       18
       ],
       [
        "c19_banner",
        22,
-       10
+       19
+      ],
+      [
+       "c19_packs",
+       9,
+       26
+      ],
+      [
+       "c19_mules",
+       33,
+       24
+      ],
+      [
+       "c19_crag",
+       3,
+       28
+      ],
+      [
+       "c19_crag",
+       23,
+       27
+      ],
+      [
+       "c19_crag",
+       41,
+       28
+      ],
+      [
+       "c19_crag",
+       16,
+       24
       ],
       [
        "c19_snow",
-       6,
-       3,
+       11,
+       17,
        {
         "flat": true
        }
       ],
       [
        "c19_snow",
-       32,
-       3,
+       30,
+       19,
        {
         "flat": true
        }
       ],
       [
        "c19_snow",
-       14,
-       22,
+       19,
+       25,
        {
         "flat": true
        }
@@ -1431,22 +1466,14 @@
       [
        "c19_snow",
        36,
-       26,
+       22,
        {
         "flat": true
        }
       ],
       [
        "c19_snow",
-       26,
-       11,
-       {
-        "flat": true
-       }
-      ],
-      [
-       "c19_snow",
-       4,
+       7,
        23,
        {
         "flat": true
@@ -1510,8 +1537,8 @@
        ],
        "id": "sanmartin",
        "at": [
-        20,
-        11
+        19,
+        19
        ]
       },
       {
@@ -1551,7 +1578,7 @@
        "id": "quarter",
        "at": [
         12,
-        20
+        26
        ]
       },
       {
@@ -1607,7 +1634,7 @@
        "id": "scout",
        "at": [
         27,
-        16
+        19
        ]
       },
       {
@@ -1638,8 +1665,8 @@
        ],
        "id": "porteno",
        "at": [
-        7,
-        10
+        3,
+        20
        ]
       },
       {
@@ -1700,8 +1727,8 @@
        ],
        "id": "messenger",
        "at": [
-        37,
-        11
+        36,
+        20
        ]
       },
       {
@@ -1732,8 +1759,8 @@
        ],
        "id": "chilean",
        "at": [
-        38,
-        17
+        39,
+        23
        ]
       },
       {
@@ -1764,8 +1791,8 @@
        ],
        "id": "brazilian",
        "at": [
-        16,
-        19
+        19,
+        27
        ]
       }
      ]
@@ -1801,35 +1828,35 @@
      }
     },
     "map": [
-     "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
-     "C..........................................C",
-     "C.*........................................C",
-     "C.......................*.Hddddddddddddddd.C",
-     "C.K..XXXXXXXXXXX..........HddddddddddddddX.C",
-     "C....XXXXXXXXXXX.......K..HddXdXXXXXXXXXdd.C",
-     "C....XXXXXXXXXXX..........HddXdXXXXXXXXXdd.C",
-     "C....XXXXXXXXXXX..........Hddddddddddddddd.C",
-     "C....XXXXXXXXXXX..........Hddddddddddddddd.C",
-     "C..J_______________J......HdddddddddddddXd.C",
-     "C.._____________XXX_......HdXddddddddddddd.C",
-     "C.._________________......Hddddddddddddddd.C",
-     "C.._________________......HHHHsssHHHHHHHHHHC",
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "C.........................dddddddddddddddddC",
+     "C.*..XXXXXXXXXXX........*.dddddddddddddddddC",
+     "C....XXXXXXXXXXX.......K.XdddXddXXXXXXXXXddC",
+     "C....XXXXXXXXXXX..........dddXddXXXXXXXXXddC",
+     "C....XXXXXXXXXXX..........dddddddddddddddddC",
+     "C..__XXXXXXXXXXX_____.....dddddddddddddddddC",
+     "C..J________________J.....dXdddddddddddddXdC",
+     "C.._____________XXX__.....HHHHsssHHHHHHHHHHC",
+     "C..__________________.....HHHHsssHHHHHHHHHHC",
      "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
      "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
+     "C__________________________________________C",
+     "C...XXXXX..XXXXX.....,,,....XXXXX....XXXXX.C",
+     "C.X.XXXXX..XXXXX.....,,,....XXXXX....XXXXX.C",
+     "C...XXXXX..XXXXX.....,,,....XXXXX....XXXXX.C",
      "C....................,,,...................C",
      "C....................,,,...................C",
-     "C..X.................,,,................X..C",
-     "C...........X........,,,...................C",
-     "C....XXXXX...........,,,...XXX..XXXXX......C",
-     "C....XXXXX...........,,,........XXXXX......C",
-     "C....XXXXX...........,,,........XXXXX......C",
-     "C............XXXXX...,,,........XXXXX......C",
+     "C....................,,,........XXXXX......C",
+     "C....................,,,...XXX..XXXXX......C",
+     "C....................,,,........XXXXX......C",
+     "C...X........XXXXX...,,,........XXXXX......C",
      "C............XXXXX...,,,...................C",
-     "C............XXXXX...,,,...XXX.........XXX.C",
-     "C....................,,,...................C",
-     "C.X..................,,,...................C",
-     "C..........K.............X............K..*.C",
-     "C..........................................C",
+     "C............XXXXX...,,,...............XXX.C",
+     "C.X..................,,,.X.XXX........K....C",
+     "C..........K.........,,,.................*.C",
      "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
     ],
     "c19": {
@@ -1838,7 +1865,7 @@
       {
        "at": [
         17,
-        11
+        12
        ],
        "name": "The president's desk",
        "id": "desk"
@@ -1848,77 +1875,92 @@
       [
        "c19_palace",
        10,
-       8
+       9
       ],
       [
        "c19_desk",
        17,
-       10
+       11
       ],
       [
        "c19_hillwall",
-       35,
-       6
+       36,
+       7
       ],
       [
        "c19_bell",
        29,
-       6
+       7
       ],
       [
-       "c19_maguey",
-       28,
-       10
+       "c19_h1",
+       6,
+       18
       ],
       [
-       "c19_maguey",
-       40,
-       9
+       "c19_h2",
+       13,
+       18
       ],
       [
-       "c19_maguey",
-       41,
-       4
+       "c19_h0",
+       30,
+       18
       ],
       [
-       "c19_adobe",
-       7,
-       21
+       "c19_h3",
+       39,
+       18
       ],
       [
-       "c19_adobe",
+       "c19_h3",
        15,
-       24
+       26
       ],
       [
        "c19_chapel",
        34,
+       24
+      ],
+      [
+       "c19_corn",
+       28,
        22
       ],
       [
        "c19_corn",
        28,
-       19
-      ],
-      [
-       "c19_corn",
-       28,
-       24
+       27
       ],
       [
        "c19_corn",
        40,
-       24
+       26
       ],
       [
        "c19_maguey",
-       3,
+       2,
        17
       ],
       [
        "c19_maguey",
-       12,
-       18
+       25,
+       6
+      ],
+      [
+       "c19_maguey",
+       27,
+       10
+      ],
+      [
+       "c19_maguey",
+       41,
+       10
+      ],
+      [
+       "c19_maguey",
+       4,
+       24
       ],
       [
        "c19_maguey",
@@ -1927,18 +1969,13 @@
       ],
       [
        "c19_maguey",
-       40,
-       17
-      ],
-      [
-       "c19_maguey",
        2,
-       26
+       27
       ],
       [
        "c19_tuft",
        18,
-       19,
+       21,
        {
         "flat": true
        }
@@ -1946,7 +1983,7 @@
       [
        "c19_tuft",
        31,
-       16,
+       27,
        {
         "flat": true
        }
@@ -2019,7 +2056,7 @@
        "id": "juarez",
        "at": [
         13,
-        10
+        11
        ]
       },
       {
@@ -2114,7 +2151,7 @@
        ],
        "id": "lawyer",
        "at": [
-        17,
+        18,
         17
        ]
       },
@@ -2147,7 +2184,7 @@
        "id": "priest",
        "at": [
         34,
-        23
+        25
        ]
       },
       {
@@ -2240,8 +2277,8 @@
        ],
        "id": "peasant",
        "at": [
-        11,
-        22
+        9,
+        23
        ]
       },
       {
@@ -2273,7 +2310,7 @@
        "id": "maximilian",
        "at": [
         34,
-        8
+        9
        ]
       },
       {
@@ -2304,8 +2341,8 @@
        ],
        "id": "guard",
        "at": [
-        38,
-        10
+        39,
+        9
        ]
       }
      ]
@@ -2349,9 +2386,9 @@
      "H____XXXXXXX_____XXXXXXXXXXX_____XXXXXXX___H",
      "H__________________________________________H",
      "H__________________________________________H",
-     "H_J___________X_______________X__________J_H",
-     "H_____________________F____________________H",
-     "H__________________________________________H",
+     "H_JXXXXX_XXXXXX_______________XXXXXX_XXXXJ_H",
+     "H__XXXXX_XXXXX________F________XXXXX_XXXXX_H",
+     "H__XXXXX_XXXXX_________________XXXXX_XXXXX_H",
      "H__________________________________________H",
      "x__________________________________________p",
      "x__________________________________________p",
@@ -2398,6 +2435,26 @@
        "c19_cafe",
        36,
        6
+      ],
+      [
+       "c19_b0",
+       5,
+       11
+      ],
+      [
+       "c19_b1",
+       11,
+       11
+      ],
+      [
+       "c19_b2",
+       33,
+       11
+      ],
+      [
+       "c19_b0",
+       39,
+       11
       ],
       [
        "c19_lamp",
@@ -2855,36 +2912,36 @@
      }
     },
     "map": [
-     "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ",
-     "Q..........................................Q",
-     "Q.*........................................Q",
-     "Q....XXXXXXXXXXX...............XXXXXXXXX...Q",
-     "Q....XXXXXXXXXXX....Q..........XXXXXXXXX...Q",
-     "Q....XXXXXXXXXXX...............XXXXXXXXX...Q",
-     "Q....XXXXXXXXXXX...............XXXXXXXXX...Q",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~XXXXXXXXX~~~~~~~~~~~~~~~~~~~~XXXXXXXXXXX~",
+     "~~~XXXXXXXXX~~~XXXXXXX~~~~~~~vvvXXXXXXXXXXX~",
+     "~~~XXXXXXXXX~~~XXXXXXX~~~~~~~vvvXXXXXXXXXXX~",
+     "~~~XXXXXXXXX~~~XXXXXXX~~~~~~~vvvXXXXXXXXXXX~",
+     "Q____________________________vvv___________Q",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
+     "Q__________________________________________Q",
+     "Q.*XXXXX.XXXXX.XXXXX.XXXXX.......XXXXXXXXXXQ",
+     "Q..XXXXX.XXXXX.XXXXX.XXXXX.......XXXXXXXXXXQ",
+     "Q..XXXXX.XXXXX.XXXXX.XXXXX.......XXXXXXXXXXQ",
+     "Q__________________________________________Q",
+     "Q_Q_______________________________________*Q",
+     "Q..................Q.......................Q",
+     "Q....XXXXXXXXXXX....XXX....XXX.XXX......XXXQ",
+     "Q.Q..XXXXXXXXXXX....HHHHssHHHHHHHHHHssHHHHHQ",
      "Q....XXXXXXXXXXX...........................Q",
-     "Q..J______________J........................Q",
-     "Q..________________.......XXX.XXX.....XXX..Q",
-     "Q..________________........................Q",
-     "Q..________________.......XXX....XXX..XXX..Q",
-     "Q..________________....HHHHHsssHHHHHHssHHHHQ",
-     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
-     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
-     "Q............................,,,...........Q",
-     "Q............................,,,........Q..Q",
-     "Q.....Q.................Q....,,,.HHHssHHHHHQ",
-     "Q..*.........................,,,...........Q",
-     "Q::::::::::::::::::::::::::::,,,:::::::::::Q",
-     "Q:Q:::::::::Q::::::::::::::::,,,:::::::::*:Q",
-     "Q::::::::::::::::::::::::::::,,,:::::::::::Q",
-     "~EEEEEEEEEEEEEEEEEEEEEEEEEEEEvvvEEEEEEEEEEE~",
-     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~vvv~~~~~~~~~~~~",
-     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~vvv~~~~~~~~~~~~",
-     "~~~~~~~~~~XXXXXXXXX~~~~~~~~~~vvvXXXXXXXXXXX~",
-     "~~~~~~~~~~XXXXXXXXX~~~~~~~~~~~~~XXXXXXXXXXX~",
-     "~~~~~~~~~~XXXXXXXXX~~~~~~~~~~~~~XXXXXXXXXXX~",
-     "~~~~~~~~~~XXXXXXXXX~~~~~~~~~~~~~XXXXXXXXXXX~",
-     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+     "Q....XXXXXXXXXXX...........................Q",
+     "Q..J.XXXXXXXXXXX..J.XXX....XXX...XXX.......Q",
+     "Q...................HHHHssHHHHssH..........Q",
+     "Q.................................XXXXXXXXXQ",
+     "Q.................................XXXXXXXXXQ",
+     "Q................Q..XXX.XXX.XXX...XXXXXXXXXQ",
+     "Q.*...........................XXX.XXXXXXXXXQ",
+     "Q..........................................Q"
     ],
     "c19": {
      "theme": "rio",
@@ -2892,7 +2949,7 @@
       {
        "at": [
         30,
-        24
+        6
        ],
        "name": "Coffee wharf",
        "id": "wharf"
@@ -2900,99 +2957,159 @@
      ],
      "decor": [
       [
-       "c19_ipalace",
-       10,
-       7
-      ],
-      [
-       "c19_fazenda",
-       35,
-       6
-      ],
-      [
-       "c19_coffee",
-       27,
-       9
-      ],
-      [
-       "c19_coffee",
-       31,
-       9
-      ],
-      [
-       "c19_coffee",
-       39,
-       9
-      ],
-      [
-       "c19_coffee",
-       27,
-       11
-      ],
-      [
-       "c19_coffee",
-       39,
-       11
-      ],
-      [
-       "c19_sacks",
-       34,
-       11
-      ],
-      [
-       "c19_beans",
-       23,
-       10,
-       {
-        "flat": true
-       }
-      ],
-      [
-       "c19_beans",
-       30,
-       16,
-       {
-        "flat": true
-       }
-      ],
-      [
        "c19_sailship",
-       14,
-       28
+       7,
+       8
+      ],
+      [
+       "c19_isle",
+       18,
+       8
       ],
       [
        "c19_steamer",
        37,
+       8
+      ],
+      [
+       "c19_a0",
+       5,
+       15
+      ],
+      [
+       "c19_a1",
+       11,
+       15
+      ],
+      [
+       "c19_a2",
+       17,
+       15
+      ],
+      [
+       "c19_a0",
+       23,
+       15
+      ],
+      [
+       "c19_a1",
+       35,
+       15
+      ],
+      [
+       "c19_a2",
+       40,
+       15
+      ],
+      [
+       "c19_ipalace",
+       10,
+       23
+      ],
+      [
+       "c19_coffee",
+       21,
+       19
+      ],
+      [
+       "c19_coffee",
+       28,
+       19
+      ],
+      [
+       "c19_coffee",
+       32,
+       19
+      ],
+      [
+       "c19_coffee",
+       41,
+       19
+      ],
+      [
+       "c19_coffee",
+       21,
+       23
+      ],
+      [
+       "c19_coffee",
+       28,
+       23
+      ],
+      [
+       "c19_coffee",
+       34,
+       23
+      ],
+      [
+       "c19_coffee",
+       21,
+       27
+      ],
+      [
+       "c19_coffee",
+       25,
+       27
+      ],
+      [
+       "c19_coffee",
+       29,
+       27
+      ],
+      [
+       "c19_fazenda",
+       38,
        28
       ],
       [
-       "c19_tuft",
+       "c19_sacks",
+       31,
+       28
+      ],
+      [
+       "c19_beans",
+       23,
        22,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c19_beans",
+       38,
+       18,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c19_tuft",
        6,
+       26,
        {
         "flat": true
        }
       ],
       [
        "c19_tuft",
-       5,
-       11,
+       13,
+       28,
        {
         "flat": true
        }
       ],
       [
        "c19_tuft",
+       8,
        17,
-       17,
        {
         "flat": true
        }
       ],
       [
        "c19_tuft",
-       36,
-       16,
+       33,
+       17,
        {
         "flat": true
        }
@@ -3056,7 +3173,7 @@
        "id": "pedro2",
        "at": [
         10,
-        9
+        25
        ]
       },
       {
@@ -3111,8 +3228,8 @@
        ],
        "id": "planter",
        "at": [
-        36,
-        10
+        30,
+        22
        ]
       },
       {
@@ -3143,8 +3260,8 @@
        ],
        "id": "worker",
        "at": [
-        38,
-        16
+        39,
+        22
        ]
       },
       {
@@ -3206,8 +3323,8 @@
        ],
        "id": "abolitionist",
        "at": [
-        22,
-        12
+        28,
+        16
        ]
       },
       {
@@ -3262,8 +3379,8 @@
        ],
        "id": "officer",
        "at": [
-        20,
-        18
+        21,
+        17
        ]
       },
       {
@@ -3295,7 +3412,7 @@
        "id": "courtier",
        "at": [
         15,
-        10
+        25
        ]
       },
       {
@@ -3326,8 +3443,8 @@
        ],
        "id": "writer",
        "at": [
-        7,
-        16
+        5,
+        27
        ]
       }
      ]
@@ -3353,11 +3470,11 @@
      }
     },
     "map": [
-     "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ",
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
      "Q..........................................Q",
-     "Q.*........................................Q",
-     "Q...............Q..........................Q",
-     "Q..Q..XXXXXXX..............................Q",
+     "Q.*Q..XXXXXXX...Q..........................Q",
      "Q.....XXXXXXX.....................XXX....Q.Q",
      "Q.....XXXXXXX.......Q.......XXXXX..........Q",
      "Q.....XXXXXXX...............XXXXX..........Q",
@@ -3470,7 +3587,7 @@
       [
        "c19_tuft",
        33,
-       3,
+       4,
        {
         "flat": true
        }
