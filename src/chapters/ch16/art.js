@@ -183,7 +183,7 @@ const STONE = '#b8a888', TIMBER = '#7a5232', DARKWOOD = '#5a3622', PLASTER = '#e
   RED = '#b8312a', LACQ = '#a8242a', GOLDC = '#e8b84a', IRON = '#3a3a46', SAIL = '#ece2c8', BRICK = '#9a4a32',
   GREYTILE = '#5a6070', BLUE = '#2f5fa8';
 
-function stoneWall(p, col, x, y, w, h) {
+export function stoneWall(p, col, x, y, w, h) {
   const { R, block } = p;
   block(col, x, y, w, h);
   for (let j = y + 2; j < y + h - 1; j += 5) {
@@ -244,7 +244,7 @@ function junkSail(p, cx, y, w, h, col = '#a8543a') {
   }
 }
 function mast(p, x, y, h) { const { R } = p; R(DARKWOOD, x, y, 2, h); R(sh(DARKWOOD, 0.8), x, y, 1, h); }
-function flag(p, x, y, cols) { const { R } = p; R(DARKWOOD, x, y, 1, 10); cols.forEach((c, i) => { R(c, x + 1, y + i * 2, 7, 2); R(sh(c, -0.7), x + 7, y + i * 2, 1, 2); }); }
+export function flag(p, x, y, cols) { const { R } = p; R(DARKWOOD, x, y, 1, 10); cols.forEach((c, i) => { R(c, x + 1, y + i * 2, 7, 2); R(sh(c, -0.7), x + 7, y + i * 2, 1, 2); }); }
 
 // ---------------------------------------------------------------- Calicut
 

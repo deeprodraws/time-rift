@@ -4,7 +4,7 @@
 //
 // The game never calls paintMap for a module chapter, so dress() is called
 // from enterArea: it paints (once) and swaps the textures in.
-import { PAL, sh, hash, tex } from './art.js';
+import { PAL, sh, hash, tex, stoneWall, flag } from './art.js';
 import { W, H } from '../../config.js';
 
 const SHADOW = '#1a0c2a';
@@ -111,7 +111,16 @@ function ground(scene, theme, rows, decor) {
     c.globalAlpha = 1;
     skyline(painter(c), theme, L, mw * 16);
     // standing things, row by row so the nearer ones overlap the farther
-    for (let ty = 0; ty < mh; ty++) for (let tx = 0; tx < mw; tx++) thing(R, E, top, theme, at(tx, ty), tx, ty, f);
+    for (let ty = 0; ty < mh; ty++) for (let tx = 0; tx < mw; tx++) if (!'QT'.includes(at(tx, ty))) thing(R, E, top, theme, at(tx, ty), tx, ty, f);
+    if (theme === 'calicut') for (const [x0, x1] of [[11, 13], [18, 27], [32, 34]]) {   // cloth strung across the street
+      const a = x0 * 16 - 4, b = x1 * 16 + 4;
+      for (let x = a; x < b; x++) {
+        const k = (x - a) / (b - a), y = 10 * 16 + Math.round(Math.sin(k * Math.PI) * 9);
+        top.R('#3a2418', x, y, 1, 1);
+        const i = (x - a) % 11;
+        if (i < 8) top.R(['#e8a02c', '#c8262c', '#2a7a80', '#f4ead0'][((x - a) / 11 | 0) % 4], x, y + 1, 1, 9 - Math.abs(i - 3.5) * 1.5);
+      }
+    }
   });
   texA.refresh(); texB.refresh(); texTop.refresh();
   return key;
@@ -152,13 +161,14 @@ function floor(R, E, theme, L, at, ch, tx, ty, f) {
       patches('#d8b078', 0.5);
       if (at(tx, ty + 1) === '~' || at(tx, ty + 1) === 'E') R('#a87c58', x, y + 10, 16, 6, 0.6);
       if (n(8) > 0.8) R('#f4ead8', x + 4 + (n(9) * 8 | 0), y + 5, 3, 2);
-    } else if (ch === ',') {                              // packed market earth with mats of spice
-      patches(L.road, 0.45);
-      if (tx % 5 === 2 && (ty === 13 || ty === 16)) {
-        R(SHADOW, x + 2, y + 4, 15, 11, 0.3); R('#d8b060', x, y + 2, 15, 11); for (let i = 1; i < 15; i += 3) R('#a87c34', x + i, y + 2, 1, 11);
-        const col = ['#c8262c', '#e8a02c', '#6a8a2a', '#7a3a1a'][(tx + ty) % 4];
-        E(sh(col, -0.8), x + 8, y + 9, 5, 3); E(col, x + 7, y + 7, 4, 3); R(sh(col, 1.4), x + 5, y + 5, 2, 2);
-      }
+    } else if (ch === ',') {                              // the market street, big laterite flags
+      const col = sh(L.road, (hash((tx + (ty % 2)) >> 1, ty, 4) - 0.5) * 1.1);
+      R(col, x, y, 16, 16); R(sh(col, -1.2), x, y + 15, 16, 1); R(sh(col, 1), x, y, 16, 1);
+      if ((tx + (ty % 2)) % 2 === 0) { R(sh(col, -1.2), x, y, 1, 16); R(sh(col, 1), x + 1, y, 1, 15); }
+      for (let i = 0; i < 4; i++) R(sh(col, -0.7), x + (n(i) * 14 | 0), y + (n(i + 9) * 14 | 0), 2, 1);
+      if (n(12) > 0.86) R([PAL.saffron, '#c8262c', '#6a8a2a'][n(13) * 3 | 0], x + 3 + (n(14) * 8 | 0), y + 5 + (n(15) * 7 | 0), 3, 2);   // spilt spice
+      if (at(tx, ty - 1) !== ',') { R('#e0b890', x, y, 16, 4); R(sh(L.road, -1.8), x, y + 4, 16, 2); }
+      if (at(tx, ty + 1) !== ',') { R('#e0b890', x, y + 11, 16, 3); R(sh(L.road, -1.8), x, y + 14, 16, 2); }
     } else {                                              // red earth, puddles holding the sky
       patches(L.earth, 0.5); tufts(PAL.palm);
       if (n(40) > 0.9) { E(sh(L.earth, -1), x + 8, y + 9, 7, 3); E('#6a94a0', x + 8, y + 9, 5, 2); R(PAL.light, x + 5 + f * 2, y + 8, 4, 1); }
@@ -167,12 +177,13 @@ function floor(R, E, theme, L, at, ch, tx, ty, f) {
     if (ch === ',') {                                     // the long timber wharf
       R('#3a2416', x, y, 16, 16);
       for (let j = 0; j < 16; j += 5) { const col = sh(L.road, n(j) - 0.4); R(col, x, y + j, 16, 4); R(sh(col, 1.1), x, y + j, 16, 1); R('#2a1a10', x + ((tx * 7 + ty * 3 + j) * 5) % 16, y + j, 1, 4); }
-    } else if (ch === '_') {                              // the fort yard, big cut flags
-      const col = sh('#b8a888', (hash(tx >> 1, ty >> 1, 4) - 0.5) * 1.2);
-      R(col, x, y, 16, 16);
-      if (!(tx % 2)) { R(sh(col, -1.1), x, y, 1, 16); R(sh(col, 1), x + 1, y, 1, 16); }
-      if (!(ty % 2)) { R(sh(col, -1.1), x, y, 16, 1); R(sh(col, 1), x, y + 1, 16, 1); }
-      if (n(5) > 0.85) R('#6a8a4a', x + 3, y + 8, 5, 2);
+    } else if (ch === '_' && (ty === 11 || ty === 12 || (tx >= 14 && tx <= 16))) {   // the paved road
+      const col = sh('#b0a488', (hash(tx * 2 + ty, ty, 4) - 0.5) * 1.3);
+      R('#6a5e4c', x, y, 16, 16);
+      for (let j = 0; j < 16; j += 8) for (let i = (j ? -4 : 0); i < 16; i += 8) { const a = Math.max(0, i), w = Math.min(16, i + 7) - a; R(sh(col, (hash(tx * 16 + i, ty * 16 + j, 3) - 0.5)), x + a, y + j, w, 7); R(sh(col, 1.2), x + a, y + j, w, 1); }
+    } else if (ch === '_') {                              // the trodden earth of the yard
+      patches('#a8805a', 0.55); tufts('#4a6a30');
+      if (n(8) > 0.8) { E('#8a8474', x + 4 + (n(9) * 8 | 0), y + 5 + (n(10) * 7 | 0), 2, 1); R('#c8c0a8', x + 4 + (n(9) * 8 | 0), y + 4 + (n(10) * 7 | 0), 2, 1); }
     } else { patches(L.earth, 0.8); tufts('#2a5a2a'); }
   } else if (theme === 'beijing') {
     if (ch === ',') {                                     // the marble way
@@ -230,6 +241,9 @@ function wall(R, theme, L, at, tx, ty, ch) {
     R(L.wall, x, y, 16, 16);
     for (let j = 0; j < 2; j++) { const o = (j + ty) % 2 ? 9 : 2; R(sh(L.wall, -1.5), x, y + j * 8 + 7, 16, 1); R(sh(L.wall, -1.5), x + o, y + j * 8, 1, 7); R(sh(L.wall, 1), x + o + 1, y + j * 8, 6, 1); }
     if (n(5) > 0.7) R('#7a8a5a', x + 3, y + 10, 6, 4);
+    if (tx % 6 === 2) { R(sh(L.wall, 0.9), x + 2, y, 7, 16); R(sh(L.wall, -1.4), x + 9, y, 3, 16); R(SHADOW, x + 12, y, 4, 16, 0.3); }   // buttress
+    else if (tx % 6 === 5 && !head) { R('#24182a', x + 6, y + 2, 3, 9); R(sh(L.wall, 1.2), x + 5, y + 1, 5, 1); }                       // arrow slit
+    if (!head) R(SHADOW, x, y + 8, 16, 8, 0.18);
     if (head) { R(sh(L.wall, 0.9), x, y, 16, 4); R(sh(L.wall, -1.6), x, y + 4, 16, 2); for (const i of [1, 9]) { R(L.wall, x + i, y - 6, 6, 6); R(sh(L.wall, 1.2), x + i, y - 6, 6, 1); R(sh(L.wall, -1.2), x + i + 5, y - 6, 1, 6); } }
   } else {                                                // Nagasaki: fitted boulders
     R('#2c2c38', x, y, 16, 16);
@@ -287,6 +301,18 @@ function thing(R, E, top, theme, ch, tx, ty, f) {
     R('#5a3622', x, y - 2, 2, 17); R('#5a3622', x + 14, y - 2, 2, 17); up('#3a3e4a', x - 3, y - 8, 22, 4);
     up('#c89060', x + 1, y - 3, 14, 10); for (const i of [3, 6, 9, 12]) up('#22202e', x + i, y - 1, 1, 6);
   }
+}
+
+// Palms, ginkgos and pines stand as their own pictures.
+function treeTex(scene, theme, ch, v) {
+  const key = `c16_tree_${theme}_${ch}${v}`;
+  tex(scene, key, 80, 88, ({ R: r0, E: e0 }) => {
+    const dx = -v * 16, R = (col, x, y, w, h) => r0(col, x + dx, y, w, h);
+    const E = (col, cx, cy, rx, ry, a) => e0(col, cx + dx, cy, rx, ry, a);
+    const e = (col, cx, cy, rx, ry) => E(col, cx, cy, rx + 0.5, ry + 0.5);
+    thing(R, e, { R, E: e }, theme, ch, 2 + v, 4, 0);
+  });
+  return key;
 }
 
 // ---------------------------------------------------------------- sky and far land
@@ -388,14 +414,75 @@ export function paintScenery(scene) {
     A(SHADOW, 0.3, 60, 24, 8, 50);
   });
 
+  T('c16_kshop2', 80, 80, p => {     // a two storey laterite merchant house under tiles
+    const { R, A, cast, wall, bricks, door, pillar, roof, planks } = p;
+    cast(8, 76, 64, 4);
+    wall('#efe0c0', 12, 24, 56, 26, 4);
+    for (const x of [18, 35, 52]) { R('#3a2418', x, 30, 10, 14); R('#2a7a80', x, 30, 3, 14); R('#2a7a80', x + 7, 30, 3, 14); }
+    bricks('#a8503a', 10, 52, 60, 24);
+    door(32, 55, 16, 21, '#5a3622', true);
+    for (const x of [14, 54]) { R('#3a2418', x, 58, 12, 10); R(PAL.saffron, x + 1, 63, 10, 4); }
+    planks('#7a5232', 6, 47, 68, 5, false);
+    for (let x = 8; x < 74; x += 6) R('#5a3622', x, 40, 2, 8);
+    R('#5a3622', 6, 40, 68, 2);
+    for (const x of [12, 66]) pillar('#5a3622', x, 52, 24, 3);
+    roof('#b4553a', 4, 8, 72, 18, { lift: 3, top: 0.55 });
+    A(SHADOW, 0.3, 58, 26, 10, 50);
+  });
+  ['#c8262c', '#2a7a80', '#34406e'].forEach((cloth, v) => T('c16_stall' + v, 60, 52, p => {   // awning, counter and heaped sacks
+    const { R, E } = p;
+    E(SHADOW, 34, 48, 27, 4, 0.4);
+    for (const x of [6, 51]) { R('#5a3622', x, 12, 3, 36); R('#8a5a34', x, 12, 1, 36); }
+    R('#3a2418', 9, 18, 42, 16);
+    for (let i = 0; i < 5; i++) R([PAL.saffron, '#f4ead0', '#c8262c', '#6a8a2a'][(i + v) % 4], 12 + i * 8, 18, 6, 9 + (i % 2) * 3);
+    R('#8a5a34', 4, 33, 52, 7); R('#c89060', 4, 33, 52, 2); R('#5a3622', 4, 39, 52, 2);
+    ['#c8262c', '#e8a02c', '#6a8a2a', '#7a3a1a'].forEach((col, i) => {
+      const x = 9 + i * 13;
+      E('#c9a870', x, 43, 6, 6); E('#a8845a', x + 2, 45, 4, 4); R('#e0c490', x - 5, 38, 11, 2);
+      E(col, x, 37, 5, 3); E(sh(col, 0.9), x - 1, 35, 2, 2);
+    });
+    for (let j = 0; j < 12; j++) for (let x = 2 - (j >> 2); x < 58 + (j >> 2); x++) { const c = ((x + 8) / 7 | 0) % 2 ? '#f4ead0' : cloth; R(j < 4 ? sh(c, 0.6) : j > 9 ? sh(c, -0.7) : c, x, 3 + j, 1, 1); }
+    for (let x = 2; x < 58; x += 7) R(((x + 8) / 7 | 0) % 2 ? '#f4ead0' : cloth, x, 15, 5, 3);
+  }));
+  T('c16_sacks', 30, 26, ({ R, E }) => {
+    E(SHADOW, 17, 23, 13, 3, 0.4);
+    for (const [x, y, col] of [[9, 17, '#e8a02c'], [21, 18, '#c8262c'], [15, 9, '#6a8a2a']]) {
+      E('#c9a870', x, y, 7, 6); E('#a8845a', x + 3, y + 2, 3, 4); R('#e0c490', x - 5, y - 6, 11, 2); E(col, x, y - 6, 4, 2); R(sh(col, 1), x - 2, y - 8, 3, 1);
+    }
+  });
+  T('c16_bastion', 64, 104, p => {   // a fort tower with battlements, gun port and flag
+    const { R, A, cast, door } = p;
+    cast(8, 100, 50, 5);
+    stoneWall(p, '#c8bca0', 10, 40, 44, 58);
+    stoneWall(p, '#d8ccb0', 6, 30, 52, 12);
+    for (let x = 6; x < 56; x += 11) { R('#d8ccb0', x, 22, 7, 8); R('#f4ead0', x, 22, 7, 1); R('#8a8070', x + 6, 23, 1, 7); }
+    A(SHADOW, 0.34, 6, 42, 52, 4); A(SHADOW, 0.3, 42, 42, 12, 56);
+    R('#24182a', 26, 54, 12, 10); R('#3a3a46', 28, 57, 8, 5); R('#1a1018', 30, 58, 4, 3);
+    door(26, 82, 12, 16, '#5a3622');
+    flag(p, 31, 8, ['#f4f1e8', '#2f5fa8', '#f4f1e8']);
+  });
+  T('c16_chapel', 80, 104, p => {    // the Portuguese church with its bell tower
+    const { R, A, cast, wall, roof, door } = p;
+    cast(8, 100, 64, 5);
+    wall('#efe6d2', 50, 24, 22, 74, 3);
+    R('#24182a', 56, 34, 10, 14); R('#d8b060', 58, 39, 6, 7);
+    roof('#b4553a', 46, 10, 30, 14, { lift: 2, top: 0.2 });
+    R('#e8b84a', 60, 0, 2, 9); R('#e8b84a', 57, 2, 8, 2);
+    wall('#efe6d2', 8, 52, 46, 46, 4);
+    door(22, 74, 18, 24, '#5a3622');
+    R('#24182a', 26, 60, 10, 10); R('#8ac8e8', 28, 62, 6, 6); R('#24182a', 31, 62, 1, 6);
+    roof('#b4553a', 2, 32, 58, 22, { lift: 2, top: 0.15 });
+    A(SHADOW, 0.3, 64, 26, 8, 72);
+  });
+
   // foreground corners, drawn over everything at the edges of the screen
   const leaf = (p, x, y, dx, dy, len, col) => { for (let i = 0; i < len; i++) { const px = x + dx * i, py = y + dy * i + i * i / 130, w = 8 * Math.sin(Math.PI * i / len) + 1; p.R(col, px, py, 2, w); p.R(sh(col, 1), px, py, 2, 1); p.R(sh(col, -1.4), px, py + w, 2, 2); } };
   T('c16_fg_calicut', 130, 76, p => { leaf(p, 0, 2, 1.3, 0.12, 90, '#2c6a3a'); leaf(p, 0, 0, 0.7, 0.6, 66, '#1c5232'); leaf(p, 4, 0, 1.1, 0.4, 56, PAL.palm); p.E('#8a4a20', 8, 10, 6, 6); p.E('#a8642a', 17, 6, 5, 5); });
-  T('c16_fg_malacca', 130, 100, p => {     // a sail edge and rigging of a ship alongside
+  T('c16_fg_malacca', 130, 66, p => {     // a sail edge and rigging of a ship alongside
     const { R, E } = p;
-    R('#3a2416', 8, 0, 6, 100); R('#8a5a34', 8, 0, 2, 100); R('#3a2416', 0, 12, 90, 4);
-    for (let j = 0; j < 42; j++) R(j % 9 < 1 ? '#a89878' : j % 9 < 5 ? '#ece2c8' : '#d8ccae', 16, 16 + j, 62 - j * j / 40, 1);
-    for (let i = 0; i < 100; i++) { R('#2a1a10', 14 + i, i * 0.95); R('#2a1a10', 14 + i * 0.5, i); }
+    R('#3a2416', 8, 0, 6, 66); R('#8a5a34', 8, 0, 2, 66); R('#3a2416', 0, 12, 90, 4);
+    for (let j = 0; j < 34; j++) R(j % 9 < 1 ? '#a89878' : j % 9 < 5 ? '#ece2c8' : '#d8ccae', 16, 16 + j, 62 - j * j / 40, 1);
+    for (let i = 0; i < 64; i++) { R('#2a1a10', 14 + i * 1.4, i); R('#2a1a10', 14 + i * 0.6, i); }
     E('#5a3622', 90, 15, 4, 4);
   });
   T('c16_fg_beijing', 130, 70, p => {      // the corner of a painted eave with red lanterns
@@ -428,12 +515,12 @@ export function paintScenery(scene) {
 // What moves in each place. Positions are in tiles.
 const LIFE = {
   calicut: {
-    pennants: [[18, 6.6], [26, 6.6], [2, 21.5], [42, 21.5]], smoke: [[10, 3], [3, 14]], boats: [[5, 26], [14, 28], [40, 27]],
-    porters: [['c16_sailor', 2, 10, 18.9, 'c16_bales'], ['c16_spicer', 27, 39, 14.8, 'c16_crate'], ['c16_weaver', 10, 20, 12.6, 'c16_crate']],
+    pennants: [[18, 5.6], [26, 5.6], [2, 18.5], [42, 18.5]], smoke: [[8, 9.5], [36, 9.5]], boats: [[5, 22], [17, 21], [24, 21.5], [39, 22]],
+    porters: [['c16_sailor', 2, 14, 18.9, 'c16_bales'], ['c16_spicer', 26, 39, 16.4, 'c16_crate'], ['c16_weaver', 5, 17, 16.9, 'c16_crate']],
   },
   malacca: {
-    pennants: [[5, 1.9], [25, 1.9], [13, 4], [2, 21.5]], smoke: [[34, 2.5], [31, 8.5]], boats: [[3, 24], [15, 28], [24, 27]],
-    porters: [['c16_dock', 4, 15, 18.8, 'c16_crate'], ['c16_cinnamon', 28, 41, 17.9, 'c16_crate'], ['c16_sailor', 6, 20, 15, null]],
+    pennants: [[13, 6.7], [19, 6.7], [34, 17], [2, 20.5]], smoke: [[31, 7], [39, 7], [35, 12]], boats: [[3, 4], [20, 3], [27, 5], [41, 4], [15, 24]],
+    porters: [['c16_dock', 4, 15, 18.8, 'c16_crate'], ['c16_cinnamon', 28, 41, 17.9, 'c16_crate'], ['c16_sailor', 3, 13, 12.6, null]],
   },
   beijing: {
     pennants: [[15, 6], [29, 6], [3, 16], [20, 16]], smoke: [[6, 3], [38, 3], [34, 17]], boats: [],
@@ -465,6 +552,14 @@ export function dress(S, theme, area) {
     anim.far.push({ img: inWorld(img, -9e7 + n), drag: DRAG[n] });
   });
   const life = LIFE[theme];
+  const occ = st.occ = [];
+  area.map.forEach((row, ty) => [...row].forEach((ch, tx) => {
+    if (ch !== 'Q' && ch !== 'T') return;
+    const v = hash(tx, ty, 17) > 0.5 ? 1 : 0;
+    const img = inWorld(S.add.image(tx * 16 + 8, ty * 16 + 14, treeTex(S, theme, ch, v)).setOrigin(0.5, 78 / 88));
+    occ.push(img);
+    if (ch === 'Q') S.tweens.add({ targets: img, angle: { from: -1.3, to: 1.3 }, duration: 1700 + (tx % 5) * 210, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+  }));
   for (const [x, y] of life.pennants) anim.flags.push(inWorld(S.add.image(x * 16 + 8, y * 16 + 12, 'c16_pennant0').setOrigin(0.1, 1)));
   life.boats.forEach(([x, y], i) => {
     const b = inWorld(S.add.image(x * 16, y * 16, 'c16_boat').setFlipX(i % 2 === 1));
@@ -495,10 +590,30 @@ export function dress(S, theme, area) {
   const fw = S.textures.get('c16_fg_' + theme).getSourceImage().width;
   const left = screen(S.add.image(-6, 14, 'c16_fg_' + theme).setOrigin(0), 61);
   const right = screen(S.add.image(W + 6 - fw, 14, 'c16_fg_' + theme).setOrigin(0).setFlipX(true), 61);
+  st.hang = [left, right];
   for (const [o, d] of [[left, 1], [right, -1]]) S.tweens.add({ targets: o, y: o.y + 2, duration: 2100 + d * 300, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
 }
 
+// Anything drawn in front of the hero turns see-through while it covers them.
+function seeThrough(S) {
+  const st = S.c16;
+  const fade = (o, x, y, halfW, tall) => {
+    const left = o.x - o.originX * o.displayWidth, top = o.y - o.originY * o.displayHeight;
+    const over = left < x + halfW && left + o.displayWidth > x - halfW && top < y && top + o.displayHeight > y - tall;
+    o.alpha += ((over ? 0.3 : 1) - o.alpha) * 0.25;
+  };
+  // in the world only what stands lower than the hero is drawn over them
+  for (const o of [...(st.occ || []), ...st.decor.map(d => d.img)]) {
+    if ((o.zy ?? o.y) > S.py) fade(o, S.px, S.py, 7, 26);
+    else o.alpha = 1;
+  }
+  // the hanging foreground lives in screen pixels
+  const Z = S.Z;
+  for (const o of st.hang || []) fade(o, (S.px - S.camX) * Z, (S.py - S.camY) * Z, 10 * Z, 30 * Z);
+}
+
 export function animate(S, time) {
+  seeThrough(S);
   const a = S.c16.anim;
   if (!a) return;
   for (const l of a.far) l.img.x = Math.round(S.camX * l.drag);

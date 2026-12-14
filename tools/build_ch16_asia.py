@@ -110,32 +110,39 @@ MAKERS = ['arab', 'weaver', 'chinese']
 
 
 def calicut():
+    # One screen is about 20 by 11 tiles, so every screenful gets roofs, stalls or water.
     m = Map(44, 30, '.')
-    m.rect(0, 0, 44, 1, 'Q'); m.rect(0, 0, 1, 23, 'Q'); m.rect(43, 0, 1, 23, 'Q')
-    m.put(43, 13, 'p'); m.put(43, 14, 'p')
     m.rect(0, 0, 44, 3, 'X')                       # sky and the far hills
-    m.rect(1, 7, 42, 2, 'H'); m.rect(14, 7, 3, 2, 'd'); m.rect(28, 7, 3, 2, 'd')   # the palace stands on a laterite terrace
-    # the Hindu ruler's hall above the market
-    m.deco('c16_kpalace', 22, 6, half=5, up=3)
-    m.rect(4, 9, 36, 9, ',')
-    for x in (6, 12, 31, 37): m.put(x, 10, 'N')
-    m.deco('c16_jars', 8, 16, half=1)
-    m.deco('c16_bales', 36, 16, half=1)
-    m.deco('c16_kshop', 10, 6, half=2, up=2)
-    m.deco('c16_kshop', 33, 6, half=2, up=2)
-    m.deco('c16_kshop', 3, 17, half=2, up=2)
-    for x, y in ((3, 5), (6, 4), (37, 4), (40, 6), (3, 13), (40, 20), (5, 19)): m.put(x, y, 'Q')
-    # the shore and the sea
-    m.rect(1, 19, 42, 3, ':')
-    m.rect(0, 22, 44, 8, '~'); m.rect(1, 22, 18, 1, 'E'); m.rect(24, 22, 19, 1, 'E')
-    m.rect(19, 22, 5, 1, ':'); m.rect(20, 23, 3, 4, 'v')
-    m.deco('c16_carrack', 32, 27, half=4, up=3)
-    m.put(8, 25, 'XVX')
-    m.who('dagama', 22, 18); m.who('sailor', 26, 20); m.who('pilot', 16, 20)
-    m.who('arab', 6, 11); m.who('weaver', 12, 11); m.who('chinese', 31, 11); m.who('spicer', 37, 11)
-    m.who('headman', 22, 10); m.who('ivory', 40, 17)
-    m.put(2, 4, '*'); m.put(41, 4, '*'); m.put(2, 20, '*')
-    m.put(21, 16, '@')
+    m.rect(0, 3, 1, 16, 'Q'); m.rect(43, 3, 1, 9, 'Q')
+    m.put(43, 13, 'p'); m.put(43, 14, 'p')
+    m.rect(1, 6, 42, 2, 'H'); m.rect(14, 6, 3, 2, 'd'); m.rect(28, 6, 3, 2, 'd')   # the palace terrace
+    m.deco('c16_kpalace', 22, 5, half=5, up=3)
+    m.deco('c16_kshop', 8, 4, half=2, up=1)
+    m.deco('c16_kshop2', 36, 4, half=2, up=1)
+    # the street of shops behind the market
+    m.deco('c16_kshop', 8, 13, half=2, up=2)
+    m.deco('c16_kshop2', 15, 13, half=2, up=2)
+    m.deco('c16_kshop2', 29, 13, half=2, up=2)
+    m.deco('c16_kshop', 36, 13, half=2, up=2)
+    m.rect(1, 14, 42, 4, ',')
+    for key, x, y in (('c16_stall0', 20, 13), ('c16_stall1', 24, 13), ('c16_stall2', 4, 14),
+                      ('c16_stall1', 6, 17), ('c16_stall0', 37, 17), ('c16_stall2', 41, 13)):
+        m.deco(key, x, y, half=1)
+    for x, y in ((10, 14), (18, 14), (26, 14), (34, 14), (9, 16), (35, 17)): m.deco('c16_sacks', x, y)
+    m.deco('c16_jars', 3, 16, half=1)
+    m.deco('c16_bales', 39, 15, half=1)
+    for x, y in ((3, 4), (13, 4), (31, 4), (40, 4), (4, 10), (12, 10), (12, 8), (32, 10), (33, 8), (41, 9), (2, 17), (42, 18)): m.put(x, y, 'Q')
+    # the harbor
+    m.rect(1, 18, 42, 1, ':')
+    m.rect(0, 20, 44, 10, '~'); m.rect(1, 19, 18, 1, 'E'); m.rect(24, 19, 19, 1, 'E')
+    m.rect(19, 19, 5, 1, ':'); m.rect(20, 20, 3, 4, 'v')
+    m.deco('c16_carrack', 30, 23, half=4, up=3)
+    m.deco('c16_junk', 11, 24, half=3, up=2)
+    m.who('dagama', 22, 17); m.who('sailor', 24, 18); m.who('pilot', 16, 18)
+    m.who('arab', 12, 15); m.who('weaver', 17, 15); m.who('chinese', 27, 15); m.who('spicer', 32, 15)
+    m.who('headman', 22, 14); m.who('ivory', 40, 17)
+    m.put(2, 4, '*'); m.put(41, 4, '*'); m.put(2, 18, '*')
+    m.put(21, 15, '@')
     return m
 
 
@@ -218,33 +225,38 @@ CALICUT_PEOPLE = {
 
 def malacca():
     m = Map(44, 30, '.')
-    m.rect(0, 0, 44, 1, 'Q'); m.rect(0, 0, 1, 22, 'Q'); m.rect(43, 0, 1, 22, 'Q')
-    m.put(0, 13, 'x'); m.put(0, 14, 'x'); m.put(43, 13, 'p'); m.put(43, 14, 'p')
     m.rect(0, 0, 44, 2, 'X')
-    # the fort: walls, a tower keep and the factory
-    m.rect(4, 2, 23, 15, '_')
-    m.rect(4, 2, 23, 1, 'H'); m.rect(4, 16, 23, 1, 'H'); m.rect(4, 2, 1, 15, 'H'); m.rect(26, 2, 1, 15, 'H')
-    m.rect(14, 16, 3, 1, '_')
-    m.deco('c16_fort', 15, 6, half=4, up=3)
-    m.deco('c16_factory', 8, 12, half=3, up=2)
-    m.put(21, 13, 'Z'); m.put(10, 4, 'Z')
+    m.rect(0, 2, 44, 5, '~')                       # the strait, behind the sea wall
+    m.rect(0, 7, 44, 2, 'H')
+    m.rect(4, 9, 24, 8, '_')                       # the fort yard
+    m.rect(1, 11, 42, 2, '_')                      # the road through it
+    m.rect(4, 17, 24, 1, 'H'); m.rect(14, 17, 3, 1, '_')
+    m.put(0, 11, 'x'); m.put(0, 12, 'x'); m.put(43, 11, 'p'); m.put(43, 12, 'p')
+    m.deco('c16_junk', 9, 6, half=3, up=2)
+    m.deco('c16_dutchship', 33, 6, half=3, up=2)
+    m.deco('c16_fort', 15, 10, half=4, up=1)
+    for x in (5, 25): m.deco('c16_bastion', x, 10, half=1, up=1)
+    for x in (4, 27): m.deco('c16_bastion', x, 17, half=1)
+    m.deco('c16_factory', 8, 15, half=3, up=2)
+    m.deco('c16_chapel', 22, 15, half=2, up=2)
+    m.deco('c16_stilt', 31, 10, half=2, up=1)
+    m.deco('c16_stilt', 39, 10, half=2, up=1)
+    m.deco('c16_stilt', 35, 16, half=2, up=2)
+    for x, y in ((10, 9), (21, 9)): m.put(x, y, 'Z')
+    m.deco('c16_crates', 25, 14, half=1)
     # the docks
-    m.rect(1, 17, 42, 5, ',')
-    m.rect(0, 22, 44, 8, '~'); m.rect(1, 22, 17, 1, 'E'); m.rect(22, 22, 21, 1, 'E')
-    m.rect(18, 22, 4, 1, ','); m.rect(19, 23, 3, 4, 'v')
-    m.deco('c16_crates', 25, 20, half=1)
-    m.deco('c16_carrack', 31, 27, half=4, up=3)
-    m.deco('c16_dutchship', 39, 25, half=3, up=2, dx=-6)
+    m.rect(1, 18, 42, 3, ',')
+    m.rect(0, 22, 44, 8, '~'); m.rect(1, 21, 17, 1, 'E'); m.rect(22, 21, 21, 1, 'E')
+    m.rect(18, 21, 4, 1, ','); m.rect(19, 22, 3, 5, 'v')
+    m.deco('c16_crates', 25, 19, half=1)
+    m.deco('c16_carrack', 30, 27, half=4, up=3)
+    m.deco('c16_dutchship', 39, 26, half=3, up=2, dx=-6)
     m.deco('c16_junk', 9, 27, half=3, up=2)
-    for x, y in ((29, 3), (42, 5), (35, 15), (28, 15)): m.put(x, y, 'Q')
-    m.rect(13, 7, 5, 1, 'd')                       # steps up to the keep
-    m.deco('c16_stilt', 34, 5, half=2, up=2)
-    m.deco('c16_stilt', 40, 12, half=2, up=2)
-    m.deco('c16_stilt', 31, 11, half=2, up=2)
-    m.who('captain', 15, 9); m.who('clerk', 12, 14); m.who('dock', 23, 19); m.who('xavier', 32, 7)
-    m.who('friar', 37, 9); m.who('junk', 9, 20); m.who('cinnamon', 31, 13); m.who('english', 40, 16)
+    for x, y in ((1, 9), (2, 17), (28, 14), (42, 17), (30, 15), (43, 9)): m.put(x, y, 'Q')
+    m.who('captain', 15, 11); m.who('clerk', 12, 14); m.who('dock', 23, 19); m.who('xavier', 33, 13)
+    m.who('friar', 39, 14); m.who('junk', 9, 20); m.who('cinnamon', 29, 16); m.who('english', 40, 19)
     m.who('dutch', 35, 19)
-    m.put(2, 2, '*'); m.put(41, 2, '*'); m.put(24, 4, '*')
+    m.put(2, 10, '*'); m.put(41, 9, '*'); m.put(24, 20, '*')
     return m
 
 
@@ -425,6 +437,7 @@ def nagasaki():
     m = Map(44, 30, '.')
     m.rect(0, 0, 44, 1, 'T'); m.rect(0, 0, 1, 19, 'T'); m.rect(43, 0, 1, 19, 'T')
     m.put(0, 13, 'x'); m.put(0, 14, 'x')
+    m.rect(0, 15, 1, 4, '.')
     # the town, stepped up the hillside
     m.rect(0, 0, 44, 3, 'X')
     m.rect(1, 8, 18, 1, 'H'); m.rect(25, 8, 18, 1, 'H')
@@ -558,7 +571,7 @@ AREAS = {
             'x': {'to': 'calicut', 'at': 'p', 'travel': 'West along the coast...\n\nCalicut, 1498.'},
             'p': {'to': 'beijing', 'at': 'x', 'if': ['dutch_won'], 'locked': 'The Dutch captain wants a word before you go.',
                   'travel': "North on a Chinese junk, to Macao and then overland...\n\nBeijing, the capital of Ming China. Around 1600."}},
-        c16={'stations': [{'at': [8, 13], 'name': 'the factory', 'id': 'factory'}]}),
+        c16={'stations': [{'at': [8, 16], 'name': 'the factory', 'id': 'factory'}]}),
     'beijing': area(beijing(), BEIJING_PEOPLE,
         name='Beijing, around 1600', sub='The capital of Ming China', ambient='petals', birds={'sprite': 'pigeon', 'n': 3},
         scrolls=[
