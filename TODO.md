@@ -11,7 +11,7 @@ Last updated 2026-12-14. A new chat can start from this file: "Read TODO.md in t
 
 ## Chapters 16 to 30
 - [x] 16 (by Duet), merged
-- [ ] 19 rebuild sent back, art still flat
+- [ ] 19 rebuilt in its own style, needs playtest (map layouts changed)
 - [ ] 18 rebuilt in its own style, needs playtest
 - [ ] 17 merged locally with its own look, needs playtest
 - [ ] 20 rebuilt in its own style, needs playtest
