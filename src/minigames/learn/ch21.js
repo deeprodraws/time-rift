@@ -96,59 +96,6 @@ export const LEARN = {
     ],
   },
 
-  // The boatman in Edo Bay.
-  ships: {
-    mode: "lanes",
-    scene: "sea",
-    sprite: "ff_ship",
-    goal: "Row out and catch only what fits the call",
-    rider: "Boatman",
-    riderColor: 0x3a5a7a,
-    waves: 3,
-    perWave: 6,
-    speed: 62,
-    cats: [
-      {
-        name: "Perry and the West",
-        items: [
-          { t: "Squadron in Edo Bay", why: "Perry brought his ships into Edo Bay in 1853." },
-          { t: "Threat of bombardment", why: "Perry used the threat of his guns to insist on trade." },
-          { t: "A consul in 1854", why: "In 1854 the United States won the right to station a consul." },
-          { t: "Two ports in 1856", why: "Two ports were opened to trade in 1856." },
-          { t: "Wants open markets", why: "The United States wanted markets for its growing economy." },
-          { t: "Britain asks too", why: "Britain, Russia and Holland soon won similar rights." },
-        ],
-      },
-      {
-        name: "Schools and scholars",
-        items: [
-          { t: "Terakoya schools", why: "Terakoya taught commoners reading, writing and Confucianism." },
-          { t: "Dutch Studies", why: "Dutch Studies scholars learned Western science through Dutch books." },
-          { t: "National studies", why: "The national studies school praised Japanese traditions." },
-          { t: "Neo-Confucianism", why: "Neo-Confucianism gained ground among the elite." },
-          { t: "Western books allowed", why: "The ban on Western books ended in 1720." },
-          { t: "Praise of Shinto", why: "National studies scholars honored Shinto and the emperor." },
-        ],
-      },
-      {
-        name: "Trouble at home",
-        items: [
-          { t: "Samurai stipends", why: "Paying the samurai strained the shogun's money." },
-          { t: "Taxes rest on farms", why: "The shogun's taxes rested on farming, not on trade." },
-          { t: "Rural riots", why: "Riots grew against rich peasants, merchants and landlords." },
-          { t: "Daimyo resist opening", why: "Conservative daimyo opposed opening the country." },
-          { t: "Appeal to the emperor", why: "The shogun turned to the emperor, who gained new importance." },
-          { t: "Civil war in 1866", why: "Civil war broke out in Japan in 1866." },
-        ],
-      },
-    ],
-    learn: [
-      "Perry forced Japan to open in 1853 and 1854",
-      "Terakoya and Dutch Studies spread reading and Western science",
-      "Money troubles, riots and foreign pressure sank the shogunate",
-    ],
-  },
-
   // The former samurai in Tokyo.
   meiji: {
     mode: "order",

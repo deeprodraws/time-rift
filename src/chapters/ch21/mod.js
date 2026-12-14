@@ -5,15 +5,18 @@
 // reads it and adds what makes each place play differently:
 //   crimea      1856: hear three soldiers, then the officer's odd ones out
 //   village     1861: carry grain sacks to the payment cart, then rule as tsar
-//   petersburg  1906: coal for the engine, then match who is who
-//   edo         1853: hear the town, then row out among the black ships
-//   tokyo       1890: silk to the steamer, the Meiji years, Russia and Japan
-// All six games are learning games (src/minigames/learn/ch21.js).
+//   petersburg  1906: coal for the engine, lay the line, match who is who
+//   edo         1853: hear the town, then row unseen among the black ships
+//   tokyo       1890: silk to the steamer, the reel, the Meiji years, Russia and Japan
+// games.js has the chapter's own games (rail, ships, reel); the rest use
+// src/minigames/learn/ch21.js. scenery.js paints the ground, sky and weather.
 //
 // launch.js imports this file (world.module) and calls boot. WorldScene calls
 // create, enterArea, update and act (an "act" is {mod: "..."} in the data).
 
 import { paintArt, paintBackdrop } from './art.js';
+import { buildScene, tickScene } from './scenery.js';
+import { GAMES } from './games.js';
 import { TILE } from '../../core/tiles.js';
 import { txt, burst, floatText } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
@@ -110,9 +113,11 @@ export function enterArea(S, id) {
   // A load does not travel between times and places.
   if (f.carrying && f.carryArea !== id) dropLoad(S);
 
+  const skin = buildScene(S, id, area);   // own ground, sky, props and weather
+
   // Buildings, ships and props, each with its own shading and shadow.
   for (const [key, x, y, opt] of c.decor || []) {
-    const img = S.add.image(tx(x) + ((opt && opt.dx) || 0), y * TILE + 16, key).setOrigin(0.5, 1);
+    const img = S.add.image(tx(x) + ((opt && opt.dx) || 0), y * TILE + 16, skin(key)).setOrigin(0.5, 1);
     if (opt && opt.flat) img.zy = -5e7;   // laid on the ground: everyone walks over it
     S.layer.add(img);
     st.decor.push({ img, key, x, y, opt });
@@ -184,6 +189,7 @@ export function update(S, time, dt) {
   const st = S.c21;
   if (!st || !st.c) return;
   depthSort(S);
+  tickScene(S, time, dt);
   if (st.game && S.overlay !== st.game.root) st.game = null;   // closed some other way
   if (st.game) return;
   const f = flags(S);
@@ -227,18 +233,18 @@ function stations(S) {
 
 // ---------------------------------------------------------------- minigames
 
-const OWNERS = { war: 'staff', tsar: 'zdoctor', who: 'striker', ships: 'boatman', meiji: 'oldsam', compare: 'fukuzawa' };
-const TITLES = { war: 'The lost war', tsar: "The tsar's chair", who: 'Who is who?', ships: 'The black ships', meiji: 'The Meiji years', compare: 'Two roads to industry' };
+const OWNERS = { rail: 'engineer', reel: 'minister', war: 'staff', tsar: 'zdoctor', who: 'striker', ships: 'boatman', meiji: 'oldsam', compare: 'fukuzawa' };
+const TITLES = { rail: 'Lay the line', reel: 'Silk for machines', war: 'The lost war', tsar: "The tsar's chair", who: 'Who is who?', ships: 'The black ships', meiji: 'The Meiji years', compare: 'Two roads to industry' };
 
 function minigame(S, kind) {
   const st = S.c21;
-  if (!LEARN[kind]) return;
+  if (!GAMES[kind] && !LEARN[kind]) return;
   const root = S.panel(TITLES[kind] || 'Test');
   const g = { kind, root, over: false };
   st.game = g;
   // a painted scene behind the game, with the title kept on top of it
   const title = root.list[2];
-  const bg = paintBackdrop(S, kind);
+  const bg = GAMES[kind] ? null : paintBackdrop(S, kind);
   if (bg) { root.add(S.add.image(W / 2, H / 2, bg)); root.bringToTop(title); }
   const finish = won => {
     if (g.over) return;
@@ -258,7 +264,8 @@ function minigame(S, kind) {
     });
   };
   g.finish = finish;
-  playLearn(S, root, LEARN[kind], finish);
+  if (GAMES[kind]) GAMES[kind](S, root, finish);
+  else playLearn(S, root, LEARN[kind], finish);
 }
 
 // ---------------------------------------------------------------- the gold arrow

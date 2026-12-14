@@ -664,7 +664,7 @@
       "done": "coal_done"
      },
      {
-      "text": "Tell the engineer",
+      "text": "Lay the line with the engineer",
       "done": "coal_won"
      },
      {
@@ -718,7 +718,7 @@
       "done": "silk_done"
      },
      {
-      "text": "Tell the Ministry official",
+      "text": "Reel silk for the Ministry man",
       "done": "silk_won"
      },
      {
@@ -759,7 +759,7 @@
    "crimea": {
     "name": "The Crimea, 1856",
     "sub": "A Russian camp on the Black Sea",
-    "ambient": "smoke",
+    "clouds": false,
     "birds": {
      "sprite": "gull",
      "n": 2
@@ -781,28 +781,28 @@
      }
     },
     "map": [
-     "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-     "T..........................................T",
-     "T.*......................................*.T",
-     "T..............T............T..............T",
-     "T....XXX..XXX......XXXXXXX......XXX..XXX...T",
-     "T....XXX..XXX......XXXXXXX......XXX..XXX...T",
-     "T..................XXXXXXX.................T",
-     "T....................,,....................T",
-     "T..T.................,,..................T.T",
-     "T..............XXX...,,....WWWWW...........T",
-     "T...XXX........XXX...@,...............XXX..T",
-     "T...XXX..............,,...K...T.......XXX..T",
-     "T....................,,....................T",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "T.*..XXX..XXXXXXXXTXXXXXXX.TXXXXXXX..XXX.*.T",
+     "T....XXX..XXXXXXXX.XXXXXXX..XXXXXXX..XXX...T",
+     "T.T..........XXXXX...,,.....XXXXX........T.T",
+     "T.XXX................,,................XXX.T",
+     "T.XXX................@,....WWWWW.......XXX.T",
+     "T#######==##########====#########==########T",
+     "T#######==##########====#########==########T",
+     "T.K...........XXX....,,...K...T..........T.T",
      "T,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
      "T,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
-     "T....................,,....................T",
      "T.T..........T.......,,....................T",
-     "T......XXXXXXX.......,,...X..XXXXXXX..X..T.T",
-     "T......XXXXXXX..X....,,......XXXXXXX.......T",
-     "T::::::::::::::::::::::::::::::::::::::::::T",
+     "T####==#############====#############==####T",
+     "T####==#############====#############==####T",
+     "T......XXXXXXX..X....,,.X.XXXXXXX.......X..T",
+     "T::::::XXXXXXX::::::::::::XXXXXXX::::::::::T",
      "T:*:K:::::::::::::::::::::::::::::::::::K::T",
-     "T::::::::::::::::::::K:::::::::::::::::::::T",
+     "T::::::::::::::::::::::::::::::::::::::::::T",
      "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
      "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~XXXXXXXXX~~~~~",
      "~~~~~~~XXXXXXXXX~~~~~~~~~~~~~~XXXXXXXXX~~~~~",
@@ -822,52 +822,62 @@
       [
        "c21_tent",
        6,
-       5
+       6
       ],
       [
        "c21_tent",
        11,
-       5
+       6
       ],
       [
        "c21_tent",
        33,
-       5
+       6
       ],
       [
        "c21_tent",
        38,
-       5
+       6
       ],
       [
        "c21_tent",
-       5,
-       11
+       3,
+       9
       ],
       [
        "c21_tent",
-       39,
-       11
+       40,
+       9
+      ],
+      [
+       "c21_izba",
+       15,
+       7
+      ],
+      [
+       "c21_izba",
+       30,
+       7
       ],
       [
        "c21_wagon",
-       16,
-       10
+       15,
+       12
       ],
       [
        "c21_battery",
        10,
-       18
+       19
       ],
       [
        "c21_battery",
-       32,
-       18
+       29,
+       19
       ],
       [
        "c21_balls",
-       26,
-       17
+       24,
+       18
       ],
       [
        "c21_balls",
@@ -876,8 +886,8 @@
       ],
       [
        "c21_balls",
-       38,
-       17
+       40,
+       18
       ],
       [
        "c21_warship",
@@ -960,7 +970,7 @@
        "id": "colonel",
        "at": [
         22,
-        8
+        7
        ]
       },
       {
@@ -1014,7 +1024,7 @@
        "id": "staff",
        "at": [
         25,
-        8
+        7
        ]
       },
       {
@@ -1050,7 +1060,7 @@
        "id": "gunner",
        "at": [
         14,
-        19
+        20
        ]
       },
       {
@@ -1086,7 +1096,7 @@
        "id": "quarter",
        "at": [
         18,
-        11
+        12
        ]
       },
       {
@@ -1122,7 +1132,7 @@
        "id": "conscript",
        "at": [
         36,
-        19
+        20
        ]
       },
       {
@@ -1216,7 +1226,7 @@
        "id": "diplomat",
        "at": [
         30,
-        12
+        15
        ]
       },
       {
@@ -1374,7 +1384,7 @@
        "id": "landlord",
        "at": [
         17,
-        16
+        15
        ]
       }
      ]
@@ -1383,7 +1393,7 @@
    "village": {
     "name": "A Russian Village, 1861",
     "sub": "The serfs are free. The land is not.",
-    "ambient": "leaves",
+    "clouds": false,
     "birds": {
      "sprite": "pigeon",
      "n": 2
@@ -1410,43 +1420,43 @@
      }
     },
     "map": [
-     "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-     "T..........................................T",
-     "T.*......................................*.T",
-     "T................X.........X............T..T",
-     "T.T.XXXXX..XXXXX..............XXXXXXXXX....T",
-     "T...XXXXX..XXXXX...XXXXX......XXXXXXXXX....T",
-     "T...XXXXX..XXXXX...XXXXX......XXXXXXXXX....T",
-     "T..................XXXXX......XXXXXXXXX....T",
-     "T.........................XXX..............T",
-     "T.X.......................XXX..............T",
-     "T.........X...............,,............X..T",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "T.T.XXXXX.....................XXXXXXXXX....T",
+     "T..XXXXXX..XXXXX.X.XXXXX...X..XXXXXXXXX.T*.T",
+     "T.*.XXXXX..XXXXX...XXXXX......XXXXXXXXX....T",
+     "T..........XXXXX...XXXXX....XXXXXXXXXXX....T",
+     "T.X........X.............X..XXX..........X.T",
      "T.........................,,...............T",
-     "T.........................,,...............T",
+     "T#######==################===##########==##T",
+     "T#######==################===##########==##T",
      "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
      "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
      "T.......,,.................................T",
-     "T.......,,.........WWWWWWWWW...............T",
-     "T.X.....,,X................................T",
-     "T..XXXXX,,........X......................X.T",
-     "T..XXXXX,,..XXXXX..........................T",
-     "T..XXXXX,,..XXXXX.............X........X...T",
+     "T~~~~~~~vv~~~~~~~~~~~~~vvv~~~~~~~~~~vv~~~~~T",
+     "T~~~~~~~vv~~~~~~~~~~~~~vvv~~~~~~~~~~vv~~~~~T",
+     "T.X.....,,.X.............................X.T",
+     "T..XXXXX,,........WWWWWWWWW...XXXXXX.......T",
+     "T..XXXXX,,..XXXXXX.............XXXXX...X...T",
+     "T..XXXXX....XXXXX..............XXXXX.......T",
      "T...........XXXXX..........................T",
-     "T..............................~~~~~~~K....T",
-     "T..............................~~~~~~~.....T",
-     "T...........................X..~~~~~~~.....T",
-     "T..X...........................~~~~~~~.....T",
-     "T..........T.................K.............T",
-     "T.................X...............T....X.*.T",
-     "T..........................................T",
+     "T.......................................K..T",
+     "T............................X..~~~~~~~....T",
+     "T..X............................~~~~~~~....T",
+     "T..........T....................~~~~~~~....T",
+     "T.................X..........K..~~~~~~~.X*.T",
+     "T.............................T............T",
      "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
     ],
     "c21": {
      "stations": [
       {
        "at": [
-        27,
-        11
+        29,
+        10
        ],
        "name": "Payment cart",
        "id": "cart",
@@ -1460,60 +1470,47 @@
       [
        "c21_manor",
        34,
-       7
+       8
       ],
       [
        "c21_cart",
-       27,
+       29,
        9
       ],
       [
        "c21_zemstvo",
        21,
-       7
+       8
       ],
       [
        "c21_izba",
        6,
-       6
+       7
       ],
       [
        "c21_izba",
        13,
-       6
+       8
       ],
       [
        "c21_izba",
        5,
-       20
+       21
       ],
       [
        "c21_izba",
        14,
+       22
+      ],
+      [
+       "c21_izba",
+       33,
        21
       ],
       [
        "c21_well",
-       10,
-       10
-      ],
-      [
-       "c21_field",
-       21,
-       19,
-       {
-        "dx": 8,
-        "flat": true
-       }
-      ],
-      [
-       "c21_field",
-       25,
-       19,
-       {
-        "dx": 8,
-        "flat": true
-       }
+       11,
+       9
       ],
       [
        "c21_field",
@@ -1553,12 +1550,12 @@
       ],
       [
        "c21_hay",
-       18,
-       18
+       17,
+       20
       ],
       [
        "c21_hay",
-       28,
+       29,
        24
       ],
       [
@@ -1574,17 +1571,17 @@
       [
        "c21_birch",
        17,
-       3
+       6
       ],
       [
        "c21_birch",
        27,
-       3
+       6
       ],
       [
        "c21_birch",
-       40,
-       10
+       41,
+       9
       ],
       [
        "c21_birch",
@@ -1593,8 +1590,8 @@
       ],
       [
        "c21_birch",
-       10,
-       17
+       11,
+       18
       ],
       [
        "c21_birch",
@@ -1603,7 +1600,7 @@
       ],
       [
        "c21_birch",
-       39,
+       40,
        27
       ],
       [
@@ -1614,12 +1611,22 @@
       [
        "c21_birch",
        30,
-       20
+       19
       ],
       [
        "c21_birch",
        2,
-       17
+       18
+      ],
+      [
+       "c21_birch",
+       3,
+       6
+      ],
+      [
+       "c21_birch",
+       25,
+       9
       ]
      ],
      "people": [
@@ -1689,7 +1696,7 @@
        "id": "elder",
        "at": [
         10,
-        12
+        13
        ]
       },
       {
@@ -1745,7 +1752,7 @@
        "id": "woman",
        "at": [
         9,
-        21
+        22
        ]
       },
       {
@@ -1865,7 +1872,7 @@
        "id": "soldier",
        "at": [
         16,
-        12
+        13
        ]
       },
       {
@@ -1989,7 +1996,7 @@
        "id": "angry",
        "at": [
         23,
-        20
+        21
        ]
       },
       {
@@ -2053,7 +2060,7 @@
        "id": "youth",
        "at": [
         40,
-        12
+        13
        ]
       }
      ]
@@ -2062,7 +2069,7 @@
    "petersburg": {
     "name": "St. Petersburg, 1906",
     "sub": "Factories, strikes and a new Duma",
-    "ambient": "smoke",
+    "clouds": false,
     "birds": {
      "sprite": "pigeon",
      "n": 2
@@ -2089,29 +2096,29 @@
      }
     },
     "map": [
-     "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
-     "H__________________________________________H",
-     "H_*______________________________________*_H",
-     "H________________XXXXXXXXXX________________H",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "H___XXXXXXXXXXX__XXXXXXXXXX_XXXXXXXXXXX____H",
+     "H_*_XXXXXXXXXXX__XXXXXXXXXX_XXXXXXXXXXX__*_H",
      "H___XXXXXXXXXXX__XXXXXXXXXX_XXXXXXXXXXX____H",
      "H___XXXXXXXXXXX__XXXXXXXXXX_XXXXXXXXXXX____H",
-     "H___XXXXXXXXXXX__XXXXXXXXXX_XXXXXXXXXXX____H",
-     "H___XXXXXXXXXXX_____________XXXXXXXXXXX____H",
-     "H__________________________________________H",
      "H__________________________________________H",
      "H__________________________________________H",
      "H_X_____________X__________X_____________X_H",
      "H__________________________________________H",
      "x__________________________________________p",
      "x__________________________________________p",
-     "H__________________________________________H",
-     "H__________X__________________X____________H",
-     "H,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,XXXXXXXXX,,H",
-     "H,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,XXXXXXXXX,,H",
-     "H,,,,,,,,,,,,,,X,,,,,,,,,,,,,,,,XXXXXXXXX,,H",
-     "H,,,,XXX,,,,,,,,,,,,,,,XXXXXXX,,XXXXXXXXX,,H",
+     "H#####===###########====#########===#######H",
+     "H#####===###########====#########===#######H",
+     "H,,,,,,,,,,,XXXXX,,,,,,,,,,,,,,,XXXXXXXXX,,H",
+     "H,,,,,,,,,,XXXXXX,,,,,,,,,,,,,X,XXXXXXXXX,,H",
+     "H,,,,,,,,,,,XXXXX,,,,,,,,,,,,,,,XXXXXXXXX,,H",
+     "H,,,,,,,,,,,XXXXXX,,,,,,,,,,,,,,XXXXXXXXX,,H",
+     "H,,,,XXX,,,,,,,,,,,,,,,XXXXXXX,,,,,,,,,,,,,H",
      "H,,,,,,,,,,,,,,,,,,,,,,XXXXXXX,,,,,,,,,,,,,H",
-     "H,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,H",
      "H,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,H",
      "H,,X,,,,,,,,,,,,,,,,*,,,,,,,,,,,,,,,,,,,,X,H",
      "H,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,H",
@@ -2125,7 +2132,7 @@
       {
        "at": [
         25,
-        22
+        23
        ],
        "name": "Engine",
        "id": "engine",
@@ -2139,22 +2146,22 @@
       [
        "c21_factory",
        9,
-       7
+       8
       ],
       [
        "c21_tenement",
        19,
-       6
+       8
       ],
       [
        "c21_tenement",
        24,
-       6
+       8
       ],
       [
        "c21_duma",
        33,
-       7
+       8
       ],
       [
        "c21_lamp",
@@ -2179,7 +2186,7 @@
       [
        "c21_tracks",
        22,
-       21,
+       22,
        {
         "flat": true
        }
@@ -2187,7 +2194,7 @@
       [
        "c21_loco",
        26,
-       21
+       22
       ],
       [
        "c21_station",
@@ -2195,14 +2202,19 @@
        20
       ],
       [
-       "c21_coalpile",
-       6,
+       "c21_tenement",
+       14,
        20
       ],
       [
+       "c21_coalpile",
+       6,
+       21
+      ],
+      [
        "c21_barrels",
-       15,
-       19
+       17,
+       20
       ],
       [
        "c21_barrels",
@@ -2217,12 +2229,12 @@
       [
        "c21_lamp",
        30,
-       16
+       18
       ],
       [
        "c21_lamp",
        11,
-       16
+       18
       ]
      ],
      "people": [
@@ -2249,11 +2261,24 @@
         },
         {
          "lines": [
+          "Steam again! Now help me finish the line. Lay track across Siberia to the Pacific, then see how Japan lays hers. Beat the clock."
+         ],
+         "if": [
+          "coal_done",
+          "!rail_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:rail"
+         }
+        },
+        {
+         "lines": [
           "Full steam! Railways need iron and coal, so those industries boomed too.",
           "Trains also carry our grain west for sale. That pays for Western machines. Here, this was in the firebox."
          ],
          "if": [
-          "coal_done",
+          "rail_played",
           "!coal_won"
          ],
          "mark": true,
@@ -2292,7 +2317,7 @@
        "id": "engineer",
        "at": [
         30,
-        22
+        23
        ]
       },
       {
@@ -2348,7 +2373,7 @@
        "id": "heaver",
        "at": [
         8,
-        21
+        22
        ]
       },
       {
@@ -2442,7 +2467,7 @@
        "id": "weaver",
        "at": [
         9,
-        9
+        10
        ]
       },
       {
@@ -2579,7 +2604,7 @@
        "id": "student",
        "at": [
         20,
-        9
+        10
        ]
       },
       {
@@ -2611,7 +2636,7 @@
        "id": "deputy",
        "at": [
         33,
-        9
+        10
        ]
       },
       {
@@ -2737,7 +2762,7 @@
        "id": "sailor",
        "at": [
         4,
-        16
+        18
        ]
       }
      ]
@@ -2746,7 +2771,7 @@
    "edo": {
     "name": "Edo Bay, 1853",
     "sub": "Black ships off the shogun's coast",
-    "ambient": "petals",
+    "clouds": false,
     "birds": {
      "sprite": "gull",
      "n": 2
@@ -2773,24 +2798,24 @@
      }
     },
     "map": [
-     "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-     "T..........................................T",
-     "T.*......................................*.T",
-     "T..S..........S...XXXXXXXXX...S............T",
-     "T....XXXXX........XXXXXXXXX.......XXXXX.S..T",
-     "T....XXXXX........XXXXXXXXX.......XXXXX....T",
-     "T....XXXXX........XXXXXXXXX.......XXXXX....T",
-     "T....................,,....................T",
-     "T.B.............S....,,....................T",
-     "T......XXXXXXX...L...,,....L.....XXXXX...B.T",
-     "T......XXXXXXX.......,,..........XXXXX.....T",
-     "T......XXXXXXX.......,,..........XXXXX.....T",
-     "T....................,,....................T",
-     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
-     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
-     "T....................,,....................T",
-     "T..S........B..hh....,,......B...........S.T",
-     "T::::::::::::::::::::::::::::::::::::::::::T",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "T.*..XXXXX..XXXXX.XXXXXXXXX.~~....XXXXX..*.T",
+     "T..S.XXXXX..XXXXX.XXXXXXXXS.~~.S..XXXXX.S..T",
+     "T....XXXXX..XXXXXSXXXXXXXXX.~~....XXXXX....T",
+     "T.B...............XXXXXXXXX.~~..B........B.T",
+     "T......XXXXXXX.......,,.....vv...XXXXX.....T",
+     "T......XXXXXXX.......,,.....vv...XXXXX...S.T",
+     "T.S....XXXXXXX.......,,.....~~...XXXXX.....T",
+     "T..B..............L..,,..L..~~.............T",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,vv,,,,,,,,,,,,,p",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,vv,,,,,,,,,,,,,p",
+     "T..S........S..hh....,,.....~~.S.........S.T",
+     "T#####==############====############==#####T",
+     "T#####==############====############==#####T",
      "T::::::::::::::::::::::::::::::::::::::::::T",
      "T::::::::::::::::::::::::::::::::::::::::::T",
      "EEEEEEEEEEEEEEEEEEEEEvvEEEEEEEEEEEEEEEEEEEEE",
@@ -2809,17 +2834,22 @@
       [
        "c21_office",
        22,
-       6
+       8
       ],
       [
        "c21_townhouse",
        7,
-       6
+       7
       ],
       [
        "c21_townhouse",
        36,
-       6
+       7
+      ],
+      [
+       "c21_townhouse",
+       14,
+       7
       ],
       [
        "c21_school",
@@ -2917,7 +2947,7 @@
        "id": "official",
        "at": [
         22,
-        8
+        9
        ]
       },
       {
@@ -3024,7 +3054,7 @@
        ],
        "id": "national",
        "at": [
-        30,
+        31,
         12
        ]
       },
@@ -3057,7 +3087,7 @@
        "id": "daimyo",
        "at": [
         26,
-        8
+        9
        ]
       },
       {
@@ -3244,7 +3274,7 @@
        ],
        "id": "american",
        "at": [
-        25,
+        26,
         18
        ]
       },
@@ -3254,7 +3284,7 @@
        "talk": [
         {
          "lines": [
-          "You want a close look at the black ships? Hop in. Catch what fits the call, and steer clear of the rest."
+          "You want a close look at the black ships? Hop in. Row close and take notes, but stay out of the lantern light."
          ],
          "if": [
           "voices>=3",
@@ -3308,7 +3338,7 @@
    "tokyo": {
     "name": "Tokyo, 1890",
     "sub": "The first Diet meets",
-    "ambient": "petals",
+    "clouds": false,
     "birds": {
      "sprite": "gull",
      "n": 2
@@ -3326,26 +3356,26 @@
      }
     },
     "map": [
-     "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
-     "H__________________________________________H",
-     "H_*______________________________________*_H",
-     "H_S_______________________________________SH",
-     "H___XXXXXXXXX___XXXXXXXXXXXXX_____XXXXX____H",
-     "H___XXXXXXXXX___XXXXXXXXXXXXX_____XXXXX____H",
-     "H___XXXXXXXXX___XXXXXXXXXXXXX_____XXXXX____H",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
      "H___XXXXXXXXX___XXXXXXXXXXXXX______________H",
-     "H__________________________________________H",
-     "H_____________X_______________X____________H",
-     "H_S_______________________________XXXXXXX__H",
-     "H_________________________________XXXXXXX__H",
-     "H__________________________________________H",
+     "H_S_XXXXXXXXX___XXXXXXXXXXXXX_____XXXXX__S_H",
+     "H_*_XXXXXXXXX___XXXXXXXXXXXXX_____XXXXX__*_H",
+     "H___XXXXXXXXX___XXXXXXXXXXXXX_____XXXXX____H",
+     "H_S____________________________S___________H",
+     "H_____________XS______________X__________S_H",
+     "H######===##########=====#########==#######H",
+     "H######===##########=====#########==#######H",
      "x__________________________________________H",
      "x__________________________________________H",
-     "H____XXXXXXXXX___________________________S_H",
-     "H_X__XXXXXXXXX____X_______X________________H",
-     "H____XXXXXXXXX_____________________________H",
+     "H____XXXXXXXXX____________________XXXXXXX__H",
+     "H_X__XXXXXXXXX____X_______X_______XXXXXXX__H",
+     "H____XXXXXXXXX__S___________S______________H",
      "H____XXXXXXXXX_XXX_________________________H",
-     "H,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X,,,,,H",
+     "H,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X,,,H",
      "H,*,,,,,,,,,,,,,,,,,,,,,,X,,,,,,,,,,,,,,G,,H",
      "H,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,H",
      "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEvvEEEEEEEEEEEE",
@@ -3376,22 +3406,22 @@
       [
        "c21_ministry",
        8,
-       7
+       8
       ],
       [
        "c21_diet",
        22,
-       7
+       8
       ],
       [
        "c21_townhouse",
        36,
-       6
+       8
       ],
       [
        "c21_tracks",
        30,
-       11,
+       16,
        {
         "flat": true
        }
@@ -3399,17 +3429,17 @@
       [
        "c21_loco",
        37,
-       11
+       16
       ],
       [
        "c21_lamp",
        14,
-       9
+       10
       ],
       [
        "c21_lamp",
        30,
-       9
+       10
       ],
       [
        "c21_lamp",
@@ -3443,7 +3473,7 @@
       ],
       [
        "c21_barrels",
-       37,
+       39,
        19
       ],
       [
@@ -3527,7 +3557,7 @@
        "id": "fukuzawa",
        "at": [
         22,
-        9
+        10
        ]
       },
       {
@@ -3553,11 +3583,24 @@
         },
         {
          "lines": [
+          "The bales are aboard, but the buyers want more. Sit at the reel. Keep the thread tight, not too tight. Silk buys our machines."
+         ],
+         "if": [
+          "silk_done",
+          "!reel_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:reel"
+         }
+        },
+        {
+         "lines": [
           "Loaded. That silk will help pay for machines from the West.",
           "We abolished the guilds and the road tariffs inside Japan, so there is one national market. Here, for your work."
          ],
          "if": [
-          "silk_done",
+          "reel_played",
           "!silk_won"
          ],
          "mark": true,
@@ -3586,7 +3629,7 @@
        "id": "minister",
        "at": [
         8,
-        9
+        10
        ]
       },
       {
@@ -3698,7 +3741,7 @@
        "id": "oldsam",
        "at": [
         27,
-        9
+        10
        ]
       },
       {
@@ -3792,7 +3835,7 @@
        "id": "shibusawa",
        "at": [
         13,
-        12
+        13
        ]
       },
       {
@@ -3824,7 +3867,7 @@
        "id": "dietman",
        "at": [
         19,
-        9
+        10
        ]
       },
       {
@@ -3856,7 +3899,7 @@
        "id": "jteacher",
        "at": [
         36,
-        8
+        10
        ]
       },
       {
@@ -3950,7 +3993,7 @@
        "id": "jofficer",
        "at": [
         4,
-        12
+        13
        ]
       }
      ]

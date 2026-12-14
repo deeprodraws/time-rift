@@ -64,6 +64,16 @@ class Map:
         return [''.join(r) for r in self.g]
 
 
+SKY = 5   # the top rows of every area are open sky with far scenery
+
+
+def terrace(m, y, *stairs):
+    """A retaining wall two tiles high across the area, with flights of stairs."""
+    m.rect(1, y, 42, 2, '#')
+    for x, w in stairs:
+        m.rect(x, y, w, 2, '=')
+
+
 def T(lines, cond=None, mark=False, do=None, quiz=None):
     t = {'lines': lines}
     if cond: t['if'] = cond
@@ -95,29 +105,32 @@ def voice(name, sprite, key, counter, need_flag, first, again, note):
 
 def crimea():
     m = Map(44, 30, '.')
-    m.rect(0, 0, 44, 1, 'T'); m.rect(0, 0, 1, 22, 'T'); m.rect(43, 0, 1, 22, 'T')
+    m.rect(0, 0, 1, 22, 'T'); m.rect(43, 0, 1, 22, 'T')
     m.put(43, 13, 'p'); m.put(43, 14, 'p')
     m.rect(1, 13, 42, 2, ','); m.rect(21, 7, 2, 12, ',')
-    # the camp: the colonel's big tent, rows of soldiers' tents, the supply wagon
-    m.deco('c21_hqtent', 22, 6, half=3, up=2)
-    for x, y in ((6, 5), (11, 5), (33, 5), (38, 5), (5, 11), (39, 11)): m.deco('c21_tent', x, y, half=1, up=1)
-    m.deco('c21_wagon', 16, 10, half=1, up=1)
+    # three levels: the staff ridge, the camp road, the shore
+    terrace(m, 10, (20, 4), (8, 2), (33, 2))
+    terrace(m, 16, (20, 4), (5, 2), (37, 2))
+    m.deco('c21_hqtent', 22, 6, half=3, up=1)
+    for x, y in ((6, 6), (11, 6), (33, 6), (38, 6), (3, 9), (40, 9)): m.deco('c21_tent', x, y, half=1, up=1)
+    m.deco('c21_izba', 15, 7, half=2, up=2); m.deco('c21_izba', 30, 7, half=2, up=2)
+    m.deco('c21_wagon', 15, 12, half=1, up=0)
     m.rect(27, 9, 5, 1, 'W')
-    # the shore: two gun batteries face the allied fleet
     m.rect(1, 19, 42, 3, ':')
-    m.deco('c21_battery', 10, 18, half=3, up=1)
-    m.deco('c21_battery', 32, 18, half=3, up=1)
-    m.deco('c21_balls', 26, 17); m.deco('c21_balls', 16, 18); m.deco('c21_balls', 38, 17)
+    m.deco('c21_battery', 10, 19, half=3, up=1)
+    m.deco('c21_battery', 29, 19, half=3, up=1)
+    m.deco('c21_balls', 24, 18); m.deco('c21_balls', 16, 18); m.deco('c21_balls', 40, 18)
     m.rect(0, 22, 44, 8, '~')
     m.deco('c21_warship', 11, 27, half=4, up=3)
     m.deco('c21_warship', 34, 26, half=4, up=3, dx=6)
-    for x, y in ((3, 8), (41, 8), (2, 16), (41, 17), (28, 3), (15, 3), (30, 11), (13, 16)): m.put(x, y, 'T')
-    for x, y in ((4, 20), (40, 20), (21, 21), (26, 11)): m.put(x, y, 'K')
-    m.who('colonel', 22, 8); m.who('staff', 25, 8); m.who('gunner', 14, 19); m.who('quarter', 18, 11)
-    m.who('conscript', 36, 19); m.who('veteran', 8, 8); m.who('diplomat', 30, 12); m.who('censor', 36, 8)
-    m.who('polish', 4, 15); m.who('adoctor', 38, 15); m.who('landlord', 17, 16)
-    m.put(2, 2, '*'); m.put(41, 2, '*'); m.put(2, 20, '*')
-    m.put(21, 10, '@')
+    for x, y in ((2, 7), (41, 7), (2, 15), (41, 12), (27, 5), (18, 5), (30, 12), (13, 15)): m.put(x, y, 'T')
+    for x, y in ((4, 20), (40, 20), (26, 12), (2, 12)): m.put(x, y, 'K')
+    m.rect(0, 0, 44, SKY, 'X')
+    m.who('colonel', 22, 7); m.who('staff', 25, 7); m.who('gunner', 14, 20); m.who('quarter', 18, 12)
+    m.who('conscript', 36, 20); m.who('veteran', 8, 8); m.who('diplomat', 30, 15); m.who('censor', 36, 8)
+    m.who('polish', 4, 15); m.who('adoctor', 38, 15); m.who('landlord', 17, 15)
+    m.put(2, 5, '*'); m.put(41, 5, '*'); m.put(2, 20, '*')
+    m.put(21, 9, '@')
     return m
 
 
@@ -207,29 +220,30 @@ CRIMEA_PEOPLE = {
 
 def village():
     m = Map(44, 30, '.')
-    m.rect(0, 0, 44, 1, 'T'); m.rect(0, 0, 1, 30, 'T'); m.rect(43, 0, 1, 30, 'T'); m.rect(0, 29, 44, 1, 'T')
+    m.rect(0, 0, 1, 30, 'T'); m.rect(43, 0, 1, 30, 'T'); m.rect(0, 29, 44, 1, 'T')
     m.put(0, 13, 'x'); m.put(0, 14, 'x'); m.put(43, 13, 'p'); m.put(43, 14, 'p')
     m.rect(1, 13, 42, 2, ','); m.rect(26, 10, 2, 3, ','); m.rect(8, 15, 2, 6, ',')
-    # the landlord's manor, the cart that takes the payments, the zemstvo house
-    m.deco('c21_manor', 34, 7, half=4, up=3)
-    m.deco('c21_cart', 27, 9, half=1, up=1)
-    m.deco('c21_zemstvo', 21, 7, half=2, up=2)
-    # log cottages
-    for x, y in ((6, 6), (13, 6), (5, 20), (14, 21)): m.deco('c21_izba', x, y, half=2, up=2)
-    m.deco('c21_well', 10, 10)
-    # strip fields behind a fence, haystacks, a pond
-    m.rect(19, 16, 9, 1, 'W')
-    for x, y in ((21, 19), (25, 19), (21, 22), (25, 22), (21, 25), (25, 25)): m.deco('c21_field', x, y, solid=False, dx=8)
-    m.deco('c21_hay', 18, 18); m.deco('c21_hay', 28, 24); m.deco('c21_hay', 39, 20)
-    m.rect(31, 22, 7, 4, '~')
-    for x, y in ((2, 9), (17, 3), (27, 3), (40, 10), (41, 18), (10, 17), (18, 27), (39, 27), (3, 25), (30, 20), (2, 17)):
+    # the landlord's hill above, a frozen stream below the road
+    terrace(m, 11, (8, 2), (26, 3), (39, 2))
+    m.rect(1, 16, 42, 2, '~'); m.rect(8, 16, 2, 2, 'v'); m.rect(23, 16, 3, 2, 'v'); m.rect(36, 16, 2, 2, 'v')
+    m.deco('c21_manor', 34, 8, half=4, up=3)
+    m.deco('c21_cart', 29, 9, half=1, up=1)
+    m.deco('c21_zemstvo', 21, 8, half=2, up=2)
+    for x, y in ((6, 7), (13, 8), (5, 21), (14, 22), (33, 21)): m.deco('c21_izba', x, y, half=2, up=2)
+    m.deco('c21_well', 11, 9)
+    m.rect(18, 19, 9, 1, 'W')
+    for x, y in ((21, 22), (25, 22), (21, 25), (25, 25)): m.deco('c21_field', x, y, solid=False, dx=8)
+    m.deco('c21_hay', 17, 20); m.deco('c21_hay', 29, 24); m.deco('c21_hay', 39, 20)
+    m.rect(32, 24, 7, 4, '~')
+    for x, y in ((2, 9), (17, 6), (27, 6), (41, 9), (41, 18), (11, 18), (18, 27), (40, 27), (3, 25), (30, 19), (2, 18), (3, 6), (25, 9)):
         m.deco('c21_birch', x, y)
-    for x, y in ((40, 3), (2, 4), (34, 27), (11, 26)): m.put(x, y, 'T')
-    for x, y in ((29, 26), (38, 22)): m.put(x, y, 'K')
-    m.who('elder', 10, 12); m.who('woman', 9, 21); m.who('noble', 34, 9); m.who('zdoctor', 21, 9)
-    m.who('soldier', 16, 12); m.who('teacher', 24, 10); m.who('angry', 23, 20); m.who('lawclerk', 18, 10)
-    m.who('youth', 40, 12)
-    m.put(2, 2, '*'); m.put(41, 2, '*'); m.put(41, 27, '*')
+    for x, y in ((40, 6), (2, 5), (30, 28), (11, 26)): m.put(x, y, 'T')
+    for x, y in ((29, 27), (40, 23)): m.put(x, y, 'K')
+    m.rect(0, 0, 44, SKY, 'X')
+    m.who('elder', 10, 13); m.who('woman', 9, 22); m.who('noble', 34, 9); m.who('zdoctor', 21, 9)
+    m.who('soldier', 16, 13); m.who('teacher', 24, 10); m.who('angry', 23, 21); m.who('lawclerk', 18, 10)
+    m.who('youth', 40, 13)
+    m.put(2, 7, '*'); m.put(41, 6, '*'); m.put(41, 27, '*')
     return m
 
 
@@ -314,28 +328,29 @@ VILLAGE_PEOPLE = {
 
 def petersburg():
     m = Map(44, 30, '_')
-    m.rect(0, 0, 44, 1, 'H'); m.rect(0, 0, 1, 27, 'H'); m.rect(43, 0, 1, 27, 'H')
+    m.rect(0, 0, 1, 27, 'H'); m.rect(43, 0, 1, 27, 'H')
     m.put(0, 13, 'x'); m.put(0, 14, 'x'); m.put(43, 13, 'p'); m.put(43, 14, 'p')
-    # factory, workers' housing and the Duma along the top
-    m.deco('c21_factory', 9, 7, half=5, up=3)
-    m.deco('c21_tenement', 19, 6, half=2, up=3)
-    m.deco('c21_tenement', 24, 6, half=2, up=3)
-    m.deco('c21_duma', 33, 7, half=5, up=3)
+    m.deco('c21_factory', 9, 8, half=5, up=3)
+    m.deco('c21_tenement', 19, 8, half=2, up=3)
+    m.deco('c21_tenement', 24, 8, half=2, up=3)
+    m.deco('c21_duma', 33, 8, half=5, up=3)
     for x, y in ((16, 11), (27, 11), (2, 11), (41, 11)): m.deco('c21_lamp', x, y)
-    # the rail yard
     m.rect(1, 17, 42, 9, ',')
-    m.deco('c21_tracks', 22, 21, solid=False)
-    m.deco('c21_loco', 26, 21, half=3, up=1)
+    # the street stands high above the rail yard
+    terrace(m, 15, (6, 3), (20, 4), (33, 3))
+    m.deco('c21_tracks', 22, 22, solid=False)
+    m.deco('c21_loco', 26, 22, half=3, up=1)
     m.deco('c21_station', 36, 20, half=4, up=3)
-    m.deco('c21_coalpile', 6, 20, half=1)
-    m.deco('c21_barrels', 15, 19); m.deco('c21_barrels', 41, 24); m.deco('c21_barrels', 3, 24)
-    m.deco('c21_lamp', 30, 16); m.deco('c21_lamp', 11, 16)
-    # the embankment
+    m.deco('c21_tenement', 14, 20, half=2, up=3)
+    m.deco('c21_coalpile', 6, 21, half=1)
+    m.deco('c21_barrels', 17, 20); m.deco('c21_barrels', 41, 24); m.deco('c21_barrels', 3, 24)
+    m.deco('c21_lamp', 30, 18); m.deco('c21_lamp', 11, 18)
     m.rect(0, 26, 44, 1, 'E'); m.rect(0, 27, 44, 3, '~')
-    m.who('engineer', 30, 22); m.who('heaver', 8, 21); m.who('fclerk', 36, 22); m.who('weaver', 9, 9)
-    m.who('owner', 13, 10); m.who('striker', 12, 12); m.who('student', 20, 9); m.who('deputy', 33, 9)
-    m.who('kulak', 38, 12); m.who('bookseller', 24, 11); m.who('sailor', 4, 16)
-    m.put(2, 2, '*'); m.put(41, 2, '*'); m.put(20, 24, '*')
+    m.rect(0, 0, 44, SKY, 'X')
+    m.who('engineer', 30, 23); m.who('heaver', 8, 22); m.who('fclerk', 36, 22); m.who('weaver', 9, 10)
+    m.who('owner', 13, 10); m.who('striker', 12, 12); m.who('student', 20, 10); m.who('deputy', 33, 10)
+    m.who('kulak', 38, 12); m.who('bookseller', 24, 11); m.who('sailor', 4, 18)
+    m.put(2, 6, '*'); m.put(41, 6, '*'); m.put(20, 24, '*')
     return m
 
 
@@ -345,9 +360,11 @@ PETERSBURG_PEOPLE = {
            "Since the 1870s we have laid track everywhere. The trans-Siberian line links European Russia with the Pacific.",
            "My engine is hungry. Bring three loads of coal from the heaver across the yard?"],
           ['!engineer_met'], True, {'set': ['engineer_met'], 'note': 'Russia built a large railroad network from the 1870s. Its crowning work, the trans-Siberian railroad, linked European Russia with the Pacific.'}),
+        T(["Steam again! Now help me finish the line. Lay track across Siberia to the Pacific, then see how Japan lays hers. Beat the clock."],
+          ['coal_done', '!rail_played'], True, {'mod': 'game:rail'}),
         T(["Full steam! Railways need iron and coal, so those industries boomed too.",
            "Trains also carry our grain west for sale. That pays for Western machines. Here, this was in the firebox."],
-          ['coal_done', '!coal_won'], True,
+          ['rail_played', '!coal_won'], True,
           {'set': ['coal_won'], 'shards': 1, 'note': "The railroad boom stimulated Russia's iron and coal industries and its grain exports to the West, which earned money for advanced Western machinery. It also opened up Siberia."}),
         T(["There is a striking worker up by the factory. Go and hear what the workers have to say."], ['coal_won', '!who_played'], True),
         T(["The line to the Pacific pulled Russia deeper into Asia. And into trouble with Japan."], ['coal_won']),
@@ -435,30 +452,33 @@ PETERSBURG_PEOPLE = {
 
 def edo():
     m = Map(44, 30, '.')
-    m.rect(0, 0, 44, 1, 'T'); m.rect(0, 0, 1, 20, 'T'); m.rect(43, 0, 1, 20, 'T')
+    m.rect(0, 0, 1, 20, 'T'); m.rect(43, 0, 1, 20, 'T')
     m.put(0, 13, 'x'); m.put(0, 14, 'x'); m.put(43, 13, 'p'); m.put(43, 14, 'p')
-    m.rect(1, 13, 42, 2, ','); m.rect(21, 7, 2, 6, ','); m.rect(21, 15, 2, 2, ',')
-    # the shogun's office, the school, town houses
-    m.deco('c21_office', 22, 6, half=4, up=3)
-    m.deco('c21_townhouse', 7, 6, half=2, up=2)
-    m.deco('c21_townhouse', 36, 6, half=2, up=2)
+    m.rect(1, 13, 42, 2, ','); m.rect(21, 9, 2, 4, ','); m.rect(21, 15, 2, 1, ',')
+    # a canal with two bridges, and a stone sea wall above the beach
+    m.rect(28, 5, 2, 11, '~'); m.rect(28, 9, 2, 2, 'v'); m.rect(28, 13, 2, 2, 'v')
+    terrace(m, 16, (20, 4), (6, 2), (36, 2))
+    m.deco('c21_office', 22, 8, half=4, up=3)
+    m.deco('c21_townhouse', 7, 7, half=2, up=2)
+    m.deco('c21_townhouse', 36, 7, half=2, up=2)
+    m.deco('c21_townhouse', 14, 7, half=2, up=2)
     m.deco('c21_school', 10, 11, half=3, up=2)
     m.deco('c21_townhouse', 35, 11, half=2, up=2)
-    for x, y in ((3, 3), (14, 3), (30, 3), (40, 4), (3, 16), (41, 16), (16, 8)): m.put(x, y, 'S')
-    for x, y in ((17, 9), (27, 9)): m.put(x, y, 'L')
-    for x, y in ((2, 8), (41, 9), (29, 16), (12, 16)): m.put(x, y, 'B')
-    m.put(15, 16, 'hh')
-    # the shore, the pier and the bay
-    m.rect(1, 17, 42, 3, ':')
+    for x, y in ((3, 6), (17, 7), (31, 6), (40, 6), (3, 15), (41, 15), (26, 6), (2, 11), (41, 10), (12, 15), (31, 15)): m.put(x, y, 'S')
+    for x, y in ((18, 12), (25, 12)): m.put(x, y, 'L')
+    for x, y in ((2, 8), (41, 8), (32, 8), (3, 12)): m.put(x, y, 'B')
+    m.put(15, 15, 'hh')
+    m.rect(1, 18, 42, 2, ':')
     m.rect(0, 20, 44, 10, '~'); m.rect(0, 20, 21, 1, 'E'); m.rect(23, 20, 21, 1, 'E')
     m.rect(21, 20, 2, 4, 'v')
     m.deco('c21_boat', 25, 23, half=1)
     m.deco('c21_blackship', 10, 27, half=4, up=3)
     m.deco('c21_blackship', 34, 28, half=4, up=3, dx=-4)
-    m.who('official', 22, 8); m.who('sensei', 10, 12); m.who('dutchsch', 15, 11); m.who('national', 30, 12)
-    m.who('daimyo', 26, 8); m.who('samurai', 18, 15); m.who('merchant', 35, 12); m.who('farmer', 5, 15)
-    m.who('american', 25, 18); m.who('boatman', 20, 19)
-    m.put(2, 2, '*'); m.put(41, 2, '*'); m.put(22, 23, '*')
+    m.rect(0, 0, 44, SKY, 'X')
+    m.who('official', 22, 9); m.who('sensei', 10, 12); m.who('dutchsch', 15, 11); m.who('national', 31, 12)
+    m.who('daimyo', 26, 9); m.who('samurai', 18, 15); m.who('merchant', 35, 12); m.who('farmer', 5, 15)
+    m.who('american', 26, 18); m.who('boatman', 20, 19)
+    m.put(2, 5, '*'); m.put(41, 5, '*'); m.put(22, 23, '*')
     return m
 
 
@@ -527,7 +547,7 @@ EDO_PEOPLE = {
         T(["We will be back next year for your answer. Do have one ready."]),
     ]),
     'boatman': NPC("Harbor Boatman", 'c21_boatman', [
-        T(["You want a close look at the black ships? Hop in. Catch what fits the call, and steer clear of the rest."],
+        T(["You want a close look at the black ships? Hop in. Row close and take notes, but stay out of the lantern light."],
           ['voices>=3', '!ships_played'], True, {'mod': 'game:ships'}),
         T(["Back on dry land. Tell the official what you saw."], ['ships_played', '!ships_won']),
         T(["Back in 1791 a book said Japan needed a strong navy. I am one man with one boat."], ['ships_won']),
@@ -542,31 +562,31 @@ EDO_PEOPLE = {
 
 def tokyo():
     m = Map(44, 30, '_')
-    m.rect(0, 0, 44, 1, 'H'); m.rect(0, 0, 1, 22, 'H'); m.rect(43, 0, 1, 22, 'H')
+    m.rect(0, 0, 1, 22, 'H'); m.rect(43, 0, 1, 22, 'H')
     m.put(0, 13, 'x'); m.put(0, 14, 'x')
-    # the Ministry of Industry, the Diet and a town house along the top
-    m.deco('c21_ministry', 8, 7, half=4, up=3)
-    m.deco('c21_diet', 22, 7, half=6, up=3)
-    m.deco('c21_townhouse', 36, 6, half=2, up=2)
-    # a state railway
-    m.deco('c21_tracks', 30, 11, solid=False)
-    m.deco('c21_loco', 37, 11, half=3, up=1)
-    for x, y in ((14, 9), (30, 9), (18, 16), (26, 16), (2, 16)): m.deco('c21_lamp', x, y)
-    for x, y in ((2, 10), (42, 3), (16, 21), (2, 3), (41, 15)): m.put(x, y, 'S')
-    # the silk mill and the docks
+    # the government quarter stands on a granite terrace
+    terrace(m, 11, (7, 3), (20, 5), (34, 2))
+    m.deco('c21_ministry', 8, 8, half=4, up=3)
+    m.deco('c21_diet', 22, 8, half=6, up=3)
+    m.deco('c21_townhouse', 36, 8, half=2, up=2)
+    m.deco('c21_tracks', 30, 16, solid=False)
+    m.deco('c21_loco', 37, 16, half=3, up=1)
+    for x, y in ((14, 10), (30, 10), (18, 16), (26, 16), (2, 16)): m.deco('c21_lamp', x, y)
+    for x, y in ((2, 9), (41, 6), (16, 17), (2, 6), (41, 10), (15, 10), (31, 9), (28, 17), (12, 15)): m.put(x, y, 'S')
     m.rect(1, 19, 42, 3, ',')
     m.deco('c21_mill', 9, 18, half=4, up=3)
     m.deco('c21_silkbales', 16, 18, half=1)
-    m.deco('c21_barrels', 25, 20); m.deco('c21_barrels', 37, 19)
+    m.deco('c21_barrels', 25, 20); m.deco('c21_barrels', 39, 19)
     m.rect(0, 22, 44, 8, '~'); m.rect(0, 22, 30, 1, 'E'); m.rect(32, 22, 12, 1, 'E')
     m.rect(30, 22, 2, 3, 'v')
     m.deco('c21_steamer', 37, 28, half=4, up=3)
     m.deco('c21_boat', 20, 25, half=1)
-    m.who('fukuzawa', 22, 9); m.who('minister', 8, 9); m.who('silkgirl', 15, 20); m.who('oldsam', 27, 9)
-    m.who('manager', 34, 20); m.who('shibusawa', 13, 12); m.who('dietman', 19, 9); m.who('jteacher', 36, 8)
-    m.who('jstudent', 24, 15); m.who('jofficer', 4, 12)
+    m.rect(0, 0, 44, SKY, 'X')
+    m.who('fukuzawa', 22, 10); m.who('minister', 8, 10); m.who('silkgirl', 15, 20); m.who('oldsam', 27, 10)
+    m.who('manager', 34, 20); m.who('shibusawa', 13, 13); m.who('dietman', 19, 10); m.who('jteacher', 36, 10)
+    m.who('jstudent', 24, 15); m.who('jofficer', 4, 13)
     m.put(40, 20, 'G')
-    m.put(2, 2, '*'); m.put(41, 2, '*'); m.put(2, 20, '*')
+    m.put(2, 7, '*'); m.put(41, 7, '*'); m.put(2, 20, '*')
     return m
 
 
@@ -590,9 +610,11 @@ TOKYO_PEOPLE = {
            "But Japan is poor in coal and other raw materials. We must export to pay for machines. And what sells is silk.",
            "Three bales of silk for the steamer at the pier, please. The mill girl has them."],
           ['!minister_met'], True, {'set': ['minister_met'], 'note': "Japan's Ministry of Industry, set up in 1870, set economic policy and ran mines, shipyards and metal plants. State banks, railroads and steamers built the base for industry."}),
+        T(["The bales are aboard, but the buyers want more. Sit at the reel. Keep the thread tight, not too tight. Silk buys our machines."],
+          ['silk_done', '!reel_played'], True, {'mod': 'game:reel'}),
         T(["Loaded. That silk will help pay for machines from the West.",
            "We abolished the guilds and the road tariffs inside Japan, so there is one national market. Here, for your work."],
-          ['silk_done', '!silk_won'], True,
+          ['reel_played', '!silk_won'], True,
           {'set': ['silk_won'], 'shards': 1, 'note': 'Japan needed exports, above all silk, to pay for imported machines and raw materials such as coal. Guilds and internal road tariffs were abolished to create a national market.'}),
         T(["We use foreign advisors, and we watch them closely. More closely than Russia does."], ['silk_won']),
         T(["Three bales of silk, from the mill girl to the steamer at the pier."]),
@@ -679,7 +701,7 @@ def area(m, people, **a):
 
 AREAS = {
     'crimea': area(crimea(), CRIMEA_PEOPLE,
-        name='The Crimea, 1856', sub='A Russian camp on the Black Sea', ambient='smoke', birds={'sprite': 'gull', 'n': 2},
+        name='The Crimea, 1856', sub='A Russian camp on the Black Sea', clouds=False, birds={'sprite': 'gull', 'n': 2},
         scrolls=[
             "Russia and Japan were the only societies outside the West to begin full industrialization before the 1960s. Both had learned from outsiders before: Japan from China, Russia from Byzantium and the West.",
             "Napoleon's invasion in 1812 made Russia's rulers think hard about defense. Conservative writers said that Russia, with its serfdom, knew the true meaning of community and stability.",
@@ -689,7 +711,7 @@ AREAS = {
                   'travel': "East, away from the sea and the guns...\n\nThe rift carries you to a Russian village. The year is 1861."}},
         c21={}),
     'village': area(village(), VILLAGE_PEOPLE,
-        name='A Russian Village, 1861', sub='The serfs are free. The land is not.', ambient='leaves', birds={'sprite': 'pigeon', 'n': 2},
+        name='A Russian Village, 1861', sub='The serfs are free. The land is not.', clouds=False, birds={'sprite': 'pigeon', 'n': 2},
         scrolls=[
             "Russia freed its serfs at about the same time that the United States and Brazil decided to free their slaves. Serfs got most of the land. Freed slaves got their freedom and nothing else.",
             "Russian reformers did not mean to copy the West fully. They wanted to protect Russian institutions such as the landed nobles and the tightly knit peasant villages.",
@@ -698,9 +720,9 @@ AREAS = {
             'x': {'to': 'crimea', 'at': 'p', 'travel': 'West, back to the sea...\n\nThe Crimea, 1856.'},
             'p': {'to': 'petersburg', 'at': 'x', 'if': ['tsar_won'], 'locked': 'The zemstvo doctor has a question for you first.',
                   'travel': "East along the road, where the rails begin...\n\nSt. Petersburg, 1906. Smoke hangs over the city."}},
-        c21={'stations': [{'at': [27, 11], 'name': 'Payment cart', 'id': 'cart', 'item': 'sack', 'showIf': ['elder_met']}]}),
+        c21={'stations': [{'at': [29, 10], 'name': 'Payment cart', 'id': 'cart', 'item': 'sack', 'showIf': ['elder_met']}]}),
     'petersburg': area(petersburg(), PETERSBURG_PEOPLE,
-        name='St. Petersburg, 1906', sub='Factories, strikes and a new Duma', ambient='smoke', birds={'sprite': 'pigeon', 'n': 2},
+        name='St. Petersburg, 1906', sub='Factories, strikes and a new Duma', clouds=False, birds={'sprite': 'pigeon', 'n': 2},
         scrolls=[
             "After Alexander II was killed in 1881, repression grew. Poles were closely watched, Ukrainians were forced to learn in Russian, and mass attacks called pogroms drove many Jews to emigrate.",
             "Russia took parts of northern Manchuria along its new railroad and long leases on Chinese land in the 1890s. Japan, worried about northern China and Korea, went to war in 1904.",
@@ -709,9 +731,9 @@ AREAS = {
             'x': {'to': 'village', 'at': 'p', 'travel': 'West, back down the road...\n\nA Russian village, 1861.'},
             'p': {'to': 'edo', 'at': 'x', 'if': ['who_won'], 'locked': 'The striking worker wants to know if you can be trusted.',
                   'travel': "East, to the far end of the long railway, and back through the years...\n\nJapan. Edo Bay, 1853."}},
-        c21={'stations': [{'at': [25, 22], 'name': 'Engine', 'id': 'engine', 'item': 'coal', 'showIf': ['engineer_met']}]}),
+        c21={'stations': [{'at': [25, 23], 'name': 'Engine', 'id': 'engine', 'item': 'coal', 'showIf': ['engineer_met']}]}),
     'edo': area(edo(), EDO_PEOPLE,
-        name='Edo Bay, 1853', sub="Black ships off the shogun's coast", ambient='petals', birds={'sprite': 'gull', 'n': 2},
+        name='Edo Bay, 1853', sub="Black ships off the shogun's coast", clouds=False, birds={'sprite': 'gull', 'n': 2},
         scrolls=[
             "Under the shoguns, Neo-Confucianism gained ground among the elite at the expense of Buddhism. Japan grew more secular, so there was no strong religious resistance to change.",
             "In the 1860s samurai attacked foreigners, and Western ships bombarded feudal forts. Civil war broke out in 1866, fought with surplus weapons from the American Civil War.",
@@ -722,7 +744,7 @@ AREAS = {
                   'travel': "The shogun falls. A young emperor takes his place...\n\nTokyo, 1890. The Meiji era."}},
         c21={}),
     'tokyo': area(tokyo(), TOKYO_PEOPLE,
-        name='Tokyo, 1890', sub='The first Diet meets', ambient='petals', birds={'sprite': 'gull', 'n': 2},
+        name='Tokyo, 1890', sub='The first Diet meets', clouds=False, birds={'sprite': 'gull', 'n': 2},
         scrolls=[
             "In 1894 and 1895 Japan quickly beat China in a war for influence in Korea. Western powers then made Japan give up the Liaodong peninsula, which humiliated the Japanese.",
             "A 1902 alliance with Britain showed that Japan had arrived as an equal. In 1904 it went to war with Russia over Manchuria and Korea, and won thanks to its superior navy.",
@@ -747,7 +769,7 @@ QUESTS = [
     {'id': 'city', 'title': 'Smoke over St. Petersburg', 'start': 'tsar_won', 'steps': [
         {'text': 'Go east and meet the engineer', 'done': 'engineer_met'},
         {'text': 'Carry 3 loads of coal to the engine', 'done': 'coal_done'},
-        {'text': 'Tell the engineer', 'done': 'coal_won'},
+        {'text': 'Lay the line with the engineer', 'done': 'coal_won'},
         {'text': 'Match who is who for the striker', 'done': 'who_played'},
         {'text': 'Hear about the Revolution of 1905', 'done': 'who_won'}]},
     {'id': 'bay', 'title': 'The Black Ships', 'start': 'who_won', 'steps': [
@@ -759,7 +781,7 @@ QUESTS = [
         {'text': 'Go east and meet Fukuzawa', 'done': 'fuku_met'},
         {'text': 'Meet the Ministry official', 'done': 'minister_met'},
         {'text': 'Carry 3 silk bales to the steamer', 'done': 'silk_done'},
-        {'text': 'Tell the Ministry official', 'done': 'silk_won'},
+        {'text': 'Reel silk for the Ministry man', 'done': 'silk_won'},
         {'text': "Put the old samurai's years in order", 'done': 'meiji_played'},
         {'text': 'Hear the old samurai out', 'done': 'meiji_won'},
         {'text': 'Sort Russia and Japan for Fukuzawa', 'done': 'compare_played'},
@@ -934,7 +956,7 @@ BACKDROPS = {'court', 'estate', 'battle', 'kamakura', 'sea', 'storm', 'city', 'p
              'steppe', 'china', 'castle', 'harbor', 'ocean', 'seanight', 'savanna', 'desert', 'lake', 'aztec', 'andes', 'rift'}
 MUSIC = {'steppe', 'eastasia', 'europe', 'africa', 'americas', 'ocean', 'bazaar', 'caravan', 'world'}
 CORE_SPRITES = {'hero_knight', 'hero_archer', 'hero_mage', 'hero_healer', 'gull', 'pigeon'}
-GAMES = ['war', 'tsar', 'who', 'ships', 'meiji', 'compare']
+GAMES = ['war', 'tsar', 'who', 'ships', 'meiji', 'compare', 'rail', 'reel']
 MOD_FLAGS = {'never', 'carrying', 'sacks_done', 'coal_done', 'silk_done', 'sacks', 'coals', 'silks'} | {g + '_played' for g in GAMES}
 
 
@@ -1060,6 +1082,8 @@ def check():
     learn = read('src/minigames/learn/ch21.js')
     if learn:
         have = set(re.findall(r'^  ([a-z]+): \{$', learn, re.M))
+        own = re.search(r'export const GAMES = \{(.*?)\};', read('src/chapters/ch21/games.js'), re.S)
+        have |= set(re.findall(r'[a-z]+', own.group(1) if own else ''))
         for g in GAMES:
             if g not in have: errs.append(f'minigame "{g}" is missing from learn/ch21.js')
             if g not in games_used: errs.append(f'minigame "{g}" is never started by anyone')
