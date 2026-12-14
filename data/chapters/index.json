@@ -165,6 +165,24 @@
       "number": 19,
       "years": "1810-1920",
       "color": "#2f8a5a"
+    },
+    {
+      "id": "ch20-civilizations-in-crisis",
+      "title": "Chapter 20: Civilizations in Crisis",
+      "subtitle": "Ottomans, Egypt, the Mahdi and Qing China",
+      "file": "ch20-civilizations-in-crisis.json",
+      "number": 20,
+      "years": "1750-1900",
+      "color": "#2f8a7a"
+    },
+    {
+      "id": "ch21-russia-and-japan",
+      "title": "Chapter 21: Russia and Japan: Industrialization Outside the West",
+      "subtitle": "Tsars, serfs and rails. Black ships and the Meiji state",
+      "file": "ch21-russia-and-japan.json",
+      "number": 21,
+      "years": "1750-1914",
+      "color": "#b8503a"
     }
   ]
 }
