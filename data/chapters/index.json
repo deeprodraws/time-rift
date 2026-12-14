@@ -20,6 +20,15 @@
       "subtitle": "c. 1450 - 1750",
       "file": "unit3-land-based-empires.json",
       "portal": "empire"
+    },
+    {
+      "id": "ch12-early-latin-america",
+      "title": "Chapter 12: Early Latin America",
+      "subtitle": "Conquest, silver fleets, sugar and gold",
+      "number": 12,
+      "years": "1492-1800",
+      "color": "#e8b84a",
+      "file": "ch12-early-latin-america.json"
     }
   ]
 }

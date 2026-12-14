@@ -90,6 +90,10 @@ export default class WorldScene extends Phaser.Scene {
     this.time.addEvent({ delay: 4000, loop: true, callback: () => this.save() });
     this.events.once('shutdown', () => { if (!this.leaving) this.save(); });
 
+    // A chapter's own gameplay code (world.module, for example src/chapters/ch4/mod.js).
+    this.mod = chapter.mod || null;
+    if (this.mod && this.mod.create) this.mod.create(this);
+
     music.play(world.music || 'world');
     this.cameras.main.fadeIn(400, 0, 0, 0);
     this.enterArea(this.state.area, saved && saved.x != null ? { x: saved.x, y: saved.y } : null);
@@ -110,8 +114,8 @@ export default class WorldScene extends Phaser.Scene {
   ok(conds) {
     if (!conds) return true;
     return (Array.isArray(conds) ? conds : [conds]).every(c => {
-      const m = /^(\w+)>=(\d+)$/.exec(c);
-      if (m) return this.value(m[1]) >= Number(m[2]);
+      const m = /^(\w+)(>=|<)(\d+)$/.exec(c);
+      if (m) return m[2] === '<' ? this.value(m[1]) < Number(m[3]) : this.value(m[1]) >= Number(m[3]);
       return c[0] === '!' ? !this.value(c.slice(1)) : !!this.value(c);
     });
   }
@@ -133,6 +137,7 @@ export default class WorldScene extends Phaser.Scene {
     }
     if (act.fx) { this.cameras.main.shake(900, 0.008); this.cameras.main.flash(300, 255, 236, 190); sfx.play('phase'); }
     if (act.charge) s.charge = Math.min(COMBO_CAP, s.charge + act.charge);
+    if (act.mod && this.mod && this.mod.act) this.mod.act(this, act.mod);
     this.refresh();
     this.save();
   }
@@ -285,6 +290,7 @@ export default class WorldScene extends Phaser.Scene {
     this.tintRect.setFillStyle(tint[0], tint[1]);
     this.buildAmbient(this.indoor ? null : area.ambient);
     this.buildBirds(area.birds);
+    if (this.mod && this.mod.enterArea) this.mod.enterArea(this, id);
     this.refresh();
     this.moveCamera();
     this.showBanner(area);
@@ -746,8 +752,9 @@ export default class WorldScene extends Phaser.Scene {
     }
     for (const n of this.npcs) n.mark.setPosition(n.x, n.y - 34 + Math.sin(time / 220) * 1.5);
 
+    if (this.mod && this.mod.update) this.mod.update(this, time, dt);
     if (this.busy() || time - (this.closedOverlayAt || 0) < 200) return;
-    const step = SPEED * dt / 1000;
+    const step = SPEED * (this.speedMul || 1) * dt / 1000;
 
     // Player: keyboard first, otherwise walk toward a held pointer.
     const k = this.keys;

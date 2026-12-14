@@ -1,0 +1,3226 @@
+{
+ "id": "ch12-early-latin-america",
+ "title": "Chapter 12: Early Latin America",
+ "boss": {
+  "name": "The Stolen Sun Disk",
+  "hp": 2300,
+  "sprite": "c12_sundisk",
+  "bullets": {
+   "rain": "c12_ray",
+   "side": "c12_die",
+   "aimed": "c12_goldcoin",
+   "fan": "c12_ray"
+  }
+ },
+ "storyMusic": "story",
+ "vocab": [
+  {
+   "term": "Encomienda",
+   "definition": "Grant of Indian laborers and their tribute to a Spanish settler"
+  },
+  {
+   "term": "Mita",
+   "definition": "Forced labor draft, used in Peru to send workers to the mines"
+  },
+  {
+   "term": "Conquistadors",
+   "definition": "Spanish conquerors of the Americas"
+  },
+  {
+   "term": "Hernan Cortes",
+   "definition": "Led 600 men to Mexico in 1519 and took Tenochtitlan"
+  },
+  {
+   "term": "Francisco Pizarro",
+   "definition": "Led fewer than 200 men against the Inca Empire in 1532"
+  },
+  {
+   "term": "Tenochtitlan",
+   "definition": "Aztec island capital, replaced by Mexico City"
+  },
+  {
+   "term": "New Spain",
+   "definition": "Viceroyalty with Mexico at its core, ruled from Mexico City"
+  },
+  {
+   "term": "Las Casas",
+   "definition": "Dominican friar who defended the Indians"
+  },
+  {
+   "term": "Sepulveda",
+   "definition": "Scholar who said the conquest was just and some were born to serve"
+  },
+  {
+   "term": "Potosi",
+   "definition": "Silver mining town in upper Peru, now Bolivia"
+  },
+  {
+   "term": "Huancavelica",
+   "definition": "Mercury mountain in Peru, used to refine silver"
+  },
+  {
+   "term": "Haciendas",
+   "definition": "Large rural estates that fed the colonies"
+  },
+  {
+   "term": "Board of Trade",
+   "definition": "Seville office that controlled all commerce with America"
+  },
+  {
+   "term": "Consulado",
+   "definition": "Merchant guild of Seville that kept colonial prices high"
+  },
+  {
+   "term": "Galleons",
+   "definition": "Big, heavily armed ships that carried the crown's silver"
+  },
+  {
+   "term": "Treaty of Tordesillas",
+   "definition": "1494 treaty that divided the world between Castile and Portugal"
+  },
+  {
+   "term": "Council of the Indies",
+   "definition": "Council in Spain through which the king ruled the colonies"
+  },
+  {
+   "term": "Viceroy",
+   "definition": "The king's ruler in Mexico City or Lima"
+  },
+  {
+   "term": "Audiencias",
+   "definition": "Superior royal courts that ran judicial divisions"
+  },
+  {
+   "term": "Captaincies",
+   "definition": "Strips of Brazil's coast granted to Portuguese nobles in 1532"
+  },
+  {
+   "term": "Paulistas",
+   "definition": "Backwoodsmen from Sao Paulo who explored Brazil's interior"
+  },
+  {
+   "term": "Minas Gerais",
+   "definition": "Mining region of Brazil where gold was found in 1695"
+  },
+  {
+   "term": "Mestizos",
+   "definition": "People of mixed European and Indian ancestry"
+  },
+  {
+   "term": "Mulattos",
+   "definition": "People of mixed European and African ancestry"
+  },
+  {
+   "term": "Peninsulares",
+   "definition": "People in the colonies who were born in Spain"
+  },
+  {
+   "term": "Creoles",
+   "definition": "Whites born in the New World"
+  },
+  {
+   "term": "Sociedad de castas",
+   "definition": "Social ranking by birth and color in Spanish America"
+  },
+  {
+   "term": "Bourbon reforms",
+   "definition": "Charles III's changes to trade and rule in the colonies"
+  },
+  {
+   "term": "Tupac Amaru II",
+   "definition": "Mestizo leader of a great Indian revolt in Peru in 1780"
+  },
+  {
+   "term": "Sor Juana",
+   "definition": "Mexican nun and poet at the viceroy's court"
+  }
+ ],
+ "timeline": [
+  {
+   "event": "Fall of Granada",
+   "year": 1492
+  },
+  {
+   "event": "Colony founded on Hispaniola",
+   "year": 1493
+  },
+  {
+   "event": "Treaty of Tordesillas",
+   "year": 1494
+  },
+  {
+   "event": "Cabral lands in Brazil",
+   "year": 1500
+  },
+  {
+   "event": "Cortes lands in Mexico",
+   "year": 1519
+  },
+  {
+   "event": "Tenochtitlan falls",
+   "year": 1521
+  },
+  {
+   "event": "Pizarro attacks the Incas",
+   "year": 1532
+  },
+  {
+   "event": "Cuzco falls to the Spanish",
+   "year": 1533
+  },
+  {
+   "event": "Salvador made royal capital",
+   "year": 1549
+  },
+  {
+   "event": "Debate at Valladolid",
+   "year": 1550
+  },
+  {
+   "event": "Mita sends 13,000 to Potosi",
+   "year": 1572
+  },
+  {
+   "event": "Mancio Serra writes his will",
+   "year": 1589
+  },
+  {
+   "event": "Dutch capture a treasure fleet",
+   "year": 1627
+  },
+  {
+   "event": "Gold found in Minas Gerais",
+   "year": 1695
+  },
+  {
+   "event": "Rio de Janeiro becomes capital",
+   "year": 1763
+  },
+  {
+   "event": "Jesuits expelled from Spain",
+   "year": 1767
+  },
+  {
+   "event": "Comunero Revolt",
+   "year": 1781
+  },
+  {
+   "event": "Tiradentes plot discovered",
+   "year": 1788
+  }
+ ],
+ "regions": [
+  {
+   "term": "Mexico City",
+   "region": "New Spain"
+  },
+  {
+   "term": "Tenochtitlan",
+   "region": "New Spain"
+  },
+  {
+   "term": "Zacatecas silver",
+   "region": "New Spain"
+  },
+  {
+   "term": "Sor Juana",
+   "region": "New Spain"
+  },
+  {
+   "term": "Sahagun's encyclopedia",
+   "region": "New Spain"
+  },
+  {
+   "term": "Cuzco",
+   "region": "Peru"
+  },
+  {
+   "term": "Lima",
+   "region": "Peru"
+  },
+  {
+   "term": "Huancavelica mercury",
+   "region": "Peru"
+  },
+  {
+   "term": "Tupac Amaru II revolt",
+   "region": "Peru"
+  },
+  {
+   "term": "Salvador",
+   "region": "Brazil"
+  },
+  {
+   "term": "Minas Gerais",
+   "region": "Brazil"
+  },
+  {
+   "term": "Ouro Preto",
+   "region": "Brazil"
+  },
+  {
+   "term": "Paulistas",
+   "region": "Brazil"
+  },
+  {
+   "term": "Board of Trade",
+   "region": "Spain"
+  },
+  {
+   "term": "Valladolid debate",
+   "region": "Spain"
+  },
+  {
+   "term": "Granada",
+   "region": "Spain"
+  },
+  {
+   "term": "Cadiz",
+   "region": "Spain"
+  }
+ ],
+ "causeEffect": [
+  {
+   "cause": "Indians had no immunity to smallpox",
+   "effect": "Central Mexico fell from 25 million to under 2 million"
+  },
+  {
+   "cause": "The Aztecs' subjects resented their rule",
+   "effect": "Cortes gained Indian allies"
+  },
+  {
+   "cause": "The Inca Empire was weakened by civil war",
+   "effect": "Fewer than 200 Spaniards brought it down"
+  },
+  {
+   "cause": "Spain needed workers for Potosi",
+   "effect": "The mita sent about 13,000 men a year"
+  },
+  {
+   "cause": "Spain feared pirates and foreign rivals",
+   "effect": "Two fleets a year sailed in convoy via Havana"
+  },
+  {
+   "cause": "Only Spaniards could trade through Seville",
+   "effect": "Contraband with foreigners flourished"
+  },
+  {
+   "cause": "American treasure flowed into Spain",
+   "effect": "Prices rose sharply across Europe"
+  },
+  {
+   "cause": "Sepulveda said some were born to serve",
+   "effect": "The king called a debate at Valladolid in 1550"
+  },
+  {
+   "cause": "Sugar mills cost a lot and needed labor",
+   "effect": "About 7,000 Africans a year were brought to Brazil"
+  },
+  {
+   "cause": "Gold was found in Minas Gerais in 1695",
+   "effect": "A great gold rush pulled people inland"
+  },
+  {
+   "cause": "Minas Gerais was taxed heavily",
+   "effect": "The 1788 Tiradentes plot for independence"
+  },
+  {
+   "cause": "Creoles feared a social upheaval",
+   "effect": "Tupac Amaru's revolt failed"
+  },
+  {
+   "cause": "The Treaty of Tordesillas divided the world",
+   "effect": "Brazil went to Portugal"
+  },
+  {
+   "cause": "Livestock spread on emptied land",
+   "effect": "Cattle and sheep replaced Indian villages"
+  }
+ ],
+ "cutscenes": {
+  "intro": [
+   {
+    "bg": "walls",
+    "time": "dusk",
+    "title": "1533",
+    "sub": "Cuzco, capital of the Incas",
+    "cam": {
+     "from": [
+      160,
+      104,
+      1.25
+     ],
+     "to": [
+      300,
+      100,
+      1.15
+     ],
+     "dur": 9000
+    },
+    "actors": [
+     {
+      "sprite": "c12_conquistador",
+      "x": 170,
+      "id": "c1"
+     },
+     {
+      "sprite": "c12_serra",
+      "x": 230,
+      "id": "serra"
+     },
+     {
+      "sprite": "c12_soldier",
+      "x": 290,
+      "id": "c2",
+      "flip": true
+     }
+    ],
+    "lines": [
+     {
+      "text": "Francisco Pizarro and fewer than 200 Spaniards have brought down the Inca Empire. Now Cuzco falls."
+     },
+     {
+      "text": "A young soldier, Mancio Serra, tears the great golden disk of the sun from the temple wall. That same night he loses it gambling.",
+      "do": [
+       {
+        "at": 0,
+        "do": "sparkle",
+        "x": 230,
+        "y": 120
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "bg": "hall",
+    "time": "night",
+    "title": "September 1589",
+    "sub": "The last of the conquerors",
+    "cut": "wipe",
+    "cam": {
+     "from": [
+      240,
+      110,
+      1.3
+     ],
+     "to": [
+      240,
+      100,
+      1.1
+     ],
+     "dur": 8000
+    },
+    "actors": [
+     {
+      "sprite": "c12_priest",
+      "x": 190,
+      "id": "pr"
+     },
+     {
+      "sprite": "c12_serra",
+      "x": 240,
+      "id": "old"
+     },
+     {
+      "sprite": "c12_notary",
+      "x": 290,
+      "id": "no",
+      "flip": true
+     }
+    ],
+    "lines": [
+     {
+      "text": "Fifty-six years later the old man lies dying. He calls a priest and a notary to write his will."
+     },
+     {
+      "text": "The lost sun disk has come back as something else. It is tearing at time. The heroes land in Cuzco, at his door.",
+      "do": [
+       {
+        "at": 0,
+        "do": "flash",
+        "color": 13220095
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "outro": [
+   {
+    "bg": "walls",
+    "time": "dawn",
+    "title": "A new empire",
+    "sub": "Latin America, 1492 to 1800",
+    "cam": {
+     "from": [
+      240,
+      110,
+      1.3
+     ],
+     "to": [
+      240,
+      104,
+      1.0
+     ],
+     "dur": 9000
+    },
+    "actors": [
+     {
+      "sprite": "c12_poet",
+      "x": 180,
+      "id": "p"
+     },
+     {
+      "sprite": "c12_mestiza",
+      "x": 240,
+      "id": "m"
+     },
+     {
+      "sprite": "c12_planter",
+      "x": 300,
+      "id": "pl",
+      "flip": true
+     }
+    ],
+    "lines": [
+     {
+      "text": "Conquest, disease and silver built a new world of Indians, Africans, Europeans and people of mixed birth."
+     },
+     {
+      "text": "By 1800 there are about 13 million people in Spanish America and 2 million in Brazil. Revolts like Tupac Amaru's show trouble ahead."
+     }
+    ]
+   },
+   {
+    "bg": "city",
+    "time": "night",
+    "weather": "stars",
+    "cam": {
+     "from": [
+      240,
+      100,
+      1.1
+     ],
+     "to": [
+      240,
+      90,
+      1.25
+     ],
+     "dur": 4000
+    },
+    "props": [
+     {
+      "kind": "rift",
+      "x": 240,
+      "id": "rift",
+      "y": 82,
+      "open": true
+     }
+    ],
+    "actors": [
+     {
+      "sprite": "hero_knight",
+      "x": 150,
+      "hidden": false
+     },
+     {
+      "sprite": "hero_archer",
+      "x": 210,
+      "hidden": false
+     },
+     {
+      "sprite": "hero_mage",
+      "x": 270,
+      "hidden": false,
+      "flip": true
+     },
+     {
+      "sprite": "hero_healer",
+      "x": 330,
+      "hidden": false,
+      "flip": true
+     }
+    ],
+    "beats": [
+     {
+      "at": 900,
+      "do": "hop",
+      "who": "hero*"
+     },
+     {
+      "at": 1300,
+      "do": "rift",
+      "prop": "rift",
+      "close": true
+     },
+     {
+      "at": 2400,
+      "do": "flash",
+      "color": 13220095
+     }
+    ],
+    "lines": [
+     {
+      "text": "The rift closes over the plaza of Cuzco. The old conqueror's will is signed. He told the king the truth."
+     }
+    ]
+   }
+  ]
+ },
+ "world": {
+  "name": "Early Latin America",
+  "start": "cuzco",
+  "shardsNeeded": 15,
+  "zoom": 1.5,
+  "music": "caravan",
+  "gateAt": "the plaza of Cuzco",
+  "module": "chapters/ch12/mod.js",
+  "intro": "Find 15 time shards to open the rift. Start with the dying Mancio Serra, in his courtyard to the west. Follow the gold arrow. Press J for your journal.",
+  "quests": [
+   {
+    "id": "will",
+    "title": "The Last of the Conquerors",
+    "steps": [
+     {
+      "text": "Meet the dying Mancio Serra",
+      "done": "serra_met"
+     },
+     {
+      "text": "Talk to his notary",
+      "done": "notary_met"
+     }
+    ]
+   },
+   {
+    "id": "mexico",
+    "title": "Crushed to the Ground",
+    "start": "notary_met",
+    "steps": [
+     {
+      "text": "Go west to Mexico. Meet the poet",
+      "done": "poet_met"
+     },
+     {
+      "text": "Lay out the new city for the planner",
+      "done": "grid_won"
+     },
+     {
+      "text": "Take silk from the Manila galleons",
+      "done": "silk_got"
+     }
+    ]
+   },
+   {
+    "id": "fleet",
+    "title": "Two Fleets a Year",
+    "start": "silk_got",
+    "steps": [
+     {
+      "text": "Bring the silk to the admiral",
+      "done": "goods_loaded"
+     },
+     {
+      "text": "Sail the convoy home to Spain",
+      "done": "convoy_won"
+     }
+    ]
+   },
+   {
+    "id": "spain",
+    "title": "Our Brothers",
+    "start": "convoy_won",
+    "steps": [
+     {
+      "text": "Register the silver in Seville",
+      "done": "registered"
+     },
+     {
+      "text": "Help Las Casas at Valladolid",
+      "done": "debate_won"
+     }
+    ]
+   },
+   {
+    "id": "gold",
+    "title": "Gold in the Hills",
+    "start": "debate_won",
+    "steps": [
+     {
+      "text": "Go west to Brazil. Find the Paulista",
+      "done": "paulista_met"
+     },
+     {
+      "text": "Wash 5 flakes of gold",
+      "done": "gold>=5"
+     },
+     {
+      "text": "Pay the tax in Ouro Preto",
+      "done": "gold_taxed"
+     },
+     {
+      "text": "Listen to Tiradentes",
+      "done": "plot_heard"
+     }
+    ]
+   },
+   {
+    "id": "testament",
+    "title": "The Will",
+    "start": "plot_heard",
+    "steps": [
+     {
+      "text": "Write the will with the notary",
+      "done": "will_won"
+     }
+    ]
+   },
+   {
+    "id": "rift",
+    "title": "The Stolen Sun",
+    "start": "notary_met",
+    "steps": [
+     {
+      "text": "Collect 15 time shards",
+      "done": "shards>=15"
+     },
+     {
+      "text": "Enter the rift in the plaza",
+      "done": "never"
+     }
+    ]
+   }
+  ],
+  "areas": {
+   "cuzco": {
+    "name": "Cuzco, 1589",
+    "sub": "The old Inca capital in the Andes",
+    "ambient": "dust",
+    "birds": {
+     "sprite": "pigeon",
+     "n": 2
+    },
+    "walkers": [
+     {
+      "sprite": "c12_porter",
+      "path": [
+       [
+        2,
+        17
+       ],
+       [
+        12,
+        17
+       ]
+      ],
+      "speed": 12,
+      "pause": 3000
+     }
+    ],
+    "scrolls": [
+     "Mancio Serra got Indian laborers and a site in Cuzco, where he built a fine home on an Inca stonework foundation.",
+     "In 1532 Francisco Pizarro attacked the Inca Empire, already weakened by civil war. Cuzco fell in 1533, but the Spanish built their capital, Lima, near the coast.",
+     "Earlier, Mancio Serra had declared that everything produced by his Indian workers, even his estate, should belong to them, \"since it was once their own.\""
+    ],
+    "exits": {
+     "1": {
+      "to": "mexico",
+      "at": "1",
+      "if": [
+       "notary_met"
+      ],
+      "locked": "Talk to Mancio Serra and his notary before you leave Cuzco.",
+      "travel": "Down from the Andes to Lima, and north by sea...\n\nThe rift pulls you back to 1521. Mexico."
+     },
+     "5": {
+      "to": "brazil",
+      "at": "5",
+      "if": [
+       "debate_won"
+      ],
+      "locked": "The mountain road east is long and wild. Not yet.",
+      "travel": "East over the mountains and through the forests...\n\nBrazil."
+     }
+    },
+    "map": [
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "K.C......C.................C........C..K",
+     "K..............XXXXXXXXXXX.............K",
+     "K______________XXXXXXXXXXX_____________K",
+     "K*XXXXXXXXXXX__XXXXXXXXXXX__XXXXXXXXX*_K",
+     "K_XXXXXXXXXXX__XXXXXXXXXXX__XXXXXXXXX__K",
+     "K_XXXXXXXXXXX__XXXXXXXXXXX__XXXXXXXXX__K",
+     "K_XXXXXXXXXXX_______________XXXXXXXXX__K",
+     "K_XXXXXXXXXXX_vvvvvvvvvvvvv____________K",
+     "K_J.........J_vvvvvvvvvvvvv____________K",
+     "K_..........._vvvvvvGvvvvvv__________K_K",
+     "K_..........._vvvvvvvvvXvvv____________K",
+     "1,,,,,,,,,,,,,vvvvvvvvvvvvv,,,,,,,,,,,,5",
+     "1,,,,,,,,,,,,,vvvvvvvvvvvvv,,,,,,,,,,,,5",
+     "K_____________vvvvvvvvvvvvv____________K",
+     "K__________________,,,_________________K",
+     "K__________________,,,_________________K",
+     "K____XXXXXXX_______,,,_____XXXXXXXXX___K",
+     "K____XXXXXXX___K___,@,_____XXXXXXXXX___K",
+     "K____XXXXXXX_______,,,_________________K",
+     "K__________________,,,____K____________K",
+     "K__________________,,,_________________K",
+     "K______XXXXXXXXX___,,,________*____X___K",
+     "K__________________,,,_________________K",
+     "KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK"
+    ],
+    "c12": {
+     "start": [
+      20,
+      21
+     ],
+     "decor": [
+      [
+       "c12_cathedral",
+       20,
+       9
+      ],
+      [
+       "c12_serrahouse",
+       7,
+       11
+      ],
+      [
+       "c12_incacasa",
+       32,
+       10
+      ],
+      [
+       "c12_incawall",
+       31,
+       21
+      ],
+      [
+       "c12_casa",
+       8,
+       22
+      ],
+      [
+       "c12_incawall",
+       11,
+       25
+      ],
+      [
+       "c12_well",
+       23,
+       14
+      ],
+      [
+       "c12_llama",
+       35,
+       25
+      ]
+     ],
+     "people": [
+      {
+       "name": "Mancio Serra de Leguizamon",
+       "sprite": "c12_serra_bed",
+       "talk": [
+        {
+         "lines": [
+          "September 1589. I am dying, friends. I have called a priest and a notary to write my will.",
+          "Born in Castile. Sailed for the New World at sixteen. In 1532 I joined the 168 men of Francisco Pizarro.",
+          "I was the first Spaniard into Cuzco. The story goes that I took the golden disk of the sun from the temple, and that same night lost it, drinking and gambling.",
+          "That disk has come back to haunt me. Look at the sky over the plaza. Talk to my notary."
+         ],
+         "if": [
+          "!serra_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "serra_met"
+          ],
+          "note": "Mancio Serra de Leguizamon joined the 168 men of Francisco Pizarro in 1532. He claimed to be first into Cuzco in 1533. Legend says he took a golden sun disk from the temple of the sun and lost it gambling that night."
+         }
+        },
+        {
+         "lines": [
+          "I married an Inca noblewoman, and later a Spanish woman. I was mayor of Cuzco for a while. A man of substance.",
+          "And now guilt keeps me awake. Bring my notary the memories he needs. I must tell the king the truth."
+         ],
+         "if": [
+          "serra_met",
+          "!will_won"
+         ]
+        },
+        {
+         "lines": [
+          "It is written. The last of the conquerors has told the truth.",
+          "Everything my Indian workers produced, my estate too, belongs to them. Since it was once their own."
+         ],
+         "if": [
+          "will_won"
+         ]
+        }
+       ],
+       "id": "serra",
+       "at": [
+        6,
+        13
+       ]
+      },
+      {
+       "name": "Priest",
+       "sprite": "c12_priest",
+       "talk": [
+        {
+         "lines": [
+          "He is not the only one who took. But he may be the only one who wants to confess it to the king.",
+          "In Spain the church and the state are tied together. It came here too. First came priests like me, then the missionaries."
+         ],
+         "if": [
+          "!priest_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "priest_met"
+          ],
+          "note": "Iberian ways came with the conquerors: close ties between church and state, a bureaucracy of men trained as lawyers and judges, and the church, first with priests and then with missionaries."
+         }
+        },
+        {
+         "lines": [
+          "Pray for him. And help the notary."
+         ]
+        }
+       ],
+       "id": "priest",
+       "at": [
+        9,
+        14
+       ]
+      },
+      {
+       "name": "The Notary",
+       "sprite": "c12_notary",
+       "talk": [
+        {
+         "lines": [
+          "Notaries go with every Spanish expedition. We write down claims, contracts and wills. That is the law of Castile.",
+          "But this will is different. He wants to tell the king what the conquest really did. He needs witnesses, and he is too weak to remember it all.",
+          "The rift is open. Go back through it. Bring me four memories: Mexico, the treasure fleet, the debate in Spain, and the gold of Brazil."
+         ],
+         "if": [
+          "serra_met",
+          "!notary_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "notary_met"
+          ],
+          "note": "Notaries went with the Spanish expeditions, and a body of laws based on those of Castile came with them. Spanish legalism was part of the conquest."
+         }
+        },
+        {
+         "lines": [
+          "Talk to Captain Mancio Serra first. He is in his courtyard, just to the west."
+         ],
+         "if": [
+          "!serra_met"
+         ]
+        },
+        {
+         "lines": [
+          "Four memories: Mexico, the fleet, Spain and Brazil. The road west goes down to the coast and on to New Spain."
+         ],
+         "if": [
+          "notary_met",
+          "!grid_won"
+         ]
+        },
+        {
+         "lines": [
+          "All four memories! Now help me write it down. I will read each line, and you tell me which words are truly his."
+         ],
+         "if": [
+          "grid_won",
+          "convoy_won",
+          "debate_won",
+          "plot_heard",
+          "!will_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:will"
+         }
+        },
+        {
+         "lines": [
+          "It is signed and sealed. The king will read every word. And look, the rift is pulling at the plaza."
+         ],
+         "if": [
+          "grid_won",
+          "convoy_won",
+          "debate_won",
+          "plot_heard",
+          "will_played",
+          "!will_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "will_won"
+          ],
+          "shards": 1,
+          "note": "In his will Mancio Serra called himself the last of the conquerors and said that \"we have destroyed by our evil behavior such a government as was enjoyed by these natives.\""
+         }
+        },
+        {
+         "lines": [
+          "Keep going. I still need the memories you have not brought."
+         ],
+         "if": [
+          "notary_met",
+          "!will_won"
+         ]
+        },
+        {
+         "lines": [
+          "Perhaps his conscience made him remember the Inca too kindly. But he wrote it down. That matters."
+         ]
+        }
+       ],
+       "id": "notary",
+       "at": [
+        11,
+        14
+       ]
+      },
+      {
+       "name": "Guaman Poma de Ayala",
+       "sprite": "c12_poma",
+       "talk": [
+        {
+         "lines": [
+          "The rift pulls my voice here from a little later. I am Guaman Poma. I speak Quechua and Spanish, and I am writing a long report. I hope it reaches King Philip III.",
+          "I draw pictures in it too. They show not the laws, but how the empire really works, seen by an Indian.",
+          "At the quicksilver mines of Huancavelica my people are punished and die. Nobles are whipped because a few men are missing from the mita."
+         ],
+         "if": [
+          "!poma_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "poma_met"
+          ],
+          "note": "Guaman Poma de Ayala, a bilingual Andean, wrote an illustrated report he hoped would reach King Philip III. He described abuses at the quicksilver mines of Huancavelica and the mita, the forced labor draft."
+         }
+        },
+        {
+         "lines": [
+          "Can you name the words of this new world? Prove it, and I will add you to my book."
+         ],
+         "if": [
+          "poma_met",
+          "!poma_quiz"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "vocab",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Good. You listen better than the officials do. Take this."
+           ],
+           "do": {
+            "set": [
+             "poma_quiz"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "No. Read more carefully, and come back."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "And they are not even paid for the walk to the mines and back. There is no remedy."
+         ]
+        }
+       ],
+       "id": "poma",
+       "at": [
+        17,
+        12
+       ]
+      },
+      {
+       "name": "Andean Cacique",
+       "sprite": "c12_cacique",
+       "talk": [
+        {
+         "lines": [
+          "I am a cacique, a noble of my people. At the mines they hang one noble by his feet and whip another on a llama.",
+          "Many of our people leave their villages to escape the labor and the taxes. They work for Spanish landowners or go to the cities."
+         ],
+         "if": [
+          "!cacique_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "cacique_met"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "Our people learned the Spanish courts. We sue. Lawsuits are almost a way of life now."
+         ],
+         "if": [
+          "cacique_met"
+         ],
+         "do": {
+          "note": "Indian communities used the Spanish courts to defend their lands and rights, and litigation became almost a way of life."
+         }
+        }
+       ],
+       "id": "cacique",
+       "at": [
+        28,
+        13
+       ]
+      },
+      {
+       "name": "Mita Worker",
+       "sprite": "c12_mitayo",
+       "talk": [
+        {
+         "lines": [
+          "The mita is calling my village again. By 1572 it sends about 13,000 workers a year to Potosi.",
+          "Some go to the mercury mountain at Huancavelica. Mercury and silver together. They call it the great marriage of Peru."
+         ],
+         "if": [
+          "!mita_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "mita_met"
+          ],
+          "note": "By 1572 the mining mita in Peru sent about 13,000 workers a year to Potosi. Mercury from Huancavelica, used to refine the silver, made the \"great marriage of Peru.\""
+         }
+        },
+        {
+         "lines": [
+          "Coca leaves keep us going up there. The Spanish sell them to us."
+         ]
+        }
+       ],
+       "id": "draftee",
+       "at": [
+        25,
+        20
+       ]
+      },
+      {
+       "name": "Tupac Amaru II",
+       "sprite": "c12_tupac",
+       "talk": [
+        {
+         "lines": [
+          "The rift brings me from 1780. I am Jose Gabriel Condorcanqui, a mestizo. I claim descent from the Incas, so they call me Tupac Amaru.",
+          "More than 70,000 Indians, mestizos and even a few Creoles rise with me against the worst abuses of the colonial regime."
+         ],
+         "if": [
+          "!tupac_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "tupac_met"
+          ],
+          "note": "Tupac Amaru II, a mestizo who claimed Inca descent, led a great revolt in Peru from 1780. More than 70,000 joined. He was captured and executed, and the revolt smoldered until 1783."
+         }
+        },
+        {
+         "lines": [
+          "They will capture me and execute me. But the revolt will burn on until 1783.",
+          "It fails because the Creoles fear a real social upheaval more than they hate the government."
+         ]
+        }
+       ],
+       "showIf": [
+        "convoy_won"
+       ],
+       "id": "tupac",
+       "at": [
+        33,
+        19
+       ]
+      },
+      {
+       "name": "Creole Gentleman",
+       "sprite": "c12_creole",
+       "talk": [
+        {
+         "lines": [
+          "I was born here in Peru, so they call me a Creole. The best posts still go to peninsulares, men born in Spain.",
+          "My grandfather was a conqueror. Now the bureaucrats and merchants run things."
+         ],
+         "if": [
+          "!creole_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "creole_met"
+          ],
+          "note": "Peninsulares were people born in Spain. Creoles were whites born in the New World. By about 1570 bureaucrats, merchants and colonists replaced the generation of conquerors."
+         }
+        },
+        {
+         "lines": [
+          "We Creoles run the local economy, from our haciendas and mines. Still, the Europeans look down on anyone born here."
+         ]
+        }
+       ],
+       "id": "creole",
+       "at": [
+        14,
+        19
+       ]
+      },
+      {
+       "name": "Weaver",
+       "sprite": "c12_weaver",
+       "talk": [
+        {
+         "lines": [
+          "So many sheep in the valleys now. Their wool comes to little workshops like mine, where women weave common cloth.",
+          "We make what we need here. Only the luxuries come from Europe."
+         ],
+         "if": [
+          "!weaver_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "weaver_met"
+          ],
+          "note": "Sheep raising led to small textile sweatshops, where common cloth was made, usually by women. Spanish America became self-sufficient in basic foods and goods."
+         }
+        },
+        {
+         "lines": [
+          "Thread, cloth, and more thread."
+         ]
+        }
+       ],
+       "id": "weaver",
+       "at": [
+        6,
+        25
+       ]
+      }
+     ]
+    }
+   },
+   "mexico": {
+    "name": "Mexico City, 1521",
+    "sub": "Built on the ruins of Tenochtitlan",
+    "ambient": "leaves",
+    "birds": {
+     "sprite": "gull",
+     "n": 2
+    },
+    "walkers": [
+     {
+      "sprite": "c12_townsman",
+      "path": [
+       [
+        8,
+        16
+       ],
+       [
+        17,
+        16
+       ]
+      ],
+      "speed": 13,
+      "pause": 2600
+     }
+    ],
+    "scrolls": [
+     "In 1493 Columbus's second expedition set up a colony on Hispaniola. The Caribbean was a testing ground for 40 years before the conquest of Mexico.",
+     "By 1535 most of Central Mexico was under Spanish control. It became the core of the viceroyalty of New Spain.",
+     "From 1540 to 1542 Francisco Vazquez de Coronado searched for mythical cities of gold, as far as what is now Kansas."
+    ],
+    "exits": {
+     "1": {
+      "to": "cuzco",
+      "at": "1",
+      "step": [
+       1,
+       0
+      ],
+      "travel": "South by sea and up into the Andes...\n\nCuzco, 1589."
+     },
+     "2": {
+      "to": "havana",
+      "at": "2",
+      "if": [
+       "silk_got"
+      ],
+      "locked": "The road to the coast leads to the fleet. You have nothing to bring the fleet yet.",
+      "travel": "Down to the coast, and across the Gulf...\n\nHavana, Cuba. The fleets are gathering."
+     }
+    },
+    "map": [
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~::::::::::::::::::::::::::::::::::::",
+     "~~~~~~:*.....XXXXXXX,.......XXXXXXXXXXX.*:",
+     "~~~~~~:.Q....XXXXXXX,.XXXXXXXXXXXXXXXXXQ.:",
+     "~~~~~~:......XXXXXXX,.XXXXX.XXXXXXXXXXX..:",
+     "~~~~~~:......XXXXXXX,.XXXXX.XXXXXXXXXXX..:",
+     "~~~~~~:.......vvvvvvvvvvvv..XXXXXXXXXXX..:",
+     "~~~~~~:.......vvvvvvvvvvvv...............:",
+     "~~~~~~:.......vvvvvvvvvvvv...............:",
+     "~~~~~~:.......vvvvvvvvvvvv...........XXX.:",
+     "1======,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,:",
+     "1======,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,:",
+     "~~~~~~:............,,....................:",
+     "~~~~~~:............,,.............XXX....:",
+     "~~~~~~:.XNXXNXX....,,....................:",
+     "~~~~~~:.XXXXXXX....,,...............,,,,,2",
+     "~~~~~~:.XXXXXXX....,,....XXXXXXX....,,,,,2",
+     "~~~~~~:............,,....XXXXXXX.........:",
+     "~~~~~~:............,,....XXXXXXX.........:",
+     "~~~~~~:*Q..........,,..................Q.:",
+     "~~~~~~:::::::::::::,,:::::::::::::::::::::",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    ],
+    "c12": {
+     "grid": {
+      "at": [
+       17,
+       12
+      ]
+     },
+     "decor": [
+      [
+       "c12_church_new",
+       16,
+       9
+      ],
+      [
+       "c12_scaffold",
+       24,
+       9
+      ],
+      [
+       "c12_casa",
+       11,
+       20
+      ],
+      [
+       "c12_casa",
+       28,
+       22
+      ],
+      [
+       "c12_pyramid",
+       33,
+       10
+      ],
+      [
+       "c12_rubble",
+       27,
+       7
+      ],
+      [
+       "c12_rubble",
+       38,
+       13
+      ],
+      [
+       "c12_canoe",
+       3,
+       9
+      ],
+      [
+       "c12_canoe",
+       25,
+       26
+      ],
+      [
+       "c12_crates",
+       35,
+       17
+      ]
+     ],
+     "people": [
+      {
+       "name": "Aztec Poet",
+       "sprite": "c12_poet",
+       "talk": [
+        {
+         "lines": [
+          "This was Tenochtitlan, the great island city. In 1519 Cortes came with 600 men. Moctezuma II was captured and killed.",
+          "Disease, starvation and battle brought the city down in 1521. Now they build Mexico City on top of it. Hear our song.",
+          "We are crushed to the ground, we lie in ruins. There is nothing but grief and suffering, where once we saw beauty and valor."
+         ],
+         "if": [
+          "!poet_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "poet_met"
+          ],
+          "note": "In 1519 Hernan Cortes led 600 men to Mexico. With Indian allies he reached Tenochtitlan. Moctezuma II was captured and killed, and the city fell in 1521 to disease, starvation and battle."
+         }
+        },
+        {
+         "lines": [
+          "Where once we saw beauty and valor."
+         ]
+        }
+       ],
+       "id": "poet",
+       "at": [
+        31,
+        13
+       ]
+      },
+      {
+       "name": "Indian Ally",
+       "sprite": "c12_ally",
+       "talk": [
+        {
+         "lines": [
+          "The Aztecs ruled over my town. When the Spanish beat us in battle, we joined them against our old overlords.",
+          "Without us, a few hundred strangers could never have besieged this city."
+         ],
+         "if": [
+          "!ally_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "ally_met"
+          ],
+          "note": "Internal divisions helped the Spanish. Cortes won the support of peoples defeated in battle and of the Aztecs' traditional enemies, and with these Indian allies he besieged Tenochtitlan."
+         }
+        },
+        {
+         "lines": [
+          "Were we wise? Ask me again in twenty years."
+         ]
+        }
+       ],
+       "id": "ally",
+       "at": [
+        36,
+        15
+       ]
+      },
+      {
+       "name": "Town Planner",
+       "sprite": "c12_planner",
+       "talk": [
+        {
+         "lines": [
+          "Spanish towns here are not like the tangled old cities of Europe. We lay them out in a grid, like a checkerboard.",
+          "In the middle goes the central plaza. Around it, the town hall, the major church and the governor's palace.",
+          "The plan for Mexico City is still blank. Lay it out for me?"
+         ],
+         "if": [
+          "poet_met",
+          "!grid_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:grid"
+         }
+        },
+        {
+         "lines": [
+          "Talk to the people of this city first. The poet by the old temple knows what was here before."
+         ],
+         "if": [
+          "!poet_met"
+         ]
+        },
+        {
+         "lines": [
+          "A proper Spanish city, built on Roman models. Conquest means settlement now. Take this memory to your notary."
+         ],
+         "if": [
+          "grid_played",
+          "!grid_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "grid_won"
+          ],
+          "shards": 1,
+          "note": "Spanish American cities were usually laid out in a grid, with the town hall, the major church and the governor's palace on the central plaza."
+         }
+        },
+        {
+         "lines": [
+          "Every new town gets the same plan. By 1570 there are 192 Spanish cities and towns in the Americas."
+         ]
+        }
+       ],
+       "id": "planner",
+       "at": [
+        17,
+        13
+       ]
+      },
+      {
+       "name": "Old Captain of Cortes",
+       "sprite": "c12_conquistador",
+       "talk": [
+        {
+         "lines": [
+          "\"God in heaven, the king in Spain, and me here.\" That was my motto. Out here, a captain rules by force of will.",
+          "We signed on for shares of the loot. The crown took one-fifth of all treasure. If you brought a horse, double shares."
+         ],
+         "if": [
+          "!captain_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "captain_met"
+          ],
+          "note": "Conquerors signed up on a shares basis. The crown received one-fifth of all treasure, and men who brought horses or special skills got double shares."
+         }
+        },
+        {
+         "lines": [
+          "Horses, guns and steel against stone weapons. And disease was our silent ally."
+         ],
+         "if": [
+          "captain_met"
+         ],
+         "do": {
+          "note": "Spanish success came from horses, firearms and steel weapons, ruthless leadership, epidemic disease (a silent ally), and divisions inside the Indian empires."
+         }
+        }
+       ],
+       "id": "captain",
+       "at": [
+        9,
+        12
+       ]
+      },
+      {
+       "name": "Fray Bernardino de Sahagun",
+       "sprite": "c12_friar",
+       "talk": [
+        {
+         "lines": [
+          "I am a Franciscan. I learned Nahuatl, the Aztec language, and I am writing an encyclopedia of Aztec culture in two languages.",
+          "Other priests write histories and grammars of the native languages too. Mostly, it helps us convert people."
+         ],
+         "if": [
+          "!sahagun_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "sahagun_met"
+          ],
+          "note": "Franciscan friar Bernardino de Sahagun (1499-1590) became an expert in Nahuatl and wrote a bilingual encyclopedia of Aztec culture."
+         }
+        },
+        {
+         "lines": [
+          "Answer me a question about cause and effect, as my elders do for me."
+         ],
+         "if": [
+          "sahagun_met",
+          "!sahagun_quiz"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "cause",
+          "count": 1,
+          "win": {
+           "lines": [
+            "A careful mind. Here, this was tucked into my notebook."
+           ],
+           "do": {
+            "set": [
+             "sahagun_quiz"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Not quite. Think about it, and come back."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Not every churchman agrees with me. In Yucatan, Bishop Diego de Landa burned the ancient Maya books."
+         ]
+        }
+       ],
+       "id": "sahagun",
+       "at": [
+        23,
+        17
+       ]
+      },
+      {
+       "name": "Nahua Mother",
+       "sprite": "c12_mother",
+       "talk": [
+        {
+         "lines": [
+          "Smallpox, influenza, measles. We never knew these sicknesses, and our bodies had no defense.",
+          "Central Mexico had perhaps 25 million people in 1519. By 1580 there will be fewer than 2 million.",
+          "Now their cattle, sheep and horses graze where our villages stood."
+         ],
+         "if": [
+          "!mother_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "mother_met"
+          ],
+          "note": "War, destruction and above all disease cut Central Mexico's population from about 25 million in 1519 to under 2 million in 1580. European livestock spread over the emptied land."
+         }
+        },
+        {
+         "lines": [
+          "In Peru it is the same. Ten million people there will fall to a million and a half between 1530 and 1590."
+         ]
+        }
+       ],
+       "id": "mother",
+       "at": [
+        14,
+        22
+       ]
+      },
+      {
+       "name": "Manila Galleon Merchant",
+       "sprite": "c12_manila",
+       "talk": [
+        {
+         "lines": [
+          "Two great galleons a year cross from Manila in the Philippines to Mexico. Chinese silks, porcelain, lacquer!",
+          "From here they go on with the silver, in the convoy to Spain. Will you carry this bale of silk to the fleet at Havana?"
+         ],
+         "if": [
+          "grid_won",
+          "!silk_got"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "silk_got"
+          ],
+          "note": "Two great galleons a year sailed from Manila in the Philippines to Mexico with Chinese silks, porcelain and lacquer. These goods then went on the convoy to Spain with the American silver."
+         }
+        },
+        {
+         "lines": [
+          "Silk from China, silver from Mexico. All the world meets in this market."
+         ],
+         "if": [
+          "!grid_won"
+         ]
+        },
+        {
+         "lines": [
+          "Take it to the admiral of the fleet in Havana. The road east leads to the coast."
+         ],
+         "if": [
+          "silk_got",
+          "!goods_loaded"
+         ]
+        },
+        {
+         "lines": [
+          "Safe aboard? Good. My partners in the merchant guild will be pleased."
+         ]
+        }
+       ],
+       "id": "manila",
+       "at": [
+        34,
+        18
+       ]
+      },
+      {
+       "name": "Sor Juana Ines de la Cruz",
+       "sprite": "c12_sorjuana",
+       "talk": [
+        {
+         "lines": [
+          "The rift has pulled me from the 1600s. I am a nun, a poet, a musician. They welcome me at the court of the viceroy.",
+          "Here, a woman who writes is rare. Some day my superiors will make me give up my library."
+         ],
+         "if": [
+          "!juana_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "juana_met"
+          ],
+          "note": "Sor Juana Ines de la Cruz (1651-1695) was a Mexican nun, poet and musician welcomed at the viceroy's court. She later gave up her library at her superiors' urging."
+         }
+        },
+        {
+         "lines": [
+          "Schools in Mexico City and Lima opened in the 1550s. More than 70 universities will follow."
+         ]
+        }
+       ],
+       "id": "sorjuana",
+       "at": [
+        26,
+        12
+       ]
+      },
+      {
+       "name": "Mestiza Shopkeeper",
+       "sprite": "c12_mestiza",
+       "talk": [
+        {
+         "lines": [
+          "My father was Spanish and my mother Indian, so I am a mestiza. Many of us are mixed now.",
+          "People are ranked by birth and color. They call it the sociedad de castas."
+         ],
+         "if": [
+          "!castas_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "castas_met"
+          ],
+          "note": "Mestizos were people of mixed European and Indian ancestry. Society was ranked by birth and color in a system called the sociedad de castas."
+         }
+        },
+        {
+         "lines": [
+          "The castas grow every year. One day there may be as many of us as anyone."
+         ]
+        }
+       ],
+       "id": "castas",
+       "at": [
+        33,
+        21
+       ]
+      }
+     ]
+    }
+   },
+   "havana": {
+    "name": "Havana, Cuba",
+    "sub": "Where the treasure fleets meet",
+    "birds": {
+     "sprite": "gull",
+     "n": 3
+    },
+    "walkers": [
+     {
+      "sprite": "c12_docker",
+      "path": [
+       [
+        3,
+        8
+       ],
+       [
+        13,
+        8
+       ]
+      ],
+      "speed": 15,
+      "pause": 2200
+     }
+    ],
+    "scrolls": [
+     "Almost all trade from Spain to America passed through Seville, and after 1710 through the nearby port of Cadiz.",
+     "At no time did American treasure make up more than one-fourth of the Spanish crown's income."
+    ],
+    "exits": {
+     "2": {
+      "to": "mexico",
+      "at": "2",
+      "step": [
+       0,
+       -1
+      ],
+      "travel": "West across the Gulf...\n\nMexico."
+     },
+     "3": {
+      "to": "spain",
+      "at": "3",
+      "step": [
+       0,
+       -1
+      ],
+      "if": [
+       "convoy_won"
+      ],
+      "locked": "Ships only cross to Spain with the convoy. Talk to the admiral.",
+      "travel": "Across the Atlantic with the convoy...\n\nSeville, Spain."
+     }
+    },
+    "map": [
+     "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ",
+     "Q...........Q............Q.........Q..*Q",
+     "Q......................................Q",
+     "Q_____________XXXXXXXXX________________Q",
+     "Q___XXXXXXX___XXXXXXXXX__XXXXXXX_______Q",
+     "Q___XXXXXXX___XXXXXXXXX__XXXXXXX_______Q",
+     "Q___XXXXXXX___XXXXXXXXX__XXXXXXX_______Q",
+     "Q______________________________________Q",
+     "Q______________________________________Q",
+     "Q______________________________________Q",
+     "Q_____________________________XXXXXXXXXQ",
+     "Q______________________XXX____XXXXXXXXXQ",
+     "Q________XXX_______@__________XXXXXXXXXQ",
+     "Q_____________________________XXXXXXXXXQ",
+     "Q*____________X_______________XXXXXXXXXQ",
+     "Q______________________________________Q",
+     "~EEvvvEEEEEEEEEEEvvvvvEEEEvvvEEEEEEEEEE~",
+     "~~~vvv~~~~~~~~~~~~~~~~~~~~vvv~~~~~~~~~~~",
+     "~~~vvv~~~~~~~~~~~~~~~~~~~~vvv~~~~~~~~~~~",
+     "~~~vvv~~~XXXXXXXXX~~~~~~~~vvv~~~~~~~~~~~",
+     "~~~vvv~~~XXXXXXXXXXXXXXXXXXvv~~~~~~~~~~~",
+     "~~~vvv~~~XXXXXXXXXXXXXXXXXXvv~~~~~~~~~~~",
+     "~~~vvv~~~XXXXXXXXXXXXXXXXXXvv~~~~~~~~~~~",
+     "~~~vvv~~~XXXXXXXXXXXXXXXXXXvv~~~~~~~~~~~",
+     "~~~v22~~~XXXXXXXXXXXXXXXXXX33~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~XXXXXXXXX~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    ],
+    "c12": {
+     "galleons": true,
+     "decor": [
+      [
+       "c12_casa",
+       7,
+       6
+      ],
+      [
+       "c12_counting",
+       18,
+       6
+      ],
+      [
+       "c12_casa",
+       28,
+       6
+      ],
+      [
+       "c12_fort",
+       34,
+       14
+      ],
+      [
+       "c12_galleon",
+       13,
+       24
+      ],
+      [
+       "c12_galleon2",
+       22,
+       25
+      ],
+      [
+       "c12_crates",
+       10,
+       12
+      ],
+      [
+       "c12_crates",
+       24,
+       11
+      ],
+      [
+       "c12_barrels",
+       14,
+       14
+      ],
+      [
+       "c12_cannon",
+       30,
+       14
+      ]
+     ],
+     "people": [
+      {
+       "name": "Admiral of the Fleet",
+       "sprite": "c12_admiral",
+       "talk": [
+        {
+         "lines": [
+          "Two fleets sail from Spain each year. They trade for silver, then meet here at Havana and sail home together. A convoy.",
+          "You carry silk from the Manila galleons? Good. Bring it aboard, and we sail."
+         ],
+         "if": [
+          "silk_got",
+          "!goods_loaded"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "goods_loaded"
+          ],
+          "note": "To beat foreign rivals and pirates, Spain used a convoy system. Two fleets sailed each year from Spain, traded for precious metals, and met at Havana before sailing home."
+         }
+        },
+        {
+         "lines": [
+          "Two fleets meet here every year. Come back when you have cargo for us."
+         ],
+         "if": [
+          "!silk_got"
+         ]
+        },
+        {
+         "lines": [
+          "Silk is stowed, silver is stowed. Take the helm and keep the convoy together all the way to Spain."
+         ],
+         "if": [
+          "goods_loaded",
+          "!convoy_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:convoy"
+         }
+        },
+        {
+         "lines": [
+          "Home safe, every galleon! Spain will have its silver. Take this memory back with you."
+         ],
+         "if": [
+          "convoy_played",
+          "!convoy_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "convoy_won"
+          ],
+          "shards": 1,
+          "note": "The convoys were cumbersome but worked. Pirates sometimes took single ships and storms sank others, but only one whole fleet was ever lost, to the Dutch in 1627."
+         }
+        },
+        {
+         "lines": [
+          "Test me on the dates, sailor. A good officer knows his history."
+         ],
+         "if": [
+          "convoy_won",
+          "!admiral_quiz"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "timeline",
+          "count": 1,
+          "win": {
+           "lines": [
+            "You would make a fine navigator. Take this."
+           ],
+           "do": {
+            "set": [
+             "admiral_quiz"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Wrong. Study your dates and come back."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "The galleons are big and heavily armed. They carry the silver that belongs to the crown."
+         ]
+        }
+       ],
+       "id": "admiral",
+       "at": [
+        19,
+        15
+       ]
+      },
+      {
+       "name": "Harbor Master",
+       "sprite": "c12_harbormaster",
+       "talk": [
+        {
+         "lines": [
+          "Havana and Cartagena are heavily fortified ports. They shelter the treasure ships.",
+          "Coast guard fleets clear the waters of raiders before the convoy sails."
+         ],
+         "if": [
+          "!harbor_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "harbor_met"
+          ],
+          "note": "Heavily fortified Caribbean ports such as Havana and Cartagena sheltered the treasure ships, while coast guard fleets cleared the waters of raiders."
+         }
+        },
+        {
+         "lines": [
+          "The west pier goes back to New Spain. The east pier is the way home to Spain, once the convoy sails."
+         ]
+        }
+       ],
+       "id": "harbor",
+       "at": [
+        8,
+        14
+       ]
+      },
+      {
+       "name": "Smuggler",
+       "sprite": "c12_smuggler",
+       "talk": [
+        {
+         "lines": [
+          "Shh. Only Spaniards may trade with the colonies, and only through Seville. The prices stay high.",
+          "So the colonists buy from foreigners on the quiet. Contraband. Everyone does it."
+         ],
+         "if": [
+          "!smuggler_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "smuggler_met"
+          ],
+          "note": "Spain allowed only Spaniards to trade with America, through Seville. Colonists wanted more freedom to trade, and contraband with foreigners flourished."
+         }
+        },
+        {
+         "lines": [
+          "You saw nothing."
+         ]
+        }
+       ],
+       "id": "smuggler",
+       "at": [
+        37,
+        3
+       ]
+      },
+      {
+       "name": "Old Sailor",
+       "sprite": "c12_sailor",
+       "talk": [
+        {
+         "lines": [
+          "Pirates pick off a ship now and then, and storms take others. But a whole fleet? Only once.",
+          "It was 1627. The Dutch took the whole treasure fleet. I was lucky to be on the beach that year."
+         ],
+         "if": [
+          "!oldsailor_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "oldsailor_met"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "Stay close to the convoy. Alone, you are a prize."
+         ]
+        }
+       ],
+       "id": "oldsailor",
+       "at": [
+        29,
+        11
+       ]
+      },
+      {
+       "name": "Bourbon Official",
+       "sprite": "c12_bourbon",
+       "talk": [
+        {
+         "lines": [
+          "The rift carries me from 1778. Under King Charles III we are reforming the empire.",
+          "The old convoys ended in the 1730s. This year, new ports in Spain and America open for trade."
+         ],
+         "if": [
+          "!reformer_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "reformer_met"
+          ],
+          "note": "The Bourbon reforms of Charles III (r. 1759-1788) changed colonial trade. The convoy system was abandoned, and in 1778 new ports in Spain and America were opened."
+         }
+        },
+        {
+         "lines": [
+          "When the English held Havana in 1762, Cuban trade boomed. Madrid noticed."
+         ]
+        }
+       ],
+       "showIf": [
+        "convoy_won"
+       ],
+       "id": "reformer",
+       "at": [
+        2,
+        9
+       ]
+      },
+      {
+       "name": "Sailor from Cartagena",
+       "sprite": "c12_sailor2",
+       "talk": [
+        {
+         "lines": [
+          "I came up from Cartagena with the silver from the south. Cartagena is a fortress port too, like Havana."
+         ],
+         "if": [
+          "!cartagena_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "cartagena_met"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "Silver from Peru, silver from Mexico. All of it meets here."
+         ]
+        }
+       ],
+       "id": "cartagena",
+       "at": [
+        16,
+        9
+       ]
+      },
+      {
+       "name": "Fort Soldier",
+       "sprite": "c12_soldier",
+       "talk": [
+        {
+         "lines": [
+          "Other Europeans look at the Indies trade with envy. Pirates too. That is why these walls are so thick."
+         ],
+         "if": [
+          "!guard_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "guard_met"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "All quiet on the wall today."
+         ]
+        }
+       ],
+       "id": "guard",
+       "at": [
+        33,
+        4
+       ]
+      },
+      {
+       "name": "Guild Merchant",
+       "sprite": "c12_guildman",
+       "talk": [
+        {
+         "lines": [
+          "I belong to the consulado, the merchant guild of Seville. We have branches in Mexico City and Lima.",
+          "We control the goods sent to America and handle much of the silver that comes back. And we keep prices high."
+         ],
+         "if": [
+          "!guild_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "guild_met"
+          ],
+          "note": "The consulado, a merchant guild in Seville with branches in Mexico City and Lima, controlled goods shipped to America and kept prices high in the colonies."
+         }
+        },
+        {
+         "lines": [
+          "Business is business."
+         ]
+        }
+       ],
+       "id": "merchant",
+       "at": [
+        23,
+        9
+       ]
+      }
+     ]
+    }
+   },
+   "spain": {
+    "name": "Seville and Valladolid",
+    "sub": "Spain, the heart of the empire",
+    "birds": {
+     "sprite": "gull",
+     "n": 1
+    },
+    "scrolls": [
+     "By the Treaty of Tordesillas in 1494, Castile and Portugal divided the world. Portugal's side came to include Brazil.",
+     "The king ruled through the Council of the Indies in Spain. Viceroys in Mexico City and Lima ruled in his name, with royal courts called audiencias."
+    ],
+    "exits": {
+     "3": {
+      "to": "havana",
+      "at": "3",
+      "step": [
+       0,
+       -1
+      ],
+      "travel": "West across the Atlantic with the next fleet...\n\nHavana."
+     },
+     "4": {
+      "to": "brazil",
+      "at": "4",
+      "step": [
+       0,
+       -1
+      ],
+      "if": [
+       "debate_won"
+      ],
+      "locked": "The debate at Valladolid is about to start. Stay for it.",
+      "travel": "West to Lisbon, and across the Atlantic...\n\nThe rift drops you in Brazil, about 1700."
+     }
+    },
+    "map": [
+     "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+     "C........................................C",
+     "C*.......................................C",
+     "C........................................C",
+     "C_________________________...............C",
+     "C__XXXXXXXXXXX____________.XXXXXXXXXXXXX.C",
+     "C__XXXXXXXXXXX___XXXXXXX__.XXXXXXXXXXXXX.C",
+     "C__XXXXXXXXXXX___XXXXXXX__.XXXXXXXXXXXXX.C",
+     "C__XXXXXXXXXXX___XXXXXXX__.XXXXXXXXXXXXX.C",
+     "C_________________________.XXXXXXXXXXXXX.C",
+     "C_________________________...............C",
+     "C_________________________.CvvvvvvvvvvvC.C",
+     "C_________________________..vvvvvvvvvvv..C",
+     "C_________________________..vvvvvvvvvvv..C",
+     "C_________________________..vvvvvvvvvvv..C",
+     "C_________________________..vvvvvvvvvvv..C",
+     "C_________________________..vvvvvvvvvvv..C",
+     "C__XXX____________________...............C",
+     "C____________________X____..J.........J..C",
+     "C_________________________...............C",
+     "~EEEEEEEvvvEEEEEEEEEEEEEE~,,,,,,,,,,,,,,,C",
+     "~~~~~~~~vvv~XXXXXXXXX~~~~~,,,,,,,,,,,,,,,C",
+     "~~~~~~~~vvv~XXXXXXXXX~~~~~___,,__________C",
+     "~~~~~~~~vvv~XXXXXXXXX~~~~~___,,__________C",
+     "~~~~~~~~vvv~XXXXXXXXX~~~~~___,,__________C",
+     "~~~~~~~~vvv~XXXXXXXXX~~~~~___,,__________C",
+     "~~~~~~~~v3v~XXXXXXXXX~~~~~___,,_________*C",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~___44__________C"
+    ],
+    "c12": {
+     "decor": [
+      [
+       "c12_galleon",
+       16,
+       26
+      ],
+      [
+       "c12_tradehouse",
+       8,
+       8
+      ],
+      [
+       "c12_casa",
+       20,
+       8
+      ],
+      [
+       "c12_crates",
+       4,
+       17
+      ],
+      [
+       "c12_barrels",
+       21,
+       18
+      ],
+      [
+       "c12_hall",
+       33,
+       9
+      ]
+     ],
+     "people": [
+      {
+       "name": "Board of Trade Official",
+       "sprite": "c12_board",
+       "talk": [
+        {
+         "lines": [
+          "The Board of Trade in Seville controls all commerce with America. We register every ship and passenger, keep the charts and collect the taxes.",
+          "The fleet is in from Havana? Then the silver must be registered. Let me count... done.",
+          "Most of this will not stay in Spain. It goes out again for the king's wars, his debts, and goods to send back to the Indies."
+         ],
+         "if": [
+          "convoy_won",
+          "!registered"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "registered"
+          ],
+          "note": "A Board of Trade in Seville controlled all commerce with America. It registered ships and passengers, kept charts and collected taxes. Probably less than half the silver stayed in Spain."
+         }
+        },
+        {
+         "lines": [
+          "Almost all trade with America passes through Seville. Come back when a fleet arrives."
+         ],
+         "if": [
+          "!convoy_won"
+         ]
+        },
+        {
+         "lines": [
+          "After 1710 the trade moves to the nearby port of Cadiz. But for now, everything comes through my office."
+         ]
+        }
+       ],
+       "id": "board",
+       "at": [
+        8,
+        10
+       ]
+      },
+      {
+       "name": "Dock Clerk",
+       "sprite": "c12_clerk",
+       "talk": [
+        {
+         "lines": [
+          "So much silver, and yet prices keep rising. First here in Spain, and then all over Western Europe."
+         ],
+         "if": [
+          "!clerk_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "clerk_met"
+          ],
+          "note": "American treasure contributed to a sharp rise in prices, a general inflation, first in Spain and then across Western Europe in the sixteenth century."
+         }
+        },
+        {
+         "lines": [
+          "Count, register, count again."
+         ]
+        }
+       ],
+       "id": "clerk",
+       "at": [
+        12,
+        18
+       ]
+      },
+      {
+       "name": "Bartolome de Las Casas",
+       "sprite": "c12_lascasas",
+       "talk": [
+        {
+         "lines": [
+          "I was a conqueror once, and an encomendero with Indians granted to me. Then I became a Dominican friar.",
+          "For years I have fought to protect the Indians from abuse. In 1550 the king stopped all new conquests and called this commission at Valladolid to judge.",
+          "Sepulveda says the conquest is just. Help me answer him."
+         ],
+         "if": [
+          "registered",
+          "!debate_played"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "lascasas_met"
+          ],
+          "mod": "game:debate",
+          "note": "Bartolome de Las Casas, a former conqueror and encomendero, became a Dominican friar and bishop of Chiapas. He defended the Indians and criticized Spanish brutality."
+         }
+        },
+        {
+         "lines": [
+          "The commission meets after the fleet business is done. Go to the Board of Trade in Seville first."
+         ],
+         "if": [
+          "!registered"
+         ]
+        },
+        {
+         "lines": [
+          "\"The Indians are our brothers, and Christ has given his life for them.\" Thank you, friend. Take this memory."
+         ],
+         "if": [
+          "debate_played",
+          "!debate_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "debate_won"
+          ],
+          "shards": 1,
+          "note": "At Valladolid in 1550 Las Casas argued that the Indians were rational people who had never harmed Christians, so conquest was unjust, and conversion must be peaceful."
+         }
+        },
+        {
+         "lines": [
+          "The results are mixed. His book is censored, but the conquests go on. Still, someone had to speak out."
+         ]
+        }
+       ],
+       "id": "lascasas",
+       "at": [
+        30,
+        13
+       ]
+      },
+      {
+       "name": "Juan Gines de Sepulveda",
+       "sprite": "c12_sepulveda",
+       "talk": [
+        {
+         "lines": [
+          "I am a scholar. My book of 1548 rests on Aristotle. The conquest is fully justified.",
+          "Some peoples were born to serve. That is all I will say to you."
+         ],
+         "if": [
+          "!sep_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "sep_met"
+          ],
+          "note": "In 1548 Juan Gines de Sepulveda, basing his arguments on Aristotle, wrote that the conquest was fully justified and that some peoples \"were born to serve.\""
+         }
+        },
+        {
+         "lines": [
+          "My book censored? Hmph. The conquests will continue anyway."
+         ],
+         "if": [
+          "debate_won"
+         ]
+        },
+        {
+         "lines": [
+          "Aristotle is clear on this."
+         ]
+        }
+       ],
+       "id": "sepulveda",
+       "at": [
+        36,
+        13
+       ]
+      },
+      {
+       "name": "Royal Judge",
+       "sprite": "c12_judge",
+       "talk": [
+        {
+         "lines": [
+          "The king wants to know if his conquests are legal and moral. Who are the Indians? May they be converted by force?",
+          "We hear both sides. Then we decide."
+         ],
+         "if": [
+          "!judge_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "judge_met"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "Spain cares about the law of its actions. Even if the conquerors often do not."
+         ]
+        }
+       ],
+       "id": "judge",
+       "at": [
+        33,
+        12
+       ]
+      },
+      {
+       "name": "Veteran of Granada",
+       "sprite": "c12_veteran",
+       "talk": [
+        {
+         "lines": [
+          "1492! I was there when Granada fell, the last Muslim kingdom in Spain. Ferdinand and Isabella rode in.",
+          "That same year Their Majesties backed a Genoese sailor named Columbus."
+         ],
+         "if": [
+          "!granada_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "granada_met"
+          ],
+          "note": "In 1492 Ferdinand and Isabella conquered Granada, the last Muslim kingdom in Iberia. The same year they backed the Genoese mariner Christopher Columbus."
+         }
+        },
+        {
+         "lines": [
+          "Spain was a frontier for centuries, Christians against Muslims. That made us who we are."
+         ]
+        }
+       ],
+       "id": "granada",
+       "at": [
+        15,
+        13
+       ]
+      },
+      {
+       "name": "Departing Family",
+       "sprite": "c12_exile",
+       "talk": [
+        {
+         "lines": [
+          "In 1492 the crown ordered the Jews of Spain to convert or leave. We are leaving.",
+          "As many as 200,000 people may go. It will badly disrupt the economy."
+         ],
+         "if": [
+          "!exile_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "exile_met"
+          ],
+          "note": "In 1492 Spain ordered Jews to convert or leave the country. As many as 200,000 people may have left, disrupting the economy."
+         }
+        },
+        {
+         "lines": [
+          "We will start again somewhere else."
+         ]
+        }
+       ],
+       "id": "exile",
+       "at": [
+        4,
+        13
+       ]
+      },
+      {
+       "name": "Sancho de Moncada",
+       "sprite": "c12_moncada",
+       "talk": [
+        {
+         "lines": [
+          "The rift brings me from 1619. Look at Spain! All that silver, and we are poor.",
+          "I have written it plainly. The poverty of Spain resulted from the discovery of the Indies."
+         ],
+         "if": [
+          "!moncada_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "moncada_met"
+          ],
+          "note": "In 1619 Sancho de Moncada wrote that \"the poverty of Spain resulted from the discovery of the Indies.\" Silver flowed out of Spain to pay for wars, debts and manufactured goods."
+         }
+        },
+        {
+         "lines": [
+          "Where in the world is everything? Tell me, and I will believe you understand this empire."
+         ],
+         "if": [
+          "moncada_met",
+          "!moncada_quiz"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "region",
+          "count": 1,
+          "win": {
+           "lines": [
+            "You know the map better than our ministers. Take this."
+           ],
+           "do": {
+            "set": [
+             "moncada_quiz"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "No. Look at the map again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Silver came in, and silver went out."
+         ]
+        }
+       ],
+       "id": "moncada",
+       "at": [
+        22,
+        12
+       ]
+      },
+      {
+       "name": "Spanish Settler",
+       "sprite": "c12_settler",
+       "talk": [
+        {
+         "lines": [
+          "I sail for the Indies next year. By now many Spanish women go too. Ines Suarez went with the conquerors of Chile!"
+         ],
+         "if": [
+          "!woman_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "woman_met"
+          ],
+          "note": "By the 1510s larger numbers of Spanish women emigrated. A few, like Ines Suarez, the heroine of the conquest of Chile, joined the expeditions."
+         }
+        },
+        {
+         "lines": [
+          "The road west goes to Lisbon. From there, ships sail to Brazil."
+         ]
+        }
+       ],
+       "id": "woman",
+       "at": [
+        35,
+        23
+       ]
+      }
+     ]
+    }
+   },
+   "brazil": {
+    "name": "Brazil, about 1700",
+    "sub": "Sugar on the coast, gold in Minas Gerais",
+    "ambient": "leaves",
+    "birds": {
+     "sprite": "gull",
+     "n": 2
+    },
+    "walkers": [
+     {
+      "sprite": "c12_carrier",
+      "path": [
+       [
+        18,
+        20
+       ],
+       [
+        30,
+        20
+       ]
+      ],
+      "speed": 11,
+      "pause": 2800
+     }
+    ],
+    "scrolls": [
+     "From 1580 to 1640 the Habsburg kings of Spain also ruled Portugal and its empire.",
+     "Rio de Janeiro, the port closest to the mines, grew in size and became the capital of Brazil in 1763.",
+     "By 1600 Brazil had about 100,000 people: 30,000 Europeans, black slaves, and the rest Native Americans and people of mixed origin."
+    ],
+    "items": {
+     "+": {
+      "sprite": "c12_gold",
+      "if": [
+       "paulista_met"
+      ],
+      "name": "Gold",
+      "text": "A flake of gold from the washings.",
+      "do": {
+       "add": {
+        "gold": 1
+       }
+      }
+     }
+    },
+    "exits": {
+     "4": {
+      "to": "spain",
+      "at": "4",
+      "step": [
+       0,
+       -1
+      ],
+      "travel": "Back across the Atlantic...\n\nSpain."
+     },
+     "5": {
+      "to": "cuzco",
+      "at": "5",
+      "step": [
+       1,
+       0
+      ],
+      "travel": "West over the mountains...\n\nThe rift pulls you back to Cuzco, 1589."
+     }
+    },
+    "map": [
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMT",
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMT",
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMT",
+     "Mdddddddd......,,.......XXXXXXXXX*MMMMMMMT",
+     "M5,,,,,,,,,,,,,,,.......XXXXXXXXX.XXXXXXXT",
+     "M5,,,,,,,,,,,,,,,.......XXXXXXXXX.XXXXXXXT",
+     "Mdddddddd......,,.......XXXXXXXXX.XXXXXXXT",
+     "Mdddddddd......,,........................T",
+     "M::::::::+:::::,,:::::::::+::::..........T",
+     "M~~~~~~~~~~~~~=,,~~~~~~~~~~~~~~K.........T",
+     "M~~~~~~~~~~~~~=,,~~~~~~~~~~~~~~K.........T",
+     "M:::+:::::::+::,,::::+:::::::+:..........T",
+     "M..............,,........XXXXXXXXX.......T",
+     "M....T.........,,.......TXXXXXXXXX.XXX...T",
+     "M..............,,........XXXXXXXXX.......T",
+     "M..............,,........XXXXXXXXX.......T",
+     "M...XXXXXXXXXXX,,.......................TT",
+     "M...XXXXXXXXXXX,,........................T",
+     "M...XXXXXXXXXXX,,,,,,,,,,,,,,,,,,,,,,,,..T",
+     "M...XXXXXXXXXXX,,,,,,,,,,,,,,,,,,,,,,,,..T",
+     "M..............,,........................T",
+     "M..............,,........................T",
+     "M..............,,.....X...............XXXT",
+     "M..............,,........................T",
+     "M*.............,,..*.....................T",
+     "::::::::::::::::::::::::::::::::::::vvv:::",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~vvv~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~vvv~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~vvv~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~vvv~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~vvv~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~4~~~~"
+    ],
+    "c12": {
+     "cane": [
+      [
+       2,
+       14,
+       4,
+       4
+      ],
+      [
+       19,
+       13,
+       4,
+       3
+      ],
+      [
+       2,
+       22,
+       4,
+       2
+      ],
+      [
+       20,
+       20,
+       9,
+       1
+      ]
+     ],
+     "decor": [
+      [
+       "c12_church_gold",
+       28,
+       6
+      ],
+      [
+       "c12_casa",
+       37,
+       6
+      ],
+      [
+       "c12_mill",
+       9,
+       19
+      ],
+      [
+       "c12_church_coast",
+       29,
+       15
+      ],
+      [
+       "c12_dyewood",
+       39,
+       22
+      ],
+      [
+       "c12_dyewood",
+       36,
+       13
+      ],
+      [
+       "c12_sugarloaf",
+       22,
+       22
+      ]
+     ],
+     "people": [
+      {
+       "name": "Paulista",
+       "sprite": "c12_paulista",
+       "talk": [
+        {
+         "lines": [
+          "We Paulistas are backwoodsmen from Sao Paulo. All through this century we have explored the interior, capturing Indians and hunting for metal.",
+          "In 1695, gold! Here in the mountains. They call it Minas Gerais, the General Mines.",
+          "Go down to the stream. Wash out five flakes of gold. Then the government will want its tax."
+         ],
+         "if": [
+          "!paulista_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "paulista_met"
+          ],
+          "note": "Paulistas, backwoodsmen from Sao Paulo, explored the interior, captured Indians and searched for metals. In 1695 they struck gold in Minas Gerais, the \"General Mines.\""
+         }
+        },
+        {
+         "lines": [
+          "Gold! Now take it to the tax house in Ouro Preto, by the new church."
+         ],
+         "if": [
+          "gold>=5",
+          "!gold_taxed"
+         ]
+        },
+        {
+         "lines": [
+          "Five flakes. The stream runs right below us."
+         ],
+         "if": [
+          "paulista_met"
+         ]
+        },
+        {
+         "lines": [
+          "People leave the coast and the sugar fields to come here. About 5,000 more come from Portugal every year."
+         ]
+        }
+       ],
+       "id": "paulista",
+       "at": [
+        17,
+        6
+       ]
+      },
+      {
+       "name": "Royal Tax Collector",
+       "sprite": "c12_collector",
+       "talk": [
+        {
+         "lines": [
+          "Five flakes. The crown keeps a heavy hand on these wild camps. Here is the tax. And here is what is left for you.",
+          "Do not complain. The government means to control every grain of this gold.",
+          "Strange, this was in the scale pan. It glows."
+         ],
+         "if": [
+          "gold>=5",
+          "!gold_taxed"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "gold_taxed"
+          ],
+          "shards": 1,
+          "note": "The government, anxious to control the new wealth, used a heavy hand to collect taxes in Minas Gerais. From 1735 to 1760 Brazil was the greatest source of gold in the Western world."
+         }
+        },
+        {
+         "lines": [
+          "This is Ouro Preto, the center of government for the mines. Bring your gold here and pay the crown."
+         ],
+         "if": []
+        },
+        {
+         "lines": [
+          "Much of this gold goes to Portugal, and from Portugal to England to pay for manufactured goods."
+         ]
+        }
+       ],
+       "id": "collector",
+       "at": [
+        35,
+        7
+       ]
+      },
+      {
+       "name": "Tiradentes",
+       "sprite": "c12_tiradentes",
+       "talk": [
+        {
+         "lines": [
+          "The rift brings me from 1788. Now the government wants all the back taxes from the mines, at once.",
+          "A few officials, thinkers and miners are planning an uprising for independence. I am one of them. A militia officer.",
+          "They call me Tiradentes. If we are discovered, they will hang me."
+         ],
+         "if": [
+          "gold_taxed",
+          "!plot_heard"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "plot_heard"
+          ],
+          "shards": 1,
+          "note": "In 1788 a government attempt to collect back taxes in Minas Gerais led to a plot for independence. It was discovered, and the militia officer nicknamed Tiradentes was hanged."
+         }
+        },
+        {
+         "lines": [
+          "Shh. Later. Pay your taxes like a loyal subject, for now."
+         ],
+         "if": [
+          "!gold_taxed"
+         ]
+        },
+        {
+         "lines": [
+          "Take this memory of it. Someone should remember what we tried."
+         ]
+        }
+       ],
+       "id": "tiradentes",
+       "at": [
+        23,
+        5
+       ]
+      },
+      {
+       "name": "Church Builder",
+       "sprite": "c12_artist",
+       "talk": [
+        {
+         "lines": [
+          "Gold pays for churches here. And churches need architects, artists and composers. There is work for all of us."
+         ],
+         "if": [
+          "!artist_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "artist_met"
+          ],
+          "note": "In Minas Gerais local gold wealth paid for churches, which in turn supported architects, artists and composers."
+         }
+        },
+        {
+         "lines": [
+          "See the gold on that altar? It came out of that stream."
+         ]
+        }
+       ],
+       "id": "artist",
+       "at": [
+        26,
+        7
+       ]
+      },
+      {
+       "name": "Enslaved Miner",
+       "sprite": "c12_miner",
+       "talk": [
+        {
+         "lines": [
+          "I wash gold all day for my owner. In the mines, as in the cane fields, slaves do the work.",
+          "By 1775 more than half the people of these mountains will be slaves."
+         ],
+         "if": [
+          "!miner_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "miner_met"
+          ],
+          "note": "Slaves provided the labor in the gold mines, as on the plantations. By 1775 Minas Gerais had over 150,000 slaves out of a total population of 300,000."
+         }
+        },
+        {
+         "lines": [
+          "The water is cold. The work is long."
+         ]
+        }
+       ],
+       "id": "miner",
+       "at": [
+        7,
+        12
+       ]
+      },
+      {
+       "name": "Jesuit Father",
+       "sprite": "c12_jesuit",
+       "talk": [
+        {
+         "lines": [
+          "In 1549 the king sent a governor general to make Salvador the royal capital. We Jesuits came with him.",
+          "Portugal claimed this land in 1500, when Pedro Alvares Cabral, sailing to India, landed here."
+         ],
+         "if": [
+          "!jesuit_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "jesuit_met"
+          ],
+          "note": "In 1500 Pedro Alvares Cabral, on his way to India, made a landing in Brazil. In 1549 the Portuguese king sent a governor general to make Salvador the royal capital, and the first Jesuits arrived."
+         }
+        },
+        {
+         "lines": [
+          "Here is a puzzle for you, about cause and effect in this colony."
+         ],
+         "if": [
+          "jesuit_met",
+          "!jesuit_quiz"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "cause",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Well reasoned. Take this, with my blessing."
+           ],
+           "do": {
+            "set": [
+             "jesuit_quiz"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Think again, and come back to me."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Pombal will drive us out of the Portuguese empire in 1759. Spain will do the same in 1767. But not yet."
+         ]
+        }
+       ],
+       "id": "jesuit",
+       "at": [
+        29,
+        17
+       ]
+      },
+      {
+       "name": "Enslaved Mill Worker",
+       "sprite": "c12_millworker",
+       "talk": [
+        {
+         "lines": [
+          "Sugar cane must be processed right here in the field. We cut it, press it in the big mill, then boil the juice until it crystallizes.",
+          "About 7,000 Africans are brought to Brazil every year to do this work. By the end of this century, about half of Brazil will be enslaved."
+         ],
+         "if": [
+          "!mill_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "mill_met"
+          ],
+          "note": "Brazilian sugar was cut, pressed in large mills and heated to crystallize. About 7,000 slaves a year came from Africa in the 1600s, and by 1700 about half of Brazil's people were slaves."
+         }
+        },
+        {
+         "lines": [
+          "The mill never stops in the harvest season. Neither do we."
+         ]
+        }
+       ],
+       "id": "millworker",
+       "at": [
+        13,
+        21
+       ]
+      },
+      {
+       "name": "Sugar Planter",
+       "sprite": "c12_planter",
+       "talk": [
+        {
+         "lines": [
+          "About 150 sugar plantations line this coast, and the number will double by 1630. Brazil is the world's leading sugar producer.",
+          "Mills cost a fortune, and the work needs many hands."
+         ],
+         "if": [
+          "!planter_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "planter_met"
+          ],
+          "note": "Around 1600 the Brazilian coast had roughly 150 sugar plantations, a number that doubled by 1630. Brazil was the world's leading sugar producer."
+         }
+        },
+        {
+         "lines": [
+          "The Dutch hold the northeast from 1630 to 1654. After that, they plant sugar in the Caribbean, and we lose our lead."
+         ]
+        }
+       ],
+       "id": "planter",
+       "at": [
+        5,
+        21
+       ]
+      },
+      {
+       "name": "Dyewood Trader",
+       "sprite": "c12_dyewood_man",
+       "talk": [
+        {
+         "lines": [
+          "At first Portugal cared about only one thing here: these dyewood trees. The crown gave merchants licenses to cut them.",
+          "Then in 1532 the king split the coast into captaincies, granted to nobles to settle."
+         ],
+         "if": [
+          "!cutter_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "cutter_met"
+          ],
+          "note": "At first Portugal was interested in Brazil's dyewood trees. In 1532 the crown divided the coast into captaincies, granted to Portuguese nobles to colonize."
+         }
+        },
+        {
+         "lines": [
+          "The red dye sells well in Europe."
+         ]
+        }
+       ],
+       "id": "cutter",
+       "at": [
+        38,
+        23
+       ]
+      },
+      {
+       "name": "Portuguese Sailor",
+       "sprite": "c12_sailor3",
+       "talk": [
+        {
+         "lines": [
+          "The pier leads back across the ocean to Spain. The hill road west runs over the mountains, back toward Peru."
+         ],
+         "if": [
+          "!bsailor_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "bsailor_met"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "No universities here, no printing press. Brazil is a land for sugar and gold."
+         ]
+        }
+       ],
+       "id": "sailor",
+       "at": [
+        35,
+        24
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}
