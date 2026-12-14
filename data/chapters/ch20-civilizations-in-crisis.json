@@ -649,7 +649,7 @@
       "done": "arms_won"
      },
      {
-      "text": "Learn the plan from the agent",
+      "text": "Drill the secret army in secret",
       "done": "kettles_played"
      },
      {
@@ -676,7 +676,7 @@
       "done": "tracts_won"
      },
      {
-      "text": "Pass the editor's test",
+      "text": "Prop up the cracking palace",
       "done": "reforms_played"
      },
      {
@@ -753,7 +753,7 @@
       "done": "chests_won"
      },
      {
-      "text": "Go on the river with the pilot",
+      "text": "Keep the river watch with the pilot",
       "done": "opium_played"
      },
      {
@@ -825,18 +825,18 @@
      }
     },
     "map": [
-     "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
-     "H__________________________________________H",
-     "H_*________________________________________H",
-     "H________________XXXXXXXXXXX_____________*_H",
+     "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+     "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+     "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+     "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
      "H____XXXXXXX___C_XXXXXXXXXXX_C_____________H",
-     "H____XXXXXXX_____XXXXXXXXXXX_______________H",
-     "H____XXXXXXX_____XXXXXXXXXXX_______________H",
-     "H____XXXXXXX______mmmmmmmmm________________H",
+     "H_*__XXXXXXX_____XXXXXXXXXXX_____________*_H",
+     "H____XXXXXXX_XXXXXXXXXXXXXXX___XXXXX_XXXXX_H",
+     "H____XXXXXXX_XXXXXmmmmmmmmm____XXXXX_XXXXX_H",
      "H____XXX&XXX______mmmmmmmmm________________H",
      "H_________________mmmmmmmmm____N___N___N___H",
      "H__C_________C____mmmm@mmmm___aaaaaaaaaaa__H",
-     "H_________________mmmmmmmmm___aaaaaaaaaaa__H",
+     "HHHHH___HHHHHHHHHHHHmmmmmHHHHHHHHaaaHHHHa_HH",
      "H,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,H",
      "H,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
      "H,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
@@ -897,6 +897,21 @@
        "c20_crates",
        5,
        24
+      ],
+      [
+       "c20_home0",
+       15,
+       7
+      ],
+      [
+       "c20_home0",
+       33,
+       7
+      ],
+      [
+       "c20_home0",
+       39,
+       7
       ]
      ],
      "people": [
@@ -1050,7 +1065,7 @@
         {
          "lines": [
           "The sultan has ordered us to stir the Janissaries into a mutiny. They will rush out with no plan and run straight into his new army.",
-          "Can you put the plan in order? And the story of how the empire came to this?"
+          "His men must drill in secret first. Keep them at it, but never while a Janissary is looking."
          ],
          "if": [
           "arms_won",
@@ -1151,7 +1166,7 @@
        "id": "ayan",
        "at": [
         14,
-        11
+        10
        ]
       },
       {
@@ -1343,23 +1358,23 @@
      }
     },
     "map": [
-     "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
-     "H__________________________________________H",
-     "H_*________________________________________H",
+     "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+     "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+     "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+     "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
      "H________________XXXXXXXXX____XXXXXXXXX____H",
-     "H________________XXXXXXXXX____XXXXXXXXX____H",
-     "H___XXXXXXX__X_____________X__XXXXXXXXX____H",
+     "H_*_XXXXXXX__X_____________X__XXXXXXXXX____H",
      "H___XXXXXXX___________________XXXXXXXXX____H",
-     "H___XXXXXXX________________________________H",
-     "H__________________________________________H",
-     "H_C_________C___C___________C____________X_H",
+     "H___XXXXXXX___________________________XXXXXH",
+     "H_______________XXXXX_________________XXXXXH",
+     "H_C_________C___XXXXX_______C____________X_H",
      "H__________________________________________H",
      "H__________________________________________H",
      "H,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,H",
      "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
      "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
      "H,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,H",
-     "H__________________________________________H",
+     "HHHHHH___HHHHHHHHHHH_____HHHHHHH___HHHHH__HH",
      "H_C________________________________________H",
      "H_____XXXXXXX_______________C_sssssssssss__H",
      "H_____XXXXXXX__C___XXXXXXX____sXXXXXXXXXs__H",
@@ -1425,6 +1440,16 @@
        "c20_barracks",
        35,
        21
+      ],
+      [
+       "c20_home1",
+       18,
+       9
+      ],
+      [
+       "c20_home0",
+       40,
+       8
       ]
      ],
      "people": [
@@ -1578,7 +1603,7 @@
         {
          "lines": [
           "Under Abdul Hamid I could not print freely. Now I can. So let me test you instead of the censor testing me.",
-          "The Tanzimat reformers, Abdul Hamid, or the Young Turks. Who did each of these things?"
+          "Think of the empire as a cracking palace. When trouble strikes, which reform would you prop it with?"
          ],
          "if": [
           "tracts_won",
@@ -1591,7 +1616,7 @@
         },
         {
          "lines": [
-          "Good. You read the news more closely than my readers. Tell the officer."
+          "It still stands. For now. Tell the officer."
          ],
          "if": [
           "reforms_played",
@@ -1775,7 +1800,7 @@
        "id": "weaver",
        "at": [
         4,
-        16
+        17
        ]
       },
       {
@@ -1872,18 +1897,18 @@
      }
     },
     "map": [
-     "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ",
-     "Q::::::::::::::::::::::::::::::::::~~~~~:::Q",
-     "Q::::::::::::::::::::::::::::::::::~~~~~:::Q",
-     "Q::XXXXXXXXXXXXX:::XXXXXXXXXXX:::::~~~~~:*:Q",
+     "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+     "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+     "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+     "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
      "Q::XXXXXXXXXXXXX:::XXXXXXXXXXX:t:::~~~~~:::Q",
-     "Q::XXXXXXXXXXXXX:::XXXXXXXXXXX:::::~~~~~:::Q",
-     "Q::::::::::::::::::XXXXXXXXXXX:::::~~~~~:Q:Q",
-     "Q::::::::::::::::::___________:::t:~~~~~:::Q",
+     "Q::XXXXXXXXXXXXX:::XXXXXXXXXXX:::::~~~~~:*:Q",
+     "Q::::::::::::XXXXX:XXXXXXXXXXX:::::~~~~~:Q:Q",
+     "Q::::::::::::XXXXX:___________:::t:~~~~~:::Q",
      "Q::::::::::::::::Q:___________:::::~~~~~:::Q",
-     "Q::::::::::::::::::__________F::Z::~~~~~:::Q",
-     "Q::::::::::::::::::___________:::::~~~~~:::Q",
-     "Q::::::::::::::::::::::::::::::::::~~~~~:::Q",
+     "Q:XXXXX::::::XXXXX:__________F::Z::~~~~~:::Q",
+     "Q:XXXXX::::::XXXXX:___________:::::~~~~~:::Q",
+     "QHHHHHH::::HHHHHHHHHHH:::::HHHH:::H~~~~~:::Q",
      "Q,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,~~~~~,,,Q",
      "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,vvvvv,,,p",
      "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,vvvvv,,,p",
@@ -2059,6 +2084,21 @@
        "c20_nileboat",
        37,
        22
+      ],
+      [
+       "c20_home1",
+       15,
+       7
+      ],
+      [
+       "c20_home2",
+       4,
+       10
+      ],
+      [
+       "c20_home2",
+       15,
+       10
       ]
      ],
      "people": [
@@ -2515,14 +2555,14 @@
      }
     },
     "map": [
-     "KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK",
-     "KddddddddddddddddddddddddddddddddddddddddddK",
-     "Kd*ddddddddddddddddddddddddddddddddddddddddK",
-     "KddddddddddddddddddddddddddddddddddddddddddK",
+     "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+     "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+     "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+     "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
      "KdddddddddddtddddddddddddddddddddddddddddddK",
-     "KdddddtddddddddddddXXXXXXXddddddddtddddddddK",
-     "KddddddddddddddddddXXXXXXXdddddddddddddddddK",
-     "KddddddddtdddddddddXXXXXXXdddddddddddtdddddK",
+     "Kd*dddtddddddddddddXXXXXXXddddddddtddddddddK",
+     "KddddddddddddXXXXXdXXXXXXXdXXXXXdddddddddddK",
+     "KddddddddtdddXXXXXdXXXXXXXdXXXXXdddddtdddddK",
      "Kddddddddddddddddd\":::::::\"ddddddddddddddddK",
      "KdddtddddddddXXXdd:::::::::dddddtddddddddddK",
      "Kddddddddddddddddd:::::::::ddddddddddddtdddK",
@@ -2532,7 +2572,7 @@
      "x::::::::::::::::::::::::::::::::::::::::::p",
      "KddddddddddddddddddddddddddddddddddddddddddK",
      "KdddddddddddddddddddddddddddddddXXXXXXXddQdK",
-     "KdQdddXXXXXXXdddddddddddddddddddXXXXXXXddddK",
+     "KdQdddXXXXXHHHHdddHHHHddddddddddXXXXXXXddddK",
      "KdddddXXXXXXXdddddddddddddddddddXXXXXXXddddK",
      "KdddddXXXXXXXdddddddddddddddXXXddddddddddddK",
      "K::::::::::::::::::::::::::::::::::::::::::K",
@@ -2614,6 +2654,16 @@
        "c20_nileboat",
        36,
        28
+      ],
+      [
+       "c20_home2",
+       15,
+       7
+      ],
+      [
+       "c20_home2",
+       29,
+       7
       ]
      ],
      "people": [
@@ -2993,18 +3043,18 @@
      }
     },
     "map": [
-     "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
-     "B..........................................B",
-     "B.*........................................B",
-     "B..........................................B",
+     "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+     "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+     "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+     "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
      "B..T..........T..XXXXXXXXXXX..T..........T.B",
-     "B....XXXXXXX.....XXXXXXXXXXX.....XXXXXXX...B",
-     "B....XXXXXXX.....XXXXXXXXXXX.....XXXXXXX...B",
-     "B....XXXXXXX.....XXXXXXXXXXX.....XXXXXXX...B",
+     "B.*..XXXXXXX.....XXXXXXXXXXX.....XXXXXXX...B",
+     "B....XXXXXXX.XXXXXXXXXXXXXXXXXXXXXXXXXXX...B",
+     "B....XXXXXXX.XXXXXXXXXXXXXXXXXXXXXXXXXXX...B",
      "B................._________................B",
      "B................L_________L.............T.B",
      "B................._________................B",
-     "B................._________................B",
+     "BHHHHH...HHHHHHHHHHH_____HHHHHHHHHH...HHHHHB",
      "B,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,B",
      "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
      "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
@@ -3075,6 +3125,16 @@
        "c20_gunboat",
        33,
        28
+      ],
+      [
+       "c20_home3",
+       15,
+       7
+      ],
+      [
+       "c20_home3",
+       30,
+       7
       ]
      ],
      "people": [
@@ -3226,7 +3286,7 @@
         {
          "lines": [
           "I have steered every kind of ship past Canton. Come out on the water.",
-          "Catch only what fits the call. What China sold, what the British did, and what Commissioner Lin did."
+          "Stand watch for the commissioner. Seize the boats that carry opium. Tea, silk and porcelain may pass."
          ],
          "if": [
           "chests_won",
@@ -3239,7 +3299,7 @@
         },
         {
          "lines": [
-          "You can read the river. Go and tell the commissioner."
+          "A sharp watch. Go and tell the commissioner."
          ],
          "if": [
           "opium_played",
@@ -3511,18 +3571,18 @@
      }
     },
     "map": [
-     "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
-     "R__________________________________________R",
-     "R_*____________XXXXXXXXXXXXXXX_____________R",
-     "R______________XXXXXXXXXXXXXXX_____________R",
+     "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+     "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+     "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+     "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
      "R__T______T____XXXXXXXXXXXXXXX___XXXXXXXXX_R",
+     "R_*____________XXXXXXXXXXXXXXX___XXXXXXXXX_R",
      "R______________XXXXXXXXXXXXXXX___XXXXXXXXX_R",
-     "R______________XXXXXXXXXXXXXXX___XXXXXXXXX_R",
-     "R____________L_________________L_XXXXXXXXX_R",
-     "R__________________________________________R",
+     "R___XXXXX____L_________________L_XXXXXXXXX_R",
+     "R___XXXXX__________________________________R",
      "R__________________________________________R",
      "R________________________________________*_R",
-     "R__________________________________________R",
+     "RHHHH___HHHHHHHHHHH_______HHHHHHHHHH___HHHHR",
      "R,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R",
      "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R",
      "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R",
@@ -3536,8 +3596,8 @@
      "R_sssssssssssss________gGglllXXXXXXXXXllgg_R",
      "R_sssssssssssss________ggglllXXXXXXXXXllgg_R",
      "R_sssssssssssss________gggllllllllllllllgg_R",
-     "R______________________gggllllllllllllllgg_R",
-     "R__T___________________ggggggggggggggggggg_R",
+     "R_____________XXXXX____gggllllllllllllllgg_R",
+     "R__T__________XXXXX____ggggggggggggggggggg_R",
      "R_____________T_____T__SgggggggggggggggggS_R",
      "R__________________________________________R",
      "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
@@ -3563,6 +3623,16 @@
        "c20_marbleboat",
        33,
        23
+      ],
+      [
+       "c20_home3",
+       6,
+       8
+      ],
+      [
+       "c20_home3",
+       16,
+       26
       ]
      ],
      "people": [

@@ -1,86 +1,8 @@
 // Chapter 20 learning minigames. Every fact is from the owner's textbook (Stearns, World
 // Civilizations, 8th ed., chapter 20: Civilizations in Crisis: The Ottoman Empire, the Islamic
 // Heartlands, and Qing China). Each comment names the section it comes from.
+// The other three games of this chapter are in src/chapters/ch20/games.js.
 export const LEARN = {
-  // The sultan's agent in Istanbul, 1826. Put each story in order. (20.1, 20.1.1)
-  kettles: {
-    mode: "order",
-    goal: "Put each story in order",
-    time: 9,
-    chains: [
-      {
-        title: "Mahmud II breaks the Janissaries",
-        after: "With the Janissaries gone, Mahmud II could reform on Western lines.",
-        steps: [
-          { t: "A secret army is trained", why: "Mahmud II secretly built a small trained army, coached by European experts." },
-          { t: "Agents stir up a mutiny", why: "In 1826 Mahmud ordered his agents to stir the Janissaries into a mutiny." },
-          { t: "Soup kettles are tipped over", why: "The mutiny began when angry Janissaries overturned their giant soup pots at the barracks." },
-          { t: "Janissaries fill the streets", why: "They surged through Istanbul like a crowd rather than an army." },
-          { t: "The new army meets them", why: "The sultan's drilled new troops was waiting, and the Janissaries were destroyed." },
-        ],
-      },
-      {
-        title: "Ottoman reform, step by step",
-        after: "The Tanzimat reforms ran until the constitution of 1876.",
-        steps: [
-          { t: "First printing press", why: "The first Ottoman printing press was set up in 1727." },
-          { t: "Selim III plans a new army", why: "Selim III, sultan from 1789, wanted a new army and navy." },
-          { t: "Janissaries topple Selim", why: "A Janissary revolt toppled Selim III in 1807." },
-          { t: "Mahmud ends the Janissaries", why: "Mahmud II destroyed the Janissaries in 1826." },
-          { t: "Tanzimat reforms begin", why: "The Tanzimat reforms ran from 1839 to 1876." },
-        ],
-      },
-      {
-        title: "The Balkans slip away",
-        after: "After that, Istanbul itself was threatened again and again.",
-        steps: [
-          { t: "Serbia rises in revolt", why: "Serbs launched a big rebellion in 1804." },
-          { t: "Greece revolts", why: "The Greek revolt broke out in the early 1820s. Force could not stop it." },
-          { t: "Greece is independent", why: "By 1830 the Greeks had won back their independence." },
-          { t: "Serbia wins its freedom", why: "Serbia gained its freedom in 1867." },
-          { t: "Most of the Balkans are lost", why: "Near 1880 the Ottomans had lost almost the whole Balkan region." },
-        ],
-      },
-    ],
-    learn: [
-      "Selim III's reforms cost him his throne in 1807",
-      "Mahmud II built a secret army, then destroyed the Janissaries in 1826",
-      "Serbia and Greece broke away, and most of the Balkans followed",
-    ],
-  },
-
-  // The newspaper editor in Istanbul, 1908. Who did what? (20.1.1, 20.1.2)
-  reforms: {
-    mode: "sort",
-    goal: "Who did it? Send each card to the right bin",
-    bins: ["Tanzimat reforms", "Abdul Hamid", "Young Turks"],
-    count: 10,
-    items: [
-      { t: "University on Western lines", b: 0, why: "In the Tanzimat years universities were rebuilt on a Western model." },
-      { t: "State post and telegraph", b: 0, why: "A government post and telegraph were Tanzimat reforms." },
-      { t: "Railways in the 1860s", b: 0, why: "Railways were built in the 1860s, during the Tanzimat reforms." },
-      { t: "Constitution of 1876", b: 0, why: "The Tanzimat era ended with a constitution in 1876, based on European models." },
-      { t: "Newspapers in major towns", b: 0, why: "Newspapers were set up in the major towns during the Tanzimat reforms." },
-      { t: "Legal reforms that helped religious minorities", b: 0, why: "Tanzimat new laws did much to help religious minorities." },
-      { t: "Cancelled the constitution", b: 1, why: "Abdul Hamid nullified the constitution and ruled as a despot." },
-      { t: "Limited freedom of the press", b: 1, why: "Abdul Hamid restricted civil liberties, above all the freedom of the press." },
-      { t: "Jailed suspected troublemakers", b: 1, why: "Under Abdul Hamid dissidents were jailed, and some were tortured or killed." },
-      { t: "Railway from Berlin to Baghdad", b: 1, why: "The famous Berlin to Baghdad line was built under Abdul Hamid." },
-      { t: "German military advisors", b: 1, why: "Under Abdul Hamid the army learned European methods, more and more from Germans." },
-      { t: "Founded in Paris in 1889", b: 2, why: "Exiles founded the Society for Union and Progress, the Young Turks, in Paris in 1889." },
-      { t: "Secret printing presses", b: 2, why: "The Young Turks ran secret presses that printed tracts against the regime." },
-      { t: "The coup of 1908", b: 2, why: "The Young Turks took power in 1908, with hardly any blood spilled." },
-      { t: "Brought the constitution back", b: 2, why: "The Young Turk officers restored the constitution and press freedoms." },
-      { t: "Kept the sultan as a figurehead", b: 2, why: "After 1908 the sultan stayed only as a figurehead and religious authority." },
-      { t: "Lost Libya to Italy", b: 2, why: "The Young Turks lost a war with Italy over Libya." },
-    ],
-    learn: [
-      "Tanzimat reforms (1839-1876): schools, post, telegraph, railways, a constitution",
-      "Abdul Hamid cancelled the constitution but kept modernizing the army and railways",
-      "The Young Turks restored the constitution in the coup of 1908",
-    ],
-  },
-
   // The khedive's treasurer in Cairo. Rule Egypt from Muhammad Ali to 1882. (20.2.1, 20.2.2)
   khedive: {
     mode: "decide",
@@ -200,54 +122,6 @@ export const LEARN = {
       "Muhammad Ahmad, the Mahdi, proclaimed a jihad against the Egyptians and the British",
       "The Khalifa Abdallahi built a strict Mahdist state",
       "Kitchener's machine guns destroyed it at Omdurman in 1898",
-    ],
-  },
-
-  // The river pilot at Canton, 1839. Sail and catch only what fits the call. (20.3.1, 20.3.3)
-  opium: {
-    mode: "lanes",
-    scene: "sea",
-    sprite: "ff_ship",
-    goal: "Sail and catch only what fits the call",
-    rider: "River pilot",
-    riderColor: 0x7a4a2a,
-    waves: 3,
-    perWave: 6,
-    speed: 60,
-    cats: [
-      {
-        name: "What China sold",
-        items: [
-          { t: "Tea", why: "British merchants had long sought Chinese tea." },
-          { t: "Silk textiles", why: "Silk was one of China's great exports, paid for in silver." },
-          { t: "Fine porcelain", why: "Fine porcelain was one of the goods Britain wanted from China." },
-        ],
-      },
-      {
-        name: "The British side",
-        items: [
-          { t: "Opium from India", why: "British merchants sold opium raised in upland eastern India." },
-          { t: "Gunboats", why: "British gunboats routed China's old war junks." },
-          { t: "Hong Kong", why: "After the first war, Hong Kong became a center of British trade." },
-          { t: "Cry of free trade", why: "The British said Lin's seizures broke the principles of free trade." },
-          { t: "Troops sent ashore", why: "A British expeditionary force also beat the Chinese on land." },
-        ],
-      },
-      {
-        name: "Lin Zexu's campaign",
-        items: [
-          { t: "Blockade at Canton", why: "Lin blockaded the European trading areas in Canton." },
-          { t: "Warehouses searched", why: "Lin had the foreign warehouses searched for opium." },
-          { t: "Opium destroyed", why: "Lin had all the opium he seized destroyed." },
-          { t: "Sent into exile", why: "After China lost, the emperor sent Lin to a remote province." },
-          { t: "Famous for honesty", why: "Lin was famous for being impossible to corrupt." },
-        ],
-      },
-    ],
-    learn: [
-      "Britain paid silver for tea, silk and porcelain until it began selling opium",
-      "Lin Zexu blockaded Canton and destroyed the opium in 1839",
-      "Britain won the Opium War, and Hong Kong and other ports were opened",
     ],
   },
 

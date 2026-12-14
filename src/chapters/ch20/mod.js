@@ -3,21 +3,23 @@
 // The world data (data/chapters/ch20-civilizations-in-crisis.json, made by
 // tools/build_ch20_world.py) puts a "c20" block on each area. This module
 // reads it and adds what makes each place play differently:
-//   istanbul    1826: carry arms to Mahmud II's hidden barracks, then put the
-//               fall of the Janissaries in order
-//   istanbul08  1908: carry Young Turk tracts to the barracks, then sort who
-//               did what (Tanzimat, Abdul Hamid, Young Turks)
+//   istanbul    1826: carry arms to Mahmud II's hidden barracks, then drill the
+//               new army while the Janissaries are not looking
+//   istanbul08  1908: carry Young Turk tracts to the barracks, then choose which
+//               reform props up the cracking palace
 //   cairo       1882: carry cotton to the Nile boat, then try to rule Egypt
 //   sudan       1898: hear three people of the Mahdist state, then find the
 //               odd one out
-//   canton      1839: carry opium chests to Lin Zexu's yard, then sail the river
+//   canton      1839: carry opium chests to Lin Zexu's yard, then guard the river
 //   beijing     1900: hear three voices of the late Qing, then match the names
-// All six games are learning games (src/minigames/learn/ch20.js).
+// Three games are made for this chapter (games.js), three use the shared
+// learning templates (src/minigames/learn/ch20.js).
 //
 // launch.js imports this file (world.module) and calls boot. WorldScene calls
 // create, enterArea, update and act (an "act" is {mod: "..."} in the data).
 
-import { paintArt, gameBackdrop } from './art.js';
+import { paintArt, gameBackdrop, paintGround, paintPlace, propsOf } from './art.js';
+import { GAMES } from './games.js';
 import { TILE } from '../../core/tiles.js';
 import { txt, burst, floatText } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
@@ -106,12 +108,15 @@ export function enterArea(S, id) {
   const st = S.c20;
   const area = S.area || S.world.areas[id];
   const c = area.c20;
-  Object.assign(st, { id, c, people: [], decor: [], stations: [], rings: [], carryImg: null, game: null });
+  if (st.fx) st.fx.forEach(o => o.destroy());
+  Object.assign(st, { id, c, people: [], decor: [], stations: [], rings: [], carryImg: null, game: null, fx: [], far: [], dust: [] });
   if (!c) { setHud(S, ''); return; }
   const f = flags(S);
 
   // A load does not travel between times and places.
   if (f.carrying && f.carryArea !== id) dropLoad(S);
+
+  const lights = ownWorld(S, id, area);
 
   // Buildings, boats and props, each with its own shading and shadow.
   for (const [key, x, y, opt] of c.decor || []) {
@@ -120,11 +125,21 @@ export function enterArea(S, id) {
     if (opt && opt.flat) img.zy = -5e7;   // laid on the ground: everyone walks over it
     S.layer.add(img);
     st.decor.push({ img, key, x, y, opt });
+    lit(S, img, lights[key]);
     // boats ride the swell (the marble boat, being marble, does not)
     if (/nileboat|junk|gunboat/.test(key)) {
       S.tweens.add({ targets: img, y: img.y + 1, angle: { from: -0.6, to: 0.6 }, duration: 1300 + x * 37, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
     }
   }
+
+  // trees, jars, braziers and the rest, standing where the map puts them
+  for (const [key, x, y] of propsOf(area.map)) {
+    const img = S.add.image(tx(x), y * TILE + 16, key).setOrigin(0.5, 1);
+    S.layer.add(img);
+    lit(S, img, lights[key]);
+    if (/standard|palm|tent/.test(key)) S.tweens.add({ targets: img, angle: { from: -1.2, to: 1.2 }, duration: 1500 + (x % 5) * 200, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+  }
+  air(S, id);
 
   // People, made exactly like the ones WorldScene makes from the map.
   for (const def of c.people || []) {
@@ -157,6 +172,58 @@ export function enterArea(S, id) {
   // what you carry floats over your head
   st.carryImg = S.add.image(S.px, S.py - 30, 'c20_' + (f.carryItem || 'arms')).setVisible(!!f.carrying);
   S.topLayer.add(st.carryImg);
+}
+
+// This chapter's own ground and walls replace the shared ones, and three
+// layers of far city stand in the evening sky.
+function ownWorld(S, id, area) {
+  const key = 'c20_ground_' + id;
+  const { kind, lights } = paintPlace(S, id);
+  paintGround(S, key, area.map, id, 0, area.c20.decor);
+  paintGround(S, key + '_b', area.map, id, 1, area.c20.decor);
+  S.groundKey = key;
+  S.ground.setTexture(key);
+  [0.6, 0.38, 0.18].forEach((drag, n) => {
+    const img = S.add.image(0, -8 + n * 3, `c20_far_${kind}${n}`).setOrigin(0);
+    img.zy = -9e7 + n;
+    S.layer.add(img);
+    S.c20.far.push({ img, drag });
+  });
+  return lights;
+}
+
+// A lamp or a lit window flickers; some chimneys smoke.
+function lit(S, img, g) {
+  const key = img.texture.key;
+  if (g) {
+    const glow = S.add.image(img.x + g[0], img.y - g[1], 'c20_glow').setBlendMode('ADD').setScale(g[2]);
+    S.topLayer.add(glow);
+    S.tweens.add({ targets: glow, alpha: 0.6, duration: 420 + (img.x % 7) * 110, yoyo: true, repeat: -1 });
+  }
+  if (!/home|mudhouse|brazier|chouse/.test(key)) return;
+  for (let i = 0; i < 2; i++) {
+    const p = S.add.image(img.x + 12, img.y - img.height + 10, 'c20_puff').setAlpha(0);
+    S.topLayer.add(p);
+    S.tweens.add({ targets: p, x: p.x + 24, y: p.y - 34, scale: { from: 0.4, to: 1.6 }, alpha: { from: 0.7, to: 0 }, duration: 3200, delay: i * 1600, repeat: -1 });
+  }
+}
+
+// Screen-wide layers: evening light, blowing dust and what hangs in front.
+function air(S, id) {
+  const st = S.c20, keep = o => { st.fx.push(o); return o; };
+  keep(S.add.rectangle(0, 0, W, H, 0xffc498, 0.5).setOrigin(0).setDepth(61).setBlendMode('MULTIPLY'));
+  for (let i = 0; i < 34; i++) {
+    const o = keep(S.add.rectangle(rand(0, W), rand(16, H), i % 6 ? 1 : 3, 1, i % 3 ? 0xf0c888 : 0xc99a4a, 0.75).setDepth(63));
+    st.dust.push({ o, vx: rand(12, 46), vy: rand(-4, 14) });
+  }
+  const hang = (x, y, key, ox, flip, sway) => {
+    const img = keep(S.add.image(x, y, key).setOrigin(ox, 0).setDepth(66).setFlipX(flip));
+    if (sway) S.tweens.add({ targets: img, angle: { from: -sway, to: sway }, duration: 2400, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+  };
+  if (id !== 'sudan') { hang(-4, 0, 'c20_arch', 0, false); hang(W + 4, 0, 'c20_arch', 1, true); }
+  if (id === 'cairo' || id === 'sudan') { hang(-4, -4, 'c20_fronds', 0, false, 1.5); hang(W + 4, -4, 'c20_fronds', 1, true, 1.5); }
+  else { hang(8, 0, 'c20_cord', 0, false, 0.8); hang(W - 8, 0, 'c20_cord', 1, false, 0.8); }
+  keep(S.add.image(0, 0, 'vignette').setOrigin(0).setDisplaySize(W, H).setDepth(67).setAlpha(0.8));
 }
 
 // The ring and its label show only while you carry the load that goes there.
@@ -201,6 +268,13 @@ export function update(S, time, dt) {
   const st = S.c20;
   if (!st || !st.c) return;
   depthSort(S);
+  const sec = Math.min(dt, 50) / 1000;
+  for (const k of st.far) k.img.x = Math.round(S.camX * k.drag);
+  for (const d of st.dust) {
+    d.o.x += d.vx * sec; d.o.y += (d.vy + Math.sin((time + d.vx * 90) / 400) * 8) * sec;
+    if (d.o.x > W) { d.o.x = 0; d.o.y = rand(16, H); }
+    if (d.o.y > H) d.o.y = 16;
+  }
   if (st.game && S.overlay !== st.game.root) st.game = null;   // closed some other way
   if (st.game) return;
   const f = flags(S);
@@ -246,16 +320,16 @@ function stations(S) {
 
 const OWNERS = { kettles: 'agent', reforms: 'editor', khedive: 'treasurer', mahdi: 'judge', opium: 'rpilot', names: 'examiner' };
 const TITLES = {
-  kettles: 'The fall of the Janissaries', reforms: 'Who changed the empire?', khedive: 'Rule Egypt',
-  mahdi: 'The Mahdist state', opium: 'The river at Canton', names: 'Names of the Qing',
+  kettles: 'The secret army', reforms: 'The cracking palace', khedive: 'Rule Egypt',
+  mahdi: 'The Mahdist state', opium: 'The river watch', names: 'Names of the Qing',
 };
 
 function minigame(S, kind) {
   const st = S.c20;
-  if (!LEARN[kind]) return;
+  if (!GAMES[kind] && !LEARN[kind]) return;
   const root = S.panel(TITLES[kind] || 'Test');
   // a painted, darkened scene behind the cards (the river game paints its own)
-  const bg = LEARN[kind].scene ? null : gameBackdrop(S, kind);
+  const bg = gameBackdrop(S, kind);
   if (bg) root.add(S.add.image(42, 48, bg).setOrigin(0));
   const g = { kind, root, over: false };
   st.game = g;
@@ -277,7 +351,8 @@ function minigame(S, kind) {
     });
   };
   g.finish = finish;
-  playLearn(S, root, LEARN[kind], finish);
+  if (GAMES[kind]) GAMES[kind](S, root, finish);
+  else playLearn(S, root, LEARN[kind], finish);
 }
 
 // ---------------------------------------------------------------- the gold arrow

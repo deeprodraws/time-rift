@@ -111,6 +111,19 @@ def voice(name, sprite, key, counter, first, again, note):
     ])
 
 
+def homes(m, kind, *spots):
+    for x, y in spots:
+        m.deco(f'c20_home{kind}', x, y, half=2, up=1)
+
+
+def terrace(m, y, *stairs, x=1, w=42):
+    """A raised step across the area: a wall face with flights of stairs through it."""
+    was = m.g[y][:]
+    m.rect(x, y, w, 1, 'H')
+    for a, n in stairs:
+        m.g[y][a:a + n] = was[a:a + n]
+
+
 def border(m, ch, bottom):
     m.rect(0, 0, m.w, 1, ch)
     m.rect(0, 0, 1, bottom, ch)
@@ -155,10 +168,12 @@ def istanbul():
     m.rect(20, 25, 3, 1, ','); m.rect(20, 26, 3, 3, 'v')
     m.deco('c20_crates', 5, 24, half=1)
     m.put(30, 27, 'XyX'); m.put(9, 28, 'XyX')
-    m.who('mahmud', 22, 8); m.who('agent', 26, 10); m.who('ulama', 8, 10); m.who('ayan', 14, 11)
+    homes(m, 0, (15, 7), (33, 7), (39, 7))
+    terrace(m, 11, (5, 3), (20, 5), (33, 3), (40, 2))
+    m.who('mahmud', 22, 8); m.who('agent', 26, 10); m.who('ulama', 8, 10); m.who('ayan', 14, 10)
     m.who('artisan', 33, 10); m.who('greek', 37, 10); m.who('soldier', 40, 16); m.who('janissary', 10, 21)
     m.who('advisor', 8, 24)
-    m.put(2, 2, '*'); m.put(41, 3, '*')
+    m.put(2, 5, '*'); m.put(41, 5, '*')
     m.put(22, 10, '@')
     return m
 
@@ -191,7 +206,7 @@ ISTANBUL_PEOPLE = {
     ]),
     'agent': NPC("Sultan's Agent", 'c20_agent', [
         T(["The sultan has ordered us to stir the Janissaries into a mutiny. They will rush out with no plan and run straight into his new army.",
-           "Can you put the plan in order? And the story of how the empire came to this?"],
+           "His men must drill in secret first. Keep them at it, but never while a Janissary is looking."],
           ['arms_won', '!kettles_played'], True, {'mod': 'game:kettles'}),
         T(["You have it. Go and tell the sultan."], ['kettles_played', '!kettles_won']),
         T(["I have nothing to say until the sultan's barracks are stocked."], ['!arms_won']),
@@ -263,10 +278,13 @@ def istanbul08():
     m.rect(1, 24, 42, 2, ',')
     m.rect(0, 26, 44, 4, '~'); m.rect(0, 26, 44, 1, 'E')
     m.put(15, 28, 'XyX'); m.put(33, 28, 'XyX')
+    homes(m, 1, (18, 9))
+    homes(m, 0, (40, 8))
+    terrace(m, 16, (6, 3), (20, 5), (32, 3), (40, 2))
     m.who('officer', 22, 10); m.who('printer', 7, 9); m.who('editor', 22, 23); m.who('clerk', 14, 7)
-    m.who('german', 41, 17); m.who('teacher', 26, 17); m.who('arab', 17, 17); m.who('weaver', 4, 16)
+    m.who('german', 41, 17); m.who('teacher', 26, 17); m.who('arab', 17, 17); m.who('weaver', 4, 17)
     m.who('envoy', 34, 8)
-    m.put(2, 2, '*'); m.put(41, 24, '*')
+    m.put(2, 5, '*'); m.put(41, 24, '*')
     return m
 
 
@@ -298,9 +316,9 @@ ISTANBUL08_PEOPLE = {
     ]),
     'editor': NPC("Newspaper Editor", 'c20_editor', [
         T(["Under Abdul Hamid I could not print freely. Now I can. So let me test you instead of the censor testing me.",
-           "The Tanzimat reformers, Abdul Hamid, or the Young Turks. Who did each of these things?"],
+           "Think of the empire as a cracking palace. When trouble strikes, which reform would you prop it with?"],
           ['tracts_won', '!reforms_played'], True, {'mod': 'game:reforms'}),
-        T(["Good. You read the news more closely than my readers. Tell the officer."], ['reforms_played', '!reforms_won']),
+        T(["It still stands. For now. Tell the officer."], ['reforms_played', '!reforms_won']),
         T(["Come back when the officer has finished with you. I have a deadline."], ['!tracts_won']),
         T(["The Tanzimat reforms ran from 1839 to 1876. Newspapers like mine first appeared in the major towns in those years."]),
     ]),
@@ -376,10 +394,13 @@ def cairo():
     m.deco('c20_cotton', 26, 17, half=1)
     # a boat on the Nile
     m.deco('c20_nileboat', 37, 22, half=2, up=2)
+    homes(m, 1, (15, 7))
+    homes(m, 2, (4, 10), (15, 10))
+    terrace(m, 11, (7, 4), (22, 5), (31, 3), w=34)
     m.who('abduh', 24, 8); m.who('revivalist', 20, 9); m.who('veteran', 9, 7); m.who('farmer', 22, 17)
     m.who('treasurer', 9, 23); m.who('arabi', 31, 10); m.who('banker', 14, 16); m.who('pilot', 33, 16)
     m.who('consul', 41, 17)
-    m.put(41, 3, '*'); m.put(2, 27, '*')
+    m.put(41, 5, '*'); m.put(2, 27, '*')
     return m
 
 
@@ -487,9 +508,11 @@ def sudan():
     m.rect(0, 25, 44, 5, '~')
     m.deco('c20_nileboat', 20, 27, half=2, up=2)
     m.deco('c20_nileboat', 36, 28, half=2, up=2)
+    homes(m, 2, (15, 7), (29, 7))
+    terrace(m, 17, (15, 3), x=11, w=11)
     m.who('khalifa', 22, 9); m.who('judge', 33, 11); m.who('boat', 17, 24); m.who('nomad', 13, 11)
     m.who('sfarmer', 33, 23); m.who('horseman', 27, 16); m.who('sufi', 8, 16); m.who('prisoner', 9, 21)
-    m.put(2, 2, '*'); m.put(41, 21, '*')
+    m.put(2, 5, '*'); m.put(41, 21, '*')
     return m
 
 
@@ -584,10 +607,12 @@ def canton():
     m.rect(19, 23, 3, 1, ','); m.rect(19, 24, 3, 3, 'v')
     m.deco('c20_junk', 9, 28, half=3, up=2)
     m.deco('c20_gunboat', 33, 28, half=3, up=2)
+    homes(m, 3, (15, 7), (30, 7))
+    terrace(m, 11, (6, 3), (20, 5), (35, 3))
     m.who('lin', 22, 9); m.who('guard', 34, 22); m.who('rpilot', 20, 25); m.who('comprador', 27, 16)
     m.who('british', 40, 22); m.who('official', 13, 10); m.who('tea', 8, 9); m.who('candidate', 36, 9)
     m.who('junkcap', 4, 22)
-    m.put(2, 2, '*'); m.put(41, 17, '*')
+    m.put(2, 5, '*'); m.put(41, 17, '*')
     return m
 
 
@@ -618,9 +643,9 @@ CANTON_PEOPLE = {
     ]),
     'rpilot': NPC("River Pilot", 'c20_rpilot', [
         T(["I have steered every kind of ship past Canton. Come out on the water.",
-           "Catch only what fits the call. What China sold, what the British did, and what Commissioner Lin did."],
+           "Stand watch for the commissioner. Seize the boats that carry opium. Tea, silk and porcelain may pass."],
           ['chests_won', '!opium_played'], True, {'mod': 'game:opium'}),
-        T(["You can read the river. Go and tell the commissioner."], ['opium_played', '!opium_won']),
+        T(["A sharp watch. Go and tell the commissioner."], ['opium_played', '!opium_won']),
         T(["The commissioner has work for you first. I will be here. The river is not going anywhere."], ['!chests_won']),
         T(["European and other foreign traders have flocked to Canton for a long time. Good for a pilot."]),
     ]),
@@ -688,10 +713,12 @@ def beijing():
     m.deco('c20_marbleboat', 33, 23, half=4, up=2)
     for x, y in ((23, 17), (41, 17), (23, 27), (41, 27)): m.put(x, y, 'S')
     m.put(24, 22, 'G')
+    homes(m, 3, (6, 8), (16, 26))
+    terrace(m, 11, (5, 3), (19, 7), (36, 3))
     m.who('reformer', 22, 9); m.who('qveteran', 6, 10); m.who('boxer', 30, 16); m.who('student', 16, 17)
     m.who('examiner', 8, 23); m.who('cixi', 33, 17); m.who('refugee', 4, 16); m.who('diplomat', 37, 9)
     m.who('governor', 18, 23)
-    m.put(2, 2, '*'); m.put(41, 10, '*')
+    m.put(2, 5, '*'); m.put(41, 10, '*')
     return m
 
 
@@ -770,6 +797,7 @@ BEIJING_PEOPLE = {
 
 def area(m, people, **a):
     c20 = dict(a.pop('c20', {}))
+    m.rect(0, 0, m.w, 4, 'E')   # the evening sky: nobody walks there
     c20['decor'] = m.decor
     c20['people'] = []
     for key, d in people.items():
@@ -848,13 +876,13 @@ QUESTS = [
         {'text': 'Meet Sultan Mahmud II', 'done': 'mahmud_met'},
         {'text': 'Carry 3 crates to the hidden barracks', 'done': 'arms_done'},
         {'text': 'Tell the sultan', 'done': 'arms_won'},
-        {'text': "Learn the plan from the agent", 'done': 'kettles_played'},
+        {'text': 'Drill the secret army in secret', 'done': 'kettles_played'},
         {'text': 'Report to the sultan', 'done': 'kettles_won'}]},
     {'id': 'youngturks', 'title': 'The Young Turks', 'start': 'kettles_won', 'steps': [
         {'text': 'Go east to 1908, meet the officer', 'done': 'yt_met'},
         {'text': 'Carry 3 bundles to the barracks', 'done': 'tracts_done'},
         {'text': 'Tell the officer', 'done': 'tracts_won'},
-        {'text': "Pass the editor's test", 'done': 'reforms_played'},
+        {'text': 'Prop up the cracking palace', 'done': 'reforms_played'},
         {'text': 'Report to the officer', 'done': 'reforms_won'}]},
     {'id': 'egypt', 'title': 'Cotton, Debt and a Canal', 'start': 'reforms_won', 'steps': [
         {'text': 'Go east and meet Muhammad Abduh', 'done': 'abduh_met'},
@@ -871,7 +899,7 @@ QUESTS = [
         {'text': 'Go east and meet Lin Zexu', 'done': 'lin_met'},
         {'text': "Carry 3 chests to Lin's yard", 'done': 'chests_done'},
         {'text': 'Tell Lin Zexu', 'done': 'chests_won'},
-        {'text': 'Go on the river with the pilot', 'done': 'opium_played'},
+        {'text': 'Keep the river watch with the pilot', 'done': 'opium_played'},
         {'text': 'Report to Lin Zexu', 'done': 'opium_won'}]},
     {'id': 'qing', 'title': 'The End of a Dynasty', 'start': 'opium_won', 'steps': [
         {'text': 'Go east, meet the reform official', 'done': 'reformer_met'},
@@ -1149,7 +1177,8 @@ def check():
         what, arg = act.split(':')
         if what == 'game':
             if arg not in GAMES: errs.append(f'unknown game {arg}')
-            if learn and not re.search(r'^  ' + arg + r': \{', learn, re.M): errs.append(f'learn/ch20.js has no game "{arg}"')
+            own = arg in ('kettles', 'reforms', 'opium')   # made for this chapter, in ch20/games.js
+            if learn and not own and not re.search(r'^  ' + arg + r': \{', learn, re.M): errs.append(f'learn/ch20.js has no game "{arg}"')
         elif what == 'carry':
             if arg not in CARRY: errs.append(f'unknown load {arg}')
             else:

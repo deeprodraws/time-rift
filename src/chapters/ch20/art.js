@@ -845,5 +845,280 @@ export function paintArt(scene) {
   paintChina(scene);
   paintSmall(scene);
   paintBoss(scene);
+  paintProps(scene);
   paintPeople(scene, CAST);
+}
+
+// ---------------------------------------------------------------- the world
+// Fading gold at lantern dusk. Five colours and a light:
+//   ink #24162a, plum #5a3a52, brick #8a4632, teal #2f6b6a, gold #c99a4a; light #ffc26a.
+const PAL = { ink: '#24162a', plum: '#5a3a52', brick: '#8a4632', teal: '#2f6b6a', gold: '#c99a4a', light: '#ffc26a' };
+
+// ground colours and wall of each place
+const PLACES = {
+  istanbul:   { _: '#a8906c', ',': '#7d6258', a: '#8a5a48', m: '#c2ad86', s: '#8c7a66', g: '#6a6a3e', wall: '#8a5a48', trim: PAL.teal, far: 'domes' },
+  istanbul08: { _: '#93826e', ',': '#6e5c5e', s: '#7e7068', m: '#b8a684', wall: '#7a5450', trim: '#355a74', far: 'domes' },
+  cairo:      { ':': '#b8945e', ',': '#96744e', _: '#c6a670', m: '#cdb688', wall: '#a87c4a', trim: PAL.teal, far: 'cairo' },
+  sudan:      { d: '#b87a44', ':': '#9a6238', wall: '#8a4e34', trim: PAL.brick, far: 'dunes' },
+  canton:     { '.': '#6e6248', ',': '#62585e', _: '#8a7a68', wall: '#6a5860', trim: PAL.teal, far: 'masts' },
+  beijing:    { _: '#9a8466', ',': '#b09a70', s: '#80706a', g: '#5e6a42', wall: '#8e2e2a', trim: PAL.gold, far: 'roofs' },
+};
+
+// which prop stands on each map letter
+const PROPS = { C: 'c20_cypress', J: 'c20_jar', F: 'c20_fountain', N: 'c20_stall', Z: 'c20_brazier', t: 'c20_tent', '"': 'c20_standard',
+  T: 'c20_tree', Q: 'c20_palm', L: 'c20_post', S: 'c20_shrub', K: 'c20_rock', '&': 'c20_mosque', y: 'c20_rowboat' };
+// which pictures give light: [right of centre, above the foot, size]
+const LIGHTS = { c20_brazier: [0, 14, 0.7], c20_post: [0, 34, 0.8], c20_stall: [11, 20, 0.6], c20_home0: [0, 30, 0.9], c20_home1: [0, 30, 0.9],
+  c20_home2: [0, 30, 0.9], c20_home3: [0, 30, 0.9], c20_chouse: [0, 24, 1], c20_yamen: [0, 34, 1.3], c20_mosque: [0, 30, 1.2], c20_azhar: [0, 20, 1.2],
+  c20_kpalace: [0, 30, 1.3], c20_palace: [0, 24, 1.3], c20_gate: [0, 16, 1.4], c20_station: [0, 30, 1.2], c20_press: [0, 18, 0.9], c20_news: [0, 18, 0.9], c20_mudhouse: [0, 14, 0.6] };
+
+// A narrow house with a face, lit windows and a roof. Each style belongs to a place.
+function paintHome(scene, key, wallCol, roofCol, style) {
+  tex(scene, key, 80, 76, p => {
+    const { R, A, cast, wall, roof, door, planks } = p;
+    cast(10, 72, 60, 4);
+    wall(wallCol, 10, 26, 60, 46, 4);
+    A(SHADE, 0.35, 56, 26, 14, 46);
+    for (const x of [16, 33, 52]) {
+      R(DARKWOOD, x - 1, 34, 12, 13); R('#ffc26a', x, 35, 10, 11); R('#ffe2a0', x, 35, 4, 11);
+      R(DARKWOOD, x + 4, 35, 1, 11); R(DARKWOOD, x, 40, 10, 1); R(sh(wallCol, 1), x - 2, 47, 14, 2);
+    }
+    door(33, 52, 13, 20, style === 'dome' ? PAL.teal : DARKWOOD);
+    R(PAL.gold, 17, 56, 8, 1); A(SHADE, 0.5, 16, 58, 10, 8);
+    for (const [x, y] of [[13, 62], [14, 63], [49, 55], [50, 56], [51, 56], [62, 30], [63, 31]]) R(sh(wallCol, -1.4), x, y, 1, 3);
+    if (style === 'flat') {
+      R(sh(wallCol, 0.8), 7, 20, 66, 7); R(sh(wallCol, -1), 7, 26, 66, 1);
+      for (let x = 14; x < 68; x += 10) { R(DARKWOOD, x, 28, 2, 3); A(SHADE, 0.35, x + 1, 31, 2, 4); }
+    } else if (style === 'dome') {
+      dome(p, sh(roofCol, 0.2), 40, 25, 18, 0.9);
+      R(sh(wallCol, 0.8), 7, 24, 66, 4); for (let x = 9; x < 70; x += 8) R(PAL.teal, x, 28, 4, 3);
+    } else {
+      planks(TIMBER, 8, 24, 64, 7, true);
+      roof(roofCol, 4, 8, 72, 18, { lift: style === 'eave' ? 4 : 0, top: 0.6 });
+    }
+  });
+}
+
+function paintProps(scene) {
+  const T = (key, w, h, fn, o) => tex(scene, key, w, h, fn, o);
+  paintHome(scene, 'c20_home0', '#c9a878', TERRA, 'tile');
+  paintHome(scene, 'c20_home1', '#b89066', PAL.teal, 'dome');
+  paintHome(scene, 'c20_home2', '#b07a4c', TERRA, 'flat');
+  paintHome(scene, 'c20_home3', '#d0c0a0', GREYTILE, 'eave');
+  T('c20_cypress', 20, 56, ({ E, R }) => { R(DARKWOOD, 9, 46, 3, 8); for (let y = 4; y < 48; y += 3) { const w = 2 + Math.min(7, y / 4) - (y > 42 ? 3 : 0); E('#2e4a3a', 10, y, w, 4); E('#4a6a44', 9 - w / 3, y - 1, w / 2.5, 2); } });
+  T('c20_jar', 18, 22, ({ E, R }) => { E('#9a5030', 9, 13, 7, 8); E('#c87a4a', 6, 10, 2, 4); R('#9a5030', 6, 3, 6, 4); R(PAL.gold, 5, 3, 8, 2); R(PAL.teal, 3, 13, 12, 2); });
+  T('c20_fountain', 44, 36, ({ E, R, A }) => { E('#b8a888', 22, 28, 20, 7); E(PAL.teal, 22, 26, 17, 5); R('#c8b898', 19, 10, 6, 17); E('#c8b898', 22, 11, 10, 3); E('#6ab0a8', 22, 10, 8, 2); R('#cfeee8', 21, 3, 2, 7); A('#cfeee8', 0.7, 14, 13, 1, 9); A('#cfeee8', 0.7, 29, 13, 1, 9); });
+  T('c20_stall', 36, 40, ({ R, E }) => { R(DARKWOOD, 3, 12, 2, 26); R(DARKWOOD, 31, 12, 2, 26); R(TIMBER, 2, 25, 32, 11); R(sh(TIMBER, 1), 2, 25, 32, 2); for (let x = 1; x < 35; x += 5) { R(x % 10 === 1 ? PAL.brick : '#d8c49a', x, 6, 5, 10); R(x % 10 === 1 ? PAL.brick : '#d8c49a', x + 1, 16, 3, 2); } for (let i = 0; i < 6; i++) E(i % 2 ? PAL.gold : '#c85a3a', 7 + i * 4.5, 23, 2.4, 2.4); E(PAL.light, 29, 19, 2, 3); });
+  T('c20_brazier', 20, 24, ({ R, E }) => { R(IRON, 5, 16, 2, 7); R(IRON, 13, 16, 2, 7); R(IRON, 3, 12, 14, 5); E('#ff8a3a', 10, 10, 6, 4); E('#ffd58a', 9, 8, 3, 4); R('#ffe8b0', 9, 3, 2, 4); });
+  T('c20_tent', 56, 40, ({ R }) => { for (let j = 0; j < 30; j++) { const w = 6 + j * 1.6, x = 28 - w / 2; R(j % 9 < 4 ? '#d8c49a' : '#b89a72', x, 8 + j, w * 0.55, 1); R(j % 9 < 4 ? '#8a7258' : '#6a5444', x + w * 0.55, 8 + j, w * 0.45, 1); } for (let j = 0; j < 16; j++) R(PAL.ink, 28 - j / 3, 22 + j, 1 + j / 1.5, 1); R(DARKWOOD, 27, 1, 2, 9); R(PAL.brick, 29, 1, 9, 5); });
+  T('c20_standard', 22, 52, ({ R }) => { R(DARKWOOD, 4, 4, 2, 46); R(PAL.gold, 3, 1, 4, 4); for (let j = 0; j < 20; j++) R(j % 8 < 4 ? '#2f6a5a' : '#3f8a6a', 6, 6 + j, 13 - Math.abs(10 - j) / 3, 1); R('#f4f1e8', 9, 14, 6, 2); });
+  T('c20_tree', 44, 54, ({ R, E }) => { R(DARKWOOD, 19, 32, 6, 20); R(sh(DARKWOOD, 1), 19, 32, 2, 20); E('#4a4a30', 22, 24, 19, 15); E('#6a6a38', 16, 18, 12, 10); E('#96803e', 13, 14, 6, 5); E('#3a3a2a', 30, 30, 9, 7); E(PAL.gold, 29, 14, 4, 3); });
+  T('c20_palm', 48, 68, ({ R }) => { for (let y = 20; y < 66; y++) { const x = 22 + Math.round(Math.sin((66 - y) / 30) * 4); R(y % 4 ? '#8a6238' : '#5a3a22', x, y, 5, 1); } for (let i = 0; i < 7; i++) { const a = Math.PI * (0.05 + i * 0.15); for (let k = 0; k < 21; k++) R(i % 2 ? '#3a5a34' : '#5a7238', 26 - Math.cos(a) * k, 20 - Math.sin(a) * k * 0.7 + k * k / 26, 3, 3); } R(PAL.brick, 23, 21, 7, 5); });
+  T('c20_post', 18, 46, ({ R, lamp }) => { R(DARKWOOD, 4, 4, 2, 40); R(DARKWOOD, 4, 4, 10, 2); R(PAL.ink, 12, 6, 1, 4); lamp(12, 13); R(STONE, 2, 42, 6, 3); });
+  T('c20_shrub', 24, 20, ({ E }) => { E('#4a5a34', 12, 13, 10, 6); E('#6e7a3a', 8, 10, 5, 4); E('#c86a5a', 15, 9, 2, 2); E(PAL.gold, 7, 13, 1.5, 1.5); });
+  T('c20_rock', 28, 24, ({ E }) => { E('#7a4a38', 14, 16, 12, 7); E('#a86a48', 11, 12, 7, 5); E('#c88a5a', 9, 10, 3, 2); });
+  T('c20_rowboat', 30, 18, p => { hull(p, '#7a4a2a', 2, 28, 12, 5, { stern: 3, bow: 3 }); p.R(PAL.gold, 9, 6, 12, 1); });
+  // the great mosque: dome, half domes and two minarets
+  T('c20_mosque', 128, 112, p => {
+    const { R, A, cast } = p, W = '#c8b08a';
+    cast(12, 107, 104, 6);
+    minaret(p, W, 6, 2, 108); minaret(p, sh(W, -0.2), 116, 8, 108);
+    dome(p, '#5a7a80', 64, 52, 28, 0.95);
+    for (const x of [32, 96]) dome(p, '#4a6a72', x, 64, 15, 0.9);
+    stoneWall(p, W, 16, 52, 96, 56);
+    for (let x = 18; x < 110; x += 8) R(PAL.teal, x, 56, 5, 4);
+    for (const x of [22, 38, 80, 96]) { archway(p, x, 66, 10, 20); R(PAL.light, x + 3, 76, 4, 7); }
+    archway(p, 54, 74, 20, 34);
+    A(SHADE, 0.25, 104, 52, 8, 56);
+  });
+  T('c20_glow', 96, 96, ({ E }) => { for (let r = 46; r > 4; r -= 4) E(r > 24 ? '#c8602a' : PAL.light, 48, 48, r, r, 0.035 + (46 - r) * 0.0009); }, { noLine: true });
+  T('c20_puff', 24, 24, ({ E }) => { E('#c8a888', 12, 12, 10, 9, 0.45); E('#e0c4a0', 10, 10, 6, 5, 0.45); }, { noLine: true });
+  // foreground: a cord of lanterns, a broken tiled arch, palm fronds
+  T('c20_cord', 150, 56, ({ R, lamp }) => { for (let x = 0; x < 150; x++) R(PAL.ink, x, 2 + Math.sin(x / 150 * Math.PI) * 22, 1, 2); for (const x of [28, 74, 118]) { const y = 3 + Math.sin(x / 150 * Math.PI) * 22; R(PAL.ink, x, y, 1, 8); lamp(x, y + 13, x === 74 ? PAL.gold : '#c8402e'); R(PAL.gold, x, y + 18, 1, 6); } });
+  T('c20_arch', 64, 250, ({ R }) => {
+    for (let y = 0; y < 250; y++) {
+      const w = y < 56 ? Math.round(14 + Math.pow(1 - y / 56, 2) * 48) : 14 - (hash(y >> 3, 2) > 0.7 ? 3 : 0);
+      R('#2a1a2c', 0, y, w, 1); R('#8a6a50', w - 2, y, 2, 1);
+      if (y % 9 === 0) R(PAL.ink, 0, y, w - 2, 1);
+    }
+    for (let y = 60; y < 244; y += 14) if (hash(y, 4) > 0.3) { R(PAL.teal, 3, y, 6, 6); R(PAL.gold, 5, y + 2, 2, 2); }
+  }, { noLine: true });
+  T('c20_fronds', 96, 80, ({ R }) => { for (let i = 0; i < 6; i++) { const a = i * 0.28 - 0.2; for (let k = 0; k < 74; k += 2) { const x = Math.cos(a) * k, y = Math.sin(a) * k + k * k / 190; R('#1e1a24', x, y, 4, 3); R('#1e1a24', x, y + 3, 2, 9 - k / 10); } } }, { noLine: true });
+}
+
+// far-off skylines, three deep, for the sky above each place
+function paintFar(scene, kind) {
+  [['#b0768a', 0], ['#80526e', 1], ['#4e3252', 2]].forEach(([col, n]) => {
+    tex(scene, `c20_far_${kind}${n}`, 704, 72, p => {
+      const { R, E } = p, base = 72;
+      let x = 0, i = 0;
+      while (x < 704) {
+        const w = 22 + Math.floor(hash(i, n, 31) * 34), h = 8 + Math.floor(hash(i, n, 32) * (30 - n * 8)) + (2 - n) * 8, top = base - h, k = Math.floor(hash(i, n, 33) * 3), mx = x + (w >> 1);
+        if (kind === 'dunes') {
+          E(col, mx, base, w * 1.4, h * 0.6);
+          if (k === 0 && n) for (let j = 0; j < 12; j++) R(col, mx - j / 2 - 1, base - h * 0.5 - 12 + j, j + 2, 1);
+        } else {
+          R(col, x, top, w - 2, h);
+          if (kind === 'domes' || kind === 'cairo') {
+            if (k < 2) E(col, mx, top, w * 0.3, 9 - n * 2);
+            if (k !== 1) { R(col, x + 2, top - 20 + n * 4, 3, 24); R(col, x + 3, top - 24 + n * 4, 1, 5); }
+          } else {
+            for (let j = 0; j < 7; j++) R(col, x - 3 + j * 2, top - j, w + 4 - j * 4, 1);
+            R(col, x - 5, top - 2, 3, 1); R(col, x + w, top - 2, 3, 1);
+            if (kind === 'masts' && k === 0) { R(col, mx, top - 30, 2, 30); R(col, mx - 7, top - 26, 16, 10); R(col, mx - 5, top - 14, 12, 6); }
+            if (kind === 'roofs' && k === 0) for (let t = 0; t < 3; t++) { R(col, mx - 11 + t * 2, top - 12 - t * 7, 22 - t * 4, 3); R(col, mx - 6 + t, top - 16 - t * 7, 12 - t * 2, 6); }
+          }
+          if (n === 2) for (let wx = x + 4; wx < x + w - 6; wx += 7) if (hash(wx, top, 34) < 0.3) R(PAL.light, wx, top + 4, 2, 3);
+        }
+        x += w - 3; i++;
+      }
+      if (kind === 'cairo' && n === 0) for (const [cx, hh] of [[170, 46], [240, 34], [520, 40]]) pyramid(p, cx - hh * 0.85, 72, hh * 1.7, hh, '#a86a78');
+    }, { noLine: true });
+  });
+}
+
+const GROUNDS = ',.:_amsgd';
+
+// The map letters after sorting out: '#' is a wall face, '^' is sky, and props
+// stand on whatever ground is around them.
+function layout(rows) {
+  const H = rows.length, W = rows[0].length;
+  const at = (x, y) => (rows[y] && rows[y][x]) || 'E';
+  const edge = (x, y) => x === 0 || x === W - 1 || y === H - 1;
+  const under = (x, y) => {
+    for (let d = 1; d < 9; d++) for (const [dx, dy] of [[-d, 0], [d, 0], [0, d], [0, -d]]) { const ch = at(x + dx, y + dy); if ((GROUNDS + '~lv').includes(ch) && !edge(x + dx, y + dy)) return ch; }
+    return '_';
+  };
+  const props = [];
+  const grid = rows.map((row, y) => [...row].map((ch, x) => {
+    if (y < 4) return '^';
+    if (ch === '~') return '~';
+    if (edge(x, y)) {
+      if ('px'.includes(ch)) return under(x, y);
+      return at(x, y - 1) === '~' ? '~' : '#';
+    }
+    if (ch === 'H') return '#';
+    if (ch === 'E') return 'q';
+    if (PROPS[ch]) { props.push([PROPS[ch], x, y]); return under(x, y); }
+    if ('X*@Gpx'.includes(ch)) return under(x, y);
+    return ch;
+  }));
+  return { grid, props };
+}
+
+export function propsOf(rows) { return layout(rows).props; }
+
+// Paint a whole area's ground, walls and the long evening shadows.
+// frame 1 is the same with the water moved on.
+export function paintGround(scene, key, rows, id, frame, decor) {
+  if (scene.textures.exists(key)) return;
+  const W = rows[0].length * 16, H = rows.length * 16;
+  const t = scene.textures.createCanvas(key, W, H), c = t.getContext();
+  const R = (col, x, y, w = 1, h = 1, a = 1) => { c.globalAlpha = a; c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); c.globalAlpha = 1; };
+  const F = PLACES[id] || PLACES.istanbul;
+  const { grid, props } = layout(rows);
+  const at = (x, y) => (grid[y] && grid[y][x]) || '#';
+  const terrace = grid.map(r => r.slice(1, -1).filter(ch => ch === '#').length > 5);
+
+  grid.forEach((row, ty) => row.forEach((ch, tx) => {
+    const x = tx * 16, y = ty * 16, n = hash(tx, ty, 2);
+    if (ch === '^') return;
+    if (ch === '~' || ch === 'l') {
+      R(ch === 'l' ? '#2c4e52' : '#33344e', x, y, 16, 16);
+      for (let i = 0; i < 3; i++) R(i ? '#6a6478' : '#d88a5a', x + (Math.floor(hash(tx, ty, i) * 12) + frame * 3) % 12, y + 2 + i * 5, 5, 1);
+      if (hash(tx, ty, 9) > 0.8) for (let j = 0; j < 4; j++) R(PAL.light, x + 4 + ((j + frame) % 2) * 3, y + 3 + j * 3, 6 - j, 1, 0.7 - j * 0.12);
+      if (!'~l'.includes(at(tx, ty - 1))) { R(sh(F.wall, -0.5), x, y, 16, 7); R(PAL.ink, x + 7, y, 1, 7); R(PAL.ink, x, y + 7, 16, 4, 0.55); }
+    } else if (ch === '#') {
+      R(F.wall, x, y, 16, 16);
+      for (let j = 0; j < 4; j++) { R(sh(F.wall, -1), x, y + j * 4 + 3, 16, 1); R(sh(F.wall, -1), x + (j % 2) * 6 + 3, y + j * 4, 1, 3); R(sh(F.wall, hash(tx, ty * 4 + j) - 0.5), x + (j % 2) * 6 + 4, y + j * 4, 8, 3); }
+      if (at(tx, ty - 1) !== '#') {   // cap stone and a band of old glaze, some of it fallen
+        R(sh(F.wall, 1.8), x, y, 16, 3); R(PAL.ink, x, y + 3, 16, 1, 0.8);
+        if (n > 0.18) { R(F.trim, x + 1, y + 5, 14, 5); R(PAL.gold, x + 6, y + 6, 4, 3); R(sh(F.trim, 1), x + 1, y + 5, 14, 1); }
+      }
+      if (n < 0.14) { R(PAL.ink, x + 5, y + 4, 1, 5); R(PAL.ink, x + 6, y + 9, 1, 6); }
+      if (at(tx, ty + 1) !== '#') R(PAL.ink, x, y + 14, 16, 2);
+    } else if (ch === 'q') {   // the stone edge of a quay
+      R(sh(F.wall, 0.3), x, y, 16, 16); R(sh(F.wall, 1.5), x, y, 16, 3); R(PAL.ink, x, y + 12, 16, 4, 0.5); R(PAL.ink, x + 8, y + 3, 1, 10, 0.6);
+    } else if (ch === 'v') {
+      R('#4a342c', x, y, 16, 16);
+      for (let j = 0; j < 16; j += 4) { R('#86603e', x, y + j, 16, 3); R('#a87a4c', x, y + j, 16, 1); }
+      if ('~q'.includes(at(tx - 1, ty))) R(PAL.ink, x, y, 2, 16);
+      if ('~q'.includes(at(tx + 1, ty))) R(PAL.ink, x + 14, y, 2, 16);
+    } else {
+      const base = F[ch] || F._ || F[':'] || F.d;
+      R(sh(base, (hash(tx >> 2, ty >> 2, 5) - 0.5) * 0.45), x, y, 16, 16);
+      if ('d:.g'.includes(ch)) {   // sand, earth, rough grass
+        for (let i = 0; i < 9; i++) R(sh(base, i % 2 ? 0.8 : -0.8), x + hash(tx, ty, i) * 15, y + hash(tx, ty, i + 40) * 15, i % 3 ? 1 : 2, 1);
+        if (ch === 'd' && n > 0.5) { R(sh(base, -0.9), x + 1, y + 6 + n * 6, 11, 1, 0.7); R(sh(base, 1), x + 1, y + 5 + n * 6, 11, 1, 0.7); }
+        if (ch === 'g') for (let i = 0; i < 4; i++) R('#8a8a4a', x + hash(tx, ty, i + 7) * 14, y + hash(tx, ty, i + 9) * 12, 1, 3);
+      } else if (ch === ',') {   // worn paving stones in courses
+        for (let j = 0; j < 2; j++) { const o = ((ty * 2 + j) % 3) * 3; R(PAL.ink, x, y + j * 8 + 7, 16, 1, 0.45); R(PAL.ink, x + o + 4, y + j * 8, 1, 7, 0.45); R(sh(base, 1), x + o + 5, y + j * 8, 6, 1, 0.5); }
+      } else {   // square glazed tiles, laid long ago
+        R(PAL.ink, x, y + 15, 16, 1, 0.35); R(PAL.ink, x + 15, y, 1, 16, 0.35); R(sh(base, 1.2), x, y, 15, 1, 0.45);
+        if ((tx + ty) % 2) R(sh(base, -0.5), x + 1, y + 1, 13, 13, 0.45);
+        if (tx % 3 === 0 && ty % 3 === 0 && n > 0.3) { R(F.trim, x + 5, y + 7, 6, 2, 0.8); R(F.trim, x + 7, y + 5, 2, 6, 0.8); R(PAL.gold, x + 7, y + 7, 2, 2); }
+        if (n > 0.9) { R(sh(base, -1.3), x + 1, y + 1, 7, 6); R(sh(base, -0.6), x + 2, y + 2, 5, 4); }   // a lost tile
+      }
+      if (hash(tx, ty, 8) > 0.86) {   // a crack
+        let px = x + 2 + hash(tx, ty, 11) * 8, py = y + 2;
+        for (let i = 0; i < 9; i++) { R(PAL.ink, px, py, 1, 2, 0.65); R(sh(base, 1.2), px + 1, py, 1, 1, 0.5); px += hash(tx, ty, i + 20) > 0.45 ? 1 : -1; py += 1.4; }
+      }
+      if (terrace[ty]) {   // a flight of steps through the terrace
+        R(sh(F.wall, 0.6), x, y, 16, 16);
+        for (let j = 0; j < 16; j += 4) { R(sh(F.wall, 1.6), x, y + j, 16, 2); R(PAL.ink, x, y + j + 3, 16, 1, 0.6); }
+        if (at(tx - 1, ty) === '#') R(PAL.ink, x, y, 3, 16, 0.55);
+        if (at(tx + 1, ty) === '#') R(sh(F.wall, 1.8), x + 13, y, 3, 16);
+      }
+      // dust drifted against whatever stands to the north or east
+      if (at(tx, ty - 1) === '#' || at(tx + 1, ty) === '#') for (let i = 0; i < 14; i++) R('#e0b878', x + hash(tx, ty, i + 60) * 15, y + hash(tx, ty, i + 80) * 6, 2, 1, 0.55);
+    }
+  }));
+
+  // litter: fallen tile chips, paper, dry leaves
+  for (let i = 0; i < 300; i++) {
+    const x = Math.floor(hash(i, 1, 11) * W), y = Math.floor(hash(i, 2, 11) * H);
+    if (!GROUNDS.includes(at(x >> 4, y >> 4)) || x % 16 > 8) continue;
+    const k = i % 4;
+    if (k === 0) { R(F.trim, x, y, 3, 2); R(PAL.ink, x + 1, y + 2, 3, 1, 0.5); R(F.trim, x + 5, y + 2, 2, 2); }
+    else if (k === 1) { R('#e8d8b4', x, y, 4, 3, 0.8); R(PAL.plum, x + 1, y + 1, 2, 1); }
+    else if (k === 2) { R('#8a5a2a', x, y, 2, 1); R('#c8903a', x + 4, y + 3, 2, 1); }
+    else { R(PAL.ink, x, y, 7, 3, 0.18); R(PAL.ink, x + 2, y - 1, 4, 5, 0.14); }
+  }
+
+  // walls and terraces throw shade below and to the right
+  grid.forEach((row, ty) => row.forEach((ch, tx) => {
+    if (ch === '#' || ch === '^') return;
+    const x = tx * 16, y = ty * 16;
+    if (at(tx, ty - 1) === '#') { R(PAL.ink, x, y, 16, 9, 0.5); R(PAL.ink, x, y + 9, 16, 6, 0.25); }
+    if (at(tx - 1, ty) === '#') { R(PAL.ink, x, y, 9, 16, 0.42); R(PAL.ink, x + 9, y, 5, 16, 0.2); }
+  }));
+
+  // the low sun: every building and prop throws its own shape across the ground
+  const stands = [...props, ...(decor || []).filter(d => !(d[3] && d[3].flat) && !/junk|boat|gunboat|pyramid/.test(d[0]))];
+  const sil = document.createElement('canvas');
+  sil.width = W; sil.height = H;
+  const s = sil.getContext('2d');
+  for (const [k, x, y, opt] of stands) {
+    if (!scene.textures.exists(k)) continue;
+    const img = scene.textures.get(k).getSourceImage();
+    s.setTransform(1, 0, -0.75, -0.42, x * 16 + 8 + ((opt && opt.dx) || 0) - img.width / 2 + 0.75 * img.height, y * 16 + 13 + 0.42 * img.height);
+    s.drawImage(img, 0, 0);
+  }
+  s.setTransform(1, 0, 0, 1, 0, 0);
+  s.globalCompositeOperation = 'source-in';
+  s.fillStyle = '#1c0c2c'; s.fillRect(0, 0, W, H);
+  c.globalAlpha = 0.42; c.drawImage(sil, 0, 0); c.globalAlpha = 1;
+
+  // the dusk sky over the far end of each place
+  const sky = ['#3a2450', '#5a3660', '#86486a', '#b0606a', '#d07e62', '#e69c60', '#f0b866', '#f8d080'];
+  sky.forEach((col, i) => R(col, 0, i * 8, W, 8));
+  for (let i = 0; i < 260; i++) R(sky[1 + (i % 6)], hash(i, 3) * W, hash(i, 4) * 60, 8 + (i % 5) * 4, 2, 0.6);
+  R(PAL.ink, 0, 62, W, 2); R(PAL.ink, 0, 64, W, 5, 0.4);
+  t.refresh();
+}
+
+export function paintPlace(scene, id) {
+  const kind = (PLACES[id] || PLACES.istanbul).far;
+  paintFar(scene, kind);
+  return { kind, lights: LIGHTS };
 }
