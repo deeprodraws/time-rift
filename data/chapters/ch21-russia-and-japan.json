@@ -1,0 +1,3961 @@
+{
+ "id": "ch21-russia-and-japan",
+ "title": "Chapter 21: Russia and Japan: Industrialization Outside the West",
+ "boss": {
+  "name": "The Iron Engine",
+  "hp": 2400,
+  "sprite": "c21_engine",
+  "bullets": {
+   "rain": "c21_coalshot",
+   "side": "c21_gear",
+   "aimed": "c21_spark",
+   "fan": "c21_gear"
+  }
+ },
+ "storyMusic": "story",
+ "vocab": [
+  {
+   "term": "Holy Alliance",
+   "definition": "Russia, Prussia and Austria joined to defend religion and the old order"
+  },
+  {
+   "term": "Decembrist uprising",
+   "definition": "Failed 1825 revolt of reform-minded Russian army officers"
+  },
+  {
+   "term": "Nicholas I",
+   "definition": "Tsar who put down the Decembrists and tightened repression"
+  },
+  {
+   "term": "Crimean War",
+   "definition": "War of 1854 to 1856 that Russia lost to Western industrial power"
+  },
+  {
+   "term": "Alexander II",
+   "definition": "Tsar who freed the serfs and began an era of reform"
+  },
+  {
+   "term": "Emancipation of serfs",
+   "definition": "1861 act that freed Russian serfs but gave them no political rights"
+  },
+  {
+   "term": "Redemption payments",
+   "definition": "Money that freed serfs had to pay for the land they were given"
+  },
+  {
+   "term": "Zemstvos",
+   "definition": "Local councils in Russia that handled roads and schools"
+  },
+  {
+   "term": "Trans-Siberian railroad",
+   "definition": "Rail line linking European Russia with the Pacific"
+  },
+  {
+   "term": "Sergei Witte",
+   "definition": "Finance minister who used tariffs and foreign money to build industry"
+  },
+  {
+   "term": "Intelligentsia",
+   "definition": "Russian intellectuals as a class, many bent on radical change"
+  },
+  {
+   "term": "Anarchists",
+   "definition": "Radicals who wanted to abolish all formal government"
+  },
+  {
+   "term": "Lenin",
+   "definition": "Marxist leader, born Ulyanov, who led the Bolsheviks"
+  },
+  {
+   "term": "Bolsheviks",
+   "definition": "Lenin's radical Marxist party, whose name means majority"
+  },
+  {
+   "term": "Pogroms",
+   "definition": "Mass attacks on Jews in Russia"
+  },
+  {
+   "term": "Russo-Japanese War",
+   "definition": "War of 1904 to 1905 over Manchuria, won by Japan's navy"
+  },
+  {
+   "term": "Duma",
+   "definition": "Russian national parliament created after the Revolution of 1905"
+  },
+  {
+   "term": "Stolypin reforms",
+   "definition": "Reforms that eased redemption payments and freed up land sales"
+  },
+  {
+   "term": "Kulaks",
+   "definition": "Go-getting Russian farmers who bought more land and grew more"
+  },
+  {
+   "term": "Terakoya",
+   "definition": "Commoner schools in Tokugawa Japan that taught reading and writing"
+  },
+  {
+   "term": "Dutch Studies",
+   "definition": "Japanese scholars who studied Western science through Dutch books"
+  },
+  {
+   "term": "Matthew Perry",
+   "definition": "American commodore who made Japan open to trade in 1853 and 1854"
+  },
+  {
+   "term": "Meiji",
+   "definition": "Name for the reign of Emperor Mutsuhito, meaning Enlightened"
+  },
+  {
+   "term": "Prefects",
+   "definition": "District administrators who replaced the daimyo in 1871"
+  },
+  {
+   "term": "Diet",
+   "definition": "Japanese parliament set up under the constitution of 1889"
+  },
+  {
+   "term": "Ministry of Industry",
+   "definition": "Japanese agency of 1870 that set economic policy and ran key industries"
+  },
+  {
+   "term": "Zaibatsu",
+   "definition": "Huge industrial combines formed in Japan by the 1890s"
+  },
+  {
+   "term": "Fukuzawa Yukichi",
+   "definition": "Reformer who pushed Western-style education in Japan"
+  },
+  {
+   "term": "Sino-Japanese War",
+   "definition": "Japan's quick win over China in 1894 and 1895"
+  },
+  {
+   "term": "Yellow peril",
+   "definition": "Scornful Western term for the supposed threat of Japan's rise"
+  }
+ ],
+ "timeline": [
+  {
+   "event": "Japan ends ban on Western books",
+   "year": 1720
+  },
+  {
+   "event": "Napoleon invades Russia",
+   "year": 1812
+  },
+  {
+   "event": "Decembrist uprising",
+   "year": 1825
+  },
+  {
+   "event": "Polish uprising begins",
+   "year": 1830
+  },
+  {
+   "event": "Russia helps Austria in Hungary",
+   "year": 1849
+  },
+  {
+   "event": "Perry arrives in Edo Bay",
+   "year": 1853
+  },
+  {
+   "event": "Crimean War ends",
+   "year": 1856
+  },
+  {
+   "event": "Russian serfs are freed",
+   "year": 1861
+  },
+  {
+   "event": "Meiji emperor is proclaimed",
+   "year": 1868
+  },
+  {
+   "event": "Daimyo replaced by prefects",
+   "year": 1871
+  },
+  {
+   "event": "Final samurai uprising",
+   "year": 1877
+  },
+  {
+   "event": "Alexander II is assassinated",
+   "year": 1881
+  },
+  {
+   "event": "Japan's constitution is issued",
+   "year": 1889
+  },
+  {
+   "event": "Sino-Japanese War begins",
+   "year": 1894
+  },
+  {
+   "event": "Japan allies with Britain",
+   "year": 1902
+  },
+  {
+   "event": "Russo-Japanese War begins",
+   "year": 1904
+  },
+  {
+   "event": "Japan annexes Korea",
+   "year": 1910
+  }
+ ],
+ "regions": [
+  {
+   "term": "Zemstvo councils",
+   "region": "Russia"
+  },
+  {
+   "term": "The Duma",
+   "region": "Russia"
+  },
+  {
+   "term": "St. Petersburg factories",
+   "region": "Russia"
+  },
+  {
+   "term": "Kulaks",
+   "region": "Russia"
+  },
+  {
+   "term": "Decembrist uprising",
+   "region": "Russia"
+  },
+  {
+   "term": "Redemption payments",
+   "region": "Russia"
+  },
+  {
+   "term": "Terakoya schools",
+   "region": "Japan"
+  },
+  {
+   "term": "The Diet",
+   "region": "Japan"
+  },
+  {
+   "term": "Zaibatsu",
+   "region": "Japan"
+  },
+  {
+   "term": "Edo Bay",
+   "region": "Japan"
+  },
+  {
+   "term": "Dutch Studies",
+   "region": "Japan"
+  },
+  {
+   "term": "Nagasaki traders",
+   "region": "Japan"
+  },
+  {
+   "term": "Serbia and Bulgaria",
+   "region": "The Balkans"
+  },
+  {
+   "term": "Greek independence war",
+   "region": "The Balkans"
+  },
+  {
+   "term": "Liaodong peninsula",
+   "region": "China"
+  },
+  {
+   "term": "Manchuria",
+   "region": "China"
+  }
+ ],
+ "causeEffect": [
+  {
+   "cause": "The West beat Russia with ships and guns in the Crimea",
+   "effect": "Russian leaders decided that reform could not wait"
+  },
+  {
+   "cause": "Russia needed a labor force that could move to new jobs",
+   "effect": "Alexander II freed the serfs in 1861"
+  },
+  {
+   "cause": "Freed serfs had to pay for land they thought was theirs",
+   "effect": "Peasant uprisings became more common after 1861"
+  },
+  {
+   "cause": "Nobles no longer ruled the peasants directly",
+   "effect": "The tsar set up local councils called zemstvos"
+  },
+  {
+   "cause": "Russia lacked a strong middle class and capital",
+   "effect": "The state led the drive to industrialize"
+  },
+  {
+   "cause": "Russia built railroads from the 1870s",
+   "effect": "Its iron and coal industries grew"
+  },
+  {
+   "cause": "Witte invited Western investors to build factories",
+   "effect": "About half of Russian industry was foreign owned by 1900"
+  },
+  {
+   "cause": "Anarchists failed to win over the peasants",
+   "effect": "Many turned to bombings and assassinations"
+  },
+  {
+   "cause": "Terrorists killed Alexander II in 1881",
+   "effect": "Later tsars opposed political reform and stepped up repression"
+  },
+  {
+   "cause": "Russia lost the war with Japan",
+   "effect": "Strikes and risings broke out in the Revolution of 1905"
+  },
+  {
+   "cause": "Nicholas II would not give up ruling alone",
+   "effect": "The Duma was stripped of power and satisfied no one"
+  },
+  {
+   "cause": "The shogun's taxes rested on farming, not trade",
+   "effect": "The shogunate kept running short of money"
+  },
+  {
+   "cause": "Perry's fleet threatened to bombard Japan",
+   "effect": "Japan opened ports to American trade"
+  },
+  {
+   "cause": "The shogunate depended on keeping Japan closed",
+   "effect": "It could not survive the strain of foreign pressure"
+  },
+  {
+   "cause": "Samurai lost their stipends and grew poor",
+   "effect": "A final samurai uprising broke out in 1877"
+  },
+  {
+   "cause": "Japan was poor in coal and other raw materials",
+   "effect": "It needed exports like silk, and pressure to expand grew"
+  },
+  {
+   "cause": "The West made Japan give up the Liaodong peninsula",
+   "effect": "Japan planned a war against Russia"
+  }
+ ],
+ "cutscenes": {
+  "intro": [
+   {
+    "bg": "plain",
+    "time": "smoke",
+    "title": "The Crimea",
+    "sub": "1854 - 1856",
+    "cam": {
+     "from": [
+      150,
+      104,
+      1.25
+     ],
+     "to": [
+      300,
+      100,
+      1.2
+     ],
+     "dur": 10000
+    },
+    "actors": [
+     {
+      "sprite": "c21_colonel",
+      "x": 210,
+      "id": "col"
+     },
+     {
+      "sprite": "c21_gunner",
+      "x": 262,
+      "id": "gun",
+      "flip": true
+     }
+    ],
+    "lines": [
+     {
+      "text": "By the Black Sea, Russia fights Britain and France. It is fighting in its own backyard, and it is losing."
+     },
+     {
+      "text": "The West has the ships and the guns that industry makes. Russia still runs on the labor of serfs."
+     }
+    ]
+   },
+   {
+    "bg": "ocean",
+    "time": "day",
+    "title": "Edo Bay",
+    "sub": "Japan, 1853",
+    "cut": "wipe",
+    "cam": {
+     "from": [
+      300,
+      104,
+      1.2
+     ],
+     "to": [
+      200,
+      100,
+      1.2
+     ],
+     "dur": 9000
+    },
+    "props": [
+     {
+      "kind": "ship",
+      "x": 330,
+      "id": "ship"
+     }
+    ],
+    "actors": [
+     {
+      "sprite": "c21_official",
+      "x": 150,
+      "id": "off"
+     },
+     {
+      "sprite": "c21_samurai",
+      "x": 110,
+      "id": "sam"
+     }
+    ],
+    "lines": [
+     {
+      "text": "On the far side of Asia, American warships sail into Edo Bay. Japan has kept the world out for a very long time."
+     },
+     {
+      "text": "Their commodore wants trade, and he threatens to open fire if he does not get it."
+     }
+    ]
+   },
+   {
+    "bg": "kamakura",
+    "time": "dusk",
+    "title": "1750 - 1914",
+    "sub": "Russia and Japan: industry outside the West",
+    "cut": "wipe",
+    "cam": {
+     "from": [
+      240,
+      110,
+      1.3
+     ],
+     "to": [
+      240,
+      100,
+      1.1
+     ],
+     "dur": 8000
+    },
+    "actors": [
+     {
+      "sprite": "c21_fukuzawa",
+      "x": 240,
+      "id": "fuku"
+     }
+    ],
+    "lines": [
+     {
+      "text": "A tsar's empire and a shogun's islands. Both must change fast, or be pushed around by the West."
+     },
+     {
+      "text": "How will each one do it? A rift tears open, and the heroes fall toward the sound of cannon.",
+      "do": [
+       {
+        "at": 0,
+        "do": "flash",
+        "color": 13220095
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "outro": [
+   {
+    "bg": "ocean",
+    "time": "dusk",
+    "title": "1904 - 1905",
+    "sub": "The Russo-Japanese War",
+    "cam": {
+     "from": [
+      240,
+      110,
+      1.3
+     ],
+     "to": [
+      240,
+      104,
+      1.0
+     ],
+     "dur": 9000
+    },
+    "props": [
+     {
+      "kind": "ship",
+      "x": 320,
+      "id": "ship"
+     }
+    ],
+    "actors": [
+     {
+      "sprite": "c21_jofficer",
+      "x": 190,
+      "id": "off"
+     }
+    ],
+    "lines": [
+     {
+      "text": "The two late industrializers collide. Against almost all expectations, Japan beats Russia, and Russia slides into revolution."
+     },
+     {
+      "text": "By 1914 one thing is plain. The West's monopoly on industry is coming to an end."
+     }
+    ]
+   },
+   {
+    "bg": "seanight",
+    "time": "night",
+    "weather": "stars",
+    "cam": {
+     "from": [
+      240,
+      100,
+      1.1
+     ],
+     "to": [
+      240,
+      90,
+      1.25
+     ],
+     "dur": 4000
+    },
+    "props": [
+     {
+      "kind": "rift",
+      "x": 240,
+      "id": "rift",
+      "y": 82,
+      "open": true
+     }
+    ],
+    "actors": [
+     {
+      "sprite": "hero_knight",
+      "x": 150,
+      "hidden": false
+     },
+     {
+      "sprite": "hero_archer",
+      "x": 210,
+      "hidden": false
+     },
+     {
+      "sprite": "hero_mage",
+      "x": 270,
+      "hidden": false,
+      "flip": true
+     },
+     {
+      "sprite": "hero_healer",
+      "x": 330,
+      "hidden": false,
+      "flip": true
+     }
+    ],
+    "beats": [
+     {
+      "at": 900,
+      "do": "hop",
+      "who": "hero*"
+     },
+     {
+      "at": 1300,
+      "do": "rift",
+      "prop": "rift",
+      "close": true
+     },
+     {
+      "at": 2400,
+      "do": "flash",
+      "color": 13220095
+     }
+    ],
+    "lines": [
+     {
+      "text": "The rift closes over the Tokyo docks. The steamers sail on without you."
+     }
+    ]
+   }
+  ]
+ },
+ "world": {
+  "name": "Russia and Japan",
+  "start": "crimea",
+  "shardsNeeded": 18,
+  "zoom": 1.5,
+  "music": "europe",
+  "gateAt": "the Tokyo docks",
+  "module": "chapters/ch21/mod.js",
+  "intro": "Find 18 time shards to open the rift. Start with the Russian colonel, just above you. Follow the gold arrow. Press J for your journal.",
+  "quests": [
+   {
+    "id": "war",
+    "title": "The Lost War",
+    "steps": [
+     {
+      "text": "Meet the Russian colonel",
+      "done": "colonel_met"
+     },
+     {
+      "text": "Ask 3 soldiers why Russia lost",
+      "done": "lessons>=3"
+     },
+     {
+      "text": "Find the staff officer's odd ones out",
+      "done": "war_played"
+     },
+     {
+      "text": "Report to the colonel",
+      "done": "war_won"
+     }
+    ]
+   },
+   {
+    "id": "serfs",
+    "title": "Free, but Not Free",
+    "start": "war_won",
+    "steps": [
+     {
+      "text": "Go east and meet the village elder",
+      "done": "elder_met"
+     },
+     {
+      "text": "Carry 3 grain sacks to the cart",
+      "done": "sacks_done"
+     },
+     {
+      "text": "Tell the elder",
+      "done": "sacks_won"
+     },
+     {
+      "text": "Rule as tsar for the zemstvo doctor",
+      "done": "tsar_played"
+     },
+     {
+      "text": "Hear what the doctor thinks",
+      "done": "tsar_won"
+     }
+    ]
+   },
+   {
+    "id": "city",
+    "title": "Smoke over St. Petersburg",
+    "start": "tsar_won",
+    "steps": [
+     {
+      "text": "Go east and meet the engineer",
+      "done": "engineer_met"
+     },
+     {
+      "text": "Carry 3 loads of coal to the engine",
+      "done": "coal_done"
+     },
+     {
+      "text": "Tell the engineer",
+      "done": "coal_won"
+     },
+     {
+      "text": "Match who is who for the striker",
+      "done": "who_played"
+     },
+     {
+      "text": "Hear about the Revolution of 1905",
+      "done": "who_won"
+     }
+    ]
+   },
+   {
+    "id": "bay",
+    "title": "The Black Ships",
+    "start": "who_won",
+    "steps": [
+     {
+      "text": "Go east and meet the shogun's official",
+      "done": "official_met"
+     },
+     {
+      "text": "Hear 3 voices in the town",
+      "done": "voices>=3"
+     },
+     {
+      "text": "Row out with the boatman",
+      "done": "ships_played"
+     },
+     {
+      "text": "Report to the official",
+      "done": "ships_won"
+     }
+    ]
+   },
+   {
+    "id": "meiji",
+    "title": "The Meiji State",
+    "start": "ships_won",
+    "steps": [
+     {
+      "text": "Go east and meet Fukuzawa",
+      "done": "fuku_met"
+     },
+     {
+      "text": "Meet the Ministry official",
+      "done": "minister_met"
+     },
+     {
+      "text": "Carry 3 silk bales to the steamer",
+      "done": "silk_done"
+     },
+     {
+      "text": "Tell the Ministry official",
+      "done": "silk_won"
+     },
+     {
+      "text": "Put the old samurai's years in order",
+      "done": "meiji_played"
+     },
+     {
+      "text": "Hear the old samurai out",
+      "done": "meiji_won"
+     },
+     {
+      "text": "Sort Russia and Japan for Fukuzawa",
+      "done": "compare_played"
+     },
+     {
+      "text": "Hear what Fukuzawa thinks",
+      "done": "compare_won"
+     }
+    ]
+   },
+   {
+    "id": "rift",
+    "title": "Two Roads to Industry",
+    "start": "colonel_met",
+    "steps": [
+     {
+      "text": "Collect 18 time shards",
+      "done": "shards>=18"
+     },
+     {
+      "text": "Enter the rift on the Tokyo docks",
+      "done": "never"
+     }
+    ]
+   }
+  ],
+  "areas": {
+   "crimea": {
+    "name": "The Crimea, 1856",
+    "sub": "A Russian camp on the Black Sea",
+    "ambient": "smoke",
+    "birds": {
+     "sprite": "gull",
+     "n": 2
+    },
+    "scrolls": [
+     "Russia and Japan were the only societies outside the West to begin full industrialization before the 1960s. Both had learned from outsiders before: Japan from China, Russia from Byzantium and the West.",
+     "Napoleon's invasion in 1812 made Russia's rulers think hard about defense. Conservative writers said that Russia, with its serfdom, knew the true meaning of community and stability.",
+     "Russia backed nationalist movements in the Balkans, such as the Greek war of independence in the 1820s. The wish to cut back the Ottoman Turks outweighed its conservatism."
+    ],
+    "exits": {
+     "p": {
+      "to": "village",
+      "at": "x",
+      "if": [
+       "war_won"
+      ],
+      "locked": "The colonel wants to hear why the war was lost.",
+      "travel": "East, away from the sea and the guns...\n\nThe rift carries you to a Russian village. The year is 1861."
+     }
+    },
+    "map": [
+     "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+     "T..........................................T",
+     "T.*......................................*.T",
+     "T..............T............T..............T",
+     "T....XXX..XXX......XXXXXXX......XXX..XXX...T",
+     "T....XXX..XXX......XXXXXXX......XXX..XXX...T",
+     "T..................XXXXXXX.................T",
+     "T....................,,....................T",
+     "T..T.................,,..................T.T",
+     "T..............XXX...,,....WWWWW...........T",
+     "T...XXX........XXX...@,...............XXX..T",
+     "T...XXX..............,,...K...T.......XXX..T",
+     "T....................,,....................T",
+     "T,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
+     "T,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
+     "T....................,,....................T",
+     "T.T..........T.......,,....................T",
+     "T......XXXXXXX.......,,...X..XXXXXXX..X..T.T",
+     "T......XXXXXXX..X....,,......XXXXXXX.......T",
+     "T::::::::::::::::::::::::::::::::::::::::::T",
+     "T:*:K:::::::::::::::::::::::::::::::::::K::T",
+     "T::::::::::::::::::::K:::::::::::::::::::::T",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~XXXXXXXXX~~~~~",
+     "~~~~~~~XXXXXXXXX~~~~~~~~~~~~~~XXXXXXXXX~~~~~",
+     "~~~~~~~XXXXXXXXX~~~~~~~~~~~~~~XXXXXXXXX~~~~~",
+     "~~~~~~~XXXXXXXXX~~~~~~~~~~~~~~XXXXXXXXX~~~~~",
+     "~~~~~~~XXXXXXXXX~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    ],
+    "c21": {
+     "decor": [
+      [
+       "c21_hqtent",
+       22,
+       6
+      ],
+      [
+       "c21_tent",
+       6,
+       5
+      ],
+      [
+       "c21_tent",
+       11,
+       5
+      ],
+      [
+       "c21_tent",
+       33,
+       5
+      ],
+      [
+       "c21_tent",
+       38,
+       5
+      ],
+      [
+       "c21_tent",
+       5,
+       11
+      ],
+      [
+       "c21_tent",
+       39,
+       11
+      ],
+      [
+       "c21_wagon",
+       16,
+       10
+      ],
+      [
+       "c21_battery",
+       10,
+       18
+      ],
+      [
+       "c21_battery",
+       32,
+       18
+      ],
+      [
+       "c21_balls",
+       26,
+       17
+      ],
+      [
+       "c21_balls",
+       16,
+       18
+      ],
+      [
+       "c21_balls",
+       38,
+       17
+      ],
+      [
+       "c21_warship",
+       11,
+       27
+      ],
+      [
+       "c21_warship",
+       34,
+       26,
+       {
+        "dx": 6
+       }
+      ]
+     ],
+     "people": [
+      {
+       "name": "Russian Colonel",
+       "sprite": "c21_colonel",
+       "talk": [
+        {
+         "lines": [
+          "So the rift drops strangers into my camp. Fine. Nothing surprises me any more. We have lost this war.",
+          "It began in 1853, when Tsar Nicholas I picked a new fight with the Ottoman Empire. Then Britain and France came to help the sultan.",
+          "We fought in our own backyard and still lost. Ask my men why. The gunner, the supply sergeant and the young soldier."
+         ],
+         "if": [
+          "!colonel_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "colonel_met"
+          ],
+          "note": "The Crimean War (1854-1856) began as a Russian move against the Ottoman Empire. Britain and France joined the sultan's side and beat Russia on the Black Sea."
+         }
+        },
+        {
+         "lines": [
+          "Three men, one answer. Now see my staff officer. He will test what you know of the Russia that marched into this war."
+         ],
+         "if": [
+          "lessons>=3",
+          "!war_played"
+         ],
+         "mark": true
+        },
+        {
+         "lines": [
+          "So you see it. The West did not win with clever tactics. It won with industry.",
+          "The new tsar, Alexander II, must change Russia or we will lose again. Take this. I found it in the mud."
+         ],
+         "if": [
+          "war_played",
+          "!war_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "war_won"
+          ],
+          "shards": 1,
+          "note": "The Western powers won the Crimean War because of their industrial advantage, not better tactics. The defeat helped convince the new tsar, Alexander II, that Russia needed reform."
+         }
+        },
+        {
+         "lines": [
+          "The road east leads to the villages. Reform has to start there, with the serfs."
+         ],
+         "if": [
+          "war_won"
+         ]
+        },
+        {
+         "lines": [
+          "Ask the gunner, the supply sergeant and the young soldier why we lost."
+         ]
+        }
+       ],
+       "id": "colonel",
+       "at": [
+        22,
+        8
+       ]
+      },
+      {
+       "name": "Staff Officer",
+       "sprite": "c21_staff",
+       "talk": [
+        {
+         "lines": [
+          "I keep the army's maps and papers. Four things on each card, and one does not belong. Find the odd one out."
+         ],
+         "if": [
+          "lessons>=3",
+          "!war_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:war"
+         }
+        },
+        {
+         "lines": [
+          "Sharp eyes. The colonel will want to hear it."
+         ],
+         "if": [
+          "war_played",
+          "!war_won"
+         ]
+        },
+        {
+         "lines": [
+          "Before this war Russia called itself the anchor of order in Europe. In 1849 we even helped Austria crush a revolution in Hungary."
+         ],
+         "if": [
+          "war_won"
+         ]
+        },
+        {
+         "lines": [
+          "Talk to the men first. The gunner, the supply sergeant and the young soldier."
+         ],
+         "if": [
+          "colonel_met"
+         ]
+        },
+        {
+         "lines": [
+          "Papers, papers. See the colonel in front of the big tent. He is the one to talk to."
+         ]
+        }
+       ],
+       "id": "staff",
+       "at": [
+        25,
+        8
+       ]
+      },
+      {
+       "name": "Gunner",
+       "sprite": "c21_gunner",
+       "talk": [
+        {
+         "lines": [
+          "Their cannons shoot farther and truer than ours. Our guns are made at home, and it shows.",
+          "Each side has lost about 250,000 men. It has been a hard, hard fight."
+         ],
+         "if": [
+          "colonel_met",
+          "!seen_gunner"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_gunner"
+          ],
+          "add": {
+           "lessons": 1
+          },
+          "note": "Western artillery and other weapons were far better than Russia's home-produced ones. Each side lost about 250,000 troops in the Crimean War."
+         }
+        },
+        {
+         "lines": [
+          "My cannon is older than I am. Do not tell the colonel I said that."
+         ]
+        }
+       ],
+       "id": "gunner",
+       "at": [
+        14,
+        19
+       ]
+      },
+      {
+       "name": "Supply Sergeant",
+       "sprite": "c21_quarter",
+       "talk": [
+        {
+         "lines": [
+          "Britain and France have the ships to carry mountains of supplies a very long way.",
+          "And we are the ones fighting in our own backyard. Think about that."
+         ],
+         "if": [
+          "colonel_met",
+          "!seen_quarter"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_quarter"
+          ],
+          "add": {
+           "lessons": 1
+          },
+          "note": "Britain and France had the ships to send masses of military supplies over long distances, even though the war was fought in Russia's own backyard."
+         }
+        },
+        {
+         "lines": [
+          "Count the crates. Then count them again. That is my whole day."
+         ]
+        }
+       ],
+       "id": "quarter",
+       "at": [
+        18,
+        11
+       ]
+      },
+      {
+       "name": "Young Soldier",
+       "sprite": "c21_conscript",
+       "talk": [
+        {
+         "lines": [
+          "Back home I am a serf. I work my lord's land, and my lord sells the grain to the West.",
+          "We have only a few factories. Russia farms the old way while the West builds machines."
+         ],
+         "if": [
+          "colonel_met",
+          "!seen_conscript"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_conscript"
+          ],
+          "add": {
+           "lessons": 1
+          },
+          "note": "Before reform, Russia was a farming society based mostly on serf labor. As the West industrialized, Russia fell further behind in technology and trade."
+         }
+        },
+        {
+         "lines": [
+          "If I get home, it is back to the fields for me."
+         ]
+        }
+       ],
+       "id": "conscript",
+       "at": [
+        36,
+        19
+       ]
+      },
+      {
+       "name": "Old Officer",
+       "sprite": "c21_veteran",
+       "talk": [
+        {
+         "lines": [
+          "I remember 1825. Army officers who admired the West rose up and asked for reform. The Decembrists, we call them.",
+          "They failed. Tsar Nicholas I only grew stricter. More secret police, and tight control of newspapers and schools."
+         ],
+         "if": [
+          "!veteran_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "veteran_met"
+          ],
+          "note": "In the Decembrist uprising of 1825, Western-minded army officers called for reform. Tsar Nicholas I put it down, then expanded the secret police and tightened censorship."
+         }
+        },
+        {
+         "lines": [
+          "Do you know the words of this age? Answer me, and you can have this bright stone."
+         ],
+         "if": [
+          "veteran_met",
+          "!veteran_quiz"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "vocab",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Good. Here, it has been glowing in my pocket all week."
+           ],
+           "do": {
+            "set": [
+             "veteran_quiz"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Not quite. Come back when you have learned more."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "I was young in 1825. I kept my mouth shut. That is why I am old now."
+         ]
+        }
+       ],
+       "id": "veteran",
+       "at": [
+        8,
+        8
+       ]
+      },
+      {
+       "name": "Tsar's Diplomat",
+       "sprite": "c21_diplomat",
+       "talk": [
+        {
+         "lines": [
+          "After Napoleon fell, Tsar Alexander I backed the Holy Alliance. Russia, Prussia and Austria, together for religion and the old order.",
+          "In truth the alliance did very little. But it sounded grand."
+         ],
+         "if": [
+          "!diplomat_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "diplomat_met"
+          ],
+          "note": "At the Congress of Vienna, Tsar Alexander I sponsored the Holy Alliance, in which Russia, Prussia and Austria joined to defend religion and the established order."
+         }
+        },
+        {
+         "lines": [
+          "Tsar Nicholas said Russia must protect Christian interests in the Holy Land. That was one of his reasons for this war."
+         ]
+        }
+       ],
+       "id": "diplomat",
+       "at": [
+        30,
+        12
+       ]
+      },
+      {
+       "name": "Censor",
+       "sprite": "c21_censor",
+       "talk": [
+        {
+         "lines": [
+          "I check the newspapers and the schools. Only a small part of Russia has either, and I watch them closely.",
+          "Critics of the tsar do their talking far away, in Paris and London. It changes little here."
+         ],
+         "if": [
+          "!censor_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "censor_met"
+          ],
+          "note": "Under Nicholas I, newspapers and schools were tightly supervised. Political critics worked mostly in exile in places like Paris and London, with little effect on Russia."
+         }
+        },
+        {
+         "lines": [
+          "Europe had waves of revolution in 1830 and 1848. Russia largely avoided them. You are welcome."
+         ]
+        }
+       ],
+       "id": "censor",
+       "at": [
+        36,
+        8
+       ]
+      },
+      {
+       "name": "Polish Conscript",
+       "sprite": "c21_polish",
+       "talk": [
+        {
+         "lines": [
+          "I am from Poland. Russia has held most of it since the Congress of Vienna in 1815.",
+          "We rose up in 1830 and 1831. Tsar Nicholas crushed us with great brutality, and many of our leaders fled abroad."
+         ],
+         "if": [
+          "!polish_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "polish_met"
+          ],
+          "note": "Russia confirmed its hold on most of Poland in 1815. A Polish nationalist uprising in 1830 and 1831 was put down with great brutality by Nicholas I."
+         }
+        },
+        {
+         "lines": [
+          "Catholics, under an Orthodox power. We have not forgotten."
+         ]
+        }
+       ],
+       "id": "polish",
+       "at": [
+        4,
+        15
+       ]
+      },
+      {
+       "name": "Army Doctor",
+       "sprite": "c21_adoctor",
+       "talk": [
+        {
+         "lines": [
+          "Between patients I read Pushkin. He writes in the romantic style about the Russian soul and the dignity of common people.",
+          "Our rulers are proud of Russian art in Western styles. It is Western politics they cannot stand."
+         ],
+         "if": [
+          "!adoctor_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "adoctor_met"
+          ],
+          "note": "Russia's elite welcomed Western artistic styles, and writers like the poet Pushkin won respect. Thinkers with liberal or radical political ideas were censored."
+         }
+        },
+        {
+         "lines": [
+          "Poetry does not close a wound. But it helps me, at least."
+         ]
+        }
+       ],
+       "id": "adoctor",
+       "at": [
+        38,
+        15
+       ]
+      },
+      {
+       "name": "Visiting Landlord",
+       "sprite": "c21_landlord",
+       "talk": [
+        {
+         "lines": [
+          "The West pays well for my grain. So I make my serfs work more days. Simple.",
+          "Improve my farming methods? Why bother, when I can just demand more labor?"
+         ],
+         "if": [
+          "!landlord_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "landlord_met"
+          ],
+          "note": "Russian landlords raised grain exports to the West not by improving their methods but by tightening the labor demands on their serfs."
+         }
+        },
+        {
+         "lines": [
+          "You look clever. Tell me what leads to what, and I will pay you with this shiny thing from my fields."
+         ],
+         "if": [
+          "landlord_met",
+          "!landlord_quiz"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "cause",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Hm. Correct. A deal is a deal."
+           ],
+           "do": {
+            "set": [
+             "landlord_quiz"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Wrong. Think it over and try me again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "With the grain money I buy Western machines and fine things to show off. A cultured man needs his badges."
+         ]
+        }
+       ],
+       "id": "landlord",
+       "at": [
+        17,
+        16
+       ]
+      }
+     ]
+    }
+   },
+   "village": {
+    "name": "A Russian Village, 1861",
+    "sub": "The serfs are free. The land is not.",
+    "ambient": "leaves",
+    "birds": {
+     "sprite": "pigeon",
+     "n": 2
+    },
+    "scrolls": [
+     "Russia freed its serfs at about the same time that the United States and Brazil decided to free their slaves. Serfs got most of the land. Freed slaves got their freedom and nothing else.",
+     "Russian reformers did not mean to copy the West fully. They wanted to protect Russian institutions such as the landed nobles and the tightly knit peasant villages.",
+     "Serfdom had ended in western Europe after 1789, and in Prussia and Hungary after the revolutions of 1848. In Russia it lasted until 1861."
+    ],
+    "exits": {
+     "x": {
+      "to": "crimea",
+      "at": "p",
+      "travel": "West, back to the sea...\n\nThe Crimea, 1856."
+     },
+     "p": {
+      "to": "petersburg",
+      "at": "x",
+      "if": [
+       "tsar_won"
+      ],
+      "locked": "The zemstvo doctor has a question for you first.",
+      "travel": "East along the road, where the rails begin...\n\nSt. Petersburg, 1906. Smoke hangs over the city."
+     }
+    },
+    "map": [
+     "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+     "T..........................................T",
+     "T.*......................................*.T",
+     "T................X.........X............T..T",
+     "T.T.XXXXX..XXXXX..............XXXXXXXXX....T",
+     "T...XXXXX..XXXXX...XXXXX......XXXXXXXXX....T",
+     "T...XXXXX..XXXXX...XXXXX......XXXXXXXXX....T",
+     "T..................XXXXX......XXXXXXXXX....T",
+     "T.........................XXX..............T",
+     "T.X.......................XXX..............T",
+     "T.........X...............,,............X..T",
+     "T.........................,,...............T",
+     "T.........................,,...............T",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
+     "T.......,,.................................T",
+     "T.......,,.........WWWWWWWWW...............T",
+     "T.X.....,,X................................T",
+     "T..XXXXX,,........X......................X.T",
+     "T..XXXXX,,..XXXXX..........................T",
+     "T..XXXXX,,..XXXXX.............X........X...T",
+     "T...........XXXXX..........................T",
+     "T..............................~~~~~~~K....T",
+     "T..............................~~~~~~~.....T",
+     "T...........................X..~~~~~~~.....T",
+     "T..X...........................~~~~~~~.....T",
+     "T..........T.................K.............T",
+     "T.................X...............T....X.*.T",
+     "T..........................................T",
+     "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+    ],
+    "c21": {
+     "stations": [
+      {
+       "at": [
+        27,
+        11
+       ],
+       "name": "Payment cart",
+       "id": "cart",
+       "item": "sack",
+       "showIf": [
+        "elder_met"
+       ]
+      }
+     ],
+     "decor": [
+      [
+       "c21_manor",
+       34,
+       7
+      ],
+      [
+       "c21_cart",
+       27,
+       9
+      ],
+      [
+       "c21_zemstvo",
+       21,
+       7
+      ],
+      [
+       "c21_izba",
+       6,
+       6
+      ],
+      [
+       "c21_izba",
+       13,
+       6
+      ],
+      [
+       "c21_izba",
+       5,
+       20
+      ],
+      [
+       "c21_izba",
+       14,
+       21
+      ],
+      [
+       "c21_well",
+       10,
+       10
+      ],
+      [
+       "c21_field",
+       21,
+       19,
+       {
+        "dx": 8,
+        "flat": true
+       }
+      ],
+      [
+       "c21_field",
+       25,
+       19,
+       {
+        "dx": 8,
+        "flat": true
+       }
+      ],
+      [
+       "c21_field",
+       21,
+       22,
+       {
+        "dx": 8,
+        "flat": true
+       }
+      ],
+      [
+       "c21_field",
+       25,
+       22,
+       {
+        "dx": 8,
+        "flat": true
+       }
+      ],
+      [
+       "c21_field",
+       21,
+       25,
+       {
+        "dx": 8,
+        "flat": true
+       }
+      ],
+      [
+       "c21_field",
+       25,
+       25,
+       {
+        "dx": 8,
+        "flat": true
+       }
+      ],
+      [
+       "c21_hay",
+       18,
+       18
+      ],
+      [
+       "c21_hay",
+       28,
+       24
+      ],
+      [
+       "c21_hay",
+       39,
+       20
+      ],
+      [
+       "c21_birch",
+       2,
+       9
+      ],
+      [
+       "c21_birch",
+       17,
+       3
+      ],
+      [
+       "c21_birch",
+       27,
+       3
+      ],
+      [
+       "c21_birch",
+       40,
+       10
+      ],
+      [
+       "c21_birch",
+       41,
+       18
+      ],
+      [
+       "c21_birch",
+       10,
+       17
+      ],
+      [
+       "c21_birch",
+       18,
+       27
+      ],
+      [
+       "c21_birch",
+       39,
+       27
+      ],
+      [
+       "c21_birch",
+       3,
+       25
+      ],
+      [
+       "c21_birch",
+       30,
+       20
+      ],
+      [
+       "c21_birch",
+       2,
+       17
+      ]
+     ],
+     "people": [
+      {
+       "name": "Village Elder",
+       "sprite": "c21_elder",
+       "talk": [
+        {
+         "lines": [
+          "Welcome, strangers. It is 1861, and Tsar Alexander II has freed the serfs. We even got most of the land.",
+          "But it is no gift. We must pay for it, and we stay tied to the village until we do.",
+          "A payment is due at the cart by the manor. Carry three sacks of grain there for me? The woman by the far cottage has them."
+         ],
+         "if": [
+          "!elder_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "elder_met"
+          ],
+          "note": "In 1861 Alexander II emancipated the serfs. They received most of the land but had to make redemption payments for it, and stayed tied to their villages until they paid."
+         }
+        },
+        {
+         "lines": [
+          "Paid, for now. The money goes to the nobles, to keep their class alive.",
+          "We always thought this land was ours already. Here, take this for your sore back."
+         ],
+         "if": [
+          "sacks_done",
+          "!sacks_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "sacks_won"
+          ],
+          "shards": 1,
+          "note": "Redemption money went to the aristocrats to help preserve their class. The payments added greatly to peasant hardship, and peasants felt the land was theirs with no need to pay."
+         }
+        },
+        {
+         "lines": [
+          "The doctor at the zemstvo house has a hard question for you. Go and see him."
+         ],
+         "if": [
+          "sacks_won",
+          "!tsar_played"
+         ],
+         "mark": true
+        },
+        {
+         "lines": [
+          "We still work our small plots the way our grandfathers did. Freedom did not bring new methods."
+         ],
+         "if": [
+          "sacks_won"
+         ]
+        },
+        {
+         "lines": [
+          "Three sacks of grain, from the woman by the far cottage to the cart by the manor."
+         ]
+        }
+       ],
+       "id": "elder",
+       "at": [
+        10,
+        12
+       ]
+      },
+      {
+       "name": "Peasant Woman",
+       "sprite": "c21_woman",
+       "talk": [
+        {
+         "lines": [
+          "For the payment? Here. It is heavy. Everything is heavy."
+         ],
+         "if": [
+          "elder_met",
+          "!sacks_done",
+          "!carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:sack"
+         }
+        },
+        {
+         "lines": [
+          "One sack at a time. You are not an ox."
+         ],
+         "if": [
+          "elder_met",
+          "!sacks_done",
+          "carrying"
+         ]
+        },
+        {
+         "lines": [
+          "More babies in the village every year. We grow more potatoes now, and they fill many bellies.",
+          "More mouths, the same small plots. You can guess the rest."
+         ],
+         "if": [
+          "!woman_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "woman_met"
+          ],
+          "note": "Russia's population grew quickly, helped by wider use of the potato. With more people on small plots, rural unrest grew after 1861."
+         }
+        },
+        {
+         "lines": [
+          "Potatoes for breakfast. Potatoes for supper. Guess what is for lunch."
+         ]
+        }
+       ],
+       "id": "woman",
+       "at": [
+        9,
+        21
+       ]
+      },
+      {
+       "name": "Noble Landlord",
+       "sprite": "c21_noble",
+       "talk": [
+        {
+         "lines": [
+          "Yes, the serfs are free. But I kept part of the land, and the most fertile part, naturally.",
+          "The tsar has no wish to ruin us nobles. We are his most loyal friends, and most of his officials."
+         ],
+         "if": [
+          "!noble_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "noble_met"
+          ],
+          "note": "Emancipation protected the nobles. They kept part of the land, including the best of it, and remained the tsar's most reliable allies and the source of most bureaucrats."
+         }
+        },
+        {
+         "lines": [
+          "The freed serfs got no new political rights. The tsar's grip is as tight as ever. I sleep well."
+         ]
+        }
+       ],
+       "id": "noble",
+       "at": [
+        34,
+        9
+       ]
+      },
+      {
+       "name": "Zemstvo Doctor",
+       "sprite": "c21_zdoctor",
+       "talk": [
+        {
+         "lines": [
+          "I sit on the zemstvo, our new local council. We look after roads and schools.",
+          "But the big choices are the tsar's alone. Try it. Sit in his chair and choose as Alexander II did."
+         ],
+         "if": [
+          "sacks_won",
+          "!tsar_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:tsar"
+         }
+        },
+        {
+         "lines": [
+          "So you see how he ruled. Reform, yes. Sharing power, never.",
+          "We on the zemstvo get a taste of politics, but no say in the nation. Take this. Council business."
+         ],
+         "if": [
+          "tsar_played",
+          "!tsar_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "tsar_won"
+          ],
+          "shards": 1,
+          "note": "Alexander II created zemstvos, local councils that ran roads, schools and regional matters. They gave doctors and lawyers political experience but had no influence on national policy."
+         }
+        },
+        {
+         "lines": [
+          "Many of us doctors work for the zemstvo. People like me depend on what the state starts."
+         ],
+         "if": [
+          "tsar_won"
+         ]
+        },
+        {
+         "lines": [
+          "I am busy with a fever case. Help the elder first, then come and see me."
+         ]
+        }
+       ],
+       "id": "zdoctor",
+       "at": [
+        21,
+        9
+       ]
+      },
+      {
+       "name": "Soldier on Leave",
+       "sprite": "c21_soldier",
+       "talk": [
+        {
+         "lines": [
+          "The army is changing since the Crimea. Officers now rise by merit, and more of us are called up.",
+          "I learned new skills in uniform. Not bad for a peasant's son."
+         ],
+         "if": [
+          "!soldier_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "soldier_met"
+          ],
+          "note": "After the Crimean War the army was reformed. Officers were promoted by merit, recruitment was widened, and many peasants learned new skills through military service."
+         }
+        },
+        {
+         "lines": [
+          "Left, right, left, right. Now I cannot walk any other way."
+         ]
+        }
+       ],
+       "id": "soldier",
+       "at": [
+        16,
+        12
+       ]
+      },
+      {
+       "name": "Schoolteacher",
+       "sprite": "c21_teacher",
+       "talk": [
+        {
+         "lines": [
+          "The state now pays for some basic schools, though they spread unevenly. More Russians can read every year.",
+          "A few women even reach higher education now, and some become doctors."
+         ],
+         "if": [
+          "!teacher_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "teacher_met"
+          ],
+          "note": "From the reform era, literacy rose quickly in Russia. Some women won access to higher education, and a minority entered professions such as medicine."
+         }
+        },
+        {
+         "lines": [
+          "Geography lesson! Tell me where things belong, and you earn a gold star. Well, a shard."
+         ],
+         "if": [
+          "teacher_met",
+          "!teacher_quiz"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "region",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Top of the class. Here is your star."
+           ],
+           "do": {
+            "set": [
+             "teacher_quiz"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "No. Back to your seat, and try again later."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Sit up straight. Yes, you too, time traveler."
+         ]
+        }
+       ],
+       "id": "teacher",
+       "at": [
+        24,
+        10
+       ]
+      },
+      {
+       "name": "Angry Peasant",
+       "sprite": "c21_angry",
+       "talk": [
+        {
+         "lines": [
+          "Pay for our own land? We have worked it for generations!",
+          "Mark my words. Our hopes were raised, and now they are dashed. There will be more risings, not fewer."
+         ],
+         "if": [
+          "!angry_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "angry_met"
+          ],
+          "note": "Emancipation did not bring contentment. Peasant uprisings became more common as hopes for a better future were dashed by the limits of the reform."
+         }
+        },
+        {
+         "lines": [
+          "Tell me what causes what around here. If you are right, I will stop shouting. And give you this."
+         ],
+         "if": [
+          "angry_met",
+          "!angry_quiz"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "cause",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Huh. You understand us better than the tsar does."
+           ],
+           "do": {
+            "set": [
+             "angry_quiz"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Wrong! Now I am shouting again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Some villages seize the record books that say what they owe, and burn them. I am only saying."
+         ]
+        }
+       ],
+       "id": "angry",
+       "at": [
+        23,
+        20
+       ]
+      },
+      {
+       "name": "Law Clerk",
+       "sprite": "c21_lawclerk",
+       "talk": [
+        {
+         "lines": [
+          "New law codes. Now that serfs are free in the eyes of the law, the old harsh punishments are cut back.",
+          "Free, but with strings. Some restrictions stay for now."
+         ],
+         "if": [
+          "!lawclerk_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "lawclerk_met"
+          ],
+          "note": "New law codes under Alexander II cut back traditional punishments, since former serfs were now legally free, though still under transitional restrictions."
+         }
+        },
+        {
+         "lines": [
+          "Paper, paper, paper. Reform is mostly paper."
+         ]
+        }
+       ],
+       "id": "lawclerk",
+       "at": [
+        18,
+        10
+       ]
+      },
+      {
+       "name": "Young Peasant",
+       "sprite": "c21_youth",
+       "talk": [
+        {
+         "lines": [
+          "I am off to the city to find work. More of us go every year.",
+          "Russia needs workers who can move to new jobs. Well, here I go."
+         ],
+         "if": [
+          "!youth_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "youth_met"
+          ],
+          "note": "Emancipation helped create a larger urban labor force, which Russia needed in order to industrialize. It did not bring a revolution in farm productivity."
+         }
+        },
+        {
+         "lines": [
+          "East along the road, they say. Factories and railways."
+         ]
+        }
+       ],
+       "id": "youth",
+       "at": [
+        40,
+        12
+       ]
+      }
+     ]
+    }
+   },
+   "petersburg": {
+    "name": "St. Petersburg, 1906",
+    "sub": "Factories, strikes and a new Duma",
+    "ambient": "smoke",
+    "birds": {
+     "sprite": "pigeon",
+     "n": 2
+    },
+    "scrolls": [
+     "After Alexander II was killed in 1881, repression grew. Poles were closely watched, Ukrainians were forced to learn in Russian, and mass attacks called pogroms drove many Jews to emigrate.",
+     "Russia took parts of northern Manchuria along its new railroad and long leases on Chinese land in the 1890s. Japan, worried about northern China and Korea, went to war in 1904.",
+     "Russia helped create new Slavic nations in the Balkans, such as Serbia and Bulgaria. Its moves there after 1905 won nothing solid, but they helped lead to World War I."
+    ],
+    "exits": {
+     "x": {
+      "to": "village",
+      "at": "p",
+      "travel": "West, back down the road...\n\nA Russian village, 1861."
+     },
+     "p": {
+      "to": "edo",
+      "at": "x",
+      "if": [
+       "who_won"
+      ],
+      "locked": "The striking worker wants to know if you can be trusted.",
+      "travel": "East, to the far end of the long railway, and back through the years...\n\nJapan. Edo Bay, 1853."
+     }
+    },
+    "map": [
+     "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+     "H__________________________________________H",
+     "H_*______________________________________*_H",
+     "H________________XXXXXXXXXX________________H",
+     "H___XXXXXXXXXXX__XXXXXXXXXX_XXXXXXXXXXX____H",
+     "H___XXXXXXXXXXX__XXXXXXXXXX_XXXXXXXXXXX____H",
+     "H___XXXXXXXXXXX__XXXXXXXXXX_XXXXXXXXXXX____H",
+     "H___XXXXXXXXXXX_____________XXXXXXXXXXX____H",
+     "H__________________________________________H",
+     "H__________________________________________H",
+     "H__________________________________________H",
+     "H_X_____________X__________X_____________X_H",
+     "H__________________________________________H",
+     "x__________________________________________p",
+     "x__________________________________________p",
+     "H__________________________________________H",
+     "H__________X__________________X____________H",
+     "H,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,XXXXXXXXX,,H",
+     "H,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,XXXXXXXXX,,H",
+     "H,,,,,,,,,,,,,,X,,,,,,,,,,,,,,,,XXXXXXXXX,,H",
+     "H,,,,XXX,,,,,,,,,,,,,,,XXXXXXX,,XXXXXXXXX,,H",
+     "H,,,,,,,,,,,,,,,,,,,,,,XXXXXXX,,,,,,,,,,,,,H",
+     "H,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,H",
+     "H,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,H",
+     "H,,X,,,,,,,,,,,,,,,,*,,,,,,,,,,,,,,,,,,,,X,H",
+     "H,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,H",
+     "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    ],
+    "c21": {
+     "stations": [
+      {
+       "at": [
+        25,
+        22
+       ],
+       "name": "Engine",
+       "id": "engine",
+       "item": "coal",
+       "showIf": [
+        "engineer_met"
+       ]
+      }
+     ],
+     "decor": [
+      [
+       "c21_factory",
+       9,
+       7
+      ],
+      [
+       "c21_tenement",
+       19,
+       6
+      ],
+      [
+       "c21_tenement",
+       24,
+       6
+      ],
+      [
+       "c21_duma",
+       33,
+       7
+      ],
+      [
+       "c21_lamp",
+       16,
+       11
+      ],
+      [
+       "c21_lamp",
+       27,
+       11
+      ],
+      [
+       "c21_lamp",
+       2,
+       11
+      ],
+      [
+       "c21_lamp",
+       41,
+       11
+      ],
+      [
+       "c21_tracks",
+       22,
+       21,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c21_loco",
+       26,
+       21
+      ],
+      [
+       "c21_station",
+       36,
+       20
+      ],
+      [
+       "c21_coalpile",
+       6,
+       20
+      ],
+      [
+       "c21_barrels",
+       15,
+       19
+      ],
+      [
+       "c21_barrels",
+       41,
+       24
+      ],
+      [
+       "c21_barrels",
+       3,
+       24
+      ],
+      [
+       "c21_lamp",
+       30,
+       16
+      ],
+      [
+       "c21_lamp",
+       11,
+       16
+      ]
+     ],
+     "people": [
+      {
+       "name": "Railway Engineer",
+       "sprite": "c21_engineer",
+       "talk": [
+        {
+         "lines": [
+          "Welcome to St. Petersburg. It is 1906, and Russia runs on rails now.",
+          "Since the 1870s we have laid track everywhere. The trans-Siberian line links European Russia with the Pacific.",
+          "My engine is hungry. Bring three loads of coal from the heaver across the yard?"
+         ],
+         "if": [
+          "!engineer_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "engineer_met"
+          ],
+          "note": "Russia built a large railroad network from the 1870s. Its crowning work, the trans-Siberian railroad, linked European Russia with the Pacific."
+         }
+        },
+        {
+         "lines": [
+          "Full steam! Railways need iron and coal, so those industries boomed too.",
+          "Trains also carry our grain west for sale. That pays for Western machines. Here, this was in the firebox."
+         ],
+         "if": [
+          "coal_done",
+          "!coal_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "coal_won"
+          ],
+          "shards": 1,
+          "note": "The railroad boom stimulated Russia's iron and coal industries and its grain exports to the West, which earned money for advanced Western machinery. It also opened up Siberia."
+         }
+        },
+        {
+         "lines": [
+          "There is a striking worker up by the factory. Go and hear what the workers have to say."
+         ],
+         "if": [
+          "coal_won",
+          "!who_played"
+         ],
+         "mark": true
+        },
+        {
+         "lines": [
+          "The line to the Pacific pulled Russia deeper into Asia. And into trouble with Japan."
+         ],
+         "if": [
+          "coal_won"
+         ]
+        },
+        {
+         "lines": [
+          "Three loads of coal, from the heaver to my engine."
+         ]
+        }
+       ],
+       "id": "engineer",
+       "at": [
+        30,
+        22
+       ]
+      },
+      {
+       "name": "Coal Heaver",
+       "sprite": "c21_heaver",
+       "talk": [
+        {
+         "lines": [
+          "Coal for the engine? Take a load. Mind your clean clothes."
+         ],
+         "if": [
+          "engineer_met",
+          "!coal_done",
+          "!carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:coal"
+         }
+        },
+        {
+         "lines": [
+          "You have a load already. Off you go."
+         ],
+         "if": [
+          "engineer_met",
+          "!coal_done",
+          "carrying"
+         ]
+        },
+        {
+         "lines": [
+          "I came from the village to find work. So many of us did.",
+          "The factories are huge and the conditions are harsh. And we have no legal way to push back."
+         ],
+         "if": [
+          "!heaver_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "heaver_met"
+          ],
+          "note": "A new industrial working class grew quickly in Russian cities, drawn from the troubled countryside. Unions and strikes were illegal, and workers became radical."
+         }
+        },
+        {
+         "lines": [
+          "Shovel, lift, carry. At least it is warm near the engine."
+         ]
+        }
+       ],
+       "id": "heaver",
+       "at": [
+        8,
+        21
+       ]
+      },
+      {
+       "name": "Finance Clerk",
+       "sprite": "c21_fclerk",
+       "talk": [
+        {
+         "lines": [
+          "I served Count Witte, finance minister from 1892 to 1903. High tariffs to protect our new industry, and better banks.",
+          "He invited foreigners to build great factories here. By 1900 about half of Russian industry was foreign owned."
+         ],
+         "if": [
+          "!fclerk_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "fclerk_met"
+          ],
+          "note": "Sergei Witte, finance minister from 1892 to 1903, used high tariffs, a better banking system and Western investment to speed up Russian industry."
+         }
+        },
+        {
+         "lines": [
+          "We are fourth in the world in steel, and second only to the United States in oil. We also owe a great deal of money."
+         ]
+        }
+       ],
+       "id": "fclerk",
+       "at": [
+        36,
+        22
+       ]
+      },
+      {
+       "name": "Factory Woman",
+       "sprite": "c21_weaver",
+       "talk": [
+        {
+         "lines": [
+          "At some factories they fine us for coming late, for poor work, even for laughing.",
+          "Sit down because you feel ill? That is a fine too. The fines can eat most of a day's pay."
+         ],
+         "if": [
+          "!weaver_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "weaver_met"
+          ],
+          "note": "A doctor and reformer, M. I. Pokrovskaia, reported that Russian factory women were fined for lateness, for laughing, and even for sitting down when they felt unwell."
+         }
+        },
+        {
+         "lines": [
+          "I have no money, but I have a good head for dates. Match me, and this is yours."
+         ],
+         "if": [
+          "weaver_met",
+          "!weaver_quiz"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "timeline",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Right! Here. I found it under my loom."
+           ],
+           "do": {
+            "set": [
+             "weaver_quiz"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "No. Come back and try again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Do not make me laugh. I cannot afford it."
+         ]
+        }
+       ],
+       "id": "weaver",
+       "at": [
+        9,
+        9
+       ]
+      },
+      {
+       "name": "British Factory Owner",
+       "sprite": "c21_owner",
+       "talk": [
+        {
+         "lines": [
+          "Splendid country for business. British, German and French firms run many of the big factories here.",
+          "Frankly, many factories and workers are not up to Western standards. But Russia is so very large."
+         ],
+         "if": [
+          "!owner_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "owner_met"
+          ],
+          "note": "By 1900 about half of Russian industry was foreign owned, led by British, German and French industrialists. Russia's rank came more from its size and resources than from thorough mechanization."
+         }
+        },
+        {
+         "lines": [
+          "Russia has no large, confident middle class of its own. So the state and we foreigners fill the gap."
+         ]
+        }
+       ],
+       "id": "owner",
+       "at": [
+        13,
+        10
+       ]
+      },
+      {
+       "name": "Striking Worker",
+       "sprite": "c21_striker",
+       "talk": [
+        {
+         "lines": [
+          "We lost the war with Japan, and the whole country rose up. Strikes in the cities, risings in the villages.",
+          "So many names and groups in Russia now. Can you match who is who? Prove it, and I will trust you."
+         ],
+         "if": [
+          "coal_won",
+          "!who_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:who"
+         }
+        },
+        {
+         "lines": [
+          "You know them all. First the tsar sent the police, which only made the crowds angrier. Then he gave us a parliament, the Duma.",
+          "Keep this. And keep your head down."
+         ],
+         "if": [
+          "who_played",
+          "!who_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "who_won"
+          ],
+          "shards": 1,
+          "note": "Defeat by Japan set off the Revolution of 1905. Workers held general strikes and peasants rose. After police repression failed, the tsar created a national parliament, the Duma."
+         }
+        },
+        {
+         "lines": [
+          "Our strikes are illegal. So are our unions. We do it anyway."
+         ],
+         "if": [
+          "who_won"
+         ]
+        },
+        {
+         "lines": [
+          "The engineer needs a hand in the rail yard. Help him, then find me."
+         ]
+        }
+       ],
+       "id": "striker",
+       "at": [
+        12,
+        12
+       ]
+      },
+      {
+       "name": "Radical Student",
+       "sprite": "c21_student",
+       "talk": [
+        {
+         "lines": [
+          "We are the intelligentsia. We want political freedom and deep social change, but not a copy of the materialistic West.",
+          "Some radicals are anarchists who want no government at all. Their leader Bakunin said tearing down must come first."
+         ],
+         "if": [
+          "!student_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "student_met"
+          ],
+          "note": "The intelligentsia were educated Russians who wanted radical change while keeping a distinct Russian culture. Anarchists, such as Bakunin, wanted to abolish all formal government."
+         }
+        },
+        {
+         "lines": [
+          "Others follow Marx. Lenin says Russia can have a workers' revolution without waiting for a middle-class one.",
+          "His group is the Bolsheviks. It means majority. They are really a minority. Do not tell Lenin."
+         ],
+         "if": [
+          "student_met",
+          "!student_more"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "student_more"
+          ],
+          "note": "Lenin, born Vladimir Ilyich Ulyanov, adapted Marxism for Russia and insisted on disciplined revolutionary cells. His followers were the Bolsheviks, or majority party, though really a minority."
+         }
+        },
+        {
+         "lines": [
+          "In 1881 a terrorist bomb killed Tsar Alexander II. After that, the tsars only pressed down harder."
+         ]
+        }
+       ],
+       "id": "student",
+       "at": [
+        20,
+        9
+       ]
+      },
+      {
+       "name": "Duma Deputy",
+       "sprite": "c21_deputy",
+       "talk": [
+        {
+         "lines": [
+          "I sit in the Duma, our new national parliament. For a moment it felt like a new Russia.",
+          "But Tsar Nicholas II cannot give up ruling alone. Bit by bit, our powers are being taken away."
+         ],
+         "if": [
+          "!deputy_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "deputy_met"
+          ],
+          "note": "The Duma was steadily stripped of power. Nicholas II could not give up autocratic rule, so it became a hollow institution that satisfied no one."
+         }
+        },
+        {
+         "lines": [
+          "A parliament that cannot decide anything. It is a very nice building, though."
+         ]
+        }
+       ],
+       "id": "deputy",
+       "at": [
+        33,
+        9
+       ]
+      },
+      {
+       "name": "Prosperous Farmer",
+       "sprite": "c21_kulak",
+       "talk": [
+        {
+         "lines": [
+          "Minister Stolypin has changed the rules. We peasants are freer from redemption payments and from the village's control.",
+          "I can buy and sell land more freely now. I bought more fields. They call farmers like me kulaks."
+         ],
+         "if": [
+          "!kulak_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "kulak_met"
+          ],
+          "note": "The Stolypin reforms gave peasants more freedom from redemption payments and village controls, and let them buy and sell land. Go-getting farmers called kulaks grew more and bought more."
+         }
+        },
+        {
+         "lines": [
+          "My neighbors do not like me much. My harvest does."
+         ]
+        }
+       ],
+       "id": "kulak",
+       "at": [
+        38,
+        12
+       ]
+      },
+      {
+       "name": "Bookseller",
+       "sprite": "c21_bookseller",
+       "talk": [
+        {
+         "lines": [
+          "Russian novels are brilliant just now. Tolstoy and Dostoevsky write about a special Russian spirit.",
+          "Turgenev prefers modern, Western values. And for music, there is Tchaikovsky."
+         ],
+         "if": [
+          "!bookseller_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "bookseller_met"
+          ],
+          "note": "Late nineteenth-century Russia shone in culture: the novels of Turgenev, Tolstoy and Dostoevsky, the music of Tchaikovsky, and the science of Ivan Pavlov on conditioned reflexes."
+         }
+        },
+        {
+         "lines": [
+          "A word game? I sell words all day. Get mine right and you may have this odd glowing bookmark."
+         ],
+         "if": [
+          "bookseller_met",
+          "!bookseller_quiz"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "vocab",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Well read! It is yours."
+           ],
+           "do": {
+            "set": [
+             "bookseller_quiz"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Not that one. Read a little more and come back."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "So many new readers since the reforms. Good for Russia. Good for my shop."
+         ]
+        }
+       ],
+       "id": "bookseller",
+       "at": [
+        24,
+        11
+       ]
+      },
+      {
+       "name": "Wounded Sailor",
+       "sprite": "c21_sailor",
+       "talk": [
+        {
+         "lines": [
+          "I was in the war against Japan. They struck our fleet at Port Arthur first.",
+          "Then our Baltic fleet sailed all that way to help, and was humbled at Tsushima Strait. That ended it."
+         ],
+         "if": [
+          "!sailor_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "sailor_met"
+          ],
+          "note": "In the Russo-Japanese War (1904-1905), Japan attacked the Russian fleet at Port Arthur. A fleet sent from the Baltic was humiliated at Tsushima Strait, which effectively ended the war."
+         }
+        },
+        {
+         "lines": [
+          "Nobody expected Japan to win. Except Japan."
+         ]
+        }
+       ],
+       "id": "sailor",
+       "at": [
+        4,
+        16
+       ]
+      }
+     ]
+    }
+   },
+   "edo": {
+    "name": "Edo Bay, 1853",
+    "sub": "Black ships off the shogun's coast",
+    "ambient": "petals",
+    "birds": {
+     "sprite": "gull",
+     "n": 2
+    },
+    "scrolls": [
+     "Under the shoguns, Neo-Confucianism gained ground among the elite at the expense of Buddhism. Japan grew more secular, so there was no strong religious resistance to change.",
+     "In the 1860s samurai attacked foreigners, and Western ships bombarded feudal forts. Civil war broke out in 1866, fought with surplus weapons from the American Civil War.",
+     "In 1868 the winning reformers proclaimed a new emperor, Mutsuhito. His reign was called Meiji, which means Enlightened. In his name, samurai leaders put down the shogun's troops."
+    ],
+    "exits": {
+     "x": {
+      "to": "petersburg",
+      "at": "p",
+      "travel": "West, and forward through the years...\n\nSt. Petersburg, 1906."
+     },
+     "p": {
+      "to": "tokyo",
+      "at": "x",
+      "if": [
+       "ships_won"
+      ],
+      "locked": "The official is waiting to hear about the black ships.",
+      "travel": "The shogun falls. A young emperor takes his place...\n\nTokyo, 1890. The Meiji era."
+     }
+    },
+    "map": [
+     "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+     "T..........................................T",
+     "T.*......................................*.T",
+     "T..S..........S...XXXXXXXXX...S............T",
+     "T....XXXXX........XXXXXXXXX.......XXXXX.S..T",
+     "T....XXXXX........XXXXXXXXX.......XXXXX....T",
+     "T....XXXXX........XXXXXXXXX.......XXXXX....T",
+     "T....................,,....................T",
+     "T.B.............S....,,....................T",
+     "T......XXXXXXX...L...,,....L.....XXXXX...B.T",
+     "T......XXXXXXX.......,,..........XXXXX.....T",
+     "T......XXXXXXX.......,,..........XXXXX.....T",
+     "T....................,,....................T",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
+     "T....................,,....................T",
+     "T..S........B..hh....,,......B...........S.T",
+     "T::::::::::::::::::::::::::::::::::::::::::T",
+     "T::::::::::::::::::::::::::::::::::::::::::T",
+     "T::::::::::::::::::::::::::::::::::::::::::T",
+     "EEEEEEEEEEEEEEEEEEEEEvvEEEEEEEEEEEEEEEEEEEEE",
+     "~~~~~~~~~~~~~~~~~~~~~vv~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~vv~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~v*~XXX~~~~~~~~~~~~~~~~~",
+     "~~~~~~XXXXXXXXX~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~XXXXXXXXX~~~~~~~~~~~~~~~XXXXXXXXX~~~~~",
+     "~~~~~~XXXXXXXXX~~~~~~~~~~~~~~~XXXXXXXXX~~~~~",
+     "~~~~~~XXXXXXXXX~~~~~~~~~~~~~~~XXXXXXXXX~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~XXXXXXXXX~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    ],
+    "c21": {
+     "decor": [
+      [
+       "c21_office",
+       22,
+       6
+      ],
+      [
+       "c21_townhouse",
+       7,
+       6
+      ],
+      [
+       "c21_townhouse",
+       36,
+       6
+      ],
+      [
+       "c21_school",
+       10,
+       11
+      ],
+      [
+       "c21_townhouse",
+       35,
+       11
+      ],
+      [
+       "c21_boat",
+       25,
+       23
+      ],
+      [
+       "c21_blackship",
+       10,
+       27
+      ],
+      [
+       "c21_blackship",
+       34,
+       28,
+       {
+        "dx": -4
+       }
+      ]
+     ],
+     "people": [
+      {
+       "name": "Shogun's Official",
+       "sprite": "c21_official",
+       "talk": [
+        {
+         "lines": [
+          "It is 1853. American warships sit in Edo Bay. Their commodore, Matthew Perry, demands that we let Americans trade here.",
+          "He threatens to bombard us, and our navy cannot stop him. What should Japan do?",
+          "Hear three voices in town first. The teacher, the Dutch Studies scholar and the National Studies scholar."
+         ],
+         "if": [
+          "!official_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "official_met"
+          ],
+          "note": "In 1853 the American commodore Matthew Perry brought a squadron into Edo Bay and used the threat of bombardment to insist that Japan open to American trade."
+         }
+        },
+        {
+         "lines": [
+          "Three voices, three answers. Now go down to the pier. The boatman will row you out among the black ships."
+         ],
+         "if": [
+          "voices>=3",
+          "!ships_played"
+         ],
+         "mark": true
+        },
+        {
+         "lines": [
+          "You have seen them up close. Their navy is too strong. We have no choice but to open Japan.",
+          "Our whole system depended on keeping the world out. I fear what comes next. Take this, and go east."
+         ],
+         "if": [
+          "ships_played",
+          "!ships_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "ships_won"
+          ],
+          "shards": 1,
+          "note": "The shogunate saw no choice but to open Japan. In 1854 Perry won the right to station a consul, and in 1856 two ports were opened. Britain, Russia and Holland soon won similar rights."
+         }
+        },
+        {
+         "lines": [
+          "Westerners living here will answer to their own officials, not to Japanese law. Just as in China."
+         ],
+         "if": [
+          "ships_won"
+         ]
+        },
+        {
+         "lines": [
+          "Hear the teacher, the Dutch Studies scholar and the National Studies scholar. Then come back."
+         ]
+        }
+       ],
+       "id": "official",
+       "at": [
+        22,
+        8
+       ]
+      },
+      {
+       "name": "Terakoya Teacher",
+       "sprite": "c21_sensei",
+       "talk": [
+        {
+         "lines": [
+          "This is a terakoya, a school for common people. Reading, writing and a little Confucius.",
+          "More of our people can read than almost anywhere outside the West. That will matter, whatever comes."
+         ],
+         "if": [
+          "official_met",
+          "!seen_sensei"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_sensei"
+          ],
+          "add": {
+           "voices": 1
+          },
+          "note": "Terakoya were commoner schools that taught reading, writing and basic Confucianism. By 1859 more than 40 percent of Japanese men and over 15 percent of women could read."
+         }
+        },
+        {
+         "lines": [
+          "Brushes down! No, not you. You may keep talking."
+         ]
+        }
+       ],
+       "id": "sensei",
+       "at": [
+        10,
+        12
+       ]
+      },
+      {
+       "name": "Dutch Studies Scholar",
+       "sprite": "c21_dutchsch",
+       "talk": [
+        {
+         "lines": [
+          "Some of us kept up our Dutch to deal with the traders at Nagasaki. Through Dutch books we found Western science.",
+          "Their anatomy books beat the Chinese ones. I say trade more freely with the West, and learn."
+         ],
+         "if": [
+          "official_met",
+          "!seen_dutchsch"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_dutchsch"
+          ],
+          "add": {
+           "voices": 1
+          },
+          "note": "Dutch Studies scholars learned Western science through Dutch books after the ban on Western books ended in 1720. By 1850 their schools were in all major cities."
+         }
+        },
+        {
+         "lines": [
+          "When I meet a student of Chinese books, I just feel sorry for him."
+         ]
+        }
+       ],
+       "id": "dutchsch",
+       "at": [
+        15,
+        11
+       ]
+      },
+      {
+       "name": "National Studies Scholar",
+       "sprite": "c21_national",
+       "talk": [
+        {
+         "lines": [
+          "Japan has its own greatness. The office of the emperor. The Shinto faith.",
+          "Our land is the source of all other lands, and it excels them in everything. So my school teaches."
+         ],
+         "if": [
+          "official_met",
+          "!seen_national"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_national"
+          ],
+          "add": {
+           "voices": 1
+          },
+          "note": "The national studies school praised Japanese traditions, including the office of emperor and the Shinto religion. It later helped inspire ultranationalist feeling."
+         }
+        },
+        {
+         "lines": [
+          "In all matters Japan excels. I have checked."
+         ]
+        }
+       ],
+       "id": "national",
+       "at": [
+        30,
+        12
+       ]
+      },
+      {
+       "name": "Daimyo",
+       "sprite": "c21_daimyo",
+       "talk": [
+        {
+         "lines": [
+          "I am a daimyo, a lord of my own lands. Give in to the foreigners? Never!",
+          "We lords pushed back so hard that the shogun had to ask the emperor for support. Imagine. The emperor, in politics again."
+         ],
+         "if": [
+          "!daimyo_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "daimyo_met"
+          ],
+          "note": "The conservative daimyo opposed opening Japan. Their resistance forced the shogun to appeal to the emperor, who began to emerge from centuries as a mainly religious and ceremonial figure."
+         }
+        },
+        {
+         "lines": [
+          "Things were fine as they were. Things are always fine as they were."
+         ]
+        }
+       ],
+       "id": "daimyo",
+       "at": [
+        26,
+        8
+       ]
+      },
+      {
+       "name": "Young Samurai",
+       "sprite": "c21_samurai",
+       "talk": [
+        {
+         "lines": [
+          "The shogun pays us samurai a stipend for our loyalty. But his government keeps running short of money.",
+          "Some of us see a chance in all this. A weak shogun can be unseated."
+         ],
+         "if": [
+          "!samurai_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "samurai_met"
+          ],
+          "note": "The shogunate paid stipends to the samurai while its taxes rested on farming, so it often ran short of money. Some samurai saw change as a chance to unseat the shogun."
+         }
+        },
+        {
+         "lines": [
+          "You like dates? So do I. Get mine right and this is yours. I found it on the beach."
+         ],
+         "if": [
+          "samurai_met",
+          "!samurai_quiz"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "timeline",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Correct. A promise is a promise."
+           ],
+           "do": {
+            "set": [
+             "samurai_quiz"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Wrong. Practice, then return."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "The budget reform of 1841 to 1843 failed. The shogunate is weaker for it."
+         ]
+        }
+       ],
+       "id": "samurai",
+       "at": [
+        18,
+        15
+       ]
+      },
+      {
+       "name": "Soy Sauce Merchant",
+       "sprite": "c21_merchant",
+       "talk": [
+        {
+         "lines": [
+          "Business grows. Big merchant companies hold monopoly rights, and country workshops make soy sauce and silk for us to sell.",
+          "Yet the shogun's taxes still rest on farming, not on trade. I am not complaining."
+         ],
+         "if": [
+          "!merchant_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "merchant_met"
+          ],
+          "note": "Japan's economy kept developing under the shoguns. Merchant companies won monopoly rights, and rural manufacturing of goods like soy sauce and silk expanded."
+         }
+        },
+        {
+         "lines": [
+          "A merchant knows where everything comes from. Do you? Answer, and I will throw in something shiny."
+         ],
+         "if": [
+          "merchant_met",
+          "!merchant_quiz"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "region",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Exactly right. Pleasure doing business."
+           ],
+           "do": {
+            "set": [
+             "merchant_quiz"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "No sale. Come back when you know your places."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Soy sauce! Makes anything taste better. Even bad news."
+         ]
+        }
+       ],
+       "id": "merchant",
+       "at": [
+        35,
+        12
+       ]
+      },
+      {
+       "name": "Farmer",
+       "sprite": "c21_farmer",
+       "talk": [
+        {
+         "lines": [
+          "Times are hard in the fields. There have been riots in many regions since my grandfather's day.",
+          "We are not rising against the government. We are angry at rich peasants, merchants and landlords."
+         ],
+         "if": [
+          "!farmer_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "farmer_met"
+          ],
+          "note": "Rural riots grew from the late 1700s. They were aimed at wealthy peasants, merchants and landlords rather than at the government, but they made leaders more willing to consider change."
+         }
+        },
+        {
+         "lines": [
+          "The officials put the riots down without much trouble. They still worry, though."
+         ]
+        }
+       ],
+       "id": "farmer",
+       "at": [
+        5,
+        15
+       ]
+      },
+      {
+       "name": "American Officer",
+       "sprite": "c21_american",
+       "talk": [
+        {
+         "lines": [
+          "Compliments of Commodore Perry. We want Japan open to American trade, and we mean to have it.",
+          "Our warships make the argument for us."
+         ],
+         "if": [
+          "!american_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "american_met"
+          ],
+          "note": "The United States pressed Japan much as the Opium War had pressed China, using Western military superiority to demand open markets for its growing economy."
+         }
+        },
+        {
+         "lines": [
+          "We will be back next year for your answer. Do have one ready."
+         ]
+        }
+       ],
+       "id": "american",
+       "at": [
+        25,
+        18
+       ]
+      },
+      {
+       "name": "Harbor Boatman",
+       "sprite": "c21_boatman",
+       "talk": [
+        {
+         "lines": [
+          "You want a close look at the black ships? Hop in. Catch what fits the call, and steer clear of the rest."
+         ],
+         "if": [
+          "voices>=3",
+          "!ships_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:ships"
+         }
+        },
+        {
+         "lines": [
+          "Back on dry land. Tell the official what you saw."
+         ],
+         "if": [
+          "ships_played",
+          "!ships_won"
+         ]
+        },
+        {
+         "lines": [
+          "Back in 1791 a book said Japan needed a strong navy. I am one man with one boat."
+         ],
+         "if": [
+          "ships_won"
+         ]
+        },
+        {
+         "lines": [
+          "The official said to hear three voices in town first. I can wait. Those ships are not leaving."
+         ],
+         "if": [
+          "official_met"
+         ]
+        },
+        {
+         "lines": [
+          "Big ships. Very big ships. Go and talk to the official by the gate."
+         ]
+        }
+       ],
+       "id": "boatman",
+       "at": [
+        20,
+        19
+       ]
+      }
+     ]
+    }
+   },
+   "tokyo": {
+    "name": "Tokyo, 1890",
+    "sub": "The first Diet meets",
+    "ambient": "petals",
+    "birds": {
+     "sprite": "gull",
+     "n": 2
+    },
+    "scrolls": [
+     "In 1894 and 1895 Japan quickly beat China in a war for influence in Korea. Western powers then made Japan give up the Liaodong peninsula, which humiliated the Japanese.",
+     "A 1902 alliance with Britain showed that Japan had arrived as an equal. In 1904 it went to war with Russia over Manchuria and Korea, and won thanks to its superior navy.",
+     "Japan annexed Korea in 1910 and joined the imperialist powers. In the West, fear of its rise was given a scornful name, the yellow peril."
+    ],
+    "exits": {
+     "x": {
+      "to": "edo",
+      "at": "p",
+      "travel": "Back through the years...\n\nEdo Bay, 1853."
+     }
+    },
+    "map": [
+     "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+     "H__________________________________________H",
+     "H_*______________________________________*_H",
+     "H_S_______________________________________SH",
+     "H___XXXXXXXXX___XXXXXXXXXXXXX_____XXXXX____H",
+     "H___XXXXXXXXX___XXXXXXXXXXXXX_____XXXXX____H",
+     "H___XXXXXXXXX___XXXXXXXXXXXXX_____XXXXX____H",
+     "H___XXXXXXXXX___XXXXXXXXXXXXX______________H",
+     "H__________________________________________H",
+     "H_____________X_______________X____________H",
+     "H_S_______________________________XXXXXXX__H",
+     "H_________________________________XXXXXXX__H",
+     "H__________________________________________H",
+     "x__________________________________________H",
+     "x__________________________________________H",
+     "H____XXXXXXXXX___________________________S_H",
+     "H_X__XXXXXXXXX____X_______X________________H",
+     "H____XXXXXXXXX_____________________________H",
+     "H____XXXXXXXXX_XXX_________________________H",
+     "H,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X,,,,,H",
+     "H,*,,,,,,,,,,,,,,,,,,,,,,X,,,,,,,,,,,,,,G,,H",
+     "H,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,H",
+     "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEvvEEEEEEEEEEEE",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~vv~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~vv~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~XXX~~~~~~~~~~~XXXXXXXXX~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~XXXXXXXXX~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~XXXXXXXXX~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~XXXXXXXXX~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    ],
+    "c21": {
+     "stations": [
+      {
+       "at": [
+        30,
+        23
+       ],
+       "name": "Steamer",
+       "id": "steamer",
+       "item": "silk",
+       "showIf": [
+        "minister_met"
+       ]
+      }
+     ],
+     "decor": [
+      [
+       "c21_ministry",
+       8,
+       7
+      ],
+      [
+       "c21_diet",
+       22,
+       7
+      ],
+      [
+       "c21_townhouse",
+       36,
+       6
+      ],
+      [
+       "c21_tracks",
+       30,
+       11,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c21_loco",
+       37,
+       11
+      ],
+      [
+       "c21_lamp",
+       14,
+       9
+      ],
+      [
+       "c21_lamp",
+       30,
+       9
+      ],
+      [
+       "c21_lamp",
+       18,
+       16
+      ],
+      [
+       "c21_lamp",
+       26,
+       16
+      ],
+      [
+       "c21_lamp",
+       2,
+       16
+      ],
+      [
+       "c21_mill",
+       9,
+       18
+      ],
+      [
+       "c21_silkbales",
+       16,
+       18
+      ],
+      [
+       "c21_barrels",
+       25,
+       20
+      ],
+      [
+       "c21_barrels",
+       37,
+       19
+      ],
+      [
+       "c21_steamer",
+       37,
+       28
+      ],
+      [
+       "c21_boat",
+       20,
+       25
+      ]
+     ],
+     "people": [
+      {
+       "name": "Fukuzawa Yukichi",
+       "sprite": "c21_fukuzawa",
+       "talk": [
+        {
+         "lines": [
+          "I am Fukuzawa Yukichi. I began traveling to America and Europe in 1860, and I came home sure that Japan must change.",
+          "Our old Confucian schooling undervalued science and mathematics. Western education does better there.",
+          "Look around Tokyo. Start with the man from the Ministry of Industry. He needs strong arms."
+         ],
+         "if": [
+          "!fuku_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "fuku_met"
+          ],
+          "note": "Fukuzawa Yukichi (1834-1904) was a leading educational reformer who visited the West from 1860. He argued that Confucian schooling undervalued science, mathematics and independence."
+         }
+        },
+        {
+         "lines": [
+          "Now, a question I like to ask. Russia and Japan both chose to change. How were they alike, and how different? Sort it out."
+         ],
+         "if": [
+          "meiji_won",
+          "!compare_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:compare"
+         }
+        },
+        {
+         "lines": [
+          "Well reasoned. Both states were centralized and strict. But Japan brought its business leaders into government.",
+          "Conservatives are cross with me, so I speak more softly these days. I have not changed my mind. Take these."
+         ],
+         "if": [
+          "compare_played",
+          "!compare_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "compare_won"
+          ],
+          "shards": 2,
+          "note": "Russia and Japan both industrialized late, with the state in the lead. Japan changed more deeply, brought business leaders into government, and avoided revolution."
+         }
+        },
+        {
+         "lines": [
+          "I did not like everything in the West. Their parliaments argue and divide. Still, we had much to learn."
+         ],
+         "if": [
+          "compare_won"
+         ]
+        },
+        {
+         "lines": [
+          "See the Ministry man, then the old samurai by the Diet. Come back to me after that."
+         ]
+        }
+       ],
+       "id": "fukuzawa",
+       "at": [
+        22,
+        9
+       ]
+      },
+      {
+       "name": "Ministry Official",
+       "sprite": "c21_minister",
+       "talk": [
+        {
+         "lines": [
+          "The Ministry of Industry was set up in 1870. We set economic policy and run mines, shipyards and metal plants.",
+          "But Japan is poor in coal and other raw materials. We must export to pay for machines. And what sells is silk.",
+          "Three bales of silk for the steamer at the pier, please. The mill girl has them."
+         ],
+         "if": [
+          "!minister_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "minister_met"
+          ],
+          "note": "Japan's Ministry of Industry, set up in 1870, set economic policy and ran mines, shipyards and metal plants. State banks, railroads and steamers built the base for industry."
+         }
+        },
+        {
+         "lines": [
+          "Loaded. That silk will help pay for machines from the West.",
+          "We abolished the guilds and the road tariffs inside Japan, so there is one national market. Here, for your work."
+         ],
+         "if": [
+          "silk_done",
+          "!silk_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "silk_won"
+          ],
+          "shards": 1,
+          "note": "Japan needed exports, above all silk, to pay for imported machines and raw materials such as coal. Guilds and internal road tariffs were abolished to create a national market."
+         }
+        },
+        {
+         "lines": [
+          "We use foreign advisors, and we watch them closely. More closely than Russia does."
+         ],
+         "if": [
+          "silk_won"
+         ]
+        },
+        {
+         "lines": [
+          "Three bales of silk, from the mill girl to the steamer at the pier."
+         ]
+        }
+       ],
+       "id": "minister",
+       "at": [
+        8,
+        9
+       ]
+      },
+      {
+       "name": "Silk Mill Girl",
+       "sprite": "c21_silkgirl",
+       "talk": [
+        {
+         "lines": [
+          "Silk for the steamer? Take a bale. Careful with it, please."
+         ],
+         "if": [
+          "minister_met",
+          "!silk_done",
+          "!carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:silk"
+         }
+        },
+        {
+         "lines": [
+          "One bale at a time, please."
+         ],
+         "if": [
+          "minister_met",
+          "!silk_done",
+          "carrying"
+         ]
+        },
+        {
+         "lines": [
+          "My family farms. They sold me into service at the silk works. The pay is very low.",
+          "Most of our silk goes to buyers in the West."
+         ],
+         "if": [
+          "!silkgirl_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "silkgirl_met"
+          ],
+          "note": "Japan's silk was made largely by poorly paid women working at home or in sweatshops. Some were sold into service by farm families. Protests were firmly repressed."
+         }
+        },
+        {
+         "lines": [
+          "They say Japan is growing rich. I have not met the part of Japan that is."
+         ]
+        }
+       ],
+       "id": "silkgirl",
+       "at": [
+        15,
+        20
+       ]
+      },
+      {
+       "name": "Former Samurai",
+       "sprite": "c21_oldsam",
+       "talk": [
+        {
+         "lines": [
+          "I was a samurai. Then the government ended our class and our stipends, and paid us in bonds that lost their value.",
+          "I have lived through all of it. Put the years in order for me, and I will know you understand."
+         ],
+         "if": [
+          "silk_won",
+          "!meiji_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:meiji"
+         }
+        },
+        {
+         "lines": [
+          "Just so. Some samurai rose up one last time in 1877. The new army of drafted men held firm.",
+          "I became a clerk. Others went into business or politics. Take this, and go back to Fukuzawa."
+         ],
+         "if": [
+          "meiji_played",
+          "!meiji_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "meiji_won"
+          ],
+          "shards": 1,
+          "note": "Between 1873 and 1876 the Meiji government abolished the samurai class and its stipends. A final samurai uprising came in 1877, but the new conscript army kept the nation secure."
+         }
+        },
+        {
+         "lines": [
+          "In 1871 the daimyo were replaced by prefects appointed by the national government. Feudal Japan was over."
+         ],
+         "if": [
+          "meiji_won"
+         ]
+        },
+        {
+         "lines": [
+          "The Ministry man is looking for help. See him first."
+         ]
+        }
+       ],
+       "id": "oldsam",
+       "at": [
+        27,
+        9
+       ]
+      },
+      {
+       "name": "Mitsubishi Manager",
+       "sprite": "c21_manager",
+       "talk": [
+        {
+         "lines": [
+          "Our founder, Iwasaki Yataro, was a samurai who began by buying weapons for a feudal lord. After 1868 he set up Mitsubishi.",
+          "The government gave him contracts for railroad and steamship lines, to compete with British companies."
+         ],
+         "if": [
+          "!manager_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "manager_met"
+          ],
+          "note": "Iwasaki Yataro (1834-1885), a former samurai, founded the Mitsubishi Company after 1868. Government contracts helped it grow into shipbuilding, mining, banking and transport."
+         }
+        },
+        {
+         "lines": [
+          "Huge industrial combines are forming in Japan in these years. Later, people will call them zaibatsu."
+         ]
+        }
+       ],
+       "id": "manager",
+       "at": [
+        34,
+        20
+       ]
+      },
+      {
+       "name": "Shibusawa Eiichi",
+       "sprite": "c21_shibusawa",
+       "talk": [
+        {
+         "lines": [
+          "I was born a peasant. I became a merchant, then an official of the Finance Ministry.",
+          "In 1873 I turned to banking. With other people's money, I set up cotton-spinning mills."
+         ],
+         "if": [
+          "!shibu_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "shibu_met"
+          ],
+          "note": "Shibusawa Eiichi, born a peasant, became a merchant, a Finance Ministry official and then a banker in 1873, funding cotton-spinning mills and other textile businesses."
+         }
+        },
+        {
+         "lines": [
+          "A banker thinks in causes and effects. Show me you can, and I will invest this in you."
+         ],
+         "if": [
+          "shibu_met",
+          "!shibu_quiz"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "cause",
+          "count": 1,
+          "win": {
+           "lines": [
+            "A sound answer. Your return, with interest."
+           ],
+           "do": {
+            "set": [
+             "shibu_quiz"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "A poor investment. Try again later."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Private business matters most in textiles. The state cannot do everything."
+         ]
+        }
+       ],
+       "id": "shibusawa",
+       "at": [
+        13,
+        12
+       ]
+      },
+      {
+       "name": "Diet Member",
+       "sprite": "c21_dietman",
+       "talk": [
+        {
+         "lines": [
+          "The constitution was issued in 1889. Now, in 1890, our parliament, the Diet, meets for the first time.",
+          "We may pass laws and approve budgets. But the emperor commands the military and names his own ministers."
+         ],
+         "if": [
+          "!dietman_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "dietman_met"
+          ],
+          "note": "The constitution of 1889 created the Diet. It could pass laws and approve budgets, but the emperor kept great powers, so parliament could advise the government, not control it."
+         }
+        },
+        {
+         "lines": [
+          "Only about 5 percent of Japanese men are rich enough to vote. I am one of them, luckily."
+         ]
+        }
+       ],
+       "id": "dietman",
+       "at": [
+        19,
+        9
+       ]
+      },
+      {
+       "name": "Primary Teacher",
+       "sprite": "c21_jteacher",
+       "talk": [
+        {
+         "lines": [
+          "There are primary schools for all children now. We teach science and technical subjects, and loyalty to the nation and the emperor.",
+          "In the 1870s hundreds of Western teachers came. Since 1879 we stress traditional morals again."
+         ],
+         "if": [
+          "!jteacher_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "jteacher_met"
+          ],
+          "note": "Meiji Japan built universal primary schooling that stressed science and loyalty to the emperor. After 1879, traditional moral education was stressed alongside the new skills."
+         }
+        },
+        {
+         "lines": [
+          "Foreign books on morality are banned, and the government inspects our textbooks."
+         ]
+        }
+       ],
+       "id": "jteacher",
+       "at": [
+        36,
+        8
+       ]
+      },
+      {
+       "name": "Modern Student",
+       "sprite": "c21_jstudent",
+       "talk": [
+        {
+         "lines": [
+          "Like my haircut? Western style. The old samurai topknot is out.",
+          "I brush my teeth, I use the Western calendar and I measure in meters. But my spirit is Japanese."
+         ],
+         "if": [
+          "!jstudent_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "jstudent_met"
+          ],
+          "note": "Many Japanese copied Western fashions, hygiene, the Western calendar and the metric system. Few became Christian, and they aimed to keep a distinctly Japanese spirit."
+         }
+        },
+        {
+         "lines": [
+          "My father hates my hair. The old and the young argue about such things a lot these days."
+         ]
+        }
+       ],
+       "id": "jstudent",
+       "at": [
+        24,
+        15
+       ]
+      },
+      {
+       "name": "Army Officer",
+       "sprite": "c21_jofficer",
+       "talk": [
+        {
+         "lines": [
+          "Our army rests on calling up all young men. Officers get formal training, and our weapons meet Western standards.",
+          "Western advisors helped us set up a modern navy too."
+         ],
+         "if": [
+          "!jofficer_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "jofficer_met"
+          ],
+          "note": "Japan's new army rested on universal conscription, with formal officer training and Western-standard weapons. Western advisors helped create a modern navy."
+         }
+        },
+        {
+         "lines": [
+          "Attention! Tell me the meaning of a word from these times. Get it right and you are dismissed, with a reward."
+         ],
+         "if": [
+          "jofficer_met",
+          "!jofficer_quiz"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "vocab",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Correct. Dismissed. Take this with you."
+           ],
+           "do": {
+            "set": [
+             "jofficer_quiz"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Incorrect. Study, then report back."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "The emperor commands the military directly. Our general staff follows the German style."
+         ]
+        }
+       ],
+       "id": "jofficer",
+       "at": [
+        4,
+        12
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}
