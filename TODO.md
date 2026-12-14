@@ -10,7 +10,7 @@ Last updated 2026-12-14. A new chat can start from this file: "Read TODO.md in t
 - Keep messages short. No em dashes or semicolons.
 
 ## Chapters 16 to 30
-- [ ] 16 art rework (branch redo-16)
+- [ ] 16 rebuilt in its own style, needs playtest
 - [ ] 19 rebuilt in its own style, needs playtest (map layouts changed)
 - [ ] 18 rebuilt in its own style, needs playtest
 - [ ] 17 merged locally with its own look, needs playtest

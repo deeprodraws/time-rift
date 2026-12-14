@@ -21,7 +21,7 @@ Co-op AP World History game. Phaser 3.80.1, plain JavaScript, no build step. Sto
 
 ## State
 - Chapters 16 to 22 are on local `all-chapters`. Nothing pushed since chapters 11 to 16.
-- Rebuilt to the style guide: 17 to 22. 16 has new games but its art is still flat (Calicut, Malacca), sent back on branch `redo-16`.
+- Rebuilt to the style guide and merged: 16 to 22. No builders are running. Next: build 23 to 30, or playtest 16 to 22.
 - 23 to 30 not started.
 - Nobody has played the new chapters or their games. Chapter 19's maps changed.
 - ElevenMusic: a scheduled task `daily-music-download` runs at about 4:14 PM every day.
