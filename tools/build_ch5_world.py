@@ -844,42 +844,50 @@ for _r in ROOMS.values():
 AREAS.update(ROOMS)
 
 
+def N(area, ch, unless=None):
+    d = {'area': area, 'npc': ch}
+    if unless: d['unless'] = unless
+    return d
+
+
 QUESTS = [
     {'id': 'coffee', 'title': 'Coffee at Mocha', 'steps': [
-        {'text': 'Meet the Sufi elder in the lodge', 'done': 'elder_start'},
-        {'text': 'Pick four coffee berries on the terraces', 'done': 'berries>=4'},
-        {'text': 'Hear the Moroccan Sufi and the healer', 'done': ['know_birds', 'know_healer']},
-        {'text': 'Bring the berries to the elder', 'done': 'brewed'},
-        {'text': 'Talk the stern leader out of a ban', 'done': 'ban_done'},
-        {'text': 'Return to the elder', 'done': 'coffee_done'}]},
+        {'text': 'Meet the Sufi elder in the lodge', 'done': 'elder_start', 'to': N('lodge', '1')},
+        {'text': 'Pick four coffee berries on the terraces', 'done': 'berries>=4', 'to': {'area': 'mocha', 'item': 'e'}},
+        {'text': 'Hear the Moroccan Sufi and the healer', 'done': ['know_birds', 'know_healer'], 'to': [N('mocha', '2', 'know_birds'), N('mocha', '3', 'know_healer')]},
+        {'text': 'Bring the berries to the elder', 'done': 'brewed', 'to': N('lodge', '1')},
+        {'text': 'Talk the stern leader out of a ban', 'done': 'ban_done', 'to': N('mocha', '4')},
+        {'text': 'Return to the elder', 'done': 'coffee_done', 'to': N('lodge', '1')}]},
     {'id': 'caliph', 'title': 'The Puppet Caliph', 'start': 'coffee_done', 'steps': [
-        {'text': 'Sail to Baghdad from the end of the quay', 'done': 'seen_baghdad'},
-        {'text': 'Slip past the patrols into the palace', 'done': 'seen_palace'},
-        {'text': 'Find out who really rules Baghdad', 'done': ['caliph_talk', 'sultan_pass']}]},
+        {'text': 'Sail to Baghdad from the end of the quay', 'done': 'seen_baghdad', 'to': {'area': 'baghdad'}},
+        {'text': 'Slip past the patrols into the palace', 'done': 'seen_palace', 'to': {'area': 'palace'}},
+        {'text': 'Find out who really rules Baghdad', 'done': ['caliph_talk', 'sultan_pass'], 'to': [N('palace', '1', 'caliph_talk'), N('palace', '2', 'sultan_pass')]}]},
     {'id': 'canals', 'title': 'Water for the Fields', 'start': 'seen_baghdad', 'steps': [
-        {'text': 'Take the west gate to the farmland', 'done': 'seen_fields'},
-        {'text': 'Talk to the farmer', 'done': 'farmer_start'},
-        {'text': 'Turn the canals until three fields drink', 'done': 'canals_done'},
-        {'text': 'Tell the farmer', 'done': 'farmer_done'}]},
+        {'text': 'Take the west gate to the farmland', 'done': 'seen_fields', 'to': {'area': 'fields'}},
+        {'text': 'Talk to the farmer', 'done': 'farmer_start', 'to': N('fields', '1')},
+        {'text': 'Turn the canals until three fields drink', 'done': 'canals_done', 'to': {'area': 'fields', 'canal': True}},
+        {'text': 'Tell the farmer', 'done': 'farmer_done', 'to': N('fields', '1')}]},
     {'id': 'learning', 'title': 'House of Learning', 'start': 'sultan_pass', 'steps': [
-        {'text': 'Take the east gate to the scholars\' quarter', 'done': 'seen_scholars'},
-        {'text': 'Help al-Razi sort his table', 'done': 'razi_done'},
-        {'text': 'Pass the exam at the hospital', 'done': 'exam_done'},
-        {'text': 'Hear the poets Firdawsi and Khayyam', 'done': ['know_firdawsi', 'know_khayyam']}]},
+        {'text': 'Take the east gate to the scholars\' quarter', 'done': 'seen_scholars', 'to': {'area': 'scholars'}},
+        {'text': 'Help al-Razi sort his table', 'done': 'razi_done', 'to': N('razilab', '1')},
+        {'text': 'Pass the exam at the hospital', 'done': 'exam_done', 'to': N('hospital', '1')},
+        {'text': 'Hear the poets Firdawsi and Khayyam', 'done': ['know_firdawsi', 'know_khayyam'], 'to': [N('scholars', '1', 'know_firdawsi'), N('scholars', '3', 'know_khayyam')]},
+        {'text': 'Take the road east to Delhi', 'done': 'seen_delhi', 'to': {'area': 'delhi'}}]},
     {'id': 'delhi', 'title': 'The Sultans of Delhi', 'start': 'seen_delhi', 'steps': [
-        {'text': 'Meet Sultan Aibak by the north gate', 'done': 'aibak_start'},
-        {'text': 'Gather three bundles of arrows', 'done': 'arrows>=3'},
-        {'text': 'Bring them to the archer captain', 'done': 'walls_held'},
-        {'text': 'Meet Kabir and Mira Bai', 'done': ['know_kabir', 'know_mira']}]},
+        {'text': 'Meet Sultan Aibak by the north gate', 'done': 'aibak_start', 'to': N('delhi', '1')},
+        {'text': 'Gather three bundles of arrows', 'done': 'arrows>=3', 'to': {'area': 'delhi', 'item': 'e'}},
+        {'text': 'Bring them to the archer captain', 'done': 'walls_held', 'to': N('delhi', '2')},
+        {'text': 'Meet Kabir and Mira Bai', 'done': ['know_kabir', 'know_mira'], 'to': [N('delhi', '3', 'know_kabir'), N('delhi', '4', 'know_mira')]},
+        {'text': 'Follow the traders to the coast', 'done': 'seen_sea', 'to': {'area': 'sea'}}]},
     {'id': 'sea', 'title': 'Sails of Faith', 'start': 'seen_sea', 'steps': [
-        {'text': 'Help the port of North Sumatra decide', 'done': 'sumatra_done'},
-        {'text': 'Sail to Malacca', 'done': 'malacca_done'},
-        {'text': 'Help Demak finish its mosque', 'done': 'demak_done'},
-        {'text': 'Carry the word to the Spice Islands', 'done': 'spice_done'},
-        {'text': 'Visit the puppet master and Bali', 'done': ['know_java', 'know_bali']}]},
+        {'text': 'Help the port of North Sumatra decide', 'done': 'sumatra_done', 'to': N('sea', '1')},
+        {'text': 'Sail to Malacca', 'done': 'malacca_done', 'to': N('sea', '4')},
+        {'text': 'Help Demak finish its mosque', 'done': 'demak_done', 'to': N('sea', '6')},
+        {'text': 'Carry the word to the Spice Islands', 'done': 'spice_done', 'to': N('sea', '0')},
+        {'text': 'Visit the puppet master and Bali', 'done': ['know_java', 'know_bali'], 'to': [N('sea', '8', 'know_java'), N('sea', '9', 'know_bali')]}]},
     {'id': 'rift', 'title': 'Into the Rift', 'start': 'spice_done', 'steps': [
-        {'text': 'Collect 15 time shards', 'done': 'shards>=15'},
-        {'text': 'Enter the rift in the Baghdad palace court', 'done': 'never'}]},
+        {'text': 'Collect 15 time shards', 'done': 'shards>=15', 'to': {'shard': True}},
+        {'text': 'Enter the rift in the Baghdad palace court', 'done': 'never', 'to': {'area': 'baghdad', 'gate': True}}]},
 ]
 
 
@@ -1119,6 +1127,14 @@ def check():
         for st in q['steps']:
             note_if(st['done'])
             if len(st['text']) > 48: errs.append(f'quest step too long: {st["text"]}')
+            tos = st.get('to')
+            if not tos: errs.append(f'quest step has no target: {st["text"]}')
+            for to in (tos if isinstance(tos, list) else [tos] if tos else []):
+                if to.get('unless'): note_if(to['unless'])
+                ar = AREAS.get(to.get('area'))
+                if to.get('area') and not ar: errs.append(f'target area missing: {to}')
+                elif to.get('npc') and to['npc'] not in (ar.get('npcs') or {}): errs.append(f'target npc missing: {to}')
+                elif to.get('item') and to['item'] not in (ar.get('items') or {}): errs.append(f'target item missing: {to}')
     for f in sorted(flags_used - flags_set - {'shards'}): errs.append(f'flag "{f}" is tested but never set')
     for t, d in VOCAB:
         if len(t) > 24 or len(d) > 75: errs.append(f'vocab too long: {t}')

@@ -7,7 +7,9 @@
 //   al-Razi's room:    sort things the way he did: animal, vegetable or mineral.
 //   Outside Delhi:     Mongol arrow volleys. Red rings show where they will land.
 //   The trade sea:     board a dhow and sail from port to port.
-//   Everywhere:        long building shadows, lamps that glow at night, props
+//   Everywhere:        a gold arrow points to the next goal (at the screen
+//                      edge when it is off screen or in another area),
+//                      long building shadows, lamps that glow at night, props
 //                      that move (looms, water wheels, shadow puppets).
 
 import { paintMap, tilesFor, TILE } from '../../core/tiles.js';
@@ -53,6 +55,7 @@ export default class Ch5Mod {
     this.sortUI = null;
     this.hintText = '';
     makeCh5Art(scene.game);
+    this.makeGuide();
     // WorldScene calls these without "this", so they are arrow functions.
     this.paintMap = (sc, key, rows, o) => (o.indoor ? paintMap(sc, key, rows, o) : paintCh5Map(sc, key, rows, o));
     this.tilesFor = indoor => (indoor ? tilesFor(true) : ch5Tiles(this));
@@ -74,6 +77,147 @@ export default class Ch5Mod {
   }
 
   busy() { return !!this.sortUI; }
+
+  // ---------- the goal pointer ----------
+
+  makeGuide() {
+    const s = this.s;
+    if (!s.textures.exists('b5_goalarrow')) {
+      const g = s.make.graphics({ x: 0, y: 0, add: false });
+      g.fillStyle(0x2a1a08, 1).fillTriangle(0, 0, 14, 0, 7, 11);          // dark outline
+      g.fillStyle(0xffd75e, 1).fillTriangle(2, 1, 12, 1, 7, 9);           // gold arrow
+      g.fillStyle(0xfff4c0, 1).fillTriangle(4, 2, 7, 2, 7, 6);            // shine
+      g.generateTexture('b5_goalarrow', 14, 12);
+      g.destroy();
+    }
+    this.ptr = s.add.image(0, 0, 'b5_goalarrow').setDepth(102).setVisible(false);
+    this.goalBg = s.add.rectangle(0, 16, 10, 14, 0x000000, 0.55).setOrigin(0).setDepth(100);
+    this.goalLine = txt(s, 4, 15, '', { color: '#ffd75e' }).setDepth(101);
+  }
+
+  // The step the player should do next, the same one the journal and hint show.
+  step() {
+    const s = this.s;
+    for (const q of s.world.quests || []) {
+      if (q.start && !s.ok(q.start)) continue;
+      const st = q.steps.find(x => !s.ok(x.done));
+      if (st) return st;
+    }
+    return null;
+  }
+
+  // The first exit from this area on the shortest way to another area.
+  route(to, strict = true) {
+    const s = this.s, areas = s.world.areas, from = s.state.area;
+    const seen = new Set([from]);
+    let wave = Object.entries(areas[from].exits || {}).filter(([, d]) => !strict || s.ok(d.if)).map(([ch, d]) => [ch, d.to]);
+    while (wave.length) {
+      const next = [];
+      for (const [first, id] of wave) {
+        if (id === to) return first;
+        if (seen.has(id) || !areas[id]) continue;
+        seen.add(id);
+        for (const [, d] of Object.entries(areas[id].exits || {})) if (!strict || s.ok(d.if)) next.push([first, d.to]);
+      }
+      wave = next;
+    }
+    return strict ? this.route(to, false) : null;
+  }
+
+  shardArea() {
+    const s = this.s, areas = s.world.areas, taken = s.state.taken || {};
+    const has = id => areas[id].map.some((row, ty) => [...row].some((c, tx) => c === '*' && !taken[`${id}:${tx},${ty}`]));
+    const seen = new Set([s.state.area]);
+    let wave = [s.state.area];
+    while (wave.length) {
+      const next = [];
+      for (const id of wave) for (const d of Object.values(areas[id].exits || {})) {
+        if (seen.has(d.to) || !areas[d.to] || !s.ok(d.if)) continue;
+        if (has(d.to)) return d.to;
+        seen.add(d.to); next.push(d.to);
+      }
+      wave = next;
+    }
+    return null;
+  }
+
+  nearest(list) {
+    const s = this.s;
+    let best = null, bd = 1e9;
+    for (const o of list) {
+      const d = Math.hypot(o.x - s.px, o.y - s.py);
+      if (d < bd) { bd = d; best = o; }
+    }
+    return best;
+  }
+
+  // Where the arrow should point, in map pixels, or null.
+  target() {
+    const s = this.s, here = s.state.area;
+    const st = this.step();
+    let to;
+    if (st) {
+      const list = Array.isArray(st.to) ? st.to : st.to ? [st.to] : [];
+      to = list.find(t => !t.unless || !s.ok(t.unless)) || list[list.length - 1];
+    } else to = s.state.shards >= s.need ? { area: 'baghdad', gate: true } : { shard: true };
+    if (!to) return null;
+    if (to.shard) {
+      const sh = this.nearest(s.shards.filter(o => o.img.visible));
+      if (sh) return { x: sh.x, y: sh.y - 14 };
+      // None left here: head for the nearest area that still has one.
+      to = { area: this.shardArea() };
+      if (!to.area) return null;
+    }
+    if (to.area && to.area !== here) {
+      const ch = this.route(to.area);
+      const tiles = ch && s.exits[ch];
+      if (!tiles || !tiles.length) return null;
+      const e = tiles[Math.floor(tiles.length / 2)];
+      return { x: e.x, y: e.y - 10 };
+    }
+    const area = s.world.areas[here];
+    if (to.npc) {
+      const def = area.npcs && area.npcs[to.npc];
+      const n = s.npcs.find(o => o.def === def);
+      return n ? { x: n.x, y: n.y - 40 } : null;
+    }
+    if (to.item) {
+      const def = area.items && area.items[to.item];
+      const it = this.nearest(s.items.filter(o => o.def === def && o.img.visible));
+      return it ? { x: it.x, y: it.y - 16 } : null;
+    }
+    if (to.canal && this.canal) {
+      const cs = this.canal.cells;
+      return { x: cs.reduce((a, c) => a + c.x, 0) / cs.length, y: cs.reduce((a, c) => a + c.y, 0) / cs.length - 12 };
+    }
+    if (to.gate && s.gate) return { x: s.gate.x, y: s.gate.y - 30 };
+    if (to.at) return { x: to.at[0] * TILE + 8, y: to.at[1] * TILE - 4 };
+    return null;
+  }
+
+  updateGuide(time) {
+    const s = this.s, p = this.ptr;
+    const goal = s.goalText || '';
+    if (this.goalLine.text !== goal) {
+      this.goalLine.setText(goal);
+      this.goalBg.width = goal ? this.goalLine.width + 8 : 0;
+    }
+    const t = s.busy() ? null : this.target();
+    if (!t) { p.setVisible(false); return; }
+    const Z = s.Z, sx = t.x * Z + s.topLayer.x, sy = t.y * Z + s.topLayer.y;
+    const x0 = 10, x1 = W - 10, y0 = 40, y1 = H - 24;
+    p.setVisible(true);
+    if (sx >= x0 && sx <= x1 && sy >= y0 && sy <= y1) {
+      // On screen: bob just above the goal.
+      p.setRotation(0).setPosition(Math.round(sx), Math.round(sy + Math.sin(time / 180) * 3));
+      return;
+    }
+    // Off screen: sit on the edge of the screen and point the way.
+    const cx = W / 2, cy = (y0 + y1) / 2, dx = sx - cx, dy = sy - cy;
+    const k = Math.min(Math.abs((dx > 0 ? x1 - cx : cx - x0) / (dx || 1e-6)), Math.abs((dy > 0 ? y1 - cy : cy - y0) / (dy || 1e-6)));
+    const pulse = 1 + Math.sin(time / 200) * 0.12;
+    p.setPosition(Math.round(cx + dx * k), Math.round(cy + dy * k)).setRotation(Math.atan2(dy, dx) - Math.PI / 2).setScale(pulse);
+  }
   flag(f) { return this.s.ok(f); }
 
   // ---------- areas ----------
@@ -496,6 +640,8 @@ export default class Ch5Mod {
     }
     this.lastX = s.px;
     if (this.nightLayer) this.nightLayer.setPosition(s.topLayer.x, s.topLayer.y);
+    this.ptr.setScale(1);
+    this.updateGuide(time);
     // Our own hints, unless someone is close enough to talk to.
     if (s.busy() || s.npcs.some(n => s.near(n, 24))) return;
     let hint = '';
@@ -503,6 +649,8 @@ export default class Ch5Mod {
     else if (this.area.sea && this.sailing && this.near(['='], 26)) hint = 'SPACE: go ashore';
     else if (this.area.sea && this.sailing) hint = 'Sailing. Find a dock to go ashore';
     else if (this.area.sea && this.near(['V'], 30)) hint = 'SPACE: board your dhow';
+    // The goal now sits at the top of the screen, so the bottom bar is free for controls.
+    if (!hint && s.hint.text.startsWith('Goal: ')) hint = 'Follow the gold arrow';
     if (hint) s.hint.setText(hint);
   }
 }

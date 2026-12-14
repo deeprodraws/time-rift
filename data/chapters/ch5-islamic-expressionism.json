@@ -968,30 +968,62 @@
     "steps": [
      {
       "text": "Meet the Sufi elder in the lodge",
-      "done": "elder_start"
+      "done": "elder_start",
+      "to": {
+       "area": "lodge",
+       "npc": "1"
+      }
      },
      {
       "text": "Pick four coffee berries on the terraces",
-      "done": "berries>=4"
+      "done": "berries>=4",
+      "to": {
+       "area": "mocha",
+       "item": "e"
+      }
      },
      {
       "text": "Hear the Moroccan Sufi and the healer",
       "done": [
        "know_birds",
        "know_healer"
+      ],
+      "to": [
+       {
+        "area": "mocha",
+        "npc": "2",
+        "unless": "know_birds"
+       },
+       {
+        "area": "mocha",
+        "npc": "3",
+        "unless": "know_healer"
+       }
       ]
      },
      {
       "text": "Bring the berries to the elder",
-      "done": "brewed"
+      "done": "brewed",
+      "to": {
+       "area": "lodge",
+       "npc": "1"
+      }
      },
      {
       "text": "Talk the stern leader out of a ban",
-      "done": "ban_done"
+      "done": "ban_done",
+      "to": {
+       "area": "mocha",
+       "npc": "4"
+      }
      },
      {
       "text": "Return to the elder",
-      "done": "coffee_done"
+      "done": "coffee_done",
+      "to": {
+       "area": "lodge",
+       "npc": "1"
+      }
      }
     ]
    },
@@ -1002,17 +1034,35 @@
     "steps": [
      {
       "text": "Sail to Baghdad from the end of the quay",
-      "done": "seen_baghdad"
+      "done": "seen_baghdad",
+      "to": {
+       "area": "baghdad"
+      }
      },
      {
       "text": "Slip past the patrols into the palace",
-      "done": "seen_palace"
+      "done": "seen_palace",
+      "to": {
+       "area": "palace"
+      }
      },
      {
       "text": "Find out who really rules Baghdad",
       "done": [
        "caliph_talk",
        "sultan_pass"
+      ],
+      "to": [
+       {
+        "area": "palace",
+        "npc": "1",
+        "unless": "caliph_talk"
+       },
+       {
+        "area": "palace",
+        "npc": "2",
+        "unless": "sultan_pass"
+       }
       ]
      }
     ]
@@ -1024,19 +1074,34 @@
     "steps": [
      {
       "text": "Take the west gate to the farmland",
-      "done": "seen_fields"
+      "done": "seen_fields",
+      "to": {
+       "area": "fields"
+      }
      },
      {
       "text": "Talk to the farmer",
-      "done": "farmer_start"
+      "done": "farmer_start",
+      "to": {
+       "area": "fields",
+       "npc": "1"
+      }
      },
      {
       "text": "Turn the canals until three fields drink",
-      "done": "canals_done"
+      "done": "canals_done",
+      "to": {
+       "area": "fields",
+       "canal": true
+      }
      },
      {
       "text": "Tell the farmer",
-      "done": "farmer_done"
+      "done": "farmer_done",
+      "to": {
+       "area": "fields",
+       "npc": "1"
+      }
      }
     ]
    },
@@ -1047,22 +1112,52 @@
     "steps": [
      {
       "text": "Take the east gate to the scholars' quarter",
-      "done": "seen_scholars"
+      "done": "seen_scholars",
+      "to": {
+       "area": "scholars"
+      }
      },
      {
       "text": "Help al-Razi sort his table",
-      "done": "razi_done"
+      "done": "razi_done",
+      "to": {
+       "area": "razilab",
+       "npc": "1"
+      }
      },
      {
       "text": "Pass the exam at the hospital",
-      "done": "exam_done"
+      "done": "exam_done",
+      "to": {
+       "area": "hospital",
+       "npc": "1"
+      }
      },
      {
       "text": "Hear the poets Firdawsi and Khayyam",
       "done": [
        "know_firdawsi",
        "know_khayyam"
+      ],
+      "to": [
+       {
+        "area": "scholars",
+        "npc": "1",
+        "unless": "know_firdawsi"
+       },
+       {
+        "area": "scholars",
+        "npc": "3",
+        "unless": "know_khayyam"
+       }
       ]
+     },
+     {
+      "text": "Take the road east to Delhi",
+      "done": "seen_delhi",
+      "to": {
+       "area": "delhi"
+      }
      }
     ]
    },
@@ -1073,22 +1168,53 @@
     "steps": [
      {
       "text": "Meet Sultan Aibak by the north gate",
-      "done": "aibak_start"
+      "done": "aibak_start",
+      "to": {
+       "area": "delhi",
+       "npc": "1"
+      }
      },
      {
       "text": "Gather three bundles of arrows",
-      "done": "arrows>=3"
+      "done": "arrows>=3",
+      "to": {
+       "area": "delhi",
+       "item": "e"
+      }
      },
      {
       "text": "Bring them to the archer captain",
-      "done": "walls_held"
+      "done": "walls_held",
+      "to": {
+       "area": "delhi",
+       "npc": "2"
+      }
      },
      {
       "text": "Meet Kabir and Mira Bai",
       "done": [
        "know_kabir",
        "know_mira"
+      ],
+      "to": [
+       {
+        "area": "delhi",
+        "npc": "3",
+        "unless": "know_kabir"
+       },
+       {
+        "area": "delhi",
+        "npc": "4",
+        "unless": "know_mira"
+       }
       ]
+     },
+     {
+      "text": "Follow the traders to the coast",
+      "done": "seen_sea",
+      "to": {
+       "area": "sea"
+      }
      }
     ]
    },
@@ -1099,25 +1225,53 @@
     "steps": [
      {
       "text": "Help the port of North Sumatra decide",
-      "done": "sumatra_done"
+      "done": "sumatra_done",
+      "to": {
+       "area": "sea",
+       "npc": "1"
+      }
      },
      {
       "text": "Sail to Malacca",
-      "done": "malacca_done"
+      "done": "malacca_done",
+      "to": {
+       "area": "sea",
+       "npc": "4"
+      }
      },
      {
       "text": "Help Demak finish its mosque",
-      "done": "demak_done"
+      "done": "demak_done",
+      "to": {
+       "area": "sea",
+       "npc": "6"
+      }
      },
      {
       "text": "Carry the word to the Spice Islands",
-      "done": "spice_done"
+      "done": "spice_done",
+      "to": {
+       "area": "sea",
+       "npc": "0"
+      }
      },
      {
       "text": "Visit the puppet master and Bali",
       "done": [
        "know_java",
        "know_bali"
+      ],
+      "to": [
+       {
+        "area": "sea",
+        "npc": "8",
+        "unless": "know_java"
+       },
+       {
+        "area": "sea",
+        "npc": "9",
+        "unless": "know_bali"
+       }
       ]
      }
     ]
@@ -1129,11 +1283,18 @@
     "steps": [
      {
       "text": "Collect 15 time shards",
-      "done": "shards>=15"
+      "done": "shards>=15",
+      "to": {
+       "shard": true
+      }
      },
      {
       "text": "Enter the rift in the Baghdad palace court",
-      "done": "never"
+      "done": "never",
+      "to": {
+       "area": "baghdad",
+       "gate": true
+      }
      }
     ]
    }
