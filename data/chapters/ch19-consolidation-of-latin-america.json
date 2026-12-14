@@ -1,0 +1,3747 @@
+{
+ "id": "ch19-consolidation-of-latin-america",
+ "title": "Chapter 19: The Consolidation of Latin America, 1810-1920",
+ "boss": {
+  "name": "The Iron Caudillo",
+  "hp": 2300,
+  "sprite": "c19_caudillo",
+  "bullets": {
+   "rain": "c19_ball",
+   "side": "c19_bean",
+   "aimed": "c19_peso",
+   "fan": "c19_bean"
+  }
+ },
+ "storyMusic": "story",
+ "vocab": [
+  {
+   "term": "Creoles",
+   "definition": "Whites born in the American colonies"
+  },
+  {
+   "term": "Toussaint L'Ouverture",
+   "definition": "Led the slave rebellion on St. Domingue that created Haiti"
+  },
+  {
+   "term": "Father Miguel de Hidalgo",
+   "definition": "Mexican priest who began a revolt of Indians and mestizos in 1810"
+  },
+  {
+   "term": "Agustin de Iturbide",
+   "definition": "Creole officer who joined the rebels, then became emperor of Mexico"
+  },
+  {
+   "term": "Simon Bolivar",
+   "definition": "Creole officer who won independence in northern South America"
+  },
+  {
+   "term": "Gran Colombia",
+   "definition": "State made by Bolivar's victories, which broke apart in 1830"
+  },
+  {
+   "term": "Jose de San Martin",
+   "definition": "Leader in the south who crossed the Andes to help free Chile"
+  },
+  {
+   "term": "Joao VI",
+   "definition": "Portuguese king who ruled his empire from Rio de Janeiro until 1820"
+  },
+  {
+   "term": "Pedro I",
+   "definition": "Declared Brazil independent in 1822 and became its emperor"
+  },
+  {
+   "term": "Andres Santa Cruz",
+   "definition": "Mestizo general who joined Peru and Bolivia from 1829 to 1839"
+  },
+  {
+   "term": "Caudillos",
+   "definition": "Independent leaders who ruled local areas by force"
+  },
+  {
+   "term": "Centralists",
+   "definition": "Politicians who wanted strong national governments"
+  },
+  {
+   "term": "Federalists",
+   "definition": "Politicians who wanted regions to set tax and trade policy"
+  },
+  {
+   "term": "Juan Manuel de Rosas",
+   "definition": "Strongman of Buenos Aires who had the loyalty of the gauchos"
+  },
+  {
+   "term": "Santa Anna",
+   "definition": "Mexican caudillo beaten by the Texans and by the United States"
+  },
+  {
+   "term": "Monroe Doctrine",
+   "definition": "1823 U.S. statement against new European colonies in the Americas"
+  },
+  {
+   "term": "Guano",
+   "definition": "Bird droppings sold as fertilizer, a major export of Peru"
+  },
+  {
+   "term": "Positivism",
+   "definition": "Philosophy of observation and a scientific approach to society"
+  },
+  {
+   "term": "Auguste Comte",
+   "definition": "French philosopher who founded positivism"
+  },
+  {
+   "term": "Manifest destiny",
+   "definition": "U.S. belief that it was meant to rule from coast to coast"
+  },
+  {
+   "term": "Guadalupe-Hidalgo",
+   "definition": "Treaty that ended the Mexican-American War in 1848"
+  },
+  {
+   "term": "Mexican-American War",
+   "definition": "War of 1846 to 1848 that cost Mexico about half its territory"
+  },
+  {
+   "term": "Benito Juarez",
+   "definition": "Zapotec Indian lawyer who led Mexico's liberals and became president"
+  },
+  {
+   "term": "La Reforma",
+   "definition": "The liberal revolt in Mexico that began in 1854"
+  },
+  {
+   "term": "Maximilian",
+   "definition": "Austrian archduke made emperor of Mexico by France, shot in 1867"
+  },
+  {
+   "term": "Porfirio Diaz",
+   "definition": "General who ruled Mexico most years from 1876 to 1911"
+  },
+  {
+   "term": "Argentine Republic",
+   "definition": "Nation formed in 1862 by a compromise of centralists and federalists"
+  },
+  {
+   "term": "Domingo F. Sarmiento",
+   "definition": "Argentine president and reformer who wrote Facundo"
+  },
+  {
+   "term": "Fazendas",
+   "definition": "Coffee estates that spread into the interior of Brazil"
+  },
+  {
+   "term": "Cientificos",
+   "definition": "Porfirio Diaz's advisors, who were shaped by positivist ideas"
+  },
+  {
+   "term": "Spanish-American War",
+   "definition": "1898 war over Cuba and Puerto Rico, won by the United States"
+  },
+  {
+   "term": "Panama Canal",
+   "definition": "Waterway joining the Atlantic and Pacific, opened in 1914"
+  },
+  {
+   "term": "Gauchos",
+   "definition": "Mounted rural workers of the Argentine pampas"
+  },
+  {
+   "term": "Golondrinas",
+   "definition": "Workers who did one harvest in Italy and a second in Argentina"
+  }
+ ],
+ "timeline": [
+  {
+   "event": "Haiti declares independence",
+   "year": 1804
+  },
+  {
+   "event": "French armies invade Spain",
+   "year": 1808
+  },
+  {
+   "event": "Father Hidalgo's revolt begins",
+   "year": 1810
+  },
+  {
+   "event": "Iturbide enters Mexico City",
+   "year": 1821
+  },
+  {
+   "event": "Brazil declares independence",
+   "year": 1822
+  },
+  {
+   "event": "The Monroe Doctrine",
+   "year": 1823
+  },
+  {
+   "event": "Bolivar dies",
+   "year": 1830
+  },
+  {
+   "event": "Texas declares independence",
+   "year": 1836
+  },
+  {
+   "event": "Mexican-American War begins",
+   "year": 1846
+  },
+  {
+   "event": "La Reforma begins",
+   "year": 1854
+  },
+  {
+   "event": "French troops land in Mexico",
+   "year": 1862
+  },
+  {
+   "event": "Maximilian is executed",
+   "year": 1867
+  },
+  {
+   "event": "Brazil ends slavery",
+   "year": 1888
+  },
+  {
+   "event": "Brazil becomes a republic",
+   "year": 1889
+  },
+  {
+   "event": "Spanish-American War",
+   "year": 1898
+  },
+  {
+   "event": "The Panama Canal opens",
+   "year": 1914
+  }
+ ],
+ "regions": [
+  {
+   "term": "Father Hidalgo's revolt",
+   "region": "Mexico"
+  },
+  {
+   "term": "La Reforma",
+   "region": "Mexico"
+  },
+  {
+   "term": "Maximilian's empire",
+   "region": "Mexico"
+  },
+  {
+   "term": "The cientificos",
+   "region": "Mexico"
+  },
+  {
+   "term": "Coffee fazendas",
+   "region": "Brazil"
+  },
+  {
+   "term": "The court of Joao VI",
+   "region": "Brazil"
+  },
+  {
+   "term": "Canudos",
+   "region": "Brazil"
+  },
+  {
+   "term": "Dom Pedro II",
+   "region": "Brazil"
+  },
+  {
+   "term": "Gauchos of the pampas",
+   "region": "Argentina"
+  },
+  {
+   "term": "Rule of Rosas",
+   "region": "Argentina"
+  },
+  {
+   "term": "The tango",
+   "region": "Argentina"
+  },
+  {
+   "term": "Golondrinas",
+   "region": "Argentina"
+  },
+  {
+   "term": "Toussaint's rebellion",
+   "region": "Caribbean"
+  },
+  {
+   "term": "Ten-year war against Spain",
+   "region": "Caribbean"
+  },
+  {
+   "term": "Sugar and tobacco of Cuba",
+   "region": "Caribbean"
+  },
+  {
+   "term": "Guano islands",
+   "region": "Peru and Bolivia"
+  },
+  {
+   "term": "Battle of Ayacucho",
+   "region": "Peru and Bolivia"
+  },
+  {
+   "term": "Union under Santa Cruz",
+   "region": "Peru and Bolivia"
+  }
+ ],
+ "causeEffect": [
+  {
+   "cause": "France invaded Spain and unseated its king in 1808",
+   "effect": "Colonies faced a crisis over who the rightful ruler was"
+  },
+  {
+   "cause": "Creoles feared a social rebellion of the poor",
+   "effect": "Hidalgo lost their support and his revolt was crushed"
+  },
+  {
+   "cause": "Elites in Cuba and Puerto Rico feared a second Haiti",
+   "effect": "They were among the last of Spain's colonies to break away"
+  },
+  {
+   "cause": "The Portuguese court fled to Rio de Janeiro",
+   "effect": "Brazil became the seat of the empire, then free without long wars"
+  },
+  {
+   "cause": "Regional rivalries and great distances divided the land",
+   "effect": "Gran Colombia and other unions broke into separate nations"
+  },
+  {
+   "cause": "Wars built armies loyal to their own commanders",
+   "effect": "Caudillos rose and sometimes seized national governments"
+  },
+  {
+   "cause": "Britain's navy ruled the seas and it wanted trade",
+   "effect": "It backed independence and became the main economic power there"
+  },
+  {
+   "cause": "Cheap, well-made foreign goods poured into open ports",
+   "effect": "Local industries were hurt and many workers lost their living"
+  },
+  {
+   "cause": "Peru earned millions from guano after 1850",
+   "effect": "It could end Indian tribute and pay owners to abolish slavery"
+  },
+  {
+   "cause": "The United States annexed Texas in 1845",
+   "effect": "War followed, and Mexico lost about half its territory"
+  },
+  {
+   "cause": "La Reforma forced the sale of village lands",
+   "effect": "Speculators bought them and peasants ended up landless"
+  },
+  {
+   "cause": "Losing the civil war, conservatives turned to Europe",
+   "effect": "Napoleon III sent troops and put Maximilian on a throne"
+  },
+  {
+   "cause": "Immigrants came to work the coffee estates",
+   "effect": "Brazil's planters depended less on slavery"
+  },
+  {
+   "cause": "The monarchy had always defended the planter class",
+   "effect": "It could not survive abolition and fell in 1889"
+  },
+  {
+   "cause": "Refrigerated ships could carry fresh beef to Europe",
+   "effect": "Argentina's exports and prosperity grew fast"
+  },
+  {
+   "cause": "Colombia was slow to accept a U.S. canal plan",
+   "effect": "The United States backed independence for Panama"
+  }
+ ],
+ "cutscenes": {
+  "intro": [
+   {
+    "bg": "plain",
+    "time": "dawn",
+    "weather": "rain",
+    "title": "1867",
+    "sub": "The Hill of Bells, Mexico",
+    "cam": {
+     "from": [
+      150,
+      104,
+      1.25
+     ],
+     "to": [
+      300,
+      100,
+      1.15
+     ],
+     "dur": 10000
+    },
+    "actors": [
+     {
+      "sprite": "c19_guard",
+      "x": 190,
+      "id": "g1"
+     },
+     {
+      "sprite": "c19_maximilian",
+      "x": 250,
+      "id": "max"
+     },
+     {
+      "sprite": "c19_guard",
+      "x": 310,
+      "id": "g2",
+      "flip": true
+     }
+    ],
+    "lines": [
+     {
+      "text": "A rainy morning in 1867. On a hill outside Queretaro, an Austrian archduke who was made emperor of Mexico stands under guard."
+     },
+     {
+      "text": "President Benito Juarez will not spare him. How did Mexico come to this? The story starts many years before."
+     }
+    ]
+   },
+   {
+    "bg": "ocean",
+    "time": "dusk",
+    "title": "Winds of change",
+    "sub": "The Atlantic world",
+    "cut": "wipe",
+    "cam": {
+     "from": [
+      300,
+      100,
+      1.2
+     ],
+     "to": [
+      180,
+      100,
+      1.2
+     ],
+     "dur": 9000
+    },
+    "actors": [
+     {
+      "sprite": "c19_sailor",
+      "x": 220,
+      "id": "sailor"
+     },
+     {
+      "sprite": "c19_student",
+      "x": 270,
+      "id": "student",
+      "flip": true
+     }
+    ],
+    "lines": [
+     {
+      "text": "Colonies in North America break free. France has its revolution. On St. Domingue the slaves rise up, and in 1804 Haiti is born."
+     },
+     {
+      "text": "Then in 1808 French armies march into Spain. Across Spanish America, people ask who really rules them now."
+     }
+    ]
+   },
+   {
+    "bg": "plain",
+    "time": "day",
+    "title": "Mexico",
+    "sub": "1810",
+    "cut": "wipe",
+    "cam": {
+     "from": [
+      240,
+      110,
+      1.3
+     ],
+     "to": [
+      240,
+      100,
+      1.1
+     ],
+     "dur": 8000
+    },
+    "actors": [
+     {
+      "sprite": "c19_farmer",
+      "x": 170,
+      "id": "f1"
+     },
+     {
+      "sprite": "c19_hidalgo",
+      "x": 235,
+      "id": "hid"
+     },
+     {
+      "sprite": "c19_creole",
+      "x": 300,
+      "id": "cre",
+      "flip": true
+     }
+    ],
+    "lines": [
+     {
+      "text": "In Mexico a priest, Father Miguel de Hidalgo, calls on the American Indians and mestizos to rise against Spain."
+     },
+     {
+      "text": "And over his church a rift tears open. The heroes tumble out into the plaza.",
+      "do": [
+       {
+        "at": 0,
+        "do": "flash",
+        "color": 13220095
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "outro": [
+   {
+    "bg": "harbor",
+    "time": "dusk",
+    "title": "Nations, not colonies",
+    "sub": "Latin America by 1920",
+    "cam": {
+     "from": [
+      240,
+      110,
+      1.3
+     ],
+     "to": [
+      240,
+      104,
+      1.0
+     ],
+     "dur": 9000
+    },
+    "actors": [
+     {
+      "sprite": "c19_engineer",
+      "x": 200,
+      "id": "eng"
+     },
+     {
+      "sprite": "c19_reader",
+      "x": 280,
+      "id": "reader",
+      "flip": true
+     }
+    ],
+    "lines": [
+     {
+      "text": "In one century the colonies of Spain and Portugal became independent nations, while empires grew everywhere else."
+     },
+     {
+      "text": "But they still sold food and raw materials and bought manufactured goods. Free in politics, and still tied to the world market."
+     }
+    ]
+   },
+   {
+    "bg": "ocean",
+    "time": "night",
+    "weather": "stars",
+    "cam": {
+     "from": [
+      240,
+      100,
+      1.1
+     ],
+     "to": [
+      240,
+      90,
+      1.25
+     ],
+     "dur": 4000
+    },
+    "props": [
+     {
+      "kind": "rift",
+      "x": 240,
+      "id": "rift",
+      "y": 82,
+      "open": true
+     }
+    ],
+    "actors": [
+     {
+      "sprite": "hero_knight",
+      "x": 150,
+      "hidden": false
+     },
+     {
+      "sprite": "hero_archer",
+      "x": 210,
+      "hidden": false
+     },
+     {
+      "sprite": "hero_mage",
+      "x": 270,
+      "hidden": false,
+      "flip": true
+     },
+     {
+      "sprite": "hero_healer",
+      "x": 330,
+      "hidden": false,
+      "flip": true
+     }
+    ],
+    "beats": [
+     {
+      "at": 900,
+      "do": "hop",
+      "who": "hero*"
+     },
+     {
+      "at": 1300,
+      "do": "rift",
+      "prop": "rift",
+      "close": true
+     },
+     {
+      "at": 2400,
+      "do": "flash",
+      "color": 13220095
+     }
+    ],
+    "lines": [
+     {
+      "text": "The rift closes over the canal. The ships pass through without you."
+     }
+    ]
+   }
+  ]
+ },
+ "world": {
+  "name": "The Consolidation of Latin America",
+  "start": "hidalgo",
+  "shardsNeeded": 18,
+  "zoom": 1.5,
+  "music": "americas",
+  "gateAt": "the Panama Canal",
+  "module": "chapters/ch19/mod.js",
+  "intro": "Find 18 time shards to open the rift. Start with Father Hidalgo, in front of the church. Follow the gold arrow. Press J for your journal.",
+  "quests": [
+   {
+    "id": "sparks",
+    "title": "Why Now?",
+    "steps": [
+     {
+      "text": "Meet Father Hidalgo",
+      "done": "la_hid_met"
+     },
+     {
+      "text": "Hear 3 people with news",
+      "done": "la_news>=3"
+     },
+     {
+      "text": "Match the sparks for the Creole",
+      "done": "la_sparks_played"
+     },
+     {
+      "text": "Report to Father Hidalgo",
+      "done": "la_sparks_won"
+     }
+    ]
+   },
+   {
+    "id": "andes",
+    "title": "Over the Andes",
+    "start": "la_sparks_won",
+    "steps": [
+     {
+      "text": "Go east and meet San Martin",
+      "done": "la_sm_met"
+     },
+     {
+      "text": "Carry 3 packs to the mule train",
+      "done": "la_packs_done"
+     },
+     {
+      "text": "Tell San Martin",
+      "done": "la_packs_won"
+     },
+     {
+      "text": "Ride with the army scout",
+      "done": "la_riders_played"
+     },
+     {
+      "text": "Hear the scout's news",
+      "done": "la_riders_won"
+     }
+    ]
+   },
+   {
+    "id": "mexico",
+    "title": "Hands Off Mexico",
+    "start": "la_riders_won",
+    "steps": [
+     {
+      "text": "Go east and meet Benito Juarez",
+      "done": "la_jua_met"
+     },
+     {
+      "text": "Carry 3 letters to Juarez's desk",
+      "done": "la_letters_done"
+     },
+     {
+      "text": "Hear what Juarez decides",
+      "done": "la_letters_won"
+     },
+     {
+      "text": "Sort both sides for the lawyer",
+      "done": "la_sides_played"
+     },
+     {
+      "text": "Talk to the lawyer again",
+      "done": "la_sides_won"
+     }
+    ]
+   },
+   {
+    "id": "port",
+    "title": "Beef for Europe",
+    "start": "la_sides_won",
+    "steps": [
+     {
+      "text": "Go east and meet the port master",
+      "done": "la_port_met"
+     },
+     {
+      "text": "Carry 3 beef crates to the ship",
+      "done": "la_beef_done"
+     },
+     {
+      "text": "Tell the port master",
+      "done": "la_beef_won"
+     },
+     {
+      "text": "Play the British merchant's game",
+      "done": "la_exports_played"
+     },
+     {
+      "text": "Collect from the merchant",
+      "done": "la_exports_won"
+     }
+    ]
+   },
+   {
+    "id": "coffee",
+    "title": "The Coffee Empire",
+    "start": "la_exports_won",
+    "steps": [
+     {
+      "text": "Go east and meet Dom Pedro II",
+      "done": "la_ped_met"
+     },
+     {
+      "text": "Carry 3 coffee sacks to the wharf",
+      "done": "la_coffee_done"
+     },
+     {
+      "text": "Tell the emperor",
+      "done": "la_coffee_won"
+     },
+     {
+      "text": "Put Brazil's story in order",
+      "done": "la_story_played"
+     },
+     {
+      "text": "Talk to the army officer",
+      "done": "la_story_won"
+     }
+    ]
+   },
+   {
+    "id": "canal",
+    "title": "Uncle Sam Goes South",
+    "start": "la_story_won",
+    "steps": [
+     {
+      "text": "Go east and meet the engineer",
+      "done": "la_eng_met"
+     },
+     {
+      "text": "Hear 3 views of the United States",
+      "done": "la_voices>=3"
+     },
+     {
+      "text": "Match names for the reporter",
+      "done": "la_uncle_played"
+     },
+     {
+      "text": "Report to the engineer",
+      "done": "la_uncle_won"
+     }
+    ]
+   },
+   {
+    "id": "rift",
+    "title": "From Colonies to Nations",
+    "start": "la_hid_met",
+    "steps": [
+     {
+      "text": "Collect 18 time shards",
+      "done": "shards>=18"
+     },
+     {
+      "text": "Enter the rift by the canal",
+      "done": "never"
+     }
+    ]
+   }
+  ],
+  "areas": {
+   "hidalgo": {
+    "name": "Mexico, 1810",
+    "sub": "A priest calls for revolt",
+    "ambient": "dust",
+    "birds": {
+     "sprite": "pigeon",
+     "n": 2
+    },
+    "scrolls": [
+     "Hidalgo won early victories, but the Creoles feared social rebellion more than they wanted independence. He lost their support, and was captured and executed.",
+     "In 1821 Agustin de Iturbide, a Creole officer sent to crush the insurgents, made an agreement with them instead. Their combined forces occupied Mexico City.",
+     "Iturbide was proclaimed emperor of Mexico. His empire collapsed in 1824 and Mexico became a republic. Central America split away, and by 1838 it had broken into separate nations."
+    ],
+    "exits": {
+     "p": {
+      "to": "andes",
+      "at": "x",
+      "if": [
+       "la_sparks_won"
+      ],
+      "locked": "Father Hidalgo is waiting to hear what you learned.",
+      "travel": "South, far south, and seven years on...\n\nThe rift sets you down high in the Andes, 1817."
+     }
+    },
+    "map": [
+     "CMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMC",
+     "C..........................................C",
+     "C..........................................C",
+     "C.*...............XXXXXXXXX................C",
+     "C..........K......XXXXXXXXX...X..K.........C",
+     "C..............X..XXXXXXXXX................C",
+     "C...XXXXX.........XXXXXXXXX.........XXXXX..C",
+     "C...XXXXX.........XXXXXXXXX.........XXXXX..C",
+     "C...XXXXX..._____________________...XXXXX..C",
+     "C..........._____________________..........C",
+     "C..........._____________________..........C",
+     "C..X........_____________________........K.C",
+     "C...........__________F__________..........C",
+     "C,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
+     "C,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
+     "C..........._________,,,_________..........C",
+     "C..........._________,@,_________..........C",
+     "C.K...........N......,,,......N............C",
+     "C....................,,,................X..C",
+     "C....................,,,...................C",
+     "C...XXX.XXX..........,,,.........XXXXX.....C",
+     "C....................,,,.........XXXXX.....C",
+     "C...........XXX......,,,.........XXXXX.....C",
+     "C....................,,,...................C",
+     "C...XXX.XXX..........,,,...X...............C",
+     "C....................,,,...................C",
+     "C...............X....,,,......K.........X..C",
+     "C..*.....................................*.C",
+     "C..........................................C",
+     "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+    ],
+    "c19": {
+     "decor": [
+      [
+       "c19_church",
+       22,
+       7
+      ],
+      [
+       "c19_adobe",
+       6,
+       8
+      ],
+      [
+       "c19_adobe",
+       38,
+       8
+      ],
+      [
+       "c19_adobe",
+       35,
+       22
+      ],
+      [
+       "c19_corn",
+       5,
+       20
+      ],
+      [
+       "c19_corn",
+       9,
+       20
+      ],
+      [
+       "c19_corn",
+       5,
+       24
+      ],
+      [
+       "c19_corn",
+       9,
+       24
+      ],
+      [
+       "c19_corn",
+       13,
+       22
+      ],
+      [
+       "c19_maguey",
+       3,
+       11
+      ],
+      [
+       "c19_maguey",
+       15,
+       5
+      ],
+      [
+       "c19_maguey",
+       30,
+       4
+      ],
+      [
+       "c19_maguey",
+       40,
+       18
+      ],
+      [
+       "c19_maguey",
+       27,
+       24
+      ],
+      [
+       "c19_maguey",
+       16,
+       26
+      ],
+      [
+       "c19_maguey",
+       40,
+       26
+      ],
+      [
+       "c19_tuft",
+       18,
+       21,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c19_tuft",
+       26,
+       20,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c19_tuft",
+       38,
+       16,
+       {
+        "flat": true
+       }
+      ]
+     ],
+     "people": [
+      {
+       "name": "Father Hidalgo",
+       "sprite": "c19_hidalgo",
+       "talk": [
+        {
+         "lines": [
+          "I am Father Miguel de Hidalgo, a priest. Some leading Creoles and I have plotted against Spain.",
+          "Now I am calling on the American Indians and mestizos of my region to help us.",
+          "But why is all this happening now? Three people in this plaza carry news from far away. Hear them out, then come back."
+         ],
+         "if": [
+          "!la_hid_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "la_hid_met"
+          ],
+          "note": "In 1810 the priest Father Miguel de Hidalgo, one of a group of Creole plotters in Mexico, called on the American Indians and mestizos of his region to rise against Spain."
+         }
+        },
+        {
+         "lines": [
+          "So you have heard the news of the Atlantic world. The Creole by the fountain likes to test people on it. Go and see him."
+         ],
+         "if": [
+          "la_news>=3",
+          "!la_sparks_played"
+         ],
+         "mark": true
+        },
+        {
+         "lines": [
+          "Revolutions in North America, France and Haiti, and a Spain with no clear king. That is why now.",
+          "Take this. It fell out of the sky over my church, and I think it was meant for you."
+         ],
+         "if": [
+          "la_sparks_played",
+          "!la_sparks_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "la_sparks_won"
+          ],
+          "shards": 1,
+          "note": "Four outside events shaped Latin American independence: the American Revolution, the French Revolution, the slave rebellion that made Haiti, and the French invasion of Spain and Portugal."
+         }
+        },
+        {
+         "lines": [
+          "Three people with news: the sailor, the student and the royal official."
+         ],
+         "if": [
+          "la_hid_met",
+          "la_news<3"
+         ]
+        },
+        {
+         "lines": [
+          "The road east leads on through time. Others are fighting for independence far to the south."
+         ]
+        }
+       ],
+       "id": "hidalgo",
+       "at": [
+        22,
+        9
+       ]
+      },
+      {
+       "name": "Creole Plotter",
+       "sprite": "c19_creole",
+       "talk": [
+        {
+         "lines": [
+          "We Creoles are whites born here in America. We have begun to question how Spain runs things.",
+          "You have heard the news from abroad? Then match each spark to what it was. Let us see what stuck."
+         ],
+         "if": [
+          "la_news>=3",
+          "!la_sparks_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:sparks"
+         }
+        },
+        {
+         "lines": [
+          "Hear the three with news first. Then I will test you."
+         ],
+         "if": [
+          "la_hid_met",
+          "la_news<3"
+         ]
+        },
+        {
+         "lines": [
+          "Well matched. Go and tell Father Hidalgo."
+         ],
+         "if": [
+          "la_sparks_played",
+          "!la_sparks_won"
+         ]
+        },
+        {
+         "lines": [
+          "Between us, many Creoles fear a rising of the poor more than they want independence. I hope the Father knows what he is doing."
+         ]
+        }
+       ],
+       "id": "creole",
+       "at": [
+        17,
+        11
+       ]
+      },
+      {
+       "name": "Sailor from the Caribbean",
+       "sprite": "c19_sailor",
+       "talk": [
+        {
+         "lines": [
+          "News from St. Domingue, France's great sugar colony. In 1791 the slaves rose up, led by Toussaint L'Ouverture.",
+          "France, England and Spain all failed to take the island back. In 1804 it became the free republic of Haiti."
+         ],
+         "if": [
+          "la_hid_met",
+          "!la_seen_sailor"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "la_seen_sailor"
+          ],
+          "add": {
+           "la_news": 1
+          },
+          "note": "In 1791 the slaves of St. Domingue rebelled under Toussaint L'Ouverture. In 1804 the independent republic of Haiti was proclaimed. Elites feared it, and slaves saw it as a symbol of hope."
+         }
+        },
+        {
+         "lines": [
+          "Planters call Haiti a nightmare. Slaves and free people of color call it hope. Same island."
+         ]
+        }
+       ],
+       "id": "sailor",
+       "at": [
+        9,
+        15
+       ]
+      },
+      {
+       "name": "Student",
+       "sprite": "c19_student",
+       "talk": [
+        {
+         "lines": [
+          "From 1775 to 1783 the colonies in North America broke away from their mother country. So it can be done!",
+          "Then came France in 1789. Liberty, equality, fraternity. The Creoles liked that, until the French killed their king."
+         ],
+         "if": [
+          "la_hid_met",
+          "!la_seen_student"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "la_seen_student"
+          ],
+          "add": {
+           "la_news": 1
+          },
+          "note": "The American Revolution of 1775 to 1783 was a model of how colonies could break away. The French Revolution of 1789 stirred interest, but Creole elites rejected it as it grew more radical."
+         }
+        },
+        {
+         "lines": [
+          "The Creole elites turned against the French Revolution when it grew radical. Killing a king was too much for them."
+         ]
+        }
+       ],
+       "id": "student",
+       "at": [
+        28,
+        11
+       ]
+      },
+      {
+       "name": "Royal Official",
+       "sprite": "c19_official",
+       "talk": [
+        {
+         "lines": [
+          "Terrible news. In 1808 the French marched into Spain. Napoleon made his own brother king!",
+          "A central junta rules in the name of the real king, Ferdinand. Now juntas are popping up here too. Who is the rightful ruler? Nobody knows."
+         ],
+         "if": [
+          "la_hid_met",
+          "!la_seen_official"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "la_seen_official"
+          ],
+          "add": {
+           "la_news": 1
+          },
+          "note": "France invaded Spain in 1808 and Napoleon made his brother king. Juntas ruled in the deposed King Ferdinand's name, and by 1810 the colonies faced a crisis over who the legitimate ruler was."
+         }
+        },
+        {
+         "lines": [
+          "In Caracas, Bogota and Mexico, local elites say they rule for King Ferdinand. Really they rule for themselves."
+         ]
+        }
+       ],
+       "id": "official",
+       "at": [
+        33,
+        15
+       ]
+      },
+      {
+       "name": "Mestizo Farmer",
+       "sprite": "c19_farmer",
+       "talk": [
+        {
+         "lines": [
+          "New taxes, new rules, every year. The government's hand gets heavier and heavier.",
+          "Rich or poor, everybody here resents it. But the rich are scared to ask people like me for help."
+         ],
+         "if": [
+          "!la_farmer_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "la_farmer_met"
+          ],
+          "note": "New taxes and reforms in the 1700s made most people resent the government. But early independence movements failed because the upper classes feared arming the Indian, mestizo and mulatto masses."
+         }
+        },
+        {
+         "lines": [
+          "You have been listening. Tell me what a word means, and I will give you something I dug up in my field."
+         ],
+         "if": [
+          "la_farmer_met",
+          "!la_farmer_quiz"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "vocab",
+          "count": 1,
+          "win": {
+           "lines": [
+            "That is it. Here, it was under my maize."
+           ],
+           "do": {
+            "set": [
+             "la_farmer_quiz"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Not quite. Ask around and try me again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Father Hidalgo asked us to join him. So here I am, with my hoe."
+         ]
+        }
+       ],
+       "id": "villager",
+       "at": [
+        17,
+        19
+       ]
+      },
+      {
+       "name": "Townswoman",
+       "sprite": "c19_townswoman",
+       "talk": [
+        {
+         "lines": [
+          "Do not think this is only men's work. Women are joining the fight for independence too.",
+          "Some take up arms. Some help the rebels in secret."
+         ],
+         "if": [
+          "!la_woman_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "la_woman_met"
+          ],
+          "note": "Many women took an active part in the independence movements. Some took up arms or aided the insurgent forces."
+         }
+        },
+        {
+         "lines": [
+          "When this is over, I wonder if they will let us vote. I would not bet my shawl on it."
+         ]
+        }
+       ],
+       "id": "woman",
+       "at": [
+        27,
+        18
+       ]
+      }
+     ]
+    }
+   },
+   "andes": {
+    "name": "The Andes, 1817",
+    "sub": "San Martin's army crosses to Chile",
+    "ambient": "dust",
+    "birds": {
+     "sprite": "pigeon",
+     "n": 1
+    },
+    "scrolls": [
+     "Between 1817 and 1822 Bolivar won a series of victories in Venezuela, Colombia and Ecuador. Until 1830 these lands were joined in one nation, Gran Colombia.",
+     "Gran Colombia broke up in 1830, the year Bolivar died. America is ungovernable, he said. Those who served the revolution had plowed the sea.",
+     "Brazil's independence did not upset a society built on slavery. Every former Spanish colony but Mexico began as a republic, while Brazil became a monarchy."
+    ],
+    "exits": {
+     "x": {
+      "to": "hidalgo",
+      "at": "p",
+      "travel": "Back north...\n\nMexico, 1810."
+     },
+     "p": {
+      "to": "mexico",
+      "at": "x",
+      "if": [
+       "la_riders_won"
+      ],
+      "locked": "The scout has news for you before you go.",
+      "travel": "The wars are won. The arguments begin.\n\nThe rift carries you fifty years on, to Mexico in 1867."
+     }
+    },
+    "map": [
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "MMMdddddddddddddddddMMdddddddddddddddddddMMM",
+     "MddddddddddddddddddddddddddddddddddddddddddM",
+     "Mdd*ddddddddddddddddddddddddKddddddddddddddM",
+     "Mdddd........XXX...ddddddddddddddddddddddddM",
+     "Mdddd..XXX...XXX...dddddddddddddddddddddKddM",
+     "Mdddd..XXX.........dddddddddddddddXXXddddddM",
+     "MddTd..............dddddXXXdddddddXXXddddddM",
+     "Mdddd..............ddddddddddddddddddddddddM",
+     "Mdddd......X.......dddXddddddddddddddddddddM",
+     "Mdddd..............dddddddddddTddddddddddddM",
+     "MddddddddddddddddddddddddddddddddddddddddddM",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
+     "MddddddddddddddddddddddddddddddddddddddddddM",
+     "MddddddddddddddddddddddddddddddddddddddddddM",
+     "MdddddddddddddddTddddddd..............dddddM",
+     "MdddKddddddddddddddddddd..............dddddM",
+     "MdddddddddddddddddddKddd.....XXXXX....dddddM",
+     "Mddddddddddddddddddddddd.....XXXXX....ddTddM",
+     "MdddddddXXXddddddddddddd..............dddddM",
+     "Mddddddddddddddddddddddd..............dddddM",
+     "Mddddddddddddddddddddddd..............dddddM",
+     "MddddddddddddddddKdddddd..............dddddM",
+     "MddddddddddddddddddddddddddddddddddddddKdddM",
+     "Mdd*ddKddddddddddddddddTddddddddddddddddd*dM",
+     "MddddddddddddddddddddddddddddddddddddddddddM",
+     "MMMdddddddddMdddddddddddddddddMMddddddddddMM",
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+    ],
+    "c19": {
+     "stations": [
+      {
+       "at": [
+        31,
+        21
+       ],
+       "name": "Mule train",
+       "id": "mules"
+      }
+     ],
+     "decor": [
+      [
+       "c19_tent",
+       8,
+       7
+      ],
+      [
+       "c19_tent",
+       14,
+       6
+      ],
+      [
+       "c19_tent",
+       35,
+       8
+      ],
+      [
+       "c19_fire",
+       11,
+       10
+      ],
+      [
+       "c19_cannon",
+       25,
+       8
+      ],
+      [
+       "c19_packs",
+       9,
+       21
+      ],
+      [
+       "c19_mules",
+       31,
+       20
+      ],
+      [
+       "c19_banner",
+       22,
+       10
+      ],
+      [
+       "c19_snow",
+       6,
+       3,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c19_snow",
+       32,
+       3,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c19_snow",
+       14,
+       22,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c19_snow",
+       36,
+       26,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c19_snow",
+       26,
+       11,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c19_snow",
+       4,
+       23,
+       {
+        "flat": true
+       }
+      ]
+     ],
+     "people": [
+      {
+       "name": "Jose de San Martin",
+       "sprite": "c19_sanmartin",
+       "talk": [
+        {
+         "lines": [
+          "I am Jose de San Martin. I was born in Argentina and once served in the army of Spain. Now I fight for independence.",
+          "My army is crossing the Andes to help the revolutionaries in Chile.",
+          "We march soon. Carry three packs from the quartermaster to the mule train, would you?"
+         ],
+         "if": [
+          "!la_sm_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "la_sm_met"
+          ],
+          "note": "Jose de San Martin, born in Argentina, had served in the Spanish army before joining the fight for independence. From Argentina his armies crossed the Andes to help free Chile in 1817 and 1818."
+         }
+        },
+        {
+         "lines": [
+          "The mules are loaded. Over these mountains lies Chile, and after Chile we look north to Peru.",
+          "This was caught on my tent this morning. Take it. Then ride with my scout, he has news of the other leaders."
+         ],
+         "if": [
+          "la_packs_done",
+          "!la_packs_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "la_packs_won"
+          ],
+          "shards": 1,
+          "note": "After winning in Chile, the patriot forces looked north. Peru was still under Spanish control, and its upper class was deeply conservative."
+         }
+        },
+        {
+         "lines": [
+          "Three packs, from the quartermaster to the mule train."
+         ],
+         "if": [
+          "la_sm_met",
+          "!la_packs_done"
+         ]
+        },
+        {
+         "lines": [
+          "I speak and act for independence. What kind of governments come after, others will have to settle."
+         ]
+        }
+       ],
+       "id": "sanmartin",
+       "at": [
+        20,
+        11
+       ]
+      },
+      {
+       "name": "Quartermaster",
+       "sprite": "c19_quarter",
+       "talk": [
+        {
+         "lines": [
+          "For the mules? Here is a pack. It is a long way up, so breathe slowly."
+         ],
+         "if": [
+          "la_sm_met",
+          "!la_packs_done",
+          "!la_carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:pack"
+         }
+        },
+        {
+         "lines": [
+          "One pack at a time. The mules are over to the east."
+         ],
+         "if": [
+          "la_sm_met",
+          "!la_packs_done",
+          "la_carrying"
+         ]
+        },
+        {
+         "lines": [
+          "Rebel forces all over South America are slowly turning into real armies. It takes a lot of packing."
+         ]
+        }
+       ],
+       "id": "quarter",
+       "at": [
+        12,
+        20
+       ]
+      },
+      {
+       "name": "Army Scout",
+       "sprite": "c19_scout",
+       "talk": [
+        {
+         "lines": [
+          "I carry word between the armies. Bolivar in the north, San Martin here, and in Brazil a prince named Pedro.",
+          "Ride with me. I will call a leader, and you grab only what belongs to him."
+         ],
+         "if": [
+          "la_packs_won",
+          "!la_riders_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:riders"
+         }
+        },
+        {
+         "lines": [
+          "You ride well and you know who is who. By 1825 all of Spanish South America will be free, mark my words.",
+          "Here. I found it glowing in the snow."
+         ],
+         "if": [
+          "la_riders_played",
+          "!la_riders_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "la_riders_won"
+          ],
+          "shards": 1,
+          "note": "San Martin's forces entered Peru, and royalist forces were beaten in battles such as Ayacucho in 1824. By 1825 all of Spanish South America had won its political independence."
+         }
+        },
+        {
+         "lines": [
+          "Help the general with his packs first."
+         ],
+         "if": [
+          "!la_packs_won"
+         ]
+        },
+        {
+         "lines": [
+          "The pass east leads down out of the mountains, and on through the years."
+         ]
+        }
+       ],
+       "id": "scout",
+       "at": [
+        27,
+        16
+       ]
+      },
+      {
+       "name": "Porteno Merchant",
+       "sprite": "c19_porteno",
+       "talk": [
+        {
+         "lines": [
+          "I am a porteno, a man of Buenos Aires. Our port is booming, and Spain's trade rules choke it.",
+          "We chose to rule ourselves in 1810. In 1816 the United Provinces of the Rio de la Plata declared independence."
+         ],
+         "if": [
+          "!la_porteno_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "la_porteno_met"
+          ],
+          "note": "The people of Buenos Aires, called portenos, resented Spanish trade restrictions. They opted for autonomy in 1810, and in 1816 the United Provinces of the Rio de la Plata declared independence."
+         }
+        },
+        {
+         "lines": [
+          "United Provinces, we call it. Paraguay declared its own independence in 1813. Not so united."
+         ]
+        }
+       ],
+       "id": "porteno",
+       "at": [
+        7,
+        10
+       ]
+      },
+      {
+       "name": "Messenger from the North",
+       "sprite": "c19_messenger",
+       "talk": [
+        {
+         "lines": [
+          "I ride for Simon Bolivar, a wealthy Creole officer who leads the revolt in the north. It began in Caracas in 1810.",
+          "In 1815 he was in exile in Jamaica. He wrote a famous letter there. He wants republics, not kings."
+         ],
+         "if": [
+          "!la_mess_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "la_mess_met"
+          ],
+          "note": "Simon Bolivar, a wealthy Creole officer, led the revolt in northern South America. In his Jamaica Letter of 1815 he called for republican government and rejected monarchy."
+         }
+        },
+        {
+         "lines": [
+          "You know why things turned out as they did? Answer me, and I will hand over what I found on the trail."
+         ],
+         "if": [
+          "la_mess_met",
+          "!la_mess_quiz"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "cause",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Good head on you. Here, it is yours."
+           ],
+           "do": {
+            "set": [
+             "la_mess_quiz"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "No. Think about it and ask me again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Men keep trying to crown Bolivar king. He keeps saying no."
+         ]
+        }
+       ],
+       "id": "messenger",
+       "at": [
+        37,
+        11
+       ]
+      },
+      {
+       "name": "Chilean Patriot",
+       "sprite": "c19_chilean",
+       "talk": [
+        {
+         "lines": [
+          "We Chileans have been waiting for this army. With San Martin's men beside ours, the royalists cannot hold.",
+          "Odd, is it not? The rich old centers like Peru cling to Spain. The backwaters break away first."
+         ],
+         "if": [
+          "!la_chil_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "la_chil_met"
+          ],
+          "note": "Independence ran in the reverse order of the conquest. Former secondary areas such as Argentina and Venezuela broke away first. The old colonial centers in Peru and Bolivia were among the last."
+         }
+        },
+        {
+         "lines": [
+          "Cuba and Puerto Rico stay loyal. They fear slave rebellion, and big Spanish garrisons sit on them."
+         ]
+        }
+       ],
+       "id": "chilean",
+       "at": [
+        38,
+        17
+       ]
+      },
+      {
+       "name": "Traveler from Rio",
+       "sprite": "c19_brazilian",
+       "talk": [
+        {
+         "lines": [
+          "In Brazil we got a king instead of a war. When the French invaded Portugal in 1807, the whole royal court sailed to Rio de Janeiro.",
+          "British ships protected them. Now Rio is the capital of the Portuguese empire. We even have printing presses and a public library."
+         ],
+         "if": [
+          "!la_braz_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "la_braz_met"
+          ],
+          "note": "When French troops invaded Portugal in 1807, the royal family and court fled to Rio de Janeiro under British protection. Brazil was raised to equal status with Portugal and its ports were opened."
+         }
+        },
+        {
+         "lines": [
+          "Our ports are open to world trade at last. English ships everywhere. The planters are delighted."
+         ]
+        }
+       ],
+       "id": "brazilian",
+       "at": [
+        16,
+        19
+       ]
+      }
+     ]
+    }
+   },
+   "mexico": {
+    "name": "Mexico, 1867",
+    "sub": "The Hill of Bells, outside Queretaro",
+    "ambient": "dust",
+    "birds": {
+     "sprite": "pigeon",
+     "n": 2
+    },
+    "scrolls": [
+     "Maximilian's last words were: Long live Mexico, long live independence. His wife Carlota spent the next 60 years in seclusion.",
+     "Napoleon III justified stepping into Mexico by claiming a shared Latin culture with it. That was the origin of the term Latin America.",
+     "Centralists wanted a strong national government. Federalists wanted regions to set tax and trade policy. Mexican politics became a long struggle between the two."
+    ],
+    "exits": {
+     "x": {
+      "to": "andes",
+      "at": "p",
+      "travel": "Back to the mountains...\n\nThe Andes, 1817."
+     },
+     "p": {
+      "to": "buenosaires",
+      "at": "x",
+      "if": [
+       "la_sides_won"
+      ],
+      "locked": "The lawyer in the village wants a word first.",
+      "travel": "South again, to the far end of the hemisphere...\n\nBuenos Aires, 1890."
+     }
+    },
+    "map": [
+     "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+     "C..........................................C",
+     "C.*........................................C",
+     "C.......................*..ddddddddddddddd.C",
+     "C.K..XXXXXXXXXXX...........ddddddddddddddX.C",
+     "C....XXXXXXXXXXX.......K...ddXdXXXXXXXXXdd.C",
+     "C....XXXXXXXXXXX...........ddXdXXXXXXXXXdd.C",
+     "C....XXXXXXXXXXX...........ddddddddddddddd.C",
+     "C....XXXXXXXXXXX...........ddddddddddddddd.C",
+     "C..J_______________J.......dddddddddddddXd.C",
+     "C.._____________XXX_.......dXddddddddddddd.C",
+     "C.._________________.......ddddddddddddddd.C",
+     "C.._________________.......................C",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
+     "C....................,,,...................C",
+     "C....................,,,...................C",
+     "C..X.................,,,................X..C",
+     "C...........X........,,,...................C",
+     "C....XXXXX...........,,,...XXX..XXXXX......C",
+     "C....XXXXX...........,,,........XXXXX......C",
+     "C....XXXXX...........,,,........XXXXX......C",
+     "C............XXXXX...,,,........XXXXX......C",
+     "C............XXXXX...,,,...................C",
+     "C............XXXXX...,,,...XXX.........XXX.C",
+     "C....................,,,...................C",
+     "C.X..................,,,...................C",
+     "C..........K.............X............K..*.C",
+     "C..........................................C",
+     "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+    ],
+    "c19": {
+     "stations": [
+      {
+       "at": [
+        17,
+        11
+       ],
+       "name": "The president's desk",
+       "id": "desk"
+      }
+     ],
+     "decor": [
+      [
+       "c19_palace",
+       10,
+       8
+      ],
+      [
+       "c19_desk",
+       17,
+       10
+      ],
+      [
+       "c19_hillwall",
+       35,
+       6
+      ],
+      [
+       "c19_bell",
+       29,
+       6
+      ],
+      [
+       "c19_maguey",
+       28,
+       10
+      ],
+      [
+       "c19_maguey",
+       40,
+       9
+      ],
+      [
+       "c19_maguey",
+       41,
+       4
+      ],
+      [
+       "c19_adobe",
+       7,
+       21
+      ],
+      [
+       "c19_adobe",
+       15,
+       24
+      ],
+      [
+       "c19_chapel",
+       34,
+       22
+      ],
+      [
+       "c19_corn",
+       28,
+       19
+      ],
+      [
+       "c19_corn",
+       28,
+       24
+      ],
+      [
+       "c19_corn",
+       40,
+       24
+      ],
+      [
+       "c19_maguey",
+       3,
+       17
+      ],
+      [
+       "c19_maguey",
+       12,
+       18
+      ],
+      [
+       "c19_maguey",
+       25,
+       27
+      ],
+      [
+       "c19_maguey",
+       40,
+       17
+      ],
+      [
+       "c19_maguey",
+       2,
+       26
+      ],
+      [
+       "c19_tuft",
+       18,
+       19,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c19_tuft",
+       31,
+       16,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c19_tuft",
+       6,
+       26,
+       {
+        "flat": true
+       }
+      ]
+     ],
+     "people": [
+      {
+       "name": "Benito Juarez",
+       "sprite": "c19_juarez",
+       "talk": [
+        {
+         "lines": [
+          "I am Benito Juarez. I was born a poor Zapotec Indian. I studied law, became governor of my state, and now I am president.",
+          "France put a foreign prince on a throne here. Now he is my prisoner, and all Europe begs me to spare him.",
+          "The envoy on the road has their letters. Bring three to my desk. I will read every one."
+         ],
+         "if": [
+          "!la_jua_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "la_jua_met"
+          ],
+          "note": "Benito Juarez, a Zapotec Indian of humble origins, got a legal education, became governor of his state and then Mexico's leading liberal politician."
+         }
+        },
+        {
+         "lines": [
+          "I have read them. I cannot bring myself to meet the man, or I might change my mind.",
+          "For the good of my country, he will not be spared. Other nations must learn to keep their hands off Mexico.",
+          "Take this. Then hear the lawyer and the priest in the village. They have fought over Mexico's future for years."
+         ],
+         "if": [
+          "la_letters_done",
+          "!la_letters_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "la_letters_won"
+          ],
+          "shards": 1,
+          "note": "Many calls for clemency reached Juarez's desk, but he refused to spare Maximilian. The execution in 1867 was a warning to other nations that Mexico would remain independent."
+         }
+        },
+        {
+         "lines": [
+          "Three letters, from the envoy on the road to my desk."
+         ],
+         "if": [
+          "la_jua_met",
+          "!la_letters_done"
+         ]
+        },
+        {
+         "lines": [
+          "I believe in the rule of law, with no special privileges for the church or the army."
+         ]
+        }
+       ],
+       "id": "juarez",
+       "at": [
+        13,
+        10
+       ]
+      },
+      {
+       "name": "Envoy from Europe",
+       "sprite": "c19_envoy",
+       "talk": [
+        {
+         "lines": [
+          "A plea for mercy, with a royal seal. Take it to the president's desk. Gently, please."
+         ],
+         "if": [
+          "la_jua_met",
+          "!la_letters_done",
+          "!la_carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:letter"
+         }
+        },
+        {
+         "lines": [
+          "You already hold one. The desk is beside his office."
+         ],
+         "if": [
+          "la_jua_met",
+          "!la_letters_done",
+          "la_carrying"
+         ]
+        },
+        {
+         "lines": [
+          "Empress Carlota is traveling all over Europe to plead for her husband. He has blood ties to every royal house there."
+         ]
+        }
+       ],
+       "id": "envoy",
+       "at": [
+        24,
+        12
+       ]
+      },
+      {
+       "name": "Liberal Lawyer",
+       "sprite": "c19_lawyer",
+       "talk": [
+        {
+         "lines": [
+          "Our revolt, La Reforma, began in 1854. Our constitution of 1857 cut back the privileges of the army and the church.",
+          "The priest over there wanted none of it. Can you tell a liberal idea from a conservative one? Sort them out."
+         ],
+         "if": [
+          "la_letters_won",
+          "!la_sides_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:sides"
+         }
+        },
+        {
+         "lines": [
+          "You know both sides now. That is more than most of our presidents managed.",
+          "Here. I kept it as a paperweight, but you need it more."
+         ],
+         "if": [
+          "la_sides_played",
+          "!la_sides_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "la_sides_won"
+          ],
+          "shards": 1,
+          "note": "La Reforma, the liberal revolt, began in 1854. The constitution of 1857 limited military and clerical privileges and put church property up for sale."
+         }
+        },
+        {
+         "lines": [
+          "See the president first. He has a job for you."
+         ],
+         "if": [
+          "!la_letters_won"
+         ]
+        },
+        {
+         "lines": [
+          "We liberals dream of a secular society. We look to the United States and France as models."
+         ]
+        }
+       ],
+       "id": "lawyer",
+       "at": [
+        17,
+        17
+       ]
+      },
+      {
+       "name": "Conservative Priest",
+       "sprite": "c19_priest",
+       "talk": [
+        {
+         "lines": [
+          "Society is like a body. The church, the guilds, the villages are its parts, and each must do its work.",
+          "The liberals attacked the church, so there was civil war. When we were losing, we asked Napoleon III of France to step in."
+         ],
+         "if": [
+          "!la_priest_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "la_priest_met"
+          ],
+          "note": "Conservatives saw society as organic, like a body whose parts each had a role, and defended the church. Losing the civil war, they persuaded Napoleon III of France to intervene."
+         }
+        },
+        {
+         "lines": [
+          "And then the emperor they sent kept the liberal laws! We conservatives could hardly believe it."
+         ]
+        }
+       ],
+       "id": "priest",
+       "at": [
+        34,
+        23
+       ]
+      },
+      {
+       "name": "Old Soldier",
+       "sprite": "c19_veteran",
+       "talk": [
+        {
+         "lines": [
+          "I marched for General Santa Anna, the caudillo who ran our politics for years. Texas broke away from us in 1836.",
+          "Then came war with the United States, 1846 to 1848. The treaty of Guadalupe-Hidalgo took about half our land."
+         ],
+         "if": [
+          "!la_vet_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "la_vet_met"
+          ],
+          "note": "Santa Anna was a typical caudillo. Texas declared independence in 1836. After the Mexican-American War of 1846 to 1848, the Treaty of Guadalupe-Hidalgo gave the United States about half of Mexico."
+         }
+        },
+        {
+         "lines": [
+          "An old soldier remembers his dates. Do you? Get it right and I will give you my lucky charm."
+         ],
+         "if": [
+          "la_vet_met",
+          "!la_vet_quiz"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "timeline",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Ha! Sharper than my sergeant. Here."
+           ],
+           "do": {
+            "set": [
+             "la_vet_quiz"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Wrong. Come back and try again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Half the land gone, but less than 5 percent of our people lived there. Still, it hurt."
+         ]
+        }
+       ],
+       "id": "veteran",
+       "at": [
+        25,
+        20
+       ]
+      },
+      {
+       "name": "Landless Peasant",
+       "sprite": "c19_peasant",
+       "talk": [
+        {
+         "lines": [
+          "The reform laws made our village sell its shared lands. They hoped we would each buy a little farm.",
+          "Speculators and big landowners bought it all instead. Good intentions, and now I own nothing."
+         ],
+         "if": [
+          "!la_peas_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "la_peas_met"
+          ],
+          "note": "La Reforma forced the sale of Indian communal lands, hoping to create small farmers. Speculators and big landowners bought them instead. By 1910 about half of rural Mexicans were landless."
+         }
+        },
+        {
+         "lines": [
+          "They wanted a nation of small farmers. They got bigger big farms."
+         ]
+        }
+       ],
+       "id": "peasant",
+       "at": [
+        11,
+        22
+       ]
+      },
+      {
+       "name": "Maximilian",
+       "sprite": "c19_maximilian",
+       "talk": [
+        {
+         "lines": [
+          "I am Maximilian von Habsburg, an Austrian archduke. Napoleon III told me the Mexican people were waiting for me.",
+          "They were not. I tried to bring reforms. I even asked Juarez to join my government. He refused."
+         ],
+         "if": [
+          "!la_max_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "la_max_met"
+          ],
+          "note": "French troops landed in 1862, and Maximilian von Habsburg, an Austrian archduke, was persuaded to take the throne of Mexico. He meant well but had been misled about how Mexicans felt."
+         }
+        },
+        {
+         "lines": [
+          "When the French troops went home, everything crumbled. Whatever comes, long live Mexico."
+         ]
+        }
+       ],
+       "id": "maximilian",
+       "at": [
+        34,
+        8
+       ]
+      },
+      {
+       "name": "Republican Soldier",
+       "sprite": "c19_guard",
+       "talk": [
+        {
+         "lines": [
+          "The French landed in 1862 and took the capital. The United States was too busy with its own civil war to object.",
+          "Now the French are gone, and their emperor is ours. Most of us saw him as an insult from the start."
+         ],
+         "if": [
+          "!la_guard_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "la_guard_met"
+          ],
+          "note": "French troops and the United States' distraction with its own civil war let Maximilian rule. When the French withdrew, his regime crumbled, and he was captured with his loyal generals."
+         }
+        },
+        {
+         "lines": [
+          "Hundreds of thousands died in these civil wars. I just want to go home."
+         ]
+        }
+       ],
+       "id": "guard",
+       "at": [
+        38,
+        10
+       ]
+      }
+     ]
+    }
+   },
+   "buenosaires": {
+    "name": "Buenos Aires, 1890",
+    "sub": "The great port of the pampas",
+    "birds": {
+     "sprite": "gull",
+     "n": 3
+    },
+    "scrolls": [
+     "The Monroe Doctrine of 1823 said the United States would treat any European attempt to colonize in the Americas as unfriendly. Britain's navy gave it real force.",
+     "Peru sold guano, bird droppings used as fertilizer, from islands off its coast. From 1850 to 1880 it earned over 10 million pounds, enough to end Indian tribute and abolish slavery.",
+     "Chile fought Peru and Bolivia over nitrates in the War of the Pacific, 1879 to 1883. Chile grew by a third. Bolivia lost its coast and became landlocked."
+    ],
+    "exits": {
+     "x": {
+      "to": "mexico",
+      "at": "p",
+      "travel": "North again...\n\nMexico, 1867."
+     },
+     "p": {
+      "to": "rio",
+      "at": "x",
+      "if": [
+       "la_exports_won"
+      ],
+      "locked": "The British merchant has not finished with you.",
+      "travel": "Up the coast by steamship...\n\nRio de Janeiro, capital of the Brazilian Empire, 1888."
+     }
+    },
+    "map": [
+     "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+     "H__________________________________________H",
+     "H_*______________XXXXXXXXXXX_____________*_H",
+     "H____XXXXXXX___J_XXXXXXXXXXX_J___XXXXXXX___H",
+     "H____XXXXXXX_____XXXXXXXXXXX_____XXXXXXX___H",
+     "H____XXXXXXX_____XXXXXXXXXXX_____XXXXXXX___H",
+     "H____XXXXXXX_____XXXXXXXXXXX_____XXXXXXX___H",
+     "H__________________________________________H",
+     "H__________________________________________H",
+     "H_J___________X_______________X__________J_H",
+     "H_____________________F____________________H",
+     "H__________________________________________H",
+     "H__________________________________________H",
+     "x__________________________________________p",
+     "x__________________________________________p",
+     "H____X________________________________X____H",
+     "H__________________________________________H",
+     "H,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,H",
+     "H,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,XXXXX,,,H",
+     "HvvvvXXXvvvvvvvvvvvvvvvvvvvvvvvvvvvXXXXXvvvH",
+     "Hv*vvvvvvvvvvvvvvvvvvvvvvvXXXvvvvvvvvvvvvvvH",
+     "HvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvH",
+     "~EEEEEEEEEEEEEEEEEEEvvvEEEEEEEEEEEEEEEEEEEE~",
+     "~~~~~~~~~~~~~~~~~~~~vvv~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~vvv~~~XXXXXXXXXXX~~~~~~~",
+     "~~~~XXXXXXXXX~~~~~~~vvv~~~XXXXXXXXXXX~~~~~~~",
+     "~~~~XXXXXXXXX~~~~~~~vvv~~~XXXXXXXXXXX~~~~~~~",
+     "~~~~XXXXXXXXX~~~~~~~~~~~~~XXXXXXXXXXX~~~~~~~",
+     "~~~~XXXXXXXXX~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    ],
+    "c19": {
+     "stations": [
+      {
+       "at": [
+        21,
+        25
+       ],
+       "name": "Refrigerated ship",
+       "id": "ship"
+      }
+     ],
+     "decor": [
+      [
+       "c19_customs",
+       22,
+       6
+      ],
+      [
+       "c19_townhouse",
+       8,
+       6
+      ],
+      [
+       "c19_cafe",
+       36,
+       6
+      ],
+      [
+       "c19_lamp",
+       14,
+       9
+      ],
+      [
+       "c19_lamp",
+       30,
+       9
+      ],
+      [
+       "c19_lamp",
+       5,
+       15
+      ],
+      [
+       "c19_lamp",
+       38,
+       15
+      ],
+      [
+       "c19_steamer",
+       31,
+       27
+      ],
+      [
+       "c19_sailship",
+       8,
+       28
+      ],
+      [
+       "c19_beefcrates",
+       6,
+       19
+      ],
+      [
+       "c19_cattle",
+       37,
+       19
+      ],
+      [
+       "c19_woolbales",
+       27,
+       20
+      ]
+     ],
+     "people": [
+      {
+       "name": "Port Master",
+       "sprite": "c19_portmaster",
+       "talk": [
+        {
+         "lines": [
+          "Welcome to Buenos Aires, the great port of the Rio de la Plata. Beef, hides and wool go out. Immigrants and foreign goods come in.",
+          "See that steamer? Refrigerated. Fresh beef goes straight to Europe now.",
+          "The rancher on the quay has three crates of beef for her. Carry them to the end of the pier."
+         ],
+         "if": [
+          "!la_port_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "la_port_met"
+          ],
+          "note": "Exports of beef, hides and wool were the base of Argentine prosperity. Refrigerated ships let fresh beef be sent directly to Europe."
+         }
+        },
+        {
+         "lines": [
+          "Loaded! Our foreign trade in 1890 is five times what it was in 1860.",
+          "Take this for your trouble. Now, the British merchant wants to know if you understand who sells what."
+         ],
+         "if": [
+          "la_beef_done",
+          "!la_beef_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "la_beef_won"
+          ],
+          "shards": 1,
+          "note": "Argentina's foreign trade in 1890 was five times as great as in 1860. The population tripled to more than 3 million as European immigrants arrived."
+         }
+        },
+        {
+         "lines": [
+          "Three crates of beef, from the rancher to the end of the pier."
+         ],
+         "if": [
+          "la_port_met",
+          "!la_beef_done"
+         ]
+        },
+        {
+         "lines": [
+          "The money collected at this port was the whole quarrel, once. The other provinces wanted a share."
+         ]
+        }
+       ],
+       "id": "portmaster",
+       "at": [
+        20,
+        17
+       ]
+      },
+      {
+       "name": "Rancher",
+       "sprite": "c19_rancher",
+       "talk": [
+        {
+         "lines": [
+          "Best beef on the pampas. Take a crate to the steamer, and do not drop it."
+         ],
+         "if": [
+          "la_port_met",
+          "!la_beef_done",
+          "!la_carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:beef"
+         }
+        },
+        {
+         "lines": [
+          "One at a time. The pier is in the middle of the quay."
+         ],
+         "if": [
+          "la_port_met",
+          "!la_beef_done",
+          "la_carrying"
+         ]
+        },
+        {
+         "lines": [
+          "The pampas are rolling plains. Public land sales built the cattle ranches, and made us ranchers powerful."
+         ]
+        }
+       ],
+       "id": "rancher",
+       "at": [
+        9,
+        20
+       ]
+      },
+      {
+       "name": "British Merchant",
+       "sprite": "c19_british",
+       "talk": [
+        {
+         "lines": [
+          "Britain backed your independence, and in return we trade freely. We sell manufactured goods. You sell us raw materials.",
+          "Every nation here has its specialty. I will show four things. Point to the one that does not belong."
+         ],
+         "if": [
+          "la_beef_won",
+          "!la_exports_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:exports"
+         }
+        },
+        {
+         "lines": [
+          "Splendid. You know the trade better than my clerks.",
+          "A little bonus, as we say. Mind you, prices are set far away. A bad year abroad can ruin a nation here."
+         ],
+         "if": [
+          "la_exports_played",
+          "!la_exports_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "la_exports_won"
+          ],
+          "shards": 1,
+          "note": "Export-led growth was risky. World prices for Latin American goods were set by conditions outside the region, so these economies were vulnerable and in some ways dependent."
+         }
+        },
+        {
+         "lines": [
+          "Help the port master first. Business before quizzes."
+         ],
+         "if": [
+          "!la_beef_won"
+         ]
+        },
+        {
+         "lines": [
+          "More than half the foreign investment in Latin America is British. Railroads, mines, banks."
+         ]
+        }
+       ],
+       "id": "british",
+       "at": [
+        25,
+        18
+       ]
+      },
+      {
+       "name": "Gaucho",
+       "sprite": "c19_gaucho",
+       "talk": [
+        {
+         "lines": [
+          "I am a gaucho, a rider of the pampas. We once followed Rosas and the other caudillos.",
+          "Now immigrants pour in and our way of life is ending. In 1872 Jose Hernandez wrote a poem about it, Martin Fierro."
+         ],
+         "if": [
+          "!la_gau_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "la_gau_met"
+          ],
+          "note": "Gauchos were the mounted rural workers of the pampas. Jose Hernandez's epic poem Martin Fierro of 1872 told of the end of the gaucho way of life."
+         }
+        },
+        {
+         "lines": [
+          "The liberals in the city call us barbarism. I call us free."
+         ]
+        }
+       ],
+       "id": "gaucho",
+       "at": [
+        33,
+        17
+       ]
+      },
+      {
+       "name": "Schoolteacher",
+       "sprite": "c19_teacher",
+       "talk": [
+        {
+         "lines": [
+          "I teach because of Domingo Sarmiento, our president from 1868 to 1874. He believed in schools above all.",
+          "In exile he wrote Facundo, a book against the caudillos. Civilization against barbarism, he called it."
+         ],
+         "if": [
+          "!la_teach_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "la_teach_met"
+          ],
+          "note": "Domingo F. Sarmiento, president of the Argentine Republic from 1868 to 1874, wrote Facundo, a critique of caudillo politics. He pushed education, immigration and better transport."
+         }
+        },
+        {
+         "lines": [
+          "Do you know where things happened? Answer, and you may have the prize from my desk drawer."
+         ],
+         "if": [
+          "la_teach_met",
+          "!la_teach_quiz"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "region",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Top of the class! Here you are."
+           ],
+           "do": {
+            "set": [
+             "la_teach_quiz"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Not that one. Study the map and come back."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Most teachers are women. The training schools give us a real education, and some of us now speak up for women's rights."
+         ]
+        }
+       ],
+       "id": "teacher",
+       "at": [
+        14,
+        11
+       ]
+      },
+      {
+       "name": "Italian Harvester",
+       "sprite": "c19_immigrant",
+       "talk": [
+        {
+         "lines": [
+          "They call us golondrinas, swallows. I work the harvest in Italy, then sail here for a second one.",
+          "The seasons are opposite, you see. Many of us stay for good, to make America, as we say."
+         ],
+         "if": [
+          "!la_imm_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "la_imm_met"
+          ],
+          "note": "Golondrinas, or swallows, worked one harvest in Italy and a second in Argentina, because the seasons differ. Many immigrants stayed, hoping to make America."
+         }
+        },
+        {
+         "lines": [
+          "Italians, Germans, Russians, Jews. This city sounds like all of Europe at once."
+         ]
+        }
+       ],
+       "id": "immigrant",
+       "at": [
+        14,
+        20
+       ]
+      },
+      {
+       "name": "Old Unitarian",
+       "sprite": "c19_oldman",
+       "talk": [
+        {
+         "lines": [
+          "I remember Juan Manuel de Rosas. He took power in 1831 with the gauchos behind him, and crushed anyone who disagreed.",
+          "He made us display a slogan wishing death on us unitarians. A coalition drove him out in 1852."
+         ],
+         "if": [
+          "!la_old_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "la_old_met"
+          ],
+          "note": "Juan Manuel de Rosas, a federalist strongman backed by the gauchos, ruled from Buenos Aires until a coalition of liberal exiles and rival caudillos drove him out in 1852."
+         }
+        },
+        {
+         "lines": [
+          "Why did it all happen? Tell an old man, and he will give you something shiny."
+         ],
+         "if": [
+          "la_old_met",
+          "!la_old_quiz"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "cause",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Exactly so. Take it."
+           ],
+           "do": {
+            "set": [
+             "la_old_quiz"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "No, no. Come back when you have thought about it."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "In 1862 we finally got a compromise, and a new name: the Argentine Republic."
+         ]
+        }
+       ],
+       "id": "oldman",
+       "at": [
+        29,
+        11
+       ]
+      },
+      {
+       "name": "Tango Player",
+       "sprite": "c19_musician",
+       "talk": [
+        {
+         "lines": [
+          "Listen. Spanish music, African music and more, all mixed in the cafes of Buenos Aires.",
+          "We call it the tango. It is the music of the city's working people."
+         ],
+         "if": [
+          "!la_mus_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "la_mus_met"
+          ],
+          "note": "The mixing of cultures in Buenos Aires produced the tango, which blended Spanish, African and other music and became the music of the Argentine urban working class."
+         }
+        },
+        {
+         "lines": [
+          "Rich people say this city is the Paris of South America. I say Paris has no tango."
+         ]
+        }
+       ],
+       "id": "musician",
+       "at": [
+        36,
+        8
+       ]
+      }
+     ]
+    }
+   },
+   "rio": {
+    "name": "Rio de Janeiro, 1888",
+    "sub": "Coffee, the emperor and abolition",
+    "ambient": "leaves",
+    "birds": {
+     "sprite": "gull",
+     "n": 3
+    },
+    "scrolls": [
+     "In the 1890s the mystic Antonio Conselheiro gathered thousands of poor followers at Canudos, in the harsh backlands of the northeast. The government sent four military expeditions against them.",
+     "The journalist Euclides da Cunha wrote Rebellion in the Backlands about the destruction of Canudos. Civilization, he argued, could not be spread in the flash of a cannon.",
+     "From 1865 to 1870 Argentina, Brazil and Uruguay fought Paraguay in the War of the Triple Alliance. In Brazil the long war grew unpopular and drew the army into politics."
+    ],
+    "exits": {
+     "x": {
+      "to": "buenosaires",
+      "at": "p",
+      "travel": "Back down the coast...\n\nBuenos Aires, 1890."
+     },
+     "p": {
+      "to": "panama",
+      "at": "x",
+      "if": [
+       "la_story_won"
+      ],
+      "locked": "The army officer has something to show you first.",
+      "travel": "North to the narrow waist of the Americas...\n\nPanama, 1914."
+     }
+    },
+    "map": [
+     "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ",
+     "Q..........................................Q",
+     "Q.*........................................Q",
+     "Q....XXXXXXXXXXX...............XXXXXXXXX...Q",
+     "Q....XXXXXXXXXXX....Q..........XXXXXXXXX...Q",
+     "Q....XXXXXXXXXXX...............XXXXXXXXX...Q",
+     "Q....XXXXXXXXXXX...............XXXXXXXXX...Q",
+     "Q....XXXXXXXXXXX...........................Q",
+     "Q..J______________J........................Q",
+     "Q..________________.......XXX.XXX.....XXX..Q",
+     "Q..________________........................Q",
+     "Q..________________.......XXX....XXX..XXX..Q",
+     "Q..________________........................Q",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
+     "Q............................,,,...........Q",
+     "Q............................,,,...........Q",
+     "Q.....Q.................Q....,,,........Q..Q",
+     "Q..*.........................,,,...........Q",
+     "Q::::::::::::::::::::::::::::,,,:::::::::::Q",
+     "Q:Q:::::::::Q::::::::::::::::,,,:::::::::*:Q",
+     "Q::::::::::::::::::::::::::::,,,:::::::::::Q",
+     "~EEEEEEEEEEEEEEEEEEEEEEEEEEEEvvvEEEEEEEEEEE~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~vvv~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~vvv~~~~~~~~~~~~",
+     "~~~~~~~~~~XXXXXXXXX~~~~~~~~~~vvvXXXXXXXXXXX~",
+     "~~~~~~~~~~XXXXXXXXX~~~~~~~~~~~~~XXXXXXXXXXX~",
+     "~~~~~~~~~~XXXXXXXXX~~~~~~~~~~~~~XXXXXXXXXXX~",
+     "~~~~~~~~~~XXXXXXXXX~~~~~~~~~~~~~XXXXXXXXXXX~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    ],
+    "c19": {
+     "stations": [
+      {
+       "at": [
+        30,
+        24
+       ],
+       "name": "Coffee wharf",
+       "id": "wharf"
+      }
+     ],
+     "decor": [
+      [
+       "c19_ipalace",
+       10,
+       7
+      ],
+      [
+       "c19_fazenda",
+       35,
+       6
+      ],
+      [
+       "c19_coffee",
+       27,
+       9
+      ],
+      [
+       "c19_coffee",
+       31,
+       9
+      ],
+      [
+       "c19_coffee",
+       39,
+       9
+      ],
+      [
+       "c19_coffee",
+       27,
+       11
+      ],
+      [
+       "c19_coffee",
+       39,
+       11
+      ],
+      [
+       "c19_sacks",
+       34,
+       11
+      ],
+      [
+       "c19_beans",
+       23,
+       10,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c19_beans",
+       30,
+       16,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c19_sailship",
+       14,
+       28
+      ],
+      [
+       "c19_steamer",
+       37,
+       28
+      ],
+      [
+       "c19_tuft",
+       22,
+       6,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c19_tuft",
+       5,
+       11,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c19_tuft",
+       17,
+       17,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c19_tuft",
+       36,
+       16,
+       {
+        "flat": true
+       }
+      ]
+     ],
+     "people": [
+      {
+       "name": "Dom Pedro II",
+       "sprite": "c19_pedro2",
+       "talk": [
+        {
+         "lines": [
+          "I am Dom Pedro II, emperor of Brazil. I have ruled in my own name since 1840.",
+          "Coffee built this empire. By 1880 it was 60 percent of everything we export.",
+          "The planter up at the estate has three sacks for the wharf. Carry them, and you will see how Brazil earns its living."
+         ],
+         "if": [
+          "!la_ped_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "la_ped_met"
+          ],
+          "note": "Dom Pedro II began to rule in his own name in 1840. Coffee made up more than 40 percent of Brazilian exports by 1840 and 60 percent by 1880."
+         }
+        },
+        {
+         "lines": [
+          "Three sacks on the wharf. Thank you. I wish for a calm and progressive nation, and this year slavery ends at last.",
+          "Take this. The army officer by the shore says change is coming faster than I think. Ask him what he means."
+         ],
+         "if": [
+          "la_coffee_done",
+          "!la_coffee_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "la_coffee_won"
+          ],
+          "shards": 1,
+          "note": "Dom Pedro II was an enlightened man of middle-class habits who wanted a tranquil, progressive nation, though that calm rested on slave labor until 1888."
+         }
+        },
+        {
+         "lines": [
+          "Three sacks of coffee, from the planter to the wharf."
+         ],
+         "if": [
+          "la_ped_met",
+          "!la_coffee_done"
+         ]
+        },
+        {
+         "lines": [
+          "They say Brazil, for all its crown, is the only working republic in South America. I take it as praise."
+         ]
+        }
+       ],
+       "id": "pedro2",
+       "at": [
+        10,
+        9
+       ]
+      },
+      {
+       "name": "Coffee Planter",
+       "sprite": "c19_planter",
+       "talk": [
+        {
+         "lines": [
+          "Coffee for the wharf? Take a sack. The path runs down past the drying yard."
+         ],
+         "if": [
+          "la_ped_met",
+          "!la_coffee_done",
+          "!la_carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:sack"
+         }
+        },
+        {
+         "lines": [
+          "Carry that one first. The wharf is straight down the path."
+         ],
+         "if": [
+          "la_ped_met",
+          "!la_coffee_done",
+          "la_carrying"
+         ]
+        },
+        {
+         "lines": [
+          "Our coffee estates are called fazendas. They spread inland from Rio de Janeiro and then Sao Paulo as new land opened.",
+          "More coffee meant more slaves. Now I hire immigrants instead."
+         ],
+         "if": [
+          "!la_plant_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "la_plant_met"
+          ],
+          "note": "Fazendas, the coffee estates, spread into the interior of Rio de Janeiro and Sao Paulo provinces. The growth of coffee brought an intensification of slavery."
+         }
+        },
+        {
+         "lines": [
+          "Some of us are modernizing. Others just grumble about the emperor."
+         ]
+        }
+       ],
+       "id": "planter",
+       "at": [
+        35,
+        12
+       ]
+      },
+      {
+       "name": "Immigrant Worker",
+       "sprite": "c19_worker",
+       "talk": [
+        {
+         "lines": [
+          "I came from Italy. Between 1850 and 1875 more than 300,000 of us arrived, mostly from Italy and Portugal.",
+          "More than two-thirds went to the coffee estates in the south. The more of us there are, the less the planters need slaves."
+         ],
+         "if": [
+          "!la_work_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "la_work_met"
+          ],
+          "note": "Between 1850 and 1875 more than 300,000 immigrants reached Brazil, mostly from Italy and Portugal. Over two-thirds worked on the coffee estates, which lessened dependence on slavery."
+         }
+        },
+        {
+         "lines": [
+          "The government has schemes to bring us over. Coffee needs hands."
+         ]
+        }
+       ],
+       "id": "worker",
+       "at": [
+        38,
+        16
+       ]
+      },
+      {
+       "name": "Abolitionist",
+       "sprite": "c19_abolitionist",
+       "talk": [
+        {
+         "lines": [
+          "The slave trade from Africa ran until 1850. More than 1.4 million Africans were brought here in its last 50 years.",
+          "We abolitionists, black and white, kept pushing. The slaves pushed hardest. They resisted and ran away in great numbers.",
+          "This year, 1888, it ends. Brazil is the last nation in the Western Hemisphere to abolish slavery."
+         ],
+         "if": [
+          "!la_abol_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "la_abol_met"
+          ],
+          "note": "Laws freeing children and the aged, agitation by black and white abolitionists and resistance by the slaves themselves ended slavery in Brazil in 1888, the last nation in the Western Hemisphere to do so."
+         }
+        },
+        {
+         "lines": [
+          "Do you know where each thing took place? Show me, and I will share what I carry."
+         ],
+         "if": [
+          "la_abol_met",
+          "!la_abol_quiz"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "region",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Yes. Take this, and remember us."
+           ],
+           "do": {
+            "set": [
+             "la_abol_quiz"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "No. Look again and come back."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Free by law is one thing. A fair living is another, and that will come slowly."
+         ]
+        }
+       ],
+       "id": "abolitionist",
+       "at": [
+        22,
+        12
+       ]
+      },
+      {
+       "name": "Army Officer",
+       "sprite": "c19_officer",
+       "talk": [
+        {
+         "lines": [
+          "I follow positivism, the ideas of the French thinker Auguste Comte. Observe, be scientific, and society can progress.",
+          "Since the long war with Paraguay, we in the army take an interest in politics. Put Brazil's story in order, and you will see where it leads."
+         ],
+         "if": [
+          "la_coffee_won",
+          "!la_story_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:story"
+         }
+        },
+        {
+         "lines": [
+          "You see it too. The crown has always defended the planters, and it cannot outlive slavery.",
+          "A republic is coming. Here, take this before things get busy."
+         ],
+         "if": [
+          "la_story_played",
+          "!la_story_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "la_story_won"
+          ],
+          "shards": 1,
+          "note": "The Brazilian monarchy could not survive the abolition of slavery. In 1889 a nearly bloodless military coup deposed the emperor and set up a republic shaped by positivists and Republicans."
+         }
+        },
+        {
+         "lines": [
+          "Help His Majesty with his coffee first. We are still polite here."
+         ],
+         "if": [
+          "!la_coffee_won"
+         ]
+        },
+        {
+         "lines": [
+          "A Republican Party formed in 1871. It gathers support in the cities."
+         ]
+        }
+       ],
+       "id": "officer",
+       "at": [
+        20,
+        18
+       ]
+      },
+      {
+       "name": "Old Courtier",
+       "sprite": "c19_courtier",
+       "talk": [
+        {
+         "lines": [
+          "I served King Joao VI, who ruled his empire from Rio until 1820. When he sailed home he left his son Pedro as regent.",
+          "He told the boy to lead independence himself if it had to come. In September 1822 Pedro did just that."
+         ],
+         "if": [
+          "!la_court_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "la_court_met"
+          ],
+          "note": "Joao VI ruled from Brazil until 1820 and left his son Pedro as regent. In September 1822 Pedro declared independence and became Dom Pedro I, constitutional emperor of Brazil."
+         }
+        },
+        {
+         "lines": [
+          "Pedro I ruled like an autocrat and had to give up the throne in 1831. His son was a child, so regents ruled for nine stormy years."
+         ]
+        }
+       ],
+       "id": "courtier",
+       "at": [
+        15,
+        10
+       ]
+      },
+      {
+       "name": "Novelist",
+       "sprite": "c19_writer",
+       "talk": [
+        {
+         "lines": [
+          "The poets before me were romantics. Goncalves Dias made the American Indian a symbol of Brazil.",
+          "We write in a new way now. Realism. Machado de Assis writes about greed and prejudice as they really are."
+         ],
+         "if": [
+          "!la_writer_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "la_writer_met"
+          ],
+          "note": "After independence writers turned to romanticism, as the poet Goncalves Dias did. By the 1870s a new realism appeared, and J. Machado de Assis wrote critically about Brazilian society."
+         }
+        },
+        {
+         "lines": [
+          "Brazil had 10 million people in 1873. Only about a million men could read, and half as many women. I need more readers!"
+         ]
+        }
+       ],
+       "id": "writer",
+       "at": [
+        7,
+        16
+       ]
+      }
+     ]
+    }
+   },
+   "panama": {
+    "name": "Panama, 1914",
+    "sub": "The canal opens",
+    "ambient": "leaves",
+    "birds": {
+     "sprite": "gull",
+     "n": 2
+    },
+    "scrolls": [
+     "From 1880 to 1920 Latin America's economies boomed on exports of raw materials and food to industrial Europe and the United States. Not every group shared the gains.",
+     "Latin America was the first non-Western region to face the problems of decolonization. Its struggles to build nations previewed what other lands would meet in the 1900s."
+    ],
+    "exits": {
+     "x": {
+      "to": "rio",
+      "at": "p",
+      "travel": "Back south...\n\nRio de Janeiro, 1888."
+     }
+    },
+    "map": [
+     "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ",
+     "Q..........................................Q",
+     "Q.*........................................Q",
+     "Q...............Q..........................Q",
+     "Q..Q..XXXXXXX..............................Q",
+     "Q.....XXXXXXX.....................XXX....Q.Q",
+     "Q.....XXXXXXX.......Q.......XXXXX..........Q",
+     "Q.....XXXXXXX...............XXXXX..........Q",
+     "Q...........................XXXXX......G...Q",
+     "Q.......................XXX................Q",
+     "Q.Q.....................................Q..Q",
+     "Q..........................................Q",
+     "Q,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Q",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Q",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Q",
+     "Q....Q...............................Q...*.Q",
+     "QEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEQ",
+     "Q~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~Q",
+     "Q~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~Q",
+     "Q~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~Q",
+     "Q~~~~~~~~XXXXXXXXXXX~~~~~~~~~~~~~~~~~~~~~~~Q",
+     "Q~~~~~~~~XXXXXXXXXXX~~~~~~~~~~~~~~~~~~~~~~~Q",
+     "Q~~~~~~~~XXXXXXXXXXX~~~~~~~~~~~~~~~~~~~~~~~Q",
+     "Q~~~~~~~~XXXXXXXXXXX~~~~~~~~~~~~~~~~~~~~~~~Q",
+     "Q~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~Q",
+     "Q~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~Q",
+     "QEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEQ",
+     "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ",
+     "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ",
+     "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ"
+    ],
+    "c19": {
+     "decor": [
+      [
+       "c19_steamer",
+       14,
+       23
+      ],
+      [
+       "c19_office",
+       9,
+       7
+      ],
+      [
+       "c19_shovel",
+       30,
+       8
+      ],
+      [
+       "c19_spoil",
+       25,
+       9
+      ],
+      [
+       "c19_spoil",
+       35,
+       5
+      ],
+      [
+       "c19_track",
+       22,
+       11,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c19_track",
+       30,
+       11,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c19_tuft",
+       14,
+       10,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c19_tuft",
+       18,
+       15,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c19_tuft",
+       28,
+       15,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c19_tuft",
+       33,
+       3,
+       {
+        "flat": true
+       }
+      ]
+     ],
+     "people": [
+      {
+       "name": "Canal Engineer",
+       "sprite": "c19_engineer",
+       "talk": [
+        {
+         "lines": [
+          "Welcome to the Panama Canal. It opens to ships this year, 1914. A short road between the Atlantic and the Pacific at last.",
+          "President Theodore Roosevelt was a major force behind it. We in the United States are very proud.",
+          "Not everyone here cheers, though. Three people nearby will tell you why. Listen to them."
+         ],
+         "if": [
+          "!la_eng_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "la_eng_met"
+          ],
+          "note": "The Panama Canal, opened to traffic in 1914, shortened the route between the Atlantic and the Pacific. President Theodore Roosevelt was a major force behind it."
+         }
+        },
+        {
+         "lines": [
+          "You heard them out? Fair enough. The reporter on the road writes about all this. See if you can keep up with him."
+         ],
+         "if": [
+          "la_voices>=3",
+          "!la_uncle_played"
+         ],
+         "mark": true
+        },
+        {
+         "lines": [
+          "So now you know both the feat and the cost. That is the honest way to look at it.",
+          "This turned up in the last bucket of the steam shovel. It is yours."
+         ],
+         "if": [
+          "la_uncle_played",
+          "!la_uncle_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "la_uncle_won"
+          ],
+          "shards": 1,
+          "note": "The canal was a great engineering feat and a symbol of the industrial strength of the United States. Latin Americans were wary of American power and intentions in the area."
+         }
+        },
+        {
+         "lines": [
+          "Three people with something to say: the Cuban, the Colombian and the reader."
+         ],
+         "if": [
+          "la_eng_met",
+          "la_voices<3"
+         ]
+        },
+        {
+         "lines": [
+          "This canal was built between 1881 and 1914. The great cut behind me was the biggest dig of all."
+         ]
+        }
+       ],
+       "id": "engineer",
+       "at": [
+        13,
+        9
+       ]
+      },
+      {
+       "name": "Cuban Exile",
+       "sprite": "c19_cuban",
+       "talk": [
+        {
+         "lines": [
+          "We Cubans fought Spain for ten years from 1868. The poet Jose Marti kept up the struggle from exile. Fighting began again in 1895.",
+          "In 1898 the United States joined in and beat Spain. Then it occupied Cuba. When it left in 1902, the conditions it set made us almost its dependency."
+         ],
+         "if": [
+          "la_eng_met",
+          "!la_seen_cuban"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "la_seen_cuban"
+          ],
+          "add": {
+           "la_voices": 1
+          },
+          "note": "The Spanish-American War of 1898 centered on Cuba and Puerto Rico. The United States occupied both. Conditions imposed in 1902 made Cuba almost an American dependency."
+         }
+        },
+        {
+         "lines": [
+          "Puerto Rico got no independence at all. It was annexed."
+         ]
+        }
+       ],
+       "id": "cuban",
+       "at": [
+        20,
+        9
+       ]
+      },
+      {
+       "name": "Colombian Clerk",
+       "sprite": "c19_colombian",
+       "talk": [
+        {
+         "lines": [
+          "Panama was part of Colombia. We were slow to accept the American plan for a canal.",
+          "So the United States backed a Panamanian independence movement, and then signed a treaty with the new nation for the canal. Clever. Not kind."
+         ],
+         "if": [
+          "la_eng_met",
+          "!la_seen_colombian"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "la_seen_colombian"
+          ],
+          "add": {
+           "la_voices": 1
+          },
+          "note": "When Colombia was reluctant to accept American proposals, the United States backed a Panamanian independence movement, then signed a treaty granting it extensive rights over the canal."
+         }
+        },
+        {
+         "lines": [
+          "A new country, made to order for a canal. I still cannot believe it."
+         ]
+        }
+       ],
+       "id": "colombian",
+       "at": [
+        6,
+        11
+       ]
+      },
+      {
+       "name": "Reader from Uruguay",
+       "sprite": "c19_reader",
+       "talk": [
+        {
+         "lines": [
+          "Have you read Ariel? Jose Enrique Rodo of Uruguay wrote it in 1900.",
+          "He sets the spirit of our Hispanic culture against the materialism of the United States. Many thinkers here warn of the same thing."
+         ],
+         "if": [
+          "la_eng_met",
+          "!la_seen_reader"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "la_seen_reader"
+          ],
+          "add": {
+           "la_voices": 1
+          },
+          "note": "In his essay Ariel of 1900, the Uruguayan Jose Enrique Rodo contrasted the spirituality of Hispanic culture with the materialism of the United States."
+         }
+        },
+        {
+         "lines": [
+          "Machines are fine. But a people needs more than machines, Rodo says."
+         ]
+        }
+       ],
+       "id": "reader",
+       "at": [
+        26,
+        13
+       ]
+      },
+      {
+       "name": "Reporter",
+       "sprite": "c19_reporter",
+       "talk": [
+        {
+         "lines": [
+          "I write about Uncle Sam heading south. Wars, doctrines, canals, dictators. It is a lot to keep straight.",
+          "Match each name to what it was, and I will know you have been paying attention."
+         ],
+         "if": [
+          "la_voices>=3",
+          "!la_uncle_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:uncle"
+         }
+        },
+        {
+         "lines": [
+          "Hear out the three first. A reporter needs sources."
+         ],
+         "if": [
+          "la_eng_met",
+          "la_voices<3"
+         ]
+        },
+        {
+         "lines": [
+          "Good work. Tell the engineer, he likes a tidy ending."
+         ],
+         "if": [
+          "la_uncle_played",
+          "!la_uncle_won"
+         ]
+        },
+        {
+         "lines": [
+          "Back in 1823 the Monroe Doctrine told Europe to stay out of the Americas. It did not say the United States would."
+         ]
+        }
+       ],
+       "id": "reporter",
+       "at": [
+        17,
+        13
+       ]
+      },
+      {
+       "name": "Mexican Rail Worker",
+       "sprite": "c19_railworker",
+       "talk": [
+        {
+         "lines": [
+          "I laid track in Mexico under Porfirio Diaz. He ran the country for 35 years. Railroads, mines, foreign money everywhere.",
+          "His advisors, the cientificos, loved science and order. His rural police, the Rurales, kept us quiet. In 1910 it all blew up into revolution."
+         ],
+         "if": [
+          "!la_rail_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "la_rail_met"
+          ],
+          "note": "Porfirio Diaz dominated Mexico for 35 years. His positivist advisors were called cientificos, and a rural police force, the Rurales, kept order. In 1910 the Mexican Revolution began."
+         }
+        },
+        {
+         "lines": [
+          "Know your words? Tell me one, and this shiny thing from the rail bed is yours."
+         ],
+         "if": [
+          "la_rail_met",
+          "!la_rail_quiz"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "vocab",
+          "count": 1,
+          "win": {
+           "lines": [
+            "That is the one. Catch!"
+           ],
+           "do": {
+            "set": [
+             "la_rail_quiz"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Nope. Ask me again later."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Mexico's exports doubled between 1877 and 1900. My wages did not."
+         ]
+        }
+       ],
+       "id": "mexican",
+       "at": [
+        34,
+        11
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

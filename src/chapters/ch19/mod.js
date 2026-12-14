@@ -1,0 +1,405 @@
+// Chapter 19: The Consolidation of Latin America, 1810-1920. The chapter's own gameplay.
+//
+// The world data (data/chapters/ch19-consolidation-of-latin-america.json, made
+// by tools/build_ch19_world.py) puts a "c19" block on each area. This module
+// reads it and adds what makes each place play differently:
+//   hidalgo      Mexico, 1810: hear three people with news of the Atlantic
+//                revolutions, then match each spark to what it was
+//   andes        San Martin's camp, 1817: carry packs to the mule train, then
+//                ride with the scout and catch what belongs to each liberator
+//   mexico       1867: carry pleas for mercy to Juarez's desk, then sort
+//                liberal ideas from conservative ones
+//   buenosaires  1890: load beef on the refrigerated ship, then spot the
+//                export that does not belong
+//   rio          1888: carry coffee to the wharf, then put Brazil's story in order
+//   panama       1914: hear three views of the United States, then match names
+// All six games are learning games (src/minigames/learn/ch19.js).
+//
+// launch.js imports this file (world.module) and calls boot. WorldScene calls
+// create, enterArea, update and act (an "act" is {mod: "..."} in the data).
+// Every flag this chapter sets starts with "la_".
+
+import { paintArt } from './art.js';
+import { TILE } from '../../core/tiles.js';
+import { txt, burst, floatText } from '../../core/ui.js';
+import { sfx } from '../../core/sfx.js';
+import { rand } from '../../core/util.js';
+import { W, H } from '../../config.js';
+import { playLearn } from '../../minigames/learn.js';
+import { LEARN } from '../../minigames/learn/ch19.js';
+
+const ITEM_NAMES = { pack: 'an army pack', letter: 'a plea for mercy', beef: 'a crate of beef', sack: 'a sack of coffee' };
+// Each load has one place to go, a counter and a "done" flag.
+const STATION_FOR = { pack: 'mules', letter: 'desk', beef: 'ship', sack: 'wharf' };
+const JOBS = {
+  pack: { count: 'la_packs', done: 'la_packs_done', need: 3, color: 0xa8845a, label: 'Packs on the mules', hud: 'Packs loaded',
+          finish: ['Quartermaster', 'Three packs, tied down tight. Go and tell the general.'] },
+  letter: { count: 'la_letters', done: 'la_letters_done', need: 3, color: 0xf4f1e8, label: 'Letters on the desk', hud: 'Letters delivered',
+            finish: ['Benito Juarez', 'Three letters. I will read them now. Come and speak with me.'] },
+  beef: { count: 'la_beef', done: 'la_beef_done', need: 3, color: 0xcfe8ff, label: 'Beef in the cold hold', hud: 'Beef crates loaded',
+          finish: ['Ship\'s Mate', 'Three crates in the cold hold. Tell the port master we are ready to sail.'] },
+  sack: { count: 'la_coffee', done: 'la_coffee_done', need: 3, color: 0xc9a870, label: 'Coffee on the wharf', hud: 'Coffee sacks carried',
+          finish: ['Dock Hand', 'Three sacks, ready for the ship. The emperor will want to hear.'] },
+};
+const JOB_STARTS = { pack: 'la_sm_met', letter: 'la_jua_met', beef: 'la_port_met', sack: 'la_ped_met' };
+
+const tx = x => x * TILE + 8;
+const ty = y => y * TILE + 14;
+const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+const flags = S => S.state.flags;
+
+export function boot(scene) { paintArt(scene); }
+
+// ---------------------------------------------------------------- set up
+
+export function create(S) {
+  paintArt(S);   // already painted at boot; this is a cheap safety net
+  const st = S.c19 = { people: [], decor: [], stations: [], marks: [] };
+  st.hudBg = S.add.rectangle(2, 17, 10, 13, 0x000000, 0.55).setOrigin(0).setDepth(100).setVisible(false);
+  st.hud = txt(S, 6, 16, '', { color: '#ffd75e' }).setDepth(101);
+  st.goalArrow = S.add.image(0, 0, 'c19_goal').setDepth(102).setVisible(false);
+  // The scene object is reused between visits, so start from the scene's own
+  // refresh each time instead of wrapping whatever was left there.
+  const base = Object.getPrototypeOf(S).refresh;
+  S.refresh = () => { base.call(S); refresh(S); };
+}
+
+function setHud(S, str) {
+  const st = S.c19;
+  st.hud.setText(str || '');
+  st.hudBg.setVisible(!!str).setSize(st.hud.width + 9, 13);
+}
+
+function hudText(S) {
+  const f = flags(S);
+  if (f.la_carrying) return 'Carrying ' + (ITEM_NAMES[f.la_carryItem] || 'a load');
+  if (f.la_hid_met && !f.la_sparks_played) return `People heard: ${Math.min(3, f.la_news || 0)}/3`;
+  for (const [item, job] of Object.entries(JOBS)) {
+    if (f[JOB_STARTS[item]] && !f[job.done]) return `${job.hud}: ${f[job.count] || 0}/${job.need}`;
+  }
+  if (f.la_eng_met && !f.la_uncle_played) return `Views heard: ${Math.min(3, f.la_voices || 0)}/3`;
+  return '';
+}
+
+function refresh(S) {
+  const st = S.c19;
+  if (!st || !st.c) return;
+  const f = flags(S);
+  setHud(S, hudText(S));
+  S.speedMul = f.la_carrying ? 0.85 : 1;
+  if (st.carryImg) st.carryImg.setVisible(!!f.la_carrying);
+  pickGoal(S);
+}
+
+// ---------------------------------------------------------------- areas
+
+export function enterArea(S, id) {
+  const st = S.c19;
+  const area = S.area || S.world.areas[id];
+  const c = area.c19;
+  Object.assign(st, { id, c, people: [], decor: [], stations: [], marks: [], carryImg: null, game: null });
+  if (!c) { setHud(S, ''); return; }
+  const f = flags(S);
+
+  // A load does not travel between times and places.
+  if (f.la_carrying && f.la_carryArea !== id) dropLoad(S);
+
+  // Buildings, ships and props, each with its own shading and shadow.
+  for (const [key, x, y, opt] of c.decor || []) {
+    if (!S.textures.exists(key)) continue;
+    const img = S.add.image(tx(x) + ((opt && opt.dx) || 0), y * TILE + 16, key).setOrigin(0.5, 1);
+    if (opt && opt.flat) img.zy = -5e7;   // laid on the ground: everyone walks over it
+    S.layer.add(img);
+    st.decor.push({ img, key, x, y, opt });
+    // ships ride the swell, fires flicker
+    if (/steamer|sailship/.test(key)) {
+      S.tweens.add({ targets: img, y: img.y + 1, angle: { from: -0.5, to: 0.5 }, duration: 1400 + x * 37, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+    } else if (/fire/.test(key)) {
+      S.tweens.add({ targets: img, scaleY: { from: 1, to: 1.06 }, duration: 260, yoyo: true, repeat: -1 });
+    }
+  }
+
+  // People, made exactly like the ones WorldScene makes from the map.
+  for (const def of c.people || []) {
+    const x = tx(def.at[0]), y = ty(def.at[1]);
+    const img = S.add.image(x, y, S.textures.exists(def.sprite) ? def.sprite : 'healer').setOrigin(0.5, 1);
+    const mark = txt(S, x, y - 34, '!', { ox: 0.5, color: '#ffd75e', title: true });
+    const npc = { def, img, mark, x, y, home: { x, y }, wait: rand(500, 2500), goal: null, t: 0, sh: S.shadow(x, y) };
+    img.setInteractive({ useHandCursor: true }).on('pointerdown', () => { if (S.near(npc, 34)) S.talk(npc); });
+    S.npcs.push(npc);
+    st.people.push(npc);
+    S.layer.add(img);
+    S.topLayer.add(mark);
+  }
+
+  // Drop spots: a gold ring on the ground and a label over it.
+  if (c.stations) {
+    st.stations = c.stations.map(s => ({ ...s, x: tx(s.at[0]), y: ty(s.at[1]) }));
+    for (const s of st.stations) {
+      const ring = S.add.image(s.x, s.y - 3, 'c19_ring');
+      ring.zy = -4e7;                     // on the ground, over the flat decor
+      S.layer.add(ring);
+      const label = txt(S, s.x, s.y - 24, s.name, { ox: 0.5, color: '#ffd75e', title: true });
+      S.topLayer.add(label);
+      st.marks.push({ ring, label, id: s.id });
+    }
+  }
+
+  // what you carry floats over your head
+  st.carryImg = S.add.image(S.px, S.py - 30, 'c19_' + (f.la_carryItem || 'pack')).setVisible(!!f.la_carrying);
+  S.topLayer.add(st.carryImg);
+  refresh(S);
+}
+
+// ---------------------------------------------------------------- acts
+
+export function act(S, str) {
+  const st = S.c19, f = flags(S);
+  const [what, arg] = str.split(':');
+  if (what === 'carry') {
+    f.la_carrying = 1; f.la_carryItem = arg; f.la_carryArea = st.id;
+    if (st.carryImg && S.textures.exists('c19_' + arg)) st.carryImg.setTexture('c19_' + arg).setVisible(true);
+    S.speedMul = 0.85;
+    sfx.play('pickup');
+    floatText(S, S.sx(S.px), S.sy(S.py - 34), 'Picked up ' + (ITEM_NAMES[arg] || arg), '#ffd75e');
+    setHud(S, hudText(S));
+    pickGoal(S);
+  } else if (what === 'game') {
+    S.time.delayedCall(120, () => minigame(S, arg));
+  }
+}
+
+function dropLoad(S) {
+  const f = flags(S);
+  delete f.la_carrying; delete f.la_carryItem; delete f.la_carryArea;
+  if (S.c19.carryImg) S.c19.carryImg.setVisible(false);
+  S.speedMul = 1;
+}
+
+// ---------------------------------------------------------------- the frame
+
+export function update(S, time, dt) {
+  const st = S.c19;
+  if (!st || !st.c) return;
+  depthSort(S);
+  if (st.game && S.overlay !== st.game.root) st.game = null;   // closed some other way
+  if (st.game) return;
+  const f = flags(S);
+  if (st.carryImg && f.la_carrying) st.carryImg.setPosition(Math.round(S.px), Math.round(S.py - 30 + Math.sin(time / 200)));
+  // the ring for the load in your hands pulses, the others stay faint
+  for (const m of st.marks) {
+    const mine = f.la_carrying && STATION_FOR[f.la_carryItem] === m.id;
+    m.ring.setAlpha(mine ? 0.75 + 0.25 * Math.sin(time / 160) : 0.4);
+    m.label.setAlpha(mine ? 1 : 0.6);
+  }
+  goalArrow(S, time);
+  if (S.busy()) return;
+  if (st.stations.length && f.la_carrying) stations(S);
+}
+
+// Draw things lower on the screen in front of things higher up, so you can
+// walk behind a tent or a church tower and in front of it.
+function depthSort(S) {
+  const L = S.layer;
+  if (!L || !L.list) return;
+  const key = o => o === S.ground ? -1e9 : o === S.shadows ? -1e8 : (o.zy ?? o.y);
+  const list = L.list;
+  for (let i = 1; i < list.length; i++) {    // insertion sort: the list is nearly sorted every frame
+    const o = list[i], k = key(o);
+    let j = i - 1;
+    while (j >= 0 && key(list[j]) > k) { list[j + 1] = list[j]; j--; }
+    list[j + 1] = o;
+  }
+}
+
+function stations(S) {
+  const st = S.c19, f = flags(S);
+  const job = JOBS[f.la_carryItem];
+  if (!job) return;
+  for (const s of st.stations) {
+    if (s.id !== STATION_FOR[f.la_carryItem] || Math.hypot(s.x - S.px, s.y - S.py) > 24) continue;
+    dropLoad(S);
+    const done = (f[job.count] || 0) + 1 >= job.need;
+    S.apply({ set: done ? [job.done] : [], add: { [job.count]: 1 } });
+    sfx.play(done ? 'phase' : 'pickup');
+    burst(S, S.sx(s.x), S.sy(s.y - 8), job.color, 12, 26);
+    floatText(S, S.sx(s.x), S.sy(s.y - 30), `${job.label} (${Math.min(f[job.count], job.need)}/${job.need})`, '#ffd75e');
+    if (done) S.time.delayedCall(500, () => { if (!S.busy()) S.dialog.say([{ name: job.finish[0], text: job.finish[1] }]); });
+    return;
+  }
+}
+
+// ---------------------------------------------------------------- minigames
+
+const OWNERS = { sparks: 'creole', riders: 'scout', sides: 'lawyer', exports: 'british', story: 'officer', uncle: 'reporter' };
+const TITLES = {
+  sparks: 'Sparks of independence', riders: 'The liberators', sides: 'Liberal or conservative?',
+  exports: 'Which one does not belong?', story: 'From colony to republic', uncle: 'Uncle Sam goes south',
+};
+
+function minigame(S, kind) {
+  const st = S.c19;
+  if (!LEARN[kind] || S.overlay) return;
+  const root = S.panel(TITLES[kind] || 'Test');
+  const g = { kind, root, over: false };
+  st.game = g;
+  const finish = won => {
+    if (g.over) return;
+    g.over = true;
+    S.time.delayedCall(120, () => {
+      st.game = null;
+      S.closeOverlay();
+      if (won) {
+        S.apply({ set: ['la_' + kind + '_played'] });
+        S.time.delayedCall(260, () => {
+          const npc = S.npcs.find(n => n.def.id === OWNERS[kind] && S.near(n, 70));
+          if (npc && !S.busy()) S.talk(npc);
+        });
+      } else {
+        S.dialog.say([{ name: 'Not this time', text: 'Talk to them again to have another go.' }]);
+      }
+    });
+  };
+  g.finish = finish;
+  playLearn(S, root, LEARN[kind], finish);
+}
+
+// ---------------------------------------------------------------- the gold arrow
+
+// Where each quest step happens: [area, what to point at]. "what" is a
+// person's id (or a list, nearest wins), a special target, or a function of
+// the flags for steps that move around.
+const NEWS = ['sailor', 'student', 'official'];
+const VOICES = ['cuban', 'colombian', 'reader'];
+const unseen = list => f => list.filter(k => !f['la_seen_' + k]);
+const haul = giver => f => (f.la_carrying ? 'station' : giver);
+const GOALS = {
+  la_hid_met: ['hidalgo', 'hidalgo'],
+  'la_news>=3': ['hidalgo', unseen(NEWS)],
+  la_sparks_played: ['hidalgo', 'creole'],
+  la_sparks_won: ['hidalgo', 'hidalgo'],
+  la_sm_met: ['andes', 'sanmartin'],
+  la_packs_done: ['andes', haul('quarter')],
+  la_packs_won: ['andes', 'sanmartin'],
+  la_riders_played: ['andes', 'scout'],
+  la_riders_won: ['andes', 'scout'],
+  la_jua_met: ['mexico', 'juarez'],
+  la_letters_done: ['mexico', haul('envoy')],
+  la_letters_won: ['mexico', 'juarez'],
+  la_sides_played: ['mexico', 'lawyer'],
+  la_sides_won: ['mexico', 'lawyer'],
+  la_port_met: ['buenosaires', 'portmaster'],
+  la_beef_done: ['buenosaires', haul('rancher')],
+  la_beef_won: ['buenosaires', 'portmaster'],
+  la_exports_played: ['buenosaires', 'british'],
+  la_exports_won: ['buenosaires', 'british'],
+  la_ped_met: ['rio', 'pedro2'],
+  la_coffee_done: ['rio', haul('planter')],
+  la_coffee_won: ['rio', 'pedro2'],
+  la_story_played: ['rio', 'officer'],
+  la_story_won: ['rio', 'officer'],
+  la_eng_met: ['panama', 'engineer'],
+  'la_voices>=3': ['panama', unseen(VOICES)],
+  la_uncle_played: ['panama', 'reporter'],
+  la_uncle_won: ['panama', 'engineer'],
+  shards: [null, 'shard'],
+  never: ['panama', 'gate'],
+};
+
+const stepKey = s => { const k = [].concat(s.done)[0]; return k.startsWith('shards>=') ? 'shards' : k; };
+
+// The goal line and arrow follow the first unfinished step that happens in
+// the area you are in, else the first unfinished step anywhere.
+function pickGoal(S) {
+  const st = S.c19;
+  const steps = [];
+  for (const q of S.world.quests || []) {
+    if (q.start && !S.ok(q.start)) continue;
+    const step = q.steps.find(x => !S.ok(x.done));
+    if (step) steps.push(step);
+  }
+  const here = steps.find(x => (GOALS[stepKey(x)] || [])[0] === st.id);
+  // shards are everywhere: chase them only when nothing else is left
+  const pick = here || steps.find(x => stepKey(x) !== 'shards' && stepKey(x) !== 'never') || steps[0];
+  if (pick) { st.goal = GOALS[stepKey(pick)] || null; S.goalText = pick.text; }
+  else st.goal = S.state.shards >= S.need ? GOALS.never : GOALS.shards;
+  if (st.goal === GOALS.shards && S.state.shards >= S.need) st.goal = GOALS.never;
+  // say where a load goes while you hold one
+  const f = flags(S);
+  if (f.la_carrying && st.goal && typeof st.goal[1] === 'function') {
+    const s = st.stations.find(x => x.id === STATION_FOR[f.la_carryItem]);
+    if (s) S.goalText = `Take it to the gold ring: ${s.name}`;
+  }
+}
+
+// Which exit of area "from" starts the shortest way to area "to".
+function nextExit(S, from, to) {
+  const A = S.world.areas, prev = { [from]: null }, queue = [from];
+  while (queue.length) {
+    const a = queue.shift();
+    if (a === to) break;
+    for (const [ch, e] of Object.entries(A[a].exits || {})) {
+      if (!(e.to in prev)) { prev[e.to] = [a, ch]; queue.push(e.to); }
+    }
+  }
+  if (!(to in prev)) return null;
+  let a = to;
+  while (prev[a] && prev[a][0] !== from) a = prev[a][0];
+  return prev[a] ? prev[a][1] : null;
+}
+
+// The spot to point at, in world pixels: feet (x, y) and how tall it is (h).
+export function goalTarget(S) {
+  const st = S.c19, g = st.goal;
+  if (!g) return null;
+  const f = flags(S);
+  const [area] = g;
+  let what = g[1];
+  if (typeof what === 'function') what = what(f);
+  const me = { x: S.px, y: S.py };
+  const near = list => list.sort((a, b) => dist(a, me) - dist(b, me))[0] || null;
+  const exitSpot = to => {
+    const ch = nextExit(S, st.id, to), spots = ch && S.exits && S.exits[ch];
+    if (!spots || !spots.length) return null;
+    const e = spots[Math.floor(spots.length / 2)];
+    return { x: e.x, y: e.y, h: 6 };
+  };
+  if (what === 'shard') {
+    const here = near((S.shards || []).filter(s => !S.state.taken[s.eid] && s.img.active !== false).map(s => ({ x: s.x, y: s.y, h: 14 })));
+    if (here) return here;
+    // none left here: point to the nearest area that still has one
+    const left = Object.entries(S.world.areas).filter(([id, a]) => id !== st.id && a.map.some((row, y) => [...row].some((c, x) => c === '*' && !S.state.taken[`${id}:${x},${y}`])));
+    return left.length ? exitSpot(left[0][0]) : null;
+  }
+  if (area && area !== st.id) return exitSpot(area);
+  if (what === 'station') {
+    const open = st.stations.filter(s => s.id === STATION_FOR[f.la_carryItem]);
+    return near(open.map(s => ({ x: s.x, y: s.y, h: 18 })));
+  }
+  if (what === 'gate') return S.gate ? { x: S.gate.x, y: S.gate.y, h: 40 } : null;
+  const names = [].concat(what);
+  return near(S.npcs.filter(n => names.includes(n.def.id) && n.img.visible && n.x > -900).map(n => ({ x: n.x, y: n.y, h: 34 })));
+}
+
+function goalArrow(S, time) {
+  const st = S.c19, a = st.goalArrow;
+  if (!a) return;
+  const t = S.busy() ? null : goalTarget(S);
+  if (!t || Math.hypot(t.x - S.px, t.y - S.py) < 22) { a.setVisible(false); return; }
+  const Z = S.Z, m = 12, top = 34, bot = H - 26;
+  const px = (S.px - S.camX) * Z, py = (S.py - 12 - S.camY) * Z;
+  const sx = (t.x - S.camX) * Z, sy = (t.y - t.h - 10 - S.camY) * Z;
+  if (sx > m && sx < W - m && sy > top && sy < bot) {
+    a.setPosition(Math.round(sx), Math.round(sy - 3 + 3 * Math.sin(time / 170))).setRotation(Math.PI / 2);
+  } else {
+    const ang = Math.atan2(sy - py, sx - px), dx = Math.cos(ang), dy = Math.sin(ang);
+    let k = Infinity;
+    if (dx > 0.001) k = Math.min(k, (W - m - px) / dx);
+    if (dx < -0.001) k = Math.min(k, (m - px) / dx);
+    if (dy > 0.001) k = Math.min(k, (bot - py) / dy);
+    if (dy < -0.001) k = Math.min(k, (top - py) / dy);
+    k = Math.max(0, k - 2 - 2 * Math.sin(time / 150));
+    a.setPosition(Math.round(px + dx * k), Math.round(py + dy * k)).setRotation(ang);
+  }
+  a.setVisible(true);
+}
