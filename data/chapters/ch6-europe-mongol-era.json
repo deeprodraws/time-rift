@@ -1,0 +1,3753 @@
+{
+ "id": "ch6-europe-mongol-era",
+ "title": "Chapter 6: Europe in the Mongol Era",
+ "boss": {
+  "name": "The Hundred Years' War",
+  "hp": 2300,
+  "sprite": "c6_war",
+  "bullets": {
+   "rain": "c6_shot",
+   "side": "c6_ball",
+   "aimed": "c6_ball",
+   "fan": "c6_shot"
+  }
+ },
+ "storyMusic": "story",
+ "vocab": [
+  {
+   "term": "Godric",
+   "definition": "English peddler and sea trader who gave his wealth away and became a saint"
+  },
+  {
+   "term": "Fourth Crusade",
+   "definition": "Western crusaders' attack on Constantinople in 1204"
+  },
+  {
+   "term": "Byzantine Empire",
+   "definition": "Center of Orthodox Christianity, in decline before 1453"
+  },
+  {
+   "term": "Ottomans",
+   "definition": "Turkish Muslims from Central Asia who took Constantinople in 1453"
+  },
+  {
+   "term": "Tatars",
+   "definition": "Russian name for the Mongols who conquered Russia from 1237 to 1242"
+  },
+  {
+   "term": "Tribute",
+   "definition": "Payment Russian princes made to their Mongol rulers"
+  },
+  {
+   "term": "Icons",
+   "definition": "Byzantine-style saints' portraits, a Russian specialty"
+  },
+  {
+   "term": "Serfs",
+   "definition": "Peasants bound to work for a landowner who protected them"
+  },
+  {
+   "term": "Moscow",
+   "definition": "Russian city that grew rich collecting tribute for the Mongols"
+  },
+  {
+   "term": "Magna Carta",
+   "definition": "Charter of 1215 that made English kings ask nobles before new taxes"
+  },
+  {
+   "term": "Parliament",
+   "definition": "Body of Lords and Commons whose permission kings needed for taxes"
+  },
+  {
+   "term": "Hundred Years' War",
+   "definition": "War between England and France from 1337 to 1453"
+  },
+  {
+   "term": "Gothic style",
+   "definition": "Church building style of tall cathedrals like Amiens"
+  },
+  {
+   "term": "Thomas Aquinas",
+   "definition": "Italian monk in Paris whose Summas joined faith and reason"
+  },
+  {
+   "term": "Scholasticism",
+   "definition": "Philosophy of the universities, known for its narrow debates"
+  },
+  {
+   "term": "Roger Bacon",
+   "definition": "Oxford clergyman whose work on optics led to eyeglasses"
+  },
+  {
+   "term": "Geoffrey Chaucer",
+   "definition": "Author of the Canterbury Tales, father of English literature"
+  },
+  {
+   "term": "Vernacular",
+   "definition": "A people's own language, used instead of Church Latin"
+  },
+  {
+   "term": "Renaissance",
+   "definition": "New movement in Italian art and writing, reviving classical styles"
+  },
+  {
+   "term": "Guild",
+   "definition": "Sworn group of people in one trade in one city, for security"
+  },
+  {
+   "term": "Capitalism",
+   "definition": "Investing money in ventures in the hope of profit"
+  },
+  {
+   "term": "Black Death",
+   "definition": "Bubonic plague that killed up to a third of Europe after 1347"
+  },
+  {
+   "term": "Money rent",
+   "definition": "Cash payment that replaced some peasants' work for the lord"
+  },
+  {
+   "term": "Nuclear family",
+   "definition": "Parents and their children, living without the wider clan"
+  },
+  {
+   "term": "Marco Polo",
+   "definition": "Venetian merchant who set out for China in 1273"
+  }
+ ],
+ "timeline": [
+  {
+   "event": "Amiens cathedral begun",
+   "year": 1220
+  },
+  {
+   "event": "Crusaders loot Constantinople",
+   "year": 1204
+  },
+  {
+   "event": "Christian victory in Spain",
+   "year": 1212
+  },
+  {
+   "event": "Magna Carta signed",
+   "year": 1215
+  },
+  {
+   "event": "Mongols begin invading Russia",
+   "year": 1237
+  },
+  {
+   "event": "First English Parliament",
+   "year": 1265
+  },
+  {
+   "event": "Marco Polo sets out for China",
+   "year": 1273
+  },
+  {
+   "event": "Hundred Years' War begins",
+   "year": 1337
+  },
+  {
+   "event": "Black Death reaches Europe",
+   "year": 1347
+  },
+  {
+   "event": "Peasant revolt in France",
+   "year": 1358
+  },
+  {
+   "event": "Castile and Aragon unite",
+   "year": 1375
+  },
+  {
+   "event": "Peasant revolt in England",
+   "year": 1381
+  },
+  {
+   "event": "Ottomans enter the Balkans",
+   "year": 1382
+  },
+  {
+   "event": "Amiens cathedral finished",
+   "year": 1402
+  },
+  {
+   "event": "Ottomans take Constantinople",
+   "year": 1453
+  }
+ ],
+ "regions": [
+  {
+   "term": "Godric the peddler",
+   "region": "England"
+  },
+  {
+   "term": "Magna Carta",
+   "region": "England"
+  },
+  {
+   "term": "House of Commons",
+   "region": "England"
+  },
+  {
+   "term": "Roger Bacon",
+   "region": "England"
+  },
+  {
+   "term": "Geoffrey Chaucer",
+   "region": "England"
+  },
+  {
+   "term": "John Wycliffe",
+   "region": "England"
+  },
+  {
+   "term": "Notre-Dame of Amiens",
+   "region": "France"
+  },
+  {
+   "term": "Philip Augustus",
+   "region": "France"
+  },
+  {
+   "term": "Thomas Aquinas in Paris",
+   "region": "France"
+  },
+  {
+   "term": "Christine de Pisan",
+   "region": "France"
+  },
+  {
+   "term": "Moscow collects tribute",
+   "region": "Russia"
+  },
+  {
+   "term": "Icon painting",
+   "region": "Russia"
+  },
+  {
+   "term": "Raw-eating Tatars",
+   "region": "Russia"
+  },
+  {
+   "term": "Rise of serfdom",
+   "region": "Russia"
+  },
+  {
+   "term": "Orthodox Christianity",
+   "region": "Byzantine Empire"
+  },
+  {
+   "term": "Mosaic of Christ",
+   "region": "Byzantine Empire"
+  },
+  {
+   "term": "Looted in 1204",
+   "region": "Byzantine Empire"
+  },
+  {
+   "term": "Giotto",
+   "region": "Italy"
+  },
+  {
+   "term": "Dante",
+   "region": "Italy"
+  },
+  {
+   "term": "Petrarch",
+   "region": "Italy"
+  },
+  {
+   "term": "Venice and Genoa",
+   "region": "Italy"
+  },
+  {
+   "term": "Most tolerant state",
+   "region": "Poland"
+  }
+ ],
+ "causeEffect": [
+  {
+   "cause": "Byzantines attacked Catholics living in Constantinople",
+   "effect": "Crusaders attacked and looted the city in 1204"
+  },
+  {
+   "cause": "The Fourth Crusade looted Constantinople",
+   "effect": "Relations between eastern and western Christians badly worsened"
+  },
+  {
+   "cause": "Byzantium declined",
+   "effect": "Russia lost trade and its kings faced rival princes"
+  },
+  {
+   "cause": "Mongols invaded Russia between 1237 and 1242",
+   "effect": "Russian princes had to pay tribute to the Tatars"
+  },
+  {
+   "cause": "Moscow collected tribute for the Mongols",
+   "effect": "Moscow was rebuilt and grew powerful"
+  },
+  {
+   "cause": "Peasants sought protection from Mongol raids",
+   "effect": "Many became serfs of powerful landowners"
+  },
+  {
+   "cause": "The Mongols were religiously tolerant",
+   "effect": "Russian Christianity and icon painting carried on"
+  },
+  {
+   "cause": "Nobles resented an unpopular king's taxes",
+   "effect": "King John was forced to sign the Magna Carta in 1215"
+  },
+  {
+   "cause": "Parliament had the power over new taxes",
+   "effect": "Kings needed its permission and it could advise them"
+  },
+  {
+   "cause": "Philip Augustus found middle-class officials loyal",
+   "effect": "He paid them to run his government"
+  },
+  {
+   "cause": "Islamic merchants shared the compass and ship designs",
+   "effect": "Italian ships crisscrossed the Mediterranean"
+  },
+  {
+   "cause": "Guilds wanted security and rough equality",
+   "effect": "They limited members and apprentices"
+  },
+  {
+   "cause": "A wool ship came in to a guild city",
+   "effect": "Every clothier shared in buying it"
+  },
+  {
+   "cause": "Church services needed precise times",
+   "effect": "European artisans led the world in clockmaking"
+  },
+  {
+   "cause": "Clergy at Oxford studied optics",
+   "effect": "Eyeglasses were invented"
+  },
+  {
+   "cause": "Universities grew narrow and dull",
+   "effect": "Writers turned to their own languages"
+  },
+  {
+   "cause": "Plague spread along trade routes",
+   "effect": "Up to a third of Europe's people died"
+  },
+  {
+   "cause": "The plague killed so many workers",
+   "effect": "Survivors demanded better wages"
+  },
+  {
+   "cause": "Peasants wanted fewer burdens of serfdom",
+   "effect": "Revolts broke out in France and England"
+  },
+  {
+   "cause": "Peasants turned work service into money rent",
+   "effect": "Serfdom loosened and people moved for work"
+  },
+  {
+   "cause": "People wanted to protect their property",
+   "effect": "Europeans married late and nuclear families grew"
+  },
+  {
+   "cause": "Europeans learned of explosive powder",
+   "effect": "Cannons were used in the Hundred Years' War"
+  }
+ ],
+ "cutscenes": {
+  "intro": [
+   {
+    "bg": "walls",
+    "time": "dusk",
+    "weather": "sand",
+    "title": "1204",
+    "sub": "Constantinople",
+    "cut": "fade",
+    "cam": {
+     "from": [
+      140,
+      100,
+      1.3
+     ],
+     "to": [
+      340,
+      100,
+      1.2
+     ],
+     "dur": 10000
+    },
+    "actors": [
+     {
+      "sprite": "c6_crusader",
+      "x": 60,
+      "id": "army",
+      "row": 5,
+      "gap": 30,
+      "back": true,
+      "dark": true,
+      "from": "left"
+     }
+    ],
+    "lines": [
+     {
+      "text": "Crusaders from the west, meant for Jerusalem, turn on Constantinople instead. A Christian city, looted by Christians."
+     },
+     {
+      "text": "East and west will not trust each other for centuries.",
+      "do": [
+       {
+        "at": 0,
+        "do": "exit",
+        "who": "army*",
+        "side": "right",
+        "dur": 2600,
+        "fast": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "bg": "camp",
+    "time": "night",
+    "title": "1237 to 1242",
+    "sub": "Russia",
+    "cut": "wipe",
+    "cam": {
+     "from": [
+      240,
+      100,
+      1.0
+     ],
+     "to": [
+      240,
+      96,
+      1.2
+     ],
+     "dur": 8000
+    },
+    "actors": [
+     {
+      "sprite": "c6_tatar",
+      "x": 200,
+      "id": "t1"
+     },
+     {
+      "sprite": "c6_prince",
+      "x": 280,
+      "id": "p1",
+      "flip": true
+     }
+    ],
+    "lines": [
+     {
+      "text": "The Mongols, the Tatars, sweep over Russia. Its princes keep their thrones but must pay tribute."
+     },
+     {
+      "text": "The west is spared. Its merchants even use the Mongol roads to reach China.",
+      "do": [
+       {
+        "at": 0,
+        "do": "emote",
+        "who": "p1",
+        "mark": "!"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "bg": "hall",
+    "title": "England and France",
+    "sub": "Kings, nobles and Parliament",
+    "cut": "fade",
+    "cam": {
+     "from": [
+      240,
+      110,
+      1.3
+     ],
+     "to": [
+      240,
+      100,
+      1.1
+     ],
+     "dur": 8000
+    },
+    "actors": [
+     {
+      "sprite": "c6_lord",
+      "x": 190,
+      "id": "lord"
+     },
+     {
+      "sprite": "c6_officer",
+      "x": 240,
+      "id": "off"
+     },
+     {
+      "sprite": "c6_commoner",
+      "x": 290,
+      "id": "com",
+      "flip": true
+     }
+    ],
+    "lines": [
+     {
+      "text": "In the west, kings grow stronger. But nobles and Parliament insist: no new taxes without permission."
+     },
+     {
+      "text": "And now England and France are spoiling for a war that will not end. Time itself is tearing around it.",
+      "do": [
+       {
+        "at": 0,
+        "do": "emote",
+        "who": "off",
+        "mark": "?"
+       },
+       {
+        "at": 600,
+        "do": "flash",
+        "color": 13220095
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "outro": [
+   {
+    "bg": "plain",
+    "time": "dusk",
+    "weather": "rain",
+    "title": "1337 to 1453",
+    "sub": "The Hundred Years' War",
+    "cam": {
+     "from": [
+      240,
+      110,
+      1.3
+     ],
+     "to": [
+      240,
+      104,
+      1.0
+     ],
+     "dur": 9000
+    },
+    "actors": [
+     {
+      "sprite": "c6_mercenary",
+      "x": 200,
+      "id": "m1"
+     },
+     {
+      "sprite": "c6_crusader",
+      "x": 280,
+      "id": "m2",
+      "flip": true
+     }
+    ],
+    "lines": [
+     {
+      "text": "The war drags on for more than a century. Cannons batter castles, and by 1400 soldiers carry guns.",
+      "do": [
+       {
+        "at": 0,
+        "do": "shake",
+        "amt": 0.01,
+        "dur": 1400
+       }
+      ]
+     },
+     {
+      "text": "In the end the French win. And in 1453, the same year, the Ottoman Turks take Constantinople."
+     }
+    ]
+   },
+   {
+    "bg": "storm",
+    "title": "1347",
+    "sub": "The Black Death",
+    "cut": "wipe",
+    "cam": {
+     "from": [
+      320,
+      108,
+      1.2
+     ],
+     "to": [
+      240,
+      104,
+      1.0
+     ],
+     "dur": 6000
+    },
+    "lines": [
+     {
+      "text": "Plague kills up to a third of Europe. Survivors demand better wages, marry later, and live in smaller families."
+     },
+     {
+      "text": "By 1450 Europe has printing, cannons and Arabic numerals, and a big question: how to reach Asia now that the Mongols are gone."
+     }
+    ]
+   },
+   {
+    "bg": "city",
+    "time": "night",
+    "weather": "stars",
+    "cam": {
+     "from": [
+      240,
+      100,
+      1.1
+     ],
+     "to": [
+      240,
+      90,
+      1.25
+     ],
+     "dur": 4000
+    },
+    "props": [
+     {
+      "kind": "rift",
+      "x": 240,
+      "id": "rift",
+      "y": 82,
+      "open": true
+     }
+    ],
+    "actors": [
+     {
+      "sprite": "hero_knight",
+      "x": 150,
+      "hidden": false
+     },
+     {
+      "sprite": "hero_archer",
+      "x": 210,
+      "hidden": false
+     },
+     {
+      "sprite": "hero_mage",
+      "x": 270,
+      "hidden": false,
+      "flip": true
+     },
+     {
+      "sprite": "hero_healer",
+      "x": 330,
+      "hidden": false,
+      "flip": true
+     }
+    ],
+    "beats": [
+     {
+      "at": 900,
+      "do": "hop",
+      "who": "hero*"
+     },
+     {
+      "at": 1300,
+      "do": "rift",
+      "prop": "rift",
+      "close": true
+     },
+     {
+      "at": 2400,
+      "do": "flash",
+      "color": 13220095
+     }
+    ],
+    "lines": [
+     {
+      "text": "The rift closes. Even the longest war has to end sometime."
+     }
+    ]
+   }
+  ]
+ },
+ "world": {
+  "name": "Europe in the Mongol Era",
+  "start": "london",
+  "shardsNeeded": 22,
+  "zoom": 1.5,
+  "music": "world",
+  "gateAt": "the Parliament hall in London",
+  "module": "chapters/ch6/mod.js",
+  "intro": "Find 22 time shards to open the rift. Start with the guild warden beside you on the quay. Press J for your journal.",
+  "quests": [
+   {
+    "id": "guild",
+    "title": "Fair Shares",
+    "steps": [
+     {
+      "text": "Meet the guild warden on the quay",
+      "done": "warden_met"
+     },
+     {
+      "text": "Carry wool to 4 clothiers' shops",
+      "done": "wool>=4"
+     },
+     {
+      "text": "Return to the guild warden",
+      "done": "guild_done"
+     }
+    ]
+   },
+   {
+    "id": "tax",
+    "title": "No Tax Without Parliament",
+    "start": "warden_met",
+    "steps": [
+     {
+      "text": "See the king's officer by Parliament",
+      "done": "tax_start"
+     },
+     {
+      "text": "Win the vote of the Lords",
+      "done": "lords_yes"
+     },
+     {
+      "text": "Win the vote of the Commons",
+      "done": "commons_yes"
+     },
+     {
+      "text": "Report to the king's officer",
+      "done": "tax_done"
+     }
+    ]
+   },
+   {
+    "id": "godric",
+    "title": "The Peddler Saint",
+    "start": "warden_met",
+    "steps": [
+     {
+      "text": "Take the tear by the guildhall",
+      "done": "godric_met"
+     },
+     {
+      "text": "Load 3 cargoes onto Godric's ships",
+      "done": "trade>=3"
+     },
+     {
+      "text": "Talk to the feasting merchants",
+      "done": [
+       "feast_a",
+       "feast_b"
+      ]
+     },
+     {
+      "text": "Light candles at 3 saints' shrines",
+      "done": "shrines>=3"
+     },
+     {
+      "text": "Ask Godric's father for his blessing",
+      "done": "blessing"
+     },
+     {
+      "text": "Give Godric's money to 3 poor people",
+      "done": "alms>=3"
+     },
+     {
+      "text": "Find the hermit in the woods",
+      "done": "godric_done"
+     }
+    ]
+   },
+   {
+    "id": "byz",
+    "title": "The Fourth Crusade",
+    "start": "warden_met",
+    "steps": [
+     {
+      "text": "Board the Venetian galley at the wharf",
+      "done": "cons_met"
+     },
+     {
+      "text": "Talk to the priest by the mosaic",
+      "done": "byz_start"
+     },
+     {
+      "text": "Gather 5 mosaic tiles",
+      "done": "tiles>=5"
+     },
+     {
+      "text": "Bring them to the priest",
+      "done": "mosaic_done"
+     }
+    ]
+   },
+   {
+    "id": "rus",
+    "title": "Tribute for the Tatars",
+    "start": "cons_met",
+    "steps": [
+     {
+      "text": "Sail north from Constantinople",
+      "done": "rus_met"
+     },
+     {
+      "text": "Carry 3 furs to the tribute house",
+      "done": "furs>=3"
+     },
+     {
+      "text": "Talk to the prince of Moscow",
+      "done": "rus_done"
+     }
+    ]
+   },
+   {
+    "id": "france",
+    "title": "Higher Than Any Church",
+    "start": "warden_met",
+    "steps": [
+     {
+      "text": "Take the west road to France",
+      "done": "amiens_met"
+     },
+     {
+      "text": "Help the mason raise a buttress",
+      "done": "buttress_done"
+     },
+     {
+      "text": "Win a debate at the schools",
+      "done": "debate_done"
+     },
+     {
+      "text": "Pass the test of Thomas Aquinas",
+      "done": "aquinas_done"
+     }
+    ]
+   },
+   {
+    "id": "plague",
+    "title": "The Black Death",
+    "start": "guild_done",
+    "steps": [
+     {
+      "text": "Touch the ripple by the guildhall",
+      "done": "plague"
+     },
+     {
+      "text": "Hear 3 Londoners after the plague",
+      "done": "heard>=3"
+     },
+     {
+      "text": "Help the landlord and his peasants",
+      "done": "rent_done"
+     }
+    ]
+   },
+   {
+    "id": "rift",
+    "title": "The War That Would Not End",
+    "start": "warden_met",
+    "steps": [
+     {
+      "text": "Collect 22 time shards",
+      "done": "shards>=22"
+     },
+     {
+      "text": "Enter the rift by Parliament",
+      "done": "never"
+     }
+    ]
+   }
+  ],
+  "areas": {
+   "london": {
+    "name": "London, 1340s",
+    "sub": "A city of guilds, merchants and Parliament",
+    "ambient": "leaves",
+    "birds": {
+     "sprite": "pigeon",
+     "n": 4
+    },
+    "scrolls": [
+     "London merchants banded together to invest in trade with distant lands. Each bought shares in a voyage and shared its profits or its losses.",
+     "Cities gained people after 1200, but they were still smaller than the great cities of Asia. Most Europeans still farmed their own local fields.",
+     "In the 1300s Europeans learned of explosive powder. By the late 1300s they were using cannons, and by the end of the century handheld guns."
+    ],
+    "items": {
+     "e": {
+      "sprite": "c6_ripple",
+      "if": [
+       "guild_done",
+       "!plague"
+      ],
+      "name": "A ripple in time",
+      "text": "Time lurches forward. Ships from the east bring a terrible sickness... It is 1348.",
+      "do": {
+       "set": [
+        "plague"
+       ],
+       "fx": true,
+       "mod": "plague"
+      }
+     }
+    },
+    "exits": {
+     "q": {
+      "to": "france",
+      "at": "x",
+      "if": [
+       "warden_met"
+      ],
+      "locked": "The guild warden on the quay wants a word with you first.",
+      "travel": "You cross the Channel and ride south. The rift slips you back in time...\n\nAmiens, France. The 1220s."
+     },
+     "p": {
+      "to": "constantinople",
+      "at": "x",
+      "if": [
+       "warden_met"
+      ],
+      "locked": "The guild warden on the quay wants a word with you first.",
+      "travel": "The Venetian galley sails for the east. The rift spins you back more than a century...\n\nConstantinople, 1204."
+     },
+     "u": {
+      "to": "england",
+      "at": "u",
+      "if": [
+       "warden_met"
+      ],
+      "locked": "A crack in the air. It hums. Talk to the guild warden on the quay first.",
+      "travel": "The tear in time pulls you two hundred years back...\n\nA market town in England, the 1100s."
+     }
+    },
+    "map": [
+     "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+     "H.P.P..............P..,,..P..............P...H",
+     "H.....................,,....P.XXXXXXXXX....*.H",
+     "H.....XXXXXXXXXXX.....,,......XXXXXXXXX......H",
+     "H.....XXXXXXXXXXX..G..,,......XXXXXXXXX......H",
+     "H.....XXXXXXXXXXX.....,,......XXXXXXXXX....P.H",
+     "H.....XXXXXXXXXXX.....,,......XXXXXXXXX......H",
+     "HP................X...,,..X..................H",
+     "H.....................,,.....................H",
+     "H,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,H",
+     "H,,,,,,,,,,,w,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,H",
+     "H,_N_N_N_N_N________,,,,,,,,,,,,,,,,,XXX,u,,,H",
+     "H,__________________,,,,,,,,XXXXXXX,,XXX,,,,,H",
+     "q,,,,,,,,,,,,,,,,,,,,,,,,,,,XXXXXXX,,,,,,,,,,H",
+     "q,,,,,,,,,,,,,,,,,,,,,,,,,,,XXXXXXX,,,,,,,,,,H",
+     "H,_____________X____,,,,,,,,,,,,,,,,,,,,,,,,,H",
+     "H,_N_N_N_N_N________,,,,,,,,,,,,,,,,,,,,e,,,,H",
+     "H,__________________,,,,,,,,,,,,,,,,,,,,,,,,,H",
+     "H,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,H",
+     "H,,,XXX,,,,,XXX,XXX,,,,,,XXX,,XXX,,,,,,XXX,,*H",
+     "H,,,XXX,,,,,XXX,XXX,,,,,,XXX,,XXX,,,,,,XXX,,,H",
+     "H,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,H",
+     "H_____________________,,_____________________H",
+     "H_____________________@,_____________________H",
+     "H_*___________________,,______________w______H",
+     "H_______________hh____,,________X____________H",
+     "EEEEEEEEEEEEEEvvvvvvvvvvvvvvppEEEEEEEEEEEEEEEE",
+     "~~~~~~~~~~~~~~~~~~XVX~~~~~~~XyX~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    ],
+    "c6": {
+     "stations": {
+      "count": "wool",
+      "max": 4,
+      "list": [
+       {
+        "item": "wool",
+        "at": [
+         5,
+         21
+        ],
+        "name": "shop"
+       },
+       {
+        "item": "wool",
+        "at": [
+         13,
+         21
+        ],
+        "name": "shop"
+       },
+       {
+        "item": "wool",
+        "at": [
+         31,
+         21
+        ],
+        "name": "shop"
+       },
+       {
+        "item": "wool",
+        "at": [
+         40,
+         21
+        ],
+        "name": "shop"
+       }
+      ]
+     },
+     "chaser": {
+      "sprite": "c6_greedy",
+      "name": "Greedy Clothier",
+      "home": [
+       22,
+       18
+      ],
+      "item": "wool",
+      "if": "warden_met",
+      "hideIf": "guild_done",
+      "line": "Mine! All the wool is mine! Who needs a guild? Back to the ship with you."
+     },
+     "era": {
+      "flag": "plague",
+      "name": "London, 1348 to 1381",
+      "sub": "The Black Death",
+      "tint": [
+       2761272,
+       0.18
+      ]
+     },
+     "decor": [
+      [
+       "c6_parliament",
+       11,
+       6
+      ],
+      [
+       "c6_church",
+       34,
+       6
+      ],
+      [
+       "c6_lamp",
+       18,
+       7
+      ],
+      [
+       "c6_lamp",
+       26,
+       7
+      ],
+      [
+       "c6_guildhall",
+       31,
+       14
+      ],
+      [
+       "c6_house",
+       38,
+       12
+      ],
+      [
+       "c6_house",
+       17,
+       20
+      ],
+      [
+       "c6_house",
+       26,
+       20
+      ],
+      [
+       "c6_cross",
+       15,
+       15
+      ],
+      [
+       "c6_none",
+       36,
+       18,
+       {
+        "if": "plague",
+        "sprite": "c6_pit"
+       }
+      ],
+      [
+       "c6_shop",
+       5,
+       20
+      ],
+      [
+       "c6_shop",
+       13,
+       20
+      ],
+      [
+       "c6_shop",
+       31,
+       20
+      ],
+      [
+       "c6_shop",
+       40,
+       20
+      ],
+      [
+       "c6_crane",
+       32,
+       25
+      ]
+     ],
+     "people": [
+      {
+       "name": "Warden of the Clothiers' Guild",
+       "sprite": "c6_warden",
+       "talk": [
+        {
+         "lines": [
+          "Welcome to London. I keep the rules of the clothiers' guild, and a ship full of wool just came in.",
+          "Guild rule: every member shares in the purchase. No one clothier may monopolize the profits.",
+          "Carry one bale to each of our four shops on the river street. And watch out for the greedy clothier. He wants them all."
+         ],
+         "if": [
+          "!warden_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "warden_met"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "Still some shops without wool. The ship's mate on the quay hands out the bales."
+         ],
+         "if": [
+          "warden_met",
+          "wool<4"
+         ]
+        },
+        {
+         "lines": [
+          "Four bales, four shops. Fair shares for all. That is what a guild is for.",
+          "Here, this fell into a bale from the sky. Glowing wool. Very odd."
+         ],
+         "if": [
+          "wool>=4",
+          "!guild_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "guild_done"
+          ],
+          "shards": 1,
+          "note": "Guilds grouped people in the same trade in one city. They stressed security and mutual control. When a wool ship came in, every clothier shared in the purchase so no one could monopolize the profits."
+         }
+        },
+        {
+         "lines": [
+          "We are not here to get rich alone. Security and a rough equality. That is the guild way."
+         ]
+        }
+       ],
+       "id": "warden",
+       "at": [
+        24,
+        24
+       ]
+      },
+      {
+       "name": "Ship's Mate",
+       "sprite": "c6_sailor",
+       "talk": [
+        {
+         "lines": [
+          "A bale of fine wool. Off you go. Mind the greedy one, he grabs."
+         ],
+         "if": [
+          "warden_met",
+          "wool<4",
+          "!carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:wool"
+         }
+        },
+        {
+         "lines": [
+          "Wool from the country, cloth for the city. That is how London eats."
+         ]
+        }
+       ],
+       "id": "shipper",
+       "at": [
+        19,
+        25
+       ]
+      },
+      {
+       "name": "Clothier",
+       "sprite": "c6_clothier",
+       "talk": [
+        {
+         "lines": [
+          "Artisan guilds limit how many members we take, so that every member has work.",
+          "Fewer of us, but all of us busy."
+         ]
+        }
+       ],
+       "id": "clothier1",
+       "at": [
+        7,
+        21
+       ]
+      },
+      {
+       "name": "Clothier",
+       "sprite": "c6_clothier2",
+       "talk": [
+        {
+         "lines": [
+          "The guild checks our cloth. Good quality, so buyers need not fear some cheat selling them rags."
+         ]
+        }
+       ],
+       "id": "clothier2",
+       "at": [
+        15,
+        21
+       ]
+      },
+      {
+       "name": "Clothier",
+       "sprite": "c6_clothier3",
+       "talk": [
+        {
+         "lines": [
+          "New methods? The guild frowns on them. Security first, not the biggest profit.",
+          "The greedy one hates that rule."
+         ]
+        }
+       ],
+       "id": "clothier3",
+       "at": [
+        33,
+        21
+       ]
+      },
+      {
+       "name": "Clothier",
+       "sprite": "c6_clothier4",
+       "talk": [
+        {
+         "lines": [
+          "Our guild statutes are upheld by city law, and often by the king too.",
+          "Being a guild member gives you a voice in city government."
+         ]
+        }
+       ],
+       "id": "clothier4",
+       "at": [
+        42,
+        21
+       ]
+      },
+      {
+       "name": "Apprentice",
+       "sprite": "c6_apprentice",
+       "talk": [
+        {
+         "lines": [
+          "I am an apprentice. The guild says my master may only take a few of us, so no master gets too rich.",
+          "It also makes sure I am properly trained. Seven more years of hemming. Hooray."
+         ]
+        }
+       ],
+       "id": "apprentice",
+       "at": [
+        13,
+        12
+       ]
+      },
+      {
+       "name": "King's Officer",
+       "sprite": "c6_officer",
+       "talk": [
+        {
+         "lines": [
+          "The king needs money for his war against France. A new tax!",
+          "But since the Magna Carta the king cannot just raise taxes. Parliament must give its permission.",
+          "Persuade both houses. The Lords, for the nobles and churchmen, and the Commons, for the wealthy townspeople."
+         ],
+         "if": [
+          "!tax_start"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "tax_start"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "Both houses must agree. The Lord stands on my left, the Commons man on my right."
+         ],
+         "if": [
+          "tax_start",
+          "!lords_yes"
+         ]
+        },
+        {
+         "lines": [
+          "Both houses must agree. The Commons man still has doubts."
+         ],
+         "if": [
+          "tax_start",
+          "lords_yes",
+          "!commons_yes"
+         ]
+        },
+        {
+         "lines": [
+          "Lords and Commons agree! The tax is granted, by Parliament's permission.",
+          "This will pay for archers. The French war will last a very long time, I fear."
+         ],
+         "if": [
+          "lords_yes",
+          "commons_yes",
+          "!tax_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "tax_done"
+          ],
+          "shards": 1,
+          "note": "The first English Parliament met in 1265, with a House of Lords for nobles and church leaders and a House of Commons of wealthy townspeople. Kings needed its permission for new taxes."
+         }
+        },
+        {
+         "lines": [
+          "Parliament only meets when the king calls it. Still, it has the purse. That is real power."
+         ]
+        }
+       ],
+       "id": "officer",
+       "at": [
+        11,
+        8
+       ]
+      },
+      {
+       "name": "Lord in Parliament",
+       "sprite": "c6_lord",
+       "talk": [
+        {
+         "lines": [
+          "In 1215 our grandfathers made King John sign the Magna Carta. No new taxes without the nobles' permission!",
+          "Show me you know your history and I will vote yes."
+         ],
+         "if": [
+          "tax_start",
+          "!lords_yes"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "timeline",
+          "count": 2,
+          "win": {
+           "lines": [
+            "Well answered. The Lords say yes."
+           ],
+           "do": {
+            "set": [
+             "lords_yes"
+            ],
+            "note": "The Magna Carta of 1215 limited royal power. Kings needed the nobles' permission to raise taxes and the church's agreement in naming church officials."
+           }
+          },
+          "lose": {
+           "lines": [
+            "Wrong. Study your charters and come back."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "The Magna Carta even called for a council of nobles to check the king. We remember."
+         ]
+        }
+       ],
+       "id": "lord",
+       "at": [
+        8,
+        8
+       ]
+      },
+      {
+       "name": "Member of the Commons",
+       "sprite": "c6_commoner",
+       "talk": [
+        {
+         "lines": [
+          "I sit in the Commons for the townspeople of London. Merchants, mostly.",
+          "We pay a lot of the taxes. So we ask hard questions first."
+         ],
+         "if": [
+          "tax_start",
+          "!commons_yes"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "cause",
+          "count": 2,
+          "win": {
+           "lines": [
+            "Sensible answers. The Commons say yes."
+           ],
+           "do": {
+            "set": [
+             "commons_yes"
+            ]
+           }
+          },
+          "lose": {
+           "lines": [
+            "Hmm. The Commons say no. Try again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Parliament is not for everyone, mind you. Only a small upper slice of the people.",
+          "Nobody asks the peasants."
+         ]
+        }
+       ],
+       "id": "commoner",
+       "at": [
+        14,
+        8
+       ]
+      },
+      {
+       "name": "Clockmaker",
+       "sprite": "c6_clockmaker",
+       "talk": [
+        {
+         "lines": [
+          "A mechanical clock for the church! In clockmaking, we European artisans lead the world.",
+          "The bells must ring right on the hour, for the church services. Help me set it.",
+          "Press SPACE when the hand reaches each gold mark."
+         ],
+         "if": [
+          "!clock_won"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:clock"
+         }
+        },
+        {
+         "lines": [
+          "It keeps perfect time! The priests will never be late for a service again. Take this."
+         ],
+         "if": [
+          "clock_won",
+          "!clock_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "clock_done"
+          ],
+          "shards": 1,
+          "note": "In clockmaking European artisans led the world. It took sophisticated technology and a concern for precise time, first linked to the schedule of church services."
+         }
+        },
+        {
+         "lines": [
+          "Tick, tock. I could listen to it all day. My wife says I do."
+         ]
+        }
+       ],
+       "id": "clockmaker",
+       "at": [
+        31,
+        8
+       ]
+      },
+      {
+       "name": "Eyeglass Seller",
+       "sprite": "c6_glasses",
+       "talk": [
+        {
+         "lines": [
+          "Eyeglasses! Read your prayer book again, old friend.",
+          "Clergymen around Oxford, like Roger Bacon, studied optics, building on the work of Muslim scholars. Out came these.",
+          "Answer me a question and a pair is yours. Well, something better."
+         ],
+         "if": [
+          "!glasses_done"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "region",
+          "count": 2,
+          "win": {
+           "lines": [
+            "Sharp eyes! Take this."
+           ],
+           "do": {
+            "set": [
+             "glasses_done"
+            ],
+            "shards": 1,
+            "note": "Around Oxford University, clergymen such as Roger Bacon worked on optics, expanding findings by Muslim scholars. One important result was the invention of eyeglasses."
+           }
+          },
+          "lose": {
+           "lines": [
+            "Blurry. Try again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Two lenses, a little frame. The world gets sharper. Science is wonderful."
+         ]
+        }
+       ],
+       "id": "glasses",
+       "at": [
+        4,
+        12
+       ]
+      },
+      {
+       "name": "London Merchant",
+       "sprite": "c6_merchant",
+       "talk": [
+        {
+         "lines": [
+          "We merchants band together. Each of us buys shares in a trading voyage. If it profits, we all profit.",
+          "The risks by land and sea are big. But profits of a hundred percent or more are possible!"
+         ],
+         "if": [
+          "!shares_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "shares_met"
+          ],
+          "note": "In cities like London, groups of merchants each bought shares in international trading ventures. Risks were big, but profits of 100 percent or more were possible. This was the origin of capitalism."
+         }
+        },
+        {
+         "lines": [
+          "Invest, wait, pray the ship comes home. That is capitalism. Mostly the praying part."
+         ]
+        }
+       ],
+       "id": "investor",
+       "at": [
+        29,
+        16
+       ]
+      },
+      {
+       "name": "Banker",
+       "sprite": "c6_banker",
+       "talk": [
+        {
+         "lines": [
+          "Keep your money here, take a loan, or pay a merchant in a far city. Banking grows every year.",
+          "The Church used to frown on bankers. It is softening. Slowly."
+         ]
+        }
+       ],
+       "id": "banker",
+       "at": [
+        33,
+        16
+       ]
+      },
+      {
+       "name": "Ale Wife",
+       "sprite": "c6_brewer",
+       "talk": [
+        {
+         "lines": [
+          "Women run plenty of the trade in this market. Some of us even run craft guilds.",
+          "But the men's guilds hem us in more every year. And unlike in Muslim lands, a woman here is not sure of her property rights."
+         ]
+        }
+       ],
+       "id": "brewer",
+       "at": [
+        8,
+        15
+       ]
+      },
+      {
+       "name": "Runaway Serf",
+       "sprite": "c6_serf",
+       "talk": [
+        {
+         "lines": [
+          "Shh. I ran from my lord's manor. If I live in the city for a year and a day, I become a free man.",
+          "Two hundred days to go. I am very quiet. Very good at hiding."
+         ]
+        }
+       ],
+       "id": "serf",
+       "at": [
+        2,
+        12
+       ]
+      },
+      {
+       "name": "Sailor",
+       "sprite": "c6_sailor2",
+       "talk": [
+        {
+         "lines": [
+          "See this needle? A compass. We learned of it, and of better ship designs, from Islamic merchants.",
+          "With it the Italians cross the whole Mediterranean. That galley there is from Venice."
+         ]
+        }
+       ],
+       "id": "sailor",
+       "at": [
+        26,
+        23
+       ]
+      },
+      {
+       "name": "Geoffrey Chaucer",
+       "sprite": "c6_chaucer",
+       "talk": [
+        {
+         "lines": [
+          "I write stories in English, not in Church Latin. Pilgrims on the road to Canterbury, telling tales.",
+          "Some are pious, some are rude, and some poke fun at churchmen who preach one thing and do another.",
+          "A tale for a tale? Answer me this."
+         ],
+         "if": [
+          "plague",
+          "!chaucer_done"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "vocab",
+          "count": 2,
+          "win": {
+           "lines": [
+            "A fine tale. Take this for your trouble."
+           ],
+           "do": {
+            "set": [
+             "chaucer_done"
+            ],
+            "shards": 1,
+            "note": "Geoffrey Chaucer (d. 1400), the father of English literature, wrote the Canterbury Tales in English. They poked fun at hypocritical Christians and mixed piety with earthy humor."
+           }
+          },
+          "lose": {
+           "lines": [
+            "Not quite. Every good storyteller tries again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Write in the language people actually speak. Revolutionary, I know."
+         ],
+         "if": [
+          "plague"
+         ]
+        }
+       ],
+       "showIf": [
+        "plague"
+       ],
+       "id": "chaucer",
+       "at": [
+        25,
+        6
+       ]
+      },
+      {
+       "name": "John Wycliffe",
+       "sprite": "c6_wycliffe",
+       "talk": [
+        {
+         "lines": [
+          "The clergy have too many privileges. They should care for ordinary believers, not politics and riches.",
+          "I am translating parts of the Bible into English, so people can read the New Testament themselves."
+         ]
+        }
+       ],
+       "showIf": [
+        "plague"
+       ],
+       "id": "wycliffe",
+       "at": [
+        28,
+        8
+       ]
+      },
+      {
+       "name": "Gravedigger",
+       "sprite": "c6_digger",
+       "talk": [
+        {
+         "lines": [
+          "The plague came along the trade routes, from the Middle East. Since 1347 it has killed up to a third of the people.",
+          "We dig pits now. There are too many dead for graves."
+         ],
+         "if": [
+          "plague",
+          "!heard_dig"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "heard_dig"
+          ],
+          "add": {
+           "heard": 1
+          },
+          "note": "The Black Death began in 1347 and killed up to a third of Europe's people. Cities and villages dug pits to hold the masses of bodies."
+         }
+        },
+        {
+         "lines": [
+          "Some blame rats. Some blame lice. I just dig."
+         ],
+         "if": [
+          "plague"
+         ]
+        }
+       ],
+       "showIf": [
+        "plague"
+       ],
+       "id": "digger",
+       "at": [
+        38,
+        18
+       ]
+      },
+      {
+       "name": "Fleeing Mother",
+       "sprite": "c6_mother",
+       "talk": [
+        {
+         "lines": [
+          "We are leaving London. The sickness is worst in the cities. My cousin has a farm.",
+          "Some say pray harder. Some blame the Jews or other strangers for it. That is cruel and stupid."
+         ],
+         "if": [
+          "plague",
+          "!heard_flee"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "heard_flee"
+          ],
+          "add": {
+           "heard": 1
+          },
+          "note": "Many people fled the cities, where the plague spread most. Some turned to new religious fervor. Others blamed Jews, gypsies and other minorities for a disaster they could not explain."
+         }
+        },
+        {
+         "lines": [
+          "Come with us, if you are wise."
+         ],
+         "if": [
+          "plague"
+         ]
+        }
+       ],
+       "showIf": [
+        "plague"
+       ],
+       "id": "mother",
+       "at": [
+        4,
+        18
+       ]
+      },
+      {
+       "name": "Weaver",
+       "sprite": "c6_worker",
+       "talk": [
+        {
+         "lines": [
+          "Half the weavers on this street are dead. Workers are scarce now.",
+          "So I want better wages. Why not? The masters need me more than I need them!"
+         ],
+         "if": [
+          "plague",
+          "!heard_wage"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "heard_wage"
+          ],
+          "add": {
+           "heard": 1
+          },
+          "note": "With so many dead, workers were scarce. Many tried to win better wages and conditions, while some landlords and employers tried to impose new burdens."
+         }
+        },
+        {
+         "lines": [
+          "Pay me fairly, or weave it yourself."
+         ],
+         "if": [
+          "plague"
+         ]
+        }
+       ],
+       "showIf": [
+        "plague"
+       ],
+       "id": "worker",
+       "at": [
+        25,
+        11
+       ]
+      },
+      {
+       "name": "Rebel of 1381",
+       "sprite": "c6_rioter",
+       "talk": [
+        {
+         "lines": [
+          "It is 1381 and we march! When humanity began, with Adam and Eve, there was no noble class.",
+          "So why should there be one now? Down with serfdom!"
+         ],
+         "if": [
+          "plague",
+          "!heard_riot"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "heard_riot"
+          ],
+          "add": {
+           "heard": 1
+          },
+          "note": "Massive rural revolts broke out in France in 1358 and England in 1381. English rioters said that in the days of Adam and Eve there was no noble class. Most were put down brutally."
+         }
+        },
+        {
+         "lines": [
+          "They will crush us, probably. But they will remember."
+         ],
+         "if": [
+          "plague"
+         ]
+        }
+       ],
+       "showIf": [
+        "plague"
+       ],
+       "id": "rioter",
+       "at": [
+        17,
+        14
+       ]
+      },
+      {
+       "name": "Landlord",
+       "sprite": "c6_landlord",
+       "talk": [
+        {
+         "lines": [
+          "My peasants owe me yearly payments and days of work on my fields. Now half of them are dead and the rest are angry."
+         ],
+         "if": [
+          "plague",
+          "heard<3"
+         ]
+        },
+        {
+         "lines": [
+          "You have heard what people are saying. Help me settle with my peasants before they burn my barns.",
+          "Answer well and I will take a plain money rent instead of all the old dues."
+         ],
+         "if": [
+          "plague",
+          "heard>=3",
+          "!rent_done"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "cause",
+          "count": 2,
+          "win": {
+           "lines": [
+            "Done. A money rent. Easier for them, and my barns stay standing."
+           ],
+           "do": {
+            "set": [
+             "rent_done"
+            ],
+            "shards": 1,
+            "note": "After the plague many peasants turned their yearly payments and work service into a money rent. Serfdom loosened for some, and people could move around more to find work."
+           }
+          },
+          "lose": {
+           "lines": [
+            "They will never accept that. Think again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Money rent. Simpler. I hate that it works."
+         ],
+         "if": [
+          "plague"
+         ]
+        }
+       ],
+       "showIf": [
+        "plague"
+       ],
+       "id": "landlord",
+       "at": [
+        10,
+        18
+       ]
+      },
+      {
+       "name": "Peasant",
+       "sprite": "c6_peasant",
+       "talk": [
+        {
+         "lines": [
+          "A money rent instead of work service. I still grumble about it. But I can farm my own strips better now."
+         ],
+         "if": [
+          "rent_done"
+         ]
+        },
+        {
+         "lines": [
+          "Work for the lord three days a week, and he wants more now that so many are dead? Never."
+         ],
+         "if": [
+          "plague"
+         ]
+        }
+       ],
+       "showIf": [
+        "plague"
+       ],
+       "id": "peasant",
+       "at": [
+        12,
+        18
+       ]
+      },
+      {
+       "name": "Engaged Couple",
+       "sprite": "c6_couple",
+       "talk": [
+        {
+         "lines": [
+          "We are marrying late, near thirty, like most people now. Fewer children to split the land between.",
+          "Our parents will be old by the time our children come. So it will be just us and the little ones. A nuclear family."
+         ]
+        }
+       ],
+       "showIf": [
+        "plague"
+       ],
+       "id": "couple",
+       "at": [
+        20,
+        24
+       ]
+      }
+     ]
+    }
+   },
+   "england": {
+    "name": "England, 1100s",
+    "sub": "Godric, the peddler who became a saint",
+    "ambient": "leaves",
+    "birds": {
+     "sprite": "gull",
+     "n": 3
+    },
+    "scrolls": [
+     "Urban commerce began to grow fast in the 1100s. Godric traded by sea with other ports of Britain and with the continent.",
+     "Many Europeans in the growing cities felt a tension between making money and religious devotion."
+    ],
+    "enter": {
+     "set": [
+      "eng_met"
+     ]
+    },
+    "exits": {
+     "u": {
+      "to": "london",
+      "at": "u",
+      "travel": "The tear pulls you forward again...\n\nLondon, the 1340s."
+     }
+    },
+    "map": [
+     "PTTPTTPTTPTTPTTPTTPTTPTTPTTPTTPTTPTTPTTP",
+     "T...................,..................T",
+     "T.dddddddd..........,..........P....T*.T",
+     "T.ddddddhh.....X....,............P.....T",
+     "T.ddXXXddd..........,..........T.......T",
+     "T.ddXXXddd..........,.............X..P.T",
+     "TWWWW.WWWWW.........,.......w..........T",
+     "T...................,...........P......T",
+     "T,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,......T",
+     "T.........._XXX__XXXXXXX__XXX__....T...T",
+     "T.u........_XXX__XXXXXXX__XXX__.......PT",
+     "T.....T....______XXXXXXX_______P..P....T",
+     "T........P._________,__________...XXX..T",
+     "T.P........_________,__________...XXX..T",
+     "T.........._________,__________......P.T",
+     "T..P......._NN__N___,_____XXXXX..X.....T",
+     "T.........._________,_____XXXXX.P......T",
+     "T....X....._________,_____XXXXX........T",
+     "T.......T.._________,__________.....P..T",
+     "T.........._________,__________........T",
+     "T.*.P......_________,__________..T....TT",
+     "T.........._________,__________........T",
+     "EEEEEEEEvvvvvvvvvvvvvvvvvvvvvvEEEEEEEEEE",
+     "~~~~~~~~~~~~XVX~~~~~XVX~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    ],
+    "c6": {
+     "stations": {
+      "groups": [
+       {
+        "count": "trade",
+        "max": 3,
+        "list": [
+         {
+          "item": "goods",
+          "at": [
+           13,
+           22
+          ],
+          "name": "ship"
+         },
+         {
+          "item": "goods",
+          "at": [
+           21,
+           22
+          ],
+          "name": "ship"
+         }
+        ]
+       },
+       {
+        "count": "alms",
+        "max": 3,
+        "list": [
+         {
+          "item": "alms",
+          "at": [
+           24,
+           20
+          ],
+          "name": "widow"
+         },
+         {
+          "item": "alms",
+          "at": [
+           27,
+           20
+          ],
+          "name": "beggar"
+         },
+         {
+          "item": "alms",
+          "at": [
+           30,
+           20
+          ],
+          "name": "laborer"
+         }
+        ],
+        "once": true
+       }
+      ]
+     },
+     "pickups": {
+      "sprite": "c6_candle",
+      "lit": "c6_candle_lit",
+      "flag": "shrines",
+      "if": "shrine_start",
+      "text": "You light a candle at the shrine",
+      "spots": [
+       [
+        15,
+        4
+       ],
+       [
+        34,
+        6
+       ],
+       [
+        5,
+        18
+       ]
+      ]
+     },
+     "decor": [
+      [
+       "c6_cottage",
+       5,
+       5
+      ],
+      [
+       "c6_feasthall",
+       20,
+       11
+      ],
+      [
+       "c6_house",
+       13,
+       10
+      ],
+      [
+       "c6_house",
+       27,
+       10
+      ],
+      [
+       "c6_chapel",
+       28,
+       17
+      ],
+      [
+       "c6_shrine",
+       15,
+       3
+      ],
+      [
+       "c6_shrine",
+       34,
+       5
+      ],
+      [
+       "c6_shrine",
+       5,
+       17
+      ],
+      [
+       "c6_hut",
+       35,
+       13
+      ],
+      [
+       "c6_fire",
+       33,
+       15
+      ]
+     ],
+     "people": [
+      {
+       "name": "Godric the Peddler",
+       "sprite": "c6_godric",
+       "talk": [
+        {
+         "lines": [
+          "Hello, stranger. I am Godric. My father is an ordinary farmer, but I want more than a plow.",
+          "I buy cheap things, carry them far, and sell them for a profit. Trade in the towns is growing fast!",
+          "Help me load my ships on the quay. Three loads of goods from my stall."
+         ],
+         "if": [
+          "!godric_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "godric_met"
+          ],
+          "note": "Godric was a twelfth-century Englishman, son of an ordinary farmer. He began as a peddler who knew how to turn a profit on cheap items, then traded by sea and acquired ships."
+         }
+        },
+        {
+         "lines": [
+          "Another load! Take it to either ship on the quay."
+         ],
+         "if": [
+          "godric_met",
+          "trade<3",
+          "!carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:goods"
+         }
+        },
+        {
+         "lines": [
+          "Go on, the ships are waiting on the quay."
+         ],
+         "if": [
+          "godric_met",
+          "trade<3"
+         ]
+        },
+        {
+         "lines": [
+          "Three loads! My ships sail to other ports of Britain and to the continent. I am rich.",
+          "And yet. The sea is dangerous. In a storm, only God helps a sailor.",
+          "My merchant friends are feasting in the hall. Some of them steal outright. Will you talk to them with me?"
+         ],
+         "if": [
+          "trade>=3",
+          "!feast_start"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "feast_start"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "Talk to the two merchants by the feast hall. Tell them to live better."
+         ],
+         "if": [
+          "feast_start",
+          "!feast_a"
+         ]
+        },
+        {
+         "lines": [
+          "Talk to the two merchants by the feast hall. Tell them to live better."
+         ],
+         "if": [
+          "feast_start",
+          "!feast_b"
+         ]
+        },
+        {
+         "lines": [
+          "They laughed at me. And I am ashamed of my own greed too.",
+          "I want to visit the saints' shrines. Visit three of them for me and light a candle at each."
+         ],
+         "if": [
+          "feast_a",
+          "feast_b",
+          "!shrine_start"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "shrine_start"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "Three shrines, three candles. One by the clergyman north of town, one in the woods, one in the west meadow."
+         ],
+         "if": [
+          "shrine_start",
+          "shrines<3"
+         ]
+        },
+        {
+         "lines": [
+          "Thank you. I went on pilgrimage to Rome, and I came back changed.",
+          "I want to give myself to God. But first I need my parents' blessing. Ask my father, at the farm to the northwest."
+         ],
+         "if": [
+          "shrines>=3",
+          "!rome"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "rome"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "Did my father give his blessing?"
+         ],
+         "if": [
+          "rome",
+          "!blessing"
+         ]
+        },
+        {
+         "lines": [
+          "He said yes! Then I will sell everything I own. The ships, the stall, all of it.",
+          "Take the money to the poor by the chapel. All of it."
+         ],
+         "if": [
+          "blessing",
+          "!alms_start"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "alms_start"
+          ],
+          "mod": "carry:alms"
+         }
+        },
+        {
+         "lines": [
+          "More coins for the poor by the chapel."
+         ],
+         "if": [
+          "alms_start",
+          "alms<3",
+          "!carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:alms"
+         }
+        },
+        {
+         "lines": [
+          "Take it to the poor by the chapel."
+         ]
+        }
+       ],
+       "hideIf": [
+        "alms>=3"
+       ],
+       "id": "godric",
+       "at": [
+        13,
+        16
+       ]
+      },
+      {
+       "name": "Godric's Father",
+       "sprite": "c6_father",
+       "talk": [
+        {
+         "lines": [
+          "My son Godric is off trading somewhere. I am a plain farmer. He always wanted more."
+         ],
+         "if": [
+          "!rome"
+         ]
+        },
+        {
+         "lines": [
+          "Godric wants to give up his riches and live for God? My boy.",
+          "Tell him he has our blessing. His mother agrees."
+         ],
+         "if": [
+          "rome",
+          "!blessing"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "blessing"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "A peddler, a sea captain, and now a holy man. What a son."
+         ]
+        }
+       ],
+       "id": "father",
+       "at": [
+        7,
+        7
+       ]
+      },
+      {
+       "name": "Feasting Merchant",
+       "sprite": "c6_feaster",
+       "talk": [
+        {
+         "lines": [
+          "Godric wants us to stop feasting? Ha! More wine! We earned it."
+         ],
+         "if": [
+          "feast_start",
+          "!feast_a"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "feast_a"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "Leave us to our feast, holy boy."
+         ]
+        }
+       ],
+       "id": "feaster",
+       "at": [
+        18,
+        13
+       ]
+      },
+      {
+       "name": "Crooked Merchant",
+       "sprite": "c6_thief",
+       "talk": [
+        {
+         "lines": [
+          "Stealing? I call it a good bargain. Mind your own business."
+         ],
+         "if": [
+          "feast_start",
+          "!feast_b"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "feast_b"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "Go away. I have bargains to make."
+         ]
+        }
+       ],
+       "id": "thief",
+       "at": [
+        22,
+        13
+       ]
+      },
+      {
+       "name": "Reginald of Durham",
+       "sprite": "c6_reginald",
+       "talk": [
+        {
+         "lines": [
+          "I am a clergyman. One day I will write the life of Godric.",
+          "He is a merchant, yes, but I see a true Christian in him, content with a simple life.",
+          "Answer me, and I will give you something I found by the shrine."
+         ],
+         "if": [
+          "!reginald_done"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "timeline",
+          "count": 2,
+          "win": {
+           "lines": [
+            "Well done. Take it."
+           ],
+           "do": {
+            "set": [
+             "reginald_done"
+            ],
+            "shards": 1,
+            "note": "Godric's biographer was a clergyman named Reginald of Durham. He stressed Godric's faith and said risky sea voyages taught him the importance of divine aid."
+           }
+          },
+          "lose": {
+           "lines": [
+            "Not quite. Pray on it and try again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Can a man who makes money keep his devotion to God? That is the question of our age."
+         ]
+        }
+       ],
+       "id": "reginald",
+       "at": [
+        17,
+        5
+       ]
+      },
+      {
+       "name": "Sailor",
+       "sprite": "c6_sailor2",
+       "talk": [
+        {
+         "lines": [
+          "We sail to other ports in Britain and over to the continent. Risky work.",
+          "In a storm, everyone on board prays. Even the merchants."
+         ]
+        }
+       ],
+       "id": "sailor",
+       "at": [
+        17,
+        21
+       ]
+      },
+      {
+       "name": "Poor Widow",
+       "sprite": "c6_poor",
+       "talk": [
+        {
+         "lines": [
+          "Bless you, whoever you are."
+         ]
+        }
+       ],
+       "id": "poor1",
+       "at": [
+        24,
+        19
+       ]
+      },
+      {
+       "name": "Beggar",
+       "sprite": "c6_poor2",
+       "talk": [
+        {
+         "lines": [
+          "Alms for the poor? Bless you."
+         ]
+        }
+       ],
+       "id": "poor2",
+       "at": [
+        27,
+        19
+       ]
+      },
+      {
+       "name": "Old Laborer",
+       "sprite": "c6_poor3",
+       "talk": [
+        {
+         "lines": [
+          "A merchant giving away his money? I have never seen such a thing."
+         ]
+        }
+       ],
+       "id": "poor3",
+       "at": [
+        30,
+        19
+       ]
+      },
+      {
+       "name": "Godric the Hermit",
+       "sprite": "c6_hermit",
+       "talk": [
+        {
+         "lines": [
+          "My goods are sold and the money is with the poor. I will spend the rest of my life wandering as a hermit.",
+          "Many in the growing cities feel what I felt. Can one love money and God at once?",
+          "Take this. You helped me find my road."
+         ],
+         "if": [
+          "!godric_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "godric_done"
+          ],
+          "shards": 1,
+          "note": "Godric visited saints' shrines, went on pilgrimage to Rome and, with his parents' blessing, sold his goods, gave the money to the poor and lived as a wandering hermit."
+         }
+        },
+        {
+         "lines": [
+          "Peace be with you, friend."
+         ]
+        }
+       ],
+       "showIf": [
+        "alms>=3"
+       ],
+       "id": "hermit",
+       "at": [
+        35,
+        15
+       ]
+      }
+     ]
+    }
+   },
+   "constantinople": {
+    "name": "Constantinople, 1204",
+    "sub": "The Fourth Crusade",
+    "ambient": "dust",
+    "tint": [
+     4857872,
+     0.12
+    ],
+    "birds": {
+     "sprite": "gull",
+     "n": 3
+    },
+    "scrolls": [
+     "Byzantine decline began well before 1204. For centuries the empire had been the center of Orthodox Christianity and a major hub of trade.",
+     "After 1204, religious fervor like that of the early crusades faded in the west. Trade and political rivalry mattered more."
+    ],
+    "enter": {
+     "set": [
+      "cons_met"
+     ]
+    },
+    "exits": {
+     "x": {
+      "to": "london",
+      "at": "p",
+      "travel": "The galley carries you west, and the rift carries you forward...\n\nLondon, the 1340s."
+     },
+     "p": {
+      "to": "rus",
+      "at": "x",
+      "travel": "North across the Black Sea and up the river. The rift slides you forward in time...\n\nRussia, under the Tatars."
+     }
+    },
+    "map": [
+     "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+     "HmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmH",
+     "Hm*mmmmmmmmmmmmmmmmmCmmCmmmmmmmmmmmmm*mH",
+     "HmmmmmXXXXXXXXXXXXXmmmmmmmmmmmmmmmmmCmmH",
+     "HmmmmmXXXXXXXXXXXXXmmmmmmmmXXXXXXXmmmmmH",
+     "HmmmmmXXXXXXXXXXXXXmmmmmmmmXXXXXXXmmmmmH",
+     "HmmmmmXXXXXXXXXXXXXmmmmmmmmXXXXXXXmmmmmH",
+     "HmmmmmXXXXXXXXXXXXXmmmmmCmmmmmmmmmmmmmmH",
+     "HmmmmmXXXXXXXXXXXXXmmmmmmmmmmmmmmmmmmmmH",
+     "HmCmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmH",
+     "H,____________________________________,H",
+     "H,____________________________________,H",
+     "H,____________________________________,H",
+     "H,____________________________________,H",
+     "H,__XXX______________X___________XXX__,H",
+     "H,__XXX__________________________XXX__,H",
+     "H,__________________w_________________,H",
+     "H,_________________________XXX________,H",
+     "H,___________________F_____XXX________,H",
+     "H,____________________________________,H",
+     "H,____________________________________,H",
+     "H,___________C_______C________________,H",
+     "H,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,H",
+     "EEvxxvvvvvvvEEEEEEEEEEEEEEEEEEvvvvppvvvE",
+     "~~~XyX~~~~~~~~~~~~~~~~~~~~~~~~~~~~XVX~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    ],
+    "c6": {
+     "pickups": {
+      "sprite": "c6_tile",
+      "flag": "tiles",
+      "if": "byz_start",
+      "text": "A mosaic tile",
+      "spots": [
+       [
+        4,
+        12
+       ],
+       [
+        17,
+        17
+       ],
+       [
+        25,
+        15
+       ],
+       [
+        36,
+        18
+       ],
+       [
+        10,
+        20
+       ]
+      ]
+     },
+     "patrols": {
+      "sprite": "c6_looter",
+      "name": "Crusader Looter",
+      "paths": [
+       [
+        [
+         3,
+         11
+        ],
+        [
+         18,
+         11
+        ],
+        [
+         18,
+         19
+        ],
+        [
+         3,
+         19
+        ]
+       ],
+       [
+        [
+         24,
+         11
+        ],
+        [
+         37,
+         11
+        ],
+        [
+         37,
+         20
+        ],
+        [
+         24,
+         20
+        ]
+       ]
+      ],
+      "reset": [
+       30,
+       10
+      ],
+      "line": "Hey! What are you hiding there? Answer me this, or get out of my street."
+     },
+     "decor": [
+      [
+       "c6_bigchurch",
+       12,
+       8
+      ],
+      [
+       "c6_mosaic",
+       30,
+       6,
+       {
+        "if": "mosaic_done",
+        "sprite": "c6_mosaic_whole"
+       }
+      ],
+      [
+       "c6_column",
+       21,
+       14
+      ],
+      [
+       "c6_byzhouse",
+       5,
+       15
+      ],
+      [
+       "c6_byzhouse",
+       34,
+       15
+      ],
+      [
+       "c6_byzhouse",
+       28,
+       18
+      ]
+     ],
+     "people": [
+      {
+       "name": "Orthodox Priest",
+       "sprite": "c6_priest",
+       "talk": [
+        {
+         "lines": [
+          "It is 1204. Crusaders from the west, Christians like us, are looting our city!",
+          "They tore tiles from the holy mosaic of Christ the Redeemer. Five pieces lie scattered in the streets.",
+          "Gather them and bring them back. Keep away from the looters. They do not like questions."
+         ],
+         "if": [
+          "!byz_start"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "byz_start"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "Find all five tiles. Watch for the looters."
+         ],
+         "if": [
+          "byz_start",
+          "tiles<5"
+         ]
+        },
+        {
+         "lines": [
+          "All five! I can set them back. Our mosaics are among the greatest art of our empire.",
+          "This raid will poison the east and the west for centuries, I fear."
+         ],
+         "if": [
+          "tiles>=5",
+          "!mosaic_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "mosaic_done"
+          ],
+          "shards": 1,
+          "note": "In 1204 the Fourth Crusade attacked and looted Constantinople, a Christian center. It badly worsened relations between eastern and western Christians."
+         }
+        },
+        {
+         "lines": [
+          "Christ the Redeemer, whole again. For now."
+         ]
+        }
+       ],
+       "id": "priest",
+       "at": [
+        30,
+        8
+       ]
+      },
+      {
+       "name": "Byzantine Official",
+       "sprite": "c6_byzofficial",
+       "talk": [
+        {
+         "lines": [
+          "Our empire was the center of Orthodox Christianity and a great trade hub. Now the economy and the government are decaying.",
+          "Answer my questions, and I will tell you what the future holds."
+         ],
+         "if": [
+          "!official_done"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "region",
+          "count": 2,
+          "win": {
+           "lines": [
+            "Clever. Here is the future: the empire will be restored a few decades from now, but it never recovers. In 1453 the Turks take the city."
+           ],
+           "do": {
+            "set": [
+             "official_done"
+            ],
+            "shards": 1,
+            "note": "The Byzantine Empire was restored a few decades after 1204 but never really recovered. In 1453 the Ottoman Turks conquered Constantinople."
+           }
+          },
+          "lose": {
+           "lines": [
+            "Wrong. Even our government can do better than that."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "East of us, Turkish peoples are gaining ground. They will become the Ottomans."
+         ]
+        }
+       ],
+       "id": "official",
+       "at": [
+        12,
+        10
+       ]
+      },
+      {
+       "name": "Crusader",
+       "sprite": "c6_crusader",
+       "talk": [
+        {
+         "lines": [
+          "We were supposed to sail on to Jerusalem, to help the Christian lands there.",
+          "Then the Byzantines attacked Catholic Christians living in this city. And here we are, looting instead.",
+          "Religious fervor? Less than before. Now it is all business and rivalry."
+         ]
+        }
+       ],
+       "id": "crusader",
+       "at": [
+        22,
+        11
+       ]
+      },
+      {
+       "name": "Catholic Merchant",
+       "sprite": "c6_catholic",
+       "talk": [
+        {
+         "lines": [
+          "I am a Catholic merchant from the west. The Byzantines attacked people like me in this city before the crusaders came.",
+          "Now the crusaders take revenge. It is brutal, on all sides."
+         ]
+        }
+       ],
+       "id": "catholic",
+       "at": [
+        15,
+        18
+       ]
+      },
+      {
+       "name": "Venetian Merchant",
+       "sprite": "c6_venetian",
+       "talk": [
+        {
+         "lines": [
+          "My galley sails for Venice, then west. Italian merchants like me trade all over the Mediterranean.",
+          "Up the Black Sea we buy Russian furs. Want to see Russia? That ship by the east quay goes north."
+         ]
+        }
+       ],
+       "id": "venetian",
+       "at": [
+        33,
+        21
+       ]
+      },
+      {
+       "name": "Byzantine Scholar",
+       "sprite": "c6_byzscholar",
+       "talk": [
+        {
+         "lines": [
+          "Even as the empire weakens, we keep making art and writing philosophy.",
+          "Books burn faster than armies march, though."
+         ]
+        }
+       ],
+       "id": "scholar",
+       "at": [
+        8,
+        13
+       ]
+      }
+     ]
+    }
+   },
+   "rus": {
+    "name": "Russia under the Tatars",
+    "sub": "The 1240s to the 1380s",
+    "ambient": "leaves",
+    "tint": [
+     2109504,
+     0.1
+    ],
+    "birds": {
+     "sprite": "pigeon",
+     "n": 3
+    },
+    "scrolls": [
+     "Russia had depended on trade with Constantinople. As Byzantium declined, the Russian king quarreled with rival princes and grew weaker.",
+     "Mongol rule kept Russia apart from the rest of Europe for a long time, while its links to Central Asia grew stronger."
+    ],
+    "enter": {
+     "set": [
+      "rus_met"
+     ]
+    },
+    "exits": {
+     "x": {
+      "to": "constantinople",
+      "at": "p",
+      "travel": "Down the river and across the Black Sea...\n\nConstantinople, 1204."
+     }
+    },
+    "map": [
+     "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+     "T......................................T",
+     "T.*..............T................T....T",
+     "T.T.....................T............T.T",
+     "T.................w.............T......T",
+     "T...T...XXXXX..............T...........T",
+     "T.......XXXXX......T...................T",
+     "T.......XXXXX.........XXXXXXXXX........T",
+     "T..T....XXXXX.........XXXXXXXXX..XXXXX.T",
+     "T.....................XXXXXXXXX..XXXXX.T",
+     "T.....................XXXXXXXXX........T",
+     "T....................,,,,,,,,,,,.Z...Z.T",
+     "T,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,T",
+     "T,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,T",
+     "T......................................T",
+     "T...XXX................................T",
+     "T...XXX.......XXX....................T.T",
+     "T.............XXX............XXX.......T",
+     "T............................XXX.......T",
+     "T......................................T",
+     "T.T.....T................T.............T",
+     "T.............T....................T.*.T",
+     "T......................................T",
+     "::::xx::::::::::::::::::::::::::::::::::",
+     "~~~~XVX~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    ],
+    "c6": {
+     "stations": {
+      "count": "furs",
+      "max": 3,
+      "done": "moscow_built",
+      "list": [
+       {
+        "item": "fur",
+        "at": [
+         26,
+         11
+        ],
+        "name": "tribute house"
+       }
+      ]
+     },
+     "decor": [
+      [
+       "c6_moscow",
+       26,
+       10,
+       {
+        "if": "moscow_built",
+        "sprite": "c6_moscow_new"
+       }
+      ],
+      [
+       "c6_rchurch",
+       10,
+       8
+      ],
+      [
+       "c6_izba",
+       5,
+       16
+      ],
+      [
+       "c6_izba",
+       15,
+       17
+      ],
+      [
+       "c6_izba",
+       30,
+       18
+      ],
+      [
+       "c6_tatartent",
+       35,
+       9
+      ]
+     ],
+     "people": [
+      {
+       "name": "Tribute Collector",
+       "sprite": "c6_collector",
+       "talk": [
+        {
+         "lines": [
+          "The Tatars want their tribute. Furs, the best kind.",
+          "Moscow collects it for them. And Moscow keeps a little for itself. Bring three furs from the trappers in the woods."
+         ],
+         "if": [
+          "!fur_start"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "fur_start"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "Three furs. The trappers are in the woods around town."
+         ],
+         "if": [
+          "fur_start",
+          "furs<3"
+         ]
+        },
+        {
+         "lines": [
+          "That is the tribute. Look at Moscow now: new walls, new churches. Collecting for the Tatars made us rich."
+         ]
+        }
+       ],
+       "id": "collector",
+       "at": [
+        24,
+        11
+       ]
+      },
+      {
+       "name": "Prince of Moscow",
+       "sprite": "c6_prince",
+       "talk": [
+        {
+         "lines": [
+          "I am a Russian prince. The Mongols let me keep my throne, but I must visit their court and pay tribute.",
+          "Help the tribute collector beside me."
+         ],
+         "if": [
+          "furs<3"
+         ]
+        },
+        {
+         "lines": [
+          "The tribute is paid, and Moscow grows strong from collecting it. The city is rebuilt.",
+          "One day, my heirs will lead Russia against the Tatars and push them back toward Central Asia."
+         ],
+         "if": [
+          "furs>=3",
+          "!rus_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "rus_done"
+          ],
+          "shards": 1,
+          "note": "Moscow benefited from collecting tribute for the Mongols and was rebuilt. From the 1380s its princes led the fight to free Russia, and by the mid-1400s it was independent."
+         }
+        },
+        {
+         "lines": [
+          "Moscow will lead. Mark my words."
+         ]
+        }
+       ],
+       "id": "prince",
+       "at": [
+        28,
+        11
+       ]
+      },
+      {
+       "name": "Icon Painter",
+       "sprite": "c6_iconpainter",
+       "talk": [
+        {
+         "lines": [
+          "Icons, portraits of the saints, in the Byzantine style. We Russians are making them our specialty.",
+          "Help me lay the gold leaf. Press SPACE when the line touches each gold mark."
+         ],
+         "if": [
+          "!icon_won"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:icon"
+         }
+        },
+        {
+         "lines": [
+          "A perfect halo. Take this, for your steady hand."
+         ],
+         "if": [
+          "icon_won",
+          "!icon_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "icon_done"
+          ],
+          "shards": 1,
+          "note": "The Mongols were religiously tolerant, so Christianity and Byzantine-style icon painting persisted in Russia. Icons became a Russian specialty."
+         }
+        },
+        {
+         "lines": [
+          "The Tatars leave our churches alone. They are tolerant about religion, at least."
+         ]
+        }
+       ],
+       "id": "icon",
+       "at": [
+        13,
+        9
+       ]
+      },
+      {
+       "name": "Monk Chronicler",
+       "sprite": "c6_chronicler",
+       "talk": [
+        {
+         "lines": [
+          "Between 1237 and 1242 the Mongols came twice and took our great cities easily.",
+          "In my chronicle I call them \"the accursed raw-eating Tatars.\" It makes me feel a little better."
+         ]
+        }
+       ],
+       "id": "chronicler",
+       "at": [
+        17,
+        10
+       ]
+      },
+      {
+       "name": "Tatar Official",
+       "sprite": "c6_tatar",
+       "talk": [
+        {
+         "lines": [
+          "You Russians keep your princes and your churches. We only ask tribute. And visits to our court.",
+          "My khan will soon be called back east, to deal with trouble in our homeland."
+         ]
+        }
+       ],
+       "id": "tatar",
+       "at": [
+        35,
+        11
+       ]
+      },
+      {
+       "name": "Russian Noble",
+       "sprite": "c6_noble",
+       "talk": [
+        {
+         "lines": [
+          "Like my coat? Mongol style. Very fashionable at court.",
+          "Some of us pick up Mongol ideas about strong, harsh rule too. Not just coats."
+         ]
+        }
+       ],
+       "id": "noble",
+       "at": [
+        31,
+        14
+       ]
+      },
+      {
+       "name": "Peasant",
+       "sprite": "c6_rpeasant",
+       "talk": [
+        {
+         "lines": [
+          "When the raids came, I could flee or ask a powerful landowner for protection.",
+          "I asked. Now I am his serf. Safe, but not free. My children will be serfs too."
+         ]
+        }
+       ],
+       "id": "peasant",
+       "at": [
+        7,
+        17
+       ]
+      },
+      {
+       "name": "Central Asian Trader",
+       "sprite": "c6_trader",
+       "talk": [
+        {
+         "lines": [
+          "Under the Mongols, roads to Central Asia are open. Some Russian towns are getting rich from it.",
+          "Trade in western Russia has fallen off, though. Win some, lose some."
+         ]
+        }
+       ],
+       "id": "trader",
+       "at": [
+        21,
+        15
+       ]
+      },
+      {
+       "name": "Polish Traveller",
+       "sprite": "c6_pole",
+       "talk": [
+        {
+         "lines": [
+          "West of here is Poland. The Mongols wrecked it too, but they never set up a state there.",
+          "Now Poland is the most tolerant state in Europe. Jews are moving there by the thousands. Lithuania is growing strong too."
+         ]
+        }
+       ],
+       "id": "pole",
+       "at": [
+        11,
+        19
+       ]
+      },
+      {
+       "name": "Trapper",
+       "sprite": "c6_trapper",
+       "talk": [
+        {
+         "lines": [
+          "A fine fur. Take it to the tribute collector in town."
+         ],
+         "if": [
+          "fur_start",
+          "furs<3",
+          "!carrying",
+          "!got_fur1"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "got_fur1"
+          ],
+          "mod": "carry:fur"
+         }
+        },
+        {
+         "lines": [
+          "Furs from these woods go all the way to Constantinople."
+         ]
+        }
+       ],
+       "id": "trapper1",
+       "at": [
+        36,
+        6
+       ]
+      },
+      {
+       "name": "Trapper",
+       "sprite": "c6_trapper2",
+       "talk": [
+        {
+         "lines": [
+          "Another fur. Mind the river."
+         ],
+         "if": [
+          "fur_start",
+          "furs<3",
+          "!carrying",
+          "!got_fur2"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "got_fur2"
+          ],
+          "mod": "carry:fur"
+         }
+        },
+        {
+         "lines": [
+          "The Tatars want only the best furs."
+         ]
+        }
+       ],
+       "id": "trapper2",
+       "at": [
+        3,
+        18
+       ]
+      },
+      {
+       "name": "Trapper",
+       "sprite": "c6_trapper3",
+       "talk": [
+        {
+         "lines": [
+          "Here, a fur. For the Tatars. Bah."
+         ],
+         "if": [
+          "fur_start",
+          "furs<3",
+          "!carrying",
+          "!got_fur3"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "got_fur3"
+          ],
+          "mod": "carry:fur"
+         }
+        },
+        {
+         "lines": [
+          "Tribute. Always tribute."
+         ]
+        }
+       ],
+       "id": "trapper3",
+       "at": [
+        20,
+        21
+       ]
+      }
+     ]
+    }
+   },
+   "france": {
+    "name": "France, 1220 to 1402",
+    "sub": "Amiens cathedral and the schools of Paris",
+    "ambient": "petals",
+    "birds": {
+     "sprite": "pigeon",
+     "n": 4
+    },
+    "scrolls": [
+     "Monarchies grew in France and Britain, but kings still leaned on great nobles who kept their own armies. Ruling was a balancing act.",
+     "France and England fought the Hundred Years' War from 1337 to 1453, over English claims to lands in France. The French won."
+    ],
+    "enter": {
+     "set": [
+      "amiens_met"
+     ]
+    },
+    "exits": {
+     "x": {
+      "to": "london",
+      "at": "q",
+      "travel": "North to the coast and back across the Channel...\n\nLondon, the 1340s."
+     }
+    },
+    "map": [
+     "TPPPTPPPTPPPTPPPTPPPTPPPTPPPTPPPTPPP",
+     "T..................................T",
+     "T.*.....T..mmmmmmmmmmmmmmm.........T",
+     "T..C.......mXXXXXXXXXXXXXm..T......T",
+     "T..........mXXXXXXXXXXXXXm.........T",
+     "T..........mXXXXXXXXXXXXXm......T..T",
+     "T...XXXXX..mXXXXXXXXXXXXXm.........T",
+     "T...XXXXX..mXXXXXXXXXXXXXm.........T",
+     "T...XXXXX..mXXXXXXXXXXXXXm.........T",
+     "T..........mXXXXXXXXXXXXXm.XXX.XXX.T",
+     "T..........mmmmmmmmmmmmmmm.XXX.XXX.T",
+     "T................mmm...............T",
+     "T,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,x",
+     "T,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,x",
+     "T..................................T",
+     "T..................................T",
+     "T..................................T",
+     "T......XXX...............XXX..XXX..T",
+     "T......XXXw..............XXX..XXX..T",
+     "T..................................T",
+     "T..................................T",
+     "T.T................................T",
+     "T.............T...............T....T",
+     "T.....................T..........*.T",
+     "T..................................T",
+     "PTTPTTPTTPTTPTTPTTPTTPTTPTTPTTPTTPTT"
+    ],
+    "c6": {
+     "decor": [
+      [
+       "c6_cathedral",
+       18,
+       9,
+       {
+        "if": "buttress_done",
+        "sprite": "c6_cathedral_done"
+       }
+      ],
+      [
+       "c6_school",
+       6,
+       8
+      ],
+      [
+       "c6_house",
+       28,
+       10
+      ],
+      [
+       "c6_house",
+       32,
+       10
+      ],
+      [
+       "c6_house",
+       26,
+       18
+      ],
+      [
+       "c6_house",
+       31,
+       18
+      ],
+      [
+       "c6_house",
+       8,
+       18
+      ]
+     ],
+     "people": [
+      {
+       "name": "Master Mason",
+       "sprite": "c6_mason",
+       "talk": [
+        {
+         "lines": [
+          "Notre-Dame of Amiens. We started in 1220. When it is done it will be the tallest building in Europe!",
+          "Gothic style. Tall walls, great windows. The walls need flying buttresses to hold them up.",
+          "Help me set the stones. Press SPACE as the line crosses each gold mark."
+         ],
+         "if": [
+          "!buttress_won"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:buttress"
+         }
+        },
+        {
+         "lines": [
+          "The buttress holds! Only a few more lifetimes of work. It will be finished in 1402."
+         ],
+         "if": [
+          "buttress_won",
+          "!buttress_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "buttress_done"
+          ],
+          "shards": 1,
+          "note": "In France 80 new cathedrals were built between 1180 and 1270, many in the Gothic style. Notre-Dame of Amiens, built 1220 to 1402, was the tallest building in Europe."
+         }
+        },
+        {
+         "lines": [
+          "Eighty cathedrals in France in under a century. Masons never go hungry."
+         ]
+        }
+       ],
+       "id": "mason",
+       "at": [
+        15,
+        11
+       ]
+      },
+      {
+       "name": "Thomas Aquinas",
+       "sprite": "c6_aquinas",
+       "talk": [
+        {
+         "lines": [
+          "I am Thomas, an Italian monk teaching in Paris. I am writing Summas, books that gather all important knowledge.",
+          "Faith must always come first. But human reason can understand a great deal of the natural order, and of right and wrong.",
+          "Let us test your reason."
+         ],
+         "if": [
+          "!aquinas_done"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "cause",
+          "count": 2,
+          "win": {
+           "lines": [
+            "Reason and faith, together. Well done."
+           ],
+           "do": {
+            "set": [
+             "aquinas_done"
+            ],
+            "shards": 1,
+            "note": "Thomas Aquinas, an Italian monk in Paris, wrote Summas of all knowledge. Faith came first, but he gave human reason a wide scope, even in ethics and economic life."
+           }
+          },
+          "lose": {
+           "lines": [
+            "Reason has failed you. Pray, then think again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Some critics say I give too much room to reason. I say God gave it to us to use."
+         ]
+        }
+       ],
+       "id": "aquinas",
+       "at": [
+        6,
+        10
+       ]
+      },
+      {
+       "name": "Scholastic Debater",
+       "sprite": "c6_debater",
+       "talk": [
+        {
+         "lines": [
+          "Scholasticism! The debates of the schools. Today's question: how many angels can dance on the head of a pin?",
+          "Out-argue me. Press SPACE as fast as you can to push your argument across."
+         ],
+         "if": [
+          "!debate_won"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:debate"
+         }
+        },
+        {
+         "lines": [
+          "You won. I still say it is seven angels. Take this."
+         ],
+         "if": [
+          "debate_won",
+          "!debate_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "debate_done"
+          ],
+          "shards": 1,
+          "note": "In the 1300s and 1400s formal philosophy grew narrow. Scholasticism, based in the universities, featured sterile debates such as how many angels could dance on a pin."
+         }
+        },
+        {
+         "lines": [
+          "Next question: can angels fit through a keyhole? I need a week."
+         ]
+        }
+       ],
+       "id": "debater",
+       "at": [
+        3,
+        10
+       ]
+      },
+      {
+       "name": "Student",
+       "sprite": "c6_student",
+       "talk": [
+        {
+         "lines": [
+          "My teacher makes us memorize the great Greek works on science and math. All of them. Word for word.",
+          "I am on page four hundred. Help."
+         ]
+        }
+       ],
+       "id": "student",
+       "at": [
+        9,
+        10
+       ]
+      },
+      {
+       "name": "Christine de Pisan",
+       "sprite": "c6_christine",
+       "talk": [
+        {
+         "lines": [
+          "I am an Italian woman working in France. I write ballads for great ladies and for the royal family.",
+          "Courtly love, mostly. And old Greek stories, retold to praise the French king. A writer must eat."
+         ]
+        }
+       ],
+       "id": "christine",
+       "at": [
+        23,
+        15
+       ]
+      },
+      {
+       "name": "Royal Official",
+       "sprite": "c6_royal",
+       "talk": [
+        {
+         "lines": [
+          "King Philip Augustus pays officials like me, from the middle class. He thinks we are more loyal and more talented than the nobles.",
+          "He also hires mercenaries with his taxes. The nobles grumble, but the king grows stronger."
+         ]
+        }
+       ],
+       "id": "official",
+       "at": [
+        30,
+        11
+       ]
+      },
+      {
+       "name": "Mercenary",
+       "sprite": "c6_mercenary",
+       "talk": [
+        {
+         "lines": [
+          "I fight for whoever pays. Right now that is the king of France.",
+          "They say a long war with England is coming. Over English claims to lands in France. Good for business."
+         ]
+        }
+       ],
+       "id": "mercenary",
+       "at": [
+        33,
+        14
+       ]
+      },
+      {
+       "name": "Italian Painter",
+       "sprite": "c6_painter",
+       "talk": [
+        {
+         "lines": [
+          "In Italy, Giotto paints with depth. Perspective, they call it. Dante writes poems in Italian.",
+          "Petrarch reads Cicero and the old Roman writers. Something new is being born. Some call it the Renaissance."
+         ]
+        }
+       ],
+       "id": "painter",
+       "at": [
+        20,
+        18
+       ]
+      },
+      {
+       "name": "Pilgrim",
+       "sprite": "c6_pilgrim",
+       "talk": [
+        {
+         "lines": [
+          "I come to pray to Our Lady, the Virgin Mary. Notre-Dame means \"Our Lady.\"",
+          "Pilgrimages to holy places are more popular than ever."
+         ]
+        }
+       ],
+       "id": "pilgrim",
+       "at": [
+        12,
+        15
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,6 +1,15 @@
 {
   "chapters": [
     {
+      "id": "ch6-europe-mongol-era",
+      "title": "Chapter 6: Europe in the Mongol Era",
+      "subtitle": "Guilds, Parliament, crusade, Tatars, plague",
+      "file": "ch6-europe-mongol-era.json",
+      "number": 6,
+      "years": "1200 - 1450",
+      "color": "#8ab4ff"
+    },
+    {
       "id": "ch15-muslim-empires",
       "title": "Chapter 15: The Muslim Empires",
       "subtitle": "Ottomans, Safavids, Mughals",
