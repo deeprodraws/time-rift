@@ -78,7 +78,10 @@ export default class WorldScene extends Phaser.Scene {
     // A chapter's own cast: world.cast is { key: person description } (see core/people.js).
     Object.entries(world.cast || {}).forEach(([k, o]) => makePerson(this, k, o));
 
-    const saved = this.cfg.fresh ? null : loadSave(chapter.id);
+    // A chapter scene that played part of the story (the ch4 river march) hands
+    // the state back in cfg.resume, so it survives even where storage is blocked.
+    const saved = this.cfg.resume || (this.cfg.fresh ? null : loadSave(chapter.id));
+    if (this.cfg.resume) this.cfg = { ...this.cfg, resume: null };
     this.state = saved || { area: world.start, x: null, y: null, flags: {}, taken: {}, shards: 0, charge: 0, notes: [] };
     // A chapter with a sea (world.sea) keeps the player on its sailing scene between towns.
     const arrive = this.cfg.arrive;

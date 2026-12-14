@@ -272,6 +272,13 @@ export class Stage {
 
   // ---------------------------------------------------------- frame
 
+  // A scrolling scene (the river road) slides the far hills and the middle
+  // layer slower than the ground, so the land has depth as you walk.
+  pan(x) {
+    this.far.list[0].tilePositionX = x * 0.12;
+    this.mid.list[0].tilePositionX = x * 0.3;
+  }
+
   update(dt) {
     this.t += dt;
     const sway = Math.sin(this.t * 0.00035) * 3;

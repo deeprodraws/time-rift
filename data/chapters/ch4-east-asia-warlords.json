@@ -4573,7 +4573,8 @@
          "do": {
           "set": [
            "torch"
-          ]
+          ],
+          "mod": "field"
          }
         },
         {
@@ -4583,7 +4584,10 @@
          "if": [
           "war_start",
           "!mongols_tired"
-         ]
+         ],
+         "do": {
+          "mod": "field"
+         }
         },
         {
          "lines": [
