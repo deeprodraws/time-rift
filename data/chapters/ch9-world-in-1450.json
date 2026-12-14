@@ -1,0 +1,3649 @@
+{
+ "id": "ch9-world-in-1450",
+ "title": "Chapter 9: The World in 1450",
+ "boss": {
+  "name": "The Great Pestilence",
+  "hp": 2300,
+  "sprite": "c9_pestilence",
+  "bullets": {
+   "rain": "c9_puff",
+   "side": "c9_rat",
+   "aimed": "c9_puff",
+   "fan": "c9_puff"
+  }
+ },
+ "storyMusic": "story",
+ "vocab": [
+  {
+   "term": "Compass",
+   "definition": "Chinese invention, a magnetized needle that shows direction at sea"
+  },
+  {
+   "term": "Lodestone",
+   "definition": "Naturally magnetized iron used to make early compass needles"
+  },
+  {
+   "term": "Compass card",
+   "definition": "Italian addition that set the needle over a set of indicators"
+  },
+  {
+   "term": "Astrolabe",
+   "definition": "Instrument for finding latitude at sea by reckoning from the stars"
+  },
+  {
+   "term": "Sufi movement",
+   "definition": "Islamic mystics whose new piety shaped Middle Eastern culture"
+  },
+  {
+   "term": "Al-Ghazali",
+   "definition": "Muslim thinker who wrote The Destruction of the Philosophers"
+  },
+  {
+   "term": "Ottoman Turks",
+   "definition": "Muslim power that took Constantinople in 1453"
+  },
+  {
+   "term": "Ming dynasty",
+   "definition": "Chinese dynasty, meaning \"brilliant,\" that ruled from 1368 to 1644"
+  },
+  {
+   "term": "Zhu Yuanzhang",
+   "definition": "Rebel from a peasant family who founded the Ming dynasty"
+  },
+  {
+   "term": "Zheng He",
+   "definition": "Muslim eunuch admiral who led the Ming fleets from 1405 to 1433"
+  },
+  {
+   "term": "Yunglo",
+   "definition": "Third Ming emperor, who sent out the treasure fleets"
+  },
+  {
+   "term": "Treasure ships",
+   "definition": "Huge Ming ships that sailed the Indian Ocean for trade and tribute"
+  },
+  {
+   "term": "Tribute",
+   "definition": "Payments sent to the Chinese emperor by rulers who accepted his power"
+  },
+  {
+   "term": "Black Death",
+   "definition": "Bubonic plague that killed a third of Europeans from 1348 to 1375"
+  },
+  {
+   "term": "Hundred Years' War",
+   "definition": "War between Britain and France that brought in paid soldiers"
+  },
+  {
+   "term": "Gold famine",
+   "definition": "Shortage of gold in Europe caused by paying for Asian luxuries"
+  },
+  {
+   "term": "Acre",
+   "definition": "Last crusader stronghold, taken by Muslims in 1291"
+  },
+  {
+   "term": "Renaissance",
+   "definition": "Rebirth of Greek and Roman styles that began in Florence"
+  },
+  {
+   "term": "Petrarch",
+   "definition": "Italian writer who took pride in his age and in personal achievement"
+  },
+  {
+   "term": "Brunelleschi",
+   "definition": "Architect who built the dome of Florence Cathedral"
+  },
+  {
+   "term": "Giotto",
+   "definition": "Florentine painter who turned art toward nature and real people"
+  },
+  {
+   "term": "Perspective",
+   "definition": "Painting technique for showing depth, used from the later 1300s"
+  },
+  {
+   "term": "Vivaldi brothers",
+   "definition": "Genoese who sailed west for the Indies in 1291 and vanished"
+  },
+  {
+   "term": "Henry the Navigator",
+   "definition": "Portuguese prince who sponsored about a third of the voyages"
+  },
+  {
+   "term": "Vasco da Gama",
+   "definition": "Portuguese explorer, first European to reach India by sea, 1498"
+  },
+  {
+   "term": "Ferdinand and Isabella",
+   "definition": "Rulers whose 1469 marriage united Castile and Aragon"
+  },
+  {
+   "term": "Polynesians",
+   "definition": "Pacific islanders who spread out from Tahiti, Samoa and Fiji"
+  },
+  {
+   "term": "Maori",
+   "definition": "Polynesians of New Zealand who made the most elaborate Polynesian art"
+  },
+  {
+   "term": "Caste system",
+   "definition": "Hawaiian social order with priests and nobles at the top"
+  }
+ ],
+ "timeline": [
+  {
+   "event": "Europeans first use the compass",
+   "year": 1187
+  },
+  {
+   "event": "The Vivaldis sail west",
+   "year": 1291
+  },
+  {
+   "event": "Black Death reaches Europe",
+   "year": 1348
+  },
+  {
+   "event": "Genoese reach the Azores",
+   "year": 1351
+  },
+  {
+   "event": "Zhu Yuanzhang founds the Ming",
+   "year": 1368
+  },
+  {
+   "event": "First Ming fleet sails to India",
+   "year": 1405
+  },
+  {
+   "event": "The Ming halt the voyages",
+   "year": 1433
+  },
+  {
+   "event": "Portugal controls the Azores",
+   "year": 1439
+  },
+  {
+   "event": "Ottomans take Constantinople",
+   "year": 1453
+  },
+  {
+   "event": "Henry the Navigator dies",
+   "year": 1460
+  },
+  {
+   "event": "Castile and Aragon unite",
+   "year": 1469
+  },
+  {
+   "event": "Da Gama reaches India by sea",
+   "year": 1498
+  },
+  {
+   "event": "Europeans reach Hawaii",
+   "year": 1778
+  }
+ ],
+ "regions": [
+  {
+   "term": "Sufi piety",
+   "region": "Middle East"
+  },
+  {
+   "term": "Al-Ghazali",
+   "region": "Middle East"
+  },
+  {
+   "term": "Peasants become serfs",
+   "region": "Middle East"
+  },
+  {
+   "term": "Ottoman Turks",
+   "region": "Middle East"
+  },
+  {
+   "term": "Few coins after 1100",
+   "region": "Middle East"
+  },
+  {
+   "term": "Zheng He",
+   "region": "Ming China"
+  },
+  {
+   "term": "Treasure ships",
+   "region": "Ming China"
+  },
+  {
+   "term": "Giraffes as unicorns",
+   "region": "Ming China"
+  },
+  {
+   "term": "New capital at Beijing",
+   "region": "Ming China"
+  },
+  {
+   "term": "Confucian bureaucrats",
+   "region": "Ming China"
+  },
+  {
+   "term": "Brunelleschi's dome",
+   "region": "Italy"
+  },
+  {
+   "term": "Petrarch",
+   "region": "Italy"
+  },
+  {
+   "term": "Giotto's painted fly",
+   "region": "Italy"
+  },
+  {
+   "term": "Venetian conquests",
+   "region": "Italy"
+  },
+  {
+   "term": "Genoese shipping",
+   "region": "Italy"
+  },
+  {
+   "term": "Henry the Navigator",
+   "region": "Iberia"
+  },
+  {
+   "term": "Castile and Aragon",
+   "region": "Iberia"
+  },
+  {
+   "term": "Barcelona ships",
+   "region": "Iberia"
+  },
+  {
+   "term": "Azores colonists",
+   "region": "Iberia"
+  },
+  {
+   "term": "Caste system",
+   "region": "Polynesia"
+  },
+  {
+   "term": "Genealogy chants",
+   "region": "Polynesia"
+  },
+  {
+   "term": "Great war canoes",
+   "region": "Polynesia"
+  },
+  {
+   "term": "Maori carving",
+   "region": "Polynesia"
+  },
+  {
+   "term": "Fishing nets of grass",
+   "region": "Polynesia"
+  }
+ ],
+ "causeEffect": [
+  {
+   "cause": "The Mongol empires fell apart",
+   "effect": "Overland travel across Asia became more dangerous"
+  },
+  {
+   "cause": "Overland routes became unsafe",
+   "effect": "Trade turned to the sea, above all the Indian Ocean"
+  },
+  {
+   "cause": "Landlords seized power over Middle Eastern peasants",
+   "effect": "Peasants became serfs and farm output suffered"
+  },
+  {
+   "cause": "Confucian bureaucrats resented Zheng He",
+   "effect": "They opposed the voyages and barely wrote about him"
+  },
+  {
+   "cause": "Mongol wars, a new wall and Beijing cost a fortune",
+   "effect": "The Ming emperor halted the voyages in 1433"
+  },
+  {
+   "cause": "Zheng He's fleets carried well-armed troops",
+   "effect": "Many local rulers paid tribute to the Chinese emperor"
+  },
+  {
+   "cause": "Europe's population outgrew its food supply",
+   "effect": "Recurrent famine weakened resistance to disease"
+  },
+  {
+   "cause": "Plague followed the trade routes from Asia",
+   "effect": "It spread into India, the Middle East and Europe"
+  },
+  {
+   "cause": "The plague killed a third of Europe",
+   "effect": "Bitter strikes and peasant uprisings broke out"
+  },
+  {
+   "cause": "Europe bought spices and silks from Asia",
+   "effect": "Gold drained away, threatening a gold famine"
+  },
+  {
+   "cause": "Muslims took Acre in 1291",
+   "effect": "Egyptian traders became middlemen in the Asian trade"
+  },
+  {
+   "cause": "Europe wanted to bypass the Middle East",
+   "effect": "Europeans began exploring other routes to Asia"
+  },
+  {
+   "cause": "Italy had more contact with Roman tradition",
+   "effect": "The Renaissance began in Italy"
+  },
+  {
+   "cause": "Brunelleschi used ribs tied with horizontal ties",
+   "effect": "The dome rose without wooden scaffolding"
+  },
+  {
+   "cause": "City-states wanted tax money",
+   "effect": "Italian governments encouraged new ventures"
+  },
+  {
+   "cause": "Galleys were shallow and run by oars",
+   "effect": "Europeans needed an oceangoing sailing ship"
+  },
+  {
+   "cause": "Arab merchants and Chinese shared the astrolabe",
+   "effect": "European sailors could find their latitude at sea"
+  },
+  {
+   "cause": "Colonists wanted cash crops for Europe",
+   "effect": "Sugar estates spread on the Atlantic islands"
+  },
+  {
+   "cause": "Settlers brought pigs to Hawaii",
+   "effect": "Native plants and animals suffered"
+  },
+  {
+   "cause": "Contact with the Society Islands ended about 1400",
+   "effect": "Hawaii was cut off until Europeans came in 1778"
+  },
+  {
+   "cause": "Hawaiians had no written language",
+   "effect": "Oral genealogies kept their shared history"
+  }
+ ],
+ "cutscenes": {
+  "intro": [
+   {
+    "bg": "sea",
+    "time": "night",
+    "weather": "stars",
+    "title": "About 1100",
+    "sub": "A needle and a magnet",
+    "cam": {
+     "from": [
+      180,
+      100,
+      1.3
+     ],
+     "to": [
+      300,
+      100,
+      1.2
+     ],
+     "dur": 9000
+    },
+    "props": [
+     {
+      "kind": "ship",
+      "x": 240,
+      "id": "junk"
+     }
+    ],
+    "lines": [
+     {
+      "text": "Chinese sailors steer by a magnetized needle. The compass lets a ship keep its course in the dark, in storms, in fog."
+     },
+     {
+      "text": "Arab merchants learn it on the Indian Ocean. By 1187 Europeans have it too."
+     }
+    ]
+   },
+   {
+    "bg": "plain",
+    "time": "dusk",
+    "weather": "sand",
+    "title": "The 1300s",
+    "sub": "The end of the Mongol roads",
+    "cut": "wipe",
+    "cam": {
+     "from": [
+      240,
+      100,
+      1.0
+     ],
+     "to": [
+      240,
+      96,
+      1.2
+     ],
+     "dur": 8000
+    },
+    "actors": [
+     {
+      "sprite": "c9_rider",
+      "x": 360,
+      "id": "r",
+      "flip": true
+     }
+    ],
+    "lines": [
+     {
+      "text": "The great Mongol empires fall apart. The overland roads across Asia are no longer safe.",
+      "do": [
+       {
+        "at": 0,
+        "do": "exit",
+        "who": "r",
+        "side": "left",
+        "dur": 3000
+       }
+      ]
+     },
+     {
+      "text": "The Arab world slowly declines. China builds great fleets. Western Europe, hit by plague, looks for a way out to the world."
+     }
+    ]
+   },
+   {
+    "bg": "city",
+    "title": "Genoa",
+    "sub": "About 1400",
+    "cut": "fade",
+    "cam": {
+     "from": [
+      240,
+      110,
+      1.3
+     ],
+     "to": [
+      240,
+      100,
+      1.1
+     ],
+     "dur": 8000
+    },
+    "actors": [
+     {
+      "sprite": "c9_mapmaker",
+      "x": 240,
+      "id": "mm"
+     }
+    ],
+    "lines": [
+     {
+      "text": "In the port of Genoa, a mapmaker is trying to draw the world as it really is."
+     },
+     {
+      "text": "Then time tears open around his workshop. The heroes arrive, and he has a job for them.",
+      "do": [
+       {
+        "at": 0,
+        "do": "emote",
+        "who": "mm",
+        "mark": "!"
+       },
+       {
+        "at": 600,
+        "do": "flash",
+        "color": 13220095
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "outro": [
+   {
+    "bg": "walls",
+    "time": "smoke",
+    "weather": "ash",
+    "title": "1453",
+    "sub": "Constantinople",
+    "cam": {
+     "from": [
+      240,
+      110,
+      1.3
+     ],
+     "to": [
+      240,
+      104,
+      1.0
+     ],
+     "dur": 8000
+    },
+    "props": [
+     {
+      "kind": "cannon",
+      "x": 140
+     },
+     {
+      "kind": "dome",
+      "x": 330
+     }
+    ],
+    "lines": [
+     {
+      "text": "The Ottoman Turks take Constantinople. They control the Black Sea and press into the Balkans.",
+      "do": [
+       {
+        "at": 0,
+        "do": "boom"
+       },
+       {
+        "at": 200,
+        "do": "shake",
+        "amt": 0.01,
+        "dur": 900
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "bg": "sea",
+    "title": "1498",
+    "sub": "Around Africa",
+    "cut": "wipe",
+    "cam": {
+     "from": [
+      320,
+      108,
+      1.2
+     ],
+     "to": [
+      240,
+      104,
+      1.0
+     ],
+     "dur": 7000
+    },
+    "props": [
+     {
+      "kind": "ship",
+      "x": 200,
+      "id": "car"
+     }
+    ],
+    "lines": [
+     {
+      "text": "Vasco da Gama of Portugal sails around Africa and becomes the first European to reach India by sea."
+     },
+     {
+      "text": "China has gone home. The Arabs have slipped. The balance of world power is shifting toward the West."
+     }
+    ]
+   },
+   {
+    "bg": "city",
+    "time": "night",
+    "weather": "stars",
+    "cam": {
+     "from": [
+      240,
+      100,
+      1.1
+     ],
+     "to": [
+      240,
+      90,
+      1.25
+     ],
+     "dur": 4000
+    },
+    "props": [
+     {
+      "kind": "rift",
+      "x": 240,
+      "id": "rift",
+      "y": 82,
+      "open": true
+     }
+    ],
+    "actors": [
+     {
+      "sprite": "hero_knight",
+      "x": 150,
+      "hidden": false
+     },
+     {
+      "sprite": "hero_archer",
+      "x": 210,
+      "hidden": false
+     },
+     {
+      "sprite": "hero_mage",
+      "x": 270,
+      "hidden": false,
+      "flip": true
+     },
+     {
+      "sprite": "hero_healer",
+      "x": 330,
+      "hidden": false,
+      "flip": true
+     }
+    ],
+    "beats": [
+     {
+      "at": 900,
+      "do": "hop",
+      "who": "hero*"
+     },
+     {
+      "at": 1300,
+      "do": "rift",
+      "prop": "rift",
+      "close": true
+     },
+     {
+      "at": 2400,
+      "do": "flash",
+      "color": 13220095
+     }
+    ],
+    "lines": [
+     {
+      "text": "The rift closes. The mapmaker's chart is finished. The world will never look the same."
+     }
+    ]
+   }
+  ]
+ },
+ "world": {
+  "name": "The World in 1450",
+  "start": "genoa",
+  "shardsNeeded": 22,
+  "zoom": 1.5,
+  "music": "bazaar",
+  "gateAt": "the end of the long pier in Genoa",
+  "module": "chapters/ch9/mod.js",
+  "intro": "Find 22 time shards to open the rift. Start with the mapmaker in his workshop, just north of you. Press J for your journal.",
+  "quests": [
+   {
+    "id": "chart",
+    "title": "The World in 1450",
+    "steps": [
+     {
+      "text": "Meet the mapmaker in his workshop",
+      "done": "map_met"
+     },
+     {
+      "text": "Bring news from 5 places (tears, road, pier)",
+      "done": "chart>=5"
+     },
+     {
+      "text": "Return to the mapmaker",
+      "done": "chart_done"
+     }
+    ]
+   },
+   {
+    "id": "genoa",
+    "title": "The Port of Genoa",
+    "start": "map_met",
+    "steps": [
+     {
+      "text": "Sort crates for the wool merchant",
+      "done": "sort_done"
+     },
+     {
+      "text": "Pass the compass maker's test",
+      "done": "compass_done"
+     },
+     {
+      "text": "See off the Vivaldi brothers",
+      "done": "vivaldi_gone"
+     }
+    ]
+   },
+   {
+    "id": "fleet",
+    "title": "The Treasure Fleet",
+    "start": "map_met",
+    "steps": [
+     {
+      "text": "Meet Zheng He (first tear)",
+      "done": "zheng_met"
+     },
+     {
+      "text": "Pen the giraffe, ostriches and zebras",
+      "done": "animals_done"
+     },
+     {
+      "text": "Return to Zheng He",
+      "done": "fleet_done"
+     },
+     {
+      "text": "Follow the ripple in time",
+      "done": "halted"
+     },
+     {
+      "text": "Hear the court messenger",
+      "done": "halt_heard"
+     }
+    ]
+   },
+   {
+    "id": "plague",
+    "title": "The Black Death",
+    "start": "map_met",
+    "steps": [
+     {
+      "text": "Meet the sister (second tear)",
+      "done": "sister_met"
+     },
+     {
+      "text": "Bring broth to 5 beds",
+      "done": "fed>=5"
+     },
+     {
+      "text": "Return to the sister",
+      "done": "plague_done"
+     },
+     {
+      "text": "Help Jean de Venette",
+      "done": "wrote_done"
+     }
+    ]
+   },
+   {
+    "id": "florence",
+    "title": "Rebirth",
+    "start": "map_met",
+    "steps": [
+     {
+      "text": "Raise the dome with Brunelleschi",
+      "done": "dome_done"
+     },
+     {
+      "text": "Find the fly in Giotto's studio",
+      "done": "fly_done"
+     },
+     {
+      "text": "Return to Brunelleschi",
+      "done": "flor_done"
+     }
+    ]
+   },
+   {
+    "id": "portugal",
+    "title": "Into the Atlantic",
+    "start": "map_met",
+    "steps": [
+     {
+      "text": "Meet Prince Henry (east pier)",
+      "done": "henry_met"
+     },
+     {
+      "text": "Pass the shipwright's test",
+      "done": "ship_done"
+     },
+     {
+      "text": "Sail to the Azores by the stars",
+      "done": "azores"
+     },
+     {
+      "text": "Return to Prince Henry",
+      "done": "port_done"
+     }
+    ]
+   },
+   {
+    "id": "hawaii",
+    "title": "Alone in the Pacific",
+    "start": "map_met",
+    "steps": [
+     {
+      "text": "Meet the chief (third tear)",
+      "done": "chief_met"
+     },
+     {
+      "text": "Bring gifts from coast, slopes, highlands",
+      "done": "land>=3"
+     },
+     {
+      "text": "Return to the chief",
+      "done": "chief_ok"
+     },
+     {
+      "text": "Chant with the keeper of genealogies",
+      "done": "chant_done"
+     }
+    ]
+   },
+   {
+    "id": "rift",
+    "title": "The Balance Shifts",
+    "start": "map_met",
+    "steps": [
+     {
+      "text": "Collect 22 time shards",
+      "done": "shards>=22"
+     },
+     {
+      "text": "Enter the rift at the end of the long pier",
+      "done": "never"
+     }
+    ]
+   }
+  ],
+  "areas": {
+   "genoa": {
+    "name": "Genoa, about 1400",
+    "sub": "A port city looking west",
+    "birds": {
+     "sprite": "gull",
+     "n": 5
+    },
+    "scrolls": [
+     "Genoa was less well placed than Venice for the eastern Mediterranean trade. By the 1400s its ships were ready for new roles.",
+     "Around 1400 the Mongol system fell apart, Arab power slowly declined and China pulled back. For the first time, Western Europe began to reach out to the world."
+    ],
+    "exits": {
+     "u": {
+      "to": "fleet",
+      "at": "u",
+      "if": [
+       "map_met"
+      ],
+      "locked": "The mapmaker wants a word before you go. His workshop is just north of here.",
+      "travel": "The tear pulls you east, across oceans...\n\nThe east African coast. A Chinese fleet is in harbor."
+     },
+     "1": {
+      "to": "plague",
+      "at": "u",
+      "if": [
+       "map_met"
+      ],
+      "locked": "The mapmaker wants a word before you go. His workshop is just north of here.",
+      "travel": "The tear pulls you north and back fifty years...\n\nA French town, 1348. The plague has come."
+     },
+     "2": {
+      "to": "hawaii",
+      "at": "u",
+      "if": [
+       "map_met"
+      ],
+      "locked": "The mapmaker wants a word before you go. His workshop is just north of here.",
+      "travel": "The tear pulls you halfway around the world, far from every trade route...\n\nHawaii, about 1300."
+     },
+     "x": {
+      "to": "florence",
+      "at": "x",
+      "if": [
+       "map_met"
+      ],
+      "locked": "The mapmaker wants a word before you go. His workshop is just north of here.",
+      "travel": "Up the east road, over the hills...\n\nFlorence."
+     },
+     "p": {
+      "to": "portugal",
+      "at": "p",
+      "if": [
+       "map_met"
+      ],
+      "locked": "The mapmaker wants a word before you go. His workshop is just north of here.",
+      "step": [
+       0,
+       -1
+      ],
+      "travel": "The caravel sails west, past the Straits of Gibraltar...\n\nThe coast of Portugal, the 1430s."
+     }
+    },
+    "map": [
+     "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+     "HC__________________________________C_______CH",
+     "H_____________C____________C_________________H",
+     "H__*_________________________________________H",
+     "H____XXXXXXX_____XXX__XXX____XXXXXXX___XXX___H",
+     "H____XXXXXXX_____XXX__XXX____XXXXXXX___XXX___H",
+     "H____XXXXXXX_X_______________XXXXXXX_________H",
+     "H____________________________________________H",
+     "H____________________________________________H",
+     "H______________L___________L__________L______H",
+     "H____________________________________________H",
+     "H_u___________NNNNNN_______NN________________H",
+     "H___________X________X_______________________H",
+     "H____________________________________________x",
+     "H_1___________________@______________________x",
+     "H___________w________________________________H",
+     "H_________________________________w__________H",
+     "H_2_________________________________________*H",
+     "H____________________________________________H",
+     "H____X_____________X______X______X___________H",
+     "H~~~~~~~vv~~~~~~~~~~~~vv~~~~~~~~~~~~vv~~~~~~~H",
+     "H~~~~~~~vv~~~~~~~~~~~~vv~~~~~~~~~~~~vv~~~~~~~H",
+     "H~~~~~~~vv~~~~~~~~~~~~vv~~~~~~~~~~~~vv~~~~~~~H",
+     "H~~~~~~~vv~~~~~~~~~~~~vv~~~~~~~~~~~~vv~~~~~~~H",
+     "H~~~~~~~vv~~~~~~~~~~~~vv~~~~~~~~~~~~vv~~~~~~~H",
+     "H~~~~~~~vv~~~~~~~~~~~~vv~~~~~~~~~~~~pp~~~~~~~H",
+     "H~~~~~~~~~~~~~~~~~~~~~vv~~~~~~~~~~~~~~~~~~~~~H",
+     "H~~~~~~~~~~~~~~~~~~~~~Gv~~~~~~~~~~~~~~~~~~~~~H",
+     "H~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~H",
+     "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH"
+    ],
+    "c9": {
+     "tears": [
+      "u",
+      "1",
+      "2"
+     ],
+     "chart": true,
+     "decor": [
+      [
+       "c9_workshop",
+       8,
+       6
+      ],
+      [
+       "c9_chart0",
+       13,
+       6
+      ],
+      [
+       "c9_house",
+       18,
+       5
+      ],
+      [
+       "c9_house",
+       23,
+       5
+      ],
+      [
+       "c9_house",
+       40,
+       5
+      ],
+      [
+       "c9_palazzo",
+       32,
+       6
+      ],
+      [
+       "c9_crates",
+       21,
+       12
+      ],
+      [
+       "c9_bales",
+       12,
+       12
+      ],
+      [
+       "c9_galleys",
+       13,
+       26,
+       {
+        "if": "vivaldi_gone",
+        "sprite": ""
+       }
+      ],
+      [
+       "c9_galley",
+       29,
+       25
+      ],
+      [
+       "c9_caravel",
+       41,
+       26
+      ],
+      [
+       "c9_bollard",
+       5,
+       19
+      ],
+      [
+       "c9_bollard",
+       19,
+       19
+      ],
+      [
+       "c9_bollard",
+       26,
+       19
+      ],
+      [
+       "c9_bollard",
+       33,
+       19
+      ]
+     ],
+     "people": [
+      {
+       "name": "Master Mapmaker",
+       "sprite": "c9_mapmaker",
+       "talk": [
+        {
+         "lines": [
+          "Visitors! Good. I make maps, and mapmaking has improved steadily this century.",
+          "But the world is changing faster than I can draw it. The Mongols are fading and the old overland roads are no longer safe.",
+          "Bring me news from five places and I will draw the world as it is in 1450. Start with those tears in the air by the west wall."
+         ],
+         "if": [
+          "!map_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "map_met"
+          ],
+          "note": "With the Mongol empires fading, overland travel became more dangerous. Trade did not shrink, but it turned to the sea, above all the Indian Ocean."
+         }
+        },
+        {
+         "lines": [
+          "The whole world on one chart! China called its fleets home. Plague emptied towns. Florence reborn. Portugal heading into the Atlantic. Hawaii alone.",
+          "In 1400 the balance of world power was shifting toward the West. Take this, and good luck with that rift at the end of the long pier."
+         ],
+         "if": [
+          "chart>=5",
+          "!chart_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "chart_done"
+          ],
+          "shards": 1,
+          "note": "Around 1450 the Arabs were in partial decline and China had pulled back. Western Europe, led by Italy, Spain and Portugal, began reaching out to the world."
+         }
+        },
+        {
+         "lines": [
+          "Five pieces of news: the Chinese fleet, the plague, Florence, Portugal and the far Pacific islands.",
+          "The three tears are by the west wall. Florence is up the east road. The caravel for Portugal waits on the east pier."
+         ],
+         "if": [
+          "map_met"
+         ]
+        },
+        {
+         "lines": [
+          "European ships can now make voyages that were impossible just a century ago. My maps will help."
+         ]
+        }
+       ],
+       "id": "mapmaker",
+       "at": [
+        9,
+        8
+       ]
+      },
+      {
+       "name": "City Tax Collector",
+       "sprite": "c9_taxman",
+       "talk": [
+        {
+         "lines": [
+          "Genoa sits farther from the eastern trade than Venice does. So we look for new ventures.",
+          "The city backs every voyage. New trade means new tax money. Promoting commerce is part of a government's job."
+         ],
+         "if": [
+          "!tax_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "tax_met"
+          ],
+          "note": "Ambitious Italian city-states like Genoa encouraged new ventures. They wanted tax money and saw promoting commerce as one of their jobs."
+         }
+        },
+        {
+         "lines": [
+          "Bring back spices and I will bring back the tax forms."
+         ]
+        }
+       ],
+       "id": "taxman",
+       "at": [
+        32,
+        8
+       ]
+      },
+      {
+       "name": "Knight in Armor",
+       "sprite": "c9_knight",
+       "talk": [
+        {
+         "lines": [
+          "A tournament tomorrow! Jousting and court ceremonies, that is the life. Real war is such a bother.",
+          "This armor is the finest money can buy. I can barely walk in it, let alone fight."
+         ],
+         "if": [
+          "!knight_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "knight_met"
+          ],
+          "note": "By 1400 Western warrior aristocrats preferred court rituals and jousting tournaments, and wore armor so heavy that real fighting was difficult."
+         }
+        },
+        {
+         "lines": [
+          "Could you help me up the steps? No? Fair enough."
+         ]
+        }
+       ],
+       "id": "knight",
+       "at": [
+        41,
+        8
+       ]
+      },
+      {
+       "name": "Wool Merchant",
+       "sprite": "c9_merchant",
+       "talk": [
+        {
+         "lines": [
+          "Europe wants cinnamon, nutmeg, silk, sugar, perfume and jewels from Asia. And what do we send back? Wool, tin, copper, honey and salt.",
+          "Crude goods. They never pay for what comes in, so we make up the rest in gold. Now Europe is running out of gold.",
+          "Help me sort today's crates? LEFT for goods coming in from Asia, RIGHT for goods going out from Europe."
+         ],
+         "if": [
+          "!sort_won"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:sort"
+         }
+        },
+        {
+         "lines": [
+          "Neatly sorted. And look how small the outgoing pile is. That is the gold famine, right there on the dock.",
+          "Take this. It rolled out of a crate of nutmeg."
+         ],
+         "if": [
+          "sort_won",
+          "!sort_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "sort_done"
+          ],
+          "shards": 1,
+          "note": "Europe imported spices, silks, sugar, perfumes and jewels from Asia but sold only wool, tin, copper, honey and salt. The gap was paid in gold, and by 1400 a gold famine threatened Europe."
+         }
+        },
+        {
+         "lines": [
+          "If we could reach the spice lands ourselves, without going through the Middle East... every sailor in this port dreams of it."
+         ]
+        }
+       ],
+       "id": "woolman",
+       "at": [
+        16,
+        12
+       ]
+      },
+      {
+       "name": "Compass Maker",
+       "sprite": "c9_compassmaker",
+       "talk": [
+        {
+         "lines": [
+          "A compass is simple. An iron needle and a magnet. Yet with it a sailor knows north in the dark, in a storm or in fog.",
+          "The Chinese made it first, from lodestone. They used it for feng shui, then at sea by 1100. Their voyages taught it to Arab merchants.",
+          "Europeans first used one in 1187. We Italians added the compass card. Now, a test. Which came first?"
+         ],
+         "if": [
+          "!compass_done"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "timeline",
+          "count": 2,
+          "win": {
+           "lines": [
+            "A sailor's sense of order. Take this, it points somewhere."
+           ],
+           "do": {
+            "set": [
+             "compass_done"
+            ],
+            "shards": 1,
+            "note": "The Chinese invented the compass and used it at sea by 1100. Arab merchants had it by the 1100s, Europeans by 1187, and Italians added the compass card."
+           }
+          },
+          "lose": {
+           "lines": [
+            "Wrong way. Even a needle knows better. Try again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Malaysians and Europeans have made it easier to read and steadier at sea. It reached Scandinavia by 1300."
+         ]
+        }
+       ],
+       "id": "compassmaker",
+       "at": [
+        28,
+        12
+       ]
+      },
+      {
+       "name": "Venetian Trader",
+       "sprite": "c9_venetian",
+       "talk": [
+        {
+         "lines": [
+          "In 1291 the Muslims took Acre, the last crusader city in the east. No Western ports are left there. Egyptian traders stand between us and Asia.",
+          "So Venice conquered towns along the eastern Adriatic coast. And you Genoese? You keep looking west."
+         ],
+         "if": [
+          "!venice_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "venice_met"
+          ],
+          "note": "After Muslims took Acre in 1291, Egyptian traders became middlemen in the Asian trade. Venice responded with conquests along the eastern Adriatic coast."
+         }
+        },
+        {
+         "lines": [
+          "You rarely see Arab coins in Europe minted after 1100. European merchants are taking over more of the Mediterranean every year."
+         ]
+        }
+       ],
+       "id": "venetian",
+       "at": [
+        36,
+        13
+       ]
+      },
+      {
+       "name": "Christopher Columbus",
+       "sprite": "c9_columbus",
+       "talk": [
+        {
+         "lines": [
+          "Christopher Columbus, of Genoa. That rift keeps dropping me in the wrong decade. No matter.",
+          "A seafarer should chase glory, the way poets do. Look at this world map. See how close India looks? You only have to get around Africa.",
+          "With a compass and the sun and stars, a sailor can go anywhere."
+         ],
+         "if": [
+          "!col_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "col_met"
+          ],
+          "note": "Columbus is supposed to have had a copy of a world map from about 1489 that made India look reachable. The compass, the sun and the stars would guide his voyages."
+         }
+        },
+        {
+         "lines": [
+          "Glory, my friend. Some find it in poems. I will find it at sea."
+         ]
+        }
+       ],
+       "id": "columbus",
+       "at": [
+        25,
+        10
+       ]
+      },
+      {
+       "name": "The Elder Vivaldi",
+       "sprite": "c9_vivaldi",
+       "talk": [
+        {
+         "lines": [
+          "Is it still 1291? This harbor looks odd. No matter. We are the Vivaldi brothers of Genoa.",
+          "Today we take two galleys through the Straits of Gibraltar and sail west for the Indies, where the spices grow. Nobody has tried it.",
+          "Wish us luck, stranger. Here, a keepsake."
+         ],
+         "if": [
+          "!vivaldi_gone"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "vivaldi_gone"
+          ],
+          "shards": 1,
+          "fx": true,
+          "note": "In 1291 the Vivaldi brothers of Genoa sailed two galleys through the Straits of Gibraltar to find a western route to the Indies. They were never heard from again."
+         }
+        }
+       ],
+       "hideIf": "vivaldi_gone",
+       "id": "vivaldi1",
+       "at": [
+        8,
+        18
+       ]
+      },
+      {
+       "name": "The Younger Vivaldi",
+       "sprite": "c9_vivaldi2",
+       "talk": [
+        {
+         "lines": [
+          "My brother does the talking. I do the rowing. Galleys need a lot of rowing."
+         ]
+        }
+       ],
+       "hideIf": "vivaldi_gone",
+       "id": "vivaldi2",
+       "at": [
+        10,
+        18
+       ]
+      },
+      {
+       "name": "Harbor Watchman",
+       "sprite": "c9_watchman",
+       "talk": [
+        {
+         "lines": [
+          "The Vivaldi galleys went west past Gibraltar. Nobody has heard from them since.",
+          "They led the way into the southern Atlantic. Funny thing is, nobody is quite sure which Indies they meant."
+         ]
+        }
+       ],
+       "showIf": "vivaldi_gone",
+       "id": "watchman",
+       "at": [
+        6,
+        17
+       ]
+      },
+      {
+       "name": "Galley Oarsman",
+       "sprite": "c9_oarsman",
+       "talk": [
+        {
+         "lines": [
+          "Our galleys are rowed with oars and sit shallow in the water. Fine for the Mediterranean.",
+          "Out on the open Atlantic? We would be swamped. That needs an oceangoing sailing ship."
+         ]
+        }
+       ],
+       "id": "oarsman",
+       "at": [
+        30,
+        18
+       ]
+      },
+      {
+       "name": "Envoy from Constantinople",
+       "sprite": "c9_envoy",
+       "talk": [
+        {
+         "lines": [
+          "Westerners gape at my city. The great bureaucracy, the rich treasury. Constantinople still awes them.",
+          "But the Ottoman Turks grow stronger every year. I fear for us."
+         ]
+        }
+       ],
+       "id": "envoy",
+       "at": [
+        24,
+        17
+       ]
+      }
+     ]
+    }
+   },
+   "fleet": {
+    "name": "The east African coast",
+    "sub": "The Ming treasure fleet, 1405 - 1433",
+    "ambient": "dust",
+    "birds": {
+     "sprite": "gull",
+     "n": 3
+    },
+    "tint": [
+     5913104,
+     0.08
+    ],
+    "scrolls": [
+     "Chinese shipping at its height had 2,700 coastal vessels, 400 armed naval ships and at least as many long-distance ships.",
+     "Under the early Ming, Korea, Vietnam and Tibet paid tribute again, reviving much of the East Asian system of the Tang dynasty."
+    ],
+    "items": {
+     "e": {
+      "sprite": "c9_ripple",
+      "if": [
+       "fleet_done",
+       "!halted"
+      ],
+      "name": "A ripple in time",
+      "text": "Time lurches forward. Voyage after voyage... and then an order arrives from the emperor. It is 1433.",
+      "do": {
+       "set": [
+        "halted"
+       ],
+       "fx": true,
+       "mod": "shift"
+      }
+     }
+    },
+    "exits": {
+     "u": {
+      "to": "genoa",
+      "at": "u",
+      "travel": "The tear in time pulls you back to Genoa, around 1400."
+     }
+    },
+    "map": [
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "TTTTvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvTTTT",
+     "T:::vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv:::T",
+     "T:::::::::::::::::::::::::::::WWWWWWW::::::T",
+     "T:::::::::::::::::::::::::::::W:::::W::::::T",
+     "T:::::::::e::::::::::::::::X::W:::::W::::::T",
+     "T:::::::::::::::::::::::::::::WWW:WWW::::::T",
+     "TddddddddddddddddddddddddddddddddddddddddddT",
+     "TddddddddddddddddddddddddddddddddddddddddddT",
+     "TduddddddddddddddddddddddddddddddddddddddddT",
+     "TddddddXXXddddddddddddddXddddddddddddXdddddT",
+     "TddddddXXXdddddddddddddddddddddddddddddddddT",
+     "TdddddddddddddddddddddddddddwddddddddddddddT",
+     "TddddddddddddddddddddddddddddddddddddddddddT",
+     "Tdd*ddddddddXXXddddddddddddddddddddddddddddT",
+     "TdddddddddddXXXddddddddddddddddXdddddddddddT",
+     "TddddddddddddddddddddddddddddddddddddddddddT",
+     "TddddddddddddddddddddddddddddddddddddddddddT",
+     "TddddXddddddddddddddXddddddddddddddddddd*ddT",
+     "TddddddddddddddddddddddddddddddddddddddddddT",
+     "TddddddddddddddddddddddddddddddddddddddddddT",
+     "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+    ],
+    "c9": {
+     "tears": [
+      "u"
+     ],
+     "herd": {
+      "kinds": [
+       [
+        "c9_giraffe",
+        1,
+        0.55
+       ],
+       [
+        "c9_ostrich",
+        2,
+        1.3
+       ],
+       [
+        "c9_zebra",
+        2,
+        0.95
+       ]
+      ],
+      "roam": [
+       4,
+       14,
+       40,
+       25
+      ],
+      "pen": [
+       31,
+       10,
+       35,
+       11
+      ],
+      "gate": [
+       33,
+       12
+      ],
+      "if": "zheng_met",
+      "done": "animals_done"
+     },
+     "shift": {
+      "flag": "halted",
+      "name": "The east African coast, 1433",
+      "sub": "The fleet is called home",
+      "tint": [
+       2109520,
+       0.12
+      ]
+     },
+     "decor": [
+      [
+       "c9_treasure",
+       22,
+       6,
+       {
+        "if": "halted",
+        "sprite": ""
+       }
+      ],
+      [
+       "c9_junk",
+       8,
+       5,
+       {
+        "if": "halted",
+        "sprite": ""
+       }
+      ],
+      [
+       "c9_junk",
+       36,
+       5,
+       {
+        "if": "halted",
+        "sprite": ""
+       }
+      ],
+      [
+       "c9_crates",
+       27,
+       11
+      ],
+      [
+       "c9_hut",
+       8,
+       17
+      ],
+      [
+       "c9_hut",
+       13,
+       21
+      ],
+      [
+       "c9_acacia",
+       24,
+       16
+      ],
+      [
+       "c9_acacia",
+       31,
+       21
+      ],
+      [
+       "c9_acacia",
+       20,
+       24
+      ],
+      [
+       "c9_acacia",
+       37,
+       16
+      ],
+      [
+       "c9_acacia",
+       5,
+       24
+      ]
+     ],
+     "people": [
+      {
+       "name": "Admiral Zheng He",
+       "sprite": "c9_zhenghe",
+       "talk": [
+        {
+         "lines": [
+          "I am Zheng He, admiral of the Ming. I command the emperor's treasure fleets.",
+          "I am a Muslim from western China, and a eunuch of the court. That makes me well suited to deal with the Muslims of Southeast Asia.",
+          "The local ruler has sent animals for the emperor's zoo. Get them into the pen on the beach before they run off!"
+         ],
+         "if": [
+          "!zheng_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "zheng_met"
+          ],
+          "note": "Zheng He, a Muslim from western China and a court eunuch, commanded the Ming trading expeditions from 1405 to 1433 under the emperor Yunglo."
+         }
+        },
+        {
+         "lines": [
+          "One giraffe, two ostriches, two zebras. Walk behind them to drive them into the pen. The ostriches are fast."
+         ],
+         "if": [
+          "zheng_met",
+          "!animals_done"
+         ]
+        },
+        {
+         "lines": [
+          "Splendid. At court they will call the giraffe a unicorn, the beast of our old fables.",
+          "Here, from the emperor's gifts."
+         ],
+         "if": [
+          "animals_done",
+          "!fleet_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "fleet_done"
+          ],
+          "shards": 1,
+          "note": "From Africa, Zheng He's fleets brought ostriches, zebras and giraffes for the Ming emperor's zoo. The giraffes became the unicorns of Chinese fable."
+         }
+        },
+        {
+         "lines": [
+          "Next the Persian Gulf, then the Red Sea. Unless the emperor calls us home.",
+          "Something shimmers down the beach. Did you see it?"
+         ]
+        }
+       ],
+       "hideIf": "halted",
+       "id": "zhenghe",
+       "at": [
+        20,
+        10
+       ]
+      },
+      {
+       "name": "Court Messenger",
+       "sprite": "c9_messenger",
+       "talk": [
+        {
+         "lines": [
+          "It is 1433. By order of the emperor, the voyages are over. The fleet sails home and stays home.",
+          "Do you know why? Answer me, and you can carry the news back with you."
+         ],
+         "if": [
+          "!halt_heard"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "cause",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Exactly so. Here, the last gift the fleet will ever give."
+           ],
+           "do": {
+            "set": [
+             "chart_fleet",
+             "halt_heard"
+            ],
+            "add": {
+             "chart": 1
+            },
+            "shards": 1,
+            "note": "In 1433 the Ming halted the voyages. Wars with the Mongols, a bigger northern wall and a lavish new capital at Beijing cost too much, and a young emperor wanted new policies."
+           }
+          },
+          "lose": {
+           "lines": [
+            "No, that is not why. Think again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "The bureaucrats opposed the voyages all along. China needs few foreign goods, they say, except some from Southeast Asia.",
+          "Chinese merchants will keep trading there. But the great fleets will not come back."
+         ]
+        }
+       ],
+       "showIf": "halted",
+       "id": "messenger",
+       "at": [
+        22,
+        10
+       ]
+      },
+      {
+       "name": "Ming Trader",
+       "sprite": "c9_trader",
+       "talk": [
+        {
+         "lines": [
+          "Chinaware and copper coins, in exchange for your local goods! The finest porcelain in the world.",
+          "The first fleet left in 1405 for India. 62 ships, 28,000 men. Now we reach the Middle East and Africa."
+         ],
+         "if": [
+          "!trader_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "trader_met"
+          ],
+          "note": "The first Ming fleet sailed in 1405 to India with 62 ships and 28,000 men. Later voyages reached the Middle East and East Africa, trading chinaware and copper coins."
+         }
+        },
+        {
+         "lines": [
+          "Porcelain! Copper! Do not touch unless you are buying."
+         ]
+        }
+       ],
+       "id": "trader",
+       "at": [
+        12,
+        10
+       ]
+      },
+      {
+       "name": "Ming Navigator",
+       "sprite": "c9_navigator",
+       "talk": [
+        {
+         "lines": [
+          "Out of sight of land? Not us. We usually hug the coast. But I have an improved compass and excellent maps.",
+          "Nine great treasure ships, the most advanced in the world. Here is a sailor's question for you."
+         ],
+         "if": [
+          "!nav_done"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "cause",
+          "count": 1,
+          "win": {
+           "lines": [
+            "A true navigator. Take this, it fell from the crow's nest."
+           ],
+           "do": {
+            "set": [
+             "nav_done"
+            ],
+            "shards": 1,
+            "note": "Nine great treasure ships, the most sophisticated in the world, explored the Indian Ocean, Persian Gulf and Red Sea, seeking trade and tribute."
+           }
+          },
+          "lose": {
+           "lines": [
+            "Off course! Try again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "The Persian Gulf, the Red Sea, the whole Indian Ocean. Trade everywhere, and tribute too."
+         ]
+        }
+       ],
+       "id": "navigator",
+       "at": [
+        25,
+        8
+       ]
+      },
+      {
+       "name": "Ship's Gardener",
+       "sprite": "c9_gardener",
+       "talk": [
+        {
+         "lines": [
+          "Yes, I am a gardener. On a ship! The treasure ships are so huge they carry gardens along with all the supplies and trade goods.",
+          "The sailors complain about the food anyway."
+         ]
+        }
+       ],
+       "id": "gardener",
+       "at": [
+        16,
+        8
+       ]
+      },
+      {
+       "name": "Ming Soldier",
+       "sprite": "c9_soldier",
+       "talk": [
+        {
+         "lines": [
+          "Gifts in one hand, well-armed troops in the other. That is how the admiral sails.",
+          "Most rulers along this ocean take one look at us and pay tribute to the emperor."
+         ]
+        }
+       ],
+       "id": "soldier",
+       "at": [
+        38,
+        10
+       ]
+      },
+      {
+       "name": "Confucian Official",
+       "sprite": "c9_official",
+       "talk": [
+        {
+         "lines": [
+          "Write about the admiral in the chronicles? I will not. Hardly a word.",
+          "Trade fleets! Eunuchs in command! Scholar-officials should run the empire, not sailors and merchants."
+         ],
+         "if": [
+          "!off_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "off_met"
+          ],
+          "note": "Confucian bureaucrats resented Zheng He and refused to write much about him in their chronicles. They opposed the trade voyages out of rivalry."
+         }
+        },
+        {
+         "lines": [
+          "Mark my words. These voyages will not last."
+         ]
+        }
+       ],
+       "id": "official",
+       "at": [
+        6,
+        10
+       ]
+      },
+      {
+       "name": "Local Ruler",
+       "sprite": "c9_ruler",
+       "talk": [
+        {
+         "lines": [
+          "The Chinese bring gifts. Chinaware, copper coins. They also bring soldiers. Many, many soldiers.",
+          "So yes, I send tribute to their emperor. And animals for his zoo. A wise ruler knows when to be generous."
+         ]
+        }
+       ],
+       "id": "ruler",
+       "at": [
+        10,
+        18
+       ]
+      }
+     ]
+    }
+   },
+   "plague": {
+    "name": "A French town, 1348",
+    "sub": "The Black Death",
+    "ambient": "smoke",
+    "tint": [
+     3160122,
+     0.18
+    ],
+    "clouds": false,
+    "scrolls": [
+     "Some blamed infected air and water. Venette wrote that Jews were falsely charged with poisoning wells and were massacred in Germany and elsewhere.",
+     "From about 1300, Europe's population outgrew its food supply. Repeated famines weakened people, and that left Europe more open to the plague."
+    ],
+    "exits": {
+     "u": {
+      "to": "genoa",
+      "at": "1",
+      "travel": "The tear in time pulls you back to Genoa, around 1400."
+     }
+    },
+    "map": [
+     "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+     "E______________________________________E",
+     "E_EEEEEEEEEEEEEEEEEE____T___________T*_E",
+     "E_EvvvvvvvvvvvvvvvvE___________________E",
+     "E_EvvvvvvvvvvvvXXXvE_______XXXXXXX_____E",
+     "E_EvvXvvvXvvvXvvvvvE_______XXXXXXX_____E",
+     "E_EvvvvvvvvvvvvvvvvE_______XXXXXXX_____E",
+     "E_EvvvvvvvvvvvvvvvvE_______XXXXXXX_____E",
+     "E_EvvvvvvvvvvvvvXvvE___________________E",
+     "E_EvvXvvvXvvvvvvvvvE___________________E",
+     "E_EvvvvvvvvvvvvvvvvE___________________E",
+     "E_EvvvvvvvvvvvvvvvvE__T________________E",
+     "E_EEEEEEEEvvEEEEEEEE___________________E",
+     "E______________________________________E",
+     "E____________________X_________________E",
+     "E_______________________NNNNNN_________E",
+     "E______________________________________E",
+     "E_____XXXXX____________________________E",
+     "E_____XXXXX____________________________E",
+     "E______________________________________E",
+     "E______________________________________E",
+     "E______________________________XXX_____E",
+     "E__________________________________h___E",
+     "E_______________________w______________E",
+     "E______________________________________E",
+     "E_*_________________________________u__E",
+     "E______________________________________E",
+     "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+    ],
+    "c9": {
+     "tears": [
+      "u"
+     ],
+     "carry": {
+      "broth": "Carrying a bowl of broth"
+     },
+     "stations": [
+      {
+       "id": "bed0",
+       "item": "broth",
+       "at": [
+        5,
+        5
+       ],
+       "name": "bed"
+      },
+      {
+       "id": "bed1",
+       "item": "broth",
+       "at": [
+        9,
+        5
+       ],
+       "name": "bed"
+      },
+      {
+       "id": "bed2",
+       "item": "broth",
+       "at": [
+        13,
+        5
+       ],
+       "name": "bed"
+      },
+      {
+       "id": "bed3",
+       "item": "broth",
+       "at": [
+        5,
+        9
+       ],
+       "name": "bed"
+      },
+      {
+       "id": "bed4",
+       "item": "broth",
+       "at": [
+        9,
+        9
+       ],
+       "name": "bed"
+      }
+     ],
+     "count": "fed",
+     "decor": [
+      [
+       "c9_bed",
+       5,
+       5,
+       {
+        "if": "got_bed0",
+        "sprite": "c9_bed_fed"
+       }
+      ],
+      [
+       "c9_bed",
+       9,
+       5,
+       {
+        "if": "got_bed1",
+        "sprite": "c9_bed_fed"
+       }
+      ],
+      [
+       "c9_bed",
+       13,
+       5,
+       {
+        "if": "got_bed2",
+        "sprite": "c9_bed_fed"
+       }
+      ],
+      [
+       "c9_bed",
+       5,
+       9,
+       {
+        "if": "got_bed3",
+        "sprite": "c9_bed_fed"
+       }
+      ],
+      [
+       "c9_bed",
+       9,
+       9,
+       {
+        "if": "got_bed4",
+        "sprite": "c9_bed_fed"
+       }
+      ],
+      [
+       "c9_hearth",
+       16,
+       4
+      ],
+      [
+       "c9_pot",
+       16,
+       8
+      ],
+      [
+       "c9_hoteldieu",
+       10,
+       2
+      ],
+      [
+       "c9_church",
+       30,
+       7
+      ],
+      [
+       "c9_desk",
+       21,
+       14
+      ],
+      [
+       "c9_school",
+       8,
+       18
+      ],
+      [
+       "c9_cart",
+       32,
+       21
+      ]
+     ],
+     "people": [
+      {
+       "name": "Sister of the Hotel-Dieu",
+       "sprite": "c9_sister",
+       "talk": [
+        {
+         "lines": [
+          "The sick fill every bed in the Hotel-Dieu. We sisters nurse them. We are not afraid to die.",
+          "Will you help? Carry broth from the pot by the hearth to each of the five beds."
+         ],
+         "if": [
+          "!sister_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "sister_met"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "Every bed fed. So many of us sisters have died doing this, and others always take their place.",
+          "Take the news to your mapmaker. This plague came out of Asia along the trade routes, through the Middle East, and now it is here."
+         ],
+         "if": [
+          "fed>=5",
+          "!plague_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "chart_plague",
+           "plague_done"
+          ],
+          "add": {
+           "chart": 1
+          },
+          "shards": 1,
+          "note": "Jean de Venette praised the sisters of the Hotel-Dieu, who nursed the sick with no thought of honor and without fear of death. Many of them died of it."
+         }
+        },
+        {
+         "lines": [
+          "Five beds. The broth is in the pot by the hearth."
+         ],
+         "if": [
+          "sister_met"
+         ]
+        },
+        {
+         "lines": [
+          "Rest when you can. We cannot."
+         ]
+        }
+       ],
+       "id": "sister",
+       "at": [
+        13,
+        9
+       ]
+      },
+      {
+       "name": "Sister at the Hearth",
+       "sprite": "c9_sister2",
+       "talk": [
+        {
+         "lines": [
+          "Every bed has had its broth. Go and tell the sister by the beds."
+         ],
+         "if": [
+          "fed>=5"
+         ]
+        },
+        {
+         "lines": [
+          "Here, a bowl of broth. Carefully now. Take it to a bed that has not been fed yet."
+         ],
+         "if": [
+          "sister_met",
+          "!carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:broth"
+         }
+        },
+        {
+         "lines": [
+          "You already have a bowl. Take it to a bed."
+         ],
+         "if": [
+          "carrying"
+         ]
+        },
+        {
+         "lines": [
+          "The broth is for the sick. Talk to the sister by the beds if you want to help."
+         ]
+        }
+       ],
+       "id": "cook",
+       "at": [
+        16,
+        10
+       ]
+      },
+      {
+       "name": "Jean de Venette",
+       "sprite": "c9_venette",
+       "talk": [
+        {
+         "lines": [
+          "I am Jean de Venette, a monk. I write a chronicle of these terrible years.",
+          "A Muslim scholar named Ibn al-Wardi came through that crack in the air. He writes of the same plague. Can you tell our words apart?",
+          "Press LEFT for his words, RIGHT for mine."
+         ],
+         "if": [
+          "!wrote_won"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:wrote"
+         }
+        },
+        {
+         "lines": [
+          "Well read. He puts his trust in God and calls the plague a martyrdom for believers. I see a world grown greedier. Same plague, different eyes.",
+          "Take this for your trouble."
+         ],
+         "if": [
+          "wrote_won",
+          "!wrote_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "wrote_done"
+          ],
+          "shards": 1,
+          "note": "Ibn al-Wardi, a Muslim scholar who died of plague in 1349, saw it as God's will and a martyrdom. Jean de Venette, a monk, wrote of fear, greed and rising prices."
+         }
+        },
+        {
+         "lines": [
+          "There is no famine this year, yet everything costs twice as much. Men are greedier than before. The world has not changed for the better."
+         ]
+        }
+       ],
+       "id": "venette",
+       "at": [
+        20,
+        15
+       ]
+      },
+      {
+       "name": "Ibn al-Wardi",
+       "sprite": "c9_alwardi",
+       "talk": [
+        {
+         "lines": [
+          "I am Ibn al-Wardi, a Muslim scholar. This plague began in the land of darkness. China was not spared, nor could the strongest fortress stop it.",
+          "It struck India. It destroyed people in Cairo, Gaza, Acre and Jerusalem. I put my trust in God alone."
+         ]
+        }
+       ],
+       "id": "alwardi",
+       "at": [
+        34,
+        25
+       ]
+      },
+      {
+       "name": "Daring Friar",
+       "sprite": "c9_friar",
+       "talk": [
+        {
+         "lines": [
+          "The timid priests have run off and left their churches. So we who are more daring do the work instead.",
+          "A healthy man who visits the sick rarely escapes. I go anyway."
+         ],
+         "if": [
+          "!friar_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "friar_met"
+          ],
+          "note": "Venette wrote that in many towns timid priests withdrew, leaving their duties to more daring members of the religious orders."
+         }
+        },
+        {
+         "lines": [
+          "Pray for us. Then wash your hands, if you like. It cannot hurt."
+         ]
+        }
+       ],
+       "id": "friar",
+       "at": [
+        27,
+        9
+       ]
+      },
+      {
+       "name": "Market Seller",
+       "sprite": "c9_seller",
+       "talk": [
+        {
+         "lines": [
+          "Twice the price! Everything costs twice as much. Pots, food, cloth, hired hands.",
+          "Strange, is it not? There is plenty of everything. No famine this year. It just costs double."
+         ]
+        }
+       ],
+       "id": "seller",
+       "at": [
+        26,
+        16
+       ]
+      },
+      {
+       "name": "Schoolmaster",
+       "sprite": "c9_schoolmaster",
+       "talk": [
+        {
+         "lines": [
+          "Who will teach the children their grammar now? Hardly anyone is left who knows how, or wants to.",
+          "Sit down. Three questions. A school without pupils is a sad thing."
+         ],
+         "if": [
+          "!school_done"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "vocab",
+          "count": 3,
+          "win": {
+           "lines": [
+            "Top of the class! Not that there is much of a class. Take this."
+           ],
+           "do": {
+            "set": [
+             "school_done"
+            ],
+            "shards": 1,
+            "note": "Venette wrote that after the plague few people in the towns and castles knew how, or were willing, to teach children the rudiments of grammar."
+           }
+          },
+          "lose": {
+           "lines": [
+            "Wrong. Back to your slate and try again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Come back tomorrow. Bring friends. Please."
+         ]
+        }
+       ],
+       "id": "schoolmaster",
+       "at": [
+        8,
+        20
+       ]
+      },
+      {
+       "name": "Town Doctor",
+       "sprite": "c9_doctor",
+       "talk": [
+        {
+         "lines": [
+          "The doctors call this sickness an epidemic. Some say it comes from infected air and water.",
+          "I say it passes from the sick to the well. Keep your distance if you can."
+         ]
+        }
+       ],
+       "id": "doctor",
+       "at": [
+        15,
+        20
+       ]
+      },
+      {
+       "name": "Angry Peasant",
+       "sprite": "c9_peasant",
+       "talk": [
+        {
+         "lines": [
+          "So many dead, and still the lords squeeze us for their dues. Wages, prices, everything is upside down.",
+          "We are striking! Peasants are rising up all over!"
+         ],
+         "if": [
+          "!peasant_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "peasant_met"
+          ],
+          "note": "The Black Death killed 30 million Europeans, one-third of the population, between 1348 and 1375. The economic chaos led to bitter strikes and peasant uprisings."
+         }
+        },
+        {
+         "lines": [
+          "Down with the dues!"
+         ]
+        }
+       ],
+       "id": "peasant",
+       "at": [
+        34,
+        21
+       ]
+      }
+     ]
+    }
+   },
+   "florence": {
+    "name": "Florence, early 1400s",
+    "sub": "The Renaissance begins",
+    "ambient": "petals",
+    "birds": {
+     "sprite": "pigeon",
+     "n": 4
+    },
+    "scrolls": [
+     "A painting of 1465 by Domenico di Michelino shows the writer Dante holding his Divine Comedy, with hell on one side and the classical buildings of Florence on the other.",
+     "Renaissance artists and writers wanted personal fame and glory. The doings of human beings deserved attention for their own sake."
+    ],
+    "exits": {
+     "x": {
+      "to": "genoa",
+      "at": "x",
+      "travel": "Back down the road to the sea...\n\nGenoa."
+     }
+    },
+    "map": [
+     "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+     "E______________________________________E",
+     "E_C__________________________________C_E",
+     "E______________________________________E",
+     "E___F___________XXXXXXXXX______XXXXX___E",
+     "E_______________XXXXXXXXX______XXXXX___E",
+     "E_______________XXXXXXXXX______XXXXX___E",
+     "E_______________XXXXXXXXX______________E",
+     "E_____________X_XXXXXXXXX______________E",
+     "E______________________________________E",
+     "E___________________________________*__E",
+     "E______________________________________E",
+     "x___________________________w__________E",
+     "x______________________________________E",
+     "E__________________________XXXXXXX_____E",
+     "E___XXXXXXX________X_______XXXXXXX_____E",
+     "E___XXXXXXX________________XXXXXXX_____E",
+     "E___XXXXXXX____________________________E",
+     "E___________X__________________________E",
+     "E______________________________________E",
+     "E______________________________________E",
+     "E_________________________________X____E",
+     "E_______________C_________C____________E",
+     "E_C____________*_____________________C_E",
+     "E______________________________________E",
+     "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+    ],
+    "c9": {
+     "decor": [
+      [
+       "c9_duomo",
+       20,
+       8,
+       {
+        "if": "dome_done",
+        "sprite": "c9_duomo2"
+       }
+      ],
+      [
+       "c9_crane",
+       14,
+       8,
+       {
+        "if": "dome_done",
+        "sprite": ""
+       }
+      ],
+      [
+       "c9_bank",
+       33,
+       6
+      ],
+      [
+       "c9_studio",
+       7,
+       17
+      ],
+      [
+       "c9_easel",
+       12,
+       18
+      ],
+      [
+       "c9_palace",
+       30,
+       16
+      ],
+      [
+       "c9_statue",
+       19,
+       15
+      ],
+      [
+       "c9_dante",
+       34,
+       21
+      ]
+     ],
+     "people": [
+      {
+       "name": "Filippo Brunelleschi",
+       "sprite": "c9_bru",
+       "talk": [
+        {
+         "lines": [
+          "Filippo Brunelleschi, architect. The nave of this cathedral was finished last century. The dome? Nobody could work out how to build it.",
+          "Until me. No wooden scaffolding at all. Eight big ribs, eight pairs of thinner ribs, tied together by nine sets of horizontal ties.",
+          "The ribs hold the workers up as the dome rises. Help me set them? Press SPACE when the crane swings each rib into place."
+         ],
+         "if": [
+          "!dome_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "bru_met"
+          ],
+          "mod": "game:dome"
+         }
+        },
+        {
+         "lines": [
+          "Eight ribs, all in place! Florence will have its dome.",
+          "There is more to this city than stone, though. Visit young Giotto's studio by the west houses."
+         ],
+         "if": [
+          "dome_won",
+          "!dome_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "dome_done"
+          ],
+          "fx": true,
+          "note": "Brunelleschi built the dome of Florence Cathedral without wooden scaffolding, using eight large ribs and eight pairs of thinner ribs held by nine sets of horizontal ties."
+         }
+        },
+        {
+         "lines": [
+          "Have you seen Giotto's painting yet? The studio by the west houses."
+         ],
+         "if": [
+          "dome_done",
+          "!fly_done"
+         ]
+        },
+        {
+         "lines": [
+          "A dome, a painted fly, and new ideas everywhere. Tell your mapmaker that Florence is reborn.",
+          "Rebirth. That is what they will call this age. The styles of Greece and Rome, alive again."
+         ],
+         "if": [
+          "dome_done",
+          "fly_done",
+          "!flor_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "chart_florence",
+           "flor_done"
+          ],
+          "add": {
+           "chart": 1
+          },
+          "shards": 1,
+          "note": "The Renaissance began in Florence in the 1300s and 1400s. It revived the styles of ancient Greece and Rome and celebrated human achievement."
+         }
+        },
+        {
+         "lines": [
+          "Architecture is turning away from the Gothic, toward the classical styles of Greece and Rome."
+         ]
+        }
+       ],
+       "id": "bru",
+       "at": [
+        26,
+        8
+       ]
+      },
+      {
+       "name": "Young Giotto",
+       "sprite": "c9_giotto",
+       "talk": [
+        {
+         "lines": [
+          "Shh! My master Cimabue is about to come back. I painted a fly on the nose of his portrait. Can you spot it?",
+          "Press SPACE when the magnifier passes over the painted fly."
+         ],
+         "if": [
+          "!fly_won"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:fly"
+         }
+        },
+        {
+         "lines": [
+          "You found it! So did Cimabue. He tried to swat it three times before he noticed.",
+          "Painting should look like nature, like real people. No more stiff old pictures. Here, keep this."
+         ],
+         "if": [
+          "fly_won",
+          "!fly_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "fly_done"
+          ],
+          "shards": 1,
+          "note": "As an apprentice, Giotto painted a fly on one of Cimabue's portraits so real that Cimabue tried to swat it. Giotto led painting away from medieval stiffness."
+         }
+        },
+        {
+         "lines": [
+          "Nature and people. That is what I want to paint."
+         ]
+        }
+       ],
+       "id": "giotto",
+       "at": [
+        10,
+        19
+       ]
+      },
+      {
+       "name": "Cimabue",
+       "sprite": "c9_cimabue",
+       "talk": [
+        {
+         "lines": [
+          "A fly! On my painting! Get off, you... oh. It is painted. Giotto!"
+         ],
+         "if": [
+          "!fly_done"
+         ]
+        },
+        {
+         "lines": [
+          "That apprentice will be the greatest painter in Florence. Do not tell him I said so."
+         ]
+        }
+       ],
+       "id": "cimabue",
+       "at": [
+        6,
+        19
+       ]
+      },
+      {
+       "name": "Francesco Petrarch",
+       "sprite": "c9_petrarch",
+       "talk": [
+        {
+         "lines": [
+          "I am Petrarch, a writer. I am proud of my city and proud of my age.",
+          "What a person can achieve on their own is glorious. Let us see what you have achieved. Some questions."
+         ],
+         "if": [
+          "!pet_done"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "vocab",
+          "count": 3,
+          "win": {
+           "lines": [
+            "Splendid. A personal achievement worth celebrating. Here."
+           ],
+           "do": {
+            "set": [
+             "pet_done"
+            ],
+            "shards": 1,
+            "note": "Petrarch, a leading fourteenth-century writer, took pride in his city and his age and explored the glories of personal achievement with new confidence."
+           }
+          },
+          "lose": {
+           "lines": [
+            "Not quite. Even great writers revise. Try again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Write well, live well, and behave as a proper city gentleman should."
+         ]
+        }
+       ],
+       "id": "petrarch",
+       "at": [
+        21,
+        16
+       ]
+      },
+      {
+       "name": "Florentine Banker",
+       "sprite": "c9_banker",
+       "talk": [
+        {
+         "lines": [
+          "Why did this new spirit start in Italy? Our cities are rich. By the 1300s Italy led the West in banking and trade.",
+          "And Italy has more contact with the old Roman tradition than the rest of Europe."
+         ]
+        }
+       ],
+       "id": "banker",
+       "at": [
+        33,
+        8
+       ]
+      },
+      {
+       "name": "Florentine Painter",
+       "sprite": "c9_painter",
+       "talk": [
+        {
+         "lines": [
+          "Painters now show cityscapes, nature and portraits of the rich and powerful. Even religious paintings look real.",
+          "We are starting to use perspective, and new colors and materials too. Things in front look near, things behind look far."
+         ]
+        }
+       ],
+       "id": "painter",
+       "at": [
+        25,
+        18
+       ]
+      },
+      {
+       "name": "Stonemason",
+       "sprite": "c9_mason",
+       "talk": [
+        {
+         "lines": [
+          "Pointed Gothic arches are going out of style. Everyone wants columns and round arches like the Greeks and Romans.",
+          "And the statues! So real you expect them to step down and walk away."
+         ]
+        }
+       ],
+       "id": "mason",
+       "at": [
+        13,
+        10
+       ]
+      },
+      {
+       "name": "Traveler from the North",
+       "sprite": "c9_traveler",
+       "talk": [
+        {
+         "lines": [
+          "Back home, nobody has heard of any of this. These new ideas have hardly left Italy.",
+          "Even here it is for the rich and learned. Poets and painters, not common people. And hardly anyone studies science."
+         ]
+        }
+       ],
+       "id": "traveler",
+       "at": [
+        4,
+        12
+       ]
+      }
+     ]
+    }
+   },
+   "portugal": {
+    "name": "The coast of Portugal, 1430s",
+    "sub": "Prince Henry's sailors",
+    "ambient": "leaves",
+    "birds": {
+     "sprite": "gull",
+     "n": 4
+    },
+    "scrolls": [
+     "To work the sugar estates on the Atlantic islands, colonists brought in enslaved people from Northwestern Africa, mostly in Portuguese ships. It was a new, commercial kind of slavery.",
+     "In 1498 the Portuguese explorer Vasco da Gama became the first European to reach India by sea."
+    ],
+    "exits": {
+     "p": {
+      "to": "genoa",
+      "at": "p",
+      "step": [
+       1,
+       0
+      ],
+      "travel": "The caravel turns east, back through the Straits...\n\nGenoa."
+     }
+    },
+    "map": [
+     "~~~~~~~~~MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "~~~~~~~~~::..............................M",
+     "~~~~~~~~~::..............................M",
+     "~~~~~~~~~::..............XXXXXXX..C...*..M",
+     "~~~~~~~~~::..............XXXXXXX.........M",
+     "~~~~~~~~~::..............XXXXXXX.........M",
+     "~~~~~~~~~::..............XXXXXXX.........M",
+     "~~~~~~~~~::...........................C..M",
+     "~~~~~~~~~::..............................M",
+     "~~~~~~~~~::....X.........................M",
+     "~~~~~~~~~::..............................M",
+     "~~~~~~~~~::..............................M",
+     "~~~~~pvvvvv..............................M",
+     "~~~~~pvvvvv............................C.M",
+     "~~~~~~~~~::...................w..........M",
+     "~~~~~~~~~::..............................M",
+     "~~~~~~~~~::..............................M",
+     "~~~~~~~~~::..............................M",
+     "~~~~~~~~~::..............................M",
+     "~~~~~~~~~::...XXXXXXX....................M",
+     "~~~~~~~~~::...XXXXXXX.................*..M",
+     "~~~~~~~~~::...XXXXXXX....................M",
+     "~~~~~~~~~::...........XXX.....C......C...M",
+     "~~~~~~~~~::..............................M",
+     "~~~~~~~~~::..............................M",
+     "~~~~~~~~~MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+    ],
+    "c9": {
+     "shift": {
+      "flag": "azores",
+      "name": "The coast of Portugal, 1439",
+      "sub": "The Azores are Portuguese",
+      "tint": [
+       1060944,
+       0.06
+      ]
+     },
+     "decor": [
+      [
+       "c9_caravel",
+       5,
+       17
+      ],
+      [
+       "c9_tower",
+       28,
+       6
+      ],
+      [
+       "c9_shipyard",
+       17,
+       21
+      ],
+      [
+       "c9_hull",
+       23,
+       22
+      ],
+      [
+       "c9_astrolabe",
+       15,
+       9
+      ],
+      [
+       "c9_sugar",
+       25,
+       13,
+       {
+        "if": "!azores",
+        "sprite": ""
+       }
+      ]
+     ],
+     "people": [
+      {
+       "name": "Prince Henry",
+       "sprite": "c9_henry",
+       "talk": [
+        {
+         "lines": [
+          "Prince Henry of Portugal. Some call me Henry the Navigator, though I mostly study astronomy and the science of the sea.",
+          "Out there is the open Atlantic. Our old ships cannot face it. Ask my shipwright about that, and my navigator about the stars."
+         ],
+         "if": [
+          "!henry_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "henry_met"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "A new ship, a new way to steer, and the Azores are ours. This is only the beginning.",
+          "Tell your mapmaker that Portugal is heading out into the Atlantic, and around Africa one day, toward India."
+         ],
+         "if": [
+          "ship_done",
+          "azores",
+          "!port_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "chart_portugal",
+           "port_done"
+          ],
+          "add": {
+           "chart": 1
+          },
+          "shards": 1,
+          "note": "Prince Henry the Navigator studied astronomy and nautical science and sponsored about a third of Portugal's voyages of exploration before he died in 1460."
+         }
+        },
+        {
+         "lines": [
+          "A ship that can sail the ocean, and a way to find our place by the stars. Talk to my shipwright and my navigator."
+         ],
+         "if": [
+          "henry_met",
+          "!port_done"
+         ]
+        },
+        {
+         "lines": [
+          "Curiosity, faith and profit. All three send our ships south."
+         ]
+        }
+       ],
+       "id": "henry",
+       "at": [
+        28,
+        8
+       ]
+      },
+      {
+       "name": "Henry's Clerk",
+       "sprite": "c9_clerk",
+       "talk": [
+        {
+         "lines": [
+          "The prince pays for about a third of all our voyages. Why? Ask three people, get three answers.",
+          "He is curious about the world. He wants to spread the name of Christ to new lands. And there is money to be made."
+         ],
+         "if": [
+          "!clerk_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "clerk_met"
+          ],
+          "note": "Henry the Navigator's motives mixed scientific curiosity, a desire to spread Christianity to new lands, and financial interest."
+         }
+        },
+        {
+         "lines": [
+          "Curiosity, faith and money. The prince is a busy man."
+         ]
+        }
+       ],
+       "id": "clerk",
+       "at": [
+        32,
+        9
+       ]
+      },
+      {
+       "name": "Shipwright",
+       "sprite": "c9_shipwright",
+       "talk": [
+        {
+         "lines": [
+          "Mediterranean galleys sit shallow and run on oars. Out on the Atlantic, they would be swamped.",
+          "So we are building a new oceangoing ship that runs on sails. Let us see if you understand why. Answer me this."
+         ],
+         "if": [
+          "!ship_done"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "cause",
+          "count": 1,
+          "win": {
+           "lines": [
+            "You think like a shipwright. Take this. It was stuck in the keel."
+           ],
+           "do": {
+            "set": [
+             "ship_done"
+            ],
+            "shards": 1,
+            "note": "Until 1430 Europeans lacked the ships and instruments for wider Atlantic voyages. They replaced oar-driven galleys with oceangoing sailing vessels."
+           }
+          },
+          "lose": {
+           "lines": [
+            "That would sink us. Try again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Sails, not oars. Deep hulls, not shallow ones. The ocean will not beat us."
+         ]
+        }
+       ],
+       "id": "shipwright",
+       "at": [
+        20,
+        23
+       ]
+      },
+      {
+       "name": "Ship's Navigator",
+       "sprite": "c9_navnav",
+       "talk": [
+        {
+         "lines": [
+          "A compass tells us north. This astrolabe tells us how far north, our latitude, by reckoning from the stars.",
+          "We learned of both through Arab merchants and the Chinese. Take the helm with me tonight. Steer to the Azores!",
+          "UP and DOWN keep the guide star on the line."
+         ],
+         "if": [
+          "!sail_won"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:sail"
+         }
+        },
+        {
+         "lines": [
+          "The Azores! Land ho! By 1439 Portugal holds these islands and gives land to colonists."
+         ],
+         "if": [
+          "sail_won",
+          "!azores"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "azores"
+          ],
+          "fx": true,
+          "mod": "shift",
+          "note": "Portugal took control of the Azores by 1439 and granted land to colonists. Spaniards and Portuguese also colonized the Madeiras and Canaries."
+         }
+        },
+        {
+         "lines": [
+          "Compass for direction. Astrolabe for latitude. And good maps. That is all a sailor needs."
+         ]
+        }
+       ],
+       "id": "navigator",
+       "at": [
+        13,
+        10
+       ]
+      },
+      {
+       "name": "Barcelona Captain",
+       "sprite": "c9_captain",
+       "talk": [
+        {
+         "lines": [
+          "My ship comes from Barcelona, in northeastern Spain. Not long after 1351 we sailed down the African coast as far as Sierra Leone.",
+          "Before 1430, though, nobody dared go much farther. Not without better ships and instruments."
+         ]
+        }
+       ],
+       "id": "captain",
+       "at": [
+        13,
+        16
+       ]
+      },
+      {
+       "name": "Genoese Sailor",
+       "sprite": "c9_genoese",
+       "talk": [
+        {
+         "lines": [
+          "Genoese sailors rediscovered the Canary Islands. People there live by hunting and gathering.",
+          "We visited the Madeiras too, and most likely reached the Azores by 1351. The Portuguese followed where we went."
+         ]
+        }
+       ],
+       "id": "sailor",
+       "at": [
+        13,
+        19
+       ]
+      },
+      {
+       "name": "Castilian Envoy",
+       "sprite": "c9_castilian",
+       "talk": [
+        {
+         "lines": [
+          "Castile and Aragon are great kingdoms now. A royal marriage will unite them one day.",
+          "Our rulers believe they have a mission to spread the Christian faith. They keep strong armies of foot soldiers and noble cavalry."
+         ]
+        }
+       ],
+       "id": "castilian",
+       "at": [
+        36,
+        16
+       ]
+      },
+      {
+       "name": "Island Colonist",
+       "sprite": "c9_colonist",
+       "talk": [
+        {
+         "lines": [
+          "The prince granted me land on the islands. I will grow sugar, to sell in Europe. Sugar once had to come all the way from Asia.",
+          "Big estates, cash crops. Later cotton and tobacco too."
+         ],
+         "if": [
+          "!colonist_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "colonist_met"
+          ],
+          "note": "Colonists set up large estates on the Atlantic islands to grow sugar, then cotton and tobacco, using enslaved workers from Northwestern Africa brought mainly in Portuguese ships."
+         }
+        },
+        {
+         "lines": [
+          "The islands are a test. What works here, people will try in bigger places."
+         ]
+        }
+       ],
+       "showIf": "azores",
+       "id": "colonist",
+       "at": [
+        22,
+        13
+       ]
+      }
+     ]
+    }
+   },
+   "hawaii": {
+    "name": "Hawaii, about 1300",
+    "sub": "Outside the world network",
+    "ambient": "fireflies",
+    "birds": {
+     "sprite": "gull",
+     "n": 3
+    },
+    "scrolls": [
+     "Polynesians spread out from islands such as Tahiti, Samoa and Fiji. The first of them reached Hawaii before the seventh century, in great war canoes.",
+     "The pigs the settlers brought did real damage to Hawaii's native plants and animals."
+    ],
+    "exits": {
+     "u": {
+      "to": "genoa",
+      "at": "2",
+      "travel": "The tear in time pulls you back to Genoa, around 1400."
+     }
+    },
+    "map": [
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "MaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaM",
+     "MaaaTaaaaaaaaaaTaaaaaaaaaaaaaaaaaaTaaaaaaM",
+     "MaaaaaaaaTaaaaaaaaaaaaaaaaaaTaaaaaaaaaaaaM",
+     "MaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaTaaM",
+     "M,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,M",
+     "M,,,,,,,,,,,Q,,,,XXXXXXX,,,Q,,,,,,,,,,,*,M",
+     "M,,,fffffff,,,,,,XXXXXXX,,,,,,ffffffff,,,M",
+     "M,,,fffffff,,,,,,XXXXXXX,,,,,,ffffffff,,,M",
+     "M,,,fffffff,,,,,,,,,,,,,,,,,,,ffffffff,,,M",
+     "M,,,fffffff,,,,,,,,,,,,,,,,,,,ffffffff,,,M",
+     "M,,,,,,,,,,,,,,,X,,,,,,,X,,,,,,,,,,,,,,,,M",
+     "M,,,,,,,,,,,,,,,,,,,,,,,,,,,,,WWWW,WWWW,,M",
+     "M,u,,,,,,,,,,,,,,,,,X,,,,,,,,,W,,,,,,,W,,M",
+     "M,,,,,,,,,,,,,,,,,,,,,,,,,,,,,W,XXXXX,W,,M",
+     "M,,,,,,,,,,,,,,,Q,,,,,,,,,,,,,W,XXXXX,W,,M",
+     "M,,,,X,,,,,,,,,,,,,,,,,,,,,,,,W,,,,,,,W,,M",
+     "::::::::::::::::::w:::::::::::WWWWWW*WW:::",
+     "::::::::::::::::::::::::::::::::::::::::::",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    ],
+    "c9": {
+     "tears": [
+      "u"
+     ],
+     "carry": {
+      "fish": "Carrying a fish",
+      "crops": "Carrying vegetables",
+      "game": "Carrying highland game"
+     },
+     "stations": [
+      {
+       "id": "fish",
+       "item": "fish",
+       "at": [
+        16,
+        16
+       ],
+       "name": "mat"
+      },
+      {
+       "id": "crops",
+       "item": "crops",
+       "at": [
+        20,
+        18
+       ],
+       "name": "mat"
+      },
+      {
+       "id": "game",
+       "item": "game",
+       "at": [
+        24,
+        16
+       ],
+       "name": "mat"
+      }
+     ],
+     "count": "land",
+     "checks": [
+      {
+       "at": [
+        34,
+        17
+       ],
+       "unless": "chief_ok",
+       "back": [
+        34,
+        15
+       ],
+       "who": "Noble's Guard",
+       "line": "These lands are for priests and nobles only. Back you go."
+      }
+     ],
+     "decor": [
+      [
+       "c9_hale",
+       20,
+       13
+      ],
+      [
+       "c9_mat",
+       16,
+       16,
+       {
+        "if": "got_fish",
+        "sprite": "c9_mat_fish"
+       }
+      ],
+      [
+       "c9_mat",
+       20,
+       18,
+       {
+        "if": "got_crops",
+        "sprite": "c9_mat_crops"
+       }
+      ],
+      [
+       "c9_mat",
+       24,
+       16,
+       {
+        "if": "got_game",
+        "sprite": "c9_mat_game"
+       }
+      ],
+      [
+       "c9_heiau",
+       34,
+       20
+      ],
+      [
+       "c9_canoe",
+       25,
+       25
+      ],
+      [
+       "c9_nets",
+       5,
+       21
+      ]
+     ],
+     "people": [
+      {
+       "name": "Hawaiian Chief",
+       "sprite": "c9_chief",
+       "talk": [
+        {
+         "lines": [
+          "Strangers! You did not come by canoe. Interesting.",
+          "My people use all of this island. Fish from the coast, vegetables from the slopes, game from the highlands.",
+          "Bring me one gift from each, and I will know you understand how we live."
+         ],
+         "if": [
+          "!chief_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "chief_met"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "Coast, slopes and highlands. One island feeds us all, year after year.",
+          "Tell your mapmaker that we are here, far from everyone, and we do very well. You may enter the priests' lands now."
+         ],
+         "if": [
+          "land>=3",
+          "!chief_ok"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "chart_hawaii",
+           "chief_ok"
+          ],
+          "add": {
+           "chart": 1
+          },
+          "shards": 1,
+          "note": "Hawaiians combined coastal fisheries, mid-mountain vegetable crops and highland hunting in a land use system that lasted for centuries."
+         }
+        },
+        {
+         "lines": [
+          "Fish from the coast, crops from the slopes, game from the highlands. Lay each on its mat by my house."
+         ],
+         "if": [
+          "chief_met"
+         ]
+        },
+        {
+         "lines": [
+          "Our kingdoms fight one another often. But no one fights about my gardens."
+         ]
+        }
+       ],
+       "id": "chief",
+       "at": [
+        20,
+        15
+       ]
+      },
+      {
+       "name": "Fisher",
+       "sprite": "c9_fisher",
+       "talk": [
+        {
+         "lines": [
+          "The chief wants fish? Take this one. Fresh from the coast."
+         ],
+         "if": [
+          "chief_met",
+          "!got_fish",
+          "!carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:fish"
+         }
+        },
+        {
+         "lines": [
+          "Our fishing villages run all along the coast. The sea gives us plenty."
+         ]
+        }
+       ],
+       "id": "fisher",
+       "at": [
+        10,
+        22
+       ]
+      },
+      {
+       "name": "Farmer",
+       "sprite": "c9_farmer",
+       "talk": [
+        {
+         "lines": [
+          "Vegetables for the chief? Here. Grown on the slopes, halfway up the mountain."
+         ],
+         "if": [
+          "chief_met",
+          "!got_crops",
+          "!carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:crops"
+         }
+        },
+        {
+         "lines": [
+          "Coast below, gardens in the middle, hunting above. Every part of the mountain has a job."
+         ]
+        }
+       ],
+       "id": "farmer",
+       "at": [
+        7,
+        16
+       ]
+      },
+      {
+       "name": "Highland Hunter",
+       "sprite": "c9_hunter",
+       "talk": [
+        {
+         "lines": [
+          "The chief wants game? Up here in the highlands we hunt. Take this."
+         ],
+         "if": [
+          "chief_met",
+          "!got_game",
+          "!carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:game"
+         }
+        },
+        {
+         "lines": [
+          "The highlands are cold and quiet. Good hunting, though."
+         ]
+        }
+       ],
+       "id": "hunter",
+       "at": [
+        20,
+        9
+       ]
+      },
+      {
+       "name": "Noble's Guard",
+       "sprite": "c9_hguard",
+       "talk": [
+        {
+         "lines": [
+          "These lands are kept for the priests and nobles. Commoners may not enter."
+         ],
+         "if": [
+          "!chief_ok"
+         ]
+        },
+        {
+         "lines": [
+          "The chief has spoken for you. Go in."
+         ]
+        }
+       ],
+       "id": "guard",
+       "at": [
+        35,
+        16
+       ]
+      },
+      {
+       "name": "Priest",
+       "sprite": "c9_priest",
+       "talk": [
+        {
+         "lines": [
+          "Priests and nobles stand at the top. Commoners are almost a separate people, barred from many things.",
+          "You have the chief's favor. Here, a gift from the sacred lands."
+         ],
+         "if": [
+          "!priest_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "priest_done"
+          ],
+          "shards": 1,
+          "note": "Hawaiian society was a caste system with priests and nobles at the top. They reserved many lands for themselves and barred commoners from certain activities."
+         }
+        },
+        {
+         "lines": [
+          "The gods favor this island. Mostly."
+         ]
+        }
+       ],
+       "id": "priest",
+       "at": [
+        31,
+        19
+       ]
+      },
+      {
+       "name": "Keeper of Genealogies",
+       "sprite": "c9_keeper",
+       "talk": [
+        {
+         "lines": [
+          "We have no writing. So we remember. I chant the families of our chiefs, all the way back to the first war canoes.",
+          "Chant with me. Watch the drum, then repeat the beats with the arrow keys."
+         ],
+         "if": [
+          "!chant_won"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:chant"
+         }
+        },
+        {
+         "lines": [
+          "You remember well. Our stories give everyone the same past and the same values. Take this."
+         ],
+         "if": [
+          "chant_won",
+          "!chant_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "chant_done"
+          ],
+          "shards": 1,
+          "note": "Without writing, Hawaiians kept legends and oral histories tracing chiefly families back to the original war canoes. These stories gave them shared values."
+         }
+        },
+        {
+         "lines": [
+          "Every chief, every canoe. Back to the very beginning."
+         ]
+        }
+       ],
+       "id": "keeper",
+       "at": [
+        27,
+        14
+       ]
+      },
+      {
+       "name": "Net Weaver",
+       "sprite": "c9_weaver",
+       "talk": [
+        {
+         "lines": [
+          "Grass makes everything. Cloth, cords, and these fishing nets.",
+          "We use no metal at all on this island. We never needed it."
+         ]
+        }
+       ],
+       "id": "weaver",
+       "at": [
+        27,
+        19
+       ]
+      },
+      {
+       "name": "Warrior",
+       "sprite": "c9_warrior",
+       "talk": [
+        {
+         "lines": [
+          "The island is split into kingdoms, and the kingdoms are always at war.",
+          "Our ancestors came here in great war canoes. They brought pigs too. The pigs did not ask permission."
+         ]
+        }
+       ],
+       "id": "warrior",
+       "at": [
+        14,
+        19
+       ]
+      },
+      {
+       "name": "Old Voyager",
+       "sprite": "c9_voyager",
+       "talk": [
+        {
+         "lines": [
+          "Our people came from the islands to the south, Tahiti and the Society Islands, long ago. Before the seventh century.",
+          "Canoes still cross now and then. But fewer every year. One day, I think, they will stop coming."
+         ],
+         "if": [
+          "!voy_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "voy_met"
+          ],
+          "note": "Hawaii kept contact with the Society Islands until about 1300 or 1400. From then until European explorers came in 1778, it was cut off even from Polynesia."
+         }
+        },
+        {
+         "lines": [
+          "The sea is wide. It is easy to be forgotten out here."
+         ]
+        }
+       ],
+       "id": "voyager",
+       "at": [
+        30,
+        23
+       ]
+      },
+      {
+       "name": "Maori Carver",
+       "sprite": "c9_maori",
+       "talk": [
+        {
+         "lines": [
+          "Greetings. I fell through this crack from the two big islands far to the southwest. Today they are called New Zealand.",
+          "Our ancestors sailed there by canoe, perhaps in the eighth century. It is colder and harsher than these islands.",
+          "So we carve. Our art is the finest in all Polynesia, if I say so myself."
+         ],
+         "if": [
+          "!maori_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "maori_met"
+          ],
+          "note": "The Maori settled New Zealand perhaps as early as the eighth century. They adapted to a colder land and made the most elaborate art in Polynesia."
+         }
+        },
+        {
+         "lines": [
+          "Our war leaders and priests hold great power. One day there will be 200,000 of us."
+         ]
+        }
+       ],
+       "id": "maori",
+       "at": [
+        4,
+        18
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}
