@@ -832,16 +832,6 @@ const BACKDROPS = {
     for (let i = 0; i < 46; i++) { const x = 6 + i * 8.5 + hash(i, 7) * 4, y = 176 + hash(i, 8) * 10; E('#0e0c14', x, y, 3, 3); R('#0e0c14', x - 3, y + 2, 7, 14); }
     for (const x of [70, 170, 300]) { R('#3a2418', x, 138, 2, 44); R('#a8242a', x + 2, 138, 34, 14); R('#c8443a', x + 2, 138, 34, 3); R('#7a1a1e', x + 2, 150, 34, 2); }
   },
-  // Edo Bay at dusk: the black ships and the hills behind
-  ships(p) {
-    const { R, A, E } = p;
-    sky(p, '#2a2f55', '#d88a6a', 60);
-    E('#ffb070', 320, 56, 20, 10, 0.6);
-    for (let x = 0; x < BG_W; x++) { const top = 44 + Math.round(Math.sin(x / 47) * 7 + Math.sin(x / 13) * 2); R('#2a2a44', x, top, 1, 62 - top); }
-    for (let y = 60; y < BG_H; y++) R(mixc('#3a4a6a', '#141a30', (y - 60) / 158), 0, y, BG_W, 1);
-    shipShape(p, 80, 64, 1, '#0e0c14'); shipShape(p, 250, 66, 1, '#0e0c14');
-    for (let i = 0; i < 90; i++) A('#ffd58a', 0.16, Math.floor(hash(i, 1) * BG_W), 62 + Math.floor(hash(i, 2) * 150), 5 + Math.floor(hash(i, 3) * 12), 1);
-  },
   // Meiji Tokyo: tiled roofs, a red sun, a train on a bridge
   meiji(p) {
     const { R, A, E } = p;
