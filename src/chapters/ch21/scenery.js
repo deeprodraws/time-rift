@@ -417,7 +417,7 @@ export function buildScene(S, id, area) {
   const st = S.c21;
   for (const o of st.fx || []) o.destroy();
   for (const t of st.timers || []) t.remove();
-  Object.assign(st, { fx: [], timers: [], far: [], flakes: [] });
+  Object.assign(st, { fx: [], timers: [], far: [], flakes: [], occ: [], hang: [] });
   const place = PLACES[id];
   if (!place) return k => k;
   paintProps(S);
@@ -466,13 +466,22 @@ export function buildScene(S, id, area) {
     }
   };
   const stand = (k, x, y) => { const img = S.add.image(x * TILE + 8, y * TILE + 16, k).setOrigin(0.5, 1); S.layer.add(img); return img; };
-  for (const [k, x, y] of props) {
+  // Border trees stand back from the path, and below a way in or out they
+  // give way to low rocks, so nobody arrives hidden behind one.
+  const cols = grid[0].length;
+  const belowExit = (x, y) => [1, 2, 3, 4].some(d => (area.exits || {})[(area.map[y - d] || '')[x]]);
+  for (let [k, x, y] of props) {
+    const side = x === 0 ? -1 : x === cols - 1 ? 1 : 0;
+    if (side && belowExit(x, y)) k = place.snow ? 'c21_rock_s' : 'c21_rock_g';
     const img = stand(k, x, y);
+    img.x += side * 10;
+    st.occ.push(img);
     if (GLOW[k]) glow(img.x, img.y - GLOW[k][1], GLOW[k][2]);
     if (/cherry|bamboo/.test(k)) S.tweens.add({ targets: img, angle: { from: -1.2, to: 1.2 }, duration: 1600 + (x % 5) * 220, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
   }
   for (const [x, y] of FLAGS[id] || []) {
     const img = stand(place.snow ? 'c21_flag' : 'c21_banner', x, y).setOrigin(0.1, 1);
+    st.occ.push(img);
     S.tweens.add({ targets: img, scaleX: 0.72, duration: 520 + (x % 4) * 90, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
   }
   for (const [k, x, y, opt] of area.c21.decor || []) {
@@ -504,6 +513,7 @@ function air(S, id, place) {
   }
   const hang = (x, y, key, ox, flip, sway) => {
     const img = keep(S.add.image(x, y, key).setOrigin(ox, 0).setDepth(66).setFlipX(!!flip));
+    st.hang.push(img);
     if (sway) S.tweens.add({ targets: img, angle: { from: -sway, to: sway }, duration: 2600, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
   };
   if (id === 'petersburg') { hang(0, -2, 'c21_girder', 0); hang(-8, 0, 'c21_post', 0); hang(W + 8, 0, 'c21_post', 1, true); }
@@ -515,6 +525,7 @@ function air(S, id, place) {
 export function tickScene(S, time, dt) {
   const st = S.c21, sec = Math.min(dt, 50) / 1000;
   for (const k of st.far || []) k.img.x = Math.round(S.camX * k.drag);
+  seeThrough(S, sec);
   for (const f of st.flakes || []) {
     f.o.x += (f.vx + Math.sin((time + f.vy * 90) / 500) * 10) * sec;
     f.o.y += f.vy * sec;
@@ -522,4 +533,22 @@ export function tickScene(S, time, dt) {
     if (f.o.y > H) { f.o.y = 0; f.o.x = rand(0, W); }
     if (f.o.x > W) f.o.x -= W; else if (f.o.x < 0) f.o.x += W;
   }
+}
+
+// Anything drawn in front of the hero turns see-through while it covers them.
+function seeThrough(S, sec) {
+  const st = S.c21, step = Math.min(1, sec * 12);
+  const fade = (o, x, y, halfW, tall) => {
+    const left = o.x - o.originX * o.displayWidth, top = o.y - o.originY * o.displayHeight;
+    const over = left < x + halfW && left + o.displayWidth > x - halfW && top < y && top + o.displayHeight > y - tall;
+    o.alpha += ((over ? 0.25 : 1) - o.alpha) * step;
+  };
+  // in the world: only what stands lower than the hero is drawn over them
+  for (const o of [...(st.occ || []), ...(st.decor || []).map(d => d.img)]) {
+    if ((o.zy ?? o.y) > S.py) fade(o, S.px, S.py, 8, 28);
+    else o.alpha = 1;
+  }
+  // the hanging foreground, which lives in screen pixels
+  const Z = S.Z;
+  for (const o of st.hang || []) fade(o, (S.px - S.camX) * Z, (S.py - S.camY) * Z, 8 * Z, 28 * Z);
 }
