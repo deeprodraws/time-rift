@@ -1,0 +1,1702 @@
+{
+ "id": "ch1-foundations",
+ "title": "Chapter 1: Foundations of the Human Experience",
+ "boss": {
+  "name": "The Painted Beast",
+  "hp": 1800,
+  "sprite": "ch1_beast"
+ },
+ "vocab": [
+  {
+   "term": "Paleolithic Age",
+   "definition": "The Old Stone Age: crude stone tools and hunting and gathering"
+  },
+  {
+   "term": "Neolithic Age",
+   "definition": "The New Stone Age, when tools became more precise and farming began"
+  },
+  {
+   "term": "Homo sapiens sapiens",
+   "definition": "Our own species of human, which spread over the whole world"
+  },
+  {
+   "term": "Hunting and gathering",
+   "definition": "Getting food by hunting animals and gathering seeds, nuts and berries"
+  },
+  {
+   "term": "Neolithic Revolution",
+   "definition": "The changes in tools and ways of life that led to agriculture"
+  },
+  {
+   "term": "Agriculture",
+   "definition": "Regular planting of grain and other crops, plus domesticated animals"
+  },
+  {
+   "term": "Domestication",
+   "definition": "Taming animals like sheep, pigs and goats to raise for food and work"
+  },
+  {
+   "term": "Nomadic herding",
+   "definition": "A way of life moving herds of horses, cattle or camels from place to place"
+  },
+  {
+   "term": "Surplus",
+   "definition": "Extra food beyond what people need right away, which can be stored"
+  },
+  {
+   "term": "Patriarchy",
+   "definition": "A system in which women are treated as inferior and men hold authority"
+  },
+  {
+   "term": "Civilization",
+   "definition": "A complex society with cities, a government, trade and usually writing"
+  },
+  {
+   "term": "Civilis",
+   "definition": "Latin word meaning of the citizens, the root of the word civilization"
+  },
+  {
+   "term": "Barbarians",
+   "definition": "What the Greeks called all outsiders who did not share their culture"
+  },
+  {
+   "term": "Mesopotamia",
+   "definition": "The land between the Tigris and Euphrates rivers, in present-day Iraq"
+  },
+  {
+   "term": "Cuneiform",
+   "definition": "Writing made by pressing a wedge-shaped stylus into clay tablets"
+  },
+  {
+   "term": "Bronze",
+   "definition": "A mix of tin and copper used for tools and weapons"
+  },
+  {
+   "term": "Code of Hammurabi",
+   "definition": "Babylonian laws carved on a stone slab, setting crimes and punishments"
+  },
+  {
+   "term": "Polytheism",
+   "definition": "Belief in many gods and goddesses"
+  },
+  {
+   "term": "Bureaucracy",
+   "definition": "Officials who keep records and staff courts and tax collection"
+  },
+  {
+   "term": "Irrigation",
+   "definition": "Canals and ditches that bring river water to farm fields"
+  },
+  {
+   "term": "Potter's wheel",
+   "definition": "A spinning tool for shaping clay pots that store farm products"
+  },
+  {
+   "term": "Peasant villages",
+   "definition": "Farming communities that were centers of local governance"
+  },
+  {
+   "term": "The week",
+   "definition": "A cycle of days giving rest from work, worship and a market day"
+  }
+ ],
+ "timeline": [
+  {
+   "event": "First human species appears",
+   "year": -2500000
+  },
+  {
+   "event": "Humans spread to Asia and Europe",
+   "year": -600000
+  },
+  {
+   "event": "Homo sapiens begins migrating",
+   "year": -300000
+  },
+  {
+   "event": "Humans develop elaborate speech",
+   "year": -100000
+  },
+  {
+   "event": "People cross land bridge to Alaska",
+   "year": -25000
+  },
+  {
+   "event": "Lascaux cave paintings are made",
+   "year": -12500
+  },
+  {
+   "event": "Farming begins near the Black Sea",
+   "year": -9000
+  },
+  {
+   "event": "Rice farming in southern China",
+   "year": -7000
+  },
+  {
+   "event": "Potter's wheel is introduced",
+   "year": -6000
+  },
+  {
+   "event": "Corn farming in Central America",
+   "year": -5000
+  },
+  {
+   "event": "Bronze and the wheel come into use",
+   "year": -4000
+  },
+  {
+   "event": "Cuneiform writing begins",
+   "year": -3500
+  },
+  {
+   "event": "Ptah Hotep writes on patriarchy",
+   "year": -2000
+  },
+  {
+   "event": "Hammurabi rules Babylon",
+   "year": -1792
+  },
+  {
+   "event": "Civilization in Central America",
+   "year": -1500
+  },
+  {
+   "event": "China is at most 12 percent urban",
+   "year": 1200
+  },
+  {
+   "event": "Hammurabi's code found in Iran",
+   "year": 1901
+  }
+ ],
+ "regions": [
+  {
+   "term": "Where humans first evolved",
+   "region": "Africa"
+  },
+  {
+   "term": "Ethiopian civilization",
+   "region": "Africa"
+  },
+  {
+   "term": "Nile River civilization",
+   "region": "Africa"
+  },
+  {
+   "term": "Farming near the Black Sea",
+   "region": "Middle East"
+  },
+  {
+   "term": "Jericho, an early town",
+   "region": "Middle East"
+  },
+  {
+   "term": "Cuneiform writing",
+   "region": "Middle East"
+  },
+  {
+   "term": "Code of Hammurabi",
+   "region": "Middle East"
+  },
+  {
+   "term": "Tigris-Euphrates valley",
+   "region": "Middle East"
+  },
+  {
+   "term": "Lascaux cave paintings",
+   "region": "Europe"
+  },
+  {
+   "term": "Farming spread by migrants",
+   "region": "Europe"
+  },
+  {
+   "term": "Greeks naming barbarians",
+   "region": "Europe"
+  },
+  {
+   "term": "Rice farming",
+   "region": "East Asia"
+  },
+  {
+   "term": "Northern China cities",
+   "region": "East Asia"
+  },
+  {
+   "term": "At most 12 percent urban",
+   "region": "East Asia"
+  },
+  {
+   "term": "Pecos River fire kits",
+   "region": "Americas"
+  },
+  {
+   "term": "Corn farming",
+   "region": "Americas"
+  },
+  {
+   "term": "Coastal route to Chile",
+   "region": "Americas"
+  },
+  {
+   "term": "Indus Valley civilization",
+   "region": "South Asia"
+  },
+  {
+   "term": "Hinduism takes form",
+   "region": "South Asia"
+  }
+ ],
+ "causeEffect": [
+  {
+   "cause": "A region reaches the number of people it can feed",
+   "effect": "Some people move on into new areas, and migration spreads humans"
+  },
+  {
+   "cause": "Fire is used for cooking",
+   "effect": "Early humans can eat a wider variety of foods, especially animal protein"
+  },
+  {
+   "cause": "Hunting and gathering needs a lot of space",
+   "effect": "People are widely scattered across the land in small bands"
+  },
+  {
+   "cause": "Groups live far apart for thousands of years",
+   "effect": "Each region develops its own languages, values and habits"
+  },
+  {
+   "cause": "People bake bread from gathered grains",
+   "effect": "They may have looked for ways to get more grains like barley and wheat"
+  },
+  {
+   "cause": "Agriculture produces a much larger food supply",
+   "effect": "Larger populations grow, with a bit of surplus for other activities"
+  },
+  {
+   "cause": "Farmers settle in crowded villages",
+   "effect": "Contagious diseases spread more easily"
+  },
+  {
+   "cause": "Farmers store surplus food",
+   "effect": "Raiders are attracted and war becomes more common"
+  },
+  {
+   "cause": "Farming demands harder work",
+   "effect": "Farming societies imagine a golden age in the past, free from labor"
+  },
+  {
+   "cause": "Powerful people gather large landholdings",
+   "effect": "Inequality becomes a lasting part of the human condition"
+  },
+  {
+   "cause": "Birth rates rise and men oversee grain growing",
+   "effect": "Women are more often confined to household activities"
+  },
+  {
+   "cause": "Agriculture has many drawbacks",
+   "effect": "Some groups resist it and agriculture spreads slowly"
+  },
+  {
+   "cause": "Farming regions have more people than their neighbors",
+   "effect": "Agriculture spreads by migration, size and force"
+  },
+  {
+   "cause": "Families need children to help with the work",
+   "effect": "Birth rates rise to an average of seven to eight children"
+  },
+  {
+   "cause": "Hard work leaves little rest",
+   "effect": "Agricultural societies introduce the idea of the week"
+  },
+  {
+   "cause": "Villages need a few outside goods like salt",
+   "effect": "Almost all farming societies develop some trade"
+  },
+  {
+   "cause": "Irrigation in the Tigris-Euphrates grows complex",
+   "effect": "Villages must coordinate and define property rights more clearly"
+  },
+  {
+   "cause": "Cities grow too big to feed themselves",
+   "effect": "Trade grows, and merchants and craftspeople become important"
+  },
+  {
+   "cause": "Governments and merchants need to keep records",
+   "effect": "Writing develops, beginning with cuneiform"
+  },
+  {
+   "cause": "Writing lets knowledge be stored",
+   "effect": "Knowledge accumulates and mathematics and astronomy improve"
+  },
+  {
+   "cause": "Writing takes years to master",
+   "effect": "Students face strict discipline, like whipping or public cages"
+  },
+  {
+   "cause": "Egypt expands south along the Nile",
+   "effect": "The first government in Ethiopia is stimulated"
+  },
+  {
+   "cause": "A society gains a surplus of food",
+   "effect": "It supports priests, religious buildings and new inventions"
+  },
+  {
+   "cause": "Hunters and gatherers see signs of trouble",
+   "effect": "They usually just move away instead of fighting"
+  }
+ ],
+ "world": {
+  "name": "Foundations of the Human Experience",
+  "scene": "Ch1World",
+  "start": "shelter",
+  "shardsNeeded": 16,
+  "gateAt": "the deep chamber of Lascaux",
+  "zoom": 1.5,
+  "intro": "A rift in time has torn open at the very start of the human story. Help the people of each age, gather 16 time shards, and close the rift. Press J at any time for your journal.",
+  "quests": [
+   {
+    "id": "band",
+    "title": "The Band at the Rock Shelter",
+    "steps": [
+     {
+      "text": "Speak with the elder by the hearth",
+      "done": "elder_met",
+      "where": [
+       {
+        "area": "shelter",
+        "npc": "Elder"
+       }
+      ]
+     },
+     {
+      "text": "Help the firekeeper make fire",
+      "done": "fire_thanks",
+      "where": [
+       {
+        "area": "shelter",
+        "npc": "Firekeeper"
+       }
+      ]
+     },
+     {
+      "text": "Bring the gatherer her three baskets",
+      "done": "gather_done",
+      "where": [
+       {
+        "area": "shelter",
+        "kind": "basket",
+        "if": [
+         "gather_start"
+        ],
+        "until": "baskets>=3"
+       },
+       {
+        "area": "shelter",
+        "npc": "Gatherer"
+       }
+      ]
+     },
+     {
+      "text": "Use the torch to chase off three wild animals",
+      "done": "hunt_done",
+      "where": [
+       {
+        "area": "shelter",
+        "kind": "prowler",
+        "if": [
+         "torch"
+        ],
+        "until": "scared>=3"
+       },
+       {
+        "area": "shelter",
+        "npc": "Hunter"
+       }
+      ]
+     },
+     {
+      "text": "Talk to the elder about moving on",
+      "done": "migrated",
+      "where": [
+       {
+        "area": "shelter",
+        "npc": "Elder"
+       }
+      ]
+     },
+     {
+      "text": "Take the rift to the east",
+      "done": "painter_met",
+      "where": [
+       {
+        "area": "shelter",
+        "exit": ">"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "cave",
+    "title": "The Painted Cave",
+    "start": "painter_met",
+    "steps": [
+     {
+      "text": "Light all eight lamps in the cave",
+      "done": "lamps>=8",
+      "where": [
+       {
+        "area": "cave",
+        "kind": "lamp"
+       }
+      ]
+     },
+     {
+      "text": "Talk to the cave painter",
+      "done": "painter_done",
+      "where": [
+       {
+        "area": "cave",
+        "npc": "Cave Painter"
+       }
+      ]
+     },
+     {
+      "text": "Follow the rift deeper into the cave",
+      "done": "seen_village",
+      "where": [
+       {
+        "area": "cave",
+        "exit": ">"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "farm",
+    "title": "The First Farmers",
+    "start": "seen_village",
+    "steps": [
+     {
+      "text": "Get seeds from the seed-keeper",
+      "done": "seeds",
+      "where": [
+       {
+        "area": "village",
+        "npc": "Seed-Keeper"
+       }
+      ]
+     },
+     {
+      "text": "Plant and harvest all eight plots",
+      "done": "harvested>=8",
+      "where": [
+       {
+        "area": "village",
+        "kind": "plot"
+       }
+      ]
+     },
+     {
+      "text": "Tell the seed-keeper about the harvest",
+      "done": "seed_done",
+      "where": [
+       {
+        "area": "village",
+        "npc": "Seed-Keeper"
+       }
+      ]
+     },
+     {
+      "text": "Bring the grain to the granary keeper",
+      "done": "granary_full",
+      "where": [
+       {
+        "area": "village",
+        "npc": "Granary Keeper"
+       }
+      ]
+     },
+     {
+      "text": "Catch three raiders before they reach the grain",
+      "done": "raid_done",
+      "where": [
+       {
+        "area": "village",
+        "kind": "raider",
+        "until": "caught>=3"
+       },
+       {
+        "area": "village",
+        "npc": "Granary Keeper"
+       }
+      ]
+     },
+     {
+      "text": "Take the rift east, to the first cities",
+      "done": "seen_city",
+      "where": [
+       {
+        "area": "village",
+        "exit": ">"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "goats",
+    "title": "Goats, Eventually",
+    "start": "goats_start",
+    "steps": [
+     {
+      "text": "Drive four goats into the pen",
+      "done": "goats_done",
+      "where": [
+       {
+        "area": "village",
+        "kind": "goat",
+        "until": "penned>=4"
+       },
+       {
+        "area": "village",
+        "npc": "Herder"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "city",
+    "title": "The First Civilization",
+    "start": "seen_city",
+    "steps": [
+     {
+      "text": "Fix the canal gates for the overseer",
+      "done": "canals_done",
+      "where": [
+       {
+        "area": "city",
+        "npc": "Canal Overseer"
+       }
+      ]
+     },
+     {
+      "text": "Pass the scribe school",
+      "done": "scribe_done",
+      "where": [
+       {
+        "area": "city",
+        "npc": "Scribe Teacher"
+       }
+      ]
+     },
+     {
+      "text": "Help judge cases in Hammurabi's court",
+      "done": "court_done",
+      "where": [
+       {
+        "area": "city",
+        "npc": "Judge"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "court": [
+   {
+    "case": "A judge decides a case, then it turns out he made an error in it. What does the code say?",
+    "answer": "He pays twelve times the fine and is removed from the bench.",
+    "wrong": [
+     "He pays back three times the money he took.",
+     "He is sold for money to replace the ruined corn."
+    ]
+   },
+   {
+    "case": "A storm floods a farmer's field and the grain fails. He owes a debt for a loan. What does the code say?",
+    "answer": "He washes his debt-tablet in water and pays no interest that year.",
+    "wrong": [
+     "He pays twelve times the fine and is removed from the bench.",
+     "The community must replace what he lost."
+    ]
+   },
+   {
+    "case": "A man is too lazy to keep his dam in good condition. It breaks and floods the fields. What does the code say?",
+    "answer": "He is sold for money to replace the corn he ruined.",
+    "wrong": [
+     "He washes his debt-tablet in water that year.",
+     "He pays twelve times the fine and is removed from the bench."
+    ]
+   },
+   {
+    "case": "An agent takes money from a merchant, then denies he ever got it. The merchant proves it. What does the code say?",
+    "answer": "The agent pays the merchant three times the money.",
+    "wrong": [
+     "He is sold for money to replace the ruined corn.",
+     "His eye is put out."
+    ]
+   },
+   {
+    "case": "A man puts out the eye of another man. What does the code say?",
+    "answer": "His own eye shall be put out.",
+    "wrong": [
+     "He pays back three times the sum.",
+     "He washes his debt-tablet in water."
+    ]
+   },
+   {
+    "case": "A robber is never caught. The man he robbed swears to what he lost. What does the code say?",
+    "answer": "The community and its leader replace what was stolen.",
+    "wrong": [
+     "The robbed man pays twelve times the fine.",
+     "He washes his debt-tablet in water."
+    ]
+   }
+  ],
+  "areas": {
+   "shelter": {
+    "name": "Rock Shelter, Pecos River",
+    "sub": "West Texas, about 10,000 years ago",
+    "era": "shelter",
+    "ambient": "dust",
+    "dusk": true,
+    "fireFlag": "fire_lit",
+    "map": [
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "MMMMMMRvvvvvvvvvvvvvvvvvvRMMMMMMMM",
+     "......vvzvvvvvvvvv5vvvmnvv........",
+     ".b....vvvvvvv1vFvvvv3vvvvv.....b..",
+     ".b.AX.vv6vvvvvlvvlvvvvvvvv.AX.Y.Y.",
+     ".............,,,@,............p...",
+     "..ab.K....Y....,..................",
+     "...Y.....K2....,..Y.....4....AX...",
+     "....p..........,..K.K............>",
+     ".....Y......*.....Y......Y*Y...K.>",
+     ".....a.Y............p.Y..Y.....a..",
+     "...........................:::::::",
+     "::::::::::...........::r:::~~~~~~~",
+     "~~~~~~~~~~:rr::::::::~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    ],
+    "scrolls": [
+     "Early versions of the human species first emerged in East Africa. Our own species, homo sapiens sapiens, would long coexist with some of the other species and even intermarry.",
+     "Hunting and gathering groups were small, often just 30 to 40 people. They had contact with neighboring groups, exchanging gifts and intermarrying."
+    ],
+    "exits": {
+     ">": {
+      "to": "cave",
+      "at": "<",
+      "if": [
+       "migrated"
+      ],
+      "rift": true,
+      "locked": "Speak with the elder first. The band has a decision to make.",
+      "travel": "The rift pulls you across the ocean and thousands of years back in time, to a cave in what is now France."
+     }
+    },
+    "items": {
+     "a": {
+      "sprite": "ch1_basket",
+      "if": [
+       "gather_start"
+      ],
+      "name": "Gathered food",
+      "text": "A basket of seeds, nuts and berries. Into the bag it goes.",
+      "do": {
+       "add": {
+        "baskets": 1
+       }
+      }
+     }
+    },
+    "npcs": {
+     "1": {
+      "name": "Firekeeper",
+      "sprite": "ch1_firekeeper",
+      "talk": [
+       {
+        "if": [
+         "!fire_lit"
+        ],
+        "mark": true,
+        "lines": [
+         "The fire went out in the night. Everyone is blaming me. Everyone is correct.",
+         "Here is the kit: a yucca bloom stalk, a fire-starting stick with holes worn into it, and a pile of dried yucca leaves.",
+         "Twirl the stalk between your hands in one of the holes. Smoke, then sparks, then glowing embers. Then the leaves. Do not stop in the middle!"
+        ],
+        "do": {
+         "game": "firedrill"
+        }
+       },
+       {
+        "if": [
+         "fire_lit",
+         "!fire_thanks"
+        ],
+        "mark": true,
+        "lines": [
+         "You did it! Warmth AND dinner. Cooking means we can eat a wider variety of foods, especially meat.",
+         "And the best part: the stalks, sticks and leaves are light. A band on the move can carry fire with it.",
+         "Take this torch. Animals keep their distance from flame."
+        ],
+        "do": {
+         "set": [
+          "fire_thanks",
+          "torch"
+         ],
+         "shards": 1,
+         "note": "About 10,000 years ago, in a rock shelter near the Pecos River in West Texas, a young woman twirled a yucca bloom stalk in a fire-starting stick until smoke, sparks and embers lit a pile of dried yucca leaves. Fire gave warmth and cooking, and the kit was easy for migrating groups to carry."
+        }
+       },
+       {
+        "lines": [
+         "Several of these yucca fire-starter kits have been found across the American Southwest. Some even used a bow to spin the stalk. Show-offs."
+        ]
+       }
+      ]
+     },
+     "2": {
+      "name": "Gatherer",
+      "sprite": "ch1_gatherer",
+      "talk": [
+       {
+        "if": [
+         "!gather_start"
+        ],
+        "mark": true,
+        "lines": [
+         "The hunters get all the stories. We gatherers get all the calories.",
+         "Women here pick the seeds, nuts and berries. Most days that brings in more food than the hunt does.",
+         "I left three baskets out on the scrubland. Bring them back to me?"
+        ],
+        "do": {
+         "set": [
+          "gather_start"
+         ]
+        }
+       },
+       {
+        "if": [
+         "gather_start",
+         "baskets>=3",
+         "!gather_done"
+        ],
+        "mark": true,
+        "lines": [
+         "All three! Do not tell the hunters how easy that was."
+        ],
+        "do": {
+         "set": [
+          "gather_done"
+         ],
+         "shards": 1,
+         "note": "In hunting and gathering bands, women did much of the gathering of seeds, nuts and berries, which often supplied more of the food than hunting did."
+        }
+       },
+       {
+        "if": [
+         "gather_start",
+         "!gather_done"
+        ],
+        "lines": [
+         "Three baskets. One by the west bushes, one near the river, one far to the east."
+        ]
+       },
+       {
+        "lines": [
+         "I know every seed on this land. When it sprouts, where it grows. Somebody should do something with that knowledge someday."
+        ]
+       }
+      ]
+     },
+     "3": {
+      "name": "Toolmaker",
+      "sprite": "ch1_toolmaker",
+      "talk": [
+       {
+        "if": [
+         "!tools_done"
+        ],
+        "mark": true,
+        "lines": [
+         "Apes use tools. A stick here, a rock there. Amateurs.",
+         "Only human beings CONSTRUCT tools. Weapons, utensils, tools to hunt, trap, fish, prepare food and build shelters.",
+         "Prove you have a mind for this. Two questions."
+        ],
+        "quiz": {
+         "kind": "vocab",
+         "count": 2,
+         "win": {
+          "lines": [
+           "A sharp mind. Sharper than this blade, even."
+          ],
+          "do": {
+           "set": [
+            "tools_done"
+           ],
+           "shards": 1,
+           "note": "Early humans selected branches, stones and other objects and crafted them into weapons, utensils and tools. Only human beings construct their tools."
+          }
+         },
+         "lose": {
+          "lines": [
+           "Hm. Your mind needs more chipping. Come back and try again."
+          ]
+         }
+        }
+       },
+       {
+        "lines": [
+         "This scraper took me all morning. It is the finest scraper in the river valley. Possibly the world."
+        ]
+       }
+      ]
+     },
+     "4": {
+      "name": "Hunter",
+      "sprite": "ch1_hunter",
+      "talk": [
+       {
+        "if": [
+         "!torch"
+        ],
+        "mark": true,
+        "lines": [
+         "Animals are circling the camp tonight. Our tools ward off animal and human enemies, but these ones are bold.",
+         "Without fire you are just a snack with legs. Get the fire going first."
+        ]
+       },
+       {
+        "if": [
+         "torch",
+         "scared>=3",
+         "!hunt_done"
+        ],
+        "mark": true,
+        "lines": [
+         "You drove them all off with that torch! The camp can sleep tonight."
+        ],
+        "do": {
+         "set": [
+          "hunt_done"
+         ],
+         "shards": 1,
+         "note": "Hunting and gathering needed a lot of space, so bands of people were widely scattered across the land."
+        }
+       },
+       {
+        "if": [
+         "torch",
+         "!hunt_done"
+        ],
+        "mark": true,
+        "lines": [
+         "You have fire now. Walk at the animals with that torch and they will run. Chase off all three."
+        ]
+       },
+       {
+        "lines": [
+         "The hunt is the center of our lives. Someday someone will paint it on a cave wall, I bet."
+        ]
+       }
+      ]
+     },
+     "5": {
+      "name": "Elder",
+      "sprite": "ch1_elder",
+      "talk": [
+       {
+        "if": [
+         "!elder_met"
+        ],
+        "mark": true,
+        "lines": [
+         "Welcome, traveler. You arrived in a strange flash of blue light. We have decided not to ask.",
+         "We are a band of about 30 to 40 people. That is all this land can feed by hunting and gathering.",
+         "Help the camp. Light the fire, bring back the gathered food, keep the animals away. Then we will talk."
+        ],
+        "do": {
+         "set": [
+          "elder_met"
+         ]
+        }
+       },
+       {
+        "if": [
+         "elder_met",
+         "fire_thanks",
+         "gather_done",
+         "hunt_done",
+         "!migrated"
+        ],
+        "mark": true,
+        "lines": [
+         "There is not enough game and seed here for all of us now. The region has reached its capacity.",
+         "So some of us will move on, as our people always have. It is how humans came to live on every continent.",
+         "Help me trace the long journey of our ancestors, all the way from East Africa."
+        ],
+        "do": {
+         "game": "migration"
+        }
+       },
+       {
+        "if": [
+         "elder_met",
+         "!migrated"
+        ],
+        "lines": [
+         "Light the fire, bring the gatherer her baskets, and help the hunter. Then come back to me."
+        ]
+       },
+       {
+        "lines": [
+         "The rift waits to the east. Go carefully. And bring back a souvenir."
+        ]
+       }
+      ]
+     },
+     "6": {
+      "name": "Kid",
+      "sprite": "ch1_kid",
+      "lines": [
+       "I made a tool! It is a rock. I am calling it Rock.",
+       "Grandma says people walked all the way here from the other side of the world. My feet hurt just hearing it."
+      ],
+      "wander": 2
+     }
+    },
+    "enter": {
+     "set": [
+      "seen_shelter"
+     ]
+    }
+   },
+   "cave": {
+    "name": "Lascaux Cave",
+    "sub": "France, 15,000 to 10,000 BCE",
+    "era": "cave",
+    "dark": true,
+    "indoor": false,
+    "clouds": false,
+    "map": [
+     "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+     "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+     "RRRRRRRRRRRHHRHHRHHRHHRHHRHHRRRRRR",
+     "RRRRRRRRRRvvvvqvvvvvvvqvvvvvRRRRRR",
+     "RRRRRRRRRRv*Kvvvvvv1vvvvvv>vRRRRRR",
+     "RRRRRRRRRRvvvvvvvvvvvvvvvvvvRRRRRR",
+     "RRRRRRRRRRRRRRRRRvqvvRRRvvvvRRRRRR",
+     "RRRRRRRRRRRRRRRRRvvvvRRRvvvvRRRRRR",
+     "RRRRRRRHRHRHRHRHRHvvvRRRvvvvRRRRRR",
+     "RRRRRRvvvvvvqvvvvvvvvRRRvvqvRRRRRR",
+     "RRRRRRvvvvvvvvvwvvvvRRRRvvvvRRRRRR",
+     "RRRRRRvvvvvvvvvvvvvvRRRRvvvvRRRRRR",
+     "RRRRRRvvqvRRRRRRRRRRRHRRHwvHRRHRRR",
+     "RRRRRRvvvvRRRvvvvvvvvvvvvvvvvvvvRR",
+     "RRRRRRvvvvRRRvKv*vvvvvvvvvvvvqvvRR",
+     "RvKKvqvvvvRRRvvvvvvvvvvwvvvKvvGvRR",
+     "Rvvv2vvvvRRRRRRRRRRRvvvvvvvvvvvvRR",
+     "<vv@vvvvvRRRRRRRRRRRRRRRRRRRRRRRRR",
+     "RvvvvvvvvRRRRRRRRRRRRRRRRRRRRRRRRR",
+     "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+    ],
+    "scrolls": [
+     "These cave paintings of animals at Lascaux, France, date from 15,000 to 10,000 BCE. They show the centrality of the hunt in the economy and symbolism of hunting and gathering peoples.",
+     "At some point, maybe 100,000 years ago, humans gained the ability to make a wide variety of spoken sounds. Speech gave groups new ways to share what they knew."
+    ],
+    "exits": {
+     "<": {
+      "to": "shelter",
+      "at": ">",
+      "travel": "The rift carries you back to the rock shelter by the Pecos River."
+     },
+     ">": {
+      "to": "village",
+      "at": "<",
+      "if": [
+       "painter_done"
+      ],
+      "rift": true,
+      "step": [
+       -1,
+       0
+      ],
+      "locked": "The painter wants a word before you go deeper.",
+      "travel": "Through a crack of blue light you step out into sunlight. Thousands of years have passed. People have started to farm."
+     }
+    },
+    "npcs": {
+     "1": {
+      "name": "Cave Painter",
+      "sprite": "ch1_painter",
+      "talk": [
+       {
+        "if": [
+         "!painter_met"
+        ],
+        "mark": true,
+        "lines": [
+         "Shh. Do you hear it? The rock is humming. Blue light leaks out of the deepest chamber.",
+         "Something is tearing at my paintings. Light the wall lamps so we can see what is happening."
+        ],
+        "do": {
+         "set": [
+          "painter_met"
+         ]
+        }
+       },
+       {
+        "if": [
+         "painter_met",
+         "lamps>=8",
+         "!painter_done"
+        ],
+        "mark": true,
+        "lines": [
+         "Look at them, all lit up. Animals of the hunt, painted in red and black.",
+         "The hunt is everything to us. Food, clothing, stories. So we paint it.",
+         "One of my animals is missing from the wall. It went into the blue light. Tell me what you know of time, traveler."
+        ],
+        "quiz": {
+         "kind": "timeline",
+         "count": 2,
+         "win": {
+          "lines": [
+           "You understand time better than I do. Go after my animal. But first, gather strength from other ages."
+          ],
+          "do": {
+           "set": [
+            "painter_done"
+           ],
+           "shards": 1,
+           "note": "The Lascaux paintings show the centrality of the hunt in the economy and symbolism of hunting and gathering peoples."
+          }
+         },
+         "lose": {
+          "lines": [
+           "That is not the order of things. Think again and come back."
+          ]
+         }
+        }
+       },
+       {
+        "if": [
+         "painter_met",
+         "!painter_done"
+        ],
+        "lines": [
+         "Light all eight lamps. Your torch can do it. Walk close and press SPACE."
+        ]
+       },
+       {
+        "lines": [
+         "If you see a big red animal with my brushwork on it, that one is mine. Please do not hurt it too much."
+        ]
+       }
+      ]
+     },
+     "2": {
+      "name": "Apprentice",
+      "sprite": "ch1_kid2",
+      "lines": [
+       "I mix the red paint from crushed earth. I am not allowed to paint the animals yet. I paint the walls. Beige.",
+       "Someday people will come from all over just to look at these. That is what I tell myself."
+      ]
+     }
+    }
+   },
+   "village": {
+    "name": "The First Village",
+    "sub": "Near the Black Sea, the Neolithic Revolution",
+    "era": "farm",
+    "ambient": "leaves",
+    "birds": null,
+    "map": [
+     "~~~:O<TOOTOOTOOTOOTOOTOOTOOTOOTOOT",
+     "~~~:O.OOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+     "~~~:......................WWWWWWW.",
+     "~~~:.....O....^^^...^^^...W.....W.",
+     "~~~:......6.,.#D#...#D#...W.....W.",
+     "~~~:........,z..........J.W.....W.",
+     "~~~~:.O.1...,.........4...WW...WW.",
+     "~~~~:...O...,.....o............*..",
+     "~~~~r.......,............^^^...t..",
+     "~~~~:.......@....3.......#D#.2....",
+     "~~~~r.......,....................>",
+     "~~~~:..,,,,,,,,,,,,..............>",
+     "~~~~:..ffffffffffff...........t...",
+     "~~~:...fuffuffuffuf..e..5.........",
+     "~~~:...ffffffffffff...............",
+     "~~~:...ffffffffffff...O.b.........",
+     "~~~:...fuffuffuffuf..O.........t..",
+     "~~~:...ffffffffffff...t...b.......",
+     "~~~:..*..............b..O......O..",
+     "~~~:.............................."
+    ],
+    "scrolls": [
+     "By about 9000 BCE, initially around the Black Sea in the Northern Middle East, some groups began to replace hunting and gathering with agriculture: regular planting of grain and other crops, plus domesticated animals.",
+     "Agriculture spread from the Northern Middle East to the Indian subcontinent, Northern Africa and Southern Europe. It began separately in Southern China, around rice, and in Central America, around corn."
+    ],
+    "exits": {
+     "<": {
+      "to": "cave",
+      "at": ">",
+      "travel": "Back through the blue crack, into the painted dark of Lascaux."
+     },
+     ">": {
+      "to": "city",
+      "at": "<",
+      "if": [
+       "raid_done"
+      ],
+      "rift": true,
+      "locked": "The village needs your help before you go. Ask around.",
+      "travel": "The rift leaps forward again. Bronze tools, wheeled carts, canals of river water. Welcome to Mesopotamia, around 3500 BCE."
+     }
+    },
+    "props": {
+     "e": {
+      "sprite": "ch1_granary",
+      "solid": true,
+      "alt": {
+       "if": [
+        "granary_full"
+       ],
+       "sprite": "ch1_granary_1"
+      }
+     }
+    },
+    "npcs": {
+     "1": {
+      "name": "Seed-Keeper",
+      "sprite": "ch1_seedkeeper",
+      "talk": [
+       {
+        "if": [
+         "!seeds"
+        ],
+        "mark": true,
+        "lines": [
+         "For generations my family gathered wild grain. We even baked bread from it.",
+         "Then we noticed: drop the seeds in good earth, and the grain comes back right where you want it.",
+         "Women likely made the first farming discoveries. We understood seeds and grains best. Take this pouch and plant the eight plots in the field."
+        ],
+        "do": {
+         "set": [
+          "seeds"
+         ]
+        }
+       },
+       {
+        "if": [
+         "seeds",
+         "harvested>=8",
+         "!seed_done"
+        ],
+        "mark": true,
+        "lines": [
+         "Look at that harvest! Bring the grain to the granary keeper. Grain you do not eat today is called a surplus."
+        ],
+        "do": {
+         "set": [
+          "seed_done"
+         ],
+         "shards": 1,
+         "note": "Agriculture was probably first introduced by women, who had the greatest understanding of seeds and grains. In some places people baked bread from gathered grains thousands of years before agriculture."
+        }
+       },
+       {
+        "if": [
+         "seeds",
+         "!seed_done"
+        ],
+        "lines": [
+         "Walk up to each plot and press SPACE to plant. Come back when it ripens and press SPACE to harvest."
+        ]
+       },
+       {
+        "lines": [
+         "Barley, wheat, more barley. I dream about barley."
+        ]
+       }
+      ]
+     },
+     "2": {
+      "name": "Herder",
+      "sprite": "ch1_herder",
+      "talk": [
+       {
+        "if": [
+         "!goats_start"
+        ],
+        "mark": true,
+        "lines": [
+         "We are taming goats. Well, I am taming goats. The goats have not agreed yet.",
+         "Four of them got out. Walk behind them to drive them north, back through the gap in the pen."
+        ],
+        "do": {
+         "set": [
+          "goats_start"
+         ]
+        }
+       },
+       {
+        "if": [
+         "goats_start",
+         "penned>=4",
+         "!goats_done"
+        ],
+        "mark": true,
+        "lines": [
+         "All four! Domestic animals mean milk, meat and wool without a hunt. Sheep, pigs and goats were all domesticated."
+        ],
+        "do": {
+         "set": [
+          "goats_done"
+         ],
+         "shards": 1,
+         "note": "With agriculture came the domestication of animals like sheep, pigs and goats. Elsewhere a nomadic herding economy based on horses, cattle and camels developed."
+        }
+       },
+       {
+        "if": [
+         "goats_start",
+         "!goats_done"
+        ],
+        "lines": [
+         "They run from you. So walk around them and push them toward the pen. Like a very slow, very smelly game."
+        ]
+       },
+       {
+        "lines": [
+         "That one is called Barley. They are all called Barley. It saves time."
+        ]
+       }
+      ]
+     },
+     "3": {
+      "name": "Hunter Who Refuses",
+      "sprite": "ch1_skeptic",
+      "talk": [
+       {
+        "if": [
+         "!skeptic_done"
+        ],
+        "mark": true,
+        "lines": [
+         "Farming? No thanks. You people work from dawn to dark. We hunters used to sit around the fire and chat.",
+         "Crowded villages bring disease. Stored grain brings raiders. And look who owns the big fields now.",
+         "Think farming is so great? Answer me this."
+        ],
+        "quiz": {
+         "kind": "cause",
+         "count": 2,
+         "win": {
+          "lines": [
+           "Fine. You know the costs. I still say there was a golden age when nobody had to plough."
+          ],
+          "do": {
+           "set": [
+            "skeptic_done"
+           ],
+           "shards": 1,
+           "note": "Agriculture had drawbacks: more contagious disease in settled villages, more war, harder work, greater inequality, and a bigger gap between men and women. Many farming societies imagined a golden age in the past."
+          }
+         },
+         "lose": {
+          "lines": [
+           "Ha! You do not even know what farming costs. Come back when you do."
+          ]
+         }
+        }
+       },
+       {
+        "lines": [
+         "When things got bad, we hunters just moved away. Try moving a field."
+        ]
+       }
+      ]
+     },
+     "4": {
+      "name": "Potter",
+      "sprite": "ch1_potter",
+      "lines": [
+       "I build pots by rolling coils of clay. Slow work. Someday there will be a spinning wheel for this. Around 6000 BCE, I am told.",
+       "Pots store the harvest. More harvest, more pots. More pots, more potters. I have job security."
+      ]
+     },
+     "5": {
+      "name": "Granary Keeper",
+      "sprite": "ch1_keeper",
+      "talk": [
+       {
+        "if": [
+         "seed_done",
+         "!granary_full"
+        ],
+        "mark": true,
+        "lines": [
+         "Grain for the granary? Wonderful. A full granary means we eat through the winter.",
+         "It also means everyone for miles now knows we have a full granary. Hmm."
+        ],
+        "do": {
+         "set": [
+          "granary_full",
+          "raid_on"
+         ]
+        }
+       },
+       {
+        "if": [
+         "raid_on",
+         "caught>=3",
+         "!raid_done"
+        ],
+        "mark": true,
+        "lines": [
+         "You chased off the raiders! But they will be back. Surplus attracts raiders. Now some farmers want walls, and more land."
+        ],
+        "do": {
+         "set": [
+          "raid_done"
+         ],
+         "shards": 1,
+         "note": "Settled farmers stored surplus food, and that surplus could attract raiders. Agriculture encouraged more war, and some farming people became greedy for more land."
+        }
+       },
+       {
+        "if": [
+         "raid_on",
+         "!raid_done"
+        ],
+        "mark": true,
+        "lines": [
+         "RAIDERS! They are going for the grain! Catch all three before they reach it!"
+        ]
+       },
+       {
+        "if": [
+         "!seed_done"
+        ],
+        "lines": [
+         "The granary is empty. Talk to the seed-keeper about getting a crop in."
+        ]
+       },
+       {
+        "lines": [
+         "With a surplus, people can build bigger temples and support new inventions. Or just eat. I vote eat."
+        ]
+       }
+      ]
+     },
+     "6": {
+      "name": "Baker",
+      "sprite": "ch1_baker",
+      "lines": [
+       "People were baking bread from wild grain thousands of years before farming. Then they wanted MORE bread. And here we are.",
+       "Now I bake bread every day. The week has a rest day though. Every farming society invented the week. Rest is important. Bread is more important."
+      ],
+      "wander": 1
+     }
+    },
+    "enter": {
+     "set": [
+      "seen_village"
+     ]
+    }
+   },
+   "city": {
+    "name": "City Between the Rivers",
+    "sub": "Mesopotamia, the Tigris-Euphrates valley",
+    "era": "city",
+    "ambient": "dust",
+    "map": [
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "::::::::::::::::::::::::::::::::::",
+     "....h.....h...E......Q._.^^^^^...*",
+     "..*.h.....h...E.^^^^..._.#####^^^^",
+     "....h.....h.w.E.#D##..._.##D###D##",
+     "....h.....h...E........_..........",
+     "....h..1..h...E.7..NN.._...5...w..",
+     "....h.....h...E......4._..........",
+     ".hhhhhhhhhhhh.,______________3____",
+     ".ggghgggg.hgg.,____@______________",
+     ".ggghgggg.hgg.E........_..N.....o.",
+     "<ggghgggg.hgg.E.....J.._..........",
+     "<ggghgggg.hgg.E.^^^^..._...^^^^...",
+     ".ggghgggg.hgg.E.#D##..._...#D##.6.",
+     ".ggghgggg.hgg.E...2...._w.........",
+     ".ggghgggg.hgg.E..Q....._.......Q..",
+     ".ggghgggg.hgg.E.......*_..........",
+     ".................................}",
+     ".................................."
+    ],
+    "scrolls": [
+     "Around 4000 BCE inventions accumulated: bronze, a tin and copper alloy, for tools and weapons, the wheel for carts, and better ways of using horses.",
+     "Civilizations had larger cities, which could not feed themselves. So they depended on trade. Professional merchants and urban craftspeople became more important.",
+     "All the early civilizations remained agricultural. Most people were still farmers, living in peasant villages."
+    ],
+    "exits": {
+     "<": {
+      "to": "village",
+      "at": ">",
+      "travel": "The rift slides back thousands of years, to the first village."
+     },
+     "}": {
+      "to": "cave",
+      "at": "G",
+      "if": [
+       "shards>=16"
+      ],
+      "name": "The rift",
+      "rift": true,
+      "locked": "A crack of blue light. It will open when you hold 16 time shards.",
+      "travel": "The rift snaps open. The Painted Beast has broken free of the Lascaux wall. You fall straight into its chamber."
+     }
+    },
+    "npcs": {
+     "1": {
+      "name": "Canal Overseer",
+      "sprite": "ch1_overseer",
+      "talk": [
+       {
+        "if": [
+         "!canals_done"
+        ],
+        "mark": true,
+        "lines": [
+         "Five villages share these canals. Each one wants water first. Nobody wants a flooded house.",
+         "That is why irrigation needs coordination among villages and clear rules about whose land is whose.",
+         "Set the gates so every field gets water and no house floods."
+        ],
+        "do": {
+         "game": "canals"
+        }
+       },
+       {
+        "lines": [
+         "Hammurabi's law says: if you are too lazy to keep your dam in good condition and it breaks, you pay for the ruined crops. I love that law."
+        ]
+       }
+      ]
+     },
+     "2": {
+      "name": "Scribe Teacher",
+      "sprite": "ch1_teacher",
+      "talk": [
+       {
+        "if": [
+         "!scribe_done"
+        ],
+        "mark": true,
+        "lines": [
+         "Another student? Sit. We write cuneiform: wedge marks pressed into wet clay with a stylus.",
+         "Writing takes years to master. Lazy students get the whip. Or the cage in the square, so everyone can laugh.",
+         "Copy my marks exactly. Watch the tablet."
+        ],
+        "do": {
+         "game": "cuneiform"
+        }
+       },
+       {
+        "lines": [
+         "Because of writing, knowledge piles up instead of being forgotten. Mathematics. Astronomy. Tax records. Mostly tax records."
+        ]
+       }
+      ]
+     },
+     "3": {
+      "name": "Judge",
+      "sprite": "ch1_judge",
+      "talk": [
+       {
+        "if": [
+         "!court_done"
+        ],
+        "mark": true,
+        "lines": [
+         "This is a court of King Hammurabi of Babylon. He united Mesopotamia and set down a code of laws.",
+         "The code is carved on a great stone slab. Help me rule on today's cases. Pick what the code actually says."
+        ],
+        "quiz": {
+         "kind": "court",
+         "count": 3,
+         "win": {
+          "lines": [
+           "Spoken like a true judge of Babylon. Just do not make a mistake, or you pay twelve times the fine."
+          ],
+          "do": {
+           "set": [
+            "court_done"
+           ],
+           "shards": 1,
+           "note": "Hammurabi, king of Babylon, united Mesopotamia and issued a code of law carved on a stone slab, which was found in Iran in 1901 CE. Its punishments often depended on social class."
+          }
+         },
+         "lose": {
+          "lines": [
+           "No, no. The code is the code. Study it and come back."
+          ]
+         }
+        }
+       },
+       {
+        "lines": [
+         "Strict rules, harsh punishments. The idea is that everyone knows the law. Even if they do not like it."
+        ]
+       }
+      ]
+     },
+     "4": {
+      "name": "Merchant",
+      "sprite": "ch1_merchant",
+      "talk": [
+       {
+        "if": [
+         "!merchant_done"
+        ],
+        "mark": true,
+        "lines": [
+         "A city cannot feed itself, friend. So it trades. Grain in, tools and cloth out. I am the middle. The very profitable middle.",
+         "People are suspicious of merchants. Rude. Let us see if you know the wider world."
+        ],
+        "quiz": {
+         "kind": "region",
+         "count": 2,
+         "win": {
+          "lines": [
+           "You know your way around the world. Want a job?"
+          ],
+          "do": {
+           "set": [
+            "merchant_done"
+           ],
+           "shards": 1,
+           "note": "Villages made most of what they needed, but a few products from outside, like salt, were welcome. Almost all early agricultural societies developed some trade, often surprisingly far-reaching."
+          }
+         },
+         "lose": {
+          "lines": [
+           "You would get lost on the way to the market. Come back later."
+          ]
+         }
+        }
+       },
+       {
+        "lines": [
+         "Writing helps me keep records and send messages over long distances. Also to prove you owe me money."
+        ]
+       }
+      ]
+     },
+     "5": {
+      "name": "Priest",
+      "sprite": "ch1_priest",
+      "talk": [
+       {
+        "if": [
+         "!priest_done"
+        ],
+        "mark": true,
+        "lines": [
+         "We honor many gods and goddesses here. Gods of planting, gods of creation, and festivals for the harvest.",
+         "A surplus of grain lets the city support priests like me. And a temple like this one. You are welcome."
+        ],
+        "quiz": {
+         "kind": "vocab",
+         "count": 2,
+         "win": {
+          "lines": [
+           "The gods are pleased. Mostly."
+          ],
+          "do": {
+           "set": [
+            "priest_done"
+           ],
+           "shards": 1,
+           "note": "Most agricultural societies kept a polytheistic religion, with gods and goddesses of planting and creation, harvest rituals and, with some surplus, a more formal priesthood."
+          }
+         },
+         "lose": {
+          "lines": [
+           "The gods are not pleased. Try again later."
+          ]
+         }
+        }
+       },
+       {
+        "lines": [
+         "Every farming society made a week, so people get rest, worship and a market day. Not always seven days, though."
+        ]
+       }
+      ]
+     },
+     "6": {
+      "name": "Bronze Smith",
+      "sprite": "ch1_smith",
+      "talk": [
+       {
+        "if": [
+         "!smith_done"
+        ],
+        "mark": true,
+        "lines": [
+         "Tin plus copper. Melt them together and you get bronze. Harder than copper, better tools, better weapons.",
+         "Do you know what came before what? Bronze is new. Let us test you."
+        ],
+        "quiz": {
+         "kind": "timeline",
+         "count": 2,
+         "win": {
+          "lines": [
+           "Good. You know your ages."
+          ],
+          "do": {
+           "set": [
+            "smith_done"
+           ],
+           "shards": 1,
+           "note": "Bronze, the wheel for carts, better use of horses and more sophisticated irrigation all came around 4000 BCE, just before the first civilizations."
+          }
+         },
+         "lose": {
+          "lines": [
+           "Wrong order. Go cool off and try again."
+          ]
+         }
+        }
+       },
+       {
+        "lines": [
+         "The wheel is a fine invention. I put my cart on it. Now my cart rolls. My back thanks the wheel."
+        ]
+       }
+      ]
+     },
+     "7": {
+      "name": "Sulking Student",
+      "sprite": "ch1_student",
+      "lines": [
+       "I spent all morning in the cage. Everyone threw date pits at me. All because I mixed up two wedges.",
+       "Only some children, mostly boys, go to scribe school. Lucky me."
+      ]
+     }
+    },
+    "enter": {
+     "set": [
+      "seen_city"
+     ]
+    }
+   }
+  }
+ }
+}

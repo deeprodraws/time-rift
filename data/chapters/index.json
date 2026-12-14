@@ -1,6 +1,12 @@
 {
   "chapters": [
     {
+      "id": "ch1-foundations",
+      "title": "Chapter 1: Foundations of the Human Experience",
+      "subtitle": "Early humans, farming, first civilizations",
+      "file": "ch1-foundations.json"
+    },
+    {
       "id": "ch15-muslim-empires",
       "title": "Chapter 15: The Muslim Empires",
       "subtitle": "Ottomans, Safavids, Mughals",

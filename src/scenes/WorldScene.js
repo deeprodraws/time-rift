@@ -23,6 +23,7 @@ import { txt, button, burst, floatText } from '../core/ui.js';
 import { DialogBox } from '../core/dialog.js';
 import { paintMap, tilesFor, TILE } from '../core/tiles.js';
 import { music } from '../core/music.js';
+import { dirOf, heroFrame, sheetFor, DIR_SOUTH } from '../core/heroanim.js';
 import { sfx } from '../core/sfx.js';
 import { loadSave, storeSave, clearSave } from '../core/save.js';
 import { QuestionDeck } from '../data/QuestionDeck.js';
@@ -40,6 +41,9 @@ export default class WorldScene extends Phaser.Scene {
   init(cfg) { this.cfg = cfg; }
 
   create() {
+    // A chapter with its own overworld scene (world.scene) plays there instead.
+    const own = this.cfg.chapter.world && this.cfg.chapter.world.scene;
+    if (own && own !== this.scene.key) { this.scene.start(own, this.cfg); return; }
     fitCamera(this);
     const chapter = this.cfg.chapter;
     const world = chapter.world;
@@ -143,7 +147,7 @@ export default class WorldScene extends Phaser.Scene {
     this.state.area = id;
     this.rows = area.map;
     this.indoor = !!area.indoor;
-    this.tiles = tilesFor(this.indoor);
+    this.tiles = this.tileSet(this.indoor);
     if (this.layer) this.layer.destroy(true);
     if (this.topLayer) this.topLayer.destroy(true);
 
@@ -152,7 +156,7 @@ export default class WorldScene extends Phaser.Scene {
     const painted = this.rows.map(row => row.replace(/./g, ch => (exits[ch] && exits[ch].as) || ch));
 
     // Map: pre-painted pictures inside layers we slide around as the "camera".
-    this.map = paintMap(this, 'worldmap', painted, { indoor: this.indoor, style: area.style });
+    this.map = this.paintArea(painted, area);
     this.layer = this.add.container(0, 0).setScale(this.Z);
     this.ground = this.add.image(0, 0, 'worldmap').setOrigin(0);
     this.layer.add(this.ground);
@@ -253,6 +257,9 @@ export default class WorldScene extends Phaser.Scene {
     this.walkT = 0;
     this.faceUp = !!(fromExit && this.indoor);
     this.player = this.add.image(this.px, this.py, this.heroKey).setOrigin(0.5, 1);
+    this.sheet8 = sheetFor(this, this.heroKey);
+    this.dir8 = this.faceUp ? 6 : DIR_SOUTH;
+    if (this.sheet8) this.player.setTexture(this.sheet8, heroFrame(this.dir8, 0));
     this.playerSh = this.shadow(this.px, this.py);
     this.layer.add(this.player);
 
@@ -286,6 +293,10 @@ export default class WorldScene extends Phaser.Scene {
     if (area.enter) this.apply(area.enter);
     this.save();
   }
+
+  // A chapter's own overworld scene can swap in its own tiles by overriding these two.
+  tileSet(indoor) { return tilesFor(indoor); }
+  paintArea(rows, area) { return paintMap(this, 'worldmap', rows, { indoor: this.indoor, style: area.style }); }
 
   showBanner(area) {
     if (this.banner) this.banner.destroy(true);
@@ -759,13 +770,17 @@ export default class WorldScene extends Phaser.Scene {
     const ox = this.px, oy = this.py;
     if (dx && this.canStep(this.px + dx * step, this.py)) this.px += dx * step;
     if (dy && this.canStep(this.px, this.py + dy * step)) this.py += dy * step;
-    if (dx) this.player.setFlipX(dx < 0);
-    if (dx || dy) this.faceUp = dy < 0 && Math.abs(dy) >= Math.abs(dx);
+    if (dx || dy) { this.faceUp = dy < 0 && Math.abs(dy) >= Math.abs(dx); this.dir8 = dirOf(dx, dy); }
     const moving = ox !== this.px || oy !== this.py;
     this.walkT = moving ? this.walkT + dt : 0;
-    const stepFrame = moving && Math.floor(this.walkT / 150) % 2 === 1;
-    this.player.setTexture(this.frame(this.heroKey, stepFrame, this.faceUp));
-    this.player.setPosition(Math.round(this.px), Math.round(this.py) - (stepFrame ? 1 : 0));
+    if (this.sheet8) {   // 8 directions, with the bob drawn into the frames
+      this.player.setTexture(this.sheet8, heroFrame(this.dir8, this.walkT)).setPosition(Math.round(this.px), Math.round(this.py));
+    } else {
+      if (dx) this.player.setFlipX(dx < 0);
+      const stepFrame = moving && Math.floor(this.walkT / 150) % 2 === 1;
+      this.player.setTexture(this.frame(this.heroKey, stepFrame, this.faceUp));
+      this.player.setPosition(Math.round(this.px), Math.round(this.py) - (stepFrame ? 1 : 0));
+    }
     this.playerSh.setPosition(Math.round(this.px), Math.round(this.py) - 1);
 
     // Blink while safe from wisps.
