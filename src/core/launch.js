@@ -2,8 +2,9 @@
 //
 // Builds the same config a multiplayer lobby builds (you plus three bots),
 // then plays the intro cutscene, the overworld or the boss fight.
-// opts: { story: true/false, hub: { cls, from } }. With `hub` set, the end
+// opts: { story: true/false, hub: { cls, from }, room }. With `hub` set, the end
 // screen and the journal offer "Back to island" instead of the main menu.
+// With `room` (a multiplayer Room), everyone in it explores the world together.
 
 import { CLASS_ORDER, BOT_NAMES } from '../config.js';
 import { loadSave } from './save.js';
@@ -21,6 +22,7 @@ export async function startChapter(scene, meta, cls, opts = {}) {
   ];
   const story = opts.story !== false;
   const cfg = { mode: 'local', chapter, players, localPlayerId: 'p1', story };
+  if (opts.room) Object.assign(cfg, { mode: 'firebase', room: opts.room, players: opts.room.buildRoster(), localPlayerId: opts.room.uid });
   if (opts.hub) cfg.hub = opts.hub;
   const first = story && chapter.world ? (chapter.world.scene || 'World') : 'Battle';
   // A saved journey skips the opening cutscene and resumes in the overworld.
@@ -32,6 +34,7 @@ export async function startChapter(scene, meta, cls, opts = {}) {
 
 // Where to go when a chapter ends: back to the island you came from, or the menu.
 export function goHome(scene, cfg) {
+  if (cfg && cfg.room) cfg.room.leave();
   if (cfg && cfg.hub) scene.scene.start('Hub', cfg.hub);
   else scene.scene.start('Menu');
 }

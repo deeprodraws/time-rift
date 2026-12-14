@@ -30,6 +30,7 @@ import { goHome } from '../core/launch.js';
 import { sfx } from '../core/sfx.js';
 import { loadSave, storeSave, clearSave } from '../core/save.js';
 import { QuestionDeck } from '../data/QuestionDeck.js';
+import { WorldPeers } from '../net/WorldPeers.js';
 import { clamp, shuffle, rand, pick } from '../core/util.js';
 
 const SPEED = 78;
@@ -118,6 +119,9 @@ export default class WorldScene extends Phaser.Scene {
     // A chapter's own gameplay code as plain functions (world.module, for example src/chapters/ch4/mod.js).
     this.code = chapter.code || null;
     if (this.code && this.code.create) this.code.create(this);
+
+    // Playing in a multiplayer room: show the others and share the rift gate.
+    this.peers = this.cfg.room ? new WorldPeers(this) : null;
 
     music.play(world.music || 'world');
     this.cameras.main.fadeIn(400, 0, 0, 0);
@@ -574,6 +578,7 @@ export default class WorldScene extends Phaser.Scene {
       this.dialog.say([{ name: 'The rift', text: `It is sealed. Find ${left} more time shard${left === 1 ? '' : 's'}.` }]);
       return;
     }
+    if (this.peers) { this.peers.toBoss(); return; }   // the whole room goes in together
     this.save();
     this.leaving = true;
     sfx.play('phase');
