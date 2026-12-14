@@ -23,6 +23,8 @@ import { txt, burst, floatText, button } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
 import { rand, randInt, shuffle } from '../../core/util.js';
 import { W, H } from '../../config.js';
+import { playLearn } from '../../minigames/learn.js';
+import { LEARN } from '../../minigames/learn/ch13.js';
 
 const tx = x => x * TILE + 8;
 const ty = y => y * TILE + 14;
@@ -332,7 +334,7 @@ function minigame(S, kind) {
     if (g.over) return;
     g.over = true;
     g.offs.forEach(off => off());
-    S.time.delayedCall(1500, () => {
+    S.time.delayedCall(g.quick ? 120 : (1500), () => {
       st.game = null;
       S.closeOverlay();
       if (won) {
@@ -346,6 +348,8 @@ function minigame(S, kind) {
       }
     });
   };
+  // The learning version of this game (src/minigames/learn/ch13.js) replaces the old one.
+  if (LEARN[kind]) { g.press = g.tick = g.key = () => {}; playLearn(S, root, LEARN[kind], won => { g.quick = true; g.finish(won); }); return; }
   root.add(button(S, W - 116, H - 44, 68, 16, 'Stop', () => { if (!g.over) g.finish(false); }));
   g.msg = txt(S, 200, H - 44, '', { ox: 0.5, color: '#f3ecdc', wrap: 290, align: 'center' });   // left of the Stop button
   root.add(g.msg);

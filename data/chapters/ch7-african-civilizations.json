@@ -1166,7 +1166,7 @@
          "lines": [
           "Ishak al-Sahili, poet and architect, from Muslim Spain. The mansa brought me back from Mecca.",
           "Here we build with beaten clay, with wood beams for support and decoration. A new style, made from what this land gives.",
-          "But the rains crack the clay. Help me patch the wall? Press SPACE when the trowel is over a crack."
+          "But the rains crack the clay. Help me patch the wall? Each crack closes when you match a name to its story."
          ],
          "if": [
           "!clay_won"
@@ -1854,7 +1854,7 @@
           "Sit, and hear how Mali began. Sundiata, the Lion Prince, came home from exile to fight Sumaworo, king of the Sosos.",
           "Sumaworo was a sorcerer. He boasted he was like hot ashes around Manden. Any child who crossed him would be burned.",
           "The armies met. Sundiata rode up the hill, and Sumaworo followed. Then came the ravine...",
-          "You ride Sundiata's mare now. Press SPACE to jump each gap!"
+          "You ride Sundiata's mare now. Catch only what fits the call!"
          ],
          "if": [
           "!ravine_won"
@@ -2727,7 +2727,7 @@
         {
          "lines": [
           "These walls are 15 feet thick and 30 feet high. And we use no mortar at all. Cut stone, stacked just right.",
-          "Your turn. Stack a wall. Press SPACE to drop each stone. Whatever hangs over the edge falls off!"
+          "Your turn. Each stone is a fact. Sort it by what shaped that kingdom."
          ],
          "if": [
           "!wall_won"

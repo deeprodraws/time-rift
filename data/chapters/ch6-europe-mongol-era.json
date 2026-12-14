@@ -1442,7 +1442,7 @@
          "lines": [
           "A mechanical clock for the church! In clockmaking, we European artisans lead the world.",
           "The bells must ring right on the hour, for the church services. Help me set it.",
-          "Press SPACE when the hand reaches each gold mark."
+          "First, tell me which parts of it Europe borrowed and which it built."
          ],
          "if": [
           "!clock_won"
@@ -3161,7 +3161,7 @@
         {
          "lines": [
           "Icons, portraits of the saints, in the Byzantine style. We Russians are making them our specialty.",
-          "Help me lay the gold leaf. Press SPACE when the line touches each gold mark."
+          "Help me lay the gold leaf. Sort each fact into the part of Europe it fits."
          ],
          "if": [
           "!icon_won"
@@ -3510,7 +3510,7 @@
          "lines": [
           "Notre-Dame of Amiens. We started in 1220. When it is done it will be the tallest building in Europe!",
           "Gothic style. Tall walls, great windows. The walls need flying buttresses to hold them up.",
-          "Help me set the stones. Press SPACE as the line crosses each gold mark."
+          "Help me set the stones. Match each person to their work."
          ],
          "if": [
           "!buttress_won"
@@ -3604,7 +3604,7 @@
         {
          "lines": [
           "Scholasticism! The debates of the schools. Today's question: how many angels can dance on the head of a pin?",
-          "Out-argue me. Press SPACE as fast as you can to push your argument across."
+          "Out-argue me. Find the one claim that does not belong."
          ],
          "if": [
           "!debate_won"

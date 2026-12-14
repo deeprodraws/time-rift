@@ -515,7 +515,7 @@ MACAO_PEOPLE = {
         T(['Fine porcelain! The Europeans love it so much they call it "china." But we do not need their goods. Only their silver.'], ['!fifth_paid']),
         T(['Silver bars from Potosi! That is the only thing Europeans have that we want.',
            'Now, orders. My contacts in Indonesia send me the designs the buyers want, and the kilns back home make them to order.',
-           'Help me pick the right pieces for three orders. Look carefully at each order slip.'],
+           'Help me load the right cargo. Catch only what fits the order at the top.'],
           ['fifth_paid', '!silver_sold'], True, {'set': ['silver_sold'], 'mod': 'game:porcelain', 'note': 'By the seventeenth century Chinese businessmen took orders for porcelain designs through contacts in Indonesia and used them to guide production at home. Europeans called fine porcelain "china."'}),
         T(['Another try? The orders will not fill themselves.'], ['silver_sold', '!porcelain_played'], True, {'mod': 'game:porcelain'}),
         T(['Every order right! The buyers will be pleased. Take this for your trouble. It glows like a kiln.'],

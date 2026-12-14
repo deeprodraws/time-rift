@@ -187,7 +187,7 @@ LONDON_PEOPLE = {
     ]),
     'clockmaker': NPC('Clockmaker', 'c6_clockmaker', [
         T(['A mechanical clock for the church! In clockmaking, we European artisans lead the world.',
-           'The bells must ring right on the hour, for the church services. Help me set it.', 'Press SPACE when the hand reaches each gold mark.'],
+           'The bells must ring right on the hour, for the church services. Help me set it.', 'First, tell me which parts of it Europe borrowed and which it built.'],
           ['!clock_won'], True, {'mod': 'game:clock'}),
         T(['It keeps perfect time! The priests will never be late for a service again. Take this.'], ['clock_won', '!clock_done'], True,
           {'set': ['clock_done'], 'shards': 1, 'note': 'In clockmaking European artisans led the world. It took sophisticated technology and a concern for precise time, first linked to the schedule of church services.'}),
@@ -490,7 +490,7 @@ RUS_PEOPLE = {
     ]),
     'icon': NPC('Icon Painter', 'c6_iconpainter', [
         T(['Icons, portraits of the saints, in the Byzantine style. We Russians are making them our specialty.',
-           'Help me lay the gold leaf. Press SPACE when the line touches each gold mark.'], ['!icon_won'], True, {'mod': 'game:icon'}),
+           'Help me lay the gold leaf. Sort each fact into the part of Europe it fits.'], ['!icon_won'], True, {'mod': 'game:icon'}),
         T(['A perfect halo. Take this, for your steady hand.'], ['icon_won', '!icon_done'], True,
           {'set': ['icon_done'], 'shards': 1, 'note': 'The Mongols were religiously tolerant, so Christianity and Byzantine-style icon painting persisted in Russia. Icons became a Russian specialty.'}),
         T(['The Tatars leave our churches alone. They are tolerant about religion, at least.']),
@@ -558,7 +558,7 @@ FRANCE_PEOPLE = {
     'mason': NPC('Master Mason', 'c6_mason', [
         T(['Notre-Dame of Amiens. We started in 1220. When it is done it will be the tallest building in Europe!',
            'Gothic style. Tall walls, great windows. The walls need flying buttresses to hold them up.',
-           'Help me set the stones. Press SPACE as the line crosses each gold mark.'], ['!buttress_won'], True, {'mod': 'game:buttress'}),
+           'Help me set the stones. Match each person to their work.'], ['!buttress_won'], True, {'mod': 'game:buttress'}),
         T(['The buttress holds! Only a few more lifetimes of work. It will be finished in 1402.'], ['buttress_won', '!buttress_done'], True,
           {'set': ['buttress_done'], 'shards': 1, 'note': 'In France 80 new cathedrals were built between 1180 and 1270, many in the Gothic style. Notre-Dame of Amiens, built 1220 to 1402, was the tallest building in Europe.'}),
         T(['Eighty cathedrals in France in under a century. Masons never go hungry.']),
@@ -572,7 +572,7 @@ FRANCE_PEOPLE = {
     ]),
     'debater': NPC('Scholastic Debater', 'c6_debater', [
         T(['Scholasticism! The debates of the schools. Today\'s question: how many angels can dance on the head of a pin?',
-           'Out-argue me. Press SPACE as fast as you can to push your argument across.'], ['!debate_won'], True, {'mod': 'game:debate'}),
+           'Out-argue me. Find the one claim that does not belong.'], ['!debate_won'], True, {'mod': 'game:debate'}),
         T(['You won. I still say it is seven angels. Take this.'], ['debate_won', '!debate_done'], True,
           {'set': ['debate_done'], 'shards': 1, 'note': 'In the 1300s and 1400s formal philosophy grew narrow. Scholasticism, based in the universities, featured sterile debates such as how many angels could dance on a pin.'}),
         T(['Next question: can angels fit through a keyhole? I need a week.']),

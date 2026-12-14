@@ -34,6 +34,8 @@ import { txt, burst, floatText, button } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
 import { rand } from '../../core/util.js';
 import { W, H } from '../../config.js';
+import { playLearn } from '../../minigames/learn.js';
+import { LEARN } from '../../minigames/learn/ch9.js';
 
 const tx = x => x * TILE + 8;
 const ty = y => y * TILE + 14;
@@ -377,7 +379,7 @@ function minigame(S, kind) {
     if (g.over) return;
     g.over = true;
     S.input.keyboard.off('keydown', onKey);
-    S.time.delayedCall(won ? 900 : 1300, () => {
+    S.time.delayedCall(g.quick ? 120 : (won ? 900 : 1300), () => {
       st.game = null;
       S.closeOverlay();
       if (won) {
@@ -393,6 +395,8 @@ function minigame(S, kind) {
   };
   g.finish = finish;
   S.input.keyboard.on('keydown', onKey);
+  // The learning version of this game (src/minigames/learn/ch9.js) replaces the old one.
+  if (LEARN[kind]) { g.press = g.tick = g.key = () => {}; playLearn(S, root, LEARN[kind], won => { g.quick = true; finish(won); }); return; }
   root.add(button(S, W - 120, H - 46, 72, 16, 'Stop', () => { if (!g.over) finish(false); }));
   g.msg = txt(S, W / 2, H - 62, '', { ox: 0.5, color: '#f3ecdc' });
   root.add(g.msg);

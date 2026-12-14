@@ -475,7 +475,7 @@ FLORENCE_PEOPLE = {
     'bru': NPC('Filippo Brunelleschi', 'c9_bru', [
         T(['Filippo Brunelleschi, architect. The nave of this cathedral was finished last century. The dome? Nobody could work out how to build it.',
            'Until me. No wooden scaffolding at all. Eight big ribs, eight pairs of thinner ribs, tied together by nine sets of horizontal ties.',
-           'The ribs hold the workers up as the dome rises. Help me set them? Press SPACE when the crane swings each rib into place.'],
+           'The ribs hold the workers up as the dome rises. Help me set them? Each rib goes up when you match a name to what they did.'],
           ['!dome_won'], True, {'set': ['bru_met'], 'mod': 'game:dome'}),
         T(['Eight ribs, all in place! Florence will have its dome.',
            'There is more to this city than stone, though. Visit young Giotto\'s studio by the west houses.'], ['dome_won', '!dome_done'], True,
@@ -489,7 +489,7 @@ FLORENCE_PEOPLE = {
     ]),
     'giotto': NPC('Young Giotto', 'c9_giotto', [
         T(['Shh! My master Cimabue is about to come back. I painted a fly on the nose of his portrait. Can you spot it?',
-           'Press SPACE when the magnifier passes over the painted fly.'], ['!fly_won'], True, {'mod': 'game:fly'}),
+           'Find the one card that does not fit, the way you would spot a painted fly.'], ['!fly_won'], True, {'mod': 'game:fly'}),
         T(['You found it! So did Cimabue. He tried to swat it three times before he noticed.',
            'Painting should look like nature, like real people. No more stiff old pictures. Here, keep this.'], ['fly_won', '!fly_done'], True,
           {'set': ['fly_done'], 'shards': 1, 'note': 'As an apprentice, Giotto painted a fly on one of Cimabue\'s portraits so real that Cimabue tried to swat it. Giotto led painting away from medieval stiffness.'}),
@@ -587,7 +587,7 @@ PORTUGAL_PEOPLE = {
     'navigator': NPC('Ship\'s Navigator', 'c9_navnav', [
         T(['A compass tells us north. This astrolabe tells us how far north, our latitude, by reckoning from the stars.',
            'We learned of both through Arab merchants and the Chinese. Take the helm with me tonight. Steer to the Azores!',
-           'UP and DOWN keep the guide star on the line.'],
+           'First, the story of how we got here. Put each chain of events in order.'],
           ['!sail_won'], True, {'mod': 'game:sail'}),
         T(['The Azores! Land ho! By 1439 Portugal holds these islands and gives land to colonists.'], ['sail_won', '!azores'], True,
           {'set': ['azores'], 'fx': True, 'mod': 'shift', 'note': 'Portugal took control of the Azores by 1439 and granted land to colonists. Spaniards and Portuguese also colonized the Madeiras and Canaries.'}),
@@ -688,7 +688,7 @@ HAWAII_PEOPLE = {
     ]),
     'keeper': NPC('Keeper of Genealogies', 'c9_keeper', [
         T(['We have no writing. So we remember. I chant the families of our chiefs, all the way back to the first war canoes.',
-           'Chant with me. Watch the drum, then repeat the beats with the arrow keys.'], ['!chant_won'], True, {'mod': 'game:chant'}),
+           'Paddle with me. Catch what fits the region I call, and let the rest pass.'], ['!chant_won'], True, {'mod': 'game:chant'}),
         T(['You remember well. Our stories give everyone the same past and the same values. Take this.'], ['chant_won', '!chant_done'], True,
           {'set': ['chant_done'], 'shards': 1, 'note': 'Without writing, Hawaiians kept legends and oral histories tracing chiefly families back to the original war canoes. These stories gave them shared values.'}),
         T(['Every chief, every canoe. Back to the very beginning.']),

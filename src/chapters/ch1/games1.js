@@ -12,6 +12,14 @@ import { W, H } from '../../config.js';
 import { txt, button, burst } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
 import { shuffle, rand } from '../../core/util.js';
+import { playLearn } from '../../minigames/learn.js';
+import { LEARN } from '../../minigames/learn/ch1.js';
+
+// The learning version of a game (src/minigames/learn/ch1.js) replaces the old one when it exists.
+function learnGame(scene, title, key, done) {
+  const g = open(scene, title, '');
+  playLearn(scene, g.root, LEARN[key], ok => g.close(ok, done));
+}
 
 // A panel, a title and a way to close it. Returns helpers shared by every game.
 function open(scene, title, sub) {
@@ -54,6 +62,7 @@ function open(scene, title, sub) {
 // ------------------------------------------------------------------ fire drill
 
 export function fireDrill(scene, done) {
+  if (LEARN.firedrill) return learnGame(scene, 'THE FIRE AND THE FIELDS', 'firedrill', done);
   const g = open(scene, 'THE YUCCA FIRE KIT', 'Twirl the stalk: press LEFT and RIGHT (or A and D) one after the other. Or tap the two hands.');
   const cx = W / 2, by = 176;
   // the scene: a rock floor, the fire-starting stick, the leaves, the stalk and two hands
@@ -291,6 +300,7 @@ const GATES = [
 const PLOTS = { f1: 60, f2: 132, hA: 168, f3: 204, f4: 276, hB: 312, f5: 348 };
 
 export function canals(scene, done) {
+  if (LEARN.canals) return learnGame(scene, 'FROM CANALS TO CITIES', 'canals', done);
   const g = open(scene, 'THE CANAL GATES', 'Click a gate to open or close it. Every field needs water. No house may flood.');
   const top = 66, gy = 82, py = 170;
   g.add(scene.add.rectangle(36, top, W - 72, 12, 0x3f88a8).setOrigin(0));
@@ -384,6 +394,7 @@ function wedge(scene, x, y, kind, col = 0x5a3a22) {
 }
 
 export function cuneiform(scene, done) {
+  if (LEARN.cuneiform) return learnGame(scene, 'THE SCRIBE SCHOOL', 'cuneiform', done);
   const g = open(scene, 'SCRIBE SCHOOL', 'Watch the teacher press the wedges into the clay. Then copy them in the same order.');
   // the teacher's tablet and yours
   const tab = (x, label) => {

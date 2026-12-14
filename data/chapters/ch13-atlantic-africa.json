@@ -1856,8 +1856,8 @@
        "talk": [
         {
          "lines": [
-          "The ruler wants plaques? Then you will pour the bronze yourself. Our guild trains for years, but you can try.",
-          "Pour until the mould is full to the line, and no further. Three plaques."
+          "The ruler wants plaques? Before you work bronze for a king, you must think like one.",
+          "Advise the rulers as the Europeans arrive. Keep power, trade and people strong."
          ],
          "if": [
           "benin_met",
@@ -3629,7 +3629,7 @@
         },
         {
          "lines": [
-          "Watch every road. Send the defenders where the soldiers come."
+          "Watch the roads. Catch only what fits the call I give you."
          ],
          "if": [
           "zumbi_met",

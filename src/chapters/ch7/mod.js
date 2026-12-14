@@ -19,6 +19,8 @@ import { txt, burst, floatText, button } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
 import { rand } from '../../core/util.js';
 import { W, H } from '../../config.js';
+import { playLearn } from '../../minigames/learn.js';
+import { LEARN } from '../../minigames/learn/ch7.js';
 
 const ITEM_NAMES = { ivory: 'ivory tusks', gold: 'a bag of gold', wood: 'rare wood' };
 
@@ -390,7 +392,7 @@ function minigame(S, kind) {
     if (g.over) return;
     g.over = true;
     S.input.keyboard.off('keydown-SPACE', press);
-    S.time.delayedCall(won ? 1100 : 1300, () => {
+    S.time.delayedCall(g.quick ? 120 : (won ? 1100 : 1300), () => {
       st.game = null;
       S.closeOverlay();
       if (won) {
@@ -408,6 +410,8 @@ function minigame(S, kind) {
   const say = (x, y, str, col) => floatText(S, x, y, str, col).setDepth(450);
   S.input.keyboard.on('keydown-SPACE', press);
   root.list[0].on('pointerdown', press);
+  // The learning version of this game (src/minigames/learn/ch7.js) replaces the old one.
+  if (LEARN[kind]) { g.press = g.tick = g.key = () => {}; playLearn(S, root, LEARN[kind], won => { g.quick = true; finish(won); }); return; }
   root.add(button(S, W - 120, H - 48, 72, 18, 'Stop', () => { if (!g.over) finish(false); }));
   const msg = txt(S, W / 2, H - 64, '', { ox: 0.5, color: '#f3ecdc' });
   root.add(msg);

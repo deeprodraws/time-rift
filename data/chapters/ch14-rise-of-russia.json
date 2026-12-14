@@ -918,7 +918,7 @@
          "lines": [
           "The tsars brought us from Italy to design their churches, and the royal palace you see here in the Kremlin.",
           "We take Renaissance styles and bend them to Russian building traditions. The result is a dome shaped like an onion.",
-          "The drums are built. Drop each dome onto its drum as it swings. Gently!"
+          "Before the domes go up, tell me how Russia got here. Put each story in order."
          ],
          "if": [
           "ivan_met",
@@ -2554,7 +2554,7 @@
         {
          "lines": [
           "My nobles still look like Mongols. Long beards, long sleeves. Here they come now.",
-          "Trim the beards and the sleeves of the nobles. Leave the peasants alone. These changes are for the upper class only."
+          "Sort what I Westernized from what stayed the same. My changes were for the upper class, not the peasants."
          ],
          "if": [
           "peter_met",

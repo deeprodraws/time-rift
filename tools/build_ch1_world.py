@@ -279,7 +279,7 @@ AREAS = {
                 {'if': ['!fire_lit'], 'mark': True, 'lines': [
                     'The fire went out in the night. Everyone is blaming me. Everyone is correct.',
                     'Here is the kit: a yucca bloom stalk, a fire-starting stick with holes worn into it, and a pile of dried yucca leaves.',
-                    'Twirl the stalk between your hands in one of the holes. Smoke, then sparks, then glowing embers. Then the leaves. Do not stop in the middle!'],
+                    'While you twirl, tell me what you know. Is each thing hunter-gatherer life or farming life?'],
                  'do': {'game': 'firedrill'}},
                 {'if': ['fire_lit', '!fire_thanks'], 'mark': True, 'lines': [
                     'You did it! Warmth AND dinner. Cooking means we can eat a wider variety of foods, especially meat.',
@@ -476,7 +476,7 @@ AREAS = {
                 {'if': ['!canals_done'], 'mark': True, 'lines': [
                     'Five villages share these canals. Each one wants water first. Nobody wants a flooded house.',
                     'That is why irrigation needs coordination among villages and clear rules about whose land is whose.',
-                    'Set the gates so every field gets water and no house floods.'],
+                    'Show me you understand. Put each chain in order, cause first.'],
                  'do': {'game': 'canals'}},
                 {'lines': ['Hammurabi\'s law says: if you are too lazy to keep your dam in good condition and it breaks, you pay for the ruined crops. I love that law.']}
             ]),
@@ -484,7 +484,7 @@ AREAS = {
                 {'if': ['!scribe_done'], 'mark': True, 'lines': [
                     'Another student? Sit. We write cuneiform: wedge marks pressed into wet clay with a stylus.',
                     'Writing takes years to master. Lazy students get the whip. Or the cage in the square, so everyone can laugh.',
-                    'Copy my marks exactly. Watch the tablet.'],
+                    'Show me what writing and the other inventions did. Match each one.'],
                  'do': {'game': 'cuneiform'}},
                 {'lines': ['Because of writing, knowledge piles up instead of being forgotten. Mathematics. Astronomy. Tax records. Mostly tax records.']}
             ]),

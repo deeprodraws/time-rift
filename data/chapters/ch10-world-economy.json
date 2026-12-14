@@ -2790,7 +2790,7 @@
          "lines": [
           "Silver bars from Potosi! That is the only thing Europeans have that we want.",
           "Now, orders. My contacts in Indonesia send me the designs the buyers want, and the kilns back home make them to order.",
-          "Help me pick the right pieces for three orders. Look carefully at each order slip."
+          "Help me load the right cargo. Catch only what fits the order at the top."
          ],
          "if": [
           "fifth_paid",

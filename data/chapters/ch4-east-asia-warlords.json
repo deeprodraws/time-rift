@@ -1385,7 +1385,7 @@
          "lines": [
           "Ah, a visitor! I came from Persia with instruments the Chinese had never seen.",
           "With them we corrected the Chinese calendar and drew the most accurate maps China has known.",
-          "Help me take three sightings tonight? Press SPACE when the sight crosses the marked star."
+          "Help me sort my notes tonight? Is each thing Mongol, Chinese or from Muslim lands?"
          ],
          "if": [
           "!stars_won"
@@ -1673,7 +1673,7 @@
          "lines": [
           "I am the daughter of the Great Khan's cousin. I have been to war.",
           "Suitors line up to marry me. I told them: throw me in a wrestling match first. None has.",
-          "You are no suitor. But a practice bout? Mash SPACE to push!"
+          "You are no suitor. But a practice bout? Catch only the women the sign names!"
          ],
          "if": [
           "!wrestle_won"
@@ -3900,7 +3900,7 @@
         {
          "lines": [
           "I am... (he takes a very deep breath)",
-          "Mash SPACE to shout your lineage louder than his!"
+          "Prove you know Japan. Find the one fact that is not about samurai Japan!"
          ],
          "if": [
           "stock_done",

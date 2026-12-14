@@ -254,7 +254,7 @@ FLORENCE_PEOPLE = {
     ]),
     'leonardo': NPC('Leonardo da Vinci', 'c11_leonardo', [
         T(['I want to draw the human body as it really is. Every muscle, every bone.',
-           'Hold the sketch steady while I draw. Press SPACE when the line crosses each gold mark.'], ['!sketch_won'], True, {'mod': 'game:sketch'}),
+           'While I draw, sort each card. Italian Renaissance or Northern?'], ['!sketch_won'], True, {'mod': 'game:sketch'}),
         T(['Real. Alive. Not a flat saint on a gold background, but a person.',
            'Take this, from my desk. I find odd things there.'], ['sketch_won', '!leonardo_done'], True,
           {'set': ['leonardo_done'], 'shards': 1, 'note': 'Painting turned to realism and human-centered themes. Leonardo da Vinci advanced the realistic portrayal of the human body.'}),
@@ -475,7 +475,7 @@ LONDON_PEOPLE = {
     'astronomer': NPC('Astronomer', 'c11_astronomer', [
         T(['A Polish monk, Copernicus, showed that the planets move around the sun, not the earth. The Greeks had it wrong.',
            'Galileo used improved telescopes and was condemned by the church for it. Let us look for ourselves.',
-           'Keep the lens on the planet. Press SPACE when the line crosses each gold mark.'], ['!telescope_won'], True, {'mod': 'game:telescope'}),
+           'Before you look, put each story of the new science in order.'], ['!telescope_won'], True, {'mod': 'game:telescope'}),
         T(['There! The planets go round the sun. Did Copernicus copy two Arab scholars, al-Urdi and al-Tusi? Nobody knows.',
            'Take this. It was stuck to the lens.'], ['telescope_won', '!stars_done'], True,
           {'set': ['stars_done'], 'shards': 1, 'note': 'Copernicus found that the planets move around the sun. Two Arabs, al-Urdi and al-Tusi, had made similar geometric findings. Chinese, Indian and Mayan scientists also knew the sun was central.'}),
@@ -498,7 +498,7 @@ LONDON_PEOPLE = {
     ]),
     'skeptic': NPC('Reader of Descartes', 'c11_skeptic', [
         T(['Rene Descartes says to doubt everything we have been taught, and test it with reason.',
-           'This old schoolman says the ancients knew it all. Help me argue! Press SPACE fast to push your case.'], ['!descartes_won'], True, {'mod': 'game:descartes'}),
+           'This old schoolman says the ancients knew it all. Help me argue! Sort each idea into the movement it came from.'], ['!descartes_won'], True, {'mod': 'game:descartes'}),
         T(['We won! Human reason can find the laws that explain how nature works.',
            'Here. I doubted this was real, but it is.'], ['descartes_won', '!reason_done'], True,
           {'set': ['reason_done'], 'shards': 1, 'note': 'Rene Descartes stressed a skeptical review of all received wisdom. He argued that human reason could develop laws that explain the basic workings of nature.'}),
@@ -623,7 +623,7 @@ FRANCE_PEOPLE = {
     ], hideIf=PARIS),
     'debater': NPC('Coffeehouse Debater', 'c11_debater', [
         T(['It is the 1770s! In the coffeehouses, artisans and businessmen argue about the latest reform ideas.',
-           'This fellow says reason is dangerous. Help me win! Press SPACE fast to push our argument.'], ['!coffee_won'], True, {'mod': 'game:coffee'}),
+           'This fellow says reason is dangerous. Help me win! Match each thinker to their big idea.'], ['!coffee_won'], True, {'mod': 'game:coffee'}),
         T(['Reason wins! Humans are good, or at least can be improved. Progress is possible!',
            'The waiter found this under a cup. Yours.'], ['coffee_won', '!coffee_done'], True,
           {'set': ['coffee_done'], 'shards': 1, 'note': 'Reading clubs and coffeehouses let urban artisans and businessmen discuss reform ideas. Enlightenment thinkers held that reason is the key to truth and progress is possible.'}),
@@ -719,7 +719,7 @@ YORK_PEOPLE = {
     ]),
     'kay': NPC('John Kay', 'c11_kay', [
         T(['It is 1733 and I have built the flying shuttle. It crosses the threads on the loom automatically.',
-           'Let us test it. Press SPACE when the shuttle crosses each gold mark.'], ['!shuttle_won'], True, {'mod': 'game:shuttle'}),
+           'Let us test it. Find the one card that does not fit.'], ['!shuttle_won'], True, {'mod': 'game:shuttle'}),
         T(['It works! One weaver can now do the work of two.',
            'Something shiny fell out of the loom. For you.'], ['shuttle_won', '!shuttle_done'], True,
           {'set': ['shuttle_done'], 'shards': 1, 'note': 'In 1733 John Kay in England introduced the flying shuttle. With it, one weaver could do the work of two. Better spinning and machine printing of cotton soon followed.'}),

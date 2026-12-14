@@ -213,7 +213,7 @@ DADU_PEOPLE = {
     'astronomer': NPC('Persian Astronomer', 'c4_astronomer', [
         T(['Ah, a visitor! I came from Persia with instruments the Chinese had never seen.',
            'With them we corrected the Chinese calendar and drew the most accurate maps China has known.',
-           'Help me take three sightings tonight? Press SPACE when the sight crosses the marked star.'], ['!stars_won'], True, {'mod': 'game:stars'}),
+           'Help me sort my notes tonight? Is each thing Mongol, Chinese or from Muslim lands?'], ['!stars_won'], True, {'mod': 'game:stars'}),
         T(['Perfect sightings! I will tell the court you are a scholar of the Muslim school. Rank 2, I think.', 'Here, a shard of fallen star. Probably.'], ['stars_won', '!rank2'], True,
           {'set': ['rank2'], 'shards': 1, 'note': 'Persian astronomers brought Middle Eastern instruments to the Yuan court, corrected the Chinese calendar and made some of the most accurate maps the Chinese had ever seen.'}),
         T(['The stars do not care who rules China. That is why I like them.']),
@@ -264,7 +264,7 @@ DADU_PEOPLE = {
     'kinswoman': NPC("The Khan's Kinswoman", 'c4_wrestler', [
         T(['I am the daughter of the Great Khan\'s cousin. I have been to war.',
            'Suitors line up to marry me. I told them: throw me in a wrestling match first. None has.',
-           'You are no suitor. But a practice bout? Mash SPACE to push!'], ['!wrestle_won'], True, {'mod': 'game:wrestle'}),
+           'You are no suitor. But a practice bout? Catch only the women the sign names!'], ['!wrestle_won'], True, {'mod': 'game:wrestle'}),
         T(['You threw me! Do not get ideas, I am still not marrying anyone.', 'Take this for the bruise.'], ['wrestle_won', '!kin_done'], True,
           {'set': ['kin_done'], 'shards': 1, 'note': 'The daughter of one of Kubilai\'s cousins went to war and refused to marry until a suitor could throw her in a wrestling match.'}),
         T(['Again tomorrow. I will win.']),
@@ -571,7 +571,7 @@ FORT_PEOPLE = {
         T(['A samurai who is defeated or disgraced may take his own life by seppuku. Honor matters more than life to us.']),
     ]),
     'champion': NPC("Neighbor's Champion", 'c4_champion', [
-        T(['I am... (he takes a very deep breath)', 'Mash SPACE to shout your lineage louder than his!'], ['stock_done', '!shout_won'], True, {'mod': 'game:shout'}),
+        T(['I am... (he takes a very deep breath)', 'Prove you know Japan. Find the one fact that is not about samurai Japan!'], ['stock_done', '!shout_won'], True, {'mod': 'game:shout'}),
         T(['My ears are still ringing. Next time we negotiate a quieter fight.']),
     ]),
     'veteran': NPC('Old Warrior', 'c4_veteran', [

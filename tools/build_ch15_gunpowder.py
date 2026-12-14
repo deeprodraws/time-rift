@@ -240,7 +240,7 @@ ISTANBUL_PEOPLE = {
            'I make sure every shop uses standard weights and measures, and I license new shops.',
            'Walk my rounds with me. Ask the spice, ivory, fur and carpet sellers to show you their weights.'],
           ['!insp_met'], True, {'set': ['insp_met'], 'note': 'The Ottoman regime closely regulated trade. Government inspectors made sure standard weights and measures were used, and licensed the opening of new shops.'}),
-        T(['Four sellers have shown their weights. Now, the scales. Tell me which weights are honest.'],
+        T(['Four sellers have shown their weights. Now, the scales. Weigh each name against what they did.'],
           ['rounds>=4', '!scales_played'], True, {'mod': 'game:scales'}),
         T(['Every false weight caught. The bazaar is honest again, for today at least.',
            'Here is your pay. Odd thing, it glows. A merchant from the far east paid me with it.'],
@@ -382,7 +382,7 @@ ISFAHAN_PEOPLE = {
     ]),
     'master': NPC('Carpet Master', 'c15_master', [
         T(['Bring me three bales of silk from the weavers. Then we tie the knots.'], ['abbas_met', '!silk_done'], True),
-        T(['Silk is here. Now watch the pattern, then tie the knots row by row.'], ['silk_done', '!loom_played'], True, {'mod': 'game:loom'}),
+        T(['Silk is here. Each row of knots tells part of a story. Tie the rows in order.'], ['silk_done', '!loom_played'], True, {'mod': 'game:loom'}),
         T(['Beautiful. Floral patterns, geometric borders, colors deep as the tiles of the Shah Mosque.',
            'Go and show the shah.'], ['loom_played', '!loom_won'], True, {'set': ['loom_won']}),
         T(['Every carpet from this workshop leaves Isfahan on a caravan or a ship.']),
@@ -506,7 +506,7 @@ MUGHAL_PEOPLE = {
     ]),
     'host': NPC('Court Lady', 'c15_host', [
         T(['A game of pachis? We play on a life-sized board. The palace dancers are the pieces.',
-           'Throw, and move your dancers home before mine.'],
+           'Each move is a choice an emperor made. Advise them well and keep the empire strong.'],
           ['ice_done', '!pachisi_played'], True, {'mod': 'game:pachisi'}),
         T(['You beat me! The emperor will hear of it. Here, a prize.'], ['pachisi_played', '!pachisi_won'], True,
           {'set': ['pachisi_won'], 'shards': 1, 'note': 'Jahangir and Shah Jahan loved pachisi, which they played on life-sized boards with palace dancers as the pieces.'}),

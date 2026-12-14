@@ -1911,7 +1911,7 @@
         },
         {
          "lines": [
-          "Silk is stowed, silver is stowed. Take the helm and keep the convoy together all the way to Spain."
+          "Silk is stowed, silver is stowed. Take the helm, and catch only the cargo that fits the call."
          ],
          "if": [
           "goods_loaded",

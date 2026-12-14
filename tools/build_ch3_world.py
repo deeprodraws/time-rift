@@ -292,7 +292,7 @@ def khwarazm():
                 'Stand back.'],
               {'set': ['rockets'], 'rout': 1, 'fx': 1}, mark=True),
             T(['rockets', '!tower_down'], ['The defenders ran. Now the catapult. Knock down the tower by the gate, or its archers will shoot the ram crew.',
-                                           'Talk to the catapult to fire it. Three hits should do it.'], mark=True),
+                                           'Talk to the catapult to load it. Sort right and the stones will hit.'], mark=True),
             T(['tower_down', '!gate_open'], ['The tower is down. Now the battering ram!'],
               {'set': ['gate_open'], 'fx': 1}, mark=True),
             T(['gate_open'], ['Battering rams, catapults that throw rocks and exploding balls, and bamboo rockets. That is our whole show.']),
