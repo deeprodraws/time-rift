@@ -1,0 +1,3951 @@
+{
+ "id": "ch20-civilizations-in-crisis",
+ "title": "Chapter 20: Civilizations in Crisis",
+ "boss": {
+  "name": "The Marble Warship",
+  "hp": 2500,
+  "sprite": "c20_marbleboss",
+  "bullets": {
+   "rain": "c20_ball",
+   "side": "c20_chest",
+   "aimed": "c20_shot",
+   "fan": "c20_chest"
+  }
+ },
+ "storyMusic": "story",
+ "vocab": [
+  {
+   "term": "Ayan",
+   "definition": "Wealthy landowners who helped cheat the sultan of his taxes"
+  },
+  {
+   "term": "Janissaries",
+   "definition": "Old Ottoman military corps, destroyed by Mahmud II in 1826"
+  },
+  {
+   "term": "Selim III",
+   "definition": "Reforming sultan overthrown when the Janissaries rose in 1807"
+  },
+  {
+   "term": "Mahmud II",
+   "definition": "Sultan who built a secret army and reformed on Western lines"
+  },
+  {
+   "term": "Ulama",
+   "definition": "Religious experts who wanted a return to the Islamic past"
+  },
+  {
+   "term": "Tanzimat reforms",
+   "definition": "Ottoman reforms of 1839 to 1876: schools, post, railways, new laws"
+  },
+  {
+   "term": "Abdul Hamid",
+   "definition": "Sultan who cancelled the constitution and ruled as a despot"
+  },
+  {
+   "term": "Young Turks",
+   "definition": "Society for Union and Progress, which took power in the 1908 coup"
+  },
+  {
+   "term": "Mamluks",
+   "definition": "Egypt's rulers, whose cavalry Napoleon crushed in 1798"
+  },
+  {
+   "term": "Murad",
+   "definition": "Mamluk leader who mocked Napoleon and was badly beaten"
+  },
+  {
+   "term": "Muhammad Ali",
+   "definition": "Albanian officer who ruled Egypt and built a Western-style army"
+  },
+  {
+   "term": "Khedives",
+   "definition": "Muhammad Ali's heirs, the formal rulers of Egypt after 1867"
+  },
+  {
+   "term": "Suez Canal",
+   "definition": "Waterway of 1869 joining the Mediterranean and Red seas"
+  },
+  {
+   "term": "Al-Azhar",
+   "definition": "Cairo's ancient Muslim university, a meeting place of thinkers"
+  },
+  {
+   "term": "Jamal al-Din al-Afghani",
+   "definition": "Thinker who urged Muslims to borrow Western science"
+  },
+  {
+   "term": "Muhammad Abduh",
+   "definition": "Disciple of al-Afghani who taught reform at al-Azhar"
+  },
+  {
+   "term": "Ahmad Arabi",
+   "definition": "Egyptian officer whose 1882 revolt brought in the British"
+  },
+  {
+   "term": "Khartoum",
+   "definition": "River town that was the center of Egyptian rule in the Sudan"
+  },
+  {
+   "term": "Mahdi",
+   "definition": "The promised deliverer, a title taken by Muhammad Ahmad"
+  },
+  {
+   "term": "Muhammad Ahmad",
+   "definition": "Sufi leader in the Sudan who proclaimed a jihad as the Mahdi"
+  },
+  {
+   "term": "Khalifa Abdallahi",
+   "definition": "The Mahdi's successor, beaten by Kitchener in 1898"
+  },
+  {
+   "term": "Kangxi",
+   "definition": "Qing emperor who was a Confucian scholar in his own right"
+  },
+  {
+   "term": "Compradors",
+   "definition": "Rich merchants who ran south China's trade in and out"
+  },
+  {
+   "term": "Opium War",
+   "definition": "War from 1839 that Britain fought to protect its opium trade"
+  },
+  {
+   "term": "Lin Zexu",
+   "definition": "Official who blockaded Canton and destroyed the opium"
+  },
+  {
+   "term": "Taiping Rebellion",
+   "definition": "Great revolt of the 1850s against the Qing and the Confucian order"
+  },
+  {
+   "term": "Hong Xiuquan",
+   "definition": "Failed exam candidate and prophet who led the Taipings"
+  },
+  {
+   "term": "Zeng Guofan",
+   "definition": "Scholar-gentry official who raised armies against the Taipings"
+  },
+  {
+   "term": "Self-strengthening",
+   "definition": "Movement of provincial leaders in China to counter the West"
+  },
+  {
+   "term": "Cixi",
+   "definition": "Dowager empress who crushed the reforms of 1898"
+  },
+  {
+   "term": "Boxer Rebellion",
+   "definition": "Rising from 1898 to expel foreigners, ended by foreign armies"
+  },
+  {
+   "term": "Sun Yat-sen",
+   "definition": "Voice of the revolutionaries who wanted a Western-style nation"
+  },
+  {
+   "term": "Puyi",
+   "definition": "The child who was China's final emperor, deposed in 1912"
+  }
+ ],
+ "timeline": [
+  {
+   "event": "First Ottoman printing press",
+   "year": 1727
+  },
+  {
+   "event": "Napoleon invades Egypt",
+   "year": 1798
+  },
+  {
+   "event": "Uprising breaks out in Serbia",
+   "year": 1804
+  },
+  {
+   "event": "Janissaries topple Selim III",
+   "year": 1807
+  },
+  {
+   "event": "Mahmud II ends the Janissaries",
+   "year": 1826
+  },
+  {
+   "event": "The Opium War breaks out",
+   "year": 1839
+  },
+  {
+   "event": "Muhammad Ali dies",
+   "year": 1849
+  },
+  {
+   "event": "Taipings make Nanjing a capital",
+   "year": 1853
+  },
+  {
+   "event": "Suez Canal is completed",
+   "year": 1869
+  },
+  {
+   "event": "Ottoman constitution proclaimed",
+   "year": 1876
+  },
+  {
+   "event": "British crush Arabi's revolt",
+   "year": 1882
+  },
+  {
+   "event": "Young Turks founded in Paris",
+   "year": 1889
+  },
+  {
+   "event": "Battle of Omdurman",
+   "year": 1898
+  },
+  {
+   "event": "Last civil service exams",
+   "year": 1905
+  },
+  {
+   "event": "Young Turk coup",
+   "year": 1908
+  },
+  {
+   "event": "Revolution topples the Qing",
+   "year": 1911
+  }
+ ],
+ "regions": [
+  {
+   "term": "Janissary corps",
+   "region": "Ottoman Empire"
+  },
+  {
+   "term": "Tanzimat reforms",
+   "region": "Ottoman Empire"
+  },
+  {
+   "term": "Young Turks",
+   "region": "Ottoman Empire"
+  },
+  {
+   "term": "Sultan Abdul Hamid",
+   "region": "Ottoman Empire"
+  },
+  {
+   "term": "Berlin to Baghdad railway",
+   "region": "Ottoman Empire"
+  },
+  {
+   "term": "Mamluks",
+   "region": "Egypt"
+  },
+  {
+   "term": "Khedives",
+   "region": "Egypt"
+  },
+  {
+   "term": "Suez Canal",
+   "region": "Egypt"
+  },
+  {
+   "term": "University of al-Azhar",
+   "region": "Egypt"
+  },
+  {
+   "term": "Ahmad Arabi's revolt",
+   "region": "Egypt"
+  },
+  {
+   "term": "Khartoum",
+   "region": "The Sudan"
+  },
+  {
+   "term": "The Mahdi",
+   "region": "The Sudan"
+  },
+  {
+   "term": "Battle of Omdurman",
+   "region": "The Sudan"
+  },
+  {
+   "term": "Khalifa Abdallahi",
+   "region": "The Sudan"
+  },
+  {
+   "term": "Compradors",
+   "region": "China"
+  },
+  {
+   "term": "Taiping Rebellion",
+   "region": "China"
+  },
+  {
+   "term": "Boxer Rebellion",
+   "region": "China"
+  },
+  {
+   "term": "Self-strengthening",
+   "region": "China"
+  },
+  {
+   "term": "Lin Zexu",
+   "region": "China"
+  }
+ ],
+ "causeEffect": [
+  {
+   "cause": "Weak sultans let ministers and Janissaries fight for power",
+   "effect": "Ottoman control over its people and its taxes grew weaker"
+  },
+  {
+   "cause": "Selim III's new army threatened the Janissaries",
+   "effect": "They revolted in 1807 and toppled him"
+  },
+  {
+   "cause": "Mahmud II secretly built a professional army",
+   "effect": "He was able to crush the Janissary mutiny of 1826"
+  },
+  {
+   "cause": "An 1838 treaty with Britain removed import taxes",
+   "effect": "Ottoman artisans lost their shield against Western goods"
+  },
+  {
+   "cause": "Britain feared Russia would control Istanbul",
+   "effect": "The British propped up the Ottoman Empire again and again"
+  },
+  {
+   "cause": "Abdul Hamid cancelled the constitution of 1876",
+   "effect": "Exiles formed the Young Turks to bring it back"
+  },
+  {
+   "cause": "French guns crushed the Mamluks at the Pyramids",
+   "effect": "Muslims saw how far they had fallen behind Europe in war"
+  },
+  {
+   "cause": "Egypt grew cotton in place of food crops",
+   "effect": "It came to depend on one export and its price in Europe"
+  },
+  {
+   "cause": "The khedives could not repay European bankers",
+   "effect": "Britain and France gained a growing stake in Egypt"
+  },
+  {
+   "cause": "The khedive dismissed Egyptian officers to save money",
+   "effect": "Ahmad Arabi led a revolt in the summer of 1882"
+  },
+  {
+   "cause": "Egypt ruled the Sudan with corruption and heavy taxes",
+   "effect": "Many Sudanese rallied to the Mahdi and his jihad"
+  },
+  {
+   "cause": "Kitchener's army had machine guns and artillery",
+   "effect": "The Mahdist cavalry was slaughtered at Omdurman"
+  },
+  {
+   "cause": "The British sold more and more opium in China",
+   "effect": "China's silver began to flow out of the country"
+  },
+  {
+   "cause": "Lin Zexu seized and destroyed the opium",
+   "effect": "Britain went to war with China in late 1839"
+  },
+  {
+   "cause": "The Taipings attacked the scholar-gentry",
+   "effect": "The gentry rallied to the Qing and raised armies"
+  },
+  {
+   "cause": "Funds for the Yellow River dikes were diverted",
+   "effect": "Floods wiped out farms and left millions with nothing"
+  },
+  {
+   "cause": "Cixi and her faction crushed the reforms of 1898",
+   "effect": "Real change was blocked in the last years of the Qing"
+  }
+ ],
+ "cutscenes": {
+  "intro": [
+   {
+    "bg": "china",
+    "time": "dusk",
+    "title": "1750 - 1900",
+    "sub": "Civilizations in crisis",
+    "cam": {
+     "from": [
+      150,
+      104,
+      1.2
+     ],
+     "to": [
+      300,
+      100,
+      1.2
+     ],
+     "dur": 10000
+    },
+    "actors": [
+     {
+      "sprite": "c20_hong",
+      "x": 230,
+      "id": "hong"
+     }
+    ],
+    "lines": [
+     {
+      "text": "Hong Xiuquan, a peasant's son from China's southeast coast, has failed the state exams four times. His family's hopes rode on him."
+     },
+     {
+      "text": "Soon he will believe God has given him a sword. Tens of thousands will follow him against the Qing dynasty."
+     }
+    ]
+   },
+   {
+    "bg": "city",
+    "time": "dusk",
+    "title": "The Ottoman Empire",
+    "sub": "Two centuries of lost land",
+    "cut": "wipe",
+    "cam": {
+     "from": [
+      240,
+      110,
+      1.3
+     ],
+     "to": [
+      240,
+      100,
+      1.1
+     ],
+     "dur": 9000
+    },
+    "actors": [
+     {
+      "sprite": "c20_mahmud",
+      "x": 215,
+      "id": "mahmud"
+     },
+     {
+      "sprite": "c20_janissary",
+      "x": 275,
+      "id": "jan",
+      "flip": true
+     }
+    ],
+    "lines": [
+     {
+      "text": "Far to the east, the Ottoman Empire is in trouble too. Weak sultans, landowners who keep the taxes, and Russia pressing from the north."
+     },
+     {
+      "text": "Sultan Mahmud II has a plan. It begins with the Janissaries, the old army that toppled the sultan before him."
+     }
+    ]
+   },
+   {
+    "bg": "desert",
+    "time": "day",
+    "weather": "sand",
+    "title": "Egypt",
+    "sub": "The Islamic heartlands",
+    "cut": "wipe",
+    "cam": {
+     "from": [
+      180,
+      104,
+      1.2
+     ],
+     "to": [
+      290,
+      100,
+      1.2
+     ],
+     "dur": 8000
+    },
+    "actors": [
+     {
+      "sprite": "c20_veteran",
+      "x": 240,
+      "id": "vet"
+     }
+    ],
+    "lines": [
+     {
+      "text": "In Egypt, French guns shatter the Mamluk cavalry beneath the pyramids. Muslim thinkers ask how to answer the power of Europe."
+     }
+    ]
+   },
+   {
+    "bg": "walls",
+    "time": "dawn",
+    "title": "Istanbul",
+    "sub": "1826",
+    "cut": "fade",
+    "cam": {
+     "from": [
+      240,
+      110,
+      1.3
+     ],
+     "to": [
+      240,
+      100,
+      1.1
+     ],
+     "dur": 8000
+    },
+    "actors": [
+     {
+      "sprite": "c20_agent",
+      "x": 240,
+      "id": "agent"
+     }
+    ],
+    "lines": [
+     {
+      "text": "Old empires, and one hard century. A rift tears open over Istanbul, and the heroes step out by the palace gate.",
+      "do": [
+       {
+        "at": 0,
+        "do": "flash",
+        "color": 13220095
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "outro": [
+   {
+    "bg": "china",
+    "time": "dusk",
+    "title": "Empires in crisis",
+    "sub": "Reform, revolt and retreat",
+    "cam": {
+     "from": [
+      240,
+      110,
+      1.3
+     ],
+     "to": [
+      240,
+      104,
+      1.0
+     ],
+     "dur": 9000
+    },
+    "actors": [
+     {
+      "sprite": "c20_reformer",
+      "x": 240,
+      "id": "ref"
+     }
+    ],
+    "lines": [
+     {
+      "text": "The Ottomans lost most of their lands and held on. Islam was shaken but survived, with many centers to defend and a faith to rally around."
+     },
+     {
+      "text": "In China the end of Qing rule and the end of the exams shook a way of life more than two thousand years old. Neither land was fully colonized."
+     }
+    ]
+   },
+   {
+    "bg": "china",
+    "time": "night",
+    "weather": "stars",
+    "cam": {
+     "from": [
+      240,
+      100,
+      1.1
+     ],
+     "to": [
+      240,
+      90,
+      1.25
+     ],
+     "dur": 4000
+    },
+    "props": [
+     {
+      "kind": "rift",
+      "x": 240,
+      "id": "rift",
+      "y": 82,
+      "open": true
+     }
+    ],
+    "actors": [
+     {
+      "sprite": "hero_knight",
+      "x": 150,
+      "hidden": false
+     },
+     {
+      "sprite": "hero_archer",
+      "x": 210,
+      "hidden": false
+     },
+     {
+      "sprite": "hero_mage",
+      "x": 270,
+      "hidden": false,
+      "flip": true
+     },
+     {
+      "sprite": "hero_healer",
+      "x": 330,
+      "hidden": false,
+      "flip": true
+     }
+    ],
+    "beats": [
+     {
+      "at": 900,
+      "do": "hop",
+      "who": "hero*"
+     },
+     {
+      "at": 1300,
+      "do": "rift",
+      "prop": "rift",
+      "close": true
+     },
+     {
+      "at": 2400,
+      "do": "flash",
+      "color": 13220095
+     }
+    ],
+    "lines": [
+     {
+      "text": "The rift closes over the imperial garden. The marble boat stays exactly where it is."
+     }
+    ]
+   }
+  ]
+ },
+ "world": {
+  "name": "Civilizations in Crisis",
+  "start": "istanbul",
+  "shardsNeeded": 18,
+  "zoom": 1.5,
+  "music": "bazaar",
+  "gateAt": "the marble boat in Beijing",
+  "module": "chapters/ch20/mod.js",
+  "intro": "Find 18 time shards to open the rift. Start with Sultan Mahmud II, just above you. Follow the gold arrow. Press J for your journal.",
+  "quests": [
+   {
+    "id": "janissary",
+    "title": "The Sultan's Secret Army",
+    "steps": [
+     {
+      "text": "Meet Sultan Mahmud II",
+      "done": "mahmud_met"
+     },
+     {
+      "text": "Carry 3 crates to the hidden barracks",
+      "done": "arms_done"
+     },
+     {
+      "text": "Tell the sultan",
+      "done": "arms_won"
+     },
+     {
+      "text": "Learn the plan from the agent",
+      "done": "kettles_played"
+     },
+     {
+      "text": "Report to the sultan",
+      "done": "kettles_won"
+     }
+    ]
+   },
+   {
+    "id": "youngturks",
+    "title": "The Young Turks",
+    "start": "kettles_won",
+    "steps": [
+     {
+      "text": "Go east to 1908, meet the officer",
+      "done": "yt_met"
+     },
+     {
+      "text": "Carry 3 bundles to the barracks",
+      "done": "tracts_done"
+     },
+     {
+      "text": "Tell the officer",
+      "done": "tracts_won"
+     },
+     {
+      "text": "Pass the editor's test",
+      "done": "reforms_played"
+     },
+     {
+      "text": "Report to the officer",
+      "done": "reforms_won"
+     }
+    ]
+   },
+   {
+    "id": "egypt",
+    "title": "Cotton, Debt and a Canal",
+    "start": "reforms_won",
+    "steps": [
+     {
+      "text": "Go east and meet Muhammad Abduh",
+      "done": "abduh_met"
+     },
+     {
+      "text": "Carry 3 bales to the Nile boat",
+      "done": "cotton_done"
+     },
+     {
+      "text": "Talk to the treasurer",
+      "done": "cotton_won"
+     },
+     {
+      "text": "Try to rule Egypt",
+      "done": "khedive_played"
+     },
+     {
+      "text": "Tell Ahmad Arabi",
+      "done": "khedive_won"
+     }
+    ]
+   },
+   {
+    "id": "mahdi",
+    "title": "The Promised Deliverer",
+    "start": "khedive_won",
+    "steps": [
+     {
+      "text": "Go east and meet the Khalifa",
+      "done": "khalifa_met"
+     },
+     {
+      "text": "Hear 3 people of the Sudan",
+      "done": "voices>=3"
+     },
+     {
+      "text": "Pass the judge's test",
+      "done": "mahdi_played"
+     },
+     {
+      "text": "Report to the Khalifa",
+      "done": "mahdi_won"
+     }
+    ]
+   },
+   {
+    "id": "opium",
+    "title": "Chests at Canton",
+    "start": "mahdi_won",
+    "steps": [
+     {
+      "text": "Go east and meet Lin Zexu",
+      "done": "lin_met"
+     },
+     {
+      "text": "Carry 3 chests to Lin's yard",
+      "done": "chests_done"
+     },
+     {
+      "text": "Tell Lin Zexu",
+      "done": "chests_won"
+     },
+     {
+      "text": "Go on the river with the pilot",
+      "done": "opium_played"
+     },
+     {
+      "text": "Report to Lin Zexu",
+      "done": "opium_won"
+     }
+    ]
+   },
+   {
+    "id": "qing",
+    "title": "The End of a Dynasty",
+    "start": "opium_won",
+    "steps": [
+     {
+      "text": "Go east, meet the reform official",
+      "done": "reformer_met"
+     },
+     {
+      "text": "Hear 3 voices of Beijing",
+      "done": "echoes>=3"
+     },
+     {
+      "text": "Pass the old examiner's test",
+      "done": "names_played"
+     },
+     {
+      "text": "Report to the reform official",
+      "done": "names_won"
+     }
+    ]
+   },
+   {
+    "id": "rift",
+    "title": "Empires in Crisis",
+    "start": "mahmud_met",
+    "steps": [
+     {
+      "text": "Collect 18 time shards",
+      "done": "shards>=18"
+     },
+     {
+      "text": "Enter the rift by the marble boat",
+      "done": "never"
+     }
+    ]
+   }
+  ],
+  "areas": {
+   "istanbul": {
+    "name": "Istanbul, 1826",
+    "sub": "Sultan Mahmud II and the Janissaries",
+    "birds": {
+     "sprite": "gull",
+     "n": 3
+    },
+    "scrolls": [
+     "The first printing press in the Ottoman Empire was set up in 1727. It was one of a few modest changes made in the 1700s, before Selim III tried bolder ones.",
+     "The Greeks won back their independence by 1830. Serbia gained its freedom in 1867, and near 1880 our empire had lost almost all of the Balkans."
+    ],
+    "exits": {
+     "p": {
+      "to": "istanbul08",
+      "at": "x",
+      "if": [
+       "kettles_won"
+      ],
+      "locked": "The sultan has not finished with you yet.",
+      "travel": "The rift turns the years like pages. Reforms, a constitution, a sultan who tears it up...\n\nIstanbul again. It is 1908."
+     }
+    },
+    "map": [
+     "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+     "H__________________________________________H",
+     "H_*________________________________________H",
+     "H________________XXXXXXXXXXX_____________*_H",
+     "H____XXXXXXX___C_XXXXXXXXXXX_C_____________H",
+     "H____XXXXXXX_____XXXXXXXXXXX_______________H",
+     "H____XXXXXXX_____XXXXXXXXXXX_______________H",
+     "H____XXXXXXX______mmmmmmmmm________________H",
+     "H____XXX&XXX______mmmmmmmmm________________H",
+     "H_________________mmmmmmmmm____N___N___N___H",
+     "H__C_________C____mmmm@mmmm___aaaaaaaaaaa__H",
+     "H_________________mmmmmmmmm___aaaaaaaaaaa__H",
+     "H,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,H",
+     "H,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
+     "H,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
+     "H,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,H",
+     "H__________________________________________H",
+     "H_,,,XXXXXXXXX,,___ggggggC___sssssssssssss_H",
+     "H_,,,XXXXXXXXX,,___gJggggg___ssXXXXXXXXXss_H",
+     "H_,,,XXXXXXXXX,,___gggFggg___ssXXXXXXXXXss_H",
+     "H_,Z,,,,,,,,,,,Z___gggggJg___ssXXXXXXXXXss_H",
+     "H_,,,,XXX,,,,,,,___Cgggggg___s\"sssssssss\"s_H",
+     "H_,,,,,,,,,XXX,,_____________sssssssssssss_H",
+     "H,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,H",
+     "H,,,XXX,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,H",
+     "EEEEEEEEEEEEEEEEEEEE,,,EEEEEEEEEEEEEEEEEEEEE",
+     "~~~~~~~~~~~~~~~~~~~~vvv~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~vvv~~~~~~~XyX~~~~~~~~~~~",
+     "~~~~~~~~~XyX~~~~~~~~vvv~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    ],
+    "c20": {
+     "stations": [
+      {
+       "at": [
+        35,
+        22
+       ],
+       "name": "the hidden barracks",
+       "id": "armory"
+      }
+     ],
+     "decor": [
+      [
+       "c20_palace",
+       22,
+       6
+      ],
+      [
+       "c20_barracks",
+       9,
+       19
+      ],
+      [
+       "c20_kettles",
+       7,
+       21
+      ],
+      [
+       "c20_kettles",
+       12,
+       22
+      ],
+      [
+       "c20_barracks",
+       35,
+       20
+      ],
+      [
+       "c20_crates",
+       5,
+       24
+      ]
+     ],
+     "people": [
+      {
+       "name": "Sultan Mahmud II",
+       "sprite": "c20_mahmud",
+       "talk": [
+        {
+         "lines": [
+          "I am Mahmud, sultan of the Ottomans. Sultan Selim III tried to build a new army. The Janissaries toppled him in 1807, and it cost him his life.",
+          "I will not repeat his mistake. I am building a small professional army in secret, with help from European advisors.",
+          "New arms are waiting on the quay. Carry three crates to my hidden barracks in the east. Walk past the Janissaries as if it is nothing."
+         ],
+         "if": [
+          "!mahmud_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "mahmud_met"
+          ],
+          "note": "Sultan Selim III (ruled 1789-1807) tried to make government more efficient and to build a new army and navy. The Janissaries saw this as a threat and toppled him in 1807."
+         }
+        },
+        {
+         "lines": [
+          "Three crates in the barracks. My new army is ready.",
+          "Now for the Janissaries. My agent by the palace gate knows the plan. Learn it from him. And take this, it fell into my garden."
+         ],
+         "if": [
+          "arms_done",
+          "!arms_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "arms_won"
+          ],
+          "shards": 1,
+          "note": "Before he moved against the Janissaries, Mahmud II secretly built a small trained army, guided by European advisors."
+         }
+        },
+        {
+         "lines": [
+          "It is done. The Janissaries are destroyed, and the ayan bow to the throne, at least in public.",
+          "Now I can reform in earnest. Ambassadors in the capitals of Europe, and Western training for the whole army and navy."
+         ],
+         "if": [
+          "kettles_played",
+          "!kettles_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "kettles_won"
+          ],
+          "shards": 1,
+          "note": "After 1826 Mahmud II reformed mainly on Western models. He set up a diplomatic corps, exchanged ambassadors with Europe and brought in advisors to retrain the army and navy."
+         }
+        },
+        {
+         "lines": [
+          "Three crates of arms, from the advisor on the quay to my barracks in the east."
+         ],
+         "if": [
+          "mahmud_met",
+          "!arms_done"
+         ]
+        },
+        {
+         "lines": [
+          "Speak to my agent, just by the palace gate."
+         ],
+         "if": [
+          "arms_won",
+          "!kettles_played"
+         ]
+        },
+        {
+         "lines": [
+          "The Western powers have made a shambles of my empire. So I will learn from them. East of here, the years run on."
+         ]
+        }
+       ],
+       "id": "mahmud",
+       "at": [
+        22,
+        8
+       ]
+      },
+      {
+       "name": "European Advisor",
+       "sprite": "c20_advisor",
+       "talk": [
+        {
+         "lines": [
+          "For the sultan's barracks? Take a crate. Try to look bored."
+         ],
+         "if": [
+          "mahmud_met",
+          "!arms_done",
+          "!carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:arms"
+         }
+        },
+        {
+         "lines": [
+          "One crate at a time. Off you go."
+         ],
+         "if": [
+          "mahmud_met",
+          "!arms_done",
+          "carrying"
+         ]
+        },
+        {
+         "lines": [
+          "The sultan hired men like me to help train his new soldiers. Quietly, for now.",
+          "Europe's armies have leapt ahead in weapons and training. The Ottoman armies never had the money to keep up."
+         ],
+         "if": [
+          "!advisor_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "advisor_met"
+          ],
+          "note": "Ottoman leaders were caught up in quarrels, and their armies lacked the resources to match the great advances in weapons and training made by their European rivals."
+         }
+        },
+        {
+         "lines": [
+          "Later the sultan will want advisors for the whole army and the navy too. Good news for my career."
+         ]
+        }
+       ],
+       "id": "advisor",
+       "at": [
+        8,
+        24
+       ]
+      },
+      {
+       "name": "Sultan's Agent",
+       "sprite": "c20_agent",
+       "talk": [
+        {
+         "lines": [
+          "The sultan has ordered us to stir the Janissaries into a mutiny. They will rush out with no plan and run straight into his new army.",
+          "Can you put the plan in order? And the story of how the empire came to this?"
+         ],
+         "if": [
+          "arms_won",
+          "!kettles_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:kettles"
+         }
+        },
+        {
+         "lines": [
+          "You have it. Go and tell the sultan."
+         ],
+         "if": [
+          "kettles_played",
+          "!kettles_won"
+         ]
+        },
+        {
+         "lines": [
+          "I have nothing to say until the sultan's barracks are stocked."
+         ],
+         "if": [
+          "!arms_won"
+         ]
+        },
+        {
+         "lines": [
+          "The mutiny began when the angry Janissaries tipped over their giant soup pots at the barracks. Then they poured into the streets."
+         ]
+        }
+       ],
+       "id": "agent",
+       "at": [
+        26,
+        10
+       ]
+      },
+      {
+       "name": "Janissary",
+       "sprite": "c20_janissary",
+       "talk": [
+        {
+         "lines": [
+          "We Janissaries have long been the strongest force in the sultan's army. A new army? That is a threat to us.",
+          "We toppled Sultan Selim for less. Now, has anyone seen my soup spoon?"
+         ],
+         "if": [
+          "!jan_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "jan_met"
+          ],
+          "note": "The Janissary corps were for ages the strongest part of the Ottoman army. Under weak sultans its commanders struggled for power with ministers and religious experts."
+         }
+        },
+        {
+         "lines": [
+          "These kettles are huge. Do not even think about tipping one over."
+         ]
+        }
+       ],
+       "id": "janissary",
+       "at": [
+        10,
+        21
+       ]
+      },
+      {
+       "name": "Landowner (Ayan)",
+       "sprite": "c20_ayan",
+       "talk": [
+        {
+         "lines": [
+          "I am one of the ayan, the landowners of the provinces. The local officials and I have an understanding about taxes.",
+          "A good part of what the sultan is owed stays with us. The peasants pay either way."
+         ],
+         "if": [
+          "!ayan_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "ayan_met"
+          ],
+          "note": "Provincial officials worked with the ayan, the local landowning class, to cheat the sultan of much of his taxes, and squeezed all they could from the already poor peasants."
+         }
+        },
+        {
+         "lines": [
+          "A strong sultan is bad for business. A weak one is splendid."
+         ]
+        }
+       ],
+       "id": "ayan",
+       "at": [
+        14,
+        11
+       ]
+      },
+      {
+       "name": "Religious Scholar",
+       "sprite": "c20_ulama",
+       "talk": [
+        {
+         "lines": [
+          "We of the ulama are the experts in religion. We say the empire should grow strong again by returning to its Ottoman and Islamic past.",
+          "The sultan listens politely. Then he copies the West anyway."
+         ],
+         "if": [
+          "!ulama_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "ulama_met"
+          ],
+          "note": "Religious scholars, the ulama, joined by some advisors argued for strength by going back to older Ottoman and Muslim ways. Mahmud II based his reforms mainly on the West."
+         }
+        },
+        {
+         "lines": [
+          "Do you know the words of this troubled age? Answer me, and you may have this stone a pigeon dropped in the courtyard."
+         ],
+         "if": [
+          "ulama_met",
+          "!ulama_quiz"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "vocab",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Well answered. Here, it glows like a lamp at dusk."
+           ],
+           "do": {
+            "set": [
+             "ulama_quiz"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Not quite. Come back when you have learned more."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Some want change like Europe, some want the old Ottoman ways, and some want no change at all. Reform is a dangerous trade here."
+         ]
+        }
+       ],
+       "id": "ulama",
+       "at": [
+        8,
+        10
+       ]
+      },
+      {
+       "name": "Guild Artisan",
+       "sprite": "c20_artisan",
+       "talk": [
+        {
+         "lines": [
+          "Goods made in Europe pour into our markets. Hardly anyone buys my work now.",
+          "We artisans of the guilds have rioted over it more than once."
+         ],
+         "if": [
+          "!artisan_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "artisan_met"
+          ],
+          "note": "Imported European manufactures hurt Ottoman artisans. In the 1700s and early 1800s this led to riots in the towns, often led by craft guilds and clubs of young men."
+         }
+        },
+        {
+         "lines": [
+          "Handmade, every piece. Not that it matters to my customers."
+         ]
+        }
+       ],
+       "id": "artisan",
+       "at": [
+        33,
+        10
+       ]
+      },
+      {
+       "name": "Christian Merchant",
+       "sprite": "c20_greek",
+       "talk": [
+        {
+         "lines": [
+          "My trade is with merchants in Europe. Many of us Christians and Jews in the empire depend on it more every year.",
+          "And in Greece a revolt broke out a few years ago. The sultan's army cannot put it down."
+         ],
+         "if": [
+          "!greek_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "greek_met"
+          ],
+          "note": "Merchants from minority communities, such as Jews and Christians, depended more and more on trade with Europeans. That brought in the Western goods that undercut local crafts."
+         }
+        },
+        {
+         "lines": [
+          "Serbia rose up in 1804. It took the sultan years of hard and costly fighting to end that one."
+         ]
+        }
+       ],
+       "id": "greek",
+       "at": [
+        37,
+        10
+       ]
+      },
+      {
+       "name": "Old Soldier",
+       "sprite": "c20_soldier",
+       "talk": [
+        {
+         "lines": [
+          "I fought the Russians. They pushed across the steppe toward the Black Sea and took our lands in the Caucasus and the Crimea.",
+          "Before my time, the Austrian Habsburgs drove us out of Hungary."
+         ],
+         "if": [
+          "!soldier_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "soldier_met"
+          ],
+          "note": "Austria's Habsburgs drove the Ottomans from Hungary and the north of the Balkans. From the late 1700s Russia was the main threat, taking land from us near the Caucasus and in Crimea."
+         }
+        },
+        {
+         "lines": [
+          "Ideas of nations spread after the French revolution. Now the Christian peoples of the Balkans grow restless under our rule."
+         ]
+        }
+       ],
+       "id": "soldier",
+       "at": [
+        40,
+        16
+       ]
+      }
+     ]
+    }
+   },
+   "istanbul08": {
+    "name": "Istanbul, 1908",
+    "sub": "The Young Turks take power",
+    "birds": {
+     "sprite": "gull",
+     "n": 3
+    },
+    "scrolls": [
+     "The Young Turk officers soon fell to quarrelling. They lost new wars in the Balkans, and lost Libya, the last Ottoman land in North Africa, to Italy.",
+     "In August 1914 a great war cut the quarrels short. One of the Young Turks, Mustafa Kemal, called Ataturk, later became the founder of modern Turkey."
+    ],
+    "exits": {
+     "x": {
+      "to": "istanbul",
+      "at": "p",
+      "travel": "Back through the years...\n\nIstanbul, 1826."
+     },
+     "p": {
+      "to": "cairo",
+      "at": "x",
+      "if": [
+       "reforms_won"
+      ],
+      "locked": "The Young Turk officer wants a word first.",
+      "travel": "South across the Mediterranean, and back a few years...\n\nCairo, in the summer of 1882."
+     }
+    },
+    "map": [
+     "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+     "H__________________________________________H",
+     "H_*________________________________________H",
+     "H________________XXXXXXXXX____XXXXXXXXX____H",
+     "H________________XXXXXXXXX____XXXXXXXXX____H",
+     "H___XXXXXXX__X_____________X__XXXXXXXXX____H",
+     "H___XXXXXXX___________________XXXXXXXXX____H",
+     "H___XXXXXXX________________________________H",
+     "H__________________________________________H",
+     "H_C_________C___C___________C____________X_H",
+     "H__________________________________________H",
+     "H__________________________________________H",
+     "H,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,H",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
+     "H,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,H",
+     "H__________________________________________H",
+     "H_C________________________________________H",
+     "H_____XXXXXXX_______________C_sssssssssss__H",
+     "H_____XXXXXXX__C___XXXXXXX____sXXXXXXXXXs__H",
+     "H_____XXXXXXX______XXXXXXX____sXXXXXXXXXs__H",
+     "H_____XXXXXXX______XXXXXXX____sXXXXXXXXXs__H",
+     "H_____XXX&XXX______________F__ZsssssssssZ__H",
+     "H_____________________________sssssssssss__H",
+     "H,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,*,H",
+     "H,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,H",
+     "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~XyX~~~~~~~~~~~~~~~XyX~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    ],
+    "c20": {
+     "stations": [
+      {
+       "at": [
+        35,
+        23
+       ],
+       "name": "the barracks",
+       "id": "barracks"
+      }
+     ],
+     "decor": [
+      [
+       "c20_train",
+       21,
+       4
+      ],
+      [
+       "c20_station",
+       34,
+       6
+      ],
+      [
+       "c20_pole",
+       13,
+       5
+      ],
+      [
+       "c20_pole",
+       27,
+       5
+      ],
+      [
+       "c20_pole",
+       41,
+       9
+      ],
+      [
+       "c20_press",
+       7,
+       7
+      ],
+      [
+       "c20_news",
+       22,
+       21
+      ],
+      [
+       "c20_barracks",
+       35,
+       21
+      ]
+     ],
+     "people": [
+      {
+       "name": "Young Turk Officer",
+       "sprite": "c20_officer",
+       "talk": [
+        {
+         "lines": [
+          "We are the Ottoman Society for Union and Progress. People call us the Young Turks. Exiles founded us in Paris in 1889.",
+          "Sultan Abdul Hamid threw out the constitution of 1876. We mean to bring it back and save the empire.",
+          "Our secret press has tracts ready. Carry three bundles to the barracks. We need the army with us."
+         ],
+         "if": [
+          "!yt_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "yt_met"
+          ],
+          "note": "Exiled Turkish thinkers and agitators founded the Ottoman Society for Union and Progress in Paris in 1889. Its members, the Young Turks, wanted the 1876 constitution restored."
+         }
+        },
+        {
+         "lines": [
+          "The soldiers are with us. Hardly anyone is willing to die defending the sultan.",
+          "Take this. Then see the newspaper editor down the street. He can tell you who did what in this empire."
+         ],
+         "if": [
+          "tracts_done",
+          "!tracts_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "tracts_won"
+          ],
+          "shards": 1,
+          "note": "The coup of 1908 was nearly bloodless. Sympathy in the military helped it succeed, and very few were ready to die for the sultan for his regime."
+         }
+        },
+        {
+         "lines": [
+          "The constitution is back and the press is free. The sultan stays, but only as a figurehead and the highest religious authority.",
+          "One thing we will not do is give up the empire. I doubt the Arabs will thank us for that."
+         ],
+         "if": [
+          "reforms_played",
+          "!reforms_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "reforms_won"
+          ],
+          "shards": 1,
+          "note": "The Young Turk officers brought back the constitution and a free press, and vowed to reform schools, government and the status of women. The sultan stayed as a figurehead."
+         }
+        },
+        {
+         "lines": [
+          "Three bundles of tracts, from the printer's house to the barracks."
+         ],
+         "if": [
+          "yt_met",
+          "!tracts_done"
+         ]
+        },
+        {
+         "lines": [
+          "The newspaper editor is waiting for you, down by the water."
+         ],
+         "if": [
+          "tracts_won",
+          "!reforms_played"
+         ]
+        },
+        {
+         "lines": [
+          "Before 1908 every plot of ours failed. We quarrelled among ourselves, and the police did the rest."
+         ]
+        }
+       ],
+       "id": "officer",
+       "at": [
+        22,
+        10
+       ]
+      },
+      {
+       "name": "Secret Printer",
+       "sprite": "c20_printer",
+       "talk": [
+        {
+         "lines": [
+          "For the barracks? Here is a bundle. If anyone asks, it is poetry."
+         ],
+         "if": [
+          "yt_met",
+          "!tracts_done",
+          "!carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:tracts"
+         }
+        },
+        {
+         "lines": [
+          "Deliver that one first. My nerves cannot take two at once."
+         ],
+         "if": [
+          "yt_met",
+          "!tracts_done",
+          "carrying"
+         ]
+        },
+        {
+         "lines": [
+          "Our hidden presses print tracts against the regime, with the steps we must take to modernize and save the empire.",
+          "The police would dearly love to find this house."
+         ],
+         "if": [
+          "!printer_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "printer_met"
+          ],
+          "note": "Secret Young Turk printing presses turned out tracts that denounced the regime of Abdul Hamid and set out further steps to modernize and so save the empire."
+         }
+        },
+        {
+         "lines": [
+          "Ink on my hands again. It never washes off."
+         ]
+        }
+       ],
+       "id": "printer",
+       "at": [
+        7,
+        9
+       ]
+      },
+      {
+       "name": "Newspaper Editor",
+       "sprite": "c20_editor",
+       "talk": [
+        {
+         "lines": [
+          "Under Abdul Hamid I could not print freely. Now I can. So let me test you instead of the censor testing me.",
+          "The Tanzimat reformers, Abdul Hamid, or the Young Turks. Who did each of these things?"
+         ],
+         "if": [
+          "tracts_won",
+          "!reforms_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:reforms"
+         }
+        },
+        {
+         "lines": [
+          "Good. You read the news more closely than my readers. Tell the officer."
+         ],
+         "if": [
+          "reforms_played",
+          "!reforms_won"
+         ]
+        },
+        {
+         "lines": [
+          "Come back when the officer has finished with you. I have a deadline."
+         ],
+         "if": [
+          "!tracts_won"
+         ]
+        },
+        {
+         "lines": [
+          "The Tanzimat reforms ran from 1839 to 1876. Newspapers like mine first appeared in the major towns in those years."
+         ]
+        }
+       ],
+       "id": "editor",
+       "at": [
+        22,
+        23
+       ]
+      },
+      {
+       "name": "Telegraph Clerk",
+       "sprite": "c20_clerk",
+       "talk": [
+        {
+         "lines": [
+          "State post and telegraph, a university on Western lines, then railways in the 1860s. All of it came with the Tanzimat reforms.",
+          "Even Abdul Hamid kept building. His famous railway links Berlin to Baghdad."
+         ],
+         "if": [
+          "!clerk_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "clerk_met"
+          ],
+          "note": "In the Tanzimat reforms (1839-1876) universities were rebuilt on a Western model, state postal and telegraph systems were set up, and railways were built."
+         }
+        },
+        {
+         "lines": [
+          "Dot, dot, dash. Sorry, I am listening to two conversations at once."
+         ]
+        }
+       ],
+       "id": "clerk",
+       "at": [
+        14,
+        7
+       ]
+      },
+      {
+       "name": "German Advisor",
+       "sprite": "c20_german",
+       "talk": [
+        {
+         "lines": [
+          "Abdul Hamid ruled as a despot. Yet he kept his army learning European arms and methods, more and more from us Germans.",
+          "Decades of reform go deep. Even he could not stop them."
+         ],
+         "if": [
+          "!german_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "german_met"
+          ],
+          "note": "Abdul Hamid (ruled 1878-1908) cancelled the constitution, limited press freedom and jailed or killed dissidents. Yet he kept Westernizing the army, railways, telegraphs and schools."
+         }
+        },
+        {
+         "lines": [
+          "Left, right, left. No, your other left."
+         ]
+        }
+       ],
+       "id": "german",
+       "at": [
+        41,
+        17
+       ]
+      },
+      {
+       "name": "Schoolteacher",
+       "sprite": "c20_teacher",
+       "talk": [
+        {
+         "lines": [
+          "Since the 1860s thinkers here have debated schooling for women and ending seclusion, veils and many wives.",
+          "Debated. So far women have won almost nothing from all these reforms. Perhaps that changes now."
+         ],
+         "if": [
+          "!teacher_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "teacher_met"
+          ],
+          "note": "Women's education and ending seclusion, veils and many wives were debated from the 1860s. But women won few improvements until after the sultan lost power in 1908."
+         }
+        },
+        {
+         "lines": [
+          "The officers have promised reforms in education and in the status of women. I am keeping a list of promises."
+         ]
+        }
+       ],
+       "id": "teacher",
+       "at": [
+        26,
+        17
+       ]
+      },
+      {
+       "name": "Leader from Damascus",
+       "sprite": "c20_arab",
+       "talk": [
+        {
+         "lines": [
+          "We Arabs of Beirut and Damascus cheered this coup. We hoped it would end our long rule by the Turks.",
+          "I am starting to think the Young Turks mean to control us more tightly than any sultan did."
+         ],
+         "if": [
+          "!arab_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "arab_met"
+          ],
+          "note": "Arab leaders in Beirut and Damascus first backed the 1908 coup. Then they found the Young Turks meant to keep ruling them and to enforce state control more than the sultans had."
+         }
+        },
+        {
+         "lines": [
+          "Most Arabs resented Turkish rule. Still, the Ottomans were fellow Muslims, defenders of the faith. It was never simple."
+         ]
+        }
+       ],
+       "id": "arab",
+       "at": [
+        17,
+        17
+       ]
+      },
+      {
+       "name": "Weaver",
+       "sprite": "c20_weaver",
+       "talk": [
+        {
+         "lines": [
+          "In 1838 a treaty with the British took away the import taxes that protected us. Western cloth flooded in.",
+          "The reforms were kind to some. Not to artisans."
+         ],
+         "if": [
+          "!weaver_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "weaver_met"
+          ],
+          "note": "An 1838 treaty with the British dropped the import taxes and trade walls that had shielded Ottoman producers. Artisans were gravely weakened."
+         }
+        },
+        {
+         "lines": [
+          "The legal reforms did help the minority religious groups. Their part in the economy keeps growing."
+         ]
+        }
+       ],
+       "id": "weaver",
+       "at": [
+        4,
+        16
+       ]
+      },
+      {
+       "name": "British Envoy",
+       "sprite": "c20_envoy",
+       "talk": [
+        {
+         "lines": [
+          "Britain keeps propping up the Ottomans. We cannot have Russia holding Istanbul and sailing into the Mediterranean.",
+          "Each power fears the others would gain more if the empire broke apart. That fear has kept it alive."
+         ],
+         "if": [
+          "!envoy_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "envoy_met"
+          ],
+          "note": "The European powers each feared the others would gain from a breakup of the empire. Britain propped up the Ottomans again and again to keep Russia from controlling Istanbul."
+         }
+        },
+        {
+         "lines": [
+          "Do you know why things happened as they did here? Tell me, and I will part with this curious stone."
+         ],
+         "if": [
+          "envoy_met",
+          "!envoy_quiz"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "cause",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Quite right. Here, it was in my diplomatic bag."
+           ],
+           "do": {
+            "set": [
+             "envoy_quiz"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "I am afraid not. Do try again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Almost two centuries of lost battles and lost land, and the empire is still here. Remarkable, really."
+         ]
+        }
+       ],
+       "id": "envoy",
+       "at": [
+        34,
+        8
+       ]
+      }
+     ]
+    }
+   },
+   "cairo": {
+    "name": "Cairo, 1882",
+    "sub": "Debt, the canal and a revolt",
+    "ambient": "dust",
+    "birds": {
+     "sprite": "pigeon",
+     "n": 3
+    },
+    "scrolls": [
+     "The British sank most of Napoleon's fleet off Aboukir in August 1798. Napoleon slipped back to Paris, and the French left Egypt in 1801.",
+     "Muhammad Ali tried to build cotton textile factories in Egypt. Resistance from Europe's great powers and cheap imported goods defeated his plans."
+    ],
+    "exits": {
+     "x": {
+      "to": "istanbul08",
+      "at": "p",
+      "travel": "North across the sea...\n\nIstanbul, 1908."
+     },
+     "p": {
+      "to": "sudan",
+      "at": "x",
+      "if": [
+       "khedive_won"
+      ],
+      "locked": "Ahmad Arabi should hear what you have learned.",
+      "travel": "South, up the Nile, past the last Egyptian posts...\n\nThe Sudan, 1898."
+     }
+    },
+    "map": [
+     "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ",
+     "Q::::::::::::::::::::::::::::::::::~~~~~:::Q",
+     "Q::::::::::::::::::::::::::::::::::~~~~~:::Q",
+     "Q::XXXXXXXXXXXXX:::XXXXXXXXXXX:::::~~~~~:*:Q",
+     "Q::XXXXXXXXXXXXX:::XXXXXXXXXXX:t:::~~~~~:::Q",
+     "Q::XXXXXXXXXXXXX:::XXXXXXXXXXX:::::~~~~~:::Q",
+     "Q::::::::::::::::::XXXXXXXXXXX:::::~~~~~:Q:Q",
+     "Q::::::::::::::::::___________:::t:~~~~~:::Q",
+     "Q::::::::::::::::Q:___________:::::~~~~~:::Q",
+     "Q::::::::::::::::::__________F::Z::~~~~~:::Q",
+     "Q::::::::::::::::::___________:::::~~~~~:::Q",
+     "Q::::::::::::::::::::::::::::::::::~~~~~:::Q",
+     "Q,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,~~~~~,,,Q",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,vvvvv,,,p",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,vvvvv,,,p",
+     "Q,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,~~~~~,,,Q",
+     "Q::::::::::::::::::::::::::::::::::~~~~~:::Q",
+     "Q::::::::::::::::::::::::XXX:::::::~~~~~:::Q",
+     "Q::Q:XXXXXXXXX:Q:::::::::::::::::::~~~~~:::Q",
+     "Q::::XXXXXXXXX:::::::::::::::::::::~~~~~:::Q",
+     "Q::::XXXXXXXXX:::::::::::::::::::::XXXXX:::Q",
+     "Q::::XXXXXXXXX:::::::::::::::::::::XXXXX:::Q",
+     "Q:::mmmmmmmmmmm::::::::::::::::::::XXXXX:Q:Q",
+     "Q:::mmmmmmmmmmm::::::::::::::::::::~~~~~:::Q",
+     "Q::::::::::::::::::::::::::::::::::~~~~~:::Q",
+     "Q:Q::::::::::::::::::::::::::::::::~~~~~:::Q",
+     "Q:::::::::::::::Q::::::::::::::::Q:~~~~~:::Q",
+     "Q:*::::::::::::::::::::::::::::::::~~~~~:::Q",
+     "Q::::::::::::::::::::::::::::::::::~~~~~:::Q",
+     "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ"
+    ],
+    "c20": {
+     "stations": [
+      {
+       "at": [
+        34,
+        22
+       ],
+       "name": "the Nile boat",
+       "id": "boat"
+      }
+     ],
+     "decor": [
+      [
+       "c20_pyramids",
+       9,
+       5
+      ],
+      [
+       "c20_azhar",
+       24,
+       6
+      ],
+      [
+       "c20_kpalace",
+       9,
+       21
+      ],
+      [
+       "c20_cottonrow",
+       20,
+       19,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c20_cottonrow",
+       24,
+       19,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c20_cottonrow",
+       28,
+       19,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c20_cottonrow",
+       32,
+       19,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c20_cottonrow",
+       20,
+       21,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c20_cottonrow",
+       24,
+       21,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c20_cottonrow",
+       28,
+       21,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c20_cottonrow",
+       20,
+       23,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c20_cottonrow",
+       24,
+       23,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c20_cottonrow",
+       28,
+       23,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c20_cottonrow",
+       32,
+       23,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c20_cottonrow",
+       20,
+       25,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c20_cottonrow",
+       24,
+       25,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c20_cottonrow",
+       28,
+       25,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c20_cottonrow",
+       32,
+       25,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c20_cotton",
+       26,
+       17
+      ],
+      [
+       "c20_nileboat",
+       37,
+       22
+      ]
+     ],
+     "people": [
+      {
+       "name": "Muhammad Abduh",
+       "sprite": "c20_abduh",
+       "talk": [
+        {
+         "lines": [
+          "Welcome to al-Azhar, Cairo's ancient Muslim university. Thinkers from all over the Islamic world meet here.",
+          "My teacher al-Afghani and I say Muslims must borrow science and technology from the West, and learn to invent again.",
+          "But first see why Egypt is in trouble. The khedive's treasurer needs cotton hauled to the Nile boat. Ask the farmer for a bale."
+         ],
+         "if": [
+          "!abduh_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "abduh_met"
+          ],
+          "note": "In the mid-1800s al-Azhar university in Cairo became a meeting place for Muslim thinkers. Al-Afghani and Muhammad Abduh, his follower, urged borrowing Western science and technology."
+         }
+        },
+        {
+         "lines": [
+          "Three bales of cotton, from the farmer in the fields to the boat on the Nile. Then talk to the treasurer."
+         ],
+         "if": [
+          "abduh_met",
+          "!cotton_done"
+         ]
+        },
+        {
+         "lines": [
+          "Islamic civilization once taught Europe much in science and mathematics. It is fitting that we learn from them now.",
+          "And the Qur'an need not be read word for word as the source of every truth. Reason has a long history in Islam."
+         ]
+        }
+       ],
+       "id": "abduh",
+       "at": [
+        24,
+        8
+       ]
+      },
+      {
+       "name": "Revivalist Scholar",
+       "sprite": "c20_revivalist",
+       "talk": [
+        {
+         "lines": [
+          "I say the answer is not in the West. We must return to the faith as it was lived in the golden age of Muhammad.",
+          "And we must wage holy war to push nonbelievers off Muslim soil. Abduh and I agree on one thing only. Muslims must unite."
+         ],
+         "if": [
+          "!revive_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "revive_met"
+          ],
+          "note": "Some Muslim scholars urged a jihad to force out the Europeans and a return to the religious life of Muhammad's golden age. They and the borrowers could not agree on a way forward."
+         }
+        },
+        {
+         "lines": [
+          "Borrowers and revivalists, arguing in the same courtyard. We have been at it for years."
+         ]
+        }
+       ],
+       "id": "revivalist",
+       "at": [
+        20,
+        9
+       ]
+      },
+      {
+       "name": "Soldier of Muhammad Ali",
+       "sprite": "c20_veteran",
+       "talk": [
+        {
+         "lines": [
+          "In 1798 Napoleon landed here. Near the pyramids his guns tore apart the Mamluk cavalry, who rode out in old armor with spears.",
+          "Then Muhammad Ali took power. He drafted peasants like me, hired French officers and bought Western arms."
+         ],
+         "if": [
+          "!veteran_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "veteran_met"
+          ],
+          "note": "In 1798 Napoleon invaded Egypt. At the Battle of the Pyramids, disciplined French firepower crushed the Mamluk cavalry of Murad, who wore medieval armor and carried spears."
+         }
+        },
+        {
+         "lines": [
+          "Murad, the Mamluk leader, called Napoleon a donkey boy. He stopped laughing quite soon.",
+          "Muhammad Ali's army took Syria from the sultan, and his fleet threatened Istanbul. He died in 1849, a bitter man. Europe had held him back."
+         ],
+         "if": [
+          "veteran_met",
+          "!veteran_more"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "veteran_more"
+          ],
+          "note": "Muhammad Ali built the best army in the Middle East with conscripts, French officers and Western arms. He invaded Syria and threatened Istanbul, but Europe blocked him. He died in 1849."
+         }
+        },
+        {
+         "lines": [
+          "I am very old. I have seen Mamluks, Frenchmen, Albanians and now the British. Only the pyramids stay the same."
+         ]
+        }
+       ],
+       "id": "veteran",
+       "at": [
+        9,
+        7
+       ]
+      },
+      {
+       "name": "Cotton Farmer",
+       "sprite": "c20_farmer",
+       "talk": [
+        {
+         "lines": [
+          "For the treasurer's boat? Take a bale. It is lighter than it looks. Sorry, heavier."
+         ],
+         "if": [
+          "abduh_met",
+          "!cotton_done",
+          "!carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:bale"
+         }
+        },
+        {
+         "lines": [
+          "You have a bale already. The boat is on the river, east of here."
+         ],
+         "if": [
+          "abduh_met",
+          "!cotton_done",
+          "carrying"
+         ]
+        },
+        {
+         "lines": [
+          "Cotton, cotton, cotton. The rulers want it for the markets of Europe, so we grow less grain.",
+          "The landlords grow fat and we go hungry."
+         ],
+         "if": [
+          "!farmer_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "farmer_met"
+          ],
+          "note": "Under Muhammad Ali's successors cotton spread at the expense of food crops. Landlords grew rich, most peasants went hungry, and Egypt came to depend on a single export."
+         }
+        },
+        {
+         "lines": [
+          "If the price of cotton drops in Europe, all of Egypt feels it."
+         ]
+        }
+       ],
+       "id": "farmer",
+       "at": [
+        22,
+        17
+       ]
+      },
+      {
+       "name": "Khedive's Treasurer",
+       "sprite": "c20_treasurer",
+       "talk": [
+        {
+         "lines": [
+          "Three bales on the boat for Europe. It will not even cover this month's interest.",
+          "We owe the financiers of Europe a fortune. Here, take this for your trouble. It is the only thing I have that is not owed to someone."
+         ],
+         "if": [
+          "cotton_done",
+          "!cotton_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "cotton_won"
+          ],
+          "shards": 1,
+          "note": "The khedives could not balance their books and fell deep into debt to European financiers, who wanted Egypt's cheap cotton and a share in the Suez Canal."
+         }
+        },
+        {
+         "lines": [
+          "You think ruling Egypt is easy? Sit in the chair, from Muhammad Ali's day to ours.",
+          "Keep the treasury, the army and our freedom alive, if you can."
+         ],
+         "if": [
+          "cotton_won",
+          "!khedive_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:khedive"
+         }
+        },
+        {
+         "lines": [
+          "Not bad. Go and tell the officer Ahmad Arabi, in the camp by the river. He has opinions about all of this."
+         ],
+         "if": [
+          "khedive_played",
+          "!khedive_won"
+         ]
+        },
+        {
+         "lines": [
+          "Three bales of cotton, from the farmer to the Nile boat. Then we can talk."
+         ],
+         "if": [
+          "abduh_met",
+          "!cotton_done"
+         ]
+        },
+        {
+         "lines": [
+          "Muhammad Ali's heirs have been called khedives since 1867. I only count what they spend."
+         ]
+        }
+       ],
+       "id": "treasurer",
+       "at": [
+        9,
+        23
+       ]
+      },
+      {
+       "name": "Ahmad Arabi",
+       "sprite": "c20_arabi",
+       "talk": [
+        {
+         "lines": [
+          "So you have seen it. Debt, a canal in the hands of foreign bankers, and Turks holding the high ranks in our army.",
+          "The khedive tried to save money by dismissing Egyptian officers and regiments. So this summer we rose. Take this, and remember us."
+         ],
+         "if": [
+          "khedive_played",
+          "!khedive_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "khedive_won"
+          ],
+          "shards": 1,
+          "note": "In 1882 the khedive tried to cut costs by breaking up Egyptian army units. Ahmad Arabi led a revolt. The khedive turned to the British, who crushed it and then dominated Egypt."
+         }
+        },
+        {
+         "lines": [
+          "I am Ahmad Arabi, a small farmer's son from lower Egypt. I studied under Muhammad Abduh, then rose in the khedive's army.",
+          "The officer corps is run by Turks tied to the khedive. We Egyptians have had enough."
+         ],
+         "if": [
+          "!arabi_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "arabi_met"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "South of here lies the Sudan. Egypt has tried to rule it since the 1820s. Cross the river and go and see how that is going."
+         ]
+        }
+       ],
+       "id": "arabi",
+       "at": [
+        31,
+        10
+       ]
+      },
+      {
+       "name": "French Banker",
+       "sprite": "c20_banker",
+       "talk": [
+        {
+         "lines": [
+          "French and British bankers hold a good part of the khedive's shares in the Suez Canal.",
+          "If he cannot repay his loans, we ask our governments to step in. Nothing personal."
+         ],
+         "if": [
+          "!banker_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "banker_met"
+          ],
+          "note": "French and British bankers bought up many of the khedives' canal shares, and urged their governments to step in with force when the khedives could not meet their loan payments."
+         }
+        },
+        {
+         "lines": [
+          "We lend because we want Egypt's cheap cotton. And a canal. Mostly the canal."
+         ]
+        }
+       ],
+       "id": "banker",
+       "at": [
+        14,
+        16
+       ]
+      },
+      {
+       "name": "Canal Pilot",
+       "sprite": "c20_pilot",
+       "talk": [
+        {
+         "lines": [
+          "The Suez Canal was finished in 1869. It joins the Mediterranean to the Red Sea.",
+          "Europe's ships to Asia and East Africa pass through it. Everyone wants to control it."
+         ],
+         "if": [
+          "!pilot_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "pilot_met"
+          ],
+          "note": "The Suez Canal, completed in 1869, linked the Mediterranean and Red seas. It made Egypt a spot of huge strategic value, a vital link between Europe and its empires."
+         }
+        },
+        {
+         "lines": [
+          "Which thing belongs to which land? Answer, and you can have what I fished out of the canal."
+         ],
+         "if": [
+          "pilot_met",
+          "!pilot_quiz"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "region",
+          "count": 1,
+          "win": {
+           "lines": [
+            "You know your way around. Here it is, still a bit wet."
+           ],
+           "do": {
+            "set": [
+             "pilot_quiz"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Wrong shore. Try me again later."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "I steer ships between two seas for a living. Good work, if a little narrow."
+         ]
+        }
+       ],
+       "id": "pilot",
+       "at": [
+        33,
+        16
+       ]
+      },
+      {
+       "name": "British Consul",
+       "sprite": "c20_consul",
+       "talk": [
+        {
+         "lines": [
+          "Our ships have shelled Arabi's coastal batteries, and our troops are going ashore.",
+          "Egypt will keep its khedive. But British consuls and advisors will decide things from now on, money and foreign affairs above all."
+         ],
+         "if": [
+          "!consul_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "consul_met"
+          ],
+          "note": "Egypt was never formally colonized. But after 1882 British consuls ruled through puppet khedives, and The British ran Egypt's money and its dealings abroad."
+         }
+        },
+        {
+         "lines": [
+          "There were riots in Alexandria and mutinies in the army. The khedive was frightened, so he asked for us."
+         ]
+        }
+       ],
+       "id": "consul",
+       "at": [
+        41,
+        17
+       ]
+      }
+     ]
+    }
+   },
+   "sudan": {
+    "name": "The Sudan, 1898",
+    "sub": "The Mahdist state on the upper Nile",
+    "ambient": "dust",
+    "birds": {
+     "sprite": "pigeon",
+     "n": 2
+    },
+    "scrolls": [
+     "Jihads like the Mahdi's had swept through Africa south of the Sahara since the 1700s. His was the most extreme and violent of these answers to the growing threat of Europe.",
+     "The French set out to seize Algeria before 1830. After 1900 Tunisia and Morocco came under French control, and Italy took Libya."
+    ],
+    "exits": {
+     "x": {
+      "to": "cairo",
+      "at": "p",
+      "travel": "North, down the Nile...\n\nCairo, 1882."
+     },
+     "p": {
+      "to": "canton",
+      "at": "x",
+      "if": [
+       "mahdi_won"
+      ],
+      "locked": "The Khalifa is waiting to hear from you.",
+      "travel": "East, across all of Asia, and back sixty years...\n\nCanton, on the south coast of China. 1839."
+     }
+    },
+    "map": [
+     "KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+     "KddddddddddddddddddddddddddddddddddddddddddK",
+     "Kd*ddddddddddddddddddddddddddddddddddddddddK",
+     "KddddddddddddddddddddddddddddddddddddddddddK",
+     "KdddddddddddtddddddddddddddddddddddddddddddK",
+     "KdddddtddddddddddddXXXXXXXddddddddtddddddddK",
+     "KddddddddddddddddddXXXXXXXdddddddddddddddddK",
+     "KddddddddtdddddddddXXXXXXXdddddddddddtdddddK",
+     "Kddddddddddddddddd\":::::::\"ddddddddddddddddK",
+     "KdddtddddddddXXXdd:::::::::dddddtddddddddddK",
+     "Kddddddddddddddddd:::::::::ddddddddddddtdddK",
+     "Kddddddddddddddddd:::::::::ddddddddddddddddK",
+     "K::::::::::::::::::::::::::::::::::::::::::K",
+     "x::::::::::::::::::::::::::::::::::::::::::p",
+     "x::::::::::::::::::::::::::::::::::::::::::p",
+     "KddddddddddddddddddddddddddddddddddddddddddK",
+     "KdddddddddddddddddddddddddddddddXXXXXXXddQdK",
+     "KdQdddXXXXXXXdddddddddddddddddddXXXXXXXddddK",
+     "KdddddXXXXXXXdddddddddddddddddddXXXXXXXddddK",
+     "KdddddXXXXXXXdddddddddddddddXXXddddddddddddK",
+     "K::::::::::::::::::::::::::::::::::::::::::K",
+     "K:::::::::::::::::::::::Q::::::::::::::::*:K",
+     "K::::::::::::::Q:::::::::::::::::::::::::::K",
+     "K::Q:::::::::::::::::::::::::::::::::::::::K",
+     "K::::::::::::::::::::::::::::::::::::::::Q:K",
+     "~~~~~~~~~~~~~~~~~~XXXXX~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~XXXXX~~~~~~~~~~~XXXXX~~~~~",
+     "~~~~~~~~~~~~~~~~~~XXXXX~~~~~~~~~~~XXXXX~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~XXXXX~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    ],
+    "c20": {
+     "decor": [
+      [
+       "c20_mudhouse",
+       22,
+       7
+      ],
+      [
+       "c20_camel",
+       14,
+       9
+      ],
+      [
+       "c20_camel",
+       29,
+       19
+      ],
+      [
+       "c20_mudhouse",
+       9,
+       19
+      ],
+      [
+       "c20_mudhouse",
+       35,
+       18
+      ],
+      [
+       "c20_grainrow",
+       27,
+       22,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c20_grainrow",
+       31,
+       22,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c20_grainrow",
+       35,
+       22,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c20_grainrow",
+       39,
+       22,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c20_nileboat",
+       20,
+       27
+      ],
+      [
+       "c20_nileboat",
+       36,
+       28
+      ]
+     ],
+     "people": [
+      {
+       "name": "Khalifa Abdallahi",
+       "sprite": "c20_khalifa",
+       "talk": [
+        {
+         "lines": [
+          "I am the Khalifa Abdallahi. I was one of the Mahdi's commanders. When he died of typhus at the height of his power, I took his place.",
+          "We have built a strong state here. Now a British general named Kitchener is marching on us.",
+          "Before you judge us, hear three of my people. The boat builder, the camel herder and the river farmer. Then come back."
+         ],
+         "if": [
+          "!khalifa_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "khalifa_met"
+          ],
+          "note": "After the Mahdi died of typhus, the Khalifa Abdallahi, one of his most skillful commanders, led the Mahdists. Under him they built a strong, expansive state in the Sudan."
+         }
+        },
+        {
+         "lines": [
+          "You understand us now. Whatever comes at Omdurman, remember what you learned here. Take this with you."
+         ],
+         "if": [
+          "mahdi_played",
+          "!mahdi_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "mahdi_won"
+          ],
+          "shards": 1,
+          "note": "At Omdurman, in 1898, Kitchener's machine guns and artillery slaughtered thousands of Mahdist cavalry. The Mahdist state fell less than a year later."
+         }
+        },
+        {
+         "lines": [
+          "You have listened well. Now see the judge among the tents to the east. He will test what you know of our laws and our story."
+         ],
+         "if": [
+          "voices>=3",
+          "!mahdi_played"
+         ]
+        },
+        {
+         "lines": [
+          "Hear three of my people first. The boat builder by the river, the camel herder and the river farmer."
+         ],
+         "if": [
+          "khalifa_met"
+         ]
+        },
+        {
+         "lines": [
+          "For nearly ten years our armies have pressed our neighbors on every side, Egypt among them."
+         ]
+        }
+       ],
+       "id": "khalifa",
+       "at": [
+        22,
+        9
+       ]
+      },
+      {
+       "name": "Boat Builder",
+       "sprite": "c20_boat",
+       "talk": [
+        {
+         "lines": [
+          "Muhammad Ahmad was a boat builder's son, like me. The head of a Sufi brotherhood taught him.",
+          "His family claimed descent from the Prophet. Then came his visions, and an escape from the Egyptians that looked like a miracle.",
+          "So people took him for the Mahdi, the promised deliverer."
+         ],
+         "if": [
+          "!seen_boat"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_boat"
+          ],
+          "add": {
+           "voices": 1
+          },
+          "note": "Muhammad Ahmad, a boat builder's son taught by a Sufi master, came to be accepted as the Mahdi, the promised deliverer. He proclaimed a jihad against the Egyptians and the British."
+         }
+        },
+        {
+         "lines": [
+          "A boat builder's son who shook an empire. I tell my own son to tidy his tools."
+         ]
+        }
+       ],
+       "id": "boat",
+       "at": [
+        17,
+        24
+       ]
+      },
+      {
+       "name": "Camel Herder",
+       "sprite": "c20_nomad",
+       "talk": [
+        {
+         "lines": [
+          "We herders of the dry plains fought Egypt from the start, back in the 1820s.",
+          "Then in the 1870s Egypt tried to stamp out the slave trade. That angered Nile town traders against the herding peoples alike."
+         ],
+         "if": [
+          "!seen_nomad"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_nomad"
+          ],
+          "add": {
+           "voices": 1
+          },
+          "note": "Egypt tried to conquer the Sudan from the 1820s. Camel and cattle herding nomads led the resistance. Egyptian efforts in the 1870s to end the slave trade angered many in the north."
+         }
+        },
+        {
+         "lines": [
+          "My camel does not care who rules. She dislikes everyone equally."
+         ]
+        }
+       ],
+       "id": "nomad",
+       "at": [
+        13,
+        11
+       ]
+      },
+      {
+       "name": "River Farmer",
+       "sprite": "c20_sfarmer",
+       "talk": [
+        {
+         "lines": [
+          "We who farm the thin green strip by the river were the easiest for Egypt to rule. Their officials sat in Khartoum.",
+          "They were corrupt, and their taxes crushed us. And they played favorites among the tribes."
+         ],
+         "if": [
+          "!seen_sfarmer"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_sfarmer"
+          ],
+          "add": {
+           "voices": 1
+          },
+          "note": "Egyptian rule was centered in river towns such as Khartoum. It was notoriously corrupt, taxed the peasants heavily and favored some Sudanic tribes over others."
+         }
+        },
+        {
+         "lines": [
+          "The river gives, and the tax man takes. It was ever so."
+         ]
+        }
+       ],
+       "id": "sfarmer",
+       "at": [
+        33,
+        23
+       ]
+      },
+      {
+       "name": "Mahdist Judge",
+       "sprite": "c20_judge",
+       "talk": [
+        {
+         "lines": [
+          "The Mahdi promised to purge Islam of superstition and bad practices, and return the faith to its first purity.",
+          "Let us see what you know. In each group of four, one thing does not belong. Find it."
+         ],
+         "if": [
+          "voices>=3",
+          "!mahdi_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:mahdi"
+         }
+        },
+        {
+         "lines": [
+          "Sharp eyes. Tell the Khalifa."
+         ],
+         "if": [
+          "mahdi_played",
+          "!mahdi_won"
+         ]
+        },
+        {
+         "lines": [
+          "Hear the people first, as the Khalifa asked. Then I will test you."
+         ],
+         "if": []
+        },
+        {
+         "lines": [
+          "No smoking, no dancing, no strong drink. And theft is punished hard. Those are the rules here."
+         ]
+        }
+       ],
+       "id": "judge",
+       "at": [
+        33,
+        11
+       ]
+      },
+      {
+       "name": "Mahdist Horseman",
+       "sprite": "c20_horseman",
+       "talk": [
+        {
+         "lines": [
+          "The Mahdi fought like a guerrilla, and we won great victories over the Egyptians. His blessings and charms gave us courage.",
+          "They say the British bring machine guns. We have spears, and garments that turn harm away."
+         ],
+         "if": [
+          "!horse_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "horse_met"
+          ],
+          "note": "The Mahdi's guerrilla tactics, and his followers' trust in his blessings and magical charms, won stunning victories over the Egyptians. Soon the Mahdists held most of today's Sudan."
+         }
+        },
+        {
+         "lines": [
+          "When did it all happen? Answer me, and you can have the stone I found under my saddle."
+         ],
+         "if": [
+          "horse_met",
+          "!horse_quiz"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "timeline",
+          "count": 1,
+          "win": {
+           "lines": [
+            "You know your years. Here, it was making my horse grumpy."
+           ],
+           "do": {
+            "set": [
+             "horse_quiz"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "No. Ride around and think, then try again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "My horse is brave. I have not told him about the machine guns."
+         ]
+        }
+       ],
+       "id": "horseman",
+       "at": [
+        27,
+        16
+       ]
+      },
+      {
+       "name": "Sufi Student",
+       "sprite": "c20_sufi",
+       "talk": [
+        {
+         "lines": [
+          "People here looked for the signs of the Mahdi. A cleft between the teeth, and a mole on the right cheek. Muhammad Ahmad had both.",
+          "At one point his successors even dreamed of toppling the Ottoman sultan and invading Europe."
+         ],
+         "if": [
+          "!sufi_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "sufi_met"
+          ],
+          "note": "Local people linked a cleft between the teeth and a mole on the right cheek with the promised Mahdi. Muhammad Ahmad had both, and it added to his reputation."
+         }
+        },
+        {
+         "lines": [
+          "He broke with his own Sufi master and gathered his own followers. Then the visions began."
+         ]
+        }
+       ],
+       "id": "sufi",
+       "at": [
+        8,
+        16
+       ]
+      },
+      {
+       "name": "Egyptian Prisoner",
+       "sprite": "c20_prisoner",
+       "talk": [
+        {
+         "lines": [
+          "Most foreigners here were jailed or thrown out. I was not thrown out.",
+          "The Mahdi called us Egyptians heretics, and the British infidels. And the ban on slavery? Lifted."
+         ],
+         "if": [
+          "!prisoner_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "prisoner_met"
+          ],
+          "note": "The Mahdists enforced Islamic religious practices strictly, imprisoned or expelled most foreigners and lifted the ban on slavery."
+         }
+        },
+        {
+         "lines": [
+          "Khartoum was the center of Egyptian government in the Sudan. I used to have a desk there. I miss the desk."
+         ]
+        }
+       ],
+       "id": "prisoner",
+       "at": [
+        9,
+        21
+       ]
+      }
+     ]
+    }
+   },
+   "canton": {
+    "name": "Canton, 1839",
+    "sub": "Commissioner Lin against the opium trade",
+    "ambient": "leaves",
+    "birds": {
+     "sprite": "gull",
+     "n": 3
+    },
+    "scrolls": [
+     "The early Qing kept the exams and honored Confucian ways. The Kangxi emperor was a real Confucian scholar, and he paid huge teams of scholars to build giant encyclopedias.",
+     "After the first war Hong Kong became a center of British trade, and five other ports were opened. A second war followed in the late 1850s."
+    ],
+    "exits": {
+     "x": {
+      "to": "sudan",
+      "at": "p",
+      "travel": "West across Asia...\n\nThe Sudan, 1898."
+     },
+     "p": {
+      "to": "beijing",
+      "at": "x",
+      "if": [
+       "opium_won"
+      ],
+      "locked": "Commissioner Lin has more to say.",
+      "travel": "North to the capital, as the century runs out...\n\nBeijing, 1900."
+     }
+    },
+    "map": [
+     "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+     "B..........................................B",
+     "B.*........................................B",
+     "B..........................................B",
+     "B..T..........T..XXXXXXXXXXX..T..........T.B",
+     "B....XXXXXXX.....XXXXXXXXXXX.....XXXXXXX...B",
+     "B....XXXXXXX.....XXXXXXXXXXX.....XXXXXXX...B",
+     "B....XXXXXXX.....XXXXXXXXXXX.....XXXXXXX...B",
+     "B................._________................B",
+     "B................L_________L.............T.B",
+     "B................._________................B",
+     "B................._________................B",
+     "B,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,B",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
+     "B..........................................B",
+     "B..........................................B",
+     "B..T....................T.....XXXXXXXXX..*.B",
+     "B.............T...............XXXXXXXXX....B",
+     "B...,,XXXXX,,.................XXXXXXXXX....B",
+     "B...,,XXXXX,,.................XXXXXXXXXXXX.B",
+     "B,,,,,,,,,,,,,,,,,,,,,,,,,,,_______________B",
+     "B,,,,,,,,,,,,,,,,,,,,,,,,,,,_______________B",
+     "EEEEEEEEEEEEEEEEEEE,,,EEEEEEEEEEEEEEEEEEEEEE",
+     "~~~~~~~~~~~~~~~~~~~vvv~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~vvv~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~XXXXXXX~~~~~~vvv~~~~~~~~XXXXXXX~~~~~~~",
+     "~~~~~~XXXXXXX~~~~~~~~~~~~~~~~~XXXXXXX~~~~~~~",
+     "~~~~~~XXXXXXX~~~~~~~~~~~~~~~~~XXXXXXX~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    ],
+    "c20": {
+     "stations": [
+      {
+       "at": [
+        8,
+        22
+       ],
+       "name": "the commissioner's yard",
+       "id": "yard"
+      }
+     ],
+     "decor": [
+      [
+       "c20_yamen",
+       22,
+       7
+      ],
+      [
+       "c20_chouse",
+       8,
+       7
+      ],
+      [
+       "c20_chouse",
+       36,
+       7
+      ],
+      [
+       "c20_yard",
+       8,
+       20
+      ],
+      [
+       "c20_factory",
+       34,
+       20
+      ],
+      [
+       "c20_chests",
+       40,
+       20
+      ],
+      [
+       "c20_junk",
+       9,
+       28
+      ],
+      [
+       "c20_gunboat",
+       33,
+       28
+      ]
+     ],
+     "people": [
+      {
+       "name": "Lin Zexu",
+       "sprite": "c20_lin",
+       "talk": [
+        {
+         "lines": [
+          "I am Lin Zexu. The emperor sent me to stamp out the opium trade by every means I have.",
+          "I asked the foreign merchants and naval officers to help end it. They refused. So I blockaded their trading area and searched their warehouses.",
+          "Carry three chests of opium from their warehouse to my yard in the west. All of it will be destroyed."
+         ],
+         "if": [
+          "!lin_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "lin_met"
+          ],
+          "note": "Near 1840 the emperor dispatched Lin Zexu, an official famous for his honesty, to end the opium trade. He blockaded the European trading areas in Canton and seized their opium."
+         }
+        },
+        {
+         "lines": [
+          "Good. Every chest will be destroyed.",
+          "The merchants are furious. They say I broke their property rights and something they call free trade. Take this for your work."
+         ],
+         "if": [
+          "chests_done",
+          "!chests_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "chests_won"
+          ],
+          "shards": 1,
+          "note": "The British said Lin's seizures violated the merchants' property rights and free trade, and threatened to send forces. When Lin persisted, war broke out in late 1839."
+         }
+        },
+        {
+         "lines": [
+          "So that is how the trade runs, and what the British may do about me. I will not stop.",
+          "If it goes badly, I expect I will be the one blamed."
+         ],
+         "if": [
+          "opium_played",
+          "!opium_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "opium_won"
+          ],
+          "shards": 1,
+          "note": "British gunboats routed China's old war junks, and a British force won on land. The emperor had to sue for peace, and he sent Lin away to a distant province in disgrace."
+         }
+        },
+        {
+         "lines": [
+          "Three chests, from the foreign warehouse by the water to my yard in the west."
+         ],
+         "if": [
+          "lin_met",
+          "!chests_done"
+         ]
+        },
+        {
+         "lines": [
+          "The river pilot on the pier knows every ship that passes. Go out on the water with him."
+         ],
+         "if": [
+          "chests_won",
+          "!opium_played"
+         ]
+        },
+        {
+         "lines": [
+          "Edicts against opium go back to the early 1700s. Nobody enforced them. I do."
+         ]
+        }
+       ],
+       "id": "lin",
+       "at": [
+        22,
+        9
+       ]
+      },
+      {
+       "name": "Warehouse Guard",
+       "sprite": "c20_guard",
+       "talk": [
+        {
+         "lines": [
+          "By order of Commissioner Lin. One chest. Do not open it, do not sniff it."
+         ],
+         "if": [
+          "lin_met",
+          "!chests_done",
+          "!carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:chest"
+         }
+        },
+        {
+         "lines": [
+          "Take that one to the yard first."
+         ],
+         "if": [
+          "lin_met",
+          "!chests_done",
+          "carrying"
+         ]
+        },
+        {
+         "lines": [
+          "Each chest weighs 133 pounds. I know, because I have moved a great many today."
+         ],
+         "if": [
+          "!guard_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "guard_met"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "When we chased the dealers out of Canton in the 1820s, they only moved to nearby islands and hidden coves."
+         ]
+        }
+       ],
+       "id": "guard",
+       "at": [
+        34,
+        22
+       ]
+      },
+      {
+       "name": "River Pilot",
+       "sprite": "c20_rpilot",
+       "talk": [
+        {
+         "lines": [
+          "I have steered every kind of ship past Canton. Come out on the water.",
+          "Catch only what fits the call. What China sold, what the British did, and what Commissioner Lin did."
+         ],
+         "if": [
+          "chests_won",
+          "!opium_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:opium"
+         }
+        },
+        {
+         "lines": [
+          "You can read the river. Go and tell the commissioner."
+         ],
+         "if": [
+          "opium_played",
+          "!opium_won"
+         ]
+        },
+        {
+         "lines": [
+          "The commissioner has work for you first. I will be here. The river is not going anywhere."
+         ],
+         "if": [
+          "!chests_won"
+         ]
+        },
+        {
+         "lines": [
+          "European and other foreign traders have flocked to Canton for a long time. Good for a pilot."
+         ]
+        }
+       ],
+       "id": "rpilot",
+       "at": [
+        20,
+        25
+       ]
+      },
+      {
+       "name": "Comprador",
+       "sprite": "c20_comprador",
+       "talk": [
+        {
+         "lines": [
+          "We compradors handle the import and export trade here on the south coast. Overseas trade made us rich.",
+          "We are one of China's main links to the outside world."
+         ],
+         "if": [
+          "!comp_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "comp_met"
+          ],
+          "note": "Profits from overseas trade created the compradors, wealthy merchants who ran goods in and out along southern China and linked China to the outside world."
+         }
+        },
+        {
+         "lines": [
+          "Under the late Ming, travel overseas was restricted. The Qing freed our merchants from that."
+         ]
+        }
+       ],
+       "id": "comprador",
+       "at": [
+        27,
+        16
+       ]
+      },
+      {
+       "name": "Tea Merchant",
+       "sprite": "c20_tea",
+       "talk": [
+        {
+         "lines": [
+          "For centuries the British wanted our silk, porcelain and tea. They had little that we wanted, so they paid in silver.",
+          "Then they found opium, raised in upland eastern India. Now the silver flows out instead of in."
+         ],
+         "if": [
+          "!tea_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "tea_met"
+          ],
+          "note": "The British paid silver for Chinese tea, silk and porcelain until they began selling opium from India. Then China's trade balance reversed and silver flowed out of the country."
+         }
+        },
+        {
+         "lines": [
+          "Do you know the words of these times? Answer, and I will give you what I found in a tea chest."
+         ],
+         "if": [
+          "tea_met",
+          "!tea_quiz"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "vocab",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Correct. Here. It smells faintly of jasmine now."
+           ],
+           "do": {
+            "set": [
+             "tea_quiz"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "No. Have some tea and try again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Tea, porcelain, silk. Honest goods. I sleep well at night."
+         ]
+        }
+       ],
+       "id": "tea",
+       "at": [
+        8,
+        9
+       ]
+      },
+      {
+       "name": "British Merchant",
+       "sprite": "c20_british",
+       "talk": [
+        {
+         "lines": [
+          "About 4,500 chests a year, early in this century. Nearly 40,000 by now. Business has been splendid.",
+          "Or it was, until this Commissioner Lin. Our government will hear of this!"
+         ],
+         "if": [
+          "!brit_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "brit_met"
+          ],
+          "note": "In the early 1800s about 4,500 chests of opium a year were sold along southern China. By 1839, just before the war, the Chinese imported nearly 40,000 chests."
+         }
+        },
+        {
+         "lines": [
+          "Opium grows in China too. But the Indian kind is far stronger, and that is what the buyers want."
+         ]
+        }
+       ],
+       "id": "british",
+       "at": [
+        40,
+        22
+       ]
+      },
+      {
+       "name": "Tired Official",
+       "sprite": "c20_official",
+       "talk": [
+        {
+         "lines": [
+          "By last year about one person in a hundred in China was hooked on opium. Officials neglect their work. Laborers leave theirs.",
+          "I should be at my desk right now, come to think of it."
+         ],
+         "if": [
+          "!official_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "official_met"
+          ],
+          "note": "By 1838 about one in a hundred of over 400 million Chinese were hooked on opium. Officials neglected their duties, and laborers and peasants abandoned their work."
+         }
+        },
+        {
+         "lines": [
+          "Opium dens have spread through the towns and villages at an alarming rate."
+         ]
+        }
+       ],
+       "id": "official",
+       "at": [
+        13,
+        10
+       ]
+      },
+      {
+       "name": "Exam Candidate",
+       "sprite": "c20_candidate",
+       "talk": [
+        {
+         "lines": [
+          "The exams are rotten with cheating. Examiners take bribes. Rich men pay poor scholars to sit the test for their sons.",
+          "A man named Hong Xiuquan has failed four times. In 1836, at Whampoa near here, he met missionaries from the United States."
+         ],
+         "if": [
+          "!cand_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "cand_met"
+          ],
+          "note": "By the late 1700s the exam system was riddled with cheating and favoritism, and posts could be bought. In 1711 failed students at Yangzhou protested bribes paid by salt merchants."
+         }
+        },
+        {
+         "lines": [
+          "One merchant's son won high honors. He spent the exam days hundreds of miles away. I spent them in a cubicle."
+         ]
+        }
+       ],
+       "id": "candidate",
+       "at": [
+        36,
+        9
+       ]
+      },
+      {
+       "name": "War Junk Captain",
+       "sprite": "c20_junkcap",
+       "talk": [
+        {
+         "lines": [
+          "My war junk is old. The British have gunboats.",
+          "We treat these Europeans like the nomads of old. I fear they are a very different sort of challenge."
+         ],
+         "if": [
+          "!junk_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "junk_met"
+          ],
+          "note": "The Qing treated Europeans like the nomads they saw as barbarians. But the Scientific and Industrial Revolutions gave Europe better organization and technology."
+         }
+        },
+        {
+         "lines": [
+          "England has 7 million people. China has 400 million. You would think that settles it. It does not."
+         ]
+        }
+       ],
+       "id": "junkcap",
+       "at": [
+        4,
+        22
+       ]
+      }
+     ]
+    }
+   },
+   "beijing": {
+    "name": "Beijing, 1900",
+    "sub": "The last years of the Qing dynasty",
+    "ambient": "petals",
+    "birds": {
+     "sprite": "pigeon",
+     "n": 3
+    },
+    "scrolls": [
+     "In 1905 China held its final civil service exams. It marked the end of a pattern of life the Chinese had kept for nearly 2,500 years.",
+     "The reformer Liang Qichao wrote that China must study how other nations grew strong, and that it needed a parliament under a constitution, and leaders who answer to it."
+    ],
+    "exits": {
+     "x": {
+      "to": "canton",
+      "at": "p",
+      "travel": "South to the coast...\n\nCanton, 1839."
+     }
+    },
+    "map": [
+     "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+     "R__________________________________________R",
+     "R_*____________XXXXXXXXXXXXXXX_____________R",
+     "R______________XXXXXXXXXXXXXXX_____________R",
+     "R__T______T____XXXXXXXXXXXXXXX___XXXXXXXXX_R",
+     "R______________XXXXXXXXXXXXXXX___XXXXXXXXX_R",
+     "R______________XXXXXXXXXXXXXXX___XXXXXXXXX_R",
+     "R____________L_________________L_XXXXXXXXX_R",
+     "R__________________________________________R",
+     "R__________________________________________R",
+     "R________________________________________*_R",
+     "R__________________________________________R",
+     "R,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,R",
+     "R__________________________________________R",
+     "R__________________________________________R",
+     "R______________________SgggggggggggggggggS_R",
+     "R__XXXXXXXXXXX_________ggggggggggggggggggg_R",
+     "R__XXXXXXXXXXX_________gggllllllllllllllgg_R",
+     "R__XXXXXXXXXXX_________gggllllllllllllllgg_R",
+     "R__XXXXXXXXXXX_________ggglllXXXXXXXXXllgg_R",
+     "R_sssssssssssss________gGglllXXXXXXXXXllgg_R",
+     "R_sssssssssssss________ggglllXXXXXXXXXllgg_R",
+     "R_sssssssssssss________gggllllllllllllllgg_R",
+     "R______________________gggllllllllllllllgg_R",
+     "R__T___________________ggggggggggggggggggg_R",
+     "R_____________T_____T__SgggggggggggggggggS_R",
+     "R__________________________________________R",
+     "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+    ],
+    "c20": {
+     "decor": [
+      [
+       "c20_gate",
+       22,
+       6
+      ],
+      [
+       "c20_legation",
+       37,
+       7
+      ],
+      [
+       "c20_yamen",
+       8,
+       21
+      ],
+      [
+       "c20_marbleboat",
+       33,
+       23
+      ]
+     ],
+     "people": [
+      {
+       "name": "Reform Official",
+       "sprite": "c20_reformer",
+       "talk": [
+        {
+         "lines": [
+          "Quietly, please. In 1898 the dowager empress Cixi crushed our reforms. The emperor, her own nephew, is shut up in the Forbidden City.",
+          "My friends were executed or driven from China. Yet China must change or fall.",
+          "Hear three voices of this troubled time. An old soldier, a Boxer and a student. Then find me again."
+         ],
+         "if": [
+          "!reformer_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "reformer_met"
+          ],
+          "note": "In 1898 the dowager empress Cixi and her allies smashed the boldest push for reform. The emperor was imprisoned in the Forbidden City, and leading reformers were executed or driven out."
+         }
+        },
+        {
+         "lines": [
+          "You know the names that made this century. One day soon the Qing will be only a name too.",
+          "Your rift is in the imperial garden, beside that foolish marble boat. Take this."
+         ],
+         "if": [
+          "names_played",
+          "!names_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "names_won"
+          ],
+          "shards": 1,
+          "note": "In late 1911 secret society risings, student protests and army mutinies spread. The Manchus had to abdicate, and in February 1912 Puyi, the boy who was China's last emperor, was deposed."
+         }
+        },
+        {
+         "lines": [
+          "You have heard them. Now see the old examiner by the exam hall, to the southwest. He still loves a test."
+         ],
+         "if": [
+          "echoes>=3",
+          "!names_played"
+         ]
+        },
+        {
+         "lines": [
+          "Three voices. The old soldier in the west, the Boxer by the garden and the student with no queue."
+         ],
+         "if": [
+          "reformer_met"
+         ]
+        },
+        {
+         "lines": [
+          "The court resists every far-reaching reform. It is the only hope of saving the dynasty, and they will not take it."
+         ]
+        }
+       ],
+       "id": "reformer",
+       "at": [
+        22,
+        9
+       ]
+      },
+      {
+       "name": "Old Soldier",
+       "sprite": "c20_qveteran",
+       "talk": [
+        {
+         "lines": [
+          "I marched with Zeng Guofan against the Taipings. Their prophet, Hong Xiuquan, preached his own kind of Christianity.",
+          "They took Nanjing in 1853 and made it their capital. They smashed ancestral tablets and seized the gentry's land.",
+          "So the scholar-gentry rallied to the Qing. Zeng raised an army in his own province, just in time."
+         ],
+         "if": [
+          "!seen_qveteran"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_qveteran"
+          ],
+          "add": {
+           "echoes": 1
+          },
+          "note": "The Taiping Rebellion of the 1850s and 1860s under Hong Xiuquan, took Nanjing in 1853. Scholar-gentry such as Zeng Guofan raised provincial armies that helped crush it."
+         }
+        },
+        {
+         "lines": [
+          "The Taipings promised land and a better life. They delivered quarrels. Their leaders plotted against each other."
+         ]
+        }
+       ],
+       "id": "qveteran",
+       "at": [
+        6,
+        10
+       ]
+      },
+      {
+       "name": "Boxer",
+       "sprite": "c20_boxer",
+       "talk": [
+        {
+         "lines": [
+          "We will drive every foreigner out of China! Our rising began in 1898.",
+          "There are people in the Qing household who back us in secret. Do not tell anyone I said so."
+         ],
+         "if": [
+          "!seen_boxer"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_boxer"
+          ],
+          "add": {
+           "echoes": 1
+          },
+          "note": "The Boxer Rebellion broke out in 1898, aiming to expel the foreigners. Members of the Qing household secretly backed it. The imperialist powers put it down in 1901 and gained more control."
+         }
+        },
+        {
+         "lines": [
+          "Out with the foreigners! You are not a foreigner, are you? You dress strangely."
+         ]
+        }
+       ],
+       "id": "boxer",
+       "at": [
+        30,
+        16
+       ]
+      },
+      {
+       "name": "Student",
+       "sprite": "c20_student",
+       "talk": [
+        {
+         "lines": [
+          "See? No queue. The Manchus order every Chinese man to wear that braid. The Taipings cut theirs off, and so have we.",
+          "We listen to men like Sun Yat-sen. We do not want another dynasty. We want a strong new nation, and help for the peasants and workers."
+         ],
+         "if": [
+          "!seen_student"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_student"
+          ],
+          "add": {
+           "echoes": 1
+          },
+          "note": "Young rebels with Western-style schooling, many of them sons of port city merchants, joined secret societies such as the Triads. Sun Yat-sen was one of their clearest voices."
+         }
+        },
+        {
+         "lines": [
+          "Secret societies like the Triads were our training ground. I should not have told you that either."
+         ]
+        }
+       ],
+       "id": "student",
+       "at": [
+        16,
+        17
+       ]
+      },
+      {
+       "name": "Old Examiner",
+       "sprite": "c20_examiner",
+       "talk": [
+        {
+         "lines": [
+          "A test? At last, someone asks. Match each name of this dynasty to what it means.",
+          "No cheat sheets. I have seen every trick."
+         ],
+         "if": [
+          "echoes>=3",
+          "!names_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:names"
+         }
+        },
+        {
+         "lines": [
+          "Passed, and honestly too. Go and tell the reform official."
+         ],
+         "if": [
+          "names_played",
+          "!names_won"
+         ]
+        },
+        {
+         "lines": [
+          "Come back when you have heard more of this age. One should study before a test."
+         ],
+         "if": []
+        },
+        {
+         "lines": [
+          "The Manchus kept the exams when they took China, and had their own sons taught the classics. Now some at court doubt the old learning."
+         ]
+        }
+       ],
+       "id": "examiner",
+       "at": [
+        8,
+        23
+       ]
+      },
+      {
+       "name": "Empress Dowager Cixi",
+       "sprite": "c20_cixi",
+       "talk": [
+        {
+         "lines": [
+          "I am the Empress Dowager. Reform? The old order has served China well enough.",
+          "Money was raised for modern warships. They say I spent it on a great marble boat for this lake. It is a very fine boat."
+         ],
+         "if": [
+          "!cixi_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "cixi_met"
+          ],
+          "note": "It was widely reported that Cixi took funds raised to build modern warships and used them to build a huge marble boat in a lake of the imperial gardens."
+         }
+        },
+        {
+         "lines": [
+          "It does not sail. That is not the point of it."
+         ]
+        }
+       ],
+       "id": "cixi",
+       "at": [
+        33,
+        17
+       ]
+      },
+      {
+       "name": "Flood Refugee",
+       "sprite": "c20_refugee",
+       "talk": [
+        {
+         "lines": [
+          "I am from Shandong. Nobody paid to mend the great dikes of the Yellow River. The river broke loose and drowned our farms.",
+          "Now the roads are full of beggars and bandits. When bandits come the troops are away, and when troops come the bandits are gone."
+         ],
+         "if": [
+          "!refugee_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "refugee_met"
+          ],
+          "note": "Money meant for public works was diverted. By the 1850s the neglected Yellow River dikes had failed near Shandong, flooding farmland and leaving millions of peasants with nothing."
+         }
+        },
+        {
+         "lines": [
+          "Bandits everywhere. The old people say that is a sure sign a dynasty is ending."
+         ]
+        }
+       ],
+       "id": "refugee",
+       "at": [
+        4,
+        16
+       ]
+      },
+      {
+       "name": "Foreign Ambassador",
+       "sprite": "c20_diplomat",
+       "talk": [
+        {
+         "lines": [
+          "China was forced to accept ambassadors like me at court. It meant admitting that other nations are its equals. That stung.",
+          "Britain, France, Germany and Russia hold long leases on ports. British officials oversee China's foreign trade and customs."
+         ],
+         "if": [
+          "!dip_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "dip_met"
+          ],
+          "note": "After its defeats China had to open ports, accept European ambassadors at court and let British officials oversee its trade and customs. By the 1890s, 90 ports were open to foreigners."
+         }
+        },
+        {
+         "lines": [
+          "Do you know why things fell out this way? Answer, and you may have this. I cannot find it in any treaty."
+         ],
+         "if": [
+          "dip_met",
+          "!dip_quiz"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "cause",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Precisely. Here you are."
+           ],
+           "do": {
+            "set": [
+             "dip_quiz"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "No. Consider it and ask me again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Our enclaves here are guarded by our own troops and fly our own flags."
+         ]
+        }
+       ],
+       "id": "diplomat",
+       "at": [
+        37,
+        9
+       ]
+      },
+      {
+       "name": "Provincial Governor",
+       "sprite": "c20_governor",
+       "talk": [
+        {
+         "lines": [
+          "We provincial leaders began the self-strengthening movement. We modernized our armies and welcomed Western railways and factories.",
+          "Even so, in 1894 and 1895 China lost a war with Japan. A shock."
+         ],
+         "if": [
+          "!gov_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "gov_met"
+          ],
+          "note": "The self-strengthening movement, led by provincial officials, tried to counter the West with modern armies, railways and factories. China still lost losing to Japan in 1894-1895."
+         }
+        },
+        {
+         "lines": [
+          "With the court blocking reform, more and more power slips to us in the provinces."
+         ]
+        }
+       ],
+       "id": "governor",
+       "at": [
+        18,
+        23
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}
