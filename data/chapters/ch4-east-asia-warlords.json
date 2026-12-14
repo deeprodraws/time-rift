@@ -1,0 +1,4910 @@
+{
+ "id": "ch4-east-asia-warlords",
+ "title": "Chapter 4: East Asia in the Era of Warlords",
+ "boss": {
+  "name": "Kubilai, the Endless Khan",
+  "hp": 2200,
+  "sprite": "c4_kubilai",
+  "bullets": {
+   "rain": "c4_note",
+   "side": "c4_arrow",
+   "aimed": "c4_arrow",
+   "fan": "c4_note"
+  }
+ },
+ "storyMusic": "story",
+ "vocab": [
+  {
+   "term": "Kubilai Khan",
+   "definition": "Grandson of Chinggis who conquered the Song and founded the Yuan dynasty"
+  },
+  {
+   "term": "Yuan dynasty",
+   "definition": "Mongol dynasty that ruled China from 1279 until 1368"
+  },
+  {
+   "term": "Dadu",
+   "definition": "Kubilai's capital in North China, on the site of present-day Beijing"
+  },
+  {
+   "term": "Chabi",
+   "definition": "Kubilai's wife, who promoted Buddhism and advised him on politics"
+  },
+  {
+   "term": "Censors bureau",
+   "definition": "Office of Mongol officials that closely watched Chinese bureaucrats"
+  },
+  {
+   "term": "Scholar-gentry",
+   "definition": "Confucian-educated elite who resented Mongol rule and favored merchants"
+  },
+  {
+   "term": "Civil service exams",
+   "definition": "Tests for government office that Kubilai refused to restore"
+  },
+  {
+   "term": "Marco Polo",
+   "definition": "Venetian who served Kubilai for 17 years and wrote of his empire"
+  },
+  {
+   "term": "West Chamber",
+   "definition": "Famous Chinese musical drama written during the Yuan era"
+  },
+  {
+   "term": "White Lotus Society",
+   "definition": "Secret religious sect that worked to overthrow the Yuan dynasty"
+  },
+  {
+   "term": "Zhu Yuanzhang",
+   "definition": "Peasant-born rebel and former beggar monk who founded the Ming"
+  },
+  {
+   "term": "Hongwu",
+   "definition": "Title of the first Ming emperor, who drove out Mongol influence"
+  },
+  {
+   "term": "Ming dynasty",
+   "definition": "Chinese dynasty that replaced the Yuan in 1368"
+  },
+  {
+   "term": "Foot-binding",
+   "definition": "Painful practice of binding girls' feet that Mongol women refused"
+  },
+  {
+   "term": "Bushi",
+   "definition": "Japanese warrior lords who built forts and their own house governments"
+  },
+  {
+   "term": "Samurai",
+   "definition": "Mounted Japanese warriors who served local lords"
+  },
+  {
+   "term": "Seppuku",
+   "definition": "Ritual suicide by a samurai to save honor after defeat or disgrace"
+  },
+  {
+   "term": "Bakufu",
+   "definition": "Military \"tent\" government set up by the Minamoto at Kamakura"
+  },
+  {
+   "term": "Gempei Wars",
+   "definition": "Five-year war between the Taira and Minamoto houses in Japan"
+  },
+  {
+   "term": "Hojo",
+   "definition": "Japanese family that ruled as regents for the Kamakura shoguns"
+  },
+  {
+   "term": "Ashikaga shogunate",
+   "definition": "Japanese military government that drove the emperor to Yoshino"
+  },
+  {
+   "term": "Pure land sect",
+   "definition": "Popular form of Buddhism among Japanese peasants"
+  },
+  {
+   "term": "Tran dynasty",
+   "definition": "Vietnamese dynasty that beat back three Mongol invasions"
+  },
+  {
+   "term": "Kamikaze",
+   "definition": "Typhoons, or \"divine winds,\" that wrecked the Mongol fleets off Japan"
+  },
+  {
+   "term": "Chams",
+   "definition": "Indianized, Hindu-Buddhist people the Vietnamese pushed south"
+  },
+  {
+   "term": "Khmers",
+   "definition": "People of the Mekong delta, next target of Vietnamese expansion"
+  }
+ ],
+ "timeline": [
+  {
+   "event": "Vietnam wins independence",
+   "year": 939
+  },
+  {
+   "event": "Gempei Wars end",
+   "year": 1185
+  },
+  {
+   "event": "First Mongol attacks in China",
+   "year": 1215
+  },
+  {
+   "event": "Tran dynasty takes power",
+   "year": 1225
+  },
+  {
+   "event": "First Mongol campaign in Vietnam",
+   "year": 1258
+  },
+  {
+   "event": "Kubilai's reign begins",
+   "year": 1260
+  },
+  {
+   "event": "Marco Polo begins his visit",
+   "year": 1271
+  },
+  {
+   "event": "First Mongol invasion of Japan",
+   "year": 1274
+  },
+  {
+   "event": "Yuan dynasty replaces the Song",
+   "year": 1279
+  },
+  {
+   "event": "Second Mongol invasion of Japan",
+   "year": 1281
+  },
+  {
+   "event": "Ashikaga shogunate begins",
+   "year": 1336
+  },
+  {
+   "event": "Plague kills Zhu's family",
+   "year": 1344
+  },
+  {
+   "event": "Hongwu founds the Ming",
+   "year": 1368
+  },
+  {
+   "event": "Ho dynasty in Vietnam",
+   "year": 1400
+  }
+ ],
+ "regions": [
+  {
+   "term": "Censors bureau",
+   "region": "Yuan China"
+  },
+  {
+   "term": "Chabi",
+   "region": "Yuan China"
+  },
+  {
+   "term": "Marco Polo",
+   "region": "Yuan China"
+  },
+  {
+   "term": "West Chamber drama",
+   "region": "Yuan China"
+  },
+  {
+   "term": "Persian astronomers",
+   "region": "Yuan China"
+  },
+  {
+   "term": "Mongol tent camp",
+   "region": "Yuan China"
+  },
+  {
+   "term": "Hongwu emperor",
+   "region": "Ming China"
+  },
+  {
+   "term": "Public beatings",
+   "region": "Ming China"
+  },
+  {
+   "term": "Empress Ma",
+   "region": "Ming China"
+  },
+  {
+   "term": "Exams restored",
+   "region": "Ming China"
+  },
+  {
+   "term": "Tax-free cleared land",
+   "region": "Ming China"
+  },
+  {
+   "term": "Bakufu at Kamakura",
+   "region": "Japan"
+  },
+  {
+   "term": "Seppuku",
+   "region": "Japan"
+  },
+  {
+   "term": "Pure land sect",
+   "region": "Japan"
+  },
+  {
+   "term": "Hojo regents",
+   "region": "Japan"
+  },
+  {
+   "term": "Gempei Wars",
+   "region": "Japan"
+  },
+  {
+   "term": "Court fled to Yoshino",
+   "region": "Japan"
+  },
+  {
+   "term": "Tran dynasty",
+   "region": "Vietnam"
+  },
+  {
+   "term": "Ho Xuan Huong",
+   "region": "Vietnam"
+  },
+  {
+   "term": "Chams",
+   "region": "Vietnam"
+  },
+  {
+   "term": "Burned ripe crops",
+   "region": "Vietnam"
+  },
+  {
+   "term": "Women ran the markets",
+   "region": "Vietnam"
+  }
+ ],
+ "causeEffect": [
+  {
+   "cause": "Kubilai refused to restore the civil service exams",
+   "effect": "Confucian scholars could not dominate politics"
+  },
+  {
+   "cause": "Kubilai wanted Mongols kept apart from Chinese",
+   "effect": "Mongols were forbidden to marry ethnic Chinese"
+  },
+  {
+   "cause": "Persian astronomers brought new instruments",
+   "effect": "The Chinese calendar was corrected"
+  },
+  {
+   "cause": "Chabi opposed turning farms into pasture",
+   "effect": "Croplands near the capital were saved"
+  },
+  {
+   "cause": "Marco Polo wrote of Kubilai's wealthy empire",
+   "effect": "European navigators like Columbus sought a sea route to Asia"
+  },
+  {
+   "cause": "Mongol lords loved city entertainments",
+   "effect": "Musical dramas flourished and actors became celebrities"
+  },
+  {
+   "cause": "Corrupt officials took graft",
+   "effect": "Taxes and forced labor rose for the peasants"
+  },
+  {
+   "cause": "Famine spread in the 1350s",
+   "effect": "Local uprisings broke out across the empire"
+  },
+  {
+   "cause": "Plague killed his parents and brothers",
+   "effect": "Zhu begged and lived in a Buddhist monastery"
+  },
+  {
+   "cause": "Rebel leaders quarreled and fought each other",
+   "effect": "Chaos reigned as the Yuan regime dissolved"
+  },
+  {
+   "cause": "Hongwu wanted honest officials",
+   "effect": "Corrupt or incompetent officials were beaten in public"
+  },
+  {
+   "cause": "Hongwu feared plots by consorts' families",
+   "effect": "Emperors' wives came only from humble families"
+  },
+  {
+   "cause": "Hongwu made cleared land tax-free",
+   "effect": "Peasants brought new land under cultivation"
+  },
+  {
+   "cause": "Mongol leather armor was very thick",
+   "effect": "Japanese smiths refashioned their swords"
+  },
+  {
+   "cause": "Yoritomo became deeply suspicious",
+   "effect": "His brother Yoshitsune was murdered or driven into exile"
+  },
+  {
+   "cause": "The emperor refused to accept Ashikaga rule",
+   "effect": "The imperial court was driven to Yoshino"
+  },
+  {
+   "cause": "The Tran burned their ripening crops",
+   "effect": "The Mongol armies were weakened by hunger"
+  },
+  {
+   "cause": "Heat, rain and the chase exhausted the Mongols",
+   "effect": "Vietnamese regular armies routed them"
+  },
+  {
+   "cause": "The Tran wanted peace after defeating the Mongols",
+   "effect": "The Tran ruler became a vassal and sent tribute"
+  },
+  {
+   "cause": "The Chams lacked firearms",
+   "effect": "The Vietnamese drove them into the highlands"
+  }
+ ],
+ "cutscenes": {
+  "intro": [
+   {
+    "bg": "plain",
+    "time": "dusk",
+    "weather": "sand",
+    "title": "1260 - 1368",
+    "sub": "East Asia in the era of warlords",
+    "cam": {
+     "from": [
+      140,
+      100,
+      1.3
+     ],
+     "to": [
+      340,
+      100,
+      1.3
+     ],
+     "dur": 11000
+    },
+    "actors": [
+     {
+      "sprite": "c4_rider",
+      "x": 60,
+      "id": "horde",
+      "row": 6,
+      "gap": 30,
+      "back": true,
+      "dark": true,
+      "from": "left"
+     }
+    ],
+    "lines": [
+     {
+      "text": "Kubilai Khan, grandson of Chinggis, conquers the Song. By 1279 all of China is his, ruled by a Mongol dynasty: the Yuan."
+     },
+     {
+      "text": "Kubilai has one problem. He does not know when to stop.",
+      "do": [
+       {
+        "at": 0,
+        "do": "exit",
+        "who": "horde*",
+        "side": "right",
+        "dur": 2600,
+        "fast": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "bg": "storm",
+    "weather": "rain",
+    "title": "1274 and 1281",
+    "sub": "Japan",
+    "cut": "wipe",
+    "cam": {
+     "from": [
+      240,
+      100,
+      1.0
+     ],
+     "to": [
+      240,
+      96,
+      1.2
+     ],
+     "dur": 8000
+    },
+    "lines": [
+     {
+      "text": "Korea gives in, and gives him ships and sailors. Twice his fleets sail for Japan. Twice the samurai hold the beaches."
+     },
+     {
+      "text": "Twice a typhoon wrecks the fleet. The Japanese call the storms kamikaze, divine winds.",
+      "do": [
+       {
+        "at": 0,
+        "do": "shake",
+        "amt": 0.01,
+        "dur": 1400
+       },
+       {
+        "at": 400,
+        "do": "flash",
+        "color": 16777215
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "bg": "city",
+    "title": "Dadu",
+    "sub": "Present-day Beijing",
+    "cut": "fade",
+    "cam": {
+     "from": [
+      240,
+      110,
+      1.3
+     ],
+     "to": [
+      240,
+      100,
+      1.1
+     ],
+     "dur": 8000
+    },
+    "actors": [
+     {
+      "sprite": "c4_khan",
+      "x": 240,
+      "id": "khan"
+     },
+     {
+      "sprite": "c4_chabi",
+      "x": 280,
+      "id": "chabi",
+      "flip": true
+     },
+     {
+      "sprite": "c4_guard",
+      "x": 170,
+      "id": "g1"
+     },
+     {
+      "sprite": "c4_guard",
+      "x": 330,
+      "id": "g2",
+      "flip": true
+     }
+    ],
+    "lines": [
+     {
+      "text": "In his new capital, everyone has a rank. Mongols on top. Their Central Asian and Muslim allies next. Then the Chinese. Southerners last."
+     },
+     {
+      "text": "And now something is tearing at time around the Khan. The heroes arrive, and the registrar has questions.",
+      "do": [
+       {
+        "at": 0,
+        "do": "emote",
+        "who": "khan",
+        "mark": "?"
+       },
+       {
+        "at": 600,
+        "do": "flash",
+        "color": 13220095
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "outro": [
+   {
+    "bg": "garden",
+    "time": "dusk",
+    "weather": "petals",
+    "title": "About 1281",
+    "sub": "The death of Chabi",
+    "cam": {
+     "from": [
+      240,
+      110,
+      1.3
+     ],
+     "to": [
+      240,
+      104,
+      1.0
+     ],
+     "dur": 9000
+    },
+    "actors": [
+     {
+      "sprite": "c4_khan",
+      "x": 240,
+      "id": "khan"
+     }
+    ],
+    "lines": [
+     {
+      "text": "Chabi dies, and a few years later her son. Kubilai loses heart. His heirs are weak, and corruption spreads."
+     },
+     {
+      "text": "Taxes rise. Famine, bandits and the White Lotus follow.",
+      "do": [
+       {
+        "at": 0,
+        "do": "grade",
+        "time": "night",
+        "dur": 3000
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "bg": "plain",
+    "title": "1368",
+    "sub": "The Ming",
+    "cut": "wipe",
+    "cam": {
+     "from": [
+      320,
+      108,
+      1.2
+     ],
+     "to": [
+      240,
+      104,
+      1.0
+     ],
+     "dur": 6000
+    },
+    "actors": [
+     {
+      "sprite": "c4_hongwu",
+      "x": 240,
+      "id": "hw"
+     },
+     {
+      "sprite": "c4_empress",
+      "x": 280,
+      "id": "ma",
+      "flip": true
+     },
+     {
+      "sprite": "c4_rider",
+      "x": 120,
+      "id": "m1",
+      "row": 3,
+      "gap": 26
+     }
+    ],
+    "lines": [
+     {
+      "text": "A beggar monk named Zhu Yuanzhang becomes the Hongwu emperor and founds the Ming. The Mongols are driven beyond the Great Wall.",
+      "do": [
+       {
+        "at": 0,
+        "do": "exit",
+        "who": "m1*",
+        "side": "left",
+        "dur": 2400
+       }
+      ]
+     },
+     {
+      "text": "Japan and Vietnam stay free of the Khan. China becomes Chinese-ruled once more."
+     }
+    ]
+   },
+   {
+    "bg": "city",
+    "time": "night",
+    "weather": "stars",
+    "cam": {
+     "from": [
+      240,
+      100,
+      1.1
+     ],
+     "to": [
+      240,
+      90,
+      1.25
+     ],
+     "dur": 4000
+    },
+    "props": [
+     {
+      "kind": "rift",
+      "x": 240,
+      "id": "rift",
+      "y": 82,
+      "open": true
+     }
+    ],
+    "actors": [
+     {
+      "sprite": "hero_knight",
+      "x": 150,
+      "hidden": false
+     },
+     {
+      "sprite": "hero_archer",
+      "x": 210,
+      "hidden": false
+     },
+     {
+      "sprite": "hero_mage",
+      "x": 270,
+      "hidden": false,
+      "flip": true
+     },
+     {
+      "sprite": "hero_healer",
+      "x": 330,
+      "hidden": false,
+      "flip": true
+     }
+    ],
+    "beats": [
+     {
+      "at": 900,
+      "do": "hop",
+      "who": "hero*"
+     },
+     {
+      "at": 1300,
+      "do": "rift",
+      "prop": "rift",
+      "close": true
+     },
+     {
+      "at": 2400,
+      "do": "flash",
+      "color": 13220095
+     }
+    ],
+    "lines": [
+     {
+      "text": "The rift closes. Even a Great Khan has to stop somewhere."
+     }
+    ]
+   }
+  ]
+ },
+ "world": {
+  "name": "East Asia in the Era of Warlords",
+  "start": "dadu",
+  "shardsNeeded": 18,
+  "zoom": 1.5,
+  "music": "caravan",
+  "gateAt": "the palace terrace in Dadu",
+  "module": "chapters/ch4/mod.js",
+  "intro": "Find 18 time shards to open the rift. Start with the registrar beside you, by the south gate. Press J for your journal.",
+  "quests": [
+   {
+    "id": "papers",
+    "title": "Ranked in Dadu",
+    "steps": [
+     {
+      "text": "Meet the registrar by the south gate",
+      "done": "reg_met"
+     },
+     {
+      "text": "Find the theater manager's three actors",
+      "done": "rank3"
+     },
+     {
+      "text": "Help the Persian astronomer (inner city)",
+      "done": "rank2"
+     },
+     {
+      "text": "Find Lady Chabi in the fields (west gate)",
+      "done": "rank1"
+     },
+     {
+      "text": "Meet Kubilai Khan on the palace terrace",
+      "done": "khan_met"
+     }
+    ]
+   },
+   {
+    "id": "zhu",
+    "title": "The Beggar Monk",
+    "start": "reg_met",
+    "steps": [
+     {
+      "text": "Step through the tear in the outer city",
+      "done": "zhu_met"
+     },
+     {
+      "text": "Carry 3 sacks of rice to the village",
+      "done": "rice_done"
+     },
+     {
+      "text": "Hear the White Lotus and the rebels",
+      "done": [
+       "lotus_met",
+       "rebels_met"
+      ]
+     },
+     {
+      "text": "Return to Zhu at the monastery",
+      "done": "zhu_gone"
+     },
+     {
+      "text": "Follow the ripple in time",
+      "done": "ming"
+     },
+     {
+      "text": "Help the Hongwu emperor",
+      "done": "hw_done"
+     }
+    ]
+   },
+   {
+    "id": "fort",
+    "title": "House of the Bushi",
+    "start": "reg_met",
+    "steps": [
+     {
+      "text": "Take the east gate to Japan",
+      "done": "stock_start"
+     },
+     {
+      "text": "Carry 5 supplies into the fort",
+      "done": "stock_done"
+     },
+     {
+      "text": "Out-shout the neighbor's champion",
+      "done": "lord_done"
+     }
+    ]
+   },
+   {
+    "id": "river",
+    "title": "Scorched Earth",
+    "start": "reg_met",
+    "steps": [
+     {
+      "text": "Take the south gate to Vietnam",
+      "done": "war_start"
+     },
+     {
+      "text": "Wear down the Mongol column",
+      "done": "mongols_tired"
+     },
+     {
+      "text": "Tell the Tran general",
+      "done": "rout"
+     }
+    ]
+   },
+   {
+    "id": "ponies",
+    "title": "Farmland or Pasture",
+    "start": "ponies_start",
+    "steps": [
+     {
+      "text": "Herd 4 ponies into the pen",
+      "done": "ponies_herded"
+     },
+     {
+      "text": "Return to Lady Chabi",
+      "done": "rank1"
+     }
+    ]
+   },
+   {
+    "id": "rift",
+    "title": "The Khan Who Could Not Stop",
+    "start": "khan_met",
+    "steps": [
+     {
+      "text": "Collect 18 time shards",
+      "done": "shards>=18"
+     },
+     {
+      "text": "Enter the rift on the palace terrace",
+      "done": "never"
+     }
+    ]
+   }
+  ],
+  "areas": {
+   "dadu": {
+    "name": "Dadu, 1280s",
+    "sub": "Kubilai Khan's capital in China",
+    "birds": {
+     "sprite": "pigeon",
+     "n": 4
+    },
+    "scrolls": [
+     "Dadu, present-day Beijing, was built on the site of earlier capitals. Kubilai brought Chinese rituals and music to court but kept a Mongol tent camp in the imperial city.",
+     "Kubilai had long been fascinated by Chinese civilization. Even before he conquered the Song, he surrounded himself with Buddhist, Daoist and Confucian advisors.",
+     "Under the Yuan, cities flourished. Mongol lords, rich merchants and the court all paid for plays, and dozens of playwrights wrote for them."
+    ],
+    "exits": {
+     "x": {
+      "to": "fields",
+      "at": "x",
+      "travel": "Through the west gate, out to the farmland around the capital."
+     },
+     "q": {
+      "to": "river",
+      "at": "x",
+      "if": [
+       "reg_met"
+      ],
+      "locked": "The registrar wants a word before you leave the city. He is by the south gate.",
+      "travel": "You march south with a Mongol army...\n\nThe Red River, Vietnam. 1285."
+     },
+     "p": {
+      "to": "fort",
+      "at": "x",
+      "if": [
+       "reg_met"
+      ],
+      "locked": "The registrar wants a word before you leave the city. He is by the south gate.",
+      "travel": "Korea gave Kubilai ships and sailors for his fleets. The rift pulls you across the sea, and fifty years ahead...\n\nJapan, the 1330s."
+     },
+     "u": {
+      "to": "country",
+      "at": "u",
+      "if": [
+       "reg_met"
+      ],
+      "locked": "A crack in the air. It hums. Talk to the registrar by the south gate first.",
+      "travel": "The tear in time pulls you seventy years ahead...\n\nThe Chinese countryside, the 1350s."
+     }
+    },
+    "map": [
+     "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+     "HT............T...................T...........TH",
+     "H..............mmmmmmmmmmmmmmmmmmm..........*..H",
+     "H...XXX..XXX...mmmmmXXXXXXXXXmmmmm..XXXXXXX....H",
+     "H...XXX..XXX...mmmmmXXXXXXXXXmmmmm..XXXXXXX....H",
+     "H............X.mmmmmXXXXXXXXXmmmmm..XXXXXXX....H",
+     "H..............mmmmmXXXXXXXXXmmmmm.............H",
+     "H.....XXX......mmmXmmmmmmmmmmmXmmm.............H",
+     "H.....XXX....T.mmmmmmmmmGmmmmmmmmmT..........T.H",
+     "HT.....................mmm....w................H",
+     "HHHHHHHHHHHHHHHHHHHHHHX_XHHHHHHHHHHHHHHHHHHHHHHH",
+     "H_T_________T_____________T____________________H",
+     "H_*____________XXXXX__X_X____XXXXX____XXXXXXX_TH",
+     "H_____XXXXX____XXXXX_________XXXXX____XXXXXXX__H",
+     "H_____XXXXX____________________________________H",
+     "H_____XXXXX____________________________________H",
+     "x______________________________________________H",
+     "x______________________________________________H",
+     "H____________________T____T____________________H",
+     "H__XXX_____________________________XXX_____XXX_H",
+     "H__XXX_____________w_______________XXX_____XXX_H",
+     "H______________________________________________H",
+     "HHHHHHHHHHHHHHHHHHHHHHX_XHHHHHHHHHHHHHHHHHHHHHHH",
+     "H______________________________________________H",
+     "H______________________________T______________TH",
+     "H__NNNN_NNNNN____XXX__________w__XXXXXXX_______H",
+     "H________________XXX_____________XXXXXXX_______H",
+     "H____________w__________________X_______X______p",
+     "H______________________________________________p",
+     "H__NNNN_NNNNN______________XXX_________________H",
+     "H__________________________XXX_________________H",
+     "H__u___________T________@____________________*_H",
+     "HT_____________________________________________H",
+     "HHHHHHHHHHHHHHHHHHHHHHHqqHHHHHHHHHHHHHHHHHHHHHHH"
+    ],
+    "c4": {
+     "rank": true,
+     "checks": [
+      {
+       "at": [
+        23,
+        10
+       ],
+       "need": 1,
+       "back": [
+        23,
+        12
+       ],
+       "who": "Palace Guard",
+       "line": "Rank 1 only. Mongols and the Khan's guests. Back you go."
+      },
+      {
+       "at": [
+        23,
+        22
+       ],
+       "need": 3,
+       "back": [
+        23,
+        24
+       ],
+       "who": "Inner Gate Guard",
+       "line": "Rank 4? Southerners stay in the outer city. Back you go."
+      }
+     ],
+     "censors": {
+      "reset": [
+       23,
+       20
+      ],
+      "paths": [
+       [
+        [
+         3,
+         18
+        ],
+        [
+         20,
+         18
+        ],
+        [
+         20,
+         12
+        ],
+        [
+         3,
+         12
+        ]
+       ],
+       [
+        [
+         27,
+         16
+        ],
+        [
+         45,
+         16
+        ],
+        [
+         45,
+         18
+        ],
+        [
+         27,
+         18
+        ]
+       ]
+      ]
+     },
+     "decor": [
+      [
+       "c4_palace",
+       24,
+       6
+      ],
+      [
+       "c4_ger",
+       5,
+       4
+      ],
+      [
+       "c4_ger",
+       10,
+       4
+      ],
+      [
+       "c4_ger",
+       7,
+       8
+      ],
+      [
+       "c4_temple",
+       39,
+       5
+      ],
+      [
+       "c4_lantern",
+       18,
+       7
+      ],
+      [
+       "c4_lantern",
+       30,
+       7
+      ],
+      [
+       "c4_horse",
+       13,
+       5
+      ],
+      [
+       "c4_gatehouse",
+       23,
+       10
+      ],
+      [
+       "c4_observatory",
+       8,
+       15
+      ],
+      [
+       "c4_hospital",
+       17,
+       13
+      ],
+      [
+       "c4_office",
+       31,
+       13
+      ],
+      [
+       "c4_examhall",
+       41,
+       13
+      ],
+      [
+       "c4_house",
+       4,
+       20
+      ],
+      [
+       "c4_house",
+       36,
+       20
+      ],
+      [
+       "c4_house",
+       44,
+       20
+      ],
+      [
+       "c4_lantern",
+       22,
+       12
+      ],
+      [
+       "c4_lantern",
+       24,
+       12
+      ],
+      [
+       "c4_gatehouse",
+       23,
+       22
+      ],
+      [
+       "c4_stage",
+       36,
+       26
+      ],
+      [
+       "c4_house",
+       18,
+       26
+      ],
+      [
+       "c4_house",
+       28,
+       30
+      ],
+      [
+       "c4_lantern",
+       32,
+       27
+      ],
+      [
+       "c4_lantern",
+       40,
+       27
+      ]
+     ],
+     "people": [
+      {
+       "name": "Registrar of Persons",
+       "sprite": "c4_clerk",
+       "talk": [
+        {
+         "lines": [
+          "Name? Never mind. Where are you from? Nowhere? Nowhere must be in the south.",
+          "Here in the Great Khan's China everyone has a rank. Mongols first. Then their Central Asian and Muslim allies. Then the Chinese of the north.",
+          "Last come the minority peoples of the south. That is you. Rank 4. Mind the guards at the inner gate."
+         ],
+         "if": [
+          "!reg_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "reg_met"
+          ],
+          "note": "Yuan society was ranked: Mongols on top, their Central Asian nomadic and Muslim allies next, then ethnic Chinese, then the minority peoples of the south."
+         }
+        },
+        {
+         "lines": [
+          "Rank is about who you are, not what you do. Officially. Unofficially, a good word from someone important goes a long way."
+         ]
+        }
+       ],
+       "id": "registrar",
+       "at": [
+        26,
+        31
+       ]
+      },
+      {
+       "name": "Palace Guard",
+       "sprite": "c4_guard",
+       "talk": [
+        {
+         "lines": [
+          "Only Mongols and the Khan's guests pass this gate. Rank 1, stranger.",
+          "Lady Chabi is out in the fields west of the inner city. If she vouches for you, I will look the other way."
+         ],
+         "if": [
+          "!rank1"
+         ],
+         "mark": true
+        },
+        {
+         "lines": [
+          "The Lady's guest. Go on through. The Khan holds court on the palace terrace."
+         ]
+        }
+       ],
+       "id": "guard1",
+       "at": [
+        21,
+        11
+       ]
+      },
+      {
+       "name": "Inner Gate Guard",
+       "sprite": "c4_guard",
+       "talk": [
+        {
+         "lines": [
+          "Southerners stay in the outer city. Rank 3 or better for the inner city.",
+          "Someone in the outer city with friends at court could get you re-registered. The theater people know everybody."
+         ],
+         "if": [
+          "!rank3"
+         ],
+         "mark": true
+        },
+        {
+         "lines": [
+          "Papers say rank 3. Fine. Watch out for the censors in there. They watch everyone."
+         ]
+        }
+       ],
+       "id": "guard2",
+       "at": [
+        21,
+        23
+       ]
+      },
+      {
+       "name": "Theater Manager",
+       "sprite": "c4_manager",
+       "talk": [
+        {
+         "lines": [
+          "Disaster! Tonight we play the Romance of the West Chamber for the court, and three of my actors have wandered off.",
+          "Under the Song, scholars called actors \"mean people.\" Now the Mongol lords adore us. My stars get mobbed in the market.",
+          "Find all three and send them back to the stage. I have friends at court. I can fix your papers."
+         ],
+         "if": [
+          "!actors_start"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "actors_start"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "The whole cast! Here, new papers. Rank 3, \"northern Chinese, well connected.\" Do not ask how.",
+          "And take this. It fell out of the sky during rehearsal. Glows a bit."
+         ],
+         "if": [
+          "actors>=3",
+          "!rank3"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "rank3"
+          ],
+          "shards": 1,
+          "note": "Popular musical dramas flourished under the Yuan, above all the Romance of the West Chamber. Actors, long scorned as \"mean people,\" became celebrities, which rankled the scholar-gentry."
+         }
+        },
+        {
+         "lines": [
+          "Still missing some. One likes the market crowds, one hides near the inner wall, one went east past the stage."
+         ],
+         "if": [
+          "actors_start"
+         ]
+        },
+        {
+         "lines": [
+          "Poetry and essays wilt under the Mongols, the scholars say. Fine. The plays have never been better."
+         ]
+        }
+       ],
+       "id": "manager",
+       "at": [
+        31,
+        28
+       ]
+      },
+      {
+       "name": "Marco Polo",
+       "sprite": "c4_polo",
+       "talk": [
+        {
+         "lines": [
+          "Marco Polo, of Venice! I have served the Great Khan as an administrator for seventeen years.",
+          "Palaces roofed in gold, cities bigger than any in Europe, money made of paper. Nobody at home will believe a word.",
+          "I am writing it all down anyway. A Book of Marvels. Some of it I may have heard from other travellers."
+         ],
+         "if": [
+          "!polo_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "polo_met"
+          ],
+          "note": "Marco Polo served Kubilai as an administrator for 17 years. His account of the palaces, cities and wealth of the Yuan empire stirred European interest in Asia and later inspired navigators such as Columbus."
+         }
+        },
+        {
+         "lines": [
+          "Mark my words. One day some sailor will read my book and try to reach China by sea."
+         ]
+        }
+       ],
+       "id": "polo",
+       "at": [
+        37,
+        29
+       ]
+      },
+      {
+       "name": "Money Changer",
+       "sprite": "c4_merchant",
+       "talk": [
+        {
+         "lines": [
+          "Paper money! Lighter than coins, and the Khan keeps printing more of it.",
+          "The Mongols love merchants. The old Confucian scholars called us parasites. Now we are rich, the roads are better, and the navy hunts down pirates."
+         ],
+         "if": [
+          "!money_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "money_met"
+          ],
+          "note": "Under the Yuan, merchants prospered and commerce boomed, helped by better transport and more paper money. Mongol war fleets also put down pirates who threatened river and sea trade."
+         }
+        },
+        {
+         "lines": [
+          "Coins are so heavy. Have you tried paper? Very modern."
+         ]
+        }
+       ],
+       "id": "changer",
+       "at": [
+        8,
+        27
+       ]
+      },
+      {
+       "name": "Potter",
+       "sprite": "c4_artisan",
+       "talk": [
+        {
+         "lines": [
+          "When the Mongols take a city, they kill many. But skilled artisans they spare. Useful hands.",
+          "So here I am, a humble potter, treated better by barbarians than the scholars ever treated me."
+         ]
+        }
+       ],
+       "id": "peddler",
+       "at": [
+        13,
+        31
+       ]
+      },
+      {
+       "name": "Nestorian Christian",
+       "sprite": "c4_nestorian",
+       "talk": [
+        {
+         "lines": [
+          "I am a Nestorian Christian from the west. The Great Khan lets every faith worship as it likes.",
+          "Buddhists, Daoists, Muslims, Latin Christians like the Venetian, and my own people. All welcome at court."
+         ]
+        }
+       ],
+       "id": "nestorian",
+       "at": [
+        41,
+        31
+       ]
+      },
+      {
+       "name": "Daoist Priest",
+       "sprite": "c4_daoist",
+       "talk": [
+        {
+         "lines": [
+          "The Khan keeps Buddhist, Daoist and Confucian advisors. He listens to all of us.",
+          "Then he does what he likes. As khans do."
+         ]
+        }
+       ],
+       "id": "daoist",
+       "at": [
+        17,
+        29
+       ]
+      },
+      {
+       "name": "Buddhist Monk",
+       "sprite": "c4_monk",
+       "talk": [
+        {
+         "lines": [
+          "Lady Chabi, the Khan's wife, is a friend to Buddhists. She speaks for us at the highest level of government."
+         ]
+        }
+       ],
+       "id": "monk",
+       "at": [
+        22,
+        28
+       ]
+      },
+      {
+       "name": "Persian Astronomer",
+       "sprite": "c4_astronomer",
+       "talk": [
+        {
+         "lines": [
+          "Ah, a visitor! I came from Persia with instruments the Chinese had never seen.",
+          "With them we corrected the Chinese calendar and drew the most accurate maps China has known.",
+          "Help me take three sightings tonight? Press SPACE when the sight crosses the marked star."
+         ],
+         "if": [
+          "!stars_won"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:stars"
+         }
+        },
+        {
+         "lines": [
+          "Perfect sightings! I will tell the court you are a scholar of the Muslim school. Rank 2, I think.",
+          "Here, a shard of fallen star. Probably."
+         ],
+         "if": [
+          "stars_won",
+          "!rank2"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "rank2"
+          ],
+          "shards": 1,
+          "note": "Persian astronomers brought Middle Eastern instruments to the Yuan court, corrected the Chinese calendar and made some of the most accurate maps the Chinese had ever seen."
+         }
+        },
+        {
+         "lines": [
+          "The stars do not care who rules China. That is why I like them."
+         ]
+        }
+       ],
+       "id": "astronomer",
+       "at": [
+        5,
+        16
+       ]
+      },
+      {
+       "name": "Muslim Doctor",
+       "sprite": "c4_doctor",
+       "talk": [
+        {
+         "lines": [
+          "Muslim doctors run the imperial hospitals here. We have translated 36 volumes of Muslim medicine for the imperial library.",
+          "A good doctor asks good questions. Here is one for you."
+         ],
+         "if": [
+          "!doc_done"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "cause",
+          "count": 1,
+          "win": {
+           "lines": [
+            "A sound diagnosis! Take this."
+           ],
+           "do": {
+            "set": [
+             "doc_done"
+            ],
+            "shards": 1,
+            "note": "Muslim doctors ran the Yuan imperial hospitals and added translations of 36 volumes on Muslim medicine to the imperial library."
+           }
+          },
+          "lose": {
+           "lines": [
+            "Wrong. Rest, drink tea, and try again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Muslims sit just below the Mongols in this empire. Persians and Turks are among the Khan's closest advisors."
+         ]
+        }
+       ],
+       "id": "doctor",
+       "at": [
+        11,
+        16
+       ]
+      },
+      {
+       "name": "Muslim Architect",
+       "sprite": "c4_architect",
+       "talk": [
+        {
+         "lines": [
+          "You like the imperial city? I designed parts of it. Chinese style, built under Muslim supervision.",
+          "I also drew up a new tax plan. Tax collecting is architecture too. Just with angrier visitors."
+         ],
+         "if": [
+          "!arch_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "arch_met"
+          ],
+          "note": "Muslims designed and supervised the building of Kubilai's Chinese-style imperial city at Dadu and proposed new systems for more efficient tax collection."
+         }
+        },
+        {
+         "lines": [
+          "Every beam here is Chinese. Every plan was checked by a Muslim. Every guard is a Mongol. That is Dadu."
+         ]
+        }
+       ],
+       "id": "architect",
+       "at": [
+        17,
+        15
+       ]
+      },
+      {
+       "name": "Chinese Clerk",
+       "sprite": "c4_scholar",
+       "talk": [
+        {
+         "lines": [
+          "I keep records for the Mongols. But the top documents are in Mongol script, and Chinese scholars are forbidden to learn it.",
+          "Mongols may not marry Chinese. Even friendships are discouraged. The Khan wants his people kept apart from us."
+         ],
+         "if": [
+          "!sep_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "sep_met"
+          ],
+          "note": "Kubilai passed laws to keep Mongols and Chinese apart. Chinese scholars could not learn the Mongol script, Mongols could not marry ethnic Chinese, and Mongol armies stayed separate."
+         }
+        },
+        {
+         "lines": [
+          "We Chinese run the offices at the regional and local level. At the top we may only advise."
+         ]
+        }
+       ],
+       "id": "clerk",
+       "at": [
+        13,
+        19
+       ]
+      },
+      {
+       "name": "Chief Censor",
+       "sprite": "c4_censor",
+       "talk": [
+        {
+         "lines": [
+          "The censors bureau. Bigger than ever, and busier. We watch every official, every hour.",
+          "My censors patrol these streets. If one stops you, answer well. Fools go back to the gate."
+         ],
+         "if": [
+          "!censor_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "censor_met"
+          ],
+          "note": "Under the Yuan an enlarged and more intrusive censors bureau, staffed by Mongol officials, scrutinized the work of Chinese bureaucrats at every level."
+         }
+        },
+        {
+         "lines": [
+          "I am not watching you. I am observing you. It is completely different."
+         ]
+        }
+       ],
+       "id": "censor",
+       "at": [
+        31,
+        15
+       ]
+      },
+      {
+       "name": "Unemployed Scholar",
+       "sprite": "c4_scholar",
+       "talk": [
+        {
+         "lines": [
+          "The examination hall. Locked. The Jin stopped the civil service exams, and the Khan refuses to bring them back.",
+          "His Confucian advisors begged him. No. So scholars like me cannot climb to office. Exactly what he wants.",
+          "I still study. Quiz me? No, I quiz you. Which came first?"
+         ],
+         "if": [
+          "!sch_done"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "timeline",
+          "count": 2,
+          "win": {
+           "lines": [
+            "Correct. Someday these doors will open again. Take this."
+           ],
+           "do": {
+            "set": [
+             "sch_done"
+            ],
+            "shards": 1,
+            "note": "Kubilai refused to restore the civil service exams. This kept Confucian scholars from dominating politics, and most of the scholar-gentry saw the Mongols as uncouth barbarians."
+           }
+          },
+          "lose": {
+           "lines": [
+            "Wrong! Even a barbarian would know that. Try again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Barbarians in the palace, actors in the papers, merchants in silk. The world is upside down."
+         ]
+        }
+       ],
+       "id": "scholar",
+       "at": [
+        41,
+        15
+       ]
+      },
+      {
+       "name": "Mongol Elder",
+       "sprite": "c4_mongol",
+       "talk": [
+        {
+         "lines": [
+          "The Khan sleeps in a palace now. A PALACE. With walls. And a roof that does not fold up.",
+          "He uses the Chinese calendar, plays Chinese music, offers sacrifices at an ancestor temple. At least they let us pitch our tents in the imperial city."
+         ]
+        }
+       ],
+       "id": "elder",
+       "at": [
+        3,
+        6
+       ]
+      },
+      {
+       "name": "Mongol Huntress",
+       "sprite": "c4_huntress",
+       "talk": [
+        {
+         "lines": [
+          "Bind my feet like the Chinese ladies? Ha! How would I ride?",
+          "We Mongol women keep our property, run our households and go where we please. I lead my own hunting party."
+         ],
+         "if": [
+          "!hunt_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "hunt_met"
+          ],
+          "note": "Mongol women in Yuan China refused foot-binding, kept their property rights and control of the household, moved freely, and rode to the hunt, sometimes leading their own hunting parties."
+         }
+        },
+        {
+         "lines": [
+          "Tomorrow we hunt deer. You can carry the bags."
+         ]
+        }
+       ],
+       "id": "huntress",
+       "at": [
+        9,
+        6
+       ]
+      },
+      {
+       "name": "The Khan's Kinswoman",
+       "sprite": "c4_wrestler",
+       "talk": [
+        {
+         "lines": [
+          "I am the daughter of the Great Khan's cousin. I have been to war.",
+          "Suitors line up to marry me. I told them: throw me in a wrestling match first. None has.",
+          "You are no suitor. But a practice bout? Mash SPACE to push!"
+         ],
+         "if": [
+          "!wrestle_won"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:wrestle"
+         }
+        },
+        {
+         "lines": [
+          "You threw me! Do not get ideas, I am still not marrying anyone.",
+          "Take this for the bruise."
+         ],
+         "if": [
+          "wrestle_won",
+          "!kin_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "kin_done"
+          ],
+          "shards": 1,
+          "note": "The daughter of one of Kubilai's cousins went to war and refused to marry until a suitor could throw her in a wrestling match."
+         }
+        },
+        {
+         "lines": [
+          "Again tomorrow. I will win."
+         ]
+        }
+       ],
+       "id": "kinswoman",
+       "at": [
+        12,
+        7
+       ]
+      },
+      {
+       "name": "The Khan's Son",
+       "sprite": "c4_prince",
+       "talk": [
+        {
+         "lines": [
+          "My father wants me to be a proper Chinese emperor. So I have the best Confucian tutor in the empire.",
+          "Also I am not allowed to say \"proper\" with my mouth full."
+         ]
+        }
+       ],
+       "id": "prince",
+       "at": [
+        36,
+        7
+       ]
+      },
+      {
+       "name": "Confucian Tutor",
+       "sprite": "c4_tutor",
+       "talk": [
+        {
+         "lines": [
+          "The Khan admires Chinese civilization, but he fears his Mongols will vanish into it.",
+          "So he builds a Chinese palace and keeps a Mongol camp beside it. A man with one foot in each saddle."
+         ]
+        }
+       ],
+       "id": "tutor",
+       "at": [
+        38,
+        7
+       ]
+      },
+      {
+       "name": "Court Musician",
+       "sprite": "c4_musician",
+       "talk": [
+        {
+         "lines": [
+          "The Khan brought Chinese rituals and classical music into his court. We play for every ceremony.",
+          "The Mongol lords prefer songs about horses. We compromise. Songs about Chinese horses."
+         ]
+        }
+       ],
+       "id": "musician",
+       "at": [
+        19,
+        8
+       ]
+      },
+      {
+       "name": "Kubilai Khan",
+       "sprite": "c4_khan",
+       "talk": [
+        {
+         "lines": [
+          "(The Great Khan does not look up. A servant whispers: \"His Majesty receives only Mongols and honored guests.\")"
+         ],
+         "if": [
+          "!rank1"
+         ]
+        },
+        {
+         "lines": [
+          "I am Kubilai, grandson of Chinggis, Great Khan and emperor of China. My dynasty is the Yuan.",
+          "I took the Song. I sent fleets against Japan and armies into Vietnam. Korea gave me its ships.",
+          "Something is pulling at time around me. I feel it. Take this, and tell me if it frightens you."
+         ],
+         "if": [
+          "rank1",
+          "!khan_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "khan_met"
+          ],
+          "shards": 1,
+          "note": "Kubilai Khan, grandson of Chinggis, completed the conquest of the Song in 1279 and ruled China as founder of the Yuan dynasty. He also launched invasions of Korea, Japan and Vietnam."
+         }
+        },
+        {
+         "lines": [
+          "Japan sank my fleets twice. Vietnam burned its own fields rather than feed my armies. An empire must learn when to stop.",
+          "I have not learned it yet."
+         ]
+        }
+       ],
+       "id": "khan",
+       "at": [
+        21,
+        8
+       ]
+      },
+      {
+       "name": "Famous Actor",
+       "sprite": "c4_actor1",
+       "talk": [
+        {
+         "lines": [
+          "Me? Lost? I was signing autographs."
+         ],
+         "if": [
+          "actors_start",
+          "!actor1"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "actor1"
+          ],
+          "add": {
+           "actors": 1
+          }
+         }
+        },
+        {
+         "lines": [
+          "Darling, I would love to talk, but my fans."
+         ]
+        }
+       ],
+       "hideIf": "actor1",
+       "id": "lost1",
+       "at": [
+        2,
+        30
+       ]
+      },
+      {
+       "name": "Actor",
+       "sprite": "c4_actor1",
+       "talk": [
+        {
+         "lines": [
+          "Tonight, the Romance of the West Chamber! A scholar, a young lady, a monastery, and a lot of sighing."
+         ]
+        }
+       ],
+       "showIf": "actor1",
+       "id": "stage1",
+       "at": [
+        34,
+        27
+       ]
+      },
+      {
+       "name": "Famous Actor",
+       "sprite": "c4_actor2",
+       "talk": [
+        {
+         "lines": [
+          "The play! Already? Tell the manager I was rehearsing in public."
+         ],
+         "if": [
+          "actors_start",
+          "!actor2"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "actor2"
+          ],
+          "add": {
+           "actors": 1
+          }
+         }
+        },
+        {
+         "lines": [
+          "Darling, I would love to talk, but my fans."
+         ]
+        }
+       ],
+       "hideIf": "actor2",
+       "id": "lost2",
+       "at": [
+        20,
+        24
+       ]
+      },
+      {
+       "name": "Actor",
+       "sprite": "c4_actor2",
+       "talk": [
+        {
+         "lines": [
+          "The old scholars called us mean people. Now lords ask for our autographs."
+         ]
+        }
+       ],
+       "showIf": "actor2",
+       "id": "stage2",
+       "at": [
+        36,
+        27
+       ]
+      },
+      {
+       "name": "Famous Actor",
+       "sprite": "c4_actor3",
+       "talk": [
+        {
+         "lines": [
+          "Is that the time? A star is never late. The play starts when I arrive."
+         ],
+         "if": [
+          "actors_start",
+          "!actor3"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "actor3"
+          ],
+          "add": {
+           "actors": 1
+          }
+         }
+        },
+        {
+         "lines": [
+          "Darling, I would love to talk, but my fans."
+         ]
+        }
+       ],
+       "hideIf": "actor3",
+       "id": "lost3",
+       "at": [
+        44,
+        28
+       ]
+      },
+      {
+       "name": "Actor",
+       "sprite": "c4_actor3",
+       "talk": [
+        {
+         "lines": [
+          "I play the maid. The maid always steals the show."
+         ]
+        }
+       ],
+       "showIf": "actor3",
+       "id": "stage3",
+       "at": [
+        38,
+        27
+       ]
+      }
+     ]
+    }
+   },
+   "fields": {
+    "name": "Fields outside Dadu",
+    "sub": "Farmland or pasture?",
+    "ambient": "leaves",
+    "birds": {
+     "sprite": "gull",
+     "n": 2
+    },
+    "scrolls": [
+     "Kubilai forbade Mongol cavalrymen to turn croplands into pasture. Early in his reign his policies toward peasants were ones the scholars would have approved."
+    ],
+    "exits": {
+     "x": {
+      "to": "dadu",
+      "at": "x",
+      "travel": "Back through the west gate into Dadu."
+     }
+    },
+    "map": [
+     "PTTPTTPTTPTTPTTPTTPTTPTTPTTPTTPT",
+     "T..............................H",
+     "T..............................H",
+     "T.......................WWWWWW.H",
+     "T.......................W,,,,W.H",
+     "T.......................W,,,,W.H",
+     "T.......................W,,,,W.H",
+     "T...........w...........W,,,,W.H",
+     "T.......................WW..WW.H",
+     "T,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,x",
+     "T,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,x",
+     "T..............................H",
+     "T..............................H",
+     "T..............................H",
+     "T.......................XXXXX..H",
+     "T..XXX......XXXXX.......XXXXX..H",
+     "T..XXX......XXXXX.......XXXXX..H",
+     "T..............................H",
+     "T.*............................H",
+     "TTT.TTT.TTT.TTT.TTT.TTT.TTT.TTT."
+    ],
+    "c4": {
+     "ponies": {
+      "n": 4,
+      "roam": [
+       3,
+       2,
+       21,
+       17
+      ],
+      "pen": [
+       25,
+       4,
+       28,
+       7
+      ],
+      "if": "ponies_start",
+      "done": "ponies_herded"
+     },
+     "crops": [
+      [
+       2,
+       2,
+       20,
+       6,
+       "c4_crop"
+      ],
+      [
+       1,
+       11,
+       22,
+       3,
+       "c4_crop"
+      ],
+      [
+       18,
+       15,
+       5,
+       3,
+       "c4_crop"
+      ]
+     ],
+     "decor": [
+      [
+       "c4_granary",
+       26,
+       16
+      ],
+      [
+       "c4_farmhouse",
+       4,
+       16
+      ],
+      [
+       "c4_school",
+       14,
+       16
+      ]
+     ],
+     "people": [
+      {
+       "name": "Lady Chabi",
+       "sprite": "c4_chabi",
+       "talk": [
+        {
+         "lines": [
+          "I am Chabi, wife of the Great Khan. He listens to me on matters of state. Usually.",
+          "The general wants to turn these fields into pasture for the cavalry ponies. Look, the ponies are already in the crops!",
+          "Herd them back into the pen to the north-east. Walk toward them and they run away from you."
+         ],
+         "if": [
+          "!ponies_start"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "ponies_start"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "They are still loose in the crops. Come at them from the far side and drive them toward the pen gate."
+         ],
+         "if": [
+          "ponies_start",
+          "!ponies_herded"
+         ]
+        },
+        {
+         "lines": [
+          "Well done. Farmers who eat are farmers who do not rebel. I will tell the Khan, and he will forbid this pasture plan.",
+          "And you are my guest now. Show the palace guard. Rank 1."
+         ],
+         "if": [
+          "ponies_herded",
+          "!rank1"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "rank1"
+          ],
+          "shards": 1,
+          "note": "Chabi, Kubilai's wife, was one of his key advisors. She promoted Buddhist interests, urged gentle treatment of the defeated Song family, and blocked a plan to turn farmland near the capital into pasture."
+         }
+        },
+        {
+         "lines": [
+          "Harsh treatment of the Song survivors would only anger the north. I told my husband so. Kindness is also politics."
+         ]
+        }
+       ],
+       "id": "chabi",
+       "at": [
+        21,
+        11
+       ]
+      },
+      {
+       "name": "Mongol General",
+       "sprite": "c4_general",
+       "talk": [
+        {
+         "lines": [
+          "Grass! Our ponies need grass. These Chinese grow rice and millet everywhere. Wasteful."
+         ],
+         "if": [
+          "!ponies_herded"
+         ]
+        },
+        {
+         "lines": [
+          "The Lady has spoken. The Khan has forbidden cavalrymen to turn croplands into pasture. Fine. My ponies will eat... something."
+         ]
+        }
+       ],
+       "id": "general",
+       "at": [
+        23,
+        12
+       ]
+      },
+      {
+       "name": "Farmer",
+       "sprite": "c4_farmer",
+       "talk": [
+        {
+         "lines": [
+          "The Khan lowered our taxes and our forced labor. And now we pay the government directly, not the old local tax farmers.",
+          "Funny. The barbarians treat farmers better than some emperors did."
+         ]
+        }
+       ],
+       "id": "farmer",
+       "at": [
+        6,
+        11
+       ]
+      },
+      {
+       "name": "Granary Keeper",
+       "sprite": "c4_keeper",
+       "talk": [
+        {
+         "lines": [
+          "This granary was falling apart in the late Song. The Khan restored the whole system.",
+          "In good years we store grain. In famine years we hand it out. Simple. Like most good ideas."
+         ],
+         "if": [
+          "!gran_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "gran_met"
+          ],
+          "note": "Kubilai restored the granary system for famine relief, which had been badly neglected in the late Song, and tried to reduce peasant taxes and forced labor."
+         }
+        },
+        {
+         "lines": [
+          "Rats are the true enemy of the granary. Not Mongols. Rats."
+         ]
+        }
+       ],
+       "id": "keeper",
+       "at": [
+        22,
+        15
+       ]
+      },
+      {
+       "name": "Village Teacher",
+       "sprite": "c4_teacher",
+       "talk": [
+        {
+         "lines": [
+          "The Khan's advisors plan schools in every village. Basic reading and counting, for farmers' children!",
+          "The scholars hate it. Learning was always for the elite. Prove you deserve a desk."
+         ],
+         "if": [
+          "!teach_done"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "vocab",
+          "count": 2,
+          "win": {
+           "lines": [
+            "Excellent! Top of the class. A shard for the top student."
+           ],
+           "do": {
+            "set": [
+             "teach_done"
+            ],
+            "shards": 1,
+            "note": "Kubilai and his advisors planned elementary education in the villages. Had it been carried out, it would have challenged the elite-centered Chinese education system."
+           }
+          },
+          "lose": {
+           "lines": [
+            "Hmm. Stay after class and try again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Repeat after me. One plus one is two. A Mongol on a horse is still a Mongol."
+         ]
+        }
+       ],
+       "id": "teacher",
+       "at": [
+        11,
+        17
+       ]
+      },
+      {
+       "name": "Mongol Cavalryman",
+       "sprite": "c4_rider",
+       "talk": [
+        {
+         "lines": [
+          "These are my ponies, you know. They just like millet. Who doesn't?"
+         ]
+        }
+       ],
+       "id": "rider",
+       "at": [
+        17,
+        8
+       ]
+      }
+     ]
+    }
+   },
+   "country": {
+    "name": "The countryside, 1350s",
+    "sub": "The fall of the house of Yuan",
+    "ambient": "dust",
+    "tint": [
+     4864544,
+     0.12
+    ],
+    "scrolls": [
+     "As the Yuan collapsed, Mongols who escaped the angry crowds fled into Central Asia. Peace came from an unexpected place: a man from a poor peasant family.",
+     "Hongwu tried to stop plots at court. He limited eunuchs inside the Forbidden City and exiled all possible rivals for the throne to estates in the provinces."
+    ],
+    "items": {
+     "e": {
+      "sprite": "c4_ripple",
+      "if": [
+       "zhu_gone",
+       "!ming"
+      ],
+      "name": "A ripple in time",
+      "text": "Time lurches forward. Zhu's rebel band grows, beats rival warlords and the Mongols alike... It is 1368.",
+      "do": {
+       "set": [
+        "ming"
+       ],
+       "fx": true,
+       "mod": "ming"
+      }
+     }
+    },
+    "exits": {
+     "u": {
+      "to": "dadu",
+      "at": "u",
+      "travel": "The rift tears open and drops you back in Dadu, in the 1280s."
+     }
+    },
+    "map": [
+     "TMMMTMMMTMMMTMMMTMMMTMMMTMMMTMMMTMMMTMMMTMMMTM",
+     "T....................,,..................:~~~~",
+     "T....................,,.................*:~~~~",
+     "T....XXXXXXX.........,,....T.............:~~~~",
+     "T....XXXXXXX....T...e,,...............T..:~~~~",
+     "T....XXXXXXX.........,,........XXXXX.....:~~~~",
+     "T....XXXXXXX..w......,,........XXXXX.....:~~~~",
+     "T....................,,........XXXXX.....:~~~~",
+     "T...T.......T........,,..................:~~~~",
+     "T....................,,..................:~~~~",
+     "T....................,,..................:~~~~",
+     "T.*..................,,..................:~~~~",
+     "T....................,,..................:XVX~",
+     "T,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,:~~~~",
+     "T,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,:~~~~",
+     "T....................,,.......w..........:~~~~",
+     "T....................,,..................:~~~~",
+     "T..XXX...XXX.........,,.....X............:~~~~",
+     "T..XXX...XXX.........,,..................:~~~~",
+     "T....................,,..................:~~~~",
+     "T....,,,,,,,,........,,..................:~~~~",
+     "T....,,,,,,,,........,,..................:~~~~",
+     "T....................,,..................:~~~~",
+     "T.......XXX...XXX....,,..................:~~~~",
+     "T..XXX..XXX...XXX....,,..................:~~~~",
+     "T..XXX...............,,..................:~~~~",
+     "T....................,,.....XXXXXXX...T..:~~~~",
+     "T.T..................,,.T...XXXXXXX......:~~~~",
+     "T....................,u..................:~~~~",
+     "KTTTTKTTTTKTTTTKTTTTKTTTTKTTTTKTTTTKTTTTKTTTTK"
+    ],
+    "c4": {
+     "carry": {
+      "hud": "Carrying a sack of rice"
+     },
+     "bandits": [
+      [
+       28,
+       13
+      ],
+      [
+       14,
+       17
+      ]
+     ],
+     "crops": [
+      [
+       24,
+       8,
+       14,
+       4,
+       "c4_dry",
+       "ming",
+       "c4_crop"
+      ],
+      [
+       24,
+       16,
+       10,
+       9,
+       "c4_dry",
+       "ming",
+       "c4_crop"
+      ],
+      [
+       13,
+       19,
+       7,
+       4,
+       "c4_dry",
+       "ming",
+       "c4_crop"
+      ]
+     ],
+     "ming": {
+      "name": "The countryside, 1368",
+      "sub": "The Ming dynasty begins",
+      "tint": [
+       2112080,
+       0.06
+      ]
+     },
+     "decor": [
+      [
+       "c4_monastery",
+       8,
+       6
+      ],
+      [
+       "c4_farmhouse",
+       4,
+       18
+      ],
+      [
+       "c4_farmhouse",
+       10,
+       18
+      ],
+      [
+       "c4_farmhouse",
+       4,
+       25
+      ],
+      [
+       "c4_farmhouse",
+       15,
+       24
+      ],
+      [
+       "c4_storehut",
+       9,
+       24
+      ],
+      [
+       "c4_storehouse",
+       33,
+       7
+      ],
+      [
+       "c4_lotus",
+       28,
+       17
+      ],
+      [
+       "c4_examhall",
+       31,
+       27,
+       {
+        "if": "ming",
+        "sprite": "c4_examhall_open"
+       }
+      ]
+     ],
+     "people": [
+      {
+       "name": "Abbot",
+       "sprite": "c4_abbot",
+       "talk": [
+        {
+         "lines": [
+          "These are the 1350s. Bandits and pirates everywhere, and the government too weak to stop them.",
+          "Famine in the villages. Our monastery feeds who it can. Speak to young Zhu. He came to us with nothing."
+         ],
+         "if": [
+          "!ming"
+         ]
+        },
+        {
+         "lines": [
+          "Our old novice is emperor now. He still sends us rice. And a very stern letter about our accounts."
+         ]
+        }
+       ],
+       "hideIf": "ming",
+       "id": "abbot",
+       "at": [
+        7,
+        9
+       ]
+      },
+      {
+       "name": "Zhu, a young monk",
+       "sprite": "c4_zhu",
+       "talk": [
+        {
+         "lines": [
+          "In 1344 a plague took my mother, my father and two of my brothers. My last brother and I begged for land to bury them.",
+          "Since then I beg, or I sweep floors here, so I do not starve.",
+          "The village down the road is starving too. The official across the river road has rice. Can you help them?"
+         ],
+         "if": [
+          "!zhu_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "zhu_met"
+          ],
+          "note": "Zhu Yuanzhang lost both parents and two brothers to plague in 1344. He survived by begging and living in a Buddhist monastery, then left to join a rebel band in the late 1340s."
+         }
+        },
+        {
+         "lines": [
+          "Three sacks would keep that village alive. Talk to the clerk at the official's storehouse, east of the crossroads."
+         ],
+         "if": [
+          "zhu_met",
+          "!rice_done"
+         ]
+        },
+        {
+         "lines": [
+          "You fed them. And I hear the White Lotus is preaching, and rebel bands are fighting over who leads.",
+          "I cannot sweep floors while the country burns. I am going to join a rebel band.",
+          "Do not tell the abbot. Well, tell him gently."
+         ],
+         "if": [
+          "rice_done",
+          "lotus_met",
+          "rebels_met",
+          "!zhu_gone"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "zhu_gone"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "Have you met the White Lotus preacher by the shrine, and the rebel leaders to the south-east? I want to know what is happening out there."
+         ],
+         "if": [
+          "rice_done"
+         ]
+        }
+       ],
+       "hideIf": "zhu_gone",
+       "id": "zhu",
+       "at": [
+        10,
+        9
+       ]
+      },
+      {
+       "name": "Hungry Villager",
+       "sprite": "c4_peasant",
+       "talk": [
+        {
+         "lines": [
+          "Taxes up, forced labor up, and the harvest failed. The officials take a cut of everything.",
+          "Our elder waits by the granary. It is empty."
+         ],
+         "if": [
+          "!rice_done"
+         ]
+        },
+        {
+         "lines": [
+          "Rice! And now they say a man called Zhu leads a rebel army. Some say he was a beggar."
+         ],
+         "if": [
+          "!ming"
+         ]
+        },
+        {
+         "lines": [
+          "The new emperor says land that nobody farms belongs, tax-free, to whoever clears it. My cousin is clearing three fields."
+         ]
+        }
+       ],
+       "id": "hungry",
+       "at": [
+        7,
+        21
+       ]
+      },
+      {
+       "name": "Village Elder",
+       "sprite": "c4_elder",
+       "talk": [
+        {
+         "lines": [
+          "Rice! You carried it all this way? Into the granary it goes."
+         ],
+         "if": [
+          "carrying"
+         ],
+         "mark": true,
+         "do": {
+          "add": {
+           "rice": 1
+          },
+          "mod": "drop"
+         }
+        },
+        {
+         "lines": [
+          "Three sacks! This village will see the spring.",
+          "Take this strange glowing thing. It fell into the granary. We cannot eat it."
+         ],
+         "if": [
+          "rice>=3",
+          "!rice_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "rice_done"
+          ],
+          "shards": 1,
+          "note": "By the 1350s Yuan decline was plain: banditry, piracy, famine and local uprisings, while corrupt officials and rising taxes and forced labor squeezed the peasants."
+         }
+        },
+        {
+         "lines": [
+          "We need three sacks from the storehouse to the north-east. Watch the road. Bandits."
+         ],
+         "if": [
+          "zhu_met",
+          "!rice_done"
+         ]
+        },
+        {
+         "lines": [
+          "The granary is full again. Thank you, traveller."
+         ]
+        }
+       ],
+       "id": "elder",
+       "at": [
+        10,
+        25
+       ]
+      },
+      {
+       "name": "Road Mender",
+       "sprite": "c4_peasant2",
+       "talk": [
+        {
+         "lines": [
+          "Forced labor. I mend the official's road for no pay, while my own field grows weeds.",
+          "The tax farmers are back too. The old Khan sent them away. His heirs let them in again."
+         ],
+         "if": [
+          "!ming"
+         ]
+        },
+        {
+         "lines": [
+          "The emperor lowered forced labor! I am mending my own fence today. For fun."
+         ]
+        }
+       ],
+       "id": "mender",
+       "at": [
+        2,
+        21
+       ]
+      },
+      {
+       "name": "Tax Official",
+       "sprite": "c4_official",
+       "talk": [
+        {
+         "lines": [
+          "Graft? What a word. I collect taxes. A little extra stays with me. A tip, for my trouble.",
+          "Since Lady Chabi died, and then her son, the court is in chaos. Nobody checks my books."
+         ],
+         "if": [
+          "!ming"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "graft_met"
+          ],
+          "note": "After Chabi died around 1281 and her son a few years later, Yuan rule decayed. Corrupt Muslim and Chinese officials took graft, and taxes and forced labor rose."
+         }
+        }
+       ],
+       "hideIf": "ming",
+       "id": "official",
+       "at": [
+        31,
+        9
+       ]
+      },
+      {
+       "name": "Storehouse Clerk",
+       "sprite": "c4_clerk",
+       "talk": [
+        {
+         "lines": [
+          "My master skims tax rice and stacks it here. Half of it was taken from that village.",
+          "I cannot hand it out myself. But if a sack walked off with you... one at a time, mind. Bandits watch the road."
+         ],
+         "if": [
+          "zhu_met",
+          "!rice_done",
+          "!carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:rice"
+         }
+        },
+        {
+         "lines": [
+          "You already have a sack. Off you go, quickly!"
+         ],
+         "if": [
+          "carrying"
+         ]
+        },
+        {
+         "lines": [
+          "Rice for the village? Speak to the young monk at the monastery first."
+         ],
+         "if": [
+          "!zhu_met"
+         ]
+        },
+        {
+         "lines": [
+          "The master never noticed. He never counts what he stole."
+         ]
+        }
+       ],
+       "hideIf": "ming",
+       "id": "storeclerk",
+       "at": [
+        35,
+        9
+       ]
+      },
+      {
+       "name": "White Lotus Preacher",
+       "sprite": "c4_lotus_preacher",
+       "talk": [
+        {
+         "lines": [
+          "The White Lotus Society calls on all people to cast out the Mongol dynasty!",
+          "Our masters have magic powers. They heal our followers. They confound our enemies.",
+          "Probably. Join us!"
+         ],
+         "if": [
+          "!ming"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "lotus_met"
+          ],
+          "note": "Secret religious sects such as the White Lotus Society worked to overthrow the Yuan. Their leaders claimed magical powers to heal followers and confound enemies, which encouraged peasant revolt."
+         }
+        }
+       ],
+       "hideIf": "ming",
+       "id": "lotus",
+       "at": [
+        27,
+        18
+       ]
+      },
+      {
+       "name": "Rebel Leader",
+       "sprite": "c4_rebel",
+       "talk": [
+        {
+         "lines": [
+          "I will overthrow the Mongols and be the next emperor!"
+         ],
+         "if": [
+          "!ming"
+         ]
+        }
+       ],
+       "hideIf": "ming",
+       "id": "rebel1",
+       "at": [
+        32,
+        23
+       ]
+      },
+      {
+       "name": "Other Rebel Leader",
+       "sprite": "c4_rebel2",
+       "talk": [
+        {
+         "lines": [
+          "No, I will! He cannot even hold a spear the right way round.",
+          "Rebels always quarrel. That is how the Mongols stay in power. And how other rebels win."
+         ],
+         "if": [
+          "!ming"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "rebels_met"
+          ]
+         }
+        }
+       ],
+       "hideIf": "ming",
+       "id": "rebel2",
+       "at": [
+        34,
+        23
+       ]
+      },
+      {
+       "name": "Boatman",
+       "sprite": "c4_boatman",
+       "talk": [
+        {
+         "lines": [
+          "Pirates on the river, pirates on the coast. The navy that used to hunt them is gone to rot."
+         ]
+        }
+       ],
+       "hideIf": "ming",
+       "id": "boatman",
+       "at": [
+        40,
+        15
+       ]
+      },
+      {
+       "name": "The Hongwu Emperor",
+       "sprite": "c4_hongwu",
+       "talk": [
+        {
+         "lines": [
+          "It is 1368. I was Zhu Yuanzhang, a beggar monk. Now I am the Hongwu emperor, founder of the Ming dynasty.",
+          "Every trace of the Mongols must go. Their dress, their names, their palaces. The nomads have fled beyond the Great Wall.",
+          "Tear down the four Mongol name boards around here. And clear four plots of wild land, so farmers can own them."
+         ],
+         "if": [
+          "ming",
+          "!hw_start"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "hw_start"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "Good. Land that nobody farms now belongs, tax-free, to whoever clears and plants it. I want a China of farmers who own their fields."
+         ],
+         "if": [
+          "boards>=4",
+          "plots>=4",
+          "!hw_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "hw_done"
+          ],
+          "shards": 1,
+          "note": "The Hongwu emperor purged Mongol dress and names, made unoccupied land the tax-exempt property of whoever cleared it, built dikes and irrigation, and lowered forced labor."
+         }
+        },
+        {
+         "lines": [
+          "Four boards and four plots. Keep at it."
+         ],
+         "if": [
+          "hw_start",
+          "!hw_done"
+         ]
+        },
+        {
+         "lines": [
+          "Four boards and four plots. Keep at it."
+         ],
+         "if": [
+          "hw_start",
+          "!hw_done"
+         ]
+        },
+        {
+         "lines": [
+          "I abolished the chief minister. All that power now sits with me. Easier to watch.",
+          "I also had some Confucian passages I disliked removed from the exams. Forever."
+         ]
+        }
+       ],
+       "showIf": "ming",
+       "id": "hongwu",
+       "at": [
+        25,
+        11
+       ]
+      },
+      {
+       "name": "Empress Ma",
+       "sprite": "c4_empress",
+       "talk": [
+        {
+         "lines": [
+          "My husband scolded me for asking how the common people are doing. Not my business, he said.",
+          "I told him: you are the father of the people, so I am their mother. Of course I worry about my children.",
+          "He also decreed that an emperor's wives must come from humble families. I am humble. I am just very good at arguing."
+         ]
+        }
+       ],
+       "showIf": "ming",
+       "id": "empress",
+       "at": [
+        27,
+        11
+       ]
+      },
+      {
+       "name": "Nervous Official",
+       "sprite": "c4_official2",
+       "talk": [
+        {
+         "lines": [
+          "Have you heard? Officials found corrupt or incompetent are beaten in public, before the whole court.",
+          "Many do not survive. Those who do never recover from the shame. I triple-check everything now."
+         ],
+         "if": [
+          "ming"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "beat_met"
+          ],
+          "note": "Hongwu introduced public beatings for officials found guilty of corruption or incompetence. Many died, and the humiliation was shared by the whole scholar-gentry."
+         }
+        }
+       ],
+       "showIf": "ming",
+       "id": "nervous",
+       "at": [
+        24,
+        16
+       ]
+      },
+      {
+       "name": "Ming Examiner",
+       "sprite": "c4_examiner",
+       "talk": [
+        {
+         "lines": [
+          "The examination hall is open again! Hongwu has restored the civil service exams and made them bigger than ever.",
+          "Scholars run the government again. Sit down. Three questions."
+         ],
+         "if": [
+          "ming",
+          "!exam_done"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "mixed",
+          "count": 3,
+          "win": {
+           "lines": [
+            "You pass! A scholar of the Ming. Take this."
+           ],
+           "do": {
+            "set": [
+             "exam_done"
+            ],
+            "shards": 1,
+            "note": "Under the Ming the civil service exams were reinstated and expanded, the academies were funded again, and Confucian scholars returned to the highest offices."
+           }
+          },
+          "lose": {
+           "lines": [
+            "You fail. Study harder and sit the exam again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Under the Ming, exams will decide who governs more than under any earlier dynasty."
+         ]
+        }
+       ],
+       "showIf": "ming",
+       "id": "examiner",
+       "at": [
+        28,
+        25
+       ]
+      },
+      {
+       "name": "Silk Weaver",
+       "sprite": "c4_weaver",
+       "talk": [
+        {
+         "lines": [
+          "Silk and cotton! The emperor encourages handicrafts in the villages. Spare hours, spare cloth, spare coins."
+         ]
+        }
+       ],
+       "showIf": "ming",
+       "id": "weaver",
+       "at": [
+        17,
+        21
+       ]
+      },
+      {
+       "name": "Dike Builder",
+       "sprite": "c4_peasant2",
+       "talk": [
+        {
+         "lines": [
+          "Dikes and irrigation ditches, all along the river. Better water, bigger harvests.",
+          "Hongwu grew up hungry. He remembers."
+         ]
+        }
+       ],
+       "showIf": "ming",
+       "id": "diker",
+       "at": [
+        39,
+        18
+       ]
+      },
+      {
+       "name": "Exiled Prince",
+       "sprite": "c4_prince2",
+       "talk": [
+        {
+         "lines": [
+          "I am a relative of the emperor. So I have been sent to a nice estate far from the capital. Forever.",
+          "No plots, no rivals, no fights over the throne. Also no fun."
+         ]
+        }
+       ],
+       "showIf": "ming",
+       "id": "exile",
+       "at": [
+        13,
+        11
+       ]
+      },
+      {
+       "name": "Mongol Name Board",
+       "sprite": "c4_board",
+       "talk": [
+        {
+         "lines": [
+          "A board with a Mongol name, put up in Yuan times. Pull it down? Yes!"
+         ],
+         "if": [
+          "hw_start",
+          "!board1"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "board1"
+          ],
+          "add": {
+           "boards": 1
+          },
+          "mod": "tear"
+         }
+        },
+        {
+         "lines": [
+          "A Mongol name in fresh paint. The Ming emperor will not like it."
+         ]
+        }
+       ],
+       "showIf": "ming",
+       "hideIf": "board1",
+       "still": true,
+       "id": "board1",
+       "at": [
+        15,
+        10
+       ]
+      },
+      {
+       "name": "Overgrown Land",
+       "sprite": "c4_brush",
+       "talk": [
+        {
+         "lines": [
+          "Weeds and brambles. Nobody owns this land. Clear it, and a farmer can claim it tax-free."
+         ],
+         "if": [
+          "hw_start",
+          "!wild1"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "wild1"
+          ],
+          "add": {
+           "plots": 1
+          },
+          "mod": "clear"
+         }
+        },
+        {
+         "lines": [
+          "Weeds and brambles."
+         ]
+        }
+       ],
+       "showIf": "ming",
+       "hideIf": "wild1",
+       "still": true,
+       "id": "wild1",
+       "at": [
+        15,
+        27
+       ]
+      },
+      {
+       "name": "Mongol Name Board",
+       "sprite": "c4_board",
+       "talk": [
+        {
+         "lines": [
+          "A board with a Mongol name, put up in Yuan times. Pull it down? Yes!"
+         ],
+         "if": [
+          "hw_start",
+          "!board2"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "board2"
+          ],
+          "add": {
+           "boards": 1
+          },
+          "mod": "tear"
+         }
+        },
+        {
+         "lines": [
+          "A Mongol name in fresh paint. The Ming emperor will not like it."
+         ]
+        }
+       ],
+       "showIf": "ming",
+       "hideIf": "board2",
+       "still": true,
+       "id": "board2",
+       "at": [
+        18,
+        17
+       ]
+      },
+      {
+       "name": "Overgrown Land",
+       "sprite": "c4_brush",
+       "talk": [
+        {
+         "lines": [
+          "Weeds and brambles. Nobody owns this land. Clear it, and a farmer can claim it tax-free."
+         ],
+         "if": [
+          "hw_start",
+          "!wild2"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "wild2"
+          ],
+          "add": {
+           "plots": 1
+          },
+          "mod": "clear"
+         }
+        },
+        {
+         "lines": [
+          "Weeds and brambles."
+         ]
+        }
+       ],
+       "showIf": "ming",
+       "hideIf": "wild2",
+       "still": true,
+       "id": "wild2",
+       "at": [
+        19,
+        26
+       ]
+      },
+      {
+       "name": "Mongol Name Board",
+       "sprite": "c4_board",
+       "talk": [
+        {
+         "lines": [
+          "A board with a Mongol name, put up in Yuan times. Pull it down? Yes!"
+         ],
+         "if": [
+          "hw_start",
+          "!board3"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "board3"
+          ],
+          "add": {
+           "boards": 1
+          },
+          "mod": "tear"
+         }
+        },
+        {
+         "lines": [
+          "A Mongol name in fresh paint. The Ming emperor will not like it."
+         ]
+        }
+       ],
+       "showIf": "ming",
+       "hideIf": "board3",
+       "still": true,
+       "id": "board3",
+       "at": [
+        36,
+        12
+       ]
+      },
+      {
+       "name": "Overgrown Land",
+       "sprite": "c4_brush",
+       "talk": [
+        {
+         "lines": [
+          "Weeds and brambles. Nobody owns this land. Clear it, and a farmer can claim it tax-free."
+         ],
+         "if": [
+          "hw_start",
+          "!wild3"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "wild3"
+          ],
+          "add": {
+           "plots": 1
+          },
+          "mod": "clear"
+         }
+        },
+        {
+         "lines": [
+          "Weeds and brambles."
+         ]
+        }
+       ],
+       "showIf": "ming",
+       "hideIf": "wild3",
+       "still": true,
+       "id": "wild3",
+       "at": [
+        26,
+        21
+       ]
+      },
+      {
+       "name": "Mongol Name Board",
+       "sprite": "c4_board",
+       "talk": [
+        {
+         "lines": [
+          "A board with a Mongol name, put up in Yuan times. Pull it down? Yes!"
+         ],
+         "if": [
+          "hw_start",
+          "!board4"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "board4"
+          ],
+          "add": {
+           "boards": 1
+          },
+          "mod": "tear"
+         }
+        },
+        {
+         "lines": [
+          "A Mongol name in fresh paint. The Ming emperor will not like it."
+         ]
+        }
+       ],
+       "showIf": "ming",
+       "hideIf": "board4",
+       "still": true,
+       "id": "board4",
+       "at": [
+        6,
+        15
+       ]
+      },
+      {
+       "name": "Overgrown Land",
+       "sprite": "c4_brush",
+       "talk": [
+        {
+         "lines": [
+          "Weeds and brambles. Nobody owns this land. Clear it, and a farmer can claim it tax-free."
+         ],
+         "if": [
+          "hw_start",
+          "!wild4"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "wild4"
+          ],
+          "add": {
+           "plots": 1
+          },
+          "mod": "clear"
+         }
+        },
+        {
+         "lines": [
+          "Weeds and brambles."
+         ]
+        }
+       ],
+       "showIf": "ming",
+       "hideIf": "wild4",
+       "still": true,
+       "id": "wild4",
+       "at": [
+        37,
+        20
+       ]
+      }
+     ]
+    }
+   },
+   "fort": {
+    "name": "A bushi fort, 1330s",
+    "sub": "Japan's warrior lords",
+    "ambient": "petals",
+    "birds": {
+     "sprite": "pigeon",
+     "n": 2
+    },
+    "scrolls": [
+     "From 1200 to 1450 Japan was unstable. Its emperor, the \"Son of Heaven,\" was confined to Kyoto, while bushi lords built house governments of their own.",
+     "Taira and Minamoto fought the Gempei Wars for five years. The victor, Minamoto Yoritomo, set up the bakufu, a \"tent\" government, at Kamakura on the Kanto plain."
+    ],
+    "exits": {
+     "x": {
+      "to": "dadu",
+      "at": "p",
+      "travel": "The rift pulls you back across the sea and into the past...\n\nDadu, the 1280s."
+     }
+    },
+    "map": [
+     "PTTPTTPTTPTTPTTPTTPTTPTTPTTPTTPTTPTTPTTPTTPT",
+     "T..........................................T",
+     "T.*...............................T.....T..T",
+     "T..S......................S..........T.....T",
+     "T..........................................T",
+     "T...........~~~~~~~~~~~~~~~~~~~~.......T...T",
+     "T...........~XXXXXXXXXXXXXXXXXX~...T.....T.T",
+     "T...........~X________________X~...........T",
+     "T...........~X_____XXXXXXX____X~...........T",
+     "T.........S.~X_XXX_XXXXXXXXXX_X~...........T",
+     "T...........~X_XXX_XXXXXXXXXX_X~....w......T",
+     "T...........~X________________X~...........T",
+     "T...........~X________________X~...........T",
+     "T...........~X________________X~...........T",
+     "x,,,,,,,,,,,~X________________X~.....XUX...T",
+     "x,,,,,,,,,,,~X________X_______X~...........T",
+     "T,..........~X________________X~...........T",
+     "T,..........~X_XXX________XXX_X~...........T",
+     "T,......S...~X_XXX________XXX_X~...........T",
+     "T,..........~X________________X~...........T",
+     "T,..........~X________________X~.S.........T",
+     "T,.......w..~XXXXXXXX__XXXXXXXX~........S..T",
+     "T,..........~~~~~~~~~==~~~~~~~~~...........T",
+     "T,,,,,,,,,,,,,,,,,,,,,,....................T",
+     "T.rrrrrrrrrr.........,,....................T",
+     "T.rrrrrrrrrr.........,,.............h.h....T",
+     "T.rrrrrrrrrr.........,,....................T",
+     "T.rrrrrrrrrr.........,,....................T",
+     "T....................,,...................*T",
+     "STTTSTTTSTTTSTTTSTTTSTTTSTTTSTTTSTTTSTTTSTTT"
+    ],
+    "c4": {
+     "stations": [
+      {
+       "item": "rice",
+       "at": [
+        16,
+        11
+       ],
+       "name": "granary"
+      },
+      {
+       "item": "charcoal",
+       "at": [
+        27,
+        11
+       ],
+       "name": "forge"
+      },
+      {
+       "item": "hay",
+       "at": [
+        16,
+        19
+       ],
+       "name": "stables"
+      },
+      {
+       "item": "arrows",
+       "at": [
+        27,
+        19
+       ],
+       "name": "armory"
+      },
+      {
+       "item": "rope",
+       "at": [
+        22,
+        16
+       ],
+       "name": "well"
+      }
+     ],
+     "count": "stocked",
+     "decor": [
+      [
+       "c4_palisade",
+       13,
+       6
+      ],
+      [
+       "c4_palisade",
+       13,
+       21
+      ],
+      [
+       "c4_palisade",
+       14,
+       6
+      ],
+      [
+       "c4_palisade",
+       14,
+       21
+      ],
+      [
+       "c4_palisade",
+       15,
+       6
+      ],
+      [
+       "c4_palisade",
+       15,
+       21
+      ],
+      [
+       "c4_palisade",
+       16,
+       6
+      ],
+      [
+       "c4_palisade",
+       16,
+       21
+      ],
+      [
+       "c4_palisade",
+       17,
+       6
+      ],
+      [
+       "c4_palisade",
+       17,
+       21
+      ],
+      [
+       "c4_palisade",
+       18,
+       6
+      ],
+      [
+       "c4_palisade",
+       18,
+       21
+      ],
+      [
+       "c4_palisade",
+       19,
+       6
+      ],
+      [
+       "c4_palisade",
+       19,
+       21
+      ],
+      [
+       "c4_palisade",
+       20,
+       6
+      ],
+      [
+       "c4_palisade",
+       20,
+       21
+      ],
+      [
+       "c4_palisade",
+       21,
+       6
+      ],
+      [
+       "c4_palisade",
+       22,
+       6
+      ],
+      [
+       "c4_palisade",
+       23,
+       6
+      ],
+      [
+       "c4_palisade",
+       23,
+       21
+      ],
+      [
+       "c4_palisade",
+       24,
+       6
+      ],
+      [
+       "c4_palisade",
+       24,
+       21
+      ],
+      [
+       "c4_palisade",
+       25,
+       6
+      ],
+      [
+       "c4_palisade",
+       25,
+       21
+      ],
+      [
+       "c4_palisade",
+       26,
+       6
+      ],
+      [
+       "c4_palisade",
+       26,
+       21
+      ],
+      [
+       "c4_palisade",
+       27,
+       6
+      ],
+      [
+       "c4_palisade",
+       27,
+       21
+      ],
+      [
+       "c4_palisade",
+       28,
+       6
+      ],
+      [
+       "c4_palisade",
+       28,
+       21
+      ],
+      [
+       "c4_palisade",
+       29,
+       6
+      ],
+      [
+       "c4_palisade",
+       29,
+       21
+      ],
+      [
+       "c4_palisade",
+       30,
+       6
+      ],
+      [
+       "c4_palisade",
+       30,
+       21
+      ],
+      [
+       "c4_palisade_s",
+       13,
+       7
+      ],
+      [
+       "c4_palisade_s",
+       30,
+       7
+      ],
+      [
+       "c4_palisade_s",
+       13,
+       8
+      ],
+      [
+       "c4_palisade_s",
+       30,
+       8
+      ],
+      [
+       "c4_palisade_s",
+       13,
+       9
+      ],
+      [
+       "c4_palisade_s",
+       30,
+       9
+      ],
+      [
+       "c4_palisade_s",
+       13,
+       10
+      ],
+      [
+       "c4_palisade_s",
+       30,
+       10
+      ],
+      [
+       "c4_palisade_s",
+       13,
+       11
+      ],
+      [
+       "c4_palisade_s",
+       30,
+       11
+      ],
+      [
+       "c4_palisade_s",
+       13,
+       12
+      ],
+      [
+       "c4_palisade_s",
+       30,
+       12
+      ],
+      [
+       "c4_palisade_s",
+       13,
+       13
+      ],
+      [
+       "c4_palisade_s",
+       30,
+       13
+      ],
+      [
+       "c4_palisade_s",
+       13,
+       14
+      ],
+      [
+       "c4_palisade_s",
+       30,
+       14
+      ],
+      [
+       "c4_palisade_s",
+       13,
+       15
+      ],
+      [
+       "c4_palisade_s",
+       30,
+       15
+      ],
+      [
+       "c4_palisade_s",
+       13,
+       16
+      ],
+      [
+       "c4_palisade_s",
+       30,
+       16
+      ],
+      [
+       "c4_palisade_s",
+       13,
+       17
+      ],
+      [
+       "c4_palisade_s",
+       30,
+       17
+      ],
+      [
+       "c4_palisade_s",
+       13,
+       18
+      ],
+      [
+       "c4_palisade_s",
+       30,
+       18
+      ],
+      [
+       "c4_palisade_s",
+       13,
+       19
+      ],
+      [
+       "c4_palisade_s",
+       30,
+       19
+      ],
+      [
+       "c4_palisade_s",
+       13,
+       20
+      ],
+      [
+       "c4_palisade_s",
+       30,
+       20
+      ],
+      [
+       "c4_gate_jp",
+       21,
+       21,
+       {
+        "dx": 8
+       }
+      ],
+      [
+       "c4_hall_jp",
+       22,
+       10
+      ],
+      [
+       "c4_kura",
+       16,
+       10
+      ],
+      [
+       "c4_forge",
+       27,
+       10
+      ],
+      [
+       "c4_stable",
+       16,
+       18
+      ],
+      [
+       "c4_armory",
+       27,
+       18
+      ],
+      [
+       "c4_well",
+       22,
+       15
+      ]
+     ],
+     "people": [
+      {
+       "name": "Fort Steward",
+       "sprite": "c4_steward",
+       "talk": [
+        {
+         "lines": [
+          "Welcome to the house of our lord. This fort stands on its own. Granary, forge, stables, well, armory, all inside our walls and ditch.",
+          "The emperor sits in Kyoto, the \"Son of Heaven,\" and rules nothing. Out here, the bushi rule.",
+          "Help me stock the fort. Five loads: rice, charcoal, hay, arrows and rope. Carry each one to its building."
+         ],
+         "if": [
+          "!stock_start"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "stock_start"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "All five! Now we could hold out for months. Go and see the lord. Something is brewing at the bridge."
+         ],
+         "if": [
+          "stocked>=5",
+          "!stock_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "stock_done"
+          ],
+          "note": "Bushi lords built self-contained forts with wooden or earthen walls and moat-like ditches, holding granaries, blacksmith forges, stables, wells and armories. They also made law and collected revenue."
+         }
+        },
+        {
+         "lines": [
+          "Rice from the serf in the paddies, charcoal from the burner in the woods, hay from the meadow, arrows from the fletcher, rope from the rope-maker."
+         ],
+         "if": [
+          "stock_start"
+         ]
+        },
+        {
+         "lines": [
+          "A fort that can feed, arm and water itself does not need the emperor. Or anyone."
+         ]
+        }
+       ],
+       "id": "steward",
+       "at": [
+        21,
+        12
+       ]
+      },
+      {
+       "name": "Lord of the House",
+       "sprite": "c4_daimyo",
+       "talk": [
+        {
+         "lines": [
+          "I am lord here. My samurai are loyal to me. Not to Kyoto. Not to Kamakura. To me."
+         ],
+         "if": [
+          "!stock_done"
+         ]
+        },
+        {
+         "lines": [
+          "Our neighbor's champion waits at the bridge. Our men have agreed the time and the place of the fight.",
+          "First, the custom. Each warrior shouts his lineage, while the other shouts his own back. Go and out-shout him!"
+         ],
+         "if": [
+          "stock_done",
+          "!shout_won"
+         ],
+         "mark": true
+        },
+        {
+         "lines": [
+          "You out-shouted him! Our house is honored. Take this."
+         ],
+         "if": [
+          "shout_won",
+          "!lord_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "lord_done"
+          ],
+          "shards": 1,
+          "note": "Samurai fought for local lords. The time and place of battles were often negotiated, and warriors proclaimed their lineage before fighting while foes shouted back their own. Seppuku saved honor in defeat."
+         }
+        },
+        {
+         "lines": [
+          "A samurai who is defeated or disgraced may take his own life by seppuku. Honor matters more than life to us."
+         ]
+        }
+       ],
+       "id": "lord",
+       "at": [
+        24,
+        12
+       ]
+      },
+      {
+       "name": "Neighbor's Champion",
+       "sprite": "c4_champion",
+       "talk": [
+        {
+         "lines": [
+          "I am... (he takes a very deep breath)",
+          "Mash SPACE to shout your lineage louder than his!"
+         ],
+         "if": [
+          "stock_done",
+          "!shout_won"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:shout"
+         }
+        },
+        {
+         "lines": [
+          "My ears are still ringing. Next time we negotiate a quieter fight."
+         ]
+        }
+       ],
+       "id": "champion",
+       "at": [
+        14,
+        25
+       ]
+      },
+      {
+       "name": "Old Warrior",
+       "sprite": "c4_veteran",
+       "talk": [
+        {
+         "lines": [
+          "In my grandfather's day we fought with longbows and spears. Straight swords too.",
+          "Now these youngsters only care about their curved steel swords. Pretty, I admit."
+         ]
+        }
+       ],
+       "id": "veteran",
+       "at": [
+        19,
+        15
+       ]
+      },
+      {
+       "name": "Young Samurai",
+       "sprite": "c4_samurai2",
+       "talk": [
+        {
+         "lines": [
+          "After the Mongols came in 1274 and 1281, the smiths were set to work refashioning our swords. Mine is the finest blade on Honshu.",
+          "I have not used it yet. Battles are rare and very polite."
+         ]
+        }
+       ],
+       "id": "young",
+       "at": [
+        25,
+        16
+       ]
+      },
+      {
+       "name": "Swordsmith",
+       "sprite": "c4_smith",
+       "talk": [
+        {
+         "lines": [
+          "Mongol leather armor was so thick our old swords bounced off. Since then, we forge better.",
+          "Bring charcoal for the forge, if the steward asks. A forge without charcoal is just a sad table."
+         ]
+        }
+       ],
+       "id": "smith",
+       "at": [
+        28,
+        12
+       ]
+      },
+      {
+       "name": "Serf",
+       "sprite": "c4_serf",
+       "talk": [
+        {
+         "lines": [
+          "Rice for the granary? Here, take a bale."
+         ],
+         "if": [
+          "stock_start",
+          "!got_rice",
+          "!carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:rice"
+         }
+        },
+        {
+         "lines": [
+          "I am bound to this land. Serfs may not carry swords, and may not ride horses.",
+          "I may carry turnips. Watch out, turnips."
+         ]
+        }
+       ],
+       "id": "serf",
+       "at": [
+        6,
+        23
+       ]
+      },
+      {
+       "name": "Charcoal Burner",
+       "sprite": "c4_burner",
+       "talk": [
+        {
+         "lines": [
+          "Charcoal for the forge. Mind your sleeves."
+         ],
+         "if": [
+          "stock_start",
+          "!got_charcoal",
+          "!carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:charcoal"
+         }
+        },
+        {
+         "lines": [
+          "Smoke in my eyes for thirty years. I see fine. Mostly."
+         ]
+        }
+       ],
+       "id": "burner",
+       "at": [
+        37,
+        5
+       ]
+      },
+      {
+       "name": "Hay Cutter",
+       "sprite": "c4_serf2",
+       "talk": [
+        {
+         "lines": [
+          "Hay for the stables. The horses are picky, but they will eat it."
+         ],
+         "if": [
+          "stock_start",
+          "!got_hay",
+          "!carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:hay"
+         }
+        },
+        {
+         "lines": [
+          "The samurai ride, we cut hay. That is the order of things."
+         ]
+        }
+       ],
+       "id": "haycutter",
+       "at": [
+        37,
+        26
+       ]
+      },
+      {
+       "name": "Fletcher",
+       "sprite": "c4_fletcher",
+       "talk": [
+        {
+         "lines": [
+          "A bundle of arrows for the armory. Do not test them on the way."
+         ],
+         "if": [
+          "stock_start",
+          "!got_arrows",
+          "!carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:arrows"
+         }
+        },
+        {
+         "lines": [
+          "The longbow is still useful, whatever the young ones think."
+         ]
+        }
+       ],
+       "id": "fletcher",
+       "at": [
+        3,
+        8
+       ]
+      },
+      {
+       "name": "Rope Maker",
+       "sprite": "c4_roper",
+       "talk": [
+        {
+         "lines": [
+          "Rope for the well bucket. Strong enough to hold a samurai. Or a bucket."
+         ],
+         "if": [
+          "stock_start",
+          "!got_rope",
+          "!carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:rope"
+         }
+        },
+        {
+         "lines": [
+          "Rope holds the whole world together. And the well bucket."
+         ]
+        }
+       ],
+       "id": "roper",
+       "at": [
+        8,
+        4
+       ]
+      },
+      {
+       "name": "Pilgrim",
+       "sprite": "c4_pilgrim",
+       "talk": [
+        {
+         "lines": [
+          "We follow the pure land sect. Peasants like us cannot read the sutras, but we can make pilgrimages and pray.",
+          "Faith can carry you to paradise. Even if your feet hurt the whole way."
+         ],
+         "if": [
+          "!pure_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "pure_met"
+          ],
+          "note": "Peasants in Japan's warrior age were bound to the land as serfs. Many turned to the popular pure land sect of Buddhism and went on pilgrimages."
+         }
+        },
+        {
+         "lines": [
+          "Next year, a longer pilgrimage. With better sandals."
+         ]
+        }
+       ],
+       "id": "pilgrim1",
+       "at": [
+        36,
+        16
+       ]
+      },
+      {
+       "name": "Pilgrim",
+       "sprite": "c4_pilgrim2",
+       "talk": [
+        {
+         "lines": [
+          "My husband walks too fast. Faith does not need to hurry."
+         ]
+        }
+       ],
+       "id": "pilgrim2",
+       "at": [
+        40,
+        16
+       ]
+      },
+      {
+       "name": "Zen Monk",
+       "sprite": "c4_zen",
+       "talk": [
+        {
+         "lines": [
+          "When the Mongols came, the regent Hojo Tokimune leaned on a Buddhist monk like me.",
+          "Afterward he became a great patron of Zen and the warrior code. Sit. Clear your mind. Then answer."
+         ],
+         "if": [
+          "!zen_done"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "region",
+          "count": 2,
+          "win": {
+           "lines": [
+            "Your mind is clear. Take this."
+           ],
+           "do": {
+            "set": [
+             "zen_done"
+            ],
+            "shards": 1,
+            "note": "During the Mongol invasions, Hojo Tokimune relied on a Buddhist monk. He became a major patron of Zen Buddhism and the Bushido warrior code, which shaped Japan's warrior elite."
+           }
+          },
+          "lose": {
+           "lines": [
+            "Your mind is cluttered. Breathe, and try again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "A falling leaf does not ask which way is down."
+         ]
+        }
+       ],
+       "id": "zen",
+       "at": [
+        18,
+        2
+       ]
+      },
+      {
+       "name": "Confused Messenger",
+       "sprite": "c4_messenger",
+       "talk": [
+        {
+         "lines": [
+          "I carry a message for the emperor! Well, for the shogun, who acts for the emperor.",
+          "No, wait. The Hojo regents give the orders, in the shogun's name, who acts in the emperor's name. Three tiers!",
+          "Who actually reads this?"
+         ],
+         "if": [
+          "!tiers_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "tiers_met"
+          ],
+          "note": "After the Gempei Wars, Minamoto Yoritomo set up the bakufu at Kamakura. Later the Hojo family ruled as regents for the shogun, who ruled in the emperor's name: a three-tier system."
+         }
+        },
+        {
+         "lines": [
+          "Yoritomo was so suspicious, he turned on his own brother Yoshitsune. Messengers learn to run fast."
+         ]
+        }
+       ],
+       "id": "messenger",
+       "at": [
+        5,
+        12
+       ]
+      },
+      {
+       "name": "Fleeing Courtier",
+       "sprite": "c4_courtier",
+       "talk": [
+        {
+         "lines": [
+          "A warlord named Ashikaga has thrown down the Kamakura shoguns and set up his own shogunate.",
+          "The emperor refused to bow, so Ashikaga drove him out of Kyoto. We are fleeing to Yoshino, in the mountains.",
+          "I packed only my best robes. And a poem about packing."
+         ]
+        }
+       ],
+       "id": "courtier",
+       "at": [
+        26,
+        26
+       ]
+      }
+     ]
+    }
+   },
+   "river": {
+    "name": "The Red River, 1285",
+    "sub": "Vietnam resists the Mongols",
+    "ambient": "rain",
+    "tint": [
+     2112048,
+     0.1
+    ],
+    "clouds": false,
+    "scrolls": [
+     "Kubilai attacked the Tran to stop them helping Song loyalists. Between 1258 and 1287 he sent three great campaigns against Vietnam, and all of them failed.",
+     "The victory cost Vietnam dearly. Many towns and villages were destroyed in the fighting."
+    ],
+    "exits": {
+     "x": {
+      "to": "dadu",
+      "at": "q",
+      "travel": "North along the river road, all the way back to Dadu."
+     }
+    },
+    "map": [
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "::::::::::::::::::::::::::::::::::::::::::::::::::::",
+     "M..mmmmmmmmmmmm..............X.....XXX.....XXXX....T",
+     "M..mmXXXXXXXXXm..........B........XXXX.....XXX.....T",
+     "M..mmXXXXXXXXXm.........B.B........................T",
+     "M..*mXXXXXXXXXm.........................,,,,,,,,,,,x",
+     "M..mmXXXXXXXXXm.........................,..........x",
+     "M..mmmmmmmmmmmm...,,,,,,,,,,,,,.........,.rrrrrr...T",
+     "M..mmXmmmmmmmXm...,...........,.rrrrrr..,.rrrrrr...T",
+     "M..mmmmmmmmmmmm...,.rrrrrr....,.rrrrrr..,.rrrrrr...T",
+     "M...............B.,.rrrrrr....,.rrrrrr..,..........T",
+     "MMM............B.B,.rrrrrr....,.........,..........T",
+     "MMM...............,.rrrrrr....,,,,,,,B,,,..........T",
+     "MMM..X............,.rrrrrr..........B.B.....w......T",
+     "MMM...............,................................T",
+     "MMM.....X.........,................................T",
+     "MMM...............,,,,,,,,,,,......................T",
+     "MMM.......w.................,.rrrrrrrr.............T",
+     "MMM...X.......rrrrrrrr...B..,.rrrrrrrr.............T",
+     "MMM...........rrrrrrrr..B.B.,.rrrrrrrr.........X...T",
+     "MMM...........rrrrrrrr......,.rrrrrrrr..dddddddXXXdT",
+     "MMM.........................,...........dddXXXdXXXdT",
+     "MMM......B..,,,,,,,,,,,,,,,,,...........dddXXXdXXXdT",
+     "MMM.....B.B.,.rrrrrrrr..................dddXXXdddddT",
+     "MMM.........,.rrrrrrrr..................dddddddddddT",
+     "MMM.........,...........................dddddddddddT",
+     "MMM...,,,,,,,......X.XXXXX..............dddddddddddT",
+     "MMM..................XXXXX..............ddddddddd*dT",
+     "M....................XXXXX.........................T",
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMKKKKKKKKKKKKKKKKKKKKKK"
+    ],
+    "c4": {
+     "column": {
+      "path": [
+       [
+        50,
+        7
+       ],
+       [
+        40,
+        7
+       ],
+       [
+        40,
+        14
+       ],
+       [
+        30,
+        14
+       ],
+       [
+        30,
+        9
+       ],
+       [
+        18,
+        9
+       ],
+       [
+        18,
+        18
+       ],
+       [
+        28,
+        18
+       ],
+       [
+        28,
+        24
+       ],
+       [
+        12,
+        24
+       ],
+       [
+        12,
+        28
+       ],
+       [
+        6,
+        28
+       ]
+      ],
+      "n": 5,
+      "if": "war_start",
+      "done": "mongols_tired",
+      "stamina": 100
+     },
+     "paddies": [
+      [
+       42,
+       9,
+       6,
+       3
+      ],
+      [
+       32,
+       10,
+       6,
+       3
+      ],
+      [
+       20,
+       11,
+       6,
+       5
+      ],
+      [
+       30,
+       19,
+       8,
+       4
+      ],
+      [
+       14,
+       20,
+       8,
+       3
+      ],
+      [
+       14,
+       25,
+       8,
+       2
+      ]
+     ],
+     "ambush": [
+      [
+       25,
+       7
+      ],
+      [
+       37,
+       16
+      ],
+      [
+       16,
+       14
+      ],
+      [
+       25,
+       22
+      ],
+      [
+       9,
+       26
+      ]
+     ],
+     "decor": [
+      [
+       "c4_tranpalace",
+       9,
+       8
+      ],
+      [
+       "c4_lantern",
+       5,
+       10
+      ],
+      [
+       "c4_lantern",
+       13,
+       10
+      ],
+      [
+       "c4_palm",
+       34,
+       5
+      ],
+      [
+       "c4_palm",
+       46,
+       4
+      ],
+      [
+       "c4_palm",
+       5,
+       15
+      ],
+      [
+       "c4_palm",
+       6,
+       20
+      ],
+      [
+       "c4_palm",
+       29,
+       4
+      ],
+      [
+       "c4_palm",
+       47,
+       21
+      ],
+      [
+       "c4_palm",
+       19,
+       28
+      ],
+      [
+       "c4_palm",
+       41,
+       28
+      ],
+      [
+       "c4_palm",
+       8,
+       17
+      ],
+      [
+       "c4_palm",
+       24,
+       29
+      ],
+      [
+       "c4_stilt",
+       44,
+       5
+      ],
+      [
+       "c4_stilt",
+       36,
+       5
+      ],
+      [
+       "c4_viettemple",
+       23,
+       30
+      ],
+      [
+       "c4_chamtower",
+       44,
+       25
+      ],
+      [
+       "c4_chamtower",
+       48,
+       24
+      ]
+     ],
+     "people": [
+      {
+       "name": "Tran General",
+       "sprite": "c4_trangeneral",
+       "talk": [
+        {
+         "lines": [
+          "It is 1285. A Mongol army marches up the river road. We cannot beat it in open battle. Not yet.",
+          "So we abandon the capital, burn the ripe crops, and strike from the bamboo. Hunger, heat and rain will do the rest.",
+          "Take this torch. Burn every ripe field before they reach it. Hide in the bamboo as they pass. Stay away from their spears."
+         ],
+         "if": [
+          "!war_start"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "war_start",
+           "torch"
+          ],
+          "mod": "march"
+         }
+        },
+        {
+         "lines": [
+          "You lost your torch? Here, a fresh one. Quickly."
+         ],
+         "if": [
+          "war_start",
+          "!torch",
+          "!mongols_tired"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "torch"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "They are still strong. Burn their food, ambush them from the bamboo, and let the rain work."
+         ],
+         "if": [
+          "war_start",
+          "!mongols_tired"
+         ]
+        },
+        {
+         "lines": [
+          "Look at them. Starving, soaked, exhausted from the chase. Now our regular army attacks!",
+          "They break and run! Kubilai's army is routed. Take this."
+         ],
+         "if": [
+          "mongols_tired",
+          "!rout"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "rout"
+          ],
+          "shards": 1,
+          "mod": "rout",
+          "note": "The Tran fought a guerrilla war. They left the capital, burned ripening crops and struck in hit-and-run raids. Hunger, heat, rain and exhaustion wore the Mongols down until regular armies routed them."
+         }
+        },
+        {
+         "lines": [
+          "We won, but our towns are ash. The king will send tribute to Beijing for a while, to keep the peace. A few years. Then we will just stop."
+         ]
+        }
+       ],
+       "id": "general",
+       "at": [
+        47,
+        10
+       ]
+      },
+      {
+       "name": "Tran King",
+       "sprite": "c4_tranking",
+       "talk": [
+        {
+         "lines": [
+          "My Tran dynasty has ruled since 1225. My people won their independence from China back in 939.",
+          "We left our palace so the Mongols would find it empty. Kubilai wants us to stop helping the Song loyalists. We will not be told."
+         ],
+         "if": [
+          "!rout"
+         ]
+        },
+        {
+         "lines": [
+          "To end the war, I will call myself the Khan's vassal and send tribute, and a royal relative to Beijing as a token.",
+          "For a few years. Then the tribute will... quietly stop."
+         ],
+         "if": [
+          "rout",
+          "!vassal_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "vassal_met"
+          ],
+          "note": "After defeating the Mongols, the Tran ruler made peace by becoming a vassal, sending tribute for a few years and a token royal relative to Beijing. Then the tribute stopped."
+         }
+        },
+        {
+         "lines": [
+          "We call ourselves sons of heaven too, you know. Just like the Chinese emperor."
+         ]
+        }
+       ],
+       "id": "king",
+       "at": [
+        11,
+        11
+       ]
+      },
+      {
+       "name": "Confucian Official",
+       "sprite": "c4_vofficial",
+       "talk": [
+        {
+         "lines": [
+          "Our court copies China. Civil service exams, Confucian rules for the family, a palace like the one in the Chinese capital.",
+          "But in the villages the Buddhist monks matter more than any official. The court has no officials down there at all."
+         ],
+         "if": [
+          "!sin_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "sin_met"
+          ],
+          "note": "Vietnam's rulers borrowed much from China: the title son of heaven, Chinese-style palaces, civil service exams and Confucian norms. But there was no village-level bureaucracy and Buddhist clergy stayed powerful."
+         }
+        },
+        {
+         "lines": [
+          "The Chinese way is the scholar's way. The villagers have their own way. I am trying to learn both."
+         ]
+        }
+       ],
+       "id": "official",
+       "at": [
+        6,
+        11
+       ]
+      },
+      {
+       "name": "Chinese Visitor",
+       "sprite": "c4_cvisitor",
+       "talk": [
+        {
+         "lines": [
+          "So this is their palace. They built it to look like ours. Hmm.",
+          "The roof is the wrong shape. The courtyard is too small. Adorable, really."
+         ]
+        }
+       ],
+       "id": "visitor",
+       "at": [
+        14,
+        7
+       ]
+      },
+      {
+       "name": "Market Woman",
+       "sprite": "c4_vwoman",
+       "talk": [
+        {
+         "lines": [
+          "Who runs the market? Women, of course. Here in Vietnam we buy, sell, haggle and count the money.",
+          "Our language is nothing like Chinese. Our families are small, just parents and children. No big clans telling us what to do."
+         ],
+         "if": [
+          "!viet_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "viet_met"
+          ],
+          "note": "Vietnamese society differed from China: spoken Vietnamese was unrelated to Chinese, there were no clan networks, nuclear families were the norm, and women dominated marketing."
+         }
+        },
+        {
+         "lines": [
+          "The Mongols will not find a single grain in my stall. I sold it all yesterday. At a very good price."
+         ]
+        }
+       ],
+       "id": "market",
+       "at": [
+        38,
+        7
+       ]
+      },
+      {
+       "name": "Ho Xuan Huong",
+       "sprite": "c4_poetess",
+       "talk": [
+        {
+         "lines": [
+          "I am a poet. I wrote a poem called \"Sharing a Husband.\" Guess whether I like it when men take extra wives.",
+          "The Confucian officials did not like my poem. That is how I knew it was good."
+         ]
+        }
+       ],
+       "id": "poet",
+       "at": [
+        33,
+        7
+       ]
+      },
+      {
+       "name": "Village Notable",
+       "sprite": "c4_notable",
+       "talk": [
+        {
+         "lines": [
+          "Burn the fields? Our own rice? The general is serious?",
+          "Better ash than Mongol dinners, I suppose. The village will rebuild."
+         ]
+        }
+       ],
+       "id": "notable",
+       "at": [
+        44,
+        7
+       ]
+      },
+      {
+       "name": "Buddhist Monk",
+       "sprite": "c4_vmonk",
+       "talk": [
+        {
+         "lines": [
+          "The peasants love the monks more than the officials. The court gives money to our monasteries too.",
+          "Confucius rules the palace. Buddha rules the village."
+         ]
+        }
+       ],
+       "id": "monk",
+       "at": [
+        20,
+        29
+       ]
+      },
+      {
+       "name": "Hill Trader",
+       "sprite": "c4_hilltrader",
+       "talk": [
+        {
+         "lines": [
+          "Lowlanders do not climb into the highlands. Malaria up there. They trade with us at the edge of the forest instead.",
+          "Feathers, wood, honey, all from the forest. Rice and salt from the river."
+         ]
+        }
+       ],
+       "id": "hilltrader",
+       "at": [
+        4,
+        19
+       ]
+      },
+      {
+       "name": "Cham Envoy",
+       "sprite": "c4_cham",
+       "talk": [
+        {
+         "lines": [
+          "I come from Champa, to the south. We are a Hindu-Buddhist people. We also drove off the Mongols!",
+          "But the Vietnamese have firearms, and we do not. Year by year they push south and we are driven into the highlands."
+         ],
+         "if": [
+          "!cham_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "cham_met"
+          ],
+          "note": "The Vietnamese expanded south against the Indianized, Hindu-Buddhist Chams, who also repelled the Mongols but lacked firearms. The Chams were pushed into the highlands, and the Khmers in the Mekong delta were next."
+         }
+        },
+        {
+         "lines": [
+          "After us, they will push on toward the Khmers in the Mekong delta. Vietnam never stops moving south."
+         ]
+        }
+       ],
+       "id": "cham",
+       "at": [
+        46,
+        27
+       ]
+      },
+      {
+       "name": "Tran Soldier",
+       "sprite": "c4_vsoldier",
+       "talk": [
+        {
+         "lines": [
+          "Today Mongols, tomorrow Chams. The army never rests.",
+          "If my mother asks, I am at the market."
+         ]
+        }
+       ],
+       "id": "soldier",
+       "at": [
+        41,
+        24
+       ]
+      },
+      {
+       "name": "Tran Examiner",
+       "sprite": "c4_vexaminer",
+       "talk": [
+        {
+         "lines": [
+          "Even in wartime we hold civil service exams, Chinese style. The war does not grade papers.",
+          "Two questions. Brush ready?"
+         ],
+         "if": [
+          "!vexam_done"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "cause",
+          "count": 2,
+          "win": {
+           "lines": [
+            "A worthy candidate. Take this."
+           ],
+           "do": {
+            "set": [
+             "vexam_done"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Not this year. Try again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "The exams make our officials. The villages make the rest."
+         ]
+        }
+       ],
+       "id": "examiner",
+       "at": [
+        27,
+        16
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

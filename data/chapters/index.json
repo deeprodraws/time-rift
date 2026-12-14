@@ -1,6 +1,12 @@
 {
   "chapters": [
     {
+      "id": "ch4-east-asia-warlords",
+      "title": "Chapter 4: East Asia in the Era of Warlords",
+      "subtitle": "Yuan, Ming, samurai, Vietnam",
+      "file": "ch4-east-asia-warlords.json"
+    },
+    {
       "id": "ch15-muslim-empires",
       "title": "Chapter 15: The Muslim Empires",
       "subtitle": "Ottomans, Safavids, Mughals",
