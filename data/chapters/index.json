@@ -20,6 +20,15 @@
       "subtitle": "c. 1450 - 1750",
       "file": "unit3-land-based-empires.json",
       "portal": "empire"
+    },
+    {
+      "id": "ch15-gunpowder-empires",
+      "title": "Chapter 15: The Gunpowder Empires",
+      "subtitle": "Cannon, carpets and the Taj Mahal",
+      "number": 15,
+      "years": "1450-1750",
+      "color": "#3fb5a8",
+      "file": "ch15-gunpowder-empires.json"
     }
   ]
 }
