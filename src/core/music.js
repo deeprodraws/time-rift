@@ -238,6 +238,12 @@ export const music = {
     begin();
   },
   stop() { wanted = null; cur = null; stopTape(); },
+  // Chapters register their own recorded tracks: music.addFiles({ ch2_sail: 'assets/music/ch2/ch2-sail.mp3' }, { ch2_sail: 'caravan' })
+  // If a file fails to load, the name falls back to that chiptune track.
+  addFiles(map, fallbacks = {}) {
+    Object.assign(FILES, map);
+    for (const k in map) if (!TRACKS[k]) TRACKS[k] = TRACKS[fallbacks[k] || 'world'];
+  },
   // For tests: what is playing right now.
   state() { return { wanted, file: tapeName, playing: !!tape && !tape.paused, seconds: tape ? tape.currentTime : 0, chiptune: !!cur }; },
   setRate(r) { rate = r; if (tape) tape.playbackRate = Math.min(1.25, r); },

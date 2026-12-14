@@ -20,6 +20,15 @@
       "subtitle": "c. 1450 - 1750",
       "file": "unit3-land-based-empires.json",
       "portal": "empire"
+    },
+    {
+      "id": "ch7-african-civilizations",
+      "title": "Chapter 7: African Civilizations and the Spread of Islam",
+      "subtitle": "Mali, the Swahili coast, Great Zimbabwe",
+      "file": "ch7-african-civilizations.json",
+      "number": 7,
+      "years": "1200 - 1600",
+      "color": "#d9822e"
     }
   ]
 }
