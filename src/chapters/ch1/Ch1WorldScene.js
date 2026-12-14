@@ -160,7 +160,7 @@ export default class Ch1WorldScene extends WorldScene {
     this.raiders = [];
     super.create();
     // The goal arrow: always points at what to do next.
-    this.guide = this.add.graphics().setDepth(99);
+    this.goalArrow = this.add.graphics().setDepth(99);   // not this.guide: WorldScene keeps its own quest Guide there
     this.guideAt = 0;
     this.guideTarget = null;
     // The cave's darkness: one screen-sized layer with lights cut out each frame.
@@ -498,7 +498,7 @@ export default class Ch1WorldScene extends WorldScene {
   }
 
   drawGuide(time) {
-    const g = this.guide;
+    const g = this.goalArrow;
     g.clear();
     const t = this.guideTarget;
     if (!t || this.busy() || this.mini || this.leaving) return;
