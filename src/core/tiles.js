@@ -32,7 +32,7 @@ export const TILE = 16;
 
 const GROUNDS = new Set(['.', ',', ':', '_', 'v', 'r', '=', '~', 'z', 'm', 's', 'a', 'g', 'd', 'l', 'f']);
 const SOLID = new Set(['~', 'z', 'T', 'S', 'P', 'B', 'M', 'K', 'o', 'L', 'b', 'h', 'W', 'E', '#', 'I', 'D', '^', 'A', 'Y', 'U', 'V', 'X', '[', ']', 'l', 'F', 'Q', 'C', 'J', 'H', 'R', 'i', 'j', 'O', 'N', 't', 'y', '&', '%', '$', '|', 'Z', '"']);
-const THINGS = new Set(['T', 'S', 'P', 'B', 'M', 'K', 'o', 'L', 'b', 'h', 'W', 'E', '#', 'I', 'D', '^', 'A', 'n', 'Y', 'U', 'V', 'F', 'Q', 'C', 'J', 'H', 'R', 'i', 'j', 'O', 'N', 't', 'y', '&', '%', '$', '|', 'Z', '"']);
+export const THINGS = new Set(['T', 'S', 'P', 'B', 'M', 'K', 'o', 'L', 'b', 'h', 'W', 'E', '#', 'I', 'D', '^', 'A', 'n', 'Y', 'U', 'V', 'F', 'Q', 'C', 'J', 'H', 'R', 'i', 'j', 'O', 'N', 't', 'y', '&', '%', '$', '|', 'Z', '"']);
 export const TILE_CHARS = new Set([...GROUNDS, ...SOLID, ...THINGS]);
 
 export const isBlocked = ch => SOLID.has(ch);
@@ -454,7 +454,7 @@ function paintThing2(ch, R, tx, ty, nb, f) {
   return false;
 }
 
-function paintThing(ch, R, tx, ty, nb, f) {
+export function paintThing(ch, R, tx, ty, nb, f) {
   if (paintThing2(ch, R, tx, ty, nb, f)) return;
   switch (ch) {
     case 'T': {

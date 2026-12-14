@@ -6,10 +6,20 @@
 // can walk behind them. Lighting is baked into two pictures that HubScene
 // lays over everything: one that darkens the night (multiply) and one that
 // adds the glow of lamps and portals (add).
+//
+// Depth comes from a few cheap tricks rather than more detail: everything
+// tall throws a long moon shadow (light from the upper left), the plaza is a
+// raised terrace with a real stone face, the grass catches light at the rim,
+// the cliff is lit from one side, and the sky behind the island is two
+// separate layers that HubScene scrolls slower than the ground (parallax).
 
-import { paintMap, TILE } from './tiles.js';
+import { paintMap, paintThing, THINGS, TILE } from './tiles.js';
 
-export const HUB_W = 36, HUB_H = 24;              // tiles
+// Where moon shadows fall: per pixel of height, this far right and down.
+const SHADOW_DX = 0.5, SHADOW_DY = 0.24;
+export const SKY_PAD = 24;   // the sky pictures overhang the map this much
+
+export const HUB_W = 36, HUB_H = 26;              // tiles
 export const ISLAND = { cx: 288, cy: 178, rx: 270, ry: 150 };
 
 const O = '#1b1226';
@@ -105,6 +115,39 @@ function kit(c, ox = 0, oy = 0, lights = []) {
         P(col, cx + xx, cy + yy);
       }
     },
+    // The front wall of a raised stone terrace. Its top edge is at y0, and
+    // `stairs` [x, w] leaves a gap with steps going down.
+    terraceFace(x0, y0, w, h, stairs = [-99, 0]) {
+      const [sx, sw] = stairs;
+      for (let x = x0; x < x0 + w; x++) {
+        if (x >= sx && x < sx + sw) continue;
+        for (let yy = 0; yy < h; yy++) {
+          const row = Math.floor((yy - 1) / 4), off = row % 2 ? 5 : 0, bx = Math.floor((x - x0 + off) / 10);
+          let col = (yy - 1) % 4 === 3 || (x - x0 + off) % 10 === 0 ? '#4a4460' : rnd(bx, row, 11) > 0.5 ? '#7d7690' : '#716a84';
+          if (yy === 0) col = '#e2ddea';
+          else if (yy === 1) col = '#9a93ab';
+          else if (yy === h - 1) col = '#3a3450';
+          P(col, x, y0 + yy);
+        }
+      }
+      // the wall's ends: lit on the left, in shadow on the right
+      P('#a29bb3', x0, y0 + 1, 1, h - 1); P('#3a3450', x0 + w - 1, y0 + 1, 1, h - 1);
+      // its shadow on the grass below
+      const shadowRun = (a, b) => { P('rgba(24,12,48,0.42)', a, y0 + h, b - a, 2); P('rgba(24,12,48,0.2)', a + 1, y0 + h + 2, b - a - 1, 2); };
+      if (sw) { shadowRun(x0, sx); shadowRun(sx + sw, x0 + w); } else shadowRun(x0, x0 + w);
+      if (!sw) return;
+      // the steps: each one a light tread and a dark riser, the last one
+      // sticking out a little onto the grass
+      const steps = Math.ceil(h / 3);
+      for (let i = 0; i < steps; i++) {
+        const y = y0 + i * 3;
+        P('#c3bece', sx, y, sw, 2); P('#d8d3e2', sx, y, sw, 1); P('#7a7588', sx, y + 2, sw, 1);
+        for (let j = 0; j < sw; j += 6) P('rgba(0,0,0,0.12)', sx + j + (i % 2) * 3, y + 1, 1, 1);
+      }
+      P('rgba(24,12,48,0.35)', sx, y0 + steps * 3, sw, 2);
+      // low cheek walls either side of the steps
+      for (const cx of [sx - 3, sx + sw]) { P(O, cx, y0 - 2, 3, h + 3); P('#9a93ab', cx + 1, y0 - 2, 1, h + 2); P('#e2ddea', cx, y0 - 2, 3, 1); }
+    },
     // --- props, each drawn with its top-left at (x, y) ---
     barrel(x, y) { k.shadow(x - 1, y + 10, 10, 2); P(O, x, y, 8, 11); P('#7a4a2a', x + 1, y + 1, 6, 9); P('#9a6438', x + 2, y + 1, 2, 9); P('#4a3226', x + 1, y + 3, 6, 1); P('#4a3226', x + 1, y + 7, 6, 1); P('#c8a066', x + 2, y + 1, 4, 1); },
     crate(x, y, w = 10, h = 9) { k.shadow(x, y + h, w + 1, 2); P(O, x, y, w, h); P('#a8794a', x + 1, y + 1, w - 2, h - 2); P('#7a5432', x + 1, y + 1, w - 2, 1); P('#7a5432', x + 1, y + h - 2, w - 2, 1); P('#7a5432', x + 1, y + 1, 1, h - 2); P('#7a5432', x + w - 2, y + 1, 1, h - 2); for (let i = 0; i < w - 4; i++) P('#7a5432', x + 2 + i, y + 2 + Math.floor(i * (h - 4) / (w - 4))); P('rgba(255,255,255,0.2)', x + 1, y + 1, w - 2, 1); },
@@ -127,12 +170,26 @@ function kit(c, ox = 0, oy = 0, lights = []) {
     portal(x, y, p, f = 0) {
       const sc = p.sc, W = Math.round(40 * sc), H = Math.round(46 * sc), R2 = Math.round(22 * sc), cx = x + W / 2, inner = p.inner, stone = p.stone;
       k.shadow(x + 2, y + H - 1, W, 4, 0.35);
-      for (let yy = 0; yy < H; yy++) for (let xx = 0; xx < W; xx++) {
+      const at = (xx, yy) => {
         const dx = (xx + 0.5 - W / 2) / (W / 2), dy = (yy + 0.5 - R2) / R2;
         const d = Math.sqrt(dx * dx + (yy < R2 ? dy * dy : 0)), legs = yy >= R2;
         let inside = legs ? Math.abs(dx) < 0.72 : d < 0.72;
         let ring = legs ? Math.abs(dx) < 1 && !inside : d < 1 && !inside;
         if (yy >= H - 3) { ring = Math.abs(dx) < 1.0; inside = false; }
+        return { dx, dy, d, legs, inside, ring };
+      };
+      // The arch is a thick slab of stone: draw its back edge first, a little
+      // up and to the right, so the top and the right side show.
+      const T = 3;
+      for (let yy = 0; yy < H - 3; yy++) for (let xx = 0; xx < W; xx++) {
+        const s = at(xx, yy); if (!s.ring) continue;
+        for (let t = 1; t <= T; t++) {
+          const edge = t === T || s.d > 0.97 || (s.legs && Math.abs(s.dx) > 0.97);
+          P(edge ? O : s.legs || s.dx > 0.35 ? stone[2] : stone[0], x + xx + t, y + yy - t + 1);
+        }
+      }
+      for (let yy = 0; yy < H; yy++) for (let xx = 0; xx < W; xx++) {
+        const { dx, dy, d, legs, inside, ring } = at(xx, yy);
         if (ring) {
           const lit = dx < -0.2 && dy < 0.3, blk = (Math.floor(Math.atan2(dy, dx) * 6) + (legs ? Math.floor(yy / 5) : 0)) % 2 === 0;
           P(lit ? stone[1] : blk ? stone[0] : stone[2], x + xx, y + yy);
@@ -155,22 +212,52 @@ function kit(c, ox = 0, oy = 0, lights = []) {
       }
     },
     clockTower(x, y) { // 48 wide, ~118 tall, base at y + 110
-      k.shadow(x + 4, y + 108, 48, 5, 0.35);
-      P(O, x + 6, y + 30, 36, 80); P('#d9cfb5', x + 7, y + 31, 34, 78); P('#b5ad9e', x + 33, y + 31, 8, 78);
-      for (let r = 34; r < 108; r += 6) P('rgba(0,0,0,0.08)', x + 7, y + r, 34, 1);
-      for (let r = 37; r < 108; r += 12) for (let c2 = 0; c2 < 34; c2 += 8) P('rgba(0,0,0,0.06)', x + 7 + c2 + (r % 24 ? 4 : 0), y + r, 1, 6);
-      P(O, x + 2, y + 26, 44, 7); P('#8a5a36', x + 3, y + 27, 42, 5); P('#a8794a', x + 3, y + 27, 42, 1);
-      for (let i = 0; i < 26; i++) { const ww = 40 - i * 1.5; P(i % 3 ? '#3f5a8a' : '#2c3f66', x + 24 - ww / 2, y + 26 - i, ww, 1); P('#5a78aa', x + 24 - ww / 2, y + 26 - i, 2, 1); }
+      k.shadow(x + 2, y + 108, 48, 4, 0.4);
+      // the walls: a front face, a darker east side, a lit left edge
+      P(O, x + 6, y + 30, 36, 74);
+      for (let r = 31; r < 104; r++) {
+        P('#d9cfb5', x + 7, y + r, 26, 1);
+        P('#a49b88', x + 33, y + r, 8, 1); P('#b8af9c', x + 33, y + r, 2, 1);
+      }
+      P('#f2ead4', x + 7, y + 31, 1, 73); P('#efe6cf', x + 32, y + 31, 1, 73);
+      for (let r = 34; r < 104; r += 6) { P('rgba(0,0,0,0.08)', x + 8, y + r, 25, 1); P('rgba(0,0,0,0.1)', x + 33, y + r, 8, 1); }
+      for (let r = 37; r < 104; r += 12) for (let c2 = 0; c2 < 26; c2 += 8) P('rgba(0,0,0,0.06)', x + 8 + c2 + (r % 24 ? 4 : 0), y + r, 1, 6);
+      // a stone plinth the tower stands on, with its own top and front
+      P(O, x + 2, y + 98, 44, 12); P('#c9c0aa', x + 3, y + 99, 42, 2); P('#e8e0cc', x + 3, y + 99, 30, 1);
+      for (let xx = 0; xx < 42; xx++) for (let yy = 0; yy < 8; yy++) {
+        const mortar = yy === 3 || (xx + (yy > 3 ? 4 : 0)) % 8 === 0;
+        P(mortar ? '#7a715f' : xx > 30 ? '#8f8674' : '#aba28e', x + 3 + xx, y + 101 + yy);
+      }
+      P('#5a5244', x + 3, y + 108, 42, 1);
+      // eaves, and the shadow they throw on the wall
+      P('rgba(40,20,60,0.4)', x + 7, y + 33, 34, 3); P('rgba(40,20,60,0.2)', x + 7, y + 36, 34, 2);
+      P(O, x + 2, y + 26, 44, 7); P('#8a5a36', x + 3, y + 27, 42, 5); P('#a8794a', x + 3, y + 27, 42, 1); P('#5e3c24', x + 33, y + 28, 12, 4);
+      // the roof: lit on the left, in shadow on the right, a ridge between
+      for (let i = 0; i < 26; i++) {
+        const ww = Math.round(40 - i * 1.5), l = x + 24 - Math.floor(ww / 2), sh = i % 3 === 0;
+        P(sh ? '#34507e' : '#4a6aa0', l, y + 26 - i, Math.ceil(ww / 2), 1);
+        P(sh ? '#1f2d4c' : '#2c3f66', x + 24, y + 26 - i, Math.ceil(ww / 2), 1);
+        P('#7a9ad0', l, y + 26 - i, 1, 1); P('#6a8ac0', x + 23, y + 26 - i, 1, 1);
+      }
       P('#e8b84a', x + 23, y - 6, 2, 6); P('#fff3b8', x + 22, y - 8, 4, 3);
-      const cx = x + 24, cy = y + 46;
-      for (let yy = -10; yy <= 10; yy++) for (let xx = -10; xx <= 10; xx++) { const d = Math.hypot(xx, yy); if (d <= 10) P(d > 8.6 ? '#e8b84a' : d > 7.6 ? O : '#fbf6e2', cx + xx, cy + yy); }
+      const cx = x + 20, cy = y + 50;
+      for (let yy = -10; yy <= 10; yy++) for (let xx = -10; xx <= 10; xx++) { const d = Math.hypot(xx, yy); if (d <= 10) P(d > 8.6 ? (xx + yy > 4 ? '#a87a20' : '#e8b84a') : d > 7.6 ? O : yy < -5 ? '#e6dfc6' : '#fbf6e2', cx + xx, cy + yy); }
       for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; P('#2a2a33', Math.round(cx + Math.cos(a) * 6), Math.round(cy + Math.sin(a) * 6)); }
       P('#2a2a33', cx, cy - 5, 1, 6); P('#2a2a33', cx, cy, 4, 1); P('#c8262c', cx, cy);
       L(cx, cy, 34, [255, 236, 190], 0.6);
-      [[24, 62], [22, 66], [25, 70], [21, 75], [24, 80], [22, 86], [26, 92]].forEach(([a, b]) => { P('#c98aff', x + a, y + b, 2, 5); P('#ffffff', x + a, y + b + 1, 1, 2); });
-      L(x + 24, y + 80, 54, [170, 120, 255], 0.9);
-      P(O, x + 17, y + 92, 14, 18); P('#4a3226', x + 18, y + 93, 12, 17); P('#6b4630', x + 18, y + 93, 12, 1); P('#ffd27a', x + 18, y + 106, 12, 3);
-      [[12, 70], [32, 70]].forEach(([a, b]) => { P(O, x + a - 1, y + b - 1, 7, 11); P('#ffcf6a', x + a, y + b, 5, 9); P('#fff3b8', x + a + 1, y + b + 1, 2, 3); L(x + a + 2, y + b + 5, 22, [255, 200, 110], 0.7); });
+      [[20, 64], [18, 68], [21, 72], [17, 77], [20, 82], [18, 88]].forEach(([a, b]) => { P('#c98aff', x + a, y + b, 2, 5); P('#ffffff', x + a, y + b + 1, 1, 2); });
+      L(x + 20, y + 80, 54, [170, 120, 255], 0.9);
+      // the door, set back into the wall, with lamplight spilling out
+      P(O, x + 13, y + 88, 14, 22); P('#3a2a22', x + 14, y + 89, 12, 21); P('#4a3226', x + 16, y + 91, 10, 19); P('#6b4630', x + 16, y + 91, 10, 1);
+      P('#2a1c18', x + 14, y + 89, 2, 21); P('#ffd27a', x + 16, y + 105, 10, 4); P('#fff3b8', x + 18, y + 106, 6, 2);
+      // windows, set into the wall: a dark lintel above, a lit sill below
+      [[10, 70], [27, 70]].forEach(([a, b]) => {
+        P(O, x + a - 1, y + b - 1, 7, 11); P('#c9962e', x + a, y + b, 5, 9); P('#ffcf6a', x + a + 1, y + b + 1, 4, 8);
+        P('#fff3b8', x + a + 2, y + b + 2, 2, 3); P('#efe6cf', x + a - 1, y + b + 10, 7, 1); P('rgba(40,20,60,0.35)', x + a - 1, y + b + 11, 7, 1);
+        L(x + a + 2, y + b + 5, 22, [255, 200, 110], 0.7);
+      });
+      // a small window on the shaded side, for depth
+      P(O, x + 35, y + 66, 4, 8); P('#a87a30', x + 36, y + 67, 2, 6);
     }
   };
   return k;
@@ -195,7 +282,7 @@ export function paintHub(scene) {
     const ox = Math.round(fx - w / 2), oy = fy - h;
     draw(kit(tex.getContext(), ox, oy, lights));
     tex.refresh();
-    sprites.push({ key: k2, x: fx, y: fy });
+    sprites.push({ key: k2, x: fx, y: fy, w, h });
     if (block) blocks.push(block);
     return k2;
   };
@@ -212,8 +299,13 @@ export function paintHub(scene) {
     k.cobbles(186, 118, 74, 20, pal);              // north-west to the empire rift
     k.cobbles(316, 118, 62, 20, pal);              // north-east to the sealed rift
     k.mosaic(288, 236, 24, ['#6a3fb0', '#c98aff', '#3a2a66', '#e8d6ff']);
-    k.flowerPatch(214, 274, 36, 8, ['#c98aff', '#f08fb0', '#ffffff']);
-    k.flowerPatch(326, 274, 36, 8, ['#c98aff', '#9fc4ff', '#ffffff']);
+    // The square is a raised terrace: a stone wall along its south side,
+    // with steps down in the middle.
+    k.terraceFace(208, 270, 160, 9, [276, 24]);
+    // and the marble court of the mosque sits a little higher than the grass
+    k.P('rgba(24,12,48,0.3)', 384, 224, 80, 2); k.P('rgba(24,12,48,0.3)', 516, 224, 28, 2);
+    k.flowerPatch(214, 286, 36, 8, ['#c98aff', '#f08fb0', '#ffffff']);
+    k.flowerPatch(326, 286, 36, 8, ['#c98aff', '#9fc4ff', '#ffffff']);
     k.flowerPatch(70, 290, 34, 7, ['#ffd9e6', '#f08fb0', '#ffffff']);
     k.flowerPatch(472, 286, 34, 7, ['#e8455a', '#f4d03f', '#ffffff']);
     k.flowerPatch(130, 212, 34, 7, ['#ffd9e6', '#f08fb0', '#ffffff']);
@@ -228,11 +320,11 @@ export function paintHub(scene) {
     const p = PORTALS[id], b = portalBox(p);
     for (let f = 0; f < 4; f++) {
       const key = `portal_${id}_${f}`;
-      if (f === 0) sprite(key, b.w + 4, b.h + 6, b.cx + 2, b.base + 2, k => k.portal(2, 4, p, 0), null);
+      if (f === 0) sprite(key, b.w + 6, b.h + 6, b.cx + 3, b.base + 2, k => k.portal(2, 4, p, 0), null);
       else {   // spare frames of the swirl: same size, not placed, no lights
         const k2 = 'hub_' + key;
         if (scene.textures.exists(k2)) scene.textures.remove(k2);
-        const tex = scene.textures.createCanvas(k2, b.w + 4, b.h + 6);
+        const tex = scene.textures.createCanvas(k2, b.w + 6, b.h + 6);
         kit(tex.getContext(), 0, 0, []).portal(2, 4, p, f);
         tex.refresh();
       }
@@ -264,35 +356,112 @@ export function paintHub(scene) {
   lights.push({ x: 28.5 * TILE, y: 10 * TILE, r: 60, col: [255, 210, 140], a: 0.6 });   // mosque doors
   lights.push({ x: 6.5 * TILE, y: 9 * TILE, r: 48, col: [255, 150, 90], a: 0.5 });     // pagoda
 
-  // --- the void around the island and the cliff under it ---
-  const voidAt = (x, y) => { const q = y / H; return [Math.round(18 + 20 * q), Math.round(10 + 8 * q), Math.round(44 + 30 * q)]; };
-  const cliffDepth = x => Math.floor((26 + 30 * Math.sin(Math.PI * Math.max(0, Math.min(1, (x - 24) / (W - 48))))) * (0.75 + 0.25 * rnd(x >> 2, 1, 6)));
+  // The square's terrace wall can't be walked through, and you can't step
+  // off its sides either, only down the steps.
+  blocks.push([208, 268, 68, 11], [300, 268, 68, 11], [203, 250, 5, 20], [368, 250, 5, 20]);
+
+  // --- moon shadows ---
+  // Everything that stands up throws a shadow down and to the right. Each
+  // pixel of a thing lands on the ground further out the higher it is, so
+  // a tall tower throws a long shadow and a bench a short one.
+  const mask = new Uint8Array(W * H);
+  const cast = (x, y, foot) => {
+    const h = foot - y; if (h < 1) return;
+    const sx = Math.round(x + h * SHADOW_DX), sy = Math.round(foot + h * SHADOW_DY);
+    if (sy < 0 || sy >= H) return;
+    if (sx >= 0 && sx < W) mask[sy * W + sx] = 1;
+    if (sx + 1 >= 0 && sx + 1 < W) mask[sy * W + sx + 1] = 1;
+  };
+  for (const s of sprites) {
+    const img = scene.textures.get(s.key).getContext().getImageData(0, 0, s.w, s.h).data;
+    const ox = Math.round(s.x - s.w / 2), oy = s.y - s.h;
+    let foot = 0;
+    for (let y = 0; y < s.h; y++) for (let x = 0; x < s.w; x++) if (img[(y * s.w + x) * 4 + 3] > 200) foot = y;
+    for (let y = 0; y < foot; y++) for (let x = 0; x < s.w; x++) if (img[(y * s.w + x) * 4 + 3] > 200) cast(ox + x, oy + y, oy + foot);
+  }
+  // The trees, lanterns, pagoda and mosque are painted into the map itself,
+  // so paint each one again in the dark to find its outline.
+  const raw = (tx, ty) => (HUB_ROWS[ty] && HUB_ROWS[ty][tx]) || '.';
+  HUB_ROWS.forEach((row, ty) => [...row].forEach((ch, tx) => {
+    if (!THINGS.has(ch)) return;
+    const rects = [];
+    const R = (col, x, y, w, h) => {
+      if (/^rgba/.test(col) && +col.split(',')[3].replace(')', '') < 0.6) return;
+      rects.push([tx * TILE + x, ty * TILE + y, w, h]);
+    };
+    paintThing(ch, R, tx, ty, { uc: raw(tx, ty - 1), dc: raw(tx, ty + 1), lc: raw(tx - 1, ty), rc: raw(tx + 1, ty) }, 0);
+    let foot = 0; for (const r of rects) foot = Math.max(foot, r[1] + r[3] - 1);
+    for (const [x, y, w, h] of rects) for (let yy = y; yy < y + h; yy++) for (let xx = x; xx < x + w; xx++) cast(xx, yy, foot);
+  }));
+  // 2: in shadow. 1: the soft edge of a shadow.
+  const shade = new Uint8Array(W * H);
+  for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
+    const p = y * W + x;
+    if (mask[p]) shade[p] = 2;
+    else if (mask[p - 1] || mask[p + 1] || mask[p - W] || mask[p + W]) shade[p] = 1;
+  }
+
+  // --- the island's own surface, the cliff under it, and the empty sky ---
+  const edgeAt = (x, y) => {   // 1 at the island's edge, 0 in the middle
+    const { cx, cy, rx, ry } = ISLAND, w = Math.sin(x * 0.07) * 4 + Math.sin(x * 0.19) * 2;
+    return ((x - cx) / rx) ** 2 + ((y - cy - w) / ry) ** 2;
+  };
+  const cliffDepth = x => {
+    const t = Math.max(0, Math.min(1, (x - 18) / (W - 36))), s = Math.sin(Math.PI * t);
+    let dep = (18 + 44 * s) * (0.84 + 0.16 * rnd(x >> 3, 1, 6));
+    // rocky points hanging down
+    const c = (x >> 4) * 16 + 8, tip = rnd(x >> 4, 4, 7);
+    if (tip > 0.4) dep += Math.max(0, (tip - 0.4) * 34 * s * (1 - Math.abs(x - c) / 6));
+    return Math.floor(dep);
+  };
+  // Layers of rock, lit from the west, darker further down, with a dark
+  // band under the overhanging grass and a faint purple glow at the bottom.
+  const cliffRGB = (x, yy, dep) => {
+    if (yy < 2) return yy ? [75, 134, 63] : [125, 187, 98];
+    const wob = Math.sin(x * 0.05) * 3 + Math.sin(x * 0.17 + 1) * 1.5, v = yy + wob;
+    const band = Math.floor(v / 7), inBand = v - band * 7;
+    let c = [[96, 72, 90], [86, 65, 82], [76, 57, 74], [90, 68, 86]][((band % 4) + 4) % 4];
+    let k = (1.2 - 0.45 * (x / W)) * (1 - 0.42 * (yy / dep));
+    if (inBand < 1) k *= 1.25; else if (inBand > 5.6) k *= 0.76;
+    if (yy < 6) k *= 0.5 + 0.1 * (yy - 2);
+    if (rnd(x >> 1, band, 12) > 0.93) k *= 0.68;
+    if (yy >= dep - 2) c = [c[0] + 34, c[1] + 6, c[2] + 60];
+    return c.map(q => Math.min(255, Math.round(q * k)));
+  };
   const bottomOf = x => { for (let y = H - 1; y > 0; y--) if (onIsland(x, y)) return y; return 0; };
-  const cliffCol = (x, yy, d) => yy < 3 ? '#6a8a4a' : (Math.floor(yy / 6) + Math.floor(x / 9)) % 3 === 0 ? '#3a2838' : yy > d - 6 ? '#2a1c30' : yy < 8 ? '#6a5060' : '#56404e';
-  const parse = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
-  const bottoms = []; for (let x = 0; x < W; x++) bottoms.push(bottomOf(x));
+  const bottoms = [], depths = [];
+  for (let x = 0; x < W; x++) { bottoms.push(bottomOf(x)); depths.push(cliffDepth(x)); }
   for (const c of [gA, gB]) {
     const img = c.getImageData(0, 0, W, H), d = img.data;
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-      if (onIsland(x, y)) continue;
-      const i = (y * W + x) * 4, yb = bottoms[x], dep = yb ? cliffDepth(x) : 0;
-      let col;
-      if (yb && y > yb && y < yb + dep) col = parse(cliffCol(x, y - yb, dep));
-      else {
-        col = voidAt(x, y);
-        const n = Math.sin(x * 0.02 + y * 0.03) + Math.sin(x * 0.011 - y * 0.02);
-        if (n > 0.9) { const t = n > 1.4 ? [200, 120, 255, 0.22] : [80, 140, 255, 0.16]; col = col.map((v, j) => Math.round(v * (1 - t[3]) + t[j] * t[3])); }
-        const s = rnd(x, y, 9);
-        if (s > 0.9985) col = [255, 255, 255];
-        else if (s > 0.996) col = [150, 130, 210];
+      const p = y * W + x, i = p * 4;
+      if (onIsland(x, y)) {
+        let k = 1;
+        const r = d[i], g = d[i + 1], b = d[i + 2];
+        // wide soft patches of lighter and darker grass
+        if (g > r + 12 && g > b + 12) k *= 1 + Math.round(Math.sin(x * 0.045 + Math.sin(y * 0.05) * 2) * Math.cos(y * 0.06 - x * 0.013) * 2) / 2 * 0.08;
+        // the edge of the island catches the light, just inside it the
+        // ground falls into shadow toward the front
+        const e = edgeAt(x, y);
+        if (e > 0.955) k *= 1.16;
+        else if (e > 0.8 && y > ISLAND.cy) k *= 1 - (e - 0.8) / 0.155 * 0.16;
+        let m = [k, k, k];
+        if (shade[p] === 2) m = [k * 0.52, k * 0.51, k * 0.7];
+        else if (shade[p] === 1) m = [k * 0.78, k * 0.77, k * 0.88];
+        d[i] = Math.min(255, r * m[0]); d[i + 1] = Math.min(255, g * m[1]); d[i + 2] = Math.min(255, b * m[2]);
+        continue;
       }
-      d[i] = col[0]; d[i + 1] = col[1]; d[i + 2] = col[2]; d[i + 3] = 255;
+      const yb = bottoms[x], dep = depths[x];
+      if (yb && y > yb && y < yb + dep) { const col = cliffRGB(x, y - yb, dep); d[i] = col[0]; d[i + 1] = col[1]; d[i + 2] = col[2]; d[i + 3] = 255; }
+      else d[i + 3] = 0;   // the sky shows through here (HubScene draws it behind)
     }
-    // grass hanging over the lip, and roots under it
+    // roots and grass hanging from the bottom of the cliff
     for (let x = 0; x < W; x++) {
-      const yb = bottoms[x]; if (!yb) continue;
-      const dep = cliffDepth(x);
-      if (rnd(x, 2, 2) > 0.93) for (let j = 0; j < 3 + Math.floor(rnd(x, 3, 3) * 8); j++) { const i = ((yb + dep + j) * W + x) * 4; if (yb + dep + j < H) { d[i] = 75; d[i + 1] = 134; d[i + 2] = 63; } }
+      const yb = bottoms[x]; if (!yb || rnd(x, 2, 2) <= 0.93) continue;
+      for (let j = 0; j < 3 + Math.floor(rnd(x, 3, 3) * 8); j++) {
+        const y = yb + depths[x] + j; if (y >= H) break;
+        const i = (y * W + x) * 4; d[i] = 75 - j * 4; d[i + 1] = 134 - j * 6; d[i + 2] = 63; d[i + 3] = 255;
+      }
     }
     c.putImageData(img, 0, 0);
   }
@@ -303,19 +472,68 @@ export function paintHub(scene) {
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (!onIsland(x, y) && y < (bottoms[x] || 0)) d[(y * W + x) * 4 + 3] = 0;
     top.putImageData(img, 0, 0);
   }
-  // glowing crystals in the cliff, and little floating rocks
+  // glowing crystals in the cliff
   for (const c of [gA, gB]) {
     const k = kit(c, 0, 0, c === gA ? lights : []);
-    [[96, 352], [200, 364], [330, 366], [452, 344]].forEach(([x, y]) => {
+    [96, 200, 330, 452].forEach(x => {
+      const y = bottoms[x] + Math.floor(depths[x] * 0.55);
       k.P('#c98aff', x, y, 3, 6); k.P('#ffffff', x + 1, y + 1, 1, 2); k.P('#7a3fd0', x + 3, y + 2, 2, 4); k.P('#7a3fd0', x - 2, y + 3, 2, 3);
       if (c === gA) k.L(x + 2, y + 3, 24, [190, 130, 255], 0.9);
     });
-    [[22, 40, 26], [520, 30, 18], [548, 330, 22], [12, 300, 16], [500, 360, 12]].forEach(([x, y, w]) => {
-      k.P('#6a8a4a', x, y, w, 2); k.P('#56404e', x + 1, y + 2, w - 2, 4); k.P('#3a2838', x + 3, y + 6, w - 6, 3); k.P('#2a1c30', x + 6, y + 9, Math.max(2, w - 12), 2);
-    });
   }
+  paintSky(scene, W, H);
   scene.textures.get('hub').refresh(); scene.textures.get('hub_b').refresh(); scene.textures.get('hub_top').refresh();
   return { width: W, height: H, lights, sprites, blocks };
+}
+
+// The sky behind the island, as two pictures that HubScene scrolls slower
+// than the ground: far away a dim gradient with tiny stars, nearer some
+// nebula, brighter stars and little floating rocks. Plus a wisp of fog.
+function paintSky(scene, W, H) {
+  const SW = W + SKY_PAD * 2, SH = H + SKY_PAD * 2;
+  const make = (key, w, h) => { if (scene.textures.exists(key)) scene.textures.remove(key); return scene.textures.createCanvas(key, w, h); };
+  const far = make('hub_sky_far', SW, SH), cf = far.getContext(), fi = cf.getImageData(0, 0, SW, SH), fd = fi.data;
+  for (let y = 0; y < SH; y++) for (let x = 0; x < SW; x++) {
+    const i = (y * SW + x) * 4, q = y / SH, s = rnd(x, y, 9);
+    let col = [Math.round(16 + 18 * q), Math.round(9 + 8 * q), Math.round(40 + 30 * q)];
+    if (s > 0.9992) col = [210, 200, 255]; else if (s > 0.9965) col = [110, 96, 170];
+    fd[i] = col[0]; fd[i + 1] = col[1]; fd[i + 2] = col[2]; fd[i + 3] = 255;
+  }
+  cf.putImageData(fi, 0, 0); far.refresh();
+
+  const mid = make('hub_sky_mid', SW, SH), cm = mid.getContext(), mi = cm.getImageData(0, 0, SW, SH), md = mi.data;
+  for (let y = 0; y < SH; y++) for (let x = 0; x < SW; x++) {
+    const i = (y * SW + x) * 4;
+    // nebula in hard bands, so it reads as pixel art
+    const n = Math.sin(x * 0.02 + y * 0.03) + Math.sin(x * 0.011 - y * 0.02) + Math.sin(x * 0.043 + 2) * 0.3;
+    if (n > 0.85) {
+      const t = n > 1.5 ? [210, 120, 255, 70] : n > 1.15 ? [150, 110, 255, 52] : [80, 140, 255, 34];
+      md[i] = t[0]; md[i + 1] = t[1]; md[i + 2] = t[2]; md[i + 3] = t[3];
+    }
+  }
+  cm.putImageData(mi, 0, 0);
+  const k = kit(cm);
+  for (let j = 0; j < 46; j++) {   // bright stars, a few with a twinkle cross
+    const x = Math.floor(rnd(j, 5, 1) * SW), y = Math.floor(rnd(j, 6, 2) * SH);
+    k.P(j % 3 ? '#cfc4ff' : '#ffffff', x, y, 1, 1);
+    if (j % 7 === 0) { k.P('rgba(220,210,255,0.5)', x - 1, y, 3, 1); k.P('rgba(220,210,255,0.5)', x, y - 1, 1, 3); }
+  }
+  // little floating rocks, each with a grassy top, a lit and a dark side
+  [[36, 52, 26], [548, 40, 18], [580, 350, 22], [30, 320, 16], [520, 392, 12], [250, 410, 14], [120, 400, 10]].forEach(([x, y, w]) => {
+    k.P('#7dbb62', x, y, w, 1); k.P('#5d9c4b', x, y + 1, w, 2); k.P('#6a5262', x + 1, y + 3, w - 2, 3); k.P('#4a3848', x + Math.ceil(w / 2), y + 3, Math.floor(w / 2) - 1, 3);
+    k.P('#3a2838', x + 3, y + 6, w - 6, 3); k.P('#2a1c30', x + 6, y + 9, Math.max(2, w - 12), 2); k.P('#2a1c30', x + Math.floor(w / 2), y + 11, 1, 2);
+  });
+  mid.refresh();
+
+  // a soft wisp of fog, in a few hard steps of see-through
+  const fog = make('hub_fog', 120, 22), cg = fog.getContext(), gi = cg.getImageData(0, 0, 120, 22), gd = gi.data;
+  for (let y = 0; y < 22; y++) for (let x = 0; x < 120; x++) {
+    const v = 1 - ((x - 60) / 60) ** 2 - ((y - 11) / 11) ** 2 + Math.sin(x * 0.21) * 0.08;
+    if (v <= 0.05) continue;
+    const i = (y * 120 + x) * 4;
+    gd[i] = 170; gd[i + 1] = 150; gd[i + 2] = 235; gd[i + 3] = v > 0.6 ? 70 : v > 0.3 ? 46 : 24;
+  }
+  cg.putImageData(gi, 0, 0); fog.refresh();
 }
 
 // Two pictures the size of the map: 'hub_light' darkens (multiply) and

@@ -18,7 +18,7 @@ import { sfx } from '../core/sfx.js';
 import { clamp, rand, pick } from '../core/util.js';
 import { loadChapter } from '../data/chapters.js';
 import { startChapter } from '../core/launch.js';
-import { HUB_ROWS, PORTALS, SPAWN, portalBox, onIsland, paintHub, bakeLight, makeHubCritters } from '../core/hubart.js';
+import { HUB_ROWS, PORTALS, SPAWN, SKY_PAD, portalBox, onIsland, paintHub, bakeLight, makeHubCritters } from '../core/hubart.js';
 
 const SPEED = 78;
 const Z = 1.25;
@@ -68,7 +68,7 @@ const PEOPLE = [
     ['I came through the blue gate to sell figs. There is nobody here to buy figs.'],
     ['Every night the palms and the cherry trees argue about whose island this is. The cat wins.']
   ] },
-  { name: 'Clock the cat', sprite: 'hub_cat', x: 330, y: 270, small: true, talks: [
+  { name: 'Clock the cat', sprite: 'hub_cat', x: 318, y: 262, small: true, talks: [
     ['Mrrp.', 'The tag on its collar says CLOCK. It has never once been on time.'],
     ['The cat is staring at the sealed gate. It knows something.']
   ] }
@@ -107,6 +107,18 @@ export default class HubScene extends Phaser.Scene {
 
     this.cameras.main.setBackgroundColor('#0d0a1e');
 
+    // The sky, in two layers that scroll slower than the island (the far one
+    // slowest), and fog drifting under the cliff. This is what makes the
+    // island feel like it floats.
+    this.skyFar = this.add.image(0, 0, 'hub_sky_far').setOrigin(0).setScale(Z);
+    this.skyMid = this.add.image(0, 0, 'hub_sky_mid').setOrigin(0).setScale(Z);
+    this.fogs = this.add.container(0, 0).setScale(Z);
+    for (let i = 0; i < 6; i++) {
+      const f = this.add.image(rand(-60, this.mapW), rand(this.mapH - 90, this.mapH - 10), 'hub_fog').setScale(rand(1, 2.2), 1).setAlpha(rand(0.6, 1));
+      f.vx = rand(3, 8) * (i % 2 ? 1 : -1);
+      this.fogs.add(f);
+    }
+
     // The map: ground, shadows, then everything that stands up, sorted by feet.
     this.layer = this.add.container(0, 0).setScale(Z);
     this.ground = this.add.image(0, 0, 'hub').setOrigin(0);
@@ -134,7 +146,7 @@ export default class HubScene extends Phaser.Scene {
       this.glows.push({ g, a, sc, ph: rand(0, 6.28) });
     };
     this.portals.forEach(pt => { if (pt.p.glow) glow(pt.cx, pt.mid, pt.p.tint, 1.5, 0.55); });
-    glow(288, 96, 0xc98aff, 0.8, 0.45);   // the crack in the clock tower
+    glow(284, 118, 0xc98aff, 0.8, 0.45);  // the crack in the clock tower
     this.night.add(this.add.image(0, 0, 'hub_bloom').setOrigin(0).setBlendMode(Phaser.BlendModes.ADD));
 
     // Sparkles drifting over the island, and motes rising out of each portal.
@@ -260,6 +272,8 @@ export default class HubScene extends Phaser.Scene {
     this.camY = clamp(this.py - 8 - this.VH / 2, -top, this.mapH - this.VH + bot);
     const x = -Math.round(this.camX * Z), y = -Math.round(this.camY * Z);
     [this.layer, this.top, this.night, this.fx].forEach(c => c.setPosition(x, y));
+    const far = (o, f, pad) => o.setPosition(-Math.round((this.camX * f + pad) * Z), -Math.round((this.camY * f + pad) * Z));
+    far(this.skyFar, 0.2, SKY_PAD); far(this.skyMid, 0.5, SKY_PAD); far(this.fogs, 0.8, 0);
   }
 
   busy() { return this.dialog.active || this.dialog.justClosed || !!this.overlay || this.leaving; }
@@ -372,6 +386,10 @@ export default class HubScene extends Phaser.Scene {
     const dt = Math.min(delta, 100);
     this.dialog.update(dt);
 
+    for (const f of this.fogs.list) {
+      f.x += f.vx * dt / 1000;
+      if (f.x > this.mapW + 120) f.x = -120; else if (f.x < -120) f.x = this.mapW + 120;
+    }
     this.glows.forEach(o => {
       const k = Math.sin(time / 700 + o.ph);
       o.g.setAlpha(o.a * (0.8 + 0.2 * k)).setScale(o.sc * (0.95 + 0.05 * k));
