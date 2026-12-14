@@ -19,6 +19,7 @@ every one of them before the file is written, so they cannot clash.
 This script does not touch data/chapters/index.json.
 """
 import json
+import math
 import os
 import re
 import sys
@@ -271,7 +272,7 @@ PLASSEY_PEOPLE = {
            "Now the prize is Bengal, rich and crowded. Its nawab, Siraj ud-daula, has nearly 50,000 men. I have fewer than 3,000.",
            "A battle is won before it starts. Walk my camp. Talk to a sepoy, my spy and a banker. Then we plan."],
           ['!clive_met'], True, {'set': ['clive_met'], 'note': "The first British victories over the French and Indian princes came near Madras in the late 1740s. Britain's rise as a land power in Asia hinged on Bengal."}),
-        T(["You have seen how it works. Now sit down and plan the day with me."],
+        T(["You have seen how it works. Now creep into the nawab's camp tonight and buy his commanders."],
           ['plassey>=3', '!plan_played'], True, {'mod': 'game:plan'}),
         T(["June 23, 1757. His allies changed sides, or stood still on his flanks. My guns did the rest.",
            "Bengal and Bihar are ours to run. Here, a keepsake from the field."],
@@ -545,7 +546,7 @@ NATAL_PEOPLE = {
            "More than 20,000 of us, with cattle-hide shields and assegais, our short stabbing spears. In a couple of hours it was over.",
            "But we lost far more men than they did. Go and hear how the others tell it. A soldier, a Boer and an engineer."],
           ['!zulu_met'], True, {'set': ['zulu_met'], 'note': 'On January 22, 1879, more than 20,000 Zulu soldiers overran a British camp at Isandlwana, killing 950 European troops and nearly 850 African irregulars.'}),
-        T(["Our elder keeps the memory of this land. Run with him across the veld and show what you have learned."],
+        T(["Our elder keeps the memory of this land. Sit with him over his map and show how you would hold our border."],
           ['natal>=3', '!veld_played'], True),
         T(["You know who is who in this country now. That is more than the British commander did.",
            "Take this. It shines like a spear in the morning."],
@@ -556,10 +557,10 @@ NATAL_PEOPLE = {
     ]),
     'elder': NPC("Zulu Elder", 'c18_elder', [
         T(["Zulu, Boer and British. Three peoples want this land. Do you know which is which?",
-           "Run the veld with me. When I call a name, catch only what belongs to it."],
+           "Here is our land on a map. Red pushes from the coast, the wagons from inland. Show me how you would hold them back."],
           ['natal>=3', '!veld_played'], True, {'mod': 'game:veld'}),
-        T(["Well run. Go and tell the commander."], ['veld_played', '!veld_won']),
-        T(["First the commander, then the three strangers. After that, come and run with me."], ['!veld_played']),
+        T(["Well held. Go and tell the commander."], ['veld_played', '!veld_won']),
+        T(["First the commander, then the three strangers. After that, come and sit at my map."], ['!veld_played']),
         T(["Our impis are like the divisions of their armies. Drilled, and well led."]),
     ]),
     'redcoat': witness("British Soldier", 'c18_redcoat', 'redcoat', 'natal', 'zulu_met',
@@ -654,7 +655,7 @@ HONOLULU_PEOPLE = {
     ]),
     'mteacher': NPC("Mission Teacher", 'c18_mteacher', [
         T(["Class, the empires hold two kinds of colony. In one, a few Europeans rule many local people.",
-           "In the other, Europeans arrive in great numbers and stay for good. Sort these for me."],
+           "In the other, Europeans arrive in great numbers and stay for good. Take the steamer and land each party in the right kind of colony."],
           ['cane_won', '!kinds_played'], True, {'mod': 'game:kinds'}),
         T(["Top of the class. I keep this for my best pupil."],
           ['kinds_played', '!kinds_won'], True,
@@ -706,7 +707,51 @@ HONOLULU_PEOPLE = {
 # Areas
 # ==========================================================================
 
+def wind(m, base, amp, phase):
+    """Bend the straight road into a winding one. Both are walkable, so only the look changes."""
+    road = [(x, y) for y in (13, 14) for x in range(1, m.w - 1) if m.g[y][x] == ',']
+    for x, y in road:
+        m.g[y][x] = base
+    for x in range(1, m.w - 1):
+        ease = max(0.0, min(1.0, (x - 3) / 6.0, (m.w - 4 - x) / 6.0))
+        off = round(amp * ease * math.sin(x / 5.0 + phase))
+        for y in (13 + off, 14 + off):
+            if m.g[y][x] in '.,_sd:':
+                m.g[y][x] = ','
+
+
+def stream(m, col, amp, phase, taken, y0, y1):
+    """A stream down the map, two tiles wide, with an iron footbridge where the road and the fords are."""
+    for y in range(y0, y1):
+        x = col + round(amp * math.sin(y / 4.0 + phase))
+        ford = any(m.g[y][x + i] == ',' for i in (-1, 0, 1, 2)) or y % 9 == 4
+        for i in (0, 1):
+            near = {(x + i + a, y + b) for a in (-1, 0, 1) for b in (-1, 0, 1)}
+            if m.g[y][x + i] in '.d,' and not near & taken:
+                m.g[y][x + i] = '=' if ford else '~'
+
+
+SHAPES = {
+    # road bend, then streams
+    'Plassey': (('.', 2.6, 0.4), [(22, 2.0, 1.0, 1, 29)]),
+    'Natal': (('d', 2.4, 2.2), [(23, 2.5, 3.5, 2, 29)]),
+    'Honolulu': (('.', 2.0, 4.0), [(28, 1.5, 0.0, 1, 23)]),
+    'Batavia': (('.', 1.4, 3.0), []),
+    'Calcutta': (('.', 1.4, 1.5), []),
+    'Delhi': (('.', 2.0, 5.0), []),
+}
+
+
+def reshape(m, name):
+    road, streams = SHAPES[name]
+    wind(m, *road)
+    taken = set(m.at.values())
+    for col, amp, phase, y0, y1 in streams:
+        stream(m, col, amp, phase, taken, y0, y1)
+
+
 def area(m, people, **a):
+    reshape(m, a['name'].split(',')[0])
     c18 = dict(a.pop('c18', {}))
     c18['decor'] = m.decor
     c18['people'] = []
@@ -816,13 +861,13 @@ QUESTS = [
     {'id': 'veld', 'title': 'Three Peoples, One Land', 'start': 'rising_won', 'steps': [
         {'text': 'Go east and meet the Zulu commander', 'done': 'zulu_met'},
         {'text': 'Hear the soldier, Boer and engineer', 'done': 'natal>=3'},
-        {'text': 'Run the veld with the elder', 'done': 'veld_played'},
+        {'text': 'Hold the border on the elder\'s map', 'done': 'veld_played'},
         {'text': 'Report to the commander', 'done': 'veld_won'}]},
     {'id': 'sugar', 'title': 'Sugar and a Kingdom', 'start': 'veld_won', 'steps': [
         {'text': 'Go east and meet the planter', 'done': 'planter_met'},
         {'text': 'Carry 3 cane bundles to the mill', 'done': 'cane_done'},
         {'text': "Hear the planter's secret", 'done': 'cane_won'},
-        {'text': "Sort the mission teacher's colonies", 'done': 'kinds_played'},
+        {'text': "Sail the mission teacher's steamer", 'done': 'kinds_played'},
         {'text': 'Collect your prize', 'done': 'kinds_won'}]},
     {'id': 'rift', 'title': 'The Global Order', 'start': 'agent_met', 'steps': [
         {'text': 'Collect 18 time shards', 'done': 'shards>=18'},
@@ -1074,6 +1119,7 @@ def check():
     core_people = set(re.findall(r'^  (\w+): \{', read('src/core/people.js'), re.M))
     def has_picture(key):
         return key in pictures or key in core_people
+    learn_keys |= set(re.findall(r'^  (\w+): \{\n    goal', read('src/chapters/ch18/games.js'), re.M))
     for g in GAMES:
         if g not in learn_keys: errs.append(f'minigame "{g}" is missing from learn/ch18.js')
         if not re.search(r'\b' + g + r'\b', mod): errs.append(f'minigame "{g}" is not wired in mod.js')
