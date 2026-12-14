@@ -1,6 +1,15 @@
 {
   "chapters": [
     {
+      "id": "ch8-americas",
+      "title": "Chapter 8: The Americas",
+      "subtitle": "Aztecs, Incas, a world apart",
+      "file": "ch8-americas.json",
+      "number": 8,
+      "years": "968 - 1527",
+      "color": "#3fc2a8"
+    },
+    {
       "id": "ch15-muslim-empires",
       "title": "Chapter 15: The Muslim Empires",
       "subtitle": "Ottomans, Safavids, Mughals",

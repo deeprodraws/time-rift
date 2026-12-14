@@ -1,0 +1,4187 @@
+{
+ "id": "ch8-americas",
+ "title": "Chapter 8: The Americas",
+ "boss": {
+  "name": "The Stone Calendar, Waking",
+  "hp": 2200,
+  "sprite": "c8_stone",
+  "bullets": {
+   "rain": "c8_petal",
+   "side": "c8_blade",
+   "aimed": "c8_plume",
+   "fan": "c8_cacao"
+  }
+ },
+ "storyMusic": "story",
+ "vocab": [
+  {
+   "term": "Tenochtitlan",
+   "definition": "Aztec capital on two islands in Lake Texcoco, founded about 1325"
+  },
+  {
+   "term": "Mexica",
+   "definition": "Name the people of Tenochtitlan used for themselves, the Aztecs"
+  },
+  {
+   "term": "Toltecs",
+   "definition": "Militaristic people who ruled central Mexico from Tula until about 1150"
+  },
+  {
+   "term": "Tula",
+   "definition": "Toltec capital, founded about 968, with warrior statues as columns"
+  },
+  {
+   "term": "Aztlan",
+   "definition": "Place in the north where Aztec legend says their people once lived"
+  },
+  {
+   "term": "Nahuatl",
+   "definition": "Language of the Toltecs, also spoken by the Aztecs"
+  },
+  {
+   "term": "Chinampas",
+   "definition": "Floating gardens of weeds, mud and earth in cane frames on the lake"
+  },
+  {
+   "term": "Calpulli",
+   "definition": "Aztec clans that gave out land and raised labor and warriors"
+  },
+  {
+   "term": "Pipiltin",
+   "definition": "Aztec nobility that rose from leading calpulli families"
+  },
+  {
+   "term": "Pochteca",
+   "definition": "Aztec merchant class trading luxury goods over long distances"
+  },
+  {
+   "term": "Tlatelolco",
+   "definition": "Site of the great Aztec market, open every day"
+  },
+  {
+   "term": "Tlaloc",
+   "definition": "Mesoamerican god of rain, called Chac by the Maya"
+  },
+  {
+   "term": "Huitzilopochtli",
+   "definition": "Aztec tribal god, a sun warrior fighting the night"
+  },
+  {
+   "term": "Quetzalcoatl",
+   "definition": "Ancient Mesoamerican god of civilization"
+  },
+  {
+   "term": "Nezhualcoyotl",
+   "definition": "King of Texcoco who wrote hymns and poems about the gods"
+  },
+  {
+   "term": "Great Speaker",
+   "definition": "Ruler of Tenochtitlan, treated as a living god"
+  },
+  {
+   "term": "Moctezuma II",
+   "definition": "Aztec ruler from 1502 to 1520"
+  },
+  {
+   "term": "Flower wars",
+   "definition": "Battles staged so both sides could take captives for sacrifice"
+  },
+  {
+   "term": "Metate",
+   "definition": "Stone board on which women ground corn by hand"
+  },
+  {
+   "term": "Twantinsuyu",
+   "definition": "The Incas' own name for their empire"
+  },
+  {
+   "term": "Pachacuti",
+   "definition": "Inca ruler from 1438 to 1471 who began the great conquests"
+  },
+  {
+   "term": "Topac Yupanqui",
+   "definition": "Inca ruler who conquered Chimor by seizing its irrigation"
+  },
+  {
+   "term": "Huayna Capac",
+   "definition": "Inca ruler from 1493 to 1527 who held the empire together"
+  },
+  {
+   "term": "Chimor",
+   "definition": "North coast kingdom of Peru, capital Chan-Chan, taken in 1465"
+  },
+  {
+   "term": "Split inheritance",
+   "definition": "Inca custom: a dead ruler's wealth served his mummy forever"
+  },
+  {
+   "term": "Ayllus",
+   "definition": "Andean clans that controlled the land of each community"
+  },
+  {
+   "term": "Curacas",
+   "definition": "Local lords kept in power by the Incas in return for loyalty"
+  },
+  {
+   "term": "Tambos",
+   "definition": "Inca way stations used as inns, storehouses and relay points"
+  },
+  {
+   "term": "Mita",
+   "definition": "Inca labor turns on state and religious lands and buildings"
+  },
+  {
+   "term": "Quipu",
+   "definition": "Inca knotted strings used to record numbers, like an abacus"
+  },
+  {
+   "term": "Huacas",
+   "definition": "Holy places in the Andes, such as mountains, stones and caves"
+  },
+  {
+   "term": "Yanas",
+   "definition": "Inca servants taken from their ayllus to serve for life"
+  },
+  {
+   "term": "Orejones",
+   "definition": "\"Big ears,\" Inca nobles who wore large ear spools"
+  },
+  {
+   "term": "Viracocha",
+   "definition": "Inca creator god, a favorite of Pachacuti"
+  },
+  {
+   "term": "Virgins of the Sun",
+   "definition": "Chosen women who served the Inca temples"
+  },
+  {
+   "term": "Cahokia",
+   "definition": "Large Mississippian town near present-day St. Louis"
+  }
+ ],
+ "timeline": [
+  {
+   "event": "Toltecs build their capital, Tula",
+   "year": 968
+  },
+  {
+   "event": "The Toltec Empire falls",
+   "year": 1150
+  },
+  {
+   "event": "Tenochtitlan is founded",
+   "year": 1325
+  },
+  {
+   "event": "Incas settle around Cuzco",
+   "year": 1350
+  },
+  {
+   "event": "Aztecs become independent",
+   "year": 1428
+  },
+  {
+   "event": "Aztec alliance of three cities",
+   "year": 1434
+  },
+  {
+   "event": "Pachacuti's reign begins",
+   "year": 1438
+  },
+  {
+   "event": "Incas conquer Chimor",
+   "year": 1465
+  },
+  {
+   "event": "Pachacuti's reign ends",
+   "year": 1471
+  },
+  {
+   "event": "Isolation of the Americas ends",
+   "year": 1492
+  },
+  {
+   "event": "Huayna Capac's reign begins",
+   "year": 1493
+  },
+  {
+   "event": "Moctezuma II's reign begins",
+   "year": 1502
+  },
+  {
+   "event": "Europeans first see Tenochtitlan",
+   "year": 1520
+  },
+  {
+   "event": "Huayna Capac's reign ends",
+   "year": 1527
+  }
+ ],
+ "regions": [
+  {
+   "term": "Chinampas",
+   "region": "Aztec Mexico"
+  },
+  {
+   "term": "Calpulli",
+   "region": "Aztec Mexico"
+  },
+  {
+   "term": "Pochteca",
+   "region": "Aztec Mexico"
+  },
+  {
+   "term": "Tlatelolco market",
+   "region": "Aztec Mexico"
+  },
+  {
+   "term": "Jaguar and Eagle Knights",
+   "region": "Aztec Mexico"
+  },
+  {
+   "term": "Great Speaker",
+   "region": "Aztec Mexico"
+  },
+  {
+   "term": "Flower wars",
+   "region": "Aztec Mexico"
+  },
+  {
+   "term": "Quipu",
+   "region": "Inca Andes"
+  },
+  {
+   "term": "Tambos",
+   "region": "Inca Andes"
+  },
+  {
+   "term": "Mita labor",
+   "region": "Inca Andes"
+  },
+  {
+   "term": "Royal mummies",
+   "region": "Inca Andes"
+  },
+  {
+   "term": "Curacas",
+   "region": "Inca Andes"
+  },
+  {
+   "term": "Rope suspension bridges",
+   "region": "Inca Andes"
+  },
+  {
+   "term": "Temple of the Sun",
+   "region": "Inca Andes"
+  },
+  {
+   "term": "Cahokia",
+   "region": "North America"
+  },
+  {
+   "term": "Monk's Mound",
+   "region": "North America"
+  },
+  {
+   "term": "Adobe pueblos",
+   "region": "North America"
+  },
+  {
+   "term": "Iroquois",
+   "region": "North America"
+  },
+  {
+   "term": "Mississippian towns",
+   "region": "North America"
+  }
+ ],
+ "causeEffect": [
+  {
+   "cause": "The Toltec Empire fell about 1150",
+   "effect": "Nomadic peoples moved into the central valley of Mexico"
+  },
+  {
+   "cause": "The Aztecs were known as tough fighters",
+   "effect": "Lake cities hired them as mercenaries and allies"
+  },
+  {
+   "cause": "Legend promised an eagle on a cactus",
+   "effect": "The Mexica settled on a marshy island in Lake Texcoco"
+  },
+  {
+   "cause": "Some peoples surrendered to the Aztecs",
+   "effect": "They paid less tribute than peoples who fought"
+  },
+  {
+   "cause": "Women had no mills, wheels or draft animals",
+   "effect": "They spent about six hours a day grinding corn"
+  },
+  {
+   "cause": "Chinampas were narrow strips in the water",
+   "effect": "Water reached every plant and four corn crops a year grew"
+  },
+  {
+   "cause": "Lake levels dropped after 1200",
+   "effect": "Chinampa building began again on a grand scale"
+  },
+  {
+   "cause": "The empire grew through war",
+   "effect": "Warriors and priests gained power and status"
+  },
+  {
+   "cause": "Nobles broke free of their calpulli",
+   "effect": "A class of laborers almost like serfs appeared"
+  },
+  {
+   "cause": "A dead Inca kept his lands for his mummy",
+   "effect": "Each new Inca needed conquests to win new lands"
+  },
+  {
+   "cause": "Topac Yupanqui seized Chimor's irrigation",
+   "effect": "The kingdom of Chimor fell to the Incas"
+  },
+  {
+   "cause": "The Incas spread the Quechua language",
+   "effect": "Their huge empire was easier to hold together"
+  },
+  {
+   "cause": "Sons of conquered chiefs studied in Cuzco",
+   "effect": "Local rulers stayed loyal to the Inca"
+  },
+  {
+   "cause": "Tambos stood a day's walk apart",
+   "effect": "Relay runners carried messages across the empire"
+  },
+  {
+   "cause": "The Incas had no writing system",
+   "effect": "They kept records on knotted quipu strings"
+  },
+  {
+   "cause": "Royal multiple marriages made rival heirs",
+   "effect": "Civil war broke out in the 1520s"
+  },
+  {
+   "cause": "Prairie grass was hard to farm without plows",
+   "effect": "The Great Plains were only sparsely settled"
+  }
+ ],
+ "cutscenes": {
+  "intro": [
+   {
+    "bg": "plain",
+    "time": "dawn",
+    "title": "About 1325",
+    "sub": "Lake Texcoco",
+    "cam": {
+     "from": [
+      160,
+      100,
+      1.3
+     ],
+     "to": [
+      320,
+      100,
+      1.2
+     ],
+     "dur": 10000
+    },
+    "actors": [
+     {
+      "sprite": "c8_mexica",
+      "x": 60,
+      "id": "walk",
+      "row": 6,
+      "gap": 28,
+      "back": true,
+      "from": "left"
+     },
+     {
+      "sprite": "c8_cactus_eagle",
+      "x": 380,
+      "id": "sign",
+      "scale": 2
+     }
+    ],
+    "lines": [
+     {
+      "text": "About ten thousand wanderers reach a great lake in central Mexico. Their neighbors distrust them. Their legend gives them hope."
+     },
+     {
+      "text": "An eagle on a cactus, with a serpent in its beak. Here, on a marshy island, they will build a city.",
+      "do": [
+       {
+        "at": 0,
+        "do": "move",
+        "who": "walk*",
+        "x": 200,
+        "dur": 2600
+       },
+       {
+        "at": 800,
+        "do": "emote",
+        "who": "walk0",
+        "mark": "!"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "bg": "plain",
+    "time": "dusk",
+    "title": "About 1510",
+    "sub": "Tenochtitlan",
+    "cut": "wipe",
+    "cam": {
+     "from": [
+      240,
+      104,
+      1.0
+     ],
+     "to": [
+      240,
+      96,
+      1.2
+     ],
+     "dur": 9000
+    },
+    "actors": [
+     {
+      "sprite": "c8_templo",
+      "x": 240,
+      "id": "temple",
+      "scale": 1.6,
+      "back": true
+     },
+     {
+      "sprite": "c8_speaker",
+      "x": 170,
+      "id": "speaker"
+     },
+     {
+      "sprite": "c8_jaguar",
+      "x": 300,
+      "id": "j",
+      "flip": true
+     },
+     {
+      "sprite": "c8_eagleknight",
+      "x": 340,
+      "id": "e",
+      "flip": true
+     }
+    ],
+    "lines": [
+     {
+      "text": "Two centuries later the swamp is a city of 150,000, as large as Paris. Canals, causeways, palaces, and the Great Temple above it all."
+     },
+     {
+      "text": "Tribute pours in from the whole of central Mexico. Moctezuma II rules as a living god."
+     },
+     {
+      "text": "Then the great stone calendar begins to shake. The priests whisper that the world has ended four times before.",
+      "do": [
+       {
+        "at": 0,
+        "do": "shake",
+        "amt": 0.01,
+        "dur": 1400
+       },
+       {
+        "at": 400,
+        "do": "flash",
+        "color": 13220095
+       },
+       {
+        "at": 500,
+        "do": "emote",
+        "who": "speaker",
+        "mark": "?"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "bg": "rift",
+    "cut": "fade",
+    "cam": {
+     "from": [
+      240,
+      100,
+      1.1
+     ],
+     "to": [
+      240,
+      92,
+      1.2
+     ],
+     "dur": 5000
+    },
+    "props": [
+     {
+      "kind": "rift",
+      "x": 240,
+      "id": "rift",
+      "y": 82,
+      "open": true
+     }
+    ],
+    "actors": [
+     {
+      "sprite": "hero_knight",
+      "x": 150,
+      "hidden": false
+     },
+     {
+      "sprite": "hero_archer",
+      "x": 210,
+      "hidden": false
+     },
+     {
+      "sprite": "hero_mage",
+      "x": 270,
+      "hidden": false,
+      "flip": true
+     },
+     {
+      "sprite": "hero_healer",
+      "x": 330,
+      "hidden": false,
+      "flip": true
+     }
+    ],
+    "beats": [
+     {
+      "at": 600,
+      "do": "hop",
+      "who": "hero*"
+     }
+    ],
+    "lines": [
+     {
+      "text": "The heroes tumble out of the rift onto a quay in Tenochtitlan. A tribute steward is already frowning at them."
+     }
+    ]
+   }
+  ],
+  "outro": [
+   {
+    "bg": "plain",
+    "time": "dusk",
+    "title": "The stone is still",
+    "sub": "Tenochtitlan",
+    "cam": {
+     "from": [
+      240,
+      110,
+      1.3
+     ],
+     "to": [
+      240,
+      104,
+      1.0
+     ],
+     "dur": 9000
+    },
+    "actors": [
+     {
+      "sprite": "c8_templo",
+      "x": 240,
+      "id": "temple",
+      "scale": 1.6,
+      "back": true
+     },
+     {
+      "sprite": "c8_priest2",
+      "x": 200,
+      "id": "p"
+     },
+     {
+      "sprite": "c8_speaker",
+      "x": 280,
+      "id": "s",
+      "flip": true
+     }
+    ],
+    "lines": [
+     {
+      "text": "The calendar stone settles back onto its base. The fifth world goes on, for now."
+     },
+     {
+      "text": "Far to the south, the Inca runners keep running. Two great empires, and neither knows the other exists.",
+      "do": [
+       {
+        "at": 0,
+        "do": "grade",
+        "time": "night",
+        "dur": 3000
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "bg": "storm",
+    "title": "1492",
+    "sub": "The end of isolation",
+    "cut": "wipe",
+    "cam": {
+     "from": [
+      320,
+      108,
+      1.2
+     ],
+     "to": [
+      240,
+      104,
+      1.0
+     ],
+     "dur": 6000
+    },
+    "lines": [
+     {
+      "text": "For thousands of years the Americas developed on their own. In 1492 that isolation ends, with disastrous results.",
+      "do": [
+       {
+        "at": 0,
+        "do": "shake",
+        "amt": 0.006,
+        "dur": 900
+       }
+      ]
+     },
+     {
+      "text": "In 1520 the first Europeans walk the causeways into Tenochtitlan. They cannot believe what they see."
+     }
+    ]
+   },
+   {
+    "bg": "rift",
+    "time": "night",
+    "weather": "stars",
+    "cam": {
+     "from": [
+      240,
+      100,
+      1.1
+     ],
+     "to": [
+      240,
+      90,
+      1.25
+     ],
+     "dur": 4000
+    },
+    "props": [
+     {
+      "kind": "rift",
+      "x": 240,
+      "id": "rift",
+      "y": 82,
+      "open": true
+     }
+    ],
+    "actors": [
+     {
+      "sprite": "hero_knight",
+      "x": 150,
+      "hidden": false
+     },
+     {
+      "sprite": "hero_archer",
+      "x": 210,
+      "hidden": false
+     },
+     {
+      "sprite": "hero_mage",
+      "x": 270,
+      "hidden": false,
+      "flip": true
+     },
+     {
+      "sprite": "hero_healer",
+      "x": 330,
+      "hidden": false,
+      "flip": true
+     }
+    ],
+    "beats": [
+     {
+      "at": 900,
+      "do": "hop",
+      "who": "hero*"
+     },
+     {
+      "at": 1300,
+      "do": "rift",
+      "prop": "rift",
+      "close": true
+     },
+     {
+      "at": 2400,
+      "do": "flash",
+      "color": 13220095
+     }
+    ],
+    "lines": [
+     {
+      "text": "The rift closes behind the heroes. Somewhere, a quipu keeper ties one more knot."
+     }
+    ]
+   }
+  ]
+ },
+ "world": {
+  "name": "The Americas",
+  "start": "tenoch",
+  "shardsNeeded": 18,
+  "zoom": 1.5,
+  "music": "caravan",
+  "gateAt": "the steps of the Great Temple",
+  "module": "chapters/ch8/mod.js",
+  "intro": "Find 18 time shards to open the rift. Start with the tribute steward beside you on the quay. Press J for your journal.",
+  "quests": [
+   {
+    "id": "tribute",
+    "title": "Tribute by Canoe",
+    "steps": [
+     {
+      "text": "Meet the tribute steward on the south quay",
+      "done": "steward_met"
+     },
+     {
+      "text": "Load 3 bundles of mantles by canoe",
+      "done": "mantles>=3"
+     },
+     {
+      "text": "Paddle to the palace storehouse",
+      "done": "tribute_done"
+     },
+     {
+      "text": "Report to the tribute steward",
+      "done": "steward_paid"
+     }
+    ]
+   },
+   {
+    "id": "speaker",
+    "title": "The Great Speaker",
+    "start": "steward_met",
+    "steps": [
+     {
+      "text": "Grind corn with the mother in the ward",
+      "done": "metate_paid"
+     },
+     {
+      "text": "Pass the Jaguar Knight's test",
+      "done": "knights_done"
+     },
+     {
+      "text": "Ask the courtier for an audience",
+      "done": "humble"
+     },
+     {
+      "text": "Approach Moctezuma II",
+      "done": "speaker_met"
+     }
+    ]
+   },
+   {
+    "id": "gardens",
+    "title": "The Floating Gardens",
+    "start": "steward_met",
+    "steps": [
+     {
+      "text": "Meet the farmer in the floating gardens",
+      "done": "garden_met"
+     },
+     {
+      "text": "Build a chinampa, layer by layer",
+      "done": "plot4"
+     },
+     {
+      "text": "Bring in four corn harvests",
+      "done": "garden_paid"
+     }
+    ]
+   },
+   {
+    "id": "origins",
+    "title": "The Eagle and the Cactus",
+    "start": "steward_met",
+    "steps": [
+     {
+      "text": "Meet the priest of Tlaloc at the temple",
+      "done": "priest_met"
+     },
+     {
+      "text": "Step through the tear by the temple",
+      "done": "marsh_met"
+     },
+     {
+      "text": "Follow the eagle across the marsh",
+      "done": "eagle_done"
+     },
+     {
+      "text": "Tell the Mexica elder",
+      "done": "marsh_paid"
+     }
+    ]
+   },
+   {
+    "id": "tula",
+    "title": "Givers of Civilization",
+    "start": "marsh_paid",
+    "steps": [
+     {
+      "text": "Take the deeper tear to Tula",
+      "done": "tula_met"
+     },
+     {
+      "text": "Push the 4 warrior columns home",
+      "done": "columns_done"
+     },
+     {
+      "text": "Ask the lookout what he sees",
+      "done": "tula_done"
+     }
+    ]
+   },
+   {
+    "id": "inca",
+    "title": "The Inca Road",
+    "start": "steward_met",
+    "steps": [
+     {
+      "text": "Take the east causeway rift to Cuzco",
+      "done": "cuzco_met"
+     },
+     {
+      "text": "Knot the census with the quipu keeper",
+      "done": "quipu_done"
+     },
+     {
+      "text": "Run the quipu tambo to tambo",
+      "done": "relay_done"
+     },
+     {
+      "text": "Meet Huayna Capac in Cuzco",
+      "done": "inca_met"
+     }
+    ]
+   },
+   {
+    "id": "rift",
+    "title": "The Stone Calendar",
+    "start": "speaker_met",
+    "steps": [
+     {
+      "text": "Collect 18 time shards",
+      "done": "shards>=18"
+     },
+     {
+      "text": "Enter the rift on the temple steps",
+      "done": "never"
+     }
+    ]
+   }
+  ],
+  "areas": {
+   "tenoch": {
+    "name": "Tenochtitlan, about 1510",
+    "sub": "\"The foundation of Heaven\"",
+    "birds": {
+     "sprite": "parrot",
+     "n": 3
+    },
+    "scrolls": [
+     "Tlatelolco held the great market. Visitors said the hum of its crowd could be heard three miles away, and that it sold everything from chocolate to textiles, feathers and precious stones.",
+     "Each city ward was run by a kin group that cared for its own temples, shrines and palaces. Most of the land of Tenochtitlan itself began as chinampas.",
+     "By 1520 Tenochtitlan had over 150,000 people and covered about 5 square miles. That made it as large as Seville or Paris at the time.",
+     "Some historians estimate that over 20 million people lived in Central Mexico under Aztec control. The Aztec state controlled them through tribute and fear."
+    ],
+    "exits": {
+     "x": {
+      "to": "gardens",
+      "at": "x",
+      "if": [
+       "steward_met"
+      ],
+      "locked": "The tribute steward on the quay wants a word before you leave the city.",
+      "travel": "South along the causeway, over bridge after bridge...\n\nThe floating gardens."
+     },
+     "p": {
+      "to": "cuzco",
+      "at": "p",
+      "if": [
+       "steward_met"
+      ],
+      "locked": "The tribute steward on the quay wants a word before you leave the city.",
+      "travel": "At the end of the east causeway the air splits open. A rift pulls you thousands of miles south, into the mountains...\n\nCuzco, about 1500."
+     },
+     "u": {
+      "to": "marsh",
+      "at": "u",
+      "if": [
+       "priest_met"
+      ],
+      "locked": "A crack in the air. It hums. The priest of Tlaloc by the temple steps wants a word first.",
+      "travel": "The tear in time pulls you back almost two centuries...\n\nLake Texcoco, about 1325."
+     }
+    },
+    "map": [
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~________________*_____~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~_____________________X~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~__XXX__XXX__XXX__XXX__~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~______________________~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~______________________~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~______________________~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~__XXX__XXX__XXX__XXX__~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~_w____________________~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~__~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~vv~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~__~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~.............~~..mmmmmmmmmmmmmm_________~~~~~~~~",
+     "~~~~~~~~.*...........~~..mmXXXXXXXXXmum_________~~~~~~~~",
+     "~~~~~~~~..XXX...XXX..~~..mmXXXXXXXXXmmm_XXXXXXX_~~~~~~~~",
+     "~~~~~~~~..XXX...XXX..vv..mmXXXXXXXXXmmm_XXXXXXX_~~~~~~~~",
+     "~~~~~~~~.............~~..mmXXXXXXXXXmmm_XXXXXXX_~~~~~~~~",
+     "~~~~~~~~.............~~..mmXXXXXXXXXmmm_XXXXXXX_~~~~~~~~",
+     "~~~~~~~~.............~~..mmXXXXXXXXXmmm_________~~~~~~~~",
+     "~~~~~~~~.XXX.XXX.XXX.~~..mXmmmmGmmmmXmm____________v___p",
+     "~~~~~~~~.XXX.XXX.XXX.~~..mmmmmmmmmmmmmm____________v___p",
+     "~~~~~~~~.............~~..mmmmmmmmmmmmmm_________~~~~~~~~",
+     "~~~~~~~~_____________vv_________________________~~~~~~~~",
+     "~~~~~~~~.............~~.........................~~~~~~~~",
+     "~~~~~~~~.XXX.....XXX.~~..XXXXX...XXXXX..*...XXX.~~~~~~~~",
+     "~~~~~~~~.XXX.....XXX.~~..XXXXX...XXXXX......XXX.~~~~~~~~",
+     "~~~~~~~~.............~~.........................~~~~~~~~",
+     "~~~~~~~~~~~~~vv~~~~~~~~~~~~~~~vv~~~~~~~~~vv~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~vv~~~~~~~~~~~~~~~vv~~~~~~~~~vv~~~~~~~~~~~~~",
+     "~~~~~~~~________________________________________~~~~~~~~",
+     "~~~~~~~~_*_________________@__________XXXXX_____~~~~~~~~",
+     "~~~~~~~~___________w__________________XXXXX_____~~~~~~~~",
+     "~~~~~~~~________________________________________~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~__~~~vv~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~__~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~__~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~vv~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~__~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~xx~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    ],
+    "c8": {
+     "canoe": {
+      "board": [
+       33,
+       35
+      ],
+      "land": [
+       33,
+       33
+      ],
+      "landings": [
+       {
+        "at": [
+         6,
+         18
+        ],
+        "pile": [
+         8,
+         18
+        ],
+        "from": "a town that surrendered. It pays less."
+       },
+       {
+        "at": [
+         12,
+         11
+        ],
+        "pile": [
+         12,
+         9
+        ],
+        "from": "a town that fought the Aztecs. It pays more."
+       },
+       {
+        "at": [
+         50,
+         31
+        ],
+        "pile": [
+         47,
+         31
+        ],
+        "from": "a subject city whose own ruler collects for the Aztecs."
+       }
+      ],
+      "store": [
+       45,
+       28
+      ]
+     },
+     "decor": [
+      [
+       "c8_stall",
+       8,
+       4
+      ],
+      [
+       "c8_stall2",
+       8,
+       8
+      ],
+      [
+       "c8_stall",
+       13,
+       4
+      ],
+      [
+       "c8_stall2",
+       13,
+       8
+      ],
+      [
+       "c8_stall",
+       18,
+       4
+      ],
+      [
+       "c8_stall2",
+       18,
+       8
+      ],
+      [
+       "c8_stall",
+       23,
+       4
+      ],
+      [
+       "c8_stall2",
+       23,
+       8
+      ],
+      [
+       "c8_dais",
+       26,
+       3
+      ],
+      [
+       "c8_shrine",
+       11,
+       16
+      ],
+      [
+       "c8_school",
+       17,
+       16
+      ],
+      [
+       "c8_house",
+       10,
+       21
+      ],
+      [
+       "c8_house",
+       14,
+       21
+      ],
+      [
+       "c8_house",
+       18,
+       21
+      ],
+      [
+       "c8_house",
+       10,
+       26
+      ],
+      [
+       "c8_house",
+       18,
+       26
+      ],
+      [
+       "c8_metate",
+       13,
+       25
+      ],
+      [
+       "c8_loom",
+       15,
+       25
+      ],
+      [
+       "c8_templo",
+       31,
+       19
+      ],
+      [
+       "c8_brazier",
+       26,
+       20
+      ],
+      [
+       "c8_brazier",
+       36,
+       20
+      ],
+      [
+       "c8_palace",
+       43,
+       18
+      ],
+      [
+       "c8_knighthall",
+       27,
+       26
+      ],
+      [
+       "c8_noblehouse",
+       35,
+       26
+      ],
+      [
+       "c8_storehouse",
+       45,
+       26
+      ],
+      [
+       "c8_canoe_moored",
+       30,
+       34
+      ],
+      [
+       "c8_aviary",
+       40,
+       32
+      ],
+      [
+       "c8_mantles",
+       8,
+       18,
+       {
+        "if": "land1",
+        "sprite": "c8_none"
+       }
+      ],
+      [
+       "c8_mantles",
+       12,
+       9,
+       {
+        "if": "land2",
+        "sprite": "c8_none"
+       }
+      ],
+      [
+       "c8_mantles",
+       47,
+       31,
+       {
+        "if": "land3",
+        "sprite": "c8_none"
+       }
+      ]
+     ],
+     "people": [
+      {
+       "name": "Tribute Steward",
+       "sprite": "c8_steward",
+       "talk": [
+        {
+         "lines": [
+          "Welcome to Tenochtitlan, the foundation of Heaven. You arrived on a causeway, like everyone else. Next time, take a canoe.",
+          "I keep the tribute. Each year more than 120,000 cotton mantles reach this city from the subject peoples.",
+          "Three loads are waiting at landings around the island. Take my canoe, collect all three, and bring them to the palace storehouse."
+         ],
+         "if": [
+          "!steward_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "steward_met",
+           "tribute_start"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "Your canoe is at the dock. The landings are west of the ward, below Tlatelolco, and out on the east lake. Then the palace storehouse."
+         ],
+         "if": [
+          "tribute_start",
+          "!tribute_done"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "canoe"
+         }
+        },
+        {
+         "lines": [
+          "All three loads, safe in the palace storehouse! The state will hand them out again. Nobles first, of course. Commoners get far less.",
+          "Here. This fell into my canoe from the sky last week. It glows. I do not like it."
+         ],
+         "if": [
+          "tribute_done",
+          "!steward_paid"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "steward_paid"
+          ],
+          "shards": 1,
+          "note": "More than 120,000 cotton mantles were sent to Tenochtitlan as tribute each year. Peoples who surrendered paid less than those who fought. The Aztec state redistributed the goods."
+         }
+        },
+        {
+         "lines": [
+          "Towns that surrendered pay less. Towns that fought pay more. Everyone pays something."
+         ]
+        }
+       ],
+       "id": "steward",
+       "at": [
+        31,
+        31
+       ]
+      },
+      {
+       "name": "Storekeeper",
+       "sprite": "c8_steward2",
+       "talk": [
+        {
+         "lines": [
+          "The palace storehouse. Mantles, cacao, feathers, all of it from the far ends of the empire. Bring tribute by canoe to the landing in the canal."
+         ],
+         "if": [
+          "!tribute_done"
+         ]
+        },
+        {
+         "lines": [
+          "Your mantles are counted and stacked. Somebody will wear those. Probably not you."
+         ]
+        }
+       ],
+       "id": "storekeeper",
+       "at": [
+        43,
+        27
+       ]
+      },
+      {
+       "name": "Zookeeper",
+       "sprite": "c8_keeper",
+       "talk": [
+        {
+         "lines": [
+          "The Great Speaker keeps a zoo and an aviary. Visitors stare at the birds for hours.",
+          "Parrot feathers, plumes of tropical birds... the merchants trade them in the market up at Tlatelolco. Mine stay on the birds."
+         ]
+        }
+       ],
+       "id": "zookeeper",
+       "at": [
+        37,
+        32
+       ]
+      },
+      {
+       "name": "Calpulli Elder",
+       "sprite": "c8_elder",
+       "talk": [
+        {
+         "lines": [
+          "This ward belongs to our calpulli, our clan. When the Mexica wandered, they were divided into seven calpulli.",
+          "The calpulli hands out land to the heads of households, organizes labor gangs, and sends warriors when there is war.",
+          "We keep our own temple and school. A council of family heads governs us. Not every family is equal, mind you."
+         ],
+         "if": [
+          "!calpulli_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "calpulli_met"
+          ],
+          "note": "The calpulli were clans that became residential wards. They gave land to households, organized labor gangs and military units, and kept a temple and a school."
+         }
+        },
+        {
+         "lines": [
+          "The great families of the best calpulli became the nobility. Now they have private lands, and they hardly visit."
+         ]
+        }
+       ],
+       "id": "council",
+       "at": [
+        14,
+        17
+       ]
+      },
+      {
+       "name": "Calpulli Schoolmaster",
+       "sprite": "c8_teacher",
+       "talk": [
+        {
+         "lines": [
+          "Every calpulli keeps a school. Today's lesson: the gods of rain, fire, water, corn, the sky and the sun.",
+          "There are at least 128 major gods. Each has a male and female form, and at least five aspects. Homework is long here."
+         ]
+        }
+       ],
+       "id": "teacher",
+       "at": [
+        17,
+        18
+       ]
+      },
+      {
+       "name": "Healer",
+       "sprite": "c8_healer",
+       "talk": [
+        {
+         "lines": [
+          "Scribes, artisans and healers like me are in the middle. Below the nobles, above the laborers. Busy, in a city this big."
+         ]
+        }
+       ],
+       "id": "healer",
+       "at": [
+        9,
+        18
+       ]
+      },
+      {
+       "name": "Scribe",
+       "sprite": "c8_scribe",
+       "talk": [
+        {
+         "lines": [
+          "I paint the records. Tribute lists, histories, calendars.",
+          "The rulers had the histories rewritten. Now they say the Mexica were a chosen people from the start. I just paint what I am told."
+         ]
+        }
+       ],
+       "id": "scribe",
+       "at": [
+        12,
+        18
+       ]
+      },
+      {
+       "name": "Laborer",
+       "sprite": "c8_laborer",
+       "talk": [
+        {
+         "lines": [
+          "I belong to no land-holding calpulli. I work the nobles' private estates, at their will.",
+          "Low, yes. But still above the slaves. Some of them sold themselves to escape hunger."
+         ]
+        }
+       ],
+       "id": "laborer",
+       "at": [
+        20,
+        19
+       ]
+      },
+      {
+       "name": "Mother at the Metate",
+       "sprite": "c8_mother",
+       "talk": [
+        {
+         "lines": [
+          "No wheel, no mill, no animals to turn a stone. So every morning we grind the corn by hand, on a metate.",
+          "Six hours a day. Grind with me? Press SPACE (or tap) each time the stone reaches the end of the board."
+         ],
+         "if": [
+          "!metate_won"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:metate"
+         }
+        },
+        {
+         "lines": [
+          "Smooth as river sand! You have strong arms. Take this, it was hiding in the corn."
+         ],
+         "if": [
+          "metate_won",
+          "!metate_paid"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "metate_paid"
+          ],
+          "shards": 1,
+          "note": "Mesoamerican women spent about six hours a day grinding corn on stone metates. Without the wheel or animals to power mills, food took 30 to 40 hours of work a week."
+         }
+        },
+        {
+         "lines": [
+          "Thirty or forty hours a week, just to prepare the corn. A miller in Rome could do the work of hundreds of us."
+         ]
+        }
+       ],
+       "id": "mother",
+       "at": [
+        13,
+        26
+       ]
+      },
+      {
+       "name": "Weaving Teacher",
+       "sprite": "c8_weaver",
+       "talk": [
+        {
+         "lines": [
+          "Weaving is the most honored skill a woman has. We older women train the girls, as we were trained.",
+          "And what I weave and own, I can leave to my children. Aztec women inherit property and pass it to their heirs."
+         ],
+         "if": [
+          "!weave_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "weave_met"
+          ],
+          "note": "Weaving was highly regarded, and older women trained young girls. Aztec women could inherit property and pass it on, though their role in political life stayed subordinate."
+         }
+        },
+        {
+         "lines": [
+          "Watch her hands. Tighter. Good. You are learning faster than this one."
+         ]
+        }
+       ],
+       "id": "weaver",
+       "at": [
+        16,
+        26
+       ]
+      },
+      {
+       "name": "Young Weaver",
+       "sprite": "c8_girl",
+       "talk": [
+        {
+         "lines": [
+          "My grandmother says my weaving is lumpy. My grandmother says a lot of things."
+         ]
+        }
+       ],
+       "id": "girl",
+       "at": [
+        15,
+        27
+       ]
+      },
+      {
+       "name": "Priest of Tlaloc",
+       "sprite": "c8_priest",
+       "talk": [
+        {
+         "lines": [
+          "This is the Great Temple. Two shrines on top. One for Tlaloc, god of rain. One for Huitzilopochtli, the Aztec sun warrior.",
+          "The farmers' god and the Mexica's own god, side by side. The Maya call Tlaloc Chac.",
+          "Something has torn a hole in time beside the temple. There, by the corner. Step through, if you dare, and see where we came from."
+         ],
+         "if": [
+          "!priest_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "priest_met"
+          ],
+          "note": "The Great Temple of Tenochtitlan was dedicated to both Huitzilopochtli, the Aztec tribal god, and Tlaloc, the old rain god of Mesoamerica."
+         }
+        },
+        {
+         "lines": [
+          "Rain for the fields, sun for the sky. The tear in time is by the corner of the precinct."
+         ]
+        }
+       ],
+       "id": "tlaloc",
+       "at": [
+        28,
+        21
+       ]
+      },
+      {
+       "name": "Priest of Huitzilopochtli",
+       "sprite": "c8_priest2",
+       "talk": [
+        {
+         "lines": [
+          "Huitzilopochtli is the sun, a warrior in the daytime sky, fighting the night to give the world warmth.",
+          "We believe the world has been destroyed four times before. It will be destroyed again.",
+          "And now the great stone calendar shakes on its base. Twelve feet across, twenty-four tons. I fear it is waking."
+         ],
+         "if": [
+          "!huitz_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "huitz_met"
+          ],
+          "note": "The Aztecs believed the world had been destroyed four times before and would be destroyed again. Their stone calendar is about 12 feet across and weighs about 24 tons."
+         }
+        },
+        {
+         "lines": [
+          "Gather the shards of time. When you have enough, the rift on the temple steps will let you face the stone."
+         ]
+        }
+       ],
+       "id": "huitz",
+       "at": [
+        34,
+        21
+       ]
+      },
+      {
+       "name": "Poet from Texcoco",
+       "sprite": "c8_poet",
+       "talk": [
+        {
+         "lines": [
+          "I sing the hymns of Nezhualcoyotl, king of Texcoco. He sang to the Giver of Life, an unseen force behind all the gods.",
+          "\"Do flowers go to the land of the dead? In the Beyond, are we dead or do we still live?\"",
+          "Flowers, birds and song. Now you sing one back. Answer me two questions."
+         ],
+         "if": [
+          "!poet_done"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "mixed",
+          "count": 2,
+          "win": {
+           "lines": [
+            "A true singer! Take this flower of light."
+           ],
+           "do": {
+            "set": [
+             "poet_done"
+            ],
+            "shards": 1,
+            "note": "Nezhualcoyotl, king of Texcoco, wrote hymns to an invisible creative force that supported all the gods. His poems wonder about life after death and whether the gods are real."
+           }
+          },
+          "lose": {
+           "lines": [
+            "The song falls flat. Come and sing again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "\"Are you real, are you fixed? Only You dominate all things, the Giver of Life. Is this true?\""
+         ]
+        }
+       ],
+       "id": "poet",
+       "at": [
+        26,
+        15
+       ]
+      },
+      {
+       "name": "Jaguar Knight",
+       "sprite": "c8_jaguar",
+       "talk": [
+        {
+         "lines": [
+          "The Jaguar and Eagle Knights. Our uniforms show our rank. We earn rank by taking captives in battle.",
+          "A warrior who cannot answer quickly is no warrior. Two questions. Now."
+         ],
+         "if": [
+          "!knights_done"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "vocab",
+          "count": 2,
+          "win": {
+           "lines": [
+            "Fast and sharp. You may wear a feather. A small one."
+           ],
+           "do": {
+            "set": [
+             "knights_done"
+            ],
+            "shards": 1,
+            "note": "Aztec warriors were organized into regiments marked by uniforms, like the Jaguar and Eagle Knights. They gained rank and respect by capturing enemies."
+           }
+          },
+          "lose": {
+           "lines": [
+            "Too slow! Back to the end of the line."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "The Great Speaker will hear that you passed. Go to the palace."
+         ]
+        }
+       ],
+       "id": "jaguar",
+       "at": [
+        24,
+        25
+       ]
+      },
+      {
+       "name": "Eagle Knight",
+       "sprite": "c8_eagleknight",
+       "talk": [
+        {
+         "lines": [
+          "A few lands are left unconquered on purpose. We fight \"flower wars\" with them, so both sides can take captives.",
+          "Captives go to the temple. It feeds the gods, the priests say. It also frightens everyone else into paying tribute."
+         ]
+        }
+       ],
+       "id": "eagle",
+       "at": [
+        30,
+        25
+       ]
+      },
+      {
+       "name": "Noble",
+       "sprite": "c8_noble",
+       "talk": [
+        {
+         "lines": [
+          "Our house has two stories, garlands on the walls and a garden on the roof. Smell the cedar beams.",
+          "We pipiltin hold high offices and private lands now. My grandfather was just a calpulli headman."
+         ],
+         "if": [
+          "!noble_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "noble_met"
+          ],
+          "note": "As the empire grew, a nobility, the pipiltin, rose from leading calpulli families. They held high offices and private lands."
+         }
+        },
+        {
+         "lines": [
+          "My servant knows where everything is. I know where my servant is. That is nobility."
+         ]
+        }
+       ],
+       "id": "noble",
+       "at": [
+        38,
+        26
+       ]
+      },
+      {
+       "name": "House Servant",
+       "sprite": "c8_laborer2",
+       "talk": [
+        {
+         "lines": [
+          "The master wants the roof garden watered, the garlands changed and the cacao counted. Before noon."
+         ]
+        }
+       ],
+       "id": "servant",
+       "at": [
+        32,
+        27
+       ]
+      },
+      {
+       "name": "Palace Courtier",
+       "sprite": "c8_courtier",
+       "talk": [
+        {
+         "lines": [
+          "You wish to approach the Great Speaker? He sees only those who serve him well.",
+          "Bring the tribute in, and pass the knights' test. Then come back."
+         ],
+         "if": [
+          "!humble",
+          "!tribute_done"
+         ],
+         "mark": true
+        },
+        {
+         "lines": [
+          "The knights have not tested you yet. They stand by their hall, south of the main street."
+         ],
+         "if": [
+          "!humble",
+          "!knights_done"
+         ],
+         "mark": true
+        },
+        {
+         "lines": [
+          "Very well. Take a pinch of dirt. Throw it on your head. Do not look him in the eye. He is a living god."
+         ],
+         "if": [
+          "!humble"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "humble"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "Eyes down. Dirt on head. Good. Go on."
+         ]
+        }
+       ],
+       "id": "courtier",
+       "at": [
+        40,
+        21
+       ]
+      },
+      {
+       "name": "Moctezuma II",
+       "sprite": "c8_speaker",
+       "talk": [
+        {
+         "lines": [
+          "(Moctezuma does not look at you. Guards stand between you and the Great Speaker. The courtier is watching.)"
+         ],
+         "if": [
+          "!humble"
+         ]
+        },
+        {
+         "lines": [
+          "I am Moctezuma, Great Speaker of Tenochtitlan. My family chose me from among the brothers of the royal line.",
+          "Tribute flows to my city from the edge of the world. Yet the Tarascans to the west and Tlaxcala nearby still defy us.",
+          "And now time itself shakes my temple. Take this. If the stone is waking, find enough of these and stop it."
+         ],
+         "if": [
+          "humble",
+          "!speaker_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "speaker_met"
+          ],
+          "shards": 1,
+          "note": "The Great Speaker ruled Tenochtitlan as an emperor and was treated as a living god. Those who approached him threw dirt on their heads and could not look him in the eye."
+         }
+        },
+        {
+         "lines": [
+          "The Tarascans of Michoacan stay free. Tlaxcala fights us from inside our own lands. An empire is never finished."
+         ]
+        }
+       ],
+       "id": "speaker",
+       "at": [
+        43,
+        20
+       ]
+      },
+      {
+       "name": "Prime Minister",
+       "sprite": "c8_minister",
+       "talk": [
+        {
+         "lines": [
+          "I am the prime minister, and a close relative of the Great Speaker. There is a council, and the allied cities have a say.",
+          "In theory. In practice, the Great Speaker and I decide. Do not tell the council."
+         ]
+        }
+       ],
+       "id": "minister",
+       "at": [
+        46,
+        20
+       ]
+      },
+      {
+       "name": "Cacao Trader",
+       "sprite": "c8_trader",
+       "talk": [
+        {
+         "lines": [
+          "Cacao beans! Sometimes we use them as money, and gold dust too. But most trade here is barter. A pot for a basket, a basket for beans."
+         ]
+        }
+       ],
+       "id": "cacao",
+       "at": [
+        8,
+        6
+       ]
+      },
+      {
+       "name": "Feather Seller",
+       "sprite": "c8_feather",
+       "talk": [
+        {
+         "lines": [
+          "Plumes of tropical birds, brought from far away by the pochteca. A cloak of these is worth more than a house."
+         ]
+        }
+       ],
+       "id": "feathers",
+       "at": [
+        13,
+        6
+       ]
+      },
+      {
+       "name": "Cloth Seller",
+       "sprite": "c8_clothseller",
+       "talk": [
+        {
+         "lines": [
+          "Mantles, fine textiles, everything woven. The best weavers are the old women of the calpulli. Do not tell them I said so."
+         ]
+        }
+       ],
+       "id": "cloth",
+       "at": [
+        18,
+        6
+       ]
+      },
+      {
+       "name": "Chocolate Seller",
+       "sprite": "c8_chocolate",
+       "talk": [
+        {
+         "lines": [
+          "Chocolate! Frothy, bitter, made from cacao. The visitors say they can hear the market three miles away. That is me, shouting."
+         ]
+        }
+       ],
+       "id": "chocolate",
+       "at": [
+        11,
+        2
+       ]
+      },
+      {
+       "name": "Pochteca Merchant",
+       "sprite": "c8_pochteca",
+       "talk": [
+        {
+         "lines": [
+          "We pochteca are the long-distance merchants. Luxury goods only: tropical plumes, cacao, precious stones.",
+          "We have our own patron gods and our own rules, almost like a calpulli. And sometimes... we report what we see abroad to the army."
+         ],
+         "if": [
+          "!poch_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "poch_met"
+          ],
+          "note": "The pochteca were a special merchant class trading luxury goods over long distances. They had their own gods and privileges, and sometimes served as spies for the Aztec military."
+         }
+        },
+        {
+         "lines": [
+          "A merchant sees everything. A merchant who talks sees nothing for very long."
+         ]
+        }
+       ],
+       "id": "pochteca",
+       "at": [
+        23,
+        6
+       ]
+      },
+      {
+       "name": "Market Inspector",
+       "sprite": "c8_inspector",
+       "talk": [
+        {
+         "lines": [
+          "The Tlatelolco market opens every day. Inspectors like me check the goods, and special judges settle quarrels on the spot.",
+          "The judge by the dais is bored today. Go and give him something to do."
+         ]
+        }
+       ],
+       "id": "inspector",
+       "at": [
+        5,
+        6
+       ]
+      },
+      {
+       "name": "Market Judge",
+       "sprite": "c8_judge",
+       "talk": [
+        {
+         "lines": [
+          "A market judge must know causes and effects. You, stranger. Explain this."
+         ],
+         "if": [
+          "!judge_done"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "cause",
+          "count": 1,
+          "win": {
+           "lines": [
+            "A fair ruling! You may judge my next case. Take this as payment."
+           ],
+           "do": {
+            "set": [
+             "judge_done"
+            ],
+            "shards": 1,
+            "note": "The great market at Tlatelolco ran every day. It was controlled by the pochteca and kept in order by inspectors and special judges."
+           }
+          },
+          "lose": {
+           "lines": [
+            "Overruled. Think it over and come back."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Next case! A basket of beans, a missing turkey feather... no, wait. That was yesterday."
+         ]
+        }
+       ],
+       "id": "judge",
+       "at": [
+        25,
+        4
+       ]
+      }
+     ]
+    }
+   },
+   "gardens": {
+    "name": "The floating gardens",
+    "sub": "Chinampas at the south end of the lake",
+    "ambient": "leaves",
+    "birds": {
+     "sprite": "parrot",
+     "n": 2
+    },
+    "scrolls": [
+     "After 1200, falling lake levels let people build chinampas again. The Aztecs did it on a grand scale. All the peoples of central Mexico knew that control of water was the key to survival."
+    ],
+    "exits": {
+     "x": {
+      "to": "tenoch",
+      "at": "x",
+      "travel": "North along the causeway, back into the city."
+     }
+    },
+    "map": [
+     "~~~~~~~~~~~~~~~~~xx~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~__~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~__~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~__~~~~~~~~~~~~~~~~~",
+     "~~~.X.....X......,,.....X........~~~",
+     "~~~..............,,..............~~~",
+     "~~~~~~~~~~~~~~~~~vv~~~~~~~~~~~~~~~~~",
+     "~~~.X.....X......,,.....X......X.~~~",
+     "~~~..............,,..............~~~",
+     "~~~~~~~~~~~~~~~~~vv~~~~~~~~~~~~~~~~~",
+     "~~~.X.....X......,,.....X......X.~~~",
+     "~~~..............,,..........w...~~~",
+     "~~~~~~~~~~~~~~~~~vv~~~~~~~~~~~~~~~~~",
+     "~~~.X.....X......,,.....X......X.~~~",
+     "~~~..............,,..............~~~",
+     "~~~~~~~~~~~~~~~~~vv~~~~~~~~~~~~~~~~~",
+     "~~~.X.....X......,,.....X......X.~~~",
+     "~~~..............,,..............~~~",
+     "~~~~~~~~~~~~~~~~~vv~~~~~~~~~~~~~~~~~",
+     "~~~.X.....X......,,............X.~~~",
+     "~~~*.............,,..............~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    ],
+    "c8": {
+     "plot": {
+      "at": [
+       25,
+       20
+      ],
+      "stages": [
+       "cane",
+       "weeds",
+       "mud",
+       "willow"
+      ]
+     },
+     "crops": [
+      [
+       3,
+       4,
+       13,
+       2
+      ],
+      [
+       20,
+       4,
+       13,
+       2
+      ],
+      [
+       3,
+       7,
+       13,
+       2
+      ],
+      [
+       20,
+       7,
+       13,
+       2
+      ],
+      [
+       3,
+       10,
+       13,
+       2
+      ],
+      [
+       20,
+       10,
+       13,
+       2
+      ],
+      [
+       3,
+       13,
+       13,
+       2
+      ],
+      [
+       20,
+       13,
+       13,
+       2
+      ],
+      [
+       3,
+       16,
+       13,
+       2
+      ],
+      [
+       20,
+       16,
+       13,
+       2
+      ],
+      [
+       3,
+       19,
+       13,
+       2
+      ]
+     ],
+     "decor": [
+      [
+       "c8_willow",
+       4,
+       4
+      ],
+      [
+       "c8_willow",
+       10,
+       4
+      ],
+      [
+       "c8_willow",
+       24,
+       4
+      ],
+      [
+       "c8_willow",
+       4,
+       7
+      ],
+      [
+       "c8_willow",
+       10,
+       7
+      ],
+      [
+       "c8_willow",
+       24,
+       7
+      ],
+      [
+       "c8_willow",
+       31,
+       7
+      ],
+      [
+       "c8_willow",
+       4,
+       10
+      ],
+      [
+       "c8_willow",
+       10,
+       10
+      ],
+      [
+       "c8_willow",
+       24,
+       10
+      ],
+      [
+       "c8_willow",
+       31,
+       10
+      ],
+      [
+       "c8_willow",
+       4,
+       13
+      ],
+      [
+       "c8_willow",
+       10,
+       13
+      ],
+      [
+       "c8_willow",
+       24,
+       13
+      ],
+      [
+       "c8_willow",
+       31,
+       13
+      ],
+      [
+       "c8_willow",
+       4,
+       16
+      ],
+      [
+       "c8_willow",
+       10,
+       16
+      ],
+      [
+       "c8_willow",
+       24,
+       16
+      ],
+      [
+       "c8_willow",
+       31,
+       16
+      ],
+      [
+       "c8_willow",
+       4,
+       19
+      ],
+      [
+       "c8_willow",
+       10,
+       19
+      ],
+      [
+       "c8_willow",
+       31,
+       19
+      ],
+      [
+       "c8_plot",
+       26,
+       22
+      ],
+      [
+       "c8_reeds",
+       6,
+       2
+      ],
+      [
+       "c8_reeds",
+       9,
+       2
+      ],
+      [
+       "c8_canoe_moored",
+       30,
+       22
+      ]
+     ],
+     "people": [
+      {
+       "name": "Chinampa Farmer",
+       "sprite": "c8_farmer",
+       "talk": [
+        {
+         "lines": [
+          "These are the chinampas, the floating gardens. Each one is a narrow island we built ourselves, rooted to the lake floor.",
+          "The calpulli gave me this stretch of water for a new one. Help me build it, layer by layer.",
+          "First a frame of cane. Then aquatic weeds. Then mud and earth. Then willows at the corners. One load at a time, to the edge here."
+         ],
+         "if": [
+          "!garden_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "garden_met"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "Cane frame first. The cane cutter is by the reeds in the north."
+         ],
+         "if": [
+          "garden_met",
+          "!plot1"
+         ]
+        },
+        {
+         "lines": [
+          "Now the weeds. Pulled fresh from the lake on the east side."
+         ],
+         "if": [
+          "plot1",
+          "!plot2"
+         ]
+        },
+        {
+         "lines": [
+          "Mud and earth next. The digger in the west canal has plenty."
+         ],
+         "if": [
+          "plot2",
+          "!plot3"
+         ]
+        },
+        {
+         "lines": [
+          "Last, willow saplings for the corners. The nursery is on the east side."
+         ],
+         "if": [
+          "plot3",
+          "!plot4"
+         ]
+        },
+        {
+         "lines": [
+          "A new chinampa! The water reaches every root because it is so narrow. Now we plant corn.",
+          "Four harvests a year, if you are quick. Press SPACE (or tap) when the corn turns gold."
+         ],
+         "if": [
+          "plot4",
+          "!harvest_won"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:harvest"
+         }
+        },
+        {
+         "lines": [
+          "Four crops in one year! The city will eat well. Take this, it grew between the rows."
+         ],
+         "if": [
+          "harvest_won",
+          "!garden_paid"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "garden_paid"
+          ],
+          "shards": 1,
+          "note": "Chinampas were beds of aquatic weeds, mud and earth in cane frames rooted to the lake floor. Willows held the roots, and four corn crops a year were possible."
+         }
+        },
+        {
+         "lines": [
+          "More than 20,000 acres of chinampas at this end of the lake. Every one built by hand."
+         ]
+        }
+       ],
+       "id": "farmer",
+       "at": [
+        23,
+        20
+       ]
+      },
+      {
+       "name": "Cane Cutter",
+       "sprite": "c8_farmer2",
+       "talk": [
+        {
+         "lines": [
+          "Cane for a frame? Here, a bundle. Tie it tight."
+         ],
+         "if": [
+          "garden_met",
+          "!plot1",
+          "!carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:cane"
+         }
+        },
+        {
+         "lines": [
+          "The frame is the bones of the chinampa. Everything else sits inside it."
+         ]
+        }
+       ],
+       "id": "caner",
+       "at": [
+        6,
+        5
+       ]
+      },
+      {
+       "name": "Weed Puller",
+       "sprite": "c8_farmer3",
+       "talk": [
+        {
+         "lines": [
+          "Aquatic weeds, wet and heavy. They rot down and feed the soil."
+         ],
+         "if": [
+          "plot1",
+          "!plot2",
+          "!carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:weeds"
+         }
+        },
+        {
+         "lines": [
+          "I pull weeds out of the lake all day. Then someone puts them back in the lake, in a frame. Strange job."
+         ]
+        }
+       ],
+       "id": "weeder",
+       "at": [
+        31,
+        8
+       ]
+      },
+      {
+       "name": "Mud Digger",
+       "sprite": "c8_farmer4",
+       "talk": [
+        {
+         "lines": [
+          "Mud and earth from the canal bottom. It keeps the canal deep for the canoes, too."
+         ],
+         "if": [
+          "plot2",
+          "!plot3",
+          "!carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:mud"
+         }
+        },
+        {
+         "lines": [
+          "Dig the canal, build the garden. Two jobs, one shovel."
+         ]
+        }
+       ],
+       "id": "mudder",
+       "at": [
+        6,
+        14
+       ]
+      },
+      {
+       "name": "Willow Grower",
+       "sprite": "c8_farmer5",
+       "talk": [
+        {
+         "lines": [
+          "Willow saplings. Plant them at intervals. They give shade and their roots hold the garden in place."
+         ],
+         "if": [
+          "plot3",
+          "!plot4",
+          "!carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:willow"
+         }
+        },
+        {
+         "lines": [
+          "In fifty years these willows will be huge. The garden will be older than you."
+         ]
+        }
+       ],
+       "id": "nursery",
+       "at": [
+        29,
+        17
+       ]
+      },
+      {
+       "name": "Calpulli Land Officer",
+       "sprite": "c8_elder2",
+       "talk": [
+        {
+         "lines": [
+          "Each community's calpulli divides up the land. Some fields feed the families. Some support the temples and the state.",
+          "Nobles have private estates too, worked by servants or slaves. Not these. These are ours."
+         ]
+        }
+       ],
+       "id": "official",
+       "at": [
+        13,
+        11
+       ]
+      },
+      {
+       "name": "Market Woman",
+       "sprite": "c8_mother2",
+       "talk": [
+        {
+         "lines": [
+          "Our village market meets on the calendar's cycles. Every 5 days, and every 13 days. I never miss one."
+         ]
+        }
+       ],
+       "id": "seller",
+       "at": [
+        21,
+        5
+       ]
+      },
+      {
+       "name": "Farm Boy",
+       "sprite": "c8_boy",
+       "talk": [
+        {
+         "lines": [
+          "Control of water is the key to everything. My father says it every day. Every. Day."
+         ]
+        }
+       ],
+       "id": "boy",
+       "at": [
+        12,
+        17
+       ]
+      }
+     ]
+    }
+   },
+   "marsh": {
+    "name": "Lake Texcoco, about 1325",
+    "sub": "A people looking for a sign",
+    "ambient": "fireflies",
+    "tint": [
+     3811920,
+     0.12
+    ],
+    "birds": {
+     "sprite": "c8_bird",
+     "n": 2
+    },
+    "scrolls": [
+     "After the Toltecs fell, the central valley was a mix of peoples: Chichimec migrants from the northwest and settled farmers in city-states that claimed Toltec ties.",
+     "The Aztecs served the lake cities as mercenaries, then as allies. By 1428 they were an independent power, and in 1434 they allied with two other city-states and dominated them."
+    ],
+    "exits": {
+     "u": {
+      "to": "tenoch",
+      "at": "u",
+      "travel": "The tear in time pulls you forward, nearly two centuries...\n\nTenochtitlan, about 1510."
+     },
+     "2": {
+      "to": "tula",
+      "at": "u",
+      "if": [
+       "eagle_done"
+      ],
+      "locked": "Another, deeper tear. It will not open yet. Help the Mexica find their sign first.",
+      "travel": "The deeper tear drags you back further still...\n\nTula, the Toltec capital."
+     }
+    },
+    "map": [
+     "......................,,~~~~~~~~~~~~~~~~",
+     ".......................,,~~~~~~~~~~~~~~~",
+     "...K.........o.........,,~~~~~~~~~~~K~~~",
+     "...................K..,,~~~~~~~~~~~~~~~~",
+     "..2...................,,~~~~~~~~~~~~~~~~",
+     ".......................,,~~~~~~~~~~~~~~~",
+     ".......................,,~~~~~~~~~~~~~~~",
+     "...........XXX........,,~~~~~~~~~~~~~~~~",
+     "......XXX..XXX........,,~~~~~~~~~~~~~~~~",
+     "......XXX..............,,~~~~~,,,,,,,~~~",
+     ".......................,,~~~~~,,,*,,,~~~",
+     "..K...................,,::::::,,,,,,,~~~",
+     "........XXX...........,,::::::,,,X,,,~~~",
+     "........XXX............,,~~~~~,,,,,,,~~~",
+     "....................K..,,~~~~~,,,,,,,~~~",
+     "......................,,~~~~~~~~~~~~~~~~",
+     "......................,,~~~~~~~~~~~~~~~~",
+     "...................w...,,~~~~~~~~~~~~~~~",
+     ".......................,,~~~~~~~~~~~~~~~",
+     "......................,,~~~~~~~~~~~~~~~~",
+     "....*.................,,~~~~~~~~~~~~~~~~",
+     ".......................,,~~~~~~~~~~~~~~~",
+     ".......................,,~~~~~~~~~~~~~~~",
+     ".....,,,,.............,,~~~~~~~~~~~~~~~~",
+     "....u,,,,.............,,~~~~~~~~~~~~~K~~",
+     ".....,,,,..o.......K...,,~~~~~~~~~~~~~~~",
+     ".......................,,~~~~~~~~~~~~~~~",
+     "......................,,~~~~~~~~~~~~~~~~"
+    ],
+    "c8": {
+     "eagle": {
+      "perches": [
+       [
+        9,
+        4
+       ],
+       [
+        18,
+        7
+       ],
+       [
+        14,
+        15
+       ],
+       [
+        23,
+        20
+       ],
+       [
+        27,
+        11
+       ],
+       [
+        33,
+        12
+       ]
+      ],
+      "if": "eagle_start",
+      "done": "eagle_done"
+     },
+     "decor": [
+      [
+       "c8_reeds",
+       24,
+       3
+      ],
+      [
+       "c8_reeds",
+       25,
+       17
+      ],
+      [
+       "c8_reeds",
+       26,
+       24
+      ],
+      [
+       "c8_reeds",
+       29,
+       6
+      ],
+      [
+       "c8_reeds",
+       33,
+       18
+      ],
+      [
+       "c8_reeds",
+       31,
+       15
+      ],
+      [
+       "c8_reeds",
+       36,
+       9
+      ],
+      [
+       "c8_reedhut",
+       7,
+       9
+      ],
+      [
+       "c8_reedhut",
+       12,
+       8
+      ],
+      [
+       "c8_reedhut",
+       9,
+       13
+      ],
+      [
+       "c8_fire",
+       10,
+       11
+      ],
+      [
+       "c8_cactus",
+       33,
+       12,
+       {
+        "if": "eagle_done",
+        "sprite": "c8_cactus_eagle"
+       }
+      ]
+     ],
+     "people": [
+      {
+       "name": "Mexica Elder",
+       "sprite": "c8_mexica",
+       "talk": [
+        {
+         "lines": [
+          "You come from the future? Then you know where we end up. We do not. About ten thousand of us, and no home.",
+          "For a hundred years we have wandered around this lake. Allowed to settle, then driven off by stronger neighbors.",
+          "Our legend says the wandering ends when we see an eagle on a cactus with a serpent in its beak. There! An eagle! Follow it!"
+         ],
+         "if": [
+          "!eagle_start"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "eagle_start",
+           "marsh_met"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "Follow the eagle! Stay close, it will wait for you. Watch where it lands."
+         ],
+         "if": [
+          "eagle_start",
+          "!eagle_done"
+         ]
+        },
+        {
+         "lines": [
+          "On the marshy island! An eagle on a cactus with a serpent. The gods have spoken. Here we build our city.",
+          "We will call it Tenochtitlan. Take this. It fell where the eagle landed."
+         ],
+         "if": [
+          "eagle_done",
+          "!marsh_paid"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "marsh_paid"
+          ],
+          "shards": 1,
+          "note": "Around 1325 about 10,000 Aztecs reached Lake Texcoco. Legend said their wandering would end at an eagle on a cactus with a serpent. They founded Tenochtitlan on a marshy island."
+         }
+        },
+        {
+         "lines": [
+          "Two small islands in a swamp. Give us time."
+         ]
+        }
+       ],
+       "id": "mexica",
+       "at": [
+        10,
+        10
+       ]
+      },
+      {
+       "name": "Storyteller",
+       "sprite": "c8_mexica2",
+       "talk": [
+        {
+         "lines": [
+          "Long ago, they say, our people lived in exile in the north, in a place called Aztlan. That is where the name Aztec comes from.",
+          "Some say we are heirs of a great old people. Others say we were just one more nomad tribe. Ha! Never let the truth spoil a good story."
+         ],
+         "if": [
+          "!aztlan_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "aztlan_met"
+          ],
+          "note": "Aztec legends said their people had lived in exile in the north at Aztlan, the source of the name Aztec. Other sources say they were simply one of many nomadic tribes."
+         }
+        },
+        {
+         "lines": [
+          "When we are powerful, we will write the histories again. Better ones. With more of us in them."
+         ]
+        }
+       ],
+       "id": "teller",
+       "at": [
+        13,
+        10
+       ]
+      },
+      {
+       "name": "Mexica Warrior",
+       "sprite": "c8_mexwarrior",
+       "talk": [
+        {
+         "lines": [
+          "The lake cities hate us. But they hire us when they need soldiers. We are good at fighting, and we let everyone know it."
+         ]
+        }
+       ],
+       "id": "warrior",
+       "at": [
+        15,
+        11
+       ]
+      },
+      {
+       "name": "Chichimec Migrant",
+       "sprite": "c8_chichimec",
+       "talk": [
+        {
+         "lines": [
+          "My people came from the northwest too, after the Toltecs fell. The valley is a mix now. Migrants like us, and old farming towns."
+         ]
+        }
+       ],
+       "id": "chichimec",
+       "at": [
+        5,
+        16
+       ]
+      },
+      {
+       "name": "Lakeside Farmer",
+       "sprite": "c8_lakefarmer",
+       "talk": [
+        {
+         "lines": [
+          "The city-states here marry, ally and fight each other like great houses. And they all claim to be heirs of the Toltecs.",
+          "We speak Nahuatl, the old Toltec language. So do these newcomers. That is the only good thing I can say about them."
+         ]
+        }
+       ],
+       "id": "neighbor",
+       "at": [
+        18,
+        20
+       ]
+      },
+      {
+       "name": "Mexica Child",
+       "sprite": "c8_kid",
+       "talk": [
+        {
+         "lines": [
+          "Are we there yet?"
+         ]
+        }
+       ],
+       "id": "child",
+       "at": [
+        8,
+        15
+       ]
+      }
+     ]
+    }
+   },
+   "tula": {
+    "name": "Tula, the Toltec capital",
+    "sub": "Givers of civilization?",
+    "ambient": "dust",
+    "tint": [
+     6965792,
+     0.1
+    ],
+    "scrolls": [
+     "Far to the north, Mississippian towns along the rivers built stepped temples of earth. Cahokia, near present-day St. Louis, may have had more than 30,000 people.",
+     "At Cahokia the largest earthen pyramid, now called Monk's Mound, covers 15 acres. It is comparable to the largest pyramids of classic Mexico."
+    ],
+    "exits": {
+     "u": {
+      "to": "marsh",
+      "at": "2",
+      "travel": "The tear spits you forward again...\n\nLake Texcoco, about 1325."
+     }
+    },
+    "map": [
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "MddddddddddddddddddddddddddddddddddM",
+     "MdddddddddddXXXXXXXXXXXXXddddddddddM",
+     "MddddKddddddXXXXXXXXXXXXXsdd*ddddddM",
+     "MddKddddddddssssssssssssssdddddddddM",
+     "MdddddddddddssssssssssssssdddddddddM",
+     "MdddddddddddssssssssssssssdddddddddM",
+     "MdddddddddddssssssssssssssdddddddddM",
+     "MdddddddddddssssssssssssssdddddddddM",
+     "MdddddddddddssssssssssssssdddddddKdM",
+     "Mdddd__________________________ddddM",
+     "Mdddd__XXX__________________XXXddddM",
+     "Mdddd__XXX__________________XXXddddM",
+     "Mdd*d__________________________ddddM",
+     "Mdddd__________________________ddddM",
+     "Mdddd__________________________ddddM",
+     "Mdddd__________________________ddddM",
+     "Mdddd__________________________ddddM",
+     "Mdddd_________________________XXXddM",
+     "Mdddd__________________________ddddM",
+     "Mdddd__________________________ddddM",
+     "MdKddddddddddddddddddddddddddddddddM",
+     "MdddddddddddddddddddddwdddddddddddKM",
+     "MduddddddddddddddddddddddddddddddddM",
+     "MddddddddddddddddddddddddddddddddddM",
+     "oKKoKKoKKoKKoKKoKKoKKoKKoKKoKKoKKoKK"
+    ],
+    "c8": {
+     "columns": {
+      "start": [
+       [
+        11,
+        14
+       ],
+       [
+        16,
+        15
+       ],
+       [
+        21,
+        13
+       ],
+       [
+        26,
+        16
+       ]
+      ],
+      "sockets": [
+       [
+        14,
+        6
+       ],
+       [
+        17,
+        6
+       ],
+       [
+        20,
+        6
+       ],
+       [
+        23,
+        6
+       ]
+      ],
+      "if": "columns_start",
+      "done": "columns_done"
+     },
+     "decor": [
+      [
+       "c8_toltemple",
+       18,
+       3,
+       {
+        "if": "columns_done",
+        "sprite": "c8_toltemple_roof"
+       }
+      ],
+      [
+       "c8_socket",
+       14,
+       6
+      ],
+      [
+       "c8_socket",
+       17,
+       6
+      ],
+      [
+       "c8_socket",
+       20,
+       6
+      ],
+      [
+       "c8_socket",
+       23,
+       6
+      ],
+      [
+       "c8_colonnade",
+       8,
+       12
+      ],
+      [
+       "c8_colonnade",
+       29,
+       12
+      ],
+      [
+       "c8_obsidian_pile",
+       31,
+       18
+      ]
+     ],
+     "people": [
+      {
+       "name": "Toltec Priest",
+       "sprite": "c8_tolpriest",
+       "talk": [
+        {
+         "lines": [
+          "Welcome to Tula, capital of the Toltecs. Our people came from the north as nomads and built this city about 968.",
+          "Our temple roof stands on colossal stone warriors. But your rift knocked all four of them off the platform!",
+          "Push them back into their sockets on the platform. Walk into a column to push it. If you get stuck, ask me to reset them."
+         ],
+         "if": [
+          "!columns_start"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "columns_start",
+           "tula_met"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "All four warriors stand again, and the roof is back! Our influence reaches as far as Chichen Itza. Take this."
+         ],
+         "if": [
+          "columns_done",
+          "!columns_paid"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "columns_paid"
+          ],
+          "shards": 1,
+          "note": "The Toltecs built their capital at Tula about 968. Colossal statues of warriors held up the roof of a great temple, and Toltec influence spread as far as Chichen Itza."
+         }
+        },
+        {
+         "lines": [
+          "Stuck? I will have the columns dragged back where they fell. (Talk to me again to reset.)"
+         ],
+         "if": [
+          "columns_start",
+          "!columns_done",
+          "reset_ok"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "cols:reset"
+         }
+        },
+        {
+         "lines": [
+          "Push each warrior into a socket on the platform. You cannot pull, only push. Talk to me again if you need a reset."
+         ],
+         "if": [
+          "columns_start",
+          "!columns_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "reset_ok"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "War and sacrifice, warriors in stone. The Aztecs will call us the givers of civilization. Mostly they will remember the warriors."
+         ]
+        }
+       ],
+       "id": "priest",
+       "at": [
+        9,
+        9
+       ]
+      },
+      {
+       "name": "Obsidian Trader",
+       "sprite": "c8_toltrader",
+       "talk": [
+        {
+         "lines": [
+          "Obsidian, mined in the north of Mexico. Sharp as anything. I take it farther north still and trade it for turquoise.",
+          "Up there, towns trade with towns all the way to the dry lands of the southwest."
+         ],
+         "if": [
+          "!obsidian_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "obsidian_met"
+          ],
+          "note": "Obsidian mined in northern Mexico was probably traded for turquoise from the American Southwest, one sign of how far Toltec influence reached."
+         }
+        },
+        {
+         "lines": [
+          "Turquoise for obsidian. Blue for black. Everybody wins."
+         ]
+        }
+       ],
+       "id": "trader",
+       "at": [
+        31,
+        20
+       ]
+      },
+      {
+       "name": "Toltec Warrior",
+       "sprite": "c8_tolwarrior",
+       "talk": [
+        {
+         "lines": [
+          "Our gods want war and sacrifice. Look at the art on our walls: jaguars and eagles. Warriors everywhere."
+         ]
+        }
+       ],
+       "id": "warrior",
+       "at": [
+        6,
+        17
+       ]
+      },
+      {
+       "name": "Sculptor",
+       "sprite": "c8_sculptor",
+       "talk": [
+        {
+         "lines": [
+          "I carved those warrior columns. Each one is as tall as four men. You pushed them? With your hands? I need to sit down."
+         ]
+        }
+       ],
+       "id": "sculptor",
+       "at": [
+        14,
+        19
+       ]
+      },
+      {
+       "name": "Lookout",
+       "sprite": "c8_tolwarrior2",
+       "talk": [
+        {
+         "lines": [
+          "I watch the north. We came from there as nomads, long ago. Now new nomads are coming, and they are hungry."
+         ],
+         "if": [
+          "!columns_done"
+         ]
+        },
+        {
+         "lines": [
+          "The columns stand, but I see dust on the northern road. Nomadic invaders. They will sack Tula, and the Toltec Empire will fall.",
+          "Go back through your tear in time. Tell the people by the lake what happened to us."
+         ],
+         "if": [
+          "columns_done",
+          "!tula_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "tula_done"
+          ],
+          "note": "The Toltec Empire lasted until about 1150, when nomadic invaders from the north apparently destroyed it and sacked Tula."
+         }
+        },
+        {
+         "lines": [
+          "About 1150, the stories will say. The end of Tula. Go, before the dust gets here."
+         ]
+        }
+       ],
+       "id": "lookout",
+       "at": [
+        31,
+        5
+       ]
+      }
+     ]
+    }
+   },
+   "cuzco": {
+    "name": "Cuzco, about 1500",
+    "sub": "Heart of Twantinsuyu, the Inca Empire",
+    "ambient": "dust",
+    "birds": {
+     "sprite": "c8_bird",
+     "n": 2
+    },
+    "scrolls": [
+     "Inca legends said 10 related clans came out of caves and were led to Cuzco. By about 1350 they lived around Cuzco, and by 1438 they had beaten their hostile neighbors.",
+     "The empire was split into four great provinces, each under a governor. Some chroniclers wrote of units of 10,000, 1,000 and 100 households for taxes and labor."
+    ],
+    "exits": {
+     "p": {
+      "to": "tenoch",
+      "at": "p",
+      "travel": "The rift pulls you north again, over mountains and sea...\n\nTenochtitlan, about 1510."
+     },
+     "x": {
+      "to": "road",
+      "at": "x",
+      "travel": "East out of Cuzco, onto the great road."
+     }
+    },
+    "map": [
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "TMMMMTMMMMTMMMMTMMMMTMMMMTMMMMTMMMMTMMMMTMMM",
+     "M..........................................M",
+     "M..........................................M",
+     "M.XXX.................................XXX..M",
+     "M.................XXXXXXXXX................M",
+     "M.................XXXXXXXXX................M",
+     "M.................XXXXXXXXX................M",
+     "M...*.XXXXX.......XXXXXXXXX......XXXXX.....M",
+     "M.....XXXXX.......XXXXXXXXX......XXXXX.....M",
+     "M..........................................M",
+     "M............_____X_______X____............M",
+     "M............__________________............M",
+     "M............__________________............M",
+     "M............__________________............M",
+     "p,,,,,,,,,,,,__________________,,,,,,,,,,,,x",
+     "p,,,,,,,,,,,,__________________,,,,,,,,,,,,x",
+     "M............__________________............M",
+     "M............__________________............M",
+     "M............__________________.......X....M",
+     "M............__________________............M",
+     "M......XXX.................................M",
+     "M......XXX......................XXXXX......M",
+     "M...............................XXXXX......M",
+     "M..........................................M",
+     "M.......................................*..M",
+     "M.XXX.........w............................M",
+     "M......................................XXX.M",
+     "M..........................................M",
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+    ],
+    "c8": {
+     "quipu": true,
+     "decor": [
+      [
+       "c8_suntemple",
+       22,
+       9
+      ],
+      [
+       "c8_weavehouse",
+       8,
+       9
+      ],
+      [
+       "c8_incahouse",
+       35,
+       9
+      ],
+      [
+       "c8_quipuhouse",
+       8,
+       22
+      ],
+      [
+       "c8_incahouse",
+       34,
+       23
+      ],
+      [
+       "c8_huaca",
+       38,
+       19
+      ],
+      [
+       "c8_terrace",
+       3,
+       4
+      ],
+      [
+       "c8_terrace",
+       39,
+       4
+      ],
+      [
+       "c8_terrace",
+       3,
+       26
+      ],
+      [
+       "c8_terrace",
+       40,
+       27
+      ],
+      [
+       "c8_mummy",
+       18,
+       11
+      ],
+      [
+       "c8_mummy",
+       26,
+       11
+      ]
+     ],
+     "people": [
+      {
+       "name": "Huayna Capac",
+       "sprite": "c8_inca",
+       "talk": [
+        {
+         "lines": [
+          "(The Inca sits in state before the Temple of the Sun. A noble with huge ear spools steps in front of you. \"Not yet, stranger.\")"
+         ],
+         "if": [
+          "!quipu_done"
+         ]
+        },
+        {
+         "lines": [
+          "(The Inca waits for news from the road. A noble whispers: \"The runners are slow today. The tambo keeper east of the city needs help.\")"
+         ],
+         "if": [
+          "quipu_done",
+          "!relay_done"
+         ]
+        },
+        {
+         "lines": [
+          "I am Huayna Capac, the Inca, son of Topac Yupanqui, grandson of Pachacuti. The sun's own representative on earth.",
+          "My empire runs from the mountains of the north to the rivers of the south. Your census was correct, and your message was fast.",
+          "Take this. Something in the sky dropped it on my Temple of the Sun. The Sun did not seem pleased."
+         ],
+         "if": [
+          "relay_done",
+          "!inca_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "inca_met"
+          ],
+          "shards": 1,
+          "note": "Huayna Capac ruled the Inca Empire from 1493 to 1527. He held the conquests of his father Topac Yupanqui and grandfather Pachacuti and put down revolts on the frontiers."
+         }
+        },
+        {
+         "lines": [
+          "Between nine and thirteen million people live under my rule. Do not ask me to count them. I have people for that."
+         ]
+        }
+       ],
+       "id": "inca",
+       "at": [
+        22,
+        13
+       ]
+      },
+      {
+       "name": "Priest of the Sun",
+       "sprite": "c8_sunpriest",
+       "talk": [
+        {
+         "lines": [
+          "This is the Temple of the Sun, center of our state religion. The sun is the highest god, and the Inca is its representative.",
+          "We do not forbid the gods of the peoples we conquer. Their gods may stay. Their rulers bow to the sun."
+         ]
+        }
+       ],
+       "id": "sunpriest",
+       "at": [
+        20,
+        11
+       ]
+      },
+      {
+       "name": "Mummy Attendant",
+       "sprite": "c8_attendant",
+       "talk": [
+        {
+         "lines": [
+          "Here sit the mummies of the past Incas. We feed them, bring them gifts and carry them in the festivals. Oracles ask their advice.",
+          "When an Inca dies, his title goes to the next Inca. But his palaces and lands stay with his family, to serve his mummy forever.",
+          "So every new Inca needs new lands of his own. And how does he get them? Conquest."
+         ],
+         "if": [
+          "!mummy_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "mummy_met"
+          ],
+          "note": "Under royal split inheritance, a dead Inca kept his wealth and lands to support his mummy. Each new Inca had to win new lands, which drove Inca expansion."
+         }
+        },
+        {
+         "lines": [
+          "The cult of the dead weighs heavily on the living. Do not repeat that. The mummies are listening."
+         ]
+        }
+       ],
+       "id": "attendant",
+       "at": [
+        24,
+        11
+       ]
+      },
+      {
+       "name": "Priest of Viracocha",
+       "sprite": "c8_priest3",
+       "talk": [
+        {
+         "lines": [
+          "Viracocha made the world. Pachacuti loved him above all. Answer me two questions about the deeds of the Inca."
+         ],
+         "if": [
+          "!vira_done"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "timeline",
+          "count": 2,
+          "win": {
+           "lines": [
+            "Viracocha smiles on you. Take this."
+           ],
+           "do": {
+            "set": [
+             "vira_done"
+            ],
+            "shards": 1,
+            "note": "Viracocha, a creator god, was a favorite of the Inca Pachacuti and remained important in the state religion beside the sun."
+           }
+          },
+          "lose": {
+           "lines": [
+            "Viracocha frowns. Think back and try again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "The creator god and the sun. Even gods need good help."
+         ]
+        }
+       ],
+       "id": "viracocha",
+       "at": [
+        29,
+        13
+       ]
+      },
+      {
+       "name": "Virgin of the Sun",
+       "sprite": "c8_aclla",
+       "talk": [
+        {
+         "lines": [
+          "We are chosen women. We serve at the temple and weave the finest cloth for the court and the gods.",
+          "The state gives the wool. Every household in the empire must weave too. Cloth here is not just cloth. It is gift, payment and prayer."
+         ],
+         "if": [
+          "!aclla_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "aclla_met"
+          ],
+          "note": "The Inca required women to weave high-quality cloth for the court and religion. The Incas provided the wool. Some women served the temples as Virgins of the Sun."
+         }
+        },
+        {
+         "lines": [
+          "This design takes a month. That one, three. The Inca changes clothes often."
+         ]
+        }
+       ],
+       "id": "acllas",
+       "at": [
+        10,
+        10
+       ]
+      },
+      {
+       "name": "Inca Noble",
+       "sprite": "c8_orejon",
+       "talk": [
+        {
+         "lines": [
+          "Admire my ear spools. Only nobles may wear them. Someday strangers will call us \"big ears\" for it.",
+          "All of us come from the ten royal ayllus, the clans of the Inca. Even ordinary folk of Cuzco are given noble rank to serve as officials."
+         ],
+         "if": [
+          "!orejon_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "orejon_met"
+          ],
+          "note": "Inca nobles came from the 10 royal ayllus. Only they could wear the large ear spools that led the Spanish to call them orejones, or big ears."
+         }
+        },
+        {
+         "lines": [
+          "Merchants? We have no merchant class here. The state makes, stores and hands out what people need."
+         ]
+        }
+       ],
+       "id": "orejon",
+       "at": [
+        32,
+        11
+       ]
+      },
+      {
+       "name": "Yana",
+       "sprite": "c8_yana",
+       "talk": [
+        {
+         "lines": [
+          "I was taken from my ayllu to serve the nobles for life. Yanas like me are servants, artisans and workers. We do not go home."
+         ]
+        }
+       ],
+       "id": "yana",
+       "at": [
+        37,
+        11
+       ]
+      },
+      {
+       "name": "The Coya",
+       "sprite": "c8_queen",
+       "talk": [
+        {
+         "lines": [
+          "I am the Inca's senior wife. The sun is his. The moon is mine. I speak for imperial authority to all the women of the empire.",
+          "Women and men work side by side here. In theory, equal. In practice... the army decides a great deal."
+         ]
+        }
+       ],
+       "id": "queen",
+       "at": [
+        15,
+        13
+       ]
+      },
+      {
+       "name": "Quipu Keeper",
+       "sprite": "c8_quipukeeper",
+       "talk": [
+        {
+         "lines": [
+          "No writing, no problem. We record numbers on a quipu, knotted strings. It works like an abacus.",
+          "Each cord is a place: thousands, hundreds, tens, ones. Help me knot today's census. Get three right."
+         ],
+         "if": [
+          "!quipu_done"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:quipu"
+         }
+        },
+        {
+         "lines": [
+          "Every knot in its place! The Inca will hear of this. Take this."
+         ],
+         "if": [
+          "quipu_won",
+          "!quipu_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "quipu_done"
+          ],
+          "shards": 1,
+          "note": "The Incas had no writing. They recorded numbers on quipu, knotted strings that worked like an abacus, to take censuses and keep financial records in decimal units."
+         }
+        },
+        {
+         "lines": [
+          "Now take a census to the road. The tambo keeper east of the city needs a runner."
+         ],
+         "if": [
+          "quipu_done",
+          "!relay_done"
+         ]
+        },
+        {
+         "lines": [
+          "We count households in tens, hundreds, thousands. We love numbers. Numbers do not argue."
+         ]
+        }
+       ],
+       "id": "quipu",
+       "at": [
+        10,
+        23
+       ]
+      },
+      {
+       "name": "Curaca",
+       "sprite": "c8_curaca",
+       "talk": [
+        {
+         "lines": [
+          "I am a curaca, a local lord. My people were conquered, but the Inca let me keep my place.",
+          "I pay no tribute myself. In return I am loyal. And my son studies here in Cuzco, so I stay loyal."
+         ],
+         "if": [
+          "!curaca_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "curaca_met"
+          ],
+          "note": "Inca rulers kept local lords, called curacas, in place if they stayed loyal. The sons of conquered chiefs were taken to Cuzco to be educated, which helped ensure loyalty."
+         }
+        },
+        {
+         "lines": [
+          "My son speaks better Quechua than I do now. A father should be proud. I am mostly suspicious."
+         ]
+        }
+       ],
+       "id": "curaca",
+       "at": [
+        17,
+        22
+       ]
+      },
+      {
+       "name": "Curaca's Son",
+       "sprite": "c8_boy2",
+       "talk": [
+        {
+         "lines": [
+          "I am learning Quechua. The Incas spread it everywhere so the whole empire can understand each other.",
+          "And I am learning to be loyal. That is the real lesson."
+         ]
+        }
+       ],
+       "id": "son",
+       "at": [
+        19,
+        22
+       ]
+      },
+      {
+       "name": "Colonist",
+       "sprite": "c8_colonist",
+       "talk": [
+        {
+         "lines": [
+          "I am a Quechua speaker from Cuzco. Tomorrow the state sends my family to a newly won land, to set an example and guard it.",
+          "Sometimes it goes the other way. A conquered people gets moved to a brand new home far from theirs."
+         ]
+        }
+       ],
+       "id": "colonist",
+       "at": [
+        28,
+        21
+       ]
+      },
+      {
+       "name": "Ayllu Woman",
+       "sprite": "c8_ayllu",
+       "talk": [
+        {
+         "lines": [
+          "My ayllu controls our land. I work the fields, weave cloth and run the house.",
+          "And what is mine goes to my daughters, as my husband's goes to his sons. Property passes down both lines here."
+         ]
+        }
+       ],
+       "id": "ayllu",
+       "at": [
+        25,
+        24
+       ]
+      },
+      {
+       "name": "Huaca Keeper",
+       "sprite": "c8_huacakeeper",
+       "talk": [
+        {
+         "lines": [
+          "This stone is a huaca, a holy shrine. So are mountains, rivers, caves, tombs and temples. People pray and leave offerings here."
+         ]
+        }
+       ],
+       "id": "huaca",
+       "at": [
+        36,
+        20
+       ]
+      }
+     ]
+    },
+    "enter": {
+     "set": [
+      "cuzco_met"
+     ]
+    }
+   },
+   "road": {
+    "name": "The Inca road",
+    "sub": "Tambos, terraces and a rope bridge",
+    "birds": {
+     "sprite": "c8_bird",
+     "n": 2
+    },
+    "scrolls": [
+     "Inca terraces climbed the steep slopes of the Andes, watered by a complex system of irrigation. The roads ran almost 2,500 miles, with rope bridges over gorges and rivers.",
+     "The Incas made no practical use of the wheel and had no writing. Yet they ruled an area of almost 3,000 miles. In the 1520s a civil war broke out between rival heirs."
+    ],
+    "exits": {
+     "x": {
+      "to": "cuzco",
+      "at": "x",
+      "travel": "West along the road, back into Cuzco."
+     }
+    },
+    "map": [
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "TMMMTMMMTMMMXXXMTMMMTMMMTMMMTMMMTMMMTMMMTMMMTMMMTMMMTMMMTMMM",
+     "M...........XXX............~~~.............................M",
+     "M..........................~~~..........M.......*..........M",
+     "M..M....,,,,,,,,,,,...K....~~~.M........XXXXX...........K..M",
+     "M.......,,,,,,,,,,,........~~~.............................M",
+     "M.......,,.......,,........~~~...w...........,,,,,,,,,.....M",
+     "M..XXX..,,.......,,.XXX....~~~...............,,,,,,,,,.....M",
+     "M..XXX..,,.XXX...,,........~~~...............,,.....,,.....M",
+     "M.......,,.......,,........~~~...............,,.....,,XXX..M",
+     "x,,,,,,,,,.......,,.....,,,vvv,,,,,,.........,,.....,,XXX..M",
+     "x,,,,,,,,,.......,,.....,,,vvv,,,,,,.........,,.....,,.....M",
+     "M................,,.....,,.~~~....,,.........,,.....,,,,,,,M",
+     "M............K...,,.....,,.~~~....,,....XXX..,,.....,,,,,,,M",
+     "M................,,.....,,.~~~....,,....XXX..,,............M",
+     "M................,,,,,,,,,.~~~....,,.........,,.XXX........M",
+     "M................,,,,,,,,,.~~~....,,,,,,,,,,,,,............M",
+     "M...M......................~~~..M.,,,,,,,,,,,,,............M",
+     "M.....*....XXX.............~~~................K..........M.M",
+     "M..................XXX.....~~~......XXX..XXX...............M",
+     "KMMKMMKMMKMMKMMKMMKMMKMMKMMKMMKMMKMMKMMKMMKMMKMMKMMKMMKMMKMM",
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+    ],
+    "c8": {
+     "relay": {
+      "tambos": [
+       [
+        4,
+        10
+       ],
+       [
+        13,
+        4
+       ],
+       [
+        40,
+        16
+       ],
+       [
+        55,
+        12
+       ]
+      ],
+      "legs": [
+       8,
+       16,
+       9
+      ],
+      "path": [
+       [
+        0,
+        10
+       ],
+       [
+        8,
+        10
+       ],
+       [
+        8,
+        4
+       ],
+       [
+        17,
+        4
+       ],
+       [
+        17,
+        15
+       ],
+       [
+        24,
+        15
+       ],
+       [
+        24,
+        10
+       ],
+       [
+        34,
+        10
+       ],
+       [
+        34,
+        16
+       ],
+       [
+        45,
+        16
+       ],
+       [
+        45,
+        6
+       ],
+       [
+        52,
+        6
+       ],
+       [
+        52,
+        12
+       ],
+       [
+        57,
+        12
+       ]
+      ],
+      "if": "relay_on",
+      "done": "relay_done"
+     },
+     "decor": [
+      [
+       "c8_ropebridge",
+       28,
+       11
+      ],
+      [
+       "c8_terrace",
+       12,
+       8
+      ],
+      [
+       "c8_terrace",
+       21,
+       7
+      ],
+      [
+       "c8_terrace",
+       37,
+       19
+      ],
+      [
+       "c8_terrace",
+       42,
+       19
+      ],
+      [
+       "c8_terrace",
+       49,
+       15
+      ],
+      [
+       "c8_terrace",
+       12,
+       18
+      ],
+      [
+       "c8_terrace",
+       20,
+       19
+      ],
+      [
+       "c8_tambo",
+       4,
+       8
+      ],
+      [
+       "c8_tambo",
+       13,
+       2
+      ],
+      [
+       "c8_tambo",
+       41,
+       14
+      ],
+      [
+       "c8_tambo",
+       55,
+       10
+      ],
+      [
+       "c8_wallwork",
+       42,
+       4
+      ]
+     ],
+     "people": [
+      {
+       "name": "Tambo Keeper",
+       "sprite": "c8_tambokeeper",
+       "talk": [
+        {
+         "lines": [
+          "A tambo: inn, storehouse and supply post for the army. There is one about every day's walk along the road.",
+          "Our runners carry messages in relays, tambo to tambo. Today one is sick. Carry this quipu to the next tambo, fast."
+         ],
+         "if": [
+          "!quipu_done"
+         ]
+        },
+        {
+         "lines": [
+          "A census from the quipu keeper? It must reach the far end of the road. Run it to the next tambo before the sand runs out.",
+          "Each tambo passes it on to the next. Hurry! You will see the time at the top of the screen."
+         ],
+         "if": [
+          "quipu_done",
+          "!relay_done",
+          "!relay_on"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "relay"
+         }
+        },
+        {
+         "lines": [
+          "Run! The next tambo is up the mountain to the north."
+         ],
+         "if": [
+          "relay_on"
+         ]
+        },
+        {
+         "lines": [
+          "From here the road runs almost 2,500 miles. With bridges and causeways wherever they are needed."
+         ]
+        }
+       ],
+       "id": "keeper1",
+       "at": [
+        6,
+        9
+       ]
+      },
+      {
+       "name": "Relay Runner",
+       "sprite": "c8_runner",
+       "talk": [
+        {
+         "lines": [
+          "I run my stretch, hand the message over, and rest. Then I run it back the other way. Tambo to tambo, all day."
+         ]
+        }
+       ],
+       "id": "runner1",
+       "at": [
+        2,
+        9
+       ]
+      },
+      {
+       "name": "Tambo Keeper",
+       "sprite": "c8_tambokeeper2",
+       "talk": [
+        {
+         "lines": [
+          "Storehouses full of grain and cloth, for an army on the march. The whole empire is linked by these."
+         ]
+        }
+       ],
+       "id": "keeper2",
+       "at": [
+        15,
+        6
+       ]
+      },
+      {
+       "name": "Relay Runner",
+       "sprite": "c8_runner2",
+       "talk": [
+        {
+         "lines": [
+          "Fastest runner on this mountain. Second fastest, if you count you."
+         ]
+        }
+       ],
+       "id": "runner2",
+       "at": [
+        11,
+        6
+       ]
+      },
+      {
+       "name": "Tambo Keeper",
+       "sprite": "c8_tambokeeper",
+       "talk": [
+        {
+         "lines": [
+          "This tambo also feeds the workers on the wall up the hill. They are taking their turn, their mita."
+         ]
+        }
+       ],
+       "id": "keeper3",
+       "at": [
+        38,
+        15
+       ]
+      },
+      {
+       "name": "Relay Runner",
+       "sprite": "c8_runner",
+       "talk": [
+        {
+         "lines": [
+          "The rope bridge sways, but it holds. They rebuild it every year, the old people say."
+         ]
+        }
+       ],
+       "id": "runner3",
+       "at": [
+        43,
+        15
+       ]
+      },
+      {
+       "name": "Tambo Keeper",
+       "sprite": "c8_tambokeeper2",
+       "talk": [
+        {
+         "lines": [
+          "The last tambo on this stretch. The message reaches the Inca's officers from here."
+         ],
+         "if": [
+          "!relay_done"
+         ]
+        },
+        {
+         "lines": [
+          "The census arrived in time! Go back to Cuzco and tell the Inca himself. Here, for your legs."
+         ],
+         "if": [
+          "relay_done",
+          "!relay_paid"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "relay_paid"
+          ],
+          "shards": 1,
+          "note": "Tambos stood about a day's walk apart on the Inca roads. They were inns and storehouses for the army, and relay points for runners who carried messages. There were probably more than 10,000."
+         }
+        },
+        {
+         "lines": [
+          "Runners, roads and tambos. Without the wheel or writing, this is how the empire talks."
+         ]
+        }
+       ],
+       "id": "keeper4",
+       "at": [
+        57,
+        11
+       ]
+      },
+      {
+       "name": "Stonemason",
+       "sprite": "c8_mason",
+       "talk": [
+        {
+         "lines": [
+          "No mortar. Not a speck. We cut each stone to fit the next so well you cannot slip a blade between them.",
+          "Test my eye. Answer a question, and I will show you how a stone fits."
+         ],
+         "if": [
+          "!mason_done"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "region",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Perfect fit. Like my stones. Take this, it was in the quarry."
+           ],
+           "do": {
+            "set": [
+             "mason_done"
+            ],
+            "shards": 1,
+            "note": "Inca stonecutting was remarkably accurate. The best buildings used large fitted stones without mortar, and some were immense."
+           }
+          },
+          "lose": {
+           "lines": [
+            "A gap! Back to the quarry with you."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Big stones, tight joints, no mortar. And no wheel to move them. Just many, many people."
+         ]
+        }
+       ],
+       "id": "mason",
+       "at": [
+        40,
+        7
+       ]
+      },
+      {
+       "name": "Mita Worker",
+       "sprite": "c8_mita",
+       "talk": [
+        {
+         "lines": [
+          "This is my community's turn of labor, our mita. We work the state's fields, the sun's fields, or a building like this wall.",
+          "The Incas do not take tribute in goods so much. They take our work. In return the state builds roads and irrigation."
+         ],
+         "if": [
+          "!mita_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "mita_met"
+          ],
+          "note": "Instead of tribute in goods, the Incas took labor. Communities took turns, the mita, working state and church lands and on building projects or in mining."
+         }
+        },
+        {
+         "lines": [
+          "Lands for the people, lands for the state, lands for the sun. We work all three."
+         ]
+        }
+       ],
+       "id": "mita",
+       "at": [
+        44,
+        8
+       ]
+      },
+      {
+       "name": "Old Soldier",
+       "sprite": "c8_veteran",
+       "talk": [
+        {
+         "lines": [
+          "I marched with Topac Yupanqui, son of Pachacuti. We took the coast kingdom of Chimor by seizing its irrigation system. No water, no fight.",
+          "Their capital, Chan-Chan, was huge. Ten walled palaces, one for each king. Then south we went, all the way to the Maule River.",
+          "The Araucanians fought us hard there. Very hard. I still do not like rivers."
+         ]
+        }
+       ],
+       "id": "veteran",
+       "at": [
+        31,
+        12
+       ]
+      },
+      {
+       "name": "Bridge Keeper",
+       "sprite": "c8_bridgekeeper",
+       "talk": [
+        {
+         "lines": [
+          "A rope suspension bridge, over the gorge and the river. Walk in the middle. Do not look down. Everyone looks down."
+         ]
+        }
+       ],
+       "id": "bridgekeeper",
+       "at": [
+        26,
+        13
+       ]
+      },
+      {
+       "name": "Terrace Farmer",
+       "sprite": "c8_terracer",
+       "talk": [
+        {
+         "lines": [
+          "The mountains are steep, so we build terraces up the slopes and bring water to each step through channels.",
+          "Maize grows best on irrigated land. It is our ritual crop. The state helped build these channels."
+         ]
+        }
+       ],
+       "id": "terracer",
+       "at": [
+        14,
+        9
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}
