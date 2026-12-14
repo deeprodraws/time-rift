@@ -44,6 +44,12 @@
       "title": "Chapter 5: The Age of Islamic Expressionism",
       "subtitle": "Middle East, South and Southeast Asia",
       "file": "ch5-islamic-expressionism.json"
+    },
+    {
+      "id": "ch4-east-asia-warlords",
+      "title": "Chapter 4: East Asia in the Era of Warlords",
+      "subtitle": "Yuan, Ming, samurai, Vietnam",
+      "file": "ch4-east-asia-warlords.json"
     }
   ]
 }

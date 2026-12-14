@@ -148,6 +148,7 @@ function hat(P, E, o, back) {
   const hair = o.hair || o.beard || o.moustache || '#2a1c18';
   const locks = () => { P(hair, 6, 10, 1, 1); P(hair, 17, 10, 1, 1); };
   const folds = () => { P(d, 8, 3, 1, 3, true); P(d, 11, 5, 1, 4, true); P(d, 14, 3, 1, 4, true); P(d, 16, 6, 1, 2, true); };
+  if (typeof o.hat === 'function') { o.hat(P, E, o, back, { c, d, hair, mix, tone, locks }); return; }   // a chapter's own hat
   switch (o.hat) {
     case 'turban': E(c, 11.5, 5.5, 6.5, 4.5, false, 9); folds(); break;
     case 'kavuk':   // the sultan's great turban, with a jewel and an egret plume
@@ -293,6 +294,7 @@ function person(P, E, o, walk, back) {
   if (back) return;
   // something in the hand
   const it = o.item, ry = 23 + ra;
+  if (typeof it === 'function') it(P, E, o, ra, { tone, mix });   // a chapter's own prop in hand
   if (it === 'musket') { P('#8a94a0', 21, 3, 1, 8); P(WOOD, 21, 11, 1, 14); P(WOOD, 20, 21, 2, 4); }
   if (it === 'staff') { P(WOOD, 21, 4, 1, 25); P(GOLD, 20, 1, 3, 3); P('#fff3b8', 21, 2, 1, 1, true); }
   if (it === 'sword') { P('#dfe6ee', 21, 9, 2, 13); P('#ffffff', 21, 9, 1, 12, true); P(GOLD, 20, 22, 4, 1, true); P(WOOD, 21, 23, 1, 2); }
@@ -428,11 +430,16 @@ export function makePerson(scene, key, o) {
     sprite(scene, key + suf, (P, E) => person(P, E, o, walk, back)));
 }
 
-export function makePeople(scene) {
-  Object.keys(PEOPLE).forEach(key => {
+// Paint a table of people like PEOPLE (a chapter can bring its own cast this way).
+export function paintPeople(scene, table) {
+  Object.keys(table).forEach(key => {
     [['', false, false], ['_w', true, false], ['_u', false, true], ['_uw', true, true]].forEach(([suf, walk, back]) =>
-      sprite(scene, key + suf, (P, E) => person(P, E, PEOPLE[key], walk, back)));
+      sprite(scene, key + suf, (P, E) => person(P, E, table[key], walk, back)));
   });
+}
+
+export function makePeople(scene) {
+  paintPeople(scene, PEOPLE);
   // Soft shapes used for depth: ground shadows, drifting cloud shadows, a vignette.
   const blob = (key, w, h, a, col = '24,12,48') => canvas(scene, key, w, h, (P, c) => {
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
