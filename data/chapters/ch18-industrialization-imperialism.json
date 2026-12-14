@@ -1,0 +1,3819 @@
+{
+ "id": "ch18-industrialization-imperialism",
+ "title": "Chapter 18: Industrialization and Imperialism: The Making of the European Global Order",
+ "boss": {
+  "name": "The Iron Leviathan",
+  "hp": 2400,
+  "sprite": "c18_leviathan",
+  "bullets": {
+   "rain": "c18_shell",
+   "side": "c18_cog",
+   "aimed": "c18_ember",
+   "fan": "c18_cog"
+  }
+ },
+ "storyMusic": "story",
+ "vocab": [
+  {
+   "term": "Mataram",
+   "definition": "Kingdom of inland Java that the Dutch slowly brought under control"
+  },
+  {
+   "term": "Batavia",
+   "definition": "Dutch headquarters in Asia, set up on Java in 1619"
+  },
+  {
+   "term": "Sepoys",
+   "definition": "Indian troops who served the British East India Company"
+  },
+  {
+   "term": "British Raj",
+   "definition": "The British political establishment in India"
+  },
+  {
+   "term": "Plassey",
+   "definition": "Battle of 1757 where Clive defeated the ruler of Bengal"
+  },
+  {
+   "term": "Robert Clive",
+   "definition": "Architect of the British victory at Plassey"
+  },
+  {
+   "term": "Siraj ud-daula",
+   "definition": "Teenage nawab of Bengal who lost at Plassey"
+  },
+  {
+   "term": "Presidencies",
+   "definition": "Three directly ruled districts based at Madras, Calcutta and Bombay"
+  },
+  {
+   "term": "Princely States",
+   "definition": "Lands of Indian princes allied with the British and watched by agents"
+  },
+  {
+   "term": "Nabobs",
+   "definition": "Company men who went briefly to India to get rich through graft"
+  },
+  {
+   "term": "Lord Charles Cornwallis",
+   "definition": "Reformer who checked Company corruption in India in the 1790s"
+  },
+  {
+   "term": "Sati",
+   "definition": "Burning of a Hindu widow on her husband's funeral pyre"
+  },
+  {
+   "term": "Ram Mohan Roy",
+   "definition": "Western-educated Indian leader who worked with the British to end sati"
+  },
+  {
+   "term": "Thomas Macaulay",
+   "definition": "British historian who pushed English-language schooling in India"
+  },
+  {
+   "term": "Utilitarians",
+   "definition": "Followers of Bentham and Mill who wanted British ways brought to India"
+  },
+  {
+   "term": "Great Rebellion",
+   "definition": "Rising of 1857 that began among sepoys in north India"
+  },
+  {
+   "term": "Indian National Congress",
+   "definition": "Reform-minded nationalist movement formed in India in 1885"
+  },
+  {
+   "term": "Isandlwana",
+   "definition": "Battle of 1879 where Zulu armies destroyed a British camp"
+  },
+  {
+   "term": "Impis",
+   "definition": "Zulu fighting units, like the divisions of a Western army"
+  },
+  {
+   "term": "Tropical dependencies",
+   "definition": "Colonies where a few Europeans ruled large local populations"
+  },
+  {
+   "term": "Settlement colonies",
+   "definition": "Colonies where many European migrants made permanent homes"
+  },
+  {
+   "term": "White Dominions",
+   "definition": "Colonies such as Canada and Australia with settler majorities"
+  },
+  {
+   "term": "White racial supremacy",
+   "definition": "Belief that whites were superior, at its peak before World War I"
+  },
+  {
+   "term": "Boers",
+   "definition": "Dutch-descended farmers of South Africa, later called Afrikaners"
+  },
+  {
+   "term": "Great Trek",
+   "definition": "Boer migration inland from the Cape Colony by ox wagon"
+  },
+  {
+   "term": "Natal",
+   "definition": "British colony in South Africa with its main outpost at Durban"
+  },
+  {
+   "term": "Boer Republics",
+   "definition": "The Transvaal and Orange Free State, founded in the 1850s"
+  },
+  {
+   "term": "Cecil Rhodes",
+   "definition": "British entrepreneur who sought the riches of the Boer Republics"
+  },
+  {
+   "term": "Anglo-Boer War",
+   "definition": "War of 1899 to 1902 over Boer independence, won by Britain"
+  },
+  {
+   "term": "Captain James Cook",
+   "definition": "Explorer whose voyages of 1777 to 1779 opened Hawaii to the West"
+  },
+  {
+   "term": "Kamehameha",
+   "definition": "Hawaiian prince who won a united kingdom between 1794 and 1810"
+  },
+  {
+   "term": "Maori",
+   "definition": "People of New Zealand who survived disease and the loss of land"
+  },
+  {
+   "term": "Belgian Congo",
+   "definition": "Colony with a brutal forced-labor system under Belgium's king"
+  }
+ ],
+ "timeline": [
+  {
+   "event": "Dutch settle at Batavia",
+   "year": 1619
+  },
+  {
+   "event": "Battle of Plassey",
+   "year": 1757
+  },
+  {
+   "event": "Great famine in Bengal",
+   "year": 1770
+  },
+  {
+   "event": "British annex Cape Town",
+   "year": 1815
+  },
+  {
+   "event": "Missionaries reach Hawaii",
+   "year": 1819
+  },
+  {
+   "event": "First railway line in India",
+   "year": 1853
+  },
+  {
+   "event": "Great Rebellion begins in India",
+   "year": 1857
+  },
+  {
+   "event": "Parliament takes over India",
+   "year": 1858
+  },
+  {
+   "event": "Diamonds in Orange Free State",
+   "year": 1867
+  },
+  {
+   "event": "Suez Canal opens",
+   "year": 1869
+  },
+  {
+   "event": "Zulu victory at Isandlwana",
+   "year": 1879
+  },
+  {
+   "event": "Indian National Congress formed",
+   "year": 1885
+  },
+  {
+   "event": "United States annexes Hawaii",
+   "year": 1898
+  },
+  {
+   "event": "Anglo-Boer War begins",
+   "year": 1899
+  }
+ ],
+ "regions": [
+  {
+   "term": "Batavia",
+   "region": "Java"
+  },
+  {
+   "term": "Kingdom of Mataram",
+   "region": "Java"
+  },
+  {
+   "term": "Sultan Mangkubumi",
+   "region": "Java"
+  },
+  {
+   "term": "Plassey",
+   "region": "India"
+  },
+  {
+   "term": "The three Presidencies",
+   "region": "India"
+  },
+  {
+   "term": "Princely States",
+   "region": "India"
+  },
+  {
+   "term": "Cawnpore",
+   "region": "India"
+  },
+  {
+   "term": "Sepoys",
+   "region": "India"
+  },
+  {
+   "term": "Isandlwana",
+   "region": "South Africa"
+  },
+  {
+   "term": "Rorke's Drift",
+   "region": "South Africa"
+  },
+  {
+   "term": "Orange Free State",
+   "region": "South Africa"
+  },
+  {
+   "term": "Transvaal",
+   "region": "South Africa"
+  },
+  {
+   "term": "Ulundi",
+   "region": "South Africa"
+  },
+  {
+   "term": "Pearl Harbor",
+   "region": "The Pacific"
+  },
+  {
+   "term": "The Maori",
+   "region": "The Pacific"
+  },
+  {
+   "term": "Kamehameha's kingdom",
+   "region": "The Pacific"
+  },
+  {
+   "term": "Honolulu",
+   "region": "The Pacific"
+  }
+ ],
+ "causeEffect": [
+  {
+   "cause": "Letters between Europe and Asia took months",
+   "effect": "Company agents could conquer kingdoms before their directors knew"
+  },
+  {
+   "cause": "The Dutch backed winners in Mataram's throne wars",
+   "effect": "They were paid in land each time, until they held all of Java"
+  },
+  {
+   "cause": "Batavia's canals bred insects and disease",
+   "effect": "Rich Dutch families moved out to airy villas in the suburbs"
+  },
+  {
+   "cause": "Hindu bankers funded Clive against the nawab",
+   "effect": "Clive's troops were well paid and the nawab's general was bought"
+  },
+  {
+   "cause": "The nawab's allies defected at Plassey",
+   "effect": "The British took over the direct rule of Bengal"
+  },
+  {
+   "cause": "Nabobs cheated the Company and squeezed the peasants",
+   "effect": "After the famine of 1770, Parliament reformed the Company"
+  },
+  {
+   "cause": "Indian princes feared each other more than the British",
+   "effect": "The British advanced inland from Madras, Bombay and Calcutta"
+  },
+  {
+   "cause": "Evangelicals and Utilitarians pushed for reform",
+   "effect": "English schooling was promoted and sati was outlawed"
+  },
+  {
+   "cause": "New rifle cartridges were greased with cow and pig fat",
+   "effect": "Sepoys mutinied in 1857 and risings spread across north India"
+  },
+  {
+   "cause": "Sikh regiments refused to join the rebellion of 1857",
+   "effect": "The British struck back and crushed the risings"
+  },
+  {
+   "cause": "Western schools gave colonized elites a common language",
+   "effect": "A new middle class grew up that came to challenge colonial rule"
+  },
+  {
+   "cause": "Industrial rivals wanted raw materials and markets",
+   "effect": "The powers raced to divide up Africa and much of Asia"
+  },
+  {
+   "cause": "Missionaries and the British opposed Boer slavery",
+   "effect": "Tens of thousands of Boers left the Cape on the Great Trek"
+  },
+  {
+   "cause": "Diamonds and gold were found in the Boer Republics",
+   "effect": "British miners poured in, and the Anglo-Boer War followed"
+  },
+  {
+   "cause": "Pacific islanders had no immunity to new diseases",
+   "effect": "The Hawaiian and Maori populations fell sharply"
+  },
+  {
+   "cause": "Sugar planters wanted outright U.S. control of Hawaii",
+   "effect": "The Hawaiian ruler was deposed and the islands were annexed"
+  }
+ ],
+ "cutscenes": {
+  "intro": [
+   {
+    "bg": "savanna",
+    "time": "day",
+    "title": "January 22, 1879",
+    "sub": "Isandlwana, South Africa",
+    "cam": {
+     "from": [
+      150,
+      104,
+      1.25
+     ],
+     "to": [
+      320,
+      100,
+      1.2
+     ],
+     "dur": 10000
+    },
+    "actors": [
+     {
+      "sprite": "c18_induna",
+      "x": 200,
+      "id": "zulu"
+     },
+     {
+      "sprite": "c18_redcoat",
+      "x": 300,
+      "id": "red",
+      "flip": true
+     }
+    ],
+    "lines": [
+     {
+      "text": "At the height of its power, Great Britain loses a battle. More than 20,000 Zulu soldiers overrun a British camp in a couple of hours."
+     },
+     {
+      "text": "It shocks the world because it seems impossible. By now a few industrial nations rule most of the globe."
+     }
+    ]
+   },
+   {
+    "bg": "sea",
+    "time": "dawn",
+    "title": "How did it come to this?",
+    "sub": "From trading posts to a global order",
+    "cut": "wipe",
+    "cam": {
+     "from": [
+      140,
+      100,
+      1.2
+     ],
+     "to": [
+      300,
+      100,
+      1.2
+     ],
+     "dur": 9000
+    },
+    "actors": [
+     {
+      "sprite": "c18_agent",
+      "x": 230,
+      "id": "agent"
+     }
+    ],
+    "lines": [
+     {
+      "text": "It began with trading companies that wanted profits, not empires. Wars were expensive, and ruling land cost even more."
+     },
+     {
+      "text": "But their men on the spot were far from home, and local princes kept asking for help."
+     }
+    ]
+   },
+   {
+    "bg": "plain",
+    "time": "smoke",
+    "title": "Plassey, 1757",
+    "sub": "The British become a land power in India",
+    "cut": "wipe",
+    "cam": {
+     "from": [
+      240,
+      110,
+      1.3
+     ],
+     "to": [
+      240,
+      100,
+      1.1
+     ],
+     "dur": 8000
+    },
+    "actors": [
+     {
+      "sprite": "c18_clive",
+      "x": 200,
+      "id": "clive"
+     },
+     {
+      "sprite": "c18_sepoy",
+      "x": 250,
+      "id": "sepoy"
+     },
+     {
+      "sprite": "c18_nawab",
+      "x": 330,
+      "id": "nawab",
+      "flip": true
+     }
+    ],
+    "lines": [
+     {
+      "text": "In Bengal, fewer than 3,000 Company troops face nearly 50,000. The Company wins, and India becomes the keystone of an empire."
+     },
+     {
+      "text": "Then industry gives Europe railways, telegraphs and terrible new guns, and the race for colonies begins."
+     }
+    ]
+   },
+   {
+    "bg": "harbor",
+    "time": "day",
+    "title": "Batavia",
+    "sub": "Java, the 1750s",
+    "cut": "wipe",
+    "cam": {
+     "from": [
+      240,
+      110,
+      1.3
+     ],
+     "to": [
+      240,
+      100,
+      1.1
+     ],
+     "dur": 8000
+    },
+    "actors": [
+     {
+      "sprite": "c18_agent",
+      "x": 215,
+      "id": "agent"
+     },
+     {
+      "sprite": "c18_envoy",
+      "x": 275,
+      "id": "envoy",
+      "flip": true
+     }
+    ],
+    "lines": [
+     {
+      "text": "The story starts here, at the Dutch headquarters on Java, where a company of merchants is turning into a ruler."
+     },
+     {
+      "text": "Over the harbor a rift tears open, and the heroes tumble out onto the shore.",
+      "do": [
+       {
+        "at": 0,
+        "do": "flash",
+        "color": 13220095
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "outro": [
+   {
+    "bg": "harbor",
+    "time": "dusk",
+    "title": "A European global order",
+    "sub": "On the eve of 1914",
+    "cam": {
+     "from": [
+      240,
+      110,
+      1.3
+     ],
+     "to": [
+      240,
+      104,
+      1.0
+     ],
+     "dur": 9000
+    },
+    "actors": [
+     {
+      "sprite": "c18_hawelder",
+      "x": 215,
+      "id": "elder"
+     },
+     {
+      "sprite": "c18_youngclerk",
+      "x": 275,
+      "id": "clerk",
+      "flip": true
+     }
+    ],
+    "lines": [
+     {
+      "text": "By the end of the 1800s the industrial powers had colonized most of Asia and Africa. No culture was left untouched."
+     },
+     {
+      "text": "But the schools and reforms of the colonizers also raised new leaders, who would one day turn those lessons against colonial rule."
+     }
+    ]
+   },
+   {
+    "bg": "seanight",
+    "time": "night",
+    "weather": "stars",
+    "cam": {
+     "from": [
+      240,
+      100,
+      1.1
+     ],
+     "to": [
+      240,
+      90,
+      1.25
+     ],
+     "dur": 4000
+    },
+    "props": [
+     {
+      "kind": "rift",
+      "x": 240,
+      "id": "rift",
+      "y": 82,
+      "open": true
+     }
+    ],
+    "actors": [
+     {
+      "sprite": "hero_knight",
+      "x": 150,
+      "hidden": false
+     },
+     {
+      "sprite": "hero_archer",
+      "x": 210,
+      "hidden": false
+     },
+     {
+      "sprite": "hero_mage",
+      "x": 270,
+      "hidden": false,
+      "flip": true
+     },
+     {
+      "sprite": "hero_healer",
+      "x": 330,
+      "hidden": false,
+      "flip": true
+     }
+    ],
+    "beats": [
+     {
+      "at": 900,
+      "do": "hop",
+      "who": "hero*"
+     },
+     {
+      "at": 1300,
+      "do": "rift",
+      "prop": "rift",
+      "close": true
+     },
+     {
+      "at": 2400,
+      "do": "flash",
+      "color": 13220095
+     }
+    ],
+    "lines": [
+     {
+      "text": "The rift closes over Honolulu harbor. The steamships sail on without you."
+     }
+    ]
+   }
+  ]
+ },
+ "world": {
+  "name": "Industrialization and Imperialism",
+  "start": "batavia",
+  "shardsNeeded": 18,
+  "zoom": 1.5,
+  "music": "ocean",
+  "gateAt": "Honolulu",
+  "module": "chapters/ch18/mod.js",
+  "intro": "Find 18 time shards to open the rift. Start with the Company agent, just below you. Follow the gold arrow. Press J for your journal.",
+  "quests": [
+   {
+    "id": "java",
+    "title": "An Island by Accident",
+    "steps": [
+     {
+      "text": "Meet the Company agent",
+      "done": "c18_agent_met"
+     },
+     {
+      "text": "Hear the courtier, soldier and clerk",
+      "done": "c18_java>=3"
+     },
+     {
+      "text": "Order the mapmaker's story",
+      "done": "c18_java_played"
+     },
+     {
+      "text": "Report to the agent",
+      "done": "c18_java_won"
+     }
+    ]
+   },
+   {
+    "id": "villa",
+    "title": "Out of Little Holland",
+    "start": "c18_agent_met",
+    "steps": [
+     {
+      "text": "Meet the Dutch merchant",
+      "done": "c18_merchant_met"
+     },
+     {
+      "text": "Carry 3 chests to the villa",
+      "done": "c18_chests_done"
+     },
+     {
+      "text": "Tell the merchant",
+      "done": "c18_chests_won"
+     }
+    ]
+   },
+   {
+    "id": "plassey",
+    "title": "Won Before It Began",
+    "start": "c18_java_won",
+    "steps": [
+     {
+      "text": "Go east and meet Robert Clive",
+      "done": "c18_clive_met"
+     },
+     {
+      "text": "Hear the sepoy, spy and banker",
+      "done": "c18_plassey>=3"
+     },
+     {
+      "text": "Plan the battle with Clive",
+      "done": "c18_plan_played"
+     },
+     {
+      "text": "Hear how it ended",
+      "done": "c18_plan_won"
+     }
+    ]
+   },
+   {
+    "id": "school",
+    "title": "English Lessons",
+    "start": "c18_plan_won",
+    "steps": [
+     {
+      "text": "Go east and meet Macaulay",
+      "done": "c18_mac_met"
+     },
+     {
+      "text": "Carry 3 books to the school",
+      "done": "c18_books_done"
+     },
+     {
+      "text": "Tell Macaulay",
+      "done": "c18_books_won"
+     },
+     {
+      "text": "Pass the schoolmaster's lesson",
+      "done": "c18_reform_played"
+     },
+     {
+      "text": "Collect your prize",
+      "done": "c18_reform_won"
+     }
+    ]
+   },
+   {
+    "id": "rising",
+    "title": "The Great Rebellion",
+    "start": "c18_reform_won",
+    "steps": [
+     {
+      "text": "Go east and meet the rebel sepoy",
+      "done": "c18_sub_met"
+     },
+     {
+      "text": "Hear the prince, weaver and Sikh",
+      "done": "c18_rising>=3"
+     },
+     {
+      "text": "Help the court scribe",
+      "done": "c18_rising_played"
+     },
+     {
+      "text": "Talk to the scribe again",
+      "done": "c18_rising_won"
+     }
+    ]
+   },
+   {
+    "id": "veld",
+    "title": "Three Peoples, One Land",
+    "start": "c18_rising_won",
+    "steps": [
+     {
+      "text": "Go east and meet the Zulu commander",
+      "done": "c18_zulu_met"
+     },
+     {
+      "text": "Hear the soldier, Boer and engineer",
+      "done": "c18_natal>=3"
+     },
+     {
+      "text": "Run the veld with the elder",
+      "done": "c18_veld_played"
+     },
+     {
+      "text": "Report to the commander",
+      "done": "c18_veld_won"
+     }
+    ]
+   },
+   {
+    "id": "sugar",
+    "title": "Sugar and a Kingdom",
+    "start": "c18_veld_won",
+    "steps": [
+     {
+      "text": "Go east and meet the planter",
+      "done": "c18_planter_met"
+     },
+     {
+      "text": "Carry 3 cane bundles to the mill",
+      "done": "c18_cane_done"
+     },
+     {
+      "text": "Hear the planter's secret",
+      "done": "c18_cane_won"
+     },
+     {
+      "text": "Sort the mission teacher's colonies",
+      "done": "c18_kinds_played"
+     },
+     {
+      "text": "Collect your prize",
+      "done": "c18_kinds_won"
+     }
+    ]
+   },
+   {
+    "id": "rift",
+    "title": "The Global Order",
+    "start": "c18_agent_met",
+    "steps": [
+     {
+      "text": "Collect 18 time shards",
+      "done": "shards>=18"
+     },
+     {
+      "text": "Enter the rift in Honolulu",
+      "done": "c18_never"
+     }
+    ]
+   }
+  ],
+  "areas": {
+   "batavia": {
+    "name": "Batavia, Java, 1750s",
+    "sub": "Dutch headquarters in Asia",
+    "ambient": "leaves",
+    "birds": {
+     "sprite": "gull",
+     "n": 3
+    },
+    "scrolls": [
+     "In the 1600s and 1700s the Dutch and English East India companies held monopolies on trade between their countries and the East.",
+     "After settling at Batavia in 1619, the Dutch first worked to control the spices grown on the smaller islands to the east.",
+     "Java became the core of a Dutch empire in Asia that lasted 200 years. It is the most populous island of what is now Indonesia."
+    ],
+    "exits": {
+     "p": {
+      "to": "plassey",
+      "at": "x",
+      "if": [
+       "c18_java_won"
+      ],
+      "locked": "The Company agent wants to hear what you learned first.",
+      "travel": "West across the sea, to where the English company is at work...\n\nThe rift carries you to Bengal, in India. June 1757."
+     }
+    },
+    "map": [
+     "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ",
+     "Q..........................................Q",
+     "Q._XXXXX___~~___XXXXX_..rrrrrrr..........Q.Q",
+     "Q._XXXXX___~~_*_XXXXX_..rrrrrrr............Q",
+     "Q._XXXXX___~~___XXXXX_..rrrrrrr.XXXXXXXXX..Q",
+     "Q._XXXXX___~~___XXXXX_..rrrrrrr.XXXXXXXXX..Q",
+     "Q._________==_________..rrrrrrr.XXXXXXXXX*.Q",
+     "Q._________~~_________..........XXXXXXXXX..Q",
+     "Q._________~~_________..........ggggggggg..Q",
+     "Q._____XXX_~~_________.Q....Q...ggggggggg..Q",
+     "Q._________==_________.........Qggggggggg.QQ",
+     "Q._________~~_________...........J.....J...Q",
+     "Q,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Q",
+     "Q,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
+     "Q,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
+     "Q.....................@....................Q",
+     "Q..Q..........Q............................Q",
+     "Q.......................................Q..Q",
+     "Q::::::::::::::::::::::::::::::::::::::::::Q",
+     "Q::::::Q::::::::::::::::::::::::::::Q::::::Q",
+     "Q:*:::::::Q::::::::::::::XXX:::::::::::::::Q",
+     "Q::::::::::::::::::::::::::::::::::::::::::Q",
+     "~EEEEEEEEEEEEEEEEE::::EEEEEEEEEEEEEEEEEEEEE~",
+     "~~~~~~~~~~~~~~~~~~~vvv~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~vvv~~~~~~XXXXXXXXX~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~vvv~~~~~~XXXXXXXXX~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~vvv~~~~~~XXXXXXXXX~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~XXXXXXXXX~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    ],
+    "c18": {
+     "stations": [
+      {
+       "at": [
+        36,
+        9
+       ],
+       "name": "The villa",
+       "id": "villa"
+      }
+     ],
+     "decor": [
+      [
+       "c18_canalhouse",
+       5,
+       5
+      ],
+      [
+       "c18_canalhouse",
+       18,
+       5
+      ],
+      [
+       "c18_chests",
+       8,
+       9
+      ],
+      [
+       "c18_villa",
+       36,
+       7
+      ],
+      [
+       "c18_spicebags",
+       26,
+       20
+      ],
+      [
+       "c18_ship_nl",
+       32,
+       27
+      ]
+     ],
+     "people": [
+      {
+       "name": "Company Agent",
+       "sprite": "c18_agent",
+       "talk": [
+        {
+         "lines": [
+          "Welcome to Batavia, headquarters of the Dutch East India Company in Asia since 1619.",
+          "The directors at home want profits, not an empire. Wars cost money. Ruling land costs even more.",
+          "And yet here we are, masters of Java. Three people here can tell you how that happened. Go and hear them."
+         ],
+         "if": [
+          "!c18_agent_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_agent_met"
+          ],
+          "note": "The directors of the Dutch and English East India companies wanted profits, not territory. Wars and direct rule both cut deeply into the gains of trade."
+         }
+        },
+        {
+         "lines": [
+          "You have heard all three. The mapmaker in the old town keeps the whole story. Help him put it in order."
+         ],
+         "if": [
+          "c18_java>=3",
+          "!c18_java_played"
+         ],
+         "mark": true
+        },
+        {
+         "lines": [
+          "So now you know. We never planned an empire. We just kept being paid in land.",
+          "Take this. It fell out of the sky the day you arrived, and the directors would only ask me to tax it."
+         ],
+         "if": [
+          "c18_java_played",
+          "!c18_java_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_java_won"
+          ],
+          "shards": 1,
+          "note": "From the mid-1700s European powers built land empires in Asia. One of the first was pieced together by the Dutch on Java, starting from Batavia."
+         }
+        },
+        {
+         "lines": [
+          "A courtier, a soldier and a clerk. Hear all three."
+         ],
+         "if": [
+          "c18_agent_met"
+         ]
+        },
+        {
+         "lines": [
+          "The English company is doing the same thing in India. Follow the road east and you will see."
+         ]
+        }
+       ],
+       "id": "agent",
+       "at": [
+        24,
+        16
+       ]
+      },
+      {
+       "name": "Mataram Courtier",
+       "sprite": "c18_envoy",
+       "talk": [
+        {
+         "lines": [
+          "The sultans of Mataram once ruled most of Java. In those days the Dutch were our vassals and paid us tribute.",
+          "Then our princes fought over the throne. Each time, the Dutch backed one side and took land as their price."
+         ],
+         "if": [
+          "c18_agent_met",
+          "!c18_seen_envoy"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_seen_envoy"
+          ],
+          "add": {
+           "c18_java": 1
+          },
+          "note": "In the 1670s the Dutch began to take sides in the succession wars of Mataram. Each time, the winner paid them in territory."
+         }
+        },
+        {
+         "lines": [
+          "Every quarrel over the throne cost us more land. We did that to ourselves, a little."
+         ]
+        }
+       ],
+       "id": "envoy",
+       "at": [
+        30,
+        13
+       ]
+      },
+      {
+       "name": "Company Soldier",
+       "sprite": "c18_islander",
+       "talk": [
+        {
+         "lines": [
+          "I come from the islands to the east. Most of the Company's soldiers do. Our commanders are Dutch.",
+          "It is our order and discipline that win, even more than our guns. Every prince wants us on his side."
+         ],
+         "if": [
+          "c18_agent_met",
+          "!c18_seen_soldier"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_seen_soldier"
+          ],
+          "add": {
+           "c18_java": 1
+          },
+          "note": "Dutch armies were made up mainly of troops recruited from the islands of the eastern Indonesian archipelago, led by Dutch commanders."
+         }
+        },
+        {
+         "lines": [
+          "March, drill, march again. The pay is steady, at least."
+         ]
+        }
+       ],
+       "id": "soldier",
+       "at": [
+        16,
+        19
+       ]
+      },
+      {
+       "name": "Letter Clerk",
+       "sprite": "c18_clerk",
+       "talk": [
+        {
+         "lines": [
+          "A letter home takes months. The answer takes many months more. There is no faster way.",
+          "So our commanders do as they see fit. They can take a whole kingdom before the directors hear the army has moved."
+         ],
+         "if": [
+          "c18_agent_met",
+          "!c18_seen_clerk"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_seen_clerk"
+          ],
+          "add": {
+           "c18_java": 1
+          },
+          "note": "Before the telegraph, company directors had little control over the men on the spot, who could conquer whole provinces before home officials even knew."
+         }
+        },
+        {
+         "lines": [
+          "I am still waiting for an answer to a letter from last year."
+         ]
+        }
+       ],
+       "id": "clerk",
+       "at": [
+        15,
+        9
+       ]
+      },
+      {
+       "name": "Company Mapmaker",
+       "sprite": "c18_mapmaker",
+       "talk": [
+        {
+         "lines": [
+          "Every few years I paint more of this island in our colors. I can hardly keep up.",
+          "Help me set the story straight. What happened first, and what came after?"
+         ],
+         "if": [
+          "c18_java>=3",
+          "!c18_java_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:java"
+         }
+        },
+        {
+         "lines": [
+          "Hear the courtier, the soldier and the clerk first. Then my maps will make sense."
+         ],
+         "if": [
+          "c18_agent_met"
+         ]
+        },
+        {
+         "lines": [
+          "Neatly done. Go and tell the agent what you worked out."
+         ],
+         "if": [
+          "c18_java_played",
+          "!c18_java_won"
+         ]
+        },
+        {
+         "lines": [
+          "Batavia sits on the northwest coast. Java has more people than any island around it."
+         ]
+        }
+       ],
+       "id": "mapmaker",
+       "at": [
+        20,
+        8
+       ]
+      },
+      {
+       "name": "Dutch Merchant",
+       "sprite": "c18_merchant",
+       "talk": [
+        {
+         "lines": [
+          "We built a little Holland here. Tall houses packed side by side along canals, just like Amsterdam.",
+          "It was a mistake. Half my street is sick with fevers, and nobody can say why.",
+          "I am moving to a villa outside town. The porter has my three chests. Carry them east to the villa for me?"
+         ],
+         "if": [
+          "!c18_merchant_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_merchant_met"
+          ],
+          "note": "At Batavia the Dutch first built tall, close-packed houses on canals. The canals bred insects and microbes that carried malaria, dysentery and typhoid."
+         }
+        },
+        {
+         "lines": [
+          "All three chests at the villa. Thank you. A low house, long porches and a big roof to keep off the sun.",
+          "Open rooms catch the breeze. I may even live to enjoy it. Here, I found this in the garden."
+         ],
+         "if": [
+          "c18_chests_done",
+          "!c18_chests_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_chests_won"
+          ],
+          "shards": 1,
+          "note": "By the late 1600s rich merchants and officials had moved to villas in the suburbs: low, sprawling houses with open spaces, long porches and overhanging roofs."
+         }
+        },
+        {
+         "lines": [
+          "Three chests, from the porter here to the villa in the east."
+         ],
+         "if": [
+          "c18_merchant_met",
+          "!c18_chests_done"
+         ]
+        },
+        {
+         "lines": [
+          "I wear a sarong at home now, like a Javanese noble. Far better than wool in this heat."
+         ]
+        }
+       ],
+       "id": "merchant",
+       "at": [
+        5,
+        7
+       ]
+      },
+      {
+       "name": "Porter",
+       "sprite": "c18_porter",
+       "talk": [
+        {
+         "lines": [
+          "For the villa? Here, take a chest. It is heavier than it looks."
+         ],
+         "if": [
+          "c18_merchant_met",
+          "!c18_chests_done",
+          "!c18_carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:chest"
+         }
+        },
+        {
+         "lines": [
+          "One at a time. Take that one east first."
+         ],
+         "if": [
+          "c18_merchant_met",
+          "!c18_chests_done",
+          "c18_carrying"
+         ]
+        },
+        {
+         "lines": [
+          "The Dutch work hard in the cool of the morning. Then a long lunch and a nap. Then back to the office until evening."
+         ]
+        }
+       ],
+       "id": "porter",
+       "at": [
+        6,
+        10
+       ]
+      },
+      {
+       "name": "Merchant's Wife",
+       "sprite": "c18_wife",
+       "talk": [
+        {
+         "lines": [
+          "I am Javanese, and my husband is Dutch. Nobody here finds that odd. Nearly all the Europeans who come are men.",
+          "He eats our food and has learned to love it. That is one taste the Dutch will never lose."
+         ],
+         "if": [
+          "!c18_wife_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_wife_met"
+          ],
+          "note": "Before the mid-1800s most Europeans in Asia were men. Marriages between European traders or officers and Asian women were widely accepted, especially in Java."
+         }
+        },
+        {
+         "lines": [
+          "Mind the roses. I planted those myself."
+         ]
+        }
+       ],
+       "id": "wife",
+       "at": [
+        39,
+        9
+       ]
+      },
+      {
+       "name": "Javanese Noble",
+       "sprite": "c18_noble",
+       "talk": [
+        {
+         "lines": [
+          "The Dutch sit at the very top now. But below them, our old ruling families still run things day to day.",
+          "At the highest level, each local ruler is paired with an agent of the Dutch."
+         ],
+         "if": [
+          "!c18_noble_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_noble_met"
+          ],
+          "note": "At first the Dutch and British left local societies much as they found them. Europeans formed a new class on top, and old ruling families kept the day-to-day administration."
+         }
+        },
+        {
+         "lines": [
+          "Do you know the words for these times? Answer me, and I have something for you."
+         ],
+         "if": [
+          "c18_noble_met",
+          "!c18_noble_quiz"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "vocab",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Good. This was caught in the roof of my hall. Take it."
+           ],
+           "do": {
+            "set": [
+             "c18_noble_quiz"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Not quite. Listen to people a while longer and come back."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "They changed who is on top. The rest of our society they have left much as it was."
+         ]
+        }
+       ],
+       "id": "noble",
+       "at": [
+        26,
+        8
+       ]
+      },
+      {
+       "name": "Royal Messenger",
+       "sprite": "c18_messenger",
+       "talk": [
+        {
+         "lines": [
+          "News from the south! Sultan Mangkubumi tried to put Mataram back in charge of the Dutch. He failed.",
+          "The Dutch have ordered the kingdom split up. The whole island answers to them now."
+         ],
+         "if": [
+          "!c18_messenger_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_messenger_met"
+          ],
+          "note": "In the 1750s Sultan Mangkubumi tried and failed to restore Mataram's control over the Dutch. The Dutch-dictated division of the kingdom meant they controlled all of Java."
+         }
+        },
+        {
+         "lines": [
+          "I have run all the way. Let me catch my breath."
+         ]
+        }
+       ],
+       "id": "messenger",
+       "at": [
+        36,
+        14
+       ]
+      }
+     ]
+    }
+   },
+   "plassey": {
+    "name": "Plassey, Bengal, 1757",
+    "sub": "Two camps before a battle",
+    "ambient": "dust",
+    "birds": {
+     "sprite": "pigeon",
+     "n": 3
+    },
+    "scrolls": [
+     "Of the five great wars Britain and France fought in the 1700s, Britain lost only the American Revolutionary War of 1775 to 1783.",
+     "Indian princes saw the British as allies to use against their rivals. As in Java, the European pawns became rivals and then masters.",
+     "Plassey is often pictured as a few brave Europeans beating a horde. In truth it was over before it began."
+    ],
+    "exits": {
+     "x": {
+      "to": "batavia",
+      "at": "p",
+      "travel": "Back to Java...\n\nBatavia, the 1750s."
+     },
+     "p": {
+      "to": "calcutta",
+      "at": "x",
+      "if": [
+       "c18_plan_won"
+      ],
+      "locked": "Clive has not finished with you yet.",
+      "travel": "Onward through Bengal, and on through the years...\n\nCalcutta, the 1830s. The Company now rules much of India."
+     }
+    },
+    "map": [
+     "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ",
+     "Q..........................................Q",
+     "Q.*......................................*.Q",
+     "Q...............ddddddddd..................Q",
+     "Q........t......dBddddddd..Q..XXXXXXXXX..Q.Q",
+     "Q....t.......Z..ddddddddd.....XXXXXXXXX....Q",
+     "Q...............dddddQddd.....XXXXXXXXX....Q",
+     "Q......Z........ddddddddd.....XXXXXXXXX....Q",
+     "Q..........t....ddddddddd......aaaaaaa.....Q",
+     "Q...t...........dddddddBd....\".aaaaaaa.\"...Q",
+     "Q............XXXdddddddddXXX...aaaaaaa.....Q",
+     "Q..........................................Q",
+     "Q..........................................Q",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
+     "Q..........................................Q",
+     "Q..........................................Q",
+     "Q..Q.............dddddddddd................Q",
+     "Q............XXX.ddddddddBd......\"......t..Q",
+     "Q................dddQdddddd...t............Q",
+     "Q....XXXXXXX.....dddddddddd................Q",
+     "Q....XXXXXXX.....dddddddQdd.........t......Q",
+     "Q....XXXXXXX.....dBdddddddd................Q",
+     "Q................dddddddddd................Q",
+     "Q................ddQddddddd..............Q.Q",
+     "Q................dddddddddd................Q",
+     "Q.Q..........Q.............................Q",
+     "Q.....................*....Q...............Q",
+     "Q..........................................Q",
+     "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ"
+    ],
+    "c18": {
+     "decor": [
+      [
+       "c18_cannon",
+       14,
+       10
+      ],
+      [
+       "c18_cannon",
+       14,
+       18
+      ],
+      [
+       "c18_bankhouse",
+       8,
+       22
+      ],
+      [
+       "c18_pavilion",
+       34,
+       7
+      ],
+      [
+       "c18_cannon",
+       26,
+       10
+      ]
+     ],
+     "people": [
+      {
+       "name": "Robert Clive",
+       "sprite": "c18_clive",
+       "talk": [
+        {
+         "lines": [
+          "Robert Clive, of the British East India Company. I beat the French and their friends in the south, near Madras.",
+          "Now the prize is Bengal, rich and crowded. Its nawab, Siraj ud-daula, has nearly 50,000 men. I have fewer than 3,000.",
+          "A battle is won before it starts. Walk my camp. Talk to a sepoy, my spy and a banker. Then we plan."
+         ],
+         "if": [
+          "!c18_clive_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_clive_met"
+          ],
+          "note": "The first British victories over the French and Indian princes came near Madras in the late 1740s. Britain's rise as a land power in Asia hinged on Bengal."
+         }
+        },
+        {
+         "lines": [
+          "You have seen how it works. Now sit down and plan the day with me."
+         ],
+         "if": [
+          "c18_plassey>=3",
+          "!c18_plan_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:plan"
+         }
+        },
+        {
+         "lines": [
+          "June 23, 1757. His allies changed sides, or stood still on his flanks. My guns did the rest.",
+          "Bengal and Bihar are ours to run. Here, a keepsake from the field."
+         ],
+         "if": [
+          "c18_plan_played",
+          "!c18_plan_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_plan_won"
+          ],
+          "shards": 1,
+          "note": "At Plassey in 1757 fewer than 3,000 British troops and sepoys beat an army of nearly 50,000. The British soon took over the direct rule of the Bengal-Bihar region."
+         }
+        },
+        {
+         "lines": [
+          "A sepoy, my spy and a banker. Hear all three, then come back."
+         ],
+         "if": [
+          "c18_clive_met"
+         ]
+        },
+        {
+         "lines": [
+          "They will call it a victory of the brave few. Between us, it was paid for in advance."
+         ]
+        }
+       ],
+       "id": "clive",
+       "at": [
+        8,
+        11
+       ]
+      },
+      {
+       "name": "Sepoy",
+       "sprite": "c18_sepoy",
+       "talk": [
+        {
+         "lines": [
+          "I am a sepoy, an Indian soldier of the Company. British officers, British drill, British uniform.",
+          "The French thought of it first. The British copied them. The pay is good, and it comes on time."
+         ],
+         "if": [
+          "c18_clive_met",
+          "!c18_seen_sepoy"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_seen_sepoy"
+          ],
+          "add": {
+           "c18_plassey": 1
+          },
+          "note": "Sepoys were Indian troops recruited by the British, a practice pioneered by the French. Commanded by European officers, they became a mainstay of colonial armies."
+         }
+        },
+        {
+         "lines": [
+          "Better weapons and brighter uniforms than most princes can offer. So here I am."
+         ]
+        }
+       ],
+       "id": "sepoy",
+       "at": [
+        12,
+        16
+       ]
+      },
+      {
+       "name": "Clive's Spy",
+       "sprite": "c18_spy",
+       "talk": [
+        {
+         "lines": [
+          "For months I have told Clive about every split in the nawab's camp. He pays very well.",
+          "The nawab's own best spy works for us too. To be fair, the nawab bribed our main spy first."
+         ],
+         "if": [
+          "c18_clive_met",
+          "!c18_seen_spy"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_seen_spy"
+          ],
+          "add": {
+           "c18_plassey": 1
+          },
+          "note": "Clive's well-paid Indian spies gave him detailed reports of the divisions in the nawab's ranks. Even the nawab's leading spy was on Clive's payroll."
+         }
+        },
+        {
+         "lines": [
+          "You never saw me. I was never here."
+         ]
+        }
+       ],
+       "id": "spy",
+       "at": [
+        17,
+        11
+       ]
+      },
+      {
+       "name": "Hindu Banker",
+       "sprite": "c18_banker",
+       "talk": [
+        {
+         "lines": [
+          "The nawab owes us money, and more than once he has seized our treasure.",
+          "So we are paying for Clive's army. His men get their wages. The nawab's men do not."
+         ],
+         "if": [
+          "c18_clive_met",
+          "!c18_seen_banker"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_seen_banker"
+          ],
+          "add": {
+           "c18_plassey": 1
+          },
+          "note": "Hindu bankers, angry at the Muslim nawab over unpaid debts and confiscated treasure, gave Clive the money to pay his troops and buy off the nawab's allies."
+         }
+        },
+        {
+         "lines": [
+          "A loan to Clive is the best revenge I can afford."
+         ]
+        }
+       ],
+       "id": "banker",
+       "at": [
+        9,
+        24
+       ]
+      },
+      {
+       "name": "Siraj ud-daula",
+       "sprite": "c18_nawab",
+       "talk": [
+        {
+         "lines": [
+          "I am Siraj ud-daula, nawab of Bengal. I am not nervous. Who told you I was nervous?",
+          "If these British win, they will not stop at trade. They will take the whole kingdom. I am sure of it."
+         ],
+         "if": [
+          "!c18_nawab_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_nawab_met"
+          ],
+          "note": "Siraj ud-daula, the teenage nawab or ruler of Bengal, faced Clive at Plassey. As he had expected, the British victors soon took over his kingdom."
+         }
+        },
+        {
+         "lines": [
+          "My generals are loyal. All of them. Probably."
+         ]
+        }
+       ],
+       "id": "nawab",
+       "at": [
+        34,
+        9
+       ]
+      },
+      {
+       "name": "The Nawab's General",
+       "sprite": "c18_general",
+       "talk": [
+        {
+         "lines": [
+          "Loyal? Me? Completely. I command much of this army and I would never dream of holding it back.",
+          "...Out of interest, how much did you say Clive was offering?"
+         ],
+         "if": [
+          "!c18_general_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_general_met"
+          ],
+          "note": "Clive bought off the nawab's chief general and several key allies. On the day, they defected to the British or stayed still on the flanks."
+         }
+        },
+        {
+         "lines": [
+          "I shall watch the battle very carefully. From over here."
+         ]
+        }
+       ],
+       "id": "general",
+       "at": [
+        37,
+        12
+       ]
+      },
+      {
+       "name": "French Officer",
+       "sprite": "c18_french",
+       "talk": [
+        {
+         "lines": [
+          "We French command some of the nawab's troops today. France and Britain take opposite sides in five great wars this century.",
+          "In Europe, in the Caribbean, in North America and on these coasts. It is one fight, all around the world."
+         ],
+         "if": [
+          "!c18_french_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_french_met"
+          ],
+          "note": "The rise of the British Raj owed much to the global rivalry of Britain and France, who fought in Europe, the Caribbean, North America and the Indian Ocean."
+         }
+        },
+        {
+         "lines": [
+          "You look clever. Tell me what led to what, and I will part with a little treasure."
+         ],
+         "if": [
+          "c18_french_met",
+          "!c18_french_quiz"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "cause",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Correct, I regret to say. Here."
+           ],
+           "do": {
+            "set": [
+             "c18_french_quiz"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "No. Think again and come back."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "If Clive wins here, he beats France as well as Bengal."
+         ]
+        }
+       ],
+       "id": "french",
+       "at": [
+        28,
+        11
+       ]
+      }
+     ]
+    }
+   },
+   "calcutta": {
+    "name": "Calcutta, 1830s",
+    "sub": "Capital of a British Presidency",
+    "ambient": "petals",
+    "birds": {
+     "sprite": "pigeon",
+     "n": 3
+    },
+    "scrolls": [
+     "With no sense yet of an Indian nation, Muslim and Hindu rulers could not unite. Their old grudges ran deeper than the new threat.",
+     "India became the pivot of Britain's empire. In the mid-1800s Indian soldiers were sent against the Chinese and Afghans and to conquer Burma and Malaya.",
+     "When brahmans called widow burning their custom, the official Charles Napier replied that his nation's custom was to hang men who burned women alive."
+    ],
+    "exits": {
+     "x": {
+      "to": "plassey",
+      "at": "p",
+      "travel": "Back through the years...\n\nPlassey, 1757."
+     },
+     "p": {
+      "to": "delhi",
+      "at": "x",
+      "if": [
+       "c18_reform_won"
+      ],
+      "locked": "The schoolmaster is still waiting for you.",
+      "travel": "Inland, to the heartlands of north India...\n\nDelhi, the old Mughal capital. Summer 1857."
+     }
+    },
+    "map": [
+     "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+     "C__________________________________________C",
+     "C_*__________C__XXXXXXXXXXXXX__C_________*_C",
+     "C_______________XXXXXXXXXXXXX_____XXXXXXX__C",
+     "C___XXXXXXX_____XXXXXXXXXXXXX_____XXXXXXX__C",
+     "C___XXXXXXX_____XXXXXXXXXXXXX_____XXXXXXX__C",
+     "C___XXXXXXX_____XXXXXXXXXXXXX______________C",
+     "C___XXXXXXX________________________________C",
+     "C________________ggg_____ggg______XXXXX__C_C",
+     "C________________ggg__F__ggg______XXXXX____C",
+     "C_C_____________J___________J_____XXXXX____C",
+     "C_________________________________XXXXX____C",
+     "C__________________________________________C",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
+     "C..........................................C",
+     "C.rrrrrrrrr..Q................Q.........Q..C",
+     "C.rrrrrrrrr................................C",
+     "C.rrrrrrrrr.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,.C",
+     "C.rrrrrrrrr.,,,,,,,,,,,,,,,,,,,,,,,,Q,,,,,.C",
+     "C.WWWWWWWWW.,,,Q,,,,,,,,XXX,,,,,,,,,,,,,,*.C",
+     "C...........,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,.C",
+     "~EEEEEEEEEEEEEEEEE,,,,EEEEEEEEEEEEEEEEEEEEE~",
+     "~~~~~~~~~~~~~~~~~~~vvv~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~vvv~~~~~~XXXXXXXXX~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~vvv~~~~~~XXXXXXXXX~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~vvv~~~~~~XXXXXXXXX~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~XXXXXXXXX~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    ],
+    "c18": {
+     "stations": [
+      {
+       "at": [
+        7,
+        9
+       ],
+       "name": "The school",
+       "id": "school"
+      }
+     ],
+     "decor": [
+      [
+       "c18_govhouse",
+       22,
+       6
+      ],
+      [
+       "c18_school",
+       7,
+       7
+      ],
+      [
+       "c18_bungalow",
+       37,
+       5
+      ],
+      [
+       "c18_chapel",
+       36,
+       11
+      ],
+      [
+       "c18_bookcrate",
+       25,
+       20
+      ],
+      [
+       "c18_ship_uk",
+       32,
+       27
+      ]
+     ],
+     "people": [
+      {
+       "name": "Thomas Macaulay",
+       "sprite": "c18_macaulay",
+       "talk": [
+        {
+         "lines": [
+          "Thomas Babington Macaulay. I say one shelf of an English gentleman's library is worth all the writings of Asia.",
+          "So the children of India's leading families shall be taught in English. Our books, our manners, our science.",
+          "My books are on the dock. Carry three of them to the new school in the west of town."
+         ],
+         "if": [
+          "!c18_mac_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_mac_met"
+          ],
+          "note": "In the 1830s Macaulay declared one shelf of an English library worth all the writings of Asia. Reformers pushed English-language education for the children of the Indian elite."
+         }
+        },
+        {
+         "lines": [
+          "Three books on the school shelf. A start. In 1835 English schooling won official support.",
+          "English is now the language of the law courts too. Here, this was pressed between two pages."
+         ],
+         "if": [
+          "c18_books_done",
+          "!c18_books_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_books_won"
+          ],
+          "shards": 1,
+          "note": "In 1835 the British decided to support English education in India, and English became the language of Indian law courts."
+         }
+        },
+        {
+         "lines": [
+          "Three books, from the dock in the south to the school in the west."
+         ],
+         "if": [
+          "c18_mac_met",
+          "!c18_books_done"
+         ]
+        },
+        {
+         "lines": [
+          "We hope to turn out English gentlemen who happen to be Indian. They will teach the rest."
+         ]
+        }
+       ],
+       "id": "macaulay",
+       "at": [
+        22,
+        11
+       ]
+      },
+      {
+       "name": "Dock Porter",
+       "sprite": "c18_docker",
+       "talk": [
+        {
+         "lines": [
+          "Mister Macaulay's books? Take one. Do not drop it in the river, he counts them."
+         ],
+         "if": [
+          "c18_mac_met",
+          "!c18_books_done",
+          "!c18_carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:book"
+         }
+        },
+        {
+         "lines": [
+          "You have one already. The school is north and west of here."
+         ],
+         "if": [
+          "c18_mac_met",
+          "!c18_books_done",
+          "c18_carrying"
+         ]
+        },
+        {
+         "lines": [
+          "Indian ports like this one keep Britain's navy going east of the Cape of Good Hope."
+         ]
+        }
+       ],
+       "id": "docker",
+       "at": [
+        23,
+        19
+       ]
+      },
+      {
+       "name": "Schoolmaster",
+       "sprite": "c18_teacher",
+       "talk": [
+        {
+         "lines": [
+          "Ah, the books. Now, class! Who rules here, and who is who? Match each name to what it was."
+         ],
+         "if": [
+          "c18_books_won",
+          "!c18_reform_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:reform"
+         }
+        },
+        {
+         "lines": [
+          "Full marks. You may take this from my desk. I confiscated it from the sky."
+         ],
+         "if": [
+          "c18_reform_played",
+          "!c18_reform_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_reform_won"
+          ],
+          "shards": 1,
+          "note": "Western-language schools gave the sons of leading families a common language and shared ideas. Within a generation they had created a new middle class in the colonies."
+         }
+        },
+        {
+         "lines": [
+          "No lessons without books. Help Mister Macaulay first."
+         ],
+         "if": [
+          "!c18_books_won"
+         ]
+        },
+        {
+         "lines": [
+          "Be punctual. Exercise. Read. The British say these things a great deal."
+         ]
+        }
+       ],
+       "id": "teacher",
+       "at": [
+        10,
+        10
+       ]
+      },
+      {
+       "name": "Ram Mohan Roy",
+       "sprite": "c18_roy",
+       "talk": [
+        {
+         "lines": [
+          "I am Ram Mohan Roy. I have studied the learning of the West, and I work with the British to end sati.",
+          "Sati is the burning of a Hindu widow on her husband's funeral pyre. In this decade it is being outlawed."
+         ],
+         "if": [
+          "!c18_roy_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_roy_met"
+          ],
+          "note": "Sati, the ritual burning of Hindu widows on the funeral pyres of their husbands, was outlawed by the British in the 1830s with the support of Indian leaders such as Ram Mohan Roy."
+         }
+        },
+        {
+         "lines": [
+          "Do you know the words of this new age? Show me, and I will share something bright."
+         ],
+         "if": [
+          "c18_roy_met",
+          "!c18_roy_quiz"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "vocab",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Well said. Take this, with my thanks."
+           ],
+           "do": {
+            "set": [
+             "c18_roy_quiz"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Not yet. Keep learning, then ask me again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "A custom is not right just because it is old."
+         ]
+        }
+       ],
+       "id": "roy",
+       "at": [
+        14,
+        11
+       ]
+      },
+      {
+       "name": "Old Company Clerk",
+       "sprite": "c18_oldclerk",
+       "talk": [
+        {
+         "lines": [
+          "In my grandfather's day, Company men came out for a few years to get rich. At home they were called nabobs.",
+          "They cheated the Company and squeezed the peasants and weavers. Then came the Bengal famine of 1770. As many as one in three died."
+         ],
+         "if": [
+          "!c18_oldclerk_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_oldclerk_met"
+          ],
+          "note": "Nabobs were Company men who went briefly to India to make fortunes through graft. After the Bengal famine of 1770 Parliament made the Company answer to the British government."
+         }
+        },
+        {
+         "lines": [
+          "English novelists made fun of the nabobs. They had money, but no manners."
+         ]
+        }
+       ],
+       "id": "oldclerk",
+       "at": [
+        31,
+        11
+       ]
+      },
+      {
+       "name": "Company Judge",
+       "sprite": "c18_judge",
+       "talk": [
+        {
+         "lines": [
+          "Lord Cornwallis cleaned this Company up in the 1790s. Yes, the same Cornwallis who surrendered at Yorktown.",
+          "He tidied the courts and cut the power of local British officials. He did not trust Indians, so he kept them out of high posts."
+         ],
+         "if": [
+          "!c18_judge_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_judge_met"
+          ],
+          "note": "In the 1790s Lord Charles Cornwallis checked corruption by cleaning up the courts and reducing the power of local British administrators. He also limited the part Indians played in government."
+         }
+        },
+        {
+         "lines": [
+          "Order in my court. And in the street outside it, please."
+         ]
+        }
+       ],
+       "id": "judge",
+       "at": [
+        30,
+        6
+       ]
+      },
+      {
+       "name": "Evangelical Missionary",
+       "sprite": "c18_missionary",
+       "talk": [
+        {
+         "lines": [
+          "For years the Company would not let us preach here at all. It was afraid of offending Hindus and Muslims.",
+          "We Evangelicals led the fight against the slave trade. Now we want reform in India as well."
+         ],
+         "if": [
+          "!c18_missionary_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_missionary_met"
+          ],
+          "note": "For fear of offending Hindus and Muslims, the British kept Christian missionaries out of their Indian territories until the second decade of the 1800s."
+         }
+        },
+        {
+         "lines": [
+          "Schools first, I say. Everything else follows schools."
+         ]
+        }
+       ],
+       "id": "missionary",
+       "at": [
+        39,
+        12
+       ]
+      },
+      {
+       "name": "Utilitarian Thinker",
+       "sprite": "c18_thinker",
+       "talk": [
+        {
+         "lines": [
+          "I follow Jeremy Bentham and James Mill. We hold that every society should be run by the same sound principles.",
+          "We also think British ways are the most advanced. So we want British schools, laws and machines here. Modest, we are not."
+         ],
+         "if": [
+          "!c18_thinker_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_thinker_met"
+          ],
+          "note": "Utilitarian thinkers such as Jeremy Bentham and James Mill believed British society was more advanced and pushed for British institutions, education and technology in India."
+         }
+        },
+        {
+         "lines": [
+          "Railways! Telegraph lines! I can hardly wait."
+         ]
+        }
+       ],
+       "id": "thinker",
+       "at": [
+        13,
+        6
+       ]
+      },
+      {
+       "name": "Company Resident",
+       "sprite": "c18_resident",
+       "talk": [
+        {
+         "lines": [
+          "From Madras, Bombay and Calcutta we rule three Presidencies directly. They hold most of our own territory.",
+          "Elsewhere, Indian princes keep their thrones in the Princely States. Men like me sit at their courts and keep an eye on them."
+         ],
+         "if": [
+          "!c18_resident_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_resident_met"
+          ],
+          "note": "Madras, Bombay and Calcutta were the capitals of the three Presidencies the British ruled directly. In the Princely States, allied rulers kept their thrones under the eye of British agents."
+         }
+        },
+        {
+         "lines": [
+          "Where does each thing belong? Tell me, and I will find you a reward."
+         ],
+         "if": [
+          "c18_resident_met",
+          "!c18_resident_quiz"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "region",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Quite right. This was in the diplomatic bag."
+           ],
+           "do": {
+            "set": [
+             "c18_resident_quiz"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Wrong, I am afraid. Look around and try again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "A prince may do as he likes. As long as it is what we like."
+         ]
+        }
+       ],
+       "id": "resident",
+       "at": [
+        40,
+        9
+       ]
+      },
+      {
+       "name": "Land Surveyor",
+       "sprite": "c18_surveyor",
+       "talk": [
+        {
+         "lines": [
+          "We are measuring every field in India and writing it in a register. Even the forests are set aside for what we call scientific management.",
+          "More and more, what grows here is sold on a world market that Europe runs."
+         ],
+         "if": [
+          "!c18_surveyor_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_surveyor_met"
+          ],
+          "note": "The British measured and registered India's crop lands, set aside its forests for management, and drew its people into the European-dominated global market economy."
+         }
+        },
+        {
+         "lines": [
+          "Hold the end of this chain, would you? No? Fair enough."
+         ]
+        }
+       ],
+       "id": "surveyor",
+       "at": [
+        6,
+        15
+       ]
+      }
+     ]
+    }
+   },
+   "delhi": {
+    "name": "Delhi, 1857",
+    "sub": "The Great Rebellion",
+    "ambient": "dust",
+    "birds": {
+     "sprite": "pigeon",
+     "n": 2
+    },
+    "scrolls": [
+     "By the end of 1857 the risings were crushed, often brutally. British women and children were killed at Cawnpore, and sepoy leaders were blown from cannon.",
+     "After the rebellion the British cut back their efforts to reshape Indian society. In 1858 Parliament took control of India from the East India Company.",
+     "In 1885 a reform-minded nationalist movement, the Indian National Congress, was formed. Its largely nonviolent approach later became central to independence."
+    ],
+    "exits": {
+     "x": {
+      "to": "calcutta",
+      "at": "p",
+      "travel": "Back to Bengal...\n\nCalcutta, the 1830s."
+     },
+     "p": {
+      "to": "natal",
+      "at": "x",
+      "if": [
+       "c18_rising_won"
+      ],
+      "locked": "The court scribe wants your help first.",
+      "travel": "Across the Indian Ocean, as the powers race for colonies...\n\nNatal, South Africa. 1879."
+     }
+    },
+    "map": [
+     "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+     "RssssssssssssssssssssssssssssssssssssssssssR",
+     "Rs*sssssssssssssXXXXXXXXXXXXXssssssssssss*sR",
+     "RsQssssssssQssssXXXXXXXXXXXXXssssQsssssssQsR",
+     "RsssssssssssssssXXXXXXXXXXXXXssssssssssssssR",
+     "RsssssssssssssssXXXXXXXXXXXXXssssssssssssssR",
+     "RsssssssssssssssXXXXXXXXXXXXXssssssssssssssR",
+     "RssssssssssssssssssssssssssssssssssssssssssR",
+     "RssssssssssssssssssssssssssssssssssssssssssR",
+     "RsssssssssssssssssssssssssssssssNsssNsssNssR",
+     "RssssssssssssssssssssssssssssssssssssssssssR",
+     "RssXssssssssssXsssssssssssssssXssssssssssXsR",
+     "R..........................................R",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
+     "R..........................................R",
+     "R..........................................R",
+     "R.dddddddddddddddddd.....Q...CmmmmmmmmmmC..R",
+     "R.dddddddddddddddddd.........mmmmmmmmmmmm..R",
+     "R.dddXXXXXXXXXddddZd.........mmmmmmmmmmmm..R",
+     "R.dddXXXXXXXXXdddddd.........mmmmmmmmmmmm..R",
+     "R.dddXXXXXXXXXdddddd.........mmmmllllmmmm..R",
+     "R.dddddddddddddXXXdd.........mmJmllllmJmm..R",
+     "R.dddddddddddddddddd.........mmmmllllmmmm..R",
+     "R.dddddddddddddddddd.........mmmmmmmmmmmm..R",
+     "R.ddtddddddddddtdddd.XXX.....mmmmmmmmmmmm..R",
+     "R.dddddddddddddddddd......Q..CmmmmmmmmmmC..R",
+     "R.dddddddddddddddddd.....................*.R",
+     "R..........................................R",
+     "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+    ],
+    "c18": {
+     "decor": [
+      [
+       "c18_redfort",
+       22,
+       6
+      ],
+      [
+       "c18_telegraph",
+       3,
+       11
+      ],
+      [
+       "c18_telegraph",
+       14,
+       11
+      ],
+      [
+       "c18_telegraph",
+       30,
+       11
+      ],
+      [
+       "c18_telegraph",
+       41,
+       11
+      ],
+      [
+       "c18_barracks",
+       9,
+       21
+      ],
+      [
+       "c18_riflecrates",
+       16,
+       22
+      ],
+      [
+       "c18_cannon",
+       22,
+       25
+      ]
+     ],
+     "people": [
+      {
+       "name": "Rebel Sepoy",
+       "sprite": "c18_subedar",
+       "talk": [
+        {
+         "lines": [
+          "The new Enfield rifles came with greased cartridges. The grease is cow fat and pig fat.",
+          "Cow fat pollutes a high-caste Hindu. Pig fat is hateful to a Muslim. We believe it was done on purpose. The officers deny it.",
+          "Men who refused the rifles were stripped of their uniforms and jailed. So in May we rose. Ask around. See what is happening."
+         ],
+         "if": [
+          "!c18_sub_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_sub_met"
+          ],
+          "note": "The sepoy mutinies of May 1857 were set off by new Enfield rifles whose greased cartridges held both cow and pig fat, offensive to Hindus and Muslims alike."
+         }
+        },
+        {
+         "lines": [
+          "You have heard them. The court scribe is writing it all down. See if you can tell what is true."
+         ],
+         "if": [
+          "c18_rising>=3",
+          "!c18_rising_played"
+         ],
+         "mark": true
+        },
+        {
+         "lines": [
+          "We hold Delhi today. I do not know what we will hold next year."
+         ],
+         "if": [
+          "c18_rising_played"
+         ]
+        },
+        {
+         "lines": [
+          "A prince, a weaver and a Sikh soldier. Hear what each one says."
+         ]
+        }
+       ],
+       "id": "subedar",
+       "at": [
+        10,
+        23
+       ]
+      },
+      {
+       "name": "Angry Prince",
+       "sprite": "c18_prince",
+       "talk": [
+        {
+         "lines": [
+          "The British put an advisor in my court and took my power away. Now their own sepoys have turned on them.",
+          "So I have thrown my advisor out and taken my lands back by force. It felt wonderful."
+         ],
+         "if": [
+          "c18_sub_met",
+          "!c18_seen_prince"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_seen_prince"
+          ],
+          "add": {
+           "c18_rising": 1
+          },
+          "note": "When the sepoys rebelled, disgruntled princes turned against their British advisors and forcibly took back control of their former domains."
+         }
+        },
+        {
+         "lines": [
+          "My domain is mine again. For now."
+         ]
+        }
+       ],
+       "id": "prince",
+       "at": [
+        34,
+        6
+       ]
+      },
+      {
+       "name": "Out-of-Work Weaver",
+       "sprite": "c18_weaver",
+       "talk": [
+        {
+         "lines": [
+          "I worked with my hands until the British changes took my living. In some places peasants and workers are rioting.",
+          "This is not one rising with one plan. It is many of them, all over the north. Nobody is in charge of it all."
+         ],
+         "if": [
+          "c18_sub_met",
+          "!c18_seen_weaver"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_seen_weaver"
+          ],
+          "add": {
+           "c18_rising": 1
+          },
+          "note": "The rising of 1857 was neither confined to the army nor a single nationalist war. Peasants and workers rioted too, and the separate rebellions were hardly coordinated."
+         }
+        },
+        {
+         "lines": [
+          "I would rather have my loom back than a riot."
+         ]
+        }
+       ],
+       "id": "weaver",
+       "at": [
+        37,
+        11
+       ]
+      },
+      {
+       "name": "Sikh Soldier",
+       "sprite": "c18_sikh",
+       "talk": [
+        {
+         "lines": [
+          "My regiment comes from the Panjab. We Sikhs will not join this rebellion.",
+          "With us, and fresh troops from Britain and the rest of the empire, the British will strike back from two sides."
+         ],
+         "if": [
+          "c18_sub_met",
+          "!c18_seen_sikh"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_seen_sikh"
+          ],
+          "add": {
+           "c18_rising": 1
+          },
+          "note": "Reinforcements from Britain and the empire, and above all the refusal of crack Sikh regiments in the Panjab to join, let the British crush the rebellion."
+         }
+        },
+        {
+         "lines": [
+          "The British like to recruit us Sikhs, and the Marattas, and Gurkhas from Nepal. They call us martial peoples."
+         ]
+        }
+       ],
+       "id": "sikh",
+       "at": [
+        22,
+        16
+       ]
+      },
+      {
+       "name": "Court Scribe",
+       "sprite": "c18_scribe",
+       "talk": [
+        {
+         "lines": [
+          "I write down what I see, and I see a great many rumors. Help me sort truth from nonsense.",
+          "I will show you four things at a time. Three fit. Point to the one that does not."
+         ],
+         "if": [
+          "c18_rising>=3",
+          "!c18_rising_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:rising"
+         }
+        },
+        {
+         "lines": [
+          "A clear head in a confused year. Take this. It landed on my inkpot."
+         ],
+         "if": [
+          "c18_rising_played",
+          "!c18_rising_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_rising_won"
+          ],
+          "shards": 1,
+          "note": "Within weeks of May 1857 rebel forces had captured Delhi, the Mughal capital, with its blind emperor, and bases and towns across north India."
+         }
+        },
+        {
+         "lines": [
+          "Talk to the rebel sepoy at the cantonment first. He started all this."
+         ],
+         "if": [
+          "!c18_sub_met"
+         ]
+        },
+        {
+         "lines": [
+          "Hear the prince, the weaver and the Sikh soldier. Then come and test yourself."
+         ],
+         "if": [
+          "c18_sub_met"
+         ]
+        },
+        {
+         "lines": [
+          "The British will name this a mutiny. Others will name it a war for independence. I am not sure either name fits."
+         ]
+        }
+       ],
+       "id": "scribe",
+       "at": [
+        19,
+        9
+       ]
+      },
+      {
+       "name": "British Officer",
+       "sprite": "c18_officer",
+       "talk": [
+        {
+         "lines": [
+          "For some weeks this summer we feared British rule in India would fall apart altogether.",
+          "By now our Indian soldiers outnumber our British ones nearly five to one. You can see why we worried."
+         ],
+         "if": [
+          "!c18_officer_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_officer_met"
+          ],
+          "note": "By the mid-1800s Indian soldiers in British pay outnumbered British officers and men in India by almost five to one. For several weeks in 1857 the regime seemed about to collapse."
+         }
+        },
+        {
+         "lines": [
+          "How good is your sense of time? Tell me which came first, and I will make it worth your while."
+         ],
+         "if": [
+          "c18_officer_met",
+          "!c18_officer_quiz"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "timeline",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Correct. Carry on. And carry this."
+           ],
+           "do": {
+            "set": [
+             "c18_officer_quiz"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Wrong order. Come back when you are sure."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "We are waiting for reinforcements. Loudly."
+         ]
+        }
+       ],
+       "id": "officer",
+       "at": [
+        25,
+        9
+       ]
+      },
+      {
+       "name": "The Mughal Emperor",
+       "sprite": "c18_emperor",
+       "talk": [
+        {
+         "lines": [
+          "I am the Mughal emperor. I am old, and I am blind. The rebels have taken my capital, and me along with it.",
+          "Once my family ruled a great empire. It has been breaking down for a very long time."
+         ],
+         "if": [
+          "!c18_emperor_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_emperor_met"
+          ],
+          "note": "As the Mughal Empire broke down in the late 1700s, regional princes fought over its ruins, and the British advanced inland by taking sides in their wars."
+         }
+        },
+        {
+         "lines": [
+          "I can hear the fountain, at least."
+         ]
+        }
+       ],
+       "id": "emperor",
+       "at": [
+        35,
+        19
+       ]
+      },
+      {
+       "name": "Young Clerk",
+       "sprite": "c18_youngclerk",
+       "talk": [
+        {
+         "lines": [
+          "I learned English in a Western-style school. I do the same work as a European, for much lower pay.",
+          "But from one end of India to the other, people like me now share a language. That may matter one day."
+         ],
+         "if": [
+          "!c18_youngclerk_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_youngclerk_met"
+          ],
+          "note": "Western-educated Asians and Africans earned far less than Europeans for the same work and were kept apart socially. In time this new middle class challenged colonial rule."
+         }
+        },
+        {
+         "lines": [
+          "Too modern for my grandfather, too Indian for my employer. It is an odd place to stand."
+         ]
+        }
+       ],
+       "id": "youngclerk",
+       "at": [
+        7,
+        9
+       ]
+      }
+     ]
+    }
+   },
+   "natal": {
+    "name": "Natal, South Africa, 1879",
+    "sub": "After the battle of Isandlwana",
+    "ambient": "dust",
+    "birds": {
+     "sprite": "pigeon",
+     "n": 2
+    },
+    "scrolls": [
+     "By late August 1879 the Zulu ruler Cetshwayo had surrendered and been shipped into exile at Cape Town. The Zulu kingdom fell under British control.",
+     "Gold was found in the Transvaal in 1885. The Anglo-Boer War of 1899 to 1902 ended in a British victory, won at a very high cost.",
+     "From the 1870s the industrial powers raced for colonies. Almost all of Africa south of the Sahara was divided up. Only Ethiopia stayed independent."
+    ],
+    "exits": {
+     "x": {
+      "to": "delhi",
+      "at": "p",
+      "travel": "Back across the ocean...\n\nDelhi, 1857."
+     },
+     "p": {
+      "to": "honolulu",
+      "at": "x",
+      "if": [
+       "c18_veld_won"
+      ],
+      "locked": "The Zulu commander is waiting to hear from you.",
+      "travel": "East, far out into the Pacific...\n\nHonolulu, in the kingdom of Hawaii. 1893."
+     }
+    },
+    "map": [
+     "KMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMK",
+     "KddddddddddddddddddddddddddddddddddddddddddK",
+     "Kd*..................dddddddddddddddddddd*dK",
+     "Kd........XXX........ddddddddodddddddddddddK",
+     "Kd...XXX..XXX........dKdddddddddXXXXXXXddddK",
+     "Kd...XXX.......XXX...dddddddddddXXXXXXXdZddK",
+     "Kd...................dddddddddddXXXXXXXddddK",
+     "Kd...................ddddddddddddddddddddddK",
+     "Kd.....XXX...........ddddKdddddWWWWdWWWWdddK",
+     "Kd.....XXX.......XXX.ddddddddddddddddddddddK",
+     "Kd.XXX...............ddKdddddddddddddddddddK",
+     "Kd............o......ddddddXddddddddddddXddK",
+     "KddddddddddddddddddddddddddddddddddddddddddK",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
+     "KddddddddddddddddddddddddddddddddddddddddddK",
+     "KdKddddddddddddddddddddd.............o....dK",
+     "Kdd............ddddddddd.................KdK",
+     "Kdd............ddddddddd..................dK",
+     "Kdd............ddddddKdd..................dK",
+     "Kdd.....XXXXX..ddddddddd...........t......dK",
+     "KdddddddXXXXXddddddddddd......XXX.........dK",
+     "Kdddoddddddddddddddddddd..................dK",
+     "Kddddddddddddddddddddddd...............t..dK",
+     "KdddddddddddddXXXXXddddd..................dK",
+     "KdddddddddddddXXXXXddddd.........t........dK",
+     "KddddKdddddddddddddddddd....K.............dK",
+     "Kdddddddddddddddddddoddd.................*dK",
+     "KddddddddddddddddddddddddddddddddddddddddddK",
+     "KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK"
+    ],
+    "c18": {
+     "decor": [
+      [
+       "c18_hut",
+       6,
+       5
+      ],
+      [
+       "c18_hut",
+       11,
+       4
+      ],
+      [
+       "c18_hut",
+       8,
+       9
+      ],
+      [
+       "c18_shields",
+       4,
+       10
+      ],
+      [
+       "c18_cattle",
+       16,
+       5
+      ],
+      [
+       "c18_cattle",
+       18,
+       9
+      ],
+      [
+       "c18_farmhouse",
+       35,
+       6
+      ],
+      [
+       "c18_telegraph",
+       27,
+       11
+      ],
+      [
+       "c18_telegraph",
+       40,
+       11
+      ],
+      [
+       "c18_wagon",
+       10,
+       21
+      ],
+      [
+       "c18_wagon",
+       16,
+       25
+      ],
+      [
+       "c18_cannon",
+       31,
+       21
+      ]
+     ],
+     "people": [
+      {
+       "name": "Zulu Commander",
+       "sprite": "c18_induna",
+       "talk": [
+        {
+         "lines": [
+          "On January 22 our impis struck the British camp at Isandlwana from every side. Their commander had split his army.",
+          "More than 20,000 of us, with cattle-hide shields and assegais, our short stabbing spears. In a couple of hours it was over.",
+          "But we lost far more men than they did. Go and hear how the others tell it. A soldier, a Boer and an engineer."
+         ],
+         "if": [
+          "!c18_zulu_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_zulu_met"
+          ],
+          "note": "On January 22, 1879, more than 20,000 Zulu soldiers overran a British camp at Isandlwana, killing 950 European troops and nearly 850 African irregulars."
+         }
+        },
+        {
+         "lines": [
+          "Our elder keeps the memory of this land. Run with him across the veld and show what you have learned."
+         ],
+         "if": [
+          "c18_natal>=3",
+          "!c18_veld_played"
+         ],
+         "mark": true
+        },
+        {
+         "lines": [
+          "You know who is who in this country now. That is more than the British commander did.",
+          "Take this. It shines like a spear in the morning."
+         ],
+         "if": [
+          "c18_veld_played",
+          "!c18_veld_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_veld_won"
+          ],
+          "shards": 1,
+          "note": "Isandlwana showed that well-organized resistance could beat Europeans, but it was a short-lived exception. Zulu losses were two to three times those of the British side."
+         }
+        },
+        {
+         "lines": [
+          "The British soldier, the Boer farmer and the army engineer. Hear all three."
+         ],
+         "if": [
+          "c18_zulu_met"
+         ]
+        },
+        {
+         "lines": [
+          "Shaka built this kingdom in the early 1800s. No African rival could stand against it."
+         ]
+        }
+       ],
+       "id": "induna",
+       "at": [
+        12,
+        11
+       ]
+      },
+      {
+       "name": "Zulu Elder",
+       "sprite": "c18_elder",
+       "talk": [
+        {
+         "lines": [
+          "Zulu, Boer and British. Three peoples want this land. Do you know which is which?",
+          "Run the veld with me. When I call a name, catch only what belongs to it."
+         ],
+         "if": [
+          "c18_natal>=3",
+          "!c18_veld_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:veld"
+         }
+        },
+        {
+         "lines": [
+          "Well run. Go and tell the commander."
+         ],
+         "if": [
+          "c18_veld_played",
+          "!c18_veld_won"
+         ]
+        },
+        {
+         "lines": [
+          "First the commander, then the three strangers. After that, come and run with me."
+         ],
+         "if": [
+          "!c18_veld_played"
+         ]
+        },
+        {
+         "lines": [
+          "Our impis are like the divisions of their armies. Drilled, and well led."
+         ]
+        }
+       ],
+       "id": "elder",
+       "at": [
+        13,
+        7
+       ]
+      },
+      {
+       "name": "British Soldier",
+       "sprite": "c18_redcoat",
+       "talk": [
+        {
+         "lines": [
+          "I was at Rorke's Drift. A few farm buildings, and just over a hundred of us, many already wounded.",
+          "Some 3,000 Zulus came the same day. We held. Now more troops are arriving from all over the empire to march on Ulundi."
+         ],
+         "if": [
+          "c18_zulu_met",
+          "!c18_seen_redcoat"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_seen_redcoat"
+          ],
+          "add": {
+           "c18_natal": 1
+          },
+          "note": "Hours after Isandlwana, about 3,000 Zulu warriors were cut down attacking Rorke's Drift, held by just over a hundred British soldiers. Within months a larger force advanced on Ulundi."
+         }
+        },
+        {
+         "lines": [
+          "Ulundi is the Zulu capital. They say we will be there within months."
+         ]
+        }
+       ],
+       "id": "redcoat",
+       "at": [
+        35,
+        10
+       ]
+      },
+      {
+       "name": "Boer Farmer",
+       "sprite": "c18_boer",
+       "talk": [
+        {
+         "lines": [
+          "We Boers come from the Dutch settlers at the Cape. The word means farmers. Then the British took over and would not leave us be.",
+          "So we left. The Great Trek, in ox wagons, east over the Great Fish River and across the mountains to the veld.",
+          "In the 1850s we founded two republics of our own, the Orange Free State and the Transvaal."
+         ],
+         "if": [
+          "c18_zulu_met",
+          "!c18_seen_boer"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_seen_boer"
+          ],
+          "add": {
+           "c18_natal": 1
+          },
+          "note": "In the decades of the Great Trek tens of thousands of Boers left the Cape in ox wagons. In the early 1850s they set up the Orange Free State and the Transvaal."
+         }
+        },
+        {
+         "lines": [
+          "The veld is rolling grass as far as you can see. Good for cattle. Everybody thinks so, which is the trouble."
+         ]
+        }
+       ],
+       "id": "boer",
+       "at": [
+        13,
+        22
+       ]
+      },
+      {
+       "name": "Army Engineer",
+       "sprite": "c18_engineer",
+       "talk": [
+        {
+         "lines": [
+          "Steamships, railways, telegraphs. Orders from Europe reach the tropics quickly now, and so do supplies.",
+          "Breech-loading rifles fire faster and straighter than the old muskets. Light field guns make a massed charge suicide."
+         ],
+         "if": [
+          "c18_zulu_met",
+          "!c18_seen_engineer"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_seen_engineer"
+          ],
+          "add": {
+           "c18_natal": 1
+          },
+          "note": "Industry made colonial wars lopsided: breech-loading rifles, mobile artillery, railways and steamships. By the 1880s the machine gun had become an effective weapon as well."
+         }
+        },
+        {
+         "lines": [
+          "Since the Suez Canal opened in 1869, steam has pushed sail aside. Iron hulls have replaced wooden ones."
+         ]
+        }
+       ],
+       "id": "engineer",
+       "at": [
+        29,
+        19
+       ]
+      },
+      {
+       "name": "Xhosa Herder",
+       "sprite": "c18_herder",
+       "talk": [
+        {
+         "lines": [
+          "The Zulu and my own people, the Xhosa, are Bantu peoples. We have built strong, well-organized states here.",
+          "The Boers want the land where we graze our herds and grow our food. We have clashed with them again and again."
+         ],
+         "if": [
+          "!c18_herder_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_herder_met"
+          ],
+          "note": "On the veld the trekking Boers collided with populous, well-organized states of Bantu peoples such as the Zulus and the Xhosa, who resisted the seizure of their lands."
+         }
+        },
+        {
+         "lines": [
+          "Count the cattle if you like. I already have. Twice."
+         ]
+        }
+       ],
+       "id": "herder",
+       "at": [
+        20,
+        7
+       ]
+      },
+      {
+       "name": "Khoikhoi Wagon Hand",
+       "sprite": "c18_khoi",
+       "talk": [
+        {
+         "lines": [
+          "The Boers made slaves of my people, the Khoikhoi, and of the San, on their big farms.",
+          "British missionaries came, set on ending slavery. That is one reason so many Boers packed their wagons."
+         ],
+         "if": [
+          "!c18_khoi_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_khoi_met"
+          ],
+          "note": "Boer farmers enslaved the Khoikhoi and San. Missionaries who arrived under British protection were committed to ending slavery, which helped drive the Boers to leave the Cape Colony."
+         }
+        },
+        {
+         "lines": [
+          "I mind the oxen. The oxen do not mind me."
+         ]
+        }
+       ],
+       "id": "khoi",
+       "at": [
+        7,
+        23
+       ]
+      },
+      {
+       "name": "Diamond Prospector",
+       "sprite": "c18_prospector",
+       "talk": [
+        {
+         "lines": [
+          "Diamonds! Found in the Orange Free State in 1867. Men like Cecil Rhodes have rushed in, and so have I.",
+          "The Boers kept us British out of their business for years. They are not happy to see us now."
+         ],
+         "if": [
+          "!c18_prospector_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_prospector_met"
+          ],
+          "note": "After diamonds were found in the Orange Free State in 1867, British entrepreneurs such as Cecil Rhodes and prospectors moved in, and tension with the Boers grew again."
+         }
+        },
+        {
+         "lines": [
+          "Tell me where things belong in this wide world, and I will give you something that sparkles."
+         ],
+         "if": [
+          "c18_prospector_met",
+          "!c18_prospector_quiz"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "region",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Right. Here. It is not a diamond, sadly."
+           ],
+           "do": {
+            "set": [
+             "c18_prospector_quiz"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "No. Have another think."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "If you find a shiny stone, it is mine. I saw it first."
+         ]
+        }
+       ],
+       "id": "prospector",
+       "at": [
+        22,
+        17
+       ]
+      },
+      {
+       "name": "Cape Merchant",
+       "sprite": "c18_trader",
+       "talk": [
+        {
+         "lines": [
+          "Belgium, France, Germany and the United States all have factories now. Each one wants colonies for raw materials and for markets.",
+          "Some say colonies are a safety valve too. Somewhere for the jobless to go when business slumps."
+         ],
+         "if": [
+          "!c18_trader_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_trader_met"
+          ],
+          "note": "By the late 1800s Belgium, France, Germany and the United States were challenging Britain's industrial lead. Colonies were wanted for raw materials, markets and national pride."
+         }
+        },
+        {
+         "lines": [
+          "More people can vote now, and they all read the papers. A new colony is something to cheer about over breakfast."
+         ]
+        }
+       ],
+       "id": "trader",
+       "at": [
+        38,
+        12
+       ]
+      }
+     ]
+    }
+   },
+   "honolulu": {
+    "name": "Honolulu, Hawaii, 1893",
+    "sub": "Sugar, ships and a kingdom",
+    "ambient": "petals",
+    "birds": {
+     "sprite": "gull",
+     "n": 3
+    },
+    "scrolls": [
+     "In 1898 the United States Congress formally took over Hawaii. Western cultural and economic influence had been growing there for a century.",
+     "Captain James Cook's voyages of 1777 to 1779 opened Hawaii to the West. He was welcomed with enthusiasm, but after later misunderstandings he was killed there.",
+     "In the decades before 1914 mines, plantations and trade networks tied the colonies to industrial Europe. It was an early phase of globalization, and Europe ran it."
+    ],
+    "exits": {
+     "x": {
+      "to": "natal",
+      "at": "p",
+      "travel": "Back west across two oceans...\n\nNatal, 1879."
+     }
+    },
+    "map": [
+     "QMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMQ",
+     "Q..........................................Q",
+     "Q.*............................,,,,,,,,,,,.Q",
+     "Q............Q...XXXXXXXXXXX...,XXX,,XXX,,.Q",
+     "Q...XXXXXXX......XXXXXXXXXXX..Q,XXX,,XXX,,.Q",
+     "Q...XXXXXXX......XXXXXXXXXXX...,,,,,,,,,,,.Q",
+     "Q...XXXXXXX......XXXXXXXXXXX...,,,,,,,,,,,.Q",
+     "Q...XXXXXXX......XXXXXXXXXXX...,,,,,,,,,,,.Q",
+     "Q..............ggggg.,,,.gggg..,XXX,,XXX,,.Q",
+     "Q..............ggggg.,,,.gggg..,XXX,,XXX,,.Q",
+     "Q..Q...........ggggg.,,,.gggg..,,,,,,,,,,,.Q",
+     "Q...............J....,,,....J..............Q",
+     "Q....................,,,.................*.Q",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Q",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Q",
+     "Q..........................................Q",
+     "Q................................XXXXXXX.Q.Q",
+     "Q...........Q...............Q....XXXXXXX...Q",
+     "Q...G...............Q............XXXXXXX...Q",
+     "Q................................XXXXXXX...Q",
+     "Q::::::::::::::::::::::::::::::::::::::::::Q",
+     "Q::::::Q:::::::::::::::::::::::Q:::::::::*:Q",
+     "Q::::::::::::::::::::::::::::::::::::::::::Q",
+     "~~~~~~~~~~~~~vvv~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~vvv~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~vvv~~~~~XXXXXXXXX~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~vvv~~~~~XXXXXXXXX~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~XXXXXXXXX~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~XXXXXXXXX~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    ],
+    "c18": {
+     "stations": [
+      {
+       "at": [
+        36,
+        21
+       ],
+       "name": "The sugar mill",
+       "id": "mill"
+      }
+     ],
+     "decor": [
+      [
+       "c18_palace",
+       22,
+       7
+      ],
+      [
+       "c18_mission",
+       7,
+       7
+      ],
+      [
+       "c18_canefield",
+       33,
+       4
+      ],
+      [
+       "c18_canefield",
+       38,
+       4
+      ],
+      [
+       "c18_canefield",
+       33,
+       9
+      ],
+      [
+       "c18_canefield",
+       38,
+       9
+      ],
+      [
+       "c18_mill",
+       36,
+       19
+      ],
+      [
+       "c18_steamship",
+       25,
+       28
+      ]
+     ],
+     "people": [
+      {
+       "name": "American Planter",
+       "sprite": "c18_planter",
+       "talk": [
+        {
+         "lines": [
+          "Sugar. That is what these islands are for now. We settlers tried all sorts of crops, and sugar won.",
+          "Too few Hawaiians are left to work the estates, so workers are brought from China and Japan.",
+          "Do me a favor. Carry three bundles of cane from my field to the mill by the shore. Then I will tell you a secret."
+         ],
+         "if": [
+          "!c18_planter_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_planter_met"
+          ],
+          "note": "Western settlers in Hawaii tried many commercial crops and soon concentrated on sugar. As the Hawaiian population fell, Asian workers were brought in to staff the estates."
+         }
+        },
+        {
+         "lines": [
+          "Good. Here is the secret. We planters want Hawaii under the United States outright. It would be better for our sugar.",
+          "Our annexation committee has asked the Navy to post troops around Honolulu. To protect American lives and property, naturally."
+         ],
+         "if": [
+          "c18_cane_done",
+          "!c18_cane_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_cane_won"
+          ],
+          "shards": 1,
+          "note": "In 1893 an annexation committee of planters persuaded American naval officers to post troops around Honolulu. The Hawaiian ruler was deposed."
+         }
+        },
+        {
+         "lines": [
+          "Three bundles of cane, from the field up north to the mill down south."
+         ],
+         "if": [
+          "c18_planter_met",
+          "!c18_cane_done"
+         ]
+        },
+        {
+         "lines": [
+          "The mission teacher by the church knows about colonies of every kind. Go and learn something."
+         ],
+         "if": [
+          "c18_cane_won",
+          "!c18_kinds_won"
+         ]
+        },
+        {
+         "lines": [
+          "First we got treaties for our sugar. Next, the flag."
+         ]
+        }
+       ],
+       "id": "planter",
+       "at": [
+        30,
+        12
+       ]
+      },
+      {
+       "name": "Japanese Field Worker",
+       "sprite": "c18_worker",
+       "talk": [
+        {
+         "lines": [
+          "Cane for the mill? Take a bundle. Mind the leaves, they cut."
+         ],
+         "if": [
+          "c18_planter_met",
+          "!c18_cane_done",
+          "!c18_carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:cane"
+         }
+        },
+        {
+         "lines": [
+          "Your arms are full. The mill is south, by the beach."
+         ],
+         "if": [
+          "c18_planter_met",
+          "!c18_cane_done",
+          "c18_carrying"
+         ]
+        },
+        {
+         "lines": [
+          "The first Chinese contract workers came here before 1800. After 1868 many of us came from Japan."
+         ]
+        }
+       ],
+       "id": "worker",
+       "at": [
+        36,
+        6
+       ]
+      },
+      {
+       "name": "Mission Teacher",
+       "sprite": "c18_mteacher",
+       "talk": [
+        {
+         "lines": [
+          "Class, the empires hold two kinds of colony. In one, a few Europeans rule many local people.",
+          "In the other, Europeans arrive in great numbers and stay for good. Sort these for me."
+         ],
+         "if": [
+          "c18_cane_won",
+          "!c18_kinds_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:kinds"
+         }
+        },
+        {
+         "lines": [
+          "Top of the class. I keep this for my best pupil."
+         ],
+         "if": [
+          "c18_kinds_played",
+          "!c18_kinds_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_kinds_won"
+          ],
+          "shards": 1,
+          "note": "Tropical dependencies were ruled by small European minorities. Settlement colonies drew many migrants. In places like Hawaii, South Africa and Algeria settlers and local peoples clashed over land."
+         }
+        },
+        {
+         "lines": [
+          "Our school is busy just now. Go and see the planter on the road first."
+         ],
+         "if": [
+          "!c18_cane_won"
+         ]
+        },
+        {
+         "lines": [
+          "By 1831 the mission schools here had 50,000 pupils. Before us, Hawaiian was not a written language."
+         ]
+        }
+       ],
+       "id": "mteacher",
+       "at": [
+        5,
+        10
+       ]
+      },
+      {
+       "name": "Hawaiian Court Lady",
+       "sprite": "c18_courtlady",
+       "talk": [
+        {
+         "lines": [
+          "Kamehameha joined these islands into one kingdom between 1794 and 1810. He had British weapons and British advisors.",
+          "Two strong queens, Keopuolani and Liliuokalani, pressed for change. They insisted the old taboos that held women down be dropped."
+         ],
+         "if": [
+          "!c18_courtlady_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_courtlady_met"
+          ],
+          "note": "After the visits of Captain Cook, Kamehameha used Western weapons and advisors to win a united Hawaiian kingdom between 1794 and 1810."
+         }
+        },
+        {
+         "lines": [
+          "Our last monarchs write songs people will sing for years. They also spend rather a lot."
+         ]
+        }
+       ],
+       "id": "courtlady",
+       "at": [
+        26,
+        9
+       ]
+      },
+      {
+       "name": "Hawaiian Elder",
+       "sprite": "c18_hawelder",
+       "talk": [
+        {
+         "lines": [
+          "Before the foreign ships there were about half a million of us. By 1850, only about 80,000.",
+          "Their sicknesses did that. We had lived apart from the world so long that our bodies had no defense."
+         ],
+         "if": [
+          "!c18_hawelder_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_hawelder_met"
+          ],
+          "note": "Diseases brought by Westerners cut the Hawaiian population from about half a million to about 80,000 by 1850. Pacific peoples had long lived in isolation and had no immunities."
+         }
+        },
+        {
+         "lines": [
+          "Do you know why things happened the way they did? Answer me and I will give you a piece of the sky."
+         ],
+         "if": [
+          "c18_hawelder_met",
+          "!c18_hawelder_quiz"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "cause",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Yes. You listen well. Here."
+           ],
+           "do": {
+            "set": [
+             "c18_hawelder_quiz"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "No. Walk, listen, and come back."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "We are still here. Remember that part too."
+         ]
+        }
+       ],
+       "id": "hawelder",
+       "at": [
+        15,
+        11
+       ]
+      },
+      {
+       "name": "New England Missionary",
+       "sprite": "c18_preacher",
+       "talk": [
+        {
+         "lines": [
+          "We Protestants came from New England in 1819. A great many Hawaiians have become Christian.",
+          "We also asked the women to cover up. The muumuu began as an American nightgown with the sleeves cut off."
+         ],
+         "if": [
+          "!c18_preacher_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_preacher_met"
+          ],
+          "note": "Missionaries from New England arrived in Hawaii in 1819, won many converts and set up schools. Many mission families later turned to leasing or buying land."
+         }
+        },
+        {
+         "lines": [
+          "Some mission families lease or own a good deal of land now. They came to help, and helped themselves a little."
+         ]
+        }
+       ],
+       "id": "preacher",
+       "at": [
+        9,
+        9
+       ]
+      },
+      {
+       "name": "Maori Traveler",
+       "sprite": "c18_maori",
+       "talk": [
+        {
+         "lines": [
+          "I am Maori, from New Zealand. Timber traders and whalers came in the 1790s, with guns and sickness. By the 1840s we were far fewer.",
+          "In the 1850s British farmers took the best land on the north island. We fought, and were pushed back.",
+          "Then we learned their laws and their politics and used them to defend the land we had left. We are still here."
+         ],
+         "if": [
+          "!c18_maori_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_maori_met"
+          ],
+          "note": "The Maori fell from perhaps 130,000 to 80,000 or 90,000 by the 1840s. After losing land to British settlers from the 1850s, they used European laws and politics to defend what remained."
+         }
+        },
+        {
+         "lines": [
+          "Our prophets promised charms against the settlers. The charms failed. The law courts worked better."
+         ]
+        }
+       ],
+       "id": "maori",
+       "at": [
+        10,
+        18
+       ]
+      },
+      {
+       "name": "U.S. Naval Officer",
+       "sprite": "c18_navy",
+       "talk": [
+        {
+         "lines": [
+          "By 1887 the United States held naval rights at Pearl Harbor. A fine anchorage.",
+          "Steam has replaced sail and iron hulls have replaced wood. Our big guns can hit a ship miles away."
+         ],
+         "if": [
+          "!c18_navy_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_navy_met"
+          ],
+          "note": "Powerful planters pressed for treaties with the United States to promote sugar exports, and by 1887 the American government claimed naval rights at Pearl Harbor."
+         }
+        },
+        {
+         "lines": [
+          "Coal, steam and iron. That is a navy now."
+         ]
+        }
+       ],
+       "id": "navy",
+       "at": [
+        20,
+        21
+       ]
+      },
+      {
+       "name": "Well-Traveled Sailor",
+       "sprite": "c18_sailor",
+       "talk": [
+        {
+         "lines": [
+          "I have been to the Congo. Since 1885 that whole land has been the Belgian king's own property.",
+          "Villagers who miss their quota are flogged or killed. Women and children are held hostage until the men deliver. I do not sleep well."
+         ],
+         "if": [
+          "!c18_sailor_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_sailor_met"
+          ],
+          "note": "In the Belgian Congo, King Leopold II's personal fiefdom after 1885, villagers were flogged or killed for missing quotas. An international campaign forced Belgium to take over the colony in 1906."
+         }
+        },
+        {
+         "lines": [
+          "People in many countries are campaigning against what is done in the Congo. Good."
+         ]
+        }
+       ],
+       "id": "sailor",
+       "at": [
+        17,
+        21
+       ]
+      },
+      {
+       "name": "Old Whaler",
+       "sprite": "c18_whaler",
+       "talk": [
+        {
+         "lines": [
+          "Whalers like me made these harbor towns loud. I will not pretend otherwise.",
+          "The Hawaiians call foreign settlers haoles. I have been called worse."
+         ],
+         "if": [
+          "!c18_whaler_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_whaler_met"
+          ],
+          "note": "Whalers helped create rowdy seaport towns in Hawaii. Western settlers from various countries were called haoles by the Hawaiians."
+         }
+        },
+        {
+         "lines": [
+          "Captain Cook came here from 1777 to 1779. That was the start of all of us."
+         ]
+        }
+       ],
+       "id": "whaler",
+       "at": [
+        26,
+        19
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}
