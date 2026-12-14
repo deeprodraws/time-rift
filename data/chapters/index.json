@@ -147,6 +147,15 @@
       "years": "1450-1750",
       "color": "#c9783a",
       "file": "ch16-asian-transitions.json"
+    },
+    {
+      "id": "ch19-consolidation-of-latin-america",
+      "title": "Chapter 19: The Consolidation of Latin America, 1810-1920",
+      "subtitle": "Liberators, caudillos, coffee and the canal",
+      "file": "ch19-consolidation-of-latin-america.json",
+      "number": 19,
+      "years": "1810-1920",
+      "color": "#2f8a5a"
     }
   ]
 }
