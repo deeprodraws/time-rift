@@ -263,8 +263,31 @@ export default class Ch1WorldScene extends WorldScene {
     // Light: dusk at the rock shelter, near dark in the cave.
     if (area.dusk) this.tintRect.setFillStyle(0x2a1440, 0.2);
     if (area.dark) this.tintRect.setFillStyle(0x000000, 0);
+    this.syncCounts();
     this.refresh();
     this.updateDark();
+  }
+
+  // The counters (animals scared, lamps lit, goats penned, plots harvested) must
+  // match what is gone from the map, or a quest can wait for something that no
+  // longer exists. Old saves can be out of step, so line them up on every arrival.
+  syncCounts() {
+    const s = this.state, areas = this.world.areas || {};
+    const count = (tile, test) => {
+      let n = 0, all = 0;
+      Object.entries(areas).forEach(([id, a]) => (a.map || []).forEach((row, ty) => {
+        for (let tx = 0; tx < row.length; tx++) if (row[tx] === tile) { all++; if (test(s.taken[`${id}:${tx},${ty}`])) n++; }
+      }));
+      return { n, all };
+    };
+    const up = (flag, n) => { if ((s.flags[flag] || 0) < n) s.flags[flag] = n; };
+    up('scared', count('p', v => !!v).n);
+    up('penned', count('t', v => !!v).n);
+    up('harvested', count('u', v => v === 2).n);
+    const lamps = count('q', v => !!v);
+    up('lamps', lamps.n);
+    // The lamp shard comes with the last lamp. Give it now if a save missed it.
+    if (lamps.all && lamps.n >= lamps.all && !s.notes.includes(LAMP_NOTE)) { s.shards += 1; s.notes.push(LAMP_NOTE); }
   }
 
   refresh() {
@@ -330,7 +353,7 @@ export default class Ch1WorldScene extends WorldScene {
     const n = this.lamps.filter(l => l.lit).length;
     floatText(this, this.sx(lamp.x), this.sy(lamp.y - 24), `Lamp ${n}/${this.lamps.length}`, '#ffd75e');
     this.apply({ add: { lamps: 1 } });
-    if (this.value('lamps') === this.lamps.length) {
+    if (this.value('lamps') >= this.lamps.length && !this.state.notes.includes(LAMP_NOTE)) {
       this.apply({ shards: 1, note: LAMP_NOTE });
       this.dialog.say([
         { name: 'The cave walls', text: 'In the lamplight the painted animals seem to move. Horses, bulls and deer cover the rock.' },

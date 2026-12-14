@@ -473,7 +473,9 @@ export default class WorldScene extends Phaser.Scene {
     for (const q of this.world.quests || []) {
       if (q.start && !this.ok(q.start)) continue;
       const step = q.steps.find(s => !this.ok(s.done));
-      if (step) return step.text;
+      // A step can say what to do once its task is finished early ("then"), so the
+      // goal never asks for something that is already done.
+      if (step) return step.then && (step.where || []).some(w => w.until && this.ok(w.until)) ? step.then : step.text;
     }
     return this.state.shards >= this.need ? `Enter the rift at ${this.world.gateAt || 'the gate'}` : 'Explore, and find more time shards';
   }

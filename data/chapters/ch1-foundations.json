@@ -597,7 +597,8 @@
         "area": "shelter",
         "npc": "Gatherer"
        }
-      ]
+      ],
+      "then": "Bring the baskets back to the gatherer"
      },
      {
       "text": "Use the torch to chase off three wild animals",
@@ -615,7 +616,8 @@
         "area": "shelter",
         "npc": "Hunter"
        }
-      ]
+      ],
+      "then": "The animals are gone. Tell the hunter"
      },
      {
       "text": "Talk to the elder about moving on",
@@ -734,7 +736,8 @@
         "area": "village",
         "npc": "Granary Keeper"
        }
-      ]
+      ],
+      "then": "The raiders are caught. Tell the granary keeper"
      },
      {
       "text": "Take the rift east, to the first cities",
@@ -766,7 +769,8 @@
         "area": "village",
         "npc": "Herder"
        }
-      ]
+      ],
+      "then": "The goats are penned. Tell the herder"
      }
     ]
    },
