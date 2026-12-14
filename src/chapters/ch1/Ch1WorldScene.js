@@ -25,6 +25,10 @@ import { rand, pick, shuffle } from '../../core/util.js';
 import { ch1Tiles, paintCh1, TILE } from './tiles1.js';
 import { makeCreatures } from './art1.js';
 import { fireDrill, migration, canals, cuneiform } from './games1.js';
+import { music } from '../../core/music.js';
+
+// Chapter 1's recorded cutscene track (falls back to the 'caravan' chiptune if the file fails).
+music.addFiles({ ch1_story: 'assets/music/ch1/ch1-story.mp3' }, { ch1_story: 'caravan' });
 
 // ---------------------------------------------------------------- people
 

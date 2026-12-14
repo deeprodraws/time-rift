@@ -1,6 +1,7 @@
 {
  "id": "ch1-foundations",
  "title": "Chapter 1: Foundations of the Human Experience",
+ "storyMusic": "ch1_story",
  "boss": {
   "name": "The Painted Beast",
   "hp": 1800,
