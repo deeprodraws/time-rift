@@ -592,6 +592,39 @@ WORLD = {
 AREAS['village']['enter'] = {'set': ['seen_village']}
 AREAS['city']['enter'] = {'set': ['seen_city']}
 
+# Opening cutscene (plays with the Chapter 1 story track). Facts from 1.1 and the Pecos fire kit.
+INTRO = [
+    {'bg': 'shelter', 'time': 'dusk', 'title': 'About 10,000 BCE', 'sub': 'A rock shelter by the Pecos River',
+     'cam': {'from': [150, 110, 1.3], 'to': [250, 106, 1.0], 'dur': 9000},
+     'actors': [{'sprite': 'ch1_elder', 'x': 70, 'id': 'elder'},
+                {'sprite': 'ch1_firekeeper', 'x': 128, 'id': 'keeper'},
+                {'sprite': 'ch1_gatherer', 'x': 250, 'id': 'gath', 'from': 'right'},
+                {'sprite': 'ch1_hunter', 'x': 310, 'id': 'hunt', 'from': 'right'}],
+     'lines': [
+         {'text': 'Long ago, small bands of people lived by hunting animals and gathering seeds, nuts and berries.'},
+         {'text': 'Hunting and gathering needed a lot of space, so bands were widely scattered across the land.',
+          'do': [{'at': 400, 'do': 'hop', 'who': 'gath'}]}]},
+    {'bg': 'shelter', 'time': 'night', 'cut': 'fade',
+     'cam': {'from': [120, 120, 1.5], 'to': [140, 118, 1.35], 'dur': 7000},
+     'actors': [{'sprite': 'ch1_firekeeper', 'x': 112, 'id': 'keeper2', 'from': 'left'},
+                {'sprite': 'ch1_fire', 'x': 152, 'id': 'fire', 'hidden': True, 'scale': 2},
+                {'sprite': 'ch1_prowler', 'x': 230, 'id': 'wolf', 'flip': True, 'from': 'right', 'scale': 2}],
+     'lines': [
+         {'speaker': 'Firekeeper', 'who': 'keeper2', 'text': 'Twirl the yucca stalk fast enough and you get smoke, then sparks, then embers.',
+          'do': [{'at': 900, 'do': 'sparkle', 'x': 152, 'y': 164}, {'at': 1700, 'do': 'show', 'who': 'fire'}, {'at': 1750, 'do': 'sfx', 'name': 'pickup'}]},
+         {'speaker': 'Firekeeper', 'who': 'keeper2', 'text': 'Fire keeps us warm, cooks our food, and keeps the animals away.',
+          'do': [{'at': 300, 'do': 'emote', 'who': 'wolf', 'mark': '!'}, {'at': 900, 'do': 'exit', 'who': 'wolf', 'side': 'right'}]}]},
+    {'bg': 'rift', 'cut': 'flash',
+     'props': [{'kind': 'rift', 'x': 300, 'y': 112, 'id': 'rift'}],
+     'actors': [{'sprite': 'ch1_elder', 'x': 120, 'id': 'elder3', 'from': 'left'}],
+     'lines': [
+         {'speaker': 'Elder', 'who': 'elder3', 'text': 'The sky is splitting open! What is that light?',
+          'do': [{'at': 500, 'do': 'rift', 'prop': 'rift'}, {'at': 600, 'do': 'shake', 'amt': 3, 'dur': 900}]},
+         {'text': 'A rift in time has torn open at the very start of the human story.'},
+         {'text': 'Help the people of each age, gather 16 time shards, and close the rift.',
+          'do': [{'at': 300, 'do': 'emote', 'who': 'elder3', 'mark': '?'}]}]},
+]
+
 VOCAB = [
     ('Paleolithic Age', 'The Old Stone Age: crude stone tools and hunting and gathering'),
     ('Neolithic Age', 'The New Stone Age, when tools became more precise and farming began'),
@@ -771,6 +804,8 @@ def main():
         'id': 'ch1-foundations',
         'title': 'Chapter 1: Foundations of the Human Experience',
         'boss': {'name': 'The Painted Beast', 'hp': 1800, 'sprite': 'ch1_beast'},
+        'storyMusic': 'ch1_story',
+        'cutscenes': {'intro': INTRO},
         'vocab': vocab, 'timeline': timeline, 'regions': regions, 'causeEffect': cause,
         'world': WORLD,
     }
