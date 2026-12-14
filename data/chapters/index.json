@@ -112,6 +112,15 @@
       "years": "1462-1796",
       "color": "#e0b0a8",
       "file": "ch14-rise-of-russia.json"
+    },
+    {
+      "id": "ch11-transformation-of-the-west",
+      "title": "Chapter 11: The Transformation of the West",
+      "subtitle": "Renaissance, Reformation, science, kings, Enlightenment",
+      "file": "ch11-transformation-of-the-west.json",
+      "number": 11,
+      "years": "1450 - 1750",
+      "color": "#e0a85a"
     }
   ]
 }
