@@ -17,6 +17,12 @@
       "title": "Unit 3: Land-Based Empires",
       "subtitle": "c. 1450 - 1750",
       "file": "unit3-land-based-empires.json"
+    },
+    {
+      "id": "ch3-mongol-empire",
+      "title": "Chapter 3: The Mongol Empire",
+      "subtitle": "story mode",
+      "file": "ch3-mongol-empire.json"
     }
   ]
 }
