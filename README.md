@@ -209,8 +209,21 @@ music and sound effects.
 
 Recorded tracks: list a file in `FILES` at the bottom of `src/core/music.js`
 under a track name and it plays instead of the chiptune of that name (the
-chiptune stays as the fallback). Chapter 15's theme, "Bazaar Breeze", was made
-with ElevenMusic.
+chiptune stays as the fallback). The adventure theme "Sands of Home" and the
+battle theme "Boss Blitzfire" were made with ElevenMusic.
+
+## Directing cutscenes
+
+Cutscenes are written as data in each chapter (see `CUTSCENES` in
+`tools/build_ch15_world.py`). A shot can have a title card, a camera move,
+set pieces (cannon, walls that fall, ships, rising domes), ranks of actors,
+timed action ("beats": fire, volley, run, fall, emote ...), weather, a colour
+wash for the time of day, and close-up "cut-ins" for a speaker. The full list
+is at the top of `src/scenes/CutsceneScene.js`; the pieces live in
+`src/core/cine.js`. Old one-line shots still work.
+
+The four heroes are PixelLab sprites. `tools/import_heroes.py` turns the
+exported ZIPs into the game's frames and menu portraits.
 
 ## Use your own sprites
 

@@ -406,144 +406,930 @@
   "intro": [
    {
     "bg": "city",
+    "title": "1450 - 1750",
+    "sub": "The age of the gunpowder empires",
+    "cam": {
+     "from": [
+      130,
+      100,
+      1.35
+     ],
+     "to": [
+      350,
+      96,
+      1.35
+     ],
+     "dur": 12000
+    },
     "actors": [
      {
-      "sprite": "suleyman",
-      "x": 240
-     },
-     {
       "sprite": "janissary",
-      "x": 180
-     },
-     {
-      "sprite": "vizier",
-      "x": 300,
-      "flip": true
+      "x": 60,
+      "id": "march",
+      "row": 6,
+      "gap": 34,
+      "back": true,
+      "dark": true,
+      "from": "left"
      }
     ],
-    "text": "Three great Muslim empires rise in the Early Modern age: Ottoman, Safavid and Mughal. Each is founded by Turkic warriors from Central Asia. Each is built with gunpowder."
+    "lines": [
+     {
+      "text": "Three great Muslim empires rise in the Early Modern age: Ottoman, Safavid and Mughal."
+     },
+     {
+      "text": "Each is founded by Turkic warriors from Central Asia. Each is built with gunpowder.",
+      "do": [
+       {
+        "at": 0,
+        "do": "exit",
+        "who": "march*",
+        "side": "right",
+        "dur": 2600,
+        "fast": false
+       }
+      ]
+     }
+    ]
    },
    {
-    "bg": "city",
-    "fx": "shake",
+    "bg": "walls",
+    "time": "dawn",
+    "title": "1453",
+    "sub": "Constantinople",
+    "cut": "wipe",
+    "cam": {
+     "from": [
+      150,
+      110,
+      1.2
+     ],
+     "to": [
+      240,
+      106,
+      1.0
+     ],
+     "dur": 5000
+    },
+    "props": [
+     {
+      "kind": "banner",
+      "x": 26
+     },
+     {
+      "kind": "cannon",
+      "x": 60,
+      "id": "gun2",
+      "scale": 0.85
+     },
+     {
+      "kind": "cannon",
+      "x": 112,
+      "id": "gun1"
+     },
+     {
+      "kind": "wall",
+      "x": 404,
+      "id": "wall",
+      "w": 110,
+      "h": 92
+     }
+    ],
     "actors": [
      {
       "sprite": "gunner",
-      "x": 150
+      "x": 160,
+      "id": "gunner"
      },
      {
       "sprite": "janissary",
-      "x": 520,
-      "toX": 230,
-      "flip": true
-     },
-     {
-      "sprite": "janissary",
-      "x": 560,
-      "toX": 270,
-      "flip": true
+      "x": -70,
+      "id": "jan",
+      "row": 3,
+      "gap": 34,
+      "hidden": true
      }
     ],
-    "text": "1453. Mehmed II turns his siege cannon on the walls of Constantinople. The old Byzantine capital becomes the heart of the Ottoman Empire."
+    "lines": [
+     {
+      "text": "Mehmed II turns his giant siege cannon on the walls of Constantinople.",
+      "do": [
+       {
+        "at": 300,
+        "do": "emote",
+        "who": "gunner",
+        "mark": "!"
+       },
+       {
+        "at": 900,
+        "do": "fire",
+        "to": [
+         386,
+         108
+        ],
+        "from": "gun1"
+       },
+       {
+        "at": 1700,
+        "do": "fire",
+        "to": [
+         400,
+         126
+        ],
+        "from": "gun2"
+       },
+       {
+        "at": 2600,
+        "do": "fire",
+        "to": [
+         392,
+         98
+        ],
+        "from": "gun1"
+       },
+       {
+        "at": 3250,
+        "do": "cam",
+        "to": [
+         380,
+         104,
+         1.3
+        ],
+        "dur": 700
+       },
+       {
+        "at": 3300,
+        "do": "crumble",
+        "prop": "wall"
+       },
+       {
+        "at": 3350,
+        "do": "flash"
+       }
+      ]
+     },
+     {
+      "text": "The old Byzantine capital falls. It becomes the heart of the Ottoman Empire.",
+      "do": [
+       {
+        "at": 0,
+        "do": "cam",
+        "to": [
+         250,
+         106,
+         1.05
+        ],
+        "dur": 1300
+       },
+       {
+        "at": 200,
+        "do": "show",
+        "who": "jan*"
+       },
+       {
+        "at": 260,
+        "do": "run",
+        "who": "jan*",
+        "x": 226,
+        "gap": 42,
+        "dur": 1300
+       },
+       {
+        "at": 1900,
+        "do": "hop",
+        "who": "jan*"
+       }
+      ]
+     }
+    ]
    },
    {
     "bg": "plain",
-    "fx": "shake",
+    "weather": "sand",
+    "title": "1514",
+    "sub": "Chaldiran",
+    "cut": "wipe",
+    "cam": {
+     "from": [
+      120,
+      108,
+      1.25
+     ],
+     "to": [
+      240,
+      104,
+      1.0
+     ],
+     "dur": 4000
+    },
+    "props": [
+     {
+      "kind": "banner",
+      "x": 22
+     },
+     {
+      "kind": "cannon",
+      "x": 96,
+      "id": "c2",
+      "scale": 0.85
+     },
+     {
+      "kind": "cannon",
+      "x": 232,
+      "id": "c1"
+     }
+    ],
     "actors": [
      {
       "sprite": "selim",
-      "x": 130
+      "x": 52,
+      "id": "selim"
      },
      {
-      "sprite": "gunner",
-      "x": 180
-     },
-     {
-      "sprite": "rider_red",
-      "x": 520,
-      "toX": 330,
-      "flip": true
+      "sprite": "janissary",
+      "x": 132,
+      "id": "jan",
+      "row": 3,
+      "gap": 30
      },
      {
       "sprite": "ismail",
-      "x": 400,
+      "x": 440,
+      "id": "ismail",
+      "flip": true
+     },
+     {
+      "sprite": "rider_red",
+      "x": 560,
+      "id": "rider",
+      "row": 3,
+      "gap": 46,
       "flip": true
      }
     ],
-    "text": "1514, Chaldiran. The Sunni Ottomans meet the Shi'a Safavids of Persia. Cannon and muskets tear the Safavid cavalry apart."
+    "lines": [
+     {
+      "text": "The Sunni Ottomans meet the Shi'a Safavids of Persia. Shah Isma'il trusts the charge of his horsemen.",
+      "do": [
+       {
+        "at": 400,
+        "do": "cam",
+        "to": [
+         400,
+         108,
+         1.25
+        ],
+        "dur": 900
+       },
+       {
+        "at": 900,
+        "do": "emote",
+        "who": "ismail",
+        "mark": "!"
+       },
+       {
+        "at": 1500,
+        "do": "run",
+        "who": "rider*",
+        "x": 312,
+        "gap": 40,
+        "dur": 1500,
+        "flip": true
+       },
+       {
+        "at": 1500,
+        "do": "cam",
+        "to": [
+         300,
+         104,
+         1.05
+        ],
+        "dur": 1400
+       }
+      ]
+     },
+     {
+      "speaker": "Sultan Selim",
+      "who": "selim",
+      "cutin": true,
+      "text": "Hold the line. Let the guns answer them."
+     },
+     {
+      "text": "Cannon and muskets tear the Safavid cavalry apart. The Safavid drive to the west is stopped.",
+      "do": [
+       {
+        "at": 150,
+        "do": "volley",
+        "who": "jan*"
+       },
+       {
+        "at": 350,
+        "do": "fire",
+        "to": [
+         320,
+         140
+        ],
+        "from": "c1"
+       },
+       {
+        "at": 800,
+        "do": "fall",
+        "who": "rider0"
+       },
+       {
+        "at": 1000,
+        "do": "volley",
+        "who": "jan*"
+       },
+       {
+        "at": 1250,
+        "do": "fire",
+        "to": [
+         366,
+         140
+        ],
+        "from": "c2"
+       },
+       {
+        "at": 1800,
+        "do": "fall",
+        "who": "rider1"
+       },
+       {
+        "at": 2100,
+        "do": "exit",
+        "who": "rider2",
+        "side": "right"
+       },
+       {
+        "at": 2300,
+        "do": "emote",
+        "who": "ismail",
+        "mark": "..."
+       },
+       {
+        "at": 2400,
+        "do": "grade",
+        "time": "smoke",
+        "dur": 1500
+       }
+      ]
+     }
+    ]
    },
    {
     "bg": "plain",
+    "time": "dusk",
+    "weather": "embers",
+    "title": "1526",
+    "sub": "Panipat",
+    "cut": "wipe",
+    "cam": {
+     "from": [
+      110,
+      108,
+      1.2
+     ],
+     "to": [
+      240,
+      104,
+      1.0
+     ],
+     "dur": 5000
+    },
+    "props": [
+     {
+      "kind": "tent",
+      "x": 24,
+      "color": 3116890
+     },
+     {
+      "kind": "cannon",
+      "x": 150,
+      "id": "c1"
+     }
+    ],
     "actors": [
      {
       "sprite": "babur",
-      "x": 150
+      "x": 84,
+      "id": "babur"
      },
      {
       "sprite": "elephant",
-      "x": 330,
-      "toX": 420
+      "x": 540,
+      "id": "ele",
+      "row": 2,
+      "gap": 74,
+      "flip": true
      }
     ],
-    "text": "1526, Panipat. Babur's guns panic a thousand war elephants. He takes Delhi and founds the Mughal dynasty in India."
+    "lines": [
+     {
+      "text": "Babur faces the sultan of Delhi with a far smaller army. But he has brought cannon.",
+      "do": [
+       {
+        "at": 300,
+        "do": "run",
+        "who": "ele*",
+        "x": 296,
+        "gap": 74,
+        "dur": 1900,
+        "flip": true
+       },
+       {
+        "at": 400,
+        "do": "shake",
+        "amt": 2,
+        "dur": 1800
+       },
+       {
+        "at": 450,
+        "do": "sfx",
+        "name": "rumble"
+       }
+      ]
+     },
+     {
+      "text": "His guns panic the war elephants, and they trample their own side. Babur takes Delhi and founds the Mughal dynasty.",
+      "do": [
+       {
+        "at": 200,
+        "do": "fire",
+        "to": [
+         286,
+         136
+        ],
+        "from": "c1"
+       },
+       {
+        "at": 800,
+        "do": "fire",
+        "to": [
+         352,
+         136
+        ],
+        "from": "c1"
+       },
+       {
+        "at": 1000,
+        "do": "emote",
+        "who": "ele*",
+        "mark": "!"
+       },
+       {
+        "at": 1500,
+        "do": "exit",
+        "who": "ele*",
+        "side": "right"
+       },
+       {
+        "at": 2700,
+        "do": "hop",
+        "who": "babur"
+       }
+      ]
+     }
+    ]
    },
    {
-    "bg": "garden",
+    "bg": "city",
+    "time": "gold",
+    "cam": {
+     "from": [
+      240,
+      100,
+      1.2
+     ],
+     "to": [
+      240,
+      104,
+      1.0
+     ],
+     "dur": 6000
+    },
+    "props": [
+     {
+      "kind": "minaret",
+      "x": 74,
+      "id": "m1",
+      "hidden": true
+     },
+     {
+      "kind": "dome",
+      "x": 126,
+      "id": "d1",
+      "hidden": true
+     },
+     {
+      "kind": "minaret",
+      "x": 178,
+      "id": "m2",
+      "hidden": true
+     },
+     {
+      "kind": "dome",
+      "x": 372,
+      "id": "d2",
+      "hidden": true,
+      "color": 13129018,
+      "dark": 10501162
+     }
+    ],
     "actors": [
      {
-      "sprite": "akbar",
-      "x": 150
+      "sprite": "suleyman",
+      "x": 214,
+      "id": "suleyman"
+     },
+     {
+      "sprite": "abbas",
+      "x": 264,
+      "id": "abbas"
      },
      {
       "sprite": "shahjahan",
-      "x": 330,
+      "x": 314,
+      "id": "shahjahan",
       "flip": true
      }
     ],
-    "text": "The empires fill their capitals with domes, gardens and markets. But the gunpowder that built them is changing the world faster than they are."
+    "lines": [
+     {
+      "text": "With their conquests secure, the empires build. Mosques, palaces, gardens and markets fill their capitals.",
+      "do": [
+       {
+        "at": 300,
+        "do": "rise",
+        "prop": "m1"
+       },
+       {
+        "at": 600,
+        "do": "rise",
+        "prop": "d1"
+       },
+       {
+        "at": 900,
+        "do": "rise",
+        "prop": "m2"
+       },
+       {
+        "at": 1500,
+        "do": "rise",
+        "prop": "d2"
+       },
+       {
+        "at": 2400,
+        "do": "sparkle",
+        "x": 126,
+        "y": 84
+       },
+       {
+        "at": 2600,
+        "do": "sparkle",
+        "x": 372,
+        "y": 84
+       }
+      ]
+     },
+     {
+      "text": "But the gunpowder that built them is changing the world faster than they are.",
+      "do": [
+       {
+        "at": 0,
+        "do": "grade",
+        "time": "night",
+        "dur": 2600
+       },
+       {
+        "at": 400,
+        "do": "cam",
+        "to": [
+         264,
+         100,
+         1.25
+        ],
+        "dur": 3000
+       },
+       {
+        "at": 1300,
+        "do": "emote",
+        "who": "suleyman",
+        "mark": "..."
+       }
+      ]
+     }
+    ]
    },
    {
-    "bg": "rift",
-    "fx": "flash",
+    "bg": "city",
+    "time": "night",
+    "weather": "stars",
+    "cut": "fade",
+    "cam": {
+     "from": [
+      240,
+      84,
+      1.3
+     ],
+     "to": [
+      240,
+      104,
+      1.0
+     ],
+     "dur": 3500
+    },
+    "props": [
+     {
+      "kind": "rift",
+      "x": 240,
+      "id": "rift",
+      "y": 82
+     }
+    ],
     "actors": [
      {
       "sprite": "hero_knight",
-      "x": 200
+      "x": 150,
+      "hidden": true
+     },
+     {
+      "sprite": "hero_archer",
+      "x": 210,
+      "hidden": true
      },
      {
       "sprite": "hero_mage",
-      "x": 280,
+      "x": 270,
+      "hidden": true,
+      "flip": true
+     },
+     {
+      "sprite": "hero_healer",
+      "x": 330,
+      "hidden": true,
       "flip": true
      }
     ],
-    "text": "A rift has torn through all three empires. Walk their capitals, learn how they rose, and find out why they fell."
+    "beats": [
+     {
+      "at": 500,
+      "do": "rift",
+      "prop": "rift"
+     },
+     {
+      "at": 1300,
+      "do": "show",
+      "who": "hero*"
+     },
+     {
+      "at": 1350,
+      "do": "sparkle",
+      "x": 240,
+      "y": 120
+     },
+     {
+      "at": 1700,
+      "do": "hop",
+      "who": "hero*"
+     },
+     {
+      "at": 2300,
+      "do": "emote",
+      "who": "hero_knight",
+      "mark": "?"
+     }
+    ],
+    "lines": [
+     {
+      "text": "A rift has torn through all three empires."
+     },
+     {
+      "text": "Walk their capitals, learn how they rose, and find out why they fell.",
+      "do": [
+       {
+        "at": 0,
+        "do": "cam",
+        "to": [
+         240,
+         112,
+         1.2
+        ],
+        "dur": 2500
+       },
+       {
+        "at": 200,
+        "do": "hop",
+        "who": "hero*"
+       }
+      ]
+     }
+    ]
    }
   ],
   "outro": [
    {
     "bg": "garden",
+    "time": "dusk",
+    "weather": "ash",
+    "title": "1707",
+    "sub": "The death of Aurangzeb",
+    "cam": {
+     "from": [
+      240,
+      110,
+      1.35
+     ],
+     "to": [
+      240,
+      104,
+      1.0
+     ],
+     "dur": 11000
+    },
     "actors": [
      {
       "sprite": "aurangzeb",
-      "x": 240
+      "x": 240,
+      "id": "aurangzeb"
      }
     ],
-    "text": "By the early 1700s the Safavids have fallen and the Mughal Empire is breaking apart. The Ottomans endure, but they are in retreat."
+    "lines": [
+     {
+      "text": "Aurangzeb conquers almost all of India, but decades of war empty the treasury. After him the Mughal Empire breaks apart."
+     },
+     {
+      "text": "By the 1720s the Safavids have fallen too. The Ottomans endure, but they are in retreat.",
+      "do": [
+       {
+        "at": 0,
+        "do": "grade",
+        "time": "night",
+        "dur": 3000
+       }
+      ]
+     }
+    ]
    },
    {
-    "bg": "city",
+    "bg": "walls",
+    "title": "The 1700s",
+    "sub": "A shifting balance",
+    "cut": "wipe",
+    "cam": {
+     "from": [
+      320,
+      108,
+      1.2
+     ],
+     "to": [
+      240,
+      104,
+      1.0
+     ],
+     "dur": 6000
+    },
+    "props": [
+     {
+      "kind": "ship",
+      "x": 580,
+      "id": "ship",
+      "y": 166,
+      "scale": 1.6
+     },
+     {
+      "kind": "crate",
+      "x": 150
+     },
+     {
+      "kind": "goods",
+      "x": 190
+     }
+    ],
     "actors": [
      {
+      "sprite": "clothmaker",
+      "x": 110,
+      "id": "maker"
+     },
+     {
       "sprite": "portuguese",
-      "x": 180
+      "x": 256,
+      "id": "trader",
+      "from": "right"
      },
      {
       "sprite": "bernier",
-      "x": 300,
+      "x": 308,
+      "id": "bernier",
+      "from": "right"
+     }
+    ],
+    "lines": [
+     {
+      "text": "Europe's trading companies are moving in, hungry for Indian cotton and Persian silk.",
+      "do": [
+       {
+        "at": 0,
+        "do": "slide",
+        "prop": "ship",
+        "x": 424,
+        "dur": 3500
+       },
+       {
+        "at": 2200,
+        "do": "emote",
+        "who": "maker",
+        "mark": "?"
+       }
+      ]
+     },
+     {
+      "text": "The Muslim empires paid little attention to Europe's new science and weapons. The balance of world power is shifting.",
+      "do": [
+       {
+        "at": 0,
+        "do": "grade",
+        "time": "dusk",
+        "dur": 2500
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "bg": "city",
+    "time": "night",
+    "weather": "stars",
+    "cam": {
+     "from": [
+      240,
+      100,
+      1.1
+     ],
+     "to": [
+      240,
+      90,
+      1.25
+     ],
+     "dur": 4000
+    },
+    "props": [
+     {
+      "kind": "rift",
+      "x": 240,
+      "id": "rift",
+      "y": 82,
+      "open": true
+     }
+    ],
+    "actors": [
+     {
+      "sprite": "hero_knight",
+      "x": 150,
+      "hidden": false
+     },
+     {
+      "sprite": "hero_archer",
+      "x": 210,
+      "hidden": false
+     },
+     {
+      "sprite": "hero_mage",
+      "x": 270,
+      "hidden": false,
+      "flip": true
+     },
+     {
+      "sprite": "hero_healer",
+      "x": 330,
+      "hidden": false,
       "flip": true
      }
     ],
-    "text": "Europe's trading empires are moving in. The balance of world power is shifting. The rift is closed, and you know why."
+    "beats": [
+     {
+      "at": 900,
+      "do": "hop",
+      "who": "hero*"
+     },
+     {
+      "at": 1300,
+      "do": "rift",
+      "prop": "rift",
+      "close": true
+     },
+     {
+      "at": 2400,
+      "do": "flash",
+      "color": 13220095
+     }
+    ],
+    "lines": [
+     {
+      "text": "The rift is closed, and you know why."
+     }
+    ]
    }
   ]
  },

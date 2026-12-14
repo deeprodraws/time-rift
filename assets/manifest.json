@@ -1,3 +1,24 @@
 {
-  "images": {}
+  "images": {
+    "hero_knight": "people/hero_knight.png",
+    "hero_knight_w": "people/hero_knight_w.png",
+    "hero_knight_u": "people/hero_knight_u.png",
+    "hero_knight_uw": "people/hero_knight_uw.png",
+    "knight": "people/knight.png",
+    "hero_healer": "people/hero_healer.png",
+    "hero_healer_w": "people/hero_healer_w.png",
+    "hero_healer_u": "people/hero_healer_u.png",
+    "hero_healer_uw": "people/hero_healer_uw.png",
+    "healer": "people/healer.png",
+    "hero_archer": "people/hero_archer.png",
+    "hero_archer_w": "people/hero_archer_w.png",
+    "hero_archer_u": "people/hero_archer_u.png",
+    "hero_archer_uw": "people/hero_archer_uw.png",
+    "archer": "people/archer.png",
+    "hero_mage": "people/hero_mage.png",
+    "hero_mage_w": "people/hero_mage_w.png",
+    "hero_mage_u": "people/hero_mage_u.png",
+    "hero_mage_uw": "people/hero_mage_uw.png",
+    "mage": "people/mage.png"
+  }
 }

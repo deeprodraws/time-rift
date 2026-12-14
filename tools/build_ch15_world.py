@@ -712,25 +712,112 @@ CAUSE = [
 ]
 
 A = lambda sprite, x, **k: dict({'sprite': sprite, 'x': x}, **k)
+P = lambda kind, x, **k: dict({'kind': kind, 'x': x}, **k)
+B = lambda at, do, **k: dict({'at': at, 'do': do}, **k)
+HEROES = [A('hero_knight', 150, hidden=True), A('hero_archer', 210, hidden=True),
+          A('hero_mage', 270, hidden=True, flip=True), A('hero_healer', 330, hidden=True, flip=True)]
+# Directed cutscenes: see the notes at the top of src/scenes/CutsceneScene.js.
 CUTSCENES = {
     'intro': [
-        {'bg': 'city', 'actors': [A('suleyman', 240), A('janissary', 180), A('vizier', 300, flip=True)],
-         'text': 'Three great Muslim empires rise in the Early Modern age: Ottoman, Safavid and Mughal. Each is founded by Turkic warriors from Central Asia. Each is built with gunpowder.'},
-        {'bg': 'city', 'fx': 'shake', 'actors': [A('gunner', 150), A('janissary', 520, toX=230, flip=True), A('janissary', 560, toX=270, flip=True)],
-         'text': '1453. Mehmed II turns his siege cannon on the walls of Constantinople. The old Byzantine capital becomes the heart of the Ottoman Empire.'},
-        {'bg': 'plain', 'fx': 'shake', 'actors': [A('selim', 130), A('gunner', 180), A('rider_red', 520, toX=330, flip=True), A('ismail', 400, flip=True)],
-         'text': '1514, Chaldiran. The Sunni Ottomans meet the Shi\'a Safavids of Persia. Cannon and muskets tear the Safavid cavalry apart.'},
-        {'bg': 'plain', 'actors': [A('babur', 150), A('elephant', 330, toX=420)],
-         'text': '1526, Panipat. Babur\'s guns panic a thousand war elephants. He takes Delhi and founds the Mughal dynasty in India.'},
-        {'bg': 'garden', 'actors': [A('akbar', 150), A('shahjahan', 330, flip=True)],
-         'text': 'The empires fill their capitals with domes, gardens and markets. But the gunpowder that built them is changing the world faster than they are.'},
-        {'bg': 'rift', 'fx': 'flash', 'actors': [A('hero_knight', 200), A('hero_mage', 280, flip=True)],
-         'text': 'A rift has torn through all three empires. Walk their capitals, learn how they rose, and find out why they fell.'}],
+        {'bg': 'city', 'title': '1450 - 1750', 'sub': 'The age of the gunpowder empires',
+         'cam': {'from': [130, 100, 1.35], 'to': [350, 96, 1.35], 'dur': 12000},
+         'actors': [A('janissary', 60, id='march', row=6, gap=34, back=True, dark=True, **{'from': 'left'})],
+         'lines': [
+             {'text': 'Three great Muslim empires rise in the Early Modern age: Ottoman, Safavid and Mughal.'},
+             {'text': 'Each is founded by Turkic warriors from Central Asia. Each is built with gunpowder.',
+              'do': [B(0, 'exit', who='march*', side='right', dur=2600, fast=False)]}]},
+
+        {'bg': 'walls', 'time': 'dawn', 'title': '1453', 'sub': 'Constantinople', 'cut': 'wipe',
+         'cam': {'from': [150, 110, 1.2], 'to': [240, 106, 1.0], 'dur': 5000},
+         'props': [P('banner', 26), P('cannon', 60, id='gun2', scale=0.85), P('cannon', 112, id='gun1'),
+                   P('wall', 404, id='wall', w=110, h=92)],
+         'actors': [A('gunner', 160, id='gunner'), A('janissary', -70, id='jan', row=3, gap=34, hidden=True)],
+         'lines': [
+             {'text': 'Mehmed II turns his giant siege cannon on the walls of Constantinople.',
+              'do': [B(300, 'emote', who='gunner', mark='!'), B(900, 'fire', to=[386, 108], **{'from': 'gun1'}),
+                     B(1700, 'fire', to=[400, 126], **{'from': 'gun2'}), B(2600, 'fire', to=[392, 98], **{'from': 'gun1'}),
+                     B(3250, 'cam', to=[380, 104, 1.3], dur=700), B(3300, 'crumble', prop='wall'), B(3350, 'flash')]},
+             {'text': 'The old Byzantine capital falls. It becomes the heart of the Ottoman Empire.',
+              'do': [B(0, 'cam', to=[250, 106, 1.05], dur=1300), B(200, 'show', who='jan*'),
+                     B(260, 'run', who='jan*', x=226, gap=42, dur=1300), B(1900, 'hop', who='jan*')]}]},
+
+        {'bg': 'plain', 'weather': 'sand', 'title': '1514', 'sub': 'Chaldiran', 'cut': 'wipe',
+         'cam': {'from': [120, 108, 1.25], 'to': [240, 104, 1.0], 'dur': 4000},
+         'props': [P('banner', 22), P('cannon', 96, id='c2', scale=0.85), P('cannon', 232, id='c1')],
+         'actors': [A('selim', 52, id='selim'), A('janissary', 132, id='jan', row=3, gap=30),
+                    A('ismail', 440, id='ismail', flip=True), A('rider_red', 560, id='rider', row=3, gap=46, flip=True)],
+         'lines': [
+             {'text': 'The Sunni Ottomans meet the Shi\'a Safavids of Persia. Shah Isma\'il trusts the charge of his horsemen.',
+              'do': [B(400, 'cam', to=[400, 108, 1.25], dur=900), B(900, 'emote', who='ismail', mark='!'),
+                     B(1500, 'run', who='rider*', x=312, gap=40, dur=1500, flip=True), B(1500, 'cam', to=[300, 104, 1.05], dur=1400)]},
+             {'speaker': 'Sultan Selim', 'who': 'selim', 'cutin': True, 'text': 'Hold the line. Let the guns answer them.'},
+             {'text': 'Cannon and muskets tear the Safavid cavalry apart. The Safavid drive to the west is stopped.',
+              'do': [B(150, 'volley', who='jan*'), B(350, 'fire', to=[320, 140], **{'from': 'c1'}), B(800, 'fall', who='rider0'),
+                     B(1000, 'volley', who='jan*'), B(1250, 'fire', to=[366, 140], **{'from': 'c2'}), B(1800, 'fall', who='rider1'),
+                     B(2100, 'exit', who='rider2', side='right'), B(2300, 'emote', who='ismail', mark='...'),
+                     B(2400, 'grade', time='smoke', dur=1500)]}]},
+
+        {'bg': 'plain', 'time': 'dusk', 'weather': 'embers', 'title': '1526', 'sub': 'Panipat', 'cut': 'wipe',
+         'cam': {'from': [110, 108, 1.2], 'to': [240, 104, 1.0], 'dur': 5000},
+         'props': [P('tent', 24, color=0x2f8f5a), P('cannon', 150, id='c1')],
+         'actors': [A('babur', 84, id='babur'), A('elephant', 540, id='ele', row=2, gap=74, flip=True)],
+         'lines': [
+             {'text': 'Babur faces the sultan of Delhi with a far smaller army. But he has brought cannon.',
+              'do': [B(300, 'run', who='ele*', x=296, gap=74, dur=1900, flip=True), B(400, 'shake', amt=2, dur=1800),
+                     B(450, 'sfx', name='rumble')]},
+             {'text': 'His guns panic the war elephants, and they trample their own side. Babur takes Delhi and founds the Mughal dynasty.',
+              'do': [B(200, 'fire', to=[286, 136], **{'from': 'c1'}), B(800, 'fire', to=[352, 136], **{'from': 'c1'}),
+                     B(1000, 'emote', who='ele*', mark='!'), B(1500, 'exit', who='ele*', side='right'), B(2700, 'hop', who='babur')]}]},
+
+        {'bg': 'city', 'time': 'gold', 'cam': {'from': [240, 100, 1.2], 'to': [240, 104, 1.0], 'dur': 6000},
+         'props': [P('minaret', 74, id='m1', hidden=True), P('dome', 126, id='d1', hidden=True), P('minaret', 178, id='m2', hidden=True),
+                   P('dome', 372, id='d2', hidden=True, color=0xc8553a, dark=0xa03c2a)],
+         'actors': [A('suleyman', 214, id='suleyman'), A('abbas', 264, id='abbas'), A('shahjahan', 314, id='shahjahan', flip=True)],
+         'lines': [
+             {'text': 'With their conquests secure, the empires build. Mosques, palaces, gardens and markets fill their capitals.',
+              'do': [B(300, 'rise', prop='m1'), B(600, 'rise', prop='d1'), B(900, 'rise', prop='m2'), B(1500, 'rise', prop='d2'),
+                     B(2400, 'sparkle', x=126, y=84), B(2600, 'sparkle', x=372, y=84)]},
+             {'text': 'But the gunpowder that built them is changing the world faster than they are.',
+              'do': [B(0, 'grade', time='night', dur=2600), B(400, 'cam', to=[264, 100, 1.25], dur=3000),
+                     B(1300, 'emote', who='suleyman', mark='...')]}]},
+
+        {'bg': 'city', 'time': 'night', 'weather': 'stars', 'cut': 'fade',
+         'cam': {'from': [240, 84, 1.3], 'to': [240, 104, 1.0], 'dur': 3500},
+         'props': [P('rift', 240, id='rift', y=82)],
+         'actors': HEROES,
+         'beats': [B(500, 'rift', prop='rift'), B(1300, 'show', who='hero*'), B(1350, 'sparkle', x=240, y=120),
+                   B(1700, 'hop', who='hero*'), B(2300, 'emote', who='hero_knight', mark='?')],
+         'lines': [
+             {'text': 'A rift has torn through all three empires.'},
+             {'text': 'Walk their capitals, learn how they rose, and find out why they fell.',
+              'do': [B(0, 'cam', to=[240, 112, 1.2], dur=2500), B(200, 'hop', who='hero*')]}]}],
+
     'outro': [
-        {'bg': 'garden', 'actors': [A('aurangzeb', 240)],
-         'text': 'By the early 1700s the Safavids have fallen and the Mughal Empire is breaking apart. The Ottomans endure, but they are in retreat.'},
-        {'bg': 'city', 'actors': [A('portuguese', 180), A('bernier', 300, flip=True)],
-         'text': 'Europe\'s trading empires are moving in. The balance of world power is shifting. The rift is closed, and you know why.'}],
+        {'bg': 'garden', 'time': 'dusk', 'weather': 'ash', 'title': '1707', 'sub': 'The death of Aurangzeb',
+         'cam': {'from': [240, 110, 1.35], 'to': [240, 104, 1.0], 'dur': 11000},
+         'actors': [A('aurangzeb', 240, id='aurangzeb')],
+         'lines': [
+             {'text': 'Aurangzeb conquers almost all of India, but decades of war empty the treasury. After him the Mughal Empire breaks apart.'},
+             {'text': 'By the 1720s the Safavids have fallen too. The Ottomans endure, but they are in retreat.',
+              'do': [B(0, 'grade', time='night', dur=3000)]}]},
+
+        {'bg': 'walls', 'title': 'The 1700s', 'sub': 'A shifting balance', 'cut': 'wipe',
+         'cam': {'from': [320, 108, 1.2], 'to': [240, 104, 1.0], 'dur': 6000},
+         'props': [P('ship', 580, id='ship', y=166, scale=1.6), P('crate', 150), P('goods', 190)],
+         'actors': [A('clothmaker', 110, id='maker'), A('portuguese', 256, id='trader', **{'from': 'right'}),
+                    A('bernier', 308, id='bernier', **{'from': 'right'})],
+         'lines': [
+             {'text': 'Europe\'s trading companies are moving in, hungry for Indian cotton and Persian silk.',
+              'do': [B(0, 'slide', prop='ship', x=424, dur=3500), B(2200, 'emote', who='maker', mark='?')]},
+             {'text': 'The Muslim empires paid little attention to Europe\'s new science and weapons. The balance of world power is shifting.',
+              'do': [B(0, 'grade', time='dusk', dur=2500)]}]},
+
+        {'bg': 'city', 'time': 'night', 'weather': 'stars',
+         'cam': {'from': [240, 100, 1.1], 'to': [240, 90, 1.25], 'dur': 4000},
+         'props': [P('rift', 240, id='rift', y=82, open=True)],
+         'actors': [dict(h, hidden=False) for h in HEROES],
+         'beats': [B(900, 'hop', who='hero*'), B(1300, 'rift', prop='rift', close=True), B(2400, 'flash', color=0xc9b8ff)],
+         'lines': [{'text': 'The rift is closed, and you know why.'}]}],
 }
 
 CHAPTER = {

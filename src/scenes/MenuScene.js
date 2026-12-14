@@ -73,7 +73,7 @@ export default class MenuScene extends Phaser.Scene {
         this.page.add(b);
       });
       this.page.add(txt(this, W / 2, H - 58, 'Pick a chapter to play solo or to host a room.', { ox: 0.5, oy: 0.5, color: '#6d6796' }));
-      this.page.add(txt(this, W / 2, H - 14, 'Chapter 15 music made with ElevenMusic', { ox: 0.5, oy: 0.5, color: '#4f4a72' }));
+      this.page.add(txt(this, W / 2, H - 14, 'Music made with ElevenMusic', { ox: 0.5, oy: 0.5, color: '#4f4a72' }));
       this.page.add(button(this, W / 2 - 100, H - 46, 200, 22, 'JOIN A ROOM WITH A CODE', () => this.scene.start('Lobby', { role: 'join' }), { stroke: 0x7df0ff, color: '#7df0ff' }));
     });
   }

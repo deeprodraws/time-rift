@@ -175,6 +175,44 @@ const PAINT = {
     g.fillStyle(0x3fb5c4, 1).fillRect(214, GROUND_Y + 2, 52, 26); g.fillStyle(0xdff7f8, 0.6).fillRect(226, GROUND_Y + 4, 28, 20);
     [40, 90, 130, 350, 390, 440].forEach(x => { g.fillStyle(0x24552f, 1).fillTriangle(x - 7, GROUND_Y + 2, x, GROUND_Y - 44, x + 7, GROUND_Y + 2); });
   },
+  // Outside a great city at first light: water, far domes, open ground for a siege.
+  walls(scene, layer, g) {
+    sky(g, 0x4a4f8a, 0xffc890);
+    g.fillStyle(0xfff0c0, 1).fillCircle(96, GROUND_Y - 34, 13);
+    g.fillStyle(0x6a6a9a, 1);
+    [[250, 30], [300, 46], [356, 34], [410, 26], [452, 38]].forEach(([x, r]) => { g.fillCircle(x, GROUND_Y - 34, r * 0.55).fillRect(x - r * 0.55, GROUND_Y - 34, r * 1.1, 14); });
+    [[226, 56], [276, 70], [330, 62], [386, 54], [436, 64]].forEach(([x, h]) => g.fillRect(x, GROUND_Y - 22 - h * 0.6, 3, h * 0.6));
+    g.fillStyle(0x3a5f9a, 1).fillRect(0, GROUND_Y - 22, W, 22);
+    g.fillStyle(0xffffff, 0.22); for (let x = 6; x < W; x += 26) g.fillRect(x + (x % 3) * 4, GROUND_Y - 18 + (x % 4) * 4, 10, 1);
+    ground(g, 0x9a8f5a);
+    g.fillStyle(0x857a48, 1); for (let x = 0; x < W; x += 18) g.fillRect(x + (x % 5), GROUND_Y + 5 + (x % 3) * 7, 8, 1);
+  },
+  // A palace hall: arches, lamps and a long carpet.
+  hall(scene, layer, g) {
+    g.fillStyle(0x2a1a3a, 1).fillRect(0, TOP, W, GROUND_Y - TOP);
+    for (let x = 0; x < W; x += 80) {
+      g.fillStyle(0x3d2850, 1).fillRect(x + 10, TOP + 30, 60, GROUND_Y - TOP - 30).fillCircle(x + 40, TOP + 32, 30);
+      g.fillStyle(0x1c2a5a, 1).fillRect(x + 24, TOP + 44, 32, 46).fillCircle(x + 40, TOP + 44, 16);
+      g.fillStyle(0xffe9b0, 0.5).fillRect(x + 28, TOP + 50, 2, 34).fillRect(x + 39, TOP + 40, 2, 44).fillRect(x + 50, TOP + 50, 2, 34);
+      g.fillStyle(0xe8b84a, 1).fillRect(x + 8, TOP + 100, 64, 2);
+      g.fillStyle(0x5a3a6a, 1).fillRect(x - 5, TOP, 10, GROUND_Y - TOP); g.fillStyle(0x7a5a8a, 1).fillRect(x - 5, TOP, 3, GROUND_Y - TOP);
+    }
+    g.fillStyle(0x2f8f8a, 1).fillRect(0, GROUND_Y - 12, W, 12);
+    for (let x = 0; x < W; x += 12) g.fillStyle(x % 24 ? 0xf0e8d8 : 0x3a6ac4, 1).fillRect(x + 2, GROUND_Y - 9, 6, 6);
+    ground(g, 0x6a4a3a);
+    g.fillStyle(0xa02a34, 1).fillRect(0, GROUND_Y + 6, W, 16);
+    g.fillStyle(0xe8b84a, 1).fillRect(0, GROUND_Y + 6, W, 1).fillRect(0, GROUND_Y + 21, W, 1);
+    for (let x = 6; x < W; x += 20) g.fillRect(x, GROUND_Y + 12, 6, 4);
+  },
+  // An army camp at night under the stars.
+  camp(scene, layer, g) {
+    sky(g, 0x0a0d24, 0x2a2f5a);
+    for (let i = 0; i < 46; i++) g.fillStyle(0xffffff, 0.5 + (i % 3) * 0.2).fillRect((i * 97) % W, TOP + (i * 41) % 90, 1, 1);
+    g.fillStyle(0xf4f0d8, 1).fillCircle(400, 50, 11); g.fillStyle(0x0a0d24, 1).fillCircle(395, 47, 10);
+    hills(g, 0x1a1c3a, GROUND_Y, 5);
+    [[50, 0x3a2a4a], [120, 0x4a2a3a], [360, 0x3a2a4a], [430, 0x4a2a3a]].forEach(([x, c]) => { g.fillStyle(c, 1).fillTriangle(x - 20, GROUND_Y, x, GROUND_Y - 30, x + 20, GROUND_Y); g.fillStyle(0xffb060, 0.8).fillRect(x - 2, GROUND_Y - 8, 4, 8); });
+    ground(g, 0x3a3428);
+  },
   // The tear in time itself.
   rift(scene, layer, g) {
     g.fillStyle(0x0b0816, 1).fillRect(0, TOP, W, BOTTOM - TOP);
@@ -199,7 +237,7 @@ export function paintBackdrop(scene, layer, key) {
 // little against the scene behind them. `back` is behind the actors, `front`
 // is in front of them.
 export function paintAtmosphere(scene, back, front, key, n = 0) {
-  const day = ['court', 'estate', 'kamakura', 'city', 'plain', 'garden'].includes(key);
+  const day = ['court', 'estate', 'kamakura', 'city', 'plain', 'garden', 'walls'].includes(key);
   if (day) {
     const tint = key === 'city' ? 0xffc8a8 : key === 'plain' ? 0xd8d2c4 : 0xffffff;
     for (let i = 0; i < 3; i++) {
@@ -242,7 +280,10 @@ export function paintAtmosphere(scene, back, front, key, n = 0) {
     f.fillRect(-16, TOP, 34, BOTTOM - TOP).fillRect(W - 18, TOP, 34, BOTTOM - TOP);
     f.fillTriangle(18, TOP, 62, TOP, 18, TOP + 46).fillTriangle(W - 18, TOP, W - 62, TOP, W - 18, TOP + 46);
     f.fillRect(40, TOP, 1, 26); f.fillStyle(0xffd27a, 1).fillRect(38, TOP + 26, 5, 7); f.fillStyle(0xfff3b8, 1).fillRect(39, TOP + 28, 3, 3);
-  } else if (key === 'plain' || key === 'battle') {
+  } else if (key === 'hall') {
+    f.fillRect(-10, TOP, 30, BOTTOM - TOP).fillRect(W - 20, TOP, 30, BOTTOM - TOP).fillRect(0, TOP, W, 5);
+    [70, 170, 310, 410].forEach((x, i) => { f.fillStyle(ink, 0.94).fillRect(x, TOP, 1, 14 + (i % 2) * 8); f.fillStyle(0xffd27a, 1).fillRect(x - 2, TOP + 14 + (i % 2) * 8, 5, 7); f.fillStyle(0xfff3b8, 1).fillRect(x - 1, TOP + 16 + (i % 2) * 8, 3, 3); });
+  } else if (key === 'plain' || key === 'battle' || key === 'walls' || key === 'camp') {
     for (let x = -6; x < W + 6; x += 9) f.fillTriangle(x, BOTTOM, x + 4, BOTTOM - 8 - (x * 7 % 9), x + 8, BOTTOM);
     [14, 26, W - 22].forEach((x, i) => { f.fillRect(x, TOP + 30 + i * 12, 2, BOTTOM - TOP); f.fillTriangle(x - 2, TOP + 30 + i * 12, x + 1, TOP + 18 + i * 12, x + 4, TOP + 30 + i * 12); });
   } else if (key === 'garden') {

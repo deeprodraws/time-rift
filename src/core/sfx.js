@@ -17,7 +17,14 @@ const DEFS = {
   phase: [90, 0.5, 'sawtooth', 45],
   super: [330, 0.6, 'sawtooth', 1320],
   pickup: [880, 0.12, 'square', 1760],
-  talk: [300, 0.04, 'square', 320]
+  talk: [300, 0.04, 'square', 320],
+  // cutscenes (the fifth number is loudness)
+  boom: [120, 0.45, 'sawtooth', 28, 0.16],
+  crack: [1400, 0.07, 'square', 180, 0.07],
+  rumble: [60, 0.9, 'sawtooth', 38, 0.1],
+  drum: [110, 0.35, 'sine', 42, 0.22],
+  whoosh: [180, 0.22, 'triangle', 900, 0.07],
+  alert: [880, 0.1, 'square', 1320, 0.06]
 };
 
 export const sfx = {
@@ -26,14 +33,14 @@ export const sfx = {
     try {
       ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
       if (ctx.state === 'suspended') ctx.resume();
-      const [f0, dur, type, f1] = DEFS[name];
+      const [f0, dur, type, f1, vol = 0.05] = DEFS[name];
       const t = ctx.currentTime;
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.type = type;
       osc.frequency.setValueAtTime(f0, t);
       osc.frequency.exponentialRampToValueAtTime(f1, t + dur);
-      gain.gain.setValueAtTime(0.05, t);
+      gain.gain.setValueAtTime(vol, t);
       gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
       osc.connect(gain).connect(ctx.destination);
       osc.start(t);

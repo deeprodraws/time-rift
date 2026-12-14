@@ -166,21 +166,43 @@ function begin() {
 
 // Recorded tracks. A name listed here plays its file instead of the chiptune
 // of the same name; if the file cannot load or play, the chiptune takes over.
-// "Bazaar Breeze" was made with ElevenMusic.
-const FILES = { caravan: 'assets/music/bazaar-breeze.mp3' };
-const FILE_VOLUME = 0.45;
+// Names that share a file keep playing without a break when the game moves
+// from one to the other (menu -> cutscene -> overworld), and a change of file
+// fades across. Both recordings were made with ElevenMusic.
+const ADVENTURE = 'assets/music/sands-of-home.mp3', BOSS = 'assets/music/boss-blitzfire.mp3';
+const FILES = { story: ADVENTURE, caravan: ADVENTURE, world: ADVENTURE, bazaar: ADVENTURE, battle: BOSS };
+const FILE_VOLUME = 0.4;
 let tape = null, tapeName = null;
 
-function stopTape() { if (tape) { tape.pause(); tape = null; tapeName = null; } }
+function fade(a, to, ms, then) {
+  const from = a.volume, t0 = performance.now();
+  clearInterval(a._fade);
+  a._fade = setInterval(() => {
+    const k = Math.min(1, (performance.now() - t0) / ms);
+    a.volume = Math.max(0, Math.min(1, from + (to - from) * k));
+    if (k >= 1) { clearInterval(a._fade); if (then) then(); }
+  }, 40);
+}
+function stopTape() {
+  if (!tape) return;
+  const old = tape;
+  tape = null; tapeName = null;
+  fade(old, 0, 450, () => old.pause());
+}
 function playTape(name) {
-  if (tapeName === name && tape) { if (tape.paused) tape.play().catch(() => {}); return true; }
+  const file = FILES[name];
+  if (tape && tapeName === file) { tape.playbackRate = 1; if (tape.paused) tape.play().catch(() => {}); return true; }
   stopTape();
   try {
-    const a = new Audio(FILES[name]);
-    a.loop = true; a.preload = 'auto'; a.volume = muted ? 0 : FILE_VOLUME;
-    a.addEventListener('error', () => { if (tape === a) { delete FILES[name]; tape = null; tapeName = null; if (wanted === name) begin(); } });
-    tape = a; tapeName = name;
+    const a = new Audio(file);
+    a.loop = true; a.preload = 'auto'; a.volume = 0;
+    a.addEventListener('error', () => {
+      Object.keys(FILES).forEach(k => { if (FILES[k] === file) delete FILES[k]; });
+      if (tape === a) { tape = null; tapeName = null; begin(); }
+    });
+    tape = a; tapeName = file;
     a.play().catch(() => {});      // before the first click this is refused; unlock() tries again
+    if (!muted) fade(a, FILE_VOLUME, 700);
     return true;
   } catch (e) { return false; }
 }
@@ -189,7 +211,6 @@ export const music = {
   // Safe to call before the first click: the track starts as soon as audio unlocks.
   play(name) {
     if (FILES[name]) {
-      if (wanted === name && tape) return;
       wanted = name; cur = null;
       if (playTape(name)) return;
     }
@@ -201,10 +222,10 @@ export const music = {
   stop() { wanted = null; cur = null; stopTape(); },
   // For tests: what is playing right now.
   state() { return { wanted, file: tapeName, playing: !!tape && !tape.paused, seconds: tape ? tape.currentTime : 0, chiptune: !!cur }; },
-  setRate(r) { rate = r; },
+  setRate(r) { rate = r; if (tape) tape.playbackRate = Math.min(1.25, r); },
   setMuted(m) {
     muted = m;
-    if (tape) tape.volume = m ? 0 : FILE_VOLUME;
+    if (tape) { clearInterval(tape._fade); tape.volume = m ? 0 : FILE_VOLUME; }
     if (master) master.gain.value = m ? 0 : VOLUME;
   },
   // Browsers only allow sound after a user gesture; main.js calls this on the first one.
