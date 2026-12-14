@@ -21,14 +21,16 @@ export default class BootScene extends Phaser.Scene {
 
     const manifest = this.cache.json.get('manifest') || {};
     const images = manifest.images || {};
-    const keys = Object.keys(images);
+    const sheets = manifest.sheets || {};   // spritesheets: { key: { file, w, h } }
+    const keys = Object.keys(images).concat(Object.keys(sheets));
     const done = () => {
       makePeople(this);          // first, so these win over the older 16x16 placeholders
       makePlaceholders(this);
       this.scene.start('Menu');
     };
     if (!keys.length) { done(); return; }
-    keys.forEach(key => this.load.image(key, 'assets/' + images[key]));
+    Object.keys(images).forEach(key => this.load.image(key, 'assets/' + images[key]));
+    Object.entries(sheets).forEach(([key, sh]) => this.load.spritesheet(key, 'assets/' + sh.file, { frameWidth: sh.w, frameHeight: sh.h }));
     this.load.once('complete', done);
     this.load.start();
   }
