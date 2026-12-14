@@ -574,6 +574,12 @@ function paintSmall(scene) {
   S('c4_torch', 10, 16, ({ R, A }) => { R('#6b4630', 4, 6, 2, 10); R('#ff8a2a', 3, 2, 4, 4); R('#ffe08a', 4, 1, 2, 3); A('#ff8a2a', 0.5, 2, 0, 6, 2); });
   S('c4_ripple', 14, 14, ({ E }) => { E('#b06bff', 7, 7, 6, 6, 0.5); E('#c9b8ff', 7, 7, 4, 4); E('#ffffff', 7, 7, 2, 2); });
   S('c4_note', 10, 6, ({ R }) => { R('#e8dcb8', 0, 0, 10, 6); R('#b8312a', 1, 1, 2, 4); R('#4a3a2a', 4, 1, 5, 1); R('#4a3a2a', 4, 3, 4, 1); R('#4a3a2a', 4, 5, 5, 1); });
+  // the goal pointer: a gold arrowhead pointing right (rotated in play)
+  S('c4_goal', 13, 11, ({ R }) => {
+    R('#ffd75e', 0, 4, 7, 3);
+    for (let c = 6; c <= 12; c++) { const h = 12 - c; R('#ffd75e', c, 5 - h, 1, 2 * h + 1); }
+    R('#fff2b0', 1, 5, 9, 1);
+  });
   S('c4_arrow', 12, 3, ({ R }) => { R('#c9a870', 1, 1, 9, 1); R('#dfe6ee', 10, 0, 2, 3); R('#f4f1e8', 0, 0, 2, 3); });
   // ripe rice on a paddy, after the torch, after the Mongols ate it
   S('c4_ripe', 16, 16, ({ R }) => {

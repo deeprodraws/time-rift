@@ -44,6 +44,10 @@ export function create(S) {
   st.bar = S.add.rectangle(W / 2 - 59, 20, 118, 6, 0xd6432e).setOrigin(0).setDepth(101).setVisible(false);
   st.barText = txt(S, W / 2, 33, 'Mongol strength', { ox: 0.5, color: '#f3ecdc' }).setDepth(101).setVisible(false);
 
+  // The goal arrow: bobs over the next person or place, or sits at the screen
+  // edge pointing the way (to the right gate when the goal is in another area).
+  st.goalArrow = S.add.image(0, 0, 'c4_goal').setDepth(102).setVisible(false);
+
   const orig = S.refresh.bind(S);
   S.refresh = () => { orig(); refresh(S); };
 }
@@ -87,6 +91,7 @@ function refresh(S) {
   else setHud(S, '');
   S.speedMul = f.carrying ? 0.85 : 1;
   if (st.carryImg) st.carryImg.setVisible(!!f.carrying);
+  pickGoal(S);
 }
 
 // ---------------------------------------------------------------- areas
@@ -215,6 +220,7 @@ export function update(S, time, dt) {
     const on = !!(f.torch && st.c.column && !f.mongols_tired);
     st.torchImg.setVisible(on).setPosition(Math.round(S.px + 7), Math.round(S.py - 4));
   }
+  goalArrow(S, time);
   if (S.busy()) return;
 
   if (st.c.checks) checkpoints(S);
@@ -753,4 +759,118 @@ function minigame(S, kind) {
     };
     draw();
   }
+}
+
+// ---------------------------------------------------------------- the goal arrow
+
+// Where each quest step happens: [area, what to point at]. "what" is a
+// person's id (or a list, nearest wins), a special target, or a function of
+// the flags for steps that move around (carrying a load, a tug of war...).
+const SUPPLY = [['rice', 'serf'], ['charcoal', 'burner'], ['hay', 'haycutter'], ['arrows', 'fletcher'], ['rope', 'roper']];
+const GOALS = {
+  reg_met: ['dadu', 'registrar'],
+  rank3: ['dadu', f => f.actors_start && !(f.actors >= 3) ? ['lost1', 'lost2', 'lost3'] : 'manager'],
+  rank2: ['dadu', 'astronomer'],
+  rank1: ['fields', 'chabi'],
+  ponies_herded: ['fields', 'pony'],
+  khan_met: ['dadu', 'khan'],
+  zhu_met: ['country', 'zhu'],
+  rice_done: ['country', f => f.carrying || f.rice >= 3 ? 'elder' : 'storeclerk'],
+  lotus_met: ['country', f => f.lotus_met ? 'rebel1' : 'lotus'],
+  zhu_gone: ['country', 'zhu'],
+  ming: ['country', 'ripple'],
+  hw_done: ['country', f => !f.hw_start || (f.boards >= 4 && f.plots >= 4) ? 'hongwu'
+    : [1, 2, 3, 4].flatMap(i => [f['board' + i] ? null : 'board' + i, f['wild' + i] ? null : 'wild' + i]).filter(Boolean)],
+  stock_start: ['fort', 'steward'],
+  stock_done: ['fort', f => f.carrying ? 'station' : (SUPPLY.find(([it]) => !f['got_' + it]) || [0, 'steward'])[1]],
+  lord_done: ['fort', f => f.shout_won ? 'lord' : 'champion'],
+  war_start: ['river', 'general'],
+  mongols_tired: ['river', f => f.torch ? 'paddy' : 'general'],
+  rout: ['river', 'general'],
+  'shards>=18': [null, 'shard'],
+  never: ['dadu', 'gate'],
+};
+
+const stepKey = s => [].concat(s.done)[0];
+
+// The goal line and arrow follow the first unfinished step that happens in
+// the area you are in, else the first unfinished step anywhere.
+function pickGoal(S) {
+  const st = S.c4;
+  const steps = [];
+  for (const q of S.world.quests || []) {
+    if (q.start && !S.ok(q.start)) continue;
+    const step = q.steps.find(x => !S.ok(x.done));
+    if (step) steps.push(step);
+  }
+  const pick = steps.find(x => (GOALS[stepKey(x)] || [])[0] === st.id) || steps[0];
+  if (pick) { st.goal = GOALS[stepKey(pick)] || null; S.goalText = pick.text; }
+  else st.goal = S.state.shards >= S.need ? GOALS.never : GOALS['shards>=18'];
+}
+
+// Which exit of area "from" starts the shortest way to area "to".
+function nextExit(S, from, to) {
+  const A = S.world.areas, prev = { [from]: null }, queue = [from];
+  while (queue.length) {
+    const a = queue.shift();
+    if (a === to) break;
+    for (const [ch, e] of Object.entries(A[a].exits || {})) {
+      if (!(e.to in prev)) { prev[e.to] = [a, ch]; queue.push(e.to); }
+    }
+  }
+  if (!(to in prev)) return null;
+  let a = to;
+  while (prev[a] && prev[a][0] !== from) a = prev[a][0];
+  return prev[a] ? prev[a][1] : null;
+}
+
+// The spot to point at, in world pixels: feet (x, y) and how tall it is (h).
+export function goalTarget(S) {
+  const st = S.c4, g = st.goal;
+  if (!g) return null;
+  const f = flags(S);
+  const [area] = g;
+  let what = g[1];
+  if (typeof what === 'function') what = what(f);
+  if (area && area !== st.id) {
+    const ch = nextExit(S, st.id, area), spots = ch && S.exits[ch];
+    if (!spots || !spots.length) return null;
+    const e = spots[Math.floor(spots.length / 2)];
+    return { x: e.x, y: e.y, h: 6 };
+  }
+  const me = { x: S.px, y: S.py };
+  const near = list => list.sort((a, b) => dist(a, me) - dist(b, me))[0] || null;
+  if (what === 'pony') return near(st.ponies.filter(o => !o.penned).map(o => ({ x: o.x, y: o.y, h: 20 })));
+  if (what === 'paddy') return near(st.paddies.filter(p => !paddyState(S, p.i)).map(p => ({ x: (p.x + p.w / 2) * TILE, y: (p.y + p.h / 2) * TILE, h: 4 })));
+  if (what === 'station') { const s = st.stations.find(x => x.item === f.carryItem); return s ? { x: s.x, y: s.y, h: 18 } : null; }
+  if (what === 'ripple') return near(S.items.filter(it => it.def.sprite === 'c4_ripple' && it.img.visible).map(it => ({ x: it.x, y: it.y, h: 16 })));
+  if (what === 'shard') return near((S.shards || []).filter(s => !S.state.taken[s.eid] && s.img.active !== false).map(s => ({ x: s.x, y: s.y, h: 14 })));
+  if (what === 'gate') return S.gate ? { x: S.gate.x, y: S.gate.y, h: 40 } : null;
+  const names = [].concat(what);
+  return near(S.npcs.filter(n => names.includes(n.def.id) && n.img.visible && n.x > -900).map(n => ({ x: n.x, y: n.y, h: 34 })));
+}
+
+function goalArrow(S, time) {
+  const st = S.c4, a = st.goalArrow;
+  if (!a) return;
+  const t = S.busy() ? null : goalTarget(S);
+  if (!t || Math.hypot(t.x - S.px, t.y - S.py) < 22) { a.setVisible(false); return; }
+  const Z = S.Z, m = 12, top = 34, bot = H - 26;
+  const px = (S.px - S.camX) * Z, py = (S.py - 12 - S.camY) * Z;
+  const sx = (t.x - S.camX) * Z, sy = (t.y - t.h - 10 - S.camY) * Z;
+  if (sx > m && sx < W - m && sy > top && sy < bot) {
+    // On screen: bob over it, pointing down.
+    a.setPosition(Math.round(sx), Math.round(sy - 3 + 3 * Math.sin(time / 170))).setRotation(Math.PI / 2);
+  } else {
+    // Off screen: sit at the edge, on the line from you toward it.
+    const ang = Math.atan2(sy - py, sx - px), dx = Math.cos(ang), dy = Math.sin(ang);
+    let k = Infinity;
+    if (dx > 0.001) k = Math.min(k, (W - m - px) / dx);
+    if (dx < -0.001) k = Math.min(k, (m - px) / dx);
+    if (dy > 0.001) k = Math.min(k, (bot - py) / dy);
+    if (dy < -0.001) k = Math.min(k, (top - py) / dy);
+    k = Math.max(0, k - 2 - 2 * Math.sin(time / 150));
+    a.setPosition(Math.round(px + dx * k), Math.round(py + dy * k)).setRotation(ang);
+  }
+  a.setVisible(true);
 }

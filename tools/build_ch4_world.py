@@ -815,6 +815,9 @@ for a in AREAS.values():
 
 
 QUESTS = [
+    {'id': 'ponies', 'title': 'Farmland or Pasture', 'start': 'ponies_start', 'steps': [
+        {'text': 'Herd 4 ponies into the pen', 'done': 'ponies_herded'},
+        {'text': 'Return to Lady Chabi', 'done': 'rank1'}]},
     {'id': 'papers', 'title': 'Ranked in Dadu', 'steps': [
         {'text': 'Meet the registrar by the south gate', 'done': 'reg_met'},
         {'text': 'Find the theater manager\'s three actors', 'done': 'rank3'},
@@ -836,9 +839,6 @@ QUESTS = [
         {'text': 'Take the south gate to Vietnam', 'done': 'war_start'},
         {'text': 'Wear down the Mongol column', 'done': 'mongols_tired'},
         {'text': 'Tell the Tran general', 'done': 'rout'}]},
-    {'id': 'ponies', 'title': 'Farmland or Pasture', 'start': 'ponies_start', 'steps': [
-        {'text': 'Herd 4 ponies into the pen', 'done': 'ponies_herded'},
-        {'text': 'Return to Lady Chabi', 'done': 'rank1'}]},
     {'id': 'rift', 'title': 'The Khan Who Could Not Stop', 'start': 'khan_met', 'steps': [
         {'text': 'Collect 18 time shards', 'done': 'shards>=18'},
         {'text': 'Enter the rift on the palace terrace', 'done': 'never'}]},

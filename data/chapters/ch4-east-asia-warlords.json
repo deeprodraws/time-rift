@@ -694,6 +694,21 @@
   "intro": "Find 18 time shards to open the rift. Start with the registrar beside you, by the south gate. Press J for your journal.",
   "quests": [
    {
+    "id": "ponies",
+    "title": "Farmland or Pasture",
+    "start": "ponies_start",
+    "steps": [
+     {
+      "text": "Herd 4 ponies into the pen",
+      "done": "ponies_herded"
+     },
+     {
+      "text": "Return to Lady Chabi",
+      "done": "rank1"
+     }
+    ]
+   },
+   {
     "id": "papers",
     "title": "Ranked in Dadu",
     "steps": [
@@ -788,21 +803,6 @@
      {
       "text": "Tell the Tran general",
       "done": "rout"
-     }
-    ]
-   },
-   {
-    "id": "ponies",
-    "title": "Farmland or Pasture",
-    "start": "ponies_start",
-    "steps": [
-     {
-      "text": "Herd 4 ponies into the pen",
-      "done": "ponies_herded"
-     },
-     {
-      "text": "Return to Lady Chabi",
-      "done": "rank1"
      }
     ]
    },
