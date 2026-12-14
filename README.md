@@ -212,6 +212,13 @@ under a track name and it plays instead of the chiptune of that name (the
 chiptune stays as the fallback). The adventure theme "Sands of Home" and the
 battle theme "Boss Blitzfire" were made with ElevenMusic.
 
+## Which music plays where
+
+`src/core/music.js` maps track names to files: menus and cutscenes share the
+big theme, walking around a chapter gets a calmer track written for its region
+(`world.music` in the chapter, e.g. `bazaar`), and the battle has its own.
+Add a region by dropping an MP3 in `assets/music/` and adding one name to `FILES`.
+
 ## Directing cutscenes
 
 Cutscenes are written as data in each chapter (see `CUTSCENES` in

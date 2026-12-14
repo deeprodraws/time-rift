@@ -170,7 +170,9 @@ function begin() {
 // from one to the other (menu -> cutscene -> overworld), and a change of file
 // fades across. Both recordings were made with ElevenMusic.
 const ADVENTURE = 'assets/music/sands-of-home.mp3', BOSS = 'assets/music/boss-blitzfire.mp3';
-const FILES = { story: ADVENTURE, caravan: ADVENTURE, world: ADVENTURE, bazaar: ADVENTURE, battle: BOSS };
+// Cutscenes and menus get the big theme; walking around gets a calmer one
+// written for the chapter's region; the fight has its own.
+const FILES = { story: ADVENTURE, caravan: ADVENTURE, world: ADVENTURE, bazaar: 'assets/music/bazaar-stroll.mp3', battle: BOSS };
 const FILE_VOLUME = 0.4;
 let tape = null, tapeName = null;
 

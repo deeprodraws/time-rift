@@ -8,7 +8,7 @@
 // assets/manifest.json under the same key: anything already loaded is skipped.
 
 const OUT = '#1b1422';
-const SKIN = { fair: '#f0c8a0', tan: '#d9a877', brown: '#b07a4e', dark: '#8a5a36', pale: '#f6dcc4' };
+const SKIN = { fair: '#faba95', tan: '#eca97c', brown: '#c98a5e', dark: '#9a6440', pale: '#fdd3b4' };
 
 // Darker shades lean cool and purple, lighter ones lean warm, the way 16-bit
 // console art shades: it reads as light and air instead of flat plastic.
@@ -17,6 +17,43 @@ function mix(hex, f) {
   const k = f < 1 ? [0.96, 0.92, 1.1] : [1.03, 1.0, 0.92];
   const ch = (s, i) => Math.max(0, Math.min(255, Math.round(((n >> s) & 255) * f * k[i])));
   return '#' + ((1 << 24) | (ch(16, 0) << 16) | (ch(8, 1) << 8) | ch(0, 2)).toString(16).slice(1);
+}
+
+// A five-step ramp for any colour, the way the generated hero sprites shade:
+// shadows get much darker and swing toward purple (yellow goes through orange
+// and red, white goes blue-grey); highlights get paler and warmer.
+// level: -2 deep shadow, -1 shadow, 0 base, 1 light, 2 shine.
+const toneCache = {};
+function tone(hex, level) {
+  if (!level) return hex;
+  const key = hex + level;
+  if (toneCache[key]) return toneCache[key];
+  const n = parseInt(hex.slice(1), 16);
+  let r = ((n >> 16) & 255) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+  let l = (mx + mn) / 2, sat = d ? d / (1 - Math.abs(2 * l - 1)) : 0, h = 0;
+  if (d) h = mx === r ? ((g - b) / d + 6) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  h *= 60;
+  const toward = (target, amt) => { const diff = ((target - h + 540) % 360) - 180; h = (h + Math.max(-amt, Math.min(amt, diff)) + 360) % 360; };
+  const k = Math.abs(level);
+  if (level < 0) {
+    if (d < 0.13) { h = 226; sat = 0.2 + 0.09 * k; } else { toward(268, 11 * k); sat = Math.min(1, sat + 0.04 * k); }
+    l *= k === 1 ? 0.66 : 0.4;
+  } else {
+    if (d >= 0.13) toward(52, 9 * k);
+    sat *= k === 1 ? 0.92 : 0.7;
+    l += (1 - l) * (k === 1 ? 0.36 : 0.68);
+  }
+  const c = (1 - Math.abs(2 * l - 1)) * sat, x = c * (1 - Math.abs(((h / 60) % 2) - 1)), m = l - c / 2;
+  [r, g, b] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
+  const to = v => Math.max(0, Math.min(255, Math.round((v + m) * 255)));
+  return (toneCache[key] = '#' + ((1 << 24) | (to(r) << 16) | (to(g) << 8) | to(b)).toString(16).slice(1));
+}
+
+function blend(a, b, t) {
+  const x = parseInt(a.slice(1), 16), y = parseInt(b.slice(1), 16);
+  const ch = sft => Math.round(((x >> sft) & 255) * (1 - t) + ((y >> sft) & 255) * t);
+  return '#' + ((1 << 24) | (ch(16) << 16) | (ch(8) << 8) | ch(0)).toString(16).slice(1);
 }
 
 // Every transparent pixel that touches a painted one becomes outline.
@@ -72,38 +109,44 @@ function sprite(scene, key, paint) {
   paint(P, E);
   const tex = scene.textures.createCanvas(key, GW, GH), c = tex.getContext();
   const at = (x, y) => (x < 0 || y < 0 || x >= GW || y >= GH ? null : px[y * GW + x]);
-  const run = (x, y, dx, dy, col) => { let n = 0; while (n < 4) { const q = at(x + dx * (n + 1), y + dy * (n + 1)); if (!q || q.col !== col) break; n++; } return n; };
+  const run = (x, y, dx, dy, col) => { let n = 0; while (n < 6) { const q = at(x + dx * (n + 1), y + dy * (n + 1)); if (!q || q.col !== col) break; n++; } return n; };
   for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) {
     const q = at(x, y);
     if (!q) continue;
     let col = q.col;
     if (!q.raw) {
+      // Light falls from the top left. Each flat area gets a deep shadow along
+      // its far edges, a shadow band inside that, a lit rim and a spot of shine.
       const R = run(x, y, 1, 0, col), L = run(x, y, -1, 0, col), B = run(x, y, 0, 1, col), T = run(x, y, 0, -1, col);
-      if ((R === 0 && L >= 2) || (B === 0 && T >= 2)) col = mix(col, 0.7);          // far edge: core shadow
-      else if ((R === 1 && L >= 3) || (B === 1 && T >= 3)) col = mix(col, 0.86);    // next to it: half tone
-      else if ((T === 0 && B >= 2 && L >= 1) || (L === 0 && R >= 3 && T >= 1)) col = mix(col, 1.14);   // lit edge
+      const wide = L + R, tall = T + B;
+      let lv = 0;
+      if (B === 0 && tall >= 2) lv--;
+      if (R === 0 && wide >= 2) lv--;
+      if (!lv && ((B === 1 && tall >= 4) || (R === 1 && wide >= 4))) lv = -1;
+      if (!lv && R === 2 && wide >= 6 && B <= 2) lv = -1;
+      if (!lv && T === 0 && tall >= 2 && L <= R) lv = 1;
+      if (!lv && L === 0 && wide >= 3 && T <= B) lv = 1;
+      if (lv >= 0 && T === 1 && L === 1 && wide >= 4 && tall >= 3) lv = 2;
+      if (lv === 1 && T === 0 && L === 1 && wide >= 5) lv = 2;
+      col = tone(col, Math.max(-2, lv));
     }
     c.fillStyle = col; c.fillRect(x, y, 1, 1);
   }
-  // outline: nearly black, with a breath of the colour it wraps
+  // outline: black, as on the generated sprites
+  c.fillStyle = '#07040c';
   for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) {
-    if (at(x, y)) continue;
-    const n = at(x, y - 1) || at(x - 1, y) || at(x + 1, y) || at(x, y + 1);
-    if (!n) continue;
-    const v = parseInt(n.col.slice(1), 16);
-    c.fillStyle = `rgb(${Math.round(((v >> 16) & 255) * 0.1 + 6)},${Math.round(((v >> 8) & 255) * 0.07 + 3)},${Math.round((v & 255) * 0.12 + 12)})`;
-    c.fillRect(x, y, 1, 1);
+    if (!at(x, y) && (at(x, y - 1) || at(x - 1, y) || at(x + 1, y) || at(x, y + 1))) c.fillRect(x, y, 1, 1);
   }
   tex.refresh();
 }
 
-const GOLD = '#e8b84a', STEEL = '#b9c2cc', INK = '#22202e', WOOD = '#7a5236', PAPER = '#f4ead0';
+const GOLD = '#ee9c2e', STEEL = '#b5c7d8', INK = '#22202e', WOOD = '#8a5230', PAPER = '#f4ead0', LINE = '#07040c';
 
 // Head goes from x 7..16; hats sit on rows -1..9, the face is rows 10..15.
 function hat(P, E, o, back) {
   const c = o.hatCol || '#f1ece0', d = mix(c, 0.74);
   const hair = o.hair || o.beard || o.moustache || '#2a1c18';
-  const locks = () => { P(hair, 6, 10, 1, 3); P(hair, 17, 10, 1, 3); };
+  const locks = () => { P(hair, 6, 10, 1, 1); P(hair, 17, 10, 1, 1); };
   const folds = () => { P(d, 8, 3, 1, 3, true); P(d, 11, 5, 1, 4, true); P(d, 14, 3, 1, 4, true); P(d, 16, 6, 1, 2, true); };
   switch (o.hat) {
     case 'turban': E(c, 11.5, 5.5, 6.5, 4.5, false, 9); folds(); break;
@@ -180,42 +223,71 @@ function person(P, E, o, walk, back) {
     P(boots, walk ? 7 : 8, 28, 3, 2); P(boots, 13, walk ? 27 : 28, 3, walk ? 2 : 2);
     P(body, 6, 22, 12, 6);
     if (o.trim) P(o.trim, 6, 27, 12, 1, true);
-    P(seam, 11, 23, 1, 4, true);
+    P(tone(body, -2), 11, 23, 2, 4, true);
   } else {
     const leg = o.legs || '#4a4458';
     P(leg, walk ? 7 : 8, 24, 3, 4); P(leg, 13, 24, 3, walk ? 3 : 4);
     P(boots, walk ? 6 : 7, 28, 4, 2); P(boots, 13, walk ? 27 : 28, 4, 2);
   }
-  // torso, arms, hands
+  // torso, wide sleeves, cuffs and small hands
   P(body, 7, 16, 10, long ? 7 : 8);
   const la = walk ? 1 : 0, ra = walk ? -1 : 0;
-  P(sleeve, 4, 17 + la, 3, 6); P(sleeve, 17, 17 + ra, 3, 6);
-  P(skin, 4, 23 + la, 3, 2); P(skin, 17, 23 + ra, 3, 2);
+  const cuff = o.cuff || (long ? (o.collar || '#e4e8ee') : null), skinD = blend(skin, '#a8402e', 0.3);
+  P(sleeve, 3, 17 + la, 4, 5); P(sleeve, 17, 17 + ra, 4, 5);
+  P(sleeve, 4, 16 + la, 3, 1); P(sleeve, 17, 16 + ra, 3, 1);
+  P(cuff || sleeve, 3, 22 + la, 4, 1, !!cuff); P(cuff || sleeve, 17, 22 + ra, 4, 1, !!cuff);
+  P(skin, 4, 23 + la, 2, 2, true); P(skinD, 4, 24 + la, 2, 1, true);
+  P(skin, 18, 23 + ra, 2, 2, true); P(skinD, 18, 24 + ra, 2, 1, true);
   if (o.top) P(o.top, 7, 16, 10, 6);
-  if (o.vest) { if (back) P(o.vest, 7, 16, 10, long ? 11 : 8); else { P(o.vest, 7, 16, 3, long ? 11 : 8); P(o.vest, 14, 16, 3, long ? 11 : 8); } }
-  if (o.armor) { P(STEEL, 7, 16, 10, 6); P(STEEL, 4, 16, 3, 3); P(STEEL, 17, 16, 3, 3); P('#5c6672', 7, 22, 10, 1, true); P('#e9eef3', 9, 17, 2, 1, true); }
-  if (o.sash) { P(o.sash, 7, 22, 10, 2); if (!back) P(o.sash, 9, 24, 2, 2); }
-  if (o.collar && !back) { P(o.collar, 10, 16, 4, 1); P(o.collar, 11, 17, 2, 3); }
-  // the lines that separate arm from body, and the shadow under the chin
-  P(seam, 7, 18, 1, 4, true); P(seam, 16, 18, 1, 4, true);
-  if (!o.collar || back) P(seam, 8, 16, 8, 1, true);
-  // head
-  P(skin, 7, 10, 10, 5); P(skin, 8, 15, 8, 1);
+  if (o.vest) {
+    if (back) P(o.vest, 7, 16, 10, long ? 11 : 8);
+    else { P(o.vest, 9, 16, 2, long ? 11 : 8); P(o.vest, 13, 16, 2, long ? 11 : 8); P(tone(body, -2), 11, 17, 2, long ? 5 : 7, true); }
+  }
+  if (o.armor) {
+    P(STEEL, 7, 16, 10, 6); P(STEEL, 3, 16, 4, 4); P(STEEL, 17, 16, 4, 4);
+    P(tone(STEEL, -2), 7, 22, 10, 1, true); P('#ffffff', 9, 17, 2, 1, true); P(tone(STEEL, -1), 11, 18, 1, 3, true);
+  }
+  if (o.sash) {
+    P(o.sash, 7, 22, 10, 2); if (!back) { P(tone(o.sash, 2), 11, 22, 2, 2, true); P(o.sash, 9, 24, 2, 2); }
+  }
+  if (o.collar && !back) { P(o.collar, 10, 16, 4, 1, true); P(o.collar, 11, 17, 2, 1, true); P(tone(o.collar, -1), 11, 18, 2, 1, true); }
+  // the dark lines that separate arm from body
+  P(tone(sleeve, -2), 7, 17, 1, 5, true); P(tone(sleeve, -2), 16, 17, 1, 5, true);
+  // head: ears, the dark line that frames the face, then the face itself
+  const hairC = o.hair || o.beard || o.moustache || '#2a1c18', frame = tone(hairC, -1);
+  P(skin, 8, 10, 8, 5, true); P(skin, 9, 15, 6, 1, true);
+  P(skinD, 6, 11, 1, 2, true); P(skinD, 17, 11, 1, 2, true);
+  P(frame, 7, 10, 1, 4, true); P(frame, 16, 10, 1, 4, true); P(LINE, 7, 14, 1, 1, true); P(LINE, 16, 14, 1, 1, true);
+  P(LINE, 8, 15, 1, 1, true); P(LINE, 15, 15, 1, 1, true);
   if (back) {
-    const hair = o.hair || o.beard || o.moustache || '#2a1c18';
-    P(hair, 7, 10, 10, 5); P(hair, 8, 15, 8, 1);
+    P(hairC, 7, 10, 10, 5); P(hairC, 8, 15, 8, 1);
   } else {
-    const ink = '#2b1d22', brow = o.beard || o.moustache;
-    P(ink, 9, 11, 2, 2, true); P('#ffffff', 9, 11, 1, 1, true);
-    P(ink, 13, 11, 2, 2, true); P('#ffffff', 13, 11, 1, 1, true);
-    if (brow) { P(mix(brow, 0.8), 9, 10, 2, 1, true); P(mix(brow, 0.8), 13, 10, 2, 1, true); }
-    P('#f08a78', 8, 13, 1, 1, true); P('#f08a78', 15, 13, 1, 1, true);
-    P(mix(skin, 0.72), 11, 14, 2, 1, true);
-    if (o.beard) {
-      P(o.beard, 7, 13, 2, 2); P(o.beard, 15, 13, 2, 2); P(o.beard, 8, 14, 8, 2); P(skin, 11, 14, 2, 1, true);
-      P(o.beard, 10, 13, 4, 1, true);
-      if (o.beard2) P(o.beard, 9, 16, 6, 4);
-    } else if (o.moustache) P(o.moustache, 10, 13, 4, 1, true);
+    // An eye is the white on the outside and the pupil on the inside, under a
+    // dark brow or lash. Blush sits on the cheek just below it.
+    const white = '#f3f1ec', pupil = o.eyes || '#140a12', blush = blend(skin, '#ff5a3c', 0.42);
+    const man = !!(o.beard || o.moustache), lip = blend(skin, '#8a2a2a', 0.5);
+    P(skinD, 8, 10, 8, 1, true);                                   // shadow under the hat
+    if (man) {
+      P(LINE, 8, 10, 3, 1, true); P(LINE, 13, 10, 3, 1, true);     // heavy brows
+      P(white, 9, 11, 1, 1, true); P(pupil, 10, 11, 1, 1, true); P(pupil, 13, 11, 1, 1, true); P(white, 14, 11, 1, 1, true);
+      P(blush, 8, 12, 1, 1, true); P(blush, 15, 12, 1, 1, true);
+      P(skinD, 8, 14, 1, 1, true); P(skinD, 15, 14, 1, 1, true);
+      const fh = o.beard || o.moustache;
+      P(fh, 10, 13, 4, 1, true); P(lip, 11, 14, 2, 1, true);
+      if (o.beard) {
+        const fd = tone(fh, -1);
+        P(fh, 8, 13, 1, 2, true); P(fh, 15, 13, 1, 2, true); P(fh, 9, 14, 2, 1, true); P(fh, 13, 14, 2, 1, true);
+        P(fd, 9, 15, 6, 1, true); P(fd, 8, 14, 1, 1, true); P(fd, 15, 14, 1, 1, true);
+        if (o.beard2) { P(fh, 9, 16, 6, 2, true); P(fd, 10, 18, 4, 1, true); P(fd, 14, 16, 1, 2, true); P(fd, 11, 19, 2, 1, true); }
+      }
+    } else {
+      // softer face: lash, then a two-pixel eye, as on the heroes
+      P(tone(hairC, -1), 9, 11, 2, 1, true); P(tone(hairC, -1), 13, 11, 2, 1, true);
+      P(white, 9, 12, 1, 1, true); P(pupil, 10, 12, 1, 1, true); P(pupil, 13, 12, 1, 1, true); P(white, 14, 12, 1, 1, true);
+      P(blush, 8, 13, 2, 1, true); P(blush, 14, 13, 2, 1, true);
+      P(lip, 11, 14, 2, 1, true);
+      P(skinD, 8, 14, 1, 1, true); P(skinD, 15, 14, 1, 1, true);
+    }
   }
   hat(P, E, o, back);
   if (back) return;
