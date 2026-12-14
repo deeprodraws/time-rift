@@ -12,10 +12,44 @@
     html, body { margin: 0; height: 100%; background: #0b0816; overflow: hidden; }
     #game { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
     canvas { display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+
+    /* Sound screen: shown before anything can play. */
+    #sound-gate { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 22px; padding: 20px;
+      background: radial-gradient(ellipse at center, #241a44 0%, #0b0816 70%);
+      font-family: 'Press Start 2P', monospace; color: #e8e2ff; text-align: center; }
+    #sound-gate.hidden { display: none; }
+    #sound-gate h1 { margin: 0; font-size: clamp(22px, 5vw, 40px); color: #ffd66b;
+      text-shadow: 3px 3px 0 #6a2fb0, 6px 6px 0 #1b1236; letter-spacing: 2px; }
+    #sound-gate p { margin: 0; font-family: 'VT323', monospace; font-size: clamp(20px, 3vw, 28px); color: #b9b0e6; }
+    #sound-gate .row { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+    #sound-gate button { font-family: inherit; font-size: clamp(11px, 1.8vw, 15px); color: #e8e2ff;
+      background: #2a1f52; border: 3px solid #6d5fb8; padding: 16px 20px; cursor: pointer;
+      box-shadow: 0 5px 0 #120c26; min-width: 190px; }
+    #sound-gate button:hover, #sound-gate button:focus { background: #3b2c73; border-color: #ffd66b; outline: none; }
+    #sound-gate button:active { transform: translateY(3px); box-shadow: 0 2px 0 #120c26; }
+    #sound-gate small { font-family: 'VT323', monospace; font-size: 20px; color: #6d6796; }
+
+    /* Speaker button, top left corner, to change it any time. */
+    #sound-btn { position: fixed; top: 8px; left: 8px; z-index: 5; width: 34px; height: 34px; padding: 0;
+      border: 2px solid #6d5fb8; background: rgba(20, 14, 40, 0.75); cursor: pointer; opacity: 0.55; }
+    #sound-btn:hover, #sound-btn:focus { opacity: 1; outline: none; border-color: #ffd66b; }
+    #sound-btn svg { width: 22px; height: 22px; display: block; margin: auto; }
   </style>
 </head>
 <body>
   <div id="game"></div>
+
+  <div id="sound-gate">
+    <h1>TIME RIFT</h1>
+    <p>Do you want game sound?</p>
+    <div class="row">
+      <button id="sound-off" type="button">PLAY MUTED</button>
+      <button id="sound-on" type="button">PLAY WITH SOUND</button>
+    </div>
+    <small>You can change this any time with the speaker button or the M key.</small>
+  </div>
+  <button id="sound-btn" type="button" title="Sound (M)" aria-label="Turn sound on"></button>
   <script src="vendor/phaser.min.js"></script>
   <script type="module" src="src/main.js"></script>
 </body>

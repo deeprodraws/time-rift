@@ -107,7 +107,7 @@ function freq(tok) {
 
 const VOLUME = 0.6;
 let ctx = null, master = null, noise = null, timer = null;
-let wanted = null, cur = null, step = 0, nextT = 0, rate = 1, muted = false;
+let wanted = null, cur = null, step = 0, nextT = 0, rate = 1, muted = true;   // silent until the player picks sound on (see sfx.js)
 
 function parse(def) {
   const voices = def.voices.map(v => ({ ...v, freqs: v.notes.trim().split(/\s+/).map(freq) }));

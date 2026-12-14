@@ -1,10 +1,16 @@
 // Tiny WebAudio beeps so the game needs no audio files. Press M in game to mute
 // (the mute also covers the music in music.js).
+//
+// The game starts silent. The sound screen in index.html asks the player to
+// pick sound on or muted before anything plays (school Chromebooks often have
+// the volume up), and the last pick is remembered in localStorage.
 
 import { music } from './music.js';
 
 let ctx = null;
-let muted = false;
+let muted = true;
+const KEY = 'timeRiftSound';
+const listeners = [];
 
 // name: [startHz, seconds, wave, endHz]
 const DEFS = {
@@ -47,9 +53,16 @@ export const sfx = {
       osc.stop(t + dur);
     } catch (e) { /* audio is optional */ }
   },
-  toggleMute() {
-    muted = !muted;
+  setMuted(m) {
+    muted = !!m;
     music.setMuted(muted);
+    try { localStorage.setItem(KEY, muted ? 'off' : 'on'); } catch (e) { /* private mode */ }
+    listeners.forEach(f => f(muted));
     return muted;
-  }
+  },
+  toggleMute() { return sfx.setMuted(!muted); },
+  isMuted() { return muted; },
+  // What the player picked last time: 'on', 'off', or null on a first visit.
+  savedChoice() { try { return localStorage.getItem(KEY); } catch (e) { return null; } },
+  onChange(f) { listeners.push(f); }
 };

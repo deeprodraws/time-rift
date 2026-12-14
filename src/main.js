@@ -30,9 +30,40 @@ function start() {
   window.timeRift = game;   // handy in the dev console
 }
 
-// Browsers only allow sound after a click or key press. M mutes everything.
-window.addEventListener('pointerdown', () => music.unlock());
+// Sound. The game starts silent and the sound screen in index.html asks first,
+// so a Chromebook with the volume up never blasts music on page load. The
+// button last picked is focused, so Enter repeats it. While the screen is up,
+// keys go to its buttons only, not to the game behind it.
+const gate = document.getElementById('sound-gate');
+const btn = document.getElementById('sound-btn');
+const ICON_ON = '<svg viewBox="0 0 11 11" shape-rendering="crispEdges"><path fill="#e8e2ff" d="M1 4h2l3-3v9L3 7H1z"/><path fill="#ffd66b" d="M7 4h1v3H7zM9 2h1v7H9z"/></svg>';
+const ICON_OFF = '<svg viewBox="0 0 11 11" shape-rendering="crispEdges"><path fill="#6d6796" d="M1 4h2l3-3v9L3 7H1z"/><path fill="#e0566b" d="M7 3h1v1h1V3h1v1H9v1h1v1H9v1h1v1H9V7H8v1H7V7h1V6H7V5h1V4H7z"/></svg>';
+function showSound(m) {
+  btn.innerHTML = m ? ICON_OFF : ICON_ON;
+  btn.setAttribute('aria-label', m ? 'Turn sound on' : 'Turn sound off');
+}
+sfx.onChange(showSound);
+showSound(true);
+function choose(muted) {
+  sfx.setMuted(muted);
+  music.unlock();
+  gate.classList.add('hidden');
+  btn.blur();
+}
+document.getElementById('sound-on').addEventListener('click', () => choose(false));
+document.getElementById('sound-off').addEventListener('click', () => choose(true));
+document.getElementById(sfx.savedChoice() === 'on' ? 'sound-on' : 'sound-off').focus();
+btn.addEventListener('click', ev => { sfx.toggleMute(); music.unlock(); btn.blur(); ev.stopPropagation(); });
+btn.addEventListener('pointerdown', ev => ev.stopPropagation());
+const gateOpen = () => !gate.classList.contains('hidden');
 window.addEventListener('keydown', ev => {
+  if (gateOpen()) ev.stopImmediatePropagation();   // capture phase: runs before the game sees it
+}, true);
+
+// Browsers only allow sound after a click or key press. M mutes everything.
+window.addEventListener('pointerdown', () => { if (!gateOpen()) music.unlock(); });
+window.addEventListener('keydown', ev => {
+  if (gateOpen()) return;
   music.unlock();
   if (ev.key === 'm' || ev.key === 'M') sfx.toggleMute();
 });
