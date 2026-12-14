@@ -42,6 +42,9 @@ export default class WorldScene extends Phaser.Scene {
   init(cfg) { this.cfg = cfg; }
 
   create() {
+    // A chapter with its own overworld scene (world.scene) plays there instead.
+    const own = this.cfg.chapter.world && this.cfg.chapter.world.scene;
+    if (own && own !== this.scene.key) { this.scene.start(own, this.cfg); return; }
     fitCamera(this);
     const chapter = this.cfg.chapter;
     const world = chapter.world;
@@ -145,7 +148,7 @@ export default class WorldScene extends Phaser.Scene {
     this.state.area = id;
     this.rows = area.map;
     this.indoor = !!area.indoor;
-    this.tiles = tilesFor(this.indoor);
+    this.tiles = this.tileSet(this.indoor);
     if (this.layer) this.layer.destroy(true);
     if (this.topLayer) this.topLayer.destroy(true);
 
@@ -154,7 +157,7 @@ export default class WorldScene extends Phaser.Scene {
     const painted = this.rows.map(row => row.replace(/./g, ch => (exits[ch] && exits[ch].as) || ch));
 
     // Map: pre-painted pictures inside layers we slide around as the "camera".
-    this.map = paintMap(this, 'worldmap', painted, { indoor: this.indoor, style: area.style });
+    this.map = this.paintArea(painted, area);
     this.layer = this.add.container(0, 0).setScale(this.Z);
     this.ground = this.add.image(0, 0, 'worldmap').setOrigin(0);
     this.layer.add(this.ground);
@@ -291,6 +294,10 @@ export default class WorldScene extends Phaser.Scene {
     if (area.enter) this.apply(area.enter);
     this.save();
   }
+
+  // A chapter's own overworld scene can swap in its own tiles by overriding these two.
+  tileSet(indoor) { return tilesFor(indoor); }
+  paintArea(rows, area) { return paintMap(this, 'worldmap', rows, { indoor: this.indoor, style: area.style }); }
 
   showBanner(area) {
     if (this.banner) this.banner.destroy(true);
