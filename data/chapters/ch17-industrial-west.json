@@ -1,0 +1,4036 @@
+{
+ "id": "ch17-industrial-west",
+ "title": "Chapter 17: The Emergence of Industrial Society in the West",
+ "boss": {
+  "name": "The Iron Dreadnought",
+  "hp": 2300,
+  "sprite": "c17_dreadnought",
+  "bullets": {
+   "rain": "c17_shell",
+   "side": "c17_cog",
+   "aimed": "c17_spark",
+   "fan": "c17_cog"
+  }
+ },
+ "storyMusic": "story",
+ "vocab": [
+  {
+   "term": "Age of revolution",
+   "definition": "Era of upheaval from the American Revolution of 1775 up to 1848"
+  },
+  {
+   "term": "Population revolution",
+   "definition": "Huge growth in Western European population starting about 1730"
+  },
+  {
+   "term": "Proto-industrialization",
+   "definition": "Home workers making goods for city merchants before factories"
+  },
+  {
+   "term": "American Revolution",
+   "definition": "Revolt of Britain's Atlantic colonies, 1775 to 1783"
+  },
+  {
+   "term": "French Revolution",
+   "definition": "Upheaval from 1789 that overthrew the Bourbon monarchy"
+  },
+  {
+   "term": "Louis XVI",
+   "definition": "Bourbon king of France executed in the radical phase"
+  },
+  {
+   "term": "Declaration of Rights",
+   "definition": "French statement of 1789 that all citizens are equal"
+  },
+  {
+   "term": "Robespierre",
+   "definition": "Leader of the radical phase, guillotined in 1794"
+  },
+  {
+   "term": "Napoleon Bonaparte",
+   "definition": "General who turned the French republic into an empire"
+  },
+  {
+   "term": "Nationalism",
+   "definition": "Urged national unity and a shared identity"
+  },
+  {
+   "term": "Congress of Vienna",
+   "definition": "Meeting of 1815 to restore stability after Napoleon"
+  },
+  {
+   "term": "Conservative",
+   "definition": "Defender of monarchy and church against revolutionary goals"
+  },
+  {
+   "term": "Liberal",
+   "definition": "Wanted constitutions, parliaments and votes for property owners"
+  },
+  {
+   "term": "Radical",
+   "definition": "Wanted wider voting rights and reforms for the lower classes"
+  },
+  {
+   "term": "Socialism",
+   "definition": "Movement to attack private property in the name of equality"
+  },
+  {
+   "term": "Reform Bill of 1832",
+   "definition": "British law giving most middle-class men the vote"
+  },
+  {
+   "term": "Chartist movement",
+   "definition": "British workers' campaign for the vote, which failed"
+  },
+  {
+   "term": "Luddism",
+   "definition": "Protest against the new machines, named for a mythical leader"
+  },
+  {
+   "term": "Demographic transition",
+   "definition": "New pattern of low birth rates and low death rates"
+  },
+  {
+   "term": "Louis Pasteur",
+   "definition": "French scientist who found that germs cause disease"
+  },
+  {
+   "term": "Social question",
+   "definition": "Issues about workers and women that rose after 1870"
+  },
+  {
+   "term": "Karl Marx",
+   "definition": "German socialist who saw history as class struggle"
+  },
+  {
+   "term": "Revisionism",
+   "definition": "Socialism by peaceful democratic reform, not revolution"
+  },
+  {
+   "term": "Feminist movements",
+   "definition": "Sought the vote, education and professions for women"
+  },
+  {
+   "term": "Mass leisure culture",
+   "definition": "Newspapers, music halls, vacations and team sports"
+  },
+  {
+   "term": "Charles Darwin",
+   "definition": "Explained how species evolve, in 1859"
+  },
+  {
+   "term": "Albert Einstein",
+   "definition": "Developed the theory of relativity"
+  },
+  {
+   "term": "Romanticism",
+   "definition": "Art movement that put emotion ahead of reason"
+  },
+  {
+   "term": "Trasformismo",
+   "definition": "Italian system where deputies of all parties backed the status quo"
+  },
+  {
+   "term": "American Civil War",
+   "definition": "War of 1861 to 1865 that ended slavery in the United States"
+  },
+  {
+   "term": "Triple Alliance",
+   "definition": "Germany, Austria-Hungary and Italy"
+  },
+  {
+   "term": "Triple Entente",
+   "definition": "Britain, Russia and France"
+  },
+  {
+   "term": "Balkan nationalism",
+   "definition": "Drive for new nations on Ottoman lands that sparked crises"
+  }
+ ],
+ "timeline": [
+  {
+   "event": "American Revolution begins",
+   "year": 1775
+  },
+  {
+   "event": "The Bastille is stormed",
+   "year": 1789
+  },
+  {
+   "event": "Robespierre is guillotined",
+   "year": 1794
+  },
+  {
+   "event": "Napoleon takes power",
+   "year": 1799
+  },
+  {
+   "event": "Congress of Vienna meets",
+   "year": 1815
+  },
+  {
+   "event": "Reform Bill passes in Britain",
+   "year": 1832
+  },
+  {
+   "event": "Revolutions sweep Europe",
+   "year": 1848
+  },
+  {
+   "event": "Darwin publishes on species",
+   "year": 1859
+  },
+  {
+   "event": "American Civil War begins",
+   "year": 1861
+  },
+  {
+   "event": "Germany is united",
+   "year": 1871
+  },
+  {
+   "event": "Pankhurst forms suffrage group",
+   "year": 1903
+  },
+  {
+   "event": "World War I begins",
+   "year": 1914
+  }
+ ],
+ "regions": [
+  {
+   "term": "Bastille",
+   "region": "France"
+  },
+  {
+   "term": "Robespierre",
+   "region": "France"
+  },
+  {
+   "term": "Voltaire",
+   "region": "France"
+  },
+  {
+   "term": "Chartists",
+   "region": "Britain"
+  },
+  {
+   "term": "Emmeline Pankhurst",
+   "region": "Britain"
+  },
+  {
+   "term": "James Watt's engine",
+   "region": "Britain"
+  },
+  {
+   "term": "Bismarck",
+   "region": "Germany"
+  },
+  {
+   "term": "Social insurance",
+   "region": "Germany"
+  },
+  {
+   "term": "Cavour",
+   "region": "Italy"
+  },
+  {
+   "term": "Trasformismo",
+   "region": "Italy"
+  },
+  {
+   "term": "Penal colony at Sydney",
+   "region": "Australia"
+  },
+  {
+   "term": "Maori wars",
+   "region": "New Zealand"
+  },
+  {
+   "term": "Quebec",
+   "region": "Canada"
+  },
+  {
+   "term": "Monroe Doctrine",
+   "region": "United States"
+  },
+  {
+   "term": "Singer machines",
+   "region": "United States"
+  }
+ ],
+ "causeEffect": [
+  {
+   "cause": "Better food, such as potatoes, cut the death rate",
+   "effect": "Western Europe's population jumped after about 1730"
+  },
+  {
+   "cause": "Britain imposed new taxes on its colonies",
+   "effect": "The colonies rebelled and declared independence"
+  },
+  {
+   "cause": "Bad harvests hit France in 1787 and 1788",
+   "effect": "An economic slump helped set off revolution"
+  },
+  {
+   "cause": "Peasants seized the manorial records",
+   "effect": "Manorialism was abolished in France"
+  },
+  {
+   "cause": "Napoleon invaded Russia in 1812",
+   "effect": "His army perished in the winter and the empire crumbled"
+  },
+  {
+   "cause": "Steam engines needed workers close by",
+   "effect": "Production moved into factories"
+  },
+  {
+   "cause": "Factories wanted cheap labor",
+   "effect": "Children played a large part in early industry"
+  },
+  {
+   "cause": "City smoke blocked the sunlight",
+   "effect": "Diseases such as rickets spread"
+  },
+  {
+   "cause": "The 1832 Reform Bill left workers out",
+   "effect": "The Chartists campaigned for the vote"
+  },
+  {
+   "cause": "The revolutions of 1848 failed",
+   "effect": "Many turned to gradual methods instead of revolt"
+  },
+  {
+   "cause": "Workers were drawn to socialism in Germany",
+   "effect": "Bismarck brought in social insurance"
+  },
+  {
+   "cause": "Germs were discovered",
+   "effect": "Better hygiene saved mothers and children"
+  },
+  {
+   "cause": "Factories poured out more goods than before",
+   "effect": "Advertising pushed people to consume"
+  },
+  {
+   "cause": "Britain had lost the American colonies",
+   "effect": "It gave Canada growing self-rule"
+  },
+  {
+   "cause": "Gold was found in Australia in 1851",
+   "effect": "More settlers poured in"
+  },
+  {
+   "cause": "A Serbian nationalist killed an archduke",
+   "effect": "Alliances pulled Europe into war"
+  }
+ ],
+ "cutscenes": {
+  "intro": [
+   {
+    "bg": "city",
+    "time": "dawn",
+    "title": "1750 - 1900",
+    "sub": "Industrial society comes to the West",
+    "cam": {
+     "from": [
+      150,
+      105,
+      1.25
+     ],
+     "to": [
+      330,
+      100,
+      1.2
+     ],
+     "dur": 10000
+    },
+    "actors": [
+     {
+      "sprite": "c17_pamphlet",
+      "x": 210,
+      "id": "pam"
+     },
+     {
+      "sprite": "c17_artisan",
+      "x": 275,
+      "id": "art",
+      "flip": true
+     }
+    ],
+    "lines": [
+     {
+      "text": "New ideas, growing trade and many more people. By the 1770s the calm of the old order is cracking."
+     },
+     {
+      "text": "America rebels. Then France. Crowds, constitutions and a guillotine shake the Atlantic world."
+     }
+    ]
+   },
+   {
+    "bg": "city",
+    "time": "dusk",
+    "weather": "smoke",
+    "title": "Steam",
+    "sub": "Britain leads the way",
+    "cut": "wipe",
+    "cam": {
+     "from": [
+      330,
+      100,
+      1.3
+     ],
+     "to": [
+      200,
+      100,
+      1.1
+     ],
+     "dur": 8000
+    },
+    "actors": [
+     {
+      "sprite": "c17_owner",
+      "x": 215,
+      "id": "own"
+     },
+     {
+      "sprite": "c17_engineer",
+      "x": 280,
+      "id": "eng",
+      "flip": true
+     }
+    ],
+    "lines": [
+     {
+      "text": "A better steam engine pulls workers into factories. Cities swell, and the smoke rises."
+     },
+     {
+      "text": "Then a rift tears open across a century and a half. The heroes tumble into Paris.",
+      "do": [
+       {
+        "at": 0,
+        "do": "flash",
+        "color": 13220095
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "outro": [
+   {
+    "bg": "plain",
+    "time": "dusk",
+    "title": "1914",
+    "sub": "A century of change ends in war",
+    "cam": {
+     "from": [
+      240,
+      110,
+      1.3
+     ],
+     "to": [
+      240,
+      104,
+      1.0
+     ],
+     "dur": 9000
+    },
+    "actors": [
+     {
+      "sprite": "c17_flower",
+      "x": 205,
+      "id": "fl"
+     },
+     {
+      "sprite": "c17_recruit",
+      "x": 270,
+      "id": "rec",
+      "flip": true
+     }
+    ],
+    "lines": [
+     {
+      "text": "In one long century the West gained parliaments, factories, schools and new nations overseas."
+     },
+     {
+      "text": "It also built two armed alliances. The flowered trains roll toward a war nobody understands yet."
+     }
+    ]
+   },
+   {
+    "bg": "plain",
+    "time": "night",
+    "weather": "stars",
+    "cam": {
+     "from": [
+      240,
+      100,
+      1.1
+     ],
+     "to": [
+      240,
+      90,
+      1.25
+     ],
+     "dur": 4000
+    },
+    "props": [
+     {
+      "kind": "rift",
+      "x": 240,
+      "id": "rift",
+      "y": 82,
+      "open": true
+     }
+    ],
+    "actors": [
+     {
+      "sprite": "hero_knight",
+      "x": 150,
+      "hidden": false
+     },
+     {
+      "sprite": "hero_archer",
+      "x": 210,
+      "hidden": false
+     },
+     {
+      "sprite": "hero_mage",
+      "x": 270,
+      "hidden": false,
+      "flip": true
+     },
+     {
+      "sprite": "hero_healer",
+      "x": 330,
+      "hidden": false,
+      "flip": true
+     }
+    ],
+    "beats": [
+     {
+      "at": 900,
+      "do": "hop",
+      "who": "hero*"
+     },
+     {
+      "at": 1300,
+      "do": "rift",
+      "prop": "rift",
+      "close": true
+     },
+     {
+      "at": 2400,
+      "do": "flash",
+      "color": 13220095
+     }
+    ],
+    "lines": [
+     {
+      "text": "The rift closes behind the last train. Its whistle fades into the dark."
+     }
+    ]
+   }
+  ]
+ },
+ "world": {
+  "name": "Industrial West",
+  "start": "paris",
+  "shardsNeeded": 18,
+  "zoom": 1.5,
+  "music": "europe",
+  "gateAt": "the station",
+  "module": "chapters/ch17/mod.js",
+  "intro": "Find 18 time shards to open the rift. Start with the deputy, just above you. Follow the gold arrow. Press J for your journal.",
+  "quests": [
+   {
+    "id": "revolution",
+    "title": "The Age of Revolution",
+    "steps": [
+     {
+      "text": "Meet the deputy",
+      "done": "c17_dep_met"
+     },
+     {
+      "text": "Hear the 3 forces of change",
+      "done": "c17_forces>=3"
+     },
+     {
+      "text": "Lead the crowd for Robespierre",
+      "done": "c17_crowd_played"
+     },
+     {
+      "text": "Report to the deputy",
+      "done": "c17_crowd_won"
+     }
+    ]
+   },
+   {
+    "id": "mill",
+    "title": "Full Steam",
+    "steps": [
+     {
+      "text": "Go east and meet the mill owner",
+      "done": "c17_own_met"
+     },
+     {
+      "text": "Carry 3 coal loads to the engine",
+      "done": "c17_coal_done"
+     },
+     {
+      "text": "Tell the mill owner",
+      "done": "c17_coal_won"
+     },
+     {
+      "text": "Run the engineer's factory floor",
+      "done": "c17_factory_played"
+     },
+     {
+      "text": "Talk to the engineer",
+      "done": "c17_factory_won"
+     }
+    ],
+    "start": "c17_crowd_won"
+   },
+   {
+    "id": "germany",
+    "title": "Iron and Votes",
+    "steps": [
+     {
+      "text": "Go east and meet Bismarck",
+      "done": "c17_bis_met"
+     },
+     {
+      "text": "Hear 3 sides of politics",
+      "done": "c17_sides>=3"
+     },
+     {
+      "text": "Run Bismarck's alliances",
+      "done": "c17_alliance_played"
+     },
+     {
+      "text": "Talk to Bismarck",
+      "done": "c17_alliance_won"
+     }
+    ],
+    "start": "c17_factory_won"
+   },
+   {
+    "id": "votes",
+    "title": "Votes for Women",
+    "steps": [
+     {
+      "text": "Go east and meet Mrs. Pankhurst",
+      "done": "c17_pank_met"
+     },
+     {
+      "text": "Bring 3 petitions to the platform",
+      "done": "c17_pet_done"
+     },
+     {
+      "text": "Speak to Mrs. Pankhurst",
+      "done": "c17_pet_won"
+     },
+     {
+      "text": "Solve the schoolteacher's cards",
+      "done": "c17_spot_played"
+     },
+     {
+      "text": "Talk to the schoolteacher",
+      "done": "c17_spot_won"
+     }
+    ],
+    "start": "c17_alliance_won"
+   },
+   {
+    "id": "settlers",
+    "title": "New Nations Overseas",
+    "steps": [
+     {
+      "text": "Go east and meet the speaker",
+      "done": "c17_fed_met"
+     },
+     {
+      "text": "Carry 3 wool bales to the ship",
+      "done": "c17_wool_done"
+     },
+     {
+      "text": "Tell the speaker",
+      "done": "c17_wool_won"
+     },
+     {
+      "text": "Sail the mail ship",
+      "done": "c17_lanes_played"
+     },
+     {
+      "text": "Talk to the customs officer",
+      "done": "c17_lanes_won"
+     }
+    ],
+    "start": "c17_spot_won"
+   },
+   {
+    "id": "war",
+    "title": "Flowers on the Train",
+    "steps": [
+     {
+      "text": "Go east and meet the stationmaster",
+      "done": "c17_st_met"
+     },
+     {
+      "text": "Put 3 flower bunches on the train",
+      "done": "c17_fl_done"
+     },
+     {
+      "text": "Tell the stationmaster",
+      "done": "c17_fl_won"
+     },
+     {
+      "text": "Sort the diplomat's papers",
+      "done": "c17_sort_played"
+     },
+     {
+      "text": "Talk to the diplomat",
+      "done": "c17_sort_won"
+     }
+    ],
+    "start": "c17_lanes_won"
+   },
+   {
+    "id": "rift",
+    "title": "Close the Rift",
+    "steps": [
+     {
+      "text": "Find 18 time shards",
+      "done": "shards>=18"
+     },
+     {
+      "text": "Enter the rift at the station",
+      "done": "c17_never"
+     }
+    ],
+    "start": "c17_sort_won"
+   }
+  ],
+  "areas": {
+   "paris": {
+    "name": "Paris, 1789-1794",
+    "sub": "The age of revolution",
+    "ambient": "leaves",
+    "birds": {
+     "sprite": "pigeon",
+     "n": 3
+    },
+    "scrolls": [
+     "The age of revolution ran from the American rising of 1775, through France in 1789, to the revolts of 1848.",
+     "The Congress of Vienna in 1815 restored the French monarchy and balanced the powers. Conservatives defended church and king."
+    ],
+    "exits": {
+     "p": {
+      "to": "mill",
+      "at": "x",
+      "if": [
+       "c17_crowd_won"
+      ],
+      "locked": "The deputy wants you to learn how this revolution goes first.",
+      "travel": "Across the water to Britain...\n\nA mill town in the 1830s."
+     }
+    },
+    "map": [
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "E__________________________________________E",
+     "E___XXXXXXXXXXX____________________________E",
+     "E_*_XXXXXXXXXXX___XXXXX______XXXXXXXXXXXXXXE",
+     "E___XXXXXXXXXXX___XXXXX______XXXXXXXXXXXXXXE",
+     "E___XXXXXXXXXXX___XXXXX______XXXXXXXXXXXXXXE",
+     "E___XXXXXXXXXXX______________XXXXXXXXXXXXXXE",
+     "E___XXXXXXXXXXX___________XXX______________E",
+     "E__________________________________________E",
+     "EHHHHHHHHHHHHssssHHHHHHHHHHHHHHHHssssHHHHHHE",
+     "EHHHHHHHHHHHHssssHHHHHHHHHHHHHHHHssssHHHHHHE",
+     "E,,,,,,,,,,,X,,,,X,,,,,~~~~,,,,,X,,,,X,,,,,E",
+     "E,,,,,,,,,,,,,,,,,,,,,,~~~~,XXXXXXX,XXXXXXXE",
+     "E,,XXXXX,,,,,,,,,,,,,,,~~~~,XXXXXXX,XXXXXXXE",
+     "E,,XXXXX,,,,,,,,,,,,,,,~~~~,XXXXXXX,XXXXXXXE",
+     "E,,,,,,,,,,,,,,,,,,,,,,vvvv,,,,,,,,,,,,,,,,E",
+     "E,,,,,,,,,,,,,,,,,,,,,,vvvv,,,,,,,,,,,,,,,,E",
+     "E,,,,,,,,,,XXX,,,,@,,,,~~~~,,,,,,,,,,,,,,,,E",
+     "E,,,,,,,,,,XXX,,,,,,,,X~~~~X,,,,,,,,,,,,,,,p",
+     "E,,,,,,,,,,,,,,,,,,,,,,~~~~,,,,,,,,,,,,,,,,p",
+     "E,,,,,,,,,,,,,,,,,,,,,,~~~~,XXXXXXX,XXXXXXXE",
+     "E,,,,,,,,,,,,,,,,,,,,,,~~~~,XXXXXXX,XXXXXXXE",
+     "E,X,,,,,,,,,,,,,,,,,,,,~~~~,XXXXXXX,XXXXXXXE",
+     "E,,,,,,,,,,,,,,,,,,,,,,vvvv,,,,,,,,,,,,,,,,E",
+     "E..X.........,,,,,,,,,,vvvv,,,,,,,,,,,,,,,,E",
+     "E.....XXX....,,,,,,,,,,~~~~,,,,,,,,,,,,,,,,E",
+     "E.X..........,,,XXX,,,,~~~~,,,,,,,,,,,,,,*,E",
+     "E....X.......,,,,,,,,,,~~~~,,,,,,,,,,,,,,,,E",
+     "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+    ],
+    "tint": [
+     1709094,
+     0.2
+    ],
+    "c17": {
+     "decor": [
+      [
+       "c17_bastille",
+       9,
+       12
+      ],
+      [
+       "c17_bigdoor",
+       20,
+       10
+      ],
+      [
+       "c17_townhouse",
+       32,
+       11
+      ],
+      [
+       "c17_townhouse",
+       39,
+       11
+      ],
+      [
+       "c17_townhouse",
+       31,
+       19
+      ],
+      [
+       "c17_townhouse",
+       39,
+       19
+      ],
+      [
+       "c17_townhouse",
+       31,
+       27
+      ],
+      [
+       "c17_townhouse",
+       39,
+       27
+      ],
+      [
+       "c17_scaffold",
+       12,
+       23
+      ],
+      [
+       "c17_stall",
+       7,
+       30
+      ],
+      [
+       "c17_cart",
+       17,
+       31
+      ],
+      [
+       "c17_bigwheel",
+       5,
+       19
+      ],
+      [
+       "c17_bigstack",
+       27,
+       12
+      ],
+      [
+       "c17_lamp",
+       12,
+       16
+      ],
+      [
+       "c17_lamp",
+       17,
+       16
+      ],
+      [
+       "c17_lamp",
+       32,
+       16
+      ],
+      [
+       "c17_lamp",
+       37,
+       16
+      ],
+      [
+       "c17_lamp",
+       22,
+       23
+      ],
+      [
+       "c17_lamp",
+       27,
+       23
+      ],
+      [
+       "c17_tree",
+       2,
+       31
+      ],
+      [
+       "c17_tree",
+       5,
+       32
+      ],
+      [
+       "c17_tree",
+       3,
+       29
+      ],
+      [
+       "c17_tree",
+       2,
+       27
+      ]
+     ],
+     "people": [
+      {
+       "name": "Deputy of the Assembly",
+       "sprite": "c17_deputy",
+       "talk": [
+        {
+         "lines": [
+          "Welcome to Paris, 1789. The king called the old parliament to talk taxes, and we turned it into something new.",
+          "But why now? Three forces shook Europe. Ask the pamphlet seller, the potato seller and the weaver."
+         ],
+         "if": [
+          "!c17_dep_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_dep_met"
+          ],
+          "note": "Louis XVI called the traditional parliament about taxes. Middle-class members turned it into a modern assembly with voting by head."
+         }
+        },
+        {
+         "lines": [
+          "So: new ideas, growing trade and a population jump. Now see Robespierre by the guillotine. He wants a crowd."
+         ],
+         "if": [
+          "c17_forces>=3",
+          "!c17_crowd_played"
+         ],
+         "mark": true
+        },
+        {
+         "lines": [
+          "The crowd took the Bastille. Ideas and hunger together can change a whole country. Take this shard.",
+          "The road east leads to Britain, where a quieter revolution is making a lot of noise."
+         ],
+         "if": [
+          "c17_crowd_played",
+          "!c17_crowd_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_crowd_won"
+          ],
+          "shards": 1,
+          "note": "The French Revolution went from reform in 1789, to radical rule by 1792, to Napoleon in 1799. It spread ideas of equality under law."
+         }
+        },
+        {
+         "lines": [
+          "Three forces. The pamphlet seller, the potato seller and the weaver."
+         ],
+         "if": [
+          "c17_dep_met",
+          "c17_forces<3"
+         ]
+        },
+        {
+         "lines": [
+          "Liberty, property, security and resistance to oppression. Our Declaration calls those natural rights."
+         ]
+        }
+       ],
+       "id": "deputy",
+       "at": [
+        18,
+        18
+       ]
+      },
+      {
+       "name": "Pamphlet Seller",
+       "sprite": "c17_pamphlet",
+       "talk": [
+        {
+         "lines": [
+          "Force one: ideas! Rousseau wants government by a general will. Voltaire attacks the church for crushing liberty.",
+          "Enlightenment thinkers want free religion, a free press and limits on kings."
+         ],
+         "if": [
+          "c17_dep_met",
+          "!c17_seen_pamphlet"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_seen_pamphlet"
+          ],
+          "add": {
+           "c17_forces": 1
+          },
+          "note": "Enlightenment thinkers wanted freedom of religion and press and limits on kings and aristocrats. Their ideas helped trigger revolution."
+         }
+        },
+        {
+         "lines": [
+          "Read all about it. Kings hate this part."
+         ]
+        }
+       ],
+       "id": "pamphlet",
+       "at": [
+        6,
+        24
+       ]
+      },
+      {
+       "name": "Potato Seller",
+       "sprite": "c17_potato",
+       "talk": [
+        {
+         "lines": [
+          "Force two: people. Since about 1730 there are far more of us. These potatoes help. Better food, fewer dead children.",
+          "But more children means many will never inherit a thing."
+         ],
+         "if": [
+          "c17_dep_met",
+          "!c17_seen_potato"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_seen_potato"
+          ],
+          "add": {
+           "c17_forces": 1
+          },
+          "note": "A population revolution began about 1730, helped by the potato. France grew 50 percent in half a century, Britain and Prussia 100 percent."
+         }
+        },
+        {
+         "lines": [
+          "France grew by half in fifty years. That is a lot of soup."
+         ]
+        }
+       ],
+       "id": "potato",
+       "at": [
+        10,
+        30
+       ]
+      },
+      {
+       "name": "Home Weaver",
+       "sprite": "c17_weaver",
+       "talk": [
+        {
+         "lines": [
+          "Force three: trade. I weave at home. A city merchant sends the thread, gives the orders and sells the cloth.",
+          "Rich businessmen now ask why only aristocrats get the top jobs."
+         ],
+         "if": [
+          "c17_dep_met",
+          "!c17_seen_weaver"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_seen_weaver"
+          ],
+          "add": {
+           "c17_forces": 1
+          },
+          "note": "Proto-industrialization: home workers made cloth and metal goods for city merchants. Growing commerce stirred demands for change."
+         }
+        },
+        {
+         "lines": [
+          "Home work for wages. Some call it proto-industrialization. I call it Tuesday."
+         ]
+        }
+       ],
+       "id": "weaver",
+       "at": [
+        41,
+        22
+       ]
+      },
+      {
+       "name": "Maximilien Robespierre",
+       "sprite": "c17_robespierre",
+       "talk": [
+        {
+         "lines": [
+          "I am a lawyer, and I know what the people want. The revolution has enemies inside and out.",
+          "Show me you can lead a crowd to the Bastille. Do not let the guards scatter it."
+         ],
+         "if": [
+          "c17_forces>=3",
+          "!c17_crowd_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:crowd"
+         }
+        },
+        {
+         "lines": [
+          "Well led. Go and tell the deputy, while I write another list."
+         ],
+         "if": [
+          "c17_crowd_played",
+          "!c17_crowd_won"
+         ]
+        },
+        {
+         "lines": [
+          "Speak with the deputy first. Learn why all this began."
+         ],
+         "if": [
+          "c17_forces<3"
+         ]
+        },
+        {
+         "lines": [
+          "We gave France the metric system, ended slavery in the colonies and called every free man to serve. Some say I went too far."
+         ],
+         "if": [
+          "!c17_robe_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_robe_met"
+          ],
+          "note": "Radicals under Robespierre ran the Reign of Terror. They also began the metric system, mass conscription and an end to colonial slavery."
+         }
+        },
+        {
+         "lines": [
+          "My own turn at the guillotine comes in 1794. Do not look so pleased."
+         ]
+        }
+       ],
+       "id": "robespierre",
+       "at": [
+        16,
+        25
+       ]
+      },
+      {
+       "name": "Guard at the Bastille",
+       "sprite": "c17_guard",
+       "talk": [
+        {
+         "lines": [
+          "July 14, 1789. The crowd stormed this prison. Funny thing: there was hardly anyone locked inside.",
+          "Still, it became the great symbol of the revolution."
+         ],
+         "if": [
+          "!c17_met_guard"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_met_guard"
+          ],
+          "note": "A crowd stormed the Bastille, a political prison, on July 14, 1789. It held almost no prisoners but became the symbol of the revolution."
+         }
+        },
+        {
+         "lines": [
+          "Stone walls are no match for an angry summer."
+         ]
+        }
+       ],
+       "id": "guard",
+       "at": [
+        15,
+        12
+       ]
+      },
+      {
+       "name": "French Peasant",
+       "sprite": "c17_peasant",
+       "talk": [
+        {
+         "lines": [
+          "We seized the manor records and the land. Then manorialism was abolished. The fields are ours now.",
+          "Bad harvests in 1787 and 1788 made us very short of patience."
+         ],
+         "if": [
+          "!c17_met_peasant"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_met_peasant"
+          ],
+          "note": "Bad harvests deepened the crisis. Peasants seized manorial records, and manorialism was abolished, with equality under the law."
+         }
+        },
+        {
+         "lines": [
+          "No more landlord dues. I may even smile."
+         ]
+        }
+       ],
+       "id": "peasant",
+       "at": [
+        20,
+        31
+       ]
+      },
+      {
+       "name": "Paris Artisan",
+       "sprite": "c17_artisan",
+       "talk": [
+        {
+         "lines": [
+          "Have you heard the new song? A national anthem, the first in the world. Come, children of the nation!",
+          "We feel this country is ours. That feeling is called nationalism."
+         ],
+         "if": [
+          "!c17_met_artisan"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_met_artisan"
+          ],
+          "note": "During the radical phase popular nationalism surged. France had the world's first national anthem, and loyalty shifted to the nation."
+         }
+        },
+        {
+         "lines": [
+          "I hum it at work. My neighbors have views on that."
+         ]
+        }
+       ],
+       "id": "artisan",
+       "at": [
+        24,
+        9
+       ]
+      },
+      {
+       "name": "Visitor from America",
+       "sprite": "c17_american",
+       "talk": [
+        {
+         "lines": [
+          "We went first. In 1776 we declared independence. No taxes without representation, we said.",
+          "Our constitution of 1789 has checks and balances. Slavery, I am afraid, it left alone."
+         ],
+         "if": [
+          "!c17_met_american"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_met_american"
+          ],
+          "note": "The American Revolution began in 1775. Independence was declared in 1776 and a constitution set up in 1789. Slavery was untouched."
+         }
+        },
+        {
+         "lines": [
+          "France sent us real help. It did not hurt that they disliked Britain."
+         ]
+        }
+       ],
+       "id": "american",
+       "at": [
+        36,
+        13
+       ]
+      },
+      {
+       "name": "Young Soldier",
+       "sprite": "c17_soldier",
+       "talk": [
+        {
+         "lines": [
+          "A general named Napoleon will take charge in 1799. Law codes and new schools, but little free speech.",
+          "He will march into Russia in 1812. Pack warm socks."
+         ],
+         "if": [
+          "!c17_met_soldier"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_met_soldier"
+          ],
+          "note": "Napoleon took power in 1799, made law codes giving men equality, failed in Russia in 1812 and was beaten by 1815."
+         }
+        },
+        {
+         "lines": [
+          "His enemies meet at Vienna in 1815 to tidy up Europe."
+         ]
+        }
+       ],
+       "id": "soldier",
+       "at": [
+        20,
+        17
+       ]
+      }
+     ],
+     "stations": [],
+     "over": [
+      [
+       35,
+       22
+      ],
+      [
+       35,
+       30
+      ]
+     ]
+    }
+   },
+   "mill": {
+    "name": "A British mill town, 1830s",
+    "sub": "The first Industrial Revolution",
+    "ambient": "leaves",
+    "birds": {
+     "sprite": "pigeon",
+     "n": 2
+    },
+    "scrolls": [
+     "Before factories, seed drills and better crop rotation raised surpluses that could feed bigger cities.",
+     "Cartwright's power loom of 1785 carried steam into weaving and spurred the metal industries too."
+    ],
+    "exits": {
+     "x": {
+      "to": "paris",
+      "at": "p",
+      "travel": "Back to Paris..."
+     },
+     "p": {
+      "to": "berlin",
+      "at": "x",
+      "if": [
+       "c17_factory_won"
+      ],
+      "locked": "The mill still has work for you.",
+      "travel": "East and forward in time...\n\nBerlin, the 1880s."
+     }
+    },
+    "map": [
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "E::::::::::::::::::::::::::::::::::::::::::E",
+     "E:*::::::::::::::::::::::::::::::::::::::::E",
+     "E::::::::::::::::::::::::::::::::::::::::::E",
+     "E::::XXXXXXXXXXXXX:::::::::::::::XXXXXXXXX:p",
+     "E::::XXXXXXXXXXXXX:::::XXXXX:::::XXXXXXXXX:p",
+     "E::::XXXXXXXXXXXXX:::::XXXXX:XXXXXXXXXXXXX:E",
+     "E::::XXXXXXXXXXXXX:XXX:XXXXX:XXXXX:::::::::E",
+     "E::::XXXXXXXXXXXXX:::::XXXXX:::::::::::::::E",
+     "E,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,E",
+     "E,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,E",
+     "E,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,E",
+     "E,XXX,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,XXXE",
+     "E::::::::::::::::::::::::::::::::::::::::::E",
+     "E:::::::X:::X::::::::::::::::::X:::X:::::::E",
+     "E~~~~~~~~vvv~~~~~~~~~~~~~~~~~~~~vvv~~~~~~~~E",
+     "E~~~~~~~~vvv~~~~~~~~~~~~~~~~~~~~vvv~~~~~~~~E",
+     "E~~~~~~~~vvv~~~~~~~~~~~~~~~~~~~~vvv~~~~~~~~E",
+     "E,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,E",
+     "x,,X,XXXXXXXXX,,XXXXXXXXX,,,,,,,,,,,,,,,,,,E",
+     "x,,,,XXXXXXXXX,,XXXXXXXXX,,,,,,,,X,,,,,XXX,E",
+     "E,,,,XXXXXXXXX,,XXXXXXXXX,,,,,,,,,,,,,,,,,,E",
+     "E,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,E",
+     "E,,,,,,,,,,,,,,,,,,,,,,,,,X,,,,,,,,,,,,,,*,E",
+     "E,,,,XXXXXXXXX,,XXXXXXXXX,,,,,,,,,,,,,,,,,,E",
+     "E,,,,XXXXXXXXX,,XXXXXXXXX,,,,,,,,,,,,,XXX,,E",
+     "E,,,,XXXXXXXXX,,XXXXXXXXX,,,XXXXXXX,,,XXX,,E",
+     "E,XXX,,,,,,,,,,,,,,,,,,,,,,,XXXXXXX,,,,,,,,E",
+     "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+    ],
+    "tint": [
+     1709094,
+     0.2
+    ],
+    "c17": {
+     "decor": [
+      [
+       "c17_mill",
+       11,
+       13
+      ],
+      [
+       "c17_bigstack",
+       20,
+       12
+      ],
+      [
+       "c17_engine",
+       25,
+       13
+      ],
+      [
+       "c17_bigwheel",
+       31,
+       12
+      ],
+      [
+       "c17_rowhouse",
+       37,
+       11
+      ],
+      [
+       "c17_rowhouse",
+       9,
+       26
+      ],
+      [
+       "c17_rowhouse",
+       20,
+       26
+      ],
+      [
+       "c17_rowhouse",
+       9,
+       31
+      ],
+      [
+       "c17_rowhouse",
+       20,
+       31
+      ],
+      [
+       "c17_coalheap",
+       39,
+       31
+      ],
+      [
+       "c17_loco",
+       31,
+       32
+      ],
+      [
+       "c17_cart",
+       40,
+       25
+      ],
+      [
+       "c17_bigpipe",
+       3,
+       17
+      ],
+      [
+       "c17_bigpipe",
+       41,
+       17
+      ],
+      [
+       "c17_bigpipe",
+       3,
+       32
+      ],
+      [
+       "c17_lamp",
+       8,
+       19
+      ],
+      [
+       "c17_lamp",
+       12,
+       19
+      ],
+      [
+       "c17_lamp",
+       31,
+       19
+      ],
+      [
+       "c17_lamp",
+       35,
+       19
+      ],
+      [
+       "c17_lamp",
+       3,
+       24
+      ],
+      [
+       "c17_lamp",
+       26,
+       28
+      ],
+      [
+       "c17_lamp",
+       33,
+       25
+      ]
+     ],
+     "people": [
+      {
+       "name": "Mill Owner",
+       "sprite": "c17_owner",
+       "talk": [
+        {
+         "lines": [
+          "Britain, the 1830s! Watt built a better steam engine in the 1770s, and now it drives my mill.",
+          "She is hungry. Take coal from the coalman and carry three loads to the engine house."
+         ],
+         "if": [
+          "!c17_own_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_own_met"
+          ],
+          "note": "The key step was James Watt's steam engine of the 1770s. It used fossil fuel and replaced human and animal power in manufacturing."
+         }
+        },
+        {
+         "lines": [
+          "Steam is up and the looms are roaring. Here is a shard I found in the cotton.",
+          "Now see my engineer. He thinks you cannot tell one machine from another."
+         ],
+         "if": [
+          "c17_coal_done",
+          "!c17_coal_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_coal_won"
+          ],
+          "shards": 1,
+          "note": "Steam power grouped many workers near the engine in factories, where they could be disciplined and given specialized jobs."
+         }
+        },
+        {
+         "lines": [
+          "Three loads of coal to the engine house. Chop chop."
+         ],
+         "if": [
+          "c17_own_met",
+          "!c17_coal_done"
+         ]
+        },
+        {
+         "lines": [
+          "We sell three quarters of our cloth abroad. Weavers far away are not thrilled."
+         ]
+        }
+       ],
+       "id": "owner",
+       "at": [
+        18,
+        16
+       ]
+      },
+      {
+       "name": "Coalman",
+       "sprite": "c17_coalman",
+       "talk": [
+        {
+         "lines": [
+          "One load of coal, mind your back. Mines got so busy that the first steam engine just pumped water out of them."
+         ],
+         "if": [
+          "c17_own_met",
+          "!c17_coal_done",
+          "!c17_carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:coal"
+         }
+        },
+        {
+         "lines": [
+          "You are carrying one already. Engine house, follow the gold."
+         ],
+         "if": [
+          "c17_own_met",
+          "!c17_coal_done",
+          "c17_carrying"
+         ]
+        },
+        {
+         "lines": [
+          "Coal in, smoke out. That is the whole business."
+         ]
+        }
+       ],
+       "id": "coalman",
+       "at": [
+        37,
+        29
+       ]
+      },
+      {
+       "name": "Engineer",
+       "sprite": "c17_engineer",
+       "talk": [
+        {
+         "lines": [
+          "Four looms and one steam engine. Run my floor without jams or a strike and I will believe in you."
+         ],
+         "if": [
+          "c17_coal_won",
+          "!c17_factory_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:factory"
+         }
+        },
+        {
+         "lines": [
+          "You can run a floor. Britain went first, then Belgium, France, Germany and the United States copied.",
+          "Take this. The road east goes to Germany, many years on."
+         ],
+         "if": [
+          "c17_factory_played",
+          "!c17_factory_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_factory_won"
+          ],
+          "shards": 1,
+          "note": "Industry spread from Britain to Belgium, France, Germany and the United States, becoming a general Western process from the 1820s."
+         }
+        },
+        {
+         "lines": [
+          "Get the engine fed first. Talk to the owner."
+         ],
+         "if": [
+          "!c17_coal_won"
+         ]
+        },
+        {
+         "lines": [
+          "By the 1820s steam locomotives were carrying industry across the land."
+         ]
+        }
+       ],
+       "id": "engineer",
+       "at": [
+        29,
+        15
+       ]
+      },
+      {
+       "name": "Mill Child",
+       "sprite": "c17_child",
+       "talk": [
+        {
+         "lines": [
+          "I work here. Machines cost a lot, so owners want cheap hands. Long hours, small pay.",
+          "People are starting to say children belong in school. I vote yes. Well, I cannot vote."
+         ],
+         "if": [
+          "!c17_met_child"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_met_child"
+          ],
+          "note": "Early factories used much child labor. By the 1830s legal limits and school rules began turning childhood toward education."
+         }
+        },
+        {
+         "lines": [
+          "By the 1830s there is real worry about child labor."
+         ]
+        }
+       ],
+       "id": "child",
+       "at": [
+        6,
+        16
+       ]
+      },
+      {
+       "name": "Old Craftsman",
+       "sprite": "c17_handweaver",
+       "talk": [
+        {
+         "lines": [
+          "My hand loom cannot keep up with that thing. Craftsmen like me fear for our future.",
+          "Some break machines. They call it Luddism, after a Ned Ludd who may never have lived."
+         ],
+         "if": [
+          "!c17_met_handweaver"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_met_handweaver"
+          ],
+          "note": "Craftsmen feared the new machines. Luddism, British protests of 1810 to 1820 named for a mythical Ned Ludd, opposed industrialization."
+         }
+        },
+        {
+         "lines": [
+          "The flying shuttle of 1733 seemed clever at the time."
+         ]
+        }
+       ],
+       "id": "handweaver",
+       "at": [
+        37,
+        16
+       ]
+      },
+      {
+       "name": "Chartist",
+       "sprite": "c17_chartist",
+       "talk": [
+        {
+         "lines": [
+          "The Reform Bill of 1832 gave the vote to the middle class. Not to us!",
+          "So we write a charter of demands. A democratic government could rein in machines and pay for schools."
+         ],
+         "if": [
+          "!c17_met_chartist"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_met_chartist"
+          ],
+          "note": "Chartists were British artisans and workers who sought the vote in the 1830s and 1840s. Their movement did not succeed."
+         }
+        },
+        {
+         "lines": [
+          "Sign here. And here. It is a long charter."
+         ]
+        }
+       ],
+       "id": "chartist",
+       "at": [
+        28,
+        23
+       ]
+      },
+      {
+       "name": "Town Doctor",
+       "sprite": "c17_doctor",
+       "talk": [
+        {
+         "lines": [
+          "The smoke blots out the sun. Children here get rickets, a bending of the bones.",
+          "And the river takes the sewage and the chemicals. Do not ask for a glass of it."
+         ],
+         "if": [
+          "!c17_met_doctor"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_met_doctor"
+          ],
+          "note": "Early industrial cities had smoke, filthy rivers, slums and rickets. By 1850 Britain was 50 percent urban, a first in human history."
+         }
+        },
+        {
+         "lines": [
+          "By 1850 half of Britain will live in cities. A first in history."
+         ]
+        }
+       ],
+       "id": "doctor",
+       "at": [
+        15,
+        28
+       ]
+      },
+      {
+       "name": "Railwayman",
+       "sprite": "c17_railman",
+       "talk": [
+        {
+         "lines": [
+          "Food can ride the rails now, so a bad harvest need not mean hunger.",
+          "Bad harvests in 1846 and 1847 helped set off the revolutions of 1848. Most of them failed."
+         ],
+         "if": [
+          "!c17_met_railman"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_met_railman"
+          ],
+          "note": "Revolutions swept Europe in 1848 and 1849 and mostly failed. Afterward many turned to gradual methods, and class replaced birth."
+         }
+        },
+        {
+         "lines": [
+          "After 1848, many decided that slow and steady beats barricades."
+         ]
+        }
+       ],
+       "id": "railman",
+       "at": [
+        27,
+        29
+       ]
+      }
+     ],
+     "stations": [
+      {
+       "id": "engine",
+       "at": [
+        25,
+        15
+       ],
+       "name": "the engine"
+      }
+     ],
+     "over": [
+      [
+       14,
+       25
+      ],
+      [
+       14,
+       30
+      ],
+      [
+       20,
+       17
+      ]
+     ]
+    }
+   },
+   "berlin": {
+    "name": "Berlin, the 1880s",
+    "sub": "A new nation and the social question",
+    "ambient": "leaves",
+    "birds": {
+     "sprite": "pigeon",
+     "n": 3
+    },
+    "scrolls": [
+     "France after 1870 built a conservative republic with votes for all men and more schooling, but no major social reform.",
+     "By the 1870s the old fights over constitutions faded. The social question, about workers and women, took their place."
+    ],
+    "exits": {
+     "x": {
+      "to": "mill",
+      "at": "p",
+      "travel": "Back to the mill town..."
+     },
+     "p": {
+      "to": "london",
+      "at": "x",
+      "if": [
+       "c17_alliance_won"
+      ],
+      "locked": "Bismarck has not finished testing you.",
+      "travel": "West to Britain again...\n\nLondon, 1908."
+     }
+    },
+    "map": [
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "E,,,,,,,,,,~~___________________~~,,,,,,,,,E",
+     "E,,,,,,,,,,~~___XXXXXXXXXXXXX___~~,,,,,,,,*E",
+     "x,,,,,,,,,,~~___XXXXXXXXXXXXX___~~,,,,,,,,,E",
+     "x,XXXXXXX,,~~___XXXXXXXXXXXXX___~~,XXXXXXX,E",
+     "E,XXXXXXX,,~~___XXXXXXXXXXXXX___~~,XXXXXXX,E",
+     "E,XXXXXXX,,~~___XXXXXXXXXXXXX___~~,XXXXXXX,E",
+     "E,XXXXXXXXX~~___XXXXXXXXXXXXX___~XXXXXXXXX,E",
+     "E,,,,,,,,,,~~___________________~~,,,,,,,,,E",
+     "E,,,,,,,,,X~~___________________~~X,,,,,,,,E",
+     "E,,,,,,,,,,~~___________________~~,,,,,,,,,E",
+     "E,,,,,,,,,,~~___X___________X___~~,,,,,,,,,E",
+     "E,,,,,,,,,,~~~~~~~~~~vvv~~~~~~~~~~,,,,,,,,,E",
+     "E,,,,,,,,,,~~~~~~~~~~vvv~~~~~~~~~~,,,,,,,,,E",
+     "E,,,,,,,,,,_______________________,,,,,,,,,E",
+     "E,,,,,,,,,,_________X___X_________,,,,,,,,,E",
+     "E,*,,,,,,,,_______________________,,,,,,,,,E",
+     "E,XXXXXXX,,_______________________,XXXXXXX,E",
+     "E,XXXXXXX,,__EEEEEEE_____EEEEEEE__,XXXXXXX,E",
+     "E,XXXXXXX,,__E....._______.....E__,XXXXXXX,E",
+     "E,XXXXXXX,,__E....._______.....E__,XXXXXXX,E",
+     "E,,,,,,,,,,__E..X..___X___..X..E__,,,,,,,,,E",
+     "E,,,,,,,,,,__E....._______.....E__,,,,,,,,,E",
+     "E,,,,,,,,,,__E....._______.....E__,,,,,,,,,p",
+     "E,,,,,,,,,,__EEEEEEE_____EEEEEEE__,,,,,,,,,p",
+     "E..XXXXX...................................E",
+     "E..XXXXX...X.....................X....XXX..E",
+     "E................X.........X...............E",
+     "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+    ],
+    "tint": [
+     1709094,
+     0.2
+    ],
+    "c17": {
+     "decor": [
+      [
+       "c17_palace",
+       22,
+       12
+      ],
+      [
+       "c17_townhouse",
+       5,
+       12
+      ],
+      [
+       "c17_meethall",
+       5,
+       25
+      ],
+      [
+       "c17_townhouse",
+       38,
+       12
+      ],
+      [
+       "c17_townhouse",
+       38,
+       25
+      ],
+      [
+       "c17_statue",
+       22,
+       26
+      ],
+      [
+       "c17_bigstack",
+       9,
+       12
+      ],
+      [
+       "c17_bigstack",
+       34,
+       12
+      ],
+      [
+       "c17_bigwheel",
+       5,
+       31
+      ],
+      [
+       "c17_bigpipe",
+       39,
+       31
+      ],
+      [
+       "c17_lamp",
+       20,
+       20
+      ],
+      [
+       "c17_lamp",
+       24,
+       20
+      ],
+      [
+       "c17_lamp",
+       16,
+       16
+      ],
+      [
+       "c17_lamp",
+       28,
+       16
+      ],
+      [
+       "c17_lamp",
+       10,
+       14
+      ],
+      [
+       "c17_lamp",
+       34,
+       14
+      ],
+      [
+       "c17_tree",
+       16,
+       26
+      ],
+      [
+       "c17_tree",
+       28,
+       26
+      ],
+      [
+       "c17_tree",
+       11,
+       31
+      ],
+      [
+       "c17_tree",
+       17,
+       32
+      ],
+      [
+       "c17_tree",
+       27,
+       32
+      ],
+      [
+       "c17_tree",
+       33,
+       31
+      ]
+     ],
+     "people": [
+      {
+       "name": "Otto von Bismarck",
+       "sprite": "c17_bismarck",
+       "talk": [
+        {
+         "lines": [
+          "I am prime minister of Prussia and now the man behind a united Germany. I am a conservative. A clever one.",
+          "Hear my liberal, my landowner and my socialist. Then tell me you could do my job."
+         ],
+         "if": [
+          "!c17_bis_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_bis_met"
+          ],
+          "note": "Bismarck, a conservative, worked with a parliament and gave all men a vote, grouped by wealth, to save the monarchy and aristocracy."
+         }
+        },
+        {
+         "lines": [
+          "Three sides, three headaches. Now the harder job: keep my friends abroad and leave France with none."
+         ],
+         "if": [
+          "c17_sides>=3",
+          "!c17_alliance_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:alliance"
+         }
+        },
+        {
+         "lines": [
+          "Not bad. Wars made Germany one in 1871, and alliances kept it safe. Have a shard.",
+          "East waits London, where some citizens still cannot vote at all."
+         ],
+         "if": [
+          "c17_alliance_played",
+          "!c17_alliance_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_alliance_won"
+          ],
+          "shards": 1,
+          "note": "Wars against Denmark, Austria and France united Germany by 1871, with a lower house elected by all men and an upper house for the states."
+         }
+        },
+        {
+         "lines": [
+          "My liberal, my landowner, my socialist. All three."
+         ],
+         "if": [
+          "c17_bis_met",
+          "c17_sides<3"
+         ]
+        },
+        {
+         "lines": [
+          "In the 1870s and 1880s my alliances left France with hardly a friend."
+         ]
+        }
+       ],
+       "id": "bismarck",
+       "at": [
+        22,
+        14
+       ]
+      },
+      {
+       "name": "Liberal Deputy",
+       "sprite": "c17_liberal",
+       "talk": [
+        {
+         "lines": [
+          "We want a constitution, a parliament, a free press and votes for people with property.",
+          "After 1848 failed, we decided revolution was too risky. So we bargain."
+         ],
+         "if": [
+          "c17_bis_met",
+          "!c17_seen_liberal"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_seen_liberal"
+          ],
+          "add": {
+           "c17_sides": 1
+          },
+          "note": "Liberals wanted limited state interference, constitutions and votes for property owners. After 1848 they grew more willing to compromise."
+         }
+        },
+        {
+         "lines": [
+          "A British conservative, Disraeli, gave working men the vote in 1867. Imagine."
+         ]
+        }
+       ],
+       "id": "liberal",
+       "at": [
+        8,
+        16
+       ]
+      },
+      {
+       "name": "Landowning Noble",
+       "sprite": "c17_junker",
+       "talk": [
+        {
+         "lines": [
+          "I want the king strong and my land safe. Change just enough that nothing important changes.",
+          "And wave the flag! Nationalism is very handy for keeping people calm."
+         ],
+         "if": [
+          "c17_bis_met",
+          "!c17_seen_junker"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_seen_junker"
+          ],
+          "add": {
+           "c17_sides": 1
+          },
+          "note": "Conservatives made reforms to save the power of monarchy and aristocracy, and learned to use nationalism to win support."
+         }
+        },
+        {
+         "lines": [
+          "Conservatives used to fear nationalism. Now we wrap ourselves in it."
+         ]
+        }
+       ],
+       "id": "junker",
+       "at": [
+        36,
+        16
+       ]
+      },
+      {
+       "name": "Socialist Speaker",
+       "sprite": "c17_socialist",
+       "talk": [
+        {
+         "lines": [
+          "Karl Marx says history is class struggle. The workers, the proletariat, will overthrow the middle class.",
+          "Then classes end and the state withers away. Vote for us while you wait."
+         ],
+         "if": [
+          "c17_bis_met",
+          "!c17_seen_socialist"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_seen_socialist"
+          ],
+          "add": {
+           "c17_sides": 1
+          },
+          "note": "Marx taught that class struggle drives history and that a revolution would bring proletarian rule, then a classless society."
+         }
+        },
+        {
+         "lines": [
+          "By 1900 our party will be the biggest single political force in Germany."
+         ]
+        }
+       ],
+       "id": "socialist",
+       "at": [
+        8,
+        28
+       ]
+      },
+      {
+       "name": "Old Soldier",
+       "sprite": "c17_veteran",
+       "talk": [
+        {
+         "lines": [
+          "Denmark first, then Austria in 1866, then France. In 1871 we were one Germany.",
+          "Bismarck planned it like a chess game. I was one of the pawns."
+         ],
+         "if": [
+          "!c17_met_veteran"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_met_veteran"
+          ],
+          "note": "Bismarck used wars to expand Prussia: against Denmark, against Austria, which made Prussia supreme in 1866, and against France."
+         }
+        },
+        {
+         "lines": [
+          "My medals clink when I walk."
+         ]
+        }
+       ],
+       "id": "veteran",
+       "at": [
+        27,
+        21
+       ]
+      },
+      {
+       "name": "Italian Traveler",
+       "sprite": "c17_italian",
+       "talk": [
+        {
+         "lines": [
+          "Italy united too. Count Cavour built up Piedmont, allied with France and fought Austria.",
+          "Now our deputies forget their promises once they reach Rome. We call it trasformismo."
+         ],
+         "if": [
+          "!c17_met_italian"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_met_italian"
+          ],
+          "note": "Cavour united most of Italy under the king of Piedmont. In trasformismo, deputies of all parties ended up supporting the status quo."
+         }
+        },
+        {
+         "lines": [
+          "The pope lost much power in all this."
+         ]
+        }
+       ],
+       "id": "italian",
+       "at": [
+        35,
+        27
+       ]
+      },
+      {
+       "name": "Government Clerk",
+       "sprite": "c17_official",
+       "talk": [
+        {
+         "lines": [
+          "I passed a civil service exam. Jobs for talent, not just for your uncle.",
+          "Now we inspect factories, run schools to age 12, and since the 1880s insure sick and old workers."
+         ],
+         "if": [
+          "!c17_met_official"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_met_official"
+          ],
+          "note": "After 1870 governments grew: civil service exams, inspections, compulsory schooling and welfare such as German social insurance."
+         }
+        },
+        {
+         "lines": [
+          "China had exams over a thousand years before us. Do not tell the minister."
+         ]
+        }
+       ],
+       "id": "official",
+       "at": [
+        17,
+        21
+       ]
+      },
+      {
+       "name": "Steelworker",
+       "sprite": "c17_steel",
+       "talk": [
+        {
+         "lines": [
+          "A second Industrial Revolution! The Bessemer process pours out steel. Then electricity, engines and oil.",
+          "Germany leads in chemicals, along with the Americans."
+         ],
+         "if": [
+          "!c17_met_steel"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_met_steel"
+          ],
+          "note": "After 1850 the second Industrial Revolution brought Bessemer steel, electric and internal combustion engines, chemicals and more clerks."
+         }
+        },
+        {
+         "lines": [
+          "Fewer of us per ton now. More clerks and secretaries in the offices."
+         ]
+        }
+       ],
+       "id": "steel",
+       "at": [
+        31,
+        31
+       ]
+      }
+     ],
+     "stations": [],
+     "over": [
+      [
+       5,
+       16
+      ],
+      [
+       38,
+       16
+      ]
+     ]
+    }
+   },
+   "london": {
+    "name": "London, 1908",
+    "sub": "Votes, leisure and new ideas",
+    "ambient": "petals",
+    "birds": {
+     "sprite": "pigeon",
+     "n": 4
+    },
+    "scrolls": [
+     "By 1900 probably two thirds of people in the West lived above bare subsistence and could afford small treats.",
+     "Painters such as Seurat used the science of color and the eye, laying tiny dots of paint that blend from afar."
+    ],
+    "exits": {
+     "x": {
+      "to": "berlin",
+      "at": "p",
+      "travel": "Back to Berlin..."
+     },
+     "p": {
+      "to": "sydney",
+      "at": "x",
+      "if": [
+       "c17_spot_won"
+      ],
+      "locked": "The schoolteacher says class is not over.",
+      "travel": "Halfway round the world by steamship...\n\nSydney, 1901."
+     }
+    },
+    "map": [
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "E,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,E",
+     "E,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,E",
+     "E,,,,XXXXXXXXX,,,,,,,,XXXXXXX,XXXXXXX,XXXXXE",
+     "E,,,,XXXXXXXXX,,,,,,,,XXXXXXX,XXXXXXX,XXXXXE",
+     "E,,,,XXXXXXXXX,,,,,,,,XXXXXXX,XXXXXXX,XXXXXE",
+     "EXXX,XXXXXXXXX,,,,,,,,XXXXXXX,XXXXXXX,XXXXXE",
+     "E,,,,XXXXXXXXX,,XXX,,,,,,,,,,,,,,,,,,,,,,,,E",
+     "E,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
+     "E,*,,,,,,,,,,,,,,,X,,,,,,,X,,,,,,,,,,,,,,,,p",
+     "EHssssHHHHHHHHHHHHHsssssssHHHHHHHHHHHHssssHE",
+     "E__________________________________________E",
+     "E__________________________________________E",
+     "E_______________X___________X______________E",
+     "E________EEEEE_______XXX_____EEEEE___XXX___E",
+     "E________E~~~E_______XXX_____E~~~E___XXX___E",
+     "E________E~~~E_______________E~~~E_________E",
+     "E________EEEEE_______________EEEEE_________E",
+     "E__________________________________*_______E",
+     "E___XXX____________________________________E",
+     "E___________________XXXXX______________XXXXX",
+     "E___________________XXXXX______________XXXXX",
+     "E_______________X___________X______________E",
+     "E_______X___________________________X______E",
+     "x::::::::::::::::::::::::::::::::::::::::::E",
+     "x::::::::::::::::::::::::::::::::::::::::::E",
+     "E::::::::::::::::::::::::::::::::::::::::::E",
+     "E__X___________X_________________X_______X_E",
+     "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+    ],
+    "tint": [
+     1709094,
+     0.2
+    ],
+    "c17": {
+     "decor": [
+      [
+       "c17_musichall",
+       9,
+       12
+      ],
+      [
+       "c17_townhouse",
+       25,
+       11
+      ],
+      [
+       "c17_townhouse",
+       33,
+       11
+      ],
+      [
+       "c17_townhouse",
+       40,
+       11
+      ],
+      [
+       "c17_bigcolumn",
+       22,
+       20
+      ],
+      [
+       "c17_platform",
+       22,
+       26
+      ],
+      [
+       "c17_newsstand",
+       38,
+       20
+      ],
+      [
+       "c17_bikes",
+       5,
+       24
+      ],
+      [
+       "c17_bigpipe",
+       2,
+       11
+      ],
+      [
+       "c17_bigstack",
+       17,
+       12
+      ],
+      [
+       "c17_bigwheel",
+       41,
+       26
+      ],
+      [
+       "c17_lamp",
+       18,
+       14
+      ],
+      [
+       "c17_lamp",
+       26,
+       14
+      ],
+      [
+       "c17_lamp",
+       16,
+       18
+      ],
+      [
+       "c17_lamp",
+       28,
+       18
+      ],
+      [
+       "c17_lamp",
+       16,
+       27
+      ],
+      [
+       "c17_lamp",
+       28,
+       27
+      ],
+      [
+       "c17_lamp",
+       8,
+       28
+      ],
+      [
+       "c17_lamp",
+       36,
+       28
+      ],
+      [
+       "c17_tree",
+       3,
+       32
+      ],
+      [
+       "c17_tree",
+       15,
+       32
+      ],
+      [
+       "c17_tree",
+       33,
+       32
+      ],
+      [
+       "c17_tree",
+       41,
+       32
+      ]
+     ],
+     "people": [
+      {
+       "name": "Emmeline Pankhurst",
+       "sprite": "c17_pankhurst",
+       "talk": [
+        {
+         "lines": [
+          "Trafalgar Square, 1908. In 1903 I formed a group to win women the vote. We have asked nicely long enough.",
+          "My organizer has petitions. Bring three to my platform."
+         ],
+         "if": [
+          "!c17_pank_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_pank_met"
+          ],
+          "note": "Emmeline Pankhurst formed a suffrage organization in 1903. Her radical tactics included window-smashing, arson and hunger strikes."
+         }
+        },
+        {
+         "lines": [
+          "Every petition delivered. You would make a fine suffragette. Here, this was on the platform.",
+          "Now the schoolteacher has a puzzle for you."
+         ],
+         "if": [
+          "c17_pet_done",
+          "!c17_pet_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_pet_won"
+          ],
+          "shards": 1,
+          "note": "Feminist movements sought the vote and equal access to professions and higher education, with much support from middle-class women."
+         }
+        },
+        {
+         "lines": [
+          "Three petitions, from the organizer to this platform."
+         ],
+         "if": [
+          "c17_pank_met",
+          "!c17_pet_done"
+         ]
+        },
+        {
+         "lines": [
+          "Some American states and Scandinavian countries let women vote by 1914. Britain begins in 1918."
+         ]
+        }
+       ],
+       "id": "pankhurst",
+       "at": [
+        26,
+        26
+       ]
+      },
+      {
+       "name": "Suffrage Organizer",
+       "sprite": "c17_organizer",
+       "talk": [
+        {
+         "lines": [
+          "A fresh petition. Middle-class women say: if we are the moral heart of the home, we deserve a political voice."
+         ],
+         "if": [
+          "c17_pank_met",
+          "!c17_pet_done",
+          "!c17_carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:petition"
+         }
+        },
+        {
+         "lines": [
+          "One petition at a time. The platform is waiting."
+         ],
+         "if": [
+          "c17_pank_met",
+          "!c17_pet_done",
+          "c17_carrying"
+         ]
+        },
+        {
+         "lines": [
+          "My arm is tired from collecting names. Worth it."
+         ]
+        }
+       ],
+       "id": "organizer",
+       "at": [
+        7,
+        30
+       ]
+      },
+      {
+       "name": "Schoolteacher",
+       "sprite": "c17_teacher",
+       "talk": [
+        {
+         "lines": [
+          "Four cards, one does not belong. My pupils are very good at this. No pressure."
+         ],
+         "if": [
+          "c17_pet_won",
+          "!c17_spot_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:spot"
+         }
+        },
+        {
+         "lines": [
+          "Full marks. Nine in ten adults here and in America can read by 1900. Take your prize.",
+          "East, across a great many waves, is Sydney."
+         ],
+         "if": [
+          "c17_spot_played",
+          "!c17_spot_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_spot_won"
+          ],
+          "shards": 1,
+          "note": "Compulsory schooling spread, and by 1900 90 to 95 percent of adults in Western Europe and the United States could read."
+         }
+        },
+        {
+         "lines": [
+          "Help Mrs. Pankhurst first. Then we shall have a lesson."
+         ],
+         "if": [
+          "!c17_pet_won"
+         ]
+        },
+        {
+         "lines": [
+          "Schools teach girls about home life, and teach everyone that their own nation is best."
+         ]
+        }
+       ],
+       "id": "teacher",
+       "at": [
+        36,
+        17
+       ]
+      },
+      {
+       "name": "Newspaper Seller",
+       "sprite": "c17_newsie",
+       "talk": [
+        {
+         "lines": [
+          "Extra! Big headlines! Crime, sports, comics and empire! Millions of readers.",
+          "Or try a music hall. Or a trip to the seaside. That is mass leisure for you."
+         ],
+         "if": [
+          "!c17_met_newsie"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_met_newsie"
+          ],
+          "note": "Mass leisure culture arose: popular newspapers, music halls, popular theater, early films, seaside trips and advertising."
+         }
+        },
+        {
+         "lines": [
+          "Advertisers teach folks to need things they never heard of."
+         ]
+        }
+       ],
+       "id": "newsie",
+       "at": [
+        38,
+        22
+       ]
+      },
+      {
+       "name": "Cyclist",
+       "sprite": "c17_cyclist",
+       "talk": [
+        {
+         "lines": [
+          "The bicycle craze of the 1880s! The first great consumer fad.",
+          "Women wear lighter clothes to ride, and young couples can out-pedal their chaperones."
+         ],
+         "if": [
+          "!c17_met_cyclist"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_met_cyclist"
+          ],
+          "note": "The bicycle fad of the 1880s was the first of many consumer fads. It changed women's dress and courtship."
+         }
+        },
+        {
+         "lines": [
+          "I simply had to have one. So did everybody."
+         ]
+        }
+       ],
+       "id": "cyclist",
+       "at": [
+        7,
+        25
+       ]
+      },
+      {
+       "name": "Footballer",
+       "sprite": "c17_footballer",
+       "talk": [
+        {
+         "lines": [
+          "Team sports have rules and umpires now. Teamwork and discipline, just like at the factory.",
+          "The Olympic Games came back in 1896. The cheering gets very patriotic."
+         ],
+         "if": [
+          "!c17_met_footballer"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_met_footballer"
+          ],
+          "note": "Team sports taught coordination and discipline, became big business and stirred local and national passions."
+         }
+        },
+        {
+         "lines": [
+          "Mass-made rubber balls. What a time to be alive."
+         ]
+        }
+       ],
+       "id": "footballer",
+       "at": [
+        11,
+        31
+       ]
+      },
+      {
+       "name": "Naturalist",
+       "sprite": "c17_naturalist",
+       "talk": [
+        {
+         "lines": [
+          "Mr. Darwin published On the Origin of Species in 1859. Living things evolved through a struggle for survival.",
+          "Some twist it into Social Darwinism to excuse empire and racism. That is not science."
+         ],
+         "if": [
+          "!c17_met_naturalist"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_met_naturalist"
+          ],
+          "note": "Darwin's theory of evolution (1859) challenged religious belief. Einstein issued his theory of relativity after 1900."
+         }
+        },
+        {
+         "lines": [
+          "After 1900 Einstein adds relativity. My head hurts pleasantly."
+         ]
+        }
+       ],
+       "id": "naturalist",
+       "at": [
+        15,
+        13
+       ]
+      },
+      {
+       "name": "Romantic Painter",
+       "sprite": "c17_painter",
+       "talk": [
+        {
+         "lines": [
+          "Reason is for engineers. I paint storms, shipwrecks and feelings. That is Romanticism.",
+          "Artists since keep breaking the rules. Poems need not rhyme. Cameras can do the literal bit."
+         ],
+         "if": [
+          "!c17_met_painter"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_met_painter"
+          ],
+          "note": "Romanticism held that emotion, not reason, was the key to experience. Later artists grew ever more abstract."
+         }
+        },
+        {
+         "lines": [
+          "Art for art's sake. Also for rent's sake."
+         ]
+        }
+       ],
+       "id": "painter",
+       "at": [
+        19,
+        8
+       ]
+      },
+      {
+       "name": "Children's Doctor",
+       "sprite": "c17_doctor2",
+       "talk": [
+        {
+         "lines": [
+          "Pasteur found that germs cause disease, so we scrub our hands. Fewer mothers and babies die.",
+          "Families are having fewer children too. Low births and low deaths: the demographic transition."
+         ],
+         "if": [
+          "!c17_met_doctor2"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_met_doctor2"
+          ],
+          "note": "The demographic transition paired low birth rates with low death rates. Germ discoveries by Pasteur improved hygiene."
+         }
+        },
+        {
+         "lines": [
+          "Parents now see children as people to care for, not workers."
+         ]
+        }
+       ],
+       "id": "doctor2",
+       "at": [
+        31,
+        30
+       ]
+      },
+      {
+       "name": "Office Clerk",
+       "sprite": "c17_clerk",
+       "talk": [
+        {
+         "lines": [
+          "I wear a white collar and type all day. Better pay and shorter hours than grandfather had.",
+          "Miners and metalworkers got organized. Unions and big strikes by the 1890s."
+         ],
+         "if": [
+          "!c17_met_clerk"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_met_clerk"
+          ],
+          "note": "A white-collar class grew, corporations multiplied, and trade unions with mass strikes took shape by the 1890s."
+         }
+        },
+        {
+         "lines": [
+          "My company sells shares. There are corporations everywhere now."
+         ]
+        }
+       ],
+       "id": "clerk",
+       "at": [
+        16,
+        24
+       ]
+      },
+      {
+       "name": "Political Student",
+       "sprite": "c17_student",
+       "talk": [
+        {
+         "lines": [
+          "Some socialists now say Marx was wrong about revolution. Win by voting, step by step.",
+          "That is revisionism. Stricter Marxists scold it, then campaign for votes anyway."
+         ],
+         "if": [
+          "!c17_met_student"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_met_student"
+          ],
+          "note": "Revisionism held that socialism could be reached by peaceful, democratic means instead of Marx's revolution."
+         }
+        },
+        {
+         "lines": [
+          "Liberals, radicals, socialists, feminists. Dinner is loud at our house."
+         ]
+        }
+       ],
+       "id": "student",
+       "at": [
+        40,
+        30
+       ]
+      }
+     ],
+     "stations": [
+      {
+       "id": "platform",
+       "at": [
+        22,
+        28
+       ],
+       "name": "the platform"
+      }
+     ],
+     "over": [
+      [
+       3,
+       8
+      ],
+      [
+       37,
+       9
+      ]
+     ]
+    }
+   },
+   "sydney": {
+    "name": "Sydney, 1901",
+    "sub": "The Western settler societies",
+    "ambient": "petals",
+    "birds": {
+     "sprite": "gull",
+     "n": 4
+    },
+    "scrolls": [
+     "The Louisiana Purchase, Texas and the rush to California carried the United States far past the Mississippi.",
+     "The Monroe Doctrine of 1823 warned Europe off the Americas, though British policy and sea power did the guarding."
+    ],
+    "exits": {
+     "x": {
+      "to": "london",
+      "at": "p",
+      "travel": "Back to London..."
+     },
+     "p": {
+      "to": "station",
+      "at": "x",
+      "if": [
+       "c17_lanes_won"
+      ],
+      "locked": "The customs officer still needs a sailor.",
+      "travel": "Back to Europe as the clouds gather...\n\nAugust 1914."
+     }
+    },
+    "map": [
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "E....................,,,,,,,,,,,,,,,,,,,,,,E",
+     "E....*XXXXXXXX.......,,,,,,,,,,,,,,,,,,,,,,E",
+     "E....XXXXXXXXX...X...,,,,,,,XXXXXXX,,,XXXXXE",
+     "E.X..XXXXXXXXX.......,,,,,,,XXXXXXX,,,XXXXXp",
+     "E....XXXXXXXXX.......,,,,,,,XXXXXXX,,,,,,,,p",
+     "E....XXXXXXXXX.......,,,,,,,XXXXXXX,,,,,,,,E",
+     "E....................,,XXX,,,,,,,,,,,,,,,,,E",
+     "E..................X.,,,,,,,,,,,,,,,XXX,,,,E",
+     "E....................,,,,,,,,,,,,,,,XXX,,,,E",
+     "EHHHHHHHHssssHHHHHHHH,,,,,,,,,,,,,,,,,,,,,,E",
+     "E,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X,E",
+     "E,,,,,,,X,,,,X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,E",
+     "E,,,,,,,,,,,,,,,,,,,,,,,,,:::::::::::::::*:E",
+     "x,,X,,,,,,,,,,,,,,,,,,,,,,:::::::::::::::::E",
+     "x,,,,,,,,,,,,,,,,,,,,,,,X,~~~~~~~~~~~~~~~~~E",
+     "E,,,XXX,,,,,,,,XXX,,,,,,,,~~~~~~~~~~~~~~~~~E",
+     "E,,,,,,,,,,,,,,,,,,,,,,,::~~~~~~~~~~~~~~~~~E",
+     "E,X,,,,,,,,,,,,,,,,,,,,,::~~~~~~~~~~~~~~~~~E",
+     "E::::::::::::::::,,,,,,,::~~~~~~~~~~~~~~~~~E",
+     "E:::::::::::::::::::::::::~~~~~~~~~~~~~~~~~E",
+     "E::::::::::::::::::X::::::~~~~~~~~~~~~~~~~~E",
+     "E~~~~~~~~~~~~~~~~~~~vvvv~~XXXXXXXXXXX~~~~~~E",
+     "E~~~~~~~~~~~~~~~~~~~vvvv~~XXXXXXXXXXX~~~~~~E",
+     "E~~~~~~~~~~~~~~~~~~~vvvv~~XXXXXXXXXXX~~~~~~E",
+     "E~~~~~~~~~~~~~~~~~~~vvvv~~XXXXXXXXXXX~~~~~~E",
+     "E~~~~~~~~~~~~~~~~~~~vvvv~~~~~~~~~~~~~~~~~~~E",
+     "E~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~E",
+     "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+    ],
+    "tint": [
+     1709094,
+     0.2
+    ],
+    "c17": {
+     "decor": [
+      [
+       "c17_govhouse",
+       9,
+       11
+      ],
+      [
+       "c17_woolstore",
+       31,
+       11
+      ],
+      [
+       "c17_bales",
+       37,
+       14
+      ],
+      [
+       "c17_bales",
+       5,
+       21
+      ],
+      [
+       "c17_steamer",
+       31,
+       30
+      ],
+      [
+       "c17_bigstack",
+       24,
+       12
+      ],
+      [
+       "c17_bigwheel",
+       40,
+       9
+      ],
+      [
+       "c17_bigpipe",
+       16,
+       21
+      ],
+      [
+       "c17_gum",
+       2,
+       9
+      ],
+      [
+       "c17_gum",
+       17,
+       8
+      ],
+      [
+       "c17_gum",
+       19,
+       13
+      ],
+      [
+       "c17_gum",
+       3,
+       19
+      ],
+      [
+       "c17_gum",
+       41,
+       16
+      ],
+      [
+       "c17_gum",
+       2,
+       23
+      ],
+      [
+       "c17_lamp",
+       8,
+       17
+      ],
+      [
+       "c17_lamp",
+       13,
+       17
+      ],
+      [
+       "c17_lamp",
+       19,
+       26
+      ],
+      [
+       "c17_lamp",
+       24,
+       20
+      ]
+     ],
+     "people": [
+      {
+       "name": "Federation Speaker",
+       "sprite": "c17_speaker",
+       "talk": [
+        {
+         "lines": [
+          "1901! On the first day of the century, Australia becomes one federal nation.",
+          "Before the speeches, help the wool grower. Three bales must reach the steamer."
+         ],
+         "if": [
+          "!c17_fed_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_fed_met"
+          ],
+          "note": "Australia became a unified federal nation on the first day of the twentieth century, still within the British Empire."
+         }
+        },
+        {
+         "lines": [
+          "Wool aboard and the flags up. This shard was caught in the bunting.",
+          "Now the customs officer wants a sailor. You look like you float."
+         ],
+         "if": [
+          "c17_wool_done",
+          "!c17_wool_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_wool_won"
+          ],
+          "shards": 1,
+          "note": "Canada, Australia and New Zealand stayed in the British Empire with growing self-rule and parliaments of their own."
+         }
+        },
+        {
+         "lines": [
+          "Three bales from the wool grower to the ship at the pier."
+         ],
+         "if": [
+          "c17_fed_met",
+          "!c17_wool_done"
+         ]
+        },
+        {
+         "lines": [
+          "Britain did not want to lose us the way it lost the United States. So we got self-rule."
+         ]
+        }
+       ],
+       "id": "speaker",
+       "at": [
+        11,
+        18
+       ]
+      },
+      {
+       "name": "Wool Grower",
+       "sprite": "c17_grower",
+       "talk": [
+        {
+         "lines": [
+          "Here is a bale. British mills spin it. Sheep have been our fortune since well before 1840."
+         ],
+         "if": [
+          "c17_fed_met",
+          "!c17_wool_done",
+          "!c17_carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:wool"
+         }
+        },
+        {
+         "lines": [
+          "One bale at a time. The ship is at the pier."
+         ],
+         "if": [
+          "c17_fed_met",
+          "!c17_wool_done",
+          "c17_carrying"
+         ]
+        },
+        {
+         "lines": [
+          "Count the sheep if you like. You will nod off."
+         ]
+        }
+       ],
+       "id": "grower",
+       "at": [
+        31,
+        14
+       ]
+      },
+      {
+       "name": "Customs Officer",
+       "sprite": "c17_customs",
+       "talk": [
+        {
+         "lines": [
+          "Mail for four lands! Take the ship out and catch only what belongs to the land I call."
+         ],
+         "if": [
+          "c17_wool_won",
+          "!c17_lanes_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:lanes"
+         }
+        },
+        {
+         "lines": [
+          "All sorted and not a letter soggy. A shard for the postage.",
+          "The next rift road leads back to Europe, 1914. Go carefully."
+         ],
+         "if": [
+          "c17_lanes_played",
+          "!c17_lanes_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_lanes_won"
+          ],
+          "shards": 1,
+          "note": "The settler societies took European immigrants and institutions. The United States became the only one to be a major world force before 1914."
+         }
+        },
+        {
+         "lines": [
+          "See the speaker first. No sailing before the wool is loaded."
+         ],
+         "if": [
+          "!c17_wool_won"
+         ]
+        },
+        {
+         "lines": [
+          "Steamships and rails let huge lands fill up fast and stay in touch with Europe."
+         ]
+        }
+       ],
+       "id": "customs",
+       "at": [
+        18,
+        25
+       ]
+      },
+      {
+       "name": "Gold Digger",
+       "sprite": "c17_digger",
+       "talk": [
+        {
+         "lines": [
+          "Gold, 1851! Everybody came running. By 1861 we were more than a million.",
+          "California had its own rush. I missed both nuggets."
+         ],
+         "if": [
+          "!c17_met_digger"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_met_digger"
+          ],
+          "note": "The discovery of gold in 1851 spurred settlement, and Australia passed a million people by 1861."
+         }
+        },
+        {
+         "lines": [
+          "Still digging. Mostly holes."
+         ]
+        }
+       ],
+       "id": "digger",
+       "at": [
+        22,
+        8
+       ]
+      },
+      {
+       "name": "Sailor from New Zealand",
+       "sprite": "c17_nzsailor",
+       "talk": [
+        {
+         "lines": [
+          "Britain took control of New Zealand in 1840. The Maoris were well organized and fought in the 1860s.",
+          "Later they won seats in parliament. Women there vote from 1893!"
+         ],
+         "if": [
+          "!c17_met_nzsailor"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_met_nzsailor"
+          ],
+          "note": "Britain took control of New Zealand in 1840. After wars in the 1860s the Maoris gained some seats in parliament."
+         }
+        },
+        {
+         "lines": [
+          "More sheep than you can shake a crook at."
+         ]
+        }
+       ],
+       "id": "nzsailor",
+       "at": [
+        25,
+        24
+       ]
+      },
+      {
+       "name": "Visitor from Canada",
+       "sprite": "c17_canadian",
+       "talk": [
+        {
+         "lines": [
+          "From 1839 Britain gave us more self-rule. Quebec is the home of most French speakers.",
+          "Railways from the 1850s opened the western plains."
+         ],
+         "if": [
+          "!c17_met_canadian"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_met_canadian"
+          ],
+          "note": "Britain granted Canada self-rule from 1839. A federal system, a separate Quebec and railways shaped the new nation."
+         }
+        },
+        {
+         "lines": [
+          "New settlers keep arriving from southern and eastern Europe."
+         ]
+        }
+       ],
+       "id": "canadian",
+       "at": [
+        20,
+        18
+       ]
+      },
+      {
+       "name": "Shearer",
+       "sprite": "c17_shearer",
+       "talk": [
+        {
+         "lines": [
+          "This place started in 1788 as a prison camp. A ship left convicts right here.",
+          "The last convict ships were in 1853. By then most folks came by choice."
+         ],
+         "if": [
+          "!c17_met_shearer"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_met_shearer"
+          ],
+          "note": "Britain founded a penal colony at Sydney in 1788. Convict shipments ended in 1853. Aborigines could not resist settlement."
+         }
+        },
+        {
+         "lines": [
+          "Hunters and gatherers, the aborigines, lived here long before."
+         ]
+        }
+       ],
+       "id": "shearer",
+       "at": [
+        37,
+        10
+       ]
+      },
+      {
+       "name": "Migrant Farmer",
+       "sprite": "c17_farmer",
+       "talk": [
+        {
+         "lines": [
+          "Europe had more people than room, so millions of us sailed to new lands.",
+          "Canada, Australia, the United States, Brazil, Argentina. I chose the one with sheep."
+         ],
+         "if": [
+          "!c17_met_farmer"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_met_farmer"
+          ],
+          "note": "Huge European emigration filled settler societies, where disease had devastated many native populations."
+         }
+        },
+        {
+         "lines": [
+          "Disease had already cut down many of the first peoples. That is the hard truth."
+         ]
+        }
+       ],
+       "id": "farmer",
+       "at": [
+        7,
+        25
+       ]
+      },
+      {
+       "name": "American Salesman",
+       "sprite": "c17_salesman",
+       "talk": [
+        {
+         "lines": [
+          "Buy a Singer sewing machine! The United States sells the world machines, grain and meat.",
+          "Our Civil War, 1861 to 1865, ended slavery and sped up industry."
+         ],
+         "if": [
+          "!c17_met_salesman"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_met_salesman"
+          ],
+          "note": "The American Civil War (1861 to 1865) ended slavery and sped industry. The United States became a major exporter."
+         }
+        },
+        {
+         "lines": [
+          "Cold ships carry our meat. Europe's farmers grumble."
+         ]
+        }
+       ],
+       "id": "salesman",
+       "at": [
+        28,
+        17
+       ]
+      },
+      {
+       "name": "Chinese Traveler",
+       "sprite": "c17_chinese",
+       "talk": [
+        {
+         "lines": [
+          "Many of us crossed the ocean for work. In America some helped build the western railways.",
+          "Not all were welcome. There were riots, and in 1882 a law began shutting Chinese out."
+         ],
+         "if": [
+          "!c17_met_chinese"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_met_chinese"
+          ],
+          "note": "A great migration left Asia in this period. Chinese workers faced riots and exclusion in the United States from 1882."
+         }
+        },
+        {
+         "lines": [
+          "Indians, Japanese and Filipinos made long journeys too."
+         ]
+        }
+       ],
+       "id": "chinese",
+       "at": [
+        12,
+        24
+       ]
+      }
+     ],
+     "stations": [
+      {
+       "id": "steamer",
+       "at": [
+        22,
+        30
+       ],
+       "name": "the steamer"
+      }
+     ],
+     "over": [
+      [
+       31,
+       15
+      ]
+     ]
+    }
+   },
+   "station": {
+    "name": "A railway station, 1914",
+    "sub": "Alliances and the road to war",
+    "ambient": "leaves",
+    "birds": {
+     "sprite": "pigeon",
+     "n": 2
+    },
+    "scrolls": [
+     "Britain worried about Germany's drive overseas and its new navy. France, tired of being alone, made friends with Britain.",
+     "After 1890 Germany let its Russian alliance drop, and France quickly took Russia as a partner."
+    ],
+    "exits": {
+     "x": {
+      "to": "sydney",
+      "at": "p",
+      "travel": "Back to Sydney..."
+     }
+    },
+    "map": [
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "EaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaE",
+     "EaaaaaaaaaaaaaaXXXXXXXXXXXXXaaaaaaaaaaaaaaaE",
+     "EaXXXXXXXaaaaaaXXXXXXXXXXXXXaaaaaaaXXXXXXXaE",
+     "EaXXXXXXXaaXXXaXXXXXXXXXXXXXaaXXXaaXXXXXXXaE",
+     "EaXXXXXXXaaaaaaXXXXXXXXXXXXXaaaaaaaXXXXXXXaE",
+     "EaXXXXXXXaaaaaaXXXXXXXXXXXXXaaaaaaaXXXXXXXaE",
+     "EaaaaaaaaaaaaaaXXXXXXXXXXXXXaaaaaaaaaaaaaaaE",
+     "EaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaE",
+     "Ea*aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaGaaaaE",
+     "EaaaaaaaaaXaaaaaaaaaaaaaaaaaaaXaaaaaaaaaaaaE",
+     "EaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaE",
+     "EzzzzzvvvzzzzXXXXXXXXXXXXXXXzzzzzzzvvvzzzzzE",
+     "EzzzzzvvvzzzzXXXXXXXXXXXXXXXzzzzzzzvvvzzzzzE",
+     "EzzzzzvvvzzzzXXXXXXXXXXXXXXXzzzzzzzvvvzzzzzE",
+     "EaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaE",
+     "EaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaE",
+     "EaaaaaaaaaaaXaaaaaaaaaaaaaaaXaXaaaaaaaaaaaaE",
+     "EaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaE",
+     "EzzzzzvvvzzzzzzzzzzzzzzzzzzzzzzzzzzvvvzzzzzE",
+     "EzzzzzvvvzzzzzzzzzzzzzzzzzzzzzzzzzzvvvzzzzzE",
+     "EaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaE",
+     "EaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaE",
+     "EaaaaaaXXXaaaaaaXaaaaaaaaaXaaaaaaaaaaaaaaaaE",
+     "xaaaaaaXXXaaaaaaaaaaaaaaaaaaaaaaaaaaaaXXXXXE",
+     "xaXXXaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaXXXXXE",
+     "Eaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa*aE",
+     "EaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaE",
+     "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+    ],
+    "tint": [
+     1709094,
+     0.2
+    ],
+    "c17": {
+     "decor": [
+      [
+       "c17_station",
+       21,
+       12
+      ],
+      [
+       "c17_townhouse",
+       5,
+       11
+      ],
+      [
+       "c17_townhouse",
+       38,
+       11
+      ],
+      [
+       "c17_train",
+       20,
+       19
+      ],
+      [
+       "c17_flowercart",
+       8,
+       29
+      ],
+      [
+       "c17_newsboard",
+       30,
+       22
+      ],
+      [
+       "c17_bigstack",
+       12,
+       9
+      ],
+      [
+       "c17_bigstack",
+       31,
+       9
+      ],
+      [
+       "c17_bigwheel",
+       40,
+       30
+      ],
+      [
+       "c17_bigpipe",
+       3,
+       30
+      ],
+      [
+       "c17_lamp",
+       10,
+       15
+      ],
+      [
+       "c17_lamp",
+       30,
+       15
+      ],
+      [
+       "c17_lamp",
+       12,
+       22
+      ],
+      [
+       "c17_lamp",
+       28,
+       22
+      ],
+      [
+       "c17_lamp",
+       16,
+       28
+      ],
+      [
+       "c17_lamp",
+       26,
+       28
+      ]
+     ],
+     "people": [
+      {
+       "name": "Stationmaster",
+       "sprite": "c17_master",
+       "talk": [
+        {
+         "lines": [
+          "August 1914. The troops leave today, and people cheer as if it were a holiday.",
+          "Help the flower seller. Three bunches onto the train."
+         ],
+         "if": [
+          "!c17_st_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_st_met"
+          ],
+          "note": "In 1914 troops left for the front expecting an exciting, quick war, and civilians draped their trains with flowers."
+         }
+        },
+        {
+         "lines": [
+          "The train looks lovely. I wish that were enough. Take this shard.",
+          "The diplomat by the track has papers to sort, if you want to know how it came to this."
+         ],
+         "if": [
+          "c17_fl_done",
+          "!c17_fl_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_fl_won"
+          ],
+          "shards": 1,
+          "note": "Four years after the cheering, almost everyone agreed that the war had been hell."
+         }
+        },
+        {
+         "lines": [
+          "Three bunches from the flower cart to the train."
+         ],
+         "if": [
+          "c17_st_met",
+          "!c17_fl_done"
+         ]
+        },
+        {
+         "lines": [
+          "Life was so disciplined and dull that some welcomed the war as a change. Imagine."
+         ]
+        }
+       ],
+       "id": "master",
+       "at": [
+        17,
+        14
+       ]
+      },
+      {
+       "name": "Flower Seller",
+       "sprite": "c17_flower",
+       "talk": [
+        {
+         "lines": [
+          "A bunch for the train. They say it will be over quickly. They say all sorts of things."
+         ],
+         "if": [
+          "c17_st_met",
+          "!c17_fl_done",
+          "!c17_carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:flowers"
+         }
+        },
+        {
+         "lines": [
+          "You have a bunch already. To the train with it."
+         ],
+         "if": [
+          "c17_st_met",
+          "!c17_fl_done",
+          "c17_carrying"
+         ]
+        },
+        {
+         "lines": [
+          "No more flowers to spare. Well, maybe one."
+         ]
+        }
+       ],
+       "id": "flower",
+       "at": [
+        11,
+        29
+       ]
+      },
+      {
+       "name": "Diplomat",
+       "sprite": "c17_diplomat",
+       "talk": [
+        {
+         "lines": [
+          "My papers are in a terrible muddle. Triple Alliance, Triple Entente or the Balkans? Sort them."
+         ],
+         "if": [
+          "c17_fl_won",
+          "!c17_sort_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:sort"
+         }
+        },
+        {
+         "lines": [
+          "Exactly right. Two teams of three, and one very dangerous corner of Europe.",
+          "Here is my last shard. The rift opens on the platform when you have enough."
+         ],
+         "if": [
+          "c17_sort_played",
+          "!c17_sort_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_sort_won"
+          ],
+          "shards": 1,
+          "note": "By 1907 Germany, Austria-Hungary and Italy (Triple Alliance) faced Britain, Russia and France (Triple Entente). Balkan crises set them off."
+         }
+        },
+        {
+         "lines": [
+          "Speak to the stationmaster. I cannot think with all this cheering."
+         ],
+         "if": [
+          "!c17_fl_won"
+         ]
+        },
+        {
+         "lines": [
+          "Bismarck held the balance with care. After him it grew much harder."
+         ]
+        }
+       ],
+       "id": "diplomat",
+       "at": [
+        33,
+        22
+       ]
+      },
+      {
+       "name": "Newsboy",
+       "sprite": "c17_newsboy",
+       "talk": [
+        {
+         "lines": [
+          "An Austrian archduke shot by a Serbian nationalist! Austria vows to punish Serbia!",
+          "Russia backs Serbia. Germany declares war on August 1. Britain joins too!"
+         ],
+         "if": [
+          "!c17_met_newsboy"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_met_newsboy"
+          ],
+          "note": "In 1914 a Serbian nationalist killed an Austrian archduke. Alliances pulled Austria, Russia, Germany and Britain into war."
+         }
+        },
+        {
+         "lines": [
+          "Papers full of our glory and their wickedness. Sells like hot cakes."
+         ]
+        }
+       ],
+       "id": "newsboy",
+       "at": [
+        31,
+        23
+       ]
+      },
+      {
+       "name": "Young Recruit",
+       "sprite": "c17_recruit",
+       "talk": [
+        {
+         "lines": [
+          "Every great power but Britain drafts men in peacetime. So here I am.",
+          "They say we will be home soon. I packed only two pairs of socks."
+         ],
+         "if": [
+          "!c17_met_recruit"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_met_recruit"
+          ],
+          "note": "All the powers except Britain had peacetime conscription, building large armies and reserves."
+         }
+        },
+        {
+         "lines": [
+          "The whole town came to wave. No going back now."
+         ]
+        }
+       ],
+       "id": "recruit",
+       "at": [
+        25,
+        14
+       ]
+      },
+      {
+       "name": "Stoker",
+       "sprite": "c17_stoker",
+       "talk": [
+        {
+         "lines": [
+          "My brother works on the new big battleships. Dreadnoughts, they call them.",
+          "Germany builds a great navy, Britain builds more. That is an arms race."
+         ],
+         "if": [
+          "!c17_met_stoker"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_met_stoker"
+          ],
+          "note": "An arms race grew: bigger armies, more artillery and the dreadnought battleship. Arms reduction talks failed."
+         }
+        },
+        {
+         "lines": [
+          "Talks about fewer weapons went nowhere."
+         ]
+        }
+       ],
+       "id": "stoker",
+       "at": [
+        13,
+        21
+       ]
+      },
+      {
+       "name": "Balkan Traveler",
+       "sprite": "c17_serb",
+       "talk": [
+        {
+         "lines": [
+          "Our small nations broke free from the Ottomans. Then we fought each other in 1912 and 1913.",
+          "Serbia wants more. Austria, next door with many southern Slavs, is nervous."
+         ],
+         "if": [
+          "!c17_met_serb"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_met_serb"
+          ],
+          "note": "Balkan nations won freedom from the Ottoman Empire, fought wars in 1912 and 1913, and drew in Austria and Russia."
+         }
+        },
+        {
+         "lines": [
+          "Russia calls us Slavic cousins. Austria calls us trouble."
+         ]
+        }
+       ],
+       "id": "serb",
+       "at": [
+        14,
+        31
+       ]
+      },
+      {
+       "name": "Arms Maker",
+       "sprite": "c17_maker",
+       "talk": [
+        {
+         "lines": [
+          "Factories make so much, and armies and navies buy so much. Very good for business.",
+          "Germany's industry is racing past Britain's. London does not like it."
+         ],
+         "if": [
+          "!c17_met_maker"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_met_maker"
+          ],
+          "note": "Industry welcomed arms orders, and economic rivalry between a surging Germany and a lagging Britain added to the tension."
+         }
+        },
+        {
+         "lines": [
+          "I would rather not discuss what it is all for."
+         ]
+        }
+       ],
+       "id": "maker",
+       "at": [
+        34,
+        30
+       ]
+      },
+      {
+       "name": "Old Gentleman",
+       "sprite": "c17_oldman",
+       "talk": [
+        {
+         "lines": [
+          "Leaders fear socialists, strikes and angry feminists at home. A win abroad distracts people.",
+          "Easy colonies ran out. Morocco and Libya were about the last, and what a fuss."
+         ],
+         "if": [
+          "!c17_met_oldman"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_met_oldman"
+          ],
+          "note": "Imperial rivalry and worry over social protest at home pushed leaders toward risky diplomacy before 1914."
+         }
+        },
+        {
+         "lines": [
+          "I remember when a hundred years of progress sounded like a promise."
+         ]
+        }
+       ],
+       "id": "oldman",
+       "at": [
+        25,
+        21
+       ]
+      }
+     ],
+     "stations": [
+      {
+       "id": "train",
+       "at": [
+        20,
+        15
+       ],
+       "name": "the train"
+      }
+     ],
+     "over": [
+      [
+       10,
+       21
+      ],
+      [
+       32,
+       21
+      ],
+      [
+       21,
+       28
+      ]
+     ]
+    }
+   }
+  }
+ }
+}
