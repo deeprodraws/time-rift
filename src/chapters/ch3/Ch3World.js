@@ -101,7 +101,7 @@ export default class Ch3World extends WorldScene {
   paintArea() {
     const exits = this.area.exits || {};
     const painted = this.rows.map(row => row.replace(/./g, ch => (exits[ch] && exits[ch].as) || ch));
-    paintCh3Map(this, 'worldmap', painted, { area: this.area.look || 'steppe' });
+    return paintCh3Map(this, 'worldmap', painted, { area: this.area.look || 'steppe' });   // the core uses this as this.map
   }
 
   // Redraw the map if the story has changed it.
@@ -163,7 +163,7 @@ export default class Ch3World extends WorldScene {
     this.buildRunners();
 
     // Your horse, and the people riding with you.
-    this.player.setTexture(this.sheet8(), heroFrame(this.dir8, 0));
+    this.player.setTexture(this.heroSheet(), heroFrame(this.dir8, 0));
     this.horse = this.add.image(this.px, this.py + 1, this.ponyKey()).setOrigin(0.5, 1);
     this.layer.add(this.horse);
     this.carried = this.add.image(this.px, this.py - 30, 'platter').setOrigin(0.5, 1).setVisible(false);
@@ -182,7 +182,7 @@ export default class Ch3World extends WorldScene {
     this.refresh();
   }
 
-  sheet8() { return sheetFor(this, this.heroKey) || this.heroKey; }
+  heroSheet() { return sheetFor(this, this.heroKey) || this.heroKey; }
   ponyKey(f = 0) { return `pony_${COATS[this.coat]}${f ? '_' + f : ''}`; }
 
   // An area can list more than one kind of foe: the first whose "if" holds is the one about.
@@ -689,7 +689,7 @@ export default class Ch3World extends WorldScene {
   // Draw you, your horse, what you carry and the people riding behind you.
   place(moving, dt) {
     const riding = this.mounted && this.state.flags.horse && !this.area.noHorse;
-    const sheet = this.sheet8();
+    const sheet = this.heroSheet();
     const lift = riding ? 11 : 0;
     if (sheet !== this.heroKey) this.player.setTexture(sheet, heroFrame(this.dir8, riding ? 0 : this.walkT));
     else { this.player.setFlipX(this.faceLeft); this.player.setTexture(this.frame(this.heroKey, moving && Math.floor(this.walkT / 150) % 2 === 1, this.dir8 >= 5 && this.dir8 <= 7)); }
