@@ -16,7 +16,8 @@ Last updated 2026-12-14. A new chat can start from this file: "Read TODO.md in t
 - [ ] 17 merged locally with its own look, needs playtest
 - [ ] 20 merged locally, needs on-screen check
 - [ ] 21 merged locally, needs on-screen check
-- [ ] 22 to 30 not started (at most 2 builders at once, on Sonnet)
+- [ ] 22 merged locally with its own look, needs playtest
+- [ ] 23 to 30 not started (at most 2 builders at once, on Sonnet)
 - [ ] Redo 16 and 18 to 21 to docs/chapter-style.md (own world, depth, new games)
 - [ ] Full walk-through of the merged game
 

@@ -192,6 +192,15 @@
       "number": 21,
       "years": "1750-1914",
       "color": "#b8503a"
+    },
+    {
+      "id": "ch22-world-war-one",
+      "title": "Chapter 22: Descent into the Abyss: World War I and the Crisis of the European Global Order",
+      "subtitle": "Trenches, a failed peace and colonies rising",
+      "number": 22,
+      "years": "1870-1920s",
+      "color": "#7a7458",
+      "file": "ch22-world-war-one.json"
     }
   ]
 }
