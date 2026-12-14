@@ -76,6 +76,15 @@
       "file": "ch9-world-in-1450.json",
       "number": 9,
       "years": "1300 - 1453"
+    },
+    {
+      "id": "ch8-americas",
+      "title": "Chapter 8: The Americas",
+      "subtitle": "Aztecs, Incas, a world apart",
+      "file": "ch8-americas.json",
+      "number": 8,
+      "years": "968 - 1527",
+      "color": "#3fc2a8"
     }
   ]
 }
