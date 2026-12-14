@@ -20,6 +20,15 @@
       "subtitle": "c. 1450 - 1750",
       "file": "unit3-land-based-empires.json",
       "portal": "empire"
+    },
+    {
+      "id": "ch10-world-economy",
+      "title": "Chapter 10: The World Economy",
+      "subtitle": "Caravels, silver and the Columbian Exchange",
+      "number": 10,
+      "years": "1450-1750",
+      "color": "#c9d4de",
+      "file": "ch10-world-economy.json"
     }
   ]
 }
