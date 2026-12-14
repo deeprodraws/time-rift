@@ -59,6 +59,15 @@
       "number": 6,
       "years": "1200 - 1450",
       "color": "#8ab4ff"
+    },
+    {
+      "id": "ch10-world-economy",
+      "title": "Chapter 10: The World Economy",
+      "subtitle": "Caravels, silver and the Columbian Exchange",
+      "number": 10,
+      "years": "1450-1750",
+      "color": "#c9d4de",
+      "file": "ch10-world-economy.json"
     }
   ]
 }

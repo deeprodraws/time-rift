@@ -1,0 +1,3011 @@
+{
+ "id": "ch10-world-economy",
+ "title": "Chapter 10: The World Economy",
+ "boss": {
+  "name": "The Silver Vein",
+  "hp": 2300,
+  "sprite": "c10_vein",
+  "bullets": {
+   "rain": "c10_coin",
+   "side": "c10_bar",
+   "aimed": "c10_coin",
+   "fan": "c10_bar"
+  }
+ },
+ "storyMusic": "story",
+ "vocab": [
+  {
+   "term": "World economy",
+   "definition": "Global trade network after 1450, led by Western Europe"
+  },
+  {
+   "term": "Prince Henry",
+   "definition": "Portuguese prince who paid for voyages down the African coast"
+  },
+  {
+   "term": "Caravel",
+   "definition": "Portuguese ship whose sails used winds from different directions"
+  },
+  {
+   "term": "Cape of Good Hope",
+   "definition": "Southern tip of Africa, first rounded by the Portuguese in 1488"
+  },
+  {
+   "term": "Vasco da Gama",
+   "definition": "Portuguese captain whose fleet reached India in 1498"
+  },
+  {
+   "term": "Christopher Columbus",
+   "definition": "Genoese captain who sailed for Spain and reached the Americas"
+  },
+  {
+   "term": "Ferdinand Magellan",
+   "definition": "Captain whose voyage began the first trip around the world"
+  },
+  {
+   "term": "Columbian Exchange",
+   "definition": "Exchange of foods, animals and diseases across the Atlantic"
+  },
+  {
+   "term": "Smallpox",
+   "definition": "Afro-Eurasian disease that killed millions of Native Americans"
+  },
+  {
+   "term": "Potosi",
+   "definition": "Bolivian city with an enormous vein of silver ore"
+  },
+  {
+   "term": "Mita",
+   "definition": "Inca system of drafting workers, revived by the Spanish for mines"
+  },
+  {
+   "term": "Royal fifth",
+   "definition": "Share of colonial silver that the Spanish crown kept"
+  },
+  {
+   "term": "One whip of the lash",
+   "definition": "Ming reform that made taxes payable in silver, fewer times a year"
+  },
+  {
+   "term": "Macao",
+   "definition": "Chinese port that Portugal held on a lease"
+  },
+  {
+   "term": "Joint-stock company",
+   "definition": "Trading company with a monopoly that could raise armies"
+  },
+  {
+   "term": "Dutch East India Co.",
+   "definition": "Dutch trading company that ran Taiwan for a time"
+  },
+  {
+   "term": "Mercantilism",
+   "definition": "Idea that a nation should export more than it imports"
+  },
+  {
+   "term": "Core nations",
+   "definition": "Nations that gained most from the world economy, like Britain"
+  },
+  {
+   "term": "Lepanto",
+   "definition": "Naval battle in 1571 where a Spanish-led fleet beat the Ottomans"
+  },
+  {
+   "term": "Hispaniola",
+   "definition": "First West Indian island the Spanish colonized"
+  },
+  {
+   "term": "Vasco de Balboa",
+   "definition": "Founded the first Spanish colony on the mainland, in Panama"
+  },
+  {
+   "term": "Francisco Pizarro",
+   "definition": "Settler of Hispaniola who later conquered the Inca Empire"
+  },
+  {
+   "term": "Seven Years' War",
+   "definition": "War of 1756 to 1763 between Britain and France"
+  },
+  {
+   "term": "Boers",
+   "definition": "Dutch farmers who settled inland from the Cape Colony"
+  }
+ ],
+ "timeline": [
+  {
+   "event": "Portuguese push down Africa",
+   "year": 1434
+  },
+  {
+   "event": "Portuguese round the Cape",
+   "year": 1488
+  },
+  {
+   "event": "Columbus reaches the Americas",
+   "year": 1492
+  },
+  {
+   "event": "Da Gama reaches India",
+   "year": 1498
+  },
+  {
+   "event": "Pizarro settles Hispaniola",
+   "year": 1502
+  },
+  {
+   "event": "Spanish settle the mainland",
+   "year": 1509
+  },
+  {
+   "event": "Magellan sets sail westward",
+   "year": 1519
+  },
+  {
+   "event": "Battle of Lepanto",
+   "year": 1571
+  },
+  {
+   "event": "British defeat the Spanish Armada",
+   "year": 1588
+  },
+  {
+   "event": "Dutch found the Cape Colony",
+   "year": 1652
+  },
+  {
+   "event": "Seven Years' War begins",
+   "year": 1756
+  },
+  {
+   "event": "Treaty of Paris",
+   "year": 1763
+  }
+ ],
+ "regions": [
+  {
+   "term": "Prince Henry the Navigator",
+   "region": "Europe"
+  },
+  {
+   "term": "Caravel",
+   "region": "Europe"
+  },
+  {
+   "term": "Battle of Lepanto",
+   "region": "Europe"
+  },
+  {
+   "term": "Spanish Armada defeated",
+   "region": "Europe"
+  },
+  {
+   "term": "Potosi silver mine",
+   "region": "The Americas"
+  },
+  {
+   "term": "Mita labor draft",
+   "region": "The Americas"
+  },
+  {
+   "term": "Hispaniola",
+   "region": "The Americas"
+  },
+  {
+   "term": "Quebec",
+   "region": "The Americas"
+  },
+  {
+   "term": "San Salvador",
+   "region": "The Americas"
+  },
+  {
+   "term": "One whip of the lash",
+   "region": "Asia"
+  },
+  {
+   "term": "Macao",
+   "region": "Asia"
+  },
+  {
+   "term": "Nagasaki",
+   "region": "Asia"
+  },
+  {
+   "term": "Taiwan",
+   "region": "Asia"
+  },
+  {
+   "term": "Calcutta",
+   "region": "Asia"
+  },
+  {
+   "term": "Cape of Good Hope",
+   "region": "Africa"
+  },
+  {
+   "term": "Cape Colony",
+   "region": "Africa"
+  },
+  {
+   "term": "Boers",
+   "region": "Africa"
+  }
+ ],
+ "causeEffect": [
+  {
+   "cause": "Small oar ships could not cross oceans",
+   "effect": "Europeans built deep-draft, round-hulled sailing ships"
+  },
+  {
+   "cause": "Caravels mixed new combinations of sails",
+   "effect": "Ships could use winds from different directions"
+  },
+  {
+   "cause": "Weary sailors refused to go on in 1488",
+   "effect": "The first expedition round the Cape turned back"
+  },
+  {
+   "cause": "Columbus reached America for Spain in 1492",
+   "effect": "Portugal redoubled its efforts to reach India"
+  },
+  {
+   "cause": "Native Americans had no immunity to smallpox",
+   "effect": "More than half the native population died"
+  },
+  {
+   "cause": "Sheep grazed close to the ground",
+   "effect": "Soil erosion increased in the Americas"
+  },
+  {
+   "cause": "Disease left too few local workers",
+   "effect": "Europeans turned to the African slave trade"
+  },
+  {
+   "cause": "The Spanish needed labor for Potosi",
+   "effect": "They revived the Inca mita labor draft"
+  },
+  {
+   "cause": "The crown kept a fifth of colonial silver",
+   "effect": "Spain could pay for massive armies"
+  },
+  {
+   "cause": "The Ming required taxes in silver",
+   "effect": "Fewer tax collections, called one whip of the lash"
+  },
+  {
+   "cause": "American corn spread to China",
+   "effect": "China's population began to grow"
+  },
+  {
+   "cause": "The Chinese government kept strong control",
+   "effect": "Most European trade went through Macao"
+  },
+  {
+   "cause": "Magellan's voyage crossed the Pacific",
+   "effect": "Spain claimed the Philippines"
+  },
+  {
+   "cause": "Spain lacked a good banking system",
+   "effect": "Spain could not keep up a full commercial surge"
+  }
+ ],
+ "cutscenes": {
+  "intro": [
+   {
+    "bg": "sea",
+    "time": "dawn",
+    "title": "1450 - 1750",
+    "sub": "The world economy",
+    "cam": {
+     "from": [
+      140,
+      100,
+      1.2
+     ],
+     "to": [
+      320,
+      100,
+      1.2
+     ],
+     "dur": 10000
+    },
+    "props": [
+     {
+      "kind": "ship",
+      "x": 120,
+      "id": "ship"
+     }
+    ],
+    "lines": [
+     {
+      "text": "For centuries, Europe bought Asian spices through Arab ships and Italian middlemen. Then small Portugal looked at the Atlantic."
+     },
+     {
+      "text": "New ships, new sails, a compass and guns. Each year they sail a little farther down the coast of Africa."
+     }
+    ]
+   },
+   {
+    "bg": "plain",
+    "time": "dusk",
+    "weather": "sand",
+    "title": "About 1600",
+    "sub": "Potosi, Bolivia",
+    "cut": "wipe",
+    "cam": {
+     "from": [
+      240,
+      110,
+      1.3
+     ],
+     "to": [
+      240,
+      100,
+      1.1
+     ],
+     "dur": 8000
+    },
+    "actors": [
+     {
+      "sprite": "c10_miner1",
+      "x": 200,
+      "id": "m1"
+     },
+     {
+      "sprite": "c10_miner2",
+      "x": 240,
+      "id": "m2"
+     },
+     {
+      "sprite": "c10_overseer",
+      "x": 300,
+      "id": "ov",
+      "flip": true
+     }
+    ],
+    "lines": [
+     {
+      "text": "A century later, a mountain of silver in the Andes pays for it all. Silver becomes the money of the whole world."
+     },
+     {
+      "text": "And the silver is tearing at time. The heroes arrive at the start of the story, on a Portuguese quay.",
+      "do": [
+       {
+        "at": 0,
+        "do": "flash",
+        "color": 13220095
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "outro": [
+   {
+    "bg": "sea",
+    "time": "dusk",
+    "title": "The world shrinks",
+    "sub": "Silver goes round the globe",
+    "cam": {
+     "from": [
+      240,
+      110,
+      1.3
+     ],
+     "to": [
+      240,
+      104,
+      1.0
+     ],
+     "dur": 9000
+    },
+    "props": [
+     {
+      "kind": "ship",
+      "x": 240,
+      "id": "ship"
+     }
+    ],
+    "lines": [
+     {
+      "text": "Silver from the Americas flows to Europe, then on to China and India. Porcelain, silk and spices flow back."
+     },
+     {
+      "text": "Western Europe now dominates the sea routes. But China, still strong, trades on its own terms."
+     }
+    ]
+   },
+   {
+    "bg": "city",
+    "time": "night",
+    "weather": "stars",
+    "cam": {
+     "from": [
+      240,
+      100,
+      1.1
+     ],
+     "to": [
+      240,
+      90,
+      1.25
+     ],
+     "dur": 4000
+    },
+    "props": [
+     {
+      "kind": "rift",
+      "x": 240,
+      "id": "rift",
+      "y": 82,
+      "open": true
+     }
+    ],
+    "actors": [
+     {
+      "sprite": "hero_knight",
+      "x": 150,
+      "hidden": false
+     },
+     {
+      "sprite": "hero_archer",
+      "x": 210,
+      "hidden": false
+     },
+     {
+      "sprite": "hero_mage",
+      "x": 270,
+      "hidden": false,
+      "flip": true
+     },
+     {
+      "sprite": "hero_healer",
+      "x": 330,
+      "hidden": false,
+      "flip": true
+     }
+    ],
+    "beats": [
+     {
+      "at": 900,
+      "do": "hop",
+      "who": "hero*"
+     },
+     {
+      "at": 1300,
+      "do": "rift",
+      "prop": "rift",
+      "close": true
+     },
+     {
+      "at": 2400,
+      "do": "flash",
+      "color": 13220095
+     }
+    ],
+    "lines": [
+     {
+      "text": "The rift closes. The silver keeps moving, and the world keeps getting smaller."
+     }
+    ]
+   }
+  ]
+ },
+ "world": {
+  "name": "The World Economy",
+  "start": "harbor",
+  "shardsNeeded": 15,
+  "zoom": 1.5,
+  "music": "caravan",
+  "gateAt": "the plaza in Macao",
+  "module": "chapters/ch10/mod.js",
+  "intro": "Find 15 time shards to open the rift. Start with Prince Henry, just above you. Follow the gold arrow. Press J for your journal.",
+  "quests": [
+   {
+    "id": "coast",
+    "title": "Down the African Coast",
+    "steps": [
+     {
+      "text": "Meet Prince Henry the Navigator",
+      "done": "henry_met"
+     },
+     {
+      "text": "Carry 4 fittings to the caravel",
+      "done": "outfit_done"
+     },
+     {
+      "text": "Hire 3 bachelors for the crew",
+      "done": "crew_done"
+     },
+     {
+      "text": "Sail down the coast for Henry",
+      "done": "voyage_played"
+     },
+     {
+      "text": "Tell Henry how far you got",
+      "done": "voyage_won"
+     }
+    ]
+   },
+   {
+    "id": "west",
+    "title": "Espanola Is a Wonder",
+    "start": "voyage_won",
+    "steps": [
+     {
+      "text": "Take the west pier and meet Columbus",
+      "done": "col_met"
+     },
+     {
+      "text": "Sort the cargo at the dock",
+      "done": "exchange_won"
+     },
+     {
+      "text": "Ask the islanders about the sickness",
+      "done": "sick_met"
+     },
+     {
+      "text": "Find Francisco Pizarro",
+      "done": "piz_met"
+     }
+    ]
+   },
+   {
+    "id": "silver",
+    "title": "The Silver Mountain",
+    "start": "piz_met",
+    "steps": [
+     {
+      "text": "Take the road south to Potosi",
+      "done": "mine_start"
+     },
+     {
+      "text": "Dig 5 loads of ore in the mine",
+      "done": "ore>=5"
+     },
+     {
+      "text": "Take the ore to the assay house",
+      "done": "fifth_paid"
+     }
+    ]
+   },
+   {
+    "id": "east",
+    "title": "Silver Goes East",
+    "start": "fifth_paid",
+    "steps": [
+     {
+      "text": "Carry the silver to Macao",
+      "done": "silver_sold"
+     },
+     {
+      "text": "Fill 3 porcelain orders",
+      "done": "porcelain_won"
+     }
+    ]
+   },
+   {
+    "id": "rift",
+    "title": "Follow the Silver",
+    "start": "voyage_won",
+    "steps": [
+     {
+      "text": "Collect 15 time shards",
+      "done": "shards>=15"
+     },
+     {
+      "text": "Enter the rift in Macao",
+      "done": "never"
+     }
+    ]
+   }
+  ],
+  "areas": {
+   "harbor": {
+    "name": "A Portuguese harbor, 1430s",
+    "sub": "The Atlantic coast of Portugal",
+    "birds": {
+     "sprite": "gull",
+     "n": 3
+    },
+    "scrolls": [
+     "Viking adventurers crossed the Atlantic in the tenth century and reached North America, which they called Vinland. They soon lost interest.",
+     "The Crusades showed Europeans the Islamic world's richer economy. The Mongol Empire sped up exchanges across Asia and spurred European interest too.",
+     "Before 1450 Europeans feared the rising Ottoman Empire, and they lacked the gold to pay for Asian imports."
+    ],
+    "exits": {
+     "x": {
+      "to": "hispaniola",
+      "at": "x",
+      "step": [
+       0,
+       -1
+      ],
+      "if": [
+       "voyage_won"
+      ],
+      "locked": "Prince Henry needs your help before you sail anywhere.",
+      "travel": "West across the open Atlantic...\n\nThe rift carries you sixty years ahead. Hispaniola, the 1490s."
+     },
+     "p": {
+      "to": "macao",
+      "at": "x",
+      "step": [
+       0,
+       -1
+      ],
+      "if": [
+       "voyage_won"
+      ],
+      "locked": "Prince Henry needs your help before you sail anywhere.",
+      "travel": "Around Africa and across the Indian Ocean...\n\nThe rift drops you on the coast of China. Macao, the 1600s."
+     }
+    },
+    "map": [
+     "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+     "T.....T......T..........T........T......T..T",
+     "T*.........................................T",
+     "T..XXXXXXXXX...............................T",
+     "T..XXXXXXXXX...XXXXXXX....XXXXXXX..XXXXXXX.T",
+     "T__XXXXXXXXX___XXXXXXX____XXXXXXX__XXXXXXX_T",
+     "T__XXXXXXXXX___XXXXXXX____XXXXXXX__XXXXXXX_T",
+     "T__________________________________________T",
+     "T__________________________________________T",
+     "T________________________________________*_T",
+     "T__________XXX_____________________________T",
+     "T_________@_______________X________________T",
+     "T________________________________X_________T",
+     "T__________________________________________T",
+     "T__________________________________________T",
+     "T________X________________________*________T",
+     "T_____________XXX__________________________T",
+     "T____________________________XXX___________T",
+     "T__________________________________________T",
+     "T_X______________________________________X_T",
+     "~EEvvvEEEEEEEEEEEEEEvvvvvEEEEEEEEEEEEEvvvEE~",
+     "~~~vvv~~~~~~~~~~~~XXXXXXXXX~~~~~~~~~~~vvv~~~",
+     "~~~vvv~~~~~~~~~~~~XXXXXXXXX~~~~~~~~~~~vvv~~~",
+     "~~~vvv~~~~~~~~~~~~XXXXXXXXX~~~~~~~~~~~vvv~~~",
+     "~~~vvv~~~~~~~~~~~~XXXXXXXXX~~~~~~~~~~~vvv~~~",
+     "~~~vvv~~~~~~~~~~~~XXXXXXXXX~~~~~~~~~~~vvv~~~",
+     "~~~vvv~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~vvv~~~",
+     "~~~vxx~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~vpp~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    ],
+    "c10": {
+     "stations": [
+      {
+       "at": [
+        22,
+        20
+       ],
+       "name": "the jetty"
+      }
+     ],
+     "gulls": true,
+     "decor": [
+      [
+       "c10_henryhouse",
+       7,
+       6
+      ],
+      [
+       "c10_charthouse",
+       18,
+       6
+      ],
+      [
+       "c10_forge",
+       29,
+       6
+      ],
+      [
+       "c10_loft",
+       38,
+       6
+      ],
+      [
+       "c10_caravel",
+       22,
+       25
+      ],
+      [
+       "c10_crates",
+       12,
+       10
+      ],
+      [
+       "c10_barrels",
+       33,
+       12
+      ],
+      [
+       "c10_timber",
+       15,
+       16
+      ],
+      [
+       "c10_barrels",
+       9,
+       15
+      ],
+      [
+       "c10_crates",
+       30,
+       17
+      ],
+      [
+       "c10_anchor",
+       26,
+       11
+      ],
+      [
+       "c10_bollard",
+       2,
+       19
+      ],
+      [
+       "c10_bollard",
+       41,
+       19
+      ]
+     ],
+     "people": [
+      {
+       "name": "Prince Henry the Navigator",
+       "sprite": "c10_henry",
+       "talk": [
+        {
+         "lines": [
+          "I am Henry, a prince of Portugal. Every year I pay for an expedition down the western coast of Africa.",
+          "We want a sea route to the Indies, and trade with Africa. And we hope to find Prester John, the Christian king of the old stories.",
+          "Our next caravel is bare. She needs a hull, sails, a compass and guns, and a crew. Will you help outfit her?"
+         ],
+         "if": [
+          "!henry_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "henry_met"
+          ],
+          "note": "Prince Henry the Navigator of Portugal paid for expeditions down the western coast of Africa, seeking a sea route to the Indies, trade with Africa, and the kingdom of Prester John."
+         }
+        },
+        {
+         "lines": [
+          "She is ready, and so is her crew. Each expedition goes a little farther down the coast than the one before.",
+          "Sail south. And keep going, for as many years as it takes."
+         ],
+         "if": [
+          "outfit_done",
+          "crew_done",
+          "!voyage_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:voyage"
+         }
+        },
+        {
+         "lines": [
+          "You saw 1498? Then my captains did it. Around the Cape of Good Hope, all the way to India.",
+          "I will not live to see it myself. But Portugal will. Take this. It fell into the harbor the day you sailed."
+         ],
+         "if": [
+          "voyage_played",
+          "!voyage_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "voyage_won"
+          ],
+          "shards": 1,
+          "note": "Portuguese sailors rounded the Cape of Good Hope in 1488, but weary sailors forced them back. In 1498 Vasco da Gama reached India with the help of a Hindu pilot picked up in East Africa."
+         }
+        },
+        {
+         "lines": [
+          "The caravel still needs work. Fittings from the four workshops along the quay, and a crew from the boatswain."
+         ],
+         "if": [
+          "!voyage_won"
+         ]
+        },
+        {
+         "lines": [
+          "West across the Atlantic lie new lands, the sailors say. East, the road to Asia lies open now.",
+          "Take whichever pier you like. Both lead into the new world economy."
+         ]
+        }
+       ],
+       "id": "henry",
+       "at": [
+        8,
+        8
+       ]
+      },
+      {
+       "name": "Shipwright",
+       "sprite": "c10_shipwright",
+       "talk": [
+        {
+         "lines": [
+          "Those Mediterranean galleys row with oars. Small oar ships like that cannot go far into the ocean.",
+          "For the Atlantic we build deep-draft, round-hulled sailing ships. Strong enough to carry heavy armaments.",
+          "Here, the hull timbers. Carry them to the quartermaster on the jetty."
+         ],
+         "if": [
+          "henry_met",
+          "!got_hull",
+          "!carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:hull",
+          "note": "Europeans developed deep-draft, round-hulled sailing ships for the Atlantic, able to carry heavy armaments. Small oar-propelled Mediterranean ships could not travel far into the oceans."
+         }
+        },
+        {
+         "lines": [
+          "Your hands are full. Drop that at the jetty first."
+         ],
+         "if": [
+          "henry_met",
+          "!got_hull",
+          "carrying"
+         ]
+        },
+        {
+         "lines": [
+          "Round hull, deep keel. She will not tip over in an ocean swell."
+         ],
+         "if": [
+          "got_hull"
+         ]
+        },
+        {
+         "lines": [
+          "A new caravel for the prince? Talk to him first. He pays the bills."
+         ]
+        }
+       ],
+       "id": "shipwright",
+       "at": [
+        13,
+        17
+       ]
+      },
+      {
+       "name": "Sailmaker",
+       "sprite": "c10_sailmaker",
+       "talk": [
+        {
+         "lines": [
+          "A caravel carries new combinations of sails. Square ones to run before the wind, and others to work with the wind from the side.",
+          "With these she can use winds from different directions. Take them to the jetty."
+         ],
+         "if": [
+          "henry_met",
+          "!got_sails",
+          "!carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:sails",
+          "note": "New combinations of sails, used on ships like the Portuguese caravel, let European ships take advantage of different wind directions."
+         }
+        },
+        {
+         "lines": [
+          "You are carrying something already. One load at a time."
+         ],
+         "if": [
+          "henry_met",
+          "!got_sails",
+          "carrying"
+         ]
+        },
+        {
+         "lines": [
+          "Watch the wind. The sails do the rest."
+         ],
+         "if": [
+          "got_sails"
+         ]
+        },
+        {
+         "lines": [
+          "Sails for a caravel? Only if the prince orders them."
+         ]
+        }
+       ],
+       "id": "sailmaker",
+       "at": [
+        38,
+        8
+       ]
+      },
+      {
+       "name": "Chartmaker",
+       "sprite": "c10_chartmaker",
+       "talk": [
+        {
+         "lines": [
+          "A compass, and the newest maps. Sailors used to hug the coast. With these, a ship can cross the open ocean.",
+          "Carry them carefully to the jetty."
+         ],
+         "if": [
+          "henry_met",
+          "!got_compass",
+          "!carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:compass",
+          "note": "Europeans used and improved the compass, and maps and other navigation devices got better too. Ships could navigate in mid-ocean, no longer dependent on coastal waters."
+         }
+        },
+        {
+         "lines": [
+          "Hands full. Come back for the compass after."
+         ],
+         "if": [
+          "henry_met",
+          "!got_compass",
+          "carrying"
+         ]
+        },
+        {
+         "lines": [
+          "Every voyage brings back a better map."
+         ],
+         "if": [
+          "got_compass"
+         ]
+        },
+        {
+         "lines": [
+          "Some sailors still fear they will fall off the edge of the world. My maps say otherwise."
+         ]
+        }
+       ],
+       "id": "chartmaker",
+       "at": [
+        18,
+        8
+       ]
+      },
+      {
+       "name": "Gunsmith",
+       "sprite": "c10_gunsmith",
+       "talk": [
+        {
+         "lines": [
+          "Explosives were another invention borrowed from the Chinese. We turned them into gunnery.",
+          "Our guns are not very accurate. But they are awesome to see and hear. Take these two to the jetty."
+         ],
+         "if": [
+          "henry_met",
+          "!got_guns",
+          "!carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:guns",
+          "note": "European knowledge of explosives, borrowed from the Chinese, was adapted into gunnery. The first guns were not very accurate but were awesome by the standards of the time."
+         }
+        },
+        {
+         "lines": [
+          "One load at a time, friend."
+         ],
+         "if": [
+          "henry_met",
+          "!got_guns",
+          "carrying"
+         ]
+        },
+        {
+         "lines": [
+          "With guns on her decks, no ship in these waters can match her."
+         ],
+         "if": [
+          "got_guns"
+         ]
+        },
+        {
+         "lines": [
+          "Better metalwork means better guns. The prince knows it."
+         ]
+        }
+       ],
+       "id": "gunsmith",
+       "at": [
+        29,
+        8
+       ]
+      },
+      {
+       "name": "Quartermaster",
+       "sprite": "c10_quartermaster",
+       "talk": [
+        {
+         "lines": [
+          "Bring the fittings here to the jetty and I will stow them. Hull, sails, compass and guns."
+         ],
+         "if": [
+          "henry_met",
+          "!outfit_done"
+         ],
+         "mark": true
+        },
+        {
+         "lines": [
+          "Everything is aboard. Now she needs a crew."
+         ],
+         "if": [
+          "outfit_done",
+          "!crew_done"
+         ]
+        },
+        {
+         "lines": [
+          "A fine ship. Fine as any that ever left this harbor."
+         ]
+        }
+       ],
+       "id": "quartermaster",
+       "at": [
+        20,
+        19
+       ]
+      },
+      {
+       "name": "Boatswain",
+       "sprite": "c10_boatswain",
+       "talk": [
+        {
+         "lines": [
+          "You need three hands for the crew? Ask around the quay.",
+          "But mind this. Some expeditions take only bachelors. Married men miss their families too much."
+         ],
+         "if": [
+          "henry_met",
+          "!crew_start"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "crew_start"
+          ],
+          "note": "Voyages lasted many months or years, and diseases such as scurvy were rampant. One expedition accepted only bachelors for its crew, because married men would miss their families too much."
+         }
+        },
+        {
+         "lines": [
+          "Three bachelors signed on. Good. Tell the prince we are ready."
+         ],
+         "if": [
+          "crew>=3",
+          "!crew_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "crew_done"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "Still short. Try the sailors around the quay."
+         ],
+         "if": [
+          "crew_start"
+         ]
+        },
+        {
+         "lines": [
+          "Crew is ready. Now we wait for the prince."
+         ],
+         "if": [
+          "crew_done"
+         ]
+        },
+        {
+         "lines": [
+          "Talk to the prince first."
+         ]
+        }
+       ],
+       "id": "boatswain",
+       "at": [
+        25,
+        18
+       ]
+      },
+      {
+       "name": "Young Sailor",
+       "sprite": "c10_sailor1",
+       "talk": [
+        {
+         "lines": [
+          "A berth on the prince's caravel? No wife, no children. Sign me up!"
+         ],
+         "if": [
+          "crew_start",
+          "!hired_b1"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "hired_b1"
+          ],
+          "add": {
+           "crew": 1
+          }
+         }
+        },
+        {
+         "lines": [
+          "See you aboard."
+         ],
+         "if": [
+          "hired_b1"
+         ]
+        },
+        {
+         "lines": [
+          "I want to see what lies past the last cape anyone has seen."
+         ]
+        }
+       ],
+       "id": "b1",
+       "at": [
+        5,
+        12
+       ]
+      },
+      {
+       "name": "Deckhand",
+       "sprite": "c10_sailor2",
+       "talk": [
+        {
+         "lines": [
+          "Months at sea, maybe years? Fine by me. Nobody waits for me at home."
+         ],
+         "if": [
+          "crew_start",
+          "!hired_b2"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "hired_b2"
+          ],
+          "add": {
+           "crew": 1
+          }
+         }
+        },
+        {
+         "lines": [
+          "I will be the first one up the mast."
+         ],
+         "if": [
+          "hired_b2"
+         ]
+        },
+        {
+         "lines": [
+          "Work is work. Ships pay better than fields."
+         ]
+        }
+       ],
+       "id": "b2",
+       "at": [
+        31,
+        15
+       ]
+      },
+      {
+       "name": "Married Sailor",
+       "sprite": "c10_sailor3",
+       "talk": [
+        {
+         "lines": [
+          "Sail for a year or more? I have a wife and three little ones.",
+          "No. I would miss them too much. That is exactly why the captains want bachelors."
+         ],
+         "if": [
+          "crew_start",
+          "!asked_m1"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "asked_m1"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "My family needs me here."
+         ]
+        }
+       ],
+       "id": "m1",
+       "at": [
+        14,
+        13
+       ]
+      },
+      {
+       "name": "Fisherman",
+       "sprite": "c10_sailor4",
+       "talk": [
+        {
+         "lines": [
+          "I just married last spring. I would think of nothing but home the whole voyage.",
+          "Better you ask someone with no one waiting."
+         ],
+         "if": [
+          "crew_start",
+          "!asked_m2"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "asked_m2"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "Good luck out there."
+         ]
+        }
+       ],
+       "id": "m2",
+       "at": [
+        40,
+        12
+       ]
+      },
+      {
+       "name": "Nervous Bachelor",
+       "sprite": "c10_sailor5",
+       "talk": [
+        {
+         "lines": [
+          "Me? Sail out where you cannot see land? We will fall right off the edge of the world!",
+          "Unless... you seem to know about these new ships. Answer me this, and I might believe you."
+         ],
+         "if": [
+          "crew_start",
+          "!hired_b3"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "vocab",
+          "count": 1,
+          "win": {
+           "lines": [
+            "You really do know your business. All right. I am in."
+           ],
+           "do": {
+            "set": [
+             "hired_b3"
+            ],
+            "add": {
+             "crew": 1
+            }
+           }
+          },
+          "lose": {
+           "lines": [
+            "Hmm. I will stay on dry land for now. Ask me again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "No edge of the world. You promised."
+         ],
+         "if": [
+          "hired_b3"
+         ]
+        },
+        {
+         "lines": [
+          "Some say the ocean ends in a waterfall at the world's edge."
+         ]
+        }
+       ],
+       "id": "b3",
+       "at": [
+        2,
+        17
+       ]
+      },
+      {
+       "name": "Venetian Galley Captain",
+       "sprite": "c10_venetian",
+       "talk": [
+        {
+         "lines": [
+          "My galley rows from Venice. The spices come to the Middle East in Arab ships, then overland, then onto our vessels.",
+          "Genoa and Venice have the Mediterranean trade. Why sail around all of Africa?"
+         ],
+         "if": [
+          "!galley_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "galley_met"
+          ],
+          "note": "Before 1450, spices from Southeast Asia and India reached the Middle East in Arab ships, went overland, and were loaded onto vessels mainly from Genoa and Venice for the Mediterranean trade."
+         }
+        },
+        {
+         "lines": [
+          "If your caravels reach the Indies by sea, every middleman on my route is ruined. Including me."
+         ]
+        }
+       ],
+       "id": "galley",
+       "at": [
+        36,
+        18
+       ]
+      },
+      {
+       "name": "Old Sailor",
+       "sprite": "c10_veteran",
+       "talk": [
+        {
+         "lines": [
+          "Since 1434 we push farther down the coast every year. Each crew goes past the last one's marker.",
+          "We came back with slaves, and spices like pepper. And with stories of gold hoards we never could find."
+         ],
+         "if": [
+          "!veteran_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "veteran_met"
+          ],
+          "note": "Beginning in 1434 the Portuguese pressed down the African coast, each expedition going a little farther. They brought back slaves, spices such as pepper, and stories of gold hoards they had not found."
+         }
+        },
+        {
+         "lines": [
+          "Henry also sent ships out to islands, like the Azores."
+         ]
+        }
+       ],
+       "id": "veteran",
+       "at": [
+        10,
+        19
+       ]
+      },
+      {
+       "name": "Tired Sailor",
+       "sprite": "c10_sailor6",
+       "talk": [
+        {
+         "lines": [
+          "Scurvy on the last voyage. Half of us could hardly stand.",
+          "One man said he was tired of being always tired. That he would rather die once than many times."
+         ],
+         "if": [
+          "!weary_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "weary_met"
+          ],
+          "note": "Life at sea was hard. A sailor on one voyage complained that he was \"tired of being always tired\" and would rather die once than many times."
+         }
+        },
+        {
+         "lines": [
+          "Bring lemons if you have them. No? Never mind."
+         ]
+        }
+       ],
+       "id": "weary",
+       "at": [
+        21,
+        11
+       ]
+      },
+      {
+       "name": "Vasco da Gama",
+       "sprite": "c10_gama",
+       "talk": [
+        {
+         "lines": [
+          "Vasco da Gama. After Columbus sailed for Spain in 1492, Portugal pushed harder than ever. My four ships reached India in 1498.",
+          "We thought the Hindu temples were churches. The Muslim merchants who ran that trade were hostile. Our iron pots did not sell.",
+          "Some gold saved us. We came home with a small load of spices."
+         ],
+         "if": [
+          "!gama_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "gama_met"
+          ],
+          "note": "Da Gama's fleet brought crude goods like iron pots and faced hostile Muslim merchants. Later trips used ships' guns to intimidate and killed or tortured many Indian merchants."
+         }
+        },
+        {
+         "lines": [
+          "Every year now a Portuguese fleet sails for the Indian Ocean. One was blown off course and reached Brazil."
+         ]
+        }
+       ],
+       "showIf": [
+        "voyage_won"
+       ],
+       "id": "gama",
+       "at": [
+        24,
+        16
+       ]
+      }
+     ]
+    }
+   },
+   "hispaniola": {
+    "name": "Hispaniola, 1490s",
+    "sub": "Spain's first colony in the West Indies",
+    "ambient": "leaves",
+    "birds": {
+     "sprite": "gull",
+     "n": 2
+    },
+    "scrolls": [
+     "The Spanish settled several West Indian islands soon after Columbus's first voyage, starting with Hispaniola, then Cuba, Jamaica and Puerto Rico.",
+     "Only in 1509 did the Spanish begin settling the mainland, in search of gold. Vasco de Balboa set up the first colony, in what is now Panama."
+    ],
+    "exits": {
+     "x": {
+      "to": "harbor",
+      "at": "x",
+      "step": [
+       0,
+       -1
+      ],
+      "travel": "Back across the Atlantic...\n\nPortugal, the 1430s."
+     },
+     "q": {
+      "to": "potosi",
+      "at": "x",
+      "if": [
+       "piz_met"
+      ],
+      "locked": "The road south is long. Someone on this island knows where it leads.",
+      "travel": "South past Balboa's Panama and down the Andes...\n\nPotosi, Bolivia. About 1600."
+     }
+    },
+    "map": [
+     "QMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMQ",
+     "QMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMQ",
+     "Q.*..................................*.Q",
+     "Q............Q.....,,.XXXXXXX..Q.......Q",
+     "Q.Q..........XXXXX.,,.XXXXXXX..........Q",
+     "Q............XXXXX.,,.XXXXXXX......Q...Q",
+     "Q............XXXXX.,,..................Q",
+     "Q..................,,..................Q",
+     "Q...XXX.XXXXX......,,....XXXXX.........Q",
+     "Q...XXX.XXXXX......,,....XXXXX......Q..Q",
+     "Q.......XXXXX......,,....XXXXX.........Q",
+     "Q..................,,..................Q",
+     "Q..................,,..................Q",
+     "Q..,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,q",
+     "Q..,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,q",
+     "Q.Q................,,..................Q",
+     "Q..................,,........WWWWWWWWW.Q",
+     "Q..XXX.............,,........WdddddddW.Q",
+     "Q..XXX..XXX........,,........WdddddddW.Q",
+     "Q.......XXX........,,.X......WdddddddW.Q",
+     "Q..................,,........WWWW.WWWW.Q",
+     ":::::::::::::::XXX:,,:::::::::::::::::::",
+     "::::::::::::::::::vvvvXXX:::::::::::::::",
+     "::::::::::::::::::vvvv::::::::::::::::::",
+     "~~~~~~~~~~~~~~~~~~vvvv~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~vvvv~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~vvvv~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~vvvv~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~vxxv~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    ],
+    "c10": {
+     "sheep": {
+      "n": 4,
+      "roam": [
+       30,
+       17,
+       36,
+       19
+      ]
+     },
+     "corn": [
+      [
+       3,
+       3,
+       5,
+       3
+      ],
+      [
+       12,
+       3,
+       5,
+       2
+      ],
+      [
+       31,
+       6,
+       6,
+       3
+      ]
+     ],
+     "decor": [
+      [
+       "c10_casa",
+       10,
+       10
+      ],
+      [
+       "c10_casa",
+       27,
+       10
+      ],
+      [
+       "c10_casa2",
+       15,
+       6
+      ],
+      [
+       "c10_storehouse",
+       25,
+       5
+      ],
+      [
+       "c10_standard",
+       22,
+       19
+      ],
+      [
+       "c10_hut",
+       4,
+       18
+      ],
+      [
+       "c10_hut",
+       9,
+       19
+      ],
+      [
+       "c10_hut",
+       5,
+       9
+      ],
+      [
+       "c10_crates",
+       16,
+       21
+      ],
+      [
+       "c10_crates",
+       23,
+       22
+      ]
+     ],
+     "people": [
+      {
+       "name": "Christopher Columbus",
+       "sprite": "c10_columbus",
+       "talk": [
+        {
+         "lines": [
+          "Christopher Columbus, a captain from Genoa, sailing for the King and Queen of Spain. In 1492 I sailed west to reach India.",
+          "The earth is round, so west must lead to the Indies. Thirty-three days, and here I am. The first island I named San Salvador. Its people call it Guanahani.",
+          "And Espanola is a wonder! Mountains, plains, rivers that carry gold. I took possession of it all for their Highnesses, with the royal standard unfurled."
+         ],
+         "if": [
+          "!col_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "col_met"
+          ],
+          "note": "In 1492 Columbus, sailing for Spain, looked for a westward route to India. He reached the Americas instead and named their people \"Indians.\" He believed until his death that he had reached India."
+         }
+        },
+        {
+         "lines": [
+          "You doubt me? Test me on the dates of this new age, then."
+         ],
+         "if": [
+          "col_met",
+          "!col_quiz"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "timeline",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Well answered. Take this glowing stone. I found it on the beach."
+           ],
+           "do": {
+            "set": [
+             "col_quiz"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Not quite. Come back when you have your dates in order."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "I call the people here Indians, because this is the Indies. Whatever the mapmakers say later."
+         ]
+        }
+       ],
+       "id": "columbus",
+       "at": [
+        21,
+        18
+       ]
+      },
+      {
+       "name": "Dockmaster",
+       "sprite": "c10_dockmaster",
+       "talk": [
+        {
+         "lines": [
+          "Two ships at my dock and cargo everywhere. One sails home to Spain, one stays to work these islands.",
+          "Plants and animals are crossing the ocean both ways now. Help me send each crate the right way."
+         ],
+         "if": [
+          "col_met",
+          "!exchange_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:exchange"
+         }
+        },
+        {
+         "lines": [
+          "Every crate on the right ship. And look what washed up in the corn sacks. Keep it."
+         ],
+         "if": [
+          "exchange_played",
+          "!exchange_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "exchange_won"
+          ],
+          "shards": 1,
+          "note": "The Columbian Exchange: American corn and sweet potatoes spread to China, the Mediterranean and Africa. Horses, cattle, sheep, Old World grains, African yams and apple trees came to the Americas."
+         }
+        },
+        {
+         "lines": [
+          "Busy, busy. The admiral wants a word with newcomers first. He is by the royal standard."
+         ],
+         "if": [
+          "!col_met"
+         ]
+        },
+        {
+         "lines": [
+          "Corn goes out, horses come in. That is the Columbian Exchange, if you like a fancy name."
+         ]
+        }
+       ],
+       "id": "dockmaster",
+       "at": [
+        17,
+        22
+       ]
+      },
+      {
+       "name": "Islander",
+       "sprite": "c10_islander",
+       "talk": [
+        {
+         "lines": [
+          "Since the ships came, a sickness moves from village to village. Smallpox. Measles.",
+          "Our people never met these diseases before. Our bodies have no defense against them.",
+          "More than half of the people may die. Some say far more. Whole islands are left empty."
+         ],
+         "if": [
+          "!sick_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "sick_met"
+          ],
+          "note": "Native Americans had no natural immunity to Afro-Eurasian diseases like smallpox and measles. More than half the native population died, by some estimates 80 percent. Whole island populations in the West Indies were wiped out."
+         }
+        },
+        {
+         "lines": [
+          "The newcomers did not mean to bring the sickness. It came all the same."
+         ]
+        }
+       ],
+       "id": "islander",
+       "at": [
+        7,
+        17
+       ]
+      },
+      {
+       "name": "Spanish Shepherd",
+       "sprite": "c10_shepherd",
+       "talk": [
+        {
+         "lines": [
+          "My sheep crop the grass right down to the roots. Nothing grows back.",
+          "Rain washes the bare soil away. Back home nobody warned us this land was different."
+         ],
+         "if": [
+          "!sheep_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "sheep_met"
+          ],
+          "note": "Europeans brought their own animals and ignored local experience. Sheep, through close grazing, devastated vegetation in many parts of the Americas, and soil erosion increased."
+         }
+        },
+        {
+         "lines": [
+          "More sheep every year. Less grass."
+         ]
+        }
+       ],
+       "id": "shepherd",
+       "at": [
+        33,
+        15
+       ]
+      },
+      {
+       "name": "Settler Cook",
+       "sprite": "c10_cook",
+       "talk": [
+        {
+         "lines": [
+          "The local corn is strange to me, but it grows well. I cook it the way I cooked bread at home.",
+          "Settlers learn to mix the American foods with the dishes they know."
+         ],
+         "if": [
+          "!cook_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "cook_met"
+          ],
+          "note": "European settlers learned to combine American foods like corn with their more familiar diets. About 30 percent of the foods eaten in the world today come from plants of American origin."
+         }
+        },
+        {
+         "lines": [
+          "Corn porridge. Try it. Better than ship's biscuit."
+         ]
+        }
+       ],
+       "id": "cook",
+       "at": [
+        13,
+        11
+       ]
+      },
+      {
+       "name": "Ship's Boy",
+       "sprite": "c10_shipboy",
+       "talk": [
+        {
+         "lines": [
+          "The sailors say Spain won the pope's approval to rule most of these new lands.",
+          "Portugal got Brazil later, by a treaty. Everyone wants a piece."
+         ],
+         "if": [
+          "!boy_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "boy_met"
+          ],
+          "note": "Spain won papal approval for Spanish dominion over most of what is now Latin America. A later treaty gave Brazil to Portugal."
+         }
+        },
+        {
+         "lines": [
+          "One day I will sail my own ship."
+         ]
+        }
+       ],
+       "id": "fisher",
+       "at": [
+        11,
+        21
+       ]
+      },
+      {
+       "name": "Missionary",
+       "sprite": "c10_priest",
+       "talk": [
+        {
+         "lines": [
+          "I came to turn the island people to our faith. The admiral writes the same, along with his promises of gold.",
+          "The missionary spirit followed the explorers everywhere they went."
+         ],
+         "if": [
+          "!priest_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "priest_met"
+          ],
+          "note": "A missionary spirit quickly followed the early explorers, leading to more voyages and settlements in Asia and the Americas. Catholic powers led the way."
+         }
+        },
+        {
+         "lines": [
+          "The admiral's letter promised their Highnesses gold, spices and cotton."
+         ]
+        }
+       ],
+       "id": "priest",
+       "at": [
+        24,
+        9
+       ]
+      },
+      {
+       "name": "Francisco Pizarro",
+       "sprite": "c10_pizarro",
+       "talk": [
+        {
+         "lines": [
+          "Francisco Pizarro. I came over in 1502 and settled here on Hispaniola. Not much gold left for latecomers.",
+          "Balboa started the first colony on the mainland, in Panama. I may join him. They say there is wealth in Peru.",
+          "Go and see for yourself. The road south leads down to the Andes."
+         ],
+         "if": [
+          "!piz_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "piz_met"
+          ],
+          "note": "Francisco Pizarro came to the Americas in 1502 and settled on Hispaniola. He later joined Balboa's colony in Panama, then led the conquest of the Inca Empire in Peru."
+         }
+        },
+        {
+         "lines": [
+          "What drove men like me across the ocean? Answer that and I will give you something for your trouble."
+         ],
+         "if": [
+          "piz_met",
+          "!piz_quiz"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "cause",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Sharp. Here, take this. It is no use to me."
+           ],
+           "do": {
+            "set": [
+             "piz_quiz"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Think it over and ask me again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Gold. That is why we came. Gold and glory."
+         ]
+        }
+       ],
+       "id": "pizarro",
+       "at": [
+        36,
+        12
+       ]
+      }
+     ]
+    }
+   },
+   "potosi": {
+    "name": "Potosi, about 1600",
+    "sub": "The silver mountain of Bolivia",
+    "ambient": "dust",
+    "tint": [
+     3811904,
+     0.08
+    ],
+    "scrolls": [
+     "Silver became the global currency of the Early Modern period. Japanese mines raised their output too, trading with Europe and China.",
+     "Silver let Europeans buy Asian goods they could not otherwise have afforded, such as Indian spices and Chinese porcelain and silk."
+    ],
+    "exits": {
+     "x": {
+      "to": "hispaniola",
+      "at": "q",
+      "travel": "North through Panama...\n\nHispaniola."
+     },
+     "e": {
+      "to": "mine",
+      "at": "x",
+      "step": [
+       0,
+       1
+      ],
+      "if": [
+       "mine_start"
+      ],
+      "locked": "The overseer will not let anyone into the mine without a torch."
+     },
+     "p": {
+      "to": "macao",
+      "at": "q",
+      "if": [
+       "fifth_paid"
+      ],
+      "locked": "The silver road leads to China. You have no silver to carry yet.",
+      "travel": "Down to the coast, and across the Pacific with the silver...\n\nThrough the Philippines to Macao, on the coast of China."
+     }
+    },
+    "map": [
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "MMMMMMMMMMMMMMMMMMMMeMMMMMMMMMMMMMMMMMMM",
+     "MMMMMMMMMMMMMMMMMMM,,,MMMMMMMMMMMMMMMMMM",
+     "Kdddddddddddddddddd,,,dddddddddddddddddK",
+     "Kd*dddddddddddddddd,,,dddddddddddddddddK",
+     "KddKdddddddddddXXXd,,,ddXdddddddddddKddK",
+     "Kdddddddddddddddddd,,,dddddddddddddddddK",
+     "KdddXXXXXdddddddddd,,,dddddXXXXXdXXXXXdK",
+     "KdddXXXXXddXXXXXddd,,,dddddXXXXXdXXXXXdK",
+     "KddddddddddXXXXXddd,,,dddddddddddddddddK",
+     "Kdddddddddddddddddd,,,dddddddddddddddddK",
+     "Kdddddddddddddddddd,,,dddddddddddddddddK",
+     "Kdddddddddddddddddd,,,ddXXXXXXXddddddddK",
+     "Kdddddddddddddddddd,,,ddXXXXXXXddddddddK",
+     "Kdddddddddddddddddd,,,ddXXXXXXXddddddddK",
+     "Kdddddddddddddddddd,,,dddddddddddddddddK",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
+     "KddddddddddddddddddddddddddddddddddddddK",
+     "KddddddddddddddddddddddddddddddddddddddK",
+     "KdddddXXXXXddddddKdddddddddddXXXXXdddddK",
+     "KdddddXXXXXddddddddddddKdddddXXXXXddd*dK",
+     "KddddddddddddddddddddddddddddddddddddddK",
+     "KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK"
+    ],
+    "c10": {
+     "decor": [
+      [
+       "c10_minegate",
+       20,
+       5
+      ],
+      [
+       "c10_adobe",
+       6,
+       12
+      ],
+      [
+       "c10_adobe",
+       13,
+       13
+      ],
+      [
+       "c10_adobe",
+       29,
+       12
+      ],
+      [
+       "c10_adobe2",
+       35,
+       12
+      ],
+      [
+       "c10_assay",
+       27,
+       18
+      ],
+      [
+       "c10_adobe2",
+       8,
+       25
+      ],
+      [
+       "c10_adobe",
+       31,
+       25
+      ],
+      [
+       "c10_orepile",
+       16,
+       9
+      ],
+      [
+       "c10_cart",
+       24,
+       9
+      ]
+     ],
+     "people": [
+      {
+       "name": "Mine Overseer",
+       "sprite": "c10_overseer",
+       "talk": [
+        {
+         "lines": [
+          "The Cerro, the silver mountain of Potosi. Inside runs an enormous vein of ore.",
+          "We need every pair of hands. Take a torch and bring me 5 loads of ore. Mind your light. Relight it at the wall torches."
+         ],
+         "if": [
+          "!mine_start"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "mine_start"
+          ],
+          "note": "In the mid-sixteenth century the Spanish found an enormous vein of silver ore at Potosi, in Bolivia. Native American miners worked inside the mountain by torchlight."
+         }
+        },
+        {
+         "lines": [
+          "Good loads. Take them to the assay house. The crown wants its share."
+         ],
+         "if": [
+          "ore>=5",
+          "!fifth_paid"
+         ]
+        },
+        {
+         "lines": [
+          "5 loads, I said. The mine is up the path, into the mountain."
+         ],
+         "if": [
+          "mine_start"
+         ]
+        },
+        {
+         "lines": [
+          "The mountain never stops giving. For now."
+         ]
+        }
+       ],
+       "id": "overseer",
+       "at": [
+        22,
+        8
+       ]
+      },
+      {
+       "name": "Mita Worker",
+       "sprite": "c10_miner1",
+       "talk": [
+        {
+         "lines": [
+          "My village had to send men. This is the mita, the old Inca way of drafting workers for short stints.",
+          "The Spanish brought it back for the mines. So here I am, far from home."
+         ],
+         "if": [
+          "!mita_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "mita_met"
+          ],
+          "note": "Desperate for labor, the Spanish revived the mita, the Inca system of drafting workers for short stints. By 1600 there were 150,000 miners at Potosi, more than a third of them drafted through the mita."
+         }
+        },
+        {
+         "lines": [
+          "When my stint ends I go home. If I am still strong enough to walk."
+         ]
+        }
+       ],
+       "id": "draftee",
+       "at": [
+        17,
+        11
+       ]
+      },
+      {
+       "name": "Miner",
+       "sprite": "c10_miner2",
+       "talk": [
+        {
+         "lines": [
+          "A hundred and fifty thousand of us work this mountain. More than a third came through the mita, like me.",
+          "Dark, deep and dangerous. Keep your torch burning down there."
+         ],
+         "if": [
+          "!miner2_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "miner2_met"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "The ore is in the dead ends, mostly. Where nobody likes to go."
+         ]
+        }
+       ],
+       "id": "draftee2",
+       "at": [
+        23,
+        12
+       ]
+      },
+      {
+       "name": "Village Elder",
+       "sprite": "c10_curaca",
+       "talk": [
+        {
+         "lines": [
+          "The Inca once called on our villages for labor too. Now the Spanish use the same old system for their silver."
+         ],
+         "if": [
+          "!curaca_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "curaca_met"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "Every year the mountain asks for more of our young men."
+         ]
+        }
+       ],
+       "id": "curaca",
+       "at": [
+        14,
+        17
+       ]
+      },
+      {
+       "name": "Royal Assayer",
+       "sprite": "c10_assayer",
+       "talk": [
+        {
+         "lines": [
+          "Five loads. I melt them down into bars, and the crown keeps a fifth. One bar for the King of Spain, four for you.",
+          "That fifth is the crown's chief gain from all its American colonies.",
+          "Here is your share. Oh, and this was mixed in with the ore. Strange stuff."
+         ],
+         "if": [
+          "ore>=5",
+          "!fifth_paid"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "fifth_paid"
+          ],
+          "add": {
+           "silver": 4
+          },
+          "shards": 1,
+          "note": "The Spanish crown kept a fifth of the silver its colonies produced. This was its chief gain from the American colonies, and it paid for massive armies and grand new public buildings."
+         }
+        },
+        {
+         "lines": [
+          "The assay house. Bring ore and I will refine and weigh it."
+         ],
+         "if": []
+        },
+        {
+         "lines": [
+          "Silver is the world's money now. Most of it passes through Spain to merchants elsewhere, to buy Asian goods."
+         ]
+        }
+       ],
+       "id": "assayer",
+       "at": [
+        25,
+        19
+       ]
+      },
+      {
+       "name": "Worried Mother",
+       "sprite": "c10_mother",
+       "talk": [
+        {
+         "lines": [
+          "My son went into the mountain a month ago. The work is so hard. The air down there makes men sick.",
+          "People back in Spain wear our silver and never think of the mines."
+         ],
+         "if": [
+          "!worried_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "worried_met"
+          ],
+          "note": "A very few Europeans, but surely many ordinary Latin Americans, worried about the harsh working conditions in the silver mines."
+         }
+        },
+        {
+         "lines": [
+          "Bring my son back up into the light, if you see him."
+         ]
+        }
+       ],
+       "id": "worried",
+       "at": [
+        9,
+        15
+       ]
+      },
+      {
+       "name": "Spanish Soldier",
+       "sprite": "c10_soldier",
+       "talk": [
+        {
+         "lines": [
+          "This silver pays for the King's armies. Massive armies. And grand new buildings back in Spain."
+         ],
+         "if": [
+          "!soldier_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "soldier_met"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "They say Spain will not keep the lead forever. No good banks, they say."
+         ]
+        }
+       ],
+       "id": "soldier",
+       "at": [
+        32,
+        16
+       ]
+      },
+      {
+       "name": "Silver Carrier",
+       "sprite": "c10_muleteer",
+       "talk": [
+        {
+         "lines": [
+          "My mules carry the bars down to the coast. Most go to Spain, and from there to merchants all over Europe.",
+          "But plenty goes across the Pacific to the Philippines, to buy Chinese goods. Silk, porcelain.",
+          "Once you have your bars, the east road takes you all the way to China."
+         ],
+         "if": [
+          "!mule_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "mule_met"
+          ],
+          "note": "The Spanish sent considerable silver to the Philippines, where it was traded for Chinese products sent to elites in the Americas and Europe. China and India were the largest recipients of New World silver."
+         }
+        },
+        {
+         "lines": [
+          "Silver greases every wheel of trade now."
+         ]
+        }
+       ],
+       "id": "muleteer",
+       "at": [
+        36,
+        19
+       ]
+      }
+     ]
+    }
+   },
+   "mine": {
+    "name": "Inside the Cerro",
+    "sub": "Working by torchlight",
+    "clouds": false,
+    "tint": [
+     1050648,
+     0.1
+    ],
+    "scrolls": [
+     "An engraving from 1590 shows the Potosi mine as a cut-away mountain, with Native American miners working inside by torchlight."
+    ],
+    "items": {
+     "+": {
+      "sprite": "c10_ore",
+      "if": [
+       "mine_start"
+      ],
+      "name": "Silver ore",
+      "text": "A heavy load of silver ore.",
+      "do": {
+       "add": {
+        "ore": 1
+       }
+      }
+     }
+    },
+    "exits": {
+     "x": {
+      "to": "potosi",
+      "at": "e"
+     }
+    },
+    "map": [
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "MMMMMMMMMMMMMMMMM,,,MMMMMMMMMMMMMMMM",
+     "MMM,,,,,,,,,,,,,,,,,,,,,,,,,,,,,+MMM",
+     "MMM+,,,,,,,,,,,,,,,,,,X,,,,,,,,,,MMM",
+     "MMM,,MMMMMMMMMMMM,,,MMMMMMM,,MM,,MMM",
+     "MMM,,MM,,MMMMMMMM,,,MMMMMMM+,MM,,MMM",
+     "MMM,,MM+,MMMMMMMM,,,MMMMMMM,,MM,,MMM",
+     "MMM,,MM,,MMMMMMMM,,,MMMMMMM,,MM,,MMM",
+     "MMM,,MM,,MMMMMMMM,,,MMMMMMM,,MM,,MMM",
+     "MMM,,MM,,MMMMMMMM,,,MMMMMMM,,MM,,MMM",
+     "MMM,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,MMM",
+     "MMM,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,MMM",
+     "MMMMMMMMMM,,M,,MM,,,M,,,M,,MMMMMMMMM",
+     "MMMMMMMMMM,,M,,MM,,,M,,,M,,MMMMMMMMM",
+     "MMMMMMMMMM,,M+,MM,,,M,,*M,,MMMMMMMMM",
+     "MMMMMMMMMM,,M,,MM,,,M,,,M,,MMMMMMMMM",
+     "MMMMMMMMMM,,MMMMM,,,MMMMM,,MMMMMMMMM",
+     "MMMMMM,,,,,,,,,,,,,,,,,,,,,,,,,MMMMM",
+     "MMMMMM,X,,,,,,,,,,,,,,,,,,,,,,,MMMMM",
+     "MMMMMMMMMMMMMMMMM,,,MMMMMMMMMMMMMMMM",
+     "MMMMMMMMMMMMMMMMM,,,MMMMMMMMMMMMMMMM",
+     "MMMMMMMMMMMMMMMMM,,,MMMMMMMMMMMMMMMM",
+     "MMMMMMMMMMMMMMMMM,,,MMMMMMMMMMMMMMMM",
+     "MMMMMMMMMMMMMMMM,xxx,MMMMMMMMMMMMMMM"
+    ],
+    "c10": {
+     "dark": true,
+     "start": [
+      18,
+      23
+     ],
+     "sconces": [
+      [
+       18,
+       21
+      ],
+      [
+       18,
+       14
+      ],
+      [
+       18,
+       6
+      ],
+      [
+       4,
+       9
+      ],
+      [
+       32,
+       9
+      ],
+      [
+       10,
+       16
+      ],
+      [
+       25,
+       16
+      ],
+      [
+       8,
+       5
+      ],
+      [
+       27,
+       13
+      ],
+      [
+       12,
+       20
+      ]
+     ],
+     "decor": [
+      [
+       "c10_beam",
+       18,
+       10
+      ],
+      [
+       "c10_beam",
+       18,
+       17
+      ],
+      [
+       "c10_beam",
+       18,
+       23
+      ],
+      [
+       "c10_cart",
+       22,
+       5
+      ],
+      [
+       "c10_cart",
+       7,
+       20
+      ]
+     ],
+     "people": [
+      {
+       "name": "Miner",
+       "sprite": "c10_miner3",
+       "talk": [
+        {
+         "lines": [
+          "Keep that torch burning. If it goes out down here, you will be crawling back to the entrance in the dark."
+         ],
+         "if": [
+          "!miner3_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "miner3_met"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "There is a torch on the wall at every bend. Use them."
+         ]
+        }
+       ],
+       "id": "miner3",
+       "at": [
+        29,
+        13
+       ]
+      },
+      {
+       "name": "Old Miner",
+       "sprite": "c10_miner4",
+       "talk": [
+        {
+         "lines": [
+          "Twenty years in this mountain. The vein goes on and on."
+         ],
+         "if": [
+          "!miner4_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "miner4_met"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "Up top they count the silver. Down here we count the days."
+         ]
+        }
+       ],
+       "id": "miner4",
+       "at": [
+        6,
+        5
+       ]
+      }
+     ]
+    }
+   },
+   "macao": {
+    "name": "Macao, 1600s",
+    "sub": "A Portuguese lease on the coast of China",
+    "birds": {
+     "sprite": "gull",
+     "n": 2
+    },
+    "scrolls": [
+     "China had given up large-scale sea trade of its own early in the fifteenth century. It avoided trade on someone else's terms.",
+     "Because Chinese manufacturing was so strong, Europeans sent much of their American silver to China. The Chinese economy stayed very dynamic."
+    ],
+    "exits": {
+     "x": {
+      "to": "harbor",
+      "at": "p",
+      "step": [
+       0,
+       -1
+      ],
+      "travel": "Back around Africa...\n\nPortugal, the 1430s."
+     },
+     "q": {
+      "to": "potosi",
+      "at": "p",
+      "step": [
+       0,
+       -1
+      ],
+      "travel": "Back across the Pacific, up the silver road...\n\nPotosi."
+     }
+    },
+    "map": [
+     "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+     "T.......C......C...........C........C....T",
+     "T.*......................................T",
+     "T..XXXXXXXXX.....XXXXXXXXX...............T",
+     "T__XXXXXXXXX_____XXXXXXXXX____XXXXXXX____T",
+     "T__XXXXXXXXX_____XXXXXXXXX____XXXXXXX____T",
+     "T__XXXXXXXXX_____XXXXXXXXX____XXXXXXX____T",
+     "T________________________________________T",
+     "T________________________________________T",
+     "T________________________________________T",
+     "T___________N_________________________X__T",
+     "T________________________________________T",
+     "T_____________________________N__________T",
+     "T________________X___G___X_______________T",
+     "T________________________________________T",
+     "T________________________________________T",
+     "T__XXX_________________________________*_T",
+     "T________________________________________T",
+     "T________________________________________T",
+     "T________________________________________T",
+     "T________________________________________T",
+     "~EEEEvvvEEEEEEEEEEEEEEEEEEEEEEEEEEvvvEEEE~",
+     "~~~~~vvv~~~~~~~~~~~~~~~~~~~~~~~~~~vvv~~~~~",
+     "~~~~~vvv~~~~~~~~~~~~~~~~~~~~~~~~~~vvv~~~~~",
+     "~~~~~vvv~~~~XXXXXXX~~~XXXXXXXXX~~~vvv~~~~~",
+     "~~~~~vvv~~~~XXXXXXX~~~XXXXXXXXX~~~vvv~~~~~",
+     "~~~~~vvv~~~~XXXXXXX~~~XXXXXXXXX~~~vvv~~~~~",
+     "~~~~~vxx~~~~~~~~~~~~~~XXXXXXXXX~~~vqq~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    ],
+    "c10": {
+     "decor": [
+      [
+       "c10_leasehouse",
+       7,
+       6
+      ],
+      [
+       "c10_customs",
+       21,
+       6
+      ],
+      [
+       "c10_shop",
+       33,
+       6
+      ],
+      [
+       "c10_junk",
+       15,
+       26
+      ],
+      [
+       "c10_dutchship",
+       26,
+       27
+      ],
+      [
+       "c10_porcelain",
+       38,
+       10
+      ],
+      [
+       "c10_crates",
+       4,
+       16
+      ],
+      [
+       "c10_lantern",
+       17,
+       13
+      ],
+      [
+       "c10_lantern",
+       25,
+       13
+      ]
+     ],
+     "people": [
+      {
+       "name": "Portuguese Captain",
+       "sprite": "c10_captain",
+       "talk": [
+        {
+         "lines": [
+          "Welcome to Macao. Portugal holds this port on a lease from the Chinese.",
+          "The Ming government is too strong to let any European seize a harbor outright. So we rent one."
+         ],
+         "if": [
+          "!lease_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "lease_met"
+          ],
+          "note": "Even in China, where strong governments limited Europeans, the Portuguese won effective control over the island port of Macao, held on a lease."
+         }
+        },
+        {
+         "lines": [
+          "Most of the little trade the Chinese allow comes through here."
+         ]
+        }
+       ],
+       "id": "lease",
+       "at": [
+        7,
+        8
+       ]
+      },
+      {
+       "name": "Ming Official",
+       "sprite": "c10_official",
+       "talk": [
+        {
+         "lines": [
+          "The Emperor has no need to trade on anyone else's terms. We regulate the foreigners closely, and our coastal navy keeps them in check.",
+          "Our taxes are paid in silver now, a few times a year. Fewer collections, each one worth more. We call it \"one whip of the lash.\""
+         ],
+         "if": [
+          "!official_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "official_met"
+          ],
+          "note": "The Ming dynasty required periodic tax payments in silver, which cut the number of collections. The reform was called \"one whip of the lash.\" Most limited European trade was channeled through Macao."
+         }
+        },
+        {
+         "lines": [
+          "We copied a few of their firearms. That is enough."
+         ]
+        }
+       ],
+       "id": "official",
+       "at": [
+        21,
+        9
+       ]
+      },
+      {
+       "name": "Farmer",
+       "sprite": "c10_peasant",
+       "talk": [
+        {
+         "lines": [
+          "Tax day comes, and they want silver. Not rice, not cloth. Silver.",
+          "The rich get richer with all this silver around. People like me struggle to find enough to pay."
+         ],
+         "if": [
+          "!peasant_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "peasant_met"
+          ],
+          "note": "Many Chinese observers thought silver was widening the gap between rich and poor. The poor had to struggle to find the silver they needed for their taxes."
+         }
+        },
+        {
+         "lines": [
+          "Merchants want silver even for a bowl of food now."
+         ]
+        }
+       ],
+       "id": "peasant",
+       "at": [
+        13,
+        15
+       ]
+      },
+      {
+       "name": "Porcelain Merchant",
+       "sprite": "c10_merchant",
+       "talk": [
+        {
+         "lines": [
+          "Fine porcelain! The Europeans love it so much they call it \"china.\" But we do not need their goods. Only their silver."
+         ],
+         "if": [
+          "!fifth_paid"
+         ]
+        },
+        {
+         "lines": [
+          "Silver bars from Potosi! That is the only thing Europeans have that we want.",
+          "Now, orders. My contacts in Indonesia send me the designs the buyers want, and the kilns back home make them to order.",
+          "Help me pick the right pieces for three orders. Look carefully at each order slip."
+         ],
+         "if": [
+          "fifth_paid",
+          "!silver_sold"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "silver_sold"
+          ],
+          "mod": "game:porcelain",
+          "note": "By the seventeenth century Chinese businessmen took orders for porcelain designs through contacts in Indonesia and used them to guide production at home. Europeans called fine porcelain \"china.\""
+         }
+        },
+        {
+         "lines": [
+          "Another try? The orders will not fill themselves."
+         ],
+         "if": [
+          "silver_sold",
+          "!porcelain_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:porcelain"
+         }
+        },
+        {
+         "lines": [
+          "Every order right! The buyers will be pleased. Take this for your trouble. It glows like a kiln."
+         ],
+         "if": [
+          "porcelain_played",
+          "!porcelain_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "porcelain_won"
+          ],
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "China earns big profits from the Europeans. Their silver flows in, our porcelain and silk flow out."
+         ]
+        }
+       ],
+       "id": "merchant",
+       "at": [
+        33,
+        8
+       ]
+      },
+      {
+       "name": "Jesuit Priest",
+       "sprite": "c10_jesuit",
+       "talk": [
+        {
+         "lines": [
+          "I write letters home about China. The Chinese care little for armies. As I wrote, \"the military ... are considered mean among them.\"",
+          "My friends in Europe laugh at that. But this empire grows rich while they laugh."
+         ],
+         "if": [
+          "!jesuit_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "jesuit_met"
+          ],
+          "note": "European visitors scorned China's disdain for military advances and its respect for tradition. They missed how dynamic the Chinese economy remained."
+         }
+        },
+        {
+         "lines": [
+          "The Chinese learned from us only what they wanted. A little gunmaking. No more."
+         ]
+        }
+       ],
+       "id": "jesuit",
+       "at": [
+        27,
+        15
+       ]
+      },
+      {
+       "name": "Dutch Company Agent",
+       "sprite": "c10_dutch",
+       "talk": [
+        {
+         "lines": [
+          "The Dutch East India Company. A joint-stock company, with a government monopoly on trade in our region.",
+          "We can raise armies and coin our own money. For a time the company ran the island of Taiwan.",
+          "In Japan, only we Dutch and the Chinese may trade, at the port of Nagasaki."
+         ],
+         "if": [
+          "!dutch_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "dutch_met"
+          ],
+          "note": "Joint-stock companies like the Dutch East India Company had trade monopolies and could raise armies and coin money. A Dutch company ran Taiwan for a time, and Dutch traders had special access to Nagasaki."
+         }
+        },
+        {
+         "lines": [
+          "Shareholders want profits. Prove you understand the trade and I will share a little of mine."
+         ],
+         "if": [
+          "dutch_met",
+          "!dutch_quiz"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "region",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Ha! You could work for the Company. Here."
+           ],
+           "do": {
+            "set": [
+             "dutch_quiz"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "No, no. Study the map and come back."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Portugal had these waters first. We pushed them out of the Indonesian islands."
+         ]
+        }
+       ],
+       "id": "dutch",
+       "at": [
+        31,
+        19
+       ]
+      },
+      {
+       "name": "Spanish Sailor",
+       "sprite": "c10_spaniard",
+       "talk": [
+        {
+         "lines": [
+          "Silver from Potosi, shipped to the Philippines, and traded for Chinese silk and porcelain. That is my whole life.",
+          "We claimed the Philippines after Magellan's voyage around the world."
+         ],
+         "if": [
+          "!spaniard_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "spaniard_met"
+          ],
+          "note": "Magellan's Spanish expedition set out westward in 1519 and reached the Indonesian islands in 1521, the first voyage around the world. On that basis Spain claimed the Philippines."
+         }
+        },
+        {
+         "lines": [
+          "The silver comes in, the silk goes out. Round and round."
+         ]
+        }
+       ],
+       "id": "spaniard",
+       "at": [
+        36,
+        18
+       ]
+      },
+      {
+       "name": "Coastal Navy Captain",
+       "sprite": "c10_navy",
+       "talk": [
+        {
+         "lines": [
+          "My war junks patrol this coast. The foreigners trade where we allow and nowhere else."
+         ],
+         "if": [
+          "!navy_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "navy_met"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "China gave up its great sea expeditions long ago. We guard our own coast."
+         ]
+        }
+       ],
+       "id": "navy",
+       "at": [
+        9,
+        19
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}
