@@ -34,6 +34,6 @@ Last updated 2026-12-14. A new chat can start from this file: "Read TODO.md in t
 - [ ] After all 30 chapters: how many characters are in the game, and how many PixelLab credits to make a sprite for each
 
 ## Chores
-- [ ] Download all ElevenMusic tracks, 5 per day until done (user signs in, Claude downloads)
+- [ ] Download all ElevenMusic tracks, 5 per day (version A). Saved so far: Ch1, Ch2, Ch5 cutscenes, Ch2 Sailing, plus Bazaar Stroll, Bazaar Breeze, Sands of Home, Boss Blitzfire. Next: Ch1 Shelter and Cave, Village and City, Boss, Ch2 Port Towns, Ch2 Boss
 - [ ] Restore the Chrome saves on localhost:8080 from the `__backup` key
 - [ ] Decide whether to keep tools/explore.js, harness.html, shot.html
