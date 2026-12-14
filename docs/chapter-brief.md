@@ -1,5 +1,7 @@
 # Brief: build one new Time Rift chapter
 
+**Updated 2026-12-14, these override the text below:** start with `git switch -c chapter-N all-chapters`. Follow `docs/chapter-style.md` for looks, layout and games (do not copy chapter 16's look). Paint art from `enterArea`, not `paintMap` (see `src/chapters/ch19/scenery.js`). At most 2 builders run at once. Use your own model name in the commit line.
+
 You are building ONE new chapter of "Time Rift", a Phaser 3.80 plain-JS browser game (no build step, ES modules, 480x270 pixel art, must run on 4GB school Chromebooks). It is a co-op AP World History game: each chapter has an intro cutscene, an explorable overworld with people, quests, minigames and time shards, then a boss fight that quizzes the chapter's vocabulary.
 
 Your chapter number N is given in your prompt. You work in your own git worktree of the repo. FIRST STEP, before anything else: run `git switch -c chapter-N 23973c6` in your worktree (23973c6 is the current tip of the local `all-chapters` branch, which has every chapter up to 16). If your worktree started from another commit this moves you to the right code. Four other agents are building other chapters at the same time in their own worktrees.
