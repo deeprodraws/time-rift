@@ -1,0 +1,3883 @@
+{
+ "id": "ch5-islamic-expressionism",
+ "title": "Chapter 5: The Age of Islamic Expressionism",
+ "boss": {
+  "name": "Hulegu, the Mongol Khan",
+  "hp": 2000,
+  "sprite": "b5_hulegu"
+ },
+ "storyMusic": "caravan",
+ "vocab": [
+  {
+   "term": "Abbasids",
+   "definition": "Dynasty of caliphs that took power in 749 and ruled from Baghdad"
+  },
+  {
+   "term": "Buyids",
+   "definition": "Persian dynasty that took Baghdad in 945 and ruled the caliphs"
+  },
+  {
+   "term": "Sultan",
+   "definition": "Title the Buyids took, meaning \"victorious\" in Arabic"
+  },
+  {
+   "term": "Seljuk Turks",
+   "definition": "Sunni nomads from Central Asia who took power in Baghdad in 1055"
+  },
+  {
+   "term": "Crusades",
+   "definition": "Christian wars to take the Holy Land, from 1096 until 1291"
+  },
+  {
+   "term": "Saladin",
+   "definition": "Muslim leader who overran most crusader outposts in the late 1100s"
+  },
+  {
+   "term": "Ibn Khaldun",
+   "definition": "Muslim historian who saw dynasties fade in three generations"
+  },
+  {
+   "term": "Hulegu",
+   "definition": "Grandson of Chinggis Khan whose Mongols took Baghdad in 1258"
+  },
+  {
+   "term": "Mamluks",
+   "definition": "Turkic slave soldiers ruling Egypt who finally stopped the Mongols"
+  },
+  {
+   "term": "Shah-Nama",
+   "definition": "Firdawsi's long epic poem on the history of Persia"
+  },
+  {
+   "term": "Rubaiyat",
+   "definition": "Omar Khayyam's poems: \"a jug of wine, a loaf of bread, and Thou\""
+  },
+  {
+   "term": "al-Razi",
+   "definition": "Scholar who sorted all matter into animal, vegetable or mineral"
+  },
+  {
+   "term": "al-Biruni",
+   "definition": "Scholar who worked out the specific weight of 18 minerals"
+  },
+  {
+   "term": "Ulama",
+   "definition": "Religious scholars, often wary of Greek learning"
+  },
+  {
+   "term": "al-Ghazali",
+   "definition": "Thinker who tried to join Greek learning with the Qur'an"
+  },
+  {
+   "term": "Sufis",
+   "definition": "Mystics named for their woolen robes, who spread Islam far and wide"
+  },
+  {
+   "term": "Delhi sultanate",
+   "definition": "Muslim kingdom of North India, from 1206 until 1526"
+  },
+  {
+   "term": "Mahmud of Ghazni",
+   "definition": "Turkic ruler whose raids into India began in the late 900s"
+  },
+  {
+   "term": "Qutb-ud-din Aibak",
+   "definition": "Slave lieutenant who seized power and ruled from Delhi"
+  },
+  {
+   "term": "Bhakti",
+   "definition": "Hindu devotional cults open to all, even women and untouchables"
+  },
+  {
+   "term": "Kabir",
+   "definition": "Muslim weaver who sang that God is in neither temple nor mosque"
+  },
+  {
+   "term": "Mira Bai",
+   "definition": "Woman poet of the bhakti movement"
+  },
+  {
+   "term": "Sati",
+   "definition": "Burning a widow on her husband's funeral pyre"
+  },
+  {
+   "term": "Shrivijaya",
+   "definition": "Buddhist trading empire whose fall opened the way for Islam"
+  },
+  {
+   "term": "Malacca",
+   "definition": "Port that replaced Shrivijaya on the strait and spread Islam"
+  },
+  {
+   "term": "Demak",
+   "definition": "Strongest trading state on the north coast of Java"
+  },
+  {
+   "term": "Timur",
+   "definition": "Turkic conqueror from Central Asia who sacked Baghdad in 1401"
+  }
+ ],
+ "timeline": [
+  {
+   "event": "Abbasids take power",
+   "year": 749
+  },
+  {
+   "event": "Buyids capture Baghdad",
+   "year": 945
+  },
+  {
+   "event": "Mahmud of Ghazni's raids begin",
+   "year": 998
+  },
+  {
+   "event": "Firdawsi writes the Shah-Nama",
+   "year": 1020
+  },
+  {
+   "event": "Seljuk Turks take power",
+   "year": 1055
+  },
+  {
+   "event": "First Crusade begins",
+   "year": 1096
+  },
+  {
+   "event": "al-Ghazali dies",
+   "year": 1111
+  },
+  {
+   "event": "Omar Khayyam dies",
+   "year": 1123
+  },
+  {
+   "event": "Saladin dies",
+   "year": 1193
+  },
+  {
+   "event": "Delhi sultanate founded",
+   "year": 1206
+  },
+  {
+   "event": "Mongols raid the Middle East",
+   "year": 1220
+  },
+  {
+   "event": "Mongols capture Baghdad",
+   "year": 1258
+  },
+  {
+   "event": "Islam reaches Southeast Asia",
+   "year": 1290
+  },
+  {
+   "event": "Fall of Acre, last crusader fort",
+   "year": 1291
+  },
+  {
+   "event": "Timur sacks Baghdad",
+   "year": 1401
+  },
+  {
+   "event": "Kabir is born",
+   "year": 1440
+  },
+  {
+   "event": "Ottomans take Constantinople",
+   "year": 1453
+  },
+  {
+   "event": "Mira Bai is born",
+   "year": 1498
+  },
+  {
+   "event": "Delhi sultanate ends",
+   "year": 1526
+  }
+ ],
+ "regions": [
+  {
+   "term": "Baghdad",
+   "region": "Middle East"
+  },
+  {
+   "term": "Buyids",
+   "region": "Middle East"
+  },
+  {
+   "term": "Seljuk Turks",
+   "region": "Middle East"
+  },
+  {
+   "term": "Shah-Nama",
+   "region": "Middle East"
+  },
+  {
+   "term": "Mocha",
+   "region": "Middle East"
+  },
+  {
+   "term": "Crusader kingdoms",
+   "region": "Middle East"
+  },
+  {
+   "term": "al-Ghazali",
+   "region": "Middle East"
+  },
+  {
+   "term": "Cairo hospitals",
+   "region": "North Africa"
+  },
+  {
+   "term": "Mamluks",
+   "region": "North Africa"
+  },
+  {
+   "term": "Ibn Khaldun",
+   "region": "North Africa"
+  },
+  {
+   "term": "Delhi sultanate",
+   "region": "South Asia"
+  },
+  {
+   "term": "Kabir",
+   "region": "South Asia"
+  },
+  {
+   "term": "Mira Bai",
+   "region": "South Asia"
+  },
+  {
+   "term": "Sind",
+   "region": "South Asia"
+  },
+  {
+   "term": "Gujarat",
+   "region": "South Asia"
+  },
+  {
+   "term": "Bhakti cults",
+   "region": "South Asia"
+  },
+  {
+   "term": "Malacca",
+   "region": "Southeast Asia"
+  },
+  {
+   "term": "Demak",
+   "region": "Southeast Asia"
+  },
+  {
+   "term": "Shrivijaya",
+   "region": "Southeast Asia"
+  },
+  {
+   "term": "Spice Islands",
+   "region": "Southeast Asia"
+  },
+  {
+   "term": "Bali",
+   "region": "Southeast Asia"
+  },
+  {
+   "term": "Mindanao",
+   "region": "Southeast Asia"
+  },
+  {
+   "term": "Castles of Normandy",
+   "region": "Western Europe"
+  },
+  {
+   "term": "Richard the Lionheart",
+   "region": "Western Europe"
+  }
+ ],
+ "causeEffect": [
+  {
+   "cause": "Slave armies grow strong in Baghdad",
+   "effect": "Their leaders become the real power behind the caliphs"
+  },
+  {
+   "cause": "Staple food prices rise in Baghdad",
+   "effect": "Slave soldiers stir up food riots"
+  },
+  {
+   "cause": "Caliphs spend on new capitals and luxuries",
+   "effect": "The treasury drains and peasants are taxed harder"
+  },
+  {
+   "cause": "Irrigation works on the Tigris fall apart",
+   "effect": "Peasants abandon their farms"
+  },
+  {
+   "cause": "Peasants are taxed and driven off the land",
+   "effect": "Some turn bandit or join Shi'a uprisings"
+  },
+  {
+   "cause": "The Buyids capture Baghdad in 945",
+   "effect": "The caliphs become figureheads"
+  },
+  {
+   "cause": "Muslim princes are divided in 1096",
+   "effect": "The First Crusade wins most of the Holy Land"
+  },
+  {
+   "cause": "Muslims unite under Saladin",
+   "effect": "Most crusader outposts are overrun"
+  },
+  {
+   "cause": "Crusaders meet Muslim learning",
+   "effect": "Europe gains Arabic numerals and Greek texts"
+  },
+  {
+   "cause": "Hulegu's Mongols take Baghdad in 1258",
+   "effect": "The last Abbasid caliph is killed"
+  },
+  {
+   "cause": "The Mamluks defeat the Mongols",
+   "effect": "The Mongol advance west is stopped"
+  },
+  {
+   "cause": "Mongol conquests sweep Central Asia",
+   "effect": "Turkic, Persian and Afghan peoples retreat to India"
+  },
+  {
+   "cause": "Ulama fear Greek learning",
+   "effect": "Scholars like al-Ghazali try to reconcile it with faith"
+  },
+  {
+   "cause": "Sufis and merchants travel through India",
+   "effect": "Many Buddhists and low-caste Hindus convert"
+  },
+  {
+   "cause": "Bhakti cults welcome women and all castes",
+   "effect": "Fewer Hindus convert to Islam"
+  },
+  {
+   "cause": "Shrivijaya falls in the 1200s",
+   "effect": "Muslim traders gain the sea lanes of Southeast Asia"
+  },
+  {
+   "cause": "One port takes up Islam",
+   "effect": "Trading partners follow, to share one law for deals"
+  },
+  {
+   "cause": "Sufis in Yemen want to stay awake to pray",
+   "effect": "They start drinking coffee"
+  },
+  {
+   "cause": "An exiled healer brings coffee to Mocha",
+   "effect": "Coffee becomes famous as a miracle drink"
+  },
+  {
+   "cause": "Timur sacks Baghdad in 1401",
+   "effect": "Baghdad shrinks as Cairo and Istanbul rise"
+  }
+ ],
+ "cutscenes": {
+  "intro": [
+   {
+    "bg": "city",
+    "time": "gold",
+    "title": "749",
+    "sub": "The Abbasids take power",
+    "cam": {
+     "from": [
+      130,
+      100,
+      1.35
+     ],
+     "to": [
+      330,
+      98,
+      1.25
+     ],
+     "dur": 11000
+    },
+    "props": [
+     {
+      "kind": "dome",
+      "x": 120,
+      "color": 4164218,
+      "dark": 2778200
+     },
+     {
+      "kind": "minaret",
+      "x": 176
+     },
+     {
+      "kind": "banner",
+      "x": 300,
+      "color": 1841184
+     }
+    ],
+    "actors": [
+     {
+      "sprite": "b5_guard",
+      "x": 40,
+      "id": "march",
+      "row": 5,
+      "gap": 34,
+      "back": true,
+      "dark": true,
+      "from": "left"
+     },
+     {
+      "sprite": "b5_caliph",
+      "x": 260,
+      "id": "caliph"
+     }
+    ],
+    "lines": [
+     {
+      "text": "In 749 the Abbasids seize the caliphate. From Baghdad they rule a Muslim world that stretches from Spain to India.",
+      "do": [
+       {
+        "at": 0,
+        "do": "exit",
+        "who": "march*",
+        "side": "right",
+        "dur": 3000,
+        "fast": false
+       }
+      ]
+     },
+     {
+      "speaker": "The Caliph",
+      "who": "caliph",
+      "cutin": true,
+      "text": "Look at my city. The finest palace, the richest markets, the cleverest scholars."
+     }
+    ]
+   },
+   {
+    "bg": "court",
+    "time": "night",
+    "title": "945",
+    "sub": "Baghdad",
+    "cut": "wipe",
+    "cam": {
+     "from": [
+      160,
+      110,
+      1.2
+     ],
+     "to": [
+      240,
+      104,
+      1.0
+     ],
+     "dur": 5000
+    },
+    "props": [
+     {
+      "kind": "throne",
+      "x": 240
+     },
+     {
+      "kind": "torch",
+      "x": 150
+     },
+     {
+      "kind": "torch",
+      "x": 330
+     }
+    ],
+    "actors": [
+     {
+      "sprite": "b5_caliph",
+      "x": 240,
+      "id": "caliph"
+     },
+     {
+      "sprite": "b5_buyid",
+      "x": 560,
+      "id": "buyid",
+      "flip": true
+     },
+     {
+      "sprite": "b5_guard",
+      "x": 620,
+      "id": "g",
+      "row": 3,
+      "gap": 30,
+      "flip": true
+     }
+    ],
+    "lines": [
+     {
+      "text": "But the empire is cracking. Provinces break away. Slave soldiers murder caliphs. Peasants flee their farms.",
+      "do": [
+       {
+        "at": 600,
+        "do": "emote",
+        "who": "caliph",
+        "mark": "..."
+       }
+      ]
+     },
+     {
+      "text": "In 945 the Buyids of Persia march into Baghdad.",
+      "do": [
+       {
+        "at": 0,
+        "do": "run",
+        "who": "buyid",
+        "x": 330,
+        "dur": 1400,
+        "flip": true
+       },
+       {
+        "at": 200,
+        "do": "run",
+        "who": "g*",
+        "x": 400,
+        "gap": 30,
+        "dur": 1500,
+        "flip": true
+       },
+       {
+        "at": 1600,
+        "do": "emote",
+        "who": "caliph",
+        "mark": "!"
+       },
+       {
+        "at": 1700,
+        "do": "shake",
+        "amt": 2,
+        "dur": 500
+       }
+      ]
+     },
+     {
+      "speaker": "The Buyid leader",
+      "who": "buyid",
+      "cutin": true,
+      "text": "Keep your throne, caliph. I will take the title sultan. It means \"victorious\"."
+     }
+    ]
+   },
+   {
+    "bg": "plain",
+    "time": "smoke",
+    "weather": "ash",
+    "title": "1258",
+    "sub": "Hulegu",
+    "cut": "wipe",
+    "cam": {
+     "from": [
+      380,
+      108,
+      1.3
+     ],
+     "to": [
+      260,
+      104,
+      1.05
+     ],
+     "dur": 4500
+    },
+    "props": [
+     {
+      "kind": "tent",
+      "x": 420,
+      "color": 5916210
+     },
+     {
+      "kind": "banner",
+      "x": 470,
+      "color": 2760752
+     }
+    ],
+    "actors": [
+     {
+      "sprite": "b5_hulegu_s",
+      "x": 380,
+      "id": "hulegu",
+      "flip": true
+     }
+    ],
+    "lines": [
+     {
+      "text": "Far in the future, Hulegu, grandson of Chinggis Khan, will ride on Baghdad with his Mongols.",
+      "do": [
+       {
+        "at": 300,
+        "do": "emote",
+        "who": "hulegu",
+        "mark": "!"
+       },
+       {
+        "at": 900,
+        "do": "grade",
+        "time": "blood",
+        "dur": 2000
+       }
+      ]
+     },
+     {
+      "speaker": "Hulegu",
+      "who": "hulegu",
+      "cutin": true,
+      "text": "The caliphs grew soft. Soon their city will be mine."
+     }
+    ]
+   },
+   {
+    "bg": "city",
+    "time": "night",
+    "weather": "stars",
+    "cut": "fade",
+    "cam": {
+     "from": [
+      240,
+      84,
+      1.3
+     ],
+     "to": [
+      240,
+      104,
+      1.0
+     ],
+     "dur": 3500
+    },
+    "props": [
+     {
+      "kind": "rift",
+      "x": 240,
+      "id": "rift",
+      "y": 82
+     }
+    ],
+    "actors": [
+     {
+      "sprite": "hero_knight",
+      "x": 150,
+      "hidden": true
+     },
+     {
+      "sprite": "hero_archer",
+      "x": 210,
+      "hidden": true
+     },
+     {
+      "sprite": "hero_mage",
+      "x": 270,
+      "hidden": true,
+      "flip": true
+     },
+     {
+      "sprite": "hero_healer",
+      "x": 330,
+      "hidden": true,
+      "flip": true
+     }
+    ],
+    "beats": [
+     {
+      "at": 500,
+      "do": "rift",
+      "prop": "rift"
+     },
+     {
+      "at": 1300,
+      "do": "show",
+      "who": "hero*"
+     },
+     {
+      "at": 1350,
+      "do": "sparkle",
+      "x": 240,
+      "y": 120
+     },
+     {
+      "at": 1700,
+      "do": "hop",
+      "who": "hero*"
+     },
+     {
+      "at": 2300,
+      "do": "emote",
+      "who": "hero_mage",
+      "mark": "?"
+     }
+    ],
+    "lines": [
+     {
+      "text": "A rift has torn open across five hundred years of Islamic history."
+     },
+     {
+      "text": "It starts somewhere unexpected: a quiet Red Sea port, and a strange red berry.",
+      "do": [
+       {
+        "at": 0,
+        "do": "cam",
+        "to": [
+         240,
+         112,
+         1.2
+        ],
+        "dur": 2500
+       },
+       {
+        "at": 200,
+        "do": "hop",
+        "who": "hero*"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "outro": [
+   {
+    "bg": "walls",
+    "time": "smoke",
+    "weather": "ash",
+    "title": "1258",
+    "sub": "The fall of Baghdad",
+    "cam": {
+     "from": [
+      240,
+      110,
+      1.3
+     ],
+     "to": [
+      240,
+      104,
+      1.0
+     ],
+     "dur": 9000
+    },
+    "props": [
+     {
+      "kind": "wall",
+      "x": 380,
+      "id": "wall",
+      "w": 110,
+      "h": 92
+     }
+    ],
+    "actors": [
+     {
+      "sprite": "b5_hulegu_s",
+      "x": 200,
+      "id": "hulegu"
+     }
+    ],
+    "lines": [
+     {
+      "text": "The Mongols take Baghdad and sack much of it. The 37th and last Abbasid caliph is put to death.",
+      "do": [
+       {
+        "at": 600,
+        "do": "crumble",
+        "prop": "wall"
+       },
+       {
+        "at": 700,
+        "do": "shake",
+        "amt": 3,
+        "dur": 700
+       }
+      ]
+     },
+     {
+      "text": "The Mongols push west until the Mamluks, Turkic slave soldiers who rule Egypt, finally defeat them.",
+      "do": [
+       {
+        "at": 0,
+        "do": "exit",
+        "who": "hulegu",
+        "side": "left"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "bg": "city",
+    "time": "dusk",
+    "title": "Afterward",
+    "cut": "wipe",
+    "cam": {
+     "from": [
+      320,
+      100,
+      1.2
+     ],
+     "to": [
+      240,
+      104,
+      1.0
+     ],
+     "dur": 7000
+    },
+    "props": [
+     {
+      "kind": "dome",
+      "x": 150
+     },
+     {
+      "kind": "minaret",
+      "x": 210
+     },
+     {
+      "kind": "ship",
+      "x": 600,
+      "id": "ship",
+      "y": 166,
+      "scale": 1.4
+     }
+    ],
+    "actors": [
+     {
+      "sprite": "b5_ssufi",
+      "x": 300,
+      "id": "sufi"
+     },
+     {
+      "sprite": "b5_gujarati",
+      "x": 350,
+      "id": "trader",
+      "flip": true
+     }
+    ],
+    "lines": [
+     {
+      "text": "Baghdad never recovers. Timur sacks it again in 1401, and Cairo and then Istanbul take its place.",
+      "do": [
+       {
+        "at": 0,
+        "do": "grade",
+        "time": "dusk",
+        "dur": 2000
+       }
+      ]
+     },
+     {
+      "text": "Yet the faith keeps spreading, carried by traders and Sufis across India and the islands of Southeast Asia.",
+      "do": [
+       {
+        "at": 0,
+        "do": "slide",
+        "prop": "ship",
+        "x": 470,
+        "dur": 3500
+       },
+       {
+        "at": 1200,
+        "do": "hop",
+        "who": "sufi"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "bg": "city",
+    "time": "night",
+    "weather": "stars",
+    "cam": {
+     "from": [
+      240,
+      100,
+      1.1
+     ],
+     "to": [
+      240,
+      90,
+      1.25
+     ],
+     "dur": 4000
+    },
+    "props": [
+     {
+      "kind": "rift",
+      "x": 240,
+      "id": "rift",
+      "y": 82,
+      "open": true
+     }
+    ],
+    "actors": [
+     {
+      "sprite": "hero_knight",
+      "x": 150,
+      "hidden": false
+     },
+     {
+      "sprite": "hero_archer",
+      "x": 210,
+      "hidden": false
+     },
+     {
+      "sprite": "hero_mage",
+      "x": 270,
+      "hidden": false,
+      "flip": true
+     },
+     {
+      "sprite": "hero_healer",
+      "x": 330,
+      "hidden": false,
+      "flip": true
+     }
+    ],
+    "beats": [
+     {
+      "at": 900,
+      "do": "hop",
+      "who": "hero*"
+     },
+     {
+      "at": 1300,
+      "do": "rift",
+      "prop": "rift",
+      "close": true
+     },
+     {
+      "at": 2400,
+      "do": "flash",
+      "color": 13220095
+     }
+    ],
+    "lines": [
+     {
+      "text": "The rift is closed. Empires fall, but ideas travel on."
+     }
+    ]
+   }
+  ]
+ },
+ "world": {
+  "name": "The Age of Islamic Expressionism",
+  "start": "mocha",
+  "shardsNeeded": 15,
+  "zoom": 1.5,
+  "music": "bazaar",
+  "mod": "chapters/ch5/mod.js",
+  "gateAt": "the palace court in Baghdad",
+  "intro": "Find 15 time shards to open the rift. Start at the Sufi lodge, just north of the quay. Press J for your journal.",
+  "quests": [
+   {
+    "id": "coffee",
+    "title": "Coffee at Mocha",
+    "steps": [
+     {
+      "text": "Meet the Sufi elder in the lodge",
+      "done": "elder_start"
+     },
+     {
+      "text": "Pick four coffee berries on the terraces",
+      "done": "berries>=4"
+     },
+     {
+      "text": "Hear the Moroccan Sufi and the healer",
+      "done": [
+       "know_birds",
+       "know_healer"
+      ]
+     },
+     {
+      "text": "Bring the berries to the elder",
+      "done": "brewed"
+     },
+     {
+      "text": "Talk the stern leader out of a ban",
+      "done": "ban_done"
+     },
+     {
+      "text": "Return to the elder",
+      "done": "coffee_done"
+     }
+    ]
+   },
+   {
+    "id": "caliph",
+    "title": "The Puppet Caliph",
+    "start": "coffee_done",
+    "steps": [
+     {
+      "text": "Sail to Baghdad from the end of the quay",
+      "done": "seen_baghdad"
+     },
+     {
+      "text": "Slip past the patrols into the palace",
+      "done": "seen_palace"
+     },
+     {
+      "text": "Find out who really rules Baghdad",
+      "done": [
+       "caliph_talk",
+       "sultan_pass"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "canals",
+    "title": "Water for the Fields",
+    "start": "seen_baghdad",
+    "steps": [
+     {
+      "text": "Take the west gate to the farmland",
+      "done": "seen_fields"
+     },
+     {
+      "text": "Talk to the farmer",
+      "done": "farmer_start"
+     },
+     {
+      "text": "Turn the canals until three fields drink",
+      "done": "canals_done"
+     },
+     {
+      "text": "Tell the farmer",
+      "done": "farmer_done"
+     }
+    ]
+   },
+   {
+    "id": "learning",
+    "title": "House of Learning",
+    "start": "sultan_pass",
+    "steps": [
+     {
+      "text": "Take the east gate to the scholars' quarter",
+      "done": "seen_scholars"
+     },
+     {
+      "text": "Help al-Razi sort his table",
+      "done": "razi_done"
+     },
+     {
+      "text": "Pass the exam at the hospital",
+      "done": "exam_done"
+     },
+     {
+      "text": "Hear the poets Firdawsi and Khayyam",
+      "done": [
+       "know_firdawsi",
+       "know_khayyam"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "delhi",
+    "title": "The Sultans of Delhi",
+    "start": "seen_delhi",
+    "steps": [
+     {
+      "text": "Meet Sultan Aibak by the north gate",
+      "done": "aibak_start"
+     },
+     {
+      "text": "Gather three bundles of arrows",
+      "done": "arrows>=3"
+     },
+     {
+      "text": "Bring them to the archer captain",
+      "done": "walls_held"
+     },
+     {
+      "text": "Meet Kabir and Mira Bai",
+      "done": [
+       "know_kabir",
+       "know_mira"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "sea",
+    "title": "Sails of Faith",
+    "start": "seen_sea",
+    "steps": [
+     {
+      "text": "Help the port of North Sumatra decide",
+      "done": "sumatra_done"
+     },
+     {
+      "text": "Sail to Malacca",
+      "done": "malacca_done"
+     },
+     {
+      "text": "Help Demak finish its mosque",
+      "done": "demak_done"
+     },
+     {
+      "text": "Carry the word to the Spice Islands",
+      "done": "spice_done"
+     },
+     {
+      "text": "Visit the puppet master and Bali",
+      "done": [
+       "know_java",
+       "know_bali"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "rift",
+    "title": "Into the Rift",
+    "start": "spice_done",
+    "steps": [
+     {
+      "text": "Collect 15 time shards",
+      "done": "shards>=15"
+     },
+     {
+      "text": "Enter the rift in the Baghdad palace court",
+      "done": "never"
+     }
+    ]
+   }
+  ],
+  "areas": {
+   "mocha": {
+    "name": "Mocha, the 1400s",
+    "sub": "A port on the Red Sea",
+    "style": "yemen",
+    "night": true,
+    "tint": [
+     527404,
+     0.52
+    ],
+    "ambient": "fireflies",
+    "birds": {
+     "sprite": "gull",
+     "n": 3
+    },
+    "glows": [
+     [
+      23,
+      13,
+      1.2
+     ],
+     [
+      16,
+      16,
+      1.4
+     ]
+    ],
+    "scrolls": [
+     "Coffee first grew in Ethiopia, just across the Red Sea. Arab traders and missionaries carried it to the wider world in the 1400s."
+    ],
+    "items": {
+     "e": {
+      "sprite": "b5_berries",
+      "if": [
+       "elder_start"
+      ],
+      "name": "Picked",
+      "text": "A handful of bright red coffee berries.",
+      "do": {
+       "add": {
+        "berries": 1
+       }
+      }
+     }
+    },
+    "walkers": [
+     {
+      "sprite": "b5_porter",
+      "path": [
+       [
+        22,
+        13
+       ],
+       [
+        28,
+        13
+       ]
+      ],
+      "speed": 18,
+      "pause": 2200
+     },
+     {
+      "sprite": "b5_sufi2",
+      "path": [
+       [
+        14,
+        11
+       ],
+       [
+        29,
+        11
+       ]
+      ],
+      "speed": 14,
+      "pause": 3000
+     }
+    ],
+    "npcs": {
+     "2": {
+      "name": "Sufi from Morocco",
+      "sprite": "b5_moroccan",
+      "talk": [
+       {
+        "lines": [
+         "I am a Sufi, a mystic, from far away Morocco. I wandered all through Ethiopia.",
+         "There I saw birds so lively they could hardly sit still. They had been eating these berries.",
+         "So I tried the berries myself. Let us just say I did not sleep that night. Or the next."
+        ],
+        "if": [
+         "elder_start",
+         "!know_birds"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "know_birds"
+         ],
+         "note": "One story says a Sufi from Morocco, traveling in Ethiopia, saw very lively birds that ate coffee berries, tried them himself and felt their effect."
+        }
+       },
+       {
+        "lines": [
+         "Some tell my story, some tell the healer's story. Who can say? But the birds are real. Look at them go."
+        ]
+       }
+      ]
+     },
+     "3": {
+      "name": "The Healer",
+      "sprite": "b5_healer",
+      "talk": [
+       {
+        "lines": [
+         "They threw me out of town. Exiled! I wandered the hills, starving, and found nothing to eat but these berries.",
+         "I boiled them into a drink. It woke me right up. I carried my \"miracle drug\" back here to Mocha, and now they call me a hero.",
+         "Quiz time. A hero has to keep his students sharp."
+        ],
+        "if": [
+         "elder_start",
+         "!know_healer"
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "vocab",
+         "count": 1,
+         "win": {
+          "lines": [
+           "Sharp as a fresh cup. Here, take this."
+          ],
+          "do": {
+           "set": [
+            "know_healer"
+           ],
+           "shards": 1,
+           "note": "Another story says an exiled Arab healer, close to starving, boiled coffee berries into a drink and brought this \"miracle drug\" back to the Red Sea port of Mocha."
+          }
+         },
+         "lose": {
+          "lines": [
+           "Wrong. You need a cup of my medicine. Ask me again."
+          ]
+         }
+        }
+       },
+       {
+        "lines": [
+         "Exiled one year, a hero the next. Life is strange, my friend. So is this drink."
+        ]
+       }
+      ]
+     },
+     "4": {
+      "name": "Stern Religious Leader",
+      "sprite": "b5_banner",
+      "talk": [
+       {
+        "lines": [
+         "A strange black drink that keeps men awake all night? It must be banned! I will write to Mecca at once.",
+         "Unless, of course, you can show me that its drinkers think clearly. Answer me this."
+        ],
+        "if": [
+         "brewed",
+         "!ban_done"
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "cause",
+         "count": 2,
+         "win": {
+          "lines": [
+           "Hmph. Clear heads indeed. Fine. I will not ban it. Yet."
+          ],
+          "do": {
+           "set": [
+            "ban_done"
+           ],
+           "note": "Conservative religious leaders tried to ban coffee, but they did not succeed. Coffee spread from Yemen to Mecca and on to South Asia."
+          }
+         },
+         "lose": {
+          "lines": [
+           "Aha! Muddled thinking! Coffee must be to blame. Try again."
+          ]
+         }
+        }
+       },
+       {
+        "lines": [
+         "I tried to ban it. Everyone ignored me. Now even my own servants drink it."
+        ],
+        "if": [
+         "ban_done"
+        ]
+       },
+       {
+        "lines": [
+         "I am watching this lodge very closely. Very closely indeed."
+        ]
+       }
+      ]
+     },
+     "6": {
+      "name": "Dhow Captain",
+      "sprite": "b5_sailor",
+      "talk": [
+       {
+        "lines": [
+         "My dhow is swift, but small. That is why the caliphs needed so many of them for every war at sea.",
+         "When the elder says you are ready, I will take you north."
+        ],
+        "if": [
+         "!coffee_done"
+        ]
+       },
+       {
+        "lines": [
+         "Ready? Then climb aboard at the end of the quay. Mind the coffee sacks."
+        ]
+       }
+      ]
+     },
+     "7": {
+      "name": "Porter",
+      "sprite": "b5_porter",
+      "wander": 1,
+      "talk": [
+       {
+        "lines": [
+         "Sacks of coffee, all day long, up and down the quay. I drink a cup every hour.",
+         "Every hour. I have not sat down since Tuesday. Is it Tuesday?"
+        ]
+       }
+      ]
+     },
+     "8": {
+      "name": "Pilgrim",
+      "sprite": "b5_pilgrim",
+      "talk": [
+       {
+        "lines": [
+         "I am going on to Mecca. They say coffee has reached the holy city too.",
+         "From there it will travel everywhere. Mark my words, one day the whole world will want a cup."
+        ]
+       }
+      ]
+     }
+    },
+    "map": [
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM~~~~~~~~~",
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM~~~~~~~~~",
+     "MM...........W_:::::::::::::::-~~~~~~~~~",
+     "MM.!.!.!.!.!.W_::::Q:::::::Q::-~~~~~~~~~",
+     "MMK...e......W_:XXXX::::::::::-~~~~~~~~~",
+     "MM...........W_:XXXX::XXXXXXXX-~~~~~~~~~",
+     "MM.!...!.!.!.W_:XXXX::XXXXXXXX-~~~~~~~~~",
+     "MMK.......e..W_:XXXX::XXXXXXXX-~~~~~~~~~",
+     "MM.....2......_:XXXX::(XXX(XXX-~~~~~~~~~",
+     "MM.!.!...!.!.W_:#$$X:::::L:::L-~~~~~~~~~",
+     "MMK.e........W________________-~~~~~XVX~",
+     "MM...........W________________-~~~~~~~~~",
+     "MM.!.!.!...!.W_::L::______======6=%~~~~~",
+     "MM......e....W_NNN::___@__========%~~~~~",
+     "MM::::::::::::_::::L__::Y::YYP-~~~~~~~~~",
+     "MM:Q::::::::::_:::4:__:::P::::-~~~~~~~~~",
+     "MM:::::::::K:3_:7:::__LXXXXXXX-~~~~~~~~~",
+     "MM::::::w:::::_:::::__:XXXXXXQ-~~~~~~~~~",
+     "MM:::::::Q::::_XXXX:__:XXXXXXX-~~~~~~~~~",
+     "MM::::::::::::_XXXX:__:XXXXXXX-~~~~~~~~~",
+     "MM::::K:::::::_XXXX:__:XXXXXXX-~~~~~~~~~",
+     "MM::::::::::::_(XXX:__:)XXXXXX-~~~~~~~~~",
+     "MMK:::::::::Q:_:::::__::::8:::-~~~~~~~~~",
+     "MM:*::::::::::_:::::__::::::w:-~~~~~~~~~",
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM~~~~~~~~~",
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM~~~~~~~~~"
+    ],
+    "props": {
+     "!": {
+      "sprite": "b5_coffee",
+      "solid": true
+     },
+     "#": {
+      "sprite": "b5_lodge",
+      "solid": true,
+      "dx": 24
+     },
+     "(": {
+      "sprite": "b5_yhouse",
+      "solid": true,
+      "dx": 24
+     },
+     ")": {
+      "sprite": "b5_mosque",
+      "solid": true,
+      "dx": 48
+     }
+    },
+    "exits": {
+     "$": {
+      "to": "lodge",
+      "at": "x",
+      "as": "_"
+     },
+     "%": {
+      "to": "baghdad",
+      "at": "&",
+      "as": "=",
+      "step": [
+       -1,
+       0
+      ],
+      "if": [
+       "coffee_done"
+      ],
+      "name": "Your dhow",
+      "locked": "The captain shakes his head. \"The elder asked me to wait for you. Help the lodge first.\"",
+      "travel": "You sail north on a swift Arab dhow, and the rift pulls you five hundred years back in time...\n\nBaghdad, capital of the Abbasid caliphs. The 900s."
+     }
+    }
+   },
+   "baghdad": {
+    "name": "Baghdad, the 900s",
+    "sub": "Capital of the Abbasid caliphs",
+    "style": "baghdad",
+    "night": true,
+    "tint": [
+     527404,
+     0.52
+    ],
+    "enter": {
+     "set": [
+      "seen_baghdad"
+     ]
+    },
+    "birds": {
+     "sprite": "pigeon",
+     "n": 2
+    },
+    "guards": [
+     {
+      "path": [
+       [
+        2,
+        18
+       ],
+       [
+        20,
+        18
+       ]
+      ],
+      "speed": 24,
+      "pause": 1600,
+      "name": "Slave soldier"
+     },
+     {
+      "path": [
+       [
+        24,
+        25
+       ],
+       [
+        24,
+        17
+       ],
+       [
+        42,
+        17
+       ]
+      ],
+      "speed": 22,
+      "pause": 1400,
+      "name": "Slave soldier"
+     },
+     {
+      "path": [
+       [
+        11,
+        14
+       ],
+       [
+        1,
+        14
+       ]
+      ],
+      "speed": 20,
+      "pause": 2000,
+      "name": "Slave soldier"
+     },
+     {
+      "path": [
+       [
+        20,
+        23
+       ],
+       [
+        20,
+        18
+       ]
+      ],
+      "speed": 18,
+      "pause": 2400,
+      "name": "Slave soldier"
+     },
+     {
+      "path": [
+       [
+        31,
+        14
+       ],
+       [
+        43,
+        14
+       ]
+      ],
+      "speed": 22,
+      "pause": 1800,
+      "name": "Slave soldier"
+     }
+    ],
+    "guardsOff": "sultan_pass",
+    "checkpoint": [
+     22,
+     25
+    ],
+    "guardLines": [
+     "Halt! The streets are not safe after dark. Who are you?",
+     "You there! Bandits and rioters walk these streets. Prove you are honest.",
+     "Stop! The sultan's orders. Nobody walks to the palace unchecked."
+    ],
+    "scrolls": [
+     "After 945 the caliphs were only figureheads. Real power in Baghdad passed to the Buyids, and after 1055 to the Seljuk Turks."
+    ],
+    "walkers": [
+     {
+      "sprite": "b5_peasant2",
+      "path": [
+       [
+        3,
+        23
+       ],
+       [
+        20,
+        23
+       ]
+      ],
+      "speed": 14,
+      "pause": 2600
+     },
+     {
+      "sprite": "b5_rugseller",
+      "path": [
+       [
+        26,
+        20
+       ],
+       [
+        42,
+        20
+       ]
+      ],
+      "speed": 16,
+      "pause": 2200
+     }
+    ],
+    "npcs": {
+     "1": {
+      "name": "Grain Merchant",
+      "sprite": "b5_merchant",
+      "talk": [
+       {
+        "lines": [
+         "Prices are up again. Grain, barley, everything. It is not my fault! The canals are broken and the farms are empty.",
+         "Now the slave soldiers stir up the crowd, and the crowd blames me. I would like to keep my shop, and my head."
+        ]
+       }
+      ]
+     },
+     "2": {
+      "name": "Angry Rioter",
+      "sprite": "b5_rioter",
+      "talk": [
+       {
+        "lines": [
+         "Bread costs a fortune! The soldiers say riot, so we riot. Somebody has to pay.",
+         "You look clever. Tell me something true and maybe I will go home."
+        ],
+        "if": [
+         "!riot_done"
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "cause",
+         "count": 1,
+         "win": {
+          "lines": [
+           "Huh. That actually makes sense. Fine, I am going home. My feet hurt anyway."
+          ],
+          "do": {
+           "set": [
+            "riot_done"
+           ],
+           "charge": 12,
+           "note": "Rising prices for staple foods in Baghdad set off food riots. The leaders of the slave armies often stirred them up."
+          }
+         },
+         "lose": {
+          "lines": [
+           "See? Even you do not know what is going on. RIOT!"
+          ]
+         }
+        }
+       },
+       {
+        "lines": [
+         "Home is nice. Home has bread. Some days."
+        ]
+       }
+      ]
+     },
+     "3": {
+      "name": "Peasant in the City",
+      "sprite": "b5_peasant",
+      "talk": [
+       {
+        "lines": [
+         "My village was by the canals west of here. The taxes kept rising, so we fled.",
+         "Now I sleep in a doorway in the big city. Go see the farmland through the west gate. Maybe you can fix what we could not."
+        ]
+       }
+      ]
+     },
+     "4": {
+      "name": "Slave Woman",
+      "sprite": "b5_slavegirl",
+      "talk": [
+       {
+        "lines": [
+         "I serve in a rich man's house. Strange, but I can walk to the market freely, with no veil.",
+         "His free wife must stay in the women's rooms at home, and wear the veil and robe whenever she goes out."
+        ],
+        "mark": true,
+        "do": {
+         "note": "In the Abbasid era the harem and the veil spread. Slave women could go to market unveiled, while free women were secluded and veiled in public."
+        }
+       }
+      ]
+     },
+     "5": {
+      "name": "Jewish Merchant",
+      "sprite": "b5_jewish",
+      "talk": [
+       {
+        "lines": [
+         "Muslims, Jews and Christians, we all trade here. Grain for the cities, cotton and wool for clothes, gems and sugar cane for the rich.",
+         "Ships sail to India and Southeast Asia, caravans go all the way to China. Business is good, if the streets would just stay quiet."
+        ]
+       }
+      ]
+     },
+     "6": {
+      "name": "Rug Seller",
+      "sprite": "b5_rugseller",
+      "talk": [
+       {
+        "lines": [
+         "Persian rugs! The finest in the world. One day even the Franks across the sea will beg for them.",
+         "Quiz for a discount? No? Fine, a quiz for fun."
+        ],
+        "if": [
+         "!rug_done"
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "timeline",
+         "count": 1,
+         "win": {
+          "lines": [
+           "Bravo! No discount, but I like you."
+          ],
+          "do": {
+           "set": [
+            "rug_done"
+           ],
+           "charge": 12
+          }
+         },
+         "lose": {
+          "lines": [
+           "Wrong! That will cost you extra. Try again."
+          ]
+         }
+        }
+       },
+       {
+        "lines": [
+         "These rugs will outlast the caliphs. Mark my words."
+        ]
+       }
+      ]
+     },
+     "7": {
+      "name": "River Boatman",
+      "sprite": "b5_sailor",
+      "talk": [
+       {
+        "lines": [
+         "The palace is straight north, up the main street. The slave soldiers patrol at night with their lamps.",
+         "If their light falls on you, they will question you. Stay out of the light, or know your history."
+        ]
+       }
+      ]
+     }
+    },
+    "map": [
+     "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+     "E,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,E",
+     "E,,,,,,,,,,,,,,H,,,,,,,,,,,,,,H,,,,,,,,,,,,,,E",
+     "E,,,,,,,,,,,,,,H,ZXXXXXXXXXXZ,H,,,,,,Q,,,,,,,E",
+     "E,,,,,,,,,,,,,,H,,XXXXXXXXXX,,H,,,,,,,,,,,,,,E",
+     "E,,XXXXXXX,,,,,H,,XXXXXXXXXX,,H,XXXXX,XXXX,,,E",
+     "E,,XXXXXXX,,,,,H,,XXXXXXXXXX,,H,XXXXX,XXXX,,,E",
+     "E,,XXXXXXX,,,,,H,,XXXXXXXXXX,,H,XXXXX,XXXX,,,E",
+     "E,,XXXXXXX,,,,,H,,XXXXXXXXXX,,H,(XXXX,)XXX,,,E",
+     "E,,XXXXXXX,,,,,H,,!XXX##XXXX,,H,,,,,,,,,,,,,,E",
+     "E,,$XXXXXX,,,,,HLmmmmmmmmmmmmLH,,,,,,,,,,,,Q,E",
+     "E,mmmmmmmmm,,,,HmmmmmmmmmmmmmmH,,,,,,,,,,,,,,E",
+     "E,mmmmmmmmm,,,,HmmFmmmmGmmmFmmHQ,,,,,,,,w,,,,E",
+     "E,,,,,,,,,,,,,,HmmmmmmmmmmmmmmH,,,,,,,,,,,,,,E",
+     "E,,,,,,,,,,,,,,HmmmmmLmmLmmmmmH,,,,,,,,,,,,,,E",
+     "E,,,,,L,,,L,,,,HHHHHHH__HHHHHHH,,,,L,,,,,L,,,E",
+     "<____________________________________________>",
+     "<___4________________________________________>",
+     "E,,,,,,,,XXXX,,,,,,,,,__,,,,,,,,,,,,5,,,,,,Q,E",
+     "E,NNN,NNNXXXX,,,P,,,,,__,,,,,,,,,XXXX,,XXX,,,E",
+     "E,,,,,,,,XXXX,Y,,,,,,L__,,,,,,,,,XXXX,,XXX,,,E",
+     "E,P,,,,,,;XXX,YY,,,,,,__,,,,,,,,,XXXX,,/XX,,,E",
+     "E___________1___________,,,,,,,,,+XXX,,,,,,,,E",
+     "E,,,,,,,,,2,,,,,,,,,,,__,,,,,,,,,,,,,,,,,,,,,E",
+     "E,XXXXwXXX,,,3XXX,L,,,__,,,,6,,,,,,,,Q,,,,,,,E",
+     "E,XXXX,XXX,,,,XXX,,,7,__,,L,,,,,,,,,,,,,,,*,,E",
+     "E,?XXX,[XX,,,,/XX,,,======,,,,,,,,,,,,,,,,,,,E",
+     "--------------------==&&==--------------------",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~XVX~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    ],
+    "props": {
+     "!": {
+      "sprite": "b5_palace",
+      "solid": true,
+      "dx": 72
+     },
+     "$": {
+      "sprite": "b5_mosque",
+      "solid": true,
+      "dx": 48
+     },
+     "(": {
+      "sprite": "b5_house3",
+      "solid": true,
+      "dx": 32
+     },
+     ")": {
+      "sprite": "b5_house1",
+      "solid": true,
+      "dx": 24
+     },
+     "+": {
+      "sprite": "b5_house2",
+      "solid": true,
+      "dx": 24
+     },
+     "/": {
+      "sprite": "b5_house4",
+      "solid": true,
+      "dx": 16
+     },
+     ";": {
+      "sprite": "b5_shop",
+      "solid": true,
+      "dx": 24
+     },
+     "?": {
+      "sprite": "b5_ruin",
+      "solid": true,
+      "dx": 24
+     },
+     "[": {
+      "sprite": "b5_ruin2",
+      "solid": true,
+      "dx": 16
+     }
+    },
+    "exits": {
+     "#": {
+      "to": "palace",
+      "at": "x",
+      "as": "m",
+      "name": "Palace door"
+     },
+     "&": {
+      "to": "mocha",
+      "at": "%",
+      "as": "=",
+      "step": [
+       0,
+       -1
+      ],
+      "name": "The dhow",
+      "travel": "The rift carries you back down the years and across the sea...\n\nMocha, on the Red Sea. The 1400s."
+     },
+     "<": {
+      "to": "fields",
+      "at": ">"
+     },
+     ">": {
+      "to": "scholars",
+      "at": "<",
+      "if": [
+       "sultan_pass"
+      ],
+      "name": "East gate",
+      "locked": "Slave soldiers bar the east gate. \"Only on the sultan's word.\" Who is the sultan, anyway? Try the palace."
+     }
+    }
+   },
+   "fields": {
+    "name": "The Farmland",
+    "sub": "West of Baghdad, by the Tigris",
+    "style": "baghdad",
+    "ambient": "dust",
+    "enter": {
+     "set": [
+      "seen_fields"
+     ]
+    },
+    "canal": {
+     "at": [
+      10,
+      4
+     ],
+     "flag": "canals_done",
+     "shards": 1,
+     "cells": [
+      "I9L0..T1..L2",
+      "I1L2I0..T2L1",
+      "T0L1..L2I0I0",
+      "T1I0T2L1L0..",
+      "..T3I1..I0L3"
+     ],
+     "source": [
+      0,
+      0,
+      "N"
+     ],
+     "fields": [
+      [
+       0,
+       3,
+       "W"
+      ],
+      [
+       2,
+       4,
+       "S"
+      ],
+      [
+       5,
+       2,
+       "E"
+      ]
+     ],
+     "green": [
+      [
+       3,
+       9,
+       9,
+       13
+      ],
+      [
+       11,
+       14,
+       19,
+       20
+      ],
+      [
+       22,
+       6,
+       31,
+       11
+      ]
+     ],
+     "done": [
+      "Water runs through every channel. The dry fields drink, and green shoots appear."
+     ]
+    },
+    "birds": {
+     "sprite": "pigeon",
+     "n": 3
+    },
+    "scrolls": [
+     "Abbasid rulers raised taxes on the peasants. The old irrigation works along the Tigris and Euphrates fell apart, and many farmers fled."
+    ],
+    "npcs": {
+     "1": {
+      "name": "Farmer",
+      "sprite": "b5_peasant",
+      "talk": [
+       {
+        "lines": [
+         "Look at my fields. Dust! The canals from the river have broken down, and nobody repairs them anymore.",
+         "The gates in the canal turn. If you set every piece right, water will reach all three fields. Walk up to a piece and press SPACE to turn it."
+        ],
+        "if": [
+         "!farmer_start"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "farmer_start"
+         ]
+        }
+       },
+       {
+        "lines": [
+         "Green! You did it. My children will eat this year. Here, I found this shining thing in the mud."
+        ],
+        "if": [
+         "canals_done",
+         "!farmer_done"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "farmer_done"
+         ],
+         "shards": 1,
+         "note": "As irrigation works in the Tigris and Euphrates valleys collapsed, farmland was abandoned and the revenue of the caliphate fell."
+        }
+       },
+       {
+        "lines": [
+         "Water to the west field, the south field and the east field. All three."
+        ],
+        "if": [
+         "!canals_done"
+        ]
+       },
+       {
+        "lines": [
+         "Now if only the tax collector would forget where I live."
+        ]
+       }
+      ]
+     },
+     "2": {
+      "name": "Tax Collector",
+      "sprite": "b5_taxman",
+      "talk": [
+       {
+        "lines": [
+         "The caliph needs money. New palaces, new capitals, armies of slave soldiers. So taxes go up, and up.",
+         "Then the peasants run away, and I collect even less. Strange how that works. Explain it to me."
+        ],
+        "if": [
+         "!tax_done"
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "cause",
+         "count": 1,
+         "win": {
+          "lines": [
+           "Hm. Maybe the problem is not lazy peasants after all."
+          ],
+          "do": {
+           "set": [
+            "tax_done"
+           ],
+           "shards": 1,
+           "note": "Caliphs drained the treasury on new capitals and luxuries, then squeezed the peasants with higher taxes. Many peasants fled the land."
+          }
+         },
+         "lose": {
+          "lines": [
+           "Wrong. I will collect a fine for that answer. Try again."
+          ]
+         }
+        }
+       },
+       {
+        "lines": [
+         "Peasants gone, fields dry, treasury empty. I am starting to see a pattern."
+        ]
+       }
+      ]
+     },
+     "3": {
+      "name": "Vagabond",
+      "sprite": "b5_peasant2",
+      "talk": [
+       {
+        "lines": [
+         "I was a farmer once. Now I am a vagabond. Some of my old neighbors became bandits.",
+         "Others joined uprisings led by the Shi'a. Hungry people listen to anyone who promises bread."
+        ]
+       }
+      ]
+     },
+     "4": {
+      "name": "Old Woman",
+      "sprite": "b5_lady",
+      "talk": [
+       {
+        "lines": [
+         "Poor women here never stopped working. We farm, weave cloth and rugs, raise silkworms.",
+         "The rich ladies in the city? They are not allowed to do anything but run a household."
+        ]
+       }
+      ]
+     }
+    },
+    "map": [
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "----------------------------------------",
+     "..JJ......::::::::::::...JJ.......JJ..J.",
+     ".....X!XX.::::::::::::..................",
+     "..........::::::::::::xxxxxxxxxxW.......",
+     "..........::::::::::::xxxxxxxxxxW.......",
+     "...WWWWWWW::::::::::::xxxxxxxxxxW.......",
+     "...xxxxxxx::::::::::::xxxxxxxxxxW...K...",
+     "...xxxxxxx::::::::::::xxxxxxxxxxW.......",
+     "...xxxxxxx::::::::::::xxxxxxxxxxW.......",
+     "...xxxxxxx::::::::::::..........,,,,,,,>",
+     "...xxxxxxx::::::::::::..1.......,,,,,,,>",
+     "...........xxxxxxxxx.......O.........Q..",
+     ".Q.......2.xxYxxxxxx...Q......K....3....",
+     ".....K.....xxxxxxxxx.........w..........",
+     "...........xxxxxxxxx......XXX....XXXX...",
+     "..XXXX..Q..xxxxxxxxx......XXX....XXXX...",
+     "..XXXX.....xxxxxxxxx......$XX....#XXX...",
+     "..#XXX.....xxxxxxxxx....................",
+     "...........WWWWWWWWW....................",
+     ".....w............4..Q................*.",
+     "........................................"
+    ],
+    "props": {
+     "!": {
+      "sprite": "b5_wheel",
+      "solid": true,
+      "dx": 8
+     },
+     "#": {
+      "sprite": "b5_ruin",
+      "solid": true,
+      "dx": 24
+     },
+     "$": {
+      "sprite": "b5_ruin2",
+      "solid": true,
+      "dx": 16
+     }
+    },
+    "exits": {
+     ">": {
+      "to": "baghdad",
+      "at": "<"
+     }
+    }
+   },
+   "scholars": {
+    "name": "The Scholars' Quarter",
+    "sub": "Baghdad, the 1000s and 1100s",
+    "style": "baghdad",
+    "enter": {
+     "set": [
+      "seen_scholars"
+     ]
+    },
+    "birds": {
+     "sprite": "pigeon",
+     "n": 3
+    },
+    "scrolls": [
+     "Muslim scholars mapped the world, studied optics, and learned paper making, silk weaving and the firing of ceramics from China."
+    ],
+    "walkers": [
+     {
+      "sprite": "b5_merchant",
+      "path": [
+       [
+        2,
+        12
+       ],
+       [
+        40,
+        12
+       ]
+      ],
+      "speed": 18,
+      "pause": 1800
+     },
+     {
+      "sprite": "b5_doctor",
+      "path": [
+       [
+        22,
+        11
+       ],
+       [
+        38,
+        11
+       ]
+      ],
+      "speed": 14,
+      "pause": 3000
+     }
+    ],
+    "npcs": {
+     "1": {
+      "name": "Firdawsi",
+      "sprite": "b5_firdawsi",
+      "talk": [
+       {
+        "lines": [
+         "I am Firdawsi. I have written the Shah-Nama, the Book of Kings. It tells the history of Persia up to the Islamic conquests.",
+         "It is long. Very long. People read it aloud, with music. Shall we start? It only takes a few weeks.",
+         "No? Then a question instead."
+        ],
+        "if": [
+         "!know_firdawsi"
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "vocab",
+         "count": 1,
+         "win": {
+          "lines": [
+           "A fine memory. You could recite epics yourself."
+          ],
+          "do": {
+           "set": [
+            "know_firdawsi"
+           ],
+           "shards": 1,
+           "note": "Firdawsi wrote the Shah-Nama in the late 900s and early 1000s, a long epic poem on the history of Persia. Persian replaced Arabic as the language of the court."
+          }
+         },
+         "lose": {
+          "lines": [
+           "Wrong. Clearly you need to hear the whole epic from the start. Try again."
+          ]
+         }
+        }
+       },
+       {
+        "lines": [
+         "Arabic is for religion. But for poetry at court? Persian, my friend. Persian."
+        ]
+       }
+      ]
+     },
+     "2": {
+      "name": "Musician",
+      "sprite": "b5_musician",
+      "talk": [
+       {
+        "lines": [
+         "I play while Firdawsi reads. We have been at it since breakfast. Yesterday's breakfast."
+        ]
+       }
+      ]
+     },
+     "3": {
+      "name": "Omar Khayyam",
+      "sprite": "b5_khayyam",
+      "talk": [
+       {
+        "lines": [
+         "\"A jug of wine, a loaf of bread, and Thou.\" Those are my lines, from the Rubaiyat.",
+         "I am a scientist as well, you know. But somehow everyone remembers the bread."
+        ],
+        "if": [
+         "!know_khayyam"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "know_khayyam"
+         ],
+         "note": "Omar Khayyam (1038-1123) was a scientist and poet. His Rubaiyat is one of the best-known works of the Persian poets."
+        }
+       },
+       {
+        "lines": [
+         "Enjoy today. That is the whole poem, really. Well, plus the bread."
+        ]
+       }
+      ]
+     },
+     "4": {
+      "name": "Scholar of the Ulama",
+      "sprite": "b5_ulama",
+      "talk": [
+       {
+        "lines": [
+         "We religious scholars are wary of all this Greek learning. It leads people away from the Qur'an.",
+         "The Crusades have only made us more suspicious of anything foreign."
+        ]
+       }
+      ]
+     },
+     "5": {
+      "name": "al-Ghazali",
+      "sprite": "b5_ghazali",
+      "talk": [
+       {
+        "lines": [
+         "I am al-Ghazali. I tried to join the logic of the Greeks with the truths of the Qur'an.",
+         "The ulama to my left think I went too far. The Sufi to my right thinks I did not go far enough. I just want a quiet lunch.",
+         "Answer this, and you can have half my lunch."
+        ],
+        "if": [
+         "!ghazali_done"
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "timeline",
+         "count": 1,
+         "win": {
+          "lines": [
+           "Well reasoned. The lunch was mostly bread anyway."
+          ],
+          "do": {
+           "set": [
+            "ghazali_done"
+           ],
+           "charge": 12,
+           "note": "al-Ghazali (1058-1111) tried to fuse Greek and Qur'anic traditions. His work was not fully accepted by the ulama."
+          }
+         },
+         "lose": {
+          "lines": [
+           "Hmm. Think more slowly. Then try again."
+          ]
+         }
+        }
+       },
+       {
+        "lines": [
+         "Faith and reason, reason and faith. Someone pass the bread."
+        ]
+       }
+      ]
+     },
+     "6": {
+      "name": "Sufi Dervish",
+      "sprite": "b5_dervish",
+      "wander": 1,
+      "talk": [
+       {
+        "lines": [
+         "We Sufis are called that because of our woolen robes. We seek God through love, song and dance.",
+         "Some of us whirl until we feel close to God. I have whirled so much today the street is spinning."
+        ]
+       }
+      ]
+     },
+     "7": {
+      "name": "Crusader Visitor",
+      "sprite": "b5_crusader",
+      "talk": [
+       {
+        "lines": [
+         "I came from Europe to fight. I will go home with damascene swords, Persian rugs, chess, and a taste for coffee and yogurt.",
+         "Our King Richard prefers Muslim doctors to his own. Do not tell anyone. Here is a question from my travels."
+        ],
+        "if": [
+         "!crusader_done"
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "region",
+         "count": 1,
+         "win": {
+          "lines": [
+           "You know the world better than my map does."
+          ],
+          "do": {
+           "set": [
+            "crusader_done"
+           ],
+           "shards": 1,
+           "note": "Through the Crusades Europeans borrowed castle designs, Arabic numerals, Greek learning kept by Muslims, chess, rugs, cloth, coffee and much more."
+          }
+         },
+         "lose": {
+          "lines": [
+           "Wrong. My map is wrong too, so I understand. Try again."
+          ]
+         }
+        }
+       },
+       {
+        "lines": [
+         "Muslim princes barely noticed us, they say. Rather rude, after we came all this way."
+        ]
+       }
+      ]
+     },
+     "8": {
+      "name": "al-Biruni",
+      "sprite": "b5_biruni",
+      "talk": [
+       {
+        "lines": [
+         "I am al-Biruni. I measured the specific weight of eighteen minerals. Eighteen!",
+         "Do you know how heavy this rock is compared to water? I do. I always do. Ask me at parties."
+        ]
+       }
+      ]
+     },
+     "9": {
+      "name": "Chess Player",
+      "sprite": "b5_merchant",
+      "talk": [
+       {
+        "lines": [
+         "Chess came to us from India. Soon the crusaders will carry it home to Europe.",
+         "I have been waiting for my opponent to move for an hour. He is a mathematician. He is \"thinking\"."
+        ]
+       }
+      ]
+     }
+    },
+    "map": [
+     "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+     "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+     ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+     ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,*,",
+     ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+     ",,,,,,,,,,,,,,,,,,,,,,,,XXXXXXX,,,,,,,,,,,",
+     ",,,XXXX,,XXXXX,,XXXXXX,,XXXXXXX,,XXXXXXXX,",
+     ",,,XXXX,,XXXXX,,XXXXXX,,XXXXXXX,,XXXXXXXX,",
+     ",,,XXXX,,XXXXX,,XXXXXX,,XXXXXXX,,XXXXXXXX,",
+     ",,,!##X,L$XXXX,L(X))XX,L+XXXXXX,L/XXX;XXX,",
+     "__________________________________________",
+     "<________________________________________>",
+     "<________________________________________>",
+     ",,,,,,,,L,,,,,,,,,,,,,,L,,,,,,,,,L,,,,,,,,",
+     ",B...........B,,,,,,9,,,,,4,,,6,,,,,,,,,,,",
+     ",..T..........,Q,,,,,,,,,,,,5,,,,,,,,,,,Q,",
+     ",...........w.,,T,,,,,,,,,,,,,,,,,,,,,,,,,",
+     ",......F......,,,3,,,,,,,XXXX,NN,,,8,,,,,,",
+     ",.....1..2....,,,,,,,,,,,XXXX,,,,,,,,,,,,,",
+     ",.............,,,,,,,,,,,XXXXP,,,,,,XwX,,,",
+     ",..........T..,,,,,,,,,,,?XXX,,,P,,,XXX,,,",
+     ",B...........B,,,,,,,Q,,7,,,,,,,,,,,[XX,,,",
+     ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+     "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH"
+    ],
+    "props": {
+     "!": {
+      "sprite": "b5_lab",
+      "solid": true,
+      "dx": 24
+     },
+     "$": {
+      "sprite": "b5_house3",
+      "solid": true,
+      "dx": 32
+     },
+     "(": {
+      "sprite": "b5_hospital",
+      "solid": true,
+      "dx": 40
+     },
+     "+": {
+      "sprite": "b5_mosque_d",
+      "solid": true,
+      "dx": 48
+     },
+     "/": {
+      "sprite": "b5_house1",
+      "solid": true,
+      "dx": 24
+     },
+     ";": {
+      "sprite": "b5_house2",
+      "solid": true,
+      "dx": 24
+     },
+     "?": {
+      "sprite": "b5_shop",
+      "solid": true,
+      "dx": 24
+     },
+     "[": {
+      "sprite": "b5_house4",
+      "solid": true,
+      "dx": 16
+     }
+    },
+    "exits": {
+     "#": {
+      "to": "razilab",
+      "at": "x",
+      "as": "_"
+     },
+     ")": {
+      "to": "hospital",
+      "at": "x",
+      "as": "_"
+     },
+     "<": {
+      "to": "baghdad",
+      "at": ">"
+     },
+     ">": {
+      "to": "delhi",
+      "at": "<",
+      "if": [
+       "razi_done",
+       "exam_done"
+      ],
+      "name": "The road east",
+      "locked": "A caravan master laughs. \"India? Not before you have learned something here. Visit al-Razi and the hospital.\"",
+      "travel": "You join a caravan heading east. The rift pulls you forward three hundred years...\n\nDelhi, North India. The 1200s."
+     }
+    }
+   },
+   "delhi": {
+    "name": "Delhi, the 1200s",
+    "sub": "Capital of the Delhi sultanate",
+    "style": "delhi",
+    "enter": {
+     "set": [
+      "seen_delhi"
+     ]
+    },
+    "birds": {
+     "sprite": "parrot",
+     "n": 3
+    },
+    "volley": {
+     "rect": [
+      1,
+      2,
+      42,
+      11
+     ],
+     "every": 900,
+     "count": 3,
+     "off": "walls_held",
+     "back": [
+      21,
+      14
+     ]
+    },
+    "scrolls": [
+     "Muhammad ibn Qasim brought Sind into the Muslim world in the 700s. From the late 900s Mahmud of Ghazni raided deep into India."
+    ],
+    "items": {
+     "e": {
+      "sprite": "b5_stuck",
+      "if": [
+       "aibak_start"
+      ],
+      "name": "Picked up",
+      "text": "A bundle of spent arrows. The archers can shoot them back.",
+      "do": {
+       "add": {
+        "arrows": 1
+       }
+      }
+     }
+    },
+    "walkers": [
+     {
+      "sprite": "b5_sultsoldier",
+      "path": [
+       [
+        2,
+        14
+       ],
+       [
+        18,
+        14
+       ]
+      ],
+      "speed": 20,
+      "pause": 1600
+     },
+     {
+      "sprite": "b5_pilgrim",
+      "path": [
+       [
+        14,
+        25
+       ],
+       [
+        20,
+        25
+       ]
+      ],
+      "speed": 12,
+      "pause": 3200
+     },
+     {
+      "sprite": "b5_brahman",
+      "path": [
+       [
+        25,
+        21
+       ],
+       [
+        33,
+        21
+       ]
+      ],
+      "speed": 12,
+      "pause": 3000
+     }
+    ],
+    "npcs": {
+     "1": {
+      "name": "Sultan Aibak",
+      "sprite": "b5_aibak",
+      "talk": [
+       {
+        "lines": [
+         "I am Qutb-ud-din Aibak. I was a slave, a lieutenant of Muhammad of Ghur. When he was murdered in 1206, I took his kingdom.",
+         "Now I rule from Delhi. But Mongol raiders shoot at my north wall every day.",
+         "My archers are running out of arrows. Go out past the gate and gather the spent ones. Mind your head."
+        ],
+        "if": [
+         "!aibak_start"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "aibak_start"
+         ]
+        }
+       },
+       {
+        "lines": [
+         "The walls held! The Mongols ride off to find easier prey. My sultans will guard this heartland for three hundred years."
+        ],
+        "if": [
+         "walls_held"
+        ],
+        "mark": true,
+        "do": {
+         "note": "The Delhi sultans fought off Mongol and Turkic invaders. Their sultanate lasted from 1206 until 1526."
+        }
+       },
+       {
+        "lines": [
+         "Three bundles of arrows, out on the field north of the gate. Bring them to the captain."
+        ]
+       }
+      ]
+     },
+     "2": {
+      "name": "Archer Captain",
+      "sprite": "b5_sultsoldier",
+      "talk": [
+       {
+        "lines": [
+         "Three bundles! Now we can answer them. Before I shoot, a question to check you are not a Mongol spy."
+        ],
+        "if": [
+         "arrows>=3",
+         "!walls_held"
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "region",
+         "count": 1,
+         "win": {
+          "lines": [
+           "Not a spy. Archers, LOOSE!"
+          ],
+          "do": {
+           "set": [
+            "walls_held"
+           ],
+           "shards": 1,
+           "fx": 1,
+           "note": "The Delhi sultanate held North India against the Mongols in the 1200s, while the Mongols smashed kingdoms to the west."
+          }
+         },
+         "lose": {
+          "lines": [
+           "Hmm. Suspicious. Try again, and slowly."
+          ]
+         }
+        }
+       },
+       {
+        "lines": [
+         "Arrows! We need arrows! Ask the sultan."
+        ],
+        "if": [
+         "!walls_held"
+        ]
+       },
+       {
+        "lines": [
+         "Quiet day. I almost miss the Mongols. Almost."
+        ]
+       }
+      ]
+     },
+     "3": {
+      "name": "Kabir",
+      "sprite": "b5_kabir",
+      "talk": [
+       {
+        "lines": [
+         "I am Kabir, a Muslim weaver. I sing that God says: \"I am neither in temple nor in mosque.\"",
+         "Hindu or Muslim, every faith can be a path. I weave while I sing. Or sing while I weave. Hard to say.",
+         "Here, a riddle between threads."
+        ],
+        "if": [
+         "!know_kabir"
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "vocab",
+         "count": 1,
+         "win": {
+          "lines": [
+           "A sharp mind. You would make a fine weaver."
+          ],
+          "do": {
+           "set": [
+            "know_kabir"
+           ],
+           "shards": 1,
+           "note": "Kabir (1440-1518), a Muslim weaver and mystic, taught that differences between Hinduism and Islam mattered little. His songs were in regional languages, so ordinary people could follow them."
+          }
+         },
+         "lose": {
+          "lines": [
+           "Tangled. Like my thread. Try again."
+          ]
+         }
+        }
+       },
+       {
+        "lines": [
+         "Not temple, not mosque. Inside you, friend."
+        ]
+       }
+      ]
+     },
+     "4": {
+      "name": "Mira Bai",
+      "sprite": "b5_mira",
+      "talk": [
+       {
+        "lines": [
+         "I am Mira Bai. I write songs of love for the god Krishna. In bhakti, anyone can worship: women, low castes, everyone.",
+         "We sing in regional languages like Bengali, Marathi and Tamil. That is why the people sing along."
+        ],
+        "if": [
+         "!know_mira"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "know_mira"
+         ],
+         "note": "Bhakti cults stressed a strong emotional bond with a god or goddess and were open to women and untouchables. They may have slowed conversion to Islam."
+        }
+       },
+       {
+        "lines": [
+         "Sing loudly. Krishna does not mind a wrong note."
+        ]
+       }
+      ]
+     },
+     "5": {
+      "name": "Brahman Priest",
+      "sprite": "b5_brahman",
+      "talk": [
+       {
+        "lines": [
+         "These newcomers worship one god and treat everyone in the mosque as equal. Strange people.",
+         "Still, their scholars write that we look down on all foreigners. Fair enough, I suppose we do."
+        ]
+       }
+      ]
+     },
+     "6": {
+      "name": "Sufi of the Tomb",
+      "sprite": "b5_dsufi",
+      "talk": [
+       {
+        "lines": [
+         "This is the tomb of a Sufi saint. Muslims come to pray here, and Hindu and Buddhist pilgrims come too.",
+         "We Sufis brought many people to Islam, mostly Buddhists and low-caste Hindus. The sword did very little of it."
+        ],
+        "mark": true,
+        "do": {
+         "note": "Sufis and merchants did most of the work of spreading Islam in India. Most converts were Buddhists or low-caste Hindus. Sufi tombs drew pilgrims of every faith."
+        }
+       }
+      ]
+     },
+     "7": {
+      "name": "Hindu Clerk",
+      "sprite": "b5_hinduclerk",
+      "talk": [
+       {
+        "lines": [
+         "The sultan is Muslim, but who keeps his accounts? Me. Hindus staff his offices and fill much of his army.",
+         "They even put our sacred bull, Nandi, on their coins. Nobody told the bull."
+        ]
+       }
+      ]
+     },
+     "8": {
+      "name": "Pan Seller",
+      "sprite": "b5_pan",
+      "talk": [
+       {
+        "lines": [
+         "Pan! Limestone wrapped in betel leaves. Chew it after dinner. The new rulers love it too.",
+         "They came to conquer India and India conquered their taste buds."
+        ],
+        "if": [
+         "!pan_done"
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "timeline",
+         "count": 1,
+         "win": {
+          "lines": [
+           "Ha! A free pan for you."
+          ],
+          "do": {
+           "set": [
+            "pan_done"
+           ],
+           "charge": 12
+          }
+         },
+         "lose": {
+          "lines": [
+           "Wrong! No free pan. Ask again."
+          ]
+         }
+        }
+       },
+       {
+        "lines": [
+         "Red lips, happy customers."
+        ]
+       }
+      ]
+     },
+     "9": {
+      "name": "Persian Newcomer",
+      "sprite": "b5_refugee",
+      "talk": [
+       {
+        "lines": [
+         "I am a scholar from Persia. When the Mongols came, many Turks, Persians and Afghans retreated to India for safety. So did I.",
+         "We swell the Muslim community here. And the sultans of Delhi keep the Mongols out."
+        ]
+       }
+      ]
+     },
+     "0": {
+      "name": "Widow's Neighbor",
+      "sprite": "b5_lady",
+      "talk": [
+       {
+        "lines": [
+         "Some newcomers have picked up the worst of our customs. Marrying girls very young. Forbidding widows to marry again.",
+         "A few high-caste Muslim families even practice sati, the burning of a widow on her husband's funeral pyre. It is terrible."
+        ]
+       }
+      ]
+     }
+    },
+    "map": [
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+     "::::::::::::::::::::::::::::::::::::::::::::",
+     "::::::::T:::::::K:::::::::::::::::T:::::K:*:",
+     ":::::K::::::::::::::T:::::::::::::::::::::::",
+     "::::::e:::::::::::::::::::::::K:::::::::::::",
+     "::::::::::::::::::::::::::::::::::::::::::::",
+     "::::::::::::K::::::XX__XX::::::::e::::::::::",
+     ":::::::::::::::::::XX__XX::::::::::::K::::::",
+     ":::K:::::::::::::::XX__XXK::::::::::::::::::",
+     "::::::::::::::e::::XX__XX:::::::::::::::::::",
+     ":::::::::::::::::::XX__XX:::::::::::::::::::",
+     "EEEEEEEEEEEEEEEEEEE!X__XXEEEEEEEEEEEEEEEEEEE",
+     "<__________________________________________>",
+     "<__________________1____2__________________>",
+     ",,,,,,,,,L,,,,,,,,,,L__L,,,,,0,,,,L,,,,,,,,,",
+     ",Q,,,,9,,,,,,,,,,,,,,__,,,,,XXXX,,XXXXXX,,Q,",
+     ",,XXXXXXX,,XXXX,,WWW,__,WWW,XXXX,,XXXXXX,,,,",
+     ",,XXXXXXw,,XXXX,Q,,,,__,,,,,XXXX,,XXXXXX,w,,",
+     ",,XXXXXXX,,XXXXXXXX,,__,,,,,(XXX,,XXXXXX,,,,",
+     ",,XXXXXXX,,$XXXXXXX,,__,,,,,,,,,,,XXXXXX,,,,",
+     ",,XXXXXXX,,,,,,XXXX,,__,,,,,,,,,,,XXXXXX,,,,",
+     ",,#XXXXXX,,,,,,)XXX,,__,,,,,,,,,,,+XXXXX,,,,",
+     ",mmmmmmmmm,,,,mmmmmm,__,,,,,,,,,,mmmmmmmXXXX",
+     ",,XXXX,,,,3,,,7,,,6,,__,,,8,,,,,,4,,,5,,XXXX",
+     ",,XXXX,,,,,/X,,,,,,,,__,,NN,,,,Q,,,,,,,,XXXX",
+     ",,(XXX,,,,,,,,,,,,,,,,,,,,,P,,,,,,,,,,,,$XXX",
+     "--------------------------------------------",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    ],
+    "props": {
+     "!": {
+      "sprite": "b5_fort",
+      "solid": true,
+      "dx": 40
+     },
+     "#": {
+      "sprite": "b5_mosque_d",
+      "solid": true,
+      "dx": 48
+     },
+     "$": {
+      "sprite": "b5_redhouse",
+      "solid": true,
+      "dx": 24
+     },
+     "(": {
+      "sprite": "b5_redhouse2",
+      "solid": true,
+      "dx": 24
+     },
+     ")": {
+      "sprite": "b5_tomb",
+      "solid": true,
+      "dx": 24
+     },
+     "+": {
+      "sprite": "b5_temple",
+      "solid": true,
+      "dx": 40
+     },
+     "/": {
+      "sprite": "b5_loom",
+      "solid": true,
+      "dx": 8
+     }
+    },
+    "exits": {
+     "<": {
+      "to": "scholars",
+      "at": ">",
+      "name": "The road west",
+      "travel": "The rift pulls you back along the caravan road...\n\nBaghdad's scholars' quarter."
+     },
+     ">": {
+      "to": "sea",
+      "at": "^",
+      "if": [
+       "walls_held"
+      ],
+      "name": "The road to the coast",
+      "locked": "The archer captain waves you back. \"Not while the Mongols shoot at our walls. Help us first.\"",
+      "travel": "You follow Muslim traders from Gujarat down to the coast and out across the ocean...\n\nThe islands of Southeast Asia. The late 1200s and after."
+     }
+    }
+   },
+   "sea": {
+    "name": "The Islands",
+    "sub": "Southeast Asia, the late 1200s and after",
+    "style": "java",
+    "sea": true,
+    "enter": {
+     "set": [
+      "seen_sea"
+     ]
+    },
+    "birds": {
+     "sprite": "parrot",
+     "n": 4
+    },
+    "boardText": "You are sailing! Steer with the arrow keys. Press SPACE beside a dock to go ashore.",
+    "scrolls": [
+     "Muslim traders came for aromatic woods from Borneo and Sumatra, and for cloves, nutmeg and mace from the far end of the islands.",
+     "Islam was not forced on the islands. People took it up, and kept older ideas too. Women kept a stronger place than in the Middle East."
+    ],
+    "npcs": {
+     "1": {
+      "name": "Port Master of Sumatra",
+      "sprite": "b5_portmaster",
+      "talk": [
+       {
+        "lines": [
+         "Shrivijaya, the great Buddhist trading empire, has fallen. The traders who come now are Muslims from Gujarat and South India.",
+         "They bring their faith with their goods. Our town is thinking of joining them. Help me decide."
+        ],
+        "if": [
+         "!sumatra_done"
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "region",
+         "count": 1,
+         "win": {
+          "lines": [
+           "Decided! Our port joins the faith. Raise the green flag!"
+          ],
+          "do": {
+           "set": [
+            "sumatra_done"
+           ],
+           "note": "The first converts in Southeast Asia, in the late 1200s, were small ports on the northern coast of Sumatra. The fall of Shrivijaya opened the way."
+          }
+         },
+         "lose": {
+          "lines": [
+           "Hmm, that does not help me decide. Try again."
+          ]
+         }
+        }
+       },
+       {
+        "lines": [
+         "Sail on to Malacca, across the strait. Board your dhow at the dock to the north."
+        ]
+       }
+      ]
+     },
+     "2": {
+      "name": "Gujarati Merchant",
+      "sprite": "b5_gujarati",
+      "talk": [
+       {
+        "lines": [
+         "I sail from Gujarat for spices. My friend here is a Sufi. I sell cloves, he sells paradise. We split the boat."
+        ]
+       }
+      ]
+     },
+     "3": {
+      "name": "Sufi Teacher",
+      "sprite": "b5_ssufi",
+      "talk": [
+       {
+        "lines": [
+         "People here believe we Sufis have magical powers. I do not argue. It helps them listen.",
+         "They keep their old beliefs too. Islam here is a blend, and that is all right with me."
+        ]
+       }
+      ]
+     },
+     "4": {
+      "name": "Sultan's Minister of Malacca",
+      "sprite": "b5_portmaster",
+      "talk": [
+       {
+        "lines": [
+         "Malacca has taken Shrivijaya's place on the strait. Here Chinese goods meet Arab and Indian ships.",
+         "Why did one port after another become Muslim? Tell me, and Malacca will spread the word."
+        ],
+        "if": [
+         "sumatra_done",
+         "!malacca_done"
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "cause",
+         "count": 1,
+         "win": {
+          "lines": [
+           "Exactly. Shared law, shared trust, shared business. Up goes our flag."
+          ],
+          "do": {
+           "set": [
+            "malacca_done"
+           ],
+           "note": "Once one port converted, others often followed: Muslim law gave traders a common basis for business deals. Malacca spread Islam along the coasts of Malaya and East Sumatra."
+          }
+         },
+         "lose": {
+          "lines": [
+           "Not quite. Think about the merchants. Try again."
+          ]
+         }
+        }
+       },
+       {
+        "lines": [
+         "Go to Sumatra first. They were here before us."
+        ],
+        "if": [
+         "!sumatra_done"
+        ]
+       },
+       {
+        "lines": [
+         "Next: Demak, on the north coast of Java. Sail east."
+        ]
+       }
+      ]
+     },
+     "5": {
+      "name": "Malay Trader",
+      "sprite": "b5_trader",
+      "talk": [
+       {
+        "lines": [
+         "If my partner is Muslim and I am Muslim, we follow the same law for our deals. Fewer arguments, more profit."
+        ]
+       }
+      ]
+     },
+     "6": {
+      "name": "Ruler of Demak",
+      "sprite": "b5_trader",
+      "talk": [
+       {
+        "lines": [
+         "Demak is the strongest trading state on Java's north coast. We are building a great mosque, but the carpenters argue.",
+         "Answer my question and settle it. Then they will finish the roof."
+        ],
+        "if": [
+         "malacca_done",
+         "!demak_done"
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "vocab",
+         "count": 1,
+         "win": {
+          "lines": [
+           "Settled! Look, the roof is going up already."
+          ],
+          "do": {
+           "set": [
+            "demak_done"
+           ],
+           "shards": 1,
+           "note": "From Malacca, Islam reached Demak, the most powerful trading state on the north coast of Java. Demak spread it to other ports and on to the Celebes and the Spice Islands."
+          }
+         },
+         "lose": {
+          "lines": [
+           "The carpenters are still arguing. Try again."
+          ]
+         }
+        }
+       },
+       {
+        "lines": [
+         "Talk to Malacca first. They will vouch for you."
+        ],
+        "if": [
+         "!malacca_done"
+        ]
+       },
+       {
+        "lines": [
+         "From here the faith goes on to the Celebes and the Spice Islands. Sail north-east."
+        ]
+       }
+      ]
+     },
+     "7": {
+      "name": "Carpenter",
+      "sprite": "b5_porter",
+      "talk": [
+       {
+        "lines": [
+         "The first mosque in the whole region. No pressure, carpenters. None at all."
+        ]
+       }
+      ]
+     },
+     "8": {
+      "name": "Puppet Master",
+      "sprite": "b5_dalang",
+      "talk": [
+       {
+        "lines": [
+         "Here in the middle of Java, change comes slowly. The courts remember the old Hindu and Buddhist kings.",
+         "My shadow puppets still tell the old stories. Watch the screen. Even the puppets are not sure what faith they are."
+        ],
+        "if": [
+         "!know_java"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "know_java"
+         ],
+         "note": "Conversion was slow in the interior of Java, where the courts kept Hindu-Buddhist ways. Even after converting, people blended Islam with older beliefs."
+        }
+       },
+       {
+        "lines": [
+         "The puppets want a cup of coffee. I told them they have no mouths."
+        ]
+       }
+      ]
+     },
+     "9": {
+      "name": "Balinese Priest",
+      "sprite": "b5_balinese",
+      "talk": [
+       {
+        "lines": [
+         "Islam? It has reached every port around us. But not Bali. We keep our Hindu gods, thank you.",
+         "You are welcome to visit. Bring flowers."
+        ],
+        "if": [
+         "!know_bali"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "know_bali"
+         ],
+         "note": "Bali stayed Hindu, untouched by Islam. Mainland Southeast Asia stayed mostly Buddhist."
+        }
+       },
+       {
+        "lines": [
+         "Still Hindu. Still happy."
+        ]
+       }
+      ]
+     },
+     "0": {
+      "name": "Clove Grower",
+      "sprite": "b5_trader",
+      "talk": [
+       {
+        "lines": [
+         "The Spice Islands! Cloves, nutmeg, mace. Every trader on the ocean wants them.",
+         "Demak sent word of the faith. One question, and we join the rest."
+        ],
+        "if": [
+         "demak_done",
+         "!spice_done"
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "timeline",
+         "count": 1,
+         "win": {
+          "lines": [
+           "Welcome, friend. Our flag goes up today."
+          ],
+          "do": {
+           "set": [
+            "spice_done"
+           ],
+           "shards": 1,
+           "note": "Islam spread from Demak to the Spice Islands and on to Mindanao in the southern Philippines."
+          }
+         },
+         "lose": {
+          "lines": [
+           "Wrong. Have a clove and think again."
+          ]
+         }
+        }
+       },
+       {
+        "lines": [
+         "Talk to Demak, on Java, first."
+        ],
+        "if": [
+         "!demak_done"
+        ]
+       },
+       {
+        "lines": [
+         "The faith keeps going, all the way north to Mindanao. And something is pulling at you. The rift, by the palm trees."
+        ]
+       }
+      ]
+     },
+     "a": {
+      "name": "Wood Trader",
+      "sprite": "b5_sailor",
+      "talk": [
+       {
+        "lines": [
+         "Smell that? Aromatic wood from the rain forests of Borneo and Sumatra. China, India and the Mediterranean all buy it.",
+         "The same trade links carry Islam from port to port."
+        ]
+       }
+      ]
+     }
+    },
+    "map": [
+     "~~~~~~~~~--::::-::::-::::-:-~~~~~-:::-::::-::::-~~~~~~~~",
+     "~~~~~~~~-:jCjXXXXjjjjjjjjjj:-~~~~-jjjjjjjjjjjjj:-~~~~~~~",
+     "~~~~~~~~-:jjjXXXXjjjXXXXXXX-~~~~~~-::::-::::-::-~~~~~~~~",
+     "~~~~~~~~-:j5jXXXXjjjXXXXXXXC-~~~~~~----~----~--~~~~~~~~~",
+     "~~~~~~~~~-jjj(XXXj+jXXXXXXX:-~~~~~~~~~~~~~-~----~--~~~~~",
+     "~~~~~~~~-:jwjjjj4jjj)XXXXXX:-~~~~~~~~~~~~-:-::::-::-~~~~",
+     "~~~~~~~~~-:-::::-==::-::::--~~~~~~~~~~~~-:XXXXCjj{j:-~~~",
+     "~~~~~~~~~~-~----~==--~----~~~~~~~~~~~~~~-:XXXXjj]jj:-~~~",
+     "~~~~~~~~~~~~~~~~~==~~~~~~~~~~~~~~~~~~~~~~-XXXXjjjja-~~~~",
+     "~~~~~~~~~~~~~~~~~~XVX~~~~~~~~~~~~~~~~~~~-:!XXXj0jjj:-~~~",
+     "~~~~~~~~XVX~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-:jjCjjjjjC:-~~~",
+     "~~~~~~~==~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-::-::::-:-~~~~",
+     "~~~~~~~==~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~--~-==-~-~~~~~",
+     "~--~---==----~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~==~~~~~~~~",
+     "-::-::::-::::-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~==~~~~~~~~",
+     "^:::::::::::::-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~XVX~~~~~~",
+     "^::::1::::::::-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     ":jjjjjjjjjj$j:-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     ":XXXXjjjjjjjj:-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     ":XXXXjjjj3jjj-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     ":XXXXwjjjjjjC:-~~~~~~~~~~~~~~~~~~~XVX~~~~~~~~~~~~~~~~~~~",
+     "-!XXXjXXXXXXX:-~~~~~~~~~~~~~~~~~~==~~~~~~~~~~~~~~~~~~XVX",
+     ":jjjjjXXXXXXX:-~~~~~~~~~~~~~~~~~~==~~~~~~~~~~~~~~~~~==~~",
+     ":jj2jjXXXXXXX:-~~~~~~~~~~~----~--==~----~----~--~~~~==~~",
+     ":jjjjjXXXXXXX-~~~~~~~~~~--::::-::::-::::-::::-::-~~~==~~",
+     ":jjjjj#XXXXXX:-~~~~~~~~-:jjjjjXXXXXXjjjjjjjjjjCj:-~-::-~",
+     "-jCjjjjjjjjjj:-~~~~~~~~-:Cjj7jXXXXXXj;jjjjjjjjjj:--:jjj-",
+     ":jjjjjjjjjjjj:-~~~~~~~~-:jjjjjXXXXXX6jjjjjjjjTjj-~~-j9j:",
+     ":jjjTjjjjCjjj:-~~~~~~~~~-jjjjjXXXXXXjjjTjjjjjjjj:--:jjj:",
+     ":jjjjjjjjjjjj-~~~~~~~~~-:jjjjjXXXXXXjjjjjjjjjjjj:--:jjj:",
+     ":jj*jjjjjjjjj:-~~~~~~~~-:jjjjj/XXXXXjjjjjX?Xjjjj:--:XXXX",
+     "-jjjjjjjjjTjj:-~~~~~~~~-:jjjjjjjjjjjjjjjjj8jjjjT:--:XXXX",
+     ":jjjjjjjjjjjj:-~~~~~~~~-:jTjjjjjjjjjjjjjjjjjjj*j-~~-XXXX",
+     ":jjjjjCjjjjjj:-~~~~~~~~~-::::-::::-::::-::::-:::-~-:[XXX",
+     ":jjjjjjjjjjjj-~~~~~~~~~~~----~----~----~----~---~~~-:-:-",
+     "-:::-::::-:::-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-~-~"
+    ],
+    "props": {
+     "!": {
+      "sprite": "b5_stilt",
+      "solid": true,
+      "dx": 24
+     },
+     "#": {
+      "sprite": "b5_mosque",
+      "solid": true,
+      "dx": 48
+     },
+     "$": {
+      "sprite": "b5_flag",
+      "solid": true,
+      "alt": {
+       "if": [
+        "sumatra_done"
+       ],
+       "sprite": "b5_flag_on"
+      }
+     },
+     "(": {
+      "sprite": "b5_stilt2",
+      "solid": true,
+      "dx": 24
+     },
+     ")": {
+      "sprite": "b5_mosque_d",
+      "solid": true,
+      "dx": 48
+     },
+     "+": {
+      "sprite": "b5_flag",
+      "solid": true,
+      "alt": {
+       "if": [
+        "malacca_done"
+       ],
+       "sprite": "b5_flag_on"
+      }
+     },
+     "/": {
+      "sprite": "b5_demak_build",
+      "solid": true,
+      "dx": 40,
+      "alt": {
+       "if": [
+        "demak_done"
+       ],
+       "sprite": "b5_demak"
+      }
+     },
+     ";": {
+      "sprite": "b5_flag",
+      "solid": true,
+      "alt": {
+       "if": [
+        "demak_done"
+       ],
+       "sprite": "b5_flag_on"
+      }
+     },
+     "?": {
+      "sprite": "b5_wayang",
+      "solid": true,
+      "dx": 16
+     },
+     "[": {
+      "sprite": "b5_candi",
+      "solid": true,
+      "dx": 24
+     },
+     "]": {
+      "sprite": "b5_flag",
+      "solid": true,
+      "alt": {
+       "if": [
+        "spice_done"
+       ],
+       "sprite": "b5_flag_on"
+      }
+     }
+    },
+    "exits": {
+     "^": {
+      "to": "delhi",
+      "at": ">",
+      "name": "Back to India",
+      "travel": "The rift carries you back across the ocean to Delhi."
+     },
+     "{": {
+      "to": "baghdad",
+      "at": "&",
+      "step": [
+       0,
+       -1
+      ],
+      "if": [
+       "spice_done"
+      ],
+      "name": "The rift",
+      "locked": "The rift is quiet here. Carry the faith to the Spice Islands first.",
+      "travel": "The rift tears open and drags you to Baghdad, to the year 1258.\n\nHulegu's Mongols are at the gates. The rift waits in the palace court."
+     }
+    }
+   },
+   "lodge": {
+    "name": "The Sufi Lodge",
+    "sub": "Prayers through the night",
+    "indoor": true,
+    "style": "persian",
+    "map": [
+     "#############",
+     "#WVWHWAWHWVW#",
+     "#P....L....P#",
+     "#.....1...9.#",
+     "#..C.....C..#",
+     "#...5.......#",
+     "#..C.C.C.C..#",
+     "#K.........K#",
+     "######x######"
+    ],
+    "exits": {
+     "x": {
+      "to": "mocha",
+      "at": "$",
+      "as": "D"
+     }
+    },
+    "npcs": {
+     "1": {
+      "name": "Sufi Elder",
+      "sprite": "b5_sufi",
+      "talk": [
+       {
+        "lines": [
+         "Welcome to our lodge. We Sufis pray through the night, but my brothers keep falling asleep. Snoring is not a prayer.",
+         "They say a berry from Ethiopia keeps you awake. Pick four on the terraces west of town, and hear what the Sufi from Morocco and the healer know of it."
+        ],
+        "if": [
+         "!elder_start"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "elder_start"
+         ]
+        }
+       },
+       {
+        "lines": [
+         "Four berries, and both stories. Let us roast them, grind them and boil them...",
+         "My brothers are wide awake! Too awake. One of them is reciting the whole Qur'an twice.",
+         "Oh no. Here comes the stern one from the mosque. He wants it banned. Go and talk to him."
+        ],
+        "if": [
+         "berries>=4",
+         "know_birds",
+         "know_healer",
+         "!brewed"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "brewed"
+         ],
+         "note": "By the early 1400s Sufi brotherhoods in Yemen drank coffee to stay awake for their night prayers."
+        }
+       },
+       {
+        "lines": [
+         "He did not ban it? Wonderful. Coffee will spread to Mecca, to India, and one day to coffee houses in Europe.",
+         "Take this. And take my captain's dhow. Something is wrong in Baghdad, long ago."
+        ],
+        "if": [
+         "ban_done",
+         "!coffee_done"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "coffee_done"
+         ],
+         "shards": 1,
+         "note": "Coffee spread from Yemen to Mecca and South Asia. Europeans learned about coffee houses in the 1500s."
+        }
+       },
+       {
+        "lines": [
+         "Four berries from the terraces, and both stories. The Moroccan is among the bushes, the healer south of the street."
+        ],
+        "if": [
+         "!brewed"
+        ]
+       },
+       {
+        "lines": [
+         "Go and talk to the stern one. He is near the market."
+        ],
+        "if": [
+         "brewed",
+         "!ban_done"
+        ]
+       },
+       {
+        "lines": [
+         "May your nights be awake and your days be wise."
+        ]
+       }
+      ]
+     },
+     "5": {
+      "name": "Whirling Dervish",
+      "sprite": "b5_dervish",
+      "wander": 1,
+      "talk": [
+       {
+        "lines": [
+         "Round and round, closer to God! Also closer to being sick. Worth it.",
+         "Quick, a question before I fall over."
+        ],
+        "if": [
+         "!dervish_done"
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "timeline",
+         "count": 1,
+         "win": {
+          "lines": [
+           "Wonderful! The room is spinning in your honor."
+          ],
+          "do": {
+           "set": [
+            "dervish_done"
+           ],
+           "charge": 12
+          }
+         },
+         "lose": {
+          "lines": [
+           "Wrong! I am too dizzy to explain. Try again."
+          ]
+         }
+        }
+       },
+       {
+        "lines": [
+         "Wheeee."
+        ]
+       }
+      ]
+     },
+     "9": {
+      "name": "Sleepy Monk",
+      "sprite": "b5_monk",
+      "talk": [
+       {
+        "lines": [
+         "Zzz... I am awake. I am praying. With my eyes closed. Very hard."
+        ],
+        "if": [
+         "!brewed"
+        ]
+       },
+       {
+        "lines": [
+         "I have never been so awake in my life. I can hear colors."
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "palace": {
+    "name": "The Caliph's Palace",
+    "sub": "Splendour without power",
+    "indoor": true,
+    "style": "persian",
+    "map": [
+     "#################",
+     "#WVWHWAWAWAWHWVW#",
+     "#...L...O...L...#",
+     "#....Caa1aaC....#",
+     "#.I...aaaaa.2.I.#",
+     "#.....aaaaa.....#",
+     "#..3..aaaaa.....#",
+     "#.....aaaaa.C...#",
+     "#.I...aaaaa...I.#",
+     "#.....aaaaa.....#",
+     "########x########"
+    ],
+    "exits": {
+     "x": {
+      "to": "baghdad",
+      "at": "#",
+      "as": "D"
+     }
+    },
+    "enter": {
+     "set": [
+      "seen_palace"
+     ]
+    },
+    "npcs": {
+     "1": {
+      "name": "The Caliph",
+      "sprite": "b5_caliph",
+      "talk": [
+       {
+        "lines": [
+         "I am the caliph, successor of the Prophet, Commander of the Faithful! I own the finest palace in the world.",
+         "Do I command anything? Well. The sultan over there commands. I approve. Very loudly."
+        ],
+        "if": [
+         "!caliph_talk"
+        ],
+        "mark": true,
+        "do": {
+         "set": [
+          "caliph_talk"
+         ],
+         "note": "The Abbasids took power in 749 and ruled from Baghdad. After the Buyids captured Baghdad in 945, the caliphs were little more than figureheads."
+        }
+       },
+       {
+        "lines": [
+         "My grandfather's grandfather was murdered by his own slave soldiers. Four more caliphs were killed after him. I keep a very polite smile."
+        ]
+       }
+      ]
+     },
+     "2": {
+      "name": "The Buyid Sultan",
+      "sprite": "b5_buyid",
+      "talk": [
+       {
+        "lines": [
+         "We Buyids came from Persia and took Baghdad. Now I am sultan. It means \"victorious\". The caliph signs what I tell him.",
+         "You want my pass, so the soldiers leave you alone? Prove you understand how this city works."
+        ],
+        "if": [
+         "!sultan_pass"
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "cause",
+         "count": 2,
+         "win": {
+          "lines": [
+           "Clever. Here is my seal. The patrols will not trouble you now, and the east gate is open."
+          ],
+          "do": {
+           "set": [
+            "sultan_pass"
+           ],
+           "shards": 1,
+           "note": "The Buyids of Persia took Baghdad in 945 and ruled in the caliph's name with the title sultan. In 1055 the Seljuk Turks, staunch Sunnis, took their place."
+          }
+         },
+         "lose": {
+          "lines": [
+           "No. Even my slave soldiers know better. Try again."
+          ]
+         }
+        }
+       },
+       {
+        "lines": [
+         "Enjoy my city. Just remember who is really in charge. Hint: not him."
+        ]
+       }
+      ]
+     },
+     "3": {
+      "name": "Ibn Khaldun",
+      "sprite": "b5_khaldun",
+      "talk": [
+       {
+        "lines": [
+         "Do not mind me. I am Ibn Khaldun, a historian from Sudanic Africa. The rift dropped me here from the 1300s.",
+         "I have a theory. Dynasties last three generations: strong, then weak, then lost in luxury.",
+         "Look at this court. Let us see if you agree."
+        ],
+        "if": [
+         "!khaldun_done"
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "cause",
+         "count": 1,
+         "win": {
+          "lines": [
+           "A born historian. Here is something for your trouble."
+          ],
+          "do": {
+           "set": [
+            "khaldun_done"
+           ],
+           "shards": 1,
+           "note": "Ibn Khaldun (1332-1406), a Muslim historian from Sudanic Africa who advised rulers in North Africa, argued that dynasties of nomadic conquerors went through three generations: strong, weak and dissolute."
+          }
+         },
+         "lose": {
+          "lines": [
+           "Hmm. More research needed. Try again."
+          ]
+         }
+        }
+       },
+       {
+        "lines": [
+         "Strong, weak, dissolute. Write that down. I will be famous for it."
+        ]
+       }
+      ]
+     }
+    },
+    "walkers": [
+     {
+      "sprite": "b5_guard",
+      "path": [
+       [
+        3,
+        9
+       ],
+       [
+        13,
+        9
+       ]
+      ],
+      "speed": 14,
+      "pause": 2600
+     }
+    ]
+   },
+   "razilab": {
+    "name": "al-Razi's Workshop",
+    "sub": "Jars, scales and arguments",
+    "indoor": true,
+    "style": "ottoman",
+    "map": [
+     "#############",
+     "#SWVWHWHWVWS#",
+     "#NNN,,L,,JJJ#",
+     "#,,,,,1,,,,,#",
+     "#,,,,TTT,,,,#",
+     "#P,,,,,,,,,P#",
+     "#,,,,,,,,,,,#",
+     "#P,K,,,,,K,P#",
+     "######x######"
+    ],
+    "exits": {
+     "x": {
+      "to": "scholars",
+      "at": "#",
+      "as": "D"
+     }
+    },
+    "npcs": {
+     "1": {
+      "name": "al-Razi",
+      "sprite": "b5_razi",
+      "talk": [
+       {
+        "lines": [
+         "I am al-Razi. I say everything in the world is animal, vegetable or mineral. My students say it is a mess.",
+         "Help me sort my table. Get eight right and I will reward you."
+        ],
+        "if": [
+         "!razi_done"
+        ],
+        "mark": true,
+        "do": {
+         "mod": "sort",
+         "need": 8,
+         "win": {
+          "lines": [
+           "Eight or more! Order out of chaos. Take this."
+          ],
+          "do": {
+           "set": [
+            "razi_done"
+           ],
+           "shards": 1,
+           "note": "al-Razi sorted all matter into animal, vegetable or mineral, a scheme still used today."
+          }
+         },
+         "lose": {
+          "lines": [
+           "Not quite. The table is still a mess. Talk to me to try again."
+          ]
+         }
+        }
+       },
+       {
+        "lines": [
+         "Animal, vegetable, mineral. Simple. Except for my lunch, which is all three."
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "hospital": {
+    "name": "The Hospital",
+    "sub": "Doctors, exams and medicine",
+    "indoor": true,
+    "style": "persian",
+    "map": [
+     "###############",
+     "#WVWHWAWAWHWVW#",
+     "#......L......#",
+     "#.B....1....B.#",
+     "#...3.........#",
+     "#.B.........B.#",
+     "#.........2...#",
+     "#.B.........B.#",
+     "#.....P.P.....#",
+     "#######x#######"
+    ],
+    "exits": {
+     "x": {
+      "to": "scholars",
+      "at": ")",
+      "as": "D"
+     }
+    },
+    "npcs": {
+     "1": {
+      "name": "Chief Physician",
+      "sprite": "b5_doctor",
+      "talk": [
+       {
+        "lines": [
+         "Welcome to the hospital. Cairo's may be the best, but ours are not bad. Many of our doctors come from India.",
+         "Every doctor and pharmacist here must pass a formal exam. You want to help? Then you take it too. Two questions."
+        ],
+        "if": [
+         "!exam_done"
+        ],
+        "mark": true,
+        "quiz": {
+         "kind": "mixed",
+         "count": 2,
+         "win": {
+          "lines": [
+           "Passed! You may now hold a bandage. Carefully."
+          ],
+          "do": {
+           "set": [
+            "exam_done"
+           ],
+           "shards": 1,
+           "note": "Doctors and pharmacists had to follow a course of study and pass a formal exam. Indian doctors ran some of Baghdad's hospitals, and crusaders envied Muslim medicine."
+          }
+         },
+         "lose": {
+          "lines": [
+           "Failed. Back to your books. Ask me when you are ready."
+          ]
+         }
+        }
+       },
+       {
+        "lines": [
+         "A crusader king prefers our doctors to his own. That tells you something."
+        ]
+       }
+      ]
+     },
+     "2": {
+      "name": "Indian Physician",
+      "sprite": "b5_hinduclerk",
+      "talk": [
+       {
+        "lines": [
+         "I came from India to run this ward. We also brought our numbers, the ones you call Arabic numerals, and the decimal system.",
+         "Next we will sell you palmistry. Just kidding. We already did."
+        ]
+       }
+      ]
+     },
+     "3": {
+      "name": "Patient",
+      "sprite": "b5_peasant2",
+      "talk": [
+       {
+        "lines": [
+         "I came in with a cough. Now I know the names of eighteen minerals. al-Biruni visits the sick every afternoon."
+        ]
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

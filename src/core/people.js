@@ -421,6 +421,13 @@ const SMALL = {
   }
 };
 
+// One person from a description (same fields as PEOPLE), with all four frames.
+// Chapters with their own cast use this instead of adding to PEOPLE.
+export function makePerson(scene, key, desc) {
+  [['', false, false], ['_w', true, false], ['_u', false, true], ['_uw', true, true]].forEach(([suf, walk, back]) =>
+    sprite(scene, key + suf, (P, E) => person(P, E, desc, walk, back)));
+}
+
 export function makePeople(scene) {
   Object.keys(PEOPLE).forEach(key => {
     [['', false, false], ['_w', true, false], ['_u', false, true], ['_uw', true, true]].forEach(([suf, walk, back]) =>

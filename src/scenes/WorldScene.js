@@ -23,6 +23,7 @@ import { txt, button, burst, floatText } from '../core/ui.js';
 import { DialogBox } from '../core/dialog.js';
 import { paintMap, tilesFor, TILE } from '../core/tiles.js';
 import { music } from '../core/music.js';
+import { dirOf, heroFrame, sheetFor, DIR_SOUTH } from '../core/heroanim.js';
 import { sfx } from '../core/sfx.js';
 import { loadSave, storeSave, clearSave } from '../core/save.js';
 import { QuestionDeck } from '../data/QuestionDeck.js';
@@ -57,6 +58,7 @@ export default class WorldScene extends Phaser.Scene {
     this.deck = new QuestionDeck(chapter.vocab);
     this.myCls = this.cfg.players.find(p => p.id === this.cfg.localPlayerId).cls;
     this.heroKey = this.textures.exists('hero_' + this.myCls) ? 'hero_' + this.myCls : this.myCls;
+    this.mod = chapter.mod ? new chapter.mod(this) : null;   // a chapter's own look and gameplay, if it has one
 
     const saved = this.cfg.fresh ? null : loadSave(chapter.id);
     this.state = saved || { area: world.start, x: null, y: null, flags: {}, taken: {}, shards: 0, charge: 0, notes: [] };
@@ -131,6 +133,7 @@ export default class WorldScene extends Phaser.Scene {
     }
     if (act.fx) { this.cameras.main.shake(900, 0.008); this.cameras.main.flash(300, 255, 236, 190); sfx.play('phase'); }
     if (act.charge) s.charge = Math.min(COMBO_CAP, s.charge + act.charge);
+    if (act.mod && this.mod) this.mod.action(act.mod, act);
     this.refresh();
     this.save();
   }
@@ -143,7 +146,7 @@ export default class WorldScene extends Phaser.Scene {
     this.state.area = id;
     this.rows = area.map;
     this.indoor = !!area.indoor;
-    this.tiles = tilesFor(this.indoor);
+    this.tiles = ((this.mod && this.mod.tilesFor) || tilesFor)(this.indoor);
     if (this.layer) this.layer.destroy(true);
     if (this.topLayer) this.topLayer.destroy(true);
 
@@ -152,7 +155,7 @@ export default class WorldScene extends Phaser.Scene {
     const painted = this.rows.map(row => row.replace(/./g, ch => (exits[ch] && exits[ch].as) || ch));
 
     // Map: pre-painted pictures inside layers we slide around as the "camera".
-    this.map = paintMap(this, 'worldmap', painted, { indoor: this.indoor, style: area.style });
+    this.map = ((this.mod && this.mod.paintMap) || paintMap)(this, 'worldmap', painted, { indoor: this.indoor, style: area.style });
     this.layer = this.add.container(0, 0).setScale(this.Z);
     this.ground = this.add.image(0, 0, 'worldmap').setOrigin(0);
     this.layer.add(this.ground);
@@ -253,6 +256,9 @@ export default class WorldScene extends Phaser.Scene {
     this.walkT = 0;
     this.faceUp = !!(fromExit && this.indoor);
     this.player = this.add.image(this.px, this.py, this.heroKey).setOrigin(0.5, 1);
+    this.sheet8 = sheetFor(this, this.heroKey);
+    this.dir8 = this.faceUp ? 6 : DIR_SOUTH;
+    if (this.sheet8) this.player.setTexture(this.sheet8, heroFrame(this.dir8, 0));
     this.playerSh = this.shadow(this.px, this.py);
     this.layer.add(this.player);
 
@@ -284,6 +290,7 @@ export default class WorldScene extends Phaser.Scene {
     this.moveCamera();
     this.showBanner(area);
     if (area.enter) this.apply(area.enter);
+    if (this.mod) this.mod.enterArea(id, area, fromExit);
     this.save();
   }
 
@@ -449,7 +456,7 @@ export default class WorldScene extends Phaser.Scene {
     this.topLayer.setPosition(-Math.round(cx * Z), -Math.round(cy * Z));
   }
 
-  busy() { return this.dialog.active || this.dialog.justClosed || !!this.quiz || !!this.overlay || this.leaving; }
+  busy() { return this.dialog.active || this.dialog.justClosed || !!this.quiz || !!this.overlay || this.leaving || !!(this.mod && this.mod.busy()); }
 
   // ---------- people ----------
 
@@ -686,6 +693,7 @@ export default class WorldScene extends Phaser.Scene {
   update(time, delta) {
     const dt = Math.min(delta, 100);
     this.dialog.update(dt);
+    if (this.mod) this.mod.update(time, dt);
 
     // Petals, leaves, rain: drift across the screen and wrap around.
     for (const m of this.motes) {
@@ -759,13 +767,17 @@ export default class WorldScene extends Phaser.Scene {
     const ox = this.px, oy = this.py;
     if (dx && this.canStep(this.px + dx * step, this.py)) this.px += dx * step;
     if (dy && this.canStep(this.px, this.py + dy * step)) this.py += dy * step;
-    if (dx) this.player.setFlipX(dx < 0);
-    if (dx || dy) this.faceUp = dy < 0 && Math.abs(dy) >= Math.abs(dx);
+    if (dx || dy) { this.faceUp = dy < 0 && Math.abs(dy) >= Math.abs(dx); this.dir8 = dirOf(dx, dy); }
     const moving = ox !== this.px || oy !== this.py;
     this.walkT = moving ? this.walkT + dt : 0;
-    const stepFrame = moving && Math.floor(this.walkT / 150) % 2 === 1;
-    this.player.setTexture(this.frame(this.heroKey, stepFrame, this.faceUp));
-    this.player.setPosition(Math.round(this.px), Math.round(this.py) - (stepFrame ? 1 : 0));
+    if (this.sheet8) {   // 8 directions, with the bob drawn into the frames
+      this.player.setTexture(this.sheet8, heroFrame(this.dir8, this.walkT)).setPosition(Math.round(this.px), Math.round(this.py));
+    } else {
+      if (dx) this.player.setFlipX(dx < 0);
+      const stepFrame = moving && Math.floor(this.walkT / 150) % 2 === 1;
+      this.player.setTexture(this.frame(this.heroKey, stepFrame, this.faceUp));
+      this.player.setPosition(Math.round(this.px), Math.round(this.py) - (stepFrame ? 1 : 0));
+    }
     this.playerSh.setPosition(Math.round(this.px), Math.round(this.py) - 1);
 
     // Blink while safe from wisps.
