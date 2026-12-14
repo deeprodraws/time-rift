@@ -5,7 +5,7 @@
 //   /rooms/{CODE}/actions   queue of player actions (clients push, host reads and deletes)
 //   /rooms/{CODE}/state     the host's fight state
 //   /rooms/{CODE}/events    the host's fight events, in order
-//   /rooms/{CODE}/pos, gate  the open world together (see ./WorldPeers.js)
+//   /rooms/{CODE}/players/{uid}/pos, /gate  the open world together (see ./WorldPeers.js)
 //
 // The matching security rules are in /firebase-rules.json.
 //
@@ -123,7 +123,8 @@ export class Room extends Emitter {
   // Host only.
   async start() {
     const { api } = this.fb;
-    await Promise.all(['actions', 'events', 'state', 'gate'].map(k => api.remove(this.ref(k))));
+    const gates = Object.keys(this.players).map(uid => 'players/' + uid + '/gate');
+    await Promise.all(['actions', 'events', 'state', ...gates].map(k => api.remove(this.ref(k))));
     await api.update(this.ref('meta'), { status: 'fighting', roster: JSON.stringify(this.buildRoster()) });
   }
 

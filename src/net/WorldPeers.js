@@ -2,8 +2,12 @@
 // chapter world as you. Only used when the overworld was started from a room
 // (cfg.room is set). Solo play never creates one.
 //
-//   /rooms/{CODE}/pos/{uid}  { a: area, x, y, d: facing (0-7), m: 1 while walking }
-//   /rooms/{CODE}/gate       a request to start the boss fight (any player can write it)
+//   /rooms/{CODE}/players/{uid}/pos   { a: area, x, y, d: facing (0-7), m: 1 while walking }
+//   /rooms/{CODE}/players/{uid}/gate  this player asks the host to start the boss fight
+//
+// Both live under the player's own seat, which every player may already write,
+// so this needs no change to the database rules. The Room already listens to
+// the seats, so positions arrive through its 'change' event.
 //
 // Each player keeps their own quests, shards and save for the chapter. Anyone
 // who has enough shards and walks into the rift gate pulls the whole room into
@@ -29,31 +33,18 @@ export class WorldPeers {
     this.lastSendAt = 0;
     this.layer = null;
     this.going = false;
-    this.unsubs = [];
-
-    const posRef = this.room.ref('pos');
-    const put = snap => { if (snap.key !== this.uid) this.setPeer(snap.key, snap.val()); };
-    this.unsubs.push(this.api.onChildAdded(posRef, put));
-    this.unsubs.push(this.api.onChildChanged(posRef, put));
-    this.unsubs.push(this.api.onChildRemoved(posRef, snap => this.dropPeer(snap.key)));
-    this.api.onDisconnect(this.room.ref('pos/' + this.uid)).remove();
-
-    // The host is the one who starts the fight for everyone.
-    if (this.room.isHost) {
-      this.unsubs.push(this.api.onValue(this.room.ref('gate'), snap => {
-        if (snap.exists() && this.room.meta && this.room.meta.status === 'world') this.room.start().catch(() => {});
-      }));
-    }
+    this.warned = false;
 
     this.onStart = () => this.goFight();
     this.onClosed = () => this.goSolo();
-    this.onChange = () => this.retag();
+    this.onChange = () => this.readSeats();
     this.room.on('start', this.onStart);
     this.room.on('closed', this.onClosed);
     this.room.on('change', this.onChange);
 
     scene.events.on('postupdate', this.update, this);
     scene.events.once('shutdown', () => this.destroy());
+    this.readSeats();
 
     // Joined while the others were already in the boss fight.
     if (this.room.meta && this.room.meta.status === 'fighting') scene.time.delayedCall(50, () => this.goFight());
@@ -61,10 +52,20 @@ export class WorldPeers {
 
   // ---------- receiving ----------
 
-  setPeer(uid, v) {
-    if (!v) return;
-    const p = this.peers[uid] || (this.peers[uid] = { view: null });
-    p.a = v.a; p.x = v.x; p.y = v.y; p.d = v.d || 0; p.m = !!v.m;
+  readSeats() {
+    const seats = this.room.players || {};
+    for (const uid in seats) {
+      if (uid === this.uid) continue;
+      const seat = seats[uid], v = seat.pos;
+      if (!v) { this.dropPeer(uid); continue; }
+      const p = this.peers[uid] || (this.peers[uid] = { view: null });
+      if (p.look !== seat.name + seat.cls) { p.look = seat.name + seat.cls; this.hide(p); }   // redraw after a class change
+      p.a = v.a; p.x = v.x; p.y = v.y; p.d = v.d || 0; p.m = !!v.m;
+    }
+    for (const uid in this.peers) if (!seats[uid]) this.dropPeer(uid);
+    // The host is the one who starts the fight for everyone.
+    const meta = this.room.meta;
+    if (this.room.isHost && meta && meta.status === 'world' && Object.values(seats).some(s => s.gate)) this.room.start().catch(() => {});
   }
 
   dropPeer(uid) {
@@ -75,9 +76,6 @@ export class WorldPeers {
 
   nameOf(uid) { const s = this.room.players[uid]; return s ? s.name : '?'; }
   clsOf(uid) { const s = this.room.players[uid]; return s && CLASS_ORDER.includes(s.cls) ? s.cls : 'knight'; }
-
-  // Someone changed class in the room: redraw them with the right hero.
-  retag() { Object.values(this.peers).forEach(p => this.hide(p)); }
 
   show(uid, p) {
     const s = this.scene;
@@ -149,7 +147,15 @@ export class WorldPeers {
     if (key === this.lastSent) return;
     this.lastSent = key;
     this.lastSendAt = time;
-    this.api.set(this.room.ref('pos/' + this.uid), msg).catch(() => {});
+    this.api.set(this.room.ref('players/' + this.uid + '/pos'), msg).catch(err => this.warn(err));
+  }
+
+  // Say once if the database refuses our writes, instead of failing silently.
+  warn(err) {
+    if (this.warned || this.dead) return;
+    this.warned = true;
+    console.warn('Time Rift: could not share your position', err);
+    this.scene.dialog.say([{ name: 'Multiplayer', text: 'The game server refused to share your moves, so the others cannot see you. Try leaving and joining the room again.' }]);
   }
 
   // ---------- the boss ----------
@@ -160,7 +166,7 @@ export class WorldPeers {
     s.save();
     s.dialog.say([{ name: 'The rift', text: 'It opens! Pulling everyone in your room into the fight...' }]);
     if (this.room.isHost) this.room.start().catch(() => {});
-    else this.api.set(this.room.ref('gate'), this.uid + ':' + Date.now()).catch(() => {});
+    else this.api.set(this.room.ref('players/' + this.uid + '/gate'), Date.now()).catch(err => this.warn(err));
   }
 
   goFight() {
@@ -195,12 +201,10 @@ export class WorldPeers {
     if (this.dead) return;
     this.dead = true;
     this.scene.events.off('postupdate', this.update, this);
-    this.unsubs.forEach(off => off());
-    this.unsubs = [];
     this.room.off('start', this.onStart).off('closed', this.onClosed).off('change', this.onChange);
     Object.values(this.peers).forEach(p => this.hide(p));
     this.peers = {};
     // Going into the fight keeps the room; anything else (menu, island) is handled by goHome.
-    if (!this.going) this.api.remove(this.room.ref('pos/' + this.uid)).catch(() => {});
+    if (!this.going) this.api.remove(this.room.ref('players/' + this.uid + '/pos')).catch(() => {});
   }
 }

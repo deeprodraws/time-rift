@@ -13,16 +13,6 @@
             ".validate": "!newData.exists() || (newData.child('name').isString() && newData.child('name').val().length <= 12 && newData.child('cls').isString())"
           }
         },
-        "pos": {
-          "$uid": {
-            ".write": "auth != null && $uid === auth.uid && root.child('rooms/' + $code + '/players/' + auth.uid).exists()",
-            ".validate": "!newData.exists() || (newData.child('a').isString() && newData.child('a').val().length < 40 && newData.child('x').isNumber() && newData.child('y').isNumber())"
-          }
-        },
-        "gate": {
-          ".write": "auth != null && root.child('rooms/' + $code + '/players/' + auth.uid).exists()",
-          ".validate": "!newData.exists() || (newData.isString() && newData.val().length < 60)"
-        },
         "actions": {
           "$id": {
             ".write": "auth != null && !data.exists() && root.child('rooms/' + $code + '/players/' + auth.uid).exists()",
