@@ -1,6 +1,15 @@
 {
   "chapters": [
     {
+      "id": "ch11-transformation-of-the-west",
+      "title": "Chapter 11: The Transformation of the West",
+      "subtitle": "Renaissance, Reformation, science, kings, Enlightenment",
+      "file": "ch11-transformation-of-the-west.json",
+      "number": 11,
+      "years": "1450 - 1750",
+      "color": "#e0a85a"
+    },
+    {
       "id": "ch15-muslim-empires",
       "title": "Chapter 15: The Muslim Empires",
       "subtitle": "Ottomans, Safavids, Mughals",

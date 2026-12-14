@@ -28,6 +28,9 @@ export class DodgePhase {
 
     this.bullets = [];
     this.pool = [];
+    // A chapter can dress the bullets: boss.bullets = { rain, side, aimed, fan } texture keys.
+    const boss = scene.cfg && scene.cfg.chapter && scene.cfg.chapter.boss;
+    this.skins = (boss && boss.bullets) || {};
     this.keys = scene.input.keyboard.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT');
   }
 
@@ -59,13 +62,15 @@ export class DodgePhase {
     }
   }
 
-  fire(x, y, vx, vy) {
+  fire(x, y, vx, vy, kind) {
     let b = this.pool.pop();
     if (!b) {
       b = { img: this.scene.add.image(0, 0, 'bullet') };
       this.root.add(b.img);
     }
     b.x = x; b.y = y; b.vx = vx; b.vy = vy;
+    const skin = this.skins[kind], key = skin && this.scene.textures.exists(skin) ? skin : 'bullet';
+    b.img.setTexture(key).setRotation(key === 'bullet' ? 0 : Math.atan2(vy, vx));
     b.img.setPosition(x, y).setVisible(true);
     this.bullets.push(b);
   }
@@ -73,16 +78,16 @@ export class DodgePhase {
   spawn() {
     const a = this.arena;
     const s = this.soul;
-    const rain = () => this.fire(rand(a.x + 4, a.x + a.w - 4), a.y + 2, rand(-8, 8), rand(50, 72));
+    const rain = () => this.fire(rand(a.x + 4, a.x + a.w - 4), a.y + 2, rand(-8, 8), rand(50, 72), 'rain');
     const side = () => {
       const left = Math.random() < 0.5;
-      this.fire(left ? a.x + 2 : a.x + a.w - 2, rand(a.y + 6, a.y + a.h - 6), (left ? 1 : -1) * rand(58, 80), 0);
+      this.fire(left ? a.x + 2 : a.x + a.w - 2, rand(a.y + 6, a.y + a.h - 6), (left ? 1 : -1) * rand(58, 80), 0, 'side');
     };
     const aimed = () => {
       const x = rand(a.x + 4, a.x + a.w - 4);
       const y = Math.random() < 0.5 ? a.y + 2 : a.y + a.h - 2;
       const ang = Math.atan2(s.y - y, s.x - x);
-      this.fire(x, y, Math.cos(ang) * 72, Math.sin(ang) * 72);
+      this.fire(x, y, Math.cos(ang) * 72, Math.sin(ang) * 72, 'aimed');
     };
     if (this.phase === 1) { rain(); return 320; }
     if (this.phase === 2) { pick([rain, side, side])(); return 250; }
@@ -100,7 +105,7 @@ export class DodgePhase {
     ]);
     for (let i = -2; i <= 2; i++) {
       const ang = from.ang + i * 0.32;
-      this.fire(from.x, from.y, Math.cos(ang) * 58, Math.sin(ang) * 58);
+      this.fire(from.x, from.y, Math.cos(ang) * 58, Math.sin(ang) * 58, 'fan');
     }
   }
 
