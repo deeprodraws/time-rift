@@ -10,8 +10,6 @@ const fresh = () => ({
   secrets: {},      // secret id -> time found (artifacts, people met, stones, rooms)
   quests: {},       // mysterious person id -> time their quest was done
   ach: {},          // achievement id -> time earned
-  owned: {},        // cosmetic id -> 1
-  worn: { dye: null, aura: null, trail: null, hat: null, title: null },
   seen: {},         // things already announced, so a toast never repeats
   stats: { right: 0, answered: 0, sealed: {}, learnWins: {}, stars3: 0, shardsAll: {} }
 });
@@ -27,7 +25,6 @@ export function progress() {
   const base = fresh();
   for (const k of Object.keys(base)) if (d[k] == null) d[k] = base[k];
   for (const k of Object.keys(base.stats)) if (d.stats[k] == null) d.stats[k] = base.stats[k];
-  for (const k of Object.keys(base.worn)) if (!(k in d.worn)) d.worn[k] = null;
   mem = d;
   return d;
 }

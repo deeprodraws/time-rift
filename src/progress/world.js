@@ -2,7 +2,7 @@
 // built on it). One call from WorldScene.create: attachWorld(this). From then
 // on it watches the story (flags, areas, time shards) for Codex triggers,
 // draws the hidden discoveries of the current area, dresses the hero in the
-// worn cosmetics and adds the C key for the Codex. It never edits a chapter's
+// adds the C key for the Codex. It never edits a chapter's
 // own code or save, and if anything here fails it switches itself off.
 import { TILE } from '../core/tiles.js';
 import { burst } from '../core/ui.js';
@@ -11,7 +11,6 @@ import { makePerson } from '../core/people.js';
 import { loadProgressData, PD } from './data.js';
 import { progress } from './store.js';
 import * as E from './engine.js';
-import { Dresser } from './cosmetics.js';
 import { iconTex, glintTex, stoneTex, doorTex } from './art.js';
 import { openCodex } from './ui.js';
 import { openRoom } from './room.js';
@@ -41,7 +40,6 @@ class WorldProgress {
     this.chId = S.chapter && S.chapter.id;
     this.ch = PD.chapters[this.chId] || null;
     this.dead = false;
-    this.dresser = new Dresser(S);
     this.items = [];          // secret things drawn in this area
     this.layerRef = null;
     this.pollT = 0;
@@ -74,7 +72,6 @@ class WorldProgress {
     this.dead = true;
     this.S.events.off('postupdate', this.onPost);
     if (this.S.input && this.S.input.keyboard) this.S.input.keyboard.off('keydown', this.onKey);
-    this.dresser.destroy();
     if (this.S.progress === this) this.S.progress = null;
   }
 
@@ -124,7 +121,6 @@ class WorldProgress {
 
   frame(time, dt) {
     const S = this.S;
-    this.dresser.update(dt);
     if (S.layer !== this.layerRef) this.drawArea();
 
     // Watch the story a few times a second.

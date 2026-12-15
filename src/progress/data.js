@@ -1,6 +1,6 @@
 // Loads the progression data once: the Codex and hidden discoveries for each
 // chapter (data/progress/chapters/*.json, listed in data/progress/index.json),
-// the achievements and the cosmetics. Adding a chapter is one data file and
+// the achievements. Adding a chapter is one data file and
 // one line in the index: no code changes.
 
 const D = {
@@ -11,8 +11,6 @@ const D = {
   secrets: {},      // secret id -> secret (with .chapter)
   achievements: [], // in display order
   achById: {},
-  cosmetics: [],
-  cosById: {},
   learnKeys: new Map()   // a learning minigame's spec object -> its key ("clock")
 };
 
@@ -52,11 +50,10 @@ let loading = null;
 export function loadProgressData() {
   if (loading) return loading;
   loading = (async () => {
-    const [index, chapterIndex, ach, cos] = await Promise.all([
+    const [index, chapterIndex, ach] = await Promise.all([
       getJSON('data/progress/index.json'),
       getJSON('data/chapters/index.json').catch(() => ({ chapters: [] })),
-      getJSON('data/progress/achievements.json'),
-      getJSON('data/progress/cosmetics.json')
+      getJSON('data/progress/achievements.json')
     ]);
     const metas = {};
     (chapterIndex.chapters || []).forEach(m => { metas[m.id] = m; });
@@ -68,17 +65,6 @@ export function loadProgressData() {
     });
     D.achievements = ach.achievements || [];
     D.achievements.forEach(a => { D.achById[a.id] = a; });
-    D.cosmetics = cos.cosmetics || [];
-    D.cosmetics.forEach(c => { D.cosById[c.id] = c; });
-    // A chapter's collection title is a cosmetic too.
-    D.order.forEach(id => {
-      const ch = D.chapters[id];
-      if (ch.collection) {
-        const cid = 'title-' + id;
-        const c = { id: cid, slot: 'title', name: ch.collection, how: `Find every Codex entry in ${ch.title}` };
-        D.cosmetics.push(c); D.cosById[cid] = c;
-      }
-    });
     // Learning minigames are matched by their spec object (the same module the chapter imports).
     await Promise.all(D.order.map(async id => {
       const n = D.chapters[id].number;

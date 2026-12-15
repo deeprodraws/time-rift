@@ -7,10 +7,8 @@ import { W, H } from '../config.js';
 import { txt } from '../core/ui.js';
 import { sfx } from '../core/sfx.js';
 import { heroFrame, dirOf } from '../core/heroanim.js';
-import { roomTex, pedestalTex, iconTex } from './art.js';
-import { glowTexture, dyedSheet } from './cosmetics.js';
+import { roomTex, pedestalTex, iconTex, glowTexture } from './art.js';
 import * as E from './engine.js';
-const worn = () => E.worn();
 
 const SC = 1.5;                       // the room is drawn a little bigger than the world
 const RW = 240, RH = 144;
@@ -122,10 +120,7 @@ export function openRoom(S, secret, first) {
     } else pl.walk = 0;
     if (pl.y >= RH - 9 && Math.abs(pl.x - RW / 2) < 12 && dy > 0) { leave(); return; }
 
-    // The hero wears the same dye as in the world.
-    let key = sheet;
-    if (sheet && worn().dye) key = dyedSheet(S, sheet, worn().dye) || sheet;
-    if (sheet) hero.setTexture(key, heroFrame(pl.dir, pl.walk));
+    if (sheet) hero.setTexture(sheet, heroFrame(pl.dir, pl.walk));
     hero.setPosition(Math.round(pl.x), Math.round(pl.y));
     hero.sortY = pl.y;
     sh.setPosition(Math.round(pl.x), Math.round(pl.y) - 1);

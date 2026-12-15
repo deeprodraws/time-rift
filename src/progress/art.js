@@ -169,3 +169,194 @@ export function roomTex(scene, accent = '#b06bff') {
   ct.refresh();
   return key;
 }
+
+// A soft round glow (torches, pedestals).
+export function glowTexture(scene, key, color, w, h) {
+  if (scene.textures.exists(key)) return key;
+  const ct = scene.textures.createCanvas(key, w, h);
+  const c = ct.getContext();
+  const g = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+  g.addColorStop(0, color + 'cc'); g.addColorStop(0.45, color + '55'); g.addColorStop(1, color + '00');
+  c.save(); c.scale(1, h / w); c.fillStyle = g; c.fillRect(0, 0, w, w); c.restore();
+  ct.refresh();
+  return key;
+}
+
+// ---------- the Codex book ----------
+// One open leather book that fills the screen: a cover, two parchment pages,
+// the shadow of the spine and the edges of the pages underneath.
+export const BOOK = { cover: [10, 6, 448, 258], left: [20, 14, 212, 238], right: [236, 14, 212, 238] };
+
+function seeded(seed) {
+  let s = seed >>> 0;
+  return () => { s = (Math.imul(s, 1103515245) + 12345) >>> 0; return (s >>> 8) / 16777216; };
+}
+
+export function bookTex(scene) {
+  const key = 'prog_book';
+  if (scene.textures.exists(key)) return key;
+  const W = 480, H = 270;
+  const ct = scene.textures.createCanvas(key, W, H);
+  const c = ct.getContext();
+  const P = (col, x, y, w = 1, h = 1) => { c.fillStyle = col; c.fillRect(x, y, w, h); };
+  const rnd = seeded(7);
+  const [cx, cy, cw, ch] = BOOK.cover;
+
+  // Leather cover: a dark rim, grain, a tooled gold line and brass corners.
+  P('#2a140a', cx, cy + 1, cw, ch - 2); P('#2a140a', cx + 1, cy, cw - 2, ch);
+  P('#5a3320', cx + 2, cy + 2, cw - 4, ch - 4);
+  for (let i = 0; i < 2600; i++) {
+    const x = cx + 2 + Math.floor(rnd() * (cw - 4)), y = cy + 2 + Math.floor(rnd() * (ch - 4));
+    P(rnd() < 0.5 ? '#4a2a18' : '#6a3e26', x, y);
+  }
+  P('#7a4a2c', cx + 2, cy + 2, cw - 4, 1);
+  c.strokeStyle = 'rgba(214,170,80,0.55)'; c.lineWidth = 1;
+  c.strokeRect(cx + 4.5, cy + 4.5, cw - 9, ch - 9);
+  [[cx, cy], [cx + cw - 7, cy], [cx, cy + ch - 7], [cx + cw - 7, cy + ch - 7]].forEach(([x, y]) => {
+    P('#6a4a1a', x, y, 7, 7); P('#c9993a', x + 1, y + 1, 5, 5); P('#f0d080', x + 1, y + 1, 4, 1); P('#8a6420', x + 2, y + 5, 4, 1);
+  });
+
+  // The page block underneath: edges of the pages, a little lower each.
+  [3, 2, 1].forEach(k => {
+    const shade = ['#b8a274', '#c9b484', '#d8c496'][k - 1];
+    P(shade, BOOK.left[0] + k, BOOK.left[1] + BOOK.left[3] - 2 + k, BOOK.left[2] - k, 1);
+    P(shade, BOOK.right[0], BOOK.right[1] + BOOK.right[3] - 2 + k, BOOK.right[2] - k, 1);
+  });
+
+  // Two parchment pages.
+  const page = ([px, py, pw, ph], gutterRight) => {
+    for (let y = 0; y < ph; y++) for (let x = 0; x < pw; x++) {
+      // Base colour, a soft mottle, darker toward the outer edges and the spine.
+      const n = Math.sin((px + x) * 0.11 + y * 0.07) * 0.5 + Math.sin(x * 0.031 - (py + y) * 0.05) * 0.5;
+      const edge = Math.min(x, pw - 1 - x, y, ph - 1 - y);
+      const spineD = gutterRight ? pw - 1 - x : x;
+      let r = 234, g = 218, b = 178;
+      const m = n * 6 + (rnd() - 0.5) * 7;
+      r += m; g += m; b += m * 0.8;
+      if (edge < 6) { const k = (6 - edge) * 3.2; r -= k; g -= k * 1.15; b -= k * 1.4; }
+      if (spineD < 26) { const k = Math.pow((26 - spineD) / 26, 1.7) * 95; r -= k; g -= k * 1.05; b -= k * 1.1; }
+      c.fillStyle = `rgb(${r | 0},${g | 0},${b | 0})`;
+      c.fillRect(px + x, py + y, 1, 1);
+    }
+    // A few old stains.
+    for (let i = 0; i < 4; i++) {
+      const sx = px + 20 + rnd() * (pw - 40), sy = py + 20 + rnd() * (ph - 40), sr = 6 + rnd() * 12;
+      const g = c.createRadialGradient(sx, sy, 0, sx, sy, sr);
+      g.addColorStop(0, 'rgba(150,110,50,0)'); g.addColorStop(0.8, 'rgba(150,110,50,0.07)'); g.addColorStop(1, 'rgba(150,110,50,0)');
+      c.fillStyle = g; c.fillRect(sx - sr, sy - sr, sr * 2, sr * 2);
+    }
+  };
+  page(BOOK.left, true);
+  page(BOOK.right, false);
+  // The spine between them.
+  P('#3a2010', BOOK.left[0] + BOOK.left[2], BOOK.left[1] - 1, BOOK.right[0] - BOOK.left[0] - BOOK.left[2], BOOK.left[3] + 3);
+  P('#5a3a20', BOOK.left[0] + BOOK.left[2] + 1, BOOK.left[1], 2, BOOK.left[3]);
+  ct.refresh();
+  return key;
+}
+
+// A little ink drawing for each kind of entry, inside a double ring.
+const INK = '#4a2c16', INK2 = '#7a5230';
+const EMBLEM = {
+  person: (dot, inside) => {
+    inside((x, y) => Math.hypot(x - 15.5, y - 11) < 4.6, INK);
+    inside((x, y) => y >= 16 && y <= 23 && Math.hypot((x - 15.5) / 8.5, (y - 23.5) / 7.5) < 1, INK);
+    inside((x, y) => x >= 14 && x <= 17 && y >= 14 && y <= 16, INK);
+    dot(14, 9, INK2); dot(15, 9, INK2);
+  },
+  event: (dot, inside) => {   // an hourglass
+    inside((x, y) => y >= 7 && y <= 8 && x >= 9 && x <= 22, INK);
+    inside((x, y) => y >= 23 && y <= 24 && x >= 9 && x <= 22, INK);
+    inside((x, y) => (y >= 9 && y <= 22) && (x === 10 || x === 21), INK2);
+    inside((x, y) => y >= 9 && y <= 15 && Math.abs(x - 15.5) <= (15.5 - y) * 0.85 + 0.5 && Math.abs(x - 15.5) >= (15.5 - y) * 0.85 - 0.8, INK);
+    inside((x, y) => y >= 16 && y <= 22 && Math.abs(x - 15.5) <= (y - 15.5) * 0.85 + 0.5 && Math.abs(x - 15.5) >= (y - 15.5) * 0.85 - 0.8, INK);
+    inside((x, y) => y >= 19 && y <= 22 && Math.abs(x - 15.5) < (y - 15.5) * 0.85 - 0.6, '#b07a3a');
+    inside((x, y) => y >= 15 && y <= 18 && x >= 15 && x <= 16, '#b07a3a');
+  },
+  concept: (dot, inside) => {  // an oil lamp
+    inside((x, y) => Math.hypot((x - 14) / 7, (y - 20) / 3.5) < 1, INK);
+    inside((x, y) => y >= 18 && y <= 19 && x >= 20 && x <= 24, INK);
+    inside((x, y) => y >= 23 && y <= 24 && x >= 10 && x <= 18, INK);
+    inside((x, y) => Math.hypot(x - 6, y - 19) < 2.6 && Math.hypot(x - 6, y - 19) > 1.2, INK);
+    inside((x, y) => Math.hypot((x - 23.5) / 1.8, (y - 13.5) / 3.6) < 1, '#c8642a');
+    inside((x, y) => Math.hypot((x - 23.5) / 0.9, (y - 14.5) / 1.8) < 1, '#e8b84a');
+  },
+  artifact: (dot, inside) => { // an amphora
+    inside((x, y) => y >= 6 && y <= 7 && x >= 13 && x <= 18, INK);
+    inside((x, y) => y >= 8 && y <= 11 && x >= 14 && x <= 17, INK);
+    inside((x, y) => Math.hypot((x - 15.5) / 6, (y - 17) / 6.5) < 1, INK);
+    inside((x, y) => y >= 23 && y <= 25 && x >= 14 && x <= 17, INK);
+    inside((x, y) => (Math.hypot(x - 10, y - 11) < 2.6 && Math.hypot(x - 10, y - 11) > 1.3 && x < 11) || (Math.hypot(x - 21, y - 11) < 2.6 && Math.hypot(x - 21, y - 11) > 1.3 && x > 20), INK);
+    inside((x, y) => y === 15 && x >= 11 && x <= 20, '#b07a3a');
+    inside((x, y) => y === 18 && x >= 10 && x <= 21, '#b07a3a');
+  },
+  place: (dot, inside) => {    // a tower on a hill
+    inside((x, y) => x >= 12 && x <= 19 && y >= 10 && y <= 23, INK);
+    inside((x, y) => y >= 8 && y <= 9 && (x === 12 || x === 14 || x === 17 || x === 19), INK);
+    inside((x, y) => x >= 15 && x <= 16 && y >= 19 && y <= 23, '#e9d8ae');
+    inside((x, y) => x >= 15 && x <= 16 && y >= 13 && y <= 14, '#e9d8ae');
+    inside((x, y) => y >= 24 && y <= 25 && Math.abs(x - 15.5) < 10 - (y - 24) * 2, INK2);
+    inside((x, y) => x === 16 && y >= 3 && y <= 7, INK);
+    inside((x, y) => y >= 3 && y <= 4 && x >= 17 && x <= 20, '#8e2a2a');
+  }
+};
+
+export function emblemTex(scene, type) {
+  const key = 'prog_emblem_' + (EMBLEM[type] ? type : 'concept');
+  if (scene.textures.exists(key)) return key;
+  const S = 31;
+  const ct = scene.textures.createCanvas(key, S, S);
+  const c = ct.getContext();
+  const dot = (x, y, col) => { c.fillStyle = col; c.fillRect(x, y, 1, 1); };
+  const inside = (fn, col) => { for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) if (fn(x, y)) dot(x, y, col); };
+  inside((x, y) => { const d = Math.hypot(x - 15, y - 15); return d <= 15.2 && d > 14; }, INK);
+  inside((x, y) => { const d = Math.hypot(x - 15, y - 15); return d <= 12.6 && d > 11.8; }, INK2);
+  // Little ticks around the ring, like an engraved seal.
+  for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8; dot(Math.round(15 + Math.cos(a) * 13.3), Math.round(15 + Math.sin(a) * 13.3), INK2); }
+  EMBLEM[EMBLEM[type] ? type : 'concept'](dot, inside);
+  ct.refresh();
+  return key;
+}
+
+// A red wax seal, pressed when a chapter's collection is complete.
+export function sealTex(scene) {
+  return paintTex(scene, 'prog_seal', 22, 22, (P, c) => {
+    const rnd = seeded(3);
+    for (let y = 0; y < 22; y++) for (let x = 0; x < 22; x++) {
+      const a = Math.atan2(y - 11, x - 11), d = Math.hypot(x - 11, y - 11);
+      const rim = 9.6 + Math.sin(a * 5) * 0.7 + Math.sin(a * 9) * 0.4;
+      if (d < rim) P(d > rim - 1.5 ? '#6a1416' : d < 6.5 ? '#a8262a' : '#8e1e22', x, y);
+    }
+    for (let i = 0; i < 9; i++) { const a = i * Math.PI * 2 / 9; P('#c8484a', Math.round(11 + Math.cos(a) * 5), Math.round(11 + Math.sin(a) * 5)); }
+    // A pressed hourglass in the middle.
+    P('#6a1416', 8, 7, 6, 1); P('#6a1416', 8, 14, 6, 1);
+    P('#6a1416', 9, 8, 4, 1); P('#6a1416', 10, 9, 2, 2); P('#6a1416', 9, 13, 4, 1); P('#6a1416', 10, 11, 2, 2);
+    P('#e06a6a', 7, 5, 3, 1); P('#e06a6a', 6, 6, 1, 2);
+    rnd();
+  }, true);
+}
+
+// A cloth bookmark that sticks out of the book's edge.
+export function ribbonTex(scene, color, on) {
+  const key = `prog_ribbon_${color}_${on ? 1 : 0}`;
+  return paintTex(scene, key, 24, 20, P => {
+    const w = on ? 24 : 20;
+    P(color, 0, 1, w - 3, 18);
+    P(color, w - 3, 3, 3, 14);
+    P('rgba(255,255,255,0.22)', 0, 1, w - 3, 1);
+    P('rgba(0,0,0,0.28)', 0, 18, w - 3, 1);
+    P('rgba(0,0,0,0.35)', 0, 1, 3, 18);   // tucked under the cover
+    for (let y = 3; y < 17; y += 2) P('rgba(255,255,255,0.06)', 4, y, w - 8, 1);
+  });
+}
+
+// The folded-up corner of a page, for turning it.
+export function cornerTex(scene) {
+  return paintTex(scene, 'prog_corner', 14, 14, P => {
+    for (let y = 0; y < 14; y++) for (let x = 0; x < 14; x++) {
+      if (x + y > 13) { P('#4a2a18', x, y); continue; }   // the cover shows where the corner lifted
+      P(x + y > 11 ? '#a8925e' : x + y > 8 ? '#cdb88a' : '#dcc89a', x, y);
+    }
+    for (let i = 0; i < 14; i++) P('#8a7448', i, 13 - i);
+  }, true);
+}

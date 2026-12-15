@@ -119,7 +119,7 @@ export default class WorldScene extends Phaser.Scene {
     // A chapter's own gameplay code as plain functions (world.module, for example src/chapters/ch4/mod.js).
     this.code = chapter.code || null;
     if (this.code && this.code.create) this.code.create(this);
-    attachWorld(this);   // Codex, hidden discoveries, cosmetics (src/progress)
+    attachWorld(this);   // Codex and hidden discoveries (src/progress)
 
     music.play(world.music || 'world');
     this.cameras.main.fadeIn(400, 0, 0, 0);

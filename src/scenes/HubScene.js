@@ -20,7 +20,7 @@ import { clamp, rand, pick } from '../core/util.js';
 import { loadChapter } from '../data/chapters.js';
 import { startChapter } from '../core/launch.js';
 import { HUB_ROWS, PORTALS, SPAWN, SKY_PAD, portalBox, onIsland, paintHub, bakeLight, makeHubCritters } from '../core/hubart.js';
-import { attachHub, openCodex, openAchievements, openWardrobe } from '../progress/index.js';
+import { attachHub, openCodex, openAchievements } from '../progress/index.js';
 
 const SPEED = 78;
 const Z = 1.25;
@@ -195,7 +195,7 @@ export default class HubScene extends Phaser.Scene {
     if (this.sheet8) this.player.setTexture(this.sheet8, heroFrame(this.dir8, 0));
     this.playerSh = this.shadow(this.px, this.py);
     this.layer.add(this.player);
-    attachHub(this);   // cosmetics, title tag, C for the Codex (src/progress)
+    attachHub(this);   // C opens the Codex (src/progress)
 
     // HUD.
     this.add.rectangle(0, 0, W, 16, 0x000000, 0.72).setOrigin(0).setDepth(100);
@@ -385,8 +385,8 @@ export default class HubScene extends Phaser.Scene {
     root.add(button(this, bx, 146, bw, 20, 'Join a room with a code', () => this.scene.start('Lobby', { role: 'join' }), { stroke: 0x7df0ff, color: '#7df0ff' }));
     root.add(button(this, bx, 174, bw, 20, 'Main menu', () => this.scene.start('Menu')));
     // Long-term progress (src/progress).
-    [['Codex', openCodex], ['Achievements', openAchievements], ['Wardrobe', openWardrobe]].forEach(([label, fn], i) =>
-      root.add(button(this, bx + i * 68, 200, 64, 18, label, () => fn(this), { size: 14, stroke: 0xc98aff, color: '#e0b8ff' })));
+    [['Codex', openCodex], ['Achievements', openAchievements]].forEach(([label, fn], i) =>
+      root.add(button(this, bx + i * (bw / 2 + 2), 200, bw / 2 - 2, 18, label, () => fn(this), { size: 14, stroke: 0xc98aff, color: '#e0b8ff' })));
   }
 
   // ---------- frame ----------

@@ -26,7 +26,8 @@ export function unlockEntry(id, scene, quiet) {
   saveProgress();
   if (!quiet) say(scene, { kind: 'codex', title: 'New Codex entry', text: e.name, sub: 'Press C to read it' });
   const ch = PD.chapters[e.chapter];
-  if (ch && chapterFound(ch.id) === ch.entries.length && ch.collection) giveCosmetic('title-' + ch.id, scene, `${String(ch.title).replace(/^Chapter\s+\d+\s*:\s*/i, "")} complete!`);
+  if (ch && chapterFound(ch.id) === ch.entries.length && ch.collection)
+    say(scene, { kind: 'ach', title: `${String(ch.title).replace(/^Chapter\s+\d+\s*:\s*/i, '')} complete!`, text: ch.collection, sub: 'Its seal is now in your Codex' });
   checkAchievements(scene);
   return true;
 }
@@ -81,7 +82,7 @@ export function finishQuest(id, scene) {
   return true;
 }
 
-// ---------- achievements and cosmetics ----------
+// ---------- achievements ----------
 
 export function achProgress(a) {
   const n = a.need || {}, p = P(), st = p.stats;
@@ -111,27 +112,10 @@ export function grant(id, scene) {
   const a = PD.achById[id];
   if (!a || a.locked || P().ach[id]) return false;
   P().ach[id] = Date.now();
-  (a.reward || []).forEach(c => { P().owned[c] = 1; });
   saveProgress();
-  const names = (a.reward || []).map(c => PD.cosById[c] && PD.cosById[c].name).filter(Boolean);
-  say(scene, { kind: 'ach', title: 'Achievement: ' + a.name, text: a.desc, sub: names.length ? 'Unlocked: ' + names.join(', ') : '' });
+  say(scene, { kind: 'ach', title: 'Achievement: ' + a.name, text: a.desc });
   return true;
 }
-
-export function giveCosmetic(id, scene, why) {
-  if (!PD.cosById[id] || P().owned[id]) return;
-  P().owned[id] = 1;
-  saveProgress();
-  say(scene, { kind: 'ach', title: why || 'Unlocked', text: PD.cosById[id].name, sub: 'Wear it from the Wardrobe' });
-}
-
-export const owns = id => !!P().owned[id];
-export function wear(slot, id) {
-  if (id && !owns(id)) return;
-  P().worn[slot] = id || null;
-  saveProgress(true);
-}
-export const worn = () => P().worn;
 
 // ---------- events from the scenes (through progressHook) ----------
 
