@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- Compares the old cutscene person (figure in ch1.js) with the new one (body.js).
+     tools/body.html  . Each row: old on the left, new on the right, same pose. -->
+<meta charset="utf-8"><title>body</title>
+<style>html,body{margin:0;background:#2a2238;color:#ddd;font:12px monospace}canvas{width:1440px;height:810px;image-rendering:pixelated;display:block}</style>
+<canvas id="v" width="480" height="270"></canvas>
+<script type="module">
+  const old = await import('/src/cutscenes/ch1.js'), neu = await import('/src/cutscenes/body.js');
+  const c = document.getElementById('v').getContext('2d', { willReadFrequently: true });
+  c.fillStyle = '#4a3a58'; c.fillRect(0, 0, 480, 270); c.fillStyle = '#6a5a70'; c.fillRect(0, 232, 480, 40);
+  const outfits = [
+    { skin: '#c08860', hair: '#241418', style: 'short', top: '#3f6fa8', legs: '#e8dcc8', boot: '#6a4a30', belt: '#c8262c' },
+    { skin: '#e0b090', hair: '#3a2014', style: 'bun', top: '#b89058', legs: '#7a5a3a', belt: '#6a8a3a', collar: '#6a8a3a' },
+    { skin: '#8c5838', hair: '#1c1418', style: 'short', top: '#8c3c44', robe: true, legs: '#5a3030', belt: '#e8b84a', beard: '#2a1c18' },
+    { skin: '#d8a47c', hair: '#e4e0e0', style: 'long', top: '#7a6450', legs: '#5a4434', belt: '#a8503a', collar: '#4a3428', beard: '#f0ecec' },
+  ];
+  const { stride } = old;
+  const poses = [
+    () => ({ face: 1 }),
+    () => ({ face: 1, ...stride(0.9) }),
+    () => ({ face: 1, ...stride(2.4), lean: 2 }),
+    () => ({ face: 1, hand: [20, 62], back: [-6, 40], talk: 1 }),
+  ];
+  // big: two people drawn the old way, then the same two drawn the new way
+  [old.figure, neu.figure].forEach((fig, r) => [0, 2, 1, 3].slice(0, 4).forEach((k, i) => fig(c, 28 + r * 240 + i * 55, 258, 1.5, outfits[k], poses[(i + 1) % 4]())));
+</script>
