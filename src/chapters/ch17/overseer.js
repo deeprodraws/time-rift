@@ -12,7 +12,7 @@
 // and unions and reform were won by people acting together.)
 // Design: docs/iron-overseer-design.md and docs/boss-designs/ch17.md.
 // 1 to 4 players (src/fight/team.js): valve hits and workers saved add up across
-// the team, every hero can hold a lever, and with more heroes fewer workers are
+// the team (each valve needs 3 hits per hero), every hero can hold a lever, and with more heroes fewer workers are
 // needed on the levers (two players: three workers, three or more: two).
 
 import { W, H } from '../../config.js';
@@ -26,6 +26,7 @@ const LANES = [196, 216, 236];
 const LEVERS = [60, 150, 240, 330, 420], LEVER_Y = 214;
 const GATE_X = 462;
 const SAVE_GOAL = 5, HOLD_MS = 6000;
+const VALVE_HITS = 3;   // per hero: two heroes need 6 hits on each valve, four need 12
 const STEEL = { base: '#56649a', dark: '#2c3262', deep: '#1c2048', light: '#8c9cd0', hi: '#c8d4f6' };
 const VALVE_AT = [{ x: 118, y: 100 }, { x: 240, y: 150 }, { x: 362, y: 100 }];
 
@@ -422,7 +423,7 @@ export const overseer = {
       sfx.play('crack');
       v.hits++;
       G.mine('vh', ST.valves.map(x => x.hits));
-      if (valveHits(G, v) < 3) { v.img.setTint(0xffc0a0); G.time.delayedCall(80, () => v.img.clearTint()); return; }
+      if (valveHits(G, v) < valveNeed(G)) { v.img.setTint(0xffc0a0); G.time.delayedCall(80, () => v.img.clearTint()); return; }
       breakValve(G, v);
       G.damage(ST.broken === 3 ? 100 : 33);
       setBelt(G);
@@ -446,7 +447,7 @@ export const overseer = {
     
 
     if (ST.phase === 1) {
-      ST.valves.forEach(v => { if (!v.broken && valveHits(G, v) >= 3) breakValve(G, v); });
+      ST.valves.forEach(v => { if (!v.broken && valveHits(G, v) >= valveNeed(G)) breakValve(G, v); });
       setBelt(G);
       G.hero.x = Phaser.Math.Clamp(G.hero.x + ST.beltV * dt / 1000, 16, W - 16);
       ST.ventIn -= dt;
@@ -525,6 +526,10 @@ function valveHits(G, v) {
   const i = ST.valves.indexOf(v);
   return v.hits + G.theirs('vh').reduce((a, list) => a + (+list[i] || 0), 0);
 }
+
+// Hits a valve needs. Grows with the team so the phase lasts about as long for
+// four heroes as for one.
+const valveNeed = G => VALVE_HITS * G.teamSize();
 
 function breakValve(G, v) {
   v.broken = true; ST.broken++;
