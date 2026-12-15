@@ -552,7 +552,51 @@ export function paintArt(scene) {
   paintClutter(scene);
   paintSmall(scene);
   paintBacks(scene);
+  paintCoop(scene);
   paintPeople(scene, CAST);
+}
+
+// ---------------------------------------------------------------- co-op props
+
+function paintCoop(scene) {
+  const T = (k, w, h, f, n) => tex(scene, k, w, h, f, n);
+  // the big satellite dish on a steel stand, lit from the top left
+  T('c25_bigdish', 40, 44, p => {
+    p.E('#1a0c2a', 22, 41, 14, 3, 0.35);
+    p.R('#3a3e48', 18, 26, 5, 16); p.R('#7a808c', 18, 26, 1, 16); p.R('#2a2c34', 14, 39, 13, 3); p.R('#5a606c', 14, 39, 13, 1);
+    p.L('#3a3e48', 14, 40, 19, 30, 2); p.L('#3a3e48', 27, 40, 22, 30, 2);
+    // the bowl: a tilted ellipse, bright rim at the top left, deep inside
+    p.E('#5a6270', 20, 16, 17, 13); p.E('#c8d0da', 19, 15, 15.5, 11.5); p.E('#e8eef4', 16, 12, 9, 6);
+    p.E('#8a94a2', 22, 18, 9, 6); p.E('#a8b2bc', 21, 17, 6, 4);
+    for (let a = 0; a < 6; a++) p.L('#7a8490', 20, 16, 20 + Math.cos(a) * 14, 16 + Math.sin(a) * 10);
+    // the feed arm and the receiver
+    p.L('#3a3e48', 20, 16, 30, 6, 1); p.L('#3a3e48', 12, 22, 30, 6, 1); p.R('#22242c', 29, 4, 4, 4); p.R(TEAL, 30, 5, 2, 1);
+  });
+  // a shipping container you can lift
+  T('c25_container', 22, 14, p => {
+    p.block(ORANGE, 0, 1, 22, 13);
+    for (let x = 2; x < 21; x += 3) p.R(sh(ORANGE, -0.8), x, 3, 1, 9);
+    p.R(sh(ORANGE, 1), 0, 1, 22, 1); p.R('#5a2a14', 0, 13, 22, 1);
+    p.R('#3a3e48', 3, 0, 2, 2); p.R('#3a3e48', 17, 0, 2, 2);
+  });
+  // the crane's hanging hook and cable
+  T('c25_hook', 8, 40, p => { p.R('#22242c', 3, 0, 2, 32); p.R('#7a808c', 3, 0, 1, 32); p.R('#d8b03a', 1, 31, 6, 3); p.L('#3a3e48', 4, 34, 2, 38, 2); p.L('#3a3e48', 4, 34, 7, 37, 1); }, true);
+  // the march banner between two poles. The words are drawn on top as text.
+  T('c25_banner', 200, 42, p => {
+    p.E('#1a0c2a', 104, 40, 96, 3, 0.3);
+    p.R('#5a3a22', 2, 4, 3, 38); p.R('#8a6a42', 2, 4, 1, 38); p.R('#5a3a22', 195, 4, 3, 38); p.R('#8a6a42', 195, 4, 1, 38);
+    p.E('#d8b03a', 3.5, 3, 2.5, 2.5); p.E('#d8b03a', 196.5, 3, 2.5, 2.5);
+    // the cloth sags a little in the middle
+    for (let x = 5; x < 195; x++) {
+      const sag = Math.round(Math.sin((x - 5) / 190 * Math.PI) * 3);
+      p.R('#f1ece0', x, 6 + sag, 1, 22); p.R('#2a6a9a', x, 6 + sag, 1, 2); p.R('#2a6a9a', x, 26 + sag, 1, 2);
+      if (x % 9 === 0) p.R(sh('#f1ece0', -0.6), x, 8 + sag, 1, 18);
+    }
+  }, true);
+  // a soft long shadow for people, falling to the lower right, away from the sun
+  T('c25_longsh', 30, 10, p => {
+    for (let i = 0; i < 6; i++) p.E('#0a0614', 8 + i * 3, 6 - i * 0.2, 7 - i * 0.6, 3 - i * 0.25, 0.1);
+  }, true);
 }
 
 // ---------------------------------------------------------------- the halls, the port, Seattle, the rising cities, the planet
