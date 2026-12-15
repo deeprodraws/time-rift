@@ -3546,7 +3546,7 @@
         },
         {
          "lines": [
-          "The shells come every other day. On the quiet days the boats bring supplies. The watcher and the pilot need two of you."
+          "The shelling is heavy and there is no deal yet. The supply boats have to slip in where the shells are not falling. The watcher and the pilot need two of you."
          ],
          "if": [
           "rim_played",
@@ -3556,7 +3556,7 @@
         },
         {
          "lines": [
-          "Supplies ashore and not one boat lost. Soon both sides will fire paper at each other instead of shells.",
+          "Supplies ashore. And news: the mainland will fire only on alternate days now, and the American ships bring supplies on the days between.",
           "Take this. It floated down with the leaflets."
          ],
          "if": [
@@ -3690,7 +3690,7 @@
         },
         {
          "lines": [
-          "Shells on the odd days, cargo on the even days. Strangest war I ever saw."
+          "Washington backs Chiang, but it does not want this to turn into a wider war."
          ]
         }
        ],

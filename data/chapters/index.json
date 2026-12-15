@@ -201,6 +201,15 @@
       "years": "1870-1920s",
       "color": "#7a7458",
       "file": "ch22-world-war-one.json"
+    },
+    {
+      "id": "ch29-east-asia-pacific-rim",
+      "title": "Chapter 29: Rebirth and Revolution: Nation-Building in East Asia and the Pacific Rim",
+      "subtitle": "Rebuilt Japan, Mao's China, the Korean and Vietnam wars and the rising Rim",
+      "file": "ch29-east-asia-pacific-rim.json",
+      "number": 29,
+      "years": "1945-2000s",
+      "color": "#c8503c"
     }
   ]
 }
