@@ -44,7 +44,7 @@ function scene(room, uid) {
     apply(d) { (d.set || []).forEach(f => { S.state.flags[f] = true; }); },
     dialog: { say: l => S.said.push(l) },
     cameras: { main: { scrollX: 0, scrollY: 0 } },
-    tweens: { add() {} },
+    tweens: { add() {}, killTweensOf() {} },
   };
   S.run = () => { while (later.length) later.shift()(); };
   if (room) seat(uid, S);

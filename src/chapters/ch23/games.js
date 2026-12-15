@@ -82,16 +82,6 @@ export function playGame(S, root, kind, onEnd) {
   return E;
 }
 
-// ---------------------------------------------------------------- 1. the trench runner
-
-const REPORTS = [
-  ['Machine guns and barbed wire favor the side that defends.', 'One brave charge will break the trench line.'],
-  ['The quick German plan failed at the Marne.', 'The Germans took Paris in the first month.'],
-  ['Both sides lose huge numbers to gain small patches of ground.', 'The generals have found an easy way through.'],
-];
-
-function trench(E) {
-
 // ---------------------------------------------------------------- 1. the assembly line
 
 const LINE_FACTS = [
