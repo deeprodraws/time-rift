@@ -21,7 +21,7 @@ import { sfx } from '../../core/sfx.js';
 import { rand } from '../../core/util.js';
 import { W, H } from '../../config.js';
 import { playLearn } from '../../minigames/learn.js';
-import { LEARN } from '../../minigames/learn/ch22.js';
+import { LEARN } from '../../minigames/learn/ch27.js';
 import { playGame, GAMES } from './games.js';
 import { build } from './world.js';
 

@@ -201,6 +201,15 @@
       "years": "1870-1920s",
       "color": "#7a7458",
       "file": "ch22-world-war-one.json"
+    },
+    {
+      "id": "ch27-latin-america",
+      "title": "Chapter 27: Latin America: Revolution and Reaction into the Twenty-First Century",
+      "subtitle": "Murals, revolutions, coups and new voices",
+      "number": 27,
+      "years": "1940s-2000s",
+      "color": "#c4572e",
+      "file": "ch27-latin-america.json"
     }
   ]
 }
