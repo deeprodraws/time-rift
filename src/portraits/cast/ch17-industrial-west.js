@@ -56,6 +56,7 @@ const kerchief = (t, k) => B => { plain(t)(B); B.P(k[0], [[30, 64], [62, 64], [4
 // ---------------------------------------------------------------- headwear
 // tall silk hats of different heights and shapes
 const topHat = (t, ribbon, { h = 20, w = 20, flare = 0, brim = 28, y = 26 } = {}) => H => {
+  H = H.fit();
   H.cut(23);
   H.P(t[1], [[45 - w, y], [45 - w - flare, y - h], [45 - w + 6, y - h - 2], [45 + w - 6, y - h - 2], [45 + w + flare, y - h], [45 + w, y]]);
   H.P(t[2], [[45 + w - 8, y - h], [45 + w + flare - 2, y - h + 1], [45 + w - 2, y - 6], [45 + w - 7, y - 6]]);
@@ -65,6 +66,7 @@ const topHat = (t, ribbon, { h = 20, w = 20, flare = 0, brim = 28, y = 26 } = {}
   H.L(t[2], [[45 - brim + 3, y - 1], [45, y], [45 + brim - 3, y - 2]]);
 };
 const bowler = (t, ribbon) => H => {
+  H = H.fit();
   H.cut(23);
   H.B(t[1], [[26, 26], [27, 15], [36, 7], [52, 6], [62, 13], [65, 26], [46, 23]]);
   H.B(t[2], [[46, 9], [55, 10], [60, 16], [52, 14]]);
@@ -74,12 +76,14 @@ const bowler = (t, ribbon) => H => {
 const cockade = (H, x, y) => { H.O('#2c58a8', x, y, 4.5); H.O('#fff8ea', x, y, 3); H.O('#c8262c', x, y, 1.5); };
 // worn side to side, points out past the ears
 const bicorn = (trim, tall = 0) => H => {
+  H = H.fit();
   H.cut(23);
   H.B('#1c1424', [[9, 27], [18, 20], [29, 9 - tall], [45, 5 - tall], [61, 9 - tall], [72, 19], [82, 26], [64, 25], [45, 23], [27, 26]]);
   H.B('#342844', [[46, 7 - tall], [59, 11 - tall], [69, 20], [55, 17]]);
   H.L(trim, [[11, 26], [28, 24], [45, 22], [63, 23], [80, 25]], 2);
 };
 const tricorn = (t, trim) => H => {
+  H = H.fit();
   H.cut(24);
   H.B(t[1], [[27, 25], [28, 13], [45, 8], [61, 13], [64, 25]]);
   H.P(t[0], [[11, 19], [30, 25], [46, 22], [62, 24], [79, 18], [70, 30], [46, 28], [22, 30]]);
@@ -88,6 +92,7 @@ const tricorn = (t, trim) => H => {
 };
 // soft cloth cap, peak toward where they look
 const flatCap = (t, peak = 19) => H => {
+  H = H.fit();
   H.cut(23);
   H.B(t[1], [[23, 27], [25, 17], [39, 12], [57, 13], [68, 20], [69, 30], [55, 24], [38, 23]]);
   H.B(t[2], [[40, 14], [55, 15], [64, 20], [48, 18]]);
@@ -96,6 +101,7 @@ const flatCap = (t, peak = 19) => H => {
 };
 // railway, post and customs caps: a high flat top and a shiny visor
 const peakCap = (t, ribbon, badge = GOLD, high = 0) => H => {
+  H = H.fit();
   H.cut(23);
   H.B(t[1], [[24, 27], [21, 14 - high], [33, 8 - high], [56, 7 - high], [70, 13 - high], [66, 27], [45, 23]]);
   H.B(t[2], [[38, 10 - high], [56, 9 - high], [66, 14 - high], [52, 13 - high]]);
@@ -105,6 +111,7 @@ const peakCap = (t, ribbon, badge = GOLD, high = 0) => H => {
   H.O(badge, 37, 17, 3);
 };
 const slouch = (t, ribbon, dip = 0) => H => {
+  H = H.fit();
   H.cut(23);
   H.B(t[1], [[27, 25], [30, 9], [42, 6], [46, 10], [54, 5], [62, 12], [64, 25]]);
   H.B(t[2], [[50, 8], [59, 11], [62, 20], [54, 17]]);
@@ -125,7 +132,11 @@ const bonnet = (H, t, ribbon, hair) => {
 const dots = (H, col, pts) => { for (const [x, y] of pts) H.D(col, x, y, 1, 1); };
 const FRECKLES = [[49, 47], [52, 49], [55, 46], [47, 50], [57, 49], [31, 47], [34, 49], [30, 50]];
 // mutton chop whiskers
-const chops = (H, h) => { H.B(h[1], [[60, 34], [64, 40], [62, 52], [54, 60], [50, 57], [57, 50], [59, 42]]); H.B(h[1], [[27, 40], [30, 46], [33, 56], [29, 55], [26, 46]]); H.L(h[2], [[61, 42], [55, 56]]); };
+const chops = (H, h) => {   // onFace: they run right to the edge of the face
+  H.onFace(h[1], [[90, 34], [60, 34], [60, 44], [55, 53], [49, 57], [53, 70], [90, 70]]);
+  H.onFace(h[1], [[-2, 38], [27, 38], [28, 46], [33, 54], [39, 58], [36, 70], [-2, 70]]);
+  H.L(h[2], [[61, 42], [55, 56]]);
+};
 
 // long hair tied at the nape with a black ribbon
 const queue = (H, h) => {
@@ -213,6 +224,7 @@ const FACES = {
       for (const x of [16, 74]) { B.O(GOLD, x, 72, 7, 3); B.L('#8c6c24', [[x - 6, 73], [x + 6, 73]]); }
     },
     hat: H => {   // bald on top, a thick fringe of grey at the sides
+      H.onFace(GREY[1], [[-2, 26], [29, 29], [28, 36], [30, 43], [-2, 46]]);
       H.B(GREY[1], [[25, 27], [30, 30], [28, 36], [30, 42], [27, 41], [24, 34]]);
       H.B(GREY[1], [[65, 27], [62, 32], [63, 40], [60, 44], [65, 45], [67, 36]]);
       H.L(GREY[2], [[26, 30], [27, 36]]); H.L(GREY[2], [[65, 31], [65, 39]]);
@@ -381,7 +393,7 @@ const FACES = {
     item: B => { for (const [x, c] of [[14, '#c8262c'], [24, '#2c58a8'], [70, '#3c8c4c']]) { B.P(c, [[x - 4, 70], [x + 4, 70], [x + 4, 80], [x - 4, 80]]); B.O('#c89030', x, 84, 5.5); B.O(GOLD, x + 1, 83, 3); B.D('#8c6c24', x - 1, 83, 2, 2); } pole(B, [87, 92], [80, 64], 4); B.L('#a87040', [[73, 62], [86, 62]], 4); }
   },
   'Italian Traveler': {
-    skin: 'tan', jaw: 'narrow', nose: 'straight', hair: BLACK, thick: true,
+    rimOk: true, skin: 'tan', jaw: 'narrow', nose: 'straight', hair: BLACK, thick: true,
     body: B => { coat(COAL, '#fff8ea')(B); band(B, '#3f9a4a', '#246434'); B.L('#c8262c', [[65, 69], [32, 92]], 2); B.L('#fff8ea', [[60, 68], [27, 90]], 2); },
     hat: (H, h) => { shaggy(H, h); topHat(['#14101a', '#24202e', '#403a50'], '#3f8a4a', { h: 19, w: 13, flare: 2, brim: 22 })(H); H.L(h[1], [[41, 52], [34, 52], [29, 48]], 4, 1); H.L(h[1], [[42, 52], [50, 52], [56, 47]], 4, 1); H.B(h[1], [[39, 61], [46, 61], [43, 68]]); },
     item: B => { paper(B, [[60, 66], [86, 64], [88, 90], [62, 92]]); B.B('#5c8c3c', [[65, 70], [72, 69], [74, 73], [78, 77], [83, 80], [81, 83], [78, 82], [78, 86], [75, 87], [75, 81], [71, 77], [67, 74]]); B.O('#5c8c3c', 73, 88, 3, 2); B.O('#c8262c', 73, 76, 2); B.L('#c8a064', [[60, 66], [62, 92]], 3); B.L('#c8a064', [[86, 64], [88, 90]], 3); }
@@ -415,7 +427,7 @@ const FACES = {
   'Footballer': {
     skin: 'rosy', jaw: 'square', nose: 'broad', hair: BLACK, moustache: true, thick: true, eyeW: 9,
     body: B => { tunic(B, ['#7c1420', '#b8283c', '#e04c50']); for (const x of [24, 62]) B.L('#fff8ea', [[x, 70], [x + (x < 40 ? -3 : 4), 92]], 7); B.L('#fff8ea', [[34, 67], [45, 75], [56, 66]], 4); B.L('#2a1224', [[45, 76], [45, 86]]); },
-    hat: (H, h) => { hairCap(H, h, 27); H.L(h[0], [[45, 13], [43, 24]], 2); H.L(h[2], [[34, 18], [42, 15]], 2); H.L(h[2], [[48, 15], [60, 20]], 2); chops(H, h); H.L('#efe2d4', [[53, 44], [59, 49]], 3); },
+    hat: (H, h) => { hairCap(H, h, 27); H.L(h[0], [[45, 13], [43, 24]], 2); H.L(h[2], [[34, 18], [42, 15]], 2); H.L(h[2], [[48, 15], [60, 20]], 2); chops(H, h); },
     item: B => { B.O('#4c2c18', 72, 77, 14); B.O('#8a5a32', 73, 76, 11); B.O('#a87444', 76, 72, 5); B.L('#4c2c18', [[62, 72], [72, 77], [84, 72]], 2); B.L('#4c2c18', [[72, 77], [72, 90]], 2); B.L('#e8d8b0', [[70, 68], [77, 68]]); for (const x of [71, 74, 77]) B.L('#e8d8b0', [[x, 66], [x - 1, 71]]); }
   },
   'Naturalist': {
@@ -440,7 +452,7 @@ const FACES = {
   'Office Clerk': {
     skin: 'rosy', jaw: 'narrow', nose: 'broad', hair: GINGER, moustache: true,
     body: coat(PLUM, '#ffffff', '#1c1424'),
-    hat: (H, h) => { short(H, h); bowler(['#1c1824', '#343040', '#54505c'], '#14101a')(H); H.L('#8a5434', [[60, 33], [73, 27]], 4, 2); H.D('#f4c890', 73, 26, 2, 2); dots(H, '#bc7058', FRECKLES); },
+    hat: (H, h) => { short(H, h); bowler(['#1c1824', '#343040', '#54505c'], '#14101a')(H); dots(H, '#bc7058', FRECKLES); },
     item: B => { paper(B, [[62, 56], [82, 56], [82, 72], [62, 72]], [[[65, 61], [78, 61]], [[65, 65], [76, 65]]]); B.B('#14101a', [[54, 74], [60, 68], [82, 68], [88, 74], [88, 92], [52, 92]]); B.L('#6c6880', [[58, 71], [84, 71]], 3); for (let r = 0; r < 3; r++) for (let x = 58 + r * 2; x < 84; x += 6) B.O(r === 2 ? '#a8a4bc' : '#e4e0f0', x, 77 + r * 5, 1.8); B.O(GOLD, 70, 70, 1.5); }
   },
   'Political Student': {
@@ -559,7 +571,7 @@ const FACES = {
   'Arms Maker': {
     skin: 'light', jaw: 'wide', nose: 'broad', hair: BROWN, beard: 'jaw', moustache: 'big', lidded: true, eyeW: 8,
     body: B => { coat(['#20202a', '#3a3a46', '#56566a'], '#fff8ea', '#14101c')(B); B.P('#c89030', [[33, 81], [45, 91], [56, 79], [58, 92], [32, 92]]); B.L(GOLD, [[34, 85], [46, 91], [56, 85]], 2); },
-    hat: (H, h) => { short(H, h); topHat(['#14101c', '#2a2a3a', '#46465a'], '#c89030', { h: 16, w: 18, flare: 1, brim: 26 })(H); H.L('#6c3c20', [[33, 56], [20, 60]], 4); H.D('#ff8a2a', 18, 59, 2, 3); H.O('#d0ccdc', 16, 52, 2.5); H.O('#e8e4f0', 13, 45, 2); },
+    hat: (H, h) => { short(H, h); topHat(['#14101c', '#2a2a3a', '#46465a'], '#c89030', { h: 16, w: 18, flare: 1, brim: 26 })(H); },
     item: B => { B.P('#8c6c24', [[66, 92], [66, 66], [84, 66], [84, 92]]); B.P('#d8a840', [[69, 92], [69, 66], [79, 66], [79, 92]]); B.P('#4a4660', [[66, 66], [68, 54], [75, 44], [82, 54], [84, 66]]); B.P('#a8a4bc', [[70, 64], [71, 55], [75, 48], [76, 64]]); B.L('#c8262c', [[66, 70], [84, 70]], 3); }
   },
   'Old Gentleman': {

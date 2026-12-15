@@ -52,6 +52,7 @@ const neat = (H, h) => {
 };
 // three cornered hat of the 1750s
 const tricorn = (c, trim) => H => {
+  H = H.fit();
   H.cut(24);
   H.B(c[1], [[27, 24], [29, 11], [44, 6], [59, 10], [63, 23]]);
   H.P(c[0], [[11, 18], [30, 22], [46, 17], [62, 21], [79, 14], [71, 28], [55, 26], [44, 29], [33, 26], [19, 28]]);
@@ -60,6 +61,7 @@ const tricorn = (c, trim) => H => {
 };
 // tall hat of the 1800s
 const topHat = (c, band) => H => {
+  H = H.fit();
   H.cut(23);
   H.P(c[1], [[26, 25], [23, 6], [68, 5], [65, 25]]);
   H.P(c[2], [[55, 7], [65, 7], [63, 19], [55, 19]]);
@@ -68,6 +70,7 @@ const topHat = (c, band) => H => {
 };
 // white pith helmet with a brass spike
 const sunHelmet = (c, band) => H => {
+  H = H.fit();
   H.cut(23);
   H.B(c[1], [[19, 29], [24, 16], [34, 9], [46, 8], [58, 10], [67, 17], [73, 31], [58, 24], [42, 22], [30, 24]]);
   H.B(c[2], [[44, 9], [57, 11], [65, 17], [50, 14]]);
@@ -78,6 +81,7 @@ const sunHelmet = (c, band) => H => {
 };
 // wide soft felt or straw hat
 const slouch = (c, band) => H => {
+  H = H.fit();
   H.cut(23);
   H.B(c[1], [[27, 24], [28, 10], [38, 5], [45, 9], [53, 5], [62, 11], [63, 24]]);
   H.L(c[0], [[45, 9], [46, 16]], 2);
@@ -88,6 +92,7 @@ const slouch = (c, band) => H => {
 };
 // a knitted cap with a turned-up edge
 const watchCap = c => H => {
+  H = H.fit();
   H.cut(23);
   H.B(c[1], [[24, 27], [25, 14], [38, 7], [55, 8], [68, 15], [70, 30], [46, 22]]);
   H.B(c[2], [[46, 9], [58, 11], [66, 17], [52, 15]]);
@@ -96,6 +101,7 @@ const watchCap = c => H => {
 };
 // naval officer's peaked cap
 const peaked = H => {
+  H = H.fit();
   H.cut(23);
   H.B('#f1ece0', [[21, 18], [30, 8], [52, 6], [70, 14], [66, 22], [46, 18], [28, 22]]);
   H.L('#22304a', [[26, 23], [44, 19], [65, 23]], 6);
@@ -104,6 +110,7 @@ const peaked = H => {
 };
 // a Javanese headcloth: fitted, patterned, knotted behind
 const blangkon = (c, dot) => H => {
+  H = H.fit();
   H.cut(24);
   H.O(c[1], 67, 31, 5, 4);
   H.B(c[1], [[24, 30], [25, 17], [36, 10], [52, 10], [64, 18], [67, 31], [55, 25], [44, 22], [32, 24]]);
@@ -309,7 +316,7 @@ export default {
     skin: 'rosy', jaw: 'gaunt', nose: 'small', hair: AUBURN, moustache: 'big', glasses: '#4c4458', iris: '#2c5080',
     body: B => { coat(['#1c3420', '#3a5a3a', '#5a805a'], '#f4e4c4')(B); tie(B, '#c8463a'); },
     hat: (H, h) => { shaggy(H, h); topHat(['#2c1c14', '#5a4a3a', '#7c6850'], '#22202e')(H); },
-    item: B => { B.L('#4c3020', [[2, 91], [38, 91]], 3); B.P('#2a2a34', [[6, 76], [26, 76], [26, 86], [6, 86]]); B.P('#8c2838', [[24, 68], [35, 68], [35, 86], [24, 86]]); B.L('#2a2a34', [[11, 76], [10, 66]], 5); B.L(GOLD, [[7, 66], [14, 66]], 2); B.L(GOLD, [[6, 80], [26, 80]], 2); for (const x of [11, 21, 31]) { B.O('#48424c', x, 87, 4.2); B.O(GOLD, x, 87, 1.4); } B.O('#e4dcd8', 14, 58, 3); B.O('#fff8ea', 20, 52, 2.5); },
+    item: B => { B.L('#4c3020', [[2, 91], [38, 91]], 3); B.P('#2a2a34', [[6, 76], [26, 76], [26, 86], [6, 86]]); B.P('#8c2838', [[24, 68], [35, 68], [35, 86], [24, 86]]); B.L('#2a2a34', [[11, 76], [10, 66]], 5); B.L(GOLD, [[7, 66], [14, 66]], 2); B.L(GOLD, [[6, 80], [26, 80]], 2); for (const x of [11, 21, 31]) { B.O('#48424c', x, 87, 4.2); B.O(GOLD, x, 87, 1.4); } },
     moods: { 'We also think British wa': 'happy', 'Railways! Telegraph line': 'surprised' }
   },
   'Company Resident': {
@@ -455,7 +462,7 @@ export default {
     skin: 'rosy', jaw: 'long', nose: 'hooked', hair: BROWN, beard: 'full', eyeW: 12, iris: '#2c6c50',
     body: B => { plain(['#7c3418', '#b8582a', '#d87c40'], '#f4e4c4')(B); B.L('#4a4458', [[28, 68], [30, 92]], 5); B.L('#4a4458', [[62, 68], [60, 92]], 5); },
     hat: (H, h) => { shaggy(H, h); slouch(['#2c2014', '#5a4630', '#846c4c'], '#22202e')(H); H.P('#846c4c', [[50, 10], [56, 12], [54, 16]]); for (const [x, y] of [[55, 49], [34, 45]]) H.O('#c46c60', x, y, 2, 1.4); },
-    item: B => { B.L('#8a5434', [[72, 92], [82, 56]], 5); B.L('#8884a0', [[68, 54], [80, 52], [89, 62]], 6, 2); B.P('#9cd8f0', [[8, 76], [13, 70], [21, 70], [26, 76], [17, 88]]); B.P('#e8f8ff', [[13, 76], [17, 70], [21, 76], [17, 86]]); for (const [x, y] of [[6, 68], [28, 68], [17, 63]]) { B.D('#ffffff', x, y - 2, 1, 5); B.D('#ffffff', x - 2, y, 5, 1); } },
+    item: B => { B.L('#8a5434', [[72, 92], [82, 56]], 5); B.L('#8884a0', [[68, 54], [80, 52], [89, 62]], 6, 2); B.P('#9cd8f0', [[8, 76], [13, 70], [21, 70], [26, 76], [17, 88]]); B.P('#e8f8ff', [[13, 76], [17, 70], [21, 76], [17, 86]]); },
     moods: { 'Diamonds! Found in the O': 'surprised', 'The Boers kept us Britis': 'happy', 'Tell me where things bel': 'happy', 'If you find a shiny ston': 'angry' }
   },
   'Cape Merchant': {

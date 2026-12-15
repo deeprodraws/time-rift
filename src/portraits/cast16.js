@@ -164,7 +164,7 @@ export const CAST16 = {
     item: B => { B.P('#7c3424', [[8, 74], [28, 72], [30, 92], [10, 92]]); B.P('#fff4e0', [[12, 76], [26, 75], [27, 90], [13, 90]]); for (const y of [79, 83, 87]) B.L('#8c6c8c', [[14, y], [24, y - 1]]); B.L('#e8f0fc', [[27, 88], [34, 74]], 3, 1); }
   },
   'Dutch Captain': {
-    skin: 'rosy', jaw: 'gaunt', nose: 'long', hair: GINGER, beard: 'goatee', moustache: 'big', lidded: true,
+    skin: 'rosy', jaw: 'gaunt', nose: 'long', hair: GINGER, beard: 'goatee', moustache: 'big', lidded: true, floats: true,
     body: doublet(['#24201c', '#40342c', '#5c4c40']),
     hat: (H, h) => { sleek(H, h); H.B('#1c1424', [[29, 24], [32, 3], [56, 2], [60, 24]]); H.P('#e8701c', [[30, 17], [59, 17], [60, 22], [29, 22]]); H.B('#2c2038', [[14, 27], [30, 21], [58, 21], [76, 27], [58, 29], [44, 27], [28, 30]]); },
     item: (B, H) => { H.L('#6c3c20', [[36, 58], [24, 64], [18, 62]], 3); H.B('#8a5434', [[14, 56], [22, 56], [21, 64], [15, 64]]); H.O('#d0ccdc', 17, 50, 3); H.O('#e8e4f0', 14, 43, 2); }

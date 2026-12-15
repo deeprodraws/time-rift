@@ -41,6 +41,16 @@ Draw ONE character with all six emotions first. The owner says yes before any ot
 
 Each character shows them differently: a proud admiral barely moves, a street child moves a lot. Blink and two mouth frames while talking. Make expressions readable first, subtle second.
 
+## Hard rules (the owner has rejected faces for each of these)
+- The top of the head is never cut flat. No hair and no hat means `bald: true`.
+- Hats: the hat function starts with `H = H.fit();` then `H.cut(23);` (the brim height, 23 to 26). fit makes it wide enough for the whole head and pulls it down, cut removes the hair above it. Draw the crown from about x 25 to 65. Not for bonnets or small skullcaps.
+- No hair poking out above or beside a hat. No pencils or other thin sticks tucked behind ears.
+- Beards use `beard:`. Any other facial hair (sideburns, chops) is drawn with `H.onFace`, running well past the head, so no skin shows outside it.
+- Side hair must not look like headphones or a flap over the ear (the shared `sleek` helper does).
+- Facial hair never covers an eye.
+- Run tools/faces-check.html?chapter=<id> until it says ALL CLEAR.
+- Then look at every face zoomed in: tools/portrait-sheet.html?chapter=<id>&cols=3&from=0&to=9 at window 800x590 with --force-device-scale-factor=2. Small sheets hide these mistakes.
+
 ## Self check before showing anyone
 - Render at game size and at 4x. Readable at game size?
 - Cover the mouth: can you still tell the emotion?

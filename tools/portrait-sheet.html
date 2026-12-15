@@ -14,7 +14,7 @@ const moods = (q.get('moods') || 'neutral').split(',');
 const names = q.get('names') ? q.get('names').split(',') : Object.keys(CAST16).slice(+q.get('from') || 0, +q.get('to') || 99);
 const cells = names.flatMap(n => moods.map(m => [n, m]));
 cells.forEach(([n, m], i) => {
-  const x = (i % 6) * 265, y = Math.floor(i / 6) * 196;
+  const cols = +q.get('cols') || 6, x = (i % cols) * 265, y = Math.floor(i / cols) * 196;
   const cv = document.createElement('canvas'); cv.width = cv.height = SIZE;
   paint(cv.getContext('2d', { willReadFrequently: true }), CAST16[n], m);
   out.strokeStyle = '#8f7fd0'; out.strokeRect(x + 2.5, y + 1.5, 260, 193);   // one box per face, so a name cannot be read with the face above it

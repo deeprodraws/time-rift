@@ -6,6 +6,7 @@ import { poly, oval, curve, stroke } from '../core/anime.js';
 
 export const SIZE = 88;
 export const INK = '#2a1224';
+const HEADROOM = 5;
 
 export const SKINS = {
   deep:  ['#4a2030', '#6a3430', '#8c4a34', '#a8603c', '#c47c4c'],
@@ -55,6 +56,8 @@ function brushes(c, f, k = 1) {   // k < 1: a child
     O: (col, x, y, rx, ry = rx) => { const [px, py] = map([x, y]); oval(ctx, col, px, py, rx, ry); },
     D: (col, x, y, w = 1, h = 1) => { const [px, py] = map([x, y]); ctx.fillStyle = col; ctx.fillRect(Math.round(px), Math.round(py), w, h); },
     // clear everything above a hat's brim, so hair never pokes out round the hat
+    // the brushes for a hat: wide enough for the whole head and pulled down onto it
+    fit: (w = 1.14, n = 3) => set(ctx, p => map([45 + (p[0] - 45) * w, p[1] + n])),
     cut: y => { ctx.save(); ctx.globalCompositeOperation = 'destination-out'; poly(ctx, '#000', [[-30, -40], [118, -40], [118, y], [-30, y]].map(map)); ctx.restore(); }
   });
   return { head: set(c, H), body: set(c, S), on: ctx => set(ctx, H) };
@@ -69,6 +72,8 @@ export function paint(c, spec, mood = 'neutral') {
   // A bald head needs its own crown: the jaw shapes stop flat where hair would start.
   if (spec.bald) jaw = [jaw[0], [jaw[0][0] + 3, 19], [35, 12], [45, 10], [56, 12], [jaw[2][0] - 2, 19], ...jaw.slice(2)].filter(p => p !== jaw[1]);
 
+  c.save();
+  c.translate(0, HEADROOM);   // so tall hats stay in the picture when the head lifts
   if (spec.back) spec.back(H, hair);
   spec.body(k.body);
 
@@ -97,14 +102,26 @@ export function paint(c, spec, mood = 'neutral') {
   if (spec.stubble) { fc.globalCompositeOperation = 'source-atop'; for (let x = 23; x < 68; x += 2) for (let y = 53; y < 66; y += 2) if ((x + y) % 4 === 0 && (y > 56 || x < 33 || x > 54)) F.D(skin[1], x, y); }
   c.drawImage(sheet, 0, 0);
 
+  // Paint that can only land on the face. Facial hair drawn with it reaches the
+  // edge exactly: draw the outer side well past the head.
+  H.onFace = (col, pts) => {
+    const part = document.createElement('canvas');
+    part.width = part.height = SIZE;
+    const pc = part.getContext('2d', { willReadFrequently: true });
+    k.on(pc).P(col, pts);
+    pc.globalCompositeOperation = 'destination-in';
+    pc.drawImage(sheet, 0, 0);
+    c.drawImage(part, 0, 0);
+  };
+
   const beard = spec.beard;
   if (beard === 'full' || beard === 'long' || beard === 'jaw') {
-    // built on this face's own jaw, so no skin shows past it
     const drop = beard === 'long' ? 14 : beard === 'full' ? 5 : 2, thin = beard === 'jaw';
-    const rx = Math.max(...jaw.filter(p => p[1] >= 38 && p[1] <= 46).map(p => p[0]));
-    const chin = jaw.filter(p => p[1] >= 44).map(([x, y]) => [x + (x > 46 ? 1.5 : x < 40 ? -1.5 : 0), y > 55 ? y + drop : y + 1]);
-    const lx = chin[chin.length - 1][0];
-    H.B(hair[1], [[rx + 1, 39], ...chin, [lx, 41], [lx + 3, 50], [thin ? 34 : 36, thin ? 60 : 56], [thin ? 46 : 48, thin ? 63 : 60], [56, thin ? 57 : 54], [rx - 3, 45]]);
+    const inner = thin ? [[58, 46], [56, 57], [46, 63], [34, 60], [31, 50]] : [[58, 46], [56, 54], [48, 60], [36, 56], [32, 49]];
+    H.onFace(hair[1], [[90, 39], [60, 39], ...inner, [27, 45], [-2, 45], [-2, 92], [90, 92]]);
+    // hanging below the chin
+    const chin = jaw.filter(p => p[1] >= 55);
+    H.P(hair[1], [...chin.map(([x, y]) => [x, y + drop]), ...chin.slice().reverse().map(([x, y]) => [x, y - 3])]);
     if (!thin) { H.L(hair[2], [[38, 63], [43, 66 + drop]]); H.L(hair[2], [[49, 62], [46, 65 + drop]]); }
   } else if (beard === 'goatee') {
     H.B(hair[1], [[36, 61], [45, 62], [50, 61], [46, 70], [40, 69]]);
@@ -115,7 +132,8 @@ export function paint(c, spec, mood = 'neutral') {
   mouth(H, f.mouth, skin, spec);
   if (spec.moustache || beard === 'full' || beard === 'long' || beard === 'jaw') {
     const m = f.mouth === 'grin' ? -1 : f.mouth === 'frown' ? 1 : 0, big = spec.moustache === 'big' ? 2 : 0;
-    H.B(hair[1], [[32 - big, 54 + m + big], [37, 51], [41, 52], [46, 50], [52 + big, 53 + m + big], [46, 53], [41, 54], [37, 53]]);
+    const lip = [[32 - big, 54 + m + big], [37, 51], [41, 52], [46, 50], [52 + big, 53 + m + big], [46, 53], [41, 54], [37, 53]];
+    if (big) H.B(hair[1], lip); else H.onFace(hair[1], lip);   // only a big one may stick out past the face
     H.L(hair[2], [[43, 52], [47, 52]]);
   }
 
@@ -144,6 +162,7 @@ export function paint(c, spec, mood = 'neutral') {
   if (spec.hat) spec.hat(H, hair);
   if (spec.item) spec.item(k.body, H);
   if (mood === 'worried') { H.B('#9cd8f0', [[23, 31], [26, 37], [23, 40], [20, 37]]); H.D('#ffffff', 22, 36); }
+  c.restore();
   outline(c);
 }
 
