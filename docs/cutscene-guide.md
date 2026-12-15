@@ -2,7 +2,9 @@
 
 The owner's rule: **nothing is plain**. Every wall, window, roof, cloth, face and ground has detail,
 shading and something moving. Look at chapters 17 to 20 (`src/cutscenes/ch17.js`, `ch20.js`) and the
-chapter 2 city shot (`src/cutscenes/ch2.js` function `city`, people in `ch2city.js`). That is the bar.
+chapter 2 city shot (`src/cutscenes/ch2city.js`, people in `ch2cityfolk.js`). That is the bar.
+Reuse its ideas: `dome` (lit pixel by pixel, true ribs), `masonry` (stone courses and brick bands), `arch` (glowing windows),
+`layer` (one outline round a whole group), `jar`, `banner`, and `paintMerchant` with separately outlined fingers.
 
 ## How a shot works
 - A shot is a function `name(A)` in `src/cutscenes/chN.js`, exported in `export default {...}`, and the
@@ -18,11 +20,18 @@ chapter 2 city shot (`src/cutscenes/ch2.js` function `city`, people in `ch2city.
 ## People: never the generic rig
 - Do NOT use `figure()` from ch1.js or `body.js`. Both look like toys (tube arms and legs).
 - The person the shot is about is a big painted close-up (head and shoulders, about 180 x 200) like
-  `paintMerchant` in `ch2city.js` or `sultan` in `ch20.js`: shaded face, brows, eyes that blink, nose that
+  `paintMerchant` in `ch2cityfolk.js` or `sultan` in `ch20.js`: shaded face, brows, eyes that blink, nose that
   sticks out past the cheek on a three quarter view, hair or beard that follows the head, hat or cap with
   shading, jewellery, costume details, a hand holding something that tells the story. Blink and sway in `tick`.
-- Other people are small costume-specific silhouettes (`trader()` in `ch2city.js`, `walker`, `janissary`):
-  different robe, trim, sash, hat, skin, what they hold. No two the same. One outline round the whole person.
+- Anyone standing in the middle distance is built with the HERO KIT: `part`, `cloth`, `leg`, `torso`, `arm`, `face`,
+  `neck`, `rim` from `src/cutscenes/heroes.js` (see `src/cutscenes/folk.js` for three finished examples). That gives
+  a person four heads tall with a real face (eye, nose, mouth, ear), bent arms, hands, legs and boots, and cloth that
+  moves. Each person gets their own costume, hair, hat and thing in hand. Bake 8 frames (phase = frame / 8 * 2PI) and
+  step them in `tick` so the cloth moves. Draw at full size (96 x 120, feet at y 113), never scaled.
+- Do NOT use or copy `trader()` (armless pegs, they looked like chess pieces). It is being removed.
+- Only people far away (under about 30 pixels tall) may be simple silhouettes, and they still need legs, a
+  head with hair or hat, two tones of cloth and a walk. Good model: `walker` in `ch17.js`.
+- The text box covers everything below y 228. Faces, hands and the thing that tells the story must be above it.
 - The four heroes use `heroParty` / `hero()` from `kit.js` and `heroes.js`.
 - Crowds: dozens of small distinct walkers with colour variety, not copies.
 
