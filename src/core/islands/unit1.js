@@ -98,7 +98,11 @@ export default function unit1() {
       ['barrel', 10, 14, 278, 128, k => k.barrel(1, 1), [274, 121, 8, 7]],
       ['sign', 14, 20, 178, 402, k => k.sign(1, 1), [175, 397, 8, 5]]
     ],
-    signs: [{ x: 178, y: 404, name: 'Signpost', lines: ['UNIT 1: THE GLOBAL TAPESTRY', 'Song China in the west, Dar al-Islam in the east. Follow the path: chapters 1, 2 and 3.', 'The purple gate takes you back to Rift Island.'] }],
+    signs: [{ x: 178, y: 404, name: 'Signpost', lines: ['UNIT 1: THE GLOBAL TAPESTRY', 'Song China in the west, Dar al-Islam in the east. Follow the path: chapters 1, 2 and 3.', 'The purple gate takes you back to Rift Island.'] },
+      { x: 488, y: 224, name: 'Great Mosque', lines: ['Muslims gather to pray at a mosque.', 'Under the Islamic caliphates, mosques and palaces grew larger and more ornate.'], plaque: true },
+      { x: 468, y: 332, name: 'Mongol Felt Tent', lines: ['Mongols moved with the seasons and hauled their tents on wagons pulled by oxen.', 'Movable homes made them a very mobile society.'], plaque: true },
+      { x: 262, y: 124, name: 'Chinese Junk', lines: ['Junks used magnetic compasses, watertight compartments and sternpost rudders.', 'This let them sail the open sea.'], plaque: true }
+    ],
     lights: [{ x: 30 * TILE + 8, y: 12 * TILE, r: 60, col: [255, 210, 140], a: 0.6 }, { x: 9 * TILE + 8, y: 9 * TILE, r: 48, col: [255, 150, 90], a: 0.5 }, { x: 8 * TILE + 8, y: 14 * TILE, r: 30, col: [255, 190, 110], a: 0.8 }],
     weather: 'petals',
     people: [

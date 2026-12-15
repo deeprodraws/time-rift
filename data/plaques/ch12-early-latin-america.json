@@ -1,0 +1,28 @@
+{
+  "cuzco": [
+    {"at": [18, 10], "name": "Spanish Church", "text": ["The church was a pillar of Spanish rule in the Americas.", "Native communities were often forced to send workers to build churches and roads."]},
+    {"at": [9, 12], "name": "House on Inca Stonework", "text": ["Spaniards built on top of Inca Cuzco. The captain Mancio Serra raised his fine home on an old Inca stone foundation."]},
+    {"at": [33, 22], "name": "Inca Stone Wall", "text": ["The Incas were masters of architecture, public buildings and roads.", "Cuzco was their capital until it fell to Francisco Pizarro's Spaniards in 1533."]}
+  ],
+  "mexico": [
+    {"at": [31, 11], "name": "Ruined Aztec Temple", "text": ["A great temple on a huge pyramid stood at the heart of Tenochtitlan, the Aztec capital.", "The Spaniards under Cortes conquered the city."]},
+    {"at": [24, 10], "name": "New City Rising", "text": ["Mexico City, the capital of New Spain, was built right on top of the ruins of Tenochtitlan."]},
+    {"at": [16, 10], "name": "Spanish Church", "text": ["Spaniards laid out their cities with a major church in the central plaza.", "Spreading Christianity was one of the goals of the conquest."]},
+    {"at": [8, 13], "name": "Canals and Canoes", "text": ["Tenochtitlan stood on an island in a large lake.", "Canoes crossed the lake all the time and entered the city through a maze of canals."]}
+  ],
+  "havana": [
+    {"at": [31, 15], "name": "Harbor Fortress", "text": ["Havana was a heavily fortified port. It sheltered the treasure ships and guarded Spain's lifeline to the Americas."]},
+    {"at": [16, 15], "name": "Treasure Galleon", "text": ["Galleons were large, heavily armed ships that carried the king's silver.", "Fleets met at Havana, then sailed home together to fend off pirates and rivals."]}
+  ],
+  "spain": [
+    {"at": [6, 9], "name": "Board of Trade", "text": ["The Board of Trade in Seville controlled all trade with America.", "It registered ships and passengers, kept charts and collected taxes."]},
+    {"at": [31, 10], "name": "Debate Hall at Valladolid", "text": ["In 1550 the king called a commission here to debate the treatment of Indians.", "Las Casas defended them against Sepulveda, who said they were born to serve."]},
+    {"at": [12, 19], "name": "Spanish Galleon", "text": ["Only Spaniards were allowed to trade with Spanish America.", "Big armed galleons carried American silver back across the Atlantic."]}
+  ],
+  "brazil": [
+    {"at": [28, 7], "name": "Church Built with Gold", "text": ["Gold was struck in Minas Gerais in 1695 and set off a great rush.", "Local wealth from the mines paid for churches, which gave work to artists."]},
+    {"at": [31, 16], "name": "Coastal Mission Church", "text": ["Missionaries, above all the Jesuits, were very important in Brazil.", "Their ranches and sugar mills paid for churches and schools."]},
+    {"at": [12, 20], "name": "Sugar Mill", "text": ["Brazil became the world's greatest sugar producer in the 1600s.", "The plantations depended more and more on enslaved Africans."]},
+    {"at": [40, 23], "name": "Stacked Dyewood", "text": ["Dyewood trees were at first almost the only thing in Brazil that interested Europeans.", "The crown let merchants cut and sell the wood."]}
+  ]
+}

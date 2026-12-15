@@ -1,0 +1,22 @@
+{
+  "tenoch": [
+    {"at": [26, 4], "name": "Market Judges' Platform", "text": ["Aztec markets were closely watched by inspectors and special judges.", "The state also controlled how many goods were used and shared out."]},
+    {"at": [50, 21], "name": "Causeway", "text": ["Tenochtitlan stood on an island in a lake. Raised roads called causeways linked it to the shores."]}
+  ],
+  "gardens": [
+    {"at": [18, 20], "name": "Chinampas", "text": ["Farmers heaped mud and weeds into cane frames rooted to the lake floor, making floating gardens.", "Willow trees held the soil. They could grow four corn crops a year."]}
+  ],
+  "tula": [
+    {"at": [8, 13], "name": "Toltec Carved Wall", "text": ["The Toltecs ruled an empire from Tula with a strongly warlike culture.", "The Aztecs later remembered them as the givers of civilization."]}
+  ],
+  "cuzco": [
+    {"at": [38, 20], "name": "Huaca", "text": ["A huaca is a holy shrine. It could be a stone, mountain, river, cave, tomb or temple.", "People prayed and made offerings there."]},
+    {"at": [18, 12], "name": "Royal Mummy", "text": ["Dead Inca rulers were mummified, shown at festivals, offered food and asked for advice.", "Their families kept their lands, so each new ruler had to conquer more."]},
+    {"at": [4, 5], "name": "Farming Terraces", "text": ["The Incas cut flat steps into the steep Andes and watered them with clever irrigation.", "This let them farm mountain slopes."]}
+  ],
+  "road": [
+    {"at": [26, 12], "name": "Rope Suspension Bridge", "text": ["The Incas had about 2,500 miles of roads. Rope bridges carried them over gorges and rivers.", "The roads moved armies and tied the empire together."]},
+    {"at": [42, 5], "name": "Fitted Stone Wall", "text": ["Inca builders cut huge stones so exactly that they fit together without mortar."]},
+    {"at": [12, 9], "name": "Farming Terraces", "text": ["Terraces turned steep mountainsides into farmland, watered by irrigation.", "They were one of the great Inca achievements."]}
+  ]
+}

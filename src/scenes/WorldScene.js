@@ -27,6 +27,7 @@ import { music } from '../core/music.js';
 import { makePerson } from '../core/people.js';
 import { isEcho, hover } from '../core/ghost.js';
 import { updateDoors } from '../core/doors.js';
+import { updatePlaques, readPlaque, nearPlaque } from '../core/plaques.js';
 import { Guide } from '../core/guide.js';
 import { dirOf, heroFrame, sheetFor, DIR_SOUTH } from '../core/heroanim.js';
 import { goHome } from '../core/launch.js';
@@ -557,7 +558,9 @@ export default class WorldScene extends Phaser.Scene {
   interact() {
     if (this.busy()) return;
     const npc = this.npcs.find(n => this.near(n, 24));
-    if (npc) this.talk(npc);
+    if (npc) { this.talk(npc); return; }
+    const plaque = nearPlaque(this);
+    if (plaque) readPlaque(this, plaque);
   }
 
   talk(npc) {
@@ -849,6 +852,7 @@ export default class WorldScene extends Phaser.Scene {
     for (const n of this.npcs) n.mark.setPosition(n.x, n.y - 34 + Math.sin(time / 220) * 1.5);
 
     if (this.code && this.code.update) this.code.update(this, time, dt);
+    updatePlaques(this, true);   // in place at once, even while someone is talking
     if (this.busy() || time - (this.closedOverlayAt || 0) < 200) return;
     const step = SPEED * (this.speedMul || 1) * dt / 1000;
 
@@ -957,6 +961,7 @@ export default class WorldScene extends Phaser.Scene {
     const talkTo = this.npcs.find(n => this.near(n, 24));
     this.hint.setText(talkTo ? `SPACE: talk to ${talkTo.def.name}` : 'Goal: ' + this.goalText);
     updateDoors(this);
+    updatePlaques(this, talkTo);
     this.moveCamera();
     this.guide.update(time);
   }

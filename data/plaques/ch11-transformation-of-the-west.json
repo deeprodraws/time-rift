@@ -1,0 +1,11 @@
+{
+  "florence": [
+    {"at": [20, 9], "name": "Marble Statue", "text": ["Michelangelo and other Renaissance artists used the styles of ancient Greece and Rome.", "They showed the human body in a realistic way."]}
+  ],
+  "france": [
+    {"at": [33, 22], "name": "Entertainment Stage", "text": ["Paid entertainers became a bigger part of popular free time.", "Circuses began in France in the 1670s and drew crowds who came to watch."]}
+  ],
+  "yorkshire": [
+    {"at": [12, 13], "name": "Hand Loom", "text": ["Rural families wove cloth at home for merchants who supplied materials and paid them.", "John Kay's flying shuttle of 1733 let one weaver work faster."]}
+  ]
+}

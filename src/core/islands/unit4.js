@@ -302,7 +302,12 @@ export default function unit4() {
     ],
     signs: [
       { x: 288, y: 380, name: 'Signpost', lines: ['UNIT 4: TRANSOCEANIC INTERCONNECTIONS', 'Europe in the east, the Americas in the west, the sea between. Chapters 10, 11 and 12.', 'The purple circle takes you back to Rift Island.'] },
-      { x: 420, y: 164, name: 'Church door', lines: ['A PAPER IS NAILED TO THE DOOR', 'In 1517 the German monk Martin Luther wrote 95 theses. They began the Reformation.', 'He objected to indulgences, grants of salvation sold for money.'] }
+      { x: 420, y: 164, name: 'Church door', lines: ['A PAPER IS NAILED TO THE DOOR', 'In 1517 the German monk Martin Luther wrote 95 theses. They began the Reformation.', 'He objected to indulgences, grants of salvation sold for money.'] },
+      { x: 108, y: 174, name: 'Silver Mountain of Potosi', lines: ['Potosi, in today\'s Bolivia, held an enormous vein of silver.', 'Spain forced Native workers into the mines with the mita labor draft.'], plaque: true },
+      { x: 62, y: 262, name: 'Mission Church', lines: ['Catholic missionaries built churches and schools in the Americas.', 'In Brazil, the Jesuits ran missions where thousands of Native Americans lived.'], plaque: true },
+      { x: 134, y: 358, name: 'Sugar Mill', lines: ['Sugar reached the Caribbean in 1493. Brazil later became the biggest producer.', 'Sugar plantations ran on the labor of enslaved people.'], plaque: true },
+      { x: 184, y: 240, name: 'Silver Galleon', lines: ['Large, heavily armed galleons carried the Spanish crown\'s silver.', 'They sailed in convoys to guard against pirates and enemies.'], plaque: true },
+      { x: 486, y: 236, name: 'Observatory', lines: ['Galileo used improved telescopes to study the skies.', 'The Catholic church condemned him for his new ideas.'], plaque: true }
     ],
     lights: [{ x: 420, y: 150, r: 44, col: [200, 180, 255], a: 0.5 }, { x: 118, y: 140, r: 56, col: [255, 180, 110], a: 0.6 }],
     glows: [[414, 300, 0xffe0a0, 0.8, 0.25], [272, 240, 0x7fb8ff, 1.4, 0.16]],

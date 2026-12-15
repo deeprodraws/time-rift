@@ -1,0 +1,19 @@
+{
+  "genoa": [
+    {"at": [29, 19], "name": "Genoese Galley", "text": ["Galleys used oars and sat low in the water. They suited the Mediterranean.", "To push far into the Atlantic, Europeans needed better ships."]}
+  ],
+  "florence": [
+    {"at": [14, 10], "name": "Brunelleschi's Great Dome", "text": ["Brunelleschi solved how to raise the cathedral's huge dome without building wooden supports first.", "He used a skeleton of strong ribs."]},
+    {"at": [19, 17], "name": "Marble Statue", "text": ["Renaissance artists made statues that looked vivid and real.", "They copied the styles of ancient Greece and Rome and celebrated human beings."]},
+    {"at": [34, 23], "name": "Painting of Dante", "text": ["Dante wrote the Divine Comedy. This painting was designed for the cathedral in 1465.", "It mixes religious ideas with the new Renaissance spirit."]}
+  ],
+  "portugal": [
+    {"at": [7, 13], "name": "Portuguese Caravel", "text": ["New mixes of sails let ships like the caravel use winds from different directions.", "Better ships helped Portugal explore far down the coast of Africa."]},
+    {"at": [15, 11], "name": "Astrolabe", "text": ["Sailors used it to find their latitude, how far north or south they were, by the stars.", "Europeans learned of it through Arab and Chinese contacts."]},
+    {"at": [17, 23], "name": "Shipyard", "text": ["Portugal worked on ships that could cross open ocean.", "Stronger hulls could also carry heavy guns."]}
+  ],
+  "hawaii": [
+    {"at": [34, 23], "name": "Sacred Stone Platform", "text": ["Hawaii had a strict caste system with priests and nobles on top.", "They kept many lands for their own use. Commoners were barred from some activities."]},
+    {"at": [25, 23], "name": "Great Canoe", "text": ["Polynesians reached Hawaii before the 600s in great war canoes.", "The canoes carried everything needed to settle, even pigs."]}
+  ]
+}

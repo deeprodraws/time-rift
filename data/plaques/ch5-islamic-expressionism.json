@@ -1,0 +1,23 @@
+{
+  "mocha": [
+    {"at": [7, 13], "name": "Coffee Grove", "text": ["The coffee plant came from Ethiopia, across the Red Sea. One story says a Sufi mystic brought it to the port of Mocha.", "From there coffee spread through the Arab world. Europeans learned of it later."]}
+  ],
+  "baghdad": [
+    {"at": [25, 11], "name": "Caliph's Palace", "text": ["Abbasid caliphs spent heavily on palaces, mosques and court life.", "The costs fell on the peasants, who paid higher and higher taxes."]}
+  ],
+  "fields": [
+    {"at": [7, 6], "name": "Water Wheel", "text": ["This wheel lifts river water into canals. Irrigation had fed the Tigris and Euphrates valley for centuries.", "Late Abbasid disorder let many of these works fall apart."]},
+    {"at": [34, 20], "name": "Abandoned Farmhouse", "text": ["Heavy taxes and looting by officials led to whole villages being wrecked or left empty.", "Many peasants fled."]}
+  ],
+  "scholars": [
+    {"at": [20, 10], "name": "Hospital", "text": ["Muslim cities had some of the best hospitals in the world.", "Doctors and pharmacists had to study and pass a formal exam before they could practice."]}
+  ],
+  "delhi": [
+    {"at": [23, 13], "name": "Gate of the Delhi Fort", "text": ["Turkish armies from Afghanistan conquered the Ganges plains and set up a Muslim sultanate at Delhi.", "It reached from Sind to Bengal."]}
+  ],
+  "sea": [
+    {"at": [31, 31], "name": "Great Mosque of Demak", "text": ["Demak was a strong trading state on north Java. Islam spread from it to other ports.", "Its Great Mosque was the first in the region."]},
+    {"at": [43, 31], "name": "Shadow Puppet Screen", "text": ["Javanese shadow plays tell Indian epics from long before Islam.", "They stayed popular after people became Muslim. Old and new beliefs blended."]},
+    {"at": [52, 29], "name": "Split Temple Gate", "text": ["Before Islam, Hindu and Buddhist rulers held much of this region.", "In places such as central Java, Islam spread only slowly."]}
+  ]
+}

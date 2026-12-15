@@ -1,0 +1,32 @@
+{
+  "hidalgo": [
+    {"at": [20, 13], "name": "Father Hidalgo's Church", "text": ["Father Miguel de Hidalgo, a priest, began a revolt against Spain in 1810.", "American Indians and mestizos joined him. He was captured and executed."]}
+  ],
+  "andes": [
+    {"at": [20, 11], "name": "The Andes Mountains", "text": ["San Martin led his revolutionary army across these mountains.", "The crossing helped free Chile from Spanish rule."]},
+    {"at": [25, 19], "name": "Army Cannon", "text": ["San Martin once served in the Spanish army.", "Then he led the fight for independence in southern South America."]},
+    {"at": [22, 20], "name": "Banner of Independence", "text": ["Buenos Aires moved toward self-rule in 1810.", "From this region the struggle for independence spread to neighboring lands."]}
+  ],
+  "mexico": [
+    {"at": [8, 10], "name": "Government Palace", "text": ["Benito Juarez, an Indian who had been a state governor, led Mexico's liberals.", "French invasion toppled his government, but he won it back."]},
+    {"at": [29, 8], "name": "Bell on the Hill of Bells", "text": ["This hill outside Queretaro is where the story of Maximilian ended in 1867."]},
+    {"at": [37, 8], "name": "Wall on the Hill of Bells", "text": ["Maximilian, an Austrian made emperor with French help, faced a firing squad here in 1867.", "Juarez would not spare him."]}
+  ],
+  "buenosaires": [
+    {"at": [20, 7], "name": "Customs House", "text": ["Buenos Aires and its merchants dominated the Rio de la Plata region.", "Trade through the port made it a booming city."]},
+    {"at": [7, 21], "name": "Immigrant Ship", "text": ["Ships brought a flood of European immigrants to Argentina.", "They supplied labor for its fast growing economy."]},
+    {"at": [31, 21], "name": "Refrigerated Steamship", "text": ["Refrigerated ships let fresh beef go straight to Europe.", "Beef, wool and wheat drove Argentina's boom."]},
+    {"at": [37, 20], "name": "Cattle Pen", "text": ["Cattle ranching on the grassy plains, the pampas, made ranchers powerful.", "Hides and beef were key exports."]}
+  ],
+  "rio": [
+    {"at": [12, 24], "name": "Palace of the Emperor", "text": ["Dom Pedro II ruled Brazil as a calm, modernizing emperor.", "Brazil was a monarchy while its neighbors were republics."]},
+    {"at": [23, 26], "name": "Coffee Bushes", "text": ["Coffee became Brazil's main export, 60 percent of it by 1880.", "More coffee meant more slavery."]},
+    {"at": [33, 27], "name": "Coffee Estate House", "text": ["Coffee estates were called fazendas. Enslaved people did much of the work until Brazil ended slavery in 1888."]},
+    {"at": [37, 9], "name": "Steamship", "text": ["Coffee went by ship to markets abroad.", "Demand from Europe's economy powered Brazil's growth after 1850."]}
+  ],
+  "panama": [
+    {"at": [9, 8], "name": "Canal Office", "text": ["The United States backed Panama's split from Colombia in 1903.", "In return it gained special rights to build and control a canal."]},
+    {"at": [30, 9], "name": "Steam Shovel", "text": ["Digging the canal was a huge engineering feat.", "Work went on between 1881 and 1914."]},
+    {"at": [14, 15], "name": "Ship on the Panama Canal", "text": ["The canal opened in 1914.", "It linked the Atlantic and Pacific and cut a great deal of time off ocean trade."]}
+  ]
+}

@@ -110,7 +110,14 @@ export default function unit2() {
       ['bench', 20, 10, 468, 172, k => k.bench(1, 1), [459, 165, 18, 7]],
       ['sign', 14, 20, 444, 174, k => k.sign(1, 1), [441, 169, 8, 5]]
     ],
-    signs: [{ x: 444, y: 176, name: 'Signpost', lines: ['UNIT 2: NETWORKS OF EXCHANGE', 'The Silk Road crosses the sand and the Indian Ocean laps the south. Chapters 4, 5 and 6, and Feudal Japan.', 'The purple gate takes you back to Rift Island.'] }],
+    signs: [{ x: 444, y: 176, name: 'Signpost', lines: ['UNIT 2: NETWORKS OF EXCHANGE', 'The Silk Road crosses the sand and the Indian Ocean laps the south. Chapters 4, 5 and 6, and Feudal Japan.', 'The purple gate takes you back to Rift Island.'] },
+      { x: 478, y: 158, name: 'Chinese City Gate', lines: ['Kubilai Khan built a Chinese-style imperial city and adopted Chinese rituals.', 'Muslim architects designed and supervised the work.'], plaque: true },
+      { x: 70, y: 236, name: 'Stone Castle', lines: ['Castles guarded the lands of Europe\'s feudal lords.', 'Christian rulers also borrowed Muslim ideas about how to build strong defenses.'], plaque: true },
+      { x: 320, y: 236, name: 'Great Mosque', lines: ['Mosques were central buildings in Muslim cities.', 'Islam spread along trade routes, carried by merchants and Sufi holy men.'], plaque: true },
+      { x: 506, y: 306, name: 'Torii Gate', lines: ['Gates like this mark places of Shinto, Japan\'s early religion.', 'Shinto honors gods and nature. Japan kept it alongside Buddhism.'], plaque: true },
+      { x: 408, y: 274, name: 'Pack Camel', lines: ['Camel caravans carried trade across deserts, including the Sahara.', 'Goods and ideas moved with them.'], plaque: true },
+      { x: 312, y: 400, name: 'Trading Ship', lines: ['Merchants sailed the Indian Ocean using the monsoon winds.', 'The winds change direction with the seasons, so sailors timed their trips.'], plaque: true }
+    ],
     lights: [{ x: 17 * TILE + 8, y: 13 * TILE, r: 60, col: [180, 220, 255], a: 0.6 }],
     weather: 'leaves',
     smoke: [[528, 92]],

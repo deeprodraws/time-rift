@@ -374,7 +374,15 @@ export default function unit7() {
     ],
     signs: [
       { x: 330, y: 328, name: 'Signpost', lines: ['UNIT 7: GLOBAL CONFLICT', 'Liberators to the west, old empires to the north, tsars and black ships to the east. Chapters 19, 20 and 21.', 'The purple circle takes you back to Rift Island.'] },
-      { x: 130, y: 318, name: 'Canal marker', lines: ['The Panama Canal joins the Atlantic and Pacific.', 'It opened in 1914.'] }
+      { x: 130, y: 318, name: 'Canal marker', lines: ['The Panama Canal joins the Atlantic and Pacific.', 'It opened in 1914.'] },
+      { x: 272, y: 92, name: 'Pyramids', plaque: true, lines: ["These belong to the age of Egypt's ancient pharaohs.", "Napoleon beat Egypt's Mamluk rulers in a famous battle fought near the pyramids."] },
+      { x: 204, y: 164, name: 'Cracked Ottoman Dome', plaque: true, lines: ['In the 1800s the Ottoman Empire grew weaker and lost land.', 'Reformers worked hard to save it.'] },
+      { x: 340, y: 164, name: 'Leaning Pagoda', plaque: true, lines: ['Its tilted crown is like the Qing dynasty in China.', 'Rebellion and foreign attacks badly weakened the Qing in the 1800s.'] },
+      { x: 40, y: 260, name: 'Statue of a Liberator', plaque: true, lines: ['Leaders such as Simon Bolivar and San Martin led armies that won independence from Spain in the early 1800s.'] },
+      { x: 412, y: 216, name: 'Russian Church', plaque: true, lines: ['Onion domes are typical of Russian churches.', 'The style mixes Russian building tradition with ideas from Italian architects.'] },
+      { x: 488, y: 260, name: 'Trans-Siberian Train', plaque: true, lines: ['The trans-Siberian railroad linked European Russia with the Pacific.', 'It opened Siberia and drew Russia deeper into Asia.'] },
+      { x: 412, y: 376, name: "Perry's Black Ship", plaque: true, lines: ['In 1853 Commodore Matthew Perry brought American ships to Japan.', 'He threatened bombardment to force the country to allow trade.'] },
+      { x: 368, y: 364, name: 'Torii Gate', plaque: true, lines: ['Shinto was the early religion of Japan. A torii gate like this marks the way into a sacred Shinto place.'] }
     ],
     lights: [{ x: 272, y: 172, r: 50, col: [255, 200, 110], a: 0.6 }],
     people: [

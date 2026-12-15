@@ -1,0 +1,17 @@
+{
+  "harbor": [
+    {"at": [19, 19], "name": "Portuguese Caravel", "text": ["New mixes of sails let the caravel use winds from different directions.", "With the compass and better maps, it helped Europeans cross oceans."]}
+  ],
+  "hispaniola": [
+    {"at": [22, 21], "name": "Spanish Flag", "text": ["Spain planted a colony on Hispaniola in 1493, a year after Columbus first arrived.", "It became the testing ground for how Spain would rule the Americas."]}
+  ],
+  "potosi": [
+    {"at": [20, 7], "name": "Silver Mine of Potosi", "text": ["Potosi, in today's Bolivia, held an enormous vein of silver.", "Spain forced Native workers into the mines with the mita, a labor draft taken from the Inca."]},
+    {"at": [16, 10], "name": "Silver Ore", "text": ["Miners used mercury to pull silver out of the rock.", "American silver paid for Spain's armies and for Asian goods like Chinese silk."]}
+  ],
+  "macao": [
+    {"at": [15, 20], "name": "Chinese Junk", "text": ["The Ming stopped their great ocean fleets in 1433.", "Chinese goods such as silk and porcelain still drew traders from around the world."]},
+    {"at": [26, 20], "name": "Dutch Ship", "text": ["The Dutch built a trading empire in Asia with forts, trading posts and warships.", "They had more ships, and better armed ones, than the Portuguese."]},
+    {"at": [38, 12], "name": "Chinese Porcelain", "text": ["Europeans wanted fine Chinese porcelain so much that they still call it china.", "They paid for much of it with silver from the Americas."]}
+  ]
+}

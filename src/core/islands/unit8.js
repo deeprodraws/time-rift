@@ -252,7 +252,12 @@ export default function unit8() {
     ],
     signs: [
       { x: 226, y: 302, name: 'Signpost', lines: ['UNIT 8: COLD WAR AND DECOLONIZATION', 'So far one chapter waits here: chapter 22, the First World War and what it shook loose.', 'The purple circle takes you back to Rift Island.'] },
-      { x: 430, y: 212, name: 'Notice', lines: ['This part of the island is not ready yet.', 'Chapters 23 and 24 are still being built.'] }
+      { x: 430, y: 212, name: 'Notice', lines: ['This part of the island is not ready yet.', 'Chapters 23 and 24 are still being built.'] },
+      { x: 184, y: 140, name: 'Peace Conference Hall', plaque: true, lines: ['In 1919 the winners met near Paris to make peace. The treaty created the League of Nations.', 'The United States never joined it.'] },
+      { x: 316, y: 164, name: 'Colonies Rise', plaque: true, lines: ['Colonial peoples gave soldiers and labor to the war.', 'Afterward protest grew, as with Gandhi in India and the 1919 revolt in Egypt.'] },
+      { x: 100, y: 236, name: 'Field Gun', plaque: true, lines: ['Artillery and machine guns were so deadly that armies dug into trenches to survive.'] },
+      { x: 160, y: 232, name: 'Trenches', plaque: true, lines: ['Miles of trenches ran across France. Neither side could break through.', 'Huge numbers died to gain small pieces of land.'] },
+      { x: 360, y: 304, name: 'War Graves', plaque: true, lines: ['About 10 million soldiers are known to have died in the First World War, and about 20 million were wounded.'] }
     ],
     lights: [{ x: 248, y: 200, r: 50, col: [190, 170, 255], a: 0.5 }],
     people: [

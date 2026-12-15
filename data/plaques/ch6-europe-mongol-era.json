@@ -1,0 +1,11 @@
+{
+  "england": [
+    {"at": [34, 6], "name": "Saint's Shrine", "text": ["Christians visited shrines of the saints. Godric, a rich English trader of the 1100s, went more and more often.", "He later gave his goods to the poor and became a hermit."]}
+  ],
+  "constantinople": [
+    {"at": [30, 7], "name": "Byzantine Mosaic", "text": ["Byzantine artists made dazzling mosaics and icons, which are pictures of holy figures.", "Russia took up this style of icon painting."]}
+  ],
+  "france": [
+    {"at": [12, 10], "name": "Gothic Cathedral Supports", "text": ["Gothic churches used pointed arches and flying buttresses, which are supports outside the main walls.", "France built 80 new cathedrals from 1180 to 1270."]}
+  ]
+}

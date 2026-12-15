@@ -34,6 +34,7 @@ import { LEARN } from '../../minigames/learn/ch3.js';
 import { dirOf, heroFrame, sheetFor, DIR_SOUTH } from '../../core/heroanim.js';
 import { PEOPLE } from '../../core/people.js';
 import { updateDoors } from '../../core/doors.js';
+import { updatePlaques, readPlaque, nearPlaque } from '../../core/plaques.js';
 import { CH3_TILES, CH3_PEOPLE, paintCh3Map, makeCh3Sprites } from './art.js';
 
 // Added before the game boots, so the boot scene paints these people with everyone else.
@@ -294,7 +295,9 @@ export default class Ch3World extends WorldScene {
   interact() {
     if (this.busy()) return;
     const npc = this.npcs.find(n => this.visible(n) && this.near(n, this.mounted ? 30 : 24));
-    if (npc) this.talk(npc);
+    if (npc) { this.talk(npc); return; }
+    const plaque = nearPlaque(this);
+    if (plaque) readPlaque(this, plaque);
   }
 
   talk(npc) {
@@ -521,6 +524,7 @@ export default class Ch3World extends WorldScene {
     }
     this.updateHud(dt);
 
+    updatePlaques(this, true);   // in place at once, even while someone is talking
     if (this.busy() || time - (this.closedOverlayAt || 0) < 200) { this.place(false, dt); return; }
 
     // ---- you ----
@@ -724,6 +728,7 @@ export default class Ch3World extends WorldScene {
     this.hint.setText(talkTo ? `SPACE: talk to ${talkTo.def.name}` : 'Goal: ' + this.goalText);
     this.updateGoalArrow(time);
     updateDoors(this);
+    updatePlaques(this, talkTo);
     this.moveCamera();
   }
 

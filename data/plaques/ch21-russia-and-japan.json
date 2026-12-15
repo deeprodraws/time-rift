@@ -1,0 +1,26 @@
+{
+  "crimea": [
+    {"at": [10, 20], "name": "Coastal Gun Battery", "text": ["In the Crimean War, 1854 to 1856, Russia fought the Ottomans, Britain and France.", "It lost on its own soil."]},
+    {"at": [34, 21], "name": "Enemy Warship", "text": ["Britain and France had industrial technology that Russia could not match.", "The defeat pushed Tsar Alexander II to begin reforms."]}
+  ],
+  "village": [
+    {"at": [36, 9], "name": "Noble's Manor House", "text": ["Nobles owned big estates worked by serfs.", "Alexander II freed the serfs in 1861, but the reform left many peasants unsatisfied."]},
+    {"at": [19, 9], "name": "Zemstvo Hall", "text": ["Zemstvos were local councils set up in the 1860s. They handled roads and schools but had no say in national policy."]}
+  ],
+  "petersburg": [
+    {"at": [7, 9], "name": "Factory", "text": ["Russia industrialized late, with heavy help from the government.", "Factory workers, many of them women, faced low pay and harsh fines."]},
+    {"at": [31, 9], "name": "The Duma", "text": ["The Duma was a national parliament created after the Revolution of 1905.", "Tsar Nicholas II stripped its power until it was hollow."]},
+    {"at": [34, 21], "name": "Railway Station", "text": ["The trans-Siberian railroad linked European Russia with the Pacific.", "It opened Siberia to development and drew Russia deeper into Asia."]}
+  ],
+  "edo": [
+    {"at": [20, 9], "name": "Shogun's Office", "text": ["The Tokugawa shogunate ruled Japan and kept it mostly closed.", "Faced with stronger Western navies, its officials saw no choice but to open up."]},
+    {"at": [8, 12], "name": "School", "text": ["Commoner schools called terakoya taught reading and writing.", "About 40 percent of Japanese men could read, which was very high for the time."]},
+    {"at": [10, 19], "name": "Perry's Warship", "text": ["In 1853 Commodore Matthew Perry brought American ships into Edo Bay.", "He threatened bombardment to force Japan to allow trade."]}
+  ],
+  "tokyo": [
+    {"at": [20, 9], "name": "The Diet", "text": ["The constitution of 1889 created this Japanese parliament.", "It could pass laws and budgets and give advice, but it did not control the government."]},
+    {"at": [6, 9], "name": "Ministry of Industry", "text": ["Set up in 1870, this ministry guided Japan's economic policy and ran some industries itself."]},
+    {"at": [9, 19], "name": "Silk Factory", "text": ["Silk exports helped pay for the machines Japan bought abroad.", "Much of the work was done by poorly paid women."]},
+    {"at": [36, 17], "name": "Steam Railway", "text": ["The government built railroads across Japan. Along with fast steamships, they linked the country and helped industry grow."]}
+  ]
+}

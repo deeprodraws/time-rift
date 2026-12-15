@@ -21,6 +21,7 @@ import { dirOf, heroFrame, sheetFor, DIR_SOUTH } from '../core/heroanim.js';
 import { sfx } from '../core/sfx.js';
 import { clamp, rand, pick } from '../core/util.js';
 import { loadChapter } from '../data/chapters.js';
+import { plaqueSprite } from '../core/plaques.js';
 import { startChapter, HAS_ARENA } from '../core/launch.js';
 import { SKY_PAD, portalBox, onIsland, paintIsland, freeIsland, makeHubCritters } from '../core/islandart.js';
 import { ISLANDS, UNITS, UNIT_ISLANDS, chapNo, unitOf } from '../core/islands.js';
@@ -155,6 +156,11 @@ class IslandScene extends Phaser.Scene {
       return { def, img, sh, x: def.x, y: def.y, home: { x: def.x, y: def.y }, said: 0, wait: rand(500, 2500), goal: null, t: 0 };
     });
     this.signs = this.def.signs;   // things you can read
+    this.signs.filter(s => s.plaque).forEach(s => plaqueSprite(this, s.x, s.y, () => {
+      if (this.overlay || this.dialog.active) return;
+      sfx.play('talk');
+      this.dialog.say(s.lines.map(text => ({ name: s.name, text })));
+    }));
 
     // You: in front of the portal you came back from, or at the start.
     const back = this.portals.find(pt => pt.id === this.data0.from);
@@ -550,7 +556,7 @@ class IslandScene extends Phaser.Scene {
     const npc = this.npcs.find(n => this.near(n, 24));
     const sign = !npc && this.signs.find(s => this.near(s, 20));
     const gate = this.portals.find(pt => Math.abs(this.px - pt.cx) < 26 && this.py > pt.base - 16 && this.py < pt.base + 34);
-    this.hint.setText(npc ? `SPACE: talk to ${npc.def.name}` : sign ? `SPACE: read the ${sign.name.toLowerCase()}`
+    this.hint.setText(npc ? `SPACE: talk to ${npc.def.name}` : sign ? (sign.plaque ? `SPACE: read about ${sign.name}` : `SPACE: read the ${sign.name.toLowerCase()}`)
       : gate ? this.gateHint(gate) : this.isHub ? 'Explore the island, or step into a portal' : 'Follow the path. Each gate is a chapter');
 
     const far = l => Math.hypot(this.px - l.pt.cx, this.py - l.pt.mid);

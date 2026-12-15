@@ -507,7 +507,13 @@ export default function unit6() {
     ],
     signs: [
       { x: 208, y: 366, name: 'Signpost', lines: ['UNIT 6: CONSEQUENCES OF INDUSTRIALIZATION', 'Spice forts in the west, the great works in the north, the gunboats in the east. Chapters 16, 17 and 18.', 'The purple gate takes you back to Rift Island.'] },
-      { x: 140, y: 154, name: 'Barred gate', lines: ['Shut from the inside.', 'Under the Tokugawa, the Dutch traders were kept on Deshima, an island in Nagasaki Bay.'] }
+      { x: 140, y: 154, name: 'Barred gate', lines: ['Shut from the inside.', 'Under the Tokugawa, the Dutch traders were kept on Deshima, an island in Nagasaki Bay.'] },
+      { x: 220, y: 168, name: 'The Factory', plaque: true, lines: ['Steam engines could run many machines at once, so workers were gathered under one roof.', 'In factories work was more specialized and closely watched.'] },
+      { x: 84, y: 172, name: 'Ming Hall', plaque: true, lines: ['The Ming dynasty took power in China in 1368.', "Early Ming rulers sent Zheng He's huge fleets across the Indian Ocean, then ended the voyages."] },
+      { x: 100, y: 208, name: 'Portuguese Fort', plaque: true, lines: ['The Portuguese seized Goa in 1510 and Malacca in 1511.', 'Their forts served as naval bases and as warehouses for Asian trade goods.'] },
+      { x: 84, y: 312, name: 'Chinese Junk', plaque: true, lines: ['Chinese junks used magnetic compasses, watertight compartments and rudders at the stern.', "Zheng He's fleets sailed as far as East Africa."] },
+      { x: 468, y: 216, name: 'Steam Gunboat', plaque: true, lines: ['Steamships could travel up rivers that sailing ships could not.', 'They carried Western military power deep into Asia and Africa.'] },
+      { x: 320, y: 344, name: 'Steam Locomotive', plaque: true, lines: ['Railroads, steamships and the telegraph greatly sped up trade after the 1850s.', 'They helped tie the world into one economy.'] }
     ],
     lights: [{ x: 272, y: 200, r: 60, col: [255, 150, 70], a: 0.6 }],
     people: [

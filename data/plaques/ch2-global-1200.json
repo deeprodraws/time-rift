@@ -1,0 +1,23 @@
+{
+  "zenj": [
+    {"at": [16, 9], "name": "Swahili Coast Mosque", "text": ["Ruling families in East African port towns were Muslim. They built mosques and palaces of cut stone and coral.", "Shared Islamic faith built the trust and law that helped merchants trade."]},
+    {"at": [9, 19], "name": "Dhow", "text": ["Small ships with triangle sails. They could sail against the wind and used the seasonal monsoon winds to cross the Indian Ocean.", "Dhows carried goods, Islam and Muslim culture from East Africa to Southeast Asia."]}
+  ],
+  "hangzhou": [
+    {"at": [25, 18], "name": "Chinese Trading Ship", "text": ["Chinese sailors used magnetic compasses and sternpost rudders, two key Chinese inventions.", "China's huge merchant class and its silk, tea and porcelain made it a center of world trade."]}
+  ],
+  "baghdad": [
+    {"at": [17, 8], "name": "Great Mosque", "text": ["Muslim architects designed soaring mosques that influenced building as far away as Europe.", "Baghdad was the center of the Abbasid Empire until the Mongols captured it in 1258."]}
+  ],
+  "sind": [
+    {"at": [6, 8], "name": "Hindu Temple", "text": ["Arab Muslims took Sind, but their early rulers treated Hindus as \"people of the book\" and made few attempts to force conversion."]},
+    {"at": [34, 8], "name": "Mosque of Sind", "text": ["Muslim rule in Sind began with early Arab conquests, then lost ground.", "Turkish armies from Afghanistan brought the region back under Muslim control."]}
+  ],
+  "constantinople": [
+    {"at": [5, 12], "name": "Triple Walls", "text": ["Constantinople's massive triple walls turned back attackers for centuries, including Arab armies.", "The Byzantine navy also guarded the city with a flame weapon called Greek fire."]},
+    {"at": [19, 8], "name": "Hagia Sophia", "text": ["The great cathedral of Byzantine Christianity, famous for its huge dome and interior.", "Its design was copied in churches across southeastern Europe and Russia."]}
+  ],
+  "mali": [
+    {"at": [16, 9], "name": "Great Mud Mosque", "text": ["West African mosques like those of Djenné were built of wood and beaten clay.", "Mosques were key buildings in the towns of the savanna, where Islam spread along trade routes."]}
+  ]
+}

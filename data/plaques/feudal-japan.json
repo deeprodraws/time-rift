@@ -1,0 +1,18 @@
+{
+  "kyoto": [
+    {"at": [15, 8], "name": "Imperial Palace", "text": ["The emperor and his court stayed at this capital even after warriors took real power and ruled from somewhere else."]},
+    {"at": [32, 10], "name": "Buddhist Pagoda", "text": ["Buddhist monasteries grew strong in early Japan. Some hired armed men to protect them and to attack rival groups."]},
+    {"at": [30, 18], "name": "Torii Gate", "text": ["Shinto was the early religion of Japan. A torii gate like this marks the way into a sacred Shinto place."]}
+  ],
+  "estate": [
+    {"at": [19, 10], "name": "Estate Lord's House", "text": ["Warrior lords ran big landed estates. They kept armed samurai, stored rice and collected money for themselves instead of the court."]}
+  ],
+  "kamakura": [
+    {"at": [18, 9], "name": "Shogun's Headquarters", "text": ["The Minamoto made Kamakura their capital, far east of the emperor's court at Kyoto.", "The shogun's government held the real power."]},
+    {"at": [12, 17], "name": "Rock Garden", "text": ["Japan's warriors came to value refined arts.", "Later samurai were expected to appreciate rock gardens and tea ceremonies, not only fighting."]},
+    {"at": [22, 21], "name": "Torii Gate", "text": ["Shinto was the early religion of Japan. A torii gate like this marks the way into a sacred Shinto place."]}
+  ],
+  "hakata": [
+    {"at": [14, 17], "name": "Mongol Invasion Fleet", "text": ["In 1274 Kubilai Khan sent a huge fleet against Japan.", "A fierce typhoon wrecked most of it and drowned thousands of men."]}
+  ]
+}

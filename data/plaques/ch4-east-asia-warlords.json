@@ -1,0 +1,17 @@
+{
+  "dadu": [
+    {"at": [8, 16], "name": "Observatory", "text": ["Persian astronomers brought better instruments to China for watching the sky.", "They corrected the Chinese calendar and made very accurate maps."]},
+    {"at": [35, 27], "name": "Theater Stage", "text": ["Chinese drama stayed lively under Mongol rule.", "The Yuan period is remembered for its plays."]},
+    {"at": [43, 14], "name": "Examination Hall", "text": ["Chinese officials were once chosen by civil service exams based on Confucian learning.", "Kubilai Khan refused to bring the exams back."]}
+  ],
+  "country": [
+    {"at": [28, 18], "name": "White Lotus Shrine", "text": ["The White Lotus Society was a secret religious group that wanted to overthrow the Mongol Yuan dynasty."]},
+    {"at": [40, 12], "name": "Chinese Junk", "text": ["Junks used magnetic compasses, watertight compartments and sternpost rudders, so they could sail the open sea."]}
+  ],
+  "fort": [
+    {"at": [38, 15], "name": "Great Buddha", "text": ["Under Japan's warlords, pure land Buddhism promised heaven to those who lived upright lives.", "Buddhist shrines and images became popular places for pilgrims."]}
+  ],
+  "river": [
+    {"at": [26, 29], "name": "Buddhist Temple", "text": ["Buddhism stayed strong in Vietnam. The court supported temples and monks, and Buddhist teachings filled popular culture."]}
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "batavia": [
+    {"at": [3, 6], "name": "Dutch Canal Houses", "text": ["The Dutch tried to build a little Holland in Java, with tall houses along canals.", "The canals bred mosquitoes, so they had to adapt to the tropics."]},
+    {"at": [36, 8], "name": "Country Villa", "text": ["Later the Dutch moved to roomy houses better suited to the climate. Many adopted Javanese food, dress and customs."]},
+    {"at": [32, 21], "name": "Dutch East India Ship", "text": ["The Dutch East India Company traded from Batavia, founded in 1619.", "From this base it slowly took control of more and more of Java."]}
+  ],
+  "plassey": [
+    {"at": [14, 11], "name": "Cannon at Plassey", "text": ["At Plassey in 1757, fewer than 3,000 British and sepoy troops beat an Indian army of nearly 50,000."]},
+    {"at": [31, 11], "name": "The Nawab's Tent", "text": ["Siraj ud-daula was the nawab, or ruler, of Bengal.", "Clive had secretly bought off his chief general and allies before the battle began."]},
+    {"at": [8, 23], "name": "Banker's House", "text": ["Hindu bankers gave Clive money to buy off the nawab's officers.", "The nawab had not paid his debts to them and had seized their treasure."]}
+  ],
+  "calcutta": [
+    {"at": [20, 7], "name": "Government House", "text": ["Calcutta was the capital of one of three Presidencies.", "These were the large regions of India that the British ruled directly."]},
+    {"at": [7, 8], "name": "English School", "text": ["Macaulay wanted to teach Indians in English.", "Western schools created a new Indian middle class that later led the push for independence."]},
+    {"at": [36, 12], "name": "Christian Chapel", "text": ["Evangelical missionaries pushed to reform Indian society through Christianity and Western learning."]},
+    {"at": [30, 21], "name": "British Ship", "text": ["The East India Company began as a trading company and grew into a ruler of India.", "News between London and Calcutta took months by sailing ship."]}
+  ],
+  "delhi": [
+    {"at": [20, 7], "name": "Mughal Fort", "text": ["Delhi was the old center of Mughal power.", "By 1857 the Mughal Empire had broken down and the British controlled most of India."]},
+    {"at": [14, 12], "name": "Telegraph Line", "text": ["The telegraph let orders travel quickly from Europe to the colonies.", "It made it easier to control far away lands."]},
+    {"at": [9, 22], "name": "Sepoy Barracks", "text": ["Sepoys were Indian soldiers who served in European colonial armies.", "In 1857 their mutiny grew into a great rebellion."]},
+    {"at": [16, 23], "name": "Rifle Cartridge Crates", "text": ["New cartridges were greased with cow and pig fat, which offended both Hindus and Muslims.", "This helped set off the revolt of 1857."]}
+  ],
+  "natal": [
+    {"at": [4, 11], "name": "Zulu Shields", "text": ["At Isandlwana in 1879 more than 20,000 Zulu warriors beat a British army.", "The win did not last. Europe's industry soon gave it the upper hand."]},
+    {"at": [27, 12], "name": "Telegraph Line", "text": ["Telegraphs, steamships and railroads let Europeans send orders and weapons to faraway wars."]},
+    {"at": [10, 22], "name": "Boer Wagon", "text": ["The Boers were descendants of Dutch settlers at the Cape.", "They moved inland and fought Bantu peoples for land."]}
+  ],
+  "honolulu": [
+    {"at": [20, 8], "name": "Royal Palace of Hawaii", "text": ["Kamehameha united Hawaii into one kingdom with British weapons and advice.", "Later rulers were weak, and American planters gained great power."]},
+    {"at": [7, 8], "name": "Mission Church", "text": ["Protestant missionaries from New England arrived in 1819.", "Many Hawaiians became Christians, and the missionaries set up a wide school system."]},
+    {"at": [36, 20], "name": "Sugar Mill", "text": ["Sugar made planters rich and powerful.", "They pushed for special treaties with the United States to sell their sugar."]},
+    {"at": [35, 11], "name": "Sugar Cane Fields", "text": ["Settlers leased and bought land from Hawaiians to grow crops for export. Sugar became the key one."]},
+    {"at": [25, 22], "name": "Steamship", "text": ["Industrial powers used steamships to move goods and troops.", "Hawaii was drawn into the world economy and then taken by the United States."]}
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "paris": [
+    {"at": [9, 13], "name": "The Bastille", "text": ["A crowd stormed this political prison on July 14, 1789.", "The attack became a symbol of the French Revolution."]},
+    {"at": [12, 24], "name": "Guillotine", "text": ["It was introduced to make executions more humane.", "It became a symbol of the revolution's bloodshed. King Louis XVI was beheaded on it."]}
+  ],
+  "mill": [
+    {"at": [11, 14], "name": "Textile Factory", "text": ["Steam power drew large numbers of workers into factories.", "There they could be closely disciplined and given specialized jobs, so they produced more."]},
+    {"at": [25, 14], "name": "Steam Engine", "text": ["James Watt's better steam engine of the 1770s could drive machines.", "Burning coal, it replaced much human and animal power."]},
+    {"at": [31, 29], "name": "Steam Locomotive", "text": ["Steam locomotives appeared in the 1820s.", "Railroads carried goods and resources quickly and spread industrialization."]}
+  ],
+  "berlin": [
+    {"at": [20, 13], "name": "German Government Building", "text": ["Germany became one nation in 1871.", "The new government had a national parliament, with a lower house elected by all men."]},
+    {"at": [5, 26], "name": "Workers' Meeting Hall", "text": ["Socialism won many industrial workers.", "Bismarck tried to draw them away with insurance for accidents, illness and old age."]},
+    {"at": [22, 27], "name": "Statue in Berlin", "text": ["This statue stands in the capital of a united Germany.", "Prussia built that nation through wars in the 1860s and 1870, led by Bismarck's strategy."]}
+  ],
+  "london": [
+    {"at": [9, 13], "name": "Music Hall", "text": ["Music halls were part of a new mass leisure culture, along with newspapers, popular theater and team sports."]},
+    {"at": [22, 21], "name": "Trafalgar Square Column", "text": ["This column stands in Trafalgar Square, London.", "The suffrage leader Emmeline Pankhurst spoke to a meeting in this square in 1908."]},
+    {"at": [36, 21], "name": "Newspaper Stand", "text": ["Mass newspapers were a big part of the new leisure culture of industrial cities."]}
+  ],
+  "sydney": [
+    {"at": [9, 12], "name": "Government House", "text": ["Australia was a settler society shaped by European people and institutions.", "Its colonies gained self-government and formed one federal nation in 1901."]},
+    {"at": [31, 12], "name": "Wool Store", "text": ["Farm products and raw materials such as wool tied settler societies to Europe through trade."]},
+    {"at": [24, 26], "name": "Steamship", "text": ["Steamships and railroads let huge areas be settled quickly while staying in close contact with Europe."]}
+  ],
+  "station": [
+    {"at": [24, 13], "name": "Railway Station", "text": ["Railroads linked the cities of Europe and sped up industry.", "In 1914 they also carried armies toward war."]},
+    {"at": [23, 20], "name": "Steam Train", "text": ["Industry gave European armies new power to move and supply troops.", "By 1914 rival alliances and an arms race had pushed Europe toward war."]}
+  ]
+}

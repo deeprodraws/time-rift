@@ -1,0 +1,21 @@
+{
+  "sarajevo": [
+    {"at": [20, 8], "name": "Government Building", "text": ["Sarajevo was the capital of Bosnia, a province ruled by Austria.", "In July 1914 the heir to the Austrian throne and his wife were shot dead in this city."]}
+  ],
+  "front": [
+    {"at": [16, 14], "name": "Trenches", "text": ["Miles of trenches crossed France. Neither side could break through.", "Hundreds of thousands were killed or hurt to gain tiny pieces of land."]},
+    {"at": [20, 24], "name": "Field Gun", "text": ["Artillery and machine guns were so deadly that soldiers dug into the ground to survive them."]}
+  ],
+  "home": [
+    {"at": [20, 7], "name": "Munitions Factory", "text": ["With so many men at war, women took factory jobs, including the very dangerous work of making weapons and shells."]}
+  ],
+  "paris": [
+    {"at": [20, 7], "name": "Palace of Versailles", "text": ["The 1919 treaty with Germany was signed here. It created the League of Nations.", "The U.S. Congress later voted against joining the League."]}
+  ],
+  "bombay": [
+    {"at": [22, 8], "name": "British Colonial Building", "text": ["Britain ruled India. India gave soldiers and loans to the war and was led to expect steps toward self-government."]}
+  ],
+  "cairo": [
+    {"at": [32, 8], "name": "British Government House", "text": ["Britain ruled Egypt. In 1919 it would not let Egyptian leaders go to the peace talks, and huge protests spread across the country."]}
+  ]
+}

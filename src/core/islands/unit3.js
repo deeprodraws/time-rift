@@ -565,7 +565,13 @@ export default function unit3() {
     ],
     signs: [
       { x: 290, y: 366, name: 'Signpost', lines: ['UNIT 3: LAND-BASED EMPIRES', 'Follow the road to Africa, the Americas and the world in 1450. Chapters 7, 8 and 9.', 'The fort to the north holds the unit boss. The purple gate goes back to Rift Island.'] },
-      { x: 232, y: 176, name: 'War notice', lines: ['THE GUNPOWDER FORT', 'Gunpowder empires were large states that used firearms and cannons to conquer and grow.', 'Face the unit boss through the red gate when you are ready.'] }
+      { x: 232, y: 176, name: 'War notice', lines: ['THE GUNPOWDER FORT', 'Gunpowder empires were large states that used firearms and cannons to conquer and grow.', 'Face the unit boss through the red gate when you are ready.'] },
+      { x: 150, y: 144, name: 'Great Zimbabwe', lines: ['Its stone walls rose up to 30 feet high and were built without mortar.', 'It was the center of a powerful African kingdom.'], plaque: true },
+      { x: 70, y: 208, name: 'Sankore Mosque', lines: ['Mansa Musa of Mali began this great mosque at Timbuktu in 1324.', 'It later became the center of a university.'], plaque: true },
+      { x: 458, y: 188, name: 'Aztec Great Temple', lines: ['The great temple of Tenochtitlan honored two gods, Huitzilopochtli and Tlaloc.', 'Human sacrifice expanded in these warlike times.'], plaque: true },
+      { x: 312, y: 206, name: 'Inca Stonework', lines: ['Inca builders cut huge stones so exactly that they fit together without mortar.'], plaque: true },
+      { x: 412, y: 368, name: 'Ming Treasure Ship', lines: ['Zheng He led great Chinese fleets from 1405 to 1433. Some ships were over 400 feet long.', 'Then the Ming stopped the voyages.'], plaque: true },
+      { x: 286, y: 330, name: 'Maori Carved Post', lines: ['The Maori were Polynesians who settled New Zealand.', 'They developed the most elaborate art in all of Polynesia.'], plaque: true }
     ],
     lights: [{ x: 272, y: 96, r: 54, col: [255, 180, 100], a: 0.8 }, { x: 420, y: 150, r: 50, col: [255, 170, 90], a: 0.5 }],
     glows: [[272, 150, 0xffa060, 0.9, 0.2], [500, 232, 0x7fe0e6, 1, 0.18]],

@@ -355,7 +355,15 @@ export default function unit5() {
     ],
     signs: [
       { x: 326, y: 368, name: 'Signpost', lines: ['UNIT 5: REVOLUTIONS', 'Atlantic Africa in the west, Russia in the snow, the gunpowder empires in the east. Chapters 13, 14 and 15.', 'The purple circle takes you back to Rift Island.'] },
-      { x: 108, y: 282, name: 'Memorial stone', lines: ['REMEMBER THEM', 'The Middle Passage was the slave voyage from Africa to the Americas.', 'Many resisted. In Brazil, people who escaped slavery built the kingdom of Palmares.'] }
+      { x: 108, y: 282, name: 'Memorial stone', lines: ['REMEMBER THEM', 'The Middle Passage was the slave voyage from Africa to the Americas.', 'Many resisted. In Brazil, people who escaped slavery built the kingdom of Palmares.'] },
+      { x: 236, y: 124, name: 'Russian Church', plaque: true, lines: ['The tsars brought in Italian architects, who blended Renaissance style with Russian tradition.', 'Onion domes became typical of Russian churches.'] },
+      { x: 104, y: 224, name: 'El Mina Fort', plaque: true, lines: ['The Portuguese built a fort at El Mina on the Gold Coast in 1481.', 'It was their key trading post, first for gold and later for enslaved people too.'] },
+      { x: 168, y: 248, name: 'Benin Bronzes', plaque: true, lines: ['The kingdom of Benin was famous for casting bronze.', 'Its artists even showed Portuguese soldiers and traders in their work.'] },
+      { x: 200, y: 272, name: 'The Golden Stool', plaque: true, lines: ['Under Osei Tutu the golden stool became the symbol of the Asante union.', 'It joined many Akan clans under one ruler, the Asantehene.'] },
+      { x: 124, y: 360, name: 'Palmares', plaque: true, lines: ['In Brazil, people who escaped slavery built the kingdom of Palmares.', 'It held off Portuguese and Dutch attacks for about a century.'] },
+      { x: 428, y: 228, name: 'Taj Mahal', plaque: true, lines: ['Shah Jahan built this white marble tomb for his wife Mumtaz Mahal.', 'It is the most famous building of Mughal India.'] },
+      { x: 448, y: 260, name: 'Ottoman Mosque', plaque: true, lines: ['A great dome and thin minarets mark Ottoman style.', 'The architect Sinan built the Suleymaniye mosque for Suleyman the Magnificent.'] },
+      { x: 468, y: 320, name: 'Persian Carpets', plaque: true, lines: ['Shah Abbas of the Safavids set up workshops for silk cloth and fine carpets.', 'Persian carpets were wanted in lands far from Persia.'] }
     ],
     lights: [{ x: 104, y: 196, r: 40, col: [255, 200, 130], a: 0.5 }, { x: 272, y: 100, r: 70, col: [190, 215, 255], a: 0.5 }],
     glows: [[414, 176, 0xd8d0ff, 1.2, 0.2], [184, 240, 0xffd75e, 0.7, 0.25]],

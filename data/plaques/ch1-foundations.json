@@ -1,0 +1,9 @@
+{
+  "cave": [
+    {"at": [15, 3], "name": "Cave Paintings", "text": ["Painted animals like those in Lascaux, France, date from about 15,000 to 10,000 BCE.", "They show how central the hunt was to the food and the symbols of hunting and gathering peoples."]}
+  ],
+  "city": [
+    {"at": [7, 10], "name": "Irrigation Canals", "text": ["Canals carry water to the fields so farmers can grow more food.", "Running big irrigation systems was one reason early governments formed."]},
+    {"at": [14, 18], "name": "City Wall", "text": ["As farming produced surplus worth taking, people had to think about defense.", "Organizing defense against invaders was another job that early governments took on."]}
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "istanbul": [
+    {"at": [20, 7], "name": "Sultan's Palace", "text": ["Ottoman sultans ruled from their palace. Weak rule let ministers, religious experts and Janissary leaders fight each other for power."]},
+    {"at": [9, 9], "name": "Mosque", "text": ["Religious leaders often sided with the Janissaries against reform.", "In 1826 Mahmud II broke the power of the Janissaries and their religious allies."]},
+    {"at": [9, 20], "name": "Janissary Barracks", "text": ["The Janissaries were the corps that long led the Ottoman army. They saw new Western-style troops as a threat to their power."]}
+  ],
+  "istanbul08": [
+    {"at": [32, 7], "name": "Railway Station", "text": ["The Tanzimat reforms of 1839 to 1876 reshaped the empire with Western ideas, including a state postal system, telegraphs and railways."]},
+    {"at": [5, 8], "name": "Printing House", "text": ["Newspapers appeared in major Ottoman towns during the reform era. Printed words helped spread new political ideas."]}
+  ],
+  "cairo": [
+    {"at": [7, 6], "name": "Pyramids", "text": ["These were built for the ancient pharaohs of Egypt.", "In 1798 Napoleon's guns crushed Egypt's Mamluk horsemen in a battle fought near the pyramids."]},
+    {"at": [22, 7], "name": "Al-Azhar", "text": ["Al-Azhar is an old Muslim university in Cairo.", "In the mid-1800s, thinkers from across the Islamic world met here to debate how to resist Europe."]},
+    {"at": [7, 22], "name": "Khedive's Palace", "text": ["Khedives ruled Egypt. Money wasted on palace luxury and failed wars pushed the country deep into debt to European bankers."]},
+    {"at": [22, 18], "name": "Cotton Fields", "text": ["Egypt grew more and more cotton for Europe's factories.", "Landlords got rich, but less land grew food and most peasants went hungry."]}
+  ],
+  "canton": [
+    {"at": [20, 8], "name": "Government Office", "text": ["Qing officials ran China for the Manchu emperor. Lin Zexu was sent to the south to stamp out the opium trade."]},
+    {"at": [32, 21], "name": "Foreign Trading Post", "text": ["Europeans traded from their own areas at Canton. Lin blockaded them and seized the opium stored there."]},
+    {"at": [9, 22], "name": "Chinese War Junk", "text": ["China's old war junks were no match for British gunboats in the Opium War, which broke out in 1839."]},
+    {"at": [30, 22], "name": "British Gunboat", "text": ["British gunboats beat China at sea and forced the emperor to seek peace.", "Later, Europeans forced China to open up to more trade."]}
+  ],
+  "beijing": [
+    {"at": [20, 7], "name": "Forbidden City Gate", "text": ["Behind these walls lay the emperor's palace.", "In 1898 Cixi crushed a reform drive and kept her nephew, the emperor, shut inside."]},
+    {"at": [35, 8], "name": "Foreign Legation", "text": ["The Boxer Rebellion tried to drive foreigners out of China. Western armies crushed it, and foreign control grew even stronger."]},
+    {"at": [33, 26], "name": "Marble Boat", "text": ["It was widely reported that Cixi took money meant for modern warships and spent it on a huge stone boat in the imperial gardens."]}
+  ]
+}

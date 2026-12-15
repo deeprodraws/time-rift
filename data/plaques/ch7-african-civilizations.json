@@ -1,0 +1,13 @@
+{
+  "timbuktu": [
+    {"at": [37, 14], "name": "Slabs of Salt", "text": ["Salt from the Sahara was traded for gold from the forests of West Africa.", "States at the desert's edge, such as Ghana and Mali, grew strong on this trade."]}
+  ],
+  "kilwa": [
+    {"at": [25, 19], "name": "Chinese Junk", "text": ["Large state fleets from China reached East Africa in 1417 and 1431.", "After that China stopped, and its goods came in Arab or Indian ships."]},
+    {"at": [9, 19], "name": "Dhow", "text": ["Arab and Indian traders sailed ships like this across the Indian Ocean.", "They took East African gold and ivory and brought back silks and porcelain."]}
+  ],
+  "zimbabwe": [
+    {"at": [9, 7], "name": "Hilltop Stone Walls", "text": ["Great Zimbabwe had stone walls up to 15 feet thick and 30 feet high, built without mortar.", "Archeologists have shown that Africans built them."]},
+    {"at": [36, 9], "name": "Stone Wall", "text": ["The word zimbabwe means stone house. About 200 such sites housed local rulers.", "Great Zimbabwe, the largest, was the center of a kingdom."]}
+  ]
+}

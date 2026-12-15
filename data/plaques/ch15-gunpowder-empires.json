@@ -1,0 +1,21 @@
+{
+  "panipat": [
+    {"at": [12, 19], "name": "Matchlock Cannon", "text": ["Babur had his cannon lashed together with leather strips at the center of his army.", "Their roar and fire won the Battle of Panipat in 1526."]},
+    {"at": [18, 25], "name": "War Elephants", "text": ["Sultan Ibrahim's army had more than a thousand war elephants.", "Babur's cannon panicked them, and they trampled their own soldiers as they fled."]}
+  ],
+  "istanbul": [
+    {"at": [10, 7], "name": "Aqueduct", "text": ["The Ottomans built aqueducts from the surrounding hills to bring water to the growing capital.", "They learned from Byzantine engineering."]},
+    {"at": [19, 7], "name": "Imperial Mosque", "text": ["Ottoman sultans filled their capital with grand mosques.", "The most spectacular was the Suleymaniye, built for Suleyman, with a huge dome and thin minarets."]},
+    {"at": [34, 7], "name": "Coffeehouse", "text": ["Men gathered at coffeehouses to drink, smoke, gossip, do business and play chess.", "They were a center of social life in the city."]}
+  ],
+  "isfahan": [
+    {"at": [19, 8], "name": "Mosque of Isfahan", "text": ["Isfahan was the Safavid capital under Abbas the Great, a planned city laid out to the shah's design.", "It is a showcase of Safavid architecture."]},
+    {"at": [10, 9], "name": "Bazaar Arcades", "text": ["Abbas built roads and rest houses and kept merchants safe.", "He wanted his empire to be a major center of trade and Islamic culture."]},
+    {"at": [30, 26], "name": "Carpet Workshop", "text": ["Abbas set up workshops that made silk cloth and splendid Persian carpets.", "Buyers wanted them in lands as far away as Europe and Southeast Asia."]}
+  ],
+  "mughal": [
+    {"at": [19, 10], "name": "Taj Mahal", "text": ["Shah Jahan built this tomb for his wife, Mumtaz Mahal. He was buried beside her.", "It is the most famous building of Mughal India."]},
+    {"at": [33, 12], "name": "Emperor's Pavilion", "text": ["Under Jahangir and Shah Jahan, Mughal India reached its peak of splendor.", "Their courts blended Indian and Persian ceremony."]},
+    {"at": [18, 23], "name": "Life-Size Pachisi Board", "text": ["Pachisi is a board game.", "Mughal emperors played it on life-sized boards, with palace dancers as the game pieces."]}
+  ]
+}

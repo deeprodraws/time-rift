@@ -1,0 +1,19 @@
+{
+  "steppe": [
+    {"at": [4, 10], "name": "Home on Wheels", "text": ["Mongols used oxen to haul their tents on huge wagons when they moved with the seasons.", "Movable homes made them one of the most mobile societies of their age."]},
+    {"at": [22, 30], "name": "Felt Gathering Ground", "text": ["A kuriltai was a meeting of Mongol chiefs that chose the supreme ruler.", "In 1206 Temujin was named Chinggis Khan, ruler of all the Mongol tribes."]}
+  ],
+  "khwarazm": [
+    {"at": [23, 19], "name": "City Walls", "text": ["The great cities of Khwarazm were besieged and stormed one after another.", "The Mongols used siege weapons and tactics they had perfected in North China."]},
+    {"at": [44, 9], "name": "River Floodgate", "text": ["At Gurganj, the old capital of Khwarazm, the Mongols opened the floodgates of a nearby river and flooded the city."]}
+  ],
+  "karakorum": [
+    {"at": [28, 9], "name": "Palace of Tents", "text": ["Chinggis Khan would not live in conquered cities. At Karakorum he lived in a lavish palace of tents with gilded pillars.", "Here he met scholars, engineers and holy men from across his empire."]}
+  ],
+  "rus": [
+    {"at": [46, 27], "name": "Cathedral of Saint Sophia", "text": ["When the Mongols destroyed Kiev, Russia's greatest city, this cathedral was spared.", "The rest of the city was looted and burned."]}
+  ],
+  "silk": [
+    {"at": [27, 9], "name": "Merchant Rest Station", "text": ["The Mongols set up rest stations for tired merchants and protected caravans on the Silk Roads.", "This encouraged trade and travel across Asia."]}
+  ]
+}

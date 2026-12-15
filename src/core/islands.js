@@ -140,7 +140,10 @@ function hub(locked) {
       { x: 6.5 * TILE, y: 9 * TILE, r: 48, col: [255, 150, 90], a: 0.5 }       // pagoda
     ],
     glows: [[284, 118, 0xc98aff, 0.8, 0.45], [CIRCLE.x, CIRCLE.y, 0xc98aff, 1.3, 0.35]],
-    signs: [{ x: 84, y: 388, name: 'Notice board', board: true }],
+    signs: [{ x: 84, y: 388, name: 'Notice board', board: true },
+      { x: 104, y: 176, name: 'Buddhist Pagoda', plaque: true, lines: ["Buddhism spread from India across much of Asia. In Japan some monasteries hired armed men to protect them."] },
+      { x: 456, y: 192, name: 'Ottoman Mosque', plaque: true, lines: ['A great dome and pencil-thin minarets are typical of Ottoman mosques.', 'The architect Sinan built the Suleymaniye for Suleyman the Magnificent.'] }
+    ],
     people: HUB_PEOPLE
   };
 }
