@@ -1,0 +1,9911 @@
+{
+ "id": "ch25-globalization",
+ "title": "Chapter 25: Globalization and Industrial Growth",
+ "boss": {
+  "name": "The Yellow Dragon",
+  "hp": 2400,
+  "sprite": "c25_dragon",
+  "bullets": {
+   "rain": "c25_b_soot",
+   "side": "c25_b_box",
+   "aimed": "c25_b_coal",
+   "fan": "c25_b_smog"
+  }
+ },
+ "storyMusic": "story",
+ "vocab": [
+  {
+   "term": "Globalization",
+   "definition": "Fast-growing links of trade, travel and culture across the world"
+  },
+  {
+   "term": "United Nations",
+   "definition": "World body formed in 1945 to keep the peace, based in New York"
+  },
+  {
+   "term": "Security Council",
+   "definition": "UN body whose five permanent members can block action"
+  },
+  {
+   "term": "Bretton Woods",
+   "definition": "US conference of 1944 that created the IMF"
+  },
+  {
+   "term": "IMF",
+   "definition": "Fund that steadies currencies and lends for short-term trouble"
+  },
+  {
+   "term": "World Bank",
+   "definition": "Lender for development, first for postwar rebuilding"
+  },
+  {
+   "term": "WTO",
+   "definition": "Trade body formed in 1995 to lower trade barriers"
+  },
+  {
+   "term": "Multinational company",
+   "definition": "Firm that works across borders and divides labor worldwide"
+  },
+  {
+   "term": "Human rights declaration",
+   "definition": "UN statement of 1948 naming rights for all people"
+  },
+  {
+   "term": "Channel V",
+   "definition": "Indian version of MTV that played music from many lands"
+  },
+  {
+   "term": "Chetu",
+   "definition": "Kerala slang for cool, used for jeans, cars and motorbikes"
+  },
+  {
+   "term": "Jet lag",
+   "definition": "Tiredness from fast flights across time zones, named in 1966"
+  },
+  {
+   "term": "Sputnik 1",
+   "definition": "Soviet satellite launched in 1957"
+  },
+  {
+   "term": "Intelsat",
+   "definition": "Body that ran the system of communications satellites"
+  },
+  {
+   "term": "World Wide Web",
+   "definition": "System that made the Internet a world network from about 1990"
+  },
+  {
+   "term": "Guest workers",
+   "definition": "Migrants from Turkey and North Africa who worked in Western Europe"
+  },
+  {
+   "term": "José Bové",
+   "definition": "French sheep farmer who raided a McDonald's under construction"
+  },
+  {
+   "term": "Sea turtle costumes",
+   "definition": "Symbol of protest against WTO rulings on environmental laws"
+  },
+  {
+   "term": "Amnesty International",
+   "definition": "London-based human rights group founded in 1961"
+  },
+  {
+   "term": "INGOs",
+   "definition": "International nongovernmental groups for rights, labor and environment"
+  },
+  {
+   "term": "WHO",
+   "definition": "World Health Organization, which helps limit new diseases"
+  },
+  {
+   "term": "SARS",
+   "definition": "Disease that broke out in East Asia and Canada in 2003"
+  },
+  {
+   "term": "Group of 20",
+   "definition": "Wider club of big economies that formed after 2008"
+  },
+  {
+   "term": "NAFTA",
+   "definition": "Free trade agreement of Canada, Mexico and the United States"
+  },
+  {
+   "term": "European Union",
+   "definition": "Regional bloc that made a free trade zone across much of Europe"
+  },
+  {
+   "term": "Yellow Dragon",
+   "definition": "Name for the industrial gases that choked Chinese cities"
+  },
+  {
+   "term": "Montreal Protocol",
+   "definition": "Agreement of 1987 to phase out ozone-harming chemicals"
+  },
+  {
+   "term": "Kyoto",
+   "definition": "Japanese city where nations set limits on greenhouse gases"
+  },
+  {
+   "term": "Chernobyl",
+   "definition": "Soviet nuclear plant where a reactor exploded in 1986"
+  },
+  {
+   "term": "AIDS",
+   "definition": "Disease of the 1980s on, worst in parts of Africa"
+  }
+ ],
+ "timeline": [
+  {
+   "event": "Bretton Woods conference",
+   "year": 1944
+  },
+  {
+   "event": "United Nations formed",
+   "year": 1945
+  },
+  {
+   "event": "Human rights declaration",
+   "year": 1948
+  },
+  {
+   "event": "McDonald's opens in Illinois",
+   "year": 1955
+  },
+  {
+   "event": "Sputnik 1 launched",
+   "year": 1957
+  },
+  {
+   "event": "Amnesty International begins",
+   "year": 1961
+  },
+  {
+   "event": "McDonald's reaches Tokyo",
+   "year": 1971
+  },
+  {
+   "event": "Environment conference in Sweden",
+   "year": 1972
+  },
+  {
+   "event": "China opens its economy",
+   "year": 1978
+  },
+  {
+   "event": "Chernobyl explosion",
+   "year": 1986
+  },
+  {
+   "event": "Montreal Protocol",
+   "year": 1987
+  },
+  {
+   "event": "Rights of the child treaty",
+   "year": 1989
+  },
+  {
+   "event": "World Trade Organization formed",
+   "year": 1995
+  },
+  {
+   "event": "Seattle WTO protests",
+   "year": 1999
+  },
+  {
+   "event": "SARS outbreak",
+   "year": 2003
+  },
+  {
+   "event": "Group of 20 meets",
+   "year": 2008
+  }
+ ],
+ "regions": [
+  {
+   "term": "Channel V",
+   "region": "India"
+  },
+  {
+   "term": "Kerala",
+   "region": "India"
+  },
+  {
+   "term": "Telephone services",
+   "region": "India"
+  },
+  {
+   "term": "Software exports",
+   "region": "India"
+  },
+  {
+   "term": "Yellow Dragon",
+   "region": "China"
+  },
+  {
+   "term": "Half the US toy market",
+   "region": "China"
+  },
+  {
+   "term": "Half the world's concrete",
+   "region": "China"
+  },
+  {
+   "term": "Navy computer research",
+   "region": "Brazil"
+  },
+  {
+   "term": "New VW bug factory",
+   "region": "Mexico"
+  },
+  {
+   "term": "Northern factories",
+   "region": "Mexico"
+  },
+  {
+   "term": "Ginza burger bar",
+   "region": "Japan"
+  },
+  {
+   "term": "Kyoto",
+   "region": "Japan"
+  },
+  {
+   "term": "Larzac",
+   "region": "France"
+  },
+  {
+   "term": "Roquefort cheese",
+   "region": "France"
+  },
+  {
+   "term": "Chernobyl",
+   "region": "Soviet Union"
+  },
+  {
+   "term": "Bhopal",
+   "region": "India"
+  }
+ ],
+ "causeEffect": [
+  {
+   "cause": "The 1930s saw trade break down",
+   "effect": "Bretton Woods made new money bodies"
+  },
+  {
+   "cause": "Jet planes and satellites sped up travel and calls",
+   "effect": "Contact across the world grew fast"
+  },
+  {
+   "cause": "Wages were lower in Mexico",
+   "effect": "US companies built factories in northern Mexico"
+  },
+  {
+   "cause": "Wages were lower and English was spoken in India",
+   "effect": "Phone services for US firms moved to India"
+  },
+  {
+   "cause": "The WTO ruled against a US turtle-safe net law",
+   "effect": "Marchers dressed as sea turtles in Seattle"
+  },
+  {
+   "cause": "The US put a heavy tariff on Roquefort cheese",
+   "effect": "José Bové raided a McDonald's in Larzac"
+  },
+  {
+   "cause": "China changed its economic course in 1978",
+   "effect": "Output grew 10 percent a year by the 1990s"
+  },
+  {
+   "cause": "China burned more and more coal",
+   "effect": "China became second in global warming emissions"
+  },
+  {
+   "cause": "Fridge and air-conditioner chemicals hurt ozone",
+   "effect": "The Montreal Protocol phased them out"
+  },
+  {
+   "cause": "Vehicle pollution controls in Mexico City",
+   "effect": "Air quality there improved by 2012"
+  },
+  {
+   "cause": "Taller smokestacks in Europe and the US",
+   "effect": "Pollution blew onto Scandinavia and Canada"
+  },
+  {
+   "cause": "Birth rates fell and people lived longer",
+   "effect": "Many societies grew older"
+  }
+ ],
+ "cutscenes": {
+  "intro": [
+   {
+    "anim": "ch25/orbit",
+    "title": "One World",
+    "sub": "After 1945",
+    "lines": [
+     {
+      "text": "After the Second World War, jets, satellites and cables start to tie the planet together."
+     },
+     {
+      "text": "Goods, money, people and songs cross borders faster than ever before."
+     }
+    ]
+   },
+   {
+    "anim": "ch25/kerala",
+    "title": "The world comes home",
+    "sub": "Kerala, India",
+    "cut": "wipe",
+    "lines": [
+     {
+      "text": "In a town in southern India, a dish on a roof brings in music from Japan, the Philippines and the Arab world."
+     }
+    ]
+   },
+   {
+    "anim": "ch25/rift",
+    "title": "A crack in the signal",
+    "sub": "Kerala, around 2000",
+    "cut": "wipe",
+    "lines": [
+     {
+      "text": "Then the screen tears, and the heroes fall through the static into the globalized world."
+     }
+    ]
+   }
+  ],
+  "outro": [
+   {
+    "anim": "ch25/planet",
+    "title": "Two faces",
+    "sub": "Globalization and its costs",
+    "lines": [
+     {
+      "text": "New wealth for many, new skills, new cities. Also smog, low wages and the loss of local ways."
+     },
+     {
+      "text": "People everywhere argued over what to welcome and what to resist."
+     }
+    ]
+   },
+   {
+    "anim": "ch25/close",
+    "lines": [
+     {
+      "text": "The rift closes under one shared sky. The arguments go on."
+     }
+    ]
+   }
+  ]
+ },
+ "world": {
+  "name": "Globalization",
+  "start": "kerala",
+  "shardsNeeded": 18,
+  "zoom": 1.5,
+  "music": "europe",
+  "gateAt": "the glass towers in Under One Sky",
+  "module": "chapters/ch25/mod.js",
+  "intro": "Find 18 time shards to open the rift. Start with the man back from the Gulf. Follow the gold arrow. Press J for your journal.",
+  "quests": [
+   {
+    "id": "ker",
+    "title": "The World Comes Home",
+    "steps": [
+     {
+      "text": "Meet the Gulf worker",
+      "done": "c25_ker_met"
+     },
+     {
+      "text": "Hear 3 voices of Kerala",
+      "done": "c25_voices>=3"
+     },
+     {
+      "text": "Help the satellite engineer",
+      "done": "relay_played"
+     },
+     {
+      "text": "Return to the Gulf worker",
+      "done": "c25_tv_job"
+     },
+     {
+      "text": "Carry 3 TV sets to the shop",
+      "done": "c25_tv_done"
+     },
+     {
+      "text": "Report to the Gulf worker",
+      "done": "c25_ker_done"
+     }
+    ]
+   },
+   {
+    "id": "halls",
+    "title": "Rules for One World",
+    "steps": [
+     {
+      "text": "Meet the UN delegate",
+      "done": "c25_hall_met"
+     },
+     {
+      "text": "Hear the 3 money bodies",
+      "done": "c25_inst>=3"
+     },
+     {
+      "text": "Sort the archivist's folders",
+      "done": "halls_played"
+     },
+     {
+      "text": "Return to the delegate",
+      "done": "c25_decl_job"
+     },
+     {
+      "text": "Carry 3 copies to the press",
+      "done": "c25_decl_done"
+     },
+     {
+      "text": "Report to the delegate",
+      "done": "c25_hall_done"
+     }
+    ],
+    "start": "c25_ker_done"
+   },
+   {
+    "id": "port",
+    "title": "The Global Factory",
+    "steps": [
+     {
+      "text": "Meet the executive",
+      "done": "c25_port_met"
+     },
+     {
+      "text": "Meet 3 links in the chain",
+      "done": "c25_link>=3"
+     },
+     {
+      "text": "Route the containers",
+      "done": "chain_played"
+     },
+     {
+      "text": "Report to the executive",
+      "done": "c25_port_done"
+     }
+    ],
+    "start": "c25_hall_done"
+   },
+   {
+    "id": "sea",
+    "title": "The Battle for Seattle",
+    "steps": [
+     {
+      "text": "Meet the march volunteer",
+      "done": "c25_sea_met"
+     },
+     {
+      "text": "See how the burger spread",
+      "done": "c25_mix>=3"
+     },
+     {
+      "text": "Help the history writer",
+      "done": "order_played"
+     },
+     {
+      "text": "Meet 3 marchers",
+      "done": "c25_march>=3"
+     },
+     {
+      "text": "Return to the volunteer",
+      "done": "c25_sea_done"
+     }
+    ],
+    "start": "c25_port_done"
+   },
+   {
+    "id": "rise",
+    "title": "The Rising Giants",
+    "steps": [
+     {
+      "text": "Meet the Chinese foreman",
+      "done": "c25_rise_met"
+     },
+     {
+      "text": "Hear 3 factory voices",
+      "done": "c25_rise>=3"
+     },
+     {
+      "text": "Sort exports with the trader",
+      "done": "lanes_played"
+     },
+     {
+      "text": "Return to the foreman",
+      "done": "c25_cement_job"
+     },
+     {
+      "text": "Carry 3 loads of cement",
+      "done": "c25_cement_done"
+     },
+     {
+      "text": "Report to the foreman",
+      "done": "c25_rise_done"
+     }
+    ],
+    "start": "c25_sea_done"
+   },
+   {
+    "id": "sky",
+    "title": "Under One Sky",
+    "steps": [
+     {
+      "text": "Meet the summit delegate",
+      "done": "c25_sky_met"
+     },
+     {
+      "text": "Hear 3 who work worldwide",
+      "done": "c25_health>=3"
+     },
+     {
+      "text": "Shut the right valves",
+      "done": "valves_played"
+     },
+     {
+      "text": "Return to the delegate",
+      "done": "c25_sky_done"
+     }
+    ],
+    "start": "c25_rise_done"
+   },
+   {
+    "id": "coop_dish",
+    "title": "Two to Tune (co-op)",
+    "steps": [
+     {
+      "text": "Turn and tune the big dish",
+      "done": "c25_coop_dish"
+     }
+    ],
+    "start": "c25_ker_met"
+   },
+   {
+    "id": "coop_crane",
+    "title": "One Car, Many Lands (co-op)",
+    "steps": [
+     {
+      "text": "Run the crane and hook 3 loads",
+      "done": "c25_coop_crane"
+     }
+    ],
+    "start": "c25_port_met"
+   },
+   {
+    "id": "coop_banner",
+    "title": "Together at Last (co-op)",
+    "steps": [
+     {
+      "text": "Raise the march banner",
+      "done": "c25_coop_banner"
+     }
+    ],
+    "start": "c25_sea_met"
+   },
+   {
+    "id": "rift",
+    "title": "Out of the Rift",
+    "steps": [
+     {
+      "text": "Collect 18 time shards",
+      "done": "shards>=18"
+     },
+     {
+      "text": "Enter the rift by the towers",
+      "done": "never"
+     }
+    ],
+    "start": "c25_ker_met"
+   }
+  ],
+  "areas": {
+   "kerala": {
+    "name": "Kerala, India, around 2000",
+    "sub": "The world comes home",
+    "scrolls": [
+     "Globalization means more and faster links of trade, travel, ideas and culture across the whole world.",
+     "Globalization sped up after World War II and kept speeding up into the 2000s.",
+     "For decades it seemed to widen the gap between rich and poor regions. Then several big countries began to grow fast."
+    ],
+    "exits": {
+     "p": {
+      "to": "halls",
+      "at": "x",
+      "travel": "Back to where the new world order began...\n\nThe Halls of the World, 1944 to 1995.",
+      "if": [
+       "c25_ker_done"
+      ],
+      "locked": "The man back from the Gulf still needs you."
+     }
+    },
+    "map": [
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "X...dd.....gggg..............ggggg.......X",
+     "X.*.dd..X..gggg....Xdd..X....ggggg..X..*.X",
+     "X...dd.....gggg.X...dd...................X",
+     "X..Xdd.......X......dd.....X.............X",
+     "X...dd.X............dd...X....XXXXXXXXX..X",
+     "XXXXddXXXXXXXXXXXXXXddXXXXXXXXXXXXXXXXX..X",
+     "XdddddddddddddddddXXXXXXXdddddXXXXXXXXXddX",
+     "X..XXXXX..XXXXX...XXXXXXX.....XXXXXXXXX..X",
+     "X..XXXXX..XXXXX...XXXXXXX..XXXXXXXXXXXX..X",
+     "X.XXXXXX..XXXXX.X.XXXXXXXX.XXX.........X.X",
+     "X.........X......X.............X.........X",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
+     "X,,,,,,,,,,@,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X",
+     "XX...dd.............dd...........Xdd.....X",
+     "X....dd.............dd....X.......ddX....X",
+     "XXXXXddXXXXXXXXXXXXXddXXXXXX.XXXXXddXXXXXX",
+     "X:X:::XXXXXXX::X::::::::::::::X::::::::::X",
+     "X:::::XXXXXXX:::::::::X::X::::::::::::::XX",
+     "X:::*::::::::::::::::::::::X:::::::::::::X",
+     "X::::::::::::::::::vvv:::::::::::::::::::X",
+     "~~~~~~~~~~~~~~~~~~~vvv~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~vvv~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~vvv~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    ],
+    "c25": {
+     "walls": [
+      [
+       "laterite",
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       2,
+       0,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       3,
+       0,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       4,
+       0,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       5,
+       0,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       6,
+       0,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       7,
+       0,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       8,
+       0,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       9,
+       0,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       10,
+       0,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       11,
+       0,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       12,
+       0,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       13,
+       0,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       14,
+       0,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       15,
+       0,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       16,
+       0,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       17,
+       0,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       18,
+       0,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       19,
+       0,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       20,
+       0,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       21,
+       0,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       22,
+       0,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       23,
+       0,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       24,
+       0,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       25,
+       0,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       26,
+       0,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       27,
+       0,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       28,
+       0,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       29,
+       0,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       30,
+       0,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       31,
+       0,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       32,
+       0,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       33,
+       0,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       34,
+       0,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       35,
+       0,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       36,
+       0,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       37,
+       0,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       38,
+       0,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       39,
+       0,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       40,
+       0,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       41,
+       0,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       41,
+       1,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       0,
+       2,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       41,
+       2,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       0,
+       3,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       41,
+       3,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       0,
+       4,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       41,
+       4,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       0,
+       5,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       41,
+       5,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       0,
+       6,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       41,
+       6,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       0,
+       7,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       41,
+       7,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       0,
+       8,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       41,
+       8,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       0,
+       9,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       41,
+       9,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       0,
+       10,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       41,
+       10,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       0,
+       11,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       41,
+       11,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       0,
+       12,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       0,
+       13,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       0,
+       14,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       41,
+       14,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       0,
+       15,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       41,
+       15,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       0,
+       16,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       41,
+       16,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       0,
+       17,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       41,
+       17,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       0,
+       18,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       41,
+       18,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       0,
+       19,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       41,
+       19,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       0,
+       20,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       41,
+       20,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       0,
+       21,
+       1,
+       1
+      ],
+      [
+       "laterite",
+       41,
+       21,
+       1,
+       1
+      ]
+     ],
+     "decor": [
+      [
+       "c25_house",
+       5,
+       10
+      ],
+      [
+       "c25_house2",
+       12,
+       10
+      ],
+      [
+       "c25_tvshop",
+       21,
+       10
+      ],
+      [
+       "c25_plant",
+       34,
+       9
+      ],
+      [
+       "c25_stage",
+       9,
+       19
+      ],
+      [
+       "c25_well",
+       30,
+       18
+      ],
+      [
+       "c25_palm",
+       3,
+       4
+      ],
+      [
+       "c25_palm",
+       16,
+       3
+      ],
+      [
+       "c25_palm",
+       27,
+       4
+      ],
+      [
+       "c25_palm",
+       38,
+       17
+      ],
+      [
+       "c25_palm",
+       15,
+       18
+      ],
+      [
+       "c25_palm",
+       25,
+       19
+      ],
+      [
+       "c25_palm",
+       2,
+       18
+      ],
+      [
+       "c25_banana",
+       8,
+       2
+      ],
+      [
+       "c25_banana",
+       19,
+       2
+      ],
+      [
+       "c25_banana",
+       24,
+       2
+      ],
+      [
+       "c25_banana",
+       36,
+       2
+      ],
+      [
+       "c25_banana",
+       40,
+       19
+      ],
+      [
+       "c25_banana",
+       1,
+       15
+      ],
+      [
+       "c25_hibiscus",
+       13,
+       4
+      ],
+      [
+       "c25_hibiscus",
+       25,
+       5
+      ],
+      [
+       "c25_hibiscus",
+       22,
+       19
+      ],
+      [
+       "c25_hibiscus",
+       27,
+       20
+      ],
+      [
+       "c25_hibiscus",
+       17,
+       11
+      ],
+      [
+       "c25_pots",
+       7,
+       5
+      ],
+      [
+       "c25_pots",
+       2,
+       10
+      ],
+      [
+       "c25_pots",
+       36,
+       16
+      ],
+      [
+       "c25_crates",
+       39,
+       10
+      ],
+      [
+       "c25_crates",
+       16,
+       10
+      ],
+      [
+       "c25_teastall",
+       28,
+       10
+      ],
+      [
+       "c25_chairs",
+       31,
+       11
+      ],
+      [
+       "c25_scooter",
+       25,
+       10
+      ],
+      [
+       "c25_handcart",
+       26,
+       16
+      ],
+      [
+       "c25_pole",
+       10,
+       11
+      ],
+      [
+       "c25_pole",
+       33,
+       15
+      ],
+      [
+       "c25_puddle",
+       8,
+       15,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c25_puddle",
+       30,
+       13,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c25_puddle",
+       17,
+       16,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c25_fronds",
+       21,
+       15,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c25_fronds",
+       9,
+       16,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c25_coconuts",
+       17,
+       20,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c25_coconuts",
+       29,
+       5,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c25_canoe",
+       11,
+       21,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c25_sari",
+       33,
+       20,
+       {
+        "flat": true
+       }
+      ]
+     ],
+     "moving": [
+      [
+       "boat",
+       30,
+       25,
+       2
+      ],
+      [
+       "crowd",
+       3,
+       13,
+       [
+        "c25_rider",
+        16
+       ]
+      ],
+      [
+       "crowd",
+       38,
+       14,
+       [
+        "c25_tvowner",
+        26
+       ]
+      ],
+      [
+       "washing",
+       13,
+       7
+      ]
+     ],
+     "stations": [
+      {
+       "at": [
+        21,
+        11
+       ],
+       "name": "the TV shop",
+       "id": "shop"
+      }
+     ],
+     "people": [
+      {
+       "name": "Gulf Worker",
+       "sprite": "c25_gulfworker",
+       "talk": [
+        {
+         "lines": [
+          "Kerala, southern India, around 2000. I just came home from a building job in the Persian Gulf. Many of us work abroad.",
+          "Home looks different every time. Listen to the town. What is new here, and who is worried about it?"
+         ],
+         "if": [
+          "!c25_ker_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c25_ker_met"
+          ],
+          "note": "By the early 2000s Kerala, a state in southern India, felt the pull of the world. Many residents worked abroad, mainly in the Persian Gulf."
+         }
+        },
+        {
+         "lines": [
+          "You heard them. Now the engineer by the old houses wants a hand with the dishes."
+         ],
+         "if": [
+          "c25_voices>=3",
+          "!relay_played"
+         ],
+         "mark": true
+        },
+        {
+         "lines": [
+          "The signals are flowing. The shop has new TV sets coming. Bring three from the courier by the water."
+         ],
+         "if": [
+          "relay_played",
+          "!c25_tv_job"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c25_tv_job"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "Three sets, three more homes tuned to the world. Some cheer it. Some fear it. Both are part of the story.",
+          "Take this. It rolled out of my suitcase from the Gulf."
+         ],
+         "if": [
+          "c25_tv_done",
+          "!c25_ker_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c25_ker_done"
+          ],
+          "note": "Globalization brought new contact with the outside world, and new debate. Some welcomed new consumer standards. Others pushed back to protect local culture.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "Hear three people around town first: the shop owner, the rider and the woman at the well."
+         ],
+         "if": [
+          "c25_ker_met"
+         ]
+        },
+        {
+         "lines": [
+          "Three TV sets from the courier by the water, carried to the shop."
+         ],
+         "if": [
+          "c25_tv_job",
+          "!c25_tv_done"
+         ]
+        },
+        {
+         "lines": [
+          "The road east leads to the halls where the world tried to make rules for itself."
+         ]
+        }
+       ],
+       "id": "gulfworker",
+       "at": [
+        18,
+        13
+       ]
+      },
+      {
+       "name": "TV Shop Owner",
+       "sprite": "c25_tvowner",
+       "talk": [
+        {
+         "lines": [
+          "Channel V is the Indian version of MTV. It plays Japanese, Filipino and Arab music, and Indian music too.",
+          "The DJs are women of Indian origin from Britain or North America, and they speak English."
+         ],
+         "if": [
+          "c25_ker_met",
+          "!seen_tvowner"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_tvowner"
+          ],
+          "add": {
+           "c25_voices": 1
+          },
+          "note": "Channel V, the Indian version of MTV, played Japanese, Filipino, Arab and Indian music. Its DJs were women of Indian origin from Britain or North America, speaking English."
+         }
+        },
+        {
+         "lines": [
+          "One satellite dish and the whole world is in your living room."
+         ]
+        }
+       ],
+       "id": "tvowner",
+       "at": [
+        25,
+        12
+       ]
+      },
+      {
+       "name": "Young Rider",
+       "sprite": "c25_rider",
+       "talk": [
+        {
+         "lines": [
+          "Look at this motorbike. Chetu! That means cool. It started as lower-caste slang.",
+          "Jeans, cars, a new bike. Everybody wants the new things now."
+         ],
+         "if": [
+          "c25_ker_met",
+          "!seen_rider"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_rider"
+          ],
+          "add": {
+           "c25_voices": 1
+          },
+          "note": "A word from lower-caste slang, chetu, came to mean cool in Kerala. It was used for jeans, cars and a new motorbike, signs of new consumer standards."
+         }
+        },
+        {
+         "lines": [
+          "Chetu. Say it right and people will think you are from here."
+         ]
+        }
+       ],
+       "id": "rider",
+       "at": [
+        33,
+        14
+       ]
+      },
+      {
+       "name": "Woman at the Well",
+       "sprite": "c25_wellkeeper",
+       "talk": [
+        {
+         "lines": [
+          "Not everything new is welcome. People here accuse the big bottling plant of contaminating our water.",
+          "A global soft drink, and a local well. Which one matters more?"
+         ],
+         "if": [
+          "c25_ker_met",
+          "!seen_wellkeeper"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_wellkeeper"
+          ],
+          "add": {
+           "c25_voices": 1
+          },
+          "note": "Opposition surfaced too. A local Coca-Cola bottling plant in Kerala was accused of contaminating the water."
+         }
+        },
+        {
+         "lines": [
+          "Our water came first. We will keep asking questions."
+         ]
+        }
+       ],
+       "id": "wellkeeper",
+       "at": [
+        31,
+        18
+       ]
+      },
+      {
+       "name": "Satellite Engineer",
+       "sprite": "c25_tech",
+       "talk": [
+        {
+         "lines": [
+          "Each new link made the world smaller. Lock onto each signal, then tell me which link came next."
+         ],
+         "if": [
+          "c25_voices>=3",
+          "!relay_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:relay"
+         }
+        },
+        {
+         "lines": [
+          "Jet planes, satellites, phones, the Web. Distance keeps shrinking."
+         ],
+         "if": [
+          "relay_played"
+         ]
+        },
+        {
+         "lines": [
+          "Busy aligning dishes. Talk to the man back from the Gulf first."
+         ]
+        }
+       ],
+       "id": "tech",
+       "at": [
+        5,
+        16
+       ]
+      },
+      {
+       "name": "Courier",
+       "sprite": "c25_courier",
+       "talk": [
+        {
+         "lines": [
+          "Three TV sets, fresh off the boat. The shop is up on the main road."
+         ],
+         "if": [
+          "c25_tv_job",
+          "!c25_tv_done",
+          "!carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:tv"
+         }
+        },
+        {
+         "lines": [
+          "Get those where they belong first."
+         ],
+         "if": [
+          "carrying"
+         ]
+        },
+        {
+         "lines": [
+          "Boxes from everywhere land on this jetty."
+         ]
+        }
+       ],
+       "id": "courier",
+       "at": [
+        36,
+        19
+       ]
+      },
+      {
+       "name": "Pageant Organizer",
+       "sprite": "c25_organizer",
+       "talk": [
+        {
+         "lines": [
+          "Beauty pageants spread across India after an Indian woman won Miss Universe in the 1990s.",
+          "Hindu nationalists objected: in India, they said, the woman is not meant to be sold."
+         ],
+         "if": [
+          "c25_ker_met",
+          "!c25_pag_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c25_pag_met"
+          ],
+          "note": "Beauty pageants spread in India after an Indian woman won Miss Universe in the 1990s. Hindu nationalists condemned them."
+         }
+        },
+        {
+         "lines": [
+          "So we tried a compromise. Traditional costume, plus a test on Keralan culture. It failed.",
+          "Those who wanted the pageant lacked the knowledge, and those with the knowledge skipped it. Now you take my test."
+         ],
+         "if": [
+          "c25_pag_met",
+          "!c25_q1"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "vocab",
+          "count": 1,
+          "win": {
+           "lines": [
+            "You passed. That is more than our contestants did."
+           ],
+           "do": {
+            "set": [
+             "c25_q1"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Not quite. Ask me again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "The global contest and the local one did not mix easily."
+         ]
+        }
+       ],
+       "id": "organizer",
+       "at": [
+        12,
+        16
+       ]
+      },
+      {
+       "name": "Dish Installer",
+       "sprite": "c25_dishman",
+       "talk": [
+        {
+         "lines": [
+          "This big dish needs two people. One turns it from the crank by the old wall. One tunes the TV set down by the water.",
+          "With a friend, stand on both pads together. Alone, step on the crank, then run to the set before the dish drifts back."
+         ],
+         "if": [
+          "!c25_coop_dish"
+         ],
+         "mark": true
+        },
+        {
+         "lines": [
+          "Three channels clear. Japanese, Filipino and Arab music, all in Kerala."
+         ],
+         "if": [
+          "c25_coop_dish"
+         ]
+        }
+       ],
+       "id": "dishman",
+       "at": [
+        23,
+        5
+       ]
+      }
+     ],
+     "plates": [
+      {
+       "id": "crank",
+       "at": [
+        6,
+        4
+       ],
+       "mission": "dish",
+       "role": "crank",
+       "label": "Turn the dish"
+      },
+      {
+       "id": "tuner",
+       "at": [
+        37,
+        20
+       ],
+       "mission": "dish",
+       "role": "tuner",
+       "label": "Tune the set"
+      }
+     ],
+     "levels": [
+      [
+       1,
+       1,
+       40,
+       6,
+       2
+      ],
+      [
+       1,
+       18,
+       40,
+       4,
+       0
+      ]
+     ],
+     "steps": [
+      [
+       4,
+       6
+      ],
+      [
+       5,
+       6
+      ],
+      [
+       20,
+       6
+      ],
+      [
+       21,
+       6
+      ],
+      [
+       39,
+       6
+      ],
+      [
+       40,
+       6
+      ],
+      [
+       5,
+       17
+      ],
+      [
+       6,
+       17
+      ],
+      [
+       20,
+       17
+      ],
+      [
+       21,
+       17
+      ],
+      [
+       28,
+       17
+      ],
+      [
+       34,
+       17
+      ],
+      [
+       35,
+       17
+      ]
+     ]
+    },
+    "clouds": false
+   },
+   "halls": {
+    "name": "Halls of the World, 1944 to 1995",
+    "sub": "Rules for one world",
+    "scrolls": [
+     "The world bodies aimed to stop a repeat of the trade breakdowns of the 1930s.",
+     "The communist bloc did not join the new money bodies at first. China opened up in 1978 and the Soviet Union in 1985.",
+     "Rape was recognized as an international war crime by the 1990s, a major step for human rights."
+    ],
+    "exits": {
+     "x": {
+      "to": "kerala",
+      "at": "p",
+      "travel": "Back to southern India...\n\nKerala."
+     },
+     "p": {
+      "to": "port",
+      "at": "x",
+      "travel": "Out to the docks...\n\nA container port, 1980s and 1990s.",
+      "if": [
+       "c25_hall_done"
+      ],
+      "locked": "The delegate still needs your help."
+     }
+    },
+    "map": [
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "X________________________________________X",
+     "X_*____________________________________*_X",
+     "X_____________::::::::::::::_____________X",
+     "X_____________::::::::::::::_____________X",
+     "X_____________::::::::::::::_____________X",
+     "X_____________:::XXXXXXXXX::_____________X",
+     "X_____________:::XXXXXXXXX::_____________X",
+     "X__XXX___XXX__:::XXXXXXXXX::___XXX___XXX_X",
+     "X_____________::::::::::::::_____________X",
+     "X_____________XXXXX:::::XXXX_____________X",
+     "X_X_____X_____X____________X_____X_____X_X",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
+     "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X",
+     "X_X_____X_____X____________X_____X_____X_X",
+     "X________________________________________X",
+     "XXXXXXXX___________XXXX___________XXXXXXXX",
+     "X_X______________________________________X",
+     "X____________________X___________________X",
+     "X___XXX____XXX_______________XXX____XXX__X",
+     "X_______________________________________XX",
+     "X________________________________XXXXX___X",
+     "X________________________________XXXXX___X",
+     "X________________X________X______________X",
+     "X____________________*___________________X",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+    ],
+    "c25": {
+     "walls": [
+      [
+       "glass",
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       2,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       3,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       4,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       5,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       6,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       7,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       8,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       9,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       10,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       11,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       12,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       13,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       14,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       15,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       16,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       17,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       18,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       19,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       20,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       21,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       22,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       23,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       24,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       25,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       26,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       27,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       28,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       29,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       30,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       31,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       32,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       33,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       34,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       35,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       36,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       37,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       38,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       39,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       40,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       1,
+       1,
+       1
+      ],
+      [
+       "glass",
+       0,
+       2,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       2,
+       1,
+       1
+      ],
+      [
+       "glass",
+       0,
+       3,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       3,
+       1,
+       1
+      ],
+      [
+       "glass",
+       0,
+       4,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       4,
+       1,
+       1
+      ],
+      [
+       "glass",
+       0,
+       5,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       5,
+       1,
+       1
+      ],
+      [
+       "glass",
+       0,
+       6,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       6,
+       1,
+       1
+      ],
+      [
+       "glass",
+       0,
+       7,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       7,
+       1,
+       1
+      ],
+      [
+       "glass",
+       0,
+       8,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       8,
+       1,
+       1
+      ],
+      [
+       "glass",
+       0,
+       9,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       9,
+       1,
+       1
+      ],
+      [
+       "glass",
+       0,
+       10,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       10,
+       1,
+       1
+      ],
+      [
+       "glass",
+       0,
+       11,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       11,
+       1,
+       1
+      ],
+      [
+       "glass",
+       0,
+       12,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       12,
+       1,
+       1
+      ],
+      [
+       "glass",
+       0,
+       15,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       15,
+       1,
+       1
+      ],
+      [
+       "glass",
+       0,
+       16,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       16,
+       1,
+       1
+      ],
+      [
+       "glass",
+       0,
+       17,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       17,
+       1,
+       1
+      ],
+      [
+       "glass",
+       0,
+       18,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       18,
+       1,
+       1
+      ],
+      [
+       "glass",
+       0,
+       19,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       19,
+       1,
+       1
+      ],
+      [
+       "glass",
+       0,
+       20,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       20,
+       1,
+       1
+      ],
+      [
+       "glass",
+       0,
+       21,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       21,
+       1,
+       1
+      ],
+      [
+       "glass",
+       0,
+       22,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       22,
+       1,
+       1
+      ],
+      [
+       "glass",
+       0,
+       23,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       23,
+       1,
+       1
+      ],
+      [
+       "glass",
+       0,
+       24,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       24,
+       1,
+       1
+      ],
+      [
+       "glass",
+       0,
+       25,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       25,
+       1,
+       1
+      ],
+      [
+       "glass",
+       0,
+       26,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       26,
+       1,
+       1
+      ],
+      [
+       "glass",
+       0,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       1,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       2,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       3,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       4,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       5,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       6,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       7,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       8,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       9,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       10,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       11,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       12,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       13,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       14,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       15,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       16,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       17,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       18,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       19,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       20,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       21,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       22,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       23,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       24,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       25,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       26,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       27,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       28,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       29,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       30,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       31,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       32,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       33,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       34,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       35,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       36,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       37,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       38,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       39,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       40,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       1,
+       18,
+       7,
+       1
+      ],
+      [
+       "glass",
+       34,
+       18,
+       7,
+       1
+      ],
+      [
+       "kerb",
+       19,
+       18,
+       4,
+       1
+      ]
+     ],
+     "decor": [
+      [
+       "c25_council",
+       21,
+       8
+      ],
+      [
+       "c25_desk",
+       4,
+       8
+      ],
+      [
+       "c25_desk",
+       10,
+       8
+      ],
+      [
+       "c25_desk",
+       32,
+       8
+      ],
+      [
+       "c25_desk",
+       38,
+       8
+      ],
+      [
+       "c25_desk",
+       5,
+       21
+      ],
+      [
+       "c25_desk",
+       12,
+       21
+      ],
+      [
+       "c25_desk",
+       30,
+       21
+      ],
+      [
+       "c25_desk",
+       37,
+       21
+      ],
+      [
+       "c25_press",
+       35,
+       24
+      ],
+      [
+       "c25_plant_pot",
+       2,
+       11
+      ],
+      [
+       "c25_plant_pot",
+       39,
+       11
+      ],
+      [
+       "c25_plant_pot",
+       2,
+       16
+      ],
+      [
+       "c25_plant_pot",
+       39,
+       16
+      ],
+      [
+       "c25_column",
+       8,
+       11
+      ],
+      [
+       "c25_column",
+       8,
+       16
+      ],
+      [
+       "c25_column",
+       14,
+       11
+      ],
+      [
+       "c25_column",
+       14,
+       16
+      ],
+      [
+       "c25_column",
+       27,
+       11
+      ],
+      [
+       "c25_column",
+       27,
+       16
+      ],
+      [
+       "c25_column",
+       33,
+       11
+      ],
+      [
+       "c25_column",
+       33,
+       16
+      ],
+      [
+       "c25_bench",
+       17,
+       25
+      ],
+      [
+       "c25_bench",
+       26,
+       25
+      ],
+      [
+       "c25_files",
+       2,
+       19
+      ],
+      [
+       "c25_files",
+       40,
+       22
+      ],
+      [
+       "c25_globe",
+       21,
+       20
+      ]
+     ],
+     "moving": [
+      [
+       "flag",
+       15,
+       3
+      ],
+      [
+       "flag",
+       18,
+       3
+      ],
+      [
+       "flag",
+       24,
+       3
+      ],
+      [
+       "flag",
+       27,
+       3
+      ],
+      [
+       "crowd",
+       3,
+       14,
+       [
+        "c25_delegate2",
+        14
+       ]
+      ],
+      [
+       "crowd",
+       38,
+       15,
+       [
+        "c25_runner",
+        27
+       ]
+      ]
+     ],
+     "stations": [
+      {
+       "at": [
+        35,
+        25
+       ],
+       "name": "the press room",
+       "id": "press"
+      }
+     ],
+     "people": [
+      {
+       "name": "UN Delegate",
+       "sprite": "c25_delegate",
+       "talk": [
+        {
+         "lines": [
+          "After the Second World War the winners built new world bodies. The United Nations was formed in 1945.",
+          "These halls stand for them all. Meet the people from the three money bodies first."
+         ],
+         "if": [
+          "!c25_hall_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c25_hall_met"
+          ],
+          "note": "The United Nations was formed in 1945 and began meeting in 1946, with headquarters in New York. It was one of several world bodies built after World War II."
+         }
+        },
+        {
+         "lines": [
+          "Three bodies, three jobs. The archivist down south has a muddle of papers to sort."
+         ],
+         "if": [
+          "c25_inst>=3",
+          "!halls_played"
+         ],
+         "mark": true
+        },
+        {
+         "lines": [
+          "Well sorted. Now the declaration must go out. The runner has copies for the press room."
+         ],
+         "if": [
+          "halls_played",
+          "!c25_decl_job"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c25_decl_job"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "The words are out in the world. Rules on paper do not change lives overnight, but they set a standard.",
+          "Take this glowing seal. It was stuck to the treaty folder."
+         ],
+         "if": [
+          "c25_decl_done",
+          "!c25_hall_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c25_hall_done"
+          ],
+          "note": "UN human rights campaigns, joined with growing cities and economies, encouraged change. Child marriage rates fell fast by the late 1900s and schooling spread.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "Hear the money bodies first: the IMF, the World Bank and the trade official."
+         ],
+         "if": [
+          "c25_hall_met"
+         ]
+        },
+        {
+         "lines": [
+          "Three copies to the press room in the south-east corner."
+         ],
+         "if": [
+          "c25_decl_job",
+          "!c25_decl_done"
+         ]
+        },
+        {
+         "lines": [
+          "East of here the factories and ports go global."
+         ]
+        }
+       ],
+       "id": "delegate",
+       "at": [
+        21,
+        13
+       ]
+      },
+      {
+       "name": "IMF Official",
+       "sprite": "c25_imf",
+       "talk": [
+        {
+         "lines": [
+          "A 1944 conference at Bretton Woods, New Hampshire, made the International Monetary Fund.",
+          "We help steady currencies and lend to nations with short-term money trouble. The goal: no repeat of the 1930s."
+         ],
+         "if": [
+          "c25_hall_met",
+          "!seen_imf"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_imf"
+          ],
+          "add": {
+           "c25_inst": 1
+          },
+          "note": "The Bretton Woods conference of 1944 created the International Monetary Fund to stabilize currencies and lend to nations with temporary economic problems."
+         }
+        },
+        {
+         "lines": [
+          "The communist bloc stayed out of these bodies at first."
+         ]
+        }
+       ],
+       "id": "imf",
+       "at": [
+        4,
+        10
+       ]
+      },
+      {
+       "name": "World Bank Officer",
+       "sprite": "c25_bank",
+       "talk": [
+        {
+         "lines": [
+          "The body that became the World Bank was given funds for development.",
+          "First we paid to rebuild after the war. Later the loans went to help poorer regions grow."
+         ],
+         "if": [
+          "c25_hall_met",
+          "!seen_bank"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_bank"
+          ],
+          "add": {
+           "c25_inst": 1
+          },
+          "note": "Another body from the same agreements became the World Bank. It funded development, first postwar recovery and then help for regional growth."
+         }
+        },
+        {
+         "lines": [
+          "Loans are never free. Many borrowers had to accept our conditions."
+         ]
+        }
+       ],
+       "id": "bank",
+       "at": [
+        10,
+        10
+       ]
+      },
+      {
+       "name": "Trade Official",
+       "sprite": "c25_wto",
+       "talk": [
+        {
+         "lines": [
+          "The World Trade Organization came much later, in 1995. Its job is to lower barriers to trade.",
+          "Fewer tariffs, more goods crossing borders. Not everyone likes that, as you will see in Seattle."
+         ],
+         "if": [
+          "c25_hall_met",
+          "!seen_wto"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_wto"
+          ],
+          "add": {
+           "c25_inst": 1
+          },
+          "note": "The World Trade Organization was formed in 1995 to cut trade barriers. It later became a target of protest."
+         }
+        },
+        {
+         "lines": [
+          "Open trade made some regions rich fast and left others behind."
+         ]
+        }
+       ],
+       "id": "wto",
+       "at": [
+        32,
+        10
+       ]
+      },
+      {
+       "name": "Archivist",
+       "sprite": "c25_archivist",
+       "talk": [
+        {
+         "lines": [
+          "My folders are all mixed up. IMF, World Bank, United Nations. Put each job in the right box."
+         ],
+         "if": [
+          "c25_inst>=3",
+          "!halls_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:halls"
+         }
+        },
+        {
+         "lines": [
+          "Thank you. Order in the archive, at least."
+         ],
+         "if": [
+          "halls_played"
+         ]
+        },
+        {
+         "lines": [
+          "Ask the delegate in the middle of the hall what we do here."
+         ]
+        }
+       ],
+       "id": "archivist",
+       "at": [
+        7,
+        24
+       ]
+      },
+      {
+       "name": "Security Council Aide",
+       "sprite": "c25_sc",
+       "talk": [
+        {
+         "lines": [
+          "The Security Council has five permanent members: the United States, Russia, China, Britain and France.",
+          "Between 1945 and 2013 the UN sent forces into conflicts 68 times. But a big power can block action."
+         ],
+         "if": [
+          "c25_hall_met",
+          "!c25_sc_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c25_sc_met"
+          ],
+          "note": "The UN Security Council has five permanent members with power to block action. From 1945 to 2013 the UN intervened in 68 conflicts."
+         }
+        },
+        {
+         "lines": [
+          "Peacekeepers can calm a war. They cannot always stop one."
+         ]
+        }
+       ],
+       "id": "sc",
+       "at": [
+        25,
+        9
+       ]
+      },
+      {
+       "name": "Rights Advocate",
+       "sprite": "c25_rights",
+       "talk": [
+        {
+         "lines": [
+          "In 1948 the UN issued the Universal Declaration of Human Rights. Freedom of religion, education, rights for minorities.",
+          "In the 1990s some East Asian governments objected that these were Western values."
+         ],
+         "if": [
+          "c25_hall_met",
+          "!c25_rights_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c25_rights_met"
+          ],
+          "note": "The UN's Universal Declaration of Human Rights of 1948 named rights for all, such as religion and education. Some East Asian countries objected in the 1990s."
+         }
+        },
+        {
+         "lines": [
+          "A right on paper is a promise someone still has to keep."
+         ]
+        }
+       ],
+       "id": "rights",
+       "at": [
+        14,
+        19
+       ]
+      },
+      {
+       "name": "Conference Organizer",
+       "sprite": "c25_women",
+       "talk": [
+        {
+         "lines": [
+          "From 1965 the UN held world conferences on women. Delegates from every region compared notes.",
+          "Global standards met local ones, and the arguments were fierce."
+         ],
+         "if": [
+          "c25_hall_met",
+          "!c25_women_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c25_women_met"
+          ],
+          "note": "From 1965 the UN held international conferences on the rights and conditions of women."
+         }
+        },
+        {
+         "lines": [
+          "We did not agree on everything. We did meet."
+         ]
+        }
+       ],
+       "id": "women",
+       "at": [
+        21,
+        22
+       ]
+      },
+      {
+       "name": "Youth Delegate",
+       "sprite": "c25_child",
+       "talk": [
+        {
+         "lines": [
+          "The 1989 treaty on the rights of the child was signed by almost everyone.",
+          "The United States alone did not sign. It saw the treaty as a meddling in national sovereignty."
+         ],
+         "if": [
+          "c25_hall_met",
+          "!c25_child_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c25_child_met"
+          ],
+          "note": "The 1989 UN convention on the rights of the child won almost every nation. The United States, citing national sovereignty, was the only one not to sign."
+         }
+        },
+        {
+         "lines": [
+          "Child labor fell, and more children went to school. Answer my question and this shiny pin is yours."
+         ],
+         "if": [
+          "c25_child_met",
+          "!c25_q2"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "cause",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Good answer. Keep the pin."
+           ],
+           "do": {
+            "set": [
+             "c25_q2"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Not quite. Ask me again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Rates of child marriage began to fall fast by the late 1900s."
+         ]
+        }
+       ],
+       "id": "child",
+       "at": [
+        28,
+        19
+       ]
+      },
+      {
+       "name": "Document Runner",
+       "sprite": "c25_runner",
+       "talk": [
+        {
+         "lines": [
+          "Copies of the declaration. Mind the desks. The press room is in the south-east."
+         ],
+         "if": [
+          "c25_decl_job",
+          "!c25_decl_done",
+          "!carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:decl"
+         }
+        },
+        {
+         "lines": [
+          "Get those where they belong first."
+         ],
+         "if": [
+          "carrying"
+         ]
+        },
+        {
+         "lines": [
+          "Paper, paper, paper. The world runs on it."
+         ]
+        }
+       ],
+       "id": "runner",
+       "at": [
+        13,
+        25
+       ]
+      }
+     ],
+     "plates": [],
+     "levels": [
+      [
+       14,
+       3,
+       14,
+       8,
+       2
+      ]
+     ],
+     "steps": [
+      [
+       19,
+       10
+      ],
+      [
+       20,
+       10
+      ],
+      [
+       21,
+       10
+      ],
+      [
+       22,
+       10
+      ],
+      [
+       23,
+       10
+      ]
+     ]
+    },
+    "clouds": false
+   },
+   "port": {
+    "name": "A Container Port, 1980s",
+    "sub": "Made everywhere, sold everywhere",
+    "ambient": "smoke",
+    "scrolls": [
+     "Stock exchanges now held shares in Chinese utilities and Brazilian steel as well as Western firms.",
+     "German cars, French tires and Dutch oil all had big operations in the United States.",
+     "Some regions, like parts of Africa, saw unemployment of 30 percent while capital rushed elsewhere."
+    ],
+    "exits": {
+     "x": {
+      "to": "halls",
+      "at": "p",
+      "travel": "Back to the halls...\n\nThe Halls of the World."
+     },
+     "p": {
+      "to": "seattle",
+      "at": "x",
+      "travel": "Across the Pacific...\n\nSeattle, December 1999.",
+      "if": [
+       "c25_port_done"
+      ],
+      "locked": "The executive is not done with you."
+     }
+    },
+    "map": [
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "X::::::::::::::::::::::::::::::::::::::::X",
+     "X:*::::::::::::::::::::::::::::::::::::::X",
+     "X::XXXX::XXXX:::::::::::::::::XXXX::XXXX:X",
+     "X::XXXX::XXXX::::XXXXXXXXX::::XXXX::XXXX:X",
+     "X::::::::::::::::XXXXXXXXX::X::::::::::::X",
+     "X:::::::::::::X::XXXXXXXXX:::::::::::::::X",
+     "X::XXXX::::::::::XXXXXXXXX::::::::::XXXX:X",
+     "X::XXXX::::::::::XXXXXXXXX::::::::::XXXX:X",
+     "X::::::::::::::::::::::::::::::::::X:::*:X",
+     "X:::::::X:::::::X:::::::X::::::::::::::::X",
+     "XXXXXX::XXXXXXXXXXXX:::XXXXXXXXXXXX::XXXXX",
+     "XrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrX",
+     "x........................................p",
+     "x........................................p",
+     "X........................................X",
+     "X:::::::::::::::::::::X::::::::::::::::::X",
+     "X:::XXXXX::::::::XXX:::::::::::XXXXX:::::X",
+     "X:::XXXXX::XXXXX:::::::::XXXXX:XXXXX:::::X",
+     "X:::::::::XXXXXX:::::X:::XXXXX:::::::::::X",
+     "X::::::::::XXXXX:::::::::XXXXX:::::::::*:X",
+     "XvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvX",
+     "XvvvvvXvvvvvvvvvXvvvvvvvvvXvvvvvvvvXvvvvvX",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    ],
+    "c25": {
+     "walls": [
+      [
+       "fence",
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       2,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       3,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       4,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       5,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       6,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       7,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       8,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       9,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       10,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       11,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       12,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       13,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       14,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       15,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       16,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       17,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       18,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       19,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       20,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       21,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       22,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       23,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       24,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       25,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       26,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       27,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       28,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       29,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       30,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       31,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       32,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       33,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       34,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       35,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       36,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       37,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       38,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       39,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       40,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       41,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       "fence",
+       41,
+       1,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       2,
+       1,
+       1
+      ],
+      [
+       "fence",
+       41,
+       2,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       3,
+       1,
+       1
+      ],
+      [
+       "fence",
+       41,
+       3,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       4,
+       1,
+       1
+      ],
+      [
+       "fence",
+       41,
+       4,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       5,
+       1,
+       1
+      ],
+      [
+       "fence",
+       41,
+       5,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       6,
+       1,
+       1
+      ],
+      [
+       "fence",
+       41,
+       6,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       7,
+       1,
+       1
+      ],
+      [
+       "fence",
+       41,
+       7,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       8,
+       1,
+       1
+      ],
+      [
+       "fence",
+       41,
+       8,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       9,
+       1,
+       1
+      ],
+      [
+       "fence",
+       41,
+       9,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       10,
+       1,
+       1
+      ],
+      [
+       "fence",
+       41,
+       10,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       11,
+       1,
+       1
+      ],
+      [
+       "fence",
+       41,
+       11,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       12,
+       1,
+       1
+      ],
+      [
+       "fence",
+       41,
+       12,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       15,
+       1,
+       1
+      ],
+      [
+       "fence",
+       41,
+       15,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       16,
+       1,
+       1
+      ],
+      [
+       "fence",
+       41,
+       16,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       17,
+       1,
+       1
+      ],
+      [
+       "fence",
+       41,
+       17,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       18,
+       1,
+       1
+      ],
+      [
+       "fence",
+       41,
+       18,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       19,
+       1,
+       1
+      ],
+      [
+       "fence",
+       41,
+       19,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       20,
+       1,
+       1
+      ],
+      [
+       "fence",
+       41,
+       20,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       21,
+       1,
+       1
+      ],
+      [
+       "fence",
+       41,
+       21,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       22,
+       1,
+       1
+      ],
+      [
+       "fence",
+       41,
+       22,
+       1,
+       1
+      ],
+      [
+       "container",
+       3,
+       3,
+       4,
+       2
+      ],
+      [
+       "container",
+       9,
+       3,
+       4,
+       2
+      ],
+      [
+       "container",
+       3,
+       7,
+       4,
+       2
+      ],
+      [
+       "container",
+       30,
+       3,
+       4,
+       2
+      ],
+      [
+       "container",
+       36,
+       3,
+       4,
+       2
+      ],
+      [
+       "container",
+       36,
+       7,
+       4,
+       2
+      ],
+      [
+       "container",
+       4,
+       17,
+       5,
+       2
+      ],
+      [
+       "container",
+       31,
+       17,
+       5,
+       2
+      ]
+     ],
+     "decor": [
+      [
+       "c25_office",
+       21,
+       8
+      ],
+      [
+       "c25_crane",
+       13,
+       20
+      ],
+      [
+       "c25_crane",
+       27,
+       20
+      ],
+      [
+       "c25_truck",
+       18,
+       17
+      ],
+      [
+       "c25_lamp",
+       2,
+       11
+      ],
+      [
+       "c25_lamp",
+       39,
+       11
+      ],
+      [
+       "c25_lamp",
+       21,
+       19
+      ],
+      [
+       "c25_oil",
+       8,
+       15,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c25_oil",
+       33,
+       14,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c25_oil",
+       25,
+       9,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c25_drums",
+       8,
+       10
+      ],
+      [
+       "c25_drums",
+       14,
+       6
+      ],
+      [
+       "c25_drums",
+       28,
+       5
+      ],
+      [
+       "c25_pallets",
+       24,
+       10
+      ],
+      [
+       "c25_pallets",
+       16,
+       10
+      ],
+      [
+       "c25_forklift",
+       35,
+       9
+      ],
+      [
+       "c25_bollard",
+       6,
+       22
+      ],
+      [
+       "c25_bollard",
+       16,
+       22
+      ],
+      [
+       "c25_bollard",
+       26,
+       22
+      ],
+      [
+       "c25_bollard",
+       35,
+       22
+      ],
+      [
+       "c25_cones",
+       22,
+       16
+      ],
+      [
+       "c25_cones",
+       10,
+       19
+      ],
+      [
+       "c25_rope",
+       10,
+       21,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c25_rope",
+       30,
+       21,
+       {
+        "flat": true
+       }
+      ]
+     ],
+     "moving": [
+      [
+       "boat",
+       21,
+       25,
+       1
+      ],
+      [
+       "smoke",
+       21,
+       2
+      ],
+      [
+       "crowd",
+       2,
+       15,
+       [
+        "c25_loader",
+        12
+       ]
+      ],
+      [
+       "crowd",
+       39,
+       13,
+       [
+        "c25_autoworker",
+        29
+       ]
+      ]
+     ],
+     "stations": [],
+     "people": [
+      {
+       "name": "Company Executive",
+       "sprite": "c25_exec",
+       "talk": [
+        {
+         "lines": [
+          "Welcome to the age of multinational companies. We make things wherever it is cheapest and sell them everywhere.",
+          "In the first half of the 1970s American investment abroad almost doubled. Go meet the people who make our goods."
+         ],
+         "if": [
+          "!c25_port_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c25_port_met"
+          ],
+          "note": "International investment rose fast after World War II. US investment abroad almost doubled in the first half of the 1970s, and multinational corporations spread."
+         }
+        },
+        {
+         "lines": [
+          "You met the links in the chain. The dispatcher needs help routing containers."
+         ],
+         "if": [
+          "c25_link>=3",
+          "!chain_played"
+         ],
+         "mark": true
+        },
+        {
+         "lines": [
+          "Every container to the right dock. By the 1980s our foreign work earned 25 to 40 percent of US company profits.",
+          "Here, a bonus. It was in the petty cash box, glowing."
+         ],
+         "if": [
+          "chain_played",
+          "!c25_port_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c25_port_done"
+          ],
+          "note": "By the 1980s foreign operations earned 25 to 40 percent of all US corporate profits. Companies moved work wherever wages were lower.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "Talk to three workers first: the car maker, the circuit board maker and the phone operator."
+         ],
+         "if": [
+          "c25_port_met"
+         ]
+        },
+        {
+         "lines": [
+          "Next stop is the street, where people are pushing back."
+         ]
+        }
+       ],
+       "id": "exec",
+       "at": [
+        21,
+        10
+       ]
+      },
+      {
+       "name": "Car Worker",
+       "sprite": "c25_autoworker",
+       "talk": [
+        {
+         "lines": [
+          "In the 1980s Japanese carmakers built factories in the United States and Europe. Japan's investment abroad rose 15-fold in the 1970s.",
+          "The new Volkswagen bug of the late 1990s? Built entirely in Mexico, sold all over the world."
+         ],
+         "if": [
+          "c25_port_met",
+          "!seen_autoworker"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_autoworker"
+          ],
+          "add": {
+           "c25_link": 1
+          },
+          "note": "Japan's foreign investment rose 15-fold in the 1970s, and its carmakers built plants abroad in the 1980s. The updated VW bug was made entirely in Mexico."
+         }
+        },
+        {
+         "lines": [
+          "One American car can hold parts from Japan, Korea and Mexico."
+         ]
+        }
+       ],
+       "id": "autoworker",
+       "at": [
+        9,
+        14
+       ]
+      },
+      {
+       "name": "Circuit Board Maker",
+       "sprite": "c25_boardmaker",
+       "talk": [
+        {
+         "lines": [
+          "Computer boards for big firms are made by women in the West Indies and in Africa.",
+          "The design comes from one country, the hands from another. That is the new division of labor."
+         ],
+         "if": [
+          "c25_port_met",
+          "!seen_boardmaker"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_boardmaker"
+          ],
+          "add": {
+           "c25_link": 1
+          },
+          "note": "Multinationals divided labor worldwide. Computer boards, for example, were made by women in the West Indies and Africa."
+         }
+        },
+        {
+         "lines": [
+          "Small fingers, fine wires, long hours."
+         ]
+        }
+       ],
+       "id": "boardmaker",
+       "at": [
+        30,
+        10
+       ]
+      },
+      {
+       "name": "Phone Operator",
+       "sprite": "c25_callcenter",
+       "talk": [
+        {
+         "lines": [
+          "Hello, how can I help you? I answer calls for an American company, from India.",
+          "Wages here are lower, and English is widely spoken. Even office work can be moved now."
+         ],
+         "if": [
+          "c25_port_met",
+          "!seen_callcenter"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_callcenter"
+          ],
+          "add": {
+           "c25_link": 1
+          },
+          "note": "Even clerical jobs were outsourced. Telephone services for many American companies moved to India, where wages were lower and English was widely spoken."
+         }
+        },
+        {
+         "lines": [
+          "Night shift here is daytime for the caller."
+         ]
+        }
+       ],
+       "id": "callcenter",
+       "at": [
+        34,
+        14
+       ]
+      },
+      {
+       "name": "Dock Dispatcher",
+       "sprite": "c25_dispatcher",
+       "talk": [
+        {
+         "lines": [
+          "Containers are coming fast. Flip the switches and send each one to the right dock."
+         ],
+         "if": [
+          "c25_link>=3",
+          "!chain_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:chain"
+         }
+        },
+        {
+         "lines": [
+          "Firms chase cheap wages. Jobs left Mexico for China and Vietnam."
+         ],
+         "if": [
+          "chain_played"
+         ]
+        },
+        {
+         "lines": [
+          "Too busy. See the executive in the office first."
+         ]
+        }
+       ],
+       "id": "dispatcher",
+       "at": [
+        14,
+        9
+       ]
+      },
+      {
+       "name": "Factory Worker from Mexico",
+       "sprite": "c25_borderworker",
+       "talk": [
+        {
+         "lines": [
+          "I work in an American factory in northern Mexico. We make goods to sell back in the United States.",
+          "Our wages are barely a tenth of a US worker's. The plant leaks chemicals. Still, it pays better than many Mexican firms."
+         ],
+         "if": [
+          "c25_port_met",
+          "!c25_border_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c25_border_met"
+          ],
+          "note": "American factories in northern Mexico paid barely 10 percent of US wages and often leaked chemical waste, yet often paid better than Mexican firms."
+         }
+        },
+        {
+         "lines": [
+          "Many of us are women, and we found the foreign bosses better behaved. Test me on the new economy words."
+         ],
+         "if": [
+          "c25_border_met",
+          "!c25_q3"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "vocab",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Right. Here, from my lunch tin."
+           ],
+           "do": {
+            "set": [
+             "c25_q3"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Not quite. Ask me again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Will our skills lead to better jobs? Nobody knows yet."
+         ]
+        }
+       ],
+       "id": "borderworker",
+       "at": [
+        25,
+        17
+       ]
+      },
+      {
+       "name": "Crane Loader",
+       "sprite": "c25_loader",
+       "talk": [
+        {
+         "lines": [
+          "This crane takes two. One runs it from the cab up north, one hooks the load down at the far dock.",
+          "With a friend, stand on both pads at once. Alone, start the cab, then dash to the hook before it stalls."
+         ],
+         "if": [
+          "!c25_coop_crane"
+         ],
+         "mark": true
+        },
+        {
+         "lines": [
+          "Engines from Japan, parts from Korea and Mexico. One car, many countries."
+         ],
+         "if": [
+          "c25_coop_crane"
+         ]
+        }
+       ],
+       "id": "loader",
+       "at": [
+        7,
+        20
+       ]
+      }
+     ],
+     "plates": [
+      {
+       "id": "cab",
+       "at": [
+        11,
+        10
+       ],
+       "mission": "crane",
+       "role": "cab",
+       "label": "Run the crane"
+      },
+      {
+       "id": "hook",
+       "at": [
+        36,
+        20
+       ],
+       "mission": "crane",
+       "role": "hook",
+       "label": "Hook the load"
+      }
+     ],
+     "levels": [
+      [
+       1,
+       1,
+       40,
+       11,
+       2
+      ]
+     ],
+     "steps": [
+      [
+       6,
+       11
+      ],
+      [
+       7,
+       11
+      ],
+      [
+       20,
+       11
+      ],
+      [
+       21,
+       11
+      ],
+      [
+       22,
+       11
+      ],
+      [
+       35,
+       11
+      ],
+      [
+       36,
+       11
+      ]
+     ]
+    },
+    "clouds": false
+   },
+   "seattle": {
+    "name": "Seattle, December 1999",
+    "sub": "The battle for Seattle",
+    "ambient": "rain",
+    "scrolls": [
+     "Global culture spread: American Christmas trappings reached Istanbul, and northern Mexico took up Halloween.",
+     "Basketball leagues grew in most of Europe, Latin America and Asia by the early 2000s.",
+     "Some movements, like the Taliban in Afghanistan, rejected global culture completely."
+    ],
+    "exits": {
+     "x": {
+      "to": "port",
+      "at": "p",
+      "travel": "Back to the docks...\n\nThe container port."
+     },
+     "p": {
+      "to": "rising",
+      "at": "x",
+      "travel": "West to the new workshops of the world...\n\nThe rising giants, 1978 to 2010.",
+      "if": [
+       "c25_sea_done"
+      ],
+      "locked": "The march is not over yet."
+     }
+    },
+    "map": [
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "X,,,XXXXXXXXX,,,,,,,,,,,,,,,,XXXXXXXXX,,,X",
+     "X,,,XXXXXXXXX,,,,,XXXXXXX,,,,XXXXXXXXX,,,X",
+     "X,,,XXXXXXXXX,X,,,XXXXXXX,,X,XXXXXXXXX,,,X",
+     "X,,,XXXXXXXXX,,,,,XXXXXXX,,,,XXXXXXXXX,,,X",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X",
+     "XXXXXXXXXXXXX..__.........__.XXXXXXXXXXXXX",
+     "X.............X__.........__.X...........X",
+     "X.*............__.........__...........*.X",
+     "X............X.__..XXXX...__.............X",
+     "X..............__.........__............XX",
+     "X..............__.........__.............X",
+     "X.X............__.........__.............X",
+     "x..............__.........__.............p",
+     "x..............__.........__.............p",
+     "X..............__.........__.............X",
+     "X..............__.........__..X..........X",
+     "X..............__..XXXX...__.............X",
+     "X.........X....__.........__...X.........X",
+     "X..X..........X__...XXX...__.X........X..X",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X",
+     "X,,X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X",
+     "X,,,,,,,,,,,,,,,,,,,,,,,X,,,,,,,,,,,,,X,,X",
+     "X....XXXXXXX..................XXXXXXX....X",
+     "X....XXXXXXX..................XXXXXXX....X",
+     "X....XXXXXXX..................XXXXXXX....X",
+     "X....................*...................X",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+    ],
+    "c25": {
+     "walls": [
+      [
+       "brick",
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       2,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       3,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       4,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       5,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       6,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       7,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       8,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       9,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       10,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       11,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       12,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       13,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       14,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       15,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       16,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       17,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       18,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       19,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       20,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       21,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       22,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       23,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       24,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       25,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       26,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       27,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       28,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       29,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       30,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       31,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       32,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       33,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       34,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       35,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       36,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       37,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       38,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       39,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       40,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       1,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       2,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       2,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       3,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       3,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       4,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       4,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       5,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       5,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       6,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       6,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       7,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       7,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       8,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       8,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       9,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       9,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       10,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       10,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       11,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       11,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       12,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       12,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       15,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       15,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       16,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       16,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       17,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       17,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       18,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       18,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       19,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       19,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       20,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       20,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       21,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       21,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       22,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       22,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       23,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       23,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       24,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       24,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       25,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       25,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       26,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       26,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       1,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       2,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       3,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       4,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       5,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       6,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       7,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       8,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       9,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       10,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       11,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       12,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       13,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       14,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       15,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       16,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       17,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       18,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       19,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       20,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       21,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       22,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       23,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       24,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       25,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       26,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       27,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       28,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       29,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       30,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       31,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       32,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       33,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       34,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       35,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       36,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       37,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       38,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       39,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       40,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       27,
+       1,
+       1
+      ],
+      [
+       "barrier",
+       19,
+       9,
+       4,
+       1
+      ],
+      [
+       "barrier",
+       19,
+       17,
+       4,
+       1
+      ],
+      [
+       "kerb",
+       1,
+       6,
+       12,
+       1
+      ],
+      [
+       "kerb",
+       29,
+       6,
+       12,
+       1
+      ]
+     ],
+     "decor": [
+      [
+       "c25_burger",
+       8,
+       4
+      ],
+      [
+       "c25_block",
+       33,
+       4
+      ],
+      [
+       "c25_shop",
+       21,
+       4
+      ],
+      [
+       "c25_shop2",
+       8,
+       25
+      ],
+      [
+       "c25_shop",
+       33,
+       25
+      ],
+      [
+       "c25_lamp",
+       3,
+       19
+      ],
+      [
+       "c25_lamp",
+       38,
+       19
+      ],
+      [
+       "c25_lamp",
+       14,
+       19
+      ],
+      [
+       "c25_lamp",
+       29,
+       19
+      ],
+      [
+       "c25_lamp",
+       14,
+       7
+      ],
+      [
+       "c25_lamp",
+       29,
+       7
+      ],
+      [
+       "c25_puddle",
+       5,
+       12,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c25_puddle",
+       22,
+       13,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c25_puddle",
+       36,
+       15,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c25_puddle",
+       10,
+       21,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c25_puddle",
+       31,
+       11,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c25_sign",
+       12,
+       15,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c25_sign",
+       25,
+       11,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c25_sign",
+       34,
+       16,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c25_car",
+       14,
+       3,
+       {
+        "dx": 8
+       }
+      ],
+      [
+       "c25_car",
+       27,
+       3,
+       {
+        "dx": 8
+       }
+      ],
+      [
+       "c25_car",
+       3,
+       21,
+       {
+        "dx": 8
+       }
+      ],
+      [
+       "c25_car",
+       24,
+       22,
+       {
+        "dx": 8
+       }
+      ],
+      [
+       "c25_car",
+       38,
+       22,
+       {
+        "dx": 8
+       }
+      ],
+      [
+       "c25_hydrant",
+       31,
+       18
+      ],
+      [
+       "c25_hydrant",
+       10,
+       18
+      ],
+      [
+       "c25_bin",
+       2,
+       12
+      ],
+      [
+       "c25_bin",
+       40,
+       10
+      ],
+      [
+       "c25_newsbox",
+       13,
+       9
+      ],
+      [
+       "c25_newsbox",
+       30,
+       16
+      ],
+      [
+       "c25_shelter",
+       21,
+       19
+      ]
+     ],
+     "moving": [
+      [
+       "crowd",
+       3,
+       11,
+       [
+        "c25_turtle",
+        13
+       ]
+      ],
+      [
+       "crowd",
+       38,
+       12,
+       [
+        "c25_steel",
+        29
+       ]
+      ],
+      [
+       "crowd",
+       3,
+       16,
+       [
+        "c25_steel",
+        12
+       ]
+      ],
+      [
+       "crowd",
+       38,
+       17,
+       [
+        "c25_turtle",
+        30
+       ]
+      ]
+     ],
+     "stations": [],
+     "people": [
+      {
+       "name": "March Volunteer",
+       "sprite": "c25_volunteer",
+       "talk": [
+        {
+         "lines": [
+          "Seattle, December 1999. The World Trade Organization meets here, and thousands have come to protest.",
+          "To get why, first see how one burger chain went global. Talk to the people by the burger bar."
+         ],
+         "if": [
+          "!c25_sea_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c25_sea_met"
+          ],
+          "note": "In December 1999 a World Trade Organization meeting in Seattle drew huge protests against globalization."
+         }
+        },
+        {
+         "lines": [
+          "You see how far it spread. The writer by the shops is building a timeline."
+         ],
+         "if": [
+          "c25_mix>=3",
+          "!order_played"
+         ],
+         "mark": true
+        },
+        {
+         "lines": [
+          "Environmentalists and unions, side by side. People called it the battle for Seattle.",
+          "Take this. Someone dropped it in the march."
+         ],
+         "if": [
+          "c25_march>=3",
+          "!c25_sea_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c25_sea_done"
+          ],
+          "note": "In Seattle environmental groups and labor unions marched together against the WTO, chanting that the people would never be divided.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "Now meet the marchers: the sea turtle, the French farmer and the steelworker."
+         ],
+         "if": [
+          "order_played"
+         ],
+         "mark": true
+        },
+        {
+         "lines": [
+          "Talk to three people by the burger bar first."
+         ],
+         "if": [
+          "c25_sea_met"
+         ]
+        },
+        {
+         "lines": [
+          "East lie the new factory giants."
+         ]
+        }
+       ],
+       "id": "volunteer",
+       "at": [
+        21,
+        12
+       ]
+      },
+      {
+       "name": "Tokyo Visitor",
+       "sprite": "c25_tokyo",
+       "talk": [
+        {
+         "lines": [
+          "The burger chain began in Illinois in 1955. It reached Tokyo's Ginza district in 1971.",
+          "In Japan they call it makadonaldo. Some thought it was a Japanese company!"
+         ],
+         "if": [
+          "c25_sea_met",
+          "!seen_tokyo"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_tokyo"
+          ],
+          "add": {
+           "c25_mix": 1
+          },
+          "note": "McDonald's began in Illinois in 1955 and opened in Tokyo's Ginza in 1971. In Japan it was called makadonaldo."
+         }
+        },
+        {
+         "lines": [
+          "Fast food, eaten with chopsticks sometimes."
+         ]
+        }
+       ],
+       "id": "tokyo",
+       "at": [
+        4,
+        7
+       ]
+      },
+      {
+       "name": "Hong Kong Student",
+       "sprite": "c25_hk",
+       "talk": [
+        {
+         "lines": [
+          "In Hong Kong a fast-food outlet is a place to see and be seen. Young people hang out for hours.",
+          "The food is not always the point. It is the feeling of being part of the modern world."
+         ],
+         "if": [
+          "c25_sea_met",
+          "!seen_hk"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_hk"
+          ],
+          "add": {
+           "c25_mix": 1
+          },
+          "note": "In Hong Kong, McDonald's became a place for young people to see and be seen, a symbol of modern life."
+         }
+        },
+        {
+         "lines": [
+          "Each place made the chain a bit its own."
+         ]
+        }
+       ],
+       "id": "hk",
+       "at": [
+        11,
+        7
+       ]
+      },
+      {
+       "name": "Fry Cook",
+       "sprite": "c25_cook",
+       "talk": [
+        {
+         "lines": [
+          "In India we added vegetarian items to the menu. Menus everywhere mixed local tastes in.",
+          "By 1998 the chain was in 109 countries. In the 1990s it had a quarter of all restaurant dining in France."
+         ],
+         "if": [
+          "c25_sea_met",
+          "!seen_cook"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_cook"
+          ],
+          "add": {
+           "c25_mix": 1
+          },
+          "note": "McDonald's spread to 109 countries by 1998 and adapted menus, with vegetarian items in India. It drew 26 percent of French restaurant dining in the 1990s."
+         }
+        },
+        {
+         "lines": [
+          "Order up! One burger, made to local taste."
+         ]
+        }
+       ],
+       "id": "cook",
+       "at": [
+        18,
+        7
+       ]
+      },
+      {
+       "name": "History Writer",
+       "sprite": "c25_writer",
+       "talk": [
+        {
+         "lines": [
+          "I am mapping how things spread. Put the events in the right order for me."
+         ],
+         "if": [
+          "c25_mix>=3",
+          "!order_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:order"
+         }
+        },
+        {
+         "lines": [
+          "From one stand in Illinois to the whole world."
+         ],
+         "if": [
+          "order_played"
+         ]
+        },
+        {
+         "lines": [
+          "Ask the volunteer in the middle of the street first."
+         ]
+        }
+       ],
+       "id": "writer",
+       "at": [
+        24,
+        7
+       ]
+      },
+      {
+       "name": "Sea Turtle Marcher",
+       "sprite": "c25_turtle",
+       "talk": [
+        {
+         "lines": [
+          "Over 500 of us dressed as sea turtles. Why? A WTO panel ruled against a US law.",
+          "The law made shrimp boats use turtle-safe nets. The WTO called it an unfair trade barrier."
+         ],
+         "if": [
+          "order_played",
+          "!seen_turtle"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_turtle"
+          ],
+          "add": {
+           "c25_march": 1
+          },
+          "note": "Marchers dressed as sea turtles. A WTO tribunal had ruled that a US law requiring turtle excluder devices on shrimp nets was an unfair trade barrier."
+         }
+        },
+        {
+         "lines": [
+          "Trade rules versus nature rules. We know which side we are on."
+         ]
+        }
+       ],
+       "id": "turtle",
+       "at": [
+        9,
+        14
+       ]
+      },
+      {
+       "name": "José Bové",
+       "sprite": "c25_bove",
+       "talk": [
+        {
+         "lines": [
+          "I am a sheep farmer from Millau, in southern France. I led a raid on a McDonald's being built in Larzac.",
+          "The US had put a heavy tariff on our Roquefort cheese. Here, have a piece."
+         ],
+         "if": [
+          "order_played",
+          "!seen_bove"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_bove"
+          ],
+          "add": {
+           "c25_march": 1
+          },
+          "note": "José Bové, a French sheep farmer, raided a McDonald's under construction in Larzac to protest a heavy US tariff on Roquefort cheese."
+         }
+        },
+        {
+         "lines": [
+          "I do not want mercy. I want justice."
+         ]
+        }
+       ],
+       "id": "bove",
+       "at": [
+        6,
+        18
+       ]
+      },
+      {
+       "name": "Steelworker",
+       "sprite": "c25_steel",
+       "talk": [
+        {
+         "lines": [
+          "Steelworkers and longshoremen joined the march too. A union man led it beside an environmentalist.",
+          "A longshoreman from Tacoma carried a sign: Teamsters and Turtles Together at Last!"
+         ],
+         "if": [
+          "order_played",
+          "!seen_steel"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_steel"
+          ],
+          "add": {
+           "c25_march": 1
+          },
+          "note": "Steelworkers and longshoremen joined environmentalists in Seattle. One sign read Teamsters and Turtles Together at Last!"
+         }
+        },
+        {
+         "lines": [
+          "The people will never be divided!"
+         ]
+        }
+       ],
+       "id": "steel",
+       "at": [
+        33,
+        13
+       ]
+      },
+      {
+       "name": "Guest Worker",
+       "sprite": "c25_migrant",
+       "talk": [
+        {
+         "lines": [
+          "In the 1950s and 1960s Western Europe brought in guest workers from Turkey and North Africa. My father was one.",
+          "Now many of us travel back and forth. Home is in two places."
+         ],
+         "if": [
+          "c25_sea_met",
+          "!c25_mig_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c25_mig_met"
+          ],
+          "note": "Western Europe used guest workers from Turkey and North Africa from the 1950s. By 2000 a quarter of Americans came from homes where English was not the first language."
+         }
+        },
+        {
+         "lines": [
+          "Japan, whose people barely grew in number, brought workers from the Philippines and Southeast Asia."
+         ]
+        }
+       ],
+       "id": "migrant",
+       "at": [
+        30,
+        21
+       ]
+      },
+      {
+       "name": "Street Reporter",
+       "sprite": "c25_reporter",
+       "talk": [
+        {
+         "lines": [
+          "Global culture runs every way, not just from America. Kids here are crazy for Pokémon from Japan.",
+          "Japanese music and anime found fans in South Korea and the US. Jeans are everywhere."
+         ],
+         "if": [
+          "c25_sea_met",
+          "!c25_rep_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c25_rep_met"
+          ],
+          "note": "Culture spread from many sources. Japanese Pokémon games swept American children in the 1990s, and anime gained fans in South Korea and the United States."
+         }
+        },
+        {
+         "lines": [
+          "Quick, for my story. Which came first?"
+         ],
+         "if": [
+          "c25_rep_met",
+          "!c25_q4"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "timeline",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Nice. You can keep my lucky press pass."
+           ],
+           "do": {
+            "set": [
+             "c25_q4"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Not quite. Ask me again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "World Cup soccer and the Olympics drew the whole planet."
+         ]
+        }
+       ],
+       "id": "reporter",
+       "at": [
+        12,
+        21
+       ]
+      },
+      {
+       "name": "March Marshal",
+       "sprite": "c25_marshal",
+       "talk": [
+        {
+         "lines": [
+          "This banner needs two pole holders, one on each side of the street.",
+          "With a friend, stand on both pads together. Alone, grab the left pole, then run to the right before it slips."
+         ],
+         "if": [
+          "!c25_coop_banner"
+         ],
+         "mark": true
+        },
+        {
+         "lines": [
+          "Teamsters and Turtles Together at Last! What a sight."
+         ],
+         "if": [
+          "c25_coop_banner"
+         ]
+        }
+       ],
+       "id": "marshal",
+       "at": [
+        21,
+        15
+       ]
+      }
+     ],
+     "plates": [
+      {
+       "id": "left",
+       "at": [
+        15,
+        12
+       ],
+       "mission": "banner",
+       "role": "left",
+       "label": "Hold the left pole"
+      },
+      {
+       "id": "right",
+       "at": [
+        27,
+        12
+       ],
+       "mission": "banner",
+       "role": "right",
+       "label": "Hold the right pole"
+      }
+     ],
+     "levels": [],
+     "steps": []
+    },
+    "clouds": false
+   },
+   "rising": {
+    "name": "The Rising Giants",
+    "sub": "China, India and Brazil, 1978 to 2010",
+    "ambient": "smoke",
+    "scrolls": [
+     "Mexico, Turkey and Brazil became important industrial exporters by the 1980s.",
+     "Many Chinese factory workers moved from villages to cities but kept their village ties.",
+     "Some observers wondered if a vast East Asian industrial zone was forming, following Japan's lead."
+    ],
+    "exits": {
+     "x": {
+      "to": "seattle",
+      "at": "p",
+      "travel": "Back to Seattle...\n\nThe march."
+     },
+     "p": {
+      "to": "sky",
+      "at": "x",
+      "travel": "Up to the problems that cross every border...\n\nUnder One Sky.",
+      "if": [
+       "c25_rise_done"
+      ],
+      "locked": "The foreman still needs you."
+     }
+    },
+    "map": [
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X",
+     "X,*,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,*,X",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,XXX,X",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,,XXXXXXX,,,XXX,X",
+     "X,,,XXXXXXXXXXX,,,,,,,,,,,,XXXXXXX,,,XXX,X",
+     "X,,,XXXXXXXXXXX,,,,X,X,,,,,XXXXXXX,,,,,,,X",
+     "X,,,XXXXXXXXXXX,,,,,,,,,,,,XXXXXXX,,,,,,,X",
+     "X,,,XXXXXXXXXXX,,,,,,,,,,,,XXXXXXX,,,,,,,X",
+     "X,,,XXXXXXXXXXX,,,,,,,,,,,,XXXXXXX,,,,,,,X",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X,,,,X",
+     "XXXXXX,,XXXXXXXXX,,XXXXXXXXXXXXXX,,XXXXXXX",
+     "x________________________________________p",
+     "x________________________________________p",
+     "X________________________________________X",
+     "X,,,,,,,,,,,,X,,,,,,,,,,,,,,,,,,,X,,,,,,,X",
+     "X,,,,,,,,,,,,X,,,,,,,,,X,X,,,,,,,,,,,,,,,X",
+     "X::::::::::::,,XXXXX,,,,,,,,,,,,,,,,,,X,,X",
+     "X::::::::::::,,,,,,,,,,,,,,,,,XXXXXXX,,,,X",
+     "X::::::::::::,,,,,,,,,,,,,,,,,XXXXXXX,,,,X",
+     "X::::::::::::,,,,,,,,,,,,,,,,,XXXXXXX,,,,X",
+     "X::::::::::::,,,,,,,,,,XXX,,,,,,,,,,,,,,,X",
+     "XXXX::XXX:XXX,,XXXXX,,,,,,,,,X,,,,,,,,,,,X",
+     "X,*,,,,,,,,,,,,,,,,,X,,,,,,,,,,,,,,,,,,,,X",
+     "X,,,,,,,,X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X",
+     "XrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrX",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+    ],
+    "c25": {
+     "walls": [
+      [
+       "fence",
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       2,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       3,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       4,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       5,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       6,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       7,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       8,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       9,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       10,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       11,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       12,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       13,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       14,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       15,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       16,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       17,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       18,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       19,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       20,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       21,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       22,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       23,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       24,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       25,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       26,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       27,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       28,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       29,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       30,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       31,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       32,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       33,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       34,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       35,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       36,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       37,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       38,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       39,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       40,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       41,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       "fence",
+       41,
+       1,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       2,
+       1,
+       1
+      ],
+      [
+       "fence",
+       41,
+       2,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       3,
+       1,
+       1
+      ],
+      [
+       "fence",
+       41,
+       3,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       4,
+       1,
+       1
+      ],
+      [
+       "fence",
+       41,
+       4,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       5,
+       1,
+       1
+      ],
+      [
+       "fence",
+       41,
+       5,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       6,
+       1,
+       1
+      ],
+      [
+       "fence",
+       41,
+       6,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       7,
+       1,
+       1
+      ],
+      [
+       "fence",
+       41,
+       7,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       8,
+       1,
+       1
+      ],
+      [
+       "fence",
+       41,
+       8,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       9,
+       1,
+       1
+      ],
+      [
+       "fence",
+       41,
+       9,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       10,
+       1,
+       1
+      ],
+      [
+       "fence",
+       41,
+       10,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       11,
+       1,
+       1
+      ],
+      [
+       "fence",
+       41,
+       11,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       14,
+       1,
+       1
+      ],
+      [
+       "fence",
+       41,
+       14,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       15,
+       1,
+       1
+      ],
+      [
+       "fence",
+       41,
+       15,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       16,
+       1,
+       1
+      ],
+      [
+       "fence",
+       41,
+       16,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       17,
+       1,
+       1
+      ],
+      [
+       "fence",
+       41,
+       17,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       18,
+       1,
+       1
+      ],
+      [
+       "fence",
+       41,
+       18,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       19,
+       1,
+       1
+      ],
+      [
+       "fence",
+       41,
+       19,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       20,
+       1,
+       1
+      ],
+      [
+       "fence",
+       41,
+       20,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       21,
+       1,
+       1
+      ],
+      [
+       "fence",
+       41,
+       21,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       22,
+       1,
+       1
+      ],
+      [
+       "fence",
+       41,
+       22,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       23,
+       1,
+       1
+      ],
+      [
+       "fence",
+       41,
+       23,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       24,
+       1,
+       1
+      ],
+      [
+       "fence",
+       41,
+       24,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       25,
+       1,
+       1
+      ],
+      [
+       "fence",
+       41,
+       25,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       26,
+       1,
+       1
+      ],
+      [
+       "fence",
+       41,
+       26,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       1,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       2,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       3,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       4,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       5,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       6,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       7,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       8,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       9,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       10,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       11,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       12,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       13,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       14,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       15,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       16,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       17,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       18,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       19,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       20,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       21,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       22,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       23,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       24,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       25,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       26,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       27,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       28,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       29,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       30,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       31,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       32,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       33,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       34,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       35,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       36,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       37,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       38,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       39,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       40,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       41,
+       27,
+       1,
+       1
+      ],
+      [
+       "scaffold",
+       37,
+       3,
+       3,
+       3
+      ],
+      [
+       "kerb",
+       15,
+       17,
+       5,
+       1
+      ],
+      [
+       "kerb",
+       15,
+       22,
+       5,
+       1
+      ]
+     ],
+     "decor": [
+      [
+       "c25_factory",
+       9,
+       9
+      ],
+      [
+       "c25_tower",
+       30,
+       9
+      ],
+      [
+       "c25_site",
+       33,
+       20
+      ],
+      [
+       "c25_mixtruck",
+       24,
+       21
+      ],
+      [
+       "c25_stack",
+       19,
+       6
+      ],
+      [
+       "c25_stack",
+       21,
+       6
+      ],
+      [
+       "c25_oil",
+       17,
+       13,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c25_oil",
+       28,
+       14,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c25_oil",
+       6,
+       13,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c25_bricks",
+       26,
+       17,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c25_bricks",
+       38,
+       15,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c25_bricks",
+       22,
+       24,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c25_barrow",
+       13,
+       16
+      ],
+      [
+       "c25_pipes",
+       25,
+       16,
+       {
+        "dx": 8
+       }
+      ],
+      [
+       "c25_pipes",
+       9,
+       24,
+       {
+        "dx": 8
+       }
+      ],
+      [
+       "c25_cementbags",
+       29,
+       22
+      ],
+      [
+       "c25_cementbags",
+       20,
+       23
+      ],
+      [
+       "c25_bikes",
+       38,
+       17,
+       {
+        "dx": 8
+       }
+      ],
+      [
+       "c25_scooter",
+       23,
+       16
+      ],
+      [
+       "c25_drums",
+       36,
+       10
+      ],
+      [
+       "c25_cones",
+       13,
+       15
+      ],
+      [
+       "c25_cones",
+       33,
+       15
+      ]
+     ],
+     "moving": [
+      [
+       "smoke",
+       5,
+       3
+      ],
+      [
+       "smoke",
+       13,
+       3
+      ],
+      [
+       "smoke",
+       22,
+       3
+      ],
+      [
+       "smoke",
+       30,
+       3
+      ],
+      [
+       "smoke",
+       37,
+       3
+      ],
+      [
+       "crowd",
+       2,
+       14,
+       [
+        "c25_cyclist",
+        16
+       ]
+      ],
+      [
+       "crowd",
+       39,
+       12,
+       [
+        "c25_mixer",
+        27
+       ]
+      ]
+     ],
+     "stations": [
+      {
+       "at": [
+        33,
+        21
+       ],
+       "name": "the building site",
+       "id": "site"
+      }
+     ],
+     "people": [
+      {
+       "name": "Chinese Foreman",
+       "sprite": "c25_foreman",
+       "talk": [
+        {
+         "lines": [
+          "China, after 1978. Mao is gone, and the country is opening up. Exports first, foreign advice welcome.",
+          "By the 1990s our output grows 10 percent a year. Listen to people here, they will tell you the cost."
+         ],
+         "if": [
+          "!c25_rise_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c25_rise_met"
+          ],
+          "note": "After Mao died, China changed course in 1978. It promoted exports, sought foreign advice and allowed private business. By the 1990s output grew 10 percent a year."
+         }
+        },
+        {
+         "lines": [
+          "You have heard them. The trader by the park wants help sorting goods by country."
+         ],
+         "if": [
+          "c25_rise>=3",
+          "!lanes_played"
+         ],
+         "mark": true
+        },
+        {
+         "lines": [
+          "Now we build. Fetch three loads of cement from the mixer by the park."
+         ],
+         "if": [
+          "lanes_played",
+          "!c25_cement_job"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c25_cement_job"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "In 2003 China used half the world's concrete. Factories, homes, roads, railways.",
+          "Here. It was in the cement sack, glowing like a coal."
+         ],
+         "if": [
+          "c25_cement_done",
+          "!c25_rise_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c25_rise_done"
+          ],
+          "note": "In 2003 China used half the world's concrete for factories, housing and infrastructure. By 2010 it passed Japan as the world's second-largest economy.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "Hear three first: the toy maker, the phone seller and the woman in the mask."
+         ],
+         "if": [
+          "c25_rise_met"
+         ]
+        },
+        {
+         "lines": [
+          "Three loads from the mixer to the building site."
+         ],
+         "if": [
+          "c25_cement_job",
+          "!c25_cement_done"
+         ]
+        },
+        {
+         "lines": [
+          "The last stop looks at the whole planet."
+         ]
+        }
+       ],
+       "id": "foreman",
+       "at": [
+        21,
+        13
+       ]
+      },
+      {
+       "name": "Toy Factory Worker",
+       "sprite": "c25_toymaker",
+       "talk": [
+        {
+         "lines": [
+          "We make cheap toys for export. By the 1990s China made almost half the toys sold in the US.",
+          "Many of us came from villages. We still send money home."
+         ],
+         "if": [
+          "c25_rise_met",
+          "!seen_toymaker"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_toymaker"
+          ],
+          "add": {
+           "c25_rise": 1
+          },
+          "note": "China filled almost half the US toy market by the 1990s. Hundreds of thousands of rural workers took factory jobs without cutting village ties."
+         }
+        },
+        {
+         "lines": [
+          "Cheap labor built this. We are the labor."
+         ]
+        }
+       ],
+       "id": "toymaker",
+       "at": [
+        15,
+        10
+       ]
+      },
+      {
+       "name": "Phone Seller",
+       "sprite": "c25_phones",
+       "talk": [
+        {
+         "lines": [
+          "Toys were the start. Now we build high-tech goods like cell phones too.",
+          "Rich business owners buy TV sets and tape recorders. Even villagers ride new bicycles."
+         ],
+         "if": [
+          "c25_rise_met",
+          "!seen_phones"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_phones"
+          ],
+          "add": {
+           "c25_rise": 1
+          },
+          "note": "China moved into high technology such as cell phones. New entrepreneurs bought TVs and tape recorders, and many villagers got bicycles."
+         }
+        },
+        {
+         "lines": [
+          "New phone? Made right here."
+         ]
+        }
+       ],
+       "id": "phones",
+       "at": [
+        36,
+        15
+       ]
+      },
+      {
+       "name": "Woman in a Mask",
+       "sprite": "c25_smog",
+       "talk": [
+        {
+         "lines": [
+          "The air here is thick. People call the industrial gases the Yellow Dragon. The rivers are polluted too.",
+          "By 2000 China was second in the world for emissions that cause global warming. Coal burns everywhere."
+         ],
+         "if": [
+          "c25_rise_met",
+          "!seen_smog"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_smog"
+          ],
+          "add": {
+           "c25_rise": 1
+          },
+          "note": "Chinese cities were choked by industrial gases called the Yellow Dragon. By 2000 China ranked second in global warming emissions and was the top coal miner."
+         }
+        },
+        {
+         "lines": [
+          "Growth first, clean air later. That is the plan, they say."
+         ]
+        }
+       ],
+       "id": "smog",
+       "at": [
+        25,
+        10
+       ]
+      },
+      {
+       "name": "Export Trader",
+       "sprite": "c25_trader",
+       "talk": [
+        {
+         "lines": [
+          "Goods from three rising giants are piling up. Send each one down the lane of its country."
+         ],
+         "if": [
+          "c25_rise>=3",
+          "!lanes_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:lanes"
+         }
+        },
+        {
+         "lines": [
+          "China, India and Brazil. The world economy is rebalancing."
+         ],
+         "if": [
+          "lanes_played"
+         ]
+        },
+        {
+         "lines": [
+          "Talk to the foreman on the road first."
+         ]
+        }
+       ],
+       "id": "trader",
+       "at": [
+        18,
+        20
+       ]
+      },
+      {
+       "name": "Cement Mixer",
+       "sprite": "c25_mixer",
+       "talk": [
+        {
+         "lines": [
+          "Three loads, heavy ones. The building site is on the east side."
+         ],
+         "if": [
+          "c25_cement_job",
+          "!c25_cement_done",
+          "!carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:cement"
+         }
+        },
+        {
+         "lines": [
+          "Get those where they belong first."
+         ],
+         "if": [
+          "carrying"
+         ]
+        },
+        {
+         "lines": [
+          "Mix, pour, set. Again and again."
+         ]
+        }
+       ],
+       "id": "mixer",
+       "at": [
+        6,
+        20
+       ]
+      },
+      {
+       "name": "Brazilian Engineer",
+       "sprite": "c25_brazil",
+       "talk": [
+        {
+         "lines": [
+          "Brazil's navy backed computer research from 1959. By 1971 we designed our own computer.",
+          "By 1990, 22 percent of Brazilians owned cars, 56 percent TVs and 63 percent fridges."
+         ],
+         "if": [
+          "c25_rise_met",
+          "!c25_braz_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c25_braz_met"
+          ],
+          "note": "Brazil built a computer industry with navy-backed research from 1959 and its own model by 1971. Its growth topped 6 percent a year in the 1960s and 1970s."
+         }
+        },
+        {
+         "lines": [
+          "We still imported microchips from Japan. Nobody builds alone."
+         ]
+        }
+       ],
+       "id": "brazil",
+       "at": [
+        11,
+        23
+       ]
+      },
+      {
+       "name": "Indian Programmer",
+       "sprite": "c25_india",
+       "talk": [
+        {
+         "lines": [
+          "India opened its economy after 1992. Now we export software to the industrial world and Southeast Asia.",
+          "Our middle class is 80 million strong or more."
+         ],
+         "if": [
+          "c25_rise_met",
+          "!c25_ind_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c25_ind_met"
+          ],
+          "note": "India liberalized its economy after 1992, exported software and phone services, and built a middle class of 80 million or more."
+         }
+        },
+        {
+         "lines": [
+          "English and high-tech skills, that is our edge. Try my question."
+         ],
+         "if": [
+          "c25_ind_met",
+          "!c25_q5"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "region",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Correct. Compiled and shipped."
+           ],
+           "do": {
+            "set": [
+             "c25_q5"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Not quite. Ask me again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Sales calls for the whole English-speaking world come through here."
+         ]
+        }
+       ],
+       "id": "india",
+       "at": [
+        3,
+        15
+       ]
+      },
+      {
+       "name": "Tokyo Banker",
+       "sprite": "c25_banker",
+       "talk": [
+        {
+         "lines": [
+          "Japan grew fast for decades, then from the 1990s only slowly.",
+          "A world recession began in 2008. The old industrial leaders kept an edge in high tech, banking and design."
+         ],
+         "if": [
+          "c25_rise_met",
+          "!c25_bank_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c25_bank_met"
+          ],
+          "note": "Japan's growth slowed from the 1990s. A global recession began in 2008. Older industrial nations kept strength in high technology, banking and design."
+         }
+        },
+        {
+         "lines": [
+          "After 2008 the rich nations' club grew into a Group of 20."
+         ]
+        }
+       ],
+       "id": "banker",
+       "at": [
+        39,
+        22
+       ]
+      }
+     ],
+     "plates": [],
+     "levels": [
+      [
+       1,
+       1,
+       40,
+       11,
+       2
+      ],
+      [
+       1,
+       17,
+       12,
+       6,
+       2
+      ]
+     ],
+     "steps": [
+      [
+       6,
+       11
+      ],
+      [
+       7,
+       11
+      ],
+      [
+       17,
+       11
+      ],
+      [
+       18,
+       11
+      ],
+      [
+       33,
+       11
+      ],
+      [
+       34,
+       11
+      ],
+      [
+       4,
+       22
+      ],
+      [
+       5,
+       22
+      ],
+      [
+       9,
+       22
+      ]
+     ]
+    },
+    "clouds": false
+   },
+   "sky": {
+    "name": "Under One Sky",
+    "sub": "Health and environment, 1972 to 2012",
+    "scrolls": [
+     "Fridge and air-conditioner chemicals were damaging the ozone layer by the 1970s.",
+     "Several regional deals, such as between the United States and Canada, tackled cross-border smoke in the late 1980s.",
+     "China and South Korea began to hope for a few more births, as their people aged."
+    ],
+    "exits": {
+     "x": {
+      "to": "rising",
+      "at": "p",
+      "travel": "Back to the factories...\n\nThe rising giants."
+     }
+    },
+    "map": [
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X",
+     "X,*,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,*,X",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,XXXXXXXXX,X",
+     "X,,,,,,,,,,,,,,,XXXXXXXXXXX,,,,XXXXXXXXX,X",
+     "X,,,XXXXXXX,,,,,XXXXXXXXXXX,,,,XXXXXXXXX,X",
+     "X,,,XXXXXXX,,,,,XXXXXXXXXXX,,,,XXXXXXXXX,X",
+     "X,,,XXXXXXX,,,,,XXXXXXXXXXX,,,,XXXXXXXXX,X",
+     "X,,,,,,,,,,,,,,,XXXXXXXXXXX,,,,XXXXXXXXX,X",
+     "X,,X,,,,,,,,,X,,,,,,,,,,,,,,X,,,,,,,,,,,,X",
+     "XXXXXXXX,,XXXXXXXXXX,,,XXXXXXXXXX,,XXXXXXX",
+     "x........................................X",
+     "x........................................X",
+     "X........................................X",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X",
+     "X,,,,,,,,,,,,,,,,,X,,,,,,X,,,,,,,,,,G,,,XX",
+     "X,,,,,,,,,,,,X,,,,,,XXXXXX,,,X,,,,,,,,,,,X",
+     "XXXXX,,XXXXXXX,XXXX,,,,,X,,,,,,X,,,,,,X,,X",
+     "X::X:::::::::::::::,,,,,,,,,,,,,,,,,,,,,,X",
+     "X::::::::::::::::::,,,,,,,,,,,,,,,,,,,,,,X",
+     "X:::::::::::::::X::,X,,,,,,,~~~~~~~~~~~~~X",
+     "X:::::XXXXXXX::::::,,,,,,,,,~~~~~~~~~~~~~X",
+     "X:::::XXXXXXX::::::,,,,,,,,,~~~~~~~~~~~~~X",
+     "X:::::XXXXXXX::::::,,,X,,,,,~~~~~~~~~~~~~X",
+     "X:*::::::::::::::::,,,,,,,X,~~~~~~~~~~~~~X",
+     "X:::::X::::::::X:::,,,X,,,,,~~~~~~~~~~~~~X",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+    ],
+    "c25": {
+     "walls": [
+      [
+       "glass",
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       2,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       3,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       4,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       5,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       6,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       7,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       8,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       9,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       10,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       11,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       12,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       13,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       14,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       15,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       16,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       17,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       18,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       19,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       20,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       21,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       22,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       23,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       24,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       25,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       26,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       27,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       28,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       29,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       30,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       31,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       32,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       33,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       34,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       35,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       36,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       37,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       38,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       39,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       40,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       0,
+       1,
+       1
+      ],
+      [
+       "glass",
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       1,
+       1,
+       1
+      ],
+      [
+       "glass",
+       0,
+       2,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       2,
+       1,
+       1
+      ],
+      [
+       "glass",
+       0,
+       3,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       3,
+       1,
+       1
+      ],
+      [
+       "glass",
+       0,
+       4,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       4,
+       1,
+       1
+      ],
+      [
+       "glass",
+       0,
+       5,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       5,
+       1,
+       1
+      ],
+      [
+       "glass",
+       0,
+       6,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       6,
+       1,
+       1
+      ],
+      [
+       "glass",
+       0,
+       7,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       7,
+       1,
+       1
+      ],
+      [
+       "glass",
+       0,
+       8,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       8,
+       1,
+       1
+      ],
+      [
+       "glass",
+       0,
+       9,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       9,
+       1,
+       1
+      ],
+      [
+       "glass",
+       0,
+       10,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       10,
+       1,
+       1
+      ],
+      [
+       "glass",
+       0,
+       11,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       11,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       12,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       13,
+       1,
+       1
+      ],
+      [
+       "glass",
+       0,
+       14,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       14,
+       1,
+       1
+      ],
+      [
+       "glass",
+       0,
+       15,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       15,
+       1,
+       1
+      ],
+      [
+       "glass",
+       0,
+       16,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       16,
+       1,
+       1
+      ],
+      [
+       "glass",
+       0,
+       17,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       17,
+       1,
+       1
+      ],
+      [
+       "glass",
+       0,
+       18,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       18,
+       1,
+       1
+      ],
+      [
+       "glass",
+       0,
+       19,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       19,
+       1,
+       1
+      ],
+      [
+       "glass",
+       0,
+       20,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       20,
+       1,
+       1
+      ],
+      [
+       "glass",
+       0,
+       21,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       21,
+       1,
+       1
+      ],
+      [
+       "glass",
+       0,
+       22,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       22,
+       1,
+       1
+      ],
+      [
+       "glass",
+       0,
+       23,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       23,
+       1,
+       1
+      ],
+      [
+       "glass",
+       0,
+       24,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       24,
+       1,
+       1
+      ],
+      [
+       "glass",
+       0,
+       25,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       25,
+       1,
+       1
+      ],
+      [
+       "glass",
+       0,
+       26,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       26,
+       1,
+       1
+      ],
+      [
+       "glass",
+       0,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       1,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       2,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       3,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       4,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       5,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       6,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       7,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       8,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       9,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       10,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       11,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       12,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       13,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       14,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       15,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       16,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       17,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       18,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       19,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       20,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       21,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       22,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       23,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       24,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       25,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       26,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       27,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       28,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       29,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       30,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       31,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       32,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       33,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       34,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       35,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       36,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       37,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       38,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       39,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       40,
+       27,
+       1,
+       1
+      ],
+      [
+       "glass",
+       41,
+       27,
+       1,
+       1
+      ],
+      [
+       "kerb",
+       20,
+       17,
+       6,
+       1
+      ]
+     ],
+     "decor": [
+      [
+       "c25_dome",
+       21,
+       9
+      ],
+      [
+       "c25_tent",
+       7,
+       8
+      ],
+      [
+       "c25_towers",
+       35,
+       9
+      ],
+      [
+       "c25_cart",
+       13,
+       17
+      ],
+      [
+       "c25_reactor",
+       9,
+       24
+      ],
+      [
+       "c25_tree",
+       3,
+       19
+      ],
+      [
+       "c25_tree",
+       16,
+       21
+      ],
+      [
+       "c25_tree",
+       24,
+       18
+      ],
+      [
+       "c25_tree",
+       26,
+       25
+      ],
+      [
+       "c25_oil",
+       31,
+       20,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c25_oil",
+       36,
+       19,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c25_bench",
+       28,
+       10
+      ],
+      [
+       "c25_bench",
+       3,
+       10
+      ],
+      [
+       "c25_bikes",
+       13,
+       10,
+       {
+        "dx": 8
+       }
+      ],
+      [
+       "c25_planter",
+       29,
+       17
+      ],
+      [
+       "c25_planter",
+       38,
+       18
+      ],
+      [
+       "c25_recycle",
+       18,
+       16
+      ],
+      [
+       "c25_solar",
+       6,
+       26
+      ],
+      [
+       "c25_solar",
+       15,
+       26
+      ],
+      [
+       "c25_bench",
+       22,
+       24
+      ],
+      [
+       "c25_bench",
+       31,
+       18
+      ],
+      [
+       "c25_planter",
+       20,
+       21
+      ],
+      [
+       "c25_planter",
+       25,
+       16
+      ],
+      [
+       "c25_bikes",
+       22,
+       26,
+       {
+        "dx": 8
+       }
+      ],
+      [
+       "c25_recycle",
+       40,
+       16
+      ]
+     ],
+     "moving": [
+      [
+       "smoke",
+       9,
+       19
+      ],
+      [
+       "flag",
+       18,
+       4
+      ],
+      [
+       "flag",
+       24,
+       4
+      ],
+      [
+       "crowd",
+       2,
+       14,
+       [
+        "c25_nurse",
+        14
+       ]
+      ],
+      [
+       "crowd",
+       39,
+       13,
+       [
+        "c25_dubai",
+        28
+       ]
+      ]
+     ],
+     "stations": [],
+     "people": [
+      {
+       "name": "Summit Delegate",
+       "sprite": "c25_delegate72",
+       "talk": [
+        {
+         "lines": [
+          "Some problems cross every border. A first world conference on the environment met in Sweden in 1972.",
+          "Disease, rights and pollution ignore maps. Meet the health officer, the nurse and the rights worker."
+         ],
+         "if": [
+          "!c25_sky_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c25_sky_met"
+          ],
+          "note": "A major international environmental conference met in Sweden in 1972. Global problems like disease and pollution called for cooperation across borders."
+         }
+        },
+        {
+         "lines": [
+          "Now the scientist under the dome wants help with the big pipes."
+         ],
+         "if": [
+          "c25_health>=3",
+          "!valves_played"
+         ],
+         "mark": true
+        },
+        {
+         "lines": [
+          "Some valves shut, some still open. Ozone came back. Greenhouse gases are still the hard one.",
+          "This one fell from the sky. I think it is yours."
+         ],
+         "if": [
+          "valves_played",
+          "!c25_sky_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c25_sky_done"
+          ],
+          "note": "After the 1987 Montreal Protocol phased out ozone-harming chemicals, the ozone layer was gradually restored. Limits on greenhouse gases proved much harder.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "Hear the health officer, the nurse and the rights worker first."
+         ],
+         "if": [
+          "c25_sky_met"
+         ]
+        },
+        {
+         "lines": [
+          "The rift is opening by the towers. Gather your shards."
+         ]
+        }
+       ],
+       "id": "delegate72",
+       "at": [
+        21,
+        13
+       ]
+      },
+      {
+       "name": "WHO Officer",
+       "sprite": "c25_who",
+       "talk": [
+        {
+         "lines": [
+          "The World Health Organization tracks new diseases like AIDS and Ebola.",
+          "In 2003 SARS broke out in East Asia and Canada. Quick quarantines stopped a global outbreak."
+         ],
+         "if": [
+          "c25_sky_met",
+          "!seen_who"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_who"
+          ],
+          "add": {
+           "c25_health": 1
+          },
+          "note": "The World Health Organization helped limit new diseases such as AIDS and Ebola. A threatened SARS outbreak in 2003 met prompt international quarantines."
+         }
+        },
+        {
+         "lines": [
+          "A germ can cross the world in one plane ride now."
+         ]
+        }
+       ],
+       "id": "who",
+       "at": [
+        4,
+        10
+       ]
+      },
+      {
+       "name": "Clinic Nurse",
+       "sprite": "c25_nurse",
+       "talk": [
+        {
+         "lines": [
+          "People live longer almost everywhere now. The big killers shift from infections to cancer and heart disease.",
+          "AIDS is worst in parts of Africa. Elsewhere, prevention has slowed it."
+         ],
+         "if": [
+          "c25_sky_met",
+          "!seen_nurse"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_nurse"
+          ],
+          "add": {
+           "c25_health": 1
+          },
+          "note": "Health shifted from contagious disease toward degenerative ones like cancer and heart disease. AIDS stayed most acute in parts of Africa."
+         }
+        },
+        {
+         "lines": [
+          "Japan's population is even shrinking. Who will care for the old?"
+         ]
+        }
+       ],
+       "id": "nurse",
+       "at": [
+        10,
+        10
+       ]
+      },
+      {
+       "name": "Rights Worker",
+       "sprite": "c25_amnesty",
+       "talk": [
+        {
+         "lines": [
+          "Amnesty International began in London in 1961. In the 1970s groups like ours multiplied.",
+          "By the 1990s online petitions against torture and labor abuse were common. Some even worked."
+         ],
+         "if": [
+          "c25_sky_met",
+          "!seen_amnesty"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_amnesty"
+          ],
+          "add": {
+           "c25_health": 1
+          },
+          "note": "International nongovernmental organizations grew fast. Amnesty International began in London in 1961, and humanitarian groups multiplied in the 1970s."
+         }
+        },
+        {
+         "lines": [
+          "By the 1990s rape was recognized as a war crime. That took a long fight."
+         ]
+        }
+       ],
+       "id": "amnesty",
+       "at": [
+        15,
+        6
+       ]
+      },
+      {
+       "name": "Atmosphere Scientist",
+       "sprite": "c25_scientist",
+       "talk": [
+        {
+         "lines": [
+          "These pipes feed the world's air. Shut the ones each treaty or rule targeted."
+         ],
+         "if": [
+          "c25_health>=3",
+          "!valves_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:valves"
+         }
+        },
+        {
+         "lines": [
+          "One sky. Every smokestack shares it."
+         ],
+         "if": [
+          "valves_played"
+         ]
+        },
+        {
+         "lines": [
+          "See the delegate first."
+         ]
+        }
+       ],
+       "id": "scientist",
+       "at": [
+        27,
+        10
+       ]
+      },
+      {
+       "name": "Oxygen Peddler",
+       "sprite": "c25_peddler",
+       "talk": [
+        {
+         "lines": [
+          "Mexico City, the 1980s. The air is so bad I sell oxygen on the street!",
+          "By 2012 vehicle controls had made the air measurably better here."
+         ],
+         "if": [
+          "c25_sky_met",
+          "!c25_ox_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c25_ox_met"
+          ],
+          "note": "In 1980s Mexico City pollution was so bad that peddlers sold oxygen on the streets. By 2012 vehicle controls had measurably improved the air."
+         }
+        },
+        {
+         "lines": [
+          "Taller smokestacks in Europe and the US just blew smoke onto Scandinavia and Canada."
+         ]
+        }
+       ],
+       "id": "peddler",
+       "at": [
+        14,
+        17
+       ]
+      },
+      {
+       "name": "Plant Survivor",
+       "sprite": "c25_chernobyl",
+       "talk": [
+        {
+         "lines": [
+          "April 1986, Chernobyl in the Soviet Union. A reactor exploded and radiation drifted across borders.",
+          "The land around the plant is still a contaminated wasteland."
+         ],
+         "if": [
+          "c25_sky_met",
+          "!c25_cher_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c25_cher_met"
+          ],
+          "note": "In April 1986 a reactor at Chernobyl in the Soviet Union exploded, spreading radiation abroad. In Bhopal, India, explosions at an American chemical company killed hundreds."
+         }
+        },
+        {
+         "lines": [
+          "Oil spills fouled Alaska, Malaysia and Spain for decades too."
+         ]
+        }
+       ],
+       "id": "chernobyl",
+       "at": [
+        13,
+        24
+       ]
+      },
+      {
+       "name": "Construction Worker",
+       "sprite": "c25_dubai",
+       "talk": [
+        {
+         "lines": [
+          "I build towers in Dubai. Most of us come from Pakistan, Palestine and the Philippines.",
+          "The pay is low and few of us can become citizens. Still, it is better than at home."
+         ],
+         "if": [
+          "c25_sky_met",
+          "!c25_dub_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c25_dub_met"
+          ],
+          "note": "Dubai became a world commercial center. Most of its builders were immigrants from Pakistan, Palestine and the Philippines, often low-paid and rarely citizens."
+         }
+        },
+        {
+         "lines": [
+          "Two faces of globalization: the shiny tower, and the hands that built it."
+         ]
+        }
+       ],
+       "id": "dubai",
+       "at": [
+        33,
+        12
+       ]
+      },
+      {
+       "name": "Population Expert",
+       "sprite": "c25_demographer",
+       "talk": [
+        {
+         "lines": [
+          "Birth rates are falling in more and more places. Italy, Greece and Japan almost stopped growing.",
+          "Many older nations now face a big elderly population and fewer workers."
+         ],
+         "if": [
+          "c25_sky_met",
+          "!c25_dem_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c25_dem_met"
+          ],
+          "note": "Population growth slowed in many regions. Italy, Greece and Japan almost stopped growing, raising questions about caring for many elderly people."
+         }
+        },
+        {
+         "lines": [
+          "Fewer babies, longer lives. A new kind of world."
+         ]
+        }
+       ],
+       "id": "demographer",
+       "at": [
+        4,
+        16
+       ]
+      },
+      {
+       "name": "Climate Negotiator",
+       "sprite": "c25_kyoto",
+       "talk": [
+        {
+         "lines": [
+          "At Kyoto, in Japan, nations set limits on greenhouse gas emissions to slow global warming.",
+          "The United States opposed the limits from 2001 to 2009."
+         ],
+         "if": [
+          "c25_sky_met",
+          "!c25_kyo_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c25_kyo_met"
+          ],
+          "note": "A conference in Kyoto, Japan, set limits on greenhouse gas emissions to curb global warming. The United States opposed them from 2001 to 2009."
+         }
+        },
+        {
+         "lines": [
+          "One last question before the rift. What caused what?"
+         ],
+         "if": [
+          "c25_kyo_met",
+          "!c25_q6"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "cause",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Exactly. Take this one too."
+           ],
+           "do": {
+            "set": [
+             "c25_q6"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Not quite. Ask me again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Some deals work. Others take a long time."
+         ]
+        }
+       ],
+       "id": "kyoto",
+       "at": [
+        24,
+        21
+       ]
+      }
+     ],
+     "plates": [],
+     "levels": [
+      [
+       1,
+       1,
+       40,
+       11,
+       2
+      ],
+      [
+       1,
+       19,
+       18,
+       8,
+       0
+      ]
+     ],
+     "steps": [
+      [
+       8,
+       11
+      ],
+      [
+       9,
+       11
+      ],
+      [
+       20,
+       11
+      ],
+      [
+       21,
+       11
+      ],
+      [
+       22,
+       11
+      ],
+      [
+       33,
+       11
+      ],
+      [
+       34,
+       11
+      ],
+      [
+       5,
+       18
+      ],
+      [
+       6,
+       18
+      ],
+      [
+       14,
+       18
+      ]
+     ]
+    },
+    "clouds": false
+   }
+  }
+ }
+}
