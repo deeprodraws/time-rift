@@ -489,9 +489,9 @@ class IslandScene extends Phaser.Scene {
     list.forEach((m, i) => {
       const n = chapNo(m), name = shortTitle(m);
       const full = n < 99 ? `${n}. ${name}` : (m.title || name);
-      root.add(button(this, W / 2 - 172, 88 + i * 25, 344, 21, full, () => { this.closeOverlay(); this.enterPortal(pt, m, true); }));
+      root.add(button(this, W / 2 - 172, 88 + i * step, 344, hh, full, () => { this.closeOverlay(); this.enterPortal(pt, m, true); }));
     });
-    root.add(button(this, W / 2 - 60, 194, 120, 18, 'Back', () => this.closeOverlay()));
+    root.add(button(this, W / 2 - 60, Math.max(194, 88 + list.length * step + 3), 120, 18, 'Back', () => this.closeOverlay()));
   }
 
   async enterPortal(pt, meta = pt.meta, fromList = false) {
@@ -499,6 +499,7 @@ class IslandScene extends Phaser.Scene {
     if (!pt.meta) {
       sfx.play('bad');
       this.dialog.say([{ name: 'Sealed rift', text: 'The gate is cold and locked tight. Some other era is still on its way.' }]);
+    const step = list.length > 4 ? 20 : 25, hh = list.length > 4 ? 18 : 21;
       return;
     }
     if (!fromList) sfx.play('portalOpen');   // from a unit's list, the button already clicked

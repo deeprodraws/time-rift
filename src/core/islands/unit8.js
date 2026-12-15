@@ -222,7 +222,9 @@ export default function unit8() {
     smoke: [[92, 104], [138, 128], [296, 296]],
     portals: {
       home: homeGate(170, 284),
-      c22: topic(248, 200, '#8a6ad0', 'ch22-world-war-one')
+      c22: topic(248, 200, '#8a6ad0', 'ch22-world-war-one'),
+      c23: topic(322, 216, '#5a4a7a', 'ch23-between-the-wars'),
+      c24: topic(196, 232, '#5c6478', 'ch24-second-world-war')
     },
     props: [
       ['ruin', 80, 68, 100, 152, ruin, [64, 132, 74, 20]],
@@ -247,12 +249,10 @@ export default function unit8() {
       ['lamp2', 10, 30, 290, 196, k => k.lamp(1, 1), [287, 191, 6, 5]],
       ['lamp3', 10, 30, 228, 276, k => k.lamp(1, 1), [225, 271, 6, 5]],
       ['crate', 12, 12, 92, 226, k => k.crate(1, 1), [87, 219, 10, 7]],
-      ['sign', 14, 20, 226, 298, k => k.sign(1, 1), [223, 293, 8, 5]],
-      ['notyet', 14, 20, 430, 208, k => k.sign(1, 1), [427, 203, 8, 5]]
+      ['sign', 14, 20, 226, 298, k => k.sign(1, 1), [223, 293, 8, 5]]
     ],
     signs: [
-      { x: 226, y: 302, name: 'Signpost', lines: ['UNIT 8: COLD WAR AND DECOLONIZATION', 'So far one chapter waits here: chapter 22, the First World War and what it shook loose.', 'The purple circle takes you back to Rift Island.'] },
-      { x: 430, y: 212, name: 'Notice', lines: ['This part of the island is not ready yet.', 'Chapters 23 and 24 are still being built.'] },
+      { x: 226, y: 302, name: 'Signpost', lines: ['UNIT 8: COLD WAR AND DECOLONIZATION', 'Three chapters wait here: 22, the First World War. 23, the years between the wars. 24, the Second World War.', 'The purple circle takes you back to Rift Island.'] },
       { x: 184, y: 140, name: 'Peace Conference Hall', plaque: true, lines: ['In 1919 the winners met near Paris to make peace. The treaty created the League of Nations.', 'The United States never joined it.'] },
       { x: 316, y: 164, name: 'Colonies Rise', plaque: true, lines: ['Colonial peoples gave soldiers and labor to the war.', 'Afterward protest grew, as with Gandhi in India and the 1919 revolt in Egypt.'] },
       { x: 100, y: 236, name: 'Field Gun', plaque: true, lines: ['Artillery and machine guns were so deadly that armies dug into trenches to survive.'] },
