@@ -244,8 +244,6 @@ function weather(S, id) {
     o.setDepth(63);
     st.drops.push({ o, vx: rain ? -55 : -9, vy: rain ? rand(210, 270) : rand(10, 26) });
   }
-  keep(S.add.image(-6, 14, 'c17_chains').setOrigin(0).setDepth(66).setAlpha(0.9));
-  keep(S.add.image(W + 14, 4, 'c17_chains').setOrigin(1, 0).setDepth(66).setAlpha(0.85).setFlipX(true));
   keep(S.add.image(0, 0, 'vignette').setOrigin(0).setDisplaySize(W, H).setDepth(67).setAlpha(0.8));
 }
 

@@ -112,7 +112,7 @@ export function enterArea(S, id) {
   const area = S.area || S.world.areas[id];
   const c = area.c16;
   (st.fx || []).forEach(o => { S.tweens.killTweensOf(o); o.destroy(); });
-  st.fx = []; st.anim = null; st.occ = []; st.hang = [];
+  st.fx = []; st.anim = null; st.occ = [];
   Object.assign(st, { id, c, people: [], decor: [], stations: [], carryImg: null, game: null });
   if (!c) { setHud(S, ''); return; }
   const f = flags(S);

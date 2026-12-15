@@ -190,18 +190,10 @@ function smallArt(S) {
   t('c22_beltbox', 10, 10, ({ block, R }) => { block('#8a6a44', 0, 0, 10, 10); R('#e8dcc0', 3, 3, 4, 3); });
   t('c22_washing', 48, 22, ({ R, L }) => { L('#3a2c22', 0, 2, 47, 2); [['#c4bca8', 3], ['#8a5448', 14], ['#6a7068', 26], ['#b0a48c', 37]].forEach(([c, x], i) => { R(c, x, 3, 9, 14 + (i % 2) * 3); R(sh(c, 0.8), x, 3, 2, 14); R(sh(c, -0.8), x + 7, 3, 2, 14); }); });
   t('c22_leaf', 4, 3, ({ R }) => { R('#8a7a50', 0, 1, 3, 1); R('#a8945c', 1, 0, 2, 2); }, true);
-  // foreground shapes, close to the eye
-  t('c22_fg_sarajevo', 90, 70, ({ R, E }) => { R('#14121a', 8, 14, 5, 56); R('#14121a', 3, 6, 15, 10); R('#ffe6a8', 6, 8, 9, 6); for (let x = 0; x < 90; x += 8) { R('#14121a', x, 62, 3, 8); } R('#14121a', 0, 64, 90, 2); E('#14121a', 30, 74, 34, 8); }, true);
-  t('c22_fg_front', 120, 64, ({ L, R, E }) => { E('#16120e', 40, 70, 56, 18); for (const x of [14, 62, 104]) R('#16120e', x, 26, 5, 38); for (let i = 0; i < 6; i++) { L('#16120e', i * 20, 36, i * 20 + 24, 56, 2); L('#16120e', i * 20, 56, i * 20 + 24, 36, 2); R('#60606a', i * 20 + 11, 45, 2, 5); } }, true);
-  t('c22_fg_home', 130, 80, ({ R, E }) => { R('#121016', 0, 0, 130, 9); for (let x = 6; x < 130; x += 14) R('#4a464e', x, 3, 3, 3); for (let y = 9; y < 56; y += 7) { E('#121016', 30, y + 3, 3, 4); } R('#121016', 24, 58, 13, 8); R('#121016', 34, 66, 4, 10); R('#121016', 24, 72, 14, 4); }, true);
-  t('c22_fg_paris', 120, 90, ({ L, E }) => { L('#1a1618', 0, 8, 70, 34, 6); L('#1a1618', 30, 20, 60, 62, 3); L('#1a1618', 54, 29, 106, 30, 3); L('#1a1618', 70, 34, 92, 66, 2); L('#1a1618', 0, 40, 34, 60, 3); for (let i = 0; i < 26; i++) E('#2a2824', 20 + hash(i, 1) * 90, 18 + hash(i, 2) * 52, 3, 2); }, true);
-  t('c22_fg_bombay', 130, 44, ({ R, E }) => { R('#1a1418', 0, 0, 130, 14); for (let x = 0; x < 130; x += 16) { E('#1a1418', x + 8, 14, 8, 8); R('#6a4a40', x + 4, 4, 8, 3); R('#1a1418', x + 7, 22, 2, 10 + (x % 3) * 3); } }, true);
-  t('c22_fg_cairo', 110, 90, ({ L, R }) => { for (const [x1, y1] of [[96, 6], [106, 48], [70, 80], [38, 62], [30, 24]]) { L('#1e1c14', 4, 2, x1, y1, 3); for (let k = 0.2; k < 1; k += 0.09) { const x = 4 + (x1 - 4) * k, y = 2 + (y1 - 2) * k; L('#1e1c14', x, y, x + 3, y + 13 * (1 - k * 0.5), 2); } } R('#1e1c14', 0, 0, 10, 40); }, true);
 }
 
 // colour wash and sky per area: [tint, alpha]
 const SKY = { sarajevo: [0x56606c, 0.14], front: [0x4a505a, 0.24], home: [0x5a3c2c, 0.2], paris: [0x9aa0a8, 0.13], bombay: [0x3c4c5c, 0.22], cairo: [0xb09a70, 0.14] };
-const FG = { sarajevo: [0, 1], front: [0, 1], home: [1, 0], paris: [0, 0], bombay: [0, 0], cairo: [0, 0] };
 
 export function build(S, id, c) {
   smallArt(S);
@@ -263,13 +255,10 @@ export function build(S, id, c) {
     }
   }
 
-  // weather wash, a band of low sky and something close to the eye
+  // weather wash and a band of low sky
   const [tint, a] = SKY[id];
   keep.push(S.add.rectangle(0, 16, W, H - 31, tint, a).setOrigin(0).setDepth(62));
   for (let i = 0; i < 6; i++) keep.push(S.add.rectangle(0, 16 + i * 6, W, 6, tint, 0.3 - i * 0.045).setOrigin(0).setDepth(63));
-  const [right, bottom] = FG[id];
-  keep.push(S.add.image(right ? W : 0, bottom ? H - 14 : 15, 'c22_fg_' + id).setOrigin(right, bottom).setFlipX(false).setDepth(66).setAlpha(0.9));
-  if (!bottom) keep.push(S.add.image(right ? 0 : W, 15, 'c22_fg_' + id).setOrigin(right ? 0 : 1, 0).setFlipX(true).setDepth(66).setAlpha(0.85));
   if (S.gate) S.gate.img.setTexture('c22_glow').setScale(1);
   return keep;
 }

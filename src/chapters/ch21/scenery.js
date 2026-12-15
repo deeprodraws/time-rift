@@ -118,28 +118,6 @@ function paintProps(scene) {
     R('#1c1826', 68, 2, 18, 9); R('#1c1826', 80, 0, 4, 3); R('#1c1826', 86, 6, 5, 5);
     for (let x = 3; x < 88; x += 9) R('#0c0a12', x, 11, 4, 3);
   });
-  // foreground pieces, in screen pixels
-  for (const snow of [true, false]) tex(scene, snow ? 'c21_bough_s' : 'c21_bough_g', 120, 84, ({ R, E }) => {
-    for (let k = 0; k < 104; k++) R('#1a1420', k, 8 + k * k / 260 + Math.sin(k / 11) * 3, 3, 5 - k / 30);
-    for (let i = 0; i < 26; i++) {
-      const x = 4 + hash(i, 5) * 98, y = 8 + x * x / 260 + hash(i, 6) * 14 - 2;
-      if (snow) { for (let j = 0; j < 9; j++) { R('#14262c', x - j, y + j * 1.5, j * 2 + 1, 2); } E(P.snow, x, y, 6, 3); E('#a8bcd8', x + 2, y + 3, 4, 1.5); }
-      else { E('#8a3a68', x + 2, y + 3, 8, 6); E('#e888a8', x, y, 7, 5); E('#ffd0de', x - 2, y - 1, 3, 2); R('#fff4f8', x, y, 2, 2); }
-    }
-  });
-  tex(scene, 'c21_girder', 480, 34, ({ R }) => {   // an iron bridge overhead, with icicles
-    R('#161a24', 0, 0, 480, 6); R('#161a24', 0, 18, 480, 5); R('#5a6478', 0, 18, 480, 1); R(P.snow, 0, 0, 480, 1);
-    for (let x = 0; x < 480; x += 24) for (let j = 0; j < 14; j++) { R('#161a24', x + j * 1.7, 5 + j, 3, 1); R('#161a24', x + 24 - j * 1.7, 5 + j, 3, 1); }
-    for (let x = 3; x < 480; x += 12) R('#8a94a8', x, 20, 1, 1);
-    for (let i = 0; i < 46; i++) { const x = hash(i, 9) * 478, l = 3 + hash(i, 10) * 10; R('#cfe0f4', x, 23, 2, l * 0.6, 0.85); R('#cfe0f4', x, 23, 1, l, 0.85); }
-  });
-  tex(scene, 'c21_post', 22, 270, ({ R }) => {
-    R('#161a24', 4, 0, 12, 270); R('#5a6478', 4, 0, 2, 270); for (let y = 8; y < 270; y += 18) { R('#8a94a8', 8, y, 2, 2); R('#2b333f', 4, y + 8, 12, 2); }
-  });
-  tex(scene, 'c21_lanterns', 160, 54, ({ R, E }) => {
-    for (let x = 0; x < 160; x++) R(P.ink, x, 2 + Math.sin(x / 160 * Math.PI) * 20, 1, 2);
-    for (const x of [30, 80, 128]) { const y = 3 + Math.sin(x / 160 * Math.PI) * 20; R(P.ink, x, y, 1, 6); E('#c8402e', x, y + 13, 7, 8); E('#ff8a5a', x - 2, y + 11, 3, 5); R(P.ink, x - 4, y + 4, 9, 2); R(P.ink, x - 4, y + 21, 9, 2); R(P.light, x, y + 23, 1, 5); }
-  });
 }
 
 // ---------------------------------------------------------------- the far layers
@@ -417,7 +395,7 @@ export function buildScene(S, id, area) {
   const st = S.c21;
   for (const o of st.fx || []) o.destroy();
   for (const t of st.timers || []) t.remove();
-  Object.assign(st, { fx: [], timers: [], far: [], flakes: [], occ: [], hang: [] });
+  Object.assign(st, { fx: [], timers: [], far: [], flakes: [], occ: [] });
   const place = PLACES[id];
   if (!place) return k => k;
   paintProps(S);
@@ -501,7 +479,7 @@ export function buildScene(S, id, area) {
   return skin;
 }
 
-// Screen-wide layers: the colour of the light, falling snow or petals, and what hangs in front.
+// Screen-wide layers: the colour of the light and falling snow or petals.
 function air(S, id, place) {
   const st = S.c21, keep = o => { st.fx.push(o); return o; };
   keep(S.add.rectangle(0, 0, W, H, place.snow ? 0xc8d6f4 : 0xffd8cc, id === 'petersburg' ? 0.5 : 0.34).setOrigin(0).setDepth(61).setBlendMode('MULTIPLY'));
@@ -511,14 +489,6 @@ function air(S, id, place) {
     o.setDepth(near ? 65 : 63);
     st.flakes.push({ o, vx: place.snow ? rand(-14, 6) : rand(12, 34), vy: (near ? 34 : 18) + rand(-4, 8), spin: place.snow ? 0 : rand(-3, 3) });
   }
-  const hang = (x, y, key, ox, flip, sway) => {
-    const img = keep(S.add.image(x, y, key).setOrigin(ox, 0).setDepth(66).setFlipX(!!flip));
-    st.hang.push(img);
-    if (sway) S.tweens.add({ targets: img, angle: { from: -sway, to: sway }, duration: 2600, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
-  };
-  if (id === 'petersburg') { hang(0, -2, 'c21_girder', 0); hang(-8, 0, 'c21_post', 0); hang(W + 8, 0, 'c21_post', 1, true); }
-  else if (id === 'tokyo') { hang(6, 0, 'c21_lanterns', 0, false, 0.8); hang(W + 6, -6, 'c21_bough_g', 1, true, 1.2); }
-  else { const b = place.snow ? 'c21_bough_s' : 'c21_bough_g'; hang(-6, -6, b, 0, false, 1.2); hang(W + 6, -6, b, 1, true, 1.2); }
   keep(S.add.image(0, 0, 'vignette').setOrigin(0).setDisplaySize(W, H).setDepth(67).setAlpha(0.7));
 }
 
@@ -548,7 +518,5 @@ function seeThrough(S, sec) {
     if ((o.zy ?? o.y) > S.py) fade(o, S.px, S.py, 8, 28);
     else o.alpha = 1;
   }
-  // the hanging foreground, which lives in screen pixels
   const Z = S.Z;
-  for (const o of st.hang || []) fade(o, (S.px - S.camX) * Z, (S.py - S.camY) * Z, 8 * Z, 28 * Z);
 }

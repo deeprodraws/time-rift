@@ -216,7 +216,7 @@ function lit(S, img, g) {
   }
 }
 
-// Screen-wide layers: evening light, blowing dust and what hangs in front.
+// Screen-wide layers: evening light and blowing dust.
 function air(S, id) {
   const st = S.c20, keep = o => { st.fx.push(o); return o; };
   keep(S.add.rectangle(0, 0, W, H, 0xffc498, 0.5).setOrigin(0).setDepth(61).setBlendMode('MULTIPLY'));
@@ -224,13 +224,6 @@ function air(S, id) {
     const o = keep(S.add.rectangle(rand(0, W), rand(16, H), i % 6 ? 1 : 3, 1, i % 3 ? 0xf0c888 : 0xc99a4a, 0.75).setDepth(63));
     st.dust.push({ o, vx: rand(12, 46), vy: rand(-4, 14) });
   }
-  const hang = (x, y, key, ox, flip, sway) => {
-    const img = keep(S.add.image(x, y, key).setOrigin(ox, 0).setDepth(66).setFlipX(flip));
-    if (sway) S.tweens.add({ targets: img, angle: { from: -sway, to: sway }, duration: 2400, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
-  };
-  if (id !== 'sudan') { hang(-4, 0, 'c20_arch', 0, false); hang(W + 4, 0, 'c20_arch', 1, true); }
-  if (id === 'cairo' || id === 'sudan') { hang(-4, -4, 'c20_fronds', 0, false, 1.5); hang(W + 4, -4, 'c20_fronds', 1, true, 1.5); }
-  else { hang(8, 0, 'c20_cord', 0, false, 0.8); hang(W - 8, 0, 'c20_cord', 1, false, 0.8); }
   keep(S.add.image(0, 0, 'vignette').setOrigin(0).setDisplaySize(W, H).setDepth(67).setAlpha(0.8));
 }
 

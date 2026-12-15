@@ -235,10 +235,6 @@ function weather(S, id) {
     st.drops.push({ o, vx: k.dust ? rand(18, 48) : -70, vy: k.dust ? rand(-4, 16) : rand(230, 300) });
   }
   if (!k.dust) st.flash = keep(S.add.rectangle(0, 0, W, H, 0xdff0ff, 0).setOrigin(0).setDepth(64));
-  if (id !== 'delhi') for (const flip of [false, true]) {
-    const frond = keep(S.add.image(flip ? W + 8 : -8, H + 6, 'c18_frond').setOrigin(flip ? 1 : 0, 1).setFlip(flip, true).setDepth(66).setAlpha(0.92));
-    S.tweens.add({ targets: frond, angle: flip ? -3 : 3, duration: flip ? 2500 : 2100, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
-  }
   keep(S.add.image(0, 0, 'vignette').setOrigin(0).setDisplaySize(W, H).setDepth(67).setAlpha(0.7));
   keep(S.add.rectangle(0, 0, W, 2, parseInt(PAL.iron.slice(1), 16)).setOrigin(0).setDepth(68));
 }

@@ -923,12 +923,12 @@ const BACKDROPS = {
   spot({ R, E, grad, block, frame, w, h }) {
     grad(0, 0, w, h, ['#6a7a6a', '#5a6a5e', '#3a4640']);
     block('#5a3a2a', 96, 14, 200, 76); R('#26382e', 100, 18, 192, 68); R('#2e4438', 100, 18, 192, 2);
-    for (const [x, y, ww] of [[112, 30, 70], [112, 42, 120], [112, 54, 96], [200, 30, 60], [112, 66, 50]]) R('#e8e8e0', x, y, ww, 2, 0.55);
+    for (const [x, y, ww] of [[112, 30, 70], [112, 42, 120], [112, 54, 96], [200, 30, 60], [112, 66, 50]]) R('#e8e8e0', x, y, ww, 2, 0.14);
     R('#f1ece0', 150, 88, 14, 3); R('#8ab0d0', 20, 18, 52, 64, 0.8); R('#2a2a3a', 44, 18, 3, 64); R('#2a2a3a', 20, 48, 52, 3); block('#5a3a2a', 16, 14, 60, 4);
     block('#c9b48a', 316, 22, 56, 44); E('#8aa86a', 338, 42, 14, 10); E('#a8a05a', 356, 48, 8, 9); R('#5a3a2a', 314, 20, 60, 3);
     R('#3a2c22', 0, 110, w, 84); for (let x = 0; x < w; x += 30) R('#4a382c', x, 110, 1, 84);
     for (let r = 0; r < 2; r++) for (let x = 20 + r * 18; x < w - 40; x += 72) { const y = 124 + r * 30; block('#7a5232', x, y, 46, 8); R('#5a3a22', x + 4, y + 8, 3, 20); R('#5a3a22', x + 39, y + 8, 3, 20); R('#f1ece0', x + 8, y - 2, 12, 3); R('#22202e', x + 30, y - 3, 3, 4); }
-    R('#120a18', 0, 0, w, h, 0.52); frame();
+    R('#120a18', 0, 0, w, h, 0.62); frame();
   },
   // The station hall: tall arched windows, a great clock, a board of trains.
   sort({ R, E, grad, block, frame, w, h }) {
@@ -1178,11 +1178,6 @@ export function paintAtmos(scene) {
   T('c17_glow', 96, 96, ({ E }) => { for (let r = 46; r > 4; r -= 4) E(r > 24 ? '#c86a2a' : LIGHT, 48, 48, r, r, 0.035 + (46 - r) * 0.0008); }, { noLine: true });
   T('c17_fog', 256, 80, ({ E }) => { for (let i = 0; i < 46; i++) E('#a8a2a6', 30 + noise(i, 1, 31) * 196, 24 + noise(i, 2, 31) * 32, 10 + noise(i, 3, 31) * 22, 5 + noise(i, 4, 31) * 12, 0.07); }, { noLine: true });
   T('c17_puff', 24, 24, ({ E }) => { E('#6a6470', 12, 12, 10, 9, 0.55); E('#8a848e', 10, 10, 6, 5, 0.5); }, { noLine: true });
-  // hanging chains and a girder for the foreground
-  T('c17_chains', 56, 120, ({ R }) => {
-    R('#0e0a14', 0, 0, 56, 9);
-    for (const [x, n] of [[8, 18], [24, 11], [40, 14]]) { for (let i = 0; i < n; i++) { const y = 8 + i * 6; if (i % 2) R('#0e0a14', x + 1, y, 2, 8); else { R('#0e0a14', x, y, 4, 2); R('#0e0a14', x, y + 6, 4, 2); R('#0e0a14', x, y, 1, 8); R('#0e0a14', x + 3, y, 1, 8); } } R('#0e0a14', x - 2, 8 + n * 6, 8, 4); R('#0e0a14', x + 3, 12 + n * 6, 3, 6); R('#0e0a14', x - 1, 16 + n * 6, 5, 3); }
-  }, { noLine: true });
   T('c17_overpipe', 192, 26, ({ R }) => {
     R('#17131d', 0, 6, 192, 11); R('#3a4446', 0, 7, 192, 2); R('#0e0a14', 0, 15, 192, 2);
     for (let x = 4; x < 192; x += 46) { R('#0e0a14', x, 3, 8, 17); R('#3a4446', x, 3, 8, 2); }

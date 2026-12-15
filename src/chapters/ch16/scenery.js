@@ -477,22 +477,6 @@ export function paintScenery(scene) {
     A(SHADOW, 0.3, 64, 26, 8, 72);
   });
 
-  // foreground corners, drawn over everything at the edges of the screen
-  const leaf = (p, x, y, dx, dy, len, col) => { for (let i = 0; i < len; i++) { const px = x + dx * i, py = y + dy * i + i * i / 130, w = 8 * Math.sin(Math.PI * i / len) + 1; p.R(col, px, py, 2, w); p.R(sh(col, 1), px, py, 2, 1); p.R(sh(col, -1.4), px, py + w, 2, 2); } };
-  T('c16_fg_calicut', 130, 76, p => { leaf(p, 0, 2, 1.3, 0.12, 90, '#2c6a3a'); leaf(p, 0, 0, 0.7, 0.6, 66, '#1c5232'); leaf(p, 4, 0, 1.1, 0.4, 56, PAL.palm); p.E('#8a4a20', 8, 10, 6, 6); p.E('#a8642a', 17, 6, 5, 5); });
-  T('c16_fg_malacca', 130, 66, p => {     // a sail edge and rigging of a ship alongside
-    const { R, E } = p;
-    R('#3a2416', 8, 0, 6, 66); R('#8a5a34', 8, 0, 2, 66); R('#3a2416', 0, 12, 90, 4);
-    for (let j = 0; j < 34; j++) R(j % 9 < 1 ? '#a89878' : j % 9 < 5 ? '#ece2c8' : '#d8ccae', 16, 16 + j, 62 - j * j / 40, 1);
-    for (let i = 0; i < 64; i++) { R('#2a1a10', 14 + i * 1.4, i); R('#2a1a10', 14 + i * 0.6, i); }
-    E('#5a3622', 90, 15, 4, 4);
-  });
-  T('c16_fg_beijing', 130, 70, p => {      // the corner of a painted eave with red lanterns
-    const { R, E, roof } = p;
-    R('#2f7a5a', 0, 16, 92, 8); for (let x = 3; x < 88; x += 10) { R('#e8b84a', x, 18, 5, 4); R('#b8312a', x + 1, 19, 3, 2); }
-    roof('#d8a830', 0, 4, 96, 13, { lift: 8, top: 0.9 });
-    for (const [x, y] of [[26, 42], [66, 36]]) { R('#22202e', x, 24, 1, y - 30); E('#d6432e', x, y, 6, 7); R('#ffd58a', x - 2, y - 2, 3, 3); R('#e8b84a', x - 3, y - 8, 7, 2); R('#e8b84a', x - 3, y + 7, 7, 2); R('#e8b84a', x, y + 9, 1, 6); }
-  });
   // monsoon rain in two depths. Each streak leans the way it falls, fades in from
   // the top and wraps at the edges so the tile never shows a seam.
   for (const [key, n, len, a, s] of [['c16_rain', 26, 11, 0.85, 2], ['c16_rain_far', 44, 6, 0.6, 5]]) {
@@ -599,12 +583,6 @@ export function dress(S, theme, area) {
     for (let i = 0; i < 22; i++) anim.splashes.push(screen(S.add.image(0, 0, 'c16_splash').setVisible(false), 57));
   }
   screen(S.add.image(0, 0, 'c16_light_' + theme).setOrigin(0), 59);
-  if (theme === 'nagasaki') return;   // no corner pieces here: they read as stuck on the screen
-  const fw = S.textures.get('c16_fg_' + theme).getSourceImage().width;
-  const left = screen(S.add.image(-6, 14, 'c16_fg_' + theme).setOrigin(0), 61);
-  const right = screen(S.add.image(W + 6 - fw, 14, 'c16_fg_' + theme).setOrigin(0).setFlipX(true), 61);
-  st.hang = [left, right];
-  for (const [o, d] of [[left, 1], [right, -1]]) S.tweens.add({ targets: o, y: o.y + 2, duration: 2100 + d * 300, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
 }
 
 // Anything drawn in front of the hero turns see-through while it covers them.
@@ -620,9 +598,7 @@ function seeThrough(S) {
     if ((o.zy ?? o.y) > S.py) fade(o, S.px, S.py, 7, 26);
     else o.alpha = 1;
   }
-  // the hanging foreground lives in screen pixels
   const Z = S.Z;
-  for (const o of st.hang || []) fade(o, (S.px - S.camX) * Z, (S.py - S.camY) * Z, 10 * Z, 30 * Z);
 }
 
 export function animate(S, time) {

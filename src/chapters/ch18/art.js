@@ -1212,16 +1212,8 @@ export function paintGround(scene, key, rows, id) {
   a.t.refresh(); b.t.refresh(); top.t.refresh();
 }
 
-// Moving things: palm fronds in the foreground, banner cloth and smoke.
+// Moving things: banner cloth and smoke.
 function paintLive(scene) {
-  tex(scene, 'c18_frond', 110, 90, ({ R }) => {
-    for (const [dx, dy, len, col] of [[1, 0.1, 96, '#123c2c'], [0.8, 0.45, 90, PAL.jungle], [0.45, 0.75, 70, '#184a36'], [1, -0.02, 60, '#2a7050']]) {
-      for (let k = 0; k < len; k += 2) {
-        const x = dx * k, y = 4 + dy * k + k * k / 400, w = 9 * Math.sin((k + 3) / (len + 6) * Math.PI);
-        R(col, x, y, 3, 2); R(col, x + 2, y + 2, 2, w); R(sh(col, -0.8), x - 1, y - w * 0.6, 2, w * 0.6);
-      }
-    }
-  }, { noLine: true });
   for (const [key, col, mark] of [['c18_flag_uk', '#b8242c', '#f4f1e8'], ['c18_flag_na', '#2f7a5a', PAL.brass]]) {
     tex(scene, key, 15, 11, ({ R }) => { for (let x = 0; x < 15; x++) { const y = Math.round(Math.sin(x / 3)); R(x > 9 ? sh(col, -0.6) : col, x, 1 + y, 1, 9 - (x > 11 ? x - 11 : 0)); if (x > 2 && x < 9) R(mark, x, 4 + y, 1, 2); } });
   }

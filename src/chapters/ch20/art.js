@@ -933,17 +933,6 @@ function paintProps(scene) {
   });
   T('c20_glow', 96, 96, ({ E }) => { for (let r = 46; r > 4; r -= 4) E(r > 24 ? '#c8602a' : PAL.light, 48, 48, r, r, 0.035 + (46 - r) * 0.0009); }, { noLine: true });
   T('c20_puff', 24, 24, ({ E }) => { E('#c8a888', 12, 12, 10, 9, 0.45); E('#e0c4a0', 10, 10, 6, 5, 0.45); }, { noLine: true });
-  // foreground: a cord of lanterns, a broken tiled arch, palm fronds
-  T('c20_cord', 150, 56, ({ R, lamp }) => { for (let x = 0; x < 150; x++) R(PAL.ink, x, 2 + Math.sin(x / 150 * Math.PI) * 22, 1, 2); for (const x of [28, 74, 118]) { const y = 3 + Math.sin(x / 150 * Math.PI) * 22; R(PAL.ink, x, y, 1, 8); lamp(x, y + 13, x === 74 ? PAL.gold : '#c8402e'); R(PAL.gold, x, y + 18, 1, 6); } });
-  T('c20_arch', 64, 250, ({ R }) => {
-    for (let y = 0; y < 250; y++) {
-      const w = y < 56 ? Math.round(14 + Math.pow(1 - y / 56, 2) * 48) : 14 - (hash(y >> 3, 2) > 0.7 ? 3 : 0);
-      R('#2a1a2c', 0, y, w, 1); R('#8a6a50', w - 2, y, 2, 1);
-      if (y % 9 === 0) R(PAL.ink, 0, y, w - 2, 1);
-    }
-    for (let y = 60; y < 244; y += 14) if (hash(y, 4) > 0.3) { R(PAL.teal, 3, y, 6, 6); R(PAL.gold, 5, y + 2, 2, 2); }
-  }, { noLine: true });
-  T('c20_fronds', 96, 80, ({ R }) => { for (let i = 0; i < 6; i++) { const a = i * 0.28 - 0.2; for (let k = 0; k < 74; k += 2) { const x = Math.cos(a) * k, y = Math.sin(a) * k + k * k / 190; R('#1e1a24', x, y, 4, 3); R('#1e1a24', x, y + 3, 2, 9 - k / 10); } } }, { noLine: true });
 }
 
 // far-off skylines, three deep, for the sky above each place
