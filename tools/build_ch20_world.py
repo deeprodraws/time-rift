@@ -396,7 +396,7 @@ def cairo():
     m.deco('c20_nileboat', 37, 22, half=2, up=2)
     homes(m, 1, (15, 7))
     homes(m, 2, (4, 10), (15, 10))
-    terrace(m, 11, (7, 4), (22, 5), (31, 3), w=34)
+    terrace(m, 11, (4, 1), (7, 4), (15, 1), (22, 5), (31, 3), w=34)   # one-step flights up to each house door
     m.who('abduh', 24, 8); m.who('revivalist', 20, 9); m.who('veteran', 9, 7); m.who('farmer', 22, 17)
     m.who('treasurer', 9, 23); m.who('arabi', 31, 10); m.who('banker', 14, 16); m.who('pilot', 33, 16)
     m.who('consul', 41, 17)

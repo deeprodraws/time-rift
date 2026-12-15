@@ -20,6 +20,23 @@ export function txt(scene, x, y, str, o = {}) {
   return t;
 }
 
+// A chapter title in parts. "Chapter 22: Descent into the Abyss: World War I and the
+// Crisis of the European Global Order" gives num 22, main "Descent into the Abyss" and
+// rest "World War I and the Crisis of the European Global Order". Titles without a
+// chapter number ("Unit 3: Land-Based Empires") stay whole.
+export function titleParts(title = '') {
+  const m = /^\s*chapter\s+(\d+)\s*[:.\-]?\s*/i.exec(title);
+  const name = m ? title.slice(m[0].length) || title : title;
+  const k = m ? name.indexOf(': ') : -1;
+  return { num: m ? +m[1] : null, name, main: k > 0 ? name.slice(0, k) : name, rest: k > 0 ? name.slice(k + 2) : '' };
+}
+
+// The short heading for a chapter: "Chapter 22: Descent into the Abyss".
+export function chapterHeading(title = '') {
+  const p = titleParts(title);
+  return p.num != null ? `Chapter ${p.num}: ${p.main}` : p.name;
+}
+
 export function button(scene, x, y, w, h, label, onClick, o = {}) {
   const fill = o.fill ?? 0x1a1430;
   const c = scene.add.container(x, y);

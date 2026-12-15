@@ -13,7 +13,7 @@
 
 import { W, H } from '../config.js';
 import { fitCamera, snap } from '../core/pixel.js';
-import { txt, button, fitHint } from '../core/ui.js';
+import { txt, button, fitHint, chapterHeading } from '../core/ui.js';
 import { DialogBox } from '../core/dialog.js';
 import { tilesFor, TILE } from '../core/tiles.js';
 import { music } from '../core/music.js';
@@ -504,8 +504,10 @@ class IslandScene extends Phaser.Scene {
       return;
     }
     if (!fromList) sfx.play('portalOpen');   // from a unit's list, the button already clicked
-    const long = pt.meta.title.length > 34;
-    const root = this.panel(pt.meta.title.toUpperCase().replace(': ', long ? ':\n' : ': '), pt.p.tint);
+    // the short heading, on two lines at most so it stays clear of the status line
+    const head = chapterHeading(pt.meta.title).toUpperCase(), k = head.indexOf(': ');
+    const long = head.length > 34 && k > 0 && head.length - k - 2 <= 40;
+    const root = this.panel(long ? head.replace(': ', ':\n') : head, pt.p.tint);
     const status = txt(this, W / 2, 80, 'The rift hums...', { ox: 0.5, oy: 0.5, color: '#c9b8ff', wrap: W - 150, align: 'center' });
     root.add(status);
     let chapter;
