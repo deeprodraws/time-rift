@@ -2,9 +2,10 @@
 // from the heroes' parts, and a silk merchant close up. Original art in code.
 
 import { W, H } from '../config.js';
-import { rect, poly, oval, blob, curve, stroke, onto, outline, mix } from '../core/anime.js';
+import { rect, poly, oval, blob, curve, stroke, onto, outline } from '../core/anime.js';
 import { INK, eyes } from './kit.js';
-import { HERO_W, HERO_H, HERO_FRAMES, part, cloth, leg, torso, arm, face, neck, rim } from './heroes.js';
+import { HERO_W, HERO_H, HERO_FRAMES, part, cloth, leg, torso, face, neck, rim } from './heroes.js';
+import { reach, hand } from './limbs.js';
 
 // Paint a group on its own sheet, put one dark line round it, lay it down.
 export function layer(c, paint, line = INK, w = W, h = H) {
@@ -17,22 +18,6 @@ export function layer(c, paint, line = INK, w = W, h = H) {
 
 // ---------------------------------------------------------------- on the quay
 
-// A hand with fingers for the hero-sized people, drawn over the end of arm().
-// (x, y) is the middle of the palm in the 96 x 120 picture, dir the way the fingers face.
-//   grip: knuckles up, fingers curled over an edge, a handle or a shaft
-//   open: palm up, thumb behind, fingertips curling up in front of what it carries
-//   hang: relaxed at the side
-// s skin, l light, d the line between fingers
-const HANDS = {
-  grip: ['.ssss...', 'sllllss.', 'ssssslss', 'tssdsdsd', 'ttsdsdsd', '.tsdsdsd', '..s.s.s.'],
-  open: ['...........ls', '.tt.......lsd', '.stt.....lsds', 'ssstt.lllsdsd', 'sssssssssdsd.', '.sssssssdsd..', '..sssssss....'],
-  hang: ['.ssss.', 'slllss', 'slsssst', 'ssssst', 'sdsdst', 'sdsds.', 'sdsds.', '.dsd..']
-};
-export function hand(c, x, y, dir, pose, skin) {
-  const map = HANDS[pose], w = Math.max(...map.map(r => r.length)), tone = { s: skin, l: mix(skin, '#fff0d8', 0.35), d: mix(skin, '#5c2c30', 0.45), t: mix(skin, '#fff0d8', 0.15) };
-  part(c, p => map.forEach((row, j) => [...row].forEach((ch, i) => { if (tone[ch]) rect(p, tone[ch], dir > 0 ? x - (w >> 1) + i : x + (w >> 1) - i, y - (map.length >> 1) + j); })));
-}
-
 const P = (dir, pts) => pts.map(([a, b]) => [48 + dir * a, b]);
 const smile = (c, dir, lip) => stroke(c, lip, P(dir, [[9, 36], [11, 37], [14, 35]]), 1);
 const cut = (p, pts) => { p.globalCompositeOperation = 'destination-out'; poly(p, '#000', pts); p.globalCompositeOperation = 'source-over'; };
@@ -41,7 +26,7 @@ const PEOPLE = {
   // sells silk: green wool tunic with woven bands, a felt cap, a short cloak
   seller(c, dir, ph) {
     const wind = dir * 2;
-    arm(c, -dir, '#1c5448', '#3c8468', '#e0a880', [12, 68], [17, 61], '#f4d060');
+    const far = reach(c, dir, 'far', [31, 61], { col: '#24604f', hi: '#3c8468', cuff: '#c8a040' });
     leg(c, dir, -dir * 5, -dir * 6, -dir * 8, '#7c3440', '#a85054', '#402430', '#c8985c');
     leg(c, dir, dir * 5, dir * 7, dir * 9, '#8c3c44', '#b85c58', '#4c2c34', '#c8985c');
     torso(c, '#2c7460', '#1c5448', dir);
@@ -72,7 +57,7 @@ const PEOPLE = {
       });
     });
     part(c, p => {       // the silk, laid over both hands and falling in folds
-      const sway = Math.sin(ph) * 1.2, x = 48 + dir * 23;
+      const sway = Math.sin(ph) * 1.2, x = 48 + dir * 24;
       poly(p, '#f0b83c', [[x - 13, 60], [x - 4, 57], [x + 7, 57], [x + 14, 60], [x + 13 + sway, 84], [x + 7 + sway, 88], [x + 1 + sway, 85], [x - 5 + sway, 89], [x - 12 + sway, 85]]);
       onto(p, () => {
         for (const [a, col, w] of [[-9, '#c07c24', 3], [-5, '#ffe48c', 1], [1, '#c07c24', 3], [5, '#ffe48c', 2], [10, '#c07c24', 2]]) stroke(p, col, curve([[x + a * 0.8, 61], [x + a, 72], [x + a + sway, 90]]), w);
@@ -80,15 +65,19 @@ const PEOPLE = {
         stroke(p, '#fff4c0', [[x - 13, 61], [x + 14, 61]], 1); stroke(p, '#b83848', [[x - 12 + sway, 83], [x + 14 + sway, 83]], 2);
       });
     });
-    arm(c, dir, '#2c7460', '#58a080', '#e4ac80', [23, 60], [19, 53], '#f4d060');
-    hand(c, 48 + dir * 24, 61, dir, 'grip', '#e4ac80');
+    hand(c, far.hand[0], far.hand[1], dir, 'grip', '#d49c74');
+    const near = reach(c, dir, 'near', [18, 61], { col: '#2c7460', hi: '#58a080', cuff: '#f4d060' });
+    hand(c, near.hand[0], near.hand[1], dir, 'grip', '#e4ac80');
+    part(c, p => {       // the cloak lies over that shoulder
+      blob(p, '#34507c', P(dir, [[-13, 47], [-6, 42], [1, 44], [2, 49], [-2, 57], [-9, 59], [-15, 56]]));
+      onto(p, () => { stroke(p, '#f4d060', curve(P(dir, [[2, 48], [-2, 56], [-9, 58], [-15, 55]])), 2); stroke(p, '#5878a8', P(dir, [[-9, 46], [-3, 45]]), 2, 1); });
+    });
   },
 
   // buys it: a trader from the Islamic lands in an ochre coat and turban, paying in silver
   buyer(c, dir, ph) {
     const wind = dir * 2;
-    arm(c, -dir, '#8c4428', '#c87040', '#b07850', [17, 74], [19, 61], '#f4e0a8');
-    hand(c, 48 - dir * 17, 76, dir, 'hang', '#b07850');
+    const far = reach(c, dir, 'far', [25, 69], { col: '#a84c34', hi: '#c87040', cuff: '#d8b050', wide: 7 });
     leg(c, dir, -dir * 4, -dir * 5, -dir * 7, '#e0d0b8', '#fff4dc', '#6c3830', '#a85840');
     leg(c, dir, dir * 4, dir * 6, dir * 8, '#e0d0b8', '#fff4dc', '#7c4434', '#a85840');
     part(c, p => cloth(p, { y0: 45, y1: 102, w0: 12, w1: 16, waist: 3, wind, phase: ph, base: '#f0e0c0', dark: '#c8ac90', light: '#fff8e4', hem: '#3c6ca0', trim: '#3c6ca0' }));
@@ -115,20 +104,22 @@ const PEOPLE = {
       });
     });
     part(c, p => oval(p, '#c83c40', 48 + dir * 9, 10, 2, 2));
-    arm(c, dir, '#c8603c', '#f09058', '#b87c50', [21, 68], [19, 59], '#f4d060');
-    const x = 48 + dir * 27, w = Math.max(1, Math.abs(Math.cos(ph / 2)) * 3);
-    part(c, p => {       // an open purse of silver on the palm
-      blob(p, '#7c4830', [[x - 6, 56], [x + 6, 56], [x + 7, 64], [x, 68], [x - 7, 64]]);
-      onto(p, () => { rect(p, '#b87848', x - 4, 60, 2, 5); rect(p, '#e8ecf4', x - 5, 56, 10, 2); rect(p, '#f4d060', x - 6, 59, 12, 1); });
+    const x = far.hand[0] + dir, y = far.hand[1];
+    part(c, p => {       // an open purse of silver on his palm
+      blob(p, '#7c4830', [[x - 6, y - 12], [x + 6, y - 12], [x + 7, y - 4], [x, y], [x - 7, y - 4]]);
+      onto(p, () => { rect(p, '#b87848', x - 4, y - 8, 2, 5); rect(p, '#e8ecf4', x - 5, y - 12, 10, 2); rect(p, '#f4d060', x - 6, y - 9, 12, 1); });
     });
-    hand(c, 48 + dir * 27, 67, dir, 'open', '#b87c50');
-    part(c, p => { oval(p, '#dce6f4', x, 48 - Math.sin(ph / 2) * 5, w, 3); rect(p, '#ffffff', x - 1, 46 - Math.sin(ph / 2) * 5, 1, 2); });   // a coin tossed and caught
+    hand(c, x, y - 1, dir, 'open', '#a86c44');
+    // the other hand counts a coin in, dipping and lifting
+    const near = reach(c, dir, 'near', [20, 51 - Math.round(Math.sin(ph) * 1.6)], { col: '#c8603c', hi: '#f09058', cuff: '#f4d060', wide: 7 });
+    part(c, p => { oval(p, '#dce6f4', near.hand[0] + dir * 5, near.hand[1] + 3, 2.6, 2.6); rect(p, '#ffffff', near.hand[0] + dir * 5 - 1, near.hand[1] + 2, 1, 2); });
+    hand(c, near.hand[0], near.hand[1], dir, 'pinch', '#b87c50');
   },
 
   // a townswoman in a blue mantle, a basket of fruit on her arm
   woman(c, dir, ph) {
     const wind = dir * 3;
-    arm(c, -dir, '#6c3458', '#9c5078', '#e8b48c', [15, 76], [17, 62], '#f4d060');
+    reach(c, dir, 'far', [19, 74], { col: '#8c3c5c', hi: '#9c5078', cuff: '#c8a040' });
     leg(c, dir, dir * 3, dir * 4, dir * 5, '#6c3458', '#9c5078', '#4c2838', '#c83c40');
     part(c, p => cloth(p, { y0: 45, y1: 107, w0: 10, w1: 16, waist: 4, wind, phase: ph, base: '#a84868', dark: '#743050', light: '#d87888', hem: '#f4d060', trim: '#f8ecd0', folds: 4 }));
     part(c, p => { rect(p, '#f4d060', 40, 63, 17, 3); rect(p, '#c8922c', 40, 65, 17, 1); });
@@ -150,14 +141,18 @@ const PEOPLE = {
       });
     });
     part(c, p => {       // basket
-      const x = 48 + dir * 17;
-      stroke(p, '#9c6838', curve([[x - 9, 73], [x, 59], [x + 9, 73]]), 2);
+      const x = 48 + dir * 13;
+      stroke(p, '#9c6838', curve([[x - 9, 73], [x, 61], [x + 9, 73]]), 2);
       for (let i = 0; i < 8; i++) { oval(p, i % 3 ? '#f09038' : '#c83c40', x - 8 + i * 2.3, 71 - (i % 2) * 3, 3, 3); rect(p, '#ffd090', x - 9 + i * 2.3, 69 - (i % 2) * 3, 1, 1); }
       poly(p, '#c89454', [[x - 11, 73], [x + 11, 73], [x + 8, 86], [x - 8, 86]]);
       onto(p, () => { for (let y = 75; y < 86; y += 3) for (let i = -11; i < 11; i += 4) { rect(p, '#8c5a2c', x + i + (y % 2) * 2, y, 2, 1); rect(p, '#f0c478', x + i + (y % 2) * 2, y + 1, 2, 1); } rect(p, '#8c5a2c', x - 12, 73, 24, 2); });
     });
-    arm(c, dir, '#a84868', '#d87888', '#f0bc94', [16, 60], [17, 55], '#f4d060');
-    hand(c, 48 + dir * 17, 61, dir, 'grip', '#f0bc94');
+    const near = reach(c, dir, 'near', [13, 62], { col: '#a84868', hi: '#d87888', cuff: '#f4d060' });
+    hand(c, near.hand[0], near.hand[1], dir, 'grip', '#f0bc94');
+    part(c, p => {       // the mantle falls over her shoulder and upper arm
+      blob(p, '#3c5c94', P(dir, [[-13, 46], [-6, 41], [0, 45], [0, 52], [-4, 61], [-10, 64], [-16, 60]]));
+      onto(p, () => { poly(p, '#283c70', P(dir, [[-18, 44], [-11, 46], [-11, 66], [-18, 66]])); stroke(p, '#f4d060', curve(P(dir, [[0, 46], [0, 52], [-4, 60], [-10, 63], [-16, 59]])), 1); stroke(p, '#6c90c4', P(dir, [[-7, 45], [-4, 55]]), 1); });
+    });
   }
 };
 
