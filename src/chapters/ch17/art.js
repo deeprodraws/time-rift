@@ -774,23 +774,61 @@ function paintSmall(scene) {
 
 function paintBoss(scene) {
   // The Iron Dreadnought: the new battleship of the arms race, woken by the rift.
-  tex(scene, 'c17_dreadnought', 64, 64, p => {
-    const { R, A, E, block, smoke } = p;
-    const GREY = '#6a7280';
-    E(SHADE, 32, 61, 29, 3, 0.35);
-    smoke(30, 8, 3, '#3a3440'); smoke(42, 12, 2, '#3a3440');
-    R(IRON, 34, 4, 2, 24); R(IRON, 30, 10, 10, 1); R(IRON, 32, 16, 6, 1);
-    for (const x of [24, 38]) { R('#4a4a56', x, 14, 7, 20); R(sh('#4a4a56', 1.5), x, 14, 2, 20); R(NIGHT, x - 1, 12, 9, 3); }
-    block(GREY, 18, 30, 30, 10); for (let x = 21; x < 46; x += 5) R('#ffcf7a', x, 33, 2, 2);
-    for (const [x, d] of [[6, 1], [46, -1]]) {
-      block(sh(GREY, -0.5), x, 34, 12, 7); R(IRON, d > 0 ? x - 6 : x + 12, 35, 6, 2); R(IRON, d > 0 ? x - 6 : x + 12, 38, 6, 2);
-      R('#c9ccd6', d > 0 ? x - 6 : x + 12, 35, 6, 1);
+  // Big enough to loom over the heroes, bow to the left.
+  tex(scene, 'c17_dreadnought', 112, 68, p => {
+    const { R, A, E, block, grain, smoke, line } = p;
+    const GREY = '#737c8c', DECK = '#8a7456';
+    E(SHADE, 57, 64, 53, 4, 0.4);
+    // funnel smoke, thick and dark
+    smoke(56, 12, 4, '#3a3446'); smoke(72, 15, 4, '#4a4456');
+    // the tripod mast, its spotting top and a flag
+    line(IRON, 44, 4, 44, 28); line(IRON, 45, 4, 45, 28); line(IRON, 39, 28, 44, 9); line(IRON, 50, 28, 45, 9);
+    block(sh(GREY, -0.3), 39, 8, 12, 5); R('#ffcf7a', 41, 10, 2, 1); R('#ffcf7a', 46, 10, 2, 1);
+    R(IRON, 38, 17, 14, 1); R(RED, 46, 2, 10, 5); R(sh(RED, 1), 46, 2, 10, 1); R(sh(RED, -1), 46, 6, 10, 1);
+    // two tall funnels, lit on the left, with a red band
+    for (const [x, y] of [[55, 14], [70, 17]]) {
+      block('#565668', x, y, 9, 25); R(sh('#565668', 1.2), x + 1, y + 1, 2, 23); R(sh('#565668', -1.2), x + 6, y + 1, 3, 23);
+      R(RED, x, y + 5, 9, 3); R(sh(RED, -1), x + 6, y + 5, 3, 3); R(NIGHT, x - 1, y - 1, 11, 3); R(sh(GREY, 0.6), x - 1, y - 2, 11, 1);
     }
-    hull(p, GREY, 2, 62, 54, 13, { stern: 2, bow: 3, stripe: RED });
-    // rift eyes in the bridge and fire in the gun mouths
-    E('#ff5d3a', 27, 34, 1.8, 1.4); E('#ff5d3a', 39, 34, 1.8, 1.4); R('#ffe08a', 27, 34, 1, 1); R('#ffe08a', 39, 34, 1, 1);
-    A('#ff8a2a', 0.85, 0, 35, 2, 2); A('#ff8a2a', 0.85, 62, 35, 2, 2);
-    A('#c9b8ff', 0.4, 33, 0, 5, 4); R('#c9b8ff', 34, 1, 2, 2);
+    // the stacked superstructure and the bridge with its rift eyes
+    block(sh(GREY, -0.4), 32, 35, 52, 9); grain(sh(GREY, -0.4), 33, 36, 50, 7, 0.1, 7);
+    for (let x = 52; x < 82; x += 6) { R(NIGHT, x, 38, 3, 3); R('#ffcf7a', x + 1, 39, 1, 1); }
+    block(GREY, 33, 25, 20, 11); R(sh(GREY, 1), 31, 24, 24, 2); R(sh(GREY, -1.2), 31, 26, 24, 1);
+    R(NIGHT, 34, 28, 17, 5);
+    for (const x of [37, 45]) { R('#ff5d3a', x, 29, 4, 3); R('#ffe08a', x, 29, 2, 2); }
+    // a gun turret: domed house, shaded faces and two long barrels
+    const turret = (x, y, w, dir) => {
+      const gx = dir < 0 ? x - 13 : x + w;
+      for (const gy of [y + 2, y + 6]) {
+        R(IRON, gx, gy, 13, 2); R('#c9ccd6', gx, gy, 13, 1);
+        R(NIGHT, dir < 0 ? gx - 1 : gx + 12, gy - 1, 2, 4);
+      }
+      R(sh(GREY, 0.7), x + 3, y - 2, w - 6, 2);
+      block(sh(GREY, 0.15), x, y, w, 9); A(SHADE, 0.3, x + w - 4, y + 1, 4, 7);
+      for (let i = x + 3; i < x + w - 2; i += 4) R(sh(GREY, -1.2), i, y + 7, 1, 1);
+    };
+    turret(17, 36, 15, -1);
+    turret(32, 40, 14, -1);
+    turret(85, 37, 14, 1);
+    // the hull: ram bow on the left, riveted plates, red below the water line
+    for (let x = 3; x < 109; x++) {
+      const top = 44 - (x < 20 ? Math.round((20 - x) / 4) : 0) - (x > 102 ? 1 : 0);
+      const bot = x < 12 ? 60 - Math.round((12 - x) * 0.9) : x > 100 ? 60 - Math.round((x - 100) * 1.1) : 62;
+      const lit = x < 14 ? 0.5 : x > 92 ? -0.6 : 0;
+      R(sh(GREY, lit - 0.2), x, top, 1, bot - top);
+      R(sh(GREY, 1.4), x, top, 1, 1); R(DECK, x, top + 1, 1, 1);
+      R(sh(GREY, lit - 0.9), x, 52, 1, Math.max(0, bot - 52));
+      if (bot > 57) { R(RED, x, 57, 1, bot - 57); R(sh(RED, -1), x, bot - 2, 1, 2); }
+      if (x % 3 === 0) R(sh(GREY, 0.7), x, 50, 1, 1);
+    }
+    R(sh(GREY, -1.4), 6, 52, 100, 1);
+    for (let x = 14; x < 100; x += 13) R(sh(GREY, -1), x, 46, 1, 11);
+    for (let x = 30; x < 96; x += 8) { R(NIGHT, x, 47, 3, 3); R('#ffb454', x + 1, 48, 1, 1); }
+    // an anchor at the bow
+    R(NIGHT, 17, 46, 3, 7); R(NIGHT, 14, 52, 9, 2); R(NIGHT, 14, 50, 2, 2); R(NIGHT, 21, 50, 2, 2); R(NIGHT, 15, 47, 7, 1);
+    // bow wave and wake
+    for (const [x, y, w] of [[0, 60, 12], [3, 58, 6], [20, 63, 16], [52, 64, 22], [88, 63, 14], [103, 60, 9]]) { A('#d8e4f0', 0.75, x, y, w, 2); A('#ffffff', 0.6, x + 2, y, Math.max(1, w - 6), 1); }
+    A('#c9b8ff', 0.45, 42, 0, 5, 4); R('#c9b8ff', 43, 1, 2, 2);
   });
 }
 
@@ -938,10 +976,10 @@ const BACKDROPS = {
       for (let j = 0; j < 70; j += 3) R('#fff2b0', x + 46 + j * 0.4, 112 + j, 34, 2, 0.04);
     }
     E('#e8b84a', 196, 30, 20, 20); E('#f4f1e8', 196, 30, 17, 17); R('#22202e', 195, 16, 2, 15); R('#22202e', 196, 29, 10, 2);
-    block('#22202e', 130, 62, 132, 42); for (let j = 0; j < 4; j++) { R('#ffcf7a', 138, 70 + j * 8, 40 + j * 9, 2, 0.8); R('#ffcf7a', 226, 70 + j * 8, 26, 2, 0.8); }
+    block('#22202e', 130, 62, 132, 42); for (let j = 0; j < 4; j++) { R('#ffcf7a', 138, 70 + j * 8, 40 + j * 9, 2, 0.18); R('#ffcf7a', 226, 70 + j * 8, 26, 2, 0.18); }
     R('#2a2220', 0, 140, w, 54); for (let x = 0; x < w; x += 28) R('#3a302c', x + ((x / 28) % 2 ? 0 : 14), 140, 1, 54); R('#3a302c', 0, 158, w, 1); R('#3a302c', 0, 176, w, 1);
     for (const x of [40, 110, 280, 350]) { block('#5a3a2a', x - 10, 128, 26, 6); R('#3a241e', x - 8, 134, 3, 10); R('#3a241e', x + 11, 134, 3, 10); }
-    R('#120a18', 0, 0, w, h, 0.5); frame();
+    R('#120a18', 0, 0, w, h, 0.64); frame();
   },
 };
 

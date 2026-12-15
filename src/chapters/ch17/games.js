@@ -124,15 +124,108 @@ function backdrop(S, kind) {
     } else {
       grad(0, 0, w, h, ['#c8b48e', '#b9a27a', '#a88f68']);
       for (let i = 0; i < 500; i++) P(i % 2 ? '#d8c6a0' : '#98805c', noise(i) * w, noise(i + 900) * h, 2, 1, 0.6);
-      const land = (cx, cy, rx, ry, col) => { E('#3a2a20', cx + 3, cy + 4, rx, ry, 0.35); E('#6a5440', cx, cy, rx + 1, ry + 1); E(col, cx, cy, rx, ry); E('#ffffff', cx - rx * 0.3, cy - ry * 0.4, rx * 0.4, ry * 0.25, 0.14); };
-      land(70, 62, 50, 34, '#6a82a8');    // France
-      land(188, 50, 46, 30, '#5a5a66');   // Germany
-      land(318, 38, 62, 32, '#7a9a6a');   // Russia
-      land(268, 104, 50, 26, '#b87858');  // Austria-Hungary
-      land(178, 120, 28, 24, '#a86a9a');  // Italy
+      paintMap(P, w, h);
       P('#3a2a20', 0, 0, w, 2); P('#3a2a20', 0, h - 2, w, 2);
     }
     P('#120a18', 0, 0, w, 3, 0.5); P('#120a18', 0, 0, 3, h, 0.4);
+  });
+}
+
+// The map behind Bismarck's alliances: countries with coastlines, borders and
+// hills on a paper sea. The shapes are loose, only to say who is where.
+const LANDS = [
+  ['#6f86ad', [[28, 34], [70, 22], [112, 36], [136, 56], [118, 78], [124, 104], [86, 112], [48, 104], [52, 82], [20, 66], [12, 50]]],   // France
+  ['#6a6874', [[124, 30], [150, 14], [196, 8], [232, 22], [238, 52], [224, 78], [190, 82], [154, 84], [132, 62], [138, 46]]],             // Germany
+  ['#7f9c6c', [[232, 2], [396, 0], [396, 88], [352, 76], [312, 84], [272, 70], [238, 54], [238, 20]]],                                    // Russia
+  ['#b77c5c', [[190, 82], [228, 76], [272, 70], [320, 86], [326, 108], [300, 128], [262, 122], [232, 132], [212, 106], [192, 98]]],       // Austria-Hungary
+  ['#a5719c', [[140, 90], [188, 94], [196, 106], [188, 112], [206, 128], [228, 143], [214, 149], [196, 139], [186, 147], [180, 132], [164, 116], [152, 106], [138, 106]]],   // Italy
+];
+
+function paintMap(P, w, h) {
+  const inside = (x, y, pts) => {
+    let on = false;
+    for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+      const [ax, ay] = pts[i], [bx, by] = pts[j];
+      if ((ay > y) !== (by > y) && x < (bx - ax) * (y - ay) / (by - ay) + ax) on = !on;
+    }
+    return on;
+  };
+  const at = new Int8Array(w * h).fill(-1);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    // a small wobble turns straight edges into coast and border lines
+    const wx = x + 2.2 * Math.sin(y * 0.31) + 1.3 * Math.sin(y * 0.83 + x * 0.11), wy = y + 2 * Math.sin(x * 0.27) + 1.2 * Math.sin(x * 0.71);
+    for (let n = 0; n < LANDS.length; n++) if (inside(wx, wy, LANDS[n][1])) at[y * w + x] = n;
+  }
+  const of = (x, y) => (x < 0 || y < 0 || x >= w || y >= h ? -1 : at[y * w + x]);
+  // the sea: paper blue with little waves
+  for (let i = 0; i < 90; i++) { const x = noise(i) * w, y = noise(i + 300) * h; P('#8598a0', x, y, 6, 1); P('#c7d2cf', x + 2, y - 1, 3, 1); }
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const n = of(x, y);
+    if (n < 0) {
+      if (of(x - 3, y - 4) >= 0) P('#2a2430', x, y, 1, 1, 0.35);          // shadow of the land
+      else if (of(x - 1, y) >= 0 || of(x + 1, y) >= 0 || of(x, y - 1) >= 0 || of(x, y + 1) >= 0) P('#d5ded8', x, y);
+      continue;
+    }
+    P(LANDS[n][0], x, y);
+    const speck = noise(x * 13 + y * 71);
+    if (speck > 0.86) P('#ffffff', x, y, 1, 1, 0.12); else if (speck < 0.14) P('#120a18', x, y, 1, 1, 0.12);
+    if (of(x - 1, y) !== n || of(x + 1, y) !== n || of(x, y - 1) !== n || of(x, y + 1) !== n) P('#3a2a20', x, y);
+    else if (of(x - 3, y - 3) !== n) P('#ffffff', x, y, 1, 1, 0.22);       // lit edge
+    else if (of(x + 3, y + 3) !== n) P('#120a18', x, y, 1, 1, 0.22);       // shaded edge
+  }
+  // hills
+  for (const [x, y] of [[208, 96], [218, 93], [198, 99], [228, 99], [58, 94], [68, 98], [296, 104], [306, 100], [362, 48], [374, 54], [164, 108], [178, 122]]) {
+    for (let j = 0; j < 6; j++) { P('#d8cdb0', x - j, y + j, j + 1, 1, 0.55); P('#3a2a20', x + 1, y + j, j + 1, 1, 0.45); }
+    P('#f4f1e8', x, y, 2, 2);
+  }
+}
+
+// A house of the Paris streets, filling w x h with its roof above the wall.
+function house(S, w, h) {
+  return bake(S, `c17_crowdhouse_${w}x${h}`, w + 8, h + 12, ({ R: P }) => {
+    const x = 0, y = 6, wall = Math.min(16, Math.round(h * 0.45)), roof = h - wall;
+    P('#120a18', x + 5, y + 5, w + 2, h, 0.45);                              // cast shadow
+    // chimneys
+    for (const cx of [x + 4, x + w - 11]) { P('#8e3b2c', cx, y - 5, 6, 9); P('#b55a42', cx, y - 5, 2, 9); P('#231c24', cx - 1, y - 6, 8, 2); }
+    // slate roof: lit slope above the ridge, darker below
+    for (let j = 0; j < roof; j++) {
+      const ridge = Math.round(roof * 0.4), col = j < ridge ? '#616c90' : '#414a66';
+      P(col, x, y + j, w, 1);
+      if (j % 4 === 3) P('#2a2f45', x, y + j, w, 1);
+      else for (let i = (Math.floor(j / 4) % 2) * 3 + 1; i < w - 1; i += 6) P('#2a2f45', x + i, y + j);
+      if (j === ridge) { P('#aab4d4', x, y + j - 1, w, 1); P('#231c24', x, y + j, w, 1); }
+    }
+    P('#8590b4', x, y, 1, roof); P('#231c24', x + w - 2, y, 2, roof);
+    // a dormer window on wider roofs
+    if (w >= 40 && roof >= 16) {
+      const dx = x + Math.round(w / 2) - 5, dy = y + roof - 13;
+      P('#e6dcc4', dx, dy, 10, 11); P('#2a2f45', dx - 2, dy - 2, 14, 3); P('#8590b4', dx - 2, dy - 2, 14, 1); P('#ffcf7a', dx + 3, dy + 3, 4, 6);
+    }
+    // the wall under the eaves
+    P('#a8503a', x, y + roof, w, wall);
+    for (let j = 3; j < wall; j += 4) { P('#773226', x, y + roof + j, w, 1); for (let i = (j % 8 ? 3 : 7); i < w; i += 8) P('#773226', x + i, y + roof + j - 3, 1, 3); }
+    P('#120a18', x, y + roof, w, 3, 0.45); P('#120a18', x + w - 4, y + roof, 4, wall, 0.3);
+    for (let wx = x + 5; wx < x + w - 8; wx += 12) { P('#e6dcc4', wx, y + h - 11, 7, 8); P('#ffb454', wx + 1, y + h - 10, 5, 6); P('#8a5a2a', wx + 3, y + h - 10, 1, 6); }
+    P('#231c24', x, y + h - 1, w, 1); P('#231c24', x, y, 1, h); P('#231c24', x + w - 1, y, 1, h);
+  });
+}
+
+// The Bastille: round towers and a high wall.
+function prison(S) {
+  return bake(S, 'c17_crowdfort', 52, 44, ({ R: P }) => {
+    P('#120a18', 8, 38, 44, 6, 0.4);
+    const tower = (x, y, w, h) => {
+      for (let i = 0; i < w; i++) P(i < 2 ? '#e2d4b4' : i < w * 0.55 ? '#c5b494' : i < w - 2 ? '#a08f74' : '#74664f', x + i, y, 1, h);
+      for (let i = 0; i < w; i += 4) { P('#c5b494', x + i, y - 3, 3, 3); P('#e2d4b4', x + i, y - 3, 3, 1); }
+      for (let j = y + 6; j < y + h; j += 6) P('#120a18', x, j, w, 1, 0.18);
+      P('#231c24', x + (w >> 1) - 1, y + 7, 2, 5);
+    };
+    P('#a89776', 6, 18, 40, 22);
+    for (let j = 22; j < 40; j += 5) { P('#7c6d55', 6, j, 40, 1); for (let i = 9 + (j % 10); i < 44; i += 8) P('#7c6d55', i, j - 4, 1, 4); }
+    for (let i = 7; i < 45; i += 5) P('#c5b494', i, 15, 3, 3);
+    tower(1, 11, 11, 29); tower(40, 11, 11, 29); tower(19, 8, 14, 32);
+    P('#231c24', 22, 28, 8, 12); P('#231c24', 23, 26, 6, 2);
+    for (let i = 23; i < 30; i += 2) P('#6a6474', i, 28, 1, 12);
   });
 }
 
@@ -160,20 +253,11 @@ const crowd = {
     const S = E.S;
     // house blocks make the streets
     const blocks = [[104, 96, 44, 30], [196, 80, 30, 46], [272, 112, 56, 26], [104, 162, 60, 24], [208, 162, 36, 44], [356, 148, 40, 30]];
-    for (const [x, y, w, h] of blocks) {
-      E.add(S.add.rectangle(x + 4, y + 5, w, h, 0x120a18, 0.45).setOrigin(0));
-      E.add(S.add.rectangle(x, y + h - 10, w, 10, 0x8e3b2c).setOrigin(0).setStrokeStyle(1, 0x120a18));
-      E.add(S.add.rectangle(x, y, w, h - 10, 0x3d4560).setOrigin(0).setStrokeStyle(1, 0x120a18));
-      E.add(S.add.rectangle(x + 1, y + 1, w - 2, 2, 0x6a7494).setOrigin(0));
-      for (let wx = x + 5; wx < x + w - 6; wx += 12) E.add(S.add.rectangle(wx, y + h - 8, 4, 5, 0xffb454).setOrigin(0));
-    }
+    for (const [x, y, w, h] of blocks) E.add(S.add.image(x, y - 6, house(S, w, h)).setOrigin(0));
     const hits = (x, y) => x < L + 4 || x > R - 4 || y < TOP + 2 || y > BOT - 4 || blocks.some(([bx, by, w, h]) => x > bx - 4 && x < bx + w + 4 && y > by - 4 && y < by + h + 4);
     // the goal
     const gx = 404, gy = 92;
-    const fort = E.add(S.add.container(gx, gy));
-    fort.add(S.add.rectangle(0, 4, 40, 22, 0xb9a88a).setStrokeStyle(1, 0x120a18));
-    for (const dx of [-18, 0, 18]) fort.add(S.add.rectangle(dx, -4, 10, 30, dx ? 0xa08f74 : 0xcabb9c).setStrokeStyle(1, 0x120a18));
-    fort.add(S.add.rectangle(0, 10, 8, 10, 0x231c24));
+    E.add(S.add.image(gx, gy - 2, prison(S)));
     E.t(gx, gy + 24, 'Bastille', 11, GOLD, { ox: 0.5 }).setStroke('#120a18', 3);
 
     let x = 66, y = 196, size = 6, time = 70, cause = 0, spawn = 0, grace = 0, target = null;
