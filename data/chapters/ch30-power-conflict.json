@@ -1,0 +1,9210 @@
+{
+ "id": "ch30-power-conflict",
+ "title": "Chapter 30: Power, Politics, and Conflict in World History, 1990-2019",
+ "boss": {
+  "name": "The Rift Storm",
+  "hp": 2400,
+  "sprite": "c30_storm",
+  "bullets": {
+   "rain": "c30_b_drop",
+   "side": "c30_b_wave",
+   "aimed": "c30_b_bolt",
+   "fan": "c30_b_map"
+  }
+ },
+ "storyMusic": "story",
+ "vocab": [
+  {
+   "term": "Glasnost",
+   "definition": "Gorbachev's policy of openness and freedom to criticize"
+  },
+  {
+   "term": "Perestroika",
+   "definition": "Gorbachev's economic restructuring with more private ownership"
+  },
+  {
+   "term": "Mikhail Gorbachev",
+   "definition": "Soviet leader from 1985 who tried to reform the system"
+  },
+  {
+   "term": "Boris Yeltsin",
+   "definition": "Russian president who stood up to the 1991 coup"
+  },
+  {
+   "term": "Vladimir Putin",
+   "definition": "Former intelligence leader, president of Russia from 2000"
+  },
+  {
+   "term": "Solidarity",
+   "definition": "Polish movement of labor leaders and Catholic intellectuals"
+  },
+  {
+   "term": "Congress of Deputies",
+   "definition": "New Soviet parliament created by the 1988 constitution"
+  },
+  {
+   "term": "Commonwealth",
+   "definition": "Loose union of former Soviet republics after 1991"
+  },
+  {
+   "term": "Tiananmen Square",
+   "definition": "Beijing square where a 1989 democracy movement was crushed"
+  },
+  {
+   "term": "Arab Spring",
+   "definition": "Uprisings in Tunisia, Egypt, Libya, Syria and others in 2011"
+  },
+  {
+   "term": "War on Terror",
+   "definition": "U.S. focus on fighting terrorism after September 11, 2001"
+  },
+  {
+   "term": "Al Qaeda",
+   "definition": "Group behind the September 11 attacks"
+  },
+  {
+   "term": "Taliban",
+   "definition": "Regime in Afghanistan toppled by a U.S.-led coalition in 2001"
+  },
+  {
+   "term": "First U.S.-Iraq War",
+   "definition": "The 1991 war that drove Iraq out of Kuwait, or Gulf War"
+  },
+  {
+   "term": "Euro",
+   "definition": "Common currency of much of the European Union from 2002"
+  },
+  {
+   "term": "Brexit",
+   "definition": "Britain's 2016 vote to leave the European Union"
+  },
+  {
+   "term": "Belt and Road",
+   "definition": "Chinese plan from 2013 of huge loans and new infrastructure"
+  },
+  {
+   "term": "Greenhouse effect",
+   "definition": "Carbon dioxide and other gases trapping heat in the air"
+  },
+  {
+   "term": "Paris climate pact",
+   "definition": "2016 pact of 196 nations to limit global warming"
+  },
+  {
+   "term": "Kyoto",
+   "definition": "Japanese city of the second World Environmental Conference"
+  },
+  {
+   "term": "Ethnic cleansing",
+   "definition": "The label used for genocide against Albanians in Kosovo"
+  },
+  {
+   "term": "Hutus and Tutsis",
+   "definition": "Groups whose conflict led to genocide in Rwanda in 1994"
+  },
+  {
+   "term": "Juan José Gerardi",
+   "definition": "Guatemalan bishop whose report blamed the government"
+  },
+  {
+   "term": "Americas Watch",
+   "definition": "Human rights group that publicized abuses in Guatemala"
+  }
+ ],
+ "timeline": [
+  {
+   "event": "Gorbachev takes power",
+   "year": 1985
+  },
+  {
+   "event": "Soviets leave Afghanistan",
+   "year": 1988
+  },
+  {
+   "event": "The Berlin Wall falls",
+   "year": 1989
+  },
+  {
+   "event": "Iraq invades Kuwait",
+   "year": 1990
+  },
+  {
+   "event": "Breakup of the Soviet Union",
+   "year": 1991
+  },
+  {
+   "event": "Genocide in Rwanda",
+   "year": 1994
+  },
+  {
+   "event": "Peace agreement in Guatemala",
+   "year": 1996
+  },
+  {
+   "event": "Kyoto environmental conference",
+   "year": 1997
+  },
+  {
+   "event": "Putin becomes president",
+   "year": 1999
+  },
+  {
+   "event": "Attacks on the World Trade Center",
+   "year": 2001
+  },
+  {
+   "event": "Euro becomes common currency",
+   "year": 2002
+  },
+  {
+   "event": "U.S. invasion of Iraq",
+   "year": 2003
+  },
+  {
+   "event": "Global economic crisis",
+   "year": 2008
+  },
+  {
+   "event": "Arab Spring revolts",
+   "year": 2011
+  },
+  {
+   "event": "Xi Jinping president of China",
+   "year": 2013
+  },
+  {
+   "event": "Paris climate pact signed",
+   "year": 2016
+  }
+ ],
+ "regions": [
+  {
+   "term": "Solidarity",
+   "region": "Poland"
+  },
+  {
+   "term": "Glasnost",
+   "region": "Soviet Union"
+  },
+  {
+   "term": "Chechnya revolt",
+   "region": "Russia"
+  },
+  {
+   "term": "Tiananmen Square",
+   "region": "China"
+  },
+  {
+   "term": "Belt and Road",
+   "region": "China"
+  },
+  {
+   "term": "Bishop Gerardi",
+   "region": "Guatemala"
+  },
+  {
+   "term": "Kosovo",
+   "region": "Balkans"
+  },
+  {
+   "term": "Hutus and Tutsis",
+   "region": "Rwanda"
+  },
+  {
+   "term": "Brexit",
+   "region": "Britain"
+  },
+  {
+   "term": "Protective tide basins",
+   "region": "Netherlands"
+  },
+  {
+   "term": "Women gain the vote",
+   "region": "Kuwait"
+  },
+  {
+   "term": "First non-PRI president",
+   "region": "Mexico"
+  },
+  {
+   "term": "Lenin statues toppled",
+   "region": "Latvia"
+  },
+  {
+   "term": "A playwright leads",
+   "region": "Czechoslovakia"
+  }
+ ],
+ "causeEffect": [
+  {
+   "cause": "Gorbachev allowed openness and criticism",
+   "effect": "Opposition groups grew and minority nationalities stirred"
+  },
+  {
+   "cause": "Soviets said they would not interfere in the bloc",
+   "effect": "Eastern European nations threw out communist governments"
+  },
+  {
+   "cause": "Military and police tried a coup in 1991",
+   "effect": "Massive demonstrations defeated it, and Gorbachev weakened"
+  },
+  {
+   "cause": "Rights groups abroad publicized abuses",
+   "effect": "Repression in Central America became harder to hide"
+  },
+  {
+   "cause": "Iraq invaded Kuwait in 1990",
+   "effect": "A coalition defeated Iraq in the first U.S.-Iraq War"
+  },
+  {
+   "cause": "Al Qaeda attacked the U.S. on September 11, 2001",
+   "effect": "The U.S. began a War on Terror and invaded Afghanistan"
+  },
+  {
+   "cause": "Inflated real estate markets and bank speculation",
+   "effect": "The 2008 recession hit older industrial countries hard"
+  },
+  {
+   "cause": "Carbon dioxide built up in the atmosphere",
+   "effect": "Average global temperatures rose steadily"
+  },
+  {
+   "cause": "Polar ice caps began to melt",
+   "effect": "Sea levels rose, threatening islands and shorelines"
+  },
+  {
+   "cause": "Slovenia and Croatia declared independence",
+   "effect": "Serbia went to war to hold Yugoslavia together"
+  }
+ ],
+ "cutscenes": {
+  "intro": [
+   {
+    "anim": "ch30/wall",
+    "title": "Power, Politics, and Conflict",
+    "sub": "The world, 1990 to 2019",
+    "lines": [
+     {
+      "text": "In 1989, crowds breached the Berlin Wall. The Cold War was ending."
+     },
+     {
+      "text": "What came after was not calm. New democracies, new wars and a warming planet."
+     }
+    ]
+   },
+   {
+    "anim": "ch30/map",
+    "title": "A new map",
+    "sub": "1989 to 2008",
+    "cut": "wipe",
+    "lines": [
+     {
+      "text": "The Soviet Union broke apart. The United States stood alone as the sole superpower."
+     },
+     {
+      "text": "Yet terror, crisis and protest showed that even a superpower had limits."
+     }
+    ]
+   },
+   {
+    "anim": "ch30/summit",
+    "title": "The last rift",
+    "sub": "Paris, 2016",
+    "cut": "wipe",
+    "lines": [
+     {
+      "text": "In Paris, delegates from 196 nations gather to face the biggest problem of all."
+     },
+     {
+      "text": "Over the great hall, the final rift tears open, and the heroes land among the flags."
+     }
+    ]
+   }
+  ],
+  "outro": [
+   {
+    "anim": "ch30/signing",
+    "title": "The pact",
+    "sub": "Paris, 2016",
+    "lines": [
+     {
+      "text": "Old and new industrial nations agree, for once. The work of keeping the promise has just begun."
+     },
+     {
+      "text": "From the first farmers to this room, people kept finding ways to live together, and to argue."
+     }
+    ]
+   },
+   {
+    "anim": "ch30/rift",
+    "lines": [
+     {
+      "text": "The last rift closes. Every age you walked through is woven back into one story."
+     },
+     {
+      "text": "History does not end here. It is yours to write next."
+     }
+    ]
+   }
+  ]
+ },
+ "world": {
+  "name": "The World Since 1990",
+  "start": "summit",
+  "shardsNeeded": 18,
+  "zoom": 1.5,
+  "music": "europe",
+  "gateAt": "the bottom left corner of the Paris summit",
+  "module": "chapters/ch30/mod.js",
+  "intro": "Find 18 time shards to open the last rift. Start with the summit chair in front of the great hall. Follow the gold arrow. Press J for your journal.",
+  "quests": [
+   {
+    "id": "paris",
+    "title": "Before the Signing",
+    "steps": [
+     {
+      "text": "Meet the summit chair",
+      "done": "c30_chair_met"
+     },
+     {
+      "text": "Hear 2 delegates",
+      "done": "c30_delegates>=2"
+     },
+     {
+      "text": "Return to the chair",
+      "done": "c30_summit_done"
+     }
+    ]
+   },
+   {
+    "id": "berlin",
+    "title": "The Wall Comes Down",
+    "steps": [
+     {
+      "text": "Meet the West Berliner",
+      "done": "c30_be_met"
+     },
+     {
+      "text": "Hear 3 visitors at the Wall",
+      "done": "c30_bloc_voices>=3"
+     },
+     {
+      "text": "Match each country to its change",
+      "done": "bloc_played"
+     },
+     {
+      "text": "Co-op: break 3 Wall slabs",
+      "done": "c30_wall_done"
+     },
+     {
+      "text": "Return to the Berliner",
+      "done": "c30_berlin_done"
+     }
+    ],
+    "start": "c30_summit_done"
+   },
+   {
+    "id": "moscow",
+    "title": "Openness and Restructuring",
+    "steps": [
+     {
+      "text": "Meet Mikhail Gorbachev",
+      "done": "c30_mo_met"
+     },
+     {
+      "text": "Hear the farmer and economist",
+      "done": "c30_mo_voices>=2"
+     },
+     {
+      "text": "Co-op: feed the long line",
+      "done": "c30_burger_done"
+     },
+     {
+      "text": "Return to Gorbachev",
+      "done": "c30_coup_job"
+     },
+     {
+      "text": "Hold the square with Yeltsin",
+      "done": "square_played"
+     },
+     {
+      "text": "Talk to Yeltsin",
+      "done": "c30_moscow_done"
+     }
+    ],
+    "start": "c30_berlin_done"
+   },
+   {
+    "id": "guate",
+    "title": "The Truth Goes Out",
+    "steps": [
+     {
+      "text": "Meet the rights activist",
+      "done": "c30_gt_met"
+     },
+     {
+      "text": "Co-op: send 3 stories abroad",
+      "done": "c30_report_done"
+     },
+     {
+      "text": "Sort the new democracies",
+      "done": "vote_played"
+     },
+     {
+      "text": "Hear Bishop Gerardi",
+      "done": "c30_gerardi_heard"
+     },
+     {
+      "text": "Return to the activist",
+      "done": "c30_guate_done"
+     }
+    ],
+    "start": "c30_moscow_done"
+   },
+   {
+    "id": "newyork",
+    "title": "Limits of Power",
+    "steps": [
+     {
+      "text": "Meet the New Yorker",
+      "done": "c30_ny_met"
+     },
+     {
+      "text": "Hear 3 people on the street",
+      "done": "c30_ny_voices>=3"
+     },
+     {
+      "text": "Order what led to what",
+      "done": "chains_played"
+     },
+     {
+      "text": "Return to the New Yorker",
+      "done": "c30_ny_done"
+     }
+    ],
+    "start": "c30_guate_done"
+   },
+   {
+    "id": "finale",
+    "title": "The Paris Pact",
+    "steps": [
+     {
+      "text": "Hold back the tide",
+      "done": "dike_played"
+     },
+     {
+      "text": "Bring the delegates together",
+      "done": "table_played"
+     },
+     {
+      "text": "Talk to the chair",
+      "done": "c30_final"
+     }
+    ],
+    "start": "c30_ny_done"
+   },
+   {
+    "id": "rift",
+    "title": "The Last Rift",
+    "steps": [
+     {
+      "text": "Collect 18 time shards",
+      "done": "shards>=18"
+     },
+     {
+      "text": "Enter the rift at the summit",
+      "done": "never"
+     }
+    ],
+    "start": "c30_chair_met"
+   }
+  ],
+  "areas": {
+   "summit": {
+    "name": "Paris, 2016",
+    "sub": "196 nations and one climate pact",
+    "scrolls": [
+     "Many scientists began to call global warming the world's leading issue. The five warmest years on record came between 2014 and 2018.",
+     "A spill in the Gulf of Mexico poured almost 5 million barrels of oil into the water and shore, the biggest such accident in history.",
+     "In 2017 the United States said it would pull out of the Paris pact. A 2018 meeting in Poland still found agreement in principle."
+    ],
+    "exits": {
+     "p": {
+      "to": "berlin",
+      "at": "e",
+      "travel": "Back to where the old order cracked...\n\nBerlin, 1989.",
+      "if": [
+       "c30_summit_done"
+      ],
+      "locked": "The chair wants a word first."
+     },
+     "q": {
+      "to": "moscow",
+      "at": "e",
+      "travel": "East, to the heart of the Soviet Union...\n\nMoscow, 1990.",
+      "if": [
+       "c30_berlin_done"
+      ],
+      "locked": "Berlin first. The left door."
+     },
+     "u": {
+      "to": "guatemala",
+      "at": "e",
+      "travel": "South, to a country healing from war...\n\nGuatemala City, 1998.",
+      "if": [
+       "c30_moscow_done"
+      ],
+      "locked": "Moscow first. Second door."
+     },
+     "x": {
+      "to": "newyork",
+      "at": "e",
+      "travel": "Across the ocean to a changed city...\n\nNew York, 2001 to 2008.",
+      "if": [
+       "c30_guate_done"
+      ],
+      "locked": "Guatemala first. Third door."
+     }
+    },
+    "map": [
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "X*:::::::::::..................:::::::::::*X",
+     "X::::::::::::..................::::::::::::X",
+     "X::::::::::::..XXXXXXXXXXXXXXX.::::::::::::X",
+     "X::::::::X:XXX.XXXXXXXXXXXXXXX.XXX:::::::::X",
+     "X::::::::::::..XXXXXXXXXXXXXXX.::::::::::::X",
+     "X:::X::::::::..XXXXXXXXXXXXXXX.::::::::::::X",
+     "X::::::::::::..XXXXXXXXXXXXXXX.:::::::XXX::X",
+     "X::::::::::::..XXXXXXXXXXXXXXX.::XXX::XXX::X",
+     "X::::XXX:XXXXXX....ss===ss...XXX:::::::::::X",
+     "X..............X.....===...................X",
+     "XXXX..........X.X.X..===..X.X.X.........XXXX",
+     "X..XXXXX....XmmmmmmmmmmmmmmmmmmXXXXX.XXXXX.X",
+     "X..XXXXX.....mmmmmmmmmmmmmmmmmm......XXXXX.X",
+     "X..XXXXX.....mmmmmmmmmmmmmmmmmm......XXXXX.X",
+     "X...X...X....mmmmmmmmmmmmmmmmmm......X.....X",
+     "X............mmmmmmXXXXXXXmmmmm............X",
+     "X.......XXX..mmmmmmXXXXXXXmmmmm...XXX......X",
+     "X..XXXXX.....mmmmmmXXXXXXXmmmmm......XXXXX.X",
+     "X..XXXXX.....mmmmmmmmmmmmmmmmmm......XXXXX.X",
+     "X..XXXXX.....mmmmmmmmmmmmmmmmmm......XXXXX.X",
+     "X....XXX....X..XXX.........XXX.X.....XXX.X.X",
+     "X..G.XXX.......XXX....@....XXX.......XXX...X",
+     "X....XXX.......XXX.........XXX.......XXX...X",
+     "X....XpX.......XqX.........XuX.......XxX...X",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,*X",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+    ],
+    "c30": {
+     "walls": [
+      [
+       "railing",
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       "railing",
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       "railing",
+       2,
+       0,
+       1,
+       1
+      ],
+      [
+       "railing",
+       3,
+       0,
+       1,
+       1
+      ],
+      [
+       "railing",
+       4,
+       0,
+       1,
+       1
+      ],
+      [
+       "railing",
+       5,
+       0,
+       1,
+       1
+      ],
+      [
+       "railing",
+       6,
+       0,
+       1,
+       1
+      ],
+      [
+       "railing",
+       7,
+       0,
+       1,
+       1
+      ],
+      [
+       "railing",
+       8,
+       0,
+       1,
+       1
+      ],
+      [
+       "railing",
+       9,
+       0,
+       1,
+       1
+      ],
+      [
+       "railing",
+       10,
+       0,
+       1,
+       1
+      ],
+      [
+       "railing",
+       11,
+       0,
+       1,
+       1
+      ],
+      [
+       "railing",
+       12,
+       0,
+       1,
+       1
+      ],
+      [
+       "railing",
+       13,
+       0,
+       1,
+       1
+      ],
+      [
+       "railing",
+       14,
+       0,
+       1,
+       1
+      ],
+      [
+       "railing",
+       15,
+       0,
+       1,
+       1
+      ],
+      [
+       "railing",
+       16,
+       0,
+       1,
+       1
+      ],
+      [
+       "railing",
+       17,
+       0,
+       1,
+       1
+      ],
+      [
+       "railing",
+       18,
+       0,
+       1,
+       1
+      ],
+      [
+       "railing",
+       19,
+       0,
+       1,
+       1
+      ],
+      [
+       "railing",
+       20,
+       0,
+       1,
+       1
+      ],
+      [
+       "railing",
+       21,
+       0,
+       1,
+       1
+      ],
+      [
+       "railing",
+       22,
+       0,
+       1,
+       1
+      ],
+      [
+       "railing",
+       23,
+       0,
+       1,
+       1
+      ],
+      [
+       "railing",
+       24,
+       0,
+       1,
+       1
+      ],
+      [
+       "railing",
+       25,
+       0,
+       1,
+       1
+      ],
+      [
+       "railing",
+       26,
+       0,
+       1,
+       1
+      ],
+      [
+       "railing",
+       27,
+       0,
+       1,
+       1
+      ],
+      [
+       "railing",
+       28,
+       0,
+       1,
+       1
+      ],
+      [
+       "railing",
+       29,
+       0,
+       1,
+       1
+      ],
+      [
+       "railing",
+       30,
+       0,
+       1,
+       1
+      ],
+      [
+       "railing",
+       31,
+       0,
+       1,
+       1
+      ],
+      [
+       "railing",
+       32,
+       0,
+       1,
+       1
+      ],
+      [
+       "railing",
+       33,
+       0,
+       1,
+       1
+      ],
+      [
+       "railing",
+       34,
+       0,
+       1,
+       1
+      ],
+      [
+       "railing",
+       35,
+       0,
+       1,
+       1
+      ],
+      [
+       "railing",
+       36,
+       0,
+       1,
+       1
+      ],
+      [
+       "railing",
+       37,
+       0,
+       1,
+       1
+      ],
+      [
+       "railing",
+       38,
+       0,
+       1,
+       1
+      ],
+      [
+       "railing",
+       39,
+       0,
+       1,
+       1
+      ],
+      [
+       "railing",
+       40,
+       0,
+       1,
+       1
+      ],
+      [
+       "railing",
+       41,
+       0,
+       1,
+       1
+      ],
+      [
+       "railing",
+       42,
+       0,
+       1,
+       1
+      ],
+      [
+       "railing",
+       43,
+       0,
+       1,
+       1
+      ],
+      [
+       "railing",
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       "railing",
+       43,
+       1,
+       1,
+       1
+      ],
+      [
+       "railing",
+       0,
+       2,
+       1,
+       1
+      ],
+      [
+       "railing",
+       43,
+       2,
+       1,
+       1
+      ],
+      [
+       "railing",
+       0,
+       3,
+       1,
+       1
+      ],
+      [
+       "railing",
+       43,
+       3,
+       1,
+       1
+      ],
+      [
+       "railing",
+       0,
+       4,
+       1,
+       1
+      ],
+      [
+       "railing",
+       43,
+       4,
+       1,
+       1
+      ],
+      [
+       "railing",
+       0,
+       5,
+       1,
+       1
+      ],
+      [
+       "railing",
+       43,
+       5,
+       1,
+       1
+      ],
+      [
+       "railing",
+       0,
+       6,
+       1,
+       1
+      ],
+      [
+       "railing",
+       43,
+       6,
+       1,
+       1
+      ],
+      [
+       "railing",
+       0,
+       7,
+       1,
+       1
+      ],
+      [
+       "railing",
+       43,
+       7,
+       1,
+       1
+      ],
+      [
+       "railing",
+       0,
+       8,
+       1,
+       1
+      ],
+      [
+       "railing",
+       43,
+       8,
+       1,
+       1
+      ],
+      [
+       "railing",
+       0,
+       9,
+       1,
+       1
+      ],
+      [
+       "railing",
+       43,
+       9,
+       1,
+       1
+      ],
+      [
+       "railing",
+       0,
+       10,
+       1,
+       1
+      ],
+      [
+       "railing",
+       43,
+       10,
+       1,
+       1
+      ],
+      [
+       "railing",
+       0,
+       11,
+       1,
+       1
+      ],
+      [
+       "railing",
+       43,
+       11,
+       1,
+       1
+      ],
+      [
+       "railing",
+       0,
+       12,
+       1,
+       1
+      ],
+      [
+       "railing",
+       43,
+       12,
+       1,
+       1
+      ],
+      [
+       "railing",
+       0,
+       13,
+       1,
+       1
+      ],
+      [
+       "railing",
+       43,
+       13,
+       1,
+       1
+      ],
+      [
+       "railing",
+       0,
+       14,
+       1,
+       1
+      ],
+      [
+       "railing",
+       43,
+       14,
+       1,
+       1
+      ],
+      [
+       "railing",
+       0,
+       15,
+       1,
+       1
+      ],
+      [
+       "railing",
+       43,
+       15,
+       1,
+       1
+      ],
+      [
+       "railing",
+       0,
+       16,
+       1,
+       1
+      ],
+      [
+       "railing",
+       43,
+       16,
+       1,
+       1
+      ],
+      [
+       "railing",
+       0,
+       17,
+       1,
+       1
+      ],
+      [
+       "railing",
+       43,
+       17,
+       1,
+       1
+      ],
+      [
+       "railing",
+       0,
+       18,
+       1,
+       1
+      ],
+      [
+       "railing",
+       43,
+       18,
+       1,
+       1
+      ],
+      [
+       "railing",
+       0,
+       19,
+       1,
+       1
+      ],
+      [
+       "railing",
+       43,
+       19,
+       1,
+       1
+      ],
+      [
+       "railing",
+       0,
+       20,
+       1,
+       1
+      ],
+      [
+       "railing",
+       43,
+       20,
+       1,
+       1
+      ],
+      [
+       "railing",
+       0,
+       21,
+       1,
+       1
+      ],
+      [
+       "railing",
+       43,
+       21,
+       1,
+       1
+      ],
+      [
+       "railing",
+       0,
+       22,
+       1,
+       1
+      ],
+      [
+       "railing",
+       43,
+       22,
+       1,
+       1
+      ],
+      [
+       "railing",
+       0,
+       23,
+       1,
+       1
+      ],
+      [
+       "railing",
+       43,
+       23,
+       1,
+       1
+      ],
+      [
+       "railing",
+       0,
+       24,
+       1,
+       1
+      ],
+      [
+       "railing",
+       43,
+       24,
+       1,
+       1
+      ],
+      [
+       "railing",
+       0,
+       25,
+       1,
+       1
+      ],
+      [
+       "railing",
+       43,
+       25,
+       1,
+       1
+      ],
+      [
+       "railing",
+       0,
+       26,
+       1,
+       1
+      ],
+      [
+       "railing",
+       43,
+       26,
+       1,
+       1
+      ],
+      [
+       "railing",
+       0,
+       27,
+       1,
+       1
+      ],
+      [
+       "railing",
+       1,
+       27,
+       1,
+       1
+      ],
+      [
+       "railing",
+       2,
+       27,
+       1,
+       1
+      ],
+      [
+       "railing",
+       3,
+       27,
+       1,
+       1
+      ],
+      [
+       "railing",
+       4,
+       27,
+       1,
+       1
+      ],
+      [
+       "railing",
+       5,
+       27,
+       1,
+       1
+      ],
+      [
+       "railing",
+       6,
+       27,
+       1,
+       1
+      ],
+      [
+       "railing",
+       7,
+       27,
+       1,
+       1
+      ],
+      [
+       "railing",
+       8,
+       27,
+       1,
+       1
+      ],
+      [
+       "railing",
+       9,
+       27,
+       1,
+       1
+      ],
+      [
+       "railing",
+       10,
+       27,
+       1,
+       1
+      ],
+      [
+       "railing",
+       11,
+       27,
+       1,
+       1
+      ],
+      [
+       "railing",
+       12,
+       27,
+       1,
+       1
+      ],
+      [
+       "railing",
+       13,
+       27,
+       1,
+       1
+      ],
+      [
+       "railing",
+       14,
+       27,
+       1,
+       1
+      ],
+      [
+       "railing",
+       15,
+       27,
+       1,
+       1
+      ],
+      [
+       "railing",
+       16,
+       27,
+       1,
+       1
+      ],
+      [
+       "railing",
+       17,
+       27,
+       1,
+       1
+      ],
+      [
+       "railing",
+       18,
+       27,
+       1,
+       1
+      ],
+      [
+       "railing",
+       19,
+       27,
+       1,
+       1
+      ],
+      [
+       "railing",
+       20,
+       27,
+       1,
+       1
+      ],
+      [
+       "railing",
+       21,
+       27,
+       1,
+       1
+      ],
+      [
+       "railing",
+       22,
+       27,
+       1,
+       1
+      ],
+      [
+       "railing",
+       23,
+       27,
+       1,
+       1
+      ],
+      [
+       "railing",
+       24,
+       27,
+       1,
+       1
+      ],
+      [
+       "railing",
+       25,
+       27,
+       1,
+       1
+      ],
+      [
+       "railing",
+       26,
+       27,
+       1,
+       1
+      ],
+      [
+       "railing",
+       27,
+       27,
+       1,
+       1
+      ],
+      [
+       "railing",
+       28,
+       27,
+       1,
+       1
+      ],
+      [
+       "railing",
+       29,
+       27,
+       1,
+       1
+      ],
+      [
+       "railing",
+       30,
+       27,
+       1,
+       1
+      ],
+      [
+       "railing",
+       31,
+       27,
+       1,
+       1
+      ],
+      [
+       "railing",
+       32,
+       27,
+       1,
+       1
+      ],
+      [
+       "railing",
+       33,
+       27,
+       1,
+       1
+      ],
+      [
+       "railing",
+       34,
+       27,
+       1,
+       1
+      ],
+      [
+       "railing",
+       35,
+       27,
+       1,
+       1
+      ],
+      [
+       "railing",
+       36,
+       27,
+       1,
+       1
+      ],
+      [
+       "railing",
+       37,
+       27,
+       1,
+       1
+      ],
+      [
+       "railing",
+       38,
+       27,
+       1,
+       1
+      ],
+      [
+       "railing",
+       39,
+       27,
+       1,
+       1
+      ],
+      [
+       "railing",
+       40,
+       27,
+       1,
+       1
+      ],
+      [
+       "railing",
+       41,
+       27,
+       1,
+       1
+      ],
+      [
+       "railing",
+       42,
+       27,
+       1,
+       1
+      ],
+      [
+       "railing",
+       43,
+       27,
+       1,
+       1
+      ]
+     ],
+     "decor": [
+      [
+       "c30_hall",
+       22,
+       8
+      ],
+      [
+       "c30_table",
+       22,
+       18
+      ],
+      [
+       "c30_booth_a",
+       5,
+       14
+      ],
+      [
+       "c30_booth_b",
+       5,
+       20
+      ],
+      [
+       "c30_booth_c",
+       39,
+       14
+      ],
+      [
+       "c30_booth_d",
+       39,
+       20
+      ],
+      [
+       "c30_pole",
+       14,
+       11
+      ],
+      [
+       "c30_pole",
+       16,
+       11
+      ],
+      [
+       "c30_pole",
+       18,
+       11
+      ],
+      [
+       "c30_pole",
+       26,
+       11
+      ],
+      [
+       "c30_pole",
+       28,
+       11
+      ],
+      [
+       "c30_pole",
+       30,
+       11
+      ],
+      [
+       "c30_turbine",
+       4,
+       6
+      ],
+      [
+       "c30_turbine",
+       9,
+       4
+      ],
+      [
+       "c30_solar",
+       6,
+       9
+      ],
+      [
+       "c30_solar",
+       10,
+       9
+      ],
+      [
+       "c30_dikemodel",
+       34,
+       8
+      ],
+      [
+       "c30_screen",
+       39,
+       8
+      ],
+      [
+       "c30_tree",
+       12,
+       4
+      ],
+      [
+       "c30_tree",
+       32,
+       4
+      ],
+      [
+       "c30_tree",
+       2,
+       11
+      ],
+      [
+       "c30_tree",
+       41,
+       11
+      ],
+      [
+       "c30_lamp",
+       12,
+       12
+      ],
+      [
+       "c30_lamp",
+       31,
+       12
+      ],
+      [
+       "c30_lamp",
+       12,
+       21
+      ],
+      [
+       "c30_lamp",
+       31,
+       21
+      ],
+      [
+       "c30_hedge",
+       13,
+       9
+      ],
+      [
+       "c30_hedge",
+       30,
+       9
+      ],
+      [
+       "c30_bench",
+       9,
+       17
+      ],
+      [
+       "c30_bench",
+       35,
+       17
+      ],
+      [
+       "c30_rope",
+       33,
+       12
+      ],
+      [
+       "c30_camera",
+       35,
+       12
+      ],
+      [
+       "c30_door_berlin",
+       6,
+       24,
+       {
+        "stand": true
+       }
+      ],
+      [
+       "c30_door_moscow",
+       16,
+       24,
+       {
+        "stand": true
+       }
+      ],
+      [
+       "c30_door_guate",
+       28,
+       24,
+       {
+        "stand": true
+       }
+      ],
+      [
+       "c30_door_ny",
+       38,
+       24,
+       {
+        "stand": true
+       }
+      ]
+     ],
+     "moving": [
+      [
+       "flag",
+       14,
+       11,
+       0
+      ],
+      [
+       "flag",
+       16,
+       11,
+       1
+      ],
+      [
+       "flag",
+       18,
+       11,
+       2
+      ],
+      [
+       "flag",
+       26,
+       11,
+       3
+      ],
+      [
+       "flag",
+       28,
+       11,
+       4
+      ],
+      [
+       "flag",
+       30,
+       11,
+       5
+      ],
+      [
+       "idle",
+       4,
+       15,
+       [
+        "c30_reporter"
+       ]
+      ],
+      [
+       "idle",
+       8,
+       15,
+       [
+        "c30_islanddel"
+       ]
+      ],
+      [
+       "idle",
+       37,
+       15,
+       [
+        "c30_reporter"
+       ]
+      ],
+      [
+       "idle",
+       41,
+       21,
+       [
+        "c30_scientist"
+       ]
+      ],
+      [
+       "idle",
+       17,
+       21,
+       [
+        "c30_germandel"
+       ]
+      ],
+      [
+       "idle",
+       27,
+       21,
+       [
+        "c30_islanddel"
+       ]
+      ],
+      [
+       "idle",
+       15,
+       10,
+       [
+        "c30_reporter"
+       ]
+      ],
+      [
+       "crowd",
+       2,
+       26,
+       [
+        "c30_reporter",
+        20
+       ]
+      ],
+      [
+       "crowd",
+       41,
+       25,
+       [
+        "c30_islanddel",
+        24
+       ]
+      ],
+      [
+       "crowd",
+       14,
+       22,
+       [
+        "c30_scientist",
+        30
+       ]
+      ]
+     ],
+     "stations": [],
+     "coop": [],
+     "people": [
+      {
+       "name": "Summit Chair",
+       "sprite": "c30_chair",
+       "talk": [
+        {
+         "lines": [
+          "Welcome to Paris, 2016. Delegates from 196 nations have come to sign a pact on climate change.",
+          "To reach a deal, we must understand how the world changed after 1989. Hear two delegates first."
+         ],
+         "if": [
+          "!c30_chair_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c30_chair_met"
+          ],
+          "note": "In 2016 a climate pact in Paris was signed by 196 nations. It sought to limit global warming to no more than 1.5 degrees Celsius over preindustrial levels."
+         }
+        },
+        {
+         "lines": [
+          "Good. Now step through the rift doors behind you. Each one opens on a turn in the story since 1989.",
+          "Start with Berlin. Take this. The doors drop these stones when they open."
+         ],
+         "if": [
+          "c30_delegates>=2",
+          "!c30_summit_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c30_summit_done"
+          ],
+          "note": "The end of the Cold War, the spread of democracy, new conflicts and global warming all shaped the world from 1990 to 2019.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "You have walked through Berlin, Moscow, Guatemala and New York. Now help me close the deal.",
+          "Every delegate wants something different. Find words they can all sign."
+         ],
+         "if": [
+          "dike_played",
+          "!table_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:table"
+         }
+        },
+        {
+         "lines": [
+          "Signed! Every nation sets its own targets. Old and new industrial nations finally agree.",
+          "But there are no penalties if they miss. The real work starts tomorrow. Here, the last stone."
+         ],
+         "if": [
+          "table_played",
+          "!c30_final"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c30_final"
+          ],
+          "note": "At Paris each country pledged its own targets, and old and new industrial nations agreed for once. But no enforcement was set up, and big oil and coal producers objected.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "Talk to the scientist by the screen and the delegate from the islands."
+         ],
+         "if": [
+          "c30_chair_met"
+         ]
+        },
+        {
+         "lines": [
+          "The doors open one by one: Berlin, then Moscow, then Guatemala, then New York."
+         ],
+         "if": [
+          "c30_summit_done",
+          "!c30_ny_done"
+         ]
+        },
+        {
+         "lines": [
+          "Before the table, see the Dutch delegate by the dike model. Water does not negotiate."
+         ],
+         "if": [
+          "c30_ny_done",
+          "!dike_played"
+         ]
+        },
+        {
+         "lines": [
+          "The rift is open in the corner. Go home, heroes."
+         ],
+         "if": [
+          "c30_final"
+         ]
+        },
+        {
+         "lines": [
+          "196 nations. One room. No pressure."
+         ]
+        }
+       ],
+       "id": "chair",
+       "at": [
+        22,
+        11
+       ]
+      },
+      {
+       "name": "Climate Scientist",
+       "sprite": "c30_scientist",
+       "talk": [
+        {
+         "lines": [
+          "See this line? Carbon dioxide and other gases build up and trap heat. We call it the greenhouse effect.",
+          "Homes, factories and cars burn the most fuel. Cutting tropical forests makes it worse."
+         ],
+         "if": [
+          "c30_chair_met",
+          "!seen_sci"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_sci"
+          ],
+          "add": {
+           "c30_delegates": 1
+          },
+          "note": "Global warming comes from the greenhouse effect: carbon dioxide and other gases trap heat. Energy use, air pollution and cutting tropical forests all add to it."
+         }
+        },
+        {
+         "lines": [
+          "Glaciers in the Himalayas are melting fast. India and China depend on that water."
+         ]
+        }
+       ],
+       "id": "scientist",
+       "at": [
+        37,
+        10
+       ]
+      },
+      {
+       "name": "Island Delegate",
+       "sprite": "c30_islanddel",
+       "talk": [
+        {
+         "lines": [
+          "Ice at the poles is melting, fastest in the Arctic. The sea is rising.",
+          "For island nations like mine, that is not a debate. It is our coastline going under."
+         ],
+         "if": [
+          "c30_chair_met",
+          "!seen_island"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_island"
+          ],
+          "add": {
+           "c30_delegates": 1
+          },
+          "note": "Melting ice, especially in the Arctic, began to raise sea levels, threatening island groups and shorelines in many parts of the world."
+         }
+        },
+        {
+         "lines": [
+          "Storms, hurricanes and typhoons grow stronger every year. We feel each one."
+         ]
+        }
+       ],
+       "id": "island",
+       "at": [
+        8,
+        21
+       ]
+      },
+      {
+       "name": "Dutch Delegate",
+       "sprite": "c30_dutchdel",
+       "talk": [
+        {
+         "lines": [
+          "26 percent of the Netherlands lies below sea level. We test new ways to hold back tide surges.",
+          "Try it on my model. Build the basins before the storm comes."
+         ],
+         "if": [
+          "c30_ny_done",
+          "!dike_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:dike"
+         }
+        },
+        {
+         "lines": [
+          "Cities like Miami are building sea walls too. Adapting is part of the answer."
+         ],
+         "if": [
+          "dike_played"
+         ]
+        },
+        {
+         "lines": [
+          "The Netherlands builds protective basins against tide surges. Ask me after your journey."
+         ]
+        }
+       ],
+       "id": "dutch",
+       "at": [
+        33,
+        10
+       ]
+      },
+      {
+       "name": "U.S. Delegate",
+       "sprite": "c30_usdel",
+       "talk": [
+        {
+         "lines": [
+          "We will sign. But back home, many say sweeping limits on oil and coal would hurt growth."
+         ]
+        },
+        {
+         "lines": [
+          "Some new nationalist movements call global deals a trap that holds back the economy."
+         ]
+        }
+       ],
+       "id": "us",
+       "at": [
+        15,
+        17
+       ]
+      },
+      {
+       "name": "Chinese Delegate",
+       "sprite": "c30_chinadel",
+       "talk": [
+        {
+         "lines": [
+          "China is working to clean the air at home. Cars and factories made Beijing dangerous to breathe."
+         ]
+        },
+        {
+         "lines": [
+          "We plan to cut coal, and one day even gasoline cars. France has the same goal."
+         ]
+        }
+       ],
+       "id": "china",
+       "at": [
+        29,
+        17
+       ]
+      },
+      {
+       "name": "Saudi Delegate",
+       "sprite": "c30_saudidel",
+       "talk": [
+        {
+         "lines": [
+          "My country lives on oil. Sweeping measures against carbon fuels worry us, and Russia too."
+         ]
+        }
+       ],
+       "id": "saudi",
+       "at": [
+        18,
+        14
+       ]
+      },
+      {
+       "name": "German Delegate",
+       "sprite": "c30_germandel",
+       "talk": [
+        {
+         "lines": [
+          "Germany pushes hard for the climate. Yet cutting our own coal has been very hard."
+         ]
+        }
+       ],
+       "id": "german",
+       "at": [
+        26,
+        14
+       ]
+      },
+      {
+       "name": "Reporter",
+       "sprite": "c30_reporter",
+       "talk": [
+        {
+         "lines": [
+          "Quick, before my live shot. Do you know the words of this era? Test yourself."
+         ],
+         "if": [
+          "c30_chair_met",
+          "!c30_q1"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "vocab",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Sharp. Here, this fell on my camera."
+           ],
+           "do": {
+            "set": [
+             "c30_q1"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Not quite. Ask me again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Kyoto in 1997, now Paris. The talks keep going."
+         ]
+        }
+       ],
+       "id": "reporter",
+       "at": [
+        36,
+        13
+       ]
+      }
+     ]
+    },
+    "clouds": false
+   },
+   "berlin": {
+    "name": "Berlin, 1989",
+    "sub": "The night the Wall opened",
+    "scrolls": [
+     "In Romania the dictator was overthrown and executed in 1989. Romania was the only country in the bloc where change came with violence.",
+     "In 1988 Gorbachev said the Soviet Union would no longer interfere in the affairs of other communist countries.",
+     "In 1991 Slovenia and Croatia left Yugoslavia. Wars followed, with attacks on civilians later judged acts of genocide."
+    ],
+    "exits": {
+     "e": {
+      "to": "summit",
+      "at": "p",
+      "travel": "Back through the rift...\n\nParis, 2016."
+     }
+    },
+    "map": [
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXX..XXXXXXXXXXXX..,,,..XXXXXXXXXX",
+     "XXXXXXXXXXXXX..XXXXXXXXXXXX..,,,..XXXXXXXXXX",
+     "XXXXXXXXXXXXX..XXXXXXXXXXXX..,,,..XXXXXXXXXX",
+     "X*...........................,,,..........*X",
+     "X____________________________,,,___________X",
+     "X_______________X_________X__,,,______XXX__X",
+     "X____________________________,,,___________X",
+     "X::::::::::::::::::::::::::::,,,:::::::::::X",
+     "X:X:::::::X::::::::::X:::X:::,,,:::::XXX:::X",
+     "X:::XXX:::::::X::::::::::::::,,,:::::::::X:X",
+     "X::::::::::::::::::X:::::::::,,,:::X:::::::X",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXX,,,XXXXXXXXXXXX",
+     "X.X........X.............X...,,,.......X...X",
+     "X.....X............X.........,,,..X.......XX",
+     "X......XXX...................,,,XXX........X",
+     "X......XXX...................,,,XXX........X",
+     "X...X........X........X......,,,....X....X.X",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X",
+     "X............XXX.............,,,...........X",
+     "X............................,,,...........X",
+     "X.XXX..............XXX.......,,,.....XXX...X",
+     "XXXXXXXXXXXX..XXXXXXXXXXXX...,,,..XXXXXXXXXX",
+     "XXXXXXXXXXXX..XXXXXXXXXXXX...,,,..XXXXXXXXXX",
+     "XXXXXXXXXXXX..XXXXXXXXXXXX...,,,..XXXXXXXXXX",
+     "X...........*................,,,...........X",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXeeeXXXXXXXXXXXX"
+    ],
+    "c30": {
+     "walls": [
+      [
+       "westhouse",
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       2,
+       0,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       3,
+       0,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       4,
+       0,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       5,
+       0,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       6,
+       0,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       7,
+       0,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       8,
+       0,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       9,
+       0,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       10,
+       0,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       11,
+       0,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       12,
+       0,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       13,
+       0,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       14,
+       0,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       15,
+       0,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       16,
+       0,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       17,
+       0,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       18,
+       0,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       19,
+       0,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       20,
+       0,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       21,
+       0,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       22,
+       0,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       23,
+       0,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       24,
+       0,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       25,
+       0,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       26,
+       0,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       27,
+       0,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       28,
+       0,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       29,
+       0,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       30,
+       0,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       31,
+       0,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       32,
+       0,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       33,
+       0,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       34,
+       0,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       35,
+       0,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       36,
+       0,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       37,
+       0,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       38,
+       0,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       39,
+       0,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       40,
+       0,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       41,
+       0,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       42,
+       0,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       43,
+       0,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       43,
+       1,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       0,
+       2,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       43,
+       2,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       0,
+       3,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       43,
+       3,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       0,
+       4,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       43,
+       4,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       0,
+       5,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       43,
+       5,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       0,
+       6,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       43,
+       6,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       0,
+       7,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       43,
+       7,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       0,
+       8,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       43,
+       8,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       0,
+       9,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       43,
+       9,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       0,
+       10,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       43,
+       10,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       0,
+       11,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       43,
+       11,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       0,
+       12,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       43,
+       12,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       0,
+       13,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       43,
+       13,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       0,
+       14,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       43,
+       14,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       0,
+       15,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       43,
+       15,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       0,
+       16,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       43,
+       16,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       0,
+       17,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       43,
+       17,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       0,
+       18,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       43,
+       18,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       0,
+       19,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       43,
+       19,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       0,
+       20,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       43,
+       20,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       0,
+       21,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       43,
+       21,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       0,
+       22,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       43,
+       22,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       0,
+       23,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       43,
+       23,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       0,
+       24,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       43,
+       24,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       0,
+       25,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       43,
+       25,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       0,
+       26,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       43,
+       26,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       0,
+       27,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       1,
+       27,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       2,
+       27,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       3,
+       27,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       4,
+       27,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       5,
+       27,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       6,
+       27,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       7,
+       27,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       8,
+       27,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       9,
+       27,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       10,
+       27,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       11,
+       27,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       12,
+       27,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       13,
+       27,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       14,
+       27,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       15,
+       27,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       16,
+       27,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       17,
+       27,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       18,
+       27,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       19,
+       27,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       20,
+       27,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       21,
+       27,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       22,
+       27,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       23,
+       27,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       24,
+       27,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       25,
+       27,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       26,
+       27,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       27,
+       27,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       28,
+       27,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       32,
+       27,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       33,
+       27,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       34,
+       27,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       35,
+       27,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       36,
+       27,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       37,
+       27,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       38,
+       27,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       39,
+       27,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       40,
+       27,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       41,
+       27,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       42,
+       27,
+       1,
+       1
+      ],
+      [
+       "westhouse",
+       43,
+       27,
+       1,
+       1
+      ],
+      [
+       "flats",
+       1,
+       1,
+       12,
+       3
+      ],
+      [
+       "flats",
+       15,
+       1,
+       12,
+       3
+      ],
+      [
+       "flats",
+       34,
+       1,
+       9,
+       3
+      ],
+      [
+       "berlinwall",
+       1,
+       12,
+       6,
+       1
+      ],
+      [
+       "berlinwall",
+       10,
+       12,
+       5,
+       1
+      ],
+      [
+       "berlinwall",
+       18,
+       12,
+       4,
+       1
+      ],
+      [
+       "berlinwall",
+       25,
+       12,
+       4,
+       1
+      ],
+      [
+       "berlinwall",
+       32,
+       12,
+       11,
+       1
+      ],
+      [
+       "westhouse",
+       1,
+       23,
+       11,
+       3
+      ],
+      [
+       "westhouse",
+       14,
+       23,
+       12,
+       3
+      ],
+      [
+       "westhouse",
+       34,
+       23,
+       9,
+       3
+      ]
+     ],
+     "decor": [
+      [
+       "c30_slab_open",
+       8,
+       12,
+       {
+        "if": [
+         "c30_wall_done"
+        ],
+        "stand": true
+       }
+      ],
+      [
+       "c30_slab_open",
+       16,
+       12,
+       {
+        "if": [
+         "c30_wall_done"
+        ],
+        "stand": true
+       }
+      ],
+      [
+       "c30_slab_open",
+       23,
+       12,
+       {
+        "if": [
+         "c30_wall_done"
+        ],
+        "stand": true
+       }
+      ],
+      [
+       "c30_tower",
+       5,
+       10
+      ],
+      [
+       "c30_tower",
+       38,
+       9
+      ],
+      [
+       "c30_flood",
+       14,
+       10
+      ],
+      [
+       "c30_flood",
+       21,
+       9
+      ],
+      [
+       "c30_flood",
+       35,
+       11
+      ],
+      [
+       "c30_trap",
+       10,
+       9
+      ],
+      [
+       "c30_trap",
+       19,
+       11
+      ],
+      [
+       "c30_trap",
+       25,
+       9
+      ],
+      [
+       "c30_trap",
+       41,
+       10
+      ],
+      [
+       "c30_trap",
+       2,
+       9
+      ],
+      [
+       "c30_wire",
+       12,
+       8,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c30_wire",
+       17,
+       8,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c30_wire",
+       36,
+       8,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c30_wire",
+       3,
+       8,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c30_sand",
+       8,
+       10,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c30_sand",
+       23,
+       10,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c30_sand",
+       40,
+       9,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c30_booth",
+       33,
+       16
+      ],
+      [
+       "c30_boom",
+       28,
+       14
+      ],
+      [
+       "c30_kiosk",
+       8,
+       16
+      ],
+      [
+       "c30_oldlamp",
+       4,
+       17
+      ],
+      [
+       "c30_oldlamp",
+       13,
+       17
+      ],
+      [
+       "c30_oldlamp",
+       22,
+       17
+      ],
+      [
+       "c30_oldlamp",
+       36,
+       17
+      ],
+      [
+       "c30_oldlamp",
+       41,
+       17
+      ],
+      [
+       "c30_tree",
+       3,
+       22
+      ],
+      [
+       "c30_tree",
+       20,
+       22
+      ],
+      [
+       "c30_tree",
+       38,
+       22
+      ],
+      [
+       "c30_car",
+       14,
+       20
+      ],
+      [
+       "c30_car",
+       39,
+       6
+      ],
+      [
+       "c30_chips",
+       4,
+       13,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c30_chips",
+       12,
+       14,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c30_chips",
+       20,
+       13,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c30_chips",
+       26,
+       14,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c30_chips",
+       37,
+       13,
+       {
+        "flat": true
+       }
+      ]
+     ],
+     "moving": [
+      [
+       "perch",
+       3,
+       12,
+       [
+        "c30_crowd_w"
+       ]
+      ],
+      [
+       "perch",
+       12,
+       12,
+       [
+        "c30_berliner"
+       ]
+      ],
+      [
+       "perch",
+       20,
+       12,
+       [
+        "c30_crowd_e"
+       ]
+      ],
+      [
+       "perch",
+       27,
+       12,
+       [
+        "c30_crowd_w"
+       ]
+      ],
+      [
+       "perch",
+       35,
+       12,
+       [
+        "c30_crowd_e"
+       ]
+      ],
+      [
+       "perch",
+       40,
+       12,
+       [
+        "c30_crowd_w"
+       ]
+      ],
+      [
+       "idle",
+       2,
+       13,
+       [
+        "c30_crowd_w"
+       ]
+      ],
+      [
+       "idle",
+       6,
+       14,
+       [
+        "c30_berliner"
+       ]
+      ],
+      [
+       "idle",
+       11,
+       13,
+       [
+        "c30_crowd_e"
+       ]
+      ],
+      [
+       "idle",
+       19,
+       14,
+       [
+        "c30_crowd_w"
+       ]
+      ],
+      [
+       "idle",
+       25,
+       13,
+       [
+        "c30_crowd_e"
+       ]
+      ],
+      [
+       "idle",
+       34,
+       14,
+       [
+        "c30_crowd_w"
+       ]
+      ],
+      [
+       "idle",
+       39,
+       13,
+       [
+        "c30_berliner"
+       ]
+      ],
+      [
+       "idle",
+       42,
+       14,
+       [
+        "c30_crowd_e"
+       ]
+      ],
+      [
+       "idle",
+       16,
+       6,
+       [
+        "c30_crowd_e"
+       ]
+      ],
+      [
+       "idle",
+       26,
+       6,
+       [
+        "c30_crowd_e"
+       ]
+      ],
+      [
+       "sparks",
+       4,
+       13
+      ],
+      [
+       "sparks",
+       26,
+       13
+      ],
+      [
+       "sparks",
+       39,
+       13
+      ],
+      [
+       "beam",
+       5,
+       10
+      ],
+      [
+       "beam",
+       38,
+       9
+      ],
+      [
+       "crowdv",
+       30,
+       2,
+       [
+        "c30_crowd_e",
+        24
+       ]
+      ],
+      [
+       "crowdv",
+       29,
+       25,
+       [
+        "c30_crowd_w",
+        3
+       ]
+      ],
+      [
+       "crowd",
+       2,
+       19,
+       [
+        "c30_crowd_w",
+        26
+       ]
+      ],
+      [
+       "crowd",
+       41,
+       18,
+       [
+        "c30_crowd_e",
+        33
+       ]
+      ],
+      [
+       "car",
+       2,
+       18,
+       [
+        "c30_car",
+        26
+       ]
+      ]
+     ],
+     "stations": [],
+     "coop": [
+      {
+       "id": "e0",
+       "mission": "c30_wall",
+       "role": "east",
+       "at": [
+        8,
+        11
+       ],
+       "label": "swing from the East",
+       "pic": [
+        8,
+        12
+       ]
+      },
+      {
+       "id": "w0",
+       "mission": "c30_wall",
+       "role": "west",
+       "at": [
+        8,
+        13
+       ],
+       "label": "swing from the West"
+      },
+      {
+       "id": "e1",
+       "mission": "c30_wall",
+       "role": "east",
+       "at": [
+        16,
+        11
+       ],
+       "label": "swing from the East",
+       "pic": [
+        16,
+        12
+       ]
+      },
+      {
+       "id": "w1",
+       "mission": "c30_wall",
+       "role": "west",
+       "at": [
+        16,
+        13
+       ],
+       "label": "swing from the West"
+      },
+      {
+       "id": "e2",
+       "mission": "c30_wall",
+       "role": "east",
+       "at": [
+        23,
+        11
+       ],
+       "label": "swing from the East",
+       "pic": [
+        23,
+        12
+       ]
+      },
+      {
+       "id": "w2",
+       "mission": "c30_wall",
+       "role": "west",
+       "at": [
+        23,
+        13
+       ],
+       "label": "swing from the West"
+      }
+     ],
+     "people": [
+      {
+       "name": "West Berliner",
+       "sprite": "c30_berliner",
+       "talk": [
+        {
+         "lines": [
+          "Berlin, 1989! The border is open and people are climbing all over the Wall.",
+          "East Germany has thrown out its communist government. Hear the visitors from the rest of Eastern Europe."
+         ],
+         "if": [
+          "!c30_be_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c30_be_met"
+          ],
+          "note": "In 1989 East Germany removed its communist government and moved fast toward unification with West Germany. The Berlin Wall was dismantled."
+         }
+        },
+        {
+         "lines": [
+          "You heard them. Each country took its own road out. Can you keep them straight?"
+         ],
+         "if": [
+          "c30_bloc_voices>=3",
+          "!bloc_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:bloc"
+         }
+        },
+        {
+         "lines": [
+          "Now let's open the Wall for good. Those slabs need hammers on both sides, East and West."
+         ],
+         "if": [
+          "bloc_played",
+          "!c30_wall_job"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c30_wall_job"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "Look at that. You can see straight through to the East.",
+          "In 1990 noncommunists win a free election here, and Germany unites later that year. Take this, from the rubble."
+         ],
+         "if": [
+          "c30_wall_done",
+          "!c30_berlin_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c30_berlin_done"
+          ],
+          "note": "Noncommunists won a free East German election in 1990, and Germany was unified later that year, a dramatic sign that postwar Soviet foreign policy had collapsed.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "Hear three of the visitors along the Wall."
+         ],
+         "if": [
+          "c30_be_met"
+         ]
+        },
+        {
+         "lines": [
+          "Three slabs. One of you swings from the East, one from the West."
+         ],
+         "if": [
+          "c30_wall_job",
+          "!c30_wall_done"
+         ]
+        },
+        {
+         "lines": [
+          "Go back through the rift. Moscow is next. The changes started there."
+         ],
+         "if": [
+          "c30_berlin_done"
+         ]
+        },
+        {
+         "lines": [
+          "Twenty-eight years this Wall stood. Not one more night."
+         ]
+        }
+       ],
+       "id": "berliner",
+       "at": [
+        12,
+        15
+       ]
+      },
+      {
+       "name": "Visitor from Poland",
+       "sprite": "c30_pole",
+       "talk": [
+        {
+         "lines": [
+          "Poland put in a noncommunist government in 1988. We are tearing down the state-run economy fast.",
+          "Solidarity leads us now. It joined labor leaders with Catholic intellectuals."
+         ],
+         "if": [
+          "c30_be_met",
+          "!seen_pole"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_pole"
+          ],
+          "add": {
+           "c30_bloc_voices": 1
+          },
+          "note": "Poland installed a noncommunist government in 1988. Solidarity, a merger of labor leaders and Catholic intellectuals, became the dominant political force."
+         }
+        },
+        {
+         "lines": [
+          "A free market brings prices up and jobs down at first. People are grumbling already."
+         ]
+        }
+       ],
+       "id": "pole",
+       "at": [
+        18,
+        16
+       ]
+      },
+      {
+       "name": "Visitor from Hungary",
+       "sprite": "c30_hungarian",
+       "talk": [
+        {
+         "lines": [
+          "Hungary changed leaders in 1988 and installed a noncommunist president. Free elections are planned.",
+          "We even looked back at 1956 and called it a popular uprising against a system that humiliated us."
+         ],
+         "if": [
+          "c30_be_met",
+          "!seen_hun"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_hun"
+          ],
+          "add": {
+           "c30_bloc_voices": 1
+          },
+          "note": "Hungary installed a noncommunist president in 1988, planned free elections and reviewed its 1956 rising as a popular uprising. It moved fast toward a free market."
+         }
+        },
+        {
+         "lines": [
+          "The Communist Party renamed itself Socialist. Names change fast this year."
+         ]
+        }
+       ],
+       "id": "hungarian",
+       "at": [
+        24,
+        16
+       ]
+      },
+      {
+       "name": "Visitor from Prague",
+       "sprite": "c30_czech",
+       "talk": [
+        {
+         "lines": [
+          "Czechoslovakia has a new government, and it is headed by a playwright!",
+          "Free elections are coming, and a more market-driven economy."
+         ],
+         "if": [
+          "c30_be_met",
+          "!seen_czech"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_czech"
+          ],
+          "add": {
+           "c30_bloc_voices": 1
+          },
+          "note": "Czechoslovakia installed a new government in 1989, headed by a playwright, and sought free elections and a more market-driven economy."
+         }
+        },
+        {
+         "lines": [
+          "Mass demonstrations did it, not guns."
+         ]
+        }
+       ],
+       "id": "czech",
+       "at": [
+        36,
+        15
+       ]
+      },
+      {
+       "name": "Visitor from Bulgaria",
+       "sprite": "c30_bulgarian",
+       "talk": [
+        {
+         "lines": [
+          "Bulgaria tried to loosen its economy in 1987, but the Soviets held us back.",
+          "This year the pressure came back. Our party leader was ousted and free elections are arranged."
+         ],
+         "if": [
+          "c30_be_met",
+          "!seen_bul"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_bul"
+          ],
+          "add": {
+           "c30_bloc_voices": 1
+          },
+          "note": "Bulgaria moved toward economic liberalization in 1987 but was held back by the Soviets. In 1989 its party leader was ousted and free elections were arranged."
+         }
+        },
+        {
+         "lines": [
+          "The Communist Party still keeps a lot of power with us. Reform will be slower."
+         ]
+        }
+       ],
+       "id": "bulgarian",
+       "at": [
+        40,
+        16
+       ]
+      },
+      {
+       "name": "Border Guard",
+       "sprite": "c30_guard",
+       "talk": [
+        {
+         "lines": [
+          "Two weeks ago I would have stopped you here. Now I just ask questions. Dates, please."
+         ],
+         "if": [
+          "c30_be_met",
+          "!c30_q2"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "timeline",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Correct. Pass, and take this with you."
+           ],
+           "do": {
+            "set": [
+             "c30_q2"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Not quite. Ask me again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "The gate stays open now. Nobody gave me new orders, so I watch."
+         ]
+        }
+       ],
+       "id": "guard",
+       "at": [
+        27,
+        10
+       ]
+      }
+     ]
+    },
+    "clouds": false
+   },
+   "moscow": {
+    "name": "Moscow, 1990 to 1991",
+    "sub": "Reform, a long line, and a coup",
+    "ambient": "leaves",
+    "scrolls": [
+     "Late in 1979 the Soviets invaded Afghanistan. The war went badly and grew unpopular at home.",
+     "From 1988 Muslims and Armenian Christians rioted in the south, and Baltic peoples pressed for independence.",
+     "A war broke out in Chechnya. Vladimir Putin became president in 1999 and tightened his hold on the state and media."
+    ],
+    "exits": {
+     "e": {
+      "to": "summit",
+      "at": "q",
+      "travel": "Back through the rift...\n\nParis, 2016."
+     }
+    },
+    "map": [
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXX...................XXXXXXXXXXXXXXXX",
+     "XXXXXXXXX..XXXXXXX..........XXXXXXXXXXXXXXXX",
+     "XXXXXXXXX..XXXXXXX..........XXXXXXXXXXXXXXXX",
+     "X*.........XXXXXXX........................*X",
+     "X..........XXXXXXX.........................X",
+     "X..........XXXXXXX.....XXX.................X",
+     "X......................XXX.................X",
+     "X..XXX.XXX.....XXXXXX......................X",
+     "X....................X.....................X",
+     "X....................X.....................X",
+     "X.........X........X.......X........X......X",
+     "e,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X",
+     "e,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X",
+     "X.........X................X..XXX...X......X",
+     "X::::::.................X.....XXX...:::::::X",
+     "X::::::.......::::........::::......:XXX:::X",
+     "XXXX:::.......::::.X......::::......::::::XX",
+     "X::XXX:.............................:::::::X",
+     "XX:::::.............................:::::::X",
+     "X::::::....XXX________________......::::XXXX",
+     "X:::XXX.......________________.XXX..:::::::X",
+     "X::::::...XXX.________________......::XXX::X",
+     "X::::::.......XXXXXXXXXXXXXXXX..XXX.:::::::X",
+     "X::::::.......XXXXXXXXXXXXXXXX......XXX::::X",
+     "X:XXX::.......XXXXXXXXXXXXXXXX......::::X::X",
+     "X.........................................*X",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+    ],
+    "c30": {
+     "walls": [
+      [
+       "ochre",
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       2,
+       0,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       3,
+       0,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       4,
+       0,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       5,
+       0,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       6,
+       0,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       7,
+       0,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       8,
+       0,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       9,
+       0,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       10,
+       0,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       11,
+       0,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       12,
+       0,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       13,
+       0,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       14,
+       0,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       15,
+       0,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       16,
+       0,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       17,
+       0,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       18,
+       0,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       19,
+       0,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       20,
+       0,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       21,
+       0,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       22,
+       0,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       23,
+       0,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       24,
+       0,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       25,
+       0,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       26,
+       0,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       27,
+       0,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       28,
+       0,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       29,
+       0,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       30,
+       0,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       31,
+       0,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       32,
+       0,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       33,
+       0,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       34,
+       0,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       35,
+       0,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       36,
+       0,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       37,
+       0,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       38,
+       0,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       39,
+       0,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       40,
+       0,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       41,
+       0,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       42,
+       0,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       43,
+       0,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       43,
+       1,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       0,
+       2,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       43,
+       2,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       0,
+       3,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       43,
+       3,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       0,
+       4,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       43,
+       4,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       0,
+       5,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       43,
+       5,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       0,
+       6,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       43,
+       6,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       0,
+       7,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       43,
+       7,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       0,
+       8,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       43,
+       8,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       0,
+       9,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       43,
+       9,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       0,
+       10,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       43,
+       10,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       0,
+       11,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       43,
+       11,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       43,
+       12,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       43,
+       13,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       0,
+       14,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       43,
+       14,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       0,
+       15,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       43,
+       15,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       0,
+       16,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       43,
+       16,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       0,
+       17,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       43,
+       17,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       0,
+       18,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       43,
+       18,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       0,
+       19,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       43,
+       19,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       0,
+       20,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       43,
+       20,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       0,
+       21,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       43,
+       21,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       0,
+       22,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       43,
+       22,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       0,
+       23,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       43,
+       23,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       0,
+       24,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       43,
+       24,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       0,
+       25,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       43,
+       25,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       0,
+       26,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       43,
+       26,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       0,
+       27,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       1,
+       27,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       2,
+       27,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       3,
+       27,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       4,
+       27,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       5,
+       27,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       6,
+       27,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       7,
+       27,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       8,
+       27,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       9,
+       27,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       10,
+       27,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       11,
+       27,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       12,
+       27,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       13,
+       27,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       14,
+       27,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       15,
+       27,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       16,
+       27,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       17,
+       27,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       18,
+       27,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       19,
+       27,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       20,
+       27,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       21,
+       27,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       22,
+       27,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       23,
+       27,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       24,
+       27,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       25,
+       27,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       26,
+       27,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       27,
+       27,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       28,
+       27,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       29,
+       27,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       30,
+       27,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       31,
+       27,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       32,
+       27,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       33,
+       27,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       34,
+       27,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       35,
+       27,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       36,
+       27,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       37,
+       27,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       38,
+       27,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       39,
+       27,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       40,
+       27,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       41,
+       27,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       42,
+       27,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       43,
+       27,
+       1,
+       1
+      ],
+      [
+       "ochre",
+       1,
+       1,
+       8,
+       3
+      ],
+      [
+       "ochre",
+       28,
+       1,
+       15,
+       3
+      ],
+      [
+       "govt",
+       14,
+       23,
+       16,
+       3
+      ]
+     ],
+     "decor": [
+      [
+       "c30_restaurant",
+       14,
+       6
+      ],
+      [
+       "c30_news",
+       24,
+       7
+      ],
+      [
+       "c30_grill",
+       4,
+       8
+      ],
+      [
+       "c30_pass",
+       8,
+       8
+      ],
+      [
+       "c30_lamp_m",
+       10,
+       11
+      ],
+      [
+       "c30_lamp_m",
+       19,
+       11
+      ],
+      [
+       "c30_lamp_m",
+       27,
+       11
+      ],
+      [
+       "c30_lamp_m",
+       36,
+       11
+      ],
+      [
+       "c30_lamp_m",
+       10,
+       14
+      ],
+      [
+       "c30_lamp_m",
+       27,
+       14
+      ],
+      [
+       "c30_lamp_m",
+       36,
+       14
+      ],
+      [
+       "c30_birch",
+       2,
+       17
+      ],
+      [
+       "c30_birch",
+       5,
+       21
+      ],
+      [
+       "c30_birch",
+       3,
+       25
+      ],
+      [
+       "c30_birch",
+       38,
+       16
+      ],
+      [
+       "c30_birch",
+       41,
+       20
+      ],
+      [
+       "c30_birch",
+       37,
+       24
+      ],
+      [
+       "c30_fir",
+       1,
+       19
+      ],
+      [
+       "c30_fir",
+       42,
+       17
+      ],
+      [
+       "c30_fir",
+       40,
+       25
+      ],
+      [
+       "c30_bench",
+       4,
+       18
+      ],
+      [
+       "c30_bench",
+       39,
+       22
+      ],
+      [
+       "c30_puddle",
+       16,
+       13,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c30_puddle",
+       33,
+       12,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c30_puddle",
+       22,
+       17,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c30_puddle",
+       8,
+       16,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c30_bench",
+       12,
+       20
+      ],
+      [
+       "c30_bench",
+       32,
+       21
+      ],
+      [
+       "c30_birch",
+       11,
+       22
+      ],
+      [
+       "c30_birch",
+       33,
+       23
+      ],
+      [
+       "c30_news",
+       31,
+       15
+      ],
+      [
+       "c30_leaf",
+       5,
+       15,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c30_leaf",
+       39,
+       18,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c30_leaf",
+       12,
+       10,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c30_leaf",
+       30,
+       9,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c30_tank",
+       10,
+       18,
+       {
+        "if": [
+         "c30_coup_job"
+        ]
+       }
+      ],
+      [
+       "c30_tank",
+       32,
+       18,
+       {
+        "if": [
+         "c30_coup_job"
+        ]
+       }
+      ],
+      [
+       "c30_barricade",
+       21,
+       16,
+       {
+        "if": [
+         "c30_coup_job"
+        ]
+       }
+      ],
+      [
+       "c30_soldier",
+       8,
+       17,
+       {
+        "if": [
+         "c30_coup_job"
+        ]
+       }
+      ],
+      [
+       "c30_soldier",
+       34,
+       17,
+       {
+        "if": [
+         "c30_coup_job"
+        ]
+       }
+      ],
+      [
+       "c30_muscovite",
+       16,
+       21,
+       {
+        "if": [
+         "c30_coup_job"
+        ]
+       }
+      ],
+      [
+       "c30_crowd_w",
+       19,
+       21,
+       {
+        "if": [
+         "c30_coup_job"
+        ]
+       }
+      ],
+      [
+       "c30_crowd_w",
+       25,
+       21,
+       {
+        "if": [
+         "c30_coup_job"
+        ]
+       }
+      ],
+      [
+       "c30_muscovite",
+       28,
+       21,
+       {
+        "if": [
+         "c30_coup_job"
+        ]
+       }
+      ],
+      [
+       "c30_muscovite",
+       18,
+       19,
+       {
+        "if": [
+         "c30_coup_job"
+        ]
+       }
+      ],
+      [
+       "c30_muscovite",
+       26,
+       19,
+       {
+        "if": [
+         "c30_coup_job"
+        ]
+       }
+      ]
+     ],
+     "moving": [
+      [
+       "idle",
+       24,
+       15,
+       [
+        "c30_muscovite"
+       ]
+      ],
+      [
+       "idle",
+       19,
+       17,
+       [
+        "c30_babushka"
+       ]
+      ],
+      [
+       "idle",
+       30,
+       15,
+       [
+        "c30_muscovite"
+       ]
+      ],
+      [
+       "idle",
+       15,
+       8,
+       [
+        "c30_muscovite"
+       ]
+      ],
+      [
+       "idle",
+       16,
+       8,
+       [
+        "c30_babushka"
+       ]
+      ],
+      [
+       "idle",
+       17,
+       8,
+       [
+        "c30_muscovite"
+       ]
+      ],
+      [
+       "idle",
+       18,
+       8,
+       [
+        "c30_farmer"
+       ]
+      ],
+      [
+       "idle",
+       19,
+       8,
+       [
+        "c30_muscovite"
+       ]
+      ],
+      [
+       "idle",
+       20,
+       8,
+       [
+        "c30_babushka"
+       ]
+      ],
+      [
+       "idle",
+       21,
+       9,
+       [
+        "c30_muscovite"
+       ]
+      ],
+      [
+       "idle",
+       21,
+       10,
+       [
+        "c30_muscovite"
+       ]
+      ],
+      [
+       "crowd",
+       41,
+       12,
+       [
+        "c30_muscovite",
+        4
+       ]
+      ],
+      [
+       "crowd",
+       2,
+       13,
+       [
+        "c30_babushka",
+        30
+       ]
+      ],
+      [
+       "leaves",
+       20,
+       6
+      ],
+      [
+       "leaves",
+       38,
+       18
+      ],
+      [
+       "smoke",
+       4,
+       7
+      ]
+     ],
+     "stations": [],
+     "coop": [
+      {
+       "id": "grill",
+       "mission": "c30_burger",
+       "role": "cook",
+       "at": [
+        4,
+        9
+       ],
+       "label": "flip the patties",
+       "pic": [
+        4,
+        8
+       ]
+      },
+      {
+       "id": "pass",
+       "mission": "c30_burger",
+       "role": "server",
+       "at": [
+        8,
+        9
+       ],
+       "label": "hand burgers down the line",
+       "pic": [
+        8,
+        8
+       ]
+      }
+     ],
+     "people": [
+      {
+       "name": "Mikhail Gorbachev",
+       "sprite": "c30_gorbachev",
+       "talk": [
+        {
+         "lines": [
+          "I am Mikhail Gorbachev. Since 1985 I have led the Soviet Union, and I want it to change.",
+          "Glasnost means openness, the freedom to criticize. Perestroika means rebuilding the economy."
+         ],
+         "if": [
+          "!c30_mo_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c30_mo_met"
+          ],
+          "note": "Gorbachev came to power in 1985. Glasnost was openness and new freedom to criticize. Perestroika was economic restructuring with more private ownership and local control."
+         }
+        },
+        {
+         "lines": [
+          "Some ask why I let an American burger restaurant open here in 1990. We need the world economy.",
+          "A new constitution in 1988 created the Congress of People's Deputies. In 1990 I was elected president.",
+          "Radicals want faster reform, hard-liners want none. I am pressed from both sides. Be careful out there."
+         ],
+         "if": [
+          "c30_burger_done",
+          "!c30_coup_job"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c30_coup_job"
+          ],
+          "note": "A 1988 constitution gave power to a new parliament, the Congress of People's Deputies, and ended the Communist monopoly on elections. Gorbachev became president in 1990."
+         }
+        },
+        {
+         "lines": [
+          "The cook could use a hand with that line. It goes around the block."
+         ],
+         "if": [
+          "c30_mo_voices>=2",
+          "!c30_burger_done"
+         ]
+        },
+        {
+         "lines": [
+          "Talk to the farmer and the economist. They know what my reforms feel like."
+         ],
+         "if": [
+          "c30_mo_met"
+         ]
+        },
+        {
+         "lines": [
+          "I ended the war in Afghanistan and brought our soldiers home. In 1987 we limited missiles in Europe."
+         ]
+        }
+       ],
+       "hideIf": [
+        "c30_coup_job"
+       ],
+       "id": "gorbachev",
+       "at": [
+        26,
+        10
+       ]
+      },
+      {
+       "name": "Collective Farmer",
+       "sprite": "c30_farmer",
+       "talk": [
+        {
+         "lines": [
+          "Under perestroika I can lease land for 50 years, and my children can inherit it.",
+          "Will the big planning offices let go, though? Nobody knows yet."
+         ],
+         "if": [
+          "c30_mo_met",
+          "!seen_farmer"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_farmer"
+          ],
+          "add": {
+           "c30_mo_voices": 1
+          },
+          "note": "Under perestroika farmers could lease land for 50 years with rights of inheritance."
+         }
+        },
+        {
+         "lines": [
+          "The shops are still empty some days. Reform is slow to reach the table."
+         ]
+        }
+       ],
+       "id": "farmer",
+       "at": [
+        6,
+        11
+       ]
+      },
+      {
+       "name": "Factory Economist",
+       "sprite": "c30_economist",
+       "talk": [
+        {
+         "lines": [
+          "Our factories may now buy from private or state firms. Foreign investment is welcome.",
+          "But the central plan still runs the main lines of the economy. Can we fix it without breaking it?"
+         ],
+         "if": [
+          "c30_mo_met",
+          "!seen_econ"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_econ"
+          ],
+          "add": {
+           "c30_mo_voices": 1
+          },
+          "note": "Factories were allowed to buy from private or state operations, and foreign investment was encouraged, but central planning still ran most of the Soviet economy."
+         }
+        },
+        {
+         "lines": [
+          "Gorbachev wants fewer tanks and more consumer goods. I want both to arrive on time."
+         ]
+        }
+       ],
+       "id": "economist",
+       "at": [
+        33,
+        9
+       ]
+      },
+      {
+       "name": "Restaurant Cook",
+       "sprite": "c30_cook",
+       "talk": [
+        {
+         "lines": [
+          "Fourteen years of talks before this place could open! Now the line goes around the block.",
+          "We set up a grill outside. One of you flips, one hands them down the line."
+         ],
+         "if": [
+          "c30_mo_voices>=2",
+          "!c30_burger_job"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c30_burger_job"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "Flip at the grill, then pass them down. Keep it moving!"
+         ],
+         "if": [
+          "c30_burger_job",
+          "!c30_burger_done"
+         ]
+        },
+        {
+         "lines": [
+          "People came to taste the West. A whole new world of contacts with foreigners."
+         ],
+         "if": [
+          "c30_burger_done"
+         ]
+        },
+        {
+         "lines": [
+          "Hear what people say about the reforms first. Then come see me."
+         ]
+        }
+       ],
+       "id": "cook",
+       "at": [
+        12,
+        8
+       ]
+      },
+      {
+       "name": "Boris Yeltsin",
+       "sprite": "c30_yeltsin",
+       "talk": [
+        {
+         "lines": [
+          "Summer 1991. Military and police leaders are trying to seize power and undo the reforms.",
+          "The people are coming out to stand in their way. Help me hold this square!"
+         ],
+         "if": [
+          "c30_coup_job",
+          "!square_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:square"
+         }
+        },
+        {
+         "lines": [
+          "The coup has failed. The people held. But Gorbachev's power is broken.",
+          "By the end of 1991 we leaders of the republics will end the Soviet Union. Take this, from the square."
+         ],
+         "if": [
+          "square_played",
+          "!c30_moscow_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c30_moscow_done"
+          ],
+          "note": "The 1991 coup failed against massive demonstrations. By the end of 1991 Yeltsin and other leaders ended the Soviet Union, replaced by a loose Commonwealth of Independent States.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "The Soviet Union is ending. Through the rift, the next door is open."
+         ],
+         "if": [
+          "c30_moscow_done"
+         ]
+        },
+        {
+         "lines": [
+          "I am Boris Yeltsin, president of the Russian Republic. I have given up on communism."
+         ]
+        }
+       ],
+       "id": "yeltsin",
+       "at": [
+        22,
+        19
+       ]
+      },
+      {
+       "name": "Latvian Visitor",
+       "sprite": "c30_latvian",
+       "talk": [
+        {
+         "lines": [
+          "In 1990 our new parliament in Latvia said we would move toward independence.",
+          "Fifty years we stayed quiet. Tens of thousands were killed or sent to Siberia after the war."
+         ],
+         "if": [
+          "c30_mo_met",
+          "!seen_latvia"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_latvia"
+          ],
+          "note": "Latvians elected a parliament that in 1990 proclaimed a move toward independence, 50 years after the Soviet takeover of 1939."
+         }
+        },
+        {
+         "lines": [
+          "The coup failed, and it opened the door for us. Riga is free!",
+          "One of the first things we did was pull down the statues of Lenin."
+         ],
+         "if": [
+          "square_played",
+          "!seen_lenin"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_lenin"
+          ],
+          "note": "After the failed August 1991 coup, Latvia gained full independence. One of the first acts was to topple statues of Soviet leaders like Lenin."
+         }
+        },
+        {
+         "lines": [
+          "The three Baltic states will be fully independent. Others will follow."
+         ]
+        }
+       ],
+       "id": "latvian",
+       "at": [
+        39,
+        19
+       ]
+      },
+      {
+       "name": "Babushka",
+       "sprite": "c30_babushka",
+       "talk": [
+        {
+         "lines": [
+          "Sit, sit. My grandson studies maps. Do you know where all these names belong?"
+         ],
+         "if": [
+          "c30_mo_met",
+          "!c30_q3"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "region",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Clever child. Take this, I found it in my bread."
+           ],
+           "do": {
+            "set": [
+             "c30_q3"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Not quite. Ask me again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "In my day we queued for bread. Now we queue for burgers. Progress!"
+         ]
+        }
+       ],
+       "id": "babushka",
+       "at": [
+        3,
+        15
+       ]
+      }
+     ]
+    },
+    "clouds": false
+   },
+   "guatemala": {
+    "name": "Guatemala City, 1998",
+    "sub": "Telling the truth about the war",
+    "ambient": "dust",
+    "scrolls": [
+     "By the 1990s every Latin American country except Cuba was in the democratic camp. Paraguay was the last to yield.",
+     "In 2000 Mexico elected its first president from a party other than the PRI.",
+     "In Rwanda in 1994, Hutus and Tutsis clashed. Hundreds of thousands were killed and over 2 million driven from home."
+    ],
+    "exits": {
+     "e": {
+      "to": "summit",
+      "at": "u",
+      "travel": "Back through the rift...\n\nParis, 2016."
+     }
+    },
+    "map": [
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXX.............XXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXX.............XXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXX.XXXXXXXXXXX.XXXXXXXXXXXXXXX",
+     "X*...........XXX.XXXXXXXXXXX.XXX..........*X",
+     "X....XXXXXXX.....XXXXXXXXXXX...............X",
+     "X....XXXXXXX.....XXXXXXXXXXX...............X",
+     "X....XXXXXXX.....XXXXXXXXXXX...............X",
+     "X....XXXXXXX.....XXXXXXXXXXX...............X",
+     "X............X...XXXXXXXXXXX............XXXX",
+     "X.................................X........X",
+     "X................X.........X..XXX..........X",
+     "X.XXX.................................X....X",
+     "X..................:::::::.................X",
+     "X........XXX.......::XXX::.................X",
+     "X..................::XXX::.................X",
+     "X...X..............:::::::........XXX..XXX.X",
+     "X.................................XXX..XXX.X",
+     "XdddXXXdddd...XXX.......XXXXXXX.....X......X",
+     "XdddXXXdddd......X.........X...............X",
+     "Xdddddddddd................................X",
+     "XddddddXddd......X.........................X",
+     "Xdddddddddd.................XXXXX..........X",
+     "X..........................................X",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,e",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,e",
+     "X*.........................................X",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+    ],
+    "c30": {
+     "walls": [
+      [
+       "colonial",
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       2,
+       0,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       3,
+       0,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       4,
+       0,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       5,
+       0,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       6,
+       0,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       7,
+       0,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       8,
+       0,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       9,
+       0,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       10,
+       0,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       11,
+       0,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       12,
+       0,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       13,
+       0,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       14,
+       0,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       15,
+       0,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       16,
+       0,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       17,
+       0,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       18,
+       0,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       19,
+       0,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       20,
+       0,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       21,
+       0,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       22,
+       0,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       23,
+       0,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       24,
+       0,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       25,
+       0,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       26,
+       0,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       27,
+       0,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       28,
+       0,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       29,
+       0,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       30,
+       0,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       31,
+       0,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       32,
+       0,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       33,
+       0,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       34,
+       0,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       35,
+       0,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       36,
+       0,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       37,
+       0,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       38,
+       0,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       39,
+       0,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       40,
+       0,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       41,
+       0,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       42,
+       0,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       43,
+       0,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       43,
+       1,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       0,
+       2,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       43,
+       2,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       0,
+       3,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       43,
+       3,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       0,
+       4,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       43,
+       4,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       0,
+       5,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       43,
+       5,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       0,
+       6,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       43,
+       6,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       0,
+       7,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       43,
+       7,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       0,
+       8,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       43,
+       8,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       0,
+       9,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       43,
+       9,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       0,
+       10,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       43,
+       10,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       0,
+       11,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       43,
+       11,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       0,
+       12,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       43,
+       12,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       0,
+       13,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       43,
+       13,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       0,
+       14,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       43,
+       14,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       0,
+       15,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       43,
+       15,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       0,
+       16,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       43,
+       16,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       0,
+       17,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       43,
+       17,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       0,
+       18,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       43,
+       18,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       0,
+       19,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       43,
+       19,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       0,
+       20,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       43,
+       20,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       0,
+       21,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       43,
+       21,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       0,
+       22,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       43,
+       22,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       0,
+       23,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       43,
+       23,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       0,
+       24,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       0,
+       25,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       0,
+       26,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       43,
+       26,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       0,
+       27,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       1,
+       27,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       2,
+       27,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       3,
+       27,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       4,
+       27,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       5,
+       27,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       6,
+       27,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       7,
+       27,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       8,
+       27,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       9,
+       27,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       10,
+       27,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       11,
+       27,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       12,
+       27,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       13,
+       27,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       14,
+       27,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       15,
+       27,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       16,
+       27,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       17,
+       27,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       18,
+       27,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       19,
+       27,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       20,
+       27,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       21,
+       27,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       22,
+       27,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       23,
+       27,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       24,
+       27,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       25,
+       27,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       26,
+       27,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       27,
+       27,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       28,
+       27,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       29,
+       27,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       30,
+       27,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       31,
+       27,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       32,
+       27,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       33,
+       27,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       34,
+       27,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       35,
+       27,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       36,
+       27,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       37,
+       27,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       38,
+       27,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       39,
+       27,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       40,
+       27,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       41,
+       27,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       42,
+       27,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       43,
+       27,
+       1,
+       1
+      ],
+      [
+       "colonial",
+       1,
+       1,
+       15,
+       3
+      ],
+      [
+       "colonial",
+       29,
+       1,
+       14,
+       3
+      ]
+     ],
+     "decor": [
+      [
+       "c30_cathedral",
+       22,
+       9
+      ],
+      [
+       "c30_office",
+       8,
+       8
+      ],
+      [
+       "c30_telex",
+       13,
+       9
+      ],
+      [
+       "c30_photos",
+       31,
+       11
+      ],
+      [
+       "c30_fountain",
+       22,
+       15
+      ],
+      [
+       "c30_stall",
+       35,
+       17
+      ],
+      [
+       "c30_stall",
+       40,
+       17
+      ],
+      [
+       "c30_stall",
+       5,
+       19
+      ],
+      [
+       "c30_palm",
+       3,
+       12
+      ],
+      [
+       "c30_palm",
+       15,
+       18
+      ],
+      [
+       "c30_palm",
+       29,
+       18
+      ],
+      [
+       "c30_palm",
+       41,
+       9
+      ],
+      [
+       "c30_palm",
+       14,
+       4
+      ],
+      [
+       "c30_palm",
+       30,
+       4
+      ],
+      [
+       "c30_bus",
+       30,
+       22
+      ],
+      [
+       "c30_bench",
+       26,
+       18
+      ],
+      [
+       "c30_bench",
+       10,
+       14
+      ],
+      [
+       "c30_lamp",
+       17,
+       11
+      ],
+      [
+       "c30_lamp",
+       27,
+       11
+      ],
+      [
+       "c30_lamp",
+       17,
+       19
+      ],
+      [
+       "c30_lamp",
+       27,
+       19
+      ],
+      [
+       "c30_candles",
+       30,
+       12,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c30_candles",
+       32,
+       12,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c30_candles",
+       22,
+       11,
+       {
+        "flat": true,
+        "if": [
+         "c30_guate_done"
+        ]
+       }
+      ]
+     ],
+     "moving": [
+      [
+       "idle",
+       4,
+       16,
+       [
+        "c30_mother"
+       ]
+      ],
+      [
+       "idle",
+       17,
+       21,
+       [
+        "c30_elder"
+       ]
+      ],
+      [
+       "idle",
+       38,
+       12,
+       [
+        "c30_son"
+       ]
+      ],
+      [
+       "idle",
+       7,
+       21,
+       [
+        "c30_vendor"
+       ]
+      ],
+      [
+       "idle",
+       36,
+       18,
+       [
+        "c30_vendor"
+       ]
+      ],
+      [
+       "idle",
+       24,
+       18,
+       [
+        "c30_voter"
+       ]
+      ],
+      [
+       "idle",
+       34,
+       10,
+       [
+        "c30_mother"
+       ]
+      ],
+      [
+       "crowd",
+       2,
+       25,
+       [
+        "c30_traveler",
+        40
+       ]
+      ],
+      [
+       "crowd",
+       42,
+       24,
+       [
+        "c30_voter",
+        3
+       ]
+      ],
+      [
+       "fountain",
+       22,
+       15
+      ],
+      [
+       "leaves",
+       6,
+       10
+      ],
+      [
+       "leaves",
+       40,
+       14
+      ]
+     ],
+     "stations": [],
+     "coop": [
+      {
+       "id": "telex",
+       "mission": "c30_report",
+       "role": "sender",
+       "at": [
+        13,
+        10
+       ],
+       "label": "send the story abroad",
+       "pic": [
+        13,
+        9
+       ]
+      },
+      {
+       "id": "f0",
+       "mission": "c30_report",
+       "role": "listener",
+       "at": [
+        4,
+        17
+       ],
+       "label": "listen and write it down",
+       "pic": [
+        4,
+        16
+       ]
+      },
+      {
+       "id": "f1",
+       "mission": "c30_report",
+       "role": "listener",
+       "at": [
+        17,
+        22
+       ],
+       "label": "listen and write it down",
+       "pic": [
+        17,
+        21
+       ]
+      },
+      {
+       "id": "f2",
+       "mission": "c30_report",
+       "role": "listener",
+       "at": [
+        38,
+        13
+       ],
+       "label": "listen and write it down",
+       "pic": [
+        38,
+        12
+       ]
+      }
+     ],
+     "people": [
+      {
+       "name": "Rights Activist",
+       "sprite": "c30_activist",
+       "talk": [
+        {
+         "lines": [
+          "Guatemala City, 1998. Our civil war lasted more than three decades. 200,000 people were killed or disappeared.",
+          "In the 1980s we said it plainly: if nobody outside knows, the people doing the killing make you disappear."
+         ],
+         "if": [
+          "!c30_gt_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c30_gt_met"
+          ],
+          "note": "In more than three decades of civil war, 200,000 Guatemalans were killed or disappeared and more than a million were forced from their homes."
+         }
+        },
+        {
+         "lines": [
+          "The families still have stories nobody wrote down. One of you listens, one sends.",
+          "That telex reaches Americas Watch, Amnesty International and the World Council of Churches."
+         ],
+         "if": [
+          "c30_gt_met",
+          "!c30_report_job"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c30_report_job"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "Three families. Listen, then send each story out on the telex."
+         ],
+         "if": [
+          "c30_report_job",
+          "!c30_report_done"
+         ]
+        },
+        {
+         "lines": [
+          "The stories are out. The world is reading. Talk to the voter by the fountain."
+         ],
+         "if": [
+          "c30_report_done",
+          "!vote_played"
+         ]
+        },
+        {
+         "lines": [
+          "Bishop Gerardi's report said what everyone knew. 90 percent of the abuses were by the government.",
+          "Two days after he released it, he was beaten to death. He was 75. We light candles where he stood."
+         ],
+         "if": [
+          "c30_gerardi_heard",
+          "!c30_guate_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c30_guate_done"
+          ],
+          "note": "Two days after Bishop Gerardi issued the church report, the 75-year-old bishop was bludgeoned to death. Throngs of mourners witnessed his funeral procession.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "Hear the bishop on the cathedral steps."
+         ],
+         "if": [
+          "vote_played",
+          "!c30_gerardi_heard"
+         ]
+        },
+        {
+         "lines": [
+          "Without contacts outside, we would have been dead years ago. Keep telling."
+         ]
+        }
+       ],
+       "id": "activist",
+       "at": [
+        10,
+        11
+       ]
+      },
+      {
+       "name": "Church Investigator",
+       "sprite": "c30_investigator",
+       "talk": [
+        {
+         "lines": [
+          "After the peace agreement of 1996, the church set up a commission to look into the war."
+         ]
+        },
+        {
+         "lines": [
+          "More than a million people were forced out of their homes. Every file is a family."
+         ]
+        }
+       ],
+       "id": "investigator",
+       "at": [
+        7,
+        13
+       ]
+      },
+      {
+       "name": "First-time Voter",
+       "sprite": "c30_voter",
+       "talk": [
+        {
+         "lines": [
+          "Across Latin America and beyond, people are voting in free elections. Not everywhere, though.",
+          "Help me sort the countries. Which moved toward democracy, and which did not?"
+         ],
+         "if": [
+          "c30_report_done",
+          "!vote_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:vote"
+         }
+        },
+        {
+         "lines": [
+          "Movement of people, church groups, labor groups and the UN all pushed for democracy here."
+         ]
+        }
+       ],
+       "id": "voter",
+       "at": [
+        25,
+        20
+       ]
+      },
+      {
+       "name": "Bishop Gerardi",
+       "sprite": "c30_gerardi",
+       "talk": [
+        {
+         "lines": [
+          "I am Juan José Gerardi. Our commission listened to the victims of the war.",
+          "Our report finds that 90 percent of the abuses were committed by the government. It must be said aloud."
+         ],
+         "if": [
+          "vote_played",
+          "!c30_gerardi_heard"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c30_gerardi_heard"
+          ],
+          "note": "A church commission headed by Bishop Juan José Gerardi investigated the civil war and found that 90 percent of the abuses had been committed by the government."
+         }
+        },
+        {
+         "lines": [
+          "The truth is a kind of peace too. Go well."
+         ],
+         "if": [
+          "c30_gerardi_heard"
+         ]
+        },
+        {
+         "lines": [
+          "Peace was signed in 1996. Now comes the harder work, remembering."
+         ]
+        }
+       ],
+       "hideIf": [
+        "c30_guate_done"
+       ],
+       "id": "gerardi",
+       "at": [
+        22,
+        11
+       ]
+      },
+      {
+       "name": "Traveler",
+       "sprite": "c30_traveler",
+       "talk": [
+        {
+         "lines": [
+          "I travel between countries and I see how one thing leads to another. Can you follow the chain?"
+         ],
+         "if": [
+          "c30_gt_met",
+          "!c30_q4"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "cause",
+          "count": 1,
+          "win": {
+           "lines": [
+            "You see it too. Here, a stone from the road."
+           ],
+           "do": {
+            "set": [
+             "c30_q4"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Not quite. Ask me again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "People moving between countries carried new ideas about free speech."
+         ]
+        }
+       ],
+       "id": "traveler",
+       "at": [
+        38,
+        21
+       ]
+      }
+     ]
+    },
+    "clouds": false
+   },
+   "newyork": {
+    "name": "New York, 2001 to 2008",
+    "sub": "The sole superpower",
+    "scrolls": [
+     "In 1990 Iraq invaded Kuwait. A coalition of Western and moderate Arab states defeated Iraq in the first U.S.-Iraq War in 1991.",
+     "In 2002 the euro became the common currency in much of the European Union.",
+     "In 2011 and 2012 the Arab Spring brought uprisings in Tunisia, Egypt, Libya, Syria and the Gulf States."
+    ],
+    "exits": {
+     "e": {
+      "to": "summit",
+      "at": "x",
+      "travel": "Back through the rift...\n\nParis, 2016."
+     }
+    },
+    "map": [
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXX.........dddddddddddddd...........XXXX",
+     "XXXXXX..XXXXX..dddddddddddddd....XXXXXXXXXXX",
+     "XXXXXX..XXXXX..dddddddddddddd....XXXXXXXXXXX",
+     "XXXXXX..XXXXX.....XXXXXXX........XXXXXXXXXXX",
+     "X.......XXXXX.....XXXXXXX........XXXXXXXXXXX",
+     "X*......XXXXX....................XXXXXXX..*X",
+     "X.................X.....X..................X",
+     "X.............X............................X",
+     "X..........................................X",
+     "X..........................................X",
+     "X.....X.........X...........X...........X..X",
+     "X..X.........X..........X.........X........X",
+     "X,,,,,,,,,,,,,,,,,,,___,,,,,,,,,,,,,,,,,,,,X",
+     "X,,,,,,,,,,,,,,,,,,,___,,,,,,,,,,,,,,,,,,,,X",
+     "X,,,,,,,,,,,,,,,,,,,___,,,,,,,,,,,,,,,,,,,,X",
+     "X...........X................X,,...X.......X",
+     "X.....X.........X........X....,,.X....X....X",
+     "X..................XXX........,,...........X",
+     "X......XXX....................,,........X..X",
+     "X.............................,,...........X",
+     "X................X........X...,,...........X",
+     "XXXXXXXXXXXXXX.....X....X.....,,..XXXXXXXXXX",
+     "XXXXXXXXXXXXXX................,,..XXXXXXXXXX",
+     "XXXXXXXXXXXXXX.......XXX......,,..XXXXXXXXXX",
+     "XXXXXXXXXXXXXX................,,..XXXXXXXXXX",
+     "X..............*..............,,...........X",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXeeXXXXXXXXXXXX"
+    ],
+    "c30": {
+     "walls": [
+      [
+       "brick",
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       2,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       3,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       4,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       5,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       6,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       7,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       8,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       9,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       10,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       11,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       12,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       13,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       14,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       15,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       16,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       17,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       18,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       19,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       20,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       21,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       22,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       23,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       24,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       25,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       26,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       27,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       28,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       29,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       30,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       31,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       32,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       33,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       34,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       35,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       36,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       37,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       38,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       39,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       40,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       42,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       1,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       2,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       2,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       3,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       3,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       4,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       4,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       5,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       5,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       6,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       6,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       7,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       7,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       8,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       8,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       9,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       9,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       10,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       10,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       11,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       11,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       12,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       12,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       13,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       13,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       14,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       14,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       15,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       15,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       16,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       16,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       17,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       17,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       18,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       18,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       19,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       19,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       20,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       20,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       21,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       21,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       22,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       22,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       23,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       23,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       24,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       24,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       25,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       25,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       26,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       26,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       1,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       2,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       3,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       4,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       5,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       6,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       7,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       8,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       9,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       10,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       11,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       12,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       13,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       14,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       15,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       16,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       17,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       18,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       19,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       20,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       21,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       22,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       23,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       24,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       25,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       26,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       27,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       28,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       29,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       32,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       33,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       34,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       35,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       36,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       37,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       38,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       39,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       40,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       42,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       1,
+       1,
+       5,
+       4
+      ],
+      [
+       "glass",
+       40,
+       1,
+       3,
+       5
+      ],
+      [
+       "brick",
+       1,
+       22,
+       13,
+       4
+      ],
+      [
+       "glass",
+       34,
+       22,
+       9,
+       4
+      ]
+     ],
+     "decor": [
+      [
+       "c30_streettree",
+       6,
+       11
+      ],
+      [
+       "c30_streettree",
+       16,
+       11
+      ],
+      [
+       "c30_streettree",
+       28,
+       11
+      ],
+      [
+       "c30_streettree",
+       40,
+       11
+      ],
+      [
+       "c30_streettree",
+       6,
+       17
+      ],
+      [
+       "c30_streettree",
+       16,
+       17
+      ],
+      [
+       "c30_streettree",
+       25,
+       17
+      ],
+      [
+       "c30_streettree",
+       38,
+       17
+      ],
+      [
+       "c30_firehouse",
+       10,
+       6
+      ],
+      [
+       "c30_memorial",
+       21,
+       5
+      ],
+      [
+       "c30_bankfront",
+       36,
+       6
+      ],
+      [
+       "c30_lamp_ny",
+       13,
+       12
+      ],
+      [
+       "c30_lamp_ny",
+       24,
+       12
+      ],
+      [
+       "c30_lamp_ny",
+       34,
+       12
+      ],
+      [
+       "c30_lamp_ny",
+       12,
+       16
+      ],
+      [
+       "c30_lamp_ny",
+       35,
+       16
+      ],
+      [
+       "c30_hydrant",
+       3,
+       12
+      ],
+      [
+       "c30_hydrant",
+       33,
+       17
+      ],
+      [
+       "c30_subway",
+       20,
+       18
+      ],
+      [
+       "c30_cart",
+       8,
+       19
+      ],
+      [
+       "c30_sign",
+       29,
+       16
+      ],
+      [
+       "c30_bench",
+       22,
+       24
+      ],
+      [
+       "c30_note",
+       19,
+       7,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c30_note",
+       23,
+       7,
+       {
+        "flat": true
+       }
+      ]
+     ],
+     "moving": [
+      [
+       "idle",
+       18,
+       7,
+       [
+        "c30_visitor"
+       ]
+      ],
+      [
+       "idle",
+       24,
+       7,
+       [
+        "c30_firefighter"
+       ]
+      ],
+      [
+       "idle",
+       17,
+       21,
+       [
+        "c30_protester"
+       ]
+      ],
+      [
+       "idle",
+       19,
+       22,
+       [
+        "c30_protester"
+       ]
+      ],
+      [
+       "idle",
+       24,
+       22,
+       [
+        "c30_protester"
+       ]
+      ],
+      [
+       "idle",
+       26,
+       21,
+       [
+        "c30_protester"
+       ]
+      ],
+      [
+       "idle",
+       40,
+       19,
+       [
+        "c30_jobless"
+       ]
+      ],
+      [
+       "idle",
+       14,
+       8,
+       [
+        "c30_visitor"
+       ]
+      ],
+      [
+       "car",
+       1,
+       13,
+       [
+        "c30_taxi",
+        40
+       ]
+      ],
+      [
+       "car",
+       42,
+       15,
+       [
+        "c30_taxi",
+        3
+       ]
+      ],
+      [
+       "car",
+       25,
+       14,
+       [
+        "c30_taxi",
+        2
+       ]
+      ],
+      [
+       "crowd",
+       2,
+       10,
+       [
+        "c30_visitor",
+        12
+       ]
+      ],
+      [
+       "crowd",
+       42,
+       9,
+       [
+        "c30_banker",
+        30
+       ]
+      ],
+      [
+       "crowdv",
+       31,
+       26,
+       [
+        "c30_jobless",
+        17
+       ]
+      ],
+      [
+       "steam",
+       9,
+       14
+      ],
+      [
+       "steam",
+       36,
+       13
+      ]
+     ],
+     "stations": [],
+     "coop": [],
+     "people": [
+      {
+       "name": "New Yorker",
+       "sprite": "c30_neighbor",
+       "talk": [
+        {
+         "lines": [
+          "New York. On September 11, 2001, hijacked planes hit the World Trade Center, right there.",
+          "The world changed that morning. Talk to people here. Every year after brought something new."
+         ],
+         "if": [
+          "!c30_ny_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c30_ny_met"
+          ],
+          "note": "On September 11, 2001, Islamic militants hijacked airliners and crashed them into the World Trade Center and the Pentagon, killing about 3,000 people."
+         }
+        },
+        {
+         "lines": [
+          "You heard them. Wars, marches, a crash. Before you go, make sense of it with the visitor."
+         ],
+         "if": [
+          "c30_ny_voices>=3",
+          "!chains_played"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c30_ny_heard"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "The United States is the sole superpower, but it found real limits to its power.",
+          "Back to Paris now. The last problem is bigger than any one country. Take this."
+         ],
+         "if": [
+          "chains_played",
+          "!c30_ny_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c30_ny_done"
+          ],
+          "note": "After the Cold War the United States was the only superpower, but wars abroad, world opinion and the 2008 crisis showed the limits of its power.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "Hear three people on this street."
+         ],
+         "if": [
+          "c30_ny_met"
+         ]
+        },
+        {
+         "lines": [
+          "Through the rift, Paris is waiting."
+         ],
+         "if": [
+          "c30_ny_done"
+         ]
+        }
+       ],
+       "id": "neighbor",
+       "at": [
+        15,
+        9
+       ]
+      },
+      {
+       "name": "Firefighter",
+       "sprite": "c30_firefighter",
+       "talk": [
+        {
+         "lines": [
+          "About 3,000 people were killed. We lost a lot of our own that day.",
+          "Now there is screening for every visitor at the airports. War on Terror, they call it."
+         ],
+         "if": [
+          "c30_ny_met",
+          "!seen_fire"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_fire"
+          ],
+          "add": {
+           "c30_ny_voices": 1
+          },
+          "note": "The attacks led to a War on Terror, with measures such as heightened screening of international visitors. The problem dominated U.S. foreign policy for over a decade."
+         }
+        },
+        {
+         "lines": [
+          "We keep the engine clean and the door open. That's how we remember."
+         ]
+        }
+       ],
+       "id": "firefighter",
+       "at": [
+        10,
+        8
+       ]
+      },
+      {
+       "name": "Army Veteran",
+       "sprite": "c30_veteran",
+       "talk": [
+        {
+         "lines": [
+          "The first response was Afghanistan. We toppled the regime that sheltered Al Qaeda.",
+          "Most of the world supported that one. Then new bases went up near possible centers of terror."
+         ],
+         "if": [
+          "c30_ny_met",
+          "!seen_vet"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_vet"
+          ],
+          "add": {
+           "c30_ny_voices": 1
+          },
+          "note": "The first U.S. response toppled the fundamentalist regime in Afghanistan that sheltered Al Qaeda. World opinion largely supported it."
+         }
+        },
+        {
+         "lines": [
+          "I left a flag on the fence. Some names on it were friends."
+         ]
+        }
+       ],
+       "id": "veteran",
+       "at": [
+        21,
+        8
+       ]
+      },
+      {
+       "name": "Marcher",
+       "sprite": "c30_protester",
+       "talk": [
+        {
+         "lines": [
+          "February 2003. Millions of us are marching in cities around the world to stop a war in Iraq.",
+          "Iraq is accused of building dangerous weapons and helping terrorists. We are not convinced."
+         ],
+         "if": [
+          "c30_ny_met",
+          "!seen_march"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_march"
+          ],
+          "add": {
+           "c30_ny_voices": 1
+          },
+          "note": "In 2003 the U.S. invaded Iraq, accused of amassing dangerous weapons and aiding terrorists. The evidence proved largely wrong, and world opinion turned against the war."
+         }
+        },
+        {
+         "lines": [
+          "The war came anyway. Britain joined. The occupation that followed was deeply troubled."
+         ],
+         "if": [
+          "seen_march"
+         ]
+        },
+        {
+         "lines": [
+          "Grab a sign if you want one."
+         ]
+        }
+       ],
+       "id": "protester",
+       "at": [
+        22,
+        20
+       ]
+      },
+      {
+       "name": "Bank Clerk",
+       "sprite": "c30_banker",
+       "talk": [
+        {
+         "lines": [
+          "2008. House prices went up and up, and banks bet on them going higher.",
+          "Then it all fell. Look at that ticker. Red all day."
+         ],
+         "if": [
+          "c30_ny_met",
+          "!seen_bank"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_bank"
+          ],
+          "add": {
+           "c30_ny_voices": 1
+          },
+          "note": "The 2008 recession began with inflated real estate markets and bank speculation in the United States. U.S. output fell more than 4 percent."
+         }
+        },
+        {
+         "lines": [
+          "I'm boxing up my desk. Ask the people across the street how they're doing."
+         ]
+        }
+       ],
+       "id": "banker",
+       "at": [
+        36,
+        8
+       ]
+      },
+      {
+       "name": "Laid-off Worker",
+       "sprite": "c30_jobless",
+       "talk": [
+        {
+         "lines": [
+          "I lost my job in the crash. Now the only offers pay less than before.",
+          "Factories use more machines, and work moves to places with lower wages."
+         ],
+         "if": [
+          "c30_ny_met",
+          "!seen_job"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_job"
+          ],
+          "add": {
+           "c30_ny_voices": 1
+          },
+          "note": "After 2008 recovery was slow, and new jobs often paid lower salaries. Automation and competition from lower-wage economies added to pressure on workers."
+         }
+        },
+        {
+         "lines": [
+          "In 2013 the top 1 percent here earned 20 percent of all income. It was 10 percent thirty years before."
+         ]
+        }
+       ],
+       "id": "jobless",
+       "at": [
+        38,
+        19
+       ]
+      },
+      {
+       "name": "Visitor",
+       "sprite": "c30_visitor",
+       "talk": [
+        {
+         "lines": [
+          "So much happened so fast. Help me put it in order, what led to what?"
+         ],
+         "if": [
+          "c30_ny_heard",
+          "!chains_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:chains"
+         }
+        },
+        {
+         "lines": [
+          "Thanks. The neighbor by the firehouse wanted to talk to you."
+         ],
+         "if": [
+          "chains_played"
+         ]
+        },
+        {
+         "lines": [
+          "First time in the city. It looks so different from the postcards."
+         ]
+        }
+       ],
+       "id": "visitor",
+       "at": [
+        4,
+        18
+       ]
+      },
+      {
+       "name": "Street Vendor",
+       "sprite": "c30_vendor",
+       "talk": [
+        {
+         "lines": [
+          "Coffee? It's on me if you know your words. Ready?"
+         ],
+         "if": [
+          "c30_ny_met",
+          "!c30_q5"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "vocab",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Smart. Coffee's on me, and take this too."
+           ],
+           "do": {
+            "set": [
+             "c30_q5"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Not quite. Ask me again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Hot coffee, fresh pretzels!"
+         ]
+        }
+       ],
+       "id": "vendor",
+       "at": [
+        9,
+        20
+       ]
+      }
+     ]
+    },
+    "clouds": false
+   }
+  }
+ }
+}

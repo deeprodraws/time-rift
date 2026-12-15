@@ -257,6 +257,16 @@
       "number": 29,
       "years": "1945-2000s",
       "color": "#c8503c"
+    },
+    {
+      "id": "ch30-power-conflict",
+      "title": "Chapter 30: Power, Politics, and Conflict in World History, 1990-2019",
+      "subtitle": "A wall falls, new democracies and a warming planet",
+      "number": 30,
+      "unit": 9,
+      "years": "1990-2019",
+      "color": "#3a7a9a",
+      "file": "ch30-power-conflict.json"
     }
   ]
 }
