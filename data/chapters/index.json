@@ -232,6 +232,15 @@
       "file": "ch25-globalization.json"
     },
     {
+      "id": "ch26-cold-war-west-east",
+      "title": "Chapter 26: Western Society and Eastern Europe in the Decades of the Cold War",
+      "subtitle": "Rebuilding, the Wall and the thaw",
+      "file": "ch26-cold-war-west-east.json",
+      "number": 26,
+      "years": "1945-1991",
+      "color": "#4a6a8c"
+    },
+    {
       "id": "ch27-latin-america",
       "title": "Chapter 27: Latin America: Revolution and Reaction into the Twenty-First Century",
       "subtitle": "Murals, revolutions, coups and new voices",
@@ -247,7 +256,8 @@
       "number": 28,
       "years": "1945-1990s",
       "color": "#c8782a",
-      "file": "ch28-era-of-independence.json"
+      "file": "ch28-era-of-independence.json",
+      "unit": 9
     },
     {
       "id": "ch29-east-asia-pacific-rim",
@@ -256,7 +266,8 @@
       "file": "ch29-east-asia-pacific-rim.json",
       "number": 29,
       "years": "1945-2000s",
-      "color": "#c8503c"
+      "color": "#c8503c",
+      "unit": 9
     },
     {
       "id": "ch30-power-conflict",
