@@ -202,7 +202,8 @@ export default class LobbyScene extends Phaser.Scene {
     });
 
     add(button(this, 8, H - 46, 60, 18, 'Leave', () => this.scene.start('Menu')));
-    if (room.isHost) {
+    // A host who took over after the world was opened joins it like anyone else.
+    if (room.isHost && room.meta.status === 'lobby') {
       add(button(this, W / 2 - 110, H - 50, 150, 24, 'EXPLORE TOGETHER', () => this.hostExplore(), { fill: 0x1f6b3a, hover: 0x2f8f52, sound: null }));
       add(button(this, W / 2 + 48, H - 48, 110, 20, 'Skip to boss', () => this.hostStart(), { sound: null }));
     } else if (room.meta.status === 'world') {

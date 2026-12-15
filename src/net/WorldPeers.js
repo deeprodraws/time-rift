@@ -42,10 +42,14 @@ export class WorldPeers {
     this.warned = false;
 
     this.onStart = () => this.goFight();
+    this.onNewHost = () => this.hostMoved();
     this.onClosed = () => this.goSolo();
     this.onChange = () => this.readSeats();
     this.room.on('start', this.onStart);
     this.room.on('closed', this.onClosed);
+    this.room.on('newhost', this.onNewHost);
+    // So friends can join late: the code stays on screen.
+    this.codeText = txt(scene, W - 4, 40, 'Room ' + this.room.code, { ox: 1, color: '#c9b8ff' }).setDepth(102);
     this.room.on('change', this.onChange);
 
     this.emotes = this.emotesFor(scene);
@@ -123,7 +127,7 @@ export class WorldPeers {
 
   sendShards() {
     const got = this.scene.state.got;
-    if (!got) return;
+    if (!got || this.room.migrating) return;
     const text = JSON.stringify(got);
     if (text === this.lastGot) return;
     this.lastGot = text;
@@ -191,6 +195,15 @@ export class WorldPeers {
     for (const uid in seats) if (uid !== this.uid && seats[uid].got) this.takeShards(uid, seats[uid].got);
   }
 
+  // Our seat is new again, so send where we are and what we found once more.
+  hostMoved() {
+    this.lastSent = '';
+    this.lastGot = '';
+    const s = this.scene, name = this.room.isHost ? 'You are' : this.nameOf(this.room.meta.hostId) + ' is';
+    const view = this.inside() || s, at = this.onScreen(view, view.px, view.py - 44);
+    floatText(view, at.x, at.y, name + ' the host now', '#ffd75e');
+  }
+
   // ---------- every frame ----------
 
   // A problem drawing the others must never freeze your own game.
@@ -247,7 +260,7 @@ export class WorldPeers {
   // ---------- sending ----------
 
   send(time, view, place) {
-    if (view.px == null || time - this.lastSendAt < SEND_EVERY_MS) return;
+    if (this.room.migrating || view.px == null || time - this.lastSendAt < SEND_EVERY_MS) return;
     const msg = { a: place, x: Math.round(view.px), y: Math.round(view.py), d: view.dir8 ?? DIR_SOUTH, m: view.walkT > 0 ? 1 : 0 };
     const key = msg.a + ',' + msg.x + ',' + msg.y + ',' + msg.d + ',' + msg.m;
     if (key === this.lastSent) return;
@@ -258,7 +271,7 @@ export class WorldPeers {
 
   // Say once if the database refuses our writes, instead of failing silently.
   warn(err) {
-    if (this.warned || this.dead) return;
+    if (this.warned || this.dead || this.room.migrating) return;
     this.warned = true;
     console.warn('Time Rift: could not share your position', err);
     this.scene.dialog.say([{ name: 'Multiplayer', text: 'The game server refused to share your moves, so the others cannot see you. Try leaving and joining the room again.' }]);
@@ -312,7 +325,8 @@ export class WorldPeers {
     this.emotes.destroy();
     this.scene.game.events.off('poststep', this.update, this);
     if (this.insideEmotes) this.insideEmotes.destroy();
-    this.room.off('start', this.onStart).off('closed', this.onClosed).off('change', this.onChange);
+    this.room.off('start', this.onStart).off('closed', this.onClosed).off('change', this.onChange).off('newhost', this.onNewHost);
+    this.codeText.destroy();
     Object.values(this.peers).forEach(p => this.hide(p));
     this.peers = {};
     // Going into the fight keeps the room; anything else (menu, island) is handled by goHome.

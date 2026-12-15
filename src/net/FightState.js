@@ -23,7 +23,7 @@ import { Mechanics } from './Mechanics.js';
 import { bossDef } from '../fight/bosses.js';
 
 export class FightState {
-  constructor({ chapter, players, startCombo }, emit) {
+  constructor({ chapter, players, startCombo, resume }, emit) {
     this.emit = emit;
     const hp = (chapter.boss && chapter.boss.hp) || B.bossHp;
     const now = Date.now();
@@ -46,9 +46,22 @@ export class FightState {
         missed: {}
       };
     });
+    // A new host carries the fight on from where the old one left it.
+    if (resume) {
+      const boss = this.state.boss;
+      boss.hp = Math.min(boss.maxHp, Math.max(1, resume.boss.hp));
+      boss.phase = resume.boss.phase;
+      this.state.combo = resume.combo || 0;
+      this.state.supers = resume.supers || 0;
+      players.forEach(p => {
+        const was = resume.players[p.id], q = this.state.players[p.id];
+        if (was) Object.assign(q, was, { id: p.id, name: p.name, cls: p.cls, isBot: !!p.isBot, down: false, downUntil: 0, hp: was.hp || Math.round(B.playerMaxHp / 2) });
+      });
+    }
     this.nextPulse = now + B.bossPulse[0].every + 3000;
     const def = bossDef(chapter);
     this.mech = def ? new Mechanics(this, def, chapter, now) : null;
+    if (this.mech && this.state.boss.phase > 1) this.mech.start(this.state.boss.phase, now);
   }
 
   get fighting() { return this.state.status === 'fighting'; }

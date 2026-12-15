@@ -10,7 +10,13 @@
 // The matching security rules are in /firebase-rules.json.
 //
 // Events: 'change' (meta or players changed), 'explore' (host opened the world),
-// 'start' (the fight began), 'closed' (host left).
+// 'start' (the fight began), 'newhost' (the host left and someone took over),
+// 'closed' (the host left and nobody could).
+//
+// Passing the host on: the host's room is deleted when they disconnect. Everyone
+// else remembers who was in it, and the longest-seated player creates it again
+// under the same code (the rules let anyone create a room that does not exist).
+// If they are gone too, the next one tries a few seconds later.
 
 import { Emitter } from '../core/util.js';
 import { CLASS_ORDER, BOT_NAMES } from '../config.js';
@@ -34,6 +40,11 @@ export class Room extends Emitter {
     this.meta = null;
     this.players = {};
     this.unsubs = [];
+    this.known = {};        // the seats as last seen with the host among them
+    this.migrating = false;
+    this.over = false;      // the fight has ended, so a host leaving no longer matters
+    this.snapshot = null;   // set by the fight: its state, so a new host can carry on
+    this.timers = [];
   }
 
   ref(path) { return this.fb.api.ref(this.fb.db, 'rooms/' + this.code + (path ? '/' + path : '')); }
@@ -88,29 +99,72 @@ export class Room extends Emitter {
     let seenMeta = false;
     this.unsubs.push(api.onValue(this.ref('meta'), snap => {
       const meta = snap.val();
-      if (!meta) { if (seenMeta) this.emit('closed'); return; }
+      if (!meta) { if (seenMeta && !this.over) this.hostGone(); return; }
       seenMeta = true;
+      const moved = this.migrating || (this.meta && this.meta.hostId !== meta.hostId);
       this.meta = meta;
+      if (moved) this.newHost();
       this.emit('change');
       if (meta.status === 'world') this.emit('explore');
       if (meta.status === 'fighting') this.emit('start');
     }));
     this.unsubs.push(api.onValue(this.ref('players'), snap => {
       this.players = snap.val() || {};
+      if (this.meta && this.players[this.meta.hostId]) this.known = this.players;
       this.emit('change');
     }));
   }
 
+  // ---------- when the host leaves ----------
+
+  hostGone() {
+    if (this.migrating) return;
+    this.migrating = true;
+    const old = this.meta;
+    const heirs = this.seats(this.known).filter(p => p.uid !== old.hostId).map(p => p.uid);
+    const turn = heirs.indexOf(this.uid);
+    if (turn < 0) { this.emit('closed'); return; }
+    this.timers = [
+      setTimeout(() => this.claim(old, heirs), 500 + turn * 3000),
+      setTimeout(() => { if (this.migrating) this.emit('closed'); }, 500 + heirs.length * 3000 + 5000)
+    ];
+  }
+
+  claim(old, heirs) {
+    if (!this.migrating) return;
+    const { api } = this.fb;
+    const meta = { hostId: this.uid, chapterId: old.chapterId, chapterTitle: old.chapterTitle, status: old.status, createdAt: api.serverTimestamp() };
+    if (old.status === 'fighting') {
+      meta.roster = JSON.stringify(this.buildRoster(Object.fromEntries(heirs.map(u => [u, this.known[u]]))));
+      const state = this.snapshot && this.snapshot();
+      if (state) meta.resume = JSON.stringify(state);
+    }
+    // Refused if someone else got there first; their room then arrives instead.
+    api.set(this.ref('meta'), meta)
+      .then(() => api.onDisconnect(this.ref()).remove())
+      .catch(() => {});
+  }
+
+  // The room is back: take our seat again.
+  newHost() {
+    this.migrating = false;
+    this.timers.forEach(clearTimeout);
+    const mine = this.known[this.uid];
+    // update, not set: it must never wipe a position that got there first.
+    if (mine) this.fb.api.update(this.ref('players/' + this.uid), { name: mine.name, cls: mine.cls, joinedAt: mine.joinedAt || Date.now() }).catch(() => {});
+    this.emit('newhost');
+  }
+
   // People in the order they joined.
-  seats() {
-    return Object.keys(this.players)
-      .map(uid => ({ uid, ...this.players[uid] }))
+  seats(players = this.players) {
+    return Object.keys(players)
+      .map(uid => ({ uid, ...players[uid] }))
       .sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0));
   }
 
   // The fight's player list: the humans, then bots in the classes nobody picked.
-  buildRoster() {
-    const roster = this.seats().slice(0, MAX_PLAYERS).map(p => ({ id: p.uid, name: p.name, cls: p.cls, isBot: false }));
+  buildRoster(players = this.players) {
+    const roster = this.seats(players).slice(0, MAX_PLAYERS).map(p => ({ id: p.uid, name: p.name, cls: p.cls, isBot: false }));
     const free = CLASS_ORDER.filter(c => !roster.some(p => p.cls === c));
     for (let i = 0; roster.length < MAX_PLAYERS; i++) {
       roster.push({ id: 'bot' + (i + 1), name: BOT_NAMES[i], cls: free[i] || CLASS_ORDER[i % 4], isBot: true });
@@ -133,6 +187,8 @@ export class Room extends Emitter {
 
   leave() {
     const { api } = this.fb;
+    this.timers.forEach(clearTimeout);
+    this.migrating = false;
     this.unsubs.forEach(off => off());
     this.unsubs = [];
     this.removeAllListeners();

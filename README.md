@@ -307,8 +307,10 @@ then fight the boss) or Skip to boss.
 **Emotes:** press 5 to 0 (or click the face button) to show Hi, Nice, Love it,
 Help, Haha or Over here above your hero, in the world and in the boss fight.
 
-The host should keep the game tab in front. If the host closes the tab, the
-room is deleted and everyone returns to the menu.
+Friends can join while the group is exploring (the room code stays on screen),
+but not once a boss fight has started. If the host leaves, the player who joined
+next becomes the host and the game carries on. The host should keep the game tab
+in front.
 
 **How it works.** The scenes never touch fight rules directly. They talk to a
 **session**:

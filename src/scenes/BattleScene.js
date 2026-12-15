@@ -84,7 +84,8 @@ export default class BattleScene extends Phaser.Scene {
     this.bindSession();
     // In a room: emotes, shown over each player's card.
     if (this.cfg.room) roomEmotes(this, this.cfg.room, { x: W - 22, y: 34, place: uid => this.panels[uid] && { x: this.panels[uid].cx + 20, y: this.panels[uid].y + 6 } });
-    this.session.on('hostLeft', () => {
+    const room = this.cfg.room;
+    const hostLeft = () => {
       if (this.ended) return;
       this.ended = true;
       this.dodge.stop();
@@ -92,8 +93,20 @@ export default class BattleScene extends Phaser.Scene {
       this.closeRift();
       music.stop();
       txt(this, BOX.x + BOX.w / 2, BOX.y + BOX.h / 2, 'The host left the room.', { ox: 0.5, oy: 0.5, color: '#ff6b6b' }).setDepth(30);
-      this.time.delayedCall(2500, () => { sfx.play('exit'); this.scene.start('Menu'); });
-    });
+      this.time.delayedCall(2500, () => { sfx.play('exit'); room.leave(); this.scene.start('Menu'); });
+    };
+    // The host left: whoever takes over runs the same fight from where it was.
+    const newHost = () => {
+      if (this.ended || !room.meta.roster) return;
+      const resume = room.meta.resume ? JSON.parse(room.meta.resume) : undefined;
+      this.scene.restart({ ...this.cfg, players: room.roster(), resume });
+    };
+    if (room) {
+      room.over = false;
+      room.snapshot = () => this.session.state;
+      room.on('closed', hostLeft).on('newhost', newHost);
+      this.events.once('shutdown', () => { room.off('closed', hostLeft).off('newhost', newHost); });
+    }
     this.input.keyboard.on('keydown', ev => {
       if (!(ev.key >= '1' && ev.key <= (this.cfg.room ? '4' : '9'))) return;   // in a room 5 to 0 are emotes
       if (this.rift) this.pickRift(Number(ev.key) - 1);
@@ -738,6 +751,7 @@ export default class BattleScene extends Phaser.Scene {
   }
 
   finish({ result, summary }) {
+    if (this.cfg.room) this.cfg.room.over = true;
     if (this.ended) return;
     this.ended = true;
     if (this.pendingDodge) this.pendingDodge.remove();

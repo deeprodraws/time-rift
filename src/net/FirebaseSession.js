@@ -75,10 +75,6 @@ export class FirebaseSession extends Emitter {
       this._state = JSON.parse(snap.val());
       this.emit('state');
     }));
-    // The host's browser deletes the room when it disconnects.
-    this.unsubs.push(api.onValue(room.ref('meta'), snap => {
-      if (!snap.exists() && !this.over) this.emit('hostLeft');
-    }));
     this.unsubs.push(api.onChildAdded(room.ref('events'), snap => {
       const { n, d } = JSON.parse(snap.val());
       if (n === 'end') this.over = true;
