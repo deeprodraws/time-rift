@@ -43,12 +43,24 @@ Only the merge owner fixes conflicts in these. Everyone else leaves them alone o
 | Publish Firebase rules for tavern and arena | D | `tavern` (`firebase-rules.json`) | Waiting on D | D publishes the rules (other players need them) |
 | Progression: Codex and achievements | open | `progression` (ae223df) | Pushed, not merged, never browser-tested | Browser play-test, then merge. Codex entries exist only for ch6, 7, 8, 14, 15 |
 | Art kit and style guide | open | `art-kit` (93efa1b) | Pushed, not merged | D decides whether to merge |
-| Boss rework (unique mechanics, several phases) | open | none yet | Parked until all chapters are merged | Agree a design with D first. Ideas in docs/boss-fights.md |
+| Boss rework ch16 to 30 (see "Boss fights: D's new plan" below) | Duet | designs on `boss-designs`, build on `arena-coop` | Designs done (15 specs). Building the 1 to 4 player arena layer, then ch16 Iron Admiral and ch17 Iron Overseer | Push `arena-coop` when D says yes. Nobody else reworks the ch16 to 30 bosses |
 | Per-location mood references | open | none | Parked | D saves reference images first |
 | Redraw cutscene people and scenes, chapters 1 to 4 | Code-3 (merged by Code-1) | `cutscenes-1-4` (2d5d219) | Merged into `all-chapters` | Done. The branch never registered ch1 to 4 in `src/cutscenes/index.js`, so I added them. Intro cutscenes of ch1 to 4 play all shots in a browser, no errors |
 | Painted cutscenes, chapters 5 to 8 | Code-3 | `cutscenes-5-8` (built on `cutscenes-1-4`) | In progress | Draw every shot, play them in the game, push. New files `ch5.js` to `ch8.js` in `src/cutscenes/`, plus `anim` fields in the four chapter json files |
 | Fix chapter 22 title overflow and door markers off the drawn doors | Duet (merged by Code-1) | `fix-title-doors` | Merged into `all-chapters` | Done. Conflicted with another title fix in MenuScene.js, kept Duet's version. Menu class page and unit 9 list checked in a browser |
 | Co-op polish 25/27/29 (ch25 timer text + dish channels, ch27 print count, ch29 crane timing) | Duet | `coop-polish` | In progress | Fix, test, push to `coop-polish`, then Code-1 merges |
+
+## Boss fights: D's new plan (Dec 15)
+D wants the bosses for chapters 16 to 30 remade. Old bosses were mostly question fights, so each one is being rebuilt around his framework (full text in `docs/boss-framework.md` on `boss-designs`). His rules:
+1. Easy to understand, hard to master.
+2. One signature mechanic per boss.
+3. 1 to 4 players. Every fight can be beaten solo, gets better with friends, and nobody is ever forced to wait on another player.
+4. History knowledge must actually matter in the fight. No quiz pop-ups.
+5. Fun comes first.
+
+Each boss has a 5-beat structure, uses the shared mechanics library and one of four history types (Recognize, Understand, Exploit, Choose). Specs for all 15 are in `docs/boss-designs/` on `boss-designs`, with a summary table in its README.
+
+Build order: first the 1 to 4 player layer for the action arena (`src/fight/arena.js`), then ch16 Iron Admiral and ch17 Iron Overseer. More bosses only when D picks them. Duet owns this. Do not rework any ch16 to 30 boss yourself. Ask D first.
 
 ## Done and already in `all-chapters`
 Chapters 1 to 22, `rift-island-hub`, `open-world-mp`, `fights-v2` and `release`, `minigames-v2`. These branches need no more work.
