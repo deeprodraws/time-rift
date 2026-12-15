@@ -493,11 +493,6 @@ export function paintScenery(scene) {
     roof('#d8a830', 0, 4, 96, 13, { lift: 8, top: 0.9 });
     for (const [x, y] of [[26, 42], [66, 36]]) { R('#22202e', x, 24, 1, y - 30); E('#d6432e', x, y, 6, 7); R('#ffd58a', x - 2, y - 2, 3, 3); R('#e8b84a', x - 3, y - 8, 7, 2); R('#e8b84a', x - 3, y + 7, 7, 2); R('#e8b84a', x, y + 9, 1, 6); }
   });
-  T('c16_fg_nagasaki', 130, 70, p => {     // a leaning pine bough
-    const { R, E } = p;
-    for (let i = 0; i < 96; i++) R('#3a2418', i, 8 + Math.sin(i / 17) * 5 + i / 9, 2, 6 - i / 22);
-    for (const [x, y, r] of [[14, 12, 16], [42, 22, 18], [74, 20, 15], [100, 24, 13], [30, 40, 12], [62, 40, 14]]) { E('#0e2a24', x, y, r, 6); E('#1c4434', x - 2, y - 3, r - 4, 4); for (let i = -r; i < r; i += 3) R('#3a6a4a', x + i, y - 6 + (i & 3), 1, 3); }
-  });
   // monsoon rain in two depths. Each streak leans the way it falls, fades in from
   // the top and wraps at the edges so the tile never shows a seam.
   for (const [key, n, len, a, s] of [['c16_rain', 26, 11, 0.85, 2], ['c16_rain_far', 44, 6, 0.6, 5]]) {
@@ -515,9 +510,8 @@ export function paintScenery(scene) {
     R('#3a2418', 1, 0, 2, 36); R('#e8b84a', 0, 0, 4, 2);
     for (let i = 0; i < 16; i++) { const d = Math.round(Math.sin(i / 3 + k * 2) * 2); R(i % 7 < 4 ? PAL.saffron : '#c8262c', 3 + i, 3 + d, 1, 12 - i / 2); }
   });
-  for (const [theme, col, a] of [['calicut', '#ffdfa0', 0.11], ['malacca', '#ffc878', 0.1], ['beijing', '#fff0c8', 0.08], ['nagasaki', '#ff9a78', 0.09]]) {
-    T('c16_light_' + theme, W, H, ({ A }) => {          // slanting bars of low sun
-      for (let y = 0; y < H; y++) for (const [x, w] of [[40, 34], [130, 14], [250, 50], [390, 22]]) A(col, a * (1 - y / H * 0.6), x + 90 - y * 0.55, y, w, 1);
+  for (const theme of ['calicut', 'malacca', 'beijing', 'nagasaki']) {
+    T('c16_light_' + theme, W, H, ({ A }) => {          // a soft tint for dusk and monsoon
       if (theme === 'nagasaki') A('#20205a', 0.14, 0, 0, W, H);
       if (theme === 'calicut') A('#104850', 0.07, 0, 0, W, H);
     }, { noLine: true });
@@ -605,6 +599,7 @@ export function dress(S, theme, area) {
     for (let i = 0; i < 22; i++) anim.splashes.push(screen(S.add.image(0, 0, 'c16_splash').setVisible(false), 57));
   }
   screen(S.add.image(0, 0, 'c16_light_' + theme).setOrigin(0), 59);
+  if (theme === 'nagasaki') return;   // no corner pieces here: they read as stuck on the screen
   const fw = S.textures.get('c16_fg_' + theme).getSourceImage().width;
   const left = screen(S.add.image(-6, 14, 'c16_fg_' + theme).setOrigin(0), 61);
   const right = screen(S.add.image(W + 6 - fw, 14, 'c16_fg_' + theme).setOrigin(0).setFlipX(true), 61);
