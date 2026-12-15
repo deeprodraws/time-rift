@@ -7,6 +7,7 @@
        ...&cut=2                                             stop on intro cutscene shot 2
        ...&x=200&y=140                                       move the hero (map pixels)
        ...&boss=1                                            the boss fight
+       ...&boss=1&phase=2                                    the boss fight, from that phase
      Errors and state are printed in the bar at the top. -->
 <meta charset="utf-8"><title>shot</title>
 <style>html,body{margin:0;background:#111;color:#ddd;font:12px monospace;height:100%;overflow:hidden}
@@ -52,6 +53,12 @@ const bar = s => document.getElementById('bar').textContent = s;
     const keys = g.scene.getScenes(true).map(s => s.scene.key).filter(k => !k.endsWith('Art'));
     const key = keys.find(k => g.scene.getScene(k).state) || keys.find(k => k !== 'Cutscene' && k !== 'Menu') || keys[0];
     let s = g.scene.getScene(key);
+    if (q.get('boss') && q.get('phase')) {
+      for (let i = 0; i < 6; i++) await tap();
+      for (let n = 1; n < +q.get('phase'); n++) { s.nextPhase(); await sleep(400); }
+      for (let i = 0; i < 40 && s.demoing; i++) await sleep(300);
+      await sleep(7000); for (let i = 0; i < 4; i++) await tap();
+    }
     if (s.state && q.get('area')) { const to = q.get('area'); const ex = Object.values(s.world.areas).flatMap(a => Object.values(a.exits || {})).find(e => e.to === to); s.enterArea(to, null, ex && ex.at); await sleep(2500); }
     for (let i = 0; i < 12 && s.dialog && s.dialog.active; i++) { w.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', code: 'Space', keyCode: 32 })); await sleep(60); w.dispatchEvent(new KeyboardEvent('keyup', { key: ' ', code: 'Space', keyCode: 32 })); await sleep(350); }
     if (s.state && q.get('x')) { s.px = +q.get('x'); s.py = +q.get('y'); await sleep(500); }

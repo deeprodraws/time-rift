@@ -9,7 +9,7 @@
 // and Asian trade that carried on.) Design: docs/spice-sovereign-design.md
 
 import { W, H } from '../../config.js';
-import { rect, poly, oval, blob, curve, stroke, rnd, wash, cloud } from '../../core/anime.js';
+import { rect, poly, oval, blob, curve, stroke, rnd, wash, cloud, onto, mix } from '../../core/anime.js';
 import { burst, floatText } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
 
@@ -23,49 +23,75 @@ const AMMO = 3, HAUL_MS = 3400, ROPE_FROM = { x: 240, y: 128 };
 // ---------------------------------------------------------------- painting
 
 function paintHarbor(c) {
-  wash(c, ['#2c6a9c', '#70b4c0', '#f0dcb0'], 0, 66);
-  cloud(c, 60, 40, 0.8, ['#c4a8b8', '#f4e0d8', '#fff6e8'], 4);
-  cloud(c, 420, 34, 0.9, ['#c4a8b8', '#f4e0d8', '#fff6e8'], 11);
-  // the Malabar shore
-  poly(c, '#4c7c70', curve([[-10, 68], [50, 48], [110, 60], [160, 54], [200, 68]]));
-  poly(c, '#4c7c70', curve([[290, 68], [350, 50], [400, 58], [450, 46], [490, 68]]));
-  const r = rnd(3);
-  for (const x of [8, 34, 60, 394, 424, 452]) {
-    rect(c, '#e8d0a8', x, 56, 20, 12); poly(c, '#a8442c', [[x - 3, 57], [x + 10, 48], [x + 23, 57]]);
-    rect(c, '#4a2830', x + 8, 60, 4, 8);
+  // a Calicut sunset: one warm mood, the sun low behind the ship
+  wash(c, ['#280a28', '#681236', '#bc2a3c', '#f06a38', '#ffb45c', '#ffe2a0'], 0, 72);
+  const r = rnd(3), q = rnd(8);
+  for (let y = 2; y < 70; y += 3) for (let x = -20; x < W; x += 20 + q() * 50) {
+    if (q() < 0.5) rect(c, q() < 0.5 ? '#5a1634' : '#7a2038', x, y, 14 + q() * 60, 1);
   }
-  wash(c, ['#1c8c9c', '#1a9aa6', '#127c96', '#0c5a7a'], 68, H);
-  rect(c, '#c8f0e4', 0, 68, W, 1);
-  for (let i = 0; i < 300; i++) rect(c, r() > 0.6 ? '#4cc4c4' : '#0c6480', r() * W, 72 + r() * 196, 3 + r() * 12, 1);
+  for (let i = 12; i >= 1; i--) { c.globalAlpha = 0.06; oval(c, '#ffb050', 240, 74, 30 + i * 14, 20 + i * 8); }
+  c.globalAlpha = 1;
+  oval(c, '#ffd070', 240, 72, 46, 38); oval(c, '#ffe9a8', 240, 72, 38, 31); oval(c, '#fff6d0', 240, 72, 26, 21);
+  cloud(c, 58, 34, 1.1, ['#701a3a', '#c4404a', '#ff9a5c'], 3);
+  cloud(c, 424, 28, 1.2, ['#701a3a', '#c4404a', '#ff9a5c'], 9);
+  // Calicut on the far shore, in silhouette with a few lit windows
+  const T1 = '#4a1232', T2 = '#5e1a3a';
+  rect(c, T1, 0, 64, W, 8);
+  for (let i = 0; i < 26; i++) {
+    const x = i * 19 + (r() * 6 | 0), h = 5 + (r() * 9 | 0);
+    rect(c, i % 2 ? T1 : T2, x, 66 - h, 13 + (r() * 5 | 0), h + 4);
+    if (r() < 0.5) rect(c, '#ffb050', x + 3, 66 - h + 2, 2, 2);
+  }
+  poly(c, T2, [[18, 66], [26, 40], [34, 66]]); for (let k = 0; k < 3; k++) rect(c, T1, 20 + k, 48 + k * 5, 12 - k * 2, 1);
+  poly(c, T1, [[444, 66], [448, 48], [452, 42], [456, 48], [460, 66]]); oval(c, T2, 452, 41, 4, 5);
+  // water: dusk colors, long brush streaks and a glitter path under the sun
+  wash(c, ['#8c2c4a', '#5a1a3e', '#2a0e2e', '#0e0618'], 72, H);
+  rect(c, '#ffb070', 0, 72, W, 1);
+  for (let y = 74; y < H; y += 2) {
+    const k = (y - 72) / (H - 72);
+    for (let x = (y * 7) % 11 - 11; x < W; x += 8 + r() * 22 * (1.2 - k)) rect(c, r() < 0.5 ? '#5a1c42' : '#a04058', x, y, 3 + r() * 16 * (0.4 + k), 1);
+    for (let n = 0; n < 4; n++) rect(c, r() < 0.4 ? '#ffe090' : '#ff8a44', 240 + (r() - 0.5) * (50 + k * 120), y, 2 + r() * 8 * (1 + k), 1);
+  }
 }
 
 // The warship's hull and rigging, without its crew or gunports.
 function paintShip(c) {
-  const mast = (x, top) => { rect(c, '#4a2a1c', x - 2, top, 4, DECK - top); rect(c, '#7a4a2a', x - 2, top, 1, DECK - top); };
+  const WOOD = { base: '#6a3c2a', dark: '#3e2018', deep: '#2a1410', light: '#a8683c', gold: '#e0a848', goldHi: '#ffd878' };
+  const mast = (x, top) => { stroke(c, '#3a1c18', [[x, DECK], [x, top]], 5, 3); rect(c, '#7a4a2a', x - 2, top, 1, DECK - top); };
   const sail = (x, y, w, h) => {
     const shape = curve([[x - w / 2, y], [x, y - 3], [x + w / 2, y], [x + w / 2 + 6, y + h / 2], [x + w / 2, y + h], [x, y + h + 4], [x - w / 2, y + h], [x - w / 2 + 6, y + h / 2]], true, 5);
-    poly(c, '#fbeed0', shape);
-    poly(c, '#e0c498', curve([[x - w / 2, y], [x - w / 4, y + 1], [x - w / 4 + 7, y + h / 2], [x - w / 4, y + h], [x - w / 2, y + h], [x - w / 2 + 6, y + h / 2]], true, 4));
-    rect(c, '#5a3420', x - w / 2 - 3, y - 2, w + 6, 3);
-    rect(c, '#c8262c', x + 1, y + 6, 6, h - 12); rect(c, '#c8262c', x - 6, y + h / 2 - 3, 20, 6);
+    poly(c, '#f4e4c4', shape);
+    onto(c, () => {
+      poly(c, '#c89868', [[x - w / 2 - 2, y - 4], [x - w * 0.2, y - 4], [x - w * 0.28, y + h + 6], [x - w / 2 - 2, y + h + 6]]);
+      poly(c, '#ffd8a0', [[x + w * 0.22, y - 4], [x + w / 2 + 8, y - 4], [x + w / 2 + 8, y + h + 6], [x + w * 0.16, y + h + 6]]);
+      for (let yy = y + 11; yy < y + h; yy += 11) stroke(c, '#b88858', [[x - w / 2, yy], [x + w / 2, yy + 1]], 1);
+    });
+    rect(c, '#3a1c18', x - w / 2 - 3, y - 2, w + 6, 3);
+    rect(c, '#b8162c', x - 2, y + 6, 6, h - 12); rect(c, '#b8162c', x - 9, y + h / 2 - 3, 20, 6);
+    rect(c, '#e8323c', x - 2, y + 6, 1, h - 12); rect(c, '#e8323c', x - 9, y + h / 2 - 3, 20, 1);
   };
   for (const [x, top] of [[150, 30], [240, 22], [330, 30]]) mast(x, top);
-  stroke(c, '#2a1420', [[96, 78], [150, 30], [240, 22], [330, 30], [384, 78]], 1);
+  stroke(c, '#2a1226', [[96, 78], [150, 30], [240, 22], [330, 30], [384, 78]], 1);
   sail(150, 40, 46, 32); sail(240, 30, 62, 38); sail(330, 40, 46, 32);
-  poly(c, '#c8262c', [[242, 22], [270, 25], [242, 30]]);
-  // raised castles fore and aft
-  poly(c, '#6a3c24', [[66, 68], [112, 74], [112, DECK], [78, DECK]]);
-  poly(c, '#6a3c24', [[414, 68], [368, 74], [368, DECK], [402, DECK]]);
-  for (const x of [80, 96, 374, 390]) rect(c, '#ffc860', x, 80, 6, 8);
-  rect(c, '#d8a050', 66, 66, 46, 4); rect(c, '#d8a050', 368, 66, 46, 4);
+  for (const [x, y] of [[150, 30], [240, 22], [330, 30]]) poly(c, '#c8262c', [[x + 2, y - 5], [x + 22, y - 2], [x + 2, y + 3]]);
+  // raised castles fore and aft, with a gold rail
+  poly(c, WOOD.base, [[66, 68], [112, 74], [112, DECK], [78, DECK]]);
+  poly(c, WOOD.base, [[414, 68], [368, 74], [368, DECK], [402, DECK]]);
+  onto(c, () => { poly(c, WOOD.deep, [[368, 68], [414, 68], [402, DECK], [368, DECK]]); poly(c, WOOD.light, [[66, 68], [80, 68], [90, DECK], [78, DECK]]); });
+  for (const x of [80, 96, 374, 390]) { rect(c, '#2a1410', x - 1, 79, 8, 10); rect(c, '#ffc860', x, 80, 6, 8); rect(c, '#fff0b0', x, 80, 6, 2); }
+  for (const x of [64, 368]) { rect(c, WOOD.gold, x, 66, 48, 4); rect(c, WOOD.goldHi, x, 66, 48, 1); for (let k = 0; k < 48; k += 9) rect(c, WOOD.dark, x + k, 62, 5, 4); }
   // the hull
   const hull = [[62, DECK - 6], [418, DECK - 6], [398, 130], [366, 142], [114, 142], [82, 130]];
-  poly(c, '#7a4428', hull);
-  poly(c, '#5a2e1c', [[76, 118], [404, 118], [398, 130], [366, 142], [114, 142], [82, 130]]);
-  for (let y = DECK + 6; y < 140; y += 7) stroke(c, '#4a2416', [[72 + (y - DECK) * 0.5, y], [408 - (y - DECK) * 0.5, y]], 1);
-  rect(c, '#d8a050', 62, DECK - 8, 356, 5);
-  rect(c, '#f4c870', 62, DECK - 8, 356, 1);
-  stroke(c, '#c89040', [[76, 118], [404, 118]], 2);
+  poly(c, WOOD.base, hull);
+  onto(c, () => {
+    poly(c, WOOD.deep, [[240, DECK - 6], [418, DECK - 6], [398, 130], [366, 142], [300, 142], [280, DECK + 6]]);
+    poly(c, WOOD.light, [[62, DECK - 6], [92, DECK - 6], [92, 128], [82, 130]]);
+    poly(c, WOOD.dark, [[76, 118], [404, 118], [398, 130], [366, 142], [114, 142], [82, 130]]);
+    for (let y = DECK + 6; y < 140; y += 7) stroke(c, WOOD.deep, [[72 + (y - DECK) * 0.5, y], [408 - (y - DECK) * 0.5, y]], 1);
+  });
+  rect(c, WOOD.gold, 62, DECK - 8, 356, 5);
+  rect(c, WOOD.goldHi, 62, DECK - 8, 356, 1);
+  stroke(c, WOOD.gold, [[76, 118], [404, 118]], 2);
   // the weak places: cargo doors at each end
   for (const h of [HATCH.L, HATCH.R]) rect(c, '#2a1410', h.x - 15, h.y - 11, 30, 22);
 }
@@ -122,17 +148,22 @@ const paintSkiff = sail => c => {
   rect(c, '#e8fdf8', 4, 21, 22, 1);
 };
 
-// A stone gun tower of the fort, for phase 2.
-function paintTower(c) {
-  poly(c, '#9a8a78', [[6, 14], [46, 14], [50, 96], [2, 96]]);
-  poly(c, '#b8a890', [[6, 14], [20, 14], [18, 96], [2, 96]]);
-  for (let y = 24; y < 94; y += 11) stroke(c, '#6e5e54', [[4, y], [48, y]], 1);
-  for (let y = 24; y < 90; y += 22) for (let x = 14; x < 46; x += 16) rect(c, '#6e5e54', x, y, 1, 11);
-  rect(c, '#c8b8a0', 0, 8, 52, 8);
-  for (let x = 0; x < 52; x += 13) rect(c, '#c8b8a0', x, 0, 8, 9);
-  oval(c, '#1c1820', 26, 46, 8, 8); oval(c, '#3c3848', 26, 45, 5, 5); oval(c, '#0c0a10', 26, 46, 3, 3);
-  rect(c, '#2a1410', 18, 74, 16, 22);
-}
+// A stone gun tower of the fort, for phase 2. The side facing the sun is lit.
+const paintTower = side => c => {
+  const lit = side === 'L' ? 1 : -1, x0 = side === 'L' ? 0 : 54;
+  poly(c, '#8a7488', [[6, 14], [46, 14], [50, 96], [2, 96]]);
+  onto(c, () => {
+    poly(c, '#4c3a4c', [[6, 14], [26, 14], [26, 96], [2, 96]].map(([x, y]) => [lit > 0 ? x : 52 - x + 2, y]));
+    poly(c, '#d8a080', lit > 0 ? [[40, 14], [46, 14], [50, 96], [44, 96]] : [[6, 14], [12, 14], [8, 96], [2, 96]]);
+    for (let y = 24; y < 94; y += 11) stroke(c, '#5a4658', [[4, y], [48, y]], 1);
+    for (let y = 24; y < 90; y += 22) for (let x = 14; x < 46; x += 16) rect(c, '#5a4658', x, y, 1, 11);
+  });
+  rect(c, '#b89c8c', 0, 8, 52, 8); rect(c, '#d8b8a0', 0, 8, 52, 1);
+  for (let x = 0; x < 52; x += 13) { rect(c, '#b89c8c', x, 0, 8, 9); rect(c, '#d8b8a0', x, 0, 8, 1); }
+  oval(c, '#1c1424', 26, 46, 8, 8); oval(c, '#2c2438', 26, 45, 5, 5); oval(c, '#0c0614', 26, 46, 3, 3);
+  rect(c, '#1c1424', 18, 74, 16, 22);
+  void x0;
+};
 
 const paintBarrel = c => {
   rect(c, '#7a4a28', 1, 1, 7, 10); rect(c, '#9c6838', 2, 1, 2, 10);
@@ -276,6 +307,7 @@ function dragHaul(G, dt) {
   h.t += dt;
   const k = Math.min(1, h.t / HAUL_MS), e = k * k;
   h.m.img.setPosition(h.x + (ROPE_FROM.x - h.x) * e, h.y + (150 - h.y) * e);
+  h.m.img.setDepth(h.m.img.y);   // as it is pulled away it goes behind what is nearer
   const mid = knot();
   ST.rope.clear().lineStyle(3, 0x2a1420, 1).lineBetween(ROPE_FROM.x, ROPE_FROM.y, h.m.img.x, h.m.img.y - 6)
     .lineStyle(1, 0xf4d890, 1).lineBetween(ROPE_FROM.x, ROPE_FROM.y, h.m.img.x, h.m.img.y - 6)
@@ -344,16 +376,18 @@ export const admiral = {
     }
     A.bake('adm_escort', 30, 24, paintSkiff('#c8463c'), { outline: true });
     A.bake('adm_supply', 30, 24, paintSupply, { outline: true });
-    A.bake('adm_tower', 54, 98, paintTower, { outline: true });
+    A.bake('adm_towerL', 54, 98, paintTower('L'), { outline: true });
+    A.bake('adm_towerR', 54, 98, paintTower('R'), { outline: true });
     A.bake('adm_barrel', 10, 13, paintBarrel, { outline: true });
     A.bake('adm_merchant', 30, 24, paintSkiff('#fdf1d4'), { outline: true });
     A.live((c, f) => {
       const r = rnd(5);
       for (let i = 0; i < 40; i++) {
         const x = (r() * 500 + f * (0.5 + r())) % 500 - 10, y = 150 + r() * 115;
-        if ((f + i * 3) % 24 < 14) rect(c, '#b8f0e8', x, y + Math.sin((f + i) / 4), 3 + (i % 4), 1);
+        if ((f + i * 3) % 24 < 14) rect(c, i % 3 ? '#ff9a60' : '#ffd8a0', x, y + Math.sin((f + i) / 4), 3 + (i % 4), 1);
       }
-      for (let x = 84; x < 398 && !ST?.gone; x += 9) rect(c, '#e8fdf8', x + Math.sin(f / 3 + x) * 3, 143 + Math.sin(f / 4 + x / 9) * 1.5, 7, 2);
+      for (let i = 0; i < 18; i++) rect(c, i % 2 ? '#ffb050' : '#ffe8a0', (r() * W + f * 0.3) % W, 150 - ((f * (0.4 + r() * 0.5) + i * 37) % 140), 1, 1);
+      for (let x = 84; x < 398 && !ST?.gone; x += 9) rect(c, '#ffe8d8', x + Math.sin(f / 3 + x) * 3, 143 + Math.sin(f / 4 + x / 9) * 1.5, 7, 2);
     });
     // the ship and everything on it move as one, so the rift can take it
     const ship = G.add.image(0, 0, shipKey).setOrigin(0);
@@ -371,7 +405,7 @@ export const admiral = {
     const fort = [], barrels = {};
     for (const side of ['L', 'R']) {
       const t = TOWER[side];
-      fort.push(G.add.image(t.x, t.y + 34, 'anim_adm_tower').setDepth(12));
+      fort.push(G.add.image(t.x, t.y + 34, 'anim_adm_tower' + side).setDepth(12));
       barrels[side] = [0, 1, 2].map(i => G.add.image(HATCH[side].x - 16 + i * 16, HATCH[side].y - 22, 'anim_adm_barrel').setScale(1.6).setDepth(13));
       fort.push(...barrels[side]);
     }
