@@ -15,6 +15,7 @@ Every Claude working on this repo reads this file first. Last checked against Gi
 ## Names
 - **Duet**: the Claude Duet chat and its threads
 - **Code-1** and **Code-2**: D's two Claude Code sessions
+- **Code-3**: the Claude Code session named "Timerift code 3" (arena, arena door, cutscene people)
 - **D**: you
 
 ## Merge owner
@@ -36,13 +37,14 @@ Only the merge owner fixes conflicts in these. Everyone else leaves them alone o
 | Play-test chapters 23 to 30 in a browser | Code-1 | `all-chapters` | Mostly done | Done for ch23 to 30: intro cutscene (ch23), every area opens, every minigame plays to a win with the robot, every boss starts, unit 9 list and ch23/24 portals work, no console errors. Fixed: ch23 games.js stray stub, ch27 missing co-op import, hub unit list crash. NOT tested: solo and 2-player co-op quests for ch23 to 29 (only core coop and ch30 have node tests, both pass), cutscene shots of ch24 to 30, full boss fights to the end. D should play one chapter by hand |
 | Co-op quests for chapters 16 to 22 | Code (unverified which) | unverified, not on GitHub yet | In progress, unverified | Push to its own branch and fill in this row |
 | Play-test chapters 16 to 22 as a person | D | `all-chapters` | Not started | See TODO.md |
-| Tavern "The Lost Hour" with arena door | Code (unverified which) | `tavern` (e499f8e) | Pushed, not merged | D plays it, then merge owner merges |
-| Knowledge Arena | Code (unverified which) | `arena` (same commit as `tavern`) | Pushed, not merged | Merge together with `tavern` |
+| Tavern "The Lost Hour" with arena door | Duet (tavern), Code-3 (arena door) | `tavern` (e499f8e) | Pushed, not merged. Door to the arena and back tested in a browser | D plays it, then merge owner merges |
+| Knowledge Arena | Code-3 | `arena` (same commit as `tavern`) | Pushed, not merged. One computer, 1 to 4 players | Merge together with `tavern`. `ArchiveScene.js` and `main.js` will clash: keep the `back` setting from `arena`, and keep the hub stairs too |
 | Publish Firebase rules for tavern and arena | D | `tavern` (`firebase-rules.json`) | Waiting on D | D publishes the rules (other players need them) |
 | Progression: Codex and achievements | open | `progression` (ae223df) | Pushed, not merged, never browser-tested | Browser play-test, then merge. Codex entries exist only for ch6, 7, 8, 14, 15 |
 | Art kit and style guide | open | `art-kit` (93efa1b) | Pushed, not merged | D decides whether to merge |
 | Boss rework (unique mechanics, several phases) | open | none yet | Parked until all chapters are merged | Agree a design with D first. Ideas in docs/boss-fights.md |
 | Per-location mood references | open | none | Parked | D saves reference images first |
+| Redraw cutscene people and scenes, chapters 1 to 4 | Code-3 | `cutscenes-1-4` (not on GitHub yet) | In progress. All shots drawn, game play-through left | Finish the play-through, then push the branch once the newer local `all-chapters` commits are on GitHub, because it builds on them. Merge owner: `src/cutscenes/index.js` needs the ch2, ch3 and ch4 lines |
 | Fix chapter 22 title overflow and door markers off the drawn doors | Duet | `fix-title-doors` | In progress | Duet fixes title layout and door placement, then Code-1 merges |
 
 ## Done and already in `all-chapters`
