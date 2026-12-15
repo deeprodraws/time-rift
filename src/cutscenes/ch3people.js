@@ -59,16 +59,19 @@ export function visage(c, blink, o) {
   });
   sheet(c, g => {
     poly(g, skin, curve([[64, 56], [74, 42], [108, 42], [121, 52], [120, 64], [124 + K, 79], [121 + K * 0.6 + J * 0.3, 98], [110, 113 + Cn], [92, 113 + Cn], [75 - J, 101 + J], [65 - J * 0.4, 82]], true));
-    poly(g, skin, curve([[111, N.top - 2], [N.ridge, N.top], [N.mid, N.top + 10], [N.out, N.y - 1], [N.out - 3, N.y + 4 + N.w], [114, N.y + 4 + N.w], [107 - N.w, N.y - 3]], true));
     onto(g, () => {
       poly(g, shade, [[54, 40], [80, 40], [76, 60], [79, 76], [73, 92], [80, 118 + Cn], [54, 118 + Cn]]);
       for (let y = 44; y < 104; y += 2) rect(g, shade, y < 60 ? 78 : y < 76 ? 77 : 75, y, 3, 1);
       poly(g, light, [[96, 44], [118, 46], [121, 56], [108, 58], [98, 55]]);
       smear(g, 0.5, () => { oval(g, mix(skin, light, 0.5), 94, 81, 7 + K, 3 + K * 0.4); });
       smear(g, 0.16, () => oval(g, '#e05048', 92, 88, 9 + K, 4));
-      stroke(g, light, [[N.ridge - 3, N.top + 2], [N.mid - 3, N.top + 11], [N.out - 3, N.y - 2]], 3, 2);
-      stroke(g, shade, curve([[106, N.top], [108, 72], [106 - N.w, N.y - 3], [109 - N.w, N.y + 3]]), 2, 1);
-      poly(g, shade, [[108, N.y + 2], [N.out, N.y + 2], [N.out - 4, N.y + 6], [110, N.y + 6]]); rect(g, dark, 116, N.y + 2, 5, 2);
+      // nose: a lit ridge down from between the eyes, its shaded far side, the tip and one nostril
+      const big = (N.out - 128) * 0.5, tip = 108 + big;
+      poly(g, shade, curve([[103, 62], [107, 70], [tip + 3, N.y - 4], [tip + 4, N.y + 1], [tip, N.y + 4], [tip - 4, N.y - 4], [102, 70]], true));
+      stroke(g, light, curve([[102, 65], [104, 74], [tip - 2, N.y - 3]]), 3, 4);
+      oval(g, mix(skin, light, 0.5), tip - 2, N.y - 1, 4, 3);
+      stroke(g, dark, curve([[99 - N.w, N.y - 2], [98 - N.w, N.y + 2], [102, N.y + 4], [tip, N.y + 4], [tip + 4, N.y + 1]]), 1);
+      rect(g, dark, 101, N.y + 2, 3, 2);
       smear(g, 0.55, () => { rect(g, shade, 83, 62, 16, 2); rect(g, shade, 109, 62, 10, 2); });
       if (age > 0) {
         stroke(g, shade, curve([[103, 88], [98, 95], [97, 103]]), 1);                                   // from the nose to the mouth
@@ -83,73 +86,34 @@ export function visage(c, blink, o) {
     });
   });
   const e = { open: 3, tilt: 0, iris: '#4c2c18', look: 2, line: '#2a1018', crease: dark, ...o.eye };
-  eye(c, 91, 70, 7, blink, e); eye(c, 114, 70, 5.5, blink, e);
+  eye(c, 89, 70, 7, blink, e); eye(c, 114, 70, 5, blink, e);
   const bw = o.browCol ?? '#241418', [b1, b2] = o.brow ?? [[[79, 61], [87, 57], [94, 57], [101, 61]], [[108, 60], [114, 56], [121, 58]]];
   stroke(c, bw, curve(b1), o.browW ?? 3, 2); stroke(c, bw, curve(b2), o.browW ?? 3, 2);
   o.beard && sheet(c, g => o.beard(g));
   const lip = o.lip ?? mix(skin, '#a83038', 0.5), ln = dk(lip, 0.5), y = 102;
   const M = { calm: [0, 0, 0], smile: [-2, 1, -2], smirk: [1, 1, -3], stern: [1, 0, 2], sad: [3, 0, 3] }[o.mouth ?? 'calm'];
-  oval(c, lip, 110, y, 8, 3); rect(c, lt(lip, 0.3), 107, y + 2, 7, 1);
-  stroke(c, ln, curve([[101, y + M[0]], [106, y - 1 + M[1]], [114, y - 1 + M[1]], [119, y + M[2]]]), 1);
+  oval(c, lip, 108, y, 8, 3); rect(c, lt(lip, 0.3), 105, y + 2, 7, 1);
+  stroke(c, ln, curve([[99, y + M[0]], [104, y - 1 + M[1]], [112, y - 1 + M[1]], [117, y + M[2]]]), 1);
   o.stache && sheet(c, g => o.stache(g), null);
 }
 
 // Hair combed on a beard that is already painted: strands stay inside the shape.
 export const strands = (g, list, cols) => onto(g, () => list.forEach((pts, i) => stroke(g, cols[i % cols.length], curve(pts), 1)));
 
-// The right hand closed round something upright (a pole, a bow, a tablet) whose middle is at x 160.
-// Four fingers, each its own piece with a lit knuckle and a nail, the back of the hand, then the thumb.
-// far: how much further the fingers must go round a thick thing. (dx, dy) moves the whole hand.
-export function grip(c, skin, { dx = 0, dy = -12, far = 0, ring, nails = true } = {}) {
-  const shade = mix(skin, '#7c3440', 0.32), light = mix(skin, '#fff0c8', 0.42), nail = mix(skin, '#ffe4dc', 0.6);
-  const S = (paint, line) => sheet(c, g => { g.translate(dx, dy); paint(g); g.setTransform(1, 0, 0, 1, 0, 0); }, line);
-  for (let i = 3; i >= 0; i--) S(g => {
-    const y = 152 + i * 7, x1 = 167 + far - Math.abs(i - 1) * 1.6;
-    stroke(g, skin, [[148, y + 2], [157, y - 1], [x1, y + 1]], 8, 7);
-    onto(g, () => {
-      stroke(g, light, [[150, y - 2], [157, y - 4], [x1 - 3, y - 2]], 1);
-      stroke(g, shade, [[148, y + 5], [157, y + 3], [x1, y + 4]], 2);
-      stroke(g, shade, [[157, y - 3], [158, y]], 1);                           // the crease of the middle joint
-      if (nails) { rect(g, nail, x1 - 1, y - 1, 3, 4); rect(g, shade, x1 - 2, y - 1, 1, 4); }
-    });
-  });
-  S(g => {
-    blob(g, skin, [[136, 190], [133, 172], [137, 157], [146, 150], [154, 151], [156, 160], [155, 176], [148, 190]]);
-    onto(g, () => {
-      poly(g, shade, [[128, 196], [130, 164], [139, 152], [142, 172], [143, 196]]);
-      for (let i = 0; i < 4; i++) { oval(g, light, 152, 154 + i * 7, 3, 1.8); rect(g, shade, 148, 158 + i * 7, 7, 1); }
-      stroke(g, shade, [[146, 186], [150, 164]], 1);
-    });
-  });
-  S(g => {
-    const q = far * 0.4;
-    stroke(g, skin, [[143, 158], [148, 148], [156, 143], [164 + q, 143]], 9, 7);
-    onto(g, () => {
-      stroke(g, light, [[144, 152], [149, 144], [157, 140], [162 + q, 140]], 1);
-      stroke(g, shade, [[146, 160], [151, 151], [157, 147], [165 + q, 147]], 1);
-      if (nails) { rect(g, nail, 162 + q, 141, 4, 3); rect(g, shade, 161 + q, 141, 1, 3); }
-    });
-  });
-  if (ring) S(g => { rect(g, '#f0c850', 157, 158, 4, 6); oval(g, ring, 159, 161, 2.4, 2.4); rect(g, '#ffffff', 158, 159, 1, 1); });
-}
-
-// The near sleeve of a close-up: shoulder, elbow low in front of the belly, the forearm rising to the
-// wrist under the hand. paint(g) adds pattern inside it. Keep grip() at the same dx, dy.
-export function sleeve(c, col, { dx = 0, dy = -12, paint, cuff = '#f0c850', cuff2 } = {}) {
-  const wx = 141 + dx, wy = 186 + dy;
-  sheet(c, g => {
-    poly(g, col, curve([[26, 168], [34, 142], [50, 130], [64, 138], [74, 168], [88, 190], [104, 190], [wx - 12, wy - 8], [wx + 10, wy + 8], [wx - 4, wy + 26], [118, 232], [60, 240], [30, 222]], true));
-    onto(g, () => {
-      poly(g, dk(col, 0.3), curve([[20, 160], [32, 170], [44, 200], [72, 222], [104, 220], [wx - 6, wy + 14], [wx + 6, wy + 30], [100, 244], [20, 244]], true));
-      stroke(g, lt(col, 0.26), curve([[40, 142], [54, 136], [64, 152], [78, 182]]), 4, 1);
-      stroke(g, lt(col, 0.2), curve([[92, 196], [112, 190], [wx - 10, wy - 4]]), 3, 1);
-      paint && paint(g);
-      for (const [a, b] of [[[66, 178], [84, 206]], [[76, 182], [96, 204]], [[58, 186], [70, 214]]]) stroke(g, dk(col, 0.42), curve([a, [(a[0] + b[0]) / 2 - 3, (a[1] + b[1]) / 2 + 2], b]), 2, 1);
-    });
-  });
-  sheet(c, g => {
-    stroke(g, cuff, [[wx - 13, wy - 10], [wx - 2, wy - 1], [wx + 9, wy + 9]], 9);
-    onto(g, () => { stroke(g, dk(cuff, 0.35), [[wx - 16, wy - 5], [wx + 4, wy + 12]], 3); stroke(g, lt(cuff, 0.5), [[wx - 10, wy - 13], [wx + 12, wy + 5]], 1); if (cuff2) for (let i = 0; i < 5; i++) rect(g, cuff2, wx - 12 + i * 5, wy - 9 + i * 4, 2, 2); });
+// The near arm hanging at his side, our side of the close-up: the seam under it, the folds at the elbow,
+// light along the shoulder. band: an embroidered band round the upper arm { y, edge, col, motif(x, y, i) }.
+export function restArm(c, col, { band, hi = lt(col, 0.28), seam = dk(col, 0.62) } = {}) {
+  stroke(c, dk(col, 0.36), curve([[57, 150], [61, 178], [57, 204], [60, 228]]), 4, 3);
+  stroke(c, seam, curve([[60, 146], [66, 176], [62, 204], [66, 228]]), 2);
+  onto(c, () => {
+    stroke(c, hi, curve([[42, 136], [27, 149], [20, 164]]), 4, 1); stroke(c, hi, curve([[50, 138], [52, 152], [56, 166]]), 2, 1);
+    if (band) {
+      const p = curve([[8, 158], [24, 169], [44, 171], [62, 162]]).map(([x, y]) => [x, y + (band.y ?? 0)]);
+      stroke(c, band.edge, p, 14); stroke(c, band.col, p, 10); stroke(c, dk(band.col, 0.35), p.map(([x, y]) => [x, y + 4]), 2);
+      for (let i = 3; i < p.length - 1; i += 4) band.motif(p[i][0], p[i][1], i);
+    }
+    for (const [y, w] of [[188, 3], [197, 2], [207, 3]]) stroke(c, dk(col, 0.38), curve([[22 + (y % 5), y], [40, y + 6], [60, y + 1]]), w, 1);
+    stroke(c, hi, curve([[26, 192], [40, 198], [54, 194]]), 1);
   });
 }
 
@@ -189,25 +153,33 @@ export function loopBraid(c, sway, cols = ['#2c1c20', '#1c1014', '#5c4040']) {
   });
 }
 
-// Temujin at the kuriltai: fur brimmed hat, blue silk deel, one hand on the horsetail standard.
+// Temujin at the kuriltai: fur brimmed hat, blue silk deel fastened across the chest, arm at his side.
 export function paintTemujin(c, blink, sway) {
-  const deel = '#2c4c8c', gold = '#e8bc48', skin = '#cf945e';
+  const deel = '#2c4c8c', gold = '#e8bc48', red = '#c8323c', skin = '#cf945e';
   loopBraid(c, sway);
   sheet(c, g => {
     poly(g, deel, curve([[2, 228], [10, 164], [36, 132], [74, 116], [112, 116], [146, 128], [168, 158], [176, 228]], true));
     onto(g, () => {
-      CLOUDS(g, '#5c84c4', 14, 146, 176, 228);
-      poly(g, dk(deel, 0.35), [[0, 130], [30, 128], [24, 170], [28, 228], [0, 228]]);
-      poly(g, dk(deel, 0.3), curve([[88, 122], [110, 150], [124, 190], [126, 228], [112, 228], [106, 186], [92, 150]], true));
-      stroke(g, '#8c5c1c', curve([[84, 124], [112, 146], [132, 168], [146, 176]]), 9); stroke(g, gold, curve([[84, 122], [112, 144], [132, 166], [146, 174]]), 6);
-      stroke(g, '#c8323c', curve([[84, 121], [112, 143], [132, 165], [146, 173]]), 1);
+      CLOUDS(g, '#5c84c4', 14, 146, 182, 228);
+      smear(g, 0.5, () => { poly(g, '#101c48', [[0, 130], [30, 128], [22, 170], [26, 228], [0, 228]]); poly(g, '#101c48', curve([[66, 140], [78, 150], [76, 190], [82, 228], [60, 228], [64, 180]], true)); });
+      stroke(g, '#5c84c4', curve([[126, 122], [150, 138], [164, 168], [168, 228]]), 3, 1);              // far shoulder in the dawn light
+      for (const x of [98, 146]) stroke(g, dk(deel, 0.35), curve([[x, 186], [x + 4, 176], [x + 2, 160]]), 2, 1);
+      // the flap closes from the throat to the far armpit and runs down his side, edged in gold and red
+      const edge = curve([[98, 134], [112, 146], [132, 154], [150, 156], [156, 172], [158, 228]]);
+      stroke(g, dk(deel, 0.5), edge.map(([x, y]) => [x - 1, y + 4]), 11); stroke(g, '#8c5c1c', edge, 12); stroke(g, gold, edge, 9); stroke(g, red, edge, 4); stroke(g, '#fff0b0', edge.map(([x, y]) => [x + 1, y - 4]), 1);
+      edge.forEach(([x, y], i) => { if (i % 5 === 2) { rect(g, gold, x - 1, y - 1, 3, 3); rect(g, '#fff4c0', x, y - 1, 1, 1); } });
+      for (const [x, y] of [[116, 148], [146, 156], [157, 180]]) { oval(g, '#8c5c1c', x, y, 4.4, 4.4); oval(g, '#f4e0a0', x, y, 3.4, 3.4); oval(g, gold, x + 0.6, y + 0.6, 2, 2); rect(g, '#ffffff', x - 2, y - 2, 1, 1); }      // round gilt buttons
+      // a broad belt of red silk with gold plaques
+      const belt = curve([[58, 202], [90, 209], [130, 208], [176, 200]]); stroke(g, dk(red, 0.4), belt, 20); stroke(g, red, belt, 16); stroke(g, '#e87068', belt.map(([x, y]) => [x, y - 6]), 2);
+      belt.forEach(([x, y], i) => { if (i % 6 === 3) { rect(g, '#8c5c1c', x - 6, y - 5, 12, 11); rect(g, gold, x - 5, y - 5, 10, 9); rect(g, '#fff0b0', x - 5, y - 5, 10, 1); oval(g, '#2c9c84', x, y, 2, 2); } });
     });
   });
+  restArm(c, deel, { hi: '#6c94d4', band: { y: 2, edge: gold, col: red, motif: (x, y) => { stroke(c, gold, [[x - 3, y], [x, y - 3], [x + 3, y], [x, y + 3], [x - 3, y]], 1); rect(c, '#fff4c0', x, y, 1, 1); } } });
   visage(c, blink, {
     skin, jaw: 1, cheek: 2, age: 1, nose: { top: 65, ridge: 117, mid: 121, out: 129, y: 84, w: 1 }, eye: { open: 2.4, tilt: 1, iris: '#6c4c20' }, browCol: '#2c1a18',
     brow: [[[80, 60], [88, 57], [95, 58], [102, 63]], [[108, 63], [114, 58], [121, 57]]], mouth: 'smile', earring: gold,
-    beard: g => { blob(g, '#2a1818', [[98, 108], [106, 106], [116, 108], [117, 118], [112, 130], [105, 136], [100, 124]]); strands(g, [[[102, 110], [103, 122], [106, 132]], [[108, 110], [109, 122], [108, 132]], [[114, 110], [113, 122], [110, 130]]], ['#5c3c34', '#140a0c']); },
-    stache: g => { stroke(g, '#2a1818', curve([[114, 94], [104, 96], [97, 102], [94, 111]]), 4, 1); stroke(g, '#2a1818', curve([[115, 94], [121, 97], [123, 103], [123, 110]]), 3, 1); stroke(g, '#5c3c34', curve([[112, 93], [104, 95], [98, 100]]), 1); }
+    beard: g => { blob(g, '#2a1818', [[99, 108], [107, 106], [116, 108], [117, 118], [112, 130], [106, 136], [101, 124]]); strands(g, [[[103, 110], [104, 122], [107, 132]], [[108, 110], [109, 122], [108, 132]], [[114, 110], [113, 122], [110, 130]]], ['#5c3c34', '#140a0c']); },
+    stache: g => { stroke(g, '#2a1818', curve([[107, 95], [102, 96], [97, 101], [95, 110]]), 4, 1); stroke(g, '#2a1818', curve([[109, 95], [115, 96], [119, 101], [120, 109]]), 3, 1); stroke(g, '#5c3c34', curve([[106, 94], [101, 96], [97, 100]]), 1); }
   });
   sheet(c, g => {           // collar of grey wolf fur, open at the throat
     pelt(g, [[44, 140], [58, 122], [76, 118], [90, 130], [100, 138], [112, 130], [122, 124], [140, 134]], 13, ['#7c6c68', '#b8a89c', '#544850', '#dccfc0', '#8c7c74'], 4);
@@ -221,13 +193,10 @@ export function paintTemujin(c, blink, sway) {
     });
   });
   sheet(c, g => { pelt(g, [[56, 56], [72, 48], [92, 45], [112, 46], [128, 54]], 13, ['#6c4c3c', '#a88060', '#48302c', '#c8a484', '#8c6450'], 9); });
-  sheet(c, g => { rect(g, '#c8323c', 92, 3, 9, 8); oval(g, gold, 96, 3, 4, 4); rect(g, '#fff4c0', 94, 1, 2, 2); stroke(g, '#c8323c', curve([[92, 9], [80, 12], [72 - sway, 22]]), 2); });
-  sheet(c, g => { rect(g, '#7c5230', 157, 0, 7, 228); onto(g, () => { rect(g, '#b8844c', 158, 0, 2, 228); rect(g, '#54341e', 162, 0, 2, 228); for (const y of [40, 100]) { rect(g, '#c8323c', 156, y, 9, 8); rect(g, gold, 156, y, 9, 2); } }); });
-  sleeve(c, deel, { cuff: '#e8bc48', cuff2: '#c8323c', paint: g => CLOUDS(g, '#5c84c4', 40, 160, 140, 228) });
-  grip(c, skin, { ring: '#2c9c84' });
+  sheet(c, g => { rect(g, red, 92, 3, 9, 8); oval(g, gold, 96, 3, 4, 4); rect(g, '#fff4c0', 94, 1, 2, 2); stroke(g, red, curve([[92, 9], [80, 12], [72 - sway, 22]]), 2); });
 }
 
-// Muhammad Shah of Khwarazm: winter silk, a great turban, the khan's letter crushed in his fist.
+// Muhammad Shah of Khwarazm: winter silk, a great turban, the khan's letter held up before him.
 export function paintShah(c, blink, sway) {
   const robe = '#8c2444', gold = '#f0c850', skin = '#c8946a', hair = '#22141a';
   sheet(c, g => {
@@ -248,7 +217,7 @@ export function paintShah(c, blink, sway) {
       blob(g, hair, [[64, 64], [70, 66], [74, 82], [80, 94], [90, 100], [98, 98], [106, 94], [118, 94], [124, 92], [126, 102], [122, 116], [112, 127], [102, 128], [88, 121], [75, 108], [66, 90]]);
       strands(g, Array.from({ length: 13 }, (_, i) => { const x = 70 + i * 4, t = 88 + Math.min(12, i * 2); return [[x, t + 4], [x + 4, t + 14], [x + 8, t + 27]]; }), ['#4c303c', '#0e060a', '#3a2430']);
     },
-    stache: g => { blob(g, '#2e1c22', [[93, 102], [96, 96], [104, 92], [116, 91], [124, 93], [129, 97], [121, 99], [113, 98], [104, 101]]); stroke(g, '#5c4048', curve([[97, 99], [105, 95], [114, 94], [124, 95]]), 1); }
+    stache: g => { blob(g, '#2e1c22', [[90, 103], [93, 97], [101, 93], [107, 94], [114, 93], [121, 96], [123, 101], [115, 99], [107, 98], [99, 100]]); stroke(g, '#5c4048', curve([[94, 99], [101, 95], [107, 96], [114, 95], [120, 97]]), 1); }
   });
   sheet(c, g => {           // a jewelled torque
     stroke(g, '#a87020', curve([[70, 124], [84, 136], [98, 141], [114, 132], [120, 122]]), 8); stroke(g, gold, curve([[70, 123], [84, 135], [98, 140], [114, 131], [120, 121]]), 5);
@@ -274,17 +243,35 @@ export function paintShah(c, blink, sway) {
     for (const [a, b] of [[-9, -2], [-3, -6], [4, -3]]) stroke(g, '#f4f0f0', curve([[104, 34], [104 + a * 0.6, 18], [104 + a * 1.4 + (a < 0 ? -sway : sway), 8 + b]]), 3, 1);
     oval(g, gold, 104, 37, 7, 8); oval(g, '#c82040', 104, 37, 4.5, 5.5); rect(g, '#ffb0b8', 102, 33, 2, 3);
   });
-  sheet(c, g => {           // the letter, crumpled, its red seal hanging on a cord
-    poly(g, '#f0e0bc', [[148, 104], [158, 98], [166, 103], [177, 99], [174, 118], [168, 136], [170, 162], [178, 186], [168, 192], [159, 187], [150, 193], [148, 174], [152, 150], [150, 128]]);
+  // the near arm hangs at his side: a seam under the arm, folds at the elbow, an embroidered band
+  stroke(c, '#3c1028', curve([[61, 148], [66, 176], [62, 204], [66, 228]]), 2);
+  stroke(c, dk(robe, 0.4), curve([[58, 150], [62, 178], [58, 204]]), 3, 2);
+  onto(c, () => {
+    const band = curve([[12, 160], [26, 170], [46, 172], [62, 164]]), up = k => band.map(([x, y]) => [x, y + k]);
+    stroke(c, gold, band, 15); stroke(c, '#1c6c64', band, 12); stroke(c, '#124840', up(5), 2);
+    for (let i = 2; i < band.length - 1; i += 3) { const [x, y] = band[i]; rect(c, gold, x - 2, y - 1, 5, 2); rect(c, gold, x - 1, y - 2, 2, 5); rect(c, '#fff4c0', x, y, 1, 1); }
+    stroke(c, dk(robe, 0.35), curve([[24, 186], [40, 192], [58, 188]]), 2, 1); stroke(c, dk(robe, 0.35), curve([[26, 198], [42, 202], [56, 200]]), 2, 1);
+    stroke(c, '#c04c6c', curve([[40, 136], [26, 150], [22, 158]]), 3, 1);
+  });
+  sheet(c, g => {           // the khan's letter: a stiff sheet with a curled top, unrolled in front of him
+    const s = sway ? 1 : 0;
+    poly(g, '#f2e4c2', [[122, 128 - s], [176, 120 - s], [180, 228], [126, 228]]);
     onto(g, () => {
-      poly(g, '#c4ac84', [[168, 98], [180, 98], [172, 136], [172, 164], [180, 194], [168, 194], [164, 160], [163, 130]]);
-      for (let i = 0; i < 4; i++) stroke(g, '#5c4438', [[152, 108 + i * 5], [156, 106 + i * 5], [161, 109 + i * 5], [166, 106 + i * 5]], 1);
-      for (const p of [[[150, 126], [160, 120], [168, 130]], [[152, 176], [160, 182], [172, 176]]]) stroke(g, '#a88c68', p, 1);
+      poly(g, '#d8c498', [[166, 118], [184, 118], [184, 228], [172, 228]]); poly(g, '#fff6dc', [[122, 126], [128, 126], [132, 228], [125, 228]]);
+      for (const y of [160, 194]) { stroke(g, '#c8b084', [[120, y + 2 - s], [182, y - 6 - s]], 1); stroke(g, '#fffaf0', [[120, y + 3 - s], [182, y - 5 - s]], 1); }
+      for (let i = 0; i < 6; i++) {                                           // Uighur script runs down the page in columns
+        const x = 134 + i * 6.4; stroke(g, '#4c3430', [[x, 143 - i - s], [x + 2, 216]], 1);
+        for (let j = 0; j < 12; j++) if ((i * 5 + j * 3) % 7) rect(g, '#4c3430', x + j * 0.15 + (j % 3 === 0 ? -2 : 1), 145 - i + j * 5 - s, (i + j) % 3 ? 2 : 3, 1);
+      }
+      rect(g, '#b82034', 152, 162 - s, 15, 15); rect(g, '#f2e4c2', 154, 164 - s, 11, 11); rect(g, '#b82034', 155, 165 - s, 9, 9);     // the square red seal
+      for (const [x, y, w, h] of [[157, 166, 1, 7], [160, 166, 1, 7], [156, 169, 7, 1]]) rect(g, '#f2e4c2', x, y - s, w, h);
     });
   });
-  sheet(c, g => { stroke(g, '#c82040', [[172, 184], [173 + sway, 198]], 2); oval(g, '#c82040', 173 + sway, 203, 5, 5); rect(g, '#f08088', 171 + sway, 200, 2, 2); rect(g, '#7c1028', 172 + sway, 204, 3, 2); });
-  sleeve(c, robe, { cuff: '#1c6c64', cuff2: gold, paint: g => { stroke(g, '#1c6c64', curve([[22, 170], [46, 180], [76, 166]]), 11); stroke(g, gold, curve([[22, 164], [46, 174], [76, 160]]), 1); stroke(g, gold, curve([[22, 176], [46, 186], [78, 172]]), 1); for (let i = 0; i < 7; i++) rect(g, gold, 30 + i * 6, 174 + Math.sin(i / 6 * Math.PI) * 4, 2, 3); } });
-  grip(c, skin, { ring: '#2c6cc8' });
+  sheet(c, g => {           // the curl along its top edge
+    const s = sway ? 1 : 0;
+    stroke(g, '#e4d2a8', [[122, 127 - s], [176, 119 - s]], 9); onto(g, () => { stroke(g, '#fffaf0', [[122, 124 - s], [176, 116 - s]], 2); stroke(g, '#b89c6c', [[122, 131 - s], [176, 123 - s]], 2); });
+    oval(g, '#b89c6c', 176, 119 - s, 3, 4.5); oval(g, '#6c5038', 176, 119 - s, 1.4, 2.4);
+  });
 }
 
 // ---------------------------------------------------------------- people on their feet, 96 x 120, feet at y 113
@@ -375,8 +362,8 @@ const WHO = {
     part(c, p => { stroke(p, '#9c6838', [[hx, 0], [hx, v ? 92 : 112]], 3); onto(p, () => rect(p, '#d0a060', hx - 1, 0, 1, 112)); });
     hand(c, hx, far.hand[1], dir, 'fist', farSkin(skin));
     part(c, p => { stroke(p, '#4a2c24', P(dir, [[7, 69], [-8, 78], [-22, 92]]), 4, 3); stroke(p, '#e8bc48', P(dir, [[2, 69], [5, 75]]), 2); stroke(p, '#2c1a18', P(dir, [[5, 71], [13, 66]]), 3); });     // sabre slung at the belt
-    const near = reach(c, dir, 'near', [9, 68], { col: coat, hi: '#5c9484', cuff: '#8c94a4' });
-    hand(c, near.hand[0], near.hand[1], dir, 'grip', skin);
+    const near = reach(c, dir, 'near', [-1, 82], { col: coat, hi: '#5c9484', cuff: '#8c94a4' });
+    hand(c, near.hand[0], near.hand[1], dir, 'hang', skin);
     part(c, p => { poly(p, '#8c94a4', P(dir, [[-13, 47], [-7, 42], [0, 45], [0, 56], [-11, 59]])); onto(p, () => lamellar(p, 30, 42, 66, 62, 4, 4, ['#a4acbc', '#8c94a4', '#3c4054'])); });
   },
 
@@ -425,8 +412,8 @@ const WHO = {
     part(c, p => { const bow = curve([[hx - dir * 6, hy - 30], [hx - dir * 1, hy - 26], [hx + dir * 4, hy - 14], [hx, hy], [hx + dir * 4, hy + 14], [hx - dir * 1, hy + 26], [hx - dir * 6, hy + 30]]); stroke(p, '#8c4c28', bow, 3); onto(p, () => stroke(p, '#e0a058', bow.map(([a, b]) => [a - 1, b]), 1)); rect(p, '#3c5c8c', hx - 2, hy - 5, 4, 10); });
     stroke(c, '#f0e8d8', [[hx - dir * 6, hy - 30], [hx - dir * 6, hy + 30]], 1);
     hand(c, hx, hy, dir, 'fist', farSkin(skin));
-    const near = reach(c, dir, 'near', v ? [12, 52] : [8, 67], { col: coat, hi: '#f0b060', cuff: '#3c5c8c' });
-    hand(c, near.hand[0], near.hand[1], dir, v ? 'fist' : 'grip', skin);
+    const near = reach(c, dir, 'near', [-1, 82], { col: coat, hi: '#f0b060', cuff: '#3c5c8c' });
+    hand(c, near.hand[0], near.hand[1], dir, 'hang', skin);
   },
 
   // the khan's envoy, a Muslim trader in a striped silk coat, one palm out, asking for justice

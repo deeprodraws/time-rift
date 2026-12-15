@@ -32,6 +32,10 @@ Reuse its ideas: `dome` (lit pixel by pixel, true ribs), `masonry` (stone course
 - Only people far away (under about 30 pixels tall) may be simple silhouettes, and they still need legs, a
   head with hair or hat, two tones of cloth and a walk. Good model: `walker` in `ch17.js`.
 - The text box covers everything below y 228. Faces, hands and the thing that tells the story must be above it.
+- NEW RULES, approved by the owner 2026-12-15, and they win over anything below. On a turned face the nose starts between
+  the eyes and stays inside the face. Close-ups show face, shoulders and clothes: no big hands or bent arms above the text
+  box unless the story needs one. Standing people keep their arms down or hold one simple thing. When you take something
+  out, redraw the whole pose and keep the prop full size and readable. Models: `paintShah` (ch3people.js), `paintMerchant`.
 - ARMS must belong to the body (owner's rule). Turned people use `reach()` from `limbs.js`, never `arm()`: fixed bone
   lengths, an elbow that bends back and down, a sleeve that joins the shoulder. Order: far reach, legs, body, clothes,
   held object, near reach, hands. Trace every arm back to its shoulder. Nothing may pass through a body or an object.

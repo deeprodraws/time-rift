@@ -92,15 +92,21 @@ function kuriltai(A) {
     for (let i = 0; i < 6; i++) bird(c, ((i * 96 + f * (1.1 + i * 0.15)) % 540) - 30, 26 + (i * 23) % 58, 0.55 + (i % 3) * 0.12, f, i, '#4c3468');
     blades.forEach(([x, y, k]) => { if (y < 212) tuft(c, x, y, 6 + k * 5, Math.sin(f / 4 - x * 0.04) * 2.2, ['#5c6834', '#a8a450', '#e8d484']); });
   });
-  const clan = cast(A, person3, [{ who: 'chief', x: 238, y: 206, dir: -1 }, { who: 'lady', x: 300, y: 204, dir: -1 }, { who: 'guard', x: 374, y: 205, dir: -1 }, { who: 'archer', x: 440, y: 207, dir: -1 }]);
+  const clan = cast(A, person3, [{ who: 'chief', x: 246, y: 206, dir: -1 }, { who: 'lady', x: 302, y: 204, dir: -1 }, { who: 'guard', x: 362, y: 205, dir: -1 }, { who: 'archer', x: 434, y: 207, dir: -1 }]);
   const girl = A.image(ponyGirl(A, 0, false), 520, 128);
   A.live((c, f) => {
     if (rode < 0) return;
     const x = girl.x + 50; for (let i = 0; i < 7; i++) { const k = ((f + i * 3) % 18) / 18; c.globalAlpha = 0.5 * (1 - k); oval(c, i % 2 ? '#e8d090' : '#c4a860', x - 26 - k * 46, 222 - k * 10, 4 + k * 9, 2 + k * 5); } c.globalAlpha = 1;
   });
   A.live((c, f) => blades.forEach(([x, y, k]) => y >= 212 && tuft(c, x, y, 7 + k * 6 + (y - 190) * 0.06, Math.sin(f / 4 - x * 0.04) * 2.6, ['#5c6834', '#a8a450', '#e8d484'])));
+  A.image(A.bake('c3_cairn', W, H, c => {            // the standard is planted in a cairn of stones tied with blue silk
+    c.globalAlpha = 0.4; oval(c, '#2c2c18', 202, 212, 24, 4); c.globalAlpha = 1;
+    layer(c, g => { rect(g, '#7c5230', 193, 36, 7, 174); onto(g, () => { rect(g, '#b8844c', 194, 36, 2, 174); rect(g, '#54341e', 198, 36, 2, 174); for (const y of [84, 122, 160]) { rect(g, '#c8323c', 192, y, 9, 8); rect(g, '#e8bc48', 192, y, 9, 2); } }); });
+    const r = rnd(4); for (const [y, n, w] of [[199, 2, 8], [204, 4, 7], [209, 5, 8]]) for (let i = 0; i < n; i++) layer(c, g => { const x = 196.5 + (i - (n - 1) / 2) * w; oval(g, ['#8c8490', '#a89ca0', '#746c80'][(i + y) % 3], x, y, w * 0.62, 4.4); onto(g, () => { oval(g, '#d0c4bc', x - 1, y - 2, 2.6, 1.4); rect(g, '#544c64', x - 6, y + 2, 14, 3); for (let k = 0; k < 2; k++) rect(g, '#6c9c5c', x - 3 + r() * 5, y + r() * 2, 1, 1); }); });
+    layer(c, g => { stroke(g, '#3c84c8', [[191, 176], [202, 180]], 5); poly(g, '#3c84c8', [[200, 178], [206, 184], [208, 200], [203, 201], [199, 184]]); onto(g, () => { stroke(g, '#a0d4f0', [[191, 175], [202, 179]], 1); stroke(g, '#245c98', [[203, 184], [205, 200]], 1); }); });
+  }));
+  A.live((c, f) => standard(c, 196, 38, f));
   const man = A.image(bust(A, 'c3_tem_00', false, c => paintTemujin(c, 0, 0)), 2, 46);
-  A.live((c, f) => standard(c, 162, 38, f, { pole: 12 }));
   for (let i = 0; i < BEASTS; i++) ponyGirl(A, i, false);
   return {
     tick(t, say) {

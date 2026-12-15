@@ -60,19 +60,20 @@ export function reach(c, dir, side, to, { col, hi, dark = mix(col, '#1c1030', 0.
   return { hand: [Math.round(H[0]), Math.round(H[1])], elbow: E, wrist: W };
 }
 
-// A hand with fingers. (x, y) is the middle of the palm in the picture.
+// A small hand: one clean shape and a thumb. At six pixels wide, lines between
+// the fingers only look like ribs. (x, y) is the middle of the palm in the picture.
 //   grip: knuckles up, fingers curled over an edge, a handle or a shaft
 //   fist: closed round something upright, a staff, a spear, reins
 //   open: palm up, fingertips curling up in front of what it carries
 //   pinch: thumb and finger holding something small at the front
 //   hang: relaxed at the side
-// s skin, l light, d the line between fingers, t thumb
+// s skin, l light, d shade, t thumb
 const HANDS = {
-  grip: ['.ssss...', 'sllllss.', 'ssssslss', 'tssdsdsd', 'ttsdsdsd', '.tsdsdsd', '..s.s.s.'],
-  fist: ['.ssssl.', 'ssslsss', 'sssdddd', 'sssssls', 'sssdddd', 'tssssls', '.tsdddd', '..ssss.'],
-  open: ['...........ls', '.tt.......lsd', '.stt.....lsds', 'ssstt.lllsdsd', 'sssssssssdsd.', '.sssssssdsd..', '..sssssss....'],
-  pinch: ['..lllss...', '.sslssssl.', 'ssssssdsss', 'sssssd..ts', 'ssssdtttt.', '.sdsds....', '..sdsd....'],
-  hang: ['.ssss.', 'slllss', 'slsssst', 'ssssst', 'sdsdst', 'sdsds.', 'sdsds.', '.dsd..']
+  grip: ['.ssss.', 'sllsss', 'slssss', 'ssssss', 'tssssd', '.tsdd.'],
+  fist: ['.ssss.', 'sllsss', 'ttsssd', 'stsssd', 'ssssdd', '.sddd.'],
+  open: ['.........ss', '.tt.....sss', '.ttt..lllss', 'ssslllssss.', 'sssssssss..', '.ssdddd....'],
+  pinch: ['.sss...', 'sllsss.', 'sssssss', 'ssssttt', 'sssdd..', '.sdd...'],
+  hang: ['.sss.', 'sllss', 'slsss', 'sssst', 'sssst', 'sssd.', '.sdd.']
 };
 export function hand(c, x, y, dir, pose, skin) {
   const map = HANDS[pose], w = Math.max(...map.map(r => r.length)), tone = { s: skin, l: mix(skin, '#fff0d8', 0.35), d: mix(skin, '#5c2c30', 0.45), t: mix(skin, '#fff0d8', 0.15) };
