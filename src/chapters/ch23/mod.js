@@ -1,0 +1,576 @@
+// Chapter 23: The World Between the Wars. The chapter's own gameplay.
+//
+// The world data (data/chapters/ch23-between-the-wars.json, made by
+// tools/build_ch23_world.py) puts a "c23" block on each area. This module adds
+// what makes each place play differently:
+//   (ground, walls, weather in world.js, the three new games in games.js)
+//   jazz     New York 1928: hear the boom, work Ford's line, carry records
+//   mexico   1910 to 1940: hear the revolution, paint the mural, survey an ejido
+//   russia   1917 to 1924: the bread line, order the revolution, carry grain
+//   china    1919 to 1934: May Fourth, guard the 1921 meeting, the Long March
+//   crash    the Depression: hard times, steer the budget, raise New Deal beams
+//   posters  the 1930s: hear the strongmen, check the propaganda posters
+// Co-op quests (ejido, meeting, crane): one player holds a spot, the other
+// runs to three targets. With a partner in the same place they split the
+// jobs. Alone, you wedge the spot and run before it slips (src/core/coop.js).
+//
+import { skipButton } from '../../core/testmode.js';
+import { paintArt } from './art.js';
+import { TILE } from '../../core/tiles.js';
+import { txt, burst, floatText } from '../../core/ui.js';
+import { sfx } from '../../core/sfx.js';
+import { rand } from '../../core/util.js';
+import { W, H } from '../../config.js';
+import { playLearn } from '../../minigames/learn.js';
+import { LEARN } from '../../minigames/learn/ch23.js';
+import { playGame, GAMES } from './games.js';
+import { build, parallax } from './world.js';
+import { createMission } from '../../core/coop.js';
+
+const ITEM_NAMES = { records: 'a jazz record', grain: 'a sack of grain' };
+// Each load has one place to go, a counter and a "done" flag.
+const STATION_FOR = { records: 'studio', grain: 'market' };
+const JOBS = {
+  records: { count: 'c23_rec_n', done: 'c23_rec_done', need: 3, color: 0xffd75e, label: 'Records at the studio',
+             finish: ['Radio Host', 'Three fresh records! Come up and tell me about it.'] },
+  grain: { count: 'c23_grain_n', done: 'c23_grain_done', need: 3, color: 0xe8c070, label: 'Grain at the market',
+           finish: ['Peasant Trader', 'Three sacks sold at the market. Come back to the bread line.'] },
+};
+// One trip: a single pickup holds every load the job still needs.
+const MANY = { records: 'jazz records', grain: 'sacks of grain' };
+const loadsLeft = (S, job) => Math.max(1, job.need - (S.state.flags[job.count] || 0));
+function loadName(S, item) {
+  const n = JOBS[item] ? loadsLeft(S, JOBS[item]) : 1;
+  return n > 1 ? `${n} ${MANY[item]}` : ITEM_NAMES[item] || item;
+}
+
+const tx = x => x * TILE + 8;
+const ty = y => y * TILE + 14;
+const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+const flags = S => S.state.flags;
+
+export function boot(scene) { paintArt(scene); }
+
+// ---------------------------------------------------------------- set up
+
+export function create(S) {
+  paintArt(S);   // already painted at boot; this is a cheap safety net
+  const st = S.c23 = { people: [], decor: [], stations: [], coops: [], missions: {} };
+  st.hudBg = S.add.rectangle(2, 17, 10, 13, 0x000000, 0.55).setOrigin(0).setDepth(100).setVisible(false);
+  st.hud = txt(S, 6, 16, '', { color: '#ffd75e' }).setDepth(101);
+  st.goalArrow = S.add.image(0, 0, 'c23_goal').setDepth(102).setVisible(false);
+  const orig = S.refresh.bind(S);
+  S.refresh = () => { orig(); refresh(S); };
+}
+
+function setHud(S, str) {
+  const st = S.c23;
+  st.hud.setText(str || '');
+  st.hudBg.setVisible(!!str).setSize(st.hud.width + 9, 13);
+}
+
+function visible(S, def) {
+  if (def.showIf && !S.ok(def.showIf)) return false;
+  if (def.hideIf && S.ok(def.hideIf)) return false;
+  return true;
+}
+
+function hudText(S) {
+  const f = flags(S);
+  if (f.carrying) return 'Carrying ' + loadName(S, f.carryItem);
+  const co = activeCoop(S);
+  if (co) {
+    const n = gotCount(S, co);
+    const wedge = co.wedge > 0 ? `  (held for ${Math.ceil(co.wedge / 1000)}s more)` : '';
+    return `${cap(co.def.targetName)}s: ${n}/3${wedge}`;
+  }
+  for (const h of HUD) {
+    const need = h[4] || 3;
+    if (f[h[0]] && !f[h[1]] && (f[h[2]] || 0) < need) return `${h[3]}: ${Math.min(need, f[h[2]] || 0)}/${need}`;
+  }
+  return '';
+}
+const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+
+// [shown after, hidden after, counter, label, how many]
+const HUD = [
+  ['c23_ny_met', 'line_played', 'c23_boom', 'Voices heard'],
+  ['c23_rec_job', 'c23_rec_done', 'c23_rec_n', 'Records delivered'],
+  ['c23_mx_met', 'demands_played', 'c23_rev', 'Voices heard'],
+  ['c23_grain_job', 'c23_grain_done', 'c23_grain_n', 'Grain at market'],
+  ['c23_cn_met', 'c23_coop_meeting_done', 'c23_cn', 'Voices heard'],
+  ['c23_cr_met', 'budget_played', 'c23_hard', 'Stories heard'],
+  ['c23_po_met', 'poster_played', 'c23_strong', 'Witnesses heard', 4],
+];
+
+function refresh(S) {
+  const st = S.c23;
+  if (!st || !st.c) return;
+  for (const n of st.people) {
+    const on = visible(S, n.def);
+    if (!on) { n.x = n.y = -999; n.mark.setVisible(false); }
+    else if (n.x === -999) { n.x = n.home.x; n.y = n.home.y; }
+    n.img.setVisible(on).setPosition(Math.round(n.x), Math.round(n.y));
+    if (n.sh) n.sh.setVisible(on).setPosition(Math.round(n.x), Math.round(n.y) - 1);
+  }
+  const f = flags(S);
+  setHud(S, hudText(S));
+  if (st.carryImg) st.carryImg.setVisible(!!f.carrying);
+  pickGoal(S);
+}
+
+// ---------------------------------------------------------------- areas
+
+export function enterArea(S, id) {
+  const st = S.c23;
+  const area = S.area || S.world.areas[id];
+  const c = area.c23;
+  Object.assign(st, { id, c, people: [], decor: [], stations: [], coops: [], carryImg: null, game: null });
+  (st.screen || []).forEach(o => o.destroy());
+  st.screen = [];
+  if (!c) { setHud(S, ''); return; }
+  st.screen = build(S, id, c);
+  const f = flags(S);
+
+  // A load does not travel between times and places.
+  if (f.carrying && f.carryArea !== id) dropLoad(S);
+
+  // Buildings and props. Flat things lie on the ground.
+  for (const [key, x, y, opt] of c.decor || []) {
+    if (opt && opt.flat) continue;   // flat things are painted into the ground (world.js)
+    const img = S.add.image(tx(x) + ((opt && opt.dx) || 0), y * TILE + 16, key).setOrigin(0.5, 1);
+    S.layer.add(img);
+    st.decor.push({ img, key, x, y, opt });
+  }
+
+  // People, made exactly like the ones WorldScene makes from the map.
+  for (const def of c.people || []) {
+    const x = tx(def.at[0]), y = ty(def.at[1]);
+    const img = S.add.image(x, y, S.textures.exists(def.sprite) ? def.sprite : 'healer').setOrigin(0.5, 1);
+    const mark = txt(S, x, y - 34, '!', { ox: 0.5, color: '#ffd75e', title: true });
+    const npc = { def, img, mark, x, y, home: { x, y }, wait: rand(500, 2500), goal: null, t: 0, sh: S.shadow(x, y) };
+    img.setInteractive({ useHandCursor: true }).on('pointerdown', () => { if (S.near(npc, 34)) S.talk(npc); });
+    S.npcs.push(npc);
+    st.people.push(npc);
+    S.layer.add(img);
+    S.topLayer.add(mark);
+  }
+
+  if (c.stations) st.stations = c.stations.map(s => ({ ...s, x: tx(s.at[0]), y: ty(s.at[1]) }));
+  st.coops = (c.coops || []).map(def => makeCoop(S, def));
+
+  // what you carry floats over your head
+  st.carryImg = S.add.image(S.px, S.py - 30, 'c23_' + (f.carryItem || 'records')).setVisible(!!f.carrying);
+  S.topLayer.add(st.carryImg);
+}
+
+// ---------------------------------------------------------------- acts
+
+export function act(S, str) {
+  const st = S.c23, f = flags(S);
+  const [what, arg] = str.split(':');
+  if (what === 'carry') {
+    f.carrying = 1; f.carryItem = arg; f.carryArea = st.id;
+    if (st.carryImg) st.carryImg.setTexture('c23_' + arg).setVisible(true);
+    sfx.play('pickup');
+    floatText(S, S.sx(S.px), S.sy(S.py - 34), 'Picked up ' + loadName(S, arg), '#ffd75e');
+    setHud(S, hudText(S));
+    pickGoal(S);
+  } else if (what === 'game') {
+    S.time.delayedCall(120, () => minigame(S, arg));
+  }
+}
+
+function dropLoad(S) {
+  const f = flags(S);
+  delete f.carrying; delete f.carryItem; delete f.carryArea;
+  if (S.c23.carryImg) S.c23.carryImg.setVisible(false);
+  S.speedMul = 1;
+}
+
+// ---------------------------------------------------------------- the frame
+
+export function update(S, time, dt) {
+  const st = S.c23;
+  if (!st || !st.c) return;
+  depthSort(S);
+  parallax(S);
+  if (st.game && S.overlay !== st.game.root) st.game = null;   // closed some other way
+  if (st.game) return;
+  const f = flags(S);
+  if (st.carryImg && f.carrying) st.carryImg.setPosition(S.snap(S.px), S.snap(S.py - 30 + Math.sin(time / 200)));
+  goalArrow(S, time);
+  if (st.coops.length) coopTick(S, dt);
+  if (S.busy()) return;
+  if (st.stations.length && f.carrying) stations(S);
+}
+
+// ---------------------------------------------------------------- co-op quests
+
+// Each co-op quest: one spot to hold ("hold") and three targets to reach.
+// A target only counts while the spot is held. Held means: you stand on it,
+// or another player in this place stands on it, or (no one to help) you
+// wedged it a moment ago and the wedge has not slipped yet.
+const WEDGE_MS = { ejido: 22000, meeting: 40000, crane: 24000 };
+const HOLD_R = 16, TARGET_R = 14;
+const FINISH = {
+  ejido: 'The ejido is marked out. This land belongs to the village now. Come and see me.',
+  meeting: 'Every delegate is inside, and the warlord agents saw nothing. Come in, quickly.',
+  crane: 'Three beams up and nobody hurt. Good work, crew. Come over here.',
+};
+const ALL = 7;   // three targets, one bit each
+
+function mission(S, id) {
+  const st = S.c23;
+  if (st.missions[id]) return st.missions[id];
+  const m = st.missions[id] = createMission(S, 'c23_' + id, ['hold', 'run']);
+  m.on('got', v => syncGot(S, id, v | 0));
+  m.on('done', v => { if (v) coopDone(S, id, false); });
+  return m;
+}
+
+function makeCoop(S, def) {
+  const f = flags(S);
+  const co = {
+    def, id: def.id,
+    hold: { x: tx(def.hold[0]), y: ty(def.hold[1]) },
+    targets: def.targets.map(t => ({ x: tx(t[0]), y: ty(t[1]) })),
+    wedge: 0, partner: false, warned: 0, t: 0,
+  };
+  co.holdImg = S.add.image(co.hold.x, co.hold.y, 'c23_hold_' + def.id).setOrigin(0.5, 1).setVisible(false);
+  co.ring = S.add.ellipse(co.hold.x, co.hold.y - 2, 26, 11).setStrokeStyle(1, 0xffe6a8, 0.9).setVisible(false);
+  co.ring.zy = -4e7;
+  co.tgtImgs = co.targets.map(t => S.add.image(t.x, t.y, 'c23_tgt_' + def.id).setOrigin(0.5, 1).setVisible(false));
+  S.layer.add([co.ring, co.holdImg, ...co.tgtImgs]);
+  // what the room already knows (a partner may have done some while we were away)
+  const m = mission(S, def.id);
+  const mine = f[gotKey(def.id)] | 0, theirs = m.get('got', 0) | 0;
+  if ((mine | theirs) !== theirs && (f[def.start] || f[def.done])) m.setState('got', mine | theirs);
+  else if (theirs) syncGot(S, def.id, theirs);
+  if (m.get('done', false) && !f[def.done]) S.time.delayedCall(400, () => coopDone(S, def.id, false));
+  return co;
+}
+
+const gotKey = id => `c23_coop_${id}_got`;
+const gotCount = (S, co) => { const g = flags(S)[gotKey(co.id)] | 0; return (g & 1) + (g >> 1 & 1) + (g >> 2 & 1); };
+const coopOn = (S, co) => { const f = flags(S); return !!f[co.def.start] && !f[co.def.done]; };
+function activeCoop(S) {
+  const st = S.c23;
+  return (st && st.coops || []).find(co => coopOn(S, co)) || null;
+}
+
+// The other players standing in this same place, in world pixels.
+function others(S) {
+  const peers = S.peers && S.peers.peers;
+  if (!peers) return [];
+  return Object.values(peers).filter(p => p && p.a === S.c23.id && typeof p.x === 'number');
+}
+
+function syncGot(S, id, v) {
+  const f = flags(S), k = gotKey(id);
+  if (((f[k] | 0) | v) === (f[k] | 0)) return;
+  f[k] = (f[k] | 0) | v;
+  const co = (S.c23.coops || []).find(c => c.id === id);
+  if (co) setHud(S, hudText(S));
+  if ((f[k] & ALL) === ALL) coopDone(S, id, true);
+  else S.save && S.save();
+}
+
+function coopDone(S, id, mine) {
+  const f = flags(S);
+  const def = (S.c23.coops || []).map(c => c.def).find(d => d.id === id) || findCoop(S, id);
+  if (!def || f[def.done]) return;
+  f[gotKey(id)] = ALL;
+  const m = mission(S, id);
+  if (mine) m.setState('done', true);
+  S.apply({ set: [def.done], note: def.note });
+  sfx.play('phase');
+  burst(S, S.sx(S.px), S.sy(S.py - 12), 0xffe6a8, 16, 34);
+  const owner = findOwner(S, def);
+  S.time.delayedCall(600, () => S.dialog.say([{ name: owner, text: FINISH[id] || 'Done. Come and see me.' }]));
+}
+
+function findCoop(S, id) {
+  for (const a of Object.values(S.world.areas)) for (const d of (a.c23 && a.c23.coops) || []) if (d.id === id) return d;
+  return null;
+}
+function findOwner(S, def) {
+  for (const a of Object.values(S.world.areas)) for (const p of (a.c23 && a.c23.people) || []) if (p.id === def.owner) return p.name;
+  return 'Partner';
+}
+
+function coopTick(S, dt) {
+  const st = S.c23, f = flags(S);
+  const me = { x: S.px, y: S.py };
+  for (const co of st.coops) {
+    const on = coopOn(S, co), done = !!f[co.def.done];
+    const g = f[gotKey(co.id)] | 0;
+    co.t += dt;
+    co.holdImg.setVisible(on || done);
+    co.ring.setVisible(on).setAlpha(0.55 + 0.4 * Math.sin(co.t / 160));
+    co.tgtImgs.forEach((img, i) => {
+      const got = done || (g >> i & 1);
+      img.setVisible(on || done).setTexture((got ? 'c23_tgtok_' : 'c23_tgt_') + co.id);
+      img.y = co.targets[i].y - (on && !got ? Math.round(1 + Math.sin(co.t / 200 + i)) : 0);
+    });
+    if (!on || S.busy()) continue;
+    const name = co.def.holdName;
+    // is the spot held?
+    const meOn = dist(me, co.hold) < HOLD_R;
+    const partner = others(S).some(p => dist(p, co.hold) < HOLD_R + 2);
+    if (partner && !co.partner) floatText(S, S.sx(co.hold.x), S.sy(co.hold.y - 30), `Your partner holds ${name}`, '#9be8ff');
+    co.partner = partner;
+    if (meOn && !partner) {
+      if (co.wedge <= 0) {
+        sfx.play('ok');
+        const tip = others(S).length ? `Holding ${name}. Your partner can run!` : `You wedge ${name}. Now run!`;
+        floatText(S, S.sx(co.hold.x), S.sy(co.hold.y - 30), tip, '#ffd75e');
+      }
+      co.wedge = WEDGE_MS[co.id] || 25000;
+    } else if (co.wedge > 0) {
+      const was = co.wedge;
+      co.wedge -= dt;
+      if (Math.ceil(was / 1000) !== Math.ceil(co.wedge / 1000)) setHud(S, hudText(S));
+      if (co.wedge <= 0 && !partner) {
+        sfx.play('bad');
+        floatText(S, S.sx(S.px), S.sy(S.py - 34), `${cap(name)} slipped. Set it again.`, '#ff9b8a');
+      }
+    }
+    const held = partner || co.wedge > 0;
+    co.wedge = partner ? 0 : co.wedge;
+    // reach the targets
+    co.warned = Math.max(0, co.warned - dt);
+    co.targets.forEach((t, i) => {
+      if (g >> i & 1 || dist(me, t) > TARGET_R) return;
+      if (!held) {
+        if (!co.warned) { floatText(S, S.sx(t.x), S.sy(t.y - 28), `Someone has to hold ${name} first`, '#ff9b8a'); co.warned = 2500; }
+        return;
+      }
+      sfx.play('pickup');
+      burst(S, S.sx(t.x), S.sy(t.y - 8), 0xffe6a8, 8, 18);
+      const m = mission(S, co.id);
+      const v = (m.get('got', 0) | 0) | (f[gotKey(co.id)] | 0) | (1 << i);
+      f[gotKey(co.id)] = (f[gotKey(co.id)] | 0) | (1 << i);
+      const n = gotCount(S, co);
+      floatText(S, S.sx(t.x), S.sy(t.y - 28), `${cap(co.def.targetName)} ${n}/3`, '#ffd75e');
+      m.setState('got', v);
+      if ((v & ALL) === ALL) coopDone(S, co.id, true);
+      else { setHud(S, hudText(S)); S.save && S.save(); }
+    });
+  }
+  setHud(S, hudText(S));
+}
+
+// Draw things lower on the screen in front of things higher up, so you can
+// walk behind a tent or a pavilion and in front of it.
+function depthSort(S) {
+  const L = S.layer;
+  if (!L || !L.list) return;
+  const key = o => o === S.ground ? -1e9 : o === S.shadows ? -1e8 : (o.zy ?? o.y);
+  const list = L.list;
+  for (let i = 1; i < list.length; i++) {    // insertion sort: the list is nearly sorted every frame
+    const o = list[i], k = key(o);
+    let j = i - 1;
+    while (j >= 0 && key(list[j]) > k) { list[j + 1] = list[j]; j--; }
+    list[j + 1] = o;
+  }
+}
+
+function stations(S) {
+  const st = S.c23, f = flags(S);
+  const job = JOBS[f.carryItem];
+  if (!job) return;
+  for (const s of st.stations) {
+    if (s.id !== STATION_FOR[f.carryItem] || Math.hypot(s.x - S.px, s.y - S.py) > 24) continue;
+    dropLoad(S);
+    S.apply({ set: [job.done], add: { [job.count]: loadsLeft(S, job) } });
+    sfx.play('phase');
+    burst(S, S.sx(s.x), S.sy(s.y - 8), job.color, 12, 26);
+    floatText(S, S.sx(s.x), S.sy(s.y - 30), `${job.label} (${job.need}/${job.need})`, '#ffd75e');
+    S.time.delayedCall(500, () => S.dialog.say([{ name: job.finish[0], text: job.finish[1] }]));
+    return;
+  }
+}
+
+// ---------------------------------------------------------------- minigames
+
+const OWNERS = { line: 'ford', demands: 'muralist', soviet: 'bolshevik', march: 'veteran', budget: 'mayor', poster: 'reporter' };
+const TITLES = { line: 'The assembly line', demands: 'Paint the mural', soviet: 'A revolution in order', march: 'The Long March', budget: 'Steer a country, 1931', poster: 'Fact or propaganda?' };
+
+function minigame(S, kind) {
+  const st = S.c23;
+  if (!LEARN[kind] && !GAMES[kind]) return;
+  const root = S.panel(TITLES[kind] || 'Test');
+  skipButton(S, root, () => finish(true));
+  // a painted scene inside the panel, above its plain fill and under its title
+  root.addAt(S.add.image(42, 26, 'c23_bg_' + kind).setOrigin(0), 2);
+  const g = { kind, root, over: false };
+  st.game = g;
+  const finish = won => {
+    if (g.over) return;
+    g.over = true;
+    S.time.delayedCall(120, () => {
+      st.game = null;
+      S.closeOverlay();
+      if (won) {
+        S.apply({ set: [kind + '_played'] });
+        S.time.delayedCall(260, () => {
+          const npc = S.npcs.find(n => n.def.id === OWNERS[kind] && S.near(n, 70));
+          if (npc && !S.busy()) S.talk(npc);
+        });
+      } else {
+        S.dialog.say([{ name: 'Not this time', text: 'Talk to them again to have another go.' }]);
+      }
+    });
+  };
+  g.finish = finish;
+  if (GAMES[kind]) playGame(S, root, kind, finish);
+  else playLearn(S, root, LEARN[kind], finish);
+}
+
+// ---------------------------------------------------------------- the gold arrow
+
+// Where each quest step happens: [area, what to point at]. "what" is a
+// person's id (or a list, nearest wins), a special target, or a function of
+// the flags for steps that move around.
+const SEEN_NPC = { germanshop: 'german' };   // a heard key that is not the person's id
+const unseen = list => f => list.filter(k => !f['seen_' + k]).map(k => SEEN_NPC[k] || k);
+const load = (kind, giver) => f => (f.carrying ? 'station' : giver);
+const coop = (id, start, owner) => f => (f[start] ? 'coop:' + id : owner);
+const GOALS = {
+  c23_ny_met: ['jazz', 'host'],
+  'c23_boom>=3': ['jazz', unseen(['jazz', 'flapper', 'painter'])],
+  line_played: ['jazz', 'ford'],
+  c23_rec_job: ['jazz', 'host'],
+  c23_rec_done: ['jazz', load('records', 'jazz')],
+  c23_ny_done: ['jazz', 'host'],
+  c23_mx_met: ['mexico', 'zapatista'],
+  'c23_rev>=3': ['mexico', unseen(['printer', 'soldadera', 'officer'])],
+  demands_played: ['mexico', 'muralist'],
+  c23_coop_ejido_done: ['mexico', coop('ejido', 'c23_ejido_job', 'agrarian')],
+  c23_mx_done: ['mexico', 'zapatista'],
+  c23_ru_met: ['russia', 'queue'],
+  c23_minister_met: ['russia', 'minister'],
+  soviet_played: ['russia', 'bolshevik'],
+  c23_grain_done: ['russia', load('grain', 'nep')],
+  c23_ru_done: ['russia', 'queue'],
+  c23_cn_met: ['china', 'student'],
+  'c23_cn>=3': ['china', unseen(['guard', 'merchant', 'peasant'])],
+  c23_coop_meeting_done: ['china', coop('meeting', 'c23_meet_job', 'li')],
+  march_played: ['china', 'veteran'],
+  c23_cn_done: ['china', 'student'],
+  c23_cr_met: ['crash', 'broker'],
+  'c23_hard>=3': ['crash', unseen(['farmer', 'german', 'grower'])],
+  budget_played: ['crash', 'mayor'],
+  c23_coop_crane_done: ['crash', coop('crane', 'c23_crane_job', 'foreman')],
+  c23_cr_done: ['crash', 'broker'],
+  c23_po_met: ['posters', 'reporter'],
+  'c23_strong>=4': ['posters', unseen(['italian', 'germanshop', 'spanish', 'japanese', 'soviet'])],
+  poster_played: ['posters', 'reporter'],
+  c23_po_done: ['posters', 'reporter'],
+  'shards>=18': [null, 'shard'],
+  never: ['posters', 'gate'],
+};
+
+const stepKey = s => [].concat(s.done)[0];
+
+// The goal line and arrow follow the first unfinished step that happens in
+// the area you are in, else the first unfinished step anywhere.
+function pickGoal(S) {
+  const st = S.c23;
+  const steps = [];
+  for (const q of S.world.quests || []) {
+    if (q.start && !S.ok(q.start)) continue;
+    const step = q.steps.find(x => !S.ok(x.done));
+    if (step) steps.push(step);
+  }
+  const here = steps.find(x => (GOALS[stepKey(x)] || [])[0] === st.id);
+  // shards are everywhere: chase them only when nothing else is left
+  const pick = here || steps.find(x => stepKey(x) !== 'shards>=18' && stepKey(x) !== 'never') || steps[0];
+  if (pick) { st.goal = GOALS[stepKey(pick)] || null; S.goalText = pick.text; }
+  else st.goal = S.state.shards >= S.need ? GOALS.never : GOALS['shards>=18'];
+  if (st.goal === GOALS['shards>=18'] && S.state.shards >= S.need) st.goal = GOALS.never;
+}
+
+// Which exit of area "from" starts the shortest way to area "to".
+function nextExit(S, from, to) {
+  const A = S.world.areas, prev = { [from]: null }, queue = [from];
+  while (queue.length) {
+    const a = queue.shift();
+    if (a === to) break;
+    for (const [ch, e] of Object.entries(A[a].exits || {})) {
+      if (!(e.to in prev)) { prev[e.to] = [a, ch]; queue.push(e.to); }
+    }
+  }
+  if (!(to in prev)) return null;
+  let a = to;
+  while (prev[a] && prev[a][0] !== from) a = prev[a][0];
+  return prev[a] ? prev[a][1] : null;
+}
+
+// The spot to point at, in world pixels: feet (x, y) and how tall it is (h).
+export function goalTarget(S) {
+  const st = S.c23, g = st.goal;
+  if (!g) return null;
+  const f = flags(S);
+  const [area] = g;
+  let what = g[1];
+  if (typeof what === 'function') what = what(f);
+  const me = { x: S.px, y: S.py };
+  const near = list => list.sort((a, b) => dist(a, me) - dist(b, me))[0] || null;
+  if (what === 'shard') {
+    const here = near((S.shards || []).filter(s => !S.state.taken[s.eid] && s.img.active !== false).map(s => ({ x: s.x, y: s.y, h: 14 })));
+    if (here) return here;
+    // none left here: point to the nearest area that still has one
+    const left = Object.entries(S.world.areas).filter(([id, a]) => id !== st.id && a.map.some((row, y) => [...row].some((c, x) => c === '*' && !S.state.taken[`${id}:${x},${y}`])));
+    if (!left.length) return null;
+    const ch = nextExit(S, st.id, left[0][0]), spots = ch && S.exits[ch];
+    return spots && spots.length ? { x: spots[Math.floor(spots.length / 2)].x, y: spots[Math.floor(spots.length / 2)].y, h: 6 } : null;
+  }
+  if (area && area !== st.id) {
+    const ch = nextExit(S, st.id, area), spots = ch && S.exits[ch];
+    if (!spots || !spots.length) return null;
+    const e = spots[Math.floor(spots.length / 2)];
+    return { x: e.x, y: e.y, h: 6 };
+  }
+  if (what === 'station') {
+    const open = st.stations.filter(s => s.id === STATION_FOR[f.carryItem]);
+    return near(open.map(s => ({ x: s.x, y: s.y, h: 18 })));
+  }
+  if (what === 'gate') return S.gate ? { x: S.gate.x, y: S.gate.y, h: 40 } : null;
+  if (typeof what === 'string' && what.startsWith('coop:')) {
+    const co = st.coops.find(c => c.id === what.slice(5));
+    if (!co) return null;
+    const held = co.partner || co.wedge > 0;
+    const g = f[gotKey(co.id)] | 0;
+    if (!held || dist(me, co.hold) < HOLD_R) {
+      if (!held) return { x: co.hold.x, y: co.hold.y, h: 22 };
+    }
+    return near(co.targets.filter((t, i) => !(g >> i & 1)).map(t => ({ x: t.x, y: t.y, h: 18 })));
+  }
+  const names = [].concat(what);
+  return near(S.npcs.filter(n => names.includes(n.def.id) && n.img.visible && n.x > -900).map(n => ({ x: n.x, y: n.y, h: 34 })));
+}
+
+function goalArrow(S, time) {
+  const st = S.c23, a = st.goalArrow;
+  if (!a) return;
+  const t = S.busy() ? null : goalTarget(S);
+  if (!t || Math.hypot(t.x - S.px, t.y - S.py) < 22) { a.setVisible(false); return; }
+  const Z = S.Z, m = 12, top = 34, bot = H - 26;
+  const px = (S.px - S.camX) * Z, py = (S.py - 12 - S.camY) * Z;
+  const sx = (t.x - S.camX) * Z, sy = (t.y - t.h - 10 - S.camY) * Z;
+  if (sx > m && sx < W - m && sy > top && sy < bot) {
+    a.setPosition(Math.round(sx), Math.round(sy - 3 + 3 * Math.sin(time / 170))).setRotation(Math.PI / 2);
+  } else {
+    const ang = Math.atan2(sy - py, sx - px), dx = Math.cos(ang), dy = Math.sin(ang);
+    let k = Infinity;
+    if (dx > 0.001) k = Math.min(k, (W - m - px) / dx);
+    if (dx < -0.001) k = Math.min(k, (m - px) / dx);
+    if (dy > 0.001) k = Math.min(k, (bot - py) / dy);
+    if (dy < -0.001) k = Math.min(k, (top - py) / dy);
+    k = Math.max(0, k - 2 - 2 * Math.sin(time / 150));
+    a.setPosition(Math.round(px + dx * k), Math.round(py + dy * k)).setRotation(ang);
+  }
+  a.setVisible(true);
+}
