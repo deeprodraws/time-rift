@@ -1,0 +1,8854 @@
+{
+ "id": "ch27-latin-america",
+ "title": "Chapter 27: Latin America: Revolution and Reaction into the Twenty-First Century",
+ "boss": {
+  "name": "The Iron General",
+  "hp": 2400,
+  "sprite": "c27_general",
+  "bullets": {
+   "rain": "c27_b_leaflet",
+   "side": "c27_b_static",
+   "aimed": "c27_b_shot",
+   "fan": "c27_b_medal"
+  }
+ },
+ "storyMusic": "story",
+ "vocab": [
+  {
+   "term": "PRI",
+   "definition": "Party that ruled Mexico from the 1940s until the 2000 election"
+  },
+  {
+   "term": "Zapatistas",
+   "definition": "Chiapas rebels of 1994 named for Emiliano Zapata"
+  },
+  {
+   "term": "Vicente Fox",
+   "definition": "PAN leader elected president of Mexico in 2000"
+  },
+  {
+   "term": "NAFTA",
+   "definition": "Trade agreement that tied Mexico closer to the United States"
+  },
+  {
+   "term": "Juan José Arévalo",
+   "definition": "Guatemalan president from 1944 who pursued spiritual socialism"
+  },
+  {
+   "term": "Jacobo Arbenz",
+   "definition": "Guatemalan president whose land reform threatened United Fruit"
+  },
+  {
+   "term": "United Fruit Company",
+   "definition": "Largest and most important foreign company in Guatemala"
+  },
+  {
+   "term": "Banana republics",
+   "definition": "Governments seen as corrupt or serving foreign interests"
+  },
+  {
+   "term": "Fulgencio Batista",
+   "definition": "Cuban dictator overthrown by revolution in 1959"
+  },
+  {
+   "term": "Fidel Castro",
+   "definition": "Lawyer who led the revolution that made Cuba socialist"
+  },
+  {
+   "term": "Che Guevara",
+   "definition": "Argentine revolutionary who fought with Castro and died in Bolivia"
+  },
+  {
+   "term": "Barbudos",
+   "definition": "The bearded rebels of the Cuban Revolution"
+  },
+  {
+   "term": "Salvador Allende",
+   "definition": "Socialist president of Chile overthrown by the military in 1973"
+  },
+  {
+   "term": "Augusto Pinochet",
+   "definition": "General who ruled Chile with harsh repression until 1990"
+  },
+  {
+   "term": "Popular Unity",
+   "definition": "Allende's movement, with the cry A people united will never be defeated"
+  },
+  {
+   "term": "Dirty war",
+   "definition": "Military campaign of torture, arrests and disappearances"
+  },
+  {
+   "term": "Liberation theology",
+   "definition": "Catholic thought joining faith with socialist ideas to help the poor"
+  },
+  {
+   "term": "Oscar Romero",
+   "definition": "Salvadoran archbishop killed in 1980 for urging social reform"
+  },
+  {
+   "term": "Good Neighbor Policy",
+   "definition": "U.S. promise to deal more fairly and stop direct interventions"
+  },
+  {
+   "term": "Alliance for Progress",
+   "definition": "U.S. aid program from 1961 meant to head off revolution"
+  },
+  {
+   "term": "Juan Perón",
+   "definition": "Argentine populist leader backed by urban workers"
+  },
+  {
+   "term": "Getúlio Vargas",
+   "definition": "Brazilian leader whose state took over the petroleum industry"
+  },
+  {
+   "term": "Favelas",
+   "definition": "Brazilian shantytowns that grew as people moved to the cities"
+  },
+  {
+   "term": "Lula",
+   "definition": "Workers Party leader elected president of Brazil in 2002"
+  },
+  {
+   "term": "Magical realism",
+   "definition": "Writing that mixed the real and the fantastic"
+  },
+  {
+   "term": "Lithography",
+   "definition": "Cheap color printing process used for revolutionary posters"
+  },
+  {
+   "term": "Dilma Rousseff",
+   "definition": "Brazil's first female president"
+  },
+  {
+   "term": "Pablo Neruda",
+   "definition": "Chilean poet who wrote the poem The United Fruit Co."
+  }
+ ],
+ "timeline": [
+  {
+   "event": "Arévalo elected in Guatemala",
+   "year": 1944
+  },
+  {
+   "event": "Bolivian revolution",
+   "year": 1952
+  },
+  {
+   "event": "Invasion ends Arbenz reforms",
+   "year": 1954
+  },
+  {
+   "event": "Rebels land in Cuba",
+   "year": 1956
+  },
+  {
+   "event": "Batista falls",
+   "year": 1959
+  },
+  {
+   "event": "Cuban missile crisis",
+   "year": 1962
+  },
+  {
+   "event": "Military takes over Brazil",
+   "year": 1964
+  },
+  {
+   "event": "Allende elected in Chile",
+   "year": 1970
+  },
+  {
+   "event": "Military coup in Chile",
+   "year": 1973
+  },
+  {
+   "event": "Archbishop Romero killed",
+   "year": 1980
+  },
+  {
+   "event": "Malvinas War",
+   "year": 1982
+  },
+  {
+   "event": "Zapatista uprising",
+   "year": 1994
+  },
+  {
+   "event": "PRI loses the presidency",
+   "year": 2000
+  },
+  {
+   "event": "Lula elected in Brazil",
+   "year": 2002
+  }
+ ],
+ "regions": [
+  {
+   "term": "Zapatistas",
+   "region": "Mexico"
+  },
+  {
+   "term": "PRI",
+   "region": "Mexico"
+  },
+  {
+   "term": "Vicente Fox",
+   "region": "Mexico"
+  },
+  {
+   "term": "United Fruit Company",
+   "region": "Guatemala"
+  },
+  {
+   "term": "Jacobo Arbenz",
+   "region": "Guatemala"
+  },
+  {
+   "term": "Barbudos",
+   "region": "Cuba"
+  },
+  {
+   "term": "Fulgencio Batista",
+   "region": "Cuba"
+  },
+  {
+   "term": "Popular Unity",
+   "region": "Chile"
+  },
+  {
+   "term": "Augusto Pinochet",
+   "region": "Chile"
+  },
+  {
+   "term": "Favelas",
+   "region": "Brazil"
+  },
+  {
+   "term": "Lula",
+   "region": "Brazil"
+  },
+  {
+   "term": "Samba",
+   "region": "Brazil"
+  },
+  {
+   "term": "Tango",
+   "region": "Argentina"
+  },
+  {
+   "term": "Juan Perón",
+   "region": "Argentina"
+  },
+  {
+   "term": "Malvinas War",
+   "region": "Argentina"
+  }
+ ],
+ "causeEffect": [
+  {
+   "cause": "Guatemala lived on coffee and banana exports",
+   "effect": "Its economy rose and fell with world prices"
+  },
+  {
+   "cause": "Arbenz moved to take unused estate land",
+   "effect": "United Fruit and the U.S. turned against him"
+  },
+  {
+   "cause": "A CIA-helped force invaded Guatemala in 1954",
+   "effect": "The land reform was turned back"
+  },
+  {
+   "cause": "Batista returned as a dictator in 1952",
+   "effect": "Opposition grew, including Fidel Castro"
+  },
+  {
+   "cause": "Cuba broke with the United States",
+   "effect": "Cuba came to depend on Soviet aid"
+  },
+  {
+   "cause": "Allende pushed land and factory reforms",
+   "effect": "Conservative and middle-class Chileans grew alarmed"
+  },
+  {
+   "cause": "The military seized power in Chile in 1973",
+   "effect": "Almost two decades of repression followed"
+  },
+  {
+   "cause": "Corruption and repression weakened the PRI",
+   "effect": "An opposition candidate won Mexico's presidency"
+  },
+  {
+   "cause": "People moved from the countryside to cities",
+   "effect": "Shantytowns like the favelas spread"
+  },
+  {
+   "cause": "Murals were costly and slow to make",
+   "effect": "Revolutionaries turned to cheap printed posters"
+  },
+  {
+   "cause": "Argentina's generals lost the war with Britain",
+   "effect": "The military regime was discredited"
+  }
+ ],
+ "cutscenes": {
+  "intro": [
+   {
+    "anim": "ch27/radio",
+    "title": "Revolution and Reaction",
+    "sub": "Latin America, 1950s to 2000s",
+    "lines": [
+     {
+      "text": "Every morning in 1973, Chileans turned on the radio to hear whether the coup had come in the night."
+     },
+     {
+      "text": "Across Latin America, people argued over the road ahead: reform, revolution or order."
+     }
+    ]
+   },
+   {
+    "anim": "ch27/sierra",
+    "title": "Into the hills",
+    "sub": "Cuba, 1956 to 1959",
+    "cut": "wipe",
+    "lines": [
+     {
+      "text": "Some chose revolution. A few bearded rebels in the Cuban hills would bring down a dictator."
+     }
+    ]
+   },
+   {
+    "anim": "ch27/mural",
+    "title": "A blank wall",
+    "sub": "Mexico City",
+    "cut": "wipe",
+    "lines": [
+     {
+      "text": "In a Mexico City plaza, a muralist waits in front of a bare wall."
+     },
+     {
+      "text": "A rift tears open over the scaffold, and the heroes tumble down among the paint pots."
+     }
+    ]
+   }
+  ],
+  "outro": [
+   {
+    "anim": "ch27/plaza",
+    "title": "The finished wall",
+    "sub": "Despair and hope",
+    "lines": [
+     {
+      "text": "Reform, revolution, dictatorship and new democracies. Latin America tried them all."
+     },
+     {
+      "text": "Its music, books and murals carried that struggle to the whole world."
+     }
+    ]
+   },
+   {
+    "anim": "ch27/rift",
+    "lines": [
+     {
+      "text": "The rift closes over the painted plaza. The search for a fairer road goes on."
+     }
+    ]
+   }
+  ]
+ },
+ "world": {
+  "name": "Latin America",
+  "start": "plaza",
+  "shardsNeeded": 18,
+  "zoom": 1.5,
+  "music": "americas",
+  "gateAt": "the top left corner of the Mexico City plaza",
+  "module": "chapters/ch27/mod.js",
+  "intro": "Find 18 time shards to open the rift. Start with the muralist by the big blank wall. Follow the gold arrow. Press J for your journal.",
+  "quests": [
+   {
+    "id": "mexico",
+    "title": "A Blank Wall",
+    "steps": [
+     {
+      "text": "Meet the muralist",
+      "done": "c27_mur_met"
+     },
+     {
+      "text": "Hear 3 voices of Mexico",
+      "done": "c27_voices>=3"
+     },
+     {
+      "text": "Return to the muralist",
+      "done": "c27_paint_job"
+     },
+     {
+      "text": "Carry paint to the scaffold",
+      "done": "c27_paint_done"
+     },
+     {
+      "text": "Report to the muralist",
+      "done": "c27_plaza_done"
+     }
+    ]
+   },
+   {
+    "id": "guate",
+    "title": "Land and Bananas",
+    "steps": [
+     {
+      "text": "Meet President Arbenz",
+      "done": "c27_gt_met"
+     },
+     {
+      "text": "Run the coffee stall",
+      "done": "market_played"
+     },
+     {
+      "text": "Stake out the unused land",
+      "done": "c27_stake_done"
+     },
+     {
+      "text": "Decide the reform with Arbenz",
+      "done": "reform_played"
+     },
+     {
+      "text": "Report to Arbenz",
+      "done": "c27_coast_done"
+     }
+    ],
+    "start": "c27_plaza_done"
+   },
+   {
+    "id": "cuba",
+    "title": "The Bearded Ones",
+    "steps": [
+     {
+      "text": "Meet Fidel Castro",
+      "done": "c27_cu_met"
+     },
+     {
+      "text": "Order the rebels' story",
+      "done": "barbudos_played"
+     },
+     {
+      "text": "Co-op: print and paste posters",
+      "done": "c27_poster_done"
+     },
+     {
+      "text": "Co-op: open the country school",
+      "done": "c27_class_done"
+     },
+     {
+      "text": "Report to Castro",
+      "done": "c27_cuba_done"
+     }
+    ],
+    "start": "c27_coast_done"
+   },
+   {
+    "id": "chile",
+    "title": "September 11, 1973",
+    "steps": [
+     {
+      "text": "Meet President Allende",
+      "done": "c27_cl_met"
+     },
+     {
+      "text": "Hear 3 Chileans",
+      "done": "c27_fear>=3"
+     },
+     {
+      "text": "Listen to the morning radio",
+      "done": "radio_played"
+     },
+     {
+      "text": "Steer the swing with the priest",
+      "done": "pendulum_played"
+     },
+     {
+      "text": "Hear what followed",
+      "done": "c27_chile_done"
+     }
+    ],
+    "start": "c27_cuba_done"
+   },
+   {
+    "id": "rio",
+    "title": "Water Up the Hill",
+    "steps": [
+     {
+      "text": "Meet the organizer",
+      "done": "c27_rio_met"
+     },
+     {
+      "text": "Co-op: pipe water up the hill",
+      "done": "c27_water_done"
+     },
+     {
+      "text": "Return to the organizer",
+      "done": "c27_water_rep"
+     },
+     {
+      "text": "Play the drums",
+      "done": "culture_played"
+     },
+     {
+      "text": "Talk to the organizer",
+      "done": "c27_rio_done"
+     }
+    ],
+    "start": "c27_chile_done"
+   },
+   {
+    "id": "finale",
+    "title": "The Finished Wall",
+    "steps": [
+     {
+      "text": "Paint the mural",
+      "done": "mural_played"
+     },
+     {
+      "text": "Talk to the muralist",
+      "done": "c27_final"
+     }
+    ],
+    "start": "c27_rio_done"
+   },
+   {
+    "id": "rift",
+    "title": "Revolution and Reaction",
+    "steps": [
+     {
+      "text": "Collect 18 time shards",
+      "done": "shards>=18"
+     },
+     {
+      "text": "Enter the rift in the plaza",
+      "done": "never"
+     }
+    ],
+    "start": "c27_mur_met"
+   }
+  ],
+  "areas": {
+   "plaza": {
+    "name": "Mexico City, 2000",
+    "sub": "A plaza of murals and markets",
+    "scrolls": [
+     "From 1945 many Latin American countries tied themselves closer to the world capitalist economy, which left them open to swings in world finance.",
+     "Mexico grew rich on oil in the 1970s. Poor planning, corruption and foreign debt brought trouble again by the 1980s.",
+     "By 2012 Mexico City had more than 20 million people. Latin America was the most urbanized part of the developing world."
+    ],
+    "exits": {
+     "p": {
+      "to": "coast",
+      "at": "e",
+      "travel": "South through the jungle to the Caribbean...\n\nGuatemala, 1953.",
+      "if": [
+       "c27_plaza_done"
+      ],
+      "locked": "The muralist still needs your help."
+     },
+     "q": {
+      "to": "cuba",
+      "at": "e",
+      "travel": "Across the sea to an island...\n\nCuba, 1959.",
+      "if": [
+       "c27_coast_done"
+      ],
+      "locked": "Guatemala first. The road west."
+     },
+     "u": {
+      "to": "santiago",
+      "at": "e",
+      "travel": "Far south, past the Andes...\n\nSantiago, Chile, 1973.",
+      "if": [
+       "c27_cuba_done"
+      ],
+      "locked": "Cuba first. The road north."
+     },
+     "x": {
+      "to": "favela",
+      "at": "e",
+      "travel": "To the hills above a great city...\n\nRio de Janeiro, the 2000s.",
+      "if": [
+       "c27_chile_done"
+      ],
+      "locked": "Chile first. The road east."
+     }
+    },
+    "map": [
+     "XXXXXXXXXXXXXXXXXXXXXqqXXXXXXXXXXXXXXXXXXXXX",
+     "X....................,,....................X",
+     "X.X..===============.,,..................*.X",
+     "X....==XXXXXXXXXXX==.,,.X:.............X:..X",
+     "X...G==XXXXXXXXXXX==.,,.....XXXXXXXXX......X",
+     "X....==XXXXXXXXXXX==.,,.....XXXXXXXXX======X",
+     "X..X.==XXXXXXXXXXX==.,,.............=XXXXX=X",
+     "X....======sss======.,,...XXXXX.....=XXXXX=X",
+     "X..................=====............=XXXXX=X",
+     "X..:::::...........=XXX=............=XXXXX=X",
+     "X..:::::.........X.=XXX=..X...........sss..X",
+     "X..:::::...XXXX:.....,,......XX............X",
+     "X.X................X.,,.X...........X......X",
+     "p,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,u",
+     "p,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,u",
+     "X....................,,.......X:...........X",
+     "X.......XXX........X.,,.XXX......XXX.....X.X",
+     "X...X................@,.........X..::::::..X",
+     "X..........XX........,,............::::::..X",
+     "X....................,,............::::::..X",
+     "X.X:.................,,.....X:..........X..X",
+     "X....XXX...XXX..XXX..,,.XXX...XXX...XXX....X",
+     "XXXX.XXX...XXX..XXX..,,.XXX...XXX...XXX.XXXX",
+     "X_____X_____X_____X______X_____X_____X_____X",
+     "X__________________________________________X",
+     "X_*______________________________________*_X",
+     "X....................,,....................X",
+     "XXXXXXXXXXXXXXXXXXXXXxxXXXXXXXXXXXXXXXXXXXXX"
+    ],
+    "c27": {
+     "walls": [
+      [
+       "stucco",
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       2,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       3,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       4,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       5,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       6,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       7,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       8,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       9,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       10,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       11,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       12,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       13,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       14,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       15,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       16,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       17,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       18,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       19,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       20,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       23,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       24,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       25,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       26,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       27,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       28,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       29,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       30,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       31,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       32,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       33,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       34,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       35,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       36,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       37,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       38,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       39,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       40,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       42,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       1,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       2,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       2,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       3,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       3,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       4,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       4,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       5,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       5,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       6,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       6,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       7,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       7,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       8,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       8,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       9,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       9,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       10,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       10,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       11,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       11,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       12,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       12,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       15,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       15,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       16,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       16,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       17,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       17,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       18,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       18,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       19,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       19,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       20,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       20,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       21,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       21,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       22,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       22,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       23,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       23,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       24,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       24,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       25,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       25,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       26,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       26,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       1,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       2,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       3,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       4,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       5,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       6,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       7,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       8,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       9,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       10,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       11,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       12,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       13,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       14,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       15,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       16,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       17,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       18,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       19,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       20,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       23,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       24,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       25,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       26,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       27,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       28,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       29,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       30,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       31,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       32,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       33,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       34,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       35,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       36,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       37,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       38,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       39,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       40,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       42,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       27,
+       1,
+       1
+      ]
+     ],
+     "decor": [
+      [
+       "c27_palace",
+       12,
+       6
+      ],
+      [
+       "c27_mural_blank",
+       32,
+       5,
+       {
+        "if": [
+         "!mural_played"
+        ]
+       }
+      ],
+      [
+       "c27_mural",
+       32,
+       5,
+       {
+        "if": [
+         "mural_played"
+        ]
+       }
+      ],
+      [
+       "c27_scaffold",
+       29,
+       7,
+       {
+        "if": [
+         "!mural_played"
+        ]
+       }
+      ],
+      [
+       "c27_fountain",
+       21,
+       10
+      ],
+      [
+       "c27_church",
+       39,
+       9
+      ],
+      [
+       "c27_stall",
+       6,
+       22
+      ],
+      [
+       "c27_stall2",
+       12,
+       22
+      ],
+      [
+       "c27_coffeestall",
+       31,
+       22
+      ],
+      [
+       "c27_stall",
+       37,
+       22
+      ],
+      [
+       "c27_jacaranda",
+       4,
+       17
+      ],
+      [
+       "c27_jacaranda",
+       17,
+       10
+      ],
+      [
+       "c27_jacaranda",
+       26,
+       10
+      ],
+      [
+       "c27_jacaranda",
+       40,
+       20
+      ],
+      [
+       "c27_lamp",
+       19,
+       12
+      ],
+      [
+       "c27_lamp",
+       24,
+       12
+      ],
+      [
+       "c27_lamp",
+       19,
+       16
+      ],
+      [
+       "c27_lamp",
+       24,
+       16
+      ],
+      [
+       "c27_bench",
+       9,
+       16
+      ],
+      [
+       "c27_bench",
+       34,
+       16
+      ],
+      [
+       "c27_agave",
+       3,
+       6
+      ],
+      [
+       "c27_agave",
+       41,
+       16
+      ],
+      [
+       "c27_agave",
+       24,
+       3
+      ],
+      [
+       "c27_agave",
+       39,
+       3
+      ],
+      [
+       "c27_agave",
+       2,
+       20
+      ],
+      [
+       "c27_agave",
+       28,
+       20
+      ],
+      [
+       "c27_agave",
+       14,
+       11
+      ],
+      [
+       "c27_agave",
+       30,
+       15
+      ],
+      [
+       "c27_jacaranda",
+       2,
+       12
+      ],
+      [
+       "c27_jacaranda",
+       32,
+       17
+      ],
+      [
+       "c27_jacaranda",
+       2,
+       2
+      ],
+      [
+       "c27_stall2",
+       17,
+       22
+      ],
+      [
+       "c27_stall",
+       25,
+       22
+      ],
+      [
+       "c27_crates",
+       2,
+       22
+      ],
+      [
+       "c27_crates",
+       41,
+       22
+      ],
+      [
+       "c27_crates",
+       27,
+       7
+      ],
+      [
+       "c27_bench",
+       12,
+       11
+      ],
+      [
+       "c27_bench",
+       25,
+       16
+      ],
+      [
+       "c27_marigolds",
+       14,
+       18,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c27_marigolds",
+       30,
+       18,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c27_marigolds",
+       8,
+       12,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c27_petals",
+       5,
+       18,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c27_petals",
+       18,
+       11,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c27_petals",
+       27,
+       11,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c27_petals",
+       39,
+       21,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c27_tiles",
+       21,
+       20,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c27_tiles",
+       10,
+       14,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c27_tiles",
+       33,
+       14,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c27_splat",
+       31,
+       8,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c27_splat",
+       34,
+       7,
+       {
+        "flat": true
+       }
+      ]
+     ],
+     "moving": [
+      [
+       "idle",
+       6,
+       23,
+       [
+        "c27_student"
+       ]
+      ],
+      [
+       "idle",
+       12,
+       23,
+       [
+        "c27_lady"
+       ]
+      ],
+      [
+       "idle",
+       18,
+       23,
+       [
+        "c27_reader"
+       ]
+      ],
+      [
+       "idle",
+       25,
+       23,
+       [
+        "c27_coffee_woman"
+       ]
+      ],
+      [
+       "idle",
+       31,
+       23,
+       [
+        "c27_teacher"
+       ]
+      ],
+      [
+       "idle",
+       37,
+       23,
+       [
+        "c27_market"
+       ]
+      ],
+      [
+       "idle",
+       11,
+       18,
+       [
+        "c27_obrero"
+       ]
+      ],
+      [
+       "idle",
+       12,
+       18,
+       [
+        "c27_family"
+       ]
+      ],
+      [
+       "idle",
+       29,
+       11,
+       [
+        "c27_teacher"
+       ]
+      ],
+      [
+       "idle",
+       30,
+       11,
+       [
+        "c27_weaver"
+       ]
+      ],
+      [
+       "idle",
+       36,
+       12,
+       [
+        "c27_lady"
+       ]
+      ],
+      [
+       "crowd",
+       2,
+       14,
+       [
+        "c27_student",
+        18
+       ]
+      ],
+      [
+       "crowd",
+       41,
+       13,
+       [
+        "c27_reader",
+        25
+       ]
+      ],
+      [
+       "crowd",
+       24,
+       20,
+       [
+        "c27_coffee_woman",
+        37
+       ]
+      ],
+      [
+       "fountain",
+       21,
+       9
+      ],
+      [
+       "flag",
+       12,
+       2
+      ],
+      [
+       "petals",
+       17,
+       9
+      ],
+      [
+       "petals",
+       26,
+       9
+      ],
+      [
+       "crowd",
+       2,
+       24,
+       [
+        "c27_painter",
+        15
+       ]
+      ],
+      [
+       "crowd",
+       41,
+       25,
+       [
+        "c27_voter",
+        27
+       ]
+      ]
+     ],
+     "stations": [
+      {
+       "at": [
+        29,
+        8
+       ],
+       "name": "the scaffold",
+       "id": "scaffold"
+      }
+     ],
+     "coop": [],
+     "people": [
+      {
+       "name": "Muralist",
+       "sprite": "c27_muralist",
+       "talk": [
+        {
+         "lines": [
+          "Welcome to Mexico City, the year 2000. After the 1910 revolution, painters covered public walls with huge murals.",
+          "Murals are grand, but costly and slow. Mine is still blank. First, listen to this city."
+         ],
+         "if": [
+          "!c27_mur_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c27_mur_met"
+          ],
+          "note": "After the Mexican Revolution of 1910, artists used public murals to carry political ideas to everyone. Murals were grand, but costly and slow to make."
+         }
+        },
+        {
+         "lines": [
+          "Now you have heard Mexico. Fetch my paint pots from the vendor in the market."
+         ],
+         "if": [
+          "c27_voices>=3",
+          "!c27_paint_job"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c27_paint_job"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "Paint on the scaffold. Now go and see the rest of Latin America, then come back and tell my wall what you saw.",
+          "Take this. It fell out of the sky into my brushes."
+         ],
+         "if": [
+          "c27_paint_done",
+          "!c27_plaza_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c27_plaza_done"
+          ],
+          "note": "From the 1940s until 2000 the PRI controlled Mexico. Students killed in 1968, the Zapatista rising of 1994 and charges of corruption slowly broke its hold.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "You have walked through five places and fifty years. Now paint what each movement stood for."
+         ],
+         "if": [
+          "c27_rio_done",
+          "!mural_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:mural"
+         }
+        },
+        {
+         "lines": [
+          "There it is. Reform, revolution, fear and new voices, all on one wall.",
+          "One last stone from the sky. The rift is calling you, in the corner of the plaza."
+         ],
+         "if": [
+          "mural_played",
+          "!c27_final"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c27_final"
+          ],
+          "note": "Latin America kept searching for a path between reform and order, using Catholic, Marxist and capitalist ideas. By the 1990s democratic government had spread across the region.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "Hear three voices: the party official, the woman from 1968 and the visitor from Chiapas."
+         ],
+         "if": [
+          "c27_mur_met"
+         ]
+        },
+        {
+         "lines": [
+          "The paint vendor is in the market, south of the fountain."
+         ],
+         "if": [
+          "c27_paint_job",
+          "!c27_paint_done"
+         ]
+        },
+        {
+         "lines": [
+          "The west road leads to Guatemala. Come back when you have seen it all."
+         ],
+         "if": [
+          "c27_plaza_done",
+          "!c27_rio_done"
+         ]
+        },
+        {
+         "lines": [
+          "A wall that speaks to everyone. That is what public art is for."
+         ]
+        }
+       ],
+       "id": "muralist",
+       "at": [
+        32,
+        8
+       ]
+      },
+      {
+       "name": "Party Official",
+       "sprite": "c27_pri",
+       "talk": [
+        {
+         "lines": [
+          "Our party, the PRI, has run Mexico since the 1940s. Labor, peasants, soldiers and the middle class all sit inside it.",
+          "Stability, my friend. Although some say little is left of the revolution."
+         ],
+         "if": [
+          "c27_mur_met",
+          "!seen_pri"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_pri"
+          ],
+          "add": {
+           "c27_voices": 1
+          },
+          "note": "The PRI, the Party of the Institutionalized Revolution, brought labor, peasant, military and middle-class groups inside one party and controlled Mexican politics for decades."
+         }
+        },
+        {
+         "lines": [
+          "Corruption? Nonsense. Well, perhaps a little. Oil money helped in the 1970s, but debt came in the 1980s."
+         ]
+        }
+       ],
+       "id": "pri",
+       "at": [
+        12,
+        8
+       ]
+      },
+      {
+       "name": "Woman from 1968",
+       "sprite": "c27_student",
+       "talk": [
+        {
+         "lines": [
+          "In 1968 I was a student. We protested, and the government answered with guns. Many of my friends were killed.",
+          "A one-party state can keep order. It can also crush the people asking questions."
+         ],
+         "if": [
+          "c27_mur_met",
+          "!seen_student"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_student"
+          ],
+          "add": {
+           "c27_voices": 1
+          },
+          "note": "In 1968 Mexico's one-party government brutally killed student protesters. It showed how far the PRI would go to keep political stability."
+         }
+        },
+        {
+         "lines": [
+          "We remember them every year."
+         ]
+        }
+       ],
+       "id": "student",
+       "at": [
+        5,
+        11
+       ]
+      },
+      {
+       "name": "Visitor from Chiapas",
+       "sprite": "c27_zapatista",
+       "talk": [
+        {
+         "lines": [
+          "I come from Chiapas, in the south. Our land is rich, but our people are among the poorest in Mexico.",
+          "On January 1, 1994, the day NAFTA began, we rose up. We call ourselves Zapatistas, after Emiliano Zapata."
+         ],
+         "if": [
+          "c27_mur_met",
+          "!seen_zapatista"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_zapatista"
+          ],
+          "add": {
+           "c27_voices": 1
+          },
+          "note": "In 1994 the Zapatistas, a guerrilla movement of mostly Indian people in Chiapas, rose against the government. The state answered with repression and negotiation."
+         }
+        },
+        {
+         "lines": [
+          "Zapata led the peasants in 1910. Land and justice are still the questions."
+         ]
+        }
+       ],
+       "id": "zapatista",
+       "at": [
+        38,
+        15
+       ]
+      },
+      {
+       "name": "Paint Vendor",
+       "sprite": "c27_vendor",
+       "talk": [
+        {
+         "lines": [
+          "Paint pots, bright as the market. The scaffold is by the big wall, north east."
+         ],
+         "if": [
+          "c27_paint_job",
+          "!c27_paint_done",
+          "!carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:paint"
+         }
+        },
+        {
+         "lines": [
+          "Get those where they belong first."
+         ],
+         "if": [
+          "carrying"
+         ]
+        },
+        {
+         "lines": [
+          "Marigold, terracotta, cobalt. Every color in Mexico."
+         ]
+        }
+       ],
+       "id": "vendor",
+       "at": [
+        9,
+        20
+       ]
+      },
+      {
+       "name": "Voter, July 2000",
+       "sprite": "c27_voter",
+       "talk": [
+        {
+         "lines": [
+          "We did it! Vicente Fox of the PAN has won. For the first time in over 70 years the PRI has lost the presidency.",
+          "He promised to clean up corruption."
+         ],
+         "if": [
+          "!c27_voter_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c27_voter_met"
+          ],
+          "note": "In the 2000 election Vicente Fox of the conservative National Action Party (PAN) won, ending the PRI's monopoly. He promised to fight corruption."
+         }
+        },
+        {
+         "lines": [
+          "NAFTA tied us closer to the United States. Trade grew, but so did the gap between rich and poor."
+         ]
+        }
+       ],
+       "id": "voter",
+       "at": [
+        27,
+        18
+       ]
+      },
+      {
+       "name": "Young Painter",
+       "sprite": "c27_painter",
+       "talk": [
+        {
+         "lines": [
+          "Posters are cheap and quick, murals are slow and grand. Test me on the words of this story."
+         ],
+         "if": [
+          "c27_mur_met",
+          "!c27_q1"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "vocab",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Bravo! Have a glowing chip of paint."
+           ],
+           "do": {
+            "set": [
+             "c27_q1"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Not quite. Ask me again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "One day I will paint a whole wall."
+         ]
+        }
+       ],
+       "id": "painter",
+       "at": [
+        16,
+        19
+       ]
+      }
+     ]
+    },
+    "clouds": false
+   },
+   "coast": {
+    "name": "Guatemala, 1953",
+    "sub": "Banana country and a bold reform",
+    "ambient": "dust",
+    "scrolls": [
+     "In 1951 Arbenz announced plans to improve or nationalize the transport network, the hydroelectric system and other parts of the economy.",
+     "Political life after 1954 was run by a coalition of coffee planters, foreign companies and the army.",
+     "Guatemala's failed reform was a warning: change would meet opposition at home and from abroad."
+    ],
+    "exits": {
+     "e": {
+      "to": "plaza",
+      "at": "p",
+      "travel": "North, back to Mexico...\n\nThe mural plaza."
+     }
+    },
+    "map": [
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "X..........................................X",
+     "X...*...................X._______________..X",
+     "X.X..._________.X.........__X___X___X___X*.X",
+     "X....._________...........____X_______X__..X",
+     "X....._XXXXXXX_....XXX...._______________..X",
+     "X....._XXXXXXX_....XXX....__X___X___X___X..X",
+     "X....._XXXXXXX_..........._______________..X",
+     "X....._________............................X",
+     "X........sss.....XXX.......................X",
+     "X.XXX.......X....XXX....X............XXX...X",
+     "X...X.........X.......X..............XXX...X",
+     "X......................X...................X",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,e",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,e",
+     "X..........................................X",
+     "X.:::::::::::::................X...........X",
+     "X.:X:::X:::X:::....................XXXXX...X",
+     "X.:::::::::::::....................XXXXX...X",
+     "X.:::::::::::::........vvvvvvvvvvv.........X",
+     "X.:X:::X:::X:::........vXXXXXXXXXX.........X",
+     "X.:::::::::::::........vXXXXXXXXXv.......X.X",
+     "X.*...................XvXXXXXXXXXvvvv......X",
+     "X......................XXXvvXvvXvvvvv......X",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~vvv~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~vvv~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    ],
+    "c27": {
+     "walls": [
+      [
+       "adobe",
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       2,
+       0,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       3,
+       0,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       4,
+       0,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       5,
+       0,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       6,
+       0,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       7,
+       0,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       8,
+       0,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       9,
+       0,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       10,
+       0,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       11,
+       0,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       12,
+       0,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       13,
+       0,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       14,
+       0,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       15,
+       0,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       16,
+       0,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       17,
+       0,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       18,
+       0,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       19,
+       0,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       20,
+       0,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       21,
+       0,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       22,
+       0,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       23,
+       0,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       24,
+       0,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       25,
+       0,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       26,
+       0,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       27,
+       0,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       28,
+       0,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       29,
+       0,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       30,
+       0,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       31,
+       0,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       32,
+       0,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       33,
+       0,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       34,
+       0,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       35,
+       0,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       36,
+       0,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       37,
+       0,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       38,
+       0,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       39,
+       0,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       40,
+       0,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       41,
+       0,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       42,
+       0,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       43,
+       0,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       43,
+       1,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       0,
+       2,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       43,
+       2,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       0,
+       3,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       43,
+       3,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       0,
+       4,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       43,
+       4,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       0,
+       5,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       43,
+       5,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       0,
+       6,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       43,
+       6,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       0,
+       7,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       43,
+       7,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       0,
+       8,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       43,
+       8,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       0,
+       9,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       43,
+       9,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       0,
+       10,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       43,
+       10,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       0,
+       11,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       43,
+       11,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       0,
+       12,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       43,
+       12,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       0,
+       13,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       0,
+       14,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       0,
+       15,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       43,
+       15,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       0,
+       16,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       43,
+       16,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       0,
+       17,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       43,
+       17,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       0,
+       18,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       43,
+       18,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       0,
+       19,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       43,
+       19,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       0,
+       20,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       43,
+       20,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       0,
+       21,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       43,
+       21,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       0,
+       22,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       43,
+       22,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       0,
+       23,
+       1,
+       1
+      ],
+      [
+       "adobe",
+       43,
+       23,
+       1,
+       1
+      ]
+     ],
+     "decor": [
+      [
+       "c27_finca",
+       10,
+       7
+      ],
+      [
+       "c27_hut",
+       20,
+       6
+      ],
+      [
+       "c27_hut",
+       38,
+       11
+      ],
+      [
+       "c27_warehouse",
+       28,
+       22
+      ],
+      [
+       "c27_truck",
+       37,
+       18
+      ],
+      [
+       "c27_coffeestall",
+       18,
+       10
+      ],
+      [
+       "c27_banana",
+       3,
+       17
+      ],
+      [
+       "c27_banana",
+       3,
+       20
+      ],
+      [
+       "c27_banana",
+       7,
+       17
+      ],
+      [
+       "c27_banana",
+       7,
+       20
+      ],
+      [
+       "c27_banana",
+       11,
+       17
+      ],
+      [
+       "c27_banana",
+       11,
+       20
+      ],
+      [
+       "c27_coffee",
+       28,
+       3
+      ],
+      [
+       "c27_coffee",
+       28,
+       6
+      ],
+      [
+       "c27_coffee",
+       32,
+       3
+      ],
+      [
+       "c27_coffee",
+       32,
+       6
+      ],
+      [
+       "c27_coffee",
+       36,
+       3
+      ],
+      [
+       "c27_coffee",
+       36,
+       6
+      ],
+      [
+       "c27_coffee",
+       40,
+       3
+      ],
+      [
+       "c27_coffee",
+       40,
+       6
+      ],
+      [
+       "c27_palm",
+       2,
+       3
+      ],
+      [
+       "c27_palm",
+       16,
+       3
+      ],
+      [
+       "c27_palm",
+       41,
+       21
+      ],
+      [
+       "c27_palm",
+       22,
+       22
+      ],
+      [
+       "c27_agave",
+       24,
+       10
+      ],
+      [
+       "c27_agave",
+       31,
+       16
+      ],
+      [
+       "c27_crates",
+       24,
+       23
+      ],
+      [
+       "c27_crates",
+       33,
+       20
+      ],
+      [
+       "c27_palm",
+       24,
+       2
+      ],
+      [
+       "c27_palm",
+       14,
+       11
+      ],
+      [
+       "c27_bench",
+       3,
+       10
+      ],
+      [
+       "c27_grass",
+       18,
+       20,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c27_grass",
+       24,
+       16,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c27_grass",
+       17,
+       16,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c27_grass",
+       19,
+       21,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c27_grass",
+       27,
+       17,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c27_grass",
+       19,
+       18,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c27_grass",
+       21,
+       19,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c27_grass",
+       23,
+       17,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c27_grass",
+       20,
+       16,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c27_puddle",
+       8,
+       14,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c27_puddle",
+       30,
+       13,
+       {
+        "flat": true
+       }
+      ]
+     ],
+     "moving": [
+      [
+       "idle",
+       28,
+       23,
+       [
+        "c27_cutter"
+       ]
+      ],
+      [
+       "idle",
+       31,
+       23,
+       [
+        "c27_cutter"
+       ]
+      ],
+      [
+       "idle",
+       12,
+       10,
+       [
+        "c27_planter"
+       ]
+      ],
+      [
+       "idle",
+       22,
+       11,
+       [
+        "c27_family"
+       ]
+      ],
+      [
+       "idle",
+       23,
+       12,
+       [
+        "c27_cutter"
+       ]
+      ],
+      [
+       "idle",
+       30,
+       4,
+       [
+        "c27_coffee_woman"
+       ]
+      ],
+      [
+       "idle",
+       38,
+       4,
+       [
+        "c27_family"
+       ]
+      ],
+      [
+       "idle",
+       4,
+       11,
+       [
+        "c27_student"
+       ]
+      ],
+      [
+       "smoke",
+       13,
+       3
+      ],
+      [
+       "washing",
+       23,
+       5
+      ],
+      [
+       "boat",
+       8,
+       25
+      ],
+      [
+       "boat",
+       20,
+       26,
+       2
+      ],
+      [
+       "crowd",
+       2,
+       14,
+       [
+        "c27_weaver",
+        13
+       ]
+      ],
+      [
+       "crowd",
+       40,
+       13,
+       [
+        "c27_coffee_woman",
+        30
+       ]
+      ]
+     ],
+     "stations": [
+      {
+       "at": [
+        21,
+        18
+       ],
+       "name": "the unused land",
+       "id": "fallow"
+      }
+     ],
+     "coop": [],
+     "people": [
+      {
+       "name": "Jacobo Arbenz",
+       "sprite": "c27_arbenz",
+       "talk": [
+        {
+         "lines": [
+          "Guatemala, 1953. I am President Arbenz, chosen in a free election. Most of our people are Indian, poor and cannot read.",
+          "A few own the land, and the economy hangs on coffee and bananas. Talk to the coffee seller first."
+         ],
+         "if": [
+          "!c27_gt_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c27_gt_met"
+          ],
+          "note": "Guatemala was mostly Indian and mostly illiterate, with poor health. Land and wealth were very unequal, and the economy hung on coffee and banana prices."
+         }
+        },
+        {
+         "lines": [
+          "Now my hardest choice. Big estates leave land unused while families go hungry. Decide with me."
+         ],
+         "if": [
+          "c27_stake_done",
+          "!reform_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:reform"
+         }
+        },
+        {
+         "lines": [
+          "We gave unused land to the people who work it. But news comes of an army gathering across the border.",
+          "In 1954 it will invade with help from the CIA, and the reform will be turned back. Take this, and remember us."
+         ],
+         "if": [
+          "reform_played",
+          "!c27_coast_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c27_coast_done"
+          ],
+          "note": "In 1954 a force organized with help from the U.S. Central Intelligence Agency invaded Guatemala. Arbenz fell and the new regime turned back the land reform.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "The coffee seller will show you how prices swing."
+         ],
+         "if": [
+          "c27_gt_met",
+          "!market_played"
+         ]
+        },
+        {
+         "lines": [
+          "Help the campesino stake out the unused land by the road."
+         ],
+         "if": [
+          "market_played",
+          "!c27_stake_done"
+         ]
+        },
+        {
+         "lines": [
+          "North through Mexico, then over the sea to Cuba. Its revolution will last."
+         ],
+         "if": [
+          "c27_coast_done"
+         ]
+        },
+        {
+         "lines": [
+          "Roads, power stations, land. Guatemala must stand on its own feet."
+         ]
+        }
+       ],
+       "id": "arbenz",
+       "at": [
+        25,
+        12
+       ]
+      },
+      {
+       "name": "Coffee Seller",
+       "sprite": "c27_coffee_woman",
+       "talk": [
+        {
+         "lines": [
+          "One year coffee sells high and we eat. Next year the price falls far away, and we go hungry.",
+          "Run my stall for a season and you will see."
+         ],
+         "if": [
+          "c27_gt_met",
+          "!market_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:market"
+         }
+        },
+        {
+         "lines": [
+          "You felt it. Prices made in other countries rule our lives."
+         ],
+         "if": [
+          "market_played"
+         ]
+        },
+        {
+         "lines": [
+          "Talk to the president first. He is by the road."
+         ]
+        }
+       ],
+       "id": "coffee",
+       "at": [
+        18,
+        11
+       ]
+      },
+      {
+       "name": "Campesino",
+       "sprite": "c27_campesino",
+       "talk": [
+        {
+         "lines": [
+          "Stakes to mark the unused land. It is just over there, along the road."
+         ],
+         "if": [
+          "market_played",
+          "!c27_stake_done",
+          "!carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:stake"
+         }
+        },
+        {
+         "lines": [
+          "Get those where they belong first."
+         ],
+         "if": [
+          "carrying"
+         ]
+        },
+        {
+         "lines": [
+          "I never went to school, but I know which way things go. Do you? Answer me true."
+         ],
+         "if": [
+          "c27_gt_met",
+          "!c27_q2"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "cause",
+          "count": 1,
+          "win": {
+           "lines": [
+            "You know your causes. Take this, it was in my field."
+           ],
+           "do": {
+            "set": [
+             "c27_q2"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Not quite. Ask me again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Land to the people who work it. That is all we ask."
+         ]
+        }
+       ],
+       "id": "campesino",
+       "at": [
+        16,
+        20
+       ]
+      },
+      {
+       "name": "Village Teacher",
+       "sprite": "c27_teacher",
+       "talk": [
+        {
+         "lines": [
+          "In 1944 workers and the middle class elected Juan José Arévalo. He called his program spiritual socialism.",
+          "Land reform, better rights for workers. And a fierce pride in our nation."
+         ],
+         "if": [
+          "!c27_teach_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c27_teach_met"
+          ],
+          "note": "In 1944 a middle-class and labor coalition elected Juan José Arévalo. His \"spiritual socialism\" brought land reform and better rights for rural and industrial workers."
+         }
+        },
+        {
+         "lines": [
+          "Arbenz goes further than Arévalo did."
+         ]
+        }
+       ],
+       "id": "teacher",
+       "at": [
+        5,
+        12
+       ]
+      },
+      {
+       "name": "United Fruit Foreman",
+       "sprite": "c27_foreman",
+       "talk": [
+        {
+         "lines": [
+          "United Fruit is the biggest company in this country. We hold huge reserves of land, most of it unused.",
+          "Now Arbenz wants almost half a million acres of it. Washington will hear about this."
+         ],
+         "if": [
+          "!c27_uf_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c27_uf_met"
+          ],
+          "note": "Arbenz's 1953 move to take unused estate land threatened United Fruit with the loss of almost half a million acres. The U.S. feared \"communist\" influence."
+         }
+        },
+        {
+         "lines": [
+          "Our ships, our railways, our docks."
+         ]
+        }
+       ],
+       "id": "foreman",
+       "at": [
+        29,
+        18
+       ]
+      },
+      {
+       "name": "Pablo Neruda",
+       "sprite": "c27_poet",
+       "talk": [
+        {
+         "lines": [
+          "I am a poet from Chile. I wrote The United Fruit Co. about companies that turn lands into banana republics.",
+          "Governments that serve the company, not the people."
+         ],
+         "if": [
+          "!c27_poet_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c27_poet_met"
+          ],
+          "note": "Chilean poet Pablo Neruda's poem \"The United Fruit Co.\" (1950) attacked dictators and foreign companies that made Central America into \"banana republics.\""
+         }
+        },
+        {
+         "lines": [
+          "Before 1933 the United States sent troops into the region more than 30 times."
+         ]
+        }
+       ],
+       "id": "poet",
+       "at": [
+        40,
+        8
+       ]
+      },
+      {
+       "name": "Weaver",
+       "sprite": "c27_weaver",
+       "talk": [
+        {
+         "lines": [
+          "My family has woven these patterns for longer than anyone remembers.",
+          "Later, soldiers will come to Indian villages like mine. Do not forget us."
+         ],
+         "if": [
+          "!c27_weaver_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c27_weaver_met"
+          ],
+          "note": "After 1954 military governments failed to fix Guatemala's problems. A guerrilla war grew, and brutal repression fell hardest on rural Indian villages."
+         }
+        },
+        {
+         "lines": [
+          "Each color has a meaning."
+         ]
+        }
+       ],
+       "id": "weaver",
+       "at": [
+        33,
+        10
+       ]
+      }
+     ]
+    },
+    "clouds": false
+   },
+   "cuba": {
+    "name": "Cuba, 1959",
+    "sub": "Bearded rebels and new schools",
+    "scrolls": [
+     "Cuba had about 6 million people, many descended from Spaniards and from Africans enslaved to grow sugar and tobacco.",
+     "Batista returned to power in 1952 with little of the reformer left and a great deal of the dictator.",
+     "In 1962 Soviet nuclear missiles were found in Cuba, and the two superpowers faced off."
+    ],
+    "exits": {
+     "e": {
+      "to": "plaza",
+      "at": "q",
+      "travel": "Back across the sea...\n\nThe mural plaza."
+     }
+    },
+    "map": [
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XgggggggggggggggggggggggggXXXXXXXggggggggggX",
+     "Xg*gggggggggggXXXXXXggggggXXXXXXXgggggggg*gX",
+     "XgggggggggggggXXXXXXggggggXXXXXXXgggXXXXXggX",
+     "XgggXXXgggggggggggggggggggggggggggggXXXXXggX",
+     "XggggggggXXXgggggggggggggggggggggggggggggggX",
+     "XgggggXXXgggggggggggg,,ggggggXXXXXgggggggggX",
+     "X....................,,......XXXXX.........X",
+     "X..X.....X....XXXXXX.,,......XXXXX........XX",
+     "X.............XXXXX..,,...____________.....X",
+     "X...XXX..............,,...____________.XXX.X",
+     "X....................,,...____________.XXX.X",
+     "X..........XXX.......,,...___X_X_X____.....X",
+     "X....................,,...____________.....X",
+     "X....................,,....................X",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,XXX,,,X",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X",
+     "X....................,,....................X",
+     "X.::::::::::::.X.....,,....................X",
+     "X.:X::X::X::X:.......,,........X...X.......X",
+     "X.:::::X::::::...XXX.,,.X..................X",
+     "X.::::::::::::.......,,...XXX......XXX.....X",
+     "X.:X::X::X::X:.......,,...XXX......XXX.....X",
+     "X.::::::::X:::.......,,....................X",
+     "X.::::::::::::.......,,....................X",
+     "X.*..................,,.................X..X",
+     "X....................,,....................X",
+     "XXXXXXXXXXXXXXXXXXXXXeeXXXXXXXXXXXXXXXXXXXXX"
+    ],
+    "c27": {
+     "walls": [
+      [
+       "jungle",
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       2,
+       0,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       3,
+       0,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       4,
+       0,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       5,
+       0,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       6,
+       0,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       7,
+       0,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       8,
+       0,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       9,
+       0,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       10,
+       0,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       11,
+       0,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       12,
+       0,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       13,
+       0,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       14,
+       0,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       15,
+       0,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       16,
+       0,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       17,
+       0,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       18,
+       0,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       19,
+       0,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       20,
+       0,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       21,
+       0,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       22,
+       0,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       23,
+       0,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       24,
+       0,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       25,
+       0,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       26,
+       0,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       27,
+       0,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       28,
+       0,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       29,
+       0,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       30,
+       0,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       31,
+       0,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       32,
+       0,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       33,
+       0,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       34,
+       0,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       35,
+       0,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       36,
+       0,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       37,
+       0,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       38,
+       0,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       39,
+       0,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       40,
+       0,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       41,
+       0,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       42,
+       0,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       43,
+       0,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       43,
+       1,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       0,
+       2,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       43,
+       2,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       0,
+       3,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       43,
+       3,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       0,
+       4,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       43,
+       4,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       0,
+       5,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       43,
+       5,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       0,
+       6,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       43,
+       6,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       0,
+       7,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       43,
+       7,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       0,
+       8,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       43,
+       8,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       0,
+       9,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       43,
+       9,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       0,
+       10,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       43,
+       10,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       0,
+       11,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       43,
+       11,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       0,
+       12,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       43,
+       12,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       0,
+       13,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       43,
+       13,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       0,
+       14,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       43,
+       14,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       0,
+       15,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       43,
+       15,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       0,
+       16,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       43,
+       16,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       0,
+       17,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       43,
+       17,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       0,
+       18,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       43,
+       18,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       0,
+       19,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       43,
+       19,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       0,
+       20,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       43,
+       20,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       0,
+       21,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       43,
+       21,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       0,
+       22,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       43,
+       22,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       0,
+       23,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       43,
+       23,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       0,
+       24,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       43,
+       24,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       0,
+       25,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       43,
+       25,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       0,
+       26,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       43,
+       26,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       0,
+       27,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       1,
+       27,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       2,
+       27,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       3,
+       27,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       4,
+       27,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       5,
+       27,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       6,
+       27,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       7,
+       27,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       8,
+       27,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       9,
+       27,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       10,
+       27,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       11,
+       27,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       12,
+       27,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       13,
+       27,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       14,
+       27,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       15,
+       27,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       16,
+       27,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       17,
+       27,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       18,
+       27,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       19,
+       27,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       20,
+       27,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       23,
+       27,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       24,
+       27,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       25,
+       27,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       26,
+       27,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       27,
+       27,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       28,
+       27,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       29,
+       27,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       30,
+       27,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       31,
+       27,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       32,
+       27,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       33,
+       27,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       34,
+       27,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       35,
+       27,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       36,
+       27,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       37,
+       27,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       38,
+       27,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       39,
+       27,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       40,
+       27,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       41,
+       27,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       42,
+       27,
+       1,
+       1
+      ],
+      [
+       "jungle",
+       43,
+       27,
+       1,
+       1
+      ],
+      [
+       "rock",
+       14,
+       2,
+       6,
+       2
+      ],
+      [
+       "rock",
+       26,
+       1,
+       7,
+       3
+      ],
+      [
+       "rock",
+       36,
+       3,
+       5,
+       2
+      ]
+     ],
+     "decor": [
+      [
+       "c27_tent",
+       5,
+       4
+      ],
+      [
+       "c27_tent",
+       10,
+       5
+      ],
+      [
+       "c27_fire",
+       7,
+       6
+      ],
+      [
+       "c27_school",
+       31,
+       8
+      ],
+      [
+       "c27_press",
+       12,
+       12
+      ],
+      [
+       "c27_truck",
+       16,
+       9
+      ],
+      [
+       "c27_posterwall",
+       5,
+       10
+      ],
+      [
+       "c27_posterwall",
+       18,
+       20
+      ],
+      [
+       "c27_posterwall",
+       38,
+       15
+      ],
+      [
+       "c27_hut",
+       36,
+       22
+      ],
+      [
+       "c27_hut",
+       40,
+       11
+      ],
+      [
+       "c27_hut",
+       27,
+       22
+      ],
+      [
+       "c27_cane",
+       3,
+       19
+      ],
+      [
+       "c27_cane",
+       3,
+       22
+      ],
+      [
+       "c27_cane",
+       6,
+       19
+      ],
+      [
+       "c27_cane",
+       6,
+       22
+      ],
+      [
+       "c27_cane",
+       9,
+       19
+      ],
+      [
+       "c27_cane",
+       9,
+       22
+      ],
+      [
+       "c27_cane",
+       12,
+       19
+      ],
+      [
+       "c27_cane",
+       12,
+       22
+      ],
+      [
+       "c27_palm",
+       3,
+       8
+      ],
+      [
+       "c27_palm",
+       9,
+       8
+      ],
+      [
+       "c27_palm",
+       24,
+       20
+      ],
+      [
+       "c27_palm",
+       40,
+       25
+      ],
+      [
+       "c27_leaflets",
+       18,
+       13,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c27_leaflets",
+       30,
+       15,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c27_leaflets",
+       7,
+       14,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c27_leaflets",
+       35,
+       16,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c27_crates",
+       19,
+       8
+      ],
+      [
+       "c27_palm",
+       15,
+       18
+      ],
+      [
+       "c27_palm",
+       31,
+       19
+      ],
+      [
+       "c27_palm",
+       42,
+       8
+      ],
+      [
+       "c27_grass",
+       35,
+       5,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c27_grass",
+       24,
+       4,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c27_grass",
+       4,
+       1,
+       {
+        "flat": true
+       }
+      ]
+     ],
+     "moving": [
+      [
+       "idle",
+       6,
+       6,
+       [
+        "c27_barbudo"
+       ]
+      ],
+      [
+       "idle",
+       8,
+       6,
+       [
+        "c27_barbudo"
+       ]
+      ],
+      [
+       "idle",
+       29,
+       12,
+       [
+        "c27_student"
+       ]
+      ],
+      [
+       "idle",
+       31,
+       12,
+       [
+        "c27_family"
+       ]
+      ],
+      [
+       "idle",
+       33,
+       12,
+       [
+        "c27_cutter"
+       ]
+      ],
+      [
+       "idle",
+       7,
+       20,
+       [
+        "c27_cutter"
+       ]
+      ],
+      [
+       "idle",
+       10,
+       23,
+       [
+        "c27_cutter"
+       ]
+      ],
+      [
+       "idle",
+       35,
+       19,
+       [
+        "c27_family"
+       ]
+      ],
+      [
+       "smoke",
+       7,
+       5
+      ],
+      [
+       "flag",
+       31,
+       5
+      ],
+      [
+       "washing",
+       33,
+       20
+      ],
+      [
+       "crowd",
+       2,
+       16,
+       [
+        "c27_barbudo",
+        12
+       ]
+      ],
+      [
+       "crowd",
+       41,
+       16,
+       [
+        "c27_cutter",
+        30
+       ]
+      ]
+     ],
+     "stations": [],
+     "coop": [
+      {
+       "id": "press",
+       "mission": "c27_poster",
+       "role": "printer",
+       "at": [
+        12,
+        13
+       ],
+       "label": "pull a print"
+      },
+      {
+       "id": "tray",
+       "mission": "c27_poster",
+       "role": "paster",
+       "at": [
+        15,
+        12
+       ],
+       "label": "take a poster",
+       "pic": [
+        15,
+        11
+       ],
+       "on": "c27_poster"
+      },
+      {
+       "id": "wall0",
+       "mission": "c27_poster",
+       "role": "paster",
+       "at": [
+        5,
+        11
+       ],
+       "label": "paste it up",
+       "pic": [
+        5,
+        10
+       ],
+       "on": "c27_poster_up"
+      },
+      {
+       "id": "wall1",
+       "mission": "c27_poster",
+       "role": "paster",
+       "at": [
+        18,
+        21
+       ],
+       "label": "paste it up",
+       "pic": [
+        18,
+        20
+       ],
+       "on": "c27_poster_up"
+      },
+      {
+       "id": "wall2",
+       "mission": "c27_poster",
+       "role": "paster",
+       "at": [
+        38,
+        16
+       ],
+       "label": "paste it up",
+       "pic": [
+        38,
+        15
+       ],
+       "on": "c27_poster_up"
+      },
+      {
+       "id": "truck",
+       "mission": "c27_class",
+       "role": "carrier",
+       "at": [
+        16,
+        10
+       ],
+       "label": "take school supplies"
+      },
+      {
+       "id": "school",
+       "mission": "c27_class",
+       "role": "carrier",
+       "at": [
+        31,
+        9
+       ],
+       "label": "drop the supplies"
+      },
+      {
+       "id": "fam0",
+       "mission": "c27_class",
+       "role": "caller",
+       "at": [
+        36,
+        23
+       ],
+       "label": "invite the family"
+      },
+      {
+       "id": "fam1",
+       "mission": "c27_class",
+       "role": "caller",
+       "at": [
+        40,
+        12
+       ],
+       "label": "invite the family"
+      },
+      {
+       "id": "fam2",
+       "mission": "c27_class",
+       "role": "caller",
+       "at": [
+        27,
+        23
+       ],
+       "label": "invite the family"
+      }
+     ],
+     "people": [
+      {
+       "name": "Fidel Castro",
+       "sprite": "c27_castro",
+       "talk": [
+        {
+         "lines": [
+          "Cuba, January 1959. Batista has fled and we have entered Havana! The people cheered in the streets.",
+          "Most of what Cuba buys comes from the United States, and sugar is everything. That will change. Talk to Che."
+         ],
+         "if": [
+          "!c27_cu_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c27_cu_met"
+          ],
+          "note": "In 1959 Castro's rebels took Havana. Cuba then bought about three fourths of its imports from the United States, and its economy rested on sugar."
+         }
+        },
+        {
+         "lines": [
+          "Posters on the walls, a school in the hills. Education, health and housing will improve, most of all in the countryside.",
+          "But we will not allow opposition. Take this shard. History will judge us."
+         ],
+         "if": [
+          "c27_class_done",
+          "!c27_cuba_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c27_cuba_done"
+          ],
+          "note": "Cuba's revolution greatly improved education, health and housing, above all in neglected rural areas. It also severely restricted basic freedoms and stifled the press.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "Che is up in the hills, at the old camp."
+         ],
+         "if": [
+          "c27_cu_met",
+          "!barbudos_played"
+         ]
+        },
+        {
+         "lines": [
+          "The printer by the press needs hands."
+         ],
+         "if": [
+          "barbudos_played",
+          "!c27_poster_done"
+         ]
+        },
+        {
+         "lines": [
+          "The volunteer teacher is by the new school."
+         ],
+         "if": [
+          "c27_poster_done",
+          "!c27_class_done"
+         ]
+        },
+        {
+         "lines": [
+          "In 1961 the United States broke off relations, and Cuba turned to the Soviet Union."
+         ]
+        }
+       ],
+       "id": "castro",
+       "at": [
+        23,
+        12
+       ]
+      },
+      {
+       "name": "Che Guevara",
+       "sprite": "c27_che",
+       "talk": [
+        {
+         "lines": [
+          "I am from Argentina. I met Fidel in exile in Mexico, and we came here to fight. Put our story in order."
+         ],
+         "if": [
+          "c27_cu_met",
+          "!barbudos_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:barbudos"
+         }
+        },
+        {
+         "lines": [
+          "One day I will try the same thing in Bolivia. It will not go the same way."
+         ],
+         "if": [
+          "barbudos_played"
+         ]
+        },
+        {
+         "lines": [
+          "Talk to Fidel first. He is down by the road."
+         ]
+        }
+       ],
+       "id": "che",
+       "at": [
+        8,
+        3
+       ]
+      },
+      {
+       "name": "Bearded Rebel",
+       "sprite": "c27_barbudo",
+       "talk": [
+        {
+         "lines": [
+          "They call us the barbudos, the bearded ones. We landed in 1956 with almost nothing.",
+          "Students, workers and farm laborers joined us, little by little."
+         ],
+         "if": [
+          "!c27_barb_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c27_barb_met"
+          ],
+          "note": "After landing in 1956 the rebels slowly gathered strength in the mountains. By 1958 the 26th of July Movement had support from students, labor and rural workers."
+         }
+        },
+        {
+         "lines": [
+          "No shaving until we win. That was the deal."
+         ]
+        }
+       ],
+       "id": "barbudo",
+       "at": [
+        3,
+        6
+       ]
+      },
+      {
+       "name": "Poster Printer",
+       "sprite": "c27_printer",
+       "talk": [
+        {
+         "lines": [
+          "A mural takes years. A printing press makes a hundred posters a day, in color! It is called lithography.",
+          "One of you pulls prints at the press, the other pastes them on 3 walls. Alone? Do both."
+         ],
+         "if": [
+          "barbudos_played",
+          "!c27_poster_job"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c27_poster_job"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "Three walls shouting the news! Posters are how a revolution talks to everybody."
+         ],
+         "if": [
+          "c27_poster_done",
+          "!c27_poster_rep"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c27_poster_rep"
+          ],
+          "note": "Revolutionaries in Cuba in the 1960s used posters made by lithography, a cheap color printing process, to carry their message to a broad public.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "Press at the press, posters on the walls with the bare boards."
+         ],
+         "if": [
+          "c27_poster_job",
+          "!c27_poster_done"
+         ]
+        },
+        {
+         "lines": [
+          "That famous Che poster? Drawn by a fashion photographer."
+         ]
+        }
+       ],
+       "id": "printer",
+       "at": [
+        10,
+        11
+       ]
+      },
+      {
+       "name": "Volunteer Teacher",
+       "sprite": "c27_alfa",
+       "talk": [
+        {
+         "lines": [
+          "The countryside was always left behind. Now we build schools in the hills!",
+          "One of you brings 3 loads of supplies from the truck, the other invites 3 families. Alone? Do both."
+         ],
+         "if": [
+          "c27_poster_done",
+          "!c27_class_job"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c27_class_job"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "Supplies in, families coming. Programs like this pulled every part of the country in."
+         ],
+         "if": [
+          "c27_class_done",
+          "!c27_class_rep"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c27_class_rep"
+          ],
+          "note": "Cuba's social and educational programs mobilized all sectors of the population and reached long-neglected rural areas."
+         }
+        },
+        {
+         "lines": [
+          "Supplies from the truck, invitations to the three huts."
+         ],
+         "if": [
+          "c27_class_job",
+          "!c27_class_done"
+         ]
+        },
+        {
+         "lines": [
+          "Go and tell Fidel the school is ready."
+         ],
+         "if": [
+          "c27_class_done"
+         ]
+        },
+        {
+         "lines": [
+          "Before the revolution, Cuba read better than most of the region. The villages did not."
+         ]
+        }
+       ],
+       "id": "alfa",
+       "at": [
+        28,
+        11
+       ]
+      },
+      {
+       "name": "Cane Cutter",
+       "sprite": "c27_cutter",
+       "talk": [
+        {
+         "lines": [
+          "Sugar, sugar, sugar. When the world price falls, all of Cuba feels it.",
+          "Later the Soviets will buy our sugar above the world price, and sell us oil cheap."
+         ],
+         "if": [
+          "!c27_cut_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c27_cut_met"
+          ],
+          "note": "Cuba never escaped its dependence on sugar. Only Soviet subsidies, paying more for sugar and selling oil cheap, kept its economy going."
+         }
+        },
+        {
+         "lines": [
+          "The cane cuts your hands. Wear gloves."
+         ]
+        }
+       ],
+       "id": "cutter",
+       "at": [
+        15,
+        22
+       ]
+      },
+      {
+       "name": "Farm Family",
+       "sprite": "c27_family",
+       "talk": [
+        {
+         "lines": [
+          "Our children never had a school close by. Now there is one up the path."
+         ],
+         "if": [
+          "!c27_fam_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c27_fam_met"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "The cities had doctors. We had to walk for days."
+         ]
+        }
+       ],
+       "id": "family",
+       "at": [
+        33,
+        23
+       ]
+      },
+      {
+       "name": "Old Planter",
+       "sprite": "c27_planter",
+       "talk": [
+        {
+         "lines": [
+          "Foreign properties taken, farms collectivized. My estate is gone. Test me: where did these things happen?"
+         ],
+         "if": [
+          "c27_cu_met",
+          "!c27_q3"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "region",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Hmph. You are right. Take this."
+           ],
+           "do": {
+            "set": [
+             "c27_q3"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Not quite. Ask me again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "In 1961 exiles landed with American help. It was a disaster for them."
+         ]
+        }
+       ],
+       "id": "planter",
+       "at": [
+        26,
+        25
+       ]
+      }
+     ]
+    },
+    "clouds": false
+   },
+   "santiago": {
+    "name": "Santiago, Chile, 1973",
+    "sub": "The radio and the palace",
+    "scrolls": [
+     "Latin America seemed divided between people who wanted radical change and people who wanted no change, or very slow change.",
+     "The Cold War pulled Latin America into the struggle between the U.S.-led West and the communist countries.",
+     "In Argentina the military fought a dirty war, and lost a war with Britain over the Malvinas in 1982."
+    ],
+    "exits": {
+     "e": {
+      "to": "plaza",
+      "at": "u",
+      "travel": "North again...\n\nThe mural plaza."
+     }
+    },
+    "map": [
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "X..........................................X",
+     "X.*......................................*.X",
+     "X................XXXXXXXXXXX...............X",
+     "X................XXXXXXXXXXX...............X",
+     "X..XXXXX.........XXXXXXXXXXX........XXXXX..X",
+     "X..XXXXX.........XXXXXXXXXXX........XXXXX..X",
+     "X..XXXXX......_________________.....XXXXX..X",
+     "X........X...._________________...X........X",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X",
+     "X..............XXX.........XXX.............X",
+     "X.......XXXXX......X.......................X",
+     "e......................................XXX.X",
+     "e....................X.XXXXX....XXXXX......X",
+     "X......................XXXXX....XXXXX......X",
+     "X......................XXXXX....XXXXX......X",
+     "X.X...........X...............X............X",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X",
+     "X..........................................X",
+     "X..::::::::::.......XX..X..........X.......X",
+     "X..:::X::::::...XXX......................X.X",
+     "X..::::::::::..............................X",
+     "X..:::::XXX::................XXX...........X",
+     "X..::::::::::.........X..................*.X",
+     "X..........................................X",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+    ],
+    "c27": {
+     "walls": [
+      [
+       "stone",
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       2,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       3,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       4,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       5,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       6,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       7,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       8,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       9,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       10,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       11,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       12,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       13,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       14,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       15,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       16,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       17,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       18,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       19,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       20,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       21,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       22,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       23,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       24,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       25,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       26,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       27,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       28,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       29,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       30,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       31,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       32,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       33,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       34,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       35,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       36,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       37,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       38,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       39,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       40,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       41,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       42,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       43,
+       0,
+       1,
+       1
+      ],
+      [
+       "stone",
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       "stone",
+       43,
+       1,
+       1,
+       1
+      ],
+      [
+       "stone",
+       0,
+       2,
+       1,
+       1
+      ],
+      [
+       "stone",
+       43,
+       2,
+       1,
+       1
+      ],
+      [
+       "stone",
+       0,
+       3,
+       1,
+       1
+      ],
+      [
+       "stone",
+       43,
+       3,
+       1,
+       1
+      ],
+      [
+       "stone",
+       0,
+       4,
+       1,
+       1
+      ],
+      [
+       "stone",
+       43,
+       4,
+       1,
+       1
+      ],
+      [
+       "stone",
+       0,
+       5,
+       1,
+       1
+      ],
+      [
+       "stone",
+       43,
+       5,
+       1,
+       1
+      ],
+      [
+       "stone",
+       0,
+       6,
+       1,
+       1
+      ],
+      [
+       "stone",
+       43,
+       6,
+       1,
+       1
+      ],
+      [
+       "stone",
+       0,
+       7,
+       1,
+       1
+      ],
+      [
+       "stone",
+       43,
+       7,
+       1,
+       1
+      ],
+      [
+       "stone",
+       0,
+       8,
+       1,
+       1
+      ],
+      [
+       "stone",
+       43,
+       8,
+       1,
+       1
+      ],
+      [
+       "stone",
+       0,
+       9,
+       1,
+       1
+      ],
+      [
+       "stone",
+       43,
+       9,
+       1,
+       1
+      ],
+      [
+       "stone",
+       0,
+       10,
+       1,
+       1
+      ],
+      [
+       "stone",
+       43,
+       10,
+       1,
+       1
+      ],
+      [
+       "stone",
+       0,
+       11,
+       1,
+       1
+      ],
+      [
+       "stone",
+       43,
+       11,
+       1,
+       1
+      ],
+      [
+       "stone",
+       0,
+       12,
+       1,
+       1
+      ],
+      [
+       "stone",
+       43,
+       12,
+       1,
+       1
+      ],
+      [
+       "stone",
+       43,
+       13,
+       1,
+       1
+      ],
+      [
+       "stone",
+       43,
+       14,
+       1,
+       1
+      ],
+      [
+       "stone",
+       0,
+       15,
+       1,
+       1
+      ],
+      [
+       "stone",
+       43,
+       15,
+       1,
+       1
+      ],
+      [
+       "stone",
+       0,
+       16,
+       1,
+       1
+      ],
+      [
+       "stone",
+       43,
+       16,
+       1,
+       1
+      ],
+      [
+       "stone",
+       0,
+       17,
+       1,
+       1
+      ],
+      [
+       "stone",
+       43,
+       17,
+       1,
+       1
+      ],
+      [
+       "stone",
+       0,
+       18,
+       1,
+       1
+      ],
+      [
+       "stone",
+       43,
+       18,
+       1,
+       1
+      ],
+      [
+       "stone",
+       0,
+       19,
+       1,
+       1
+      ],
+      [
+       "stone",
+       43,
+       19,
+       1,
+       1
+      ],
+      [
+       "stone",
+       0,
+       20,
+       1,
+       1
+      ],
+      [
+       "stone",
+       43,
+       20,
+       1,
+       1
+      ],
+      [
+       "stone",
+       0,
+       21,
+       1,
+       1
+      ],
+      [
+       "stone",
+       43,
+       21,
+       1,
+       1
+      ],
+      [
+       "stone",
+       0,
+       22,
+       1,
+       1
+      ],
+      [
+       "stone",
+       43,
+       22,
+       1,
+       1
+      ],
+      [
+       "stone",
+       0,
+       23,
+       1,
+       1
+      ],
+      [
+       "stone",
+       43,
+       23,
+       1,
+       1
+      ],
+      [
+       "stone",
+       0,
+       24,
+       1,
+       1
+      ],
+      [
+       "stone",
+       43,
+       24,
+       1,
+       1
+      ],
+      [
+       "stone",
+       0,
+       25,
+       1,
+       1
+      ],
+      [
+       "stone",
+       43,
+       25,
+       1,
+       1
+      ],
+      [
+       "stone",
+       0,
+       26,
+       1,
+       1
+      ],
+      [
+       "stone",
+       43,
+       26,
+       1,
+       1
+      ],
+      [
+       "stone",
+       0,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       1,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       2,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       3,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       4,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       5,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       6,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       7,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       8,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       9,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       10,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       11,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       12,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       13,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       14,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       15,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       16,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       17,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       18,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       19,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       20,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       21,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       22,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       23,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       24,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       25,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       26,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       27,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       28,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       29,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       30,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       31,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       32,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       33,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       34,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       35,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       36,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       37,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       38,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       39,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       40,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       41,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       42,
+       27,
+       1,
+       1
+      ],
+      [
+       "stone",
+       43,
+       27,
+       1,
+       1
+      ]
+     ],
+     "decor": [
+      [
+       "c27_moneda",
+       22,
+       6
+      ],
+      [
+       "c27_block",
+       5,
+       7
+      ],
+      [
+       "c27_block",
+       38,
+       7
+      ],
+      [
+       "c27_block",
+       34,
+       16
+      ],
+      [
+       "c27_bank",
+       25,
+       16
+      ],
+      [
+       "c27_radio",
+       11,
+       12
+      ],
+      [
+       "c27_barrier",
+       16,
+       11
+      ],
+      [
+       "c27_barrier",
+       28,
+       11
+      ],
+      [
+       "c27_tank",
+       40,
+       13,
+       {
+        "if": [
+         "radio_played"
+        ]
+       }
+      ],
+      [
+       "c27_jacaranda",
+       6,
+       22
+      ],
+      [
+       "c27_jacaranda",
+       41,
+       22
+      ],
+      [
+       "c27_bench",
+       9,
+       24
+      ],
+      [
+       "c27_lamp",
+       14,
+       17
+      ],
+      [
+       "c27_lamp",
+       30,
+       17
+      ],
+      [
+       "c27_lamp",
+       2,
+       17
+      ],
+      [
+       "c27_leaflets",
+       20,
+       12,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c27_leaflets",
+       31,
+       20,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c27_leaflets",
+       7,
+       15,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c27_leaflets",
+       16,
+       23,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c27_leaflets",
+       28,
+       13,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c27_lamp",
+       9,
+       8
+      ],
+      [
+       "c27_lamp",
+       34,
+       8
+      ],
+      [
+       "c27_lamp",
+       24,
+       21
+      ],
+      [
+       "c27_jacaranda",
+       22,
+       25
+      ],
+      [
+       "c27_bench",
+       30,
+       24
+      ],
+      [
+       "c27_bench",
+       17,
+       22
+      ],
+      [
+       "c27_puddle",
+       18,
+       15,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c27_puddle",
+       37,
+       22,
+       {
+        "flat": true
+       }
+      ]
+     ],
+     "moving": [
+      [
+       "idle",
+       8,
+       12,
+       [
+        "c27_obrero"
+       ]
+      ],
+      [
+       "idle",
+       9,
+       12,
+       [
+        "c27_student"
+       ]
+      ],
+      [
+       "idle",
+       19,
+       12,
+       [
+        "c27_obrero"
+       ]
+      ],
+      [
+       "idle",
+       35,
+       21,
+       [
+        "c27_exile"
+       ]
+      ],
+      [
+       "idle",
+       20,
+       21,
+       [
+        "c27_student"
+       ]
+      ],
+      [
+       "idle",
+       21,
+       21,
+       [
+        "c27_lady"
+       ]
+      ],
+      [
+       "idle",
+       21,
+       14,
+       [
+        "c27_reporter"
+       ]
+      ],
+      [
+       "flag",
+       22,
+       2
+      ],
+      [
+       "crowd",
+       2,
+       19,
+       [
+        "c27_exile",
+        20
+       ]
+      ],
+      [
+       "crowd",
+       42,
+       10,
+       [
+        "c27_reporter",
+        30
+       ]
+      ]
+     ],
+     "stations": [],
+     "coop": [],
+     "people": [
+      {
+       "name": "Salvador Allende",
+       "sprite": "c27_allende",
+       "talk": [
+        {
+         "lines": [
+          "Santiago, Chile, 1973. I was elected in 1970 as a socialist. Land goes to those who farm it, factories to those who work them.",
+          "And I keep to the constitution. Talk to the people, then listen to the radio."
+         ],
+         "if": [
+          "!c27_cl_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c27_cl_met"
+          ],
+          "note": "Salvador Allende, a socialist elected by a plurality in 1970, pushed land redistribution and worker control of factories, while pledging peaceful change under the constitution."
+         }
+        },
+        {
+         "lines": [
+          "The announcer by the radio kiosk reads the news every morning."
+         ],
+         "if": [
+          "c27_fear>=3"
+         ]
+        },
+        {
+         "lines": [
+          "Hear the worker, the lady with her shopping and the soldier by the bank."
+         ],
+         "if": [
+          "c27_cl_met"
+         ]
+        },
+        {
+         "lines": [
+          "The United States is doing all it can to bring my government down."
+         ]
+        }
+       ],
+       "hideIf": [
+        "radio_played"
+       ],
+       "id": "allende",
+       "at": [
+        22,
+        8
+       ]
+      },
+      {
+       "name": "Factory Worker",
+       "sprite": "c27_obrero",
+       "talk": [
+        {
+         "lines": [
+          "We run the factory now! Popular Unity is with us. Our cry is: a people united will never be defeated!",
+          "But the radicals say Allende is too slow, and the bosses say he is too fast."
+         ],
+         "if": [
+          "c27_cl_met",
+          "!seen_obrero"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_obrero"
+          ],
+          "add": {
+           "c27_fear": 1
+          },
+          "note": "Allende's Popular Unity supporters were full of hope. Their motto, \"A people united will never be defeated,\" became a rallying cry for the left across Latin America."
+         }
+        },
+        {
+         "lines": [
+          "United. Never defeated. We hope."
+         ]
+        }
+       ],
+       "id": "obrero",
+       "at": [
+        6,
+        11
+       ]
+      },
+      {
+       "name": "Worried Shopper",
+       "sprite": "c27_lady",
+       "talk": [
+        {
+         "lines": [
+          "The buses do not run. Our money is worth nothing abroad. My family is frightened of what Allende will do next.",
+          "Castro came to visit, you know. Many of us are afraid Chile will become another Cuba."
+         ],
+         "if": [
+          "c27_cl_met",
+          "!seen_lady"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_lady"
+          ],
+          "add": {
+           "c27_fear": 1
+          },
+          "note": "Allende's programs, and the encouragement he got from Castro, alarmed conservative and middle-class Chileans. Public transport failed and the currency lost its value."
+         }
+        },
+        {
+         "lines": [
+          "Every morning I turn on the radio, afraid of what I will hear."
+         ]
+        }
+       ],
+       "id": "lady",
+       "at": [
+        31,
+        12
+       ]
+      },
+      {
+       "name": "Soldier",
+       "sprite": "c27_soldier",
+       "talk": [
+        {
+         "lines": [
+          "My orders are to guard this bank. Others guard the gas stations, machine guns ready.",
+          "Everyone knows a coup is coming. Nobody knows from which side."
+         ],
+         "if": [
+          "c27_cl_met",
+          "!seen_soldier"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_soldier"
+          ],
+          "add": {
+           "c27_fear": 1
+          },
+          "note": "In the late summer of 1973 Chile was nearly at a standstill. Soldiers with machine guns guarded banks and gas stations, and everyone expected a coup."
+         }
+        },
+        {
+         "lines": [
+          "Move along, please."
+         ],
+         "if": [
+          "!radio_played"
+         ]
+        },
+        {
+         "lines": [
+          "The palace has fallen. Curfew tonight."
+         ]
+        }
+       ],
+       "id": "soldier",
+       "at": [
+        25,
+        17
+       ]
+      },
+      {
+       "name": "Radio Announcer",
+       "sprite": "c27_announcer",
+       "talk": [
+        {
+         "lines": [
+          "Good morning, Chile. Every day you turn us on to hear if the coup has come in the night.",
+          "Help me pick the true bulletin, morning after morning."
+         ],
+         "if": [
+          "c27_fear>=3",
+          "!radio_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:radio"
+         }
+        },
+        {
+         "lines": [
+          "September 11, 1973. The military holds the palace. President Allende died there."
+         ],
+         "if": [
+          "radio_played"
+         ]
+        },
+        {
+         "lines": [
+          "Talk to people first. Then the news will mean something."
+         ]
+        }
+       ],
+       "id": "announcer",
+       "at": [
+        11,
+        14
+       ]
+      },
+      {
+       "name": "Parish Priest",
+       "sprite": "c27_priest",
+       "talk": [
+        {
+         "lines": [
+          "Some clergy now stand with the poor. We call it liberation theology: faith that works for social justice.",
+          "Across the region, countries swing between reform and order. Steer the swing with me."
+         ],
+         "if": [
+          "radio_played",
+          "!pendulum_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:pendulum"
+         }
+        },
+        {
+         "lines": [
+          "What followed here was almost two decades of repression. About 3,000 killed or disappeared, more than 200,000 sent into exile.",
+          "Democracy came back in 1990. Take this. Carry their names with you."
+         ],
+         "if": [
+          "pendulum_played",
+          "!c27_chile_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c27_chile_done"
+          ],
+          "note": "Under General Pinochet about 3,000 people were killed or \"disappeared,\" over 80,000 were arrested and over 200,000 went into exile. Chile returned to democracy in 1990.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "In El Salvador, Archbishop Romero was killed in 1980 for speaking out for reform."
+         ],
+         "if": [
+          "c27_chile_done"
+         ]
+        },
+        {
+         "lines": [
+          "Listen to the radio first. Then come and see me."
+         ]
+        }
+       ],
+       "id": "priest",
+       "at": [
+        8,
+        20
+       ]
+      },
+      {
+       "name": "Foreign Reporter",
+       "sprite": "c27_reporter",
+       "talk": [
+        {
+         "lines": [
+          "Chile is not alone. Generals took over in Brazil in 1964, Argentina in 1966 and Peru in 1968.",
+          "Match each country with what its rulers did."
+         ],
+         "if": [
+          "c27_cl_met",
+          "!regimes_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:regimes"
+         }
+        },
+        {
+         "lines": [
+          "Sharp work. The generals all claimed to stand above politics. Here, something I found in the gutter."
+         ],
+         "if": [
+          "regimes_played",
+          "!c27_rep_rep"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c27_rep_rep"
+          ],
+          "note": "In the 1960s and 1970s generals in Brazil, Argentina, Chile and other countries created \"bureaucratic authoritarian\" regimes, using repression and torture to silence critics.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "In 1998 Pinochet was arrested in London. A message that such crimes are not forgotten."
+         ]
+        }
+       ],
+       "id": "reporter",
+       "at": [
+        37,
+        20
+       ]
+      }
+     ]
+    },
+    "clouds": false
+   },
+   "favela": {
+    "name": "Rio de Janeiro, 2000s",
+    "sub": "Stairs, water and samba",
+    "ambient": "dust",
+    "scrolls": [
+     "In 1950 Vargas took over Brazil's petroleum industry. In Argentina, Juan and Evita Perón drew urban workers into politics.",
+     "Hugo Chávez won Venezuela's 1998 election and turned against Washington's economic plans.",
+     "By 2012 women held a quarter of the government minister posts in Latin America."
+    ],
+    "exits": {
+     "e": {
+      "to": "plaza",
+      "at": "x",
+      "travel": "Down the hill and north...\n\nThe mural plaza."
+     }
+    },
+    "map": [
+     "XXXXXXXXXXXXXXXXXXXXXeeXXXXXXXXXXXXXXXXXXXXX",
+     "X.*........................................X",
+     "X...........................XXX..........*.X",
+     "X.X.......................X................X",
+     "X...XXXXX..XXXXX..X..........XXXXX..XXXXX..X",
+     "X...XXXXX..XXXXX.............XXXXX..XXXXX..X",
+     "X.........X................................X",
+     "XXXXXXXXXXXXXXXXXXXXssssXXXXXXXXXXXXXXXXXXXX",
+     "X..........................................X",
+     "X.......X..................................X",
+     "X.XXXXX.......XXXXX......XXXXX......XXXXXX.X",
+     "X.XXXXX.......XXXXX.X....XXXXX.......XXXXX.X",
+     "X..........................................X",
+     "XXXXXXXXsssXXXXXXXXXXXXXXXXXXXXXsssXXXXXXXXX",
+     "X..........................................X",
+     "X...................................X......X",
+     "X..XXXXX.....XXXXX......X.XXXXX......XXXXX.X",
+     "X..XXXXX.....XXXXX........XXXXX......XXXXX.X",
+     "X..........................................X",
+     "XXXXXXXXXXXXXXXXXXXXssssXXXXXXXXXXXXXXXXXXXX",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,_____________XXX,X",
+     "X,,,,,,,XXX,,,,,,,,,,,,,,,_____________XXX,X",
+     "X,,XXX,,XXX,,,,,,,,,,,,,,,___X_X____X__,,,,X",
+     "X,,,,,,,,,,,X,,,,,,,,,,,,,____________X,,,XX",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,*,X",
+     "X..........................................X",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+    ],
+    "c27": {
+     "walls": [
+      [
+       "stucco",
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       2,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       3,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       4,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       5,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       6,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       7,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       8,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       9,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       10,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       11,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       12,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       13,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       14,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       15,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       16,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       17,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       18,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       19,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       20,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       23,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       24,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       25,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       26,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       27,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       28,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       29,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       30,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       31,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       32,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       33,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       34,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       35,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       36,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       37,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       38,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       39,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       40,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       42,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       1,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       2,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       2,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       3,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       3,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       4,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       4,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       5,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       5,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       6,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       6,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       7,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       7,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       8,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       8,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       9,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       9,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       10,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       10,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       11,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       11,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       12,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       12,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       13,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       13,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       14,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       14,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       15,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       15,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       16,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       16,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       17,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       17,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       18,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       18,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       19,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       19,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       20,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       20,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       21,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       21,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       22,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       22,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       23,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       23,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       24,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       24,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       25,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       25,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       26,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       26,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       1,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       2,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       3,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       4,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       5,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       6,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       7,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       8,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       9,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       10,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       11,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       12,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       13,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       14,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       15,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       16,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       17,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       18,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       19,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       20,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       21,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       22,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       23,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       24,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       25,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       26,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       27,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       28,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       29,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       30,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       31,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       32,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       33,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       34,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       35,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       36,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       37,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       38,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       39,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       40,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       42,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       43,
+       27,
+       1,
+       1
+      ],
+      [
+       "terrace",
+       1,
+       7,
+       19,
+       1
+      ],
+      [
+       "terrace",
+       24,
+       7,
+       19,
+       1
+      ],
+      [
+       "terrace",
+       1,
+       13,
+       7,
+       1
+      ],
+      [
+       "terrace",
+       11,
+       13,
+       21,
+       1
+      ],
+      [
+       "terrace",
+       35,
+       13,
+       8,
+       1
+      ],
+      [
+       "terrace",
+       1,
+       19,
+       19,
+       1
+      ],
+      [
+       "terrace",
+       24,
+       19,
+       19,
+       1
+      ]
+     ],
+     "decor": [
+      [
+       "c27_morro",
+       6,
+       5
+      ],
+      [
+       "c27_morro2",
+       13,
+       5
+      ],
+      [
+       "c27_morro3",
+       31,
+       5
+      ],
+      [
+       "c27_morro",
+       38,
+       5
+      ],
+      [
+       "c27_morro2",
+       4,
+       11
+      ],
+      [
+       "c27_morro3",
+       16,
+       11
+      ],
+      [
+       "c27_morro",
+       27,
+       11
+      ],
+      [
+       "c27_morro2",
+       39,
+       11
+      ],
+      [
+       "c27_morro3",
+       5,
+       17
+      ],
+      [
+       "c27_morro",
+       15,
+       17
+      ],
+      [
+       "c27_morro2",
+       28,
+       17
+      ],
+      [
+       "c27_morro3",
+       39,
+       17
+      ],
+      [
+       "c27_tank",
+       29,
+       2
+      ],
+      [
+       "c27_tap",
+       26,
+       3
+      ],
+      [
+       "c27_pump",
+       12,
+       24
+      ],
+      [
+       "c27_drums",
+       31,
+       23
+      ],
+      [
+       "c27_crates",
+       4,
+       23
+      ],
+      [
+       "c27_stall2",
+       9,
+       23
+      ],
+      [
+       "c27_palm",
+       42,
+       24
+      ],
+      [
+       "c27_palm",
+       2,
+       3
+      ],
+      [
+       "c27_grass",
+       10,
+       9,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c27_grass",
+       34,
+       9,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c27_grass",
+       22,
+       15,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c27_grass",
+       8,
+       16,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c27_splat",
+       24,
+       22,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c27_splat",
+       36,
+       25,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c27_splat",
+       17,
+       21,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c27_stall",
+       40,
+       22
+      ],
+      [
+       "c27_crates",
+       18,
+       4
+      ],
+      [
+       "c27_drums",
+       36,
+       10
+      ]
+     ],
+     "moving": [
+      [
+       "idle",
+       8,
+       9,
+       [
+        "c27_family"
+       ]
+      ],
+      [
+       "idle",
+       20,
+       11,
+       [
+        "c27_student"
+       ]
+      ],
+      [
+       "idle",
+       36,
+       15,
+       [
+        "c27_family"
+       ]
+      ],
+      [
+       "idle",
+       24,
+       16,
+       [
+        "c27_obrero"
+       ]
+      ],
+      [
+       "idle",
+       29,
+       23,
+       [
+        "c27_dancer"
+       ]
+      ],
+      [
+       "idle",
+       36,
+       23,
+       [
+        "c27_dancer"
+       ]
+      ],
+      [
+       "idle",
+       38,
+       24,
+       [
+        "c27_lady"
+       ]
+      ],
+      [
+       "idle",
+       10,
+       6,
+       [
+        "c27_student"
+       ]
+      ],
+      [
+       "washing",
+       9,
+       2
+      ],
+      [
+       "washing",
+       33,
+       9
+      ],
+      [
+       "washing",
+       22,
+       15
+      ],
+      [
+       "crowd",
+       27,
+       24,
+       [
+        "c27_dancer",
+        37
+       ]
+      ],
+      [
+       "crowd",
+       2,
+       21,
+       [
+        "c27_pipekid",
+        18
+       ]
+      ]
+     ],
+     "stations": [],
+     "coop": [
+      {
+       "id": "pump",
+       "mission": "c27_water",
+       "role": "pumper",
+       "at": [
+        13,
+        24
+       ],
+       "label": "work the pump"
+      },
+      {
+       "id": "j0",
+       "mission": "c27_water",
+       "role": "fitter",
+       "at": [
+        22,
+        20
+       ],
+       "label": "fit the pipe joint",
+       "pic": [
+        23,
+        20
+       ],
+       "off": "c27_joint",
+       "on": "c27_joint_ok"
+      },
+      {
+       "id": "j1",
+       "mission": "c27_water",
+       "role": "fitter",
+       "at": [
+        9,
+        15
+       ],
+       "label": "fit the pipe joint",
+       "pic": [
+        10,
+        15
+       ],
+       "off": "c27_joint",
+       "on": "c27_joint_ok"
+      },
+      {
+       "id": "j2",
+       "mission": "c27_water",
+       "role": "fitter",
+       "at": [
+        21,
+        9
+       ],
+       "label": "fit the pipe joint",
+       "pic": [
+        22,
+        9
+       ],
+       "off": "c27_joint",
+       "on": "c27_joint_ok"
+      },
+      {
+       "id": "tap",
+       "mission": "c27_water",
+       "role": "fitter",
+       "at": [
+        26,
+        4
+       ],
+       "label": "open the tap"
+      }
+     ],
+     "people": [
+      {
+       "name": "Community Organizer",
+       "sprite": "c27_organizer",
+       "talk": [
+        {
+         "lines": [
+          "Rio de Janeiro, the 2000s. Millions moved from the countryside to the cities, faster than jobs or houses could grow.",
+          "So people built these hillside neighborhoods, the favelas, with their own hands."
+         ],
+         "if": [
+          "!c27_rio_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c27_rio_met"
+          ],
+          "note": "Latin America's cities grew about three times faster than its population. Many new migrants settled in shantytowns, called favelas in Brazil."
+         }
+        },
+        {
+         "lines": [
+          "Nobody pipes water up here, so we do it ourselves. One pumps at the bottom, one fits the joints and opens the tap.",
+          "Alone? Pump it full, fit the joints, then run for the tap."
+         ],
+         "if": [
+          "c27_rio_met",
+          "!c27_water_job"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c27_water_job"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "Water on the hill! Working together, we won the services the city never brought. Take this.",
+          "Now go and hear the drums."
+         ],
+         "if": [
+          "c27_water_done",
+          "!c27_water_rep"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c27_water_rep"
+          ],
+          "note": "Over time, community cooperation and action in many favelas won basic city services, and some became poorer neighborhoods within the cities.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "You have seen it all, from 1953 to now. The muralist in Mexico City is waiting for you. Take this."
+         ],
+         "if": [
+          "culture_played",
+          "!c27_rio_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c27_rio_done"
+          ],
+          "note": "Between 1900 and 2000 literacy, life expectancy and living standards rose across Latin America, though deep inequality remained.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "The pump is at the bottom of the hill. The tap is up here by the tank."
+         ],
+         "if": [
+          "c27_water_job",
+          "!c27_water_done"
+         ]
+        },
+        {
+         "lines": [
+          "The drummer in the square has a game for you."
+         ],
+         "if": [
+          "c27_water_rep",
+          "!culture_played"
+         ]
+        },
+        {
+         "lines": [
+          "Up the stairs is home. Down the stairs is the whole city."
+         ]
+        }
+       ],
+       "id": "organizer",
+       "at": [
+        19,
+        3
+       ]
+      },
+      {
+       "name": "Samba Drummer",
+       "sprite": "c27_drummer",
+       "talk": [
+        {
+         "lines": [
+          "Samba is Brazilian, with deep African roots. Tango came from Buenos Aires, salsa from the Caribbean.",
+          "Catch each beat in the right lane!"
+         ],
+         "if": [
+          "c27_water_rep",
+          "!culture_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:culture"
+         }
+        },
+        {
+         "lines": [
+          "Our music went around the world."
+         ],
+         "if": [
+          "culture_played"
+         ]
+        },
+        {
+         "lines": [
+          "Water first, music after. The organizer is up the hill."
+         ]
+        }
+       ],
+       "id": "drummer",
+       "at": [
+        33,
+        22
+       ]
+      },
+      {
+       "name": "Workers Party Activist",
+       "sprite": "c27_unionist",
+       "talk": [
+        {
+         "lines": [
+          "In 2002 Brazil elected Lula, a working-class man from our Workers Party, the PT.",
+          "His policies began to shrink inequality and grow the middle class."
+         ],
+         "if": [
+          "!c27_pt_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c27_pt_met"
+          ],
+          "note": "In 2002 Brazilians elected Lula (Luiz Inácio Lula da Silva) of the Workers Party. Despite charges of corruption, his policies began to reduce social inequality."
+         }
+        },
+        {
+         "lines": [
+          "Later Dilma Rousseff became Brazil's first female president."
+         ]
+        }
+       ],
+       "id": "unionist",
+       "at": [
+        35,
+        9
+       ]
+      },
+      {
+       "name": "Book Lover",
+       "sprite": "c27_reader",
+       "talk": [
+        {
+         "lines": [
+          "I am reading One Hundred Years of Solitude by Gabriel García Márquez. A family in a magic town called Macondo.",
+          "Writers call it magical realism. Our real history felt too strange for plain stories."
+         ],
+         "if": [
+          "!c27_read_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c27_read_met"
+          ],
+          "note": "In the 1960s writers like Jorge Luis Borges and Gabriel García Márquez used \"magical realism,\" mixing the real and the fantastic, and won fame worldwide."
+         }
+        },
+        {
+         "lines": [
+          "In 1922 Brazilian artists held a Modern Art Week in São Paulo, looking for our own style."
+         ]
+        }
+       ],
+       "id": "reader",
+       "at": [
+        11,
+        9
+       ]
+      },
+      {
+       "name": "Street Vendor",
+       "sprite": "c27_market",
+       "talk": [
+        {
+         "lines": [
+          "Women could not vote anywhere in Latin America until Ecuador allowed it in 1929. Brazil followed in 1932.",
+          "In Peru, Bolivia and Ecuador, market women like me run much of the small trade."
+         ],
+         "if": [
+          "!c27_mkt_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c27_mkt_met"
+          ],
+          "note": "Ecuador gave women the vote in 1929, Brazil and Cuba in 1932. Most countries followed in the 1940s and 1950s. Market women controlled much small trade in the Andes."
+         }
+        },
+        {
+         "lines": [
+          "In Argentina it took 15 bills in the senate before women won the vote in 1945."
+         ]
+        }
+       ],
+       "id": "market",
+       "at": [
+        7,
+        21
+       ]
+      },
+      {
+       "name": "Dancer",
+       "sprite": "c27_dancer",
+       "talk": [
+        {
+         "lines": [
+          "We dance in the square every Saturday. Everybody comes."
+         ],
+         "if": [
+          "!c27_dance_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c27_dance_met"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "Samba never gets tired."
+         ]
+        }
+       ],
+       "id": "dancer",
+       "at": [
+        28,
+        21
+       ]
+      },
+      {
+       "name": "Kid with a Wrench",
+       "sprite": "c27_pipekid",
+       "talk": [
+        {
+         "lines": [
+          "I fix pipes and I know my history. Bet you cannot beat me. What does this word mean?"
+         ],
+         "if": [
+          "c27_rio_met",
+          "!c27_q4"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "vocab",
+          "count": 1,
+          "win": {
+           "lines": [
+            "No way! OK, you win this shiny thing."
+           ],
+           "do": {
+            "set": [
+             "c27_q4"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Not quite. Ask me again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Righty tighty, lefty loosey."
+         ]
+        }
+       ],
+       "id": "pipekid",
+       "at": [
+        16,
+        22
+       ]
+      }
+     ]
+    },
+    "clouds": false
+   }
+  }
+ }
+}
