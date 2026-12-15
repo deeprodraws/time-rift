@@ -37,12 +37,12 @@
 **Works** (tested with four slowed-down browsers and a pretend server)
 - Host, join by 4-letter code, explore together, fight the boss together.
 - Everyone sees each other, including inside houses.
-- Time shards are shared by the group.
+- Quests, items, scrolls and time shards are one shared progress, the host's. Your solo save is left alone.
 - Emotes on keys 5 to 0.
 - Join late while the group is exploring (not during a boss fight).
 - If the host leaves, the next player takes over, even mid-fight.
 
-**Each player's own:** quests, minigames, journal and save.
+**Each player's own:** the minigame you play, boss questions and your combo from answering.
 
 **Not proven:** real Chromebooks, your real Firebase server, and school Wi-Fi.
 

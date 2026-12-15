@@ -20,7 +20,7 @@ import { fitCamera } from '../../core/pixel.js';
 import { txt, floatText, burst } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
 import { music } from '../../core/music.js';
-import { loadSave, storeSave } from '../../core/save.js';
+import { loadSave, storeSave, saveId } from '../../core/save.js';
 import { sheetFor, heroFrame } from '../../core/heroanim.js';
 import { Stage } from '../../fight/stage.js';
 import { paintFoes } from '../../fight/sprites.js';
@@ -256,7 +256,8 @@ export default class C4FieldScene extends Phaser.Scene {
     fitCamera(this);
     const chapter = this.cfg.chapter;
     this.area = chapter.world.areas.river;
-    this.state = this.cfg.resume || loadSave(chapter.id) || { area: 'river', flags: {}, taken: {}, shards: 0, charge: 0, notes: [] };
+    this.saveKey = saveId(chapter.id, this.cfg.room);
+    this.state = this.cfg.resume || loadSave(this.saveKey) || { area: 'river', flags: {}, taken: {}, shards: 0, charge: 0, notes: [] };
     const f = this.state.flags;
     this.col = new Column(this.area.c4, f);
     this.over = false;
@@ -465,7 +466,7 @@ export default class C4FieldScene extends Phaser.Scene {
     f.torch = this.me.torch ? 1 : undefined;
     if (!f.torch) delete f.torch;
     this.state.area = 'river';
-    storeSave(this.cfg.chapter.id, this.state);
+    storeSave(this.saveKey, this.state);
     music.stop();
     if (!this.quietExit) sfx.play('exit');   // quiet when we only passed through
     this.quietExit = false;

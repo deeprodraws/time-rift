@@ -301,7 +301,8 @@ src/
 **To play:** the host picks a chapter, then "Host a multiplayer room" on the
 class screen, and reads the 4-letter room code out loud. Everyone else clicks
 "JOIN A ROOM WITH A CODE" on the title screen. Each player picks a class, the
-host presses EXPLORE TOGETHER (walk the chapter as a group, sharing time shards,
+host presses EXPLORE TOGETHER (walk the chapter as a group with one shared quest
+progress, the host's, so your own solo save is left alone,
 then fight the boss) or Skip to boss.
 
 **Emotes:** press 5 to 0 (or click the face button) to show Hi, Nice, Love it,

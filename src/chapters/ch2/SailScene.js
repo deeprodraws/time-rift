@@ -21,7 +21,7 @@ import { txt, button, burst, floatText } from '../../core/ui.js';
 import { DialogBox } from '../../core/dialog.js';
 import { music } from '../../core/music.js';
 import { sfx } from '../../core/sfx.js';
-import { loadSave, storeSave } from '../../core/save.js';
+import { loadSave, storeSave, saveId } from '../../core/save.js';
 import { QuestionDeck } from '../../data/QuestionDeck.js';
 import { clamp, shuffle, rand, pick } from '../../core/util.js';
 import { currentStep } from '../../core/guide.js';
@@ -80,7 +80,8 @@ export default class SailScene extends Phaser.Scene {
     this.deck = new QuestionDeck(chapter.vocab);
     this.quiz = null; this.overlay = null; this.leaving = false; this.invuln = 0;
 
-    this.state = loadSave(chapter.id) || { area: world.start, x: null, y: null, flags: {}, taken: {}, shards: 0, charge: 0, notes: [] };
+    this.saveKey = saveId(chapter.id, this.cfg.room);
+    this.state = loadSave(this.saveKey) || { area: world.start, x: null, y: null, flags: {}, taken: {}, shards: 0, charge: 0, notes: [] };
     this.state.atSea = 1;
     this.state.taken = this.state.taken || {};
     this.state.flags = this.state.flags || {};
@@ -208,7 +209,7 @@ export default class SailScene extends Phaser.Scene {
   save() {
     if (this.leaving && this.state.atSea) return;
     this.state.sea = { x: Math.round(this.bx), y: Math.round(this.by), h: this.heading, t: Math.round(this.seasonT), season: this.season };
-    storeSave(this.chapter.id, this.state);
+    storeSave(this.saveKey, this.state);
   }
 
   ok(conds) {

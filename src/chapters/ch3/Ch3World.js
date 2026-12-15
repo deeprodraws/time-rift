@@ -453,7 +453,8 @@ export default class Ch3World extends WorldScene {
     const old = root.list[root.list.length - 1];
     old.destroy(true);
     root.add(button(this, W / 2 - 90, 164, 180, 22, 'Start over', () => {
-      clearSave(this.chapter.id);
+      clearSave(this.saveKey);
+      if (this.cfg.room) this.cfg.room.restarted = true;
       sfx.play('rift');   // time winds back
       this.fresh = true;
       const cfg = { ...this.cfg, fresh: true };

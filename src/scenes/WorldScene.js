@@ -31,7 +31,7 @@ import { Guide } from '../core/guide.js';
 import { dirOf, heroFrame, sheetFor, DIR_SOUTH } from '../core/heroanim.js';
 import { goHome } from '../core/launch.js';
 import { sfx } from '../core/sfx.js';
-import { loadSave, storeSave, clearSave } from '../core/save.js';
+import { loadSave, storeSave, clearSave, saveId } from '../core/save.js';
 import { QuestionDeck } from '../data/QuestionDeck.js';
 import { WorldPeers } from '../net/WorldPeers.js';
 import { clamp, shuffle, rand, pick } from '../core/util.js';
@@ -93,7 +93,8 @@ export default class WorldScene extends Phaser.Scene {
 
     // A chapter scene that played part of the story (the ch4 river march) hands
     // the state back in cfg.resume, so it survives even where storage is blocked.
-    const saved = this.cfg.resume || (this.cfg.fresh ? null : loadSave(chapter.id));
+    this.saveKey = saveId(chapter.id, this.cfg.room);
+    const saved = this.cfg.resume || (this.cfg.fresh ? null : loadSave(this.saveKey));
     if (this.cfg.resume) this.cfg = { ...this.cfg, resume: null };
     this.state = saved || { area: world.start, x: null, y: null, flags: {}, taken: {}, shards: 0, charge: 0, notes: [] };
     // A chapter with a sea (world.sea) keeps the player on its sailing scene between towns.
@@ -140,7 +141,7 @@ export default class WorldScene extends Phaser.Scene {
     this.cameras.main.fadeIn(400, 0, 0, 0);
     if (arrive) { this.enterArea(this.state.area, null, arrive.at); return; }
     this.enterArea(this.state.area, saved && saved.x != null ? { x: saved.x, y: saved.y } : null);
-    if (saved) this.askContinue();
+    if (saved && !(this.cfg.room && this.cfg.room.guest)) this.askContinue();   // the host decides for a room
     else if (world.intro) this.dialog.say([{ name: world.name, text: world.intro }]);
   }
 
@@ -150,7 +151,7 @@ export default class WorldScene extends Phaser.Scene {
     if (this.fresh) return;
     this.state.x = Math.round(this.px);
     this.state.y = Math.round(this.py);
-    storeSave(this.chapter.id, this.state);
+    storeSave(this.saveKey, this.state);
   }
 
   // conds: ["flag", "!flag", "count>=3", "shards>=6"]. All must hold.
@@ -775,7 +776,8 @@ export default class WorldScene extends Phaser.Scene {
     root.add(txt(this, W / 2, 102, `Time shards ${Math.min(this.state.shards, this.need)}/${this.need}`, { ox: 0.5, oy: 0.5, color: '#7df0ff' }));
     root.add(button(this, W / 2 - 90, 126, 180, 26, 'CONTINUE', () => this.closeOverlay(), { fill: 0x1f6b3a, hover: 0x2f8f52 }));
     root.add(button(this, W / 2 - 90, 164, 180, 22, 'Start over', () => {
-      clearSave(this.chapter.id);
+      clearSave(this.saveKey);
+      if (this.cfg.room) this.cfg.room.restarted = true;   // start the whole group over
       sfx.play('rift');   // time winds back
       this.fresh = true;   // do not write the old progress back on the way out
       const cfg = { ...this.cfg, fresh: true };
