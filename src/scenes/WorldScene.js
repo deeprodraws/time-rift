@@ -173,11 +173,11 @@ export default class WorldScene extends Phaser.Scene {
     (act.clear || []).forEach(f => { delete s.flags[f]; });
     Object.keys(act.add || {}).forEach(k => { s.flags[k] = (s.flags[k] || 0) + act.add[k]; });
     if (act.note && !s.notes.includes(act.note)) s.notes.push(act.note);
-    if (act.shards) {
-      s.shards += act.shards;
+    const won = act.shards ? this.countShards(act) : 0;
+    if (won) {
       sfx.play('pickup');
       burst(this, this.sx(this.px), this.sy(this.py - 10), 0x7df0ff, 12, 30);
-      floatText(this, this.sx(this.px), this.sy(this.py - 22), `Time shard +${act.shards}`, '#7df0ff');
+      floatText(this, this.sx(this.px), this.sy(this.py - 22), `Time shard +${won}`, '#7df0ff');
     }
     if (act.fx) { this.cameras.main.shake(900, 0.008); this.cameras.main.flash(300, 255, 236, 190); sfx.play(RIPPLES.includes(act.mod) ? 'rift' : 'phase'); }
     if (act.charge) s.charge = Math.min(COMBO_CAP, s.charge + act.charge);
@@ -185,6 +185,19 @@ export default class WorldScene extends Phaser.Scene {
     if (act.mod && this.code && this.code.act) this.code.act(this, act.mod);
     this.refresh();
     this.save();
+  }
+
+  // Add an act's shards. `got` remembers where each one came from, so that in a
+  // multiplayer room nothing is counted twice (see net/WorldPeers.js).
+  countShards(act) {
+    const s = this.state, from = act.src || 'act:' + ((act.set || []).join('+') || act.note || 'shards');
+    s.got = s.got || {};
+    const owed = (s.team && s.team[from]) || 0;   // already handed to us by a teammate
+    const won = Math.max(0, act.shards - owed);
+    if (owed) s.team[from] = Math.max(0, owed - act.shards);
+    s.shards += won;
+    if (won) s.got[from] = (s.got[from] || 0) + won;
+    return won;
   }
 
   // ---------- areas ----------
@@ -575,7 +588,7 @@ export default class WorldScene extends Phaser.Scene {
     this.shards.splice(this.shards.indexOf(shard), 1);
     shard.img.destroy(); shard.sh.destroy(); shard.glow.destroy();
     this.state.taken[shard.eid] = 1;
-    this.apply({ shards: 1, note: shard.text });
+    this.apply({ shards: 1, note: shard.text, src: shard.eid });
     const s = this.state;
     const pages = [];
     if (shard.text) pages.push({ name: `Time shard ${s.shards}/${this.need}`, text: shard.text });

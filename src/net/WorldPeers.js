@@ -4,14 +4,15 @@
 //
 //   /rooms/{CODE}/players/{uid}/pos   { a: area, x, y, d: facing (0-7), m: 1 while walking }
 //   /rooms/{CODE}/players/{uid}/gate  this player asks the host to start the boss fight
+//   /rooms/{CODE}/players/{uid}/got   { where it came from: how many } as text: their time shards
 //
 // Both live under the player's own seat, which every player may already write,
 // so this needs no change to the database rules. The Room already listens to
 // the seats, so positions arrive through its 'change' event.
 //
-// Each player keeps their own quests, shards and save for the chapter. Anyone
-// who has enough shards and walks into the rift gate pulls the whole room into
-// the boss fight. Positions are sent at most 5 times a second, only while they
+// Each player keeps their own quests and save for the chapter. Time shards are
+// shared: a shard anyone finds counts for the whole room, once. Anyone who has
+// enough and walks into the rift gate pulls everyone into the boss fight. Positions are sent at most 5 times a second, only while they
 // change, and smoothed on the other side, so it stays light for Chromebooks and
 // inside Firebase's free plan.
 
@@ -31,6 +32,8 @@ export class WorldPeers {
     this.uid = this.room.uid;
     this.peers = {};          // uid -> { a, x, y, d, m, view }
     this.lastSent = '';
+    this.lastGot = '';
+    this.seenGot = {};
     this.lastSendAt = 0;
     this.layer = null;
     this.going = false;
@@ -58,6 +61,7 @@ export class WorldPeers {
     for (const uid in seats) {
       if (uid === this.uid) continue;
       const seat = seats[uid], v = seat.pos;
+      if (seat.got) this.takeShards(uid, seat.got);
       if (!v) { this.dropPeer(uid); continue; }
       const p = this.peers[uid] || (this.peers[uid] = { view: null });
       if (p.look !== seat.name + seat.cls) { p.look = seat.name + seat.cls; this.hide(p); }   // redraw after a class change
@@ -67,6 +71,57 @@ export class WorldPeers {
     // The host is the one who starts the fight for everyone.
     const meta = this.room.meta;
     if (this.room.isHost && meta && meta.status === 'world' && Object.values(seats).some(s => s.gate)) this.room.start().catch(() => {});
+  }
+
+  // A teammate's shards: add whatever we do not have from the same places.
+  takeShards(uid, text) {
+    const s = this.scene, state = s.state;
+    if (!state || !s.layer || this.going || this.seenGot[uid] === text) return;
+    this.seenGot[uid] = text;
+    let theirs;
+    try { theirs = JSON.parse(text); } catch (e) { return; }
+    state.got = state.got || {};
+    state.team = state.team || {};
+    let added = 0;
+    for (const from in theirs) {
+      const n = Math.min(20, Math.floor(theirs[from]) || 0);
+      const mine = state.got[from] || 0;
+      if (n <= mine) continue;
+      // Old saves have no `got` list: the map or the quest flags say if we already have it.
+      const had = !mine && (from.startsWith('act:') ? from.slice(4).split('+').every(f => state.flags[f]) : !!state.taken[from]);
+      state.got[from] = n;
+      if (!from.startsWith('act:')) this.removeShard(from);
+      if (had) continue;
+      state.team[from] = (state.team[from] || 0) + n - mine;
+      added += n - mine;
+    }
+    if (!added) return;
+    const before = state.shards;
+    state.shards += added;
+    sfx.play('pickup');
+    floatText(s, s.sx(s.px), s.sy(s.py - 30), `${this.nameOf(uid)} found a time shard +${added}`, '#7df0ff');
+    if (before < s.need && state.shards >= s.need && !s.dialog.active) s.dialog.say([{ name: 'The rift stirs', text: 'Your team has enough shards. Whoever walks into the rift takes everyone to the boss.' }]);
+    s.refresh();
+    s.save();
+  }
+
+  // Take a shard a teammate picked up off our map too.
+  removeShard(eid) {
+    const s = this.scene;
+    s.state.taken[eid] = 1;
+    const i = s.shards.findIndex(x => x.eid === eid);
+    if (i < 0) return;
+    const [x] = s.shards.splice(i, 1);
+    x.img.destroy(); x.sh.destroy(); x.glow.destroy();
+  }
+
+  sendShards() {
+    const got = this.scene.state.got;
+    if (!got) return;
+    const text = JSON.stringify(got);
+    if (text === this.lastGot) return;
+    this.lastGot = text;
+    this.api.set(this.room.ref('players/' + this.uid + '/got'), text).catch(err => this.warn(err));
   }
 
   dropPeer(uid) {
@@ -100,6 +155,12 @@ export class WorldPeers {
     p.view = null;
   }
 
+  // Seats can arrive before our map is ready, so look again each frame (cheap: text compare).
+  readShards() {
+    const seats = this.room.players || {};
+    for (const uid in seats) if (uid !== this.uid && seats[uid].got) this.takeShards(uid, seats[uid].got);
+  }
+
   // ---------- every frame ----------
 
   // A problem drawing the others must never freeze your own game.
@@ -119,6 +180,8 @@ export class WorldPeers {
       Object.values(this.peers).forEach(p => { if (p.view) { p.view.tag.destroy(); p.view = null; } });
     }
     this.send(time);
+    this.sendShards();
+    this.readShards();
 
     const here = s.state.area;
     for (const uid in this.peers) {

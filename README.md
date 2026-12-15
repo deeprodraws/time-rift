@@ -301,7 +301,8 @@ src/
 **To play:** the host picks a chapter, then "Host a multiplayer room" on the
 class screen, and reads the 4-letter room code out loud. Everyone else clicks
 "JOIN A ROOM WITH A CODE" on the title screen. Each player picks a class, the
-host presses START. Multiplayer is the boss fight only (no story mode yet).
+host presses EXPLORE TOGETHER (walk the chapter as a group, sharing time shards,
+then fight the boss) or Skip to boss.
 
 The host should keep the game tab in front. If the host closes the tab, the
 room is deleted and everyone returns to the menu.
