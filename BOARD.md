@@ -39,6 +39,7 @@ Only the merge owner fixes conflicts in these. Everyone else leaves them alone o
 | Play-test chapters 16 to 22 as a person | D | `all-chapters` | Not started | See TODO.md |
 | Tavern "The Lost Hour" with arena door | Duet (tavern), Code-3 (arena door) | `tavern` (e499f8e) | Pushed, not merged. Door to the arena and back tested in a browser | D plays it, then merge owner merges |
 | Knowledge Arena | Code-3 | `arena` (same commit as `tavern`) | Pushed, not merged. One computer, 1 to 4 players | Merge together with `tavern`. `ArchiveScene.js` and `main.js` will clash: keep the `back` setting from `arena`, and keep the hub stairs too |
+| Knowledge Arena: The Descent (solo, 7 questions, rare answers take you deeper) | Code-3 | `descent` (built on `arena`) | In progress | Rules, screen, about 40 more questions from the textbook. Works only in `src/arena/` and `data/arena/`. Pass the Artifact comes after it |
 | Publish Firebase rules for tavern and arena | D | `tavern` (`firebase-rules.json`) | Waiting on D | D publishes the rules (other players need them) |
 | Progression: Codex and achievements | open | `progression` (ae223df) | Pushed, not merged, never browser-tested | Browser play-test, then merge. Codex entries exist only for ch6, 7, 8, 14, 15 |
 | Art kit and style guide | open | `art-kit` (93efa1b) | Pushed, not merged | D decides whether to merge |
