@@ -49,7 +49,7 @@ export class WorldPeers {
     this.room.on('closed', this.onClosed);
     this.room.on('newhost', this.onNewHost);
     // So friends can join late: the code stays on screen.
-    this.codeText = txt(scene, W - 4, 40, 'Room ' + this.room.code, { ox: 1, color: '#c9b8ff' }).setDepth(102);
+    this.codeText = txt(scene, W - 4, 40, 'Room ' + this.room.code, { ox: 1, color: '#ffffff' }).setStroke('#120e1c', 3).setDepth(102);
     this.room.on('change', this.onChange);
 
     this.emotes = this.emotesFor(scene);
