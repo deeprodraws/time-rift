@@ -203,6 +203,15 @@
       "years": "1870-1920s",
       "color": "#7a7458",
       "file": "ch22-world-war-one.json"
+    },
+    {
+      "id": "ch23-between-the-wars",
+      "title": "Chapter 23: The World Between the Wars: Revolutions, Depression, and Authoritarian Response",
+      "subtitle": "Jazz and revolutions, a crash and the strongmen",
+      "number": 23,
+      "years": "1910s-1930s",
+      "color": "#5a4a7a",
+      "file": "ch23-between-the-wars.json"
     }
   ]
 }
