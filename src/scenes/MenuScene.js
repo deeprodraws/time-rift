@@ -18,7 +18,7 @@
 
 import { W, H, CLASSES, CLASS_ORDER } from '../config.js';
 import { fitCamera } from '../core/pixel.js';
-import { txt, button } from '../core/ui.js';
+import { txt, button, chapterHeading, titleParts } from '../core/ui.js';
 import { sfx } from '../core/sfx.js';
 import { music } from '../core/music.js';
 import { startChapter, HAS_ARENA } from '../core/launch.js';
@@ -29,6 +29,7 @@ const SP = 110;            // space between islands
 const PARALLAX = 0.35;     // how fast the skyline moves next to the river
 const ISLE_Y = 100;        // where an island's grass sits
 const LAST = 'timeRift.menu.chapter';
+const CARD_TEXT_W = 240;   // room for the title on the chapter card, left of the Play button
 const toInt = c => (Math.round(c[0]) << 16) | (Math.round(c[1]) << 8) | Math.round(c[2]);
 const brighten = c => c.map(v => v + (255 - v) * 0.25);
 
@@ -210,8 +211,15 @@ export default class MenuScene extends Phaser.Scene {
     });
     this.cardLabel.setText(c.num != null ? 'CHAPTER ' + c.num : 'BONUS RIFT');
     this.cardYears.setText(c.meta.years || c.meta.era || '');
-    fit(this.cardTitle, c.name, 236, 16);
-    fit(this.cardSub, c.meta.subtitle || '', 236, 16);
+    // A long title goes on two lines: the main title, then the rest of it where the
+    // subtitle usually sits, so the card never runs under the Play button.
+    if (fit(this.cardTitle, c.name, CARD_TEXT_W, 16, 13)) fit(this.cardSub, c.meta.subtitle || '', CARD_TEXT_W, 16);
+    else {
+      const p = titleParts(c.meta.title);
+      const [a, b] = p.rest && p.name === c.name ? [p.main, p.rest] : halves(c.name);
+      fit(this.cardTitle, a, CARD_TEXT_W, 16, 11);
+      fit(this.cardSub, b, CARD_TEXT_W, 16, 10);
+    }
     this.cardSave.setText(loadSave(c.meta.id) ? 'saved story' : '');
     this.cardBox.setStrokeStyle(1, c.color);
     this.playBtn.rect.setStrokeStyle(2, c.color);
@@ -318,7 +326,10 @@ export default class MenuScene extends Phaser.Scene {
   showClasses(meta) {
     this.mode = 'classes';
     this.setPage(() => {
-      this.page.add(txt(this, W / 2, 78, (meta ? meta.title : 'RIFT ISLAND') + '  -  CHOOSE YOUR CLASS', { ox: 0.5, oy: 0.5, color: '#9c96c8', wrap: W - 16, align: 'center', spacing: -3 }));
+      // one line, right above the class cards: the short chapter heading, shrunk if need be
+      const head = txt(this, W / 2, 78, '', { ox: 0.5, oy: 0.5, color: '#9c96c8' });
+      fit(head, (meta ? chapterHeading(meta.title) : 'RIFT ISLAND') + '  -  CHOOSE YOUR CLASS', W - 16, 16, 10);
+      this.page.add(head);
       const cw = 108, gap = 8, x0 = (W - (cw * 4 + gap * 3)) / 2;
       CLASS_ORDER.forEach((id, i) => {
         const c = CLASSES[id];
@@ -367,8 +378,21 @@ export default class MenuScene extends Phaser.Scene {
   }
 }
 
-// Set a text and shrink it until it fits the width.
-function fit(t, str, maxW, size) {
+// Set a text and shrink it until it fits the width, but not below min.
+// Says whether it fits.
+function fit(t, str, maxW, size, min = 9) {
   t.setText(str).setFontSize(size);
-  while (t.width > maxW && size > 9) t.setFontSize(--size);
+  while (t.width > maxW && size > min) t.setFontSize(--size);
+  return t.width <= maxW;
+}
+
+// Split a long line into two halves at the space nearest the middle.
+function halves(str) {
+  const words = str.split(' ');
+  let best = [str, ''], diff = Infinity;
+  for (let i = 1; i < words.length; i++) {
+    const a = words.slice(0, i).join(' '), b = words.slice(i).join(' ');
+    if (Math.abs(a.length - b.length) < diff) { diff = Math.abs(a.length - b.length); best = [a, b]; }
+  }
+  return best;
 }

@@ -60,7 +60,7 @@
   },
   {
    "at": [
-    24,
+    25,
     22
    ],
    "key": "b5_mosque",
@@ -421,8 +421,8 @@
  "sea": [
   {
    "at": [
-    16,
-    6
+    15,
+    5
    ],
    "key": "b5_stilt2",
    "name": "A Market Woman's Stilt House",
@@ -441,7 +441,7 @@
   {
    "at": [
     23,
-    7
+    6
    ],
    "key": "b5_mosque_d",
    "name": "The Coastal Mosque",
@@ -460,8 +460,8 @@
   },
   {
    "at": [
-    44,
-    11
+    43,
+    10
    ],
    "key": "b5_stilt",
    "name": "A Sailor's Stilt House",

@@ -6,7 +6,7 @@
 
 import { W, H, CLASSES, CLASS_ORDER } from '../config.js';
 import { fitCamera } from '../core/pixel.js';
-import { txt, button } from '../core/ui.js';
+import { txt, button, chapterHeading } from '../core/ui.js';
 import { sfx } from '../core/sfx.js';
 import { music } from '../core/music.js';
 import { loadChapter } from '../data/chapters.js';
@@ -175,7 +175,7 @@ export default class LobbyScene extends Phaser.Scene {
     add(txt(this, 96, 48, 'ROOM CODE', { ox: 0.5, oy: 0.5, color: '#9c96c8' }));
     add(this.add.rectangle(96, 76, 150, 36, 0x14102a).setStrokeStyle(2, 0x7df0ff));
     add(txt(this, 96, 76, room.code.split('').join(' '), { title: true, size: 16, ox: 0.5, oy: 0.5, color: '#7df0ff' }));
-    add(txt(this, 96, 104, room.meta.chapterTitle || '', { ox: 0.5, wrap: 170, align: 'center', color: '#c9b8ff', spacing: -2 }));
+    add(txt(this, 96, 104, chapterHeading(room.meta.chapterTitle || ''), { ox: 0.5, wrap: 170, align: 'center', color: '#c9b8ff', spacing: -2 }));
 
     // Seats
     add(txt(this, 210, 40, `PLAYERS ${seats.length}/${MAX_PLAYERS}`, { color: '#9c96c8' }));
