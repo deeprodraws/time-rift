@@ -43,6 +43,7 @@ Only the merge owner fixes conflicts in these. Everyone else leaves them alone o
 | Art kit and style guide | open | `art-kit` (93efa1b) | Pushed, not merged | D decides whether to merge |
 | Boss rework (unique mechanics, several phases) | open | none yet | Parked until all chapters are merged | Agree a design with D first. Ideas in docs/boss-fights.md |
 | Per-location mood references | open | none | Parked | D saves reference images first |
+| Fix chapter 22 title overflow and door markers off the drawn doors | Duet | `fix-title-doors` | In progress | Duet fixes title layout and door placement, then Code-1 merges |
 
 ## Done and already in `all-chapters`
 Chapters 1 to 22, `rift-island-hub`, `open-world-mp`, `fights-v2` and `release`, `minigames-v2`. These branches need no more work.
