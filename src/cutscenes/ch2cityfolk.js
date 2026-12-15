@@ -2,7 +2,7 @@
 // from the heroes' parts, and a silk merchant close up. Original art in code.
 
 import { W, H } from '../config.js';
-import { rect, poly, oval, blob, curve, stroke, onto, outline } from '../core/anime.js';
+import { rect, poly, oval, blob, curve, stroke, onto, outline, mix } from '../core/anime.js';
 import { INK, eyes } from './kit.js';
 import { HERO_W, HERO_H, HERO_FRAMES, part, cloth, leg, torso, face, neck, rim } from './heroes.js';
 import { reach, hand } from './limbs.js';
@@ -184,22 +184,25 @@ function paintMerchant(c, blink, sway) {
     oval(g, '#c88c64', 62, 76, 7, 10); oval(g, shade, 63, 77, 4, 6); stroke(g, light, curve([[57, 70], [60, 66], [66, 68]]), 1);
     oval(g, gold, 61, 89, 3, 4); oval(g, dark, 61, 89, 1.4, 2);
   });
-  sheet(g => {           // the head, with the nose breaking its outline
+  sheet(g => {           // the head
     poly(g, skin, curve([[64, 56], [74, 42], [108, 42], [121, 52], [121, 64], [124, 78], [121, 98], [108, 112], [92, 112], [76, 100], [66, 82]], true));
-    poly(g, skin, curve([[112, 60], [119, 62], [125, 72], [131, 83], [127, 88], [114, 88], [108, 80]], true));
     onto(g, () => {
       poly(g, shade, [[60, 40], [80, 40], [76, 60], [80, 76], [74, 92], [80, 112], [60, 112]]);      // away from the sun
       for (let y = 44; y < 100; y += 2) rect(g, shade, y < 60 ? 78 : y < 76 ? 77 : 76, y, 3, 1);
       poly(g, light, [[96, 46], [118, 48], [121, 56], [108, 58], [98, 55]]);                         // brow
       oval(g, '#e4b088', 92, 81, 8, 4);                                                              // cheekbone
       g.globalAlpha = 0.16; oval(g, '#e06058', 90, 87, 8, 4); g.globalAlpha = 1;
-      stroke(g, light, [[116, 64], [122, 74], [128, 83]], 3, 2);                                     // ridge of the nose, in the sun
-      stroke(g, shade, curve([[106, 62], [108, 72], [106, 82], [109, 87]]), 2, 1);                   // its shadowed side
-      poly(g, shade, [[108, 86], [128, 86], [124, 90], [110, 90]]); rect(g, dark, 117, 86, 5, 2);
+      // nose: it starts between the eyes and stays inside the face, the far eye sits past it
+      const ny = 84, tip = 109;
+      poly(g, shade, curve([[103, 62], [106, 70], [tip + 3, ny - 4], [tip + 4, ny + 1], [tip, ny + 4], [tip - 4, ny - 4], [102, 70]], true));
+      stroke(g, light, curve([[102, 65], [104, 73], [tip - 2, ny - 3]]), 3, 4);
+      oval(g, mix(skin, light, 0.5), tip - 2, ny - 1, 4, 3);
+      stroke(g, dark, curve([[tip - 9, ny - 2], [tip - 10, ny + 2], [tip - 6, ny + 4], [tip, ny + 4], [tip + 4, ny + 1]]), 1);
+      rect(g, dark, tip - 7, ny + 2, 3, 2);
       rect(g, shade, 84, 61, 14, 2); rect(g, shade, 110, 61, 9, 2);                                  // sockets
     });
   });
-  eyes(c, 91, 115, 69, blink, { look: 2, iris: '#5c3818' });
+  eyes(c, 89, 114, 69, blink, { look: 2, iris: '#5c3818' });
   stroke(c, hair, curve([[78, 62], [85, 57], [93, 57], [101, 61]]), 4, 2); stroke(c, hair, curve([[108, 60], [114, 56], [121, 59]]), 4, 2);
   sheet(g => {           // the beard: cheeks, jaw and chin, combed forward to a soft point
     blob(g, hair, [[64, 64], [70, 66], [74, 80], [80, 91], [90, 97], [98, 94], [108, 92], [118, 92], [125, 90], [127, 100], [124, 113], [114, 125], [102, 128], [88, 121], [75, 108], [67, 90]]);
@@ -211,11 +214,11 @@ function paintMerchant(c, blink, sway) {
       stroke(g, '#a86c48', curve([[125, 94], [124, 108], [114, 122]]), 2, 1);
     });
   });
-  oval(c, '#b85c4c', 110, 102, 8, 3); rect(c, '#5c2024', 103, 101, 15, 1); rect(c, '#e09080', 107, 103, 7, 1);   // lips, with a small smile
-  rect(c, '#5c2024', 101, 100, 2, 1); rect(c, '#5c2024', 118, 100, 2, 1);
+  oval(c, '#b85c4c', 107, 102, 8, 3); rect(c, '#5c2024', 100, 101, 15, 1); rect(c, '#e09080', 104, 103, 7, 1);   // lips, with a small smile
+  rect(c, '#5c2024', 98, 100, 2, 1); rect(c, '#5c2024', 115, 100, 2, 1);
   sheet(g => {           // moustache, swept out from under the nose
-    blob(g, '#3a2018', [[92, 101], [94, 96], [103, 91], [116, 90], [124, 91], [129, 96], [122, 99], [114, 97], [104, 100], [96, 104]]);
-    onto(g, () => stroke(g, '#8c5840', curve([[96, 99], [104, 94], [114, 93], [124, 94]]), 1));
+    blob(g, '#3a2018', [[90, 102], [92, 97], [100, 93], [107, 94], [114, 93], [121, 96], [123, 101], [115, 99], [107, 98], [99, 101]]);
+    onto(g, () => stroke(g, '#8c5840', curve([[94, 99], [101, 95], [107, 96], [114, 95], [120, 97]]), 1));
   }, null);
   sheet(g => {           // cap of crimson felt, a brocade band, a jewel
     blob(g, '#b02840', [[58, 56], [59, 32], [74, 13], [98, 7], [118, 15], [127, 34], [126, 54], [94, 46]]);
@@ -236,37 +239,17 @@ function paintMerchant(c, blink, sway) {
     rect(g, gold, 44 - tip, 77, 7, 4); poly(g, '#c83c58', [[44 - tip, 81], [51 - tip, 81], [53 - tip * 2, 98], [42 - tip * 2, 98]]);
     onto(g, () => { for (let i = 0; i < 3; i++) rect(g, i === 1 ? '#f08088' : '#8c2040', 44 - tip + i * 3, 82, 1, 16); });
   });
-  c.save(); c.translate(0, -12);
-  sheet(g => {           // his sleeve, the hand raised to show the silk
-    poly(g, '#70408c', [[122, 220], [132, 180], [156, 172], [178, 220]]);
-    onto(g, () => poly(g, '#54306c', [[120, 220], [130, 180], [140, 178], [138, 220]]));
-    stroke(g, '#a87020', [[134, 182], [158, 173]], 8); stroke(g, gold, [[134, 181], [158, 172]], 5);
-    for (let i = 0; i < 5; i++) rect(g, '#c83048', 136 + i * 5, 179 - i * 1.7, 2, 2);
-  });
-  sheet(g => {           // the silk
-    poly(g, '#2c98a0', curve([[128, 144], [146, 138], [166, 142], [176, 158], [172, 178], [180, 200], [176, 220], [148, 220], [150, 196], [138, 176], [126, 160]], true));
+  sheet(g => {           // his wares: a length of teal silk thrown over the shoulder, hanging in deep folds
+    poly(g, '#2c98a0', curve([[118, 126], [128, 116], [144, 118], [160, 130], [168, 150], [172, 190], [174, 228], [122, 228], [124, 190], [122, 154]], true));
     onto(g, () => {
-      for (const [pts, col, w] of [[[[134, 146], [152, 168], [158, 220]], '#1c6478', 6], [[[148, 142], [164, 166], [166, 220]], '#70d4cc', 4], [[[160, 142], [174, 166], [174, 220]], '#1c6478', 5], [[[150, 142], [166, 166], [168, 220]], '#d0fff0', 1]]) stroke(g, col, curve(pts), w);
-      for (let j = 0; j < 6; j++) for (let i = 0; i < 4; i++) { const x = 132 + i * 12 + (j % 2) * 6, y = 148 + j * 12; rect(g, gold, x, y - 1, 1, 3); rect(g, gold, x - 1, y, 3, 1); }
-      stroke(g, gold, curve([[128, 148], [146, 142], [166, 146], [176, 160]]), 1);
+      poly(g, '#1c6478', curve([[156, 124], [180, 140], [184, 228], [160, 228], [160, 180], [154, 146]], true));
+      for (const [x, w] of [[128, 5], [142, 6], [155, 4]]) stroke(g, '#1c6478', curve([[x - 2, 122], [x + 1, 160], [x - 1 + (sway ? 1 : 0), 228]]), w, w + 1);
+      for (const x of [123, 135, 149, 165]) stroke(g, '#70d4cc', curve([[x + 1, 124], [x + 2, 160], [x, 228]]), 2, 3);
+      stroke(g, '#d0fff0', curve([[136, 120], [138, 160], [136, 228]]), 1);
+      for (let j = 0; j < 9; j++) for (let i = 0; i < 4; i++) { const x = 127 + i * 12 + (j % 2) * 6, y = 130 + j * 12; rect(g, gold, x, y - 2, 1, 5); rect(g, gold, x - 2, y, 5, 1); rect(g, '#fff4c0', x, y, 1, 1); }
+      stroke(g, '#a87020', curve([[118, 128], [124, 156], [125, 190], [123, 228]]), 5); stroke(g, gold, curve([[118, 128], [124, 156], [125, 190], [123, 228]]), 3);
     });
   });
-  // four fingers curled round the cloth, each its own piece, then the back of the hand and the thumb
-  for (let i = 3; i >= 0; i--) sheet(g => {
-    const y = 152 + i * 6;
-    stroke(g, skin, [[148, y + 2], [158, y - 1], [165 - i * 1.5, y + 1]], 7, 6);
-    onto(g, () => { stroke(g, light, [[150, y - 1], [158, y - 4], [163 - i * 1.5, y - 2]], 1); stroke(g, shade, [[148, y + 5], [158, y + 2], [165 - i * 1.5, y + 4]], 2); rect(g, '#f8dcc0', 162 - i * 1.5, y - 1, 3, 3); });
-  });
-  sheet(g => {
-    blob(g, skin, [[136, 184], [134, 170], [138, 156], [146, 150], [154, 151], [156, 160], [155, 172], [148, 184]]);
-    onto(g, () => {
-      poly(g, shade, [[130, 190], [132, 164], [140, 152], [142, 170], [142, 190]]);
-      for (let i = 0; i < 4; i++) { rect(g, light, 150, 153 + i * 6, 4, 2); rect(g, shade, 149, 157 + i * 6, 6, 1); }
-    });
-  });
-  sheet(g => { stroke(g, skin, [[144, 154], [150, 146], [158, 143]], 8, 6); onto(g, () => { stroke(g, light, [[144, 151], [150, 143], [157, 141]], 1); rect(g, '#f8dcc0', 157, 141, 3, 3); }); });
-  sheet(g => { rect(g, gold, 154, 157, 4, 6); oval(g, '#c83048', 156, 160, 2.4, 2.4); rect(g, '#ffb0b0', 155, 158, 1, 1); });
-  c.restore();
 }
 
 export const merchant = (A, blink, sway) => A.bake(`c2city_merchant_${blink}${sway}`, BW, BH, c => {

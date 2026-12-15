@@ -353,6 +353,7 @@
  "cutscenes": {
   "intro": [
    {
+    "anim": "ch2/monsoon",
     "bg": "ocean",
     "time": "dawn",
     "title": "Around 1200 C.E.",
@@ -398,6 +399,7 @@
     ]
    },
    {
+    "anim": "ch2/song",
     "bg": "china",
     "title": "Song China",
     "sub": "Scholars and inventions",
@@ -446,6 +448,7 @@
     ]
    },
    {
+    "anim": "ch2/city",
     "bg": "walls",
     "time": "dusk",
     "title": "Constantinople",
@@ -481,6 +484,7 @@
     ]
    },
    {
+    "anim": "ch2/steppe",
     "bg": "steppe",
     "weather": "sand",
     "title": "On the steppe",
@@ -544,6 +548,7 @@
     ]
    },
    {
+    "anim": "ch2/stormrift",
     "bg": "rift",
     "title": "The Monsoon Sea",
     "sub": "Chapter 2",
@@ -585,6 +590,7 @@
   ],
   "outro": [
    {
+    "anim": "ch2/breaks",
     "bg": "storm",
     "title": "The storm breaks",
     "sub": "For now",
@@ -619,6 +625,7 @@
     ]
    },
    {
+    "anim": "ch2/sailOn",
     "bg": "ocean",
     "time": "dusk",
     "title": "The dhows sail on",

@@ -214,6 +214,7 @@
  "cutscenes": {
   "intro": [
    {
+    "anim": "ch3/kuriltai",
     "bg": "steppe",
     "time": "dawn",
     "title": "1206",
@@ -297,6 +298,7 @@
     ]
    },
    {
+    "anim": "ch3/khwarazm",
     "bg": "walls",
     "time": "smoke",
     "weather": "embers",
@@ -381,6 +383,7 @@
     ]
    },
    {
+    "anim": "ch3/riftroad",
     "bg": "rift",
     "time": "dark",
     "title": "A rift opens",

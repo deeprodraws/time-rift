@@ -6,8 +6,8 @@
 
 import { W, H } from '../config.js';
 import { rect, poly, oval, blob, curve, stroke, onto, rnd, wash, cloud, mix } from '../core/anime.js';
-import { INK, ease, zoomTo, talkFace, riftTear, heroParty, eyes, lips } from './kit.js';
-import { tiny, folkFrame, elder, keeper, gatherer, hunter, fireMaker, makerArm, elderBig, STALK } from './ch1people.js';
+import { INK, ease, zoomTo, talkFace, riftTear, heroParty, eyes } from './kit.js';
+import { tiny, folkFrame, elder, keeper, gatherer, hunter, fireMaker, elderBig } from './ch1people.js';
 import { layer } from './ch2cityfolk.js';
 
 // ---------------------------------------------------------------- people, any size
@@ -617,51 +617,62 @@ function caveWall(c, floor) {
 function fire(A) {
   let now = 0, line = 0, since = 0;
   const near = [], wide = [];
-  const SX = 286, BASE = 201;                     // where the stalk drills
+  const SX = 306, BASE = 206, MX = 100, MY = 8;     // where the fire is laid, and where the woman's picture goes
+  const stage = () => now < 2300 ? 0 : now < 3600 ? 1 : now < 4900 ? 2 : 3, puff = () => now > 900 && now % 1500 > 700 && now < 8600;
 
   near.push(A.image(A.bake('c1_fire_wall', W, H, c => caveWall(c, 196))));
   near.push(A.live((c, f) => {
     if (line !== 0) return;
     const lit = ease((now - 3000) / 1800);
-    glow(c, SX + 12, 188, 90 + 170 * lit, '#ff9838', 0.12 + lit * 0.5 + Math.sin(f / 1.7) * 0.02);
+    glow(c, SX, 190, 90 + 170 * lit, '#ff9838', 0.12 + lit * 0.5 + Math.sin(f / 1.7) * 0.02);
     // her shadow thrown on the rock
     c.globalAlpha = 0.45 * lit;
     blob(c, '#0c0614', [[60, 196], [40, 120], [70, 50], [130, 26], [168, 60], [150, 120], [180, 196]]);
     c.globalAlpha = 1;
   }));
-  near.push(A.image(A.bake('c1_fire_board', W, H, c => {       // the fire-stick on the ground with its worn holes
-    layer(c, g => {
-      poly(g, '#a87848', [[244, BASE], [330, BASE - 2], [334, BASE + 6], [246, BASE + 9]]);
-      onto(g, () => { rect(g, '#7c5030', 240, BASE + 5, 100, 5); stroke(g, '#d8a870', [[246, BASE + 1], [328, BASE - 1]], 1); for (let i = 0; i < 9; i++) rect(g, '#8c6038', 250 + i * 9, BASE + 3 + i % 2, 5, 1); });
-      for (const x of [256, 270, 286, 302, 316]) { oval(g, '#24100c', x, BASE + 1, 4, 2); rect(g, '#5c3420', x - 2, BASE + 3, 4, 2); }
+  near.push(A.image(A.bake('c1_fire_wood', W, H, c => {        // dry juniper stacked and ready behind her
+    shadow(c, 64, 208, 46, 0.5);
+    for (const [x, y, w] of [[24, 205, 78], [34, 196, 64], [28, 187, 66], [42, 178, 46]]) layer(c, g => {
+      stroke(g, '#7c5238', [[x, y], [x + w, y - 2]], 10, 9);
+      onto(g, () => { stroke(g, '#a87850', [[x, y - 3], [x + w, y - 5]], 2); for (let i = 0; i < 7; i++) stroke(g, '#4c3024', [[x + 8 + i * 12, y + (i % 3) * 2 - 1], [x + 15 + i * 12, y + (i % 3) * 2 - 2]], 1); });
+      oval(g, '#d8a878', x + w, y - 2, 3.4, 5); oval(g, '#9c6c48', x + w, y - 2, 1.6, 2.6);
     });
   })));
-  const MX = SX - STALK, MY = 8;                  // the woman's picture, so the stalk runs between her palms
-  const woman = A.image(fireMaker(A, 0, 0), MX, MY);
+  for (let i = 0; i < 8; i++) fireMaker(A, 0, i & 1, i >> 1);      // painted before the shot opens, so nothing stutters later
+  const woman = A.image(fireMaker(A, 0, 0, 0), MX, MY);
   near.push(woman);
+  near.push(A.image(A.bake('c1_fire_kit', W, H, c => {         // her fire kit, laid down beside the fire: hearth board, stalk and spare tinder
+    shadow(c, 392, 196, 52, 0.5); shadow(c, 398, 211, 62, 0.45);
+    layer(c, g => {
+      poly(g, '#a87848', [[346, 186], [434, 183], [440, 192], [348, 196]]); poly(g, '#6c4428', [[348, 196], [440, 192], [440, 197], [349, 201]]);
+      onto(g, () => { stroke(g, '#e0b078', [[346, 187], [434, 184]], 1); for (let i = 0; i < 12; i++) rect(g, '#8c6038', 352 + (i * 29) % 80, 188 + (i * 5) % 6, 6, 1); });
+      for (const [x, d] of [[360, 1], [375, 1], [391, 2], [407, 0], [423, 0]]) { if (d === 2) { oval(g, '#54301c', x, 190, 8, 4); rect(g, '#1c0c0c', x - 3, 191, 6, 9); } oval(g, '#1c0c0c', x, 189, 5, 2.6); if (d) rect(g, '#54301c', x - 2, 192, 4, 7); rect(g, '#d8a870', x - 3, 192, 6, 1); }
+    });
+    layer(c, g => {                                            // the yucca stalk, as long as her arm, its tip burned black
+      stroke(g, '#c8a064', [[352, 211], [450, 206]], 6, 5); onto(g, () => { stroke(g, '#f4dca0', [[352, 209], [450, 204]], 1); stroke(g, '#94703c', [[352, 213], [450, 208]], 1); for (let x = 374; x < 446; x += 16) stroke(g, '#8c6438', [[x, 205], [x + 3, 214]], 1); rect(g, '#2c1410', 344, 204, 14, 12); rect(g, '#7c4424', 358, 204, 3, 12); });
+    });
+    for (let i = 0; i < 4; i++) stroke(c, i % 2 ? '#d8b878' : '#a88450', [[450, 206], [457, 201 + i * 3]], 2, 1);
+  })));
 
   near.push(A.live((c, f) => {
     if (line !== 0) return;
-    const spin = now < 4300;
-    // dry yucca leaves heaped beside the hole
-    const r = rnd(5);
-    for (let i = 0; i < 70; i++) { const a = r() * Math.PI, len = 8 + r() * 16, x = 304 + r() * 26, y = BASE + 6 + r() * 7; stroke(c, ['#d8bc78', '#a88c50', '#7c6438', '#f0dca0'][i % 4], [[x, y], [x + Math.cos(a) * len, y - Math.sin(a) * len * 0.6]], 1); }
-    // the yucca stalk, held upright, turning
-    stroke(c, INK, [[SX, 104], [SX, BASE]], 7); stroke(c, '#c8a064', [[SX, 104], [SX, BASE]], 5); stroke(c, '#f0d498', [[SX - 1, 104], [SX - 1, BASE - 2]], 1); stroke(c, '#94703c', [[SX + 2, 104], [SX + 2, BASE - 2]], 1);
-    for (let y = 108 + (spin ? (f % 3) * 3 : 0); y < BASE - 4; y += 9) stroke(c, '#7c5a34', [[SX - 2, y + 2], [SX + 2, y - 1]], 1);
-    for (let i = 0; i < 5; i++) stroke(c, i % 2 ? '#d8b878' : '#a88450', [[SX, 104], [SX - 7 + i * 3.5, 93 + (i % 2) * 4]], 2, 1);
-    if (spin) for (const k of [-1, 1]) for (const d of [0, 7]) stroke(c, d ? '#8c7ca0' : '#d8c8e8', curve([[SX + k * (6 + d), BASE - 26], [SX + k * (11 + d), BASE - 21], [SX + k * (7 + d), BASE - 15]]), 1);
+    const blow = puff(), lean = blow ? 10 : 0, r = rnd(5), hot = ease((now - 3000) / 1800);
+    shadow(c, SX, BASE + 4, 34, 0.5);
+    for (let i = 0; i < 90; i++) { const a = r() * Math.PI, len = 6 + r() * 13, x = SX - 20 + r() * 40, y = BASE + 1 + r() * 7; stroke(c, ['#d8bc78', '#a88c50', '#7c6438', '#f0dca0'][i % 4], [[x, y], [x + Math.cos(a) * len, y - Math.sin(a) * len * 0.5]], 1); }       // a nest of yucca fibre
+    for (const [a, b] of [[-30, 12], [28, -10], [-20, 24]]) { stroke(c, INK, [[SX + a, BASE + 6], [SX + b, BASE - 7]], 5); stroke(c, '#8c5c3c', [[SX + a, BASE + 6], [SX + b, BASE - 7]], 3); stroke(c, '#c08c5c', [[SX + a, BASE + 5], [SX + b, BASE - 8]], 1); }
     // smoke, then sparks, then embers, then fire
-    if (now > 900) wisp(c, f, SX + 3, BASE - 6, 30 + 70 * ease((now - 900) / 2600), '#d8d0e0', 0.5);
-    if (now > 2100) for (let i = 0; i < 14; i++) {
+    if (now > 300) { c.save(); c.translate(Math.round(lean * 0.4), 0); wisp(c, f, SX + 2, BASE - 8, 40 + 80 * ease((now - 300) / 2600), '#d8d0e0', 0.6); wisp(c, f + 31, SX - 4, BASE - 8, 30 + 50 * ease((now - 300) / 2600), '#b8acc8', 0.4); c.restore(); }
+    if (now > 2000) for (let i = 0; i < 18; i++) {
       const k = ((f * 2 + i * 7) % 18) / 18, a = i * 2.3;
-      rect(c, k > 0.5 ? '#ff8020' : '#ffec90', SX + 2 + Math.cos(a) * k * 24, BASE - 1 - Math.abs(Math.sin(a)) * k * 24 + k * k * 14, 2, 2);
+      rect(c, k > 0.5 ? '#ff8020' : '#ffec90', SX + Math.cos(a) * k * 26 + lean * k, BASE - 6 - Math.abs(Math.sin(a)) * k * 30 + k * k * 12, 2, 2);
     }
-    if (now > 2900) { glow(c, SX + 8, BASE + 2, 22, '#ff6820', 0.8); for (let i = 0; i < 11; i++) rect(c, (f + i) % 3 ? '#ff7018' : '#ffe070', SX + 2 + (i * 7) % 21, BASE + 1 + (i % 3) * 2, 2, 2); }
-    flame(c, f, 322, BASE + 8, ease((now - 4200) / 1600) * 1.25);
+    if (now > 2900) { glow(c, SX, BASE - 2, blow ? 34 : 26, '#ff6820', 0.8); for (let i = 0; i < 18; i++) rect(c, (f + i) % 3 ? '#ff7018' : '#ffe070', SX - 18 + (i * 7) % 36, BASE - 5 + (i % 4) * 2, 2, 2); }
+    if (now > 4200) flame(c, f, SX, BASE + 5, hot * ease((now - 4200) / 1600) * (blow ? 1.75 : 1.55));
+    if (blow) for (let i = 0; i < 4; i++) {                    // her breath, on its way to the fire
+      const q = ((now % 1500 - 700) / 800 + i * 0.22) % 1, P = k => [MX + 131 + (SX - MX - 140) * k, MY + 112 + (BASE - MY - 124) * k * k + Math.sin(k * 7 + i * 2) * 4 + i * 3];
+      c.globalAlpha = 0.5 * Math.sin(q * Math.PI); stroke(c, '#f0e8ff', [P(q), P(Math.min(1, q + 0.07)), P(Math.min(1, q + 0.14))], 1); c.globalAlpha = 1;
+    }
   }));
-  const arm1 = A.image(makerArm(A, 0), MX, MY);
-  near.push(arm1);
 
   // ---- the fire at work: warmth, food and a wolf that thinks better of it
   wide.push(A.image(A.bake('c1_fire_night', W, H, c => {
@@ -720,9 +731,9 @@ function fire(A) {
       if (next !== line) { line = next; since = t; A.scene.cameras.main.fadeIn(400, 0, 0, 0); }
       view(line);
       if (!line) {
-        const [, blink] = talkFace(t, false, 1), roll = t < 4300 ? [-1, 0, 1, 0][Math.floor(t / 85) % 4] : 0, sit = MY + Math.round(Math.sin(t / 900));
-        woman.setTexture(fireMaker(A, blink, roll)).setY(sit); arm1.setTexture(makerArm(A, roll)).setY(sit);
-        zoomTo(A, 1 + 0.08 * ease(t / 7000), 250, 150);
+        const [, blink] = talkFace(t, false, 1), blow = puff() ? 1 : 0;
+        woman.setTexture(fireMaker(A, blink, blow, stage())).setPosition(MX + blow * 2, MY + blow + Math.round(Math.sin(t / 900)));
+        zoomTo(A, 1 + 0.06 * ease(t / 7000), 270, 190);
       } else {
         const fr = Math.floor(t / 130) % 8, tt = t - since, off = tt > 2000;
         const wx = 432 + ease((tt - 900) / 900) * 22 + Math.max(0, tt - 2100) / 1000 * 70;
@@ -794,6 +805,7 @@ function rift(A) {
     cactus(c, 438, 214, 1.2); yucca(c, 402, 216, 1.1);
   })));
   close.push(A.live((c, f) => { if (line === 0) riftTear(c, f, 348, 84, ease((now - 500) / 900)); }));
+  for (let i = 0; i < 6; i++) elderBig(A, [i & 1, 0, 0], 1 + (i >> 1));      // his wind frames, painted before the shot opens
   const bust = A.image(elderBig(A, [0, 0, 0]), 4, 20);
   close.push(bust);
 
@@ -838,7 +850,7 @@ function rift(A) {
     }
   }));
   // the band on the ledge, before the heroes arrive, lit by the tear
-  const VIOLET = '#d8b8ff', BAND = [['elder', elder, 24, 1, 'point', 0], ['keeper', keeper, 92, 1, 'look', 3], ['gatherer', gatherer, 302, -1, 'look', 5], ['hunter', hunter, 370, -1, 'look', 2]];
+  const VIOLET = '#d8b8ff', BAND = [['elder', elder, 24, 1, 'look', 0], ['keeper', keeper, 92, 1, 'look', 3], ['gatherer', gatherer, 302, -1, 'look', 5], ['hunter', hunter, 370, -1, 'look', 2]];
   const band = [A.live(c => { if (line === 1) BAND.forEach(([, , x]) => shadow(c, x + 48, 211, 20, 0.5)); }),
     ...BAND.map(([n, who, x, dir, act, o]) => A.image(folkFrame(A, n, who, dir, o, act, VIOLET), x, 98))];
   wide.push(...band);
@@ -857,7 +869,7 @@ function rift(A) {
       view(line);
       if (line === 0) {
         if (!burst && t > 550) { burst = true; A.scene.cameras.main.flash(350, 200, 170, 255); A.scene.cameras.main.shake(700, 0.008); }
-        bust.setTexture(elderBig(A, talkFace(t, say.talking, 2))).setPosition(4, 20 + Math.sin(t / 700) * 1.5 + (t > 550 && t < 1500 ? Math.sin(t / 30) * 1.5 : 0));
+        bust.setTexture(elderBig(A, talkFace(t, say.talking, 2), t < 700 ? 0 : 1 + Math.floor(t / 170) % 3)).setPosition(4, 20 + Math.sin(t / 700) * 1.5 + (t > 550 && t < 1500 ? Math.sin(t / 30) * 1.5 : 0));
         zoomTo(A, 1.02 + 0.1 * ease(t / 6000), 250, 110);
       } else if (line === 1) {
         BAND.forEach(([n, who, , dir, act, o], i) => band[i + 1].setTexture(folkFrame(A, n, who, dir, (Math.floor(t / 130) + o) % 8, act, VIOLET)));

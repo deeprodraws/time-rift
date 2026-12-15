@@ -352,6 +352,7 @@
  "cutscenes": {
   "intro": [
    {
+    "anim": "ch4/yuan",
     "bg": "steppe",
     "time": "dusk",
     "weather": "sand",
@@ -402,6 +403,7 @@
     ]
    },
    {
+    "anim": "ch4/kamikaze",
     "bg": "storm",
     "weather": "rain",
     "title": "1274 and 1281",
@@ -443,6 +445,7 @@
     ]
    },
    {
+    "anim": "ch4/dadu",
     "bg": "china",
     "title": "Dadu",
     "sub": "Present-day Beijing",
@@ -509,6 +512,7 @@
   ],
   "outro": [
    {
+    "anim": "ch4/grief",
     "bg": "china",
     "time": "dusk",
     "weather": "petals",
@@ -552,6 +556,7 @@
     ]
    },
    {
+    "anim": "ch4/ming",
     "bg": "china",
     "title": "1368",
     "sub": "The Ming",
@@ -608,6 +613,7 @@
     ]
    },
    {
+    "anim": "ch4/farewell",
     "bg": "china",
     "time": "night",
     "weather": "stars",

@@ -135,21 +135,22 @@ export default class CutsceneScene extends Phaser.Scene {
       paintBackdrop(this, this.stage, shot.bg);
       paintAtmosphere(this, this.stage, this.front, shot.bg, this.idx);
     }
-    if (shot.weather) weather(this, this.front, shot.weather);
+    // An animated shot paints everything itself: the flat shot's weather, tint, props and actors stay out.
+    if (shot.weather && !painter) weather(this, this.front, shot.weather);
     this.bg = shot.bg;
-    const g = this.grade(shot.time);
+    const g = this.grade(painter ? null : shot.time);
     this.washBack.setFillStyle(g[0], g[1]);
     this.wash.setFillStyle(g[0], g[2]);
     // In low light the cast gets a thin rim of moonlight or firelight so it never sinks into the dark.
     const dim = NIGHT_BG.includes(shot.bg) || ['night', 'dark', 'smoke', 'blood'].includes(shot.time);
     this.rimCol = dim ? (shot.time === 'smoke' || shot.time === 'blood' ? 0xffd9a8 : 0xbcd0ff) : null;
 
-    (shot.props || []).forEach((p, i) => {
+    ((!painter && shot.props) || []).forEach((p, i) => {
       const c = makeProp(this, p);
       (p.front ? this.front : this.cast).add(c);
       this.props[p.id || p.kind + i] = c;
     });
-    this.addActors(shot);
+    this.addActors(painter ? {} : shot);
 
     // The near layer slides against the far one; the camera eases from one framing to another.
     this.drift = this.idx % 2 ? -7 : 7;
@@ -296,6 +297,8 @@ export default class CutsceneScene extends Phaser.Scene {
 
   beat(b) {
     if (this.finished) return;
+    // Over a painted shot only the beats that touch the whole screen run. The rest act on actors and props.
+    if (this.anim && !['shake', 'flash', 'sfx'].includes(b.do)) { if (b.do === 'rift') sfx.play('rift'); return; }
     const A = this.who(b.who);
     const at = v => (typeof v === 'string' ? (this.act[v] ? [this.act[v].img.x, this.act[v].img.y - 30] : this.props[v] ? [this.props[v].x + (this.props[v].scaleX < 0 ? -18 : 18), this.props[v].y - 12] : [W / 2, CY]) : v);
     switch (b.do) {
