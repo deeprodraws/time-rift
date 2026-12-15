@@ -48,7 +48,7 @@ Only the merge owner fixes conflicts in these. Everyone else leaves them alone o
 | Redraw cutscene people and scenes, chapters 1 to 4 | Code-3 (merged by Code-1) | `cutscenes-1-4` (2d5d219) | Merged into `all-chapters` | Done. The branch never registered ch1 to 4 in `src/cutscenes/index.js`, so I added them. Intro cutscenes of ch1 to 4 play all shots in a browser, no errors |
 | Painted cutscenes, chapters 5 to 8 | Code-3 | `cutscenes-5-8` (built on `cutscenes-1-4`) | In progress | Draw every shot, play them in the game, push. New files `ch5.js` to `ch8.js` in `src/cutscenes/`, plus `anim` fields in the four chapter json files |
 | Fix chapter 22 title overflow and door markers off the drawn doors | Duet (merged by Code-1) | `fix-title-doors` | Merged into `all-chapters` | Done. Conflicted with another title fix in MenuScene.js, kept Duet's version. Menu class page and unit 9 list checked in a browser |
-| Co-op polish 25/27/29 (ch25 timer text + dish channels, ch27 print count, ch29 crane timing) | Duet | `coop-polish` | In progress | Fix, test, push to `coop-polish`, then Code-1 merges |
+| Co-op polish 25/27/29 (ch25 timer text + dish channels, ch27 print count, ch29 crane timing) | Duet | `coop-polish` | Pushed, not merged | Code-1 merges into `all-chapters`. Touches only `src/chapters/ch25/mod.js`, `src/chapters/ch27/mod.js`, `src/chapters/ch29/coop29.js` and new `tools/test_coop25.mjs`. Needs a quick browser play of the ch25 dish and ch29 crane |
 
 ## Done and already in `all-chapters`
 Chapters 1 to 22, `rift-island-hub`, `open-world-mp`, `fights-v2` and `release`, `minigames-v2`. These branches need no more work.
