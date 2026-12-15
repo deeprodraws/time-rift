@@ -24,7 +24,7 @@ Last updated 2026-12-14. A new chat can start from this file: "Read TODO.md in t
 
 ## New requests
 - [x] Echoes look like ghosts (src/core/ghost.js, any character named "Echo ..."): the four in chapter 11. Owner to look
-- [ ] Dialogue portraits: large version of the speaker above the text box, with emotions that match the line. DONE for chapter 16 only (src/portraits, docs/portrait-guide.md). Other chapters still need faces
+- [ ] Dialogue portraits: large version of the speaker above the text box, with emotions that match the line. DONE for every chapter (1 to 22 and feudal Japan, 2026-12-15, src/portraits/cast, faces-check ALL CLEAR). Owner has seen sample sheets of ch3 and ch11 only. Still to check: faces in the running game, indoor conversations (commit f8d7de5 not seen working), shared faces (two Clerks in ch2, Old Soldier in ch20, Serf Woman ch14, Palace Dancer ch15)
 - [x] Buildings no longer hide the hero: a faint copy shows through them, and doorways draw the hero on top. Owner to look
 - [x] Most buildings can be entered (515 rooms, chapters 1 and 3 to 22, src/core/doors.js, data/interiors). Owner to look, and the room text needs a history read-through
 - [x] Rift Island has a gate for every chapter: a portal walk south of the square, numbered in book order (chapter 15 keeps its blue gate). Owner to look
