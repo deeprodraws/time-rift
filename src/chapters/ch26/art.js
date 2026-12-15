@@ -195,6 +195,95 @@ function wreck(T, key, w, h, wall, seed) {
 
 // The ruined city at street level: tall broken fronts that tower over you,
 // heaps of rubble with streets cleared between them, and what people saved.
+// Street clutter shared by several places: cars, a lorry, sacks, coal, crates,
+// an advertising pillar, bins, planters and ploughed snow.
+function paintClutter(scene) {
+  const T = (k, w, h, f, n) => tex(scene, k, w, h, f, n);
+
+  // A rounded 1950s car seen from the front and side.
+  const car = (key, col, boxy) => T(key, 46, 28, p => {
+    const { R, A, E } = p;
+    p.cast(2, 26, 42, 3);
+    p.block(sh(col, -0.2), 3, 12, 40, 10);                         // body
+    if (boxy) p.block(col, 10, 4, 24, 9); else for (let j = 0; j < 9; j++) R(col, 10 + Math.max(0, 4 - j), 4 + j, 26 - Math.max(0, 4 - j) * 2, 1);
+    R('#9ab8c8', 13, 6, 9, 5); R('#9ab8c8', 24, 6, 8, 5); A('#ffffff', 0.5, 13, 6, 3, 5); A('#1a0c2a', 0.3, 24, 6, 8, 5);
+    R(sh(col, 1), 3, 12, 40, 1); R(sh(col, 0.9), 10, 4, 24, 1);
+    R('#d8d8d0', 3, 18, 40, 1); R('#e8e4d0', 3, 21, 40, 1);         // chrome strips
+    for (const x of [10, 35]) { E('#1a1418', x, 22, 4, 4); E('#5a5a5e', x, 22, 2, 2); }
+    R('#fff0b0', 4, 14, 3, 2); R('#c83a2a', 40, 14, 3, 2);
+    A('#1a0c2a', 0.25, 30, 12, 13, 10);
+  });
+  car('c26_car_red', '#b8423a'); car('c26_car_cream', '#e0d0a8'); car('c26_car_teal', '#4a9a9a');
+  car('c26_e_car', '#8aa0a0', true);
+
+  // An army lorry with a canvas back.
+  T('c26_truck', 66, 44, p => {
+    const { R, A, E } = p;
+    p.cast(2, 41, 62, 4);
+    p.block('#5a6040', 22, 6, 42, 26); for (let x = 26; x < 62; x += 9) R('#4a5034', x, 6, 1, 26);   // canvas
+    R('#6a7050', 22, 6, 42, 2); A('#1a0c2a', 0.3, 52, 6, 12, 26);
+    p.block('#4a5236', 4, 14, 20, 20); R('#9ab8c8', 7, 17, 12, 7); A('#ffffff', 0.45, 7, 17, 3, 7);  // cab
+    R('#2a2c22', 4, 30, 60, 4); R('#c8c0a0', 4, 26, 4, 3);
+    for (const x of [13, 42, 55]) { E('#1a1418', x, 35, 6, 6); E('#4a4a4e', x, 35, 3, 3); }
+    R('#e8e0c8', 30, 18, 10, 6); R('#3a3a30', 33, 20, 4, 2);   // a white star on the door panel
+  });
+
+  // Flour sacks piled up, and coal: what the planes carried.
+  T('c26_sacks', 32, 22, p => {
+    const { R, E } = p;
+    p.cast(1, 20, 30, 3);
+    for (const [x, y] of [[3, 12], [12, 12], [21, 12], [7, 5], [16, 5]]) {
+      E('#d8ceb4', x + 4, y + 4, 5, 4); E('#f0e8d4', x + 3, y + 2, 3, 2); E('#a89a7c', x + 6, y + 6, 3, 2);
+      R('#a8604a', x + 2, y + 3, 5, 1);
+    }
+  });
+  T('c26_coalpile', 42, 24, p => {
+    const { R, A } = p;
+    p.cast(1, 22, 40, 3);
+    for (let j = 0; j < 18; j++) { const half = 19 * Math.sqrt(j / 18); R('#26242a', 21 - half, 4 + j, half * 2, 1); A('#5a5a66', 0.5, 21 - half, 4 + j, half * 0.6, 1); }
+    for (let i = 0; i < 40; i++) { const x = 6 + hash(i, 1, 4) * 30, y = 8 + hash(i, 2, 4) * 13; R(hash(i, 3, 4) < 0.5 ? '#8a8a9a' : '#141218', x, y, 2, 1); }
+  });
+  T('c26_crates2', 32, 36, p => {
+    const { R } = p;
+    p.cast(1, 34, 30, 3);
+    for (const [x, y, ww, hh] of [[2, 20, 14, 14], [16, 22, 14, 12], [6, 6, 15, 14]]) {
+      p.block('#8a6c48', x, y, ww, hh); R('#6a5238', x + 2, y + (hh >> 1), ww - 4, 1); R('#6a5238', x + (ww >> 1), y + 2, 1, hh - 4);
+    }
+    R('#2a2a2a', 9, 11, 8, 2);
+  });
+
+  // An advertising pillar plastered with bills.
+  T('c26_pillar', 20, 48, p => {
+    const { R, A } = p;
+    p.cast(1, 46, 18, 3);
+    R('#5a6a5a', 3, 2, 14, 4); R('#7a8a7a', 4, 0, 12, 2);
+    R('#e8dcc0', 4, 6, 12, 38);
+    const bills = ['#c8504a', '#4a8ac8', '#f4d84a', '#6aa84a', '#e8e4d8'];
+    for (let y = 6, i = 0; y < 42; y += 9, i++) { R(bills[i % 5], 4, y, 12, 8); R(sh(bills[i % 5], -0.8), 6, y + 3, 7, 1); }
+    A('#1a0c2a', 0.35, 12, 6, 4, 38); A('#ffffff', 0.25, 4, 6, 2, 38);
+    R('#5a6a5a', 3, 44, 14, 2);
+  });
+
+  T('c26_bin', 14, 20, p => {
+    const { R, A } = p;
+    p.cast(1, 18, 12, 2);
+    p.block('#7a8288', 2, 6, 10, 12); for (let x = 4; x < 11; x += 3) R('#5a6268', x, 7, 1, 10);
+    R('#9aa2a8', 1, 4, 12, 3); R('#5a6268', 6, 2, 2, 2); A('#1a0c2a', 0.3, 9, 6, 3, 12);
+  });
+  T('c26_planter', 32, 18, p => {
+    const { R, E } = p;
+    p.cast(1, 16, 30, 3);
+    p.block('#a89a88', 2, 9, 28, 7);
+    for (let i = 0; i < 9; i++) { E('#4e7a3a', 5 + i * 3, 8, 3, 3); E(['#e8504a', '#f4d84a', '#e888b8'][i % 3], 5 + i * 3, 6, 1, 1); }
+  });
+  T('c26_snowheap', 42, 20, p => {
+    const { R, A } = p;
+    p.cast(1, 18, 40, 3);
+    for (let j = 0; j < 15; j++) { const half = 19 * Math.sqrt(j / 15); R('#e8eef6', 21 - half, 3 + j, half * 2, 1); A('#8a9ab8', 0.45, 21 + half * 0.3, 3 + j, half * 0.7, 1); }
+    R('#7a7068', 9, 14, 3, 2); R('#7a7068', 28, 12, 2, 2);   // grit thrown up by the plough
+  });
+}
+
 function paintRuinsMore(scene) {
   const T = (k, w, h, f, n) => tex(scene, k, w, h, f, n);
   const SKYHOLE = ['#f0a060', '#c87a5a', '#6a4a6a'];   // dusk seen through empty windows
@@ -994,7 +1083,7 @@ export const CAST = {
 const EAST = /^c26_(soviet|teacher|striker|hungarian|party|eplanner|guard|easterner|smog|muscovite|grandma|farmer)/;
 
 export function paintArt(scene) {
-  paintRuins(scene); paintRuinsMore(scene);
+  paintRuins(scene); paintRuinsMore(scene); paintClutter(scene);
   paintBerlin(scene);
   paintBoom(scene);
   paintProtest(scene);

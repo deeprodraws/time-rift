@@ -265,6 +265,9 @@ def berlin():
     m.who('radio', 24, 10); m.who('apron', 32, 9)
     m.put(2, 4, '*'); m.put(41, 15, '*'); m.put(19, 26, '*')
     m.stations = [{'at': [6, 20], 'name': 'the depot', 'id': 'depot'}]
+    m.deco('c26_truck', 33, 13, half=1); m.deco('c26_truck', 11, 23, half=1)
+    m.deco('c26_sacks', 25, 12); m.deco('c26_sacks', 8, 16); m.deco('c26_coalpile', 35, 15, half=1)
+    m.deco('c26_crates2', 29, 12); m.deco('c26_crates2', 4, 22); m.deco('c26_pillar', 18, 21); m.deco('c26_bin', 26, 21)
     return m
 
 
@@ -343,6 +346,8 @@ def boom():
     m.who('customs', 22, 21); m.who('veteran', 33, 16); m.who('suez', 37, 24); m.who('guest', 26, 24)
     m.who('kid', 4, 14)
     m.put(2, 2, '*'); m.put(39, 18, '*'); m.put(16, 25, '*')
+    m.deco('c26_car_red', 8, 10, half=1); m.deco('c26_car_cream', 31, 10, half=1); m.deco('c26_car_teal', 30, 21, half=1)
+    m.deco('c26_planter', 12, 11); m.deco('c26_planter', 29, 19); m.deco('c26_pillar', 13, 7); m.deco('c26_pillar', 27, 23); m.deco('c26_bin', 40, 8)
     return m
 
 
@@ -422,6 +427,8 @@ def protest():
     m.who('books', 14, 23); m.who('tv', 30, 7); m.who('green', 33, 19); m.who('fan', 36, 25)
     m.who('cafe', 20, 22)
     m.put(2, 2, '*'); m.put(39, 26, '*'); m.put(39, 2, '*')
+    m.deco('c26_car_teal', 6, 13, half=1); m.deco('c26_car_cream', 33, 13, half=1)
+    m.deco('c26_bin', 10, 8); m.deco('c26_pillar', 22, 7); m.deco('c26_bin', 30, 16)
     return m
 
 
@@ -503,6 +510,7 @@ def wall():
     m.who('westie', 6, 17)
     m.who('shop1', 19, 23); m.who('shop2', 28, 23); m.who('shop3', 37, 23)
     m.put(3, 25, '*'); m.put(41, 25, '*'); m.put(16, 2, '*')
+    m.deco('c26_e_car', 28, 9, half=1); m.deco('c26_e_car', 40, 15, half=1); m.deco('c26_coalpile', 20, 8, half=1); m.deco('c26_bin', 16, 6)
     return m
 
 
@@ -587,6 +595,7 @@ def moscow():
     m.who('smog', 38, 17); m.who('grandma', 19, 19)
     m.put(2, 4, '*'); m.put(25, 26, '*'); m.put(40, 4, '*')
     m.put(39, 25, 'G')
+    m.deco('c26_snowheap', 14, 11, half=1); m.deco('c26_snowheap', 36, 9, half=1); m.deco('c26_snowheap', 5, 13, half=1)
     return m
 
 

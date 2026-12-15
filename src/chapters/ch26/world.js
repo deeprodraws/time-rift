@@ -303,7 +303,7 @@ const GRADE = {
 const LIGHTS = {
   ruins: [[37, 3, 'warm', 0.5]],
   berlin: [...[2, 6, 10, 14, 18, 22, 26, 30, 34, 38, 42].flatMap(x => [[x, 2.6, 'dot', 1], [x, 7.4, 'dot', 1]])],
-  boom: [[21, 13.5, 'cold', 0.5]],
+  boom: [],
   protest: [[30, 4.5, 'cold', 1.1], [10, 4, 'warm', 1.2], [36, 22.5, 'warm', 0.8], [24, 23.5, 'warm', 0.9], [8, 23, 'warm', 0.5]],
   wall: [[12, 15, 'warm', 0.6], [5, 4.5, 'warm', 0.9], [22, 4, 'cold', 0.4], [36, 14, 'cold', 0.5]],
   moscow: [[34, 5, 'warm', 0.7], [26, 11.5, 'warm', 0.4]],
@@ -341,12 +341,14 @@ function paintGrade(S, id) {
   return key;
 }
 
+const DAY = new Set(['boom', 'berlin', 'moscow']);
 // every light in an area: [x px, y px, texture, scale, flicker]
 function lightsFor(id, c) {
   const out = (LIGHTS[id] || []).map(([x, y, k, s]) => [x * T + 8, y * T + 8, 'c26_light_' + k, s, false]);
   for (const [k, x, y] of c.decor || []) {
     const px = x * T + 8, py = y * T + 16;
-    if (k === 'c26_lamp') { out.push([px, py - 37, 'c26_light_warm', id === 'boom' || id === 'moscow' ? 0.55 : 0.9, false]); out.push([px + 2, py - 2, 'c26_pool', 1, false]); }
+    // street lamps only matter after dark; by day they stay unlit
+    if (k === 'c26_lamp' && !DAY.has(id)) { out.push([px, py - 37, 'c26_light_warm', 0.9, false]); out.push([px + 2, py - 2, 'c26_pool', 1, false]); }
     if (k === 'c26_fire') out.push([px, py - 18, 'c26_light_fire', 0.9, true]);
     if (k === 'c26_lantern') { out.push([px, py - 26, 'c26_light_warm', 0.5, true]); out.push([px + 2, py - 2, 'c26_pool', 0.6, false]); }
   }
