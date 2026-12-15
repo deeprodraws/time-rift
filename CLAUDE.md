@@ -1,3 +1,9 @@
+## Time Rift: notes on the graph
+- The graph covers code only (src/, tools/, index.html). It does NOT cover `data/` JSON (chapters, arena questions, index.json) or docs. For those, grep and read the file as usual.
+- `graphify-out/` is not committed (it is about 10 MB and rewritten on every build). Build it yourself, it takes about 15 seconds and costs nothing: `graphify extract . --code-only` then `graphify cluster-only . --no-label`.
+- After a pull or a merge, run `graphify update .` so the graph matches the code.
+- Read BOARD.md first, as always. This file only adds how to look things up.
+
 ## graphify
 
 This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
@@ -8,9 +14,3 @@ Rules:
 - Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
 - After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
 - A committed graphify-out/graph.json is rewritten whole on every build, so a large diff to it in a pull request is expected. Do not flag it as churn or suggest skipping the graph rebuild or its hooks.
-
-### Time Rift notes on the graph
-- The graph covers code only (src/, tools/, index.html). It does NOT cover `data/` JSON (chapters, arena questions, index.json) or docs. For those, grep and read the file as usual.
-- `graphify-out/` is not committed (it is about 10 MB and rewritten on every build). Build it yourself, it takes about 15 seconds and costs nothing: `graphify extract . --code-only` then `graphify cluster-only . --no-label`.
-- After a pull or a merge, run `graphify update .` so the graph matches the code.
-- Read BOARD.md first, as always. This file only adds how to look things up.
