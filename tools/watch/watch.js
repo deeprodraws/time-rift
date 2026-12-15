@@ -1,0 +1,37 @@
+// A page that plays the ch16 and ch17 co-op boss fights by itself, for watching
+// on a phone. Two heroes: YOU (a bot steering the real arena hero) and FRIEND
+// (a second player, played by a bot that writes into a pretend room, the way a
+// real player's computer writes into Firebase). Only for showing the fights, not
+// part of the game. Build: node tools/watch/build.mjs
+import BootScene from '../../src/scenes/BootScene.js';
+import ArenaScene from '../../src/fight/arena.js';
+import { calcZoom, installScaling, fitCamera } from '../../src/core/pixel.js';
+import { W, H } from '../../src/config.js';
+import { install, newFight } from './bots.js';
+
+const cap = document.getElementById('cap');
+install(ArenaScene, t => { if (cap.textContent !== t) cap.textContent = t; });
+
+class Director extends Phaser.Scene {
+  constructor() { super('Menu'); }
+  create() {
+    fitCamera(this);
+    this.scene.start('Arena', newFight());
+  }
+}
+const z = calcZoom();
+const game = new Phaser.Game({
+  type: Phaser.AUTO,
+  parent: 'game',
+  width: W * z,
+  height: H * z,
+  backgroundColor: '#0b0816',
+  pixelArt: true,
+  scale: { mode: Phaser.Scale.NONE },
+  fps: { target: 60 },
+  render: { antialias: false },
+  banner: false,
+  scene: [BootScene, Director, ArenaScene]
+});
+installScaling(game);
+window.timeRift = game;
