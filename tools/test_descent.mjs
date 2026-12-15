@@ -1,0 +1,50 @@
+// The Descent: rules and question data.  node tools/test_descent.mjs
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { makeContext } from '../src/arena/rules.js';
+import { DIVE, TIERS, AGES, tierOf, startDive, tick, answer, next, missed, yearAt, yearText, daySeed } from '../src/arena/descent.js';
+
+const load = f => JSON.parse(readFileSync(new URL('../data/arena/' + f, import.meta.url), 'utf8'));
+const ctx = makeContext(load('entries.json'), load('prompts.json')), all = Object.values(ctx.prompts);
+
+for (const q of all) {
+  const every = [...q.answers.common, ...q.answers.uncommon, ...q.answers.deep];
+  assert.equal(new Set(every).size, every.length, q.id + ': an answer is listed twice');
+  for (const id of every) { assert.ok(ctx.archive.entries[id], q.id + ': unknown ' + id); assert.ok(tierOf(q, id)); }
+  assert.ok(q.answers.deep.includes(q.treasure), q.id + ': the treasure must be a deep answer');
+  assert.ok(q.clever.length && q.clever.every(id => q.answers.uncommon.includes(id)), q.id + ': clever picks come from uncommon');
+  assert.ok(q.relic.length && q.relic.every(id => q.answers.deep.includes(id) && id !== q.treasure), q.id + ': relics come from deep');
+  for (const t of TIERS) if (t.id !== 'rare') assert.ok(every.some(id => tierOf(q, id).id === t.id), `${q.id}: no ${t.id}`);
+}
+
+const name = id => ctx.archive.entries[id].name;
+let d = startDive(ctx, { seed: 5, now: 0 });
+assert.equal(d.list.length, 7); assert.equal(new Set(d.list).size, 7);
+assert.deepEqual(d.list, startDive(ctx, { seed: 5, now: 99 }).list, 'same seed, same seven');
+assert.notDeepEqual(startDive(ctx, { seed: daySeed(new Date(2026, 11, 15)) }).list, startDive(ctx, { seed: daySeed(new Date(2026, 11, 16)) }).list);
+
+// a perfect dive, with wrong tries that cost nothing
+let now = 0;
+for (let i = 0; i < 7; i++) {
+  tick(d, now += 1300); assert.equal(d.phase, 'open');
+  assert.deepEqual(answer(d, ctx, 'zzzz', now += 100), { refused: 'no' }); assert.equal(d.phase, 'open');
+  const f = answer(d, ctx, name(ctx.prompts[d.list[d.index]].treasure), now += 100);
+  assert.equal(f.points, 100, d.list[d.index]); assert.equal(answer(d, ctx, 'Goa', now), null, 'one answer only');
+  next(d, now += 2000);
+}
+assert.equal(d.phase, 'over'); assert.equal(d.points, DIVE.perfect);
+
+// running out of time scores nothing and moves on
+d = startDive(ctx, { seed: 9, now: 0 }); now = 0;
+for (let i = 0; i < 7; i++) { tick(d, now += DIVE.ready); assert.equal(tick(d, now += DIVE.time - 1), null); assert.equal(tick(d, now += 1), 'late'); next(d, now); }
+assert.equal(d.phase, 'over'); assert.equal(d.points, 0); assert.equal(d.finds.length, 7);
+
+// questions seen lately wait until the rest are used up
+const first = startDive(ctx, { seed: 3 }).list, again = startDive(ctx, { seed: 4, avoid: first }).list;
+assert.ok(all.length < 14 || again.every(id => !first.includes(id)));
+assert.equal(startDive(ctx, { chapters: [3], seed: 1 }).list.every(id => ctx.prompts[id].chapters.includes(3)), true);
+
+assert.equal(yearAt(0), 2026); assert.equal(yearAt(700), -10000); assert.equal(yearText(yearAt(700)), '10,000 BCE');
+for (let p = 1; p <= 700; p++) assert.ok(yearAt(p) <= yearAt(p - 1));
+assert.equal(AGES.length, 8); assert.equal(missed(ctx, 'japan', 'deshima').includes('Deshima'), false);
+console.log(all.length + ' questions. All passed');
