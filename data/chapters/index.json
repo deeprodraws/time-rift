@@ -221,6 +221,15 @@
       "years": "1930s-1960s",
       "color": "#5c6478",
       "file": "ch24-second-world-war.json"
+    },
+    {
+      "id": "ch25-globalization",
+      "title": "Chapter 25: Globalization and Industrial Growth",
+      "subtitle": "Satellites, trade, protest and a crowded planet",
+      "number": 25,
+      "years": "1945-2012",
+      "color": "#3c7cb4",
+      "file": "ch25-globalization.json"
     }
   ]
 }

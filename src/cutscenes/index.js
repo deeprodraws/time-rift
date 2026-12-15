@@ -10,8 +10,9 @@ import ch21 from './ch21.js';
 import ch22 from './ch22.js';
 import ch23 from './ch23.js';
 import ch24 from './ch24.js';
+import ch25 from './ch25.js';
 
-const SETS = { ch16, ch17, ch18, ch19, ch20, ch21, ch22, ch23, ch24 };
+const SETS = { ch16, ch17, ch18, ch19, ch20, ch21, ch22, ch23, ch24, ch25 };
 
 export function animShot(name) {
   const [set, shot] = String(name || '').split('/');
