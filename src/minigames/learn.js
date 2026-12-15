@@ -25,6 +25,7 @@ import { txt, button, burst } from '../core/ui.js';
 import { sfx } from '../core/sfx.js';
 import { shuffle, clamp } from '../core/util.js';
 import { laneScene, SCENE_LANES, SCENE_LANE_H } from '../fight/lanescene.js';
+import { progressHook } from '../progress/hooks.js';
 
 const C = {
   ink: '#f3ecdc', gold: '#ffd75e', soft: '#c9b8ff', good: '#7ad65a', bad: '#ff8a8a', dim: '#9c96c8',
@@ -122,6 +123,7 @@ export function playLearn(S, root, spec, onEnd) {
     E.layer = S.add.container(0, 0);
     root.add(E.layer);
     sfx.play(won ? 'phase' : 'bad');
+    progressHook('learn', S, { spec, won, stars: won ? (E.mistakes === 0 ? 3 : E.mistakes === 1 ? 2 : 1) : 0, cls: S.myCls });
     E.t(MID, 54, won ? 'Done!' : 'Out of hearts', 16, won ? C.gold : C.bad, { ox: 0.5 });
     if (won) {
       const stars = E.mistakes === 0 ? 3 : E.mistakes === 1 ? 2 : 1;

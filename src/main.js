@@ -14,8 +14,10 @@ import C4FieldScene from './chapters/ch4/FieldScene.js';
 import Ch3World, { Ch3Art } from './chapters/ch3/Ch3World.js';
 import { music } from './core/music.js';
 import { sfx } from './core/sfx.js';
+import { initProgress } from './progress/index.js';
 
 function start() {
+  initProgress();
   const z = calcZoom();
   const game = new Phaser.Game({
     type: Phaser.AUTO,

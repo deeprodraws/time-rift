@@ -31,6 +31,7 @@ import { sfx } from '../core/sfx.js';
 import { loadSave, storeSave, clearSave } from '../core/save.js';
 import { QuestionDeck } from '../data/QuestionDeck.js';
 import { clamp, shuffle, rand, pick } from '../core/util.js';
+import { attachWorld, progressHook, openCodex } from '../progress/index.js';
 
 const SPEED = 78;
 const WISP_SPEED = 24;
@@ -118,6 +119,7 @@ export default class WorldScene extends Phaser.Scene {
     // A chapter's own gameplay code as plain functions (world.module, for example src/chapters/ch4/mod.js).
     this.code = chapter.code || null;
     if (this.code && this.code.create) this.code.create(this);
+    attachWorld(this);   // Codex, hidden discoveries, cosmetics (src/progress)
 
     music.play(world.music || 'world');
     this.cameras.main.fadeIn(400, 0, 0, 0);
@@ -615,7 +617,7 @@ export default class WorldScene extends Phaser.Scene {
     const e = this.deck.next();
     const wrong = this.deck.distractors(e.id, 2, it => it.definition).map(d => d.it.definition);
     const options = shuffle([e.it.definition, ...wrong]);
-    return { title, prompt: 'What is: ' + e.it.term + '?', options, answer: options.indexOf(e.it.definition), done: ok => this.deck.mark(e.id, ok) };
+    return { title, prompt: 'What is: ' + e.it.term + '?', options, answer: options.indexOf(e.it.definition), term: e.it.term, done: ok => this.deck.mark(e.id, ok) };
   }
 
   ask(q, onDone) {
@@ -646,6 +648,7 @@ export default class WorldScene extends Phaser.Scene {
     z.done = true;
     const ok = i === z.q.answer;
     if (z.q.done) z.q.done(ok);
+    progressHook('answer', this, { ok, term: z.q.term, chapter: this.chapter.id });
     z.rows[z.q.answer].setFillStyle(0x1f6b3a);
     if (!ok) z.rows[i].setFillStyle(0x7a1f2a);
     if (z.q.reveal) z.q.reveal.forEach((str, k) => { const l = z.labels[k].setText(str); for (let fs = 14; l.height > 40 && fs >= 10; fs -= 2) l.setFontSize(fs); });
@@ -726,6 +729,7 @@ export default class WorldScene extends Phaser.Scene {
     if (page < notePages) add(button(this, 124, H - 48, 96, 18, 'Scrolls >', () => { this.journalPage = page + 1; this.drawJournal(); }));
     add(button(this, W - 222, H - 48, 96, 18, this.cfg.hub ? 'Back to island' : 'Quit to menu', () => { this.save(); goHome(this, this.cfg); }));
     add(button(this, W - 120, H - 48, 72, 18, 'Close', () => this.closeOverlay()));
+    add(button(this, W - 104, 30, 56, 15, 'Codex [C]', () => openCodex(this, { chapter: this.chapter.id }), { size: 14, stroke: 0x7df0ff, color: '#7df0ff' }));
   }
 
   askContinue() {

@@ -1,0 +1,524 @@
+{
+  "chapter": "ch15-gunpowder-empires",
+  "number": 15,
+  "collection": "Keeper of the Gunpowder Empires",
+  "codex": [
+    {
+      "id": "c15-babur",
+      "name": "Babur",
+      "type": "person",
+      "year": "1483 to 1530",
+      "text": "Babur, called the Tiger by his troops, founded the Mughal dynasty in India. He claimed descent from Chinggis Khan on his mother's side and from Timur on his father's side. He wrote a great history of India, played music and designed gardens, but he was a better conqueror than administrator.",
+      "why": "His conquest of North India began a dynasty that ruled parts of the subcontinent for nearly 300 years.",
+      "links": [
+        "c15-panipat",
+        "c15-humayan"
+      ],
+      "src": "p-21",
+      "hint": "Listen to the Tiger's scribe at Panipat",
+      "find": [
+        {
+          "term": "Babur"
+        },
+        {
+          "flag": "scribe_met"
+        }
+      ]
+    },
+    {
+      "id": "c15-humayan",
+      "name": "Humayan",
+      "type": "person",
+      "year": "1508 to 1556",
+      "text": "Humayan was Babur's son and heir. After Babur died, enemies struck from all sides, and by 1540 Humayan had to flee to Persia, where he lived at the Safavid court for nearly a decade. He won back the northern plains by 1556, then died after falling down his library steps.",
+      "why": "His exile and his sudden death both put the young Mughal dynasty in danger.",
+      "links": [
+        "c15-babur",
+        "c15-akbar"
+      ],
+      "src": "p-21",
+      "hint": "Someone dropped a book in a far corner of Mughal India",
+      "find": [
+        {
+          "secret": "c15-s-library-book"
+        }
+      ]
+    },
+    {
+      "id": "c15-mehmed",
+      "name": "Mehmed II, the Conqueror",
+      "type": "person",
+      "year": "1432 to 1481",
+      "text": "Mehmed II was the Ottoman sultan who took Constantinople in 1453. His army of well over 100,000 attacked for seven weeks, until his gunners broke the city's triple walls with massive siege cannon. He then rebuilt the city and turned the cathedral of Saint Sophia into a mosque.",
+      "why": "Taking Constantinople ended what was left of the Byzantine Empire and gave the Ottomans their great capital.",
+      "links": [
+        "c15-gunpowder-empires",
+        "c15-suleymaniye"
+      ],
+      "src": "p-06",
+      "hint": "Hear an old wall guard's story in Constantinople",
+      "find": [
+        {
+          "term": "Mehmed II"
+        },
+        {
+          "flag": "guard_met"
+        }
+      ]
+    },
+    {
+      "id": "c15-abbas",
+      "name": "Abbas the Great",
+      "type": "person",
+      "year": "ruled 1587 to 1629",
+      "text": "Under Shah Abbas I, the Safavid Empire reached the height of its strength. He built his army around slave regiments of youths captured in Russia, who controlled the firearms. He also built roads and rest houses and filled his capital, Isfahan, with mosques, colleges and gardens.",
+      "why": "Abbas made Safavid Persia a major center of international trade and Islamic culture.",
+      "links": [
+        "c15-carpets",
+        "c15-shiism"
+      ],
+      "src": "p-15",
+      "hint": "Meet the shah on the great square of Isfahan",
+      "find": [
+        {
+          "term": "Abbas the Great"
+        },
+        {
+          "term": "Isfahan"
+        },
+        {
+          "flag": "abbas_met"
+        }
+      ]
+    },
+    {
+      "id": "c15-akbar",
+      "name": "Akbar",
+      "type": "person",
+      "year": "1542 to 1605",
+      "text": "Akbar became Mughal emperor at only 13 and grew into one of the greatest leaders in history. He could not read, but he learned many fields by having others read aloud to him. His armies conquered much of North and Central India, and he built the army and government that held the empire together.",
+      "why": "He dreamed of uniting all of India under his rule, and his policies reconciled the Hindu majority to Mughal rule.",
+      "links": [
+        "c15-din-i-ilahi",
+        "c15-humayan"
+      ],
+      "src": "p-21",
+      "hint": "Listen to an old courtier in Mughal India",
+      "find": [
+        {
+          "term": "Akbar"
+        },
+        {
+          "flag": "courtier_met"
+        }
+      ]
+    },
+    {
+      "id": "c15-aurangzeb",
+      "name": "Aurangzeb",
+      "type": "person",
+      "year": "1618 to 1707",
+      "text": "Aurangzeb, the son of Shah Jahan, ruled the Mughal Empire for nearly 50 years until his death in 1707. He wanted to rid Indian Islam of Hindu influences. He brought back the head tax on non-Muslims, which fell hardest on poor Hindus, and forbade the building of new temples.",
+      "why": "His endless wars drained the treasury and his religious policies badly weakened Akbar's alliances, so the empire grew larger but less stable.",
+      "links": [
+        "c15-akbar",
+        "c15-din-i-ilahi"
+      ],
+      "src": "p-28",
+      "hint": "A weary soldier in Mughal India needs something from far away",
+      "find": [
+        {
+          "secret": "c15-s-old-soldier"
+        }
+      ]
+    },
+    {
+      "id": "c15-panipat",
+      "name": "Babur's victory at Panipat",
+      "type": "event",
+      "year": "1526",
+      "text": "Just north of Delhi, Babur faced a Lodi army that outnumbered his 10 to 1. On April 21, 1526, the roar and fire of his cannon panicked more than a thousand Lodi war elephants, which fled and trampled their own soldiers. Babur routed the Lodi army and captured Delhi.",
+      "why": "It showed how a small army with guns could beat a huge one, and it began Mughal rule in India.",
+      "links": [
+        "c15-babur",
+        "c15-gunpowder-empires"
+      ],
+      "src": "p-02",
+      "hint": "Win Babur's battle with the guns",
+      "find": [
+        {
+          "term": "Battle of Panipat"
+        },
+        {
+          "flag": "panipat_won"
+        },
+        {
+          "secret": "c15-s-twin-stones"
+        }
+      ]
+    },
+    {
+      "id": "c15-chaldiran",
+      "name": "The Battle of Chaldiran",
+      "type": "event",
+      "year": "1514",
+      "text": "In August 1514 the Sunni Ottomans and the Shi'a Safavids met at Chaldiran in northwest Persia. Shah Isma'il, the first Safavid shah, threw his cavalry against the cannon and massed muskets of Sultan Selim. The Safavids were badly defeated.",
+      "why": "The defeat stopped the Safavid push to the west and kept Shi'a Islam mostly in Persia, today's Iran.",
+      "links": [
+        "c15-shiism",
+        "c15-gunpowder-empires"
+      ],
+      "src": "p-14",
+      "hint": "Find a time shard that tells of the battle, or name the battle",
+      "find": [
+        {
+          "term": "Chaldiran"
+        },
+        {
+          "term": "Isma'il"
+        },
+        {
+          "scroll": "Chaldiran"
+        }
+      ]
+    },
+    {
+      "id": "c15-lepanto",
+      "name": "The Battle of Lepanto",
+      "type": "event",
+      "year": "1571",
+      "text": "In 1571 a combined Spanish and Venetian fleet beat the Ottoman galleys at Lepanto, one of the greatest sea battles in history. The Ottomans rebuilt their whole war fleet within a year, but they had lost control of the Eastern Mediterranean.",
+      "why": "It signaled the end of Ottoman dominance at sea.",
+      "links": [
+        "c15-ottoman-decline"
+      ],
+      "src": "p-11",
+      "hint": "Ask a galley captain in Constantinople about his fleet",
+      "find": [
+        {
+          "term": "Lepanto"
+        },
+        {
+          "flag": "captain_met"
+        }
+      ]
+    },
+    {
+      "id": "c15-gunpowder-empires",
+      "name": "The gunpowder empires",
+      "type": "concept",
+      "text": "The Ottoman, Safavid and Mughal empires were founded by warriors from Turkic-speaking groups of Central Asia. Their armies relied heavily on large cannons and, more and more, on muskets. The Chinese invented gunpowder, and Mongol siege cannon helped spread its use across Eurasia.",
+      "why": "By the 1500s firearms had become the key to building empires, and Europe's better use of them later tipped the world balance of power.",
+      "links": [
+        "c15-panipat",
+        "c15-chaldiran",
+        "c15-janissaries"
+      ],
+      "src": "p-16",
+      "hint": "Talk to a musketeer at Panipat",
+      "find": [
+        {
+          "term": "Gunpowder empires"
+        },
+        {
+          "flag": "musket_met"
+        },
+        {
+          "secret": "c15-s-powder-flask"
+        }
+      ]
+    },
+    {
+      "id": "c15-janissaries",
+      "name": "Janissaries",
+      "type": "concept",
+      "text": "Janissaries were Ottoman foot soldiers, most of them taken as boys from conquered areas like the Balkans, where most people were Christian. Legally they were slaves, but they were schooled and converted to Islam. Because they controlled the guns, they became the strongest part of the army.",
+      "why": "By the mid-1500s they could remove sultans, and later they blocked military changes that might weaken their own power.",
+      "links": [
+        "c15-gunpowder-empires",
+        "c15-ottoman-decline"
+      ],
+      "src": "p-07",
+      "hint": "Talk to a Janissary in Constantinople",
+      "find": [
+        {
+          "term": "Janissaries"
+        },
+        {
+          "flag": "jan_met"
+        }
+      ]
+    },
+    {
+      "id": "c15-shiism",
+      "name": "Shi'a Islam in Safavid Persia",
+      "type": "concept",
+      "text": "Sunni and Shi'a Muslims first split over who should follow Muhammad. The Shi'a believed only Ali, Muhammad's cousin and son-in-law, had that right. The Safavids made Shi'a Islam the faith of their state, and state-supervised mullahs helped convert most of Iran's people.",
+      "why": "Shi'ism became part of Iranian identity and fed a long, bitter rivalry between the Shi'a Safavids and the Sunni Ottomans.",
+      "links": [
+        "c15-chaldiran",
+        "c15-abbas"
+      ],
+      "src": "p-17",
+      "hint": "Talk with a mullah near the Shah Mosque",
+      "find": [
+        {
+          "term": "Mullahs"
+        },
+        {
+          "flag": "mullah_met"
+        },
+        {
+          "secret": "c15-s-karbala-token"
+        }
+      ]
+    },
+    {
+      "id": "c15-din-i-ilahi",
+      "name": "Akbar's tolerance and the Din-i-Ilahi",
+      "type": "concept",
+      "text": "Akbar ended the jizya, the hated head tax on Hindus, allowed new Hindu temples and promoted Hindus to the highest ranks of government. He then blended parts of India's religions into a new faith, the Din-i-Ilahi, to unite Hindus and Muslims. Both groups rejected it.",
+      "why": "His tolerance won the Hindu majority over to Mughal rule, even though his new faith failed.",
+      "links": [
+        "c15-akbar",
+        "c15-aurangzeb"
+      ],
+      "src": "p-22",
+      "hint": "Advise the Mughal emperors in a game of pachis",
+      "find": [
+        {
+          "term": "Din-i-Ilahi"
+        },
+        {
+          "term": "Jizya"
+        },
+        {
+          "learn": "pachisi"
+        }
+      ]
+    },
+    {
+      "id": "c15-ottoman-decline",
+      "name": "The shut-away princes",
+      "type": "concept",
+      "text": "From the 1600s, possible heirs to the Ottoman throne were kept like hostages in special parts of the palace instead of being trained to rule. Many became weak sultans, pawns of the viziers and the Janissary leaders. Corruption spread among officials, and peasants were squeezed for more taxes.",
+      "why": "An empire built for strong rulers suffered badly under weak ones, while Europe was pulling ahead in trade and war.",
+      "links": [
+        "c15-janissaries",
+        "c15-lepanto"
+      ],
+      "src": "p-10",
+      "hint": "Something is locked away in Constantinople",
+      "find": [
+        {
+          "secret": "c15-s-princes-rooms"
+        }
+      ]
+    },
+    {
+      "id": "c15-carpets",
+      "name": "Persian carpets",
+      "type": "artifact",
+      "text": "Shah Abbas I set up workshops that made silk cloth and splendid Persian carpets. People wanted them inside the Safavid Empire and as far away as Europe and Southeast Asia. Fine carpets from Persia were sold in the bazaars of Constantinople too.",
+      "why": "They helped Abbas I make Safavid Persia a major center of international trade.",
+      "links": [
+        "c15-abbas"
+      ],
+      "src": "p-17",
+      "hint": "Help weave a carpet for the shah",
+      "find": [
+        {
+          "flag": "loom_won"
+        },
+        {
+          "flag": "seen_carpet"
+        }
+      ]
+    },
+    {
+      "id": "c15-calico",
+      "name": "Indian cotton cloth",
+      "type": "artifact",
+      "text": "Indian cotton cloth was cheap and easy to wash, so it sold well in Britain and the rest of Europe. Names for cotton cloth like calico, named after the port of Calicut, chintz and muslin come from this trade, and so does pajamas, a name for cotton clothes.",
+      "why": "By the late 1600s, Mughal India was one of the main overseas destinations for European traders, who especially wanted its cotton cloth.",
+      "links": [
+        "c15-taj-mahal"
+      ],
+      "src": "p-24",
+      "hint": "Talk to a cotton seller in Mughal India",
+      "find": [
+        {
+          "term": "Calico"
+        },
+        {
+          "flag": "cotton_met"
+        }
+      ]
+    },
+    {
+      "id": "c15-suleymaniye",
+      "name": "The Suleymaniye mosque",
+      "type": "place",
+      "year": "1550s",
+      "text": "The Suleymaniye mosque in Constantinople was built in the 1550s for Suleyman the Magnificent, who ruled from 1520 to 1566. The famous architect Sinan designed it. It is among the largest domed buildings in the world, with pencil-thin minarets beside its great dome.",
+      "why": "It is one of the great engineering achievements of Islamic civilization.",
+      "links": [
+        "c15-mehmed"
+      ],
+      "src": "p-09",
+      "hint": "Hear a chronicler tell of visitors to the great mosque",
+      "find": [
+        {
+          "term": "Suleymaniye"
+        },
+        {
+          "term": "Suleyman"
+        },
+        {
+          "flag": "chron_met"
+        }
+      ]
+    },
+    {
+      "id": "c15-taj-mahal",
+      "name": "The Taj Mahal",
+      "type": "place",
+      "text": "Shah Jahan built the Taj Mahal as the tomb of his wife, Mumtaz Mahal. It is gleaming white marble, inlaid with semiprecious stones cut into flowers and geometric designs, and a famous reflecting pool mirrors it. Her tomb is in the center and far larger than her husband's.",
+      "why": "It blends the best of Persian and Hindu building, and it has become a symbol of India itself.",
+      "links": [
+        "c15-calico"
+      ],
+      "src": "p-26",
+      "hint": "Talk to a marble inlayer in Mughal India",
+      "find": [
+        {
+          "term": "Taj Mahal"
+        },
+        {
+          "flag": "mason_met"
+        }
+      ]
+    }
+  ],
+  "secrets": [
+    {
+      "id": "c15-s-powder-flask",
+      "kind": "artifact",
+      "area": "panipat",
+      "at": [
+        38,
+        1
+      ],
+      "name": "A gunner's powder flask",
+      "sprite": "tool",
+      "text": "A flask still half full of black powder. The Chinese invented gunpowder, and the Mongols were the first to see how powerful it could be in war. By the late 1400s, muskets and field cannon were changing warfare from Europe to China.",
+      "codex": "c15-gunpowder-empires"
+    },
+    {
+      "id": "c15-s-karbala-token",
+      "kind": "artifact",
+      "area": "isfahan",
+      "at": [
+        4,
+        4
+      ],
+      "name": "A pilgrim's token",
+      "sprite": "coin",
+      "text": "A small token carried by a pilgrim. Under the Safavids, pilgrimages to Shi'a shrines like the one at Karbala in central Iraq, and festivals for the martyr Husayn, a son of Ali, became the heart of popular religion in Iran.",
+      "codex": "c15-shiism"
+    },
+    {
+      "id": "c15-s-library-book",
+      "kind": "artifact",
+      "area": "mughal",
+      "at": [
+        42,
+        4
+      ],
+      "name": "A dropped book",
+      "sprite": "book",
+      "text": "A book with a scuffed cover, lying where it fell. Babur's son Humayan was hurrying down his library steps with his arms full of books to answer the call to prayer. He stumbled, hit his head and died within days.",
+      "codex": "c15-humayan"
+    },
+    {
+      "id": "c15-s-old-soldier",
+      "kind": "npc",
+      "area": "mughal",
+      "at": [
+        28,
+        28
+      ],
+      "name": "A weary old soldier",
+      "look": "stranger",
+      "lines": [
+        "So many years of marching in the south. The emperor of my time wants every corner of the subcontinent under Mughal rule.",
+        "Our army is huge, with elephants and artillery. But it is bloated, and its weapons and tactics are out of date."
+      ],
+      "quest": {
+        "needs": "c15-s-powder-flask",
+        "before": [
+          "My powder ran dry long ago. Find me a flask of powder, friend.",
+          "I think I dropped one near the guns at Panipat, the first time this strange rift pulled me there. Bring it back and I will tell you about my emperor."
+        ],
+        "after": [
+          "Powder! Thank you. Now listen.",
+          "My emperor is Aurangzeb, son of Shah Jahan. He is brave, honest and hardworking. In the end he ruled for nearly 50 years.",
+          "But his wars drained the treasury, and he brought back the head tax on non-Muslims, which fell hardest on poor Hindus. While we fought in the south, peasants and princes rose up in the north."
+        ],
+        "codex": "c15-aurangzeb"
+      }
+    },
+    {
+      "id": "c15-s-twin-stones",
+      "kind": "duo",
+      "area": "panipat",
+      "at": [
+        [
+          2,
+          6
+        ],
+        [
+          38,
+          20
+        ]
+      ],
+      "name": "The two old stones",
+      "text": "The stones grind open. Carved inside: Babur had his men lash their matchlock cannon together with leather strips at the center of his army. The roar and fire of the guns panicked the Lodi war elephants, and Babur went on to capture Delhi.",
+      "codex": "c15-panipat"
+    },
+    {
+      "id": "c15-s-princes-rooms",
+      "kind": "room",
+      "area": "istanbul",
+      "at": [
+        42,
+        5
+      ],
+      "name": "The shut-away rooms",
+      "needs": {
+        "codex": 11
+      },
+      "intro": "A quiet set of rooms behind heavy locked doors. It feels as if someone lived here for years without ever going outside.",
+      "items": [
+        {
+          "name": "A prince's diary",
+          "sprite": "book",
+          "text": "A diary kept by a prince of the palace. Long ago, princes were given posts in the government or the army to prepare them to rule. Now they are kept here like hostages until one of them takes the throne.",
+          "codex": "c15-ottoman-decline"
+        },
+        {
+          "name": "A sultan's reform plan",
+          "sprite": "scroll",
+          "text": "A plan for changes, crossed out in angry ink. Through much of the 1600s and 1700s, the Janissaries and, to a lesser extent, the religious scholars blocked most of the Western-inspired changes that reforming sultans tried to bring in.",
+          "codex": "c15-janissaries"
+        },
+        {
+          "name": "A painting of a sea battle",
+          "sprite": "scroll",
+          "text": "A painting of galleys packed tightly together at Lepanto. In the Mediterranean in this era, ships fought more by ramming than by cannon fire. Out on the Atlantic and the other oceans, it was the other way around.",
+          "codex": "c15-lepanto"
+        }
+      ]
+    }
+  ]
+}

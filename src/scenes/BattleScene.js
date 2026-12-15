@@ -26,6 +26,7 @@ import { Stage, FEET_Y } from '../fight/stage.js';
 import { paintFoes } from '../fight/sprites.js';
 import { bossDef } from '../fight/bosses.js';
 import { sealRift, SEAL_MS } from '../fight/riftseal.js';
+import { progressHook } from '../progress/hooks.js';
 
 const GAMES = { knight: KnightGame, archer: ArcherGame, mage: MageGame, healer: HealerGame };
 const BOSS_X = 380, BOSS_FEET = FEET_Y + 2;
@@ -196,6 +197,7 @@ export default class BattleScene extends Phaser.Scene {
   onReport({ correct, entry, power }) {
     if (this.ended) return;
     const d = describeItem(this.kind, entry.it);
+    progressHook('battleAnswer', this, { ok: correct, term: entry.it && entry.it.term, chapter: this.cfg.chapter && this.cfg.chapter.id });
     this.session.send({ type: 'answer', correct, kind: this.kind, label: d.label, detail: d.detail, power });
     if (correct) {
       sfx.play(this.myCls === 'healer' ? 'heal' : 'ok');

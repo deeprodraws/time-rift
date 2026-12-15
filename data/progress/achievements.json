@@ -1,0 +1,24 @@
+{
+  "achievements": [
+    { "id": "seal-first", "name": "First Seal", "desc": "Seal a chapter's rift by beating its boss.", "need": { "sealed": 1 }, "reward": ["title-rift-sealer"] },
+    { "id": "seal-5", "name": "Rift Warden", "desc": "Seal the rifts of 5 different chapters.", "need": { "sealed": 5 }, "reward": ["aura-ember"] },
+    { "id": "untouchable", "name": "Untouchable", "desc": "Win a boss fight without being hit by a single bullet or knocked down. The boss's pulse that hits everyone does not count.", "need": { "event": "untouchable" }, "reward": ["hat-halo", "title-untouchable"] },
+    { "id": "sharp-mind", "name": "Perfect Recall", "desc": "Win a boss fight with every answer right (at least 10 answers).", "need": { "event": "perfect" }, "reward": ["dye-gold"] },
+    { "id": "scroll-hunter", "name": "Scroll Hunter", "desc": "Find every time shard scroll in one chapter.", "need": { "event": "allShards" }, "reward": ["trail-pages"] },
+    { "id": "secret-first", "name": "Something Hidden", "desc": "Find a hidden discovery: an artifact, a mysterious person, two old stones or a sealed room.", "need": { "secrets": 1 }, "reward": ["trail-sparkle"] },
+    { "id": "secret-10", "name": "Rift Explorer", "desc": "Find 10 hidden discoveries.", "need": { "secrets": 10 }, "reward": ["hat-feather", "title-explorer"] },
+    { "id": "duo", "name": "Better Together", "desc": "Open two old stones by standing on them at the same time as a friend.", "need": { "event": "duo" }, "reward": ["aura-twin"] },
+    { "id": "room", "name": "Keys of Knowledge", "desc": "Open a sealed room by filling enough of a chapter's Codex.", "need": { "event": "room" }, "reward": ["dye-royal"] },
+    { "id": "class-knight", "name": "Knight Scholar", "desc": "Win a learning minigame as the Knight.", "need": { "learnAs": "knight" }, "reward": ["dye-crimson"] },
+    { "id": "class-archer", "name": "Archer Scholar", "desc": "Win a learning minigame as the Archer.", "need": { "learnAs": "archer" }, "reward": ["dye-jade"] },
+    { "id": "class-mage", "name": "Mage Scholar", "desc": "Win a learning minigame as the Mage.", "need": { "learnAs": "mage" }, "reward": ["dye-violet"] },
+    { "id": "class-healer", "name": "Healer Scholar", "desc": "Win a learning minigame as the Healer.", "need": { "learnAs": "healer" }, "reward": ["dye-sky"] },
+    { "id": "three-stars", "name": "Three Stars", "desc": "Win a learning minigame without a single mistake.", "need": { "stars3": 1 }, "reward": ["hat-laurel"] },
+    { "id": "codex-10", "name": "Curious Mind", "desc": "Find 10 Historical Codex entries.", "need": { "codex": 10 }, "reward": ["dye-amber", "title-curious"] },
+    { "id": "codex-25", "name": "Chronicler", "desc": "Find 25 Historical Codex entries.", "need": { "codex": 25 }, "reward": ["hat-circlet", "title-chronicler"] },
+    { "id": "codex-50", "name": "Historian", "desc": "Find 50 Historical Codex entries.", "need": { "codex": 50 }, "reward": ["aura-starlight", "title-historian"] },
+    { "id": "collection", "name": "Complete Collection", "desc": "Find every Codex entry in one chapter.", "need": { "collections": 1 }, "reward": ["hat-crown"] },
+    { "id": "right-100", "name": "Quick Study", "desc": "Answer 100 questions right, in boss fights and out in the world.", "need": { "right": 100 }, "reward": ["dye-rose", "title-quick-study"] },
+    { "id": "arena-specialist", "name": "Arena Specialist", "desc": "Win the Knowledge Arena at Specialist difficulty.", "need": { "event": "arenaSpecialist" }, "locked": "Coming soon: the Knowledge Arena is not built yet.", "reward": ["aura-arena", "title-specialist"] }
+  ]
+}
