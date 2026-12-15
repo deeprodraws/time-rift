@@ -18,22 +18,6 @@
       "unit": 5
     },
     {
-      "id": "feudal-japan",
-      "hidden": true,
-      "title": "Feudal Japan: Rise of the Samurai",
-      "subtitle": "story mode",
-      "file": "feudal-japan.json",
-      "unit": 2
-    },
-    {
-      "id": "unit3-land-based-empires",
-      "hidden": true,
-      "title": "Unit 3: Land-Based Empires",
-      "subtitle": "c. 1450 - 1750",
-      "file": "unit3-land-based-empires.json",
-      "unit": 3
-    },
-    {
       "id": "ch2-global-1200",
       "title": "Chapter 2: The Global System around 1200",
       "subtitle": "Sail the monsoon sea, from Song China to Mali",
