@@ -53,7 +53,9 @@ function brushes(c, f, k = 1) {   // k < 1: a child
     B: (col, pts) => poly(ctx, col, curve(pts, true).map(map)),
     L: (col, pts, w0 = 1, w1 = w0) => stroke(ctx, col, (pts.length > 2 ? curve(pts) : pts).map(map), w0, w1),
     O: (col, x, y, rx, ry = rx) => { const [px, py] = map([x, y]); oval(ctx, col, px, py, rx, ry); },
-    D: (col, x, y, w = 1, h = 1) => { const [px, py] = map([x, y]); ctx.fillStyle = col; ctx.fillRect(Math.round(px), Math.round(py), w, h); }
+    D: (col, x, y, w = 1, h = 1) => { const [px, py] = map([x, y]); ctx.fillStyle = col; ctx.fillRect(Math.round(px), Math.round(py), w, h); },
+    // clear everything above a hat's brim, so hair never pokes out round the hat
+    cut: y => { ctx.save(); ctx.globalCompositeOperation = 'destination-out'; poly(ctx, '#000', [[-30, -40], [118, -40], [118, y], [-30, y]].map(map)); ctx.restore(); }
   });
   return { head: set(c, H), body: set(c, S), on: ctx => set(ctx, H) };
 }
@@ -92,15 +94,18 @@ export function paint(c, spec, mood = 'neutral') {
     F.O(flush, 55, 48, 3.6, 2.2); F.O(flush, 32, 48, 2.2, 1.8);
   }
   if (spec.old) { F.L(skin[1], [[48, 50], [52, 55], [50, 59]]); F.L(skin[1], [[33, 50], [32, 56]]); F.L(skin[1], [[36, 27], [52, 26]]); F.L(skin[1], [[59, 40], [62, 39]]); F.L(skin[1], [[59, 43], [62, 45]]); }
-  if (spec.stubble) for (let x = 29; x < 60; x += 2) for (let y = 53; y < 66; y += 2) if ((x + y) % 4 === 0 && (y > 56 || x < 33 || x > 54)) F.D(skin[1], x, y);
+  if (spec.stubble) { fc.globalCompositeOperation = 'source-atop'; for (let x = 23; x < 68; x += 2) for (let y = 53; y < 66; y += 2) if ((x + y) % 4 === 0 && (y > 56 || x < 33 || x > 54)) F.D(skin[1], x, y); }
   c.drawImage(sheet, 0, 0);
 
   const beard = spec.beard;
-  if (beard === 'full' || beard === 'long') {
-    H.B(hair[1], [[62, 44], [61, 56], [55, 65], [45, beard === 'long' ? 80 : 70], [34, 66], [28, 52], [32, 52], [36, 57], [48, 61], [56, 55], [59, 46]]);
-    H.L(hair[2], [[38, 63], [44, beard === 'long' ? 74 : 67]]); H.L(hair[2], [[49, 62], [46, beard === 'long' ? 72 : 66]]);
-  } else if (beard === 'jaw') {
-    H.B(hair[1], [[62, 45], [62, 52], [56, 62], [45, 67], [34, 63], [29, 53], [32, 53], [36, 59], [47, 62], [55, 57], [59, 51]]);
+  if (beard === 'full' || beard === 'long' || beard === 'jaw') {
+    // built on this face's own jaw, so no skin shows past it
+    const drop = beard === 'long' ? 14 : beard === 'full' ? 5 : 2, thin = beard === 'jaw';
+    const rx = Math.max(...jaw.filter(p => p[1] >= 38 && p[1] <= 46).map(p => p[0]));
+    const chin = jaw.filter(p => p[1] >= 44).map(([x, y]) => [x + (x > 46 ? 1.5 : x < 40 ? -1.5 : 0), y > 55 ? y + drop : y + 1]);
+    const lx = chin[chin.length - 1][0];
+    H.B(hair[1], [[rx + 1, 39], ...chin, [lx, 41], [lx + 3, 50], [thin ? 34 : 36, thin ? 60 : 56], [thin ? 46 : 48, thin ? 63 : 60], [56, thin ? 57 : 54], [rx - 3, 45]]);
+    if (!thin) { H.L(hair[2], [[38, 63], [43, 66 + drop]]); H.L(hair[2], [[49, 62], [46, 65 + drop]]); }
   } else if (beard === 'goatee') {
     H.B(hair[1], [[36, 61], [45, 62], [50, 61], [46, 70], [40, 69]]);
   } else if (beard === 'wisp') {

@@ -55,7 +55,8 @@ const kerchief = (t, k) => B => { plain(t)(B); B.P(k[0], [[30, 64], [62, 64], [4
 
 // ---------------------------------------------------------------- headwear
 // tall silk hats of different heights and shapes
-const topHat = (t, ribbon, { h = 20, w = 16, flare = 0, brim = 25, y = 26 } = {}) => H => {
+const topHat = (t, ribbon, { h = 20, w = 20, flare = 0, brim = 28, y = 26 } = {}) => H => {
+  H.cut(23);
   H.P(t[1], [[45 - w, y], [45 - w - flare, y - h], [45 - w + 6, y - h - 2], [45 + w - 6, y - h - 2], [45 + w + flare, y - h], [45 + w, y]]);
   H.P(t[2], [[45 + w - 8, y - h], [45 + w + flare - 2, y - h + 1], [45 + w - 2, y - 6], [45 + w - 7, y - 6]]);
   H.P(t[0], [[45 - w, y - 2], [45 - w - flare, y - h], [45 - w - flare + 5, y - h - 1], [45 - w + 5, y - 2]]);
@@ -64,6 +65,7 @@ const topHat = (t, ribbon, { h = 20, w = 16, flare = 0, brim = 25, y = 26 } = {}
   H.L(t[2], [[45 - brim + 3, y - 1], [45, y], [45 + brim - 3, y - 2]]);
 };
 const bowler = (t, ribbon) => H => {
+  H.cut(23);
   H.B(t[1], [[26, 26], [27, 15], [36, 7], [52, 6], [62, 13], [65, 26], [46, 23]]);
   H.B(t[2], [[46, 9], [55, 10], [60, 16], [52, 14]]);
   H.L(ribbon, [[27, 23], [45, 20], [64, 23]], 3);
@@ -72,11 +74,13 @@ const bowler = (t, ribbon) => H => {
 const cockade = (H, x, y) => { H.O('#2c58a8', x, y, 4.5); H.O('#fff8ea', x, y, 3); H.O('#c8262c', x, y, 1.5); };
 // worn side to side, points out past the ears
 const bicorn = (trim, tall = 0) => H => {
+  H.cut(23);
   H.B('#1c1424', [[9, 27], [18, 20], [29, 9 - tall], [45, 5 - tall], [61, 9 - tall], [72, 19], [82, 26], [64, 25], [45, 23], [27, 26]]);
   H.B('#342844', [[46, 7 - tall], [59, 11 - tall], [69, 20], [55, 17]]);
   H.L(trim, [[11, 26], [28, 24], [45, 22], [63, 23], [80, 25]], 2);
 };
 const tricorn = (t, trim) => H => {
+  H.cut(24);
   H.B(t[1], [[27, 25], [28, 13], [45, 8], [61, 13], [64, 25]]);
   H.P(t[0], [[11, 19], [30, 25], [46, 22], [62, 24], [79, 18], [70, 30], [46, 28], [22, 30]]);
   H.P(t[2], [[48, 23], [77, 19], [66, 25]]);
@@ -84,6 +88,7 @@ const tricorn = (t, trim) => H => {
 };
 // soft cloth cap, peak toward where they look
 const flatCap = (t, peak = 19) => H => {
+  H.cut(23);
   H.B(t[1], [[23, 27], [25, 17], [39, 12], [57, 13], [68, 20], [69, 30], [55, 24], [38, 23]]);
   H.B(t[2], [[40, 14], [55, 15], [64, 20], [48, 18]]);
   H.B(t[0], [[peak, 29], [28, 22], [46, 22], [42, 26], [28, 27]]);
@@ -91,6 +96,7 @@ const flatCap = (t, peak = 19) => H => {
 };
 // railway, post and customs caps: a high flat top and a shiny visor
 const peakCap = (t, ribbon, badge = GOLD, high = 0) => H => {
+  H.cut(23);
   H.B(t[1], [[24, 27], [21, 14 - high], [33, 8 - high], [56, 7 - high], [70, 13 - high], [66, 27], [45, 23]]);
   H.B(t[2], [[38, 10 - high], [56, 9 - high], [66, 14 - high], [52, 13 - high]]);
   H.P(ribbon, [[24, 21], [66, 20], [66, 27], [45, 23], [24, 27]]);
@@ -99,6 +105,7 @@ const peakCap = (t, ribbon, badge = GOLD, high = 0) => H => {
   H.O(badge, 37, 17, 3);
 };
 const slouch = (t, ribbon, dip = 0) => H => {
+  H.cut(23);
   H.B(t[1], [[27, 25], [30, 9], [42, 6], [46, 10], [54, 5], [62, 12], [64, 25]]);
   H.B(t[2], [[50, 8], [59, 11], [62, 20], [54, 17]]);
   H.L(ribbon, [[28, 21], [45, 19], [63, 21]], 3);
