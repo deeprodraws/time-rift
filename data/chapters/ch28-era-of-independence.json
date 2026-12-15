@@ -1,0 +1,10595 @@
+{
+ "id": "ch28-era-of-independence",
+ "title": "Chapter 28: Africa, the Middle East, and Asia in the Era of Independence",
+ "boss": {
+  "name": "The Border Drawer",
+  "hp": 2600,
+  "sprite": "c28_borderdrawer",
+  "bullets": {
+   "rain": "c28_b_ink",
+   "side": "c28_b_ruler",
+   "aimed": "c28_b_pin",
+   "fan": "c28_b_map"
+  }
+ },
+ "storyMusic": "story",
+ "vocab": [
+  {
+   "term": "Green Revolution",
+   "definition": "New seeds, fertilizer and irrigation that raised crop yields"
+  },
+  {
+   "term": "Congress Party",
+   "definition": "Nehru's party, which led India for decades after 1947"
+  },
+  {
+   "term": "Indira Gandhi",
+   "definition": "Nehru's daughter, India's prime minister from 1966"
+  },
+  {
+   "term": "Bangladesh",
+   "definition": "Pakistan's eastern half, which broke away as its own nation"
+  },
+  {
+   "term": "Nonaligned movement",
+   "definition": "Nations that refused to join either side in the Cold War"
+  },
+  {
+   "term": "Parasitic city",
+   "definition": "City that lives off its countryside but makes little"
+  },
+  {
+   "term": "Shantytown",
+   "definition": "Crowded settlement of shacks at the edge of a big city"
+  },
+  {
+   "term": "Desertification",
+   "definition": "The spread of desert over land once farmed or grazed"
+  },
+  {
+   "term": "Corazon Aquino",
+   "definition": "President of the Philippines from 1986 to 1992"
+  },
+  {
+   "term": "Benazir Bhutto",
+   "definition": "Woman who was twice prime minister of Pakistan"
+  },
+  {
+   "term": "Kwame Nkrumah",
+   "definition": "Leader who brought Ghana to independence in 1957"
+  },
+  {
+   "term": "African socialism",
+   "definition": "Nkrumah's plan for a state-led economy in Ghana"
+  },
+  {
+   "term": "CPP",
+   "definition": "Convention People's Party, the one party Nkrumah allowed"
+  },
+  {
+   "term": "Free Officers",
+   "definition": "Army officers who overthrew King Farouk of Egypt in 1952"
+  },
+  {
+   "term": "Gamal Abdul Nasser",
+   "definition": "Free Officer who led Egypt until his death in 1970"
+  },
+  {
+   "term": "Muslim Brotherhood",
+   "definition": "Movement founded in 1928 by schoolteacher Hasan al-Banna"
+  },
+  {
+   "term": "Suez Crisis",
+   "definition": "1956 crisis that ended with Britain and France out of Suez"
+  },
+  {
+   "term": "Aswan Dam",
+   "definition": "Huge Nile dam meant to bring Egypt new farmland and power"
+  },
+  {
+   "term": "Ayatollah",
+   "definition": "A leading religious expert in Iran"
+  },
+  {
+   "term": "Mullah",
+   "definition": "A local prayer leader and mosque attendant"
+  },
+  {
+   "term": "Ayatollah Khomeini",
+   "definition": "Exiled cleric who led Iran's 1979 revolution"
+  },
+  {
+   "term": "Apartheid",
+   "definition": "South Africa's laws for white rule and strict segregation"
+  },
+  {
+   "term": "Homelands",
+   "definition": "Poor lands set aside for black South Africans"
+  },
+  {
+   "term": "ANC",
+   "definition": "African National Congress, banned, then winner of the 1994 vote"
+  },
+  {
+   "term": "Nelson Mandela",
+   "definition": "ANC leader jailed for decades, president from 1994"
+  },
+  {
+   "term": "Steve Biko",
+   "definition": "Black Consciousness leader murdered in police custody"
+  },
+  {
+   "term": "F. W. de Klerk",
+   "definition": "President who began reforms and freed Mandela in 1990"
+  }
+ ],
+ "timeline": [
+  {
+   "event": "Muslim Brotherhood founded",
+   "year": 1928
+  },
+  {
+   "event": "India and Pakistan independent",
+   "year": 1947
+  },
+  {
+   "event": "Apartheid begins",
+   "year": 1948
+  },
+  {
+   "event": "Free Officers seize Egypt",
+   "year": 1952
+  },
+  {
+   "event": "Coup restores the shah",
+   "year": 1953
+  },
+  {
+   "event": "Suez Crisis",
+   "year": 1956
+  },
+  {
+   "event": "Ghana independent",
+   "year": 1957
+  },
+  {
+   "event": "Indira Gandhi leads India",
+   "year": 1966
+  },
+  {
+   "event": "Nkrumah overthrown",
+   "year": 1966
+  },
+  {
+   "event": "Six-Day War",
+   "year": 1967
+  },
+  {
+   "event": "Bangladesh becomes a nation",
+   "year": 1972
+  },
+  {
+   "event": "The shah flees Iran",
+   "year": 1979
+  },
+  {
+   "event": "Iran-Iraq War begins",
+   "year": 1980
+  },
+  {
+   "event": "Mandela freed",
+   "year": 1990
+  },
+  {
+   "event": "South Africa's first free vote",
+   "year": 1994
+  }
+ ],
+ "regions": [
+  {
+   "term": "Green Revolution",
+   "region": "India"
+  },
+  {
+   "term": "Congress Party",
+   "region": "India"
+  },
+  {
+   "term": "Bangalore tech hub",
+   "region": "India"
+  },
+  {
+   "term": "Golden Temple",
+   "region": "India"
+  },
+  {
+   "term": "Kwame Nkrumah",
+   "region": "Ghana"
+  },
+  {
+   "term": "Convention People's Party",
+   "region": "Ghana"
+  },
+  {
+   "term": "Free Officers",
+   "region": "Egypt"
+  },
+  {
+   "term": "Suez Canal",
+   "region": "Egypt"
+  },
+  {
+   "term": "Aswan Dam",
+   "region": "Egypt"
+  },
+  {
+   "term": "Muslim Brotherhood",
+   "region": "Egypt"
+  },
+  {
+   "term": "Ayatollahs",
+   "region": "Iran"
+  },
+  {
+   "term": "Bazaar merchants",
+   "region": "Iran"
+  },
+  {
+   "term": "Apartheid",
+   "region": "South Africa"
+  },
+  {
+   "term": "Homelands",
+   "region": "South Africa"
+  },
+  {
+   "term": "ANC",
+   "region": "South Africa"
+  },
+  {
+   "term": "Steve Biko",
+   "region": "South Africa"
+  }
+ ],
+ "causeEffect": [
+  {
+   "cause": "Green Revolution seeds needed fertilizer and water",
+   "effect": "Farmers with money gained most, and the gap between rich and poor grew"
+  },
+  {
+   "cause": "Indira Gandhi sent the army into the Golden Temple",
+   "effect": "Two of her Sikh bodyguards killed her months later"
+  },
+  {
+   "cause": "Governments feared angry crowds in the cities",
+   "effect": "They paid part of the price of bread and kerosene"
+  },
+  {
+   "cause": "Cocoa prices fell soon after independence",
+   "effect": "Ghana lost money for Nkrumah's big plans"
+  },
+  {
+   "cause": "Nkrumah banned parties and jailed his rivals",
+   "effect": "The army overthrew him in 1966"
+  },
+  {
+   "cause": "Britain and France held on to the Suez Canal zone",
+   "effect": "Nasser forced them out in 1956 with US and Soviet support"
+  },
+  {
+   "cause": "Egypt's population kept growing fast",
+   "effect": "The new farmland from the Aswan Dam was soon used up"
+  },
+  {
+   "cause": "The shah favored foreign investors",
+   "effect": "Bazaar merchants turned against him"
+  },
+  {
+   "cause": "The shah neglected the army's rank and file",
+   "effect": "Soldiers refused to fire on the crowds in 1978"
+  },
+  {
+   "cause": "A world boycott and costly wars hurt South Africa",
+   "effect": "De Klerk began reforms and freed Mandela in 1990"
+  }
+ ],
+ "cutscenes": {
+  "intro": [
+   {
+    "anim": "ch28/flags",
+    "title": "The Era of Independence",
+    "sub": "Asia, Africa and the Middle East, after 1945",
+    "lines": [
+     {
+      "text": "The empires are gone. One after another, new flags go up over old colonies."
+     },
+     {
+      "text": "Freedom has come. Now each new nation has to feed its people and decide who rules."
+     }
+    ]
+   },
+   {
+    "anim": "ch28/city",
+    "title": "Growing pains",
+    "sub": "More people, bigger cities",
+    "cut": "wipe",
+    "lines": [
+     {
+      "text": "Villages empty into giant cities. Towers rise beside miles of shacks."
+     }
+    ]
+   },
+   {
+    "anim": "ch28/rift",
+    "title": "Lines on a map",
+    "sub": "Delhi",
+    "cut": "wipe",
+    "lines": [
+     {
+      "text": "Something is redrawing the borders, again and again."
+     },
+     {
+      "text": "A rift tears open over Delhi, and the heroes fall through."
+     }
+    ]
+   }
+  ],
+  "outro": [
+   {
+    "anim": "ch28/vote",
+    "title": "The long walk ends",
+    "sub": "South Africa, 1994",
+    "lines": [
+     {
+      "text": "Some new nations fell to strongmen, coups and holy wars. Some held on to their votes."
+     },
+     {
+      "text": "In South Africa, people who had never voted waited for hours in the sun to choose their leaders."
+     }
+    ]
+   },
+   {
+    "anim": "ch28/seal",
+    "lines": [
+     {
+      "text": "The rift closes. The borders stay where the people put them."
+     }
+    ]
+   }
+  ]
+ },
+ "world": {
+  "name": "The Era of Independence",
+  "start": "delhi",
+  "shardsNeeded": 18,
+  "zoom": 1.5,
+  "music": "world",
+  "gateAt": "the north-east corner of South Africa",
+  "module": "chapters/ch28/mod.js",
+  "intro": "Find 18 time shards to open the rift. Start with the Congress volunteer. Follow the gold arrow. Press J for your journal.",
+  "quests": [
+   {
+    "id": "in",
+    "title": "The Largest Democracy",
+    "steps": [
+     {
+      "text": "Meet the Congress volunteer",
+      "done": "c28_in_met"
+     },
+     {
+      "text": "Hear 3 voices of India",
+      "done": "c28_in>=3"
+     },
+     {
+      "text": "Sort the new India",
+      "done": "india_played"
+     },
+     {
+      "text": "Plant the new seed",
+      "done": "c28_coop_canal_done"
+     },
+     {
+      "text": "Return to the volunteer",
+      "done": "c28_in_done"
+     }
+    ]
+   },
+   {
+    "id": "mc",
+    "title": "Shacks and Towers",
+    "steps": [
+     {
+      "text": "Meet the migrant",
+      "done": "c28_mc_met"
+     },
+     {
+      "text": "Hear 3 voices of the city",
+      "done": "c28_city>=3"
+     },
+     {
+      "text": "Balance a new nation's budget",
+      "done": "budget_played"
+     },
+     {
+      "text": "Carry leaflets to the tree",
+      "done": "c28_leaf_done"
+     },
+     {
+      "text": "Return to the migrant",
+      "done": "c28_mc_done"
+     }
+    ],
+    "start": "c28_in_done"
+   },
+   {
+    "id": "gh",
+    "title": "Freedom Day",
+    "steps": [
+     {
+      "text": "Meet the party organizer",
+      "done": "c28_gh_met"
+     },
+     {
+      "text": "Hear 3 voices of Ghana",
+      "done": "c28_gh>=3"
+     },
+     {
+      "text": "Carry cocoa to the shed",
+      "done": "c28_cocoa_done"
+     },
+     {
+      "text": "Sort Nkrumah's Ghana",
+      "done": "ghana_played"
+     },
+     {
+      "text": "Return to the organizer",
+      "done": "c28_gh_done"
+     }
+    ],
+    "start": "c28_mc_done"
+   },
+   {
+    "id": "eg",
+    "title": "The Officers and the River",
+    "steps": [
+     {
+      "text": "Meet the Free Officer",
+      "done": "c28_eg_met"
+     },
+     {
+      "text": "Hear 3 voices of Egypt",
+      "done": "c28_eg>=3"
+     },
+     {
+      "text": "Run the Aswan Dam",
+      "done": "dam_played"
+     },
+     {
+      "text": "Return to the officer",
+      "done": "c28_eg_done"
+     }
+    ],
+    "start": "c28_gh_done"
+   },
+   {
+    "id": "ir",
+    "title": "The Bazaar and the Throne",
+    "steps": [
+     {
+      "text": "Meet the bazaar merchant",
+      "done": "c28_ir_met"
+     },
+     {
+      "text": "Hear 3 voices of Tehran",
+      "done": "c28_ir>=3"
+     },
+     {
+      "text": "Pass the word",
+      "done": "c28_coop_bazaar_done"
+     },
+     {
+      "text": "Bring the crowds together",
+      "done": "crowd_played"
+     },
+     {
+      "text": "Return to the merchant",
+      "done": "c28_ir_done"
+     }
+    ],
+    "start": "c28_eg_done"
+   },
+   {
+    "id": "sa",
+    "title": "The First Free Vote",
+    "steps": [
+     {
+      "text": "Meet the grandmother",
+      "done": "c28_sa_met"
+     },
+     {
+      "text": "Hear 3 voices in the queue",
+      "done": "c28_sa>=3"
+     },
+     {
+      "text": "Order the long road",
+      "done": "africa_played"
+     },
+     {
+      "text": "Run the polling station",
+      "done": "c28_coop_ballot_done"
+     },
+     {
+      "text": "Return to the grandmother",
+      "done": "c28_sa_done"
+     }
+    ],
+    "start": "c28_ir_done"
+   },
+   {
+    "id": "rift",
+    "title": "The Border Drawer",
+    "steps": [
+     {
+      "text": "Collect 18 time shards",
+      "done": "shards>=18"
+     },
+     {
+      "text": "Enter the rift in South Africa",
+      "done": "never"
+     }
+    ],
+    "start": "c28_in_met"
+   }
+  ],
+  "areas": {
+   "delhi": {
+    "name": "India since 1947",
+    "sub": "The largest democracy",
+    "ambient": "leaves",
+    "scrolls": [
+     "Pakistan's two halves lay more than 1,000 miles apart. In 1971 the eastern half revolted, and it became Bangladesh.",
+     "Caste was abolished by law in India, though traces of it lived on in daily life.",
+     "India's film industry grew into the largest in the world, full of stories about city life."
+    ],
+    "exits": {
+     "p": {
+      "to": "megacity",
+      "at": "x",
+      "travel": "Out to the edge of a giant city...\n\nThe megacity.",
+      "if": [
+       "c28_in_done"
+      ],
+      "locked": "The Congress volunteer still needs you."
+     }
+    },
+    "map": [
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXX...................XXX.gggggggggggggggggX",
+     "XXX..................XXXXXgXXXgggggggggXXXXX",
+     "X..*XXXXXXXXXXXXX.....XXX.gXXXgXXXXXXXXXXXXX",
+     "X...XXXXXXXXXXXXX.....X.X.gggggXXXXXXXXXgggX",
+     "X...XXXXXXXXXXXXXX........gggggXXXXXXXXXgggX",
+     "X...XXXXXXXXXXXXX.........gggggXXXXXXXXXgggX",
+     "X..XXXXXXXXXXXXXX.........ggggggggggggXggggX",
+     "X...XXXXXXXXXXXXXX........gXXXXggggggggggggX",
+     "X....X.........X..........XXXXgggggggggggggX",
+     "X.........................gggggggggggggggggX",
+     "X.....X....X.X.X....X.X.X...............X..X",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X",
+     "X::::::::::::::::::::::::::::::::::::::::::p",
+     "X:::::::::::::::::::::@::::::::::::::::::::p",
+     "X::::::::::::::::::::::::::::::::::::::::::p",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X",
+     "XXXXXXXXX...XXXXXXXXX.X.X..X......X.X.XXX..X",
+     "XfffffffffffffffffffX......................X",
+     "XfffffffffffffffffffX......................X",
+     "XfffffffffffXXXfffffX................XXXXX.X",
+     "XfffffffffffXXXfffffX.XXXXXXXXXXXXXX.XXXXX.X",
+     "X~~~~~~~~fff~~~~~~~~X.XXX.XXXXXXXXX........X",
+     "XfffffffffffffffffffX.XXX.XXXXXXXXX........X",
+     "XfffffffffffffffffffX.....XXXXXXXXX........X",
+     "XfffffffffffffffffffX......X.....X..XXXXXX.X",
+     "XfffffffffffffffffffX...*..........XXXXXX*.X",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+    ],
+    "c28": {
+     "walls": [
+      [
+       "sandstone",
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       2,
+       0,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       3,
+       0,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       4,
+       0,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       5,
+       0,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       6,
+       0,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       7,
+       0,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       8,
+       0,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       9,
+       0,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       10,
+       0,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       11,
+       0,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       12,
+       0,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       13,
+       0,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       14,
+       0,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       15,
+       0,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       16,
+       0,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       17,
+       0,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       18,
+       0,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       19,
+       0,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       20,
+       0,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       21,
+       0,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       22,
+       0,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       23,
+       0,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       24,
+       0,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       25,
+       0,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       26,
+       0,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       27,
+       0,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       28,
+       0,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       29,
+       0,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       30,
+       0,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       31,
+       0,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       32,
+       0,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       33,
+       0,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       34,
+       0,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       35,
+       0,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       36,
+       0,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       37,
+       0,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       38,
+       0,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       39,
+       0,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       40,
+       0,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       41,
+       0,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       42,
+       0,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       43,
+       0,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       43,
+       1,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       0,
+       2,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       43,
+       2,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       0,
+       3,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       43,
+       3,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       0,
+       4,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       43,
+       4,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       0,
+       5,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       43,
+       5,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       0,
+       6,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       43,
+       6,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       0,
+       7,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       43,
+       7,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       0,
+       8,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       43,
+       8,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       0,
+       9,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       43,
+       9,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       0,
+       10,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       43,
+       10,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       0,
+       11,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       43,
+       11,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       0,
+       12,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       43,
+       12,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       0,
+       13,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       0,
+       14,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       0,
+       15,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       0,
+       16,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       43,
+       16,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       0,
+       17,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       43,
+       17,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       0,
+       18,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       43,
+       18,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       0,
+       19,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       43,
+       19,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       0,
+       20,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       43,
+       20,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       0,
+       21,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       43,
+       21,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       0,
+       22,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       43,
+       22,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       0,
+       23,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       43,
+       23,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       0,
+       24,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       43,
+       24,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       0,
+       25,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       43,
+       25,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       0,
+       26,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       43,
+       26,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       0,
+       27,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       1,
+       27,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       2,
+       27,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       3,
+       27,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       4,
+       27,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       5,
+       27,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       6,
+       27,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       7,
+       27,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       8,
+       27,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       9,
+       27,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       10,
+       27,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       11,
+       27,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       12,
+       27,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       13,
+       27,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       14,
+       27,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       15,
+       27,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       16,
+       27,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       17,
+       27,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       18,
+       27,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       19,
+       27,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       20,
+       27,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       21,
+       27,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       22,
+       27,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       23,
+       27,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       24,
+       27,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       25,
+       27,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       26,
+       27,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       27,
+       27,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       28,
+       27,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       29,
+       27,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       30,
+       27,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       31,
+       27,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       32,
+       27,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       33,
+       27,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       34,
+       27,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       35,
+       27,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       36,
+       27,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       37,
+       27,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       38,
+       27,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       39,
+       27,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       40,
+       27,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       41,
+       27,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       42,
+       27,
+       1,
+       1
+      ],
+      [
+       "sandstone",
+       43,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       1,
+       17,
+       8,
+       1
+      ],
+      [
+       "fence",
+       12,
+       17,
+       8,
+       1
+      ],
+      [
+       "fence",
+       20,
+       17,
+       1,
+       10
+      ],
+      [
+       "sandstone",
+       22,
+       1,
+       3,
+       3
+      ],
+      [
+       "sandstone",
+       1,
+       1,
+       2,
+       2
+      ],
+      [
+       "sandstone",
+       36,
+       25,
+       6,
+       2
+      ],
+      [
+       "sandstone",
+       22,
+       21,
+       3,
+       3
+      ]
+     ],
+     "decor": [
+      [
+       "c28_parliament",
+       10,
+       8
+      ],
+      [
+       "c28_bungalow",
+       35,
+       6
+      ],
+      [
+       "c28_cinema",
+       30,
+       24
+      ],
+      [
+       "c28_booth",
+       39,
+       21
+      ],
+      [
+       "c28_tubewell",
+       13,
+       21
+      ],
+      [
+       "c28_banyan",
+       28,
+       3
+      ],
+      [
+       "c28_banyan",
+       41,
+       3
+      ],
+      [
+       "c28_banyan",
+       28,
+       9
+      ],
+      [
+       "c28_lamp",
+       6,
+       11
+      ],
+      [
+       "c28_lamp",
+       20,
+       11
+      ],
+      [
+       "c28_lamp",
+       24,
+       11
+      ],
+      [
+       "c28_lamp",
+       40,
+       11
+      ],
+      [
+       "c28_lamp",
+       24,
+       17
+      ],
+      [
+       "c28_lamp",
+       36,
+       17
+      ],
+      [
+       "c28_roses",
+       33,
+       9,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c28_roses",
+       38,
+       9,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c28_roses",
+       31,
+       2,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c28_marigold",
+       8,
+       11,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c28_marigold",
+       18,
+       11,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c28_marigold",
+       30,
+       17,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c28_sacks",
+       3,
+       7
+      ],
+      [
+       "c28_bicycle",
+       38,
+       7
+      ],
+      [
+       "c28_bicycle",
+       35,
+       26
+      ],
+      [
+       "c28_pots",
+       22,
+       11
+      ],
+      [
+       "c28_sacks",
+       39,
+       2
+      ],
+      [
+       "c28_sacks",
+       15,
+       11
+      ],
+      [
+       "c28_crates",
+       34,
+       17
+      ],
+      [
+       "c28_pots",
+       30,
+       8
+      ],
+      [
+       "c28_charpai",
+       39,
+       17
+      ],
+      [
+       "c28_sacks",
+       17,
+       8
+      ],
+      [
+       "c28_crates",
+       15,
+       9
+      ],
+      [
+       "c28_pots",
+       11,
+       11
+      ],
+      [
+       "c28_pots",
+       17,
+       5
+      ],
+      [
+       "c28_pots",
+       25,
+       21
+      ],
+      [
+       "c28_crates",
+       25,
+       2
+      ],
+      [
+       "c28_sacks",
+       27,
+       25
+      ],
+      [
+       "c28_sacks",
+       5,
+       9
+      ],
+      [
+       "c28_crates",
+       35,
+       21
+      ],
+      [
+       "c28_crates",
+       26,
+       9
+      ],
+      [
+       "c28_bicycle",
+       22,
+       17
+      ],
+      [
+       "c28_bicycle",
+       13,
+       11
+      ],
+      [
+       "c28_crates",
+       27,
+       17
+      ],
+      [
+       "c28_bicycle",
+       22,
+       4
+      ],
+      [
+       "c28_sacks",
+       24,
+       4
+      ],
+      [
+       "c28_bicycle",
+       21,
+       2
+      ],
+      [
+       "c28_crates",
+       33,
+       25
+      ]
+     ],
+     "moving": [
+      [
+       "car",
+       2,
+       14,
+       41
+      ],
+      [
+       "car",
+       41,
+       13,
+       2
+      ],
+      [
+       "flag",
+       19,
+       9
+      ],
+      [
+       "leaves",
+       28,
+       3
+      ],
+      [
+       "leaves",
+       41,
+       3
+      ],
+      [
+       "crowd",
+       42,
+       23,
+       [
+        "c28_voter",
+        35
+       ]
+      ]
+     ],
+     "stations": [],
+     "coops": [
+      {
+       "id": "canal",
+       "hold": [
+        10,
+        20
+       ],
+       "targets": [
+        [
+         4,
+         25
+        ],
+        [
+         16,
+         25
+        ],
+        [
+         16,
+         19
+        ]
+       ],
+       "name": "the new planting",
+       "holdName": "the pump",
+       "targetName": "plot",
+       "roles": [
+        "Run the pump",
+        "Sow the new seed"
+       ],
+       "start": "c28_canal_job",
+       "done": "c28_coop_canal_done",
+       "owner": "farmer",
+       "note": "The Green Revolution brought improved seeds, fertilizers and irrigation to farmers like those in the Punjab, and yields of rice, wheat and corn rose."
+      }
+     ],
+     "people": [
+      {
+       "name": "Congress Party Volunteer",
+       "sprite": "c28_aide",
+       "talk": [
+        {
+         "lines": [
+          "New Delhi. India won its freedom from Britain in 1947, and we chose democracy.",
+          "Nehru and the Congress Party led us. Free elections, a loud free press, and the old caste system abolished by law.",
+          "Hear the voter, the engineer and the old soldier. They know what freedom brought."
+         ],
+         "if": [
+          "!c28_in_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c28_in_met"
+          ],
+          "note": "India won independence in 1947 and kept civilian rule. Nehru and the Congress Party pushed reform and development, and India abolished the caste system, though its remnants lived on."
+         }
+        },
+        {
+         "lines": [
+          "You heard them. The clerk on the Parliament steps needs help with his files, and the Punjab farmer needs a hand."
+         ],
+         "if": [
+          "c28_in>=3",
+          "!india_played"
+         ],
+         "mark": true
+        },
+        {
+         "lines": [
+          "One more story. Nehru's daughter Indira Gandhi became prime minister in 1966. People called her the mother of the nation.",
+          "In 1984 she sent the army to drive Sikh separatists out of the Golden Temple. Months later, two of her own Sikh guards shot her in her garden.",
+          "Her son Rajiv took her place, and India voted on. Take this shard. It fell among the roses."
+         ],
+         "if": [
+          "india_played",
+          "c28_coop_canal_done",
+          "!c28_in_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c28_in_done"
+          ],
+          "note": "Indira Gandhi led India from 1966 to 1984, apart from three years after a 1977 defeat. After the army stormed the Golden Temple, two Sikh bodyguards killed her in 1984.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "The clerk on the Parliament steps and the farmer in the fields are both waiting for you."
+         ],
+         "if": [
+          "c28_in>=3",
+          "!c28_in_done"
+         ]
+        },
+        {
+         "lines": [
+          "Hear the voter, the engineer and the old soldier first."
+         ],
+         "if": [
+          "c28_in_met"
+         ]
+        },
+        {
+         "lines": [
+          "Hundreds of millions of voters. No democracy on earth is bigger."
+         ]
+        }
+       ],
+       "id": "aide",
+       "at": [
+        33,
+        8
+       ]
+      },
+      {
+       "name": "Village Voter",
+       "sprite": "c28_voter",
+       "talk": [
+        {
+         "lines": [
+          "I walked in from my village to vote. Here even the poorest man has a ballot.",
+          "The Congress Party rules in Delhi, but other parties run many of the states. Nobody owns this country."
+         ],
+         "if": [
+          "c28_in_met",
+          "!seen_voter"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_voter"
+          ],
+          "add": {
+           "c28_in": 1
+          },
+          "note": "India remains the world's largest functioning democracy. Opposition parties have run many state and local governments, and free elections have been upheld."
+         }
+        },
+        {
+         "lines": [
+          "Free elections, every few years. We do not take that lightly."
+         ]
+        }
+       ],
+       "id": "voter",
+       "at": [
+        36,
+        19
+       ]
+      },
+      {
+       "name": "Bangalore Engineer",
+       "sprite": "c28_engineer",
+       "talk": [
+        {
+         "lines": [
+          "India started out with more factories, scientists and skilled workers than most new nations.",
+          "Now cities like Bangalore in the south are our silicon valleys. We send computer experts all over the world."
+         ],
+         "if": [
+          "c28_in_met",
+          "!seen_engineer"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_engineer"
+          ],
+          "add": {
+           "c28_in": 1
+          },
+          "note": "India began with a bigger industrial and scientific base than most new nations. Bangalore became a high-tech center, and India sent tens of thousands of computer experts abroad."
+         }
+        },
+        {
+         "lines": [
+          "Nehru mixed state industry with private business. That gave people like me room to build."
+         ]
+        }
+       ],
+       "id": "engineer",
+       "at": [
+        23,
+        9
+       ]
+      },
+      {
+       "name": "Old Soldier",
+       "sprite": "c28_veteran",
+       "talk": [
+        {
+         "lines": [
+          "When the British left, the land split into India and Pakistan. Pakistan came in two halves, over 1,000 miles apart.",
+          "In 1971 the eastern half rose up. We fought a war with Pakistan, and Bangladesh was born."
+         ],
+         "if": [
+          "c28_in_met",
+          "!seen_veteran"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_veteran"
+          ],
+          "add": {
+           "c28_in": 1
+          },
+          "note": "Pakistan was made in two parts separated by more than 1,000 miles. In 1971 the east revolted, India and Pakistan fought, and in 1972 Bangladesh became independent."
+         }
+        },
+        {
+         "lines": [
+          "Our army defends the democracy. It does not try to rule."
+         ]
+        }
+       ],
+       "id": "veteran",
+       "at": [
+        4,
+        11
+       ]
+      },
+      {
+       "name": "Planning Clerk",
+       "sprite": "c28_clerk",
+       "talk": [
+        {
+         "lines": [
+          "Our first five-year plan began in 1951. Nehru took aid from both sides of the Cold War.",
+          "My files are all mixed up. Help me put India's story back in order."
+         ],
+         "if": [
+          "c28_in>=3",
+          "!india_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:india"
+         }
+        },
+        {
+         "lines": [
+          "India stayed nonaligned. We took help from both blocs and joined neither."
+         ],
+         "if": [
+          "india_played"
+         ]
+        },
+        {
+         "lines": [
+          "Busy, busy. Talk to people along the avenue first."
+         ]
+        }
+       ],
+       "id": "clerk",
+       "at": [
+        17,
+        10
+       ]
+      },
+      {
+       "name": "Punjab Farmer",
+       "sprite": "c28_farmer",
+       "talk": [
+        {
+         "lines": [
+          "Here in the Punjab we bet everything on the Green Revolution. New seeds, fertilizer and water.",
+          "Help me plant. One of us runs the pump, the other sows the three plots while the water flows."
+         ],
+         "if": [
+          "c28_in>=3",
+          "!c28_canal_job"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c28_canal_job"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "Look at that wheat coming up. More than my father ever grew. Here, this was in the seed sack."
+         ],
+         "if": [
+          "c28_coop_canal_done",
+          "!c28_canal_paid"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c28_canal_paid"
+          ],
+          "note": "The Green Revolution raised harvests, but it favored farmers who could pay for new seeds and fertilizer, and it widened the gap between rich and poor.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "Stand at the pump to run it. With a friend, one pumps while the other sows. Alone, start it and run."
+         ],
+         "if": [
+          "c28_canal_job",
+          "!c28_coop_canal_done"
+         ]
+        },
+        {
+         "lines": [
+          "Talk to people on the avenue first, then come and plant."
+         ]
+        }
+       ],
+       "id": "farmer",
+       "at": [
+        13,
+        19
+       ]
+      },
+      {
+       "name": "Landless Laborer",
+       "sprite": "c28_landless",
+       "talk": [
+        {
+         "lines": [
+          "The new seeds cost money. Rich farmers got richer, and men like me still own nothing. Answer me one."
+         ],
+         "if": [
+          "c28_in_met",
+          "!c28_q1"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "vocab",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Right. Here, I found this in the furrow."
+           ],
+           "do": {
+            "set": [
+             "c28_q1"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Not quite. Ask me again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "About half of India gained little from all the plans. Big landlords still rule the villages."
+         ]
+        }
+       ],
+       "id": "landless",
+       "at": [
+        6,
+        19
+       ]
+      }
+     ]
+    },
+    "clouds": false
+   },
+   "megacity": {
+    "name": "The Megacity, 1970s to 1990s",
+    "sub": "Shacks in the shadow of towers",
+    "ambient": "smoke",
+    "scrolls": [
+     "New World crops and railroads helped stop great famines, so populations grew fast. In some lands 40 percent of people were under 15.",
+     "Loggers cut forests of ebony and other hardwoods. By the 1980s desert had spread over African land twice the size of India.",
+     "Poachers killed elephants just for their ivory. In 1989 UN agencies counted 3,800 kinds of plants and animals facing extinction."
+    ],
+    "exits": {
+     "x": {
+      "to": "delhi",
+      "at": "p",
+      "travel": "Back to the garden city...\n\nIndia."
+     },
+     "p": {
+      "to": "accra",
+      "at": "x",
+      "travel": "West across the ocean to a flag going up...\n\nGhana, 1957.",
+      "if": [
+       "c28_mc_done"
+      ],
+      "locked": "The migrant by the canal still needs you."
+     }
+    },
+    "map": [
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "Xmmmmmmmmmmmmmmmmmmm~~.......................X",
+     "Xm*mmmmmmmmmmmmmmmmm~~..XXXXXXXXXX...XXXXXXX*X",
+     "Xmmmmmmmmmmmmmmmmmmm~~...XXXXXXXXX...XXXXXXX.X",
+     "Xmmmmmmmmmmmmmmmmmmm~~...XXXXXXXXX...XXXXXXX.X",
+     "XmXXXXXXXXXXXXXXXXXm~~..XXXXXXXXXX...XXXXXXX.X",
+     "XmXXXXXmXXXXXmXXXXXm~~...XXXXXXXXX..XXXXXXXX.X",
+     "Xmmmmmmmmmmmmmmmmmmm~~...XXXXXXXXXX..XXXXXXX.X",
+     "Xmmmmmmmmmmmmmmmmmmm~~..XXXXXXXXXX...XXXXXXX.X",
+     "XmXXXXXmmXXXmmXXXXXm~~.......................X",
+     "XmXXXXXXmXXXmXXXXXXX~~.......................X",
+     "Xmmmmmmmmmmmmmmmmmmm~~...X.X.X..X...X...X.X..X",
+     "Xmmmmmmmmmmmmmmmmmmm~~,,,,,,,,,,,,,,,,,,,,,,,X",
+     "xmmmmmmmmmmmmmmmmmmmvv:::::::::::::::::::::::p",
+     "xmmmmmmmmmmmmmmmmmmmvv:::::::::::::::::::::::p",
+     "Xmmmmmmmmmmmmmmmmmmm~~,,,,,,,,,,,,,,,,,,,,,,,X",
+     "Xmmmmmmmmmmmmmmmmmmm~~...X......X....X..X....X",
+     "Xmmmmmmmmmmmmmmmmmmm~~.......................X",
+     "XmXXXXXmXXXXXmXXXXXm~~.......................X",
+     "XmXXXXXXXXXXXXXXXXXm~~.......................X",
+     "Xmmmmmmmmmmmmmmmmmmm~~.......................X",
+     "Xmmmmmmmmmmmmmmmmmmm~~.......XXXXXXX...XXXXX.X",
+     "Xmmmmmmmmmmmmmmmmmmm~~......XXXXXXXXX..XXXXX.X",
+     "XmXXXXXmmmXmmXXXXXXm~~.......XXXXXXX.........X",
+     "XmXXXXXmmmmmmmXXXXXm~~.......................X",
+     "Xmmmmmmmmmmmmmmmmmmm~~.......................X",
+     "Xm*mmmmmmmmmmmmmmmmm~~.......................X",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+    ],
+    "c28": {
+     "walls": [
+      [
+       "tin",
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       "tin",
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       "tin",
+       2,
+       0,
+       1,
+       1
+      ],
+      [
+       "tin",
+       3,
+       0,
+       1,
+       1
+      ],
+      [
+       "tin",
+       4,
+       0,
+       1,
+       1
+      ],
+      [
+       "tin",
+       5,
+       0,
+       1,
+       1
+      ],
+      [
+       "tin",
+       6,
+       0,
+       1,
+       1
+      ],
+      [
+       "tin",
+       7,
+       0,
+       1,
+       1
+      ],
+      [
+       "tin",
+       8,
+       0,
+       1,
+       1
+      ],
+      [
+       "tin",
+       9,
+       0,
+       1,
+       1
+      ],
+      [
+       "tin",
+       10,
+       0,
+       1,
+       1
+      ],
+      [
+       "tin",
+       11,
+       0,
+       1,
+       1
+      ],
+      [
+       "tin",
+       12,
+       0,
+       1,
+       1
+      ],
+      [
+       "tin",
+       13,
+       0,
+       1,
+       1
+      ],
+      [
+       "tin",
+       14,
+       0,
+       1,
+       1
+      ],
+      [
+       "tin",
+       15,
+       0,
+       1,
+       1
+      ],
+      [
+       "tin",
+       16,
+       0,
+       1,
+       1
+      ],
+      [
+       "tin",
+       17,
+       0,
+       1,
+       1
+      ],
+      [
+       "tin",
+       18,
+       0,
+       1,
+       1
+      ],
+      [
+       "tin",
+       19,
+       0,
+       1,
+       1
+      ],
+      [
+       "tin",
+       20,
+       0,
+       1,
+       1
+      ],
+      [
+       "tin",
+       21,
+       0,
+       1,
+       1
+      ],
+      [
+       "tin",
+       22,
+       0,
+       1,
+       1
+      ],
+      [
+       "tin",
+       23,
+       0,
+       1,
+       1
+      ],
+      [
+       "tin",
+       24,
+       0,
+       1,
+       1
+      ],
+      [
+       "tin",
+       25,
+       0,
+       1,
+       1
+      ],
+      [
+       "tin",
+       26,
+       0,
+       1,
+       1
+      ],
+      [
+       "tin",
+       27,
+       0,
+       1,
+       1
+      ],
+      [
+       "tin",
+       28,
+       0,
+       1,
+       1
+      ],
+      [
+       "tin",
+       29,
+       0,
+       1,
+       1
+      ],
+      [
+       "tin",
+       30,
+       0,
+       1,
+       1
+      ],
+      [
+       "tin",
+       31,
+       0,
+       1,
+       1
+      ],
+      [
+       "tin",
+       32,
+       0,
+       1,
+       1
+      ],
+      [
+       "tin",
+       33,
+       0,
+       1,
+       1
+      ],
+      [
+       "tin",
+       34,
+       0,
+       1,
+       1
+      ],
+      [
+       "tin",
+       35,
+       0,
+       1,
+       1
+      ],
+      [
+       "tin",
+       36,
+       0,
+       1,
+       1
+      ],
+      [
+       "tin",
+       37,
+       0,
+       1,
+       1
+      ],
+      [
+       "tin",
+       38,
+       0,
+       1,
+       1
+      ],
+      [
+       "tin",
+       39,
+       0,
+       1,
+       1
+      ],
+      [
+       "tin",
+       40,
+       0,
+       1,
+       1
+      ],
+      [
+       "tin",
+       41,
+       0,
+       1,
+       1
+      ],
+      [
+       "tin",
+       42,
+       0,
+       1,
+       1
+      ],
+      [
+       "tin",
+       43,
+       0,
+       1,
+       1
+      ],
+      [
+       "tin",
+       44,
+       0,
+       1,
+       1
+      ],
+      [
+       "tin",
+       45,
+       0,
+       1,
+       1
+      ],
+      [
+       "tin",
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       "tin",
+       45,
+       1,
+       1,
+       1
+      ],
+      [
+       "tin",
+       0,
+       2,
+       1,
+       1
+      ],
+      [
+       "tin",
+       45,
+       2,
+       1,
+       1
+      ],
+      [
+       "tin",
+       0,
+       3,
+       1,
+       1
+      ],
+      [
+       "tin",
+       45,
+       3,
+       1,
+       1
+      ],
+      [
+       "tin",
+       0,
+       4,
+       1,
+       1
+      ],
+      [
+       "tin",
+       45,
+       4,
+       1,
+       1
+      ],
+      [
+       "tin",
+       0,
+       5,
+       1,
+       1
+      ],
+      [
+       "tin",
+       45,
+       5,
+       1,
+       1
+      ],
+      [
+       "tin",
+       0,
+       6,
+       1,
+       1
+      ],
+      [
+       "tin",
+       45,
+       6,
+       1,
+       1
+      ],
+      [
+       "tin",
+       0,
+       7,
+       1,
+       1
+      ],
+      [
+       "tin",
+       45,
+       7,
+       1,
+       1
+      ],
+      [
+       "tin",
+       0,
+       8,
+       1,
+       1
+      ],
+      [
+       "tin",
+       45,
+       8,
+       1,
+       1
+      ],
+      [
+       "tin",
+       0,
+       9,
+       1,
+       1
+      ],
+      [
+       "tin",
+       45,
+       9,
+       1,
+       1
+      ],
+      [
+       "tin",
+       0,
+       10,
+       1,
+       1
+      ],
+      [
+       "tin",
+       45,
+       10,
+       1,
+       1
+      ],
+      [
+       "tin",
+       0,
+       11,
+       1,
+       1
+      ],
+      [
+       "tin",
+       45,
+       11,
+       1,
+       1
+      ],
+      [
+       "tin",
+       0,
+       12,
+       1,
+       1
+      ],
+      [
+       "tin",
+       45,
+       12,
+       1,
+       1
+      ],
+      [
+       "tin",
+       0,
+       15,
+       1,
+       1
+      ],
+      [
+       "tin",
+       45,
+       15,
+       1,
+       1
+      ],
+      [
+       "tin",
+       0,
+       16,
+       1,
+       1
+      ],
+      [
+       "tin",
+       45,
+       16,
+       1,
+       1
+      ],
+      [
+       "tin",
+       0,
+       17,
+       1,
+       1
+      ],
+      [
+       "tin",
+       45,
+       17,
+       1,
+       1
+      ],
+      [
+       "tin",
+       0,
+       18,
+       1,
+       1
+      ],
+      [
+       "tin",
+       45,
+       18,
+       1,
+       1
+      ],
+      [
+       "tin",
+       0,
+       19,
+       1,
+       1
+      ],
+      [
+       "tin",
+       45,
+       19,
+       1,
+       1
+      ],
+      [
+       "tin",
+       0,
+       20,
+       1,
+       1
+      ],
+      [
+       "tin",
+       45,
+       20,
+       1,
+       1
+      ],
+      [
+       "tin",
+       0,
+       21,
+       1,
+       1
+      ],
+      [
+       "tin",
+       45,
+       21,
+       1,
+       1
+      ],
+      [
+       "tin",
+       0,
+       22,
+       1,
+       1
+      ],
+      [
+       "tin",
+       45,
+       22,
+       1,
+       1
+      ],
+      [
+       "tin",
+       0,
+       23,
+       1,
+       1
+      ],
+      [
+       "tin",
+       45,
+       23,
+       1,
+       1
+      ],
+      [
+       "tin",
+       0,
+       24,
+       1,
+       1
+      ],
+      [
+       "tin",
+       45,
+       24,
+       1,
+       1
+      ],
+      [
+       "tin",
+       0,
+       25,
+       1,
+       1
+      ],
+      [
+       "tin",
+       45,
+       25,
+       1,
+       1
+      ],
+      [
+       "tin",
+       0,
+       26,
+       1,
+       1
+      ],
+      [
+       "tin",
+       45,
+       26,
+       1,
+       1
+      ],
+      [
+       "tin",
+       0,
+       27,
+       1,
+       1
+      ],
+      [
+       "tin",
+       1,
+       27,
+       1,
+       1
+      ],
+      [
+       "tin",
+       2,
+       27,
+       1,
+       1
+      ],
+      [
+       "tin",
+       3,
+       27,
+       1,
+       1
+      ],
+      [
+       "tin",
+       4,
+       27,
+       1,
+       1
+      ],
+      [
+       "tin",
+       5,
+       27,
+       1,
+       1
+      ],
+      [
+       "tin",
+       6,
+       27,
+       1,
+       1
+      ],
+      [
+       "tin",
+       7,
+       27,
+       1,
+       1
+      ],
+      [
+       "tin",
+       8,
+       27,
+       1,
+       1
+      ],
+      [
+       "tin",
+       9,
+       27,
+       1,
+       1
+      ],
+      [
+       "tin",
+       10,
+       27,
+       1,
+       1
+      ],
+      [
+       "tin",
+       11,
+       27,
+       1,
+       1
+      ],
+      [
+       "tin",
+       12,
+       27,
+       1,
+       1
+      ],
+      [
+       "tin",
+       13,
+       27,
+       1,
+       1
+      ],
+      [
+       "tin",
+       14,
+       27,
+       1,
+       1
+      ],
+      [
+       "tin",
+       15,
+       27,
+       1,
+       1
+      ],
+      [
+       "tin",
+       16,
+       27,
+       1,
+       1
+      ],
+      [
+       "tin",
+       17,
+       27,
+       1,
+       1
+      ],
+      [
+       "tin",
+       18,
+       27,
+       1,
+       1
+      ],
+      [
+       "tin",
+       19,
+       27,
+       1,
+       1
+      ],
+      [
+       "tin",
+       20,
+       27,
+       1,
+       1
+      ],
+      [
+       "tin",
+       21,
+       27,
+       1,
+       1
+      ],
+      [
+       "tin",
+       22,
+       27,
+       1,
+       1
+      ],
+      [
+       "tin",
+       23,
+       27,
+       1,
+       1
+      ],
+      [
+       "tin",
+       24,
+       27,
+       1,
+       1
+      ],
+      [
+       "tin",
+       25,
+       27,
+       1,
+       1
+      ],
+      [
+       "tin",
+       26,
+       27,
+       1,
+       1
+      ],
+      [
+       "tin",
+       27,
+       27,
+       1,
+       1
+      ],
+      [
+       "tin",
+       28,
+       27,
+       1,
+       1
+      ],
+      [
+       "tin",
+       29,
+       27,
+       1,
+       1
+      ],
+      [
+       "tin",
+       30,
+       27,
+       1,
+       1
+      ],
+      [
+       "tin",
+       31,
+       27,
+       1,
+       1
+      ],
+      [
+       "tin",
+       32,
+       27,
+       1,
+       1
+      ],
+      [
+       "tin",
+       33,
+       27,
+       1,
+       1
+      ],
+      [
+       "tin",
+       34,
+       27,
+       1,
+       1
+      ],
+      [
+       "tin",
+       35,
+       27,
+       1,
+       1
+      ],
+      [
+       "tin",
+       36,
+       27,
+       1,
+       1
+      ],
+      [
+       "tin",
+       37,
+       27,
+       1,
+       1
+      ],
+      [
+       "tin",
+       38,
+       27,
+       1,
+       1
+      ],
+      [
+       "tin",
+       39,
+       27,
+       1,
+       1
+      ],
+      [
+       "tin",
+       40,
+       27,
+       1,
+       1
+      ],
+      [
+       "tin",
+       41,
+       27,
+       1,
+       1
+      ],
+      [
+       "tin",
+       42,
+       27,
+       1,
+       1
+      ],
+      [
+       "tin",
+       43,
+       27,
+       1,
+       1
+      ],
+      [
+       "tin",
+       44,
+       27,
+       1,
+       1
+      ],
+      [
+       "tin",
+       45,
+       27,
+       1,
+       1
+      ]
+     ],
+     "decor": [
+      [
+       "c28_hotel",
+       29,
+       8
+      ],
+      [
+       "c28_highrise",
+       40,
+       8
+      ],
+      [
+       "c28_ration",
+       32,
+       23
+      ],
+      [
+       "c28_billboard",
+       41,
+       22
+      ],
+      [
+       "c28_shack1",
+       4,
+       6
+      ],
+      [
+       "c28_shack2",
+       10,
+       6
+      ],
+      [
+       "c28_shack3",
+       16,
+       6
+      ],
+      [
+       "c28_shack1",
+       4,
+       10
+      ],
+      [
+       "c28_shack2",
+       16,
+       10
+      ],
+      [
+       "c28_shack3",
+       4,
+       19
+      ],
+      [
+       "c28_shack1",
+       10,
+       19
+      ],
+      [
+       "c28_shack2",
+       16,
+       19
+      ],
+      [
+       "c28_shack3",
+       4,
+       24
+      ],
+      [
+       "c28_shack1",
+       16,
+       24
+      ],
+      [
+       "c28_tree",
+       10,
+       10
+      ],
+      [
+       "c28_tap",
+       10,
+       23
+      ],
+      [
+       "c28_puddle",
+       7,
+       13,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c28_puddle",
+       13,
+       16,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c28_puddle",
+       3,
+       15,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c28_puddle",
+       12,
+       26,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c28_trash",
+       8,
+       2,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c28_trash",
+       18,
+       15,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c28_trash",
+       6,
+       22,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c28_trash",
+       14,
+       2,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c28_crates",
+       7,
+       5
+      ],
+      [
+       "c28_drum",
+       27,
+       11
+      ],
+      [
+       "c28_tins",
+       13,
+       5
+      ],
+      [
+       "c28_drum",
+       32,
+       16
+      ],
+      [
+       "c28_crates",
+       24,
+       5
+      ],
+      [
+       "c28_sacks",
+       25,
+       16
+      ],
+      [
+       "c28_bicycle",
+       40,
+       16
+      ],
+      [
+       "c28_sacks",
+       24,
+       2
+      ],
+      [
+       "c28_bicycle",
+       32,
+       11
+      ],
+      [
+       "c28_tyres",
+       29,
+       11
+      ],
+      [
+       "c28_bicycle",
+       25,
+       11
+      ],
+      [
+       "c28_sacks",
+       36,
+       6
+      ],
+      [
+       "c28_crates",
+       7,
+       19
+      ],
+      [
+       "c28_drum",
+       24,
+       8
+      ],
+      [
+       "c28_tins",
+       13,
+       10
+      ],
+      [
+       "c28_tyres",
+       34,
+       7
+      ],
+      [
+       "c28_crates",
+       37,
+       16
+      ],
+      [
+       "c28_tyres",
+       40,
+       11
+      ],
+      [
+       "c28_crates",
+       42,
+       11
+      ],
+      [
+       "c28_drum",
+       7,
+       10
+      ],
+      [
+       "c28_tins",
+       28,
+       22
+      ],
+      [
+       "c28_tins",
+       36,
+       11
+      ],
+      [
+       "c28_sacks",
+       19,
+       10
+      ],
+      [
+       "c28_crates",
+       13,
+       19
+      ],
+      [
+       "c28_tins",
+       36,
+       22
+      ],
+      [
+       "c28_crates",
+       13,
+       23
+      ]
+     ],
+     "moving": [
+      [
+       "smoke",
+       4,
+       17
+      ],
+      [
+       "smoke",
+       16,
+       4
+      ],
+      [
+       "smoke",
+       10,
+       26
+      ],
+      [
+       "car",
+       23,
+       14,
+       44
+      ],
+      [
+       "car",
+       44,
+       13,
+       23
+      ],
+      [
+       "neon",
+       29,
+       9
+      ],
+      [
+       "neon",
+       40,
+       9
+      ],
+      [
+       "crowd",
+       37,
+       25,
+       [
+        "c28_queuer",
+        29
+       ]
+      ]
+     ],
+     "stations": [
+      {
+       "at": [
+        10,
+        12
+       ],
+       "name": "the meeting tree",
+       "id": "tree"
+      }
+     ],
+     "coops": [],
+     "people": [
+      {
+       "name": "Newcomer from the Village",
+       "sprite": "c28_migrant",
+       "talk": [
+        {
+         "lines": [
+          "I came in from my village yesterday. Too many people there, and not enough land.",
+          "The neon lights promised work. But a hundred of us chase every job.",
+          "Talk to the mother, the kerosene seller and the ranger. They'll tell you how cities like this grew."
+         ],
+         "if": [
+          "!c28_mc_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c28_mc_met"
+          ],
+          "note": "Crowded villages sent millions to cities that had few factory jobs. Many newcomers lived by street vending, scavenging or begging."
+         }
+        },
+        {
+         "lines": [
+          "You heard them. The adviser by the bank tower is testing people with a budget, and the candidate needs a runner."
+         ],
+         "if": [
+          "c28_city>=3",
+          "!budget_played"
+         ],
+         "mark": true
+        },
+        {
+         "lines": [
+          "Cities like this one became some of the biggest in the world. They take food from the countryside and give little back.",
+          "But we keep coming, and we keep hoping. Take this shard. I found it in the gutter."
+         ],
+         "if": [
+          "budget_played",
+          "c28_leaf_done",
+          "!c28_mc_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c28_mc_done"
+          ],
+          "note": "Experts called these parasitic cities. They lived on food and resources from the countryside or abroad and had few factories to drive growth.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "The adviser by the bank tower and the candidate in the plaza both want you."
+         ],
+         "if": [
+          "c28_city>=3",
+          "!c28_mc_done"
+         ]
+        },
+        {
+         "lines": [
+          "Hear the mother, the kerosene seller and the ranger first."
+         ],
+         "if": [
+          "c28_mc_met"
+         ]
+        },
+        {
+         "lines": [
+          "Glass towers on one side of the canal, tin roofs on the other."
+         ]
+        }
+       ],
+       "id": "migrant",
+       "at": [
+        23,
+        11
+       ]
+      },
+      {
+       "name": "Shantytown Mother",
+       "sprite": "c28_mother",
+       "talk": [
+        {
+         "lines": [
+          "New crops from the Americas and railroads ended the old famines, so more babies live.",
+          "Families want sons to look after them when they are old. In some places, 40 of every 100 people are under 15."
+         ],
+         "if": [
+          "c28_mc_met",
+          "!seen_mother"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_mother"
+          ],
+          "add": {
+           "c28_city": 1
+          },
+          "note": "Population soared in the new nations. New World crops and railroads cut famine deaths, and many families wanted sons. In some places 40 percent of people were under 15."
+         }
+        },
+        {
+         "lines": [
+          "Every year the shantytown spreads a little farther."
+         ]
+        }
+       ],
+       "id": "mother",
+       "at": [
+        7,
+        8
+       ]
+      },
+      {
+       "name": "Kerosene Seller",
+       "sprite": "c28_vendor",
+       "talk": [
+        {
+         "lines": [
+          "The government keeps bread and kerosene cheap. It pays part of the price.",
+          "Why? Because it is afraid of us. When prices jump, the crowds riot."
+         ],
+         "if": [
+          "c28_mc_met",
+          "!seen_vendor"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_vendor"
+          ],
+          "add": {
+           "c28_city": 1
+          },
+          "note": "Fear of city crowds pushed governments to spend scarce money keeping the price of bread, kerosene and other basics low."
+         }
+        },
+        {
+         "lines": [
+          "The city poor are cheered on and paid off by every politician. And feared by all of them."
+         ]
+        }
+       ],
+       "id": "vendor",
+       "at": [
+        36,
+        20
+       ]
+      },
+      {
+       "name": "Forest Ranger",
+       "sprite": "c28_ranger",
+       "talk": [
+        {
+         "lines": [
+          "Loggers clear whole rain forests for one wood, like ebony. Villagers cut trees for fuel.",
+          "By the 1980s new desert in Africa covered twice the size of India. Poachers kill elephants just for their ivory."
+         ],
+         "if": [
+          "c28_mc_met",
+          "!seen_ranger"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_ranger"
+          ],
+          "add": {
+           "c28_city": 1
+          },
+          "note": "Deforestation and overgrazing spread desert across an area of Africa twice the size of India by the 1980s. In 1989 the UN said 3,800 species faced extinction."
+         }
+        },
+        {
+         "lines": [
+          "The smog over this city comes partly from forests burning far away."
+         ]
+        }
+       ],
+       "id": "ranger",
+       "at": [
+        12,
+        16
+       ]
+      },
+      {
+       "name": "World Bank Adviser",
+       "sprite": "c28_economist",
+       "talk": [
+        {
+         "lines": [
+          "A new nation borrows to build. Then the lenders want to be paid back.",
+          "Try running the budget yourself. Food, schools, the army, the plans. Keep the people calm and the books in order."
+         ],
+         "if": [
+          "c28_city>=3",
+          "!budget_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:budget"
+         }
+        },
+        {
+         "lines": [
+          "The World Bank and the IMF told governments to cut subsidies. Prices jumped, and riots followed."
+         ],
+         "if": [
+          "budget_played"
+         ]
+        },
+        {
+         "lines": [
+          "Come back once you know this city a little better."
+         ]
+        }
+       ],
+       "id": "economist",
+       "at": [
+        38,
+        10
+       ]
+      },
+      {
+       "name": "Woman Candidate",
+       "sprite": "c28_candidate",
+       "talk": [
+        {
+         "lines": [
+          "New nations wrote votes for women into their constitutions. On paper, women are equal.",
+          "Women like Corazon Aquino and Benazir Bhutto rose to the top. I'm running too. Will you carry my leaflets?"
+         ],
+         "if": [
+          "c28_city>=3",
+          "!c28_leaf_job"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c28_leaf_job"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "Three stacks of leaflets. Take them over the bridge to the meeting tree in the shantytown."
+         ],
+         "if": [
+          "c28_leaf_job",
+          "!c28_leaf_done",
+          "!carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:leaflets"
+         }
+        },
+        {
+         "lines": [
+          "Get those where they belong first."
+         ],
+         "if": [
+          "carrying"
+         ]
+        },
+        {
+         "lines": [
+          "Thank you. A woman's vote counts the same as a man's here. Now let's see who comes."
+         ],
+         "if": [
+          "c28_leaf_done"
+         ]
+        },
+        {
+         "lines": [
+          "Most women leaders came from powerful families. I want to show you don't need one."
+         ]
+        }
+       ],
+       "id": "candidate",
+       "at": [
+        27,
+        17
+       ]
+      },
+      {
+       "name": "Young Novelist",
+       "sprite": "c28_writer",
+       "talk": [
+        {
+         "lines": [
+          "I write about people caught between village ways and the West, like Chinua Achebe does. Answer me one."
+         ],
+         "if": [
+          "c28_mc_met",
+          "!c28_q2"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "vocab",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Well read! Take this. It was my bookmark."
+           ],
+           "do": {
+            "set": [
+             "c28_q2"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Not quite. Ask me again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Achebe's novel No Longer at Ease is about a young man pulled between his people's ways and Western culture."
+         ]
+        }
+       ],
+       "id": "writer",
+       "at": [
+        42,
+        17
+       ]
+      }
+     ]
+    },
+    "clouds": false
+   },
+   "accra": {
+    "name": "Ghana, 1957 to 1966",
+    "sub": "Freedom and its first test",
+    "ambient": "leaves",
+    "scrolls": [
+     "The Gold Coast took the name Ghana from an ancient kingdom that once stood far to the north.",
+     "Nkrumah wore the robes of the old elite and put up giant statues of himself.",
+     "In 1966 Nkrumah was overthrown while away on a peace mission to Vietnam. He died in exile in 1972."
+    ],
+    "exits": {
+     "x": {
+      "to": "megacity",
+      "at": "p",
+      "travel": "Back to the crowded city...\n\nThe megacity."
+     },
+     "p": {
+      "to": "cairo",
+      "at": "x",
+      "travel": "North across the Sahara to the Nile...\n\nEgypt, 1952.",
+      "if": [
+       "c28_gh_done"
+      ],
+      "locked": "The party organizer still needs you."
+     }
+    },
+    "map": [
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXgggggggggggggggggggggXXXXgggggggggggggggX",
+     "XXXggggggggggggggggggggXXXXXXgggXXXXgXXXgg*X",
+     "XgggggggggggggggggggggggXXXXgggggXXXXXXXgggX",
+     "XgX*XXXXXXXXggggggggggggXgXggggggggggggggggX",
+     "XgXXXXXXXXXgggggggggggggggggggggggggggggXXXX",
+     "XgXXXXXXXXXXggggggggggggggggggggggXXXXggXXXX",
+     "XgXXXXXXXXXgggggggggggggggggggggggXXXggggggX",
+     "XXXXgggggXgggX________________XgggggggXXXggX",
+     "Xgggggggggggg__X____XXX____X___gggggggXXXXgX",
+     "Xgggggggggggg_______XXX________ggggggggggggX",
+     "Xgggggggggggg______XXXX________ggXXXgggggggX",
+     "Xgggggggggggg__________________ggggggggggggX",
+     "x............__________________............p",
+     "x............__________________............p",
+     "Xgggggggggggg__________________ggggggggggggX",
+     "Xgggggggggggg__________________ggggXXXXXXggX",
+     "XggggXXXXXXXgX________________XgggggXXXXXggX",
+     "XgggXXXXXXXXgggggggggggggggggggggggXXXXXXXgX",
+     "XggggXXXXXXXXXXggggggggggggggggggggggggggggX",
+     "XggggggggggggggggggggggggggggggggggggggggggX",
+     "XaaaaaaaaaaaaaXaaaaaaaaaaaaaXaaaaaaaaaaaaaaX",
+     "XaaXaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaXaaX",
+     "Xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa*X",
+     "X~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~X",
+     "X~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~X",
+     "X~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~X",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+    ],
+    "c28": {
+     "walls": [
+      [
+       "mudwall",
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       2,
+       0,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       3,
+       0,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       4,
+       0,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       5,
+       0,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       6,
+       0,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       7,
+       0,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       8,
+       0,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       9,
+       0,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       10,
+       0,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       11,
+       0,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       12,
+       0,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       13,
+       0,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       14,
+       0,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       15,
+       0,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       16,
+       0,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       17,
+       0,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       18,
+       0,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       19,
+       0,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       20,
+       0,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       21,
+       0,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       22,
+       0,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       23,
+       0,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       24,
+       0,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       25,
+       0,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       26,
+       0,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       27,
+       0,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       28,
+       0,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       29,
+       0,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       30,
+       0,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       31,
+       0,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       32,
+       0,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       33,
+       0,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       34,
+       0,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       35,
+       0,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       36,
+       0,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       37,
+       0,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       38,
+       0,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       39,
+       0,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       40,
+       0,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       41,
+       0,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       42,
+       0,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       43,
+       0,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       43,
+       1,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       0,
+       2,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       43,
+       2,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       0,
+       3,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       43,
+       3,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       0,
+       4,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       43,
+       4,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       0,
+       5,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       43,
+       5,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       0,
+       6,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       43,
+       6,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       0,
+       7,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       43,
+       7,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       0,
+       8,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       43,
+       8,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       0,
+       9,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       43,
+       9,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       0,
+       10,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       43,
+       10,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       0,
+       11,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       43,
+       11,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       0,
+       12,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       43,
+       12,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       0,
+       15,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       43,
+       15,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       0,
+       16,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       43,
+       16,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       0,
+       17,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       43,
+       17,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       0,
+       18,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       43,
+       18,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       0,
+       19,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       43,
+       19,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       0,
+       20,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       43,
+       20,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       0,
+       21,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       43,
+       21,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       0,
+       22,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       43,
+       22,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       0,
+       23,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       43,
+       23,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       0,
+       24,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       43,
+       24,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       0,
+       25,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       43,
+       25,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       0,
+       26,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       43,
+       26,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       0,
+       27,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       1,
+       27,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       2,
+       27,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       3,
+       27,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       4,
+       27,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       5,
+       27,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       6,
+       27,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       7,
+       27,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       8,
+       27,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       9,
+       27,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       10,
+       27,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       11,
+       27,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       12,
+       27,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       13,
+       27,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       14,
+       27,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       15,
+       27,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       16,
+       27,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       17,
+       27,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       18,
+       27,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       19,
+       27,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       20,
+       27,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       21,
+       27,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       22,
+       27,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       23,
+       27,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       24,
+       27,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       25,
+       27,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       26,
+       27,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       27,
+       27,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       28,
+       27,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       29,
+       27,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       30,
+       27,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       31,
+       27,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       32,
+       27,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       33,
+       27,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       34,
+       27,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       35,
+       27,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       36,
+       27,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       37,
+       27,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       38,
+       27,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       39,
+       27,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       40,
+       27,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       41,
+       27,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       42,
+       27,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       43,
+       27,
+       1,
+       1
+      ],
+      [
+       "mudwall",
+       1,
+       1,
+       2,
+       2
+      ],
+      [
+       "mudwall",
+       24,
+       1,
+       4,
+       3
+      ],
+      [
+       "mudwall",
+       12,
+       19,
+       3,
+       1
+      ]
+     ],
+     "decor": [
+      [
+       "c28_statue",
+       21,
+       11
+      ],
+      [
+       "c28_partyhall",
+       6,
+       7
+      ],
+      [
+       "c28_buying",
+       8,
+       19
+      ],
+      [
+       "c28_jail",
+       38,
+       18
+      ],
+      [
+       "c28_flagpole",
+       15,
+       9
+      ],
+      [
+       "c28_flagpole",
+       27,
+       9
+      ],
+      [
+       "c28_cocoa",
+       34,
+       3
+      ],
+      [
+       "c28_cocoa",
+       38,
+       3
+      ],
+      [
+       "c28_cocoa",
+       41,
+       6
+      ],
+      [
+       "c28_cocoa",
+       35,
+       7
+      ],
+      [
+       "c28_cocoa",
+       39,
+       9
+      ],
+      [
+       "c28_rack",
+       34,
+       11
+      ],
+      [
+       "c28_palm",
+       14,
+       21
+      ],
+      [
+       "c28_palm",
+       28,
+       21
+      ],
+      [
+       "c28_palm",
+       40,
+       22
+      ],
+      [
+       "c28_palm",
+       3,
+       22
+      ],
+      [
+       "c28_lamp",
+       13,
+       8
+      ],
+      [
+       "c28_lamp",
+       30,
+       8
+      ],
+      [
+       "c28_lamp",
+       13,
+       17
+      ],
+      [
+       "c28_lamp",
+       30,
+       17
+      ],
+      [
+       "c28_pods",
+       36,
+       12,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c28_pods",
+       32,
+       5,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c28_pods",
+       40,
+       11,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c28_confetti",
+       16,
+       12,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c28_confetti",
+       25,
+       15,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c28_confetti",
+       19,
+       16,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c28_confetti",
+       29,
+       11,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c28_bench",
+       2,
+       8
+      ],
+      [
+       "c28_drum",
+       32,
+       2
+      ],
+      [
+       "c28_drum",
+       11,
+       4
+      ],
+      [
+       "c28_pots",
+       37,
+       6
+      ],
+      [
+       "c28_crates",
+       41,
+       18
+      ],
+      [
+       "c28_pots",
+       26,
+       4
+      ],
+      [
+       "c28_drum",
+       41,
+       9
+      ],
+      [
+       "c28_pots",
+       36,
+       3
+      ],
+      [
+       "c28_crates",
+       28,
+       2
+      ],
+      [
+       "c28_crates",
+       23,
+       2
+      ],
+      [
+       "c28_pots",
+       19,
+       11
+      ],
+      [
+       "c28_crates",
+       9,
+       8
+      ],
+      [
+       "c28_pots",
+       35,
+       18
+      ],
+      [
+       "c28_pots",
+       4,
+       18
+      ],
+      [
+       "c28_pots",
+       11,
+       6
+      ],
+      [
+       "c28_drum",
+       35,
+       16
+      ],
+      [
+       "c28_pots",
+       24,
+       4
+      ]
+     ],
+     "moving": [
+      [
+       "flag",
+       15,
+       8
+      ],
+      [
+       "flag",
+       27,
+       8
+      ],
+      [
+       "boat",
+       2,
+       25,
+       41
+      ],
+      [
+       "boat",
+       41,
+       24,
+       3
+      ],
+      [
+       "leaves",
+       35,
+       3
+      ],
+      [
+       "leaves",
+       39,
+       9
+      ],
+      [
+       "crowd",
+       14,
+       16,
+       [
+        "c28_celebrant",
+        29
+       ]
+      ]
+     ],
+     "stations": [
+      {
+       "at": [
+        8,
+        20
+       ],
+       "name": "the cocoa buying shed",
+       "id": "buying"
+      }
+     ],
+     "coops": [],
+     "people": [
+      {
+       "name": "Party Organizer",
+       "sprite": "c28_cpp",
+       "talk": [
+        {
+         "lines": [
+          "1957! The Gold Coast is free, and our new nation is called Ghana.",
+          "Kwame Nkrumah chose the name from an ancient African kingdom, though it lay far to the north of here.",
+          "Talk to the cocoa farmer, the member of parliament and the man by the jail."
+         ],
+         "if": [
+          "!c28_gh_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c28_gh_met"
+          ],
+          "note": "In 1957 the Gold Coast colony became independent Ghana, led by Kwame Nkrumah. The name came from an ancient kingdom that lay far to the north."
+         }
+        },
+        {
+         "lines": [
+          "You heard them. The cocoa farmer could use help getting his crop to the buying shed by the shore."
+         ],
+         "if": [
+          "c28_gh>=3",
+          "!c28_cocoa_job"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c28_cocoa_job"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "In 1966 Nkrumah flew off on a peace mission to Vietnam. While he was away, the army overthrew him.",
+          "He died in exile in 1972. Take this shard, and remember both the hope and the fall."
+         ],
+         "if": [
+          "c28_cocoa_done",
+          "ghana_played",
+          "!c28_gh_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c28_gh_done"
+          ],
+          "note": "In 1966, while Nkrumah was abroad on a peace mission to Vietnam, a military coup deposed him. He died in exile in 1972, and military rulers took Ghana another way.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "The cocoa needs carrying, and the statue carver wants a word."
+         ],
+         "if": [
+          "c28_gh>=3",
+          "!c28_gh_done"
+         ]
+        },
+        {
+         "lines": [
+          "Hear the cocoa farmer, the member of parliament and the man by the jail first."
+         ],
+         "if": [
+          "c28_gh_met"
+         ]
+        },
+        {
+         "lines": [
+          "Freedom at last. Now comes the hard part."
+         ]
+        }
+       ],
+       "id": "cpp",
+       "at": [
+        19,
+        15
+       ]
+      },
+      {
+       "name": "Cocoa Farmer",
+       "sprite": "c28_cocoafarmer",
+       "talk": [
+        {
+         "lines": [
+          "Cocoa is Ghana's biggest export. It pays for the new roads and schools.",
+          "But soon after freedom, the price began to fall hard. Tens of thousands of us were hit."
+         ],
+         "if": [
+          "c28_gh_met",
+          "!seen_cocoa"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_cocoa"
+          ],
+          "add": {
+           "c28_gh": 1
+          },
+          "note": "Soon after independence the price of cocoa, Ghana's largest export, fell sharply. Farmers were hard hit, and money for Nkrumah's plans dried up."
+         }
+        },
+        {
+         "lines": [
+          "Three baskets of pods for the buying shed by the shore. Let's hope the price holds."
+         ],
+         "if": [
+          "c28_cocoa_job",
+          "!c28_cocoa_done",
+          "!carrying"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "carry:cocoa"
+         }
+        },
+        {
+         "lines": [
+          "Get those where they belong first."
+         ],
+         "if": [
+          "carrying"
+         ]
+        },
+        {
+         "lines": [
+          "The world decides what my cocoa is worth. Not me, and not Nkrumah."
+         ]
+        }
+       ],
+       "id": "cocoa",
+       "at": [
+        36,
+        13
+       ]
+      },
+      {
+       "name": "Jailed Rival",
+       "sprite": "c28_rival",
+       "talk": [
+        {
+         "lines": [
+          "I led another party. In the early 1960s Nkrumah banned every party but his own.",
+          "Now his Convention People's Party rules alone, and men like me sit in jail."
+         ],
+         "if": [
+          "c28_gh_met",
+          "!seen_rival"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_rival"
+          ],
+          "add": {
+           "c28_gh": 1
+          },
+          "note": "In the early 1960s Nkrumah crushed all opposition, banning rival parties and jailing their leaders. He ruled through his own Convention People's Party."
+         }
+        },
+        {
+         "lines": [
+          "Many of my people never wanted to be ruled from Accra. Old rivalries did not vanish with the British."
+         ]
+        }
+       ],
+       "id": "rival",
+       "at": [
+        38,
+        20
+       ]
+      },
+      {
+       "name": "Member of Parliament",
+       "sprite": "c28_mp",
+       "talk": [
+        {
+         "lines": [
+          "In parliament we compared Nkrumah to Confucius, Muhammad, Shakespeare and Napoleon!",
+          "He speaks for African socialism, and for the nonaligned nations who join neither Cold War side."
+         ],
+         "if": [
+          "c28_gh_met",
+          "!seen_mp"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_mp"
+          ],
+          "add": {
+           "c28_gh": 1
+          },
+          "note": "Nkrumah's followers praised him without limit. He spoke for a uniquely African socialism and took a leading part in the nonaligned movement."
+         }
+        },
+        {
+         "lines": [
+          "They say his birthplace will be a Mecca for all of Africa's leaders."
+         ]
+        }
+       ],
+       "id": "mp",
+       "at": [
+        12,
+        10
+       ]
+      },
+      {
+       "name": "Statue Carver",
+       "sprite": "c28_sculptor",
+       "talk": [
+        {
+         "lines": [
+          "I carve the great man's statues. Big plans, bigger statues, and less and less money every year.",
+          "Help me sort out what Ghana hoped for, what went wrong, and how he held on."
+         ],
+         "if": [
+          "c28_gh>=3",
+          "!ghana_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:ghana"
+         }
+        },
+        {
+         "lines": [
+          "The statues cover up the failures. Leaders of many new nations tried the same trick."
+         ],
+         "if": [
+          "ghana_played"
+         ]
+        },
+        {
+         "lines": [
+          "Talk to people around the parade ground first."
+         ]
+        }
+       ],
+       "id": "sculptor",
+       "at": [
+        24,
+        10
+       ]
+      },
+      {
+       "name": "Schoolteacher",
+       "sprite": "c28_teacher",
+       "talk": [
+        {
+         "lines": [
+          "Even before freedom, Nkrumah wore the robes of Ghana's old elite. Now, a question for you."
+         ],
+         "if": [
+          "c28_gh_met",
+          "!c28_q3"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "vocab",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Very good! You may keep this."
+           ],
+           "do": {
+            "set": [
+             "c28_q3"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Not quite. Ask me again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Our borders were drawn by Europeans. Peoples who never shared a country must share one now."
+         ]
+        }
+       ],
+       "id": "teacher",
+       "at": [
+        24,
+        19
+       ]
+      }
+     ]
+    },
+    "clouds": false
+   },
+   "cairo": {
+    "name": "Egypt, 1952 to 1970",
+    "sub": "The officers and the river",
+    "ambient": "dust",
+    "scrolls": [
+     "Hasan al-Banna studied in his youth with the reformer Muhammad Abduh, years before he founded the Brotherhood.",
+     "Nasser planned the economy with five-year plans and kept foreign investment on a tight leash.",
+     "The Aswan Dam's lake held back the river silt, so the delta's fields slowly grew less fertile."
+    ],
+    "exits": {
+     "x": {
+      "to": "accra",
+      "at": "p",
+      "travel": "Back across the desert...\n\nGhana."
+     },
+     "p": {
+      "to": "tehran",
+      "at": "x",
+      "travel": "East to a city on the edge of revolt...\n\nIran, 1978.",
+      "if": [
+       "c28_eg_done"
+      ],
+      "locked": "The Free Officer still needs you."
+     }
+    },
+    "map": [
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,..~~~~~~~X",
+     "X,*,,,,,,,,,,,,,,,,,XXXXXXXXX,XXX,..~~~~~~~X",
+     "X,,,XXXXXXXXXXX,,,,XXXXXXXXXX,XXX,..~~~~~~~X",
+     "X,,,XXXXXXXXXXXX,,,,XXXXXXXXXXXXX,X.~~~~~~~X",
+     "X,,,XXXXXXXXXXX,,,,XXXXXXXXXX,,,,,..~~~~~~~X",
+     "X,,XXXXXXXXXXXXX,,,,XXXXXXXXX,,,*,..~~~~~~~X",
+     "X,,,XXXXXXXXXXX,,,,XXXXXXXXXXX,,,,..~~~~~~~X",
+     "X,,XXX,,,,,,,X,,,,,,,,,,,,,,,,,,,,..~~~~~~~X",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X.~~~~~~~X",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,..~~~~~~~X",
+     "X,,,,,,,,,,,,,,,X,,,,,,,,,,,,,X,,,..~~~~~~~X",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,..~~~~~~~X",
+     "x...................................vvvvvvvp",
+     "x...................................vvvvvvvp",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,..~~~~~~~X",
+     "X,,,,,,,,,,,,,,,X,,,,,,,,,,,,,X,,,..~~~~~~~X",
+     "XXX,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,..~~~~~~~X",
+     "XXX,,,,,,,,,,,,,,,,,,,,,,,,XXXXXXX..~~~~~~~X",
+     "X,X,XXXXXXXX,,,,,,XXXXXXXXX,XXXXX,..~~~~~~~X",
+     "X,,,XXXXXXX,,,,,,,XXXXXXXXX,,,,,,,X.~~~~~~~X",
+     "X,,,XXXXXXXX,,,,,XXXXXXXXXX,,,,,,,..~~~~~~~X",
+     "X,,,,,,,,,,,,,,,,,XXXXXXXXXX,,,,,,..~~~~~~~X",
+     "X,,,,,,,,,,,,,,,,,X,,,,,,X,,,,,,,,..~~~~~~~X",
+     "X,,,,,,,,,,,,XXX,,,,,,,,,,,,,XXXX,X.~~~~~~~X",
+     "X,,,,,,,,,,,XXXXX,,,,,,,,,,,,XXX,,..~~~~~~~X",
+     "X,*,,,,,,,,,,,X,,,,,,,,,,,,,,,X,,,..~~~~~~~X",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+    ],
+    "c28": {
+     "walls": [
+      [
+       "cairo",
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       2,
+       0,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       3,
+       0,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       4,
+       0,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       5,
+       0,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       6,
+       0,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       7,
+       0,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       8,
+       0,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       9,
+       0,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       10,
+       0,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       11,
+       0,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       12,
+       0,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       13,
+       0,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       14,
+       0,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       15,
+       0,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       16,
+       0,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       17,
+       0,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       18,
+       0,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       19,
+       0,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       20,
+       0,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       21,
+       0,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       22,
+       0,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       23,
+       0,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       24,
+       0,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       25,
+       0,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       26,
+       0,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       27,
+       0,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       28,
+       0,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       29,
+       0,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       30,
+       0,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       31,
+       0,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       32,
+       0,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       33,
+       0,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       34,
+       0,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       35,
+       0,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       36,
+       0,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       37,
+       0,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       38,
+       0,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       39,
+       0,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       40,
+       0,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       41,
+       0,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       42,
+       0,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       43,
+       0,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       43,
+       1,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       0,
+       2,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       43,
+       2,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       0,
+       3,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       43,
+       3,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       0,
+       4,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       43,
+       4,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       0,
+       5,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       43,
+       5,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       0,
+       6,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       43,
+       6,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       0,
+       7,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       43,
+       7,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       0,
+       8,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       43,
+       8,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       0,
+       9,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       43,
+       9,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       0,
+       10,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       43,
+       10,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       0,
+       11,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       43,
+       11,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       0,
+       12,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       43,
+       12,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       0,
+       15,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       43,
+       15,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       0,
+       16,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       43,
+       16,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       0,
+       17,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       43,
+       17,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       0,
+       18,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       43,
+       18,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       0,
+       19,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       43,
+       19,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       0,
+       20,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       43,
+       20,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       0,
+       21,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       43,
+       21,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       0,
+       22,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       43,
+       22,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       0,
+       23,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       43,
+       23,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       0,
+       24,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       43,
+       24,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       0,
+       25,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       43,
+       25,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       0,
+       26,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       43,
+       26,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       0,
+       27,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       1,
+       27,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       2,
+       27,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       3,
+       27,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       4,
+       27,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       5,
+       27,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       6,
+       27,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       7,
+       27,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       8,
+       27,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       9,
+       27,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       10,
+       27,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       11,
+       27,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       12,
+       27,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       13,
+       27,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       14,
+       27,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       15,
+       27,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       16,
+       27,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       17,
+       27,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       18,
+       27,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       19,
+       27,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       20,
+       27,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       21,
+       27,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       22,
+       27,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       23,
+       27,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       24,
+       27,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       25,
+       27,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       26,
+       27,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       27,
+       27,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       28,
+       27,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       29,
+       27,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       30,
+       27,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       31,
+       27,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       32,
+       27,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       33,
+       27,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       34,
+       27,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       35,
+       27,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       36,
+       27,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       37,
+       27,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       38,
+       27,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       39,
+       27,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       40,
+       27,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       41,
+       27,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       42,
+       27,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       43,
+       27,
+       1,
+       1
+      ],
+      [
+       "cairo",
+       30,
+       2,
+       3,
+       3
+      ],
+      [
+       "cairo",
+       1,
+       17,
+       2,
+       2
+      ],
+      [
+       "cairo",
+       13,
+       24,
+       3,
+       2
+      ],
+      [
+       "cairo",
+       29,
+       24,
+       3,
+       2
+      ]
+     ],
+     "decor": [
+      [
+       "c28_palace",
+       9,
+       7
+      ],
+      [
+       "c28_mosque",
+       24,
+       7
+      ],
+      [
+       "c28_clinic",
+       7,
+       21
+      ],
+      [
+       "c28_factory",
+       22,
+       22
+      ],
+      [
+       "c28_bakery",
+       30,
+       19
+      ],
+      [
+       "c28_palm",
+       34,
+       4
+      ],
+      [
+       "c28_palm",
+       34,
+       9
+      ],
+      [
+       "c28_palm",
+       34,
+       20
+      ],
+      [
+       "c28_palm",
+       34,
+       24
+      ],
+      [
+       "c28_lamp",
+       16,
+       11
+      ],
+      [
+       "c28_lamp",
+       30,
+       11
+      ],
+      [
+       "c28_lamp",
+       16,
+       16
+      ],
+      [
+       "c28_lamp",
+       30,
+       16
+      ],
+      [
+       "c28_tiles",
+       12,
+       12,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c28_tiles",
+       25,
+       15,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c28_tiles",
+       5,
+       15,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c28_tiles",
+       20,
+       10,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c28_leaflet",
+       17,
+       17,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c28_leaflet",
+       28,
+       12,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c28_leaflet",
+       10,
+       26,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c28_sacks",
+       27,
+       22
+      ],
+      [
+       "c28_bicycle",
+       17,
+       21
+      ],
+      [
+       "c28_jars",
+       15,
+       4
+      ],
+      [
+       "c28_crates",
+       18,
+       23
+      ],
+      [
+       "c28_sacks",
+       29,
+       7
+      ],
+      [
+       "c28_sacks",
+       30,
+       26
+      ],
+      [
+       "c28_bicycle",
+       29,
+       4
+      ],
+      [
+       "c28_crates",
+       12,
+       25
+      ],
+      [
+       "c28_cart",
+       4,
+       8
+      ],
+      [
+       "c28_sacks",
+       11,
+       21
+      ],
+      [
+       "c28_sacks",
+       19,
+       7
+      ],
+      [
+       "c28_bicycle",
+       14,
+       26
+      ],
+      [
+       "c28_bicycle",
+       27,
+       18
+      ],
+      [
+       "c28_sacks",
+       2,
+       19
+      ],
+      [
+       "c28_sacks",
+       13,
+       8
+      ],
+      [
+       "c28_jars",
+       32,
+       24
+      ],
+      [
+       "c28_sacks",
+       16,
+       25
+      ],
+      [
+       "c28_sacks",
+       19,
+       3
+      ],
+      [
+       "c28_sacks",
+       15,
+       6
+      ],
+      [
+       "c28_sacks",
+       3,
+       6
+      ],
+      [
+       "c28_jars",
+       33,
+       18
+      ],
+      [
+       "c28_jars",
+       19,
+       5
+      ],
+      [
+       "c28_sacks",
+       25,
+       23
+      ],
+      [
+       "c28_bicycle",
+       11,
+       19
+      ]
+     ],
+     "moving": [
+      [
+       "boat",
+       37,
+       6,
+       42
+      ],
+      [
+       "boat",
+       42,
+       20,
+       37
+      ],
+      [
+       "flag",
+       14,
+       3
+      ],
+      [
+       "crowd",
+       2,
+       16,
+       [
+        "c28_cairene",
+        20
+       ]
+      ]
+     ],
+     "stations": [],
+     "coops": [],
+     "people": [
+      {
+       "name": "Free Officer",
+       "sprite": "c28_officer",
+       "talk": [
+        {
+         "lines": [
+          "Cairo, July 1952. We Free Officers took power in a coup with almost no blood spilled.",
+          "King Farouk's jeweled throne is empty. For the first time since the 500s BCE, Egyptians rule Egypt.",
+          "Speak with the Brotherhood teacher, the clerk and the farmer from the delta."
+         ],
+         "if": [
+          "!c28_eg_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c28_eg_met"
+          ],
+          "note": "In July 1952 Nasser and the Free Officers ousted King Farouk in a nearly bloodless coup. Egyptians ruled themselves for the first time since the sixth century BCE."
+         }
+        },
+        {
+         "lines": [
+          "You heard them. Now the dam engineer by the river wants to show you something."
+         ],
+         "if": [
+          "c28_eg>=3",
+          "!dam_played"
+         ],
+         "mark": true
+        },
+        {
+         "lines": [
+          "In 1956 Nasser forced the British and French out of the Suez Canal zone. America and the Soviets both backed him.",
+          "But the money ran short and the people kept multiplying. Take this shard. It was lying on the empty throne."
+         ],
+         "if": [
+          "dam_played",
+          "!c28_eg_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c28_eg_done"
+          ],
+          "note": "Nasser's greatest success came in 1956, when he ousted the British and French from the Suez zone. Later his plans ran out of money, and Egypt lost the 1967 war with Israel.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "Hear the Brotherhood teacher, the clerk and the delta farmer first."
+         ],
+         "if": [
+          "c28_eg_met"
+         ]
+        },
+        {
+         "lines": [
+          "By 1954 every party was dissolved. Even the Brotherhood."
+         ]
+        }
+       ],
+       "id": "officer",
+       "at": [
+        16,
+        12
+       ]
+      },
+      {
+       "name": "Brotherhood Teacher",
+       "sprite": "c28_brother",
+       "talk": [
+        {
+         "lines": [
+          "Hasan al-Banna, a schoolteacher, founded our Muslim Brotherhood in 1928.",
+          "We built clinics, backed trade unions, taught women and called for land reform. Now Nasser fears us."
+         ],
+         "if": [
+          "c28_eg_met",
+          "!seen_brother"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_brother"
+          ],
+          "add": {
+           "c28_eg": 1
+          },
+          "note": "The Muslim Brotherhood, founded by Hasan al-Banna in 1928, built clinics, backed unions, educated women and pushed land reform. Al-Banna was murdered in 1949."
+         }
+        },
+        {
+         "lines": [
+          "Our clinic is open to anyone who needs it."
+         ]
+        }
+       ],
+       "id": "brother",
+       "at": [
+        8,
+        23
+       ]
+      },
+      {
+       "name": "Government Clerk",
+       "sprite": "c28_govclerk",
+       "talk": [
+        {
+         "lines": [
+          "The state is the biggest boss in Egypt now. And school is free, right through college.",
+          "Bread and cooking oil are cheap too, because the state pays part of the price."
+         ],
+         "if": [
+          "c28_eg_met",
+          "!seen_govclerk"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_govclerk"
+          ],
+          "add": {
+           "c28_eg": 1
+          },
+          "note": "Nasser's state paid for education through college and kept wheat and cooking oil cheap. By 1980 over 30 percent of Egypt's workers were on the state payroll."
+         }
+        },
+        {
+         "lines": [
+          "Five-year plans, like the Soviets. Factories first."
+         ]
+        }
+       ],
+       "id": "govclerk",
+       "at": [
+        30,
+        21
+       ]
+      },
+      {
+       "name": "Delta Farmer",
+       "sprite": "c28_fellah",
+       "talk": [
+        {
+         "lines": [
+          "Nasser limited how much land one family could own. A good law.",
+          "But the landlords found tricks to keep their estates, and the officials took bribes."
+         ],
+         "if": [
+          "c28_eg_met",
+          "!seen_fellah"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_fellah"
+          ],
+          "add": {
+           "c28_eg": 1
+          },
+          "note": "Land reform capped how much land a family could hold, but corrupt officials and clever landlords frustrated much of it."
+         }
+        },
+        {
+         "lines": [
+          "My fields in the delta used to be black with river silt."
+         ]
+        }
+       ],
+       "id": "fellah",
+       "at": [
+        32,
+        26
+       ]
+      },
+      {
+       "name": "Dam Engineer",
+       "sprite": "c28_damengineer",
+       "talk": [
+        {
+         "lines": [
+          "The Aswan Dam is the heart of Nasser's plans. New fields and steady water, all year round.",
+          "Run the gates for a few seasons and see what the river does."
+         ],
+         "if": [
+          "c28_eg>=3",
+          "!dam_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:dam"
+         }
+        },
+        {
+         "lines": [
+          "New land, yes. But more people ate up the gains, the silt stopped, and a parasite that causes blindness spread."
+         ],
+         "if": [
+          "dam_played"
+         ]
+        },
+        {
+         "lines": [
+          "Talk to the officer in the square first."
+         ]
+        }
+       ],
+       "id": "dam",
+       "at": [
+        32,
+        9
+       ]
+      },
+      {
+       "name": "University Student",
+       "sprite": "c28_student",
+       "talk": [
+        {
+         "lines": [
+          "My studies cost my family nothing, thanks to the state. Want to test what you know?"
+         ],
+         "if": [
+          "c28_eg_met",
+          "!c28_q4"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "vocab",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Excellent. This is for you."
+           ],
+           "do": {
+            "set": [
+             "c28_q4"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Not quite. Ask me again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Some say Nasser wants to lead the whole Arab world."
+         ]
+        }
+       ],
+       "id": "student",
+       "at": [
+        18,
+        17
+       ]
+      }
+     ]
+    },
+    "clouds": false
+   },
+   "tehran": {
+    "name": "Iran, 1978 to 1979",
+    "sub": "The bazaar against the throne",
+    "scrolls": [
+     "In 1953 a coup the United States arranged brought the shah back to power after Mosaddegh.",
+     "Iraq invaded Iran in 1980, and the war dragged on until 1988.",
+     "By the early 2000s women made up 55 percent of Iran's university students."
+    ],
+    "exits": {
+     "x": {
+      "to": "cairo",
+      "at": "p",
+      "travel": "Back to the Nile...\n\nEgypt."
+     },
+     "p": {
+      "to": "southafrica",
+      "at": "x",
+      "travel": "South to the end of a long road...\n\nSouth Africa, 1994.",
+      "if": [
+       "c28_ir_done"
+      ],
+      "locked": "The bazaar merchant still needs you."
+     }
+    },
+    "map": [
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "X=*================........................X",
+     "X==================.......................*X",
+     "X=XXXXXX==XXXXXXXX=........XXXXXXXXXX......X",
+     "X=XXXXXX==XXXXXXX==........XXXXXXXXX.......X",
+     "X======X=XXX=======.......XXXXXXXXXX.......X",
+     "X=XXXX======XXX====........XXXXXXXXX.......X",
+     "X==================.......XXXXXXXXXX.......X",
+     "X==================........XXXXXXXXX.......X",
+     "X=XXXXXX==XXXXXXX==................X.......X",
+     "X=XXXXXX=XXXXXXXXX=........................X",
+     "X===X=========X====...........XXX..........X",
+     "X====XXX===========........................X",
+     "x==================..X...X..X.....X.X......X",
+     "x==================,,,,,,,,,,,,,,,,,,,,,,,,X",
+     "X==XXXXX===========::::::::::::::::::::::::p",
+     "X==XXXXXX==========::::::::::::::::::::::::p",
+     "X==================::::::::::::::::::::::::p",
+     "X==================,,,,,,,,,,,,,,,,,,,,,,,,X",
+     "X=XXXXXX==XXXXXXXX=..X...XXX........X.XXX..X",
+     "X=XXXXXX==XXXXXXX==........................X",
+     "X=====X=====X======...XXXXX............XXX.X",
+     "X=XXX========XXXX==..XXXXXX............XXX.X",
+     "X==================........................X",
+     "X=XXXXXX==XXXXXXX==........................X",
+     "X=XXXXXXX=XXXXXXX==........................X",
+     "X==X===========X===.......................*X",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+    ],
+    "c28": {
+     "walls": [
+      [
+       "brick",
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       2,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       3,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       4,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       5,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       6,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       7,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       8,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       9,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       10,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       11,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       12,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       13,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       14,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       15,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       16,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       17,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       18,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       19,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       20,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       21,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       22,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       23,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       24,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       25,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       26,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       27,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       28,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       29,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       30,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       31,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       32,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       33,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       34,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       35,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       36,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       37,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       38,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       39,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       40,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       42,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       1,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       2,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       2,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       3,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       3,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       4,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       4,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       5,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       5,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       6,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       6,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       7,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       7,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       8,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       8,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       9,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       9,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       10,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       10,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       11,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       11,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       12,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       12,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       13,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       14,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       15,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       16,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       17,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       18,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       18,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       19,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       19,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       20,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       20,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       21,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       21,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       22,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       22,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       23,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       23,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       24,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       24,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       25,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       25,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       26,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       26,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       1,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       2,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       3,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       4,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       5,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       6,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       7,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       8,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       9,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       10,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       11,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       12,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       13,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       14,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       15,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       16,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       17,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       18,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       19,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       20,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       21,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       22,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       23,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       24,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       25,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       26,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       27,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       28,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       29,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       30,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       31,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       32,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       33,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       34,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       35,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       36,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       37,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       38,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       39,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       40,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       42,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       27,
+       1,
+       1
+      ],
+      [
+       "bazaar",
+       2,
+       3,
+       6,
+       2
+      ],
+      [
+       "bazaar",
+       10,
+       3,
+       7,
+       2
+      ],
+      [
+       "bazaar",
+       2,
+       9,
+       6,
+       2
+      ],
+      [
+       "bazaar",
+       10,
+       9,
+       7,
+       2
+      ],
+      [
+       "bazaar",
+       2,
+       19,
+       6,
+       2
+      ],
+      [
+       "bazaar",
+       10,
+       19,
+       7,
+       2
+      ],
+      [
+       "bazaar",
+       2,
+       24,
+       6,
+       2
+      ],
+      [
+       "bazaar",
+       10,
+       24,
+       7,
+       2
+      ]
+     ],
+     "decor": [
+      [
+       "c28_teahouse",
+       5,
+       16
+      ],
+      [
+       "c28_mosque_ir",
+       31,
+       8
+      ],
+      [
+       "c28_truck",
+       24,
+       22
+      ],
+      [
+       "c28_oilsign",
+       40,
+       22
+      ],
+      [
+       "c28_fountain",
+       31,
+       11
+      ],
+      [
+       "c28_stall",
+       3,
+       6
+      ],
+      [
+       "c28_stall",
+       13,
+       6
+      ],
+      [
+       "c28_stall",
+       6,
+       12
+      ],
+      [
+       "c28_stall",
+       14,
+       22
+      ],
+      [
+       "c28_stall",
+       3,
+       22
+      ],
+      [
+       "c28_lamp",
+       21,
+       13
+      ],
+      [
+       "c28_lamp",
+       36,
+       13
+      ],
+      [
+       "c28_lamp",
+       21,
+       19
+      ],
+      [
+       "c28_lamp",
+       36,
+       19
+      ],
+      [
+       "c28_rug",
+       12,
+       15,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c28_rug",
+       8,
+       7,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c28_rug",
+       5,
+       26,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c28_leaflet",
+       26,
+       16,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c28_leaflet",
+       33,
+       17,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c28_leaflet",
+       22,
+       12,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c28_fire",
+       24,
+       24,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c28_fire",
+       38,
+       23,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c28_crates",
+       17,
+       19
+      ],
+      [
+       "c28_rolls",
+       28,
+       13
+      ],
+      [
+       "c28_crates",
+       15,
+       26
+      ],
+      [
+       "c28_sacks",
+       8,
+       25
+      ],
+      [
+       "c28_crates",
+       35,
+       9
+      ],
+      [
+       "c28_rolls",
+       36,
+       3
+      ],
+      [
+       "c28_sacks",
+       25,
+       13
+      ],
+      [
+       "c28_crates",
+       26,
+       5
+      ],
+      [
+       "c28_cart",
+       26,
+       19
+      ],
+      [
+       "c28_sacks",
+       26,
+       7
+      ],
+      [
+       "c28_crates",
+       8,
+       16
+      ],
+      [
+       "c28_rolls",
+       34,
+       13
+      ],
+      [
+       "c28_crates",
+       7,
+       5
+      ],
+      [
+       "c28_sacks",
+       4,
+       11
+      ],
+      [
+       "c28_crates",
+       16,
+       22
+      ],
+      [
+       "c28_sacks",
+       21,
+       22
+      ],
+      [
+       "c28_jars",
+       9,
+       10
+      ],
+      [
+       "c28_crates",
+       17,
+       3
+      ],
+      [
+       "c28_rolls",
+       14,
+       11
+      ],
+      [
+       "c28_cart",
+       39,
+       19
+      ],
+      [
+       "c28_jars",
+       5,
+       6
+      ],
+      [
+       "c28_crates",
+       12,
+       21
+      ],
+      [
+       "c28_rolls",
+       3,
+       26
+      ],
+      [
+       "c28_crates",
+       6,
+       21
+      ],
+      [
+       "c28_cart",
+       10,
+       5
+      ],
+      [
+       "c28_crates",
+       17,
+       10
+      ]
+     ],
+     "moving": [
+      [
+       "crowd",
+       20,
+       16,
+       [
+        "c28_marcher",
+        41
+       ]
+      ],
+      [
+       "crowd",
+       41,
+       17,
+       [
+        "c28_marcher",
+        24
+       ]
+      ],
+      [
+       "flag",
+       27,
+       4
+      ],
+      [
+       "smoke",
+       9,
+       1
+      ]
+     ],
+     "stations": [],
+     "coops": [
+      {
+       "id": "bazaar",
+       "hold": [
+        19,
+        12
+       ],
+       "targets": [
+        [
+         28,
+         11
+        ],
+        [
+         5,
+         17
+        ],
+        [
+         13,
+         7
+        ]
+       ],
+       "name": "passing the word",
+       "holdName": "the corner",
+       "targetName": "message",
+       "roles": [
+        "Keep watch",
+        "Pass the word"
+       ],
+       "start": "c28_word_job",
+       "done": "c28_coop_bazaar_done",
+       "owner": "merchant",
+       "note": "Bazaar merchants had long kept close ties with the mullahs. When they turned against the shah together, word of protest spread from stall to mosque."
+      }
+     ],
+     "people": [
+      {
+       "name": "Bazaar Merchant",
+       "sprite": "c28_merchant",
+       "talk": [
+        {
+         "lines": [
+          "Tehran, 1978. The shah rules with oil money and a vast secret police.",
+          "He favors foreign companies and a few rich friends. We small merchants are squeezed.",
+          "Hear the prayer leader, the soldier and the student. Then we'll talk."
+         ],
+         "if": [
+          "!c28_ir_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c28_ir_met"
+          ],
+          "note": "Muhammad Reza Shah ruled Iran as an absolute monarch, backed by oil wealth and a huge secret security force. His favors to foreign investors angered the bazaar merchants."
+         }
+        },
+        {
+         "lines": [
+          "We merchants are close to the mullahs. Word goes from stall to mosque in an hour.",
+          "Help me pass it on. One keeps watch at the corner, the other takes the word to the mosque, the teahouse and the stalls."
+         ],
+         "if": [
+          "c28_ir>=3",
+          "!c28_word_job"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c28_word_job"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "The word is everywhere. Tomorrow the bazaar shuts and the streets fill. Here, for your trouble."
+         ],
+         "if": [
+          "c28_coop_bazaar_done",
+          "!c28_word_paid"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c28_word_paid"
+          ],
+          "note": "The shah's rule alienated the middle classes, the ayatollahs and mullahs, the bazaar merchants, landowners and even urban workers. Few were left to defend him.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "In 1979 the shah fled, sick with cancer. Ayatollah Khomeini came home from exile in Paris.",
+          "He made Iran an Islamic republic. Veils became law, and many who marched saw their hopes cut short. Take this shard."
+         ],
+         "if": [
+          "c28_coop_bazaar_done",
+          "crowd_played",
+          "!c28_ir_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c28_ir_done"
+          ],
+          "note": "After the shah fled in 1979, Khomeini replaced secular law with strict Islamic codes and made veiling required. Iraq invaded in 1980, and the war lasted until 1988.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "Hear the prayer leader, the soldier and the student first."
+         ],
+         "if": [
+          "c28_ir_met"
+         ]
+        },
+        {
+         "lines": [
+          "Stand at the corner to keep watch. With a friend, one watches while the other runs. Alone, check the street and go."
+         ],
+         "if": [
+          "c28_word_job",
+          "!c28_coop_bazaar_done"
+         ]
+        },
+        {
+         "lines": [
+          "The builder by the avenue is waiting for you."
+         ],
+         "if": [
+          "c28_coop_bazaar_done",
+          "!crowd_played"
+         ]
+        },
+        {
+         "lines": [
+          "Buy something? No? Then watch the street for me a while."
+         ]
+        }
+       ],
+       "id": "merchant",
+       "at": [
+        17,
+        12
+       ]
+      },
+      {
+       "name": "Prayer Leader",
+       "sprite": "c28_mullah",
+       "talk": [
+        {
+         "lines": [
+          "I lead prayers at the neighborhood mosque. People bring me their troubles.",
+          "The shah mocks Islamic custom and neglects our mosques. The ayatollahs, our great scholars, are furious."
+         ],
+         "if": [
+          "c28_ir_met",
+          "!seen_mullah"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_mullah"
+          ],
+          "add": {
+           "c28_ir": 1
+          },
+          "note": "The shah's neglect of Islamic worship enraged the ayatollahs, the religious experts, and the mullahs, the local prayer leaders who guided most Iranians."
+         }
+        },
+        {
+         "lines": [
+          "The ayatollah speaks from exile in Paris, and people listen."
+         ]
+        }
+       ],
+       "id": "mullah",
+       "at": [
+        34,
+        11
+       ]
+      },
+      {
+       "name": "Young Soldier",
+       "sprite": "c28_soldier",
+       "talk": [
+        {
+         "lines": [
+          "The shah treats his officers well. Us? Low pay and no respect.",
+          "If they order us to fire on the crowds, many of us won't do it."
+         ],
+         "if": [
+          "c28_ir_met",
+          "!seen_soldier"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_soldier"
+          ],
+          "add": {
+           "c28_ir": 1
+          },
+          "note": "The shah treated his officers well but neglected the army's rank and file. In 1978 his soldiers refused to fire on the growing crowds."
+         }
+        },
+        {
+         "lines": [
+          "These are my neighbors out there. My own cousins."
+         ]
+        }
+       ],
+       "id": "soldier",
+       "at": [
+        27,
+        22
+       ]
+      },
+      {
+       "name": "University Student",
+       "sprite": "c28_irstudent",
+       "talk": [
+        {
+         "lines": [
+          "The shah's reforms opened university to women like me. But his police jail anyone who speaks out.",
+          "So I march, and women march with me, thousands of us."
+         ],
+         "if": [
+          "c28_ir_met",
+          "!seen_irstudent"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_irstudent"
+          ],
+          "add": {
+           "c28_ir": 1
+          },
+          "note": "Women played a vital part in the mass demonstrations against the shah. Educated middle class women had gained most from his reforms."
+         }
+        },
+        {
+         "lines": [
+          "What comes after the shah? Nobody agrees on that part."
+         ]
+        }
+       ],
+       "id": "irstudent",
+       "at": [
+        38,
+        12
+       ]
+      },
+      {
+       "name": "Building Worker",
+       "sprite": "c28_worker",
+       "talk": [
+        {
+         "lines": [
+          "Oil prices fell, the building boom stopped, and half my crew lost their jobs.",
+          "Everyone in this city is angry now. Bring them together before the secret police break us up."
+         ],
+         "if": [
+          "c28_ir>=3",
+          "!crowd_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:crowd"
+         }
+        },
+        {
+         "lines": [
+          "Merchants, mullahs, students, workers, even soldiers. Nobody was left to stand up for the shah."
+         ],
+         "if": [
+          "crowd_played"
+         ]
+        },
+        {
+         "lines": [
+          "Talk to the merchant at the bazaar mouth first."
+         ]
+        }
+       ],
+       "id": "worker",
+       "at": [
+        22,
+        11
+       ]
+      },
+      {
+       "name": "Oil Worker",
+       "sprite": "c28_oilman",
+       "talk": [
+        {
+         "lines": [
+          "Oil made the shah rich, and Iran's oil was why America brought him back in 1953. A question for you."
+         ],
+         "if": [
+          "c28_ir_met",
+          "!c28_q5"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "vocab",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Correct. Take this, it's yours."
+           ],
+           "do": {
+            "set": [
+             "c28_q5"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Not quite. Ask me again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "In 1953 a coup the United States arranged put the shah back after Mosaddegh rose to power."
+         ]
+        }
+       ],
+       "id": "oilman",
+       "at": [
+        40,
+        25
+       ]
+      }
+     ]
+    },
+    "clouds": false
+   },
+   "southafrica": {
+    "name": "South Africa, 1948 to 1994",
+    "sub": "The long walk to the ballot box",
+    "ambient": "dust",
+    "scrolls": [
+     "Apartheid laws kept separate facilities for each race and saved the skilled jobs for whites.",
+     "In the 1980s the government declared a state of emergency, which only tightened its grip.",
+     "Old rivalries, like the fighting between Zulus and Xhosas in the 1990s, were not settled by the vote."
+    ],
+    "exits": {
+     "x": {
+      "to": "tehran",
+      "at": "p",
+      "travel": "Back to the bazaar...\n\nIran."
+     }
+    },
+    "map": [
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXgggggggggggggggggggggggggggggggggggggggggX",
+     "XXXXgggggggggggggggggggggggggggXXXXXXgXXXXXgGX",
+     "XggggggXXXgggggggggXXXXXXXXXXXggXXXXXgXXXXXggX",
+     "Xg*gggXXXXXgggggggXXXXXXXXXXXXgXXXXXXgXXXXXggX",
+     "XggggggggggggggggggXXXXXXXXXXXgggggggXXXXXXXgX",
+     "XgggggggggggXXXXggXXXXXXXXXXXXggggggggXXXXXggX",
+     "XggggggggggXXXXggggXXXXXXXXXXXXgggggggXXXXXggX",
+     "Xggggggggggggggggg,X,X,,,,,,,,,ggggggggggggggX",
+     "Xggggggggggggggggg,,,,,,,,,,,,,ggggggggggggggX",
+     "Xggggggggggggggggg,,,,,,,,,,,,,ggggggggggggggX",
+     "Xggggggggggggggggg,,,,,,,,,,,,,ggggggggggggggX",
+     "Xggggggggggggggggg,,,,,,,,,,,,,ggggggggggggggX",
+     "x............................................X",
+     "x............................................X",
+     "XggggggggggggggggggggggggggggggggggggggggggggX",
+     "XggggggggggggggggggggggggggggggggggggggggggggX",
+     "XggggggggggggggggggggggggggggggggggggggggggggX",
+     "XgXXXXXgXXXXXgXXXXXXgggggggggggggggggggggggggX",
+     "XgXXXXXXXXXXXXXXXXXggggggggggggggggggggggggggX",
+     "XgggggggggggggggggggggggggggXXXXXggggggggggggX",
+     "XggggggggggggXgggggggggggggggXXXgggggggggggggX",
+     "XggggggggggggggggggggggggggggggggggggggggXXXXX",
+     "XgXXXXXgXXXXXgXXXXXXggggggggggggggggggggggXXXX",
+     "XgXXXXXXXXXXXXXXXXXgggggggggggggggggggXXXXXXXX",
+     "XggggggggggggggggggggggggXXXXXXggggggggXXXgggX",
+     "Xg*gggggggggggggggggggggggXXXXggggggggggggg*gX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+    ],
+    "c28": {
+     "walls": [
+      [
+       "fence",
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       2,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       3,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       4,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       5,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       6,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       7,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       8,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       9,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       10,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       11,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       12,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       13,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       14,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       15,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       16,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       17,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       18,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       19,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       20,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       21,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       22,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       23,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       24,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       25,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       26,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       27,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       28,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       29,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       30,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       31,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       32,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       33,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       34,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       35,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       36,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       37,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       38,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       39,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       40,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       41,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       42,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       43,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       44,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       45,
+       0,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       "fence",
+       45,
+       1,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       2,
+       1,
+       1
+      ],
+      [
+       "fence",
+       45,
+       2,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       3,
+       1,
+       1
+      ],
+      [
+       "fence",
+       45,
+       3,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       4,
+       1,
+       1
+      ],
+      [
+       "fence",
+       45,
+       4,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       5,
+       1,
+       1
+      ],
+      [
+       "fence",
+       45,
+       5,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       6,
+       1,
+       1
+      ],
+      [
+       "fence",
+       45,
+       6,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       7,
+       1,
+       1
+      ],
+      [
+       "fence",
+       45,
+       7,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       8,
+       1,
+       1
+      ],
+      [
+       "fence",
+       45,
+       8,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       9,
+       1,
+       1
+      ],
+      [
+       "fence",
+       45,
+       9,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       10,
+       1,
+       1
+      ],
+      [
+       "fence",
+       45,
+       10,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       11,
+       1,
+       1
+      ],
+      [
+       "fence",
+       45,
+       11,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       12,
+       1,
+       1
+      ],
+      [
+       "fence",
+       45,
+       12,
+       1,
+       1
+      ],
+      [
+       "fence",
+       45,
+       13,
+       1,
+       1
+      ],
+      [
+       "fence",
+       45,
+       14,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       15,
+       1,
+       1
+      ],
+      [
+       "fence",
+       45,
+       15,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       16,
+       1,
+       1
+      ],
+      [
+       "fence",
+       45,
+       16,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       17,
+       1,
+       1
+      ],
+      [
+       "fence",
+       45,
+       17,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       18,
+       1,
+       1
+      ],
+      [
+       "fence",
+       45,
+       18,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       19,
+       1,
+       1
+      ],
+      [
+       "fence",
+       45,
+       19,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       20,
+       1,
+       1
+      ],
+      [
+       "fence",
+       45,
+       20,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       21,
+       1,
+       1
+      ],
+      [
+       "fence",
+       45,
+       21,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       22,
+       1,
+       1
+      ],
+      [
+       "fence",
+       45,
+       22,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       23,
+       1,
+       1
+      ],
+      [
+       "fence",
+       45,
+       23,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       24,
+       1,
+       1
+      ],
+      [
+       "fence",
+       45,
+       24,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       25,
+       1,
+       1
+      ],
+      [
+       "fence",
+       45,
+       25,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       26,
+       1,
+       1
+      ],
+      [
+       "fence",
+       45,
+       26,
+       1,
+       1
+      ],
+      [
+       "fence",
+       0,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       1,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       2,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       3,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       4,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       5,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       6,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       7,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       8,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       9,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       10,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       11,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       12,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       13,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       14,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       15,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       16,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       17,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       18,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       19,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       20,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       21,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       22,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       23,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       24,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       25,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       26,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       27,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       28,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       29,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       30,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       31,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       32,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       33,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       34,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       35,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       36,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       37,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       38,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       39,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       40,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       41,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       42,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       43,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       44,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       45,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       1,
+       1,
+       3,
+       2
+      ],
+      [
+       "fence",
+       42,
+       22,
+       3,
+       3
+      ],
+      [
+       "fence",
+       26,
+       25,
+       4,
+       2
+      ]
+     ],
+     "decor": [
+      [
+       "c28_school",
+       24,
+       7
+      ],
+      [
+       "c28_headframe",
+       40,
+       7
+      ],
+      [
+       "c28_dump",
+       34,
+       4
+      ],
+      [
+       "c28_house",
+       4,
+       19
+      ],
+      [
+       "c28_house",
+       10,
+       19
+      ],
+      [
+       "c28_house",
+       16,
+       19
+      ],
+      [
+       "c28_house",
+       4,
+       24
+      ],
+      [
+       "c28_house",
+       10,
+       24
+      ],
+      [
+       "c28_house",
+       16,
+       24
+      ],
+      [
+       "c28_waterpost",
+       13,
+       21
+      ],
+      [
+       "c28_acacia",
+       8,
+       4
+      ],
+      [
+       "c28_acacia",
+       13,
+       7
+      ],
+      [
+       "c28_acacia",
+       30,
+       21
+      ],
+      [
+       "c28_acacia",
+       40,
+       25
+      ],
+      [
+       "c28_ballots",
+       22,
+       11,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c28_ballots",
+       28,
+       9,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c28_ballots",
+       26,
+       16,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c28_dust",
+       6,
+       15,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c28_dust",
+       35,
+       16,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c28_dust",
+       20,
+       20,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c28_dust",
+       44,
+       12,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c28_fire",
+       34,
+       20,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c28_drum",
+       37,
+       5
+      ],
+      [
+       "c28_tins",
+       10,
+       4
+      ],
+      [
+       "c28_tyres",
+       7,
+       19
+      ],
+      [
+       "c28_drum",
+       19,
+       8
+      ],
+      [
+       "c28_tyres",
+       28,
+       20
+      ],
+      [
+       "c28_drum",
+       6,
+       4
+      ],
+      [
+       "c28_tyres",
+       11,
+       7
+      ],
+      [
+       "c28_crates",
+       31,
+       4
+      ],
+      [
+       "c28_tyres",
+       30,
+       25
+      ],
+      [
+       "c28_drum",
+       43,
+       5
+      ],
+      [
+       "c28_tyres",
+       38,
+       24
+      ],
+      [
+       "c28_drum",
+       7,
+       24
+      ],
+      [
+       "c28_tyres",
+       41,
+       22
+      ],
+      [
+       "c28_tins",
+       31,
+       2
+      ],
+      [
+       "c28_tyres",
+       13,
+       24
+      ],
+      [
+       "c28_drum",
+       18,
+       6
+      ],
+      [
+       "c28_tins",
+       30,
+       7
+      ],
+      [
+       "c28_tyres",
+       15,
+       6
+      ],
+      [
+       "c28_tins",
+       19,
+       23
+      ],
+      [
+       "c28_tins",
+       19,
+       18
+      ],
+      [
+       "c28_drum",
+       25,
+       25
+      ],
+      [
+       "c28_drum",
+       21,
+       8
+      ],
+      [
+       "c28_drum",
+       13,
+       19
+      ],
+      [
+       "c28_crates",
+       18,
+       4
+      ],
+      [
+       "c28_crates",
+       32,
+       20
+      ]
+     ],
+     "moving": [
+      [
+       "flag",
+       20,
+       8
+      ],
+      [
+       "flag",
+       28,
+       8
+      ],
+      [
+       "crowd",
+       2,
+       16,
+       [
+        "c28_queuer2",
+        16
+       ]
+      ],
+      [
+       "crowd",
+       44,
+       16,
+       [
+        "c28_queuer2",
+        32
+       ]
+      ]
+     ],
+     "stations": [],
+     "coops": [
+      {
+       "id": "ballot",
+       "hold": [
+        24,
+        10
+       ],
+       "targets": [
+        [
+         6,
+         16
+        ],
+        [
+         40,
+         16
+        ],
+        [
+         24,
+         22
+        ]
+       ],
+       "name": "the first free vote",
+       "holdName": "the ballot box",
+       "targetName": "voter",
+       "roles": [
+        "Guard the ballot box",
+        "Bring in the voters"
+       ],
+       "start": "c28_ballot_job",
+       "done": "c28_coop_ballot_done",
+       "owner": "pollofficer",
+       "note": "In 1994 all adult South Africans could vote for the first time. People waited for hours in long lines, often in stifling heat, at polling stations across the country."
+      }
+     ],
+     "people": [
+      {
+       "name": "Grandmother in the Queue",
+       "sprite": "c28_elder",
+       "talk": [
+        {
+         "lines": [
+          "1994. I am an old woman, and today I vote for the first time in my life.",
+          "From 1948 the Nationalist Party ran this country. It passed thousands of apartheid laws, and people like me had no vote.",
+          "Speak with the miner, the student and the man who was in prison. Then help the election officer."
+         ],
+         "if": [
+          "!c28_sa_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c28_sa_met"
+          ],
+          "note": "From 1948 the Afrikaner-led Nationalist Party built apartheid, thousands of laws for white minority rule and strict segregation. The black majority could not vote."
+         }
+        },
+        {
+         "lines": [
+          "The ANC won, and Nelson Mandela became the first black president of South Africa.",
+          "De Klerk's party lost and handed over power in peace. Take this shard, child, and go well."
+         ],
+         "if": [
+          "africa_played",
+          "c28_coop_ballot_done",
+          "!c28_sa_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c28_sa_done"
+          ],
+          "note": "The ANC won the well-run 1994 elections and Nelson Mandela became South Africa's first black president. De Klerk's losing party gave up power peacefully.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "The teacher and the election officer both want you. I'll keep my place in line."
+         ],
+         "if": [
+          "c28_sa>=3",
+          "!c28_sa_done"
+         ]
+        },
+        {
+         "lines": [
+          "Hear the miner, the student and the man who was in prison first."
+         ],
+         "if": [
+          "c28_sa_met"
+         ]
+        },
+        {
+         "lines": [
+          "I have waited my whole life. A few more hours is nothing."
+         ]
+        }
+       ],
+       "id": "elder",
+       "at": [
+        21,
+        11
+       ]
+      },
+      {
+       "name": "Mine Worker",
+       "sprite": "c28_miner",
+       "talk": [
+        {
+         "lines": [
+          "My wife and children live far away in a homeland, on poor land the government chose for our people.",
+          "For years I carried a pass that said where I could live and work. Without it, they jailed you."
+         ],
+         "if": [
+          "c28_sa_met",
+          "!seen_miner"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_miner"
+          ],
+          "add": {
+           "c28_sa": 1
+          },
+          "note": "Apartheid set up homelands on poor land for each African group, keeping cheap labor for mines and farms. Passes listed where nonwhites could live and work."
+         }
+        },
+        {
+         "lines": [
+          "The gold under this ground paid for the whole apartheid state."
+         ]
+        }
+       ],
+       "id": "miner",
+       "at": [
+        38,
+        10
+       ]
+      },
+      {
+       "name": "Black Consciousness Student",
+       "sprite": "c28_sastudent",
+       "talk": [
+        {
+         "lines": [
+          "Steve Biko taught us to be proud of who we are. He was murdered in police custody.",
+          "The government banned the ANC, so from the 1960s many turned to guerrilla war."
+         ],
+         "if": [
+          "c28_sa_met",
+          "!seen_sastudent"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_sastudent"
+          ],
+          "add": {
+           "c28_sa": 1
+          },
+          "note": "The government banned the ANC and repressed even peaceful protest. Steve Biko of the Black Consciousness movement was murdered in custody, and many turned to guerrilla resistance."
+         }
+        },
+        {
+         "lines": [
+          "Today I vote. Biko never got the chance."
+         ]
+        }
+       ],
+       "id": "sastudent",
+       "at": [
+        12,
+        10
+       ]
+      },
+      {
+       "name": "Freed Prisoner",
+       "sprite": "c28_prisoner",
+       "talk": [
+        {
+         "lines": [
+          "Leaders like Walter Sisulu and Nelson Mandela spent decades in maximum security prisons. Mandela walked free in 1990.",
+          "A world boycott and costly wars in Namibia and Angola pushed leaders like F. W. de Klerk to talk."
+         ],
+         "if": [
+          "c28_sa_met",
+          "!seen_prisoner"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_prisoner"
+          ],
+          "add": {
+           "c28_sa": 1
+          },
+          "note": "An international boycott and costly wars in Namibia and Angola weakened the apartheid state. F. W. de Klerk began reforms, and Nelson Mandela was freed in 1990."
+         }
+        },
+        {
+         "lines": [
+          "The talks were hard. But here we are."
+         ]
+        }
+       ],
+       "id": "prisoner",
+       "at": [
+        30,
+        19
+       ]
+      },
+      {
+       "name": "Township Teacher",
+       "sprite": "c28_teacher2",
+       "talk": [
+        {
+         "lines": [
+          "My pupils ask how we got here. Help me put South Africa's long road in order, first step first."
+         ],
+         "if": [
+          "c28_sa>=3",
+          "!africa_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:africa"
+         }
+        },
+        {
+         "lines": [
+          "Remember the order. It took nearly a century."
+         ],
+         "if": [
+          "africa_played"
+         ]
+        },
+        {
+         "lines": [
+          "Talk to people in the queue first."
+         ]
+        }
+       ],
+       "id": "teacher2",
+       "at": [
+        8,
+        11
+       ]
+      },
+      {
+       "name": "Election Officer",
+       "sprite": "c28_pollofficer",
+       "talk": [
+        {
+         "lines": [
+          "So many voters! The lines go all the way round the school and down the road.",
+          "Help me run this station. One guards the ballot box, the other brings in a voter from each queue."
+         ],
+         "if": [
+          "c28_sa>=3",
+          "!c28_ballot_job"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c28_ballot_job"
+          ]
+         }
+        },
+        {
+         "lines": [
+          "Every vote counted, every box sealed. A well-run election. Here, for you."
+         ],
+         "if": [
+          "c28_coop_ballot_done",
+          "!c28_ballot_paid"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c28_ballot_paid"
+          ],
+          "note": "For the first time the Bantu-speaking peoples, coloreds and Indians who make up most South Africans voted in free elections.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "Stand at the ballot box to guard it. With a friend, one guards while the other fetches voters. Alone, seal it and run."
+         ],
+         "if": [
+          "c28_ballot_job",
+          "!c28_coop_ballot_done"
+         ]
+        },
+        {
+         "lines": [
+          "Talk to the people in the queue first."
+         ]
+        }
+       ],
+       "id": "pollofficer",
+       "at": [
+        27,
+        11
+       ]
+      },
+      {
+       "name": "Afrikaner Farmer",
+       "sprite": "c28_afrikaner",
+       "talk": [
+        {
+         "lines": [
+          "My party lost today, and we hand over power in peace. Answer me one, and this is yours."
+         ],
+         "if": [
+          "c28_sa_met",
+          "!c28_q6"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "vocab",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Right. Keep it."
+           ],
+           "do": {
+            "set": [
+             "c28_q6"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Not quite. Ask me again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "Not everyone in my community accepts this. But most of us will."
+         ]
+        }
+       ],
+       "id": "afrikaner",
+       "at": [
+        40,
+        20
+       ]
+      }
+     ]
+    },
+    "clouds": false
+   }
+  }
+ }
+}

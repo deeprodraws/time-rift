@@ -201,6 +201,15 @@
       "years": "1870-1920s",
       "color": "#7a7458",
       "file": "ch22-world-war-one.json"
+    },
+    {
+      "id": "ch28-era-of-independence",
+      "title": "Chapter 28: Africa, the Middle East, and Asia in the Era of Independence",
+      "subtitle": "New flags, big plans, revolutions and the first free vote",
+      "number": 28,
+      "years": "1945-1990s",
+      "color": "#c8782a",
+      "file": "ch28-era-of-independence.json"
     }
   ]
 }
