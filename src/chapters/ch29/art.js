@@ -345,18 +345,81 @@ function paintBuildings(scene) {
   flats('c29_apartments', '#c4bcae', '#8a6a5a');
   flats('c29_apartments2', '#b4b8b8', '#5a7a8a');
 
-  // The hull of a new ship in the dry dock: red below, black above, scaffolds along the side.
+  // The hull of a new ship in the dry dock: welded steel plates, red below
+  // the waterline and dark grey above, lit from the upper left, on keel blocks.
   T('c29_hull', 240, 148, p => {
-    p.E('#0e1218', 120, 142, 118, 7, 0.45);
+    p.E('#0e1218', 124, 142, 118, 7, 0.5);
+    for (const x of [30, 70, 110, 150, 190]) { p.block('#6a5a44', x, 136, 14, 8); p.R('#8a7a5a', x, 136, 14, 1); }   // keel blocks
     const top = 20;
-    for (let j = 0; j < 40; j++) { const t = j / 39; p.R(sh('#6a7480', 0.6 - t * 0.6), 8 + Math.round((1 - t) * 6), top + j, 224 - Math.round((1 - t) * 6) * 2, 1); }   // the deck, seen from above
-    for (let x = 20; x < 220; x += 24) { p.R('#3a4048', x, top + 6, 18, 26); p.R(sh('#3a4048', 0.7), x, top + 6, 18, 1); }   // open hatches
+    // the deck, seen from above, with hatch coamings, bollards and a rail
+    for (let j = 0; j < 40; j++) { const t = j / 39; p.R(sh('#6a7480', 0.5 - t * 0.5), 8 + Math.round((1 - t) * 6), top + j, 224 - Math.round((1 - t) * 6) * 2, 1); }
+    for (let x = 22; x < 176; x += 26) { p.block('#4a525c', x - 1, top + 5, 22, 28); p.R('#1c2028', x + 2, top + 8, 16, 22); p.A('#5a6a7a', 0.5, x + 2, top + 8, 16, 2); p.R(sh('#4a525c', -1), x - 1, top + 33, 22, 2); }
+    for (const x of [16, 104, 214]) { p.block('#2a2e36', x, top + 30, 5, 5); }
+    for (let x = 10; x < 230; x += 6) p.R('#a8b0b8', x, top - 1, 1, 3); p.R('#a8b0b8', 9, top - 1, 222, 1);   // the deck rail
+    p.R('#1a1c22', 60, top + 14, 40, 3); p.E('#e8b030', 60, top + 15, 3, 2); p.E('#1a1c22', 100, top + 15, 3, 2);   // a hose across the deck
+    // the side of the hull
     p.R('#e8b84a', 8, top + 39, 224, 2);
-    for (let j = 0; j < 82; j++) { const t = j / 81, inset = Math.round(t * t * 26); p.R(t < 0.4 ? sh('#2a2c34', 0.3 - t) : sh('#a83a2c', 0.3 - t * 0.7), 8 + inset, top + 41 + j, 224 - inset * 2, 1); }
-    for (let y = top + 50; y < top + 120; y += 14) p.R(sh('#a83a2c', -0.6), 18, y, 204, 1);   // weld seams
-    for (const x of [30, 90, 150, 206]) { p.R('#c8a050', x, top + 40, 2, 80); for (let y = top + 50; y < top + 120; y += 16) p.R('#c8a050', x - 10, y, 22, 2); }
-    p.block('#d8d4c8', 182, 0, 40, 26); for (let x = 186; x < 218; x += 6) p.R('#2a3a4a', x, 6, 4, 4); p.R('#c8302c', 196, 0, 10, 4);   // the bridge going up
-    p.A('#ffffff', 0.12, 8, top + 41, 224, 3);
+    for (let j = 0; j < 82; j++) {
+      const t = j / 81, inset = Math.round(t * t * 26), base = t < 0.42 ? '#2e323c' : '#a83a2c';
+      for (let x = 8 + inset; x < 232 - inset; x += 4) p.R(sh(base, 0.45 - t * 0.9 - (x - 8) / 224 * 0.5 + (hash(x >> 4, j >> 3, 5) - 0.5) * 0.25), x, top + 41 + j, Math.min(4, 232 - inset - x), 1);
+    }
+    for (let y = top + 52; y < top + 120; y += 13) { const inset = Math.round(((y - top - 41) / 81) ** 2 * 26); p.R('#14161c', 8 + inset, y, 224 - inset * 2, 1); p.A('#ffffff', 0.15, 8 + inset, y + 1, 224 - inset * 2, 1); }   // plate seams
+    for (let x = 34; x < 224; x += 32) { const y0 = top + 42, y1 = top + 118; p.R('#14161c', x, y0, 1, y1 - y0); for (let y = y0 + 4; y < y1; y += 6) p.R('#c8ccd4', x + 2, y, 1, 1); }   // rivets along the seams
+    for (const x of [50, 122, 174, 200]) for (let y = top + 44; y < top + 70 + (x % 3) * 8; y++) p.A('#8a4a2a', 0.5, x + ((y >> 3) % 2), y, 2, 1);   // rust streaks
+    p.R('#f4f0e4', 220, top + 74, 6, 1); for (let y = top + 78; y < top + 118; y += 6) p.R('#f4f0e4', 222, y, 4, 2);   // draft marks at the stern
+    p.A('#ffffff', 0.16, 8, top + 41, 224, 3); p.A('#000000', 0.25, 200, top + 41, 32, 80);
+    // the bridge going up, with scaffold round it
+    p.block('#d8d4c8', 182, 0, 40, 26); for (let x = 186; x < 218; x += 6) { p.R('#2a3a4a', x, 6, 4, 4); p.A('#9ad0e0', 0.5, x, 6, 2, 1); } p.R('#c8302c', 196, 0, 10, 4);
+    p.R('#c8a050', 178, 2, 1, 24); p.R('#c8a050', 226, 2, 1, 24); p.R('#c8a050', 178, 12, 49, 1);
+  });
+  // Pipe scaffolding against the hull, three plank decks, a ladder and a tarp.
+  T('c29_scaffold', 92, 96, p => {
+    p.E('#0e1218', 50, 93, 44, 4, 0.45);
+    const P = '#b8a070';
+    for (const x of [6, 32, 58, 84]) { p.R(sh(P, -0.8), x + 1, 4, 2, 90); p.R(P, x, 4, 1, 90); }
+    for (const y of [16, 46, 76]) { p.block('#8a6a42', 2, y, 88, 5); for (let x = 4; x < 88; x += 8) p.R(sh('#8a6a42', -0.8), x, y + 1, 1, 4); p.R(sh(P, 0.4), 2, y - 7, 88, 1); }
+    for (let i = 0; i < 3; i++) { p.L(sh(P, -0.6), 6 + i * 26, 22, 32 + i * 26, 46); p.L(sh(P, -0.6), 32 + i * 26, 52, 6 + i * 26, 76); }   // braces
+    for (let y = 20; y < 94; y += 5) p.R('#6a5a3a', 70, y, 10, 1); p.R('#6a5a3a', 70, 20, 1, 74); p.R('#6a5a3a', 79, 20, 1, 74);   // ladder
+    p.R('#3a6a8a', 8, 24, 22, 18); p.R(sh('#3a6a8a', 0.6), 8, 24, 22, 2); p.R(sh('#3a6a8a', -0.7), 26, 26, 4, 16);   // a tarp against the wind
+    p.R('#e8b030', 40, 66, 6, 10); p.R('#2a2a2e', 41, 64, 4, 2); p.R('#c8302c', 48, 68, 5, 8);   // gas bottles on the lower deck
+  });
+  // A gantry over the dock: two legs on the quay and a girder with a trolley and lamps.
+  T('c29_gantry', 288, 200, p => {
+    const Y = '#e8b030';
+    for (const x of [6, 270]) { p.block(Y, x, 22, 10, 170); for (let y = 30; y < 186; y += 10) p.L(sh(Y, -0.6), x + 1, y, x + 8, y + 8); p.block('#4a4a50', x - 4, 188, 18, 10); }
+    p.block(Y, 2, 12, 284, 12); for (let x = 4; x < 284; x += 8) { p.L(sh(Y, -0.7), x, 14, x + 4, 22); p.L(sh(Y, -0.7), x + 4, 14, x + 8, 22); }
+    p.R(sh(Y, 1), 2, 12, 284, 1);
+    p.block('#5a5a62', 118, 4, 34, 14); p.R('#2a3a4a', 122, 7, 10, 5); p.A('#9ad0e0', 0.6, 122, 7, 4, 2);   // the trolley and its cab
+    p.L('#2a2a30', 130, 24, 130, 40, 1); p.L('#2a2a30', 140, 24, 140, 40, 1); p.block('#3a3a40', 127, 40, 16, 5); p.L('#3a3a40', 135, 45, 135, 50, 2); p.L('#3a3a40', 135, 50, 131, 53, 2);   // the hook, raised
+    for (const x of [60, 216]) { p.block('#3a3a40', x, 24, 14, 7); p.R(LAMP, x + 2, 28, 10, 3); p.R('#ffffff', x + 4, 29, 6, 1); }   // floodlamps under the girder
+    p.R('#ff4a3a', 140, 2, 2, 2);
+  });
+  T('c29_stakes', 80, 30, p => {   // anti-landing stakes along the tide line, iron spikes in concrete
+    p.E('#0e1218', 42, 27, 38, 3, 0.35);
+    for (let i = 0; i < 6; i++) { const x = 6 + i * 13, lean = i % 2 ? 4 : -4;
+      p.block('#8a8a80', x - 3, 20, 7, 6); p.L('#3a3230', x, 21, x + lean, 4, 2); p.L('#6a5a4a', x, 21, x + lean, 4, 1); p.R('#8a4a2a', x + lean - 1, 4, 3, 2); }
+  });
+  T('c29_nest', 64, 30, p => {   // a sandbagged gun nest on the beach
+    p.E('#0e1218', 34, 27, 30, 3, 0.4);
+    for (let r = 0; r < 3; r++) for (let i = 0; i < 7 - r; i++) { const x = 6 + i * 8 + r * 4, y = 22 - r * 5; p.E('#7e6e4e', x, y, 5, 3); p.R('#a8966c', x - 3, y - 2, 5, 1); p.R('#4a3e2c', x - 4, y + 2, 8, 1); }
+    p.R('#2a2e2a', 26, 6, 24, 3); p.R('#4a524a', 26, 6, 24, 1); p.block('#3a3e36', 20, 8, 10, 6);   // the gun barrel over the bags
+  });
+  T('c29_sheaves', 44, 34, p => {   // harvested rice stood up in sheaves to dry
+    p.E('#1a0c2a', 24, 31, 20, 3, 0.35);
+    for (const [x, y] of [[10, 30], [24, 31], [36, 29], [17, 22]]) {
+      for (let j = 0; j < 18; j++) { const half = Math.round(2 + j * 0.35); p.R(sh('#c8a84a', 0.4 - j / 30 - (x > 20 ? 0.3 : 0)), x - half, y - 18 + j, half * 2, 1); }
+      p.R('#8a6a2a', x - 4, y - 8, 8, 2); p.R('#e8d07a', x - 1, y - 20, 2, 3); for (let k = -3; k <= 3; k += 2) p.R('#7a5a24', x + k, y - 2, 1, 2);
+    }
+  });
+  T('c29_plates', 48, 30, p => {   // a stack of new steel plates
+    p.E('#0e1218', 26, 27, 22, 3, 0.45);
+    for (let i = 0; i < 5; i++) { const y = 20 - i * 3, x = 4 + (i % 2) * 2; p.R(sh('#7a8490', i * 0.18 - 0.3), x, y, 38, 3); p.R(sh('#7a8490', 0.9), x, y, 38, 1); p.R('#2a2e36', x, y + 2, 38, 1); }
+    p.R('#c8302c', 10, 6, 6, 2); p.R('#f4f0e4', 30, 7, 8, 1);
+  });
+  T('c29_bottles', 24, 30, p => {   // gas bottles on a hand cart
+    p.E('#0e1218', 13, 27, 10, 2.5, 0.45);
+    p.R('#3a3a40', 2, 22, 20, 3); p.E('#1a1a20', 5, 26, 3, 3); p.E('#1a1a20', 19, 26, 3, 3);
+    for (const [x, c] of [[4, '#e8b030'], [10, '#2a6a3a'], [16, '#c8302c']]) { p.block(c, x, 4, 5, 18); p.E(sh(c, -0.4), x + 2.5, 4, 2.5, 2); p.R('#2a2a2e', x + 1, 1, 3, 2); }
   });
   // A tall yellow crane on rails, its arm swung out over the dock.
   T('c29_crane', 130, 156, p => {
@@ -568,7 +631,10 @@ function paintSmall(scene) {
   T('c29_crater', 30, 14, p => { p.E('#4a3e30', 15, 7, 14, 6); p.E('#2a221c', 15, 8, 10, 4); p.E('#8a7a60', 13, 3, 10, 1.5, 0.6); }, true);
   T('c29_leaflets', 22, 10, p => { for (let i = 0; i < 6; i++) { const x = hash(i, 1) * 18, y = hash(i, 2) * 7; p.R(i % 2 ? '#f1ece0' : '#e8d8b8', x, y, 4, 3); p.R('#8a3a3a', x + 1, y + 1, 2, 1); } }, true);
   T('c29_oil', 24, 10, p => { p.E('#14121a', 12, 5, 11, 4, 0.5); p.E('#3a2a5a', 9, 4, 4, 1, 0.4); p.E('#2a5a5a', 14, 5, 3, 1, 0.4); }, true);
-  T('c29_coil', 20, 14, p => { p.E('#4a5260', 10, 8, 9, 6); p.E('#8a96a8', 9, 7, 6, 4); p.E('#3a4250', 10, 8, 3, 2); }, true);
+  T('c29_mat', 44, 22, p => { p.R('#8a6a3a', 1, 2, 42, 18); for (let y = 3; y < 19; y += 2) p.R('#6a4e2a', 1, y, 42, 1); for (let i = 0; i < 120; i++) p.R(i % 3 ? '#e0c060' : '#c8a040', 3 + hash(i, 1) * 38, 4 + hash(i, 2) * 14, 2, 1); p.E('#c8a040', 22, 11, 9, 4); p.R('#5a4a30', 38, 6, 2, 12); }, true);
+  T('c29_chain', 32, 14, p => { for (let i = 0; i < 16; i++) { const an = i * 0.8, x = 16 + Math.cos(an) * (3 + i * 0.6), y = 7 + Math.sin(an) * (1.5 + i * 0.25); if (i % 2) { p.R('#3a3a42', x - 2, y - 1, 4, 3); p.R('#8a8a94', x - 1, y - 1, 2, 1); p.R('#1a1a20', x - 1, y, 2, 1); } else { p.R('#3a3a42', x - 1, y - 2, 3, 4); p.R('#9a9aa4', x, y - 2, 1, 1); p.R('#1a1a20', x, y - 1, 1, 2); } } }, true);
+  T('c29_hose', 44, 14, p => { for (let x = 1; x < 43; x++) { const y = 7 + Math.sin(x / 5) * 4; p.R('#1a1a20', x, y, 1, 2); p.R(x % 6 < 3 ? '#e8b030' : '#1a1a20', x, y - 1, 1, 1); } p.block('#8a8a92', 38, 4, 5, 3); }, true);
+  T('c29_coil', 34, 14, p => { for (let i = 0; i < 6; i++) { const cx = 4 + i * 5; p.E('#3a3a42', cx, 7, 4.5, 5); p.E('#000000', cx, 7, 3.5, 4, 0); } for (let i = 0; i < 6; i++) { const cx = 4 + i * 5; for (let an = 0; an < 6.3; an += 0.5) { const x = cx + Math.cos(an) * 4, y = 7 + Math.sin(an) * 4.5; p.R(an < 3 ? '#a8aeb8' : '#4a4e58', x, y, 1, 1); if ((an * 2 | 0) % 3 === 0) p.R('#d8dce4', x + 1, y - 1, 1, 1); } } p.A('#0e1218', 0.35, 2, 11, 32, 3); }, true);
   T('c29_stumps', 30, 12, p => { for (const [x, y] of [[5, 6], [16, 3], [24, 8]]) { p.E('#4a3a2a', x, y + 2, 4, 2.5); p.E('#c8a878', x, y, 3.5, 2); p.E('#8a6a4a', x, y, 1.5, 1); } }, true);
   T('c29_scrap', 24, 12, p => { p.E('#4a4a52', 6, 7, 5, 3); p.E('#6a6a74', 6, 6, 3, 1.5); p.R('#8a6a4a', 12, 5, 8, 2); p.E('#5a5a62', 18, 9, 4, 2.5); p.R('#2a2a30', 3, 9, 3, 2); }, true);
   T('c29_paper', 18, 10, p => { for (let i = 0; i < 4; i++) { const x = hash(i, 4) * 13, y = hash(i, 5) * 6; p.R('#f1ece0', x, y, 5, 4); p.R('#2a2228', x + 1, y + 1, 3, 1); } }, true);

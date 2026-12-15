@@ -18,10 +18,10 @@ const T = TILE;
 const GROUND = {
   tokyo: { '.': ['#8e8068', 'gravel'], ',': ['#a8a090', 'flag'], ':': ['#5e5a54', 'road'], m: ['#c4bcac', 'gravel'], s: ['#a8a296', 'stair'] },
   quemoy: { '.': ['#8a8a58', 'scrub'], _: ['#6a5440', 'churn'], ',': ['#d8c494', 'sand'], v: ['#b8a274', 'sand'], '~': ['#2a5a7a', 'water'] },
-  shipyard: { '.': ['#a8a49a', 'slab'], _: ['#6a7078', 'plate'], r: ['#5a5c60', 'rail'], '~': ['#2a4652', 'water'], s: ['#9a968c', 'stair'] },
-  commune: { a: ['#7aa45a', 'paddy'], g: ['#6a9a4e', 'paddy'], d: ['#5a8e48', 'paddy'], '.': ['#a8906a', 'gravel'], ',': ['#8a7052', 'rut'],
+  shipyard: { '.': ['#a8a49a', 'slab'], _: ['#6a7078', 'plate'], r: ['#5a5c60', 'rail'], s: ['#9a968c', 'stair'], g: ['#7a7e82', 'slab'], d: ['#4a4e52', 'dock'], f: ['#8a8a86', 'stair'] },
+  commune: { a: ['#7aa45a', 'paddy'], g: ['#6a9a4e', 'paddy'], d: ['#5a8e48', 'paddy'], '.': ['#a8906a', 'yard'], ',': ['#8a7052', 'rut'],
              '~': ['#3a6a7a', 'water'], s: ['#9a8a6a', 'stair'], f: ['#9a8a6a', 'stair'], '=': ['#9a8a6a', 'stair'] },
-  beijing: { '.': ['#bab2a4', 'slab'], ',': ['#cec6b8', 'slab'], ':': ['#9a948a', 'slab'] },
+  beijing: { '.': ['#bab2a4', 'plaza'], ',': ['#cec6b8', 'slab'], ':': ['#9a948a', 'slab'] },
   vietnam: { m: ['#4e6e3a', 'jungle'], g: ['#5e7e3e', 'lawn'], '.': ['#46663a', 'jungle'], ',': ['#7a5a3a', 'mud'], f: ['#7a5a3a', 'mud'],
              v: ['#6a5a40', 'churn'], s: ['#8a7a5a', 'stair'] },
 };
@@ -98,6 +98,19 @@ function paintTile(R, A, ch, look, tx, ty, rows) {
       P(deep, 0, 3); P(deep, 1, 3); P(deep, 2, 3);       // its reflection
       P(mid, 0, 1); P(mid, 2, 1); P(mid, 1, 2); P(lite, 1, 0); P(head, 1, 0); P(mid, 1, 1);
     }
+  } else if (pat === 'yard') {   // a beaten earth yard with straw blown about
+    for (let i = 0; i < 18; i++) R(sh(col, i % 2 ? -0.7 : 0.6), x + (n(i, 11) * T | 0), y + (n(i, 12) * T | 0), 1, 1);
+    for (let i = 0; i < 3; i++) { const bx = x + (n(i, 48) * 12 | 0), by = y + (n(i, 49) * 14 | 0); R('#d8c070', bx, by, 3, 1); R('#b89a50', bx + 1, by + 1, 2, 1); }
+    if (n(4, 50) < 0.1) { A('#3a2a1a', 0.2, x + 2, y + 4, 11, 7); R(sh(col, -0.6), x + 4, y + 6, 6, 2); }   // a hoof-trodden patch
+  } else if (pat === 'plaza') {   // a great square: pale slabs in bays, ruled by darker granite bands
+    R(dark, x, y + 15, T, 1); R(dark, x + 15, y, 1, T); R(lite, x, y, 15, 1);
+    if (tx % 6 === 0) { R(sh(col, -0.9), x, y, 4, T); R(sh(col, -0.4), x, y, 1, T); }
+    if (ty % 5 === 0) { R(sh(col, -0.9), x, y, T, 3); R(sh(col, -0.3), x, y, T, 1); }
+    if (n(3, 47) < 0.08) A('#4a3a30', 0.18, x + 3, y + 4, 9, 6);   // a stain where people stood for hours
+  } else if (pat === 'dock') {   // the dry dock floor: wet concrete, puddles, rails for the keel blocks
+    R(dark, x, y + 15, T, 1); R(dark, x + 15, y, 1, T);
+    if (tx % 4 === 0) { R('#2a2c30', x + 6, y, 2, T); R('#8a8e94', x + 6, y, 1, T); }
+    if (n(1, 46) < 0.3) { A('#8ab0c0', 0.35, x + 2 + (n(2, 46) * 4 | 0), y + 5, 8, 3); A('#d8e8f0', 0.4, x + 4, y + 5, 3, 1); }
   } else if (pat === 'water') {
     R(sh(col, -0.3 + big * 0.3), x, y, T, T);
     for (let i = 0; i < 4; i++) A(i % 2 ? '#b8ccd8' : '#1a2430', 0.45, x + (n(i, 15) * 9 | 0), y + 2 + i * 4, 6, 1);
@@ -314,7 +327,7 @@ export function build(S, id, c) {
   lightsOf(S, id, c).forEach(([lx, ly, r, st, halo, hy], i) => {
     if (!halo) return;
     if (halo !== 'win') {   // a warm pool on the ground under the light
-      const pool = S.add.image(lx, ly + 6, halo === 'fire' ? 'c29_glow_fire' : 'c29_glow_warm').setScale(r / 26, r / 46).setAlpha(0.32 * st);
+      const pool = S.add.image(lx, ly + 6, halo === 'fire' ? 'c29_glow_fire' : 'c29_glow_pool').setScale(r / 26, r / 46).setAlpha(0.32 * st);
       if (pool.setBlendMode) pool.setBlendMode(1);
       flat(pool, -4e8);
     }

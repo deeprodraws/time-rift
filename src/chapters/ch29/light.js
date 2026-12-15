@@ -32,7 +32,7 @@ export const LIGHT = {
 const LEVEL = {
   tokyo: { ',': 1, m: 2, s: 1 },
   quemoy: { '.': 2, _: 0, ',': 1, '~': 0, v: 0 },
-  shipyard: { '.': 4, _: 2, r: 2, '~': 0, s: 3 },
+  shipyard: { '.': 5, _: 3, r: 3, s: 4, g: 1, f: 2, d: 0 },
   commune: { a: 6, g: 4, d: 2, '.': 0, ',': 0, '~': 1, s: 5, f: 3, '=': 1 },
   beijing: { ',': 1 },
   vietnam: { m: 6, g: 4, f: 4, '.': 2, ',': 2, v: 0, s: 5 },
@@ -42,7 +42,7 @@ const LEVEL = {
 // [key test, height from the foot, radius, strength, height of the halo, halo kind]
 const LAMPS = [
   [/streetlamp/, 0.2, 66, 0.9, 0.92], [/palacelamp/, 0.2, 54, 0.8, 0.9], [/fieldlamp/, 0.2, 56, 0.85, 0.9],
-  [/floodlight/, 0.2, 96, 1, 0.94], [/lantern/, 0.3, 40, 0.8, 0.7], [/furnace/, 0.2, 70, 1, 0.45, 'fire'],
+  [/floodlight/, 0.2, 96, 1, 0.94], [/gantry/, 0.45, 120, 0.9, 0.86], [/lantern/, 0.3, 40, 0.8, 0.7], [/furnace/, 0.2, 70, 1, 0.45, 'fire'],
   [/kitchen/, 0.2, 52, 0.85, 0.35, 'fire'], [/radiohut/, 0.4, 30, 0.5], [/teastall/, 0.5, 30, 0.45], [/shrine/, 0.3, 26, 0.35],
 ];
 
@@ -110,7 +110,8 @@ export function shadeGround(S, id, c, key, wallKey) {
     }
     if (right < L) for (let j = 0; j < T; j++) {
       darken(d, px(X + T - 1, Y + j), 0.68);
-      for (let i = 0; i < 3; i++) if (X + T + i < MW) darken(d, px(X + T + i, Y + j), 0.74 + i * 0.08);
+      const sw = Math.min(8, 3 * (L - right));
+      for (let i = 0; i < sw; i++) if (X + T + i < MW) darken(d, px(X + T + i, Y + j), 0.62 + i * (0.36 / sw));
     }
     if (left < L) for (let j = 0; j < T; j++) lift(d, px(X, Y + j), 0.14);
   }
@@ -190,6 +191,7 @@ export function glowArt(S) {
   g('c29_glow_warm', '#ffb060', '#fff0c8');
   g('c29_glow_fire', '#ff6a1a', '#ffd890');
   g('c29_glow_win', '#ffc070', '#ffe8b0');
+  tex(S, 'c29_glow_pool', 64, 64, ({ E }) => { for (let r = 30; r > 2; r -= 3) E('#ffb060', 32, 32, r, r * 0.8, 0.07); }, true);   // a pool on the ground: no hot core, so it never shows as a block when scaled up
 }
 
 // Every light in an area: [x, y, radius, strength, warm halo?, halo y]
@@ -341,23 +343,29 @@ function fgMore(S) {
     for (let y = 0; y < 96; y += 4) { R(INK, 18, y, 4, 3); R(RIM, 18, y, 1, 3); R(INK, 19, y + 2, 2, 3); }
     R(INK, 12, 96, 16, 8); R(RIM, 12, 96, 16, 1); E(INK, 20, 112, 8, 7); E('#000000', 22, 110, 3, 3);
   });
+  t('c29_fg_girder', 300, 30, ({ R, L }) => {   // a crane arm swinging past close to the camera
+    R(INK, 0, 4, 300, 4); R(INK, 0, 22, 300, 4); R(RIM, 0, 4, 300, 1);
+    for (let x = 0; x < 300; x += 12) { L(INK, x, 6, x + 6, 24, 2); L(INK, x + 6, 24, x + 12, 6, 2); }
+    R(INK, 140, 0, 24, 30); R(RIM, 140, 0, 24, 1);
+  });
   t('c29_fg_reeds', 120, 52, ({ R, L }) => {   // rice stalks at the paddy edge, heavy with grain
     for (let i = 0; i < 34; i++) { const x = 3 + i * 3.4 + hash(i, 1) * 3, h = 26 + hash(i, 2) * 22, lean = (hash(i, 3) - 0.3) * 10;
       L(INK, x, 52, x + lean, 52 - h, 1); for (let j = 0; j < 5; j++) R(i % 3 ? INK : RIM, x + lean * (1 - j / 10) - 1, 52 - h + j * 3, 2, 2); }
     R(INK, 0, 46, 120, 6);
   });
-  t('c29_fg_pine', 120, 60, ({ E, L }) => {   // the end of a pine bough, needles in clumps
-    L(INK, 0, 6, 110, 18, 3);
-    for (let i = 0; i < 14; i++) { const x = 6 + i * 8, y = 8 + i * 0.8; E(INK, x, y + 6, 8, 5); E(RIM, x - 2, y + 2, 4, 1.2); for (let k = -6; k <= 6; k += 3) L(INK, x, y + 6, x + k, y + 14, 1); }
+  t('c29_fg_pine', 130, 70, ({ E, L, R }) => {   // the end of a pine bough, needles in dark clumps
+    L(INK, 0, 4, 60, 14, 4); L(INK, 60, 14, 118, 30, 3); L(INK, 40, 11, 70, 34, 2);
+    const clump = (cx, cy, r) => { E(INK, cx, cy, r * 1.6, r); for (let k = -r * 1.4; k <= r * 1.4; k += 2) R(INK, cx + k, cy + r - 1, 1, 3 + ((k * 7) & 3)); E(RIM, cx - r * 0.6, cy - r * 0.5, r * 0.7, 1); };
+    clump(14, 12, 8); clump(34, 18, 9); clump(56, 14, 7); clump(70, 34, 8); clump(88, 26, 9); clump(110, 32, 8); clump(46, 28, 6);
   });
 }
 
 const FG = {
   tokyo: [['c29_fg_pine', 'top', 0.0], ['c29_fg_rubble', 'bottom', 0.55], ['c29_fg_pine', 'top', 0.97, 1]],
   quemoy: [['c29_fg_bags', 'bottom', 0.08], ['c29_fg_wire', 'bottom', 0.55], ['c29_fg_bags', 'bottom', 0.95]],
-  shipyard: [['c29_fg_chain', 'top', 0.2], ['c29_fg_rubble', 'bottom', 0.62], ['c29_fg_chain', 'top', 0.86]],
-  commune: [['c29_fg_reeds', 'bottom', 0.06], ['c29_fg_branch', 'top', 0.97, 1], ['c29_fg_reeds', 'bottom', 0.7]],
-  beijing: [['c29_fg_bunting', 'top', 0.28], ['c29_fg_bunting', 'top', 0.72], ['c29_fg_branch', 'bottom', 0.02]],
+  shipyard: [['c29_fg_chain', 'top', 0.18], ['c29_fg_girder', 'top', 0.5], ['c29_fg_rubble', 'bottom', 0.62], ['c29_fg_chain', 'top', 0.88]],
+  commune: [['c29_fg_reeds', 'bottom', 0.06], ['c29_fg_pine', 'top', 0.97, 1], ['c29_fg_reeds', 'bottom', 0.7]],
+  beijing: [['c29_fg_bunting', 'top', 0.28], ['c29_fg_bunting', 'top', 0.72], ['c29_fg_pine', 'top', 0.0]],
   vietnam: [['c29_fg_frond', 'top', 0.02], ['c29_fg_frond', 'top', 0.72, 1], ['c29_fg_frond', 'bottom', 0.4]],
 };
 export const PARALLAX = 1.25;

@@ -2259,12 +2259,12 @@
      "X...................__............X......X",
      "X...X..........XXX..__...............X...X",
      "X..X....X...........__................X..X",
-     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,XXX,,,,X",
      "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,XXX,,,,,,,,,X",
      "X,,,,,,,,,,,,,,,,,,,,,,,,,XXX,,,,,XXX,,,,X",
-     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X",
+     "X,,,,,,,,XXX,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X",
      "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,*,X",
-     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X",
+     "X,XXXXX,,,,,,,,,,,,,,,XXXXX,,XXXXX,,XXXXXX",
      "X~~~~~~~~~vvvvvv~~~~~~~~~~~~~~~~~~~~~~~~~X",
      "X~~~~~~~~~XXXXXXX~~~~~~~~~~~~~~~~~~~~~~~~X",
      "X~~~~~~~~~XXXXXXX~~~~~~~~~~~~~~~~~~~~~~~~X",
@@ -3341,7 +3341,7 @@
       [
        "c29_coil",
        5,
-       19,
+       18,
        {
         "flat": true
        }
@@ -3349,7 +3349,7 @@
       [
        "c29_coil",
        22,
-       20,
+       18,
        {
         "flat": true
        }
@@ -3357,7 +3357,7 @@
       [
        "c29_coil",
        33,
-       20,
+       18,
        {
         "flat": true
        }
@@ -3377,6 +3377,36 @@
        {
         "flat": true
        }
+      ],
+      [
+       "c29_stakes",
+       4,
+       20
+      ],
+      [
+       "c29_stakes",
+       24,
+       20
+      ],
+      [
+       "c29_stakes",
+       31,
+       20
+      ],
+      [
+       "c29_stakes",
+       38,
+       20
+      ],
+      [
+       "c29_nest",
+       10,
+       18
+      ],
+      [
+       "c29_nest",
+       35,
+       15
       ],
       [
        "c29_crater",
@@ -3850,20 +3880,20 @@
      "X________________________________________X",
      "xrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrp",
      "xrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrp",
-     "X_______________XXX_________________XXX__X",
-     "X_______________XXX~~~~~~~~~~~~~~~~_XXX__X",
-     "X__XXXXXXXXXXX_____~~~~~~~~~~~~~~~~______X",
-     "X__XXXXXXXXXXX_____~~~~~~~~~~~~~~~~______X",
-     "X__XXXXXXXXXXX_____~~~~~~~~~~~~~~~~______X",
-     "X__XXXXXXXXXXX_____~XXXXXXXXXXXXXXX______X",
-     "X__________________~XXXXXXXXXXXXXXX______X",
-     "X_X________________~XXXXXXXXXXXXXXXXXX___X",
-     "X__________________~XXXXXXXXXXXXXXX______X",
-     "X___XXXXXXXXX______~XXXXXXXXXXXXXXX___XXXX",
-     "X___XXXXXXXXX______~XXXXXXXXXXXXXXX______X",
-     "X__________________~XXXXXXXXXXXXXXX______X",
-     "X___XXXXXXXXX______~XXXXXXXXXXXXXXX__XXX_X",
-     "X_*_XXXXXXXXX______~~~~~~~~~~~~~~~~_X____X",
+     "X_______________XXXX________________XXX__X",
+     "X_______________XXXgggggggffgggggggXXXXXXX",
+     "X__XXXXXXXXXXX_____gddddddddddddddg______X",
+     "X__XXXXXXXXXXX_____gddddddddddddddg______X",
+     "X__XXXXXXXXXXX_____gddddddddddddddg______X",
+     "X__XXXXXXXXXXX_____gXXXXXXXXXXXXXXX______X",
+     "X_____________XXX__gXXXXXXXXXXXXXXX_____XX",
+     "X_X________________gXXXXXXXXXXXXXXXXXX___X",
+     "X__________________gXXXXXXXXXXXXXXX______X",
+     "X___XXXXXXXXX____X_gXXXXXXXXXXXXXXX___XXXX",
+     "X___XXXXXXXXX______gXXXXXXXXXXXXXXX______X",
+     "X__________________gXXXXXXXXXXXXXXX______X",
+     "X___XXXXXXXXX______gXXXXXXXXXXXXXXX__XXX_X",
+     "X_*_XXXXXXXXX______gXXXXXddddXXXXXg_X____X",
      "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
     ],
     "c29": {
@@ -4941,6 +4971,103 @@
        9
       ],
       [
+       "c29_scaffold",
+       22,
+       26
+      ],
+      [
+       "c29_scaffold",
+       31,
+       26
+      ],
+      [
+       "c29_gantry",
+       27,
+       26,
+       {
+        "dx": -8,
+        "flat": true
+       }
+      ],
+      [
+       "c29_floodlight",
+       19,
+       13
+      ],
+      [
+       "c29_floodlight",
+       35,
+       14
+      ],
+      [
+       "c29_plates",
+       15,
+       19
+      ],
+      [
+       "c29_plates",
+       39,
+       14
+      ],
+      [
+       "c29_bottles",
+       17,
+       22
+      ],
+      [
+       "c29_bottles",
+       40,
+       19
+      ],
+      [
+       "c29_hose",
+       15,
+       24,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c29_hose",
+       36,
+       15,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c29_hose",
+       24,
+       16,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c29_chain",
+       17,
+       17,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c29_chain",
+       36,
+       23,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c29_chain",
+       30,
+       15,
+       {
+        "flat": true
+       }
+      ],
+      [
        "c29_hullblock",
        39,
        22
@@ -4976,6 +5103,15 @@
       ]
      ],
      "moving": [
+      [
+       "crowd",
+       36,
+       18,
+       [
+        "c29_yardworker",
+        40
+       ]
+      ],
       [
        "sparks",
        24,
@@ -5400,10 +5536,10 @@
      "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
      "x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
      "X........................................X",
-     "X........................................X",
+     "X........................XXX....XXX......X",
      "X........................................X",
      "X...XXX..XXX..XXX......................X.X",
-     "X...XXX..XXX..XXX.........XXXXX..........X",
+     "X...XXX..XXX..XXX.........XXXXX....XXX...X",
      "X.*......................................X",
      "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
     ],
@@ -6562,6 +6698,45 @@
        "c29_shrub",
        40,
        16
+      ],
+      [
+       "c29_sheaves",
+       26,
+       22
+      ],
+      [
+       "c29_sheaves",
+       33,
+       22
+      ],
+      [
+       "c29_sheaves",
+       36,
+       25
+      ],
+      [
+       "c29_mat",
+       29,
+       22,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c29_mat",
+       35,
+       23,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c29_mat",
+       22,
+       22,
+       {
+        "flat": true
+       }
       ]
      ],
      "moving": [
@@ -7001,18 +7176,18 @@
      "X...............X.........X..............X",
      "x::::::::::::::::::::::::::::::::::::::::p",
      "x::::::::::::::::::::::::::::::::::::::::p",
-     "X...X.................................X..X",
-     "X........................................X",
-     "X..............X...........X.............X",
-     "X........................................X",
-     "X.....X.............................X....X",
-     "X.....XXXXXXX.................XXXXXXX....X",
-     "X.....XXXXXXX.................XXXXXXX....X",
-     "X........................................X",
+     "X...X.............,,,,,,,.............X..X",
+     "X.................,,,,,,,................X",
+     "X..............X..,,,,,,,..X.............X",
+     "X.................,,,,,,,................X",
+     "X.....X...........,,,,,,,...........X....X",
+     "X.....XXXXXXX....X,,,,,,,X....XXXXXXX....X",
+     "X.....XXXXXXX.....,,,,,,,.....XXXXXXX....X",
+     "X.................,,,,,,,................X",
      "X..XXX...................................X",
      "X.................XXXXXXX................X",
-     "X.X....................................X.X",
-     "X......................................*.X",
+     "X.X....XXXXXXX................XXXXXXX..X.X",
+     "X......XXXXXXX................XXXXXXX..*.X",
      "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
     ],
     "c29": {
@@ -8081,6 +8256,26 @@
        "c29_banner",
        36,
        19
+      ],
+      [
+       "c29_redguards2",
+       10,
+       26
+      ],
+      [
+       "c29_redguards",
+       33,
+       26
+      ],
+      [
+       "c29_banner",
+       17,
+       20
+      ],
+      [
+       "c29_banner",
+       25,
+       20
       ]
      ],
      "moving": [
@@ -8455,7 +8650,7 @@
      "X.X.....,,............X..................X",
      "X.XXXXXXX,..............XXXXXXXXXXXXXXXXXX",
      "X.XXXXXXX,..XXXXXXX.....XvvvvvvvvvvvvvvvvX",
-     "X.XXXXXXX,..XXXXXXX.....XvvvvvvvvvvvvvvvvX",
+     "X.XXXXXXX,..XXXXXXX.....XXXXvvvvvvvvvvXXXX",
      "X.......,,..XXXXXXX.....XvvvvvvvvvvvvvvvvX",
      "X.......,,..............XvvXXXXXXXXXXXXXvX",
      "X.......,,..............XvvXXXXXXXXXXXXXvX",
@@ -9571,6 +9766,48 @@
        "c29_ferns",
        38,
        11,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c29_crates",
+       26,
+       20
+      ],
+      [
+       "c29_nest",
+       39,
+       20
+      ],
+      [
+       "c29_coil",
+       30,
+       20,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c29_coil",
+       35,
+       20,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c29_crater",
+       28,
+       26,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c29_crater",
+       40,
+       25,
        {
         "flat": true
        }
