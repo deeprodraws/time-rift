@@ -43,7 +43,7 @@ const JOBS = {
   beef: { count: 'la_beef', done: 'la_beef_done', need: 3, color: 0xcfe8ff, label: 'Beef in the cold hold', hud: 'Beef crates loaded',
           finish: ['Ship\'s Mate', 'Three crates in the cold hold. Tell the port master we are ready to sail.'] },
   sack: { count: 'la_coffee', done: 'la_coffee_done', need: 3, color: 0xc9a870, label: 'Coffee on the wharf', hud: 'Coffee sacks carried',
-          finish: ['Dock Hand', 'Three sacks, ready for the ship. The emperor will want to hear.'] },
+          finish: ['Wharf Porter', 'Three sacks, ready for the ship. The emperor will want to hear.'] },
 };
 const JOB_STARTS = { pack: 'la_sm_met', letter: 'la_jua_met', beef: 'la_port_met', sack: 'la_ped_met' };
 
@@ -155,7 +155,7 @@ export function enterArea(S, id) {
       const ring = S.add.image(s.x, s.y - 3, 'c19_ring');
       ring.zy = -4e7;                     // on the ground, over the flat decor
       S.layer.add(ring);
-      const label = txt(S, s.x, s.y - 24, s.name, { ox: 0.5, color: '#ffd75e', title: true });
+      const label = txt(S, s.x, s.y - 24, s.name, { ox: 0.5, color: '#ffd75e', title: true }).setStroke('#120a18', 3);
       S.topLayer.add(label);
       st.marks.push({ ring, label, id: s.id });
     }

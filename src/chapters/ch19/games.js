@@ -132,8 +132,16 @@ function backdrop(S, kind) {
       for (let i = 0; i < w; i += 14) P(['#d8306a', '#2f8aa8', '#e8a83c', '#63a04c'][(i / 14) % 4 | 0], i, 3 + Math.sin(i / 40) * 3, 10, 9);
     } else {
       grad(0, 0, w, 100, ['#5aa0c8', '#a8d0d8', '#f4dca0']);
-      for (let i = 0; i < 9; i++) { const x = i * 46 - 8, t = 40 + noise(i) * 24; P(['#d88a5a', '#e8b04a', '#c8586a'][i % 3], x, t, 40, 100 - t); P('#8a4a3a', x, t, 40, 4); }
+      for (let i = 0; i < 9; i++) {
+        const x = i * 46 - 8, t = Math.round(40 + noise(i) * 24);
+        P(['#d88a5a', '#e8b04a', '#c8586a'][i % 3], x, t, 40, 100 - t);
+        P('#2a1210', x + 36, t, 4, 100 - t, 0.18);                        // shaded side
+        P('#8a4a3a', x - 2, t - 2, 44, 5); P('#f4e8d0', x, t + 3, 40, 2);   // roof and cornice
+        for (let y = t + 9; y < 78; y += 14) for (const dx of [5, 17, 29]) { P('#f4e8d0', x + dx - 1, y - 1, 8, 11); P('#3a4a6a', x + dx, y, 6, 9); P('#8ab0d0', x + dx, y, 6, 2); }
+        P('#5a3622', x + 15, 86, 10, 14);                                    // door
+      }
       grad(0, 96, w, h - 96, ['#3a8a9a', '#1f5a70']);
+      P('#6a4a32', 0, 96, w, 5); P('#e6c99a', 0, 96, w, 1);                   // the quay
       for (let i = 0; i < 90; i++) P('#a8e0e8', noise(i) * w, 100 + noise(i + 7) * 48, 7, 1, 0.5);
     }
   });
@@ -141,7 +149,6 @@ function backdrop(S, kind) {
 
 // ---------------------------------------------------------------- 1. the bell
 
-      P('#6a4a32', 0, 96, w, 5); P('#e6c99a', 0, 96, w, 1);                   // the quay
 const NEWS = [
   'News: the American Revolution showed that colonies could break away.',
   'News: France cried liberty, equality, fraternity in 1789.',
@@ -304,7 +311,7 @@ const riders = {
       spirit += dt * [safe ? 1.5 : -3, 0.3, -2.4][pace];
       if (bad) {
         const cover = pace === 0 && safe;
-        if (!cover) { men -= dt * (pace === 0 ? 4 : pace === 1 ? 8 : 13); spirit -= dt * 3; }
+        if (!cover) { men -= dt * (pace === 0 ? 4 : pace === 1 ? 5 : 9); spirit -= dt * 3; }
       }
       men = Math.min(100, men); spirit = clamp(spirit, 0, 100); food = Math.max(0, food);
       if (food <= 0) men -= dt * 6;
