@@ -140,7 +140,7 @@ class WorldProgress {
     let near = null, best = 1e9;
     for (const it of this.items) {
       const d = Math.hypot(it.x - S.px, it.y - S.py);
-      if (it.kind === 'artifact') {
+      if (it.kind === 'artifact' || it.kind === 'page') {
         it.t -= dt;
         if (it.t <= 0) { it.t = 1800 + Math.random() * 1600; this.glint(it); }
         it.img.y = it.y - 3 + Math.sin(time / 500 + it.x) * 1;
@@ -157,6 +157,7 @@ class WorldProgress {
   hintFor(it) {
     const s = it.s;
     if (it.kind === 'artifact') return 'SPACE: something glints here';
+    if (it.kind === 'page') return 'SPACE: pick up a lost Codex page';
     if (it.kind === 'npc') return `SPACE: talk to ${s.name.replace(/^(A|An|The) /, m => m.toLowerCase())}`;
     if (it.kind === 'duo') return E.secretFound(s.id) ? `SPACE: read ${s.name.toLowerCase()}` : 'An old stone. It needs two travelers, one on each stone.';
     if (it.kind === 'room') {
@@ -177,7 +178,16 @@ class WorldProgress {
     if (!this.ch || !S.layer) return;
     const area = S.state.area;
     this.ch.secrets.filter(s => s.area === area).forEach(s => {
-      if (s.kind === 'artifact') {
+      if (s.kind === 'page') {
+        // A lost Codex page (the Codex demo only): picking it up adds one entry.
+        if (E.hasEntry(s.codex)) return;
+        const p = at(s.at);
+        const img = S.add.image(p.x, p.y - 3, iconTex(S, 'scroll')).setOrigin(0.5, 1);
+        const sh = S.add.image(p.x, p.y - 1, 'shadow_s');
+        (S.shadows || S.layer).add(sh);
+        S.layer.add(img);
+        this.items.push({ kind: 'page', s, img, sh, x: p.x, y: p.y, t: 300 });
+      } else if (s.kind === 'artifact') {
         if (E.secretFound(s.id)) return;
         const p = at(s.at);
         const img = S.add.image(p.x, p.y - 3, iconTex(S, s.sprite)).setOrigin(0.5, 1);
@@ -257,7 +267,15 @@ class WorldProgress {
     if (!it || S.busy()) return;
     if ((S.npcs || []).some(n => S.near(n, 24))) return;   // a story person comes first
     const s = it.s;
-    if (it.kind === 'artifact') {
+    if (it.kind === 'page') {
+      this.items.splice(this.items.indexOf(it), 1);
+      it.img.destroy(); it.sh.destroy();
+      sfx.play('pickup');
+      burst(S, S.sx(it.x), S.sy(it.y - 6), 0xffd75e, 10, 24);
+      E.unlockEntry(s.codex, S);
+      // A sealed door in this area may have just opened.
+      this.items.filter(o => o.kind === 'room').forEach(o => o.img.setTexture(doorTex(S, this.roomOpen(o.s))));
+    } else if (it.kind === 'artifact') {
       this.items.splice(this.items.indexOf(it), 1);
       it.img.destroy(); it.sh.destroy();
       sfx.play('pickup');

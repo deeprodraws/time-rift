@@ -1,7 +1,8 @@
 // Long-term progress, kept in this browser (localStorage), separate from each
 // chapter's story save. If storage is blocked (private mode, school settings),
 // progress still works for this visit and is simply not kept.
-const KEY = 'timeRift.progress';
+// The Codex demo (codex-demo.html) keeps its own copy, so it never touches a real save.
+const KEY = (typeof window !== 'undefined' && window.TR_DEMO) ? 'timeRift.demo.progress' : 'timeRift.progress';
 const VERSION = 1;
 
 const fresh = () => ({
