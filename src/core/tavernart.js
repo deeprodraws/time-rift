@@ -19,6 +19,7 @@ export const TAV_W = 480, TAV_H = 336;
 // Where you appear inside: at the foot of the stairs down from the clock
 // tower. Walking back up the stairs takes you out (see paintTavern's exit).
 export const TAV_SPAWN = { x: 232, y: 108 };
+export const ARENA_DOOR = { x: 308, y: 106, in: 68 };   // where you come back out, and how far up the hall takes you in
 
 const O = '#1b1226';
 
@@ -529,14 +530,12 @@ export function paintTavern(scene) {
       s.L(3, 3, 44, [255, 160, 80], 0.8);
     }, null, 101);
   }
-  // a velvet rope across the hall, with a sign: SOON
-  sprite('rope', 48, 18, 308, 94, s => {
-    const Q = s.P;
-    for (const x of [2, 42]) { Q(O, x - 1, 3, 5, 15); Q('#c79a2e', x, 4, 3, 13); Q('#f4d03f', x, 4, 1, 13); Q(O, x - 2, 16, 7, 2); Q('#8a6a2a', x - 1, 16, 5, 1); s.E('#f4d03f', x + 1.5, 3, 2, 2); }
-    for (let x = 5; x < 42; x++) { const sag = Math.round(Math.sin((x - 5) / 37 * Math.PI) * 4); Q('#5a1a16', x, 6 + sag, 1, 2); Q('#c8262c', x, 6 + sag, 1, 1); }
-    Q(O, 13, 8, 22, 9); Q('#e8dcc0', 14, 9, 20, 7); Q('#c8b890', 14, 15, 20, 1);
-    s.label('SOON', 14, 33, 10, '#8a2a2a', 1);
-  }, [285, 88, 46, 6]);
+  // the velvet rope is unhooked: a gold post on each side, its end hanging down
+  for (const [i, x] of [286, 330].entries()) sprite('post' + i, 12, 18, x, 94, s => {
+    const Q = s.P, r = i ? 2 : 9;
+    Q(O, 4, 3, 5, 15); Q('#c79a2e', 5, 4, 3, 13); Q('#f4d03f', 5, 4, 1, 13); Q(O, 3, 16, 7, 2); Q('#8a6a2a', 4, 16, 5, 1); s.E('#f4d03f', 6.5, 3, 2, 2);
+    Q('#c8262c', Math.min(r, 6), 6, 4, 1); Q('#c8262c', r, 7, 1, 6); Q('#5a1a16', r + 1, 7, 1, 6); Q('#c79a2e', r, 13, 2, 2);
+  }, [x - 3, 88, 6, 6]);
 
   // ===== between them: a map of the island, a sconce, a plant =====
   P(O, 174, 18, 24, 22); P('#e8d6a0', 175, 19, 22, 20); P('#c8b080', 175, 38, 22, 1);
@@ -735,7 +734,7 @@ export function paintTavern(scene) {
   const open = (x, y) => {
     if (x < 14 || x >= W - 14 || y >= 321) return false;
     if (y >= 74) return true;
-    return y >= 58 && x >= 212 && x < 252;   // up the stairs
+    return y >= 58 && ((x >= 212 && x < 252) || (x >= 292 && x < 324));   // up the stairs, or into the Arena hall
   };
   const steam = [];
   [[214, 148], [300, 148], [256, 206], [214, 252], [304, 252], [420, 164], [180, 304], [234, 304], [288, 304]].forEach(([x, y]) => steam.push([x - 6, y - 16], [x + 6, y - 16]));

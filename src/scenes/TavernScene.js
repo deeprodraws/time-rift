@@ -3,7 +3,7 @@
 // Walk in through the clock tower door on Rift Island and down the stairs. Inside:
 // a fire, a bar with free (and alcohol-free) drinks, a bard, people who chat
 // with each other, a quiet Historical Codex corner and the doorway to the
-// Knowledge Arena (both still on their way). Other players who are in the
+// Knowledge Arena (arena/ArchiveScene.js). The Codex is still on its way. Other players who are in the
 // tavern at the same time show up too (net/TavernPeers.js).
 //
 // Things you can do: talk (SPACE), and five emotes, by key or by clicking the
@@ -21,7 +21,7 @@ import { music } from '../core/music.js';
 import { dirOf, heroFrame, sheetFor, DIR_SOUTH } from '../core/heroanim.js';
 import { sfx } from '../core/sfx.js';
 import { clamp, rand, pick } from '../core/util.js';
-import { TAV_SPAWN, paintTavern, makeTavernBits, bakeTavernLight } from '../core/tavernart.js';
+import { TAV_SPAWN, ARENA_DOOR, paintTavern, makeTavernBits, bakeTavernLight } from '../core/tavernart.js';
 import { TAVERN_PEOPLE, TAVERN_CHATS, TAVERN_DRINKS } from '../data/tavern.js';
 import { TavernPeers } from '../net/TavernPeers.js';
 
@@ -195,7 +195,8 @@ export default class TavernScene extends Phaser.Scene {
     // You.
     const me = this.loadName();
     this.myName = me;
-    this.px = TAV_SPAWN.x; this.py = TAV_SPAWN.y;
+    const at = this.data0.from === 'arena' ? ARENA_DOOR : TAV_SPAWN;
+    this.px = at.x; this.py = at.y;
     this.dir8 = 2; this.walkT = 0; this.stillT = 0;
     this.seat = null; this.drink = false; this.emoteNo = 0;
     this.me = new Avatar(this, this.cls, me, true);
@@ -555,11 +556,7 @@ export default class TavernScene extends Phaser.Scene {
   }
 
   openArena() {
-    sfx.play('bad');
-    this.dialog.say([
-      { name: 'Knowledge Arena', text: 'A velvet rope and a sign: SOON. Beyond the arch, a violet glow and the faint sound of a crowd.' },
-      { name: 'Knowledge Arena', text: 'The Knowledge Arena is not open yet. Come back when it is.' }
-    ]);
+    this.exitTo('Archive', { cls: this.cls, back: { scene: 'Tavern', data: { cls: this.cls, from: 'arena' } } });
   }
 
   panel(title, color = 0xc79a2e) {
@@ -604,14 +601,16 @@ export default class TavernScene extends Phaser.Scene {
     root.add(txt(this, W / 2, 150, 'Keys: SPACE talk.  1 wave, 2 dance, 3 toast, 4 sit, 5 idle.', { ox: 0.5, size: 12, color: '#c9b8ff' }));
   }
 
-  leave() {
+  leave() { this.exitTo('Hub', { cls: this.cls, from: 'tavern' }); }
+
+  exitTo(scene, data) {
     if (this.leaving) return;
     this.leaving = true;
     music.setRate(1);
     if (this.peers) this.peers.destroy();
     sfx.play('select');
     this.cameras.main.fadeOut(450, 0, 0, 0);
-    this.cameras.main.once('camerafadeoutcomplete', () => this.scene.start('Hub', { cls: this.cls, from: 'tavern' }));
+    this.cameras.main.once('camerafadeoutcomplete', () => this.scene.start(scene, data));
   }
 
   // ---------- other players ----------
@@ -707,7 +706,7 @@ export default class TavernScene extends Phaser.Scene {
     const seatNear = !this.seat && art.seats.some(s => !this.seatTaken(s) && Math.hypot(s.x - this.px, s.y - this.py) < 26);
     this.hint.setText(
       spot === 'codex' ? 'SPACE: read the Historical Codex'
-        : spot === 'arena' ? 'SPACE: the Knowledge Arena door'
+        : spot === 'arena' ? 'SPACE: enter the Knowledge Arena'
           : n ? (n.def.id === 'bram' ? 'SPACE: order a drink from Bram' : `SPACE: talk to ${n.def.name}`)
             : this.seat ? '4: stand up' : seatNear ? '4: sit down'
               : this.py < art.exit.y + 28 && Math.abs(this.px - art.exit.x) < art.exit.w / 2 ? 'Walk up the stairs to Rift Island' : '');
@@ -740,5 +739,7 @@ export default class TavernScene extends Phaser.Scene {
     // up the stairs and out
     const ex = art.exit;
     if (this.py < ex.y && Math.abs(this.px - ex.x) < ex.w / 2) this.leave();
+    // up the hall and into the Arena
+    if (this.py < ARENA_DOOR.in && Math.abs(this.px - ARENA_DOOR.x) < 18) this.openArena();
   }
 }

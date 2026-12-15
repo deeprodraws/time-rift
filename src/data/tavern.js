@@ -77,7 +77,7 @@ export const TAVERN_PEOPLE = [
     chat: ['Still locked.', 'Twice, he said.', 'Pass the sugar?', 'This chair wobbles.'],
     talks: [
       ['I keep my sword on, just in case a boss walks in. One never has. Yet.'],
-      ['The Knowledge Arena door has been "coming soon" for a while. I am waiting with my best fighting snacks.']
+      ['The Knowledge Arena is open at last. Up the violet hall, by the torches. I brought my best fighting snacks.']
     ] },
   { id: 'emre', name: 'Emre', sprite: 'janissary', x: 172, y: 292, pose: 'sitBack',
     chat: ['Pass the bread?', 'So there I was, with a camel...', 'Is that stew? It is stew.'],
