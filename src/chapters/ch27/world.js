@@ -14,9 +14,9 @@ const T = TILE;
 // Each area's ground: map char -> [colour, pattern].
 const GROUND = {
   // Mexico City: red volcanic stone, a pale central walk, flower beds, tiled market
-  plaza: { '.': ['#a8604a', 'paving'], ',': ['#e0cfa8', 'slab'], ':': ['#4e9a4a', 'bed'], _: ['#c4572e', 'tile'] },
+  plaza: { '.': ['#a8604a', 'paving'], ',': ['#e0cfa8', 'slab'], ':': ['#4e9a4a', 'bed'], _: ['#c4572e', 'tile'], '=': ['#c8b49a', 'flag'], s: ['#d8c8aa', 'stair'] },
   // the Guatemalan coast: red earth, a dirt road, coffee rows, a drying patio, the Pacific
-  coast: { '.': ['#a0583a', 'earth'], ',': ['#c08a5a', 'rut'], ':': ['#3e7a3e', 'coffee'], _: ['#d8c49a', 'patio'], '~': ['#2a6a9a', 'water'], v: ['#8a5a36', 'plank'] },
+  coast: { '.': ['#a0583a', 'earth'], ',': ['#c08a5a', 'rut'], ':': ['#3e7a3e', 'coffee'], _: ['#d8c49a', 'patio'], '~': ['#2a6a9a', 'water'], v: ['#8a5a36', 'plank'], s: ['#c8b08a', 'stair'] },
   // the Sierra Maestra and a Cuban village: deep grass, red dirt, cane, a school yard
   cuba: { g: ['#2f7a44', 'jungle'], '.': ['#b0703e', 'earth'], ',': ['#c89a62', 'rut'], ':': ['#7aa04a', 'cane'], _: ['#d4b07a', 'yard'] },
   // Santiago, 1973: grey stone, the wide avenue, a paved square
@@ -114,8 +114,8 @@ const tt = (x, y) => [x * T, y * T];
 const FG = {
   plaza: {
     wires: [
-      { a: tt(1, 24), b: tt(21, 24), h: 34, sag: 9, kind: 'bunting' },
-      { a: tt(22, 24), b: tt(43, 24), h: 34, sag: 9, kind: 'bunting' },
+      { a: tt(1, 26), b: tt(21, 26), h: 34, sag: 9, kind: 'bunting' },
+      { a: tt(22, 26), b: tt(43, 26), h: 34, sag: 9, kind: 'bunting' },
       { a: tt(1, 9), b: tt(20, 9), h: 38, sag: 7, kind: 'bunting' },
       { a: tt(23, 9), b: tt(37, 9), h: 38, sag: 6, kind: 'bunting' },
     ],
@@ -191,12 +191,28 @@ function leafClusters(id) {
   return out;
 }
 
-function fgTexture(S, id) {
+// the top rows of these props are copied into the overhead layer, so you walk under canopies and awnings
+const LIFT = { c27_jacaranda: 40, c27_palm: 50, c27_stall: 18, c27_stall2: 18, c27_coffeestall: 18, c27_banana: 24 };
+
+function fgTexture(S, id, c) {
   const key = 'c27_fg_' + id;
   if (S.textures.exists(key)) return key;
   const rows = S.world.areas[id].map, w = rows[0].length * T, h = rows.length * T, L = FG[id] && FG[id].leaves;
-  tex(S, key, w, h, ({ R, E }) => {
+  tex(S, key, w, h, ({ R, E, c: ctx }) => {
     for (const v of FG[id] ? FG[id].wires : []) wire(v, (x, y, hh, col) => R(col, x, y, 1, 1), true);
+    // canopies and awnings
+    const img = ctx.getImageData(0, 0, w, h), D = img.data;
+    for (const [k, x, y, o] of (c && c.decor) || []) {
+      if (!LIFT[k] || (o && o.if) || !S.textures.exists(k)) continue;
+      const src = S.textures.get(k).getSourceImage(), iw = src.width, ih = src.height, sd = src.getContext('2d').getImageData(0, 0, iw, ih).data;
+      const x0 = x * T + 8 - (iw >> 1) + ((o && o.dx) || 0), y0 = y * T + 16 - ih;
+      for (let py = 0; py < Math.min(ih, LIFT[k]); py++) for (let px = 0; px < iw; px++) {
+        const si = (py * iw + px) * 4, X = x0 + px, Y = y0 + py;
+        if (!sd[si + 3] || X < 0 || Y < 0 || X >= w || Y >= h) continue;
+        const di = (Y * w + X) * 4; D[di] = sd[si]; D[di + 1] = sd[si + 1]; D[di + 2] = sd[si + 2]; D[di + 3] = Math.max(D[di + 3], sd[si + 3]);
+      }
+    }
+    ctx.putImageData(img, 0, 0);
     if (!L) return;
     const cl = leafClusters(id);
     for (const c of cl) {   // dark under-layer, then lit tops, then a highlight towards the sun
@@ -218,7 +234,9 @@ function fgTexture(S, id) {
 // ---------------------------------------------------------------- light
 // Every lamp, fire, lit window and bulb gets a warm glow drawn additively.
 // How strong depends on the hour each place is shown at.
-const LIGHT = { plaza: 0.45, coast: 0.3, cuba: 0.55, santiago: 0.75, favela: 0.85 };
+const LIGHT = { plaza: 0.8, coast: 0.35, cuba: 0.75, santiago: 0.9, favela: 0.9 };
+// the dusk that the lights cut through: [colour, strength]
+const DUSK = { plaza: [0x24143a, 0.36], coast: [0x3a2030, 0.06], cuba: [0x0a2a2a, 0.18], santiago: [0x141a30, 0.34], favela: [0x1a0e34, 0.36] };
 const WIN = {};   // lit windows per wall texture, relative to the image's top left
 
 function lightArt(S) {
@@ -248,7 +266,7 @@ function lightArt(S) {
 function lightsFor(S, id, c) {
   const out = [];
   for (const [k, x, y] of c.decor || []) {
-    if (k === 'c27_lamp') out.push([x * T + 8, y * T - 24, 30, 0xffd890, 0]);
+    if (k === 'c27_lamp') out.push([x * T + 8, y * T - 24, 44, 0xffd890, 0]);
     if (k === 'c27_fire') out.push([x * T + 8, y * T + 9, 46, 0xff8a3a, 1]);
   }
   for (const [kind, x, y, ww, hh] of c.walls || []) {
@@ -295,8 +313,8 @@ function gradeTexture(S, id, w, h) {
 // a shaded front face and a drop shadow, so the plaza has kerbs and planters,
 // the coffee patio is a platform and the Cuban hills rise above the village.
 const RAISE = {
-  plaza: { _: 0, '.': 2, ',': 4, ':': 7 },
-  coast: { ',': 0, '.': 2, ':': 4, _: 7, v: 5, '~': null },
+  plaza: { _: 0, '.': 2, ',': 5, ':': 8, '=': 11, s: 6 },
+  coast: { ',': 0, '.': 2, ':': 4, _: 8, v: 6, s: 4, '~': null },
   cuba: { ',': 0, '.': 2, ':': 4, _: 4, g: 9 },
   santiago: { ',': 0, '.': 4, ':': 4, _: 7 },
   favela: { _: 0, '.': 2, ',': 3, s: 2 },
@@ -323,7 +341,7 @@ function paintGround(S, id, c) {
       const col = look[G[ty][tx]][0], x = tx * T, y = ty * T;
       const hB = ty + 1 < rows.length ? height(tx, ty + 1) : hA, hR = height(tx + 1, ty), hL = height(tx - 1, ty), hU = height(tx, ty - 1);
       if (hB !== null && hA > hB) {           // the front face, lit lip on top, contact shadow at its foot
-        const dh = Math.min(8, hA - hB), fy = y + T;
+        const dh = Math.min(10, hA - hB), fy = y + T;
         R(sh(col, -0.75), x, fy, T, dh); R(sh(col, -0.35), x, fy, T, 1);
         for (let i = 0; i < 5; i++) R(sh(col, -1.1), x + hash(tx, ty + i, 5) * 14, fy + 1 + hash(tx + i, ty, 6) * (dh - 1), 2, 1);
         R(sh(col, 1.1), x, fy - 1, T, 1);
@@ -552,6 +570,12 @@ export function build(S, id, c) {
       let step = 0;
       const walk = tween({ targets: img, x: extra[1] * T + 8, duration: Math.abs(extra[1] - x) * 520, yoyo: true, repeat: -1,
         onYoyo: () => img.setFlipX(true), onRepeat: () => img.setFlipX(false), onUpdate: () => { shd.setPosition(img.x, img.y - 1); const s = (walk.elapsed / 180 | 0) % 2; if (s !== step) { step = s; img.setTexture(extra[0] + (s ? '_w' : '')); } } });
+    } else if (kind === 'idle') {   // shoppers and passers-by who stand about, look round and shift their weight
+      const img = S.add.image(px, py - 2, extra[0]).setOrigin(0.5, 1);
+      S.layer.add(img);
+      keep.push(S.shadow(px, py - 3, 'c27_pshadow').setOrigin(7 / 30, 4 / 14));
+      tween({ targets: img, scaleY: 0.97, duration: 900 + hash(x, y, 5) * 600, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+      tween({ targets: img, duration: 2600 + hash(x, y, 6) * 2400, repeat: -1, onRepeat: () => img.setFlipX(!img.flipX) });
     } else if (kind === 'petals') for (let i = 0; i < 7; i++) {   // jacaranda petals drifting down
       const l = S.add.image(px + hash(i, 1) * 60 - 30, py - 50, 'c27_petal'); l.zy = 1e6; S.layer.add(l);
       tween({ targets: l, x: l.x + 30 + hash(i, 3) * 20, y: py + 10 + hash(i, 2) * 30, angle: 300, alpha: { from: 1, to: 0 }, duration: 3800 + i * 150, delay: i * 560, repeat: -1 });
@@ -568,9 +592,11 @@ export function build(S, id, c) {
   }
 
   // what hangs overhead goes over everyone
-  flat(S.add.image(0, 0, fgTexture(S, id)).setOrigin(0), 1e7);
+  flat(S.add.image(0, 0, fgTexture(S, id, c)).setOrigin(0), 1e7);
 
-  // warm light from lamps, fires, windows and bulbs, added on top
+  // dusk falls first, then the lamps, fires, windows and bulbs cut through it
+  const [dc, da] = DUSK[id];
+  keep.push(S.add.rectangle(0, 16, W, H - 31, dc, da).setOrigin(0).setDepth(49));
   const k = LIGHT[id];
   for (const [x, y, r, col, fl] of lightsFor(S, id, c)) {
     const g = S.add.image(x, y, 'c27_light').setBlendMode('ADD').setTint(col).setAlpha(k).setScale(r / 32);
@@ -586,4 +612,4 @@ export function build(S, id, c) {
 }
 
 // exported for the preview tool and tests
-export { GROUND, WALLS, FG, GRADE, LIGHT, paintGround, wallTexture, smallArt, lightArt, fgTexture, lightsFor, gradeTexture };
+export { GROUND, WALLS, FG, GRADE, LIGHT, DUSK, paintGround, wallTexture, smallArt, lightArt, fgTexture, lightsFor, gradeTexture };

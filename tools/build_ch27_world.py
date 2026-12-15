@@ -135,6 +135,11 @@ class Map(Map):
     def move(self, kind, x, y, extra=None):
         self.moving.append([kind, x, y] + ([] if extra is None else [extra]))
 
+    def idle(self, *spots):
+        """People who stand about: ((x, y), sprite). They block walking like anyone else."""
+        for (x, y), sprite in spots:
+            self.rect(x, y, 1, 1, 'X'); self.move('idle', x, y, [sprite])
+
 
 def side(x, ys): return [(x, y) for y in ys]
 
@@ -176,6 +181,12 @@ def plaza():
     m.rect(1, 13, 42, 2, ','); m.rect(21, 1, 2, 26, ',')
     m.rect(3, 9, 5, 3, ':'); m.rect(35, 17, 6, 3, ':')
     m.rect(1, 23, 42, 3, '_')
+    # height: the palace and the church stand on stone platforms with steps, the fountain on a dais
+    m.rect(5, 2, 15, 6, '='); m.rect(11, 7, 3, 1, 's')
+    m.rect(36, 5, 7, 5, '='); m.rect(38, 10, 3, 1, 's')
+    m.rect(19, 8, 5, 3, '=')
+    for x, y in ((24, 3), (39, 3), (2, 20), (28, 20), (14, 11), (30, 15)):   # raised planters with agaves
+        m.rect(x, y, 2, 1, ':')
     gaps = side(0, (13, 14)) + side(43, (13, 14)) + [(21, 0), (22, 0), (21, 27), (22, 27)]
     m.frame('stucco', gaps=gaps)
     m.exit('p', side(0, (13, 14))); m.exit('u', side(43, (13, 14)))
@@ -192,6 +203,16 @@ def plaza():
     for x, y in ((19, 12), (24, 12), (19, 16), (24, 16)): m.deco('c27_lamp', x, y)
     m.deco('c27_bench', 9, 16, half=1); m.deco('c27_bench', 34, 16, half=1)
     m.deco('c27_agave', 3, 6); m.deco('c27_agave', 41, 16)
+    for x, y in ((24, 3), (39, 3), (2, 20), (28, 20), (14, 11), (30, 15)): m.deco('c27_agave', x, y)
+    for x, y in ((2, 12), (32, 17), (2, 2)): m.deco('c27_jacaranda', x, y)
+    m.deco('c27_stall2', 17, 22, half=1, up=1); m.deco('c27_stall', 25, 22, half=1, up=1)
+    m.deco('c27_crates', 2, 22, half=1); m.deco('c27_crates', 41, 22, half=1); m.deco('c27_crates', 27, 7, half=1)
+    m.deco('c27_bench', 12, 11, half=1); m.deco('c27_bench', 25, 16, half=1)
+    for x, sprite in ((6, 'c27_student'), (12, 'c27_lady'), (18, 'c27_reader'), (25, 'c27_coffee_woman'), (31, 'c27_teacher'), (37, 'c27_market')):
+        m.rect(x, 23, 1, 1, 'X'); m.move('idle', x, 23, [sprite])    # shoppers at the stalls
+    for (x, y), sprite in (((11, 18), 'c27_obrero'), ((12, 18), 'c27_family'), ((29, 11), 'c27_teacher'), ((30, 11), 'c27_weaver'), ((36, 12), 'c27_lady')):
+        m.rect(x, y, 1, 1, 'X'); m.move('idle', x, y, [sprite])    # people out in the plaza
+    m.move('crowd', 2, 14, ['c27_student', 18]); m.move('crowd', 41, 13, ['c27_reader', 25]); m.move('crowd', 24, 20, ['c27_coffee_woman', 37])
     m.flat('c27_marigolds', (14, 18), (30, 18), (8, 12))
     m.flat('c27_petals', (5, 18), (18, 11), (27, 11), (39, 21))
     m.flat('c27_tiles', (21, 20), (10, 14), (33, 14))
@@ -261,6 +282,8 @@ def coast():
     m = Map(44, 28)
     m.rect(1, 13, 42, 2, ','); m.rect(2, 16, 13, 6, ':'); m.rect(26, 2, 15, 6, '_')
     m.rect(0, 24, 44, 4, '~'); m.rect(34, 22, 3, 4, 'v')
+    m.rect(6, 3, 9, 6, '_'); m.rect(9, 9, 3, 1, 's')     # the finca stands on a stone terrace with steps
+    m.rect(23, 19, 11, 5, 'v')                           # the fruit company's loading dock
     m.frame('adobe', gaps=side(43, (13, 14)))
     m.exit('e', side(43, (13, 14)))
     m.deco('c27_finca', 10, 7, half=3, up=2)
@@ -274,6 +297,11 @@ def coast():
         for y in (3, 6): m.deco('c27_coffee', x, y)
     for x, y in ((2, 3), (16, 3), (41, 21), (22, 22)): m.deco('c27_palm', x, y)
     m.deco('c27_agave', 24, 10); m.deco('c27_agave', 31, 16)
+    m.deco('c27_crates', 24, 23, half=1); m.deco('c27_crates', 33, 20)     # bananas waiting for the ships
+    m.deco('c27_palm', 24, 2); m.deco('c27_palm', 14, 11); m.deco('c27_bench', 3, 10, half=1)
+    m.idle(((28, 23), 'c27_cutter'), ((31, 23), 'c27_cutter'), ((12, 10), 'c27_planter'), ((22, 11), 'c27_family'), ((23, 12), 'c27_cutter'),
+           ((30, 4), 'c27_coffee_woman'), ((38, 4), 'c27_family'), ((4, 11), 'c27_student'))
+    m.flat('c27_grass', (18, 20), (24, 16), (17, 16), (19, 21), (27, 17))
     m.flat('c27_grass', (19, 18), (21, 19), (23, 17), (20, 16))
     m.flat('c27_puddle', (8, 14), (30, 13))
     m.move('smoke', 13, 3); m.move('washing', 23, 5); m.move('boat', 8, 25); m.move('boat', 20, 26, 2)
@@ -350,7 +378,10 @@ def cuba():
     for x in (3, 6, 9, 12):
         for y in (19, 22): m.deco('c27_cane', x, y)
     for x, y in ((3, 8), (9, 8), (24, 20), (40, 25)): m.deco('c27_palm', x, y)
-    m.flat('c27_leaflets', (18, 13), (30, 15))
+    m.flat('c27_leaflets', (18, 13), (30, 15), (7, 14), (35, 16))
+    m.deco('c27_crates', 19, 8); m.deco('c27_palm', 15, 18); m.deco('c27_palm', 31, 19); m.deco('c27_palm', 42, 8)
+    m.idle(((6, 6), 'c27_barbudo'), ((8, 6), 'c27_barbudo'), ((29, 12), 'c27_student'), ((31, 12), 'c27_family'), ((33, 12), 'c27_cutter'),
+           ((7, 20), 'c27_cutter'), ((10, 23), 'c27_cutter'), ((35, 19), 'c27_family'))
     m.flat('c27_grass', (35, 5), (24, 4), (4, 1))
     m.move('smoke', 7, 5); m.move('flag', 31, 5); m.move('washing', 33, 20)
     m.move('crowd', 2, 16, ['c27_barbudo', 12]); m.move('crowd', 41, 16, ['c27_cutter', 30])
@@ -440,7 +471,11 @@ def santiago():
     m.deco('c27_jacaranda', 6, 22); m.deco('c27_jacaranda', 41, 22)
     m.deco('c27_bench', 9, 24, half=1)
     for x, y in ((14, 17), (30, 17), (2, 17)): m.deco('c27_lamp', x, y)
-    m.flat('c27_leaflets', (20, 12), (31, 20), (7, 15))
+    m.flat('c27_leaflets', (20, 12), (31, 20), (7, 15), (16, 23), (28, 13))
+    for x, y in ((9, 8), (34, 8), (24, 21)): m.deco('c27_lamp', x, y)
+    m.deco('c27_jacaranda', 22, 25); m.deco('c27_bench', 30, 24, half=1); m.deco('c27_bench', 17, 22, half=1)
+    m.idle(((8, 12), 'c27_obrero'), ((9, 12), 'c27_student'), ((19, 12), 'c27_obrero'), ((35, 21), 'c27_exile'),
+           ((20, 21), 'c27_student'), ((21, 21), 'c27_lady'), ((21, 14), 'c27_reporter'))
     m.flat('c27_puddle', (18, 15), (37, 22))
     m.move('flag', 22, 2); m.move('crowd', 2, 19, ['c27_exile', 20]); m.move('crowd', 42, 10, ['c27_reporter', 30])
     m.who('allende', 22, 8); m.who('obrero', 6, 11); m.who('lady', 31, 12); m.who('soldier', 25, 17)
@@ -515,9 +550,12 @@ def favela():
     m.deco('c27_tank', 29, 2, half=1); m.deco('c27_tap', 26, 3)
     m.deco('c27_pump', 12, 24); m.deco('c27_drums', 31, 23)
     m.deco('c27_crates', 4, 23, half=1); m.deco('c27_stall2', 9, 23, half=1, up=1)
-    m.deco('c27_palm', 41, 23); m.deco('c27_palm', 2, 3)
+    m.deco('c27_palm', 42, 24); m.deco('c27_palm', 2, 3)
     m.flat('c27_grass', (10, 9), (34, 9), (22, 15), (8, 16))
     m.flat('c27_splat', (24, 22), (36, 25), (17, 21))
+    m.deco('c27_stall', 40, 22, half=1, up=1); m.deco('c27_crates', 18, 4); m.deco('c27_drums', 36, 10)
+    m.idle(((8, 9), 'c27_family'), ((20, 11), 'c27_student'), ((36, 15), 'c27_family'), ((24, 16), 'c27_obrero'),
+           ((29, 23), 'c27_dancer'), ((36, 23), 'c27_dancer'), ((38, 24), 'c27_lady'), ((10, 6), 'c27_student'))
     m.move('washing', 9, 2); m.move('washing', 33, 9); m.move('washing', 22, 15)
     m.move('crowd', 27, 24, ['c27_dancer', 37]); m.move('crowd', 2, 21, ['c27_pipekid', 18])
     m.who('organizer', 19, 3); m.who('drummer', 33, 22); m.who('unionist', 35, 9); m.who('reader', 11, 9)
