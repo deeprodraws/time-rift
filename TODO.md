@@ -59,7 +59,8 @@ Last updated 2026-12-14. A new chat can start from this file: "Read TODO.md in t
 - [ ] Ch4 and ch6 to 10 builders are out of step with their JSON, do not rerun them before fixing that
 
 ## Cutscenes
-- [ ] AI video cutscenes (idea 2026-12-15): generate clips (HappyWan or Pavo), then `python tools/pixelclip.py tools/clips/<clip>.mp4 <name>` makes a pixel sheet in assets/clips/<name> (tested on a fake clip only). Play check: tools/clip.html?name=<name>. Still to do: a game scene that plays a clip, and a real clip from the owner (mill picture + prompt sent 2026-12-15)
+- [ ] Animated painted cutscenes for EVERY chapter, nothing plain (owner 2026-12-15). Guide: docs/cutscene-guide.md. Done: ch16 to 22, ch2 `city` (model shot, people in ch2city.js). Wave 1 running: ch1+ch2 redo (no figure()), ch3+ch4 new. Next waves: ch5 to 15, feudal-japan, then 23 to 30 as they are made
+- [ ] PAUSED by owner 2026-12-15, keep drawn cutscenes: AI video cutscenes (idea 2026-12-15): generate clips (HappyWan or Pavo), then `python tools/pixelclip.py tools/clips/<clip>.mp4 <name>` makes a pixel sheet in assets/clips/<name> (tested on a fake clip only). Play check: tools/clip.html?name=<name>. Still to do: a game scene that plays a clip, and a real clip from the owner (mill picture + prompt sent 2026-12-15)
 - [ ] Cutscenes redone as our own pixel animation for chapters 16 to 22 (src/cutscenes/, kit in src/core/anime.js, check with tools/cine.html). Owner liked them. 16 and 19 to 22 play through inside the game with no errors (2026-12-14). Still to check: chapters outside 16 to 22
 
 ## Questions to answer
