@@ -106,10 +106,15 @@ if (testAllowed()) {
 
 // Browsers only allow sound after a click or key press. M mutes everything.
 window.addEventListener('pointerdown', () => { if (!gateOpen()) music.unlock(); });
+// While a name or room code is being typed, M is just a letter.
+const typing = () => {
+  const g = window.timeRift;
+  return !!g && g.scene.isActive('Lobby') && ['name', 'code'].includes(g.scene.getScene('Lobby').stage);
+};
 window.addEventListener('keydown', ev => {
   if (gateOpen()) return;
   music.unlock();
-  if (ev.key === 'm' || ev.key === 'M') sfx.toggleMute();
+  if ((ev.key === 'm' || ev.key === 'M') && !typing()) sfx.toggleMute();
 });
 
 // Wait briefly for the pixel fonts so the first text is not drawn in a fallback.
