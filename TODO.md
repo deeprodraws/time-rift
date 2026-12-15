@@ -33,7 +33,7 @@ Last updated 2026-12-14. A new chat can start from this file: "Read TODO.md in t
 - [x] Sound effects for every transition: portal, time rift, boss fight start, door (src/core/transitions.js). Owner liked them
 - [ ] Boss fights: redo so they are not Undertale style, unique mechanics, several phases per boss (agree on a design first). Owner's ideas for 16 to 30 are in docs/boss-fights.md
 - [ ] Chapter 16 action boss (src/chapters/ch16/admiral.js, design in docs/spice-sovereign-design.md): all three phases built and liked by the owner. PARKED, the owner will come back to boss fights later. Solo only, Calicut moments not built.
-- [ ] Multiplayer: explore together merged in from open-world-mp and shared time shards added (2026-12-14). Tested with two players against a pretend server. Still to do: owner tries it on the real server, then shared missions that need teamwork (design to agree)
+- [ ] Multiplayer: explore together merged in from open-world-mp and shared time shards added (2026-12-14). Emotes added (keys 5 to 0). Tested 2026-12-14 with four players on slowed-down browsers against a pretend server. Still to do: owner tries it on the real server, then shared missions that need teamwork (design to agree)
 
 ## From the chapter 16 playtest (2026-12-14)
 - [x] Test mode (temporary): TEST button on screen (local copy only). Gold outline on the right answer, any pick counts, SKIP on minigames, WIN in solo boss fights. Sailing (ch2) and the ch4 field battle have no skip. Remove before release (core/testmode.js)

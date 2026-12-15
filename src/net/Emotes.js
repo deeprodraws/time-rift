@@ -69,12 +69,22 @@ export function roomEmotes(scene, room, { x, y, place }) {
     follow();
   };
   const follow = () => {
+    const placed = [];
     for (const uid in shown) {
       const s = shown[uid];
       if (scene.time.now > s.until) { drop(uid); continue; }
       const at = place(uid);
       s.c.setVisible(!!at);
-      if (at) s.c.setPosition(Math.round(Math.max(s.c.half + 1, Math.min(W - s.c.half - 1, at.x))), Math.round(Math.max(24, at.y)));
+      if (!at) continue;
+      const half = s.c.half, x = Math.round(Math.max(half + 1, Math.min(W - half - 1, at.x)));
+      let y = Math.round(Math.max(24, at.y));
+      // Friends standing close: stack the bubbles instead of covering each other.
+      for (let i = 0; i < placed.length; i++) {
+        const o = placed[i];
+        if (Math.abs(o.x - x) < o.half + half && Math.abs(o.y - y) < 21) { y = o.y - 21; i = -1; }
+      }
+      placed.push({ x, y, half });
+      s.c.setPosition(x, y);
     }
   };
   const send = id => {
