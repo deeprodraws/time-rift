@@ -239,6 +239,15 @@
       "years": "1940s-2000s",
       "color": "#c4572e",
       "file": "ch27-latin-america.json"
+    },
+    {
+      "id": "ch28-era-of-independence",
+      "title": "Chapter 28: Africa, the Middle East, and Asia in the Era of Independence",
+      "subtitle": "New flags, big plans, revolutions and the first free vote",
+      "number": 28,
+      "years": "1945-1990s",
+      "color": "#c8782a",
+      "file": "ch28-era-of-independence.json"
     }
   ]
 }
