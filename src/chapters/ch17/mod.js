@@ -31,6 +31,7 @@ import { W, H } from '../../config.js';
 import { playLearn } from '../../minigames/learn.js';
 import { LEARN } from '../../minigames/learn/ch17.js';
 import { playGame, GAMES } from './games.js';
+import { playLine, lineCall } from './line.js';
 
 const P = 'c17_';   // every flag of this chapter starts with this
 const ITEM_NAMES = { coal: 'a load of coal', petition: 'a petition', wool: 'a bale of wool', flowers: 'a bunch of flowers' };
@@ -296,6 +297,7 @@ export function update(S, time, dt) {
   if (!st || !st.c) return;
   depthSort(S);
   animate(S, dt);
+  lineCall(S);
   if (st.game && S.overlay !== st.game.root) st.game = null;   // closed some other way
   if (st.game) return;
   const f = flags(S);
@@ -338,12 +340,12 @@ function stations(S) {
 
 // ---------------------------------------------------------------- minigames
 
-const OWNERS = { crowd: 'robespierre', factory: 'engineer', alliance: 'bismarck', spot: 'teacher', lanes: 'customs', sort: 'diplomat' };
-const TITLES = { crowd: 'March on the Bastille', factory: 'The factory floor', alliance: "Bismarck's alliances", spot: 'The odd one out', lanes: 'The settler societies', sort: 'Two alliances' };
+const OWNERS = { line: 'foreman', crowd: 'robespierre', factory: 'engineer', alliance: 'bismarck', spot: 'teacher', lanes: 'customs', sort: 'diplomat' };
+const TITLES = { line: 'The Factory Line', crowd: 'March on the Bastille', factory: 'The factory floor', alliance: "Bismarck's alliances", spot: 'The odd one out', lanes: 'The settler societies', sort: 'Two alliances' };
 
 function minigame(S, kind) {
   const st = S.c17;
-  if (!LEARN[kind] && !GAMES[kind]) return;
+  if (kind !== 'line' && !LEARN[kind] && !GAMES[kind]) return;
   const root = S.panel(TITLES[kind] || 'Test');
   skipButton(S, root, () => finish(true));
   dressPanel(S, root);            // a shaded panel with a header band
@@ -368,7 +370,8 @@ function minigame(S, kind) {
     });
   };
   g.finish = finish;
-  if (GAMES[kind]) playGame(S, root, kind, finish);
+  if (kind === 'line') playLine(S, root, finish);
+  else if (GAMES[kind]) playGame(S, root, kind, finish);
   else playLearn(S, root, LEARN[kind], finish);
 }
 

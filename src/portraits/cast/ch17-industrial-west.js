@@ -209,6 +209,13 @@ const MOODS = {
 };
 
 const FACES = {
+  'Line Foreman': {
+    skin: 'tan', jaw: 'square', nose: 'broad', hair: BLACK, moustache: 'big', thick: true,
+    body: B => { coat(['#43201c', '#6e342c', '#96503e'], '#fff8ea')(B); },
+    hat: (H, h) => { short(H, h); flatCap(['#22282c', '#3a4446', '#5a666a'])(H); },
+    item: B => { B.P('#f4ead0', [[58, 70], [84, 66], [86, 90], [60, 92]]); for (const y of [74, 79, 84]) B.L('#6e342c', [[64, y], [80, y - 2]]); },
+    moods: { 'One weaver at home makes': 'happy', 'See the difference? More': 'worried', 'Another shift? The recor': 'happy', 'Talk to the owner first.': 'worried' }
+  },
   'Maximilien Robespierre': {
     skin: 'light', jaw: 'narrow', nose: 'small', hair: GREY, glasses: '#4c6c5c', iris: '#2c5080',
     body: cravat(['#1c3c34', '#2c5c4c', '#44806c']),

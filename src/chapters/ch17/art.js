@@ -902,6 +902,7 @@ export const CAST = {
   c17_owner: { skin: 'fair', tunic: SUIT, legs: '#4a4458', hat: topHat(), collar: '#f4f1e8', vest: '#7a2f3a', beard: HAIR, item: cane, boots: '#22202e' },
   c17_coalman: { skin: 'tan', tunic: '#3a3440', legs: '#2a2a3a', hat: flatCap('#2a2a3a'), beard: '#22202e', item: shovel },
   c17_engineer: { skin: 'fair', tunic: '#5a6a7a', legs: '#3a3a52', hat: flatCap('#4a4a56'), moustache: '#a8784a', sash: '#3a2a22', item: spanner },
+  c17_foreman: { skin: 'tan', tunic: '#6e342c', legs: '#3a3a46', hat: peakCap('#3a4446', '#e8b84a'), moustache: '#22202e', sash: '#e8e0d0', item: paper },
   c17_child: { skin: 'pale', tunic: '#8a8a7a', legs: '#5a5a5a', hat: flatCap('#6a5a4a'), hair: FAIRH },
   c17_handweaver: { skin: 'fair', tunic: '#6a5a3a', legs: '#4a4458', hat: sideburns(), hair: GREYH, beard: GREYH, sash: '#e8e0d0', item: shuttle },
   c17_chartist: { skin: 'fair', tunic: '#5a3a2a', legs: '#3a3a52', hat: flatCap('#5a5a4a'), beard: '#5a3a22', item: 'scroll' },

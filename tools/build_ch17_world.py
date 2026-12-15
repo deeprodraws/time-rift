@@ -251,6 +251,7 @@ def mill():
     m.over = [(14, 25), (14, 30), (20, 17)]
     m.stations.append({'id': 'engine', 'at': [25, 15], 'name': 'the engine'})
     m.who('owner', 18, 16); m.who('coalman', 37, 29); m.who('engineer', 29, 15); m.who('child', 6, 16)
+    m.who('foreman', 14, 16)
     m.who('handweaver', 37, 16); m.who('chartist', 28, 23); m.who('doctor', 15, 28); m.who('railman', 27, 29)
     m.put(2, 7, '*'); m.put(41, 28, '*')
     m.west(24); m.east(9)
@@ -282,6 +283,15 @@ MILL_PEOPLE = {
           {'set': ['factory_won'], 'shards': 1, 'note': 'Industry spread from Britain to Belgium, France, Germany and the United States, becoming a general Western process from the 1820s.'}),
         T(['Get the engine fed first. Talk to the owner.'], ['!coal_won']),
         T(['By the 1820s steam locomotives were carrying industry across the land.']),
+    ]),
+    'foreman': NPC('Line Foreman', 'foreman', [
+        T(['One weaver at home makes one cloth at a time. A crew that splits the work does better. Care to try it, with your friends if you have any?'],
+          ['own_met', '!line_played'], True, {'mod': 'game:line'}),
+        T(['See the difference? More cloth, but the same small job all day, and the machine sets the pace. Here, a shard for the crew.'],
+          ['line_played', '!line_won'], True,
+          {'set': ['line_won'], 'shards': 2, 'note': 'In factories each worker did one specialized job at the pace of the machines. Output rose, and work became more repetitive and strictly disciplined.'}),
+        T(['Another shift? The record is waiting to be beaten.'], ['line_won'], False, {'mod': 'game:line'}),
+        T(['Talk to the owner first. No strangers on my line.']),
     ]),
     'child': chat('Mill Child', 'child',
         ['I work here. Machines cost a lot, so owners want cheap hands. Long hours, small pay.',
@@ -945,8 +955,8 @@ def used_sprites(o):
 # flags the mod sets itself (carry counters, "played" after a minigame)
 MOD_FLAGS = {'c17_' + f for f in (
     'never carrying coal coal_done pet pet_done wool wool_done fl fl_done '
-    'crowd_played factory_played alliance_played spot_played lanes_played sort_played').split()}
-GAMES = ('crowd', 'factory', 'alliance', 'spot', 'lanes', 'sort')
+    'crowd_played factory_played alliance_played spot_played lanes_played sort_played line_played').split()}
+GAMES = ('crowd', 'factory', 'alliance', 'spot', 'lanes', 'sort', 'line')
 
 
 def check():

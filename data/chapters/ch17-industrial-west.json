@@ -1491,6 +1491,63 @@
        ]
       },
       {
+       "name": "Line Foreman",
+       "sprite": "c17_foreman",
+       "talk": [
+        {
+         "lines": [
+          "One weaver at home makes one cloth at a time. A crew that splits the work does better. Care to try it, with your friends if you have any?"
+         ],
+         "if": [
+          "c17_own_met",
+          "!c17_line_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:line"
+         }
+        },
+        {
+         "lines": [
+          "See the difference? More cloth, but the same small job all day, and the machine sets the pace. Here, a shard for the crew."
+         ],
+         "if": [
+          "c17_line_played",
+          "!c17_line_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_line_won"
+          ],
+          "shards": 2,
+          "note": "In factories each worker did one specialized job at the pace of the machines. Output rose, and work became more repetitive and strictly disciplined."
+         }
+        },
+        {
+         "lines": [
+          "Another shift? The record is waiting to be beaten."
+         ],
+         "if": [
+          "c17_line_won"
+         ],
+         "do": {
+          "mod": "game:line"
+         }
+        },
+        {
+         "lines": [
+          "Talk to the owner first. No strangers on my line."
+         ]
+        }
+       ],
+       "id": "foreman",
+       "at": [
+        14,
+        16
+       ]
+      },
+      {
        "name": "Mill Child",
        "sprite": "c17_child",
        "talk": [
