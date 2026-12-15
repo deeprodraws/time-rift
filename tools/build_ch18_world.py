@@ -172,7 +172,7 @@ BATAVIA_PEOPLE = {
            "Take this. It fell out of the sky the day you arrived, and the directors would only ask me to tax it."],
           ['java_played', '!java_won'], True,
           {'set': ['java_won'], 'shards': 1, 'note': 'From the mid-1700s European powers built land empires in Asia. One of the first was pieced together by the Dutch on Java, starting from Batavia.'}),
-        T(["A courtier, a soldier and a clerk. Hear all three."], ['agent_met', 'java<3']),
+        T(["A courtier, a soldier and a clerk. Hear all three."], ['agent_met', '!java_played']),
         T(["The English company is doing the same thing in India. Follow the road east and you will see."]),
     ]),
     'envoy': witness("Mataram Courtier", 'c18_envoy', 'envoy', 'java', 'agent_met',
@@ -194,7 +194,7 @@ BATAVIA_PEOPLE = {
         T(["Every few years I paint more of this island in our colors. I can hardly keep up.",
            "Help me set the story straight. What happened first, and what came after?"],
           ['java>=3', '!java_played'], True, {'mod': 'game:java'}),
-        T(["Hear the courtier, the soldier and the clerk first. Then my maps will make sense."], ['agent_met', 'java<3']),
+        T(["Hear the courtier, the soldier and the clerk first. Then my maps will make sense."], ['agent_met', '!java_played']),
         T(["Neatly done. Go and tell the agent what you worked out."], ['java_played', '!java_won']),
         T(["Batavia sits on the northwest coast. Java has more people than any island around it."]),
     ]),
@@ -278,7 +278,7 @@ PLASSEY_PEOPLE = {
            "Bengal and Bihar are ours to run. Here, a keepsake from the field."],
           ['plan_played', '!plan_won'], True,
           {'set': ['plan_won'], 'shards': 1, 'note': 'At Plassey in 1757 fewer than 3,000 British troops and sepoys beat an army of nearly 50,000. The British soon took over the direct rule of the Bengal-Bihar region.'}),
-        T(["A sepoy, my spy and a banker. Hear all three, then come back."], ['clive_met', 'plassey<3']),
+        T(["A sepoy, my spy and a banker. Hear all three, then come back."], ['clive_met', '!plan_played']),
         T(["They will call it a victory of the brave few. Between us, it was paid for in advance."]),
     ]),
     'sepoy': witness("Sepoy", 'c18_sepoy', 'sepoy', 'plassey', 'clive_met',
@@ -482,7 +482,7 @@ DELHI_PEOPLE = {
           ['rising_played', '!rising_won'], True,
           {'set': ['rising_won'], 'shards': 1, 'note': "Within weeks of May 1857 rebel forces had captured Delhi, the Mughal capital, with its blind emperor, and bases and towns across north India."}),
         T(["Talk to the rebel sepoy at the cantonment first. He started all this."], ['!sub_met']),
-        T(["Hear the prince, the weaver and the Sikh soldier. Then come and test yourself."], ['sub_met', 'rising<3']),
+        T(["Hear the prince, the weaver and the Sikh soldier. Then come and test yourself."], ['sub_met', '!rising_played']),
         T(["The British will name this a mutiny. Others will name it a war for independence. I am not sure either name fits."]),
     ]),
     'officer': teller("British Officer", 'c18_officer', 'officer',
@@ -552,7 +552,7 @@ NATAL_PEOPLE = {
            "Take this. It shines like a spear in the morning."],
           ['veld_played', '!veld_won'], True,
           {'set': ['veld_won'], 'shards': 1, 'note': 'Isandlwana showed that well-organized resistance could beat Europeans, but it was a short-lived exception. Zulu losses were two to three times those of the British side.'}),
-        T(["The British soldier, the Boer farmer and the army engineer. Hear all three."], ['zulu_met', 'natal<3']),
+        T(["The British soldier, the Boer farmer and the army engineer. Hear all three."], ['zulu_met', '!veld_played']),
         T(["Shaka built this kingdom in the early 1800s. No African rival could stand against it."]),
     ]),
     'elder': NPC("Zulu Elder", 'c18_elder', [
@@ -966,7 +966,7 @@ CUTSCENES = {
     'intro': [
         {'anim': 'ch18/isandlwana', 'title': 'January 22, 1879', 'sub': 'Isandlwana, South Africa',
          'lines': [
-             {'text': 'At the height of its power, Great Britain loses a battle. More than 20,000 Zulu soldiers overrun a British camp in a couple of hours.'},
+             {'text': 'At the height of its power, Great Britain loses a battle. More than 20,000 Zulu soldiers overrun a British camp within hours.'},
              {'text': 'It shocks the world because it seems impossible. By now a few industrial nations rule most of the globe.'}]},
         {'anim': 'ch18/companies', 'title': 'How did it come to this?', 'sub': 'From trading posts to a global order', 'cut': 'wipe',
          'lines': [
@@ -985,7 +985,7 @@ CUTSCENES = {
         {'anim': 'ch18/order', 'title': 'A European global order', 'sub': 'On the eve of 1914',
          'lines': [
              {'text': 'By the end of the 1800s the industrial powers had colonized most of Asia and Africa. No culture was left untouched.'},
-             {'text': 'But the schools and reforms of the colonizers also raised new leaders, who would one day turn those lessons against colonial rule.'}]},
+             {'text': 'But colonial schools and reforms also raised new leaders who would one day turn those lessons against colonial rule.'}]},
         {'anim': 'ch18/honolulu',
          'lines': [
              {'text': 'The rift closes over Honolulu harbor. The steamships sail on without you.'}]},

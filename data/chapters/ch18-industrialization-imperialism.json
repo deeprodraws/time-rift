@@ -349,7 +349,7 @@
     "sub": "Isandlwana, South Africa",
     "lines": [
      {
-      "text": "At the height of its power, Great Britain loses a battle. More than 20,000 Zulu soldiers overrun a British camp in a couple of hours."
+      "text": "At the height of its power, Great Britain loses a battle. More than 20,000 Zulu soldiers overrun a British camp within hours."
      },
      {
       "text": "It shocks the world because it seems impossible. By now a few industrial nations rule most of the globe."
@@ -409,7 +409,7 @@
       "text": "By the end of the 1800s the industrial powers had colonized most of Asia and Africa. No culture was left untouched."
      },
      {
-      "text": "But the schools and reforms of the colonizers also raised new leaders, who would one day turn those lessons against colonial rule."
+      "text": "But colonial schools and reforms also raised new leaders who would one day turn those lessons against colonial rule."
      }
     ]
    },
@@ -768,7 +768,8 @@
           "A courtier, a soldier and a clerk. Hear all three."
          ],
          "if": [
-          "c18_agent_met"
+          "c18_agent_met",
+          "!c18_java_played"
          ]
         },
         {
@@ -914,7 +915,8 @@
           "Hear the courtier, the soldier and the clerk first. Then my maps will make sense."
          ],
          "if": [
-          "c18_agent_met"
+          "c18_agent_met",
+          "!c18_java_played"
          ]
         },
         {
@@ -1314,7 +1316,8 @@
           "A sepoy, my spy and a banker. Hear all three, then come back."
          ],
          "if": [
-          "c18_clive_met"
+          "c18_clive_met",
+          "!c18_plan_played"
          ]
         },
         {
@@ -2424,7 +2427,8 @@
           "Hear the prince, the weaver and the Sikh soldier. Then come and test yourself."
          ],
          "if": [
-          "c18_sub_met"
+          "c18_sub_met",
+          "!c18_rising_played"
          ]
         },
         {
@@ -2747,7 +2751,8 @@
           "The British soldier, the Boer farmer and the army engineer. Hear all three."
          ],
          "if": [
-          "c18_zulu_met"
+          "c18_zulu_met",
+          "!c18_veld_played"
          ]
         },
         {

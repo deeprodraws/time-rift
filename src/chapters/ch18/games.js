@@ -143,6 +143,17 @@ function backdrop(S, kind) {
           P('#8a5a44', x + tw / 2 - half, y + j, half, 1); P('#5e3c34', x + tw / 2, y + j, half, 1);
         }
         P('#c9973f', x + tw / 2 - 1, y - 3, 2, 5); P('#140c10', x + tw / 2 - 4, y + th - 9, 8, 9);
+        for (let j = 4; j < th; j++) {                        // folds in the canvas and a lit edge
+          const half = Math.min(tw / 2, 6 + j * (tw / 2 - 6) / (th * 0.55));
+          P('#b47c58', x + tw / 2 - half, y + j, 2, 1); P('#6e4636', x + tw / 2 - half * 0.5, y + j, 2, 1);
+          P('#3e2830', x + tw / 2 + half * 0.55, y + j, 2, 1);
+        }
+        P('#140c10', x, y + th - 1, tw, 1, 0.6);
+        for (let j = 0; j < 7; j++) { P('#c8b490', x - j, y + th - 7 + j, 1, 1, 0.7); P('#c8b490', x + tw + j, y + th - 7 + j, 1, 1, 0.7); }
+      }
+      for (const [x, y] of [[108, 96], [262, 18], [330, 116]]) {   // camp fires, well clear of the gold rings
+        E('#ff9a3a', x, y, 15, 9, 0.1); E('#ffb84a', x, y, 8, 5, 0.18);
+        P('#4a2c1e', x - 4, y + 1, 9, 2); P('#ff7a2a', x - 2, y - 2, 5, 3); P('#ffd75e', x - 1, y - 4, 2, 4);
       }
       P('#5a3a26', 6, h / 2 - 8, 20, 14); P('#c9973f', 6, h / 2 - 8, 20, 2); P('#c9973f', 14, h / 2 - 4, 4, 5);
     } else if (kind === 'veld') {
@@ -150,10 +161,21 @@ function backdrop(S, kind) {
         const x = cx * CELL, y = cy * CELL + 3, c = LAND[cy][cx];
         P(noise(cx * 17 + cy) > 0.5 ? '#a8924a' : '#9c8a46', x, y, CELL, CELL);
         for (let i = 0; i < 7; i++) P('#c4ac5c', x + noise(cx * 31 + cy * 7 + i) * 18, y + noise(cx + cy * 53 + i) * 18, 1, 2);
-        if (c === 'M') for (let j = 0; j < 14; j++) { P('#8a6a52', x + 10 - j * 0.65, y + 3 + j, j * 0.65, 1); P('#54403c', x + 10, y + 3 + j, j * 0.65, 1); }
-        P('#000000', x, y, CELL, 1, 0.18); P('#000000', x, y, 1, CELL, 0.18);
+        if (noise(cx * 5 + cy * 29) > 0.62) E('#c8b060', x + 8, y + 9, 9, 4, 0.55);       // sunlit rise
+        if (noise(cx * 13 + cy * 3) > 0.66) E('#6e7038', x + 12, y + 13, 7, 3, 0.45);     // hollow
+        P('#000000', x, y, CELL, 1, 0.1); P('#000000', x, y, 1, CELL, 0.1);
+        if (c === 'M') {
+          E('#000000', x + 13, y + 17, 10, 3, 0.3);
+          for (let j = 0; j < 16; j++) { P('#9a7658', x + 10 - j * 0.6, y + 1 + j, j * 0.6, 1); P('#54403c', x + 10, y + 1 + j, j * 0.6, 1); }
+          for (let j = 0; j < 5; j++) P('#e8d8b0', x + 10 - j * 0.6, y + 1 + j, j * 0.6 + 1, 1);   // pale summit
+          P('#6e5444', x + 6, y + 11, 2, 4); P('#3a2c30', x + 13, y + 10, 2, 5);
+        } else if (c === '.' && noise(cx * 7 + cy * 11) > 0.83) {                          // thorn tree
+          E('#000000', x + 11, y + 15, 7, 2, 0.3); P('#5a3a22', x + 9, y + 9, 2, 6);
+          E('#3e5a2a', x + 10, y + 8, 8, 3); E('#5e7a36', x + 9, y + 7, 6, 2);
+        }
       }
       P('#1d6a72', 0, 0, w, 3); P('#1d6a72', 0, h - 3, w, 3);
+      for (let i = 0; i < 40; i++) { P('#5fb0ac', noise(i + 20) * w, i % 2 ? 1 : h - 2, 6, 1, 0.6); }
     } else {
       grad(0, 0, w, h, ['#14505e', '#1d6a72', '#123e50']);
       for (let i = 0; i < 260; i++) P('#5fb0ac', noise(i) * w, noise(i + 300) * h, 3 + noise(i + 5) * 7, 1, 0.3);
