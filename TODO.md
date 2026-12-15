@@ -47,7 +47,7 @@ Last updated 2026-12-14. A new chat can start from this file: "Read TODO.md in t
 - [ ] Ch4 and ch6 to 10 builders are out of step with their JSON, do not rerun them before fixing that
 
 ## Cutscenes
-- [ ] Cutscenes redone as our own pixel animation for chapters 16 to 22 (src/cutscenes/, kit in src/core/anime.js, check with tools/cine.html). Owner liked them. Still to check: played inside the game, and chapters outside 16 to 22
+- [ ] Cutscenes redone as our own pixel animation for chapters 16 to 22 (src/cutscenes/, kit in src/core/anime.js, check with tools/cine.html). Owner liked them. 16 and 19 to 22 play through inside the game with no errors (2026-12-14). Still to check: chapters outside 16 to 22
 
 ## Questions to answer
 - [ ] After all 30 chapters: how many characters are in the game, and how many PixelLab credits to make a sprite for each
