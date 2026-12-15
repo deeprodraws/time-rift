@@ -13,8 +13,8 @@ Last updated 2026-12-14. A new chat can start from this file: "Read TODO.md in t
 - [ ] 16 robot playtest done 2026-12-14 (start to boss, 3 bugs fixed). Still needs a person to play it
 - [ ] 16: you can enter the boss rift without playing the two Japan games (15 shards needed, 17 reachable first). Decide
 - [ ] 19 rebuilt in its own style, needs playtest (map layouts changed)
-- [ ] 18 rebuilt in its own style, needs playtest
-- [ ] 17 merged locally with its own look, needs playtest
+- [ ] 18 robot playtest done 2026-12-14 (start to finish). Needs a person
+- [ ] 17 robot playtest done 2026-12-14 (start to finish). Needs a person
 - [ ] 20 rebuilt in its own style, needs playtest
 - [ ] 21 rebuilt in its own style, needs playtest (map layouts changed)
 - [ ] 22 merged locally with its own look, needs playtest
