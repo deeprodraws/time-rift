@@ -20,6 +20,7 @@
 // launch.js imports this file (world.module) and calls boot. WorldScene calls
 // create, enterArea, update and act (an "act" is {mod: "..."} in the data).
 
+export { overseer as arena } from './overseer.js';
 import { skipButton } from '../../core/testmode.js';
 import { paintArt, gameBackdrop, paintGround } from './art.js';
 import { dressPanel } from '../ch4/gamepanel.js';

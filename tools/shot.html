@@ -8,6 +8,7 @@
        ...&x=200&y=140                                       move the hero (map pixels)
        ...&boss=1                                            the boss fight
        ...&boss=1&phase=2                                    the boss fight, from that phase
+       ...&run=<js>                                          run js (s = the scene) before the shot
      Errors and state are printed in the bar at the top. -->
 <meta charset="utf-8"><title>shot</title>
 <style>html,body{margin:0;background:#111;color:#ddd;font:12px monospace;height:100%;overflow:hidden}
@@ -64,10 +65,11 @@ const bar = s => document.getElementById('bar').textContent = s;
     if (s.state && q.get('x')) { s.px = +q.get('x'); s.py = +q.get('y'); await sleep(500); }
     const code = (s.code && s.code.act) ? s.code : (s.mod && s.mod.action) ? { act: (sc, a) => sc.mod.action(a, {}) } : null;
     if (q.get('act') && code && code.act) { code.act(s, q.get('act')); w.__acted = 1; await sleep(1500); }
+    if (q.get('run')) { try { w.__out = await (new w.Function('s', 'sleep', 'return (async () => {' + q.get('run') + '})()'))(s, sleep); } catch (e) { errs.push('RUN ' + e.message); } }
     await sleep(+q.get('wait') || 600);
     for (let i = 0; i < 24 && g.scene.getScenes(true).some(x => x.dialog && x.dialog.active); i++) await tap();
     g.scene.getScenes(true).forEach(x => x.cameras && x.cameras.main && x.cameras.main.resetFX()); await sleep(300);
-    bar(`${key} area=${s.state ? s.state.area : '-'} goal=${s.goal ? s.goal() : '-'} | acted=${!!w.__acted} game=${!!(s.c17 && s.c17.game)} | errs ${JSON.stringify(errs)}`);
+    bar(`${w.__out === undefined ? '' : 'out=' + JSON.stringify(w.__out) + ' '}${key} area=${s.state ? s.state.area : '-'} goal=${s.goal ? s.goal() : '-'} | acted=${!!w.__acted} game=${!!(s.c17 && s.c17.game)} | errs ${JSON.stringify(errs)}`);
   } catch (e) { bar('SHOT FAILED: ' + e.message + ' | errs ' + JSON.stringify(errs)); }
   document.title = 'READY';
 })();
