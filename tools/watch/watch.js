@@ -7,7 +7,7 @@ import BootScene from '../../src/scenes/BootScene.js';
 import ArenaScene from '../../src/fight/arena.js';
 import { calcZoom, installScaling, fitCamera } from '../../src/core/pixel.js';
 import { W, H } from '../../src/config.js';
-import { install, newFight } from './bots.js';
+import { install, newFight, pick, FIGHTS } from './bots.js';
 
 const cap = document.getElementById('cap');
 install(ArenaScene, t => { if (cap.textContent !== t) cap.textContent = t; });
@@ -35,3 +35,16 @@ const game = new Phaser.Game({
 });
 installScaling(game);
 window.timeRift = game;
+
+// A button per boss, so you can jump straight to any fight.
+const picks = document.getElementById('picks');
+FIGHTS.forEach((f, i) => {
+  const b = document.createElement('button');
+  b.textContent = 'Ch ' + f.id.slice(2) + ': ' + f.script.name.replace(/^The /, '');
+  b.onclick = () => {
+    pick(i);
+    const a = game.scene.getScene('Arena');
+    if (a && a.sys.isActive()) a.scene.start('Menu'); else game.scene.start('Menu');
+  };
+  picks.appendChild(b);
+});

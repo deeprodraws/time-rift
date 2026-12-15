@@ -10,6 +10,9 @@ import { clamp, dist, inReach, danger, drive, shootFrom } from './kit.js';
 import { FIGHT as ch20 } from './fights/ch20.js';
 import { FIGHT as ch23 } from './fights/ch23.js';
 import { FIGHT as ch29 } from './fights/ch29.js';
+import { FIGHT as ch22 } from './fights/ch22.js';
+import { FIGHT as ch27 } from './fights/ch27.js';
+import { FIGHT as ch28 } from './fights/ch28.js';
 
 let say = () => {};
 
@@ -34,7 +37,7 @@ export const FIGHTS = [
     },
     won: 'The furnace goes dark. Next: chapter 20.'
   },
-  ch20, ch23, ch29
+  ch20, ch22, ch23, ch27, ch28, ch29
 ].filter(Boolean);
 // ONLY=ch20 (env, in node) runs just that fight
 const only = typeof process !== 'undefined' && process.env && process.env.ONLY;
@@ -205,6 +208,8 @@ export function newFight() {
   return { mode: 'firebase', room, players, localPlayerId: 'me', chapter: { title: F.intro, code: { arena: F.script } } };
 }
 export const current = () => ({ F, friend, db, fightNo });
+// The watch page's boss buttons: the next fight to start is this one.
+export function pick(i) { fightNo = Math.max(0, Math.min(FIGHTS.length - 1, i)); }
 
 export function install(ArenaScene, caption) {
 say = caption;
