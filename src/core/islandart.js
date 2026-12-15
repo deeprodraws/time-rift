@@ -294,7 +294,7 @@ export function paintIsland(scene, def) {
       }
     }
     // The legs block, the mouth is where you step in.
-    blocks.push([p.x - 1, b.base - 10, 9, 12], [p.x + b.w - 8, b.base - 10, 9, 12]);
+    blocks.push([p.x - 1, b.base - 10, 7, 12], [p.x + b.w - 6, b.base - 10, 7, 12]);
   }
   // Stone lanterns from the tile map glow too.
   rows.forEach((row, ty) => [...row].forEach((ch, tx) => { if (ch === 'L') lights.push({ x: tx * TILE + 8, y: ty * TILE + 4, r: 30, col: [255, 170, 90], a: 0.9 }); }));

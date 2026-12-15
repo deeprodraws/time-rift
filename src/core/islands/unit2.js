@@ -115,7 +115,7 @@ export default function unit2() {
     weather: 'leaves',
     smoke: [[528, 92]],
     people: [
-      { name: 'Caravan Trader', sprite: 'vizier', x: 240, y: 200, wander: 1, talks: [
+      { name: 'Caravan Trader', sprite: 'vizier', x: 196, y: 206, wander: 1, talks: [
         ['The Abbasids were the caliphs who ruled from Baghdad. Good roads meant good business.',
           'Then the Seljuk Turks took over in Baghdad in 1055. Sultans come and go.'],
         ['Read Ibn Khaldun. He saw dynasties fade in about three generations.']
@@ -130,7 +130,7 @@ export default function unit2() {
           'A daimyo is a regional lord with an army of his own.'],
         ['Bushido is our code: loyalty, honor and courage.']
       ] },
-      { name: 'Townswoman', sprite: 'townswoman', x: 116, y: 262, wander: 1, talks: [
+      { name: 'Townswoman', sprite: 'townswoman', x: 170, y: 262, wander: 1, talks: [
         ['Serfs are bound to work for a landowner who protects them.',
           'In 1215 the Magna Carta made English kings ask nobles before new taxes.'],
         ['Moscow grew rich collecting tribute for the Mongols.']

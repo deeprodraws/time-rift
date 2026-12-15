@@ -37,7 +37,7 @@ const WEATHER = {
   rain: { n: 70, w: 1, h: 4, vx: -28, vy: 150, sway: 0, alpha: 0.45, colors: [0x9fc4ff] },
   ash: { n: 46, w: 1, h: 1, vx: 6, vy: 9, sway: 5, alpha: 0.7, colors: [0xb0aeb8, 0x76727e] }
 };
-const shortTitle = m => (m.title || '').replace(/^Chapter \d+:\s*/, '').replace(/:.*$/, '');
+const shortTitle = m => (m.title || '').replace(/^(Unit \d+):.*$/, '$1 Boss').replace(/^Chapter \d+:\s*/, '').replace(/:.*$/, '');
 
 class IslandScene extends Phaser.Scene {
   constructor(key) { super(key); }
@@ -188,7 +188,7 @@ class IslandScene extends Phaser.Scene {
     this.keys = this.input.keyboard.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT');
     this.input.keyboard.on('keydown-SPACE', () => this.interact());
     this.input.keyboard.on('keydown-ENTER', () => this.interact());
-    this.input.keyboard.on('keydown-ESC', () => this.toggleMenu());
+    this.input.keyboard.on('keydown-ESC', () => (this.overlay && !this.overlay.isMenu ? this.closeOverlay() : this.toggleMenu()));
     this.time.addEvent({ delay: 650, loop: true, callback: () => { this.wf = !this.wf; this.ground.setTexture(this.wf ? T + '_b' : T); } });
     this.time.addEvent({ delay: 140, loop: true, callback: () => this.spin() });
 
@@ -365,7 +365,7 @@ class IslandScene extends Phaser.Scene {
     const root = this.add.container(0, 0).setDepth(400);
     root.add(this.add.rectangle(0, 0, W, H, 0x000000, 0.6).setOrigin(0).setInteractive());
     root.add(this.add.rectangle(60, 40, W - 120, H - 80, 0x120e1c).setOrigin(0).setStrokeStyle(2, color));
-    root.add(txt(this, W / 2, 58, title, { title: true, size: 8, ox: 0.5, oy: 0.5, color: '#ffd75e', wrap: W - 140, align: 'center' }));
+    root.add(txt(this, W / 2, 58, title, { title: true, size: 8, ox: 0.5, oy: 0.5, color: '#ffd75e', wrap: W - 140, align: 'center', spacing: 3 }));
     this.overlay = root;
     return root;
   }

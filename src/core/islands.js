@@ -185,7 +185,7 @@ const HUB_PEOPLE = [
     ['I am Baki, the sultan of poets. The real sultan was busy, so they gave me the title.'],
     ['The moon over the rift is brighter than the moon over Istanbul. Do not tell Istanbul.']
   ] },
-  { name: 'Ayla', sprite: 'townswoman', x: 498, y: 156, wander: 2, talks: [
+  { name: 'Ayla', sprite: 'townswoman', x: 484, y: 228, wander: 2, talks: [
     ['I came through a gate to sell figs. There is nobody here to buy figs.'],
     ['Every night the palms and the cherry trees argue about whose island this is. The cat wins.']
   ] },
