@@ -350,7 +350,7 @@ export default class MenuScene extends Phaser.Scene {
         mode.label.setText(label());
       });
       this.page.add(mode);
-      this.page.add(button(this, 84, H - 22, 232, 18, 'Host a multiplayer room (boss only)', () => this.scene.start('Lobby', { role: 'host', meta }), { stroke: 0x7df0ff, color: '#7df0ff' }));
+      this.page.add(button(this, 84, H - 22, 232, 18, 'Host a multiplayer room', () => this.scene.start('Lobby', { role: 'host', meta }), { stroke: 0x7df0ff, color: '#7df0ff' }));
     });
   }
 

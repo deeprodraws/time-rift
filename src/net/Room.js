@@ -1,14 +1,16 @@
 // A multiplayer room in Firebase Realtime Database.
 //
-//   /rooms/{CODE}/meta      { hostId, chapterId, chapterTitle, status: 'lobby'|'fighting', roster }
+//   /rooms/{CODE}/meta      { hostId, chapterId, chapterTitle, status: 'lobby'|'world'|'fighting', roster }
 //   /rooms/{CODE}/players   { [uid]: { name, cls, joinedAt } }
 //   /rooms/{CODE}/actions   queue of player actions (clients push, host reads and deletes)
 //   /rooms/{CODE}/state     the host's fight state
 //   /rooms/{CODE}/events    the host's fight events, in order
+//   /rooms/{CODE}/players/{uid}/pos, /gate  the open world together (see ./WorldPeers.js)
 //
 // The matching security rules are in /firebase-rules.json.
 //
-// Events: 'change' (meta or players changed), 'start' (host began the fight), 'closed' (host left).
+// Events: 'change' (meta or players changed), 'explore' (host opened the world),
+// 'start' (the fight began), 'closed' (host left).
 
 import { Emitter } from '../core/util.js';
 import { CLASS_ORDER, BOT_NAMES } from '../config.js';
@@ -64,7 +66,7 @@ export class Room extends Emitter {
     room.meta = data.meta;
     room.players = players;
     if (!players[fb.uid]) {
-      if (data.meta.status !== 'lobby') throw new Error('That fight has already started');
+      if (data.meta.status === 'fighting') throw new Error('That fight has already started');
       if (Object.keys(players).length >= MAX_PLAYERS) throw new Error('That room is full');
     }
     const taken = Object.values(players).map(p => p.cls);
@@ -90,6 +92,7 @@ export class Room extends Emitter {
       seenMeta = true;
       this.meta = meta;
       this.emit('change');
+      if (meta.status === 'world') this.emit('explore');
       if (meta.status === 'fighting') this.emit('start');
     }));
     this.unsubs.push(api.onValue(this.ref('players'), snap => {
@@ -120,9 +123,13 @@ export class Room extends Emitter {
   // Host only.
   async start() {
     const { api } = this.fb;
-    await Promise.all(['actions', 'events', 'state'].map(k => api.remove(this.ref(k))));
+    const gates = Object.keys(this.players).map(uid => 'players/' + uid + '/gate');
+    await Promise.all(['actions', 'events', 'state', ...gates].map(k => api.remove(this.ref(k))));
     await api.update(this.ref('meta'), { status: 'fighting', roster: JSON.stringify(this.buildRoster()) });
   }
+
+  // Host only: everyone walks the chapter world together first.
+  explore() { return this.fb.api.update(this.ref('meta'), { status: 'world' }); }
 
   leave() {
     const { api } = this.fb;

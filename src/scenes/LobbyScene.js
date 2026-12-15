@@ -1,5 +1,6 @@
 // Multiplayer lobby: type a name, then either create a room (host) or enter a
-// room code (join). Everyone picks a class; the host starts the fight.
+// room code (join). Everyone picks a class. The host either opens the chapter
+// world (everyone explores together, then fights the boss) or skips to the boss.
 //
 // Started with { role: 'host', meta } or { role: 'join' }.
 
@@ -9,6 +10,7 @@ import { txt, button } from '../core/ui.js';
 import { sfx } from '../core/sfx.js';
 import { music } from '../core/music.js';
 import { loadChapter } from '../data/chapters.js';
+import { startChapter } from '../core/launch.js';
 import { Room, MAX_PLAYERS } from '../net/Room.js';
 
 const NAME_KEY = 'timeRiftName';
@@ -153,6 +155,10 @@ export default class LobbyScene extends Phaser.Scene {
     room.on('change', () => { if (this.stage === 'room') this.drawRoom(); });
     room.on('closed', () => { this.room = null; sfx.play('exit'); this.scene.start('Menu'); });
     room.on('start', () => this.begin());
+    // Already in the room when the host opens the world: go in automatically.
+    // Someone who joins later presses JOIN THE GROUP instead.
+    this.sawLobby = room.meta && room.meta.status === 'lobby';
+    room.on('explore', () => { if (this.sawLobby) this.beginWorld(); });
     this.stage = 'room';
     this.say('');
     this.drawRoom();
@@ -197,7 +203,10 @@ export default class LobbyScene extends Phaser.Scene {
 
     add(button(this, 8, H - 46, 60, 18, 'Leave', () => this.scene.start('Menu')));
     if (room.isHost) {
-      add(button(this, W / 2 - 90, H - 50, 180, 24, 'START THE FIGHT', () => this.hostStart(), { fill: 0x1f6b3a, hover: 0x2f8f52, sound: null }));
+      add(button(this, W / 2 - 110, H - 50, 150, 24, 'EXPLORE TOGETHER', () => this.hostExplore(), { fill: 0x1f6b3a, hover: 0x2f8f52, sound: null }));
+      add(button(this, W / 2 + 48, H - 48, 110, 20, 'Skip to boss', () => this.hostStart(), { sound: null }));
+    } else if (room.meta.status === 'world') {
+      add(button(this, W / 2 - 90, H - 50, 180, 24, 'JOIN THE GROUP', () => this.beginWorld(), { fill: 0x1f6b3a, hover: 0x2f8f52, sound: null }));
     } else {
       add(txt(this, W / 2, H - 38, 'Waiting for the host to start...', { ox: 0.5, oy: 0.5, color: '#c9b8ff' }));
     }
@@ -208,6 +217,41 @@ export default class LobbyScene extends Phaser.Scene {
     this.busy = true;
     this.say('Opening the rift...', '#c9b8ff');
     try { await this.room.start(); } catch (err) { this.busy = false; this.say(this.explain(err)); }
+  }
+
+  async hostExplore() {
+    if (this.busy) return;
+    this.busy = true;
+    this.say('Opening the world...', '#c9b8ff');
+    try {
+      const chapter = await loadChapter(this.chapterMeta());
+      // A chapter with no world to explore goes straight to the boss.
+      await (chapter.world ? this.room.explore() : this.room.start());
+    } catch (err) { this.busy = false; this.say(this.explain(err)); }
+  }
+
+  chapterMeta() {
+    const index = this.cache.json.get('chapterIndex');
+    const meta = (index.chapters || []).find(c => c.id === this.room.meta.chapterId);
+    if (!meta) throw new Error('This device does not have chapter ' + this.room.meta.chapterId);
+    return meta;
+  }
+
+  // Runs on every device when the host opens the world (and for late joiners).
+  async beginWorld() {
+    if (this.starting) return;
+    this.starting = true;
+    sfx.play('portalOpen');
+    this.say('Entering the world...', '#c9b8ff');
+    const room = this.room;
+    try {
+      const me = room.players[room.uid];
+      room.removeAllListeners();   // the world listens from here on
+      await startChapter(this, this.chapterMeta(), me ? me.cls : 'knight', { room });
+    } catch (err) {
+      this.starting = false;
+      this.say(this.explain(err));
+    }
   }
 
   // Runs on every device when the host starts.
