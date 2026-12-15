@@ -486,6 +486,7 @@ class IslandScene extends Phaser.Scene {
     const list = this.chapters.filter(m => unitOf(m) === u.n);
     const root = this.panel(`UNIT ${u.n}: ${u.name.replace('\n', ' ').toUpperCase()}`, pt.p.tint);
     root.add(txt(this, W / 2, 76, 'Pick a chapter', { ox: 0.5, oy: 0.5, color: '#c9b8ff' }));
+    const step = list.length > 4 ? 20 : 25, hh = list.length > 4 ? 18 : 21;
     list.forEach((m, i) => {
       const n = chapNo(m), name = shortTitle(m);
       const full = n < 99 ? `${n}. ${name}` : (m.title || name);
