@@ -44,7 +44,7 @@ Only the merge owner fixes conflicts in these. Everyone else leaves them alone o
 | Art kit and style guide | open | `art-kit` (93efa1b) | Pushed, not merged | D decides whether to merge |
 | Boss rework (unique mechanics, several phases) | open | none yet | Parked until all chapters are merged | Agree a design with D first. Ideas in docs/boss-fights.md |
 | Per-location mood references | open | none | Parked | D saves reference images first |
-| Redraw cutscene people and scenes, chapters 1 to 4 | Code-3 | `cutscenes-1-4` (not on GitHub yet) | In progress. All shots drawn, game play-through left | Finish the play-through, then push the branch once the newer local `all-chapters` commits are on GitHub, because it builds on them. Merge owner: `src/cutscenes/index.js` needs the ch2, ch3 and ch4 lines |
+| Redraw cutscene people and scenes, chapters 1 to 4 | Code-3 | `cutscenes-1-4` (2d5d219) | Done, pushed, not merged. All 18 shots play start to finish in the game on this branch, and chapters 16 to 22 still play | Merge owner: merge it, then in `src/cutscenes/index.js` import `ch1.js` to `ch4.js` and add ch1, ch2, ch3, ch4 to `SETS` (until then the old flat scenes show). The shared `all-chapters` folder on D's PC holds the same files uncommitted plus other sessions' edits, so do not throw those away |
 | Fix chapter 22 title overflow and door markers off the drawn doors | Duet | `fix-title-doors` | Done, pushed (e279731), not browser-tested | Code-1 to merge (touches HubScene.js, a shared file) |
 
 ## Done and already in `all-chapters`
