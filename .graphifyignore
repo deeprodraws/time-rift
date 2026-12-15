@@ -1,0 +1,4 @@
+vendor/
+assets/
+tools/watch/vendor/
+*.min.js
