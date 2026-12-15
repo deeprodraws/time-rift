@@ -33,6 +33,29 @@ const TRACKS = {
     ]
   },
 
+  // The Lost Hour (tavern): a warm, bouncy folk tune in G major, like a lute by the fire.
+  tavern: {
+    bpm: 96, spb: 3, loop: true,
+    voices: [
+      { wave: 'triangle', vol: 0.18, len: 1.8, notes:
+        'G4 - B4 D5 - B4  C5 - E5 D5 - B4  A4 - B4 C5 - A4  B4 - G4 D4 - - ' +
+        'G4 - B4 D5 - G5  E5 - D5 C5 - B4  A4 - C5 B4 - A4  G4 - - - - - ' +
+        'B4 - D5 G5 - D5  E5 - G5 D5 - B4  C5 - B4 A4 - G4  F#4 - A4 D5 - - ' +
+        'G5 - F#5 E5 - D5  C5 - E5 D5 - B4  A4 - B4 C5 - F#4  G4 - - - - -' },
+      { wave: 'square', vol: 0.05, len: 0.9, notes:
+        '- - D4 - - D4  - - E4 - - E4  - - C4 - - C4  - - D4 - - D4 ' +
+        '- - D4 - - D4  - - E4 - - E4  - - C4 - - D4  - - B3 - - B3 ' +
+        '- - D4 - - D4  - - E4 - - E4  - - C4 - - C4  - - D4 - - D4 ' +
+        '- - B4 - - B4  - - G4 - - G4  - - D4 - - C4  - - B3 - - -' },
+      { wave: 'sine', vol: 0.22, len: 2.6, notes:
+        'G2 - - D3 - -  C3 - - G2 - -  A2 - - D3 - -  G2 - - D2 - - ' +
+        'G2 - - D3 - -  C3 - - G2 - -  D3 - - D2 - -  G2 - - D2 - - ' +
+        'G2 - - D3 - -  C3 - - G2 - -  A2 - - E2 - -  D2 - - A2 - - ' +
+        'E2 - - B2 - -  C3 - - G2 - -  D3 - - D2 - -  G2 - - - - -' }
+    ],
+    drums: { kick: 'x-----x-----', hat: '---x-----x--' }
+  },
+
   // Overworld: a calm walking tune in the same family of scales (A B C E F).
   world: {
     bpm: 100, spb: 2, loop: true,

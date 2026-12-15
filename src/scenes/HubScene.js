@@ -20,6 +20,7 @@ import { clamp, rand, pick } from '../core/util.js';
 import { loadChapter } from '../data/chapters.js';
 import { startChapter } from '../core/launch.js';
 import { HUB_ROWS, PORTALS, SPAWN, SKY_PAD, portalBox, onIsland, paintHub, bakeLight, makeHubCritters } from '../core/hubart.js';
+import { TAV_DOOR, paintTavernEntrance } from '../core/tavernart.js';
 
 const SPEED = 78;
 const Z = 1.25;
@@ -95,6 +96,7 @@ export default class HubScene extends Phaser.Scene {
     makeHubCritters(this);
     if (!art || !this.textures.exists('hub_light')) {
       art = paintHub(this);
+      paintTavernEntrance(this, art);   // the tavern door in the clock tower (The Lost Hour)
       bakeLight(this, art.width, art.height, art.lights);
     }
     this.mapW = art.width; this.mapH = art.height;
@@ -183,8 +185,10 @@ export default class HubScene extends Phaser.Scene {
 
     // You: in front of the portal you came back from, or by the mosaic.
     const back = this.portals.find(pt => pt.id === this.data0.from);
-    this.px = back ? back.cx : SPAWN.x;
-    this.py = back ? back.base + 22 : SPAWN.y;
+    const fromTavern = this.data0.from === 'tavern';
+    this.px = back ? back.cx : fromTavern ? TAV_DOOR.x : SPAWN.x;
+    this.py = back ? back.base + 22 : fromTavern ? TAV_DOOR.y + 14 : SPAWN.y;
+    this.tavArmed = !fromTavern;
     this.portals.forEach(pt => { pt.armed = pt !== back; });
     this.walkT = 0;
     this.faceUp = false;
@@ -450,8 +454,9 @@ export default class HubScene extends Phaser.Scene {
     const npc = this.npcs.find(n => this.near(n, 24));
     const sign = !npc && this.signs.find(s => this.near(s, 20));
     const gate = this.portals.find(pt => Math.abs(this.px - pt.cx) < 30 && this.py > pt.base - 10 && this.py < pt.base + 40);
+    const tav = !npc && !sign && Math.hypot(this.px - TAV_DOOR.x, this.py - TAV_DOOR.y) < 40;
     this.hint.setText(npc ? `SPACE: talk to ${npc.def.name}` : sign ? `SPACE: read the ${sign.name.toLowerCase()}`
-      : gate ? (gate.meta ? `${GATE_COLOR[gate.id]} gate: ${gate.meta.title}` : 'The sealed gate') : 'Explore the island, or step into a portal');
+      : tav ? 'The Lost Hour: walk into the clock tower door' : gate ? (gate.meta ? `${GATE_COLOR[gate.id]} gate: ${gate.meta.title}` : 'The sealed gate') : 'Explore the island, or step into a portal');
     this.moveCamera();
   }
 
@@ -489,5 +494,18 @@ export default class HubScene extends Phaser.Scene {
       if (inside && pt.armed && !this.busy()) { pt.armed = false; this.enterPortal(pt); }
       if (!inside && Math.hypot(this.px - pt.cx, this.py - pt.base) > 18) pt.armed = true;
     }
+
+    // Walk up to the tavern door to go in.
+    const atDoor = Math.abs(this.px - TAV_DOOR.x) < 8 && this.py < TAV_DOOR.y + 8;
+    if (atDoor && this.tavArmed && !this.busy()) { this.tavArmed = false; this.enterTavern(); }
+    if (!atDoor && Math.hypot(this.px - TAV_DOOR.x, this.py - TAV_DOOR.y) > 16) this.tavArmed = true;
+  }
+
+  enterTavern() {
+    this.leaving = true;
+    sfx.play('select');
+    const cam = this.cameras.main;
+    cam.fadeOut(450, 20, 10, 5);
+    cam.once('camerafadeoutcomplete', () => this.scene.start('Tavern', { cls: this.cls }));
   }
 }
