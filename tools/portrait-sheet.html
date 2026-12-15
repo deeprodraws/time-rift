@@ -6,7 +6,8 @@
 <script type="module">
 const q = new URLSearchParams(location.search);
 const { paint, SIZE } = await import('/src/portraits/rig.js');
-const { CAST16 } = await import('/src/portraits/cast16.js');
+const id = q.get('chapter');
+const CAST16 = id ? (await import(`/src/portraits/cast/${id}.js`)).default : (await import('/src/portraits/cast16.js')).CAST16;
 const out = document.getElementById('v').getContext('2d');
 out.imageSmoothingEnabled = false;
 const moods = (q.get('moods') || 'neutral').split(',');
@@ -16,6 +17,7 @@ cells.forEach(([n, m], i) => {
   const x = (i % 6) * 265, y = Math.floor(i / 6) * 196;
   const cv = document.createElement('canvas'); cv.width = cv.height = SIZE;
   paint(cv.getContext('2d', { willReadFrequently: true }), CAST16[n], m);
+  out.strokeStyle = '#8f7fd0'; out.strokeRect(x + 2.5, y + 1.5, 260, 193);   // one box per face, so a name cannot be read with the face above it
   out.drawImage(cv, x + 44, y + 18, SIZE * 2, SIZE * 2);
   out.fillStyle = '#ffd75e'; out.font = '13px monospace'; out.fillText(n + (moods.length > 1 ? ' ' + m : ''), x + 6, y + 13);
 });

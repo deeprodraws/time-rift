@@ -44,10 +44,10 @@ const FACE = {
 };
 
 // Brushes that turn with the head (H) or lift with the shoulders (S).
-function brushes(c, f) {
+function brushes(c, f, k = 1) {   // k < 1: a child
   const a = f.tilt * Math.PI / 180, cos = Math.cos(a), sin = Math.sin(a);
-  const H = ([x, y]) => [44 + (x - 44) * cos - (y - 64) * sin + f.dx, 64 + (x - 44) * sin + (y - 64) * cos + f.dy];
-  const S = ([x, y]) => [x, y - (y < 84 ? f.up : 0)];
+  const H = ([x, y]) => [44 + ((x - 44) * cos - (y - 64) * sin) * k + f.dx, 64 + (1 - k) * 36 + ((x - 44) * sin + (y - 64) * cos) * k + f.dy];
+  const S = ([x, y]) => [44 + (x - 44) * k, 92 + (y - (y < 84 ? f.up : 0) - 92) * k];
   const set = (ctx, map) => ({
     P: (col, pts) => poly(ctx, col, pts.map(map)),
     B: (col, pts) => poly(ctx, col, curve(pts, true).map(map)),
@@ -61,9 +61,11 @@ function brushes(c, f) {
 // spec: { skin, jaw, nose, hair: ramp, brow, eyeW, female, old, beard,
 //         back(b), body(b), hat(b), item(b, head) }
 export function paint(c, spec, mood = 'neutral') {
-  const f = FACE[mood], k = brushes(c, f), H = k.head;
+  const f = FACE[mood], k = brushes(c, f, spec.child ? 0.84 : 1), H = k.head;
   const skin = SKINS[spec.skin], hair = spec.hair || ['#1c1020', '#34202c', '#5c4048', '#8c7070'];
-  const jaw = JAWS[spec.jaw || 'round'];
+  let jaw = JAWS[spec.jaw || 'round'];
+  // A bald head needs its own crown: the jaw shapes stop flat where hair would start.
+  if (spec.bald) jaw = [jaw[0], [jaw[0][0] + 3, 19], [35, 12], [45, 10], [56, 12], [jaw[2][0] - 2, 19], ...jaw.slice(2)].filter(p => p !== jaw[1]);
 
   if (spec.back) spec.back(H, hair);
   spec.body(k.body);
@@ -83,7 +85,7 @@ export function paint(c, spec, mood = 'neutral') {
   F.B(skin[3], jaw);
   fc.globalCompositeOperation = 'source-atop';
   F.B(skin[2], [[18, 20], [32, 24], [30, 40], [33, 48], [31, 54], [38, 64], [42, 72], [18, 72]]);   // turned away side
-  F.B(skin[2], [[22, 18], [44, 20], [68, 26], [68, 32], [46, 31], [22, 34]]);                     // under hat or hair
+  F.B(skin[2], spec.bald ? [[24, 8], [34, 11], [27, 22], [28, 36], [22, 36]] : [[22, 18], [44, 20], [68, 26], [68, 32], [46, 31], [22, 34]]);   // under hat or hair
   F.B(skin[4], [[51, 43], [60, 42], [60, 49], [53, 50]]);                                         // cheekbone
   if (mood === 'happy' || mood === 'angry' || spec.female) {
     const flush = mood === 'angry' ? '#c4503c' : '#d8685c';

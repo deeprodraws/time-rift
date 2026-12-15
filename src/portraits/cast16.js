@@ -295,3 +295,6 @@ export const CAST16 = {
     item: B => { B.B('#8c1c20', [[66, 74], [88, 74], [84, 86], [77, 89], [70, 86]]); B.L('#2a1224', [[67, 74], [87, 74]], 3); B.L(GOLD, [[70, 79], [77, 82], [84, 79]]); }
   }
 };
+
+// Shared by the other chapters' faces (cast/*.js).
+export { BLACK, BROWN, GREY, GINGER, FAIR, GOLD, tunic, wrapRobe, plain, doublet, armour, drape, kamishimo, habit, turban, cap, hairCap, short, shaggy, topknot, chonmage, bun, tonsure, sleek };

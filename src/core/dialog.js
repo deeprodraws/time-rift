@@ -3,13 +3,14 @@
 
 import { W, H } from '../config.js';
 import { txt } from './ui.js';
-import { portraitKey, SIZE } from '../portraits/index.js';
+import { portraitKey, loadFaces, SIZE } from '../portraits/index.js';
 
 const CHARS_PER_MS = 0.05;
 
 export class DialogBox {
   constructor(scene, o = {}) {
     this.scene = scene;
+    loadFaces(scene.cfg?.chapter?.id);
     this.y = o.y ?? H - 74;
     this.h = o.h ?? 66;
     this.active = false;
