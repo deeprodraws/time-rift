@@ -35,4 +35,25 @@ Complexity in each spec assumes the arena co-op layer and the shared kits above 
 
 | Ch | Boss | Signature mechanic | History type | Complexity |
 |---|---|---|---|---|
-| (filled in when all 15 specs exist) | | | | |
+| 16 | The Iron Admiral | Too few hands: his crew guards one side, hit the other | Exploit | Low (built solo) |
+| 17 | The Iron Overseer | Stop it together: hold all five levers at once | Understand | Low (built solo) |
+| 18 | The Iron Leviathan | Read the invention: each weapon form needs its own counter | Recognize | Medium |
+| 19 | The Iron Caudillo | Fork in the Republic: two team votes rebuild the fight | Choose | Medium |
+| 20 | The Marble Warship | Provoke the Backlash: fill the cracks, dodge the ring, hit the bare hull | Understand | Low |
+| 21 | The Twin Engines | Two bosses, two opposite weaknesses | Understand | Medium |
+| 22 | The Endless Stalemate | Moving cover: advance behind a slow tank | Understand | Medium |
+| 23 | The Architect of Order | Build to reverse a spiral, walls only stall it | Choose | Low |
+| 24 | The Axis of Aggression | Overextension: the further it pushes, the thinner its supply line | Exploit | Medium |
+| 25 | The Yellow Dragon | Smog: pushing it away hurts teammates, only agreement clears it | Recognize | Medium |
+| 26 | The Iron Warden | The Arms Race: every upgrade you take, it matches and drains itself | Understand | Medium |
+| 27 | The Iron General | The Price Pendulum: armor on in Boom, off in Crisis | Exploit | Medium |
+| 28 | The Border Drawer | Hardening Borders: break the anchors before the line sets | Recognize | Medium |
+| 29 | The Dividing Line | Alternate Days: it fires only on odd days | Exploit | Low |
+| 30 | The Rift Storm | The Lid Comes Off: split it, then stop the fragments growing | Understand | High |
+
+Before any of these: the arena co-op layer (1 to 4 players in the action arena) and the shared kits. High, built once.
+
+Notes for review:
+- Understand is used most (6 of 15, three in a row at 20 to 22). Easy to rebalance if D wants.
+- Ch25's finale lights three stones at once, which is close to ch17's "hold all levers at once". Its signature (smog pushed onto teammates) is different.
+- Ch16 and ch17 data files still name the old question bosses (The Iron Carrack, The Iron Dreadnought).
