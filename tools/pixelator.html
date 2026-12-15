@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Pixelator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  Pixelator: turns a video into pixel art. One file, no install, nothing is uploaded.
+  Double click it, drop a video in, move the sliders, download the GIF or the sprite sheet.
+-->
+<style>
+  :root { --bg: #14101f; --panel: #1e1830; --line: #3a2f5a; --ink: #f3ecdc; --dim: #a99fc8; --gold: #ffd75e; --good: #8ade6a; }
+  * { box-sizing: border-box }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.4 system-ui, sans-serif; min-height: 100vh }
+  header { padding: 18px 24px 6px; display: flex; align-items: baseline; gap: 14px }
+  h1 { margin: 0; font-size: 22px; letter-spacing: .5px; color: var(--gold) }
+  header span { color: var(--dim) }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 18px; padding: 12px 24px 28px }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr } }
+  #stage { background: #0b0813; border: 2px solid var(--line); border-radius: 8px; aspect-ratio: 16 / 9; position: relative; overflow: hidden; display: grid; place-items: center }
+  #view { width: 100%; height: 100%; image-rendering: pixelated; object-fit: contain; display: none }
+  #drop { text-align: center; color: var(--dim); padding: 24px; cursor: pointer; width: 100%; height: 100%; display: grid; place-items: center; font-size: 18px }
+  #drop.over { background: #2a2145; color: var(--ink) }
+  #drop u { color: var(--gold) }
+  #drop small { display: block; font-size: 13px; margin-top: 8px }
+  #bar { margin-top: 10px; color: var(--dim); min-height: 22px; font-size: 14px }
+  #bar b { color: var(--ink) }
+  #panel { background: var(--panel); border: 2px solid var(--line); border-radius: 8px; padding: 14px 16px 16px; align-self: start }
+  .row { margin: 12px 0 }
+  .row label { display: flex; justify-content: space-between; font-size: 14px }
+  .row label span { color: var(--gold); font-variant-numeric: tabular-nums }
+  .row small { display: block; color: var(--dim); font-size: 12px; margin-top: 1px }
+  input[type=range] { width: 100%; accent-color: var(--gold) }
+  .presets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 4px }
+  button { background: #2c2348; color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; font: inherit; cursor: pointer }
+  button:hover { background: #3a2f5e }
+  button.main { background: var(--gold); color: #1a1226; border-color: var(--gold); font-weight: 600 }
+  button.main:hover { background: #ffe58a }
+  button:disabled { opacity: .45; cursor: default }
+  .buttons { display: grid; gap: 8px; margin-top: 16px }
+  .check { display: flex; gap: 8px; align-items: center; font-size: 14px; margin: 10px 0 }
+</style>
+<header><h1>Pixelator</h1><span>video in, pixel art out</span></header>
+<main>
+  <section>
+    <div id="stage">
+      <div id="drop"><div>Drop a video here<br>or <u>choose one</u><small>mp4, mov or webm. It stays on your computer.</small></div></div>
+      <canvas id="view"></canvas>
+    </div>
+    <div id="bar"></div>
+  </section>
+  <aside id="panel">
+    <div class="presets">
+      <button data-p="soft">Soft</button><button data-p="chunky">Chunky</button><button data-p="retro">Retro</button><button data-p="tiny">Very chunky</button>
+    </div>
+    <div id="sliders"></div>
+    <label class="check"><input type="checkbox" id="pingpong"> Loop forward and back</label>
+    <div class="buttons">
+      <button class="main" id="gif" disabled>Download GIF</button>
+      <button id="sheet" disabled>Download sprite sheet (for the game)</button>
+      <button id="again">Choose another video</button>
+    </div>
+  </aside>
+</main>
+<input type="file" id="file" accept="video/*" hidden>
+<video id="vid" muted playsinline hidden></video>
+<script>
+'use strict';
+const OUT_W = 480, OUT_H = 270;
+const $ = id => document.getElementById(id);
+const SL = [
+  // key, label, min, max, step, default, help, needs re-reading the video
+  ['chunk', 'Pixel size', 1, 8, 1, 3, 'Bigger means chunkier', true],
+  ['fps', 'Frames per second', 2, 24, 1, 8, 'Lower is more like an old cartoon', true],
+  ['seconds', 'Length (seconds, 0 is all)', 0, 30, 1, 0, 'Use the first part only', true],
+  ['colors', 'Colours', 6, 64, 1, 32, 'Fewer looks more retro'],
+  ['boost', 'Brighter and punchier', 0.8, 2, 0.05, 1.4, 'Real footage is dark, pixel art is not'],
+  ['dither', 'Checker pattern', 0, 48, 1, 0, 'Old console look. Never flickers'],
+  ['calm', 'Shimmer remover', 0, 40, 1, 14, 'Stops pixels flickering between frames'],
+];
+const PRESETS = {
+  soft: { chunk: 2, fps: 12, colors: 48, boost: 1.3, dither: 0, calm: 14 },
+  chunky: { chunk: 3, fps: 8, colors: 32, boost: 1.4, dither: 0, calm: 14 },
+  retro: { chunk: 3, fps: 8, colors: 24, boost: 1.4, dither: 28, calm: 14 },
+  tiny: { chunk: 5, fps: 6, colors: 24, boost: 1.4, dither: 0, calm: 16 },
+};
+const S = {};
+for (const [k, , , , , d] of SL) S[k] = d;
+
+const vid = $('vid'), view = $('view'), vg = view.getContext('2d');
+let raw = [], cw = 0, ch = 0, boosted = null, frames = [], pal = [], playing = 0, name = 'clip', readJob = 0;
+
+// ---------------------------------------------------------------- the panel
+const box = $('sliders');
+for (const [k, label, min, max, step, , help, reread] of SL) {
+  const row = document.createElement('div'); row.className = 'row';
+  row.innerHTML = `<label>${label}<span id="v-${k}"></span></label><input type="range" id="s-${k}" min="${min}" max="${max}" step="${step}"><small>${help}</small>`;
+  box.appendChild(row);
+  const el = row.querySelector('input');
+  el.oninput = () => { S[k] = +el.value; show(); reread ? scheduleRead() : scheduleBuild(); };
+}
+function show() { for (const [k] of SL) { $('s-' + k).value = S[k]; $('v-' + k).textContent = S[k]; } }
+show();
+document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { Object.assign(S, PRESETS[b.dataset.p]); show(); scheduleRead(); });
+$('pingpong').onchange = scheduleBuild;
+
+let tRead = 0, tBuild = 0;
+function scheduleRead() { clearTimeout(tRead); tRead = setTimeout(readFrames, 250); }
+function scheduleBuild() { clearTimeout(tBuild); tBuild = setTimeout(build, 60); }
+const say = s => { $('bar').innerHTML = s; };
+
+// ---------------------------------------------------------------- getting a video in
+function openVideo(file) {
+  name = file.name.replace(/\.[^.]+$/, '') || 'clip';
+  load(URL.createObjectURL(file));
+}
+function load(url) {
+  say('Opening the video...');
+  vid.src = url;
+  vid.onloadedmetadata = () => { $('drop').style.display = 'none'; view.style.display = 'block'; readFrames(); };
+  vid.onerror = () => say('That video would not open here. Try an mp4 (H.264) or webm.');
+}
+$('drop').onclick = () => $('file').click();
+$('again').onclick = () => $('file').click();
+$('file').onchange = e => e.target.files[0] && openVideo(e.target.files[0]);
+const stage = $('stage');
+['dragenter', 'dragover'].forEach(t => stage.addEventListener(t, e => { e.preventDefault(); $('drop').classList.add('over'); }));
+['dragleave', 'drop'].forEach(t => stage.addEventListener(t, e => { e.preventDefault(); $('drop').classList.remove('over'); }));
+stage.addEventListener('drop', e => { const f = e.dataTransfer.files[0]; if (f) openVideo(f); });
+const q = new URLSearchParams(location.search); if (q.get('src')) { name = 'test'; load(q.get('src')); }
+
+// ---------------------------------------------------------------- reading frames
+// Shrinks in halves, so the picture is averaged and not just sampled.
+function shrink(srcW, srcH, sx, sy, sw, sh, w, h) {
+  let k = Math.max(0, Math.floor(Math.log2(Math.min(sw / w, sh / h))));
+  let cur = document.createElement('canvas'); cur.width = w << k; cur.height = h << k;
+  let g = cur.getContext('2d', { willReadFrequently: true }); g.imageSmoothingQuality = 'high';
+  g.drawImage(vid, sx, sy, sw, sh, 0, 0, cur.width, cur.height);
+  while (k-- > 0) {
+    const nx = document.createElement('canvas'); nx.width = cur.width >> 1; nx.height = cur.height >> 1;
+    const ng = nx.getContext('2d', { willReadFrequently: true }); ng.imageSmoothingQuality = 'high';
+    ng.drawImage(cur, 0, 0, nx.width, nx.height); cur = nx; g = ng;
+  }
+  return g.getImageData(0, 0, w, h);
+}
+const seek = t => new Promise(r => { const done = () => { vid.removeEventListener('seeked', done); r(); }; vid.addEventListener('seeked', done); vid.currentTime = t; });
+
+async function readFrames() {
+  const job = ++readJob;
+  cancelAnimationFrame(playing);
+  cw = Math.ceil(OUT_W / S.chunk); ch = Math.ceil(OUT_H / S.chunk);
+  const dur = Math.min(vid.duration || 1, S.seconds || 1e9), n = Math.max(1, Math.floor(dur * S.fps));
+  // fill the 16:9 frame, cropping whatever sticks out
+  const vw = vid.videoWidth, vh = vid.videoHeight, want = OUT_W / OUT_H;
+  let sw = vw, sh = vh, sx = 0, sy = 0;
+  if (vw / vh > want) { sw = vh * want; sx = (vw - sw) / 2; } else { sh = vw / want; sy = (vh - sh) / 2; }
+  raw = [];
+  for (let i = 0; i < n; i++) {
+    if (job !== readJob) return;
+    say(`Reading frames <b>${i + 1}</b> of ${n}...`);
+    await seek(Math.min(dur - 0.001, i / S.fps));
+    raw.push(shrink(vw, vh, sx, sy, sw, sh, cw, ch));
+  }
+  build();
+}
+
+// ---------------------------------------------------------------- colours
+const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map(v => v / 16 - 0.5);
+function boostPixel(r, g, b, k) {
+  if (k === 1) return [r, g, b];
+  const br = 1 + (k - 1) * 0.8, co = 1 + (k - 1) * 0.9, sa = 1 + (k - 1) * 1.2;
+  r *= br; g *= br; b *= br;
+  r = (r - 128) * co + 128; g = (g - 128) * co + 128; b = (b - 128) * co + 128;
+  const y = 0.299 * r + 0.587 * g + 0.114 * b;
+  return [y + (r - y) * sa, y + (g - y) * sa, y + (b - y) * sa];
+}
+const clamp = v => v < 0 ? 0 : v > 255 ? 255 : v;
+
+function makePalette(frames, count) {
+  // a histogram of every colour in the clip (5 bits each), then weighted k-means.
+  // Weights are square roots, so a small bright thing (a lamp, a fire) is not drowned by the floor.
+  const hist = new Map();
+  const step = Math.max(1, Math.floor(frames.length / 14));
+  for (let f = 0; f < frames.length; f += step) {
+    const d = frames[f];
+    for (let i = 0; i < d.length; i += 4) {
+      const key = (d[i] >> 3) << 10 | (d[i + 1] >> 3) << 5 | (d[i + 2] >> 3);
+      hist.set(key, (hist.get(key) || 0) + 1);
+    }
+  }
+  const pts = [...hist].map(([key, c]) => ({ c: [((key >> 10) << 3) + 4, (((key >> 5) & 31) << 3) + 4, ((key & 31) << 3) + 4], w: Math.sqrt(c) }));
+  if (pts.length <= count) return pts.map(p => p.c);
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const dist = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2;
+  // k-means++ start
+  const cents = [pts[Math.floor(rnd() * pts.length)].c];
+  const near = new Float64Array(pts.length).fill(Infinity);
+  while (cents.length < count) {
+    const last = cents[cents.length - 1]; let sum = 0;
+    pts.forEach((p, i) => { near[i] = Math.min(near[i], dist(p.c, last)); sum += near[i] * p.w; });
+    let r = rnd() * sum, pick = 0;
+    for (let i = 0; i < pts.length; i++) { r -= near[i] * pts[i].w; if (r <= 0) { pick = i; break; } }
+    cents.push(pts[pick].c.slice());
+  }
+  for (let it = 0; it < 7; it++) {
+    const acc = cents.map(() => [0, 0, 0, 0]);
+    for (const p of pts) {
+      let best = 0, bd = Infinity;
+      for (let k = 0; k < cents.length; k++) { const d = dist(p.c, cents[k]); if (d < bd) { bd = d; best = k; } }
+      const a = acc[best]; a[0] += p.c[0] * p.w; a[1] += p.c[1] * p.w; a[2] += p.c[2] * p.w; a[3] += p.w;
+    }
+    acc.forEach((a, k) => { if (a[3]) cents[k] = [a[0] / a[3], a[1] / a[3], a[2] / a[3]]; });
+  }
+  return cents.map(c => c.map(v => Math.round(clamp(v))));
+}
+
+function build() {
+  if (!raw.length) return;
+  cancelAnimationFrame(playing);
+  // brightened copies of every frame
+  boosted = raw.map(img => {
+    const d = img.data, o = new Float32Array(d.length / 4 * 3);
+    for (let i = 0, j = 0; i < d.length; i += 4, j += 3) { const p = boostPixel(d[i], d[i + 1], d[i + 2], S.boost); o[j] = clamp(p[0]); o[j + 1] = clamp(p[1]); o[j + 2] = clamp(p[2]); }
+    return o;
+  });
+  const rgba = boosted.map(b => { const o = new Uint8ClampedArray(b.length / 3 * 4); for (let i = 0, j = 0; j < b.length; i += 4, j += 3) { o[i] = b[j]; o[i + 1] = b[j + 1]; o[i + 2] = b[j + 2]; } return o; });
+  pal = makePalette(rgba, S.colors);
+  const cache = new Int16Array(32768);
+  frames = []; let prev = null;
+  for (const b of boosted) {
+    cache.fill(-1);
+    const idx = new Uint8Array(cw * ch);
+    for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) {
+      const p = y * cw + x, j = p * 3, off = S.dither ? BAYER[(y & 3) << 2 | (x & 3)] * S.dither : 0;
+      const r = clamp(b[j] + off), g = clamp(b[j + 1] + off), bl = clamp(b[j + 2] + off);
+      const key = (r >> 3) << 10 | (g >> 3) << 5 | (bl >> 3);
+      let k = cache[key];
+      if (k < 0) {
+        let bd = Infinity; k = 0;
+        for (let i = 0; i < pal.length; i++) { const c = pal[i], d = (c[0] - r) ** 2 + (c[1] - g) ** 2 + (c[2] - bl) ** 2; if (d < bd) { bd = d; k = i; } }
+        cache[key] = k;
+      }
+      // keep last frame's colour unless the real change is clear
+      if (prev && S.calm) { const c = pal[prev[p]]; if (Math.abs(c[0] - b[j]) + Math.abs(c[1] - b[j + 1]) + Math.abs(c[2] - b[j + 2]) < S.calm * 3) k = prev[p]; }
+      idx[p] = k;
+    }
+    frames.push(idx); prev = idx;
+  }
+  if ($('pingpong').checked && frames.length > 2) frames = frames.concat(frames.slice(1, -1).reverse());
+  $('gif').disabled = $('sheet').disabled = false;
+  say(`<b>${frames.length}</b> frames, ${cw}x${ch} pixels, ${pal.length} colours. Plays at ${S.fps} per second.`);
+  play();
+}
+
+// ---------------------------------------------------------------- showing it
+function paint(idx) {
+  const img = vg.createImageData(cw, ch), d = img.data;
+  for (let i = 0; i < idx.length; i++) { const c = pal[idx[i]]; d[i * 4] = c[0]; d[i * 4 + 1] = c[1]; d[i * 4 + 2] = c[2]; d[i * 4 + 3] = 255; }
+  vg.putImageData(img, 0, 0);
+}
+function play() {
+  view.width = cw; view.height = ch;
+  let i = 0, last = 0;
+  const tick = t => {
+    if (t - last >= 1000 / S.fps) { last = t; paint(frames[i]); i = (i + 1) % frames.length; }
+    playing = requestAnimationFrame(tick);
+  };
+  playing = requestAnimationFrame(tick);
+}
+
+// ---------------------------------------------------------------- saving
+function save(blob, file) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
+
+$('sheet').onclick = () => {
+  const cols = Math.max(1, Math.floor(4096 / cw)), rows = Math.ceil(frames.length / cols);
+  if (rows * ch > 4096) { say('Too many frames for one sheet. Lower the frames per second, the length or the pixel size.'); return; }
+  const c = document.createElement('canvas'); c.width = cols * cw; c.height = rows * ch;
+  const g = c.getContext('2d'), tile = document.createElement('canvas'); tile.width = cw; tile.height = ch;
+  const tg = tile.getContext('2d');
+  frames.forEach((idx, n) => {
+    const img = tg.createImageData(cw, ch);
+    for (let i = 0; i < idx.length; i++) { const p = pal[idx[i]]; img.data[i * 4] = p[0]; img.data[i * 4 + 1] = p[1]; img.data[i * 4 + 2] = p[2]; img.data[i * 4 + 3] = 255; }
+    tg.putImageData(img, 0, 0); g.drawImage(tile, (n % cols) * cw, Math.floor(n / cols) * ch);
+  });
+  c.toBlob(b => { save(b, name + '-sheet.png'); save(new Blob([JSON.stringify({ w: cw, h: ch, scale: S.chunk, fps: S.fps, frames: frames.length, cols, colors: pal.length })], { type: 'application/json' }), name + '-clip.json'); });
+};
+
+// A small GIF writer: one palette, LZW packing.
+function lzw(min, pix) {
+  const clear = 1 << min, eoi = clear + 1, out = [];
+  let size = min + 1, next = eoi + 1, dict = new Map(), cur = 0, bits = 0;
+  const emit = c => { cur |= c << bits; bits += size; while (bits >= 8) { out.push(cur & 255); cur >>= 8; bits -= 8; } };
+  emit(clear);
+  let prefix = pix[0];
+  for (let i = 1; i < pix.length; i++) {
+    const k = pix[i], key = prefix << 8 | k, hit = dict.get(key);
+    if (hit !== undefined) { prefix = hit; continue; }
+    emit(prefix);
+    dict.set(key, next++);
+    if (next > (1 << size) && size < 12) size++;
+    if (next === 4096) { emit(clear); size = min + 1; next = eoi + 1; dict = new Map(); }
+    prefix = k;
+  }
+  emit(prefix); emit(eoi);
+  if (bits) out.push(cur & 255);
+  return out;
+}
+$('gif').onclick = async () => {
+  say('Making the GIF...');
+  await new Promise(r => setTimeout(r, 30));
+  const W = cw * S.chunk, H = ch * S.chunk, b = [], w16 = v => b.push(v & 255, v >> 8 & 255);
+  let k = 1; while ((1 << k) < pal.length) k++;
+  b.push(...'GIF89a'.split('').map(c => c.charCodeAt(0))); w16(W); w16(H); b.push(0x80 | (k - 1) << 4 | (k - 1), 0, 0);
+  for (let i = 0; i < 1 << k; i++) b.push(...(pal[i] || [0, 0, 0]));
+  b.push(0x21, 0xff, 0x0b, ...'NETSCAPE2.0'.split('').map(c => c.charCodeAt(0)), 3, 1, 0, 0, 0);
+  const min = Math.max(2, k), px = new Uint8Array(W * H), delay = Math.round(100 / S.fps);
+  for (const idx of frames) {
+    for (let y = 0; y < H; y++) { const row = Math.floor(y / S.chunk) * cw; for (let x = 0; x < W; x++) px[y * W + x] = idx[row + Math.floor(x / S.chunk)]; }
+    b.push(0x21, 0xf9, 4, 0); w16(delay); b.push(0, 0, 0x2c); w16(0); w16(0); w16(W); w16(H); b.push(0, min);
+    const data = lzw(min, px);
+    for (let i = 0; i < data.length; i += 255) { const part = data.slice(i, i + 255); b.push(part.length, ...part); }
+    b.push(0);
+  }
+  b.push(0x3b);
+  save(new Blob([new Uint8Array(b)], { type: 'image/gif' }), name + '.gif');
+  say(`Saved <b>${name}.gif</b>.`);
+};
+</script>
+</html>
