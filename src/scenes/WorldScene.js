@@ -747,9 +747,10 @@ export default class WorldScene extends Phaser.Scene {
       const started = (this.world.quests || []).filter(q => !q.start || this.ok(q.start));
       const quests = [...started.filter(q => pending(q)), ...started.filter(q => !pending(q))];
       if (!quests.length) add(txt(this, 56, 60, 'No quests yet. Talk to people!', { color: '#9c96c8' }));
-      quests.slice(0, 6).forEach((q, i) => {
+      const gap = quests.length > 6 ? 22 : 25;   // chapter 17 has seven
+      quests.slice(0, 7).forEach((q, i) => {
         const step = pending(q);
-        const y = 48 + i * 25;
+        const y = 48 + i * gap;
         add(txt(this, 56, y, (step ? '> ' : '* ') + q.title, { color: step ? '#ffffff' : '#6fcf6f' }));
         add(txt(this, 70, y + 11, step ? step.text : 'Complete', { color: step ? '#c9b8ff' : '#4f8a57' }));
       });
