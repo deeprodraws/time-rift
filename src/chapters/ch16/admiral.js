@@ -47,13 +47,24 @@ function paintHarbor(c) {
   }
   poly(c, T2, [[18, 66], [26, 40], [34, 66]]); for (let k = 0; k < 3; k++) rect(c, T1, 20 + k, 48 + k * 5, 12 - k * 2, 1);
   poly(c, T1, [[444, 66], [448, 48], [452, 42], [456, 48], [460, 66]]); oval(c, T2, 452, 41, 4, 5);
-  // water: dusk colors, long brush streaks and a glitter path under the sun
-  wash(c, ['#8c2c4a', '#5a1a3e', '#2a0e2e', '#0e0618'], 72, H);
+  // water: warm near the far shore, deep and calm where the heroes sail, so
+  // their boats stand out against it
+  wash(c, ['#8c2c4a', '#4a1840', '#22123a', '#140c2c', '#0a0820'], 72, H);
   rect(c, '#ffb070', 0, 72, W, 1);
   for (let y = 74; y < H; y += 2) {
-    const k = (y - 72) / (H - 72);
-    for (let x = (y * 7) % 11 - 11; x < W; x += 8 + r() * 22 * (1.2 - k)) rect(c, r() < 0.5 ? '#5a1c42' : '#a04058', x, y, 3 + r() * 16 * (0.4 + k), 1);
-    for (let n = 0; n < 4; n++) rect(c, r() < 0.4 ? '#ffe090' : '#ff8a44', 240 + (r() - 0.5) * (50 + k * 120), y, 2 + r() * 8 * (1 + k), 1);
+    const k = (y - 72) / (H - 72), far = Math.max(0, 1 - k * 2);
+    // long, soft ripples: lit near the shore, faint and sparse up close
+    for (let x = (y * 7) % 11 - 11; x < W; x += 10 + r() * (24 + k * 60)) {
+      const col = far > 0.4 ? (r() < 0.5 ? '#6a2450' : '#a04058') : (r() < 0.6 ? '#1e1844' : '#2c2458');
+      rect(c, col, x, y, 4 + r() * (10 + k * 30), 1);
+    }
+    // the sun's glitter path, fading out before the heroes' water
+    if (far > 0) for (let n = 0; n < 4 * far + 1; n++) rect(c, r() < 0.4 ? '#ffe090' : '#ff8a44', 240 + (r() - 0.5) * (50 + k * 120), y, 2 + r() * 8 * (1 + k), 1);
+  }
+  // the warship's dark reflection just under its hull
+  for (let y = 144; y < 166; y += 2) {
+    const w = 150 - (y - 144) * 4;
+    for (let x = 240 - w; x < 240 + w; x += 6 + r() * 10) rect(c, y % 4 ? '#0c0618' : '#1a0c26', x, y, 3 + r() * 9, 1);
   }
 }
 
@@ -75,6 +86,20 @@ function paintShip(c) {
   };
   for (const [x, top] of [[150, 30], [240, 22], [330, 30]]) mast(x, top);
   stroke(c, '#2a1226', [[96, 78], [150, 30], [240, 22], [330, 30], [384, 78]], 1);
+  // shrouds and their rope ladders, from the rail up each mast
+  for (const [x, top] of [[150, 30], [240, 22], [330, 30]]) {
+    const foot = [[x - 26, DECK - 8], [x + 26, DECK - 8]], head = [[x - 3, top + 14], [x + 3, top + 14]];
+    for (let i = 0; i < 2; i++) stroke(c, '#2a1226', [foot[i], head[i]], 1);
+    for (let t = 0.12; t < 0.95; t += 0.11) for (const [f, h] of [[foot[0], head[0]], [foot[1], head[1]]]) {
+      const yy = f[1] + (h[1] - f[1]) * t, xx = f[0] + (h[0] - f[0]) * t;
+      rect(c, '#4a2a30', Math.min(xx, x), yy, Math.abs(xx - x), 1);
+    }
+  }
+  // the bowsprit and a jib sail out over the bow
+  stroke(c, '#3a1c18', [[72, 72], [26, 50]], 4, 2);
+  stroke(c, '#2a1226', [[28, 51], [150, 30]], 1); stroke(c, '#2a1226', [[28, 51], [62, 86]], 1);
+  poly(c, '#ead6b0', [[36, 55], [144, 34], [104, 72]]);
+  onto(c, () => { poly(c, '#c89868', [[36, 55], [70, 50], [104, 72]]); });
   sail(150, 40, 46, 32); sail(240, 30, 62, 38); sail(330, 40, 46, 32);
   for (const [x, y] of [[150, 30], [240, 22], [330, 30]]) poly(c, '#c8262c', [[x + 2, y - 5], [x + 22, y - 2], [x + 2, y + 3]]);
   // raised castles fore and aft, with a gold rail
@@ -83,6 +108,13 @@ function paintShip(c) {
   onto(c, () => { poly(c, WOOD.deep, [[368, 68], [414, 68], [402, DECK], [368, DECK]]); poly(c, WOOD.light, [[66, 68], [80, 68], [90, DECK], [78, DECK]]); });
   for (const x of [80, 96, 374, 390]) { rect(c, '#2a1410', x - 1, 79, 8, 10); rect(c, '#ffc860', x, 80, 6, 8); rect(c, '#fff0b0', x, 80, 6, 2); }
   for (const x of [64, 368]) { rect(c, WOOD.gold, x, 66, 48, 4); rect(c, WOOD.goldHi, x, 66, 48, 1); for (let k = 0; k < 48; k += 9) rect(c, WOOD.dark, x + k, 62, 5, 4); }
+  // a crow's nest high on the mainmast
+  rect(c, '#3a1c18', 230, 18, 20, 7); rect(c, '#7a4a2a', 230, 18, 20, 2); for (let x = 232; x < 250; x += 4) rect(c, '#2a1410', x, 20, 1, 5);
+  // stern lantern and the royal flag of Portugal (white, with the king's shield)
+  stroke(c, '#3a1c18', [[410, 66], [418, 30]], 2);
+  poly(c, '#f4ecd8', [[419, 30], [440, 32], [438, 44], [419, 44]]);
+  rect(c, '#c8262c', 424, 32, 11, 10); rect(c, '#f4ecd8', 426, 34, 7, 6); for (const [x, y] of [[429, 34], [427, 36], [431, 36], [429, 38]]) rect(c, '#2a4aa8', x, y, 1, 2);
+  rect(c, '#2a1410', 402, 52, 8, 11); rect(c, '#ffc860', 403, 54, 6, 7); rect(c, '#fff0b0', 404, 55, 2, 3); rect(c, '#e0a848', 401, 51, 10, 2);
   // the hull
   const hull = [[62, DECK - 6], [418, DECK - 6], [398, 130], [366, 142], [114, 142], [82, 130]];
   poly(c, WOOD.base, hull);
@@ -95,6 +127,11 @@ function paintShip(c) {
   rect(c, WOOD.gold, 62, DECK - 8, 356, 5);
   rect(c, WOOD.goldHi, 62, DECK - 8, 356, 1);
   stroke(c, WOOD.gold, [[76, 118], [404, 118]], 2);
+  // a dark wet band at the waterline, a gold scroll on the bow, and the anchor
+  onto(c, () => { rect(c, '#1c0e14', 0, 134, W, 9); rect(c, '#3a2030', 0, 134, W, 1); });
+  stroke(c, WOOD.gold, [[64, DECK - 4], [72, 104], [70, 112], [78, 116]], 2); stroke(c, WOOD.goldHi, [[64, DECK - 4], [70, 102]], 1);
+  stroke(c, '#5a5a6a', [[86, 100], [80, 112]], 1); stroke(c, '#7a7a8c', [[80, 112], [80, 126]], 2);
+  stroke(c, '#7a7a8c', [[74, 122], [80, 128], [86, 122]], 2); rect(c, '#9c9cb0', 76, 114, 8, 2);
   // the weak places: cargo doors at each end
   for (const h of [HATCH.L, HATCH.R]) rect(c, '#2a1410', h.x - 15, h.y - 11, 30, 22);
 }
@@ -143,12 +180,62 @@ function paintAdmiral(c) {
   blob(c, '#e04850', [[28, 4], [36, -1], [42, 3], [35, 5]]);
 }
 
-const paintSkiff = sail => c => {
-  poly(c, '#4a2030', [[1, 14], [29, 14], [24, 21], [7, 21]]);
-  rect(c, '#c8463c', 1, 14, 28, 2);
-  rect(c, '#3a2418', 14, 1, 2, 13);
-  poly(c, sail, [[16, 2], [26, 11], [16, 12]]);
-  rect(c, '#e8fdf8', 4, 21, 22, 1);
+// Three kinds of boat, told apart by shape and colors, not just their sails:
+//  heroes' rowboats: light wood, a teal band, white wake
+//  Asian merchants: a round dhow with one big slanted sail, green band, cargo
+//  the Admiral's navy: dark hull, red stripe, square sail with his red cross
+const foam = (c, x0, x1, y) => { rect(c, '#e8f8ff', x0, y, x1 - x0, 1); rect(c, '#9ad0e0', x0 + 3, y + 1, x1 - x0 - 6, 1); };
+
+const paintHeroBoat = c => {
+  foam(c, 4, 34, 17);
+  poly(c, '#b8743c', [[1, 6], [37, 6], [31, 16], [7, 16]]);
+  onto(c, () => {
+    poly(c, '#7a4424', [[20, 6], [37, 6], [31, 16], [18, 16]]);
+    rect(c, '#2aa894', 2, 10, 34, 2); rect(c, '#7ae8d0', 2, 10, 34, 1);
+    rect(c, '#5a3018', 3, 14, 32, 2);
+  });
+  rect(c, '#ffd27a', 1, 5, 36, 2); rect(c, '#fff0b8', 1, 5, 20, 1);
+  poly(c, '#ffd27a', [[0, 2], [4, 5], [1, 7]]); poly(c, '#ffd27a', [[38, 2], [34, 5], [37, 7]]);
+};
+
+const paintDhow = c => {   // faces right; flipped when sailing left
+  foam(c, 6, 40, 31);
+  // the long slanted yard and its big triangle sail
+  stroke(c, '#3a2418', [[19, 30], [21, 6]], 2);
+  poly(c, '#f6e8c4', [[7, 13], [40, 1], [33, 23], [15, 23]]);
+  onto(c, () => {
+    poly(c, '#d8b884', [[7, 13], [16, 10], [20, 23], [15, 23]]);
+    for (const x of [22, 30]) stroke(c, '#e88a3a', [[x, 6 - (x - 22) / 4], [x - 2, 23]], 2);
+  });
+  stroke(c, '#5a3418', [[5, 14], [41, 0]], 2);
+  poly(c, '#3aae5c', [[40, 0], [44, -1], [41, 3]]); poly(c, '#3aae5c', [[41, 0], [44, 2], [41, 3]]);
+  // cargo: sacks of pepper and bales of cloth
+  oval(c, '#d8b060', 11, 21, 4, 3); oval(c, '#c8483a', 27, 21, 4, 3); oval(c, '#4a7ac8', 33, 22, 3, 2); oval(c, '#f0d890', 10, 20, 2, 1);
+  // a round, high hull
+  poly(c, '#a8642c', [[2, 22], [36, 22], [43, 17], [40, 25], [34, 30], [9, 30], [3, 26]]);
+  onto(c, () => {
+    poly(c, '#6a3a1c', [[2, 27], [43, 27], [43, 31], [2, 31]]);
+    rect(c, '#2e8a4a', 2, 24, 42, 2); for (let x = 4; x < 42; x += 4) rect(c, '#f0e0a0', x, 24, 1, 1);
+  });
+  rect(c, '#ffd27a', 2, 21, 35, 1);
+};
+
+const paintEscort = c => {   // faces right; flipped when sailing left
+  foam(c, 5, 36, 29);
+  stroke(c, '#2a1418', [[19, 25], [19, 2]], 2);
+  // a square sail with the Admiral's red cross
+  poly(c, '#efe2c4', curve([[9, 5], [19, 3], [29, 5], [30, 12], [29, 19], [19, 21], [9, 19], [8, 12]], true, 4));
+  onto(c, () => { rect(c, '#cdb48c', 8, 3, 5, 20); rect(c, '#b8162c', 17, 6, 4, 13); rect(c, '#b8162c', 12, 10, 14, 4); });
+  rect(c, '#2a1418', 7, 3, 24, 2);
+  poly(c, '#c8262c', [[20, 0], [30, 2], [20, 4]]);
+  // a dark, sharp hull with a red stripe and guns
+  poly(c, '#3c2028', [[1, 21], [32, 21], [39, 17], [34, 28], [6, 28]]);
+  onto(c, () => {
+    rect(c, '#b8162c', 1, 23, 38, 2); rect(c, '#e8323c', 1, 23, 38, 1);
+    for (const x of [9, 17, 25]) { rect(c, '#e0a848', x - 1, 25, 5, 3); rect(c, '#0c0608', x, 26, 3, 2); }
+  });
+  stroke(c, '#2a1418', [[34, 19], [40, 15]], 2);
+  rect(c, '#e0a848', 1, 20, 32, 1);
 };
 
 // A stone gun tower of the fort, for phase 2. The side facing the sun is lit.
@@ -173,11 +260,19 @@ const paintBarrel = c => {
   rect(c, '#3a2418', 1, 3, 7, 1); rect(c, '#3a2418', 1, 8, 7, 1);
 };
 
-const paintSupply = c => {
-  poly(c, '#4a2030', [[1, 14], [29, 14], [24, 21], [7, 21]]);
-  rect(c, '#c8463c', 1, 14, 28, 2);
-  for (const [x, y] of [[5, 6], [13, 6], [9, 1], [19, 7]]) { rect(c, '#7a4a28', x, y, 7, 8); rect(c, '#3a2418', x, y + 2, 7, 1); }
-  rect(c, '#e8fdf8', 4, 21, 22, 1);
+// The fort's powder boat: a rowboat of the Admiral's navy full of powder kegs.
+const paintSupply = c => {   // faces right; flipped when rowing left
+  foam(c, 4, 32, 23);
+  stroke(c, '#2a1418', [[30, 21], [30, 2]], 1);
+  poly(c, '#efe2c4', [[31, 2], [36, 3], [36, 9], [31, 9]]); rect(c, '#b8162c', 33, 3, 1, 6); rect(c, '#b8162c', 31, 5, 5, 1);
+  for (const [x, y] of [[6, 9], [13, 8], [20, 9], [9, 3], [17, 3]]) {
+    rect(c, '#7a4a28', x, y, 7, 8); rect(c, '#a8703c', x + 1, y, 2, 8);
+    rect(c, '#24100c', x, y + 2, 7, 1); rect(c, '#24100c', x, y + 5, 7, 1);
+  }
+  poly(c, '#3c2028', [[1, 15], [33, 15], [28, 22], [6, 22]]);
+  onto(c, () => { rect(c, '#b8162c', 1, 17, 34, 2); rect(c, '#e8323c', 1, 17, 34, 1); });
+  rect(c, '#e0a848', 1, 14, 32, 1);
+  stroke(c, '#c89060', [[4, 20], [-2, 25]], 1); stroke(c, '#c89060', [[29, 20], [35, 25]], 1);
 };
 
 // ---------------------------------------------------------------- the fight
@@ -226,7 +321,7 @@ function volley(G, side, at, spread = 34) {
 }
 
 function merchant(G, x, y) {
-  return G.add.image(x, y, G.A.bake('adm_merchant', 30, 24, paintSkiff('#fdf1d4'), { outline: true })).setDepth(y);
+  return G.add.image(x, y, G.A.bake('adm_merchant', 44, 40, paintDhow, { outline: true })).setDepth(y);
 }
 
 // ---------- phase 2: the towers ----------
@@ -377,12 +472,13 @@ export const admiral = {
       A.bake('adm_hatch' + open, 34, 26, paintHatch(!!open), { outline: true });
       A.bake('adm_sailor' + open, 12, 18, paintSailor(open), { outline: true });
     }
-    A.bake('adm_escort', 30, 24, paintSkiff('#c8463c'), { outline: true });
-    A.bake('adm_supply', 30, 24, paintSupply, { outline: true });
+    A.bake('adm_escort', 40, 38, paintEscort, { outline: true });
+    A.bake('adm_supply', 38, 28, paintSupply, { outline: true });
+    A.bake('adm_heroboat', 38, 20, paintHeroBoat, { outline: true });
     A.bake('adm_towerL', 54, 98, paintTower('L'), { outline: true });
     A.bake('adm_towerR', 54, 98, paintTower('R'), { outline: true });
     A.bake('adm_barrel', 10, 13, paintBarrel, { outline: true });
-    A.bake('adm_merchant', 30, 24, paintSkiff('#fdf1d4'), { outline: true });
+    A.bake('adm_merchant', 44, 40, paintDhow, { outline: true });
     A.live((c, f) => {
       const r = rnd(5);
       for (let i = 0; i < 40; i++) {
@@ -418,6 +514,9 @@ export const admiral = {
 
   start(G) {
     ST = { ...this.view, phase: 1, weight: 0, clang: 0, supply: [], escorts: [], merchants: [], props: [], haul: null };
+    // the heroes row light boats of their own, easy to pick out on the dark water
+    const hull = G.hero.list[G.hero.list.length - 1];
+    hull.setTexture('anim_adm_heroboat').setScale(1);
     startPhase(G, G.phase);
     drawCrew(G);
   },

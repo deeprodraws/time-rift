@@ -28,6 +28,7 @@ const GATE_X = 462;
 const SAVE_GOAL = 5, HOLD_MS = 6000;
 const VALVE_HITS = 3;   // per hero: two heroes need 6 hits on each valve, four need 12
 const STEEL = { base: '#56649a', dark: '#2c3262', deep: '#1c2048', light: '#8c9cd0', hi: '#c8d4f6' };
+const RAIL_Y = 30, ARM_REST = 42;   // the arm's cart rolls on the roof girder, and the arm rests folded up under it
 const VALVE_AT = [{ x: 118, y: 100 }, { x: 240, y: 150 }, { x: 362, y: 100 }];
 
 // ---------------------------------------------------------------- painting
@@ -118,7 +119,16 @@ const paintValve = broken => c => {
   oval(c, '#ffd878', 12, 12, 2, 2); rect(c, '#ff8a8a', 7, 6, 3, 1);
 };
 
-// his arm: a piston that ends in a gear, floating in from above
+// The cart his arm hangs from, rolling along the roof girder.
+function paintTrolley(c) {
+  for (const x of [9, 31]) { oval(c, STEEL.deep, x, 5, 5, 5); oval(c, STEEL.light, x, 5, 3, 3); oval(c, STEEL.deep, x, 5, 1, 1); }
+  rect(c, STEEL.dark, 3, 8, 34, 9); rect(c, STEEL.base, 3, 8, 34, 3); rect(c, STEEL.hi, 3, 8, 34, 1);
+  rect(c, '#e0a020', 3, 13, 34, 2);
+  for (const x of [6, 33]) rect(c, STEEL.deep, x, 10, 2, 2);
+  rect(c, STEEL.deep, 12, 17, 16, 5); rect(c, STEEL.base, 12, 17, 4, 5);
+}
+
+// his arm: a piston that ends in a gear. It hangs from the cart on the roof girder.
 function paintArm(c) {
   rect(c, STEEL.deep, 24, 0, 16, 40); rect(c, STEEL.base, 24, 0, 5, 40); rect(c, STEEL.light, 24, 0, 1, 40);
   for (const y of [8, 22, 34]) rect(c, '#e0a020', 22, y, 20, 2);
@@ -193,6 +203,31 @@ function drawJets(G, dt) {
 
 const gearAt = () => ({ x: ST.arm.img.x, y: ST.arm.img.y + 54 });
 
+// The rod from the cart down to the arm, so the whole arm shows at any height.
+function armDraw() {
+  const a = ST && ST.arm;
+  if (!a || !a.rod) return;
+  const on = a.img.visible, x = Math.round(a.img.x), top = RAIL_Y + 12, end = Math.round(a.img.y) + 4;
+  a.cart.setVisible(on).setPosition(x, RAIL_Y - 10);
+  a.rod.clear();
+  if (!on || end <= top) return;
+  const mid = top + Math.round((end - top) * 0.45);
+  const seg = (y0, y1, w, base, lit, dark) => {
+    a.rod.fillStyle(0x24122a, 1).fillRect(x - w / 2 - 1, y0, w + 2, y1 - y0);
+    a.rod.fillStyle(base, 1).fillRect(x - w / 2, y0, w, y1 - y0);
+    a.rod.fillStyle(lit, 1).fillRect(x - w / 2, y0, 2, y1 - y0);
+    a.rod.fillStyle(dark, 1).fillRect(x + w / 2 - 3, y0, 3, y1 - y0);
+  };
+  seg(top, mid, 14, 0x2c3262, 0x8c9cd0, 0x1c2048);
+  seg(mid, end, 8, 0x56649a, 0xc8d4f6, 0x2c3262);
+  a.rod.fillStyle(0x24122a, 1).fillRect(x - 9, mid - 3, 18, 6);
+  a.rod.fillStyle(0xe0a020, 1).fillRect(x - 8, mid - 2, 16, 4);
+  for (let y = top + 10; y < mid - 6; y += 14) a.rod.fillStyle(0x1c2048, 1).fillRect(x - 7, y, 14, 2);
+}
+
+// Folded up, the arm waits beside his body, not in front of it.
+const restX = x => (Math.abs(x - 240) >= 110 ? x : x < 240 ? 130 : 350);
+
 function armTo(G, x, y, ms) { G.tweens.add({ targets: ST.arm.img, x, y, duration: ms, ease: 'Sine.easeInOut' }); }
 
 // the arm picks a spot, shows it in red, then comes down
@@ -213,7 +248,7 @@ function armUpdate(G, dt) {
     a.jamLeft -= dt;
     if (Math.random() < 0.35) burst(G, a.img.x + (Math.random() - 0.5) * 10, a.img.y + 54, 0xffd75e, 1, 10);
     a.img.setAngle(Math.sin(G.clock / 50) * 3);
-    if (a.jamLeft <= 0) { a.state = 'idle'; a.img.setAngle(0); a.wait = 900; armTo(G, a.img.x, -30, 500); }
+    if (a.jamLeft <= 0) { a.state = 'idle'; a.img.setAngle(0); a.wait = 900; armTo(G, restX(a.img.x), ARM_REST, 500); }
     return;
   }
   if (a.state === 'warn') {
@@ -241,7 +276,7 @@ function armUpdate(G, dt) {
       if (nearX(G.hero.x, a.at.x, 22) && Math.abs(G.hero.y - a.at.y) < 15) G.hurt();
       if (a.onDown) a.onDown(a.at);
     }
-    if (a.downLeft <= 0) { a.hit = false; a.state = 'idle'; a.wait = 1500; armTo(G, a.img.x, -30, 500); }
+    if (a.downLeft <= 0) { a.hit = false; a.state = 'idle'; a.wait = 1500; armTo(G, restX(a.img.x), ARM_REST, 500); }
     return;
   }
   a.wait -= dt;
@@ -280,7 +315,8 @@ function startPhase(G, n) {
   ST.t = 0; ST.broken = 0; ST.lost = 0; ST.saved = 0; ST.held = 0;
   ST.ventIn = 1500; ST.ventStep = 0; ST.spawnIn = 1800; ST.slamIn = 2400;
   ST.valves.forEach(v => { v.hits = 0; v.broken = false; v.img.setTexture('anim_ov_valve0').setVisible(n === 1).setAlpha(1); });
-  ST.arm.img.setVisible(n > 1).setPosition(240, -30).setAngle(0);
+  ST.arm.img.setVisible(n > 1).setPosition(360, ARM_REST).setAngle(0);
+  armDraw();
   ST.arm.state = 'idle'; ST.arm.wait = 1500; ST.arm.hit = false; ST.arm.jamLeft = 0;
   ST.gaugeGlow = 0.4;
   if (n === 3) {
@@ -325,6 +361,7 @@ export const overseer = {
     A.bake('ov_valve0', 24, 24, paintValve(false), { outline: true });
     A.bake('ov_valve1', 24, 24, paintValve(true), { outline: true });
     A.bake('ov_arm', 64, 76, paintArm, { outline: true });
+    A.bake('ov_trolley', 40, 22, paintTrolley, { outline: true });
     A.bake('ov_worker0', 12, 18, paintWorker(0), { outline: true });
     A.bake('ov_worker1', 12, 18, paintWorker(1), { outline: true });
     A.bake('ov_lever0', 18, 28, paintLever(false), { outline: true });
@@ -344,10 +381,13 @@ export const overseer = {
     const glow = G.add.ellipse(240, 104, 1, 1, 0xff8a30, 0);
     const valves = VALVE_AT.map(p => ({ ...p, img: G.add.image(p.x, p.y, 'anim_ov_valve0'), hits: 0, broken: false, ph: p.x }));
     this.boss = G.add.container(0, 0, [body, glow, gauge, ...valves.map(v => v.img)]).setDepth(10);
-    const arm = { img: G.add.image(240, -30, 'anim_ov_arm').setOrigin(0.5, 0).setDepth(30).setVisible(false), state: 'idle', wait: 1500, hit: false, jamLeft: 0, zone: null };
+    const arm = { img: G.add.image(360, ARM_REST, 'anim_ov_arm').setOrigin(0.5, 0).setDepth(30).setVisible(false), rod: G.add.graphics().setDepth(29), cart: G.add.image(360, RAIL_Y - 10, 'anim_ov_trolley').setOrigin(0.5, 0).setDepth(31).setVisible(false), state: 'idle', wait: 1500, hit: false, jamLeft: 0, zone: null };
     const dark = G.add.rectangle(W / 2, H / 2, W, H, 0x04020a, 0).setDepth(440);
     const counter = txt(G, 8, 24, '', { size: 12, color: '#ffe27a' }).setDepth(421);
     this.view = { gauge, glow, valves, arm, dark, counter };
+    // the rod and cart follow the arm every frame, whatever is moving it
+    G.events.on('update', armDraw);
+    G.events.once('shutdown', () => G.events.off('update', armDraw));
   },
 
   start(G) {
@@ -405,7 +445,7 @@ export const overseer = {
   targets(G) {
     const list = [{ x: 240, y: 108, body: true, open: false }];
     if (ST.phase === 1) ST.valves.filter(v => !v.broken).forEach(v => list.push({ x: v.img.x, y: v.img.y, valve: v, open: true }));
-    else list.push({ ...gearAt(), gear: true, open: ST.arm.state !== 'jam' });
+    else list.push({ ...gearAt(), gear: true, open: ST.arm.state === 'warn' || ST.arm.state === 'down' });
     return list;
   },
 

@@ -32,7 +32,7 @@ function arena(cfg) {
   G.time = { delayedCall: (ms, f) => { later.push([clock + ms, f]); return mk(); }, addEvent: o => { const ev = { o, next: clock + o.delay, remove() { ev.dead = true; } }; G._evs = (G._evs || []).concat(ev); return ev; }, get now() { return clock; } };
   G.cameras = { main: mk() };
   G.scene = { start: key => { started = key; } };
-  G.events = { once() {} };
+  G.events = { once() {}, on() {}, off() {} };
   const keyStub = { isDown: false };
   const ev = () => { const l = {}; return { on(e, f) { (l[e] = l[e] || []).push(f); return this; }, off(e, f) { l[e] = (l[e] || []).filter(x => x !== f); return this; }, emit(e, d) { (l[e] || []).slice().forEach(f => f(d)); } }; };
   G.input = Object.assign(ev(), { keyboard: Object.assign(ev(), { addKeys: () => new Proxy({}, { get: () => keyStub }) }) });
