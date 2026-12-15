@@ -45,8 +45,8 @@ export default class BattleScene extends Phaser.Scene {
   init(cfg) { this.cfg = cfg; }
 
   create() {
-    // A chapter can bring its own boss arena. Rooms still use this screen.
-    if (this.cfg.mode === 'local' && !this.cfg.review && this.cfg.chapter.code && this.cfg.chapter.code.arena) { this.scene.start('Arena', this.cfg); return; }
+    // A chapter can bring its own boss arena, alone or with a room (1 to 4 players).
+    if ((this.cfg.mode === 'local' || this.cfg.mode === 'firebase') && !this.cfg.review && this.cfg.chapter.code && this.cfg.chapter.code.arena) { this.scene.start('Arena', this.cfg); return; }
     fitCamera(this);
     const { chapter, players, localPlayerId } = this.cfg;
     this.me = localPlayerId;

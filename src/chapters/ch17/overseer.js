@@ -10,7 +10,10 @@
 // Nothing explains this: each phase shows its trick first. (Stearns ch17: machines
 // set the pace of work, factories needed crowds of workers, work was dangerous,
 // and unions and reform were won by people acting together.)
-// Design: docs/iron-overseer-design.md. Solo only for now, like chapter 16.
+// Design: docs/iron-overseer-design.md and docs/boss-designs/ch17.md.
+// 1 to 4 players (src/fight/team.js): valve hits and workers saved add up across
+// the team, every hero can hold a lever, and with more heroes fewer workers are
+// needed on the levers (two players: three workers, three or more: two).
 
 import { W, H } from '../../config.js';
 import { rect, poly, oval, blob, curve, stroke, rnd, wash, cloud, onto } from '../../core/anime.js';
@@ -281,7 +284,8 @@ function startPhase(G, n) {
   ST.gaugeGlow = 0.4;
   if (n === 3) {
     ST.levers = LEVERS.map((x, i) => ({ x, i, img: G.add.image(x, LEVER_Y, 'anim_ov_lever0').setOrigin(0.5, 1).setScale(1.2).setDepth(LEVER_Y - 8), w: null, stun: 0 }));
-    [0, 1, 3, 4].forEach((li, k) => {
+    const hands = 5 - Math.min(3, G.teamSize());   // heroes take the middle levers
+    [0, 4, 1, 3].slice(0, hands).forEach((li, k) => {
       const img = G.add.image(-12 - k * 26, LEVER_Y, 'anim_ov_worker0').setScale(1.4).setDepth(LEVER_Y);
       ST.levers[li].w = { img, v: 52, lane: LEVER_Y, state: 'walk', stun: 0, to: ST.levers[li].x + 12 };
     });
@@ -298,6 +302,14 @@ export const overseer = {
   home: { x: 240, y: 224 },
   area: { top: FLOOR.top + 6, bottom: 246 },
   bossAt: { x: 240, y: 80 },
+  teamHp: 0,   // the jobs themselves grow with the team, not his health
+
+  // With a team, the first two phases are counted from what everyone did.
+  progress(G) {
+    if (ST.phase === 1) return ST.broken >= 3 ? 100 : ST.broken * 33;
+    if (ST.phase === 2) return Math.min(100, teamSaved(G) * 100 / SAVE_GOAL);
+    return null;
+  },
   boss: null,
   winTitle: 'THE FURNACE GOES DARK',
   recap: 'The factory set the pace, spent its workers, and ran as long as they let it. Steam, coal and iron made huge production possible, but long hours, low pay and danger came with it. Workers who acted together won shorter days and safer rules.',
@@ -408,12 +420,10 @@ export const overseer = {
       if (v.broken) return;
       burst(G, t.x, t.y, 0xffd75e, 8, 20);
       sfx.play('crack');
-      if (++v.hits < 3) { v.img.setTint(0xffc0a0); G.time.delayedCall(80, () => v.img.clearTint()); return; }
-      v.broken = true; ST.broken++;
-      v.img.setTexture('anim_ov_valve1');
-      burst(G, t.x, t.y, 0xffd75e, 16, 34);
-      sfx.play('boom');
-      floatText(G, t.x, t.y + 18, 'slower...', '#ffd75e');
+      v.hits++;
+      G.mine('vh', ST.valves.map(x => x.hits));
+      if (valveHits(G, v) < 3) { v.img.setTint(0xffc0a0); G.time.delayedCall(80, () => v.img.clearTint()); return; }
+      breakValve(G, v);
       G.damage(ST.broken === 3 ? 100 : 33);
       setBelt(G);
       return;
@@ -436,6 +446,7 @@ export const overseer = {
     
 
     if (ST.phase === 1) {
+      ST.valves.forEach(v => { if (!v.broken && valveHits(G, v) >= 3) breakValve(G, v); });
       setBelt(G);
       G.hero.x = Phaser.Math.Clamp(G.hero.x + ST.beltV * dt / 1000, 16, W - 16);
       ST.ventIn -= dt;
@@ -449,14 +460,15 @@ export const overseer = {
       setBelt(G);
       G.hero.x = Phaser.Math.Clamp(G.hero.x + ST.beltV * dt / 1000, 16, W - 16);
       ST.spawnIn -= dt;
-      if (ST.spawnIn <= 0) { ST.spawnIn = 3000; ST.workers.push(worker(G, -10, LANES[Math.floor(Math.random() * 3)])); }
+      ST.counter.setText(`Out: ${Math.min(SAVE_GOAL, teamSaved(G))}/${SAVE_GOAL}`);
+      if (ST.spawnIn <= 0) { ST.spawnIn = 3000 * (0.5 + 0.5 * G.teamSize()); ST.workers.push(worker(G, -10, LANES[Math.floor(Math.random() * 3)])); }
       let out = 0;
       ST.workers = ST.workers.filter(w => {
         w.img.x += (w.v + ST.beltV * 0.5) * dt / 1000;
         stepWorker(G, w, dt);
         if (w.img.x < GATE_X) return true;
         ST.saved++;
-        ST.counter.setText(`Out: ${ST.saved}/${SAVE_GOAL}`);
+        G.mine('s', ST.saved);
         floatText(G, GATE_X - 30, w.lane - 12, 'out!', '#ffe27a');
         sfx.play('ok');
         burst(G, GATE_X + 6, w.lane, 0xffe27a, 10, 22);
@@ -506,6 +518,24 @@ export const overseer = {
   }
 };
 
+// ---------- the team ----------
+
+// A valve's hits from everyone. Each player shares how often they hit each one.
+function valveHits(G, v) {
+  const i = ST.valves.indexOf(v);
+  return v.hits + G.theirs('vh').reduce((a, list) => a + (+list[i] || 0), 0);
+}
+
+function breakValve(G, v) {
+  v.broken = true; ST.broken++;
+  v.img.setTexture('anim_ov_valve1');
+  burst(G, v.img.x, v.img.y, 0xffd75e, 16, 34);
+  sfx.play('boom');
+  floatText(G, v.img.x, v.img.y + 18, 'slower...', '#ffd75e');
+}
+
+const teamSaved = G => ST.saved + G.theirs('s').reduce((a, n) => a + (+n || 0), 0);
+
 // ---------- phase 3: the levers ----------
 
 function leverView(G) {
@@ -528,10 +558,10 @@ function leverStep(G, dt) {
   });
   // who holds what
   let all = true;
-  const mine = ST.levers.find(l => (!l.w || l.w.state !== 'hold') && nearX(hero.x, l.x, 15) && Math.abs(hero.y - 224) < 16);
+  const heroes = G.heroes();
   ST.levers.forEach(l => {
     const byWorker = l.w && l.w.state === 'hold';
-    l.heldBy = byWorker ? 'w' : mine === l ? 'hero' : null;
+    l.heldBy = byWorker ? 'w' : heroes.some(h => nearX(h.x, l.x, 15) && Math.abs(h.y - 224) < 16) ? 'hero' : null;
     if (!l.heldBy) all = false;
   });
   const wasAll = ST.allHeld;
@@ -540,7 +570,7 @@ function leverStep(G, dt) {
     ST.held += dt;
     ST.gaugeGlow = Math.min(1.6, ST.gaugeGlow + dt / 1500);
     const ph = G.phase;
-    G.damage(100 * dt / HOLD_MS);
+    G.damage(100 * dt / HOLD_MS / G.teamSize());   // every player's computer counts the hold
     if (G.phase !== ph || G.over) return;
     if (!wasAll) { sfx.play('ok'); floatText(G, 240, 126, 'together!', '#ffd75e'); }
     if (Math.random() < 0.3) burst(G, 60 + Math.random() * 360, 214, 0x5ade6a, 1, 14);
@@ -549,7 +579,8 @@ function leverStep(G, dt) {
   // the arm picks a worker's lever and knocks the worker off
   const a = ST.arm;
   if (a.state === 'idle' && a.wait <= 0) {
-    const l = ST.levers.filter(x => x.w && x.w.state === 'hold')[Math.floor(Math.random() * 4)] || null;
+    const busy = ST.levers.filter(x => x.w && x.w.state === 'hold');
+    const l = busy[Math.floor(Math.random() * busy.length)] || null;
     if (l) slam(G, l.x, LEVER_Y + 6, pt => {
       const t = ST.levers.find(x => x.x === l.x);
       if (t && t.w) { t.w.state = 'down'; t.w.stun = 3200; burst(G, pt.x, pt.y, 0xc9c4d8, 8, 20); floatText(G, pt.x, pt.y - 20, 'knocked off', '#ff8a7a'); }

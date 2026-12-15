@@ -6,7 +6,10 @@
 //    his sailors about. If he gets greedy he heals but grows slow.
 // Nothing explains this: each phase is shown first. (Stearns ch16: strong ships
 // and guns, too few people, fortified ports, heavy losses from overloading,
-// and Asian trade that carried on.) Design: docs/spice-sovereign-design.md
+// and Asian trade that carried on.) Design: docs/spice-sovereign-design.md and
+// docs/boss-designs/ch16.md. 1 to 4 players (src/fight/team.js): the crew weighs
+// every hero, so friends on both sides leave one side open, and greed's healing
+// is shared out so a team is not punished for being bigger.
 
 import { W, H } from '../../config.js';
 import { rect, poly, oval, blob, curve, stroke, rnd, wash, cloud, onto, mix } from '../../core/anime.js';
@@ -540,9 +543,10 @@ export const admiral = {
       return;
     }
 
-    // the sailors go where the most trouble is, and take a moment to notice
+    // the sailors go where the most trouble is, and take a moment to notice.
+    // Every hero counts, so a team can pull them one way and strike the other.
     let left = 0, right = 0;
-    if (side === 'L') left += 1.2; else right += 1.2;
+    G.heroes().forEach(h => { if (sideOf(h.x) === 'L') left += 1.2; else right += 1.2; });
     ST.merchants.filter(m => m.free).forEach(m => { if (m.img.x < W / 2) left += 1; else right += 1; });
     const want = left > right ? 0 : 1;
     if (ST.crewTo !== want) {
@@ -583,10 +587,11 @@ export const admiral = {
         ST.merchants = ST.merchants.filter(x => x !== m);
         ST.haulIn = 5000;
         sfx.play('bad');
-        G.hp = Math.min(100, G.hp + 10);
-        G.hpBar.set(G.hp / 100);
+        // each player's computer runs its own haul, so a team shares the healing
+        const heal = 10 / G.teamSize();
+        G.heal(heal);
         load(G, Math.min(3, ST.weight + 1));
-        floatText(G, 240, 120, 'Boss healed +10', '#ff8a7a');
+        floatText(G, 240, 120, 'Boss healed +' + Math.round(heal), '#ff8a7a');
       }
       if (!ST.haul && ST.haulIn <= 0) ST.haulIn = 800;
     }
