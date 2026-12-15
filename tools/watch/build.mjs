@@ -1,6 +1,7 @@
 // Builds the watch page into the folder given (default /home/user/watchsite).
 // Needs esbuild where node can find it (npm i --no-save esbuild).
 //   node tools/watch/build.mjs [out]
+//   node tools/watch/build.mjs sim [file]   (then ONLY=ch20 node file runs one fight)
 import { build } from 'esbuild';
 import fs from 'fs';
 import path from 'path';
@@ -12,14 +13,14 @@ const out = path.resolve(process.argv[2] || '/home/user/watchsite');
 const peek = {
   name: 'peek',
   setup(b) {
-    b.onLoad({ filter: /(admiral|overseer)\.js$/ }, args => ({
+    b.onLoad({ filter: /(admiral|overseer|marble|architect|divider)\.js$/ }, args => ({
       contents: fs.readFileSync(args.path, 'utf8') + '\nexport const __ST = () => ST;\n',
       loader: 'js'
     }));
   }
 };
 if (process.argv[2] === 'sim') {
-  await build({ entryPoints: [path.join(root, 'tools/watch/sim.js')], bundle: true, format: 'esm', platform: 'node', outfile: '/tmp/watchsim.mjs', plugins: [peek], logLevel: 'warning' });
+  await build({ entryPoints: [path.join(root, 'tools/watch/sim.js')], bundle: true, format: 'esm', platform: 'node', outfile: process.argv[3] || '/tmp/watchsim.mjs', plugins: [peek], logLevel: 'warning' });
   process.exit(0);
 }
 fs.rmSync(out, { recursive: true, force: true });

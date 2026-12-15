@@ -5,13 +5,17 @@ import { overseer, __ST as ovST } from '../../src/chapters/ch17/overseer.js';
 import { dirOf } from '../../src/core/heroanim.js';
 import { Emitter } from '../../src/core/util.js';
 import { W } from '../../src/config.js';
+import { clamp, dist, inReach, danger, drive, shootFrom } from './kit.js';
+// Each new boss's bots are one file in fights/ that exports FIGHT.
+import { FIGHT as ch20 } from './fights/ch20.js';
+import { FIGHT as ch23 } from './fights/ch23.js';
+import { FIGHT as ch29 } from './fights/ch29.js';
 
-const REACH = 130;
 let say = () => {};
 
 export const FIGHTS = [
   {
-    script: admiral, st: admST, bot: admiralBot, friend: admiralFriend,
+    id: 'ch16', script: admiral, st: admST, bot: admiralBot, friend: admiralFriend,
     intro: 'Chapter 16: the Iron Admiral. YOU are the knight, FRIEND is the archer.',
     phase: {
       1: 'Phase 1: his gun crew runs to the side with more heroes. FRIEND stays right, so the left hatch opens for YOU.',
@@ -21,16 +25,20 @@ export const FIGHTS = [
     won: 'The Admiral limps away. Next: chapter 17.'
   },
   {
-    script: overseer, st: ovST, bot: overseerBot, friend: overseerFriend,
+    id: 'ch17', script: overseer, st: ovST, bot: overseerBot, friend: overseerFriend, danger: overseerDanger,
     intro: 'Chapter 17: the Iron Overseer. Same two heroes.',
     phase: {
       1: 'Phase 1: the belt pulls you right. Dodge the steam and break the three valves together.',
       2: 'Phase 2: shoot the gear on his arm to jam it, so workers get out the gate.',
       3: 'Phase 3: hold all five levers at once. The heroes take two, workers take three.'
     },
-    won: 'The furnace goes dark. Back to chapter 16.'
-  }
-];
+    won: 'The furnace goes dark. Next: chapter 20.'
+  },
+  ch20, ch23, ch29
+].filter(Boolean);
+// ONLY=ch20 (env, in node) runs just that fight
+const only = typeof process !== 'undefined' && process.env && process.env.ONLY;
+if (only) FIGHTS.splice(0, FIGHTS.length, ...FIGHTS.filter(f => f.id === only));
 
 // ---------------------------------------------------------------- pretend room
 
@@ -44,52 +52,6 @@ export function fakeRoom(uid) {
     remove: async path => { const u = path.split('/')[1]; if (db[u]) delete db[u].fight; }
   } };
   return r;
-}
-
-// ---------------------------------------------------------------- helpers
-
-const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
-const inReach = (from, t) => Math.hypot(t.x - from.x, t.y - (from.y - 14)) <= REACH - 4;
-
-// Where it is unsafe to stand soon: shells about to land, steam, the arm.
-function danger(G, F, x, y) {
-  let ax = 0, ay = 0, hot = false, soon = false;
-  for (const s of G.shells) {
-    const t = s.left + Math.max(0, s.fly);
-    if (t > 1300) continue;
-    const dx = x - s.x, dy = (y - s.y) * 1.7, d = Math.hypot(dx, dy);
-    if (d < 30) { hot = true; ax += (dx || 1) / (d || 1); ay += dy / (d || 1); if (t < 420) soon = true; }
-  }
-  const ST = F.st();
-  if (F.script === overseer && ST) {
-    (ST.jets || []).forEach(j => {
-      if (Math.abs(x - j.x) < 22 && (j.left < 1000)) { hot = true; ax += x >= j.x ? 1 : -1; if (j.left < 320) soon = true; }
-    });
-    const a = ST.arm;
-    if (a && (a.state === 'warn' || a.state === 'down') && a.at && Math.abs(x - a.at.x) < 30 && Math.abs(y - a.at.y) < 22) {
-      hot = true; ax += x >= a.at.x ? 1 : -1; ay += y >= a.at.y ? 0.6 : -0.6; if (a.state === 'down' || a.warnLeft < 320) soon = true;
-    }
-  }
-  return hot ? { ax, ay, soon } : null;
-}
-
-// Steer the real hero toward a spot, dodging, and shoot what is open in reach.
-function drive(G, F, goal) {
-  const h = G.hero, A = G.script.area;
-  const risk = danger(G, F, h.x, h.y);
-  if (risk) {
-    const n = Math.hypot(risk.ax, risk.ay) || 1;
-    goal = { x: h.x + risk.ax / n * 44, y: h.y + risk.ay / n * 44 };
-  }
-  G.target = { x: clamp(goal.x, 18, W - 18), y: clamp(goal.y, A.top, A.bottom) };
-  if (Math.hypot(G.target.x - h.x, G.target.y - h.y) < 4) G.target = null;
-  if (risk && risk.soon && G.dashCool <= 0) {
-    const n = Math.hypot(risk.ax, risk.ay) || 1;
-    G.face = { x: risk.ax / n, y: risk.ay / n };
-    G.dash();
-  }
-  if (G.shotCool <= 0 && G.script.targets(G).some(t => t.open && inReach(h, t))) G.shoot();
 }
 
 // ---------------------------------------------------------------- ch16 bots
@@ -127,6 +89,21 @@ function admiralFriend(G, F, f, dt) {
 }
 
 // ---------------------------------------------------------------- ch17 bots
+
+function overseerDanger(G, F, x, y) {
+  let ax = 0, ay = 0, hot = false, soon = false;
+  const ST = F.st();
+  if (F.script === overseer && ST) {
+    (ST.jets || []).forEach(j => {
+      if (Math.abs(x - j.x) < 22 && (j.left < 1000)) { hot = true; ax += x >= j.x ? 1 : -1; if (j.left < 320) soon = true; }
+    });
+    const a = ST.arm;
+    if (a && (a.state === 'warn' || a.state === 'down') && a.at && Math.abs(x - a.at.x) < 30 && Math.abs(y - a.at.y) < 22) {
+      hot = true; ax += x >= a.at.x ? 1 : -1; ay += y >= a.at.y ? 0.6 : -0.6; if (a.state === 'down' || a.warnLeft < 320) soon = true;
+    }
+  }
+  return hot ? { ax, ay, soon } : null;
+}
 
 function overseerBot(G, F) {
   const ST = F.st(), h = G.hero;
@@ -186,10 +163,6 @@ function overseerFriend(G, F, f, dt) {
   }
 }
 
-function shootFrom(f, t) {
-  f.k++;
-  f.tx = Math.round(t.x); f.ty = Math.round(t.y);
-}
 
 // ---------------------------------------------------------------- the friend
 

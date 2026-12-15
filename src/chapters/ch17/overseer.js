@@ -253,6 +253,7 @@ function armUpdate(G, dt) {
   }
   if (a.state === 'warn') {
     a.warnLeft -= dt;
+    if (!a.zone) a.zone = G.add.graphics().setDepth(14);   // a phase change can clear it mid-warning
     a.zone.clear();
     const blink = Math.floor(a.warnLeft / 90) % 2;
     a.zone.fillStyle(0xff4a3a, blink ? 0.2 : 0.36).fillEllipse(a.at.x, a.at.y, 46, 26);

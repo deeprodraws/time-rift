@@ -14,6 +14,7 @@
 // runs to three targets. With a partner in the same place they split the
 // jobs. Alone, you wedge the spot and run before it slips (src/core/coop.js).
 //
+export { architect as arena } from './architect.js';
 import { skipButton } from '../../core/testmode.js';
 import { paintArt } from './art.js';
 import { TILE } from '../../core/tiles.js';

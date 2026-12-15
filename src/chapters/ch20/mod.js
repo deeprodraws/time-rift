@@ -18,6 +18,7 @@
 // launch.js imports this file (world.module) and calls boot. WorldScene calls
 // create, enterArea, update and act (an "act" is {mod: "..."} in the data).
 
+export { marble as arena } from './marble.js';
 import { skipButton } from '../../core/testmode.js';
 import { paintArt, gameBackdrop, paintGround, paintPlace, propsOf } from './art.js';
 import { GAMES } from './games.js';

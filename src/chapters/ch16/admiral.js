@@ -26,46 +26,96 @@ const AMMO = 3, HAUL_MS = 3400, ROPE_FROM = { x: 240, y: 128 };
 // ---------------------------------------------------------------- painting
 
 function paintHarbor(c) {
-  // a Calicut sunset: one warm mood, the sun low behind the ship
-  wash(c, ['#280a28', '#681236', '#bc2a3c', '#f06a38', '#ffb45c', '#ffe2a0'], 0, 72);
+  // Calicut harbor on a bright tropical afternoon: a high sun, soft cumulus,
+  // clear green-blue water that deepens to dark teal where the heroes row
+  wash(c, ['#2a6fbe', '#3a88d2', '#5aa6e0', '#8ac6ec', '#bfe2f0'], 0, 60);
   const r = rnd(3), q = rnd(8);
-  for (let y = 2; y < 70; y += 3) for (let x = -20; x < W; x += 20 + q() * 50) {
-    if (q() < 0.5) rect(c, q() < 0.5 ? '#5a1634' : '#7a2038', x, y, 14 + q() * 60, 1);
-  }
-  for (let i = 12; i >= 1; i--) { c.globalAlpha = 0.06; oval(c, '#ffb050', 240, 74, 30 + i * 14, 20 + i * 8); }
+  // the high sun, off to the right, with a wide soft halo
+  for (let i = 10; i >= 1; i--) { c.globalAlpha = 0.045; oval(c, '#fff4c4', 394, 13, 12 + i * 8, 10 + i * 7); }
   c.globalAlpha = 1;
-  oval(c, '#ffd070', 240, 72, 46, 38); oval(c, '#ffe9a8', 240, 72, 38, 31); oval(c, '#fff6d0', 240, 72, 26, 21);
-  cloud(c, 58, 34, 1.1, ['#701a3a', '#c4404a', '#ff9a5c'], 3);
-  cloud(c, 424, 28, 1.2, ['#701a3a', '#c4404a', '#ff9a5c'], 9);
-  // Calicut on the far shore, in silhouette with a few lit windows
-  const T1 = '#4a1232', T2 = '#5e1a3a';
-  rect(c, T1, 0, 64, W, 8);
-  for (let i = 0; i < 26; i++) {
-    const x = i * 19 + (r() * 6 | 0), h = 5 + (r() * 9 | 0);
-    rect(c, i % 2 ? T1 : T2, x, 66 - h, 13 + (r() * 5 | 0), h + 4);
-    if (r() < 0.5) rect(c, '#ffb050', x + 3, 66 - h + 2, 2, 2);
+  oval(c, '#fff0b8', 394, 13, 10, 10); oval(c, '#fffbe6', 394, 13, 7, 7);
+  // cumulus: big and bright up high, small and hazy low over the shore
+  const CL = ['#a6c2dc', '#eef5fb', '#ffffff'], FAR = ['#a8cce0', '#d6eaf4', '#f2f9fc'];
+  cloud(c, 64, 22, 1.05, CL, 3); cloud(c, 196, 9, 0.7, CL, 5); cloud(c, 452, 30, 0.8, CL, 9);
+  cloud(c, 300, 46, 0.42, FAR, 11); cloud(c, 120, 48, 0.36, FAR, 13); cloud(c, 420, 50, 0.34, FAR, 7);
+  // the Ghats far inland, blue with haze, then nearer green hills
+  poly(c, '#8ab8c8', curve([[-10, 60], [0, 50], [60, 44], [130, 49], [200, 42], [270, 47], [340, 41], [420, 46], [490, 43], [490, 60]], false, 6).concat([[490, 62], [-10, 62]]));
+  poly(c, '#6aa49a', curve([[-10, 62], [30, 54], [90, 56], [160, 51], [230, 55], [300, 50], [370, 54], [430, 51], [490, 55]], false, 6).concat([[490, 64], [-10, 64]]));
+  for (let x = 0; x < W; x += 3 + q() * 5) rect(c, q() < 0.5 ? '#5a9482' : '#7ab0a2', x, 55 + q() * 7, 2 + q() * 4, 1);
+  // Calicut's town along the shore: whitewashed walls under red tile roofs
+  for (let i = 0; i < 30; i++) {
+    const x = i * 16.5 + (r() * 6 | 0), w = 8 + (r() * 6 | 0), h = 3 + (r() * 3 | 0), y = 66 - h;
+    rect(c, '#efe6d0', x, y, w, h); rect(c, '#c4b496', x + w - 2, y, 2, h);
+    poly(c, i % 3 ? '#c45a3a' : '#a84630', [[x - 1, y], [x + 2, y - 3], [x + w - 2, y - 3], [x + w + 1, y]]);
+    rect(c, '#e27a52', x + 2, y - 3, w - 4, 1);
+    if (r() < 0.6) rect(c, '#6a5a4a', x + 2 + (r() * (w - 4) | 0), y + 1, 1, 2);
   }
-  poly(c, T2, [[18, 66], [26, 40], [34, 66]]); for (let k = 0; k < 3; k++) rect(c, T1, 20 + k, 48 + k * 5, 12 - k * 2, 1);
-  poly(c, T1, [[444, 66], [448, 48], [452, 42], [456, 48], [460, 66]]); oval(c, T2, 452, 41, 4, 5);
-  // water: warm near the far shore, deep and calm where the heroes sail, so
-  // their boats stand out against it
-  wash(c, ['#8c2c4a', '#4a1840', '#22123a', '#140c2c', '#0a0820'], 72, H);
-  rect(c, '#ffb070', 0, 72, W, 1);
+  // a tall temple with tiered sloping roofs on the left of the town
+  for (let k = 0; k < 3; k++) {
+    const y = 61 - k * 5, w = 20 - k * 5;
+    rect(c, '#e6dcc4', 34 - w / 2 + 2, y, w - 4, 4);
+    poly(c, '#9c4028', [[34 - w / 2 - 2, y + 1], [34 - w / 2 + 3, y - 3], [34 + w / 2 - 3, y - 3], [34 + w / 2 + 2, y + 1]]);
+    rect(c, '#d06848', 34 - w / 2 + 3, y - 3, w - 6, 1);
+  }
+  rect(c, '#e0b040', 33, 43, 2, 4);
+  // the beach: warm sand catching the sun, a wet edge, and a line of surf
+  rect(c, '#f2dea4', 0, 66, W, 3); rect(c, '#fff0c4', 0, 66, W, 1); rect(c, '#cfb47c', 0, 69, W, 2);
+  for (let x = 0; x < W; x += 6 + q() * 14) rect(c, '#e2c98e', x, 67 + (q() * 2 | 0), 2 + q() * 4, 1);
+  // coconut palms leaning over the sand, with soft shadows on the beach
+  const palm = (x, h, lean, seed) => {
+    const p = rnd(seed), tx = x + lean, ty = 67 - h;
+    rect(c, '#c8ac74', x - 3, 69, 7, 1);
+    stroke(c, '#7a5a38', curve([[x, 68], [x + lean * 0.3, 68 - h * 0.5], [tx, ty]], false, 6), 2, 1);
+    for (let k = 0; k < 7; k++) {
+      const a = (k / 7) * Math.PI * 2 + p(), len = 6 + p() * 4, ex = tx + Math.cos(a) * len, ey = ty + Math.abs(Math.sin(a)) * 3 + (Math.sin(a) < 0 ? -1 : 2);
+      stroke(c, k % 2 ? '#2e7a3e' : '#3e9448', [[tx, ty], [(tx + ex) / 2, ty - 1.5], [ex, ey + 1]], 2, 1);
+    }
+    rect(c, '#6ab85a', tx - 2, ty - 1, 4, 1); oval(c, '#5a3a20', tx, ty + 1, 1.5, 1);
+  };
+  [[8, 15, 3], [58, 12, -3], [94, 14, 4], [182, 11, -2], [262, 13, 3], [312, 10, -3], [404, 14, 2], [436, 12, -4]].forEach(([x, h, l], i) => palm(x, h, l, 20 + i));
+  // a stone shore fort on the point to the right, with a round bastion
+  poly(c, '#b8a892', [[452, 68], [452, 56], [480, 56], [480, 68]]);
+  for (let x = 452; x < 480; x += 5) rect(c, '#b8a892', x, 53, 3, 3);
+  oval(c, '#c8b8a0', 462, 58, 7, 5); rect(c, '#c8b8a0', 455, 58, 14, 10);
+  rect(c, '#8c7c68', 455, 58, 3, 10); rect(c, '#e8dcc4', 466, 58, 3, 10); rect(c, '#e8dcc4', 455, 53, 14, 1);
+  for (let x = 455; x < 469; x += 4) rect(c, '#c8b8a0', x, 51, 2, 2);
+  rect(c, '#5a4c40', 461, 62, 2, 3); rect(c, '#9a8c78', 452, 60, 28, 1);
+  // water: bright and clear over the shallows, darker teal where the heroes row
+  wash(c, ['#7adcce', '#2ea6aa', '#146e7c', '#0f5a68', '#0c4e5c', '#0a4654', '#093e4a'], 71, H);
+  rect(c, '#f4fff8', 0, 71, W, 1); rect(c, '#b4f0e4', 0, 72, W, 1);
   for (let y = 74; y < H; y += 2) {
     const k = (y - 72) / (H - 72), far = Math.max(0, 1 - k * 2);
-    // long, soft ripples: lit near the shore, faint and sparse up close
-    for (let x = (y * 7) % 11 - 11; x < W; x += 10 + r() * (24 + k * 60)) {
-      const col = far > 0.4 ? (r() < 0.5 ? '#6a2450' : '#a04058') : (r() < 0.6 ? '#1e1844' : '#2c2458');
+    // long, soft ripples: bright near the shore, few and quiet up close
+    for (let x = (y * 7) % 11 - 11; x < W; x += 14 + r() * (30 + k * 70)) {
+      const col = far > 0.4 ? (r() < 0.6 ? '#52c0bc' : '#8adcd2') : (r() < 0.75 ? '#0a4452' : '#17707c');
       rect(c, col, x, y, 4 + r() * (10 + k * 30), 1);
     }
-    // the sun's glitter path, fading out before the heroes' water
-    if (far > 0) for (let n = 0; n < 4 * far + 1; n++) rect(c, r() < 0.4 ? '#ffe090' : '#ff8a44', 240 + (r() - 0.5) * (50 + k * 120), y, 2 + r() * 8 * (1 + k), 1);
+    // the sun's glints, scattered under it and fading before the heroes' water
+    if (far > 0) for (let n = 0; n < 2.4 * far; n++) rect(c, r() < 0.4 ? '#ffffff' : '#c8f6ec', 394 + (r() - 0.5) * (90 + k * 160), y, 1 + r() * 4 * (1 + k), 1);
   }
-  // the warship's dark reflection just under its hull
-  for (let y = 144; y < 166; y += 2) {
-    const w = 150 - (y - 144) * 4;
-    for (let x = 240 - w; x < 240 + w; x += 6 + r() * 10) rect(c, y % 4 ? '#0c0618' : '#1a0c26', x, y, 3 + r() * 9, 1);
+  // the warship's shadow on the water, cast a little left by the high sun
+  for (let y = 144; y < 168; y += 2) {
+    const w = 156 - (y - 144) * 4;
+    for (let x = 232 - w; x < 232 + w; x += 6 + r() * 10) rect(c, y % 4 ? '#08404a' : '#0b4a56', x, y, 3 + r() * 9, 1);
   }
+  // a soft darkening at the bottom corners, to hold the eye on the fight
+  for (let i = 0; i < 6; i++) { c.globalAlpha = 0.05; oval(c, '#04303a', 0, H, 120 - i * 14, 70 - i * 8); oval(c, '#04303a', W, H, 120 - i * 14, 70 - i * 8); }
+  c.globalAlpha = 1;
+}
+
+// The sea's moving light, drawn every frame over the harbor: glints on the
+// water, a few gulls high up, and the foam along the warship's waterline.
+function paintSea(c, f, gone) {
+  const r = rnd(5);
+  for (let i = 0; i < 40; i++) {
+    const x = (r() * 500 + f * (0.5 + r())) % 500 - 10, y = 150 + r() * 115;
+    if ((f + i * 3) % 24 < 14) rect(c, i % 3 ? '#2a9a9e' : '#9ae6dc', x, y + Math.sin((f + i) / 4), 3 + (i % 4), 1);
+  }
+  for (let i = 0; i < 5; i++) {
+    const x = (r() * W + f * (0.25 + r() * 0.2)) % (W + 40) - 20, y = 16 + r() * 26 + Math.sin(f / 9 + i) * 2, up = (f + i * 5) % 12 < 6;
+    rect(c, '#46586a', x - 3, y + (up ? -1 : 0), 3, 1); rect(c, '#46586a', x + 1, y + (up ? -1 : 0), 3, 1); rect(c, '#2e3c4c', x, y, 1, 1);
+  }
+  for (let x = 84; x < 398 && !gone; x += 9) rect(c, '#eafcff', x + Math.sin(f / 3 + x) * 3, 143 + Math.sin(f / 4 + x / 9) * 1.5, 7, 2);
 }
 
 // The warship's hull and rigging, without its crew or gunports.
@@ -238,21 +288,22 @@ const paintEscort = c => {   // faces right; flipped when sailing left
   rect(c, '#e0a848', 1, 20, 32, 1);
 };
 
-// A stone gun tower of the fort, for phase 2. The side facing the sun is lit.
+// A stone gun tower of the fort, for phase 2: sun-warmed stone, lit from the
+// high sun on the right, with a dark wet foot where it stands in the sea.
 const paintTower = side => c => {
-  const lit = side === 'L' ? 1 : -1, x0 = side === 'L' ? 0 : 54;
-  poly(c, '#8a7488', [[6, 14], [46, 14], [50, 96], [2, 96]]);
+  void side;
+  poly(c, '#c4a684', [[6, 14], [46, 14], [50, 96], [2, 96]]);
   onto(c, () => {
-    poly(c, '#4c3a4c', [[6, 14], [26, 14], [26, 96], [2, 96]].map(([x, y]) => [lit > 0 ? x : 52 - x + 2, y]));
-    poly(c, '#d8a080', lit > 0 ? [[40, 14], [46, 14], [50, 96], [44, 96]] : [[6, 14], [12, 14], [8, 96], [2, 96]]);
-    for (let y = 24; y < 94; y += 11) stroke(c, '#5a4658', [[4, y], [48, y]], 1);
-    for (let y = 24; y < 90; y += 22) for (let x = 14; x < 46; x += 16) rect(c, '#5a4658', x, y, 1, 11);
+    poly(c, '#8c6e54', [[6, 14], [22, 14], [20, 96], [2, 96]]);
+    poly(c, '#f2dcb4', [[40, 14], [46, 14], [50, 96], [44, 96]]);
+    for (let y = 24; y < 94; y += 11) stroke(c, '#9c7e62', [[4, y], [48, y]], 1);
+    for (let y = 24; y < 90; y += 22) for (let x = 14; x < 46; x += 16) rect(c, '#9c7e62', x, y, 1, 11);
+    rect(c, '#5a4636', 0, 88, 54, 10); rect(c, '#3a5a5a', 0, 92, 54, 6);
   });
-  rect(c, '#b89c8c', 0, 8, 52, 8); rect(c, '#d8b8a0', 0, 8, 52, 1);
-  for (let x = 0; x < 52; x += 13) { rect(c, '#b89c8c', x, 0, 8, 9); rect(c, '#d8b8a0', x, 0, 8, 1); }
-  oval(c, '#1c1424', 26, 46, 8, 8); oval(c, '#2c2438', 26, 45, 5, 5); oval(c, '#0c0614', 26, 46, 3, 3);
-  rect(c, '#1c1424', 18, 74, 16, 22);
-  void x0;
+  rect(c, '#d8bc96', 0, 8, 52, 8); rect(c, '#f6e4c0', 0, 8, 52, 1); rect(c, '#a88a6a', 0, 15, 52, 1);
+  for (let x = 0; x < 52; x += 13) { rect(c, '#d8bc96', x, 0, 8, 9); rect(c, '#f6e4c0', x, 0, 8, 1); rect(c, '#a88a6a', x, 0, 2, 9); }
+  oval(c, '#2a1c18', 26, 46, 8, 8); oval(c, '#3c2c26', 26, 45, 5, 5); oval(c, '#120a08', 26, 46, 3, 3);
+  rect(c, '#2a1c18', 18, 74, 16, 14);
 };
 
 const paintBarrel = c => {
@@ -479,15 +530,7 @@ export const admiral = {
     A.bake('adm_towerR', 54, 98, paintTower('R'), { outline: true });
     A.bake('adm_barrel', 10, 13, paintBarrel, { outline: true });
     A.bake('adm_merchant', 44, 40, paintDhow, { outline: true });
-    A.live((c, f) => {
-      const r = rnd(5);
-      for (let i = 0; i < 40; i++) {
-        const x = (r() * 500 + f * (0.5 + r())) % 500 - 10, y = 150 + r() * 115;
-        if ((f + i * 3) % 24 < 14) rect(c, i % 3 ? '#ff9a60' : '#ffd8a0', x, y + Math.sin((f + i) / 4), 3 + (i % 4), 1);
-      }
-      for (let i = 0; i < 18; i++) rect(c, i % 2 ? '#ffb050' : '#ffe8a0', (r() * W + f * 0.3) % W, 150 - ((f * (0.4 + r() * 0.5) + i * 37) % 140), 1, 1);
-      for (let x = 84; x < 398 && !ST?.gone; x += 9) rect(c, '#ffe8d8', x + Math.sin(f / 3 + x) * 3, 143 + Math.sin(f / 4 + x / 9) * 1.5, 7, 2);
-    });
+    A.live((c, f) => paintSea(c, f, ST?.gone));
     // the ship and everything on it move as one, so the rift can take it
     const ship = G.add.image(0, 0, shipKey).setOrigin(0);
     const guns = {}, hatches = {}, glow = {};

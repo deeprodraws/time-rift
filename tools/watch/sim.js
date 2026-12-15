@@ -70,7 +70,7 @@ function tickEvents(G) {
   (G._evs || []).forEach(ev => { while (!ev.dead && ev.next <= clock) { ev.next += ev.o.delay; try { ev.o.callback(); } catch (e) { if (errs++ < 5) console.error(e); } } });
 }
 
-for (let round = 0; round < 2; round++) {
+for (let round = 0; round < FIGHTS.length; round++) {
   started = null;
   const cfg = newFight();
   const { F } = current();

@@ -18,6 +18,7 @@
 //   vietnam   1954: carry rice to the kitchen, hear the camp, match the
 //                   leaders, then the rift on the ridge
 //
+export { divider as arena } from './divider.js';
 import { skipButton } from '../../core/testmode.js';
 import { paintArt } from './art.js';
 import { TILE } from '../../core/tiles.js';
