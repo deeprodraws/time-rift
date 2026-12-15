@@ -98,11 +98,28 @@ export async function intro(id) {
   const n = c.shots ? c.shots.length : '?';
   let last = -1, taps = 0;
   while (g.scene.isActive('Cutscene') && taps < 120) {
-    await sleep(900);
-    window.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', code: 'Space', keyCode: 32 }));
-    await sleep(60);
-    window.dispatchEvent(new KeyboardEvent('keyup', { key: ' ', code: 'Space', keyCode: 32 }));
+    await sleep(500);
+    c.input.keyboard.emit('keydown-SPACE');   // window key events do not reach Phaser in the pane
     taps++;
   }
   return { shots: n, taps, after: active(), errs: errs.slice(before) };
+}
+
+// Whole check of chapters: start, walk every area, play every minigame. Results go in window.__all.
+export async function chapters(ids) {
+  const g = G();
+  window.__all = {};
+  for (const id of ids) {
+    const before = errs.length;
+    const r = { id };
+    try {
+      if (!g.scene.isActive('Menu')) { g.scene.getScenes(true).forEach(s => s.scene.stop()); g.scene.start('Menu'); await sleep(2500); }
+      r.go = (await go(id)).active.join();
+      r.areas = await areas();
+      r.games = await games();
+    } catch (e) { r.fatal = e.message; }
+    r.errs = errs.slice(before);
+    window.__all[id] = r;
+  }
+  window.__all.done = true;
 }

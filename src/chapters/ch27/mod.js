@@ -24,6 +24,7 @@ import { playLearn } from '../../minigames/learn.js';
 import { LEARN } from '../../minigames/learn/ch27.js';
 import { playGame, GAMES } from './games.js';
 import { build } from './world.js';
+import * as coop from './coop27.js';
 
 const ITEM_NAMES = { paint: 'a pot of paint', stake: 'a boundary stake' };
 // Each load has one place to go, a counter and a "done" flag.
