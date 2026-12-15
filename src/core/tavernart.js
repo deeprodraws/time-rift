@@ -396,8 +396,17 @@ export function paintTavern(scene) {
   }, [86, 164, 12, 6]);
   sprite('plant2', 20, 20, 22, 120, s => s.plant(10, 20, true), [16, 114, 12, 6]);
   // the half wall between the nook and the main hall
-  vwall('hw_hearth', 168, 174, 120, 202, HALF);
-  post('p_hearth1', 171, 126); post('p_hearth2', 171, 202);
+  vwall('hw_hearth', 168, 174, 100, 202, HALF);   // leaves a narrow doorway by the stairs
+  post('p_hearth1', 171, 106); post('p_hearth2', 171, 202);
+  // a footstool, a basket of yarn and a stack of cushions fill the nook
+  sprite('footstool', 14, 10, 66, 170, s => { s.P(O, 1, 0, 12, 7); s.P('#9a3a2e', 2, 1, 10, 4); s.P('#a8463a', 2, 1, 10, 1); s.P('#5a1a16', 2, 5, 10, 1); s.P(O, 2, 7, 2, 3); s.P(O, 10, 7, 2, 3); }, [60, 164, 12, 6]);
+  sprite('yarn', 14, 12, 150, 114, s => {
+    s.P(O, 1, 4, 12, 8); s.P('#a8704a', 2, 5, 10, 6); for (let x = 3; x < 12; x += 2) s.P('#8a5a3a', x, 5, 1, 6);
+    s.E(O, 5, 4, 3, 3); s.E('#3f86b5', 5, 4, 2, 2); s.E(O, 9, 3, 3, 3); s.E('#e8b84a', 9, 3, 2, 2); s.P('#e8b84a', 11, 6, 2, 1);
+  }, [144, 108, 12, 6]);
+  sprite('cushions', 18, 12, 156, 186, s => {
+    s.E(O, 9, 9, 8, 3); s.E('#2f7a5a', 9, 9, 7, 2); s.E(O, 9, 6, 7, 3); s.E('#c79a2e', 9, 6, 6, 2); s.E(O, 9, 3, 6, 3); s.E('#a8463a', 9, 3, 5, 2);
+  }, [147, 180, 18, 6]);
 
   // ===== 3. the Codex library (bottom left) =====
   // the wall between the nook and the library, with an arch in it.
@@ -578,13 +587,27 @@ export function paintTavern(scene) {
   sprite('barrels', 24, 16, 452, 150, s => { s.barrel(1, 16); s.barrel(12, 16); }, [440, 142, 24, 8]);
   sprite('crates', 28, 26, 452, 182, s => { s.crate(2, 26); s.crate(14, 26); s.crate(8, 15); }, [438, 174, 28, 8]);
   // its half wall and the rail along its front edge
-  vwall('hw_bar', 338, 344, 120, 188, HALF);
-  post('p_bar1', 341, 126); post('p_bar2', 341, 188);
+  vwall('hw_bar', 338, 344, 100, 188, HALF);
+  post('p_bar1', 341, 106); post('p_bar2', 341, 188);
+  sprite('bartable2', 22, 22, 378, 160, s => { s.roundTable(11, 22, 8); s.mug(5, 12, '#6a7a8a'); s.candle(12, 12, 3); }, [370, 152, 16, 8]);
   hwall('hw_barfront', 380, 466, 184, 190, HALF);
   post('p_bar3', 383, 190);
 
   // ===== 6. the main hall =====
   const table = (key, x, y, r, extra) => sprite(key, r * 2 + 6, r + 16, x, y, s => { s.roundTable(r + 3, r + 16, r); if (extra) extra(s, r + 3, r + 16); }, [x - r, y - 8, r * 2, 8]);
+  k.rug(214, 146, 30, 11, '#2f4a3a', '#c79a2e', '#e8b84a');
+  k.rug(300, 146, 30, 11, '#5a2a4a', '#c79a2e', '#f08fb0');
+  k.rug(256, 204, 30, 11, '#7a2420', '#e8b84a', '#f4d03f');
+  k.rug(214, 250, 30, 11, '#22305a', '#c79a2e', '#7df0ff');
+  k.rug(304, 250, 30, 11, '#4a3a1a', '#e8b84a', '#c79a2e');
+  sprite('coatrack', 16, 34, 186, 106, s => {
+    s.P(O, 7, 4, 2, 28); s.P('#6a4430', 7, 4, 1, 28); s.P(O, 3, 31, 10, 3); s.P('#4a2e20', 4, 31, 8, 2);
+    s.P(O, 2, 4, 12, 2); s.P(O, 1, 6, 6, 12); s.P('#2f4a7a', 2, 6, 4, 11); s.P(O, 9, 6, 6, 9); s.P('#8a3026', 10, 6, 4, 8);
+    s.E(O, 8, 2, 4, 2); s.E('#5a3a22', 8, 2, 3, 1);
+  }, [180, 100, 12, 6]);
+  sprite('hallplant', 20, 20, 190, 210, s => s.plant(10, 20, true), [184, 204, 12, 6]);
+  sprite('hallkegs', 24, 16, 324, 210, s => { s.barrel(1, 16); s.barrel(12, 16); }, [312, 202, 24, 8]);
+  sprite('hallbarrel', 14, 22, 326, 108, s => { s.barrel(1, 22); s.plant(7, 9); }, [320, 100, 12, 8]);
   table('t1', 214, 148, 14, (s, cx, fy) => {   // the board-game table
     const ty = fy - 12;
     s.P(O, cx - 7, ty - 3, 14, 6);
@@ -653,6 +676,17 @@ export function paintTavern(scene) {
     s.P(O, 0, 0, 12, 9); s.P('#3a3440', 1, 1, 10, 7); s.P('#f4ead0', 2, 1, 8, 6);
     for (let i = 0; i < 3; i++) s.P('#22202e', 3, 2 + i * 2, 6, 1);
   }, null);
+  sprite('piano', 32, 30, 438, 304, s => {
+    const Q = s.P;
+    Q(O, 0, 0, 32, 30); Q('#4a2418', 1, 1, 30, 28); Q('#6a3424', 1, 1, 30, 2); Q('#2a120c', 27, 1, 4, 28);
+    Q('#c79a2e', 4, 4, 22, 1); Q('#3a1a12', 4, 6, 22, 7);
+    Q(O, 0, 13, 32, 5); Q('#f4ead0', 2, 14, 26, 3); for (let x = 3; x < 28; x += 3) Q('#22202e', x, 14, 1, 2);
+    Q('#3a1a12', 3, 19, 24, 9); Q('#5a2a1c', 3, 19, 24, 1); s.candle(26, 4, 3); s.P('#f4ead0', 8, 2, 8, 3);
+  }, [422, 296, 32, 8]);
+  sprite('cases', 24, 18, 376, 314, s => {
+    s.P(O, 0, 6, 22, 11); s.P('#3a3440', 1, 7, 20, 9); s.P('#5a5468', 1, 7, 20, 1); s.P('#c79a2e', 10, 10, 2, 2);
+    s.E(O, 14, 5, 8, 5); s.E('#8a4a2a', 14, 5, 7, 4); s.P('#c98a5a', 9, 3, 8, 1);
+  }, [364, 308, 24, 6]);
   L(410, 250, 80, [255, 170, 110], 0.55);
 
   // --- on top: the front wall, and bunting over the stage ---
@@ -674,6 +708,7 @@ export function paintTavern(scene) {
     // the bar
     ...[368, 388, 408, 428, 448].map(x => ({ x, y: 123, dir: 6, kind: 'stool' })),
     { x: 404, y: 164, dir: 0, kind: 'stool' }, { x: 436, y: 164, dir: 4, kind: 'stool' },
+    { x: 364, y: 160, dir: 0, kind: 'stool' }, { x: 392, y: 160, dir: 4, kind: 'stool' },
     // the main hall tables
     { x: 196, y: 148, dir: 0, kind: 'stool' }, { x: 232, y: 148, dir: 4, kind: 'stool' },
     { x: 282, y: 148, dir: 0, kind: 'stool' }, { x: 318, y: 148, dir: 4, kind: 'stool' }, { x: 300, y: 160, dir: 6, kind: 'stool' },

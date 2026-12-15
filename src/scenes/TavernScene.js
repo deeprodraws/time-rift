@@ -26,7 +26,7 @@ import { TAVERN_PEOPLE, TAVERN_CHATS, TAVERN_DRINKS } from '../data/tavern.js';
 import { TavernPeers } from '../net/TavernPeers.js';
 
 const SPEED = 70;
-const Z = 1.25;
+const Z = 2;   // closer than the hub, so you see the room you're in and find the rest by walking
 const NAME_KEY = 'timeRiftName';
 const EMOTES = [
   { id: 'wave', key: 'ONE', label: '1 Wave', ms: 1800 },
@@ -232,7 +232,7 @@ export default class TavernScene extends Phaser.Scene {
 
     music.play('tavern');
     this.cameras.main.fadeIn(500, 0, 0, 0);
-    this.moveCamera();
+    this.moveCamera(true);
     let seen = true;
     try { seen = !!localStorage.getItem('timeRift.tavernSeen'); localStorage.setItem('timeRift.tavernSeen', '1'); } catch (e) { /* private mode */ }
     if (!seen) {
@@ -649,10 +649,14 @@ export default class TavernScene extends Phaser.Scene {
 
   // ---------- frame ----------
 
-  moveCamera() {
+  moveCamera(snap) {
     const top = 16 / Z, bot = 15 / Z;
-    this.camX = clamp(this.px - this.VW / 2, 0, this.mapW - this.VW);
-    this.camY = clamp(this.py - 8 - this.VH / 2, -top, this.mapH - this.VH + bot);
+    const tx = clamp(this.px - this.VW / 2, 0, this.mapW - this.VW);
+    const ty = clamp(this.py - 8 - this.VH / 2, -top, this.mapH - this.VH + bot);
+    // glide after you rather than jump, so the rooms slide into view
+    const k = snap || this.camX === undefined ? 1 : Math.min(1, (this.dt || 16) * 0.012);
+    this.camX = this.camX === undefined ? tx : this.camX + (tx - this.camX) * k;
+    this.camY = this.camY === undefined ? ty : this.camY + (ty - this.camY) * k;
     const x = -Math.round(this.camX * Z), y = -Math.round(this.camY * Z);
     [this.layer, this.top, this.night, this.fx].forEach(c => c.setPosition(x, y));
   }
