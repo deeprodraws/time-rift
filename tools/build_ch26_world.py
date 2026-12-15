@@ -543,7 +543,7 @@ WALL = dict([
       T(["The plan is the plan."])),
     P('eplanner', 'State Planner', 'c26_eplanner',
       S(["The plan says what the factories make. Help me sort the goods as they come down the belt."], ['c26_wall>=3', '!plan_played'], mod='game:plan'),
-      T(["Tanks and tractors on time. Bathtub plugs, maybe next year."], ['plan_played']),
+      T(["Tanks and steel on time. Bathtub plugs, maybe next year."], ['plan_played']),
       T(["Hear my neighbors first, then come and see the plan."])),
     P('athlete', 'Young Athlete', 'c26_athlete',
       S(["The state finds talented kids and trains us for sport. Medals show the world our system works.",
@@ -574,7 +574,7 @@ WALL = dict([
 
 def moscow():
     m = Map(42, 28)
-    m.rect(1, 3, 40, 12, ','); m.rect(1, 15, 40, 3, '_'); m.rect(1, 18, 12, 9, ':'); m.rect(26, 21, 15, 6, ':')
+    m.rect(1, 3, 40, 12, ','); m.rect(1, 15, 40, 3, '_')
     m.frame('kremlin', gaps=side(0, (20, 21)))
     m.exit('x', side(0, (20, 21)))
     m.wall('kremlin', 1, 1, 40, 2)
@@ -596,6 +596,7 @@ def moscow():
     m.put(2, 4, '*'); m.put(25, 26, '*'); m.put(40, 4, '*')
     m.put(39, 25, 'G')
     m.deco('c26_snowheap', 14, 11, half=1); m.deco('c26_snowheap', 36, 9, half=1); m.deco('c26_snowheap', 5, 13, half=1)
+    m.deco('c26_snowheap', 9, 23, half=1); m.deco('c26_snowheap', 34, 20, half=1); m.deco('c26_birch', 13, 24); m.deco('c26_birch', 27, 20)
     return m
 
 
@@ -604,7 +605,7 @@ MOSCOW = dict([
       S(["Welcome to Moscow. Stalin is gone, and we are about to beat the Americans into space.",
          "But first understand what changed here. Talk to three Muscovites."], ['!c26_mos_met'],
         'After Stalin died in 1953, the Soviet Union stayed a one-party state but loosened some controls. Science got huge support.', 'c26_mos_met'),
-      T(["The archivist can help you put the years since Stalin in order."], ['c26_mos>=3', '!thaw_played'], True),
+      T(["The archivist can help you put the big events of these years in order."], ['c26_mos>=3', '!thaw_played'], True),
       S(["Now my rocket. Fill the tanks and fire each stage at the right moment."], ['thaw_played', '!sputnik_played'], mod='game:sputnik'),
       S(["Beep, beep, beep. Sputnik, the first satellite, going round the Earth! The Americans are stunned.",
          "This stone fell out of the sky the moment it launched. Take it to your rift."], ['sputnik_played', '!c26_mos_done'],
@@ -627,7 +628,7 @@ MOSCOW = dict([
         'In the Soviet Union most married women worked, and women came to dominate medicine, though such jobs had lower pay and status than many men\'s.', 'seen_doctor', 'c26_mos'),
       T(["Two jobs, really. One at the hospital, one at home."])),
     P('archivist', 'Archivist', 'c26_archivist',
-      S(["My files are all out of order. Put the big events since Stalin in the right sequence."], ['c26_mos>=3', '!thaw_played'], mod='game:thaw'),
+      S(["My files are all out of order. Put the big events of these years in the right sequence."], ['c26_mos>=3', '!thaw_played'], mod='game:thaw'),
       T(["History in the right order. The rocket man is waiting for you."], ['thaw_played']),
       T(["Talk to the people in the square first."])),
     P('farmer', 'Farm Volunteer', 'c26_farmer',
@@ -783,27 +784,27 @@ CAUSE = [('Bridges and rail lines lay in ruins', 'Food could not reach hungry ci
     ('The Soviets put missiles in Cuba', 'A crisis ended with the missiles removed'),
     ('Western Europe needed more workers', 'Guest workers came from Turkey, Africa and Asia')]
 
-# every shot is painted in src/cutscenes/ch26.js
+# shots use the shared backdrops in src/core/backdrops.js
 CUTSCENES = {
     'intro': [
-        {'anim': 'ch26/ruins', 'title': 'West and East', 'sub': 'Europe, 1945',
+        {'bg': 'city', 'weather': 'ash', 'title': 'West and East', 'sub': 'Europe, 1945',
          'lines': [
              {'text': 'The war is over. Cities lie in rubble, and food cannot get through.'},
              {'text': 'Two new giants stand over the ruins: the United States and the Soviet Union.'}]},
-        {'anim': 'ch26/curtain', 'title': 'An Iron Curtain', 'sub': '1946', 'cut': 'wipe',
+        {'bg': 'walls', 'title': 'An Iron Curtain', 'sub': '1946', 'cut': 'wipe',
          'lines': [
              {'text': 'A line comes down across Europe. Democracy on one side, communist rule on the other.'}]},
-        {'anim': 'ch26/airlift', 'title': 'The Cold War', 'sub': 'Berlin, 1948', 'cut': 'wipe',
+        {'bg': 'plain', 'weather': 'rain', 'title': 'The Cold War', 'sub': 'Berlin, 1948', 'cut': 'wipe',
          'lines': [
              {'text': 'No shots, but no peace either. Over a blockaded city, planes roar day and night.'},
              {'text': 'Then the sky tears open, and the heroes fall into the rubble of 1945.'}]},
     ],
     'outro': [
-        {'anim': 'ch26/wall', 'title': 'Two Europes', 'sub': 'Divided for a generation',
+        {'bg': 'walls', 'title': 'Two Europes', 'sub': 'Divided for a generation',
          'lines': [
              {'text': 'The West grew rich and restless. The East grew steel and lines at the shops.'},
              {'text': 'Both lived under the shadow of the bomb.'}]},
-        {'anim': 'ch26/sputnik',
+        {'bg': 'rift', 'weather': 'stars',
          'lines': [
              {'text': 'A small beeping star crosses the sky, and the rift closes behind it.'}]},
     ],

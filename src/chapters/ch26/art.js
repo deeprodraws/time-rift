@@ -845,14 +845,40 @@ function paintQuest(scene) {
   T('c26_span', 34, 24, p => { const { R } = p; p.block('#5a5a62', 0, 6, 34, 10); for (let x = 2; x < 32; x += 6) p.L('#7a7a82', x, 6, x + 6, 15); R('#3a2a20', 0, 2, 34, 4); for (const j of [2, 4]) R('#b8bcc4', 0, j, 34, 1); p.A('#101820', 0.4, 0, 16, 34, 6); });
   T('c26_beam', 34, 8, p => { p.block('#6a6a72', 0, 2, 34, 6); for (let x = 3; x < 32; x += 6) p.L('#8a8a92', x, 2, x + 4, 7); p.R('#3a3a42', 16, 0, 2, 2); });
   T('c26_train', 30, 40, p => { const { R, E } = p; p.block('#3a3a42', 4, 6, 22, 30); R('#22202e', 7, 10, 16, 8); R('#c8262c', 4, 28, 22, 2); E('#8a8890', 15, 2, 6, 3, 0.6); R('#e8e4d8', 8, 34, 14, 4); });
-  T('c26_plane', 72, 40, p => {
-    const { R, E } = p;
-    E('#1a0c2a', 38, 37, 30, 3, 0.25);
-    R('#b8bcc4', 4, 16, 64, 8); R('#e8ecf0', 4, 16, 64, 2); R('#7a8088', 4, 23, 64, 1);
-    for (let i = 0; i < 6; i++) R('#3a4a5a', 46 - i * 7, 18, 3, 2);
-    R('#a8acb4', 26, 8, 14, 24); R('#d8dce0', 26, 8, 14, 2);
-    R('#a8acb4', 4, 10, 6, 6); R('#3a4a5a', 62, 17, 5, 3);
-    for (const y of [10, 28]) { E('#5a5a62', 32, y, 4, 3); R('#22202e', 30, y - 3, 1, 6); }
+  // A twin-engine cargo plane seen from above, nose to the right, with its
+  // shadow cast down and to the right on the apron.
+  T('c26_plane', 96, 64, p => {
+    const { R, E, c } = p;
+    const shape = (col, dx, dy) => {
+      E(col, 44 + dx, 28 + dy, 37, 5.5);                 // fuselage
+      E(col, 79 + dx, 28 + dy, 5, 4.5);                  // round nose
+      R(col, 38 + dx, 3 + dy, 12, 50);                   // wing
+      E(col, 44 + dx, 3 + dy, 6, 2.5); E(col, 44 + dx, 53 + dy, 6, 2.5);   // wing tips
+      R(col, 7 + dx, 16 + dy, 8, 24);                    // tail plane
+      R(col, 50 + dx, 12 + dy, 10, 6); R(col, 50 + dx, 38 + dy, 10, 6);   // engines
+    };
+    // the shadow on the ground: the same shape, then made see-through in one go
+    shape('#1a0c2a', 5, 7);
+    const img = c.getImageData(0, 0, 96, 64);
+    for (let i = 3; i < img.data.length; i += 4) if (img.data[i]) img.data[i] = 104;
+    c.putImageData(img, 0, 0);
+    shape('#a8aeb8', 0, 0);
+    // light from the top left: bright upper edges, dark lower edges
+    E('#d6dbe2', 42, 26, 34, 2.6); R('#e8ecf0', 12, 24, 64, 1);
+    R('#7c828c', 10, 32, 66, 1); R('#6a707a', 18, 33, 54, 1);
+    R('#c8ced6', 38, 3, 12, 2); R('#e2e6ea', 39, 3, 10, 1); R('#868c96', 38, 51, 12, 2);
+    R('#8e949e', 48, 5, 2, 46);                          // trailing shade of the wing
+    R('#c4cad2', 7, 16, 8, 1); R('#868c96', 7, 39, 8, 1); R('#2a3a5a', 9, 18, 4, 20);
+    // engines and spinning propellers
+    for (const y of [12, 38]) {
+      R('#6a707a', 50, y, 10, 6); R('#8e949e', 50, y, 10, 2); R('#2a2a32', 59, y + 1, 2, 4);
+      p.A('#e8ecf0', 0.55, 61, y - 4, 1, 14); p.A('#e8ecf0', 0.3, 62, y - 3, 1, 12);
+    }
+    // cockpit glass, windows, and a blue band with a white star
+    R('#2a3a52', 76, 25, 4, 6); R('#8ab4d8', 77, 26, 2, 2);
+    for (let i = 0; i < 7; i++) R('#3a4a5e', 66 - i * 6, 26, 2, 1);
+    R('#2a4a8a', 30, 23, 4, 10); R('#f4f4f0', 31, 27, 2, 2);
+    E('#2a4a8a', 44, 11, 3, 3); R('#f4f4f0', 43, 10, 2, 2); E('#2a4a8a', 44, 45, 3, 3); R('#f4f4f0', 43, 44, 2, 2);
   });
   T('c26_crate', 14, 12, p => { p.block('#8a6a44', 0, 0, 14, 12); p.R('#e8dcc0', 4, 4, 6, 4); p.L('#6a4a2a', 0, 0, 13, 11); });
   T('c26_coal', 14, 12, p => { p.block('#7a7a62', 0, 2, 14, 10); p.E('#22201e', 7, 3, 6, 3); p.R('#e8dcc0', 4, 6, 6, 3); });
@@ -1099,6 +1125,26 @@ export function paintArt(scene) {
     const t = scene.textures.get(k + suf), src = t.getSourceImage();
     if (!src.getContext) return;
     fade(src.getContext('2d'), src.width, src.height, 0.62);
+    if (t.refresh) t.refresh(); else t.source[0].update();
+  }));
+  // Marchers carry placards on their poles, not lamps: a painted board over the pole's top.
+  if (fresh) [['c26_marcher', '#c8262c'], ['c26_marcher2', '#22202e'], ['c26_antiwar', '#3a7a4a']].forEach(([k, ink]) => ['', '_w', '_u', '_uw'].forEach(suf => {
+    const t = scene.textures.get(k + suf), src = t && t.getSourceImage && t.getSourceImage();
+    if (!src || !src.getContext) return;
+    const c = src.getContext('2d'), w = src.width, d = c.getImageData(0, 0, w, src.height).data;
+    let top = null;   // the gold knob on top of the pole
+    for (let y = 0; y < 10 && !top; y++) for (let x = 14; x < w; x++) {
+      const i = (y * w + x) * 4;
+      if (d[i + 3] > 200 && d[i] > 190 && d[i + 1] > 110 && d[i + 1] < 200 && d[i + 2] < 110) { top = [x, y]; break; }
+    }
+    if (!top) return;
+    const bx = Math.min(w - 9, top[0] - 3), by = 0;
+    const R = (col, x, y, ww, hh) => { c.fillStyle = col; c.fillRect(x, y, ww, hh); };
+    R('#07040c', bx, by, 9, 7);            // outline
+    R('#f1ece0', bx + 1, by + 1, 7, 5);    // the board
+    R('#d8d0c0', bx + 1, by + 5, 7, 1);    // its shaded lower edge
+    R(ink, bx + 2, by + 2, 5, 1); R(ink, bx + 2, by + 4, 3, 1);   // painted words
+    R('#8a5230', top[0] - 1, by + 7, 1, top[1] + 3 - by - 7 > 0 ? top[1] + 3 - by - 7 : 1);   // the pole under the board
     if (t.refresh) t.refresh(); else t.source[0].update();
   }));
 }

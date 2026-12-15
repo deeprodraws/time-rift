@@ -280,7 +280,8 @@
  "cutscenes": {
   "intro": [
    {
-    "anim": "ch26/ruins",
+    "bg": "city",
+    "weather": "ash",
     "title": "West and East",
     "sub": "Europe, 1945",
     "lines": [
@@ -293,7 +294,7 @@
     ]
    },
    {
-    "anim": "ch26/curtain",
+    "bg": "walls",
     "title": "An Iron Curtain",
     "sub": "1946",
     "cut": "wipe",
@@ -304,7 +305,8 @@
     ]
    },
    {
-    "anim": "ch26/airlift",
+    "bg": "plain",
+    "weather": "rain",
     "title": "The Cold War",
     "sub": "Berlin, 1948",
     "cut": "wipe",
@@ -320,7 +322,7 @@
   ],
   "outro": [
    {
-    "anim": "ch26/wall",
+    "bg": "walls",
     "title": "Two Europes",
     "sub": "Divided for a generation",
     "lines": [
@@ -333,7 +335,8 @@
     ]
    },
    {
-    "anim": "ch26/sputnik",
+    "bg": "rift",
+    "weather": "stars",
     "lines": [
      {
       "text": "A small beeping star crosses the sky, and the rift closes behind it."
@@ -8235,7 +8238,7 @@
         },
         {
          "lines": [
-          "Tanks and tractors on time. Bathtub plugs, maybe next year."
+          "Tanks and steel on time. Bathtub plugs, maybe next year."
          ],
          "if": [
           "plan_played"
@@ -8454,15 +8457,15 @@
      "X________________________________________X",
      "X________________________________________X",
      "X________________________________________X",
-     "X::::::::::::.......X....................X",
-     "X::::::::::::............................X",
-     "x::X:::::::::............................X",
-     "x:::::::::X::...XXXXXXXXX.:::::::::::::::X",
-     "X::::::::::::...XXXXXXXXX.::::::::::::X::X",
-     "X::::::::::::...XXXXXXXXX.:::::::::::::::X",
-     "X:::::X::::::...XXXXXXXXX.::::X::::::::::X",
-     "X::::::::::::.............:::::::::::::G:X",
-     "X::::::::::::............*:::::::::::::::X",
+     "X...................X....................X",
+     "X........................................X",
+     "x..X.......................X.....XXX.....X",
+     "x.........X.....XXXXXXXXX................X",
+     "X...............XXXXXXXXX.............X..X",
+     "X.......XXX.....XXXXXXXXX................X",
+     "X.....X......X..XXXXXXXXX.....X..........X",
+     "X......................................G.X",
+     "X........................*...............X",
      "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
     ],
     "c26": {
@@ -9549,6 +9552,26 @@
        "c26_snowheap",
        5,
        13
+      ],
+      [
+       "c26_snowheap",
+       9,
+       23
+      ],
+      [
+       "c26_snowheap",
+       34,
+       20
+      ],
+      [
+       "c26_birch",
+       13,
+       24
+      ],
+      [
+       "c26_birch",
+       27,
+       20
       ]
      ],
      "moving": [
@@ -9610,7 +9633,7 @@
         },
         {
          "lines": [
-          "The archivist can help you put the years since Stalin in order."
+          "The archivist can help you put the big events of these years in order."
          ],
          "if": [
           "c26_mos>=3",
@@ -9783,7 +9806,7 @@
        "talk": [
         {
          "lines": [
-          "My files are all out of order. Put the big events since Stalin in the right sequence."
+          "My files are all out of order. Put the big events of these years in the right sequence."
          ],
          "if": [
           "c26_mos>=3",

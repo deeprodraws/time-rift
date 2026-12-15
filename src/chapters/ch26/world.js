@@ -279,8 +279,12 @@ function smallArt(S, id) {
   t('c26_flag_' + id, 18, 40, ({ R }) => {
     R('#3a2c22', 1, 2, 2, 38); R('#8a7a6a', 1, 2, 1, 38); R('#e8b84a', 0, 0, 4, 2);
     for (let x = 3; x < 17; x++) { const y = 4 + Math.round(Math.sin(x / 2.5) * 1.5); R(f1, x, y, 1, 11); R(sh(f1, 0.6), x, y, 1, 1); if (x % 7 < 2) R(sh(f1, -0.5), x, y + 1, 1, 10); }
-    // a mark on the cloth: a gold star in the East, a stripe in the West
-    if (id === 'moscow' || id === 'wall') { R(f2, 5, 6, 3, 3); R(f2, 6, 5, 1, 5); R(f2, 4, 7, 5, 1); } else R(f2, 3, 10, 14, 2);
+    // a mark on the cloth: a small star over a hammer and sickle in the East, a stripe in the West
+    if (id === 'moscow' || id === 'wall') {
+      R(f2, 5, 5, 1, 1);                                                    // star
+      R(f2, 4, 8, 1, 2); R(f2, 5, 10, 2, 1); R(f2, 7, 9, 1, 1); R(f2, 7, 8, 1, 1);   // sickle
+      R(f2, 5, 7, 3, 1); R(f2, 6, 8, 1, 2);                                  // hammer
+    } else R(f2, 3, 10, 14, 2);
   });
   t('c26_washing', 48, 22, ({ R, L }) => { L('#3a2c22', 0, 2, 47, 2); [['#c4bca8', 3], ['#8a5448', 14], ['#6a7068', 26], ['#b0a48c', 37]].forEach(([c, x], i) => { R(c, x, 3, 9, 14 + (i % 2) * 3); R(sh(c, 0.8), x, 3, 2, 14); R(sh(c, -0.8), x + 7, 3, 2, 14); }); });
   t('c26_leaf', 4, 3, ({ R }) => { R('#a8603a', 0, 1, 3, 1); R('#c8883a', 1, 0, 2, 2); }, true);
@@ -302,7 +306,7 @@ const GRADE = {
 // guard towers light themselves.
 const LIGHTS = {
   ruins: [[37, 3, 'warm', 0.5]],
-  berlin: [...[2, 6, 10, 14, 18, 22, 26, 30, 34, 38, 42].flatMap(x => [[x, 2.6, 'dot', 1], [x, 7.4, 'dot', 1]])],
+  berlin: [...[2, 6, 10, 14, 18, 22, 26, 30, 34, 38, 42].flatMap(x => [[x, 3.15, 'dot', 0.7], [x, 6.55, 'dot', 0.7]])],
   boom: [],
   protest: [[30, 4.5, 'cold', 1.1], [10, 4, 'warm', 1.2], [36, 22.5, 'warm', 0.8], [24, 23.5, 'warm', 0.9], [8, 23, 'warm', 0.5]],
   wall: [[12, 15, 'warm', 0.6], [5, 4.5, 'warm', 0.9], [22, 4, 'cold', 0.4], [36, 14, 'cold', 0.5]],
