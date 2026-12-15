@@ -50,6 +50,7 @@ Last updated 2026-12-14. A new chat can start from this file: "Read TODO.md in t
 - [ ] Cutscenes redone as our own pixel animation for chapters 16 to 22 (src/cutscenes/, kit in src/core/anime.js, check with tools/cine.html). Owner liked them. 16 and 19 to 22 play through inside the game with no errors (2026-12-14). Still to check: chapters outside 16 to 22
 
 ## Questions to answer
+- [ ] PixelLab people: 15 made 2026-12-14 (all 40 trial generations used, 2 each, one at a time). Download them and run `python tools/import_npcs.py <unzipped folder>`. Add new ones to NAMES in that file
 - [ ] After all 30 chapters: how many characters are in the game, and how many PixelLab credits to make a sprite for each
 
 ## Chores

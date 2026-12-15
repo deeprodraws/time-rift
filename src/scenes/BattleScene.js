@@ -8,6 +8,7 @@
 // front of the boss, a spreading danger, or the boss opening up. Every so often
 // a History Strike asks the whole team one textbook question.
 
+import { roomEmotes } from '../net/Emotes.js';
 import { testOn, skipButton } from '../core/testmode.js';
 import { W, H, BOX, CLASSES, BALANCE as B } from '../config.js';
 import { fitCamera } from '../core/pixel.js';
@@ -81,6 +82,8 @@ export default class BattleScene extends Phaser.Scene {
     if (testOn() && this.cfg.mode === 'local') skipButton(this, null, () => this.session.send({ type: 'testwin' }), 'WIN >>', W - 74, 4);
 
     this.bindSession();
+    // In a room: emotes, shown over each player's card.
+    if (this.cfg.room) roomEmotes(this, this.cfg.room, { x: W - 22, y: 34, place: uid => this.panels[uid] && { x: this.panels[uid].cx + 20, y: this.panels[uid].y + 6 } });
     this.session.on('hostLeft', () => {
       if (this.ended) return;
       this.ended = true;
@@ -92,7 +95,7 @@ export default class BattleScene extends Phaser.Scene {
       this.time.delayedCall(2500, () => { sfx.play('exit'); this.scene.start('Menu'); });
     });
     this.input.keyboard.on('keydown', ev => {
-      if (!(ev.key >= '1' && ev.key <= '9')) return;
+      if (!(ev.key >= '1' && ev.key <= (this.cfg.room ? '4' : '9'))) return;   // in a room 5 to 0 are emotes
       if (this.rift) this.pickRift(Number(ev.key) - 1);
       else this.minigame.onKey(Number(ev.key));
     });

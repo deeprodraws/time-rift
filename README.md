@@ -304,6 +304,9 @@ class screen, and reads the 4-letter room code out loud. Everyone else clicks
 host presses EXPLORE TOGETHER (walk the chapter as a group, sharing time shards,
 then fight the boss) or Skip to boss.
 
+**Emotes:** press 5 to 0 (or click the face button) to show Hi, Nice, Love it,
+Help, Haha or Over here above your hero, in the world and in the boss fight.
+
 The host should keep the game tab in front. If the host closes the tab, the
 room is deleted and everyone returns to the menu.
 
