@@ -285,7 +285,7 @@
     "sub": "The world, 1990 to 2019",
     "lines": [
      {
-      "text": "In November 1989, crowds climbed the Berlin Wall. The Cold War was ending."
+      "text": "In 1989, crowds breached the Berlin Wall. The Cold War was ending."
      },
      {
       "text": "What came after was not calm. New democracies, new wars and a warming planet."
@@ -532,7 +532,7 @@
      "p": {
       "to": "berlin",
       "at": "e",
-      "travel": "Back to where the old order cracked...\n\nBerlin, November 1989.",
+      "travel": "Back to where the old order cracked...\n\nBerlin, 1989.",
       "if": [
        "c30_summit_done"
       ],
@@ -3859,7 +3859,7 @@
        "talk": [
         {
          "lines": [
-          "Berlin, November 1989! The border is open and people are climbing all over the Wall.",
+          "Berlin, 1989! The border is open and people are climbing all over the Wall.",
           "East Germany has thrown out its communist government. Hear the visitors from the rest of Eastern Europe."
          ],
          "if": [

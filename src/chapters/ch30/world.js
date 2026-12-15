@@ -245,6 +245,7 @@ function lightsFor(S, id, c) {
   const out = [];
   const ih = k => S.textures.exists(k) ? S.textures.get(k).getSourceImage().height : 0;
   for (const [k, x, y, o] of c.decor || []) {
+    if (o && o.if && !(S.ok && S.ok(o.if))) continue;   // not there yet (or gone)
     const px = x * T + 8 + ((o && o.dx) || 0), top = y * T + 16 - ih(k);
     if (/^c30_(lamp|lamp_m|lamp_ny|oldlamp)$/.test(k)) out.push([px, top + 5, 46, 0xffd890, 0]);
     else if (k === 'c30_flood') out.push([px, top + 6, 22, 0xe8f0ff, 0], [px + 8, y * T + 26, 34, 0x8898d8, 0]);

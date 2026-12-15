@@ -275,7 +275,7 @@ SUMMIT = dict([
 
 
 # ==========================================================================
-# 2. Berlin, November 1989: the Wall comes down
+# 2. Berlin, 1989: the Wall comes down
 # ==========================================================================
 
 SLABS = (8, 16, 23)
@@ -330,7 +330,7 @@ def berlin():
 
 BERLIN = dict([
     P('berliner', 'West Berliner', 'c30_berliner',
-      S(["Berlin, November 1989! The border is open and people are climbing all over the Wall.",
+      S(["Berlin, 1989! The border is open and people are climbing all over the Wall.",
          "East Germany has thrown out its communist government. Hear the visitors from the rest of Eastern Europe."], ['!c30_be_met'],
         'In 1989 East Germany removed its communist government and moved fast toward unification with West Germany. The Berlin Wall was dismantled.', 'c30_be_met'),
       S(["You heard them. Each country took its own road out. Can you keep them straight?"], ['c30_bloc_voices>=3', '!bloc_played'], mod='game:bloc'),
@@ -649,7 +649,7 @@ AREAS = {
         scrolls=["Many scientists began to call global warming the world's leading issue. The five warmest years on record came between 2014 and 2018.",
                  "A spill in the Gulf of Mexico poured almost 5 million barrels of oil into the water and shore, the biggest such accident in history.",
                  "In 2017 the United States said it would pull out of the Paris pact. A 2018 meeting in Poland still found agreement in principle."],
-        exits={'p': EX('berlin', 'e', "Back to where the old order cracked...\n\nBerlin, November 1989.", 'c30_summit_done', 'The chair wants a word first.'),
+        exits={'p': EX('berlin', 'e', "Back to where the old order cracked...\n\nBerlin, 1989.", 'c30_summit_done', 'The chair wants a word first.'),
                'q': EX('moscow', 'e', "East, to the heart of the Soviet Union...\n\nMoscow, 1990.", 'c30_berlin_done', 'Berlin first. The left door.'),
                'u': EX('guatemala', 'e', "South, to a country healing from war...\n\nGuatemala City, 1998.", 'c30_moscow_done', 'Moscow first. Second door.'),
                'x': EX('newyork', 'e', "Across the ocean to a changed city...\n\nNew York, 2001 to 2008.", 'c30_guate_done', 'Guatemala first. Third door.')}),
@@ -753,7 +753,7 @@ CUTSCENES = {
     'intro': [
         {'anim': 'ch30/wall', 'title': 'Power, Politics, and Conflict', 'sub': 'The world, 1990 to 2019',
          'lines': [
-             {'text': 'In November 1989, crowds climbed the Berlin Wall. The Cold War was ending.'},
+             {'text': 'In 1989, crowds breached the Berlin Wall. The Cold War was ending.'},
              {'text': 'What came after was not calm. New democracies, new wars and a warming planet.'}]},
         {'anim': 'ch30/map', 'title': 'A new map', 'sub': '1989 to 2008', 'cut': 'wipe',
          'lines': [

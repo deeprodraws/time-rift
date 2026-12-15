@@ -1,5 +1,5 @@
 // Chapter 30 art: power, politics and conflict, 1990 to 2019. A climate
-// summit hall in Paris at dusk, the Berlin Wall on a November night in 1989,
+// summit hall in Paris at dusk, the Berlin Wall on a night in 1989,
 // Moscow in the late summer of 1991, a cathedral plaza in Guatemala City and a New York
 // street in the 2000s. Painted in code at boot (no image files), original art.
 //
@@ -261,7 +261,7 @@ function paintSummit(T) {
   door('c30_door_berlin', 1989, '#8ab0ff'); door('c30_door_moscow', 1991, '#c8a8ff'); door('c30_door_guate', 1996, '#ffb0d0'); door('c30_door_ny', 2001, '#ffd08a');
 }
 
-// ---------------------------------------------------------------- Berlin, November 1989
+// ---------------------------------------------------------------- Berlin, 1989
 
 function paintBerlin(T) {
   // the watchtower on the east side, a searchlight on its roof
