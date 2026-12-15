@@ -19,6 +19,7 @@ import { stageFor } from '../core/anime.js';
 import { sheetFor, heroFrame, dirOf, DIR_SOUTH } from '../core/heroanim.js';
 import { testOn, skipButton } from '../core/testmode.js';
 import { sealRift, SEAL_MS } from './riftseal.js';
+import { heroKey, myTone } from '../core/skin.js';
 
 const SPEED = 105, DASH_SPEED = 390, DASH_MS = 170, DASH_COOL = 900, SHOT_COOL = 420, REACH = 130;
 const SHOT = { knight: 0xff8a8a, archer: 0x8fe88f, mage: 0x9cc4ff, healer: 0xffe27a };
@@ -102,8 +103,9 @@ export default class ArenaScene extends Phaser.Scene {
 
   buildHero() {
     const { x, y } = this.script.home;
-    const sheet = sheetFor(this, 'hero_' + this.cls);
-    const key = sheet || (this.textures.exists('hero_' + this.cls) ? 'hero_' + this.cls : this.cls);
+    const mine = heroKey(this, this.cls, myTone());
+    const sheet = sheetFor(this, mine);
+    const key = sheet || mine;
     this.sheet = !!sheet;
     this.rider = this.add.sprite(0, 3, key, sheet ? heroFrame(DIR_SOUTH, 0) : 0).setOrigin(0.5, 1);
     if (this.rider.height > 34) this.rider.setScale(30 / this.rider.height);

@@ -474,7 +474,7 @@ export const admiral = {
     if (armed(G, t.side)) {   // shutters down: the shot bounces
       burst(G, t.x, t.y + 8, 0x9c98a8, 5, 14);
       sfx.play('crack');
-      if (G.clock - ST.clang > 900) { ST.clang = G.clock; floatText(G, t.x, t.y + 16, 'CLANG', '#c9c4d8'); }
+      if (G.clock - ST.clang > 900) { ST.clang = G.clock; floatText(G, t.x, t.y + 16, 'CLANG', '#c9c4d8', { quick: true }); }
       return;
     }
     const n = HIT[ST.phase];
@@ -552,7 +552,7 @@ export const admiral = {
         G.hp = Math.min(100, G.hp + 10);
         G.hpBar.set(G.hp / 100);
         load(G, Math.min(3, ST.weight + 1));
-        floatText(G, 240, 120, '+10', '#ff8a7a');
+        floatText(G, 240, 120, 'Boss healed +10', '#ff8a7a');
       }
       if (!ST.haul && ST.haulIn <= 0) ST.haulIn = 800;
     }

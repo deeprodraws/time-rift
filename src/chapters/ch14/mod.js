@@ -496,7 +496,7 @@ function beardsGame(S, g) {
     if (g.over || busy || i >= queue.length || cut) return;
     const q = queue[i];
     S.tweens.add({ targets: shears, angle: 25, duration: 80, yoyo: true });
-    if (Math.abs(x - 240) > 17) { g.say(240, 70, 'Too early or too late', '#ff8a8a'); return; }
+    if (Math.abs(x - 240) > 17) { g.say(240, 70, 'Bad timing!', '#ff8a8a'); return; }
     cut = true;
     if (q.noble) {
       done++; sfx.play('ok');
@@ -715,7 +715,7 @@ function goalArrow(S, time) {
   if (!a) return;
   const t = S.busy() ? null : goalTarget(S);
   if (!t || Math.hypot(t.x - S.px, t.y - S.py) < 22) { a.setVisible(false); return; }
-  const Z = S.Z, m = 12, top = 34, bot = H - 26;
+  const Z = S.Z, m = 12, top = 46, bot = H - 26;   // below the HUD chips
   const px = (S.px - S.camX) * Z, py = (S.py - 12 - S.camY) * Z;
   const sx = (t.x - S.camX) * Z, sy = (t.y - t.h - 10 - S.camY) * Z;
   if (sx > m && sx < W - m && sy > top && sy < bot) {
@@ -728,7 +728,7 @@ function goalArrow(S, time) {
     if (dy > 0.001) k = Math.min(k, (bot - py) / dy);
     if (dy < -0.001) k = Math.min(k, (top - py) / dy);
     k = Math.max(0, k - 2 - 2 * Math.sin(time / 150));
-    a.setPosition(Math.round(px + dx * k), Math.round(py + dy * k)).setRotation(ang);
+    a.setPosition(Math.round(px + dx * k), Math.max(top, Math.round(py + dy * k))).setRotation(ang);
   }
   a.setVisible(true);
 }

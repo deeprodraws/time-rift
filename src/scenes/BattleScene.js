@@ -28,6 +28,7 @@ import { Stage, FEET_Y } from '../fight/stage.js';
 import { paintFoes } from '../fight/sprites.js';
 import { bossDef } from '../fight/bosses.js';
 import { sealRift, SEAL_MS } from '../fight/riftseal.js';
+import { heroKey, faceKey } from '../core/skin.js';
 
 const GAMES = { knight: KnightGame, archer: ArcherGame, mage: MageGame, healer: HealerGame };
 const BOSS_X = 380, BOSS_FEET = FEET_Y + 2;
@@ -154,8 +155,9 @@ export default class BattleScene extends Phaser.Scene {
     const ordered = [players.find(p => p.id === this.me), ...players.filter(p => p.id !== this.me)];
     this.heroes = {};
     ordered.forEach((p, i) => {
-      const sheet = sheetFor(this, 'hero_' + p.cls);
-      const key = sheet || (this.textures.exists('hero_' + p.cls) ? 'hero_' + p.cls : p.cls);
+      const own = heroKey(this, p.cls, p.tone);
+      const sheet = sheetFor(this, own);
+      const key = sheet || own;
       const x = HERO_X[i], y = FEET_Y + (i % 2 ? -3 : 0);
       const shadow = this.add.ellipse(x + 2, y, 18, 4, 0x1c1030, 0.45);
       const s = this.add.sprite(x, y, key, sheet ? 0 : undefined).setOrigin(0.5, 1);
@@ -195,7 +197,7 @@ export default class BattleScene extends Phaser.Scene {
       const c = CLASSES[p.cls];
       const mine = p.id === this.me;
       const bg = this.add.rectangle(x, y, PANEL.w, PANEL.h, 0x14102a, 0.85).setOrigin(0).setStrokeStyle(mine ? 2 : 1, mine ? 0xffffff : 0x4a4270).setDepth(2);
-      const sprite = this.add.image(x + 18, y + 21, p.cls).setScale(2).setDepth(3);
+      const sprite = this.add.image(x + 18, y + 21, faceKey(this, p.cls, p.tone)).setScale(2).setDepth(3);
       const name = txt(this, x + 38, y + 2, p.name, { color: '#ffffff' }).setDepth(3);
       const cls = txt(this, x + 38, y + 15, c.name, { color: c.css }).setDepth(3);
       const hp = new Bar(this, x + 5, y + 42, PANEL.w - 10, 6, 0x4fd66b).setDepth(3);

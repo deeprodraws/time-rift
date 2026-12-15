@@ -467,7 +467,7 @@ function scalesGame(S, g) {
     if (g.over || !open || !cur) return;
     open = false;
     if (saysHonest === cur.honest) { right++; sfx.play('ok'); g.say(cx, 130, cur.honest ? 'Honest. A fair trader.' : 'Caught! A false measure.', '#7ad65a'); }
-    else { wrong++; sfx.play('bad'); g.say(cx, 130, cur.honest ? 'That was a fair weight!' : 'He cheated you!', '#ff8a8a'); }
+    else { wrong++; sfx.play('bad'); g.say(cx, 130, cur.honest ? 'It was fair!' : 'He cheated you!', '#ff8a8a'); }
     n++;
     show();
     if (wrong >= 3) { g.msg.setText('Too many mistakes. The merchants laugh at the inspector.'); g.finish(false); return; }
@@ -562,7 +562,7 @@ function loomGame(S, g) {
       }
     } else {
       slips++; sfx.play('bad'); open = false;
-      g.say(cx, 100, 'Wrong knot! Unpick the row.', '#ff8a8a');
+      g.say(cx, 100, 'Wrong knot! Redo row', '#ff8a8a');
       show();
       if (slips > 2) { g.msg.setText('Too many wrong knots. The master sighs.'); g.finish(false); }
       else S.time.delayedCall(900, () => { if (!g.over) { got = []; open = false; deal(); } });
@@ -794,7 +794,7 @@ function goalArrow(S, time) {
   if (!a) return;
   const t = S.busy() ? null : goalTarget(S);
   if (!t || Math.hypot(t.x - S.px, t.y - S.py) < 22) { a.setVisible(false); return; }
-  const Z = S.Z, m = 12, top = 34, bot = H - 26;
+  const Z = S.Z, m = 12, top = 46, bot = H - 26;   // below the HUD chips
   const px = (S.px - S.camX) * Z, py = (S.py - 12 - S.camY) * Z;
   const sx = (t.x - S.camX) * Z, sy = (t.y - t.h - 10 - S.camY) * Z;
   if (sx > m && sx < W - m && sy > top && sy < bot) {
@@ -807,7 +807,7 @@ function goalArrow(S, time) {
     if (dy > 0.001) k = Math.min(k, (bot - py) / dy);
     if (dy < -0.001) k = Math.min(k, (top - py) / dy);
     k = Math.max(0, k - 2 - 2 * Math.sin(time / 150));
-    a.setPosition(Math.round(px + dx * k), Math.round(py + dy * k)).setRotation(ang);
+    a.setPosition(Math.round(px + dx * k), Math.max(top, Math.round(py + dy * k))).setRotation(ang);
   }
   a.setVisible(true);
 }

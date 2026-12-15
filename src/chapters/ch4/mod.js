@@ -685,7 +685,7 @@ function column(S, time, dt) {
     if (!near) continue;
     f['paddy' + p.i] = 2; stam += 20; paintPaddies(S);
     sfx.play('bad');
-    floatText(S, S.sx(head.x), S.sy(head.y - 34), 'They eat the harvest! +20', '#ff8a8a');
+    floatText(S, S.sx(head.x), S.sy(head.y - 34), 'Mongols fed! +20', '#ff8a8a');
   }
 
   // You burn ripe paddies with the torch.
@@ -723,7 +723,7 @@ function column(S, time, dt) {
       placePlayer(S, push.x, push.y);
       S.invuln = 1500;
       sfx.play('hit');
-      if (f.torch) { delete f.torch; floatText(S, S.sx(S.px), S.sy(S.py - 34), 'You dropped the torch! Ask the general for another.', '#ff8a8a'); S.refresh(); }
+      if (f.torch) { delete f.torch; floatText(S, S.sx(S.px), S.sy(S.py - 34), 'Torch lost! Ask general', '#ff8a8a'); S.refresh(); }
     }
   }
 
@@ -731,7 +731,7 @@ function column(S, time, dt) {
   if (st.colS - (st.soldiers.length - 1) * 15 > st.len[st.len.length - 1]) {
     stam = Math.min(100, stam + 30);
     st.colS = 0; st.used.clear();
-    floatText(S, W / 2, 50, 'The Mongols regroup and march again. +30', '#ff8a8a');
+    floatText(S, W / 2, 50, 'Mongols regroup! +30', '#ff8a8a');
   }
 
   f.c4stam = Math.max(0, stam);
@@ -985,7 +985,7 @@ function goalArrow(S, time) {
   if (!a) return;
   const t = S.busy() ? null : goalTarget(S);
   if (!t || Math.hypot(t.x - S.px, t.y - S.py) < 22) { a.setVisible(false); return; }
-  const Z = S.Z, m = 12, top = 34, bot = H - 26;
+  const Z = S.Z, m = 12, top = st.barText.visible ? 58 : 46, bot = H - 26;   // below the HUD chips and bar
   const px = (S.px - S.camX) * Z, py = (S.py - 12 - S.camY) * Z;
   const sx = (t.x - S.camX) * Z, sy = (t.y - t.h - 10 - S.camY) * Z;
   if (sx > m && sx < W - m && sy > top && sy < bot) {
@@ -1000,7 +1000,7 @@ function goalArrow(S, time) {
     if (dy > 0.001) k = Math.min(k, (bot - py) / dy);
     if (dy < -0.001) k = Math.min(k, (top - py) / dy);
     k = Math.max(0, k - 2 - 2 * Math.sin(time / 150));
-    a.setPosition(Math.round(px + dx * k), Math.round(py + dy * k)).setRotation(ang);
+    a.setPosition(Math.round(px + dx * k), Math.max(top, Math.round(py + dy * k))).setRotation(ang);
   }
   a.setVisible(true);
 }

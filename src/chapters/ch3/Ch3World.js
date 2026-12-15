@@ -36,6 +36,7 @@ import { PEOPLE } from '../../core/people.js';
 import { updateDoors } from '../../core/doors.js';
 import { updatePlaques, readPlaque, nearPlaque } from '../../core/plaques.js';
 import { CH3_TILES, CH3_PEOPLE, paintCh3Map, makeCh3Sprites } from './art.js';
+import { horseKey, horseFace, HORSE_FRAMES, HORSE_LIFT, RIDER_LEGS } from './horse.js';
 
 // Added before the game boots, so the boot scene paints these people with everyone else.
 Object.assign(PEOPLE, CH3_PEOPLE);
@@ -65,6 +66,7 @@ export default class Ch3World extends WorldScene {
     this.coat = 0;
     this.vx = this.vy = 0;
     this.faceLeft = false;
+    this.horseFace = 'side';
     this.arrows = [];
     this.timer = null;
     this.relayCool = {};
@@ -83,7 +85,7 @@ export default class Ch3World extends WorldScene {
     this.stamBar = this.add.rectangle(5, 20, 50, 4, 0x6fcf6f).setOrigin(0).setDepth(101);
     this.stamText = txt(this, 60, 15, '', { color: '#f3ecdc' }).setDepth(101);
     this.timerText = txt(this, W / 2, 17, '', { ox: 0.5, color: '#ffd75e' }).setDepth(101);
-    this.controls = txt(this, W - 4, 17, '', { ox: 1, color: '#c9b8ff' }).setDepth(101);
+    this.controls = txt(this, W - 4, 17, '', { ox: 1, color: '#c9b8ff' }).setDepth(101).setStroke('#120a18', 3);
     this.refresh();
   }
 
@@ -169,17 +171,25 @@ export default class Ch3World extends WorldScene {
 
     // Your horse, and the people riding with you.
     this.player.setTexture(this.heroSheet(), heroFrame(this.dir8, 0));
+    // The horse and rider arrive looking the same way.
+    const look = this.dir8 * Math.PI / 4;
+    this.horseFace = horseFace(Math.cos(look), Math.sin(look));
+    if (Math.abs(Math.cos(look)) > 0.2) this.faceLeft = Math.cos(look) < 0;
     this.horse = this.add.image(this.px, this.py + 1, this.ponyKey()).setOrigin(0.5, 1);
+    this.horseTop = this.add.image(this.px, this.py + 1, this.ponyKey(0, true)).setOrigin(0.5, 1);   // in front of the rider
     this.layer.add(this.horse);
+    this.layer.add(this.horseTop);
     this.carried = this.add.image(this.px, this.py - 30, 'platter').setOrigin(0.5, 1).setVisible(false);
     this.layer.add(this.carried);
     this.trail = [];
     this.followers = (area.followers || []).map(def => {
       const img = this.add.image(this.px, this.py, def.sprite).setOrigin(0.5, 1);
-      const pony = def.rides ? this.add.image(this.px, this.py + 1, 'pony_' + (def.coat || 'grey')).setOrigin(0.5, 1) : null;
+      const coat = def.coat || 'grey', face = this.horseFace;
+      const pony = def.rides ? this.add.image(this.px, this.py + 1, horseKey(coat, face)).setOrigin(0.5, 1) : null;
+      const ponyTop = def.rides ? this.add.image(this.px, this.py + 1, horseKey(coat, face, 0, true)).setOrigin(0.5, 1) : null;
       this.layer.add(img);
-      if (pony) this.layer.add(pony);
-      return { def, img, pony, x: this.px, y: this.py, sh: this.shadow(this.px, this.py, pony ? 'shadow_l' : 'shadow'), t: 0 };
+      if (pony) { this.layer.add(pony); this.layer.add(ponyTop); }
+      return { def, img, pony, ponyTop, face, x: this.px, y: this.py, sh: this.shadow(this.px, this.py, pony ? 'shadow_l' : 'shadow'), t: 0 };
     });
     this.arrows.forEach(a => a.img.destroy());
     this.arrows = [];
@@ -188,7 +198,7 @@ export default class Ch3World extends WorldScene {
   }
 
   heroSheet() { return sheetFor(this, this.heroKey) || this.heroKey; }
-  ponyKey(f = 0) { return `pony_${COATS[this.coat]}${f ? '_' + f : ''}`; }
+  ponyKey(f = 0, top = false) { return horseKey(COATS[this.coat], this.horseFace, f, top); }
 
   // An area can list more than one kind of foe: the first whose "if" holds is the one about.
   foeDef() { return [].concat(this.area.enemy || []).find(d => this.ok(d.if)) || null; }
@@ -255,13 +265,13 @@ export default class Ch3World extends WorldScene {
     }
     (this.followers || []).forEach(fl => {
       const on = this.ok(fl.def.if);
-      fl.img.setVisible(on); fl.sh.setVisible(on); if (fl.pony) fl.pony.setVisible(on);
+      fl.img.setVisible(on); fl.sh.setVisible(on); if (fl.pony) { fl.pony.setVisible(on); fl.ponyTop.setVisible(on); }
     });
     (this.runners || []).forEach(r => { const on = this.ok(r.def.if); r.img.setVisible(on); r.sh.setVisible(on); });
     const has = !!this.state.flags.horse;
     this.stamBg.setVisible(has); this.stamBar.setVisible(has); this.stamText.setVisible(has);
     this.controls.setText(has ? (this.state.flags.bow ? 'R ride   SHIFT gallop   F shoot' : 'R ride   SHIFT gallop') : '');
-    if (this.horse) this.horse.setVisible(has && this.mounted);
+    if (this.horse) { this.horse.setVisible(has && this.mounted); this.horseTop.setVisible(has && this.mounted); }
   }
 
   // Snow for the Russian winter. The other kinds come from WorldScene.
@@ -356,7 +366,7 @@ export default class Ch3World extends WorldScene {
 
   shoot() {
     if (this.busy() || !this.state.flags.bow) return;
-    if (!this.mounted) { floatText(this, this.sx(this.px), this.sy(this.py - 30), 'Get on your horse (R) to shoot', '#ff8a7a'); return; }
+    if (!this.mounted) { floatText(this, this.sx(this.px), this.sy(this.py - 30), 'Press R to ride', '#ff8a7a'); return; }
     if (this.time.now - this.lastShot < 320) return;
     this.lastShot = this.time.now;
     const [ux, uy] = DIRS[this.dir8];
@@ -551,7 +561,7 @@ export default class Ch3World extends WorldScene {
     if (riding) {
       if (galloping) this.stamina -= 30 * dt / 1000;
       else this.stamina += (want ? 6 : 14) * dt / 1000;
-      if (this.stamina <= 0) { this.stamina = 0; this.tired = true; floatText(this, this.sx(this.px), this.sy(this.py - 34), 'Your horse is worn out!', '#ff8a7a'); }
+      if (this.stamina <= 0) { this.stamina = 0; this.tired = true; floatText(this, this.sx(this.px), this.sy(this.py - 34), 'Horse is tired!', '#ff8a7a'); }
       if (this.tired && this.stamina > 30) this.tired = false;
       this.stamina = Math.min(100, this.stamina);
     }
@@ -564,7 +574,7 @@ export default class Ch3World extends WorldScene {
     const sx = this.vx * dt / 1000, sy = this.vy * dt / 1000;
     if (sx) { if (this.canStep(this.px + sx, this.py)) this.px += sx; else this.vx = 0; }
     if (sy) { if (this.canStep(this.px, this.py + sy)) this.py += sy; else this.vy = 0; }
-    if (want) { this.dir8 = dirOf(dx, dy); if (Math.abs(dx) > 0.2) this.faceLeft = dx < 0; }
+    if (want) { this.dir8 = dirOf(dx, dy); this.horseFace = horseFace(dx, dy); if (Math.abs(dx) > 0.2) this.faceLeft = dx < 0; }
     const moving = Math.hypot(this.px - ox, this.py - oy) > 0.05;
     this.walkT = moving && !slick ? this.walkT + dt : 0;
     if (moving) {
@@ -736,21 +746,29 @@ export default class Ch3World extends WorldScene {
   place(moving, dt) {
     const riding = this.mounted && this.state.flags.horse && !this.area.noHorse;
     const sheet = this.heroSheet();
-    const lift = riding ? 11 : 0;
     if (sheet !== this.heroKey) this.player.setTexture(sheet, heroFrame(this.dir8, riding ? 0 : this.walkT));
     else { this.player.setFlipX(this.faceLeft); this.player.setTexture(this.frame(this.heroKey, moving && Math.floor(this.walkT / 150) % 2 === 1, this.dir8 >= 5 && this.dir8 <= 7)); }
-    // Rider bobs with the gallop.
+    // The stride, and the rider rising with it.
     this.rideT = moving ? (this.rideT || 0) + dt : 0;
-    const beat = this.galloping ? 80 : 130;
-    const gf = moving ? 1 + (Math.floor(this.rideT / beat) % 2) : 0;
-    const bob = riding && gf === 1 ? 1 : 0;
-    this.player.setPosition(this.snap(this.px), this.snap(this.py) - lift - bob);
-    this.horse.setVisible(riding).setTexture(this.ponyKey(gf)).setFlipX(this.faceLeft).setPosition(this.snap(this.px), this.snap(this.py) + 1);
-    this.playerSh.setPosition(this.snap(this.px), this.snap(this.py) - 1).setScale(riding ? 1.6 : 1, 1);
+    const face = this.horseFace, side = face === 'side', flip = side && this.faceLeft;
+    const gf = moving ? this.stride(this.rideT, this.galloping ? 70 : 105) : 0;
+    const bob = riding && gf % 2 === 1 ? 1 : 0;
+    const lift = riding ? HORSE_LIFT[face] : 0;
+    const seat = riding && side ? (this.faceLeft ? 2 : -2) : 0;    // sitting a little back from the neck
+    const x = this.snap(this.px) + seat;
+    this.player.setPosition(x, this.snap(this.py) - lift - bob);
+    this.sitRider(this.player, riding);
+    for (const [img, top] of [[this.horse, false], [this.horseTop, true]]) {
+      img.setVisible(riding).setTexture(this.ponyKey(gf, top)).setFlipX(flip).setPosition(this.snap(this.px), this.snap(this.py) + 1);
+    }
+    this.horse.sortY = this.py + 0.4; this.horseTop.sortY = this.py + 0.55;
+    this.playerSh.setPosition(this.snap(this.px), this.snap(this.py) - 1).setScale(riding ? (side ? 2.2 : 1.35) : 1, riding ? 1.2 : 1);
     const carry = this.area.carry && this.ok(this.area.carry.if);
-    this.carried.setVisible(!!carry).setPosition(this.snap(this.px), this.snap(this.py) - lift - bob - 30);
+    this.carried.setVisible(!!carry).setPosition(x, this.snap(this.py) - lift - bob - 30);
     const me = this.player, inDoor = !!this.area.exits?.[this.tileAt(this.px, this.py)];
     this.through?.setTexture(me.texture.key, me.frame.name).setPosition(me.x, me.y).setFlipX(me.flipX).setAlpha(inDoor ? 1 : 0.4);
+    // In the saddle only head and shoulders show through, so the faint copy never paints over the horse.
+    if (riding) this.through?.setCrop(0, 0, me.frame.width, 17); else this.through?.setCrop();
 
     // Followers ride or walk along your trail.
     let slot = 0;
@@ -765,8 +783,17 @@ export default class Ch3World extends WorldScene {
       const fr = mv && Math.floor(fl.t / 150) % 2 === 1;
       const left = Math.abs(fl.x - was.x) > 0.1 ? fl.x < was.x : p.left;
       if (fl.pony) {
-        fl.pony.setTexture('pony_' + (fl.def.coat || 'grey') + (mv ? (fr ? '_1' : '_2') : '')).setFlipX(left).setPosition(Math.round(fl.x), Math.round(fl.y) + 1);
-        fl.img.setTexture(this.frame(fl.def.sprite, false, false)).setFlipX(left).setPosition(Math.round(fl.x), Math.round(fl.y) - 11);
+        if (mv) fl.face = horseFace(fl.x - was.x, fl.y - was.y);
+        const side = fl.face === 'side', flip = side && left, coat = fl.def.coat || 'grey';
+        const g = mv ? this.stride(fl.t, 105) : 0, rise = g % 2;
+        const fx = Math.round(fl.x), fy = Math.round(fl.y);
+        fl.pony.setTexture(horseKey(coat, fl.face, g)).setFlipX(flip).setPosition(fx, fy + 1);
+        fl.ponyTop.setTexture(horseKey(coat, fl.face, g, true)).setFlipX(flip).setPosition(fx, fy + 1);
+        fl.img.setTexture(this.frame(fl.def.sprite, false, fl.face === 'up')).setFlipX(flip)
+          .setPosition(fx + (side ? (left ? 2 : -2) : 0), fy - HORSE_LIFT[fl.face] - rise);
+        this.sitRider(fl.img, true);
+        fl.sh.setScale(side ? 1 : 0.65, 1);
+        fl.pony.sortY = fl.y + 0.4; fl.img.sortY = fl.y + 0.5; fl.ponyTop.sortY = fl.y + 0.55;
       } else {
         fl.img.setTexture(this.frame(fl.def.sprite, fr, false)).setFlipX(left).setPosition(Math.round(fl.x), Math.round(fl.y) - (fr ? 1 : 0));
       }
@@ -774,11 +801,19 @@ export default class Ch3World extends WorldScene {
     }
   }
 
+  // Which of the gallop pictures to show, after t ms on the move.
+  stride(t, beat) { return 1 + Math.floor(t / beat) % (HORSE_FRAMES - 1); }
+
+  // In the saddle the rider's own legs are cut away: the horse's picture has them astride.
+  sitRider(img, on) {
+    if (on) img.setCrop(0, 0, img.frame.width, img.frame.height - RIDER_LEGS);
+    else img.setCrop();
+  }
+
   sortLayer() {
-    // Draw order by feet. The rider sorts by the horse's feet, just in front of it.
+    // Draw order by feet. A horse and rider sort as one: horse, rider, then what is in front of him.
     const list = this.layer.list;
-    const key = o => (o === this.player ? this.py + 0.5 : o === this.carried ? this.py + 0.6 : o.y + (o.depthBias || 0));
-    for (const fl of this.followers) if (fl.pony) fl.img.depthBias = 11.5;
+    const key = o => (o === this.player ? this.py + 0.5 : o === this.carried ? this.py + 0.6 : o.sortY ?? o.y);
     for (let i = 3; i < list.length; i++) {
       const o = list[i], ko = key(o);
       let j = i - 1;
@@ -874,7 +909,7 @@ export default class Ch3World extends WorldScene {
     }
     const t = this.goalPick;
     if (!t || this.busy()) { a.setVisible(false); return; }
-    const x = this.sx(t.x), y = this.sy(t.y), m = 14, top = 16 + m, bot = H - 15 - m;
+    const x = this.sx(t.x), y = this.sy(t.y), m = 14, top = 48, bot = H - 15 - m;   // top: below the stamina bar and control hint
     a.setVisible(true);
     if (x > m && x < W - m && y > top && y < bot) {
       // on screen: bob over the place
@@ -885,7 +920,7 @@ export default class Ch3World extends WorldScene {
     const cx = this.sx(this.px), cy = this.sy(this.py - 12), dx = x - cx, dy = y - cy;
     const k = Math.min(dx ? Math.abs(((dx > 0 ? W - m : m) - cx) / dx) : Infinity, dy ? Math.abs(((dy > 0 ? bot : top) - cy) / dy) : Infinity);
     const pulse = 1.3 + 0.15 * Math.sin(time / 150);
-    a.setPosition(Math.round(cx + dx * k), Math.round(cy + dy * k)).setRotation(Math.atan2(dy, dx) - Math.PI / 2).setScale(pulse);
+    a.setPosition(Math.round(cx + dx * k), Math.max(top, Math.round(cy + dy * k))).setRotation(Math.atan2(dy, dx) - Math.PI / 2).setScale(pulse);
   }
 
   updateHud() {

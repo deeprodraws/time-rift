@@ -6,7 +6,7 @@
 // Use:  playGame(scene, root, kind, won => ...)   root is WorldScene.panel.
 // Everything draws inside x 44-436, y 48-242 and cleans up with root.
 
-import { txt, button, burst } from '../../core/ui.js';
+import { txt, button, burst, floatText } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
 import { clamp, rand } from '../../core/util.js';
 import { bake } from '../ch4/gamepanel.js';
@@ -43,10 +43,7 @@ export function playGame(S, root, kind, onEnd) {
     E.feed.setFontSize(size).setText(s).setColor(col);
     while (E.feed.height > 27 && size > 10) E.feed.setFontSize(--size);
   };
-  E.pop = (x, y, s, col = GOLD) => {
-    const f = E.t(x, y, s, 12, col, { ox: 0.5, oy: 0.5 }).setStroke('#120a18', 3);
-    S.tweens.add({ targets: f, y: y - 18, alpha: 0, duration: 800, onComplete: () => f.destroy() });
-  };
+  E.pop = (x, y, s, col = GOLD) => floatText(S, x, y, s, col, { into: E.layer });
   E.win = why => end(true, why);
   E.lose = why => end(false, why);
 

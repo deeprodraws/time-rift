@@ -96,6 +96,34 @@ function court(k, locked) {
   k.L(cx, cy, 58, [180, 130, 255], 0.8);
 }
 
+// Steps down into the Knowledge Arena: a stone frame, each step darker than the
+// one above, and a violet light from below.
+function stairway(k, cx, y) {
+  const top = y - 4, mouth = y + 30;                  // inside of the hole
+  // the stone curb round it
+  k.P('rgba(24,12,48,0.4)', cx - 20, mouth + 7, 44, 4);
+  k.P('#b9b3c8', cx - 22, top - 5, 44, mouth - top + 12);
+  k.P('#e6e2ee', cx - 22, top - 5, 44, 1);
+  k.P('#8a849c', cx - 22, mouth + 3, 44, 4);
+  for (let x = cx - 12; x <= cx + 10; x += 11) { k.P('#7c768e', x, top - 4, 1, 4); k.P('#7c768e', x + 5, mouth, 1, 3); }
+  // black inside, then steps going down towards you, each darker than the last
+  k.P('#05030a', cx - 17, top, 34, mouth - top);
+  ['#a39dba', '#716b8b', '#47415f', '#282339', '#141020'].forEach((c, i) => {
+    const sy = top + i * 6, w = 32 - i * 2;
+    k.P(c, cx - w / 2, sy, w, 4);
+    k.P('rgba(255,255,255,0.22)', cx - w / 2, sy, w, 1);
+    k.P('#05030a', cx - w / 2, sy + 4, w, 2);
+  });
+  // the walls of the shaft, and the lip nearest you
+  for (let i = 0; i < 5; i++) { k.P('rgba(5,3,10,0.45)', cx - 17, top + i * 3, 5 - i, mouth - top - i * 3); k.P('rgba(5,3,10,0.45)', cx + 12 + i, top + i * 3, 5 - i, mouth - top - i * 3); }
+  k.P('#e6e2ee', cx - 17, mouth, 34, 1);
+  // two iron bowls on posts, the flames are added by the scene
+  for (const x of [cx - 24, cx + 18]) {
+    k.P('#4a4460', x + 1, top - 10, 4, 12); k.P('#9a93ab', x + 1, top - 10, 1, 12);
+    k.P('#8a6a30', x - 1, top - 12, 8, 3); k.P('#d9b25a', x - 1, top - 12, 8, 1);
+  }
+}
+
 // `locked` is the list of units with nothing built yet.
 function hub(locked) {
   const portals = {};
@@ -118,6 +146,7 @@ function hub(locked) {
       k.cobbles(96, 226, 116, 26, pal);              // west road to the Japan garden
       k.cobbles(364, 226, 132, 26, pal);             // east road to the Ottoman garden
       court(k, locked);
+      stairway(k, 372, 282);
       k.flowerPatch(52, 366, 34, 7, ['#ffd9e6', '#f08fb0', '#ffffff']);
       k.flowerPatch(492, 366, 34, 7, ['#e8455a', '#f4d03f', '#ffffff']);
       k.flowerPatch(130, 212, 34, 7, ['#ffd9e6', '#f08fb0', '#ffffff']);
@@ -140,7 +169,7 @@ function hub(locked) {
       { x: 6.5 * TILE, y: 9 * TILE, r: 48, col: [255, 150, 90], a: 0.5 }       // pagoda
     ],
     glows: [[284, 118, 0xc98aff, 0.8, 0.45], [CIRCLE.x, CIRCLE.y, 0xc98aff, 1.3, 0.35]],
-    signs: [{ x: 84, y: 388, name: 'Notice board', board: true },
+    signs: [{ x: 84, y: 388, name: 'Notice board', board: true }, { x: 372, y: 300, name: 'Knowledge Arena', arena: true },
       { x: 104, y: 176, name: 'Buddhist Pagoda', plaque: true, lines: ["Buddhism spread from India across much of Asia. In Japan some monasteries hired armed men to protect them."] },
       { x: 456, y: 192, name: 'Ottoman Mosque', plaque: true, lines: ['A great dome and pencil-thin minarets are typical of Ottoman mosques.', 'The architect Sinan built the Suleymaniye for Suleyman the Magnificent.'] }
     ],

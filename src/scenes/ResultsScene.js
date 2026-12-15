@@ -7,6 +7,7 @@ import { fitCamera } from '../core/pixel.js';
 import { txt, button } from '../core/ui.js';
 import { truncate } from '../core/util.js';
 import { music } from '../core/music.js';
+import { faceKey } from '../core/skin.js';
 
 const PER_PAGE = 3;
 
@@ -41,7 +42,7 @@ export default class ResultsScene extends Phaser.Scene {
       const y = 62 + r * 18;
       const c = CLASSES[p.cls];
       const mvp = p.id === s.mvpId;
-      this.add.image(18, y + 8, p.cls);
+      this.add.image(18, y + 8, faceKey(this, p.cls, p.tone));
       const row = [
         p.name + (mvp ? ' *MVP*' : ''), c.name, Math.round(p.accuracy * 100) + '%',
         `${p.correct}/${p.total}`, 'x' + p.bestStreak, String(p.damage), String(p.healing)

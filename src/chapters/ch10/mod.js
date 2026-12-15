@@ -523,7 +523,7 @@ function voyageGame(S, g) {
       }
     } else {
       morale--; sfx.play('bad'); S.cameras.main.shake(120, 0.003);
-      g.say(cx, cy - r - 10, morale > 1 ? 'Becalmed. Scurvy spreads.' : 'The crew is tired of being always tired', '#ff8a8a');
+      g.say(cx, cy - r - 10, morale > 1 ? 'Becalmed. Scurvy spreads.' : 'Crew is worn out', '#ff8a8a');
       show();
       if (morale <= 0) { g.msg.setText('The crew has had enough. The ship turns for home.'); g.finish(false); }
     }
@@ -797,7 +797,7 @@ function goalArrow(S, time) {
   if (!a) return;
   const t = S.busy() ? null : goalTarget(S);
   if (!t || Math.hypot(t.x - S.px, t.y - S.py) < 22) { a.setVisible(false); return; }
-  const Z = S.Z, m = 12, top = 34, bot = H - 26;
+  const Z = S.Z, m = 12, top = 46, bot = H - 26;   // below the HUD chips
   const px = (S.px - S.camX) * Z, py = (S.py - 12 - S.camY) * Z;
   const sx = (t.x - S.camX) * Z, sy = (t.y - t.h - 10 - S.camY) * Z;
   if (sx > m && sx < W - m && sy > top && sy < bot) {
@@ -810,7 +810,7 @@ function goalArrow(S, time) {
     if (dy > 0.001) k = Math.min(k, (bot - py) / dy);
     if (dy < -0.001) k = Math.min(k, (top - py) / dy);
     k = Math.max(0, k - 2 - 2 * Math.sin(time / 150));
-    a.setPosition(Math.round(px + dx * k), Math.round(py + dy * k)).setRotation(ang);
+    a.setPosition(Math.round(px + dx * k), Math.max(top, Math.round(py + dy * k))).setRotation(ang);
   }
   a.setVisible(true);
 }

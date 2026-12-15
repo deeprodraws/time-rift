@@ -13,7 +13,7 @@
 
 import { W, H } from '../config.js';
 import { fitCamera, snap } from '../core/pixel.js';
-import { txt, button } from '../core/ui.js';
+import { txt, button, fitHint } from '../core/ui.js';
 import { DialogBox } from '../core/dialog.js';
 import { tilesFor, TILE } from '../core/tiles.js';
 import { music } from '../core/music.js';
@@ -21,10 +21,12 @@ import { dirOf, heroFrame, sheetFor, DIR_SOUTH } from '../core/heroanim.js';
 import { sfx } from '../core/sfx.js';
 import { clamp, rand, pick } from '../core/util.js';
 import { loadChapter } from '../data/chapters.js';
-import { plaqueSprite } from '../core/plaques.js';
 import { startChapter, HAS_ARENA } from '../core/launch.js';
 import { SKY_PAD, portalBox, onIsland, paintIsland, freeIsland, makeHubCritters } from '../core/islandart.js';
 import { ISLANDS, UNITS, UNIT_ISLANDS, chapNo, unitOf } from '../core/islands.js';
+import { heroKey, myTone } from '../core/skin.js';
+import { plaqueSprite } from '../core/plaques.js';
+import { addFire } from '../arena/fire.js';
 
 const SPEED = 78;
 const Z = 1.25;   // unless the island sets its own zoom
@@ -65,7 +67,7 @@ class IslandScene extends Phaser.Scene {
     this.isHub = !this.def.unit;
 
     this.tiles = tilesFor(false);
-    this.heroKey = this.textures.exists('hero_' + this.cls) ? 'hero_' + this.cls : this.cls;
+    this.heroKey = heroKey(this, this.cls, myTone());
     makeHubCritters(this);
     const art = paintIsland(this, this.def);
     this.events.once('shutdown', () => freeIsland(this, this.def));
@@ -156,6 +158,16 @@ class IslandScene extends Phaser.Scene {
       return { def, img, sh, x: def.x, y: def.y, home: { x: def.x, y: def.y }, said: 0, wait: rand(500, 2500), goal: null, t: 0 };
     });
     this.signs = this.def.signs;   // things you can read
+    this.downTip = null;
+    for (const s of this.signs) if (s.arena) {
+      this.blocks = this.blocks.concat([[s.x - 19, s.y - 21, 38, 39]]);   // a hole, not a floor
+      for (const dx of [-21, 21]) addFire(this, s.x + dx, s.y - 33, { size: 0.55, reach: 30, into: this.fx });
+      this.arenaName = txt(this, s.x, s.y - 52, s.name, { ox: 0.5, oy: 0.5, color: '#ffd75e' }).setStroke('#1b1226', 3);
+      this.fx.add(this.arenaName);
+      this.downTip = txt(this, s.x, s.y + 30, 'SPACE: go down', { ox: 0.5, oy: 0.5, color: '#ffffff' }).setStroke('#1b1226', 4).setVisible(false);
+      this.downTip.setInteractive({ useHandCursor: true }).on('pointerdown', () => { if (!this.busy()) this.descend(s); });
+      this.fx.add(this.downTip);
+    }
     this.signs.filter(s => s.plaque).forEach(s => plaqueSprite(this, s.x, s.y, () => {
       if (this.overlay || this.dialog.active) return;
       sfx.play('talk');
@@ -166,8 +178,10 @@ class IslandScene extends Phaser.Scene {
     const back = this.portals.find(pt => pt.id === this.data0.from);
     const home = this.portals.find(pt => pt.p.home);
     const start = back || home;
-    this.px = start ? start.cx : this.def.spawn.x;
-    this.py = start ? start.base + 22 : this.def.spawn.y;
+    // `at` is where you come up again, from the stairs for instance.
+    const at = this.data0.at;
+    this.px = at ? at.x : start ? start.cx : this.def.spawn.x;
+    this.py = at ? at.y : start ? start.base + 22 : this.def.spawn.y;
     this.portals.forEach(pt => { pt.armed = pt !== start; });
     this.walkT = 0;
     this.faceUp = false;
@@ -182,12 +196,14 @@ class IslandScene extends Phaser.Scene {
 
     // HUD.
     this.add.rectangle(0, 0, W, 16, 0x000000, 0.72).setOrigin(0).setDepth(100);
-    txt(this, 4, 0, this.isHub ? 'Rift Island' : `Unit ${this.def.unit}: ${this.def.name}`, { color: '#c9b8ff' }).setDepth(101);
-    txt(this, W - 4, 0, 'Walk into a glowing portal', { ox: 1, color: '#7df0ff' }).setDepth(101);
+    const where = txt(this, 4, 0, this.isHub ? 'Rift Island' : `Unit ${this.def.unit}: ${this.def.name}`, { color: '#c9b8ff' }).setDepth(101);
+    const tip = txt(this, W - 4, 0, 'Walk into a glowing portal', { ox: 1, color: '#7df0ff' }).setDepth(101);
+    if (where.width + 12 > W - tip.width) tip.setText('Enter a portal');   // long unit names
     this.add.rectangle(0, H - 15, W, 15, 0x000000, 0.72).setOrigin(0).setDepth(100);
     this.hint = txt(this, 6, H - 16, '', { color: '#ffffff' }).setDepth(101);
     const mb = txt(this, W - 4, H - 16, '[ESC] Menu', { ox: 1, color: '#ffd75e' }).setDepth(101);
     mb.setInteractive({ useHandCursor: true }).on('pointerdown', () => this.toggleMenu());
+    fitHint(this, this.hint, mb);
     this.add.image(0, 0, 'vignette').setOrigin(0).setDisplaySize(W, H).setDepth(71);
 
     this.dialog = new DialogBox(this, { y: H - 100, h: 82 });
@@ -361,8 +377,57 @@ class IslandScene extends Phaser.Scene {
       this.dialog.say(lines.map(text => ({ name: npc.def.name, text })));
       return;
     }
-    const sign = this.signs.find(s => this.near(s, 20));
+    const sign = this.signs.find(s => this.near(s, s.arena ? 30 : 20));
+    if (sign && sign.arena) return this.descend(sign);
     if (sign) { sfx.play('talk'); this.dialog.say((sign.board ? this.boardText() : sign.lines).map(text => ({ name: sign.name, text }))); }
+  }
+
+  // Down the stairs: you hop to the top step, then go down into the dark.
+  descend(stairs) {
+    if (this.leaving) return;
+    this.leaving = true;
+    sfx.play('door');
+    this.labels.forEach(l => l.root.setVisible(false));
+    if (this.downTip) this.downTip.setVisible(false);
+    this.through.setAlpha(0);
+    const me = this.player, sx = stairs.x, first = stairs.y - 12, h = me.frame.height;
+    const from = { x: me.x, y: me.y };
+    const face = t => {
+      if (this.sheet8) me.setTexture(this.sheet8, heroFrame(DIR_SOUTH, t));
+      else me.setTexture(this.frame(this.heroKey, Math.floor(t / 150) % 2 === 1, false));
+    };
+    const hop = { t: 0 }, down = { t: 0 };
+    this.tweens.add({
+      targets: hop, t: 1, duration: 320,
+      onUpdate: () => {
+        face(0);
+        me.setPosition(Math.round(from.x + (sx - from.x) * hop.t), Math.round(from.y + (first - from.y) * hop.t - Math.sin(hop.t * Math.PI) * 14));
+      },
+      onComplete: () => {
+        this.playerSh.setVisible(false);
+        let stair = -1;
+        this.tweens.add({
+          targets: down, t: 1, duration: 1700,
+          onUpdate: () => {
+            // the feet stand on one step after another, the floor swallows the rest
+            const n = Math.min(4, Math.floor(down.t * 5)), part = down.t * 5 - n;
+            const feet = first + n * 6 + Math.round(part * 6);
+            const gone = Math.round(h * down.t);
+            face(down.t * 1500);
+            me.setCrop(0, 0, me.frame.width, h - gone);
+            me.setPosition(sx, feet + gone - Math.round(Math.sin(part * Math.PI) * 2));
+            const dim = Math.round(255 - 235 * down.t);
+            me.setTint(Phaser.Display.Color.GetColor(dim, dim, Math.min(255, dim + 24)));
+            if (n !== stair) { stair = n; sfx.play('talk'); }
+          },
+          onComplete: () => {
+            me.setVisible(false);
+            this.cameras.main.fadeOut(550, 4, 2, 10);
+            this.cameras.main.once('camerafadeoutcomplete', () => this.scene.start('Archive', { cls: this.cls }));
+          }
+        });
+      }
+    });
   }
 
   // ---------- portals ----------
@@ -554,13 +619,18 @@ class IslandScene extends Phaser.Scene {
     }
 
     const npc = this.npcs.find(n => this.near(n, 24));
-    const sign = !npc && this.signs.find(s => this.near(s, 20));
+    const sign = !npc && this.signs.find(s => this.near(s, s.arena ? 30 : 20));
     const gate = this.portals.find(pt => Math.abs(this.px - pt.cx) < 26 && this.py > pt.base - 16 && this.py < pt.base + 34);
-    this.hint.setText(npc ? `SPACE: talk to ${npc.def.name}` : sign ? (sign.plaque ? `SPACE: read about ${sign.name}` : `SPACE: read the ${sign.name.toLowerCase()}`)
+    this.hint.setText(npc ? `SPACE: talk to ${npc.def.name}` : sign ? (sign.arena ? 'SPACE: go down to the Knowledge Arena' : sign.plaque ? `SPACE: read about ${sign.name}` : `SPACE: read the ${sign.name.toLowerCase()}`)
       : gate ? this.gateHint(gate) : this.isHub ? 'Explore the island, or step into a portal' : 'Follow the path. Each gate is a chapter');
 
     const far = l => Math.hypot(this.px - l.pt.cx, this.py - l.pt.mid);
-    const closest = this.labels.reduce((best, l) => (far(l) < 76 && (!best || far(l) < far(best)) ? l : best), null);
+    // At the stairs no gate's name may cover them, and the way down is spelled out.
+    const stairs = this.signs.find(s => s.arena && this.near(s, 30));
+    if (this.downTip) this.downTip.setVisible(!!stairs && !this.busy());
+    if (this.arenaName) this.arenaName.setVisible(!stairs);
+    const closest = stairs ? null : this.labels.reduce((best, l) => (far(l) < 76 && (!best || far(l) < far(best)) ? l : best), null);
+    if (stairs) this.labels.forEach(l => l.root.setAlpha(0));
     for (const l of this.labels) {
       const show = l === closest && !this.overlay;
       l.root.setAlpha(clamp(l.root.alpha + (show ? 1 : -1) * dt / 160, 0, 1));

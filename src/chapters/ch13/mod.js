@@ -418,7 +418,7 @@ function castGame(S, g) {
     } else {
       misses++;
       sfx.play('bad');
-      g.say(W / 2, 96, level < target ? 'Not enough bronze. It breaks.' : 'Too much. The bronze spills over.', '#ff8a8a');
+      g.say(W / 2, 96, level < target ? 'Too little bronze!' : 'Too much bronze!', '#ff8a8a');
       score.setText(`Plaques cast ${done.length}/3    Spoiled ${misses}/2`);
       if (misses > 2) { g.msg.setText('The master caster sighs. Try again later.'); g.finish(false); return; }
       S.time.delayedCall(900, deal);

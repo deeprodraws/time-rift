@@ -17,6 +17,7 @@
 // inside Firebase's free plan.
 
 import { CLASS_ORDER, BOT_NAMES, W } from '../config.js';
+import { heroKey, myTone } from '../core/skin.js';
 import { txt, floatText } from '../core/ui.js';
 import { sfx } from '../core/sfx.js';
 import { roomEmotes } from './Emotes.js';
@@ -121,7 +122,7 @@ export class WorldPeers {
 
   show(uid, p, s) {
     const cls = this.clsOf(uid);
-    const key = s.textures.exists('hero_' + cls) ? 'hero_' + cls : cls;
+    const key = heroKey(s, cls, this.room.players[uid] && this.room.players[uid].tone);
     const sh = s === this.scene ? s.shadow(p.x, p.y) : s.add.image(p.x, p.y, 'shadow').setAlpha(0.6);
     const img = s.add.image(p.x, p.y, key).setOrigin(0.5, 1);
     if (s === this.scene) s.layer.add(img);
@@ -258,7 +259,7 @@ export class WorldPeers {
     const s = this.scene;
     const cls = this.clsOf(this.uid);
     const others = CLASS_ORDER.filter(c => c !== cls);
-    const players = [{ id: 'p1', name: 'YOU', cls, isBot: false }, ...others.map((c, i) => ({ id: 'bot' + (i + 1), name: BOT_NAMES[i], cls: c, isBot: true }))];
+    const players = [{ id: 'p1', name: 'YOU', cls, isBot: false, tone: myTone() }, ...others.map((c, i) => ({ id: 'bot' + (i + 1), name: BOT_NAMES[i], cls: c, isBot: true }))];
     s.cfg = { ...s.cfg, mode: 'local', room: null, players, localPlayerId: 'p1' };
     s.peers = null;
     this.destroy();

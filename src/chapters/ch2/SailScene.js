@@ -17,7 +17,7 @@
 import { testOn } from '../../core/testmode.js';
 import { W, H } from '../../config.js';
 import { fitCamera } from '../../core/pixel.js';
-import { txt, button, burst, floatText } from '../../core/ui.js';
+import { txt, button, burst, floatText, fitHint } from '../../core/ui.js';
 import { DialogBox } from '../../core/dialog.js';
 import { music } from '../../core/music.js';
 import { sfx } from '../../core/sfx.js';
@@ -158,6 +158,7 @@ export default class SailScene extends Phaser.Scene {
     this.hint = txt(this, 6, H - 16, '', { color: '#ffffff' }).setDepth(101);
     const mb = txt(this, W - 4, H - 16, '[Q] Menu', { ox: 1, color: '#ffd75e' }).setDepth(101);
     mb.setInteractive({ useHandCursor: true }).on('pointerdown', () => this.askQuit());
+    fitHint(this, this.hint, mb);
 
     const panel = (x, y, w, h) => this.add.rectangle(x, y, w, h, 0x18142a, 0.86).setOrigin(0).setStrokeStyle(1, 0xe8b84a).setDepth(102);
     panel(4, TOP + 4, 120, 40);
@@ -174,9 +175,9 @@ export default class SailScene extends Phaser.Scene {
     this.speedPips = [0, 1, 2, 3, 4].map(i => this.add.rectangle(W - 70 + i * 13, TOP + 9, 10, 6, 0x3a3456).setOrigin(0).setDepth(103));
     this.sailText = txt(this, W - 108, TOP + 15, '', { color: '#d8d4ee' }).setFontSize(13).setDepth(103);
 
-    this.cargoBox = panel(4, H - BOT - 30, 10, 26);
-    this.cargoLabel = txt(this, 8, H - BOT - 30, 'CARGO', { color: '#ffd75e' }).setFontSize(13).setDepth(103);
-    this.cargoText = txt(this, 8, H - BOT - 19, '', { color: '#f3ecdc' }).setFontSize(13).setDepth(103);
+    this.cargoBox = panel(4, H - BOT - 40, 10, 26);   // room for a two line goal below
+    this.cargoLabel = txt(this, 8, H - BOT - 40, 'CARGO', { color: '#ffd75e' }).setFontSize(13).setDepth(103);
+    this.cargoText = txt(this, 8, H - BOT - 29, '', { color: '#f3ecdc' }).setFontSize(13).setDepth(103);
 
     this.guideArrow = this.add.triangle(0, 0, 0, -6, 0, 6, 13, 0, 0xffd75e).setStrokeStyle(1, 0x3a2600).setDepth(60).setVisible(false);
     this.guideLabel = txt(this, 0, 0, '', { ox: 0.5, oy: 0.5, color: '#ffd75e' }).setFontSize(13).setDepth(60).setVisible(false);

@@ -12,6 +12,7 @@ import { music } from '../core/music.js';
 import { loadChapter } from '../data/chapters.js';
 import { startChapter } from '../core/launch.js';
 import { Room, MAX_PLAYERS } from '../net/Room.js';
+import { faceKey, toneSquares } from '../core/skin.js';
 
 const NAME_KEY = 'timeRiftName';
 const NAME_MAX = 10;
@@ -185,7 +186,7 @@ export default class LobbyScene extends Phaser.Scene {
       add(this.add.rectangle(210, y, 250, 22, 0x14102a).setOrigin(0).setStrokeStyle(1, p && p.uid === room.uid ? 0xffffff : 0x4a4270));
       if (!p) { add(txt(this, 240, y + 11, 'open seat (a bot will fill it)', { oy: 0.5, color: '#6d6796' })); continue; }
       const c = CLASSES[p.cls] || CLASSES.knight;
-      add(this.add.image(224, y + 11, c.id));
+      add(this.add.image(224, y + 11, faceKey(this, c.id, p.tone)));
       const tag = p.uid === room.meta.hostId ? ' (host)' : '';
       add(txt(this, 240, y + 11, p.name + tag, { oy: 0.5 }));
       add(txt(this, 452, y + 11, c.name, { ox: 1, oy: 0.5, color: c.css }));
@@ -193,6 +194,8 @@ export default class LobbyScene extends Phaser.Scene {
 
     // Class picker
     add(txt(this, W / 2, 174, 'YOUR CLASS', { ox: 0.5, oy: 0.5, color: '#9c96c8' }));
+    add(txt(this, 350, 174, 'SKIN', { ox: 1, oy: 0.5, color: '#9c96c8' }));
+    toneSquares(this, 358, 174, 11, t => room.setTone(t)).forEach(add);
     CLASS_ORDER.forEach((id, i) => {
       const c = CLASSES[id];
       const mine = me && me.cls === id;

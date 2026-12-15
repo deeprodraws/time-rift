@@ -20,6 +20,7 @@
 
 import { Emitter } from '../core/util.js';
 import { CLASS_ORDER, BOT_NAMES } from '../config.js';
+import { myTone } from '../core/skin.js';
 import { connect } from './firebase.js';
 
 const LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ';   // no I or O, they look like 1 and 0
@@ -89,10 +90,11 @@ export class Room extends Emitter {
 
   sit(name, cls) {
     const { api } = this.fb;
-    return api.set(this.ref('players/' + this.uid), { name, cls, joinedAt: api.serverTimestamp() });
+    return api.set(this.ref('players/' + this.uid), { name, cls, tone: myTone(), joinedAt: api.serverTimestamp() });
   }
 
   setClass(cls) { return this.fb.api.update(this.ref('players/' + this.uid), { cls }); }
+  setTone(tone) { return this.fb.api.update(this.ref('players/' + this.uid), { tone }); }
 
   listen() {
     const { api } = this.fb;
@@ -151,7 +153,7 @@ export class Room extends Emitter {
     this.timers.forEach(clearTimeout);
     const mine = this.known[this.uid];
     // update, not set: it must never wipe a position that got there first.
-    if (mine) this.fb.api.update(this.ref('players/' + this.uid), { name: mine.name, cls: mine.cls, joinedAt: mine.joinedAt || Date.now() }).catch(() => {});
+    if (mine) this.fb.api.update(this.ref('players/' + this.uid), { name: mine.name, cls: mine.cls, tone: myTone(), joinedAt: mine.joinedAt || Date.now() }).catch(() => {});
     this.emit('newhost');
   }
 
@@ -164,7 +166,7 @@ export class Room extends Emitter {
 
   // The fight's player list: the humans, then bots in the classes nobody picked.
   buildRoster(players = this.players) {
-    const roster = this.seats(players).slice(0, MAX_PLAYERS).map(p => ({ id: p.uid, name: p.name, cls: p.cls, isBot: false }));
+    const roster = this.seats(players).slice(0, MAX_PLAYERS).map(p => ({ id: p.uid, name: p.name, cls: p.cls, isBot: false, tone: p.tone || 0 }));
     const free = CLASS_ORDER.filter(c => !roster.some(p => p.cls === c));
     for (let i = 0; roster.length < MAX_PLAYERS; i++) {
       roster.push({ id: 'bot' + (i + 1), name: BOT_NAMES[i], cls: free[i] || CLASS_ORDER[i % 4], isBot: true });

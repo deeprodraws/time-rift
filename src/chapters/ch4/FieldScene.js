@@ -26,6 +26,7 @@ import { Stage } from '../../fight/stage.js';
 import { paintFoes } from '../../fight/sprites.js';
 import { canvasTex, rng, sh, LINE } from '../../fight/paint.js';
 import * as P from '../../fight/props.js';
+import { heroKey, myTone } from '../../core/skin.js';
 
 const ROAD_LEN = 1520;            // the river road, as long as the path on the world map
 const WW = ROAD_LEN + 160;        // the whole scene, camp on the left
@@ -302,11 +303,12 @@ export default class C4FieldScene extends Phaser.Scene {
       return { backImg, frontImg };
     });
 
-    const sheet = sheetFor(this, 'hero_' + this.myCls());
+    const mine = heroKey(this, this.myCls(), myTone());
+    const sheet = sheetFor(this, mine);
     this.heroSheet = sheet;
-    const heroKey = sheet || (this.textures.exists('hero_' + this.myCls()) ? 'hero_' + this.myCls() : this.myCls());
+    const key = sheet || mine;
     this.heroSh = this.add.ellipse(0, 0, 16, 4, 0x1c1030, 0.45);
-    this.hero = this.add.sprite(this.me.x, ROAD_Y, heroKey, sheet ? heroFrame(4, 0) : undefined).setOrigin(0.5, 1);
+    this.hero = this.add.sprite(this.me.x, ROAD_Y, key, sheet ? heroFrame(4, 0) : undefined).setOrigin(0.5, 1);
     this.torchImg = this.add.image(0, 0, this.textures.exists('c4_torch') ? 'c4_torch' : 'fx_dot').setOrigin(0.5, 1);
     this.torchGlow = this.add.image(0, 0, 'fx_glow').setTint(0xff8a3a).setBlendMode('ADD').setAlpha(0.4);
     this.mid.add([this.heroSh, this.hero, this.torchImg, this.torchGlow]);
@@ -517,7 +519,7 @@ export default class C4FieldScene extends Phaser.Scene {
     if (e.type === 'eaten') {
       sfx.play('bad');
       this.paintFields();
-      floatText(this, e.field.x - this.camX, FIELD_Y - 30, 'They eat the harvest! +20', '#ff8a8a');
+      floatText(this, e.field.x - this.camX, FIELD_Y - 30, 'Mongols fed! +20', '#ff8a8a');
       this.stage.dust(e.field.x - this.camX, FIELD_Y - 4, 8);
     } else if (e.type === 'speared') {
       const me = this.me;
@@ -526,11 +528,11 @@ export default class C4FieldScene extends Phaser.Scene {
       sfx.play('hit');
       this.stage.shake(1.4, 200);
       this.stage.flash(0xff3a2a, 0.3, 140);
-      if (me.torch) { me.torch = false; delete this.state.flags.torch; this.say('You dropped the torch! The camp has another.', '#ff8a8a'); }
-      else this.say('Their spears! Keep out of reach.', '#ff8a8a');
+      if (me.torch) { me.torch = false; delete this.state.flags.torch; this.say('Torch lost! Get another', '#ff8a8a'); }
+      else this.say('Spears! Back away!', '#ff8a8a');
     } else if (e.type === 'regroup') {
       sfx.play('drum');
-      this.stage.card('THEY REGROUP', 'The Mongols rest, then march again. +30', '#ff8a8a', 2600);
+      this.stage.card('THEY REGROUP', 'They march again. +30', '#ff8a8a', 2600);
     } else if (e.type === 'tired') this.tired();
   }
 

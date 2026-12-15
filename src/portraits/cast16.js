@@ -100,8 +100,8 @@ const sleek = (H, h) => { hairCap(H, h, 26); H.B(h[1], [[60, 26], [68, 30], [70,
 export const CAST16 = {
   'Vasco da Gama': {
     skin: 'light', jaw: 'square', nose: 'hooked', hair: BLACK, beard: 'long', moustache: 'big', thick: true,
-    body: B => { doublet(['#241830', '#3c2a50', '#5c4478'])(B); B.L(GOLD, [[26, 72], [38, 84], [52, 84], [66, 72]], 2); },
-    hat: (H, h) => { sleek(H, h); H.B('#1c1430', [[18, 26], [24, 13], [44, 8], [66, 13], [72, 24], [56, 22], [34, 22]]); H.L('#3c2a50', [[30, 14], [46, 11], [62, 15]], 3); H.O(GOLD, 60, 20, 3); }
+    body: B => { doublet(['#4c1018', '#8c1c28', '#b0303c'])(B); B.L(GOLD, [[26, 72], [38, 84], [52, 84], [66, 72]], 2); },
+    hat: (H, h) => { sleek(H, h); H.B('#14101a', [[18, 26], [24, 13], [44, 8], [66, 13], [72, 24], [56, 22], [34, 22]]); H.L('#2c2430', [[30, 14], [46, 11], [62, 15]], 3); H.O(GOLD, 60, 20, 3); }
   },
   'Arab Merchant': {
     skin: 'tan', jaw: 'long', nose: 'hooked', hair: BLACK, beard: 'full', thick: true,
@@ -201,8 +201,8 @@ export const CAST16 = {
   },
   'Matteo Ricci': {
     skin: 'light', jaw: 'long', nose: 'long', hair: BROWN, beard: 'long', moustache: true, iris: '#2c5080',
-    body: wrapRobe(['#3c2c50', '#5c4478', '#8064a0']),
-    hat: (H, h) => { sleek(H, h); H.P('#24182c', [[27, 28], [30, 8], [58, 6], [64, 28]]); H.P('#40304c', [[34, 8], [56, 7], [60, 20], [36, 21]]); H.L(GOLD, [[28, 26], [46, 22], [63, 26]]); },
+    body: wrapRobe(['#1c2c38', '#2c4454', '#446074']),
+    hat: (H, h) => { sleek(H, h); H.P('#161c28', [[28, 24], [31, 7], [59, 6], [63, 24]]); H.P('#2c3848', [[34, 8], [56, 7], [59, 18], [35, 19]]); H.B('#161c28', [[6, 26], [22, 21], [68, 20], [86, 25], [68, 27], [46, 24], [22, 28]]); H.L(GOLD, [[31, 21], [46, 19], [61, 20]]); },
     item: B => { B.O('#d8922c', 16, 80, 10); B.O('#fff4e0', 16, 80, 7); B.L('#2a1224', [[16, 80], [16, 75]]); B.L('#2a1224', [[16, 80], [20, 82]]); B.O(GOLD, 16, 69, 2); }
   },
   'Palace Eunuch': {
@@ -249,7 +249,7 @@ export const CAST16 = {
   },
   "Shogun's Magistrate": {
     skin: 'light', jaw: 'square', nose: 'straight', hair: BLACK, thick: true, lidded: true,
-    body: kamishimo(['#2a2c3c', '#484c60', '#686c84'], ['#241c48', '#3c3078']),
+    body: kamishimo(['#2c3440', '#4c5866', '#6c7c8c'], ['#48586c', '#72849a']),
     hat: (H, h) => chonmage(H, h, '#c89480'),
     item: B => { B.L('#2a1224', [[62, 92], [82, 70]], 7); B.L(GOLD, [[64, 89], [80, 72]]); }
   },

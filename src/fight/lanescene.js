@@ -10,6 +10,7 @@ import { canvasTex, paintSky, rng, num, sh, LINE } from './paint.js';
 import { themeOf, paintGround, LAYER_H } from './themes.js';
 import { paintFoes } from './sprites.js';
 import { sheetFor, heroFrame } from '../core/heroanim.js';
+import { heroKey, myTone } from '../core/skin.js';
 
 export const SCENE_LANES = [130, 158, 186];
 export const SCENE_LANE_H = 26;
@@ -71,8 +72,9 @@ export function laneScene(E, L, R, top) {
     if (want === 'hero') {
       const me = E.S.cfg && E.S.cfg.players && E.S.cfg.players.find(p => p.id === E.S.cfg.localPlayerId);
       const cls = (me && me.cls) || 'knight';
-      const sheet = sheetFor(S, 'hero_' + cls);
-      img = S.add.sprite(0, 12, sheet || (S.textures.exists('hero_' + cls) ? 'hero_' + cls : cls), sheet ? heroFrame(0, 0) : undefined).setOrigin(0.5, 1);
+      const mine = heroKey(S, cls, myTone());
+      const sheet = sheetFor(S, mine);
+      img = S.add.sprite(0, 12, sheet || mine, sheet ? heroFrame(0, 0) : undefined).setOrigin(0.5, 1);
       img.walkSheet = !!sheet;
     } else {
       const key = want === 'canoe' ? 'ln_canoe' : want;

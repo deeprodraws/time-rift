@@ -64,7 +64,7 @@ function frame(S, root, cfg, finish) {
     g.end = won => {
       if (g.over) return;
       g.over = true;
-      S.time.delayedCall(1400, () => { if (root.active) endCard(won); });
+      S.time.delayedCall(won ? 1400 : 3000, () => { if (root.active) endCard(won); });
     };
     g.add(button(S, R - 36, 28, 40, 12, 'Quit', () => { if (!g.over) { g.over = true; finish(false); } }, { size: 10 }));
     window.__learn = { peek: () => ({ ended: false }), act: () => {} };

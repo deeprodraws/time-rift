@@ -40,7 +40,7 @@ export class FightState {
     };
     players.forEach(p => {
       this.state.players[p.id] = {
-        id: p.id, name: p.name, cls: p.cls, isBot: !!p.isBot,
+        id: p.id, name: p.name, cls: p.cls, isBot: !!p.isBot, tone: p.tone || 0,
         hp: B.playerMaxHp, maxHp: B.playerMaxHp, down: false, downUntil: 0,
         correct: 0, total: 0, streak: 0, bestStreak: 0, damage: 0, healing: 0, hitsTaken: 0,
         missed: {}
@@ -210,7 +210,7 @@ export class FightState {
     const players = s.order.map(id => {
       const p = s.players[id];
       return {
-        id, name: p.name, cls: p.cls, isBot: p.isBot,
+        id, name: p.name, cls: p.cls, isBot: p.isBot, tone: p.tone,
         correct: p.correct, total: p.total, accuracy: p.total ? p.correct / p.total : 0,
         bestStreak: p.bestStreak, damage: p.damage, healing: p.healing,
         score: Math.round(p.damage + p.healing * 0.8 + p.bestStreak * 5)

@@ -20,12 +20,13 @@
 import { testOn } from '../core/testmode.js';
 import { W, H } from '../config.js';
 import { fitCamera, snap } from '../core/pixel.js';
-import { txt, button, burst, floatText } from '../core/ui.js';
+import { txt, button, burst, floatText, fitHint } from '../core/ui.js';
 import { DialogBox } from '../core/dialog.js';
 import { paintMap, tilesFor, TILE } from '../core/tiles.js';
 import { music } from '../core/music.js';
 import { makePerson } from '../core/people.js';
 import { isEcho, hover } from '../core/ghost.js';
+import { heroKey } from '../core/skin.js';
 import { updateDoors } from '../core/doors.js';
 import { updatePlaques, readPlaque, nearPlaque } from '../core/plaques.js';
 import { Guide } from '../core/guide.js';
@@ -86,7 +87,7 @@ export default class WorldScene extends Phaser.Scene {
     this.layer = this.topLayer = this.ground = this.banner = null;   // the scene object is reused between visits
     this.deck = new QuestionDeck(chapter.vocab);
     this.myCls = this.cfg.players.find(p => p.id === this.cfg.localPlayerId).cls;
-    this.heroKey = this.textures.exists('hero_' + this.myCls) ? 'hero_' + this.myCls : this.myCls;
+    this.heroKey = heroKey(this, this.myCls, this.cfg.players.find(p => p.id === this.cfg.localPlayerId).tone);
     this.mod = chapter.mod ? new chapter.mod(this) : null;   // a chapter's own look and gameplay, if it has one
 
     // A chapter's own cast: world.cast is { key: person description } (see core/people.js).
@@ -113,6 +114,7 @@ export default class WorldScene extends Phaser.Scene {
     this.hint = txt(this, 6, H - 16, '', { color: '#ffffff' }).setDepth(101);
     const jb = txt(this, W - 4, H - 16, '[J] Journal', { ox: 1, color: '#ffd75e' }).setDepth(101);
     jb.setInteractive({ useHandCursor: true }).on('pointerdown', () => this.toggleJournal());
+    fitHint(this, this.hint, jb);
     this.cameras.main.setBackgroundColor('#0d0a12');
     this.tintRect = this.add.rectangle(0, 16, W, H - 31, 0x000000, 0).setOrigin(0).setDepth(70);
     this.add.image(0, 0, 'vignette').setOrigin(0).setDisplaySize(W, H).setDepth(71);   // darker corners pull the eye in
@@ -378,9 +380,11 @@ export default class WorldScene extends Phaser.Scene {
     if (this.banner) this.banner.destroy(true);
     const c = this.add.container(0, 0).setDepth(90).setAlpha(0);
     // A slim plate tucked under the top bars, so it does not cover the people or the first lines of talk.
-    c.add(this.add.rectangle(W / 2, 47, 240, 28, 0x000000, 0.7).setStrokeStyle(1, 0xe8b84a));
-    c.add(txt(this, W / 2, 41, area.name, { title: true, size: 8, ox: 0.5, oy: 0.5, color: '#ffd75e' }));
-    c.add(txt(this, W / 2, 53, area.sub || '', { ox: 0.5, oy: 0.5, color: '#f3ecdc' }));
+    const plate = this.add.rectangle(W / 2, 47, 240, 28, 0x000000, 0.7).setStrokeStyle(1, 0xe8b84a);
+    const name = txt(this, W / 2, 41, area.name, { title: true, size: 8, ox: 0.5, oy: 0.5, color: '#ffd75e' });
+    const sub = txt(this, W / 2, 53, area.sub || '', { ox: 0.5, oy: 0.5, color: '#f3ecdc' });
+    plate.setSize(Math.max(240, name.width + 16, sub.width + 16), 28).setOrigin(0.5);
+    c.add([plate, name, sub]);
     this.banner = c;
     this.tweens.add({ targets: c, alpha: 1, duration: 400, hold: 2200, yoyo: true, onComplete: () => { c.destroy(true); if (this.banner === c) this.banner = null; } });
   }
@@ -756,9 +760,10 @@ export default class WorldScene extends Phaser.Scene {
         const step = pending(q);
         const y = 48 + i * gap;
         add(txt(this, 56, y, (step ? '> ' : '* ') + q.title, { color: step ? '#ffffff' : '#6fcf6f' }));
-        add(txt(this, 70, y + 11, step ? step.text : 'Complete', { color: step ? '#c9b8ff' : '#4f8a57' }));
+        const line = add(txt(this, 70, y + 11, step ? step.text : 'Complete', { color: step ? '#c9b8ff' : '#4f8a57' }));
+        for (let fs = 15; line.width > W - 118 && fs >= 10; fs--) line.setFontSize(fs);
       });
-      add(txt(this, W / 2, 205, `Shards ${s.shards}/${this.need}    Scrolls ${s.notes.length}    Combo +${s.charge}%`, { ox: 0.5, oy: 0.5, color: '#7df0ff' }));
+      add(txt(this, W / 2, 213, `Shards ${s.shards}/${this.need}    Scrolls ${s.notes.length}    Combo +${s.charge}%`, { ox: 0.5, oy: 0.5, color: '#7df0ff' }));
     } else {
       let ny = 54;
       s.notes.slice((page - 1) * 2, page * 2).forEach(note => {
@@ -775,7 +780,7 @@ export default class WorldScene extends Phaser.Scene {
 
   askContinue() {
     const root = this.panel('WELCOME BACK');
-    root.add(txt(this, W / 2, 84, `Your journey is saved at ${this.area.name}.`, { ox: 0.5, oy: 0.5, color: '#f3ecdc' }));
+    root.add(txt(this, W / 2, 84, `Your journey is saved at ${this.area.name}.`, { ox: 0.5, oy: 0.5, color: '#f3ecdc', wrap: W - 100, align: 'center' }));
     root.add(txt(this, W / 2, 102, `Time shards ${Math.min(this.state.shards, this.need)}/${this.need}`, { ox: 0.5, oy: 0.5, color: '#7df0ff' }));
     root.add(button(this, W / 2 - 90, 126, 180, 26, 'CONTINUE', () => this.closeOverlay(), { fill: 0x1f6b3a, hover: 0x2f8f52 }));
     root.add(button(this, W / 2 - 90, 164, 180, 22, 'Start over', () => {
@@ -795,6 +800,7 @@ export default class WorldScene extends Phaser.Scene {
   update(time, delta) {
     const dt = Math.min(delta, 100);
     this.dialog.update(dt);
+    this.shardText.x = Math.round(Math.max(W / 2, this.areaText.width + 8 + this.shardText.width / 2));   // clear of a long place name
     if (this.mod) this.mod.update(time, dt);
 
     // Petals, leaves, rain: drift across the screen and wrap around.

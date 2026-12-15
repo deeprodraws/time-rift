@@ -261,10 +261,12 @@ export class Stage {
   // A card across the stage: phase changes and big moments.
   card(big, small, color = '#ff8a8a', ms = 3000) {
     const s = this.scene;
+    (this.cardParts || []).forEach(o => { if (o.active) { s.tweens.killTweensOf(o); o.destroy(); } });
+    ms = Math.max(ms, Math.min(5500, 1200 + 55 * (big.length + (small || '').length)));
     const band = s.add.rectangle(0, 26, W, small ? 50 : 30, 0x0a0612, 0.8).setOrigin(0).setDepth(88);
     const a = txt(s, W / 2, 34, big, { title: true, size: 10, ox: 0.5, color }).setDepth(89);
     const b = small ? txt(s, W / 2, 50, small, { ox: 0.5, color: '#ffffff', wrap: 440, align: 'center' }).setDepth(89) : null;
-    const parts = [band, a, b].filter(Boolean);
+    const parts = this.cardParts = [band, a, b].filter(Boolean);
     parts.forEach(o => { o.x -= W; });
     s.tweens.add({ targets: parts, x: '+=' + W, duration: 260, ease: 'Cubic.easeOut' });
     s.tweens.add({ targets: parts, x: '+=' + W, delay: ms, duration: 260, ease: 'Cubic.easeIn', onComplete: () => parts.forEach(o => o.destroy()) });

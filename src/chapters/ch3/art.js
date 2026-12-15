@@ -23,6 +23,8 @@
 //   O  signal fire  E  sluice gate in a river   N  market stall   R  relay post (fresh horses)
 //   X  nothing drawn, but blocks walking
 
+import { drawHorse, horseKey, HORSE_COATS, HORSE_SIZE, HORSE_FRAMES } from './horse.js';
+
 export const TILE = 16;
 const GROUND = new Set([...'.,:_~i-ua']);
 const SOLID = new Set([...'~TWYMKFHJQPVOE&NRX']);
@@ -573,32 +575,6 @@ function plain(scene, key, w, h, paint) {
   tex.refresh();
 }
 
-// A steppe pony from the side, facing right: short legs, thick neck, big head,
-// a shaggy mane. f: 0 standing, 1 and 2 the two halves of a gallop. 34 x 26.
-function pony(P, f, coat, saddle = '#b8242c') {
-  const d = shade(coat, 0.72), dd = shade(coat, 0.55), l = shade(coat, 1.2), m = shade(coat, 0.42);
-  const oy = f === 1 ? -1 : 0;
-  // far legs first (darker), then body, then near legs
-  const legs = f === 0 ? [[7, 0], [11, 0], [21, 0], [25, 0]] : f === 1 ? [[4, -3], [10, 2], [20, 3], [26, -2]] : [[8, 2], [12, -2], [19, -3], [24, 2]];
-  const leg = (x, k, col) => { const sx = x + Math.sign(k), len = 7 - (Math.abs(k) > 2 ? 1 : 0); P(col, sx, 15 + oy, 3, len); P('#2a1e1a', sx, 15 + oy + len - 1, 3, 2); };
-  leg(legs[1][0], legs[1][1], dd); leg(legs[3][0], legs[3][1], dd);
-  // body: a barrel, lit along the back
-  P(coat, 5, 8 + oy, 22, 8); P(coat, 6, 7 + oy, 20, 1); P(l, 7, 7 + oy, 15, 2); P(d, 5, 13 + oy, 22, 3); P(dd, 7, 16 + oy, 18, 1);
-  // neck and head, pushed forward like a galloping pony's
-  P(coat, 23, 3 + oy, 6, 9); P(l, 24, 3 + oy, 3, 4); P(coat, 26, 1 + oy, 6, 6); P(coat, 29, 4 + oy, 4, 4);
-  P(d, 30, 7 + oy, 3, 1); P('#1b1422', 32, 6 + oy, 1, 1); P('#1b1422', 28, 3 + oy, 1, 1); P('#f4f1e8', 28, 2 + oy, 1, 1);
-  P(m, 26, 0 + oy, 2, 2);   // ears
-  P(m, 22, 1 + oy, 3, 10); P(m, 21, 3 + oy, 1, 6); P(shade(m, 1.3), 23, 2 + oy, 1, 6);   // mane
-  // tail streaming back
-  const tl = f === 0 ? [[3, 8, 2, 9], [2, 10, 1, 7]] : [[1, 7, 4, 3], [0, 8, 2, 5], [3, 9, 2, 3]];
-  tl.forEach(([x, y, w, h]) => P(m, x, y + oy, w, h));
-  // saddle cloth and saddle
-  P(saddle, 11, 7 + oy, 10, 6); P(shade(saddle, 1.3), 11, 7 + oy, 10, 1); P(shade(saddle, 0.7), 11, 12 + oy, 10, 1);
-  P('#e8b84a', 11, 9 + oy, 10, 1); P('#5a3c28', 12, 5 + oy, 8, 2); P('#7a5234', 13, 4 + oy, 2, 2); P('#7a5234', 18, 4 + oy, 2, 2);
-  P('#3a2a20', 15, 13 + oy, 1, 4);   // stirrup strap
-  leg(legs[0][0], legs[0][1], d); leg(legs[2][0], legs[2][1], d);
-}
-
 function sheep(P, f) {
   P('#f4efe2', 2, 3, 9, 5); P('#ffffff', 3, 3, 5, 1); P('#d8d0bc', 2, 7, 9, 1); P('#f4efe2', 3, 2, 6, 1);
   P('#3a2e2a', 10, 3, 3, 3); P('#1b1422', 12, 4, 1, 1); P('#3a2e2a', 9, 3, 1, 1);
@@ -705,11 +681,24 @@ function plagueBoss(c) {
   [[10, 20], [14, 12], [24, 18], [58, 44], [8, 36], [36, 8], [60, 14]].forEach(([x, y]) => { R('#c8f070', x, y, 2, 2); R('#3a5a1a', x + 1, y + 1); });
 }
 
+// Every horse picture (see horse.js): four coats, three views, standing and
+// galloping, each in a layer behind the rider and one in front of him.
+function makeHorses(scene) {
+  for (const coat of HORSE_COATS) for (const face of Object.keys(HORSE_SIZE)) for (let f = 0; f < HORSE_FRAMES; f++) {
+    if (scene.textures.exists(horseKey(coat, face, f))) continue;
+    const art = drawHorse(face, f, coat);
+    for (const top of [false, true]) {
+      const tex = scene.textures.createCanvas(horseKey(coat, face, f, top), art.w, art.h), c = tex.getContext();
+      const img = c.createImageData(art.w, art.h);
+      img.data.set(top ? art.top : art.base);
+      c.putImageData(img, 0, 0);
+      tex.refresh();
+    }
+  }
+}
+
 export function makeCh3Sprites(scene) {
-  const coats = { bay: '#8a5a36', grey: '#a8a2a0', black: '#3a3038', dun: '#c4a06a' };
-  Object.keys(coats).forEach(name => {
-    [0, 1, 2].forEach(f => outlined(scene, `pony_${name}${f ? '_' + f : ''}`, 36, 26, P => pony((c, x, y, w, h) => P(c, x + 1, y + 2, w, h), f, coats[name])));
-  });
+  makeHorses(scene);
   [0, 1].forEach(f => {
     const s = f ? '_w' : '';
     outlined(scene, 'sheep' + s, 15, 12, P => sheep((c, x, y, w, h) => P(c, x + 1, y + 1, w, h), f));

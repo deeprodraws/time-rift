@@ -11,7 +11,7 @@ Last updated 2026-12-14. A new chat can start from this file: "Read TODO.md in t
 
 ## Chapters 16 to 30
 - [ ] 16 robot playtest done 2026-12-14 (start to boss, 3 bugs fixed). Still needs a person to play it
-- [ ] 16: you can enter the boss rift without playing the two Japan games (15 shards needed, 17 reachable first). Decide
+- [x] 16: you can enter the boss rift without playing the two Japan games (15 shards needed, 17 reachable first). Owner decided 2026-12-14: leave it, the Japan games are a bonus
 - [ ] 19 rebuilt in its own style, needs playtest (map layouts changed)
 - [ ] 18 robot playtest done 2026-12-14 (start to finish). Needs a person
 - [ ] 17 robot playtest done 2026-12-14 (start to finish). Needs a person
@@ -34,6 +34,18 @@ Last updated 2026-12-14. A new chat can start from this file: "Read TODO.md in t
 - [ ] Boss fights: redo so they are not Undertale style, unique mechanics, several phases per boss (agree on a design first). Owner's ideas for 16 to 30 are in docs/boss-fights.md
 - [ ] Chapter 16 action boss (src/chapters/ch16/admiral.js, design in docs/spice-sovereign-design.md): all three phases built and liked by the owner. PARKED, the owner will come back to boss fights later. Solo only, Calicut moments not built.
 - [ ] Multiplayer: explore together merged in from open-world-mp and shared time shards added (2026-12-14). Emotes added (keys 5 to 0). Tested 2026-12-14 with four players on slowed-down browsers against a pretend server. The host now passes to the next player when they quit. Quest progress is shared (the host's). Still to do: owner tries it on the real server, then shared missions that need teamwork (design to agree)
+
+## Bugs and looks (2026-12-14)
+- [x] Mongol horse ride (chapter 3): redrawn lean, with views for all directions (src/chapters/ch3/horse.js). Owner to look
+- [x] Overlapping text: goal arrow over control hints, long goals, banners, journal, long chapter names (2026-12-14). Not all seen on screen
+- [ ] Chapter 19 goal arrow still has the old limit (goalArrow: top 34 to 46). Another session owns ch19
+- [ ] Journal lists only 7 quests, some chapters have many more
+- [x] Red hit messages: shorter, held long enough to read, all chapters (core/ui.js floatText, 2026-12-14). Owner to look
+
+## Knowledge Arena (under Rift Island)
+- [x] Questions and answer checker, rules for both games, Deep Archive playable on one computer (src/arena/, data/arena/, tools/test_rules.mjs). Owner to play
+- [ ] Step 4: Deep Archive over multiplayer. Needs new database rules, ask first
+- [ ] Step 5 Pass the Artifact screens, step 6 underground hall art and sound, step 7 Chromebooks and real server
 
 ## From the chapter 16 playtest (2026-12-14)
 - [x] Test mode (temporary): TEST button on screen (local copy only). Gold outline on the right answer, any pick counts, SKIP on minigames, WIN in solo boss fights. Sailing (ch2) and the ch4 field battle have no skip. Remove before release (core/testmode.js)

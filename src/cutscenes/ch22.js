@@ -527,7 +527,7 @@ function trench(A) {
 
 // ---------------------------------------------------------------- ending 1: a world shaken
 
-// Gandhi as he was in 1919: white cap, white shawl, round spectacles.
+// Gandhi around 1919: short dark hair, white shawl, round spectacles.
 function gandhi(A, blink) {
   return A.bake(`c22_gandhi_${blink}`, 180, 200, c => {
     poly(c, '#f4eee0', curve([[30, 214], [38, 154], [58, 126], [80, 116], [104, 116], [126, 126], [144, 154], [152, 214]], true));
@@ -547,9 +547,9 @@ function gandhi(A, blink) {
     stroke(c, '#24181c', [[66, 62], [76, 60], [85, 63]], 2); stroke(c, '#24181c', [[95, 63], [104, 60], [114, 62]], 2);
     for (const x of [76, 104]) stroke(c, '#d8d0c0', curve([[x - 11, 73], [x - 7, 65], [x + 7, 65], [x + 11, 73], [x + 7, 81], [x - 7, 81]], true), 1);          // round spectacles
     stroke(c, '#d8d0c0', [[87, 72], [93, 72]], 1); stroke(c, '#d8d0c0', [[65, 72], [56, 70]], 1); stroke(c, '#d8d0c0', [[115, 72], [124, 70]], 1);
-    // the folded white cap
-    poly(c, '#f8f4ea', [[56, 52], [60, 34], [88, 22], [106, 26], [122, 36], [124, 52], [90, 46]]);
-    onto(c, () => { stroke(c, '#d4c8b8', curve([[58, 44], [90, 36], [122, 44]]), 2); stroke(c, '#d4c8b8', [[88, 22], [94, 36]], 2); });
+    // short dark hair, close to the head
+    blob(c, '#24181c', [[60, 56], [63, 38], [76, 28], [104, 28], [117, 38], [120, 56], [112, 45], [96, 41], [80, 42], [68, 47]]);
+    stroke(c, '#48343c', curve([[70, 38], [88, 33], [106, 37]]), 2, 1);
   }, { outline: true });
 }
 

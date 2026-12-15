@@ -4,6 +4,7 @@
 // the same, only the lower part swings.
 
 import { rect, poly, oval, blob, curve, stroke, onto, outline } from '../core/anime.js';
+import { castTone, paintedSkin } from '../core/skin.js';
 
 export const HERO_W = 96, HERO_H = 120, HERO_FRAMES = 8;
 export const HERO_FOOT = 113;   // where the boots touch the ground
@@ -75,6 +76,7 @@ function arm(c, s, col, hi, glove, hand = [20, 76], elbow = [19, 62], cuff) {
   });
   part(c, p => {
     const x = CX + s * hand[0], y = hand[1];
+    glove = paintedSkin(glove, inTone);
     if (cuff) rect(p, cuff, x - 3, y - 5, 7, 3);
     oval(p, glove, x, y, 3.5, 3.5); rect(p, glove, x - s * 4, y - 2, 3, 3);
   });
@@ -85,6 +87,8 @@ function arm(c, s, col, hi, glove, hand = [20, 76], elbow = [19, 62], cuff) {
 function face(c, dir, { skin, shade, iris = '#3a2418', brow = '#3a2014', lip = '#a0483c', lash = false }) {
   const X = v => CX + dir * v, L = (v, w) => dir > 0 ? CX + v : CX - v - w;
   const P = pts => pts.map(([a, b]) => [X(a), b]);
+  skin = paintedSkin(skin, inTone); shade = paintedSkin(shade, inTone);
+  if (inTone) iris = '#3a2014';
   part(c, p => {
     blob(p, skin, P([[-5, 18], [3, 14], [11, 17], [13, 23], [13, 26], [17, 31], [13, 33], [14, 35], [12, 36], [11, 40], [6, 42], [-2, 38], [-7, 28]]));
     onto(p, () => {
@@ -104,7 +108,7 @@ function face(c, dir, { skin, shade, iris = '#3a2418', brow = '#3a2014', lip = '
   });
 }
 
-function neck(c, skin, shade) { part(c, p => { rect(p, skin, CX - 4, 34, 9, 10); rect(p, shade, CX - 4, 38, 9, 3); }); }
+function neck(c, skin, shade) { skin = paintedSkin(skin, inTone); shade = paintedSkin(shade, inTone); part(c, p => { rect(p, skin, CX - 4, 34, 9, 10); rect(p, shade, CX - 4, 38, 9, 3); }); }
 
 const PAINT = {
   knight(c, dir, ph) {
@@ -269,6 +273,7 @@ function backLegs(c, spread, col, hi, boot, cuff) {
 }
 
 function ears(c, skin, shade, y) {
+  skin = paintedSkin(skin, inTone); shade = paintedSkin(shade, inTone);
   for (const s of [-1, 1]) part(c, p => { oval(p, skin, CX + s * 11, y, 3, 4); rect(p, shade, CX + s * 11 - 1, y - 1, 2, 3); });
 }
 
@@ -395,10 +400,15 @@ function rim(c, dir, col) {
   c.putImageData(img, 0, 0);
 }
 
+// The tone of the hero being painted.
+let inTone = 0;
+
 // The baked texture for one frame of one hero's loop. view 'back' faces away
 // from us, 'side' turns the face toward dir. dir is also where the light is.
 export function hero(A, who, dir, frame, light = '#e8d0ff', view = 'back') {
-  return A.bake(`hero_${who}_${view}${dir}_${frame}_${light.slice(1)}`, HERO_W, HERO_H, c => {
+  const tone = castTone(who);
+  return A.bake(`hero_${who}_${view}${dir}_${frame}_${light.slice(1)}_${tone}`, HERO_W, HERO_H, c => {
+    inTone = tone;
     (view === 'back' ? BACK : PAINT)[who](c, dir, frame / HERO_FRAMES * Math.PI * 2);
     rim(c, dir, light);
   });

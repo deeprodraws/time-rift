@@ -24,6 +24,7 @@ import { music } from '../core/music.js';
 import { startChapter, HAS_ARENA } from '../core/launch.js';
 import { loadSave } from '../core/save.js';
 import { paintMenu, skylineWidth, streamColor, STREAM_Y, STREAM_H } from '../core/menuart.js';
+import { faceKey, toneSquares, myTone } from '../core/skin.js';
 
 const SP = 110;            // space between islands
 const PARALLAX = 0.35;     // how fast the skyline moves next to the river
@@ -318,13 +319,19 @@ export default class MenuScene extends Phaser.Scene {
   showClasses(meta) {
     this.mode = 'classes';
     this.setPage(() => {
-      this.page.add(txt(this, W / 2, 78, (meta ? meta.title : 'RIFT ISLAND') + '  -  CHOOSE YOUR CLASS', { ox: 0.5, oy: 0.5, color: '#9c96c8', wrap: W - 16, align: 'center', spacing: -3 }));
+      // two rows between the game's name and the class cards, so a long title fits
+      const title = txt(this, W / 2, 62, meta ? meta.title : 'RIFT ISLAND', { ox: 0.5, oy: 0.5, color: '#c9b8ff', wrap: W - 40, align: 'center', spacing: -4 });
+      if (title.height > 24) title.setFontSize(13);   // a two line name takes smaller letters
+      this.page.add(title);
+      this.page.add(txt(this, W / 2, 82, 'CHOOSE YOUR CLASS', { ox: 0.5, oy: 0.5, color: '#9c96c8' }));
       const cw = 108, gap = 8, x0 = (W - (cw * 4 + gap * 3)) / 2;
+      const sprites = [];
       CLASS_ORDER.forEach((id, i) => {
         const c = CLASSES[id];
         const x = x0 + i * (cw + gap), y = 90;
         const card = this.add.rectangle(x, y, cw, 150, 0x14102a).setOrigin(0).setStrokeStyle(1, c.color);
-        const sprite = this.add.image(x + cw / 2, y + 30, id).setScale(3);
+        const sprite = this.add.image(x + cw / 2, y + 30, faceKey(this, id, myTone())).setScale(3);
+        sprites.push([sprite, id]);
         const name = txt(this, x + cw / 2, y + 62, c.name.toUpperCase(), { ox: 0.5, oy: 0.5, color: c.css });
         const skill = txt(this, x + cw / 2, y + 75, c.skill, { ox: 0.5, oy: 0.5, color: '#ffffff' });
         const desc = txt(this, x + cw / 2, y + 84, c.desc, { ox: 0.5, wrap: cw - 10, align: 'center', color: '#9c96c8', spacing: -3 });
@@ -337,6 +344,8 @@ export default class MenuScene extends Phaser.Scene {
           });
         this.page.add([card, sprite, name, skill, desc]);
       });
+      this.page.add(txt(this, 100, H - 13, 'SKIN', { ox: 1, oy: 0.5, color: '#9c96c8' }));
+      this.page.add(toneSquares(this, 106, H - 13, 12, t => sprites.forEach(([s, id]) => s.setTexture(faceKey(this, id, t)))));
       this.page.add(button(this, 8, H - 22, 60, 18, '< Back', () => this.showChapters()));
       if (!meta) return;
       // Story mode plays the chapter's cutscene and overworld first (if it has them).
@@ -350,7 +359,7 @@ export default class MenuScene extends Phaser.Scene {
         mode.label.setText(label());
       });
       this.page.add(mode);
-      this.page.add(button(this, 84, H - 22, 232, 18, 'Host a multiplayer room', () => this.scene.start('Lobby', { role: 'host', meta }), { stroke: 0x7df0ff, color: '#7df0ff' }));
+      this.page.add(button(this, 180, H - 22, 144, 18, 'Host a multiplayer room', () => this.scene.start('Lobby', { role: 'host', meta }), { stroke: 0x7df0ff, color: '#7df0ff' }));
     });
   }
 
@@ -367,8 +376,9 @@ export default class MenuScene extends Phaser.Scene {
   }
 }
 
-// Set a text and shrink it until it fits the width.
+// Set a text and shrink it until it fits the width. Still too long: two lines.
 function fit(t, str, maxW, size) {
-  t.setText(str).setFontSize(size);
-  while (t.width > maxW && size > 9) t.setFontSize(--size);
+  t.setWordWrapWidth(null).setText(str).setFontSize(size);
+  while (t.width > maxW && size > 10) t.setFontSize(--size);
+  if (t.width > maxW) t.setWordWrapWidth(maxW).setLineSpacing(-2);
 }

@@ -9,6 +9,7 @@
 import { CLASS_ORDER, BOT_NAMES } from '../config.js';
 import { loadSave } from './save.js';
 import { sfx } from './sfx.js';
+import { myTone, setCast } from './skin.js';
 import { loadChapter } from '../data/chapters.js';
 
 // Chapters whose boss has its own action arena. They also offer REVIEW, the
@@ -22,13 +23,14 @@ export async function startChapter(scene, meta, cls, opts = {}) {
   if (chapter.code && chapter.code.boot) chapter.code.boot(scene);
   const others = CLASS_ORDER.filter(c => c !== cls);
   const players = [
-    { id: 'p1', name: 'YOU', cls, isBot: false },
+    { id: 'p1', name: 'YOU', cls, isBot: false, tone: myTone() },
     ...others.map((c, i) => ({ id: 'bot' + (i + 1), name: BOT_NAMES[i], cls: c, isBot: true }))
   ];
   const story = opts.story !== false;
   const cfg = { mode: 'local', chapter, players, localPlayerId: 'p1', story };
   if (opts.room) Object.assign(cfg, { mode: 'firebase', room: opts.room, players: opts.room.buildRoster(), localPlayerId: opts.room.uid });
   if (opts.hub) cfg.hub = opts.hub;
+  setCast(cfg.players);
   if (opts.review) cfg.review = true;
   const first = story && chapter.world ? (chapter.world.scene || 'World') : 'Battle';
   // A saved journey skips the opening cutscene and resumes in the overworld.

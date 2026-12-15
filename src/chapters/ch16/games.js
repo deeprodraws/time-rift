@@ -7,7 +7,7 @@
 // Use:  playGame(scene, root, kind, won => ...)   root is WorldScene.panel.
 // Everything draws inside x 44-436, y 48-242 and cleans up with root.
 
-import { txt, button } from '../../core/ui.js';
+import { txt, button, floatText } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
 import { clamp, rand } from '../../core/util.js';
 import { SEA, paintSea, paintMonopolyArt } from './monoart.js';
@@ -43,10 +43,7 @@ export function playGame(S, root, kind, onEnd) {
     E.feed.setFontSize(size).setText(s).setColor(col);
     while (E.feed.height > 27 && size > 10) E.feed.setFontSize(--size);
   };
-  E.pop = (x, y, s, col = GOLD) => {
-    const f = E.t(x, y, s, 12, col, { ox: 0.5, oy: 0.5 }).setStroke('#101828', 3);
-    S.tweens.add({ targets: f, y: y - 18, alpha: 0, duration: 900, onComplete: () => f.destroy() });
-  };
+  E.pop = (x, y, s, col = GOLD) => floatText(S, x, y, s, col, { into: E.layer });
   E.win = why => end(true, why);
   E.lose = why => end(false, why);
   const fresh = () => { if (E.layer) E.layer.destroy(true); E.layer = S.add.container(0, 0); root.add(E.layer); E.feed = null; };
@@ -189,7 +186,7 @@ const monsoon = {
       if (left < 2 && !warned) { warned = true; sfx.play('bad'); E.say('The season is turning! Get into a port before the storm.', BAD); }
       if (left <= 0) {
         if (!docked()) {
-          hull--; S.cameras.main.shake(250, 0.008); E.pop(x, 120, 'STORM!', BAD);
+          hull--; S.cameras.main.shake(250, 0.008); E.pop(x, 120, 'Storm hit!', BAD);
           if (hull <= 0) { show(); return E.lose('Three storms caught you at sea. Wait in port when the season turns.'); }
         }
         if (++season >= SEASONS) { show(); return E.lose('The trading year is over and your hold is still not sold.'); }

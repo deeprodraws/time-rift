@@ -589,7 +589,7 @@ export default class Ch1WorldScene extends WorldScene {
           this.cameras.main.shake(160, 0.005);
           const bx = this.px + dx / d * 16, by = this.py + dy / d * 16;
           if (this.free(bx, by)) { this.px = bx; this.py = by; }
-          floatText(this, this.sx(this.px), this.sy(this.py - 24), 'Too dangerous without fire!', '#ff8a8a');
+          floatText(this, this.sx(this.px), this.sy(this.py - 24), 'You need fire!', '#ff8a8a');
         }
       }
       if (Math.abs(p.vx) > 0.1 && !p.flee) p.img.setFlipX(p.vx < 0);
@@ -701,7 +701,7 @@ export default class Ch1WorldScene extends WorldScene {
         // Reached the grain: grabs a sack and runs.
         r.flee = 1800;
         sfx.play('bad');
-        floatText(this, this.sx(gx), this.sy(gy - 30), 'A raider grabbed some grain!', '#ff8a8a');
+        floatText(this, this.sx(gx), this.sy(gy - 30), 'Grain stolen!', '#ff8a8a');
         continue;
       }
       if (free && this.invuln <= 0 && this.near(r, 12)) {

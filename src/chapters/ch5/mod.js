@@ -502,7 +502,7 @@ export default class Ch5Mod {
   hit() {
     const s = this.s, v = this.volley;
     s.cameras.main.shake(250, 0.01);
-    floatText(s, s.sx(s.px), s.sy(s.py - 22), 'Hit! Back to the gate', '#ff8a7a');
+    floatText(s, s.sx(s.px), s.sy(s.py - 22), 'Hit! Back to gate', '#ff8a7a');
     s.invuln = 1500;
     const [bx, by] = v.back;
     s.px = bx * TILE + 8; s.py = by * TILE + 14;

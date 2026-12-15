@@ -409,7 +409,7 @@ function convoyGame(S, g) {
         const lost = trail.filter(s => s.alive).pop();
         if (lost) { lost.alive = false; S.tweens.add({ targets: lost.img, alpha: 0, y: lost.img.y + 10, angle: 30, duration: 700 }); }
         sfx.play('bad'); S.cameras.main.shake(140, 0.004);
-        g.say(shipX, y - 18, h.kind === 'storm' ? 'A storm sinks a ship!' : 'Pirates take a ship!', '#ff8a8a');
+        g.say(shipX, y - 18, h.kind === 'storm' ? 'Storm! Ship lost' : 'Pirates! Ship lost', '#ff8a8a');
         show();
         if (ships <= 0) { done = true; g.msg.setText('The whole fleet is lost. Only the Dutch ever did that, in 1627. Try again.'); g.finish(false); return; }
       }
@@ -614,7 +614,7 @@ function goalArrow(S, time) {
   if (!a) return;
   const t = S.busy() ? null : goalTarget(S);
   if (!t || Math.hypot(t.x - S.px, t.y - S.py) < 22) { a.setVisible(false); return; }
-  const Z = S.Z, m = 12, top = 34, bot = H - 26;
+  const Z = S.Z, m = 12, top = 46, bot = H - 26;   // below the HUD chips
   const px = (S.px - S.camX) * Z, py = (S.py - 12 - S.camY) * Z;
   const sx = (t.x - S.camX) * Z, sy = (t.y - t.h - 10 - S.camY) * Z;
   if (sx > m && sx < W - m && sy > top && sy < bot) {
@@ -627,7 +627,7 @@ function goalArrow(S, time) {
     if (dy > 0.001) k = Math.min(k, (bot - py) / dy);
     if (dy < -0.001) k = Math.min(k, (top - py) / dy);
     k = Math.max(0, k - 2 - 2 * Math.sin(time / 150));
-    a.setPosition(Math.round(px + dx * k), Math.round(py + dy * k)).setRotation(ang);
+    a.setPosition(Math.round(px + dx * k), Math.max(top, Math.round(py + dy * k))).setRotation(ang);
   }
   a.setVisible(true);
 }

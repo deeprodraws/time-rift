@@ -8,6 +8,7 @@ import { W, H } from '../config.js';
 import { txt } from './ui.js';
 
 const TOP = 16, BOT = 15, PAD = 14;
+const HIGH = 46;   // the arrow stays below the HUD chips under the top bar
 
 export function currentStep(scene) {
   for (const q of scene.world.quests || []) {
@@ -100,14 +101,14 @@ export class Guide {
     if (!show) return;
     const p = pos(best);
     const x = s.sx(p.x), y = s.sy(p.y - best.h) + Math.sin(time / 180) * 3;
-    if (x > PAD && x < W - PAD && y > TOP + PAD && y < H - BOT - PAD) {
+    if (x > PAD && x < W - PAD && y > HIGH && y < H - BOT - PAD) {
       // On screen: bob straight down over the target.
       this.arrow.setPosition(x, y).setRotation(Math.PI / 2);
       this.label.setText(best.name).setPosition(x, y - 14);
     } else {
       // Off screen: sit on the edge and point the way.
       const cx = s.sx(s.px), cy = s.sy(s.py - 16), a = Math.atan2(y - cy, x - cx);
-      const ex = Math.min(Math.max(x, PAD), W - PAD), ey = Math.min(Math.max(y, TOP + PAD), H - BOT - PAD);
+      const ex = Math.min(Math.max(x, PAD), W - PAD), ey = Math.min(Math.max(y, HIGH), H - BOT - PAD);
       this.arrow.setPosition(ex, ey).setRotation(a);
       const lx = Math.min(Math.max(ex - Math.cos(a) * 22, 50), W - 50), ly = Math.min(Math.max(ey - Math.sin(a) * 14, TOP + 8), H - BOT - 8);
       this.label.setText(best.name).setPosition(lx, ly);

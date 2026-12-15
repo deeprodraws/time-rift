@@ -1,6 +1,6 @@
 // Shared UI helpers: crisp text, buttons, bars.
 
-import { FONT_BODY, FONT_TITLE } from '../config.js';
+import { W, H, FONT_BODY, FONT_TITLE } from '../config.js';
 import { zoom } from './pixel.js';
 import { clamp } from './util.js';
 import { sfx } from './sfx.js';
@@ -47,6 +47,27 @@ export function button(scene, x, y, w, h, label, onClick, o = {}) {
   return c;
 }
 
+// The bottom hint line. A long one gets smaller, then wraps upward onto a second
+// line, so it never runs off the screen or under the button at the right.
+export function fitHint(scene, t, btn) {
+  t.setOrigin(0, 1).setY(H);
+  let last, two = false;
+  const fit = () => {
+    if (!t.active) return;
+    if (t.text !== last) {
+      last = t.text;
+      const max = btn.x - btn.width - t.x - 8;
+      t.setWordWrapWidth(null).setBackgroundColor(null).setFontSize(16);
+      if (t.width > max) t.setFontSize(13);
+      two = t.width > max;
+      if (two) t.setWordWrapWidth(max).setBackgroundColor('#000000d0');
+    }
+    t.setVisible(!(two && scene.dialog && scene.dialog.active));   // the talk box sits just above
+  };
+  scene.events.on('prerender', fit);
+  scene.events.once('shutdown', () => scene.events.off('prerender', fit));
+}
+
 export class Bar {
   constructor(scene, x, y, w, h, color, bg = 0x241c3d) {
     this.back = scene.add.rectangle(x, y, w, h, bg).setOrigin(0);
@@ -72,8 +93,50 @@ export function burst(scene, x, y, color, n = 8, dist = 34) {
   }
 }
 
+// A message over the play field. It pops up, holds still long enough to read
+// (longer for longer text), then fades. It has a dark outline, stays on screen,
+// and takes the place of any older message it would cover.
+// Damage numbers and other tiny marks just drift up and go (o.quick).
+// o also takes into (a container to draw in) and the txt() options.
 export function floatText(scene, x, y, str, color = '#ffffff', o = {}) {
-  const t = txt(scene, x, y, str, { ox: 0.5, oy: 0.5, color, ...o }).setDepth(60);
-  scene.tweens.add({ targets: t, y: y - 16, alpha: 0, duration: 800, ease: 'Quad.easeOut', onComplete: () => t.destroy() });
+  str = String(str);
+  const quick = o.quick ?? /^([+-]?\d+|!)$/.test(str);
+  const t = txt(scene, x, y, str, { ox: 0.5, oy: 0.5, color, wrap: 300, align: 'center', ...o });
+  t.setStroke('#120a18', 3);
+  if (o.into) o.into.add(t);
+  // above darkness and arrows (messages stay under the dialogue box)
+  t.setDepth(quick ? 280 : 290);
+
+  // keep all of it on screen, below the top bar
+  const halfW = t.width / 2, halfH = t.height / 2;
+  const cx = Math.round(clamp(x, halfW + 4, W - halfW - 4));
+  let cy = Math.round(clamp(y, halfH + 22, H - halfH - 4));
+
+  if (quick) {
+    t.setPosition(cx, cy);
+    scene.tweens.add({ targets: t, y: cy - 16, alpha: 0, duration: 800, ease: 'Quad.easeOut', onComplete: () => t.destroy() });
+    return t;
+  }
+
+  const now = scene.time.now;
+  const list = (scene.floats || []).filter(m => m.t.active);
+  const drop = m => { scene.tweens.killTweensOf(m.t); m.t.destroy(); };
+  const covers = m => Math.abs(cx - m.x) < halfW + m.halfW && Math.abs(cy - m.y) < halfH + m.halfH;
+  const keep = [];
+  list.forEach(m => {
+    if (m.str === str || (covers(m) && m.born !== now)) drop(m);
+    else keep.push(m);
+  });
+  // lines sent in the same moment sit one above the other instead
+  keep.filter(m => m.born === now).forEach(m => {
+    if (covers(m)) cy = Math.round(m.y - m.halfH - halfH >= halfH + 22 ? m.y - m.halfH - halfH : m.y + m.halfH + halfH);
+  });
+  keep.push({ t, str, born: now, x: cx, y: cy, halfW, halfH });
+  scene.floats = keep;
+
+  const hold = clamp(1200 + str.length * 60, 2200, 4000);
+  t.setPosition(cx, cy + 6);
+  scene.tweens.add({ targets: t, y: cy, duration: 140, ease: 'Quad.easeOut' });
+  scene.tweens.add({ targets: t, alpha: 0, delay: hold, duration: 400, onComplete: () => t.destroy() });
   return t;
 }
