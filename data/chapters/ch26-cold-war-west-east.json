@@ -1,0 +1,9994 @@
+{
+ "id": "ch26-cold-war-west-east",
+ "title": "Chapter 26: Western Society and Eastern Europe in the Decades of the Cold War",
+ "boss": {
+  "name": "The Iron Warden",
+  "hp": 2400,
+  "sprite": "c26_warden",
+  "bullets": {
+   "rain": "c26_b_brick",
+   "side": "c26_b_wire",
+   "aimed": "c26_b_bolt",
+   "fan": "c26_b_star"
+  }
+ },
+ "storyMusic": "story",
+ "vocab": [
+  {
+   "term": "Iron Curtain",
+   "definition": "Churchill's name for the line dividing Europe"
+  },
+  {
+   "term": "Cold War",
+   "definition": "Long standoff between the United States and the Soviet Union"
+  },
+  {
+   "term": "Marshall Plan",
+   "definition": "American loans of 1947 to rebuild Western Europe"
+  },
+  {
+   "term": "Berlin airlift",
+   "definition": "American flights that supplied Berlin during the blockade"
+  },
+  {
+   "term": "NATO",
+   "definition": "Western military alliance formed in 1949"
+  },
+  {
+   "term": "Warsaw Pact",
+   "definition": "Military alliance of the Soviet Union and Eastern Europe"
+  },
+  {
+   "term": "Decolonization",
+   "definition": "European colonies winning their independence"
+  },
+  {
+   "term": "Welfare state",
+   "definition": "Government that gives health care, housing and other aid"
+  },
+  {
+   "term": "Technocrats",
+   "definition": "Experts in engineering or economics who plan for government"
+  },
+  {
+   "term": "Christian Democrats",
+   "definition": "Postwar parties for democracy and moderate reform"
+  },
+  {
+   "term": "Common Market",
+   "definition": "Six nations that cut tariffs between them in 1957"
+  },
+  {
+   "term": "Guest workers",
+   "definition": "Immigrant workers who often faced discrimination"
+  },
+  {
+   "term": "Coca-colonization",
+   "definition": "Complaint that American culture was taking over Europe"
+  },
+  {
+   "term": "Greens",
+   "definition": "Environmental movement against unlimited growth"
+  },
+  {
+   "term": "The Second Sex",
+   "definition": "Simone de Beauvoir's book that inspired new feminism"
+  },
+  {
+   "term": "Berlin Wall",
+   "definition": "Barrier built in 1961 to stop East Germans leaving"
+  },
+  {
+   "term": "Socialist realism",
+   "definition": "Official Soviet art praising workers and the state"
+  },
+  {
+   "term": "De-Stalinization",
+   "definition": "Khrushchev's attack on Stalin's rule"
+  },
+  {
+   "term": "Nikita Khrushchev",
+   "definition": "Soviet leader who denounced Stalin in 1956"
+  },
+  {
+   "term": "Peaceful coexistence",
+   "definition": "Khrushchev's policy of competing with the West without war"
+  },
+  {
+   "term": "Sputnik",
+   "definition": "First space satellite, launched by the Soviets in 1957"
+  },
+  {
+   "term": "Solidarity",
+   "definition": "Independent Polish labor movement of the late 1970s"
+  },
+  {
+   "term": "Solzhenitsyn",
+   "definition": "Writer who exposed the Soviet prison camps"
+  },
+  {
+   "term": "Charles de Gaulle",
+   "definition": "French president who let Algeria go free"
+  },
+  {
+   "term": "Suez crisis",
+   "definition": "1956 war after Egypt took over the Suez Canal"
+  },
+  {
+   "term": "Cuban missile crisis",
+   "definition": "1962 standoff over Soviet missiles in Cuba"
+  }
+ ],
+ "timeline": [
+  {
+   "event": "Marshall Plan",
+   "year": 1947
+  },
+  {
+   "event": "Berlin airlift",
+   "year": 1948
+  },
+  {
+   "event": "NATO formed",
+   "year": 1949
+  },
+  {
+   "event": "Stalin dies",
+   "year": 1953
+  },
+  {
+   "event": "Khrushchev's speech",
+   "year": 1956
+  },
+  {
+   "event": "Suez crisis",
+   "year": 1956
+  },
+  {
+   "event": "Common Market",
+   "year": 1957
+  },
+  {
+   "event": "Sputnik",
+   "year": 1957
+  },
+  {
+   "event": "Berlin Wall built",
+   "year": 1961
+  },
+  {
+   "event": "Algeria independent",
+   "year": 1962
+  },
+  {
+   "event": "Cuban missile crisis",
+   "year": 1962
+  },
+  {
+   "event": "March on Washington",
+   "year": 1963
+  },
+  {
+   "event": "Czechoslovakia crushed",
+   "year": 1968
+  }
+ ],
+ "regions": [
+  {
+   "term": "Berlin airlift",
+   "region": "Germany"
+  },
+  {
+   "term": "Berlin Wall",
+   "region": "Germany"
+  },
+  {
+   "term": "Solidarity",
+   "region": "Poland"
+  },
+  {
+   "term": "1956 uprising",
+   "region": "Hungary"
+  },
+  {
+   "term": "1968 reform movement",
+   "region": "Czechoslovakia"
+  },
+  {
+   "term": "Suez Canal",
+   "region": "Egypt"
+  },
+  {
+   "term": "Algerian war",
+   "region": "North Africa"
+  },
+  {
+   "term": "Sputnik",
+   "region": "Soviet Union"
+  },
+  {
+   "term": "Gulag camps",
+   "region": "Soviet Union"
+  },
+  {
+   "term": "Common Market",
+   "region": "Western Europe"
+  },
+  {
+   "term": "The Beatles",
+   "region": "Britain"
+  },
+  {
+   "term": "March on Washington",
+   "region": "United States"
+  },
+  {
+   "term": "Malaya",
+   "region": "Southeast Asia"
+  },
+  {
+   "term": "Indonesia",
+   "region": "Southeast Asia"
+  }
+ ],
+ "causeEffect": [
+  {
+   "cause": "Bridges and rail lines lay in ruins",
+   "effect": "Food could not reach hungry cities"
+  },
+  {
+   "cause": "The Marshall Plan lent money to rebuild",
+   "effect": "Western Europe recovered and communists lost ground"
+  },
+  {
+   "cause": "The West made a stable German currency",
+   "effect": "The Soviets blockaded Berlin"
+  },
+  {
+   "cause": "The Soviets blockaded Berlin",
+   "effect": "An American airlift supplied the city"
+  },
+  {
+   "cause": "NATO was formed",
+   "effect": "The Soviet bloc answered with the Warsaw Pact"
+  },
+  {
+   "cause": "East Germans fled to the richer West",
+   "effect": "East Germany built the Berlin Wall"
+  },
+  {
+   "cause": "Egypt nationalized the Suez Canal",
+   "effect": "Britain and France attacked, then backed down"
+  },
+  {
+   "cause": "Planners put heavy industry first",
+   "effect": "Consumer goods were scarce and lines were long"
+  },
+  {
+   "cause": "Khrushchev's Siberian farm plan failed",
+   "effect": "Khrushchev fell from power"
+  },
+  {
+   "cause": "The Soviets put missiles in Cuba",
+   "effect": "A crisis ended with the missiles removed"
+  },
+  {
+   "cause": "Western Europe needed more workers",
+   "effect": "Guest workers came from Turkey, Africa and Asia"
+  }
+ ],
+ "cutscenes": {
+  "intro": [
+   {
+    "bg": "city",
+    "weather": "ash",
+    "title": "West and East",
+    "sub": "Europe, 1945",
+    "lines": [
+     {
+      "text": "The war is over. Cities lie in rubble, and food cannot get through."
+     },
+     {
+      "text": "Two new giants stand over the ruins: the United States and the Soviet Union."
+     }
+    ]
+   },
+   {
+    "bg": "walls",
+    "title": "An Iron Curtain",
+    "sub": "1946",
+    "cut": "wipe",
+    "lines": [
+     {
+      "text": "A line comes down across Europe. Democracy on one side, communist rule on the other."
+     }
+    ]
+   },
+   {
+    "bg": "plain",
+    "weather": "rain",
+    "title": "The Cold War",
+    "sub": "Berlin, 1948",
+    "cut": "wipe",
+    "lines": [
+     {
+      "text": "No shots, but no peace either. Over a blockaded city, planes roar day and night."
+     },
+     {
+      "text": "Then the sky tears open, and the heroes fall into the rubble of 1945."
+     }
+    ]
+   }
+  ],
+  "outro": [
+   {
+    "bg": "walls",
+    "title": "Two Europes",
+    "sub": "Divided for a generation",
+    "lines": [
+     {
+      "text": "The West grew rich and restless. The East grew steel and lines at the shops."
+     },
+     {
+      "text": "Both lived under the shadow of the bomb."
+     }
+    ]
+   },
+   {
+    "bg": "rift",
+    "weather": "stars",
+    "lines": [
+     {
+      "text": "A small beeping star crosses the sky, and the rift closes behind it."
+     }
+    ]
+   }
+  ]
+ },
+ "world": {
+  "name": "The Cold War",
+  "start": "ruins",
+  "shardsNeeded": 18,
+  "zoom": 1.5,
+  "music": "europe",
+  "gateAt": "the south-east corner of Moscow",
+  "module": "chapters/ch26/mod.js",
+  "intro": "Find 18 time shards to open the rift. Start with the rebuilding officer. Follow the gold arrow. Press J for your journal.",
+  "quests": [
+   {
+    "id": "ruins",
+    "title": "Rebuild",
+    "steps": [
+     {
+      "text": "Meet the rebuilding officer",
+      "done": "c26_ruin_met"
+     },
+     {
+      "text": "Hear 3 people on the bank",
+      "done": "c26_ruin>=3"
+     },
+     {
+      "text": "Fix the rail bridge",
+      "done": "c26_bridge_done"
+     },
+     {
+      "text": "Report to the officer",
+      "done": "c26_ruin_done"
+     }
+    ]
+   },
+   {
+    "id": "berlin",
+    "title": "The Airlift",
+    "steps": [
+     {
+      "text": "Meet the airlift officer",
+      "done": "c26_ber_met"
+     },
+     {
+      "text": "Hear how Europe split",
+      "done": "c26_ber>=3"
+     },
+     {
+      "text": "Sort the mapmaker's map",
+      "done": "bloc_played"
+     },
+     {
+      "text": "Land and store 3 planeloads",
+      "done": "c26_air_done"
+     },
+     {
+      "text": "Report to the officer",
+      "done": "c26_ber_done"
+     }
+    ],
+    "start": "c26_ruin_done"
+   },
+   {
+    "id": "boom",
+    "title": "The Welfare State",
+    "steps": [
+     {
+      "text": "Meet the mayor",
+      "done": "c26_boom_met"
+     },
+     {
+      "text": "Hear 3 people in town",
+      "done": "c26_boom>=3"
+     },
+     {
+      "text": "Work the Common Market border",
+      "done": "tariff_played"
+     },
+     {
+      "text": "Return to the mayor",
+      "done": "c26_boom_done"
+     }
+    ],
+    "start": "c26_ber_done"
+   },
+   {
+    "id": "protest",
+    "title": "Streets of Change",
+    "steps": [
+     {
+      "text": "Meet the student leader",
+      "done": "c26_pro_met"
+     },
+     {
+      "text": "Hear 3 protesters",
+      "done": "c26_pro>=3"
+     },
+     {
+      "text": "Match the causes",
+      "done": "rights_played"
+     },
+     {
+      "text": "Return to the student leader",
+      "done": "c26_pro_done"
+     }
+    ],
+    "start": "c26_boom_done"
+   },
+   {
+    "id": "wall",
+    "title": "The Wall",
+    "steps": [
+     {
+      "text": "Meet the teacher",
+      "done": "c26_wall_met"
+     },
+     {
+      "text": "Hear 3 neighbors",
+      "done": "c26_wall>=3"
+     },
+     {
+      "text": "Run the state plan",
+      "done": "plan_played"
+     },
+     {
+      "text": "Buy 3 things in the shops",
+      "done": "c26_queue_done"
+     },
+     {
+      "text": "Return to the teacher",
+      "done": "c26_wall_done"
+     }
+    ],
+    "start": "c26_pro_done"
+   },
+   {
+    "id": "moscow",
+    "title": "Into Space",
+    "steps": [
+     {
+      "text": "Meet the rocket engineer",
+      "done": "c26_mos_met"
+     },
+     {
+      "text": "Hear 3 Muscovites",
+      "done": "c26_mos>=3"
+     },
+     {
+      "text": "Order the archivist's files",
+      "done": "thaw_played"
+     },
+     {
+      "text": "Launch the rocket",
+      "done": "sputnik_played"
+     },
+     {
+      "text": "Return to the engineer",
+      "done": "c26_mos_done"
+     }
+    ],
+    "start": "c26_wall_done"
+   },
+   {
+    "id": "rift",
+    "title": "Through the Curtain",
+    "steps": [
+     {
+      "text": "Collect 18 time shards",
+      "done": "shards>=18"
+     },
+     {
+      "text": "Enter the rift in Moscow",
+      "done": "never"
+     }
+    ],
+    "start": "c26_ruin_met"
+   }
+  ],
+  "areas": {
+   "ruins": {
+    "name": "A ruined city, 1945",
+    "sub": "Europe after the war",
+    "ambient": "dust",
+    "scrolls": [
+     "In 1954 the United States tested a nuclear weapon in the Marshall Islands. The Cold War made such tests a fear for the whole world.",
+     "Western Europe had led the world for centuries. After 1945 its power faded, and two new giants, the United States and the Soviet Union, took over.",
+     "France fought to keep Vietnam and gave it up only in 1954, after heavy defeats."
+    ],
+    "exits": {
+     "p": {
+      "to": "berlin",
+      "at": "x",
+      "travel": "East across a divided land...\n\nBerlin, 1948.",
+      "if": [
+       "c26_ruin_done"
+      ],
+      "locked": "The officer still needs the bridge."
+     }
+    },
+    "map": [
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "X.............................rr...XXXXX.X",
+     "X.*................XXXXXXX....rr...XXXXX.X",
+     "X...XXXXXXXXX......XXXXXXX..X.rr...XXXXX.X",
+     "X...XXXXXXXXX......XXXXXXX....rrX..XXXXX.X",
+     "X...XXXXXXXXX......XXXXXXX....rr,,,,,,,,,p",
+     "X...XXXXXXXXX..XXX.X..........rr,,,,,,,,,p",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,rr.X.XXX...X",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,rr.........X",
+     "X.............XXX.X.,,.X...X..rr....XX...X",
+     "X.X....X..XXX.......,,.X......rr..X.XX...X",
+     "X....X..............,,..XXX...rr.........X",
+     "X..XXXX......XXX....,,..XXX...rr.........X",
+     "X.X....XXX........XX,,....XXX.rr....XXX..X",
+     "X..........X.....X..,,X.......rr.X.......X",
+     "X,,,,,,,,,,,*,,,,,,,,,,,,,,,,,rr......XXXX",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,rr.........X",
+     "X:::::::::::::::::::::::::::::rr:::::::::X",
+     "~~~~~~~XvvvX~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~XvvvX~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~XvvvX~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "~~~~~~~XvvvX~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+     "X,,,,,,,,,,,XXXXX,,,XXX,,,,,,,rr,,,,,,,,,X",
+     "X,,XXXXX,,,,XXXXX,,,,,,,XXXXX,rr,XXXXX,,,X",
+     "X,,XXXXX,,,,,,,,,,,,,,,,XXXXX,rr,XXXXX,,,X",
+     "X,,,,,,,,,,X,,,,,,,,@,,X,,,,,,rr,,,,,,,*,X",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,rr,,,,,X,,,X",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+    ],
+    "c26": {
+     "walls": [
+      [
+       "rail",
+       7,
+       18,
+       1,
+       4
+      ],
+      [
+       "rail",
+       11,
+       18,
+       1,
+       4
+      ],
+      [
+       "ruin",
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       2,
+       0,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       3,
+       0,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       4,
+       0,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       5,
+       0,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       6,
+       0,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       7,
+       0,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       8,
+       0,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       9,
+       0,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       10,
+       0,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       11,
+       0,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       12,
+       0,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       13,
+       0,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       14,
+       0,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       15,
+       0,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       16,
+       0,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       17,
+       0,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       18,
+       0,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       19,
+       0,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       20,
+       0,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       21,
+       0,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       22,
+       0,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       23,
+       0,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       24,
+       0,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       25,
+       0,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       26,
+       0,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       27,
+       0,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       28,
+       0,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       29,
+       0,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       30,
+       0,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       31,
+       0,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       32,
+       0,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       33,
+       0,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       34,
+       0,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       35,
+       0,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       36,
+       0,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       37,
+       0,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       38,
+       0,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       39,
+       0,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       40,
+       0,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       41,
+       0,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       41,
+       1,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       0,
+       2,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       41,
+       2,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       0,
+       3,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       41,
+       3,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       0,
+       4,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       41,
+       4,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       0,
+       5,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       0,
+       6,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       0,
+       7,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       41,
+       7,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       0,
+       8,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       41,
+       8,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       0,
+       9,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       41,
+       9,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       0,
+       10,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       41,
+       10,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       0,
+       11,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       41,
+       11,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       0,
+       12,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       41,
+       12,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       0,
+       13,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       41,
+       13,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       0,
+       14,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       41,
+       14,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       0,
+       15,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       41,
+       15,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       0,
+       16,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       41,
+       16,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       0,
+       17,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       41,
+       17,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       0,
+       22,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       41,
+       22,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       0,
+       23,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       41,
+       23,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       0,
+       24,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       41,
+       24,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       0,
+       25,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       41,
+       25,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       0,
+       26,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       41,
+       26,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       0,
+       27,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       1,
+       27,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       2,
+       27,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       3,
+       27,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       4,
+       27,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       5,
+       27,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       6,
+       27,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       7,
+       27,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       8,
+       27,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       9,
+       27,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       10,
+       27,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       11,
+       27,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       12,
+       27,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       13,
+       27,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       14,
+       27,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       15,
+       27,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       16,
+       27,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       17,
+       27,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       18,
+       27,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       19,
+       27,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       20,
+       27,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       21,
+       27,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       22,
+       27,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       23,
+       27,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       24,
+       27,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       25,
+       27,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       26,
+       27,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       27,
+       27,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       28,
+       27,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       29,
+       27,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       30,
+       27,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       31,
+       27,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       32,
+       27,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       33,
+       27,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       34,
+       27,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       35,
+       27,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       36,
+       27,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       37,
+       27,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       38,
+       27,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       39,
+       27,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       40,
+       27,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       41,
+       27,
+       1,
+       1
+      ],
+      [
+       "ruin",
+       14,
+       9,
+       3,
+       1
+      ],
+      [
+       "ruin",
+       3,
+       12,
+       4,
+       1
+      ],
+      [
+       "ruin",
+       24,
+       11,
+       3,
+       2
+      ],
+      [
+       "ruin",
+       36,
+       9,
+       2,
+       2
+      ],
+      [
+       "ruin",
+       18,
+       13,
+       2,
+       1
+      ]
+     ],
+     "decor": [
+      [
+       "c26_wreck",
+       8,
+       6
+      ],
+      [
+       "c26_wreck2",
+       22,
+       5
+      ],
+      [
+       "c26_church",
+       37,
+       4
+      ],
+      [
+       "c26_facade",
+       16,
+       6
+      ],
+      [
+       "c26_facade2",
+       27,
+       13
+      ],
+      [
+       "c26_facade2",
+       37,
+       13
+      ],
+      [
+       "c26_chimney",
+       5,
+       11
+      ],
+      [
+       "c26_chimney",
+       23,
+       10
+      ],
+      [
+       "c26_chimney",
+       34,
+       10
+      ],
+      [
+       "c26_heap",
+       11,
+       10
+      ],
+      [
+       "c26_heap",
+       14,
+       12
+      ],
+      [
+       "c26_heap",
+       39,
+       15
+      ],
+      [
+       "c26_heap2",
+       8,
+       13
+      ],
+      [
+       "c26_heap2",
+       36,
+       7
+      ],
+      [
+       "c26_bricks",
+       18,
+       9
+      ],
+      [
+       "c26_bricks",
+       11,
+       14
+      ],
+      [
+       "c26_bricks",
+       33,
+       14
+      ],
+      [
+       "c26_furniture",
+       23,
+       9
+      ],
+      [
+       "c26_furniture",
+       7,
+       10
+      ],
+      [
+       "c26_board",
+       19,
+       6
+      ],
+      [
+       "c26_board",
+       32,
+       4
+      ],
+      [
+       "c26_lantern",
+       22,
+       14
+      ],
+      [
+       "c26_lantern",
+       17,
+       14
+      ],
+      [
+       "c26_tent",
+       14,
+       23
+      ],
+      [
+       "c26_tent2",
+       26,
+       24
+      ],
+      [
+       "c26_tent2",
+       35,
+       24
+      ],
+      [
+       "c26_tent2",
+       5,
+       24
+      ],
+      [
+       "c26_cart",
+       21,
+       22
+      ],
+      [
+       "c26_fire",
+       11,
+       25
+      ],
+      [
+       "c26_fire",
+       23,
+       25
+      ],
+      [
+       "c26_fire",
+       37,
+       26
+      ],
+      [
+       "c26_fire",
+       27,
+       9
+      ],
+      [
+       "c26_fire",
+       2,
+       13
+      ],
+      [
+       "c26_stump",
+       2,
+       10
+      ],
+      [
+       "c26_stump",
+       28,
+       3
+      ],
+      [
+       "c26_stump",
+       33,
+       7
+      ],
+      [
+       "c26_pier",
+       30,
+       21,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c26_pier",
+       31,
+       19,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c26_rubble",
+       4,
+       9,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c26_rubble",
+       12,
+       3,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c26_rubble",
+       17,
+       10,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c26_rubble",
+       27,
+       4,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c26_rubble",
+       34,
+       12,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c26_rubble",
+       39,
+       11,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c26_crater",
+       11,
+       12,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c26_crater",
+       26,
+       10,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c26_crater",
+       35,
+       2,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c26_puddle",
+       20,
+       25,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c26_puddle",
+       37,
+       23,
+       {
+        "flat": true
+       }
+      ]
+     ],
+     "moving": [
+      [
+       "smoke",
+       9,
+       3
+      ],
+      [
+       "smoke",
+       22,
+       2,
+       1700
+      ],
+      [
+       "smoke",
+       37,
+       1,
+       900
+      ],
+      [
+       "smoke",
+       27,
+       8,
+       500
+      ],
+      [
+       "smoke",
+       2,
+       12,
+       1300
+      ],
+      [
+       "washing",
+       19,
+       26
+      ],
+      [
+       "washing",
+       3,
+       26,
+       1200
+      ],
+      [
+       "crowd",
+       2,
+       22,
+       [
+        "c26_refugee",
+        12
+       ]
+      ],
+      [
+       "crowd",
+       39,
+       25,
+       [
+        "c26_refugee2",
+        32
+       ]
+      ]
+     ],
+     "stations": [
+      {
+       "at": [
+        30,
+        17
+       ],
+       "name": "the rail bridge",
+       "id": "bridge"
+      }
+     ],
+     "people": [
+      {
+       "name": "Rebuilding Officer",
+       "sprite": "c26_officer",
+       "talk": [
+        {
+         "lines": [
+          "1945. The war is over, but look around. Bridges and rail lines are down, so food cannot get through.",
+          "Many in France and Germany go hungry. Talk to the people on this bank and hear what they lost."
+         ],
+         "if": [
+          "!c26_ruin_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c26_ruin_met"
+          ],
+          "note": "After 1945 ruined bridges and rail lines cut off food supplies. Many in France and Germany were badly fed, and recovery looked uncertain for about two years."
+         }
+        },
+        {
+         "lines": [
+          "Now help me fix the rail bridge, so the food train can cross.",
+          "One of you works the crane by the bank. The other bolts each beam in place at the gap. Alone, you can do both."
+         ],
+         "if": [
+          "c26_ruin>=3",
+          "!c26_bridge_done"
+         ],
+         "mark": true
+        },
+        {
+         "lines": [
+          "The train is across. Bread on the south bank tonight.",
+          "Europe has to rebuild everything like this. Take this stone. It glowed in the rubble."
+         ],
+         "if": [
+          "c26_bridge_done",
+          "!c26_ruin_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c26_ruin_done"
+          ],
+          "note": "Western Europe rebuilt fast once the first hard years passed. Rail lines and bridges were repaired, and food began to move again.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "Hear three people on this bank first: the refugee, the mother and the rail worker."
+         ],
+         "if": [
+          "c26_ruin_met"
+         ]
+        },
+        {
+         "lines": [
+          "The road east goes to Berlin. They say it is the front line of a new kind of war."
+         ]
+        }
+       ],
+       "id": "officer",
+       "at": [
+        17,
+        24
+       ]
+      },
+      {
+       "name": "Refugee",
+       "sprite": "c26_refugee",
+       "talk": [
+        {
+         "lines": [
+          "The Germans took me west to work in their factories. Now the border has moved, and my village is in another country.",
+          "Hundreds of thousands of us are stuck in camps, waiting for somewhere to go."
+         ],
+         "if": [
+          "c26_ruin_met",
+          "!seen_refugee"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_refugee"
+          ],
+          "add": {
+           "c26_ruin": 1
+          },
+          "note": "Forced foreign labor and new borders left hundreds of thousands of refugees in camps across Europe after the war."
+         }
+        },
+        {
+         "lines": [
+          "Some of us will go home. Some of us will never see home again."
+         ]
+        }
+       ],
+       "id": "refugee",
+       "at": [
+        29,
+        25
+       ]
+      },
+      {
+       "name": "Hungry Mother",
+       "sprite": "c26_mother",
+       "talk": [
+        {
+         "lines": [
+          "There is no milk in the town and no flour. The farms have food, but there is no way to bring it here.",
+          "My children eat one meal a day."
+         ],
+         "if": [
+          "c26_ruin_met",
+          "!seen_mother"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_mother"
+          ],
+          "add": {
+           "c26_ruin": 1
+          },
+          "note": "With transport wrecked, food could not reach the cities, and many families in France and Germany went hungry."
+         }
+        },
+        {
+         "lines": [
+          "If the train comes, we eat."
+         ]
+        }
+       ],
+       "id": "mother",
+       "at": [
+        9,
+        25
+       ]
+      },
+      {
+       "name": "Rail Worker",
+       "sprite": "c26_railman",
+       "talk": [
+        {
+         "lines": [
+          "Every rail bridge on this line was blown up. A track that ends in a river is no use to anyone.",
+          "Fix the bridges and the trains run. Run the trains and the towns live."
+         ],
+         "if": [
+          "c26_ruin_met",
+          "!seen_railman"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_railman"
+          ],
+          "add": {
+           "c26_ruin": 1
+          },
+          "note": "Downed bridges and broken rail lines were one of the biggest problems after the war, because they stopped food and coal from moving."
+         }
+        },
+        {
+         "lines": [
+          "The crane is on the bank. The gap is at the end of my track."
+         ]
+        }
+       ],
+       "id": "railman",
+       "at": [
+        28,
+        12
+       ]
+      },
+      {
+       "name": "Bridge Crane",
+       "sprite": "c26_lever",
+       "talk": [
+        {
+         "lines": [],
+         "if": [
+          "c26_ruin_met",
+          "!c26_bridge_done"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "coop:lift"
+         }
+        },
+        {
+         "lines": [
+          "The crane rests. The bridge is whole."
+         ],
+         "if": [
+          "c26_bridge_done"
+         ]
+        },
+        {
+         "lines": [
+          "A crane for lifting heavy bridge beams. The officer on the south bank is in charge."
+         ]
+        }
+       ],
+       "id": "lever",
+       "at": [
+        35,
+        16
+       ]
+      },
+      {
+       "name": "Broken Span",
+       "sprite": "c26_gap",
+       "talk": [
+        {
+         "lines": [],
+         "if": [
+          "c26_ruin_met",
+          "!c26_bridge_done"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "coop:bolt"
+         }
+        },
+        {
+         "lines": [
+          "Solid steel all the way across now."
+         ],
+         "if": [
+          "c26_bridge_done"
+         ]
+        },
+        {
+         "lines": [
+          "The track stops dead at the water. Ask the officer on the south bank."
+         ]
+        }
+       ],
+       "id": "gap",
+       "at": [
+        31,
+        17
+       ]
+      },
+      {
+       "name": "Dutch Sailor",
+       "sprite": "c26_sailor",
+       "talk": [
+        {
+         "lines": [
+          "I just came back from Indonesia. The Japanese drove us out in the war, and when we returned the people fought us.",
+          "The British found the same in Malaya. The colonies want to be free."
+         ],
+         "if": [
+          "c26_ruin_met",
+          "!seen_sailor"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_sailor"
+          ],
+          "note": "When the British returned to Malaya and the Dutch to Indonesia after the war, they met resistance from people who wanted independence."
+         }
+        },
+        {
+         "lines": [
+          "One by one, Europe is letting its colonies go. Some go quietly and some do not."
+         ]
+        }
+       ],
+       "id": "sailor",
+       "at": [
+        5,
+        15
+       ]
+      },
+      {
+       "name": "Boy in the Rubble",
+       "sprite": "c26_boy",
+       "talk": [
+        {
+         "lines": [
+          "I know all the new words. Do you? Get one right and I will give you the shiny stone I found."
+         ],
+         "if": [
+          "c26_ruin_met",
+          "!c26_q1"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "vocab",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Right! Here, it is yours."
+           ],
+           "do": {
+            "set": [
+             "c26_q1"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Not quite. Ask me again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "I am going to be an engineer and build bridges that never fall down."
+         ]
+        }
+       ],
+       "id": "boy",
+       "at": [
+        20,
+        11
+       ]
+      }
+     ]
+    },
+    "clouds": false
+   },
+   "berlin": {
+    "name": "Berlin, 1948",
+    "sub": "A city fed from the sky",
+    "scrolls": [
+     "After 1944 Germany was split into four zones, run by the United States, Britain, France and the Soviet Union.",
+     "The Baltic states, Estonia, Latvia and Lithuania, were swallowed up by the Soviet Union.",
+     "NATO, formed in 1949, joined the United States and Canada with Western Europe against possible Soviet attack."
+    ],
+    "exits": {
+     "x": {
+      "to": "ruins",
+      "at": "p",
+      "travel": "Back west...\n\nThe ruined city."
+     },
+     "p": {
+      "to": "boom",
+      "at": "x",
+      "travel": "Ten years on, the West is rebuilt...\n\nWestern Europe, the 1950s.",
+      "if": [
+       "c26_ber_done"
+      ],
+      "locked": "The airlift officer still needs you."
+     }
+    },
+    "map": [
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "X..........................................X",
+     "X..........................................X",
+     "X::::::::::::::::::::::::::::::::::::::::::X",
+     "X:*::::::::::::::::::::::::::::::::::::::::X",
+     "X::::::::::::::::::::::::::::::::::::::::::X",
+     "X::::::::::::::::::::::::::::::::::::::::::X",
+     "X::::::::::::::::::::::::::::::::::::::::::X",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXX........XXXXXXXX",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X",
+     "X,,,,,,,,XXXXXXXXXXX,,,,,,,,,,,,,,,,,,XXXXXX",
+     "X,,,,,,,,XXXXXXXXXXX,,,,,,,,,,,,,,,,,,XXXXXX",
+     "x,,,,,,,,XXXXXXXXXXX,,,,,X,,,X,,,,,,,,XXXXXX",
+     "x,,,,,,,,XXXXXXXXXXX,,,,,,,,,,,,XXX,,,,,,,,X",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X",
+     "X.................................XXX....*.X",
+     "X_______X____________________________XXXXX_X",
+     "X__XXXXXXX__________XXXXX__XXXXXXX___XXXXX_X",
+     "X__XXXXXXX__________XXXXX__XXXXXXX___XXXXX_X",
+     "X__XXXXXXX__________XXXXX__XXXXXXX_________X",
+     "X__________________________________________p",
+     "X_________________X_______X________________p",
+     "X___X______________________________________X",
+     "X_________XXX______________________________X",
+     "X____________________________________X_____X",
+     "X_XX_______________________________________X",
+     "X___________XXX____*________XX_____________X",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+    ],
+    "c26": {
+     "walls": [
+      [
+       "brick",
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       2,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       3,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       4,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       5,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       6,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       7,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       8,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       9,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       10,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       11,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       12,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       13,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       14,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       15,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       16,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       17,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       18,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       19,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       20,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       21,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       22,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       23,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       24,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       25,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       26,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       27,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       28,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       29,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       30,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       31,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       32,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       33,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       34,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       35,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       36,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       37,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       38,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       39,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       40,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       42,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       1,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       2,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       2,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       3,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       3,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       4,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       4,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       5,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       5,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       6,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       6,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       7,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       7,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       8,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       8,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       9,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       9,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       10,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       10,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       11,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       11,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       12,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       13,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       14,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       14,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       15,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       15,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       16,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       16,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       17,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       17,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       18,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       18,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       19,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       19,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       20,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       21,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       22,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       22,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       23,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       23,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       24,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       24,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       25,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       25,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       26,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       26,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       1,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       2,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       3,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       4,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       5,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       6,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       7,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       8,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       9,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       10,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       11,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       12,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       13,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       14,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       15,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       16,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       17,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       18,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       19,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       20,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       21,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       22,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       23,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       24,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       25,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       26,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       27,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       28,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       29,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       30,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       31,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       32,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       33,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       34,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       35,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       36,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       37,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       38,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       39,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       40,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       42,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       43,
+       27,
+       1,
+       1
+      ],
+      [
+       "fence",
+       1,
+       8,
+       27,
+       1
+      ],
+      [
+       "fence",
+       36,
+       8,
+       7,
+       1
+      ],
+      [
+       "crate",
+       2,
+       25,
+       2,
+       1
+      ],
+      [
+       "crate",
+       12,
+       26,
+       3,
+       1
+      ],
+      [
+       "crate",
+       28,
+       26,
+       2,
+       1
+      ]
+     ],
+     "decor": [
+      [
+       "c26_terminal",
+       14,
+       13
+      ],
+      [
+       "c26_depot",
+       6,
+       19
+      ],
+      [
+       "c26_flat",
+       30,
+       19
+      ],
+      [
+       "c26_flat2",
+       39,
+       18
+      ],
+      [
+       "c26_flat2",
+       22,
+       19
+      ],
+      [
+       "c26_zonesign",
+       37,
+       24
+      ],
+      [
+       "c26_hangar",
+       40,
+       12
+      ],
+      [
+       "c26_runmark",
+       6,
+       5,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c26_runmark",
+       14,
+       5,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c26_runmark",
+       22,
+       5,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c26_runmark",
+       38,
+       5,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c26_rubble",
+       16,
+       23,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c26_rubble",
+       33,
+       24,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c26_rubble",
+       25,
+       25,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c26_truck",
+       33,
+       13
+      ],
+      [
+       "c26_truck",
+       11,
+       23
+      ],
+      [
+       "c26_sacks",
+       25,
+       12
+      ],
+      [
+       "c26_sacks",
+       8,
+       16
+      ],
+      [
+       "c26_coalpile",
+       35,
+       15
+      ],
+      [
+       "c26_crates2",
+       29,
+       12
+      ],
+      [
+       "c26_crates2",
+       4,
+       22
+      ],
+      [
+       "c26_pillar",
+       18,
+       21
+      ],
+      [
+       "c26_bin",
+       26,
+       21
+      ]
+     ],
+     "moving": [
+      [
+       "flag",
+       14,
+       9
+      ],
+      [
+       "flag",
+       37,
+       23
+      ],
+      [
+       "crowd",
+       2,
+       17,
+       [
+        "c26_berliner",
+        18
+       ]
+      ],
+      [
+       "crowd",
+       41,
+       25,
+       [
+        "c26_berliner2",
+        30
+       ]
+      ]
+     ],
+     "stations": [
+      {
+       "at": [
+        6,
+        20
+       ],
+       "name": "the depot",
+       "id": "depot"
+      }
+     ],
+     "people": [
+      {
+       "name": "Airlift Officer",
+       "sprite": "c26_pilot",
+       "talk": [
+        {
+         "lines": [
+          "Berlin, 1948. The city sits deep inside the Soviet zone, and the Soviets have cut every road and railway in.",
+          "So we fly everything in. But first, hear how Europe split in two."
+         ],
+         "if": [
+          "!c26_ber_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c26_ber_met"
+          ],
+          "note": "Germany was split into four zones. When the West set up a stable currency, the USSR blockaded Berlin, and a huge American airlift kept the city supplied."
+         }
+        },
+        {
+         "lines": [
+          "You have heard how the lines were drawn. The mapmaker by the shops wants help with her map."
+         ],
+         "if": [
+          "c26_ber>=3",
+          "!bloc_played"
+         ],
+         "mark": true
+        },
+        {
+         "lines": [
+          "Now the planes. One of you talks them down from the radio hut. The other unloads at the apron and runs crates to the depot."
+         ],
+         "if": [
+          "bloc_played",
+          "!c26_air_done"
+         ],
+         "mark": true
+        },
+        {
+         "lines": [
+          "Three planeloads in the depot. Multiply that by a few hundred flights a day and Berlin lives.",
+          "Here. This fell out of a flour sack."
+         ],
+         "if": [
+          "c26_air_done",
+          "!c26_ber_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c26_ber_done"
+          ],
+          "note": "The Berlin airlift beat the blockade. Soon two German nations formed, one in the West and one in the East, divided by a fortified border.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "Hear three people first: the British diplomat, the American official and the bank clerk."
+         ],
+         "if": [
+          "c26_ber_met"
+         ]
+        },
+        {
+         "lines": [
+          "The road east goes to the new West, where money is starting to flow again."
+         ]
+        }
+       ],
+       "id": "pilot",
+       "at": [
+        20,
+        15
+       ]
+      },
+      {
+       "name": "British Diplomat",
+       "sprite": "c26_diplomat",
+       "talk": [
+        {
+         "lines": [
+          "In 1946 Winston Churchill said an Iron Curtain had come down across Europe.",
+          "East of it, the Soviets now control Poland, Czechoslovakia, Hungary, Romania, Bulgaria and East Germany."
+         ],
+         "if": [
+          "c26_ber_met",
+          "!seen_diplomat"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_diplomat"
+          ],
+          "add": {
+           "c26_ber": 1
+          },
+          "note": "Churchill named the Iron Curtain in 1946. The Soviet Union set up communist states in Poland, Czechoslovakia, Bulgaria, Romania, Hungary and East Germany."
+         }
+        },
+        {
+         "lines": [
+          "America now backs Greece, Turkey and Iran against Soviet pressure."
+         ]
+        }
+       ],
+       "id": "diplomat",
+       "at": [
+        26,
+        17
+       ]
+      },
+      {
+       "name": "Marshall Plan Official",
+       "sprite": "c26_marshall",
+       "talk": [
+        {
+         "lines": [
+          "In 1947 the United States started the Marshall Plan. We lend money so Western Europe can rebuild.",
+          "Moscow says it is a trick to make Europe depend on America. It also keeps the communists out of power in France and Italy."
+         ],
+         "if": [
+          "c26_ber_met",
+          "!seen_marshall"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_marshall"
+          ],
+          "add": {
+           "c26_ber": 1
+          },
+          "note": "The Marshall Plan of 1947 gave loans to rebuild Western Europe. The Soviets saw it as a tool of American power, and it also aimed to weaken communists in France and Italy."
+         }
+        },
+        {
+         "lines": [
+          "Factories that make things do not turn communist, or so we hope."
+         ]
+        }
+       ],
+       "id": "marshall",
+       "at": [
+        14,
+        22
+       ]
+      },
+      {
+       "name": "Bank Clerk",
+       "sprite": "c26_banker",
+       "talk": [
+        {
+         "lines": [
+          "We in the West got a new, stable currency so German trade could recover.",
+          "The Soviets answered by closing the roads to Berlin. That is why the planes are here."
+         ],
+         "if": [
+          "c26_ber_met",
+          "!seen_banker"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_banker"
+          ],
+          "add": {
+           "c26_ber": 1
+          },
+          "note": "The Western powers backed German recovery with a stable new currency. The Soviets answered with the Berlin blockade."
+         }
+        },
+        {
+         "lines": [
+          "Good money is a strong weapon."
+         ]
+        }
+       ],
+       "id": "banker",
+       "at": [
+        31,
+        22
+       ]
+      },
+      {
+       "name": "Mapmaker",
+       "sprite": "c26_mapper",
+       "talk": [
+        {
+         "lines": [
+          "My map of Europe is a mess. Sort each country to its side: the Western alliance or the Soviet bloc."
+         ],
+         "if": [
+          "c26_ber>=3",
+          "!bloc_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:bloc"
+         }
+        },
+        {
+         "lines": [
+          "Two alliances. NATO in 1949, and the Warsaw Pact to answer it."
+         ],
+         "if": [
+          "bloc_played"
+         ]
+        },
+        {
+         "lines": [
+          "Hear how the lines were drawn first, then come back."
+         ]
+        }
+       ],
+       "id": "mapper",
+       "at": [
+        22,
+        24
+       ]
+      },
+      {
+       "name": "Berlin Girl",
+       "sprite": "c26_girl",
+       "talk": [
+        {
+         "lines": [
+          "A plane lands every few minutes, day and night! Answer my question and you get a shiny stone."
+         ],
+         "if": [
+          "c26_ber_met",
+          "!c26_q2"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "vocab",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Yes! Here, catch!"
+           ],
+           "do": {
+            "set": [
+             "c26_q2"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Not quite. Ask me again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "When I grow up I want to fly one of those planes."
+         ]
+        }
+       ],
+       "id": "girl",
+       "at": [
+        8,
+        24
+       ]
+      },
+      {
+       "name": "Soviet Soldier",
+       "sprite": "c26_soviet",
+       "talk": [
+        {
+         "lines": [
+          "This is our zone. The war cost us more than anyone, so we take German factories home as payment.",
+          "Then the West makes its own money and its own plans. We will not just watch."
+         ],
+         "if": [
+          "c26_ber_met",
+          "!seen_soviet"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_soviet"
+          ],
+          "note": "The Soviets took heavy reparations from their zone of Germany, shipping factories and goods back to the Soviet Union."
+         }
+        },
+        {
+         "lines": [
+          "The line is the line."
+         ]
+        }
+       ],
+       "id": "soviet",
+       "at": [
+        39,
+        24
+       ]
+      },
+      {
+       "name": "Radio Hut",
+       "sprite": "c26_radio",
+       "talk": [
+        {
+         "lines": [],
+         "if": [
+          "bloc_played",
+          "!c26_air_done"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "coop:call"
+         }
+        },
+        {
+         "lines": [
+          "The radio hums. Planes land every few minutes."
+         ],
+         "if": [
+          "c26_air_done"
+         ]
+        },
+        {
+         "lines": [
+          "The radio crew is busy. Talk to the airlift officer first."
+         ]
+        }
+       ],
+       "id": "radio",
+       "at": [
+        24,
+        10
+       ]
+      },
+      {
+       "name": "Unloading Crew",
+       "sprite": "c26_apron",
+       "talk": [
+        {
+         "lines": [],
+         "if": [
+          "bloc_played",
+          "!c26_air_done"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "coop:unload"
+         }
+        },
+        {
+         "lines": [
+          "Coal, flour and milk powder, all day long."
+         ],
+         "if": [
+          "c26_air_done"
+         ]
+        },
+        {
+         "lines": [
+          "Crates come off the planes here. The airlift officer gives the orders."
+         ]
+        }
+       ],
+       "id": "apron",
+       "at": [
+        32,
+        9
+       ]
+      }
+     ]
+    },
+    "clouds": false
+   },
+   "boom": {
+    "name": "Western Europe, 1950s",
+    "sub": "Full shops and the welfare state",
+    "scrolls": [
+     "By the 1950s up to a quarter of the national income of France and Holland went to welfare.",
+     "Television and cars spread to almost every Western home, and millions took holidays on sunny beaches in Italy and Spain.",
+     "The Common Market later grew to include Britain, Ireland, Denmark, Greece, Spain, Portugal and others."
+    ],
+    "exits": {
+     "x": {
+      "to": "berlin",
+      "at": "p",
+      "travel": "Back to Berlin...\n\nThe airfield."
+     },
+     "p": {
+      "to": "protest",
+      "at": "x",
+      "travel": "The children of the boom grow up...\n\nThe streets of the 1960s.",
+      "if": [
+       "c26_boom_done"
+      ],
+      "locked": "The mayor is not done with you."
+     }
+    },
+    "map": [
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "X........................................X",
+     "X.*.XXXXXXXXX....XXXXXXX......XXXXXXXXX..X",
+     "X...XXXXXXXXX....XXXXXXX......XXXXXXXXX..X",
+     "X...XXXXXXXXX....XXXXXXX......XXXXXXXXX..X",
+     "X...XXXXXXXXX....XXXXXXX......XXXXXXXXX..X",
+     "x........................................X",
+     "x............X...........................X",
+     "X...X........X............X.........X...XX",
+     "X________________________________________X",
+     "X______XXX____________________XXX________X",
+     "X...........X..,,,,,,,,,,,,..............X",
+     "X.............X,,,,,,,,,,,,XX::::::::X...X",
+     "X..............,,,,,,,,,,,,.X::::::::X...X",
+     "X..............,,,,,,,,,,,,.X::XXX:::X...X",
+     "X..............,,,,,,,,,,,,.X::::::::X...X",
+     "X..............,,XXXXXXXXX,.X::::::::X...X",
+     "X....XXXXXXX.....XXXXXXXXX..X::::::::X...X",
+     "X....XXXXXXX.....XXXXXXXXX.............*.X",
+     "X....XXXXXXX.....XXXXXXXXX...X...........X",
+     "X..X..........X.............X............X",
+     "X____________________________XXX_________p",
+     "X________________________________________p",
+     "X..........................X.............X",
+     "X..............................XXXXX.....X",
+     "X...............*..............XXXXX.....X",
+     "X........................................X",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+    ],
+    "c26": {
+     "walls": [
+      [
+       "stucco",
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       2,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       3,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       4,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       5,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       6,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       7,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       8,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       9,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       10,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       11,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       12,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       13,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       14,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       15,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       16,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       17,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       18,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       19,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       20,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       21,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       22,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       23,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       24,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       25,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       26,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       27,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       28,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       29,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       30,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       31,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       32,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       33,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       34,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       35,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       36,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       37,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       38,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       39,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       40,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       0,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       1,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       2,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       2,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       3,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       3,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       4,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       4,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       5,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       5,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       6,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       7,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       8,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       8,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       9,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       9,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       10,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       10,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       11,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       11,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       12,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       12,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       13,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       13,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       14,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       14,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       15,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       15,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       16,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       16,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       17,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       17,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       18,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       18,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       19,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       19,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       20,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       20,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       21,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       22,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       23,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       23,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       24,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       24,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       25,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       25,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       26,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       26,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       0,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       1,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       2,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       3,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       4,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       5,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       6,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       7,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       8,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       9,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       10,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       11,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       12,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       13,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       14,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       15,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       16,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       17,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       18,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       19,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       20,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       21,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       22,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       23,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       24,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       25,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       26,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       27,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       28,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       29,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       30,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       31,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       32,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       33,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       34,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       35,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       36,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       37,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       38,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       39,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       40,
+       27,
+       1,
+       1
+      ],
+      [
+       "stucco",
+       41,
+       27,
+       1,
+       1
+      ],
+      [
+       "hedge",
+       28,
+       12,
+       1,
+       6
+      ],
+      [
+       "hedge",
+       37,
+       12,
+       1,
+       6
+      ]
+     ],
+     "decor": [
+      [
+       "c26_block",
+       8,
+       5
+      ],
+      [
+       "c26_block",
+       34,
+       5
+      ],
+      [
+       "c26_clinic",
+       20,
+       5
+      ],
+      [
+       "c26_market",
+       21,
+       19
+      ],
+      [
+       "c26_cafe",
+       8,
+       19
+      ],
+      [
+       "c26_shop",
+       33,
+       25
+      ],
+      [
+       "c26_tree",
+       4,
+       8
+      ],
+      [
+       "c26_tree",
+       13,
+       8
+      ],
+      [
+       "c26_tree",
+       26,
+       8
+      ],
+      [
+       "c26_tree",
+       36,
+       8
+      ],
+      [
+       "c26_tree",
+       3,
+       20
+      ],
+      [
+       "c26_tree",
+       14,
+       20
+      ],
+      [
+       "c26_tree",
+       28,
+       20
+      ],
+      [
+       "c26_lamp",
+       14,
+       12
+      ],
+      [
+       "c26_lamp",
+       27,
+       12
+      ],
+      [
+       "c26_bench",
+       32,
+       14
+      ],
+      [
+       "c26_tram",
+       6,
+       10,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c26_tram",
+       34,
+       10,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c26_tram",
+       12,
+       22,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c26_tram",
+       28,
+       22,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c26_car_red",
+       8,
+       10
+      ],
+      [
+       "c26_car_cream",
+       31,
+       10
+      ],
+      [
+       "c26_car_teal",
+       30,
+       21
+      ],
+      [
+       "c26_planter",
+       12,
+       11
+      ],
+      [
+       "c26_planter",
+       29,
+       19
+      ],
+      [
+       "c26_pillar",
+       13,
+       7
+      ],
+      [
+       "c26_pillar",
+       27,
+       23
+      ],
+      [
+       "c26_bin",
+       40,
+       8
+      ]
+     ],
+     "moving": [
+      [
+       "fountain",
+       21,
+       14
+      ],
+      [
+       "flag",
+       18,
+       16
+      ],
+      [
+       "flag",
+       24,
+       16
+      ],
+      [
+       "crowd",
+       2,
+       9,
+       [
+        "c26_shopper",
+        26
+       ]
+      ],
+      [
+       "crowd",
+       39,
+       22,
+       [
+        "c26_shopper2",
+        14
+       ]
+      ]
+     ],
+     "stations": [],
+     "people": [
+      {
+       "name": "Christian Democrat Mayor",
+       "sprite": "c26_mayor",
+       "talk": [
+        {
+         "lines": [
+          "Welcome to the new Western Europe. My party, the Christian Democrats, stands for democracy and careful reform.",
+          "Government now looks after people from cradle to grave. Ask around and see how."
+         ],
+         "if": [
+          "!c26_boom_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c26_boom_met"
+          ],
+          "note": "Christian Democratic parties led much of postwar Western Europe. They were committed to democracy and moderate reform, and they helped build the welfare state."
+         }
+        },
+        {
+         "lines": [
+          "Now see the man from the Common Market, down by the new office. Borders are opening for trade."
+         ],
+         "if": [
+          "c26_boom>=3",
+          "!tariff_played"
+         ],
+         "mark": true
+        },
+        {
+         "lines": [
+          "Six nations trading as one, and the shops are full. Take this. Someone paid their tax with it."
+         ],
+         "if": [
+          "tariff_played",
+          "!c26_boom_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c26_boom_done"
+          ],
+          "note": "In 1957 West Germany, France, Italy, Belgium, the Netherlands and Luxembourg formed the Common Market, cutting tariffs and letting workers and money move freely.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "Hear three people first: the nurse, the planner and the parent."
+         ],
+         "if": [
+          "c26_boom_met"
+         ]
+        },
+        {
+         "lines": [
+          "Young people want more than a full shop window. You will see them in the streets ahead."
+         ]
+        }
+       ],
+       "id": "mayor",
+       "at": [
+        20,
+        12
+       ]
+      },
+      {
+       "name": "Clinic Nurse",
+       "sprite": "c26_nurse",
+       "talk": [
+        {
+         "lines": [
+          "In Britain, since 1947, a visit to the doctor is free. Many countries now pay part of everyone's medical bills.",
+          "And if you lose your job, unemployment insurance helps until you find another."
+         ],
+         "if": [
+          "c26_boom_met",
+          "!seen_nurse"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_nurse"
+          ],
+          "add": {
+           "c26_boom": 1
+          },
+          "note": "The welfare state gave unemployment insurance and medical care. Britain offered free health care from 1947, and other nations paid part of medical costs."
+         }
+        },
+        {
+         "lines": [
+          "Nobody should go without a doctor because they are poor."
+         ]
+        }
+       ],
+       "id": "nurse",
+       "at": [
+        20,
+        7
+       ]
+      },
+      {
+       "name": "Government Planner",
+       "sprite": "c26_planner",
+       "talk": [
+        {
+         "lines": [
+          "I trained in engineering and economics. My job is to plan: where to build roads, which industries to grow.",
+          "People call us technocrats. We think good planning can make growth steady."
+         ],
+         "if": [
+          "c26_boom_met",
+          "!seen_planner"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_planner"
+          ],
+          "add": {
+           "c26_boom": 1
+          },
+          "note": "Technocrats, experts trained in engineering or economics, planned economic growth in Western governments."
+         }
+        },
+        {
+         "lines": [
+          "Up to a quarter of the national income goes to welfare in some countries now."
+         ]
+        }
+       ],
+       "id": "planner",
+       "at": [
+        15,
+        13
+       ]
+      },
+      {
+       "name": "Parent of Five",
+       "sprite": "c26_parent",
+       "talk": [
+        {
+         "lines": [
+          "We live in a new government flat, like over a quarter of people in Britain.",
+          "With five children, the family allowance raises our income by up to 40 percent."
+         ],
+         "if": [
+          "c26_boom_met",
+          "!seen_parent"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_parent"
+          ],
+          "add": {
+           "c26_boom": 1
+          },
+          "note": "Welfare states paid family allowances and built public housing. By the 1950s over a quarter of Britons lived in government housing."
+         }
+        },
+        {
+         "lines": [
+          "Five children and a warm flat. We are doing all right."
+         ]
+        }
+       ],
+       "id": "parent",
+       "at": [
+        9,
+        7
+       ]
+      },
+      {
+       "name": "Common Market Official",
+       "sprite": "c26_customs",
+       "talk": [
+        {
+         "lines": [
+          "Six countries, one market. Help me wave the right trucks through and charge the right ones."
+         ],
+         "if": [
+          "c26_boom>=3",
+          "!tariff_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:tariff"
+         }
+        },
+        {
+         "lines": [
+          "No tariffs inside, one tariff outside. Britain and others will join later."
+         ],
+         "if": [
+          "tariff_played"
+         ]
+        },
+        {
+         "lines": [
+          "Hear what the welfare state means first. Then come and work the border with me."
+         ]
+        }
+       ],
+       "id": "customs",
+       "at": [
+        22,
+        21
+       ]
+      },
+      {
+       "name": "French Veteran",
+       "sprite": "c26_veteran",
+       "talk": [
+        {
+         "lines": [
+          "I fought in Algeria. It was France's oldest colony in Africa, and many Europeans had settled there.",
+          "The fighting nearly caused civil war at home, until de Gaulle gave Algeria its independence in 1962."
+         ],
+         "if": [
+          "c26_boom_met",
+          "!seen_veteran"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_veteran"
+          ],
+          "note": "France fought hard to keep Algeria, its oldest African colony with a large European minority. The war threatened civil war in France until de Gaulle granted independence in 1962."
+         }
+        },
+        {
+         "lines": [
+          "France had already lost Vietnam in 1954."
+         ]
+        }
+       ],
+       "id": "veteran",
+       "at": [
+        33,
+        16
+       ]
+      },
+      {
+       "name": "Canal Pilot",
+       "sprite": "c26_suez",
+       "talk": [
+        {
+         "lines": [
+          "In 1956 Egypt took over the Suez Canal. Britain and France attacked to get it back.",
+          "Then the United States and the Soviets both told them to stop, and they did."
+         ],
+         "if": [
+          "c26_boom_met",
+          "!seen_suez"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_suez"
+          ],
+          "note": "In 1956 Egypt nationalized the Suez Canal. Britain and France attacked, but pressure from the United States and the Soviet Union quickly ended the fighting."
+         }
+        },
+        {
+         "lines": [
+          "That was when we knew Europe could not order the world around anymore."
+         ]
+        }
+       ],
+       "id": "suez",
+       "at": [
+        37,
+        24
+       ]
+      },
+      {
+       "name": "Guest Worker",
+       "sprite": "c26_guest",
+       "talk": [
+        {
+         "lines": [
+          "I came here from Turkey to work, because the factories need hands. They call us guest workers.",
+          "The pay is low and the work is not steady. Many people keep us apart and treat us badly."
+         ],
+         "if": [
+          "c26_boom_met",
+          "!seen_guest"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_guest"
+          ],
+          "note": "Western Europe needed workers, first from Southern Europe, then from Turkey, Africa and Asia. These guest workers often faced low pay, segregation and discrimination."
+         }
+        },
+        {
+         "lines": [
+          "In France, half of all workers had service jobs by 1968. Clerks, teachers, nurses."
+         ]
+        }
+       ],
+       "id": "guest",
+       "at": [
+        26,
+        24
+       ]
+      },
+      {
+       "name": "Schoolgirl",
+       "sprite": "c26_kid",
+       "talk": [
+        {
+         "lines": [
+          "We have a test tomorrow. Help me study! Answer one and you can have my lucky stone."
+         ],
+         "if": [
+          "c26_boom_met",
+          "!c26_q3"
+         ],
+         "mark": true,
+         "quiz": {
+          "kind": "vocab",
+          "count": 1,
+          "win": {
+           "lines": [
+            "Thank you! Now I will pass for sure."
+           ],
+           "do": {
+            "set": [
+             "c26_q3"
+            ],
+            "shards": 1
+           }
+          },
+          "lose": {
+           "lines": [
+            "Not quite. Ask me again."
+           ]
+          }
+         }
+        },
+        {
+         "lines": [
+          "My school is new, my doctor is free and my mum's flat has hot water."
+         ]
+        }
+       ],
+       "id": "kid",
+       "at": [
+        4,
+        14
+       ]
+      }
+     ]
+    },
+    "clouds": false
+   },
+   "protest": {
+    "name": "Streets of change, 1960s",
+    "sub": "Students, marchers and new ideas",
+    "scrolls": [
+     "In 1968 students and workers in France rose up together. It came close to a revolution.",
+     "Protesters said Western life had become too focused on buying things, and the welfare state had grown stuffy and dull.",
+     "Britain lost its world role as its empire ended, but kept close ties with the United States."
+    ],
+    "exits": {
+     "x": {
+      "to": "boom",
+      "at": "p",
+      "travel": "Back to the 1950s...\n\nWestern Europe."
+     },
+     "p": {
+      "to": "wall",
+      "at": "x",
+      "travel": "Behind the Iron Curtain...\n\nEast Berlin, 1961.",
+      "if": [
+       "c26_pro_done"
+      ],
+      "locked": "The student leader still needs you."
+     }
+    },
+    "map": [
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "X........................................X",
+     "X.*..XXXXXXXXXXX.......................*.X",
+     "X....XXXXXXXXXXX...........XXXXXXX.......X",
+     "X....XXXXXXXXXXX...........XXXXXXX.......X",
+     "X....XXXXXXXXXXX...........XXXXXXX.......X",
+     "X....XXXXXXXXXXX.........................p",
+     "X.....................X..................p",
+     "X.........X..............................X",
+     "X,,X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X",
+     "X________________________________________X",
+     "X________________________XXX_____________X",
+     "X_________________XXXX___________________X",
+     "X____XXX________________________XXX______X",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X",
+     "X.....................................X..X",
+     "X........X................X...X..........X",
+     "X...,,,,,,,,,,,,............:X::::::::X:.X",
+     "X...,,,,,,,,,,,,............::::::::::::.X",
+     "X...,,,,,,,,,,,,............::::::::::::.X",
+     "x...,,,,,,,,,,,,............::::::::::::.X",
+     "x...,,,,,,,,,,,,.........................X",
+     "X...,,,,,,,,,,,,..................XXXXX..X",
+     "X...,,,,,,,,,,,,.....XXXXXXX......XXXXX..X",
+     "X....................XXXXXXX......XXXXX..X",
+     "X....................XXXXXXX.............X",
+     "X......................................*.X",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+    ],
+    "c26": {
+     "walls": [
+      [
+       "brick",
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       2,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       3,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       4,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       5,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       6,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       7,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       8,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       9,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       10,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       11,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       12,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       13,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       14,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       15,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       16,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       17,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       18,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       19,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       20,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       21,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       22,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       23,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       24,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       25,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       26,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       27,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       28,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       29,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       30,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       31,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       32,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       33,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       34,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       35,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       36,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       37,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       38,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       39,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       40,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       0,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       1,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       2,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       2,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       3,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       3,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       4,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       4,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       5,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       5,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       6,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       7,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       8,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       8,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       9,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       9,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       10,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       10,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       11,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       11,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       12,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       12,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       13,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       13,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       14,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       14,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       15,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       15,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       16,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       16,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       17,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       17,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       18,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       18,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       19,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       19,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       20,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       21,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       22,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       22,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       23,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       23,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       24,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       24,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       25,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       25,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       26,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       26,
+       1,
+       1
+      ],
+      [
+       "brick",
+       0,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       1,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       2,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       3,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       4,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       5,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       6,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       7,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       8,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       9,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       10,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       11,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       12,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       13,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       14,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       15,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       16,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       17,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       18,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       19,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       20,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       21,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       22,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       23,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       24,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       25,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       26,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       27,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       28,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       29,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       30,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       31,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       32,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       33,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       34,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       35,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       36,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       37,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       38,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       39,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       40,
+       27,
+       1,
+       1
+      ],
+      [
+       "brick",
+       41,
+       27,
+       1,
+       1
+      ],
+      [
+       "barricade",
+       18,
+       12,
+       4,
+       1
+      ],
+      [
+       "barricade",
+       25,
+       11,
+       3,
+       1
+      ]
+     ],
+     "decor": [
+      [
+       "c26_univ",
+       10,
+       6
+      ],
+      [
+       "c26_tvshop",
+       30,
+       5
+      ],
+      [
+       "c26_records",
+       36,
+       24
+      ],
+      [
+       "c26_cafe",
+       24,
+       25
+      ],
+      [
+       "c26_lamp",
+       3,
+       9
+      ],
+      [
+       "c26_lamp",
+       38,
+       15
+      ],
+      [
+       "c26_tree",
+       29,
+       17
+      ],
+      [
+       "c26_tree",
+       38,
+       17
+      ],
+      [
+       "c26_tree",
+       9,
+       16
+      ],
+      [
+       "c26_tree",
+       26,
+       16
+      ],
+      [
+       "c26_leaflet",
+       6,
+       11,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c26_leaflet",
+       15,
+       13,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c26_leaflet",
+       31,
+       11,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c26_leaflet",
+       37,
+       12,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c26_leaflet",
+       12,
+       20,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c26_chalk",
+       8,
+       19,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c26_chalk",
+       34,
+       19,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c26_car_teal",
+       6,
+       13
+      ],
+      [
+       "c26_car_cream",
+       33,
+       13
+      ],
+      [
+       "c26_bin",
+       10,
+       8
+      ],
+      [
+       "c26_pillar",
+       22,
+       7
+      ],
+      [
+       "c26_bin",
+       30,
+       16
+      ]
+     ],
+     "moving": [
+      [
+       "crowd",
+       2,
+       11,
+       [
+        "c26_marcher",
+        38
+       ]
+      ],
+      [
+       "crowd",
+       39,
+       12,
+       [
+        "c26_marcher2",
+        4
+       ]
+      ],
+      [
+       "crowd",
+       6,
+       22,
+       [
+        "c26_student",
+        14
+       ]
+      ],
+      [
+       "flag",
+       22,
+       9
+      ],
+      [
+       "leaves",
+       33,
+       18
+      ]
+     ],
+     "stations": [],
+     "people": [
+      {
+       "name": "Student Leader",
+       "sprite": "c26_leader",
+       "talk": [
+        {
+         "lines": [
+          "The 1960s. The shops are full and we are tired of being told to be quiet and buy things.",
+          "Students, women, Black Americans and many others want change. Listen to three of them."
+         ],
+         "if": [
+          "!c26_pro_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c26_pro_met"
+          ],
+          "note": "In the 1960s students attacked the materialism and dullness of Western society and protested the Vietnam War. In France in 1968 the unrest became almost a revolution."
+         }
+        },
+        {
+         "lines": [
+          "The bookseller by the square has a game about who stood for what. Go and see her."
+         ],
+         "if": [
+          "c26_pro>=3",
+          "!rights_played"
+         ],
+         "mark": true
+        },
+        {
+         "lines": [
+          "Now you know what we are fighting for. Take this. It was stuck in a cobblestone."
+         ],
+         "if": [
+          "rights_played",
+          "!c26_pro_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c26_pro_done"
+          ],
+          "note": "Protest movements in the West pushed for civil rights, women's rights, peace and the environment, and changed politics for decades.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "Hear three people first: the marcher, the feminist and the student against the war."
+         ],
+         "if": [
+          "c26_pro_met"
+         ]
+        },
+        {
+         "lines": [
+          "East of here there is a wall nobody voted for."
+         ]
+        }
+       ],
+       "id": "leader",
+       "at": [
+        12,
+        8
+       ]
+      },
+      {
+       "name": "Civil Rights Marcher",
+       "sprite": "c26_marcher",
+       "talk": [
+        {
+         "lines": [
+          "In August 1963 more than 250,000 of us gathered in Washington with Martin Luther King Jr.",
+          "Officials expected trouble. Instead the march was peaceful, and it was huge."
+         ],
+         "if": [
+          "c26_pro_met",
+          "!seen_marcher"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_marcher"
+          ],
+          "add": {
+           "c26_pro": 1
+          },
+          "note": "In August 1963 over 250,000 people marched peacefully in Washington with Martin Luther King Jr. for civil rights."
+         }
+        },
+        {
+         "lines": [
+          "Equal rights, now. Not someday."
+         ]
+        }
+       ],
+       "id": "marcher",
+       "at": [
+        24,
+        15
+       ]
+      },
+      {
+       "name": "Feminist Writer",
+       "sprite": "c26_feminist",
+       "talk": [
+        {
+         "lines": [
+          "Simone de Beauvoir wrote The Second Sex in 1949. Betty Friedan wrote The Feminine Mystique.",
+          "Women are almost half of all workers now. We want equal pay and equal rights."
+         ],
+         "if": [
+          "c26_pro_met",
+          "!seen_feminist"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_feminist"
+          ],
+          "add": {
+           "c26_pro": 1
+          },
+          "note": "A new feminism grew from books like The Second Sex and The Feminine Mystique. By the 1970s women were 44 percent of the labor force."
+         }
+        },
+        {
+         "lines": [
+          "A woman is not just somebody's wife."
+         ]
+        }
+       ],
+       "id": "feminist",
+       "at": [
+        6,
+        17
+       ]
+      },
+      {
+       "name": "Student Against the War",
+       "sprite": "c26_antiwar",
+       "talk": [
+        {
+         "lines": [
+          "By 1968 the United States had 550,000 soldiers in Vietnam.",
+          "Campuses all over America and Europe are full of students saying it is wrong."
+         ],
+         "if": [
+          "c26_pro_met",
+          "!seen_antiwar"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_antiwar"
+          ],
+          "add": {
+           "c26_pro": 1
+          },
+          "note": "The Vietnam War set off campus protests. By 1968 the United States had 550,000 troops in Vietnam."
+         }
+        },
+        {
+         "lines": [
+          "Make peace, not war."
+         ]
+        }
+       ],
+       "id": "antiwar",
+       "at": [
+        18,
+        19
+       ]
+      },
+      {
+       "name": "Bookseller",
+       "sprite": "c26_books",
+       "talk": [
+        {
+         "lines": [
+          "Everyone in my shop is arguing about who stood for what. Match each one to the cause."
+         ],
+         "if": [
+          "c26_pro>=3",
+          "!rights_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:rights"
+         }
+        },
+        {
+         "lines": [
+          "Books change minds. Slowly."
+         ],
+         "if": [
+          "rights_played"
+         ]
+        },
+        {
+         "lines": [
+          "Listen to the people in the street first, then come back to my shop."
+         ]
+        }
+       ],
+       "id": "books",
+       "at": [
+        14,
+        23
+       ]
+      },
+      {
+       "name": "Shopper at the TV Window",
+       "sprite": "c26_tv",
+       "talk": [
+        {
+         "lines": [
+          "Look at the news! The Soviets put missiles in Cuba, and the whole world held its breath.",
+          "In the end Khrushchev took them out. That was 1962."
+         ],
+         "if": [
+          "c26_pro_met",
+          "!seen_tv"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_tv"
+          ],
+          "note": "In the Cuban missile crisis of 1962 the Soviets placed missiles in Cuba. After a tense standoff with the United States, they removed them."
+         }
+        },
+        {
+         "lines": [
+          "Everyone has a television now. The whole world watches the same news."
+         ]
+        }
+       ],
+       "id": "tv",
+       "at": [
+        30,
+        7
+       ]
+      },
+      {
+       "name": "Green Activist",
+       "sprite": "c26_green",
+       "talk": [
+        {
+         "lines": [
+          "In the 1970s some of us started the Greens. We are against growth that eats the land and poisons the rivers.",
+          "Our members in the West German parliament even refuse to wear suits and ties."
+         ],
+         "if": [
+          "c26_pro_met",
+          "!seen_green"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_green"
+          ],
+          "note": "In the 1970s environmental movements opposed unlimited growth. Green members of the West German parliament refused the usual coats and ties."
+         }
+        },
+        {
+         "lines": [
+          "Protect the forests, the rivers and the air."
+         ]
+        }
+       ],
+       "id": "green",
+       "at": [
+        33,
+        19
+       ]
+      },
+      {
+       "name": "Beatles Fan",
+       "sprite": "c26_fan",
+       "talk": [
+        {
+         "lines": [
+          "The Beatles are from Liverpool. They took American rock and added a working-class British style.",
+          "Old people say American films and Coca-Cola are taking over. They call it coca-colonization."
+         ],
+         "if": [
+          "c26_pro_met",
+          "!seen_fan"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_fan"
+          ],
+          "note": "American culture spread across Europe. The Beatles from Liverpool built on American styles with a British working-class flavor, and critics spoke of coca-colonization."
+         }
+        },
+        {
+         "lines": [
+          "She loves you, yeah, yeah, yeah."
+         ]
+        }
+       ],
+       "id": "fan",
+       "at": [
+        36,
+        25
+       ]
+      },
+      {
+       "name": "Café Owner",
+       "sprite": "c26_cafeowner",
+       "talk": [
+        {
+         "lines": [
+          "The students argue all night and buy one coffee each. Still, I like them."
+         ]
+        }
+       ],
+       "id": "cafe",
+       "at": [
+        20,
+        22
+       ]
+      }
+     ]
+    },
+    "clouds": false
+   },
+   "wall": {
+    "name": "East Berlin, 1961",
+    "sub": "A wall across the city",
+    "scrolls": [
+     "In the late 1970s Polish workers formed an independent union called Solidarity.",
+     "In 1968 Soviet troops crushed a reform movement in Czechoslovakia.",
+     "Eastern European farmers disliked collective farms, and food was often short."
+    ],
+    "exits": {
+     "x": {
+      "to": "protest",
+      "at": "p",
+      "travel": "Back to the West...\n\nThe streets of change."
+     },
+     "p": {
+      "to": "moscow",
+      "at": "x",
+      "travel": "East to the center of the Soviet world...\n\nMoscow, the Khrushchev years.",
+      "if": [
+       "c26_wall_done"
+      ],
+      "locked": "The teacher still needs you."
+     }
+    },
+    "map": [
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "X,,,,,,,,,X___X............................X",
+     "X,,,,,,,,,X___X.*.XXXXXXXXX.....XXXXXXXXX..X",
+     "X,,,,,,,,,X___X...XXXXXXXXX.....XXXXXXXXX..X",
+     "X,,XXXXX,,XXXXX...XXXXXXXXX.....XXXXXXXXX..X",
+     "X,,XXXXX,,XXXXX...XXXXXXXXX.....XXXXXXXXX..X",
+     "X,,,,,,,,,XXXXX.X..........................X",
+     "X,,,,,,,,,X___X............................X",
+     "X,,,,,,,,,X___X....XXX.....................X",
+     "X,,,,,,,,,X___X............XXX.............X",
+     "X,,,,,,,,,X___X............................X",
+     "X,,X,,,,,,X___X............................X",
+     "X,,,,,,,,,X___X............................X",
+     "x,,,,,,,,,:::::........XXX.......XXXXXXX...X",
+     "x,,,,,,,,,:::::..................XXXXXXX...X",
+     "X,,,,,,,,,XXXXX..................XXXXXXXXX.X",
+     "X,,,,,,,,,XXXXX............................X",
+     "X,,,,,,,,,X___X............................X",
+     "X,,,,,,,,,X___X::::::::::::::::::::::::::::X",
+     "X,,,,,,,,,X___X:::::::::::X::::::::::::::::p",
+     "X,,,,,,,X,X___X............................p",
+     "X,,,,,,,,,XXXXX..XXXXX....XXXXX....XXXXX...X",
+     "X,XXXXXXX,XXXXX..XXXXX....XXXXX....XXXXX...X",
+     "X,XXXXXXX,XXXXX............................X",
+     "X,XXXXXXX,X___X............................X",
+     "X,,*,,,,,,X___X..........................*.X",
+     "X,,,,,,,,,X___X............................X",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+    ],
+    "c26": {
+     "walls": [
+      [
+       "block",
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       "block",
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       "block",
+       2,
+       0,
+       1,
+       1
+      ],
+      [
+       "block",
+       3,
+       0,
+       1,
+       1
+      ],
+      [
+       "block",
+       4,
+       0,
+       1,
+       1
+      ],
+      [
+       "block",
+       5,
+       0,
+       1,
+       1
+      ],
+      [
+       "block",
+       6,
+       0,
+       1,
+       1
+      ],
+      [
+       "block",
+       7,
+       0,
+       1,
+       1
+      ],
+      [
+       "block",
+       8,
+       0,
+       1,
+       1
+      ],
+      [
+       "block",
+       9,
+       0,
+       1,
+       1
+      ],
+      [
+       "block",
+       10,
+       0,
+       1,
+       1
+      ],
+      [
+       "block",
+       11,
+       0,
+       1,
+       1
+      ],
+      [
+       "block",
+       12,
+       0,
+       1,
+       1
+      ],
+      [
+       "block",
+       13,
+       0,
+       1,
+       1
+      ],
+      [
+       "block",
+       14,
+       0,
+       1,
+       1
+      ],
+      [
+       "block",
+       15,
+       0,
+       1,
+       1
+      ],
+      [
+       "block",
+       16,
+       0,
+       1,
+       1
+      ],
+      [
+       "block",
+       17,
+       0,
+       1,
+       1
+      ],
+      [
+       "block",
+       18,
+       0,
+       1,
+       1
+      ],
+      [
+       "block",
+       19,
+       0,
+       1,
+       1
+      ],
+      [
+       "block",
+       20,
+       0,
+       1,
+       1
+      ],
+      [
+       "block",
+       21,
+       0,
+       1,
+       1
+      ],
+      [
+       "block",
+       22,
+       0,
+       1,
+       1
+      ],
+      [
+       "block",
+       23,
+       0,
+       1,
+       1
+      ],
+      [
+       "block",
+       24,
+       0,
+       1,
+       1
+      ],
+      [
+       "block",
+       25,
+       0,
+       1,
+       1
+      ],
+      [
+       "block",
+       26,
+       0,
+       1,
+       1
+      ],
+      [
+       "block",
+       27,
+       0,
+       1,
+       1
+      ],
+      [
+       "block",
+       28,
+       0,
+       1,
+       1
+      ],
+      [
+       "block",
+       29,
+       0,
+       1,
+       1
+      ],
+      [
+       "block",
+       30,
+       0,
+       1,
+       1
+      ],
+      [
+       "block",
+       31,
+       0,
+       1,
+       1
+      ],
+      [
+       "block",
+       32,
+       0,
+       1,
+       1
+      ],
+      [
+       "block",
+       33,
+       0,
+       1,
+       1
+      ],
+      [
+       "block",
+       34,
+       0,
+       1,
+       1
+      ],
+      [
+       "block",
+       35,
+       0,
+       1,
+       1
+      ],
+      [
+       "block",
+       36,
+       0,
+       1,
+       1
+      ],
+      [
+       "block",
+       37,
+       0,
+       1,
+       1
+      ],
+      [
+       "block",
+       38,
+       0,
+       1,
+       1
+      ],
+      [
+       "block",
+       39,
+       0,
+       1,
+       1
+      ],
+      [
+       "block",
+       40,
+       0,
+       1,
+       1
+      ],
+      [
+       "block",
+       41,
+       0,
+       1,
+       1
+      ],
+      [
+       "block",
+       42,
+       0,
+       1,
+       1
+      ],
+      [
+       "block",
+       43,
+       0,
+       1,
+       1
+      ],
+      [
+       "block",
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       "block",
+       43,
+       1,
+       1,
+       1
+      ],
+      [
+       "block",
+       0,
+       2,
+       1,
+       1
+      ],
+      [
+       "block",
+       43,
+       2,
+       1,
+       1
+      ],
+      [
+       "block",
+       0,
+       3,
+       1,
+       1
+      ],
+      [
+       "block",
+       43,
+       3,
+       1,
+       1
+      ],
+      [
+       "block",
+       0,
+       4,
+       1,
+       1
+      ],
+      [
+       "block",
+       43,
+       4,
+       1,
+       1
+      ],
+      [
+       "block",
+       0,
+       5,
+       1,
+       1
+      ],
+      [
+       "block",
+       43,
+       5,
+       1,
+       1
+      ],
+      [
+       "block",
+       0,
+       6,
+       1,
+       1
+      ],
+      [
+       "block",
+       43,
+       6,
+       1,
+       1
+      ],
+      [
+       "block",
+       0,
+       7,
+       1,
+       1
+      ],
+      [
+       "block",
+       43,
+       7,
+       1,
+       1
+      ],
+      [
+       "block",
+       0,
+       8,
+       1,
+       1
+      ],
+      [
+       "block",
+       43,
+       8,
+       1,
+       1
+      ],
+      [
+       "block",
+       0,
+       9,
+       1,
+       1
+      ],
+      [
+       "block",
+       43,
+       9,
+       1,
+       1
+      ],
+      [
+       "block",
+       0,
+       10,
+       1,
+       1
+      ],
+      [
+       "block",
+       43,
+       10,
+       1,
+       1
+      ],
+      [
+       "block",
+       0,
+       11,
+       1,
+       1
+      ],
+      [
+       "block",
+       43,
+       11,
+       1,
+       1
+      ],
+      [
+       "block",
+       0,
+       12,
+       1,
+       1
+      ],
+      [
+       "block",
+       43,
+       12,
+       1,
+       1
+      ],
+      [
+       "block",
+       43,
+       13,
+       1,
+       1
+      ],
+      [
+       "block",
+       43,
+       14,
+       1,
+       1
+      ],
+      [
+       "block",
+       0,
+       15,
+       1,
+       1
+      ],
+      [
+       "block",
+       43,
+       15,
+       1,
+       1
+      ],
+      [
+       "block",
+       0,
+       16,
+       1,
+       1
+      ],
+      [
+       "block",
+       43,
+       16,
+       1,
+       1
+      ],
+      [
+       "block",
+       0,
+       17,
+       1,
+       1
+      ],
+      [
+       "block",
+       43,
+       17,
+       1,
+       1
+      ],
+      [
+       "block",
+       0,
+       18,
+       1,
+       1
+      ],
+      [
+       "block",
+       43,
+       18,
+       1,
+       1
+      ],
+      [
+       "block",
+       0,
+       19,
+       1,
+       1
+      ],
+      [
+       "block",
+       0,
+       20,
+       1,
+       1
+      ],
+      [
+       "block",
+       0,
+       21,
+       1,
+       1
+      ],
+      [
+       "block",
+       43,
+       21,
+       1,
+       1
+      ],
+      [
+       "block",
+       0,
+       22,
+       1,
+       1
+      ],
+      [
+       "block",
+       43,
+       22,
+       1,
+       1
+      ],
+      [
+       "block",
+       0,
+       23,
+       1,
+       1
+      ],
+      [
+       "block",
+       43,
+       23,
+       1,
+       1
+      ],
+      [
+       "block",
+       0,
+       24,
+       1,
+       1
+      ],
+      [
+       "block",
+       43,
+       24,
+       1,
+       1
+      ],
+      [
+       "block",
+       0,
+       25,
+       1,
+       1
+      ],
+      [
+       "block",
+       43,
+       25,
+       1,
+       1
+      ],
+      [
+       "block",
+       0,
+       26,
+       1,
+       1
+      ],
+      [
+       "block",
+       43,
+       26,
+       1,
+       1
+      ],
+      [
+       "block",
+       0,
+       27,
+       1,
+       1
+      ],
+      [
+       "block",
+       1,
+       27,
+       1,
+       1
+      ],
+      [
+       "block",
+       2,
+       27,
+       1,
+       1
+      ],
+      [
+       "block",
+       3,
+       27,
+       1,
+       1
+      ],
+      [
+       "block",
+       4,
+       27,
+       1,
+       1
+      ],
+      [
+       "block",
+       5,
+       27,
+       1,
+       1
+      ],
+      [
+       "block",
+       6,
+       27,
+       1,
+       1
+      ],
+      [
+       "block",
+       7,
+       27,
+       1,
+       1
+      ],
+      [
+       "block",
+       8,
+       27,
+       1,
+       1
+      ],
+      [
+       "block",
+       9,
+       27,
+       1,
+       1
+      ],
+      [
+       "block",
+       10,
+       27,
+       1,
+       1
+      ],
+      [
+       "block",
+       11,
+       27,
+       1,
+       1
+      ],
+      [
+       "block",
+       12,
+       27,
+       1,
+       1
+      ],
+      [
+       "block",
+       13,
+       27,
+       1,
+       1
+      ],
+      [
+       "block",
+       14,
+       27,
+       1,
+       1
+      ],
+      [
+       "block",
+       15,
+       27,
+       1,
+       1
+      ],
+      [
+       "block",
+       16,
+       27,
+       1,
+       1
+      ],
+      [
+       "block",
+       17,
+       27,
+       1,
+       1
+      ],
+      [
+       "block",
+       18,
+       27,
+       1,
+       1
+      ],
+      [
+       "block",
+       19,
+       27,
+       1,
+       1
+      ],
+      [
+       "block",
+       20,
+       27,
+       1,
+       1
+      ],
+      [
+       "block",
+       21,
+       27,
+       1,
+       1
+      ],
+      [
+       "block",
+       22,
+       27,
+       1,
+       1
+      ],
+      [
+       "block",
+       23,
+       27,
+       1,
+       1
+      ],
+      [
+       "block",
+       24,
+       27,
+       1,
+       1
+      ],
+      [
+       "block",
+       25,
+       27,
+       1,
+       1
+      ],
+      [
+       "block",
+       26,
+       27,
+       1,
+       1
+      ],
+      [
+       "block",
+       27,
+       27,
+       1,
+       1
+      ],
+      [
+       "block",
+       28,
+       27,
+       1,
+       1
+      ],
+      [
+       "block",
+       29,
+       27,
+       1,
+       1
+      ],
+      [
+       "block",
+       30,
+       27,
+       1,
+       1
+      ],
+      [
+       "block",
+       31,
+       27,
+       1,
+       1
+      ],
+      [
+       "block",
+       32,
+       27,
+       1,
+       1
+      ],
+      [
+       "block",
+       33,
+       27,
+       1,
+       1
+      ],
+      [
+       "block",
+       34,
+       27,
+       1,
+       1
+      ],
+      [
+       "block",
+       35,
+       27,
+       1,
+       1
+      ],
+      [
+       "block",
+       36,
+       27,
+       1,
+       1
+      ],
+      [
+       "block",
+       37,
+       27,
+       1,
+       1
+      ],
+      [
+       "block",
+       38,
+       27,
+       1,
+       1
+      ],
+      [
+       "block",
+       39,
+       27,
+       1,
+       1
+      ],
+      [
+       "block",
+       40,
+       27,
+       1,
+       1
+      ],
+      [
+       "block",
+       41,
+       27,
+       1,
+       1
+      ],
+      [
+       "block",
+       42,
+       27,
+       1,
+       1
+      ],
+      [
+       "block",
+       43,
+       27,
+       1,
+       1
+      ],
+      [
+       "berlinwall",
+       10,
+       1,
+       1,
+       12
+      ],
+      [
+       "berlinwall",
+       10,
+       15,
+       1,
+       12
+      ],
+      [
+       "fence",
+       14,
+       1,
+       1,
+       12
+      ],
+      [
+       "fence",
+       14,
+       15,
+       1,
+       12
+      ]
+     ],
+     "decor": [
+      [
+       "c26_tower",
+       12,
+       6
+      ],
+      [
+       "c26_tower",
+       12,
+       23
+      ],
+      [
+       "c26_booth",
+       12,
+       16
+      ],
+      [
+       "c26_lamp",
+       3,
+       11
+      ],
+      [
+       "c26_lamp",
+       8,
+       20
+      ],
+      [
+       "c26_lamp",
+       26,
+       19
+      ],
+      [
+       "c26_kiosk",
+       5,
+       5
+      ],
+      [
+       "c26_flat",
+       5,
+       24
+      ],
+      [
+       "c26_e_block",
+       22,
+       5
+      ],
+      [
+       "c26_e_block",
+       36,
+       5
+      ],
+      [
+       "c26_e_factory",
+       36,
+       15
+      ],
+      [
+       "c26_e_shop",
+       19,
+       22
+      ],
+      [
+       "c26_e_shop",
+       28,
+       22
+      ],
+      [
+       "c26_e_shop",
+       37,
+       22
+      ],
+      [
+       "c26_e_banner",
+       24,
+       13
+      ],
+      [
+       "c26_e_crack",
+       18,
+       10,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c26_e_crack",
+       27,
+       16,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c26_e_crack",
+       40,
+       11,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c26_e_crack",
+       31,
+       25,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c26_e_car",
+       28,
+       9
+      ],
+      [
+       "c26_e_car",
+       40,
+       15
+      ],
+      [
+       "c26_coalpile",
+       20,
+       8
+      ],
+      [
+       "c26_bin",
+       16,
+       6
+      ]
+     ],
+     "moving": [
+      [
+       "smoke",
+       35,
+       11
+      ],
+      [
+       "smoke",
+       38,
+       11,
+       1300
+      ],
+      [
+       "crowd",
+       16,
+       25,
+       [
+        "c26_easterner",
+        41
+       ]
+      ],
+      [
+       "flag",
+       22,
+       1
+      ]
+     ],
+     "stations": [],
+     "people": [
+      {
+       "name": "East Berlin Teacher",
+       "sprite": "c26_teacher",
+       "talk": [
+        {
+         "lines": [
+          "1961. Almost overnight they built this wall. So many people were leaving for the West that the state had to stop them.",
+          "Barbed wire, guard towers and armed patrols. Ask my neighbors why so many wanted to go."
+         ],
+         "if": [
+          "!c26_wall_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c26_wall_met"
+          ],
+          "note": "In 1961 East Germany built the Berlin Wall to stop people fleeing west, where there were more goods and more freedom. Barbed wire and armed guards kept people in."
+         }
+        },
+        {
+         "lines": [
+          "The state planner by the factory can show you how the plan works. Then try to buy something in our shops."
+         ],
+         "if": [
+          "c26_wall>=3",
+          "!plan_played"
+         ],
+         "mark": true
+        },
+        {
+         "lines": [
+          "Now go shopping. One of you checks which shop has a delivery today. The other holds a place in the line."
+         ],
+         "if": [
+          "plan_played",
+          "!c26_queue_done"
+         ],
+         "mark": true
+        },
+        {
+         "lines": [
+          "Three things bought, and only half a day gone. Lucky!",
+          "Take this. It was in my change. It is worth more than our money."
+         ],
+         "if": [
+          "c26_queue_done",
+          "!c26_wall_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c26_wall_done"
+          ],
+          "note": "Soviet bloc planners put heavy industry first. Cars, housing and even small things like bathtub plugs were scarce, and people waited in long lines.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "Hear three of my neighbors first: the old striker, the Hungarian and the Party member."
+         ],
+         "if": [
+          "c26_wall_met"
+         ]
+        },
+        {
+         "lines": [
+          "East, all the way to Moscow, is the heart of it all."
+         ]
+        }
+       ],
+       "id": "teacher",
+       "at": [
+        17,
+        12
+       ]
+      },
+      {
+       "name": "Old Striker",
+       "sprite": "c26_striker",
+       "talk": [
+        {
+         "lines": [
+          "In 1953 we workers in East Germany went on strike against the government.",
+          "Soviet tanks rolled in and crushed us. I learned to keep my head down."
+         ],
+         "if": [
+          "c26_wall_met",
+          "!seen_striker"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_striker"
+          ],
+          "add": {
+           "c26_wall": 1
+          },
+          "note": "In 1953 East German workers rose up against their communist government. Soviet troops put the uprising down."
+         }
+        },
+        {
+         "lines": [
+          "Some things you only say in a whisper here."
+         ]
+        }
+       ],
+       "id": "striker",
+       "at": [
+        24,
+        9
+       ]
+      },
+      {
+       "name": "Hungarian Refugee",
+       "sprite": "c26_hungarian",
+       "talk": [
+        {
+         "lines": [
+          "In 1956 Hungary tried to break free of Moscow. Soviet troops crushed us in days.",
+          "Poland was luckier that year. Its new leader stopped forcing farms together and won more room for the church."
+         ],
+         "if": [
+          "c26_wall_met",
+          "!seen_hungarian"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_hungarian"
+          ],
+          "add": {
+           "c26_wall": 1
+          },
+          "note": "In 1956 a new Hungarian government was crushed by Soviet troops. Poland gained some freedom: its leader halted collective farms and the church gained more tolerance."
+         }
+        },
+        {
+         "lines": [
+          "Moscow decides how far any of us may go."
+         ]
+        }
+       ],
+       "id": "hungarian",
+       "at": [
+        30,
+        15
+       ]
+      },
+      {
+       "name": "Party Member",
+       "sprite": "c26_party",
+       "talk": [
+        {
+         "lines": [
+          "Our country is part of the Warsaw Pact, and our economy is planned together with the other socialist countries.",
+          "Steel and machines first. Shirts and refrigerators can wait."
+         ],
+         "if": [
+          "c26_wall_met",
+          "!seen_party"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_party"
+          ],
+          "add": {
+           "c26_wall": 1
+          },
+          "note": "The Soviet bloc joined in the Warsaw Pact and coordinated economic plans. Heavy industry got priority over consumer goods."
+         }
+        },
+        {
+         "lines": [
+          "The plan is the plan."
+         ]
+        }
+       ],
+       "id": "party",
+       "at": [
+        21,
+        16
+       ]
+      },
+      {
+       "name": "State Planner",
+       "sprite": "c26_eplanner",
+       "talk": [
+        {
+         "lines": [
+          "The plan says what the factories make. Help me sort the goods as they come down the belt."
+         ],
+         "if": [
+          "c26_wall>=3",
+          "!plan_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:plan"
+         }
+        },
+        {
+         "lines": [
+          "Tanks and steel on time. Bathtub plugs, maybe next year."
+         ],
+         "if": [
+          "plan_played"
+         ]
+        },
+        {
+         "lines": [
+          "Hear my neighbors first, then come and see the plan."
+         ]
+        }
+       ],
+       "id": "eplanner",
+       "at": [
+        38,
+        17
+       ]
+      },
+      {
+       "name": "Young Athlete",
+       "sprite": "c26_athlete",
+       "talk": [
+        {
+         "lines": [
+          "The state finds talented kids and trains us for sport. Medals show the world our system works.",
+          "In summer, workers get holidays on the Black Sea beaches."
+         ],
+         "if": [
+          "c26_wall_met",
+          "!seen_athlete"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_athlete"
+          ],
+          "note": "Communist states ran big sports programs that won many Olympic medals, and workers took state holidays at Black Sea beaches."
+         }
+        },
+        {
+         "lines": [
+          "Faster, higher, stronger. For the state."
+         ]
+        }
+       ],
+       "id": "athlete",
+       "at": [
+        32,
+        10
+       ]
+      },
+      {
+       "name": "Border Guard",
+       "sprite": "c26_guard",
+       "talk": [
+        {
+         "lines": [
+          "Papers. Keep moving. Do not look at the wall."
+         ]
+        }
+       ],
+       "id": "guard",
+       "at": [
+        12,
+        12
+       ]
+      },
+      {
+       "name": "West Berliner",
+       "sprite": "c26_westie",
+       "talk": [
+        {
+         "lines": [
+          "My sister lives three streets that way, on the other side. Now I can only wave to her from a platform.",
+          "Here in the West the shops are full. That is exactly why they built it."
+         ],
+         "if": [
+          "c26_wall_met",
+          "!seen_westie"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_westie"
+          ],
+          "note": "The Berlin Wall split families overnight. The richer West and its consumer goods drew people from the East."
+         }
+        },
+        {
+         "lines": [
+          "One day this wall will come down. It has to."
+         ]
+        }
+       ],
+       "id": "westie",
+       "at": [
+        6,
+        17
+       ]
+      },
+      {
+       "name": "Shoe Shop",
+       "sprite": "c26_shopsign",
+       "talk": [
+        {
+         "lines": [],
+         "if": [
+          "plan_played",
+          "!c26_queue_done"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "coop:shop:0"
+         }
+        },
+        {
+         "lines": [
+          "Empty shelves and a sign: back soon."
+         ]
+        }
+       ],
+       "id": "shop1",
+       "at": [
+        19,
+        23
+       ]
+      },
+      {
+       "name": "Hardware Shop",
+       "sprite": "c26_shopsign2",
+       "talk": [
+        {
+         "lines": [],
+         "if": [
+          "plan_played",
+          "!c26_queue_done"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "coop:shop:1"
+         }
+        },
+        {
+         "lines": [
+          "Nails, maybe. Plugs, never."
+         ]
+        }
+       ],
+       "id": "shop2",
+       "at": [
+        28,
+        23
+       ]
+      },
+      {
+       "name": "Grocery",
+       "sprite": "c26_shopsign3",
+       "talk": [
+        {
+         "lines": [],
+         "if": [
+          "plan_played",
+          "!c26_queue_done"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "coop:shop:2"
+         }
+        },
+        {
+         "lines": [
+          "Cabbage, potatoes, a long line."
+         ]
+        }
+       ],
+       "id": "shop3",
+       "at": [
+        37,
+        23
+       ]
+      }
+     ]
+    },
+    "clouds": false
+   },
+   "moscow": {
+    "name": "Moscow, the Khrushchev years",
+    "sub": "Rockets, snow and a thaw",
+    "scrolls": [
+     "Khrushchev spoke of peaceful coexistence. He hoped to beat the West by growing faster, not by war.",
+     "After Khrushchev fell, Soviet life stayed steady into the 1980s, but growth was slow and harvests often failed.",
+     "Stalin's death in 1953 left a ruling committee that balanced the army, the police and the Party."
+    ],
+    "exits": {
+     "x": {
+      "to": "wall",
+      "at": "p",
+      "travel": "West again...\n\nEast Berlin."
+     }
+    },
+    "map": [
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+     "X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X",
+     "X,*,,,,,XXXXX,,,,,,,,,,,,,,,,,,XXXXXXX,,*X",
+     "X,,,,,,,XXXXX,,,,,,,XXXXX,,,,,,XXXXXXX,,,X",
+     "X,,,,,,,XXXXX,,,,,,,XXXXX,,,,,,XXXXXXX,,,X",
+     "X,,,,,,,XXXXX,,,,,,,,,,,,,,,,,,XXXXXXX,,,X",
+     "X,,,,,,,XXXXX,,,,,,,,,,,,,,,,,,,,,,,,,,,,X",
+     "X,,,,,,,XXXXX,,,,,,,,,,,,,,,,,,,,,,XXX,,,X",
+     "X,,,,,,,XXXXX,,,,,,,,,,,,,,,,,,,,,,,,,,,,X",
+     "X,,,,,,,,,,,,XXX,,,,,,,,XXXXX,,,,,,,,,,,,X",
+     "X,,,,,,,,,,,,,,,,,,,,,,,XXXXX,,,,,,,,,,,,X",
+     "X,,,XXX,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X",
+     "X,,,,,,,X,,,,,,,,,,,,,,,,,,,,,,,,X,,,,,,,X",
+     "X________________________________________X",
+     "X________________________________________X",
+     "X________________________________________X",
+     "X...................X....................X",
+     "X........................................X",
+     "x..X.......................X.....XXX.....X",
+     "x.........X.....XXXXXXXXX................X",
+     "X...............XXXXXXXXX.............X..X",
+     "X.......XXX.....XXXXXXXXX................X",
+     "X.....X......X..XXXXXXXXX.....X..........X",
+     "X......................................G.X",
+     "X........................*...............X",
+     "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+    ],
+    "c26": {
+     "walls": [
+      [
+       "kremlin",
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       2,
+       0,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       3,
+       0,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       4,
+       0,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       5,
+       0,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       6,
+       0,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       7,
+       0,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       8,
+       0,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       9,
+       0,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       10,
+       0,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       11,
+       0,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       12,
+       0,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       13,
+       0,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       14,
+       0,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       15,
+       0,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       16,
+       0,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       17,
+       0,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       18,
+       0,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       19,
+       0,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       20,
+       0,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       21,
+       0,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       22,
+       0,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       23,
+       0,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       24,
+       0,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       25,
+       0,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       26,
+       0,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       27,
+       0,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       28,
+       0,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       29,
+       0,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       30,
+       0,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       31,
+       0,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       32,
+       0,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       33,
+       0,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       34,
+       0,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       35,
+       0,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       36,
+       0,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       37,
+       0,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       38,
+       0,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       39,
+       0,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       40,
+       0,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       41,
+       0,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       41,
+       1,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       0,
+       2,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       41,
+       2,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       0,
+       3,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       41,
+       3,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       0,
+       4,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       41,
+       4,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       0,
+       5,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       41,
+       5,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       0,
+       6,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       41,
+       6,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       0,
+       7,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       41,
+       7,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       0,
+       8,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       41,
+       8,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       0,
+       9,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       41,
+       9,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       0,
+       10,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       41,
+       10,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       0,
+       11,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       41,
+       11,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       0,
+       12,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       41,
+       12,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       0,
+       13,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       41,
+       13,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       0,
+       14,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       41,
+       14,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       0,
+       15,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       41,
+       15,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       0,
+       16,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       41,
+       16,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       0,
+       17,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       41,
+       17,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       0,
+       18,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       41,
+       18,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       0,
+       19,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       41,
+       19,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       41,
+       20,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       41,
+       21,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       0,
+       22,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       41,
+       22,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       0,
+       23,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       41,
+       23,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       0,
+       24,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       41,
+       24,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       0,
+       25,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       41,
+       25,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       0,
+       26,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       41,
+       26,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       0,
+       27,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       1,
+       27,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       2,
+       27,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       3,
+       27,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       4,
+       27,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       5,
+       27,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       6,
+       27,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       7,
+       27,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       8,
+       27,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       9,
+       27,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       10,
+       27,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       11,
+       27,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       12,
+       27,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       13,
+       27,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       14,
+       27,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       15,
+       27,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       16,
+       27,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       17,
+       27,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       18,
+       27,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       19,
+       27,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       20,
+       27,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       21,
+       27,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       22,
+       27,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       23,
+       27,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       24,
+       27,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       25,
+       27,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       26,
+       27,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       27,
+       27,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       28,
+       27,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       29,
+       27,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       30,
+       27,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       31,
+       27,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       32,
+       27,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       33,
+       27,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       34,
+       27,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       35,
+       27,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       36,
+       27,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       37,
+       27,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       38,
+       27,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       39,
+       27,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       40,
+       27,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       41,
+       27,
+       1,
+       1
+      ],
+      [
+       "kremlin",
+       1,
+       1,
+       40,
+       2
+      ]
+     ],
+     "decor": [
+      [
+       "c26_spire",
+       6,
+       2,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c26_spire",
+       36,
+       2,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c26_dome",
+       34,
+       7
+      ],
+      [
+       "c26_rocket",
+       10,
+       10
+      ],
+      [
+       "c26_poster",
+       22,
+       6
+      ],
+      [
+       "c26_e_block",
+       20,
+       24
+      ],
+      [
+       "c26_mausoleum",
+       26,
+       12
+      ],
+      [
+       "c26_birch",
+       3,
+       20
+      ],
+      [
+       "c26_birch",
+       6,
+       24
+      ],
+      [
+       "c26_birch",
+       10,
+       21
+      ],
+      [
+       "c26_birch",
+       30,
+       24
+      ],
+      [
+       "c26_birch",
+       38,
+       22
+      ],
+      [
+       "c26_lamp",
+       8,
+       14
+      ],
+      [
+       "c26_lamp",
+       33,
+       14
+      ],
+      [
+       "c26_lamp",
+       20,
+       18
+      ],
+      [
+       "c26_snow",
+       14,
+       4,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c26_snow",
+       29,
+       11,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c26_snow",
+       18,
+       13,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c26_snow",
+       4,
+       13,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c26_snow",
+       39,
+       10,
+       {
+        "flat": true
+       }
+      ],
+      [
+       "c26_snowheap",
+       14,
+       11
+      ],
+      [
+       "c26_snowheap",
+       36,
+       9
+      ],
+      [
+       "c26_snowheap",
+       5,
+       13
+      ],
+      [
+       "c26_snowheap",
+       9,
+       23
+      ],
+      [
+       "c26_snowheap",
+       34,
+       20
+      ],
+      [
+       "c26_birch",
+       13,
+       24
+      ],
+      [
+       "c26_birch",
+       27,
+       20
+      ]
+     ],
+     "moving": [
+      [
+       "flag",
+       22,
+       3
+      ],
+      [
+       "flag",
+       30,
+       3
+      ],
+      [
+       "crowd",
+       14,
+       16,
+       [
+        "c26_muscovite",
+        38
+       ]
+      ],
+      [
+       "crowd",
+       39,
+       17,
+       [
+        "c26_muscovite2",
+        15
+       ]
+      ],
+      [
+       "smoke",
+       12,
+       3
+      ]
+     ],
+     "stations": [],
+     "people": [
+      {
+       "name": "Rocket Engineer",
+       "sprite": "c26_engineer",
+       "talk": [
+        {
+         "lines": [
+          "Welcome to Moscow. Stalin is gone, and we are about to beat the Americans into space.",
+          "But first understand what changed here. Talk to three Muscovites."
+         ],
+         "if": [
+          "!c26_mos_met"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c26_mos_met"
+          ],
+          "note": "After Stalin died in 1953, the Soviet Union stayed a one-party state but loosened some controls. Science got huge support."
+         }
+        },
+        {
+         "lines": [
+          "The archivist can help you put the big events of these years in order."
+         ],
+         "if": [
+          "c26_mos>=3",
+          "!thaw_played"
+         ],
+         "mark": true
+        },
+        {
+         "lines": [
+          "Now my rocket. Fill the tanks and fire each stage at the right moment."
+         ],
+         "if": [
+          "thaw_played",
+          "!sputnik_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:sputnik"
+         }
+        },
+        {
+         "lines": [
+          "Beep, beep, beep. Sputnik, the first satellite, going round the Earth! The Americans are stunned.",
+          "This stone fell out of the sky the moment it launched. Take it to your rift."
+         ],
+         "if": [
+          "sputnik_played",
+          "!c26_mos_done"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c26_mos_done"
+          ],
+          "note": "In 1957 the Soviet Union launched Sputnik, the first satellite, ahead of the United States. It showed the strength of Soviet science.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "Hear three people first: the man who heard the secret speech, the writer and the doctor."
+         ],
+         "if": [
+          "c26_mos_met"
+         ]
+        },
+        {
+         "lines": [
+          "The rift is by the birches in the south-east corner."
+         ]
+        }
+       ],
+       "id": "engineer",
+       "at": [
+        10,
+        12
+       ]
+      },
+      {
+       "name": "Party Delegate",
+       "sprite": "c26_speech",
+       "talk": [
+        {
+         "lines": [
+          "In 1956 Khrushchev gave a secret speech. He said Stalin was a criminal who killed loyal people.",
+          "Nobody had ever said that aloud. Things are a little looser now."
+         ],
+         "if": [
+          "c26_mos_met",
+          "!seen_speech"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_speech"
+          ],
+          "add": {
+           "c26_mos": 1
+          },
+          "note": "In 1956 Nikita Khrushchev denounced Stalin in a secret speech. Controls loosened a little, but critics could still be sent to mental hospitals or into exile."
+         }
+        },
+        {
+         "lines": [
+          "Khrushchev says we will bury the West. He also says we can live side by side. Which is it?"
+         ]
+        }
+       ],
+       "id": "speech",
+       "at": [
+        22,
+        10
+       ]
+      },
+      {
+       "name": "Young Reader",
+       "sprite": "c26_writer",
+       "talk": [
+        {
+         "lines": [
+          "I am reading Solzhenitsyn in secret. He writes about the prison camps.",
+          "Writers who criticize the state can be thrown out of the country. Official art must praise workers and the Party."
+         ],
+         "if": [
+          "c26_mos_met",
+          "!seen_writer"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_writer"
+          ],
+          "add": {
+           "c26_mos": 1
+          },
+          "note": "Soviet art had to follow socialist realism. Writers like Solzhenitsyn exposed the prison camps, and he was later exiled to the United States."
+         }
+        },
+        {
+         "lines": [
+          "They say he finds the West too greedy too. He likes nobody's rules."
+         ]
+        }
+       ],
+       "id": "writer",
+       "at": [
+        28,
+        14
+       ]
+      },
+      {
+       "name": "Woman Doctor",
+       "sprite": "c26_doctor",
+       "talk": [
+        {
+         "lines": [
+          "Most married women here work. Most doctors are women, like me.",
+          "But we still do all the shopping and cooking, and doctors are not paid like engineers."
+         ],
+         "if": [
+          "c26_mos_met",
+          "!seen_doctor"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_doctor"
+          ],
+          "add": {
+           "c26_mos": 1
+          },
+          "note": "In the Soviet Union most married women worked, and women came to dominate medicine, though such jobs had lower pay and status than many men's."
+         }
+        },
+        {
+         "lines": [
+          "Two jobs, really. One at the hospital, one at home."
+         ]
+        }
+       ],
+       "id": "doctor",
+       "at": [
+        6,
+        18
+       ]
+      },
+      {
+       "name": "Archivist",
+       "sprite": "c26_archivist",
+       "talk": [
+        {
+         "lines": [
+          "My files are all out of order. Put the big events of these years in the right sequence."
+         ],
+         "if": [
+          "c26_mos>=3",
+          "!thaw_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:thaw"
+         }
+        },
+        {
+         "lines": [
+          "History in the right order. The rocket man is waiting for you."
+         ],
+         "if": [
+          "thaw_played"
+         ]
+        },
+        {
+         "lines": [
+          "Talk to the people in the square first."
+         ]
+        }
+       ],
+       "id": "archivist",
+       "at": [
+        15,
+        13
+       ]
+      },
+      {
+       "name": "Farm Volunteer",
+       "sprite": "c26_farmer",
+       "talk": [
+        {
+         "lines": [
+          "Khrushchev sent us to plough new land in Siberia and Central Asia. The first harvests were good.",
+          "Then the soil blew away. That failure will cost him his job."
+         ],
+         "if": [
+          "c26_mos_met",
+          "!seen_farmer"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_farmer"
+          ],
+          "note": "Khrushchev pushed to farm new lands in Siberia, but the plan failed and helped lead to his removal from power."
+         }
+        },
+        {
+         "lines": [
+          "Wheat does not grow just because a leader says so."
+         ]
+        }
+       ],
+       "id": "farmer",
+       "at": [
+        31,
+        19
+       ]
+      },
+      {
+       "name": "Soviet Sailor",
+       "sprite": "c26_sailor2",
+       "talk": [
+        {
+         "lines": [
+          "In 1962 I sailed missiles to Cuba. The Americans blocked the sea.",
+          "We turned around and the missiles came home. The world was very close to war."
+         ],
+         "if": [
+          "c26_mos_met",
+          "!seen_sailor2"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_sailor2"
+          ],
+          "note": "In 1962 the Soviet Union put missiles in Cuba. After a crisis with the United States the missiles were removed."
+         }
+        },
+        {
+         "lines": [
+          "I never want to see a crisis like that again."
+         ]
+        }
+       ],
+       "id": "sailor2",
+       "at": [
+        37,
+        12
+       ]
+      },
+      {
+       "name": "Poster Painter",
+       "sprite": "c26_painter",
+       "talk": [
+        {
+         "lines": [
+          "Strong workers, bright tractors, happy farmers. That is the only art they let me paint."
+         ]
+        }
+       ],
+       "id": "painter",
+       "at": [
+        24,
+        8
+       ]
+      },
+      {
+       "name": "Grandmother",
+       "sprite": "c26_grandma",
+       "talk": [
+        {
+         "lines": [
+          "Here the church may not teach anyone under 18, and the schools say faith is superstition.",
+          "At church on Sunday it is mostly old women like me."
+         ],
+         "if": [
+          "c26_mos_met",
+          "!seen_grandma"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_grandma"
+          ],
+          "note": "Communist states attacked religion. In the Soviet Union the church could not teach anyone under 18, and by the 1950s mostly older people went to church."
+         }
+        },
+        {
+         "lines": [
+          "They can close the school, but not my heart."
+         ]
+        }
+       ],
+       "id": "grandma",
+       "at": [
+        19,
+        19
+       ]
+      },
+      {
+       "name": "Factory Worker",
+       "sprite": "c26_smog",
+       "talk": [
+        {
+         "lines": [
+          "The plan says make more steel, always more. Nobody plans for clean air or clean water.",
+          "In some regions a quarter of the land is ruined by pollution."
+         ],
+         "if": [
+          "c26_mos_met",
+          "!seen_smog"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "seen_smog"
+          ],
+          "note": "Soviet bloc industry badly damaged the environment. Up to a quarter of the land in some areas was degraded."
+         }
+        },
+        {
+         "lines": [
+          "You can taste the factory in the snow."
+         ]
+        }
+       ],
+       "id": "smog",
+       "at": [
+        38,
+        17
+       ]
+      }
+     ]
+    },
+    "clouds": false
+   }
+  }
+ }
+}
