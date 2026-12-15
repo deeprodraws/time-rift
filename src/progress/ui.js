@@ -67,8 +67,6 @@ const ready = (scene, fn) => {
 const small = (scene, x, y, s, o = {}) => txt(scene, x, y, s, { size: 14, ...o });
 // "Chapter 6: Europe in the Mongol Era" -> "Europe in the Mongol Era"
 const shortTitle = c => String(c.title).replace(/^Chapter\s+\d+\s*:\s*/i, '');
-// Shorten a text object until it fits in maxW pixels.
-const fit = (t, maxW) => { let s = t.text; while (t.width > maxW && s.length > 4) { s = s.slice(0, -2).trimEnd(); t.setText(s + '.'); } return t; };
 
 // ---------- the Historical Codex ----------
 
@@ -109,8 +107,8 @@ function drawCodex(scene, opts) {
     let newest = 0;
     Object.entries(progress().codex).forEach(([id, t]) => { const e = PD.entries[id]; if (e && t > newest) { newest = t; st.ch = e.chapter; } });
   }
-  if (st.pick && PD.entries[st.pick]) st.ch = PD.entries[st.pick].chapter;
-  const ROWS = 10, TABS = 8;
+  if (st.pick && PD.entries[st.pick]) { st.ch = PD.entries[st.pick].chapter; st.follow = true; }
+  const TABS = 8;
 
   const list = () => PD.chapters[st.ch].entries.filter(e => !FILTERS[st.filter] || e.type === FILTERS[st.filter]);
   const room = chId => Object.values(PD.secrets).find(s => s.chapter === chId && s.kind === 'room');
@@ -160,35 +158,52 @@ function drawCodex(scene, opts) {
     b.add(scene.add.rectangle(lc, y + 2, 5, 5, 0x7a5230).setAngle(45));
     y += 7;
     if (ch.collection) {
-      b.add(ink(lc, y, ch.collection, { size: 13, ox: 0.5, color: full ? RED : FADED }));
-      y += 12;
+      const col = ink(lc, y, ch.collection, { size: 13, ox: 0.5, align: 'center', wrap: LW - 36, spacing: -3, color: full ? RED : FADED });
+      b.add(col);
+      y += col.height + 1;
     }
-    b.add(ink(lc, y, full ? 'Every page found' : `${found} of ${total} pages found`, { size: 13, ox: 0.5, color: FADED }));
-    y += 12;
+    const count = ink(lc, y, full ? 'Every page found' : `${found} of ${total} pages found`, { size: 13, ox: 0.5, color: FADED });
+    b.add(count);
+    y += count.height;
     if (full) b.add(scene.add.image(LX + LW - 22, 30, sealTex(scene)).setAngle(-12));
     const r = room(st.ch);
     if (r && r.needs && r.needs.codex) {
       const open = found >= r.needs.codex;
-      b.add(ink(lc, y, open ? 'A sealed door has opened somewhere' : `A sealed door waits for ${r.needs.codex} pages`, { size: 13, ox: 0.5, color: open ? RED : FADED }));
-      y += 12;
+      const door = ink(lc, y, open ? 'A sealed door has opened somewhere' : `A sealed door waits for ${r.needs.codex} pages`, { size: 13, ox: 0.5, align: 'center', wrap: LW - 36, spacing: -3, color: open ? RED : FADED });
+      b.add(door);
+      y += door.height + 1;
     }
     y += 3;
 
     const items = list();
-    const pages = Math.max(1, Math.ceil(items.length / ROWS));
-    st.page = Math.min(st.page, pages - 1);
+    // Split the list into pages that fit. A long name wraps onto a second
+    // line instead of being cut.
+    const limit = LY + BOOK.left[3] - 20, top = y + 14, nameW = LW - 40;
+    const label = e => (E.hasEntry(e.id) ? e.name : '? ? ?');
+    const pagesOf = [[]];
+    let used = 0;
+    items.forEach(e => {
+      const t = ink(0, 0, label(e), { wrap: nameW, spacing: -3 });
+      const rh = t.height - 3;   // the font has room above and below its letters
+      t.destroy();
+      if (used + rh > limit - top && pagesOf[pagesOf.length - 1].length) { pagesOf.push([]); used = 0; }
+      pagesOf[pagesOf.length - 1].push(e);
+      used += rh;
+    });
+    const pages = pagesOf.length;
     if (!st.pick || !items.find(e => e.id === st.pick)) st.pick = (items.find(e => E.hasEntry(e.id)) || items[0] || {}).id || null;
+    if (st.follow) { const at = pagesOf.findIndex(pg => pg.some(e => e.id === st.pick)); if (at >= 0) st.page = at; st.follow = false; }
+    st.page = Math.min(st.page, pages - 1);
     b.add(clickable(ink(LX + 14, y, 'Show: ' + (FILTERS[st.filter] ? TYPE[FILTERS[st.filter]].label + 's' : 'everything'), { size: 13, color: BLUE }),
       () => { st.filter = (st.filter + 1) % FILTERS.length; st.page = 0; st.pick = null; draw(); }));
-    y += 14;
-    const rowH = Math.min(12.5, (LY + BOOK.left[3] - 22 - y) / ROWS);
-    items.slice(st.page * ROWS, st.page * ROWS + ROWS).forEach((e, i) => {
-      const ry = y + i * rowH, have = E.hasEntry(e.id), on = e.id === st.pick;
+    let ry = top;
+    pagesOf[st.page].forEach(e => {
+      const have = E.hasEntry(e.id), on = e.id === st.pick;
       b.add(scene.add.rectangle(LX + 20, ry + 6, 3, 3, have ? TYPEINK[e.type] : 0xb8a274));
       if (on) b.add(txt(scene, LX + 7, ry - 1, '>', { size: 14, color: RED }));
-      const label = have ? e.name : '? ? ?';
-      const t = fit(ink(LX + 26, ry - 1, label, { color: on ? RED : have ? INK : FADED }), LW - 40);
+      const t = ink(LX + 26, ry - 1, label(e), { wrap: nameW, spacing: -3, color: on ? RED : have ? INK : FADED });
       b.add(clickable(t, () => { st.pick = e.id; draw(); }));
+      ry += t.height - 3;
     });
     if (pages > 1) {
       const py = LY + BOOK.left[3] - 16;
@@ -210,15 +225,20 @@ function drawCodex(scene, opts) {
     let ty = Math.max(54, kind.y + kind.height + 3);
     b.add(scene.add.rectangle(X, ty, WR, 1, 0x7a5230, 0.6).setOrigin(0));
     ty += 4;
-    const bottom = LY + BOOK.right[3] - 30;
-    const book = fit(ink(X, bottom + 2, `Textbook: Chapter ${ch.number}, ${shortTitle(ch)}`, { size: 12, color: FADED }), WR);
+    // The source sits just above the page turn and wraps onto a second line if it needs one.
+    const by = LY + BOOK.right[3] - 15;
+    const book = ink(X, 0, `Textbook: Chapter ${ch.number}, ${shortTitle(ch)}`, { size: 12, wrap: WR, spacing: -3, color: FADED });
+    book.y = by - 1 - book.height;
     b.add(book);
+    const bottom = book.y - 3;
 
     if (!have) {
-      b.add(ink(X, ty, 'Not yet discovered', { size: 16, color: FADED }));
+      const nyd = ink(X, ty, 'Not yet discovered', { size: 16, color: FADED });
+      b.add(nyd);
       if (e.hint) {
-        b.add(ink(X, ty + 18, 'Where to look', { color: RED }));
-        b.add(ink(X, ty + 31, e.hint, { wrap: WR, spacing: -2 }));
+        const wl = ink(X, nyd.y + nyd.height + 2, 'Where to look', { color: RED });
+        b.add(wl);
+        b.add(ink(X, wl.y + wl.height, e.hint, { wrap: WR, spacing: -2 }));
       }
       return;
     }
@@ -239,12 +259,12 @@ function drawCodex(scene, opts) {
           let lx = X + lab.width + 5, ly = lab.y;
           links.forEach(id => {
             const l = PD.entries[id], known = E.hasEntry(id);
-            const t = ink(lx, ly, known ? l.name : '? ? ?', { size: 13, color: known ? BLUE : FADED });
-            if (lx + t.width > X + WR) { lx = X; ly += 12; t.setPosition(lx, ly); }
-            if (known) clickable(t, () => { st.pick = id; st.ch = l.chapter; st.page = 0; st.filter = 0; draw(); });
+            const t = ink(lx, ly, known ? l.name : '? ? ?', { size: 13, wrap: WR, spacing: -3, color: known ? BLUE : FADED });
+            if (lx + t.width > X + WR) { lx = X; ly = yy; t.setPosition(lx, ly); }
+            if (known) clickable(t, () => { st.pick = id; st.ch = l.chapter; st.follow = true; st.filter = 0; draw(); });
             parts.push(t); b.add(t);
             lx += t.width + 8;
-            yy = ly + 14;
+            yy = ly + t.height + 2;
           });
         }
       }
@@ -253,7 +273,6 @@ function drawCodex(scene, opts) {
     while (lay() > bottom && size > 12) { parts.forEach(p => p.destroy()); size--; }
 
     // Turning the page: the folded corner and a word for each side.
-    const by = LY + BOOK.right[3] - 15;
     if (st.part === 0) {
       const corner = scene.add.image(RX + LW - 14, LY + BOOK.right[3] - 14, cornerTex(scene)).setOrigin(0);
       corner.setInteractive({ useHandCursor: true }).on('pointerdown', () => turn(1));
@@ -267,8 +286,8 @@ function drawCodex(scene, opts) {
   root.onKey = ev => {
     const items = list(), i = items.findIndex(e => e.id === st.pick);
     if (ev.key === ' ' || ev.key === 'Enter') turn(1 - st.part);
-    else if (ev.key === 'ArrowDown' || ev.key === 's') { if (i < items.length - 1) { st.pick = items[i + 1].id; st.page = Math.floor((i + 1) / ROWS); draw(); } }
-    else if (ev.key === 'ArrowUp' || ev.key === 'w') { if (i > 0) { st.pick = items[i - 1].id; st.page = Math.floor((i - 1) / ROWS); draw(); } }
+    else if (ev.key === 'ArrowDown' || ev.key === 's') { if (i < items.length - 1) { st.pick = items[i + 1].id; st.follow = true; draw(); } }
+    else if (ev.key === 'ArrowUp' || ev.key === 'w') { if (i > 0) { st.pick = items[i - 1].id; st.follow = true; draw(); } }
     else if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft' || ev.key === 'd' || ev.key === 'a') {
       const k = PD.order.indexOf(st.ch), d = (ev.key === 'ArrowRight' || ev.key === 'd') ? 1 : -1;
       st.ch = PD.order[(k + d + PD.order.length) % PD.order.length]; st.page = 0; st.pick = null; draw();
