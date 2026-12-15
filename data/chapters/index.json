@@ -212,6 +212,15 @@
       "years": "1910s-1930s",
       "color": "#5a4a7a",
       "file": "ch23-between-the-wars.json"
+    },
+    {
+      "id": "ch24-second-world-war",
+      "title": "Chapter 24: A Second Global Conflict and the End of the European World Order",
+      "subtitle": "The Blitz, Stalingrad, the Pacific and new nations rising",
+      "number": 24,
+      "years": "1930s-1960s",
+      "color": "#5c6478",
+      "file": "ch24-second-world-war.json"
     }
   ]
 }
