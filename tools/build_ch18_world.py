@@ -211,8 +211,8 @@ BATAVIA_PEOPLE = {
         T(["I wear a sarong at home now, like a Javanese noble. Far better than wool in this heat."]),
     ]),
     'porter': NPC("Porter", 'c18_porter', [
-        T(["For the villa? Here, take a chest. It is heavier than it looks."], ['merchant_met', '!chests_done', '!carrying'], True, {'mod': 'carry:chest'}),
-        T(["One at a time. Take that one east first."], ['merchant_met', '!chests_done', 'carrying']),
+        T(["For the villa? Here, take the chests. They are heavier than they look."], ['merchant_met', '!chests_done', '!carrying'], True, {'mod': 'carry:chest'}),
+        T(["You have them all. Take them east."], ['merchant_met', '!chests_done', 'carrying']),
         T(["The Dutch work hard in the cool of the morning. Then a long lunch and a nap. Then back to the office until evening."]),
     ]),
     'wife': teller("Merchant's Wife", 'c18_wife', 'wife',
@@ -362,8 +362,8 @@ CALCUTTA_PEOPLE = {
         T(["We hope to turn out English gentlemen who happen to be Indian. They will teach the rest."]),
     ]),
     'docker': NPC("Dock Porter", 'c18_docker', [
-        T(["Mister Macaulay's books? Take one. Do not drop it in the river, he counts them."], ['mac_met', '!books_done', '!carrying'], True, {'mod': 'carry:book'}),
-        T(["You have one already. The school is north and west of here."], ['mac_met', '!books_done', 'carrying']),
+        T(["Mister Macaulay's books? Take them all. Do not drop any in the river, he counts them."], ['mac_met', '!books_done', '!carrying'], True, {'mod': 'carry:book'}),
+        T(["You have them already. The school is north and west of here."], ['mac_met', '!books_done', 'carrying']),
         T(["Indian ports like this one keep Britain's navy going east of the Cape of Good Hope."]),
     ]),
     'teacher': NPC("Schoolmaster", 'c18_teacher', [
@@ -649,7 +649,7 @@ HONOLULU_PEOPLE = {
         T(["First we got treaties for our sugar. Next, the flag."]),
     ]),
     'worker': NPC("Japanese Field Worker", 'c18_worker', [
-        T(["Cane for the mill? Take a bundle. Mind the leaves, they cut."], ['planter_met', '!cane_done', '!carrying'], True, {'mod': 'carry:cane'}),
+        T(["Cane for the mill? Take the bundles. Mind the leaves, they cut."], ['planter_met', '!cane_done', '!carrying'], True, {'mod': 'carry:cane'}),
         T(["Your arms are full. The mill is south, by the beach."], ['planter_met', '!cane_done', 'carrying']),
         T(["The first Chinese contract workers came here before 1800. After 1868 many of us came from Japan."]),
     ]),
@@ -961,53 +961,35 @@ CAUSE = [
 # Cutscenes
 # ==========================================================================
 
-A = lambda sprite, x, **k: dict({'sprite': sprite, 'x': x}, **k)
-PR = lambda kind, x, **k: dict({'kind': kind, 'x': x}, **k)
-B = lambda at, do, **k: dict({'at': at, 'do': do}, **k)
-HEROES = [A('hero_knight', 150, hidden=True), A('hero_archer', 210, hidden=True),
-          A('hero_mage', 270, hidden=True, flip=True), A('hero_healer', 330, hidden=True, flip=True)]
-
+# Every shot is animated: the painters are in src/cutscenes/ch18.js.
 CUTSCENES = {
     'intro': [
-        {'bg': 'savanna', 'time': 'day', 'title': 'January 22, 1879', 'sub': 'Isandlwana, South Africa',
-         'cam': {'from': [150, 104, 1.25], 'to': [320, 100, 1.2], 'dur': 10000},
-         'actors': [A('c18_induna', 200, id='zulu'), A('c18_redcoat', 300, id='red', flip=True)],
+        {'anim': 'ch18/isandlwana', 'title': 'January 22, 1879', 'sub': 'Isandlwana, South Africa',
          'lines': [
              {'text': 'At the height of its power, Great Britain loses a battle. More than 20,000 Zulu soldiers overrun a British camp in a couple of hours.'},
              {'text': 'It shocks the world because it seems impossible. By now a few industrial nations rule most of the globe.'}]},
-        {'bg': 'sea', 'time': 'dawn', 'title': 'How did it come to this?', 'sub': 'From trading posts to a global order', 'cut': 'wipe',
-         'cam': {'from': [140, 100, 1.2], 'to': [300, 100, 1.2], 'dur': 9000},
-         'actors': [A('c18_agent', 230, id='agent')],
+        {'anim': 'ch18/companies', 'title': 'How did it come to this?', 'sub': 'From trading posts to a global order', 'cut': 'wipe',
          'lines': [
              {'text': 'It began with trading companies that wanted profits, not empires. Wars were expensive, and ruling land cost even more.'},
              {'text': 'But their men on the spot were far from home, and local princes kept asking for help.'}]},
-        {'bg': 'plain', 'time': 'smoke', 'title': 'Plassey, 1757', 'sub': 'The British become a land power in India', 'cut': 'wipe',
-         'cam': {'from': [240, 110, 1.3], 'to': [240, 100, 1.1], 'dur': 8000},
-         'actors': [A('c18_clive', 200, id='clive'), A('c18_sepoy', 250, id='sepoy'), A('c18_nawab', 330, id='nawab', flip=True)],
+        {'anim': 'ch18/plassey', 'title': 'Plassey, 1757', 'sub': 'The British become a land power in India', 'cut': 'wipe',
          'lines': [
              {'text': 'In Bengal, fewer than 3,000 Company troops face nearly 50,000. The Company wins, and India becomes the keystone of an empire.'},
              {'text': 'Then industry gives Europe railways, telegraphs and terrible new guns, and the race for colonies begins.'}]},
-        {'bg': 'harbor', 'time': 'day', 'title': 'Batavia', 'sub': 'Java, the 1750s', 'cut': 'wipe',
-         'cam': {'from': [240, 110, 1.3], 'to': [240, 100, 1.1], 'dur': 8000},
-         'actors': [A('c18_agent', 215, id='agent'), A('c18_envoy', 275, id='envoy', flip=True)],
+        {'anim': 'ch18/batavia', 'title': 'Batavia', 'sub': 'Java, the 1750s', 'cut': 'wipe',
          'lines': [
              {'text': 'The story starts here, at the Dutch headquarters on Java, where a company of merchants is turning into a ruler.'},
-             {'text': 'Over the harbor a rift tears open, and the heroes tumble out onto the shore.',
-              'do': [B(0, 'flash', color=0xc9b8ff)]}]},
+             {'text': 'Over the harbor a rift tears open, and the heroes tumble out onto the shore.'}]},
     ],
     'outro': [
-        {'bg': 'harbor', 'time': 'dusk', 'title': 'A European global order', 'sub': 'On the eve of 1914',
-         'cam': {'from': [240, 110, 1.3], 'to': [240, 104, 1.0], 'dur': 9000},
-         'actors': [A('c18_hawelder', 215, id='elder'), A('c18_youngclerk', 275, id='clerk', flip=True)],
+        {'anim': 'ch18/order', 'title': 'A European global order', 'sub': 'On the eve of 1914',
          'lines': [
              {'text': 'By the end of the 1800s the industrial powers had colonized most of Asia and Africa. No culture was left untouched.'},
              {'text': 'But the schools and reforms of the colonizers also raised new leaders, who would one day turn those lessons against colonial rule.'}]},
-        {'bg': 'seanight', 'time': 'night', 'weather': 'stars',
-         'cam': {'from': [240, 100, 1.1], 'to': [240, 90, 1.25], 'dur': 4000},
-         'props': [PR('rift', 240, id='rift', y=82, open=True)],
-         'actors': [dict(h, hidden=False) for h in HEROES],
-         'beats': [B(900, 'hop', who='hero*'), B(1300, 'rift', prop='rift', close=True), B(2400, 'flash', color=0xc9b8ff)],
-         'lines': [{'text': 'The rift closes over Honolulu harbor. The steamships sail on without you.'}]}],
+        {'anim': 'ch18/honolulu',
+         'lines': [
+             {'text': 'The rift closes over Honolulu harbor. The steamships sail on without you.'}]},
+    ],
 }
 
 CHAPTER = {
@@ -1112,7 +1094,6 @@ def check():
     art = read('src/chapters/ch18/art.js')
     mod = read('src/chapters/ch18/mod.js')
     learn = read('src/minigames/learn/ch18.js')
-    backdrops = set(re.findall(r'^  (\w+)\(scene, layer, g\)', read('src/core/backdrops.js'), re.M))
     music = read('src/core/music.js')
     pictures = set(re.findall(r"'(c18_\w+)'", art)) | set(re.findall(r'\b(c18_\w+):\s*\{', art))
     learn_keys = set(re.findall(r'^  (\w+): \{', learn, re.M))
@@ -1200,13 +1181,11 @@ def check():
     if len({r for _, r in REGIONS}) < 3: errs.append('regions need 3 distinct places')
     for s in player_text():
         if BANNED.search(s): errs.append(f'em dash or semicolon in: {s[:60]}')
-    # cutscenes: backdrops and actors exist
+    # cutscenes: every shot has a painter
     for name, shots in CUTSCENES.items():
         if name == 'intro' and not 3 <= len(shots) <= 5: errs.append('intro needs 3 to 5 shots')
         for sh in shots:
-            if sh['bg'] not in backdrops: errs.append(f'cutscene {name}: unknown backdrop {sh["bg"]}')
-            for a in sh.get('actors', []):
-                if not has_picture(a['sprite']): errs.append(f'cutscene {name}: no picture {a["sprite"]}')
+            if not re.search(r'\b' + sh['anim'].split('/')[1] + r'\b', read('src/cutscenes/ch18.js')): errs.append(f'cutscene {name}: no painter {sh["anim"]}')
             for ln in sh['lines']: line_ok('cutscene ' + name, ln['text'], 190)
     need = CHAPTER['world']['shardsNeeded']
     available = sum(r.count('*') for a in AREAS.values() for r in a['map']) + sum(

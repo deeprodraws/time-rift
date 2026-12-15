@@ -153,7 +153,7 @@ PANIPAT_PEOPLE = {
     'leather': NPC('Leatherworker', 'c15_leather', [
         T(['Strips of leather for the guns? Here. Tie each cannon to the one beside it, so the line holds when they charge.'],
           ['babur_met', '!lash_done', '!carrying'], True, {'mod': 'carry:strips'}),
-        T(['Your arms are full already. Tie those on a cannon first.'], ['babur_met', '!lash_done', 'carrying']),
+        T(['You have enough strips already. Go and tie the guns together.'], ['babur_met', '!lash_done', 'carrying']),
         T(['Leather and iron. Not pretty, but it will hold.'], ['lash_done']),
         T(['The Tiger will want something from me soon. He always does.']),
     ]),
@@ -374,9 +374,9 @@ ISFAHAN_PEOPLE = {
            'East from here lies India, where the Mughals rule.']),
     ]),
     'weaver': NPC('Silk Weaver', 'c15_weaver', [
-        T(['Silk for the carpet master? Take this bale across the square to his workshop.'],
+        T(['Silk for the carpet master? Take these bales across the square to his workshop.'],
           ['abbas_met', '!silk_done', '!carrying'], True, {'mod': 'carry:silk'}),
-        T(['Deliver the bale you have first. My hands are busy enough.'], ['abbas_met', '!silk_done', 'carrying']),
+        T(['You have the bales already. My hands are busy enough.'], ['abbas_met', '!silk_done', 'carrying']),
         T(['That is all the silk he needs. Go see the carpet master.'], ['silk_done']),
         T(['The shah\'s workshops weave silk all day. Some of it sails as far as Europe.']),
     ]),
@@ -499,9 +499,9 @@ MUGHAL_PEOPLE = {
         T(['The emperor loves his ices, his dancers, his gardens and his polo.']),
     ]),
     'iceman': NPC('Ice Runner', 'c15_iceman', [
-        T(['Scented, sweetened ices, all the way from the mountains. Take one and run, it melts fast in this heat!'],
+        T(['Scented, sweetened ices, all the way from the mountains. Take the pots and run, they melt fast in this heat!'],
           ['ice_start', '!ice_done', '!carrying'], True, {'mod': 'carry:ice'}),
-        T(['You still have an ice. Run it to the pavilion, quick!'], ['ice_start', '!ice_done', 'carrying']),
+        T(['You still have the ices. Run them to the pavilion, quick!'], ['ice_start', '!ice_done', 'carrying']),
         T(['Mountains to the plains, every day. My legs know the way by heart.']),
     ]),
     'host': NPC('Court Lady', 'c15_host', [

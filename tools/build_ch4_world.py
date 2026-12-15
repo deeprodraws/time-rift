@@ -423,7 +423,7 @@ COUNTRY_PEOPLE = {
         T(['The new emperor says land that nobody farms belongs, tax-free, to whoever clears it. My cousin is clearing three fields.']),
     ]),
     'elder': NPC('Village Elder', 'c4_elder', [
-        T(['Rice! You carried it all this way? Into the granary it goes.'], ['carrying'], True, {'add': {'rice': 1}, 'mod': 'drop'}),
+        T(['Rice! You carried it all this way? Into the granary it goes.'], ['carrying'], True, {'mod': 'deliver'}),
         T(['Three sacks! This village will see the spring.', 'Take this strange glowing thing. It fell into the granary. We cannot eat it.'], ['rice>=3', '!rice_done'], True,
           {'set': ['rice_done'], 'shards': 1, 'note': 'By the 1350s Yuan decline was plain: banditry, piracy, famine and local uprisings, while corrupt officials and rising taxes and forced labor squeezed the peasants.'}),
         T(['We need three sacks from the storehouse to the north-east. Watch the road. Bandits.'], ['zhu_met', '!rice_done']),
@@ -440,8 +440,8 @@ COUNTRY_PEOPLE = {
     ], hideIf='ming'),
     'storeclerk': NPC('Storehouse Clerk', 'c4_clerk', [
         T(['My master skims tax rice and stacks it here. Half of it was taken from that village.',
-           'I cannot hand it out myself. But if a sack walked off with you... one at a time, mind. Bandits watch the road.'], ['zhu_met', '!rice_done', '!carrying'], True, {'mod': 'carry:rice'}),
-        T(['You already have a sack. Off you go, quickly!'], ['carrying']),
+           'I cannot hand it out myself. But if three sacks walked off with you... all at once, mind. Bandits watch the road.'], ['zhu_met', '!rice_done', '!carrying'], True, {'mod': 'carry:rice'}),
+        T(['You already have the sacks. Off you go, quickly!'], ['carrying']),
         T(['Rice for the village? Speak to the young monk at the monastery first.'], ['!zhu_met']),
         T(['The master never noticed. He never counts what he stole.']),
     ], hideIf='ming'),
@@ -586,23 +586,23 @@ FORT_PEOPLE = {
            'Bring charcoal for the forge, if the steward asks. A forge without charcoal is just a sad table.']),
     ]),
     'serf': NPC('Serf', 'c4_serf', [
-        T(['Rice for the granary? Here, take a bale.'], ['stock_start', '!got_rice', '!carrying'], True, {'mod': 'carry:rice'}),
+        T(['Rice for the granary? Here, take a bale.'], ['stock_start', '!got_rice', '!hold_rice'], True, {'mod': 'carry:rice'}),
         T(['I am bound to this land. Serfs may not carry swords, and may not ride horses.', 'I may carry turnips. Watch out, turnips.']),
     ]),
     'burner': NPC('Charcoal Burner', 'c4_burner', [
-        T(['Charcoal for the forge. Mind your sleeves.'], ['stock_start', '!got_charcoal', '!carrying'], True, {'mod': 'carry:charcoal'}),
+        T(['Charcoal for the forge. Mind your sleeves.'], ['stock_start', '!got_charcoal', '!hold_charcoal'], True, {'mod': 'carry:charcoal'}),
         T(['Smoke in my eyes for thirty years. I see fine. Mostly.']),
     ]),
     'haycutter': NPC('Hay Cutter', 'c4_serf2', [
-        T(['Hay for the stables. The horses are picky, but they will eat it.'], ['stock_start', '!got_hay', '!carrying'], True, {'mod': 'carry:hay'}),
+        T(['Hay for the stables. The horses are picky, but they will eat it.'], ['stock_start', '!got_hay', '!hold_hay'], True, {'mod': 'carry:hay'}),
         T(['The samurai ride, we cut hay. That is the order of things.']),
     ]),
     'fletcher': NPC('Fletcher', 'c4_fletcher', [
-        T(['A bundle of arrows for the armory. Do not test them on the way.'], ['stock_start', '!got_arrows', '!carrying'], True, {'mod': 'carry:arrows'}),
+        T(['A bundle of arrows for the armory. Do not test them on the way.'], ['stock_start', '!got_arrows', '!hold_arrows'], True, {'mod': 'carry:arrows'}),
         T(['The longbow is still useful, whatever the young ones think.']),
     ]),
     'roper': NPC('Rope Maker', 'c4_roper', [
-        T(['Rope for the well bucket. Strong enough to hold a samurai. Or a bucket.'], ['stock_start', '!got_rope', '!carrying'], True, {'mod': 'carry:rope'}),
+        T(['Rope for the well bucket. Strong enough to hold a samurai. Or a bucket.'], ['stock_start', '!got_rope', '!hold_rope'], True, {'mod': 'carry:rope'}),
         T(['Rope holds the whole world together. And the well bucket.']),
     ]),
     'pilgrim1': NPC('Pilgrim', 'c4_pilgrim', [
@@ -1031,7 +1031,7 @@ def player_text():
 def check():
     errs = []
     flags_set, flags_used = {'never', 'carrying', 'torch', 'stars_won', 'wrestle_won', 'shout_won', 'ponies_herded', 'mongols_tired'}, set()
-    flags_set |= {f'got_{k}' for k in ('rice', 'charcoal', 'hay', 'arrows', 'rope')} | {'stocked'}
+    flags_set |= {f'{p}_{k}' for p in ('got', 'hold') for k in ('rice', 'charcoal', 'hay', 'arrows', 'rope')} | {'stocked', 'rice'}
 
     def note_do(do):
         for f in (do or {}).get('set', []): flags_set.add(f)

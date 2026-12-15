@@ -360,7 +360,7 @@ const GAMES = {
     const { S, spec } = E;
     const chains = shuffle(spec.chains.slice()).slice(0, spec.rounds || Math.min(2, spec.chains.length));
     let ci = -1, nextStep = 0, cards = [], slots = [], timeLeft = 0, total = 0, busy = false;
-    const title = E.t(MID, 80, '', 12, C.gold, { ox: 0.5, wrap: 380, align: 'center' });
+    const title = E.t(MID, 72, '', 12, C.gold, { ox: 0.5, wrap: 380, align: 'center' });
     const clockBack = E.add(S.add.rectangle(L + 40, 210, R - L - 80, 3, 0x2a2440).setOrigin(0));
     const clock = E.add(S.add.rectangle(L + 40, 210, R - L - 80, 3, 0x7ad65a).setOrigin(0));
     let layer = null;
@@ -453,8 +453,8 @@ const GAMES = {
       if (set.length < 2) { E.win(); return; }
       done = 0; sel = null; lefts = []; rights = [];
       const rowH = Math.min(22, 110 / set.length);
-      layer.add(txt(S, L + 80, 78, spec.left || '', { ox: 0.5, size: 12, color: C.soft }));
-      layer.add(txt(S, R - 80, 78, spec.right || '', { ox: 0.5, size: 12, color: C.soft }));
+      layer.add(txt(S, L + 80, 72, spec.left || '', { ox: 0.5, size: 12, color: C.soft }));
+      layer.add(txt(S, R - 80, 72, spec.right || '', { ox: 0.5, size: 12, color: C.soft }));
       set.forEach((p, k) => {
         const y = 98 + k * (rowH + 2);
         const c = card(E, L + 80, y, 160, rowH, `${k + 1}. ${p.a}`);

@@ -304,120 +304,50 @@
  "cutscenes": {
   "intro": [
    {
-    "bg": "sea",
-    "time": "dawn",
+    "anim": "ch16/voyage",
     "title": "1450 - 1750",
     "sub": "Asian transitions in an age of global change",
-    "cam": {
-     "from": [
-      140,
-      100,
-      1.2
-     ],
-     "to": [
-      320,
-      100,
-      1.2
-     ],
-     "dur": 10000
-    },
-    "actors": [
-     {
-      "sprite": "c16_dagama",
-      "x": 220,
-      "id": "gama"
-     },
-     {
-      "sprite": "c16_pilot",
-      "x": 270,
-      "id": "pilot",
-      "flip": true
-     }
-    ],
     "lines": [
      {
       "text": "Nearly five months at sea. Four small ships round the Cape of Good Hope and sail into the Indian Ocean."
-     },
+     }
+    ]
+   },
+   {
+    "anim": "ch16/deck",
+    "cut": "wipe",
+    "lines": [
      {
       "text": "A pilot from Malindi guides them across the Arabian Sea. Ahead lies India, and the riches of Asia."
      }
     ]
    },
    {
-    "bg": "city",
-    "time": "day",
+    "anim": "ch16/market",
+    "cut": "wipe",
     "title": "Calicut",
     "sub": "India's Malabar Coast, 1498",
-    "cut": "wipe",
-    "cam": {
-     "from": [
-      240,
-      110,
-      1.3
-     ],
-     "to": [
-      240,
-      100,
-      1.1
-     ],
-     "dur": 8000
-    },
-    "actors": [
-     {
-      "sprite": "c16_dagama",
-      "x": 220,
-      "id": "gama"
-     },
-     {
-      "sprite": "c16_headman",
-      "x": 280,
-      "id": "head",
-      "flip": true
-     }
-    ],
     "lines": [
      {
       "text": "The great market is full of spices, cloth and silk. But nobody wants what the Portuguese brought."
-     },
+     }
+    ]
+   },
+   {
+    "anim": "ch16/rift",
+    "cut": "flash",
+    "lines": [
      {
-      "text": "And as the sails come down, a rift tears open over the harbor. The heroes land on the beach.",
-      "do": [
-       {
-        "at": 0,
-        "do": "flash",
-        "color": 13220095
-       }
-      ]
+      "text": "And as the sails come down, a rift tears open over the harbor. The heroes land on the beach."
      }
     ]
    }
   ],
   "outro": [
    {
-    "bg": "sea",
-    "time": "dusk",
+    "anim": "ch16/harbor",
     "title": "The world shrinks",
     "sub": "Ships, silver and closed doors",
-    "cam": {
-     "from": [
-      240,
-      110,
-      1.3
-     ],
-     "to": [
-      240,
-      104,
-      1.0
-     ],
-     "dur": 9000
-    },
-    "actors": [
-     {
-      "sprite": "c16_magistrate",
-      "x": 240,
-      "id": "mag"
-     }
-    ],
     "lines": [
      {
       "text": "The Europeans won the seas, but on land the great Asian states kept them in their place."
@@ -428,73 +358,8 @@
     ]
    },
    {
-    "bg": "sea",
-    "time": "night",
-    "weather": "stars",
-    "cam": {
-     "from": [
-      240,
-      100,
-      1.1
-     ],
-     "to": [
-      240,
-      90,
-      1.25
-     ],
-     "dur": 4000
-    },
-    "props": [
-     {
-      "kind": "rift",
-      "x": 240,
-      "id": "rift",
-      "y": 82,
-      "open": true
-     }
-    ],
-    "actors": [
-     {
-      "sprite": "hero_knight",
-      "x": 150,
-      "hidden": false
-     },
-     {
-      "sprite": "hero_archer",
-      "x": 210,
-      "hidden": false
-     },
-     {
-      "sprite": "hero_mage",
-      "x": 270,
-      "hidden": false,
-      "flip": true
-     },
-     {
-      "sprite": "hero_healer",
-      "x": 330,
-      "hidden": false,
-      "flip": true
-     }
-    ],
-    "beats": [
-     {
-      "at": 900,
-      "do": "hop",
-      "who": "hero*"
-     },
-     {
-      "at": 1300,
-      "do": "rift",
-      "prop": "rift",
-      "close": true
-     },
-     {
-      "at": 2400,
-      "do": "flash",
-      "color": 13220095
-     }
-    ],
+    "anim": "ch16/seal",
+    "cut": "fade",
     "lines": [
      {
       "text": "The rift closes over Nagasaki Bay. The ships sail on without you."
@@ -1421,7 +1286,7 @@
        "talk": [
         {
          "lines": [
-          "For the factory? Here, take a crate. Mind your back."
+          "For the factory? Here, load up the crates. Mind your back."
          ],
          "if": [
           "cap_met",
@@ -1435,7 +1300,7 @@
         },
         {
          "lines": [
-          "Your hands are full. Take that one in first."
+          "Your hands are full. Take those crates in."
          ],
          "if": [
           "cap_met",
@@ -1917,7 +1782,7 @@
        "talk": [
         {
          "lines": [
-          "Clocks for the foreigner? Take one. Quickly, before someone sees."
+          "Clocks for the foreigner? Take them. Quickly, before someone sees."
          ],
          "if": [
           "ricci_met",
@@ -1931,7 +1796,7 @@
         },
         {
          "lines": [
-          "You already have one. Go on."
+          "You already have them. Go on."
          ],
          "if": [
           "ricci_met",

@@ -360,42 +360,9 @@
  "cutscenes": {
   "intro": [
    {
-    "bg": "plain",
-    "time": "dawn",
-    "weather": "rain",
+    "anim": "ch19/hill",
     "title": "1867",
     "sub": "The Hill of Bells, Mexico",
-    "cam": {
-     "from": [
-      150,
-      104,
-      1.25
-     ],
-     "to": [
-      300,
-      100,
-      1.15
-     ],
-     "dur": 10000
-    },
-    "actors": [
-     {
-      "sprite": "c19_guard",
-      "x": 190,
-      "id": "g1"
-     },
-     {
-      "sprite": "c19_maximilian",
-      "x": 250,
-      "id": "max"
-     },
-     {
-      "sprite": "c19_guard",
-      "x": 310,
-      "id": "g2",
-      "flip": true
-     }
-    ],
     "lines": [
      {
       "text": "A rainy morning in 1867. On a hill outside Queretaro, an Austrian archduke who was made emperor of Mexico stands under guard."
@@ -406,37 +373,10 @@
     ]
    },
    {
-    "bg": "ocean",
-    "time": "dusk",
+    "anim": "ch19/winds",
     "title": "Winds of change",
     "sub": "The Atlantic world",
     "cut": "wipe",
-    "cam": {
-     "from": [
-      300,
-      100,
-      1.2
-     ],
-     "to": [
-      180,
-      100,
-      1.2
-     ],
-     "dur": 9000
-    },
-    "actors": [
-     {
-      "sprite": "c19_sailor",
-      "x": 220,
-      "id": "sailor"
-     },
-     {
-      "sprite": "c19_student",
-      "x": 270,
-      "id": "student",
-      "flip": true
-     }
-    ],
     "lines": [
      {
       "text": "Colonies in North America break free. France has its revolution. On St. Domingue the slaves rise up, and in 1804 Haiti is born."
@@ -447,91 +387,25 @@
     ]
    },
    {
-    "bg": "plain",
-    "time": "day",
+    "anim": "ch19/dolores",
     "title": "Mexico",
     "sub": "1810",
     "cut": "wipe",
-    "cam": {
-     "from": [
-      240,
-      110,
-      1.3
-     ],
-     "to": [
-      240,
-      100,
-      1.1
-     ],
-     "dur": 8000
-    },
-    "actors": [
-     {
-      "sprite": "c19_farmer",
-      "x": 170,
-      "id": "f1"
-     },
-     {
-      "sprite": "c19_hidalgo",
-      "x": 235,
-      "id": "hid"
-     },
-     {
-      "sprite": "c19_creole",
-      "x": 300,
-      "id": "cre",
-      "flip": true
-     }
-    ],
     "lines": [
      {
       "text": "In Mexico a priest, Father Miguel de Hidalgo, calls on the American Indians and mestizos to rise against Spain."
      },
      {
-      "text": "And over his church a rift tears open. The heroes tumble out into the plaza.",
-      "do": [
-       {
-        "at": 0,
-        "do": "flash",
-        "color": 13220095
-       }
-      ]
+      "text": "And over his church a rift tears open. The heroes tumble out into the plaza."
      }
     ]
    }
   ],
   "outro": [
    {
-    "bg": "harbor",
-    "time": "dusk",
+    "anim": "ch19/docks",
     "title": "Nations, not colonies",
     "sub": "Latin America by 1920",
-    "cam": {
-     "from": [
-      240,
-      110,
-      1.3
-     ],
-     "to": [
-      240,
-      104,
-      1.0
-     ],
-     "dur": 9000
-    },
-    "actors": [
-     {
-      "sprite": "c19_engineer",
-      "x": 200,
-      "id": "eng"
-     },
-     {
-      "sprite": "c19_reader",
-      "x": 280,
-      "id": "reader",
-      "flip": true
-     }
-    ],
     "lines": [
      {
       "text": "In one century the colonies of Spain and Portugal became independent nations, while empires grew everywhere else."
@@ -542,73 +416,7 @@
     ]
    },
    {
-    "bg": "ocean",
-    "time": "night",
-    "weather": "stars",
-    "cam": {
-     "from": [
-      240,
-      100,
-      1.1
-     ],
-     "to": [
-      240,
-      90,
-      1.25
-     ],
-     "dur": 4000
-    },
-    "props": [
-     {
-      "kind": "rift",
-      "x": 240,
-      "id": "rift",
-      "y": 82,
-      "open": true
-     }
-    ],
-    "actors": [
-     {
-      "sprite": "hero_knight",
-      "x": 150,
-      "hidden": false
-     },
-     {
-      "sprite": "hero_archer",
-      "x": 210,
-      "hidden": false
-     },
-     {
-      "sprite": "hero_mage",
-      "x": 270,
-      "hidden": false,
-      "flip": true
-     },
-     {
-      "sprite": "hero_healer",
-      "x": 330,
-      "hidden": false,
-      "flip": true
-     }
-    ],
-    "beats": [
-     {
-      "at": 900,
-      "do": "hop",
-      "who": "hero*"
-     },
-     {
-      "at": 1300,
-      "do": "rift",
-      "prop": "rift",
-      "close": true
-     },
-     {
-      "at": 2400,
-      "do": "flash",
-      "color": 13220095
-     }
-    ],
+    "anim": "ch19/canal",
     "lines": [
      {
       "text": "The rift closes over the canal. The ships pass through without you."
@@ -1547,7 +1355,7 @@
        "talk": [
         {
          "lines": [
-          "For the mules? Here is a pack. It is a long way up, so breathe slowly."
+          "For the mules? Here are the packs. It is a long way up, so breathe slowly."
          ],
          "if": [
           "la_sm_met",
@@ -1561,7 +1369,7 @@
         },
         {
          "lines": [
-          "One pack at a time. The mules are over to the east."
+          "You have the packs. The mules are over to the east."
          ],
          "if": [
           "la_sm_met",
@@ -2065,7 +1873,7 @@
        "talk": [
         {
          "lines": [
-          "A plea for mercy, with a royal seal. Take it to the president's desk. Gently, please."
+          "Pleas for mercy, with royal seals. Take them to the president's desk. Gently, please."
          ],
          "if": [
           "la_jua_met",
@@ -2079,7 +1887,7 @@
         },
         {
          "lines": [
-          "You already hold one. The desk is beside his office."
+          "You already hold them. The desk is beside his office."
          ],
          "if": [
           "la_jua_met",
@@ -2569,7 +2377,7 @@
        "talk": [
         {
          "lines": [
-          "Best beef on the pampas. Take a crate to the steamer, and do not drop it."
+          "Best beef on the pampas. Take the crates to the steamer, and do not drop them."
          ],
          "if": [
           "la_port_met",
@@ -2583,7 +2391,7 @@
         },
         {
          "lines": [
-          "One at a time. The pier is in the middle of the quay."
+          "You have the crates. The pier is in the middle of the quay."
          ],
          "if": [
           "la_port_met",
@@ -3182,7 +2990,7 @@
        "talk": [
         {
          "lines": [
-          "Coffee for the wharf? Take a sack. The path runs down past the drying yard."
+          "Coffee for the wharf? Take the sacks. The path runs down past the drying yard."
          ],
          "if": [
           "la_ped_met",
@@ -3196,7 +3004,7 @@
         },
         {
          "lines": [
-          "Carry that one first. The wharf is straight down the path."
+          "Carry those first. The wharf is straight down the path."
          ],
          "if": [
           "la_ped_met",

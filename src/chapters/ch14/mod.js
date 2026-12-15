@@ -13,6 +13,7 @@
 // launch.js imports this file (world.module) and calls boot. WorldScene calls
 // create, enterArea, update and act (an "act" is {mod: "..."} in the data).
 
+import { skipButton } from '../../core/testmode.js';
 import { paintArt } from './art.js';
 import { TILE } from '../../core/tiles.js';
 import { txt, burst, floatText, button } from '../../core/ui.js';
@@ -314,6 +315,7 @@ function minigame(S, kind) {
   const owner = { domes: 'architect', beards: 'peter', sort: 'philosopher' }[kind];
   const title = { domes: 'Raise the onion domes', beards: 'The tsar\'s barber', sort: 'Image or rule?' }[kind];
   const root = S.panel(title);
+  skipButton(S, root, () => finish(true));
   const g = { kind, root, t: 0, over: false, keys: [] };
   st.game = g;
 
@@ -612,7 +614,10 @@ const GOALS = {
   'heard>=3': ['moscow', f => HEARD.filter(([, fl]) => !f[fl]).map(([id]) => id)],
   moscow_done: ['moscow', 'ivan3'],
   ivan4_met: ['steppe', 'ivan4'],
-  'freed>=3': ['steppe', f => RUNAWAYS.some(k => f['follow_' + k] && !f['freed_' + k]) ? 'station' : RUNAWAYS.filter(k => !f['follow_' + k])],
+  'freed>=3': ['steppe', f => {
+    const left = RUNAWAYS.filter(k => !f['follow_' + k] && !f['freed_' + k]);
+    return left.length ? left : 'station';
+  }],
   horse: ['steppe', 'ataman'],
   oath: ['steppe', 'khan'],
   steppe_done: ['steppe', 'ivan4'],

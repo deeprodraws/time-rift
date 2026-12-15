@@ -366,7 +366,7 @@ KILWA_PEOPLE = {
     'officer': NPC('Officer of the Chinese Fleet', 'c7_chinese', [
         T(['You there! Our fleet sailed straight from China, by order of the emperor. It is 1417.',
            'We are here to load ivory, gold and rare woods. But the monsoon wind is about to turn, and then we are stuck for months.',
-           'Help us load! Carry goods from the piles on the beach to the pier. Hurry!'], ['!loaded_ok'], True,
+           'Help us load! Grab goods from all three piles on the beach, then run them to the pier. Hurry!'], ['!loaded_ok'], True,
           {'set': ['kilwa_met', 'load_start'], 'mod': 'load'}),
         T(['Every last tusk aboard, and the wind still with us. Take this, from the emperor\'s stores.'], ['loaded_ok', '!loaded'], True,
           {'set': ['loaded'], 'shards': 1, 'note': 'Large state-sponsored Chinese fleets stopped on the East African coast in 1417 and 1431 to load ivory, gold and rare woods. After 1431 China stopped, and Chinese goods came in Arab or Indian ships.'}),

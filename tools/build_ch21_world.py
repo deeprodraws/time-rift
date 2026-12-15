@@ -263,7 +263,7 @@ VILLAGE_PEOPLE = {
     ]),
     'woman': NPC("Peasant Woman", 'c21_woman', [
         T(["For the payment? Here. It is heavy. Everything is heavy."], ['elder_met', '!sacks_done', '!carrying'], True, {'mod': 'carry:sack'}),
-        T(["One sack at a time. You are not an ox."], ['elder_met', '!sacks_done', 'carrying']),
+        T(["You have them all. You are nearly an ox."], ['elder_met', '!sacks_done', 'carrying']),
         T(["More babies in the village every year. We grow more potatoes now, and they fill many bellies.",
            "More mouths, the same small plots. You can guess the rest."],
           ['!woman_met'], True, {'set': ['woman_met'], 'note': "Russia's population grew quickly, helped by wider use of the potato. With more people on small plots, rural unrest grew after 1861."}),
@@ -371,8 +371,8 @@ PETERSBURG_PEOPLE = {
         T(["Three loads of coal, from the heaver to my engine."]),
     ]),
     'heaver': NPC("Coal Heaver", 'c21_heaver', [
-        T(["Coal for the engine? Take a load. Mind your clean clothes."], ['engineer_met', '!coal_done', '!carrying'], True, {'mod': 'carry:coal'}),
-        T(["You have a load already. Off you go."], ['engineer_met', '!coal_done', 'carrying']),
+        T(["Coal for the engine? Take the lot. Mind your clean clothes."], ['engineer_met', '!coal_done', '!carrying'], True, {'mod': 'carry:coal'}),
+        T(["You have your coal already. Off you go."], ['engineer_met', '!coal_done', 'carrying']),
         T(["I came from the village to find work. So many of us did.",
            "The factories are huge and the conditions are harsh. And we have no legal way to push back."],
           ['!heaver_met'], True, {'set': ['heaver_met'], 'note': 'A new industrial working class grew quickly in Russian cities, drawn from the troubled countryside. Unions and strikes were illegal, and workers became radical.'}),
@@ -620,8 +620,8 @@ TOKYO_PEOPLE = {
         T(["Three bales of silk, from the mill girl to the steamer at the pier."]),
     ]),
     'silkgirl': NPC("Silk Mill Girl", 'c21_silkgirl', [
-        T(["Silk for the steamer? Take a bale. Careful with it, please."], ['minister_met', '!silk_done', '!carrying'], True, {'mod': 'carry:silk'}),
-        T(["One bale at a time, please."], ['minister_met', '!silk_done', 'carrying']),
+        T(["Silk for the steamer? Take the bales. Careful with them, please."], ['minister_met', '!silk_done', '!carrying'], True, {'mod': 'carry:silk'}),
+        T(["You have the bales already. Please go."], ['minister_met', '!silk_done', 'carrying']),
         T(["My family farms. They sold me into service at the silk works. The pay is very low.",
            "Most of our silk goes to buyers in the West."],
           ['!silkgirl_met'], True, {'set': ['silkgirl_met'], 'note': "Japan's silk was made largely by poorly paid women working at home or in sweatshops. Some were sold into service by farm families. Protests were firmly repressed."}),
@@ -881,49 +881,31 @@ CAUSE = [
 # Cutscenes
 # ==========================================================================
 
-A = lambda sprite, x, **k: dict({'sprite': sprite, 'x': x}, **k)
-PR = lambda kind, x, **k: dict({'kind': kind, 'x': x}, **k)
-B = lambda at, do, **k: dict({'at': at, 'do': do}, **k)
-HEROES = [A('hero_knight', 150, hidden=True), A('hero_archer', 210, hidden=True),
-          A('hero_mage', 270, hidden=True, flip=True), A('hero_healer', 330, hidden=True, flip=True)]
-
+# every shot is painted in src/cutscenes/ch21.js
 CUTSCENES = {
     'intro': [
-        {'bg': 'plain', 'time': 'smoke', 'title': 'The Crimea', 'sub': '1854 - 1856',
-         'cam': {'from': [150, 104, 1.25], 'to': [300, 100, 1.2], 'dur': 10000},
-         'actors': [A('c21_colonel', 210, id='col'), A('c21_gunner', 262, id='gun', flip=True)],
+        {'anim': 'ch21/crimea', 'title': 'The Crimea', 'sub': '1854 - 1856',
          'lines': [
              {'text': 'By the Black Sea, Russia fights Britain and France. It is fighting in its own backyard, and it is losing.'},
              {'text': 'The West has the ships and the guns that industry makes. Russia still runs on the labor of serfs.'}]},
-        {'bg': 'ocean', 'time': 'day', 'title': 'Edo Bay', 'sub': 'Japan, 1853', 'cut': 'wipe',
-         'cam': {'from': [300, 104, 1.2], 'to': [200, 100, 1.2], 'dur': 9000},
-         'props': [PR('ship', 330, id='ship')],
-         'actors': [A('c21_official', 150, id='off'), A('c21_samurai', 110, id='sam')],
+        {'anim': 'ch21/edobay', 'title': 'Edo Bay', 'sub': 'Japan, 1853', 'cut': 'wipe',
          'lines': [
              {'text': 'On the far side of Asia, American warships sail into Edo Bay. Japan has kept the world out for a very long time.'},
              {'text': 'Their commodore wants trade, and he threatens to open fire if he does not get it.'}]},
-        {'bg': 'kamakura', 'time': 'dusk', 'title': '1750 - 1914', 'sub': 'Russia and Japan: industry outside the West', 'cut': 'wipe',
-         'cam': {'from': [240, 110, 1.3], 'to': [240, 100, 1.1], 'dur': 8000},
-         'actors': [A('c21_fukuzawa', 240, id='fuku')],
+        {'anim': 'ch21/crossroads', 'title': '1750 - 1914', 'sub': 'Russia and Japan: industry outside the West', 'cut': 'wipe',
          'lines': [
              {'text': "A tsar's empire and a shogun's islands. Both must change fast, or be pushed around by the West."},
-             {'text': 'How will each one do it? A rift tears open, and the heroes fall toward the sound of cannon.',
-              'do': [B(0, 'flash', color=0xc9b8ff)]}]},
+             {'text': 'How will each one do it? A rift tears open, and the heroes fall toward the sound of cannon.'}]},
     ],
     'outro': [
-        {'bg': 'ocean', 'time': 'dusk', 'title': '1904 - 1905', 'sub': 'The Russo-Japanese War',
-         'cam': {'from': [240, 110, 1.3], 'to': [240, 104, 1.0], 'dur': 9000},
-         'props': [PR('ship', 320, id='ship')],
-         'actors': [A('c21_jofficer', 190, id='off')],
+        {'anim': 'ch21/war', 'title': '1904 - 1905', 'sub': 'The Russo-Japanese War',
          'lines': [
              {'text': 'The two late industrializers collide. Against almost all expectations, Japan beats Russia, and Russia slides into revolution.'},
              {'text': "By 1914 one thing is plain. The West's monopoly on industry is coming to an end."}]},
-        {'bg': 'seanight', 'time': 'night', 'weather': 'stars',
-         'cam': {'from': [240, 100, 1.1], 'to': [240, 90, 1.25], 'dur': 4000},
-         'props': [PR('rift', 240, id='rift', y=82, open=True)],
-         'actors': [dict(h, hidden=False) for h in HEROES],
-         'beats': [B(900, 'hop', who='hero*'), B(1300, 'rift', prop='rift', close=True), B(2400, 'flash', color=0xc9b8ff)],
-         'lines': [{'text': 'The rift closes over the Tokyo docks. The steamers sail on without you.'}]}],
+        {'anim': 'ch21/docks',
+         'lines': [
+             {'text': 'The rift closes over the Tokyo docks. The steamers sail on without you.'}]},
+    ],
 }
 
 CHAPTER = {
@@ -952,8 +934,6 @@ INDEX_ENTRY = {'id': CHAPTER['id'], 'title': CHAPTER['title'], 'subtitle': "Tsar
 # ==========================================================================
 
 BANNED = re.compile('[;—–]')
-BACKDROPS = {'court', 'estate', 'battle', 'kamakura', 'sea', 'storm', 'city', 'plain', 'garden', 'walls', 'hall', 'camp', 'shelter',
-             'steppe', 'china', 'castle', 'harbor', 'ocean', 'seanight', 'savanna', 'desert', 'lake', 'aztec', 'andes', 'rift'}
 MUSIC = {'steppe', 'eastasia', 'europe', 'africa', 'americas', 'ocean', 'bazaar', 'caravan', 'world'}
 CORE_SPRITES = {'hero_knight', 'hero_archer', 'hero_mage', 'hero_healer', 'gull', 'pigeon'}
 GAMES = ['war', 'tsar', 'who', 'ships', 'meiji', 'compare', 'rail', 'reel']
@@ -1065,8 +1045,9 @@ def check():
     # cutscenes, music, the boss
     for name, shots in CUTSCENES.items():
         for s in shots:
-            if s['bg'] not in BACKDROPS: errs.append(f'{name}: unknown backdrop {s["bg"]}')
-            for a in s.get('actors', []): sprites_used.add(a['sprite'])
+            shot = s['anim'].split('/')[1]
+            if not re.search(r'\b' + shot + r'\b', read('src/cutscenes/ch21.js').split('export default')[1]):
+                errs.append(f'{name}: no painter for {s["anim"]}')
             for l in s['lines']: line_ok(name, l['text'], 150)
     if CHAPTER['world']['music'] not in MUSIC: errs.append('unknown music key')
     sprites_used.add(CHAPTER['boss']['sprite']); sprites_used.update(CHAPTER['boss']['bullets'].values())

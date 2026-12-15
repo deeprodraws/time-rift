@@ -14,6 +14,7 @@
 // launch.js imports this file (world.module) and calls boot. WorldScene calls
 // create, enterArea, update and act (an "act" is {mod: "..."} in the data).
 
+import { skipButton } from '../../core/testmode.js';
 import { paintArt, panelArt } from './art.js';
 import { TILE } from '../../core/tiles.js';
 import { txt, burst, floatText, button } from '../../core/ui.js';
@@ -28,6 +29,17 @@ const ITEM_TEX = { cane: 'c8_cane', weeds: 'c8_weeds', mud: 'c8_mud', willow: 'c
 // Pictures that lie flat on the ground: they go under everything else.
 const FLAT = new Set(['c8_ropebridge', 'c8_socket', 'c8_plot', 'c8_metate', 'c8_loom', 'c8_canoe_moored', 'c8_fire']);
 const WATER = new Set(['~', 'v']);
+
+// One trip: you can gather every chinampa layer before going to the plot.
+// (f.carryItem alone covers a save made while carrying a single load.)
+const LAYERS = ['cane', 'weeds', 'mud', 'willow'];
+const held = f => LAYERS.filter(k => f['hold_' + k] || (f.carrying && f.carryItem === k));
+const SHORT = { cane: 'cane', weeds: 'lake weeds', mud: 'mud', willow: 'a willow sapling' };
+const listText = names => names.length < 2 ? names.join('') : names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
+function carryText(f) {
+  const have = held(f);
+  return 'Carrying ' + (have.length > 1 ? listText(have.map(k => SHORT[k])) : ITEM_NAMES[f.carryItem] || 'a load');
+}
 
 const tx = x => x * TILE + 8;
 const ty = y => y * TILE + 14;
@@ -106,9 +118,8 @@ function refresh(S) {
   for (const c of st.crops) c.img.setTexture(f.harvest_won ? 'c8_corn_ripe' : 'c8_corn');
 
   if (st.canoe) setHud(S, `Tribute mantles: ${Math.min(3, f.mantles || 0)}/3`);
-  else if (f.carrying) setHud(S, 'Carrying ' + (ITEM_NAMES[f.carryItem] || 'a load'));
+  else if (f.carrying) setHud(S, carryText(f));
   else setHud(S, '');
-  S.speedMul = f.carrying && f.carryItem !== 'quipu' ? 0.85 : 1;
   if (st.carryImg) st.carryImg.setVisible(!!f.carrying).setTexture(ITEM_TEX[f.carryItem] || 'c8_cane');
   if (st.canoeImg) st.canoeImg.setTexture('c8_canoe' + (Math.min(3, f.mantles || 0) || ''));
   if (st.roof) st.roof.setVisible(!!f.columns_done);
@@ -187,7 +198,9 @@ export function act(S, str) {
   const st = S.c8, f = flags(S);
   const [what, arg] = str.split(':');
   if (what === 'carry') {
+    const items = held(f).concat(arg);   // keep what is already in your arms
     f.carrying = 1; f.carryItem = arg; f.carryArea = st.id;
+    for (const k of items) f['hold_' + k] = 1;
     sfx.play('pickup');
     floatText(S, S.sx(S.px), S.sy(S.py - 34), 'Picked up ' + (ITEM_NAMES[arg] || arg), '#ffd75e');
   } else if (what === 'game') {
@@ -204,6 +217,7 @@ export function act(S, str) {
 function dropLoad(S) {
   const f = flags(S);
   delete f.carrying; delete f.carryItem; delete f.carryArea;
+  for (const k of LAYERS) delete f['hold_' + k];
   if (S.c8.carryImg) S.c8.carryImg.setVisible(false);
   S.speedMul = 1;
 }
@@ -331,13 +345,19 @@ function canoeTick(S, dt) {
 function plotTick(S) {
   const st = S.c8, f = flags(S), p = st.c.plot;
   if (dist({ x: S.px, y: S.py }, at(p.at)) > 34) return;
-  const i = p.stages.indexOf(f.carryItem);
-  if (i < 0 || i !== plotStage(f)) return;
-  dropLoad(S);
-  S.apply({ set: ['plot' + (i + 1)] });
-  burst(S, S.sx(tx(p.at[0] + 1)), S.sy(ty(p.at[1] + 1)), [0xc9a85a, 0x5a8a4a, 0x6b4a30, 0x4e8a4a][i], 14, 30);
-  const said = ['The cane frame is staked to the lake floor.', 'A layer of lake weeds goes in.', 'Mud from the canal bottom on top.', 'Willows at the corners, to hold it all. Done!'][i];
-  S.dialog.say([{ name: 'The chinampa', text: said }]);
+  // lay down, in order, every layer you hold that the plot is ready for
+  const first = plotStage(f), have = held(f);
+  let end = first;
+  while (end < p.stages.length && have.includes(p.stages[end])) end++;
+  if (end === first) return;
+  const used = p.stages.slice(first, end), rest = have.filter(k => !used.includes(k));
+  for (const k of used) delete f['hold_' + k];
+  if (rest.length) f.carryItem = rest[rest.length - 1];
+  else dropLoad(S);
+  S.apply({ set: used.map((k, j) => 'plot' + (first + j + 1)) });
+  burst(S, S.sx(tx(p.at[0] + 1)), S.sy(ty(p.at[1] + 1)), [0xc9a85a, 0x5a8a4a, 0x6b4a30, 0x4e8a4a][end - 1], 14, 30);
+  const said = ['The cane frame is staked to the lake floor.', 'A layer of lake weeds goes in.', 'Mud from the canal bottom on top.', 'Willows at the corners, to hold it all. Done!'];
+  S.dialog.say(said.slice(first, end).map(text => ({ name: 'The chinampa', text })));
 }
 
 // ---------------------------------------------------------------- the marsh: following the eagle
@@ -507,6 +527,7 @@ function minigame(S, kind) {
   const owner = { metate: 'mother', harvest: 'farmer', quipu: 'quipu' }[kind];
   const title = { metate: 'Grind the corn', harvest: 'Four harvests', quipu: 'Knot the census' }[kind];
   const root = S.panel(title);
+  skipButton(S, root, () => finish(true));
   const g = { kind, root, t: 0, over: false };
   st.game = g;
 
@@ -697,7 +718,10 @@ const GOALS = {
   humble: ['tenoch', 'courtier'],
   speaker_met: ['tenoch', 'speaker'],
   garden_met: ['gardens', 'farmer'],
-  plot4: ['gardens', f => f.carrying ? '@plot' : PLOT_GIVERS[plotStage(f)] || 'farmer'],
+  plot4: ['gardens', f => {
+    const left = PLOT_GIVERS.filter((who, i) => !f['plot' + (i + 1)] && !held(f).includes(LAYERS[i]));
+    return left.length ? left : f.carrying ? '@plot' : 'farmer';
+  }],
   garden_paid: ['gardens', 'farmer'],
   priest_met: ['tenoch', 'tlaloc'],
   marsh_met: ['marsh', 'mexica'],

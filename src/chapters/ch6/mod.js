@@ -14,6 +14,7 @@
 // launch.js imports this file (world.module) and calls boot. WorldScene calls
 // create, enterArea, update and act (an "act" is {mod: "..."} in the data).
 
+import { skipButton } from '../../core/testmode.js';
 import { paintArt } from './art.js';
 import { TILE } from '../../core/tiles.js';
 import { txt, burst, floatText, button } from '../../core/ui.js';
@@ -25,6 +26,20 @@ import { playLearn } from '../../minigames/learn.js';
 import { LEARN } from '../../minigames/learn/ch6.js';
 
 const ITEM_NAMES = { wool: 'a bale of wool', goods: "a crate of Godric's goods", alms: 'a purse of coins for the poor', fur: 'a fur for the tribute' };
+
+// One trip: one visit to the source loads everything still owed.
+const MANY = { wool: 'bales of wool', goods: "crates of Godric's goods", alms: 'purses of coins for the poor', fur: 'furs for the tribute' };
+// Furs come from three trappers, so those count the ones you have collected.
+function inArms(S) {
+  const f = S.state.flags;
+  if (f.carryItem === 'fur') return [1, 2, 3].filter(i => f['got_fur' + i]).length - (f.furs || 0);
+  const s = (S.c6.stations || []).find(x => x.item === f.carryItem);
+  return s ? s.g.max - (f[s.g.count] || 0) : 1;
+}
+function loadName(S) {
+  const item = S.state.flags.carryItem, n = inArms(S);
+  return n > 1 ? `${n} ${MANY[item]}` : ITEM_NAMES[item] || item || 'a load';
+}
 
 const tx = x => x * TILE + 8;
 const ty = y => y * TILE + 14;
@@ -83,8 +98,7 @@ function refresh(S) {
     const on = chaserOn(S);
     st.chaser.img.setVisible(on); st.chaser.sh.setVisible(on);
   }
-  setHud(S, f.carrying ? 'Carrying ' + (ITEM_NAMES[f.carryItem] || 'a load') : '');
-  S.speedMul = f.carrying ? 0.85 : 1;
+  setHud(S, f.carrying ? 'Carrying ' + loadName(S) : '');
   if (st.carryImg) st.carryImg.setVisible(!!f.carrying);
   pickGoal(S);
 }
@@ -156,7 +170,7 @@ export function act(S, str) {
     f.carrying = 1; f.carryItem = arg; f.carryArea = st.id;
     if (st.carryImg) st.carryImg.setTexture('c6_' + arg).setVisible(true);
     sfx.play('pickup');
-    floatText(S, S.sx(S.px), S.sy(S.py - 34), 'Picked up ' + (ITEM_NAMES[arg] || arg), '#ffd75e');
+    floatText(S, S.sx(S.px), S.sy(S.py - 34), 'Picked up ' + loadName(S), '#ffd75e');
   } else if (what === 'drop') {
     dropLoad(S);
     sfx.play('ok');
@@ -263,10 +277,13 @@ function stations(S) {
       }
       continue;
     }
+    // Places that each take one load get one. Anywhere else takes all you hold.
+    const n = s.once ? 1 : Math.max(1, Math.min(s.g.max - (f[s.g.count] || 0), inArms(S)));
     const set = [s.key];
-    if (s.g.done && (f[s.g.count] || 0) + 1 >= s.g.max) set.push(s.g.done);
-    S.apply({ set, add: { [s.g.count]: 1 } });
-    dropLoad(S);
+    if (s.g.done && (f[s.g.count] || 0) + n >= s.g.max) set.push(s.g.done);
+    if (s.once) st.toldFull = s.key;   // you are still standing here with the rest
+    S.apply({ set, add: { [s.g.count]: n } });
+    if (!s.once || f[s.g.count] >= s.g.max) dropLoad(S);
     S.refresh();
     sfx.play('pickup');
     burst(S, S.sx(s.x), S.sy(s.y - 10), 0xffd75e, 12, 26);
@@ -445,6 +462,7 @@ function minigame(S, key) {
   const st = S.c6, G = GAMES[key];
   if (!G) return;
   const root = S.panel(G.title);
+  skipButton(S, root, () => finish(true));
   dressPanel(S, root);
   const g = { key, root, t: 0, over: false };
   st.game = g;
@@ -592,7 +610,11 @@ const GOALS = {
   'tiles>=5': ['constantinople', 'pickup'],
   mosaic_done: ['constantinople', 'priest'],
   rus_met: ['rus', 'collector'],
-  'furs>=3': ['rus', f => !f.fur_start ? 'collector' : f.carrying ? 'station' : ['trapper1', 'trapper2', 'trapper3'].filter((t, i) => !f['got_fur' + (i + 1)])],
+  'furs>=3': ['rus', f => {
+    if (!f.fur_start) return 'collector';
+    const left = ['trapper1', 'trapper2', 'trapper3'].filter((t, i) => !f['got_fur' + (i + 1)]);
+    return left.length ? left : 'station';
+  }],
   rus_done: ['rus', 'prince'],
   amiens_met: ['france', 'mason'],
   buttress_done: ['france', 'mason'],

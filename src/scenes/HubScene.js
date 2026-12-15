@@ -18,7 +18,7 @@ import { dirOf, heroFrame, sheetFor, DIR_SOUTH } from '../core/heroanim.js';
 import { sfx } from '../core/sfx.js';
 import { clamp, rand, pick } from '../core/util.js';
 import { loadChapter } from '../data/chapters.js';
-import { startChapter } from '../core/launch.js';
+import { startChapter, HAS_ARENA } from '../core/launch.js';
 import { HUB_ROWS, PORTALS, SPAWN, SKY_PAD, portalBox, onIsland, paintHub, bakeLight, makeHubCritters } from '../core/hubart.js';
 
 const SPEED = 78;
@@ -361,12 +361,16 @@ export default class HubScene extends Phaser.Scene {
     try { chapter = await loadChapter(pt.meta); } catch (err) { status.setColor('#ff8a8a').setText('Chapter error: ' + err.message); }
     if (this.overlay !== root) return;   // closed while loading
     const bw = 200, bx = W / 2 - bw / 2;
-    const go = story => this.leave(pt, story);
+    const go = (story, review) => this.leave(pt, story, review);
+    const arena = HAS_ARENA.includes(pt.meta.id);
     if (chapter) {
       status.setText(pt.meta.subtitle || '');
       if (chapter.world) {
         root.add(button(this, bx, 96, bw, 24, 'PLAY STORY', () => go(true), { fill: 0x1f6b3a, hover: 0x2f8f52 }));
-        root.add(button(this, bx, 126, bw, 20, 'Boss fight only', () => go(false)));
+        if (arena) {
+          root.add(button(this, bx, 126, 96, 20, 'Boss only', () => go(false)));
+          root.add(button(this, bx + 104, 126, 96, 20, 'Review', () => go(false, true)));
+        } else root.add(button(this, bx, 126, bw, 20, 'Boss fight only', () => go(false)));
       } else {
         root.add(button(this, bx, 100, bw, 26, 'FIGHT THE BOSS', () => go(false), { fill: 0x7a1f2a, hover: 0xa02a38 }));
       }
@@ -375,7 +379,7 @@ export default class HubScene extends Phaser.Scene {
     root.add(button(this, bx, 182, bw, 18, 'Not yet', () => this.closeOverlay()));
   }
 
-  leave(pt, story) {
+  leave(pt, story, review) {
     if (this.leaving) return;
     this.closeOverlay();
     this.leaving = true;
@@ -385,7 +389,7 @@ export default class HubScene extends Phaser.Scene {
     cam.flash(300, c.r, c.g, c.b);
     cam.fadeOut(700, 10, 5, 25);
     cam.once('camerafadeoutcomplete', () => {
-      startChapter(this, pt.meta, this.cls, { story, hub: { cls: this.cls, from: pt.id } }).catch(err => {
+      startChapter(this, pt.meta, this.cls, { story, review, hub: { cls: this.cls, from: pt.id } }).catch(err => {
         this.leaving = false;
         cam.fadeIn(300, 0, 0, 0);
         this.dialog.say([{ name: 'The rift', text: 'It flickers and fails: ' + err.message }]);

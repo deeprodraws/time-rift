@@ -390,8 +390,8 @@ PLAGUE_PEOPLE = {
     ]),
     'cook': NPC('Sister at the Hearth', 'c9_sister2', [
         T(['Every bed has had its broth. Go and tell the sister by the beds.'], ['fed>=5']),
-        T(['Here, a bowl of broth. Carefully now. Take it to a bed that has not been fed yet.'], ['sister_met', '!carrying'], True, {'mod': 'carry:broth'}),
-        T(['You already have a bowl. Take it to a bed.'], ['carrying']),
+        T(['Here, a tray of broth bowls. Carefully now. Feed every bed that has not had one.'], ['sister_met', '!carrying'], True, {'mod': 'carry:broth'}),
+        T(['You already have the bowls. Take them to the beds.'], ['carrying']),
         T(['The broth is for the sick. Talk to the sister by the beds if you want to help.']),
     ]),
     'venette': NPC('Jean de Venette', 'c9_venette', [
@@ -665,15 +665,15 @@ HAWAII_PEOPLE = {
         T(['Our kingdoms fight one another often. But no one fights about my gardens.']),
     ]),
     'fisher': NPC('Fisher', 'c9_fisher', [
-        T(['The chief wants fish? Take this one. Fresh from the coast.'], ['chief_met', '!got_fish', '!carrying'], True, {'mod': 'carry:fish'}),
+        T(['The chief wants fish? Take this one. Fresh from the coast.'], ['chief_met', '!got_fish', '!hold_fish'], True, {'mod': 'carry:fish'}),
         T(['Our fishing villages run all along the coast. The sea gives us plenty.']),
     ]),
     'farmer': NPC('Farmer', 'c9_farmer', [
-        T(['Vegetables for the chief? Here. Grown on the slopes, halfway up the mountain.'], ['chief_met', '!got_crops', '!carrying'], True, {'mod': 'carry:crops'}),
+        T(['Vegetables for the chief? Here. Grown on the slopes, halfway up the mountain.'], ['chief_met', '!got_crops', '!hold_crops'], True, {'mod': 'carry:crops'}),
         T(['Coast below, gardens in the middle, hunting above. Every part of the mountain has a job.']),
     ]),
     'hunter': NPC('Highland Hunter', 'c9_hunter', [
-        T(['The chief wants game? Up here in the highlands we hunt. Take this.'], ['chief_met', '!got_game', '!carrying'], True, {'mod': 'carry:game'}),
+        T(['The chief wants game? Up here in the highlands we hunt. Take this.'], ['chief_met', '!got_game', '!hold_game'], True, {'mod': 'carry:game'}),
         T(['The highlands are cold and quiet. Good hunting, though.']),
     ]),
     'guard': NPC('Noble\'s Guard', 'c9_hguard', [
@@ -1031,7 +1031,7 @@ def player_text():
 
 def check():
     errs = []
-    flags_set, flags_used = {'never', 'carrying'} | {g + '_won' for g in GAMES}, set()
+    flags_set, flags_used = {'never', 'carrying', 'hold_fish', 'hold_crops', 'hold_game'} | {g + '_won' for g in GAMES}, set()
     for a in AREAS.values():
         c9 = a['c9']
         for st in c9.get('stations', []): flags_set.add('got_' + st['id'])

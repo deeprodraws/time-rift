@@ -1165,7 +1165,7 @@
        "talk": [
         {
          "lines": [
-          "A bale of fine wool. Off you go. Mind the greedy one, he grabs."
+          "The bales for the shops. Take them all. Mind the greedy one, he grabs."
          ],
          "if": [
           "warden_met",
@@ -2201,7 +2201,7 @@
         },
         {
          "lines": [
-          "Another load! Take it to either ship on the quay."
+          "Take the whole load to either ship on the quay."
          ],
          "if": [
           "godric_met",
@@ -3316,7 +3316,6 @@
          "if": [
           "fur_start",
           "furs<3",
-          "!carrying",
           "!got_fur1"
          ],
          "mark": true,
@@ -3350,7 +3349,6 @@
          "if": [
           "fur_start",
           "furs<3",
-          "!carrying",
           "!got_fur2"
          ],
          "mark": true,
@@ -3384,7 +3382,6 @@
          "if": [
           "fur_start",
           "furs<3",
-          "!carrying",
           "!got_fur3"
          ],
          "mark": true,

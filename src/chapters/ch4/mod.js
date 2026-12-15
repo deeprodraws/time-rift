@@ -13,6 +13,7 @@
 // launch.js imports this file (world.module) and calls boot. WorldScene calls
 // create, enterArea, update and act (an "act" is {mod: "..."} in the data).
 
+import { skipButton } from '../../core/testmode.js';
 import { paintArt } from './art.js';
 import { TILE } from '../../core/tiles.js';
 import { txt, burst, floatText, button } from '../../core/ui.js';
@@ -25,6 +26,22 @@ import { LEARN } from '../../minigames/learn/ch4.js';
 
 const RANKS = ['', 'Rank 1: Mongol guest', 'Rank 2: Muslim ally', 'Rank 3: northern Chinese', 'Rank 4: southern peoples'];
 const ITEM_NAMES = { rice: 'a sack of rice', charcoal: 'a basket of charcoal', hay: 'a bale of hay', arrows: 'a bundle of arrows', rope: 'a coil of rope' };
+
+// One trip: you can have every load in your arms at once. hold_<item> marks
+// each one. (f.carryItem alone covers a save made while carrying a single load.)
+const held = f => Object.keys(ITEM_NAMES).filter(k => f['hold_' + k] || (f.carrying && f.carryItem === k));
+const listText = names => names.length < 2 ? names.join('') : names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
+
+// What the HUD and float text say. The granary takes every sack still owed.
+function loadName(S, item) {
+  const c = S.c4.c;
+  const n = item === 'rice' && c && c.countOf ? c.countOf - (flags(S)[c.count] || 0) : 1;
+  return n > 1 ? `${n} sacks of rice` : ITEM_NAMES[item] || item;
+}
+function carryText(S) {
+  const items = held(flags(S));
+  return 'Carrying ' + (items.length > 1 ? listText(items) : loadName(S, items[0]));
+}
 
 const FIELD_SCENE = true;   // the river march plays in FieldScene.js
 
@@ -91,11 +108,10 @@ function refresh(S) {
     d.img.setTexture(alt ? d.opt.sprite : d.key);
   }
   const f = flags(S);
-  if (f.carrying) setHud(S, 'Carrying ' + (ITEM_NAMES[f.carryItem] || 'a load'));
+  if (f.carrying) setHud(S, carryText(S));
   else if (st.c.rank) setHud(S, 'Your papers: ' + RANKS[rank(S)]);
   else if (st.c.ponies && f[st.c.ponies.if] && !f[st.c.ponies.done]) setHud(S, `Ponies in the pen: ${st.ponies.filter(o => o.penned).length}/${st.c.ponies.n}`);
   else setHud(S, '');
-  S.speedMul = f.carrying ? 0.85 : 1;
   if (st.carryImg) st.carryImg.setVisible(!!f.carrying);
   dropMarks(S);
   pickGoal(S);
@@ -191,12 +207,18 @@ export function act(S, str) {
   const st = S.c4, f = flags(S);
   const [what, arg] = str.split(':');
   if (what === 'carry') {
+    const items = held(f).concat(arg);   // keep what is already in your arms
     f.carrying = 1; f.carryItem = arg; f.carryArea = st.id;
+    for (const k of items) f['hold_' + k] = 1;
     if (st.carryImg) st.carryImg.setTexture('c4_' + arg).setVisible(true);
     sfx.play('pickup');
-    floatText(S, S.sx(S.px), S.sy(S.py - 34), 'Picked up ' + (ITEM_NAMES[arg] || arg), '#ffd75e');
+    floatText(S, S.sx(S.px), S.sy(S.py - 34), 'Picked up ' + loadName(S, arg), '#ffd75e');
     dropMarks(S);
     pickGoal(S);
+  } else if (what === 'deliver') {   // every sack goes into the granary together
+    f[st.c.count] = st.c.countOf;
+    dropLoad(S);
+    sfx.play('ok');
   } else if (what === 'drop') {
     dropLoad(S);
     sfx.play('ok');
@@ -240,16 +262,27 @@ function toField(S) {
 function dropLoad(S) {
   const f = flags(S);
   delete f.carrying; delete f.carryItem; delete f.carryArea;
+  for (const k of Object.keys(ITEM_NAMES)) delete f['hold_' + k];
   if (S.c4.carryImg) S.c4.carryImg.setVisible(false);
   S.speedMul = 1;
   dropMarks(S);
 }
 
-// The ring and label over the place your load belongs, while you carry it.
+// Set one kind of load down. Anything else you hold stays with you.
+function setDown(S, item) {
+  const f = flags(S), rest = held(f).filter(k => k !== item);
+  delete f['hold_' + item];
+  if (!rest.length) { dropLoad(S); return; }
+  f.carryItem = rest[rest.length - 1];
+  if (S.c4.carryImg) S.c4.carryImg.setTexture('c4_' + f.carryItem);
+  dropMarks(S);
+}
+
+// The rings and labels over the places your loads belong, while you carry them.
 function dropMarks(S) {
   const st = S.c4, f = flags(S);
   for (const s of st.stations || []) {
-    const on = !!f.carrying && s.item === f.carryItem;
+    const on = held(f).includes(s.item);
     if (s.ring) s.ring.setVisible(on);
     if (s.label) s.label.setVisible(on);
   }
@@ -537,9 +570,11 @@ function toMing(S, now) {
 function stations(S) {
   const st = S.c4, f = flags(S);
   for (const s of st.stations) {
-    if (s.item !== f.carryItem || Math.hypot(s.x - S.px, s.y - S.py) > 24) continue;
-    S.apply({ set: s.flag === false ? [] : ['got_' + s.item], add: { [st.c.count]: 1 } });
-    dropLoad(S);
+    if (!held(f).includes(s.item) || Math.hypot(s.x - S.px, s.y - S.py) > 24) continue;
+    // the granary (flag: false) is the one spot that takes every sack
+    const n = s.flag === false ? Math.max(1, st.c.countOf - (f[st.c.count] || 0)) : 1;
+    setDown(S, s.item);
+    S.apply({ set: s.flag === false ? [] : ['got_' + s.item], add: { [st.c.count]: n } });
     S.refresh();
     sfx.play('pickup');
     burst(S, S.sx(s.x), S.sy(s.y - 10), 0xffd75e, 12, 26);
@@ -719,6 +754,7 @@ function minigame(S, kind) {
   const owner = { stars: 'astronomer', wrestle: 'kinswoman', shout: 'champion' }[kind];
   const title = { stars: 'Three sightings', wrestle: 'A wrestling bout', shout: 'Shout your lineage' }[kind];
   const root = S.panel(title);
+  skipButton(S, root, () => finish(true));
   dressPanel(S, root);
   const g = { kind, root, t: 0, over: false };
   st.game = g;
@@ -840,6 +876,8 @@ function minigame(S, kind) {
 // A third entry, (flags, state) => text, replaces the goal line while you are
 // in that area, so it can say exactly where to go next.
 const SUPPLY = [['rice', 'serf'], ['charcoal', 'burner'], ['hay', 'haycutter'], ['arrows', 'fletcher'], ['rope', 'roper']];
+// Fort supplies not yet delivered and not yet in your arms.
+const toFetch = f => SUPPLY.filter(([it]) => !f['got_' + it] && !held(f).includes(it));
 const GOALS = {
   reg_met: ['dadu', 'registrar'],
   rank3: ['dadu', f => f.actors_start && !(f.actors >= 3) ? ['lost1', 'lost2', 'lost3'] : 'manager'],
@@ -858,13 +896,16 @@ const GOALS = {
   hw_done: ['country', f => !f.hw_start || (f.boards >= 4 && f.plots >= 4) ? 'hongwu'
     : [1, 2, 3, 4].flatMap(i => [f['board' + i] ? null : 'board' + i, f['wild' + i] ? null : 'wild' + i]).filter(Boolean)],
   stock_start: ['fort', 'steward'],
-  stock_done: ['fort', f => f.carrying ? 'station' : (SUPPLY.find(([it]) => !f['got_' + it]) || [0, 'steward'])[1],
-    (f, st) => {
-      const s = f.carrying && st.stations.find(x => x.item === f.carryItem);
-      if (s) return `Carry the ${f.carryItem} to the ${s.name}, inside the fort`;
-      const next = SUPPLY.find(([it]) => !f['got_' + it]);
-      return next ? `Fetch the ${next[0]} for the fort  ${f.stocked || 0}/5` : 'Tell the Fort Steward the fort is stocked';
-    }],
+  stock_done: ['fort', f => {
+    const left = toFetch(f).map(x => x[1]);
+    return left.length ? left : f.carrying ? 'station' : 'steward';
+  }, (f, st) => {
+    const left = toFetch(f), have = held(f);
+    if (left.length) return `Pick up every supply for the fort  ${SUPPLY.length - left.length}/${SUPPLY.length}`;
+    const s = have.length === 1 && st.stations.find(x => x.item === have[0]);
+    if (s) return `Carry the ${have[0]} to the ${s.name}, inside the fort`;
+    return have.length ? 'Carry each load to its building, inside the fort' : 'Tell the Fort Steward the fort is stocked';
+  }],
   lord_done: ['fort', f => f.shout_won ? 'lord' : 'champion'],
   war_start: ['river', 'general'],
   mongols_tired: ['river', f => f.torch ? 'paddy' : 'general'],
@@ -932,7 +973,7 @@ export function goalTarget(S) {
     return t;
   }
   if (what === 'paddy') return near(st.paddies.filter(p => !paddyState(S, p.i)).map(p => ({ x: (p.x + p.w / 2) * TILE, y: (p.y + p.h / 2) * TILE, h: 4 })));
-  if (what === 'station') { const s = st.stations.find(x => x.item === f.carryItem); return s ? { x: s.x, y: s.y, h: 18 } : null; }
+  if (what === 'station') return near(st.stations.filter(s => held(f).includes(s.item)).map(s => ({ x: s.x, y: s.y, h: 18 })));
   if (what === 'ripple') return near(S.items.filter(it => it.def.sprite === 'c4_ripple' && it.img.visible).map(it => ({ x: it.x, y: it.y, h: 16 })));
   if (what === 'shard') return near((S.shards || []).filter(s => !S.state.taken[s.eid] && s.img.active !== false).map(s => ({ x: s.x, y: s.y, h: 14 })));
   if (what === 'gate') return S.gate ? { x: S.gate.x, y: S.gate.y, h: 40 } : null;

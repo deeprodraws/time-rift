@@ -17,6 +17,7 @@
 //
 // Started with the same config BattleScene takes, and hands it on with startCombo added.
 
+import { testOn } from '../core/testmode.js';
 import { W, H } from '../config.js';
 import { fitCamera } from '../core/pixel.js';
 import { txt, button, burst, floatText } from '../core/ui.js';
@@ -645,6 +646,7 @@ export default class WorldScene extends Phaser.Scene {
       labels.push(label);
       return bg;
     });
+    if (testOn()) rows[q.answer].setStrokeStyle(2, 0xffd75e);
     this.quiz = { q, root, rows, labels, onDone, done: false, openedAt: this.time.now };
   }
 
@@ -652,7 +654,7 @@ export default class WorldScene extends Phaser.Scene {
     const z = this.quiz;
     if (!z || z.done || i < 0 || i >= z.rows.length || this.time.now - z.openedAt < 250) return;
     z.done = true;
-    const ok = i === z.q.answer;
+    const ok = testOn() || i === z.q.answer;   // test mode: any pick counts
     if (z.q.done) z.q.done(ok);
     z.rows[z.q.answer].setFillStyle(0x1f6b3a);
     if (!ok) z.rows[i].setFillStyle(0x7a1f2a);

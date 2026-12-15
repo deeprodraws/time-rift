@@ -13,6 +13,7 @@
 // launch.js imports this file (world.module) and calls boot. WorldScene calls
 // create, enterArea, update and act (an "act" is {mod: "..."} in the data).
 
+import { skipButton } from '../../core/testmode.js';
 import { paintArt } from './art.js';
 import { TILE } from '../../core/tiles.js';
 import { txt, burst, floatText, button } from '../../core/ui.js';
@@ -24,6 +25,15 @@ import { playLearn } from '../../minigames/learn.js';
 import { LEARN } from '../../minigames/learn/ch7.js';
 
 const ITEM_NAMES = { ivory: 'ivory tusks', gold: 'a bag of gold', wood: 'rare wood' };
+
+// One trip: you can pick up from every pile before going to the pier.
+// (f.carryItem alone covers a save made while carrying a single load.)
+const held = f => Object.keys(ITEM_NAMES).filter(k => f['hold_' + k] || (f.carrying && f.carryItem === k));
+const SHORT = { ivory: 'ivory', gold: 'gold', wood: 'rare wood' };
+const listText = names => names.length < 2 ? names.join('') : names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
+const carryText = f => { const have = held(f); return 'Carrying ' + (have.length > 1 ? listText(have.map(k => SHORT[k])) : ITEM_NAMES[have[0]] || 'a load'); };
+const perPile = st => st.c.load.need / st.c.load.piles.length;
+const openPiles = (S) => S.c7.piles.filter(p => !held(S.state.flags).includes(p.item));
 
 const tx = x => x * TILE + 8;
 const ty = y => y * TILE + 14;
@@ -68,8 +78,8 @@ function visible(S, def) {
 function hudText(S) {
   const st = S.c7, f = flags(S);
   if (st.race && st.race.on) return `You ${st.race.you}   Neighbors ${st.race.them}`;
-  if (st.load) return `Cargo ${st.load.cargo}/${st.c.load.need}   Wind turns in ${Math.max(0, Math.ceil(st.load.t / 1000))}s` + (f.carrying ? '   Carrying ' + ITEM_NAMES[f.carryItem] : '');
-  if (f.carrying) return 'Carrying ' + (ITEM_NAMES[f.carryItem] || 'a load');
+  if (st.load) return `Cargo ${st.load.cargo}/${st.c.load.need}   Wind turns in ${Math.max(0, Math.ceil(st.load.t / 1000))}s` + (f.carrying ? '   ' + carryText(f) : '');
+  if (f.carrying) return carryText(f);
   if (st.id === 'timbuktu' && f.books_start && !f.books_done && (f.books || 0) < 4) return `Lost books ${f.books || 0}/4`;
   if (st.id === 'zimbabwe' && f.birds_start && !f.birds_done && (f.birds || 0) < 3) return `Bird carvings ${f.birds || 0}/3`;
   if (st.id === 'village' && f.plant_start && !f.planted) return `Hills planted ${st.plots.filter(p => f['plot' + p.i]).length}/${st.plots.length}`;
@@ -88,7 +98,6 @@ function refresh(S) {
   }
   const f = flags(S);
   setHud(S, hudText(S));
-  S.speedMul = f.carrying ? 0.85 : 1;
   if (st.carryImg) st.carryImg.setVisible(!!f.carrying);
   pickGoal(S);
 }
@@ -170,9 +179,10 @@ export function act(S, str) {
 
 function carry(S, item) {
   const st = S.c7, f = flags(S);
+  const items = held(f).concat(item);   // keep what is already in your arms
   f.carrying = 1; f.carryItem = item; f.carryArea = st.id;
+  for (const k of items) f['hold_' + k] = 1;
   if (st.carryImg) st.carryImg.setTexture('c7_c_' + item).setVisible(true);
-  S.speedMul = 0.85;
   sfx.play('pickup');
   floatText(S, S.sx(S.px), S.sy(S.py - 34), 'Picked up ' + (ITEM_NAMES[item] || item), '#ffd75e');
   setHud(S, hudText(S));
@@ -181,6 +191,7 @@ function carry(S, item) {
 function dropLoad(S) {
   const f = flags(S);
   delete f.carrying; delete f.carryItem; delete f.carryArea;
+  for (const k of Object.keys(ITEM_NAMES)) delete f['hold_' + k];
   if (S.c7.carryImg) S.c7.carryImg.setVisible(false);
   S.speedMul = 1;
 }
@@ -353,13 +364,12 @@ function loading(S, dt) {
   const st = S.c7, L = st.c.load, ld = st.load, f = flags(S);
   ld.t -= dt;
   const me = { x: S.px, y: S.py };
-  if (!f.carrying) {
-    const pile = st.piles.find(p => dist(p, me) < 20);
-    if (pile) carry(S, pile.item);
-  } else {
+  const pile = openPiles(S).find(p => dist(p, me) < 20);
+  if (pile) carry(S, pile.item);
+  else if (f.carrying) {
     const drop = { x: tx(L.drop[0]) + 8, y: ty(L.drop[1]) };
     if (dist(drop, me) < 22) {
-      ld.cargo++;
+      ld.cargo = Math.min(L.need, ld.cargo + held(f).length * perPile(st));
       dropLoad(S);
       burst(S, S.sx(drop.x), S.sy(drop.y - 10), 0xffd75e, 12, 24);
       sfx.play('ok');
@@ -394,6 +404,7 @@ function minigame(S, kind) {
   const title = { clay: 'Patch the clay wall', ravine: "Sundiata's mare", wall: 'A wall with no mortar' }[kind];
   if (!owner || S.overlay) return;
   const root = S.panel(title);
+  skipButton(S, root, () => finish(true));
   dressPanel(S, root);
   const g = { kind, root, t: 0, over: false };
   st.game = g;
@@ -644,7 +655,11 @@ const GOALS = {
   feast: ['village', f => f.plant_start && !f.planted ? 'plot' : 'elder'],
   epic_won: ['village', 'griot'],
   kilwa_met: ['kilwa', 'officer'],
-  loaded: ['kilwa', (f, st) => st.load ? (f.carrying ? 'ship' : 'pile') : 'officer'],
+  loaded: ['kilwa', (f, st) => {
+    if (!st.load) return 'officer';
+    const have = held(f).length;
+    return have && (have >= st.piles.length || have * perPile(st) >= st.c.load.need - st.load.cargo) ? 'ship' : 'pile';
+  }],
   swahili_done: ['kilwa', 'teacher'],
   zim_met: ['zimbabwe', 'elder'],
   wall_done: ['zimbabwe', 'mason'],
@@ -704,7 +719,7 @@ export function goalTarget(S) {
   const near = list => list.sort((a, b) => dist(a, me) - dist(b, me))[0] || null;
   if (what === 'brush') return near(st.brush.filter(b => !b.done).map(b => ({ x: b.x, y: b.y + 4, h: 14 })));
   if (what === 'plot') return near(st.plots.filter(p => !f['plot' + p.i]).map(p => ({ x: p.x, y: p.y + 4, h: 10 })));
-  if (what === 'pile') return near(st.piles.map(p => ({ x: p.x, y: p.y + 4, h: 16 })));
+  if (what === 'pile') return near(openPiles(S).map(p => ({ x: p.x, y: p.y + 4, h: 16 })));
   if (what === 'ship') { const d = st.c.load.drop; return { x: tx(d[0]) + 8, y: ty(d[1]), h: 10 }; }
   if (typeof what === 'string' && what.startsWith('item:')) {
     const key = what.slice(5);

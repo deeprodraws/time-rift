@@ -21,7 +21,7 @@ import { fitCamera } from '../core/pixel.js';
 import { txt, button } from '../core/ui.js';
 import { sfx } from '../core/sfx.js';
 import { music } from '../core/music.js';
-import { startChapter } from '../core/launch.js';
+import { startChapter, HAS_ARENA } from '../core/launch.js';
 import { loadSave } from '../core/save.js';
 import { paintMenu, skylineWidth, streamColor, STREAM_Y, STREAM_H } from '../core/menuart.js';
 
@@ -337,9 +337,13 @@ export default class MenuScene extends Phaser.Scene {
       this.page.add(button(this, 8, H - 22, 60, 18, '< Back', () => this.showChapters()));
       if (!meta) return;
       // Story mode plays the chapter's cutscene and overworld first (if it has them).
-      const label = () => 'Mode: ' + (this.story ? 'STORY + BOSS' : 'BOSS ONLY');
+      const arena = HAS_ARENA.includes(meta.id);
+      if (!arena) this.review = false;
+      const label = () => 'Mode: ' + (this.story ? 'STORY + BOSS' : this.review ? 'REVIEW' : 'BOSS ONLY');
       const mode = button(this, W - 148, H - 22, 140, 18, label(), () => {
-        this.story = !this.story;
+        if (this.story) this.story = false;
+        else if (arena && !this.review) this.review = true;
+        else { this.story = true; this.review = false; }
         mode.label.setText(label());
       });
       this.page.add(mode);
@@ -352,7 +356,7 @@ export default class MenuScene extends Phaser.Scene {
     this.busy = true;
     this.status.setColor('#c9b8ff').setText('Opening the rift...');
     try {
-      await startChapter(this, meta, cls, { story: this.story });
+      await startChapter(this, meta, cls, { story: this.story, review: !this.story && this.review });
     } catch (err) {
       this.busy = false;
       this.status.setColor('#ff8a8a').setText('Chapter error: ' + err.message);

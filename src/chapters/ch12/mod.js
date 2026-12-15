@@ -22,6 +22,7 @@
 //   grid    {at:[x,y]}             where the city plan table stands (unused by code, a note)
 //   galleons true                  the harbor has ships that rock
 
+import { skipButton } from '../../core/testmode.js';
 import { paintArt } from './art.js';
 import { TILE } from '../../core/tiles.js';
 import { txt, burst, floatText, button } from '../../core/ui.js';
@@ -202,6 +203,7 @@ function minigame(S, kind) {
   const owner = { grid: 'planner', convoy: 'admiral', debate: 'lascasas', will: 'notary' }[kind];
   const title = { grid: 'Lay out Mexico City', convoy: 'The convoy to Spain', debate: 'Valladolid, 1550', will: 'The will of Mancio Serra' }[kind];
   const root = S.panel(title);
+  skipButton(S, root, () => finish(true));
   const g = { kind, root, t: 0, over: false, keys: [] };
   st.game = g;
 

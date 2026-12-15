@@ -9,6 +9,10 @@ import { CLASS_ORDER, BOT_NAMES } from '../config.js';
 import { loadSave } from './save.js';
 import { loadChapter } from '../data/chapters.js';
 
+// Chapters whose boss has its own action arena. They also offer REVIEW, the
+// question fight that covers the whole chapter.
+export const HAS_ARENA = ['ch16-asian-transitions'];
+
 export async function startChapter(scene, meta, cls, opts = {}) {
   const chapter = await loadChapter(meta);
   // A chapter can bring its own code (art and gameplay): world.module, relative to src/.
@@ -22,6 +26,7 @@ export async function startChapter(scene, meta, cls, opts = {}) {
   const story = opts.story !== false;
   const cfg = { mode: 'local', chapter, players, localPlayerId: 'p1', story };
   if (opts.hub) cfg.hub = opts.hub;
+  if (opts.review) cfg.review = true;
   const first = story && chapter.world ? (chapter.world.scene || 'World') : 'Battle';
   // A saved journey skips the opening cutscene and resumes in the overworld.
   const resume = first !== 'Battle' && !!loadSave(chapter.id);

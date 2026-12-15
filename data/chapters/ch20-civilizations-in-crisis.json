@@ -364,30 +364,9 @@
  "cutscenes": {
   "intro": [
    {
-    "bg": "china",
-    "time": "dusk",
+    "anim": "ch20/exam",
     "title": "1750 - 1900",
     "sub": "Civilizations in crisis",
-    "cam": {
-     "from": [
-      150,
-      104,
-      1.2
-     ],
-     "to": [
-      300,
-      100,
-      1.2
-     ],
-     "dur": 10000
-    },
-    "actors": [
-     {
-      "sprite": "c20_hong",
-      "x": 230,
-      "id": "hong"
-     }
-    ],
     "lines": [
      {
       "text": "Hong Xiuquan, a peasant's son from China's southeast coast, has failed the state exams four times. His family's hopes rode on him."
@@ -398,37 +377,10 @@
     ]
    },
    {
-    "bg": "city",
-    "time": "dusk",
+    "anim": "ch20/window",
     "title": "The Ottoman Empire",
     "sub": "Two centuries of lost land",
     "cut": "wipe",
-    "cam": {
-     "from": [
-      240,
-      110,
-      1.3
-     ],
-     "to": [
-      240,
-      100,
-      1.1
-     ],
-     "dur": 9000
-    },
-    "actors": [
-     {
-      "sprite": "c20_mahmud",
-      "x": 215,
-      "id": "mahmud"
-     },
-     {
-      "sprite": "c20_janissary",
-      "x": 275,
-      "id": "jan",
-      "flip": true
-     }
-    ],
     "lines": [
      {
       "text": "Far to the east, the Ottoman Empire is in trouble too. Weak sultans, landowners who keep the taxes, and Russia pressing from the north."
@@ -439,32 +391,10 @@
     ]
    },
    {
-    "bg": "desert",
-    "time": "day",
-    "weather": "sand",
+    "anim": "ch20/pyramids",
     "title": "Egypt",
     "sub": "The Islamic heartlands",
     "cut": "wipe",
-    "cam": {
-     "from": [
-      180,
-      104,
-      1.2
-     ],
-     "to": [
-      290,
-      100,
-      1.2
-     ],
-     "dur": 8000
-    },
-    "actors": [
-     {
-      "sprite": "c20_veteran",
-      "x": 240,
-      "id": "vet"
-     }
-    ],
     "lines": [
      {
       "text": "In Egypt, French guns shatter the Mamluk cavalry beneath the pyramids. Muslim thinkers ask how to answer the power of Europe."
@@ -472,71 +402,22 @@
     ]
    },
    {
-    "bg": "walls",
-    "time": "dawn",
+    "anim": "ch20/gate",
     "title": "Istanbul",
     "sub": "1826",
     "cut": "fade",
-    "cam": {
-     "from": [
-      240,
-      110,
-      1.3
-     ],
-     "to": [
-      240,
-      100,
-      1.1
-     ],
-     "dur": 8000
-    },
-    "actors": [
-     {
-      "sprite": "c20_agent",
-      "x": 240,
-      "id": "agent"
-     }
-    ],
     "lines": [
      {
-      "text": "Old empires, and one hard century. A rift tears open over Istanbul, and the heroes step out by the palace gate.",
-      "do": [
-       {
-        "at": 0,
-        "do": "flash",
-        "color": 13220095
-       }
-      ]
+      "text": "Old empires, and one hard century. A rift tears open over Istanbul, and the heroes step out by the palace gate."
      }
     ]
    }
   ],
   "outro": [
    {
-    "bg": "china",
-    "time": "dusk",
+    "anim": "ch20/legacy",
     "title": "Empires in crisis",
     "sub": "Reform, revolt and retreat",
-    "cam": {
-     "from": [
-      240,
-      110,
-      1.3
-     ],
-     "to": [
-      240,
-      104,
-      1.0
-     ],
-     "dur": 9000
-    },
-    "actors": [
-     {
-      "sprite": "c20_reformer",
-      "x": 240,
-      "id": "ref"
-     }
-    ],
     "lines": [
      {
       "text": "The Ottomans lost most of their lands and held on. Islam was shaken but survived, with many centers to defend and a faith to rally around."
@@ -547,73 +428,7 @@
     ]
    },
    {
-    "bg": "china",
-    "time": "night",
-    "weather": "stars",
-    "cam": {
-     "from": [
-      240,
-      100,
-      1.1
-     ],
-     "to": [
-      240,
-      90,
-      1.25
-     ],
-     "dur": 4000
-    },
-    "props": [
-     {
-      "kind": "rift",
-      "x": 240,
-      "id": "rift",
-      "y": 82,
-      "open": true
-     }
-    ],
-    "actors": [
-     {
-      "sprite": "hero_knight",
-      "x": 150,
-      "hidden": false
-     },
-     {
-      "sprite": "hero_archer",
-      "x": 210,
-      "hidden": false
-     },
-     {
-      "sprite": "hero_mage",
-      "x": 270,
-      "hidden": false,
-      "flip": true
-     },
-     {
-      "sprite": "hero_healer",
-      "x": 330,
-      "hidden": false,
-      "flip": true
-     }
-    ],
-    "beats": [
-     {
-      "at": 900,
-      "do": "hop",
-      "who": "hero*"
-     },
-     {
-      "at": 1300,
-      "do": "rift",
-      "prop": "rift",
-      "close": true
-     },
-     {
-      "at": 2400,
-      "do": "flash",
-      "color": 13220095
-     }
-    ],
+    "anim": "ch20/garden",
     "lines": [
      {
       "text": "The rift closes over the imperial garden. The marble boat stays exactly where it is."
@@ -1008,7 +823,7 @@
        "talk": [
         {
          "lines": [
-          "For the sultan's barracks? Take a crate. Try to look bored."
+          "For the sultan's barracks? Take the crates. Try to look bored."
          ],
          "if": [
           "mahmud_met",
@@ -1022,7 +837,7 @@
         },
         {
          "lines": [
-          "One crate at a time. Off you go."
+          "You have the crates. Off you go."
          ],
          "if": [
           "mahmud_met",
@@ -1546,7 +1361,7 @@
        "talk": [
         {
          "lines": [
-          "For the barracks? Here is a bundle. If anyone asks, it is poetry."
+          "For the barracks? Here are the bundles. If anyone asks, it is poetry."
          ],
          "if": [
           "yt_met",
@@ -1560,7 +1375,7 @@
         },
         {
          "lines": [
-          "Deliver that one first. My nerves cannot take two at once."
+          "Deliver those first. My nerves cannot take any more."
          ],
          "if": [
           "yt_met",
@@ -2110,7 +1925,7 @@
          "lines": [
           "Welcome to al-Azhar, Cairo's ancient Muslim university. Thinkers from all over the Islamic world meet here.",
           "My teacher al-Afghani and I say Muslims must borrow science and technology from the West, and learn to invent again.",
-          "But first see why Egypt is in trouble. The khedive's treasurer needs cotton hauled to the Nile boat. Ask the farmer for a bale."
+          "But first see why Egypt is in trouble. The khedive's treasurer needs cotton hauled to the Nile boat. Ask the farmer for the bales."
          ],
          "if": [
           "!abduh_met"
@@ -2232,7 +2047,7 @@
        "talk": [
         {
          "lines": [
-          "For the treasurer's boat? Take a bale. It is lighter than it looks. Sorry, heavier."
+          "For the treasurer's boat? Take the bales. They are lighter than they look. Sorry, heavier."
          ],
          "if": [
           "abduh_met",
@@ -2246,7 +2061,7 @@
         },
         {
          "lines": [
-          "You have a bale already. The boat is on the river, east of here."
+          "You have the bales already. The boat is on the river, east of here."
          ],
          "if": [
           "abduh_met",
@@ -3231,7 +3046,7 @@
        "talk": [
         {
          "lines": [
-          "By order of Commissioner Lin. One chest. Do not open it, do not sniff it."
+          "By order of Commissioner Lin. The chests. Do not open them, do not sniff them."
          ],
          "if": [
           "lin_met",
@@ -3245,7 +3060,7 @@
         },
         {
          "lines": [
-          "Take that one to the yard first."
+          "Take those to the yard first."
          ],
          "if": [
           "lin_met",

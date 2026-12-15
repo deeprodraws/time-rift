@@ -840,7 +840,7 @@
          "if": [
           "henry_met",
           "!got_hull",
-          "!carrying"
+          "!hold_hull"
          ],
          "mark": true,
          "do": {
@@ -850,12 +850,12 @@
         },
         {
          "lines": [
-          "Your hands are full. Drop that at the jetty first."
+          "You have the timbers already. Set them down at the jetty."
          ],
          "if": [
           "henry_met",
           "!got_hull",
-          "carrying"
+          "hold_hull"
          ]
         },
         {
@@ -890,7 +890,7 @@
          "if": [
           "henry_met",
           "!got_sails",
-          "!carrying"
+          "!hold_sails"
          ],
          "mark": true,
          "do": {
@@ -900,12 +900,12 @@
         },
         {
          "lines": [
-          "You are carrying something already. One load at a time."
+          "You have the sails already. The jetty is waiting."
          ],
          "if": [
           "henry_met",
           "!got_sails",
-          "carrying"
+          "hold_sails"
          ]
         },
         {
@@ -940,7 +940,7 @@
          "if": [
           "henry_met",
           "!got_compass",
-          "!carrying"
+          "!hold_compass"
          ],
          "mark": true,
          "do": {
@@ -950,12 +950,12 @@
         },
         {
          "lines": [
-          "Hands full. Come back for the compass after."
+          "You have the compass and maps already. Off to the jetty."
          ],
          "if": [
           "henry_met",
           "!got_compass",
-          "carrying"
+          "hold_compass"
          ]
         },
         {
@@ -990,7 +990,7 @@
          "if": [
           "henry_met",
           "!got_guns",
-          "!carrying"
+          "!hold_guns"
          ],
          "mark": true,
          "do": {
@@ -1000,12 +1000,12 @@
         },
         {
          "lines": [
-          "One load at a time, friend."
+          "You have the guns already. To the jetty, friend."
          ],
          "if": [
           "henry_met",
           "!got_guns",
-          "carrying"
+          "hold_guns"
          ]
         },
         {

@@ -344,36 +344,9 @@
  "cutscenes": {
   "intro": [
    {
-    "bg": "savanna",
-    "time": "day",
+    "anim": "ch18/isandlwana",
     "title": "January 22, 1879",
     "sub": "Isandlwana, South Africa",
-    "cam": {
-     "from": [
-      150,
-      104,
-      1.25
-     ],
-     "to": [
-      320,
-      100,
-      1.2
-     ],
-     "dur": 10000
-    },
-    "actors": [
-     {
-      "sprite": "c18_induna",
-      "x": 200,
-      "id": "zulu"
-     },
-     {
-      "sprite": "c18_redcoat",
-      "x": 300,
-      "id": "red",
-      "flip": true
-     }
-    ],
     "lines": [
      {
       "text": "At the height of its power, Great Britain loses a battle. More than 20,000 Zulu soldiers overrun a British camp in a couple of hours."
@@ -384,31 +357,10 @@
     ]
    },
    {
-    "bg": "sea",
-    "time": "dawn",
+    "anim": "ch18/companies",
     "title": "How did it come to this?",
     "sub": "From trading posts to a global order",
     "cut": "wipe",
-    "cam": {
-     "from": [
-      140,
-      100,
-      1.2
-     ],
-     "to": [
-      300,
-      100,
-      1.2
-     ],
-     "dur": 9000
-    },
-    "actors": [
-     {
-      "sprite": "c18_agent",
-      "x": 230,
-      "id": "agent"
-     }
-    ],
     "lines": [
      {
       "text": "It began with trading companies that wanted profits, not empires. Wars were expensive, and ruling land cost even more."
@@ -419,42 +371,10 @@
     ]
    },
    {
-    "bg": "plain",
-    "time": "smoke",
+    "anim": "ch18/plassey",
     "title": "Plassey, 1757",
     "sub": "The British become a land power in India",
     "cut": "wipe",
-    "cam": {
-     "from": [
-      240,
-      110,
-      1.3
-     ],
-     "to": [
-      240,
-      100,
-      1.1
-     ],
-     "dur": 8000
-    },
-    "actors": [
-     {
-      "sprite": "c18_clive",
-      "x": 200,
-      "id": "clive"
-     },
-     {
-      "sprite": "c18_sepoy",
-      "x": 250,
-      "id": "sepoy"
-     },
-     {
-      "sprite": "c18_nawab",
-      "x": 330,
-      "id": "nawab",
-      "flip": true
-     }
-    ],
     "lines": [
      {
       "text": "In Bengal, fewer than 3,000 Company troops face nearly 50,000. The Company wins, and India becomes the keystone of an empire."
@@ -465,86 +385,25 @@
     ]
    },
    {
-    "bg": "harbor",
-    "time": "day",
+    "anim": "ch18/batavia",
     "title": "Batavia",
     "sub": "Java, the 1750s",
     "cut": "wipe",
-    "cam": {
-     "from": [
-      240,
-      110,
-      1.3
-     ],
-     "to": [
-      240,
-      100,
-      1.1
-     ],
-     "dur": 8000
-    },
-    "actors": [
-     {
-      "sprite": "c18_agent",
-      "x": 215,
-      "id": "agent"
-     },
-     {
-      "sprite": "c18_envoy",
-      "x": 275,
-      "id": "envoy",
-      "flip": true
-     }
-    ],
     "lines": [
      {
       "text": "The story starts here, at the Dutch headquarters on Java, where a company of merchants is turning into a ruler."
      },
      {
-      "text": "Over the harbor a rift tears open, and the heroes tumble out onto the shore.",
-      "do": [
-       {
-        "at": 0,
-        "do": "flash",
-        "color": 13220095
-       }
-      ]
+      "text": "Over the harbor a rift tears open, and the heroes tumble out onto the shore."
      }
     ]
    }
   ],
   "outro": [
    {
-    "bg": "harbor",
-    "time": "dusk",
+    "anim": "ch18/order",
     "title": "A European global order",
     "sub": "On the eve of 1914",
-    "cam": {
-     "from": [
-      240,
-      110,
-      1.3
-     ],
-     "to": [
-      240,
-      104,
-      1.0
-     ],
-     "dur": 9000
-    },
-    "actors": [
-     {
-      "sprite": "c18_hawelder",
-      "x": 215,
-      "id": "elder"
-     },
-     {
-      "sprite": "c18_youngclerk",
-      "x": 275,
-      "id": "clerk",
-      "flip": true
-     }
-    ],
     "lines": [
      {
       "text": "By the end of the 1800s the industrial powers had colonized most of Asia and Africa. No culture was left untouched."
@@ -555,73 +414,7 @@
     ]
    },
    {
-    "bg": "seanight",
-    "time": "night",
-    "weather": "stars",
-    "cam": {
-     "from": [
-      240,
-      100,
-      1.1
-     ],
-     "to": [
-      240,
-      90,
-      1.25
-     ],
-     "dur": 4000
-    },
-    "props": [
-     {
-      "kind": "rift",
-      "x": 240,
-      "id": "rift",
-      "y": 82,
-      "open": true
-     }
-    ],
-    "actors": [
-     {
-      "sprite": "hero_knight",
-      "x": 150,
-      "hidden": false
-     },
-     {
-      "sprite": "hero_archer",
-      "x": 210,
-      "hidden": false
-     },
-     {
-      "sprite": "hero_mage",
-      "x": 270,
-      "hidden": false,
-      "flip": true
-     },
-     {
-      "sprite": "hero_healer",
-      "x": 330,
-      "hidden": false,
-      "flip": true
-     }
-    ],
-    "beats": [
-     {
-      "at": 900,
-      "do": "hop",
-      "who": "hero*"
-     },
-     {
-      "at": 1300,
-      "do": "rift",
-      "prop": "rift",
-      "close": true
-     },
-     {
-      "at": 2400,
-      "do": "flash",
-      "color": 13220095
-     }
-    ],
+    "anim": "ch18/honolulu",
     "lines": [
      {
       "text": "The rift closes over Honolulu harbor. The steamships sail on without you."
@@ -1211,7 +1004,7 @@
        "talk": [
         {
          "lines": [
-          "For the villa? Here, take a chest. It is heavier than it looks."
+          "For the villa? Here, take the chests. They are heavier than they look."
          ],
          "if": [
           "c18_merchant_met",
@@ -1225,7 +1018,7 @@
         },
         {
          "lines": [
-          "One at a time. Take that one east first."
+          "You have them all. Take them east."
          ],
          "if": [
           "c18_merchant_met",
@@ -1944,7 +1737,7 @@
        "talk": [
         {
          "lines": [
-          "Mister Macaulay's books? Take one. Do not drop it in the river, he counts them."
+          "Mister Macaulay's books? Take them all. Do not drop any in the river, he counts them."
          ],
          "if": [
           "c18_mac_met",
@@ -1958,7 +1751,7 @@
         },
         {
          "lines": [
-          "You have one already. The school is north and west of here."
+          "You have them already. The school is north and west of here."
          ],
          "if": [
           "c18_mac_met",
@@ -3467,7 +3260,7 @@
        "talk": [
         {
          "lines": [
-          "Cane for the mill? Take a bundle. Mind the leaves, they cut."
+          "Cane for the mill? Take the bundles. Mind the leaves, they cut."
          ],
          "if": [
           "c18_planter_met",

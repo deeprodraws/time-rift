@@ -270,8 +270,8 @@ MILL_PEOPLE = {
         T(['We sell three quarters of our cloth abroad. Weavers far away are not thrilled.']),
     ]),
     'coalman': giver('Coalman', 'coalman', 'coal', 'own_met', 'coal_done',
-        ['One load of coal, mind your back. Mines got so busy that the first steam engine just pumped water out of them.'],
-        'You are carrying one already. Engine house, follow the gold.',
+        ['Coal for the engine, mind your back. Mines got so busy that the first steam engine just pumped water out of them.'],
+        'You are loaded already. Engine house, follow the gold.',
         'Coal in, smoke out. That is the whole business.'),
     'engineer': NPC('Engineer', 'engineer', [
         T(['Four looms and one steam engine. Run my floor without jams or a strike and I will believe in you.'],
@@ -437,8 +437,8 @@ LONDON_PEOPLE = {
         T(['Some American states and Scandinavian countries let women vote by 1914. Britain begins in 1918.']),
     ]),
     'organizer': giver('Suffrage Organizer', 'organizer', 'petition', 'pank_met', 'pet_done',
-        ['A fresh petition. Middle-class women say: if we are the moral heart of the home, we deserve a political voice.'],
-        'One petition at a time. The platform is waiting.',
+        ['Fresh petitions. Middle-class women say: if we are the moral heart of the home, we deserve a political voice.'],
+        'You have the petitions. The platform is waiting.',
         'My arm is tired from collecting names. Worth it.'),
     'teacher': NPC('Schoolteacher', 'teacher', [
         T(['Four cards, one does not belong. My pupils are very good at this. No pressure.'],
@@ -537,8 +537,8 @@ SYDNEY_PEOPLE = {
         T(['Britain did not want to lose us the way it lost the United States. So we got self-rule.']),
     ]),
     'grower': giver('Wool Grower', 'grower', 'wool', 'fed_met', 'wool_done',
-        ['Here is a bale. British mills spin it. Sheep have been our fortune since well before 1840.'],
-        'One bale at a time. The ship is at the pier.',
+        ['Here are the bales. British mills spin the wool. Sheep have been our fortune since well before 1840.'],
+        'You have the bales. The ship is at the pier.',
         'Count the sheep if you like. You will nod off.'),
     'customs': NPC('Customs Officer', 'customs', [
         T(['Mail for four lands! Take the ship out and catch only what belongs to the land I call.'],
@@ -628,8 +628,8 @@ STATION_PEOPLE = {
         T(['Life was so disciplined and dull that some welcomed the war as a change. Imagine.']),
     ]),
     'flower': giver('Flower Seller', 'flower', 'flowers', 'st_met', 'fl_done',
-        ['A bunch for the train. They say it will be over quickly. They say all sorts of things.'],
-        'You have a bunch already. To the train with it.',
+        ['Flowers for the train. They say it will be over quickly. They say all sorts of things.'],
+        'You have the flowers already. To the train with them.',
         'No more flowers to spare. Well, maybe one.'),
     'diplomat': NPC('Diplomat', 'diplomat', [
         T(['My papers are in a terrible muddle. Triple Alliance, Triple Entente or the Balkans? Sort them.'],
@@ -860,40 +860,23 @@ CAUSE = [
 # Cutscenes
 # ==========================================================================
 
-A = lambda sprite, x, **k: dict({'sprite': sprite, 'x': x}, **k)
-PR = lambda kind, x, **k: dict({'kind': kind, 'x': x}, **k)
-B = lambda at, do, **k: dict({'at': at, 'do': do}, **k)
-HEROES = [A('hero_knight', 150, hidden=True), A('hero_archer', 210, hidden=True),
-          A('hero_mage', 270, hidden=True, flip=True), A('hero_healer', 330, hidden=True, flip=True)]
-
 CUTSCENES = {
     'intro': [
-        {'bg': 'city', 'time': 'dawn', 'title': '1750 - 1900', 'sub': 'Industrial society comes to the West',
-         'cam': {'from': [150, 105, 1.25], 'to': [330, 100, 1.2], 'dur': 10000},
-         'actors': [A('c17_pamphlet', 210, id='pam'), A('c17_artisan', 275, id='art', flip=True)],
+        {'anim': 'ch17/oldOrder', 'title': '1750 - 1900', 'sub': 'Industrial society comes to the West',
          'lines': [
              {'text': 'New ideas, growing trade and many more people. By the 1770s the calm of the old order is cracking.'},
              {'text': 'America rebels. Then France. Crowds, constitutions and a guillotine shake the Atlantic world.'}]},
-        {'bg': 'city', 'time': 'dusk', 'weather': 'smoke', 'title': 'Steam', 'sub': 'Britain leads the way', 'cut': 'wipe',
-         'cam': {'from': [330, 100, 1.3], 'to': [200, 100, 1.1], 'dur': 8000},
-         'actors': [A('c17_owner', 215, id='own'), A('c17_engineer', 280, id='eng', flip=True)],
+        {'anim': 'ch17/steam', 'title': 'Steam', 'sub': 'Britain leads the way', 'cut': 'wipe',
          'lines': [
              {'text': 'A better steam engine pulls workers into factories. Cities swell, and the smoke rises.'},
-             {'text': 'Then a rift tears open across a century and a half. The heroes tumble into Paris.',
-              'do': [B(0, 'flash', color=0xc9b8ff)]}]},
+             {'text': 'Then a rift tears open across a century and a half. The heroes tumble into Paris.'}]},
     ],
     'outro': [
-        {'bg': 'plain', 'time': 'dusk', 'title': '1914', 'sub': 'A century of change ends in war',
-         'cam': {'from': [240, 110, 1.3], 'to': [240, 104, 1.0], 'dur': 9000},
-         'actors': [A('c17_flower', 205, id='fl'), A('c17_recruit', 270, id='rec', flip=True)],
+        {'anim': 'ch17/departure', 'title': '1914', 'sub': 'A century of change ends in war',
          'lines': [
              {'text': 'In one long century the West gained parliaments, factories, schools and new nations overseas.'},
              {'text': 'It also built two armed alliances. The flowered trains roll toward a war nobody understands yet.'}]},
-        {'bg': 'plain', 'time': 'night', 'weather': 'stars',
-         'cam': {'from': [240, 100, 1.1], 'to': [240, 90, 1.25], 'dur': 4000},
-         'props': [PR('rift', 240, id='rift', y=82, open=True)],
-         'actors': [dict(h, hidden=False) for h in HEROES],
-         'beats': [B(900, 'hop', who='hero*'), B(1300, 'rift', prop='rift', close=True), B(2400, 'flash', color=0xc9b8ff)],
+        {'anim': 'ch17/lastTrain',
          'lines': [{'text': 'The rift closes behind the last train. Its whistle fades into the dark.'}]}],
 }
 
@@ -928,7 +911,7 @@ def player_text():
     def walk(o, key=''):
         if isinstance(o, str):
             if key not in ('sprite', 'to', 'at', 'as', 'if', 'mod', 'id', 'module', 'start', 'kind', 'done', 'bg', 'time',
-                           'weather', 'cut', 'do', 'prop', 'who', 'ambient'):
+                           'weather', 'cut', 'do', 'prop', 'who', 'ambient', 'anim'):
                 out.append(o)
         elif isinstance(o, dict):
             for k, v in o.items():

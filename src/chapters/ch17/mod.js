@@ -20,6 +20,7 @@
 // launch.js imports this file (world.module) and calls boot. WorldScene calls
 // create, enterArea, update and act (an "act" is {mod: "..."} in the data).
 
+import { skipButton } from '../../core/testmode.js';
 import { paintArt, gameBackdrop, paintGround } from './art.js';
 import { dressPanel } from '../ch4/gamepanel.js';
 import { TILE } from '../../core/tiles.js';
@@ -45,6 +46,14 @@ const JOBS = {
   flowers: { count: P + 'fl', done: P + 'fl_done', need: 3, color: 0xf08fb0, label: 'Flowers on the train',
              finish: ['Flower Seller', 'The whole train is in bloom. Go and tell the stationmaster.'] },
 };
+
+// One trip: a single pickup holds every load the job still needs.
+const MANY = { coal: 'loads of coal', petition: 'petitions', wool: 'bales of wool', flowers: 'bunches of flowers' };
+const loadsLeft = (S, job) => Math.max(1, job.need - (S.state.flags[job.count] || 0));
+function loadName(S, item) {
+  const n = JOBS[item] ? loadsLeft(S, JOBS[item]) : 1;
+  return n > 1 ? `${n} ${MANY[item]}` : ITEM_NAMES[item] || item;
+}
 
 const tx = x => x * TILE + 8;
 const ty = y => y * TILE + 14;
@@ -80,7 +89,7 @@ function visible(S, def) {
 function hudText(S) {
   const f = flags(S);
   const on = (a, b) => f[P + a] && !f[P + b];
-  if (f[P + 'carrying']) return 'Carrying ' + (ITEM_NAMES[f[P + 'carryItem']] || 'a load');
+  if (f[P + 'carrying']) return 'Carrying ' + loadName(S, f[P + 'carryItem']);
   if (on('dep_met', 'crowd_played')) return `Forces of change: ${Math.min(3, f[P + 'forces'] || 0)}/3`;
   if (on('own_met', 'coal_done')) return `Coal for the engine: ${f[P + 'coal'] || 0}/3`;
   if (on('bis_met', 'alliance_played')) return `Sides heard: ${Math.min(3, f[P + 'sides'] || 0)}/3`;
@@ -102,7 +111,6 @@ function refresh(S) {
   }
   const f = flags(S);
   setHud(S, hudText(S));
-  S.speedMul = f[P + 'carrying'] ? 0.85 : 1;
   if (st.carryImg) st.carryImg.setVisible(!!f[P + 'carrying']);
   showDropSpots(S);
   pickGoal(S);
@@ -260,9 +268,8 @@ export function act(S, str) {
   if (what === 'carry') {
     f[P + 'carrying'] = 1; f[P + 'carryItem'] = arg; f[P + 'carryArea'] = st.id;
     if (st.carryImg) st.carryImg.setTexture('c17_' + arg).setVisible(true);
-    S.speedMul = 0.85;
     sfx.play('pickup');
-    floatText(S, S.sx(S.px), S.sy(S.py - 34), 'Picked up ' + (ITEM_NAMES[arg] || arg), '#ffd75e');
+    floatText(S, S.sx(S.px), S.sy(S.py - 34), 'Picked up ' + loadName(S, arg), '#ffd75e');
     setHud(S, hudText(S));
     showDropSpots(S);
     pickGoal(S);
@@ -317,12 +324,11 @@ function stations(S) {
   for (const s of st.stations) {
     if (s.id !== STATION_FOR[item] || Math.hypot(s.x - S.px, s.y - S.py) > 24) continue;
     dropLoad(S);
-    const done = (f[job.count] || 0) + 1 >= job.need;
-    S.apply({ set: done ? [job.done] : [], add: { [job.count]: 1 } });
-    sfx.play(done ? 'phase' : 'pickup');
+    S.apply({ set: [job.done], add: { [job.count]: loadsLeft(S, job) } });
+    sfx.play('phase');
     burst(S, S.sx(s.x), S.sy(s.y - 8), job.color, 12, 26);
-    floatText(S, S.sx(s.x), S.sy(s.y - 30), `${job.label} (${Math.min(f[job.count], job.need)}/${job.need})`, '#ffd75e');
-    if (done) S.time.delayedCall(500, () => S.dialog.say([{ name: job.finish[0], text: job.finish[1] }]));
+    floatText(S, S.sx(s.x), S.sy(s.y - 30), `${job.label} (${job.need}/${job.need})`, '#ffd75e');
+    S.time.delayedCall(500, () => S.dialog.say([{ name: job.finish[0], text: job.finish[1] }]));
     return;
   }
 }
@@ -336,6 +342,7 @@ function minigame(S, kind) {
   const st = S.c17;
   if (!LEARN[kind] && !GAMES[kind]) return;
   const root = S.panel(TITLES[kind] || 'Test');
+  skipButton(S, root, () => finish(true));
   dressPanel(S, root);            // a shaded panel with a header band
   if (LEARN[kind]) gameBackdrop(S, root, kind);    // the painted place behind the game
   const g = { kind, root, over: false };

@@ -288,20 +288,9 @@
  "cutscenes": {
   "intro": [
    {
-    "bg": "city",
-    "actors": [
-     {
-      "sprite": "c22_student",
-      "x": 200,
-      "id": "stu"
-     },
-     {
-      "sprite": "c22_editor",
-      "x": 280,
-      "id": "ed",
-      "flip": true
-     }
-    ],
+    "anim": "ch22/sarajevo",
+    "title": "Descent into the Abyss",
+    "sub": "Sarajevo, July 1914",
     "lines": [
      {
       "text": "Europe has split into two armed camps, rivals in colonies, warships and armies."
@@ -309,143 +298,39 @@
      {
       "text": "Then a shot in Sarajevo kills the heir to the Austro-Hungarian throne."
      }
-    ],
-    "cam": {
-     "from": [
-      190,
-      104,
-      1.2
-     ],
-     "to": [
-      290,
-      104,
-      1.2
-     ],
-     "dur": 8500
-    },
-    "time": "smoke",
-    "title": "Descent into the Abyss",
-    "sub": "Sarajevo, July 1914"
+    ]
    },
    {
-    "bg": "storm",
-    "actors": [
-     {
-      "sprite": "c22_german",
-      "x": 190,
-      "id": "g"
-     },
-     {
-      "sprite": "c22_french",
-      "x": 290,
-      "id": "f",
-      "flip": true
-     }
-    ],
+    "anim": "ch22/mobilize",
+    "title": "The alliances lock",
+    "sub": "August 1914",
+    "cut": "wipe",
     "lines": [
      {
       "text": "One power mobilizes, then another. Within weeks the great powers and their empires are at war."
      }
-    ],
-    "cam": {
-     "from": [
-      190,
-      104,
-      1.2
-     ],
-     "to": [
-      290,
-      104,
-      1.2
-     ],
-     "dur": 8500
-    },
-    "time": "dark",
-    "cut": "wipe",
-    "title": "The alliances lock",
-    "sub": "August 1914",
-    "props": [
-     {
-      "kind": "cannon",
-      "x": 130
-     },
-     {
-      "kind": "cannon",
-      "x": 350,
-      "flip": true
-     }
     ]
    },
    {
-    "bg": "battle",
-    "actors": [
-     {
-      "sprite": "c22_sergeant",
-      "x": 210,
-      "id": "s"
-     },
-     {
-      "sprite": "c22_african",
-      "x": 270,
-      "id": "a",
-      "flip": true
-     }
-    ],
+    "anim": "ch22/trench",
+    "title": "Stalemate",
+    "sub": "The Western Front",
+    "cut": "wipe",
     "lines": [
      {
       "text": "Most expected a short war. Instead millions dig into the mud."
      },
      {
-      "text": "Above the wire a rift tears open, and the heroes fall into the trenches of time.",
-      "do": [
-       {
-        "at": 0,
-        "do": "flash",
-        "color": 13220095
-       }
-      ]
+      "text": "Above the wire a rift tears open, and the heroes fall into the trenches of time."
      }
-    ],
-    "cam": {
-     "from": [
-      190,
-      104,
-      1.2
-     ],
-     "to": [
-      290,
-      104,
-      1.2
-     ],
-     "dur": 8500
-    },
-    "time": "smoke",
-    "cut": "wipe",
-    "title": "Stalemate",
-    "sub": "The Western Front"
+    ]
    }
   ],
   "outro": [
    {
-    "bg": "desert",
-    "actors": [
-     {
-      "sprite": "c22_gandhi",
-      "x": 200,
-      "id": "gan"
-     },
-     {
-      "sprite": "c22_hamida",
-      "x": 250,
-      "id": "ham"
-     },
-     {
-      "sprite": "c22_zaghlul",
-      "x": 300,
-      "id": "zag",
-      "flip": true
-     }
-    ],
+    "anim": "ch22/shaken",
+    "title": "A world shaken",
+    "sub": "Europe's grip begins to slip",
     "lines": [
      {
       "text": "The war drained Europe and lifted the United States and Japan."
@@ -453,91 +338,10 @@
      {
       "text": "The winners kept their empires for now, but the fight to end them had gathered strength."
      }
-    ],
-    "cam": {
-     "from": [
-      190,
-      104,
-      1.2
-     ],
-     "to": [
-      290,
-      104,
-      1.2
-     ],
-     "dur": 8500
-    },
-    "time": "dusk",
-    "title": "A world shaken",
-    "sub": "Europe's grip begins to slip"
+    ]
    },
    {
-    "bg": "seanight",
-    "weather": "stars",
-    "cam": {
-     "from": [
-      240,
-      100,
-      1.1
-     ],
-     "to": [
-      240,
-      90,
-      1.25
-     ],
-     "dur": 4000
-    },
-    "props": [
-     {
-      "kind": "rift",
-      "x": 240,
-      "id": "rift",
-      "y": 82,
-      "open": true
-     }
-    ],
-    "actors": [
-     {
-      "sprite": "hero_knight",
-      "x": 150,
-      "hidden": false
-     },
-     {
-      "sprite": "hero_archer",
-      "x": 210,
-      "hidden": false
-     },
-     {
-      "sprite": "hero_mage",
-      "x": 270,
-      "hidden": false,
-      "flip": true
-     },
-     {
-      "sprite": "hero_healer",
-      "x": 330,
-      "hidden": false,
-      "flip": true
-     }
-    ],
-    "beats": [
-     {
-      "at": 900,
-      "do": "hop",
-      "who": "hero*"
-     },
-     {
-      "at": 1300,
-      "do": "rift",
-      "prop": "rift",
-      "close": true
-     },
-     {
-      "at": 2400,
-      "do": "flash",
-      "color": 13220095
-     }
-    ],
+    "anim": "ch22/nile",
     "lines": [
      {
       "text": "The rift closes over the Nile. Many of those promises are still waiting."
@@ -2117,7 +1921,7 @@
        "talk": [
         {
          "lines": [
-          "Here, one bundle. The station is over the river. Mind the bridge!"
+          "Here are the bundles. The station is over the river. Mind the bridge!"
          ],
          "if": [
           "c22_news_job",
@@ -2131,7 +1935,7 @@
         },
         {
          "lines": [
-          "Get that one where it belongs first."
+          "Get those where they belong first."
          ],
          "if": [
           "carrying"
@@ -3682,7 +3486,7 @@
        "talk": [
         {
          "lines": [
-          "One crate. Boots, bread and shells. An army short of these slows right down."
+          "The crates. Boots, bread and shells. An army short of these slows right down."
          ],
          "if": [
           "c22_wf_met",
@@ -3696,7 +3500,7 @@
         },
         {
          "lines": [
-          "Get that one where it belongs first."
+          "Get those where they belong first."
          ],
          "if": [
           "carrying"
@@ -5097,7 +4901,7 @@
        "talk": [
         {
          "lines": [
-          "One shell. Do not drop it. Please."
+          "The shells. Do not drop them. Please."
          ],
          "if": [
           "c22_home_met",
@@ -5111,7 +4915,7 @@
         },
         {
          "lines": [
-          "Get that one where it belongs first."
+          "Get those where they belong first."
          ],
          "if": [
           "carrying"
@@ -7935,7 +7739,7 @@
        "talk": [
         {
          "lines": [
-          "One bundle of our own cloth. Every thread spun by hand, much of it by women."
+          "Bundles of our own cloth. Every thread spun by hand, much of it by women."
          ],
          "if": [
           "c22_gandhi_met",
@@ -7949,7 +7753,7 @@
         },
         {
          "lines": [
-          "Get that one where it belongs first."
+          "Get those where they belong first."
          ],
          "if": [
           "carrying"

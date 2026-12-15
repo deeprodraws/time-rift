@@ -24,16 +24,18 @@ export default class ResultsScene extends Phaser.Scene {
     const time = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`;
 
     txt(this, W / 2, 14, won ? 'VICTORY!' : 'DEFEATED', { title: true, size: 16, ox: 0.5, oy: 0.5, color: won ? '#ffd75e' : '#ff6b6b' });
-    const sub = won
+    const sub = s.sub ? s.sub : won
       ? `${s.bossName} sealed in ${time}  -  ${s.supers} super attack${s.supers === 1 ? '' : 's'}`
       : `${s.bossName} survived with ${Math.ceil(s.bossHpLeft * 100)}% HP after ${time}`;
     txt(this, W / 2, 32, sub, { ox: 0.5, oy: 0.5, color: '#c9b8ff' });
 
     // Table
-    const cols = [30, 104, 176, 240, 300, 360, 420];
-    ['PLAYER', 'CLASS', 'ACCURACY', 'RIGHT', 'STREAK', 'DAMAGE', 'HEALED'].forEach((h, i) => {
+    // A boss arena sends its own columns (s.table).
+    const cols = s.table ? [30, 120, 210, 290, 396] : [30, 104, 176, 240, 300, 360, 420];
+    (s.table ? s.table.heads : ['PLAYER', 'CLASS', 'ACCURACY', 'RIGHT', 'STREAK', 'DAMAGE', 'HEALED']).forEach((h, i) => {
       txt(this, cols[i], 46, h, { color: '#6d6796' });
     });
+    if (s.table) s.table.rows.forEach((row, r) => row.forEach((v, i) => txt(this, cols[i], 62 + r * 18, v, { color: r === 0 ? '#ffd75e' : '#ffffff' })));
     s.players.forEach((p, r) => {
       const y = 62 + r * 18;
       const c = CLASSES[p.cls];
@@ -72,6 +74,7 @@ export default class ResultsScene extends Phaser.Scene {
 
   showPage() {
     const missed = this.summary.missed;
+    if (!missed.length && this.summary.table) return;   // action bosses ask nothing
     if (!missed.length) {
       this.missTitle.setColor('#7dff9a').setText('NOTHING MISSED - a flawless run!');
       return;

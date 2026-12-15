@@ -150,36 +150,36 @@ HARBOR_PEOPLE = {
         T(['Those Mediterranean galleys row with oars. Small oar ships like that cannot go far into the ocean.',
            'For the Atlantic we build deep-draft, round-hulled sailing ships. Strong enough to carry heavy armaments.',
            'Here, the hull timbers. Carry them to the quartermaster on the jetty.'],
-          ['henry_met', '!got_hull', '!carrying'], True,
+          ['henry_met', '!got_hull', '!hold_hull'], True,
           {'mod': 'carry:hull', 'note': 'Europeans developed deep-draft, round-hulled sailing ships for the Atlantic, able to carry heavy armaments. Small oar-propelled Mediterranean ships could not travel far into the oceans.'}),
-        T(['Your hands are full. Drop that at the jetty first.'], ['henry_met', '!got_hull', 'carrying']),
+        T(['You have the timbers already. Set them down at the jetty.'], ['henry_met', '!got_hull', 'hold_hull']),
         T(['Round hull, deep keel. She will not tip over in an ocean swell.'], ['got_hull']),
         T(['A new caravel for the prince? Talk to him first. He pays the bills.']),
     ]),
     'sailmaker': NPC('Sailmaker', 'c10_sailmaker', [
         T(['A caravel carries new combinations of sails. Square ones to run before the wind, and others to work with the wind from the side.',
            'With these she can use winds from different directions. Take them to the jetty.'],
-          ['henry_met', '!got_sails', '!carrying'], True,
+          ['henry_met', '!got_sails', '!hold_sails'], True,
           {'mod': 'carry:sails', 'note': 'New combinations of sails, used on ships like the Portuguese caravel, let European ships take advantage of different wind directions.'}),
-        T(['You are carrying something already. One load at a time.'], ['henry_met', '!got_sails', 'carrying']),
+        T(['You have the sails already. The jetty is waiting.'], ['henry_met', '!got_sails', 'hold_sails']),
         T(['Watch the wind. The sails do the rest.'], ['got_sails']),
         T(['Sails for a caravel? Only if the prince orders them.']),
     ]),
     'chartmaker': NPC('Chartmaker', 'c10_chartmaker', [
         T(['A compass, and the newest maps. Sailors used to hug the coast. With these, a ship can cross the open ocean.',
            'Carry them carefully to the jetty.'],
-          ['henry_met', '!got_compass', '!carrying'], True,
+          ['henry_met', '!got_compass', '!hold_compass'], True,
           {'mod': 'carry:compass', 'note': 'Europeans used and improved the compass, and maps and other navigation devices got better too. Ships could navigate in mid-ocean, no longer dependent on coastal waters.'}),
-        T(['Hands full. Come back for the compass after.'], ['henry_met', '!got_compass', 'carrying']),
+        T(['You have the compass and maps already. Off to the jetty.'], ['henry_met', '!got_compass', 'hold_compass']),
         T(['Every voyage brings back a better map.'], ['got_compass']),
         T(['Some sailors still fear they will fall off the edge of the world. My maps say otherwise.']),
     ]),
     'gunsmith': NPC('Gunsmith', 'c10_gunsmith', [
         T(['Explosives were another invention borrowed from the Chinese. We turned them into gunnery.',
            'Our guns are not very accurate. But they are awesome to see and hear. Take these two to the jetty.'],
-          ['henry_met', '!got_guns', '!carrying'], True,
+          ['henry_met', '!got_guns', '!hold_guns'], True,
           {'mod': 'carry:guns', 'note': 'European knowledge of explosives, borrowed from the Chinese, was adapted into gunnery. The first guns were not very accurate but were awesome by the standards of the time.'}),
-        T(['One load at a time, friend.'], ['henry_met', '!got_guns', 'carrying']),
+        T(['You have the guns already. To the jetty, friend.'], ['henry_met', '!got_guns', 'hold_guns']),
         T(['With guns on her decks, no ship in these waters can match her.'], ['got_guns']),
         T(['Better metalwork means better guns. The prince knows it.']),
     ]),
@@ -814,7 +814,7 @@ MOD_FLAGS = {'never', 'carrying', 'outfit_done', 'voyage_played', 'exchange_play
 
 def check():
     errs = []
-    flags_set, flags_used = set(MOD_FLAGS), set()
+    flags_set, flags_used = set(MOD_FLAGS) | {'hold_hull', 'hold_sails', 'hold_compass', 'hold_guns'}, set()
 
     def note_do(do):
         for f in (do or {}).get('set', []): flags_set.add(f)

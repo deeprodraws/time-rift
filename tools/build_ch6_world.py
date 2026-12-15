@@ -151,7 +151,7 @@ LONDON_PEOPLE = {
         T(['We are not here to get rich alone. Security and a rough equality. That is the guild way.']),
     ]),
     'shipper': NPC("Ship's Mate", 'c6_sailor', [
-        T(['A bale of fine wool. Off you go. Mind the greedy one, he grabs.'], ['warden_met', 'wool<4', '!carrying'], True, {'mod': 'carry:wool'}),
+        T(['The bales for the shops. Take them all. Mind the greedy one, he grabs.'], ['warden_met', 'wool<4', '!carrying'], True, {'mod': 'carry:wool'}),
         T(['Wool from the country, cloth for the city. That is how London eats.']),
     ]),
     'clothier1': NPC('Clothier', 'c6_clothier', [T(['Artisan guilds limit how many members we take, so that every member has work.', 'Fewer of us, but all of us busy.'])]),
@@ -324,7 +324,7 @@ ENGLAND_PEOPLE = {
            'I buy cheap things, carry them far, and sell them for a profit. Trade in the towns is growing fast!',
            'Help me load my ships on the quay. Three loads of goods from my stall.'], ['!godric_met'], True,
           {'set': ['godric_met'], 'note': GODRIC_NOTE}),
-        T(['Another load! Take it to either ship on the quay.'], ['godric_met', 'trade<3', '!carrying'], True, {'mod': 'carry:goods'}),
+        T(['Take the whole load to either ship on the quay.'], ['godric_met', 'trade<3', '!carrying'], True, {'mod': 'carry:goods'}),
         T(['Go on, the ships are waiting on the quay.'], ['godric_met', 'trade<3']),
         T(['Three loads! My ships sail to other ports of Britain and to the continent. I am rich.',
            'And yet. The sea is dangerous. In a storm, only God helps a sailor.',
@@ -519,15 +519,15 @@ RUS_PEOPLE = {
            'Now Poland is the most tolerant state in Europe. Jews are moving there by the thousands. Lithuania is growing strong too.']),
     ]),
     'trapper1': NPC('Trapper', 'c6_trapper', [
-        T(['A fine fur. Take it to the tribute collector in town.'], ['fur_start', 'furs<3', '!carrying', '!got_fur1'], True, {'set': ['got_fur1'], 'mod': 'carry:fur'}),
+        T(['A fine fur. Take it to the tribute collector in town.'], ['fur_start', 'furs<3', '!got_fur1'], True, {'set': ['got_fur1'], 'mod': 'carry:fur'}),
         T(['Furs from these woods go all the way to Constantinople.']),
     ]),
     'trapper2': NPC('Trapper', 'c6_trapper2', [
-        T(['Another fur. Mind the river.'], ['fur_start', 'furs<3', '!carrying', '!got_fur2'], True, {'set': ['got_fur2'], 'mod': 'carry:fur'}),
+        T(['Another fur. Mind the river.'], ['fur_start', 'furs<3', '!got_fur2'], True, {'set': ['got_fur2'], 'mod': 'carry:fur'}),
         T(['The Tatars want only the best furs.']),
     ]),
     'trapper3': NPC('Trapper', 'c6_trapper3', [
-        T(['Here, a fur. For the Tatars. Bah.'], ['fur_start', 'furs<3', '!carrying', '!got_fur3'], True, {'set': ['got_fur3'], 'mod': 'carry:fur'}),
+        T(['Here, a fur. For the Tatars. Bah.'], ['fur_start', 'furs<3', '!got_fur3'], True, {'set': ['got_fur3'], 'mod': 'carry:fur'}),
         T(['Tribute. Always tribute.']),
     ]),
 }

@@ -2514,7 +2514,7 @@
          "lines": [
           "You there! Our fleet sailed straight from China, by order of the emperor. It is 1417.",
           "We are here to load ivory, gold and rare woods. But the monsoon wind is about to turn, and then we are stuck for months.",
-          "Help us load! Carry goods from the piles on the beach to the pier. Hurry!"
+          "Help us load! Grab goods from all three piles on the beach, then run them to the pier. Hurry!"
          ],
          "if": [
           "!loaded_ok"

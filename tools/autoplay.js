@@ -125,6 +125,10 @@ const actions = {
     say(`talked to ${name}${JSON.stringify(s.flags) + s.shards === before ? ' (nothing new)' : ''} | shards ${s.shards} | goal: ${world().goal()}`);
     return true;
   },
+  async walk([px, py]) {   // to a spot in map pixels, for carry-and-drop jobs
+    const [ix, iy] = tileOf(px, py);
+    return go((tx, ty) => tx === ix && ty === iy, null, null, `walk to ${ix},${iy}`);
+  },
   async exit(ch) {
     const w0 = world(), from = w0.state.area;
     if (!(w0.area.exits || {})[ch]) { say(`!! no exit ${ch} in ${from}`); return false; }

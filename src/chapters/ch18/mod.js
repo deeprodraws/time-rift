@@ -20,6 +20,7 @@
 // create, enterArea, update and act (an "act" is {mod: "..."} in the data).
 // Every flag this chapter keeps starts with "c18_".
 
+import { skipButton } from '../../core/testmode.js';
 import { paintArt, paintGround, PAL } from './art.js';
 import { TILE } from '../../core/tiles.js';
 import { txt, burst, floatText } from '../../core/ui.js';
@@ -41,6 +42,14 @@ const JOBS = {
   cane: { count: 'c18_cane_n', done: 'c18_cane_done', start: 'c18_planter_met', need: 3, color: 0x9aa84a, label: 'Cane at the mill',
           finish: ['Mill Hand', 'That is three bundles in the crusher. The planter owes you a word.'] },
 };
+
+// One trip: a single pickup holds every load the job still needs.
+const MANY = { chest: 'sea chests', book: 'English books', cane: 'bundles of sugar cane' };
+const loadsLeft = (S, job) => Math.max(1, job.need - (S.state.flags[job.count] || 0));
+function loadName(S, item) {
+  const n = JOBS[item] ? loadsLeft(S, JOBS[item]) : 1;
+  return n > 1 ? `${n} ${MANY[item]}` : ITEM_NAMES[item] || item;
+}
 
 const tx = x => x * TILE + 8;
 const ty = y => y * TILE + 14;
@@ -85,7 +94,7 @@ function openJob(S) {
 
 function hudText(S) {
   const f = flags(S), st = S.c18;
-  if (f.c18_carrying) return 'Carrying ' + (ITEM_NAMES[f.c18_carryItem] || 'a load');
+  if (f.c18_carrying) return 'Carrying ' + loadName(S, f.c18_carryItem);
   const open = openJob(S);
   if (open) return `${open.job.label}: ${Math.min(open.job.need, f[open.job.count] || 0)}/${open.job.need}`;
   const heard = (n, start, done, what) => (f[start] && !f[done] && (f[n] || 0) < 3 ? `${what}: ${f[n] || 0}/3` : '');
@@ -108,7 +117,6 @@ function refresh(S) {
   }
   const f = flags(S);
   setHud(S, hudText(S));
-  S.speedMul = f.c18_carrying ? 0.85 : 1;
   if (st.carryImg) st.carryImg.setVisible(!!f.c18_carrying);
   // the gold ring, its sign and its label show only while there is something to bring
   const open = openJob(S);
@@ -260,9 +268,8 @@ export function act(S, str) {
     if (!JOBS[arg]) return;
     f.c18_carrying = 1; f.c18_carryItem = arg; f.c18_carryArea = st.id;
     if (st.carryImg) st.carryImg.setTexture('c18_' + arg).setVisible(true);
-    S.speedMul = 0.85;
     sfx.play('pickup');
-    floatText(S, S.sx(S.px), S.sy(S.py - 34), 'Picked up ' + (ITEM_NAMES[arg] || arg), '#ffd75e');
+    floatText(S, S.sx(S.px), S.sy(S.py - 34), 'Picked up ' + loadName(S, arg), '#ffd75e');
     setHud(S, hudText(S));
     pickGoal(S);
   } else if (what === 'game') {
@@ -315,12 +322,11 @@ function stations(S) {
   for (const s of st.stations) {
     if (s.id !== STATION_FOR[f.c18_carryItem] || Math.hypot(s.x - S.px, s.y - S.py) > 24) continue;
     dropLoad(S);
-    const done = (f[job.count] || 0) + 1 >= job.need;
-    S.apply({ set: done ? [job.done] : [], add: { [job.count]: 1 } });
-    sfx.play(done ? 'phase' : 'pickup');
+    S.apply({ set: [job.done], add: { [job.count]: loadsLeft(S, job) } });
+    sfx.play('phase');
     burst(S, S.sx(s.x), S.sy(s.y - 8), job.color, 12, 26);
-    floatText(S, S.sx(s.x), S.sy(s.y - 30), `${job.label} (${Math.min(f[job.count], job.need)}/${job.need})`, '#ffd75e');
-    if (done) S.time.delayedCall(500, () => { if (!S.busy()) S.dialog.say([{ name: job.finish[0], text: job.finish[1] }]); });
+    floatText(S, S.sx(s.x), S.sy(s.y - 30), `${job.label} (${job.need}/${job.need})`, '#ffd75e');
+    S.time.delayedCall(500, () => { if (!S.busy()) S.dialog.say([{ name: job.finish[0], text: job.finish[1] }]); });
     return;
   }
 }
@@ -339,6 +345,7 @@ function minigame(S, kind) {
   const st = S.c18;
   if (!(GAMES[kind] || LEARN[kind]) || S.overlay) return;
   const root = S.panel(TITLES[kind] || 'Test');
+  skipButton(S, root, () => finish(true));
   // a painted backdrop behind the learning games (games.js paints its own fields)
   const bg = BACKDROPS[kind];
   if (bg && S.textures.exists(bg)) root.add(S.add.image(44, 46, bg).setOrigin(0));
@@ -429,7 +436,7 @@ function pickGoal(S) {
   // with a load in your arms the only goal is the gold ring
   if (f.c18_carrying && f.c18_carryArea === st.id) {
     const s = st.stations.find(x => x.id === STATION_FOR[f.c18_carryItem]);
-    if (s) { st.goal = [st.id, 'station']; S.goalText = `Take ${ITEM_NAMES[f.c18_carryItem]} to the gold ring: ${s.name}`; }
+    if (s) { st.goal = [st.id, 'station']; S.goalText = `Take ${loadName(S, f.c18_carryItem)} to the gold ring: ${s.name}`; }
   }
 }
 

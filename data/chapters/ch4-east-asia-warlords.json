@@ -2573,10 +2573,7 @@
          ],
          "mark": true,
          "do": {
-          "add": {
-           "rice": 1
-          },
-          "mod": "drop"
+          "mod": "deliver"
          }
         },
         {
@@ -2599,7 +2596,7 @@
         },
         {
          "lines": [
-          "We need three sacks from the storehouse to the north-east. Set each one down here, at the granary door. Watch the road. Bandits."
+          "We need three sacks from the storehouse to the north-east. Set them down here, at the granary door. Watch the road. Bandits."
          ],
          "if": [
           "zhu_met",
@@ -2687,7 +2684,7 @@
         {
          "lines": [
           "My master skims tax rice and stacks it here. Half of it was taken from that village.",
-          "I cannot hand it out myself. But if a sack walked off with you... one at a time, mind. Bandits watch the road."
+          "I cannot hand it out myself. But if three sacks walked off with you... all at once, mind. Bandits watch the road."
          ],
          "if": [
           "zhu_met",
@@ -2701,7 +2698,7 @@
         },
         {
          "lines": [
-          "You already have a sack. Off you go, quickly!"
+          "You already have the sacks. Off you go, quickly!"
          ],
          "if": [
           "carrying"
@@ -4007,7 +4004,7 @@
          "if": [
           "stock_start",
           "!got_rice",
-          "!carrying"
+          "!hold_rice"
          ],
          "mark": true,
          "do": {
@@ -4038,7 +4035,7 @@
          "if": [
           "stock_start",
           "!got_charcoal",
-          "!carrying"
+          "!hold_charcoal"
          ],
          "mark": true,
          "do": {
@@ -4068,7 +4065,7 @@
          "if": [
           "stock_start",
           "!got_hay",
-          "!carrying"
+          "!hold_hay"
          ],
          "mark": true,
          "do": {
@@ -4098,7 +4095,7 @@
          "if": [
           "stock_start",
           "!got_arrows",
-          "!carrying"
+          "!hold_arrows"
          ],
          "mark": true,
          "do": {
@@ -4128,7 +4125,7 @@
          "if": [
           "stock_start",
           "!got_rope",
-          "!carrying"
+          "!hold_rope"
          ],
          "mark": true,
          "do": {

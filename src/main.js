@@ -3,6 +3,7 @@ import { calcZoom, installScaling } from './core/pixel.js';
 import BootScene from './scenes/BootScene.js';
 import MenuScene from './scenes/MenuScene.js';
 import BattleScene from './scenes/BattleScene.js';
+import ArenaScene from './fight/arena.js';
 import ResultsScene from './scenes/ResultsScene.js';
 import CutsceneScene from './scenes/CutsceneScene.js';
 import WorldScene from './scenes/WorldScene.js';
@@ -14,6 +15,7 @@ import C4FieldScene from './chapters/ch4/FieldScene.js';
 import Ch3World, { Ch3Art } from './chapters/ch3/Ch3World.js';
 import { music } from './core/music.js';
 import { sfx } from './core/sfx.js';
+import { testOn, testAllowed, toggleTest } from './core/testmode.js';
 
 function start() {
   const z = calcZoom();
@@ -28,7 +30,7 @@ function start() {
     fps: { target: 60 },
     render: { antialias: false, powerPreference: 'high-performance' },
     banner: false,
-    scene: [BootScene, MenuScene, LobbyScene, HubScene, CutsceneScene, WorldScene, BattleScene, ResultsScene, Ch1WorldScene, Ch1ArtScene, SailScene, C4FieldScene, Ch3World, Ch3Art]
+    scene: [BootScene, MenuScene, LobbyScene, HubScene, CutsceneScene, WorldScene, BattleScene, ArenaScene, ResultsScene, Ch1WorldScene, Ch1ArtScene, SailScene, C4FieldScene, Ch3World, Ch3Art]
   });
   installScaling(game);
   window.timeRift = game;   // handy in the dev console
@@ -63,6 +65,18 @@ const gateOpen = () => !gate.classList.contains('hidden');
 window.addEventListener('keydown', ev => {
   if (gateOpen()) ev.stopImmediatePropagation();   // capture phase: runs before the game sees it
 }, true);
+
+// TEMPORARY test mode switch (see core/testmode.js). Remove before release.
+if (testAllowed()) {
+  const t = document.createElement('button');
+  t.type = 'button';
+  t.style.cssText = 'position:fixed;top:50px;left:8px;z-index:5;height:34px;border:2px solid;cursor:pointer;background:rgba(20,14,40,0.85);font:18px VT323,monospace;padding:0 10px';
+  const show = () => { const on = testOn(); t.textContent = on ? 'TEST: ON' : 'TEST: OFF'; t.style.color = t.style.borderColor = on ? '#ffd66b' : '#6d6796'; };
+  t.addEventListener('pointerdown', ev => ev.stopPropagation());
+  t.addEventListener('click', () => { toggleTest(); show(); t.blur(); });
+  show();
+  document.body.appendChild(t);
+}
 
 // Browsers only allow sound after a click or key press. M mutes everything.
 window.addEventListener('pointerdown', () => { if (!gateOpen()) music.unlock(); });

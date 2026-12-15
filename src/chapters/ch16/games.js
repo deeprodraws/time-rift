@@ -223,7 +223,7 @@ const monsoon = {
 
 // ---------------------------------------------------------------- 2. the monopoly
 
-const ISLES = [[96, 100, true], [112, 178, false], [216, 126, false], [272, 182, false], [328, 100, false], [388, 158, false]];
+const ISLES = [[96, 112, true], [112, 178, false], [216, 126, false], [272, 182, false], [328, 100, false], [388, 158, false]];
 
 const monopoly = {
   goal: 'Hold the Dutch spice price until the fleet sails home',
@@ -235,7 +235,7 @@ const monopoly = {
   run(E) {
     const S = E.S, TIME = 50;
     sea(E, 0x3a7a80, 0x2a6a74, 0x1c4a5c);
-    let price = 70, time = TIME, next = 0.4, sx = 96, sy = 126, tx = sx, ty = sy;
+    let price = 70, time = TIME, next = 0.4, sx = 160, sy = 132, tx = sx, ty = sy;
     const isles = ISLES.map(([x, y, ours]) => {
       E.add(S.add.ellipse(x + 3, y + 5, 58, 24, 0x0a1a24, 0.5));
       E.add(S.add.ellipse(x, y, 56, 24, 0xd8b078));

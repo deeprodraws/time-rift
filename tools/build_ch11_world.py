@@ -242,7 +242,7 @@ FLORENCE_PEOPLE = {
         T(['Sponsor the painters, train the army, write the letters. Ruling a city is a lot of work.']),
     ]),
     'secretary': NPC("Ruler's Secretary", 'c11_secretary', [
-        T(['A sealed letter for an ambassador. Do not read it. Well, do not get caught reading it.'], ['florence_start', 'letters<3', '!carrying'], True, {'mod': 'carry:letter'}),
+        T(['Sealed letters for the ambassadors. Do not read them. Well, do not get caught reading them.'], ['florence_start', 'letters<3', '!carrying'], True, {'mod': 'carry:letter'}),
         T(['So many letters. Diplomacy is mostly ink.']),
     ]),
     'amb1': NPC('Ambassador from Venice', 'c11_amb1', [T(['Venice and Florence keep watch on each other. That is what I am for.'])]),
@@ -584,7 +584,7 @@ FRANCE_PEOPLE = {
         T(['Your king is also patron of the arts. My academies even standardize the French language.']),
     ], hideIf=PARIS),
     'chamberlain': NPC('Chamberlain', 'c11_chamberlain', [
-        T(['An invitation to the palace, sealed with the royal seal. Do not crease it.'], ['court_start', 'invites<3', '!carrying'], True, {'mod': 'carry:invite'}),
+        T(['The invitations to the palace, sealed with the royal seal. Do not crease them.'], ['court_start', 'invites<3', '!carrying'], True, {'mod': 'carry:invite'}),
         T(['Balls, banquets, card games. Keeping nobles busy is a full-time job.']),
     ], hideIf=PARIS),
     'noble1': NPC('Duke', 'c11_noble1', [
@@ -701,7 +701,7 @@ YORK_PEOPLE = {
         T(['No factory here. I hand out raw wool to families in their cottages. They spin and weave at home, for pay.',
            'It is called the domestic system. Hundreds of thousands work this way now. Take wool to the four cottages.'], ['!cloth_start'], True,
           {'set': ['cloth_start']}),
-        T(['Four cottages, four bundles. Here, take one.'], ['cloth_start', 'wool<4', '!carrying'], True, {'mod': 'carry:wool'}),
+        T(['Four cottages, four bundles. Here, take them all.'], ['cloth_start', 'wool<4', '!carrying'], True, {'mod': 'carry:wool'}),
         T(['Every family is working. Farming takes fewer hands now, so the spare hands make cloth.',
            'Take this. My accounts are tidy, and this was not in them.'], ['wool>=4', '!cloth_done'], True,
           {'set': ['cloth_done'], 'shards': 1, 'note': 'In the domestic system, capitalist merchants handed out supplies and orders and rural workers made cloth at home for pay. Hundreds of thousands of people worked this way.'}),

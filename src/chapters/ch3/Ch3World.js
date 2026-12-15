@@ -21,6 +21,7 @@
 // Data lives in data/chapters/ch3-mongol-empire.json, built by
 // tools/build_ch3_world.py, which documents the extra fields.
 
+import { skipButton } from '../../core/testmode.js';
 import WorldScene from '../../scenes/WorldScene.js';
 import { W, H } from '../../config.js';
 import { TILE } from '../../core/tiles.js';
@@ -368,6 +369,7 @@ export default class Ch3World extends WorldScene {
     // The learning version (src/minigames/learn/ch3.js) replaces the timing bar.
     if (LEARN.catapult) {
       const root = this.panel('LOAD THE CATAPULT');
+      skipButton(this, root, () => { this.closeOverlay(); this.towerFalls(def); });
       playLearn(this, root, LEARN.catapult, won => {
         this.closeOverlay();
         if (won) this.towerFalls(def);

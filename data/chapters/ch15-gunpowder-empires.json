@@ -859,7 +859,7 @@
         },
         {
          "lines": [
-          "Your arms are full already. Tie those on a cannon first."
+          "You have enough strips already. Go and tie the guns together."
          ],
          "if": [
           "babur_met",
@@ -1916,7 +1916,7 @@
        "talk": [
         {
          "lines": [
-          "Silk for the carpet master? Take this bale across the square to his workshop."
+          "Silk for the carpet master? Take these bales across the square to his workshop."
          ],
          "if": [
           "abbas_met",
@@ -1930,7 +1930,7 @@
         },
         {
          "lines": [
-          "Deliver the bale you have first. My hands are busy enough."
+          "You have the bales already. My hands are busy enough."
          ],
          "if": [
           "abbas_met",
@@ -2503,7 +2503,7 @@
        "talk": [
         {
          "lines": [
-          "Scented, sweetened ices, all the way from the mountains. Take one and run, it melts fast in this heat!"
+          "Scented, sweetened ices, all the way from the mountains. Take the pots and run, they melt fast in this heat!"
          ],
          "if": [
           "ice_start",
@@ -2517,7 +2517,7 @@
         },
         {
          "lines": [
-          "You still have an ice. Run it to the pavilion, quick!"
+          "You still have the ices. Run them to the pavilion, quick!"
          ],
          "if": [
           "ice_start",

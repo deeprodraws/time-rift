@@ -146,7 +146,7 @@ def quiz(lines, cond, flag, win):
 
 def give(kind, line, job, done):
     return (S([line], [job, '!' + done, '!carrying'], mod='carry:' + kind),
-            T(['Get that one where it belongs first.'], ['carrying']))
+            T(['Get those where they belong first.'], ['carrying']))
 
 
 # ==========================================================================
@@ -216,7 +216,7 @@ SARAJEVO = dict([
       T(["Austria holds a blank check from the kaiser. Serbia cannot accept its demands."], ['sides_played']),
       T(["Come back when you have heard what is piling up in this town."])),
     P('student', 'Newsboy', 'c22_student',
-      *give('news', "Here, one bundle. The station is over the river. Mind the bridge!", 'c22_news_job', 'c22_news_done'),
+      *give('news', "Here are the bundles. The station is over the river. Mind the bridge!", 'c22_news_job', 'c22_news_done'),
       quiz(["Test me! What do the words of the war mean? Get it right and I will give you my lucky stone."], ['c22_ed_met', '!c22_q1'], 'c22_q1', "Correct! A deal is a deal."),
       T(["Extra! Extra! Some say a war would sort out all the quarrels. I doubt it."])),
 ])
@@ -266,7 +266,7 @@ FRONT = dict([
       T(["The French runner needs help with messages. Keep your head down."], ['c22_supply_done', '!trench_played']),
       T(["Rats, lice, cold rain. And we were told it would be short."])),
     P('quarter', 'Quartermaster', 'c22_quarter',
-      *give('supply', "One crate. Boots, bread and shells. An army short of these slows right down.", 'c22_wf_met', 'c22_supply_done'),
+      *give('supply', "The crates. Boots, bread and shells. An army short of these slows right down.", 'c22_wf_met', 'c22_supply_done'),
       quiz(["Quick question for a quick reward. What does this word mean?"], ['c22_wf_met', '!c22_q2'], 'c22_q2', "Right. Here, extra ration. It glows."),
       T(["By the Marne the Germans were tired and short of boots, food and ammunition."])),
     P('french', 'French Runner', 'c22_french',
@@ -330,7 +330,7 @@ HOME = dict([
       T(["The man from the ministry wants a censor. Go and see him."], ['c22_shell_done', '!home_played']),
       T(["Shorter hems, smoking in public, going out without a chaperone. Gran is shocked."])),
     P('union', 'Shell Filler', 'c22_union',
-      *give('shell', "One shell. Do not drop it. Please.", 'c22_home_met', 'c22_shell_done'),
+      *give('shell', "The shells. Do not drop them. Please.", 'c22_home_met', 'c22_shell_done'),
       S(["Union chiefs now sit on boards that run production. Some workers say our leaders went too far to the government side."], ['!c22_union_met'],
         'Governments gave socialist and union leaders seats on boards running war industry. Some workers rejected them and became louder critics of the war.', 'c22_union_met'),
       T(["In Russia and Germany the protests keep growing."])),
@@ -485,7 +485,7 @@ BOMBAY = dict([
       T(["Speak with the lawyer. Our march needs a steady hand."], ['c22_cloth_done', '!raj_played']),
       T(["Cloth we spin ourselves means we need not buy what Britain makes."])),
     P('spinner', 'Spinner', 'c22_spinner',
-      *give('cloth', "One bundle of our own cloth. Every thread spun by hand, much of it by women.", 'c22_gandhi_met', 'c22_cloth_done'),
+      *give('cloth', "Bundles of our own cloth. Every thread spun by hand, much of it by women.", 'c22_gandhi_met', 'c22_cloth_done'),
       T(["Women do the spinning, and more and more of us march too."])),
     P('lawyer', 'Congress Lawyer', 'c22_lawyer',
       S(["The Congress Party began in 1885 like a study club. Now we face the police.",
@@ -729,41 +729,30 @@ CAUSE = [('Germany built a navy to rival Britain', 'Britain moved closer to Fran
     ('Egyptian delegates were barred from Versailles', 'Mass revolt broke out in 1919'),
     ('Britain promised Palestine to two peoples', 'Hostility grew between Arabs and Zionists')]
 
-A = lambda sprite, x, **k: dict({'sprite': sprite, 'x': x}, **k)
-PR = lambda kind, x, **k: dict({'kind': kind, 'x': x}, **k)
-B = lambda at, do, **k: dict({'at': at, 'do': do}, **k)
-HEROES = [A('hero_knight', 150, hidden=True), A('hero_archer', 210, hidden=True),
-          A('hero_mage', 270, hidden=True, flip=True), A('hero_healer', 330, hidden=True, flip=True)]
-
-
-def shot(bg, lines, actors, **k):
-    return dict({'bg': bg, 'actors': actors, 'lines': [l if isinstance(l, dict) else {'text': l} for l in lines],
-                 'cam': {'from': [190, 104, 1.2], 'to': [290, 104, 1.2], 'dur': 8500}}, **k)
-
-
+# every shot is painted in src/cutscenes/ch22.js
 CUTSCENES = {
     'intro': [
-        shot('city', ['Europe has split into two armed camps, rivals in colonies, warships and armies.',
-                      'Then a shot in Sarajevo kills the heir to the Austro-Hungarian throne.'],
-             [A('c22_student', 200, id='stu'), A('c22_editor', 280, id='ed', flip=True)], time='smoke', title='Descent into the Abyss', sub='Sarajevo, July 1914'),
-        shot('storm', ['One power mobilizes, then another. Within weeks the great powers and their empires are at war.'],
-             [A('c22_german', 190, id='g'), A('c22_french', 290, id='f', flip=True)], time='dark', cut='wipe', title='The alliances lock', sub='August 1914',
-             props=[PR('cannon', 130), PR('cannon', 350, flip=True)]),
-        shot('battle', ['Most expected a short war. Instead millions dig into the mud.',
-                        {'text': 'Above the wire a rift tears open, and the heroes fall into the trenches of time.', 'do': [B(0, 'flash', color=0xc9b8ff)]}],
-             [A('c22_sergeant', 210, id='s'), A('c22_african', 270, id='a', flip=True)], time='smoke', cut='wipe', title='Stalemate', sub='The Western Front'),
+        {'anim': 'ch22/sarajevo', 'title': 'Descent into the Abyss', 'sub': 'Sarajevo, July 1914',
+         'lines': [
+             {'text': 'Europe has split into two armed camps, rivals in colonies, warships and armies.'},
+             {'text': 'Then a shot in Sarajevo kills the heir to the Austro-Hungarian throne.'}]},
+        {'anim': 'ch22/mobilize', 'title': 'The alliances lock', 'sub': 'August 1914', 'cut': 'wipe',
+         'lines': [
+             {'text': 'One power mobilizes, then another. Within weeks the great powers and their empires are at war.'}]},
+        {'anim': 'ch22/trench', 'title': 'Stalemate', 'sub': 'The Western Front', 'cut': 'wipe',
+         'lines': [
+             {'text': 'Most expected a short war. Instead millions dig into the mud.'},
+             {'text': 'Above the wire a rift tears open, and the heroes fall into the trenches of time.'}]},
     ],
     'outro': [
-        shot('desert', ['The war drained Europe and lifted the United States and Japan.',
-                        'The winners kept their empires for now, but the fight to end them had gathered strength.'],
-             [A('c22_gandhi', 200, id='gan'), A('c22_hamida', 250, id='ham'), A('c22_zaghlul', 300, id='zag', flip=True)],
-             time='dusk', title='A world shaken', sub="Europe's grip begins to slip"),
-        {'bg': 'seanight', 'weather': 'stars',
-         'cam': {'from': [240, 100, 1.1], 'to': [240, 90, 1.25], 'dur': 4000},
-         'props': [PR('rift', 240, id='rift', y=82, open=True)],
-         'actors': [dict(h, hidden=False) for h in HEROES],
-         'beats': [B(900, 'hop', who='hero*'), B(1300, 'rift', prop='rift', close=True), B(2400, 'flash', color=0xc9b8ff)],
-         'lines': [{'text': 'The rift closes over the Nile. Many of those promises are still waiting.'}]}],
+        {'anim': 'ch22/shaken', 'title': 'A world shaken', 'sub': "Europe's grip begins to slip",
+         'lines': [
+             {'text': 'The war drained Europe and lifted the United States and Japan.'},
+             {'text': 'The winners kept their empires for now, but the fight to end them had gathered strength.'}]},
+        {'anim': 'ch22/nile',
+         'lines': [
+             {'text': 'The rift closes over the Nile. Many of those promises are still waiting.'}]},
+    ],
 }
 
 CHAPTER = {

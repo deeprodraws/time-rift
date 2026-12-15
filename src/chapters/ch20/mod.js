@@ -18,6 +18,7 @@
 // launch.js imports this file (world.module) and calls boot. WorldScene calls
 // create, enterArea, update and act (an "act" is {mod: "..."} in the data).
 
+import { skipButton } from '../../core/testmode.js';
 import { paintArt, gameBackdrop, paintGround, paintPlace, propsOf } from './art.js';
 import { GAMES } from './games.js';
 import { TILE } from '../../core/tiles.js';
@@ -41,6 +42,14 @@ const JOBS = {
   chest: { count: 'chests', done: 'chests_done', need: 3, color: 0x5a3a22, label: 'Chests in the yard',
            finish: ["Lin's Guard", 'Three chests, ready to be destroyed. Report to Commissioner Lin.'] },
 };
+
+// One trip: a single pickup holds every load the job still needs.
+const MANY = { arms: 'crates of arms', tracts: 'bundles of tracts', bale: 'bales of cotton', chest: 'chests of opium' };
+const loadsLeft = (S, job) => Math.max(1, job.need - (S.state.flags[job.count] || 0));
+function loadName(S, item) {
+  const n = JOBS[item] ? loadsLeft(S, JOBS[item]) : 1;
+  return n > 1 ? `${n} ${MANY[item]}` : ITEM_NAMES[item] || item;
+}
 
 const tx = x => x * TILE + 8;
 const ty = y => y * TILE + 14;
@@ -75,7 +84,7 @@ function visible(S, def) {
 
 function hudText(S) {
   const f = flags(S), id = S.c20.id;
-  if (f.carrying) return 'Carrying ' + (ITEM_NAMES[f.carryItem] || 'a load');
+  if (f.carrying) return 'Carrying ' + loadName(S, f.carryItem);
   if (id === 'istanbul' && f.mahmud_met && !f.arms_done) return `Crates in the barracks: ${f.arms || 0}/3`;
   if (id === 'istanbul08' && f.yt_met && !f.tracts_done) return `Tracts delivered: ${f.tracts || 0}/3`;
   if (id === 'cairo' && f.abduh_met && !f.cotton_done) return `Cotton on the boat: ${f.cotton || 0}/3`;
@@ -97,7 +106,6 @@ function refresh(S) {
   }
   const f = flags(S);
   setHud(S, hudText(S));
-  S.speedMul = f.carrying ? 0.85 : 1;
   if (st.carryImg) st.carryImg.setVisible(!!f.carrying);
   pickGoal(S);
 }
@@ -243,9 +251,8 @@ export function act(S, str) {
   if (what === 'carry') {
     f.carrying = 1; f.carryItem = arg; f.carryArea = st.id;
     if (st.carryImg) st.carryImg.setTexture('c20_' + arg).setVisible(true);
-    S.speedMul = 0.85;
     sfx.play('pickup');
-    floatText(S, S.sx(S.px), S.sy(S.py - 34), 'Picked up ' + (ITEM_NAMES[arg] || arg), '#ffd75e');
+    floatText(S, S.sx(S.px), S.sy(S.py - 34), 'Picked up ' + loadName(S, arg), '#ffd75e');
     setHud(S, hudText(S));
     showRings(S);
     pickGoal(S);
@@ -306,12 +313,11 @@ function stations(S) {
   for (const s of st.stations) {
     if (s.id !== STATION_FOR[f.carryItem] || Math.hypot(s.x - S.px, s.y - S.py) > 24) continue;
     dropLoad(S);
-    const done = (f[job.count] || 0) + 1 >= job.need;
-    S.apply({ set: done ? [job.done] : [], add: { [job.count]: 1 } });
-    sfx.play(done ? 'phase' : 'pickup');
+    S.apply({ set: [job.done], add: { [job.count]: loadsLeft(S, job) } });
+    sfx.play('phase');
     burst(S, S.sx(s.x), S.sy(s.y - 8), job.color, 12, 26);
-    floatText(S, S.sx(s.x), S.sy(s.y - 30), `${job.label} (${Math.min(f[job.count], job.need)}/${job.need})`, '#ffd75e');
-    if (done) S.time.delayedCall(500, () => S.dialog.say([{ name: job.finish[0], text: job.finish[1] }]));
+    floatText(S, S.sx(s.x), S.sy(s.y - 30), `${job.label} (${job.need}/${job.need})`, '#ffd75e');
+    S.time.delayedCall(500, () => S.dialog.say([{ name: job.finish[0], text: job.finish[1] }]));
     return;
   }
 }
@@ -328,6 +334,7 @@ function minigame(S, kind) {
   const st = S.c20;
   if (!GAMES[kind] && !LEARN[kind]) return;
   const root = S.panel(TITLES[kind] || 'Test');
+  skipButton(S, root, () => finish(true));
   // a painted, darkened scene behind the cards (the river game paints its own)
   const bg = gameBackdrop(S, kind);
   if (bg) root.add(S.add.image(42, 48, bg).setOrigin(0));

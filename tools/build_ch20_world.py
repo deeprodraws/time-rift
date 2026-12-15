@@ -197,8 +197,8 @@ ISTANBUL_PEOPLE = {
         T(["The Western powers have made a shambles of my empire. So I will learn from them. East of here, the years run on."]),
     ]),
     'advisor': NPC("European Advisor", 'c20_advisor', [
-        T(["For the sultan's barracks? Take a crate. Try to look bored."], ['mahmud_met', '!arms_done', '!carrying'], True, {'mod': 'carry:arms'}),
-        T(["One crate at a time. Off you go."], ['mahmud_met', '!arms_done', 'carrying']),
+        T(["For the sultan's barracks? Take the crates. Try to look bored."], ['mahmud_met', '!arms_done', '!carrying'], True, {'mod': 'carry:arms'}),
+        T(["You have the crates. Off you go."], ['mahmud_met', '!arms_done', 'carrying']),
         T(["The sultan hired men like me to help train his new soldiers. Quietly, for now.",
            "Europe's armies have leapt ahead in weapons and training. The Ottoman armies never had the money to keep up."],
           ['!advisor_met'], True, {'set': ['advisor_met'], 'note': "Ottoman leaders were caught up in quarrels, and their armies lacked the resources to match the great advances in weapons and training made by their European rivals."}),
@@ -307,8 +307,8 @@ ISTANBUL08_PEOPLE = {
         T(["Before 1908 every plot of ours failed. We quarrelled among ourselves, and the police did the rest."]),
     ]),
     'printer': NPC("Secret Printer", 'c20_printer', [
-        T(["For the barracks? Here is a bundle. If anyone asks, it is poetry."], ['yt_met', '!tracts_done', '!carrying'], True, {'mod': 'carry:tracts'}),
-        T(["Deliver that one first. My nerves cannot take two at once."], ['yt_met', '!tracts_done', 'carrying']),
+        T(["For the barracks? Here are the bundles. If anyone asks, it is poetry."], ['yt_met', '!tracts_done', '!carrying'], True, {'mod': 'carry:tracts'}),
+        T(["Deliver those first. My nerves cannot take any more."], ['yt_met', '!tracts_done', 'carrying']),
         T(["Our hidden presses print tracts against the regime, with the steps we must take to modernize and save the empire.",
            "The police would dearly love to find this house."],
           ['!printer_met'], True, {'set': ['printer_met'], 'note': 'Secret Young Turk printing presses turned out tracts that denounced the regime of Abdul Hamid and set out further steps to modernize and so save the empire.'}),
@@ -408,7 +408,7 @@ CAIRO_PEOPLE = {
     'abduh': NPC("Muhammad Abduh", 'c20_abduh', [
         T(["Welcome to al-Azhar, Cairo's ancient Muslim university. Thinkers from all over the Islamic world meet here.",
            "My teacher al-Afghani and I say Muslims must borrow science and technology from the West, and learn to invent again.",
-           "But first see why Egypt is in trouble. The khedive's treasurer needs cotton hauled to the Nile boat. Ask the farmer for a bale."],
+           "But first see why Egypt is in trouble. The khedive's treasurer needs cotton hauled to the Nile boat. Ask the farmer for the bales."],
           ['!abduh_met'], True, {'set': ['abduh_met'], 'note': 'In the mid-1800s al-Azhar university in Cairo became a meeting place for Muslim thinkers. Al-Afghani and Muhammad Abduh, his follower, urged borrowing Western science and technology.'}),
         T(["Three bales of cotton, from the farmer in the fields to the boat on the Nile. Then talk to the treasurer."], ['abduh_met', '!cotton_done']),
         T(["Islamic civilization once taught Europe much in science and mathematics. It is fitting that we learn from them now.",
@@ -430,8 +430,8 @@ CAIRO_PEOPLE = {
         T(["I am very old. I have seen Mamluks, Frenchmen, Albanians and now the British. Only the pyramids stay the same."]),
     ]),
     'farmer': NPC("Cotton Farmer", 'c20_farmer', [
-        T(["For the treasurer's boat? Take a bale. It is lighter than it looks. Sorry, heavier."], ['abduh_met', '!cotton_done', '!carrying'], True, {'mod': 'carry:bale'}),
-        T(["You have a bale already. The boat is on the river, east of here."], ['abduh_met', '!cotton_done', 'carrying']),
+        T(["For the treasurer's boat? Take the bales. They are lighter than they look. Sorry, heavier."], ['abduh_met', '!cotton_done', '!carrying'], True, {'mod': 'carry:bale'}),
+        T(["You have the bales already. The boat is on the river, east of here."], ['abduh_met', '!cotton_done', 'carrying']),
         T(["Cotton, cotton, cotton. The rulers want it for the markets of Europe, so we grow less grain.",
            "The landlords grow fat and we go hungry."],
           ['!farmer_met'], True, {'set': ['farmer_met'], 'note': "Under Muhammad Ali's successors cotton spread at the expense of food crops. Landlords grew rich, most peasants went hungry, and Egypt came to depend on a single export."}),
@@ -635,8 +635,8 @@ CANTON_PEOPLE = {
         T(["Edicts against opium go back to the early 1700s. Nobody enforced them. I do."]),
     ]),
     'guard': NPC("Warehouse Guard", 'c20_guard', [
-        T(["By order of Commissioner Lin. One chest. Do not open it, do not sniff it."], ['lin_met', '!chests_done', '!carrying'], True, {'mod': 'carry:chest'}),
-        T(["Take that one to the yard first."], ['lin_met', '!chests_done', 'carrying']),
+        T(["By order of Commissioner Lin. The chests. Do not open them, do not sniff them."], ['lin_met', '!chests_done', '!carrying'], True, {'mod': 'carry:chest'}),
+        T(["Take those to the yard first."], ['lin_met', '!chests_done', 'carrying']),
         T(["Each chest weighs 133 pounds. I know, because I have moved a great many today."],
           ['!guard_met'], True, {'set': ['guard_met']}),
         T(["When we chased the dealers out of Canton in the 1820s, they only moved to nearby islands and hidden coves."]),
@@ -1002,50 +1002,29 @@ CAUSE = [
 # Cutscenes
 # ==========================================================================
 
-A = lambda sprite, x, **k: dict({'sprite': sprite, 'x': x}, **k)
-PR = lambda kind, x, **k: dict({'kind': kind, 'x': x}, **k)
-B = lambda at, do, **k: dict({'at': at, 'do': do}, **k)
-HEROES = [A('hero_knight', 150, hidden=True), A('hero_archer', 210, hidden=True),
-          A('hero_mage', 270, hidden=True, flip=True), A('hero_healer', 330, hidden=True, flip=True)]
-
 CUTSCENES = {
     'intro': [
-        {'bg': 'china', 'time': 'dusk', 'title': '1750 - 1900', 'sub': 'Civilizations in crisis',
-         'cam': {'from': [150, 104, 1.2], 'to': [300, 100, 1.2], 'dur': 10000},
-         'actors': [A('c20_hong', 230, id='hong')],
+        {'anim': 'ch20/exam', 'title': '1750 - 1900', 'sub': 'Civilizations in crisis',
          'lines': [
              {'text': "Hong Xiuquan, a peasant's son from China's southeast coast, has failed the state exams four times. His family's hopes rode on him."},
              {'text': 'Soon he will believe God has given him a sword. Tens of thousands will follow him against the Qing dynasty.'}]},
-        {'bg': 'city', 'time': 'dusk', 'title': 'The Ottoman Empire', 'sub': 'Two centuries of lost land', 'cut': 'wipe',
-         'cam': {'from': [240, 110, 1.3], 'to': [240, 100, 1.1], 'dur': 9000},
-         'actors': [A('c20_mahmud', 215, id='mahmud'), A('c20_janissary', 275, id='jan', flip=True)],
+        {'anim': 'ch20/window', 'title': 'The Ottoman Empire', 'sub': 'Two centuries of lost land', 'cut': 'wipe',
          'lines': [
              {'text': 'Far to the east, the Ottoman Empire is in trouble too. Weak sultans, landowners who keep the taxes, and Russia pressing from the north.'},
              {'text': 'Sultan Mahmud II has a plan. It begins with the Janissaries, the old army that toppled the sultan before him.'}]},
-        {'bg': 'desert', 'time': 'day', 'weather': 'sand', 'title': 'Egypt', 'sub': 'The Islamic heartlands', 'cut': 'wipe',
-         'cam': {'from': [180, 104, 1.2], 'to': [290, 100, 1.2], 'dur': 8000},
-         'actors': [A('c20_veteran', 240, id='vet')],
+        {'anim': 'ch20/pyramids', 'title': 'Egypt', 'sub': 'The Islamic heartlands', 'cut': 'wipe',
          'lines': [
              {'text': "In Egypt, French guns shatter the Mamluk cavalry beneath the pyramids. Muslim thinkers ask how to answer the power of Europe."}]},
-        {'bg': 'walls', 'time': 'dawn', 'title': 'Istanbul', 'sub': '1826', 'cut': 'fade',
-         'cam': {'from': [240, 110, 1.3], 'to': [240, 100, 1.1], 'dur': 8000},
-         'actors': [A('c20_agent', 240, id='agent')],
+        {'anim': 'ch20/gate', 'title': 'Istanbul', 'sub': '1826', 'cut': 'fade',
          'lines': [
-             {'text': 'Old empires, and one hard century. A rift tears open over Istanbul, and the heroes step out by the palace gate.',
-              'do': [B(0, 'flash', color=0xc9b8ff)]}]},
+             {'text': 'Old empires, and one hard century. A rift tears open over Istanbul, and the heroes step out by the palace gate.'}]},
     ],
     'outro': [
-        {'bg': 'china', 'time': 'dusk', 'title': 'Empires in crisis', 'sub': 'Reform, revolt and retreat',
-         'cam': {'from': [240, 110, 1.3], 'to': [240, 104, 1.0], 'dur': 9000},
-         'actors': [A('c20_reformer', 240, id='ref')],
+        {'anim': 'ch20/legacy', 'title': 'Empires in crisis', 'sub': 'Reform, revolt and retreat',
          'lines': [
              {'text': 'The Ottomans lost most of their lands and held on. Islam was shaken but survived, with many centers to defend and a faith to rally around.'},
              {'text': 'In China the end of Qing rule and the end of the exams shook a way of life more than two thousand years old. Neither land was fully colonized.'}]},
-        {'bg': 'china', 'time': 'night', 'weather': 'stars',
-         'cam': {'from': [240, 100, 1.1], 'to': [240, 90, 1.25], 'dur': 4000},
-         'props': [PR('rift', 240, id='rift', y=82, open=True)],
-         'actors': [dict(h, hidden=False) for h in HEROES],
-         'beats': [B(900, 'hop', who='hero*'), B(1300, 'rift', prop='rift', close=True), B(2400, 'flash', color=0xc9b8ff)],
+        {'anim': 'ch20/garden',
          'lines': [{'text': 'The rift closes over the imperial garden. The marble boat stays exactly where it is.'}]}],
 }
 
@@ -1078,7 +1057,7 @@ def player_text():
     out = []
     def walk(o, key=''):
         if isinstance(o, str):
-            if key not in ('sprite', 'to', 'at', 'as', 'if', 'mod', 'id', 'showIf', 'hideIf', 'module', 'start', 'kind', 'done', 'bg', 'time', 'weather', 'cut', 'do', 'side', 'mark', 'prop', 'map', 'who'):
+            if key not in ('sprite', 'to', 'at', 'as', 'if', 'mod', 'id', 'showIf', 'hideIf', 'module', 'start', 'kind', 'done', 'anim', 'cut', 'do', 'side', 'mark', 'prop', 'map', 'who'):
                 out.append(o)
         elif isinstance(o, dict):
             for k, v in o.items():
@@ -1095,8 +1074,6 @@ CARRY = {'arms': ('arms', 'arms_done', 'armory', 'istanbul'), 'tracts': ('tracts
          'bale': ('cotton', 'cotton_done', 'boat', 'cairo'), 'chest': ('chests', 'chests_done', 'yard', 'canton')}
 GAMES = ['kettles', 'reforms', 'khedive', 'mahdi', 'opium', 'names']
 MOD_FLAGS = {'never', 'carrying'} | {g + '_played' for g in GAMES} | {c[0] for c in CARRY.values()} | {c[1] for c in CARRY.values()}
-BACKDROPS = {'court', 'estate', 'battle', 'kamakura', 'sea', 'storm', 'city', 'plain', 'garden', 'walls', 'hall', 'camp', 'shelter',
-             'steppe', 'china', 'castle', 'harbor', 'ocean', 'seanight', 'savanna', 'desert', 'lake', 'aztec', 'andes', 'rift'}
 SHARED_SPRITES = {'hero_knight', 'hero_archer', 'hero_mage', 'hero_healer', 'gull', 'pigeon'}
 
 
@@ -1193,8 +1170,8 @@ def check():
     # sprites: every picture used is painted by art.js (or is a shared one)
     for shots in CUTSCENES.values():
         for s in shots:
-            if s['bg'] not in BACKDROPS: errs.append(f'unknown backdrop {s["bg"]}')
-            for ac in s.get('actors', []): sprites_used.add(ac['sprite'])
+            shot = s['anim'].split('/')[1]
+            if not re.search(r'^export default \{.*\b' + shot + r'\b', read('src/cutscenes/ch20.js'), re.M): errs.append(f'no animated shot {s["anim"]}')
     sprites_used.add(CHAPTER['boss']['sprite'])
     sprites_used.update(CHAPTER['boss']['bullets'].values())
     if art:

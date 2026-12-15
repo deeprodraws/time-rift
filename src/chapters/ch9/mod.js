@@ -28,6 +28,7 @@
 // launch.js imports this file (world.module) and calls boot. WorldScene calls
 // create, enterArea, update and act (an "act" is {mod: "..."} in the data).
 
+import { skipButton } from '../../core/testmode.js';
 import { paintArt, paintFloor, panelArt } from './art.js';
 import { TILE } from '../../core/tiles.js';
 import { txt, burst, floatText, button } from '../../core/ui.js';
@@ -36,6 +37,23 @@ import { rand } from '../../core/util.js';
 import { W, H } from '../../config.js';
 import { playLearn } from '../../minigames/learn.js';
 import { LEARN } from '../../minigames/learn/ch9.js';
+
+// One trip: every gift in your arms at once, and one tray of broth for all the
+// beds. (f.carryItem alone covers a save made while carrying a single load.)
+const LOADS = ['broth', 'fish', 'crops', 'game'];
+const held = f => LOADS.filter(k => f['hold_' + k] || (f.carrying && f.carryItem === k));
+const listText = names => names.length < 2 ? names.join('') : names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
+function carryText(S) {
+  const st = S.c9, f = S.state.flags, lines = (st.c && st.c.carry) || {}, have = held(f);
+  if (have.length === 1 && have[0] === 'broth') {
+    const n = st.stations.filter(s => s.item === 'broth' && !f['got_' + s.id]).length;
+    if (n > 1) return `Carrying ${n} bowls of broth`;
+  }
+  if (have.length < 2) return lines[have[0]] || 'Carrying something';
+  return 'Carrying ' + listText(have.map(k => (lines[k] || k).replace('Carrying ', '')));
+}
+const GIFTS = [['fish', 'fisher'], ['crops', 'farmer'], ['game', 'hunter']];
+const giftsLeft = f => GIFTS.filter(([k]) => !f['got_' + k] && !held(f).includes(k)).map(([, who]) => who);
 
 const tx = x => x * TILE + 8;
 const ty = y => y * TILE + 14;
@@ -89,9 +107,7 @@ function refresh(S) {
     if (key) d.img.setTexture(key);
     if (d.sh) d.sh.setVisible(!!key);
   }
-  const carry = st.c.carry || {};
-  setHud(S, f.carrying ? (carry[f.carryItem] || 'Carrying something') : '');
-  S.speedMul = f.carrying ? 0.85 : 1;
+  setHud(S, f.carrying ? carryText(S) : '');
   if (st.carryImg) st.carryImg.setVisible(!!f.carrying);
   pickGoal(S);
 }
@@ -160,10 +176,12 @@ export function act(S, str) {
   const st = S.c9, f = flags(S);
   const [what, arg] = str.split(':');
   if (what === 'carry') {
+    const items = held(f).concat(arg);   // keep what is already in your arms
     f.carrying = 1; f.carryItem = arg; f.carryArea = st.id;
+    for (const k of items) f['hold_' + k] = 1;
     if (st.carryImg) st.carryImg.setTexture('c9_' + arg).setVisible(true);
     sfx.play('pickup');
-    floatText(S, S.sx(S.px), S.sy(S.py - 34), ((st.c && st.c.carry) || {})[arg] || 'Picked up', '#ffd75e');
+    floatText(S, S.sx(S.px), S.sy(S.py - 34), carryText(S), '#ffd75e');
   } else if (what === 'drop') {
     dropLoad(S);
   } else if (what === 'game') {
@@ -176,6 +194,7 @@ export function act(S, str) {
 function dropLoad(S) {
   const f = flags(S);
   delete f.carrying; delete f.carryItem; delete f.carryArea;
+  for (const k of LOADS) delete f['hold_' + k];
   if (S.c9.carryImg) S.c9.carryImg.setVisible(false);
   S.speedMul = 1;
 }
@@ -239,11 +258,19 @@ function checkpoints(S) {
 function stations(S) {
   const st = S.c9, f = flags(S);
   let served = null;
+  const have = held(f);
   for (const s of st.stations) {
-    if (s.item !== f.carryItem || Math.hypot(s.x - S.px, s.y - S.py) > 26) continue;
+    if (!have.includes(s.item) || Math.hypot(s.x - S.px, s.y - S.py) > 26) continue;
     if (f['got_' + s.id]) { served = s; continue; }
+    st.hinted = S.time.now;   // you are still standing here with the rest
+    // the broth stays with you until the last bed is fed
+    if (!st.stations.some(o => o !== s && o.item === s.item && !f['got_' + o.id])) {
+      const rest = have.filter(k => k !== s.item);
+      delete f['hold_' + s.item];
+      if (!rest.length) dropLoad(S);
+      else { f.carryItem = rest[rest.length - 1]; if (st.carryImg) st.carryImg.setTexture('c9_' + f.carryItem); }
+    }
     S.apply({ set: ['got_' + s.id], add: { [st.c.count]: 1 } });
-    dropLoad(S);
     S.refresh();
     sfx.play('pickup');
     burst(S, S.sx(s.x), S.sy(s.y - 10), 0xffd75e, 12, 26);
@@ -384,6 +411,7 @@ function minigame(S, kind) {
   const st = S.c9, info = GAME[kind];
   if (!info || st.game) return;
   const root = S.panel(info.title);
+  skipButton(S, root, () => finish(true));
   const g = { kind, root, t: 0, over: false, tick: () => {}, key: () => {} };
   st.game = g;
 
@@ -711,7 +739,7 @@ const GOALS = {
   azores: ['portugal', 'navigator'],
   port_done: ['portugal', 'henry'],
   chief_met: ['hawaii', 'chief'],
-  'land>=3': ['hawaii', f => f.carrying ? 'station' : [['fish', 'fisher'], ['crops', 'farmer'], ['game', 'hunter']].filter(([k]) => !f['got_' + k]).map(([, who]) => who)],
+  'land>=3': ['hawaii', f => giftsLeft(f).length ? giftsLeft(f) : 'station'],
   chief_ok: ['hawaii', 'chief'],
   chant_done: ['hawaii', 'keeper'],
   'shards>=22': [null, 'shard'],
@@ -739,8 +767,9 @@ function pickGoal(S) {
     st.goal = GOALS[stepKey(pick)] || null;
     S.goalText = pick.text;
     // with a load in your hands, the goal line says where it goes
-    const f = flags(S), left = st.stations.filter(s => s.item === f.carryItem && !f['got_' + s.id]);
-    if (f.carrying && left.length && st.goal && st.goal[0] === st.id) S.goalText = `${pick.text}: take it to the ${left[0].name || 'spot'} under the arrow`;
+    const f = flags(S), left = st.stations.filter(s => held(f).includes(s.item) && !f['got_' + s.id]);
+    const more = st.id === 'hawaii' && giftsLeft(f).length;   // collect the rest first
+    if (f.carrying && left.length && !more && st.goal && st.goal[0] === st.id) S.goalText = `${pick.text}: take it to the ${left[0].name || 'spot'} under the arrow`;
   }
   else st.goal = S.state.shards >= S.need ? GOALS.never : GOALS['shards>=22'];
 }
@@ -786,7 +815,7 @@ export function goalTarget(S) {
   const me = { x: S.px, y: S.py };
   const near = list => list.sort((a, b) => dist(a, me) - dist(b, me))[0] || null;
   if (what === 'animal') return near(st.herd.filter(o => !o.penned && !o.gone).map(o => ({ x: o.x, y: o.y, h: 22 })));
-  if (what === 'station') return near(st.stations.filter(s => s.item === f.carryItem && !f['got_' + s.id]).map(s => ({ x: s.x, y: s.y, h: 14 })));
+  if (what === 'station') return near(st.stations.filter(s => held(f).includes(s.item) && !f['got_' + s.id]).map(s => ({ x: s.x, y: s.y, h: 14 })));
   if (what === 'ripple') return near(S.items.filter(it => it.def.sprite === 'c9_ripple' && it.img.visible).map(it => ({ x: it.x, y: it.y, h: 16 })));
   if (what === 'shard') {
     const here = near((S.shards || []).filter(s => !S.state.taken[s.eid] && s.img.active !== false).map(s => ({ x: s.x, y: s.y, h: 14 })));

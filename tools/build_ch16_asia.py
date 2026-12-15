@@ -274,8 +274,8 @@ MALACCA_PEOPLE = {
         T(["We have too few soldiers and too few ships. Some days I wonder how long we can hold all this."]),
     ]),
     'dock': NPC("Dock Hand", 'c16_dock', [
-        T(["For the factory? Here, take a crate. Mind your back."], ['cap_met', '!crates_done', '!carrying'], True, {'mod': 'carry:crate'}),
-        T(["Your hands are full. Take that one in first."], ['cap_met', '!crates_done', 'carrying']),
+        T(["For the factory? Here, load up the crates. Mind your back."], ['cap_met', '!crates_done', '!carrying'], True, {'mod': 'carry:crate'}),
+        T(["Your hands are full. Take those crates in."], ['cap_met', '!crates_done', 'carrying']),
         T(["Our ships are loaded too heavy and built badly. We lose so many of them at sea."]),
     ]),
     'clerk': NPC("Factory Clerk", 'c16_clerk', [
@@ -375,8 +375,8 @@ BEIJING_PEOPLE = {
         T(["Some officials hate us. Our corrections to the calendar embarrassed them."]),
     ]),
     'eunuch': NPC("Palace Eunuch", 'c16_eunuch', [
-        T(["Clocks for the foreigner? Take one. Quickly, before someone sees."], ['ricci_met', '!clocks_done', '!carrying'], True, {'mod': 'carry:clock'}),
-        T(["You already have one. Go on."], ['ricci_met', '!clocks_done', 'carrying']),
+        T(["Clocks for the foreigner? Take them. Quickly, before someone sees."], ['ricci_met', '!clocks_done', '!carrying'], True, {'mod': 'carry:clock'}),
+        T(["You already have them. Go on."], ['ricci_met', '!clocks_done', 'carrying']),
         T(["Thousands of us eunuchs live inside the Forbidden City. The emperor sees almost no one but us.",
            "Gifts open every door here. That is just how things work now."],
           ['!eunuch_met'], True, {'set': ['eunuch_met'], 'note': 'In the late Ming, thousands of eunuchs came to dominate life inside the Forbidden City and cut weak emperors off from the world, while corruption spread.'}),
@@ -710,32 +710,21 @@ HEROES = [A('hero_knight', 150, hidden=True), A('hero_archer', 210, hidden=True)
 
 CUTSCENES = {
     'intro': [
-        {'bg': 'sea', 'time': 'dawn', 'title': '1450 - 1750', 'sub': 'Asian transitions in an age of global change',
-         'cam': {'from': [140, 100, 1.2], 'to': [320, 100, 1.2], 'dur': 10000},
-         'actors': [A('c16_dagama', 220, id='gama'), A('c16_pilot', 270, id='pilot', flip=True)],
-         'lines': [
-             {'text': 'Nearly five months at sea. Four small ships round the Cape of Good Hope and sail into the Indian Ocean.'},
-             {'text': 'A pilot from Malindi guides them across the Arabian Sea. Ahead lies India, and the riches of Asia.'}]},
-        {'bg': 'city', 'time': 'day', 'title': 'Calicut', 'sub': "India's Malabar Coast, 1498", 'cut': 'wipe',
-         'cam': {'from': [240, 110, 1.3], 'to': [240, 100, 1.1], 'dur': 8000},
-         'actors': [A('c16_dagama', 220, id='gama'), A('c16_headman', 280, id='head', flip=True)],
-         'lines': [
-             {'text': "The great market is full of spices, cloth and silk. But nobody wants what the Portuguese brought."},
-             {'text': 'And as the sails come down, a rift tears open over the harbor. The heroes land on the beach.',
-              'do': [B(0, 'flash', color=0xc9b8ff)]}]},
+        {'anim': 'ch16/voyage', 'title': '1450 - 1750', 'sub': 'Asian transitions in an age of global change',
+         'lines': [{'text': 'Nearly five months at sea. Four small ships round the Cape of Good Hope and sail into the Indian Ocean.'}]},
+        {'anim': 'ch16/deck', 'cut': 'wipe',
+         'lines': [{'text': 'A pilot from Malindi guides them across the Arabian Sea. Ahead lies India, and the riches of Asia.'}]},
+        {'anim': 'ch16/market', 'cut': 'wipe', 'title': 'Calicut', 'sub': "India's Malabar Coast, 1498",
+         'lines': [{'text': 'The great market is full of spices, cloth and silk. But nobody wants what the Portuguese brought.'}]},
+        {'anim': 'ch16/rift', 'cut': 'flash',
+         'lines': [{'text': 'And as the sails come down, a rift tears open over the harbor. The heroes land on the beach.'}]},
     ],
     'outro': [
-        {'bg': 'sea', 'time': 'dusk', 'title': 'The world shrinks', 'sub': 'Ships, silver and closed doors',
-         'cam': {'from': [240, 110, 1.3], 'to': [240, 104, 1.0], 'dur': 9000},
-         'actors': [A('c16_magistrate', 240, id='mag')],
+        {'anim': 'ch16/harbor', 'title': 'The world shrinks', 'sub': 'Ships, silver and closed doors',
          'lines': [
              {'text': 'The Europeans won the seas, but on land the great Asian states kept them in their place.'},
              {'text': 'China turned inward, and Japan shut its doors. Only a little Dutch island in Nagasaki Bay stayed open.'}]},
-        {'bg': 'sea', 'time': 'night', 'weather': 'stars',
-         'cam': {'from': [240, 100, 1.1], 'to': [240, 90, 1.25], 'dur': 4000},
-         'props': [PR('rift', 240, id='rift', y=82, open=True)],
-         'actors': [dict(h, hidden=False) for h in HEROES],
-         'beats': [B(900, 'hop', who='hero*'), B(1300, 'rift', prop='rift', close=True), B(2400, 'flash', color=0xc9b8ff)],
+        {'anim': 'ch16/seal', 'cut': 'fade',
          'lines': [{'text': 'The rift closes over Nagasaki Bay. The ships sail on without you.'}]}],
 }
 

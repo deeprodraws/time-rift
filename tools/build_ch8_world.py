@@ -356,7 +356,7 @@ GARDEN_PEOPLE = {
     'farmer': NPC('Chinampa Farmer', 'c8_farmer', [
         T(['These are the chinampas, the floating gardens. Each one is a narrow island we built ourselves, rooted to the lake floor.',
            'The calpulli gave me this stretch of water for a new one. Help me build it, layer by layer.',
-           'First a frame of cane. Then aquatic weeds. Then mud and earth. Then willows at the corners. One load at a time, to the edge here.'],
+           'First a frame of cane. Then aquatic weeds. Then mud and earth. Then willows at the corners. Gather all four and bring them to the edge here.'],
           ['!garden_met'], True, {'set': ['garden_met']}),
         T(['Cane frame first. The cane cutter is by the reeds in the north.'], ['garden_met', '!plot1']),
         T(['Now the weeds. Pulled fresh from the lake on the east side.'], ['plot1', '!plot2']),
@@ -369,19 +369,19 @@ GARDEN_PEOPLE = {
         T(['More than 20,000 acres of chinampas at this end of the lake. Every one built by hand.']),
     ]),
     'caner': NPC('Cane Cutter', 'c8_farmer2', [
-        T(['Cane for a frame? Here, a bundle. Tie it tight.'], ['garden_met', '!plot1', '!carrying'], True, {'mod': 'carry:cane'}),
+        T(['Cane for a frame? Here, a bundle. Tie it tight.'], ['garden_met', '!plot1', '!hold_cane'], True, {'mod': 'carry:cane'}),
         T(['The frame is the bones of the chinampa. Everything else sits inside it.']),
     ]),
     'weeder': NPC('Weed Puller', 'c8_farmer3', [
-        T(['Aquatic weeds, wet and heavy. They rot down and feed the soil.'], ['plot1', '!plot2', '!carrying'], True, {'mod': 'carry:weeds'}),
+        T(['Aquatic weeds, wet and heavy. They rot down and feed the soil.'], ['garden_met', '!plot2', '!hold_weeds'], True, {'mod': 'carry:weeds'}),
         T(['I pull weeds out of the lake all day. Then someone puts them back in the lake, in a frame. Strange job.']),
     ]),
     'mudder': NPC('Mud Digger', 'c8_farmer4', [
-        T(['Mud and earth from the canal bottom. It keeps the canal deep for the canoes, too.'], ['plot2', '!plot3', '!carrying'], True, {'mod': 'carry:mud'}),
+        T(['Mud and earth from the canal bottom. It keeps the canal deep for the canoes, too.'], ['garden_met', '!plot3', '!hold_mud'], True, {'mod': 'carry:mud'}),
         T(['Dig the canal, build the garden. Two jobs, one shovel.']),
     ]),
     'nursery': NPC('Willow Grower', 'c8_farmer5', [
-        T(['Willow saplings. Plant them at intervals. They give shade and their roots hold the garden in place.'], ['plot3', '!plot4', '!carrying'], True, {'mod': 'carry:willow'}),
+        T(['Willow saplings. Plant them at intervals. They give shade and their roots hold the garden in place.'], ['garden_met', '!plot4', '!hold_willow'], True, {'mod': 'carry:willow'}),
         T(['In fifty years these willows will be huge. The garden will be older than you.']),
     ]),
     'official': NPC('Calpulli Land Officer', 'c8_elder2', [
@@ -1050,7 +1050,7 @@ def player_text():
 
 def check():
     errs = []
-    flags_set = {'never', 'carrying', 'metate_won', 'harvest_won', 'quipu_won', 'eagle_done', 'columns_done', 'relay_done', 'relay_on',
+    flags_set = {'never', 'carrying', 'hold_cane', 'hold_weeds', 'hold_mud', 'hold_willow', 'metate_won', 'harvest_won', 'quipu_won', 'eagle_done', 'columns_done', 'relay_done', 'relay_on',
                  'tribute_done', 'mantles', 'plot1', 'plot2', 'plot3', 'plot4', 'land1', 'land2', 'land3'}
     flags_used = set()
 

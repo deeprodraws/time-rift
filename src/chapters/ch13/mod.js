@@ -17,6 +17,7 @@
 // launch.js imports this file (world.module) and calls boot. WorldScene calls
 // create, enterArea, update and act (an "act" is {mod: "..."} in the data).
 
+import { skipButton } from '../../core/testmode.js';
 import { paintArt } from './art.js';
 import { TILE } from '../../core/tiles.js';
 import { txt, burst, floatText, button } from '../../core/ui.js';
@@ -325,6 +326,7 @@ const TITLE = { cast: 'Cast the bronze plaques', kente: 'Weave kente for the asa
 function minigame(S, kind) {
   const st = S.c13;
   const root = S.panel(TITLE[kind]);
+  skipButton(S, root, () => g.finish(true));
   const g = { kind, root, over: false, offs: [], tick: () => {} };
   st.game = g;
   g.key = (ev, fn) => { S.input.keyboard.on(ev, fn); g.offs.push(() => S.input.keyboard.off(ev, fn)); };

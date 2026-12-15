@@ -2252,7 +2252,7 @@
          "lines": [
           "These are the chinampas, the floating gardens. Each one is a narrow island we built ourselves, rooted to the lake floor.",
           "The calpulli gave me this stretch of water for a new one. Help me build it, layer by layer.",
-          "First a frame of cane. Then aquatic weeds. Then mud and earth. Then willows at the corners. One load at a time, to the edge here."
+          "First a frame of cane. Then aquatic weeds. Then mud and earth. Then willows at the corners. Gather all four and bring them to the edge here."
          ],
          "if": [
           "!garden_met"
@@ -2354,7 +2354,7 @@
          "if": [
           "garden_met",
           "!plot1",
-          "!carrying"
+          "!hold_cane"
          ],
          "mark": true,
          "do": {
@@ -2382,9 +2382,9 @@
           "Aquatic weeds, wet and heavy. They rot down and feed the soil."
          ],
          "if": [
-          "plot1",
+          "garden_met",
           "!plot2",
-          "!carrying"
+          "!hold_weeds"
          ],
          "mark": true,
          "do": {
@@ -2412,9 +2412,9 @@
           "Mud and earth from the canal bottom. It keeps the canal deep for the canoes, too."
          ],
          "if": [
-          "plot2",
+          "garden_met",
           "!plot3",
-          "!carrying"
+          "!hold_mud"
          ],
          "mark": true,
          "do": {
@@ -2442,9 +2442,9 @@
           "Willow saplings. Plant them at intervals. They give shade and their roots hold the garden in place."
          ],
          "if": [
-          "plot3",
+          "garden_met",
           "!plot4",
-          "!carrying"
+          "!hold_willow"
          ],
          "mark": true,
          "do": {

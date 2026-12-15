@@ -1,0 +1,70 @@
+<!doctype html>
+<!-- Draws one animated cutscene shot by itself, without the game, so a headless
+     browser can photograph it:  tools/cine.html?set=ch17&shot=name&t=6000
+     t is how far into the shot (ms). add &talk=1 for an open mouth, &line=1 for
+     the second line. The dark band is where the caption covers the picture. -->
+<meta charset="utf-8"><title>cine</title>
+<style>html,body{margin:0;background:#111;color:#ddd;font:12px monospace;overflow:hidden}#bar{height:18px;line-height:18px;padding:0 6px;white-space:nowrap}
+canvas{width:960px;height:540px;image-rendering:pixelated;display:block}</style>
+<div id="bar">loading</div><canvas id="v" width="480" height="270"></canvas>
+<script type="module">
+const q = new URLSearchParams(location.search), bar = s => document.getElementById('bar').textContent = s;
+try {
+  const { stageFor } = await import('/src/core/anime.js');
+  const set = (await import(`/src/cutscenes/${q.get('set')}.js`)).default, painter = set[q.get('shot')];
+  if (!painter) throw new Error('no shot "' + q.get('shot') + '", have: ' + Object.keys(set).join(', '));
+  const tex = new Map();
+  const thing = o => Object.assign(o, {
+    x: o.x || 0, y: o.y || 0, alpha: o.alpha ?? 1, sx: 1, sy: 1, ox: 0.5, oy: 0.5, angle: 0, flip: false, visible: true,
+    setOrigin(a, b = a) { this.ox = a; this.oy = b; return this; }, setScale(a, b = a) { this.sx = a; this.sy = b; return this; },
+    setPosition(a, b = a) { this.x = a; this.y = b; return this; }, setX(a) { this.x = a; return this; }, setY(a) { this.y = a; return this; },
+    setAlpha(a) { this.alpha = a; return this; }, setAngle(a) { this.angle = a; return this; }, setFlipX(a) { this.flip = a; return this; },
+    setVisible(a) { this.visible = a; return this; }, setTexture(k) { this.key = k; return this; }, setDepth() { return this; }, setTint() { return this; }, clearTint() { return this; }
+  });
+  const scene = {
+    textures: {
+      exists: k => tex.has(k), remove: k => tex.delete(k),
+      createCanvas(k, w, h) {
+        const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+        const ctx = cv.getContext('2d', { willReadFrequently: true });
+        tex.set(k, cv);
+        return { getContext: () => ctx, refresh() {} };
+      }
+    },
+    add: {
+      image: (x, y, key) => thing({ x, y, key }),
+      ellipse: (x, y, w, h, col, a = 1) => thing({ x, y, w, h, col, alpha: a }),
+      rectangle: (x, y, w, h, col, a = 1) => thing({ x, y, w, h, col, alpha: a, box: true })
+    },
+    cameras: { main: { flash() {}, shake() {}, fadeIn() {} } }
+  };
+  const layer = { list: [], x: 0, y: 0, z: 1, add(o) { this.list.push(o); return this; }, setScale(z) { this.z = z; return this; }, setPosition(x, y) { this.x = x; this.y = y; return this; } };
+  const A = stageFor(scene, layer), shot = painter(A), end = +(q.get('t') ?? 6000);
+  const say = { talking: !!q.get('talk'), line: +(q.get('line') || 0), speaker: '' };
+  const t0 = performance.now();
+  for (let t = 0; t <= end; t += 1000 / 12) { A.beat(t); shot.tick(t, say); }
+  const cost = (performance.now() - t0) / (end / (1000 / 12) + 1);
+  const c = document.getElementById('v').getContext('2d');
+  c.imageSmoothingEnabled = false;
+  c.fillStyle = '#000'; c.fillRect(0, 0, 480, 270);
+  c.save(); c.translate(layer.x, layer.y); c.scale(layer.z, layer.z);
+  for (const o of layer.list) {
+    if (!o.visible || o.alpha <= 0) continue;
+    c.globalAlpha = o.alpha;
+    if (o.key) {
+      const img = tex.get(o.key); if (!img) continue;
+      c.save(); c.translate(Math.round(o.x), Math.round(o.y)); c.rotate(o.angle * Math.PI / 180); c.scale(o.sx * (o.flip ? -1 : 1), o.sy);
+      c.drawImage(img, -img.width * o.ox, -img.height * o.oy); c.restore();
+    } else {
+      c.fillStyle = '#' + (o.col || 0).toString(16).padStart(6, '0');
+      if (o.box) c.fillRect(o.x - o.w * o.ox, o.y - o.h * o.oy, o.w, o.h);
+      else { c.beginPath(); c.ellipse(o.x, o.y, o.w / 2, o.h / 2, 0, 0, Math.PI * 2); c.fill(); }
+    }
+  }
+  c.restore(); c.globalAlpha = 1;
+  c.fillStyle = 'rgba(10,6,20,0.75)'; c.fillRect(8, 222, 464, 44);
+  c.strokeStyle = '#6a3c20'; c.lineWidth = 4; c.strokeRect(2, 2, 476, 266);
+  bar(`${q.get('set')}/${q.get('shot')} t=${end} | ok | about ${cost.toFixed(1)} ms per beat`);
+} catch (e) { bar('FAILED: ' + e.message + ' ' + (e.stack || '').split('\n')[1]); }
+document.title = 'READY';
+</script>

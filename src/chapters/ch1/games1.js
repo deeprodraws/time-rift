@@ -8,6 +8,7 @@
 //
 // They use plain shapes and text only, so they cost almost nothing to draw.
 
+import { skipButton } from '../../core/testmode.js';
 import { W, H } from '../../config.js';
 import { txt, button, burst } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
@@ -18,6 +19,7 @@ import { LEARN } from '../../minigames/learn/ch1.js';
 // The learning version of a game (src/minigames/learn/ch1.js) replaces the old one when it exists.
 function learnGame(scene, title, key, done) {
   const g = open(scene, title, '');
+  g.done = done;
   playLearn(scene, g.root, LEARN[key], ok => g.close(ok, done));
 }
 
@@ -56,6 +58,7 @@ function open(scene, title, sub) {
       done(ok);
     }
   };
+  skipButton(scene, root, () => g.close(true, g.done), 'SKIP >>', 30, 24);
   return g;
 }
 
@@ -64,6 +67,7 @@ function open(scene, title, sub) {
 export function fireDrill(scene, done) {
   if (LEARN.firedrill) return learnGame(scene, 'THE FIRE AND THE FIELDS', 'firedrill', done);
   const g = open(scene, 'THE YUCCA FIRE KIT', 'Twirl the stalk: press LEFT and RIGHT (or A and D) one after the other. Or tap the two hands.');
+  g.done = done;
   const cx = W / 2, by = 176;
   // the scene: a rock floor, the fire-starting stick, the leaves, the stalk and two hands
   g.add(scene.add.rectangle(40, 120, W - 80, 86, 0x3a2a22).setOrigin(0));
@@ -198,6 +202,7 @@ const STEPS = [
 
 export function migration(scene, done) {
   const g = open(scene, 'THE GREAT MIGRATION', 'Trace the route your ancestors took. Map 1.1 in your chapter shows it.');
+  g.done = done;
   const sc = 0.8, mx = 80, my = 58, mw = 400 * sc, mh = 150 * sc;
   const X = x => mx + x * sc, Y = y => my + y * sc;
   g.add(scene.add.rectangle(mx, my, mw, mh, 0x1f3a52).setOrigin(0).setStrokeStyle(1, 0x3a5a7a));
@@ -302,6 +307,7 @@ const PLOTS = { f1: 60, f2: 132, hA: 168, f3: 204, f4: 276, hB: 312, f5: 348 };
 export function canals(scene, done) {
   if (LEARN.canals) return learnGame(scene, 'FROM CANALS TO CITIES', 'canals', done);
   const g = open(scene, 'THE CANAL GATES', 'Click a gate to open or close it. Every field needs water. No house may flood.');
+  g.done = done;
   const top = 66, gy = 82, py = 170;
   g.add(scene.add.rectangle(36, top, W - 72, 12, 0x3f88a8).setOrigin(0));
   g.add(scene.add.rectangle(36, top, W - 72, 3, 0xa8e0ee).setOrigin(0));
@@ -396,6 +402,7 @@ function wedge(scene, x, y, kind, col = 0x5a3a22) {
 export function cuneiform(scene, done) {
   if (LEARN.cuneiform) return learnGame(scene, 'THE SCRIBE SCHOOL', 'cuneiform', done);
   const g = open(scene, 'SCRIBE SCHOOL', 'Watch the teacher press the wedges into the clay. Then copy them in the same order.');
+  g.done = done;
   // the teacher's tablet and yours
   const tab = (x, label) => {
     g.add(scene.add.rectangle(x + 2, 74, 150, 74, 0x6e5034).setOrigin(0));

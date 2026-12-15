@@ -2141,7 +2141,7 @@
         },
         {
          "lines": [
-          "Here, a bowl of broth. Carefully now. Take it to a bed that has not been fed yet."
+          "Here, a tray of broth bowls. Carefully now. Feed every bed that has not had one."
          ],
          "if": [
           "sister_met",
@@ -2154,7 +2154,7 @@
         },
         {
          "lines": [
-          "You already have a bowl. Take it to a bed."
+          "You already have the bowls. Take them to the beds."
          ],
          "if": [
           "carrying"
@@ -3359,7 +3359,7 @@
          "if": [
           "chief_met",
           "!got_fish",
-          "!carrying"
+          "!hold_fish"
          ],
          "mark": true,
          "do": {
@@ -3389,7 +3389,7 @@
          "if": [
           "chief_met",
           "!got_crops",
-          "!carrying"
+          "!hold_crops"
          ],
          "mark": true,
          "do": {
@@ -3419,7 +3419,7 @@
          "if": [
           "chief_met",
           "!got_game",
-          "!carrying"
+          "!hold_game"
          ],
          "mark": true,
          "do": {

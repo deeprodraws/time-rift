@@ -328,36 +328,9 @@
  "cutscenes": {
   "intro": [
    {
-    "bg": "city",
-    "time": "dawn",
+    "anim": "ch17/oldOrder",
     "title": "1750 - 1900",
     "sub": "Industrial society comes to the West",
-    "cam": {
-     "from": [
-      150,
-      105,
-      1.25
-     ],
-     "to": [
-      330,
-      100,
-      1.2
-     ],
-     "dur": 10000
-    },
-    "actors": [
-     {
-      "sprite": "c17_pamphlet",
-      "x": 210,
-      "id": "pam"
-     },
-     {
-      "sprite": "c17_artisan",
-      "x": 275,
-      "id": "art",
-      "flip": true
-     }
-    ],
     "lines": [
      {
       "text": "New ideas, growing trade and many more people. By the 1770s the calm of the old order is cracking."
@@ -368,87 +341,25 @@
     ]
    },
    {
-    "bg": "city",
-    "time": "dusk",
-    "weather": "smoke",
+    "anim": "ch17/steam",
     "title": "Steam",
     "sub": "Britain leads the way",
     "cut": "wipe",
-    "cam": {
-     "from": [
-      330,
-      100,
-      1.3
-     ],
-     "to": [
-      200,
-      100,
-      1.1
-     ],
-     "dur": 8000
-    },
-    "actors": [
-     {
-      "sprite": "c17_owner",
-      "x": 215,
-      "id": "own"
-     },
-     {
-      "sprite": "c17_engineer",
-      "x": 280,
-      "id": "eng",
-      "flip": true
-     }
-    ],
     "lines": [
      {
       "text": "A better steam engine pulls workers into factories. Cities swell, and the smoke rises."
      },
      {
-      "text": "Then a rift tears open across a century and a half. The heroes tumble into Paris.",
-      "do": [
-       {
-        "at": 0,
-        "do": "flash",
-        "color": 13220095
-       }
-      ]
+      "text": "Then a rift tears open across a century and a half. The heroes tumble into Paris."
      }
     ]
    }
   ],
   "outro": [
    {
-    "bg": "plain",
-    "time": "dusk",
+    "anim": "ch17/departure",
     "title": "1914",
     "sub": "A century of change ends in war",
-    "cam": {
-     "from": [
-      240,
-      110,
-      1.3
-     ],
-     "to": [
-      240,
-      104,
-      1.0
-     ],
-     "dur": 9000
-    },
-    "actors": [
-     {
-      "sprite": "c17_flower",
-      "x": 205,
-      "id": "fl"
-     },
-     {
-      "sprite": "c17_recruit",
-      "x": 270,
-      "id": "rec",
-      "flip": true
-     }
-    ],
     "lines": [
      {
       "text": "In one long century the West gained parliaments, factories, schools and new nations overseas."
@@ -459,73 +370,7 @@
     ]
    },
    {
-    "bg": "plain",
-    "time": "night",
-    "weather": "stars",
-    "cam": {
-     "from": [
-      240,
-      100,
-      1.1
-     ],
-     "to": [
-      240,
-      90,
-      1.25
-     ],
-     "dur": 4000
-    },
-    "props": [
-     {
-      "kind": "rift",
-      "x": 240,
-      "id": "rift",
-      "y": 82,
-      "open": true
-     }
-    ],
-    "actors": [
-     {
-      "sprite": "hero_knight",
-      "x": 150,
-      "hidden": false
-     },
-     {
-      "sprite": "hero_archer",
-      "x": 210,
-      "hidden": false
-     },
-     {
-      "sprite": "hero_mage",
-      "x": 270,
-      "hidden": false,
-      "flip": true
-     },
-     {
-      "sprite": "hero_healer",
-      "x": 330,
-      "hidden": false,
-      "flip": true
-     }
-    ],
-    "beats": [
-     {
-      "at": 900,
-      "do": "hop",
-      "who": "hero*"
-     },
-     {
-      "at": 1300,
-      "do": "rift",
-      "prop": "rift",
-      "close": true
-     },
-     {
-      "at": 2400,
-      "do": "flash",
-      "color": 13220095
-     }
-    ],
+    "anim": "ch17/lastTrain",
     "lines": [
      {
       "text": "The rift closes behind the last train. Its whistle fades into the dark."
@@ -1556,7 +1401,7 @@
        "talk": [
         {
          "lines": [
-          "One load of coal, mind your back. Mines got so busy that the first steam engine just pumped water out of them."
+          "Coal for the engine, mind your back. Mines got so busy that the first steam engine just pumped water out of them."
          ],
          "if": [
           "c17_own_met",
@@ -1570,7 +1415,7 @@
         },
         {
          "lines": [
-          "You are carrying one already. Engine house, follow the gold."
+          "You are loaded already. Engine house, follow the gold."
          ],
          "if": [
           "c17_own_met",
@@ -2588,7 +2433,7 @@
        "talk": [
         {
          "lines": [
-          "A fresh petition. Middle-class women say: if we are the moral heart of the home, we deserve a political voice."
+          "Fresh petitions. Middle-class women say: if we are the moral heart of the home, we deserve a political voice."
          ],
          "if": [
           "c17_pank_met",
@@ -2602,7 +2447,7 @@
         },
         {
          "lines": [
-          "One petition at a time. The platform is waiting."
+          "You have the petitions. The platform is waiting."
          ],
          "if": [
           "c17_pank_met",
@@ -3183,7 +3028,7 @@
        "talk": [
         {
          "lines": [
-          "Here is a bale. British mills spin it. Sheep have been our fortune since well before 1840."
+          "Here are the bales. British mills spin the wool. Sheep have been our fortune since well before 1840."
          ],
          "if": [
           "c17_fed_met",
@@ -3197,7 +3042,7 @@
         },
         {
          "lines": [
-          "One bale at a time. The ship is at the pier."
+          "You have the bales. The ship is at the pier."
          ],
          "if": [
           "c17_fed_met",
@@ -3723,7 +3568,7 @@
        "talk": [
         {
          "lines": [
-          "A bunch for the train. They say it will be over quickly. They say all sorts of things."
+          "Flowers for the train. They say it will be over quickly. They say all sorts of things."
          ],
          "if": [
           "c17_st_met",
@@ -3737,7 +3582,7 @@
         },
         {
          "lines": [
-          "You have a bunch already. To the train with it."
+          "You have the flowers already. To the train with them."
          ],
          "if": [
           "c17_st_met",

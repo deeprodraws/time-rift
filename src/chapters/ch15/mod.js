@@ -16,6 +16,7 @@
 // launch.js imports this file (world.module) and calls boot. WorldScene calls
 // create, enterArea, update and act (an "act" is {mod: "..."} in the data).
 
+import { skipButton } from '../../core/testmode.js';
 import { paintArt } from './art.js';
 import { TILE } from '../../core/tiles.js';
 import { txt, burst, floatText, button } from '../../core/ui.js';
@@ -27,6 +28,15 @@ import { LEARN } from '../../minigames/learn/ch15.js';
 
 const ITEM_NAMES = { strips: 'leather strips', silk: 'a bale of silk', ice: 'a pot of ice' };
 const GUNS = 4, SILK = 3, ICES = 3;
+
+// One trip: a single pickup holds every load the job still needs.
+function loadName(S, item) {
+  const f = S.state.flags;
+  if (item === 'strips') return `leather strips for ${Math.max(1, GUNS - (f.lashed || 0))} cannons`;
+  const n = item === 'silk' ? SILK - (f.silk || 0) : ICES - (f.ice || 0);
+  if (n <= 1) return ITEM_NAMES[item] || item;
+  return `${n} ${item === 'silk' ? 'bales of silk' : 'pots of ice'}`;
+}
 
 const tx = x => x * TILE + 8;
 const ty = y => y * TILE + 14;
@@ -67,8 +77,8 @@ function visible(S, def) {
 
 function hudText(S) {
   const st = S.c15, f = flags(S);
-  if (f.carrying && f.carryItem === 'ice') return `Carrying ice: melts in ${Math.max(0, Math.ceil(st.iceLeft / 1000))}s   Ices served ${Math.min(ICES, f.ice || 0)}/${ICES}`;
-  if (f.carrying) return 'Carrying ' + (ITEM_NAMES[f.carryItem] || 'a load');
+  if (f.carrying && f.carryItem === 'ice') return `Carrying ${loadName(S, 'ice')}: melts in ${Math.max(0, Math.ceil(st.iceLeft / 1000))}s   Ices served ${Math.min(ICES, f.ice || 0)}/${ICES}`;
+  if (f.carrying) return 'Carrying ' + loadName(S, f.carryItem);
   if (f.babur_met && !f.lash_done) return `Cannon lashed: ${f.lashed || 0}/${GUNS}`;
   if (f.insp_met && !f.scales_played) return `Merchants checked: ${Math.min(4, f.rounds || 0)}/4`;
   if (f.abbas_met && !f.silk_done) return `Silk at the loom: ${f.silk || 0}/${SILK}`;
@@ -88,7 +98,6 @@ function refresh(S) {
   }
   const f = flags(S);
   setHud(S, hudText(S));
-  S.speedMul = f.carrying ? 0.85 : 1;
   if (st.carryImg) st.carryImg.setVisible(!!f.carrying);
   lashGuns(S);
   pickGoal(S);
@@ -160,9 +169,8 @@ export function act(S, str) {
     f.carrying = 1; f.carryItem = arg; f.carryArea = st.id;
     if (arg === 'ice') st.iceLeft = ((st.c && st.c.iceTime) || 26) * 1000;
     if (st.carryImg) st.carryImg.setTexture('c15_' + arg).setVisible(true);
-    S.speedMul = 0.85;
     sfx.play('pickup');
-    floatText(S, S.sx(S.px), S.sy(S.py - 34), 'Picked up ' + (ITEM_NAMES[arg] || arg), '#ffd75e');
+    floatText(S, S.sx(S.px), S.sy(S.py - 34), 'Picked up ' + loadName(S, arg), '#ffd75e');
     setHud(S, hudText(S));
     pickGoal(S);
   } else if (what === 'game') {
@@ -220,7 +228,7 @@ function melt(S, dt) {
   sfx.play('bad');
   setHud(S, hudText(S));
   pickGoal(S);
-  S.dialog.say([{ name: 'Melted', text: 'The plains are too hot. Your ice has turned to water. Fetch another from the cart, and run!' }]);
+  S.dialog.say([{ name: 'Melted', text: 'The plains are too hot. Your ice has turned to water. Fetch more from the cart, and run!' }]);
 }
 
 function stations(S) {
@@ -230,8 +238,8 @@ function stations(S) {
     const item = f.carryItem;
     if (item === 'strips' && s.id.startsWith('gun')) {
       if (f['lashed_' + s.id]) continue;
-      dropLoad(S);
       const done = (f.lashed || 0) + 1 >= GUNS;
+      if (done) dropLoad(S);
       S.apply({ set: ['lashed_' + s.id].concat(done ? ['lash_done'] : []), add: { lashed: 1 } });
       sfx.play(done ? 'phase' : 'pickup');
       burst(S, S.sx(s.x), S.sy(s.y - 4), 0xc08a5a, 12, 26);
@@ -241,22 +249,20 @@ function stations(S) {
     }
     if (item === 'silk' && s.id === 'loom') {
       dropLoad(S);
-      const done = (f.silk || 0) + 1 >= SILK;
-      S.apply({ set: done ? ['silk_done'] : [], add: { silk: 1 } });
-      sfx.play(done ? 'phase' : 'pickup');
+      S.apply({ set: ['silk_done'], add: { silk: Math.max(1, SILK - (f.silk || 0)) } });
+      sfx.play('phase');
       burst(S, S.sx(s.x), S.sy(s.y - 10), 0x3fb5a8, 12, 26);
-      floatText(S, S.sx(s.x), S.sy(s.y - 30), `Silk for the carpet (${f.silk}/${SILK})`, '#ffd75e');
-      if (done) S.time.delayedCall(500, () => S.dialog.say([{ name: 'Master Weaver', text: 'Enough silk for a carpet fit for the shah. Come, I will show you how we tie the knots.' }]));
+      floatText(S, S.sx(s.x), S.sy(s.y - 30), `Silk for the carpet (${SILK}/${SILK})`, '#ffd75e');
+      S.time.delayedCall(500, () => S.dialog.say([{ name: 'Master Weaver', text: 'Enough silk for a carpet fit for the shah. Come, I will show you how we tie the knots.' }]));
       return;
     }
     if (item === 'ice' && s.id === 'pavilion') {
       dropLoad(S);
-      S.apply({ add: { ice: 1 } });
-      const n = f.ice || 0;
-      sfx.play(n >= ICES ? 'phase' : 'heal');
+      S.apply({ add: { ice: Math.max(1, ICES - (f.ice || 0)) } });
+      sfx.play('phase');
       burst(S, S.sx(s.x), S.sy(s.y - 10), 0xe8f4ff, 14, 26);
-      floatText(S, S.sx(s.x), S.sy(s.y - 30), `A scented ice for the court (${Math.min(n, ICES)}/${ICES})`, '#ffd75e');
-      if (n >= ICES) S.time.delayedCall(500, () => S.dialog.say([{ name: 'Steward', text: 'Three ices, still cold. Come and tell me, and I will tell the emperor.' }]));
+      floatText(S, S.sx(s.x), S.sy(s.y - 30), `Scented ices for the court (${ICES}/${ICES})`, '#ffd75e');
+      S.time.delayedCall(500, () => S.dialog.say([{ name: 'Steward', text: 'Three ices, still cold. Come and tell me, and I will tell the emperor.' }]));
       return;
     }
   }
@@ -269,6 +275,7 @@ function minigame(S, kind) {
   const owner = { panipat: 'babur', scales: 'inspector', loom: 'master', pachisi: 'host' }[kind];
   const title = { panipat: 'Panipat, 1526: the guns', scales: 'Honest weights', loom: 'Knot the shah\'s carpet', pachisi: 'Pachis on the palace board' }[kind];
   const root = S.panel(title);
+  skipButton(S, root, () => finish(true));
   const g = { kind, root, t: 0, over: false, keys: [] };
   st.game = g;
 

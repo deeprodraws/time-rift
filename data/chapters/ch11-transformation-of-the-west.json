@@ -1755,7 +1755,7 @@
        "talk": [
         {
          "lines": [
-          "A sealed letter for an ambassador. Do not read it. Well, do not get caught reading it."
+          "Sealed letters for the ambassadors. Do not read them. Well, do not get caught reading them."
          ],
          "if": [
           "florence_start",
@@ -3433,7 +3433,7 @@
        "talk": [
         {
          "lines": [
-          "An invitation to the palace, sealed with the royal seal. Do not crease it."
+          "The invitations to the palace, sealed with the royal seal. Do not crease them."
          ],
          "if": [
           "court_start",
@@ -4048,7 +4048,7 @@
         },
         {
          "lines": [
-          "Four cottages, four bundles. Here, take one."
+          "Four cottages, four bundles. Here, take them all."
          ],
          "if": [
           "cloth_start",

@@ -223,8 +223,8 @@ ANDES_PEOPLE = {
         T(["I speak and act for independence. What kind of governments come after, others will have to settle."]),
     ]),
     'quarter': NPC("Quartermaster", 'c19_quarter', [
-        T(["For the mules? Here is a pack. It is a long way up, so breathe slowly."], ['la_sm_met', '!la_packs_done', '!la_carrying'], True, {'mod': 'carry:pack'}),
-        T(["One pack at a time. The mules are over to the east."], ['la_sm_met', '!la_packs_done', 'la_carrying']),
+        T(["For the mules? Here are the packs. It is a long way up, so breathe slowly."], ['la_sm_met', '!la_packs_done', '!la_carrying'], True, {'mod': 'carry:pack'}),
+        T(["You have the packs. The mules are over to the east."], ['la_sm_met', '!la_packs_done', 'la_carrying']),
         T(["Rebel forces all over South America are slowly turning into real armies. It takes a lot of packing."]),
     ]),
     'scout': NPC("Army Scout", 'c19_scout', [
@@ -317,8 +317,8 @@ MEXICO_PEOPLE = {
         T(["I believe in the rule of law, with no special privileges for the church or the army."]),
     ]),
     'envoy': NPC("Envoy from Europe", 'c19_envoy', [
-        T(["A plea for mercy, with a royal seal. Take it to the president's desk. Gently, please."], ['la_jua_met', '!la_letters_done', '!la_carrying'], True, {'mod': 'carry:letter'}),
-        T(["You already hold one. The desk is beside his office."], ['la_jua_met', '!la_letters_done', 'la_carrying']),
+        T(["Pleas for mercy, with royal seals. Take them to the president's desk. Gently, please."], ['la_jua_met', '!la_letters_done', '!la_carrying'], True, {'mod': 'carry:letter'}),
+        T(["You already hold them. The desk is beside his office."], ['la_jua_met', '!la_letters_done', 'la_carrying']),
         T(["Empress Carlota is traveling all over Europe to plead for her husband. He has blood ties to every royal house there."]),
     ]),
     'lawyer': NPC("Liberal Lawyer", 'c19_lawyer', [
@@ -410,8 +410,8 @@ BA_PEOPLE = {
         T(["The money collected at this port was the whole quarrel, once. The other provinces wanted a share."]),
     ]),
     'rancher': NPC("Rancher", 'c19_rancher', [
-        T(["Best beef on the pampas. Take a crate to the steamer, and do not drop it."], ['la_port_met', '!la_beef_done', '!la_carrying'], True, {'mod': 'carry:beef'}),
-        T(["One at a time. The pier is in the middle of the quay."], ['la_port_met', '!la_beef_done', 'la_carrying']),
+        T(["Best beef on the pampas. Take the crates to the steamer, and do not drop them."], ['la_port_met', '!la_beef_done', '!la_carrying'], True, {'mod': 'carry:beef'}),
+        T(["You have the crates. The pier is in the middle of the quay."], ['la_port_met', '!la_beef_done', 'la_carrying']),
         T(["The pampas are rolling plains. Public land sales built the cattle ranches, and made us ranchers powerful."]),
     ]),
     'british': NPC("British Merchant", 'c19_british', [
@@ -512,8 +512,8 @@ RIO_PEOPLE = {
         T(["They say Brazil, for all its crown, is the only working republic in South America. I take it as praise."]),
     ]),
     'planter': NPC("Coffee Planter", 'c19_planter', [
-        T(["Coffee for the wharf? Take a sack. The path runs down past the drying yard."], ['la_ped_met', '!la_coffee_done', '!la_carrying'], True, {'mod': 'carry:sack'}),
-        T(["Carry that one first. The wharf is straight down the path."], ['la_ped_met', '!la_coffee_done', 'la_carrying']),
+        T(["Coffee for the wharf? Take the sacks. The path runs down past the drying yard."], ['la_ped_met', '!la_coffee_done', '!la_carrying'], True, {'mod': 'carry:sack'}),
+        T(["Carry those first. The wharf is straight down the path."], ['la_ped_met', '!la_coffee_done', 'la_carrying']),
         T(["Our coffee estates are called fazendas. They spread inland from Rio de Janeiro and then Sao Paulo as new land opened.",
            "More coffee meant more slaves. Now I hire immigrants instead."],
           ['!la_plant_met'], True, {'set': ['la_plant_met'], 'note': 'Fazendas, the coffee estates, spread into the interior of Rio de Janeiro and Sao Paulo provinces. The growth of coffee brought an intensification of slavery.'}),
@@ -858,46 +858,28 @@ CAUSE = [
 # Cutscenes
 # ==========================================================================
 
-A = lambda sprite, x, **k: dict({'sprite': sprite, 'x': x}, **k)
-PR = lambda kind, x, **k: dict({'kind': kind, 'x': x}, **k)
-B = lambda at, do, **k: dict({'at': at, 'do': do}, **k)
-HEROES = [A('hero_knight', 150, hidden=True), A('hero_archer', 210, hidden=True),
-          A('hero_mage', 270, hidden=True, flip=True), A('hero_healer', 330, hidden=True, flip=True)]
-
+# Every shot is painted in src/cutscenes/ch19.js.
 CUTSCENES = {
     'intro': [
-        {'bg': 'plain', 'time': 'dawn', 'weather': 'rain', 'title': '1867', 'sub': 'The Hill of Bells, Mexico',
-         'cam': {'from': [150, 104, 1.25], 'to': [300, 100, 1.15], 'dur': 10000},
-         'actors': [A('c19_guard', 190, id='g1'), A('c19_maximilian', 250, id='max'), A('c19_guard', 310, id='g2', flip=True)],
+        {'anim': 'ch19/hill', 'title': '1867', 'sub': 'The Hill of Bells, Mexico',
          'lines': [
              {'text': 'A rainy morning in 1867. On a hill outside Queretaro, an Austrian archduke who was made emperor of Mexico stands under guard.'},
              {'text': 'President Benito Juarez will not spare him. How did Mexico come to this? The story starts many years before.'}]},
-        {'bg': 'ocean', 'time': 'dusk', 'title': 'Winds of change', 'sub': 'The Atlantic world', 'cut': 'wipe',
-         'cam': {'from': [300, 100, 1.2], 'to': [180, 100, 1.2], 'dur': 9000},
-         'actors': [A('c19_sailor', 220, id='sailor'), A('c19_student', 270, id='student', flip=True)],
+        {'anim': 'ch19/winds', 'title': 'Winds of change', 'sub': 'The Atlantic world', 'cut': 'wipe',
          'lines': [
              {'text': 'Colonies in North America break free. France has its revolution. On St. Domingue the slaves rise up, and in 1804 Haiti is born.'},
              {'text': 'Then in 1808 French armies march into Spain. Across Spanish America, people ask who really rules them now.'}]},
-        {'bg': 'plain', 'time': 'day', 'title': 'Mexico', 'sub': '1810', 'cut': 'wipe',
-         'cam': {'from': [240, 110, 1.3], 'to': [240, 100, 1.1], 'dur': 8000},
-         'actors': [A('c19_farmer', 170, id='f1'), A('c19_hidalgo', 235, id='hid'), A('c19_creole', 300, id='cre', flip=True)],
+        {'anim': 'ch19/dolores', 'title': 'Mexico', 'sub': '1810', 'cut': 'wipe',
          'lines': [
              {'text': 'In Mexico a priest, Father Miguel de Hidalgo, calls on the American Indians and mestizos to rise against Spain.'},
-             {'text': 'And over his church a rift tears open. The heroes tumble out into the plaza.',
-              'do': [B(0, 'flash', color=0xc9b8ff)]}]},
+             {'text': 'And over his church a rift tears open. The heroes tumble out into the plaza.'}]},
     ],
     'outro': [
-        {'bg': 'harbor', 'time': 'dusk', 'title': 'Nations, not colonies', 'sub': 'Latin America by 1920',
-         'cam': {'from': [240, 110, 1.3], 'to': [240, 104, 1.0], 'dur': 9000},
-         'actors': [A('c19_engineer', 200, id='eng'), A('c19_reader', 280, id='reader', flip=True)],
+        {'anim': 'ch19/docks', 'title': 'Nations, not colonies', 'sub': 'Latin America by 1920',
          'lines': [
              {'text': 'In one century the colonies of Spain and Portugal became independent nations, while empires grew everywhere else.'},
              {'text': 'But they still sold food and raw materials and bought manufactured goods. Free in politics, and still tied to the world market.'}]},
-        {'bg': 'ocean', 'time': 'night', 'weather': 'stars',
-         'cam': {'from': [240, 100, 1.1], 'to': [240, 90, 1.25], 'dur': 4000},
-         'props': [PR('rift', 240, id='rift', y=82, open=True)],
-         'actors': [dict(h, hidden=False) for h in HEROES],
-         'beats': [B(900, 'hop', who='hero*'), B(1300, 'rift', prop='rift', close=True), B(2400, 'flash', color=0xc9b8ff)],
+        {'anim': 'ch19/canal',
          'lines': [{'text': 'The rift closes over the canal. The ships pass through without you.'}]}],
 }
 
@@ -938,7 +920,7 @@ def player_text():
     out = []
     def walk(o, key=''):
         if isinstance(o, str):
-            if key not in ('sprite', 'to', 'at', 'as', 'if', 'mod', 'id', 'module', 'start', 'kind', 'done', 'bg', 'time', 'weather', 'cut', 'do', 'side', 'mark', 'prop', 'map', 'who'):
+            if key not in ('anim', 'sprite', 'to', 'at', 'as', 'if', 'mod', 'id', 'module', 'start', 'kind', 'done', 'bg', 'time', 'weather', 'cut', 'do', 'side', 'mark', 'prop', 'map', 'who'):
                 out.append(o)
         elif isinstance(o, dict):
             for k, v in o.items():
@@ -954,7 +936,6 @@ def player_text():
 GAMES = {'sparks': 'hidalgo', 'riders': 'andes', 'sides': 'mexico', 'exports': 'buenosaires', 'story': 'rio', 'uncle': 'panama'}
 JOBS = {'pack': ('la_packs', 'andes'), 'letter': ('la_letters', 'mexico'), 'beef': ('la_beef', 'buenosaires'), 'sack': ('la_coffee', 'rio')}
 MOD_FLAGS = {'never', 'la_carrying'} | {f'la_{g}_played' for g in GAMES} | {j[0] + '_done' for j in JOBS.values()} | {j[0] for j in JOBS.values()}
-BACKDROPS = {'plain', 'ocean', 'harbor', 'city', 'sea', 'andes'}
 
 
 def check():
@@ -1042,12 +1023,11 @@ def check():
     for s in player_text():
         if BANNED.search(s): errs.append(f'em dash or semicolon in: {s[:60]}')
         if ASCII_ONLY.search(s): errs.append(f'non-ASCII letter in: {s[:60]}')
-    # cutscenes: backdrops and actors exist
+    # cutscenes: every animated shot has a painter
+    with open('src/cutscenes/ch19.js', encoding='utf-8') as f: painters = f.read().split('export default', 1)[1]
     for name, shots in CUTSCENES.items():
         for sh in shots:
-            if sh['bg'] not in BACKDROPS: errs.append(f'cutscene {name}: unknown backdrop {sh["bg"]}')
-            for a in sh.get('actors', []):
-                if a['sprite'].startswith('c19_') and a['sprite'] not in keys: errs.append(f'cutscene {name}: sprite {a["sprite"]} is not painted')
+            if not re.search(r'\b%s\b' % sh['anim'].split('/')[1], painters): errs.append(f'cutscene {name}: no painter for {sh["anim"]}')
     b = CHAPTER['boss']
     for k in [b['sprite']] + list(b['bullets'].values()):
         if k not in keys: errs.append(f'boss sprite {k} is not painted in art.js')

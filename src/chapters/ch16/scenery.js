@@ -306,8 +306,9 @@ function thing(R, E, top, theme, ch, tx, ty, f) {
 // Palms, ginkgos and pines stand as their own pictures.
 function treeTex(scene, theme, ch, v) {
   const key = `c16_tree_${theme}_${ch}${v}`;
-  tex(scene, key, 80, 88, ({ R: r0, E: e0 }) => {
-    const dx = -v * 16, R = (col, x, y, w, h) => r0(col, x + dx, y, w, h);
+  tex(scene, key, 80, 88, ({ A: a0, E: e0 }) => {
+    // thing() passes a shadow's see-through amount last, which this R would ignore
+    const dx = -v * 16, R = (col, x, y, w, h, a = 1) => a0(col, a, x + dx, y, w, h);
     const E = (col, cx, cy, rx, ry, a) => e0(col, cx + dx, cy, rx, ry, a);
     const e = (col, cx, cy, rx, ry) => E(col, cx, cy, rx + 0.5, ry + 0.5);
     thing(R, e, { R, E: e }, theme, ch, 2 + v, 4, 0);

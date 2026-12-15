@@ -8,6 +8,7 @@
 // front of the boss, a spreading danger, or the boss opening up. Every so often
 // a History Strike asks the whole team one textbook question.
 
+import { testOn, skipButton } from '../core/testmode.js';
 import { W, H, BOX, CLASSES, BALANCE as B } from '../config.js';
 import { fitCamera } from '../core/pixel.js';
 import { txt, Bar, burst, floatText } from '../core/ui.js';
@@ -42,6 +43,8 @@ export default class BattleScene extends Phaser.Scene {
   init(cfg) { this.cfg = cfg; }
 
   create() {
+    // A chapter can bring its own boss arena. Rooms still use this screen.
+    if (this.cfg.mode === 'local' && !this.cfg.review && this.cfg.chapter.code && this.cfg.chapter.code.arena) { this.scene.start('Arena', this.cfg); return; }
     fitCamera(this);
     const { chapter, players, localPlayerId } = this.cfg;
     this.me = localPlayerId;
@@ -75,6 +78,7 @@ export default class BattleScene extends Phaser.Scene {
     };
     this.minigame = new GAMES[this.myCls](this, BOX, ctx);
     this.dodge = new DodgePhase(this, BOX);
+    if (testOn() && this.cfg.mode === 'local') skipButton(this, null, () => this.session.send({ type: 'testwin' }), 'WIN >>', W - 74, 4);
 
     this.bindSession();
     this.session.on('hostLeft', () => {

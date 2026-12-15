@@ -15,6 +15,7 @@
 // launch.js imports this file (world.module) and calls boot. WorldScene calls
 // create, enterArea, update and act (an "act" is {mod: "..."} in the data).
 
+import { skipButton } from '../../core/testmode.js';
 import { paintArt, paintFloor, panelArt } from './art.js';
 import { TILE } from '../../core/tiles.js';
 import { txt, burst, floatText, button } from '../../core/ui.js';
@@ -25,6 +26,16 @@ import { playLearn } from '../../minigames/learn.js';
 import { LEARN } from '../../minigames/learn/ch10.js';
 
 const ITEM_NAMES = { hull: 'hull timbers', sails: 'a bundle of sails', compass: 'a compass and maps', guns: 'two guns' };
+// One trip: every fitting can be in your arms at once.
+// (f.carryItem alone covers a save made while carrying a single load.)
+const held = f => Object.keys(ITEM_NAMES).filter(k => f['hold_' + k] || (f.carrying && f.carryItem === k));
+const SHORT = { hull: 'timbers', sails: 'sails', compass: 'a compass', guns: 'guns' };
+const listText = names => names.length < 2 ? names.join('') : names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
+function carryText(f) {
+  const have = held(f);
+  return 'Carrying ' + (have.length > 1 ? listText(have.map(k => SHORT[k])) : ITEM_NAMES[have[0]] || 'a load');
+}
+const makersLeft = f => MAKERS.filter(([it]) => !f['got_' + it] && !held(f).includes(it)).map(([, who]) => who);
 const DROP_R = 28;   // how near the jetty mark a load is stowed
 const PARTS = 4;
 const TORCH_MS = 45000;
@@ -74,7 +85,7 @@ function torchBar(fuel) {
 function hudText(S) {
   const st = S.c10, f = flags(S);
   if (st.c && st.c.dark) return `Torch [${torchBar(st.fuel)}]   Ore ${Math.min(5, f.ore || 0)}/5`;
-  if (f.carrying) return 'Carrying ' + (ITEM_NAMES[f.carryItem] || 'a load') + (st.stations.length ? ': take it to the caravel' : '');
+  if (f.carrying) return carryText(f) + (st.stations.length ? ': take it to the caravel' : '');
   if (f.silver && !f.silver_sold) return `Silver bars: ${f.silver}`;
   if (f.crew_start && !f.crew_done) return `Crew hired: ${Math.min(3, f.crew || 0)}/3`;
   if (f.henry_met && !f.outfit_done && st.id === 'harbor') return `Fittings aboard: ${f.parts || 0}/${PARTS}`;
@@ -93,7 +104,6 @@ function refresh(S) {
   }
   const f = flags(S);
   setHud(S, hudText(S));
-  S.speedMul = f.carrying ? 0.85 : 1;
   if (st.carryImg) st.carryImg.setVisible(!!f.carrying);
   // the mark on the jetty shows while the caravel is being fitted out
   const marking = !!f.henry_met && !f.outfit_done;
@@ -198,7 +208,9 @@ export function act(S, str) {
   const st = S.c10, f = flags(S);
   const [what, arg] = str.split(':');
   if (what === 'carry') {
+    const items = held(f).concat(arg);   // keep what is already in your arms
     f.carrying = 1; f.carryItem = arg; f.carryArea = st.id;
+    for (const k of items) f['hold_' + k] = 1;
     if (st.carryImg) st.carryImg.setTexture('c10_' + arg).setVisible(true);
     sfx.play('pickup');
     floatText(S, S.sx(S.px), S.sy(S.py - 34), 'Picked up ' + (ITEM_NAMES[arg] || arg), '#ffd75e');
@@ -210,6 +222,7 @@ export function act(S, str) {
 function dropLoad(S) {
   const f = flags(S);
   delete f.carrying; delete f.carryItem; delete f.carryArea;
+  for (const k of Object.keys(ITEM_NAMES)) delete f['hold_' + k];
   if (S.c10.carryImg) S.c10.carryImg.setVisible(false);
   S.speedMul = 1;
 }
@@ -252,10 +265,10 @@ function stations(S) {
   const st = S.c10, f = flags(S);
   for (const s of st.stations) {
     if (Math.hypot(s.x - S.px, s.y - S.py) > DROP_R) continue;
-    const item = f.carryItem;
+    const items = held(f);
     dropLoad(S);
-    const done = (f.parts || 0) + 1 >= PARTS;
-    S.apply({ set: ['got_' + item].concat(done ? ['outfit_done'] : []), add: { parts: 1 } });
+    const done = (f.parts || 0) + items.length >= PARTS;
+    S.apply({ set: items.map(k => 'got_' + k).concat(done ? ['outfit_done'] : []), add: { parts: items.length } });
     sfx.play(done ? 'phase' : 'pickup');
     burst(S, S.sx(s.x), S.sy(s.y - 10), 0xffd75e, 12, 26);
     floatText(S, S.sx(s.x), S.sy(s.y - 30), `Stowed aboard the caravel (${f.parts}/${PARTS})`, '#ffd75e');
@@ -363,6 +376,7 @@ function minigame(S, kind) {
   const owner = { voyage: 'henry', exchange: 'dockmaster', porcelain: 'merchant' }[kind];
   const title = { voyage: 'Down the coast of Africa', exchange: 'Sort the cargo', porcelain: 'Porcelain to order' }[kind];
   const root = S.panel(title);
+  skipButton(S, root, () => finish(true));
   const g = { kind, root, t: 0, over: false, keys: [] };
   st.game = g;
 
@@ -681,7 +695,7 @@ function porcelainGame(S, g) {
 const MAKERS = [['hull', 'shipwright'], ['sails', 'sailmaker'], ['compass', 'chartmaker'], ['guns', 'gunsmith']];
 const GOALS = {
   henry_met: ['harbor', 'henry'],
-  outfit_done: ['harbor', f => f.carrying ? 'station' : (MAKERS.find(([it]) => !f['got_' + it]) || [0, 'quartermaster'])[1]],
+  outfit_done: ['harbor', f => makersLeft(f).length ? makersLeft(f) : f.carrying ? 'station' : 'quartermaster'],
   crew_done: ['harbor', f => !f.crew_start || f.crew >= 3 ? 'boatswain'
     : ['b1', 'b2', 'b3'].filter(k => !f['hired_' + k]).concat(['m1', 'm2'].filter(k => !f['asked_' + k] && !(f.crew >= 2)))],
   voyage_played: ['harbor', 'henry'],
@@ -724,10 +738,9 @@ function pickGoal(S) {
 function goalLine(S, step) {
   const f = flags(S), st = S.c10;
   if (stepKey(step) !== 'outfit_done' || st.id !== 'harbor') return step.text;
-  if (f.carrying) return 'Take ' + (ITEM_NAMES[f.carryItem] || 'the load') + ' south to the gold ring on the jetty';
-  const next = MAKERS.find(([it]) => !f['got_' + it]);
-  const who = next && (S.npcs.find(n => n.def.id === next[1]) || { def: {} }).def.name;
-  return who ? `${step.text} (${f.parts || 0}/${PARTS}): see the ${who}` : step.text;
+  const left = makersLeft(f);
+  if (!left.length) return f.carrying ? 'Take the fittings south to the gold ring on the jetty' : step.text;
+  return `Collect all the fittings from the makers (${PARTS - left.length}/${PARTS})`;
 }
 
 // Which exit of area "from" starts the shortest way to area "to".

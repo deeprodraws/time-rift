@@ -57,7 +57,8 @@ export class FightState {
     if (!this.fighting) return;
     const p = this.state.players[a.playerId];
     if (!p || p.down) return;
-    if (a.type === 'answer') this.answer(p, a);
+    if (a.type === 'testwin') this.damageBoss(this.state.boss.hp, p);   // test mode, solo only
+    else if (a.type === 'answer') this.answer(p, a);
     else if (a.type === 'hit') { p.hitsTaken++; this.damagePlayer(p, a.dmg || B.bulletDamage, 'bullet'); }
     else if (a.type === 'rift' && this.mech && this.state.rift && this.state.rift.id === a.id) this.mech.answerRift(p, a.pick, Date.now());
     this.emit('state');

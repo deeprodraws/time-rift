@@ -4,6 +4,7 @@
 //   { "bg": "court", "actors": [{ "sprite": "samurai", "x": 120 }], "speaker": "Name", "text": "..." }
 //
 // A directed shot can use any of these:
+//   "anim": "ch16/voyage"            an animated shot from src/cutscenes/, in place of bg, actors and cam
 //   "bg": "city"                     backdrop from core/backdrops.js
 //            court estate battle kamakura sea storm city plain garden walls hall camp shelter steppe china
 //            castle harbor ocean seanight savanna desert lake aztec andes rift
@@ -48,6 +49,8 @@ import { GRADES, makeProp, puff, boom, shot as cannonShot, crack, emote, sparkle
 import { music } from '../core/music.js';
 import { sfx } from '../core/sfx.js';
 import { sealRift } from '../fight/riftseal.js';
+import { stageFor } from '../core/anime.js';
+import { animShot } from '../cutscenes/index.js';
 
 const TOP = 18, BOTTOM = 196, CY = (TOP + BOTTOM) / 2;
 const DIM = 0xcfc8dc;
@@ -81,6 +84,12 @@ export default class CutsceneScene extends Phaser.Scene {
     this.barT = barT; this.barB = barB;
 
     this.dialog = new DialogBox(this, { y: 198, h: 70 });
+    // Animated shots fill the screen: a thin wooden frame and a small caption.
+    this.caption = new DialogBox(this, { y: 222, h: 44 });
+    this.caption.root.list[0].setFillStyle(0x0a0614, 0.8).setStrokeStyle(1, 0xc8922c);
+    this.frame = this.add.graphics().setDepth(205).setVisible(false);
+    this.frame.lineStyle(4, 0x6a3c20).strokeRect(2, 2, W - 4, H - 4).lineStyle(1, 0xd8a058).strokeRect(4.5, 4.5, W - 9, H - 9);
+    this.anim = null;
     button(this, W - 62, 2, 58, 14, 'Skip >>', () => this.finish(), { fill: 0x000000, stroke: 0x6d6796, color: '#9c96c8' }).setDepth(310);
     this.input.keyboard.on('keydown-ESC', () => this.finish());
     const tap = () => { if (this.onTap) this.onTap(); };
@@ -111,9 +120,21 @@ export default class CutsceneScene extends Phaser.Scene {
     this.act = {};
     this.order = [];
     this.props = {};
+    this.stage.setScale(1).setPosition(0, 0);
+    this.lineNo = 0; this.lineWho = '';
+    if (this.anim) { this.anim.stage.destroy(); this.anim = null; }
 
-    paintBackdrop(this, this.stage, shot.bg);
-    paintAtmosphere(this, this.stage, this.front, shot.bg, this.idx);
+    const painter = shot.anim && animShot(shot.anim);
+    this.barT.setVisible(!painter); this.barB.setVisible(!painter); this.frame.setVisible(!!painter);
+    this.talker = painter ? this.caption : this.dialog;
+    if (painter) {
+      const stage = stageFor(this, this.stage);
+      this.anim = { stage, shot: painter(stage), since: this.time.now };
+      this.animate();
+    } else {
+      paintBackdrop(this, this.stage, shot.bg);
+      paintAtmosphere(this, this.stage, this.front, shot.bg, this.idx);
+    }
     if (shot.weather) weather(this, this.front, shot.weather);
     this.bg = shot.bg;
     const g = this.grade(shot.time);
@@ -133,7 +154,7 @@ export default class CutsceneScene extends Phaser.Scene {
     // The near layer slides against the far one; the camera eases from one framing to another.
     this.drift = this.idx % 2 ? -7 : 7;
     this.tweens.add({ targets: this, drift: -this.drift, duration: 9000, ease: 'Sine.easeInOut', yoyo: true, repeat: -1 });
-    const cam = shot.cam || {};
+    const cam = painter ? { from: [W / 2, CY, 1] } : shot.cam || {};
     const from = cam.from || [W / 2, CY, 1], to = cam.to || (cam.from ? cam.from : [W / 2, CY, 1.05]);
     this.cam = { x: from[0], y: from[1], z: from[2] ?? 1 };
     this.tweens.add({ targets: this.cam, x: to[0], y: to[1], z: to[2] ?? 1, duration: cam.dur ?? 9000, ease: cam.ease || 'Sine.easeInOut' });
@@ -360,6 +381,7 @@ export default class CutsceneScene extends Phaser.Scene {
     this.over.removeAll(true);
     if (k >= lines.length) { this.nextShot(); return; }
     const line = lines[k];
+    this.lineNo = k; this.lineWho = line.speaker || '';
     const sp = line.who != null ? this.who(line.who)[0] : line.speaker ? this.written[line.talks ?? 0] : null;
     this.order.forEach(a => {
       if (a.down) return;
@@ -369,7 +391,7 @@ export default class CutsceneScene extends Phaser.Scene {
     if (line.cutin && sp) this.cutIn(sp, line);
     this.runBeats(line.do);
     sfx.play('talk');
-    this.dialog.say([{ name: line.speaker, text: line.text }], () => this.sayLine(lines, k + 1));
+    this.talker.say([{ name: line.speaker, text: line.text }], () => this.sayLine(lines, k + 1));
   }
 
   // A band across the screen with the speaker's face in close-up.
@@ -442,12 +464,24 @@ export default class CutsceneScene extends Phaser.Scene {
     this.finished = true;
     this.onTap = null;
     this.dialog.close();
+    this.caption.close();
     this.cameras.main.fadeOut(300, 0, 0, 0);
     this.cameras.main.once('camerafadeoutcomplete', () => this.scene.start(this.next.key, this.next.data));
   }
 
+  // Move the animated shot on: its painted layers first, then its people.
+  animate() {
+    const a = this.anim;
+    if (!a) return;
+    const t = this.time.now - a.since;
+    a.stage.beat(t);
+    a.shot.tick(t, { talking: this.caption.active && this.caption.shown < (this.caption.full || '').length, line: this.lineNo, speaker: this.lineWho });
+  }
+
   update(time, delta) {
     this.dialog.update(delta);
+    this.caption.update(delta);
+    this.animate();
     this.applyCam();
     // rim lights follow their actors through walks, hops, falls and fades
     for (const a of this.order || []) {
