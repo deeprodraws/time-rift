@@ -32,8 +32,8 @@ Only the merge owner fixes conflicts in these. Everyone else leaves them alone o
 
 | Job | Owner | Branch | Status | Next step |
 |---|---|---|---|---|
-| Merge co-op core and chapters 23 to 30 | Code-1 | `coop-core`, `chapter-23` to `chapter-30` into `all-chapters` | Not merged | Merge them. Add ch26's missing `index.json` entry (`ch26-cold-war-west-east`, file `ch26-cold-war-west-east.json`, number 26, years 1945-1991, color #4a6a8c). Set units for 23 to 30 (only ch30 has one, `unit: 9`, D to confirm against docs/next-chat.md). Add hub or island portals for 23 to 30 |
-| Play-test chapters 23 to 30 in a browser | open | `all-chapters` | Waiting on the merge | Play each chapter start to boss, fix what breaks |
+| Merge co-op core and chapters 23 to 30 | Code-1 | `coop-core`, `chapter-23` to `chapter-30` into `all-chapters` | Merged into `all-chapters` | Done: ch26 index entry added, ch28 to 30 set to unit 9 (22 to 24 unit 8, 25 to 30 unit 9), portals for ch23 and ch24 on the unit 8 island, unit 9 list fits six chapters. Unit 9 has no island, it opens from a list. Portal spots for ch23 and ch24 not walk-tested yet |
+| Play-test chapters 23 to 30 in a browser | Code-1 | `all-chapters` | In progress | Done for ch23 to 30: every area opens, every minigame plays to a win with the robot, no errors. Fixed so far: ch23 games.js stray stub, ch27 missing co-op import. Still to do: bosses, solo and 2-player co-op quests, cutscene shots, portal positions |
 | Co-op quests for chapters 16 to 22 | Code (unverified which) | unverified, not on GitHub yet | In progress, unverified | Push to its own branch and fill in this row |
 | Play-test chapters 16 to 22 as a person | D | `all-chapters` | Not started | See TODO.md |
 | Tavern "The Lost Hour" with arena door | Code (unverified which) | `tavern` (e499f8e) | Pushed, not merged | D plays it, then merge owner merges |
