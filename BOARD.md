@@ -51,6 +51,7 @@ Format: `Lane | date | branch @ last commit | done | half-done | exact next step
 ## Merge queue (Code-1)
 Pushed and waiting for Code-1 to merge into `all-chapters`. Merged already: `fix-title-doors`, `cutscenes-1-4`, `coop-core`, `chapter-23` to `chapter-30`.
 1. `coop-polish` (74b4c74): small, ready
+1b. `graphify`: tooling only (CLAUDE.md, .gitignore, docs), no clashes expected
 2. `tavern` + `arena` (same commit e499f8e): after D plays them. Needs D's Firebase rules publish for other players
 3. `progression` (ae223df): needs a browser play-test first
 4. `arena-coop` (8c14b09): after a browser play-test, solo and 2 players
@@ -84,7 +85,7 @@ Only Code-1 fixes conflicts in these. Everyone else notes the change in their ro
 | Redraw cutscene people and scenes, chapters 1 to 4 | Code-3 (merged by Code-1) | `cutscenes-1-4` (2d5d219) | Merged into `all-chapters` | Done. The branch never registered ch1 to 4 in `src/cutscenes/index.js`, so I added them. Intro cutscenes of ch1 to 4 play all shots in a browser, no errors |
 | Painted cutscenes, chapters 5 to 8 | Code-3 | `cutscenes-5-8` (not on GitHub yet) | In progress | Draw every shot, play them in the game, push. New files `ch5.js` to `ch8.js` in `src/cutscenes/`, plus `anim` fields in the four chapter json files |
 | Fix chapter 22 title overflow and door markers off the drawn doors | Duet (merged by Code-1) | `fix-title-doors` | Merged into `all-chapters` | Done. Conflicted with another title fix in MenuScene.js, kept Duet's version. Menu class page and unit 9 list checked in a browser |
-| Graphify setup (repo map so chats read less, tooling only, no game code) | Duet | `graphify` | In progress | Build the graph, measure savings, give D a prompt for Code-1 and Code-3 |
+| Graphify setup (repo map so chats read less, tooling only, no game code) | Duet | `graphify` | Pushed, not merged. Adds CLAUDE.md rules, `.graphifyignore`, `docs/graphify.md`. No game code. `graphify-out/` is gitignored, each computer builds it (15 s, free) | Code-1 merges into `all-chapters`. Each chat installs graphifyy and runs `graphify claude install` locally (see docs/graphify.md) |
 | Co-op polish 25/27/29 (ch25 timer text + dish channels, ch27 print count, ch29 crane timing) | Duet | `coop-polish` (74b4c74) | Pushed, not merged | Code-1 merges. The branch also edits BOARD.md, so keep the newer board when merging |
 
 ## Boss fights: D's new plan (Dec 15)
