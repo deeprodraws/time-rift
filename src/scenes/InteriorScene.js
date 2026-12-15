@@ -25,7 +25,10 @@ export const ROOM_PLANS = {
 export default class InteriorScene extends Phaser.Scene {
   constructor() { super('Interior'); }
 
-  init(data) { this.data_ = data; }
+  init(data) {
+    this.data_ = data;
+    this.cfg = this.scene.get(data.from)?.cfg;   // so faces are found indoors too
+  }
 
   create() {
     fitCamera(this);
