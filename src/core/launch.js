@@ -7,6 +7,7 @@
 
 import { CLASS_ORDER, BOT_NAMES } from '../config.js';
 import { loadSave } from './save.js';
+import { sfx } from './sfx.js';
 import { loadChapter } from '../data/chapters.js';
 
 // Chapters whose boss has its own action arena. They also offer REVIEW, the
@@ -31,12 +32,14 @@ export async function startChapter(scene, meta, cls, opts = {}) {
   // A saved journey skips the opening cutscene and resumes in the overworld.
   const resume = first !== 'Battle' && !!loadSave(chapter.id);
   const intro = !resume && story && chapter.cutscenes && chapter.cutscenes.intro;
+  // From the island the portal already made its sound on the way in.
+  if (!opts.hub) sfx.play(first === 'Battle' && !intro ? 'boss' : 'portal');
   if (intro) scene.scene.start('Cutscene', { shots: intro, music: chapter.storyMusic, next: { key: first, data: cfg } });
   else scene.scene.start(first, cfg);
 }
 
 // Where to go when a chapter ends: back to the island you came from, or the menu.
 export function goHome(scene, cfg) {
-  if (cfg && cfg.hub) scene.scene.start('Hub', cfg.hub);
+  if (cfg && cfg.hub) { sfx.play('portalBack'); scene.scene.start(cfg.hub.island || 'Hub', cfg.hub); }
   else scene.scene.start('Menu');
 }

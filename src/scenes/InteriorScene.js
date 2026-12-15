@@ -103,7 +103,7 @@ export default class InteriorScene extends Phaser.Scene {
   leave() {
     if (this.leaving) return;
     this.leaving = true;
-    sfx.play('select');
+    sfx.play('doorClose');
     this.cameras.main.fadeOut(220, 0, 0, 0);
     this.cameras.main.once('camerafadeoutcomplete', () => {
       this.scene.resume(this.data_.from);

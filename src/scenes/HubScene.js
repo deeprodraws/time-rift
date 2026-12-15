@@ -1,12 +1,15 @@
-// Rift Island: the hub between chapters.
+// Rift Island and the unit islands.
 //
-// A small floating island at night. Each glowing portal leads to a chapter
-// (set by "portal" in data/chapters/index.json). People here talk, the lamps
-// and portals light up the dark, and when a chapter ends you come back here,
-// in front of the portal you left through.
+// Rift Island is the hub: nine portals ring a teleport circle, one for each AP
+// World unit. A unit with an island of its own takes you there, where each
+// chapter has a portal along a winding path. The other units list their
+// chapters. When a chapter ends you come back to the portal you left through.
+//
+// Each island is its own scene. Its pictures are painted when you arrive and
+// thrown away when you leave, so only one island is in memory at a time.
 //
 // Started with { cls, from }: your class, and the portal you came back from.
-// The art is painted by core/hubart.js once and reused on every visit.
+// What is on each island is in core/islands.js, the painter in core/islandart.js.
 
 import { W, H } from '../config.js';
 import { fitCamera, snap } from '../core/pixel.js';
@@ -19,69 +22,25 @@ import { sfx } from '../core/sfx.js';
 import { clamp, rand, pick } from '../core/util.js';
 import { loadChapter } from '../data/chapters.js';
 import { startChapter, HAS_ARENA } from '../core/launch.js';
-import { HUB_ROWS, PORTALS, SPAWN, SKY_PAD, portalBox, onIsland, paintHub, bakeLight, makeHubCritters } from '../core/hubart.js';
+import { SKY_PAD, portalBox, onIsland, paintIsland, freeIsland, makeHubCritters } from '../core/islandart.js';
+import { ISLANDS, UNITS, UNIT_ISLANDS, chapNo, unitOf } from '../core/islands.js';
 
 const SPEED = 78;
-const Z = 1.25;
-const GATE_COLOR = { japan: 'Red', islam: 'Blue', empire: 'Gold', sealed: 'Violet' };
-const chapNo = m => { const k = /Chapter (\d+)/.exec(m.title || ''); return k ? +k[1] : (m.number || 99); };
-// A chapter's gate: one of the four big ones, or its numbered one on the walk.
-const gateOf = m => (PORTALS[m.portal] ? m.portal : PORTALS['c' + chapNo(m)] ? 'c' + chapNo(m) : null);
+const Z = 1.25;   // unless the island sets its own zoom
 
-// The people on the island. `talks` are said in turn, one set per chat.
-const PEOPLE = [
-  { name: 'The Keeper', sprite: 'vizier', x: 250, y: 182, talks: [
-    ['Oh! A traveler. The rifts spat you out too? Happens to the best of us.',
-      'This is Rift Island. Every era that cracked open left a door here. Walk into a glowing one and you land in its time.',
-      'Red goes to Feudal Japan. Blue goes to the Muslim empires. Gold goes to the land empires of 1450 to 1750.',
-      'The violet one up north is the Timestream gate. Every other chapter waits behind it. Step in and pick one.'],
-    ['The clock in my tower runs backwards on Thursdays. I stopped asking why.'],
-    ['Beat a boss and the rift drops you right back here. Rude, but reliable.'],
-    ['Press ESC if you want to leave the island. I will not take it personally. Much.']
-  ] },
-  { name: 'Ronin Kenji', sprite: 'samurai', x: 132, y: 246, talks: [
-    ['That red gate leads to Feudal Japan. Daimyo, shoguns, and a lot of very tense tea.',
-      'If you go, remember bushido. Loyalty first, then courage.'],
-    ['Samurai were paid in rice, measured in koku. Try paying for anything here with rice. Nobody takes it.'],
-    ['I challenged the clock tower to a duel once. The tower won.']
-  ] },
-  { name: 'Hasan', sprite: 'janissary', x: 446, y: 246, flip: true, talks: [
-    ['The blue gate goes to the gunpowder empires. Ottomans, Safavids, Mughals. Loud ones.',
-      'I was taken as a boy in the devshirme and trained for the sultan. Now I guard a door on a floating rock. Career growth.'],
-    ['Suleyman, Shah Abbas, Akbar. Learn the names. The wraith behind this gate will ask.'],
-    ['Do not touch the fountain. I am told Sinan built it. I am not checking.']
-  ] },
-  { name: 'The Chronicler', sprite: 'chronicler', x: 234, y: 134, talks: [
-    ['The gold gate is Unit 3. Land-based empires, 1450 to 1750. Big maps, bigger egos.',
-      'No story path through that one yet. Just the boss, the Anachronist. It hates it when things happen in the right order.'],
-    ['I write down everything that happens on this island. Today a traveler arrived and the cat ignored them. Riveting.']
-  ] },
-  { name: 'Monk Ryokan', sprite: 'monk', x: 152, y: 168, wander: 2, talks: [
-    ['The koi have swum in the same circle for three hundred years. They seem fine with it.'],
-    ['The sakura here bloom all year. Time is broken, so the trees just decided.']
-  ] },
-  { name: 'Lady Hana', sprite: 'lady', x: 92, y: 174, talks: [
-    ['The pagoda behind me came from Kyoto. Nobody asked Kyoto.'],
-    ['A poem for you.  Floating rock at night. A traveler falls from the sky. Please mind the edge.']
-  ] },
-  { name: 'Baki the Poet', sprite: 'ot_poet', x: 420, y: 206, talks: [
-    ['I am Baki, the sultan of poets. The real sultan was busy, so they gave me the title.'],
-    ['The moon over the rift is brighter than the moon over Istanbul. Do not tell Istanbul.']
-  ] },
-  { name: 'Ayla', sprite: 'townswoman', x: 498, y: 156, wander: 2, talks: [
-    ['I came through the blue gate to sell figs. There is nobody here to buy figs.'],
-    ['Every night the palms and the cherry trees argue about whose island this is. The cat wins.']
-  ] },
-  { name: 'Clock the cat', sprite: 'hub_cat', x: 318, y: 262, small: true, talks: [
-    ['Mrrp.', 'The tag on its collar says CLOCK. It has never once been on time.'],
-    ['The cat is staring at the violet gate. It knows something.']
-  ] }
-];
+// vx, vy: drift in pixels a second. sway: side to side.
+const WEATHER = {
+  snow: { n: 60, w: 1, h: 1, vx: 3, vy: 14, sway: 6, alpha: 0.9, colors: [0xffffff, 0xd8e4ff] },
+  petals: { n: 28, w: 2, h: 1, vx: -10, vy: 12, sway: 8, alpha: 0.95, colors: [0xffb7d0, 0xffd9e6] },
+  leaves: { n: 24, w: 2, h: 2, vx: 12, vy: 15, sway: 8, alpha: 0.95, colors: [0xd9722e, 0xd8a020, 0x8a9a3a] },
+  embers: { n: 34, w: 1, h: 1, vx: 2, vy: -14, sway: 4, alpha: 0.9, colors: [0xffb14a, 0xe8552e, 0xffe08a] },
+  rain: { n: 70, w: 1, h: 4, vx: -28, vy: 150, sway: 0, alpha: 0.45, colors: [0x9fc4ff] },
+  ash: { n: 46, w: 1, h: 1, vx: 6, vy: 9, sway: 5, alpha: 0.7, colors: [0xb0aeb8, 0x76727e] }
+};
+const shortTitle = m => (m.title || '').replace(/^Chapter \d+:\s*/, '').replace(/:.*$/, '');
 
-let art = null;   // painted once per page load
-
-export default class HubScene extends Phaser.Scene {
-  constructor() { super('Hub'); }
+class IslandScene extends Phaser.Scene {
+  constructor(key) { super(key); }
 
   init(data) {
     this.data0 = data || {};
@@ -90,44 +49,48 @@ export default class HubScene extends Phaser.Scene {
 
   create() {
     fitCamera(this);
-    this.VW = W / Z; this.VH = H / Z;
     this.overlay = null;
     this.leaving = false;
+    this.closedAt = 0;
+    this.frameNo = 0;
+
+    const index = this.cache.json.get('chapterIndex');
+    this.chapters = ((index && index.chapters) || []).slice().sort((a, b) => chapNo(a) - chapNo(b));
+    const locked = UNITS.filter(u => !this.chapters.some(m => unitOf(m) === u.n)).map(u => u.n);
+    this.def = ISLANDS[this.scene.key](locked);
+    const T = this.def.tex;
+    this.Z = this.def.zoom || Z;
+    this.VW = W / this.Z; this.VH = H / this.Z;
+    this.isHub = !this.def.unit;
+
     this.tiles = tilesFor(false);
     this.heroKey = this.textures.exists('hero_' + this.cls) ? 'hero_' + this.cls : this.cls;
     makeHubCritters(this);
-    if (!art || !this.textures.exists('hub_light')) {
-      art = paintHub(this);
-      bakeLight(this, art.width, art.height, art.lights);
-    }
+    const art = paintIsland(this, this.def);
+    this.events.once('shutdown', () => freeIsland(this, this.def));
     this.mapW = art.width; this.mapH = art.height;
-    // Solid: the props, plus each portal's stone arch above its mouth.
-    this.blocks = art.blocks.concat(Object.values(PORTALS).map(p => { const b = portalBox(p); return [p.x - 1, p.y, b.w + 2, b.h - 20]; }));
-
-    // Which chapter sits behind each portal.
-    const index = this.cache.json.get('chapterIndex');
-    this.gates = {};
-    ((index && index.chapters) || []).forEach(meta => { const g = gateOf(meta); if (g) this.gates[g] = meta; });
-    // Every chapter without a gate of its own waits behind the violet Timestream gate.
-    this.stream = ((index && index.chapters) || []).filter(m => !gateOf(m)).sort((a, b) => chapNo(a) - chapNo(b));
+    this.blocks = art.blocks;
+    // On the unit islands each arch is solid above its mouth. Round the hub's
+    // circle you can walk into a gate from either side.
+    if (!this.isHub) this.blocks = this.blocks.concat(Object.values(this.def.portals).filter(p => !p.circle).map(p => { const b = portalBox(p); return [p.x - 1, p.y, b.w + 2, b.h - 20]; }));
 
     this.cameras.main.setBackgroundColor('#0d0a1e');
 
     // The sky, in two layers that scroll slower than the island (the far one
     // slowest), and fog drifting under the cliff. This is what makes the
     // island feel like it floats.
-    this.skyFar = this.add.image(0, 0, 'hub_sky_far').setOrigin(0).setScale(Z);
-    this.skyMid = this.add.image(0, 0, 'hub_sky_mid').setOrigin(0).setScale(Z);
-    this.fogs = this.add.container(0, 0).setScale(Z);
+    this.skyFar = this.add.image(0, 0, T + '_sky_far').setOrigin(0).setScale(this.Z);
+    this.skyMid = this.add.image(0, 0, T + '_sky_mid').setOrigin(0).setScale(this.Z);
+    this.fogs = this.add.container(0, 0).setScale(this.Z);
     for (let i = 0; i < 6; i++) {
-      const f = this.add.image(rand(-60, this.mapW), rand(this.mapH - 90, this.mapH - 10), 'hub_fog').setScale(rand(1, 2.2), 1).setAlpha(rand(0.6, 1));
+      const f = this.add.image(rand(-60, this.mapW), rand(this.mapH - 90, this.mapH - 10), T + '_fog').setScale(rand(1, 2.2), 1).setAlpha(rand(0.6, 1));
       f.vx = rand(3, 8) * (i % 2 ? 1 : -1);
       this.fogs.add(f);
     }
 
     // The map: ground, shadows, then everything that stands up, sorted by feet.
-    this.layer = this.add.container(0, 0).setScale(Z);
-    this.ground = this.add.image(0, 0, 'hub').setOrigin(0);
+    this.layer = this.add.container(0, 0).setScale(this.Z);
+    this.ground = this.add.image(0, 0, T).setOrigin(0);
     this.shadows = this.add.container(0, 0);
     this.layer.add([this.ground, this.shadows]);
     this.portals = [];
@@ -135,28 +98,33 @@ export default class HubScene extends Phaser.Scene {
       const img = this.add.image(s.x, s.y, s.key).setOrigin(0.5, 1);
       this.layer.add(img);
       if (s.portal) {
-        const p = PORTALS[s.portal], b = portalBox(p);
-        this.portals.push({ id: s.portal, img, cx: b.cx, base: b.base, mid: b.base - b.h / 2, p, armed: true, meta: this.gates[s.portal] });
+        const p = this.def.portals[s.portal], b = portalBox(p);
+        const meta = p.chapter ? this.chapters.find(m => m.id === p.chapter) : null;
+        this.portals.push({ id: s.portal, img, cx: b.cx, base: b.base, mid: b.base - b.h / 2, p, armed: true, meta });
       }
     });
-    this.top = this.add.container(0, 0).setDepth(50).setScale(Z);
-    this.top.add(this.add.image(0, 0, 'hub_top').setOrigin(0));
+    for (const [id, p] of Object.entries(this.def.portals)) if (p.circle) {
+      const b = portalBox(p);
+      this.portals.push({ id, img: null, cx: b.cx, base: b.base, mid: b.base - 6, p, armed: true, meta: null });
+    }
+    this.top = this.add.container(0, 0).setDepth(50).setScale(this.Z);
+    this.top.add(this.add.image(0, 0, T + '_top').setOrigin(0));
 
     // Night: darken everything, then add the light of lamps and portals back.
-    this.night = this.add.container(0, 0).setDepth(55).setScale(Z);
-    this.night.add(this.add.image(0, 0, 'hub_light').setOrigin(0).setBlendMode(Phaser.BlendModes.MULTIPLY));
+    this.night = this.add.container(0, 0).setDepth(55).setScale(this.Z);
+    this.night.add(this.add.image(0, 0, T + '_light').setOrigin(0).setBlendMode(Phaser.BlendModes.MULTIPLY));
     this.glows = [];
     const glow = (x, y, tint, sc, a) => {
       const g = this.add.image(x, y, 'glow').setBlendMode(Phaser.BlendModes.ADD).setTint(tint).setScale(sc).setAlpha(a);
       this.night.add(g);
       this.glows.push({ g, a, sc, ph: rand(0, 6.28) });
     };
-    this.portals.forEach(pt => { if (pt.p.glow) glow(pt.cx, pt.mid, pt.p.tint, 1.5, 0.55); });
-    glow(284, 118, 0xc98aff, 0.8, 0.45);  // the crack in the clock tower
-    this.night.add(this.add.image(0, 0, 'hub_bloom').setOrigin(0).setBlendMode(Phaser.BlendModes.ADD));
+    this.portals.forEach(pt => { if (pt.p.glow) glow(pt.cx, pt.mid, pt.p.tint, 1.2, 0.5); });
+    (this.def.glows || []).forEach(g => glow(...g));
+    this.night.add(this.add.image(0, 0, T + '_bloom').setOrigin(0).setBlendMode(Phaser.BlendModes.ADD));
 
     // Sparkles drifting over the island, and motes rising out of each portal.
-    this.fx = this.add.container(0, 0).setDepth(60).setScale(Z);
+    this.fx = this.add.container(0, 0).setDepth(60).setScale(this.Z);
     this.sparks = [];
     for (let i = 0; i < 26; i++) {
       const s = { img: this.add.rectangle(0, 0, 1, 1, pick([0xc98aff, 0x9fc4ff, 0xffffff, 0xffd75e])), ph: rand(0, 6.28) };
@@ -166,42 +134,40 @@ export default class HubScene extends Phaser.Scene {
     }
     this.motes = [];
     this.portals.filter(pt => pt.p.glow).forEach(pt => {
-      for (let i = 0; i < (pt.p.walk ? 2 : 5); i++) {
+      for (let i = 0; i < (pt.p.circle ? 9 : 3); i++) {
         const m = { pt, img: this.add.rectangle(0, 0, 1, 1, pt.p.tint), t: rand(0, 1) };
         this.fx.add(m.img);
         this.motes.push(m);
       }
     });
 
-    // The number over each gate on the walk, above the night so it stays bright.
-    this.portals.filter(pt => pt.p.walk).forEach(pt => {
-      this.fx.add(txt(this, pt.cx, pt.p.y - 15, String(pt.p.walk), { ox: 0.5, color: '#ffd75e' }));
-    });
+    this.makeLabels();
+    for (const pt of this.portals) if (pt.p.unit) {
+      this.fx.add(txt(this, pt.cx, pt.p.y - 4, String(pt.p.unit), { ox: 0.5, oy: 0.5, color: pt.p.locked ? '#9a98a4' : '#ffd75e' }).setStroke('#1b1226', 3));
+    }
+    this.makeAir();
 
     // People.
-    this.npcs = PEOPLE.map(def => {
+    this.npcs = this.def.people.map(def => {
       const img = this.add.image(def.x, def.y, def.sprite).setOrigin(0.5, 1).setFlipX(!!def.flip);
       this.layer.add(img);
       const sh = this.shadow(def.x, def.y, def.small ? 'shadow_s' : 'shadow');
       return { def, img, sh, x: def.x, y: def.y, home: { x: def.x, y: def.y }, said: 0, wait: rand(500, 2500), goal: null, t: 0 };
     });
-    // Things you can read.
-    this.signs = [
-      { x: 222, y: 266, name: 'Notice board', lines: () => this.boardText() },
-      { x: 320, y: 320, name: 'Signpost', lines: () => ['THE PORTAL WALK', 'One gate for each chapter, numbered in book order. Chapter 15 keeps its blue gate up north.'] },
-      { x: 330, y: 140, name: 'Sealed rift', lines: () => ['SEALED. A new era is coming soon.', 'Someone scratched under it: "hurry up"'] }
-    ];
+    this.signs = this.def.signs;   // things you can read
 
-    // You: in front of the portal you came back from, or by the mosaic.
+    // You: in front of the portal you came back from, or at the start.
     const back = this.portals.find(pt => pt.id === this.data0.from);
-    this.px = back ? back.cx : SPAWN.x;
-    this.py = back ? back.base + 22 : SPAWN.y;
-    this.portals.forEach(pt => { pt.armed = pt !== back; });
+    const home = this.portals.find(pt => pt.p.home);
+    const start = back || home;
+    this.px = start ? start.cx : this.def.spawn.x;
+    this.py = start ? start.base + 22 : this.def.spawn.y;
+    this.portals.forEach(pt => { pt.armed = pt !== start; });
     this.walkT = 0;
     this.faceUp = false;
     this.player = this.add.image(this.px, this.py, this.heroKey).setOrigin(0.5, 1);
     this.sheet8 = sheetFor(this, this.heroKey);
-    this.dir8 = this.faceUp ? 6 : DIR_SOUTH;
+    this.dir8 = DIR_SOUTH;
     if (this.sheet8) this.player.setTexture(this.sheet8, heroFrame(this.dir8, 0));
     this.playerSh = this.shadow(this.px, this.py);
     this.layer.add(this.player);
@@ -210,7 +176,7 @@ export default class HubScene extends Phaser.Scene {
 
     // HUD.
     this.add.rectangle(0, 0, W, 16, 0x000000, 0.72).setOrigin(0).setDepth(100);
-    txt(this, 4, 0, 'Rift Island', { color: '#c9b8ff' }).setDepth(101);
+    txt(this, 4, 0, this.isHub ? 'Rift Island' : `Unit ${this.def.unit}: ${this.def.name}`, { color: '#c9b8ff' }).setDepth(101);
     txt(this, W - 4, 0, 'Walk into a glowing portal', { ox: 1, color: '#7df0ff' }).setDepth(101);
     this.add.rectangle(0, H - 15, W, 15, 0x000000, 0.72).setOrigin(0).setDepth(100);
     this.hint = txt(this, 6, H - 16, '', { color: '#ffffff' }).setDepth(101);
@@ -223,7 +189,7 @@ export default class HubScene extends Phaser.Scene {
     this.input.keyboard.on('keydown-SPACE', () => this.interact());
     this.input.keyboard.on('keydown-ENTER', () => this.interact());
     this.input.keyboard.on('keydown-ESC', () => this.toggleMenu());
-    this.time.addEvent({ delay: 650, loop: true, callback: () => { this.wf = !this.wf; this.ground.setTexture(this.wf ? 'hub_b' : 'hub'); } });
+    this.time.addEvent({ delay: 650, loop: true, callback: () => { this.wf = !this.wf; this.ground.setTexture(this.wf ? T + '_b' : T); } });
     this.time.addEvent({ delay: 140, loop: true, callback: () => this.spin() });
 
     music.play('hub');
@@ -231,7 +197,7 @@ export default class HubScene extends Phaser.Scene {
     this.moveCamera();
     let seen = true;
     try { seen = !!localStorage.getItem('timeRift.hubSeen'); localStorage.setItem('timeRift.hubSeen', '1'); } catch (e) { /* private mode */ }
-    if (!this.data0.from && !seen) {
+    if (this.isHub && !this.data0.from && !seen) {
       this.dialog.say([{ name: 'Rift Island', text: 'You fall out of the rift onto a floating island. Lanterns glow. Somewhere a clock ticks backwards. Walk with WASD or the arrow keys, and press SPACE to talk.' }]);
     }
   }
@@ -242,23 +208,51 @@ export default class HubScene extends Phaser.Scene {
     return s;
   }
 
+  // ---------- portal names ----------
+
+  // A small plaque over a gate, shown only for the gate you are closest to. It
+  // is drawn at screen size, so the letters stay sharp, and above the night.
+  // On Rift Island each gate also has its unit number on the keystone.
+  makeLabels() {
+    this.labels = this.portals.map(pt => {
+      let text, color = '#ffd75e';
+      if (pt.p.unit) { text = `${pt.p.unit}. ${UNITS[pt.p.unit - 1].name}`; if (pt.p.locked) color = '#9a98a4'; }
+      else if (pt.p.home) text = 'Rift Island';
+      else text = pt.meta ? (chapNo(pt.meta) < 99 ? `${chapNo(pt.meta)}. ` : '') + shortTitle(pt.meta) : 'Sealed';
+      const root = this.add.container(0, 0).setDepth(65);
+      const t = txt(this, 0, 0, text, { ox: 0.5, oy: 1, color, align: 'center', wrap: 150, spacing: -3 });
+      const lock = pt.p.locked ? 12 : 0;
+      const bw = Math.ceil(t.width) + 8 + lock, bh = Math.ceil(t.height) + 2;
+      t.setPosition(Math.round(lock / 2), 0);
+      root.add([this.add.rectangle(0, -bh / 2, bw, bh, 0x120e1c, 0.85).setStrokeStyle(1, pt.p.tint), t]);
+      if (lock) {   // a little padlock beside the name
+        const x = Math.round(-bw / 2) + 4, y = Math.round(-bh / 2) - 4;
+        const r = (dx, dy, w, h, c) => root.add(this.add.rectangle(x + dx, y + dy, w, h, c).setOrigin(0));
+        r(1, 0, 6, 2, 0xb8b6c2); r(1, 0, 2, 5, 0xb8b6c2); r(5, 0, 2, 5, 0xb8b6c2); r(0, 4, 8, 6, 0xc79a2e); r(3, 6, 2, 2, 0x1b1226);
+      }
+      root.setAlpha(0);
+      return { pt, root };
+    });
+  }
+
   // ---------- the island ----------
 
   spin() {
-    this.frameNo = ((this.frameNo || 0) + 1) % 4;
-    this.portals.forEach(pt => { if (pt.p.glow) pt.img.setTexture(`hub_portal_${pt.id}_${this.frameNo}`); });
+    this.frameNo = (this.frameNo + 1) % 4;
+    this.portals.forEach(pt => { if (pt.p.glow && pt.img) pt.img.setTexture(`${this.def.tex}_portal_${pt.id}_${this.frameNo}`); });
   }
 
   respark(s, anywhere) {
     for (let i = 0; i < 20; i++) {
       const x = rand(20, this.mapW - 20), y = rand(20, this.mapH - 40);
-      if (onIsland(x, y, 10)) { s.x = x; s.y = anywhere ? y : y + 10; s.life = rand(3000, 7000); s.vy = rand(-5, -2); return; }
+      if (onIsland(this.def, x, y, 10)) { s.x = x; s.y = anywhere ? y : y + 10; s.life = rand(3000, 7000); s.vy = rand(-5, -2); return; }
     }
+    s.x = this.mapW / 2; s.y = this.mapH / 2; s.life = 1000; s.vy = 0;
   }
 
   blockedAt(x, y) {
-    if (!onIsland(x, y, 6)) return true;
-    const row = HUB_ROWS[Math.floor(y / TILE)];
+    if (!onIsland(this.def, x, y, 6)) return true;
+    const row = this.def.map[Math.floor(y / TILE)];
     const ch = row && row[Math.floor(x / TILE)];
     if (ch === undefined || this.tiles.blocked(ch)) return true;
     return this.blocks.some(([bx, by, bw, bh]) => x >= bx && x < bx + bw && y >= by && y < by + bh);
@@ -284,30 +278,71 @@ export default class HubScene extends Phaser.Scene {
   }
 
   moveCamera() {
-    const top = 16 / Z, bot = 15 / Z;
-    this.camX = clamp(snap(this.px, Z) - this.VW / 2, 0, this.mapW - this.VW);
-    this.camY = clamp(snap(this.py, Z) - 8 - this.VH / 2, -top, this.mapH - this.VH + bot);
-    const x = -snap(this.camX * Z, 1), y = -snap(this.camY * Z, 1);
+    const top = 16 / this.Z, bot = 15 / this.Z;
+    this.camX = clamp(snap(this.px, this.Z) - this.VW / 2, 0, this.mapW - this.VW);
+    this.camY = clamp(snap(this.py, this.Z) - 8 - this.VH / 2, -top, this.mapH - this.VH + bot);
+    // on the hub's court the view settles so the whole ring is on screen
+    const f = this.def.frame;
+    if (f) {
+      const d = Math.hypot((this.px - f.x) / f.rx, (this.py - f.cy) / f.ry), k = clamp((1.2 - d) / 0.45, 0, 1);
+      this.camX += (f.x - this.VW / 2 - this.camX) * k;
+      this.camY += (f.top - this.camY) * k;
+    }
+    const x = -snap(this.camX * this.Z, 1), y = -snap(this.camY * this.Z, 1);
     [this.layer, this.top, this.night, this.fx].forEach(c => c.setPosition(x, y));
-    const far = (o, f, pad) => o.setPosition(-Math.round((this.camX * f + pad) * Z), -Math.round((this.camY * f + pad) * Z));
+    const far = (o, f, pad) => o.setPosition(-Math.round((this.camX * f + pad) * this.Z), -Math.round((this.camY * f + pad) * this.Z));
     far(this.skyFar, 0.2, SKY_PAD); far(this.skyMid, 0.5, SKY_PAD); far(this.fogs, 0.8, 0);
+    this.labels.forEach(({ pt, root }) => root.setPosition(Math.round(pt.cx * this.Z) + x, Math.round((pt.p.circle ? pt.base - 30 : pt.p.y - 3) * this.Z) + y));
   }
 
   busy() { return this.dialog.active || this.dialog.justClosed || !!this.overlay || this.leaving; }
 
+  // ---------- air ----------
+
+  // Each island can have weather that drifts across the view, and smoke
+  // rising from chimneys and fires.
+  makeAir() {
+    const kind = WEATHER[this.def.weather];
+    this.air = [];
+    if (kind) for (let i = 0; i < kind.n; i++) {
+      const img = this.add.rectangle(0, 0, kind.w, kind.h, pick(kind.colors), kind.alpha);
+      this.fx.add(img);
+      this.air.push({ img, kind, x: rand(0, this.mapW), y: rand(0, this.mapH), ph: rand(0, 6.28), speed: rand(0.7, 1.3) });
+    }
+    this.puffs = [];
+    for (const [x, y] of this.def.smoke || []) for (let i = 0; i < 6; i++) {
+      const img = this.add.circle(x, y, 3, 0x9a94a8);
+      this.fx.add(img);
+      this.puffs.push({ img, x, y, t: i / 6 });
+    }
+  }
+
+  moveAir(time, dt) {
+    const wrap = (v, from, size) => from + (((v - from) % size) + size) % size;
+    for (const a of this.air) {
+      a.x += a.kind.vx * a.speed * dt / 1000;
+      a.y += a.kind.vy * a.speed * dt / 1000;
+      a.x = wrap(a.x, this.camX - 8, this.VW + 16);
+      a.y = wrap(a.y, this.camY - 8, this.VH + 16);
+      a.img.setPosition(Math.round(a.x + Math.sin(time / 600 + a.ph) * a.kind.sway), Math.round(a.y));
+    }
+    for (const p of this.puffs) {
+      p.t = (p.t + dt / 4200) % 1;
+      p.img.setPosition(Math.round(p.x + p.t * 18 + Math.sin(time / 500 + p.t * 6) * 2), Math.round(p.y - p.t * 44));
+      p.img.setRadius(2 + p.t * 6).setAlpha(0.55 * (1 - p.t));
+    }
+  }
+
   // ---------- talking ----------
 
   boardText() {
-    const lines = ['RIFT ISLAND NOTICES'];
-    Object.keys(GATE_COLOR).forEach(id => {
-      const m = this.gates[id];
-      if (m) lines.push(`${GATE_COLOR[id]} gate: ${m.title}.`);
-    });
-    if (this.stream.length) lines.push(`Violet gate: the Timestream. ${this.stream.length} more chapters.`);
-    lines.push('South of the square: the portal walk, one numbered gate for each chapter.');
-    lines.push('Walk into a glowing gate to pick a mode. Story mode saves as you go.');
-    lines.push('FOUND: one key to the violet gate. The Keeper says thanks.');
-    return lines;
+    const names = UNITS.map(u => `${u.n}. ${u.name.replace('\n', ' ')}`);
+    return ['RIFT ISLAND NOTICES',
+      'Nine gates ring the circle. Gates 1 to 8 each lead to an island of their own.',
+      names.slice(0, 3).join(', ') + '.',
+      names.slice(3, 6).join(', ') + '.',
+      names.slice(6).join(', ') + ' (not open yet).',
+      'FOUND: one padlock. The Keeper says it is taken.'];
   }
 
   interact() {
@@ -321,7 +356,7 @@ export default class HubScene extends Phaser.Scene {
       return;
     }
     const sign = this.signs.find(s => this.near(s, 20));
-    if (sign) { sfx.play('talk'); this.dialog.say(sign.lines().map(text => ({ name: sign.name, text }))); }
+    if (sign) { sfx.play('talk'); this.dialog.say((sign.board ? this.boardText() : sign.lines).map(text => ({ name: sign.name, text }))); }
   }
 
   // ---------- portals ----------
@@ -341,30 +376,61 @@ export default class HubScene extends Phaser.Scene {
     this.closedAt = this.time.now;
   }
 
-  // The violet gate: a list of every chapter that has no gate of its own.
-  openStream(pt) {
-    sfx.play('phase');
-    const root = this.panel('THE TIMESTREAM', pt.p.tint);
-    root.add(txt(this, W / 2, 70, 'Pick a chapter', { ox: 0.5, oy: 0.5, color: '#c9b8ff' }));
-    const bw = 168, rows = Math.ceil(this.stream.length / 2);
-    this.stream.forEach((m, i) => {
-      const col = i < rows ? 0 : 1, row = i < rows ? i : i - rows;
-      const name = (m.title || '').replace(/^Chapter \d+:\s*/, '');
-      const label = `${chapNo(m)}. ${name.length > 22 ? name.slice(0, 20).replace(/\s+\S*$/, '') + '...' : name}`;
-      root.add(button(this, 68 + col * (bw + 8), 80 + row * 22, bw, 19, label, () => { this.closeOverlay(); this.enterPortal(pt, m); }));
-    });
-    root.add(button(this, W / 2 - 60, 80 + rows * 22 + 4, 120, 18, 'Not yet', () => this.closeOverlay()));
+  usePortal(pt) {
+    if (pt.p.home) return this.travel(pt, 'Hub', 'unit' + this.def.unit);
+    if (pt.p.locked) {
+      sfx.play('bad');
+      this.dialog.say([{ name: 'Sealed gate', text: `The gate is cold and locked tight. Unit ${pt.p.unit}, ${UNITS[pt.p.unit - 1].name.replace('\n', ' ')}, is still on its way.` }]);
+      return;
+    }
+    if (pt.p.unit) {
+      if (UNIT_ISLANDS[pt.p.unit]) return this.travel(pt, UNIT_ISLANDS[pt.p.unit], 'home');
+      return this.openUnit(pt);
+    }
+    return this.enterPortal(pt);
   }
 
-  async enterPortal(pt, meta = pt.meta) {
-    if (!meta && pt.id === 'sealed' && this.stream.length) { this.openStream(pt); return; }
+  // Through a gate to another island.
+  travel(pt, to, from) {
+    this.go(pt, () => this.scene.start(to, { cls: this.cls, from }), pt.p.home ? 'portalBack' : 'portal');
+  }
+
+  // A flash in the gate's colour, fade out, then `then`.
+  go(pt, then, sound) {
+    if (this.leaving) return;
+    this.leaving = true;
+    sfx.play(sound);
+    this.labels.forEach(l => l.root.setVisible(false));
+    const cam = this.cameras.main;
+    const c = Phaser.Display.Color.IntegerToRGB(pt.p.tint);
+    cam.flash(300, c.r, c.g, c.b);
+    cam.fadeOut(700, 10, 5, 25);
+    cam.once('camerafadeoutcomplete', then);
+  }
+
+  // A unit with no island yet: a list of its chapters.
+  openUnit(pt) {
+    sfx.play('portalOpen');
+    const u = UNITS[pt.p.unit - 1];
+    const list = this.chapters.filter(m => unitOf(m) === u.n);
+    const root = this.panel(`UNIT ${u.n}: ${u.name.replace('\n', ' ').toUpperCase()}`, pt.p.tint);
+    root.add(txt(this, W / 2, 76, 'Pick a chapter', { ox: 0.5, oy: 0.5, color: '#c9b8ff' }));
+    list.forEach((m, i) => {
+      const n = chapNo(m), name = shortTitle(m);
+      const full = n < 99 ? `${n}. ${name}` : (m.title || name);
+      root.add(button(this, W / 2 - 172, 88 + i * 25, 344, 21, full, () => { this.closeOverlay(); this.enterPortal(pt, m, true); }));
+    });
+    root.add(button(this, W / 2 - 60, 194, 120, 18, 'Back', () => this.closeOverlay()));
+  }
+
+  async enterPortal(pt, meta = pt.meta, fromList = false) {
     pt = { ...pt, meta };
     if (!pt.meta) {
       sfx.play('bad');
       this.dialog.say([{ name: 'Sealed rift', text: 'The gate is cold and locked tight. Some other era is still on its way.' }]);
       return;
     }
-    sfx.play('phase');
+    if (!fromList) sfx.play('portalOpen');   // from a unit's list, the button already clicked
     const long = pt.meta.title.length > 34;
     const root = this.panel(pt.meta.title.toUpperCase().replace(': ', long ? ':\n' : ': '), pt.p.tint);
     const status = txt(this, W / 2, 80, 'The rift hums...', { ox: 0.5, oy: 0.5, color: '#c9b8ff', wrap: W - 150, align: 'center' });
@@ -373,46 +439,43 @@ export default class HubScene extends Phaser.Scene {
     try { chapter = await loadChapter(pt.meta); } catch (err) { status.setColor('#ff8a8a').setText('Chapter error: ' + err.message); }
     if (this.overlay !== root) return;   // closed while loading
     const bw = 200, bx = W / 2 - bw / 2;
-    const go = (story, review) => this.leave(pt, story, review);
+    // Straight to the boss sounds like a fight. Anything else sounds like the portal.
+    const go = (story, review) => this.leave(pt, story, review, story && (chapter.world || chapter.cutscenes?.intro) ? 'portal' : 'boss');
     const arena = HAS_ARENA.includes(pt.meta.id);
     if (chapter) {
       status.setText(pt.meta.subtitle || '');
       if (chapter.world) {
-        root.add(button(this, bx, 96, bw, 24, 'PLAY STORY', () => go(true), { fill: 0x1f6b3a, hover: 0x2f8f52 }));
+        root.add(button(this, bx, 96, bw, 24, 'PLAY STORY', () => go(true), { fill: 0x1f6b3a, hover: 0x2f8f52, sound: null }));
         if (arena) {
-          root.add(button(this, bx, 126, 96, 20, 'Boss only', () => go(false)));
-          root.add(button(this, bx + 104, 126, 96, 20, 'Review', () => go(false, true)));
-        } else root.add(button(this, bx, 126, bw, 20, 'Boss fight only', () => go(false)));
+          root.add(button(this, bx, 126, 96, 20, 'Boss only', () => go(false), { sound: null }));
+          root.add(button(this, bx + 104, 126, 96, 20, 'Review', () => go(false, true), { sound: null }));
+        } else root.add(button(this, bx, 126, bw, 20, 'Boss fight only', () => go(false), { sound: null }));
       } else {
-        root.add(button(this, bx, 100, bw, 26, 'FIGHT THE BOSS', () => go(false), { fill: 0x7a1f2a, hover: 0xa02a38 }));
+        root.add(button(this, bx, 100, bw, 26, 'FIGHT THE BOSS', () => go(false), { fill: 0x7a1f2a, hover: 0xa02a38, sound: null }));
       }
       root.add(button(this, bx, 152, bw, 20, 'Host a multiplayer room', () => { this.leaving = true; this.scene.start('Lobby', { role: 'host', meta: pt.meta }); }, { stroke: 0x7df0ff, color: '#7df0ff' }));
     }
-    root.add(button(this, bx, 182, bw, 18, 'Not yet', () => this.closeOverlay()));
+    root.add(button(this, bx, 182, bw, 18, 'Back', () => this.closeOverlay()));
   }
 
-  leave(pt, story, review) {
+  leave(pt, story, review, sound) {
     if (this.leaving) return;
     this.closeOverlay();
-    this.leaving = true;
-    sfx.play('phase');
-    const cam = this.cameras.main;
-    const c = Phaser.Display.Color.IntegerToRGB(pt.p.tint);
-    cam.flash(300, c.r, c.g, c.b);
-    cam.fadeOut(700, 10, 5, 25);
-    cam.once('camerafadeoutcomplete', () => {
-      startChapter(this, pt.meta, this.cls, { story, review, hub: { cls: this.cls, from: pt.id } }).catch(err => {
+    this.go(pt, () => {
+      const hub = { cls: this.cls, from: pt.id, island: this.scene.key };
+      startChapter(this, pt.meta, this.cls, { story, review, hub }).catch(err => {
         this.leaving = false;
-        cam.fadeIn(300, 0, 0, 0);
+        this.labels.forEach(l => l.root.setVisible(true));
+        this.cameras.main.fadeIn(300, 0, 0, 0);
         this.dialog.say([{ name: 'The rift', text: 'It flickers and fails: ' + err.message }]);
       });
-    });
+    }, sound);
   }
 
   toggleMenu() {
     if (this.overlay) { if (this.overlay.isMenu) this.closeOverlay(); return; }
     if (this.busy()) return;
-    const root = this.panel('RIFT ISLAND');
+    const root = this.panel(this.def.name.toUpperCase());
     root.isMenu = true;
     const bw = 200, bx = W / 2 - bw / 2;
     root.add(button(this, bx, 88, bw, 22, 'Back to the island', () => this.closeOverlay(), { fill: 0x1f6b3a, hover: 0x2f8f52 }));
@@ -444,7 +507,7 @@ export default class HubScene extends Phaser.Scene {
     }
     for (const m of this.motes) {
       m.t += dt / 2600;
-      if (m.t > 1) { m.t = 0; m.ox = rand(-12, 12); }
+      if (m.t > 1) { m.t = 0; m.ox = m.pt.p.circle ? rand(-30, 30) : rand(-12, 12); }
       const pt = m.pt;
       m.img.setPosition(Math.round(pt.cx + (m.ox || 0) * (1 - m.t)), Math.round(pt.base - 4 - m.t * 46));
       m.img.setAlpha(Math.sin(m.t * Math.PI));
@@ -473,7 +536,7 @@ export default class HubScene extends Phaser.Scene {
       n.sh.setPosition(Math.round(n.x), Math.round(n.y) - 1);
     }
 
-    if (!this.busy() && time - (this.closedAt || 0) > 200) this.walk(dt);
+    if (!this.busy() && time - this.closedAt > 200) this.walk(dt);
 
     // Draw order by feet (the ground and shadows stay first).
     const list = this.layer.list;
@@ -486,10 +549,27 @@ export default class HubScene extends Phaser.Scene {
 
     const npc = this.npcs.find(n => this.near(n, 24));
     const sign = !npc && this.signs.find(s => this.near(s, 20));
-    const gate = this.portals.find(pt => Math.abs(this.px - pt.cx) < 30 && this.py > pt.base - 10 && this.py < pt.base + 40);
+    const gate = this.portals.find(pt => Math.abs(this.px - pt.cx) < 26 && this.py > pt.base - 16 && this.py < pt.base + 34);
     this.hint.setText(npc ? `SPACE: talk to ${npc.def.name}` : sign ? `SPACE: read the ${sign.name.toLowerCase()}`
-      : gate ? (gate.meta ? (GATE_COLOR[gate.id] ? `${GATE_COLOR[gate.id]} gate: ` : '') + gate.meta.title : this.stream.length ? 'Violet gate: the Timestream, every other chapter' : 'The sealed gate') : 'Explore the island, or step into a portal');
+      : gate ? this.gateHint(gate) : this.isHub ? 'Explore the island, or step into a portal' : 'Follow the path. Each gate is a chapter');
+
+    const far = l => Math.hypot(this.px - l.pt.cx, this.py - l.pt.mid);
+    const closest = this.labels.reduce((best, l) => (far(l) < 76 && (!best || far(l) < far(best)) ? l : best), null);
+    for (const l of this.labels) {
+      const show = l === closest && !this.overlay;
+      l.root.setAlpha(clamp(l.root.alpha + (show ? 1 : -1) * dt / 160, 0, 1));
+    }
+    if (this.overlay || this.dialog.active) this.labels.forEach(l => l.root.setVisible(false));
+    else if (!this.leaving) this.labels.forEach(l => l.root.setVisible(true));
     this.moveCamera();
+    this.moveAir(time, dt);
+  }
+
+  gateHint(gate) {
+    if (gate.p.home) return 'Back to Rift Island';
+    if (gate.p.unit) return `Unit ${gate.p.unit}: ${UNITS[gate.p.unit - 1].name.replace('\n', ' ')}${gate.p.locked ? ' (locked)' : ''}`;
+    if (!gate.meta) return 'The sealed gate';
+    return chapNo(gate.meta) < 99 ? `Chapter ${chapNo(gate.meta)}: ${shortTitle(gate.meta)}` : shortTitle(gate.meta) || gate.meta.title;
   }
 
   walk(dt) {
@@ -499,7 +579,7 @@ export default class HubScene extends Phaser.Scene {
     if (!dx && !dy) {
       const p = this.input.activePointer;
       if (p.primaryDown && p.worldY > 16 && p.worldY < H - 15) {
-        const tx = p.worldX / Z + this.camX - this.px, ty = p.worldY / Z + this.camY - (this.py - 6);
+        const tx = p.worldX / this.Z + this.camX - this.px, ty = p.worldY / this.Z + this.camY - (this.py - 6);
         const d = Math.hypot(tx, ty);
         if (d > 4) { dx = tx / d; dy = ty / d; }
       }
@@ -511,22 +591,33 @@ export default class HubScene extends Phaser.Scene {
     const moving = ox !== this.px || oy !== this.py;
     this.walkT = moving ? this.walkT + dt : 0;
     if (this.sheet8) {   // 8 directions, with the bob drawn into the frames
-      this.player.setTexture(this.sheet8, heroFrame(this.dir8, this.walkT)).setPosition(snap(this.px, Z), snap(this.py, Z));
+      this.player.setTexture(this.sheet8, heroFrame(this.dir8, this.walkT)).setPosition(snap(this.px, this.Z), snap(this.py, this.Z));
     } else {
       if (dx) this.player.setFlipX(dx < 0);
       const fr = moving && Math.floor(this.walkT / 150) % 2 === 1;
       this.player.setTexture(this.frame(this.heroKey, fr, this.faceUp));
-      this.player.setPosition(snap(this.px, Z), snap(this.py, Z) - (fr ? 1 : 0));
+      this.player.setPosition(snap(this.px, this.Z), snap(this.py, this.Z) - (fr ? 1 : 0));
     }
-    this.playerSh.setPosition(snap(this.px, Z), snap(this.py, Z) - 1);
+    this.playerSh.setPosition(snap(this.px, this.Z), snap(this.py, this.Z) - 1);
     const me = this.player;
     this.through.setTexture(me.texture.key, me.frame.name).setPosition(me.x, me.y).setFlipX(me.flipX).setAlpha(0.4);
 
     // Step into a portal's mouth. You have to walk out and back in to use it again.
     for (const pt of this.portals) {
-      const inside = Math.abs(this.px - pt.cx) < 11 && this.py > pt.base - 12 && this.py < pt.base + 3;
-      if (inside && pt.armed && !this.busy()) { pt.armed = false; this.enterPortal(pt); }
-      if (!inside && Math.hypot(this.px - pt.cx, this.py - pt.base) > 18) pt.armed = true;
+      const inside = pt.p.circle ? Math.abs(this.px - pt.cx) < 16 && Math.abs(this.py - pt.base + 4) < 9
+        : Math.abs(this.px - pt.cx) < 11 && this.py > pt.base - 12 && this.py < pt.base + 3;
+      if (inside && pt.armed && !this.busy()) { pt.armed = false; this.usePortal(pt); }
+      if (!inside && Math.hypot(this.px - pt.cx, this.py - pt.base) > (pt.p.circle ? 20 : 18)) pt.armed = true;
     }
   }
 }
+
+export default class HubScene extends IslandScene { constructor() { super('Hub'); } }
+export class Unit1Scene extends IslandScene { constructor() { super('Unit1'); } }
+export class Unit2Scene extends IslandScene { constructor() { super('Unit2'); } }
+export class Unit3Scene extends IslandScene { constructor() { super('Unit3'); } }
+export class Unit4Scene extends IslandScene { constructor() { super('Unit4'); } }
+export class Unit5Scene extends IslandScene { constructor() { super('Unit5'); } }
+export class Unit6Scene extends IslandScene { constructor() { super('Unit6'); } }
+export class Unit7Scene extends IslandScene { constructor() { super('Unit7'); } }
+export class Unit8Scene extends IslandScene { constructor() { super('Unit8'); } }

@@ -331,7 +331,10 @@ export default class MenuScene extends Phaser.Scene {
         card.setInteractive({ useHandCursor: true })
           .on('pointerover', () => { card.setFillStyle(0x2a2356); sprite.y = y + 28; })
           .on('pointerout', () => { card.setFillStyle(0x14102a); sprite.y = y + 30; })
-          .on('pointerdown', () => { sfx.play('select'); if (meta) this.begin(meta, id); else this.scene.start('Hub', { cls: id }); });
+          .on('pointerdown', () => {
+            if (meta) this.begin(meta, id);   // startChapter makes the sound
+            else { sfx.play('portal'); this.scene.start('Hub', { cls: id }); }
+          });
         this.page.add([card, sprite, name, skill, desc]);
       });
       this.page.add(button(this, 8, H - 22, 60, 18, '< Back', () => this.showChapters()));

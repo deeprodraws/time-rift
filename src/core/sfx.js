@@ -6,6 +6,7 @@
 // the volume up), and the last pick is remembered in localStorage.
 
 import { music } from './music.js';
+import { TRANSITIONS } from './transitions.js';
 
 let ctx = null;
 let muted = true;
@@ -38,31 +39,38 @@ const DEFS = {
     [0.05, 523, 2.2, 'triangle', 523, 0.06], [0.05, 784, 2.2, 'triangle', 784, 0.05],
     [0.05, 1046, 2.4, 'sine', 1046, 0.05], [0.05, 1568, 2.6, 'sine', 1568, 0.03]
   ]
+  // The sounds for moving between places are in transitions.js.
 };
 
-function tone(delay, f0, dur, type, f1, vol = 0.05) {
-  const t = ctx.currentTime + delay;
-  const osc = ctx.createOscillator();
-  const gain = ctx.createGain();
+function tone(ac, delay, f0, dur, type, f1, vol = 0.05) {
+  const t = ac.currentTime + delay;
+  const osc = ac.createOscillator();
+  const gain = ac.createGain();
   osc.type = type;
   osc.frequency.setValueAtTime(f0, t);
   osc.frequency.exponentialRampToValueAtTime(f1, t + dur);
   gain.gain.setValueAtTime(vol, t);
   gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
-  osc.connect(gain).connect(ctx.destination);
+  osc.connect(gain).connect(ac.destination);
   osc.start(t);
   osc.stop(t + dur);
 }
 
+// Puts one sound on an audio context (also used to check them offline).
+export function schedule(ac, name) {
+  if (TRANSITIONS[name]) return TRANSITIONS[name](ac, ac.currentTime + 0.01);
+  const def = DEFS[name];
+  if (Array.isArray(def[0])) def.forEach(l => tone(ac, ...l));
+  else tone(ac, 0, ...def);
+}
+
 export const sfx = {
   play(name) {
-    if (muted || !DEFS[name]) return;
+    if (muted || !(DEFS[name] || TRANSITIONS[name])) return;
     try {
       ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
       if (ctx.state === 'suspended') ctx.resume();
-      const def = DEFS[name];
-      if (Array.isArray(def[0])) def.forEach(l => tone(...l));
-      else tone(0, ...def);
+      schedule(ctx, name);
     } catch (e) { /* audio is optional */ }
   },
   setMuted(m) {

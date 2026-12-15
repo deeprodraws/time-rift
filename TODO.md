@@ -24,22 +24,23 @@ Last updated 2026-12-14. A new chat can start from this file: "Read TODO.md in t
 
 ## New requests
 - [x] Echoes look like ghosts (src/core/ghost.js, any character named "Echo ..."): the four in chapter 11. Owner to look
-- [ ] Dialogue portraits: large version of the speaker above the text box, with emotions that match the line
+- [ ] Dialogue portraits: large version of the speaker above the text box, with emotions that match the line. DONE for chapter 16 only (src/portraits, docs/portrait-guide.md). Other chapters still need faces
 - [x] Buildings no longer hide the hero: a faint copy shows through them, and doorways draw the hero on top. Owner to look
 - [x] Most buildings can be entered (515 rooms, chapters 1 and 3 to 22, src/core/doors.js, data/interiors). Owner to look, and the room text needs a history read-through
 - [x] Rift Island has a gate for every chapter: a portal walk south of the square, numbered in book order (chapter 15 keeps its blue gate). Owner to look
-- [ ] NEXT: restructure Rift Island into a 9-unit hub and unit islands (docs/next-chat.md). Replaces the portal walk
-- [ ] Sound effects for every transition: portal, time rift, boss fight start, door
+- [x] Rift Island is a 9-unit hub with islands for Units 1 and 2 (src/core/islands.js). Replaced the portal walk. Owner to look
+- [x] Islands for Units 3 to 8, one file each in src/core/islands/. Unit 9 stays locked. Owner to look
+- [x] Sound effects for every transition: portal, time rift, boss fight start, door (src/core/transitions.js). Owner liked them
 - [ ] Boss fights: redo so they are not Undertale style, unique mechanics, several phases per boss (agree on a design first). Owner's ideas for 16 to 30 are in docs/boss-fights.md
 - [ ] Chapter 16 action boss (src/chapters/ch16/admiral.js, design in docs/spice-sovereign-design.md): all three phases built and liked by the owner. PARKED, the owner will come back to boss fights later. Solo only, Calicut moments not built.
 - [ ] Test multiplayer for real: saved progress, shared crystal shards, shared missions that need teamwork. Build whatever is missing
 
 ## From the chapter 16 playtest (2026-12-14)
 - [x] Test mode (temporary): TEST button on screen (local copy only). Gold outline on the right answer, any pick counts, SKIP on minigames, WIN in solo boss fights. Sailing (ch2) and the ch4 field battle have no skip. Remove before release (core/testmode.js)
-- [ ] Calicut 1498: rain only covers the top left part of the screen and looks like a strange overlay
-- [ ] Spice Monopoly art looks very dated. Redo it with depth and detail, and check every minigame so none look like that
-- [ ] Minigame text looks squished sideways
-- [ ] Minigame boxes cover parts of the text. Check every minigame for overlap
+- [x] Calicut 1498: rain only covers the top left part of the screen and looks like a strange overlay. Fixed 2026-12-14, commit 9eb9fd2 (ch16/scenery.js). Looked at on screen. Owner to look
+- [x] Spice Monopoly art looks very dated. Redo it with depth and detail, and check every minigame so none look like that. Spice Monopoly repainted (ch16/monoart.js), commit 9eb9fd2. Owner to look. Most other minigames were only checked on their opening screen
+- [x] Minigame text looks squished sideways. Fixed 2026-12-14, commit 9eb9fd2 (core/pixel.js and card sizes). Not checked on a Chromebook
+- [x] Minigame boxes cover parts of the text. Check every minigame for overlap. Fixed in many minigames, commit 9eb9fd2. Most were only checked on their opening screen
 - [x] One-trip carrying done in all chapters (one pickup, one hand-in, no slowdown). Browser tested on the chapter 16 crates only
 - [ ] Ch7 loading race and ch15 ices are now much easier, maybe shorten their timers
 - [ ] Still a walk to each object: ch1 baskets, ch5 berries and arrows, ch6 tiles, ch7 books and birds, ch10 ore, ch11 primers and lost things, ch12 gold

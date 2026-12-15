@@ -230,7 +230,8 @@ export class Stage {
   // ---------------------------------------------------------- cards
 
   // Letterbox bars, drums, a title, then the fight. ~2.4 s.
-  entrance({ title, sub }, onDone) {
+  // drums: false when a transition sound is still playing as the scene opens.
+  entrance({ title, sub, drums = true }, onDone) {
     const s = this.scene;
     const top = s.add.rectangle(0, 0, W, 40, 0x000000).setOrigin(0).setDepth(90).setScale(1, 0);
     const bot = s.add.rectangle(0, H, W, 40, 0x000000).setOrigin(0, 1).setDepth(90).setScale(1, 0);
@@ -238,7 +239,7 @@ export class Stage {
     this.root.setScale(1.35);
     s.tweens.add({ targets: this.root, scale: 1, duration: 1500, ease: 'Cubic.easeOut' });
     const beats = [0, 330, 660];
-    beats.forEach(ms => s.time.delayedCall(ms, () => { sfx.play('drum'); this.shake(0.6, 120); }));
+    beats.forEach(ms => s.time.delayedCall(ms, () => { if (drums) sfx.play('drum'); this.shake(0.6, 120); }));
     const name = txt(s, W / 2, 104, title.toUpperCase(), { title: true, size: 12, ox: 0.5, oy: 0.5, color: '#ffd75e' }).setDepth(92).setAlpha(0).setScale(1.6);
     const line = txt(s, W / 2, 124, sub || '', { ox: 0.5, oy: 0.5, color: '#e8e0ff', wrap: 380, align: 'center' }).setDepth(92).setAlpha(0);
     const band = s.add.rectangle(0, 92, W, 48, 0x0a0612, 0.75).setOrigin(0).setDepth(91).setScale(0, 1);

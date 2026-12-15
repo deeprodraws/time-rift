@@ -75,7 +75,7 @@ appear under that domain instead of `github.io`.
 
    ```json
    { "id": "unit4-transoceanic", "title": "Unit 4: Transoceanic Connections",
-     "subtitle": "c. 1450 - 1750", "file": "unit4-transoceanic.json", "portal": "empire" }
+     "subtitle": "c. 1450 - 1750", "file": "unit4-transoceanic.json", "unit": 4 }
    ```
 
 Chapter file format:
@@ -202,19 +202,24 @@ input, so it gets stuck wherever a player would. In the browser console:
 ## Rift Island (the hub)
 
 "Explore Rift Island" on the title screen lets you pick a hero and walk around
-a floating island at night. Each glowing portal leads to a chapter, people on
-the island talk, and when a chapter ends you land back in front of the portal
-you used.
+a floating island at night. Nine portals ring the circle, one for each AP World
+unit. Units 1 to 8 each take you to an island of their own with a portal for
+each chapter. Unit 9 has nothing built, so it is grey and locked. A floor circle
+on each island takes you home. When a chapter ends you land back in front of the
+portal you used.
 
-- Which chapter is behind which portal: add `"portal"` to its entry in
-  `data/chapters/index.json`. The slots are `japan` (red, west), `islam`
-  (blue, east) and `empire` (gold, north). The fourth portal is sealed.
-- The art is drawn in code by `src/core/hubart.js` (map, props, cliff, and the
-  night lighting). Move things by editing the `put(...)` lines and the
-  `sprite(...)` lines there.
-- People and what they say are in the `PEOPLE` list at the top of
-  `src/scenes/HubScene.js`. Each talk is the next set of lines in `talks`.
+- A chapter's unit is three chapters to a unit in book order. Add `"unit"` to
+  its entry in `data/chapters/index.json` to put it somewhere else.
+- Each island (map, gates, landmarks, people, signs, weather) is its own file,
+  `src/core/islands/unit1.js` to `unit8.js`. The hub and the shared lists are in
+  `src/core/islands.js`, and shared pieces in `src/core/islandkit.js`.
+- The painter is `src/core/islandart.js`. Each island is its own scene, and its
+  pictures are thrown away when you leave it, so only one is in memory.
+- `tools/island.html?scene=Unit1&map=1` shows a whole island in one picture.
 - Its music is the `hub` track in `src/core/music.js`.
+
+Sounds for moving between places (portal, time rift, boss fight, doors, area
+exits) are layered and synthesized in `src/core/transitions.js`.
 
 ## Music
 

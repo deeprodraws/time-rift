@@ -89,7 +89,7 @@ export default class BattleScene extends Phaser.Scene {
       this.closeRift();
       music.stop();
       txt(this, BOX.x + BOX.w / 2, BOX.y + BOX.h / 2, 'The host left the room.', { ox: 0.5, oy: 0.5, color: '#ff6b6b' }).setDepth(30);
-      this.time.delayedCall(2500, () => this.scene.start('Menu'));
+      this.time.delayedCall(2500, () => { sfx.play('exit'); this.scene.start('Menu'); });
     });
     this.input.keyboard.on('keydown', ev => {
       if (!(ev.key >= '1' && ev.key <= '9')) return;
@@ -109,7 +109,7 @@ export default class BattleScene extends Phaser.Scene {
     this.tweens.add({ targets: [this.boss, this.bossShadow, this.bossGlow], x: BOSS_X, duration: 1100, ease: 'Cubic.easeOut' });
     this.time.delayedCall(900, () => this.stage.dust(BOSS_X, BOSS_FEET, 10));
     this.introOn = true;
-    this.stage.entrance({ title: this.session.state.boss.name, sub: this.def ? this.def.intro : 'It tears through time!' }, () => {
+    this.stage.entrance({ title: this.session.state.boss.name, sub: this.def ? this.def.intro : 'It tears through time!', drums: false }, () => {
       this.introOn = false;
       if (this.ended) return;
       if (!this.rift) this.minigame.start();
@@ -781,6 +781,7 @@ export default class BattleScene extends Phaser.Scene {
     const results = { key: 'Results', data: { summary, cfg: this.cfg } };
     const outro = won && this.cfg.story && this.cfg.chapter.cutscenes && this.cfg.chapter.cutscenes.outro;
     this.time.delayedCall(wait, () => {
+      if (!won) sfx.play('arrive');   // after a win the rift sealing is still ringing
       if (outro) this.scene.start('Cutscene', { shots: outro, music: this.cfg.chapter.storyMusic, next: results });
       else this.scene.start(results.key, results.data);
     });

@@ -43,7 +43,7 @@ function rnd(x, y, i) {
   return n - Math.floor(n);
 }
 
-function groundAt(rows, tx, ty) {
+export function groundAt(rows, tx, ty) {
   const row = rows[ty];
   if (!row) return '.';
   const ch = row[tx];

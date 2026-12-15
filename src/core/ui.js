@@ -40,7 +40,8 @@ export function button(scene, x, y, w, h, label, onClick, o = {}) {
   r.setInteractive({ useHandCursor: true })
     .on('pointerover', () => r.setFillStyle(o.hover ?? 0x3a2d6a))
     .on('pointerout', () => r.setFillStyle(fill))
-    .on('pointerdown', () => { sfx.play('select'); onClick(); });
+    // o.sound: null when onClick plays its own (a transition), so two never stack.
+    .on('pointerdown', () => { sfx.play(o.sound === undefined ? 'select' : o.sound); onClick(); });
   c.rect = r;
   c.label = t;
   return c;

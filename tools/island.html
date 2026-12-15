@@ -1,0 +1,73 @@
+<!doctype html>
+<!-- Screenshot helper for the islands, not part of the game.
+       tools/island.html?scene=Hub                    what the player sees at the start
+       ...&x=288&y=300                                with the hero at this map spot
+       ...&map=1                                      the whole island in one picture
+       ...&panel=unit5                                step into that portal
+     Errors are printed in the corner. -->
+<meta charset="utf-8"><title>island</title>
+<style>html,body{margin:0;background:#0d0a1e;color:#f88;font:12px monospace;height:100%;overflow:hidden}
+#f{width:100%;height:100%;border:0}#map{position:fixed;inset:0;margin:auto;image-rendering:pixelated;display:none}
+#bar{position:fixed;left:2px;bottom:0;white-space:pre}</style>
+<iframe id="f"></iframe><canvas id="map"></canvas><div id="bar"></div>
+<script>
+const q = new URLSearchParams(location.search), sleep = ms => new Promise(r => setTimeout(r, ms));
+const bar = s => document.getElementById('bar').textContent = s;
+(async () => {
+  const errs = [];
+  try {
+    const f = document.getElementById('f');
+    f.src = '/?t=' + Date.now();
+    await new Promise(r => f.onload = r);
+    const w = f.contentWindow;
+    w.addEventListener('error', e => errs.push(e.message + ' @' + (e.filename || '').split('/').pop() + ':' + e.lineno));
+    w.addEventListener('unhandledrejection', e => errs.push('REJ ' + (e.reason && e.reason.message)));
+    for (let i = 0; i < 80 && !w.document.getElementById('sound-off'); i++) await sleep(100);
+    w.document.getElementById('sound-off').click();
+    for (let i = 0; i < 80 && !(w.timeRift && w.timeRift.scene.isActive('Menu')); i++) await sleep(200);
+    await sleep(400);
+    const g = w.timeRift, key = q.get('scene') || 'Hub';
+    w.localStorage.setItem('timeRift.hubSeen', '1');
+    // step the game by hand: headless Chrome barely runs animation frames
+    g.loop.sleep();
+    let T = w.performance.now() + 10000;
+    const run = n => { for (let i = 0; i < n; i++) { T += 32; g.step(T, 32); } };
+    g.scene.getScene('Menu').scene.start(key, { cls: q.get('cls') || 'mage' });
+    run(5);
+    const s = g.scene.getScene(key);
+    run(40);
+    if (q.get('x')) { s.px = +q.get('x'); s.py = +q.get('y'); s.portals.forEach(p => p.armed = false); s.player.setPosition(s.px, s.py); s.playerSh.setPosition(s.px, s.py - 1); s.through.setPosition(s.px, s.py); }
+    if (q.get('panel')) s.usePortal(s.portals.find(p => p.id === q.get('panel')));
+    run(40);
+    if (q.get('map')) {
+      const T = s.def.tex, W = s.mapW, H = s.mapH, c = document.getElementById('map');
+      c.width = W; c.height = H;
+      const off = document.createElement('canvas'); off.width = W; off.height = H;
+      const x = off.getContext('2d'), img = k => s.textures.get(k).getSourceImage();
+      x.drawImage(img(T), 0, 0);
+      const stand = s.layer.list.slice(2).filter(o => o !== s.playerSh).sort((a, b) => a.y - b.y);
+      for (const o of stand) x.drawImage(o.texture.getSourceImage(), o.frame.cutX, o.frame.cutY, o.frame.width, o.frame.height, Math.round(o.x - o.frame.width * o.originX), Math.round(o.y - o.frame.height * o.originY), o.frame.width, o.frame.height);
+      x.drawImage(img(T + '_top'), 0, 0);
+      x.globalCompositeOperation = 'multiply'; x.drawImage(img(T + '_light'), 0, 0);
+      x.globalCompositeOperation = 'lighter'; x.drawImage(img(T + '_bloom'), 0, 0);
+      // the night pictures cover the whole map: cut them back to the island
+      x.globalCompositeOperation = 'destination-in';
+      const cut = document.createElement('canvas'); cut.width = W; cut.height = H;
+      const cx = cut.getContext('2d'); cx.drawImage(img(T), 0, 0); cx.drawImage(img(T + '_top'), 0, 0); for (const o of stand) cx.drawImage(o.texture.getSourceImage(), o.frame.cutX, o.frame.cutY, o.frame.width, o.frame.height, Math.round(o.x - o.frame.width * o.originX), Math.round(o.y - o.frame.height * o.originY), o.frame.width, o.frame.height);
+      x.drawImage(cut, 0, 0);
+      const out = c.getContext('2d'); out.drawImage(img(T + '_sky_far'), -24, -24); out.drawImage(img(T + '_sky_mid'), -24, -24); out.drawImage(off, 0, 0);
+      const k = Math.min(innerWidth / W, innerHeight / H);
+      c.style.width = W * k + 'px'; c.style.height = H * k + 'px'; c.style.display = 'block'; f.style.visibility = 'hidden';
+    }
+    if (!q.get('map')) {
+      // a sleeping game leaves a blank canvas, so take the frame from the renderer
+      const shot = await new Promise(done => { g.renderer.snapshot(done); run(1); });
+      const c = document.getElementById('map');
+      c.width = shot.width; c.height = shot.height; c.getContext('2d').drawImage(shot, 0, 0);
+      const k = Math.min(innerWidth / shot.width, innerHeight / shot.height);
+      c.style.width = shot.width * k + 'px'; c.style.height = shot.height * k + 'px'; c.style.display = 'block'; f.style.visibility = 'hidden';
+    }
+    bar(errs.join('\n'));
+  } catch (e) { bar('TOOL ' + e.message + '\n' + errs.join('\n')); }
+})();
+</script>

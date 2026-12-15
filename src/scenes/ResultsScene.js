@@ -1,6 +1,7 @@
 // End screen: result, MVP, accuracy per player, and the terms to review.
 
 import { goHome } from '../core/launch.js';
+import { sfx } from '../core/sfx.js';
 import { W, H, CLASSES } from '../config.js';
 import { fitCamera } from '../core/pixel.js';
 import { txt, button } from '../core/ui.js';
@@ -61,8 +62,8 @@ export default class ResultsScene extends Phaser.Scene {
       // A rematch needs everyone back in a lobby, so multiplayer returns to the menu.
       button(this, W / 2 - 60, H - 22, 120, 18, 'Leave room', () => { this.cfg.room.leave(); this.scene.start('Menu'); });
     } else {
-      button(this, W / 2 - 126, H - 22, 120, 18, 'Fight again', () => this.scene.start('Battle', this.cfg));
-      button(this, W / 2 + 6, H - 22, 120, 18, this.cfg.hub ? 'Back to island' : 'Main menu', () => goHome(this, this.cfg));
+      button(this, W / 2 - 126, H - 22, 120, 18, 'Fight again', () => { sfx.play('boss'); this.scene.start('Battle', this.cfg); }, { sound: null });
+      button(this, W / 2 + 6, H - 22, 120, 18, this.cfg.hub ? 'Back to island' : 'Main menu', () => goHome(this, this.cfg), { sound: this.cfg.hub ? null : 'select' });
     }
     if (this.pages > 1) {
       button(this, W - 78, H - 22, 70, 18, 'More >', () => {

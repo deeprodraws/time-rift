@@ -370,7 +370,7 @@ export default class SailScene extends Phaser.Scene {
     if (def.hop) {    // a caravan that carries the dhow's cargo over land to another harbour
       const to = this.data8.ports[def.hop];
       this.leaving = true;
-      sfx.play('select');
+      sfx.play('exit');
       this.cameras.main.fadeOut(350, 0, 0, 0);
       this.cameras.main.once('camerafadeoutcomplete', () => this.card(def.travel, () => {
         const t = to.town || [to.x, to.y - 20];
@@ -389,7 +389,7 @@ export default class SailScene extends Phaser.Scene {
     this.state.atSea = 0;
     this.save();
     this.leaving = true;
-    sfx.play('select');
+    sfx.play('exit');
     this.cameras.main.fadeOut(350, 0, 0, 0);
     this.cameras.main.once('camerafadeoutcomplete', () => {
       const go = () => this.scene.start('World', { ...this.cfg, from: null, arrive: { area: def.area, at: def.at } });

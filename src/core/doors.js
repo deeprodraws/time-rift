@@ -52,7 +52,7 @@ export function updateDoors(S) {
   if (!up) { S.doorArmed = true; return; }
   if (!S.doorArmed || S.busy() || S.leaving || S.py > near.top + 11) return;
   S.doorArmed = false;
-  sfx.play('select');
+  sfx.play('door');
   S.scene.launch('Interior', { room: near.room, from: S.scene.key, heroKey: S.heroKey });
   S.scene.pause();
   S.events.once('resume', () => {

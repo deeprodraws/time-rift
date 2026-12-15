@@ -40,6 +40,8 @@ const WISP_SPEED = 24;
 const COMBO_PER_WISP = 12;
 const COMBO_CAP = 60;
 const QUIZ_KINDS = ['vocab', 'cause', 'region', 'timeline'];
+const RIPPLES = ['era', 'ming', 'plague', 'shift'];   // act.mod names that move a place to a later time
+const TIME_JUMP = /\b(rift|tear)\b|in time|years|centur/i;   // travel cards that cross time
 
 export default class WorldScene extends Phaser.Scene {
   constructor() { super('World'); }
@@ -172,7 +174,7 @@ export default class WorldScene extends Phaser.Scene {
       burst(this, this.sx(this.px), this.sy(this.py - 10), 0x7df0ff, 12, 30);
       floatText(this, this.sx(this.px), this.sy(this.py - 22), `Time shard +${act.shards}`, '#7df0ff');
     }
-    if (act.fx) { this.cameras.main.shake(900, 0.008); this.cameras.main.flash(300, 255, 236, 190); sfx.play('phase'); }
+    if (act.fx) { this.cameras.main.shake(900, 0.008); this.cameras.main.flash(300, 255, 236, 190); sfx.play(RIPPLES.includes(act.mod) ? 'rift' : 'phase'); }
     if (act.charge) s.charge = Math.min(COMBO_CAP, s.charge + act.charge);
     if (act.mod && this.mod) this.mod.action(act.mod, act);
     if (act.mod && this.code && this.code.act) this.code.act(this, act.mod);
@@ -425,7 +427,7 @@ export default class WorldScene extends Phaser.Scene {
       return;
     }
     this.leaving = true;
-    sfx.play('select');
+    sfx.play(def.rift || TIME_JUMP.test(def.travel || '') ? 'rift' : def.as ? 'door' : 'exit');
     const cam = this.cameras.main;
     cam.fadeOut(350, 0, 0, 0);
     if (def.scene) {   // out of the overworld, to another scene of this chapter (a sea to sail)
@@ -580,7 +582,7 @@ export default class WorldScene extends Phaser.Scene {
     this.items.splice(this.items.indexOf(it), 1);
     it.img.destroy(); it.sh.destroy();
     this.state.taken[it.eid] = 1;
-    sfx.play('pickup');
+    if (!RIPPLES.includes(it.def.do && it.def.do.mod)) sfx.play('pickup');   // a ripple has its own sound
     burst(this, this.sx(it.x), this.sy(it.y - 6), 0xffd75e, 8, 22);
     this.apply(it.def.do);
     if (it.def.text) this.dialog.say([{ name: it.def.name || 'Found', text: it.def.text }]);
@@ -594,7 +596,7 @@ export default class WorldScene extends Phaser.Scene {
     }
     this.save();
     this.leaving = true;
-    sfx.play('phase');
+    sfx.play('boss');
     this.cameras.main.flash(300, 200, 170, 255);
     this.cameras.main.fadeOut(700, 20, 10, 40);
     this.cameras.main.once('camerafadeoutcomplete', () => {
@@ -743,7 +745,7 @@ export default class WorldScene extends Phaser.Scene {
     }
     if (page > 0) add(button(this, 48, H - 48, 70, 18, '< Back', () => { this.journalPage = page - 1; this.drawJournal(); }));
     if (page < notePages) add(button(this, 124, H - 48, 96, 18, 'Scrolls >', () => { this.journalPage = page + 1; this.drawJournal(); }));
-    add(button(this, W - 222, H - 48, 96, 18, this.cfg.hub ? 'Back to island' : 'Quit to menu', () => { this.save(); goHome(this, this.cfg); }));
+    add(button(this, W - 222, H - 48, 96, 18, this.cfg.hub ? 'Back to island' : 'Quit to menu', () => { this.save(); goHome(this, this.cfg); }, { sound: this.cfg.hub ? null : 'select' }));
     add(button(this, W - 120, H - 48, 72, 18, 'Close', () => this.closeOverlay()));
   }
 
@@ -754,12 +756,13 @@ export default class WorldScene extends Phaser.Scene {
     root.add(button(this, W / 2 - 90, 126, 180, 26, 'CONTINUE', () => this.closeOverlay(), { fill: 0x1f6b3a, hover: 0x2f8f52 }));
     root.add(button(this, W / 2 - 90, 164, 180, 22, 'Start over', () => {
       clearSave(this.chapter.id);
+      sfx.play('rift');   // time winds back
       this.fresh = true;   // do not write the old progress back on the way out
       const cfg = { ...this.cfg, fresh: true };
       const intro = this.chapter.cutscenes && this.chapter.cutscenes.intro;
       if (intro) this.scene.start('Cutscene', { shots: intro, music: this.chapter.storyMusic, next: { key: 'World', data: cfg } });
       else this.scene.restart(cfg);
-    }));
+    }, { sound: null }));
   }
 
   // ---------- frame ----------

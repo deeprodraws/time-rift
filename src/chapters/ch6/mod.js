@@ -202,8 +202,7 @@ function toEra(S, now) {
   S.areaText.setText(e.name);
   S.tintRect.setFillStyle(e.tint[0], e.tint[1]);
   if (now) {
-    S.cameras.main.flash(500, 40, 20, 60);
-    sfx.play('phase');
+    S.cameras.main.flash(500, 40, 20, 60);   // the sound comes from the act (WorldScene.apply)
     S.time.delayedCall(600, () => S.showBanner(area));
   }
 }

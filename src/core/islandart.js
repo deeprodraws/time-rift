@@ -1,17 +1,14 @@
-// Rift Island, the hub: a floating island in the void between the eras.
-//
-// The island is painted once, like an overworld map: the game's own tiles
-// (sakura, pagoda, mosque, palms) from tiles.js, then freehand stone, props
-// and the cliff under the island. Tall props become separate sprites so you
-// can walk behind them. Lighting is baked into two pictures that HubScene
-// lays over everything: one that darkens the night (multiply) and one that
-// adds the glow of lamps and portals (add).
+// The painter for Rift Island and the unit islands: floating islands in the
+// void between the eras. An island is described by data (core/islands.js) and
+// painted like an overworld map: the game's own tiles (tiles.js), then
+// freehand stone, props and the cliff under the island. Tall props become
+// separate sprites so you can walk behind them. Lighting is baked into two
+// pictures that IslandScene lays over everything.
 //
 // Depth comes from a few cheap tricks rather than more detail: everything
-// tall throws a long moon shadow (light from the upper left), the plaza is a
-// raised terrace with a real stone face, the grass catches light at the rim,
-// the cliff is lit from one side, and the sky behind the island is two
-// separate layers that HubScene scrolls slower than the ground (parallax).
+// tall throws a long moon shadow (light from the upper left), the grass
+// catches light at the rim, the cliff is lit from one side, and the sky
+// behind the island is two layers that scroll slower than the ground.
 
 import { paintMap, paintThing, THINGS, TILE } from './tiles.js';
 
@@ -19,76 +16,10 @@ import { paintMap, paintThing, THINGS, TILE } from './tiles.js';
 const SHADOW_DX = 0.5, SHADOW_DY = 0.24;
 export const SKY_PAD = 24;   // the sky pictures overhang the map this much
 
-export const HUB_W = 36, HUB_H = 42;              // tiles
-export const ISLAND = { cx: 288, cy: 178, rx: 270, ry: 150 };
-// A second shelf of rock to the south, for the portal walk. The two overlap.
-const WALK = { cx: 288, cy: 440, rx: 270, ry: 152 };
-// 1 at an island's edge, under 1 inside it, for whichever shelf is nearer.
-const shelf = (x, y, pad = 0) => {
-  const w = Math.sin(x * 0.07) * 4 + Math.sin(x * 0.19) * 2;
-  return Math.min(...[ISLAND, WALK].map(l => ((x - l.cx) / (l.rx - pad)) ** 2 + ((y - l.cy - w) / (l.ry - pad)) ** 2));
-};
-
 const O = '#1b1226';
 
 // Cheap deterministic noise, same as tiles.js.
 function rnd(a, b, i) { const n = Math.sin(a * 127.1 + b * 311.7 + i * 74.7) * 43758.5453; return n - Math.floor(n); }
-
-// Is (x, y) on the island? `pad` shrinks it, to keep feet off the edge.
-export function onIsland(x, y, pad = 0) {
-  return shelf(x, y, pad) < 1;
-}
-
-// ---------- where things are ----------
-
-// Portal slots. A chapter picks one with "portal" in data/chapters/index.json.
-export const PORTALS = {
-  japan:  { x: 62,  y: 186, sc: 1.15, inner: ['#d6432e', '#ffb14a', '#ffd9e6', '#5a1a2a'], stone: ['#c8262c', '#e8452e', '#8a1a12'], glow: [255, 140, 110], tint: 0xff7a5a },
-  islam:  { x: 468, y: 186, sc: 1.15, inner: ['#2a6fd0', '#3fe0ff', '#bff4ff', '#0d1a4a'], stone: ['#e4dccb', '#f3efe6', '#9a9182'], glow: [110, 200, 255], tint: 0x5ac8ff },
-  empire: { x: 176, y: 66,  sc: 1.15, inner: ['#c88a1a', '#ffd75e', '#fff3b8', '#5a3a0a'], stone: ['#8a8478', '#b5ad9e', '#5a5448'], glow: [255, 200, 90], tint: 0xffc84a },
-  sealed: { x: 340, y: 66,  sc: 1.15, inner: ['#6a3fd0', '#b48aff', '#ecdcff', '#1d0d4a'], stone: ['#6a6478', '#8a84a0', '#4a4458'], glow: [180, 140, 255], tint: 0xb48aff }
-};
-// Every other chapter has its own small gate on the portal walk, in book order:
-// seven to a row. Ids are 'c' + the chapter number. [number, gate color]
-const WALK_GATES = [[1, '#c98a4a'], [2, '#2fa6a0'], [3, '#7a9a3a'], [4, '#c8465a'], [5, '#3a8a5a'], [6, '#5a80e0'], [7, '#d9822e'],
-  [8, '#2faa90'], [9, '#8a6ad0'], [10, '#8aa0b4'], [11, '#d09040'], [12, '#d0a030'], [13, '#b07a3a'], [14, '#c07a80'],
-  [16, '#c9783a'], [17, '#c8662e'], [18, '#5a7aa0'], [19, '#2f9a60'], [20, '#2f9a8a'], [21, '#c8503a'], [22, '#8a8460']];
-const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
-const mix = (h, to, t) => '#' + rgb(h).map((v, i) => Math.round(v + (rgb(to)[i] - v) * t).toString(16).padStart(2, '0')).join('');
-export const WALK_ROWS = [372, 450, 528];   // where the feet of each row of gates are
-WALK_GATES.forEach(([n, col], i) => {
-  const sc = 0.82, cx = 288 + (i % 7 - 3) * 62;
-  PORTALS['c' + n] = { walk: n, sc, x: cx - Math.round(40 * sc) / 2, y: WALK_ROWS[Math.floor(i / 7)] - Math.round(46 * sc),
-    inner: [col, mix(col, '#ffffff', 0.35), mix(col, '#ffffff', 0.75), mix(col, '#000000', 0.7)],
-    stone: ['#8a8478', '#b5ad9e', '#5a5448'], glow: rgb(mix(col, '#ffffff', 0.35)), tint: parseInt(mix(col, '#ffffff', 0.3).slice(1), 16) };
-});
-
-export const portalBox = p => {
-  const w = Math.round(40 * p.sc), h = Math.round(46 * p.sc);
-  return { w, h, cx: p.x + w / 2, base: p.y + h };
-};
-
-export const SPAWN = { x: 288, y: 252 };
-
-// The tile map: grass everywhere, with the game's own buildings and trees.
-function buildRows() {
-  const g = Array.from({ length: HUB_H }, () => Array(HUB_W).fill('.'));
-  const put = (tx, ty, s) => [...s].forEach((ch, i) => { if (g[ty] && tx + i < HUB_W) g[ty][tx + i] = ch; });
-  // The Japan garden (west): pagoda, stone lanterns, a koi pond, sakura.
-  put(4, 9, 'LXYXL');
-  put(3, 7, 'S'); put(9, 7, 'S'); put(11, 9, 'S'); put(2, 10, 'S'); put(12, 12, 'P');
-  put(8, 11, '~~~'); put(8, 12, '~~~'); put(7, 12, 'K'); put(11, 11, 'B');
-  put(3, 16, 'S'); put(12, 16, 'S'); put(2, 14, 'B');
-  // The Ottoman garden (east): marble court, mosque, palms and a fountain.
-  for (let ty = 5; ty <= 13; ty++) put(24, ty, 'mmmmmmmmmm');
-  for (let ty = 6; ty <= 10; ty++) put(25, ty, 'XXXXXXX');
-  put(28, 10, '&');
-  put(24, 8, 'Q'); put(32, 9, 'Q'); put(33, 11, 'C');
-  put(24, 12, 'gFg'); put(29, 12, 'J');
-  put(33, 15, 'Q'); put(21, 18, 'C');
-  return g.map(r => r.join(''));
-}
-export const HUB_ROWS = buildRows();
 
 // ---------- drawing helpers (flat rectangles, like tiles.js) ----------
 
@@ -283,71 +214,76 @@ function kit(c, ox = 0, oy = 0, lights = []) {
   return k;
 }
 
-// ---------- painting the island ----------
+// ---------- painting an island ----------
 
-// Paints textures 'hub' + 'hub_b' (ground, water shimmer) and 'hub_top', plus
-// one texture per tall prop. Returns everything HubScene needs to place.
-export function paintHub(scene) {
-  const map = paintMap(scene, 'hub', HUB_ROWS);
+// 1 at an island's edge, under 1 inside it, for whichever shelf is nearer.
+const shelf = (shelves, x, y, pad = 0) => {
+  const w = Math.sin(x * 0.07) * 4 + Math.sin(x * 0.19) * 2;
+  return Math.min(...shelves.map(l => ((x - l.cx) / (l.rx - pad)) ** 2 + ((y - l.cy - w) / (l.ry - pad)) ** 2));
+};
+
+// Is (x, y) on this island? `pad` shrinks it, to keep feet off the edge.
+export const onIsland = (def, x, y, pad = 0) => shelf(def.shelves, x, y, pad) < 1;
+
+export const portalBox = p => {
+  const w = Math.round(40 * p.sc), h = Math.round(46 * p.sc);
+  return { w, h, cx: p.x + w / 2, base: p.y + h };
+};
+
+// Paints textures <tex> + <tex>_b (ground, water shimmer) and <tex>_top, plus
+// one texture per tall prop. Returns everything IslandScene needs to place.
+export function paintIsland(scene, def) {
+  const T = def.tex, rows = def.map;
+  const map = paintMap(scene, T, rows);
   const W = map.width, H = map.height;
   const lights = [];
-  const sprites = [];   // { key, x, y (feet), block: [x, y, w, h] | null }
-  const blocks = [];
+  const sprites = [];   // { key, x, y (feet), portal }
+  const blocks = (def.blocks || []).slice();
+  const make = (key, w, h) => { if (scene.textures.exists(key)) scene.textures.remove(key); return scene.textures.createCanvas(key, w, h); };
 
   // A tall prop gets its own little texture, placed with its feet at (fx, fy).
-  const sprite = (key, w, h, fx, fy, draw, block) => {
-    const k2 = 'hub_' + key;
-    if (scene.textures.exists(k2)) scene.textures.remove(k2);
-    const tex = scene.textures.createCanvas(k2, w, h);
-    const ox = Math.round(fx - w / 2), oy = fy - h;
-    draw(kit(tex.getContext(), ox, oy, lights));
+  const sprite = (name, w, h, fx, fy, draw) => {
+    const key = `${T}_${name}`;
+    const tex = make(key, w, h);
+    draw(kit(tex.getContext(), Math.round(fx - w / 2), fy - h, lights));
     tex.refresh();
-    sprites.push({ key: k2, x: fx, y: fy, w, h });
-    if (block) blocks.push(block);
-    return k2;
+    sprites.push({ key, x: fx, y: fy, w, h });
+    return sprites[sprites.length - 1];
   };
 
   // --- flat things on the ground, on both shimmer frames ---
-  const ground = c => {
+  const gA = scene.textures.get(T).getContext();
+  const gB = scene.textures.get(T + '_b').getContext();
+  for (const c of [gA, gB]) {
     const k = kit(c, 0, 0, c === gA ? lights : []);
-    k.grassDetail(0, 0, W, H, 1.4);
-    const pal = ['#a8a3b2', '#b5b0c0', '#9d98a8', '#c0bbcb'];
-    k.cobbles(208, 150, 160, 120, pal);            // the central square
-    k.cobbles(256, 110, 64, 44, pal);              // up to the tower door
-    k.cobbles(96, 226, 116, 26, pal);              // west road to the Japan rift
-    k.cobbles(364, 226, 132, 26, pal);             // east road to the Ottoman rift
-    k.cobbles(186, 118, 74, 20, pal);              // north-west to the empire rift
-    k.cobbles(316, 118, 62, 20, pal);              // north-east to the sealed rift
-    k.mosaic(288, 236, 24, ['#6a3fb0', '#c98aff', '#3a2a66', '#e8d6ff']);
-    // The square is a raised terrace: a stone wall along its south side,
-    // with steps down in the middle.
-    k.terraceFace(208, 270, 160, 9, [276, 24]);
-    // and the marble court of the mosque sits a little higher than the grass
-    k.P('rgba(24,12,48,0.3)', 384, 224, 80, 2); k.P('rgba(24,12,48,0.3)', 516, 224, 28, 2);
-    k.flowerPatch(214, 286, 36, 8, ['#c98aff', '#f08fb0', '#ffffff']);
-    k.flowerPatch(326, 286, 36, 8, ['#c98aff', '#9fc4ff', '#ffffff']);
-    k.flowerPatch(70, 290, 34, 7, ['#ffd9e6', '#f08fb0', '#ffffff']);
-    k.flowerPatch(472, 286, 34, 7, ['#e8455a', '#f4d03f', '#ffffff']);
-    k.flowerPatch(130, 212, 34, 7, ['#ffd9e6', '#f08fb0', '#ffffff']);
-    // The portal walk: a road down from the square and one along each row of gates.
-    k.cobbles(262, 279, 52, WALK_ROWS[2] - 279 + 26, pal);
-    WALK_ROWS.forEach(y => k.cobbles(86, y + 2, 404, 20, pal));
-  };
-  const gA = scene.textures.get('hub').getContext();
-  const gB = scene.textures.get('hub_b').getContext();
-  ground(gA); ground(gB);
+    rows.forEach((row, ty) => [...row].forEach((ch, tx) => { if (ch === '.') k.grassDetail(tx * TILE, ty * TILE, TILE, TILE, 1.4); }));
+    if (def.ground) def.ground(k);
+    // The way home is a teleport circle in the ground, like the one on Rift
+    // Island, so nobody mistakes it for a chapter's arch.
+    for (const p of Object.values(def.portals)) if (p.circle) {
+      const b = portalBox(p), y = b.base - 6;
+      k.P('rgba(24,12,48,0.35)', b.cx - 34, y + 16, 68, 3);
+      k.mosaic(b.cx, y, 18, ['#6a3fb0', '#c98aff', '#3a2a66', '#e8d6ff']);
+      for (const [dx, dy] of [[-42, -6], [36, -6], [-42, 12], [36, 12]]) {
+        k.P('#1b1226', b.cx + dx, y + dy - 6, 6, 9); k.P('#8a84a0', b.cx + dx + 1, y + dy - 5, 4, 7); k.P('#c98aff', b.cx + dx + 2, y + dy - 3, 2, 2);
+      }
+      if (c === gA) k.L(b.cx, y, 52, [180, 130, 255], 1);
+    }
+  }
 
   // --- tall props ---
-  sprite('tower', 48, 120, 288, 158, k => k.clockTower(0, 10), [266, 136, 44, 22]);
-  for (const id of Object.keys(PORTALS)) {
-    const p = PORTALS[id], b = portalBox(p);
+  for (const [name, w, h, fx, fy, draw, block] of def.props) {
+    sprite(name, w, h, fx, fy, draw);
+    if (block) blocks.push(block);
+  }
+  for (const [id, p] of Object.entries(def.portals)) {
+    if (p.circle) continue;
+    const b = portalBox(p);
     for (let f = 0; f < 4; f++) {
-      const key = `portal_${id}_${f}`;
-      if (f === 0) sprite(key, b.w + 6, b.h + 6, b.cx + 3, b.base + 2, k => k.portal(2, 4, p, 0), null);
+      const name = `portal_${id}_${f}`;
+      if (f === 0) sprite(name, b.w + 6, b.h + 6, b.cx + 3, b.base + 2, k => k.portal(2, 4, p, 0)).portal = id;
       else {   // spare frames of the swirl: same size, not placed, no lights
-        const k2 = 'hub_' + key;
-        if (scene.textures.exists(k2)) scene.textures.remove(k2);
-        const tex = scene.textures.createCanvas(k2, b.w + 6, b.h + 6);
+        const tex = make(`${T}_${name}`, b.w + 6, b.h + 6);
         kit(tex.getContext(), 0, 0, []).portal(2, 4, p, f);
         tex.refresh();
       }
@@ -355,39 +291,13 @@ export function paintHub(scene) {
     // The legs block, the mouth is where you step in.
     blocks.push([p.x - 1, b.base - 10, 9, 12], [p.x + b.w - 8, b.base - 10, 9, 12]);
   }
-  sprites.forEach(s => { if (s.key.startsWith('hub_portal_')) s.portal = s.key.split('_')[2]; });
-  sprite('lamp1', 10, 30, 214, 158, k => k.lamp(1, 1), [211, 153, 6, 5]);
-  sprite('lamp2', 10, 30, 362, 158, k => k.lamp(1, 1), [359, 153, 6, 5]);
-  sprite('lamp3', 10, 30, 214, 214, k => k.lamp(1, 1), [211, 209, 6, 5]);
-  sprite('lamp4', 10, 30, 362, 214, k => k.lamp(1, 1), [359, 209, 6, 5]);
-  sprite('lamp5', 10, 30, 120, 226, k => k.lamp(1, 1), [117, 221, 6, 5]);
-  sprite('lamp6', 10, 30, 456, 226, k => k.lamp(1, 1), [453, 221, 6, 5]);
-  sprite('banner1', 14, 34, 52, 236, k => k.banner(1, 3, '#d6432e', '#f4ead0'), [50, 232, 5, 4]);
-  sprite('banner2', 14, 34, 526, 236, k => k.banner(1, 3, '#2a6f9a', '#e8b84a'), [524, 232, 5, 4]);
-  sprite('banner3', 14, 34, 166, 122, k => k.banner(1, 3, '#c88a1a', '#fff3b8'), [164, 118, 5, 4]);
-  sprite('board', 28, 28, 222, 262, k => k.board(1, 5), [209, 256, 26, 6]);
-  sprite('sign', 14, 20, 330, 136, k => k.sign(1, 1), [327, 131, 8, 5]);
-  sprite('walksign', 14, 20, 322, 322, k => k.sign(1, 1), [319, 317, 8, 5]);
-  sprite('bench1', 20, 10, 346, 264, k => k.bench(1, 1), [337, 257, 18, 7]);
-  sprite('bench2', 20, 10, 330, 176, k => k.bench(1, 1), [321, 169, 18, 7]);
-  sprite('barrel', 10, 14, 224, 172, k => k.barrel(1, 1), [220, 165, 8, 7]);
-  sprite('crate', 12, 12, 234, 172, k => k.crate(1, 1), [229, 165, 10, 7]);
-  sprite('pot1', 10, 14, 262, 160, k => k.pot(1, 5), [258, 155, 8, 5]);
-  sprite('pot2', 10, 14, 314, 160, k => k.pot(1, 5), [310, 155, 8, 5]);
-
   // Stone lanterns from the tile map glow too.
-  HUB_ROWS.forEach((row, ty) => [...row].forEach((ch, tx) => { if (ch === 'L') lights.push({ x: tx * TILE + 8, y: ty * TILE + 4, r: 30, col: [255, 170, 90], a: 0.9 }); }));
-  lights.push({ x: 28.5 * TILE, y: 10 * TILE, r: 60, col: [255, 210, 140], a: 0.6 });   // mosque doors
-  lights.push({ x: 6.5 * TILE, y: 9 * TILE, r: 48, col: [255, 150, 90], a: 0.5 });     // pagoda
-
-  // The square's terrace wall can't be walked through, and you can't step
-  // off its sides either, only down the steps.
-  blocks.push([208, 268, 68, 11], [300, 268, 68, 11], [203, 250, 5, 20], [368, 250, 5, 20]);
+  rows.forEach((row, ty) => [...row].forEach((ch, tx) => { if (ch === 'L') lights.push({ x: tx * TILE + 8, y: ty * TILE + 4, r: 30, col: [255, 170, 90], a: 0.9 }); }));
+  lights.push(...(def.lights || []));
 
   // --- moon shadows ---
   // Everything that stands up throws a shadow down and to the right. Each
-  // pixel of a thing lands on the ground further out the higher it is, so
-  // a tall tower throws a long shadow and a bench a short one.
+  // pixel of a thing lands on the ground further out the higher it is.
   const mask = new Uint8Array(W * H);
   const cast = (x, y, foot) => {
     const h = foot - y; if (h < 1) return;
@@ -403,10 +313,10 @@ export function paintHub(scene) {
     for (let y = 0; y < s.h; y++) for (let x = 0; x < s.w; x++) if (img[(y * s.w + x) * 4 + 3] > 200) foot = y;
     for (let y = 0; y < foot; y++) for (let x = 0; x < s.w; x++) if (img[(y * s.w + x) * 4 + 3] > 200) cast(ox + x, oy + y, oy + foot);
   }
-  // The trees, lanterns, pagoda and mosque are painted into the map itself,
-  // so paint each one again in the dark to find its outline.
-  const raw = (tx, ty) => (HUB_ROWS[ty] && HUB_ROWS[ty][tx]) || '.';
-  HUB_ROWS.forEach((row, ty) => [...row].forEach((ch, tx) => {
+  // The trees, lanterns and buildings of the tile map are painted into the map
+  // itself, so paint each one again in the dark to find its outline.
+  const raw = (tx, ty) => (rows[ty] && rows[ty][tx]) || '.';
+  rows.forEach((row, ty) => [...row].forEach((ch, tx) => {
     if (!THINGS.has(ch)) return;
     const rects = [];
     const R = (col, x, y, w, h) => {
@@ -426,7 +336,7 @@ export function paintHub(scene) {
   }
 
   // --- the island's own surface, the cliff under it, and the empty sky ---
-  const edgeAt = (x, y) => shelf(x, y);   // 1 at the island's edge, 0 in the middle
+  const midY = def.shelves[0].cy;
   const cliffDepth = x => {
     const t = Math.max(0, Math.min(1, (x - 18) / (W - 36))), s = Math.sin(Math.PI * t);
     let dep = (18 + 44 * s) * (0.84 + 0.16 * rnd(x >> 3, 1, 6));
@@ -435,10 +345,12 @@ export function paintHub(scene) {
     if (tip > 0.4) dep += Math.max(0, (tip - 0.4) * 34 * s * (1 - Math.abs(x - c) / 6));
     return Math.floor(dep);
   };
+  const bottomOf = x => { for (let y = H - 1; y > 0; y--) if (onIsland(def, x, y)) return y; return 0; };
+  const bottoms = [], depths = [];
+  for (let x = 0; x < W; x++) { bottoms.push(bottomOf(x)); depths.push(cliffDepth(x)); }
   // Layers of rock, lit from the west, darker further down, with a dark
-  // band under the overhanging grass and a faint purple glow at the bottom.
+  // band under the overhanging edge and a faint purple glow at the bottom.
   const cliffRGB = (x, yy, dep) => {
-    if (yy < 2) return yy ? [75, 134, 63] : [125, 187, 98];
     const wob = Math.sin(x * 0.05) * 3 + Math.sin(x * 0.17 + 1) * 1.5, v = yy + wob;
     const band = Math.floor(v / 7), inBand = v - band * 7;
     let c = [[96, 72, 90], [86, 65, 82], [76, 57, 74], [90, 68, 86]][((band % 4) + 4) % 4];
@@ -449,23 +361,22 @@ export function paintHub(scene) {
     if (yy >= dep - 2) c = [c[0] + 34, c[1] + 6, c[2] + 60];
     return c.map(q => Math.min(255, Math.round(q * k)));
   };
-  const bottomOf = x => { for (let y = H - 1; y > 0; y--) if (onIsland(x, y)) return y; return 0; };
-  const bottoms = [], depths = [];
-  for (let x = 0; x < W; x++) { bottoms.push(bottomOf(x)); depths.push(cliffDepth(x)); }
   for (const c of [gA, gB]) {
     const img = c.getImageData(0, 0, W, H), d = img.data;
+    // the ground's own colour along the front edge hangs over the cliff
+    const lips = bottoms.map((yb, x) => { const i = (yb * W + x) * 4; return [d[i], d[i + 1], d[i + 2]]; });
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       const p = y * W + x, i = p * 4;
-      if (onIsland(x, y)) {
+      if (onIsland(def, x, y)) {
         let k = 1;
         const r = d[i], g = d[i + 1], b = d[i + 2];
         // wide soft patches of lighter and darker grass
         if (g > r + 12 && g > b + 12) k *= 1 + Math.round(Math.sin(x * 0.045 + Math.sin(y * 0.05) * 2) * Math.cos(y * 0.06 - x * 0.013) * 2) / 2 * 0.08;
         // the edge of the island catches the light, just inside it the
         // ground falls into shadow toward the front
-        const e = edgeAt(x, y);
+        const e = shelf(def.shelves, x, y);
         if (e > 0.955) k *= 1.16;
-        else if (e > 0.8 && y > ISLAND.cy) k *= 1 - (e - 0.8) / 0.155 * 0.16;
+        else if (e > 0.8 && y > midY) k *= 1 - (e - 0.8) / 0.155 * 0.16;
         let m = [k, k, k];
         if (shade[p] === 2) m = [k * 0.52, k * 0.51, k * 0.7];
         else if (shade[p] === 1) m = [k * 0.78, k * 0.77, k * 0.88];
@@ -473,8 +384,11 @@ export function paintHub(scene) {
         continue;
       }
       const yb = bottoms[x], dep = depths[x];
-      if (yb && y > yb && y < yb + dep) { const col = cliffRGB(x, y - yb, dep); d[i] = col[0]; d[i + 1] = col[1]; d[i + 2] = col[2]; d[i + 3] = 255; }
-      else d[i + 3] = 0;   // the sky shows through here (HubScene draws it behind)
+      if (yb && y > yb && y < yb + dep) {
+        const yy = y - yb;
+        const col = yy < 2 ? lips[x].map(q => q * (yy ? 0.75 : 1.1)) : cliffRGB(x, yy, dep);
+        d[i] = col[0]; d[i + 1] = col[1]; d[i + 2] = col[2]; d[i + 3] = 255;
+      } else d[i + 3] = 0;   // the sky shows through here (IslandScene draws it behind)
     }
     // roots and grass hanging from the bottom of the cliff
     for (let x = 0; x < W; x++) {
@@ -487,10 +401,10 @@ export function paintHub(scene) {
     c.putImageData(img, 0, 0);
   }
   // the top picture must be empty over the void
-  const top = scene.textures.get('hub_top').getContext();
+  const top = scene.textures.get(T + '_top').getContext();
   {
     const img = top.getImageData(0, 0, W, H), d = img.data;
-    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (!onIsland(x, y) && y < (bottoms[x] || 0)) d[(y * W + x) * 4 + 3] = 0;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (!onIsland(def, x, y) && y < (bottoms[x] || 0)) d[(y * W + x) * 4 + 3] = 0;
     top.putImageData(img, 0, 0);
   }
   // glowing crystals in the cliff
@@ -502,18 +416,24 @@ export function paintHub(scene) {
       if (c === gA) k.L(x + 2, y + 3, 24, [190, 130, 255], 0.9);
     });
   }
-  paintSky(scene, W, H);
-  scene.textures.get('hub').refresh(); scene.textures.get('hub_b').refresh(); scene.textures.get('hub_top').refresh();
-  return { width: W, height: H, lights, sprites, blocks };
+  paintSky(scene, T, W, H);
+  scene.textures.get(T).refresh(); scene.textures.get(T + '_b').refresh(); scene.textures.get(T + '_top').refresh();
+  bakeLight(scene, T, W, H, lights, def.light);
+  return { width: W, height: H, sprites, blocks };
 }
 
-// The sky behind the island, as two pictures that HubScene scrolls slower
+// Throw away every picture an island made, so only one island is ever in memory.
+export function freeIsland(scene, def) {
+  for (const key of scene.textures.getTextureKeys()) if (key === def.tex || key.startsWith(def.tex + '_')) scene.textures.remove(key);
+}
+
+// The sky behind the island, as two pictures that IslandScene scrolls slower
 // than the ground: far away a dim gradient with tiny stars, nearer some
 // nebula, brighter stars and little floating rocks. Plus a wisp of fog.
-function paintSky(scene, W, H) {
+function paintSky(scene, T, W, H) {
   const SW = W + SKY_PAD * 2, SH = H + SKY_PAD * 2;
   const make = (key, w, h) => { if (scene.textures.exists(key)) scene.textures.remove(key); return scene.textures.createCanvas(key, w, h); };
-  const far = make('hub_sky_far', SW, SH), cf = far.getContext(), fi = cf.getImageData(0, 0, SW, SH), fd = fi.data;
+  const far = make(T + '_sky_far', SW, SH), cf = far.getContext(), fi = cf.getImageData(0, 0, SW, SH), fd = fi.data;
   for (let y = 0; y < SH; y++) for (let x = 0; x < SW; x++) {
     const i = (y * SW + x) * 4, q = y / SH, s = rnd(x, y, 9);
     let col = [Math.round(16 + 18 * q), Math.round(9 + 8 * q), Math.round(40 + 30 * q)];
@@ -522,7 +442,7 @@ function paintSky(scene, W, H) {
   }
   cf.putImageData(fi, 0, 0); far.refresh();
 
-  const mid = make('hub_sky_mid', SW, SH), cm = mid.getContext(), mi = cm.getImageData(0, 0, SW, SH), md = mi.data;
+  const mid = make(T + '_sky_mid', SW, SH), cm = mid.getContext(), mi = cm.getImageData(0, 0, SW, SH), md = mi.data;
   for (let y = 0; y < SH; y++) for (let x = 0; x < SW; x++) {
     const i = (y * SW + x) * 4;
     // nebula in hard bands, so it reads as pixel art
@@ -547,7 +467,7 @@ function paintSky(scene, W, H) {
   mid.refresh();
 
   // a soft wisp of fog, in a few hard steps of see-through
-  const fog = make('hub_fog', 120, 22), cg = fog.getContext(), gi = cg.getImageData(0, 0, 120, 22), gd = gi.data;
+  const fog = make(T + '_fog', 120, 22), cg = fog.getContext(), gi = cg.getImageData(0, 0, 120, 22), gd = gi.data;
   for (let y = 0; y < 22; y++) for (let x = 0; x < 120; x++) {
     const v = 1 - ((x - 60) / 60) ** 2 - ((y - 11) / 11) ** 2 + Math.sin(x * 0.21) * 0.08;
     if (v <= 0.05) continue;
@@ -557,10 +477,10 @@ function paintSky(scene, W, H) {
   cg.putImageData(gi, 0, 0); fog.refresh();
 }
 
-// Two pictures the size of the map: 'hub_light' darkens (multiply) and
-// 'hub_bloom' adds light (add). Light falls off in a few hard bands, so it
+// Two pictures the size of the map: <tex>_light darkens (multiply) and
+// <tex>_bloom adds light (add). Light falls off in a few hard bands, so it
 // looks like pixel art and not a smooth gradient.
-export function bakeLight(scene, W, H, lights, o = {}) {
+function bakeLight(scene, T, W, H, lights, o = {}) {
   const amb = o.ambient || [0.5, 0.46, 0.78], power = o.power ?? 1.15, bloomK = o.bloom ?? 1.4;
   const lm = new Float32Array(W * H * 3), bl = new Float32Array(W * H * 3);
   for (let i = 0; i < W * H; i++) { lm[i * 3] = amb[0]; lm[i * 3 + 1] = amb[1]; lm[i * 3 + 2] = amb[2]; }
@@ -579,7 +499,7 @@ export function bakeLight(scene, W, H, lights, o = {}) {
     }
   }
   const make = k => { if (scene.textures.exists(k)) scene.textures.remove(k); return scene.textures.createCanvas(k, W, H); };
-  const tl = make('hub_light'), tb = make('hub_bloom');
+  const tl = make(T + '_light'), tb = make(T + '_bloom');
   const cl = tl.getContext(), cb = tb.getContext();
   const il = cl.getImageData(0, 0, W, H), ib = cb.getImageData(0, 0, W, H);
   for (let p = 0; p < W * H; p++) {
@@ -595,7 +515,7 @@ export function bakeLight(scene, W, H, lights, o = {}) {
   tl.refresh(); tb.refresh();
 }
 
-// The cat, for the NPC list (people.js has no animals).
+// The cat on Rift Island (people.js has no animals).
 export function makeHubCritters(scene) {
   if (scene.textures.exists('hub_cat')) return;
   const tex = scene.textures.createCanvas('hub_cat', 12, 8);

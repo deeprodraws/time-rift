@@ -323,7 +323,7 @@ export default class C4FieldScene extends Phaser.Scene {
     this.bindKeys();
 
     music.play('battle');
-    if (this.col.done) { this.finishScene(); return; }
+    if (this.col.done) { this.quietExit = true; this.finishScene(); return; }
     this.introOn = true;
     this.stage.entrance({ title: 'The Red River, 1285', sub: 'Burn the ripe fields before they reach them. Strike from the bamboo. Let heat and rain do the rest.' }, () => {
       this.introOn = false;
@@ -467,6 +467,8 @@ export default class C4FieldScene extends Phaser.Scene {
     this.state.area = 'river';
     storeSave(this.cfg.chapter.id, this.state);
     music.stop();
+    if (!this.quietExit) sfx.play('exit');   // quiet when we only passed through
+    this.quietExit = false;
     this.cameras.main.fadeOut(400, 0, 0, 0);
     const go = () => {
       if (this.went) return;

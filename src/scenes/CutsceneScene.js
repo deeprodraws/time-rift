@@ -90,7 +90,7 @@ export default class CutsceneScene extends Phaser.Scene {
     this.frame = this.add.graphics().setDepth(205).setVisible(false);
     this.frame.lineStyle(4, 0x6a3c20).strokeRect(2, 2, W - 4, H - 4).lineStyle(1, 0xd8a058).strokeRect(4.5, 4.5, W - 9, H - 9);
     this.anim = null;
-    button(this, W - 62, 2, 58, 14, 'Skip >>', () => this.finish(), { fill: 0x000000, stroke: 0x6d6796, color: '#9c96c8' }).setDepth(310);
+    button(this, W - 62, 2, 58, 14, 'Skip >>', () => this.finish(), { fill: 0x000000, stroke: 0x6d6796, color: '#9c96c8', sound: null }).setDepth(310);
     this.input.keyboard.on('keydown-ESC', () => this.finish());
     const tap = () => { if (this.onTap) this.onTap(); };
     this.input.on('pointerdown', tap);
@@ -351,7 +351,7 @@ export default class CutsceneScene extends Phaser.Scene {
         if (b.close) {
           sealRift(this, this.fx, p.x, p.y, { rift: p, size: 1.2, shake: (a, ms) => this.shake(a * 2, ms) });
         } else {
-          sfx.play('phase');
+          sfx.play('rift');
           p.setAlpha(1);
           this.tweens.add({ targets: p, scaleX: 1, duration: 520, ease: 'Back.easeOut', onComplete: () => this.tweens.add({ targets: p, scaleX: 1.14, scaleY: 1.05, duration: 700, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' }) });
           this.cameras.main.flash(300, 200, 170, 255);
@@ -437,7 +437,7 @@ export default class CutsceneScene extends Phaser.Scene {
     small.setAlpha(0);
     this.tweens.add({ targets: rule, scaleX: (Math.max(big.width * fit, small.width) + 24) / 2, duration: 420, delay: 200, ease: 'Cubic.easeOut' });
     this.tweens.add({ targets: small, alpha: 1, y: y + 30, duration: 300, delay: 420 });
-    sfx.play('drum');
+    if (this.idx > 0) sfx.play('drum');   // on the first shot the sound that brought us here is still playing
     let done = false;
     const go = () => {
       if (done || this.finished) return;
@@ -465,6 +465,7 @@ export default class CutsceneScene extends Phaser.Scene {
     this.onTap = null;
     this.dialog.close();
     this.caption.close();
+    sfx.play(this.next.key === 'Battle' ? 'boss' : 'arrive');
     this.cameras.main.fadeOut(300, 0, 0, 0);
     this.cameras.main.once('camerafadeoutcomplete', () => this.scene.start(this.next.key, this.next.data));
   }

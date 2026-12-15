@@ -197,8 +197,7 @@ function toEra(S, now) {
   S.tintRect.setFillStyle(e.tint[0], e.tint[1]);
   for (const d of st.decor) if (d.opt && d.opt.if) d.img.setTexture(S.ok(d.opt.if) ? d.opt.sprite : d.key);
   if (now) {
-    S.cameras.main.flash(500, 40, 20, 60);
-    sfx.play('phase');
+    S.cameras.main.flash(500, 40, 20, 60);   // the sound comes from the act (WorldScene.apply)
     S.time.delayedCall(600, () => S.showBanner(area));
   }
 }

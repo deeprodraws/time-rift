@@ -233,7 +233,6 @@ export function act(S, str) {
     f.c4stam = st.c.column.stamina;
     st.colS = 0; st.used = new Set();
     showSoldiers(S, true);
-    sfx.play('drum');
     toField(S);
   } else if (what === 'field') {
     toField(S);
@@ -252,7 +251,7 @@ function toField(S) {
     if (S.busy()) { S.time.delayedCall(150, go); return; }
     S.save();
     S.leaving = true;
-    sfx.play('drum');
+    sfx.play('exit');
     S.cameras.main.fadeOut(400, 0, 0, 0);
     S.cameras.main.once('camerafadeoutcomplete', () => S.scene.start('C4Field', { ...S.cfg, fresh: false, resume: S.state }));
   };

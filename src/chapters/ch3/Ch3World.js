@@ -454,12 +454,13 @@ export default class Ch3World extends WorldScene {
     old.destroy(true);
     root.add(button(this, W / 2 - 90, 164, 180, 22, 'Start over', () => {
       clearSave(this.chapter.id);
+      sfx.play('rift');   // time winds back
       this.fresh = true;
       const cfg = { ...this.cfg, fresh: true };
       const intro = this.chapter.cutscenes && this.chapter.cutscenes.intro;
       if (intro) this.scene.start('Cutscene', { shots: intro, music: this.chapter.storyMusic, next: { key: 'Ch3World', data: cfg } });
       else this.scene.restart(cfg);
-    }));
+    }, { sound: null }));
   }
 
   // ---------- frame ----------

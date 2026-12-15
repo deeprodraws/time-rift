@@ -151,7 +151,7 @@ export default class LobbyScene extends Phaser.Scene {
     if (!this.scene.isActive()) { room.leave(); return; }
     this.room = room;
     room.on('change', () => { if (this.stage === 'room') this.drawRoom(); });
-    room.on('closed', () => { this.room = null; this.scene.start('Menu'); });
+    room.on('closed', () => { this.room = null; sfx.play('exit'); this.scene.start('Menu'); });
     room.on('start', () => this.begin());
     this.stage = 'room';
     this.say('');
@@ -197,7 +197,7 @@ export default class LobbyScene extends Phaser.Scene {
 
     add(button(this, 8, H - 46, 60, 18, 'Leave', () => this.scene.start('Menu')));
     if (room.isHost) {
-      add(button(this, W / 2 - 90, H - 50, 180, 24, 'START THE FIGHT', () => this.hostStart(), { fill: 0x1f6b3a, hover: 0x2f8f52 }));
+      add(button(this, W / 2 - 90, H - 50, 180, 24, 'START THE FIGHT', () => this.hostStart(), { fill: 0x1f6b3a, hover: 0x2f8f52, sound: null }));
     } else {
       add(txt(this, W / 2, H - 38, 'Waiting for the host to start...', { ox: 0.5, oy: 0.5, color: '#c9b8ff' }));
     }
@@ -214,7 +214,7 @@ export default class LobbyScene extends Phaser.Scene {
   async begin() {
     if (this.starting) return;
     this.starting = true;
-    sfx.play('phase');
+    sfx.play('boss');
     this.say('Opening the rift...', '#c9b8ff');
     const room = this.room;
     try {
