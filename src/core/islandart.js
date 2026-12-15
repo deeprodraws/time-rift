@@ -219,7 +219,12 @@ function kit(c, ox = 0, oy = 0, lights = []) {
 // 1 at an island's edge, under 1 inside it, for whichever shelf is nearer.
 const shelf = (shelves, x, y, pad = 0) => {
   const w = Math.sin(x * 0.07) * 4 + Math.sin(x * 0.19) * 2;
-  return Math.min(...shelves.map(l => ((x - l.cx) / (l.rx - pad)) ** 2 + ((y - l.cy - w) / (l.ry - pad)) ** 2));
+  let best = Infinity;   // a plain loop: this runs for every pixel of an island
+  for (const l of shelves) {
+    const a = (x - l.cx) / (l.rx - pad), b = (y - l.cy - w) / (l.ry - pad), v = a * a + b * b;
+    if (v < best) best = v;
+  }
+  return best;
 };
 
 // Is (x, y) on this island? `pad` shrinks it, to keep feet off the edge.
@@ -345,7 +350,10 @@ export function paintIsland(scene, def) {
     if (tip > 0.4) dep += Math.max(0, (tip - 0.4) * 34 * s * (1 - Math.abs(x - c) / 6));
     return Math.floor(dep);
   };
-  const bottomOf = x => { for (let y = H - 1; y > 0; y--) if (onIsland(def, x, y)) return y; return 0; };
+  // how far out each pixel is, worked out once and used by every pass below
+  const field = new Float32Array(W * H);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) field[y * W + x] = shelf(def.shelves, x, y);
+  const bottomOf = x => { for (let y = H - 1; y > 0; y--) if (field[y * W + x] < 1) return y; return 0; };
   const bottoms = [], depths = [];
   for (let x = 0; x < W; x++) { bottoms.push(bottomOf(x)); depths.push(cliffDepth(x)); }
   // Layers of rock, lit from the west, darker further down, with a dark
@@ -367,14 +375,14 @@ export function paintIsland(scene, def) {
     const lips = bottoms.map((yb, x) => { const i = (yb * W + x) * 4; return [d[i], d[i + 1], d[i + 2]]; });
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       const p = y * W + x, i = p * 4;
-      if (onIsland(def, x, y)) {
+      if (field[p] < 1) {
         let k = 1;
         const r = d[i], g = d[i + 1], b = d[i + 2];
         // wide soft patches of lighter and darker grass
         if (g > r + 12 && g > b + 12) k *= 1 + Math.round(Math.sin(x * 0.045 + Math.sin(y * 0.05) * 2) * Math.cos(y * 0.06 - x * 0.013) * 2) / 2 * 0.08;
         // the edge of the island catches the light, just inside it the
         // ground falls into shadow toward the front
-        const e = shelf(def.shelves, x, y);
+        const e = field[p];
         if (e > 0.955) k *= 1.16;
         else if (e > 0.8 && y > midY) k *= 1 - (e - 0.8) / 0.155 * 0.16;
         let m = [k, k, k];
@@ -404,7 +412,7 @@ export function paintIsland(scene, def) {
   const top = scene.textures.get(T + '_top').getContext();
   {
     const img = top.getImageData(0, 0, W, H), d = img.data;
-    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (!onIsland(def, x, y) && y < (bottoms[x] || 0)) d[(y * W + x) * 4 + 3] = 0;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (!(field[y * W + x] < 1) && y < (bottoms[x] || 0)) d[(y * W + x) * 4 + 3] = 0;
     top.putImageData(img, 0, 0);
   }
   // glowing crystals in the cliff
