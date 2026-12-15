@@ -19,6 +19,11 @@ Co-op AP World History game. Phaser 3.80.1, plain JavaScript, no build step. Sto
 - Boss fights redone later, not Undertale style, several phases, unique mechanics.
 - Pictures of progress sent to their phone now and then (Remote Control is on per chat, turn it on again in a new one).
 
+## Latest (end of 2026-12-14)
+- Next jobs are in `docs/next-chat.md`: restructure Rift Island, then transition sound effects.
+- Uncommitted since 6b067de: chapter 16 dialogue portraits, new music tracks, playtest fixes, ghost echoes, see-through hero behind buildings, 515 enterable rooms, the portal walk (about to be replaced).
+- Room text in `data/interiors` needs a history read-through. `python tools/check_interiors.py` checks its shape.
+
 ## State
 - Chapters 16 to 22 are on local `all-chapters`. Nothing pushed since chapters 11 to 16.
 - Rebuilt to the style guide and merged: 16 to 22. No builders are running. Next: build 23 to 30, or playtest 16 to 22.

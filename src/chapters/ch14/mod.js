@@ -261,7 +261,7 @@ function ride(S, time, dt) {
   if (moved && Math.abs(st.lastX - S.px) > 0.2) st.horse.setFlipX(S.px < st.lastX);
   st.lastX = S.px; st.lastY = S.py;
   st.horse.setTexture(moved && Math.floor(time / 110) % 2 ? 'c14_horse_w' : 'c14_horse');
-  st.horse.setPosition(Math.round(S.px), Math.round(S.py) - 0.5);
+  st.horse.setPosition(S.snap(S.px), S.snap(S.py) - 0.5);
   st.horse.zy = S.py - 0.5;
   if (moved) {
     st.dust -= dt;
@@ -344,7 +344,7 @@ function minigame(S, kind) {
   // The learning version of this game (src/minigames/learn/ch14.js) replaces the old one.
   if (LEARN[kind]) { g.press = g.tick = g.key = () => {}; playLearn(S, root, LEARN[kind], won => { g.quick = true; finish(won); }); return; }
   root.add(button(S, W - 120, H - 46, 72, 18, 'Stop', () => { if (!g.over) finish(false); }));
-  g.msg = txt(S, W / 2, H - 66, '', { ox: 0.5, color: '#f3ecdc', wrap: 380, align: 'center' });
+  g.msg = txt(S, W / 2, H - 76, '', { ox: 0.5, color: '#f3ecdc', wrap: 380, align: 'center' });
   root.add(g.msg);
   if (kind === 'domes') domesGame(S, g);
   else if (kind === 'beards') beardsGame(S, g);
@@ -553,16 +553,16 @@ function sortGame(S, g) {
   const order = shuffle(cards);
   const zone = (x, label, col) => {
     root.add(S.add.rectangle(x, 60, 150, 130, col, 0.18).setOrigin(0).setStrokeStyle(1, col));
-    root.add(txt(S, x + 75, 66, label, { ox: 0.5, size: 10, color: '#f3ecdc', wrap: 140, align: 'center' }));
+    root.add(txt(S, x + 75, 188, label, { ox: 0.5, oy: 1, size: 12, color: '#f3ecdc', wrap: 140, align: 'center' }));
   };
   zone(48, '< LEFT\nHer enlightened image', 0xc9b8ff);
   zone(W - 198, 'RIGHT >\nHow she ruled', 0xb8312a);
-  const card = S.add.container(W / 2, 70); root.add(card);
+  const card = S.add.container(W / 2, 92); root.add(card);
   const box = S.add.rectangle(0, 0, 124, 62, 0x2a2030).setStrokeStyle(1, 0xe8b84a); card.add(box);
-  const name = txt(S, 0, 0, '', { ox: 0.5, oy: 0.5, size: 10, color: '#ffd75e', wrap: 116, align: 'center' }); card.add(name);
-  const score = txt(S, W / 2, 200, '', { ox: 0.5, color: '#f3ecdc' }); root.add(score);
-  let i = -1, right = 0, wrong = 0, y = 70, busy = 0;
-  const fall = 11;   // about 9 s per card, time to read it
+  const name = txt(S, 0, 0, '', { ox: 0.5, oy: 0.5, size: 12, color: '#ffd75e', wrap: 116, align: 'center' }); card.add(name);
+  const score = txt(S, W / 2, 43, '', { ox: 0.5, color: '#f3ecdc' }).setStroke('#120a18', 3); root.add(score);
+  let i = -1, right = 0, wrong = 0, y = 92, busy = 0;
+  const fall = 8.6;   // about 9 s per card, time to read it
   const show = () => score.setText(`Right ${right}    Wrong ${wrong}    (need 8 of 10)`);
   const next = () => {
     i++;
@@ -573,7 +573,7 @@ function sortGame(S, g) {
       g.finish(won);
       return;
     }
-    y = 70; card.setPosition(W / 2, y).setAlpha(1);
+    y = 92; card.setPosition(W / 2, y).setAlpha(1);
     name.setText(order[i].text);
     g.msg.setText('LEFT or RIGHT (or tap a side). Image or rule?');
     show();

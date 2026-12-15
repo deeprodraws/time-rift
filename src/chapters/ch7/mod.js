@@ -206,7 +206,7 @@ export function update(S, time, dt) {
   for (const b of st.brush) if (!b.done) b.img.setY(b.y + 2 + (Math.floor(time / 600 + b.i) % 2 ? 0 : 0.5));
 
   const f = flags(S);
-  if (st.carryImg && f.carrying) st.carryImg.setPosition(Math.round(S.px), Math.round(S.py - 30 + Math.sin(time / 200)));
+  if (st.carryImg && f.carrying) st.carryImg.setPosition(S.snap(S.px), S.snap(S.py - 30 + Math.sin(time / 200)));
   goalArrow(S, time);
   if (S.busy()) return;
 

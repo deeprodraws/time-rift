@@ -19,12 +19,14 @@
 
 import { testOn } from '../core/testmode.js';
 import { W, H } from '../config.js';
-import { fitCamera } from '../core/pixel.js';
+import { fitCamera, snap } from '../core/pixel.js';
 import { txt, button, burst, floatText } from '../core/ui.js';
 import { DialogBox } from '../core/dialog.js';
 import { paintMap, tilesFor, TILE } from '../core/tiles.js';
 import { music } from '../core/music.js';
 import { makePerson } from '../core/people.js';
+import { isEcho, hover } from '../core/ghost.js';
+import { updateDoors } from '../core/doors.js';
 import { Guide } from '../core/guide.js';
 import { dirOf, heroFrame, sheetFor, DIR_SOUTH } from '../core/heroanim.js';
 import { goHome } from '../core/launch.js';
@@ -309,6 +311,9 @@ export default class WorldScene extends Phaser.Scene {
     if (this.sheet8) this.player.setTexture(this.sheet8, heroFrame(this.dir8, 0));
     this.playerSh = this.shadow(this.px, this.py);
     this.layer.add(this.player);
+    // A faint second copy above the roofs, so a building never swallows the hero.
+    this.through = this.add.image(this.px, this.py, this.heroKey).setOrigin(0.5, 1).setAlpha(0);
+    this.topLayer.add(this.through);
 
     // People and animals who just go about their day along a path.
     (area.walkers || []).forEach((def, i) => {
@@ -512,13 +517,17 @@ export default class WorldScene extends Phaser.Scene {
     const Z = this.Z, top = 16 / Z, bot = 15 / Z;
     // A room smaller than the screen sits in the middle of it.
     const mw = this.map.width, mh = this.map.height;
-    const cx = mw <= this.VW ? (mw - this.VW) / 2 : clamp(this.px - this.VW / 2, 0, mw - this.VW);
-    const cy = mh <= this.VH - top - bot ? (mh - this.VH) / 2 : clamp(this.py - 8 - this.VH / 2, -top, mh - this.VH + bot);
+    const cx = mw <= this.VW ? (mw - this.VW) / 2 : clamp(this.snap(this.px) - this.VW / 2, 0, mw - this.VW);
+    const cy = mh <= this.VH - top - bot ? (mh - this.VH) / 2 : clamp(this.snap(this.py) - 8 - this.VH / 2, -top, mh - this.VH + bot);
     this.camX = cx;
     this.camY = cy;
-    this.layer.setPosition(-Math.round(cx * Z), -Math.round(cy * Z));
-    this.topLayer.setPosition(-Math.round(cx * Z), -Math.round(cy * Z));
+    const x = -snap(cx * Z, 1), y = -snap(cy * Z, 1);
+    this.layer.setPosition(x, y);
+    this.topLayer.setPosition(x, y);
   }
+
+  // a map position on the same grid the camera moves on
+  snap(v) { return snap(v, this.Z); }
 
   busy() { return this.dialog.active || this.dialog.justClosed || !!this.quiz || !!this.overlay || this.leaving || !!(this.mod && this.mod.busy()); }
 
@@ -824,7 +833,7 @@ export default class WorldScene extends Phaser.Scene {
     let dy = (k.DOWN.isDown || k.S.isDown ? 1 : 0) - (k.UP.isDown || k.W.isDown ? 1 : 0);
     if (!dx && !dy) {
       const p = this.input.activePointer;
-      if (p.isDown && p.worldY > 16 && p.worldY < H - 15) {
+      if (p.primaryDown && p.worldY > 16 && p.worldY < H - 15) {
         const tx = p.worldX / this.Z + this.camX - this.px, ty = p.worldY / this.Z + this.camY - (this.py - 6);
         const d = Math.hypot(tx, ty);
         if (d > 4) { dx = tx / d; dy = ty / d; }
@@ -837,18 +846,21 @@ export default class WorldScene extends Phaser.Scene {
     const moving = ox !== this.px || oy !== this.py;
     this.walkT = moving ? this.walkT + dt : 0;
     if (this.sheet8) {   // 8 directions, with the bob drawn into the frames
-      this.player.setTexture(this.sheet8, heroFrame(this.dir8, this.walkT)).setPosition(Math.round(this.px), Math.round(this.py));
+      this.player.setTexture(this.sheet8, heroFrame(this.dir8, this.walkT)).setPosition(this.snap(this.px), this.snap(this.py));
     } else {
       if (dx) this.player.setFlipX(dx < 0);
       const stepFrame = moving && Math.floor(this.walkT / 150) % 2 === 1;
       this.player.setTexture(this.frame(this.heroKey, stepFrame, this.faceUp));
-      this.player.setPosition(Math.round(this.px), Math.round(this.py) - (stepFrame ? 1 : 0));
+      this.player.setPosition(this.snap(this.px), this.snap(this.py) - (stepFrame ? 1 : 0));
     }
-    this.playerSh.setPosition(Math.round(this.px), Math.round(this.py) - 1);
+    this.playerSh.setPosition(this.snap(this.px), this.snap(this.py) - 1);
 
     // Blink while safe from wisps.
     if (this.invuln > 0) this.invuln -= dt;
     this.player.setAlpha(this.invuln > 0 && Math.floor(this.invuln / 100) % 2 ? 0.4 : 1);
+    // In a doorway the hero is drawn fully in front, everywhere else only as a hint.
+    const inDoor = !!this.area.exits?.[this.tileAt(this.px, this.py)], me = this.player;
+    this.through.setTexture(me.texture.key, me.frame.name).setPosition(me.x, me.y).setFlipX(me.flipX).setAlpha(me.alpha * (inDoor ? 1 : 0.4));
 
     // Wisps drift around at random.
     for (const w of this.wisps) {
@@ -887,6 +899,7 @@ export default class WorldScene extends Phaser.Scene {
       const close = this.near(n, 30);
       let away = false;   // showing their back
       if (close) { n.img.setFlipX(this.px < n.x); away = this.py < n.y - 8 && Math.abs(this.px - n.x) < n.y - this.py; }
+      if (isEcho(n.def)) { hover(this, n, this.frame(n.def.sprite, false, away)); continue; }   // ghosts float in place
       if (!n.def.wander) { if (n.sh) n.img.setTexture(this.frame(n.def.sprite, false, away)); continue; }
       let walking = false;
       if (!close) {
@@ -918,6 +931,7 @@ export default class WorldScene extends Phaser.Scene {
 
     const talkTo = this.npcs.find(n => this.near(n, 24));
     this.hint.setText(talkTo ? `SPACE: talk to ${talkTo.def.name}` : 'Goal: ' + this.goalText);
+    updateDoors(this);
     this.moveCamera();
     this.guide.update(time);
   }

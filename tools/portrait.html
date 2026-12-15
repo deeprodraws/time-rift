@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- Draws a portrait's moods large, then at game size above a text box.
+     tools/portrait.html?who=marketmaster -->
+<meta charset="utf-8"><title>portrait</title>
+<style>html,body{margin:0;background:#2b2346;overflow:hidden}canvas{display:block;image-rendering:pixelated}</style>
+<canvas id="v" width="1200" height="760"></canvas>
+<script type="module">
+const q = new URLSearchParams(location.search);
+const P = await import(`/src/portraits/${q.get('who') || 'marketmaster'}.js`);
+const out = document.getElementById('v').getContext('2d');
+out.imageSmoothingEnabled = false;
+const bust = mood => { const cv = document.createElement('canvas'); cv.width = cv.height = P.SIZE; P.paint(cv.getContext('2d', { willReadFrequently: true }), mood); return cv; };
+P.MOODS.forEach((m, i) => {
+  const x = 20 + (i % 3) * 395, y = 10 + Math.floor(i / 3) * 300;
+  out.fillStyle = '#3d3462'; out.fillRect(x, y, 370, 290);
+  out.drawImage(bust(m), x + 53, y + 26, P.SIZE * 3, P.SIZE * 3);
+  out.fillStyle = '#ffd75e'; out.font = 'bold 20px monospace'; out.fillText(m.toUpperCase(), x + 8, y + 22);
+});
+// game size (shown at 2x, as on a 960 wide screen)
+P.MOODS.forEach((m, i) => out.drawImage(bust(m), 40 + i * 190, 590, P.SIZE * 2, P.SIZE * 2));
+</script>

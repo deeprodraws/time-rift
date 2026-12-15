@@ -1,0 +1,567 @@
+{
+ "calicut": [
+  {
+   "at": [
+    8,
+    5
+   ],
+   "key": "c16_kshop",
+   "name": "The Glass Seller's Shop",
+   "room": "shop",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c16_arab",
+     "name": "Arab Glass Seller",
+     "lines": [
+      "Our trade has three great zones. Arab lands in the west, India in the middle and China in the east.",
+      "Ships hug the coasts and pass through narrow straits. Whoever holds those can squeeze the trade."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    36,
+    5
+   ],
+   "key": "c16_kshop2",
+   "name": "A Cloth Seller's Shop",
+   "room": "shop",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c16_weaver",
+     "name": "Cloth Seller",
+     "lines": [
+      "Calico takes its name from this very city. People far away will one day wear our cotton.",
+      "Gold, ivory and silk change hands here too. Each land sends what it makes or gathers best."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    8,
+    14
+   ],
+   "key": "c16_kshop",
+   "name": "A Spice Shop",
+   "room": "shop",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c16_spicer",
+     "name": "Spice Seller",
+     "lines": [
+      "Pepper grows along this coast. It passes through many hands before anyone in Europe tastes it."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    15,
+    14
+   ],
+   "key": "c16_kshop2",
+   "name": "The Ivory Stall House",
+   "room": "shop",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c16_ivory",
+     "name": "East African Trader",
+     "lines": [
+      "Ports on my coast of Africa have traded with India for centuries. The Portuguese came very late to it.",
+      "Portugal has little that Asia wants. So their captains pay in silver, or they take by force."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    29,
+    14
+   ],
+   "key": "c16_kshop2",
+   "name": "A Ship Pilot's Lodging",
+   "room": "home",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c16_pilot",
+     "name": "Old Pilot",
+     "lines": [
+      "No single empire rules this sea. Muslim, Hindu and Chinese merchants all come and go.",
+      "Big bulk goods like rice and timber mostly travel short runs. Fine goods cross the whole ocean."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    36,
+    14
+   ],
+   "key": "c16_kshop",
+   "name": "A Headman's House",
+   "room": "hall",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c16_headman",
+     "name": "Town Elder",
+     "lines": [
+      "In 1502 da Gama came back with soldiers and forced ports on two coasts to pay tribute.",
+      "Their ships carry heavy guns. No trader here had ships built to stand against them."
+     ]
+    }
+   ]
+  }
+ ],
+ "malacca": [
+  {
+   "at": [
+    13,
+    11
+   ],
+   "key": "c16_fort",
+   "name": "The Great Fort",
+   "room": "guard",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c16_captain",
+     "name": "Fort Commander",
+     "lines": [
+      "Forts like this one hold the choke points. Our king wants every spice ship to stop and pay.",
+      "Ships without a Portuguese pass can be seized. Plenty of captains slip by us anyway."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    5,
+    11
+   ],
+   "key": "c16_bastion",
+   "name": "The North Bastion",
+   "room": "guard",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c16_sailor",
+     "name": "Sentry",
+     "lines": [
+      "Stone walls and cannon let a few men hold a port against a great many.",
+      "We are very far from Lisbon. A new soldier or a spare sail can take a long time to arrive."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    25,
+    11
+   ],
+   "key": "c16_bastion",
+   "name": "The East Bastion",
+   "room": "guard",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c16_veteran",
+     "name": "Old Gunner",
+     "lines": [
+      "Some officers here trade on their own account and take bribes to look away.",
+      "Portugal is a small kingdom. It cannot man all these forts for long."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    31,
+    11
+   ],
+   "key": "c16_stilt",
+   "name": "A Stilt House",
+   "room": "home",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c16_farmer",
+     "name": "Malay Villager",
+     "lines": [
+      "Raising the house on stilts keeps us dry when the rains come.",
+      "Whoever sits in the fort, most of us farm and fish as before. Only the rulers have changed."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    39,
+    11
+   ],
+   "key": "c16_stilt",
+   "name": "A Trader's Stilt House",
+   "room": "home",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c16_junkman",
+     "name": "Chinese Trader",
+     "lines": [
+      "Asian merchants still carry most of this trade. Europeans are a new set of players, not the masters.",
+      "Some of us simply sail to other ports. The sea is wide."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    8,
+    16
+   ],
+   "key": "c16_factory",
+   "name": "The Factory Warehouse",
+   "room": "store",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c16_clerk",
+     "name": "Warehouse Keeper",
+     "lines": [
+      "A factory is what we call a trading post with storehouses. Spices wait here for the winds.",
+      "The Dutch will take this port and also build their own city, Batavia, on Java."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    22,
+    16
+   ],
+   "key": "c16_chapel",
+   "name": "The Mission Chapel",
+   "room": "temple",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c16_friar",
+     "name": "Mission Friar",
+     "lines": [
+      "We win some converts in the ports, but few elsewhere. Islam, Hinduism and Buddhism run deep.",
+      "Robert di Nobili lived like a brahman, hoping high caste people would listen. Few stayed converted."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    35,
+    17
+   ],
+   "key": "c16_stilt",
+   "name": "A Fisher's Stilt House",
+   "room": "home",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c16_dock",
+     "name": "Dock Worker",
+     "lines": [
+      "In the Philippines many people took up the faith, but blended it with their own older customs.",
+      "Spain rules there through local leaders who gather goods and labor for the new masters."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    4,
+    18
+   ],
+   "key": "c16_bastion",
+   "name": "The Sea Bastion",
+   "room": "guard",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c16_sailor",
+     "name": "Lookout",
+     "lines": [
+      "The Dutch have more ships and men. They aim to control a few spices completely."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    27,
+    18
+   ],
+   "key": "c16_bastion",
+   "name": "The Gate Bastion",
+   "room": "guard",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c16_english",
+     "name": "Captured Englishman",
+     "lines": [
+      "We English fought the Dutch for the Spice Islands and lost. So we turned our eyes to India.",
+      "Coffee and sugar are new crops the Europeans push here, grown for sale abroad."
+     ]
+    }
+   ]
+  }
+ ],
+ "beijing": [
+  {
+   "at": [
+    41,
+    20
+   ],
+   "key": "c16_pagoda",
+   "name": "The Temple Pagoda",
+   "room": "temple",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c16_story",
+     "name": "Temple Storyteller",
+     "lines": [
+      "Under the Ming, printed books are everywhere. Long novels of heroes and journeys delight people.",
+      "When rulers neglect the dikes, floods and famine follow. Then people say Heaven is displeased."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    9,
+    21
+   ],
+   "key": "c16_cells",
+   "name": "The Examination Cells",
+   "room": "school",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c16_candidate",
+     "name": "Exam Candidate",
+     "lines": [
+      "We stay in these little cells for days. We bring our own food and sleep right here.",
+      "Talk to another candidate or step outside, and you are disqualified."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    34,
+    22
+   ],
+   "key": "c16_workshop",
+   "name": "A Craft Workshop",
+   "room": "workshop",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c16_potter",
+     "name": "Porcelain Maker",
+     "lines": [
+      "Europeans pay in silver for our porcelain and silk. Much of that silver was mined in the Americas.",
+      "Maize, sweet potatoes and peanuts came from far away. They grow where rice will not."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    17,
+    24
+   ],
+   "key": "c16_tower",
+   "name": "The Examiners' Tower",
+   "room": "guard",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c16_examiner",
+     "name": "Exam Proctor",
+     "lines": [
+      "From this height we watch every cell. Office should go to learning, so cheating is taken seriously.",
+      "Only a tiny share of men pass the highest exams, held every three years. Women may not sit them."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    9,
+    26
+   ],
+   "key": "c16_cells",
+   "name": "The South Examination Cells",
+   "room": "school",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c16_official",
+     "name": "Young Official",
+     "lines": [
+      "Zheng He led seven great voyages between 1405 and 1433. Then the court stopped them.",
+      "Many scholars thought those fleets cost too much. The money went to defenses and matters at home."
+     ]
+    }
+   ]
+  }
+ ],
+ "nagasaki": [
+  {
+   "at": [
+    8,
+    7
+   ],
+   "key": "c16_jhouse",
+   "name": "A Samurai House",
+   "room": "home",
+   "style": "japan",
+   "people": [
+    {
+     "sprite": "c16_retainer",
+     "name": "Retainer",
+     "lines": [
+      "Nobunaga, then Hideyoshi, fought to bring the warring lords under one rule. It was hard, bloody work.",
+      "Hideyoshi was a peasant's son. He won by skill in diplomacy as much as in battle."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    36,
+    7
+   ],
+   "key": "c16_jhouse",
+   "name": "A Merchant Family's House",
+   "room": "home",
+   "style": "japan",
+   "people": [
+    {
+     "sprite": "c16_silvermerchant",
+     "name": "Silver Merchant",
+     "lines": [
+      "Japan pays for foreign goods with silver, copper, pottery and lacquerware.",
+      "Some of us sailed to the Philippines and Siam to trade. Soon the shogun will forbid such voyages."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    14,
+    7
+   ],
+   "key": "c16_pagoda",
+   "name": "The Buddhist Pagoda",
+   "room": "temple",
+   "style": "japan",
+   "people": [
+    {
+     "sprite": "c16_doctor",
+     "name": "Temple Scholar",
+     "lines": [
+      "Nobunaga crushed the armed Buddhist monks. For a time he let Christian missionaries work freely.",
+      "Later rulers feared converts would obey foreigners before their own lords. Christianity was banned."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    30,
+    7
+   ],
+   "key": "c16_machiya",
+   "name": "A Townsman's Shop",
+   "room": "shop",
+   "style": "japan",
+   "people": [
+    {
+     "sprite": "c16_chinese2",
+     "name": "Chinese Shopkeeper",
+     "lines": [
+      "By the 1640s Japan closes itself to most outsiders. At Nagasaki only Chinese and Dutch may trade."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    22,
+    8
+   ],
+   "key": "c16_hall",
+   "name": "The Town Hall",
+   "room": "hall",
+   "style": "japan",
+   "people": [
+    {
+     "sprite": "c16_magistrate",
+     "name": "Town Magistrate",
+     "lines": [
+      "The Tokugawa family now holds the office of shogun. The daimyo are watched closely.",
+      "Peace has come after long war. To keep it, we control who enters and who leaves."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    6,
+    12
+   ],
+   "key": "c16_forge",
+   "name": "The Gunsmith's Forge",
+   "room": "workshop",
+   "style": "japan",
+   "people": [
+    {
+     "sprite": "c16_gunsmith",
+     "name": "Gunsmith",
+     "lines": [
+      "Europeans brought guns. Within a few years we made our own, and soon made them better.",
+      "Massed gunners helped Nobunaga beat famous horsemen. War here was never the same."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    33,
+    25
+   ],
+   "key": "c16_dutchhouse",
+   "name": "The Dutch House",
+   "room": "store",
+   "style": "japan",
+   "people": [
+    {
+     "sprite": "c16_dutch2",
+     "name": "Dutch Clerk",
+     "lines": [
+      "We stay on a little island in the harbor and are closely watched. It is the price of trading.",
+      "Through our books a few Japanese still learn of Western science. They call it Dutch learning."
+     ]
+    }
+   ]
+  }
+ ]
+}

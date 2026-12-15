@@ -102,7 +102,6 @@ export function dressPanel(S, root) {
     // header band
     grad(3, 3, w - 6, 24, ['#3a2a52', '#2a1e40', '#20162f']);
     R(GOLD, 3, 27, w - 6, 1); R(dim(GOLD, 0.5), 3, 28, w - 6, 1); R(SHADE, 3, 29, w - 6, 3, 0.45); R(SHADE, 3, 32, w - 6, 2, 0.2);
-    for (const x of [w / 2 - 92, w / 2 + 86]) { R(GOLD, x, 13, 6, 1); R(GOLD, x + 2, 11, 2, 5); R(lit(GOLD, 0.5), x + 2, 11, 1, 1); }
     // bevel: gold rim, then a dark groove, shadow inside the top and left
     R(GOLD, 0, 0, w, 2); R(GOLD, 0, 0, 2, h); R(dim(GOLD, 0.3), 0, h - 2, w, 2); R(dim(GOLD, 0.3), w - 2, 0, 2, h);
     R(lit(GOLD, 0.45), 0, 0, w, 1); R(lit(GOLD, 0.45), 0, 0, 1, h);
@@ -111,6 +110,13 @@ export function dressPanel(S, root) {
     for (const [x, y] of [[5, 5], [w - 9, 5], [5, h - 9], [w - 9, h - 9]]) { R(dim(GOLD, 0.2), x, y, 4, 4); R(lit(GOLD, 0.5), x, y, 2, 2); R(dim(GOLD, 0.55), x + 3, y + 1, 1, 3); R(dim(GOLD, 0.55), x + 1, y + 3, 3, 1); }
   });
   root.addAt(S.add.image(40, 24, 'gp_panel').setOrigin(0), 2);
+  // a little gold cross either side of the title, clear of however long it is
+  const title = root.list.find(o => o.type === 'Text');
+  if (!title) return;
+  for (const side of [-1, 1]) {
+    const x = Math.round(title.x + side * (title.width / 2 + 9)), y = Math.round(title.y);
+    root.add([S.add.rectangle(x, y, 6, 1, 0xe8b84a), S.add.rectangle(x, y, 2, 5, 0xe8b84a)]);
+  }
 }
 
 // Show a baked backdrop at (x, y), with the soft shadow its frame throws on the panel.

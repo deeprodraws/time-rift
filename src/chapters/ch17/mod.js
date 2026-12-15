@@ -236,7 +236,7 @@ function live(S, img, key) {
 // Screen-wide layers: drifting smog, rain or soot, and iron hanging in front.
 function weather(S, id) {
   const st = S.c17, keep = o => { st.fx.push(o); return o; };
-  for (let i = 0; i < 3; i++) st.fog.push(keep(S.add.image(i * 200, 60 + i * 66, 'c17_fog').setScale(1.6).setDepth(62).setAlpha(0.6)));
+  for (let i = 0; i < 3; i++) st.fog.push({ x: i * 280, y: 60 + i * 66, img: keep(S.add.image(0, 0, 'c17_fog').setScale(1.6).setDepth(62).setAlpha(0.6)) });
   const rain = id === 'mill' || id === 'london' || id === 'station';
   for (let i = 0; i < (rain ? 46 : 28); i++) {
     const o = keep(rain ? S.add.rectangle(rand(0, W), rand(16, H), 1, 6, 0xaab8d0, 0.45).setAngle(14)
@@ -252,7 +252,12 @@ function weather(S, id) {
 function animate(S, dt) {
   const st = S.c17, s = Math.min(dt, 50) / 1000;
   for (const k of st.sky) k.img.x = Math.round(S.camX * k.drag);
-  st.fog.forEach((f, i) => { f.x -= (7 + i * 4) * s; if (f.x < -210) f.x = W + 210; });
+  // banks of fog sit over the streets and drift, so walking moves you past them
+  const around = (v, span) => ((v % span) + span) % span;
+  st.fog.forEach((f, i) => {
+    f.x -= (7 + i * 4) * s;
+    f.img.setPosition(Math.round(around(f.x - S.camX * S.Z, W + 420) - 210), Math.round(around(f.y - S.camY * S.Z + 80, H + 160) - 80));
+  });
   for (const d of st.drops) {
     d.o.x += d.vx * s; d.o.y += d.vy * s;
     if (d.o.y > H - 14) { d.o.y = 16; d.o.x = rand(0, W + 40); }
@@ -296,7 +301,7 @@ export function update(S, time, dt) {
   if (st.game && S.overlay !== st.game.root) st.game = null;   // closed some other way
   if (st.game) return;
   const f = flags(S);
-  if (st.carryImg && f[P + 'carrying']) st.carryImg.setPosition(Math.round(S.px), Math.round(S.py - 30 + Math.sin(time / 200)));
+  if (st.carryImg && f[P + 'carrying']) st.carryImg.setPosition(S.snap(S.px), S.snap(S.py - 30 + Math.sin(time / 200)));
   goalArrow(S, time);
   if (S.busy()) return;
   if (st.stations.length && f[P + 'carrying']) stations(S);

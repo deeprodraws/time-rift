@@ -135,7 +135,7 @@ export default class ArenaScene extends Phaser.Scene {
     this.input.keyboard.on('keydown-E', () => this.dash());
     this.input.keyboard.on('keydown-SHIFT', () => this.dash());
     this.input.on('pointerdown', (p, over) => {
-      if (over.length || this.frozen || this.over || p.worldY < 22) return;
+      if (over.length || this.frozen || this.over || p.button > 0 || p.worldY < 22) return;
       this.target = { x: p.worldX, y: p.worldY };
     });
   }

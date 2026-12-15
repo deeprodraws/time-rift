@@ -1,0 +1,418 @@
+{
+ "harbor": [
+  {
+   "at": [
+    7,
+    7
+   ],
+   "key": "c10_henryhouse",
+   "name": "Prince Henry's House",
+   "room": "hall",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c10_veteran",
+     "name": "Household Steward",
+     "lines": [
+      "My lord hopes to find trade in Africa and a way to the Indies. He also seeks a legendary Christian king, Prester John."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    18,
+    7
+   ],
+   "key": "c10_charthouse",
+   "name": "The Chart House",
+   "room": "school",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c10_chartmaker",
+     "name": "Chart Apprentice",
+     "lines": [
+      "Norse sailors crossed the ocean long ago and reached a land they called Vinland. They did not keep up the voyages."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    29,
+    7
+   ],
+   "key": "c10_forge",
+   "name": "The Gunsmith's Forge",
+   "room": "workshop",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c10_gunsmith",
+     "name": "Forge Hand",
+     "lines": [
+      "Our first cannon are not very accurate. Still, few ships we meet can answer a gun on a deck."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    38,
+    7
+   ],
+   "key": "c10_loft",
+   "name": "The Sail Loft",
+   "room": "workshop",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c10_sailmaker",
+     "name": "Rope and Canvas Worker",
+     "lines": [
+      "Atlantic ships need deep, rounded hulls. They ride heavy seas and can carry goods and guns together."
+     ]
+    }
+   ]
+  }
+ ],
+ "hispaniola": [
+  {
+   "at": [
+    25,
+    6
+   ],
+   "key": "c10_storehouse",
+   "name": "The Spanish Storehouse",
+   "room": "store",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c10_dockmaster",
+     "name": "Stores Clerk",
+     "lines": [
+      "Wheat, fruit trees, horses and cattle come over from Spain. Crops and animals are crossing the ocean both ways.",
+      "This great swap between the hemispheres changes what people eat on every side of the sea."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    15,
+    7
+   ],
+   "key": "c10_casa2",
+   "name": "A Spanish Officer's House",
+   "room": "home",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c10_soldier",
+     "name": "Spanish Soldier",
+     "lines": [
+      "Spain took back its last Muslim fortress in 1492. Many who fought there now seek riches and converts here."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    5,
+    10
+   ],
+   "key": "c10_hut",
+   "name": "A Taino Family's Home",
+   "room": "home",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c10_islander",
+     "name": "Taino Mother",
+     "lines": [
+      "We farmed these islands long before the ships. We have our own leaders and our own ranks. This is our home."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    10,
+    11
+   ],
+   "key": "c10_casa",
+   "name": "A Settler's House",
+   "room": "home",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c10_shepherd",
+     "name": "Settler",
+     "lines": [
+      "Spain will not stop with this island. Settlers already talk of Cuba, Puerto Rico and the mainland beyond."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    27,
+    11
+   ],
+   "key": "c10_casa",
+   "name": "A Sailor's Lodging",
+   "room": "home",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c10_shipboy",
+     "name": "Resting Sailor",
+     "lines": [
+      "Our caravel's sails let us catch different winds. That is why we could leave the coasts and cross open ocean."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    4,
+    19
+   ],
+   "key": "c10_hut",
+   "name": "A Home in Mourning",
+   "room": "home",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c10_islander",
+     "name": "Grieving Islander",
+     "lines": [
+      "Our bodies had never met these diseases, so we had no defense. Whole families are gone. Please remember them."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    9,
+    20
+   ],
+   "key": "c10_hut",
+   "name": "A Farming Family's Home",
+   "room": "home",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c10_islander",
+     "name": "Taino Farmer",
+     "lines": [
+      "Our maize and sweet potatoes feed many mouths. I hear the newcomers mean to carry them across the sea."
+     ]
+    }
+   ]
+  }
+ ],
+ "potosi": [
+  {
+   "at": [
+    6,
+    13
+   ],
+   "key": "c10_adobe",
+   "name": "A Miner's Adobe Home",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c10_miner1",
+     "name": "Young Miner",
+     "lines": [
+      "Some of us are not drafted but work for wages. The pay draws us, though the dangers are the same for all."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    29,
+    13
+   ],
+   "key": "c10_adobe",
+   "name": "A Drafted Family's Home",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c10_mother",
+     "name": "Andean Woman",
+     "lines": [
+      "We were made to leave our fields to serve the mine. Forced labor keeps the goods cheap for people far away."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    35,
+    13
+   ],
+   "key": "c10_adobe2",
+   "name": "A Mestizo Family's Home",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c10_peasant",
+     "name": "Mestizo Farmer",
+     "lines": [
+      "I have a Spanish father and a native mother. We are called mestizos. Many of us work on large estates."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    13,
+    14
+   ],
+   "key": "c10_adobe",
+   "name": "A Trader's House",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c10_muleteer",
+     "name": "Food Seller",
+     "lines": [
+      "A city of miners must eat. Farmers and merchants far down the valleys send grain and meat up the mountain."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    27,
+    19
+   ],
+   "key": "c10_assay",
+   "name": "The Royal Assay House",
+   "room": "hall",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c10_assayer",
+     "name": "Assay Clerk",
+     "lines": [
+      "Spain ships home great heaps of silver, but it has weak banks. Much of the money ends up with others."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    8,
+    26
+   ],
+   "key": "c10_adobe2",
+   "name": "A Village Leader's Home",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c10_curaca",
+     "name": "Village Curaca",
+     "lines": [
+      "Smallpox and measles have taken more than half the people of the Americas. Fewer are left to share each labor draft."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    31,
+    26
+   ],
+   "key": "c10_adobe",
+   "name": "A Spanish Official's House",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c10_official",
+     "name": "Crown Clerk",
+     "lines": [
+      "Under mercantilism, a colony should send raw goods home and buy finished ones back. The crown likes it that way."
+     ]
+    }
+   ]
+  }
+ ],
+ "macao": [
+  {
+   "at": [
+    7,
+    7
+   ],
+   "key": "c10_leasehouse",
+   "name": "The Portuguese Captain's House",
+   "room": "hall",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c10_spaniard",
+     "name": "Visiting Trader",
+     "lines": [
+      "Europeans rule much of the ocean trade, but not China. Here we are guests in one small port."
+     ]
+    },
+    {
+     "sprite": "c10_dutch",
+     "name": "Dutch Visitor",
+     "lines": [
+      "In Japan the rulers have shut out most foreigners. At Nagasaki, the Dutch are among the few allowed to trade."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    21,
+    7
+   ],
+   "key": "c10_customs",
+   "name": "The Ming Customs Hall",
+   "room": "hall",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c10_official",
+     "name": "Customs Clerk",
+     "lines": [
+      "Asia has not fallen behind. China's workshops are busy, and foreigners pay silver for what we make."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    33,
+    7
+   ],
+   "key": "c10_shop",
+   "name": "A Porcelain Shop",
+   "room": "shop",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c10_merchant",
+     "name": "Shopkeeper",
+     "lines": [
+      "Buyers abroad send us designs, often by way of Indonesia. We paint the wares to suit their taste.",
+      "New crops from the Americas, like maize and sweet potatoes, help feed China's growing numbers."
+     ]
+    }
+   ]
+  }
+ ]
+}

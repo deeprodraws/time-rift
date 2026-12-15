@@ -24,6 +24,7 @@ const FAR = {
   nagasaki: [['#4a4a7a', 48, 46, 1, 70], ['#2c3458', 48, 34, 0, 57], ['#1c2c34', 48, 20, 0, 19]],
 };
 const DRAG = [0.55, 0.38, 0.2];
+const RAIN_SLANT = 0.28;   // sideways pixels for each pixel the rain falls
 
 // ---------------------------------------------------------------- painter
 
@@ -497,7 +498,17 @@ export function paintScenery(scene) {
     for (let i = 0; i < 96; i++) R('#3a2418', i, 8 + Math.sin(i / 17) * 5 + i / 9, 2, 6 - i / 22);
     for (const [x, y, r] of [[14, 12, 16], [42, 22, 18], [74, 20, 15], [100, 24, 13], [30, 40, 12], [62, 40, 14]]) { E('#0e2a24', x, y, r, 6); E('#1c4434', x - 2, y - 3, r - 4, 4); for (let i = -r; i < r; i += 3) R('#3a6a4a', x + i, y - 6 + (i & 3), 1, 3); }
   });
-  T('c16_rain', 64, 64, ({ R }) => { for (let i = 0; i < 16; i++) { const x = hash(i, 1, 2) * 58, y = hash(i, 2, 2) * 56; for (let k = 0; k < 5; k++) R('#cfe4f0', x + 4 - k, y + k * 1.6, 1, 2); } }, { noLine: true });
+  // monsoon rain in two depths. Each streak leans the way it falls, fades in from
+  // the top and wraps at the edges so the tile never shows a seam.
+  for (const [key, n, len, a, s] of [['c16_rain', 26, 11, 0.85, 2], ['c16_rain_far', 44, 6, 0.6, 5]]) {
+    T(key, 128, 128, ({ A }) => {
+      for (let i = 0; i < n; i++) {
+        const x = hash(i, 1, s) * 128, y = hash(i, 2, s) * 128, l = len + Math.round(hash(i, 3, s) * 4);
+        for (let k = 0; k < l; k++) A('#dceefa', a * (0.25 + 0.75 * k / l), (Math.round(x - k * RAIN_SLANT) + 128) % 128, (Math.round(y) + k) % 128, 1, 1);
+      }
+    }, { noLine: true });
+  }
+  T('c16_splash', 7, 4, ({ A }) => { A('#e8f6ff', 0.9, 1, 1, 1, 1); A('#e8f6ff', 0.9, 5, 1, 1, 1); A('#e8f6ff', 0.6, 0, 0, 1, 1); A('#e8f6ff', 0.6, 6, 0, 1, 1); A('#e8f6ff', 0.7, 2, 3, 3, 1); }, { noLine: true });
   T('c16_puff', 16, 12, ({ E }) => { E('#d8d0d0', 8, 6, 7, 5, 0.55); E('#f4f0f0', 6, 4, 4, 3, 0.6); }, { noLine: true });
   T('c16_boat', 40, 24, ({ R, E }) => { E('#0a1a2a', 20, 21, 18, 3, 0.35); R('#5a3622', 6, 14, 28, 6); R('#8a5a34', 3, 12, 34, 3); R('#c89060', 3, 12, 34, 1); E('#c9a860', 17, 10, 8, 5); R('#8a6a34', 9, 11, 17, 2); R('#e8d8b0', 30, 2, 1, 10); });
   for (const k of [0, 1]) T('c16_pennant' + k, 22, 36, ({ R }) => {
@@ -547,7 +558,7 @@ export function dress(S, theme, area) {
 
   const keep = o => { st.fx.push(o); return o; };
   const inWorld = (o, zy) => { if (zy !== undefined) o.zy = zy; S.layer.add(o); return keep(o); };
-  const anim = st.anim = { far: [], flags: [], rain: null };
+  const anim = st.anim = { far: [], flags: [], rain: [], splashes: [] };
   farLayers(S, theme).forEach((k, n) => {
     const img = S.add.image(0, LAND[theme].sky * 16, k).setOrigin(0, 1);
     anim.far.push({ img: inWorld(img, -9e7 + n), drag: DRAG[n] });
@@ -584,9 +595,15 @@ export function dress(S, theme, area) {
     S.tweens.add({ targets: who, x: x1 * 16, duration: (x1 - x0) * 620, yoyo: true, repeat: -1, delay: i * 500, onYoyo: () => body.setFlipX(true), onRepeat: () => body.setFlipX(false) });
   });
 
-  // screen pieces: the weather and light, then the foreground corners
-  const screen = (o, depth) => keep(o.setDepth(depth).setScrollFactor(0));
-  if (theme === 'calicut') anim.rain = screen(S.add.tileSprite(0, 16, W, H - 31, 'c16_rain').setOrigin(0).setAlpha(0.3), 58);
+  // screen pieces: the weather and light, then the foreground corners. The world
+  // camera never scrolls, so these sit at plain screen positions (a scroll factor
+  // of 0 would push them up and to the left of the zoomed view).
+  const screen = (o, depth) => keep(o.setDepth(depth));
+  if (theme === 'calicut') {
+    for (const [tex, fall, alpha, depth] of [['c16_rain_far', 0.23, 0.45, 57], ['c16_rain', 0.38, 0.6, 58]])
+      anim.rain.push({ img: screen(S.add.tileSprite(0, 0, W, H, tex).setOrigin(0).setAlpha(alpha), depth), fall });
+    for (let i = 0; i < 22; i++) anim.splashes.push(screen(S.add.image(0, 0, 'c16_splash').setVisible(false), 57));
+  }
   screen(S.add.image(0, 0, 'c16_light_' + theme).setOrigin(0), 59);
   const fw = S.textures.get('c16_fg_' + theme).getSourceImage().width;
   const left = screen(S.add.image(-6, 14, 'c16_fg_' + theme).setOrigin(0), 61);
@@ -620,5 +637,10 @@ export function animate(S, time) {
   for (const l of a.far) l.img.x = Math.round(S.camX * l.drag);
   const flap = Math.floor(time / 300) % 2 ? 'c16_pennant1' : 'c16_pennant0';
   for (const f of a.flags) if (f.texture.key !== flap) f.setTexture(flap);
-  if (a.rain) { a.rain.tilePositionY = -time / 5; a.rain.tilePositionX = time / 14; }
+  for (const r of a.rain) { r.img.tilePositionY = -time * r.fall % 128; r.img.tilePositionX = time * r.fall * RAIN_SLANT % 128; }
+  // drops breaking on the ground: each splash shows briefly, then jumps elsewhere
+  a.splashes.forEach((p, i) => {
+    const t = time + i * 137, beat = Math.floor(t / 420);
+    p.setVisible(t % 420 < 130).setPosition(Math.floor(hash(i, beat, 41) * W), 70 + Math.floor(hash(i, beat, 43) * (H - 90))).setAlpha(1 - (t % 420) / 170);
+  });
 }

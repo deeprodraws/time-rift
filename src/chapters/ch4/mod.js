@@ -297,7 +297,7 @@ export function update(S, time, dt) {
   for (const t of st.tears) t.setTexture(Math.floor(time / 220) % 2 ? 'c4_tear2' : 'c4_tear');
 
   const f = flags(S);
-  if (st.carryImg && f.carrying) st.carryImg.setPosition(Math.round(S.px), Math.round(S.py - 30 + Math.sin(time / 200)));
+  if (st.carryImg && f.carrying) st.carryImg.setPosition(S.snap(S.px), S.snap(S.py - 30 + Math.sin(time / 200)));
   if (st.torchImg) {
     const on = !!(f.torch && st.c.column && !f.mongols_tired);
     st.torchImg.setVisible(on).setPosition(Math.round(S.px + 7), Math.round(S.py - 4));

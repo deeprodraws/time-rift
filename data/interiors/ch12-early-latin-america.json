@@ -1,0 +1,372 @@
+{
+ "cuzco": [
+  {
+   "at": [
+    20,
+    10
+   ],
+   "key": "c12_cathedral",
+   "name": "The Cathedral",
+   "room": "temple",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c12_priest",
+     "name": "Cathedral Priest",
+     "lines": [
+      "In Spanish America the church and the crown work hand in hand. The king even helps choose our bishops.",
+      "We teach, we run schools, and we build. Many old beliefs still live on beneath the new ones."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    32,
+    11
+   ],
+   "key": "c12_incacasa",
+   "name": "An Inca Stone House",
+   "room": "home",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c12_cacique",
+     "name": "Andean Noble",
+     "lines": [
+      "The Spanish keep families like mine in place. We collect their taxes and find their workers.",
+      "We are caught in the middle. I must answer to the officials and also to my own people."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    7,
+    12
+   ],
+   "key": "c12_serrahouse",
+   "name": "Captain Serra's House",
+   "room": "home",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c12_clerk",
+     "name": "Household Clerk",
+     "lines": [
+      "Early conquerors were granted the labor of whole Indian communities. That grant is called an encomienda.",
+      "The crown later limited these grants. It did not want conquerors turning into lords it could not control."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    8,
+    23
+   ],
+   "key": "c12_casa",
+   "name": "A Townhouse",
+   "room": "home",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c12_creole",
+     "name": "Creole Lady",
+     "lines": [
+      "Spain rules us through two viceroys, one in Lima and one in Mexico City. They speak for the king.",
+      "Judges sit in royal courts called audiencias. They also check what the viceroy does."
+     ]
+    }
+   ]
+  }
+ ],
+ "mexico": [
+  {
+   "at": [
+    16,
+    10
+   ],
+   "key": "c12_church_new",
+   "name": "The New Church",
+   "room": "temple",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c12_friar",
+     "name": "Mission Friar",
+     "lines": [
+      "Friars baptized enormous numbers of people here. We first hoped the change of faith was complete.",
+      "We have learned that many keep older ways alongside the new. Faith does not change overnight."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    11,
+    21
+   ],
+   "key": "c12_casa",
+   "name": "A Spanish Townhouse",
+   "room": "home",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c12_conquistador",
+     "name": "Old Soldier",
+     "lines": [
+      "Spain had fought for centuries to retake land from Muslim rulers. Men carried that habit of conquest here.",
+      "Most who came were not great nobles. They were men hoping for gold, land and a higher rank."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    28,
+    23
+   ],
+   "key": "c12_casa",
+   "name": "A Mixed Family Home",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c12_mestiza",
+     "name": "Mestiza Mother",
+     "lines": [
+      "Wheat, cattle and horses came from across the ocean. Maize and potatoes traveled the other way.",
+      "Few Spanish women came at first, so many children have a Spanish father and an Indian mother."
+     ]
+    }
+   ]
+  }
+ ],
+ "havana": [
+  {
+   "at": [
+    7,
+    7
+   ],
+   "key": "c12_casa",
+   "name": "A Sailor's Lodging",
+   "room": "home",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c12_sailor",
+     "name": "Fleet Sailor",
+     "lines": [
+      "Spain learned to rule first in these islands. The native Taino were devastated by disease and forced labor.",
+      "Hurricanes and resistance made settlers move whole towns. Havana grew because the fleets gather here."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    18,
+    7
+   ],
+   "key": "c12_counting",
+   "name": "The Counting House",
+   "room": "shop",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c12_guildman",
+     "name": "Merchant of the Guild",
+     "lines": [
+      "A few merchant houses in Seville and the colonies control this trade. Their monopoly keeps prices high.",
+      "Silver pays for it all. The crown takes a fifth of what the mines produce."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    28,
+    7
+   ],
+   "key": "c12_casa",
+   "name": "A Harbor Family's House",
+   "room": "home",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c12_mother",
+     "name": "Dockside Mother",
+     "lines": [
+      "African men and women were brought here in slavery. They built, farmed and served, and endured great cruelty.",
+      "Some have won or bought their freedom. Free people of color work in many trades of this port."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    34,
+    15
+   ],
+   "key": "c12_fort",
+   "name": "The Harbor Fort",
+   "room": "guard",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c12_soldier",
+     "name": "Fort Gunner",
+     "lines": [
+      "English, French and Dutch ships raid these waters. They also settle small islands to plant sugar.",
+      "Our walls cost a fortune, but they guard the lifeline that carries silver home."
+     ]
+    }
+   ]
+  }
+ ],
+ "spain": [
+  {
+   "at": [
+    8,
+    9
+   ],
+   "key": "c12_tradehouse",
+   "name": "The House of Trade",
+   "room": "hall",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c12_clerk",
+     "name": "Trade Clerk",
+     "lines": [
+      "All legal cargo to the colonies must be registered here in Seville. We count it, tax it and record it.",
+      "The Council of the Indies advises the king and writes the laws for lands he will never see."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    20,
+    9
+   ],
+   "key": "c12_casa",
+   "name": "A Lawyer's House",
+   "room": "home",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c12_notary",
+     "name": "Lawyer",
+     "lines": [
+      "Our officials are often trained in law at university. Spain rules its empire with a great deal of paper.",
+      "In 1681 the laws for the colonies were gathered into one great collection."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    33,
+    10
+   ],
+   "key": "c12_hall",
+   "name": "The Council Hall",
+   "room": "hall",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c12_judge",
+     "name": "Royal Judge",
+     "lines": [
+      "In 1550 the king paused new conquests so scholars could argue whether they were just.",
+      "Sepulveda said some peoples were born to serve. Las Casas answered that the Indians are our brothers."
+     ]
+    }
+   ]
+  }
+ ],
+ "brazil": [
+  {
+   "at": [
+    28,
+    7
+   ],
+   "key": "c12_church_gold",
+   "name": "The Church of Gold",
+   "room": "temple",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c12_miner",
+     "name": "Church Builder",
+     "lines": [
+      "Gold strikes after 1695 drew a rush inland. Towns grew fast and built churches that shine like this.",
+      "Much of the digging was done by enslaved Africans. Their suffering paid for a great deal of this."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    37,
+    7
+   ],
+   "key": "c12_casa",
+   "name": "A Planter's House",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c12_planter",
+     "name": "Planter",
+     "lines": [
+      "Brazil was the first great plantation colony. For much of the 1600s it led the world in sugar.",
+      "Lisbon rules us closely. We have no university and no printing press. Books and degrees come from Portugal."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    29,
+    16
+   ],
+   "key": "c12_church_coast",
+   "name": "The Coast Chapel",
+   "room": "temple",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c12_jesuit",
+     "name": "Jesuit Father",
+     "lines": [
+      "Jesuits gathered Indians into mission villages. We taught them, and settlers often wanted their labor.",
+      "Pombal, the king's minister, expelled our order from Brazil in 1759 to strengthen royal control."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    9,
+    20
+   ],
+   "key": "c12_mill",
+   "name": "The Sugar Mill",
+   "room": "workshop",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c12_millworker",
+     "name": "Mill Worker",
+     "lines": [
+      "Cane must be crushed soon after cutting, so the mill stands right beside the fields.",
+      "Enslaved people do the hardest work here, day and night, by the fires and the rollers. Many die young."
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -132,7 +132,7 @@ export function enterArea(S, id) {
   const c = area.c18;
   Object.assign(st, { id, c, people: [], decor: [], stations: [], marks: [], carryImg: null, game: null });
   if (st.fx) st.fx.forEach(o => o.destroy());
-  Object.assign(st, { fx: [], drops: [], cloudy: [], flash: null, flashT: rand(3, 9) });
+  Object.assign(st, { fx: [], drops: [], flash: null, flashT: rand(3, 9) });
   if (!c) { setHud(S, ''); return; }
   const f = flags(S);
 
@@ -218,8 +218,8 @@ function smoke(S, x, y) {
   }
 }
 
-// Screen-wide layers: light, monsoon rain or blown dust, drifting cloud shadow
-// and palm fronds hanging in front.
+// Screen-wide layers: light, monsoon rain or blown dust and palm fronds hanging
+// in front. Cloud shadows come from the shared world, so they stay on the land.
 const SKY = {
   batavia: { tint: 0xffb46a, a: 0.07, n: 22 }, plassey: { tint: 0x14283c, a: 0.2, n: 55 },
   calcutta: { tint: 0x2a5a70, a: 0.13, n: 40 }, delhi: { tint: 0xff6a2a, a: 0.11, n: 22, dust: 0xffb46a },
@@ -228,7 +228,6 @@ const SKY = {
 function weather(S, id) {
   const st = S.c18, k = SKY[id] || SKY.batavia, keep = o => { st.fx.push(o); return o; };
   keep(S.add.rectangle(0, 0, W, H, k.tint, k.a).setOrigin(0).setDepth(61));
-  for (let i = 0; i < 2; i++) st.cloudy.push(keep(S.add.ellipse(i * 320, 80 + i * 110, 190, 90, 0x0a1420, 0.13).setDepth(61)));
   for (let i = 0; i < k.n; i++) {
     const o = keep(!k.dust ? S.add.rectangle(rand(0, W), rand(16, H), 1, 7, 0xbfe0ea, 0.45).setAngle(16)
       : S.add.rectangle(rand(0, W), rand(16, H), 2, id === 'honolulu' ? 2 : 1, k.dust, 0.75));
@@ -246,7 +245,6 @@ function weather(S, id) {
 
 function animate(S, dt) {
   const st = S.c18, s = Math.min(dt, 50) / 1000;
-  st.cloudy.forEach((c, i) => { c.x += (9 + i * 5) * s; if (c.x > W + 100) c.x = -100; });
   for (const d of st.drops) {
     d.o.x += d.vx * s; d.o.y += d.vy * s;
     if (d.o.y > H - 8 || d.o.y < 14) { d.o.y = d.vy > 100 ? 16 : rand(16, H - 8); d.o.x = rand(0, W + 40); }
@@ -294,7 +292,7 @@ export function update(S, time, dt) {
   if (st.game && S.overlay !== st.game.root) st.game = null;   // closed some other way
   if (st.game) return;
   const f = flags(S);
-  if (st.carryImg && f.c18_carrying) st.carryImg.setPosition(Math.round(S.px), Math.round(S.py - 30 + Math.sin(time / 200)));
+  if (st.carryImg && f.c18_carrying) st.carryImg.setPosition(S.snap(S.px), S.snap(S.py - 30 + Math.sin(time / 200)));
   goalArrow(S, time);
   if (S.busy()) return;
   if (st.stations.length && f.c18_carrying) stations(S);

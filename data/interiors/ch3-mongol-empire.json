@@ -1,0 +1,31 @@
+{
+ "silk": [
+  {
+   "at": [
+    57,
+    23
+   ],
+   "key": "door tile",
+   "name": "The Post Station House",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "merchant3",
+     "name": "Caravan Trader",
+     "lines": [
+      "Mongol rule lets goods and ideas cross Eurasia faster than before. Printing and gunpowder are moving west with them.",
+      "The Mongols were fierce in conquest, then tolerant in rule. Buddhists, Muslims and Christians can all share this room."
+     ]
+    },
+    {
+     "sprite": "herder",
+     "name": "Station Keeper",
+     "lines": [
+      "Our khans took on advisors from the peoples they beat. Persians and Chinese know how to run cities. Herders learn fast."
+     ]
+    }
+   ]
+  }
+ ]
+}

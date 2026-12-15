@@ -30,7 +30,7 @@ function open(scene, title, sub) {
   root.add(scene.add.rectangle(24, 18, W - 48, H - 36, 0x140f1c).setOrigin(0).setStrokeStyle(2, 0xe8b84a));
   root.add(scene.add.rectangle(26, 20, W - 52, 2, 0x3a2a1e).setOrigin(0));
   root.add(txt(scene, W / 2, 30, title, { title: true, size: 8, ox: 0.5, oy: 0.5, color: '#ffd75e' }));
-  const subText = txt(scene, W / 2, 46, sub || '', { ox: 0.5, oy: 0.5, color: '#c9b8ff', wrap: W - 80, align: 'center' });
+  const subText = txt(scene, W / 2, 38, sub || '', { ox: 0.5, oy: 0, color: '#c9b8ff', wrap: W - 80, align: 'center' });
   root.add(subText);
   scene.mini = root;
   const keys = [];
@@ -203,7 +203,7 @@ const STEPS = [
 export function migration(scene, done) {
   const g = open(scene, 'THE GREAT MIGRATION', 'Trace the route your ancestors took. Map 1.1 in your chapter shows it.');
   g.done = done;
-  const sc = 0.8, mx = 80, my = 58, mw = 400 * sc, mh = 150 * sc;
+  const sc = 0.7, mx = 100, my = 72, mw = 400 * sc, mh = 150 * sc;
   const X = x => mx + x * sc, Y = y => my + y * sc;
   g.add(scene.add.rectangle(mx, my, mw, mh, 0x1f3a52).setOrigin(0).setStrokeStyle(1, 0x3a5a7a));
   // a soft lighter shelf around each land blob, then the land, then a lit top: cheap depth

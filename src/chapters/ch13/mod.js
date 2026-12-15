@@ -181,7 +181,7 @@ export function update(S, time, dt) {
     n.img.setY(Math.round(n.y + bob)); n.glow.setPosition(n.x, n.y - 14 + bob).setVisible(n.img.visible).setAlpha(0.35 + 0.15 * Math.sin(time / 300));
   }
 
-  if (st.msgImg && f.msg_carry) st.msgImg.setPosition(Math.round(S.px), Math.round(S.py - 32 + Math.sin(time / 200)));
+  if (st.msgImg && f.msg_carry) st.msgImg.setPosition(S.snap(S.px), S.snap(S.py - 32 + Math.sin(time / 200)));
   if (st.guards.length) guards(S, time, dt);
 
   // the trail the chiefs follow

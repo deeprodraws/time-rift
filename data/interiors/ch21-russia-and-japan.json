@@ -1,0 +1,597 @@
+{
+ "crimea": [
+  {
+   "at": [
+    20,
+    7
+   ],
+   "key": "c21_hqtent_sn",
+   "name": "The Headquarters Tent",
+   "room": "hall",
+   "style": "cloth",
+   "people": [
+    {
+     "sprite": "c21_official",
+     "name": "War Office Clerk",
+     "lines": [
+      "Russia prided itself on being a great military power. This war shows how far industry has moved ahead.",
+      "A new tsar, Alexander the Second, must now weigh reforms that his father would not."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    6,
+    7
+   ],
+   "key": "c21_tent_sn",
+   "name": "The Doctor's Tent",
+   "room": "home",
+   "style": "cloth",
+   "people": [
+    {
+     "sprite": "c21_adoctor",
+     "name": "Orderly",
+     "lines": [
+      "Britain and France can ship food and medicine by steam. Our wagons crawl through the mud.",
+      "Disease strikes men here as hard as the guns. It is a grim business."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    11,
+    7
+   ],
+   "key": "c21_tent_sn",
+   "name": "The Conscripts' Tent",
+   "room": "guard",
+   "style": "cloth",
+   "people": [
+    {
+     "sprite": "c21_conscript",
+     "name": "Peasant Recruit",
+     "lines": [
+      "Serfs are taken as soldiers for many long years. Our families may never see us again."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    33,
+    7
+   ],
+   "key": "c21_tent_sn",
+   "name": "The Gunners' Tent",
+   "room": "guard",
+   "style": "cloth",
+   "people": [
+    {
+     "sprite": "c21_soldier",
+     "name": "Infantry Soldier",
+     "lines": [
+      "Our rifles load slowly and do not reach as far as theirs. Courage cannot close that gap."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    38,
+    7
+   ],
+   "key": "c21_tent_sn",
+   "name": "The Supply Tent",
+   "room": "store",
+   "style": "cloth",
+   "people": [
+    {
+     "sprite": "c21_quarter",
+     "name": "Supply Clerk",
+     "lines": [
+      "Russia has few railways here in the south. Getting shells to the front takes weeks."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    15,
+    8
+   ],
+   "key": "c21_izba_sn",
+   "name": "A Snowbound Cottage",
+   "room": "home",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c21_woman",
+     "name": "Village Woman",
+     "lines": [
+      "Our men are at the war and our work for the landlord goes on just the same."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    30,
+    8
+   ],
+   "key": "c21_izba_sn",
+   "name": "A Cottage Field Kitchen",
+   "room": "shop",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c21_elder",
+     "name": "Old Peasant",
+     "lines": [
+      "They say the tsar fights to protect Christians in the Ottoman lands. I only know it costs bread."
+     ]
+    }
+   ]
+  }
+ ],
+ "village": [
+  {
+   "at": [
+    6,
+    8
+   ],
+   "key": "c21_izba_sn",
+   "name": "A Peasant's Izba",
+   "room": "home",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c21_woman",
+     "name": "Peasant Wife",
+     "lines": [
+      "We are free now, but we may not simply leave. The village holds us until our payments are made."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    32,
+    9
+   ],
+   "key": "c21_manor_sn",
+   "name": "The Manor House",
+   "room": "hall",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c21_noble",
+     "name": "Nobleman",
+     "lines": [
+      "Alexander wants industry, but not to topple the nobles. Land payments keep us afloat."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    19,
+    9
+   ],
+   "key": "c21_zemstvo_sn",
+   "name": "The Zemstvo Office",
+   "room": "hall",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c21_teacher",
+     "name": "Zemstvo Teacher",
+     "lines": [
+      "The reforms gave us new law codes and fewer harsh punishments. Schools are spreading too.",
+      "Students go out to teach the peasants about change. Many villagers just stare at them."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    13,
+    9
+   ],
+   "key": "c21_izba_sn",
+   "name": "A Kulak's Izba",
+   "room": "home",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c21_kulak",
+     "name": "Well-off Peasant",
+     "lines": [
+      "Some of us buy more land and hire neighbors. People call us kulaks.",
+      "The poorer families resent it. A village is not one happy family."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    5,
+    22
+   ],
+   "key": "c21_izba_sn",
+   "name": "A Craft Izba",
+   "room": "workshop",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c21_farmer",
+     "name": "Winter Craftsman",
+     "lines": [
+      "Famine still comes when harvests fail. Old tools and tiny plots will do that."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    33,
+    22
+   ],
+   "key": "c21_izba_sn",
+   "name": "A Restless Family's Izba",
+   "room": "home",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c21_angry",
+     "name": "Angry Peasant",
+     "lines": [
+      "We want more land and an end to these payments. In some years manor houses burn."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    14,
+    23
+   ],
+   "key": "c21_izba_sn",
+   "name": "A Grandmother's Izba",
+   "room": "home",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c21_elder",
+     "name": "Old Man",
+     "lines": [
+      "My father could be bought and sold with the estate. In 1861 that ended at last."
+     ]
+    }
+   ]
+  }
+ ],
+ "petersburg": [
+  {
+   "at": [
+    9,
+    9
+   ],
+   "key": "c21_factory_sn",
+   "name": "The Factory",
+   "room": "workshop",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c21_striker",
+     "name": "Factory Woman",
+     "lines": [
+      "Fines for being late, searches at the gate and long hours. Women here are paid least of all.",
+      "Unions and strikes are against the law. We strike anyway."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    19,
+    9
+   ],
+   "key": "c21_tenement_sn",
+   "name": "A Workers' Tenement",
+   "room": "home",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c21_heaver",
+     "name": "Metal Worker",
+     "lines": [
+      "Count Witte pushed railways and heavy industry, much of it with money from abroad.",
+      "By 1900 Russia is near the top in steel, yet still mostly a land of peasants."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    24,
+    9
+   ],
+   "key": "c21_tenement_sn",
+   "name": "A Student's Room",
+   "room": "home",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c21_student",
+     "name": "Radical Student",
+     "lines": [
+      "Thinking people here call themselves the intelligentsia. Some want votes, others no state at all.",
+      "Anarchists killed Alexander the Second in 1881. The crackdown after was fierce."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    33,
+    9
+   ],
+   "key": "c21_duma_sn",
+   "name": "The Duma Hall",
+   "room": "hall",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c21_deputy",
+     "name": "Duma Deputy",
+     "lines": [
+      "After the revolt of 1905 the tsar granted this assembly. Then he took back much of its power."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    36,
+    21
+   ],
+   "key": "c21_station_sn",
+   "name": "The Railway Station",
+   "room": "hall",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c21_engineer",
+     "name": "Railway Engineer",
+     "lines": [
+      "The Trans-Siberian line ties Europe to the Pacific. It draws Russia deeper into China and Korea."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    14,
+    21
+   ],
+   "key": "c21_tenement_sn",
+   "name": "A Marxist's Room",
+   "room": "home",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c21_lawclerk",
+     "name": "Young Organizer",
+     "lines": [
+      "Some Russians study Marx. Lenin wants a small, disciplined party to lead the workers.",
+      "His followers are called Bolsheviks, meaning the majority, though they are few."
+     ]
+    }
+   ]
+  }
+ ],
+ "edo": [
+  {
+   "at": [
+    7,
+    8
+   ],
+   "key": "c21_townhouse",
+   "name": "A Scholar's House",
+   "room": "school",
+   "style": "japan",
+   "people": [
+    {
+     "sprite": "c21_national",
+     "name": "National Studies Scholar",
+     "lines": [
+      "We honor the emperor and Shinto, Japan's own traditions, above ideas borrowed from China."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    36,
+    8
+   ],
+   "key": "c21_townhouse",
+   "name": "A Samurai's House",
+   "room": "home",
+   "style": "japan",
+   "people": [
+    {
+     "sprite": "c21_samurai",
+     "name": "Retainer",
+     "lines": [
+      "The shogun rules and the emperor reigns in name. Lords keep their own domains under watch.",
+      "Many samurai are in debt. The long peace left warriors with little to do."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    14,
+    8
+   ],
+   "key": "c21_townhouse",
+   "name": "A Rice Merchant's House",
+   "room": "shop",
+   "style": "japan",
+   "people": [
+    {
+     "sprite": "c21_merchant",
+     "name": "Rice Dealer",
+     "lines": [
+      "Trade has grown inside Japan, even while we shut out foreigners. Some merchant houses are very rich."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    20,
+    9
+   ],
+   "key": "c21_office",
+   "name": "The Magistrate's Office",
+   "room": "hall",
+   "style": "japan",
+   "people": [
+    {
+     "sprite": "c21_official",
+     "name": "Shogunate Official",
+     "lines": [
+      "American warships came in 1853. We could not match them, so we had to open our ports.",
+      "Foreigners living here answer to their own officials, not to our law. That stings."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    8,
+    12
+   ],
+   "key": "c21_school",
+   "name": "A Domain School",
+   "room": "school",
+   "style": "japan",
+   "people": [
+    {
+     "sprite": "c21_dutchsch",
+     "name": "Dutch Studies Scholar",
+     "lines": [
+      "We study Western medicine and science through Dutch books. It gives Japan a window.",
+      "Schools teach reading and Confucian ideas. About four men in ten can read."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    33,
+    12
+   ],
+   "key": "c21_townhouse",
+   "name": "A Townsman's House",
+   "room": "home",
+   "style": "japan",
+   "people": [
+    {
+     "sprite": "c21_boatman",
+     "name": "Ferryman",
+     "lines": [
+      "The daimyo dislike these foreigners. Some young samurai say we must learn from them to resist them."
+     ]
+    }
+   ]
+  }
+ ],
+ "tokyo": [
+  {
+   "at": [
+    8,
+    9
+   ],
+   "key": "c21_ministry",
+   "name": "The Ministry",
+   "room": "hall",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c21_minister",
+     "name": "Government Official",
+     "lines": [
+      "In the 1870s we ended the samurai class and its stipends. It was a true social revolution.",
+      "We sent officials to Europe and America to study what works, then adapted it."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    22,
+    9
+   ],
+   "key": "c21_diet",
+   "name": "The Diet",
+   "room": "hall",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c21_dietman",
+     "name": "Diet Member",
+     "lines": [
+      "The constitution of 1889 created this parliament. Only men with enough property may vote.",
+      "We may pass laws and budgets, but the emperor's ministers do not answer to us."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    36,
+    9
+   ],
+   "key": "c21_townhouse",
+   "name": "A Westernized Townhouse",
+   "room": "home",
+   "style": "japan",
+   "people": [
+    {
+     "sprite": "c21_jteacher",
+     "name": "Schoolteacher",
+     "lines": [
+      "Schooling is now for all children. We teach science, and also loyalty to the emperor.",
+      "Many people take up Western haircuts and calendars, yet keep Japanese values at heart."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    9,
+    19
+   ],
+   "key": "c21_mill",
+   "name": "The Silk Mill",
+   "room": "workshop",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c21_silkgirl",
+     "name": "Silk Reeler",
+     "lines": [
+      "Most of us are young women from farm families. Silk earns money to buy machines and fuel abroad.",
+      "Hours are long and pay is small. Japan's rise has a price."
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -231,7 +231,7 @@ export function update(S, time, dt) {
   for (const t of st.tears) t.setTexture(Math.floor(time / 220) % 2 ? 'c8_tear2' : 'c8_tear');
 
   const f = flags(S);
-  if (st.carryImg && f.carrying) st.carryImg.setPosition(Math.round(S.px), Math.round(S.py - 30 + Math.sin(time / 200)));
+  if (st.carryImg && f.carrying) st.carryImg.setPosition(S.snap(S.px), S.snap(S.py - 30 + Math.sin(time / 200)));
   for (const m of st.marks) {      // landings still to visit glow; the storehouse glows once the canoe is full
     const on = m.store ? (f.mantles || 0) >= 3 && !f.tribute_done : !f[m.key];
     m.img.setVisible(on);
@@ -240,7 +240,7 @@ export function update(S, time, dt) {
   if (st.canoeImg) {
     // y sits just above the paddler's feet so the canoe sorts under them,
     // while its origin puts the hull a few pixels lower, round their legs
-    st.canoeImg.setPosition(Math.round(S.px), Math.round(S.py) - 0.5 + Math.sin(time / 300) * 0.4);
+    st.canoeImg.setPosition(S.snap(S.px), S.snap(S.py) - 0.5 + Math.sin(time / 300) * 0.4);
   }
   // the eagle and the columns appear as soon as their quest starts
   if (st.c.eagle && !st.eagle && S.ok(st.c.eagle.if) && !S.ok(st.c.eagle.done)) makeEagle(S);
@@ -262,7 +262,7 @@ function intent(S) {
   let dy = (k.DOWN.isDown || k.S.isDown ? 1 : 0) - (k.UP.isDown || k.W.isDown ? 1 : 0);
   if (!dx && !dy) {
     const p = S.input.activePointer;
-    if (p.isDown && p.worldY > 16 && p.worldY < H - 15) {
+    if (p.primaryDown && p.worldY > 16 && p.worldY < H - 15) {
       const ax = p.worldX / S.Z + S.camX - S.px, ay = p.worldY / S.Z + S.camY - (S.py - 6);
       if (Math.abs(ax) > 6 || Math.abs(ay) > 6) { if (Math.abs(ax) > Math.abs(ay)) dx = Math.sign(ax); else dy = Math.sign(ay); }
     }
@@ -648,7 +648,8 @@ function minigame(S, kind) {
     const targets = [['Households in this valley', rand(1100, 4999)], ['Bales of cloth in the storehouse', rand(1200, 6999)], ['Workers owed for the mita', rand(2100, 8999)]].map(([a, n]) => [a, Math.round(n)]);
     const names = ['1000s', '100s', '10s', '1s'], colours = [0xd6432e, 0xe8b84a, 0xf1ece0, 0x3f7ab8];
     let round = 0, wrong = 0, knots = [0, 0, 0, 0];
-    const top = 76;
+    const top = 70;
+    msg.setY(H - 62).setFontSize(12);   // below the knot buttons, not under them
     root.add(S.add.rectangle(112, top + 2, W - 220, 4, 0x000000, 0.4).setOrigin(0));
     root.add(S.add.rectangle(110, top, W - 220, 4, 0xc9a870).setOrigin(0));
     root.add(S.add.rectangle(110, top, W - 220, 1, 0xf4e2b0).setOrigin(0));
@@ -656,11 +657,11 @@ function minigame(S, kind) {
     root.add(cordGfx);
     const xs = [150, 210, 270, 330].map(v => v * (W / 480));
     names.forEach((n, i) => {
-      root.add(txt(S, xs[i], top + 112, n, { ox: 0.5, color: '#c9c0d0' }));
-      root.add(button(S, xs[i] - 26, top + 128, 24, 16, '+', () => { if (!g.over && knots[i] < 9) { knots[i]++; sfx.play('select'); draw(); } }));
-      root.add(button(S, xs[i] + 2, top + 128, 24, 16, '-', () => { if (!g.over && knots[i] > 0) { knots[i]--; sfx.play('select'); draw(); } }));
+      root.add(txt(S, xs[i], top + 105, n, { size: 12, ox: 0.5, color: '#f3ecdc' }).setStroke('#120a18', 4));
+      root.add(button(S, xs[i] - 26, top + 119, 24, 16, '+', () => { if (!g.over && knots[i] < 9) { knots[i]++; sfx.play('select'); draw(); } }));
+      root.add(button(S, xs[i] + 2, top + 119, 24, 16, '-', () => { if (!g.over && knots[i] > 0) { knots[i]--; sfx.play('select'); draw(); } }));
     });
-    root.add(button(S, W / 2 - 50, top + 152, 100, 18, 'Tie it off', () => { if (!g.over) check(); }));
+    root.add(button(S, W / 2 - 50, top + 156, 100, 17, 'Tie it off', () => { if (!g.over) check(); }));
     const draw = () => {
       cordGfx.clear();
       names.forEach((n, i) => {

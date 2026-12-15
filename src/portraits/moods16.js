@@ -1,0 +1,38 @@
+// Which face goes with which line in chapter 16, matched by how the line starts.
+// Lines not listed here are neutral.
+
+export const MOODS16 = {
+  "Vasco da Gama": {"I am Vasco da Gama. Near": "happy", "But the merchants sneer ": "worried", "Arab glass, Indian cotto": "sad", "We cannot buy what we wa": "angry"},
+  "Arab Merchant": {"Glass, carpets and tapes": "happy", "We Arabs were here long ": "angry"},
+  "Indian Weaver": {"Feel this cotton. India'": "happy", "Cotton for the world. My": "happy"},
+  "Chinese Trader": {"Paper, porcelain and sil": "happy", "Mind the porcelain. One ": "worried"},
+  "Spice Seller": {"Smell that. Pepper, cinn": "happy"},
+  "Pilot from Malindi": {"Do you know the words of": "happy"},
+  "Da Gama's Sailor": {"They laughed at our bead": "angry", "We beat Spain to the Ind": "happy"},
+  "Ivory Trader": {"I bring ivory from Afric": "happy", "The Arabs there turned h": "worried"},
+  "Portuguese Captain": {"Three crates in the fact": "happy", "Take this for your troub": "happy", "Three crates, from the d": "worried", "We have too few soldiers": "sad"},
+  "Dock Hand": {"Our ships are loaded too": "worried"},
+  "Factory Clerk": {"Most of them never do. W": "worried", "We hold nutmeg and mace,": "worried"},
+  "Dutch Captain": {"The Portuguese are tired": "angry", "Sail with me. We uproot ": "happy", "A hard trade, but it pay": "happy", "Here. A little something": "happy", "Further east is China. T": "angry"},
+  "Francis Xavier": {"I am Francis Xavier, a J": "happy", "Tens of thousands have b": "sad", "An Italian brother, di N": "happy"},
+  "Spanish Friar": {"Mindanao, in the south, ": "worried", "The people there pray th": "worried"},
+  "Junk Captain": {"Look at my junk. Thick w": "happy", "Long ago, the admiral Zh": "happy", "Silk and porcelain below": "happy"},
+  "Cinnamon Peeler": {"Now we pay them tribute ": "sad"},
+  "English Trader": {"We English fought for th": "sad"},
+  "Matteo Ricci": {"I am Matteo Ricci, a Jes": "happy", "Three clocks, ticking ag": "happy", "We hope to win the emper": "happy", "Some officials hate us. ": "worried"},
+  "Palace Eunuch": {"Clocks for the foreigner": "worried", "You already have them. G": "angry", "The palace women wait th": "sad"},
+  "Chief Examiner": {"Silence! This is the exa": "angry", "You passed. Few do. This": "happy", "Talking during the exam ": "angry"},
+  "Exam Candidate": {"I have been in this cell": "sad", "If they catch me talking": "worried", "My brushwork has to be p": "worried"},
+  "Hill Farmer": {"They grow on poor hillsi": "happy", "More food, more children": "happy"},
+  "Silver Merchant": {"Everyone wants our silk,": "happy", "Ask me about the empire.": "happy", "I bought land with my pr": "happy"},
+  "Storyteller": {"Gather round! The tale o": "happy", "From 1405 to 1433 he led": "happy", "And then? The emperors s": "sad", "Now no ship may have too": "worried", "I also tell The Water Ma": "happy"},
+  "Scholar-Gentry Official": {"I passed the exams, so m": "happy", "Hongwu, our first Ming e": "angry"},
+  "Shogun's Magistrate": {"You know how Japan was u": "happy", "Western books are banned": "angry"},
+  "Dutch Merchant": {"Welcome to Deshima, our ": "worried", "Our orders say to go arm": "sad"},
+  "Old Samurai": {"I am old. I saw three gr": "happy", "Well done. Tell the magi": "happy"},
+  "Gunsmith": {"In 1543 a Portuguese shi": "happy", "Lord Nobunaga used them ": "happy", "Ask me how things came t": "happy"},
+  "Daimyo's Retainer": {"My lord must live half o": "worried", "It costs a fortune. That": "angry", "Peace at last, after so ": "happy"},
+  "Japanese Doctor": {"I come to Deshima to lea": "happy", "In China the scholars ig": "worried"},
+  "Chinese Ship Captain": {"Mine is one of the few C": "sad", "Now the Manchus rule as ": "worried", "Japanese pirates raided ": "angry"},
+  "Lacquer Seller": {"The shogun now limits ho": "worried", "Pottery and lacquerware ": "happy"}
+};

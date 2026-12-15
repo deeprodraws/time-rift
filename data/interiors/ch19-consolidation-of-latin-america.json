@@ -1,0 +1,693 @@
+{
+ "hidalgo": [
+  {
+   "at": [
+    22,
+    13
+   ],
+   "key": "c19_church",
+   "name": "The Parish Church",
+   "room": "temple",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c19_priest",
+     "name": "Church Sexton",
+     "lines": [
+      "The clergy are split. A few humble priests back the rising, while most high churchmen oppose it."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    8,
+    13
+   ],
+   "key": "c19_h0",
+   "name": "A Creole Family House",
+   "room": "home",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c19_creole",
+     "name": "Creole Mother",
+     "lines": [
+      "Spain keeps the highest posts for those born in Europe. My sons were born here and are passed over.",
+      "We read about liberty and rights. We also remember how much we have to lose."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    14,
+    13
+   ],
+   "key": "c19_h1",
+   "name": "A Weaver's House",
+   "room": "workshop",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c19_townswoman",
+     "name": "Village Weaver",
+     "lines": [
+      "Father Hidalgo asks Indians and mestizos to rise. We have carried the heaviest burdens here.",
+      "Early on the rising wins victories. It also frightens many owners of land."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    30,
+    13
+   ],
+   "key": "c19_h2",
+   "name": "The Tax Office",
+   "room": "hall",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c19_official",
+     "name": "Tax Clerk",
+     "lines": [
+      "The kings of the last century tightened control and raised taxes. People have not forgiven it."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    36,
+    13
+   ],
+   "key": "c19_h3",
+   "name": "A Student's Lodging",
+   "room": "home",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c19_student",
+     "name": "Young Reader",
+     "lines": [
+      "Enlightenment books travel here even when officials frown. Ideas do not stop at customs.",
+      "We see what the North Americans and the French did. We wonder what we might do."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    35,
+    24
+   ],
+   "key": "c19_h0",
+   "name": "A Mestizo Family's House",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c19_farmer",
+     "name": "Mestizo Father",
+     "lines": [
+      "The old system ranks people by ancestry. We mixed folk are many, and we are held down."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    9,
+    25
+   ],
+   "key": "c19_h2",
+   "name": "A Sailor's Family House",
+   "room": "home",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c19_sailor",
+     "name": "Home From Sea",
+     "lines": [
+      "Spain has been tied up in European wars. Ships came late or not at all, and we traded as we could.",
+      "Britain wants to sell here. That makes it no enemy of our independence."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    29,
+    28
+   ],
+   "key": "c19_h1",
+   "name": "A Cautious Man's House",
+   "room": "home",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c19_lawyer",
+     "name": "Cautious Lawyer",
+     "lines": [
+      "Iturbide, a Creole officer, will join the rebels in 1821 and then crown himself emperor.",
+      "Mexico starts life as a monarchy. That is far less than what Hidalgo hoped for."
+     ]
+    }
+   ]
+  }
+ ],
+ "andes": [
+  {
+   "at": [
+    6,
+    20
+   ],
+   "key": "c19_tent",
+   "name": "The Officers' Tent",
+   "room": "guard",
+   "style": "cloth",
+   "people": [
+    {
+     "sprite": "c19_quarter",
+     "name": "Staff Officer",
+     "lines": [
+      "Peru's upper class is wary of us. They fear that war could set the poor in motion.",
+      "Spain still holds Peru strongly. We must win there or no new nation nearby is safe."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    13,
+    20
+   ],
+   "key": "c19_tent",
+   "name": "The Scouts' Tent",
+   "room": "home",
+   "style": "cloth",
+   "people": [
+    {
+     "sprite": "c19_scout",
+     "name": "Mountain Scout",
+     "lines": [
+      "In the north Bolivar has welcomed help from Haiti and promised to free the enslaved."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    39,
+    20
+   ],
+   "key": "c19_tent",
+   "name": "The Supply Tent",
+   "room": "store",
+   "style": "cloth",
+   "people": [
+    {
+     "sprite": "c19_chilean",
+     "name": "Chilean Volunteer",
+     "lines": [
+      "Soldiers come from many places and ranks. Some are enslaved men promised freedom for serving.",
+      "Winning the war is one job. Feeding a new country afterward will be another."
+     ]
+    }
+   ]
+  }
+ ],
+ "mexico": [
+  {
+   "at": [
+    10,
+    10
+   ],
+   "key": "c19_palace",
+   "name": "The National Palace",
+   "room": "hall",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c19_lawyer",
+     "name": "Liberal Minister",
+     "lines": [
+      "La Reforma ended special courts for the church and army, and church lands were put up for sale.",
+      "Conservatives fought back to defend the church. Liberals and conservatives see society very differently."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    6,
+    19
+   ],
+   "key": "c19_h1",
+   "name": "A Conservative's House",
+   "room": "home",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c19_courtier",
+     "name": "Conservative Lady",
+     "lines": [
+      "To us society is like a body, each part with its place. Liberals would cut it into lone individuals.",
+      "Some of us welcomed a European prince. We thought a crown would bring order."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    13,
+    19
+   ],
+   "key": "c19_h2",
+   "name": "A Veteran's House",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c19_veteran",
+     "name": "Old Veteran",
+     "lines": [
+      "I have seen generals seize power again and again. Strong men with their own followers are caudillos.",
+      "Santa Anna led us more than once. We lost a great stretch of the north to the United States."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    30,
+    19
+   ],
+   "key": "c19_h0",
+   "name": "A Village Family House",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c19_peasant",
+     "name": "Village Woman",
+     "lines": [
+      "New laws break up land held in common by villages. Big owners are quick to buy.",
+      "On paper the old castes are gone. In daily life color and birth still count."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    39,
+    19
+   ],
+   "key": "c19_h3",
+   "name": "A School for Teachers",
+   "room": "school",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c19_teacher",
+     "name": "Young Woman Teacher",
+     "lines": [
+      "More primary schools need teachers, and many are women. Training schools open a door for us.",
+      "Once women can study, some begin to ask for legal rights as well."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    32,
+    25
+   ],
+   "key": "c19_chapel",
+   "name": "The Town Chapel",
+   "room": "temple",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c19_priest",
+     "name": "Chaplain",
+     "lines": [
+      "The new nations quarrel over the church. Should it stay the only faith? Who should run the schools?"
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    15,
+    27
+   ],
+   "key": "c19_h3",
+   "name": "A Merchant's House",
+   "room": "shop",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c19_reader",
+     "name": "Shopkeeper",
+     "lines": [
+      "Juarez fell from office once when French troops came over unpaid debts. He did not give up.",
+      "After him General Diaz will rule for decades. There is order and growth, but little freedom."
+     ]
+    }
+   ]
+  }
+ ],
+ "buenosaires": [
+  {
+   "at": [
+    22,
+    7
+   ],
+   "key": "c19_customs",
+   "name": "The Customs House",
+   "room": "hall",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c19_portmaster",
+     "name": "Customs Officer",
+     "lines": [
+      "The duties collected here are a great prize. The port city and the provinces fight over them.",
+      "Argentina sends wool, hides, beef and later wheat to Europe, and buys factory goods back."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    8,
+    7
+   ],
+   "key": "c19_townhouse",
+   "name": "A Fine Townhouse",
+   "room": "home",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c19_porteno",
+     "name": "Porteno Lady",
+     "lines": [
+      "Sarmiento wants schools, railways and immigrants. He calls that civilization.",
+      "He also scorned the gauchos as barbarous. Not everyone agrees with his picture of them."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    36,
+    7
+   ],
+   "key": "c19_cafe",
+   "name": "The Cafe",
+   "room": "shop",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c19_writer",
+     "name": "Young Writer",
+     "lines": [
+      "Our poets turn to the gaucho for subjects, even as his open range is disappearing.",
+      "Many thinkers like positivism. Study society with science, they say, and progress will follow."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    5,
+    12
+   ],
+   "key": "c19_b0",
+   "name": "A Gaucho's Town Lodging",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c19_gaucho",
+     "name": "Old Gaucho",
+     "lines": [
+      "Rosas ruled from 1829 to 1852. He had the gauchos behind him and crushed those who opposed him."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    11,
+    12
+   ],
+   "key": "c19_b1",
+   "name": "An Immigrant Family's Rooms",
+   "room": "home",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c19_immigrant",
+     "name": "Italian Mother",
+     "lines": [
+      "Ships bring Europeans by the thousand, many from Italy and Spain. The city doubles and doubles.",
+      "We came for work and land. Much of the best land is already held by a few."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    33,
+    12
+   ],
+   "key": "c19_b2",
+   "name": "A British Agent's Office",
+   "room": "shop",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c19_british",
+     "name": "British Merchant",
+     "lines": [
+      "Britain rules the seas, so its recognition protected the new nations. It also opened markets for us.",
+      "In 1823 the United States warned Europe against new colonies here. Our navy gave that weight."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    39,
+    12
+   ],
+   "key": "c19_b0",
+   "name": "A Workshop",
+   "room": "workshop",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c19_worker",
+     "name": "Hatmaker",
+     "lines": [
+      "Cheap foreign goods pour in and local craftsmen suffer. Some ask the government to protect us.",
+      "A country that sells only a few raw products suffers badly when world prices drop."
+     ]
+    }
+   ]
+  }
+ ],
+ "rio": [
+  {
+   "at": [
+    5,
+    16
+   ],
+   "key": "c19_a0",
+   "name": "A Planter Agent's House",
+   "room": "home",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c19_planter",
+     "name": "Coffee Broker",
+     "lines": [
+      "By 1880 coffee made up about sixty percent of Brazil's exports. It spread inland from Rio."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    11,
+    16
+   ],
+   "key": "c19_a1",
+   "name": "A Free Family's House",
+   "room": "home",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c19_brazilian",
+     "name": "Free Black Woman",
+     "lines": [
+      "Some buy their freedom or are freed, but old stigmas of color and slavery still block the way."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    17,
+    16
+   ],
+   "key": "c19_a2",
+   "name": "An Abolitionist's House",
+   "room": "home",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c19_abolitionist",
+     "name": "Abolitionist",
+     "lines": [
+      "British pressure helped end the slave ship trade by 1850. Slavery itself went on for decades.",
+      "Brazil ended it in 1888, last of all in the Americas. Freed people got little help afterward."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    23,
+    16
+   ],
+   "key": "c19_a0",
+   "name": "A Journalist's House",
+   "room": "home",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c19_reporter",
+     "name": "Journalist",
+     "lines": [
+      "In the dry backlands a preacher gathered thousands at Canudos. The army destroyed the town.",
+      "Euclides da Cunha wrote of it. He made city readers look at a Brazil they had ignored."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    35,
+    16
+   ],
+   "key": "c19_a1",
+   "name": "A Novelist's House",
+   "room": "home",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c19_writer",
+     "name": "Literary Critic",
+     "lines": [
+      "Machado de Assis writes sharply about how our society behaves. He is a writer of mixed ancestry.",
+      "In the streets, folk music and dance thrive, whatever the elite copy from Paris."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    40,
+    16
+   ],
+   "key": "c19_a2",
+   "name": "A Dock Family's House",
+   "room": "home",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c19_railworker",
+     "name": "Railway Laborer",
+     "lines": [
+      "Railways mostly run from the farms to the ports, to get exports out.",
+      "Clearing land for coffee strips forests and wears out the soil."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    10,
+    24
+   ],
+   "key": "c19_ipalace",
+   "name": "The Imperial Palace",
+   "room": "hall",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c19_courtier",
+     "name": "Palace Courtier",
+     "lines": [
+      "Brazil became independent in 1822 with a prince of Portugal as emperor, and without a long war.",
+      "The monarchy fell in 1889, soon after abolition cost it the support of many planters."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    38,
+    29
+   ],
+   "key": "c19_fazenda",
+   "name": "A Coffee Fazenda",
+   "room": "workshop",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c19_worker",
+     "name": "Fazenda Worker",
+     "lines": [
+      "Coffee brought more enslaved people here. About a quarter of Brazil was enslaved at mid century.",
+      "The work is long and harsh. People still resist, in small ways and large."
+     ]
+    }
+   ]
+  }
+ ],
+ "panama": [
+  {
+   "at": [
+    9,
+    8
+   ],
+   "key": "c19_office",
+   "name": "The Canal Office",
+   "room": "hall",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c19_engineer",
+     "name": "Canal Engineer",
+     "lines": [
+      "The United States backed Panama's break from Colombia, then got rights to dig. It opened in 1914."
+     ]
+    },
+    {
+     "sprite": "c19_colombian",
+     "name": "Colombian Clerk",
+     "lines": [
+      "In 1898 the United States beat Spain and took Puerto Rico. Many here now watch it warily.",
+      "The Uruguayan writer Rodo warned us not to trade our spirit for Yankee materialism."
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -237,7 +237,7 @@ export function update(S, time, dt) {
   if (st.game) { st.game.tick(dt); return; }
 
   const f = flags(S);
-  if (st.carryImg && f.carrying) st.carryImg.setPosition(Math.round(S.px), Math.round(S.py - 30 + Math.sin(time / 200)));
+  if (st.carryImg && f.carrying) st.carryImg.setPosition(S.snap(S.px), S.snap(S.py - 30 + Math.sin(time / 200)));
   if (st.dropMark) st.dropMark.setAlpha(f.carrying ? 0.75 + 0.25 * Math.sin(time / 160) : 0.5);
   if (st.sheep.length) sheep(S, time, dt);
   if (st.c.dark) darkness(S, time, dt);
@@ -407,7 +407,7 @@ function minigame(S, kind) {
   root.add(button(S, W - 120, H - 46, 72, 18, 'Stop', () => { if (!g.over) finish(false); }));
   // the painted backdrop goes in just above the panel's own plain rectangle
   root.addAt(S.add.image(42, 26, panelArt(S, kind)).setOrigin(0), 2);
-  g.msg = txt(S, W / 2, H - 66, '', { ox: 0.5, color: '#f3ecdc', wrap: 380, align: 'center' });
+  g.msg = txt(S, W / 2, H - 76, '', { ox: 0.5, color: '#f3ecdc', wrap: 380, align: 'center' });
   root.add(g.msg);
   if (kind === 'voyage') voyageGame(S, g);
   else if (kind === 'exchange') exchangeGame(S, g);
@@ -555,16 +555,16 @@ function exchangeGame(S, g) {
   // two ships at the sides
   const zone = (x, label, col) => {
     root.add(S.add.rectangle(x, 60, 150, 130, col, 0.18).setOrigin(0).setStrokeStyle(1, col));
-    root.add(txt(S, x + 75, 66, label, { ox: 0.5, size: 10, color: '#f3ecdc', wrap: 140, align: 'center' }));
+    root.add(txt(S, x + 75, 188, label, { ox: 0.5, oy: 1, size: 12, color: '#f3ecdc', wrap: 140, align: 'center' }));
   };
   zone(48, '< LEFT\nShip to the Americas', 0x3fbf6a);
   zone(W - 198, 'RIGHT >\nShip to Europe, Africa and Asia', 0x3f86b5);
-  const card = S.add.container(W / 2, 70); root.add(card);
+  const card = S.add.container(W / 2, 92); root.add(card);
   const box = S.add.rectangle(0, 0, 112, 54, 0x2a2030).setStrokeStyle(1, 0xe8b84a); card.add(box);
   const icon = S.add.image(0, -8, 'c10_i_corn').setScale(1.4); card.add(icon);
   const name = txt(S, 0, 10, '', { ox: 0.5, size: 10, color: '#ffd75e' }); card.add(name);
-  const score = txt(S, W / 2, 200, '', { ox: 0.5, color: '#f3ecdc' }); root.add(score);
-  let i = -1, right = 0, wrong = 0, y = 70, busy = 0, fall = 11;   // about 9 s per crate, time to read it
+  const score = txt(S, W / 2, 43, '', { ox: 0.5, color: '#f3ecdc' }).setStroke('#120a18', 3); root.add(score);
+  let i = -1, right = 0, wrong = 0, y = 92, busy = 0, fall = 8.6;   // about 9 s per crate, time to read it
   const show = () => score.setText(`Right ${right}    Wrong ${wrong}    (need 7 of 9)`);
   const next = () => {
     i++;
@@ -576,7 +576,7 @@ function exchangeGame(S, g) {
       return;
     }
     const c = cards[i];
-    y = 70; card.setPosition(W / 2, y).setAlpha(1);
+    y = 92; card.setPosition(W / 2, y).setAlpha(1);
     icon.setTexture('c10_i_' + c.k); name.setText(c.name);
     box.setStrokeStyle(1, c.sick ? 0xb06bd8 : 0xe8b84a);
     g.msg.setText(c.sick ? 'No one loads this one...' : 'LEFT or RIGHT (or tap a side). Where does it go?');

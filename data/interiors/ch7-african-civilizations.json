@@ -1,0 +1,596 @@
+{
+ "timbuktu": [
+  {
+   "at": [
+    22,
+    10
+   ],
+   "key": "c7_sankore",
+   "name": "The Sankore Mosque",
+   "room": "temple",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c7_jurist",
+     "name": "Mosque Teacher",
+     "lines": [
+      "Islam teaches that all believers belong to one community. In daily life, rank and wealth still set people apart."
+     ]
+    },
+    {
+     "sprite": "c7_student",
+     "name": "Young Scholar",
+     "lines": [
+      "Far to the east, Christians in Ethiopia have carved churches into solid rock under King Lalibela. Africa holds many faiths."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    5,
+    6
+   ],
+   "key": "c7_clayhouse",
+   "name": "A Cloth Weaver's House",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c7_townswoman",
+     "name": "Cotton Spinner",
+     "lines": [
+      "Ghana grew strong before Mali, trading forest gold for Saharan salt. Our merchants walk paths that are very old."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    10,
+    4
+   ],
+   "key": "c7_clayhouse2",
+   "name": "A Scholar's House",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c7_librarian",
+     "name": "Copyist",
+     "lines": [
+      "Arabic lets a scholar here write to Cairo or Fez and be understood. Faith and law tie us to a much wider world."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    37,
+    7
+   ],
+   "key": "c7_clayhouse",
+   "name": "A Family's Clay House",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c7_mother",
+     "name": "Grandmother",
+     "lines": [
+      "We pray as Muslims, but we have not forgotten our ancestors. Many in Mali never took up Islam at all."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    5,
+    23
+   ],
+   "key": "c7_clayhouse2",
+   "name": "A Caravan Porter's House",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c7_porter",
+     "name": "Porter",
+     "lines": [
+      "Mali sits in the Sahel, the grassland at the edge of the Sahara. Goods change hands here between desert and forest.",
+      "Open country is rich for trade, but hard to defend. A state here needs a strong army."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    11,
+    23
+   ],
+   "key": "c7_clayhouse",
+   "name": "A Trader's House",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c7_marketwoman",
+     "name": "Trader's Wife",
+     "lines": [
+      "Travelers say the roads of Mali are safe and crime is punished hard. That is why merchants keep coming."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    21,
+    24
+   ],
+   "key": "c7_clayhouse",
+   "name": "A Court Official's House",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c7_chamberlain",
+     "name": "Court Official",
+     "lines": [
+      "Islam strengthens older ideas of sacred kingship. To many of our people the mansa is far more than a man."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    26,
+    22
+   ],
+   "key": "c7_clayhouse2",
+   "name": "A Freed Servant's House",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c7_worker",
+     "name": "Freed Man",
+     "lines": [
+      "I was taken from my home and enslaved. Slaves here serve in houses, fields and armies. I will not forget it, though I am free now.",
+      "The trade across the Sahara has carried off great numbers of people over many centuries."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    34,
+    23
+   ],
+   "key": "c7_pavilion",
+   "name": "The Mansa's Pavilion",
+   "room": "hall",
+   "style": "cloth",
+   "people": [
+    {
+     "sprite": "c7_guard",
+     "name": "Pavilion Guard",
+     "lines": [
+      "Sundiata is remembered as the founder. Tales say he shared out the world of Mali, giving each clan its place and duties."
+     ]
+    }
+   ]
+  }
+ ],
+ "village": [
+  {
+   "at": [
+    25,
+    5
+   ],
+   "key": "c7_granary",
+   "name": "The Millet Granary",
+   "room": "store",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c7_farmer",
+     "name": "Grain Keeper",
+     "lines": [
+      "Our soils are thin and sandy, and we rarely use a plow. We watch the sky and hoe when the rains come."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    29,
+    5
+   ],
+   "key": "c7_granary",
+   "name": "The Sorghum Granary",
+   "room": "store",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c7_mother",
+     "name": "Young Mother",
+     "lines": [
+      "What we grow feeds more than our family. Caravans and towns need grain too, so a good harvest matters far away."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    33,
+    6
+   ],
+   "key": "c7_granary",
+   "name": "The Seed Granary",
+   "room": "store",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c7_elder",
+     "name": "Seed Keeper",
+     "lines": [
+      "Bantu speakers carried farming and iron across much of Africa. So peoples far apart use words that are cousins."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    25,
+    18
+   ],
+   "key": "c7_hut",
+   "name": "A Family Hut",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c7_villager",
+     "name": "Kinsman",
+     "lines": [
+      "Lineage comes first. Family ties decide where we farm and who speaks for us, even under a great empire."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    30,
+    18
+   ],
+   "key": "c7_hut",
+   "name": "A Diviner's Hut",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c7_medium",
+     "name": "Diviner",
+     "lines": [
+      "Many peoples believe in one creator who acts through spirits and ancestors. I help read what they want."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    34,
+    16
+   ],
+   "key": "c7_hut",
+   "name": "A Weaver's Hut",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c7_townswoman",
+     "name": "Basket Weaver",
+     "lines": [
+      "Not every people has a king. Some govern themselves through families and age groups who grew up side by side."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    27,
+    23
+   ],
+   "key": "c7_hut",
+   "name": "A Hunter's Hut",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c7_hunter",
+     "name": "Old Hunter",
+     "lines": [
+      "In the forest lands, secret societies of men and of women guard custom. They can even check the power of a chief."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    33,
+    23
+   ],
+   "key": "c7_hut",
+   "name": "A Young Family's Hut",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c7_townswoman",
+     "name": "Young Woman",
+     "lines": [
+      "A trader told me of Yoruba towns to the south, where artists shape heads of kings so real they seem to breathe."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    18,
+    22
+   ],
+   "key": "c7_forge",
+   "name": "The Blacksmith's Forge",
+   "room": "workshop",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c7_smith",
+     "name": "Smith's Apprentice",
+     "lines": [
+      "Iron tools clear fields and iron weapons win wars. Many Africans see smiths as people with a special power."
+     ]
+    }
+   ]
+  }
+ ],
+ "kilwa": [
+  {
+   "at": [
+    10,
+    7
+   ],
+   "key": "c7_coralmosque",
+   "name": "The Great Coral Mosque",
+   "room": "temple",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c7_imam",
+     "name": "Mosque Keeper",
+     "lines": [
+      "Merchants married local women here, and their children grew up Muslim and Swahili. Faith spread through families."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    29,
+    7
+   ],
+   "key": "c7_palace",
+   "name": "The Sultan's Palace",
+   "room": "hall",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c7_swahili",
+     "name": "Palace Steward",
+     "lines": [
+      "Kilwa is one of many trading towns. Malindi, Pate and Zanzibar have their own rulers, and they compete with us."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    5,
+    13
+   ],
+   "key": "c7_coralhouse",
+   "name": "A Merchant's Coral House",
+   "room": "home",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c7_swahili2",
+     "name": "Ivory Merchant",
+     "lines": [
+      "Sailors use the monsoon winds to cross the Indian Ocean. A shared faith helps a buyer in India trust my word."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    20,
+    13
+   ],
+   "key": "c7_coralhouse",
+   "name": "A Shipowner's Coral House",
+   "room": "home",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c7_swmother",
+     "name": "Lady of the House",
+     "lines": [
+      "Porcelain set into our walls shows what we trade. Our cloth and dishes travel a very long way to reach us."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    35,
+    14
+   ],
+   "key": "c7_mudhut",
+   "name": "A Boat Builder's Hut",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c7_porter2",
+     "name": "Boat Builder",
+     "lines": [
+      "Beyond the coast, Islam has made little headway. Inland peoples trade with us and keep their own beliefs."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    31,
+    15
+   ],
+   "key": "c7_mudhut",
+   "name": "A Fishing Family's Hut",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c7_fisher",
+     "name": "Net Mender",
+     "lines": [
+      "We speak a Bantu tongue at home. Arabic words came with the traders, but the roots of Swahili are African."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    13,
+    15
+   ],
+   "key": "c7_mudhut",
+   "name": "A Dock Worker's Hut",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c7_worker",
+     "name": "Dock Worker",
+     "lines": [
+      "Gold, iron and ivory leave from our beach. So do enslaved people, torn from their homes inland. It is a grave wrong."
+     ]
+    }
+   ]
+  }
+ ],
+ "zimbabwe": [
+  {
+   "at": [
+    24,
+    15
+   ],
+   "key": "c7_enclosure",
+   "name": "The Great Enclosure",
+   "room": "hall",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c7_shona",
+     "name": "Keeper of the Court",
+     "lines": [
+      "Zimbabwe means a stone house for a chief or king. About two hundred such places have been found. Ours is the greatest."
+     ]
+    },
+    {
+     "sprite": "c7_mason",
+     "name": "Wall Builder",
+     "lines": [
+      "Stone building began here by about the eleventh century. Our finest work came in the centuries after."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    6,
+    20
+   ],
+   "key": "c7_hut",
+   "name": "A Herder's Hut",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c7_herder",
+     "name": "Herder's Wife",
+     "lines": [
+      "So many cattle graze these hills that the soil wears out. A great town can use up the land that feeds it."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    12,
+    26
+   ],
+   "key": "c7_hut",
+   "name": "A Gold Washer's Hut",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c7_villager",
+     "name": "Gold Washer",
+     "lines": [
+      "Gold from the inland fields goes down to the coast at Sofala. Whoever holds the fields holds real power."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    33,
+    22
+   ],
+   "key": "c7_hut",
+   "name": "A Potter's Hut",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c7_mother",
+     "name": "Potter",
+     "lines": [
+      "Far north and west, in the Kongo kingdom, people use sea shells as money. Every land has its own measure of wealth."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    35,
+    18
+   ],
+   "key": "c7_hut",
+   "name": "A Trader's Lodging",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c7_trader",
+     "name": "Traveling Trader",
+     "lines": [
+      "In Benin, near the western forests, a mighty king is honored in bronze and ivory. Its artists are famous."
+     ]
+    }
+   ]
+  }
+ ]
+}

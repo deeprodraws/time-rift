@@ -1,0 +1,481 @@
+{
+ "mocha": [
+  {
+   "at": [
+    24,
+    9
+   ],
+   "key": "b5_yhouse",
+   "name": "A Sailor's House",
+   "room": "home",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "b5_peasant2",
+     "name": "Sailor's Wife",
+     "lines": [
+      "My husband sails with the seasonal winds. When they turn he comes home, and not one day sooner.",
+      "Islam grew up as a faith of towns and traders. Muhammad himself had led caravans."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    28,
+    9
+   ],
+   "key": "b5_yhouse",
+   "name": "A Spice Merchant's House",
+   "room": "home",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "b5_merchant",
+     "name": "Spice Merchant",
+     "lines": [
+      "A trader from Cairo or Calicut can strike a deal here. Shared law and shared faith help strangers trust each other."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    17,
+    22
+   ],
+   "key": "b5_yhouse",
+   "name": "A Dock Porter's House",
+   "room": "home",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "b5_porter",
+     "name": "Porter",
+     "lines": [
+      "Sufi travelers stop at our door. Their kindness and simple lives have won more hearts than any army."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    24,
+    22
+   ],
+   "key": "b5_mosque",
+   "name": "The Port Mosque",
+   "room": "temple",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "b5_ulama",
+     "name": "Prayer Leader",
+     "lines": [
+      "Muslims pray, give to the poor, fast in Ramadan and, if they can, make the pilgrimage to Mecca.",
+      "All believers stand equal before God, whether they own the ship or load it."
+     ]
+    }
+   ]
+  }
+ ],
+ "baghdad": [
+  {
+   "at": [
+    34,
+    9
+   ],
+   "key": "b5_house3",
+   "name": "A Court Family's House",
+   "room": "home",
+   "style": "persian",
+   "people": [
+    {
+     "sprite": "b5_lady",
+     "name": "Daughter of the House",
+     "lines": [
+      "Elite women are kept to the inner rooms, yet some steer great events. A clever mother can push her son toward the throne."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    40,
+    9
+   ],
+   "key": "b5_house1",
+   "name": "A Carpenter's House",
+   "room": "home",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "b5_peasant2",
+     "name": "Carpenter's Wife",
+     "lines": [
+      "My grandmother remembers when one caliph ruled from Spain to Central Asia. Spain was the first to slip away."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    6,
+    11
+   ],
+   "key": "b5_mosque",
+   "name": "A Neighborhood Mosque",
+   "room": "temple",
+   "style": "persian",
+   "people": [
+    {
+     "sprite": "b5_ulama",
+     "name": "Law Scholar",
+     "lines": [
+      "Sunni and Shi'a disagree over who should have led the community. Both pray to the one God and honor the Qur'an."
+     ]
+    },
+    {
+     "sprite": "b5_jewish",
+     "name": "Jewish Neighbor",
+     "lines": [
+      "Jews and Christians are people of the book. We keep our own worship here, though we pay a special tax."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    11,
+    22
+   ],
+   "key": "b5_shop",
+   "name": "A Cloth Shop",
+   "room": "shop",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "b5_trader",
+     "name": "Cloth Seller",
+     "lines": [
+      "Even while the caliph grew weak, business kept growing. Cotton, sugar and gems still move through my hands."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    40,
+    22
+   ],
+   "key": "b5_house4",
+   "name": "A Merchant's Courtyard House",
+   "room": "home",
+   "style": "persian",
+   "people": [
+    {
+     "sprite": "b5_merchant",
+     "name": "Old Merchant",
+     "lines": [
+      "The Seljuks are Sunni Turks. They beat the Byzantines badly, and Turkish herders began settling in Anatolia."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    35,
+    23
+   ],
+   "key": "b5_house2",
+   "name": "A Scribe's House",
+   "room": "home",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "b5_hinduclerk",
+     "name": "Clerk from India",
+     "lines": [
+      "Here in Baghdad, Persian is the tongue of courtiers and poets. Arabic remains the language of law, faith and science."
+     ]
+    }
+   ]
+  }
+ ],
+ "scholars": [
+  {
+   "at": [
+    11,
+    10
+   ],
+   "key": "b5_house3",
+   "name": "A Physician's Home",
+   "room": "home",
+   "style": "persian",
+   "people": [
+    {
+     "sprite": "b5_doctor",
+     "name": "Young Physician",
+     "lines": [
+      "Before I could treat anyone, I studied a set course and passed an exam. Cairo has some of the finest hospitals anywhere."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    27,
+    10
+   ],
+   "key": "b5_mosque_d",
+   "name": "The Scholars' Mosque",
+   "room": "temple",
+   "style": "persian",
+   "people": [
+    {
+     "sprite": "b5_ulama",
+     "name": "Teacher of Law",
+     "lines": [
+      "Some of us fear that Greek reason will crowd out revelation. Others say God gave us minds to use."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    35,
+    10
+   ],
+   "key": "b5_house1",
+   "name": "A Translator's House",
+   "room": "home",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "b5_jewish",
+     "name": "Translator",
+     "lines": [
+      "Greek, Persian and Indian learning all reached these shelves. Muslim and Jewish scholars then added discoveries of their own."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    39,
+    10
+   ],
+   "key": "b5_house2",
+   "name": "A Chemist's Workshop",
+   "room": "workshop",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "b5_peasant2",
+     "name": "Chemist's Helper",
+     "lines": [
+      "My master sorts every substance as animal, vegetable or mineral. He trusts a careful test more than an old claim."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    27,
+    21
+   ],
+   "key": "b5_shop",
+   "name": "A Bookseller's Shop",
+   "room": "shop",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "b5_trader",
+     "name": "Bookseller",
+     "lines": [
+      "Persian rugs and tiles are famous, but look at this writing. A skilled scribe makes each page a work of art.",
+      "The poet Sa'di can turn a small memory, like a child losing his father's hand, into a lesson about God."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    37,
+    22
+   ],
+   "key": "b5_house4",
+   "name": "A Student's Lodging",
+   "room": "home",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "b5_pilgrim",
+     "name": "Traveling Student",
+     "lines": [
+      "Through Spain and Sicily, Europeans are recovering Greek works, translated and improved in Muslim lands."
+     ]
+    }
+   ]
+  }
+ ],
+ "delhi": [
+  {
+   "at": [
+    30,
+    20
+   ],
+   "key": "b5_redhouse2",
+   "name": "A Turkic Soldier's House",
+   "room": "home",
+   "style": "mughal",
+   "people": [
+    {
+     "sprite": "b5_sultsoldier",
+     "name": "Turkic Horseman",
+     "lines": [
+      "Our rulers came from Central Asia by way of Afghanistan. Delhi, in the middle of the north, is now our home."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    13,
+    21
+   ],
+   "key": "b5_redhouse",
+   "name": "A Family of Converts",
+   "room": "home",
+   "style": "mughal",
+   "people": [
+    {
+     "sprite": "b5_peasant",
+     "name": "Newly Muslim Weaver",
+     "lines": [
+      "My whole community joined Islam together. Alone, a convert would be shunned by his old caste.",
+      "Few were forced. Far from Delhi, Sufi holy men did more than any sultan to spread the faith."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    5,
+    23
+   ],
+   "key": "b5_mosque_d",
+   "name": "The Friday Mosque",
+   "room": "temple",
+   "style": "mughal",
+   "people": [
+    {
+     "sprite": "b5_ulama",
+     "name": "Imam",
+     "lines": [
+      "Our scholars urge Muslims to keep their ways distinct, so the faith is not slowly absorbed into the customs around us."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    17,
+    23
+   ],
+   "key": "b5_tomb",
+   "name": "A Sufi Saint's Shrine",
+   "room": "temple",
+   "style": "mughal",
+   "people": [
+    {
+     "sprite": "b5_dsufi",
+     "name": "Shrine Keeper",
+     "lines": [
+      "Sufi lodges often hold a mosque and a school. Around them, villages learn, share food and settle quarrels."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    37,
+    23
+   ],
+   "key": "b5_temple",
+   "name": "A Hindu Temple",
+   "room": "temple",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "b5_brahman",
+     "name": "Temple Priest",
+     "lines": [
+      "Devotion to Shiva and Vishnu draws crowds. Krishna, the cowherd form of Vishnu, is especially loved.",
+      "Many rulers before this were absorbed into our ways. These newcomers keep their own, and we have had to respond."
+     ]
+    }
+   ]
+  }
+ ],
+ "sea": [
+  {
+   "at": [
+    16,
+    6
+   ],
+   "key": "b5_stilt2",
+   "name": "A Market Woman's Stilt House",
+   "room": "home",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "b5_peasant2",
+     "name": "Market Woman",
+     "lines": [
+      "Women run much of the small trade here. In parts of Sumatra, land still passes down through the mother's line."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    23,
+    7
+   ],
+   "key": "b5_mosque_d",
+   "name": "The Coastal Mosque",
+   "room": "temple",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "b5_ssufi",
+     "name": "Sufi Teacher",
+     "lines": [
+      "Islam took root first in small ports on northern Sumatra, then followed the trade to Malacca and Java.",
+      "We let people keep many old customs. A faith that listens is easier to welcome."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    44,
+    11
+   ],
+   "key": "b5_stilt",
+   "name": "A Sailor's Stilt House",
+   "room": "home",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "b5_sailor",
+     "name": "Island Sailor",
+     "lines": [
+      "Our ports sit between China and India. Cargo moves from one ship to another here, and ideas move with it."
+     ]
+    }
+   ]
+  }
+ ]
+}

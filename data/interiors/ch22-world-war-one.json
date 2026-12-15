@@ -1,0 +1,747 @@
+{
+ "sarajevo": [
+  {
+   "at": [
+    28,
+    4
+   ],
+   "key": "c22_w_stone_5x3_1",
+   "name": "A Clockmaker's House",
+   "room": "workshop",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c22_clerk",
+     "name": "Clockmaker",
+     "lines": [
+      "Germany became one nation in 1871 and grew fast. That upset the old balance among the powers."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    2,
+    5
+   ],
+   "key": "c22_w_stone_6x2_1",
+   "name": "A Reading Society",
+   "room": "school",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c22_student",
+     "name": "Young Student",
+     "lines": [
+      "Many South Slavs here are ruled by Austria and look toward Serbia. Nationalism runs hot.",
+      "The Ottomans are losing their Balkan lands, and the powers quarrel over what comes next."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    9,
+    5
+   ],
+   "key": "c22_w_stone_4x4_0",
+   "name": "A Bakery",
+   "room": "shop",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c22_baker",
+     "name": "Baker",
+     "lines": [
+      "Generals drew up war plans years ahead, with train timetables. Once started, they are hard to stop."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    35,
+    5
+   ],
+   "key": "c22_w_stone_3x2_1",
+   "name": "A Sailor's Family House",
+   "room": "home",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c22_worker",
+     "name": "Shipyard Hand",
+     "lines": [
+      "Britain and Germany race to build huge battleships. Each new launch frightens the other side."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    21,
+    8
+   ],
+   "key": "c22_hall",
+   "name": "The Town Hall",
+   "room": "hall",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c22_diplomat",
+     "name": "City Official",
+     "lines": [
+      "Italy signed with Germany and Austria, but dislikes Austrian rule over Italians. Do not count on it.",
+      "Russia sees itself as protector of the Slavs. Harm Serbia and Russia will move."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    2,
+    10
+   ],
+   "key": "c22_w_stone_4x2_0",
+   "name": "A Printer's House",
+   "room": "workshop",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c22_editor",
+     "name": "Typesetter",
+     "lines": [
+      "Newspapers now reach millions and many love a fight. Leaders feel the crowd at their backs."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    9,
+    10
+   ],
+   "key": "c22_w_stone_4x2_1",
+   "name": "A Coffee House",
+   "room": "shop",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c22_merchant",
+     "name": "Coffee Seller",
+     "lines": [
+      "Europe fought few big wars for a century. People picture war as short and glorious."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    29,
+    10
+   ],
+   "key": "c22_w_stone_6x2_0",
+   "name": "A Lodging House",
+   "room": "home",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c22_peasant",
+     "name": "Country Visitor",
+     "lines": [
+      "Our village knows little of alliances. It will learn fast when the sons are called up."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    26,
+    25
+   ],
+   "key": "c22_house",
+   "name": "A Family House",
+   "room": "home",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c22_hamida",
+     "name": "Bosnian Mother",
+     "lines": [
+      "Bosnia is a province of the Austrian Empire. Many of my neighbors have never accepted that."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    33,
+    25
+   ],
+   "key": "c22_house2",
+   "name": "A Veteran's House",
+   "room": "home",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c22_sergeant",
+     "name": "Old Sergeant",
+     "lines": [
+      "Machine guns and heavy artillery make attack far deadlier. Few officers have grasped it."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    8,
+    26
+   ],
+   "key": "c22_station",
+   "name": "The Railway Station",
+   "room": "hall",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c22_german",
+     "name": "German Traveler",
+     "lines": [
+      "Germany fears being caught between France and Russia. Its plan is to beat France first."
+     ]
+    }
+   ]
+  }
+ ],
+ "front": [
+  {
+   "at": [
+    21,
+    16
+   ],
+   "key": "c22_dugout",
+   "name": "The Dugout",
+   "room": "guard",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c22_canadian",
+     "name": "Canadian Soldier",
+     "lines": [
+      "The front barely moves. Thousands fall to gain a strip of mud that is soon lost again.",
+      "At home they still speak of glory. It is hard to talk to them when we get leave."
+     ]
+    },
+    {
+     "sprite": "c22_nurse",
+     "name": "Field Nurse",
+     "lines": [
+      "Shellfire causes terrible wounds, and sickness spreads in the trenches. We do what we can."
+     ]
+    }
+   ]
+  }
+ ],
+ "home": [
+  {
+   "at": [
+    20,
+    7
+   ],
+   "key": "c22_factory",
+   "name": "The Munitions Factory",
+   "room": "workshop",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c22_union",
+     "name": "Shop Steward",
+     "lines": [
+      "The government now runs railways and directs industry. It rations food and settles labor quarrels.",
+      "Newspapers are censored and posters urge us on. Bad news is kept small."
+     ]
+    }
+   ]
+  }
+ ],
+ "paris": [
+  {
+   "at": [
+    21,
+    7
+   ],
+   "key": "c22_palace",
+   "name": "The Peace Conference Palace",
+   "room": "hall",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c22_envoy",
+     "name": "Junior Delegate",
+     "lines": [
+      "Germany is made to take the blame and pay heavy reparations. France insisted.",
+      "Austria-Hungary is broken up and Poland reborn. Russia's new rulers were not even invited."
+     ]
+    },
+    {
+     "sprite": "c22_china",
+     "name": "Chinese Delegate",
+     "lines": [
+      "China joined the winning side, yet German holdings there go to Japan. Students at home are furious."
+     ]
+    }
+   ]
+  }
+ ],
+ "bombay": [
+  {
+   "at": [
+    10,
+    5
+   ],
+   "key": "c22_w_stucco_5x3_2",
+   "name": "A Clerk's Townhouse",
+   "room": "home",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c22_elite",
+     "name": "Indian Clerk",
+     "lines": [
+      "The Indian National Congress began in 1885 as a meeting ground for educated Indians.",
+      "Its early members asked for a fair share in government, not yet for full independence."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    32,
+    5
+   ],
+   "key": "c22_w_stucco_6x3_0",
+   "name": "A Barrister's House",
+   "room": "home",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c22_lawyer",
+     "name": "Young Barrister",
+     "lines": [
+      "In 1919 reforms gave Indians more say in the provinces. The same year brought harsh new limits.",
+      "The Rowlatt Act curbed rights such as a free press. It turned hope into anger."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    24,
+    7
+   ],
+   "key": "c22_bombay",
+   "name": "A Bombay Trading House",
+   "room": "shop",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c22_merchant",
+     "name": "Indian Merchant",
+     "lines": [
+      "War orders gave Indian industry a lift, while shortages and high prices hurt the poor."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    34,
+    13
+   ],
+   "key": "c22_w_stucco_4x3_1",
+   "name": "A Soldier's Family Rooms",
+   "room": "home",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c22_peasant",
+     "name": "Soldier's Wife",
+     "lines": [
+      "Great numbers of Indian soldiers served Britain in the war. We were promised much in return."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    10,
+    14
+   ],
+   "key": "c22_w_stucco_4x3_2",
+   "name": "A Spinning Room",
+   "room": "workshop",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c22_spinner",
+     "name": "Spinner",
+     "lines": [
+      "Gandhi asks us to resist without violence. He calls it satyagraha, or truth force.",
+      "His simple life speaks to villagers as well as to people with Western schooling."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    10,
+    23
+   ],
+   "key": "c22_w_stucco_4x3_2",
+   "name": "A Farming Family's House",
+   "room": "home",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c22_peasant",
+     "name": "Village Migrant",
+     "lines": [
+      "Land was turned to cotton and jute for Britain. Grain ran short and famines struck."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    33,
+    23
+   ],
+   "key": "c22_w_stucco_5x3_1",
+   "name": "A Poetry Reading Room",
+   "room": "school",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c22_tagore",
+     "name": "Admirer of Tagore",
+     "lines": [
+      "Tagore asks whether a West that slaughters its own sons can still claim to teach us civilization."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    21,
+    24
+   ],
+   "key": "c22_w_stucco_6x3_2",
+   "name": "A Study Circle's House",
+   "room": "hall",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c22_tilakfan",
+     "name": "Admirer of Tilak",
+     "lines": [
+      "Tilak turned Hindu festivals into mass rallies and demanded full independence with no delay.",
+      "That stirred many, but it also left many Muslims uneasy."
+     ]
+    }
+   ]
+  }
+ ],
+ "cairo": [
+  {
+   "at": [
+    19,
+    4
+   ],
+   "key": "c22_w_mud_3x3_1",
+   "name": "A Scholar's House",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c22_journalist",
+     "name": "Schoolmaster",
+     "lines": [
+      "Britain has held Egypt since 1882. The canal is what it guards most closely."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    34,
+    7
+   ],
+   "key": "c22_govhouse",
+   "name": "The Government House",
+   "room": "hall",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c22_lawyer",
+     "name": "Egyptian Clerk",
+     "lines": [
+      "In the war Britain declared a protectorate and ruled with a heavier hand.",
+      "Egyptians asked to plead their case at Paris. They were refused, and the country rose."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    4,
+    7
+   ],
+   "key": "c22_mudhouse",
+   "name": "A Village-Style House",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c22_fellah",
+     "name": "Fellah Farmer",
+     "lines": [
+      "In 1906 British officers hunting pigeons at Dinshawai set off a clash. Villagers were hanged.",
+      "That harsh punishment turned many Egyptians to the nationalists."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    19,
+    10
+   ],
+   "key": "c22_w_mud_4x3_1",
+   "name": "A Laundress's House",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c22_hamida",
+     "name": "Working Woman",
+     "lines": [
+      "War brought factory jobs, but food prices climbed far faster than our wages.",
+      "In 1919 poor women marched as well as rich ones. Some did not come home."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    25,
+    10
+   ],
+   "key": "c22_w_mud_4x2_2",
+   "name": "A Teacher's House",
+   "room": "school",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c22_elite",
+     "name": "Woman Teacher",
+     "lines": [
+      "Veiled women of good families marched openly in 1919. Many here were astonished."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    31,
+    11
+   ],
+   "key": "c22_w_mud_3x2_0",
+   "name": "A Cotton Store",
+   "room": "store",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c22_merchant",
+     "name": "Cotton Trader",
+     "lines": [
+      "The war made a boom in cotton for uniforms and bandages. A few did very well from it."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    37,
+    11
+   ],
+   "key": "c22_w_mud_4x3_2",
+   "name": "A Donkey Driver's House",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c22_african",
+     "name": "Returned Laborer",
+     "lines": [
+      "The British took men and animals from the villages for the war. Families had to manage without."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    21,
+    19
+   ],
+   "key": "c22_w_mud_5x2_1",
+   "name": "A Soup Kitchen House",
+   "room": "shop",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c22_baker",
+     "name": "Bread Seller",
+     "lines": [
+      "Hunger made the towns restless. When bread costs too much, politics comes to every door."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    38,
+    19
+   ],
+   "key": "c22_w_mud_3x3_2",
+   "name": "A Lodger's House",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c22_dubois",
+     "name": "Pan-African Visitor",
+     "lines": [
+      "Africans fought and labored in this war. Some of us now meet to claim rights for Black peoples.",
+      "West African soldiers saw Europeans kill each other. The myth of superiority was shaken."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    28,
+    20
+   ],
+   "key": "c22_w_mud_3x4_1",
+   "name": "A Refugee Family's House",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c22_armenian",
+     "name": "Armenian Refugee",
+     "lines": [
+      "In 1915 the Ottoman leaders turned on my people. As many as a million Armenians died.",
+      "Some of us reached Egypt. We remember every village and every name we can."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    3,
+    21
+   ],
+   "key": "c22_mudhouse",
+   "name": "A Mud Brick House",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c22_peasant",
+     "name": "Village Mother",
+     "lines": [
+      "Great landlords own more and more. Many families work land that is no longer theirs."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    33,
+    21
+   ],
+   "key": "c22_w_mud_3x3_2",
+   "name": "A Visitors Guesthouse",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c22_feisal",
+     "name": "Arab Visitor",
+     "lines": [
+      "Arabs rose against the Ottomans on British promises. Then Britain and France divided our lands."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    6,
+    23
+   ],
+   "key": "c22_mudhouse",
+   "name": "A Second Family House",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c22_herzlfan",
+     "name": "Zionist Traveler",
+     "lines": [
+      "Herzl called for a Jewish state. In 1917 Britain backed a Jewish homeland in Palestine.",
+      "Arabs who live there object strongly. Britain has made promises that are hard to square."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    30,
+    24
+   ],
+   "key": "c22_w_mud_5x2_0",
+   "name": "A Student Lodging",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c22_student",
+     "name": "Law Student",
+     "lines": [
+      "Saad Zaghlul leads the Wafd, the delegation party. In 1922 Britain grants a limited independence.",
+      "British troops still guard the canal. For us the work is not finished."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    25,
+    25
+   ],
+   "key": "c22_mosque",
+   "name": "The Mosque",
+   "room": "temple",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c22_zaghlul",
+     "name": "Mosque Caretaker",
+     "lines": [
+      "In 1919 the protests spread from Cairo to towns and villages all along the Nile."
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -69,6 +69,8 @@ export function playLearn(S, root, spec, onEnd) {
       E.heartIcons.push(E.add(S.add.star(hx, 70, 4, 2, 5.5, 0xff5a6a).setStrokeStyle(1, 0x5a1020)));
     }
     E.scoreText = E.t(R - 2, 64, '', 12, C.gold, { ox: 1 });
+    // a dark plate under the message, so it reads over any painted backdrop frame
+    E.feedBg = E.add(S.add.rectangle(MID, 216, 1, 1, 0x140f1c, 0.92).setOrigin(0.5, 0).setVisible(false));
     E.feed = E.t(MID, 217, '', 12, C.ink, { ox: 0.5, wrap: 388, align: 'center' });
     const quit = button(S, R - 36, 28, 40, 12, 'Quit', () => { if (!E.over) end(false, true); }, { size: 10 });
     E.add(quit);
@@ -110,6 +112,7 @@ export function playLearn(S, root, spec, onEnd) {
     let size = 12;
     E.feed.setFontSize(size).setText(s).setColor(col);
     while (E.feed.height > 27 && size > 9) E.feed.setFontSize(--size);
+    E.feedBg.setSize(E.feed.width + 10, E.feed.height + 2).setOrigin(0.5, 0).setVisible(!!s);
   };
   E.win = () => E.later(500, () => end(true));
 
@@ -162,11 +165,20 @@ function card(E, x, y, w, h, str, o = {}) {
   const S = E.S;
   const c = S.add.container(x, y);
   const box = S.add.rectangle(0, 0, w, h, o.fill ?? C.card).setStrokeStyle(1, o.edge ?? C.cardEdge);
-  const t = txt(S, 0, 0, str, { ox: 0.5, oy: 0.5, size: o.size || 12, color: o.color || C.ink, wrap: w - 6, align: 'center' });
+  const pad = o.pad || 6;   // room left free at the sides, for a corner number
+  const t = txt(S, 0, 0, str, { ox: 0.5, oy: 0.5, size: o.size || 12, color: o.color || C.ink, wrap: w - pad, align: 'center' });
   let size = o.size || 12;
-  while ((t.height > h - 2 || t.width > w - 4) && size > 9) t.setFontSize(--size);
+  while ((t.height > h - 2 || t.width > w - pad + 2) && size > 9) t.setFontSize(--size);
   c.add([box, t]);
   c.box = box; c.label = t;
+  // Change the card's shape and set the words again to suit it. Never scale a
+  // card by different amounts across and down: that squashes the letters.
+  c.fit = (nw, nh) => {
+    box.setSize(nw, nh);
+    let s = o.size || 12;
+    t.setWordWrapWidth(nw - pad).setFontSize(s);
+    while ((t.height > nh - 2 || t.width > nw - pad + 2) && s > 9) t.setFontSize(--s);
+  };
   E.add(c);
   return c;
 }
@@ -278,6 +290,8 @@ const GAMES = {
     }
     const nameT = txt(S, 0, scene ? -30 : -20, spec.rider || 'You', { ox: 0.5, oy: 0.5, size: 10, color: C.gold });
     rider.add(nameT);
+    // the name only introduces the rider, so cards are not left passing over it
+    S.tweens.add({ targets: nameT, alpha: 0, delay: 2500, duration: 600 });
     E.add(rider);
     let lane = 1, legT = 0;
     const move = l => { if (E.over) return; lane = clamp(l, 0, 2); S.tweens.add({ targets: rider, y: lanesY[lane], duration: 90 }); };
@@ -310,13 +324,15 @@ const GAMES = {
       if (spawnAt <= 0 && queue.length) {
         const it = queue.shift();
         const l = Math.floor(Math.random() * 3);
-        const c = card(E, R + 50, lanesY[l], 96, 24, it.t, { fill: 0x2a2038 });
+        const c = card(E, R - 48, lanesY[l], 96, 24, it.t, { fill: 0x2a2038 });
+        c.setAlpha(0);
         items.push({ c, l, it, done: false });
         spawnAt = 1000 + 90000 / speed * 0.9;
       }
       for (const o of items) {
         if (o.done) continue;
         o.c.x -= speed * dt / 1000;
+        o.c.setAlpha(clamp(Math.min((R - 44 - o.c.x) / 14, (o.c.x - L - 30) / 24), 0, 1));
         if (o.c.x < rx + 52 && o.c.x > rx - 10 && o.l === lane) {
           o.done = true;
           const good = o.it.cat === E.target;
@@ -327,7 +343,7 @@ const GAMES = {
             if (!E.bad(`Wrong one. ${o.it.why || ''}`)) return;
             pause = 900;
           }
-        } else if (o.c.x < L - 40) {
+        } else if (o.c.x < L + 30) {
           o.done = true; o.c.destroy();
           if (o.it.cat === E.target) { goodMissed++; if (!E.bad(`Missed: ${o.it.t}. ${o.it.why || ''}`)) return; }
         }
@@ -360,6 +376,7 @@ const GAMES = {
     const { S, spec } = E;
     const chains = shuffle(spec.chains.slice()).slice(0, spec.rounds || Math.min(2, spec.chains.length));
     let ci = -1, nextStep = 0, cards = [], slots = [], timeLeft = 0, total = 0, busy = false;
+    const SH = 46;   // slot height
     const title = E.t(MID, 72, '', 12, C.gold, { ox: 0.5, wrap: 380, align: 'center' });
     const clockBack = E.add(S.add.rectangle(L + 40, 210, R - L - 80, 3, 0x2a2440).setOrigin(0));
     const clock = E.add(S.add.rectangle(L + 40, 210, R - L - 80, 3, 0x7ad65a).setOrigin(0));
@@ -373,12 +390,13 @@ const GAMES = {
       title.setText(`${ch.title}   (${ci + 1}/${chains.length})`);
       nextStep = 0; cards = []; slots = [];
       const n = ch.steps.length;
-      // the track at the bottom: numbered empty slots joined by arrows
-      const sw = Math.min(70, (R - L - (n - 1) * 8) / n);
+      // the track at the bottom: numbered empty slots joined by arrows. The slots
+      // use all the width there is, so a placed step can still be read.
+      const sw = Math.min(100, (R - L - (n - 1) * 8) / n);
       const sx0 = MID - (n * sw + (n - 1) * 8) / 2;
       for (let k = 0; k < n; k++) {
         const x = sx0 + k * (sw + 8) + sw / 2;
-        const s = S.add.rectangle(x, 182, sw, 34, 0x1c1630).setStrokeStyle(1, 0x3a3060);
+        const s = S.add.rectangle(x, 182, sw, SH, 0x1c1630).setStrokeStyle(1, 0x3a3060);
         layer.add(s);
         layer.add(txt(S, x, 182, String(k + 1), { ox: 0.5, oy: 0.5, size: 14, color: '#3a3060' }));
         if (k < n - 1) layer.add(txt(S, x + sw / 2 + 4, 182, '>', { ox: 0.5, oy: 0.5, size: 12, color: C.dim }));
@@ -391,7 +409,7 @@ const GAMES = {
       order.forEach((s, j) => {
         const r = Math.floor(j / cols), col = j % cols;
         const x = L + col * (cw + 6) + cw / 2, y = rows === 1 ? 118 : 104 + r * 34;
-        const c = card(E, x, y, cw, 30, s.t);
+        const c = card(E, x, y, cw, 30, s.t, { pad: 16 });
         E.layer.remove(c); layer.add(c);
         c.step = s; c.home = { x, y };
         layer.add(txt(S, x - cw / 2 + 3, y - 14, String(j + 1), { size: 10, color: C.dim }));
@@ -406,7 +424,8 @@ const GAMES = {
       if (c.step.k === nextStep) {
         c.placed = true;
         const s = slots[nextStep];
-        S.tweens.add({ targets: c, x: s.x, y: 182, scaleX: s.w / c.box.width, scaleY: 34 / 30, duration: 220 });
+        c.fit(s.w, SH);
+        S.tweens.add({ targets: c, x: s.x, y: 182, duration: 220 });
         c.box.setStrokeStyle(1, C.goodN);
         nextStep++;
         E.good(s.x, 168, c.step.why || '');
@@ -453,16 +472,16 @@ const GAMES = {
       if (set.length < 2) { E.win(); return; }
       done = 0; sel = null; lefts = []; rights = [];
       const rowH = Math.min(22, 110 / set.length);
-      layer.add(txt(S, L + 80, 72, spec.left || '', { ox: 0.5, size: 12, color: C.soft }));
-      layer.add(txt(S, R - 80, 72, spec.right || '', { ox: 0.5, size: 12, color: C.soft }));
+      layer.add(txt(S, L + 80, 77, spec.left || '', { ox: 0.5, size: 12, color: C.soft }));
+      layer.add(txt(S, R - 80, 77, spec.right || '', { ox: 0.5, size: 12, color: C.soft }));
       set.forEach((p, k) => {
-        const y = 98 + k * (rowH + 2);
+        const y = 101 + k * (rowH + 2);
         const c = card(E, L + 80, y, 160, rowH, `${k + 1}. ${p.a}`);
         E.layer.remove(c); layer.add(c);
         c.pair = p; tap(c.box, () => pickL(c)); lefts.push(c);
       });
       shuffle(set.slice()).forEach((p, k) => {
-        const y = 98 + k * (rowH + 2);
+        const y = 101 + k * (rowH + 2);
         const c = card(E, R - 80, y, 160, rowH, `${'ABCDEFG'[k]}. ${p.b}`, { fill: 0x20283a, edge: 0x6fa8ff });
         E.layer.remove(c); layer.add(c);
         c.pair = p; tap(c.box, () => pickR(c)); rights.push(c);

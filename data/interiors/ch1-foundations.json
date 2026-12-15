@@ -1,0 +1,166 @@
+{
+ "village": [
+  {
+   "at": [
+    15,
+    5
+   ],
+   "key": "door tile",
+   "name": "A Farmer's House",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "ch1_elder",
+     "name": "Grandfather",
+     "lines": [
+      "My grandparents followed the herds. I have slept under this same roof all my life. Farming is why we can stay put.",
+      "Farming began around the northern Middle East, by about 9000 BCE. It spread slowly, and many peoples never took it up."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    21,
+    5
+   ],
+   "key": "door tile",
+   "name": "The Family with Many Hands",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "ch1_gatherer",
+     "name": "Mother",
+     "lines": [
+      "Farm families usually want more children than roaming bands do. Small hands can weed, herd and carry water.",
+      "Not too many, though. Every mouth needs grain, so most families try to keep their numbers in balance."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    26,
+    10
+   ],
+   "key": "door tile",
+   "name": "The Tool Shed",
+   "room": "workshop",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "ch1_toolmaker",
+     "name": "Stone Grinder",
+     "lines": [
+      "This is the New Stone Age, the Neolithic. We shape and polish stone on purpose now, not just chip off a sharp edge.",
+      "Hoes, sickles, grinding stones. A new way of getting food asks for a whole new kit."
+     ]
+    }
+   ]
+  }
+ ],
+ "city": [
+  {
+   "at": [
+    17,
+    6
+   ],
+   "key": "door tile",
+   "name": "A City House",
+   "room": "home",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "ch1_merchant",
+     "name": "Neighbor",
+     "lines": [
+      "Even in a great city, most people in this world are still farmers. Only a few can be spared to do other work.",
+      "Egypt, the Indus valley and northern China raised cities too. We are not the only civilization."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    27,
+    6
+   ],
+   "key": "door tile",
+   "name": "The Weaver's Workshop",
+   "room": "workshop",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "ch1_potter",
+     "name": "Weaver",
+     "lines": [
+      "A city has enough spare food that some of us can do one craft all day. Mine is cloth.",
+      "The wheel came into use around 4000 BCE, with bronze. Carts carry my wool in much faster now."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    31,
+    6
+   ],
+   "key": "door tile",
+   "name": "The Tax Collector's Office",
+   "room": "hall",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "ch1_overseer",
+     "name": "Tax Collector",
+     "lines": [
+      "A civilization needs a formal state. Somebody must settle disputes and defend the walls, and that takes taxes.",
+      "A small group of families holds much of the land and wealth here. Inequality grew along with the surplus."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    17,
+    15
+   ],
+   "key": "door tile",
+   "name": "The Tablet House",
+   "room": "store",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "ch1_teacher",
+     "name": "Record Keeper",
+     "lines": [
+      "Cuneiform started around 3500 BCE. Writing lets the city keep track of taxes, trades and laws.",
+      "Later, great traditions grew in China, India and the Mediterranean, each with its own books and beliefs."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    28,
+    15
+   ],
+   "key": "door tile",
+   "name": "The Traders' Storehouse",
+   "room": "store",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "ch1_merchant",
+     "name": "Caravan Keeper",
+     "lines": [
+      "Villages make most of what they need. But salt and metal often come from far away, so trade finds a way.",
+      "Coined money comes later in the story. For now we weigh grain and metal and argue about it."
+     ]
+    }
+   ]
+  }
+ ]
+}

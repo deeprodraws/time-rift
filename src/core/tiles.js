@@ -731,6 +731,12 @@ const ROOMS = {
   ottoman: { wall: '#e4dccb', wallD: '#c9bfaa', trim: '#2a6f9a', top: '#34303e', topL: '#544e62', floor: 'm', accent: '#c8262c', wood: '#6b4630' },
   persian: { wall: '#d9bb8a', wallD: '#b99866', trim: '#27a3b8', top: '#3a2f2a', topL: '#5c4c42', floor: 'f', accent: '#2f7fb8', wood: '#7a5636' },
   mughal: { wall: '#c46a4e', wallD: '#9c4a34', trim: '#f1ebe0', top: '#3a2220', topL: '#5e3a34', floor: 's', accent: '#e8b84a', wood: '#6b4630' },
+  // plainer rooms for the buildings you can walk into (src/scenes/InteriorScene.js)
+  timber: { wall: '#d8c59a', wallD: '#b7a176', trim: '#5a3a22', top: '#2e241c', topL: '#4c3c2c', floor: 'planks', accent: '#8e3a34', wood: '#6b4630' },
+  stone: { wall: '#b9b7ac', wallD: '#94928a', trim: '#4a4658', top: '#2c2a36', topL: '#474458', floor: 'm', accent: '#3a5a9a', wood: '#6b4630' },
+  earth: { wall: '#c9995f', wallD: '#a5774a', trim: '#5e3a24', top: '#38251a', topL: '#59402c', floor: ':', accent: '#c25a2c', wood: '#7a5636' },
+  brick: { wall: '#a4553e', wallD: '#83402e', trim: '#e4d8bc', top: '#2e2024', topL: '#4c363a', floor: 'planks', accent: '#2f6a5a', wood: '#5e3f28' },
+  cloth: { wall: '#d9d0b6', wallD: '#b8ac8c', trim: '#8e2e2e', top: '#3a2a26', topL: '#5c443c', floor: ':', accent: '#8e2e2e', wood: '#7a5636' },
   taj: { wall: '#f3efe6', wallD: '#d5d0c4', trim: '#c79a2e', top: '#4a4658', topL: '#6a6680', floor: 'm', accent: '#2fa66a', wood: '#8a8478' }
 };
 const IN_FLOOR = new Set(['.', ',', 'a', 'm']);

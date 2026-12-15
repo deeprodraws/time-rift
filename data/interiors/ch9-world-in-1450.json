@@ -1,0 +1,347 @@
+{
+ "genoa": [
+  {
+   "at": [
+    8,
+    7
+   ],
+   "key": "c9_workshop",
+   "name": "A Sail and Rope Workshop",
+   "room": "workshop",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c9_shipwright",
+     "name": "Sail Maker",
+     "lines": [
+      "Sailors here use the compass, learned by way of Asia. Europe borrows much, then keeps tinkering with it."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    18,
+    6
+   ],
+   "key": "c9_house",
+   "name": "A Merchant's House",
+   "room": "home",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c9_merchant",
+     "name": "Merchant",
+     "lines": [
+      "We send our nephews to live in far ports. Kin you trust can watch the business where you cannot."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    23,
+    6
+   ],
+   "key": "c9_house",
+   "name": "A Sailor's Family House",
+   "room": "home",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c9_oarsman",
+     "name": "Sailor's Cousin",
+     "lines": [
+      "The Ottoman Turks grow stronger in the east. People here fear a new Muslim advance, and look for other routes."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    40,
+    6
+   ],
+   "key": "c9_house",
+   "name": "A Scholar's House",
+   "room": "home",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c9_schoolmaster",
+     "name": "Old Tutor",
+     "lines": [
+      "Since the Mongol empires broke up, the overland road to Asia has grown dangerous. Trade is moving to the sea."
+     ]
+    },
+    {
+     "sprite": "c9_traveler",
+     "name": "Returned Traveler",
+     "lines": [
+      "Indian and Southeast Asian merchants, most of them Muslim, are busy all over the Indian Ocean. They need no help from us."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    32,
+    7
+   ],
+   "key": "c9_palazzo",
+   "name": "The Tax Palazzo",
+   "room": "hall",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c9_clerk",
+     "name": "Treasury Clerk",
+     "lines": [
+      "Europe pays for eastern luxuries with gold, and we have little of it. The drain worries every treasurer."
+     ]
+    }
+   ]
+  }
+ ],
+ "fleet": [
+  {
+   "at": [
+    22,
+    7
+   ],
+   "key": "c9_treasure",
+   "name": "The Treasure Ship's Hold",
+   "room": "store",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c9_trader",
+     "name": "Cargo Keeper",
+     "lines": [
+      "The first great fleet sailed in 1405 with 62 ships and about 28,000 men. No harbor had seen anything like it."
+     ]
+    },
+    {
+     "sprite": "c9_official",
+     "name": "Ship's Secretary",
+     "lines": [
+      "The Ming first drove the Mongols far north, then turned to the sea. Both cost the treasury dearly."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    8,
+    18
+   ],
+   "key": "c9_hut",
+   "name": "A Coast Family's House",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c9_ruler",
+     "name": "Town Merchant",
+     "lines": [
+      "Merchants from Arabia and India called here long before these huge ships. The Indian Ocean trade is old."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    13,
+    22
+   ],
+   "key": "c9_hut",
+   "name": "A Fisher's House",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c9_oarsman",
+     "name": "Fisher",
+     "lines": [
+      "Leaders nearby send tribute to the Chinese emperor. When a fleet that size calls, it seems wise."
+     ]
+    }
+   ]
+  }
+ ],
+ "plague": [
+  {
+   "at": [
+    30,
+    8
+   ],
+   "key": "c9_church",
+   "name": "The Parish Church",
+   "room": "temple",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c9_friar",
+     "name": "Parish Clerk",
+     "lines": [
+      "Between 1348 and 1375 about thirty million Europeans die, a third of us all. We pray for every one we can name."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    8,
+    19
+   ],
+   "key": "c9_school",
+   "name": "The Village School",
+   "room": "school",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c9_schoolmaster",
+     "name": "Young Scholar",
+     "lines": [
+      "Hunger came before the sickness. Too many people and poor harvests left many weak when the plague arrived."
+     ]
+    }
+   ]
+  }
+ ],
+ "florence": [
+  {
+   "at": [
+    20,
+    9
+   ],
+   "key": "c9_duomo",
+   "name": "The Cathedral of Florence",
+   "room": "temple",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c9_mason",
+     "name": "Dome Worker",
+     "lines": [
+      "Brunelleschi must raise a huge dome without the usual wooden frame to hold it. He has found a clever way."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    33,
+    7
+   ],
+   "key": "c9_bank",
+   "name": "A Banking House",
+   "room": "shop",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c9_banker",
+     "name": "Bank Clerk",
+     "lines": [
+      "Even the Church has made its peace with profit and interest. A bank can now grow without so much shame."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    7,
+    18
+   ],
+   "key": "c9_studio",
+   "name": "A Painter's Studio",
+   "room": "workshop",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c9_painter",
+     "name": "Paint Grinder",
+     "lines": [
+      "We study how to show depth, so a flat wall seems to open like a window. Giotto pointed the way."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    30,
+    17
+   ],
+   "key": "c9_palace",
+   "name": "A Patron's Palace",
+   "room": "home",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c9_venetian",
+     "name": "Art Patron",
+     "lines": [
+      "We look to ancient Greece and Rome for models. This rebirth is called the Renaissance.",
+      "Religion still matters greatly. But people and their deeds now earn a place in art for their own sake."
+     ]
+    }
+   ]
+  }
+ ],
+ "portugal": [
+  {
+   "at": [
+    28,
+    7
+   ],
+   "key": "c9_tower",
+   "name": "Prince Henry's Tower",
+   "room": "school",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c9_mapmaker",
+     "name": "Chart Student",
+     "lines": [
+      "Better maps and instruments let captains leave the coast behind. Without them, the open Atlantic is too great a risk."
+     ]
+    },
+    {
+     "sprite": "c9_navnav",
+     "name": "Pilot",
+     "lines": [
+      "Portugal took the Azores by 1439. Settlers carry crops, animals and diseases there, a first trial of colony building."
+     ]
+    }
+   ]
+  }
+ ],
+ "hawaii": [
+  {
+   "at": [
+    20,
+    14
+   ],
+   "key": "c9_hale",
+   "name": "The Chief's Great House",
+   "room": "hall",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c9_keeper",
+     "name": "Chief's Attendant",
+     "lines": [
+      "The first Polynesians reached these empty islands before the seventh century, in great canoes. They brought crops and animals."
+     ]
+    },
+    {
+     "sprite": "c9_weaver",
+     "name": "Cloth Beater",
+     "lines": [
+      "We keep our laws and stories in memory, and use no metal. Yet our people built a rich and complex life."
+     ]
+    }
+   ]
+  }
+ ]
+}

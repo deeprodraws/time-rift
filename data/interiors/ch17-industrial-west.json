@@ -1,0 +1,553 @@
+{
+ "paris": [
+  {
+   "at": [
+    32,
+    12
+   ],
+   "key": "c17_townhouse",
+   "name": "A Lawyer's Townhouse",
+   "room": "home",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c17_liberal",
+     "name": "Reforming Lawyer",
+     "lines": [
+      "Enlightenment writers got us asking why birth alone should decide who holds the best posts.",
+      "Business families have grown rich. Now they want a say in government to match their purses."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    39,
+    12
+   ],
+   "key": "c17_townhouse",
+   "name": "A Pamphlet Shop",
+   "room": "shop",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c17_pamphlet",
+     "name": "Printer",
+     "lines": [
+      "The king was short of money and the nobles would not give up their tax breaks. That opened the door.",
+      "Revolutionary leaders sold church lands and put the church under the state. It split the country."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    9,
+    13
+   ],
+   "key": "c17_bastille",
+   "name": "The Bastille",
+   "room": "guard",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c17_guard",
+     "name": "Former Jailer",
+     "lines": [
+      "The crowd wanted arms and powder. Taking this fortress showed that ordinary people could shake a throne.",
+      "King Louis the Sixteenth will later be executed. Rulers all over Europe are alarmed."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    31,
+    20
+   ],
+   "key": "c17_townhouse",
+   "name": "A Citizen's House",
+   "room": "home",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c17_artisan",
+     "name": "Cabinetmaker",
+     "lines": [
+      "Our Declaration of 1789 says French citizens are equal. My old guild rules are being swept away.",
+      "Women marched and spoke up too, yet the new rights of voting were not given to them."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    39,
+    20
+   ],
+   "key": "c17_townhouse",
+   "name": "A Soldier's Lodging",
+   "room": "guard",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c17_soldier",
+     "name": "Young Recruit",
+     "lines": [
+      "Foreign kings attacked us, so the whole nation was called to arms. Not only paid soldiers.",
+      "We fight for France itself now. That new feeling is called nationalism."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    31,
+    28
+   ],
+   "key": "c17_townhouse",
+   "name": "A Widow's House",
+   "room": "home",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c17_maker",
+     "name": "Seamstress",
+     "lines": [
+      "In the radical phase the government executed thousands it called enemies. We call it the Terror.",
+      "Robespierre fell in 1794. Calmer men took over, and then a general."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    39,
+    28
+   ],
+   "key": "c17_townhouse",
+   "name": "A Schoolmaster's House",
+   "room": "school",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c17_teacher",
+     "name": "Schoolmaster",
+     "lines": [
+      "Napoleon keeps equality under the law and careers for talent. He does not care for free speech.",
+      "His armies carried these reforms across Europe. They also stirred up others to resist France."
+     ]
+    }
+   ]
+  }
+ ],
+ "mill": [
+  {
+   "at": [
+    37,
+    12
+   ],
+   "key": "c17_rowhouse",
+   "name": "A Mill Family's Row House",
+   "room": "home",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c17_child",
+     "name": "Young Piecer",
+     "lines": [
+      "I crawl under the machines to tie broken threads. A bell tells us when to start and stop."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    11,
+    14
+   ],
+   "key": "c17_mill",
+   "name": "The Cotton Mill",
+   "room": "workshop",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c17_engineer",
+     "name": "Mill Mechanic",
+     "lines": [
+      "Cartwright made a power loom in 1785. Steam does the pushing that arms used to do.",
+      "Engines are big, so workers must come to them. That is why we build factories."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    9,
+    27
+   ],
+   "key": "c17_rowhouse",
+   "name": "A Weaver's Row House",
+   "room": "home",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c17_handweaver",
+     "name": "Old Hand Weaver",
+     "lines": [
+      "Some workers threaten to wreck the new machines that take their work. The law comes down hard.",
+      "We had our own hours once. Now the factory clock rules the day."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    20,
+    27
+   ],
+   "key": "c17_rowhouse",
+   "name": "A Miner's Row House",
+   "room": "home",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c17_coalman",
+     "name": "Coal Miner",
+     "lines": [
+      "Steam burns coal, and iron needs it too. Britain was lucky to have coal and iron close together.",
+      "Metal works grew along with the mills. One new thing calls for another."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    9,
+    32
+   ],
+   "key": "c17_rowhouse",
+   "name": "A Doctor's Row House",
+   "room": "home",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c17_doctor",
+     "name": "Town Doctor",
+     "lines": [
+      "Crowded streets with bad water breed disease. Later, better drains will save a great many lives.",
+      "Workers tried to form unions to bargain together. For years the law stood firmly against them."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    20,
+    32
+   ],
+   "key": "c17_rowhouse",
+   "name": "A Factory Woman's House",
+   "room": "home",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c17_weaver",
+     "name": "Mill Woman",
+     "lines": [
+      "Work has moved out of the home. Husbands are expected to earn, and wives to mind the house.",
+      "Many young women still work for wages before marriage, often in mills or as servants."
+     ]
+    }
+   ]
+  }
+ ],
+ "berlin": [
+  {
+   "at": [
+    22,
+    13
+   ],
+   "key": "c17_palace",
+   "name": "The Royal Palace",
+   "room": "hall",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c17_junker",
+     "name": "Court Noble",
+     "lines": [
+      "The new German empire has a parliament that all men can vote for. An upper house holds it in check.",
+      "Our ministers answer to the emperor, not to the voters. That is how we like it."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    5,
+    13
+   ],
+   "key": "c17_townhouse",
+   "name": "A Liberal's House",
+   "room": "home",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c17_student",
+     "name": "University Student",
+     "lines": [
+      "In 1848 we rose for constitutions and a united Germany. Troops and division broke the movement.",
+      "Later many liberals cheered Bismarck, because he gave us the nation we wanted."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    38,
+    13
+   ],
+   "key": "c17_townhouse",
+   "name": "A Professor's House",
+   "room": "home",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c17_naturalist",
+     "name": "Professor",
+     "lines": [
+      "Darwin argues that living things change over long ages by natural selection. Debate is fierce.",
+      "Some twist this into claims that certain peoples are superior. That is a harmful misuse of science."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    5,
+    26
+   ],
+   "key": "c17_meethall",
+   "name": "The Workers' Meeting Hall",
+   "room": "hall",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c17_organizer",
+     "name": "Union Organizer",
+     "lines": [
+      "Germany passed social insurance in the 1880s. It helps with sickness, accidents and old age.",
+      "Marx said history is a struggle of classes. Many of us now prefer to win through elections."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    38,
+    26
+   ],
+   "key": "c17_townhouse",
+   "name": "A Clerk's House",
+   "room": "home",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c17_clerk",
+     "name": "Office Clerk",
+     "lines": [
+      "Governments now hire by examination and do far more than before. Somebody must keep the files.",
+      "Schooling is now required for children. By 1900 most adults in Western Europe can read."
+     ]
+    }
+   ]
+  }
+ ],
+ "london": [
+  {
+   "at": [
+    25,
+    12
+   ],
+   "key": "c17_townhouse",
+   "name": "A Middle Class Townhouse",
+   "room": "home",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c17_salesman",
+     "name": "Shop Manager",
+     "lines": [
+      "Big department stores and bright advertisements tempt everyone to buy more than they need.",
+      "Families are having fewer children now. Raising each one well costs more."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    33,
+    12
+   ],
+   "key": "c17_townhouse",
+   "name": "A Suffragist's House",
+   "room": "home",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c17_organizer",
+     "name": "Suffragette",
+     "lines": [
+      "We want the vote for women. Polite requests got little, so since 1903 our group uses bolder action.",
+      "Women also press for property rights, professions and places at universities."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    40,
+    12
+   ],
+   "key": "c17_townhouse",
+   "name": "A Painter's House",
+   "room": "workshop",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c17_painter",
+     "name": "Painter",
+     "lines": [
+      "Cameras can copy a scene now. So artists chase light, color and feeling instead.",
+      "Romantic writers and painters before us prized emotion over cold reason."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    9,
+    13
+   ],
+   "key": "c17_musichall",
+   "name": "The Music Hall",
+   "room": "hall",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c17_footballer",
+     "name": "Football Player",
+     "lines": [
+      "Shorter hours gave workers some free time. Now crowds pay to watch football and fill music halls.",
+      "The Olympic Games returned in 1896. People cheer their country as much as the athlete."
+     ]
+    }
+   ]
+  }
+ ],
+ "sydney": [
+  {
+   "at": [
+    9,
+    12
+   ],
+   "key": "c17_govhouse",
+   "name": "Government House",
+   "room": "hall",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c17_official",
+     "name": "Colonial Secretary",
+     "lines": [
+      "Britain first sent convicts here in 1788. Free settlers and gold seekers came in far greater numbers.",
+      "The colonies joined into one federation and now largely govern themselves within the empire."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    31,
+    12
+   ],
+   "key": "c17_woolstore",
+   "name": "The Wool Store",
+   "room": "store",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c17_shearer",
+     "name": "Shearer",
+     "lines": [
+      "Wool goes by ship to British mills. Rails and steamers tie far farms to the world market.",
+      "This land was home to Aboriginal peoples. Settlement took it from them, with disease and violence."
+     ]
+    }
+   ]
+  }
+ ],
+ "station": [
+  {
+   "at": [
+    5,
+    12
+   ],
+   "key": "c17_townhouse",
+   "name": "A Railway Family's House",
+   "room": "home",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c17_railman",
+     "name": "Signalman",
+     "lines": [
+      "Rails and steamships let huge new lands be settled fast and still stay in touch with Europe.",
+      "Steamships and railways carry millions of emigrants from Europe to new lands."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    38,
+    12
+   ],
+   "key": "c17_townhouse",
+   "name": "A Diplomat's House",
+   "room": "home",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c17_diplomat",
+     "name": "Retired Diplomat",
+     "lines": [
+      "Europe has split into two camps, the Triple Alliance and the Triple Entente. That worries me.",
+      "Britain, France and Germany compete for colonies and build up their armies and fleets."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    21,
+    13
+   ],
+   "key": "c17_station",
+   "name": "The Railway Station",
+   "room": "hall",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c17_newsboy",
+     "name": "Newspaper Seller",
+     "lines": [
+      "Cheap papers reach huge numbers now. Crime stories and sport sell the most copies.",
+      "Trouble in the Balkans again. In 1912 and 1913 the states there fought, and no one is satisfied."
+     ]
+    }
+   ]
+  }
+ ]
+}

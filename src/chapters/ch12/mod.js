@@ -176,7 +176,7 @@ export function update(S, time, dt) {
   if (st.game && S.overlay !== st.game.root) st.game = null;   // closed some other way
   if (st.game) { st.game.tick(dt); return; }
   const f = flags(S);
-  if (st.silkImg && carryingSilk(f)) st.silkImg.setPosition(Math.round(S.px), Math.round(S.py - 30 + Math.sin(time / 200)));
+  if (st.silkImg && carryingSilk(f)) st.silkImg.setPosition(S.snap(S.px), S.snap(S.py - 30 + Math.sin(time / 200)));
   if (st.id === 'brazil') setHud(S, hudText(S));
   goalArrow(S, time);
 }
@@ -232,7 +232,7 @@ function minigame(S, kind) {
   // The learning version of this game (src/minigames/learn/ch12.js) replaces the old one.
   if (LEARN[kind]) { g.press = g.tick = g.key = () => {}; playLearn(S, root, LEARN[kind], won => { g.quick = true; finish(won); }); return; }
   root.add(button(S, W - 120, H - 46, 72, 18, 'Stop', () => { if (!g.over) finish(false); }));
-  g.msg = txt(S, W / 2, H - 70, '', { ox: 0.5, color: '#f3ecdc', wrap: 380, align: 'center' });
+  g.msg = txt(S, W / 2, H - 72, '', { ox: 0.5, size: 12, color: '#f3ecdc', wrap: 380, align: 'center' });
   root.add(g.msg);
   g.tick = () => {};
   if (kind === 'grid') gridGame(S, g);
@@ -281,8 +281,8 @@ function gridGame(S, g) {
   const cx = 330;
   root.add(S.add.rectangle(cx, 92, 120, 70, 0x2a2030).setStrokeStyle(1, 0xe8b84a));
   const icon = S.add.image(cx, 82, 'c12_g_plaza').setScale(1.6); root.add(icon);
-  const name = txt(S, cx, 112, '', { ox: 0.5, color: '#ffd75e' }); root.add(name);
-  const info = txt(S, cx, 140, '', { ox: 0.5, color: '#f3ecdc', size: 8, wrap: 140, align: 'center' }); root.add(info);
+  const name = txt(S, cx, 104, '', { ox: 0.5, color: '#ffd75e' }); root.add(name);
+  const info = txt(S, cx, 134, '', { ox: 0.5, color: '#f3ecdc', size: 8, wrap: 140, align: 'center' }); root.add(info);
   root.add(txt(S, x0 + N * CELL / 2 - 2, y0 + N * CELL + 4, 'N', { ox: 0.5, size: 8, color: '#c9b8ff' }));
 
   let step = 0, mistakes = 0, cur = [0, 0], done = false;
@@ -460,19 +460,19 @@ const WILL = [
 
 function pickGame(S, g, rounds, o) {
   const { root } = g;
-  const who = txt(S, W / 2, 54, o.who, { ox: 0.5, size: 8, color: '#c9b8ff' }); root.add(who);
+  const who = txt(S, W / 2, 54, o.who, { ox: 0.5, size: 12, color: '#c9b8ff' }); root.add(who);
   const claim = txt(S, W / 2, 68, '', { ox: 0.5, color: '#ffd75e', wrap: 360, align: 'center' }); root.add(claim);
-  root.add(txt(S, W / 2, 96, o.reply, { ox: 0.5, size: 8, color: '#c9b8ff' }));
+  root.add(txt(S, W / 2, 99, o.reply, { ox: 0.5, size: 12, color: '#c9b8ff' }));
   const rows = [];
   for (let i = 0; i < 3; i++) {
-    const y = 108 + i * 30;
-    const box = S.add.rectangle(W / 2, y, 372, 26, 0x2a2030).setOrigin(0.5, 0).setStrokeStyle(1, 0x6a5a7a);
+    const y = 112 + i * 29;
+    const box = S.add.rectangle(W / 2, y, 372, 25, 0x2a2030).setOrigin(0.5, 0).setStrokeStyle(1, 0x6a5a7a);
     box.setInteractive({ useHandCursor: true }).on('pointerdown', () => { sel = i; choose(); });
-    const label = txt(S, W / 2 - 178, y + 3, '', { color: '#f3ecdc', wrap: 356, size: 8 });
+    const label = txt(S, W / 2 - 178, y + 12, '', { oy: 0.5, color: '#f3ecdc', wrap: 356, size: 12 });
     root.add(box); root.add(label);
     rows.push({ box, label, right: false });
   }
-  const score = txt(S, 70, H - 46, '', { color: '#f3ecdc' }); root.add(score);
+  const score = txt(S, 70, H - 41, '', { color: '#f3ecdc' }); root.add(score);
   let r = -1, sel = 0, right = 0, wrong = 0, busy = false;
   const order = shuffle(rounds.slice(0, rounds.length - 1)).concat(rounds.slice(-1));   // the last line stays last
   const show = () => {

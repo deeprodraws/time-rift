@@ -1,0 +1,650 @@
+{
+ "dadu": [
+  {
+   "at": [
+    24,
+    7
+   ],
+   "key": "c4_palace",
+   "name": "Kubilai's Throne Hall",
+   "room": "hall",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c4_official",
+     "name": "Court Attendant",
+     "lines": [
+      "Lady Chabi urged kindness toward the captured Song imperial family. Cruelty, she warned, would only make the north harder to rule."
+     ]
+    },
+    {
+     "sprite": "c4_guard",
+     "name": "Hall Guard",
+     "lines": [
+      "Mongols hold the top posts here. Chinese scholars may advise, but the real power stays with us."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    5,
+    5
+   ],
+   "key": "c4_ger",
+   "name": "A Mongol Family's Ger",
+   "room": "home",
+   "style": "cloth",
+   "people": [
+    {
+     "sprite": "c4_huntress",
+     "name": "Herder's Daughter",
+     "lines": [
+      "Our khan moved into a palace, but plenty of us still pitch felt tents right inside the imperial city.",
+      "We want our own ways to last. A small people ruling a huge one can disappear into it."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    10,
+    5
+   ],
+   "key": "c4_ger",
+   "name": "A Horseman's Ger",
+   "room": "home",
+   "style": "cloth",
+   "people": [
+    {
+     "sprite": "c4_mongol",
+     "name": "Old Horseman",
+     "lines": [
+      "China was not the only target. Korea was forced to submit, and fleets sailed against Japan in 1274 and 1281.",
+      "Those ships never won Japan for us. A great storm helped finish the second try."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    7,
+    9
+   ],
+   "key": "c4_ger",
+   "name": "A Grandmother's Ger",
+   "room": "home",
+   "style": "cloth",
+   "people": [
+    {
+     "sprite": "c4_pilgrim2",
+     "name": "Grandmother",
+     "lines": [
+      "In my youth a woman could hunt and speak up in council. The longer we live among Confucian scholars, the more rules I hear for girls."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    39,
+    6
+   ],
+   "key": "c4_temple",
+   "name": "The Ancestor Temple",
+   "room": "temple",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c4_scholar",
+     "name": "Ritual Scholar",
+     "lines": [
+      "Kubilai performs Chinese rituals and honors ancestors here. It tells his subjects he rules like a true emperor.",
+      "He named his dynasty Yuan. A Chinese name for a Mongol house, chosen with care."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    17,
+    14
+   ],
+   "key": "c4_hospital",
+   "name": "The Imperial Hospital",
+   "room": "hall",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "healer",
+     "name": "Herbalist",
+     "lines": [
+      "Persian medicine and Chinese medicine now sit on the same shelves. The Mongol roads carry books as well as silk."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    31,
+    14
+   ],
+   "key": "c4_office",
+   "name": "The Censors' Bureau",
+   "room": "guard",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c4_clerk",
+     "name": "Junior Clerk",
+     "lines": [
+      "Muslims from Central Asia and Persia get many of the trusted posts. The Khan finds them safer than the Chinese he conquered."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    4,
+    21
+   ],
+   "key": "c4_house",
+   "name": "A Playwright's House",
+   "room": "home",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c4_musician",
+     "name": "Playwright's Wife",
+     "lines": [
+      "The exams are closed, so some educated men write plays instead. Yuan drama is lively and speaks to ordinary city people."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    36,
+    21
+   ],
+   "key": "c4_house",
+   "name": "A Merchant's House",
+   "room": "home",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c4_merchant",
+     "name": "Silk Trader",
+     "lines": [
+      "The Mongols improved roads and canals, so goods move farther. Our cities keep growing as they did under the Song.",
+      "Foreign traders come by land and sea. I have learned to count in three languages."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    44,
+    21
+   ],
+   "key": "c4_house",
+   "name": "A Scholar's House",
+   "room": "home",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c4_tutor",
+     "name": "Out-of-Work Scholar",
+     "lines": [
+      "We scholar-gentry once ran China. Under the Yuan many of us teach children or wait quietly for better days."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    18,
+    27
+   ],
+   "key": "c4_house",
+   "name": "A City Family's House",
+   "room": "home",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c4_elder",
+     "name": "Grandfather",
+     "lines": [
+      "Mongols on top, their foreign helpers next, then northerners, and southern Chinese at the bottom. My family learned where it stands."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    28,
+    31
+   ],
+   "key": "c4_house",
+   "name": "An Artisan's Workshop",
+   "room": "workshop",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c4_artisan",
+     "name": "Lacquer Maker",
+     "lines": [
+      "Mongol rulers respect a skilled hand. Craft workers have more standing now than the old Confucian ranking gave us."
+     ]
+    }
+   ]
+  }
+ ],
+ "fields": [
+  {
+   "at": [
+    26,
+    17
+   ],
+   "key": "c4_granary",
+   "name": "The Relief Granary",
+   "room": "store",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c4_keeper",
+     "name": "Grain Counter",
+     "lines": [
+      "Kubilai wants peasants able to farm and pay. Land seized for horse pasture would feed no one and tax no one."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    4,
+    17
+   ],
+   "key": "c4_farmhouse",
+   "name": "A Farmer's House",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c4_weaver",
+     "name": "Farm Wife",
+     "lines": [
+      "Northern fields grow wheat and millet, and rice grows farther south. Grain goes up the canals to feed the capital."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    14,
+    17
+   ],
+   "key": "c4_school",
+   "name": "The Village School",
+   "room": "school",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c4_teacher",
+     "name": "Schoolmaster",
+     "lines": [
+      "Kubilai ordered village schools, but we have few teachers and much farm work. Plans from the court do not always reach the mud."
+     ]
+    }
+   ]
+  }
+ ],
+ "country": [
+  {
+   "at": [
+    8,
+    7
+   ],
+   "key": "c4_monastery",
+   "name": "The Monks' Hall",
+   "room": "temple",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c4_monk",
+     "name": "Old Monk",
+     "lines": [
+      "The boy who sweeps here may go far. Zhu is poor and barely schooled, but in troubled times people follow a steady leader.",
+      "Han, long ago, was also founded by a peasant. China remembers that a poor man can win the throne."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    4,
+    19
+   ],
+   "key": "c4_farmhouse",
+   "name": "A Hungry Family's Home",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c4_weaver",
+     "name": "Tired Mother",
+     "lines": [
+      "Under the last Yuan khans, forced labor and heavy taxes came back hard. When people starve, many say the dynasty has had its day."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    10,
+    19
+   ],
+   "key": "c4_farmhouse",
+   "name": "A Rebel Sympathizer's Home",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c4_farmer",
+     "name": "Young Farmer",
+     "lines": [
+      "My cousins ran off to join the rebels. Some rebel leaders claim magic powers that can heal and protect their followers.",
+      "Peasant risings like this have shaken dynasties in China many times before."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    4,
+    26
+   ],
+   "key": "c4_farmhouse",
+   "name": "A Widow's Farmhouse",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c4_pilgrim2",
+     "name": "Widow",
+     "lines": [
+      "Revolts first broke out among those loyal to the Song. My husband used to say the south never forgot its old house."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    15,
+    25
+   ],
+   "key": "c4_farmhouse",
+   "name": "A Herbalist's Farmhouse",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "healer",
+     "name": "Village Healer",
+     "lines": [
+      "Sickness moves fast among hungry people. Since the plague years, many families have no one left to work the land."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    9,
+    25
+   ],
+   "key": "c4_storehut",
+   "name": "A Bare Storehouse",
+   "room": "store",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c4_pilgrim2",
+     "name": "Grandmother",
+     "lines": [
+      "Bandits take what the tax man leaves. Some villages build walls and arm their own young men, since no army comes."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    33,
+    8
+   ],
+   "key": "c4_storehouse",
+   "name": "The Tax Rice Storehouse",
+   "room": "store",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c4_official2",
+     "name": "Nervous Bookkeeper",
+     "lines": [
+      "The later Yuan khans care little for daily business. Officials like my master pocket what they please.",
+      "Paper money keeps pouring out too. The more they print, the less each note buys."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    31,
+    28
+   ],
+   "key": "c4_examhall",
+   "name": "The Examination Hall",
+   "room": "school",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c4_scholar",
+     "name": "Exam Candidate",
+     "lines": [
+      "The Ming exams test the Confucian classics. They matter more than under any dynasty before.",
+      "Hongwu also pays for academies again, in the capital and in the regions. He needs trained officials."
+     ]
+    }
+   ]
+  }
+ ],
+ "fort": [
+  {
+   "at": [
+    22,
+    11
+   ],
+   "key": "c4_hall_jp",
+   "name": "The Lord's Hall",
+   "room": "hall",
+   "style": "japan",
+   "people": [
+    {
+     "sprite": "c4_samurai2",
+     "name": "Sworn Retainer",
+     "lines": [
+      "A bushi warrior owes loyalty to his lord. Honor matters so much that a beaten fighter may choose death over shame."
+     ]
+    },
+    {
+     "sprite": "c4_poetess",
+     "name": "Lord's Wife",
+     "lines": [
+      "Women of warrior houses learn to fight and defend the home. In later times their freedom shrank."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    16,
+    11
+   ],
+   "key": "c4_kura",
+   "name": "The Rice Storehouse",
+   "room": "store",
+   "style": "japan",
+   "people": [
+    {
+     "sprite": "c4_steward",
+     "name": "Rice Keeper",
+     "lines": [
+      "The lord gathers revenue from the peasants around the fort. Little of it ever travels to the court in Kyoto."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    27,
+    11
+   ],
+   "key": "c4_forge",
+   "name": "The Swordsmith's Forge",
+   "room": "workshop",
+   "style": "japan",
+   "people": [
+    {
+     "sprite": "c4_smith",
+     "name": "Apprentice Smith",
+     "lines": [
+      "The master folds and hammers the steel again and again. A curved sword must be hard at the edge and not break in a fight."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    27,
+    19
+   ],
+   "key": "c4_armory",
+   "name": "The Armory",
+   "room": "guard",
+   "style": "japan",
+   "people": [
+    {
+     "sprite": "c4_veteran",
+     "name": "Armor Keeper",
+     "lines": [
+      "Minamoto Yoritomo took the title of shogun. The emperor kept his throne, but the warriors held the power.",
+      "Yoritomo feared his own kin. He struck at them, and was left without a strong heir."
+     ]
+    }
+   ]
+  }
+ ],
+ "river": [
+  {
+   "at": [
+    9,
+    9
+   ],
+   "key": "c4_tranpalace",
+   "name": "The Empty Tran Palace",
+   "room": "hall",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c4_vofficial",
+     "name": "Loyal Steward",
+     "lines": [
+      "Winning did not mean showing off. Our kings still sent tribute to Kubilai for a few years, to keep the peace."
+     ]
+    },
+    {
+     "sprite": "c4_vsoldier",
+     "name": "Palace Lookout",
+     "lines": [
+      "Heat, rain and sickness wear the northern horsemen down. Our country fights beside us."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    44,
+    6
+   ],
+   "key": "c4_stilt",
+   "name": "A Village Stilt House",
+   "room": "home",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c4_vwoman",
+     "name": "Village Mother",
+     "lines": [
+      "Vietnamese women have more say at home and in trade than women in China. We do not care to give that up."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    36,
+    6
+   ],
+   "key": "c4_stilt",
+   "name": "A Fighter's Stilt House",
+   "room": "home",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c4_elder",
+     "name": "Old Fighter",
+     "lines": [
+      "Village leaders stay strong here. The court copies China, but it cannot reach into every hamlet the way it wishes."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    44,
+    26
+   ],
+   "key": "c4_chamtower",
+   "name": "A Cham Tower Shrine",
+   "room": "temple",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c4_cham",
+     "name": "Temple Keeper",
+     "lines": [
+      "We Chams built our towers for gods who came to us through contact with India, and Buddhism came the same way."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    48,
+    25
+   ],
+   "key": "c4_chamtower",
+   "name": "A Cham Temple Tower",
+   "room": "temple",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c4_cham",
+     "name": "Young Cham",
+     "lines": [
+      "The Vietnamese keep moving south for land. Many of my people may one day have to live up in the hills."
+     ]
+    }
+   ]
+  }
+ ]
+}

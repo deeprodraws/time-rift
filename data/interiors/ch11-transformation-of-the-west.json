@@ -1,0 +1,693 @@
+{
+ "wittenberg": [
+  {
+   "at": [
+    8,
+    9
+   ],
+   "key": "c11_castlechurch",
+   "name": "The Castle Church",
+   "room": "temple",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c11_preacher",
+     "name": "Lutheran Pastor",
+     "lines": [
+      "Here we teach that the sacraments cannot force God to save anyone. Faith is what counts.",
+      "Luther accepted that the state may run the church. That is one reason many princes welcomed his ideas."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    22,
+    8
+   ],
+   "key": "c11_press",
+   "name": "A Printer's Shop",
+   "room": "workshop",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c11_apprentice",
+     "name": "Printer's Apprentice",
+     "lines": [
+      "Luther uses our presses well. A short pamphlet can cross Germany while a slow reply is still being copied.",
+      "The first press in Europe to use movable type was built at Mainz, around 1455."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    32,
+    7
+   ],
+   "key": "c11_castle",
+   "name": "The Prince's Castle",
+   "room": "guard",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c11_captain",
+     "name": "Castle Captain",
+     "lines": [
+      "Luther posted his theses in 1517. Since then every ruler has had to pick a side, and soldiers follow.",
+      "Watch France too. Calvinists and Catholics will fight bitterly there before any peace is made."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    3,
+    16
+   ],
+   "key": "c11_cottage",
+   "name": "A Peasant's Cottage",
+   "room": "home",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c11_mother",
+     "name": "Peasant Mother",
+     "lines": [
+      "We grow mostly what we eat ourselves. But some farms now grow wine, wool or cheese just to sell.",
+      "Here in the West we marry late, and our home is just parents and children. Grandparents seldom crowd in."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    7,
+    21
+   ],
+   "key": "c11_cottage",
+   "name": "A Young Couple's Cottage",
+   "room": "home",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c11_couple2",
+     "name": "Young Wife",
+     "lines": [
+      "Protestants praise the family. They say a husband and wife should care for each other with affection.",
+      "Still, praise is not equality. A wife is expected to keep her place inside the household."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    14,
+    17
+   ],
+   "key": "c11_monastery",
+   "name": "The Monastery",
+   "room": "temple",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c11_monk",
+     "name": "Old Monk",
+     "lines": [
+      "Luther says monks do nothing special to win salvation. In Protestant lands, houses like ours are closing.",
+      "Our church is answering back. It defends its teaching, and new orders such as the Jesuits are winning people back."
+     ]
+    }
+   ]
+  }
+ ],
+ "florence": [
+  {
+   "at": [
+    9,
+    10
+   ],
+   "key": "c11_duomo",
+   "name": "The Cathedral",
+   "room": "temple",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c11_preacher",
+     "name": "Cathedral Canon",
+     "lines": [
+      "Renaissance artists still paint saints and Bible stories. New styles did not mean people gave up faith.",
+      "Look up at the dome. Builders studied the old Romans and then dared to do something just as grand."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    30,
+    9
+   ],
+   "key": "c11_palazzo",
+   "name": "A Ruler's Palace",
+   "room": "hall",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c11_secretary",
+     "name": "Court Secretary",
+     "lines": [
+      "A city prince here earns support by making the city richer and grander. Paying for art is part of the job.",
+      "We keep ambassadors living at other courts now. News reaches us before trouble does."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    6,
+    18
+   ],
+   "key": "c11_workshop",
+   "name": "An Artist's Workshop",
+   "room": "workshop",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c11_apprentice",
+     "name": "Sculptor's Apprentice",
+     "lines": [
+      "My master carves bodies as the Greeks and Romans did, strong and full of life.",
+      "Our painters have learned perspective. A flat wall can now look as deep as a real room."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    31,
+    18
+   ],
+   "key": "c11_bank",
+   "name": "A Banker's House",
+   "room": "shop",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c11_banker",
+     "name": "Banker",
+     "lines": [
+      "Italian cities grew rich on trade. Bankers like me learned sharper ways to move and lend money.",
+      "Be warned. France and Spain have been invading since the 1490s, and Italy is losing its lead."
+     ]
+    }
+   ]
+  }
+ ],
+ "england": [
+  {
+   "at": [
+    9,
+    8
+   ],
+   "key": "c11_school",
+   "name": "The Village School",
+   "room": "school",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c11_schoolmaster",
+     "name": "Schoolmaster",
+     "lines": [
+      "Humanists want pupils to read the Greek and Roman classics, not only books of theology.",
+      "When children learn to read, they can check what a preacher or a lord tells them."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    19,
+    7
+   ],
+   "key": "c11_house",
+   "name": "A Wool Merchant's House",
+   "room": "home",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c11_merchant",
+     "name": "Merchant",
+     "lines": [
+      "Silver from the Americas has pushed prices up all over Europe. Borrow today, repay with cheaper coins.",
+      "Kings grant great trading companies the sole right to trade with whole regions. Profits flow home."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    25,
+    7
+   ],
+   "key": "c11_house",
+   "name": "A Gentry Family Home",
+   "room": "home",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c11_noble2",
+     "name": "Gentlewoman",
+     "lines": [
+      "A writer named Swetnam attacked women in print. Women answered him, sharply, in pamphlets of their own.",
+      "We are raising new questions about what a woman may say and do. The argument is far from over."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    33,
+    8
+   ],
+   "key": "c11_theatre",
+   "name": "The Playhouse",
+   "room": "hall",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c11_player",
+     "name": "Actor",
+     "lines": [
+      "Writers like Shakespeare are giving English a new glory. Lords and apprentices crowd in to hear it.",
+      "This is the Northern Renaissance, later than the Italian one but every bit as bold."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    16,
+    17
+   ],
+   "key": "c11_cottage",
+   "name": "A Spinner's Cottage",
+   "room": "home",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c11_weaver1",
+     "name": "Home Spinner",
+     "lines": [
+      "A merchant brings me wool and fetches the yarn. I work at home for pay, with my own wheel.",
+      "More families now live by wages. When trade slumps, the orders stop and so does the bread."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    26,
+    16
+   ],
+   "key": "c11_cottage",
+   "name": "A Poor Cottage",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c11_widow",
+     "name": "Old Widow",
+     "lines": [
+      "In these hard years thousands are accused of witchcraft, most of them women, many of them poor.",
+      "Some neighbors would rather blame us than help us. It is a cruel and dangerous time."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    35,
+    19
+   ],
+   "key": "c11_cottage",
+   "name": "A Smallholder's Cottage",
+   "room": "home",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c11_farmer",
+     "name": "Smallholder",
+     "lines": [
+      "In 1649 they executed King Charles. I never thought to see such a thing.",
+      "The war mixed quarrels over religion with quarrels over how much power a king may hold."
+     ]
+    }
+   ]
+  }
+ ],
+ "london": [
+  {
+   "at": [
+    9,
+    10
+   ],
+   "key": "c11_institute",
+   "name": "The Scientific Institute",
+   "room": "school",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c11_lecturer",
+     "name": "Lecturer",
+     "lines": [
+      "Francis Bacon urged us to gather careful evidence. He believed knowledge would keep growing and help people.",
+      "Descartes says to doubt what you are handed, then let reason find the laws of nature."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    24,
+    7
+   ],
+   "key": "c11_house",
+   "name": "A Physician House",
+   "room": "home",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c11_physician",
+     "name": "Physician",
+     "lines": [
+      "Since Harvey, doctors can study the body as a working system instead of only quoting ancient authors.",
+      "Ordinary people are slowly trusting magic cures less. That is one reason witch hunts are fading."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    31,
+    10
+   ],
+   "key": "c11_office",
+   "name": "The Newspaper Office",
+   "room": "shop",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c11_bookseller",
+     "name": "Bookseller",
+     "lines": [
+      "Writers now put together great encyclopedias of science and ideas. A few of them even get rich.",
+      "John Locke argues that government rests on the people. If a ruler breaks that trust, they may resist."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    4,
+    18
+   ],
+   "key": "c11_hut",
+   "name": "A Back Lane Hovel",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c11_laborer",
+     "name": "Day Laborer",
+     "lines": [
+      "We have no land and no tools of our own. A new word for folk like us is proletariat.",
+      "The potato helps. It feeds a family from a tiny patch, and more children live to grow up."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    35,
+    18
+   ],
+   "key": "c11_court",
+   "name": "The Law Court",
+   "room": "hall",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c11_magistrate",
+     "name": "Magistrate",
+     "lines": [
+      "Courts like mine have stopped trusting tales of devils spoiling crops. Witch trials are nearly gone.",
+      "Since 1688 Parliament has had the upper hand over the monarch. We call that a parliamentary monarchy."
+     ]
+    }
+   ]
+  }
+ ],
+ "france": [
+  {
+   "at": [
+    20,
+    8
+   ],
+   "key": "c11_versailles",
+   "name": "The Palace of Versailles",
+   "room": "hall",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c11_chamberlain",
+     "name": "Palace Chamberlain",
+     "lines": [
+      "King Louis keeps the great nobles busy here with balls and ceremony. Busy nobles make less trouble.",
+      "He passes laws without calling any assembly. That is what we mean by absolute monarchy."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    6,
+    7
+   ],
+   "key": "c11_chateau",
+   "name": "A Noble's Chateau",
+   "room": "home",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c11_noble1",
+     "name": "Old Noble",
+     "lines": [
+      "The king now hires his own officials to run the provinces. My grandfather used to do that himself.",
+      "Our pride now is a splendid house and fine manners, while the real decisions are made at court."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    34,
+    7
+   ],
+   "key": "c11_chateau",
+   "name": "A Minister's Chateau",
+   "room": "hall",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c11_minister",
+     "name": "Royal Minister",
+     "lines": [
+      "We follow mercantilism. Tax goods from abroad, sell plenty to others, and keep money in the kingdom.",
+      "We cut tolls inside France and set up royal workshops. A rich country can pay for a large army."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    8,
+    19
+   ],
+   "key": "c11_chateau",
+   "name": "An Officer's Chateau",
+   "room": "guard",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c11_officer",
+     "name": "Army Officer",
+     "lines": [
+      "The king keeps a large standing army, paid and drilled by the state. War is now a trained profession.",
+      "From the 1680s France fought war after war, until the other powers joined together to block us."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    34,
+    16
+   ],
+   "key": "c11_academy",
+   "name": "The Royal Academy",
+   "room": "school",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c11_academic",
+     "name": "Academician",
+     "lines": [
+      "The crown pays scholars to study. A strong state likes useful knowledge, and likes to be seen backing it.",
+      "Enlightenment thinkers want to study society by reason, just as Newton studied the planets."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    4,
+    13
+   ],
+   "key": "c11_coffeehouse",
+   "name": "The Coffeehouse",
+   "room": "shop",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c11_debater",
+     "name": "Coffee Drinker",
+     "lines": [
+      "Coffee and sugar come from colonies far away. Now even ordinary people buy them as daily treats.",
+      "Some here say cruel punishments do not stop crime, and a wise state should try to reform offenders."
+     ]
+    }
+   ]
+  }
+ ],
+ "yorkshire": [
+  {
+   "at": [
+    24,
+    12
+   ],
+   "key": "c11_warehouse",
+   "name": "The Merchant's Warehouse",
+   "room": "store",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c11_manufacturer",
+     "name": "Cloth Manufacturer",
+     "lines": [
+      "I put wool out to hundreds of cottages. When sales slump, I stop giving work to many of them.",
+      "People want bright new styles every year. A clever maker had better keep up."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    5,
+    10
+   ],
+   "key": "c11_cottage",
+   "name": "A Weaver's Cottage",
+   "room": "workshop",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c11_weaver2",
+     "name": "Weaver",
+     "lines": [
+      "John Kay gave us the flying shuttle. One weaver can now do the work that used to need two hands more.",
+      "Cotton from India is cheap and bright. Lawmakers try to ban it to protect our cloth."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    13,
+    19
+   ],
+   "key": "c11_cottage",
+   "name": "A Spinning Family's Home",
+   "room": "home",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c11_weaver3",
+     "name": "Spinner",
+     "lines": [
+      "Weavers are so quick now that we spinners can hardly keep them supplied with yarn.",
+      "With cloth work at home, young people need not wait for land. They marry earlier and families grow."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    27,
+    20
+   ],
+   "key": "c11_cottage",
+   "name": "A Farming Family's Home",
+   "room": "home",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c11_potatofarmer",
+     "name": "Farmer",
+     "lines": [
+      "Better drainage, new crops and the potato. We raise far more food than my grandfather did."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    35,
+    10
+   ],
+   "key": "c11_cottage",
+   "name": "A Young Family's Cottage",
+   "room": "home",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c11_mother",
+     "name": "Young Mother",
+     "lines": [
+      "Once a child might be given the name of a brother who had died. Now each gets a name of its own.",
+      "We buy a few toys and a second set of clothes. Folk think more about comfort than they used to."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    7,
+    24
+   ],
+   "key": "c11_chapel",
+   "name": "The Village Chapel",
+   "room": "temple",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c11_preacher",
+     "name": "Chapel Preacher",
+     "lines": [
+      "After the religious wars many came to see that no one would force all of Europe back into one church.",
+      "Tolerance came slowly and grudgingly. Full freedom of worship is still a long way off in most lands."
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,196 @@
+// The shared part of a dialogue portrait: head turn, emotions, shading, outline.
+// Each character in cast16.js supplies their own jaw, nose, skin, hair, hat,
+// clothes and one signature item. Same framing as the Market Master.
+
+import { poly, oval, curve, stroke } from '../core/anime.js';
+
+export const SIZE = 88;
+export const INK = '#2a1224';
+
+export const SKINS = {
+  deep:  ['#4a2030', '#6a3430', '#8c4a34', '#a8603c', '#c47c4c'],
+  brown: ['#6e3040', '#96483c', '#bc6c48', '#d68c5a', '#edaf78'],
+  tan:   ['#7c3c40', '#aa5e48', '#d0865c', '#e8a870', '#f8c890'],
+  light: ['#8c4448', '#bc7058', '#dc9874', '#f2bc90', '#ffdcb0'],
+  rosy:  ['#94404c', '#c46c60', '#e49480', '#f6b69c', '#ffd8c0']
+};
+
+const JAWS = {
+  round:  [[27, 28], [44, 22], [61, 28], [63, 40], [62, 51], [55, 61], [44, 65], [33, 61], [28, 52], [29, 44], [26, 38]],
+  square: [[27, 28], [44, 23], [62, 28], [63, 42], [62, 56], [55, 63], [36, 64], [29, 57], [28, 45], [26, 38]],
+  long:   [[28, 26], [44, 21], [60, 27], [61, 42], [58, 56], [50, 66], [40, 68], [33, 62], [29, 49], [27, 38]],
+  narrow: [[28, 28], [44, 23], [60, 28], [61, 40], [56, 53], [46, 63], [39, 65], [33, 58], [29, 46], [27, 37]],
+  soft:   [[29, 28], [44, 23], [60, 28], [61, 40], [58, 52], [50, 60], [42, 63], [35, 59], [30, 50], [28, 39]],
+  wide:   [[24, 29], [44, 23], [65, 29], [67, 43], [64, 55], [54, 63], [41, 64], [30, 60], [24, 50], [23, 39]],
+  gaunt:  [[28, 27], [44, 22], [61, 27], [62, 39], [56, 49], [55, 58], [45, 65], [36, 62], [34, 51], [28, 43], [27, 36]]
+};
+
+const NOSES = {
+  straight: { body: [[41, 37], [43, 44], [43, 48], [40, 50], [36, 49], [39, 44]], ridge: [[42, 38], [40, 44], [37, 47]], under: [[36, 49], [40, 50], [43, 48]] },
+  hooked:   { body: [[41, 36], [43, 40], [41, 46], [43, 50], [38, 52], [34, 49], [36, 43]], ridge: [[42, 37], [36, 43], [35, 48]], under: [[35, 49], [38, 52], [43, 49]] },
+  broad:    { body: [[41, 39], [43, 45], [46, 49], [41, 52], [35, 51], [34, 48], [39, 46]], ridge: [[42, 40], [40, 45], [37, 48]], under: [[34, 50], [40, 52], [46, 49]] },
+  small:    { body: [[41, 41], [42, 46], [41, 48], [38, 48], [39, 45]], ridge: [[41, 42], [39, 46]], under: [[38, 48], [41, 49]] },
+  long:     { body: [[41, 36], [43, 44], [43, 51], [40, 53], [35, 52], [38, 44]], ridge: [[42, 37], [39, 45], [36, 50]], under: [[35, 52], [40, 53], [43, 51]] }
+};
+
+export const MOODS = ['neutral', 'happy', 'worried', 'angry', 'surprised', 'sad'];
+const FACE = {
+  neutral:   { tilt: 0,  dx: 0,  dy: 0,  up: 0, inner: 0,  outer: 0,  eyes: 'open',   mouth: 'soft' },
+  happy:     { tilt: -7, dx: 1,  dy: -1, up: 1, inner: -2, outer: -1, eyes: 'smile',  mouth: 'grin' },
+  worried:   { tilt: 8,  dx: -1, dy: 3,  up: 5, inner: -6, outer: 2,  eyes: 'aside',  mouth: 'crooked' },
+  angry:     { tilt: -2, dx: -2, dy: 3,  up: 2, inner: 4,  outer: -2, eyes: 'narrow', mouth: 'bared' },
+  surprised: { tilt: 3,  dx: 2,  dy: -3, up: 2, inner: -5, outer: -4, eyes: 'wide',   mouth: 'open' },
+  sad:       { tilt: 9,  dx: -1, dy: 5,  up: -2, inner: -3, outer: 3, eyes: 'down',   mouth: 'frown' }
+};
+
+// Brushes that turn with the head (H) or lift with the shoulders (S).
+function brushes(c, f) {
+  const a = f.tilt * Math.PI / 180, cos = Math.cos(a), sin = Math.sin(a);
+  const H = ([x, y]) => [44 + (x - 44) * cos - (y - 64) * sin + f.dx, 64 + (x - 44) * sin + (y - 64) * cos + f.dy];
+  const S = ([x, y]) => [x, y - (y < 84 ? f.up : 0)];
+  const set = (ctx, map) => ({
+    P: (col, pts) => poly(ctx, col, pts.map(map)),
+    B: (col, pts) => poly(ctx, col, curve(pts, true).map(map)),
+    L: (col, pts, w0 = 1, w1 = w0) => stroke(ctx, col, (pts.length > 2 ? curve(pts) : pts).map(map), w0, w1),
+    O: (col, x, y, rx, ry = rx) => { const [px, py] = map([x, y]); oval(ctx, col, px, py, rx, ry); },
+    D: (col, x, y, w = 1, h = 1) => { const [px, py] = map([x, y]); ctx.fillStyle = col; ctx.fillRect(Math.round(px), Math.round(py), w, h); }
+  });
+  return { head: set(c, H), body: set(c, S), on: ctx => set(ctx, H) };
+}
+
+// spec: { skin, jaw, nose, hair: ramp, brow, eyeW, female, old, beard,
+//         back(b), body(b), hat(b), item(b, head) }
+export function paint(c, spec, mood = 'neutral') {
+  const f = FACE[mood], k = brushes(c, f), H = k.head;
+  const skin = SKINS[spec.skin], hair = spec.hair || ['#1c1020', '#34202c', '#5c4048', '#8c7070'];
+  const jaw = JAWS[spec.jaw || 'round'];
+
+  if (spec.back) spec.back(H, hair);
+  spec.body(k.body);
+
+  // neck
+  H.B(skin[1], [[36, 52], [55, 52], [54, 68], [46, 73], [38, 66]]);
+  H.P(skin[0], [[37, 55], [54, 55], [52, 62], [43, 66], [38, 62]]);
+  // ear
+  H.B(skin[2], [[60, 37], [66, 36], [68, 43], [64, 51], [60, 50]]);
+  H.L(skin[0], [[62, 40], [65, 42], [63, 47]]);
+  if (spec.earring) H.O(spec.earring, 64, 53, 2.6);
+
+  // face, shaded on its own sheet so shadows never spill off it
+  const sheet = document.createElement('canvas');
+  sheet.width = sheet.height = SIZE;
+  const fc = sheet.getContext('2d', { willReadFrequently: true }), F = k.on(fc);
+  F.B(skin[3], jaw);
+  fc.globalCompositeOperation = 'source-atop';
+  F.B(skin[2], [[18, 20], [32, 24], [30, 40], [33, 48], [31, 54], [38, 64], [42, 72], [18, 72]]);   // turned away side
+  F.B(skin[2], [[22, 18], [44, 20], [68, 26], [68, 32], [46, 31], [22, 34]]);                     // under hat or hair
+  F.B(skin[4], [[51, 43], [60, 42], [60, 49], [53, 50]]);                                         // cheekbone
+  if (mood === 'happy' || mood === 'angry' || spec.female) {
+    const flush = mood === 'angry' ? '#c4503c' : '#d8685c';
+    F.O(flush, 55, 48, 3.6, 2.2); F.O(flush, 32, 48, 2.2, 1.8);
+  }
+  if (spec.old) { F.L(skin[1], [[48, 50], [52, 55], [50, 59]]); F.L(skin[1], [[33, 50], [32, 56]]); F.L(skin[1], [[36, 27], [52, 26]]); F.L(skin[1], [[59, 40], [62, 39]]); F.L(skin[1], [[59, 43], [62, 45]]); }
+  if (spec.stubble) for (let x = 29; x < 60; x += 2) for (let y = 53; y < 66; y += 2) if ((x + y) % 4 === 0 && (y > 56 || x < 33 || x > 54)) F.D(skin[1], x, y);
+  c.drawImage(sheet, 0, 0);
+
+  const beard = spec.beard;
+  if (beard === 'full' || beard === 'long') {
+    H.B(hair[1], [[62, 44], [61, 56], [55, 65], [45, beard === 'long' ? 80 : 70], [34, 66], [28, 52], [32, 52], [36, 57], [48, 61], [56, 55], [59, 46]]);
+    H.L(hair[2], [[38, 63], [44, beard === 'long' ? 74 : 67]]); H.L(hair[2], [[49, 62], [46, beard === 'long' ? 72 : 66]]);
+  } else if (beard === 'jaw') {
+    H.B(hair[1], [[62, 45], [62, 52], [56, 62], [45, 67], [34, 63], [29, 53], [32, 53], [36, 59], [47, 62], [55, 57], [59, 51]]);
+  } else if (beard === 'goatee') {
+    H.B(hair[1], [[36, 61], [45, 62], [50, 61], [46, 70], [40, 69]]);
+  } else if (beard === 'wisp') {
+    H.L(hair[2], [[40, 62], [39, 70], [42, 77]], 3, 1); H.L(hair[3], [[45, 63], [46, 72]], 2, 1);
+  }
+
+  mouth(H, f.mouth, skin, spec);
+  if (spec.moustache || beard === 'full' || beard === 'long' || beard === 'jaw') {
+    const m = f.mouth === 'grin' ? -1 : f.mouth === 'frown' ? 1 : 0, big = spec.moustache === 'big' ? 2 : 0;
+    H.B(hair[1], [[32 - big, 54 + m + big], [37, 51], [41, 52], [46, 50], [52 + big, 53 + m + big], [46, 53], [41, 54], [37, 53]]);
+    H.L(hair[2], [[43, 52], [47, 52]]);
+  }
+
+  const n = NOSES[spec.nose || 'straight'];
+  H.B(skin[2], n.body);
+  H.L(skin[4], n.ridge);
+  H.L(skin[0], n.under);
+
+  const w = spec.eyeW || 10;
+  eye(H, f, skin, 52, w, true, spec);
+  eye(H, f, skin, 33, w - 3, false, spec);
+
+  const brow = spec.brow || hair[1], thick = spec.female ? 1 : spec.thick ? 4 : 2;
+  H.L(brow, [[46, 34 + f.inner], [53, 32 + (f.inner + f.outer) / 2 - 1], [60, 34 + f.outer]], thick, Math.max(1, thick - 1));
+  H.L(brow, [[39, 34 + f.inner], [34, 32 + (f.inner + f.outer) / 2 - 1], [28, 34 + f.outer]], thick, 1);
+  if (mood === 'angry') { H.L(skin[0], [[42, 33], [43, 37]]); H.L(skin[0], [[46, 34], [45, 37]]); }
+  if (mood === 'surprised' || mood === 'worried') H.L(skin[1], [[34, 27], [44, 25], [54, 27]]);
+  if (spec.glasses) {
+    for (const [x, r] of [[52, 7], [33, 5.5]]) {
+      const ring = []; for (let i = 0; i <= 16; i++) ring.push([x + Math.cos(i / 16 * Math.PI * 2) * r, 41 + Math.sin(i / 16 * Math.PI * 2) * (r - 1)]);
+      for (let i = 0; i < 16; i++) H.L(spec.glasses, [ring[i], ring[i + 1]]);
+    }
+    H.L(spec.glasses, [[38, 40], [45, 40]]); H.L(spec.glasses, [[59, 40], [65, 41]]);
+  }
+
+  if (spec.hat) spec.hat(H, hair);
+  if (spec.item) spec.item(k.body, H);
+  if (mood === 'worried') { H.B('#9cd8f0', [[23, 31], [26, 37], [23, 40], [20, 37]]); H.D('#ffffff', 22, 36); }
+  outline(c);
+}
+
+function mouth(H, kind, skin, spec) {
+  const lip = spec.female ? '#a83448' : skin[0];
+  if (kind === 'soft') {
+    H.L(lip, [[36, 55], [42, 57], [49, 55]], spec.female ? 2 : 1);
+    H.L(spec.female ? '#d86870' : skin[2], [[39, 59], [45, 59]]);
+  }
+  if (kind === 'grin') {
+    H.B(INK, [[34, 53], [42, 55], [50, 52], [47, 60], [41, 62], [36, 59]]);
+    H.P('#fff4e0', [[36, 54], [42, 56], [48, 54], [46, 57], [42, 58], [38, 57]]);
+    H.B('#b84854', [[38, 60], [42, 59], [46, 60], [42, 61]]);
+  }
+  if (kind === 'crooked') {
+    H.B(INK, [[36, 56], [42, 54], [49, 56], [47, 59], [42, 58], [37, 60]]);
+    H.P('#fff4e0', [[38, 56], [46, 56], [45, 57], [38, 58]]);
+  }
+  if (kind === 'bared') {
+    H.P(INK, [[34, 55], [39, 53], [48, 54], [51, 59], [34, 60]]);
+    H.P('#fff4e0', [[36, 55], [47, 55], [48, 58], [36, 58]]);
+    H.L('#8a6e70', [[36, 57], [48, 57]]);
+  }
+  if (kind === 'open') { H.B(INK, [[38, 54], [43, 52], [47, 55], [46, 61], [41, 62], [38, 59]]); H.B('#b84854', [[40, 60], [43, 58], [45, 60], [42, 61]]); }
+  if (kind === 'frown') { H.L(lip, [[35, 59], [39, 56], [44, 56], [48, 59]]); H.L(skin[2], [[40, 61], [44, 61]]); }
+}
+
+function eye(H, f, skin, x, w, near, spec) {
+  const y = 41;
+  if (f.eyes === 'smile') { H.L(INK, [[x - w / 2, y + 1], [x, y - 2], [x + w / 2, y + 1]], 2); H.L(skin[1], [[x - w / 2, y + 3], [x, y + 2], [x + w / 2, y + 3]]); return; }
+  const top = { open: -2, aside: -3, narrow: -1, wide: -3, down: 0 }[f.eyes] * (spec.lidded ? 0.5 : 1);
+  const bot = f.eyes === 'narrow' ? 1 : 2;
+  H.B('#fff4e0', [[x - w / 2, y], [x, y + top], [x + w / 2, y], [x, y + bot]]);
+  if (f.eyes === 'wide') H.D(INK, x - 1, y - 1, 2, 2);
+  else {
+    const look = f.eyes === 'aside' ? (near ? 2 : 1) : -1, low = f.eyes === 'down' || f.eyes === 'narrow';
+    H.D(spec.iris || INK, x + look - 1, y + (f.eyes === 'down' ? 1 : 0) - (low ? 0 : 1), near ? 3 : 2, low ? 2 : 3);
+    if (f.eyes !== 'down') H.D('#ffffff', x + look, y - 1);
+  }
+  H.L(INK, [[x - w / 2 - 1, y + (f.eyes === 'down' ? 1 : 0)], [x, y + top - 0.5], [x + w / 2 + (near ? 1 : 0), y]]);
+  if (spec.female && near) H.L(INK, [[x + w / 2, y], [x + w / 2 + 3, y - 2]]);
+  H.L(skin[1], [[x - w / 2 + 1, y + bot + 1], [x + w / 2 - 1, y + bot + 1]]);
+  if (f.eyes === 'down') H.L(skin[2], [[x - w / 2, y - 2], [x, y - 3], [x + w / 2, y - 2]]);
+}
+
+// one ink pixel round the whole figure
+function outline(c) {
+  const d = c.getImageData(0, 0, SIZE, SIZE).data, solid = i => d[i * 4 + 3] > 0;
+  const edge = [];
+  for (let y = 0; y < SIZE; y++) for (let x = 0; x < SIZE; x++) {
+    const i = y * SIZE + x;
+    if (solid(i)) continue;
+    if ((x > 0 && solid(i - 1)) || (x < SIZE - 1 && solid(i + 1)) || (y > 0 && solid(i - SIZE)) || (y < SIZE - 1 && solid(i + SIZE))) edge.push([x, y]);
+  }
+  c.fillStyle = INK;
+  for (const [x, y] of edge) c.fillRect(x, y, 1, 1);
+}

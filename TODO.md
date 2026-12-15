@@ -23,11 +23,12 @@ Last updated 2026-12-14. A new chat can start from this file: "Read TODO.md in t
 - [ ] Full walk-through of the merged game
 
 ## New requests
-- [ ] Echoes of people look like ghosts: see-through, pale, clearly not normal people
+- [x] Echoes look like ghosts (src/core/ghost.js, any character named "Echo ..."): the four in chapter 11. Owner to look
 - [ ] Dialogue portraits: large version of the speaker above the text box, with emotions that match the line
-- [ ] Fix building layers covering the hero's head and feet when walking in
-- [ ] Make most buildings enterable
-- [ ] Rift Island connects to every chapter portal, not just a few
+- [x] Buildings no longer hide the hero: a faint copy shows through them, and doorways draw the hero on top. Owner to look
+- [x] Most buildings can be entered (515 rooms, chapters 1 and 3 to 22, src/core/doors.js, data/interiors). Owner to look, and the room text needs a history read-through
+- [x] Rift Island has a gate for every chapter: a portal walk south of the square, numbered in book order (chapter 15 keeps its blue gate). Owner to look
+- [ ] NEXT: restructure Rift Island into a 9-unit hub and unit islands (docs/next-chat.md). Replaces the portal walk
 - [ ] Sound effects for every transition: portal, time rift, boss fight start, door
 - [ ] Boss fights: redo so they are not Undertale style, unique mechanics, several phases per boss (agree on a design first). Owner's ideas for 16 to 30 are in docs/boss-fights.md
 - [ ] Chapter 16 action boss (src/chapters/ch16/admiral.js, design in docs/spice-sovereign-design.md): all three phases built and liked by the owner. PARKED, the owner will come back to boss fights later. Solo only, Calicut moments not built.
@@ -51,6 +52,7 @@ Last updated 2026-12-14. A new chat can start from this file: "Read TODO.md in t
 - [ ] After all 30 chapters: how many characters are in the game, and how many PixelLab credits to make a sprite for each
 
 ## Chores
-- [ ] Download all ElevenMusic tracks, 5 per day (version A). Saved so far: Ch1, Ch2, Ch5 cutscenes, Ch2 Sailing, plus Bazaar Stroll, Bazaar Breeze, Sands of Home, Boss Blitzfire. Next: Ch1 Shelter and Cave, Village and City, Boss, Ch2 Port Towns, Ch2 Boss
+- [ ] Download all ElevenMusic tracks, 5 per day (version A). Saved so far: Ch1, Ch2, Ch5 cutscenes, Ch2 Sailing, plus Bazaar Stroll, Bazaar Breeze, Sands of Home, Boss Blitzfire, Ch1 Shelter and Cave, Village and City, Boss, Ch2 Port Towns, Ch2 Boss (all in the game). Next: Ch3 Cutscene, Steppe and Silk Road, Khwarazm City, Rus in Winter, Boss
+- [ ] Chapters 16 to 24 tracks made 2026-12-14 (27 tracks, 3 each). Download them (5 per day) and wire into src/core/soundtrack.js. Chapters 25 to 30 still need generating (daily limit reached)
 - [ ] Restore the Chrome saves on localhost:8080 from the `__backup` key
 - [ ] Decide whether to keep tools/explore.js, harness.html, shot.html

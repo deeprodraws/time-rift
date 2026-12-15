@@ -1,0 +1,67 @@
+<!doctype html>
+<!-- Screenshot helper, not part of the game. Opens one chapter at a chosen spot so a
+     headless browser can photograph it:
+       tools/shot.html?id=ch16-asian-transitions            the start area
+       ...&area=canton                                       another area
+       ...&act=game:tea                                      run a mod act (opens a minigame)
+       ...&cut=2                                             stop on intro cutscene shot 2
+       ...&x=200&y=140                                       move the hero (map pixels)
+       ...&boss=1                                            the boss fight
+     Errors and state are printed in the bar at the top. -->
+<meta charset="utf-8"><title>shot</title>
+<style>html,body{margin:0;background:#111;color:#ddd;font:12px monospace;height:100%;overflow:hidden}
+#f{width:100%;height:calc(100% - 18px);border:0}#bar{height:18px;line-height:18px;padding:0 6px;white-space:nowrap;overflow:hidden}</style>
+<div id="bar">loading</div><iframe id="f"></iframe>
+<script>
+const q = new URLSearchParams(location.search), sleep = ms => new Promise(r => setTimeout(r, ms));
+const bar = s => document.getElementById('bar').textContent = s;
+(async () => {
+  const errs = [];
+  try {
+    const f = document.getElementById('f');
+    f.src = '/?t=' + Date.now();
+    await new Promise(r => f.onload = r);
+    const w = f.contentWindow;
+    w.addEventListener('error', e => errs.push(e.message + ' @' + (e.filename || '').split('/').pop() + ':' + e.lineno));
+    w.addEventListener('unhandledrejection', e => errs.push('REJ ' + (e.reason && e.reason.message)));
+    for (let i = 0; i < 80 && !w.document.getElementById('sound-off'); i++) await sleep(100);
+    w.document.getElementById('sound-off').click();
+    for (let i = 0; i < 80 && !(w.timeRift && w.timeRift.scene.isActive('Menu')); i++) await sleep(200);
+    await sleep(500);
+    const g = w.timeRift, id = q.get('id');
+    const meta = g.cache.json.get('chapterIndex').chapters.find(c => c.id === id) ||
+      { id, title: id, file: q.get('file') || id + '.json' };   // a chapter not yet in index.json
+    w.localStorage.removeItem('timeRift.story.' + id);
+    const m = g.scene.getScene('Menu');
+    m.story = !q.get('boss');
+    await Promise.race([m.begin(meta, q.get('cls') || 'mage'), sleep(8000)]);
+    await sleep(1000);
+    const cut = g.scene.getScene('Cutscene');
+    if (g.scene.isActive('Cutscene')) {
+      if (q.get('cut')) {
+        const want = +q.get('cut') - 1;
+        for (let i = 0; i < 200 && cut.idx < want; i++) { w.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', code: 'Space', keyCode: 32 })); await sleep(120); w.dispatchEvent(new KeyboardEvent('keyup', { key: ' ', code: 'Space', keyCode: 32 })); await sleep(250); }
+        await sleep(2600);
+        bar(`cutscene shot ${cut.idx + 1}/${cut.shots.length} | errs ${JSON.stringify(errs)}`); document.title = 'READY'; return;
+      }
+      cut.scene.start(cut.next.key, cut.next.data);
+    }
+    const tap = async () => { const o = { key: ' ', code: 'Space', keyCode: 32 }; w.dispatchEvent(new w.KeyboardEvent('keydown', o)); await sleep(80); w.dispatchEvent(new w.KeyboardEvent('keyup', o)); await sleep(250); };
+    for (let i = 0; i < 90 && (g.scene.isActive('Cutscene') || g.scene.isActive('Menu')); i++) await tap();
+    await sleep(2200);
+    const keys = g.scene.getScenes(true).map(s => s.scene.key).filter(k => !k.endsWith('Art'));
+    const key = keys.find(k => g.scene.getScene(k).state) || keys.find(k => k !== 'Cutscene' && k !== 'Menu') || keys[0];
+    let s = g.scene.getScene(key);
+    if (s.state && q.get('area')) { const to = q.get('area'); const ex = Object.values(s.world.areas).flatMap(a => Object.values(a.exits || {})).find(e => e.to === to); s.enterArea(to, null, ex && ex.at); await sleep(2500); }
+    for (let i = 0; i < 12 && s.dialog && s.dialog.active; i++) { w.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', code: 'Space', keyCode: 32 })); await sleep(60); w.dispatchEvent(new KeyboardEvent('keyup', { key: ' ', code: 'Space', keyCode: 32 })); await sleep(350); }
+    if (s.state && q.get('x')) { s.px = +q.get('x'); s.py = +q.get('y'); await sleep(500); }
+    const code = (s.code && s.code.act) ? s.code : (s.mod && s.mod.action) ? { act: (sc, a) => sc.mod.action(a, {}) } : null;
+    if (q.get('act') && code && code.act) { code.act(s, q.get('act')); w.__acted = 1; await sleep(1500); }
+    await sleep(+q.get('wait') || 600);
+    for (let i = 0; i < 24 && g.scene.getScenes(true).some(x => x.dialog && x.dialog.active); i++) await tap();
+    g.scene.getScenes(true).forEach(x => x.cameras && x.cameras.main && x.cameras.main.resetFX()); await sleep(300);
+    bar(`${key} area=${s.state ? s.state.area : '-'} goal=${s.goal ? s.goal() : '-'} | acted=${!!w.__acted} game=${!!(s.c17 && s.c17.game)} | errs ${JSON.stringify(errs)}`);
+  } catch (e) { bar('SHOT FAILED: ' + e.message + ' | errs ' + JSON.stringify(errs)); }
+  document.title = 'READY';
+})();
+</script>

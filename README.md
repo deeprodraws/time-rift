@@ -247,6 +247,10 @@ big theme, walking around a chapter gets a calmer track written for its region
 (`world.music` in the chapter, e.g. `bazaar`), and the battle has its own.
 Add a region by dropping an MP3 in `assets/music/` and adding one name to `FILES`.
 
+A track that belongs to one area or one boss fight goes in `src/core/soundtrack.js`:
+list the file under `TRACKS`, then point the chapter's `areas` or `boss` slot at it.
+Chapters 1, 2 and 15 use this.
+
 ## Directing cutscenes
 
 Cutscenes are written as data in each chapter (see `CUTSCENES` in

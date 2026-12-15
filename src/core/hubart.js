@@ -19,8 +19,15 @@ import { paintMap, paintThing, THINGS, TILE } from './tiles.js';
 const SHADOW_DX = 0.5, SHADOW_DY = 0.24;
 export const SKY_PAD = 24;   // the sky pictures overhang the map this much
 
-export const HUB_W = 36, HUB_H = 26;              // tiles
+export const HUB_W = 36, HUB_H = 42;              // tiles
 export const ISLAND = { cx: 288, cy: 178, rx: 270, ry: 150 };
+// A second shelf of rock to the south, for the portal walk. The two overlap.
+const WALK = { cx: 288, cy: 440, rx: 270, ry: 152 };
+// 1 at an island's edge, under 1 inside it, for whichever shelf is nearer.
+const shelf = (x, y, pad = 0) => {
+  const w = Math.sin(x * 0.07) * 4 + Math.sin(x * 0.19) * 2;
+  return Math.min(...[ISLAND, WALK].map(l => ((x - l.cx) / (l.rx - pad)) ** 2 + ((y - l.cy - w) / (l.ry - pad)) ** 2));
+};
 
 const O = '#1b1226';
 
@@ -29,9 +36,7 @@ function rnd(a, b, i) { const n = Math.sin(a * 127.1 + b * 311.7 + i * 74.7) * 4
 
 // Is (x, y) on the island? `pad` shrinks it, to keep feet off the edge.
 export function onIsland(x, y, pad = 0) {
-  const { cx, cy, rx, ry } = ISLAND;
-  const w = Math.sin(x * 0.07) * 4 + Math.sin(x * 0.19) * 2;
-  return ((x - cx) / (rx - pad)) ** 2 + ((y - cy - w) / (ry - pad)) ** 2 < 1;
+  return shelf(x, y, pad) < 1;
 }
 
 // ---------- where things are ----------
@@ -43,6 +48,21 @@ export const PORTALS = {
   empire: { x: 176, y: 66,  sc: 1.15, inner: ['#c88a1a', '#ffd75e', '#fff3b8', '#5a3a0a'], stone: ['#8a8478', '#b5ad9e', '#5a5448'], glow: [255, 200, 90], tint: 0xffc84a },
   sealed: { x: 340, y: 66,  sc: 1.15, inner: ['#6a3fd0', '#b48aff', '#ecdcff', '#1d0d4a'], stone: ['#6a6478', '#8a84a0', '#4a4458'], glow: [180, 140, 255], tint: 0xb48aff }
 };
+// Every other chapter has its own small gate on the portal walk, in book order:
+// seven to a row. Ids are 'c' + the chapter number. [number, gate color]
+const WALK_GATES = [[1, '#c98a4a'], [2, '#2fa6a0'], [3, '#7a9a3a'], [4, '#c8465a'], [5, '#3a8a5a'], [6, '#5a80e0'], [7, '#d9822e'],
+  [8, '#2faa90'], [9, '#8a6ad0'], [10, '#8aa0b4'], [11, '#d09040'], [12, '#d0a030'], [13, '#b07a3a'], [14, '#c07a80'],
+  [16, '#c9783a'], [17, '#c8662e'], [18, '#5a7aa0'], [19, '#2f9a60'], [20, '#2f9a8a'], [21, '#c8503a'], [22, '#8a8460']];
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mix = (h, to, t) => '#' + rgb(h).map((v, i) => Math.round(v + (rgb(to)[i] - v) * t).toString(16).padStart(2, '0')).join('');
+export const WALK_ROWS = [372, 450, 528];   // where the feet of each row of gates are
+WALK_GATES.forEach(([n, col], i) => {
+  const sc = 0.82, cx = 288 + (i % 7 - 3) * 62;
+  PORTALS['c' + n] = { walk: n, sc, x: cx - Math.round(40 * sc) / 2, y: WALK_ROWS[Math.floor(i / 7)] - Math.round(46 * sc),
+    inner: [col, mix(col, '#ffffff', 0.35), mix(col, '#ffffff', 0.75), mix(col, '#000000', 0.7)],
+    stone: ['#8a8478', '#b5ad9e', '#5a5448'], glow: rgb(mix(col, '#ffffff', 0.35)), tint: parseInt(mix(col, '#ffffff', 0.3).slice(1), 16) };
+});
+
 export const portalBox = p => {
   const w = Math.round(40 * p.sc), h = Math.round(46 * p.sc);
   return { w, h, cx: p.x + w / 2, base: p.y + h };
@@ -309,6 +329,9 @@ export function paintHub(scene) {
     k.flowerPatch(70, 290, 34, 7, ['#ffd9e6', '#f08fb0', '#ffffff']);
     k.flowerPatch(472, 286, 34, 7, ['#e8455a', '#f4d03f', '#ffffff']);
     k.flowerPatch(130, 212, 34, 7, ['#ffd9e6', '#f08fb0', '#ffffff']);
+    // The portal walk: a road down from the square and one along each row of gates.
+    k.cobbles(262, 279, 52, WALK_ROWS[2] - 279 + 26, pal);
+    WALK_ROWS.forEach(y => k.cobbles(86, y + 2, 404, 20, pal));
   };
   const gA = scene.textures.get('hub').getContext();
   const gB = scene.textures.get('hub_b').getContext();
@@ -344,6 +367,7 @@ export function paintHub(scene) {
   sprite('banner3', 14, 34, 166, 122, k => k.banner(1, 3, '#c88a1a', '#fff3b8'), [164, 118, 5, 4]);
   sprite('board', 28, 28, 222, 262, k => k.board(1, 5), [209, 256, 26, 6]);
   sprite('sign', 14, 20, 330, 136, k => k.sign(1, 1), [327, 131, 8, 5]);
+  sprite('walksign', 14, 20, 322, 322, k => k.sign(1, 1), [319, 317, 8, 5]);
   sprite('bench1', 20, 10, 346, 264, k => k.bench(1, 1), [337, 257, 18, 7]);
   sprite('bench2', 20, 10, 330, 176, k => k.bench(1, 1), [321, 169, 18, 7]);
   sprite('barrel', 10, 14, 224, 172, k => k.barrel(1, 1), [220, 165, 8, 7]);
@@ -402,10 +426,7 @@ export function paintHub(scene) {
   }
 
   // --- the island's own surface, the cliff under it, and the empty sky ---
-  const edgeAt = (x, y) => {   // 1 at the island's edge, 0 in the middle
-    const { cx, cy, rx, ry } = ISLAND, w = Math.sin(x * 0.07) * 4 + Math.sin(x * 0.19) * 2;
-    return ((x - cx) / rx) ** 2 + ((y - cy - w) / ry) ** 2;
-  };
+  const edgeAt = (x, y) => shelf(x, y);   // 1 at the island's edge, 0 in the middle
   const cliffDepth = x => {
     const t = Math.max(0, Math.min(1, (x - 18) / (W - 36))), s = Math.sin(Math.PI * t);
     let dep = (18 + 44 * s) * (0.84 + 0.16 * rnd(x >> 3, 1, 6));

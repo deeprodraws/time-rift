@@ -1,0 +1,452 @@
+{
+ "kongo": [
+  {
+   "at": [
+    22,
+    9
+   ],
+   "key": "c13_palace",
+   "name": "The King's Palace",
+   "room": "hall",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c13_courtier",
+     "name": "Kongo Courtier",
+     "lines": [
+      "Our king was baptized and took a Christian name. Many nobles followed him into the new faith.",
+      "Portugal saw an ally in us. We saw a chance for new goods, learning and support."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    8,
+    9
+   ],
+   "key": "c13_church",
+   "name": "The Kongo Church",
+   "room": "temple",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c13_missionary",
+     "name": "Church Teacher",
+     "lines": [
+      "Here Christian ideas are blended with Kongo ideas about spirits and ancestors.",
+      "Some nobles learned to read and write Portuguese in our mission schools."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    34,
+    9
+   ],
+   "key": "c13_hut",
+   "name": "A Weaving Household",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c13_weaver",
+     "name": "Cloth Maker",
+     "lines": [
+      "Many African societies count wealth in people more than land, since land belongs to the ruler or the state.",
+      "Servants and captives lived among us before the Europeans. The ocean trade made it far larger and harsher."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    38,
+    10
+   ],
+   "key": "c13_hut",
+   "name": "A Trader's House",
+   "room": "store",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c13_merchant",
+     "name": "River Trader",
+     "lines": [
+      "Ships bring guns, Indian cloth, tobacco and cowrie shells. Too often they are paid for with human beings.",
+      "Portuguese traders and their African partners go deep inland along routes we built long ago."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    5,
+    18
+   ],
+   "key": "c13_hut",
+   "name": "A Grieving Family's Home",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c13_mother",
+     "name": "Kongo Grandmother",
+     "lines": [
+      "The ships want mostly young men for heavy work. Villages lose the hands that farm and protect them.",
+      "Whole families are broken. Those of us left behind carry their names and keep them."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    37,
+    18
+   ],
+   "key": "c13_hut",
+   "name": "A Farmer's House",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c13_farmer",
+     "name": "Kongo Farmer",
+     "lines": [
+      "Foods from America are reaching Africa now. Maize and cassava grow well and feed many people.",
+      "Small states here quarrel and fight. War makes captives, and captives are sold at the coast."
+     ]
+    }
+   ]
+  }
+ ],
+ "benin": [
+  {
+   "at": [
+    22,
+    9
+   ],
+   "key": "c13_beninpalace",
+   "name": "The Oba's Palace",
+   "room": "hall",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c13_elder",
+     "name": "Palace Elder",
+     "lines": [
+      "Benin was strong and well ordered before any European arrived. We deal with them as we choose.",
+      "Our ruler limited the trade in captives early on, around 1516, long before we took a larger part again."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    8,
+    11
+   ],
+   "key": "c13_foundry",
+   "name": "The Bronze Foundry",
+   "room": "workshop",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c13_caster2",
+     "name": "Young Caster",
+     "lines": [
+      "African metalworkers, weavers and woodcarvers made fine work long before these ships. The skill is our own.",
+      "Rulers across this coast want splendid objects. Art shows that a king is powerful and sacred."
+     ]
+    }
+   ]
+  }
+ ],
+ "kumasi": [
+  {
+   "at": [
+    8,
+    8
+   ],
+   "key": "c13_asantehouse",
+   "name": "A Royal Official's House",
+   "room": "hall",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c13_agent",
+     "name": "Court Official",
+     "lines": [
+      "The asantehene now appoints officials by ability. They stand beside the old village chiefs.",
+      "A trained staff helps one ruler govern many towns. It is how a kingdom becomes an empire."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    15,
+    7
+   ],
+   "key": "c13_asantehouse",
+   "name": "A Gold Weigher's House",
+   "room": "shop",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c13_goldsmith",
+     "name": "Goldsmith",
+     "lines": [
+      "Gold from these forests went north across the desert long before it went to the coast.",
+      "Our ruler controls much of the gold trade. That wealth keeps the court splendid."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    30,
+    7
+   ],
+   "key": "c13_asantehouse",
+   "name": "A Soldier's House",
+   "room": "guard",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c13_soldier",
+     "name": "Asante Soldier",
+     "lines": [
+      "We trade for muskets at the coast. With them Asante grew, and wars brought in more captives.",
+      "Historians call it a cycle. Guns win captives, and captives buy more guns. Whole regions are torn apart."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    37,
+    8
+   ],
+   "key": "c13_asantehouse",
+   "name": "A Family Compound",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c13_elderk",
+     "name": "Family Elder",
+     "lines": [
+      "We are one people among the Akan. Clan and family shape who owns, who inherits and who speaks.",
+      "Some servants in a household can marry and belong to it. Those sold to the ships lose all of that."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    7,
+    23
+   ],
+   "key": "c13_asantehouse",
+   "name": "A Kente Weaver's House",
+   "room": "workshop",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c13_weaver",
+     "name": "Apprentice Weaver",
+     "lines": [
+      "Kente is woven in bright patterns. Some cloths are saved for royalty and sacred occasions.",
+      "Most thread is local cotton. Silk that arrives by trade gets worked into the royal pieces."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    37,
+    23
+   ],
+   "key": "c13_asantehouse",
+   "name": "A Market Woman's House",
+   "room": "shop",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c13_seller1",
+     "name": "Market Woman",
+     "lines": [
+      "Outsiders forget how much trade runs inside Africa, between forest, grassland and desert.",
+      "North of here, Muslim traders tie the forest towns to the caravans of the savanna."
+     ]
+    }
+   ]
+  }
+ ],
+ "elmina": [
+  {
+   "at": [
+    22,
+    10
+   ],
+   "key": "c13_fort",
+   "name": "The Fort at El Mina",
+   "room": "guard",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c13_factor",
+     "name": "Fort Clerk",
+     "lines": [
+      "Portugal built this fort in 1481 to guard its trade. Other Europeans later fought to take such posts.",
+      "Between 1501 and 1867 about 12 million Africans were forced across the Atlantic. I write them down as cargo."
+     ]
+    }
+   ]
+  }
+ ],
+ "palmares": [
+  {
+   "at": [
+    11,
+    12
+   ],
+   "key": "c13_hut",
+   "name": "A Family's House",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c13_motherp",
+     "name": "Palmares Mother",
+     "lines": [
+      "We escaped from the sugar lands of Brazil. Here we raise children who were never anyone's property.",
+      "There were far fewer women than men among the enslaved. Holding a family together took great care."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    17,
+    13
+   ],
+   "key": "c13_hut",
+   "name": "A Healer's House",
+   "room": "temple",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "healer",
+     "name": "Healer",
+     "lines": [
+      "African faiths came across the water with us. In new places they mixed and changed, but they lived.",
+      "We keep words, songs and healing ways from several homelands. Together they make something new."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    28,
+    13
+   ],
+   "key": "c13_hut",
+   "name": "A Farm Family's House",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c13_farmer",
+     "name": "Palmares Farmer",
+     "lines": [
+      "We plant as our parents did in Africa and learn the crops of this land too.",
+      "Raids come again and again. We farm with one eye on the forest path."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    34,
+    12
+   ],
+   "key": "c13_hut",
+   "name": "A Carver's House",
+   "room": "workshop",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c13_carver",
+     "name": "Woodcarver",
+     "lines": [
+      "In Suriname others who escaped also built free communities and kept African styles of carving.",
+      "Slaveholders tried to mix peoples so they would forget who they were. Much survived anyway."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    13,
+    26
+   ],
+   "key": "c13_hut",
+   "name": "A Newcomer's Shelter",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c13_newcomer",
+     "name": "Newcomer",
+     "lines": [
+      "I survived the Middle Passage. We were packed below so tightly that many died of sickness.",
+      "Some rose up on the ships themselves. Resistance began long before anyone reached these hills."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    31,
+    26
+   ],
+   "key": "c13_hut",
+   "name": "The Storehouse",
+   "room": "store",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c13_brother",
+     "name": "Store Keeper",
+     "lines": [
+      "Sugar, mines, docks, kitchens. There is hardly a kind of work the enslaved were not forced to do.",
+      "Palmares held out for most of the 1600s before soldiers destroyed it. People still remember it."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    39,
+    6
+   ],
+   "key": "c13_watch",
+   "name": "The Lookout Post",
+   "room": "guard",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c13_lookout",
+     "name": "Lookout",
+     "lines": [
+      "Wherever there was slavery there was resistance. Some fled, some rebelled, some quietly refused.",
+      "In Haiti, enslaved people will rise and win their freedom. By 1804 it will be an independent country."
+     ]
+    }
+   ]
+  }
+ ]
+}

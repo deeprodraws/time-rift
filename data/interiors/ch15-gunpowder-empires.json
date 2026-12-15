@@ -1,0 +1,177 @@
+{
+ "panipat": [
+  {
+   "at": [
+    19,
+    7
+   ],
+   "key": "c15_pavilion",
+   "name": "Babur's Pavilion",
+   "room": "hall",
+   "style": "cloth",
+   "people": [
+    {
+     "sprite": "c15_chronicler",
+     "name": "Camp Scholar",
+     "lines": [
+      "Three great Muslim empires grew from Turkic warriors: the Ottomans, the Safavids and the Mughals.",
+      "Each rose in lands broken apart after the Mongols and after the raids of Timur."
+     ]
+    }
+   ]
+  }
+ ],
+ "istanbul": [
+  {
+   "at": [
+    37,
+    7
+   ],
+   "key": "c15_coffeehouse",
+   "name": "The Coffeehouse",
+   "room": "shop",
+   "style": "ottoman",
+   "people": [
+    {
+     "sprite": "c15_poet",
+     "name": "Coffeehouse Poet",
+     "lines": [
+      "Men come here to drink coffee, play chess, trade news and hear new poems read aloud.",
+      "Sinan built the great mosque of Suleyman. Its huge dome still makes visitors stop and stare."
+     ]
+    },
+    {
+     "sprite": "c15_guild",
+     "name": "Guild Craftsman",
+     "lines": [
+      "Our guilds set standards and help members. The government watches prices and quality closely."
+     ]
+    }
+   ]
+  }
+ ],
+ "isfahan": [
+  {
+   "at": [
+    12,
+    9
+   ],
+   "key": "c15_shops",
+   "name": "A Merchant's Shop",
+   "room": "shop",
+   "style": "persian",
+   "people": [
+    {
+     "sprite": "c15_trader",
+     "name": "Shopkeeper",
+     "lines": [
+      "Shah Abbas laid out a great square with two floors of shops, mosques and offices all around it.",
+      "He welcomed traders from India, China and even Europe. Their ships now sail into the Persian Gulf."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    30,
+    9
+   ],
+   "key": "c15_shops",
+   "name": "A Carpet Seller's Shop",
+   "room": "shop",
+   "style": "persian",
+   "people": [
+    {
+     "sprite": "c15_carpet",
+     "name": "Carpet Merchant",
+     "lines": [
+      "The first Safavid shah, Ismail, made Shi'a Islam the faith of the state. It set us apart from the Ottomans.",
+      "In 1514 Ottoman guns beat our horsemen at Chaldiran. Persia learned that firearms matter."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    9,
+    26
+   ],
+   "key": "c15_silkhouse",
+   "name": "The Silk House",
+   "room": "store",
+   "style": "persian",
+   "people": [
+    {
+     "sprite": "c15_officer",
+     "name": "Silk Official",
+     "lines": [
+      "The shah encourages workshops and trade, and the state takes a close interest in silk.",
+      "Abbas built public baths and rest houses, and founded schools. A capital should serve people."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    32,
+    26
+   ],
+   "key": "c15_loomhouse",
+   "name": "The Loom House",
+   "room": "workshop",
+   "style": "persian",
+   "people": [
+    {
+     "sprite": "c15_weaver",
+     "name": "Loom Worker",
+     "lines": [
+      "Our carpets and textiles travel far. Skilled hands are one treasure of this empire.",
+      "Out in the villages, peasants must feed the nobles who hold their land. City splendor rests on them."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    21,
+    27
+   ],
+   "key": "c15_painters",
+   "name": "The Painters' Studio",
+   "room": "workshop",
+   "style": "persian",
+   "people": [
+    {
+     "sprite": "c15_painter",
+     "name": "Miniature Painter",
+     "lines": [
+      "We paint small, fine scenes of shahs, hunts and battles, even though some frown on showing people.",
+      "Painters and builders move between Persian, Ottoman and Mughal courts. Each learns from the others."
+     ]
+    }
+   ]
+  }
+ ],
+ "mughal": [
+  {
+   "at": [
+    36,
+    12
+   ],
+   "key": "c15_mpavilion",
+   "name": "A Mughal Court Pavilion",
+   "room": "hall",
+   "style": "mughal",
+   "people": [
+    {
+     "sprite": "c15_rajput",
+     "name": "Rajput Noble",
+     "lines": [
+      "Akbar married into Rajput families and gave Hindus high posts. He ended the head tax on non-Muslims.",
+      "Aurangzeb later turned back from that. His long wars emptied the treasury and stirred revolts."
+     ]
+    }
+   ]
+  }
+ ]
+}

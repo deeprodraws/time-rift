@@ -33,6 +33,7 @@ import { playLearn } from '../../minigames/learn.js';
 import { LEARN } from '../../minigames/learn/ch3.js';
 import { dirOf, heroFrame, sheetFor, DIR_SOUTH } from '../../core/heroanim.js';
 import { PEOPLE } from '../../core/people.js';
+import { updateDoors } from '../../core/doors.js';
 import { CH3_TILES, CH3_PEOPLE, paintCh3Map, makeCh3Sprites } from './art.js';
 
 // Added before the game boots, so the boot scene paints these people with everyone else.
@@ -526,7 +527,7 @@ export default class Ch3World extends WorldScene {
     let dy = (k.DOWN.isDown || k.S.isDown ? 1 : 0) - (k.UP.isDown || k.W.isDown ? 1 : 0);
     if (!dx && !dy) {
       const p = this.input.activePointer;
-      if (p.isDown && p.worldY > 16 && p.worldY < H - 15) {
+      if (p.primaryDown && p.worldY > 16 && p.worldY < H - 15) {
         const tx = p.worldX / this.Z + this.camX - this.px, ty = p.worldY / this.Z + this.camY - (this.py - 6);
         const d = Math.hypot(tx, ty);
         if (d > 4) { dx = tx / d; dy = ty / d; }
@@ -720,6 +721,7 @@ export default class Ch3World extends WorldScene {
     const talkTo = this.npcs.find(n => this.visible(n) && this.near(n, this.mounted ? 30 : 24));
     this.hint.setText(talkTo ? `SPACE: talk to ${talkTo.def.name}` : 'Goal: ' + this.goalText);
     this.updateGoalArrow(time);
+    updateDoors(this);
     this.moveCamera();
   }
 
@@ -735,11 +737,13 @@ export default class Ch3World extends WorldScene {
     const beat = this.galloping ? 80 : 130;
     const gf = moving ? 1 + (Math.floor(this.rideT / beat) % 2) : 0;
     const bob = riding && gf === 1 ? 1 : 0;
-    this.player.setPosition(Math.round(this.px), Math.round(this.py) - lift - bob);
-    this.horse.setVisible(riding).setTexture(this.ponyKey(gf)).setFlipX(this.faceLeft).setPosition(Math.round(this.px), Math.round(this.py) + 1);
-    this.playerSh.setPosition(Math.round(this.px), Math.round(this.py) - 1).setScale(riding ? 1.6 : 1, 1);
+    this.player.setPosition(this.snap(this.px), this.snap(this.py) - lift - bob);
+    this.horse.setVisible(riding).setTexture(this.ponyKey(gf)).setFlipX(this.faceLeft).setPosition(this.snap(this.px), this.snap(this.py) + 1);
+    this.playerSh.setPosition(this.snap(this.px), this.snap(this.py) - 1).setScale(riding ? 1.6 : 1, 1);
     const carry = this.area.carry && this.ok(this.area.carry.if);
-    this.carried.setVisible(!!carry).setPosition(Math.round(this.px), Math.round(this.py) - lift - bob - 30);
+    this.carried.setVisible(!!carry).setPosition(this.snap(this.px), this.snap(this.py) - lift - bob - 30);
+    const me = this.player, inDoor = !!this.area.exits?.[this.tileAt(this.px, this.py)];
+    this.through?.setTexture(me.texture.key, me.frame.name).setPosition(me.x, me.y).setFlipX(me.flipX).setAlpha(inDoor ? 1 : 0.4);
 
     // Followers ride or walk along your trail.
     let slot = 0;

@@ -455,7 +455,7 @@ const alliance = {
     }
     E.add(S.add.rectangle(FR.x, FR.y - 4, 70, 40, 0xffffff, 0.001).setInteractive({ useHandCursor: true })).on('pointerdown', () => distract());
     const top = E.t(L, 62, '', 12, GOLD).setStroke('#120a18', 3);
-    const right = E.t(R, 62, '', 12, INK, { ox: 1 }).setStroke('#120a18', 3);
+    const right = E.t(L + 176, 62, '', 12, INK, { ox: 0.5 }).setStroke('#120a18', 3);
 
     let t = 0, hearts = 3, trip = null, plot = null, wait = 6, away = 0, cool = 0, told = 0;
     const send = f => {
@@ -510,9 +510,9 @@ const alliance = {
         if (plot.p >= 1) {
           if (f.v < 50) {
             hearts--; f.v = 65; sfx.play('bad'); S.cameras.main.shake(180, 0.006);
-            E.pop(f.x, f.y - 36, 'France gains a friend!', BAD);
+            E.pop(f.x, Math.max(86, f.y - 36), 'France gains a friend!', BAD);
             E.say(`${f.name} listened to France. Bismarck wants France alone.`, BAD);
-          } else { E.pop(f.x, f.y - 36, 'France turned away', GOLD); sfx.play('pickup'); }
+          } else { E.pop(f.x, Math.max(86, f.y - 36), 'France turned away', GOLD); sfx.play('pickup'); }
           plot = null; theirs.setVisible(false); wait = Math.max(1.5, 5 - t / 15);
         }
       }

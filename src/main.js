@@ -7,6 +7,7 @@ import ArenaScene from './fight/arena.js';
 import ResultsScene from './scenes/ResultsScene.js';
 import CutsceneScene from './scenes/CutsceneScene.js';
 import WorldScene from './scenes/WorldScene.js';
+import InteriorScene from './scenes/InteriorScene.js';
 import LobbyScene from './scenes/LobbyScene.js';
 import HubScene from './scenes/HubScene.js';
 import Ch1WorldScene, { Ch1ArtScene } from './chapters/ch1/Ch1WorldScene.js';
@@ -16,6 +17,30 @@ import Ch3World, { Ch3Art } from './chapters/ch3/Ch3World.js';
 import { music } from './core/music.js';
 import { sfx } from './core/sfx.js';
 import { testOn, testAllowed, toggleTest } from './core/testmode.js';
+
+// A right click, a menu or switching window can swallow a key or button coming
+// back up, and the hero then walks on by himself. So the menu is blocked, and
+// whenever the game might have missed something it lets go of everything.
+const held = new Map();   // code -> the keydown that is still waiting for its keyup
+window.addEventListener('keydown', ev => held.set(ev.code, ev), true);
+window.addEventListener('keyup', ev => held.delete(ev.code), true);
+
+function installRelease(game) {
+  const release = () => {
+    // a real keyup for each held key, so minigames that track keys hear it too
+    for (const { key, code, keyCode } of [...held.values()]) window.dispatchEvent(new KeyboardEvent('keyup', { key, code, keyCode }));
+    held.clear();
+    for (const s of game.scene.getScenes(false)) {
+      if (s.input && s.input.keyboard) s.input.keyboard.resetKeys();
+      if (s.target && 'x' in s.target) s.target = null;       // click-to-move in the arena
+      if (s.hold) Object.assign(s.hold, { l: 0, r: 0 });     // on-screen arrows
+    }
+    if (game.input) for (const p of game.input.pointers) Object.assign(p, { isDown: false, primaryDown: false, buttons: 0 });
+  };
+  window.addEventListener('contextmenu', ev => { ev.preventDefault(); release(); });
+  window.addEventListener('blur', release);
+  document.addEventListener('visibilitychange', release);
+}
 
 function start() {
   const z = calcZoom();
@@ -30,9 +55,10 @@ function start() {
     fps: { target: 60 },
     render: { antialias: false, powerPreference: 'high-performance' },
     banner: false,
-    scene: [BootScene, MenuScene, LobbyScene, HubScene, CutsceneScene, WorldScene, BattleScene, ArenaScene, ResultsScene, Ch1WorldScene, Ch1ArtScene, SailScene, C4FieldScene, Ch3World, Ch3Art]
+    scene: [BootScene, MenuScene, LobbyScene, HubScene, CutsceneScene, WorldScene, BattleScene, ArenaScene, ResultsScene, Ch1WorldScene, Ch1ArtScene, SailScene, C4FieldScene, Ch3World, Ch3Art, InteriorScene]
   });
   installScaling(game);
+  installRelease(game);
   window.timeRift = game;   // handy in the dev console
 }
 

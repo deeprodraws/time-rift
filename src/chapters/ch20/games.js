@@ -288,6 +288,7 @@ function river(S, root, finish) {
         ]));
         const b = { box, load, lane: ln, speed: 30 + sent * 2.2 };
         box.setSize(64, 40).setInteractive({ useHandCursor: true }).on('pointerdown', () => seize(b));
+        box.setAlpha(0);   // sails into view from inside the frame
         boats.push(b);
       };
       g.keyDown = c => {
@@ -295,7 +296,7 @@ function river(S, root, finish) {
         if (c === 'ArrowDown' || c === 'KeyS') lane = Math.min(2, lane + 1);
         mark.y = ys[lane];
         if (c === 'Space') {
-          const b = boats.filter(o => o.lane === lane && o.box.x < 424).sort((a, z) => a.box.x - z.box.x)[0];
+          const b = boats.filter(o => o.lane === lane && o.box.x < 404).sort((a, z) => a.box.x - z.box.x)[0];
           if (b) seize(b);
         }
       };
@@ -304,6 +305,7 @@ function river(S, root, finish) {
         if (spawn <= 0 && sent < TOTAL) { launch(); spawn = 3 - sent * 0.09; }
         for (const b of boats.slice()) {
           b.box.x -= b.speed * sec;
+          b.box.setAlpha(Math.max(0, Math.min(1, (404 - b.box.x) / 14)));
           if (b.box.x > 88) continue;
           if (b.load.bad) g.bad('Opium slipped into Canton. Silver will flow out of China.');
           else g.good(90, b.box.y, b.load.why);

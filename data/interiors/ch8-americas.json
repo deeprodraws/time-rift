@@ -1,0 +1,520 @@
+{
+ "tenoch": [
+  {
+   "at": [
+    11,
+    17
+   ],
+   "key": "c8_shrine",
+   "name": "The Ward's Shrine",
+   "room": "temple",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c8_keeper",
+     "name": "Shrine Keeper",
+     "lines": [
+      "We honor many gods, and a god may have several forms, each tied to a direction. It takes a lifetime to learn them."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    17,
+    17
+   ],
+   "key": "c8_school",
+   "name": "The Ward School",
+   "room": "school",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c8_teacher",
+     "name": "Young Teacher",
+     "lines": [
+      "The Mexica count time in great cycles. The world has been destroyed four times, we teach, and it could be again."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    10,
+    22
+   ],
+   "key": "c8_house",
+   "name": "A Commoner's House",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c8_mother2",
+     "name": "Tortilla Maker",
+     "lines": [
+      "Maize is a fine crop, but grinding it takes me many hours each day. That leaves little time for anything else."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    14,
+    22
+   ],
+   "key": "c8_house",
+   "name": "A Farmer's House",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c8_farmer",
+     "name": "Chinampa Grower",
+     "lines": [
+      "My raised lake fields can give four harvests of maize in a year. That is how this island feeds so many people."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    18,
+    22
+   ],
+   "key": "c8_house",
+   "name": "A Widow's House",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c8_elder2",
+     "name": "Grandmother",
+     "lines": [
+      "My son was marched off to war. The wars bring tribute to the city, and captives who are put to death at the temple. I mourn many things."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    10,
+    27
+   ],
+   "key": "c8_house",
+   "name": "A Feather Worker's House",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c8_feather",
+     "name": "Feather Artist",
+     "lines": [
+      "Peoples who gave in to us pay a lighter tribute. Those who fought pay more. Many of them do not love us."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    18,
+    27
+   ],
+   "key": "c8_house",
+   "name": "A Young Family's House",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c8_girl",
+     "name": "Eldest Daughter",
+     "lines": [
+      "Father says nobles and commoners once stood closer together. As the empire grew, the gap grew wide."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    31,
+    20
+   ],
+   "key": "c8_templo",
+   "name": "The Great Temple",
+   "room": "temple",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c8_priest",
+     "name": "Temple Servant",
+     "lines": [
+      "Offerings from every corner of the empire lie buried here. Religion and conquest are bound together in our state."
+     ]
+    },
+    {
+     "sprite": "c8_priest2",
+     "name": "Night Priest",
+     "lines": [
+      "We believe the gods gave of themselves for the world, and that human life and blood are owed in return. It is a solemn duty here."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    43,
+    19
+   ],
+   "key": "c8_palace",
+   "name": "The Great Speaker's Palace",
+   "room": "hall",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c8_courtier",
+     "name": "Palace Attendant",
+     "lines": [
+      "Tenochtitlan rules with two allied city-states, Texcoco and Tlacopan. In truth, we are the strongest of the three."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    27,
+    27
+   ],
+   "key": "c8_knighthall",
+   "name": "The Warriors' House",
+   "room": "guard",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c8_eagleknight",
+     "name": "Young Eagle Warrior",
+     "lines": [
+      "The Mexica began as hired fighters for stronger cities. Then we became allies, and at last masters."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    35,
+    27
+   ],
+   "key": "c8_noblehouse",
+   "name": "A Noble's House",
+   "room": "home",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c8_mother2",
+     "name": "Lady of the House",
+     "lines": [
+      "Great nobles may take several wives. Each marriage can bind one powerful family to another."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    45,
+    27
+   ],
+   "key": "c8_storehouse",
+   "name": "The Tribute Storehouse",
+   "room": "store",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c8_scribe",
+     "name": "Tribute Counter",
+     "lines": [
+      "The ruler shares out goods and land to nobles and brave fighters. Rewards like these keep them loyal."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    40,
+    33
+   ],
+   "key": "c8_aviary",
+   "name": "The Royal Aviary",
+   "room": "workshop",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c8_attendant",
+     "name": "Bird Keeper",
+     "lines": [
+      "No beasts here pull a plow or a cart. We have no large animals for that, so people carry the loads."
+     ]
+    }
+   ]
+  }
+ ],
+ "marsh": [
+  {
+   "at": [
+    7,
+    10
+   ],
+   "key": "c8_reedhut",
+   "name": "A Reed Family's Hut",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c8_mother",
+     "name": "Mexica Mother",
+     "lines": [
+      "This is poor, wet ground that no one else wanted. We will pile up mud and weeds and make fields of it."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    12,
+    9
+   ],
+   "key": "c8_reedhut",
+   "name": "A Fisher's Hut",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c8_lakefarmer",
+     "name": "Fisher",
+     "lines": [
+      "Since Tula fell, many small city-states crowd this valley. Each claims its right to rule, often by ties to the Toltecs."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    9,
+    14
+   ],
+   "key": "c8_reedhut",
+   "name": "The Elders' Hut",
+   "room": "hall",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c8_elder",
+     "name": "Clan Elder",
+     "lines": [
+      "Our clans, the calpulli, hold us together. They share out land and settle quarrels. Every person belongs to one."
+     ]
+    }
+   ]
+  }
+ ],
+ "tula": [
+  {
+   "at": [
+    18,
+    4
+   ],
+   "key": "c8_toltemple",
+   "name": "The Toltec Temple",
+   "room": "temple",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c8_tolpriest",
+     "name": "Temple Attendant",
+     "lines": [
+      "Our pyramid rises in great steps. Others will look back on the Toltecs and claim to be our heirs."
+     ]
+    },
+    {
+     "sprite": "c8_toltrader",
+     "name": "Visiting Trader",
+     "lines": [
+      "Far to the north, people by the great river also raise huge mounds. Some think ideas traveled between us."
+     ]
+    }
+   ]
+  }
+ ],
+ "cuzco": [
+  {
+   "at": [
+    22,
+    10
+   ],
+   "key": "c8_suntemple",
+   "name": "The Temple of the Sun",
+   "room": "temple",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c8_sunpriest",
+     "name": "Temple Priest",
+     "lines": [
+      "The high priest is usually a close kinsman of the Inca. Here faith and rule belong to the same family."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    8,
+    10
+   ],
+   "key": "c8_weavehouse",
+   "name": "The House of Weaving",
+   "room": "workshop",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c8_weaver",
+     "name": "Cloth Maker",
+     "lines": [
+      "Every household owes cloth to the state. Fine cloth is given as a reward and burned or laid out for the gods."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    35,
+    10
+   ],
+   "key": "c8_incahouse",
+   "name": "A Noble Family's House",
+   "room": "home",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c8_orejon",
+     "name": "Nobleman",
+     "lines": [
+      "A dead Inca keeps his palaces and lands to support his mummy. So each new ruler must conquer to gain his own."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    8,
+    23
+   ],
+   "key": "c8_quipuhouse",
+   "name": "The Quipu House",
+   "room": "hall",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c8_quipukeeper",
+     "name": "Record Keeper",
+     "lines": [
+      "We count people in tens, hundreds and thousands. That way we know who can farm, fight or build."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    34,
+    24
+   ],
+   "key": "c8_incahouse",
+   "name": "A Stonecutter's House",
+   "room": "home",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c8_mason",
+     "name": "Metal and Stone Worker",
+     "lines": [
+      "Our smiths shape gold and silver with great skill, and make tools of copper and bronze. We have no iron."
+     ]
+    }
+   ]
+  }
+ ],
+ "road": [
+  {
+   "at": [
+    4,
+    9
+   ],
+   "key": "c8_tambo",
+   "name": "The Valley Tambo",
+   "room": "store",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c8_tambokeeper",
+     "name": "Store Clerk",
+     "lines": [
+      "The state gives as well as takes. It builds roads and canals and feeds workers, and in return we owe our labor."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    13,
+    3
+   ],
+   "key": "c8_tambo",
+   "name": "The Mountain Tambo",
+   "room": "home",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c8_elder",
+     "name": "Traveling Elder",
+     "lines": [
+      "When our lord's land was conquered, his son went to school in Cuzco. He is taught, and he is also a hostage for us."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    41,
+    15
+   ],
+   "key": "c8_tambo",
+   "name": "The Pass Tambo",
+   "room": "guard",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c8_veteran",
+     "name": "Garrison Soldier",
+     "lines": [
+      "The empire has four great parts, each under a governor. All of them answer to the Inca in Cuzco."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    55,
+    11
+   ],
+   "key": "c8_tambo",
+   "name": "The Far Tambo",
+   "room": "store",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c8_tambokeeper2",
+     "name": "Way Station Keeper",
+     "lines": [
+      "We pray at huacas along the road, a spring or a great rock. The spirit in such places can help or harm."
+     ]
+    }
+   ]
+  }
+ ]
+}

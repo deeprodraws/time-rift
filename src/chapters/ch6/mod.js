@@ -217,7 +217,7 @@ export function update(S, time, dt) {
   for (const t of st.tears) t.setTexture(Math.floor(time / 220) % 2 ? 'c6_tear2' : 'c6_tear');
 
   const f = flags(S);
-  if (st.carryImg && f.carrying) st.carryImg.setPosition(Math.round(S.px), Math.round(S.py - 30 + Math.sin(time / 200)));
+  if (st.carryImg && f.carrying) st.carryImg.setPosition(S.snap(S.px), S.snap(S.py - 30 + Math.sin(time / 200)));
   for (const p of st.pickups) if (p.img.visible && !p.taken && !p.pk.lit) p.img.setY(Math.round(p.y - (p.lit ? 0 : 1 + Math.sin(time / 260 + p.i))));
   goalArrow(S, time);
   if (S.busy()) return;

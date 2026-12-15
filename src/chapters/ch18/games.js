@@ -197,7 +197,7 @@ function camp(E) {
   const bag = S.add.circle(7, 1, 4, 0xe8b84a).setStrokeStyle(1, 0x5a3a12);
   hero.add(bag);
   const mark = E.t(0, 0, '!', 16, BAD, { ox: 0.5, oy: 0.5 }).setStroke('#120a18', 3).setVisible(false);
-  const hud = E.t(FX + 4, FY + 2, '', 10, INK).setStroke('#120a18', 3);
+  const hud = E.t(FX + 4, FY + FH - 13, '', 10, INK).setStroke('#120a18', 3);
   const rain = Array.from({ length: 26 }, () => E.add(S.add.rectangle(FX + rand(0, FW), FY + rand(0, FH), 1, 6, 0x9fd0e0, 0.4).setAngle(12)));
 
   let purses = 5, bought = 0, carrying = true, seen = 0, left = 80, safe = 1;
@@ -454,7 +454,7 @@ function steamer(E) {
   const live = [cloud(squalls[0])];
   const hud = E.t(FX + 4, FY + FH - 13, '', 10, INK).setStroke('#120a18', 3);
   const windT = E.t(FX + FW - 4, FY + FH - 13, '', 10, DIM, { ox: 1 }).setStroke('#120a18', 3);
-  const card = E.t(FX + FW / 2 - 4, FY + 2, '', 10, GOLD, { ox: 0.5, wrap: 150, align: 'center' }).setStroke('#120a18', 3);
+  const card = E.t(FX + 129, FY + 2, '', 10, GOLD, { ox: 0.5, wrap: 154, align: 'center' }).setStroke('#120a18', 3);
 
   let vx = 0, vy = 0, trip = 0, hull = 3, coal = 100, left = 90, time = 0, safe = 0, windA = 0, windV = 6, gust = 0, last = null, n = 0;
   const ask = () => card.setText('Aboard: ' + TRIPS[trip].who);

@@ -4,6 +4,8 @@
 // optional drum patterns ("x" = hit). To write your own tune, add an entry to
 // TRACKS and call music.play('name').
 
+import { TRACKS as PLACE_TRACKS, trackFor } from './soundtrack.js';
+
 const TRACKS = {
   // Title + cutscenes: slow plucked arpeggios in the Japanese "in" scale (D Eb G A Bb).
   story: {
@@ -194,6 +196,7 @@ function freq(tok) {
 
 const VOLUME = 0.6;
 let ctx = null, master = null, noise = null, timer = null;
+let asked = null, watcher = null;   // the name the game asked for; `wanted` is what that means here
 let wanted = null, cur = null, step = 0, nextT = 0, rate = 1, muted = true;   // silent until the player picks sound on (see sfx.js)
 
 function parse(def) {
@@ -312,19 +315,32 @@ function playTape(name) {
   } catch (e) { return false; }
 }
 
+function start(name) {
+  if (FILES[name]) {
+    wanted = name; cur = null;
+    if (playTape(name)) return;
+  }
+  stopTape();
+  if (wanted === name && cur) return;
+  wanted = name;
+  begin();
+}
+
+// Walking into another area does not call play(), so look again now and then.
+function follow() {
+  const name = asked && trackFor(asked);
+  if (name && name !== wanted) start(name);
+}
+
 export const music = {
   // Safe to call before the first click: the track starts as soon as audio unlocks.
+  // A chapter place with its own track (soundtrack.js) plays that instead of `name`.
   play(name) {
-    if (FILES[name]) {
-      wanted = name; cur = null;
-      if (playTape(name)) return;
-    }
-    stopTape();
-    if (wanted === name && cur) return;
-    wanted = name;
-    begin();
+    asked = name;
+    start(trackFor(name) || name);
+    if (!watcher) watcher = setInterval(follow, 300);
   },
-  stop() { wanted = null; cur = null; stopTape(); },
+  stop() { asked = null; wanted = null; cur = null; stopTape(); },
   // Chapters register their own recorded tracks: music.addFiles({ ch2_sail: 'assets/music/ch2/ch2-sail.mp3' }, { ch2_sail: 'caravan' })
   // If a file fails to load, the name falls back to that chiptune track.
   addFiles(map, fallbacks = {}) {
@@ -357,3 +373,5 @@ export const music = {
     } catch (e) { /* audio is optional */ }
   }
 };
+
+for (const [name, [file, fallback]] of Object.entries(PLACE_TRACKS)) music.addFiles({ [name]: file }, { [name]: fallback });

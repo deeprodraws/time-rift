@@ -10,6 +10,7 @@
 import { txt, button } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
 import { clamp, rand } from '../../core/util.js';
+import { SEA, paintSea, paintMonopolyArt } from './monoart.js';
 
 const L = 48, R = 432, MID = 240, TOP = 62, BOT = 208;
 const INK = '#fff4dc', GOLD = '#ffd75e', GOOD = '#8ade6a', BAD = '#ff8a7a', DIM = '#bfe4e0';
@@ -121,7 +122,7 @@ function ship(E, x, y, kind) {
 const PORTS = [
   { name: 'Arab zone', good: 'glass and carpets', x: 92, col: 0xe8a02c },
   { name: 'India', good: 'cotton', x: MID, col: 0xc4623a },
-  { name: 'China', good: 'silk and porcelain', x: 388, col: 0x3c8a6a },
+  { name: 'China', good: 'silk and porcelain', x: 380, col: 0x3c8a6a },
 ];
 
 const monsoon = {
@@ -142,15 +143,15 @@ const monsoon = {
       E.add(S.add.rectangle(p.x - 24, 170, 22, 14, 0xefe0c0)); E.add(S.add.triangle(p.x - 24, 160, 0, 10, 14, 0, 28, 10, p.col));
       E.add(S.add.rectangle(p.x + 28, 164, 3, 22, 0x6a4630)); E.add(S.add.ellipse(p.x + 28, 152, 24, 9, 0x3c7a46));
       E.t(p.x, 184, p.name, 12, INK, { ox: 0.5 }).setStroke('#2a1a10', 3);
-      E.t(p.x, 196, 'sells ' + p.good, 10, GOLD, { ox: 0.5 }).setStroke('#2a1a10', 3);
-      const w = E.t(p.x, 90, '', 10, INK, { ox: 0.5, wrap: 104, align: 'center' }).setStroke('#101828', 3);
+      E.t(p.x, 196, 'sells ' + p.good, 12, GOLD, { ox: 0.5 }).setStroke('#2a1a10', 3);
+      const w = E.t(p.x, 90, '', 12, INK, { ox: 0.5, wrap: 104, align: 'center' }).setStroke('#101828', 3);
       E.add(S.add.rectangle(p.x, 160, 104, 92, 0, 0).setInteractive({ useHandCursor: true })).on('pointerdown', () => press(i));
       return w;
     });
     const vane = E.t(MID, 66, '', 12, INK, { ox: 0.5 }).setStroke('#101828', 3);
     const score = E.t(L, 68, '', 12, GOLD), hp = E.t(R, 68, '', 12, BAD, { ox: 1 });
     const boat = ship(E, x, 140, 'trader');
-    const load = E.t(x, 112, '', 10, GOLD, { ox: 0.5 }).setStroke('#101828', 3);
+    const load = E.t(x, 112, '', 12, GOLD, { ox: 0.5 }).setStroke('#101828', 3);
     const streaks = [];
     for (let i = 0; i < 14; i++) streaks.push(E.add(S.add.rectangle(L + (i * 61) % (R - L), 114 + (i * 29) % 44, 14, 1, 0xffffff, 0.5)));
     const show = () => {
@@ -171,7 +172,7 @@ const monsoon = {
     const arrive = i => {
       at = i;
       if (cargo === wants[i]) {
-        done++; cargo = -1; wants[i] = want(i); sfx.play('phase'); E.pop(PORTS[i].x, 126, 'Sold!', GOOD);
+        done++; cargo = -1; wants[i] = want(i); sfx.play('phase'); E.pop(PORTS[i].x + 40, 128, 'Sold!', GOOD);
         show();
         if (done >= NEED) return E.win('Seven cargoes across three zones, all without a war.');
       }
@@ -223,7 +224,8 @@ const monsoon = {
 
 // ---------------------------------------------------------------- 2. the monopoly
 
-const ISLES = [[96, 112, true], [112, 178, false], [216, 126, false], [272, 182, false], [328, 100, false], [388, 158, false]];
+// the first is ours
+const ISLES = [[92, 127, true], [112, 180, false], [216, 134, false], [276, 182, false], [328, 114, false], [386, 164, false]];
 
 const monopoly = {
   goal: 'Hold the Dutch spice price until the fleet sails home',
@@ -234,36 +236,58 @@ const monopoly = {
   ],
   run(E) {
     const S = E.S, TIME = 50;
-    sea(E, 0x3a7a80, 0x2a6a74, 0x1c4a5c);
-    let price = 70, time = TIME, next = 0.4, sx = 160, sy = 132, tx = sx, ty = sy;
-    const isles = ISLES.map(([x, y, ours]) => {
-      E.add(S.add.ellipse(x + 3, y + 5, 58, 24, 0x0a1a24, 0.5));
-      E.add(S.add.ellipse(x, y, 56, 24, 0xd8b078));
-      E.add(S.add.ellipse(x, y - 3, 42, 16, ours ? 0x3c8a4a : 0x2c6a3a));
+    paintMonopolyArt(S);
+    paintSea(S, ISLES);
+    const img = (x, y, key) => E.add(S.add.image(x, y, key));
+    img(SEA.x, SEA.y, 'c16_mono_sea').setOrigin(0);
+    const glints = Array.from({ length: 9 }, () => img(0, 0, 'c16_mono_glint').setAlpha(0));
+    let price = 70, time = TIME, next = 0.4, sx = 164, sy = 148, tx = sx, ty = sy, clockT = 0, wake = 0, puff = 0;
+    const isles = ISLES.map(([x, y, ours], n) => {
+      // foam breathing at the waterline, under the island
+      const foam = E.add(S.add.ellipse(x, y + 5, 68, 25).setStrokeStyle(1, 0xd8fcf0, 0.75));
+      S.tweens.add({ targets: foam, scaleX: 1.09, scaleY: 1.14, alpha: 0.1, duration: 1500, delay: n * 260, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+      img(x, y, ours ? 'c16_mono_fort' : 'c16_mono_isle' + (n % 3)).setOrigin(0.5, ours ? 41 / 62 : 31 / 52);
+      let flag = null;
       if (ours) {
-        E.add(S.add.rectangle(x - 1, y - 14, 2, 20, 0x3a2416));
-        [0xe8802e, 0xf4f1e8, 0x2f5fa8].forEach((c, i) => E.add(S.add.rectangle(x + 6, y - 22 + i * 3, 12, 3, c)));
-        E.t(x, y + 2, 'Ours', 10, INK, { ox: 0.5 }).setStroke('#101828', 3);
+        flag = img(x + 1, y - 30, 'c16_mono_flag0').setOrigin(0.1, 1);
+        E.t(x - 18, y + 13, 'Ours', 12, GOLD, { ox: 0.5 }).setStroke('#101828', 3);
       }
-      const plant = E.add(S.add.container(x, y - 4).setVisible(false));
-      const crown = S.add.circle(0, -9, 8, 0x58a848).setStrokeStyle(1, 0x10281c);
-      const fruit = [[-4, -11], [3, -7], [1, -14]].map(([a, b]) => S.add.circle(a, b, 2, 0xc8262c));
-      const bar = S.add.rectangle(-14, 6, 28, 3, 0xffd75e).setOrigin(0, 0.5);
-      plant.add([S.add.rectangle(0, -2, 3, 10, 0x6a4630), crown, ...fruit, bar]);
-      if (!ours) E.add(S.add.rectangle(x, y - 6, 60, 40, 0, 0).setInteractive({ useHandCursor: true })).on('pointerdown', () => { tx = x; ty = y + 12; });
-      return { x, y, ours, plant, bar, fruit, grow: -1, pull: 0 };
+      const plant = E.add(S.add.container(x, y + 5).setVisible(false));
+      const tree = S.add.image(0, 0, 'c16_mono_tree0').setOrigin(0.5, 33 / 36);
+      const gauge = S.add.rectangle(0, 7, 34, 6, 0x120a18).setStrokeStyle(1, 0xffe6a0);
+      const bar = S.add.rectangle(-15, 7, 30, 3, 0xffd75e).setOrigin(0, 0.5);
+      plant.add([tree, gauge, bar]);
+      // the rival who will buy this tree's crop, closing in as it ripens
+      const rival = img(x, y, 'c16_mono_rival').setVisible(false);
+      const i = { x, y, ours, plant, tree, bar, rival, flag, grow: -1, pull: 0 };
+      if (!ours) E.add(S.add.rectangle(x, y - 6, 66, 44, 0, 0).setInteractive({ useHandCursor: true })).on('pointerdown', () => { tx = x; ty = y + 12; });
+      return i;
     });
-    const boat = ship(E, sx, sy, 'dutch');
-    E.add(S.add.rectangle(L, 74, 122, 10, 0x101828).setOrigin(0, 0.5).setStrokeStyle(1, 0xfff4dc));
-    const meter = E.add(S.add.rectangle(L + 1, 74, 84, 8, 0x8ade6a).setOrigin(0, 0.5));
-    E.t(L + 128, 68, 'Price', 12, GOLD);
-    const clock = E.t(R, 68, '', 12, INK, { ox: 1 });
+    const foams = Array.from({ length: 14 }, () => img(0, 0, 'c16_mono_foam').setAlpha(0));
+    const shade = E.add(S.add.ellipse(sx + 4, sy + 9, 40, 9, 0x04101c, 0.45));
+    const boat = img(sx, sy, 'c16_mono_ship').setOrigin(0.5, 34 / 42);
+    const bits = Array.from({ length: 18 }, () => img(0, 0, 'c16_mono_bit').setVisible(false));
+    let bit = 0;
+    // leaves and earth flying as a plant comes up
+    const spray = (x, y) => {
+      for (let k = 0; k < 9; k++) {
+        const p = bits[bit++ % bits.length].setPosition(x, y - 8).setVisible(true).setAlpha(1).setTint([0x6ac050, 0x8a5a34, 0xe8343c][k % 3]);
+        S.tweens.add({ targets: p, x: x + rand(-26, 26), y: y + rand(-26, 6), alpha: 0, angle: rand(-180, 180), duration: 600, ease: 'Quad.easeOut' });
+      }
+    };
+    // the price gauge and the fleet's clock sit on the wooden shelf
+    E.t(L + 4, 63, 'Price', 12, GOLD);
+    E.add(S.add.rectangle(L + 38, 70, 100, 9, 0x120a18).setOrigin(0, 0.5).setStrokeStyle(1, 0xc89848));
+    const meter = E.add(S.add.rectangle(L + 39, 70, 84, 7, 0x8ade6a).setOrigin(0, 0.5));
+    E.add(S.add.rectangle(L + 39, 68, 98, 1, 0xffffff, 0.3).setOrigin(0));
+    const coin = img(L + 148, 70, 'c16_mono_coin');
+    const clock = E.t(R - 3, 63, '', 12, INK, { ox: 1 });
     const held = {};
     E.key = code => { held[code] = true; };
     E.keyUp = code => { held[code] = false; };
     const axis = (a, b) => (held[a] ? 1 : 0) - (held[b] ? 1 : 0);
     E.tick = dt => {
-      time -= dt; next -= dt;
+      time -= dt; next -= dt; clockT += dt;
       const age = 1 - time / TIME;
       if (next <= 0) {
         const free = isles.filter(i => !i.ours && i.grow < 0);
@@ -271,30 +295,48 @@ const monopoly = {
         next = 2.5 - age * 1.5;
       }
       const kx = clamp(axis('ArrowRight', 'ArrowLeft') + axis('KeyD', 'KeyA'), -1, 1), ky = clamp(axis('ArrowDown', 'ArrowUp') + axis('KeyS', 'KeyW'), -1, 1);
-      if (kx || ky) { tx = clamp(sx + kx * 14, L + 12, R - 12); ty = clamp(sy + ky * 14, TOP + 26, BOT - 8); }
-      const d = Math.hypot(tx - sx, ty - sy);
-      if (d > 1) { const m = Math.min(d, 118 * dt); boat.setScale(tx < sx ? -1 : 1, 1); sx += (tx - sx) / d * m; sy += (ty - sy) / d * m; }
-      boat.setPosition(sx, sy);
+      if (kx || ky) { tx = clamp(sx + kx * 14, L + 22, R - 22); ty = clamp(sy + ky * 14, TOP + 46, BOT - 8); }
+      const d = Math.hypot(tx - sx, ty - sy), moving = d > 1;
+      if (moving) { const m = Math.min(d, 118 * dt); boat.setFlipX(tx < sx - 0.5); sx += (tx - sx) / d * m; sy += (ty - sy) / d * m; }
+      const bob = Math.round(Math.sin(clockT * 3) * 1.2);
+      boat.setPosition(Math.round(sx), Math.round(sy) + bob).setAngle(Math.sin(clockT * 2.2) * 2);
+      shade.setPosition(sx + 4, sy + 7);
+      puff -= dt;
+      if (moving && puff <= 0) {
+        puff = 0.06;
+        const f = foams[wake++ % foams.length].setPosition(sx + (boat.flipX ? 17 : -17) + rand(-2, 2), sy + 4 + rand(-2, 3)).setAlpha(0.9).setScale(1);
+        S.tweens.add({ targets: f, alpha: 0, scale: 2, duration: 650 });
+      }
+      glints.forEach((g, n) => {
+        const t = clockT * 0.8 + n * 0.73, beat = Math.floor(t), phase = t - beat;
+        g.setPosition(SEA.x + 8 + (beat * 97 + n * 61) % (SEA.w - 16), SEA.y + 26 + (beat * 53 + n * 29) % (SEA.h - 36)).setAlpha(Math.max(0, Math.sin(phase * Math.PI) - 0.4));
+      });
       for (const i of isles) {
+        if (i.flag) i.flag.setTexture('c16_mono_flag' + (Math.floor(clockT * 3) % 2));
         if (i.grow < 0) continue;
         if (Math.hypot(i.x - sx, i.y + 8 - sy) < 24) {
           i.pull += dt;
-          i.plant.setAngle(Math.sin(i.pull * 40) * 14);
-          if (i.pull > 0.5) { i.grow = -1; i.plant.setVisible(false).setAngle(0); price = Math.min(100, price + 4); sfx.play('pickup'); E.pop(i.x, i.y - 20, 'Uprooted', GOOD); }
+          i.tree.setAngle(Math.sin(i.pull * 40) * 12);
+          if (i.pull > 0.5) { i.grow = -1; i.plant.setVisible(false); i.tree.setAngle(0); i.rival.setVisible(false); spray(i.x, i.y); price = Math.min(100, price + 4); sfx.play('pickup'); E.pop(i.x, i.y - 28, 'Uprooted', GOOD); }
           continue;
         }
-        i.pull = 0; i.plant.setAngle(0);
+        i.pull = 0; i.tree.setAngle(0);
         i.grow += dt / (8.5 - age * 3);
-        i.bar.width = 28 * Math.min(1, i.grow);
+        i.bar.width = 30 * Math.min(1, i.grow);
         i.bar.setFillStyle(i.grow > 0.7 ? 0xff6a5a : 0xffd75e);
-        i.fruit.forEach((f, n) => f.setVisible(i.grow > 0.3 + n * 0.2));
+        i.tree.setTexture('c16_mono_tree' + (i.grow > 0.7 ? 2 : i.grow > 0.3 ? 1 : 0));
+        const near = clamp((i.grow - 0.5) / 0.5, 0, 1), side = i.x > MID ? 1 : -1;
+        i.rival.setVisible(near > 0).setFlipX(side > 0).setAlpha(Math.min(1, near * 4))
+          .setPosition(Math.round(clamp(i.x + side * (66 - near * 30), SEA.x + 18, SEA.x + SEA.w - 18)), i.y + 8 + bob);
         if (i.grow >= 1) {
           i.grow = -1; i.plant.setVisible(false); price -= 14; sfx.play('bad');
-          E.pop(i.x, i.y - 20, 'Sold by a rival', BAD); E.say('More spice reached the market, so your price fell.', BAD);
+          S.tweens.add({ targets: i.rival, x: clamp(i.x + side * 80, SEA.x + 18, SEA.x + SEA.w - 18), alpha: 0, duration: 800 });
+          E.pop(i.x, i.y - 28, 'Sold by a rival', BAD); E.say('More spice reached the market, so your price fell.', BAD);
         }
       }
-      meter.width = Math.max(0, price * 1.2);
-      meter.setFillStyle(price < 30 ? 0xff6a5a : 0x8ade6a);
+      meter.width = Math.max(0, price * 0.98);
+      meter.setFillStyle(price < 30 ? 0xff6a5a : price < 50 ? 0xffb347 : 0x8ade6a);
+      coin.setScale(price < 30 ? 1 + Math.abs(Math.sin(clockT * 8)) * 0.25 : 1);
       clock.setText('Fleet sails in ' + Math.ceil(Math.max(0, time)));
       if (price <= 0) E.lose('Spice flooded the market and your price collapsed.');
       else if (time <= 0) E.win('The price held. The islanders paid for it with their plants.');
@@ -349,7 +391,7 @@ const harbor = {
       const x = R - 30, c = ship(E, x, 134 + rand(-8, 8), kind === 'books' ? 'dutch' : kind);
       if (kind === 'books') c.add([S.add.rectangle(10, -1, 11, 8, 0xa8743f).setStrokeStyle(1, 0x1a0c10), S.add.rectangle(10, -2, 7, 4, 0xc8262c)]);
       if (kind === 'japanese') c.add(S.add.triangle(24, 2, 0, 0, 8, 5, 0, 10, 0xffd75e));
-      c.add(txt(S, 0, 14, FLAGS[kind][0], { size: 10, color: INK, ox: 0.5, align: 'center' }).setStroke('#101828', 3));
+      c.add(txt(S, 0, 13, FLAGS[kind][0], { size: 12, spacing: -2, color: INK, ox: 0.5, align: 'center' }).setStroke('#101828', 3));
       ships.push({ kind, c, x });
     };
     const judge = (s, way) => {

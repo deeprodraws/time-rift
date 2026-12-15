@@ -217,7 +217,7 @@ export function update(S, time, dt) {
   if (st.game) { st.game.tick(dt); return; }
   for (const t of st.tears) t.setTexture(Math.floor(time / 220) % 2 ? 'c9_tear2' : 'c9_tear');
   const f = flags(S);
-  if (st.carryImg && f.carrying) st.carryImg.setPosition(Math.round(S.px), Math.round(S.py - 30 + Math.sin(time / 200)));
+  if (st.carryImg && f.carrying) st.carryImg.setPosition(S.snap(S.px), S.snap(S.py - 30 + Math.sin(time / 200)));
   goalArrow(S, time);
   if (st.herd.length) herd(S, time, dt);
   if (S.busy()) return;
@@ -441,7 +441,7 @@ function minigame(S, kind) {
   root.add(button(S, W - 120, H - 46, 72, 16, 'Stop', () => { if (!g.over) finish(false); }));
   // the painted backdrop goes in just above the panel's own plain rectangle
   root.addAt(S.add.image(42, 26, panelArt(S, kind)).setOrigin(0), 2);
-  g.msg = txt(S, W / 2, H - 62, '', { ox: 0.5, color: '#f3ecdc' });
+  g.msg = txt(S, 200, H - 62, '', { ox: 0.5, color: '#f3ecdc', wrap: 300, align: 'center' });   // left of the Stop button
   root.add(g.msg);
   ({ sort: gameSort, dome: gameDome, fly: gameFly, sail: gameSail, chant: gameChant, wrote: gameWrote })[kind](S, g);
 }

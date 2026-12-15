@@ -1,0 +1,887 @@
+{
+ "istanbul": [
+  {
+   "at": [
+    22,
+    7
+   ],
+   "key": "c20_palace",
+   "name": "The Sultan's Palace",
+   "room": "hall",
+   "style": "ottoman",
+   "people": [
+    {
+     "sprite": "c20_clerk",
+     "name": "Palace Clerk",
+     "lines": [
+      "Sultan Selim tried to build a new army and navy. Powerful men who felt threatened brought him down.",
+      "Rival ministers, scholars and soldiers pull at the throne. Weak rulers cannot hold them in line."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    15,
+    8
+   ],
+   "key": "c20_home0",
+   "name": "A Coppersmith's House",
+   "room": "workshop",
+   "style": "ottoman",
+   "people": [
+    {
+     "sprite": "c20_artisan",
+     "name": "Coppersmith",
+     "lines": [
+      "Factory goods from Europe cost less than mine. Many craft families are sliding into want.",
+      "When trade goes badly, townspeople sometimes riot. Who can blame a hungry house?"
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    33,
+    8
+   ],
+   "key": "c20_home0",
+   "name": "A Greek Merchant House",
+   "room": "home",
+   "style": "ottoman",
+   "people": [
+    {
+     "sprite": "c20_greek",
+     "name": "Greek Merchant",
+     "lines": [
+      "In the 1820s the Greeks fought for independence. European powers took their side.",
+      "The empire holds many peoples and faiths. New ideas of nationhood pull at every one of them."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    39,
+    8
+   ],
+   "key": "c20_home0",
+   "name": "A Taxpayer's House",
+   "room": "home",
+   "style": "ottoman",
+   "people": [
+    {
+     "sprite": "c20_ayan",
+     "name": "Provincial Landlord",
+     "lines": [
+      "Much of the tax we gather never reaches the capital. Local officials and I see to that.",
+      "The peasants pay in full all the same. That is how a province grows poor and a few grow rich."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    8,
+    9
+   ],
+   "key": "c20_mosque",
+   "name": "The Mosque",
+   "room": "temple",
+   "style": "ottoman",
+   "people": [
+    {
+     "sprite": "c20_ulama",
+     "name": "Mosque Scholar",
+     "lines": [
+      "Some of my colleagues fear any Western school. Others say useful learning harms no true faith.",
+      "Islam ties our people together. Changes that ignore it will find few friends."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    9,
+    20
+   ],
+   "key": "c20_barracks",
+   "name": "The Old Barracks",
+   "room": "guard",
+   "style": "ottoman",
+   "people": [
+    {
+     "sprite": "c20_janissary",
+     "name": "Janissary Elder",
+     "lines": [
+      "Once we were the finest foot soldiers in the world. Now armies with new drill and guns pass us by.",
+      "Many of us keep trades on the side. We guard our privileges as closely as any fortress."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    35,
+    21
+   ],
+   "key": "c20_barracks",
+   "name": "The New Army Barracks",
+   "room": "guard",
+   "style": "ottoman",
+   "people": [
+    {
+     "sprite": "c20_soldier",
+     "name": "New Recruit",
+     "lines": [
+      "We drill in the European manner and carry new weapons. The sultan is counting on us.",
+      "Russia and Austria have taken Ottoman land for a century. Someone has to stop it."
+     ]
+    }
+   ]
+  }
+ ],
+ "istanbul08": [
+  {
+   "at": [
+    34,
+    7
+   ],
+   "key": "c20_station",
+   "name": "The Railway Station",
+   "room": "hall",
+   "style": "ottoman",
+   "people": [
+    {
+     "sprite": "c20_german",
+     "name": "German Engineer",
+     "lines": [
+      "Railways came in the 1860s. They move troops and grain, and tie far provinces to the capital.",
+      "European money built much of this. Debt gives lenders a voice in Ottoman affairs."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    7,
+    8
+   ],
+   "key": "c20_press",
+   "name": "The Printing House",
+   "room": "workshop",
+   "style": "ottoman",
+   "people": [
+    {
+     "sprite": "c20_printer",
+     "name": "Typesetter",
+     "lines": [
+      "The first Ottoman press opened in 1727, long after Europe's. Now we are racing to catch up.",
+      "Young officials and officers read new ideas here, about law, science and the nation."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    40,
+    9
+   ],
+   "key": "c20_home0",
+   "name": "A Lawyer's House",
+   "room": "home",
+   "style": "ottoman",
+   "people": [
+    {
+     "sprite": "c20_clerk",
+     "name": "Law Clerk",
+     "lines": [
+      "The Tanzimat brought new law codes. Christians and Jews gained a firmer legal footing.",
+      "The constitution of 1876 borrowed much from Europe. The sultan soon set it aside."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    18,
+    10
+   ],
+   "key": "c20_home1",
+   "name": "A Schoolteacher's House",
+   "room": "home",
+   "style": "ottoman",
+   "people": [
+    {
+     "sprite": "c20_teacher",
+     "name": "Girls' School Teacher",
+     "lines": [
+      "Reformers argue that a nation cannot be strong if half its people are never taught.",
+      "Women in the towns are winning more schooling. Village life has changed much less."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    22,
+    22
+   ],
+   "key": "c20_news",
+   "name": "The Newspaper Office",
+   "room": "shop",
+   "style": "ottoman",
+   "people": [
+    {
+     "sprite": "c20_editor",
+     "name": "Assistant Editor",
+     "lines": [
+      "The Young Turks wrote in Turkish and prized Turkish identity. Arab subjects grow uneasy.",
+      "In 1908 the officers ended the sultan's real power. Now soldiers hold the reins."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    35,
+    22
+   ],
+   "key": "c20_barracks",
+   "name": "The City Barracks",
+   "room": "guard",
+   "style": "ottoman",
+   "people": [
+    {
+     "sprite": "c20_officer",
+     "name": "Young Officer",
+     "lines": [
+      "We lost more wars in the Balkans and lost Libya to Italy. Our new government is not yet steady.",
+      "We cannot bring ourselves to give up the Ottoman family. A sultan still sits on the throne."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    9,
+    23
+   ],
+   "key": "c20_mosque",
+   "name": "The Neighborhood Mosque",
+   "room": "temple",
+   "style": "ottoman",
+   "people": [
+    {
+     "sprite": "c20_ulama",
+     "name": "Old Imam",
+     "lines": [
+      "The new men speak much of science and little of God. I pray they do not forget who their people are."
+     ]
+    }
+   ]
+  }
+ ],
+ "cairo": [
+  {
+   "at": [
+    30,
+    4
+   ],
+   "key": "c20_tent",
+   "name": "A Bedouin Guide's Tent",
+   "room": "home",
+   "style": "cloth",
+   "people": [
+    {
+     "sprite": "c20_nomad",
+     "name": "Desert Guide",
+     "lines": [
+      "In 1798 the French crushed the Mamluk horsemen near the pyramids. The shock ran through the Muslim world.",
+      "It was British ships, not Egyptian arms, that cut the French off. That was a bitter thought."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    24,
+    7
+   ],
+   "key": "c20_azhar",
+   "name": "Al-Azhar Mosque School",
+   "room": "school",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c20_revivalist",
+     "name": "Al-Azhar Scholar",
+     "lines": [
+      "Our scholar Muhammad Abduh says Muslims can learn modern science and remain faithful.",
+      "Al-Afghani urged Muslims to unite, learn from the West and resist its power."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    15,
+    8
+   ],
+   "key": "c20_home1",
+   "name": "A Merchant's House",
+   "room": "shop",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c20_banker",
+     "name": "Cotton Dealer",
+     "lines": [
+      "Cotton made landlords rich. Most peasants who grow it still go hungry.",
+      "Egypt sells one great crop. When its price falls, the whole country feels it."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    32,
+    7
+   ],
+   "key": "c20_tent",
+   "name": "A Cloth Stall Tent",
+   "room": "shop",
+   "style": "cloth",
+   "people": [
+    {
+     "sprite": "c20_weaver",
+     "name": "Cloth Seller",
+     "lines": [
+      "Muhammad Ali built factories to make our own goods. Many of them did not last.",
+      "He built an army on European lines too, and even challenged the Ottoman sultan."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    4,
+    12
+   ],
+   "key": "c20_home2",
+   "name": "A Peasant Family's House",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c20_farmer",
+     "name": "Peasant Farmer",
+     "lines": [
+      "Muhammad Ali taxed us hard and took our sons for his army.",
+      "His heirs borrowed heavily. It is the villages that must pay the interest."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    15,
+    12
+   ],
+   "key": "c20_home2",
+   "name": "A Veteran's House",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c20_veteran",
+     "name": "Army Veteran",
+     "lines": [
+      "Colonel Arabi rose in 1882 for Egyptian officers and Egyptians. The British came and crushed us.",
+      "They say they will stay a short while, to guard their canal and their loans."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    9,
+    22
+   ],
+   "key": "c20_kpalace",
+   "name": "The Khedive's Palace",
+   "room": "hall",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c20_treasurer",
+     "name": "Palace Treasurer",
+     "lines": [
+      "The Suez Canal opened in 1869, a marvel. But the debts grew, and Egypt's shares were sold.",
+      "Lenders now check our accounts. Who rules a country that cannot pay?"
+     ]
+    }
+   ]
+  }
+ ],
+ "sudan": [
+  {
+   "at": [
+    11,
+    4
+   ],
+   "key": "c20_tent",
+   "name": "A Herdsman's Tent",
+   "room": "home",
+   "style": "cloth",
+   "people": [
+    {
+     "sprite": "c20_nomad",
+     "name": "Herdsman",
+     "lines": [
+      "Egyptian officials took heavy taxes from us. People were ready to follow someone who said no."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    5,
+    5
+   ],
+   "key": "c20_tent",
+   "name": "A Follower's Tent",
+   "room": "home",
+   "style": "cloth",
+   "people": [
+    {
+     "sprite": "c20_sufi",
+     "name": "Sufi Disciple",
+     "lines": [
+      "Muhammad Ahmad came from a Sufi brotherhood. His followers call him the Mahdi, the guided one.",
+      "He teaches that faith here must be purified, and foreign control thrown off."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    33,
+    5
+   ],
+   "key": "c20_tent",
+   "name": "A Horseman's Tent",
+   "room": "guard",
+   "style": "cloth",
+   "people": [
+    {
+     "sprite": "c20_horseman",
+     "name": "Mounted Fighter",
+     "lines": [
+      "In 1883 we beat an army sent against us. Then Khartoum became our great goal.",
+      "We gathered guns from the armies we defeated."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    22,
+    8
+   ],
+   "key": "c20_mudhouse",
+   "name": "The Judge's House",
+   "room": "hall",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c20_judge",
+     "name": "Religious Judge",
+     "lines": [
+      "The Khalifa Abdallahi leads now, after the Mahdi. He builds a state on strict religious law."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    15,
+    8
+   ],
+   "key": "c20_home2",
+   "name": "A Farmer's House",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c20_sfarmer",
+     "name": "River Farmer",
+     "lines": [
+      "The Mahdi's call promised relief from unjust taxes. Years of war have been hard on fields."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    29,
+    8
+   ],
+   "key": "c20_home2",
+   "name": "A Widow's House",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c20_weaver",
+     "name": "Sudanese Widow",
+     "lines": [
+      "War took many men from this river. Those of us left plant, weave and keep the children fed."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    8,
+    7
+   ],
+   "key": "c20_tent",
+   "name": "A Water Carrier's Tent",
+   "room": "home",
+   "style": "cloth",
+   "people": [
+    {
+     "sprite": "c20_boat",
+     "name": "River Boatman",
+     "lines": [
+      "The Nile is the road of this land. Whoever holds the river towns holds the Sudan."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    36,
+    7
+   ],
+   "key": "c20_tent",
+   "name": "A Teacher's Tent",
+   "room": "school",
+   "style": "cloth",
+   "people": [
+    {
+     "sprite": "c20_teacher",
+     "name": "Quran Teacher",
+     "lines": [
+      "Movements to renew Islam by holy struggle have spread in several parts of Africa.",
+      "Children here learn to recite first. The words stay with them all their lives."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    3,
+    9
+   ],
+   "key": "c20_tent",
+   "name": "A Soldier's Tent",
+   "room": "guard",
+   "style": "cloth",
+   "people": [
+    {
+     "sprite": "c20_soldier",
+     "name": "Young Spearman",
+     "lines": [
+      "Spears and courage face machine guns and artillery. In 1898 the British broke our army."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    31,
+    9
+   ],
+   "key": "c20_tent",
+   "name": "A Trader's Tent",
+   "room": "shop",
+   "style": "cloth",
+   "people": [
+    {
+     "sprite": "c20_artisan",
+     "name": "Traveling Trader",
+     "lines": [
+      "Europe is dividing up Africa. The Sudan is one more prize they want, for the Nile."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    38,
+    10
+   ],
+   "key": "c20_tent",
+   "name": "The Grain Tent",
+   "room": "store",
+   "style": "cloth",
+   "people": [
+    {
+     "sprite": "c20_sfarmer",
+     "name": "Grain Keeper",
+     "lines": [
+      "We count the sacks with care. An army must eat, and so must the villages."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    35,
+    19
+   ],
+   "key": "c20_mudhouse",
+   "name": "The Treasury House",
+   "room": "store",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c20_clerk",
+     "name": "Treasury Scribe",
+     "lines": [
+      "Every new state needs revenue. We record the tithes and what is taken in war."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    9,
+    20
+   ],
+   "key": "c20_mudhouse",
+   "name": "A Refugee Family's House",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c20_refugee",
+     "name": "Displaced Mother",
+     "lines": [
+      "In North Africa the French took Algeria, then Tunisia. Italy took Libya. Few lands are left free."
+     ]
+    }
+   ]
+  }
+ ],
+ "canton": [
+  {
+   "at": [
+    22,
+    8
+   ],
+   "key": "c20_yamen",
+   "name": "The Magistrate's Yamen",
+   "room": "hall",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c20_official",
+     "name": "Canton Official",
+     "lines": [
+      "The emperor sent Commissioner Lin to stop opium. He blockaded the traders and seized their stocks.",
+      "The war that followed showed our junks could not stand against British warships."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    8,
+    8
+   ],
+   "key": "c20_chouse",
+   "name": "A Scholar's House",
+   "room": "home",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c20_candidate",
+     "name": "Failed Candidate",
+     "lines": [
+      "Rich families now buy degrees and posts. Officials squeeze peasants to earn the money back.",
+      "Hong Xiuquan failed the exams four times. Then he led the Taiping against the whole system."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    36,
+    8
+   ],
+   "key": "c20_chouse",
+   "name": "A Tea Dealer's House",
+   "room": "shop",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c20_tea",
+     "name": "Tea Merchant",
+     "lines": [
+      "Britain bought our tea and silk and paid in silver. Then it found something to sell us: opium.",
+      "Addiction ruins families, and now silver drains out of China."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    15,
+    8
+   ],
+   "key": "c20_home3",
+   "name": "A Boat Family's House",
+   "room": "home",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c20_junkcap",
+     "name": "Junk Captain",
+     "lines": [
+      "After the war of 1839 to 1842 China had to open more ports and give up Hong Kong."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    30,
+    8
+   ],
+   "key": "c20_home3",
+   "name": "A Peasant Family's House",
+   "room": "home",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c20_farmer",
+     "name": "Village Woman",
+     "lines": [
+      "There are so many more of us now, and no empty land. Dikes go unrepaired and floods come.",
+      "Daughters are still valued below sons. In the Taiping army, women even fought in their own units."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    34,
+    21
+   ],
+   "key": "c20_factory",
+   "name": "The Foreign Trading House",
+   "room": "store",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c20_british",
+     "name": "British Trader",
+     "lines": [
+      "For years we could trade only here at Canton, through approved Chinese merchants. We wanted more."
+     ]
+    },
+    {
+     "sprite": "c20_comprador",
+     "name": "Chinese Go-Between",
+     "lines": [
+      "I deal between foreign firms and Chinese sellers. A new merchant class grows in the port cities."
+     ]
+    }
+   ]
+  }
+ ],
+ "beijing": [
+  {
+   "at": [
+    37,
+    8
+   ],
+   "key": "c20_legation",
+   "name": "The Foreign Legation",
+   "room": "hall",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c20_diplomat",
+     "name": "Foreign Envoy",
+     "lines": [
+      "In 1900 the Boxers besieged the foreigners here. Armies of several powers marched in to end it.",
+      "After that the powers pressed China even harder, and provincial leaders grew stronger."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    6,
+    9
+   ],
+   "key": "c20_home3",
+   "name": "A Reformer's House",
+   "room": "home",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c20_reformer",
+     "name": "Reformer",
+     "lines": [
+      "In the self-strengthening movement, provincial leaders built arsenals and shipyards.",
+      "But borrowing machines without changing how we are governed was not enough."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    8,
+    22
+   ],
+   "key": "c20_yamen",
+   "name": "A Government Yamen",
+   "room": "hall",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c20_examiner",
+     "name": "Senior Examiner",
+     "lines": [
+      "In 1905 the examinations were abolished. A system many centuries old came to its end.",
+      "In 1912 the last emperor left the throne. What will take its place is not yet clear."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    16,
+    27
+   ],
+   "key": "c20_home3",
+   "name": "A Student's House",
+   "room": "home",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c20_student",
+     "name": "Returned Student",
+     "lines": [
+      "I studied Western learning. Some of us now work in secret to overthrow the Qing altogether."
+     ]
+    }
+   ]
+  }
+ ]
+}

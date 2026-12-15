@@ -1,0 +1,373 @@
+{
+ "batavia": [
+  {
+   "at": [
+    5,
+    6
+   ],
+   "key": "c18_canalhouse",
+   "name": "A Company Clerk's House",
+   "room": "home",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c18_clerk",
+     "name": "Company Clerk",
+     "lines": [
+      "The directors at home wanted profit, not land. Wars and governing cost money.",
+      "Yet we backed one Javanese prince after another, and each grateful ruler gave us more territory."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    18,
+    6
+   ],
+   "key": "c18_canalhouse",
+   "name": "A Javanese Trader's House",
+   "room": "home",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c18_merchant",
+     "name": "Javanese Merchant",
+     "lines": [
+      "Coffee grows so well in the hills that villages are now pressed to deliver it to the Dutch.",
+      "Our own lords collect it for them. To farmers the face at the door looks much the same."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    36,
+    8
+   ],
+   "key": "c18_villa",
+   "name": "A Company Officer's Villa",
+   "room": "home",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c18_wife",
+     "name": "Household Manager",
+     "lines": [
+      "Many Dutchmen here live with or marry Asian women. Later generations will frown on it far more.",
+      "We borrow local food, dress and customs. Europeans have not yet shut themselves off."
+     ]
+    }
+   ]
+  }
+ ],
+ "plassey": [
+  {
+   "at": [
+    34,
+    8
+   ],
+   "key": "c18_pavilion",
+   "name": "The Nawab's Pavilion",
+   "room": "hall",
+   "style": "cloth",
+   "people": [
+    {
+     "sprite": "c18_messenger",
+     "name": "Court Messenger",
+     "lines": [
+      "After the Mughal emperor Aurangzeb died in 1707, the center grew weak and regions went their own way.",
+      "Indian princes thought they could use the British against their rivals, then send them off."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    8,
+    23
+   ],
+   "key": "c18_bankhouse",
+   "name": "A Banker's House",
+   "room": "shop",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c18_banker",
+     "name": "Banker's Son",
+     "lines": [
+      "Britain and France fight each other around the world. India is one of their battlefields.",
+      "Great bankers here had grievances against our nawab. Money can change sides before soldiers do."
+     ]
+    }
+   ]
+  }
+ ],
+ "calcutta": [
+  {
+   "at": [
+    37,
+    6
+   ],
+   "key": "c18_bungalow",
+   "name": "A Company Family's Bungalow",
+   "room": "home",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c18_oldclerk",
+     "name": "Retired Company Man",
+     "lines": [
+      "Many of us once grew rich by bribes and private dealing. People at home called such men nabobs.",
+      "Lord Cornwallis cleaned up the service in the 1790s, and also shut Indians out of high posts."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    22,
+    7
+   ],
+   "key": "c18_govhouse",
+   "name": "Government House",
+   "room": "hall",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c18_judge",
+     "name": "British Judge",
+     "lines": [
+      "Much of India is ruled directly from three presidencies: Madras, Calcutta and Bombay.",
+      "The rest is left to Indian princes, with our agents watching at their courts."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    7,
+    8
+   ],
+   "key": "c18_school",
+   "name": "The English School",
+   "room": "school",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c18_teacher",
+     "name": "English Teacher",
+     "lines": [
+      "Macaulay wants English schools to train Indians in Western learning and manners.",
+      "Some pupils are reading about liberty and nations. I wonder what they will do with those ideas."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    36,
+    12
+   ],
+   "key": "c18_chapel",
+   "name": "The Mission Chapel",
+   "room": "temple",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c18_missionary",
+     "name": "Evangelical Preacher",
+     "lines": [
+      "A religious revival at home moved many of us to seek reforms here, not only trade.",
+      "Ram Mohan Roy, an Indian scholar, joined the fight to end the burning of widows."
+     ]
+    }
+   ]
+  }
+ ],
+ "delhi": [
+  {
+   "at": [
+    22,
+    7
+   ],
+   "key": "c18_redfort",
+   "name": "A Hall in the Red Fort",
+   "room": "hall",
+   "style": "mughal",
+   "people": [
+    {
+     "sprite": "c18_courtlady",
+     "name": "Lady of the Court",
+     "lines": [
+      "The emperor still has his title, but real power has slipped from this fort to the British.",
+      "In 1857 a great rebellion spread across northern India. Princes, peasants and soldiers joined in."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    9,
+    22
+   ],
+   "key": "c18_barracks",
+   "name": "The Sepoy Barracks",
+   "room": "guard",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c18_subedar",
+     "name": "Indian Officer",
+     "lines": [
+      "New rifle cartridges were said to be greased with cow and pig fat. Hindus and Muslims were both offended.",
+      "The anger ran deeper than grease. Many feared the British meant to overturn our ways of life."
+     ]
+    }
+   ]
+  }
+ ],
+ "natal": [
+  {
+   "at": [
+    11,
+    5
+   ],
+   "key": "c18_hut",
+   "name": "A Zulu Family's House",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c18_elder",
+     "name": "Zulu Grandmother",
+     "lines": [
+      "Our wealth is in cattle. When newcomers take grazing land, they take our life with it."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    6,
+    6
+   ],
+   "key": "c18_hut",
+   "name": "A Zulu Warrior's House",
+   "room": "guard",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c18_induna",
+     "name": "Zulu Commander",
+     "lines": [
+      "Our army fights in trained regiments with hide shields and short stabbing spears.",
+      "At Isandlwana in 1879 we beat a British army. They came back with far more men and guns."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    35,
+    7
+   ],
+   "key": "c18_farmhouse",
+   "name": "A Boer Farmhouse",
+   "room": "home",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c18_boer",
+     "name": "Boer Farmer",
+     "lines": [
+      "Our forebears were Dutch settlers at the Cape. When British rule came, many of us trekked inland.",
+      "Later diamonds and gold were found in Boer lands, and the quarrel with Britain grew into war."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    8,
+    10
+   ],
+   "key": "c18_hut",
+   "name": "A Herder's House",
+   "room": "home",
+   "style": "earth",
+   "people": [
+    {
+     "sprite": "c18_herder",
+     "name": "Herder",
+     "lines": [
+      "Europeans call each of our peoples a tribe and count us that way. It suits them to keep us divided.",
+      "Missionaries and officials come with schools and taxes. Taxes push men to work for wages."
+     ]
+    }
+   ]
+  }
+ ],
+ "honolulu": [
+  {
+   "at": [
+    22,
+    8
+   ],
+   "key": "c18_palace",
+   "name": "The Royal Palace",
+   "room": "hall",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c18_hawelder",
+     "name": "Palace Attendant",
+     "lines": [
+      "King Kamehameha used Western weapons and advisors to unite the islands into one kingdom.",
+      "Our later rulers treasured Hawaiian song and culture, while outsiders gained more and more power."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    7,
+    8
+   ],
+   "key": "c18_mission",
+   "name": "The Mission House",
+   "room": "school",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c18_preacher",
+     "name": "Mission Teacher",
+     "lines": [
+      "Missionaries came from New England and opened schools. Many Hawaiians learned to read.",
+      "Diseases from outside have killed great numbers of islanders. It is a grave and terrible loss."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    36,
+    20
+   ],
+   "key": "c18_mill",
+   "name": "The Sugar Mill",
+   "room": "workshop",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c18_worker",
+     "name": "Plantation Worker",
+     "lines": [
+      "Planters brought workers like me from Asia, because Hawaiian numbers had fallen so far.",
+      "American planters want annexation so their sugar sells more easily. In 1898 they get it."
+     ]
+    }
+   ]
+  }
+ ]
+}

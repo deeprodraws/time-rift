@@ -565,7 +565,7 @@ export default class SailScene extends Phaser.Scene {
       if (dx || dy) steer = Math.atan2(dy, dx);
       else {
         const p = this.input.activePointer;
-        if (p.isDown && p.worldY > TOP && p.worldY < H - BOT) {
+        if (p.primaryDown && p.worldY > TOP && p.worldY < H - BOT) {
           const tx = p.worldX + this.camX - this.bx, ty = p.worldY + this.camY - this.by;
           if (Math.hypot(tx, ty) > 10) steer = Math.atan2(ty, tx);
         }

@@ -101,7 +101,7 @@ const LEGS = [
 
 function rail(S, root, finish) {
   frame(S, root, {
-    goal: 'Lay the line before the clock runs out. Grab iron, dodge the rocks!',
+    goal: 'Lay the line in time. Grab iron, dodge the rocks!',
     how: 'Up and Down (or W and S, or click above and below) to steer the track.',
     lost: 'The line stopped short',
     learn: ['Russia linked Europe to the Pacific with the trans-Siberian line', 'Railways stimulated iron, coal and exports', 'Japan also built its railroads with the state in the lead'],

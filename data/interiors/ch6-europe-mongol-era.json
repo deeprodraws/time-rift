@@ -1,0 +1,653 @@
+{
+ "london": [
+  {
+   "at": [
+    11,
+    7
+   ],
+   "key": "c6_parliament",
+   "name": "The Houses of Parliament",
+   "room": "hall",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c6_officer",
+     "name": "Parliament Clerk",
+     "lines": [
+      "The Lords speak for nobles and church leaders, the Commons for wealthy townspeople. Most English folk have no voice here at all."
+     ]
+    },
+    {
+     "sprite": "c6_commoner",
+     "name": "Town Delegate",
+     "lines": [
+      "France and Spain have meetings like ours too. Kings want money, and assemblies want something back for it."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    34,
+    7
+   ],
+   "key": "c6_church",
+   "name": "The Parish Church",
+   "room": "temple",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c6_priest",
+     "name": "Parish Priest",
+     "lines": [
+      "Christians here hold Mary, the mother of Jesus, very dear. People pray to her as a merciful helper."
+     ]
+    },
+    {
+     "sprite": "c6_pilgrim",
+     "name": "Church Visitor",
+     "lines": [
+      "In Bohemia, Jan Hus took up ideas like Wycliffe's. He was burned for heresy in 1415, but many still follow his words."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    31,
+    15
+   ],
+   "key": "c6_guildhall",
+   "name": "The Merchants' Guildhall",
+   "room": "hall",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c6_merchant",
+     "name": "Guild Elder",
+     "lines": [
+      "Some traders risk money far abroad hoping for profit. That is the start of capitalism, though most folk do not live that way."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    38,
+    13
+   ],
+   "key": "c6_house",
+   "name": "A Townsman's House",
+   "room": "home",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c6_mother",
+     "name": "Young Mother",
+     "lines": [
+      "I married in my late twenties, and our house holds just us and the children. Few grandparents live long enough to share it."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    17,
+    21
+   ],
+   "key": "c6_house",
+   "name": "A Widow's House",
+   "room": "home",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c6_mother",
+     "name": "Old Widow",
+     "lines": [
+      "When prices or fears run high, anger turns on people who seem different. Jews have suffered new attacks and harsh laws. It is cruel."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    26,
+    21
+   ],
+   "key": "c6_house",
+   "name": "A Dockworker's House",
+   "room": "home",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c6_worker",
+     "name": "Dockworker",
+     "lines": [
+      "There are more of us in the city now, but London is still small beside the great cities of Asia."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    5,
+    21
+   ],
+   "key": "c6_shop",
+   "name": "A Cloth Dyer's Shop",
+   "room": "shop",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c6_clothier2",
+     "name": "Cloth Dyer",
+     "lines": [
+      "Not all cloth is made under guild rules. In Flanders and Italy, many weave at home for a merchant who sells it far away."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    13,
+    21
+   ],
+   "key": "c6_shop",
+   "name": "A Spice Seller's Shop",
+   "room": "shop",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c6_merchant",
+     "name": "Spice Seller",
+     "lines": [
+      "Italian ships bring pepper from eastern ports. Northern towns send goods through leagues of trading cities."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    31,
+    21
+   ],
+   "key": "c6_shop",
+   "name": "A Jeweler's Shop",
+   "room": "shop",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c6_apprentice",
+     "name": "Goldsmith's Boy",
+     "lines": [
+      "Have you heard of Jacques Coeur of France? He grew rich trading with the Middle East, and jealous nobles brought him down."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    40,
+    21
+   ],
+   "key": "c6_shop",
+   "name": "A Bookseller's Stall",
+   "room": "shop",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c6_student",
+     "name": "Copyist",
+     "lines": [
+      "Contacts with Asia are bringing us new things, printing among them. Think how many books there could be one day."
+     ]
+    }
+   ]
+  }
+ ],
+ "england": [
+  {
+   "at": [
+    5,
+    6
+   ],
+   "key": "c6_cottage",
+   "name": "A Farming Family's Cottage",
+   "room": "home",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c6_mother",
+     "name": "Farm Woman",
+     "lines": [
+      "Most of us never trade far. We grow grain on the lord's manor and buy little more than salt and iron."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    20,
+    12
+   ],
+   "key": "c6_feasthall",
+   "name": "The Merchants' Feast Hall",
+   "room": "hall",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c6_feaster",
+     "name": "Guild Brother",
+     "lines": [
+      "Merchant guilds share both the gains and the company. We eat together, help sick members and bury our dead."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    13,
+    11
+   ],
+   "key": "c6_house",
+   "name": "A Neighbor's House",
+   "room": "home",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c6_brewer",
+     "name": "Alewife",
+     "lines": [
+      "Some folk say buying cheap and selling dear is sinful. The Church has long been wary of traders, yet trade keeps growing."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    27,
+    11
+   ],
+   "key": "c6_house",
+   "name": "A Serf Family's House",
+   "room": "home",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c6_serf",
+     "name": "Serf",
+     "lines": [
+      "A serf may not leave the land as he pleases. We work the lord's fields some days and our own strips on the others."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    28,
+    18
+   ],
+   "key": "c6_chapel",
+   "name": "The Village Chapel",
+   "room": "temple",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c6_priest",
+     "name": "Village Priest",
+     "lines": [
+      "Christian folk here mix deep faith with feast days and merry journeys to holy places. Both are part of village life."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    35,
+    14
+   ],
+   "key": "c6_hut",
+   "name": "A Hermit's Hut",
+   "room": "home",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c6_hermit",
+     "name": "Forest Hermit",
+     "lines": [
+      "Every so often Christians feel the Church has grown too worldly, and some leave comfort behind to live more simply."
+     ]
+    }
+   ]
+  }
+ ],
+ "constantinople": [
+  {
+   "at": [
+    12,
+    9
+   ],
+   "key": "c6_bigchurch",
+   "name": "The Great Church of Holy Wisdom",
+   "room": "temple",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c6_priest",
+     "name": "Church Deacon",
+     "lines": [
+      "Western Christians follow the pope. We Orthodox do not. The split between our churches was old before this attack."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    5,
+    16
+   ],
+   "key": "c6_byzhouse",
+   "name": "A Silk Weaver's House",
+   "room": "home",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c6_mother",
+     "name": "Silk Weaver",
+     "lines": [
+      "The empire will be restored in some decades, people hope. Even so, I doubt it will ever be as strong again."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    34,
+    16
+   ],
+   "key": "c6_byzhouse",
+   "name": "A Soldier's Widow's House",
+   "room": "home",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c6_poor2",
+     "name": "Widow",
+     "lines": [
+      "Long before these knights came, we were already losing ground. Turks were pressing in from the east, year after year."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    28,
+    19
+   ],
+   "key": "c6_byzhouse",
+   "name": "A Scholar's House",
+   "room": "home",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c6_byzscholar",
+     "name": "Old Teacher",
+     "lines": [
+      "Small kingdoms such as Serbia are rising in the Balkans. In time, the Ottoman Turks may trouble them all."
+     ]
+    }
+   ]
+  }
+ ],
+ "rus": [
+  {
+   "at": [
+    26,
+    11
+   ],
+   "key": "c6_moscow",
+   "name": "The Prince's Palace in Moscow",
+   "room": "hall",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c6_noble",
+     "name": "Palace Steward",
+     "lines": [
+      "From the 1380s our Moscow princes begin to win real battles against the Mongols. Collecting their tribute first made us strong."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    10,
+    9
+   ],
+   "key": "c6_rchurch",
+   "name": "A Russian Church",
+   "room": "temple",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c6_priest",
+     "name": "Orthodox Priest",
+     "lines": [
+      "Our faith and our art came from Byzantium. Now that Constantinople is weaker, the Russian church must stand more on its own."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    5,
+    17
+   ],
+   "key": "c6_izba",
+   "name": "A Fur Trapper's Izba",
+   "room": "home",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c6_mother",
+     "name": "Trapper's Wife",
+     "lines": [
+      "Before the Mongols came, we were already hurting. Trade with Constantinople was drying up, and Kiev was losing strength."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    15,
+    18
+   ],
+   "key": "c6_izba",
+   "name": "A Potter's Izba",
+   "room": "home",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c6_worker",
+     "name": "Potter",
+     "lines": [
+      "In the west of our lands trade has nearly stopped. Some years I swap pots for grain and see no coin at all."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    30,
+    19
+   ],
+   "key": "c6_izba",
+   "name": "A Farming Family's Izba",
+   "room": "home",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c6_mother",
+     "name": "Grandmother",
+     "lines": [
+      "The khan leaves our princes in place, but they must travel to his court to keep their seats. A long, anxious road."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    35,
+    10
+   ],
+   "key": "c6_tatartent",
+   "name": "The Tatar Official's Tent",
+   "room": "hall",
+   "style": "cloth",
+   "people": [
+    {
+     "sprite": "c6_tatar",
+     "name": "Tatar Scribe",
+     "lines": [
+      "We pushed into Poland and Hungary too, yet set up no state there. Russia we hold from a distance."
+     ]
+    }
+   ]
+  }
+ ],
+ "france": [
+  {
+   "at": [
+    18,
+    10
+   ],
+   "key": "c6_cathedral",
+   "name": "Amiens Cathedral",
+   "room": "temple",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c6_pilgrim",
+     "name": "Visitor",
+     "lines": [
+      "This Gothic style reaches for heaven with pointed arches and tall walls of colored glass. I feel very small in here."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    6,
+    9
+   ],
+   "key": "c6_school",
+   "name": "A School of Theology",
+   "room": "school",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c6_aquinas",
+     "name": "Young Theologian",
+     "lines": [
+      "Brother Thomas holds that reason and faith can work together. Some churchmen think he trusts reason too much."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    28,
+    11
+   ],
+   "key": "c6_house",
+   "name": "A Merchant Family's House",
+   "room": "home",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c6_couple",
+     "name": "Young Wife",
+     "lines": [
+      "In romances a knight adores a lady with great passion and fine manners. They call it courtly love."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    32,
+    11
+   ],
+   "key": "c6_house",
+   "name": "A Poet's House",
+   "room": "home",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c6_painter",
+     "name": "Young Poet",
+     "lines": [
+      "Dante wrote his great Divine Comedy in Italian, not Latin. Writers now dare to use the speech people know."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    26,
+    19
+   ],
+   "key": "c6_house",
+   "name": "A Peasant's House",
+   "room": "home",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c6_peasant",
+     "name": "Plowman",
+     "lines": [
+      "In 1358 French peasants rose against their lords. They wanted an end to heavy dues and a fairer share of the land."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    31,
+    19
+   ],
+   "key": "c6_house",
+   "name": "A Royal Tax Clerk's House",
+   "room": "home",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c6_royal",
+     "name": "Tax Clerk",
+     "lines": [
+      "Our kings are building a government of paid officials and soldiers. Still, great nobles guard their own lands closely."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    8,
+    19
+   ],
+   "key": "c6_house",
+   "name": "A Traveler's Lodging",
+   "room": "home",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c6_trader",
+     "name": "Traveler from Italy",
+     "lines": [
+      "At home our cities rule themselves. Some send envoys to other courts and even count their own people."
+     ]
+    }
+   ]
+  }
+ ]
+}

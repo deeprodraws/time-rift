@@ -1,0 +1,498 @@
+{
+ "moscow": [
+  {
+   "at": [
+    33,
+    9
+   ],
+   "key": "c14_palace",
+   "name": "The Kremlin Palace",
+   "room": "hall",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c14_courtier",
+     "name": "Palace Secretary",
+     "lines": [
+      "Our first tsars had family trees written out to show they were the rightful rulers of Russia.",
+      "Ivan the Great married the niece of the last Byzantine emperor. Moscow calls itself the third Rome."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    12,
+    10
+   ],
+   "key": "c14_cathedral_bare",
+   "name": "The Cathedral",
+   "room": "temple",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c14_priest",
+     "name": "Cathedral Deacon",
+     "lines": [
+      "We stayed Orthodox Christians under the Mongols. The faith is one thing they did not change.",
+      "The ruler now stands as protector of the Church, much as the emperors of Byzantium did."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    20,
+    17
+   ],
+   "key": "c14_ktower",
+   "name": "A Kremlin Tower Guardroom",
+   "room": "guard",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c14_guard",
+     "name": "Tower Guard",
+     "lines": [
+      "After Ivan the Terrible died with no heir, nobles fought over power. We call it the Time of Troubles.",
+      "Swedes and Poles attacked us then. In 1613 the nobles chose a Romanov, and order returned."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    25,
+    17
+   ],
+   "key": "c14_ktower",
+   "name": "A Kremlin Archive Tower",
+   "room": "store",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c14_prince",
+     "name": "Young Clerk",
+     "lines": [
+      "Records here list land the tsar has given to nobles. In return they owe him service.",
+      "The Romanov family will keep the throne until the great revolution of 1917, though I cannot know it yet."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    7,
+    27
+   ],
+   "key": "c14_boyarhouse",
+   "name": "A Boyar's House",
+   "room": "home",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c14_noblewoman",
+     "name": "Boyar Wife",
+     "lines": [
+      "Tsar Ivan the Fourth had many boyars killed. He did not trust great families like ours.",
+      "A noble family lives from land and the people on it. Trade is not thought a proper thing for us."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    40,
+    28
+   ],
+   "key": "c14_izba",
+   "name": "A City Log House",
+   "room": "home",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c14_townwoman",
+     "name": "Moscow Woman",
+     "lines": [
+      "Russia has few large towns and few merchants. Most folk are tied to the land one way or another."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    28,
+    28
+   ],
+   "key": "c14_izba2",
+   "name": "A Fur Trader's Cabin",
+   "room": "shop",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c14_merchant",
+     "name": "Fur Trader",
+     "lines": [
+      "Furs from the east are our treasure. We sell them to Europe and to Central Asia too.",
+      "Not all our trade looks west. That keeps us from leaning on one customer."
+     ]
+    }
+   ]
+  }
+ ],
+ "steppe": [
+  {
+   "at": [
+    35,
+    9
+   ],
+   "key": "c14_tent",
+   "name": "A Cossack's Tent",
+   "room": "home",
+   "style": "cloth",
+   "people": [
+    {
+     "sprite": "c14_cossack2",
+     "name": "Cossack Rider",
+     "lines": [
+      "We pushed the frontier to the Caspian Sea and then into western Siberia. The tsar is glad to claim it.",
+      "Cossacks grumble at close rule from Moscow. When officials arrive, some of us simply move on."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    42,
+    9
+   ],
+   "key": "c14_tent",
+   "name": "The Cossack Captain's Tent",
+   "room": "hall",
+   "style": "cloth",
+   "people": [
+    {
+     "sprite": "c14_ataman",
+     "name": "Cossack Captain",
+     "lines": [
+      "Russia has many people who are ready to move out and settle new lands. That helps it hold them.",
+      "We carry guns, and many steppe peoples have few. That tips the balance."
+     ]
+    }
+   ]
+  }
+ ],
+ "village": [
+  {
+   "at": [
+    5,
+    10
+   ],
+   "key": "c14_woodchurch",
+   "name": "The Wooden Church",
+   "room": "temple",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c14_oldbeliever",
+     "name": "Old Believer",
+     "lines": [
+      "Tsar Alexis changed the prayers and books. Those of us who refused are called Old Believers.",
+      "Many of us were exiled to Siberia or the south. We kept our faith, and Russia grew around us."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    37,
+    10
+   ],
+   "key": "c14_manor",
+   "name": "The Manor House",
+   "room": "hall",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c14_steward",
+     "name": "Lord's Steward",
+     "lines": [
+      "Laws now let the master buy and sell serfs, and punish them. The peasants cannot leave the land.",
+      "We sell grain to the West. To get more of it, the master asks more work instead of new methods."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    11,
+    11
+   ],
+   "key": "c14_izba",
+   "name": "A Serf Family's Izba",
+   "room": "home",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c14_peasantw",
+     "name": "Serf Woman",
+     "lines": [
+      "Serfdom is passed down. My children were born bound to this land, just as I was.",
+      "Besides working his fields, we owe the lord payments in goods. Little is left for us."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    17,
+    11
+   ],
+   "key": "c14_izba2",
+   "name": "A Village Elder's Izba",
+   "room": "hall",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c14_elder",
+     "name": "Village Elder",
+     "lines": [
+      "Our village sends grain and men as the lord and the tsar demand. The taxes keep rising.",
+      "When things become too much, peasants rise. There have been many revolts, and all were crushed."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    28,
+    11
+   ],
+   "key": "c14_izba",
+   "name": "A Crowded Izba",
+   "room": "home",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c14_boy",
+     "name": "Peasant Boy",
+     "lines": [
+      "Grandmother says peasants were mostly free long ago. Then they borrowed, fell into debt and got stuck.",
+      "The master talks of better farming, but when he wants more grain he just presses us harder."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    31,
+    22
+   ],
+   "key": "c14_barn",
+   "name": "The Grain Barn",
+   "room": "store",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c14_peasant",
+     "name": "Barn Keeper",
+     "lines": [
+      "Most winters are hard here. Famine and sickness visit, yet Russia keeps growing in people.",
+      "Much of what fills this barn belongs to the master. We count it very carefully."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    40,
+    28
+   ],
+   "key": "c14_izba2",
+   "name": "A Craft Izba",
+   "room": "workshop",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c14_peasantw2",
+     "name": "Village Spinner",
+     "lines": [
+      "We spin and carve at home through the long winter. Some of it is sold in the town.",
+      "Methods here hardly change. Why should we improve, when any extra goes to the lord or the state?"
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    30,
+    28
+   ],
+   "key": "c14_izba",
+   "name": "A Widow's Izba",
+   "room": "home",
+   "style": "timber",
+   "people": [
+    {
+     "sprite": "c14_peasantw",
+     "name": "Old Widow",
+     "lines": [
+      "Pugachev promised an end to serfdom. Catherine's army crushed him, and the lords grew stronger.",
+      "Russia is unusual. It holds its own people in bondage, not strangers from far away."
+     ]
+    }
+   ]
+  }
+ ],
+ "petersburg": [
+  {
+   "at": [
+    6,
+    7
+   ],
+   "key": "c14_house_y",
+   "name": "A Nobleman's House",
+   "room": "home",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c14_newnoble",
+     "name": "Service Noble",
+     "lines": [
+      "Peter gives rank to men who serve well, even if their fathers were nobody. That is how I rose.",
+      "He did away with the old noble councils. His advisors now answer to him alone."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    14,
+    7
+   ],
+   "key": "c14_house_r",
+   "name": "A Western Artisan's House",
+   "room": "workshop",
+   "style": "brick",
+   "people": [
+    {
+     "sprite": "c14_architect",
+     "name": "Foreign Craftsman",
+     "lines": [
+      "Peter toured the West and worked in a Dutch shipyard. He brought many of us back with him.",
+      "He wants mines and metal works for guns. By Western measure Russian industry is still small."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    22,
+    7
+   ],
+   "key": "c14_spire",
+   "name": "The Admiralty Spire Hall",
+   "room": "guard",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c14_sailor",
+     "name": "Navy Officer",
+     "lines": [
+      "Peter built Russia its first navy. War with Sweden won us a coast on the Baltic Sea.",
+      "This city is our window on the West. Peter moved the capital here from Moscow."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    30,
+    7
+   ],
+   "key": "c14_school",
+   "name": "The New School",
+   "room": "school",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c14_teacher",
+     "name": "Mathematics Teacher",
+     "lines": [
+      "Nobles must send their sons to learn numbers and geometry. Without a certificate they may not marry.",
+      "Peter and those after him founded academies. Scholars now discuss the newest science here."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    38,
+    7
+   ],
+   "key": "c14_house_b",
+   "name": "A Fashionable House",
+   "room": "home",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c14_lady",
+     "name": "Court Lady",
+     "lines": [
+      "Ballet came to us from the French court, and Russians have taken to it wonderfully.",
+      "Christmas trees are a custom from Germany. The capital loves anything Western this season."
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    45,
+    7
+   ],
+   "key": "c14_house_y",
+   "name": "An Old Noble's House",
+   "room": "home",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c14_oldnoble",
+     "name": "Old Noble",
+     "lines": [
+      "Peter cut my long sleeves and ordered us to shave. Dress like a Westerner, he said.",
+      "These changes touch the upper class. Out in the villages life goes on much as before."
+     ]
+    }
+   ]
+  }
+ ],
+ "court": [
+  {
+   "at": [
+    23,
+    9
+   ],
+   "key": "c14_bigpalace",
+   "name": "Catherine's Great Palace",
+   "room": "hall",
+   "style": "stone",
+   "people": [
+    {
+     "sprite": "c14_philosopher",
+     "name": "Visiting Thinker",
+     "lines": [
+      "Empress Catherine likes Enlightenment ideas. But after Pugachev she has tightened her grip.",
+      "She joined Prussia and Austria in dividing Poland. By the last division, Poland was gone from the map."
+     ]
+    },
+    {
+     "sprite": "c14_explorer",
+     "name": "Explorer",
+     "lines": [
+      "Russians have crossed to Alaska and gone down the American coast as far as northern California."
+     ]
+    }
+   ]
+  }
+ ]
+}

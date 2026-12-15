@@ -448,7 +448,24 @@ export function makePeople(scene) {
     }
   }, true);
   blob('shadow', 14, 5, 0.34); blob('shadow_s', 9, 4, 0.3); blob('shadow_l', 28, 8, 0.34);
-  blob('cloud', 120, 56, 0.1);
+  // Cloud shadow: several overlapping puffs with ragged, dithered edges, so it
+  // reads as the shade of a cloud and not as an oval.
+  const PUFFS = [[44, 52, 34, 24], [70, 38, 30, 27], [98, 46, 36, 24], [122, 58, 26, 17], [76, 62, 44, 20], [30, 66, 18, 12], [112, 30, 14, 10], [146, 66, 9, 6]];
+  const grain = (x, y) => { const h = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return h - Math.floor(h); };
+  const lumpy = (x, y, s) => {   // smooth noise, for the wavy outline
+    const gx = Math.floor(x / s), gy = Math.floor(y / s), fx = x / s - gx, fy = y / s - gy;
+    const a = grain(gx, gy), b = grain(gx + 1, gy), c = grain(gx, gy + 1), d = grain(gx + 1, gy + 1);
+    return a + (b - a) * fx + (c - a) * fy + (a - b - c + d) * fx * fy;
+  };
+  canvas(scene, 'cloud', 164, 96, (P, c) => {
+    for (let y = 0; y < 96; y++) for (let x = 0; x < 164; x++) {
+      let k = -9;
+      for (const [px, py, rx, ry] of PUFFS) k = Math.max(k, 1 - Math.hypot((x - px) / rx, (y - py) / ry));
+      k += (lumpy(x, y, 13) - 0.5) * 0.55 + (lumpy(x, y, 5) - 0.5) * 0.2;
+      const a = k > 0.3 ? 0.11 : k > 0.14 ? 0.075 : k > 0 && (x + y) % 2 ? 0.06 : 0;
+      if (a) { c.fillStyle = `rgba(24,12,48,${a})`; c.fillRect(x, y, 1, 1); }
+    }
+  }, true);
   canvas(scene, 'vignette', 240, 135, (P, c) => {
     for (let y = 0; y < 135; y++) for (let x = 0; x < 240; x++) {
       const dx = (x - 120) / 120, dy = (y - 67.5) / 67.5, d = Math.sqrt(dx * dx + dy * dy);

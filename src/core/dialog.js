@@ -3,6 +3,7 @@
 
 import { W, H } from '../config.js';
 import { txt } from './ui.js';
+import { portraitKey, SIZE } from '../portraits/index.js';
 
 const CHARS_PER_MS = 0.05;
 
@@ -18,7 +19,10 @@ export class DialogBox {
     this.name = txt(scene, 26, this.y + 4, '', { color: '#ffd75e' });
     this.body = txt(scene, 26, this.y + 19, '', { wrap: W - 56, spacing: -2 });
     this.more = txt(scene, W - 30, this.y + this.h - 16, '>', { color: '#ffd75e' });
-    this.root.add([bg, this.name, this.body, this.more]);
+    // the speaker's face, if they have one, stands on the box
+    const faceY = this.y >= SIZE ? this.y - SIZE + 1 : this.y + this.h - 1;
+    this.face = scene.add.image(W - 24, faceY, '__DEFAULT').setOrigin(1, 0).setVisible(false);
+    this.root.add([bg, this.name, this.body, this.more, this.face]);
 
     // How many lines fit under a speaker's name.
     this.body.setText('A'); const one = this.body.height; this.body.setText('A\nA');
@@ -37,7 +41,8 @@ export class DialogBox {
     pages.forEach(p => {
       const lines = this.body.getWrappedText(p.text);
       const max = Math.max(1, Math.floor((this.h - (p.name ? 18 : 7) - 4) / this.lineH));
-      for (let i = 0; i < lines.length; i += max) this.pages.push({ name: p.name, text: lines.slice(i, i + max).join('\n') });
+      const face = portraitKey(this.scene, p.name, p.text);
+      for (let i = 0; i < lines.length; i += max) this.pages.push({ name: p.name, text: lines.slice(i, i + max).join('\n'), face });
     });
     this.i = 0;
     this.onDone = onDone;
@@ -50,6 +55,8 @@ export class DialogBox {
     const p = this.pages[this.i];
     this.openedAt = this.scene.time.now;
     this.name.setText(p.name || '');
+    if (p.face) this.face.setTexture(p.face);
+    this.face.setVisible(!!p.face);
     this.body.y = this.y + (p.name ? 18 : 7);
     // Wrap up front so words do not jump lines while typing.
     this.full = this.body.getWrappedText(p.text).join('\n');
