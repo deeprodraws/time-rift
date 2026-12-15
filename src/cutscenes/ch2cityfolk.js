@@ -2,7 +2,7 @@
 // from the heroes' parts, and a silk merchant close up. Original art in code.
 
 import { W, H } from '../config.js';
-import { rect, poly, oval, blob, curve, stroke, onto, outline } from '../core/anime.js';
+import { rect, poly, oval, blob, curve, stroke, onto, outline, mix } from '../core/anime.js';
 import { INK, eyes } from './kit.js';
 import { HERO_W, HERO_H, HERO_FRAMES, part, cloth, leg, torso, arm, face, neck, rim } from './heroes.js';
 
@@ -16,6 +16,22 @@ export function layer(c, paint, line = INK, w = W, h = H) {
 }
 
 // ---------------------------------------------------------------- on the quay
+
+// A hand with fingers for the hero-sized people, drawn over the end of arm().
+// (x, y) is the middle of the palm in the 96 x 120 picture, dir the way the fingers face.
+//   grip: knuckles up, fingers curled over an edge, a handle or a shaft
+//   open: palm up, thumb behind, fingertips curling up in front of what it carries
+//   hang: relaxed at the side
+// s skin, l light, d the line between fingers
+const HANDS = {
+  grip: ['.ssss...', 'sllllss.', 'ssssslss', 'tssdsdsd', 'ttsdsdsd', '.tsdsdsd', '..s.s.s.'],
+  open: ['...........ls', '.tt.......lsd', '.stt.....lsds', 'ssstt.lllsdsd', 'sssssssssdsd.', '.sssssssdsd..', '..sssssss....'],
+  hang: ['.ssss.', 'slllss', 'slsssst', 'ssssst', 'sdsdst', 'sdsds.', 'sdsds.', '.dsd..']
+};
+export function hand(c, x, y, dir, pose, skin) {
+  const map = HANDS[pose], w = Math.max(...map.map(r => r.length)), tone = { s: skin, l: mix(skin, '#fff0d8', 0.35), d: mix(skin, '#5c2c30', 0.45), t: mix(skin, '#fff0d8', 0.15) };
+  part(c, p => map.forEach((row, j) => [...row].forEach((ch, i) => { if (tone[ch]) rect(p, tone[ch], dir > 0 ? x - (w >> 1) + i : x + (w >> 1) - i, y - (map.length >> 1) + j); })));
+}
 
 const P = (dir, pts) => pts.map(([a, b]) => [48 + dir * a, b]);
 const smile = (c, dir, lip) => stroke(c, lip, P(dir, [[9, 36], [11, 37], [14, 35]]), 1);
@@ -64,13 +80,15 @@ const PEOPLE = {
         stroke(p, '#fff4c0', [[x - 13, 61], [x + 14, 61]], 1); stroke(p, '#b83848', [[x - 12 + sway, 83], [x + 14 + sway, 83]], 2);
       });
     });
-    arm(c, dir, '#2c7460', '#58a080', '#e4ac80', [25, 60], [17, 61], '#f4d060');
+    arm(c, dir, '#2c7460', '#58a080', '#e4ac80', [23, 60], [19, 53], '#f4d060');
+    hand(c, 48 + dir * 24, 61, dir, 'grip', '#e4ac80');
   },
 
   // buys it: a trader from the Islamic lands in an ochre coat and turban, paying in silver
   buyer(c, dir, ph) {
     const wind = dir * 2;
     arm(c, -dir, '#8c4428', '#c87040', '#b07850', [17, 74], [19, 61], '#f4e0a8');
+    hand(c, 48 - dir * 17, 76, dir, 'hang', '#b07850');
     leg(c, dir, -dir * 4, -dir * 5, -dir * 7, '#e0d0b8', '#fff4dc', '#6c3830', '#a85840');
     leg(c, dir, dir * 4, dir * 6, dir * 8, '#e0d0b8', '#fff4dc', '#7c4434', '#a85840');
     part(c, p => cloth(p, { y0: 45, y1: 102, w0: 12, w1: 16, waist: 3, wind, phase: ph, base: '#f0e0c0', dark: '#c8ac90', light: '#fff8e4', hem: '#3c6ca0', trim: '#3c6ca0' }));
@@ -97,12 +115,13 @@ const PEOPLE = {
       });
     });
     part(c, p => oval(p, '#c83c40', 48 + dir * 9, 10, 2, 2));
-    arm(c, dir, '#c8603c', '#f09058', '#b87c50', [24, 64], [19, 61], '#f4d060');
+    arm(c, dir, '#c8603c', '#f09058', '#b87c50', [21, 68], [19, 59], '#f4d060');
     const x = 48 + dir * 27, w = Math.max(1, Math.abs(Math.cos(ph / 2)) * 3);
     part(c, p => {       // an open purse of silver on the palm
-      blob(p, '#7c4830', [[x - 6, 57], [x + 6, 57], [x + 7, 66], [x, 70], [x - 7, 66]]);
-      onto(p, () => { rect(p, '#b87848', x - 4, 61, 2, 6); rect(p, '#e8ecf4', x - 5, 57, 10, 2); rect(p, '#f4d060', x - 6, 60, 12, 1); });
+      blob(p, '#7c4830', [[x - 6, 56], [x + 6, 56], [x + 7, 64], [x, 68], [x - 7, 64]]);
+      onto(p, () => { rect(p, '#b87848', x - 4, 60, 2, 5); rect(p, '#e8ecf4', x - 5, 56, 10, 2); rect(p, '#f4d060', x - 6, 59, 12, 1); });
     });
+    hand(c, 48 + dir * 27, 67, dir, 'open', '#b87c50');
     part(c, p => { oval(p, '#dce6f4', x, 48 - Math.sin(ph / 2) * 5, w, 3); rect(p, '#ffffff', x - 1, 46 - Math.sin(ph / 2) * 5, 1, 2); });   // a coin tossed and caught
   },
 
@@ -137,7 +156,8 @@ const PEOPLE = {
       poly(p, '#c89454', [[x - 11, 73], [x + 11, 73], [x + 8, 86], [x - 8, 86]]);
       onto(p, () => { for (let y = 75; y < 86; y += 3) for (let i = -11; i < 11; i += 4) { rect(p, '#8c5a2c', x + i + (y % 2) * 2, y, 2, 1); rect(p, '#f0c478', x + i + (y % 2) * 2, y + 1, 2, 1); } rect(p, '#8c5a2c', x - 12, 73, 24, 2); });
     });
-    arm(c, dir, '#a84868', '#d87888', '#f0bc94', [17, 64], [17, 58], '#f4d060');
+    arm(c, dir, '#a84868', '#d87888', '#f0bc94', [16, 60], [17, 55], '#f4d060');
+    hand(c, 48 + dir * 17, 61, dir, 'grip', '#f0bc94');
   }
 };
 

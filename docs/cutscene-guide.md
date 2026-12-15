@@ -32,6 +32,10 @@ Reuse its ideas: `dome` (lit pixel by pixel, true ribs), `masonry` (stone course
 - Only people far away (under about 30 pixels tall) may be simple silhouettes, and they still need legs, a
   head with hair or hat, two tones of cloth and a walk. Good model: `walker` in `ch17.js`.
 - The text box covers everything below y 228. Faces, hands and the thing that tells the story must be above it.
+- HANDS must look right (owner's rule). Mid-distance people: draw `hand(c, x, y, dir, pose, skin)` from `ch2cityfolk.js`
+  over the end of every visible `arm` (poses `grip`, `open`, `hang`, add more the same way). Close-ups: four separate fingers and a
+  thumb with knuckles, each finger its own outlined piece. A hand must really grip or carry its object, and its cuff
+  must sit on its wrist. Crop every hand and look.
 - The four heroes use `heroParty` / `hero()` from `kit.js` and `heroes.js`.
 - Crowds: dozens of small distinct walkers with colour variety, not copies.
 
