@@ -1,6 +1,6 @@
 # Time Rift handoff (written 2026-12-14)
 
-Read `BOARD.md` first (who is doing what), then this, then `TODO.md`, then `docs/chapter-style.md`. `README.md` explains how the code is built.
+Read `BOARD.md` first. It is the one place for lanes, jobs, handoffs and current state, and it wins where this file is out of date. Then read this, then `TODO.md`, then `docs/chapter-style.md`. `README.md` explains how the code is built.
 
 ## The game
 Co-op AP World History game. Phaser 3.80.1, plain JavaScript, no build step. Story, exploration and cutscenes matter most. Pixel art with depth. Must run on 4GB school Chromebooks. GitHub `deeprodraws/time-rift`, live site https://time-rift-f093b.web.app (Firebase). Main focus is chapters 16 to 30.

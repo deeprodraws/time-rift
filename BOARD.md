@@ -1,33 +1,69 @@
 # Time Rift job board
 
-Every Claude working on this repo reads this file first. Last checked against GitHub: 2026-12-15.
+The one place every Claude reads before working. This board wins over HANDOFF.md, TODO.md and any chat notes about who does what. Last checked against GitHub: 2026-12-15, evening.
 
-## How to use
-1. Pull `all-chapters` and read this file before starting anything.
-2. Claim a job: put your name in Owner, commit and push that change BEFORE you start work.
-3. One job, one branch. Work only on the branch in your row.
-4. When you finish or get stuck, update your row (Status, Next step) and push.
-5. Pull before every push. Never force push.
-6. Never merge to `main` or deploy to the live site (time-rift-f093b.web.app) unless D says so.
-7. Chapter content comes only from D's Stearns textbook PDFs, in our own words.
-8. Free job with no owner? Ask D before taking it.
+## Start here (every chat, every time)
+1. Pull `all-chapters` and read this whole file.
+2. Read the **Handoffs** section. If a handoff names your lane, pick up from its exact next step.
+3. Stay in your lane. Need another lane's files? Write it in that lane's job row and push BEFORE you edit them.
+4. Claim a job: put your name in Owner, commit and push that change BEFORE you start.
+5. One job, one branch. Pull before every push. Never force push.
+6. Update your row when you finish or get stuck, and push.
+
+## D's standing rules
+- Chapter content only from D's Stearns textbook PDFs, in our own words.
+- Never merge to `main`. Ask D before touching the live site (time-rift-f093b.web.app).
+- Send D progress pictures (or a short video or watch page) after each visible step, before building the next piece.
+- No passwords, payments or Firebase rule changes. Those are D's.
 
 ## Names
-- **Duet**: the Claude Duet chat and its threads
-- **Code-1** and **Code-2**: D's two Claude Code sessions
-- **Code-3**: the Claude Code session named "Timerift code 3" (arena, arena door, cutscene people)
+- **Code-1**: D's Claude Code chat "Timerift code 2" (D can correct this line)
+- **Code-3**: D's Claude Code chat "Timerift code 3"
+- **Duet**: the Claude Duet chat and its helper threads
 - **D**: you
+There is no Code-2. Older rows that say Code-2 mean Code-3.
 
-## Merge owner
-Only one session merges into `all-chapters` at a time. Right now: **Code-1** (D can change this line).
+## Lanes
+| Lane | Does | Owns these files | Branches |
+|---|---|---|---|
+| Code-1 | Engine, Rift Island hub, merges. **The only one who merges into `all-chapters`** | `src/core/` (incl. `coop.js`), `src/main.js`, `src/scenes/HubScene.js`, `data/chapters/index.json`, `src/cutscenes/index.js` | `all-chapters`, merge branches |
+| Code-3 | Chapter content: Knowledge Arena, cutscenes, co-op quests ch16 to 22 | `src/arena/`, `data/arena/`, `src/cutscenes/chN.js`, `src/chapters/ch1` to `ch22` | `arena`, `descent`, `cutscenes-*`, co-op quest branches |
+| Duet | Boss rework ch16 to 30, art passes, test passes, small fixes | `src/fight/`, boss files in `src/chapters/ch16` to `ch30`, `tools/watch/`, `docs/boss-designs/` | `arena-coop`, `boss-designs`, `coop-polish`, fix branches |
+| D | Play-tests, deploys, Firebase rules, approvals, picking the next boss | | |
+
+## Builders: at most 2 at once
+Only 2 chats may be writing code at the same time. The others read, test, merge or wait. Merging and testing do not count as building.
+- **Building now:** Duet (`arena-coop` bosses), Code-3 (`descent`, `cutscenes-5-8`)
+- **Not building:** Code-1 (merges and play-tests)
+To start building, a third chat waits until one of these two writes "stopped" here and pushes. Change this list when you start or stop.
+
+## Running low on credits? Hand off first
+Before a chat runs low or stops for the day:
+1. Commit and push everything to its own branch, even half-done work (say so in the commit message).
+2. Add a handoff entry below and push. Delete your old entry when you write a new one.
+3. Remove yourself from "Building now".
+The next chat reads the entry before touching that branch.
+
+## Handoffs
+Format: `Lane | date | branch @ last commit | done | half-done | exact next step | broken`
+- (none yet)
+
+## Merge queue (Code-1)
+Pushed and waiting for Code-1 to merge into `all-chapters`. Merged already: `fix-title-doors`, `cutscenes-1-4`, `coop-core`, `chapter-23` to `chapter-30`.
+1. `coop-polish` (74b4c74): small, ready
+2. `tavern` + `arena` (same commit e499f8e): after D plays them. Needs D's Firebase rules publish for other players
+3. `progression` (ae223df): needs a browser play-test first
+4. `arena-coop` (8c14b09): after a browser play-test, solo and 2 players
+Not queued: `descent` (in progress), `art-kit` (D decides), `boss-designs` (docs only, D decides).
 
 ## Shared files that clash
-Only the merge owner fixes conflicts in these. Everyone else leaves them alone or notes the change in their row.
+Only Code-1 fixes conflicts in these. Everyone else notes the change in their row and leaves them alone.
 - `data/chapters/index.json`
 - `src/cutscenes/index.js`
 - `src/core/coop.js`
 - `src/scenes/HubScene.js`
 - `src/main.js`
+- `BOARD.md` (keep the newest rows when merging)
 
 ## Jobs
 
@@ -35,20 +71,20 @@ Only the merge owner fixes conflicts in these. Everyone else leaves them alone o
 |---|---|---|---|---|
 | Merge co-op core and chapters 23 to 30 | Code-1 | `coop-core`, `chapter-23` to `chapter-30` into `all-chapters` | Merged into `all-chapters` | Done: ch26 index entry added, ch28 to 30 set to unit 9 (22 to 24 unit 8, 25 to 30 unit 9), portals for ch23 and ch24 on the unit 8 island, unit 9 list fits six chapters. Unit 9 has no island, it opens from a list. Portal spots for ch23 and ch24 not walk-tested yet |
 | Play-test chapters 23 to 30 in a browser | Code-1 | `all-chapters` | Nearly done | Done for ch23 to 30: intro cutscenes (all 8), every area, every minigame won by robot, every boss starts, hub portals, no errors. Fixed: ch23 games.js stub, ch27 missing co-op import, hub unit list crash. Co-op node tests pass solo and 2-player for ch27 (new `tools/test_coop27.mjs`) and ch30, plus core coop. NOT tested: co-op for ch23, 24, 25, 26, 28, 29, and full boss fights to the end. D should play one chapter by hand |
-| Co-op quests for chapters 16 to 22 | Code (unverified which) | unverified, not on GitHub yet | In progress, unverified | Push to its own branch and fill in this row |
+| Co-op quests for chapters 16 to 22 | open (Code-3's lane) | none on GitHub yet | Not started on GitHub | Code-3 claims it when a builder slot is free. Works in `src/chapters/ch16` to `ch22` |
 | Play-test chapters 16 to 22 as a person | D | `all-chapters` | Not started | See TODO.md |
 | Tavern "The Lost Hour" with arena door | Duet (tavern), Code-3 (arena door) | `tavern` (e499f8e) | Pushed, not merged. Door to the arena and back tested in a browser | D plays it, then merge owner merges |
 | Knowledge Arena | Code-3 | `arena` (same commit as `tavern`) | Pushed, not merged. One computer, 1 to 4 players | Merge together with `tavern`. `ArchiveScene.js` and `main.js` will clash: keep the `back` setting from `arena`, and keep the hub stairs too |
-| Knowledge Arena: The Descent (solo, 7 questions, rare answers take you deeper) | Code-3 | `descent` (built on `arena`) | In progress | Rules, screen, about 40 more questions from the textbook. Works only in `src/arena/` and `data/arena/`. Pass the Artifact comes after it |
+| Knowledge Arena: The Descent (solo, 7 questions, rare answers take you deeper) | Code-3 | `descent` (7b9a936, built on `arena`) | In progress, no screen yet | Rules, screen, about 40 more questions from the textbook. Works only in `src/arena/` and `data/arena/`. Pass the Artifact comes after it |
 | Publish Firebase rules for tavern and arena | D | `tavern` (`firebase-rules.json`) | Waiting on D | D publishes the rules (other players need them) |
 | Progression: Codex and achievements | open | `progression` (ae223df) | Pushed, not merged, never browser-tested | Browser play-test, then merge. Codex entries exist only for ch6, 7, 8, 14, 15 |
 | Art kit and style guide | open | `art-kit` (93efa1b) | Pushed, not merged | D decides whether to merge |
-| Boss rework ch16 to 30 (see "Boss fights: D's new plan" below) | Duet | designs on `boss-designs`, build on `arena-coop` | Designs done (15 specs). `arena-coop` (396f315) pushed, not merged: 1 to 4 player arena layer (`src/fight/team.js`), ch16 Admiral and ch17 Overseer hooked up. Node test `tools/test_arena_team.mjs` passes, plus a 2-player run of both real bosses in node. NOT browser-tested | Play-test solo and with 2 players in a room, then merge owner merges. Touches `arena.js`, `BattleScene.js` (arena now also opens for rooms), `admiral.js`, `overseer.js`. Nobody else reworks the ch16 to 30 bosses |
+| Boss rework ch16 to 30 (see "Boss fights: D's new plan" below) | Duet | designs on `boss-designs`, build on `arena-coop` | Designs done (15 specs). `arena-coop` (8c14b09) pushed, not merged: 1 to 4 player arena layer (`src/fight/team.js`), ch16 Admiral and ch17 Overseer done, bot watch page in `tools/watch`. ch20, 23 and 29 bosses being built and polished by Duet, not pushed yet. Node test `tools/test_arena_team.mjs` passes, plus a 2-player run of both real bosses in node. NOT browser-tested | Play-test solo and with 2 players in a room, then merge owner merges. Touches `arena.js`, `BattleScene.js` (arena now also opens for rooms), `admiral.js`, `overseer.js`. Nobody else reworks the ch16 to 30 bosses |
 | Per-location mood references | open | none | Parked | D saves reference images first |
 | Redraw cutscene people and scenes, chapters 1 to 4 | Code-3 (merged by Code-1) | `cutscenes-1-4` (2d5d219) | Merged into `all-chapters` | Done. The branch never registered ch1 to 4 in `src/cutscenes/index.js`, so I added them. Intro cutscenes of ch1 to 4 play all shots in a browser, no errors |
-| Painted cutscenes, chapters 5 to 8 | Code-3 | `cutscenes-5-8` (built on `cutscenes-1-4`) | In progress | Draw every shot, play them in the game, push. New files `ch5.js` to `ch8.js` in `src/cutscenes/`, plus `anim` fields in the four chapter json files |
+| Painted cutscenes, chapters 5 to 8 | Code-3 | `cutscenes-5-8` (not on GitHub yet) | In progress | Draw every shot, play them in the game, push. New files `ch5.js` to `ch8.js` in `src/cutscenes/`, plus `anim` fields in the four chapter json files |
 | Fix chapter 22 title overflow and door markers off the drawn doors | Duet (merged by Code-1) | `fix-title-doors` | Merged into `all-chapters` | Done. Conflicted with another title fix in MenuScene.js, kept Duet's version. Menu class page and unit 9 list checked in a browser |
-| Co-op polish 25/27/29 (ch25 timer text + dish channels, ch27 print count, ch29 crane timing) | Duet | `coop-polish` | In progress | Fix, test, push to `coop-polish`, then Code-1 merges |
+| Co-op polish 25/27/29 (ch25 timer text + dish channels, ch27 print count, ch29 crane timing) | Duet | `coop-polish` (74b4c74) | Pushed, not merged | Code-1 merges. The branch also edits BOARD.md, so keep the newer board when merging |
 
 ## Boss fights: D's new plan (Dec 15)
 D wants the bosses for chapters 16 to 30 remade. Old bosses were mostly question fights, so each one is being rebuilt around his framework (full text in `docs/boss-framework.md` on `boss-designs`). His rules:
@@ -63,4 +99,7 @@ Each boss has a 5-beat structure, uses the shared mechanics library and one of f
 Build order: first the 1 to 4 player layer for the action arena (`src/fight/arena.js`), then ch16 Iron Admiral and ch17 Iron Overseer. More bosses only when D picks them. Duet owns this. Do not rework any ch16 to 30 boss yourself. Ask D first.
 
 ## Done and already in `all-chapters`
-Chapters 1 to 22, `rift-island-hub`, `open-world-mp`, `fights-v2` and `release`, `minigames-v2`. These branches need no more work.
+Chapters 1 to 30, `coop-core`, `rift-island-hub`, `open-world-mp`, `fights-v2` and `release`, `minigames-v2`, `fix-title-doors`, `cutscenes-1-4`. These branches need no more work.
+
+## Background
+`HANDOFF.md` has how the game is built and how to take screenshots. Its "Rules" and "State" parts are from Dec 14 and are out of date where they differ from this board.
