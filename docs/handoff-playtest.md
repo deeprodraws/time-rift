@@ -12,7 +12,7 @@ Chapter 30: new house fronts, cathedral, restaurant, bank, fountain, stalls, tan
 
 ## Jobs left
 1. Check the list above, run `tools/test_coop30.mjs`, fix what fails.
-2. Burger game: new `src/chapters/ch30/kitchen.js`. Several patties with progress bars and a green flip zone, order tickets, faster rushes, co-op kept. `coop30.js` and its test change with it.
+2. DONE (branch `burger`, 2026-12-16): the burger game is `src/chapters/ch30/kitchen.js` (4-spot grill, progress bars with a green flip zone, order tickets, 3 rush speeds, painted patties). `node tools/test_coop30.mjs` passes; played in a browser solo, no errors. NOT tried with two real players in a room, and nobody has played it by hand. Merge `burger` after `later-fixes` (it is built on 712b559).
 3. Tank game: new `src/chapters/ch30/square.js`. Seen from the balcony of Yeltsin's parliament building, tanks come closer, send people to block them. Keep `E.peek` and `E.act` for the test robot.
 4. Plaques and rooms. Files for ch23 to 27 exist in `data/plaques` and `data/interiors`. The helper was cut off, so they are UNREVIEWED: check facts against the textbook and that each spot is walkable. Still needed: ch28, 29, 30. Chapter 27 may be half done. Chapter 30 door tiles are in `DOORS` in `ch30/buildings.js`.
 5. Cutscene smoke. `src/cutscenes/smoke.js` plus edits in the cutscene files. Helper was cut off, UNREVIEWED and maybe half done. Look at every scene with smoke.
