@@ -382,7 +382,7 @@ function paintNear(scene, i) {
 }
 
 // The stone disc the diver rides down on.
-function paintDisc(scene) {
+export function paintDisc(scene) {
   return canvas(scene, 'descent_disc', 64, 22, ({ P, oval }) => {
     oval('#140e24', 32, 11, 31, 10); oval('#3a3360', 32, 12, 29, 8); oval('#8d82c0', 32, 8, 29, 7); oval('#5c5288', 32, 8, 24, 5);
     oval('#7df0ff', 32, 8, 17, 3.4); oval('#4a4274', 32, 8, 14, 2.4);

@@ -26,8 +26,8 @@ export const RULES = {
   turnFirst: 20000, turnStep: 2000, turnLeast: 12000,   // Deep Archive
   laps: 2,                                              // then a new question
   deepToHeal: 2,                                        // deep answers that win back a life
-  fuseLow: 25000, fuseHigh: 45000, fuseStep: 4000, fuseLeast: 15000, // Artifact
-  handOver: 4000,                                       // least time for a new holder
+  fuseLow: 10000, fuseHigh: 30000,                      // Artifact
+  handOver: 8000,                                       // least time for a new holder
   idleOut: 2,                                           // silent turns before removal
   skipAway: 10000, dropAway: 60000                      // lost connection
 };
@@ -122,14 +122,17 @@ export function resume(s, now) {
   return s;
 }
 
+// How dangerous the artifact looks, 0 (calm) to 3 (about to burst).
+export function dangerOf(s, now) {
+  const left = s.phase === 'turn' ? (s.fuseEnd - now) / s.fuseLength : 1;
+  return left > 0.6 ? 0 : left > 0.35 ? 1 : left > 0.15 ? 2 : 3;
+}
+
 // What players are sent. The artifact's fuse stays with the host: they only
-// see how dangerous it looks, 0 (calm) to 3 (about to burst).
+// see how dangerous it looks.
 export function view(s, now) {
   const { fuseEnd, fuseLength, ...seen } = s;
-  if (s.mode === 'artifact') {
-    const left = s.phase === 'turn' ? (fuseEnd - now) / fuseLength : 1;
-    seen.danger = left > 0.6 ? 0 : left > 0.35 ? 1 : left > 0.15 ? 2 : 3;
-  }
+  if (s.mode === 'artifact') seen.danger = dangerOf(s, now);
   return JSON.parse(JSON.stringify(seen));
 }
 
@@ -163,8 +166,7 @@ function nextSeat(s, from, now) {
 }
 
 function fuse(s) {
-  const long = RULES.fuseLow + random(s) * (RULES.fuseHigh - RULES.fuseLow);
-  return Math.max(RULES.fuseLeast, Math.round(long - RULES.fuseStep * (s.number - 1)));
+  return Math.round(RULES.fuseLow + random(s) * (RULES.fuseHigh - RULES.fuseLow));
 }
 
 // Easier questions first. A question only comes back once all have been asked.
@@ -205,7 +207,7 @@ function accept(s, ctx, p, r, now, events) {
   s.used.push(answer);
   s.log.push({ ...answer, prompt: s.prompt });
   events.push({ type: 'accept', ...answer });
-  if (s.mode === 'archive' && r.rarity === 'deep') {
+  if (r.rarity === 'deep') {
     p.deep = Math.min(RULES.deepToHeal, p.deep + 1);
     if (p.deep === RULES.deepToHeal && p.lives < RULES.lives) {
       p.lives++;

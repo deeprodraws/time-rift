@@ -10,3 +10,6 @@ export const UNITS = [
   { n: 8, name: 'Cold War and\nDecolonization', color: '#8a6ad0' },
   { n: 9, name: 'Globalization', color: '#2faa90' }
 ];
+
+// The textbook chapters of a unit. Unit 9 takes everything after 24.
+export const chaptersOf = n => (n === 9 ? [25, 26, 27, 28, 29, 30] : [n * 3 - 2, n * 3 - 1, n * 3]);
