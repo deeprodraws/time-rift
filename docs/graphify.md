@@ -8,10 +8,18 @@ Graphify (official repo Graphify-Labs/graphify, PyPI package `graphifyy` with tw
 - In the repo: `graphify claude install`. This adds the rules in CLAUDE.md (already committed) and puts hooks in `.claude/settings.json`, which is gitignored, so each computer does this step itself.
 
 ## Build and rebuild
-- First build: `graphify extract . --code-only` then `graphify cluster-only . --no-label` (about 15 seconds).
+- First build: `graphify extract . --code-only` then `graphify cluster-only . --no-label` (15 seconds to 1 minute).
 - After a pull or merge: `graphify update .`
 - `.graphifyignore` keeps `assets/` and `vendor/` out.
 - `graphify-out/` is gitignored on purpose: it is about 10 MB, rewritten whole on every build, and would clash on every merge.
+
+## Every worktree needs its own map
+The map and the hooks are gitignored, so a new worktree starts with neither. Without a map the hook prints nothing and the chat quietly goes back to grep. The map in the main folder describes whatever branch is checked out there, not your worktree. In a new worktree that has `all-chapters` merged in, run once from its folder:
+1. `graphify claude install`
+2. `graphify extract . --code-only`
+3. `graphify cluster-only . --no-label`
+
+To check it: `graphify def WorldScene` should print `src/scenes/WorldScene.js` and a line number.
 
 ## Use it (cheapest first)
 - `graphify def NAME`: where something is defined
