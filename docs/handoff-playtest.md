@@ -13,7 +13,7 @@ Chapter 30: new house fronts, cathedral, restaurant, bank, fountain, stalls, tan
 ## Jobs left
 1. Check the list above, run `tools/test_coop30.mjs`, fix what fails.
 2. Burger game: new `src/chapters/ch30/kitchen.js`. Several patties with progress bars and a green flip zone, order tickets, faster rushes, co-op kept. `coop30.js` and its test change with it.
-3. Tank game: DONE (Dec 16) on branch `tanks`, not on later-fixes yet. New `ch30/square.js`, `ch30/games.js` imports it. Played in a browser: win, lose, click. D has not played it.
+3. Tank game: DONE (Dec 16) on branch `tanks`, not on later-fixes yet. New `ch30/square.js`, `ch30/games.js` imports it. Played in a browser: win, lose, click. Tanks redrawn in 3D (`ch30/tank3d.js`). Play it alone at `tools/tank/`. D has not approved the look.
 4. Plaques and rooms. Files for ch23 to 27 exist in `data/plaques` and `data/interiors`. The helper was cut off, so they are UNREVIEWED: check facts against the textbook and that each spot is walkable. Still needed: ch28, 29, 30. Chapter 27 may be half done. Chapter 30 door tiles are in `DOORS` in `ch30/buildings.js`.
 5. Cutscene smoke. `src/cutscenes/smoke.js` plus edits in the cutscene files. Helper was cut off, UNREVIEWED and maybe half done. Look at every scene with smoke.
 6. Redraw weak buildings and scenery in chapters 23 to 29, one chapter per chat.

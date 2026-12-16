@@ -6,6 +6,7 @@
 // tried a coup in 1991 and massive crowds came out for the reforms.
 import { sfx } from '../../core/sfx.js';
 import { burst } from '../../core/ui.js';
+import { paintTank, SIZES } from './tank3d.js';
 
 const L = 48, R = 432, MID = 240;
 const GOLD = '#ffe6a8', INK = '#f3ecdc', SOFT = '#b8bcc8', GOOD = '#b0d890', BAD = '#ff9a8a';
@@ -21,7 +22,6 @@ const LINE = 0.66;      // where your people stand
 const TOUCH = 0.56;     // a tank this near has reached them
 const WALL = 0.80;      // a tank this near has reached the building
 const OUT = 0.92;       // people step into the street here, under the balcony
-const SIZES = 14;
 
 const FACES = ['c30_muscovite', 'c30_babushka', 'c30_farmer', 'c30_economist', 'c30_latvian'];
 
@@ -48,51 +48,12 @@ function canvas(S, key, w, h, paint) {
   t.refresh();
 }
 
-// A tank seen head on, painted afresh at each size so it stays crisp.
-function paintTank(S, i, frame) {
-  const k = 0.2 + 0.8 * i / (SIZES - 1);          // 1 is 88 x 66
-  const w = Math.ceil(88 * k) + 2, h = Math.ceil(66 * k) + 2;
-  canvas(S, `c30_tk${i}_${frame}`, w, h, ({ R: box, P, c }) => {
-    const r = (col, x, y, ww, hh) => box(col, 1 + x * k, 1 + y * k, ww * k, hh * k);
-    const p = (col, pts) => P(col, pts.map(([x, y]) => [1 + x * k, 1 + y * k]));
-    // tracks, with links that move
-    for (const x of [2, 66]) {
-      r('#181820', x, 34, 20, 32);
-      r('#2a2a34', x + 2, 34, 16, 32);
-      for (let y = 36 + frame * 3; y < 64; y += 6) r('#4a4a58', x + 2, y, 16, 2);
-    }
-    // hull between them: sloped front plate over a dark belly
-    r('#22261c', 20, 54, 48, 8);
-    p('#4c5a34', [[14, 34], [74, 34], [68, 56], [20, 56]]);
-    p('#66763f', [[14, 34], [74, 34], [72, 41], [16, 41]]);
-    r('#333d24', 30, 47, 28, 2);
-    // fenders over the tracks
-    for (const x of [0, 64]) { r('#56653a', x, 30, 24, 6); r('#7d8d50', x, 30, 24, 2); }
-    // headlights
-    for (const x of [8, 74]) { r('#1c1c14', x - 1, 35, 8, 7); r('#ffe9a0', x, 36, 6, 4); r('#ffffff', x, 36, 3, 2); }
-    // turret
-    p('#56653a', [[26, 14], [62, 14], [72, 33], [16, 33]]);
-    p('#6f8044', [[26, 14], [62, 14], [65, 21], [23, 21]]);
-    r('#333d24', 16, 31, 56, 3);
-    // the commander's hatch and helmet
-    r('#3c4628', 48, 9, 14, 6);
-    r('#2a2a22', 51, 3, 9, 7); r('#d8a880', 53, 7, 5, 3); r('#4a4a38', 51, 3, 9, 3);
-    // the gun, pointing straight at you
-    r('#3c4628', 36, 20, 16, 14);
-    r('#7d8d50', 39, 23, 10, 12);
-    r('#56653a', 39, 29, 10, 8);
-    r('#1c1c14', 40, 34, 8, 8); r('#000000', 42, 36, 4, 4);
-    // rivets and a unit number
-    r('#e8e4d0', 24, 24, 2, 5); r('#e8e4d0', 27, 24, 5, 2); r('#e8e4d0', 30, 26, 2, 3); r('#e8e4d0', 27, 28, 5, 2);
-    for (let x = 18; x < 70; x += 8) r('#2c3420', x, 52, 2, 2);
-    // a dark rim so it reads against the road
-    const d = c.getImageData(0, 0, w, h), a = d.data, rim = [];
-    const on = (x, y) => x >= 0 && y >= 0 && x < w && y < h && a[(y * w + x) * 4 + 3] > 200;
-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (!on(x, y) && (on(x - 1, y) || on(x + 1, y) || on(x, y - 1) || on(x, y + 1))) rim.push(x, y);
-    c.fillStyle = '#0e0c14';
-    for (let n = 0; n < rim.length; n += 2) c.fillRect(rim[n], rim[n + 1], 1, 1);
-  });
-}
+// one picture per street, distance and track step
+const tankKey = (lane, i, frame) => `c30_tank3d_${lane}_${i}_${frame}`;
+const tankAt = (S, lane, i, frame) => {
+  const s = FAR + (WALL - FAR) * i / (SIZES - 1);
+  return paintTank(S, tankKey(lane, i, frame), { offset: (lane - 1.5) * GAP, height: DEPTH, s, frame });
+};
 
 // The city from the balcony: evening sky, towers on the horizon, four streets.
 function paintView(S) {
@@ -161,7 +122,7 @@ export function square(E) {
   const { S } = E;
   E.intro = 'LEFT and RIGHT pick a street, SPACE sends someone. Or click one.';
   paintView(S);
-  for (let i = 0; i < SIZES; i++) { paintTank(S, i, 0); paintTank(S, i, 1); }
+  for (let n = 0; n < LANES; n++) for (let i = 0; i < SIZES; i++) { tankAt(S, n, i, 0); tankAt(S, n, i, 1); }
 
   E.add(S.add.image(L, TOP, 'c30_view').setOrigin(0));
   const beam = E.add(S.add.graphics());
@@ -231,7 +192,7 @@ export function square(E) {
     const free = [0, 1, 2, 3].filter(i => !tanks.some(t => t.lane === i));
     if (!free.length) return;
     const i = free[(Math.random() * free.length) | 0];
-    const img = S.add.image(xAt(i, FAR), yAt(FAR), 'c30_tk0_0').setOrigin(0.5, 1);
+    const img = S.add.image(xAt(i, FAR), yAt(FAR), tankKey(i, 0, 0));
     street.add(img);
     const tag = S.add.container(0, 0);
     if (need > 1) {
@@ -242,18 +203,21 @@ export function square(E) {
     tags.add(tag);
     count++;
     const time = Math.max(9500, 15000 - count * 450);   // each one comes on faster
-    tanks.push({ img, tag, lane: i, need, u: 0, s: FAR, time, state: 'roll', wait: 0 });
+    const t = { img, tag, lane: i, need, u: 0, s: FAR, time, state: 'roll', wait: 0, puff: 0 };
+    tanks.push(t);
+    draw(t);
   };
   const drop = t => { t.img.destroy(); t.tag.destroy(true); tanks.splice(tanks.indexOf(t), 1); };
 
   const draw = t => {
     const i = Math.max(0, Math.min(SIZES - 1, Math.round((t.s - FAR) / (WALL - FAR) * (SIZES - 1))));
     const frame = t.state === 'roll' || t.state === 'back' ? (clock / 110 | 0) % 2 : 0;
-    t.img.setTexture(`c30_tk${i}_${frame}`);
+    const at = tankAt(S, t.lane, i, frame);
+    t.img.setTexture(tankKey(t.lane, i, frame)).setOrigin(at.ox, at.oy).setScale(at.scale);
     const jolt = t.state === 'roll' && t.s > 0.4 ? (clock / 70 | 0) % 2 : 0;
     t.img.setPosition(Math.round(xAt(t.lane, t.s)), Math.round(yAt(t.s)) + jolt);
     t.img.sortKey = t.s;
-    t.tag.setPosition(t.img.x, t.img.y - t.img.height - 6);
+    t.tag.setPosition(t.img.x, t.img.y - t.img.displayHeight * t.img.originY - 6);
     if (t.tag.label) t.tag.label.setText(`${Math.min(t.need, crowd[t.lane].filter(p => p.t >= 1).length)} of ${t.need}`);
   };
 
@@ -332,7 +296,7 @@ export function square(E) {
         t.wait -= dt;
         if (t.wait <= 0) {
           t.state = 'back'; turned++;
-          burst(S, t.img.x, t.img.y - t.img.height / 2, 0xffe6a8, 10, 18);
+          burst(S, t.img.x, t.img.y - t.img.displayHeight / 2, 0xffe6a8, 10, 18);
           t.tag.setVisible(false);
           show();
           if (turned >= TURN) { E.good('The coup fails. The crowds held.'); E.win(); }
@@ -343,6 +307,16 @@ export function square(E) {
         if (t.s <= FAR || t.img.alpha <= 0) { drop(t); continue; }
       }
       draw(t);
+      // diesel smoke from the back while the engine works
+      t.puff -= dt;
+      if (t.puff <= 0 && t.state !== 'halt') {
+        t.puff = 160;
+        const size = Math.max(1, Math.round(9 * t.s));
+        const smoke = S.add.rectangle(t.img.x + (Math.random() - 0.5) * 50 * t.s, t.img.y - 44 * t.s, size, size, 0x77706a, 0.5);
+        smoke.sortKey = t.s - 0.02;
+        street.add(smoke);
+        S.tweens.add({ targets: smoke, y: smoke.y - 22 * t.s - 4, scale: 2.2, alpha: 0, duration: 900, onComplete: () => smoke.destroy() });
+      }
     }
     street.sort('sortKey');
   };
