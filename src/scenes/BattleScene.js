@@ -267,15 +267,15 @@ export default class BattleScene extends Phaser.Scene {
     this.tweens.add({ targets: timer, scaleX: 0, duration: ms || 12000 });
     const btns = [];
     let y = Math.max(BOX.y + 34, q.y + q.height + 4);
-    const room = (BOX.y + BOX.h - 7 - y) / 3;
+    const room = (BOX.y + BOX.h - 7 - y) / options.length;
     options.forEach((opt, i) => {
-      const t = txt(this, x0 + 18, y + 1, opt, { wrap: w - 22, color: '#e8e0ff' }).setDepth(42);
+      const hgt = Math.max(14, room - 2);   // rows share the room evenly, text centred in each
+      const t = txt(this, x0 + 18, y + hgt / 2, opt, { wrap: w - 22, color: '#e8e0ff', oy: 0.5 }).setDepth(42);
       let s = 16;
-      while (t.height > room - 2 && s > 10) t.setFontSize(--s);
-      const hgt = Math.max(14, Math.min(room - 1, t.height + 2));
+      while (t.height > hgt - 2 && s > 10) t.setFontSize(--s);
       const r = this.add.rectangle(x0, y, w, hgt, 0x2a1d4a).setOrigin(0).setStrokeStyle(1, 0x7b3fe4).setDepth(41)
         .setInteractive({ useHandCursor: true }).on('pointerdown', () => this.pickRift(i));
-      const k = txt(this, x0 + 3, y + 1, String(i + 1), { color: '#ffd75e' }).setDepth(42);
+      const k = txt(this, x0 + 3, y + hgt / 2, String(i + 1), { color: '#ffd75e', oy: 0.5 }).setDepth(42);
       objs.push(r, t, k);
       btns.push(r);
       y += hgt + 2;
@@ -689,7 +689,7 @@ export default class BattleScene extends Phaser.Scene {
       const f = pl.hp / pl.maxHp;
       p.hp.set(f).setColor(f > 0.5 ? 0x4fd66b : f > 0.25 ? 0xffd75e : 0xff6b6b);
       p.stats.setText(`HP ${pl.hp}  ${pl.correct}/${pl.total}`);
-      p.streak.setText(pl.streak >= 2 ? 'streak x' + pl.streak : '');
+      p.streak.setText(pl.streak >= 2 ? `x${pl.streak} +${Math.round(Math.min(pl.streak, B.streakCap) * B.streakBonus * 100)}%` : '');
     });
     const m = st.mech;
     const line = this.mechLine(m);

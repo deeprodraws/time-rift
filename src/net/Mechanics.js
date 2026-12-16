@@ -12,17 +12,21 @@
 //   windows : the boss opens up on a rhythm. Big damage while open, little while closed.
 //
 // History Strike: every so often everyone gets one textbook question with
-// three choices. A right answer is a big hit that also counters the phase
+// four choices that look alike (src/data/choices.js). A right answer is a big hit that also counters the phase
 // (two steps on a charge, beats a helper, pushes the danger back). Wrong or
 // too slow hurts that player and goes on the review list.
 
+import { makeChoices } from '../data/choices.js';
+
+// Times are long enough to read four close answers. Accuracy pays through the
+// streak bonus (config.js), not through speed.
 const T = {
   wardShift: 9000,
-  chargeFirst: 4000, chargeMs: 11000, chargeGap: 9000, chargeNeed: 4, chargeDmg: 12, staggerMs: 5000,
+  chargeFirst: 4000, chargeMs: 17000, chargeGap: 9000, chargeNeed: 4, chargeDmg: 12, staggerMs: 5000,
   addsFirst: 2000, addHp: 30, addCount: 3, addGap: 12000, addEvery: 4500, addDmg: 4,
   drainGrow: 6000, drainTick: 3000, drainMax: 6, drainPerStack: 1.2,
-  windowClosed: 6500, windowOpen: 4000,
-  riftFirst: 14000, riftEvery: 26000, riftMs: 12000, riftDamage: 40, riftWrong: 10, riftSlow: 6
+  windowClosed: 7500, windowOpen: 6000,
+  riftFirst: 14000, riftEvery: 26000, riftMs: 20000, riftDamage: 40, riftWrong: 10, riftSlow: 6
 };
 export const MECH_TIMES = T;
 
@@ -33,7 +37,6 @@ const MULT = {
   drainPerStack: 0.07
 };
 
-function shuffle(a, rnd) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
 export class Mechanics {
   constructor(fight, def, chapter, now, rnd = Math.random) {
@@ -213,18 +216,16 @@ export class Mechanics {
       if (all.length < 3) return null;
       const pool = pick(all, v => v.term + ' ' + v.definition);
       const it = pool[Math.floor(this.rnd() * pool.length)];
-      const others = shuffle(all.filter(v => v.term !== it.term), this.rnd).slice(0, 2);
-      const options = shuffle([it.term, ...others.map(o => o.term)], this.rnd);
-      return { kind: 'vocab', prompt: 'Which term fits? ' + it.definition, options, answer: options.indexOf(it.term), label: it.term, detail: it.definition };
+      const { options, answer } = makeChoices(it, all, v => v.term, { own: false, rnd: this.rnd });
+      return { kind: 'vocab', prompt: 'Which term fits? ' + it.definition, options, answer, label: it.term, detail: it.definition };
     };
     const tryCause = () => {
       const all = (ch.causeEffect || []).filter(v => v.cause && v.effect);
       if (all.length < 3) return null;
       const pool = pick(all, v => v.cause + ' ' + v.effect);
       const it = pool[Math.floor(this.rnd() * pool.length)];
-      const others = shuffle(all.filter(v => v.effect !== it.effect), this.rnd).slice(0, 2);
-      const options = shuffle([it.effect, ...others.map(o => o.effect)], this.rnd);
-      return { kind: 'causeEffect', prompt: it.cause + '. What did it lead to?', options, answer: options.indexOf(it.effect), label: it.cause, detail: it.effect };
+      const { options, answer } = makeChoices(it, all, v => v.effect, { rnd: this.rnd });
+      return { kind: 'causeEffect', prompt: it.cause + '. What did it lead to?', options, answer, label: it.cause, detail: it.effect };
     };
     const q = (this.riftN % 2 ? tryCause() || tryVocab() : tryVocab() || tryCause());
     if (!q) return null;

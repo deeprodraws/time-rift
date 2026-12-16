@@ -16,107 +16,183 @@
  "vocab": [
   {
    "term": "Gunpowder empires",
-   "definition": "Ottoman, Safavid and Mughal states built on cannon and muskets"
+   "definition": "Ottoman, Safavid and Mughal states built on cannon and muskets",
+   "kind": "idea"
   },
   {
    "term": "Babur",
-   "definition": "Founder of the Mughal dynasty, known as the Tiger"
+   "definition": "Founder of the Mughal dynasty, known as the Tiger",
+   "kind": "person"
   },
   {
    "term": "Battle of Panipat",
-   "definition": "Battle of 1526 where Babur's cannon routed the Lodi army"
+   "definition": "Battle where Babur's cannon routed the Lodi army north of Delhi",
+   "kind": "battle"
   },
   {
    "term": "Lodi sultans",
-   "definition": "Rulers of North India whom Babur defeated in 1526"
+   "definition": "Rulers of North India whom Babur defeated with cannon",
+   "kind": "group"
   },
   {
    "term": "Mehmed II",
-   "definition": "Ottoman sultan who took Constantinople in 1453"
+   "definition": "Ottoman sultan whose siege cannon took Constantinople",
+   "kind": "person"
   },
   {
    "term": "Janissaries",
-   "definition": "Ottoman infantry recruited as boys, who controlled the firearms"
+   "definition": "Ottoman infantry recruited as boys, who controlled the firearms",
+   "kind": "group"
   },
   {
    "term": "Grand vizier",
-   "definition": "Head of the Ottoman bureaucracy, often more powerful than the sultan"
+   "definition": "Head of the Ottoman bureaucracy, often more powerful than the sultan",
+   "kind": "person"
   },
   {
    "term": "Dhimmis",
-   "definition": "Christians and Jews, people of the book, protected by Muslim rulers"
+   "definition": "Christians and Jews, people of the book, protected by Muslim rulers",
+   "kind": "group"
   },
   {
    "term": "Suleymaniye",
-   "definition": "Great mosque of Constantinople, built in the 1550s by Sinan"
+   "definition": "Great mosque of Constantinople, built by the architect Sinan",
+   "kind": "place"
   },
   {
    "term": "Suleyman",
-   "definition": "Ottoman sultan called the Magnificent, ruled 1520 to 1566"
+   "definition": "Ottoman sultan known as the Magnificent",
+   "kind": "person"
   },
   {
-   "term": "Lepanto",
-   "definition": "Sea battle of 1571 where Spain and Venice beat the Ottoman fleet"
+   "term": "Battle of Lepanto",
+   "definition": "Sea battle where Spain and Venice beat the Ottoman galley fleet",
+   "kind": "battle"
   },
   {
    "term": "Safavids",
-   "definition": "Shi'a dynasty of Persia that began as a family of Sufi preachers"
+   "definition": "Shi'a dynasty of Persia that began as a family of Sufi preachers",
+   "kind": "group"
   },
   {
    "term": "Red Heads",
-   "definition": "Name for Safavid followers, after their distinctive headgear"
+   "definition": "Nickname for Safavid followers, from the caps they wore",
+   "kind": "group"
   },
   {
    "term": "Isma'il",
-   "definition": "Sufi commander who took Tabriz in 1501 and became shah"
+   "definition": "Sufi commander who took Tabriz and was proclaimed shah",
+   "kind": "person"
   },
   {
-   "term": "Chaldiran",
-   "definition": "Battle of 1514 where Ottoman guns beat the Safavid cavalry"
+   "term": "Battle of Chaldiran",
+   "definition": "Battle where Ottoman guns crushed the Safavid cavalry",
+   "kind": "battle"
   },
   {
    "term": "Abbas the Great",
-   "definition": "Safavid shah from 1587 to 1629 who rebuilt the army and trade"
+   "definition": "Safavid shah who rebuilt the army and built up trade",
+   "kind": "person"
   },
   {
    "term": "Isfahan",
-   "definition": "Safavid capital that Abbas I built around a great square"
+   "definition": "Safavid capital that Abbas I built around a great square",
+   "kind": "place"
   },
   {
    "term": "Mullahs",
-   "definition": "Local mosque officials and prayer leaders in Safavid Iran"
+   "definition": "Local mosque officials and prayer leaders in Safavid Iran",
+   "kind": "group"
   },
   {
    "term": "Akbar",
-   "definition": "Mughal emperor who worked for peace between Hindus and Muslims"
+   "definition": "Mughal emperor who worked for peace between Hindus and Muslims",
+   "kind": "person"
   },
   {
    "term": "Jizya",
-   "definition": "Head tax on Hindus that Akbar abolished"
+   "definition": "Head tax on Hindus that Akbar abolished",
+   "kind": "idea"
   },
   {
    "term": "Din-i-Ilahi",
-   "definition": "Akbar's new faith, meant to unite Hindus and Muslims"
+   "definition": "Akbar's new faith, meant to unite Hindus and Muslims",
+   "kind": "idea"
   },
   {
    "term": "Sati",
-   "definition": "Burning of high-caste widows, which Akbar prohibited"
+   "definition": "Burning of high-caste widows, which Akbar prohibited",
+   "kind": "idea"
   },
   {
    "term": "Rajputs",
-   "definition": "Hindu rulers whose families married into the Mughal aristocracy"
+   "definition": "Hindu rulers whose families married into the Mughal aristocracy",
+   "kind": "group"
   },
   {
    "term": "Taj Mahal",
-   "definition": "White marble tomb Shah Jahan built for Mumtaz Mahal"
+   "definition": "White marble tomb Shah Jahan built for his wife",
+   "kind": "place"
   },
   {
    "term": "Nur Jahan",
-   "definition": "Jahangir's wife, who held great power at his court"
+   "definition": "Empress who packed the Mughal court with her male relatives",
+   "kind": "person"
   },
   {
    "term": "Calico",
-   "definition": "Indian cotton cloth named after the port of Calicut"
+   "definition": "Indian cotton cloth that sold well to Europe's working classes",
+   "kind": "idea"
+  },
+  {
+   "term": "Battle of Khanua",
+   "definition": "Battle where Babur massed muskets and cannon to beat a Hindu army",
+   "kind": "battle"
+  },
+  {
+   "term": "Siege of Vienna",
+   "definition": "Ottoman attack on the capital of the Austrian Habsburgs",
+   "kind": "battle"
+  },
+  {
+   "term": "Hoogly",
+   "definition": "Portuguese trading post in Bengal that Mughal armies captured",
+   "kind": "place"
+  },
+  {
+   "term": "Shah Mosque",
+   "definition": "Blue-tiled house of prayer on the great square of Isfahan",
+   "kind": "place"
+  },
+  {
+   "term": "Saint Sophia",
+   "definition": "Cathedral that Mehmed II turned into a great mosque",
+   "kind": "place"
+  },
+  {
+   "term": "Aurangzeb",
+   "definition": "Mughal emperor who brought back the head tax on unbelievers",
+   "kind": "person"
+  },
+  {
+   "term": "Humayan",
+   "definition": "Son of the Mughal founder, driven out of India into exile in Persia",
+   "kind": "person"
+  },
+  {
+   "term": "Purdah",
+   "definition": "Seclusion of Indian women in their homes",
+   "kind": "idea"
+  },
+  {
+   "term": "Sikhs",
+   "definition": "Sect in northwest India that Mughal persecution turned anti-Muslim",
+   "kind": "group"
+  },
+  {
+   "term": "Marattas",
+   "definition": "Western India peoples who rebelled against Mughal control",
+   "kind": "group"
   }
  ],
  "timeline": [
@@ -238,51 +314,111 @@
  "causeEffect": [
   {
    "cause": "Babur's cannon roared and fired at Panipat",
-   "effect": "The Lodi elephants panicked and trampled their own soldiers"
+   "effect": "The Lodi war elephants panicked and trampled their own soldiers",
+   "wrong": [
+    "Babur beat a much larger Hindu army at the Battle of Khanua",
+    "Mughal armies captured the Portuguese trading post at Hoogly",
+    "Humayan's armies were shattered and he fled to Persia"
+   ]
   },
   {
    "cause": "Mehmed II's siege cannon battered the walls",
-   "effect": "Constantinople fell to the Ottomans in 1453"
+   "effect": "The Ottomans captured Constantinople",
+   "wrong": [
+    "Ottoman armies laid siege to Vienna",
+    "Ottoman galleys captured Rhodes, Crete and Cyprus",
+    "The Ottomans conquered Syria and Egypt"
+   ]
   },
   {
    "cause": "The Janissaries controlled the firearms",
-   "effect": "They grew strong enough to depose sultans"
+   "effect": "The Janissaries grew strong enough to depose sultans",
+   "wrong": [
+    "Janissaries were taken as boys from conquered lands like the Balkans",
+    "Christian and Jewish merchants handled much of the Ottoman trade",
+    "Ottoman galleys captured Rhodes, Crete and Cyprus"
+   ]
   },
   {
    "cause": "Isma'il threw his cavalry against Ottoman guns",
-   "effect": "The Safavids lost the Battle of Chaldiran in 1514"
+   "effect": "The Safavids were crushed at the Battle of Chaldiran",
+   "wrong": [
+    "Isma'il's armies captured the city of Tabriz",
+    "Afghan tribes besieged the Safavid capital at Isfahan",
+    "Abbas built a standing army of nearly 40,000"
+   ]
   },
   {
    "cause": "Tabriz was too far from Ottoman supplies",
-   "effect": "The Ottomans could not hold it through the winter"
+   "effect": "The Ottomans had to pull back before winter",
+   "wrong": [
+    "The Safavids were crushed at the Battle of Chaldiran",
+    "Persian replaced Turkish as the language of the court",
+    "Isma'il retreated to his palace and turned to drink"
+   ]
   },
   {
    "cause": "The Sherley brothers taught cannon casting",
-   "effect": "Abbas built a standing army of nearly 40,000"
+   "effect": "Abbas built a standing army of nearly 40,000",
+   "wrong": [
+    "Abbas built roads and rest houses for merchants",
+    "Abbas laid out Isfahan around a great square",
+    "Abbas set up royal silk and carpet workshops"
+   ]
   },
   {
    "cause": "Abbas built roads and rest houses",
-   "effect": "Merchants and travelers could cross Persia safely"
+   "effect": "Merchants and travelers could cross Persia safely",
+   "wrong": [
+    "Persian carpets were in demand in many lands",
+    "Abbas founded colleges and public baths",
+    "Isfahan was laid out around a great square"
+   ]
   },
   {
    "cause": "Persian silk and carpets sold well abroad",
-   "effect": "Abbas set up royal workshops to make them"
+   "effect": "Abbas set up royal workshops to make more of them",
+   "wrong": [
+    "Abbas had roads and rest houses built for travelers",
+    "Abbas founded several colleges in his capital",
+    "Abbas had great tiled mosques built at Isfahan"
+   ]
   },
   {
    "cause": "Ottoman princes were kept inside the palace",
-   "effect": "Many grew up to be weak rulers"
+   "effect": "Later sultans were weak and poorly prepared to rule",
+   "wrong": [
+    "Corruption spread among Ottoman officials",
+    "Silver from the Americas set off a long inflation",
+    "Warrior aristocrats retreated to their rural estates"
+   ]
   },
   {
    "cause": "Akbar wanted cooperation with Hindus",
-   "effect": "He abolished the jizya and allowed new temples"
+   "effect": "Akbar ended the jizya and allowed new temples",
+   "wrong": [
+    "Akbar encouraged widows to remarry",
+    "Akbar worked to improve the calendar",
+    "Akbar personally rescued a widow from sati"
+   ]
   },
   {
    "cause": "Indian cotton was cheap and easy to wash",
-   "effect": "European traders bought calico, chintz and muslin"
+   "effect": "Indian cloth sold well to Europe's working classes",
+   "wrong": [
+    "Aurangzeb scolded his daughter for her see-through cotton",
+    "Mughal armies captured the Portuguese post at Hoogly",
+    "Jahangir and Shah Jahan expanded the painting workshops"
+   ]
   },
   {
    "cause": "Shah Jahan's wife Mumtaz Mahal died",
-   "effect": "He built the Taj Mahal as her tomb"
+   "effect": "Shah Jahan built a white marble tomb for her",
+   "wrong": [
+    "Shah Jahan planned a black marble tomb across the river",
+    "Shah Jahan expanded the painting workshops",
+    "Shah Jahan enjoyed polo matches and elephant fights"
+   ]
   }
  ],
  "cutscenes": {

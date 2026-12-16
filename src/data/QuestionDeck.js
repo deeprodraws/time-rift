@@ -4,6 +4,8 @@
 //  - a correct answer lowers the weight again
 // Engine-free, so bots and (later) remote clients can use the same class.
 
+import { makeChoices } from './choices.js';
+
 export class QuestionDeck {
   constructor(items) {
     this.entries = items.map((it, id) => ({ id, it, w: 1, last: -99 }));
@@ -46,6 +48,12 @@ export class QuestionDeck {
         this.retry.push({ e, due: this.n + 2 + Math.floor(Math.random() * 2) });
       }
     }
+  }
+
+  // { options, answer } for entry id: its right answer plus wrong ones that look
+  // like it (its own `wrong` list, then the same `kind`, then a similar length).
+  choices(id, keyFn, opts) {
+    return makeChoices(this.entries[id].it, this.entries.map(x => x.it), keyFn, opts);
   }
 
   // Random other entries whose keyFn value differs from the target's (and from each other).

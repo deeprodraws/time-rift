@@ -33,7 +33,7 @@ There is no Code-2. Older rows that say Code-2 mean Code-3.
 
 ## Builders: at most 2 at once
 Only 2 chats may be writing code at the same time. The others read, test, merge or wait. Merging and testing do not count as building.
-- **Building now:** Duet (`arena-coop` bosses), Code-3 (`descent`, `cutscenes-5-8`)
+- **Building now:** Duet (`arena-coop` bosses, `question-quality`), Code-3 (`descent`, `cutscenes-5-8`)
 - **Not building:** Code-1 (merges and play-tests)
 To start building, a third chat waits until one of these two writes "stopped" here and pushes. Change this list when you start or stop.
 
@@ -87,6 +87,7 @@ Only Code-1 fixes conflicts in these. Everyone else notes the change in their ro
 | Fix chapter 22 title overflow and door markers off the drawn doors | Duet (merged by Code-1) | `fix-title-doors` | Merged into `all-chapters` | Done. Conflicted with another title fix in MenuScene.js, kept Duet's version. Menu class page and unit 9 list checked in a browser |
 | Graphify setup (repo map so chats read less, tooling only, no game code) | Duet | `graphify` | Pushed, not merged. Adds CLAUDE.md rules, `.graphifyignore`, `docs/graphify.md`. No game code. `graphify-out/` is gitignored, each computer builds it (15 s, free) | Code-1 merges into `all-chapters`. Each chat installs graphifyy and runs `graphify claude install` locally (see docs/graphify.md) |
 | Co-op polish 25/27/29 (ch25 timer text + dish channels, ch27 print count, ch29 crane timing) | Duet | `coop-polish` (74b4c74) | Pushed, not merged | Code-1 merges. The branch also edits BOARD.md, so keep the newer board when merging |
+| Harder in-game questions (close wrong options, more time, streak bonus). Ch15 sample first | Duet | `question-quality` | Ch15 sample built, waiting on D's okay. Not pushed | After D's okay: push, then redo the other chapters' builders. Touches `src/data/choices.js` (new), `QuestionDeck.js`, `src/minigames/` Knight, Healer, Mage, Archer, `learn.js`, `src/net/Mechanics.js`, `src/config.js` (timeScale, streakBonus), small row-layout edits in `BattleScene.js` and `WorldScene.js`, `tools/build_ch15_gunpowder.py` and the ch15 json. Not the Arena questions (Code-3) |
 
 ## Boss fights: D's new plan (Dec 15)
 D wants the bosses for chapters 16 to 30 remade. Old bosses were mostly question fights, so each one is being rebuilt around his framework (full text in `docs/boss-framework.md` on `boss-designs`). His rules:

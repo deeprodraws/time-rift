@@ -534,7 +534,7 @@ const GAMES = {
   },
 
   // ------------------------------------------------------------------ spot
-  // { mode:'spot', goal, rounds:[{q, opts:[a,b,c,d], odd:i, why}], count:6, time:9, learn }
+  // { mode:'spot', goal, rounds:[{q, opts:[a,b,c,d], odd:i, why}], count:6, time:12, learn }
   spot(E) {
     const { S, spec } = E;
     const rounds = shuffle(spec.rounds.slice()).slice(0, spec.count || 6);
@@ -559,7 +559,7 @@ const GAMES = {
         c.setScale(0.7); S.tweens.add({ targets: c, scale: 1, duration: 120, delay: k * 40 });
         return c;
       });
-      left = total = Math.max(4, (spec.time || 9) - r * 0.6) * 1000;
+      left = total = Math.max(12, spec.time || 0) * 1000;   // same time every round, enough to read all four
       busy = false;
     };
     const choose = c => {
@@ -567,7 +567,7 @@ const GAMES = {
       busy = true;
       const R0 = rounds[r];
       cards.forEach(k => { if (k.odd) k.box.setStrokeStyle(2, C.goodN); });
-      if (c.odd) { E.good(c.x, c.y, R0.why); E.score += Math.round(10 * left / total); E.later(1700, next); }
+      if (c.odd) { E.good(c.x, c.y, R0.why); E.later(1700, next); }   // points come from the streak, not from speed
       else { c.box.setStrokeStyle(2, C.badN); if (E.bad(R0.why)) E.later(readMs(R0.why), next); }
     };
     E.tick = dt => {
