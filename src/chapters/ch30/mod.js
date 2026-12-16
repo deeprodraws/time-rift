@@ -13,6 +13,7 @@
 //   newyork    New York, 2001 to 2008: September 11, the wars, the recession
 // At the end the delegates sign at the summit table.
 //
+export { storm as arena } from './storm.js';
 import { skipButton } from '../../core/testmode.js';
 import { paintArt } from './art.js';
 import { TILE } from '../../core/tiles.js';

@@ -13,7 +13,7 @@ const out = path.resolve(process.argv[2] || '/home/user/watchsite');
 const peek = {
   name: 'peek',
   setup(b) {
-    b.onLoad({ filter: /(admiral|overseer|marble|architect|divider|stalemate|general|drawer|leviathan|caudillo|engines|axis|dragon|warden)\.js$/ }, args => ({
+    b.onLoad({ filter: /(admiral|overseer|marble|architect|divider|stalemate|general|drawer|leviathan|caudillo|engines|axis|dragon|warden|storm)\.js$/ }, args => ({
       contents: fs.readFileSync(args.path, 'utf8') + '\nexport const __ST = () => ST;\n',
       loader: 'js'
     }));
