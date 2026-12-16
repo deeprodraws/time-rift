@@ -20,6 +20,7 @@
 // create, enterArea, update and act (an "act" is {mod: "..."} in the data).
 // Every flag this chapter sets starts with "la_".
 
+export { caudillo as arena } from './caudillo.js';
 import { skipButton } from '../../core/testmode.js';
 import { paintArt, paintFx } from './art.js';
 import { ground, farLayers, paintScenery, DRAG } from './scenery.js';

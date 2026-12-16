@@ -20,6 +20,7 @@
 // create, enterArea, update and act (an "act" is {mod: "..."} in the data).
 // Every flag this chapter keeps starts with "c18_".
 
+export { leviathan as arena } from './leviathan.js';
 import { skipButton } from '../../core/testmode.js';
 import { paintArt, paintGround, PAL } from './art.js';
 import { TILE } from '../../core/tiles.js';

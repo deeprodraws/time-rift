@@ -14,6 +14,7 @@
 // launch.js imports this file (world.module) and calls boot. WorldScene calls
 // create, enterArea, update and act (an "act" is {mod: "..."} in the data).
 
+export { engines as arena } from './engines.js';
 import { skipButton } from '../../core/testmode.js';
 import { paintArt, paintBackdrop } from './art.js';
 import { buildScene, tickScene } from './scenery.js';
