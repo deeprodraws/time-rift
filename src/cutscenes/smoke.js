@@ -366,6 +366,93 @@ export function cloud(c, x, y, s, cols, seed = 1, o = {}) {
   c.drawImage(pic, Math.round(x - cx), Math.round(y - cy));
 }
 
+// ---------------------------------------------------------------- for the flat-backdrop cutscenes
+
+// Those scenes are Phaser objects, not one canvas, so their smoke is painted into
+// textures: once for each kind, then only swapped or moved.
+const shade = (col, to, k) => mix('#' + col.toString(16).padStart(6, '0'), to, k);
+const tones = col => [shade(col, '#241c34', 0.42), shade(col, '#241c34', 0.16), shade(col, '#ffffff', 0.08), shade(col, '#ffffff', 0.42)];
+
+function texture(scene, key, w, h, paint) {
+  if (!scene.textures.exists(key)) {
+    const t = scene.textures.createCanvas(key, w, h);
+    paint(t.getContext());
+    t.refresh();
+  }
+  return key;
+}
+
+// Run count frames over dur ms, then clear away. (ox, oy) is where the smoke comes
+// out of each frame; dx drifts it sideways; flip mirrors it.
+function film(scene, layer, x, y, { key, w, h, ox, oy, count, dur, dx = 0, flip = false, paint }) {
+  const frame = i => texture(scene, `${key}_${i}`, w, h, c => paint(c, (i + 0.5) / (count + 0.5)));
+  const img = scene.add.image(x, y, frame(0)).setOrigin(flip ? 1 - ox / w : ox / w, oy / h).setFlipX(flip);
+  layer.add(img);
+  const st = { k: 0 };
+  scene.tweens.add({
+    targets: st, k: 1, duration: dur,
+    onUpdate: () => { img.setTexture(frame(Math.min(count - 1, Math.floor(st.k * count)))); img.x = x + dx * (1 - (1 - st.k) * (1 - st.k)); },
+    onComplete: () => img.destroy()
+  });
+  return img;
+}
+
+// A round puff that swells, rises and comes apart. n: how big (1 to 6), color: 0xrrggbb.
+export function puffFx(scene, layer, x, y, { n = 3, color = 0xe8e4dc, dur = 900, dx = 0 } = {}) {
+  const r = 3.5 + Math.min(6, n) * 1.1, w = Math.ceil(r * 8), h = Math.ceil(r * 7.5), ox = w / 2, oy = h - r * 1.6, v = Math.floor(Math.random() * 3);
+  film(scene, layer, x, y, {
+    key: `smk_puff_${color}_${n}_${v}`, w, h, ox, oy, count: 10, dur: dur + n * 120, dx,
+    paint: (c, k) => {
+      const go = 1 - (1 - k) * (1 - k), e = soft((k - 0.3) / 0.7), out = [];
+      for (let i = 0; i < 5; i++) {
+        const a = frac(Math.sin(i * 12.9898 + v * 7.31) * 43758.5), b = frac(Math.sin(i * 78.233 + v * 3.1) * 12543.7), side = (i - 2) / 2;
+        billow(out, ox + side * r * (0.7 + go * 1.3), oy - a * r * 0.7 - go * r * (1 + b * 1.8), r * (0.6 + b * 0.45) * (0.55 + go * 0.6), a * r, i + k * 2, i * 13 + v * 7, e, 0, 0, r < 5 ? 2 : 3);
+      }
+      heap(c, out, { cols: tones(color), rough: 0.55, light: [-0.5, -0.9] });
+    }
+  });
+}
+
+// One shot from burst() ('gun', 'cannon' or 'blast'), aimed by dir (radians).
+export function burstFx(scene, layer, x, y, { kind, r, dir, dur }) {
+  const up = kind === 'blast', w = Math.ceil(r * (up ? 5 : 7.6)), h = Math.ceil(r * (up ? 5 : 4)), ox = up ? w / 2 : r * 1.6, oy = up ? h - r * 1.6 : h / 2;
+  const left = !up && Math.cos(dir ?? 0) < 0;
+  film(scene, layer, x, y, {
+    key: `smk_${kind}_${r}`, w, h, ox, oy, count: 12, dur, flip: left,
+    paint: (c, k) => burst(c, k, ox, oy, { kind, r, dir: up ? -Math.PI / 2 : 0 })
+  });
+}
+
+// A low bank of old gun smoke, centred on the image. v picks one of three shapes.
+export function bankKey(scene, v, color = 0xcfc8c0) {
+  return texture(scene, `smk_bank_${color}_${v}`, 96, 48, c => {
+    const out = [], r = rnd(31 + v * 7);
+    for (let i = 0; i < 7; i++) {
+      const u = i / 6 - 0.5, R = (6 + r() * 6) * (1.15 - Math.abs(u));
+      billow(out, 48 + u * 56, 30 - r() * 10 * (1 - Math.abs(u) * 1.6), R, r() * 6, r() * 6, Math.floor(r() * 64), 0.1 + Math.abs(u) * 0.75, 0, 0, 3);
+    }
+    heap(c, out, { cols: tones(color), flat: 0.72, rough: 0.6, light: [-0.4, -1], crisp: 0.85 });
+  });
+}
+
+// A small column that never stops: a chimney, a smoking volcano. (x, y) is its foot.
+export function columnFx(scene, layer, x, y, { h = 26, r0 = 1.4, r1 = 5, wind = 10, cols = ['#8c7c88', '#c4b4bc', '#f4ece8'] } = {}) {
+  const w = Math.ceil(wind + r1 * 8), H = Math.ceil(h + r1 * 4), ox = Math.ceil(r1 * 4), oy = H - Math.ceil(r0 * 2), count = 16, life = 48;
+  const frame = i => texture(scene, `smk_col_${h}_${r1}_${wind}_${cols.join('')}_${i}`, w, H, c => plume(c, i * life / count, ox, oy, { h, r0, r1, wind, n: 11, life, cols, rough: 0.5 }));
+  const img = scene.add.image(x, y, frame(0)).setOrigin(ox / w, oy / H);
+  layer.add(img);
+  let i = 0;
+  scene.time.addEvent({ delay: 220, loop: true, callback: () => { if (img.active) img.setTexture(frame(++i % count)); } });
+  return img;
+}
+
+// cloud() as a texture. Its flat base sits at CLOUD_BASE of the way down the image.
+export const CLOUD_BASE = 0.62;
+export function cloudKey(scene, s, cols, seed = 1) {
+  const w = Math.ceil(150 * s) + 8, h = Math.ceil(64 * s) + 8;
+  return texture(scene, `smk_cloud_${s}_${cols.join('')}_${seed}`, w, h, c => cloud(c, w >> 1, Math.round(h * CLOUD_BASE), s, cols, seed));
+}
+
 // ---------------------------------------------------------------- fire
 
 // Flames standing on (x, y), w wide and h tall: separate licking tongues in three

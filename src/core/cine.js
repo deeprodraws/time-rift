@@ -8,6 +8,7 @@ import { W } from '../config.js';
 import { GROUND_Y } from './backdrops.js';
 import { txt } from './ui.js';
 import { sfx } from './sfx.js';
+import { puffFx, burstFx } from '../cutscenes/smoke.js';
 
 const TOP = 18, BOTTOM = 196;
 const INK = 0x14101f;
@@ -216,24 +217,12 @@ export function makeProp(scene, o) {
 // ---------- effects ----------
 
 export function puff(scene, layer, x, y, o = {}) {
-  const n = o.n ?? 3;
-  for (let i = 0; i < n; i++) {
-    const p = scene.add.circle(x + (i - n / 2) * 5, y, 4 + (i % 3) * 2, o.color ?? 0xe8e4dc, o.alpha ?? 0.8);
-    layer.add(p);
-    scene.tweens.add({
-      targets: p, x: p.x + (o.dx ?? 0) + (i - n / 2) * 6, y: y - 14 - i * 5, scale: 2.2, alpha: 0,
-      duration: (o.dur ?? 900) + i * 160, ease: 'Quad.easeOut', onComplete: () => p.destroy()
-    });
-  }
+  puffFx(scene, layer, x, y, o);
 }
 
 export function boom(scene, layer, x, y, size = 1) {
   sfx.play('boom');
-  const f = scene.add.circle(x, y, 6 * size, 0xffffff, 1);
-  const r = scene.add.circle(x, y, 9 * size, 0xff8a2a, 0.9);
-  layer.add([r, f]);
-  scene.tweens.add({ targets: f, scale: 2.6, alpha: 0, duration: 220, onComplete: () => f.destroy() });
-  scene.tweens.add({ targets: r, scale: 3.2, alpha: 0, duration: 420, ease: 'Quad.easeOut', onComplete: () => r.destroy() });
+  burstFx(scene, layer, x, y, { kind: 'blast', r: Math.round(18 * size), dur: 1500 });
   for (let i = 0; i < 9; i++) {
     const d = scene.add.rectangle(x, y, 2 + (i % 2), 2 + (i % 3), [0x3a2a2a, 0xb8a98c, 0xff8a2a][i % 3]);
     layer.add(d);
@@ -244,16 +233,12 @@ export function boom(scene, layer, x, y, size = 1) {
       onComplete: () => scene.tweens.add({ targets: d, alpha: 0, duration: 200, onComplete: () => d.destroy() })
     });
   }
-  puff(scene, layer, x, y - 4, { n: 4, color: 0x5a5560, alpha: 0.75, dur: 1300 });
 }
 
 // A cannonball flying in an arc. Calls onHit when it lands.
 export function shot(scene, layer, from, to, o = {}) {
   sfx.play('boom');
-  const fl = scene.add.circle(from[0], from[1], 7, 0xfff3b8, 1);
-  layer.add(fl);
-  scene.tweens.add({ targets: fl, scale: 2, alpha: 0, duration: 160, onComplete: () => fl.destroy() });
-  puff(scene, layer, from[0], from[1], { n: 3, dx: to[0] > from[0] ? 10 : -10 });
+  burstFx(scene, layer, from[0], from[1], { kind: 'cannon', r: 16, dir: to[0] > from[0] ? 0 : Math.PI, dur: 1100 });
   const ball = scene.add.circle(from[0], from[1], 2.5, INK);
   layer.add(ball);
   const arc = o.arc ?? 26, st = { t: 0 };
@@ -270,10 +255,7 @@ export function shot(scene, layer, from, to, o = {}) {
 // A musket going off: a spark and a little smoke.
 export function crack(scene, layer, x, y, dir = 1) {
   sfx.play('crack');
-  const fl = scene.add.rectangle(x + dir * 4, y, 7, 3, 0xfff3b8);
-  layer.add(fl);
-  scene.tweens.add({ targets: fl, scaleX: 2.4, alpha: 0, duration: 130, onComplete: () => fl.destroy() });
-  puff(scene, layer, x + dir * 8, y, { n: 2, dx: dir * 12, dur: 700 });
+  burstFx(scene, layer, x + dir * 2, y, { kind: 'gun', r: 11, dir: dir < 0 ? Math.PI : 0, dur: 800 });
 }
 
 // A thought bubble over a head: "!", "?", "...", or any short word.
