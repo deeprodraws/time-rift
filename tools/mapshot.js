@@ -1,11 +1,11 @@
-// Picture every area of a chapter with a tile grid, and check its plaques.
+// Picture every area of a chapter with a tile grid, and check its plaques and doors.
 //
 //   node tools/mapshot.js <out folder> <chapter id or "island:Unit7"> [more ids]
 //
-// Writes <id>.<area>.png (the whole map, gold boxes where plaques stand) and,
+// Writes <id>.<area>.png (the whole map, gold boxes where plaques stand, red where door mats lie) and,
 // for chapters, <id>.<area>.txt: the map one letter per tile
 // ('.' free and reachable, '#' blocked, 'x' taken by a person or thing,
-// ' ' free but cut off), then any plaque problems. Needs Chrome. Serves the
+// ' ' free but cut off), then any plaque or door problems. Needs Chrome. Serves the
 // project itself on a spare port while it runs.
 
 const { spawn } = require('child_process'), fs = require('fs'), path = require('path'), http = require('http'), os = require('os');
@@ -92,10 +92,14 @@ const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
       const areas = await ev(`Object.keys((${WS}).world.areas)`);
       let plaques = {};
       try { plaques = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/plaques', id + '.json'), 'utf8')); } catch (e) { /* none yet */ }
+      let rooms = {};
+      try { rooms = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/interiors', id + '.json'), 'utf8')); } catch (e) { /* none yet */ }
+      // every drawn texture of the chapter, with its size: what a room's people can wear
+      fs.writeFileSync(path.join(OUT, id + '.sprites.json'), JSON.stringify(await ev(`window.timeRift.textures.getTextureKeys().filter(k=>k.startsWith('c${id.match(/\d+/)?.[0]}_')).map(k=>{const i=window.timeRift.textures.get(k).getSourceImage();return [k,i.width,i.height]})`)));
       for (const area of areas) {
         try {
-          const info = await ev(`(async()=>{const s=${WS}, list=${JSON.stringify(plaques[area] || [])};
-            s.scene.resume(); s.overlay && s.closeOverlay(); s.enterArea(${JSON.stringify(area)}); await new Promise(r=>setTimeout(r,900));
+          const info = await ev(`(async()=>{const s=${WS}, list=${JSON.stringify(plaques[area] || [])}, doors=${JSON.stringify(rooms[area] || [])};
+            s.scene.resume(); s.overlay && s.closeOverlay(); const way=Object.values(s.world.areas).flatMap(a=>Object.values(a.exits||{})).find(e=>e.to===${JSON.stringify(area)}&&e.at); s.enterArea(${JSON.stringify(area)},null,way&&way.at); await new Promise(r=>setTimeout(r,900));
             s.dialog.hide ? s.dialog.hide() : 0; s.scene.pause();
             const T=16, m=s.map, cols=Math.max(...s.rows.map(r=>r.length)), rows=s.rows.length;
             const taken=new Set(); for(const l of [s.npcs,s.items,s.shards,s.wisps]) for(const o of l||[]) taken.add(Math.floor(o.x/T)+','+Math.floor((o.y-3)/T));
@@ -111,6 +115,14 @@ const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
               if(c!=='.') problems.push(at+': tile is '+(c==='#'?'blocked':c==='x'?'taken':c===' '?'cut off':'off the map'));
               if(!p.name||p.name.length>30) problems.push(at+': name missing or over 30 letters');
               if(!Array.isArray(p.text)||!p.text.length||p.text.length>2||p.text.some(t=>t.length>150)) problems.push(at+': text must be 1 or 2 pieces of at most 150 letters'); }
+            // a door mat needs a reachable tile to stand on and a wall above it
+            const mats=new Set(doors.map(d=>d.at.join()));
+            for(const d of doors){ const [x,y]=d.at, at='door '+d.name+' at '+x+','+y;
+              if(!free(x,y)) problems.push(at+': mat is on a blocked tile');
+              else if(!seen.has(x+','+y)) problems.push(at+': mat is cut off');
+              if(free(x,y-1)) problems.push(at+': no wall above the mat'); }
+            for(const p of list) if(mats.has(p.at.join())) problems.push(p.name+' stands on a door mat');
+            for(let i=0;i<list.length;i++) for(let j=0;j<i;j++) if(Math.hypot(list[i].at[0]-list[j].at[0],list[i].at[1]-list[j].at[1])<2.5) problems.push(list[i].name+' is too close to '+list[j].name);
             s.children.list.forEach(c=>{ if(c!==s.layer && c!==s.topLayer) c.setVisible(false); });
             const k=Math.min(480/(cols*T), 270/(rows*T));
             for(const l of [s.layer,s.topLayer]) l.setScale(k).setPosition(0,0);
@@ -122,6 +134,7 @@ const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
             for(let x=0;x<cols;x+=4) extra.push(label(x*T*k,0,String(x)));
             for(let y=2;y<rows;y+=2) extra.push(label(0,y*T*k,String(y)));
             for(const p of list){ const [x,y]=p.at; g.lineStyle(1,0xffd700,1); g.strokeRect(x*T*k,y*T*k,T*k,T*k); extra.push(label((x+0.5)*T*k,(y+1)*T*k,p.name,'#ff0').setOrigin(0.5,0)); }
+            for(const d of doors){ const [x,y]=d.at; g.lineStyle(1,0xff4040,1); g.strokeRect(x*T*k,y*T*k,T*k,T*k); extra.push(label((x+0.5)*T*k,(y+1)*T*k,d.name,'#f99').setOrigin(0.5,0)); }
             window.__extra=extra;
             return {cols,rows,name:s.area.name,indoor:!!s.indoor,grid,problems};
           })()`);
@@ -129,8 +142,8 @@ const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
           await shot(`${id}.${area}.png`);
           await ev(`(()=>{window.__extra.forEach(o=>o.destroy()); const s=${WS}; s.children.list.forEach(c=>c.setVisible(true)); s.layer.setScale(s.Z); s.topLayer.setScale(s.Z); return 1})()`);
           const tens = [...Array(info.cols)].map((_, x) => Math.floor(x / 10)).join(''), ones = [...Array(info.cols)].map((_, x) => x % 10).join('');
-          fs.writeFileSync(path.join(OUT, `${id}.${area}.txt`), `${info.name} (${info.cols} x ${info.rows} tiles)\n    ${tens}\n    ${ones}\n${info.grid.map((l, y) => String(y).padStart(3) + ' ' + l).join('\n')}\n\n${info.problems.join('\n') || 'no plaque problems'}\n`);
-          console.log(`${id}.${area}${info.indoor ? ' (indoors)' : ''}: ${(plaques[area] || []).length} plaques${info.problems.length ? ', PROBLEMS: ' + info.problems.join('; ') : ''}`);
+          fs.writeFileSync(path.join(OUT, `${id}.${area}.txt`), `${info.name} (${info.cols} x ${info.rows} tiles)\n    ${tens}\n    ${ones}\n${info.grid.map((l, y) => String(y).padStart(3) + ' ' + l).join('\n')}\n\n${info.problems.join('\n') || 'no plaque or door problems'}\n`);
+          console.log(`${id}.${area}${info.indoor ? ' (indoors)' : ''}: ${(plaques[area] || []).length} plaques, ${(rooms[area] || []).length} doors${info.problems.length ? ', PROBLEMS: ' + info.problems.join('; ') : ''}`);
         } catch (e) { console.log(`${id}.${area}: could not picture it (${e.message.split('\n')[0]})`); }
       }
     }
