@@ -1,0 +1,263 @@
+{
+ "file": "ch25-globalization.json",
+ "vocab": {
+  "Globalization": {
+   "kind": "idea",
+   "definition": "Fast-growing links of trade, travel and culture across the world"
+  },
+  "United Nations": {
+   "kind": "group",
+   "definition": "World peace body with headquarters in New York"
+  },
+  "Security Council": {
+   "kind": "group",
+   "definition": "UN body whose five permanent members can block action"
+  },
+  "Bretton Woods": {
+   "kind": "event",
+   "definition": "Conference in New Hampshire that created the IMF"
+  },
+  "IMF": {
+   "kind": "group",
+   "definition": "Fund that steadies currencies and lends for short-term trouble"
+  },
+  "World Bank": {
+   "kind": "group",
+   "definition": "Lender for development, first for postwar rebuilding"
+  },
+  "WTO": {
+   "kind": "group",
+   "definition": "Global body that works to lower trade barriers"
+  },
+  "Multinational company": {
+   "kind": "group",
+   "definition": "Firm that works across borders and divides labor worldwide"
+  },
+  "Human rights declaration": {
+   "kind": "event",
+   "definition": "UN statement of freedoms like religion and education for all"
+  },
+  "Channel V": {
+   "kind": "thing",
+   "definition": "Indian version of MTV that played music from many lands"
+  },
+  "Chetu": {
+   "kind": "idea",
+   "definition": "Kerala slang for cool, used for jeans, cars and motorbikes"
+  },
+  "Jet lag": {
+   "kind": "idea",
+   "definition": "Tiredness from fast flights across time zones"
+  },
+  "Sputnik 1": {
+   "kind": "thing",
+   "definition": "Soviet satellite that boosted work on world communications"
+  },
+  "Intelsat": {
+   "kind": "group",
+   "definition": "Body that ran the system of communications satellites"
+  },
+  "World Wide Web": {
+   "kind": "thing",
+   "definition": "System that let the Internet carry instant global messages"
+  },
+  "Guest workers": {
+   "kind": "group",
+   "definition": "Migrants from Turkey and North Africa hired in Western Europe"
+  },
+  "José Bové": {
+   "kind": "person",
+   "definition": "French sheep farmer who raided a McDonald's under construction"
+  },
+  "Sea turtle costumes": {
+   "kind": "thing",
+   "definition": "Symbol of protest against WTO rulings on environmental laws"
+  },
+  "Amnesty International": {
+   "kind": "group",
+   "definition": "London-based human rights agency, among the first INGOs"
+  },
+  "INGOs": {
+   "kind": "group",
+   "definition": "Nongovernmental groups working across borders on rights and labor"
+  },
+  "WHO": {
+   "kind": "group",
+   "definition": "UN agency that helps limit diseases like AIDS and Ebola"
+  },
+  "SARS": {
+   "kind": "thing",
+   "definition": "Disease outbreak in East Asia and Canada met with quarantines"
+  },
+  "Group of 20": {
+   "kind": "group",
+   "definition": "Wider club of big economies, including rising Asian nations"
+  },
+  "NAFTA": {
+   "kind": "event",
+   "definition": "Free trade agreement of Canada, Mexico and the United States"
+  },
+  "European Union": {
+   "kind": "group",
+   "definition": "Regional bloc that heads the list of free trade zones"
+  },
+  "Yellow Dragon": {
+   "kind": "thing",
+   "definition": "Name for the industrial gases that choked Chinese cities"
+  },
+  "Montreal Protocol": {
+   "kind": "event",
+   "definition": "Global deal to phase out chemicals that harmed the ozone layer"
+  },
+  "Kyoto": {
+   "kind": "event",
+   "definition": "Conference in Japan that set limits on greenhouse gases"
+  },
+  "Chernobyl": {
+   "kind": "event",
+   "definition": "Soviet nuclear disaster that spread radiation across Europe"
+  },
+  "AIDS": {
+   "kind": "thing",
+   "definition": "Disease spread by sex and needles, worst in parts of Africa"
+  }
+ },
+ "add": [
+  {
+   "term": "Mao Zedong",
+   "definition": "Chinese leader whose Great Leap Forward failed in the short run",
+   "kind": "person"
+  },
+  {
+   "term": "Carl Pope",
+   "definition": "Sierra Club director who opened the Seattle march speeches",
+   "kind": "person"
+  },
+  {
+   "term": "Brent Blackwelder",
+   "definition": "Friends of the Earth head who called the WTO a corporate force",
+   "kind": "person"
+  },
+  {
+   "term": "One-child policy",
+   "definition": "Chinese rule that cut birth rates by limiting family size",
+   "kind": "idea"
+  }
+ ],
+ "causes": [
+  {
+   "cause": "The 1930s saw trade break down",
+   "effect": "New bodies were made to steady money and trade",
+   "wrong": [
+    "China opened up to world trade",
+    "Germany and Japan rejoined the world economy",
+    "Commercial jet travel began to grow"
+   ],
+   "newCause": "Trade broke down during the Depression years"
+  },
+  {
+   "cause": "Jet planes and satellites sped up travel and calls",
+   "effect": "Contact across the world grew fast",
+   "wrong": [
+    "The UN sent forces into many conflicts",
+    "Birth rates fell in Latin America",
+    "China and India sought oil in Africa"
+   ]
+  },
+  {
+   "cause": "Wages were lower in Mexico",
+   "effect": "U.S. companies built factories in northern Mexico",
+   "wrong": [
+    "Trick-or-treating spread to northern Mexico",
+    "Peddlers sold oxygen on Mexico City streets",
+    "Mexican comic books showed wins over gringo supermen"
+   ]
+  },
+  {
+   "cause": "Wages were lower and English was spoken in India",
+   "effect": "Phone services for U.S. firms moved to India",
+   "wrong": [
+    "Beauty pageants spread across India",
+    "Many Kerala residents worked in the Persian Gulf",
+    "McDonald's in India added vegetarian items"
+   ]
+  },
+  {
+   "cause": "The WTO ruled against a US turtle-safe net law",
+   "effect": "Marchers dressed as sea turtles in Seattle",
+   "wrong": [
+    "Protesters stormed a McDonald's in Seattle",
+    "The EU banned hormone-treated beef",
+    "Bové handed out Roquefort cheese in Seattle"
+   ],
+   "newCause": "The WTO ruled against a U.S. turtle-safe net law"
+  },
+  {
+   "cause": "The US put a heavy tariff on Roquefort cheese",
+   "effect": "José Bové raided a McDonald's in Larzac",
+   "wrong": [
+    "Anti-McDonald's protests spread to South Korea",
+    "The EU refused to import hormone-treated beef",
+    "McDonald's won a quarter of French restaurant dining"
+   ],
+   "newCause": "The U.S. put a heavy tariff on Roquefort cheese"
+  },
+  {
+   "cause": "China changed its economic course in 1978",
+   "effect": "Chinese output grew by 10 percent a year",
+   "wrong": [
+    "Japan's economy grew only slowly",
+    "India loosened its economic rules",
+    "Brazil built its own computer industry"
+   ],
+   "newCause": "China opened its economy after Mao's death"
+  },
+  {
+   "cause": "China burned more and more coal",
+   "effect": "China became second in global warming emissions",
+   "wrong": [
+    "China filled almost half the U.S. toy market",
+    "China used half the world's concrete",
+    "Rich entrepreneurs appeared in China"
+   ]
+  },
+  {
+   "cause": "Fridge and air-conditioner chemicals hurt ozone",
+   "effect": "The Montreal Protocol phased them out",
+   "wrong": [
+    "Nations met in Kyoto to limit greenhouse gases",
+    "Taller smokestacks sent pollution to Canada",
+    "Oil spills fouled beaches in Alaska and Spain"
+   ]
+  },
+  {
+   "cause": "Vehicle pollution controls in Mexico City",
+   "effect": "The city's air became measurably cleaner",
+   "wrong": [
+    "Peddlers sold oxygen on the city's streets",
+    "A chemical blast in Bhopal killed hundreds",
+    "U.S. factories in northern Mexico leaked waste"
+   ]
+  },
+  {
+   "cause": "Taller smokestacks in Europe and the US",
+   "effect": "Pollution blew onto Scandinavia and Canada",
+   "wrong": [
+    "Radiation from Chernobyl drifted across Europe",
+    "The ozone layer was slowly restored",
+    "Rain forests were being destroyed"
+   ],
+   "newCause": "Taller smokestacks in Europe and the U.S."
+  },
+  {
+   "cause": "Birth rates fell and people lived longer",
+   "effect": "Many societies grew older on average",
+   "wrong": [
+    "Half the world's people came to live in cities",
+    "The WHO helped fight AIDS and Ebola",
+    "Africa kept the world's highest birth rates"
+   ]
+  }
+ ],
+ "addCauses": []
+}

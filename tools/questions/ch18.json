@@ -1,0 +1,302 @@
+{
+ "file": "ch18-industrialization-imperialism.json",
+ "vocab": {
+  "Mataram": {
+   "kind": "place",
+   "definition": "Kingdom of inland Java that the Dutch slowly brought under control"
+  },
+  "Batavia": {
+   "kind": "place",
+   "definition": "Dutch headquarters in Asia, set up on the island of Java"
+  },
+  "Sepoys": {
+   "kind": "group",
+   "definition": "Indian troops who served the British East India Company"
+  },
+  "British Raj": {
+   "kind": "group",
+   "definition": "The colonial political establishment that ruled India"
+  },
+  "Plassey": {
+   "kind": "battle",
+   "definition": "Battle where Clive's forces defeated the ruler of Bengal"
+  },
+  "Robert Clive": {
+   "kind": "person",
+   "definition": "Architect of the British victory at Plassey"
+  },
+  "Siraj ud-daula": {
+   "kind": "person",
+   "definition": "Teenage nawab of Bengal who lost at Plassey"
+  },
+  "Presidencies": {
+   "kind": "place",
+   "definition": "Three directly ruled districts based at Madras, Calcutta and Bombay"
+  },
+  "Princely States": {
+   "kind": "place",
+   "definition": "Lands of Indian rulers allied with the British and watched by agents"
+  },
+  "Nabobs": {
+   "kind": "group",
+   "definition": "Company men who went briefly to India to get rich through graft"
+  },
+  "Lord Charles Cornwallis": {
+   "kind": "person",
+   "definition": "Reformer who checked Company corruption in India"
+  },
+  "Sati": {
+   "kind": "idea",
+   "definition": "Burning of a Hindu widow on her husband's funeral pyre"
+  },
+  "Ram Mohan Roy": {
+   "kind": "person",
+   "definition": "Western-educated Indian leader who worked with the British to end sati"
+  },
+  "Thomas Macaulay": {
+   "kind": "person",
+   "definition": "British historian who pushed English-language schooling in India"
+  },
+  "Utilitarians": {
+   "kind": "group",
+   "definition": "Followers of Bentham and Mill who wanted British ways brought to India"
+  },
+  "Great Rebellion": {
+   "kind": "event",
+   "definition": "Rising that began among sepoys and spread across north India"
+  },
+  "Indian National Congress": {
+   "kind": "group",
+   "definition": "Reform-minded movement that laid the base for nonviolent freedom efforts"
+  },
+  "Isandlwana": {
+   "kind": "battle",
+   "definition": "Battle where Zulu armies destroyed a British camp"
+  },
+  "Impis": {
+   "kind": "group",
+   "definition": "Zulu fighting units, like the divisions of a Western army"
+  },
+  "Tropical dependencies": {
+   "kind": "place",
+   "definition": "Colonies where a few Europeans ruled large local populations"
+  },
+  "Settlement colonies": {
+   "kind": "place",
+   "definition": "Lands conquered and made a permanent home by many European migrants"
+  },
+  "White Dominions": {
+   "kind": "place",
+   "definition": "Colonies such as Canada where settlers became the vast majority"
+  },
+  "White racial supremacy": {
+   "kind": "idea",
+   "definition": "Belief in the inborn mental and moral superiority of Europeans"
+  },
+  "Boers": {
+   "kind": "group",
+   "definition": "Dutch-descended farmers of South Africa, later called Afrikaners"
+  },
+  "Great Trek": {
+   "kind": "event",
+   "definition": "Boer migration inland from the Cape Colony by ox wagon"
+  },
+  "Natal": {
+   "kind": "place",
+   "definition": "British colony in South Africa with its main outpost at Durban"
+  },
+  "Boer Republics": {
+   "kind": "place",
+   "definition": "The Transvaal and Orange Free State, set up inland by hardliners"
+  },
+  "Cecil Rhodes": {
+   "kind": "person",
+   "definition": "British entrepreneur who sought the riches of the Boer Republics"
+  },
+  "Anglo-Boer War": {
+   "kind": "event",
+   "definition": "War over Boer independence that Britain won at a high cost"
+  },
+  "Captain James Cook": {
+   "kind": "person",
+   "definition": "Explorer whose voyages opened Hawaii to the West"
+  },
+  "Kamehameha": {
+   "kind": "person",
+   "definition": "Hawaiian prince who won a unified kingdom with British weapons"
+  },
+  "Maori": {
+   "kind": "group",
+   "definition": "People of New Zealand who survived disease and the loss of land"
+  },
+  "Belgian Congo": {
+   "kind": "place",
+   "definition": "Colony with a brutal forced-labor system under King Leopold II"
+  }
+ },
+ "add": [
+  {
+   "term": "Rorke's Drift",
+   "definition": "Siege where about a hundred British troops held off Zulu attackers",
+   "kind": "battle"
+  },
+  {
+   "term": "Anglo-Zulu War",
+   "definition": "War that ended with the Zulu ruler Cetshwayo sent into exile",
+   "kind": "event"
+  },
+  {
+   "term": "Civilizing mission",
+   "definition": "Credo Europeans used to justify colonizing most of the world",
+   "kind": "idea"
+  }
+ ],
+ "causes": [
+  {
+   "cause": "Letters between Europe and Asia took months",
+   "effect": "Company agents could conquer kingdoms before their directors knew",
+   "wrong": [
+    "The Dutch paid tribute to Mataram's sultans for trading rights",
+    "Dutch armies were drawn mostly from eastern island peoples",
+    "The British refused to let missionaries preach in India"
+   ]
+  },
+  {
+   "cause": "The Dutch backed winners in Mataram's throne wars",
+   "effect": "The Dutch were paid in land until they held all of Java",
+   "wrong": [
+    "The Dutch won a monopoly on spices from the eastern islands",
+    "Dutch officials adopted the sarongs of Javanese nobles",
+    "Mixed marriages became widely accepted in Java"
+   ]
+  },
+  {
+   "cause": "Batavia's canals bred insects and disease",
+   "effect": "Rich Dutch families moved out to suburban villas",
+   "wrong": [
+    "Dutch officials took to wearing Javanese sarongs",
+    "Europeans worked mornings and took a midday break",
+    "Mixed marriages became widely accepted in Java"
+   ]
+  },
+  {
+   "cause": "Hindu bankers funded Clive against the nawab",
+   "effect": "Clive paid his troops well and bought the nawab's general",
+   "wrong": [
+    "Many of the nawab's troops fought under French officers",
+    "Fewer than three thousand British troops and sepoys fought",
+    "The main British spy had been bribed by the nawab"
+   ]
+  },
+  {
+   "cause": "The nawab's allies defected at Plassey",
+   "effect": "The British took over the direct rule of Bengal",
+   "wrong": [
+    "Mughal power broke down further across India",
+    "The British enforced strict Hindu caste divisions",
+    "The British barred missionaries from preaching"
+   ]
+  },
+  {
+   "cause": "Nabobs cheated the Company and squeezed the peasants",
+   "effect": "After a terrible famine, Parliament reformed the Company",
+   "wrong": [
+    "The British enforced strict Hindu caste divisions",
+    "Indian soldiers were sent to fight in Burma and Malaya",
+    "India became a major outlet for British goods"
+   ]
+  },
+  {
+   "cause": "Indian princes feared each other more than the British",
+   "effect": "The British advanced inland from Madras, Bombay and Calcutta",
+   "wrong": [
+    "Parliament made the Company answer to the British government",
+    "India became the main outlet for British investment",
+    "Indian troops were sent to punish the Chinese and Afghans"
+   ]
+  },
+  {
+   "cause": "Evangelicals and Utilitarians pushed for reform",
+   "effect": "English schooling was promoted and sati was outlawed",
+   "wrong": [
+    "The British enforced strict Hindu caste divisions",
+    "Parliament made the Company answer to the government",
+    "Indian troops were sent to conquer Burma and Malaya"
+   ]
+  },
+  {
+   "cause": "New rifle cartridges were greased with cow and pig fat",
+   "effect": "Sepoys mutinied and risings spread across north India",
+   "wrong": [
+    "The British outlawed sati with Ram Mohan Roy's help",
+    "Parliament made the Company answer to the government",
+    "Bengal's famine killed up to a third of its people"
+   ]
+  },
+  {
+   "cause": "Sikh regiments refused to join the rebellion of 1857",
+   "effect": "The British struck back and crushed the risings",
+   "wrong": [
+    "Rebels captured Delhi and the Mughal emperor",
+    "British women and children were killed at Cawnpore",
+    "Disgruntled princes seized back their old lands"
+   ],
+   "newCause": "Sikh regiments refused to join the Great Rebellion"
+  },
+  {
+   "cause": "Western schools gave colonized elites a common language",
+   "effect": "A new middle class grew up that came to challenge colonial rule",
+   "wrong": [
+    "The British greatly reduced efforts to reshape Indian society",
+    "Railways and telegraphs let capitals send orders much faster",
+    "Public opinion at home became a major force in empire building"
+   ]
+  },
+  {
+   "cause": "Industrial rivals wanted raw materials and markets",
+   "effect": "The powers raced to divide up Africa and much of Asia",
+   "wrong": [
+    "The vote spread to the lower middle and working classes",
+    "Recurring economic depressions struck Europe and America",
+    "Mass journalism grew in industrial Europe and America"
+   ]
+  },
+  {
+   "cause": "Missionaries and the British opposed Boer slavery",
+   "effect": "Tens of thousands of Boers moved inland by ox wagon",
+   "wrong": [
+    "Boers and Khoikhoi mixing formed a colored population",
+    "The British annexed the Cape as a sea link to India",
+    "Shaka built a powerful Zulu kingdom in Natal"
+   ]
+  },
+  {
+   "cause": "Diamonds and gold were found in the Boer Republics",
+   "effect": "British miners poured in and the Boer War followed",
+   "wrong": [
+    "The British annexed the Cape as a sea link to India",
+    "Hardline Boers set up two republics in the interior",
+    "Boers clashed again and again with Bantu peoples"
+   ]
+  },
+  {
+   "cause": "Pacific islanders had no immunity to new diseases",
+   "effect": "The Hawaiian and Maori populations fell sharply",
+   "wrong": [
+    "Maori traded wood and food for European firearms",
+    "Missionaries set up a wide school system in Hawaii",
+    "Hawaiian queens ended taboos that held women down"
+   ]
+  },
+  {
+   "cause": "Sugar planters wanted outright U.S. control of Hawaii",
+   "effect": "The Hawaiian ruler was deposed and the islands were annexed",
+   "wrong": [
+    "A British official briefly claimed the islands for Britain",
+    "Hawaiian royalty began building Western-style palaces",
+    "Kamehameha won a united kingdom with British arms"
+   ]
+  }
+ ],
+ "addCauses": []
+}

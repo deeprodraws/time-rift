@@ -9,99 +9,153 @@
  "vocab": [
   {
    "term": "Dhow",
-   "definition": "Small Arab trading ship with triangular sails, built for long sea trips"
+   "definition": "Small Arab trading ship with triangular sails, built for long sea trips",
+   "kind": "thing"
   },
   {
    "term": "Lateen sail",
-   "definition": "Triangular sail that lets a ship zigzag, or tack, into the wind"
+   "definition": "Triangular sail that lets a ship zigzag, or tack, into the wind",
+   "kind": "thing"
   },
   {
    "term": "Monsoon",
-   "definition": "Winds that blow toward the sea or the land depending on the season"
+   "definition": "Winds that blow toward the sea or the land depending on the season",
+   "kind": "thing"
   },
   {
    "term": "Sufis",
-   "definition": "Muslim mystics who carried Islam by dhow to India, Java and Malaya"
+   "definition": "Muslim mystics who carried Islam by dhow to India, Java and Malaya",
+   "kind": "group"
   },
   {
    "term": "Scholar-gentry",
-   "definition": "Chinese officials, often called mandarins, chosen by exams"
+   "definition": "Chinese officials, often called mandarins, chosen by exams",
+   "kind": "group"
   },
   {
    "term": "Civil service exams",
-   "definition": "Hard tests that decided who could become an official in China"
+   "definition": "Hard tests that decided who could become an official in China",
+   "kind": "idea"
   },
   {
    "term": "Song dynasty",
-   "definition": "Chinese dynasty of great inventions, pushed south by the Jurchens"
+   "definition": "Chinese ruling house of great inventions, pushed south by the Jurchens",
+   "kind": "group"
   },
   {
    "term": "Moveable type",
-   "definition": "Chinese printing with a separate block for each character"
+   "definition": "Chinese printing with a separate block for each character",
+   "kind": "thing"
   },
   {
    "term": "Jurchens",
-   "definition": "Northern people who forced the Song court south to the Yangzi"
+   "definition": "Northern people who forced the Song court south to the Yangzi",
+   "kind": "group"
   },
   {
    "term": "Abbasid caliphate",
-   "definition": "Muslim empire ruled from Baghdad, later run by Turkish overlords"
+   "definition": "Muslim empire ruled from Baghdad, later run by Turkish overlords",
+   "kind": "group"
   },
   {
    "term": "Seljuks",
-   "definition": "Turks who took over the Abbasid state and held eastern Anatolia"
+   "definition": "Turks who took over the Abbasid state and held eastern Anatolia",
+   "kind": "group"
   },
   {
    "term": "People of the book",
-   "definition": "Faiths that Muslim rulers tolerated, such as Jews and Christians"
+   "definition": "Faiths that Muslim rulers tolerated, such as Jews and Christians",
+   "kind": "group"
   },
   {
    "term": "Delhi sultanate",
-   "definition": "Turkish Muslim kingdom in India from Sind in the west to Bengal"
+   "definition": "Turkish Muslim kingdom in India from Sind in the west to Bengal",
+   "kind": "place"
   },
   {
    "term": "Arabic numerals",
-   "definition": "Hindu way of writing numbers, passed through Baghdad to the West"
+   "definition": "Hindu way of writing numbers, passed through Baghdad to the West",
+   "kind": "idea"
   },
   {
    "term": "Zenj",
-   "definition": "Arab name for the Muslim-led trading towns of the East African coast"
+   "definition": "Arab name for the Muslim-led trading towns of the East African coast",
+   "kind": "place"
   },
   {
    "term": "Swahili",
-   "definition": "Coastal language of East Africa that mixes Arabic and Bantu"
+   "definition": "Coastal language of East Africa that mixes Arabic and Bantu",
+   "kind": "idea"
   },
   {
    "term": "Griots",
-   "definition": "Oral historians of Mali who kept traditions and advised kings"
+   "definition": "Oral historians of Mali who kept traditions and advised kings",
+   "kind": "group"
   },
   {
    "term": "Sundiata",
-   "definition": "Lion Prince of the Keita clan who united the state that became Mali"
+   "definition": "Lion Prince of the Keita clan who united the state that became Mali",
+   "kind": "person"
   },
   {
    "term": "Maghrib",
-   "definition": "Mountainous North African land along the Mediterranean shore"
+   "definition": "Mountainous North African land along the Mediterranean shore",
+   "kind": "place"
   },
   {
    "term": "Greek fire",
-   "definition": "Flame weapon that Byzantine warships used against enemy fleets"
+   "definition": "Flame weapon that Byzantine warships used against enemy fleets",
+   "kind": "thing"
   },
   {
    "term": "Icons",
-   "definition": "Holy paintings that tied Byzantium to Russia, Greece and the Balkans"
+   "definition": "Holy paintings that tied Byzantium to Russia, Greece and the Balkans",
+   "kind": "thing"
   },
   {
    "term": "Fourth Crusade",
-   "definition": "Crusade paid for by Venice whose knights sacked Constantinople"
+   "definition": "Holy war paid for by Venice whose knights sacked Constantinople",
+   "kind": "event"
   },
   {
    "term": "Cyrillic",
-   "definition": "Slavic alphabet the Rus' used to copy Greek church texts"
+   "definition": "Slavic alphabet the Rus' used to copy Greek church texts",
+   "kind": "idea"
   },
   {
    "term": "Ibn Battuta",
-   "definition": "Muslim traveller who praised the safety and craftsmen of Mali"
+   "definition": "Muslim traveller who praised the safety and craftsmen of Mali",
+   "kind": "person"
+  },
+  {
+   "term": "Vladimir I",
+   "definition": "Ruler of Kievan Rus' who forced his subjects to become Christian",
+   "kind": "person"
+  },
+  {
+   "term": "Louis IX",
+   "definition": "French king who banned trials by ordeal and led two crusades",
+   "kind": "person"
+  },
+  {
+   "term": "Great Zimbabwe",
+   "definition": "Imposing walled complex at the center of a Bantu kingdom",
+   "kind": "place"
+  },
+  {
+   "term": "Schism",
+   "definition": "Split of Christianity into a Latin church and an Orthodox church",
+   "kind": "event"
+  },
+  {
+   "term": "Bantu migrations",
+   "definition": "Movement of millions of farmers and herders into Central Africa",
+   "kind": "event"
+  },
+  {
+   "term": "Agrarian revolution",
+   "definition": "Big rise in European harvests from three fields and steel plows",
+   "kind": "event"
   }
  ],
  "timeline": [
@@ -271,83 +325,183 @@
  "causeEffect": [
   {
    "cause": "The monsoon winds change direction with the seasons",
-   "effect": "Dhows sail out in winter and come home in summer"
+   "effect": "Dhows sail out in winter and come home in summer",
+   "wrong": [
+    "Dhows can enter harbors too shallow for larger ships",
+    "Dhows prove too small to serve as good warships",
+    "Dhows carry Sufi teachers to India and Java"
+   ]
   },
   {
    "cause": "Lateen sails let dhows tack against the wind",
-   "effect": "Dhows could sail into the wind, unlike square-rigged ships"
+   "effect": "Dhows became one of the most popular ships in the world",
+   "wrong": [
+    "Dhows carried less cargo than junks or bulky merchant ships",
+    "Dhows could not hold back the well-armed Portuguese fleets",
+    "Dhows carried many Muslims on the pilgrimage to Mecca"
+   ]
   },
   {
    "cause": "Dhows carried Sufi teachers across the Indian Ocean",
-   "effect": "Islam spread to India, Java, Malaya and the Philippines"
+   "effect": "Islam spread to India, Java, Malaya and the Philippines",
+   "wrong": [
+    "Early Muslim empires spread mainly through Arab armies on land",
+    "Muslim rulers in India named Hindus a people of the book",
+    "Muslims in India adopted local foods, dress and early marriage"
+   ]
   },
   {
    "cause": "Chinese writing used thousands of characters",
-   "effect": "Only well schooled men could pass the civil service exams"
+   "effect": "Only well-schooled men could pass the civil service exams",
+   "wrong": [
+    "Koreans made printing with moveable metal type",
+    "A few peasants and merchants won posts with local help",
+    "Scholar-gentry produced most of China's art and writing"
+   ]
   },
   {
    "cause": "Song rulers put the army under Confucian officials",
-   "effect": "The Song military weakened and northern peoples took land"
+   "effect": "The Song military weakened and northern peoples took land",
+   "wrong": [
+    "Officials built canals, bridges and the Great Wall",
+    "Vietnam won independence as the Tang dynasty fell",
+    "Song China became a leader in inventions and the arts"
+   ]
   },
   {
    "cause": "Foreigners wanted Chinese silk, tea and porcelain",
-   "effect": "China sold far more than it bought, a trade surplus"
+   "effect": "China sold far more than it bought, a trade surplus",
+   "wrong": [
+    "Koreans improved on Chinese fine ceramics",
+    "Chinese scholars wrote classic works on war",
+    "Japan borrowed Confucian laws and court ceremonies"
+   ]
   },
   {
    "cause": "Buyids and then Seljuks took over the Abbasid state",
-   "effect": "The caliphs became puppets of Persian and Turkish overlords"
+   "effect": "The caliphs became puppets of their overlords",
+   "wrong": [
+    "The Abbasids failed to conquer Constantinople",
+    "An Umayyad prince set up a kingdom in Spain",
+    "Abbasid scholars worked out basic trigonometry"
+   ]
   },
   {
    "cause": "Muslim rulers tolerated Jews and Christians",
-   "effect": "Muslim, Jewish and Christian merchants traded side by side"
+   "effect": "Muslim, Jewish and Christian merchants traded side by side",
+   "wrong": [
+    "Mercenary slave soldiers rioted in the towns",
+    "Peasants rose in rebellion in the countryside",
+    "Muslim architects designed soaring mosques and palaces"
+   ]
   },
   {
    "cause": "Jewish and Muslim scholars translated Greek texts",
-   "effect": "Greek learning reached Christian Europe in Latin"
+   "effect": "Greek learning reached Christian Europe in Latin",
+   "wrong": [
+    "Hindu numbers spread to the West as Arabic numerals",
+    "Muslim maps were in great demand in Europe and China",
+    "Hospitals in Baghdad and Cairo became models elsewhere"
+   ]
   },
   {
    "cause": "Hindu scholars shared their numbers with Abbasid scholars",
-   "effect": "The West came to know them as Arabic numerals"
+   "effect": "The West came to know them as Arabic numerals",
+   "wrong": [
+    "Greek writings reached Christian thinkers in Latin",
+    "Muslim rule brought more unity to North India",
+    "Sufis and Hindu holy men added to India's sacred music"
+   ]
   },
   {
    "cause": "Indian rajas failed to combine against the Turks",
-   "effect": "The Delhi sultanate came to rule from Sind to Bengal"
+   "effect": "The Delhi sultanate came to rule from Sind to Bengal",
+   "wrong": [
+    "Timur's forces destroyed the city of Delhi",
+    "Babur united India and founded the Mughal Empire",
+    "Islam spread through trade to Malaya and nearby islands"
+   ]
   },
   {
    "cause": "India's mountains and stable rule stood in the way",
-   "effect": "The Mongols did not conquer India"
+   "effect": "The Mongols did not conquer India",
+   "wrong": [
+    "Timur's armies destroyed Delhi",
+    "Babur founded the Mughal Empire",
+    "Muslims ruled through local Hindu elites"
+   ]
   },
   {
    "cause": "Swahili rulers wanted to look legitimate",
-   "effect": "They used Islamic ceremonies and legal codes"
+   "effect": "They used Islamic ceremonies and legal codes",
+   "wrong": [
+    "Most people in the towns stayed non-Muslim",
+    "Coastal towns traded gold, ivory and slaves",
+    "Bantu families kept matriarchal ways"
+   ]
   },
   {
    "cause": "Ghana controlled the oases of the Sahara",
-   "effect": "Ghana dominated the trans-Saharan trade routes"
+   "effect": "Ghana dominated the trans-Saharan trade routes",
+   "wrong": [
+    "Mali's rulers were seen as divine kings",
+    "Blacksmiths gained great power and their own god",
+    "Disease limited horses and cattle in the rainforest"
+   ]
   },
   {
    "cause": "Triple walls and Greek fire defended Constantinople",
-   "effect": "The city held off every attacker for centuries"
+   "effect": "The city held off every attacker for centuries",
+   "wrong": [
+    "Byzantine traders linked Europe and the Islamic world",
+    "Byzantium built one of history's largest bureaucracies",
+    "The Seljuks took control of eastern Anatolia"
+   ]
   },
   {
    "cause": "Rome and Constantinople disagreed even on bread",
-   "effect": "The Christian church split into Latin and Orthodox"
+   "effect": "The Christian church split into Latin and Orthodox",
+   "wrong": [
+    "The western church adopted a Latin Bible",
+    "Popes called for crusades to take Jerusalem",
+    "Byzantine court life became known for plotting"
+   ]
   },
   {
    "cause": "Venice wanted to weaken its Byzantine trade rival",
-   "effect": "Venetians paid for the Fourth Crusade"
+   "effect": "Venetians paid for the Fourth Crusade",
+   "wrong": [
+    "Pope Innocent III called for a new crusade",
+    "Knights Templars set up Europe's first banks",
+    "Italian cities sold fine glassware and cloth"
+   ]
   },
   {
    "cause": "Crusaders could not get the bribes they wanted",
-   "effect": "The crusaders sacked Constantinople"
+   "effect": "The crusaders sacked Constantinople",
+   "wrong": [
+    "Seljuk Turks took eastern Anatolia",
+    "The Venetians paid for the crusade",
+    "Pope Innocent III called for a crusade"
+   ]
   },
   {
    "cause": "Vladimir I made his subjects Christian",
-   "effect": "Rus' copied Byzantine churches, rituals and laws"
+   "effect": "Rus' copied Byzantine churches, rituals and laws",
+   "wrong": [
+    "Poles and Czechs joined the Roman Catholic Church",
+    "Vikings traded furs, beeswax and slaves on Rus rivers",
+    "Pagan practices survived among common people"
+   ]
   },
   {
    "cause": "The Mongols reached Baghdad",
-   "effect": "The Abbasid caliph was deposed and the dynasty ended"
+   "effect": "The Abbasid caliph was deposed and the dynasty ended",
+   "wrong": [
+    "Seljuk Turks gained control of the Abbasid state",
+    "The Delhi sultanate kept the Mongols out of India",
+    "Mongols conquered the Tangut kingdom of Xi Xia"
+   ]
   }
  ],
  "cutscenes": {

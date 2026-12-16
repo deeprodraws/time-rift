@@ -1,0 +1,238 @@
+{
+ "file": "ch28-era-of-independence.json",
+ "vocab": {
+  "Green Revolution": {
+   "kind": "idea",
+   "definition": "New seeds, fertilizer and irrigation that raised crop yields"
+  },
+  "Congress Party": {
+   "kind": "group",
+   "definition": "Nehru's ruling group that led India for most of its independence"
+  },
+  "Indira Gandhi": {
+   "kind": "person",
+   "definition": "Nehru's daughter, an Indian prime minister killed by her bodyguards"
+  },
+  "Bangladesh": {
+   "kind": "place",
+   "definition": "Pakistan's eastern half, which broke away as its own nation"
+  },
+  "Nonaligned movement": {
+   "kind": "idea",
+   "definition": "New nations' push to stay neutral between the Cold War blocs"
+  },
+  "Parasitic city": {
+   "kind": "place",
+   "definition": "City that lives off its countryside but makes little"
+  },
+  "Shantytown": {
+   "kind": "place",
+   "definition": "Crowded settlement of shacks at the edge of a big city"
+  },
+  "Desertification": {
+   "kind": "idea",
+   "definition": "Spread of dry wasteland, driven by overgrazing and lost forests"
+  },
+  "Corazon Aquino": {
+   "kind": "person",
+   "definition": "Philippine president after Marcos, widow of a martyred opposition leader"
+  },
+  "Benazir Bhutto": {
+   "kind": "person",
+   "definition": "Twice prime minister of Pakistan, daughter of an executed leader"
+  },
+  "Kwame Nkrumah": {
+   "kind": "person",
+   "definition": "Ghana's first prime minister, later ousted by a military coup"
+  },
+  "African socialism": {
+   "kind": "idea",
+   "definition": "Nkrumah's state-led ideology, said to revive Ghana's old traditions"
+  },
+  "CPP": {
+   "kind": "group",
+   "definition": "Nkrumah's own party, through which he ruled after banning rivals"
+  },
+  "Free Officers": {
+   "kind": "group",
+   "definition": "Secret army group that toppled Egypt's monarchy in a near bloodless coup"
+  },
+  "Gamal Abdul Nasser": {
+   "kind": "person",
+   "definition": "Army officer who led Egypt and pushed land reform and state industry"
+  },
+  "Muslim Brotherhood": {
+   "kind": "group",
+   "definition": "Egyptian group founded by schoolteacher Hasan al-Banna"
+  },
+  "Suez Crisis": {
+   "kind": "event",
+   "definition": "Clash in which Nasser forced Britain and France out of the canal zone"
+  },
+  "Aswan Dam": {
+   "kind": "place",
+   "definition": "Huge Nile dam at the heart of Nasser's development drive"
+  },
+  "Ayatollah": {
+   "kind": "title",
+   "definition": "Title of a leading religious expert in Iran"
+  },
+  "Mullah": {
+   "kind": "title",
+   "definition": "Title of a local prayer leader and mosque attendant"
+  },
+  "Ayatollah Khomeini": {
+   "kind": "person",
+   "definition": "Exiled Shi'a cleric who led the revolution against the shah"
+  },
+  "Apartheid": {
+   "kind": "idea",
+   "definition": "South Africa's laws for white rule and strict segregation"
+  },
+  "Homelands": {
+   "kind": "place",
+   "definition": "Poor, crowded lands apartheid set aside for black ethnic groups"
+  },
+  "ANC": {
+   "kind": "group",
+   "definition": "Banned black political group that won South Africa's first free vote"
+  },
+  "Nelson Mandela": {
+   "kind": "person",
+   "definition": "Jailed ANC leader who became South Africa's first black president"
+  },
+  "Steve Biko": {
+   "kind": "person",
+   "definition": "Black Consciousness leader murdered in police custody"
+  },
+  "F. W. de Klerk": {
+   "kind": "person",
+   "definition": "Afrikaner leader who began dismantling apartheid and freed Mandela"
+  }
+ },
+ "add": [
+  {
+   "term": "Six-Day War",
+   "definition": "Costly, failed war Egypt fought with Israel late in Nasser's rule",
+   "kind": "event"
+  },
+  {
+   "term": "Iran-Iraq War",
+   "definition": "War Saddam Hussein began to seize Iran's oil-rich western lands",
+   "kind": "event"
+  },
+  {
+   "term": "Biafran War",
+   "definition": "Nigerian civil war over a breakaway region that left many starving",
+   "kind": "event"
+  },
+  {
+   "term": "Deforestation",
+   "definition": "Loss of woodland as villagers cut fuel and loggers clear rain forests",
+   "kind": "idea"
+  },
+  {
+   "term": "Shah",
+   "definition": "Title of Iran's absolute monarchs of the Pahlavi dynasty",
+   "kind": "title"
+  },
+  {
+   "term": "Khedive",
+   "definition": "Title of Egypt's ruler before the Free Officers took power",
+   "kind": "title"
+  }
+ ],
+ "causes": [
+  {
+   "cause": "Green Revolution seeds needed fertilizer and water",
+   "effect": "Richer farmers gained most and inequality grew",
+   "wrong": [
+    "India built a big high-tech sector in Bangalore",
+    "India abolished the traditional caste system",
+    "India's film industry became the world's largest"
+   ]
+  },
+  {
+   "cause": "Indira Gandhi sent the army into the Golden Temple",
+   "effect": "Two of her Sikh bodyguards killed her months later",
+   "wrong": [
+    "She oversaw the birth of the nation of Bangladesh",
+    "She lost power for three years after an election defeat",
+    "She led India in a border war against Pakistan"
+   ]
+  },
+  {
+   "cause": "Governments feared angry crowds in the cities",
+   "effect": "They paid part of the price of bread and kerosene",
+   "wrong": [
+    "Loans came tied to structural adjustment rules",
+    "Logging firms clear-cut large areas of rain forest",
+    "Over half the world's people came to live in cities"
+   ]
+  },
+  {
+   "cause": "Cocoa prices fell soon after independence",
+   "effect": "Ghana lost money for Nkrumah's big plans",
+   "wrong": [
+    "Nkrumah became a leader of nonaligned nations",
+    "Nkrumah named the new nation after an old kingdom",
+    "His leftist views scared off Western investors"
+   ]
+  },
+  {
+   "cause": "Nkrumah banned parties and jailed his rivals",
+   "effect": "The army ousted him while he was abroad",
+   "wrong": [
+    "Ghana's cocoa farmers were hit hard",
+    "Nkrumah wore the garb of Ghana's old elite",
+    "The Soviet bloc backed his leftist plans"
+   ]
+  },
+  {
+   "cause": "Britain and France held on to the Suez Canal zone",
+   "effect": "Nasser forced them out with U.S. and Soviet backing",
+   "wrong": [
+    "The state became Egypt's main employer",
+    "Nasser capped how much land one person could own",
+    "Sadat expelled the Russians from Egypt"
+   ]
+  },
+  {
+   "cause": "Egypt's population kept growing fast",
+   "effect": "The new farmland from the Aswan Dam was soon used up",
+   "wrong": [
+    "The dam cut the silt that fed delta farmland",
+    "Western investment funds for Egypt soon dried up",
+    "Nasser ousted Britain and France from the canal zone"
+   ]
+  },
+  {
+   "cause": "The shah favored foreign investors",
+   "effect": "Bazaar merchants turned against him",
+   "wrong": [
+    "Ayatollahs raged at his neglect of Islam",
+    "Landowners resented his land reform",
+    "A fall in oil prices brought urban unemployment"
+   ]
+  },
+  {
+   "cause": "The shah neglected the army's rank and file",
+   "effect": "Soldiers refused to fire on the crowds",
+   "wrong": [
+    "The middle classes resented his harsh rule",
+    "Mullahs were alienated by his neglect of Islam",
+    "Urban workers gained from a building boom"
+   ]
+  },
+  {
+   "cause": "A world boycott and costly wars hurt South Africa",
+   "effect": "De Klerk began reforms and freed Mandela",
+   "wrong": [
+    "The Nationalists won full freedom from Britain",
+    "Steve Biko was murdered in police custody",
+    "The government declared a state of emergency"
+   ]
+  }
+ ],
+ "addCauses": []
+}

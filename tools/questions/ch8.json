@@ -1,0 +1,319 @@
+{
+ "file": "ch8-americas.json",
+ "vocab": {
+  "Tenochtitlan": {
+   "kind": "place",
+   "definition": "Aztec capital built on two islands in Lake Texcoco"
+  },
+  "Mexica": {
+   "kind": "group",
+   "definition": "Name the people of Tenochtitlan used for themselves, the Aztecs"
+  },
+  "Toltecs": {
+   "kind": "group",
+   "definition": "Militaristic people who ruled central Mexico from Tula"
+  },
+  "Tula": {
+   "kind": "place",
+   "definition": "Toltec capital, with huge warrior statues as columns"
+  },
+  "Aztlan": {
+   "kind": "place",
+   "definition": "Place in the north where Aztec legend says their people once lived"
+  },
+  "Nahuatl": {
+   "kind": "idea",
+   "definition": "Language of the Toltecs, also spoken by the Aztecs"
+  },
+  "Chinampas": {
+   "kind": "thing",
+   "definition": "Floating gardens of weeds, mud and earth in cane frames on the lake"
+  },
+  "Calpulli": {
+   "kind": "group",
+   "definition": "Aztec clans that gave out land and raised labor and warriors"
+  },
+  "Pipiltin": {
+   "kind": "group",
+   "definition": "Aztec nobility that rose from leading calpulli families"
+  },
+  "Pochteca": {
+   "kind": "group",
+   "definition": "Aztec merchant class trading luxury goods over long distances"
+  },
+  "Tlatelolco": {
+   "kind": "place",
+   "definition": "Site of the great Aztec market, open every day"
+  },
+  "Tlaloc": {
+   "kind": "person",
+   "definition": "Mesoamerican god of rain, called Chac by the Maya"
+  },
+  "Huitzilopochtli": {
+   "kind": "person",
+   "definition": "Aztec tribal god, a sun warrior fighting the night"
+  },
+  "Quetzalcoatl": {
+   "kind": "person",
+   "definition": "Ancient Mesoamerican god of civilization, holy to the Toltecs"
+  },
+  "Nezhualcoyotl": {
+   "kind": "person",
+   "definition": "King of Texcoco who wrote hymns and poems about the gods"
+  },
+  "Great Speaker": {
+   "kind": "title",
+   "definition": "Ruler of Tenochtitlan, treated as a living god"
+  },
+  "Moctezuma II": {
+   "kind": "person",
+   "definition": "Later Aztec king who ruled as the gods' representative on earth"
+  },
+  "Flower wars": {
+   "kind": "idea",
+   "definition": "Battles staged so both sides could take captives for sacrifice"
+  },
+  "Metate": {
+   "kind": "thing",
+   "definition": "Stone board on which women ground corn by hand"
+  },
+  "Twantinsuyu": {
+   "kind": "place",
+   "definition": "The Incas' own name for their huge Andean empire"
+  },
+  "Pachacuti": {
+   "kind": "person",
+   "definition": "Inca ruler who launched the great conquests from Cuzco"
+  },
+  "Topac Yupanqui": {
+   "kind": "person",
+   "definition": "Inca ruler who conquered Chimor by seizing its irrigation"
+  },
+  "Huayna Capac": {
+   "kind": "person",
+   "definition": "Inca ruler who held the conquests and crushed frontier revolts"
+  },
+  "Chimor": {
+   "kind": "place",
+   "definition": "North coast kingdom of Peru, with its capital at Chan-Chan"
+  },
+  "Split inheritance": {
+   "kind": "idea",
+   "definition": "Inca custom: a dead ruler's wealth served his mummy forever"
+  },
+  "Ayllus": {
+   "kind": "group",
+   "definition": "Andean clans that controlled the land of each community"
+  },
+  "Curacas": {
+   "kind": "title",
+   "definition": "Local lords kept in power by the Incas in return for loyalty"
+  },
+  "Tambos": {
+   "kind": "thing",
+   "definition": "Inca way stations used as inns, storehouses and relay points"
+  },
+  "Mita": {
+   "kind": "idea",
+   "definition": "Inca labor turns on state and religious lands and buildings"
+  },
+  "Quipu": {
+   "kind": "thing",
+   "definition": "Inca knotted strings used to record numbers, like an abacus"
+  },
+  "Huacas": {
+   "kind": "place",
+   "definition": "Holy places in the Andes, such as mountains, stones and caves"
+  },
+  "Yanas": {
+   "kind": "group",
+   "definition": "Inca servants taken from their ayllus to serve for life"
+  },
+  "Orejones": {
+   "kind": "group",
+   "definition": "\"Big ears,\" Inca nobles who wore large ear spools"
+  },
+  "Viracocha": {
+   "kind": "person",
+   "definition": "Inca creator god, a favorite of the ruler Pachacuti"
+  },
+  "Virgins of the Sun": {
+   "kind": "group",
+   "definition": "Chosen women who served the Inca temples"
+  },
+  "Cahokia": {
+   "kind": "place",
+   "definition": "Large Mississippian town near present-day St. Louis"
+  }
+ },
+ "add": [
+  {
+   "term": "Prime minister",
+   "definition": "Aztec official of great power, usually a close relative of the ruler",
+   "kind": "title"
+  },
+  {
+   "term": "High priest",
+   "definition": "Leader of Cuzco's main temple, usually a close relative of the Inca",
+   "kind": "title"
+  }
+ ],
+ "causes": [
+  {
+   "cause": "The Toltec Empire fell about 1150",
+   "effect": "Power in central Mexico shifted to the valley's lakes",
+   "wrong": [
+    "Cahokia grew to hold more than 30,000 people",
+    "Toltec obsidian was traded for turquoise in the north",
+    "Chimor took control of 600 miles of the Peruvian coast"
+   ],
+   "newCause": "The Toltec Empire was destroyed by nomadic invaders"
+  },
+  {
+   "cause": "The Aztecs were known as tough fighters",
+   "effect": "Lake cities hired them as mercenaries and allies",
+   "wrong": [
+    "The Aztecs spoke Nahuatl, the old Toltec language",
+    "The Aztecs rewrote history to suit their purposes",
+    "Aztec legend said they once lived at Aztlan"
+   ]
+  },
+  {
+   "cause": "Legend promised an eagle on a cactus",
+   "effect": "The Mexica settled on a marshy island in Lake Texcoco",
+   "wrong": [
+    "Tenochtitlan formed an alliance with two other cities",
+    "Aztec nobles took lands and tribute from conquered towns",
+    "Over 20,000 acres of chinampas rose in the south of the lake"
+   ]
+  },
+  {
+   "cause": "Some peoples surrendered to the Aztecs",
+   "effect": "They paid less tribute than peoples who fought",
+   "wrong": [
+    "Tlaxcala kept up a fierce fight against the Aztecs",
+    "Nobles got far richer rewards than commoners",
+    "Over 120,000 cotton cloaks came in as tribute each year"
+   ]
+  },
+  {
+   "cause": "Women had no mills, wheels or draft animals",
+   "effect": "Women spent about six hours a day grinding corn",
+   "wrong": [
+    "Aztec women could inherit and pass on property",
+    "Weaving skill was highly prized among women",
+    "Older women took charge of training young girls"
+   ]
+  },
+  {
+   "cause": "Chinampas were narrow strips in the water",
+   "effect": "Every plant got water, and four crops grew a year",
+   "wrong": [
+    "Cacao beans and gold dust sometimes served as money",
+    "The great market at Tlatelolco opened every day",
+    "Food was sometimes demanded from conquered peoples"
+   ]
+  },
+  {
+   "cause": "Lake levels dropped after 1200",
+   "effect": "Chinampa building began again on a grand scale",
+   "wrong": [
+    "Each Aztec community held markets every 5 or 13 days",
+    "Lake cities hired the Aztecs as mercenaries",
+    "Aztec warriors took lands and tribute from towns"
+   ],
+   "newCause": "Lake levels in the valley of Mexico dropped"
+  },
+  {
+   "cause": "The empire grew through war",
+   "effect": "Warriors and priests gained power and status",
+   "wrong": [
+    "Merchants were kept from rivaling the nobility",
+    "Nezhualcoyotl wrote hymns to an unseen creator",
+    "Peasants were monogamous but nobles were not"
+   ]
+  },
+  {
+   "cause": "Nobles broke free of their calpulli",
+   "effect": "A class of laborers almost like serfs appeared",
+   "wrong": [
+    "Scribes, artisans and healers formed a middle group",
+    "Merchants formed a calpulli with their own patron gods",
+    "Some people sold themselves into bondage to escape hunger"
+   ]
+  },
+  {
+   "cause": "A dead Inca kept his lands for his mummy",
+   "effect": "Each new Inca needed conquests to win new lands",
+   "wrong": [
+    "The Incas spread Quechua across the empire",
+    "Viracocha stayed an important god of the state",
+    "The cult of the sun spread throughout the empire"
+   ]
+  },
+  {
+   "cause": "Topac Yupanqui seized Chimor's irrigation",
+   "effect": "The kingdom of Chimor fell to the Incas",
+   "wrong": [
+    "Inca armies reached the Maule River in Chile",
+    "Inca rule spread into southern Ecuador",
+    "Huayna Capac crushed revolts on the frontiers"
+   ]
+  },
+  {
+   "cause": "The Incas spread the Quechua language",
+   "effect": "Their huge empire was easier to hold together",
+   "wrong": [
+    "Some conquered peoples were moved to new homes",
+    "Only nobles could wear the large ear spools",
+    "Women wove fine cloth for the court and temples"
+   ]
+  },
+  {
+   "cause": "Sons of conquered chiefs studied in Cuzco",
+   "effect": "Local rulers stayed loyal to the Inca",
+   "wrong": [
+    "Cuzco's residents were given noble status",
+    "Quechua speakers settled in newly won lands",
+    "Inca roads crossed gorges on rope bridges"
+   ]
+  },
+  {
+   "cause": "Tambos stood a day's walk apart",
+   "effect": "Relay runners carried messages across the empire",
+   "wrong": [
+    "Inca roads crossed gorges on rope suspension bridges",
+    "Inca builders fitted large stones without mortar",
+    "Terraces were cut into the steep Andes slopes"
+   ]
+  },
+  {
+   "cause": "The Incas had no writing system",
+   "effect": "They kept records on knotted quipu strings",
+   "wrong": [
+    "The Incas made no practical use of the wheel",
+    "Inca artisans worked gold and silver with skill",
+    "Fine pottery came from specialized workshops"
+   ]
+  },
+  {
+   "cause": "Royal multiple marriages made rival heirs",
+   "effect": "A civil war broke out just before Europeans came",
+   "wrong": [
+    "The Inca queen was seen as a link to the moon",
+    "Huayna Capac crushed rebellions on the frontiers",
+    "Chosen young women were sent to serve the temples"
+   ]
+  },
+  {
+   "cause": "Prairie grass was hard to farm without plows",
+   "effect": "The Great Plains were only sparsely settled",
+   "wrong": [
+    "Pueblo peoples farmed with terraces and irrigation",
+    "Northwest coast peoples lived off the rich sea",
+    "Most Mississippian mound towns were abandoned"
+   ]
+  }
+ ],
+ "addCauses": []
+}

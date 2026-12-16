@@ -10,51 +10,93 @@
  "vocab": [
   {
    "term": "kuriltai",
-   "definition": "Meeting of all Mongol chieftains that chose the supreme ruler"
+   "definition": "Meeting of all Mongol chieftains that chose the supreme ruler",
+   "kind": "event"
   },
   {
    "term": "khagan",
-   "definition": "Title of the supreme ruler of all the Mongol tribes"
+   "definition": "Title of the supreme ruler of all the Mongol tribes",
+   "kind": "title"
   },
   {
    "term": "tumen",
-   "definition": "Basic Mongol fighting unit, made up of 10,000 warriors"
+   "definition": "Basic Mongol fighting unit, made up of 10,000 warriors",
+   "kind": "group"
   },
   {
    "term": "Karakorum",
-   "definition": "Capital of the Mongol Empire under Chinggis Khan"
+   "definition": "Capital of the Mongol Empire under Chinggis Khan",
+   "kind": "place"
   },
   {
    "term": "Golden Horde",
-   "definition": "Mongol khanate ruled by Batu, covering south-central Russia"
+   "definition": "Mongol khanate ruled by Batu, covering south-central Russia",
+   "kind": "place"
   },
   {
    "term": "khanates",
-   "definition": "Four regional Mongol kingdoms formed after Chinggis died"
+   "definition": "Four regional Mongol kingdoms formed after Chinggis died",
+   "kind": "group"
   },
   {
    "term": "Tatars",
-   "definition": "Russian name for the Mongols, meaning people from hell"
+   "definition": "Russian name for the Mongols, meaning people from hell",
+   "kind": "group"
   },
   {
    "term": "Prester John",
-   "definition": "Mythical rich Christian king some Europeans hoped the khan was"
+   "definition": "Mythical rich Christian king some Europeans hoped the khan was",
+   "kind": "person"
   },
   {
    "term": "Mamluks",
-   "definition": "Slave dynasty of Egypt whose army stopped the Mongols in 1260"
+   "definition": "Slave dynasty of Egypt whose army finally defeated the Mongols",
+   "kind": "group"
   },
   {
    "term": "Yuan",
-   "definition": "Chinese-language dynasty name Kubilai gave his Mongol regime"
+   "definition": "Chinese-language dynasty name Kubilai gave his Mongol regime",
+   "kind": "group"
   },
   {
    "term": "shamanistic",
-   "definition": "Beliefs focused on nature spirits, followed by Chinggis Khan"
+   "definition": "Beliefs focused on nature spirits, followed by Chinggis Khan",
+   "kind": "idea"
   },
   {
    "term": "Black Death",
-   "definition": "Bubonic plague carried west by fleas on rats in saddle bags"
+   "definition": "Bubonic plague carried west by fleas on rats in saddle bags",
+   "kind": "event"
+  },
+  {
+   "term": "Chinggis Khan",
+   "definition": "Founder of the Mongol Empire, first named Temujin",
+   "kind": "person"
+  },
+  {
+   "term": "Kubilai Khan",
+   "definition": "Grandson of Chinggis who conquered the Song and ruled China",
+   "kind": "person"
+  },
+  {
+   "term": "Batu",
+   "definition": "Grandson of Chinggis who led the Mongol invasion of Russia",
+   "kind": "person"
+  },
+  {
+   "term": "Khwarazm",
+   "definition": "Central Asian state whose ruler scoffed at Mongol demands",
+   "kind": "place"
+  },
+  {
+   "term": "Kiev",
+   "definition": "Great walled Russian city the Mongols reduced to ruins",
+   "kind": "place"
+  },
+  {
+   "term": "Sack of Baghdad",
+   "definition": "Mongol attack that killed the caliph and ended the Abbasid line",
+   "kind": "event"
   }
  ],
  "timeline": [
@@ -164,51 +206,111 @@
  "causeEffect": [
   {
    "cause": "Muhammad Shah ignored demands over the slain caravan",
-   "effect": "The Mongols invaded Khwarazm and ruined its cities"
+   "effect": "The Mongols invaded Khwarazm and ruined its cities",
+   "wrong": [
+    "The Mongols overran the Kara Khitai Empire",
+    "The Mongols humbled the Tangut kingdom of Xi Xia",
+    "The Mongols attacked the Jin empire in North China"
+   ]
   },
   {
    "cause": "A leader grew old and feeble or suffered reverses",
-   "effect": "His followers quickly abandoned him"
+   "effect": "His followers quickly abandoned him",
+   "wrong": [
+    "Clans drifted back to their own pastures",
+    "Women were heard in tribal councils",
+    "Tribes joined in great confederations"
+   ]
   },
   {
    "cause": "Captured Chinese artisans worked for the Mongol armies",
-   "effect": "The Mongols gained battering rams, catapults and bamboo rockets"
+   "effect": "The Mongols got battering rams, catapults and rockets",
+   "wrong": [
+    "The Mongols got excellent maps from a network of spies",
+    "Mongol messengers rode for days, switching horses",
+    "Towns that surrendered were spared but paid tribute"
+   ]
   },
   {
    "cause": "Muslim scholars refused to encourage resistance",
-   "effect": "The scholars were usually left unharmed"
+   "effect": "The scholars were usually left unharmed",
+   "wrong": [
+    "Skilled artisans were sent to Karakorum",
+    "Bukhara and Samarkand revived as trade cities",
+    "Muhammad Shah died on an island in the Caspian Sea"
+   ]
   },
   {
    "cause": "Frozen earth and rivers gave the horses good footing",
-   "effect": "The Mongols made the only successful winter invasions of Russia"
+   "effect": "The Mongols invaded Russia with success in winter",
+   "wrong": [
+    "Russian princes refused to cooperate and fought alone",
+    "The Mongols raided Georgia and the Russian steppe",
+    "Kiev had already been in decline for some time"
+   ]
   },
   {
    "cause": "The spring thaw turned the ground to treacherous mud",
-   "effect": "Batu's armies pulled back from Russia until the next winter"
+   "effect": "Batu's armies pulled back from Russia until the next winter",
+   "wrong": [
+    "Batu left Europe to prepare for a fight over the throne",
+    "Batu ruled the Golden Horde from his capital at Sarai",
+    "Novgorod's prince agreed to submit to Mongol demands"
+   ]
   },
   {
    "cause": "Kiev threw the Mongol envoys from its walls",
-   "effect": "The Mongols ruined Kiev and spared only Saint Sophia"
+   "effect": "The Mongols ruined Kiev but spared Saint Sophia",
+   "wrong": [
+    "Novgorod was spared from Mongol destruction",
+    "King Bela of Hungary rebuffed Batu's demands",
+    "Kiev grew to more than 100,000 people"
+   ]
   },
   {
    "cause": "Alexander Nevsky agreed to submit to Mongol demands",
-   "effect": "Novgorod was spared from destruction"
+   "effect": "Novgorod was spared from destruction",
+   "wrong": [
+    "Kiev was reduced to a smoldering ruin",
+    "Moscow was destroyed for resisting",
+    "The cathedral of Saint Sophia was spared"
+   ]
   },
   {
    "cause": "Khagan Ogedei died at Karakorum",
-   "effect": "Batu withdrew and the conquest of Europe was never resumed"
+   "effect": "Batu withdrew and the conquest of Europe was never resumed",
+   "wrong": [
+    "The Mongols crushed the Hungarians and Polish knights",
+    "Batu's armies pulled back from Russia in the spring thaw",
+    "Pope Innocent IV sent an envoy to the Great Khan"
+   ]
   },
   {
    "cause": "Berke threatened Hulegu and the Mamluks grew stronger",
-   "effect": "Hulegu settled for the kingdom he already ruled"
+   "effect": "Hulegu settled for the kingdom he already ruled",
+   "wrong": [
+    "The Mongols defeated the Seljuk Turks in Asia Minor",
+    "Christians let Baibars cross their lands in Palestine",
+    "The Ottomans rose to power in Asia Minor"
+   ]
   },
   {
    "cause": "The Mongols failed twice to conquer Japan",
-   "effect": "Japanese leaders gained new confidence in their own ways"
+   "effect": "Japanese leaders gained new confidence in their own ways",
+   "wrong": [
+    "Mongol efforts to expand into Southeast Asia failed",
+    "Kubilai named his regime the Yuan dynasty",
+    "Kubilai had his son taught by Confucian scholars"
+   ]
   },
   {
    "cause": "Fleas rode on rats in Mongol saddle bags",
-   "effect": "The Black Death spread from Central Asia to the Black Sea and Europe"
+   "effect": "The Black Death spread from Central Asia to the Black Sea and Europe",
+   "wrong": [
+    "Secure trade routes made merchants rich and cities cosmopolitan",
+    "Rest stations and forts were set up for Silk Road merchants",
+    "Bukhara and Samarkand revived as Silk Road trade cities"
+   ]
   }
  ],
  "cutscenes": {

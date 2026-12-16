@@ -16,99 +16,133 @@
  "vocab": [
   {
    "term": "Glasnost",
-   "definition": "Gorbachev's policy of openness and freedom to criticize"
+   "definition": "Gorbachev's policy of openness and freedom to criticize",
+   "kind": "idea"
   },
   {
    "term": "Perestroika",
-   "definition": "Gorbachev's economic restructuring with more private ownership"
+   "definition": "Gorbachev's economic restructuring with more private ownership",
+   "kind": "idea"
   },
   {
    "term": "Mikhail Gorbachev",
-   "definition": "Soviet leader from 1985 who tried to reform the system"
+   "definition": "Younger Soviet leader who ended the Afghan war and pushed reform",
+   "kind": "person"
   },
   {
    "term": "Boris Yeltsin",
-   "definition": "Russian president who stood up to the 1991 coup"
+   "definition": "Russian republic leader who helped end the Soviet Union",
+   "kind": "person"
   },
   {
    "term": "Vladimir Putin",
-   "definition": "Former intelligence leader, president of Russia from 2000"
+   "definition": "Former Soviet intelligence leader who tightened control over Russia",
+   "kind": "person"
   },
   {
    "term": "Solidarity",
-   "definition": "Polish movement of labor leaders and Catholic intellectuals"
+   "definition": "Polish movement of labor leaders and Catholic intellectuals",
+   "kind": "group"
   },
   {
    "term": "Congress of Deputies",
-   "definition": "New Soviet parliament created by the 1988 constitution"
+   "definition": "New Soviet parliament given real power by Gorbachev's reforms",
+   "kind": "group"
   },
   {
    "term": "Commonwealth",
-   "definition": "Loose union of former Soviet republics after 1991"
+   "definition": "Loose union that replaced the Soviet Union among its republics",
+   "kind": "group"
   },
   {
    "term": "Tiananmen Square",
-   "definition": "Beijing square where a 1989 democracy movement was crushed"
+   "definition": "Beijing site where troops crushed a student democracy protest",
+   "kind": "place"
   },
   {
    "term": "Arab Spring",
-   "definition": "Uprisings in Tunisia, Egypt, Libya, Syria and others in 2011"
+   "definition": "Wave of uprisings against repressive rule in Tunisia, Egypt and Syria",
+   "kind": "event"
   },
   {
    "term": "War on Terror",
-   "definition": "U.S. focus on fighting terrorism after September 11, 2001"
+   "definition": "U.S. campaign after the September attacks, starting in Afghanistan",
+   "kind": "idea"
   },
   {
    "term": "Al Qaeda",
-   "definition": "Group behind the September 11 attacks"
+   "definition": "Islamic militant group behind the attacks on New York and the Pentagon",
+   "kind": "group"
   },
   {
    "term": "Taliban",
-   "definition": "Regime in Afghanistan toppled by a U.S.-led coalition in 2001"
+   "definition": "Islamic fundamentalist regime in Afghanistan that harbored terrorists",
+   "kind": "group"
   },
   {
    "term": "First U.S.-Iraq War",
-   "definition": "The 1991 war that drove Iraq out of Kuwait, or Gulf War"
+   "definition": "War in which a coalition drove Iraqi forces out of Kuwait",
+   "kind": "event"
   },
   {
    "term": "Euro",
-   "definition": "Common currency of much of the European Union from 2002"
+   "definition": "Shared currency of most EU states, which passed the dollar in strength",
+   "kind": "idea"
   },
   {
    "term": "Brexit",
-   "definition": "Britain's 2016 vote to leave the European Union"
+   "definition": "British vote to leave the European Union, won by a slim margin",
+   "kind": "event"
   },
   {
    "term": "Belt and Road",
-   "definition": "Chinese plan from 2013 of huge loans and new infrastructure"
+   "definition": "Chinese plan of huge loans and new infrastructure abroad",
+   "kind": "idea"
   },
   {
    "term": "Greenhouse effect",
-   "definition": "Carbon dioxide and other gases trapping heat in the air"
+   "definition": "Carbon dioxide and other gases trapping heat in the air",
+   "kind": "idea"
   },
   {
    "term": "Paris climate pact",
-   "definition": "2016 pact of 196 nations to limit global warming"
+   "definition": "Pact signed by 196 nations to limit global warming",
+   "kind": "event"
   },
   {
    "term": "Kyoto",
-   "definition": "Japanese city of the second World Environmental Conference"
+   "definition": "Japanese city of the second World Environmental Conference",
+   "kind": "place"
   },
   {
    "term": "Ethnic cleansing",
-   "definition": "The label used for genocide against Albanians in Kosovo"
+   "definition": "The label used for genocide against Albanians in Kosovo",
+   "kind": "idea"
   },
   {
    "term": "Hutus and Tutsis",
-   "definition": "Groups whose conflict led to genocide in Rwanda in 1994"
+   "definition": "Rival Central African groups whose clash brought genocide in Rwanda",
+   "kind": "group"
   },
   {
    "term": "Juan José Gerardi",
-   "definition": "Guatemalan bishop whose report blamed the government"
+   "definition": "Guatemalan bishop killed after his report blamed the government",
+   "kind": "person"
   },
   {
    "term": "Americas Watch",
-   "definition": "Human rights group that publicized abuses in Guatemala"
+   "definition": "Human rights group that publicized abuses in Guatemala",
+   "kind": "group"
+  },
+  {
+   "term": "Chechnya",
+   "definition": "Muslim region of Russia where a bitter civil war broke out",
+   "kind": "place"
+  },
+  {
+   "term": "Kashmir",
+   "definition": "Disputed territory at the center of India and Pakistan's border clashes",
+   "kind": "place"
   }
  ],
  "timeline": [
@@ -238,43 +272,93 @@
  "causeEffect": [
   {
    "cause": "Gorbachev allowed openness and criticism",
-   "effect": "Opposition groups grew and minority nationalities stirred"
+   "effect": "Opposition groups grew and minority nationalities stirred",
+   "wrong": [
+    "A treaty limited medium-range missiles in Europe",
+    "Farmers could lease land for 50 years with inheritance",
+    "Soviet troops were brought home from Afghanistan"
+   ]
   },
   {
    "cause": "Soviets said they would not interfere in the bloc",
-   "effect": "Eastern European nations threw out communist governments"
+   "effect": "Eastern European nations threw out communist governments",
+   "wrong": [
+    "The Soviets held back Bulgaria's economic reforms",
+    "Solidarity was crushed under Soviet-ordered martial law",
+    "Muslims and Armenians rioted in the Soviet south"
+   ]
   },
   {
-   "cause": "Military and police tried a coup in 1991",
-   "effect": "Massive demonstrations defeated it, and Gorbachev weakened"
+   "cause": "Military and police tried to seize power in Moscow",
+   "effect": "Huge protests beat it back and Gorbachev's power waned",
+   "wrong": [
+    "Gorbachev won a new, powerful Soviet presidency",
+    "A new parliament got real power under a new constitution",
+    "A bitter civil war broke out in Chechnya"
+   ]
   },
   {
    "cause": "Rights groups abroad publicized abuses",
-   "effect": "Repression in Central America became harder to hide"
+   "effect": "Repression in Central America became harder to hide",
+   "wrong": [
+    "A conservative U.S. president backed the regimes",
+    "Violence and poverty drove new waves of migration",
+    "Foreign Christian missionaries came under attack"
+   ]
   },
   {
-   "cause": "Iraq invaded Kuwait in 1990",
-   "effect": "A coalition defeated Iraq in the first U.S.-Iraq War"
+   "cause": "Iraq invaded the small, oil-rich state of Kuwait",
+   "effect": "A Western and Arab coalition defeated Iraq",
+   "wrong": [
+    "Iraq and Iran fought a long, bloody war",
+    "Bitter Israeli and Palestinian violence revived",
+    "Concern grew over possible nuclear weapons in Iran"
+   ]
   },
   {
-   "cause": "Al Qaeda attacked the U.S. on September 11, 2001",
-   "effect": "The U.S. began a War on Terror and invaded Afghanistan"
+   "cause": "Al Qaeda attacked the World Trade Center and Pentagon",
+   "effect": "The U.S. invaded Afghanistan and toppled its regime",
+   "wrong": [
+    "The U.S. pulled out of Somalia after heavy losses",
+    "The U.S. rejected a treaty banning land mines",
+    "The euro became the common currency of the EU"
+   ]
   },
   {
    "cause": "Inflated real estate markets and bank speculation",
-   "effect": "The 2008 recession hit older industrial countries hard"
+   "effect": "A deep recession hit older industrial nations",
+   "wrong": [
+    "Automation cut the need for factory workers",
+    "Asylum requests to the EU more than doubled",
+    "Trade unions declined across the Western world"
+   ]
   },
   {
    "cause": "Carbon dioxide built up in the atmosphere",
-   "effect": "Average global temperatures rose steadily"
+   "effect": "Average global temperatures rose steadily",
+   "wrong": [
+    "Huge oil spills fouled the Gulf of Mexico",
+    "China exported coal-burning power plants",
+    "Tropical forests shrank in Indonesia and Latin America"
+   ]
   },
   {
    "cause": "Polar ice caps began to melt",
-   "effect": "Sea levels rose, threatening islands and shorelines"
+   "effect": "Sea levels rose, threatening islands and shorelines",
+   "wrong": [
+    "Drought struck parts of Africa and the U.S. Southwest",
+    "Storms, hurricanes and typhoons grew more extreme",
+    "Warmer land and seas disrupted species habitats"
+   ]
   },
   {
    "cause": "Slovenia and Croatia declared independence",
-   "effect": "Serbia went to war to hold Yugoslavia together"
+   "effect": "Serbia went to war to hold Yugoslavia together",
+   "wrong": [
+    "Czechoslovakia split peacefully in two",
+    "Armenia and Azerbaijan fought over disputed lands",
+    "Tito held Yugoslavia together until his death"
+   ]
   }
  ],
  "cutscenes": {

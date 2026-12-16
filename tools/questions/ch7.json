@@ -1,0 +1,285 @@
+{
+ "file": "ch7-african-civilizations.json",
+ "vocab": {
+  "Mansa Musa": {
+   "kind": "person",
+   "definition": "Ruler of Mali whose lavish pilgrimage to Mecca made Mali famous"
+  },
+  "Sundiata": {
+   "kind": "person",
+   "definition": "Malinke leader called the \"Lion Prince\" who unified Mali"
+  },
+  "Griots": {
+   "kind": "group",
+   "definition": "Oral historians who kept traditions and advised the kings of Mali"
+  },
+  "Juula": {
+   "kind": "group",
+   "definition": "Malinke merchants who traded in small partnerships in West Africa"
+  },
+  "Timbuktu": {
+   "kind": "place",
+   "definition": "Mali trading city on the Niger with a library and a university"
+  },
+  "Sahel": {
+   "kind": "place",
+   "definition": "Grassland region along the southern edge of the Sahara"
+  },
+  "Sudanic": {
+   "kind": "idea",
+   "definition": "Term for the major African languages from Ethiopia to Senegal"
+  },
+  "Mansa": {
+   "kind": "title",
+   "definition": "Title of the Malinke emperor who ruled Mali"
+  },
+  "Ishak al-Sahili": {
+   "kind": "person",
+   "definition": "Architect from Muslim Spain who built mosques for Mali's ruler"
+  },
+  "Ibn Battuta": {
+   "kind": "person",
+   "definition": "Moroccan traveler who visited Mali and the Swahili coast"
+  },
+  "Songhay": {
+   "kind": "group",
+   "definition": "Empire that followed Mali, with its capital at Gao"
+  },
+  "Sunni Ali": {
+   "kind": "person",
+   "definition": "Ruthless commander whose cavalry forged a new West African empire"
+  },
+  "Askia": {
+   "kind": "title",
+   "definition": "Title of the Muslim rulers of Songhay after its founder"
+  },
+  "Hausa": {
+   "kind": "group",
+   "definition": "People of northern Nigeria whose city-states mixed Muslim and old ways"
+  },
+  "Sharia": {
+   "kind": "idea",
+   "definition": "Islamic law, which passed inheritance through the father's line"
+  },
+  "Umma": {
+   "kind": "group",
+   "definition": "The community of all Muslim believers, equal in law"
+  },
+  "Maghrib": {
+   "kind": "place",
+   "definition": "Arabic name for the western part of North Africa"
+  },
+  "Swahili": {
+   "kind": "idea",
+   "definition": "Bantu language of the East African coast, full of Arabic words"
+  },
+  "Kilwa": {
+   "kind": "place",
+   "definition": "East African port city with stone buildings and inland gold"
+  },
+  "Great Zimbabwe": {
+   "kind": "place",
+   "definition": "Stone capital of a Shona kingdom between the Zambezi and Limpopo"
+  },
+  "Mwene Mutapa": {
+   "kind": "title",
+   "definition": "Title of the Shona king who ruled from a great stone capital"
+  },
+  "Manikongo": {
+   "kind": "title",
+   "definition": "Title of the king who ruled on the lower Congo River"
+  },
+  "Oba": {
+   "kind": "title",
+   "definition": "Title of the ruler of the kingdom of Benin"
+  },
+  "Ife": {
+   "kind": "place",
+   "definition": "Yoruba city-state famous for its metal and terra-cotta heads"
+  },
+  "Lalibela": {
+   "kind": "person",
+   "definition": "Ethiopian king who had 11 churches carved out of rock"
+  },
+  "Copts": {
+   "kind": "group",
+   "definition": "Egyptian Christians who kept their faith under Muslim rule"
+  }
+ },
+ "add": [
+  {
+   "term": "Animism",
+   "definition": "Belief that a soul or spirit lives in every object",
+   "kind": "idea"
+  }
+ ],
+ "causes": [
+  {
+   "cause": "Camels could not survive in the humid forests",
+   "effect": "The Sahel became the meeting point for desert and forest trade",
+   "wrong": [
+    "Juula merchants spread their trade across West Africa",
+    "Timbuktu's book trade became its most profitable business",
+    "Mali's rulers built mosques and supported preachers"
+   ]
+  },
+  {
+   "cause": "Mansa Musa spent huge amounts of gold in Cairo",
+   "effect": "The price of gold in Cairo fell",
+   "wrong": [
+    "Gao grew into a large trading city",
+    "Songhay broke free from Mali's control",
+    "Kilwa won access to gold from the interior"
+   ]
+  },
+  {
+   "cause": "Mansa Musa brought Ishak al-Sahili home from Mecca",
+   "effect": "A Sudanic style of beaten clay mosques developed",
+   "wrong": [
+    "Swahili towns built palaces of stone and coral",
+    "Lalibela had eleven churches carved out of rock",
+    "Yoruba artists made lifelike bronze heads"
+   ]
+  },
+  {
+   "cause": "Sundiata stationed garrisons across the empire",
+   "effect": "Travel was secure and trade prospered",
+   "wrong": [
+    "Griots praised Sundiata as the Lion Prince",
+    "Five clans were set aside for religious duties",
+    "Mali's borders grew to near the Atlantic coast"
+   ]
+  },
+  {
+   "cause": "Mali protected merchants and scholars",
+   "effect": "Timbuktu grew into a center of trade and learning",
+   "wrong": [
+    "Kano became a center of Muslim learning",
+    "Gao grew into a large city with many mosques",
+    "Kilwa flourished in the Indian Ocean trade"
+   ]
+  },
+  {
+   "cause": "Savanna soils were sandy and shallow",
+   "effect": "Plows were rarely used, and farmers worked with hoes",
+   "wrong": [
+    "Families with more wives and sons farmed more land",
+    "Neighbors cleared land together with feasts and contests",
+    "About 80 percent of villagers made a living by farming"
+   ]
+  },
+  {
+   "cause": "Islam taught that all believers were equal",
+   "effect": "Accepting new conquerors and rulers became easier",
+   "wrong": [
+    "Social ranks stayed important in Muslim societies",
+    "Killing a man drew twice the fine of killing a woman",
+    "Kings used Islam to strengthen their own power"
+   ]
+  },
+  {
+   "cause": "Moroccan soldiers with muskets crossed the Sahara in 1591",
+   "effect": "Songhay was defeated and its empire broke apart",
+   "wrong": [
+    "Sunni Ali persecuted the Muslim scholars of Timbuktu",
+    "Muhammad the Great expanded the Songhay Empire",
+    "Songhay broke free of Mali and grew rich on gold"
+   ],
+   "newCause": "Moroccan soldiers with muskets crossed the Sahara"
+  },
+  {
+   "cause": "Kilwa was the farthest south ships from India could reach",
+   "effect": "Kilwa flourished as a great Indian Ocean port",
+   "wrong": [
+    "The Portuguese built a major fort at Mombasa",
+    "Trade later shifted to Malindi and Mombasa",
+    "Chinese fleets stopped to load ivory and gold"
+   ],
+   "newCause": "Ships from India could reach Kilwa and get home in one monsoon"
+  },
+  {
+   "cause": "China ended its voyages after 1431",
+   "effect": "Chinese goods reached Africa in Arab or Indian ships",
+   "wrong": [
+    "Swahili towns traded ivory for silks from Persia",
+    "The Portuguese took over much of the gold trade",
+    "Swahili rulers built mosques of cut stone and coral"
+   ],
+   "newCause": "China stopped sending its fleets to East Africa"
+  },
+  {
+   "cause": "Swahili rulers claimed ancestors from Shiraz",
+   "effect": "Their right to rule and their Islam seemed more legitimate",
+   "wrong": [
+    "Family lines were traced through both mother and father",
+    "Islam barely spread among the peoples of the interior",
+    "Mud and thatch houses surrounded the stone homes of the elite"
+   ]
+  },
+  {
+   "cause": "Islam spread a shared law across the Indian Ocean",
+   "effect": "Merchants in distant ports could trust each other",
+   "wrong": [
+    "Most people on the coast kept their old beliefs",
+    "The Portuguese raided Kilwa and Mombasa",
+    "Swahili was written in an Arabic script"
+   ]
+  },
+  {
+   "cause": "Great Zimbabwe controlled the gold fields",
+   "effect": "Great Zimbabwe gained an edge in coastal trade",
+   "wrong": [
+    "Rebellion and divisions split the kingdom apart",
+    "The bird of God became its sacred symbol",
+    "Its builders joined stones without any mortar"
+   ]
+  },
+  {
+   "cause": "Herders counted wealth in cattle",
+   "effect": "The soil of the region may have worn out",
+   "wrong": [
+    "Glass beads and porcelain reached the kingdom",
+    "Agents bought Indian cloth at coastal ports",
+    "Kings' iron weapons impressed Europeans"
+   ]
+  },
+  {
+   "cause": "Europeans in the 1800s held prejudices about Africa",
+   "effect": "They claimed Phoenicians or Arabs built Great Zimbabwe",
+   "wrong": [
+    "The Portuguese called the king Monomotapa",
+    "Visitors described Benin City's broad avenues",
+    "The first Europeans admired the kings' fine iron weapons"
+   ],
+   "newCause": "Later European observers held prejudices about Africa"
+  },
+  {
+   "cause": "A Muslim state backed by the Ottomans threatened Ethiopia",
+   "effect": "Portuguese troops turned the tide for Ethiopia",
+   "wrong": [
+    "Ethiopia used Ge'ez as its language of worship",
+    "Ethiopians lived in fortified towns in the highlands",
+    "King Lalibela had churches carved out of rock"
+   ]
+  },
+  {
+   "cause": "Kongo kingship was hereditary but local chiefships were not",
+   "effect": "The king had the power to control local chiefs",
+   "wrong": [
+    "Women collected the shells used as money",
+    "Skilled iron and wood workers were highly respected",
+    "The capital region held as many as 100,000 people"
+   ]
+  },
+  {
+   "cause": "Muslim rulers saw Christians as people of a revealed faith",
+   "effect": "The Copts of Egypt were able to keep their religion",
+   "wrong": [
+    "Nubia fought off Muslim armies and stayed Christian",
+    "Copts translated the gospels from Greek into Coptic",
+    "Copts broke from Byzantium over doctrine"
+   ]
+  }
+ ],
+ "addCauses": []
+}

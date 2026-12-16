@@ -1,0 +1,338 @@
+{
+ "file": "ch6-europe-mongol-era.json",
+ "vocab": {
+  "Godric": {
+   "kind": "person",
+   "definition": "English peddler and sea trader who gave away his wealth to the poor"
+  },
+  "Fourth Crusade": {
+   "kind": "event",
+   "definition": "Western army that looted Constantinople instead of going to Jerusalem"
+  },
+  "Byzantine Empire": {
+   "kind": "group",
+   "definition": "Orthodox Christian state that declined until the Turks ended it"
+  },
+  "Ottomans": {
+   "kind": "group",
+   "definition": "Turkish Muslims from Central Asia who conquered Constantinople"
+  },
+  "Tatars": {
+   "kind": "group",
+   "definition": "Russian name for the Mongol invaders who took their cities"
+  },
+  "Tribute": {
+   "kind": "idea",
+   "definition": "Payment Russian princes made to their Mongol rulers"
+  },
+  "Icons": {
+   "kind": "work",
+   "definition": "Byzantine-style saints' portraits, a Russian specialty"
+  },
+  "Serfs": {
+   "kind": "group",
+   "definition": "Peasants bound to work for a landowner who protected them"
+  },
+  "Moscow": {
+   "kind": "place",
+   "definition": "Russian city that grew rich collecting payments for the Mongols"
+  },
+  "Magna Carta": {
+   "kind": "work",
+   "definition": "Document that made an English king ask nobles before raising taxes"
+  },
+  "Parliament": {
+   "kind": "group",
+   "definition": "Body of Lords and Commons whose permission kings needed for taxes"
+  },
+  "Hundred Years' War": {
+   "kind": "event",
+   "definition": "Long on and off war between England and France, won by France"
+  },
+  "Gothic style": {
+   "kind": "idea",
+   "definition": "Church architecture with pointed arches and flying buttresses"
+  },
+  "Thomas Aquinas": {
+   "kind": "person",
+   "definition": "Italian monk in Paris whose huge books joined faith and reason"
+  },
+  "Scholasticism": {
+   "kind": "idea",
+   "definition": "Philosophy of the universities, known for its narrow debates"
+  },
+  "Roger Bacon": {
+   "kind": "person",
+   "definition": "Oxford clergyman whose work on optics led to eyeglasses"
+  },
+  "Geoffrey Chaucer": {
+   "kind": "person",
+   "definition": "English writer known as the father of English literature"
+  },
+  "Vernacular": {
+   "kind": "idea",
+   "definition": "A people's own language, used instead of Church Latin"
+  },
+  "Renaissance": {
+   "kind": "idea",
+   "definition": "New movement in Italian art and writing, reviving classical styles"
+  },
+  "Guild": {
+   "kind": "group",
+   "definition": "Sworn group of people in one trade in one city, for security"
+  },
+  "Capitalism": {
+   "kind": "idea",
+   "definition": "Investing money in ventures in the hope of profit"
+  },
+  "Black Death": {
+   "kind": "event",
+   "definition": "Bubonic plague that killed up to a third of Europe's people"
+  },
+  "Money rent": {
+   "kind": "idea",
+   "definition": "Cash payment that replaced some peasants' work for the lord"
+  },
+  "Nuclear family": {
+   "kind": "group",
+   "definition": "Parents and their children, living without the wider clan"
+  },
+  "Marco Polo": {
+   "kind": "person",
+   "definition": "Venetian merchant whose travel book about China was widely read"
+  }
+ },
+ "add": [
+  {
+   "term": "Constantinople",
+   "definition": "Byzantine capital, looted by crusaders and later taken by the Turks",
+   "kind": "place"
+  },
+  {
+   "term": "Poland",
+   "definition": "Most tolerant state in Europe, home to most of Europe's Jews",
+   "kind": "place"
+  },
+  {
+   "term": "Granada",
+   "definition": "City where the last scattered Muslim holdings in Spain held on",
+   "kind": "place"
+  },
+  {
+   "term": "Canterbury Tales",
+   "definition": "Lively English stories that poked fun at Christian hypocrisy",
+   "kind": "work"
+  },
+  {
+   "term": "Divine Comedy",
+   "definition": "Dante's work, written in Italian, about religious subjects",
+   "kind": "work"
+  },
+  {
+   "term": "Peasant revolts",
+   "definition": "Rural uprisings in France and England after the plague",
+   "kind": "event"
+  }
+ ],
+ "causes": [
+  {
+   "cause": "Byzantines attacked Catholics living in Constantinople",
+   "effect": "Western crusaders attacked and looted Constantinople",
+   "wrong": [
+    "Ottoman Turks crossed into the Balkans and beat the Serbs",
+    "Turks set up a kingdom east of Constantinople",
+    "Mongol armies easily took the major Russian cities"
+   ]
+  },
+  {
+   "cause": "The Fourth Crusade looted Constantinople",
+   "effect": "Relations between eastern and western Christians badly worsened",
+   "wrong": [
+    "Poland became the most tolerant state in Europe for Jewish people",
+    "Mongol invaders wrecked Poland and Hungary but set up no state there",
+    "Russian princes had to spend time at the Mongol court and pay tribute"
+   ]
+  },
+  {
+   "cause": "Byzantium declined",
+   "effect": "Russia lost trade and its kings faced rival princes",
+   "wrong": [
+    "Russian towns opened new trade links with Central Asia",
+    "Moscow was rebuilt and took control of nearby land",
+    "Russian peasants became serfs of powerful landowners"
+   ]
+  },
+  {
+   "cause": "Mongols invaded Russia between 1237 and 1242",
+   "effect": "Russian princes had to pay tribute to the Tatars",
+   "wrong": [
+    "Russian kings got caught up in fights with rival princes",
+    "Poland took in most of the Jewish people in Europe",
+    "Lithuania grew into an important new state"
+   ]
+  },
+  {
+   "cause": "Moscow collected tribute for the Mongols",
+   "effect": "Moscow was rebuilt and grew powerful",
+   "wrong": [
+    "Some Russian nobles took up Mongol-style dress",
+    "Icon painting became a Russian specialty",
+    "Russian towns opened trade with Central Asia"
+   ]
+  },
+  {
+   "cause": "Peasants sought protection from Mongol raids",
+   "effect": "Many Russian peasants became serfs of landowners",
+   "wrong": [
+    "Trade lapsed in the western part of Russia",
+    "Russian princes spent time at the Mongol court",
+    "Some Russian towns traded more with Central Asia"
+   ]
+  },
+  {
+   "cause": "The Mongols were religiously tolerant",
+   "effect": "Russian Christianity and icon painting carried on",
+   "wrong": [
+    "Many Russian peasants turned into serfs",
+    "Moscow took control of the surrounding region",
+    "Some Russian nobles adopted Mongol-style dress"
+   ]
+  },
+  {
+   "cause": "Nobles resented an unpopular king's taxes",
+   "effect": "King John was forced to sign the Magna Carta",
+   "wrong": [
+    "Philip Augustus hired soldiers with tax money",
+    "Castile and Aragon joined into one Spanish monarchy",
+    "England and France fought the Hundred Years' War"
+   ]
+  },
+  {
+   "cause": "Parliament had the power over new taxes",
+   "effect": "Kings had to ask it first and it could advise them",
+   "wrong": [
+    "Parliaments met only when the kings called them",
+    "Kings sent officials out to bolster royal control",
+    "Kings worked to rein in the power of the pope"
+   ]
+  },
+  {
+   "cause": "Philip Augustus found middle-class officials loyal",
+   "effect": "Philip Augustus paid them to run his government",
+   "wrong": [
+    "Philip Augustus still chose nobles as his generals",
+    "Philip Augustus won new land in military campaigns",
+    "Philip Augustus hired mercenaries under his command"
+   ]
+  },
+  {
+   "cause": "Islamic merchants shared the compass and ship designs",
+   "effect": "Italian merchants reached far across the Mediterranean",
+   "wrong": [
+    "Europeans set up their first paper factory in Sicily",
+    "Arabic numerals slowly spread across Europe",
+    "Merchants wrote their own codes of commercial law"
+   ]
+  },
+  {
+   "cause": "Guilds wanted security and rough equality",
+   "effect": "Guilds limited their members and apprentices",
+   "wrong": [
+    "Merchants bought shares in risky trade ventures",
+    "Monarchs backed cities against the landed nobles",
+    "Merchants wrote their own codes of commercial law"
+   ]
+  },
+  {
+   "cause": "A wool ship came in to a guild city",
+   "effect": "All the city's clothiers shared in buying the wool",
+   "wrong": [
+    "Home workers made cloth for merchant capitalists",
+    "Investors bought shares in a risky trading voyage",
+    "Venice and Genoa traded for Russian furs"
+   ]
+  },
+  {
+   "cause": "Church services needed precise times",
+   "effect": "European artisans led the world in clockmaking",
+   "wrong": [
+    "Europe still lagged behind Asia in making iron",
+    "France built 80 new Gothic cathedrals",
+    "Oxford clergy's work on optics led to eyeglasses"
+   ]
+  },
+  {
+   "cause": "Clergy at Oxford studied optics",
+   "effect": "Europeans invented eyeglasses",
+   "wrong": [
+    "Europe's first paper factory opened",
+    "Europeans began experimenting with printing",
+    "Europeans became the best clockmakers"
+   ]
+  },
+  {
+   "cause": "Universities grew narrow and dull",
+   "effect": "Writers turned to their own languages",
+   "wrong": [
+    "Worship of Mary grew among ordinary people",
+    "Giotto painted with a new sense of perspective",
+    "Wycliffe attacked the privileges of the clergy"
+   ]
+  },
+  {
+   "cause": "Plague spread along trade routes",
+   "effect": "Up to a third of Europe's people died",
+   "wrong": [
+    "The Hundred Years' War drained France",
+    "Cannons began to batter castle walls",
+    "Castile and Aragon united into one kingdom"
+   ]
+  },
+  {
+   "cause": "The plague killed so many workers",
+   "effect": "Survivors demanded better wages",
+   "wrong": [
+    "Guilds discouraged new ways of working",
+    "Kings and traders became allies",
+    "Merchants wrote their own trade laws"
+   ]
+  },
+  {
+   "cause": "Peasants wanted fewer burdens of serfdom",
+   "effect": "Revolts broke out in France and England",
+   "wrong": [
+    "Grain farming spread in Eastern Europe",
+    "Russian peasants turned to landowners for safety",
+    "Women were hemmed in by male-run guilds"
+   ]
+  },
+  {
+   "cause": "Peasants turned work service into money rent",
+   "effect": "Serfdom loosened and people moved for work",
+   "wrong": [
+    "Europeans started marrying in their late twenties",
+    "Guilds limited how many apprentices a member had",
+    "Most revolts were put down, sometimes brutally"
+   ]
+  },
+  {
+   "cause": "People wanted to protect their property",
+   "effect": "Europeans married late and nuclear families grew",
+   "wrong": [
+    "Many peasants traded work service for money rent",
+    "Writings praised women as helpers to men",
+    "A serf living a year and a day in a city went free"
+   ]
+  },
+  {
+   "cause": "Europeans learned of explosive powder",
+   "effect": "Cannons were used to besiege castles and in war",
+   "wrong": [
+    "Europeans experimented with Chinese printing",
+    "Europeans learned papermaking from the Arabs",
+    "Europeans looked for new sea routes to Asia"
+   ]
+  }
+ ],
+ "addCauses": []
+}

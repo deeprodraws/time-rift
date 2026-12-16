@@ -1,0 +1,310 @@
+{
+ "file": "ch21-russia-and-japan.json",
+ "vocab": {
+  "Holy Alliance": {
+   "kind": "group",
+   "definition": "Russia, Prussia and Austria joined to defend religion and the old order"
+  },
+  "Decembrist uprising": {
+   "kind": "event",
+   "definition": "Failed revolt of reform-minded Russian army officers"
+  },
+  "Nicholas I": {
+   "kind": "person",
+   "definition": "Tsar who put down the Decembrists and tightened repression"
+  },
+  "Crimean War": {
+   "kind": "event",
+   "definition": "War that Russia lost to Western industrial power"
+  },
+  "Alexander II": {
+   "kind": "person",
+   "definition": "Tsar who freed the serfs and began an era of reform"
+  },
+  "Emancipation of serfs": {
+   "kind": "event",
+   "definition": "Act that freed Russia's bound peasants without political rights"
+  },
+  "Redemption payments": {
+   "kind": "idea",
+   "definition": "Money that freed serfs had to pay for the land they were given"
+  },
+  "Zemstvos": {
+   "kind": "group",
+   "definition": "Local councils in Russia that handled roads and schools"
+  },
+  "Trans-Siberian railroad": {
+   "kind": "place",
+   "definition": "Rail line linking European Russia with the Pacific"
+  },
+  "Sergei Witte": {
+   "kind": "person",
+   "definition": "Finance minister who used tariffs and foreign money to build industry"
+  },
+  "Intelligentsia": {
+   "kind": "group",
+   "definition": "Russian educated thinkers as a class, many bent on radical change"
+  },
+  "Anarchists": {
+   "kind": "group",
+   "definition": "Radicals who wanted to abolish all formal government"
+  },
+  "Lenin": {
+   "kind": "person",
+   "definition": "Marxist leader, born Ulyanov, who led the Bolsheviks"
+  },
+  "Bolsheviks": {
+   "kind": "group",
+   "definition": "Lenin's radical Marxist party, whose name means majority"
+  },
+  "Pogroms": {
+   "kind": "event",
+   "definition": "Mass attacks on Jews that drove many to emigrate"
+  },
+  "Russo-Japanese War": {
+   "kind": "event",
+   "definition": "War over Manchuria and Korea that Russia lost at sea"
+  },
+  "Duma": {
+   "kind": "group",
+   "definition": "Russian national parliament that was steadily stripped of power"
+  },
+  "Stolypin reforms": {
+   "kind": "idea",
+   "definition": "Changes that eased redemption payments and freed up land sales"
+  },
+  "Kulaks": {
+   "kind": "group",
+   "definition": "Go-getting Russian farmers who bought more land and grew more"
+  },
+  "Terakoya": {
+   "kind": "place",
+   "definition": "Commoner schools in Tokugawa Japan that taught reading and writing"
+  },
+  "Dutch Studies": {
+   "kind": "idea",
+   "definition": "Study of Western science and medicine by Japanese scholars"
+  },
+  "Matthew Perry": {
+   "kind": "person",
+   "definition": "American commodore whose fleet forced Japan to open to trade"
+  },
+  "Meiji": {
+   "kind": "title",
+   "definition": "Name for the reign of Emperor Mutsuhito, meaning Enlightened"
+  },
+  "Prefects": {
+   "kind": "title",
+   "definition": "District administrators who replaced the regional lords"
+  },
+  "Diet": {
+   "kind": "group",
+   "definition": "Japanese parliament set up under the new constitution"
+  },
+  "Ministry of Industry": {
+   "kind": "group",
+   "definition": "Japanese agency that set economic policy and ran key sectors"
+  },
+  "Zaibatsu": {
+   "kind": "group",
+   "definition": "Huge industrial combines built from merchant capital in Japan"
+  },
+  "Fukuzawa Yukichi": {
+   "kind": "person",
+   "definition": "Reformer who pushed Western-style education in Japan"
+  },
+  "Sino-Japanese War": {
+   "kind": "event",
+   "definition": "Quick war over influence in Korea that China lost"
+  },
+  "Yellow peril": {
+   "kind": "idea",
+   "definition": "Scornful Western term for the supposed threat of Japan's rise"
+  }
+ },
+ "add": [
+  {
+   "term": "Liaodong",
+   "definition": "Land Japan won from China but was forced to give back",
+   "kind": "place"
+  },
+  {
+   "term": "Manchuria",
+   "definition": "Region where Russian influence led to war with Japan",
+   "kind": "place"
+  },
+  {
+   "term": "Daimyo",
+   "definition": "Conservative regional lords who opposed opening Japan",
+   "kind": "title"
+  },
+  {
+   "term": "Shogun",
+   "definition": "Head of Tokugawa Japan's government before the Meiji era",
+   "kind": "title"
+  },
+  {
+   "term": "National studies",
+   "definition": "School of thought that praised the emperor and the Shinto faith",
+   "kind": "idea"
+  }
+ ],
+ "causes": [
+  {
+   "cause": "The West beat Russia with ships and guns in the Crimea",
+   "effect": "Russian leaders decided that reform could not wait",
+   "wrong": [
+    "Russia helped Austria crush a Hungarian revolt",
+    "Nicholas I brutally crushed a Polish uprising",
+    "Landlords squeezed more labor from their serfs"
+   ]
+  },
+  {
+   "cause": "Russia needed a labor force that could move to new jobs",
+   "effect": "Alexander II ended serfdom in Russia",
+   "wrong": [
+    "Russia's secret police expanded",
+    "Russia backed Greece's war for independence",
+    "Nicholas I put down the Decembrist revolt"
+   ]
+  },
+  {
+   "cause": "Freed serfs had to pay for land they thought was theirs",
+   "effect": "Peasant uprisings became more common",
+   "wrong": [
+    "Literacy rose quickly in Russian society",
+    "Some women won access to higher education",
+    "The army began promoting officers by merit"
+   ]
+  },
+  {
+   "cause": "Nobles no longer ruled the peasants directly",
+   "effect": "The tsar set up local councils called zemstvos",
+   "wrong": [
+    "The army began promoting officers by merit",
+    "Literacy rose quickly in Russian society",
+    "Russia's railroad network nearly quintupled"
+   ]
+  },
+  {
+   "cause": "Russia lacked a strong middle class and capital",
+   "effect": "The state led the drive to industrialize",
+   "wrong": [
+    "Many Russian Jews left the country",
+    "Russian composers used folk themes in music",
+    "Zemstvos gave doctors and lawyers political experience"
+   ]
+  },
+  {
+   "cause": "Russia built railroads from the 1870s",
+   "effect": "Russia's iron and coal industries grew",
+   "wrong": [
+    "Russian composers used folk themes in music",
+    "Russian Jews left the country in large numbers",
+    "Censorship of newspapers tightened"
+   ],
+   "newCause": "Russia built a huge railroad network"
+  },
+  {
+   "cause": "Witte invited Western investors to build factories",
+   "effect": "About half of Russian industry came to be foreign owned",
+   "wrong": [
+    "Zemstvos gave doctors and lawyers political experience",
+    "Anarchists tried to teach the peasants activism",
+    "Russian landlords sold more grain to Western markets"
+   ]
+  },
+  {
+   "cause": "Anarchists failed to win over the peasants",
+   "effect": "Many turned to bombings and assassinations",
+   "wrong": [
+    "Lenin built disciplined revolutionary cells",
+    "Marxist ideas spread among the intelligentsia",
+    "Workers formed illegal unions and went on strike"
+   ]
+  },
+  {
+   "cause": "Terrorists killed Alexander II in 1881",
+   "effect": "Later tsars opposed reform and stepped up repression",
+   "wrong": [
+    "Russia built a rail line across Siberia to the Pacific",
+    "Women began to enter professions such as medicine",
+    "Russia helped create new Slavic nations in the Balkans"
+   ],
+   "newCause": "Terrorists killed Alexander II"
+  },
+  {
+   "cause": "Russia lost the war with Japan",
+   "effect": "Strikes and peasant risings broke out across Russia",
+   "wrong": [
+    "Russia won long-term leases on Chinese land",
+    "Russia aided new Slavic nations like Serbia",
+    "Witte raised tariffs to shield Russian industry"
+   ]
+  },
+  {
+   "cause": "Nicholas II would not give up ruling alone",
+   "effect": "The Duma was stripped of power and satisfied no one",
+   "wrong": [
+    "Peasants gained freedom from redemption payments",
+    "Kulaks bought land and grew more crops",
+    "Peasant unrest in the countryside died down for a time"
+   ]
+  },
+  {
+   "cause": "The shogun's taxes rested on farming, not trade",
+   "effect": "The shogunate kept running short of money",
+   "wrong": [
+    "Rural riots spread against merchants and landlords",
+    "Merchant companies won monopoly rights in many towns",
+    "Commoner schools spread reading to ordinary people"
+   ]
+  },
+  {
+   "cause": "Perry's fleet threatened to bombard Japan",
+   "effect": "Japan opened ports to American trade",
+   "wrong": [
+    "Dutch Studies schools spread to all major cities",
+    "A book urged Japan to build a strong navy",
+    "Rural riots broke out against rich peasants"
+   ]
+  },
+  {
+   "cause": "The shogunate depended on keeping Japan closed",
+   "effect": "The shogunate could not survive the strain of foreign pressure",
+   "wrong": [
+    "The national studies group praised the emperor and Shinto",
+    "Merchant companies won monopoly rights in many towns",
+    "Rural workshops made soy sauce and silks for merchants"
+   ]
+  },
+  {
+   "cause": "Samurai lost their stipends and grew poor",
+   "effect": "A final samurai uprising broke out",
+   "wrong": [
+    "Guilds and internal road tariffs were abolished",
+    "Japan adopted the Western calendar",
+    "Only a few Japanese became Christians"
+   ]
+  },
+  {
+   "cause": "Japan was poor in coal and other raw materials",
+   "effect": "Japan needed exports and felt a push to expand",
+   "wrong": [
+    "Land reform gave many farmers clear ownership",
+    "Primary schools were opened for all children",
+    "Guilds and internal road tariffs were abolished"
+   ]
+  },
+  {
+   "cause": "The West made Japan give up the Liaodong peninsula",
+   "effect": "Japan planned a war against Russia",
+   "wrong": [
+    "Japan won a quick war over China for Korea",
+    "Japan set up a British-style House of Peers",
+    "Only about one in twenty men could vote"
+   ]
+  }
+ ],
+ "addCauses": []
+}

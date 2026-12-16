@@ -1,0 +1,244 @@
+{
+ "file": "ch22-world-war-one.json",
+ "vocab": {
+  "Franz Ferdinand": {
+   "kind": "person",
+   "definition": "Austro-Hungarian heir whose assassination started the war"
+  },
+  "Sarajevo": {
+   "kind": "place",
+   "definition": "Bosnian city where the Austrian heir was shot"
+  },
+  "Triple Entente": {
+   "kind": "group",
+   "definition": "Alliance of Britain, France and Russia"
+  },
+  "Central Powers": {
+   "kind": "group",
+   "definition": "Alliance of Germany, Austria-Hungary and later the Ottomans"
+  },
+  "Jingoism": {
+   "kind": "idea",
+   "definition": "Warlike nationalism popular before the war"
+  },
+  "Western Front": {
+   "kind": "place",
+   "definition": "Trench line from Belgium to Switzerland with huge losses"
+  },
+  "Eastern Front": {
+   "kind": "place",
+   "definition": "Most mobile battle line, where the tsar's armies broke"
+  },
+  "Nicholas II": {
+   "kind": "person",
+   "definition": "Russian tsar who took command at the front and was overthrown"
+  },
+  "Total war": {
+   "kind": "idea",
+   "definition": "War that draws in whole societies, not just armies"
+  },
+  "Gallipoli": {
+   "kind": "place",
+   "definition": "Turkish peninsula where Australians and New Zealanders lost"
+  },
+  "Armenian genocide": {
+   "kind": "event",
+   "definition": "Young Turk assault that killed up to a million Christians"
+  },
+  "Georges Clemenceau": {
+   "kind": "person",
+   "definition": "French premier who wanted heavy German payments"
+  },
+  "David Lloyd George": {
+   "kind": "person",
+   "definition": "British prime minister during the war and peace talks"
+  },
+  "Self-determination": {
+   "kind": "idea",
+   "definition": "Right of a people to choose its own government"
+  },
+  "League of Nations": {
+   "kind": "group",
+   "definition": "Peace organization made by the Versailles Treaty"
+  },
+  "National Congress Party": {
+   "kind": "group",
+   "definition": "Group of Western-educated Indians that led the independence drive"
+  },
+  "B. G. Tilak": {
+   "kind": "person",
+   "definition": "Indian leader who built nationalism on appeals to Hinduism"
+  },
+  "Satyagraha": {
+   "kind": "idea",
+   "definition": "Gandhi's truth-force, strong but nonviolent protest"
+  },
+  "Rowlatt Act": {
+   "kind": "work",
+   "definition": "Law that cut Indian rights such as freedom of the press"
+  },
+  "Dinshawai incident": {
+   "kind": "event",
+   "definition": "Pigeon hunting clash in an Egyptian village that led to hangings"
+  },
+  "Effendi": {
+   "kind": "group",
+   "definition": "Egypt's urban business and professional families"
+  },
+  "Ayan": {
+   "kind": "group",
+   "definition": "Egypt's great rural landlords, close allies of the British"
+  },
+  "Wafd Party": {
+   "kind": "group",
+   "definition": "Egyptian nationalist group born of a refused delegation"
+  },
+  "Sa'd Zaghlul": {
+   "kind": "person",
+   "definition": "Hard-driving leader of Egypt's nationalist Wafd Party"
+  },
+  "Ataturk": {
+   "kind": "person",
+   "definition": "Turkish commander who drove back the Greeks and built a republic"
+  },
+  "Mandates": {
+   "kind": "place",
+   "definition": "Lands Britain and France ruled under the League"
+  },
+  "Balfour Declaration": {
+   "kind": "work",
+   "definition": "British pledge to back a Jewish homeland in Palestine"
+  },
+  "Zionism": {
+   "kind": "idea",
+   "definition": "Movement for Jews to return to a Middle Eastern homeland"
+  },
+  "Theodor Herzl": {
+   "kind": "person",
+   "definition": "Austrian journalist who founded the World Zionist Organization"
+  },
+  "Négritude": {
+   "kind": "idea",
+   "definition": "Literary movement that celebrated African culture"
+  },
+  "W. E. B. Du Bois": {
+   "kind": "person",
+   "definition": "African American thinker who inspired African nationalists"
+  }
+ },
+ "add": [
+  {
+   "term": "Versailles Treaty",
+   "definition": "Dictated peace that Germany had no part in drafting",
+   "kind": "event"
+  },
+  {
+   "term": "Pan-African Congresses",
+   "definition": "Paris meetings led mostly by Black Americans and West Indians",
+   "kind": "event"
+  },
+  {
+   "term": "Morley-Minto reforms",
+   "definition": "Changes that let educated Indians vote for and sit on councils",
+   "kind": "work"
+  },
+  {
+   "term": "Montagu-Chelmsford reforms",
+   "definition": "Changes that put much of India's provincial rule under Indians",
+   "kind": "work"
+  }
+ ],
+ "causes": [
+  {
+   "cause": "Germany built a navy to rival Britain",
+   "effect": "Britain moved closer to France and Russia",
+   "wrong": [
+    "France moved to take over Morocco",
+    "Germany twice threatened war over Morocco",
+    "Strikes and votes for socialist parties rose"
+   ]
+  },
+  {
+   "cause": "Russia vowed to support Serbia",
+   "effect": "The alliances turned a Balkan quarrel into a great war",
+   "wrong": [
+    "Austria-Hungary sent Serbia demands it could not accept",
+    "A Serbian nationalist shot the Austrian heir in Sarajevo",
+    "Germany gave Austria a blank check for reprisals"
+   ]
+  },
+  {
+   "cause": "Germany planned to strike France through Belgium",
+   "effect": "Britain entered the war",
+   "wrong": [
+    "Italy entered the war",
+    "The Ottomans entered the war",
+    "Russia mobilized its armies"
+   ]
+  },
+  {
+   "cause": "Machine guns and artillery favored defense",
+   "effect": "The Western Front became a stalemate",
+   "wrong": [
+    "The British navy blockaded Germany",
+    "The German fleet stayed in port after Jutland",
+    "Japan seized German colonies in the Pacific"
+   ]
+  },
+  {
+   "cause": "Germany resumed unrestricted submarine warfare",
+   "effect": "The United States declared war on Germany",
+   "wrong": [
+    "The United States became the largest creditor",
+    "Italy entered the war against Austria",
+    "Japan seized China's Shandong peninsula"
+   ]
+  },
+  {
+   "cause": "Men left factories to fight",
+   "effect": "Women took industrial jobs in great numbers",
+   "wrong": [
+    "Governments set up propaganda departments",
+    "Newspapers and soldiers' letters were censored",
+    "The General Staff came to run Germany"
+   ]
+  },
+  {
+   "cause": "Germany had no say in the treaty",
+   "effect": "German politicians of all sides sought to undo it",
+   "wrong": [
+    "France pushed for heavy war payments",
+    "Poland was reborn and given German land",
+    "The U.S. Congress voted down the League of Nations"
+   ]
+  },
+  {
+   "cause": "Britain broke wartime promises to India",
+   "effect": "Gandhi led mass nonviolent protest",
+   "wrong": [
+    "Tilak was exiled to Burma for six years",
+    "Terrorist cells formed in Bengal",
+    "Indian princes gave large war loans"
+   ]
+  },
+  {
+   "cause": "Egyptian delegates were barred from Versailles",
+   "effect": "Student-led riots grew into revolt across Egypt",
+   "wrong": [
+    "Britain declared martial law in Egypt",
+    "Britain gave Egypt a constitution and parliament",
+    "Britain hanged four villagers at Dinshawai"
+   ]
+  },
+  {
+   "cause": "Britain promised Palestine to two peoples",
+   "effect": "Hostility grew between Arabs and Zionists",
+   "wrong": [
+    "Herzl founded the World Zionist Organization",
+    "Britain and France took Syria, Iraq and Lebanon",
+    "Pogroms drove Jews in Russia to seek a homeland"
+   ]
+  }
+ ],
+ "addCauses": []
+}

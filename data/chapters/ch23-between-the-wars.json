@@ -16,131 +16,178 @@
  "vocab": [
   {
    "term": "Cubism",
-   "definition": "Art style led by Picasso, built from geometric shapes"
+   "definition": "Art style led by Picasso, built from geometric shapes",
+   "kind": "idea"
   },
   {
    "term": "Assembly line",
-   "definition": "Ford's method of moving work past workers on conveyor belts"
+   "definition": "Ford's method of moving work past workers on conveyor belts",
+   "kind": "idea"
   },
   {
    "term": "Isolationism",
-   "definition": "US policy of staying out of world affairs after 1919"
+   "definition": "U.S. policy of refusing foreign alliances after the war",
+   "kind": "idea"
   },
   {
    "term": "Red Scare",
-   "definition": "Fear of communists that swept the United States after the war"
+   "definition": "Fear of communists that swept the United States after the war",
+   "kind": "event"
   },
   {
    "term": "Commonwealth",
-   "definition": "Britain and its self-governing dominions as equal partners"
+   "definition": "Britain and its self-governing dominions as equal partners",
+   "kind": "group"
   },
   {
    "term": "Zaibatsu",
-   "definition": "Huge Japanese business groups"
+   "definition": "Huge Japanese industrial combines linked to the state",
+   "kind": "group"
   },
   {
    "term": "Porfirio Díaz",
-   "definition": "Dictator who ruled Mexico from 1876 until 1911"
+   "definition": "Aged Mexican dictator who ruled with an iron fist for decades",
+   "kind": "person"
   },
   {
    "term": "Francisco Madero",
-   "definition": "Mexican reformer who called for revolt against Díaz"
+   "definition": "Mexican reformer who called for revolt against Díaz",
+   "kind": "person"
   },
   {
    "term": "Emiliano Zapata",
-   "definition": "Morelos leader who fought for Land and Liberty"
+   "definition": "Peasant leader in Morelos who fought for Land and Liberty",
+   "kind": "person"
   },
   {
    "term": "Pancho Villa",
-   "definition": "Former bandit who led rebels in northern Mexico"
+   "definition": "Former bandit who led rebels in northern Mexico",
+   "kind": "person"
   },
   {
    "term": "Soldaderas",
-   "definition": "Women who traveled with Mexico's armies and sometimes fought"
+   "definition": "Women who traveled with Mexico's armies and sometimes fought",
+   "kind": "group"
   },
   {
    "term": "Constitution of 1917",
-   "definition": "Mexican charter promising land reform and workers' rights"
+   "definition": "Mexican charter promising land reform and workers' rights",
+   "kind": "work"
   },
   {
    "term": "Ejido",
-   "definition": "Farmland held in common by a Mexican village"
+   "definition": "Mexican system of farmland held in common by a village",
+   "kind": "idea"
   },
   {
    "term": "Muralism",
-   "definition": "Mexican art of huge paintings on public walls"
+   "definition": "Mexican art of huge paintings on public walls",
+   "kind": "idea"
   },
   {
    "term": "Soviet",
-   "definition": "Council of workers or soldiers in revolutionary Russia"
+   "definition": "Council of workers or soldiers in revolutionary Russia",
+   "kind": "group"
   },
   {
    "term": "Bolsheviks",
-   "definition": "Lenin's party that seized power in Russia in 1917"
+   "definition": "Lenin's radical party that seized power from the liberals",
+   "kind": "group"
   },
   {
    "term": "New Economic Policy",
-   "definition": "Lenin's 1921 plan allowing small business and peasant farms"
+   "definition": "Lenin's plan allowing small business and peasant farms",
+   "kind": "idea"
   },
   {
    "term": "Comintern",
-   "definition": "Body that spread communist ideas to other countries"
+   "definition": "Body that spread communist ideas to other countries",
+   "kind": "group"
   },
   {
    "term": "May Fourth movement",
-   "definition": "1919 Chinese protests against Japan's gains at Versailles"
+   "definition": "Chinese protests against Japan's gains at Versailles",
+   "kind": "event"
   },
   {
    "term": "Guomindang",
-   "definition": "China's Nationalist Party"
+   "definition": "Chinese Nationalist Party founded by Sun Yat-sen",
+   "kind": "group"
   },
   {
    "term": "Chiang Kai-shek",
-   "definition": "Whampoa leader who took over the Nationalists"
+   "definition": "Military officer who ran Whampoa and took over the Nationalists",
+   "kind": "person"
   },
   {
    "term": "Long March",
-   "definition": "1934 trek of Mao's communists to China's northwest"
+   "definition": "Trek of Mao's communists to China's remote northwest",
+   "kind": "event"
   },
   {
    "term": "Great Depression",
-   "definition": "Worldwide economic collapse that began in 1929"
+   "definition": "Worldwide economic collapse set off by the stock crash",
+   "kind": "event"
   },
   {
    "term": "New Deal",
-   "definition": "Roosevelt's program of jobs, benefits and Social Security"
+   "definition": "Roosevelt's program of jobs, benefits and Social Security",
+   "kind": "idea"
   },
   {
    "term": "Fascism",
-   "definition": "Movement for a strong state ruled by one powerful leader"
+   "definition": "Movement for a strong state ruled by one powerful leader",
+   "kind": "idea"
   },
   {
    "term": "Gestapo",
-   "definition": "Hitler's secret police"
+   "definition": "Hitler's secret police that arrested masses of opponents",
+   "kind": "group"
   },
   {
    "term": "Totalitarian state",
-   "definition": "Government that controls almost every part of life"
+   "definition": "Government that controls almost every part of life",
+   "kind": "idea"
   },
   {
    "term": "Falange",
-   "definition": "Fascist party that backed Franco in Spain"
+   "definition": "Fascist party that backed Franco in Spain",
+   "kind": "group"
   },
   {
    "term": "Estado Novo",
-   "definition": "Vargas's New State in Brazil, based on Mussolini's ideas"
+   "definition": "Vargas's New State in Brazil, based on Mussolini's ideas",
+   "kind": "idea"
   },
   {
    "term": "Descamisados",
-   "definition": "The poor of Argentina, who saw hope in Perón and Evita"
+   "definition": "The poor of Argentina, who saw hope in Perón and Evita",
+   "kind": "group"
   },
   {
    "term": "Collectivization",
-   "definition": "Forcing Soviet peasants onto large state-run farms"
+   "definition": "Forcing Soviet peasants onto large state-run farms",
+   "kind": "idea"
   },
   {
    "term": "Five-year plans",
-   "definition": "Stalin's plans to build heavy industry fast"
+   "definition": "Stalin's state schedules for building heavy industry fast",
+   "kind": "idea"
+  },
+  {
+   "term": "Twenty-One Demands",
+   "definition": "Japanese list that would have made China a protectorate",
+   "kind": "work"
+  },
+  {
+   "term": "Smoot-Hawley tariff",
+   "definition": "U.S. law that raised taxes on imports early in the slump",
+   "kind": "work"
+  },
+  {
+   "term": "Statute of Westminster",
+   "definition": "Act giving full self-rule to Canada, Australia and others",
+   "kind": "work"
   }
  ],
  "timeline": [
@@ -278,47 +325,102 @@
  "causeEffect": [
   {
    "cause": "Díaz sold mines and railroads to foreign companies",
-   "effect": "Reformers and peasants rose against him in 1910"
+   "effect": "Reformers and peasants rose up and drove him out",
+   "wrong": [
+    "The Cristeros fought against secular schools",
+    "U.S. troops briefly seized Veracruz",
+    "Obregón beat Villa's cavalry in bloody battles"
+   ]
   },
   {
    "cause": "Sugar estates took village lands in Morelos",
-   "effect": "Zapata led a fight for Land and Liberty"
+   "effect": "Zapata led a fight for Land and Liberty",
+   "wrong": [
+    "Villa led small farmers and cowboys in the north",
+    "A military coup removed Madero from power",
+    "Madero was jailed and Díaz was put back in power"
+   ]
   },
   {
    "cause": "The provisional government kept Russia in the war",
-   "effect": "The Bolsheviks won support and seized power in November 1917"
+   "effect": "The Bolsheviks gained support and seized power",
+   "wrong": [
+    "Workers' councils arrested the tsar's ministers",
+    "The tsar gave up the throne when his soldiers failed",
+    "Strikes and food riots broke out in St. Petersburg"
+   ]
   },
   {
    "cause": "Civil war left Russia's economy in ruins",
-   "effect": "Lenin's NEP allowed small business and peasant farms"
+   "effect": "Lenin's NEP allowed small business and peasant farms",
+   "wrong": [
+    "Stalin set out to build socialism in one country",
+    "A new constitution set up a union of republics",
+    "Lenin shut down parliament for a Congress of Soviets"
+   ]
   },
   {
    "cause": "Versailles gave Germany's Chinese lands to Japan",
-   "effect": "Students led the May Fourth protests of 1919"
+   "effect": "Students marched and boycotted Japanese goods",
+   "wrong": [
+    "Yuan Shikai was forced to resign as president",
+    "Sun Yat-sen gave the presidency to Yuan Shikai",
+    "Japan presented China with the Twenty-One Demands"
+   ]
   },
   {
    "cause": "Stock prices were pushed far too high",
-   "effect": "The New York market crashed in October 1929"
+   "effect": "The New York market crashed as investors lost faith",
+   "wrong": [
+    "Farmers faced low prices from overproduction",
+    "Japan's silk exports were hurt by artificial fibers",
+    "Coal, iron and textile jobs began to decline"
+   ]
   },
   {
    "cause": "Banks had invested heavily in stocks",
-   "effect": "Many banks failed and took people's savings with them"
+   "effect": "Many banks failed and took people's savings with them",
+   "wrong": [
+    "Nations raised tariffs to keep out foreign goods",
+    "Farmers borrowed heavily to buy new equipment",
+    "Prices fell for coffee, sugar and rubber"
+   ]
   },
   {
    "cause": "Nations raised tariffs to protect their industries",
-   "effect": "Trade shrank and the Depression got worse"
+   "effect": "Trade shrank and the Depression got worse",
+   "wrong": [
+    "The New Deal created Social Security",
+    "Scandinavian states spent more on social insurance",
+    "France's Popular Front won the election"
+   ]
   },
   {
    "cause": "The Depression hit Germany hard",
-   "effect": "The Nazis became the largest party in 1932"
+   "effect": "The Nazis won the largest share of the vote",
+   "wrong": [
+    "Germany paid heavy war reparations",
+    "Germany suffered runaway inflation",
+    "Germany's new republic made some positive strides"
+   ]
   },
   {
    "cause": "The League of Nations did nothing about Ethiopia",
-   "effect": "Italy won its new colony"
+   "effect": "Italy won its new colony",
+   "wrong": [
+    "Franco's forces won in Spain",
+    "Japan conquered Manchuria",
+    "Fascists took power in Italy"
+   ]
   },
   {
    "cause": "Chiang Kai-shek attacked the communists' base",
-   "effect": "Mao led the Long March to the northwest"
+   "effect": "Mao led the Long March to the northwest",
+   "wrong": [
+    "Sun Yat-sen allied with the communists",
+    "The Communist Party of China was founded",
+    "Japan's army seized Manchuria"
+   ]
   }
  ],
  "cutscenes": {

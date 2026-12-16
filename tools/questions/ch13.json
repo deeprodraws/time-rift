@@ -1,0 +1,298 @@
+{
+ "file": "ch13-atlantic-africa.json",
+ "vocab": {
+  "Atlantic system": {
+   "kind": "idea",
+   "definition": "Network of trade linking Africa, Europe and the Americas"
+  },
+  "Factories": {
+   "kind": "place",
+   "definition": "Portuguese forts and trading posts with resident merchants"
+  },
+  "El Mina": {
+   "kind": "place",
+   "definition": "Portuguese fort in the gold region, later seized by the Dutch"
+  },
+  "Nzinga Mvemba": {
+   "kind": "person",
+   "definition": "Christian king of Kongo, also called Alfonso I"
+  },
+  "Luanda": {
+   "kind": "place",
+   "definition": "Portuguese post south of Kongo, base of the colony of Angola"
+  },
+  "Middle Passage": {
+   "kind": "event",
+   "definition": "Deadly crossing that carried enslaved Africans to the Americas"
+  },
+  "Indies piece": {
+   "kind": "idea",
+   "definition": "Spanish unit of value: one healthy man, others as fractions"
+  },
+  "Royal African Company": {
+   "kind": "group",
+   "definition": "English firm chartered to supply slaves to Barbados and Jamaica"
+  },
+  "Triangular trade": {
+   "kind": "idea",
+   "definition": "Slaves to America, sugar and tobacco to Europe, goods to Africa"
+  },
+  "Gun and slave cycle": {
+   "kind": "idea",
+   "definition": "Guns won captives, and captives were traded for more guns"
+  },
+  "Asante": {
+   "kind": "group",
+   "definition": "Akan empire around Kumasi, the strongest state of the Gold Coast"
+  },
+  "Osei Tutu": {
+   "kind": "person",
+   "definition": "Oyoko leader who linked the Asante clans under one ruler"
+  },
+  "Asantehene": {
+   "kind": "title",
+   "definition": "Supreme civil and religious ruler of the empire around Kumasi"
+  },
+  "Golden stool": {
+   "kind": "thing",
+   "definition": "Symbol of the union of the Asante clans under one ruler"
+  },
+  "Kente cloth": {
+   "kind": "thing",
+   "definition": "Asante fabric whose colors and patterns carry meanings"
+  },
+  "Benin": {
+   "kind": "place",
+   "definition": "Kingdom famous for bronze casting, with roots in Ife"
+  },
+  "Dahomey": {
+   "kind": "place",
+   "definition": "Fon kingdom at Abomey that seized the port of Whydah"
+  },
+  "Usman Dan Fodio": {
+   "kind": "person",
+   "definition": "Fulani scholar whose jihad against Hausa kings led to the Sokoto state"
+  },
+  "Cape Colony": {
+   "kind": "place",
+   "definition": "Dutch East India Company settlement at the Cape of Good Hope"
+  },
+  "Great Trek": {
+   "kind": "event",
+   "definition": "Boer move north to escape British rule and limits on landholding"
+  },
+  "Shaka": {
+   "kind": "person",
+   "definition": "Zulu leader who reorganized his forces into regiments"
+  },
+  "Mfecane": {
+   "kind": "event",
+   "definition": "Wars of crushing and wandering as Zulu power spread"
+  },
+  "Saltwater slaves": {
+   "kind": "group",
+   "definition": "People held in bondage in the Americas who were born in Africa"
+  },
+  "Creole slaves": {
+   "kind": "group",
+   "definition": "People held in bondage who were born in the Americas"
+  },
+  "Manumission": {
+   "kind": "idea",
+   "definition": "The voluntary freeing of slaves, more often won by Creole slaves"
+  },
+  "Palmares": {
+   "kind": "place",
+   "definition": "Kingdom of runaway slaves in Brazil, with five main villages"
+  },
+  "Maroons": {
+   "kind": "group",
+   "definition": "Runaway slaves who formed free communities, as in Suriname"
+  },
+  "Candomble": {
+   "kind": "idea",
+   "definition": "African religious practices in Brazil, mainly Yoruba"
+  },
+  "Vodun": {
+   "kind": "idea",
+   "definition": "African religious practices of slaves' descendants in Haiti"
+  },
+  "Obeah": {
+   "kind": "idea",
+   "definition": "African religious practices in the English and French Caribbean"
+  },
+  "William Wilberforce": {
+   "kind": "person",
+   "definition": "British leader of the movement that ended the slave trade"
+  },
+  "Econocide": {
+   "kind": "idea",
+   "definition": "View that abolishing the slave trade was self-destructive for Britain"
+  }
+ },
+ "add": [
+  {
+   "term": "Obi",
+   "definition": "Ruler of Benin, who limited the slave trade there",
+   "kind": "title"
+  },
+  {
+   "term": "Caliph",
+   "definition": "Ruler of the Sokoto state, with authority over cities like Kano",
+   "kind": "title"
+  },
+  {
+   "term": "Emirs",
+   "definition": "Rulers of provinces within the Sokoto state",
+   "kind": "title"
+  },
+  {
+   "term": "Haitian Revolution",
+   "definition": "Great slave uprising in the French Caribbean that won independence",
+   "kind": "event"
+  },
+  {
+   "term": "Short stabbing spear",
+   "definition": "Close range weapon Shaka gave his Zulu regiments",
+   "kind": "thing"
+  },
+  {
+   "term": "Firearms",
+   "definition": "European weapons that let Dahomey and Asante build strong states",
+   "kind": "thing"
+  }
+ ],
+ "causes": [
+  {
+   "cause": "Sugar plantations spread to Madeira and Sao Tome",
+   "effect": "Demand grew for enslaved African workers",
+   "wrong": [
+    "The Portuguese traded for ivory, pepper and gold",
+    "Portuguese ships reached the Cape of Good Hope",
+    "Missionaries converted the royal family of Kongo"
+   ]
+  },
+  {
+   "cause": "Brazil's plantations developed after 1550",
+   "effect": "The slave trade grew in volume and complexity",
+   "wrong": [
+    "The Portuguese founded Luanda on the coast",
+    "The Portuguese set up bases at Kilwa and Mombasa",
+    "Portuguese traders followed African routes inland"
+   ],
+   "newCause": "Plantations in Brazil began to develop"
+  },
+  {
+   "cause": "Portugal was not strong enough to force West Africa",
+   "effect": "Most forts were built with the consent of local rulers",
+   "wrong": [
+    "Portuguese traders dealt with merchants of Mali and Songhay",
+    "Portugal and Kongo exchanged ambassadors",
+    "Missionaries tried to convert the ruler of Benin"
+   ]
+  },
+  {
+   "cause": "Nzinga Mvemba's subjects were being enslaved",
+   "effect": "Nzinga Mvemba tried to end the slave trade in Kongo",
+   "wrong": [
+    "Kongo's whole kingdom was brought to Christianity",
+    "Portugal and Kongo exchanged ambassadors",
+    "Portuguese traders followed African routes inland"
+   ]
+  },
+  {
+   "cause": "Portugal controlled Kongo's trade and contacts",
+   "effect": "Nzinga Mvemba only partly stopped the slave trade",
+   "wrong": [
+    "The Portuguese set up a colony at Luanda",
+    "Images of Portuguese soldiers appeared in Benin art",
+    "Missionaries tried to convert the ruler of Benin"
+   ]
+  },
+  {
+   "cause": "The Dutch seized El Mina in 1637",
+   "effect": "The Dutch became major rivals in the slave trade",
+   "wrong": [
+    "The English chartered the Royal African Company",
+    "The French became a major slave carrier",
+    "Denmark set up its own forts on the coast"
+   ],
+   "newCause": "The Dutch seized El Mina from Portugal"
+  },
+  {
+   "cause": "England wanted slaves for Barbados and Jamaica",
+   "effect": "The Royal African Company was chartered",
+   "wrong": [
+    "The Dutch seized El Mina from the Portuguese",
+    "Portugal grew sugar on Madeira and Sao Tome",
+    "Brazil took in about 42 percent of all slaves"
+   ]
+  },
+  {
+   "cause": "Firearms let states conquer their neighbors",
+   "effect": "More captives were sold to buy more guns",
+   "wrong": [
+    "Dahomey's army included a regiment of women",
+    "Oyo's ruler shared power with a governing council",
+    "Asante held an annual yam harvest festival"
+   ]
+  },
+  {
+   "cause": "Osei Tutu linked the clans under the golden stool",
+   "effect": "The Asante clans became one powerful state",
+   "wrong": [
+    "Asante clans gained access to firearms",
+    "The Dutch seized the fort of El Mina",
+    "Kumasi was a region of gold and kola nuts"
+   ]
+  },
+  {
+   "cause": "The ruler of Benin limited the slave trade",
+   "effect": "Benin traded mostly pepper, textiles and ivory",
+   "wrong": [
+    "Dahomey seized the port town of Whydah",
+    "Benin's artisans were famous for bronze casting",
+    "Oyo grew strong with cavalry and archers"
+   ]
+  },
+  {
+   "cause": "Britain abolished slavery in 1834",
+   "effect": "Groups of Boers trekked north into Natal",
+   "wrong": [
+    "The Dutch fought wars with the San and Khoikhoi",
+    "Shaka reformed Zulu forces into regiments",
+    "The Cape Colony used slaves from Indonesia"
+   ],
+   "newCause": "Britain abolished slavery and limited Boer landholding"
+  },
+  {
+   "cause": "Shaka built regiments with short stabbing spears",
+   "effect": "Zulu power grew and set off the Mfecane",
+   "wrong": [
+    "Britain seized the Cape Colony from the Dutch",
+    "The Cape Colony grew to about 17,000 settlers",
+    "The Dutch set up a supply post at the Cape"
+   ]
+  },
+  {
+   "cause": "Ex-slaves like Equiano published their stories",
+   "effect": "Public opinion turned against slavery",
+   "wrong": [
+    "Cuba still received some 700,000 slaves",
+    "Slaves revolted aboard the ship Amistad",
+    "The slave population of the Southern US grew"
+   ]
+  },
+  {
+   "cause": "Britain abolished its slave trade in 1807",
+   "effect": "The British navy pressed others to stop the trade",
+   "wrong": [
+    "Haiti won independence after a great slave revolt",
+    "Brazil was the last to abolish slavery in the Americas",
+    "Rousseau and Adam Smith wrote against slavery"
+   ],
+   "newCause": "Britain abolished its own slave trade"
+  }
+ ],
+ "addCauses": []
+}

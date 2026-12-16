@@ -1,0 +1,301 @@
+{
+ "file": "ch17-industrial-west.json",
+ "vocab": {
+  "Age of revolution": {
+   "kind": "event",
+   "definition": "Era of political upheaval in the West, from America to Europe"
+  },
+  "Population revolution": {
+   "kind": "event",
+   "definition": "Huge growth in the number of people in Western Europe"
+  },
+  "Proto-industrialization": {
+   "kind": "idea",
+   "definition": "Home workers making goods for city merchants before factories"
+  },
+  "American Revolution": {
+   "kind": "event",
+   "definition": "War by Britain's Atlantic colonies to win their freedom"
+  },
+  "French Revolution": {
+   "kind": "event",
+   "definition": "Upheaval that overthrew the Bourbon monarchy and old regime"
+  },
+  "Louis XVI": {
+   "kind": "person",
+   "definition": "Bourbon king of France executed in the radical phase"
+  },
+  "Declaration of Rights": {
+   "kind": "work",
+   "definition": "French statement that all citizens are equal"
+  },
+  "Robespierre": {
+   "kind": "person",
+   "definition": "Leader of the radical phase who sponsored the Terror"
+  },
+  "Napoleon Bonaparte": {
+   "kind": "person",
+   "definition": "General who turned the French republic into an empire"
+  },
+  "Nationalism": {
+   "kind": "idea",
+   "definition": "Belief in the unity and shared identity of a people"
+  },
+  "Congress of Vienna": {
+   "kind": "event",
+   "definition": "Meeting of the victors to restore stability after Napoleon"
+  },
+  "Conservative": {
+   "kind": "group",
+   "definition": "Defender of monarchy and church against revolutionary goals"
+  },
+  "Liberal": {
+   "kind": "group",
+   "definition": "Wanted constitutions, parliaments and votes for property owners"
+  },
+  "Radical": {
+   "kind": "group",
+   "definition": "Wanted wider voting rights and reforms for the lower classes"
+  },
+  "Socialism": {
+   "kind": "idea",
+   "definition": "Movement to attack private property in the name of equality"
+  },
+  "Reform Bill of 1832": {
+   "kind": "work",
+   "definition": "British law giving most middle-class men the vote"
+  },
+  "Chartist movement": {
+   "kind": "idea",
+   "definition": "British workers' campaign for the vote, which failed"
+  },
+  "Luddism": {
+   "kind": "idea",
+   "definition": "Protest against the new machines, named for a mythical leader"
+  },
+  "Demographic transition": {
+   "kind": "idea",
+   "definition": "New pattern of low birth rates and low death rates"
+  },
+  "Louis Pasteur": {
+   "kind": "person",
+   "definition": "French scientist who found that germs cause disease"
+  },
+  "Social question": {
+   "kind": "idea",
+   "definition": "Debate over the problems of workers and women in industry"
+  },
+  "Karl Marx": {
+   "kind": "person",
+   "definition": "German socialist who saw history as class struggle"
+  },
+  "Revisionism": {
+   "kind": "idea",
+   "definition": "Socialism by peaceful democratic reform, not revolution"
+  },
+  "Feminist movements": {
+   "kind": "idea",
+   "definition": "Sought the vote, education and professions for women"
+  },
+  "Mass leisure culture": {
+   "kind": "idea",
+   "definition": "Newspapers, music halls, vacations and team sports"
+  },
+  "Charles Darwin": {
+   "kind": "person",
+   "definition": "Biologist who explained how species evolve"
+  },
+  "Albert Einstein": {
+   "kind": "person",
+   "definition": "Scientist who developed the theory of relativity"
+  },
+  "Romanticism": {
+   "kind": "idea",
+   "definition": "Art movement that put emotion ahead of reason"
+  },
+  "Trasformismo": {
+   "kind": "idea",
+   "definition": "Italian system where deputies of all parties backed the status quo"
+  },
+  "American Civil War": {
+   "kind": "event",
+   "definition": "War that ended slavery in the United States"
+  },
+  "Triple Alliance": {
+   "kind": "group",
+   "definition": "Bloc of Germany, Austria-Hungary and Italy"
+  },
+  "Triple Entente": {
+   "kind": "group",
+   "definition": "Bloc of Britain, Russia and France"
+  },
+  "Balkan nationalism": {
+   "kind": "idea",
+   "definition": "Push for new states on Ottoman lands that sparked crises"
+  }
+ },
+ "add": [
+  {
+   "term": "Declaration of Independence",
+   "definition": "Statement by the colonial rebels breaking away from Britain",
+   "kind": "work"
+  },
+  {
+   "term": "On the Origin of Species",
+   "definition": "Darwin's book arguing that living things evolved over time",
+   "kind": "work"
+  }
+ ],
+ "causes": [
+  {
+   "cause": "Better food, such as potatoes, cut the death rate",
+   "effect": "Western Europe's population grew very quickly",
+   "wrong": [
+    "Birth rates in the West began to fall",
+    "Women began to outlive men by a wide margin",
+    "Crime rates leveled off in industrial areas"
+   ]
+  },
+  {
+   "cause": "Britain imposed new taxes on its colonies",
+   "effect": "The colonies rebelled and declared independence",
+   "wrong": [
+    "Slavery was abolished in the French colonies",
+    "Britain gained new colonial lands at Vienna",
+    "Greece rose up against Ottoman rule"
+   ]
+  },
+  {
+   "cause": "Bad harvests hit France in 1787 and 1788",
+   "effect": "A sharp economic slump helped set off revolution",
+   "wrong": [
+    "Britain gave most middle-class men the vote",
+    "Belgium won independence with a liberal regime",
+    "Revolts broke out in Spain and Greece"
+   ],
+   "newCause": "Bad harvests hit France under Louis XVI"
+  },
+  {
+   "cause": "Peasants seized the manorial records",
+   "effect": "Peasants won clear title to much of the land",
+   "wrong": [
+    "France set up a metric system of measures",
+    "The radicals made military service universal",
+    "Napoleon built a central system of schools"
+   ]
+  },
+  {
+   "cause": "Napoleon invaded Russia in 1812",
+   "effect": "His army perished in the cold Russian winter",
+   "wrong": [
+    "His law codes gave men but not women equality",
+    "French armies tore down governments in Italy",
+    "He cut the parliament down to a rubber stamp"
+   ],
+   "newCause": "Napoleon invaded Russia"
+  },
+  {
+   "cause": "Steam engines needed workers close by",
+   "effect": "Production moved into factories",
+   "wrong": [
+    "Steel output soared with a new process",
+    "The number of corporations doubled",
+    "A white-collar class of clerks grew"
+   ]
+  },
+  {
+   "cause": "Factories wanted cheap labor",
+   "effect": "Children played a large part in early industry",
+   "wrong": [
+    "Peasants formed co-ops to sell their goods",
+    "Steel output soared with a new process",
+    "Liberals became more willing to compromise"
+   ]
+  },
+  {
+   "cause": "City smoke blocked the sunlight",
+   "effect": "Diseases such as rickets spread",
+   "wrong": [
+    "Death rates fell below birth rates",
+    "Crime rates leveled off in cities",
+    "Parks and museums opened in cities"
+   ]
+  },
+  {
+   "cause": "The 1832 Reform Bill left workers out",
+   "effect": "Workers drew up a charter of demands",
+   "wrong": [
+    "Luddites smashed the new machines",
+    "Paris artisans demanded state jobs",
+    "Women teachers in France sought the vote"
+   ],
+   "newCause": "Britain's Reform Bill left workers without the vote"
+  },
+  {
+   "cause": "The revolutions of 1848 failed",
+   "effect": "Many turned to gradual methods instead of revolt",
+   "wrong": [
+    "Half of Britain's people came to live in cities",
+    "Corporations in Western Europe doubled in number",
+    "Peasants in Denmark formed marketing co-ops"
+   ],
+   "newCause": "The last wave of European revolutions failed"
+  },
+  {
+   "cause": "Workers were drawn to socialism in Germany",
+   "effect": "Bismarck brought in social insurance",
+   "wrong": [
+    "Germany led a new chemicals industry",
+    "Prussian reforms granted freedom to Jews",
+    "Germany allied with Austria and Italy"
+   ]
+  },
+  {
+   "cause": "Germs were discovered",
+   "effect": "Better hygiene saved mothers and children",
+   "wrong": [
+    "Steel output soared with a new process",
+    "Crime rates leveled off in industrial areas",
+    "Darwin's ideas clashed with Christian beliefs"
+   ]
+  },
+  {
+   "cause": "Factories poured out more goods than before",
+   "effect": "Advertising pushed people to consume",
+   "wrong": [
+    "Peasants formed co-ops to sell their goods",
+    "Darwin's ideas clashed with Christian beliefs",
+    "Liberals became more willing to compromise"
+   ]
+  },
+  {
+   "cause": "Britain had lost the American colonies",
+   "effect": "Britain gave Canada growing self-rule",
+   "wrong": [
+    "Britain gave most middle-class men the vote",
+    "Wars with the Maoris hit New Zealand",
+    "Britain grew worried about Germany's navy"
+   ]
+  },
+  {
+   "cause": "Gold was found in Australia in 1851",
+   "effect": "A rush of new settlers poured in",
+   "wrong": [
+    "New Zealand fought wars with the Maoris",
+    "Canada set up its own parliament and laws",
+    "Railroads opened up Canada's western plains"
+   ],
+   "newCause": "Gold was found in Australia"
+  },
+  {
+   "cause": "A Serbian nationalist killed an archduke",
+   "effect": "Alliances pulled Europe into war",
+   "wrong": [
+    "Russia suffered a revolution at home",
+    "France took Morocco as a colony",
+    "Balkan states fought two regional wars"
+   ]
+  }
+ ],
+ "addCauses": []
+}

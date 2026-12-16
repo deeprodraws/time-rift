@@ -1,0 +1,209 @@
+{
+ "file": "ch30-power-conflict.json",
+ "vocab": {
+  "Glasnost": {
+   "kind": "idea",
+   "definition": "Gorbachev's policy of openness and freedom to criticize"
+  },
+  "Perestroika": {
+   "kind": "idea",
+   "definition": "Gorbachev's economic restructuring with more private ownership"
+  },
+  "Mikhail Gorbachev": {
+   "kind": "person",
+   "definition": "Younger Soviet leader who ended the Afghan war and pushed reform"
+  },
+  "Boris Yeltsin": {
+   "kind": "person",
+   "definition": "Russian republic leader who helped end the Soviet Union"
+  },
+  "Vladimir Putin": {
+   "kind": "person",
+   "definition": "Former Soviet intelligence leader who tightened control over Russia"
+  },
+  "Solidarity": {
+   "kind": "group",
+   "definition": "Polish movement of labor leaders and Catholic intellectuals"
+  },
+  "Congress of Deputies": {
+   "kind": "group",
+   "definition": "New Soviet parliament given real power by Gorbachev's reforms"
+  },
+  "Commonwealth": {
+   "kind": "group",
+   "definition": "Loose union that replaced the Soviet Union among its republics"
+  },
+  "Tiananmen Square": {
+   "kind": "place",
+   "definition": "Beijing site where troops crushed a student democracy protest"
+  },
+  "Arab Spring": {
+   "kind": "event",
+   "definition": "Wave of uprisings against repressive rule in Tunisia, Egypt and Syria"
+  },
+  "War on Terror": {
+   "kind": "idea",
+   "definition": "U.S. campaign after the September attacks, starting in Afghanistan"
+  },
+  "Al Qaeda": {
+   "kind": "group",
+   "definition": "Islamic militant group behind the attacks on New York and the Pentagon"
+  },
+  "Taliban": {
+   "kind": "group",
+   "definition": "Islamic fundamentalist regime in Afghanistan that harbored terrorists"
+  },
+  "First U.S.-Iraq War": {
+   "kind": "event",
+   "definition": "War in which a coalition drove Iraqi forces out of Kuwait"
+  },
+  "Euro": {
+   "kind": "idea",
+   "definition": "Shared currency of most EU states, which passed the dollar in strength"
+  },
+  "Brexit": {
+   "kind": "event",
+   "definition": "British vote to leave the European Union, won by a slim margin"
+  },
+  "Belt and Road": {
+   "kind": "idea",
+   "definition": "Chinese plan of huge loans and new infrastructure abroad"
+  },
+  "Greenhouse effect": {
+   "kind": "idea",
+   "definition": "Carbon dioxide and other gases trapping heat in the air"
+  },
+  "Paris climate pact": {
+   "kind": "event",
+   "definition": "Pact signed by 196 nations to limit global warming"
+  },
+  "Kyoto": {
+   "kind": "place",
+   "definition": "Japanese city of the second World Environmental Conference"
+  },
+  "Ethnic cleansing": {
+   "kind": "idea",
+   "definition": "The label used for genocide against Albanians in Kosovo"
+  },
+  "Hutus and Tutsis": {
+   "kind": "group",
+   "definition": "Rival Central African groups whose clash brought genocide in Rwanda"
+  },
+  "Juan José Gerardi": {
+   "kind": "person",
+   "definition": "Guatemalan bishop killed after his report blamed the government"
+  },
+  "Americas Watch": {
+   "kind": "group",
+   "definition": "Human rights group that publicized abuses in Guatemala"
+  }
+ },
+ "add": [
+  {
+   "term": "Chechnya",
+   "definition": "Muslim region of Russia where a bitter civil war broke out",
+   "kind": "place"
+  },
+  {
+   "term": "Kashmir",
+   "definition": "Disputed territory at the center of India and Pakistan's border clashes",
+   "kind": "place"
+  }
+ ],
+ "causes": [
+  {
+   "cause": "Gorbachev allowed openness and criticism",
+   "effect": "Opposition groups grew and minority nationalities stirred",
+   "wrong": [
+    "A treaty limited medium-range missiles in Europe",
+    "Farmers could lease land for 50 years with inheritance",
+    "Soviet troops were brought home from Afghanistan"
+   ]
+  },
+  {
+   "cause": "Soviets said they would not interfere in the bloc",
+   "effect": "Eastern European nations threw out communist governments",
+   "wrong": [
+    "The Soviets held back Bulgaria's economic reforms",
+    "Solidarity was crushed under Soviet-ordered martial law",
+    "Muslims and Armenians rioted in the Soviet south"
+   ]
+  },
+  {
+   "cause": "Military and police tried a coup in 1991",
+   "effect": "Huge protests beat it back and Gorbachev's power waned",
+   "wrong": [
+    "Gorbachev won a new, powerful Soviet presidency",
+    "A new parliament got real power under a new constitution",
+    "A bitter civil war broke out in Chechnya"
+   ],
+   "newCause": "Military and police tried to seize power in Moscow"
+  },
+  {
+   "cause": "Rights groups abroad publicized abuses",
+   "effect": "Repression in Central America became harder to hide",
+   "wrong": [
+    "A conservative U.S. president backed the regimes",
+    "Violence and poverty drove new waves of migration",
+    "Foreign Christian missionaries came under attack"
+   ]
+  },
+  {
+   "cause": "Iraq invaded Kuwait in 1990",
+   "effect": "A Western and Arab coalition defeated Iraq",
+   "wrong": [
+    "Iraq and Iran fought a long, bloody war",
+    "Bitter Israeli and Palestinian violence revived",
+    "Concern grew over possible nuclear weapons in Iran"
+   ],
+   "newCause": "Iraq invaded the small, oil-rich state of Kuwait"
+  },
+  {
+   "cause": "Al Qaeda attacked the U.S. on September 11, 2001",
+   "effect": "The U.S. invaded Afghanistan and toppled its regime",
+   "wrong": [
+    "The U.S. pulled out of Somalia after heavy losses",
+    "The U.S. rejected a treaty banning land mines",
+    "The euro became the common currency of the EU"
+   ],
+   "newCause": "Al Qaeda attacked the World Trade Center and Pentagon"
+  },
+  {
+   "cause": "Inflated real estate markets and bank speculation",
+   "effect": "A deep recession hit older industrial nations",
+   "wrong": [
+    "Automation cut the need for factory workers",
+    "Asylum requests to the EU more than doubled",
+    "Trade unions declined across the Western world"
+   ]
+  },
+  {
+   "cause": "Carbon dioxide built up in the atmosphere",
+   "effect": "Average global temperatures rose steadily",
+   "wrong": [
+    "Huge oil spills fouled the Gulf of Mexico",
+    "China exported coal-burning power plants",
+    "Tropical forests shrank in Indonesia and Latin America"
+   ]
+  },
+  {
+   "cause": "Polar ice caps began to melt",
+   "effect": "Sea levels rose, threatening islands and shorelines",
+   "wrong": [
+    "Drought struck parts of Africa and the U.S. Southwest",
+    "Storms, hurricanes and typhoons grew more extreme",
+    "Warmer land and seas disrupted species habitats"
+   ]
+  },
+  {
+   "cause": "Slovenia and Croatia declared independence",
+   "effect": "Serbia went to war to hold Yugoslavia together",
+   "wrong": [
+    "Czechoslovakia split peacefully in two",
+    "Armenia and Azerbaijan fought over disputed lands",
+    "Tito held Yugoslavia together until his death"
+   ]
+  }
+ ],
+ "addCauses": []
+}

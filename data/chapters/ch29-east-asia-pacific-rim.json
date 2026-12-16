@@ -16,143 +16,178 @@
  "vocab": [
   {
    "term": "Douglas MacArthur",
-   "definition": "American general who led the occupation of Japan"
+   "definition": "American general who led the occupation of Japan",
+   "kind": "person"
   },
   {
    "term": "Occupation of Japan",
-   "definition": "American rule of Japan from 1945 to 1952"
+   "definition": "Postwar American rule that disbanded the army and gave women the vote",
+   "kind": "event"
   },
   {
    "term": "Zaibatsu",
-   "definition": "Huge Japanese business groups the occupation tried to break up"
+   "definition": "Huge Japanese business groups the occupation tried to break up",
+   "kind": "group"
   },
   {
    "term": "Liberal Democratic Party",
-   "definition": "Party that ruled Japan from 1955 into the 1990s"
+   "definition": "Group formed from two moderate parties that ran Japan for decades",
+   "kind": "group"
   },
   {
    "term": "Japan Incorporated",
-   "definition": "Close teamwork of Japanese government and big business"
+   "definition": "Western label for close teamwork of the state and big business",
+   "kind": "idea"
   },
   {
    "term": "Korean War",
-   "definition": "War of 1950 to 1953 that began when the North invaded the South"
+   "definition": "War that ended in an armistice near the old north-south border",
+   "kind": "event"
   },
   {
    "term": "Police action",
-   "definition": "What the United Nations called its fight in Korea"
+   "definition": "Label the United Nations gave its largely American fight in Korea",
+   "kind": "idea"
   },
   {
    "term": "Kim Il-sung",
-   "definition": "Communist ruler of North Korea until 1994"
+   "definition": "Communist ruler of North Korea whose son took over after him",
+   "kind": "person"
   },
   {
    "term": "Syngman Rhee",
-   "definition": "South Korean president forced out by students in 1960"
+   "definition": "Authoritarian South Korean president forced out by student protests",
+   "kind": "person"
   },
   {
    "term": "Park Chung-hee",
-   "definition": "General who ruled South Korea from 1961 to 1979"
+   "definition": "General who seized South Korea and was killed by his intelligence chief",
+   "kind": "person"
   },
   {
    "term": "Hyundai",
-   "definition": "Korean industrial giant that built ships, cars and homes"
+   "definition": "Korean industrial giant that built ships, cars and homes",
+   "kind": "group"
   },
   {
    "term": "Chung Ju-yung",
-   "definition": "Founder of Hyundai who walked to Seoul at 16"
+   "definition": "Founder of Hyundai, who walked to Seoul at 16 to work as a day laborer",
+   "kind": "person"
   },
   {
    "term": "Guomindang",
-   "definition": "Nationalist party of Chiang Kai-shek that fell back to Taiwan"
+   "definition": "Nationalist party of Chiang Kai-shek that fell back to Taiwan",
+   "kind": "group"
   },
   {
    "term": "Quemoy and Matsu",
-   "definition": "Nationalist islands the communists shelled in 1955 and 1958"
+   "definition": "Small Nationalist-held islands the communists bombarded",
+   "kind": "place"
   },
   {
    "term": "Lee Kuan Yew",
-   "definition": "Prime minister of independent Singapore from 1965"
+   "definition": "Prime minister who ran Singapore with tight controls for three decades",
+   "kind": "person"
   },
   {
    "term": "Pacific Rim",
-   "definition": "Fast-growing lands around the edge of the Pacific"
+   "definition": "Zone of stable, growing noncommunist states along Asia's ocean coast",
+   "kind": "place"
   },
   {
    "term": "Little Tigers",
-   "definition": "South Korea, Taiwan, Hong Kong and Singapore"
+   "definition": "Southeast Asian lands like Indonesia and Thailand that boomed later",
+   "kind": "place"
   },
   {
    "term": "People's Republic",
-   "definition": "Communist China, proclaimed by Mao in 1949"
+   "definition": "Communist state Mao proclaimed in Beijing after the civil war",
+   "kind": "place"
   },
   {
    "term": "Lin Biao",
-   "definition": "Communist general trained at the Whampoa Academy"
+   "definition": "Mao's commander, trained at Chiang's Whampoa Academy",
+   "kind": "person"
   },
   {
    "term": "Great Leap Forward",
-   "definition": "Mao's 1958 push for industry in rural communes"
+   "definition": "Mao's push to industrialize through rural communes",
+   "kind": "idea"
   },
   {
    "term": "Backyard furnaces",
-   "definition": "Village furnaces meant to make steel by hand labor"
+   "definition": "Village effort to make steel by hand labor instead of machines",
+   "kind": "idea"
   },
   {
    "term": "Communes",
-   "definition": "Huge rural units where peasants worked in labor brigades"
+   "definition": "Huge rural units where peasants worked in labor brigades",
+   "kind": "idea"
   },
   {
    "term": "Cultural Revolution",
-   "definition": "Mao's campaign against his rivals from 1965"
+   "definition": "Mao's last campaign, using mobs to crush his pragmatist rivals",
+   "kind": "event"
   },
   {
    "term": "Red Guards",
-   "definition": "Young followers who shamed and abused Mao's rivals"
+   "definition": "Student brigades that publicly ridiculed and abused Mao's rivals",
+   "kind": "group"
   },
   {
    "term": "Capitalist-roaders",
-   "definition": "The Red Guards' name for Mao's rivals"
+   "definition": "Mao's label for party rivals said to betray the revolution",
+   "kind": "group"
   },
   {
    "term": "Gang of Four",
-   "definition": "Radicals led by Jiang Qing, arrested in 1976"
+   "definition": "Radical clique led by Mao's wife, arrested after his death",
+   "kind": "group"
   },
   {
    "term": "Zhou Enlai",
-   "definition": "Moderate communist leader who died in 1976"
+   "definition": "Cosmopolitan, moderate premier who backed China's pragmatists",
+   "kind": "person"
   },
   {
    "term": "Deng Xiaoping",
-   "definition": "Pragmatist jailed in the Cultural Revolution"
+   "definition": "Pragmatist jailed by the Red Guards who later opened China to markets",
+   "kind": "person"
   },
   {
    "term": "Viet Minh",
-   "definition": "Vietnamese movement that fought the French"
+   "definition": "Communist-led Vietnamese movement that fought the French",
+   "kind": "group"
   },
   {
    "term": "Ho Chi Minh",
-   "definition": "Leader who declared Vietnam independent in 1945"
+   "definition": "Communist leader who proclaimed Vietnam independent in Hanoi",
+   "kind": "person"
   },
   {
    "term": "Vo Nguyen Giap",
-   "definition": "Viet Minh general who used guerrilla tactics"
+   "definition": "Viet Minh general who used Mao-style guerrilla tactics",
+   "kind": "person"
   },
   {
    "term": "Dien Bien Phu",
-   "definition": "French fortress the Viet Minh captured in 1954"
+   "definition": "Giant French fortress near Laos that the Viet Minh captured",
+   "kind": "place"
   },
   {
    "term": "Geneva Conference",
-   "definition": "1954 meeting that split Vietnam at the 17th parallel"
+   "definition": "Meeting after the French defeat that split Vietnam at the 17th parallel",
+   "kind": "event"
   },
   {
    "term": "Ngo Dinh Diem",
-   "definition": "American-backed leader of South Vietnam"
+   "definition": "Catholic, U.S.-backed South Vietnam president who held rigged votes",
+   "kind": "person"
   },
   {
    "term": "Gia Long",
-   "definition": "Emperor who united Vietnam in 1802 and ruled from Hue"
+   "definition": "Nguyen emperor who united Vietnam and ruled from Hue",
+   "kind": "person"
   }
  ],
  "timeline": [
@@ -270,51 +305,111 @@
  "causeEffect": [
   {
    "cause": "The occupation broke up big estates",
-   "effect": "Small farmers came to own their land"
+   "effect": "Small farmers came to own their land",
+   "wrong": [
+    "Shintoism lost its place as state religion",
+    "Japanese women won the right to vote",
+    "Japan's big business groups regrouped"
+   ]
   },
   {
-   "cause": "North Korea invaded the South in 1950",
-   "effect": "UN forces under MacArthur joined the war"
+   "cause": "North Korea invaded South Korea",
+   "effect": "UN forces under MacArthur joined the war",
+   "wrong": [
+    "The U.S. set up a Republic of Korea in the south",
+    "Kim Il-sung's son took power after him",
+    "South Korea later hosted the Olympic games"
+   ]
   },
   {
    "cause": "UN forces pushed toward the Chinese border",
-   "effect": "Chinese volunteers drove them back"
+   "effect": "Chinese volunteers drove them back",
+   "wrong": [
+    "South Korea and the U.S. signed a defense treaty",
+    "The Soviets occupied northern Korea",
+    "Army officers took over South Korea's rule"
+   ]
   },
   {
-   "cause": "Students protested in 1960",
-   "effect": "Syngman Rhee was forced from power"
+   "cause": "South Korean students staged mass protests",
+   "effect": "Syngman Rhee was forced from power",
+   "wrong": [
+    "Park Chung-hee was killed by his own spy chief",
+    "Hyundai came to run the southeastern coast",
+    "Korean steel output passed Japan's"
+   ]
   },
   {
    "cause": "The communists had no navy",
-   "effect": "The Guomindang held on in Taiwan"
+   "effect": "The Guomindang held on in Taiwan",
+   "wrong": [
+    "The U.S. cut diplomatic ties with Taiwan",
+    "Japan became Taiwan's top trading partner",
+    "Chiang Kai-shek's son took over in Taiwan"
+   ]
   },
   {
    "cause": "China fired only on alternate days",
-   "effect": "US ships supplied Quemoy on the days between"
+   "effect": "U.S. ships supplied the islands on the off days",
+   "wrong": [
+    "U.S. aid to Taiwan ended as it prospered",
+    "Native Taiwanese grew restless under mainland rule",
+    "Taiwan's land reform helped small farmers"
+   ]
   },
   {
    "cause": "Villages cut trees to fuel backyard furnaces",
-   "effect": "Erosion fouled rivers and shrank farmland"
+   "effect": "Erosion fouled rivers and shrank farmland",
+   "wrong": [
+    "Peasants resisted being collectivized",
+    "Women won the right to choose their spouses",
+    "Workers seized factories in Shanghai"
+   ]
   },
   {
    "cause": "A campaign wiped out the sparrows",
-   "effect": "Insect pests ravaged the crops"
+   "effect": "Insect pests ravaged the crops",
+   "wrong": [
+    "Villages tried to make steel by hand",
+    "Mao rejected UN family planning advice",
+    "Commune leaders regimented peasant lives"
+   ]
   },
   {
    "cause": "The Great Leap failed and drought struck",
-   "effect": "Famine forced China to import grain"
+   "effect": "Famine forced China to import grain",
+   "wrong": [
+    "Zhou Enlai was driven into seclusion",
+    "China and the U.S. moved toward friendship",
+    "The Gang of Four was arrested"
+   ]
   },
   {
    "cause": "Mao wanted to crush rivals like Liu Shaoqi",
-   "effect": "He launched the Cultural Revolution"
+   "effect": "He launched the Cultural Revolution",
+   "wrong": [
+    "He launched the Great Leap Forward",
+    "He proclaimed the People's Republic",
+    "He rejected Western family planning ideas"
+   ]
   },
   {
    "cause": "The Viet Minh gave land and famine aid",
-   "effect": "Villagers backed the fight against France"
+   "effect": "Villagers backed the fight against France",
+   "wrong": [
+    "The French reoccupied Saigon with British help",
+    "Diem held rigged elections in the south",
+    "Minh Mang persecuted Vietnam's Catholics"
+   ]
   },
   {
    "cause": "The Viet Minh took Dien Bien Phu",
-   "effect": "France left and Geneva split Vietnam in two"
+   "effect": "France left and Geneva split Vietnam in two",
+   "wrong": [
+    "Ho Chi Minh proclaimed Vietnam's independence",
+    "The VNQDD was crushed by French repression",
+    "Gia Long made Hue the imperial capital"
+   ]
   }
  ],
  "cutscenes": {

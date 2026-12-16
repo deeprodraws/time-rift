@@ -16,91 +16,143 @@
  "vocab": [
   {
    "term": "Tsar",
-   "definition": "Russian title meaning caesar, taken by Ivan III"
+   "definition": "Russian title meaning caesar, taken by Ivan III",
+   "kind": "title"
   },
   {
    "term": "Third Rome",
-   "definition": "Idea of Russia as heir to Rome and Byzantium"
+   "definition": "Idea of Russia as heir to Rome and the Byzantine Empire",
+   "kind": "idea"
   },
   {
    "term": "Ivan III",
-   "definition": "Ivan the Great, who freed much of Russia from the Tatars"
+   "definition": "Ivan the Great, who freed much of Russia from the Tatars",
+   "kind": "person"
   },
   {
    "term": "Ivan IV",
-   "definition": "Ivan the Terrible, who killed or exiled many boyars"
+   "definition": "Ivan the Terrible, who killed or exiled many boyars",
+   "kind": "person"
   },
   {
    "term": "Boyars",
-   "definition": "The great nobles of Russia"
+   "definition": "Great noble landlords of Russia who clashed with the tsars",
+   "kind": "group"
   },
   {
    "term": "Cossacks",
-   "definition": "Peasant-adventurers who farmed and fought on horseback"
+   "definition": "Peasant-adventurers who farmed and fought on horseback",
+   "kind": "group"
   },
   {
    "term": "Khan of the North",
-   "definition": "Title the tsar used to impress Central Asian peoples"
+   "definition": "Title the tsar used to impress Central Asian peoples",
+   "kind": "title"
   },
   {
    "term": "Time of Troubles",
-   "definition": "Years of noble rivalry and Swedish and Polish attacks"
+   "definition": "Years of noble rivalry and Swedish and Polish attacks",
+   "kind": "event"
   },
   {
    "term": "Romanov dynasty",
-   "definition": "Family chosen to rule in 1613, which ruled until 1917"
+   "definition": "Family a boyar assembly picked to rule after the Time of Troubles",
+   "kind": "group"
   },
   {
    "term": "Old Believers",
-   "definition": "Church conservatives exiled for refusing the reforms of Alexis"
+   "definition": "Church conservatives exiled for refusing the reforms of Alexis",
+   "kind": "group"
   },
   {
    "term": "Stepan Razin",
-   "definition": "Leader of the great serf revolt of 1670"
+   "definition": "Leader of a great serf revolt against landlord control",
+   "kind": "person"
   },
   {
    "term": "Peter the Great",
-   "definition": "Tsar from 1689 to 1725 who brought in Western ways"
+   "definition": "Tsar who brought in Western ways and moved the capital to the Baltic",
+   "kind": "person"
   },
   {
    "term": "St. Petersburg",
-   "definition": "Peter's new capital on the Baltic, his window on the West"
+   "definition": "New capital on the Baltic Sea, Russia's window on the West",
+   "kind": "place"
   },
   {
    "term": "Westernization",
-   "definition": "Copying Western ways, as Peter did for the upper class"
+   "definition": "Peter's policy of copying selected ways of the West for the elite",
+   "kind": "idea"
   },
   {
    "term": "Catherine the Great",
-   "definition": "Empress from 1762 to 1796 who gave nobles more power over serfs"
+   "definition": "Empress who gave nobles more power over serfs and claimed Alaska",
+   "kind": "person"
   },
   {
    "term": "Pugachev",
-   "definition": "Cossack chief who claimed to be tsar and led a revolt in the 1770s"
+   "definition": "Cossack chief who claimed to be the rightful tsar",
+   "kind": "person"
   },
   {
    "term": "Serfs",
-   "definition": "Peasants bound to the land, taxed, policed and even sold"
+   "definition": "Peasants bound to the land, taxed, policed and even sold",
+   "kind": "group"
   },
   {
    "term": "Instruction of 1767",
-   "definition": "Catherine's document that called Russia a European State"
+   "definition": "Catherine's document that called Russia a European State",
+   "kind": "work"
   },
   {
    "term": "Radishchev",
-   "definition": "Noble who urged an end to serfdom and was harassed by police"
+   "definition": "Noble who urged an end to serfdom and was harassed by police",
+   "kind": "person"
   },
   {
    "term": "Partitions of Poland",
-   "definition": "Division of Poland by Russia, Prussia and Austria"
+   "definition": "Splitting up of a weak neighbor by Russia, Prussia and Austria",
+   "kind": "event"
   },
   {
    "term": "Secret police",
-   "definition": "Peter's force to stop dissent and watch the officials"
+   "definition": "Peter's force to stop dissent and watch the officials",
+   "kind": "group"
   },
   {
    "term": "Onion domes",
-   "definition": "Ornate church domes from Italian and Russian styles mixed"
+   "definition": "Ornate church tops that mixed Italian and Russian building styles",
+   "kind": "work"
+  },
+  {
+   "term": "Moscow",
+   "definition": "Duchy that led the fight for freedom from Mongol rule",
+   "kind": "place"
+  },
+  {
+   "term": "Siberia",
+   "definition": "Vast eastern land where Old Believers were exiled and pioneers spread",
+   "kind": "place"
+  },
+  {
+   "term": "Alaska",
+   "definition": "Land across the sea that Russia claimed to expand the fur trade",
+   "kind": "place"
+  },
+  {
+   "term": "Pugachev rebellion",
+   "definition": "Uprising that promised an end to serfdom, taxes and conscription",
+   "kind": "event"
+  },
+  {
+   "term": "Razin's revolt",
+   "definition": "Serf uprising that declared freedom from landlord control",
+   "kind": "event"
+  },
+  {
+   "term": "Tsarist autocracy",
+   "definition": "Rule by a tsar with unlimited power, free of the boyars' claims",
+   "kind": "idea"
   }
  ],
  "timeline": [
@@ -218,55 +270,120 @@
  "causeEffect": [
   {
    "cause": "Moscow's princes collected taxes for the Mongols",
-   "effect": "Moscow gained experience and moved toward independence"
+   "effect": "Moscow gained experience and later independence",
+   "wrong": [
+    "Many landlords adopted Mongol styles of dress",
+    "Literacy fell among the Russian priesthood",
+    "Russia became a more purely farming economy"
+   ]
   },
   {
    "cause": "Ivan III married into the Byzantine royal family",
-   "effect": "He claimed to rule all Orthodox churches, the third Rome"
+   "effect": "Ivan III claimed to head all Orthodox churches",
+   "wrong": [
+    "Ivan III organized a strong new army",
+    "Ivan III sent diplomatic missions to the West",
+    "Moscow was freed from paying the Mongols"
+   ]
   },
   {
    "cause": "Russia had vast plains and few natural barriers",
-   "effect": "The early tsars pushed south and east to expand"
+   "effect": "The early tsars pushed south and east to expand",
+   "wrong": [
+    "Italian architects designed the Kremlin palace",
+    "British merchants traded for Russian furs",
+    "Serfs were tied more tightly to the land"
+   ]
   },
   {
    "cause": "Landlords pressed their peasants harder",
-   "effect": "Many peasants fled to the border regions"
+   "effect": "Many peasants fled to the border regions",
+   "wrong": [
+    "Old Believers were exiled to Siberia",
+    "British merchants set up posts in Moscow",
+    "Central Asians swore loyalty to the tsar on the Qur'an"
+   ]
   },
   {
    "cause": "Ivan IV suspected the boyars of plotting",
-   "effect": "He killed or exiled many of them"
+   "effect": "Ivan IV killed or exiled many boyars",
+   "wrong": [
+    "Ivan IV killed his own son and heir",
+    "British merchants began trading with Russia",
+    "Cossacks conquered the Caspian Sea area"
+   ]
   },
   {
-   "cause": "Nobles fought for power and Sweden and Poland attacked",
-   "effect": "Russia went through the Time of Troubles"
+   "cause": "Ivan IV died without an heir",
+   "effect": "Nobles fought over power in the Time of Troubles",
+   "wrong": [
+    "Alexis abolished the assemblies of nobles",
+    "A war with Poland won part of Ukraine",
+    "Peter the Great moved the capital to the Baltic"
+   ]
   },
   {
    "cause": "Alexis reformed the Church",
-   "effect": "The Old Believers were exiled to Siberia"
+   "effect": "The Old Believers were exiled to Siberia",
+   "wrong": [
+    "Stepan Razin led a great serf revolt",
+    "New laws bound peasants to the land",
+    "Alexis abolished the assemblies of nobles"
+   ]
   },
   {
    "cause": "Peter wanted to change Russia's elite",
-   "effect": "Nobles had to shave their beards and wear Western clothes"
+   "effect": "Nobles had to shave their beards and wear Western clothes",
+   "wrong": [
+    "Peter created the first Russian navy with Western help",
+    "Peter set up a secret police to watch officials",
+    "Peter built up state-run iron and munitions works"
+   ]
   },
   {
    "cause": "Peter won land on the Baltic from Sweden",
-   "effect": "He moved the capital to St. Petersburg"
+   "effect": "Peter moved the capital from Moscow to the Baltic",
+   "wrong": [
+    "Peter attacked the Ottoman Empire without great wins",
+    "Peter worked as a ship's carpenter in Holland",
+    "Peter eliminated the old noble councils"
+   ]
   },
   {
-   "cause": "The French Revolution broke out in 1789",
-   "effect": "Catherine shut out seditious Western writing"
+   "cause": "The French Revolution broke out",
+   "effect": "Catherine shut out seditious Western writing",
+   "wrong": [
+    "Catherine won the Crimea from the Ottomans",
+    "Catherine urged nobles to tour the West",
+    "Catherine claimed Alaska for Russia"
+   ]
   },
   {
    "cause": "The growing fur trade",
-   "effect": "Russia pushed across the sea to claim Alaska"
+   "effect": "Russia pushed across the sea to claim Alaska",
+   "wrong": [
+    "Russia won the Crimea on the Black Sea",
+    "Russia's population doubled to 36 million",
+    "Western merchants bought grain grown by serfs"
+   ]
   },
   {
    "cause": "Polish nobles could veto any law",
-   "effect": "A weak Poland was divided by its neighbors"
+   "effect": "A weak Poland was divided by its neighbors",
+   "wrong": [
+    "Russia pushed its border to the Black Sea",
+    "Russian troops helped push back Napoleon's armies",
+    "Russia's boundaries met those of the Ottomans"
+   ]
   },
   {
    "cause": "Catherine gave nobles new powers over serfs",
-   "effect": "Serfdom grew harsher in the eighteenth century"
+   "effect": "Serf life grew harsher and closer to slavery",
+   "wrong": [
+    "Catherine set up commissions to discuss new laws",
+    "Catherine encouraged the arts and upper-class schooling",
+    "Catherine sponsored a few model villages"
+   ]
   }
  ],
  "cutscenes": {

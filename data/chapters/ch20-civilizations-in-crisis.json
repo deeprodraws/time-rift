@@ -16,135 +16,188 @@
  "vocab": [
   {
    "term": "Ayan",
-   "definition": "Wealthy landowners who helped cheat the sultan of his taxes"
+   "definition": "Wealthy landowners who helped cheat the sultan of his taxes",
+   "kind": "group"
   },
   {
    "term": "Janissaries",
-   "definition": "Old Ottoman military corps, destroyed by Mahmud II in 1826"
+   "definition": "Old Ottoman military corps that a reforming sultan destroyed",
+   "kind": "group"
   },
   {
    "term": "Selim III",
-   "definition": "Reforming sultan overthrown when the Janissaries rose in 1807"
+   "definition": "Reforming sultan overthrown when the old military corps rose",
+   "kind": "person"
   },
   {
    "term": "Mahmud II",
-   "definition": "Sultan who built a secret army and reformed on Western lines"
+   "definition": "Sultan who built a secret army and reformed on Western lines",
+   "kind": "person"
   },
   {
    "term": "Ulama",
-   "definition": "Religious experts who wanted a return to the Islamic past"
+   "definition": "Religious experts who wanted a return to the Islamic past",
+   "kind": "group"
   },
   {
    "term": "Tanzimat reforms",
-   "definition": "Ottoman reforms of 1839 to 1876: schools, post, railways, new laws"
+   "definition": "Ottoman changes that brought new schools, railways and laws",
+   "kind": "idea"
   },
   {
    "term": "Abdul Hamid",
-   "definition": "Sultan who cancelled the constitution and ruled as a despot"
+   "definition": "Sultan who cancelled the constitution and ruled as a despot",
+   "kind": "person"
   },
   {
    "term": "Young Turks",
-   "definition": "Society for Union and Progress, which took power in the 1908 coup"
+   "definition": "Society for Union and Progress, which took power in a coup",
+   "kind": "group"
   },
   {
    "term": "Mamluks",
-   "definition": "Egypt's rulers, whose cavalry Napoleon crushed in 1798"
+   "definition": "Egypt's rulers, whose cavalry Napoleon crushed",
+   "kind": "group"
   },
   {
    "term": "Murad",
-   "definition": "Mamluk leader who mocked Napoleon and was badly beaten"
+   "definition": "Mamluk leader who mocked Napoleon and was badly beaten",
+   "kind": "person"
   },
   {
    "term": "Muhammad Ali",
-   "definition": "Albanian officer who ruled Egypt and built a Western-style army"
+   "definition": "Albanian officer who ruled Egypt and built a Western-style army",
+   "kind": "person"
   },
   {
    "term": "Khedives",
-   "definition": "Muhammad Ali's heirs, the formal rulers of Egypt after 1867"
+   "definition": "Title of Muhammad Ali's heirs, the formal rulers of Egypt",
+   "kind": "title"
   },
   {
    "term": "Suez Canal",
-   "definition": "Waterway of 1869 joining the Mediterranean and Red seas"
+   "definition": "Waterway joining the Mediterranean and Red seas",
+   "kind": "place"
   },
   {
    "term": "Al-Azhar",
-   "definition": "Cairo's ancient Muslim university, a meeting place of thinkers"
+   "definition": "Cairo's ancient Muslim university, a meeting place of thinkers",
+   "kind": "place"
   },
   {
    "term": "Jamal al-Din al-Afghani",
-   "definition": "Thinker who urged Muslims to borrow Western science"
+   "definition": "Thinker who urged Muslims to borrow Western science",
+   "kind": "person"
   },
   {
    "term": "Muhammad Abduh",
-   "definition": "Disciple of al-Afghani who taught reform at al-Azhar"
+   "definition": "Disciple of al-Afghani who taught reform at al-Azhar",
+   "kind": "person"
   },
   {
    "term": "Ahmad Arabi",
-   "definition": "Egyptian officer whose 1882 revolt brought in the British"
+   "definition": "Egyptian officer whose revolt brought in the British",
+   "kind": "person"
   },
   {
    "term": "Khartoum",
-   "definition": "River town that was the center of Egyptian rule in the Sudan"
+   "definition": "River town that was the center of Egyptian rule in the Sudan",
+   "kind": "place"
   },
   {
    "term": "Mahdi",
-   "definition": "The promised deliverer, a title taken by Muhammad Ahmad"
+   "definition": "The promised deliverer, a title taken by Muhammad Ahmad",
+   "kind": "title"
   },
   {
    "term": "Muhammad Ahmad",
-   "definition": "Sufi leader in the Sudan who proclaimed a jihad as the Mahdi"
+   "definition": "Sufi leader in the Sudan who proclaimed a jihad as the Mahdi",
+   "kind": "person"
   },
   {
    "term": "Khalifa Abdallahi",
-   "definition": "The Mahdi's successor, beaten by Kitchener in 1898"
+   "definition": "The Mahdi's successor, beaten by Kitchener at Omdurman",
+   "kind": "person"
   },
   {
    "term": "Kangxi",
-   "definition": "Qing emperor who was a Confucian scholar in his own right"
+   "definition": "Qing emperor who was a Confucian scholar in his own right",
+   "kind": "person"
   },
   {
    "term": "Compradors",
-   "definition": "Rich merchants who ran south China's trade in and out"
+   "definition": "Rich merchants who ran south China's trade in and out",
+   "kind": "group"
   },
   {
    "term": "Opium War",
-   "definition": "War from 1839 that Britain fought to protect its opium trade"
+   "definition": "War Britain fought to protect its drug trade with China",
+   "kind": "event"
   },
   {
    "term": "Lin Zexu",
-   "definition": "Official who blockaded Canton and destroyed the opium"
+   "definition": "Official who blockaded Canton and destroyed the opium",
+   "kind": "person"
   },
   {
    "term": "Taiping Rebellion",
-   "definition": "Great revolt of the 1850s against the Qing and the Confucian order"
+   "definition": "Great revolt against the Qing and the Confucian order",
+   "kind": "event"
   },
   {
    "term": "Hong Xiuquan",
-   "definition": "Failed exam candidate and prophet who led the Taipings"
+   "definition": "Failed exam candidate and prophet who led the Taipings",
+   "kind": "person"
   },
   {
    "term": "Zeng Guofan",
-   "definition": "Scholar-gentry official who raised armies against the Taipings"
+   "definition": "Scholar-gentry official who raised armies against the Taipings",
+   "kind": "person"
   },
   {
    "term": "Self-strengthening",
-   "definition": "Movement of provincial leaders in China to counter the West"
+   "definition": "Movement of provincial leaders in China to counter the West",
+   "kind": "idea"
   },
   {
    "term": "Cixi",
-   "definition": "Dowager empress who crushed the reforms of 1898"
+   "definition": "Ultraconservative dowager empress who crushed reform",
+   "kind": "person"
   },
   {
    "term": "Boxer Rebellion",
-   "definition": "Rising from 1898 to expel foreigners, ended by foreign armies"
+   "definition": "Rising to drive out foreigners, put down by foreign armies",
+   "kind": "event"
   },
   {
    "term": "Sun Yat-sen",
-   "definition": "Voice of the revolutionaries who wanted a Western-style nation"
+   "definition": "Voice of the revolutionaries who wanted a Western-style nation",
+   "kind": "person"
   },
   {
    "term": "Puyi",
-   "definition": "The child who was China's final emperor, deposed in 1912"
+   "definition": "The child who was China's final emperor",
+   "kind": "person"
+  },
+  {
+   "term": "Canton",
+   "definition": "Great port city where foreign traders flocked to buy tea and silk",
+   "kind": "place"
+  },
+  {
+   "term": "Hong Kong",
+   "definition": "Island made a new center of British trade after the first war",
+   "kind": "place"
+  },
+  {
+   "term": "Revolution of 1911",
+   "definition": "Uprising that finally toppled the Qing dynasty in China",
+   "kind": "event"
+  },
+  {
+   "term": "Jihad",
+   "definition": "Holy war Muslim scholars called for to drive out the infidels",
+   "kind": "idea"
   }
  ],
  "timeline": [
@@ -294,71 +347,156 @@
  "causeEffect": [
   {
    "cause": "Weak sultans let ministers and Janissaries fight for power",
-   "effect": "Ottoman control over its people and its taxes grew weaker"
+   "effect": "Ottoman control over its people and its taxes grew weaker",
+   "wrong": [
+    "Mahmud II exchanged ambassadors with European powers",
+    "Universities were reorganized on Western lines",
+    "Legal reforms improved the status of religious minorities"
+   ]
   },
   {
    "cause": "Selim III's new army threatened the Janissaries",
-   "effect": "They revolted in 1807 and toppled him"
+   "effect": "The Janissaries rose up and toppled the sultan",
+   "wrong": [
+    "Mahmud II brought in European military advisors",
+    "The first printing press reached the empire",
+    "The Greeks won back their independence"
+   ]
   },
   {
    "cause": "Mahmud II secretly built a professional army",
-   "effect": "He was able to crush the Janissary mutiny of 1826"
+   "effect": "The new troops slaughtered the Janissaries",
+   "wrong": [
+    "Selim III lost his throne to angry factions",
+    "A major uprising in Serbia was put down",
+    "Russia seized Ottoman lands in the Crimea"
+   ]
   },
   {
-   "cause": "An 1838 treaty with Britain removed import taxes",
-   "effect": "Ottoman artisans lost their shield against Western goods"
+   "cause": "A treaty with Britain removed Ottoman import taxes",
+   "effect": "Ottoman crafts lost protection from Western goods",
+   "wrong": [
+    "Railways and newspapers spread through the empire",
+    "Women won few gains from the Tanzimat reforms",
+    "German military advisors trained the Ottoman army"
+   ]
   },
   {
    "cause": "Britain feared Russia would control Istanbul",
-   "effect": "The British propped up the Ottoman Empire again and again"
+   "effect": "Britain often propped up the Ottoman Empire",
+   "wrong": [
+    "Russia seized Ottoman lands in the Caucasus",
+    "A rail line came to link Berlin and Baghdad",
+    "Serbia finally gained its freedom from the empire"
+   ]
   },
   {
-   "cause": "Abdul Hamid cancelled the constitution of 1876",
-   "effect": "Exiles formed the Young Turks to bring it back"
+   "cause": "Abdul Hamid cancelled the Ottoman constitution",
+   "effect": "Exiles formed the Young Turks to bring it back",
+   "wrong": [
+    "German advisors trained the Ottoman army",
+    "Western-style schools kept growing in the empire",
+    "The Janissaries were slaughtered in Istanbul"
+   ]
   },
   {
    "cause": "French guns crushed the Mamluks at the Pyramids",
-   "effect": "Muslims saw how far they had fallen behind Europe in war"
+   "effect": "Muslims saw how far they had fallen behind Europe in war",
+   "wrong": [
+    "The British sank most of the French fleet at Aboukir",
+    "France began a campaign to conquer Algeria",
+    "Egypt's peasants were made to grow more cotton"
+   ]
   },
   {
    "cause": "Egypt grew cotton in place of food crops",
-   "effect": "It came to depend on one export and its price in Europe"
+   "effect": "Egypt came to depend on one export and its price in Europe",
+   "wrong": [
+    "Egypt's elite schools taught mainly in the French language",
+    "Muhammad Ali hired French officers to train his troops",
+    "Egypt's textile factory plans were blocked by Europe"
+   ]
   },
   {
    "cause": "The khedives could not repay European bankers",
-   "effect": "Britain and France gained a growing stake in Egypt"
+   "effect": "Britain and France gained a growing stake in Egypt",
+   "wrong": [
+    "The Suez Canal made Egypt a key strategic site",
+    "Mahdist armies attacked neighbors on all sides",
+    "Egypt's peasants went hungry as landlords grew fat"
+   ]
   },
   {
    "cause": "The khedive dismissed Egyptian officers to save money",
-   "effect": "Ahmad Arabi led a revolt in the summer of 1882"
+   "effect": "Ahmad Arabi led an officers' revolt against the regime",
+   "wrong": [
+    "Egypt tried to stamp out the Sudan's slave trade",
+    "Khedival revenue went to the palace's idle elite",
+    "Muslim thinkers met at al-Azhar to debate renewal"
+   ]
   },
   {
    "cause": "Egypt ruled the Sudan with corruption and heavy taxes",
-   "effect": "Many Sudanese rallied to the Mahdi and his jihad"
+   "effect": "Many Sudanese rallied to the Mahdi and his jihad",
+   "wrong": [
+    "Egypt tried to stamp out the Sudan's slave trade",
+    "British consuls ruled Egypt through puppet khedives",
+    "France began a campaign to conquer Algeria"
+   ]
   },
   {
    "cause": "Kitchener's army had machine guns and artillery",
-   "effect": "The Mahdist cavalry was slaughtered at Omdurman"
+   "effect": "The Mahdist cavalry was slaughtered at Omdurman",
+   "wrong": [
+    "The Mahdist state banned smoking, dancing and drink",
+    "Mahdist armies threatened neighbors on all sides",
+    "The British crushed Arabi's revolt in Egypt"
+   ]
   },
   {
    "cause": "The British sold more and more opium in China",
-   "effect": "China's silver began to flow out of the country"
+   "effect": "China's silver began to flow out of the country",
+   "wrong": [
+    "The exam system filled with cheating and bribes",
+    "Banditry spread in many districts",
+    "Corn and potatoes set off a population explosion"
+   ]
   },
   {
    "cause": "Lin Zexu seized and destroyed the opium",
-   "effect": "Britain went to war with China in late 1839"
+   "effect": "Britain went to war with China over the losses",
+   "wrong": [
+    "Earlier crackdowns pushed dealers to nearby islands",
+    "Exam cheating let rich families' sons into office",
+    "The Yellow River broke through its neglected dikes"
+   ]
   },
   {
    "cause": "The Taipings attacked the scholar-gentry",
-   "effect": "The gentry rallied to the Qing and raised armies"
+   "effect": "The gentry rallied to the Qing and raised armies",
+   "wrong": [
+    "Hakka women served in Taiping army regiments",
+    "Taiping leaders quarreled and plotted among themselves",
+    "The Taipings banned the smoking of opium"
+   ]
   },
   {
    "cause": "Funds for the Yellow River dikes were diverted",
-   "effect": "Floods wiped out farms and left millions with nothing"
+   "effect": "Floods wiped out farms and left millions with nothing",
+   "wrong": [
+    "The exam system filled with cheating and bribes",
+    "Cixi rechanneled warship funds into a marble boat",
+    "Europeans oversaw China's foreign trade and customs"
+   ]
   },
   {
-   "cause": "Cixi and her faction crushed the reforms of 1898",
-   "effect": "Real change was blocked in the last years of the Qing"
+   "cause": "Cixi and her faction crushed the reform drive",
+   "effect": "Real change was blocked in the last years of the Qing",
+   "wrong": [
+    "China suffered a shocking loss in a war with Japan",
+    "Civil service exams were given for the last time",
+    "Provincial leaders built railways and modern armies"
+   ]
   }
  ],
  "cutscenes": {

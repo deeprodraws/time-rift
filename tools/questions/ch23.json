@@ -1,0 +1,252 @@
+{
+ "file": "ch23-between-the-wars.json",
+ "vocab": {
+  "Cubism": {
+   "kind": "idea",
+   "definition": "Art style led by Picasso, built from geometric shapes"
+  },
+  "Assembly line": {
+   "kind": "idea",
+   "definition": "Ford's method of moving work past workers on conveyor belts"
+  },
+  "Isolationism": {
+   "kind": "idea",
+   "definition": "U.S. policy of refusing foreign alliances after the war"
+  },
+  "Red Scare": {
+   "kind": "event",
+   "definition": "Fear of communists that swept the United States after the war"
+  },
+  "Commonwealth": {
+   "kind": "group",
+   "definition": "Britain and its self-governing dominions as equal partners"
+  },
+  "Zaibatsu": {
+   "kind": "group",
+   "definition": "Huge Japanese industrial combines linked to the state"
+  },
+  "Porfirio Díaz": {
+   "kind": "person",
+   "definition": "Aged Mexican dictator who ruled with an iron fist for decades"
+  },
+  "Francisco Madero": {
+   "kind": "person",
+   "definition": "Mexican reformer who called for revolt against Díaz"
+  },
+  "Emiliano Zapata": {
+   "kind": "person",
+   "definition": "Peasant leader in Morelos who fought for Land and Liberty"
+  },
+  "Pancho Villa": {
+   "kind": "person",
+   "definition": "Former bandit who led rebels in northern Mexico"
+  },
+  "Soldaderas": {
+   "kind": "group",
+   "definition": "Women who traveled with Mexico's armies and sometimes fought"
+  },
+  "Constitution of 1917": {
+   "kind": "work",
+   "definition": "Mexican charter promising land reform and workers' rights"
+  },
+  "Ejido": {
+   "kind": "idea",
+   "definition": "Mexican system of farmland held in common by a village"
+  },
+  "Muralism": {
+   "kind": "idea",
+   "definition": "Mexican art of huge paintings on public walls"
+  },
+  "Soviet": {
+   "kind": "group",
+   "definition": "Council of workers or soldiers in revolutionary Russia"
+  },
+  "Bolsheviks": {
+   "kind": "group",
+   "definition": "Lenin's radical party that seized power from the liberals"
+  },
+  "New Economic Policy": {
+   "kind": "idea",
+   "definition": "Lenin's plan allowing small business and peasant farms"
+  },
+  "Comintern": {
+   "kind": "group",
+   "definition": "Body that spread communist ideas to other countries"
+  },
+  "May Fourth movement": {
+   "kind": "event",
+   "definition": "Chinese protests against Japan's gains at Versailles"
+  },
+  "Guomindang": {
+   "kind": "group",
+   "definition": "Chinese Nationalist Party founded by Sun Yat-sen"
+  },
+  "Chiang Kai-shek": {
+   "kind": "person",
+   "definition": "Military officer who ran Whampoa and took over the Nationalists"
+  },
+  "Long March": {
+   "kind": "event",
+   "definition": "Trek of Mao's communists to China's remote northwest"
+  },
+  "Great Depression": {
+   "kind": "event",
+   "definition": "Worldwide economic collapse set off by the stock crash"
+  },
+  "New Deal": {
+   "kind": "idea",
+   "definition": "Roosevelt's program of jobs, benefits and Social Security"
+  },
+  "Fascism": {
+   "kind": "idea",
+   "definition": "Movement for a strong state ruled by one powerful leader"
+  },
+  "Gestapo": {
+   "kind": "group",
+   "definition": "Hitler's secret police that arrested masses of opponents"
+  },
+  "Totalitarian state": {
+   "kind": "idea",
+   "definition": "Government that controls almost every part of life"
+  },
+  "Falange": {
+   "kind": "group",
+   "definition": "Fascist party that backed Franco in Spain"
+  },
+  "Estado Novo": {
+   "kind": "idea",
+   "definition": "Vargas's New State in Brazil, based on Mussolini's ideas"
+  },
+  "Descamisados": {
+   "kind": "group",
+   "definition": "The poor of Argentina, who saw hope in Perón and Evita"
+  },
+  "Collectivization": {
+   "kind": "idea",
+   "definition": "Forcing Soviet peasants onto large state-run farms"
+  },
+  "Five-year plans": {
+   "kind": "idea",
+   "definition": "Stalin's state schedules for building heavy industry fast"
+  }
+ },
+ "add": [
+  {
+   "term": "Twenty-One Demands",
+   "definition": "Japanese list that would have made China a protectorate",
+   "kind": "work"
+  },
+  {
+   "term": "Smoot-Hawley tariff",
+   "definition": "U.S. law that raised taxes on imports early in the slump",
+   "kind": "work"
+  },
+  {
+   "term": "Statute of Westminster",
+   "definition": "Act giving full self-rule to Canada, Australia and others",
+   "kind": "work"
+  }
+ ],
+ "causes": [
+  {
+   "cause": "Díaz sold mines and railroads to foreign companies",
+   "effect": "Reformers and peasants rose up and drove him out",
+   "wrong": [
+    "The Cristeros fought against secular schools",
+    "U.S. troops briefly seized Veracruz",
+    "Obregón beat Villa's cavalry in bloody battles"
+   ]
+  },
+  {
+   "cause": "Sugar estates took village lands in Morelos",
+   "effect": "Zapata led a fight for Land and Liberty",
+   "wrong": [
+    "Villa led small farmers and cowboys in the north",
+    "A military coup removed Madero from power",
+    "Madero was jailed and Díaz was put back in power"
+   ]
+  },
+  {
+   "cause": "The provisional government kept Russia in the war",
+   "effect": "The Bolsheviks gained support and seized power",
+   "wrong": [
+    "Workers' councils arrested the tsar's ministers",
+    "The tsar gave up the throne when his soldiers failed",
+    "Strikes and food riots broke out in St. Petersburg"
+   ]
+  },
+  {
+   "cause": "Civil war left Russia's economy in ruins",
+   "effect": "Lenin's NEP allowed small business and peasant farms",
+   "wrong": [
+    "Stalin set out to build socialism in one country",
+    "A new constitution set up a union of republics",
+    "Lenin shut down parliament for a Congress of Soviets"
+   ]
+  },
+  {
+   "cause": "Versailles gave Germany's Chinese lands to Japan",
+   "effect": "Students marched and boycotted Japanese goods",
+   "wrong": [
+    "Yuan Shikai was forced to resign as president",
+    "Sun Yat-sen gave the presidency to Yuan Shikai",
+    "Japan presented China with the Twenty-One Demands"
+   ]
+  },
+  {
+   "cause": "Stock prices were pushed far too high",
+   "effect": "The New York market crashed as investors lost faith",
+   "wrong": [
+    "Farmers faced low prices from overproduction",
+    "Japan's silk exports were hurt by artificial fibers",
+    "Coal, iron and textile jobs began to decline"
+   ]
+  },
+  {
+   "cause": "Banks had invested heavily in stocks",
+   "effect": "Many banks failed and took people's savings with them",
+   "wrong": [
+    "Nations raised tariffs to keep out foreign goods",
+    "Farmers borrowed heavily to buy new equipment",
+    "Prices fell for coffee, sugar and rubber"
+   ]
+  },
+  {
+   "cause": "Nations raised tariffs to protect their industries",
+   "effect": "Trade shrank and the Depression got worse",
+   "wrong": [
+    "The New Deal created Social Security",
+    "Scandinavian states spent more on social insurance",
+    "France's Popular Front won the election"
+   ]
+  },
+  {
+   "cause": "The Depression hit Germany hard",
+   "effect": "The Nazis won the largest share of the vote",
+   "wrong": [
+    "Germany paid heavy war reparations",
+    "Germany suffered runaway inflation",
+    "Germany's new republic made some positive strides"
+   ]
+  },
+  {
+   "cause": "The League of Nations did nothing about Ethiopia",
+   "effect": "Italy won its new colony",
+   "wrong": [
+    "Franco's forces won in Spain",
+    "Japan conquered Manchuria",
+    "Fascists took power in Italy"
+   ]
+  },
+  {
+   "cause": "Chiang Kai-shek attacked the communists' base",
+   "effect": "Mao led the Long March to the northwest",
+   "wrong": [
+    "Sun Yat-sen allied with the communists",
+    "The Communist Party of China was founded",
+    "Japan's army seized Manchuria"
+   ]
+  }
+ ],
+ "addCauses": []
+}

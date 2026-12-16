@@ -16,139 +16,198 @@
  "vocab": [
   {
    "term": "Creoles",
-   "definition": "Whites born in the American colonies"
+   "definition": "Whites born in the American colonies",
+   "kind": "group"
   },
   {
    "term": "Toussaint L'Ouverture",
-   "definition": "Led the slave rebellion on St. Domingue that created Haiti"
+   "definition": "Led the slave rebellion on St. Domingue that created Haiti",
+   "kind": "person"
   },
   {
    "term": "Father Miguel de Hidalgo",
-   "definition": "Mexican priest who began a revolt of Indians and mestizos in 1810"
+   "definition": "Mexican priest who began a revolt of Indians and mestizos",
+   "kind": "person"
   },
   {
    "term": "Agustin de Iturbide",
-   "definition": "Creole officer who joined the rebels, then became emperor of Mexico"
+   "definition": "Creole officer who joined the rebels, then became emperor of Mexico",
+   "kind": "person"
   },
   {
    "term": "Simon Bolivar",
-   "definition": "Creole officer who won independence in northern South America"
+   "definition": "Creole officer who won independence in northern South America",
+   "kind": "person"
   },
   {
    "term": "Gran Colombia",
-   "definition": "State made by Bolivar's victories, which broke apart in 1830"
+   "definition": "State made by Bolivar's victories that later broke apart",
+   "kind": "place"
   },
   {
    "term": "Jose de San Martin",
-   "definition": "Leader in the south who crossed the Andes to help free Chile"
+   "definition": "Leader in the south who crossed the Andes to help free Chile",
+   "kind": "person"
   },
   {
    "term": "Joao VI",
-   "definition": "Portuguese king who ruled his empire from Rio de Janeiro until 1820"
+   "definition": "Portuguese king who ruled his empire from Rio de Janeiro",
+   "kind": "person"
   },
   {
    "term": "Pedro I",
-   "definition": "Declared Brazil independent in 1822 and became its emperor"
+   "definition": "Prince who declared Brazil independent and became its emperor",
+   "kind": "person"
   },
   {
    "term": "Andres Santa Cruz",
-   "definition": "Mestizo general who joined Peru and Bolivia from 1829 to 1839"
+   "definition": "Mestizo general who briefly joined Peru and Bolivia in a union",
+   "kind": "person"
   },
   {
    "term": "Caudillos",
-   "definition": "Independent leaders who ruled local areas by force"
+   "definition": "Independent leaders who ruled local areas by force",
+   "kind": "group"
   },
   {
    "term": "Centralists",
-   "definition": "Politicians who wanted strong national governments"
+   "definition": "Politicians who wanted strong national governments",
+   "kind": "group"
   },
   {
    "term": "Federalists",
-   "definition": "Politicians who wanted regions to set tax and trade policy"
+   "definition": "Politicians who wanted regions to set tax and trade policy",
+   "kind": "group"
   },
   {
    "term": "Juan Manuel de Rosas",
-   "definition": "Strongman of Buenos Aires who had the loyalty of the gauchos"
+   "definition": "Strongman of Buenos Aires who had the loyalty of the gauchos",
+   "kind": "person"
   },
   {
    "term": "Santa Anna",
-   "definition": "Mexican caudillo beaten by the Texans and by the United States"
+   "definition": "Mexican caudillo beaten by the Texans and by the United States",
+   "kind": "person"
   },
   {
    "term": "Monroe Doctrine",
-   "definition": "1823 U.S. statement against new European colonies in the Americas"
+   "definition": "U.S. statement against new European colonies in the Americas",
+   "kind": "idea"
   },
   {
    "term": "Guano",
-   "definition": "Bird droppings sold as fertilizer, a major export of Peru"
+   "definition": "Bird droppings sold as fertilizer, a major export of Peru",
+   "kind": "thing"
   },
   {
    "term": "Positivism",
-   "definition": "Philosophy of observation and a scientific approach to society"
+   "definition": "Philosophy of observation and a scientific approach to society",
+   "kind": "idea"
   },
   {
    "term": "Auguste Comte",
-   "definition": "French philosopher who founded positivism"
+   "definition": "French philosopher who founded positivism",
+   "kind": "person"
   },
   {
    "term": "Manifest destiny",
-   "definition": "U.S. belief that it was meant to rule from coast to coast"
+   "definition": "U.S. belief that it was meant to rule from coast to coast",
+   "kind": "idea"
   },
   {
    "term": "Guadalupe-Hidalgo",
-   "definition": "Treaty that ended the Mexican-American War in 1848"
+   "definition": "Treaty forced on Mexico after U.S. troops took its capital",
+   "kind": "event"
   },
   {
    "term": "Mexican-American War",
-   "definition": "War of 1846 to 1848 that cost Mexico about half its territory"
+   "definition": "War after the annexation of Texas that cost the loser half its land",
+   "kind": "event"
   },
   {
    "term": "Benito Juarez",
-   "definition": "Zapotec Indian lawyer who led Mexico's liberals and became president"
+   "definition": "Zapotec Indian lawyer who led Mexico's liberals and became president",
+   "kind": "person"
   },
   {
    "term": "La Reforma",
-   "definition": "The liberal revolt in Mexico that began in 1854"
+   "definition": "The liberal revolt in Mexico that put church lands up for sale",
+   "kind": "event"
   },
   {
    "term": "Maximilian",
-   "definition": "Austrian archduke made emperor of Mexico by France, shot in 1867"
+   "definition": "Austrian archduke made emperor of Mexico by France",
+   "kind": "person"
   },
   {
    "term": "Porfirio Diaz",
-   "definition": "General who ruled Mexico most years from 1876 to 1911"
+   "definition": "General who dominated Mexico's politics for over three decades",
+   "kind": "person"
   },
   {
    "term": "Argentine Republic",
-   "definition": "Nation formed in 1862 by a compromise of centralists and federalists"
+   "definition": "Nation formed by a compromise of centralists and federalists",
+   "kind": "place"
   },
   {
    "term": "Domingo F. Sarmiento",
-   "definition": "Argentine president and reformer who wrote Facundo"
+   "definition": "Argentine president and reformer who wrote Facundo",
+   "kind": "person"
   },
   {
    "term": "Fazendas",
-   "definition": "Coffee estates that spread into the interior of Brazil"
+   "definition": "Coffee estates that spread into the interior of Brazil",
+   "kind": "place"
   },
   {
    "term": "Cientificos",
-   "definition": "Porfirio Diaz's advisors, who were shaped by positivist ideas"
+   "definition": "Porfirio Diaz's advisors, who were shaped by positivist ideas",
+   "kind": "group"
   },
   {
    "term": "Spanish-American War",
-   "definition": "1898 war over Cuba and Puerto Rico, won by the United States"
+   "definition": "War over Cuba and Puerto Rico, won by the United States",
+   "kind": "event"
   },
   {
    "term": "Panama Canal",
-   "definition": "Waterway joining the Atlantic and Pacific, opened in 1914"
+   "definition": "Waterway across the isthmus joining the Atlantic and Pacific",
+   "kind": "place"
   },
   {
    "term": "Gauchos",
-   "definition": "Mounted rural workers of the Argentine pampas"
+   "definition": "Mounted rural workers of the Argentine pampas",
+   "kind": "group"
   },
   {
    "term": "Golondrinas",
-   "definition": "Workers who did one harvest in Italy and a second in Argentina"
+   "definition": "Workers who did one harvest in Italy and a second in Argentina",
+   "kind": "group"
+  },
+  {
+   "term": "Henequen",
+   "definition": "Fiber grown in Mexico that was used for making rope",
+   "kind": "thing"
+  },
+  {
+   "term": "Nitrates",
+   "definition": "Mineral wealth between Chile, Peru and Bolivia that set off a war",
+   "kind": "thing"
+  },
+  {
+   "term": "Copper",
+   "definition": "Metal that Chile and Mexico sold abroad in the export boom",
+   "kind": "thing"
+  },
+  {
+   "term": "War of the Pacific",
+   "definition": "Conflict in which Chile beat Bolivia and Peru and grew by a third",
+   "kind": "event"
+  },
+  {
+   "term": "Romanticism",
+   "definition": "Style of the generation after independence that prized local customs",
+   "kind": "idea"
   }
  ],
  "timeline": [
@@ -293,68 +352,148 @@
  ],
  "causeEffect": [
   {
-   "cause": "France invaded Spain and unseated its king in 1808",
-   "effect": "Colonies faced a crisis over who the rightful ruler was"
+   "cause": "France invaded Spain and unseated its king",
+   "effect": "Colonies faced a crisis over who the rightful ruler was",
+   "wrong": [
+    "Haiti was proclaimed an independent republic",
+    "Creole elites rejected the radical French Revolution",
+    "Early independence plots in Brazil failed"
+   ]
   },
   {
    "cause": "Creoles feared a social rebellion of the poor",
-   "effect": "Hidalgo lost their support and his revolt was crushed"
+   "effect": "Hidalgo lost their support and his revolt was crushed",
+   "wrong": [
+    "Central America split into independent nations",
+    "Haiti's slaves won their freedom in a general revolt",
+    "Bolivar got aid from Haiti and promised to end slavery"
+   ]
   },
   {
    "cause": "Elites in Cuba and Puerto Rico feared a second Haiti",
-   "effect": "They were among the last of Spain's colonies to break away"
+   "effect": "Cuba and Puerto Rico stayed loyal to Spain the longest",
+   "wrong": [
+    "Brazil became a monarchy under a Portuguese prince",
+    "Peru's conservative upper class resisted independence",
+    "Paraguay kept its autonomy under a string of dictators"
+   ]
   },
   {
    "cause": "The Portuguese court fled to Rio de Janeiro",
-   "effect": "Brazil became the seat of the empire, then free without long wars"
+   "effect": "Brazil became the seat of the empire, then free without long wars",
+   "wrong": [
+    "Uruguay became a buffer between Argentina and Brazil",
+    "Chile set up a stable system with a strong president",
+    "Central America broke apart into separate independent nations"
+   ]
   },
   {
    "cause": "Regional rivalries and great distances divided the land",
-   "effect": "Gran Colombia and other unions broke into separate nations"
+   "effect": "Gran Colombia and other unions broke into separate nations",
+   "wrong": [
+    "Brazil kept its monarchy and a long-lasting constitution",
+    "Britain backed independence to gain freedom of trade",
+    "Chile set up a stable system with a strong president"
+   ]
   },
   {
    "cause": "Wars built armies loyal to their own commanders",
-   "effect": "Caudillos rose and sometimes seized national governments"
+   "effect": "Caudillos rose and sometimes seized national governments",
+   "wrong": [
+    "Liberals and conservatives fought over the church's role",
+    "Early constitutions limited the vote by property or literacy",
+    "Women were denied the vote despite fighting for independence"
+   ]
   },
   {
    "cause": "Britain's navy ruled the seas and it wanted trade",
-   "effect": "It backed independence and became the main economic power there"
+   "effect": "Britain backed independence and dominated trade",
+   "wrong": [
+    "The United States warned Europe against new colonies",
+    "Mexico lost about half its land to the United States",
+    "Brazil kept a monarchy under a Portuguese prince"
+   ]
   },
   {
    "cause": "Cheap, well-made foreign goods poured into open ports",
-   "effect": "Local industries were hurt and many workers lost their living"
+   "effect": "Local industries suffered and many workers lost jobs",
+   "wrong": [
+    "Railroads were built to link export areas to ports",
+    "Cuba's sugar economy boomed while it stayed a colony",
+    "Latin American cities grew into good internal markets"
+   ]
   },
   {
-   "cause": "Peru earned millions from guano after 1850",
-   "effect": "It could end Indian tribute and pay owners to abolish slavery"
+   "cause": "Peru earned millions selling guano",
+   "effect": "Peru ended Indian tribute and freed its slaves",
+   "wrong": [
+    "Bolivia lost its coast and became landlocked",
+    "Brazil's planters turned to immigrant workers",
+    "Argentina sent fresh beef to Europe by ship"
+   ]
   },
   {
-   "cause": "The United States annexed Texas in 1845",
-   "effect": "War followed, and Mexico lost about half its territory"
+   "cause": "The United States annexed Texas",
+   "effect": "War followed and Mexico lost half its land",
+   "wrong": [
+    "Texans revolted and declared independence",
+    "French troops landed and took Mexico City",
+    "Diaz built railroads with foreign money"
+   ]
   },
   {
    "cause": "La Reforma forced the sale of village lands",
-   "effect": "Speculators bought them and peasants ended up landless"
+   "effect": "Speculators bought them and peasants ended up landless",
+   "wrong": [
+    "The church threatened to excommunicate its backers",
+    "The Rurales police kept order in the countryside",
+    "Military and clerical privileges were cut back"
+   ]
   },
   {
    "cause": "Losing the civil war, conservatives turned to Europe",
-   "effect": "Napoleon III sent troops and put Maximilian on a throne"
+   "effect": "Napoleon III sent troops and put Maximilian on a throne",
+   "wrong": [
+    "The United States seized California and Mexico City",
+    "Speculators bought up Indian communal lands",
+    "Santa Anna was captured for a while by the Texans"
+   ]
   },
   {
    "cause": "Immigrants came to work the coffee estates",
-   "effect": "Brazil's planters depended less on slavery"
+   "effect": "Brazil's planters depended less on slavery",
+   "wrong": [
+    "The war against Paraguay became unpopular",
+    "Squabbles with the church cut clergy support",
+    "A Republican Party formed in Brazil's cities"
+   ]
   },
   {
    "cause": "The monarchy had always defended the planter class",
-   "effect": "It could not survive abolition and fell in 1889"
+   "effect": "A military coup set up a republic after abolition",
+   "wrong": [
+    "Positivism drew many army officers and thinkers",
+    "Laws freed enslaved children and the aged first",
+    "The war against Paraguay became unpopular"
+   ]
   },
   {
    "cause": "Refrigerated ships could carry fresh beef to Europe",
-   "effect": "Argentina's exports and prosperity grew fast"
+   "effect": "Argentina's exports and prosperity grew fast",
+   "wrong": [
+    "Buenos Aires was made a federal district",
+    "The tango grew out of a mix of cultures",
+    "Indians on the southern pampas were conquered"
+   ]
   },
   {
    "cause": "Colombia was slow to accept a U.S. canal plan",
-   "effect": "The United States backed independence for Panama"
+   "effect": "The United States backed independence for Panama",
+   "wrong": [
+    "The United States occupied Cuba and Puerto Rico",
+    "Harsh conditions made Cuba almost a U.S. dependency",
+    "Cuba's ten-year war won the island some autonomy"
+   ]
   }
  ],
  "cutscenes": {

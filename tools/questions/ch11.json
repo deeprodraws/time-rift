@@ -1,0 +1,400 @@
+{
+ "file": "ch11-transformation-of-the-west.json",
+ "vocab": {
+  "Renaissance": {
+   "kind": "idea",
+   "definition": "Movement begun in Italy reviving classical styles in art and writing"
+  },
+  "Humanism": {
+   "kind": "idea",
+   "definition": "Focus on people as the center of learning and art"
+  },
+  "Petrarch": {
+   "kind": "person",
+   "definition": "Italian writer who climbed Mont Ventoux and wrote of his own skill"
+  },
+  "Machiavelli": {
+   "kind": "person",
+   "definition": "Author of The Prince, a realistic guide to seizing and keeping power"
+  },
+  "Leonardo da Vinci": {
+   "kind": "person",
+   "definition": "Italian painter who showed the human body realistically"
+  },
+  "Printing press": {
+   "kind": "thing",
+   "definition": "Movable type machine that spread books and ideas fast"
+  },
+  "Indulgences": {
+   "kind": "thing",
+   "definition": "Grants of salvation that a papal agent sold for money"
+  },
+  "Martin Luther": {
+   "kind": "person",
+   "definition": "German monk whose 95 theses began the Protestant Reformation"
+  },
+  "Jean Calvin": {
+   "kind": "person",
+   "definition": "French reformer in Geneva who taught predestination"
+  },
+  "Predestination": {
+   "kind": "idea",
+   "definition": "Belief that God had already chosen who would be saved"
+  },
+  "Jesuits": {
+   "kind": "group",
+   "definition": "Catholic order that taught, preached and sent missions to Asia"
+  },
+  "Anglican church": {
+   "kind": "group",
+   "definition": "English Protestant faith set up by Henry VIII, with himself as head"
+  },
+  "Edict of Nantes": {
+   "kind": "event",
+   "definition": "French grant of tolerance to Protestants after a long civil war"
+  },
+  "Thirty Years' War": {
+   "kind": "event",
+   "definition": "War between German Protestants and the Catholic emperor, backed by Spain"
+  },
+  "Proletariat": {
+   "kind": "group",
+   "definition": "People without property, who worked for wages"
+  },
+  "Levelers": {
+   "kind": "group",
+   "definition": "English group that wanted political rights for ordinary people"
+  },
+  "Copernicus": {
+   "kind": "person",
+   "definition": "Polish monk who found that the planets move around the sun"
+  },
+  "Galileo": {
+   "kind": "person",
+   "definition": "Italian scientist with telescopes, condemned by the church"
+  },
+  "William Harvey": {
+   "kind": "person",
+   "definition": "English doctor who showed that the heart pumps blood in a circle"
+  },
+  "Isaac Newton": {
+   "kind": "person",
+   "definition": "Scientist whose Principia set out the laws of motion and gravity"
+  },
+  "Deism": {
+   "kind": "idea",
+   "definition": "Belief that God set natural laws in motion and then let them run"
+  },
+  "John Locke": {
+   "kind": "person",
+   "definition": "English thinker who said people learn by their senses and reason"
+  },
+  "Absolute monarchy": {
+   "kind": "idea",
+   "definition": "Rule by a king with near total power, as in France"
+  },
+  "Louis XIV": {
+   "kind": "person",
+   "definition": "French king who said \"I am the state\" and used Versailles"
+  },
+  "Mercantilism": {
+   "kind": "idea",
+   "definition": "Policy of building the home economy and limiting imports"
+  },
+  "Enlightenment": {
+   "kind": "idea",
+   "definition": "Movement that applied reason and science to the study of society"
+  },
+  "Denis Diderot": {
+   "kind": "person",
+   "definition": "French Enlightenment leader who edited the Encyclopedie"
+  },
+  "Adam Smith": {
+   "kind": "person",
+   "definition": "Scottish author of Wealth of Nations, against economic regulation"
+  },
+  "Domestic system": {
+   "kind": "idea",
+   "definition": "Merchants gave out supplies and rural families made goods at home"
+  },
+  "Flying shuttle": {
+   "kind": "thing",
+   "definition": "John Kay's loom device that let one weaver do the work of two"
+  },
+  "Mass consumerism": {
+   "kind": "idea",
+   "definition": "Ordinary people buying goods like sugar, coffee and cotton cloth"
+  },
+  "Enlightened despots": {
+   "kind": "group",
+   "definition": "Strong rulers, like Frederick the Great, who made some reforms"
+  }
+ },
+ "add": [
+  {
+   "term": "Glorious Revolution",
+   "definition": "Settlement in England that gave parliament basic power over the king",
+   "kind": "event"
+  },
+  {
+   "term": "Treaty of Westphalia",
+   "definition": "Peace that ended the Thirty Years' War and freed the Netherlands",
+   "kind": "event"
+  },
+  {
+   "term": "Potato",
+   "definition": "New World crop that helped more Europeans survive and grow in number",
+   "kind": "thing"
+  }
+ ],
+ "causes": [
+  {
+   "cause": "A papal agent sold indulgences",
+   "effect": "Martin Luther issued his 95 theses in protest",
+   "wrong": [
+    "Gutenberg introduced printing with movable type",
+    "Francis I of France allied with the Ottoman sultan",
+    "Italy declined as the center of the Renaissance"
+   ]
+  },
+  {
+   "cause": "The printing press spread books in great numbers",
+   "effect": "Religious ideas traveled fast and literacy grew",
+   "wrong": [
+    "Ordinary people began to marry in their late 20s",
+    "Merchants improved their banking techniques",
+    "City-states began a regular exchange of ambassadors"
+   ]
+  },
+  {
+   "cause": "German princes wanted independence from the emperor",
+   "effect": "Many princes turned Protestant and seized church lands",
+   "wrong": [
+    "Some German peasants rose up against their landlords",
+    "Calvinism won strong minority groups in France",
+    "The Jesuits won back some lands for the Catholic church"
+   ]
+  },
+  {
+   "cause": "Henry VIII wanted a divorce from his first wife",
+   "effect": "Henry set up the Anglican church with himself as head",
+   "wrong": [
+    "Elizabeth I ruled England as an outright Protestant",
+    "England fought a civil war over religion and parliament",
+    "Puritan exiles brought Calvinism to North America"
+   ]
+  },
+  {
+   "cause": "Protestants and Catholics clashed in Germany",
+   "effect": "The Thirty Years' War broke out in the Holy Roman Empire",
+   "wrong": [
+    "Parliament won basic power over the English king",
+    "Prussian kings built a strong army and bureaucracy",
+    "French kings stopped calling the medieval parliament"
+   ]
+  },
+  {
+   "cause": "The Thirty Years' War ravaged Germany",
+   "effect": "Some regions lost as much as 60 percent of their people",
+   "wrong": [
+    "Between 60,000 and 100,000 suspected witches were killed",
+    "Protestants in France were granted some tolerance",
+    "Prussia won new land in later wars with Austria"
+   ]
+  },
+  {
+   "cause": "Gold and silver flowed in from Latin America",
+   "effect": "Prices rose quickly all across Western Europe",
+   "wrong": [
+    "The Dutch drained swamps to add farmland",
+    "Belief in witchcraft began to decline",
+    "Kings blew up the castles of rebel nobles"
+   ]
+  },
+  {
+   "cause": "Rising food prices hit the poor",
+   "effect": "Many poor people sold their small plots of land",
+   "wrong": [
+    "French peasants began to drink wine regularly",
+    "Shoemaking and pottery became specialized trades",
+    "Many peasants got pewter dishes and feather beds"
+   ]
+  },
+  {
+   "cause": "Communities resented the poor",
+   "effect": "Poor people were often accused of witchcraft",
+   "wrong": [
+    "Magistrates threw out witchcraft claims as irrational",
+    "Doctors attacked popular healers as unscientific",
+    "Protestants resisted the idea of miracles"
+   ]
+  },
+  {
+   "cause": "Protestants wanted people to read the Bible",
+   "effect": "Literacy in Durham rose from 20 to 47 percent",
+   "wrong": [
+    "Calvinist ministers became moral guardians",
+    "Protestant lands closed their religious convents",
+    "Religious writers encouraged love in marriage"
+   ]
+  },
+  {
+   "cause": "Copernicus showed the planets circle the sun",
+   "effect": "People saw that new thinking could improve on tradition",
+   "wrong": [
+    "Vesalius studied the human body with new precision",
+    "William Harvey showed that blood moves in a circle",
+    "Chemists learned more about how gases behave"
+   ]
+  },
+  {
+   "cause": "Galileo publicized Copernicus's discoveries",
+   "effect": "The Catholic church condemned Galileo",
+   "wrong": [
+    "Kepler cast horoscopes for wealthy patrons",
+    "A church council refuted Protestant teachings",
+    "Francis Bacon urged careful empirical research"
+   ]
+  },
+  {
+   "cause": "Magistrates saw witchcraft claims as irrational",
+   "effect": "Courts grew unwilling to hear witchcraft accusations",
+   "wrong": [
+    "Newsletters began to print lost and found notices",
+    "Doctors attacked popular healers more often",
+    "Writers began to attack belief in miracles"
+   ]
+  },
+  {
+   "cause": "People believed they could calculate risk",
+   "effect": "Insurance companies sprang up",
+   "wrong": [
+    "New scientific institutes were set up",
+    "Lectures and manuals spread new science",
+    "The first circuses opened in France"
+   ]
+  },
+  {
+   "cause": "Newsletters printed lost and found notices",
+   "effect": "People stopped relying on cunning men",
+   "wrong": [
+    "Doctors attacked popular healers",
+    "Writers attacked the idea of miracles",
+    "Reading clubs met in coffeehouses"
+   ]
+  },
+  {
+   "cause": "Gunpowder undercut the castles of nobles",
+   "effect": "French kings blew up the castles of rebel nobles",
+   "wrong": [
+    "French kings stopped calling the medieval parliament",
+    "French kings sent their own agents to the provinces",
+    "French kings hired officials from merchants and lawyers"
+   ],
+   "drop": true
+  },
+  {
+   "cause": "Louis XIV wanted nobles out of state affairs",
+   "effect": "Louis kept the nobles busy with social events at Versailles",
+   "wrong": [
+    "Louis cut internal tariffs and set up state factories",
+    "Louis's academies worked to standardize French",
+    "Louis faced riots when bad harvests raised food prices"
+   ]
+  },
+  {
+   "cause": "Mercantilists wanted to keep money at home",
+   "effect": "Kings taxed imports and sought colonies",
+   "wrong": [
+    "Kings blew up the castles of rebel nobles",
+    "Kings imported Italian artists to build palaces",
+    "Kings stopped calling the medieval parliament"
+   ]
+  },
+  {
+   "cause": "Enlightenment thinkers trusted reason",
+   "effect": "Writers attacked superstition and the church",
+   "wrong": [
+    "Methodists helped stir up new religious piety",
+    "France and Britain fought wars over colonies",
+    "Theft of clothing rose as cotton grew popular"
+   ]
+  },
+  {
+   "cause": "Adam Smith said self-interest drives progress",
+   "effect": "Smith urged government not to regulate the economy",
+   "wrong": [
+    "A few socialists called for ending private property",
+    "Criminologists said brutal punishments did not stop crime",
+    "Diderot compiled knowledge in the Encyclopedie"
+   ]
+  },
+  {
+   "cause": "New crops and tools like seed drills spread",
+   "effect": "Farms grew more food with fewer workers",
+   "wrong": [
+    "Circuses began to redefine popular leisure",
+    "Manufacturers stopped drinking beer with workers",
+    "Ordinary people began to buy refined sugar"
+   ]
+  },
+  {
+   "cause": "The potato spread from the late 1600s",
+   "effect": "More people survived and the population grew",
+   "wrong": [
+    "The Dutch drained swamps to add farmland",
+    "Farmers began using scythes instead of sickles",
+    "Farmers improved the breeding of their livestock"
+   ],
+   "newCause": "The potato spread among European peasants"
+  },
+  {
+   "cause": "John Kay built the flying shuttle in 1733",
+   "effect": "One weaver could do the work of two",
+   "wrong": [
+    "Manufacturers moved work out of their homes",
+    "Merchants handed out supplies to rural workers",
+    "Cotton cloth let even poor people show style"
+   ],
+   "newCause": "John Kay built the flying shuttle for looms"
+  },
+  {
+   "cause": "Farming needed fewer workers",
+   "effect": "Rural people made goods at home in the domestic system",
+   "wrong": [
+    "Ordinary people began to buy sugar and coffee daily",
+    "Peasants took up the potato as a staple crop",
+    "Manufacturers stopped drinking beer with workers"
+   ]
+  },
+  {
+   "cause": "Sales slumped for a wool manufacturer in 1736",
+   "effect": "The manufacturer dismissed a great many workers",
+   "wrong": [
+    "The manufacturer stopped drinking beer with workers",
+    "The manufacturer moved the work out of the home",
+    "The manufacturer only organized production and sales"
+   ],
+   "newCause": "A wool manufacturer's sales slumped"
+  },
+  {
+   "cause": "Ordinary people bought sugar, coffee and cotton",
+   "effect": "Mass consumerism began in Western Europe",
+   "wrong": [
+    "Circuses began to redefine popular leisure",
+    "Swaddling of babies began to decline",
+    "Methodists stirred up new religious piety"
+   ]
+  },
+  {
+   "cause": "Enlightenment ideas said all people share human worth",
+   "effect": "New protests against slavery began in the American colonies",
+   "wrong": [
+    "Puritan exiles brought Calvinism to North America",
+    "Spain tightened control over its Latin American colonies",
+    "France and Britain fought over colonial empires"
+   ]
+  }
+ ],
+ "addCauses": []
+}

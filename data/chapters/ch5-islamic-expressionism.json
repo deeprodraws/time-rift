@@ -10,111 +10,168 @@
  "vocab": [
   {
    "term": "Abbasids",
-   "definition": "Dynasty of caliphs that took power in 749 and ruled from Baghdad"
+   "definition": "Dynasty of caliphs that ruled from Baghdad until the Mongols came",
+   "kind": "group"
   },
   {
    "term": "Buyids",
-   "definition": "Persian dynasty that took Baghdad in 945 and ruled the caliphs"
+   "definition": "Persian dynasty that took Baghdad and made the caliphs figureheads",
+   "kind": "group"
   },
   {
    "term": "Sultan",
-   "definition": "Title the Buyids took, meaning \"victorious\" in Arabic"
+   "definition": "Title the Buyids took, meaning \"victorious\" in Arabic",
+   "kind": "title"
   },
   {
    "term": "Seljuk Turks",
-   "definition": "Sunni nomads from Central Asia who took power in Baghdad in 1055"
+   "definition": "Sunni nomads from Central Asia who replaced the Buyids in Baghdad",
+   "kind": "group"
   },
   {
    "term": "Crusades",
-   "definition": "Christian wars to take the Holy Land, from 1096 until 1291"
+   "definition": "Series of eight Christian wars to win the Holy Land",
+   "kind": "event"
   },
   {
    "term": "Saladin",
-   "definition": "Muslim leader who overran most crusader outposts in the late 1100s"
+   "definition": "Muslim leader who united Muslims and overran most crusader outposts",
+   "kind": "person"
   },
   {
    "term": "Ibn Khaldun",
-   "definition": "Muslim historian who saw dynasties fade in three generations"
+   "definition": "Muslim historian who saw dynasties fade in three generations",
+   "kind": "person"
   },
   {
    "term": "Hulegu",
-   "definition": "Grandson of Chinggis Khan whose Mongols took Baghdad in 1258"
+   "definition": "Grandson of Chinggis Khan whose Mongols took Baghdad",
+   "kind": "person"
   },
   {
    "term": "Mamluks",
-   "definition": "Turkic slave soldiers ruling Egypt who finally stopped the Mongols"
+   "definition": "Turkic slave soldiers ruling Egypt who finally stopped the Mongols",
+   "kind": "group"
   },
   {
    "term": "Shah-Nama",
-   "definition": "Firdawsi's long epic poem on the history of Persia"
+   "definition": "Firdawsi's long epic poem on the history of Persia",
+   "kind": "work"
   },
   {
    "term": "Rubaiyat",
-   "definition": "Omar Khayyam's poems: \"a jug of wine, a loaf of bread, and Thou\""
+   "definition": "Omar Khayyam's poems: \"a jug of wine, a loaf of bread, and Thou\"",
+   "kind": "work"
   },
   {
    "term": "al-Razi",
-   "definition": "Scholar who sorted all matter into animal, vegetable or mineral"
+   "definition": "Scholar who sorted all matter into animal, vegetable or mineral",
+   "kind": "person"
   },
   {
    "term": "al-Biruni",
-   "definition": "Scholar who worked out the specific weight of 18 minerals"
+   "definition": "Scholar who worked out the specific weight of 18 minerals",
+   "kind": "person"
   },
   {
    "term": "Ulama",
-   "definition": "Religious scholars, often wary of Greek learning"
+   "definition": "Religious scholars of Islam, often wary of Greek learning",
+   "kind": "group"
   },
   {
    "term": "al-Ghazali",
-   "definition": "Thinker who tried to join Greek learning with the Qur'an"
+   "definition": "Thinker who tried to join Greek learning with the Qur'an",
+   "kind": "person"
   },
   {
    "term": "Sufis",
-   "definition": "Mystics named for their woolen robes, who spread Islam far and wide"
+   "definition": "Mystics named for their woolen robes, who spread Islam far and wide",
+   "kind": "group"
   },
   {
    "term": "Delhi sultanate",
-   "definition": "Muslim kingdom of North India, from 1206 until 1526"
+   "definition": "Muslim kingdom that ruled much of North India for 300 years",
+   "kind": "place"
   },
   {
    "term": "Mahmud of Ghazni",
-   "definition": "Turkic ruler whose raids into India began in the late 900s"
+   "definition": "Turkic ruler who raided Northwest India again and again",
+   "kind": "person"
   },
   {
    "term": "Qutb-ud-din Aibak",
-   "definition": "Slave lieutenant who seized power and ruled from Delhi"
+   "definition": "Slave lieutenant who seized power and ruled from Delhi",
+   "kind": "person"
   },
   {
    "term": "Bhakti",
-   "definition": "Hindu devotional cults open to all, even women and untouchables"
+   "definition": "Hindu devotional cults open to all, even women and untouchables",
+   "kind": "idea"
   },
   {
    "term": "Kabir",
-   "definition": "Muslim weaver who sang that God is in neither temple nor mosque"
+   "definition": "Muslim weaver who sang that God is in neither temple nor mosque",
+   "kind": "person"
   },
   {
    "term": "Mira Bai",
-   "definition": "Woman poet of the bhakti movement"
+   "definition": "Celebrated woman poet who wrote songs of the bhakti movement",
+   "kind": "person"
   },
   {
    "term": "Sati",
-   "definition": "Burning a widow on her husband's funeral pyre"
+   "definition": "Burning a widow on her husband's funeral pyre",
+   "kind": "idea"
   },
   {
    "term": "Shrivijaya",
-   "definition": "Buddhist trading empire whose fall opened the way for Islam"
+   "definition": "Buddhist trading empire whose fall opened the way for Islam",
+   "kind": "place"
   },
   {
    "term": "Malacca",
-   "definition": "Port that replaced Shrivijaya on the strait and spread Islam"
+   "definition": "Port that replaced Shrivijaya on the strait and spread Islam",
+   "kind": "place"
   },
   {
    "term": "Demak",
-   "definition": "Strongest trading state on the north coast of Java"
+   "definition": "Strongest trading state on the north coast of Java",
+   "kind": "place"
   },
   {
    "term": "Timur",
-   "definition": "Turkic conqueror from Central Asia who sacked Baghdad in 1401"
+   "definition": "Turkic conqueror from Central Asia who sacked Baghdad a second time",
+   "kind": "person"
+  },
+  {
+   "term": "First Crusade",
+   "definition": "Earliest Christian assault on the Holy Land, which took Jerusalem",
+   "kind": "event"
+  },
+  {
+   "term": "Fall of Acre",
+   "definition": "Loss of the last crusader stronghold in the Holy Land",
+   "kind": "event"
+  },
+  {
+   "term": "Sack of Baghdad",
+   "definition": "Mongol capture of the Abbasid capital that killed the last caliph",
+   "kind": "event"
+  },
+  {
+   "term": "Muqaddimah",
+   "definition": "Ibn Khaldun's long preface on why dynasties rise and fall",
+   "kind": "work"
+  },
+  {
+   "term": "Arabian Nights",
+   "definition": "Arab tales, some believed to be based on old Indian stories",
+   "kind": "work"
+  },
+  {
+   "term": "Harem",
+   "definition": "Secluded palace quarters for the wives and concubines of caliphs",
+   "kind": "idea"
   }
  ],
  "timeline": [
@@ -296,83 +353,183 @@
  "causeEffect": [
   {
    "cause": "Slave armies grow strong in Baghdad",
-   "effect": "Their leaders become the real power behind the caliphs"
+   "effect": "Their leaders become the real power behind the caliphs",
+   "wrong": [
+    "Persian replaces Arabic as the language of the court",
+    "Egypt and Syria break away from Abbasid rule",
+    "Berbers of North Africa break free of the caliphate"
+   ]
   },
   {
    "cause": "Staple food prices rise in Baghdad",
-   "effect": "Slave soldiers stir up food riots"
+   "effect": "Slave soldiers stir up food riots",
+   "wrong": [
+    "Peasants flee to escape tax collectors",
+    "Shi'a sects stir up peasant uprisings",
+    "The harem is created at the Abbasid court"
+   ]
   },
   {
    "cause": "Caliphs spend on new capitals and luxuries",
-   "effect": "The treasury drains and peasants are taxed harder"
+   "effect": "The treasury drains and peasants are taxed harder",
+   "wrong": [
+    "Persian rugs are in demand from Europe to China",
+    "Doctors must pass an exam before they can practice",
+    "The professional classes grow in the cities"
+   ]
   },
   {
    "cause": "Irrigation works on the Tigris fall apart",
-   "effect": "Peasants abandon their farms"
+   "effect": "Peasants abandon their farms",
+   "wrong": [
+    "Egypt and Syria break away",
+    "The harem appears at the court",
+    "Persian becomes the court language"
+   ]
   },
   {
    "cause": "Peasants are taxed and driven off the land",
-   "effect": "Some turn bandit or join Shi'a uprisings"
+   "effect": "Some turn bandit or join Shi'a uprisings",
+   "wrong": [
+    "The Seljuks purge Shi'a officials",
+    "Slave soldiers murder a reigning caliph",
+    "Caliphs move to new capitals near Baghdad"
+   ]
   },
   {
-   "cause": "The Buyids capture Baghdad in 945",
-   "effect": "The caliphs become figureheads"
+   "cause": "The Buyids capture Baghdad",
+   "effect": "The caliphs become figureheads",
+   "wrong": [
+    "The Berbers break free of the caliphate",
+    "The Seljuks humble the Byzantines",
+    "Abd al-Rahman founds a kingdom in Spain"
+   ]
   },
   {
-   "cause": "Muslim princes are divided in 1096",
-   "effect": "The First Crusade wins most of the Holy Land"
+   "cause": "Muslim princes are divided when the crusaders arrive",
+   "effect": "The First Crusade wins most of the Holy Land",
+   "wrong": [
+    "The Seljuks end the threat of a Shi'a rival in Egypt",
+    "Saladin overruns most crusader outposts",
+    "Turkic nomads settle in Asia Minor"
+   ]
   },
   {
    "cause": "Muslims unite under Saladin",
-   "effect": "Most crusader outposts are overrun"
+   "effect": "Most crusader outposts are overrun",
+   "wrong": [
+    "Jerusalem's Muslims and Jews are massacred",
+    "Europe adopts Muslim ways of building forts",
+    "Muslim princes keep quarreling among themselves"
+   ]
   },
   {
    "cause": "Crusaders meet Muslim learning",
-   "effect": "Europe gains Arabic numerals and Greek texts"
+   "effect": "Europe gains Arabic numerals and Greek texts",
+   "wrong": [
+    "Arab traders import glass and cloth from Europe",
+    "Muslims show little interest in Western learning",
+    "Indian doctors run hospitals in Baghdad"
+   ]
   },
   {
-   "cause": "Hulegu's Mongols take Baghdad in 1258",
-   "effect": "The last Abbasid caliph is killed"
+   "cause": "Hulegu's Mongols take Baghdad",
+   "effect": "The last Abbasid caliph is killed",
+   "wrong": [
+    "Baghdad is sacked again by Timur",
+    "The Seljuks purge Shi'a officials",
+    "Persian replaces Arabic at court"
+   ]
   },
   {
    "cause": "The Mamluks defeat the Mongols",
-   "effect": "The Mongol advance west is stopped"
+   "effect": "The Mongol advance west is stopped",
+   "wrong": [
+    "Baghdad never recovers its old greatness",
+    "Timur sacks Baghdad a second time",
+    "Muslims lose their central caliph"
+   ]
   },
   {
    "cause": "Mongol conquests sweep Central Asia",
-   "effect": "Turkic, Persian and Afghan peoples retreat to India"
+   "effect": "Turkic and Persian peoples retreat to India",
+   "wrong": [
+    "Mahmud of Ghazni raids Northwest India",
+    "Muhammad of Ghur conquers the Indus valley",
+    "Hindu rulers retake parts of the lower Indus"
+   ]
   },
   {
    "cause": "Ulama fear Greek learning",
-   "effect": "Scholars like al-Ghazali try to reconcile it with faith"
+   "effect": "Scholars like al-Ghazali try to reconcile it with faith",
+   "wrong": [
+    "Al-Razi sorts matter into animal, vegetable or mineral",
+    "Muslim scholars improve the use of sine and cosine",
+    "Al-Biruni finds the specific weight of 18 minerals"
+   ]
   },
   {
    "cause": "Sufis and merchants travel through India",
-   "effect": "Many Buddhists and low-caste Hindus convert"
+   "effect": "Many Buddhists and low-caste Hindus convert",
+   "wrong": [
+    "Hindus take posts in Muslim bureaucracies",
+    "Muslims adopt Indian foods and styles of dress",
+    "Mosques and temples fill different city quarters"
+   ]
   },
   {
    "cause": "Bhakti cults welcome women and all castes",
-   "effect": "Fewer Hindus convert to Islam"
+   "effect": "The flow of Hindu converts to Islam slows",
+   "wrong": [
+    "Hindus and Muslims live in separate quarters",
+    "Some Muslim rulers put Hindu images on coins",
+    "Muslims start marrying women at younger ages"
+   ]
   },
   {
-   "cause": "Shrivijaya falls in the 1200s",
-   "effect": "Muslim traders gain the sea lanes of Southeast Asia"
+   "cause": "The Buddhist trading empire of Shrivijaya falls",
+   "effect": "Muslim traders gain the sea lanes of Southeast Asia",
+   "wrong": [
+    "Gujarati Muslims control India's coastal trade",
+    "Bali stays largely Hindu and resists Islam",
+    "Javanese shadow plays become even more popular"
+   ]
   },
   {
    "cause": "One port takes up Islam",
-   "effect": "Trading partners follow, to share one law for deals"
+   "effect": "Trading partners convert to share one law",
+   "wrong": [
+    "Women keep control of local market trading",
+    "Pre-Islamic customary law stays important",
+    "Sufis allow some older beliefs to continue"
+   ]
   },
   {
    "cause": "Sufis in Yemen want to stay awake to pray",
-   "effect": "They start drinking coffee"
+   "effect": "They start drinking coffee",
+   "wrong": [
+    "Whirling dervishes use ecstatic dancing",
+    "Sufis build mosques and schools",
+    "Some Sufis gain fame as healers"
+   ]
   },
   {
    "cause": "An exiled healer brings coffee to Mocha",
-   "effect": "Coffee becomes famous as a miracle drink"
+   "effect": "Coffee becomes famous as a miracle drink",
+   "wrong": [
+    "The coffee plant first grows in Ethiopia",
+    "A Sufi sees lively birds eating berries",
+    "Europeans learn of coffee only later"
+   ]
   },
   {
-   "cause": "Timur sacks Baghdad in 1401",
-   "effect": "Baghdad shrinks as Cairo and Istanbul rise"
+   "cause": "Timur sacks Baghdad",
+   "effect": "Baghdad shrinks as Cairo and Istanbul rise",
+   "wrong": [
+    "The last Abbasid caliph is put to death",
+    "The Mamluks stop the Mongol advance",
+    "Sufi monks in Yemen drink coffee to pray all night"
+   ]
   }
  ],
  "cutscenes": {

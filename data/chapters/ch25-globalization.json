@@ -16,123 +16,173 @@
  "vocab": [
   {
    "term": "Globalization",
-   "definition": "Fast-growing links of trade, travel and culture across the world"
+   "definition": "Fast-growing links of trade, travel and culture across the world",
+   "kind": "idea"
   },
   {
    "term": "United Nations",
-   "definition": "World body formed in 1945 to keep the peace, based in New York"
+   "definition": "World peace body with headquarters in New York",
+   "kind": "group"
   },
   {
    "term": "Security Council",
-   "definition": "UN body whose five permanent members can block action"
+   "definition": "UN body whose five permanent members can block action",
+   "kind": "group"
   },
   {
    "term": "Bretton Woods",
-   "definition": "US conference of 1944 that created the IMF"
+   "definition": "Conference in New Hampshire that created the IMF",
+   "kind": "event"
   },
   {
    "term": "IMF",
-   "definition": "Fund that steadies currencies and lends for short-term trouble"
+   "definition": "Fund that steadies currencies and lends for short-term trouble",
+   "kind": "group"
   },
   {
    "term": "World Bank",
-   "definition": "Lender for development, first for postwar rebuilding"
+   "definition": "Lender for development, first for postwar rebuilding",
+   "kind": "group"
   },
   {
    "term": "WTO",
-   "definition": "Trade body formed in 1995 to lower trade barriers"
+   "definition": "Global body that works to lower trade barriers",
+   "kind": "group"
   },
   {
    "term": "Multinational company",
-   "definition": "Firm that works across borders and divides labor worldwide"
+   "definition": "Firm that works across borders and divides labor worldwide",
+   "kind": "group"
   },
   {
    "term": "Human rights declaration",
-   "definition": "UN statement of 1948 naming rights for all people"
+   "definition": "UN statement of freedoms like religion and education for all",
+   "kind": "event"
   },
   {
    "term": "Channel V",
-   "definition": "Indian version of MTV that played music from many lands"
+   "definition": "Indian version of MTV that played music from many lands",
+   "kind": "thing"
   },
   {
    "term": "Chetu",
-   "definition": "Kerala slang for cool, used for jeans, cars and motorbikes"
+   "definition": "Kerala slang for cool, used for jeans, cars and motorbikes",
+   "kind": "idea"
   },
   {
    "term": "Jet lag",
-   "definition": "Tiredness from fast flights across time zones, named in 1966"
+   "definition": "Tiredness from fast flights across time zones",
+   "kind": "idea"
   },
   {
    "term": "Sputnik 1",
-   "definition": "Soviet satellite launched in 1957"
+   "definition": "Soviet satellite that boosted work on world communications",
+   "kind": "thing"
   },
   {
    "term": "Intelsat",
-   "definition": "Body that ran the system of communications satellites"
+   "definition": "Body that ran the system of communications satellites",
+   "kind": "group"
   },
   {
    "term": "World Wide Web",
-   "definition": "System that made the Internet a world network from about 1990"
+   "definition": "System that let the Internet carry instant global messages",
+   "kind": "thing"
   },
   {
    "term": "Guest workers",
-   "definition": "Migrants from Turkey and North Africa who worked in Western Europe"
+   "definition": "Migrants from Turkey and North Africa hired in Western Europe",
+   "kind": "group"
   },
   {
    "term": "José Bové",
-   "definition": "French sheep farmer who raided a McDonald's under construction"
+   "definition": "French sheep farmer who raided a McDonald's under construction",
+   "kind": "person"
   },
   {
    "term": "Sea turtle costumes",
-   "definition": "Symbol of protest against WTO rulings on environmental laws"
+   "definition": "Symbol of protest against WTO rulings on environmental laws",
+   "kind": "thing"
   },
   {
    "term": "Amnesty International",
-   "definition": "London-based human rights group founded in 1961"
+   "definition": "London-based human rights agency, among the first INGOs",
+   "kind": "group"
   },
   {
    "term": "INGOs",
-   "definition": "International nongovernmental groups for rights, labor and environment"
+   "definition": "Nongovernmental groups working across borders on rights and labor",
+   "kind": "group"
   },
   {
    "term": "WHO",
-   "definition": "World Health Organization, which helps limit new diseases"
+   "definition": "UN agency that helps limit diseases like AIDS and Ebola",
+   "kind": "group"
   },
   {
    "term": "SARS",
-   "definition": "Disease that broke out in East Asia and Canada in 2003"
+   "definition": "Disease outbreak in East Asia and Canada met with quarantines",
+   "kind": "thing"
   },
   {
    "term": "Group of 20",
-   "definition": "Wider club of big economies that formed after 2008"
+   "definition": "Wider club of big economies, including rising Asian nations",
+   "kind": "group"
   },
   {
    "term": "NAFTA",
-   "definition": "Free trade agreement of Canada, Mexico and the United States"
+   "definition": "Free trade agreement of Canada, Mexico and the United States",
+   "kind": "event"
   },
   {
    "term": "European Union",
-   "definition": "Regional bloc that made a free trade zone across much of Europe"
+   "definition": "Regional bloc that heads the list of free trade zones",
+   "kind": "group"
   },
   {
    "term": "Yellow Dragon",
-   "definition": "Name for the industrial gases that choked Chinese cities"
+   "definition": "Name for the industrial gases that choked Chinese cities",
+   "kind": "thing"
   },
   {
    "term": "Montreal Protocol",
-   "definition": "Agreement of 1987 to phase out ozone-harming chemicals"
+   "definition": "Global deal to phase out chemicals that harmed the ozone layer",
+   "kind": "event"
   },
   {
    "term": "Kyoto",
-   "definition": "Japanese city where nations set limits on greenhouse gases"
+   "definition": "Conference in Japan that set limits on greenhouse gases",
+   "kind": "event"
   },
   {
    "term": "Chernobyl",
-   "definition": "Soviet nuclear plant where a reactor exploded in 1986"
+   "definition": "Soviet nuclear disaster that spread radiation across Europe",
+   "kind": "event"
   },
   {
    "term": "AIDS",
-   "definition": "Disease of the 1980s on, worst in parts of Africa"
+   "definition": "Disease spread by sex and needles, worst in parts of Africa",
+   "kind": "thing"
+  },
+  {
+   "term": "Mao Zedong",
+   "definition": "Chinese leader whose Great Leap Forward failed in the short run",
+   "kind": "person"
+  },
+  {
+   "term": "Carl Pope",
+   "definition": "Sierra Club director who opened the Seattle march speeches",
+   "kind": "person"
+  },
+  {
+   "term": "Brent Blackwelder",
+   "definition": "Friends of the Earth head who called the WTO a corporate force",
+   "kind": "person"
+  },
+  {
+   "term": "One-child policy",
+   "definition": "Chinese rule that cut birth rates by limiting family size",
+   "kind": "idea"
   }
  ],
  "timeline": [
@@ -269,52 +319,112 @@
  ],
  "causeEffect": [
   {
-   "cause": "The 1930s saw trade break down",
-   "effect": "Bretton Woods made new money bodies"
+   "cause": "Trade broke down during the Depression years",
+   "effect": "New bodies were made to steady money and trade",
+   "wrong": [
+    "China opened up to world trade",
+    "Germany and Japan rejoined the world economy",
+    "Commercial jet travel began to grow"
+   ]
   },
   {
    "cause": "Jet planes and satellites sped up travel and calls",
-   "effect": "Contact across the world grew fast"
+   "effect": "Contact across the world grew fast",
+   "wrong": [
+    "The UN sent forces into many conflicts",
+    "Birth rates fell in Latin America",
+    "China and India sought oil in Africa"
+   ]
   },
   {
    "cause": "Wages were lower in Mexico",
-   "effect": "US companies built factories in northern Mexico"
+   "effect": "U.S. companies built factories in northern Mexico",
+   "wrong": [
+    "Trick-or-treating spread to northern Mexico",
+    "Peddlers sold oxygen on Mexico City streets",
+    "Mexican comic books showed wins over gringo supermen"
+   ]
   },
   {
    "cause": "Wages were lower and English was spoken in India",
-   "effect": "Phone services for US firms moved to India"
+   "effect": "Phone services for U.S. firms moved to India",
+   "wrong": [
+    "Beauty pageants spread across India",
+    "Many Kerala residents worked in the Persian Gulf",
+    "McDonald's in India added vegetarian items"
+   ]
   },
   {
-   "cause": "The WTO ruled against a US turtle-safe net law",
-   "effect": "Marchers dressed as sea turtles in Seattle"
+   "cause": "The WTO ruled against a U.S. turtle-safe net law",
+   "effect": "Marchers dressed as sea turtles in Seattle",
+   "wrong": [
+    "Protesters stormed a McDonald's in Seattle",
+    "The EU banned hormone-treated beef",
+    "Bové handed out Roquefort cheese in Seattle"
+   ]
   },
   {
-   "cause": "The US put a heavy tariff on Roquefort cheese",
-   "effect": "José Bové raided a McDonald's in Larzac"
+   "cause": "The U.S. put a heavy tariff on Roquefort cheese",
+   "effect": "José Bové raided a McDonald's in Larzac",
+   "wrong": [
+    "Anti-McDonald's protests spread to South Korea",
+    "The EU refused to import hormone-treated beef",
+    "McDonald's won a quarter of French restaurant dining"
+   ]
   },
   {
-   "cause": "China changed its economic course in 1978",
-   "effect": "Output grew 10 percent a year by the 1990s"
+   "cause": "China opened its economy after Mao's death",
+   "effect": "Chinese output grew by 10 percent a year",
+   "wrong": [
+    "Japan's economy grew only slowly",
+    "India loosened its economic rules",
+    "Brazil built its own computer industry"
+   ]
   },
   {
    "cause": "China burned more and more coal",
-   "effect": "China became second in global warming emissions"
+   "effect": "China became second in global warming emissions",
+   "wrong": [
+    "China filled almost half the U.S. toy market",
+    "China used half the world's concrete",
+    "Rich entrepreneurs appeared in China"
+   ]
   },
   {
    "cause": "Fridge and air-conditioner chemicals hurt ozone",
-   "effect": "The Montreal Protocol phased them out"
+   "effect": "The Montreal Protocol phased them out",
+   "wrong": [
+    "Nations met in Kyoto to limit greenhouse gases",
+    "Taller smokestacks sent pollution to Canada",
+    "Oil spills fouled beaches in Alaska and Spain"
+   ]
   },
   {
    "cause": "Vehicle pollution controls in Mexico City",
-   "effect": "Air quality there improved by 2012"
+   "effect": "The city's air became measurably cleaner",
+   "wrong": [
+    "Peddlers sold oxygen on the city's streets",
+    "A chemical blast in Bhopal killed hundreds",
+    "U.S. factories in northern Mexico leaked waste"
+   ]
   },
   {
-   "cause": "Taller smokestacks in Europe and the US",
-   "effect": "Pollution blew onto Scandinavia and Canada"
+   "cause": "Taller smokestacks in Europe and the U.S.",
+   "effect": "Pollution blew onto Scandinavia and Canada",
+   "wrong": [
+    "Radiation from Chernobyl drifted across Europe",
+    "The ozone layer was slowly restored",
+    "Rain forests were being destroyed"
+   ]
   },
   {
    "cause": "Birth rates fell and people lived longer",
-   "effect": "Many societies grew older"
+   "effect": "Many societies grew older on average",
+   "wrong": [
+    "Half the world's people came to live in cities",
+    "The WHO helped fight AIDS and Ebola",
+    "Africa kept the world's highest birth rates"
+   ]
   }
  ],
  "cutscenes": {

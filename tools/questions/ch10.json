@@ -1,0 +1,264 @@
+{
+ "file": "ch10-world-economy.json",
+ "vocab": {
+  "World economy": {
+   "kind": "idea",
+   "definition": "Global trade network of the early modern era, led by Western Europe"
+  },
+  "Prince Henry": {
+   "kind": "person",
+   "definition": "Portuguese royal who paid for voyages down the African coast"
+  },
+  "Caravel": {
+   "kind": "thing",
+   "definition": "Portuguese ship whose sails used winds from different directions"
+  },
+  "Cape of Good Hope": {
+   "kind": "place",
+   "definition": "Southern tip of Africa, first rounded by Portuguese sailors"
+  },
+  "Vasco da Gama": {
+   "kind": "person",
+   "definition": "Portuguese captain whose fleet first reached India by sea"
+  },
+  "Christopher Columbus": {
+   "kind": "person",
+   "definition": "Genoese captain who sailed for Spain and reached the Americas"
+  },
+  "Ferdinand Magellan": {
+   "kind": "person",
+   "definition": "Captain of a Spanish voyage that made the first trip around the world"
+  },
+  "Columbian Exchange": {
+   "kind": "event",
+   "definition": "Spread of foods, animals and diseases across the Atlantic"
+  },
+  "Smallpox": {
+   "kind": "thing",
+   "definition": "Afro-Eurasian disease that killed millions of Native Americans"
+  },
+  "Potosi": {
+   "kind": "place",
+   "definition": "Bolivian city with an enormous vein of silver ore"
+  },
+  "Mita": {
+   "kind": "idea",
+   "definition": "Inca system of drafting workers, revived by the Spanish for mines"
+  },
+  "Royal fifth": {
+   "kind": "idea",
+   "definition": "Share of colonial silver that the Spanish crown kept"
+  },
+  "One whip of the lash": {
+   "kind": "idea",
+   "definition": "Ming reform that made taxes payable in silver, fewer times a year"
+  },
+  "Macao": {
+   "kind": "place",
+   "definition": "Chinese port that Portugal held on a lease"
+  },
+  "Joint-stock company": {
+   "kind": "group",
+   "definition": "Chartered trading firm with a monopoly that could raise armies"
+  },
+  "Dutch East India Co.": {
+   "kind": "group",
+   "definition": "Trading firm from the Netherlands that ran Taiwan for a time"
+  },
+  "Mercantilism": {
+   "kind": "idea",
+   "definition": "Idea that a nation should export more than it imports"
+  },
+  "Core nations": {
+   "kind": "group",
+   "definition": "Countries that gained most from the world economy, like Britain"
+  },
+  "Lepanto": {
+   "kind": "battle",
+   "definition": "Sea battle where a Spanish-led fleet beat the Ottoman navy"
+  },
+  "Hispaniola": {
+   "kind": "place",
+   "definition": "First West Indian island the Spanish colonized"
+  },
+  "Vasco de Balboa": {
+   "kind": "person",
+   "definition": "Adventurer who founded the first Spanish mainland colony, in Panama"
+  },
+  "Francisco Pizarro": {
+   "kind": "person",
+   "definition": "Settler of Hispaniola who later conquered the Inca Empire"
+  },
+  "Seven Years' War": {
+   "kind": "event",
+   "definition": "Global struggle between Britain and France, called the first world war"
+  },
+  "Boers": {
+   "kind": "group",
+   "definition": "Dutch farmers who settled inland from the Cape Colony"
+  }
+ },
+ "add": [
+  {
+   "term": "Potato",
+   "definition": "American crop that took over a century to catch on in Europe",
+   "kind": "thing"
+  },
+  {
+   "term": "Silver",
+   "definition": "Metal from the Americas that became the global currency of the age",
+   "kind": "thing"
+  },
+  {
+   "term": "Treaty of Paris",
+   "definition": "Peace deal that ended the war and gave Canada to Britain",
+   "kind": "event"
+  },
+  {
+   "term": "Black hole of Calcutta",
+   "definition": "Jail deaths of English prisoners that Britain used to rally its forces",
+   "kind": "event"
+  },
+  {
+   "term": "Spanish Armada",
+   "definition": "Huge fleet routed by Britain in a historic sea battle",
+   "kind": "battle"
+  },
+  {
+   "term": "Capture of Quebec",
+   "definition": "British victory that began the end of French rule in Canada",
+   "kind": "battle"
+  }
+ ],
+ "causes": [
+  {
+   "cause": "Small oar ships could not cross oceans",
+   "effect": "Europeans built deep-draft, round-hulled sailing ships",
+   "wrong": [
+    "Western metalsmiths made the first guns and cannons",
+    "Viking settlers lost interest beyond Greenland and Iceland",
+    "Europeans feared the growing strength of the Ottomans"
+   ]
+  },
+  {
+   "cause": "Caravels mixed new combinations of sails",
+   "effect": "Ships could use winds from different directions",
+   "wrong": [
+    "Round-hulled ships could carry heavy cannons",
+    "European metalwork kept growing more advanced",
+    "Sailors brought back slaves and pepper from Africa"
+   ]
+  },
+  {
+   "cause": "Weary sailors refused to go on in 1488",
+   "effect": "The expedition turned back before reaching India",
+   "wrong": [
+    "A Hindu pilot guided da Gama's fleet to India",
+    "A fleet blown off course claimed Brazil for Portugal",
+    "Portugal set up forts along the African coast"
+   ],
+   "newCause": "Weary sailors refused to go on past the Cape"
+  },
+  {
+   "cause": "Columbus reached America for Spain in 1492",
+   "effect": "Portugal redoubled its efforts to reach India",
+   "wrong": [
+    "Spain captured its last Muslim fortress",
+    "Vespucci's voyage gave the New World its name",
+    "Portuguese ships first rounded the Cape of Good Hope"
+   ],
+   "newCause": "Columbus reached the Americas for Spain"
+  },
+  {
+   "cause": "Native Americans had no immunity to smallpox",
+   "effect": "More than half the native population died",
+   "wrong": [
+    "Corn became a staple of the African diet",
+    "Horses and cattle reached the Americas",
+    "China took up American sweet potatoes"
+   ]
+  },
+  {
+   "cause": "Sheep grazed close to the ground",
+   "effect": "Soil erosion increased in the Americas",
+   "wrong": [
+    "Beaver numbers fell because of the fur trade",
+    "Spanish voyages started deep-sea whaling",
+    "Cod stocks shrank in the North Atlantic"
+   ]
+  },
+  {
+   "cause": "Disease left too few local workers",
+   "effect": "Europeans turned to the African slave trade",
+   "wrong": [
+    "Polish serfs grew grain for Western markets",
+    "Britain put tariffs on cotton cloth from India",
+    "Europe exported finished goods like guns and cloth"
+   ]
+  },
+  {
+   "cause": "The Spanish needed labor for Potosi",
+   "effect": "The Spanish revived the old Inca labor draft",
+   "wrong": [
+    "The crown kept a fifth of the silver mined",
+    "Silver went to the Philippines to buy Chinese goods",
+    "Silver began to replace paper money in China"
+   ]
+  },
+  {
+   "cause": "The crown kept a fifth of colonial silver",
+   "effect": "Spain could build huge armies and grand buildings",
+   "wrong": [
+    "Most silver passed through Spain to merchants elsewhere",
+    "Spain lacked a good banking system of its own",
+    "China and India took in most New World silver"
+   ]
+  },
+  {
+   "cause": "The Ming required taxes in silver",
+   "effect": "Taxes were collected fewer times a year",
+   "wrong": [
+    "Chinese traders took porcelain orders in Indonesia",
+    "Europeans began calling fine porcelain china",
+    "China copied some European firearms"
+   ]
+  },
+  {
+   "cause": "American corn spread to China",
+   "effect": "China's population began a long rise",
+   "wrong": [
+    "Japan cut off most of its foreign trade",
+    "Fried potatoes sold on the streets of Paris",
+    "China rebuffed a British trade mission"
+   ]
+  },
+  {
+   "cause": "The Chinese government kept strong control",
+   "effect": "Most European trade went through Macao",
+   "wrong": [
+    "Japan suppressed its small Christian minority",
+    "Dutch traders got special access to Nagasaki",
+    "India sold cotton cloth for New World silver"
+   ]
+  },
+  {
+   "cause": "Magellan's voyage crossed the Pacific",
+   "effect": "Spain claimed the Philippine islands",
+   "wrong": [
+    "Portugal leased the port of Macao",
+    "Portuguese ships reached Indonesia",
+    "Spain founded a colony in Panama"
+   ]
+  },
+  {
+   "cause": "Spain lacked a good banking system",
+   "effect": "Spain could not keep up a full commercial surge",
+   "wrong": [
+    "Britain routed the Spanish Armada at sea",
+    "The Dutch won their independence from Spain",
+    "Spain sent Catholic missionaries to the Philippines"
+   ]
+  }
+ ],
+ "addCauses": []
+}
