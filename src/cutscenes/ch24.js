@@ -6,6 +6,7 @@
 import { rect, poly, oval, blob, curve, stroke, onto, rnd, wash } from '../core/anime.js';
 import { W, H, ease, zoomTo, riftTear, heroParty } from './kit.js';
 import { plume, fire, thread, mist, burst, cloud } from './smoke.js';
+import { march } from './ch24march.js';      // shot 1: the 1930s
 
 // ---------------------------------------------------------------- shared pieces
 
@@ -50,71 +51,6 @@ function bomber(A, k) {
     rect(c, '#2c2c3c', 12, 7, 26, 1);
     if (k) rect(c, '#e8ecff', 40, 7, 2, 1);
   });
-}
-
-// ---------------------------------------------------------------- shot 1: the 1930s
-
-// A marching soldier in grey seen from the side, 16 x 34. step: 0 or 1.
-function marcher(A, step, col) {
-  return A.bake(`c24_cs_march${step}${col}`, 16, 34, c => {
-    oval(c, '#1c1820', 8, 6, 5, 3); rect(c, '#1c1820', 3, 6, 11, 2);          // helmet
-    oval(c, '#c89478', 8, 10, 3, 3);
-    rect(c, col, 4, 12, 8, 11);
-    stroke(c, '#2c2420', [[13, 2], [11, 22]], 1);                               // rifle on the shoulder
-    if (step) { stroke(c, col, [[6, 23], [3, 33]], 3); stroke(c, col, [[10, 23], [13, 33]], 3); }
-    else { stroke(c, col, [[7, 23], [7, 33]], 3); stroke(c, col, [[9, 23], [10, 33]], 3); }
-    rect(c, '#141014', 2, 32, 5, 2); rect(c, '#141014', 9, 32, 5, 2);
-  }, { outline: '#0c0810' });
-}
-
-function march(A) {
-  A.image(A.bake('c24_march_bg', W, H, c => {
-    wash(c, ['#1a0c1c', '#3c1424', '#7c2828', '#c4502c', '#e88a3c'], 0, 170);
-    const r = rnd(9);
-    for (let i = 0; i < 40; i++) rect(c, '#f0c8a0', r() * W, r() * r() * 60, 1, 1);
-    // a great hall and its columns on the skyline, with long red banners
-    rect(c, '#28101c', 60, 96, 360, 74);
-    poly(c, '#28101c', [[50, 98], [240, 70], [430, 98]]);
-    for (let x = 76; x < 410; x += 26) { rect(c, '#40182a', x, 100, 10, 70); rect(c, '#5c2232', x, 100, 3, 70); }
-    for (const x of [100, 178, 288, 366]) {
-      rect(c, '#9c1c20', x, 102, 20, 56); onto(c, () => rect(c, '#c42a26', x, 102, 6, 56));
-      poly(c, '#9c1c20', [[x, 158], [x + 10, 166], [x + 20, 158]]);
-      rect(c, '#141014', x + 6, 120, 8, 8);
-    }
-    wash(c, ['#3c1820', '#24101a', '#140a12'], 168, H);
-    // the parade ground in long lines toward the hall
-    for (let i = 0; i < 9; i++) stroke(c, '#2c1420', [[240 + (i - 4) * 14, 170], [240 + (i - 4) * 70, H]], 1);
-  }));
-  // searchlights straight up, a wall of light
-  A.live((c, f) => { for (let i = 0; i < 7; i++) beam(c, 70 + i * 57, 168, Math.sin(f / 30 + i) * 0.04 + (i - 3) * 0.05, 200, 14, '#ffe8c8', 0.12); });
-  // rows of marchers crossing in front of the hall
-  const rows = [];
-  for (let row = 0; row < 3; row++) for (let i = 0; i < 16; i++) {
-    const img = A.image(marcher(A, 0, ['#5c5c54', '#4c4c44', '#3c3c36'][row]), 0, 0).setScale(1 + row * 0.35);
-    rows.push({ img, row, i });
-  }
-  // the crowd watching, dark against the light
-  A.image(A.bake('c24_march_crowd', W, H, c => {
-    const r = rnd(4);
-    for (let i = 0; i < 70; i++) {
-      const x = r() * W, y = 238 + r() * 30, s = 0.8 + r() * 0.5;
-      oval(c, '#0c060c', x, y - 22 * s, 6 * s, 7 * s);
-      poly(c, '#0c060c', [[x - 13 * s, y + 20], [x - 10 * s, y - 14 * s], [x + 10 * s, y - 14 * s], [x + 13 * s, y + 20]]);
-      if (r() > 0.7) stroke(c, '#0c060c', [[x + 8 * s, y - 10 * s], [x + 16 * s, y - 34 * s]], 3);   // an arm raised
-    }
-  }));
-  return {
-    tick(t) {
-      const step = Math.floor(t / 260) % 2;
-      for (const m of rows) {
-        const sp = 0.03 + m.row * 0.012, gap = 34 + m.row * 10;
-        const x = ((m.i * gap + t * sp) % (16 * gap)) - 40;
-        m.img.setTexture(marcher(A, (step + m.i) % 2, ['#5c5c54', '#4c4c44', '#3c3c36'][m.row]));
-        m.img.setPosition(x, 150 + m.row * 26 - (m.i % 2));
-      }
-      zoomTo(A, 1 + 0.1 * ease(t / 9000), 240, 140);
-    }
-  };
 }
 
 // ---------------------------------------------------------------- shot 2: the Blitz
