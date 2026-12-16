@@ -32,7 +32,7 @@ export default class CourtScene extends Phaser.Scene {
 
   preload() {
     const key = 'court_' + this.caseId;
-    if (!this.cache.json.exists(key)) this.load.json(key, `data/courtroom/${this.caseId}.json`);
+    if (!this.cache.json.exists(key)) this.load.json(key, new URL(`../../data/courtroom/${this.caseId}.json`, import.meta.url).href);
   }
 
   create() {
