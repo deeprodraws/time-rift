@@ -38,3 +38,9 @@ Co-op AP World History game. Phaser 3.80.1, plain JavaScript, no build step. Sto
 - Builders may not run a web server. The lead takes pictures: run `python -m http.server 8081` in the worktree in the background, then, one at a time:
   `"/c/Program Files/Google/Chrome/Application/chrome.exe" --headless=new --disable-gpu --hide-scrollbars --window-size=960,558 --virtual-time-budget=240000 --disk-cache-size=1 --user-data-dir=<new scratch folder> --screenshot=<out.png> "http://localhost:8081/tools/shot.html?id=<chapter id>&area=<area>"`
 - `tools/shot.html` is a local test tool, not committed. Its `act=game:` option does not reliably open games yet.
+
+## Code-1 stop note (2026-12-16)
+- Branch `merge-work-code1` @ ba943c6 holds my unmerged cutscene work (ch16 voyage/deck done, ch23 revolution half-done). Full detail is in the BOARD.md Handoffs row.
+- Merge worktree: `C:\Users\mikic\AppData\Local\Temp\claude\s\616128138144\scratchpad\mergewt` (may be cleared, the branch is on GitHub).
+- `coop-test` preview (https://time-rift-f093b--coop-test-o3b352xq.web.app) is old: no ch26 cutscene, no later work.
+- D's main folder is on `progression` with a graphify graph built (untracked `CLAUDE.md`, `graphify-out/`). Run `graphify update .` after pulls.

@@ -33,8 +33,8 @@ There is no Code-2. Older rows that say Code-2 mean Code-3.
 
 ## Builders: at most 2 at once
 Only 2 chats may be writing code at the same time. The others read, test, merge or wait. Merging and testing do not count as building.
-- **Building now:** Duet (`arena-coop` bosses), Code-3 (`later-fixes` first, then `descent`, `cutscenes-5-8`)
-- **Not building:** Code-1 (merges and play-tests)
+- **Building now:** Duet (`arena-coop` bosses, `courtroom`), Code-3 (`later-fixes` first, then `descent`, `cutscenes-5-8`)
+- **Not building:** Code-1 (merges and play-tests). Code-1 stopped 2026-12-16, see Handoffs.
 To start building, a third chat waits until one of these two writes "stopped" here and pushes. Change this list when you start or stop.
 
 ## Running low on credits? Hand off first
@@ -46,15 +46,14 @@ The next chat reads the entry before touching that branch.
 
 ## Handoffs
 Format: `Lane | date | branch @ last commit | done | half-done | exact next step | broken`
-- (none yet)
+- Code-1 | 2026-12-16 | `merge-work-code1` @ ba943c6 (WIP, own branch only) | Merged `graphify` into `all-chapters` (02311c1) with ch25 planet fix (real continents, routes end on real cities). Ch16 shots 1 and 2 redone and shown to D. Ch26 rebuilt, already in `all-chapters`. | Ch23 shot 2 `revolution` rebuilt, foreground silhouettes too big, D has not seen it. | 1) Shrink the foreground figures in `src/cutscenes/ch23.js`, view, send D a real mp4. 2) Pull, merge ba943c6 into `all-chapters`. 3) Browser play-test `progression`. 4) Untested co-op: ch23, 24, 25, 26, 28, 29. | Nothing broken. D said 'chapter 20 planet': I assumed ch25 `orbit`, ask D to confirm.
 
 ## Merge queue (Code-1)
-Pushed and waiting for Code-1 to merge into `all-chapters`. Merged already: `fix-title-doors`, `cutscenes-1-4`, `coop-core`, `chapter-23` to `chapter-30`.
+Pushed and waiting for Code-1 to merge into `all-chapters`. Merged already: `fix-title-doors`, `cutscenes-1-4`, `coop-core`, `chapter-23` to `chapter-30`, `graphify`.
 1. `coop-polish` (74b4c74): small, ready
-1b. `graphify`: tooling only (CLAUDE.md, .gitignore, docs), no clashes expected
 2. `tavern` + `arena` (same commit e499f8e): after D plays them. Needs D's Firebase rules publish for other players
 3. `progression` (ae223df): needs a browser play-test first
-4. `arena-coop` (8c14b09): after a browser play-test, solo and 2 players
+4. `arena-coop` (9fa0e17): after a browser play-test, solo and 2 players
 Not queued: `descent` (in progress), `art-kit` (D decides), `boss-designs` (docs only, D decides).
 
 ## Shared files that clash
@@ -80,14 +79,19 @@ Only Code-1 fixes conflicts in these. Everyone else notes the change in their ro
 | Publish Firebase rules for tavern and arena | D | `tavern` (`firebase-rules.json`) | Waiting on D | D publishes the rules (other players need them) |
 | Progression: Codex and achievements | open | `progression` (ae223df) | Pushed, not merged, never browser-tested | Browser play-test, then merge. Codex entries exist only for ch6, 7, 8, 14, 15 |
 | Art kit and style guide | open | `art-kit` (93efa1b) | Pushed, not merged | D decides whether to merge |
-| Boss rework ch16 to 30 (see "Boss fights: D's new plan" below) | Duet | designs on `boss-designs`, build on `arena-coop` | Designs done (15 specs). `arena-coop` (8c14b09) pushed, not merged: 1 to 4 player arena layer (`src/fight/team.js`), ch16 Admiral and ch17 Overseer done, bot watch page in `tools/watch`. ch20, 23 and 29 bosses being built and polished by Duet, not pushed yet. Node test `tools/test_arena_team.mjs` passes, plus a 2-player run of both real bosses in node. NOT browser-tested | Play-test solo and with 2 players in a room, then merge owner merges. Touches `arena.js`, `BattleScene.js` (arena now also opens for rooms), `admiral.js`, `overseer.js`. Nobody else reworks the ch16 to 30 bosses |
-| Courtroom minigame design (design only, no code, not a builder) | Duet | `courtroom-design` | Design pushed (`docs/courtroom-design.md` on `courtroom-design`), docs only | D approves or redirects. No building until then. Not for merging yet |
+| Boss rework ch16 to 30 (see "Boss fights: D's new plan" below) | Duet | designs on `boss-designs`, build on `arena-coop` | Designs done (15 specs). `arena-coop` (1e7d06c) pushed, not merged: 1 to 4 player arena layer (`src/fight/team.js`) and all 15 bosses done: ch16 Admiral, ch17 Overseer, ch18 Iron Leviathan, ch19 Iron Caudillo, ch20 Marble Warship, ch21 Twin Engines, ch22 Endless Stalemate, ch23 Architect of Order, ch24 Axis of Aggression, ch25 Yellow Dragon, ch26 Iron Warden, ch27 Iron General, ch28 Border Drawer, ch29 Dividing Line, ch30 Rift Storm, each with its own arena look. Bot watch page in `tools/watch` with a button per boss. Node tests `tools/test_arena_team.mjs` and `tools/test_arena.mjs` pass, and all 15 bosses are won by bots in node, solo and 2 players. NOT browser-tested | Play-test solo and with 2 players in a room, then merge owner merges. Touches `arena.js`, `BattleScene.js` (arena now also opens for rooms), the boss files and `mod.js` of ch16 to 30. Nobody else reworks the ch16 to 30 bosses |
+| Courtroom minigame "Make the Case" (D approved building Dec 16) | Duet | `courtroom` (design on `courtroom-design`) | Valladolid 1550 case plays solo and co-op (fake 2-3 player room) in headless tests, not browser-tested yet. New files only in `src/courtroom/`, `data/courtroom/`, `tools/court/` (dev page) | Opens with `openCourt(scene, 'ch12')` from `src/courtroom/index.js`, adds its own scene, no main.js change. A ch12 world trigger would be Code-3's lane, not asked yet. Not for merging until D play-tests |
 | Per-location mood references | open | none | Parked | D saves reference images first |
 | Redraw cutscene people and scenes, chapters 1 to 4 | Code-3 (merged by Code-1) | `cutscenes-1-4` (2d5d219) | Merged into `all-chapters` | Done. The branch never registered ch1 to 4 in `src/cutscenes/index.js`, so I added them. Intro cutscenes of ch1 to 4 play all shots in a browser, no errors |
 | Painted cutscenes, chapters 5 to 8 | Code-3 | `cutscenes-5-8` (not on GitHub yet) | In progress | Draw every shot, play them in the game, push. New files `ch5.js` to `ch8.js` in `src/cutscenes/`, plus `anim` fields in the four chapter json files |
-| D's play-test fixes, chapters 28 to 30 (not bosses) | Code-3 | `later-fixes` | In progress | D's list: odd dark people after the ch30 portal, the missing line in the climate talk, burger and tank minigames, flags and bunting, Guatemala City fountain, long empty wait in the democracy game, plaques, buildings you can enter, better smoke and scenery. Touches `src/chapters/ch28` to `ch30` (no boss files), their json, `src/cutscenes/ch28.js` to `ch30.js` |
+| D's play-test fixes, chapters 23 to 30 (not bosses) | Code-3 | `later-fixes` | In progress | D's list. Ch30: missing climate line, flagpoles, bunting, fountain, burger and tank minigames, scenery. Ch23 to 30: plaques (`data/plaques/`) and buildings to enter (`data/interiors/`), which stop at ch22 today. `src/minigames/learn.js`: long empty wait after a wrong answer. `src/cutscenes/`: one shared smoke painter in place of plain ovals, all painted chapters. Not touching `src/fight/` or any boss file |
+| Burger game, ch30 (play-test list item 2) | D's burger chat | `burger` (f75289b, pushed, built on `later-fixes`) | Done 2026-12-16, not merged. Coop30 test passes, played solo in a browser. Not tried with two real players | D plays it by hand, then Code-1 merges after `later-fixes`. Only `ch30/kitchen.js` (new), `ch30/coop30.js`, its test and the play-test handoff changed |
+| Tank game, ch30 (play-test list item 3) | D's tank chat (stopped) | `tanks` (6634d06, from `later-fixes`) | Done and pushed 2026-12-16. Won, lost and clicked in a browser. D has not played it | D plays it at `tools/tank/` (no story needed). Code-1 merges after `later-fixes`. Files: new `ch30/square.js`, `ch30/games.js`, `ch30/tank3d.js`, `tools/tank/` |
+| Cutscene smoke, no more plain ovals (play-test list item 5) | D's smoke chat | `smoke` (d27313e, from `later-fixes`), local, not pushed | Done 2026-12-16. Painted shots checked, older cutscenes (ch5 to 15, 26) switched to the same smoke painter. 85 older shots play with no errors | Merge after or with `later-fixes` (merge owner). Touches `src/core/cine.js`, `src/core/backdrops.js`, `src/cutscenes/smoke.js` |
+| Cutscene art style, proven on chapter 24 (D asked directly, Dec 16) | D's scenery chat | `scenery` (local, from `smoke`) | In progress, claimed 2026-12-16 | Redo ch24 `march`, wait for D's OK, then shared painters (new files), the other ch24 shots and `docs/cutscene-style.md`. Touches `src/cutscenes/ch24.js` and new files only. Not touching `ch30.js` (D's chapter 30 cutscene chat has it), `ch23.js` or `smoke.js` |
 | Fix chapter 22 title overflow and door markers off the drawn doors | Duet (merged by Code-1) | `fix-title-doors` | Merged into `all-chapters` | Done. Conflicted with another title fix in MenuScene.js, kept Duet's version. Menu class page and unit 9 list checked in a browser |
 | Graphify setup (repo map so chats read less, tooling only, no game code) | Duet | `graphify` | Pushed, not merged. Adds CLAUDE.md rules, `.graphifyignore`, `docs/graphify.md`. No game code. `graphify-out/` is gitignored, each computer builds it (15 s, free) | Code-1 merges into `all-chapters`. Each chat installs graphifyy and runs `graphify claude install` locally (see docs/graphify.md) |
+| Graphify: finish the setup (play-test list item 7) | D's Graphify chat | `graphify-setup` (local, from `later-fixes`) | In progress, claimed 2026-12-16 | Pull `all-chapters` in, install the hooks, build the map, test it. Tooling and docs only (`docs/graphify.md`, play-test handoff), no game code |
 | Co-op polish 25/27/29 (ch25 timer text + dish channels, ch27 print count, ch29 crane timing) | Duet | `coop-polish` (74b4c74) | Pushed, not merged | Code-1 merges. The branch also edits BOARD.md, so keep the newer board when merging |
 
 ## Boss fights: D's new plan (Dec 15)

@@ -1,2 +1,5 @@
 .claude/
 .firebase/
+
+# Graphify map, built locally (see docs/graphify.md)
+graphify-out/
