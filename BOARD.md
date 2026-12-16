@@ -33,7 +33,7 @@ There is no Code-2. Older rows that say Code-2 mean Code-3.
 
 ## Builders: at most 2 at once
 Only 2 chats may be writing code at the same time. The others read, test, merge or wait. Merging and testing do not count as building.
-- **Building now:** Duet (`arena-coop` bosses), Code-3 (`descent`, `cutscenes-5-8`)
+- **Building now:** Duet (`arena-coop` bosses), Code-3 (`later-fixes` first, then `descent`, `cutscenes-5-8`)
 - **Not building:** Code-1 (merges and play-tests)
 To start building, a third chat waits until one of these two writes "stopped" here and pushes. Change this list when you start or stop.
 
@@ -85,6 +85,7 @@ Only Code-1 fixes conflicts in these. Everyone else notes the change in their ro
 | Per-location mood references | open | none | Parked | D saves reference images first |
 | Redraw cutscene people and scenes, chapters 1 to 4 | Code-3 (merged by Code-1) | `cutscenes-1-4` (2d5d219) | Merged into `all-chapters` | Done. The branch never registered ch1 to 4 in `src/cutscenes/index.js`, so I added them. Intro cutscenes of ch1 to 4 play all shots in a browser, no errors |
 | Painted cutscenes, chapters 5 to 8 | Code-3 | `cutscenes-5-8` (not on GitHub yet) | In progress | Draw every shot, play them in the game, push. New files `ch5.js` to `ch8.js` in `src/cutscenes/`, plus `anim` fields in the four chapter json files |
+| D's play-test fixes, chapters 28 to 30 (not bosses) | Code-3 | `later-fixes` | In progress | D's list: odd dark people after the ch30 portal, the missing line in the climate talk, burger and tank minigames, flags and bunting, Guatemala City fountain, long empty wait in the democracy game, plaques, buildings you can enter, better smoke and scenery. Touches `src/chapters/ch28` to `ch30` (no boss files), their json, `src/cutscenes/ch28.js` to `ch30.js` |
 | Fix chapter 22 title overflow and door markers off the drawn doors | Duet (merged by Code-1) | `fix-title-doors` | Merged into `all-chapters` | Done. Conflicted with another title fix in MenuScene.js, kept Duet's version. Menu class page and unit 9 list checked in a browser |
 | Graphify setup (repo map so chats read less, tooling only, no game code) | Duet | `graphify` | Pushed, not merged. Adds CLAUDE.md rules, `.graphifyignore`, `docs/graphify.md`. No game code. `graphify-out/` is gitignored, each computer builds it (15 s, free) | Code-1 merges into `all-chapters`. Each chat installs graphifyy and runs `graphify claude install` locally (see docs/graphify.md) |
 | Co-op polish 25/27/29 (ch25 timer text + dish channels, ch27 print count, ch29 crane timing) | Duet | `coop-polish` (74b4c74) | Pushed, not merged | Code-1 merges. The branch also edits BOARD.md, so keep the newer board when merging |
