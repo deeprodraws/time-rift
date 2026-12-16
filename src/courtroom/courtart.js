@@ -408,3 +408,40 @@ export function paintChair(scene) {
     P('#24150b', 1, 28, 24, 4);
   }, 5);
 }
+
+// An evidence card: an old sheet of paper with a ragged edge and a wax seal.
+export const CARD_W = 72, CARD_H = 58;
+export function paintCard(scene) {
+  return canvas(scene, 'court_card', CARD_W, CARD_H, ({ g, P, r, oval }) => {
+    P('rgba(0,0,0,0.35)', 3, 4, CARD_W - 3, CARD_H - 4);                // shadow
+    const paper = g.createLinearGradient(0, 0, CARD_W, CARD_H);
+    paper.addColorStop(0, '#efe2c2'); paper.addColorStop(1, '#d8c39a');
+    g.fillStyle = paper; g.fillRect(1, 1, CARD_W - 4, CARD_H - 4);
+    for (let x = 1; x < CARD_W - 3; x += 2) { if (r() < 0.5) P('#d2bb8e', x, 1, 2, 1); if (r() < 0.5) P('#c4ab7c', x, CARD_H - 4, 2, 1); }
+    for (let i = 0; i < 40; i++) P('rgba(120,90,50,0.10)', 2 + r() * (CARD_W - 6), 2 + r() * (CARD_H - 6), 1 + r() * 3, 1);
+    P('rgba(120,80,40,0.35)', 1, 1, 1, CARD_H - 4); P('rgba(255,255,255,0.35)', 2, 1, CARD_W - 5, 1);
+    oval('#5a0e0e', CARD_W - 9, 6, 6, 5);                                  // wax seal on the top edge
+    oval('#8e1a1a', CARD_W - 9, 5, 5, 4);
+    oval('#a32222', CARD_W - 10, 4, 3, 2);
+  }, 13);
+}
+
+// The Object button: a red wax seal on a dark plaque.
+export function paintObject(scene) {
+  return canvas(scene, 'court_object', 88, 56, ({ g, P, oval, glow }) => {
+    P('rgba(0,0,0,0.4)', 3, 4, 85, 52);
+    P('#2a120c', 1, 1, 84, 50); P('#4a2416', 2, 2, 82, 2); P('#1a0a06', 2, 48, 82, 2);
+    glow(43, 26, 34, '255,80,40', 0.25);
+    oval('#5a0e0e', 43, 26, 21, 19); oval('#8e1a1a', 43, 25, 19, 17); oval('#b52a22', 41, 22, 12, 10);
+    P('rgba(255,220,200,0.35)', 34, 15, 6, 2);
+  }, 17);
+}
+
+// A speech bubble for a claim, 9-slice style: drawn at any size.
+export function bubble(scene, gfx, x, y, w, h, tailX, tailY, lit) {
+  gfx.fillStyle(0x000000, 0.35).fillRoundedRect(x + 2, y + 3, w, h, 5);
+  gfx.fillStyle(0xf3e8cc, 1).fillRoundedRect(x, y, w, h, 5);
+  gfx.fillStyle(0xffffff, 0.35).fillRect(x + 4, y + 1, w - 8, 1);
+  gfx.fillStyle(0xf3e8cc, 1).fillTriangle(x + w - 2, y + h / 2 - 5, x + w - 2, y + h / 2 + 5, tailX, tailY);
+  gfx.lineStyle(1, lit ? 0xe9b949 : 0x4a2a16, 1).strokeRoundedRect(x, y, w, h, 5);
+}

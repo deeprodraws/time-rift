@@ -1,0 +1,154 @@
+{
+  "id": "ch12-valladolid",
+  "chapter": 12,
+  "title": "The Valladolid Debate",
+  "place": "Valladolid, Spain",
+  "year": "1550",
+  "room": "valladolid",
+  "you": "Las Casas",
+  "them": "Sepúlveda",
+  "youKey": "lascasas",
+  "themKey": "sepulveda",
+  "judges": [
+    "judge0",
+    "judge1",
+    "judge2"
+  ],
+  "intro": [
+    "In 1550 the king of Spain has stopped all new conquests.",
+    "He has called a special commission here in Valladolid to hear both sides.",
+    "Sepúlveda, a scholar who builds on Aristotle, says the conquest is fully justified.",
+    "You are Father Bartolomé de Las Casas, Dominican priest and bishop of Chiapas. Answer him."
+  ],
+  "charge": "Is the conquest of the Indians just?",
+  "claims": [
+    {
+      "id": "free",
+      "text": "We came to free the Indians from their unjust lords.",
+      "answer": "customs"
+    },
+    {
+      "id": "serve",
+      "text": "Some peoples were born to serve.",
+      "answer": "rational"
+    },
+    {
+      "id": "faith",
+      "text": "Conquest is needed to spread the faith.",
+      "answer": "peaceful"
+    },
+    {
+      "id": "lands",
+      "text": "Taking their lands is fully justified.",
+      "answer": "noharm"
+    },
+    {
+      "id": "human",
+      "text": "The Indians are not fully human.",
+      "answer": "brothers"
+    },
+    {
+      "id": "unseen",
+      "text": "Las Casas knows nothing of the Indies.",
+      "false": true,
+      "truth": "Las Casas had long experience in the West Indies. He was once a conqueror and an encomendero himself."
+    },
+    {
+      "id": "more",
+      "text": "The king has ordered more conquests this year.",
+      "false": true,
+      "truth": "In 1550 the king suspended all further conquests."
+    },
+    {
+      "id": "rubber",
+      "text": "This commission was called only to approve the conquest.",
+      "false": true,
+      "coop": true,
+      "truth": "The king called it to hear arguments for and against."
+    }
+  ],
+  "cards": [
+    {
+      "id": "customs",
+      "text": "Many admirable customs and achievements"
+    },
+    {
+      "id": "rational",
+      "text": "The inhabitants are rational people"
+    },
+    {
+      "id": "peaceful",
+      "text": "Convert only by peaceful means"
+    },
+    {
+      "id": "noharm",
+      "text": "They had never harmed Christians"
+    },
+    {
+      "id": "brothers",
+      "text": "The Indians are our brothers"
+    },
+    {
+      "id": "potosi",
+      "text": "Potosí made most of Peru's silver"
+    },
+    {
+      "id": "board",
+      "text": "A Board of Trade in Seville ran trade"
+    },
+    {
+      "id": "hacienda",
+      "text": "Haciendas grew food for the colonies"
+    },
+    {
+      "id": "pizarro",
+      "text": "Under 200 Spaniards took down the Inca"
+    },
+    {
+      "id": "viceroy",
+      "text": "Viceroys and law courts ran the colonies"
+    },
+    {
+      "id": "civilwar",
+      "text": "Civil war broke out in Peru in the 1540s"
+    },
+    {
+      "id": "aristotle",
+      "text": "Sepúlveda's 1548 book drew on Aristotle"
+    }
+  ],
+  "closing": {
+    "prompt": "Closing argument. Pick the two lines that make your whole case.",
+    "lines": [
+      {
+        "id": "c_brothers",
+        "text": "The Indians are our brothers, and Christ gave his life for them",
+        "good": true
+      },
+      {
+        "id": "c_peace",
+        "text": "Spread the faith, but only by peaceful means",
+        "good": true
+      },
+      {
+        "id": "c_silver",
+        "text": "The silver of Potosí makes Spain rich",
+        "good": false
+      },
+      {
+        "id": "c_labor",
+        "text": "Spain's rule depends on controlling Indian labor",
+        "good": false
+      }
+    ]
+  },
+  "outcome": {
+    "title": "What really happened",
+    "text": [
+      "The results of the debate were mixed. The crown had its own reasons to back Las Casas against the ambitions of the conquerors.",
+      "Sepúlveda's book was censored, and some of the worst abuses were moderated. But the conquests went on anyway, and the great age of conquest was over by the 1570s.",
+      "It was too little, too late. Still, Spaniards like Las Casas spoke out against the abuses, and the government cared whether its actions were legal and moral."
+    ]
+  },
+  "source": "Stearns, World Civilizations, chapter 12, section 12.1.6 Conquest and Morality"
+}
