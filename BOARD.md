@@ -54,7 +54,7 @@ Pushed and waiting for Code-1 to merge into `all-chapters`. Merged already: `fix
 1b. `graphify`: tooling only (CLAUDE.md, .gitignore, docs), no clashes expected
 2. `tavern` + `arena` (same commit e499f8e): after D plays them. Needs D's Firebase rules publish for other players
 3. `progression` (ae223df): needs a browser play-test first
-4. `arena-coop` (8c14b09): after a browser play-test, solo and 2 players
+4. `arena-coop` (b20dffa): after a browser play-test, solo and 2 players
 Not queued: `descent` (in progress), `art-kit` (D decides), `boss-designs` (docs only, D decides).
 
 ## Shared files that clash
@@ -80,7 +80,7 @@ Only Code-1 fixes conflicts in these. Everyone else notes the change in their ro
 | Publish Firebase rules for tavern and arena | D | `tavern` (`firebase-rules.json`) | Waiting on D | D publishes the rules (other players need them) |
 | Progression: Codex and achievements | open | `progression` (ae223df) | Pushed, not merged, never browser-tested | Browser play-test, then merge. Codex entries exist only for ch6, 7, 8, 14, 15 |
 | Art kit and style guide | open | `art-kit` (93efa1b) | Pushed, not merged | D decides whether to merge |
-| Boss rework ch16 to 30 (see "Boss fights: D's new plan" below) | Duet | designs on `boss-designs`, build on `arena-coop` | Designs done (15 specs). `arena-coop` (8c14b09) pushed, not merged: 1 to 4 player arena layer (`src/fight/team.js`), ch16 Admiral and ch17 Overseer done, bot watch page in `tools/watch`. ch20, 23 and 29 bosses being built and polished by Duet, not pushed yet. Node test `tools/test_arena_team.mjs` passes, plus a 2-player run of both real bosses in node. NOT browser-tested | Play-test solo and with 2 players in a room, then merge owner merges. Touches `arena.js`, `BattleScene.js` (arena now also opens for rooms), `admiral.js`, `overseer.js`. Nobody else reworks the ch16 to 30 bosses |
+| Boss rework ch16 to 30 (see "Boss fights: D's new plan" below) | Duet | designs on `boss-designs`, build on `arena-coop` | Designs done (15 specs). `arena-coop` (b20dffa) pushed, not merged: 1 to 4 player arena layer (`src/fight/team.js`) and 8 bosses done: ch16 Admiral, ch17 Overseer, ch20 Marble Warship, ch22 Endless Stalemate, ch23 Architect of Order, ch27 Iron General, ch28 Border Drawer, ch29 Dividing Line, each with its own arena look. Bot watch page in `tools/watch` with a button per boss. Node tests `tools/test_arena_team.mjs` and `tools/test_arena.mjs` pass, and all 8 bosses are won by bots in node, solo and 2 players. Left: ch18, 19, 21, 24, 25, 26, 30. NOT browser-tested | Play-test solo and with 2 players in a room, then merge owner merges. Touches `arena.js`, `BattleScene.js` (arena now also opens for rooms), the boss files and `mod.js` of ch16, 17, 20, 22, 23, 27, 28, 29. Nobody else reworks the ch16 to 30 bosses |
 | Courtroom minigame design (design only, no code, not a builder) | Duet | `courtroom-design` | Design pushed (`docs/courtroom-design.md` on `courtroom-design`), docs only | D approves or redirects. No building until then. Not for merging yet |
 | Per-location mood references | open | none | Parked | D saves reference images first |
 | Redraw cutscene people and scenes, chapters 1 to 4 | Code-3 (merged by Code-1) | `cutscenes-1-4` (2d5d219) | Merged into `all-chapters` | Done. The branch never registered ch1 to 4 in `src/cutscenes/index.js`, so I added them. Intro cutscenes of ch1 to 4 play all shots in a browser, no errors |
