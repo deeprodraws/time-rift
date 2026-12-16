@@ -12,6 +12,7 @@
 //   cairo     1919: hear the grievances, sail the Nile of new nations
 // All six games are learning games (src/minigames/learn/ch22.js).
 //
+export { stalemate as arena } from './stalemate.js';
 import { skipButton } from '../../core/testmode.js';
 import { paintArt } from './art.js';
 import { TILE } from '../../core/tiles.js';

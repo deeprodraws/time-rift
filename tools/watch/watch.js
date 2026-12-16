@@ -1,4 +1,4 @@
-// A page that plays the co-op boss fights (ch16, 17, 20, 23, 29) by itself, for watching
+// A page that plays the co-op boss fights (ch16, 17, 20, 22, 23, 27, 28, 29) by itself, for watching
 // on a phone. Two heroes: YOU (a bot steering the real arena hero) and FRIEND
 // (a second player, played by a bot that writes into a pretend room, the way a
 // real player's computer writes into Firebase). Only for showing the fights, not

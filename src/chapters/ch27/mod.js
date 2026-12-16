@@ -13,6 +13,7 @@
 //   favela    Rio, the 2000s: bring water up the hill (co-op), many voices
 // At the end the muralist's wall is painted with what you learned.
 //
+export { general as arena } from './general.js';
 import { skipButton } from '../../core/testmode.js';
 import { paintArt } from './art.js';
 import { TILE } from '../../core/tiles.js';
