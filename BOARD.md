@@ -34,7 +34,7 @@ There is no Code-2. Older rows that say Code-2 mean Code-3.
 ## Builders: at most 2 at once
 Only 2 chats may be writing code at the same time. The others read, test, merge or wait. Merging and testing do not count as building.
 - **Building now:** Duet (`arena-coop` bosses, `courtroom`), Code-3 (`later-fixes` first, then `descent`, `cutscenes-5-8`)
-- **Not building:** Code-1 (merges and play-tests)
+- **Not building:** Code-1 (merges and play-tests). Code-1 stopped 2026-12-16, see Handoffs.
 To start building, a third chat waits until one of these two writes "stopped" here and pushes. Change this list when you start or stop.
 
 ## Running low on credits? Hand off first
@@ -46,12 +46,11 @@ The next chat reads the entry before touching that branch.
 
 ## Handoffs
 Format: `Lane | date | branch @ last commit | done | half-done | exact next step | broken`
-- (none yet)
+- Code-1 | 2026-12-16 | `merge-work-code1` @ ba943c6 (WIP, own branch only) | Merged `graphify` into `all-chapters` (02311c1) with ch25 planet fix (real continents, routes end on real cities). Ch16 shots 1 and 2 redone and shown to D. Ch26 rebuilt, already in `all-chapters`. | Ch23 shot 2 `revolution` rebuilt, foreground silhouettes too big, D has not seen it. | 1) Shrink the foreground figures in `src/cutscenes/ch23.js`, view, send D a real mp4. 2) Pull, merge ba943c6 into `all-chapters`. 3) Browser play-test `progression`. 4) Untested co-op: ch23, 24, 25, 26, 28, 29. | Nothing broken. D said 'chapter 20 planet': I assumed ch25 `orbit`, ask D to confirm.
 
 ## Merge queue (Code-1)
-Pushed and waiting for Code-1 to merge into `all-chapters`. Merged already: `fix-title-doors`, `cutscenes-1-4`, `coop-core`, `chapter-23` to `chapter-30`.
+Pushed and waiting for Code-1 to merge into `all-chapters`. Merged already: `fix-title-doors`, `cutscenes-1-4`, `coop-core`, `chapter-23` to `chapter-30`, `graphify`.
 1. `coop-polish` (74b4c74): small, ready
-1b. `graphify`: tooling only (CLAUDE.md, .gitignore, docs), no clashes expected
 2. `tavern` + `arena` (same commit e499f8e): after D plays them. Needs D's Firebase rules publish for other players
 3. `progression` (ae223df): needs a browser play-test first
 4. `arena-coop` (b20dffa): after a browser play-test, solo and 2 players
