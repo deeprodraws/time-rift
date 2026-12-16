@@ -205,35 +205,95 @@ const face = (t, talking, seed) => [talking && Math.floor(t / 130) % 2 ? 1 : 0, 
 // ---------------------------------------------------------------- shot 1: the open sea
 
 function voyage(A) {
+  const SUN = [318, 92];
+  // a sky that is clearing after the storm off the Cape: dark cloud heaps with the sun burning underneath
   A.image(A.bake('c16_voyage_bg', W, H, c => {
-    wash(c, ['#3f9ec0', '#7cd0cc', '#d8ecd0', '#ffe0bc'], 0, 96);
-    const pale = ['#c8b8d0', '#f4e4e4', '#fffaf2'];
-    cloud(c, 60, 52, 1.1, pale, 3); cloud(c, 196, 30, 0.7, pale, 8); cloud(c, 342, 58, 1.35, pale, 4); cloud(c, 462, 24, 0.9, pale, 12);
-    cloud(c, 120, 88, 0.6, ['#d8a8b8', '#ffd8c8', '#fff0dc'], 6); cloud(c, 420, 90, 0.7, ['#d8a8b8', '#ffd8c8', '#fff0dc'], 9);
-    wash(c, ['#b8ece0', '#46ccd0', '#14a8c4', '#0c86aa', '#0a6890'], 96, H);
+    wash(c, ['#10263c', '#1e4a66', '#4a6a80', '#b0705c', '#f0985a', '#ffc878', '#ffe8a8'], 0, 98);
     const r = rnd(11);
-    for (let i = 0; i < 260; i++) { const d = r(); rect(c, d < 0.5 ? '#7adcd8' : '#0e90b0', r() * W, 98 + d * d * 170, 3 + d * 26, 1); }
-    rect(c, '#e8fbf0', 0, 96, W, 1);
+    for (let i = 0; i < 20; i++) rect(c, '#ffe0b8', r() * W, r() * 40, 1, 1);
+    const storm = ['#142238', '#2c4260', '#e89058'];
+    cloud(c, 40, 30, 2.4, storm, 3); cloud(c, 150, 16, 2.0, storm, 8); cloud(c, 420, 24, 2.6, storm, 4); cloud(c, 330, 10, 1.8, storm, 12);
+    cloud(c, 230, 58, 1.2, ['#6a4a60', '#d08068', '#ffd098'], 6); cloud(c, 80, 74, 0.9, ['#6a4a60', '#d08068', '#ffd098'], 9); cloud(c, 440, 70, 1.0, ['#6a4a60', '#d08068', '#ffd098'], 2);
+    // the sun and its glow
+    for (let i = 7; i > 0; i--) oval(c, ['#ffe8b0', '#ffdc94', '#ffc87c', '#f8a864', '#e88a58', '#c86a50', '#9a5048'][7 - i], SUN[0], SUN[1], 8 + i * 12, 6 + i * 7);
+    oval(c, '#fffaea', SUN[0], SUN[1], 9, 9);
+    // the sea, darkest near us, bright where the sun lies on it
+    wash(c, ['#ffd890', '#c8905c', '#3c7a8a', '#164e6c', '#0a3450', '#06223a'], 98, H);
+    for (let i = 0; i < 280; i++) { const d = r(); rect(c, d < 0.5 ? '#2c6c88' : '#0a2e48', r() * W, 100 + d * d * 170, 3 + d * 30, 1 + (d > 0.7 ? 1 : 0)); }
+    // the glitter path under the sun, wider toward us
+    for (let i = 0; i < 260; i++) { const k = Math.pow(r(), 1.3), y = 100 + k * 120, hw = 8 + k * 70; rect(c, r() > 0.45 ? '#ffe8b0' : '#ffc878', SUN[0] + (r() * 2 - 1) * hw, y, 2 + k * 8, 1); }
+    rect(c, '#ffe8c0', 0, 98, W, 1);
+    // the Cape: a flat-topped headland of dark rock on the left, breakers at its foot
+    poly(c, '#2a3048', curve([[-10, 100], [-6, 70], [14, 62], [70, 60], [112, 64], [136, 84], [168, 96], [190, 100]]));
+    onto(c, () => { for (let i = 0; i < 12; i++) stroke(c, '#1a2034', [[8 + i * 13, 62 + (i % 3) * 3], [4 + i * 13, 100]], 2); poly(c, '#00000033', [[90, 60], [190, 100], [90, 100]]); });
+    rect(c, '#3c4258', 0, 62, 118, 2);
+    poly(c, '#6a7088', [[160, 100], [210, 96], [262, 100]]);     // a hazy spur beyond
+    for (let i = 0; i < 12; i++) oval(c, '#f0f4f4', 6 + i * 15, 100 + (i % 2), 8, 1.4);
+    rect(c, '#e8d8c0', 0, 99, 190, 1);
   }));
-  const sea = A.live((c, f) => {
-    swell(c, f, 96, { seed: 5, n: 34 });
-    carrack(c, 408, 116, 0.34, f, 9);
-    carrack(c, 62, 126, 0.46, f, 4);
-    carrack(c, 344, 152, 0.82, f, 2);
-    carrack(c, 190, 188, 1.42, f, 0);
-    swell(c, f, 176, { seed: 21, n: 12, depth: 96 });
-    for (let i = 0; i < 5; i++) gull(c, ((i * 118 + f * (1.6 + i * 0.3)) % 560) - 40, 36 + (i * 29) % 54 + Math.sin(f / 9 + i) * 5, 0.8 + (i % 3) * 0.3, f, i);
+  // sun rays through the cloud gaps, breathing slowly
+  A.live((c, f) => {
+    for (let i = 0; i < 9; i++) {
+      const a = Math.PI * (0.55 + i * 0.048) + Math.sin(f / 40 + i) * 0.012;
+      c.globalAlpha = 0.07 + 0.04 * Math.sin(f / 17 + i * 1.7);
+      poly(c, '#ffe0a0', [[SUN[0] - 4, SUN[1]], [SUN[0] + 4, SUN[1]], [SUN[0] + Math.cos(a + 0.03) * 400, SUN[1] - Math.sin(a + 0.03) * 400], [SUN[0] + Math.cos(a - 0.03) * 400, SUN[1] - Math.sin(a - 0.03) * 400]]);
+    }
+    c.globalAlpha = 1;
   });
-  return { tick(t) { zoomTo(A, 1 + ease(t / 11000) * 0.14, 200, 150); void sea; } };
+  const sea = A.live((c, f) => {
+    swell(c, f, 98, { seed: 5, n: 38, dark: '#06253c', foam: '#d8ecee' });
+    // glints dancing on the path of light
+    for (let i = 0; i < 40; i++) { const k = (i * 37 % 100) / 100, x = SUN[0] + (Math.sin(f / 5 + i * 2.1) * (6 + k * 50)), y = 102 + k * 100; if ((f + i) % 5 < 2) rect(c, '#fff4d0', x, y, 2 + k * 5, 1); }
+    // a sailor leaping dolphin pair, now and then
+    for (let d = 0; d < 2; d++) {
+      const k = ((f * 0.5 + d * 24) % 120) / 120; if (k > 0.35) continue;
+      const u = k / 0.35, x = 240 + d * 30 + u * 70, y = 176 - Math.sin(u * Math.PI) * 24 + d * 10;
+      poly(c, '#2a4a60', [[x - 9, y + 3], [x - 2, y - 4], [x + 6, y - 3], [x + 10, y + 1], [x + 2, y + 3]]); poly(c, '#6a90a8', [[x - 6, y + 2], [x, y - 2], [x + 6, y - 1]]);
+      poly(c, '#2a4a60', [[x - 9, y + 3], [x - 14, y - 1], [x - 12, y + 5]]);
+    }
+    carrack(c, 424, 118, 0.3, f, 9);
+    carrack(c, 70, 124, 0.4, f, 4);
+    carrack(c, 330, 150, 0.85, f, 2);
+    carrack(c, 176, 192, 1.5, f, 0);
+    swell(c, f, 176, { seed: 21, n: 12, depth: 96, dark: '#06253c', foam: '#e4f2f0' });
+    for (let i = 0; i < 4; i++) gull(c, ((i * 140 + f * (1.4 + i * 0.3)) % 560) - 40, 30 + (i * 29) % 50 + Math.sin(f / 9 + i) * 5, 0.9 + (i % 3) * 0.35, f, i);
+    // spray flung off the near ship's bow
+    for (let i = 0; i < 26; i++) { const k = ((f * 1.3 + i * 5) % 34) / 34; rect(c, '#e8f8f8', 236 + (i % 7) * 4 + k * 26, 214 - Math.sin(k * Math.PI) * 26 - (i % 5), 1 + (k < 0.5 ? 1 : 0), 1); }
+    // the whole picture warmed by the low sun, the corners falling away into dusk
+    c.globalAlpha = 0.1; rect(c, '#ff9a48', 0, 0, W, H);
+    for (let i = 0; i < 5; i++) { c.globalAlpha = 0.06; rect(c, '#02060e', 0, i * 4, W, 4); rect(c, '#02060e', 0, 0, 5 - i, H); rect(c, '#02060e', W - 5 + i, 0, 5 - i, H); }
+    c.globalAlpha = 1;
+  });
+  // the rail of our own ship in the dark foreground, two sailors holding on and looking out
+  A.image(A.bake('c16_voyage_rail', W, 120, c => {
+    for (let x = 6; x < W; x += 40) { poly(c, '#1a1018', [[x, 52], [x + 10, 52], [x + 12, 104], [x - 2, 104]]); rect(c, '#4a2c24', x + 1, 52, 2, 50); }
+    rect(c, '#24141a', 0, 40, W, 14); rect(c, '#5a3a2c', 0, 40, W, 3); rect(c, '#140a10', 0, 100, W, 20);
+    stroke(c, '#241218', [[0, 0], [60, 40]], 2); stroke(c, '#241218', [[W, 0], [W - 70, 42]], 2); stroke(c, '#241218', [[30, 0], [96, 40]], 1);
+    const sailor = (x, y, s, hat) => {
+      poly(c, '#120a10', [[x - 5 * s, y], [x - 6 * s, y - 13 * s], [x - 4 * s, y - 19 * s], [x + 4 * s, y - 19 * s], [x + 6 * s, y - 13 * s], [x + 5 * s, y]]);
+      stroke(c, '#120a10', [[x - 5 * s, y - 14 * s], [x - 9 * s, y - 2 * s]], 3 * s * 0.6);
+      oval(c, '#120a10', x, y - 25 * s, 3.4 * s, 3.8 * s);
+      if (hat) { rect(c, '#120a10', x - 5 * s, y - 28 * s, 10 * s, 2 * s); rect(c, '#120a10', x - 3 * s, y - 32 * s, 6 * s, 4 * s); }
+      rect(c, '#f09a58', x + 3 * s, y - 22 * s, 1, 18 * s);        // rim of the sunset on the shoulder
+      rect(c, '#f09a58', x + 2 * s, y - 28 * s, 2 * s, 2 * s);
+    };
+    sailor(396, 44, 1.5, true); sailor(436, 45, 1.7, false); sailor(462, 44, 1.3, true);
+    // a lantern hung from the rail, already lit against the coming dusk
+    rect(c, '#140a10', 120, 20, 2, 22); rect(c, '#140a10', 114, 20, 14, 2); rect(c, '#140a10', 116, 40, 10, 2);
+  }, { outline: true }), 0, 150);
+  A.live((c, f) => { oval(c, '#ffd070', 121, 190, 3, 4); c.globalAlpha = 0.18 + 0.06 * Math.sin(f / 3); oval(c, '#ffb050', 121, 190, 15, 15); c.globalAlpha = 1; });
+  return { tick(t) { zoomTo(A, 1 + ease(t / 11000) * 0.12, 260, 150); void sea; } };
 }
 
 // ---------------------------------------------------------------- shot 2: on deck
 
 function deck(A) {
   A.image(A.bake('c16_deck_sky', W, H, c => {
-    wash(c, ['#2f86b8', '#6cc4cc', '#cfead2', '#ffdcae'], 0, 168);
-    wash(c, ['#57c8cc', '#159ab8', '#0c6c90'], 168, H);
-    rect(c, '#e8fbf0', 0, 168, W, 1);
+    wash(c, ['#244c7c', '#5a7aa8', '#c8908c', '#f4a874', '#ffd48c'], 0, 168);
+    wash(c, ['#f0b070', '#3a8aa0', '#126088', '#0a4268'], 168, H);
+    for (const [x, w] of [[400, 18], [420, 40], [446, 70], [430, 110]]) rect(c, '#ffe4a8', x, 170 + (w > 60 ? 8 : 0) + (w > 100 ? 12 : 0), w, 1);   // the sun path
+    oval(c, '#ffe8b0', 470, 160, 16, 12); oval(c, '#fffaea', 470, 162, 8, 6);
+    rect(c, '#ffe8c0', 0, 168, W, 1);
   }));
   const clouds = A.image(A.bake('c16_deck_clouds', 720, 170, c => {
     const pale = ['#c0b4d0', '#f2e6e8', '#fffcf4'];
@@ -269,6 +329,22 @@ function deck(A) {
   const railImg = A.image(rail, 0, 196);
   const gama = A.image(daGama(A, [0, 0, 0]), 112, 76);
   const guide = A.image(pilot(A, [0, 0, 0]), 252, 74);
+  // far off, an Arab dhow with its slanting sail, and glints on the swell
+  A.live((c, f) => {
+    const bob = Math.sin(f / 7) * 1.2, x = 400 - (f * 0.05) % 60, y = 168;
+    poly(c, '#2a1c20', [[x - 16, y + bob], [x + 16, y + bob], [x + 10, y + 5 + bob], [x - 12, y + 5 + bob]]);
+    poly(c, '#f4e2bc', [[x - 2, y - 24 + bob], [x - 2, y - 2 + bob], [x + 18, y - 2 + bob]]); stroke(c, '#2a1c20', [[x - 2, y - 26 + bob], [x - 2, y - 1 + bob]], 1);
+    for (let i = 0; i < 26; i++) { const k = (i * 29 % 100) / 100; if ((f + i * 3) % 6 < 2) rect(c, '#fff0c8', 396 + Math.sin(f / 6 + i) * (6 + k * 60), 171 + k * 24, 2 + k * 4, 1); }
+  });
+  // a lantern swinging from the rigging, and the sunset laid over the whole picture
+  A.live((c, f) => {
+    const sw = Math.sin(f / 9) * 3;
+    rect(c, '#1c1014', 354, 0, 1, 32); oval(c, '#1c1014', 354 + sw, 36, 5, 6); oval(c, '#ffd070', 354 + sw, 37, 3, 4);
+    c.globalAlpha = 0.16 + 0.04 * Math.sin(f / 4); oval(c, '#ffb050', 354 + sw, 37, 16, 16);
+    c.globalAlpha = 0.11; rect(c, '#ff9a48', 0, 0, W, H);
+    for (let i = 0; i < 5; i++) { c.globalAlpha = 0.07; rect(c, '#02060e', 0, 0, 5 - i, H); rect(c, '#02060e', W - 5 + i, 0, 5 - i, H); }
+    c.globalAlpha = 1;
+  });
   return {
     tick(t, say) {
       const rock = Math.sin(t / 900);
