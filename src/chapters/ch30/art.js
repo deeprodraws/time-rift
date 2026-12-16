@@ -282,19 +282,51 @@ function paintBerlin(T) {
   // steel tank traps, raked sand and a strip of wire
   T('c30_trap', 20, 16, p => { p.L('#4a4a52', 2, 14, 16, 3, 2); p.L('#4a4a52', 17, 14, 3, 3, 2); p.L('#6a6a74', 10, 2, 10, 15, 2); p.L('#8a8a94', 3, 13, 9, 4); });
   T('c30_wire', 48, 16, p => { for (let x = 0; x < 48; x += 12) { p.R('#3a3a42', x + 2, 2, 2, 14); } for (let x = 0; x < 48; x++) { p.R('#5a5a64', x, 5 + Math.round(Math.sin(x / 2) * 1.5), 1, 1); p.R('#5a5a64', x, 10 + Math.round(Math.cos(x / 2) * 1.5), 1, 1); } }, true);
-  // the slab of Wall that the co-op quest breaks: whole, chipped, then open
-  const slab = (key, stage) => T(key, 36, 42, p => {
-    const { R, A, E } = p;
-    R('#c8c8c0', 2, 6, 32, 36); R('#e0e0d8', 2, 6, 32, 1);
-    E('#d8d8d0', 18, 6, 17, 4); R('#f0f0e8', 4, 3, 28, 2);
-    R('#9a9a94', 33, 6, 1, 36); R('#b0b0a8', 2, 6, 1, 36);
-    const paint = ['#e84a6a', '#3ab0e0', '#f2d040', '#5ac05a', '#9a5ae0'];
-    for (let i = 0; i < 6; i++) { const x = 4 + hash(i, 2) * 24, y = 10 + hash(i, 3) * 26; E(paint[i % 5], x, y, 3 + hash(i, 4) * 4, 2 + hash(i, 5) * 3, 0.85); }
-    for (let i = 0; i < 5; i++) R(paint[(i + 2) % 5], 6 + i * 5, 26 + Math.round(Math.sin(i) * 3), 4, 2);
-    if (stage >= 1) for (let i = 0; i < 9; i++) { const x = 6 + hash(i, 8) * 22, y = 12 + hash(i, 9) * 24; E('#6a6a66', x, y, 2, 1.6); E('#4a4a48', x + 0.5, y + 0.5, 1, 0.8); }
-    if (stage >= 2) { E('#0c0a14', 18, 26, 9, 11); E('#ffe6a8', 18, 26, 6, 8, 0.45); E('#fff4d8', 17, 25, 3, 4, 0.6); for (let i = 0; i < 6; i++) R('#9a9a94', 8 + i * 4, 38 + (i % 2), 3, 2); }
-  });
-  slab('c30_slab', 0); slab('c30_slab_hit', 1); slab('c30_slab_open', 2);
+  // the stretch of Wall that the co-op quest breaks: whole, cracked, badly
+  // cracked, then knocked through. Same height and paint as the Wall beside it
+  // (theWall in buildings.js) and as wide as the gap it fills.
+  const slab = (key, stage) => T(key, 48, 40, p => {
+    const { R } = p, face = '#d8d4c8';
+    R('#b4b0a6', 0, 0, 48, 14); R(face, 0, 14, 48, 26);
+    for (let i = 0; i < 60; i++) R(i % 2 ? '#c6c2b6' : '#e6e2d8', hash(i, 1) * 47, 18 + hash(i, 2) * 21);
+    // two painted panels, a bird and a sun
+    R('#2a78b0', 3, 19, 20, 17); R('#e8a828', 25, 19, 20, 17);
+    R('#f4f4f0', 8, 27, 10, 3); R('#f4f4f0', 11, 23, 3, 4); R('#f4f4f0', 14, 25, 2, 2); R('#f4f4f0', 17, 26, 3, 2);
+    R('#fff0a0', 32, 24, 6, 7); R('#fff0a0', 31, 25, 8, 5); for (const [x, y] of [[34, 21], [34, 33], [28, 27], [41, 27]]) R('#fff0a0', x, y, 2, 2);
+    for (const x of [0, 23, 47]) R('#8a867c', x, 17, 1, 23);      // the joints between slabs
+    R('#8a867c', 0, 9, 48, 9); R('#e8e4da', 0, 10, 48, 5); R('#ffffff', 0, 10, 48, 1); R('#b0aca2', 0, 15, 48, 2);   // the pipe
+    R('#6a665e', 0, 38, 48, 2);
+    // a crack is a jagged dark line with a lit lip under it
+    const crack = pts => {
+      for (let k = 1; k < pts.length; k++) {
+        const [x0, y0] = pts[k - 1], [x1, y1] = pts[k], n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0));
+        for (let i = 0; i <= n; i++) { const x = x0 + (x1 - x0) * i / n, y = y0 + (y1 - y0) * i / n; R('#f8f6ee', x + 1, y); R('#2a2630', x, y); }
+      }
+    };
+    if (stage === 1 || stage === 2) {
+      crack([[24, 28], [21, 24], [22, 21], [18, 17]]); crack([[24, 28], [28, 30], [27, 33], [31, 38]]); crack([[24, 28], [19, 30], [16, 29]]);
+    }
+    if (stage === 2) {
+      crack([[24, 28], [27, 23], [33, 22], [35, 17], [39, 15]]); crack([[24, 28], [22, 33], [15, 34], [12, 39]]);
+      crack([[19, 30], [11, 25], [6, 26], [1, 23]]); crack([[28, 30], [36, 31], [40, 35], [47, 34]]); crack([[22, 21], [26, 13], [24, 10]]);
+      R('#2a2630', 22, 26, 5, 5); R('#2a2630', 23, 25, 3, 7); R('#f8f6ee', 27, 27, 1, 4);   // where the hammer lands
+    }
+    if (stage === 3) {
+      // knocked through: clear the middle, leaving a ragged stump at each side
+      const c = p.c;
+      for (let y = 0; y < 40; y++) {
+        const l = 7 + Math.round(hash(y >> 2, 4) * 6) - (y > 32 ? 2 : 0), r = 40 - Math.round(hash(y >> 2, 5) * 6) + (y > 32 ? 2 : 0);
+        c.clearRect(l, y, r - l, 1);
+        R('#6a665e', l - 2, y, 2, 1); R('#8a867c', r, y, 2, 1);
+      }
+      R('#8a5a3a', 11, 22, 5, 1); R('#8a5a3a', 33, 29, 6, 1); R('#8a5a3a', 12, 31, 3, 1);   // bent steel
+      for (let i = 0; i < 16; i++) {   // the rubble
+        const x = 8 + hash(i, 6) * 30, y = 33 + hash(i, 7) * 5, w = 2 + Math.round(hash(i, 8) * 4);
+        R('#6a665e', x, y + 1, w, 2); R(i % 5 === 0 ? '#2a78b0' : i % 7 === 0 ? '#e8a828' : '#c8c4b8', x, y, w, 2); R('#eeeae0', x, y, w, 1);
+      }
+    }
+  }, true);
+  ['c30_slab', 'c30_slab_hit', 'c30_slab_hit2', 'c30_slab_open'].forEach((key, i) => slab(key, i));
   // a West Berlin street lamp and a newspaper kiosk, a little boxy car
   T('c30_oldlamp', 14, 52, p => { p.R('#2a2a34', 6, 12, 2, 38); p.R('#4a4a58', 6, 12, 1, 38); p.R('#2a2a34', 3, 10, 8, 2); p.block('#2a2a34', 4, 2, 6, 3); p.R('#ffe6a0', 4, 5, 6, 5); p.R('#2a2a34', 6, 5, 1, 5); p.block('#2a2a34', 4, 48, 6, 4); });
   T('c30_kiosk', 40, 46, p => {
