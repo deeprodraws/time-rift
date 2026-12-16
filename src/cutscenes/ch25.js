@@ -3,9 +3,10 @@
 // two faces of the new world and one shared sky at the end.
 // Original art, painted in code. See src/core/anime.js for the kit.
 
-import { rect, poly, oval, blob, curve, stroke, onto, rnd, wash, cloud } from '../core/anime.js';
+import { rect, poly, oval, blob, curve, stroke, onto, rnd, wash } from '../core/anime.js';
+import { cloud, plume, mist } from './smoke.js';
 import { W, H, ease, zoomTo, riftTear, heroParty } from './kit.js';
-import { plume, glints } from './ch21.js';
+import { glints } from './ch21.js';
 
 // ---------------------------------------------------------------- shared pieces
 
@@ -305,8 +306,13 @@ function planet(A) {
     c.restore();
     for (let y = 0; y < H; y++) for (let x = 222; x < W; x++) if (right(x, y) && !right(x - 1, y)) { rect(c, '#1c0c1c', x - 3, y, 6, 1); rect(c, '#f4e4b0', x - 1, y, 2, 1); }
   }));
+  A.live((c, f) => {
+    for (const [x, h, p] of [[423, 110, 9], [361, 140, 4], [305, 120, 0]]) plume(c, f + p * 7, x, 169 - h, { h: 64, r0: 5, r1: 23, wind: 128, bend: 1.2, n: 22, life: 120, seed: p, fade: 0.6, light: [-0.7, -0.6], cols: ['#221f1e', '#3f3a35', '#655d50', '#968a6c', '#c4b684'] });
+  });
   const r = A.live((c, f) => {
-    for (const [x, h, p] of [[305, 120, 0], [361, 140, 4], [423, 110, 9]]) plume(c, f + p, x, 168 - h, { r: 5, rise: 70, lean: 46, speed: 0.08, cols: ['#3c3834', '#5c5650', '#7c766c'] });
+    c.save(); c.beginPath(); c.moveTo(264, 0); c.lineTo(W, 0); c.lineTo(W, 176); c.lineTo(238, 176); c.closePath(); c.clip();
+    mist(c, f, { x0: 262, x1: W, y: 156, h: 20, speed: 0.35, seed: 4, gap: 0.2, alpha: 0.5, cols: ['#746a4c', '#9c9064', '#c8b880'] });      // smog lying between the works
+    c.restore();
     // haze that thickens over the factories
     c.globalAlpha = 0.16; for (let i = 0; i < 4; i++) { const y = 40 + i * 30 + Math.sin(f / 9 + i) * 4; poly(c, '#d8c890', [[262 - y * 0.15, y], [W, y - 6], [W, y + 18], [262 - (y + 18) * 0.15, y + 18]]); } c.globalAlpha = 1;
     // the cranes' loads swinging on the left

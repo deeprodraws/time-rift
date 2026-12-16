@@ -1,0 +1,46 @@
+{
+  "plaza": [
+    {"at": [8, 7], "name": "The Palace", "text": ["One party, the PRI, ruled Mexico from the 1940s to 2000. It offered calm and steady government.", "Over time people saw more corruption and less help for the poor."]},
+    {"at": [34, 6], "name": "The Great Wall", "text": ["Murals told the story of the revolution to people who could not read. Posters later did the job faster.", "Pictures of the past gave new ideas old roots."]},
+    {"at": [41, 10], "name": "Old Church", "text": ["Most Latin Americans are Catholic. Protestant churches have also grown, often in poor city districts.", "About 15 to 20 percent of the people now belong to them."]},
+    {"at": [21, 11], "name": "Plaza Fountain", "text": ["City people multiplied three times as fast as the whole population. There were never enough jobs.", "By the 1980s about half of Latin Americans lived in cities and large towns."]},
+    {"at": [9, 23], "name": "Market Stalls", "text": ["NAFTA joined Mexico, the United States and Canada in free trade in 1994.", "The north of Mexico gained factories and trade. The south, with many Indian farmers, grew poorer."]},
+    {"at": [33, 23], "name": "Coffee Stall", "text": ["Many Mexicans went north to find work in the United States. The money they earned was better.", "By the 1970s over 750,000 people a year crossed the border without papers."]},
+    {"at": [33, 15], "name": "Bench in the Shade", "text": ["From 1900 to 2000 the average life in Latin America became twice as long. Twice as many people could read.", "The gap between rich and poor stayed very wide."]}
+  ],
+  "coast": [
+    {"at": [8, 8], "name": "Coffee Estate", "text": ["A few families and companies held most of the good land in Guatemala.", "Most country people were Indians who owned little or nothing. Many were often ill."]},
+    {"at": [27, 23], "name": "Fruit Company Warehouse", "text": ["United Fruit shipped bananas to the world. It was the largest foreign company in the country.", "It asked the United States government to act against the land reform, and it was heard."]},
+    {"at": [16, 15], "name": "Banana Field", "text": ["The reform of 1953 took only land that big owners were not using.", "It was meant to give poor farmers a field of their own."]},
+    {"at": [30, 8], "name": "Coffee Bushes", "text": ["When coffee and banana prices fell abroad, the whole country suffered.", "That is the danger of living from one or two crops."]},
+    {"at": [36, 20], "name": "Army Truck", "text": ["In 1954 a force set up with help from the CIA marched into Guatemala. President Arbenz fell.", "The new rulers took the land back. Years of violence followed, and Indian villages suffered most."]},
+    {"at": [23, 8], "name": "Village Homes", "text": ["In the 1970s and later, soldiers attacked many Indian villages. People were jailed and killed.", "Rigoberta Menchú, a Quiché woman, told the world what had happened to her family."]}
+  ],
+  "cuba": [
+    {"at": [11, 6], "name": "Mountain Camp", "text": ["In 1953 Castro and a few friends attacked an army post. They failed and he went to prison.", "In 1956 he came back by boat from Mexico and hid in the mountains with a small force."]},
+    {"at": [29, 9], "name": "Village School", "text": ["After the revolution Cuba put much effort into schools, doctors and homes, above all in the countryside.", "It became one of the best in the region for health and education."]},
+    {"at": [10, 13], "name": "Printing Press", "text": ["The new rulers used bright posters to spread their plans. Other papers and voices were silenced.", "People who disagreed could lose their freedom."]},
+    {"at": [8, 24], "name": "Sugar Cane", "text": ["Cuba lived from sugar. After 1961 the United States refused to trade with the island.", "The Soviet Union bought the sugar and sent cheap oil. When it collapsed in the 1990s, life became hard."]},
+    {"at": [18, 10], "name": "Supply Truck", "text": ["Farms became collective and foreign firms lost their property. The state ran the economy.", "In 1961 Cuban exiles landed with American support. The attack failed."]},
+    {"at": [38, 23], "name": "Farm Homes", "text": ["Nearly a million Cubans left the island in the years after 1959. Many were from the middle class.", "Others stayed and hoped for a fairer life."]},
+    {"at": [24, 4], "name": "Mountain Pass", "text": ["Che Guevara tried to bring revolution to Bolivia. He was killed there in 1967.", "His picture is still known around the world."]}
+  ],
+  "santiago": [
+    {"at": [18, 7], "name": "Presidential Palace", "text": ["On September 11, 1973 the armed forces bombed and took this palace. President Allende died inside.", "The United States had worked to weaken his government."]},
+    {"at": [23, 17], "name": "Guarded Bank", "text": ["Soldiers stand at banks and fuel stations. Buses have stopped and money has lost its value.", "Allende's government had taken over banks and big industries."]},
+    {"at": [13, 13], "name": "Radio Kiosk", "text": ["Each morning people turned on the radio to learn if the army had taken over in the night.", "Everyone felt that something was coming. No one knew who would move first."]},
+    {"at": [16, 12], "name": "Street Barrier", "text": ["After the coup General Pinochet ruled Chile. About 3,000 people were killed or disappeared.", "More than 80,000 were arrested for their politics. Over 200,000 went into exile."]},
+    {"at": [28, 23], "name": "Quiet Bench", "text": ["Chile returned to democracy in 1990. Families still asked what had happened to the missing.", "In 1998 Pinochet was arrested in London. He was later released and never stood trial."]},
+    {"at": [12, 22], "name": "The Priest's Square", "text": ["Some clergy spoke up for the poor and paid with their lives.", "Archbishop Oscar Romero of El Salvador was murdered in 1980 after he called for reform."]},
+    {"at": [40, 14], "name": "Wide Avenue", "text": ["Generals ruled Brazil, Argentina and Peru too. They said they stood above party quarrels.", "In Argentina thousands disappeared. Mothers marched in a Buenos Aires square to ask for their children."]}
+  ],
+  "favela": [
+    {"at": [24, 3], "name": "Hilltop Tap", "text": ["These districts began without water, power or drains. The city had not planned for them.", "Neighbors worked together and won these basic services step by step."]},
+    {"at": [17, 6], "name": "Houses on the Hill", "text": ["People added rooms when they had money for bricks. Many families came from the poor countryside.", "New arrivals found that the city did not have enough jobs."]},
+    {"at": [37, 12], "name": "Community Drums", "text": ["Samba grew from African music in Brazil. Millions of enslaved Africans had been brought there.", "Tango was born in the poor districts of Buenos Aires."]},
+    {"at": [23, 12], "name": "Long Stairway", "text": ["In 1999 thousands joined a mass called the Cry of the Excluded. It spoke for Brazil's poor.", "More than a third of all Brazilians were poor at that time."]},
+    {"at": [5, 24], "name": "Street Market", "text": ["Many women work in markets and services. They earn money and have a say in local politics.", "In 2011 Dilma Rousseff became the first woman to lead Brazil."]},
+    {"at": [33, 24], "name": "Samba Square", "text": ["Brazil's economy grew well under Lula and new oil was found at sea.", "Later came a slowdown and corruption scandals. In 2018 voters chose a right-wing leader."]},
+    {"at": [24, 18], "name": "Crowded City", "text": ["By 2012 São Paulo had over 18 million people. Families were getting smaller by then.", "More girls had gone to school, and many women chose to have fewer children."]}
+  ]
+}

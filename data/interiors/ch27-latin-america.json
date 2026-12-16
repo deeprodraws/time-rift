@@ -1,0 +1,32 @@
+{
+  "plaza": [
+    {"at": [12, 7], "key": "c27_palace", "name": "The Palace Hall", "room": "hall", "style": "stone", "people": [{"sprite": "c27_pri", "name": "Government Clerk", "lines": ["I have worked here under many presidents. Until now they all came from the same party."]}, {"sprite": "c27_reporter", "name": "News Photographer", "lines": ["People danced in the streets on election night. I ran out of film."]}]},
+    {"at": [39, 10], "key": "c27_church", "name": "The Church", "room": "temple", "style": "stone", "people": [{"sprite": "c27_lady", "name": "Flower Seller", "lines": ["I leave flowers here for my brother. He went to a student march in 1968 and did not come home."]}]}
+  ],
+  "coast": [
+    {"at": [11, 8], "key": "c27_finca", "name": "The Estate House", "room": "hall", "style": "timber", "people": [{"sprite": "c27_planter", "name": "Estate Owner", "lines": ["My grandfather cleared this land. Nobody asked me before they drew lines across my map."]}]},
+    {"at": [20, 7], "key": "c27_hut", "name": "A Farm Worker's Hut", "room": "home", "style": "earth", "people": [{"sprite": "c27_family", "name": "Farm Mother", "lines": ["We were told we may get a field by the road. I have already chosen where the beans go."]}]},
+    {"at": [38, 12], "key": "c27_hut", "name": "The Weaver's Hut", "room": "workshop", "style": "earth", "people": [{"sprite": "c27_weaver", "name": "Young Weaver", "lines": ["Red, blue, yellow. Each village has its own pattern. Mine came from my grandmother."]}]},
+    {"at": [29, 23], "key": "c27_warehouse", "name": "The Banana Warehouse", "room": "store", "style": "timber", "people": [{"sprite": "c27_cutter", "name": "Dock Loader", "lines": ["The ship leaves tonight, so we carry all day. Green ones only. They ripen at sea."]}, {"sprite": "c27_foreman", "name": "Shipping Clerk", "lines": ["If the land law stands, there will be no more ships. That is what the office says."]}]}
+  ],
+  "cuba": [
+    {"at": [33, 9], "key": "c27_school", "name": "The New School", "room": "school", "style": "timber", "people": [{"sprite": "c27_student", "name": "Teenage Teacher", "lines": ["I am still young, yet I teach grown men to read. They are more nervous than I am."]}, {"sprite": "c27_cutter", "name": "Adult Student", "lines": ["Today I wrote my own name. Tomorrow I want to read the newspaper."]}]},
+    {"at": [36, 23], "key": "c27_hut", "name": "A Cane Cutter's Hut", "room": "home", "style": "earth", "people": [{"sprite": "c27_family", "name": "Farm Wife", "lines": ["A doctor came last week, the first one I have ever seen in this village."]}]},
+    {"at": [27, 23], "key": "c27_hut", "name": "A Village Store", "room": "shop", "style": "timber", "people": [{"sprite": "c27_coffee_woman", "name": "Storekeeper", "lines": ["Goods from the north have stopped coming. The shelves are thin, but we share."]}]},
+    {"at": [40, 12], "key": "c27_hut", "name": "A Rebel's Home", "room": "guard", "style": "earth", "people": [{"sprite": "c27_barbudo", "name": "Tired Rebel", "lines": ["Two years in the hills. My mother did not know me with this beard."]}]}
+  ],
+  "santiago": [
+    {"at": [22, 7], "key": "c27_moneda", "name": "The Palace", "room": "hall", "style": "stone", "people": [{"sprite": "c27_reader", "name": "Presidential Aide", "lines": ["The president will not leave and he will not break the law. I am staying too."]}]},
+    {"at": [5, 8], "key": "c27_block", "name": "A Student's Flat", "room": "home", "style": "brick", "people": [{"sprite": "c27_student", "name": "Law Student", "lines": ["We sang in the street last night. My father says we should be more careful."]}, {"sprite": "c27_exile", "name": "Worried Father", "lines": ["I have lived long enough to know how quickly a street can go silent."]}]},
+    {"at": [38, 8], "key": "c27_block", "name": "A Family Flat", "room": "home", "style": "stone", "people": [{"sprite": "c27_lady", "name": "Shop Owner", "lines": ["I could not open today. There was nothing to sell and no bus to bring my staff."]}]},
+    {"at": [34, 17], "key": "c27_block", "name": "Workers' Meeting Room", "room": "workshop", "style": "brick", "people": [{"sprite": "c27_obrero", "name": "Union Member", "lines": ["We run the plant ourselves now. Every evening we meet here and vote on the work."]}]}
+  ],
+  "favela": [
+    {"at": [5, 6], "key": "c27_morro", "name": "A Home with a View", "room": "home", "style": "brick", "people": [{"sprite": "c27_family", "name": "Seamstress", "lines": ["My husband built this room first, then the kitchen. Next year, if we can, a window."]}]},
+    {"at": [30, 6], "key": "c27_morro3", "name": "The Corner Shop", "room": "shop", "style": "timber", "people": [{"sprite": "c27_market", "name": "Shopkeeper", "lines": ["I know every child on this hill. They pay me on Friday, and they always do."]}]},
+    {"at": [37, 6], "key": "c27_morro", "name": "The After-School Room", "room": "school", "style": "brick", "people": [{"sprite": "c27_student", "name": "Volunteer Tutor", "lines": ["My mother never learned to read. I am studying to be a nurse, and I teach here at night."]}, {"sprite": "c27_pipekid", "name": "Pupil", "lines": ["I like numbers best. You need them for pipes."]}]},
+    {"at": [15, 12], "key": "c27_morro3", "name": "The Costume Workshop", "room": "workshop", "style": "cloth", "people": [{"sprite": "c27_dancer", "name": "Costume Maker", "lines": ["Feathers, beads and glue, all year long. For one night every eye is on our hill."]}]},
+    {"at": [26, 12], "key": "c27_morro", "name": "The Neighborhood Meeting", "room": "hall", "style": "brick", "people": [{"sprite": "c27_organizer", "name": "Meeting Leader", "lines": ["Tonight we vote. Street lights first, or a clinic first? Everyone gets to speak."]}]},
+    {"at": [27, 18], "key": "c27_morro2", "name": "The Hillside Chapel", "room": "temple", "style": "earth", "people": [{"sprite": "c27_lady", "name": "Choir Leader", "lines": ["Our church is small and loud. People come tired from work and leave singing."]}]}
+  ]
+}

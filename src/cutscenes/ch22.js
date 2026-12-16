@@ -3,9 +3,10 @@
 // the war and the night on the Nile.
 // Original art, painted in code. See src/core/anime.js for the kit.
 
-import { rect, poly, oval, blob, curve, stroke, onto, rnd, wash, cloud } from '../core/anime.js';
+import { rect, poly, oval, blob, curve, stroke, onto, rnd, wash } from '../core/anime.js';
+import { cloud, plume, burst, fire, thread } from './smoke.js';
 import { INK, W, H, ease, zoomTo, talkFace, eyes, riftTear, heroParty } from './kit.js';
-import { head, plume, glints } from './ch21.js';
+import { head, glints } from './ch21.js';
 
 // ---------------------------------------------------------------- shared pieces
 
@@ -361,10 +362,10 @@ function mobilize(A) {
   const soldierL = A.image(german(A, 0), 22, 68);
   soldierR = A.image(french(A, 0), 280, 68);
   A.live((c, f) => {
-    plume(c, f, leftTrain.x + 283, 121, { r: 4, rise: 50, lean: -44, n: 12, speed: 0.18, cols: ['#54485c', '#7c6c7c', '#a8949c'] });
+    plume(c, f, leftTrain.x + 283, 121, { kind: 'steam', h: 66, r0: 3.4, r1: 17, wind: -70, bend: 1.2, n: 18, life: 62, fade: 0.55, light: [0.6, 0.4], cols: ['#4c4054', '#7c6878', '#b49c9c', '#ecd0b8'] });
     if (rightTrain.alpha) {
       c.globalAlpha = rightTrain.alpha;
-      plume(c, f + 6, rightTrain.x + 16, 121, { r: 4, rise: 50, lean: 44, n: 12, speed: 0.18, cols: ['#54485c', '#7c6c7c', '#a8949c'] });
+      plume(c, f + 6, rightTrain.x + 16, 121, { kind: 'steam', h: 66, r0: 3.4, r1: 17, wind: 70, bend: 1.2, n: 18, life: 62, fade: 0.55, seed: 2, light: [-0.6, 0.4], cols: ['#54607c', '#8490a4', '#bcbcc0', '#f4e4cc'] });
       c.globalAlpha = 1;
     }
     const r = rnd(6);
@@ -470,9 +471,13 @@ function trench(A) {
     }
   }));
   A.live((c, f) => {
-    plume(c, f, 196, 124, { r: 4, rise: 40, lean: 34, speed: 0.08, cols: ['#3c3440', '#564c58', '#746870'] });
-    plume(c, f + 9, 404, 122, { r: 3, rise: 30, lean: 30, speed: 0.08, cols: ['#3c3440', '#564c58', '#746870'] });
-    for (const [x, p] of [[92, 0], [300, 23]]) if ((f + p) % 44 < 2) { oval(c, '#ffb45c', x, 120, 22, 8); oval(c, '#fff0c0', x, 120, 9, 4); }
+    plume(c, f, 196, 124, { kind: 'city', h: 62, r0: 3.6, r1: 14, wind: 48, n: 17, life: 120, seed: 1, light: [-0.2, 0.9], reach: 0.22, cols: ['#2a2430', '#473d49', '#6e5e64', '#a08880'] });
+    plume(c, f + 9, 404, 122, { kind: 'city', h: 48, r0: 2.8, r1: 11, wind: 40, n: 15, life: 120, seed: 2, light: [-0.2, 0.9], reach: 0.22, cols: ['#2a2430', '#473d49', '#6e5e64', '#a08880'] });
+    for (const [x, p] of [[92, 0], [300, 23]]) {          // shells falling on the far line: a flash, earth thrown up, then smoke that blows away
+      const T = f + p, n = Math.floor(T / 44), k = (T % 44) / 34, X = x + (n * 37) % 70 - 30;
+      burst(c, k * 1.1, X, 124, { kind: 'thud', r: 15, seed: n + p, cols: ['#2c2024', '#4c3834', '#74584c', '#a88870'] });
+      burst(c, k, X, 116, { kind: 'blast', r: 12, n: 9, seed: n + p, flash: 0.28, wind: 10, rise: 0.8, cols: ['#2a2430', '#4c424c', '#74686c', '#a89890'] });
+    }
     const k = (f % 90) / 90, fx = 108 + k * 46, fy = 104 - Math.sin(k * Math.PI) * 76;          // a flare going over
     if (k < 0.9) { stroke(c, '#b8a89c', curve([[108, 116], [108 + k * 20, 104 - Math.sin(k * 1.8) * 66], [fx, fy]]), 1); c.globalAlpha = 0.25; oval(c, '#fff4c0', fx, fy, 9, 9); c.globalAlpha = 1; oval(c, '#fffbe0', fx, fy, 2.5, 2.5); }
   });
@@ -655,10 +660,12 @@ function shaken(A) {
     for (let x = 28; x < 124; x += 10) rect(c, '#ffd070', x, 44, 3, 3);
   }, { outline: true }), 320, 152);
   const smoke = A.live((c, f) => {
-    plume(c, f, 27, 116, { r: 4, rise: 50, lean: 30, speed: 0.07, cols: ['#34303c', '#4c4854', '#68646c'] });
-    plume(c, f + 8, 207, 122, { r: 3, rise: 40, lean: 26, speed: 0.07, cols: ['#34303c', '#4c4854', '#68646c'] });
-    for (const [x, p] of [[395, 0], [465, 6]]) plume(c, f + p, x, 86, { r: 4, rise: 40, lean: 26, speed: 0.16, cols: ['#b4a4b4', '#dcd0d8', '#fbf4f0'] });
-    plume(c, f, liner.x + 66, liner.y + 6, { r: 3, rise: 22, lean: -34, speed: 0.16, cols: ['#54485c', '#7c7084', '#a89cac'] });
+    plume(c, f, 24, 106, { kind: 'city', h: 84, r0: 4, r1: 15, wind: 46, n: 17, life: 125, seed: 1, reach: 0.18, heat: 0.6, light: [0.3, -0.9], cols: ['#25222c', '#3c3944', '#5c5a66', '#8c8c98'] });
+    plume(c, f + 48, 206, 116, { kind: 'city', h: 66, r0: 3, r1: 11, wind: 34, n: 15, life: 125, seed: 2, reach: 0.18, heat: 0.6, light: [0.3, -0.9], cols: ['#25222c', '#3c3944', '#5c5a66', '#8c8c98'] });
+    thread(c, f, 98, 186, { h: 50, w: 3, wind: 14, sway: 5, seed: 3, alpha: 0.7, cols: ['#54505c', '#807c88', '#b0acb0'] }); thread(c, f, 168, 192, { h: 40, w: 3, wind: 12, sway: 4, seed: 6, alpha: 0.7, cols: ['#54505c', '#807c88', '#b0acb0'] });
+    for (const [x, y, i] of [[30, 120, 0], [76, 132, 1], [206, 128, 2]]) for (let k = 0; k < 5; k++) if ((f + k * 3 + i) % 8 < 5) rect(c, k % 2 ? '#ff9038' : '#c84420', x + k * 2 - 4, y + (k * 5) % 4, 2, 1);      // embers under the broken roofs
+    for (const [x, p] of [[396, 0], [466, 6]]) plume(c, f + p * 6, x, 88, { h: 58, r0: 3, r1: 14, wind: 44, n: 17, life: 84, seed: p, cols: ['#9c90ac', '#c8bccc', '#ece4e8', '#ffffff'] });
+    for (const fx of [89, 65]) plume(c, f + fx, liner.x + fx, liner.y + 7, { kind: 'funnel', h: 26, r0: 2.6, r1: 10, wind: -74, n: 14, life: 70, seed: fx, cols: ['#443c50', '#6c6478', '#a49ca8', '#dcd4d4'] });
   });
   // (the sea's glitter is painted under the ship)
   // the second picture: the marchers

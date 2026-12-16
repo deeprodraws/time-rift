@@ -44,12 +44,15 @@ export function playLearn(S, root, spec, onEnd) {
   };
   window.__learn = E;    // for the test robot
 
-  const keyFn = e => { if (!E.over && E.key) E.key(e.code, e); else if (E.endKey) E.endKey(e.code); };
+  const keyFn = e => { if (E.skip && !E.over) E.skip(); else if (!E.over && E.key) E.key(e.code, e); else if (E.endKey) E.endKey(e.code); };
   S.input.keyboard.on('keydown', keyFn);
+  const clickFn = () => { if (E.skip && !E.over) E.skip(); };
+  S.input.on('pointerdown', clickFn);
   const upd = (time, delta) => { if (E.tick && !E.over) E.tick(Math.min(delta, 50)); };
   S.events.on('update', upd);
   const cleanup = () => {
     S.input.keyboard.off('keydown', keyFn);
+    S.input.off('pointerdown', clickFn);
     S.events.off('update', upd);
     E.timers.forEach(t => t.remove(false));
     if (window.__learn === E) window.__learn = null;
@@ -64,7 +67,7 @@ export function playLearn(S, root, spec, onEnd) {
     if (E.layer) E.layer.destroy(true);
     E.layer = S.add.container(0, 0);
     root.add(E.layer);
-    Object.assign(E, { over: false, ended: false, hearts: spec.hearts || 3, score: 0, streak: 0, best: 0, mistakes: 0, right: 0, holdUntil: 0, tick: null, key: null, endKey: null, peek: null, act: null });
+    Object.assign(E, { over: false, ended: false, hearts: spec.hearts || 3, score: 0, streak: 0, best: 0, mistakes: 0, right: 0, holdUntil: 0, skip: null, tick: null, key: null, endKey: null, peek: null, act: null });
     E.goal = E.t(MID, 50, spec.goal || '', 12, C.soft, { ox: 0.5, wrap: 300, align: 'center' });
     E.heartIcons = [];
     for (let i = 0; i < E.hearts; i++) {
@@ -107,7 +110,7 @@ export function playLearn(S, root, spec, onEnd) {
     if (h) S.tweens.add({ targets: h, scale: 0, duration: 250 });
     if (why) E.say(why, C.bad);
     showScore();
-    if (E.hearts <= 0) { E.over = true; E.later(why ? readMs(why) : 1500, () => end(false)); return false; }
+    if (E.hearts <= 0) { E.over = true; E.later(why ? Math.min(4500, readMs(why)) : 3200, () => end(false)); return false; }
     return true;
   };
   // The feed line shrinks a little for a long reason so it stays inside the frame.
@@ -119,6 +122,15 @@ export function playLearn(S, root, spec, onEnd) {
     E.feed.setFontSize(size).setText(s).setColor(col);
     while (E.feed.height > 27 && size > 9) E.feed.setFontSize(--size);
     E.feedBg.setSize(E.feed.width + 10, E.feed.height + 2).setOrigin(0.5, 0).setVisible(!!s);
+  };
+  // Time to read a reason, but never a wait you are stuck in: once it has been up
+  // for a moment, any key or click goes on.
+  E.readOn = (ms, fn) => {
+    let went = false;
+    const tip = E.t(MID, 64, '', 12, C.gold, { ox: 0.5 });
+    const go = () => { if (went) return; went = true; E.skip = null; if (tip.active) tip.destroy(); fn(); };
+    E.later(450, () => { if (went) return; E.skip = go; tip.setText('SPACE or click: next'); });
+    E.later(ms, go);
   };
   E.win = () => E.later(500, () => end(true));
 
@@ -235,22 +247,31 @@ const GAMES = {
       const secs = Math.max(7, 10 - i * 0.35) * (spec.slow || 1);
       speed = (END_Y - START_Y) / secs;
     };
+    // A wrong answer: the card slides to where it belongs and the reason fills the
+    // space above, until the player has read it and moves on.
+    const explain = (it, lead) => {
+      S.tweens.add({ targets: c, x: bins[it.b].x, y: BIN_Y - CARD_H / 2 - 5, duration: 260, ease: 'Cubic.easeOut' });
+      S.tweens.add({ targets: bins[it.b].r, alpha: 0.4, yoyo: true, repeat: 3, duration: 180 });
+      const t = E.t(MID, 0, `${lead}It goes in "${spec.bins[it.b]}". ${it.why || ''}`, 14, C.ink, { ox: 0.5, wrap: 330, align: 'center' });
+      const y0 = 84, bg = E.add(S.add.rectangle(MID, y0, 360, t.height + 10, 0x2a1420, 0.96).setOrigin(0.5, 0).setStrokeStyle(1, C.badN));
+      t.setY(y0 + 5); E.layer.bringToTop(t);
+      E.readOn(readMs(t.text), () => { bg.destroy(); t.destroy(); next(); });
+    };
     const choose = b => {
       if (E.over || busy || i < 0 || i >= list.length) return;
       busy = true;
       const it = list[i], ok = it.b === b;
-      S.tweens.add({ targets: c, x: bins[b].x, y: BIN_Y + BIN_H / 2, scale: 0.6, alpha: 0.2, duration: 220 });
-      if (ok) { E.good(bins[b].x, BIN_Y - 8, it.why ? 'Yes. ' + it.why : ''); E.later(600, next); }
-      else if (E.bad(`It goes in ${spec.bins[it.b]}. ${it.why || ''}`)) {
-        S.tweens.add({ targets: bins[it.b].r, alpha: 0.4, yoyo: true, repeat: 3, duration: 180 });
-        E.later(readMs(E.feed.text), next);   // time to read why
-      }
+      if (ok) {
+        S.tweens.add({ targets: c, x: bins[b].x, y: BIN_Y + BIN_H / 2, scale: 0.6, alpha: 0.2, duration: 220 });
+        E.good(bins[b].x, BIN_Y - 8, it.why ? 'Yes. ' + it.why : ''); E.later(450, next);
+      } else if (E.bad('')) explain(it, '');
+      else E.say(`It goes in ${spec.bins[it.b]}. ${it.why || ''}`, C.bad);
     };
     E.tick = dt => {
       if (busy || i < 0 || i >= list.length) return;
       y += speed * dt / 1000;
       c.setY(y);
-      if (y > END_Y) { busy = true; if (E.bad(`Too slow. It goes in ${spec.bins[list[i].b]}. ${list[i].why || ''}`)) E.later(readMs(E.feed.text), next); }
+      if (y > END_Y) { busy = true; if (E.bad('')) explain(list[i], 'Too slow. '); else E.say(`It goes in ${spec.bins[list[i].b]}. ${list[i].why || ''}`, C.bad); }
     };
     E.key = code => {
       if (n === 2) { if (code === 'ArrowLeft' || code === 'KeyA' || code === 'Digit1') choose(0); if (code === 'ArrowRight' || code === 'KeyD' || code === 'Digit2') choose(1); }
@@ -568,13 +589,13 @@ const GAMES = {
       const R0 = rounds[r];
       cards.forEach(k => { if (k.odd) k.box.setStrokeStyle(2, C.goodN); });
       if (c.odd) { E.good(c.x, c.y, R0.why); E.score += Math.round(10 * left / total); E.later(1700, next); }
-      else { c.box.setStrokeStyle(2, C.badN); if (E.bad(R0.why)) E.later(readMs(R0.why), next); }
+      else { c.box.setStrokeStyle(2, C.badN); if (E.bad(R0.why)) E.readOn(readMs(R0.why), next); }
     };
     E.tick = dt => {
       if (busy || r < 0) return;
       left -= dt;
       bar.scaleX = Math.max(0, left / total);
-      if (left <= 0) { busy = true; cards.forEach(k => { if (k.odd) k.box.setStrokeStyle(2, C.goodN); }); if (E.bad('Time! ' + rounds[r].why)) E.later(readMs(E.feed.text), next); }
+      if (left <= 0) { busy = true; cards.forEach(k => { if (k.odd) k.box.setStrokeStyle(2, C.goodN); }); if (E.bad('Time! ' + rounds[r].why)) E.readOn(readMs(E.feed.text), next); }
     };
     E.key = code => { const m = /^Digit([1-4])$/.exec(code); if (m && cards[Number(m[1]) - 1]) choose(cards[Number(m[1]) - 1]); };
     E.peek = () => ({ busy });
@@ -624,7 +645,7 @@ const GAMES = {
       if (o.best) E.good(MID, 120, o.why);
       else if (dead < 0) { E.mistakes++; E.streak = 0; sfx.play('select'); E.say(o.why, C.soft); }
       if (dead >= 0) { E.hearts = 1; E.bad(`${spec.meters[dead].name} ran out. ${o.why}`); return; }
-      E.later(o.best ? 2200 : readMs(o.why), next);
+      E.readOn(o.best ? 2200 : readMs(o.why), next);
     };
     E.key = code => { const mm = /^Digit([1-4])$/.exec(code); if (mm && btns[Number(mm[1]) - 1]) choose(btns[Number(mm[1]) - 1].opt); };
     E.peek = () => ({ busy, meters: m.map(x => x.v) });

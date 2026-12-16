@@ -1,0 +1,50 @@
+{
+  "london": [
+    {"at": [14, 9], "name": "Terraced Street", "text": ["In the Battle of Britain, German planes bombed London and other British cities in 1940.", "Hitler hoped to break the people's will. The raids seemed only to make them more determined."]},
+    {"at": [12, 24], "name": "Bombed House", "text": ["In a total war there is no safe line between soldiers and civilians.", "Crowded cities became targets. Ordinary families died in their own streets."]},
+    {"at": [18, 22], "name": "Radar Station", "text": ["Radar was new. It showed where German planes were, so a smaller British air force could meet them.", "Without control of the air, Hitler had to give up his plan to invade."]},
+    {"at": [25, 22], "name": "Searchlight", "text": ["Crews lit up the sky to find the bombers. Skill and new methods helped Britain hold on.", "Winston Churchill became prime minister in 1940 and led the country through its darkest months."]},
+    {"at": [13, 16], "name": "Letter Box", "text": ["In total war, governments censored news and used posters and speeches to keep up support.", "They also rationed goods and told factories what to make."]},
+    {"at": [37, 24], "name": "Air Raid Shelter", "text": ["By the summer of 1940, France had fallen and Germany held much of Europe.", "Britain was the last democracy in Western Europe still fighting."]}
+  ],
+  "stalingrad": [
+    {"at": [16, 9], "name": "Ruined Factory", "text": ["As the Germans advanced in 1941, Stalin had whole industries moved east beyond the Ural Mountains.", "There they were safe from bombers and could keep arming the Soviet forces."]},
+    {"at": [6, 8], "name": "Shelled Walls", "text": ["In 1941 some 3.5 million Nazi soldiers drove into the Soviet Union.", "The attack stalled outside Moscow and Leningrad as winter came."]},
+    {"at": [8, 20], "name": "Knocked-Out Tank", "text": ["At Kursk both sides sent thousands of tanks into one battle. It was among the greatest in history.", "Soviet losses in this war were staggering. So was the courage of Soviet soldiers, many of them women."]},
+    {"at": [16, 18], "name": "Streets of Stalingrad", "text": ["In the winter of 1942 to 1943 the Germans tried to take this city and failed.", "An entire German army was destroyed. After that, the war in the east turned against Hitler."]},
+    {"at": [29, 22], "name": "Supply Train", "text": ["Partisans were fighters behind the German lines. Harsh Nazi rule drove hundreds of thousands to join them.", "They harassed the invaders until the end of the war."]},
+    {"at": [33, 8], "name": "Burned Village", "text": ["Hitler saw Slavic peoples as inferior. He meant to take their land and make them work like slaves.", "Nazi forces killed millions of civilians on this front. Jews, Polish thinkers and communists were shot in mass killings."]}
+  ],
+  "pacific": [
+    {"at": [7, 7], "name": "Navy Plane", "text": ["On December 7, 1941 Japanese planes attacked the American base at Pearl Harbor.", "The next weeks brought the United States into the war and Japan into much of Southeast Asia."]},
+    {"at": [14, 10], "name": "Carrier Tower", "text": ["Aircraft carriers were the strongest weapons in the American fleet.", "All the big ones were at sea during the attack on Pearl Harbor, so they survived."]},
+    {"at": [6, 21], "name": "Carrier Flight Deck", "text": ["At Midway in June 1942 the American fleet beat a strong Japanese carrier force.", "The battle came only weeks after the standoff in the Coral Sea. It gave the Allies the upper hand."]},
+    {"at": [22, 16], "name": "Landing Craft", "text": ["Allied forces took key islands one by one with attacks by air, sea and land.", "By 1944 they were close enough to strike Japan itself."]},
+    {"at": [30, 14], "name": "Sandbag Post", "text": ["Japan's island forts formed two rings around the homeland. Its soldiers defended them fiercely.", "American submarines sank many of the ships that carried food and oil to Japan."]},
+    {"at": [33, 16], "name": "Island Bunker", "text": ["Japan had said it would free Asia from Western rule. Its own rule proved even harsher.", "People were forced to work, and resistance grew from Burma to the Philippines."]},
+    {"at": [37, 23], "name": "Quiet Beach", "text": ["In August 1945 atomic bombs fell on Hiroshima and Nagasaki. More than 100,000 people died in a short time.", "Radiation sickness killed many more in the years that followed. Most of the dead were civilians."]}
+  ],
+  "yalta": [
+    {"at": [18, 10], "name": "The Yalta Palace", "text": ["The leaders of the United States, Britain and the Soviet Union met in the Crimea early in 1945.", "Roosevelt wanted Soviet help against Japan. Stalin wanted land and safe borders."]},
+    {"at": [23, 20], "name": "The Conference Table", "text": ["Germany was to be split into four zones, disarmed and freed from Nazi influence.", "Eastern Europe caused the bitterest quarrel. Stalin soon broke his promises about Poland's government."]},
+    {"at": [6, 23], "name": "Memorial Stone", "text": ["This stone is for the victims of the Holocaust. The Nazis murdered at least six million Jews.", "As many as 12 million people were killed in all. Millions of them were Slavic people.", "Families were taken from all over Europe to camps built for killing. We remember them."]},
+    {"at": [27, 10], "name": "Flags of the Allies", "text": ["The winners agreed to create the United Nations, a place to settle quarrels and help people in need.", "Its Security Council gave the strongest powers a veto."]},
+    {"at": [33, 16], "name": "Palace Garden", "text": ["The Allies met again at Potsdam in July 1945. Soviet troops already held most of Eastern Europe.", "The friendship of wartime was ending. A long cold war was about to begin."]}
+  ],
+  "delhi": [
+    {"at": [17, 8], "name": "The Red Fort", "text": ["For centuries forts like this stood for power over India. In the summer of 1947 British rule ended.", "Power passed to leaders of two new countries, India and Pakistan."]},
+    {"at": [12, 24], "name": "Rally Stage", "text": ["In 1942 Congress called on the British to quit India. Mass protests followed.", "Gandhi, Nehru and other leaders spent much of the war in prison."]},
+    {"at": [28, 22], "name": "Refugee Camp", "text": ["When India was divided, as many as 10 million people fled across the new borders.", "Hindus, Muslims and Sikhs were attacked by mobs. Hundreds of thousands of people lost their lives."]},
+    {"at": [4, 6], "name": "Banyan Tree", "text": ["Villages suffered badly in the war. A great famine struck in 1943 and 1944.", "Shortages of transport in the war helped to cause it. Rural people remembered that with bitterness."]},
+    {"at": [37, 6], "name": "Prayer Ground", "text": ["Gandhi preached peace between Hindus and Muslims.", "On January 30, 1948 a Hindu extremist shot him on his way to a prayer meeting."]},
+    {"at": [24, 15], "name": "Flowers on the Road", "text": ["Burma and Ceylon won independence peacefully in the years after India did.", "India's success also gave hope to people in Ghana, Nigeria and other African colonies."]}
+  ],
+  "accra": [
+    {"at": [15, 8], "name": "Rally Stage", "text": ["Kwame Nkrumah broke with more careful leaders and founded the Convention People's Party.", "He used big rallies and boycotts to win a mass following."]},
+    {"at": [17, 4], "name": "Flags of Ghana", "text": ["In 1957 the Gold Coast became independent Ghana, with Nkrumah as its prime minister.", "Its example helped to start the freeing of colonies all across Africa."]},
+    {"at": [36, 10], "name": "Meeting Hall", "text": ["Power passed to Africans here step by step. More and more educated Africans joined the government.", "By the mid-1960s Britain's other colonies in West Africa were free too."]},
+    {"at": [6, 21], "name": "Cocoa Stall", "text": ["Farmers had to sell through government marketing boards that favored British traders.", "Anger over this united farmers and people in the coastal cities."]},
+    {"at": [18, 21], "name": "Cloth Stall", "text": ["Wartime factories drew many villagers into African towns. Not everyone found a job.", "Nationalist leaders won support from these restless young workers."]},
+    {"at": [31, 17], "name": "Court of Many Nations", "text": ["Africa's colonies became free in different ways. Where few settlers lived, talks often worked.", "In Kenya and Algeria, settlers refused to share power. There, freedom came only after long wars."]}
+  ]
+}

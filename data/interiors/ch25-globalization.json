@@ -1,0 +1,28 @@
+{
+  "kerala": [
+    {"at": [5, 11], "key": "c25_house", "name": "A Migrant's Family Home", "room": "home", "style": "earth", "people": [{"sprite": "c25_wellkeeper", "name": "Grandmother", "lines": ["My son works in the Gulf. His money built this house, but I see him once a year."]}, {"sprite": "c25_rider", "name": "Teenage Cousin", "lines": ["He brought me blue jeans. Grandmother says I look like someone on television."]}]},
+    {"at": [12, 11], "key": "c25_house2", "name": "A Student's Home", "room": "school", "style": "timber", "people": [{"sprite": "c25_organizer", "name": "College Student", "lines": ["I want to see the world and I want to keep our customs. Why must I choose only one?"]}]},
+    {"at": [19, 11], "key": "c25_tvshop", "name": "The TV Shop", "room": "shop", "style": "brick", "people": [{"sprite": "c25_tvowner", "name": "Shop Assistant", "lines": ["In the 1990s everyone wanted a television and a bigger screen.", "The music shows play songs from Japan, the Philippines and the Arab world."]}]},
+    {"at": [32, 10], "key": "c25_plant", "name": "The Bottling Plant", "room": "workshop", "style": "stone", "people": [{"sprite": "c25_courier", "name": "Plant Worker", "lines": ["The pay is steady and I need it. But my own village gets its water from that well.", "The company is foreign. If costs rise, it can simply move somewhere else."]}]}
+  ],
+  "halls": [],
+  "port": [
+    {"at": [21, 9], "key": "c25_office", "name": "The Company Office", "room": "hall", "style": "stone", "people": [{"sprite": "c25_callcenter", "name": "Office Manager", "lines": ["We design in one country and build in another. A third one answers the phones.", "If wages go up here, the board will look at China or Vietnam."]}, {"sprite": "c25_boardmaker", "name": "Parts Buyer", "lines": ["My list has parts from many countries. Trouble in one place can stop us all."]}]}
+  ],
+  "seattle": [
+    {"at": [11, 5], "key": "c25_burger", "name": "The Burger Bar", "room": "shop", "style": "brick", "people": [{"sprite": "c25_cook", "name": "Shift Manager", "lines": ["The menu changes from place to place. The sign outside stays the same."]}, {"sprite": "c25_hk", "name": "Young Customer", "lines": ["It is not really about the food. I come to meet friends and feel modern."]}]},
+    {"at": [23, 5], "key": "c25_shop", "name": "The World Food Shop", "room": "store", "style": "timber", "people": [{"sprite": "c25_tokyo", "name": "Shop Owner", "lines": ["Years ago nobody here asked for these noodles. Now I can hardly keep them on the shelf."]}]},
+    {"at": [33, 5], "key": "c25_block", "name": "The Meeting Offices", "room": "hall", "style": "stone", "people": [{"sprite": "c25_volunteer", "name": "Trade Delegate", "lines": ["Lower tariffs mean more trade, and more trade can lift poor countries. That is our case.", "I can hear the crowd outside. They think nobody in here listens."]}]},
+    {"at": [10, 26], "key": "c25_shop2", "name": "The Music Store", "room": "shop", "style": "cloth", "people": [{"sprite": "c25_reporter", "name": "Record Seller", "lines": ["I sell music from Argentina, Japan and the West Indies. The charts are not only American now."]}]},
+    {"at": [35, 26], "key": "c25_shop", "name": "A Migrant Help Center", "room": "school", "style": "brick", "people": [{"sprite": "c25_migrant", "name": "Language Teacher", "lines": ["My students came from many lands. They work all day and study English here at night."]}]}
+  ],
+  "rising": [
+    {"at": [9, 10], "key": "c25_factory", "name": "The Toy Factory Floor", "room": "workshop", "style": "brick", "people": [{"sprite": "c25_cyclist", "name": "Assembly Worker", "lines": ["My parents still farm our land. I go back to the village for the festivals.", "We make toys I never had as a child. They go straight to the port."]}, {"sprite": "c25_foreman", "name": "Line Boss", "lines": ["Foreign buyers want it cheap and on time. That is how we win the orders."]}]},
+    {"at": [30, 10], "key": "c25_tower", "name": "The Glass Tower", "room": "hall", "style": "stone", "people": [{"sprite": "c25_phones", "name": "Young Manager", "lines": ["My father worked in a state factory. I work for a private firm and own a television.", "They say the next step is to invent new things here, not only to make them."]}]}
+  ],
+  "sky": [
+    {"at": [21, 10], "key": "c25_dome", "name": "The Summit Hall", "room": "hall", "style": "taj", "people": [{"sprite": "c25_delegate72", "name": "Conference Host", "lines": ["Every nation agrees that the air must be clean. Then we argue about who should pay."]}, {"sprite": "c25_kyoto", "name": "Treaty Writer", "lines": ["The ozone agreement worked. I keep a copy on my desk to remind me that it can be done."]}]},
+    {"at": [7, 9], "key": "c25_tent", "name": "The Health Tent", "room": "store", "style": "cloth", "people": [{"sprite": "c25_nurse", "name": "Vaccine Nurse", "lines": ["In 2003 SARS spread from East Asia to Canada. Quick quarantines stopped it.", "We also treat AIDS. New medicine and good advice have saved many lives."]}]},
+    {"at": [34, 10], "key": "c25_towers", "name": "A Dubai Office Tower", "room": "workshop", "style": "stone", "people": [{"sprite": "c25_dubai", "name": "Electrician", "lines": ["I come from Pakistan. This work pays more than I could earn at home.", "I helped build this place, but few of us are citizens here."]}]}
+  ]
+}

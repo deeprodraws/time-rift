@@ -9,6 +9,7 @@
 // Light comes from the top left. Things cast shadows to the lower right, have
 // lit and shaded faces and some texture. Ground and walls are in world.js.
 import { paintPeople } from '../../core/people.js';
+import { paintProps } from './props.js';
 
 export const PAL = { navy: '#263252', slate: '#5a6a88', brass: '#d9a441', red: '#c8413a', paper: '#efe6d2', lamp: '#ffd89a' };
 
@@ -164,7 +165,7 @@ function paintSummit(T) {
     for (let a = 0; a < 6.28; a += 0.4) { const x = 112 + Math.cos(a) * 18, y = 46 + Math.sin(a) * 18; E('#5aa04a', x, y, 2, 1.4); }
   });
   // flagpoles: the flags themselves move (world.js)
-  T('c30_pole', 8, 70, p => { p.R('#8a94ac', 3, 2, 2, 66); p.R('#e0e6f0', 3, 2, 1, 66); p.E('#d9a441', 4, 2, 2, 2); p.block('#5a6278', 1, 64, 6, 6); });
+  T('c30_flagpole', 8, 70, p => { p.R('#8a94ac', 3, 2, 2, 66); p.R('#e0e6f0', 3, 2, 1, 66); p.E('#d9a441', 4, 2, 2, 2); p.block('#5a6278', 1, 64, 6, 6); });
   // a delegation booth: a white tent, a coloured valance, a desk with glowing screens
   const booth = (key, col) => T(key, 64, 56, p => {
     const { R, A, E } = p;
@@ -192,17 +193,6 @@ function paintSummit(T) {
     for (let i = 0; i < 7; i++) { const x = 14 + i * 14; p.block('#3a3446', x, 46, 10, 8); p.block('#4a4458', x + 1, 40, 8, 7); }
   });
   // a big screen on legs showing the warming line climb
-  T('c30_screen', 64, 58, p => {
-    const { R, A } = p;
-    p.cast(8, 54, 48, 3);
-    R('#3a3a46', 12, 40, 3, 16); R('#3a3a46', 49, 40, 3, 16);
-    p.block('#1c1c28', 2, 2, 60, 40); R('#0e1a2e', 5, 5, 54, 34);
-    for (let x = 6; x < 58; x += 8) A('#4a6a9a', 0.4, x, 5, 1, 34);
-    for (let y = 9; y < 39; y += 7) A('#4a6a9a', 0.4, 5, y, 54, 1);
-    let y = 34; for (let x = 6; x < 58; x++) { y -= (x > 30 ? 0.45 : 0.12) + (hash(x, 1) - 0.5) * 0.9; R('#ff6a4a', x, Math.round(y), 1, 2); }
-    A('#ffd06a', 0.8, 6, 14, 52, 1);   // the line that must not be crossed
-    A('#7ac8ff', 0.15, 5, 5, 54, 34);
-  });
   // a small wind turbine and a rack of solar panels on show
   T('c30_turbine', 40, 92, p => {
     const { R, L, E } = p;
@@ -335,22 +325,7 @@ function paintBerlin(T) {
 
 function paintMoscow(T) {
   // the new burger restaurant: red and yellow, warm light, a queue outside (the queue is people)
-  T('c30_restaurant', 112, 86, p => {
-    const { R, A, E } = p;
-    p.cast(6, 82, 100, 4);
-    p.wall('#d8c8a8', 4, 22, 104, 60);
-    R('#b83a2a', 2, 12, 108, 12); R('#d84a3a', 2, 12, 108, 2); A(SHD, 0.4, 4, 24, 104, 3);
-    // a sign of yellow arches drawn as plain bulbs, no lettering
-    for (let i = 0; i < 26; i++) { const x = 18 + i * 3, y = 17 + Math.round(Math.abs(Math.sin(i / 4.2)) * -3); E('#ffd84a', x, y, 1.3, 1.3); }
-    for (let x = 10; x < 102; x += 22) { glass(p, x, 32, 18, 26, true, x); R('#8a2a22', x - 1, 31, 20, 1); }
-    R('#3a1e1a', 50, 60, 14, 22); glass(p, 51, 61, 5, 20, true, 9); glass(p, 58, 61, 5, 20, true, 10);
-    A('#ffd89a', 0.25, 4, 58, 104, 24);
-    p.steps('#c8c0b8', 48, 80, 18);
-  });
   // the co-op kitchen props: a grill, a pass counter, a tray of food
-  T('c30_grill', 36, 28, p => { p.block('#6a6a74', 2, 10, 32, 16); R_(p); for (let i = 0; i < 6; i++) p.R('#2a2a30', 4 + i * 5, 12, 3, 8); p.A('#ff7a3a', 0.6, 3, 19, 30, 3); p.block('#8a8a94', 0, 6, 36, 5); });
-  function R_(p) { p.A('#ffb46a', 0.25, 2, 10, 32, 4); }
-  T('c30_pass', 44, 26, p => { p.block('#c8c4bc', 0, 8, 44, 16); p.R('#e8e4dc', 0, 8, 44, 2); p.R('#b83a2a', 0, 18, 44, 2); for (const x of [6, 18, 30]) { p.E('#e8e0c8', x + 4, 6, 5, 2); } });
   T('c30_patty', 10, 6, p => { p.E('#6a3a22', 5, 3, 4.5, 2.5); p.E('#8a5232', 4, 2, 2.5, 1.2); });
   T('c30_burnt', 10, 6, p => { p.E('#1c1414', 5, 3, 4.5, 2.5); p.E('#3a2a24', 4, 2, 2, 1); });
   T('c30_burger', 12, 10, p => { p.E('#d89a4a', 6, 3, 5.5, 3); p.R('#4a8a3a', 1, 5, 10, 1); p.R('#6a3a22', 1, 6, 10, 2); p.E('#c88a3a', 6, 8, 5.5, 1.5); p.R('#fff0c0', 4, 1, 1, 1); p.R('#fff0c0', 7, 2, 1, 1); });
@@ -363,15 +338,6 @@ function paintMoscow(T) {
     A('#ffd89a', 0.2, 4, 16, 32, 10);
   });
   // August 1991: a tank stopped in the street, a barricade of whatever was at hand
-  T('c30_tank', 60, 40, p => {
-    const { R, A, E } = p;
-    E(SHD, 30, 36, 28, 4, 0.4);
-    p.block('#4a5440', 4, 22, 52, 12); for (let i = 0; i < 7; i++) E('#2a2e24', 9 + i * 7, 32, 3, 3);
-    R('#3a4234', 4, 32, 52, 4); for (let x = 4; x < 56; x += 3) R('#5a6450', x, 33, 1, 2);
-    p.block('#5a6650', 18, 12, 24, 11); E('#5a6650', 30, 12, 10, 5); R('#6a7660', 22, 9, 10, 2);
-    p.block('#4a5440', 40, 14, 20, 3);
-    E('#f4d0a0', 30, 7, 2, 2); R('#3a5a8a', 28, 8, 4, 3);   // someone has climbed up to talk to the crew
-  });
   T('c30_barricade', 64, 30, p => {
     const { R, E } = p;
     E(SHD, 32, 27, 30, 3, 0.35);
@@ -406,18 +372,6 @@ function paintMoscow(T) {
 
 function paintGuatemala(T) {
   // the cathedral front: pale stone, two bell towers, warm doors
-  T('c30_cathedral', 176, 120, p => {
-    const { R, A, E } = p;
-    p.cast(6, 116, 164, 4);
-    p.wall('#e8dcc4', 30, 34, 116, 82);
-    for (const x of [4, 144]) { p.wall('#e0d2b8', x, 14, 28, 102); for (let y = 24; y < 100; y += 26) { R('#2a1e1a', x + 9, y, 10, 14); E('#2a1e1a', x + 14, y, 5, 4); } p.dome('#c8b89a', x + 14, 14, 12); }
-    E('#e8dcc4', 88, 34, 40, 20); R('#e8dcc4', 48, 34, 80, 6); E('#f4ecd8', 88, 30, 30, 12, 0.6);
-    E('#2a1e1a', 88, 30, 8, 8); E('#ffd89a', 88, 30, 6, 6, 0.75);   // a round window glowing
-    for (const x of [44, 60, 116, 132]) p.column('#d8ccb0', x, 52, 60, 6);
-    R('#2a1e1a', 74, 70, 28, 46); E('#2a1e1a', 88, 70, 14, 10); R('#ffd89a', 77, 74, 22, 42); E('#ffd89a', 88, 72, 11, 7); A('#c87a3a', 0.35, 77, 100, 22, 16);
-    A('#ffd89a', 0.15, 50, 100, 76, 16);
-    p.steps('#d8ccb0', 70, 114, 36);
-  });
   // the church commission's office: a long low building, a lit window, a telex inside
   T('c30_office', 96, 64, p => {
     const { R, A } = p;
@@ -441,13 +395,6 @@ function paintGuatemala(T) {
   });
   // candles in a row: the glow is added by world.js
   T('c30_candles', 30, 12, p => { for (let i = 0; i < 6; i++) { const x = 2 + i * 5, h = 4 + (i % 3) * 2; p.R('#f4ecd8', x, 11 - h, 3, h); p.R('#fff4c0', x + 1, 9 - h, 1, 2); p.R('#ff9a3a', x + 1, 10 - h, 1, 1); } p.R(SHD, 0, 11, 30, 1); }, true);
-  T('c30_palm', 48, 84, p => {
-    const { R, E, L } = p;
-    E(SHD, 28, 80, 15, 3, 0.35);
-    for (let y = 20; y < 80; y++) { const x = 22 + Math.round(Math.sin(y / 22) * 3); R('#8a6a4a', x, y, 5, 1); if (y % 4 === 0) R('#5a4232', x, y, 5, 1); R('#a88a62', x, y, 1, 1); }
-    for (let a = 0; a < 7; a++) { const ang = -2.8 + a * 0.47, x1 = 24 + Math.cos(ang) * 22, y1 = 20 + Math.sin(ang) * 12 + 6; L('#2e6a3a', 24, 20, x1, y1, 2); L('#4a8a4a', 24, 19, x1, y1 - 1, 1); }
-    E('#6a4a2a', 24, 21, 4, 3);
-  });
   T('c30_bus', 76, 40, p => {
     const { R, A, E } = p;
     E(SHD, 38, 36, 36, 4, 0.4);
@@ -457,16 +404,6 @@ function paintGuatemala(T) {
     E('#1a1a22', 16, 32, 5, 5); E('#1a1a22', 60, 32, 5, 5); E('#8a8a94', 16, 32, 2, 2); E('#8a8a94', 60, 32, 2, 2);
     R('#ffe6a0', 72, 24, 2, 2);
   });
-  T('c30_stall', 52, 46, p => {
-    const { R, E } = p;
-    p.cast(4, 44, 44, 3);
-    R('#6a4a32', 6, 14, 2, 30); R('#6a4a32', 44, 14, 2, 30);
-    for (let x = 2; x < 50; x += 6) { R(x % 12 ? '#2a8aa8' : '#f2d040', x, 6, 6, 9); }
-    p.block('#8a6a4a', 4, 30, 44, 12);
-    for (let i = 0; i < 12; i++) E(['#e84a3a', '#f2a03a', '#7ac04a', '#c84a9a', '#f2d040'][i % 5], 8 + i * 3.4, 29, 2, 1.8);
-    for (let i = 0; i < 4; i++) { R(['#c8262c', '#2a4fa8', '#f2b134', '#4aa88a'][i], 10 + i * 9, 18, 7, 10); R('#ffffff', 10 + i * 9, 21, 7, 1); }   // woven cloth
-  });
-  T('c30_fountain', 48, 32, p => { const { R, E } = p; E(SHD, 26, 28, 22, 4, 0.3); E('#c8bca4', 24, 22, 22, 8); E('#a8a08a', 24, 22, 20, 6); E('#4a7ab0', 24, 22, 18, 5); E('#8ab8e0', 20, 21, 8, 2, 0.6); R('#c8bca4', 22, 6, 4, 16); E('#c8bca4', 24, 6, 6, 2); });
 }
 
 // ---------------------------------------------------------------- New York, 2001 to 2008
@@ -500,16 +437,6 @@ function paintNewYork(T) {
   // a construction crane over the cleared site, seen from the street
   T('c30_crane', 60, 120, p => { const { R, L } = p; for (let y = 10; y < 118; y += 8) { L('#e8b84a', 24, y, 32, y + 8); L('#e8b84a', 32, y, 24, y + 8); } R('#c89a3a', 23, 10, 2, 108); R('#c89a3a', 32, 10, 2, 108); R('#c89a3a', 0, 8, 60, 3); R('#8a8a94', 50, 11, 1, 40); R('#3a3a44', 46, 50, 9, 5); R('#ff3a3a', 0, 6, 2, 2); R('#ff3a3a', 58, 6, 2, 2); });
   // a bank front with a ticker that runs red in 2008
-  T('c30_bankfront', 96, 92, p => {
-    const { R, A } = p;
-    p.cast(4, 88, 88, 4);
-    p.wall('#c8c0b0', 4, 14, 88, 74);
-    for (let x = 10; x < 90; x += 16) p.column('#e0d8c8', x, 34, 50, 6);
-    p.block('#d8d0c0', 0, 8, 96, 8); R('#e0d8c8', 6, 26, 84, 8);
-    R('#14141a', 8, 18, 80, 6); for (let i = 0; i < 20; i++) R(i % 3 ? '#ff4a3a' : '#7aff8a', 10 + i * 4, 20, 3, 2);
-    R('#2a1e1a', 38, 60, 20, 28); glass(p, 40, 62, 7, 26, true, 4); glass(p, 49, 62, 7, 26, true, 5);
-    p.steps('#c8c0b4', 34, 86, 28);
-  });
   // tall glass towers for the skyline behind
   T('c30_tower_ny', 48, 130, p => { const { R, A } = p; R('#2a3452', 4, 6, 40, 124); for (let x = 6; x < 42; x += 5) for (let y = 10; y < 126; y += 6) R(hash(x, y, 4) < 0.35 ? '#ffd88a' : '#3a4a6a', x, y, 3, 4); A('#8ab0e0', 0.2, 4, 6, 10, 124); R('#4a5476', 4, 4, 40, 3); });
   T('c30_taxi', 44, 26, p => {
@@ -522,7 +449,14 @@ function paintNewYork(T) {
   });
   T('c30_hydrant', 12, 18, p => { p.block('#c8262c', 3, 5, 6, 12); p.E('#c8262c', 6, 5, 3, 2); p.R('#e84a3a', 1, 9, 10, 2); p.R(SHD, 2, 17, 9, 1); });
   T('c30_subway', 44, 30, p => { const { R } = p; p.cast(2, 28, 40, 2); R('#2a6a3a', 4, 4, 2, 22); R('#2a6a3a', 38, 4, 2, 22); R('#14141a', 6, 14, 32, 14); for (let i = 0; i < 5; i++) R('#5a5a64', 8 + i * 1, 16 + i * 2, 28 - i * 2, 1); R('#2a6a3a', 2, 2, 40, 3); R('#ffffff', 16, 0, 12, 2); p.E('#7aff8a', 4, 2, 2, 2); p.E('#7aff8a', 40, 2, 2, 2); });
-  T('c30_streettree', 40, 66, p => { const { R, E } = p; E(SHD, 22, 62, 14, 3, 0.35); R('#4a3a2a', 18, 34, 4, 30); R('#5a4a3a', 12, 60, 16, 4); for (let i = 0; i < 14; i++) { const x = 6 + hash(i, 4) * 28, y = 6 + hash(i, 5) * 28; E('#3a6a3a', x, y, 7, 6); E('#5a8a4a', x - 2, y - 2, 3, 3); } });
+  T('c30_streettree', 48, 70, p => {
+    const { R, E } = p; E(SHD, 27, 66, 15, 3, 0.35);
+    for (let y = 34; y < 66; y++) { R('#5a4434', 22, y, 5, 1); R('#8a6c52', 22, y, 1, 1); R('#3a2a22', 26, y, 1, 1); if (hash(y, 3) < 0.4) R('#3a2a22', 23 + (y % 3), y, 1, 2); } R('#5a4434', 17, 34, 6, 2); R('#5a4434', 26, 32, 6, 2);
+    R('#2a2e3a', 12, 62, 24, 1); for (let x = 12; x <= 36; x += 3) R('#2a2e3a', x, 58, 1, 8);   // the little iron guard round it
+    const crown = [[24, 22, 17], [12, 26, 10], [36, 26, 10], [17, 13, 10], [31, 12, 10], [24, 30, 13]];
+    for (const [x, y, r] of crown) E('#1e4030', x + 1, y + 2, r, r * 0.82); for (const [x, y, r] of crown) E('#35663c', x, y, r - 1, (r - 1) * 0.8);
+    for (let i = 0; i < 150; i++) { const a = hash(i, 4) * 6.283, d = Math.sqrt(hash(i, 5)), x = 24 + Math.cos(a) * d * 20, y = 20 + Math.sin(a) * d * 15, l = (x - 24) * 0.02 + (y - 18) * 0.05 + hash(i, 6) * 0.8 - 0.4; R(l < -0.45 ? '#9ac464' : l < 0.1 ? '#5a944a' : '#27502f', x, y, 3, 2); if (l < -0.45) R('#c8e08a', x, y, 1, 1); }
+  });
   T('c30_lamp_ny', 16, 60, p => { p.R('#2a3a2a', 6, 8, 3, 50); p.R('#4a5a4a', 6, 8, 1, 50); p.R('#2a3a2a', 6, 6, 9, 2); p.R('#ffe6a0', 11, 8, 4, 2); p.block('#2a3a2a', 4, 56, 7, 4); });
   T('c30_cart', 34, 34, p => { const { R, E } = p; E(SHD, 18, 31, 15, 3, 0.35); p.block('#c8c8d0', 4, 16, 26, 12); R('#2a7ab0', 2, 4, 30, 4); R('#f2d040', 2, 4, 30, 1); R('#8a8a94', 6, 8, 1, 8); R('#8a8a94', 28, 8, 1, 8); E('#2a2a30', 9, 29, 3, 3); E('#2a2a30', 25, 29, 3, 3); });
   // a protest placard, a coffee cup, steam out of the street
@@ -666,7 +600,7 @@ export const CAST = {
 
 export function paintArt(scene) {
   const T = (key, w, h, f, noLine) => tex(scene, key, w, h, f, noLine);
-  paintSummit(T); paintBerlin(T); paintMoscow(T); paintGuatemala(T); paintNewYork(T); paintSmall(T);
+  paintProps(T); paintSummit(T); paintBerlin(T); paintMoscow(T); paintGuatemala(T); paintNewYork(T); paintSmall(T);
   paintBacks(scene);
   paintPeople(scene, CAST);
 }

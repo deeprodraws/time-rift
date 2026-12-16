@@ -3,7 +3,8 @@
 // the closing of the rift. The people are in ch4people.js. Original art, painted
 // in code.
 
-import { rect, poly, oval, blob, curve, stroke, onto, rnd, wash, cloud, mix } from '../core/anime.js';
+import { rect, poly, oval, blob, curve, stroke, onto, rnd, wash, mix } from '../core/anime.js';
+import { cloud, dust, mist } from './smoke.js';
 import { W, H, INK, ease, zoomTo, talkFace, riftTear } from './kit.js';
 import { HERO_FRAMES } from './heroes.js';
 import { layer } from './ch2cityfolk.js';
@@ -143,7 +144,7 @@ function songCity(c) {
   for (const [R, k] of [[54, 0.18], [36, 0.25]]) { c.globalAlpha = k; oval(c, '#fff0b0', 206, 108, R * 1.2, R); } c.globalAlpha = 1; oval(c, '#fff4c8', 206, 108, 15, 15);
   // the steep misty hills of the south
   for (const [col, hi, y, list] of [['#a04c6c', '#f0907c', 128, [[160, 70, 18], [196, 92, 15], [250, 84, 20], [430, 62, 22], [474, 78, 20]]], ['#6c3464', '#c06070', 134, [[130, 92, 20], [232, 104, 18], [400, 86, 24], [452, 96, 20]]]]) for (const [x, top, w] of list) { const p = curve([[x - w * 1.5, y], [x - w * 0.8, y - (y - top) * 0.45], [x - w * 0.5, top + 8], [x, top], [x + w * 0.6, top + 10], [x + w * 0.9, y - (y - top) * 0.4], [x + w * 1.6, y]]); poly(c, col, p); stroke(c, hi, p.slice(0, p.length * 0.55 | 0), 1); for (let i = 0; i < 12; i++) rect(c, dk(col, 0.25), x - w * 0.4 + r() * w, top + 12 + r() * (y - top - 14), 2, 3 + r() * 5); }
-  c.globalAlpha = 0.4; for (const [x, y, w] of [[180, 118, 70], [300, 124, 90], [440, 116, 70]]) oval(c, '#ffd0a0', x, y, w, 5); c.globalAlpha = 1;
+  mist(c, 0, { x0: 130, y: 125, h: 12, seed: 4, gap: 0.2, alpha: 0.6, cols: ['#d07c84', '#f4ac8c', '#ffd8ac'] }); mist(c, 0, { x0: 150, y: 112, h: 7, seed: 9, gap: 0.5, alpha: 0.5, cols: ['#e08c84', '#ffc09c', '#ffe4bc'] });
   layer(c, g => { poly(g, '#6c5450', curve([[-6, 130], [60, 126], [120, 131], [180, 127], [230, 132]]).concat([[230, 156], [-6, 156]])); onto(g, () => { for (let i = 0; i < 90; i++) rect(g, i % 3 ? '#a87c5c' : '#4c3c48', r() * 230, 129 + r() * 24, 3 + r() * 6, 1); }); for (let i = 0; i < 22; i++) { const x = (i * 43) % 225, y = 131 + (i * 5) % 12; oval(g, '#4c4c48', x, y, 5, 4); oval(g, '#8c7c54', x + 1, y - 1, 2.6, 1.6); } });
   // roofs of the greatest city on earth, crowding behind their wall
   for (let i = 0; i < 34; i++) { const x = 222 + (i * 53) % 262, y = 118 - (i * 7) % 18, w = 10 + (i * 5) % 8; storey(c, x, y, w * 0.8, 14, { wall: '#8c4440', lit: i % 3 ? '#ffb850' : '#f08040' }); roof(c, x, y - 7, w * 0.6, w * 1.1, 8, 3, GREY); }
@@ -170,10 +171,10 @@ function yuan(A) {
     const out = sail < 0 ? 0 : (now - sail) / 1000;        // line two: the war fleet puts out, the riders go on
     [[214, 160, 0.42], [284, 163, 0.5], [396, 161, 0.46], [452, 166, 0.56]].forEach(([x, y, s], i) => { const X = x + f * 0.12 + out * out * 1.5 + out * 9, Y = y + Math.round(Math.sin(f / 5 + i * 2) * 0.8); if (X < 520) { c.globalAlpha = 0.35; rect(c, '#2c1440', X - 18 * s * 2, Y + 2, 70 * s, 2); c.globalAlpha = 1; junk(c, X, Y, s, f, i, { sail: ['#c88c50', '#b85c48', '#d8a868', '#c88c50'][i], tilt: Math.sin(f / 7 + i) * 0.03 }); } });
     if (sail >= 0) for (let i = 0; i < 4; i++) { const X = 130 + i * 62 + (out * 12) % 400 - 60, Y = 170 + (i % 2) * 5; if (X > 140 && X < 520) junk(c, X, Y, 0.62, f, i + 5, { sail: ['#b84c48', '#d8a868'][i % 2], tilt: Math.sin(f / 7 + i) * 0.03 }); }
-    for (const [x, y, h] of [[262, 104, 70], [412, 100, 84]]) smoke(c, x, y, f + x, { r: 3.4, h, lean: 46, n: 22, cols: ['#3c1c40', '#6c3450', '#a85c5c'], k: 0.8 });
-    for (const [x, y, w, s] of [[262, 107, 7, 1], [412, 103, 8, 4]]) flame(c, x, y, w, 9, f, s);
+    for (const [x, y, h] of [[262, 104, 70], [412, 100, 84]]) smoke(c, x, y, f + x, { kind: 'city', r: 4, h: h * 1.1, lean: 52, n: 18, r1: 13, cols: ['#2c1638', '#54284a', '#8c4454', '#d07860'], k: 1, light: [-0.8, 0.5], glow: ['#8c2818', '#e06020', '#ffb848'] });
+    for (const [x, y, w, s] of [[262, 107, 7, 1], [412, 103, 8, 4]]) flame(c, x, y, w * 1.4, 11, f, s);
     for (let i = 0; i < 5; i++) bird(c, ((i * 110 + f * 1.1) % 560) - 40, 44 + (i * 19) % 44, 0.6, f, i, '#4c1c44');
-    for (let i = 0; i < 9; i++) { const X = 150 + ((i * 43 + f * 2.2) % 380); rider(c, X, 184 + (i % 2) * 2, 0.42, f, i, { hat: i % 3 ? 'helm' : 'fur', coat: ['#3c5c9c', '#7c3c80', '#2c6c5c', '#8c4c34'][i % 4], tug: i === 4 }); c.globalAlpha = 0.35; oval(c, '#f0c890', X - 14, 184, 9, 3); c.globalAlpha = 1; }
+    for (let i = 0; i < 9; i++) { const X = 150 + ((i * 43 + f * 2.2) % 380); dust(c, f + i * 4, X - 7, 185 + (i % 2) * 2, { len: 22, h: 6, r: 4, n: 5, life: 14, seed: i, cols: ['#9c6c58', '#d09c74', '#f4cc98', '#ffe8c0'] }); rider(c, X, 184 + (i % 2) * 2, 0.42, f, i, { hat: i % 3 ? 'helm' : 'fur', coat: ['#3c5c9c', '#7c3c80', '#2c6c5c', '#8c4c34'][i % 4], tug: i === 4 }); }
   });
   const men = cast(A, person4, [{ who: 'bearer', x: 258, y: 214, dir: 1 }, { who: 'general', x: 322, y: 213, dir: 1 }, { who: 'minister', x: 412, y: 213, dir: -1 }]);
   const blades = Array.from({ length: 30 }, (_, i) => { const R = rnd(i + 290); return [190 + R() * 290, 214 + R() * 50, R()]; });
@@ -309,7 +310,7 @@ function dadu(A) {
   A.live((c, f) => {
     for (const [x, col, i] of [[60, '#d83c40', 0], [86, '#f0c048', 1], [232, '#f0c048', 2], [256, '#d83c40', 3]]) { rect(c, INK, x - 1, 96, 3, 36); rect(c, '#c89050', x, 96, 1, 36); for (let k = 0; k < 14; k++) { const d = Math.round(Math.sin(f / 2.6 - k * 0.5 + i) * 1.5 * Math.min(1, k / 4)); rect(c, INK, x + 2 + k, 96 + d, 1, 14); rect(c, k === 6 || k === 7 ? '#3c5c9c' : Math.sin(f / 2.6 - k * 0.5 + i) > 0 ? lt(col, 0.2) : dk(col, 0.15), x + 2 + k, 97 + d, 1, 12); } }
     for (let i = 0; i < 6; i++) bird(c, ((i * 92 + f * 1.2) % 560) - 40, 20 + (i * 23) % 50, 0.6, f, i, '#34547c');
-    for (const x of [118, 198]) smoke(c, x, 108, f + x, { r: 2.4, h: 40, lean: 12, n: 16, cols: ['#a8b4c8', '#d8dce4', '#ffffff'], k: 0.7 });
+    for (const x of [118, 198]) smoke(c, x, 108, f + x, { r: 2.2, h: 42, lean: 14, kind: 'steam', life: 60, fade: 0.45, cols: ['#94a4bc', '#ccd4e0', '#ffffff'], k: 0.9 });
     for (let i = 0; i < 7; i++) { const x = 100 + ((i * 31 + f * 0.25) % 118); if (x < 140 || x > 178) { rect(c, INK, x - 1, 102, 4, 8); rect(c, ['#b83440', '#2c5c8c', '#3c7c64'][i % 3], x, 105, 2, 5); rect(c, '#e0ac80', x, 103, 2, 2); } }
     const o = torn < 0 ? 0 : ease((now - torn) / 1600) * 0.62;
     if (o > 0.02) { c.globalAlpha = 0.28 * o; rect(c, '#8c54e0', 0, 0, W, 160); c.globalAlpha = 1; riftTear(c, f, 238, 50, o); }
@@ -365,7 +366,7 @@ function grief(A) {
     for (let i = 0; i < 90; i++) { const y = 135 + (i * 7) % 44, x = (i * 67 + Math.sin(f / 8 + i) * 4) % 490; rect(c, mix(i % 3 ? '#ffe0c8' : '#7c5c90', i % 3 ? '#7c74b4' : '#141444', q), x, y, 4 + (i * 5) % 11, 1); }
     for (const [x, y] of [[262, 112], [408, 112], [226, 116], [438, 116], [196, 116]]) { c.globalAlpha = 0.3 * q; oval(c, '#ffb050', x, y + 6, 16, 8); c.globalAlpha = 1; }
     if (q > 0.1) {                 // taxes, famine, bandits: fires on the hills, and secret lanterns moving
-      for (const [x, y, w] of [[214, 104, 7], [296, 98, 6], [470, 104, 8], [378, 102, 5]]) { c.globalAlpha = 0.35 * q; oval(c, '#ff7030', x, y - 3, w * 2.4, w * 1.4); c.globalAlpha = 1; flame(c, x, y, w * q, w * 1.6 * q, f, x); smoke(c, x, y - 6, f + x, { r: 3, h: 62, lean: 34, n: 18, k: q * 0.8, cols: ['#141038', '#3c2850', '#6c3c50'] }); }
+      for (const [x, y, w] of [[214, 104, 7], [296, 98, 6], [470, 104, 8], [378, 102, 5]]) { c.globalAlpha = 0.35 * q; oval(c, '#ff7030', x, y - 3, w * 2.4, w * 1.4); c.globalAlpha = 1; flame(c, x, y, w * q, w * 1.6 * q, f, x); smoke(c, x, y - 6, f + x, { r: 3.4, h: 66, lean: 38, n: 16, k: q, cols: ['#141038', '#2c2048', '#583450', '#8c4c50'], light: [-0.2, 1], glow: ['#8c2818', '#e06020', '#ffb848'] }); }
       for (let i = 0; i < 11; i++) { const x = 190 + ((i * 27 + f * 0.3) % 296), y = 130 + Math.sin(i * 3) * 1.5; c.globalAlpha = 0.35 * q; oval(c, '#ffd080', x, y - 1, 5, 4); c.globalAlpha = q; rect(c, '#fff4c0', x - 1, y - 3, 2, 3); rect(c, '#ffb040', x - 1, y + 5 + (f + i) % 3, 3, 1); c.globalAlpha = 1; }
       for (let i = 0; i < 4; i++) { const x = 220 + i * 70 + Math.sin(f / 10 + i) * 3, y = 150 + (i % 2) * 14; c.globalAlpha = q; for (const [d, h] of [[-5, 3], [5, 3], [-2.6, 6], [2.6, 6], [0, 7]]) poly(c, d ? '#e8dcff' : '#ffffff', [[x + d - 2, y], [x + d * 1.3, y - h], [x + d + 2, y]]); rect(c, '#ffe080', x - 1, y - 3, 2, 2); rect(c, '#2c3c74', x - 8, y, 16, 1); c.globalAlpha = 1; }          // white lotus
     }
@@ -426,14 +427,14 @@ function ming(A) {
     const gone = clamp(now / 9000);
     for (let i = 0; i < 12; i++) {        // beyond the wall, the last Mongol horsemen ride for the steppe
       const x = 224 - gone * 190 - (i * 17) % 150 + 30, y = 103 + Math.sin(i * 2.3) * 2; if (x < -20) continue;
-      c.globalAlpha = 0.4; oval(c, '#f0e0a8', x + 9, y - 1, 8, 2.4); c.globalAlpha = 1; rider(c, x, y, 0.26, f, i, { dir: -1, hat: i % 2 ? 'fur' : 'helm', coat: ['#5c6c9c', '#7c5c80', '#5c7c74'][i % 3], tug: i === 4 });
+      dust(c, f + i * 3, x + 4, y + 1, { dir: 1, len: 15, h: 4, r: 2.6, n: 4, life: 13, seed: i, cols: ['#b09c6c', '#d8c48c', '#f4e8b8', '#fffae0'] }); rider(c, x, y, 0.26, f, i, { dir: -1, hat: i % 2 ? 'fur' : 'helm', coat: ['#5c6c9c', '#7c5c80', '#5c7c74'][i % 3], tug: i === 4 });
     }
   });
   A.image(A.bake('c4_homeland', W, H, homeland));
   A.live((c, f) => {
     for (const [x, y, s, i] of [[26, 86, 1.3, 0], [122, 84, 1, 1], [220, 88, 0.7, 2], [328, 94, 0.5, 3]]) { rect(c, INK, x - 1, y - 16 * s, 2, 18 * s); for (let k = 0; k < 14 * s; k++) { const d = Math.round(Math.sin(f / 2.4 - k * 0.5 + i) * 1.4 * Math.min(1, k / 4)); rect(c, INK, x + 1 + k, y - 16 * s - 1 + d, 1, 9 * s + 2); rect(c, Math.sin(f / 2.4 - k * 0.5 + i) > 0 ? '#f05048' : '#b82c38', x + 1 + k, y - 16 * s + d, 1, 9 * s); } }
     for (let i = 0; i < 6; i++) bird(c, ((i * 92 + f * 1.3) % 560) - 40, 22 + (i * 23) % 50, 0.7, f, i, '#fffaf0');
-    for (const [x, y] of [[208, 126], [238, 122]]) smoke(c, x, y, f + x, { r: 2, h: 30, lean: 14, n: 14, k: 0.7, cols: ['#a8b8c0', '#dce4e4', '#ffffff'] });
+    for (const [x, y] of [[208, 126], [238, 122]]) smoke(c, x, y, f + x, { r: 1.9, h: 32, lean: 15, k: 0.9, cols: ['#94a8b4', '#ccd8dc', '#ffffff'] });
     if (free >= 0) [[182, 64, 0], [156, 34, 1], [206, 46, 2], [246, 30, 1], [274, 62, 0]].forEach(([hx, hy, m], i) => {       // kites go up from the farms, high over every head
       const p = ease(((now - free) - i * 350) / 2600); if (p <= 0) return;
       const x = hx + Math.sin(f / 9 + i * 2) * 4, y = 96 + (hy - 96) * p + Math.cos(f / 7 + i) * 2, s = 0.5 + 0.5 * p, K = pts => pts.map(([a, b]) => [x + a * s, y + b * s]);
