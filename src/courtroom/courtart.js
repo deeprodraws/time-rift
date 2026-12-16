@@ -294,3 +294,117 @@ export function paintLectern(scene) {
     P('#1f130a', 1, 12, 32, 1);
   }, 11);
 }
+
+// ---- people -------------------------------------------------------------
+// Each person is a little sheet of frames, 28 wide and 46 tall:
+// frame 0 standing, frame 1 speaking (hand raised), frame 2 hit (leaning back).
+export const PERSON_W = 28, PERSON_H = 46;
+
+const LOOKS = {
+  // Las Casas: a Dominican friar, white habit under a black cloak, grey hair
+  // around the tonsure, an old man with long years in the Indies behind him.
+  lascasas: { robe: '#e9e2d0', robeShade: '#bdb39c', cloak: '#17120f', cloakLit: '#2e2620',
+    skin: '#d6a57c', skinShade: '#a9784f', hair: '#b9b2a6', tonsure: true, beard: null, cap: null,
+    trim: null, book: false, cross: '#c9a24a', facing: 1 },
+  // Sepulveda: a royal scholar in a black gown and square cap, a stiff white
+  // collar, and the book he wrote in his hand.
+  sepulveda: { robe: '#1d1a24', robeShade: '#0f0d14', cloak: '#2b2433', cloakLit: '#3c3448',
+    skin: '#e0b38c', skinShade: '#b07f58', hair: '#3a2a1c', tonsure: false, beard: '#3a2a1c', cap: '#111016',
+    trim: '#f1ebdc', book: true, cross: null, facing: -1 },
+  judge0: { robe: '#3a1414', robeShade: '#240b0b', cloak: '#1b1010', cloakLit: '#2c1a1a',
+    skin: '#d9a982', skinShade: '#a8774f', hair: '#7a6a5a', tonsure: false, beard: '#8a7a6a', cap: '#140c0c',
+    trim: '#ece4d2', book: false, cross: null, facing: 1 },
+  judge1: { robe: '#12141f', robeShade: '#090a12', cloak: '#6e1414', cloakLit: '#8a2020',
+    skin: '#e3b792', skinShade: '#b38258', hair: '#d8d2c8', tonsure: false, beard: '#e4ded2', cap: '#0c0c14',
+    trim: '#c9a24a', book: false, cross: null, facing: 1 },
+  judge2: { robe: '#e9e2d0', robeShade: '#bdb39c', cloak: '#17120f', cloakLit: '#2e2620',
+    skin: '#c9966c', skinShade: '#9a6a44', hair: '#4a3a2a', tonsure: true, beard: null, cap: null,
+    trim: null, book: false, cross: null, facing: -1 }
+};
+
+function drawPerson(P, oval, L, ox, pose) {
+  const f = L.facing, cx = ox + 14;
+  const lean = pose === 2 ? -f : 0;              // a hit person leans away
+  // shadow on the floor
+  oval('rgba(0,0,0,0.40)', cx, 44, 11, 2.5);
+  // the long robe, wider at the hem
+  for (let y = 18; y < 44; y++) {
+    const half = 5 + Math.floor((y - 18) / 4);
+    const sx = cx - half + (y < 30 ? lean : 0);
+    P(L.robe, sx, y, half * 2, 1);
+    P(L.robeShade, sx + half * 2 - 3, y, 3, 1);                 // the side away from the light
+    if (y > 24 && y % 5 === 0) P(L.robeShade, cx - 1 + (y % 10 ? 2 : -2), y, 1, 3);   // folds
+  }
+  P(L.robeShade, cx - 11, 43, 22, 1);
+  // the cloak or gown over the shoulders and down the back
+  for (let y = 15; y < 42; y++) {
+    const half = (y === 15 ? 6 : 8) + Math.floor((y - 15) / 6);
+    const sx = cx - half + (y < 30 ? lean : 0);
+    P(L.cloak, sx, y, 3, 1);
+    P(L.cloak, sx + half * 2 - 3, y, 3, 1);
+    if (y < 19) P(L.cloak, sx, y, half * 2, 1);
+  }
+  P(L.cloakLit, cx - 7 + lean, 15, 4, 1);
+  if (L.trim) { P(L.trim, cx - 4 + lean, 15, 8, 2); P(L.trim, cx - 3 + lean, 17, 6, 1); }   // collar
+  if (L.cross) { P(L.cross, cx + lean, 20, 1, 5); P(L.cross, cx - 1 + lean, 21, 3, 1); }     // pectoral cross
+  // head
+  const hx = cx - 4 + lean, hy = 4;
+  P(L.skinShade, hx + 2, hy + 10, 4, 2);                        // neck
+  P(L.skin, hx, hy, 8, 10); P(L.skin, hx + 1, hy + 10, 6, 1);
+  P(L.skinShade, hx + (f > 0 ? 6 : 0), hy + 1, 2, 9);
+  P('rgba(255,235,200,0.35)', hx + (f > 0 ? 1 : 5), hy + 2, 2, 3);   // lit cheek
+  P(L.skin, hx + (f > 0 ? 8 : -1), hy + 4, 1, 2);               // nose
+  P('#2a1a10', hx + (f > 0 ? 5 : 2), hy + 4, 1, 1);             // eye
+  P(L.skinShade, hx + 2, hy + 7, 4, 1);                          // mouth line
+  if (L.tonsure) {
+    P(L.hair, hx - 1, hy + 1, 10, 3); P(L.skin, hx + 1, hy, 6, 2);   // ring of hair, bare crown
+    P('rgba(255,240,210,0.4)', hx + 2, hy, 3, 1);
+  } else {
+    P(L.hair, hx - 1, hy, 10, 3); P(L.hair, hx + (f > 0 ? -1 : 7), hy + 2, 2, 5);
+  }
+  if (L.beard) { P(L.beard, hx, hy + 6, 8, 4); P(L.beard, hx + 1, hy + 10, 6, 1); P(L.skin, hx + 2, hy + 7, 4, 1); }
+  if (L.cap) { P(L.cap, hx - 2, hy - 3, 12, 4); P('rgba(255,255,255,0.08)', hx - 2, hy - 3, 12, 1); }
+  // arms
+  const hand = L.skin;
+  if (pose === 1) {
+    // speaking: the near arm raised forward, open hand
+    const ax = cx + f * 7 + lean;
+    P(L.cloak, ax - 1, 17, 4, 5);
+    P(L.cloak, ax - 1 + f, 13, 4, 5);
+    P(L.cloakLit, ax - 1 + f, 13, 1, 9);
+    P(hand, ax + f * 2, 10, 3, 4); P(hand, ax + f * 2 + (f > 0 ? 3 : -1), 11, 1, 2);
+  } else {
+    P(L.cloak, cx + f * 6 - 1 + lean, 19, 3, 9);
+    P(hand, cx + f * 6 - 1 + lean, 27, 3, 2);
+  }
+  if (L.book) {
+    const bx = cx - f * 7 + lean;
+    P('#5a2a16', bx - 3, 22, 6, 7); P('#d7c39a', bx - 3 + (f > 0 ? 5 : 0), 23, 1, 5); P(hand, bx - 1, 25, 2, 2);
+  } else {
+    P(L.cloak, cx - f * 6 - 1 + lean, 19, 3, 9);
+    P(hand, cx - f * 6 - 1 + lean, 27, 3, 2);
+  }
+  // a little light from the windows on the upper left edge
+  P('rgba(255,225,170,0.25)', cx - 8 + lean, 16, 1, 14);
+}
+
+export function paintPeople(scene) {
+  for (const id of Object.keys(LOOKS)) {
+    const key = 'court_' + id;
+    if (scene.textures.exists(key)) continue;
+    canvas(scene, key, PERSON_W * 3, PERSON_H, ({ P, oval }) => {
+      for (let pose = 0; pose < 3; pose++) drawPerson(P, oval, LOOKS[id], pose * PERSON_W, pose);
+    }, 3);
+    const tex = scene.textures.get(key);
+    for (let i = 0; i < 3; i++) tex.add(i, 0, i * PERSON_W, 0, PERSON_W, PERSON_H);
+  }
+}
+
+// A tall-backed chair for each judge, drawn behind them.
+export function paintChair(scene) {
+  return canvas(scene, 'court_chair', 26, 40, ({ P }) => {
+    P('#24150b', 3, 0, 20, 30); P('#3a2414', 5, 2, 16, 26); P('#6e1414', 7, 5, 12, 18);
+    P('#8a2020', 7, 5, 12, 1); P('#c9a24a', 3, 0, 2, 2); P('#c9a24a', 21, 0, 2, 2);
+    P('#24150b', 1, 28, 24, 4);
+  }, 5);
+}
