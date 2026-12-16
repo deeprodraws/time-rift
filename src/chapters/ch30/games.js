@@ -1,5 +1,5 @@
 // Chapter 30's own minigames. The action is the history:
-//   square  Moscow, August 1991: crowds stand in front of the coup's tanks
+//   square  Moscow, August 1991: crowds stand in front of the coup's tanks (square.js)
 //   dike    the Netherlands: close the tide gates so surges fill the basins
 //   table   Paris, 2016: answer each delegate the way the climate pact did
 // Facts from Stearns, World Civilizations, ch 30.
@@ -7,6 +7,7 @@
 import { txt, button, burst } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
 import { shuffle } from '../../core/util.js';
+import { square } from './square.js';
 
 const L = 48, R = 432, MID = 240;
 const INK = '#f3ecdc', GOLD = '#ffe6a8', SOFT = '#b8bcc8', GOOD = '#b0d890', BAD = '#ff9a8a';
@@ -83,106 +84,6 @@ export function playGame(S, root, kind, onEnd) {
 }
 
 
-
-// ---------------------------------------------------------------- 1. hold the square
-
-// Summer 1991: military and police elements try a coup. Massive crowds come out
-// for the reforms. A tank stops when enough people stand in its way.
-const LANES = [100, 128, 156, 184], CROWD_X = 318, SQUARE_X = 404, TURN = 8;
-const FACES = ['c30_muscovite', 'c30_babushka', 'c30_farmer', 'c30_economist', 'c30_latvian'];
-
-function square(E) {
-  const { S } = E;
-  E.intro = 'UP and DOWN (or click) pick a street. SPACE or Send puts a person in the way of the coup\'s army.';
-  // the streets, the barricade line and the parliament building on the right
-  LANES.forEach(y => { E.box(MID - 10, y, 372, 22, 0x3a3a42, 0.85); E.box(MID - 10, y + 10, 372, 1, 0x24242a); });
-  E.box(CROWD_X + 18, 142, 2, 112, 0xffe6a8, 0.35);
-  E.box(SQUARE_X + 10, 142, 30, 118, 0xe8e4dc); E.box(SQUARE_X + 10, 86, 34, 6, 0xc8c4bc);
-  for (let y = 98; y < 196; y += 14) for (const x of [SQUARE_X + 2, SQUARE_X + 12]) E.box(x + 4, y, 5, 7, 0xffd98a);
-  E.box(SQUARE_X + 10, 74, 1, 12, 0x3a3a44); E.box(SQUARE_X + 17, 70, 14, 4, 0xffffff); E.box(SQUARE_X + 17, 74, 14, 4, 0x3a5ab0); E.box(SQUARE_X + 17, 78, 14, 4, 0xd83a2a);
-  const pick = E.box(MID - 10, LANES[0], 376, 24, 0xffe6a8, 0).setStrokeStyle(1, 0xffe6a8);
-  const status = E.t(L + 50, 64, '', 12, GOLD);
-  const poolT = E.t(R - 8, 64, '', 12, INK, { ox: 1 });
-  let lane = 0, pool = 3, refill = 0, turned = 0, spawnIn = 1200, waveN = 0;
-  const crowd = LANES.map(() => []);
-  const tanks = [];
-  const show = () => {
-    status.setText(`Turned back ${turned}/${TURN}`);
-    poolT.setText(`People ready: ${pool}`);
-    pick.y = LANES[lane];
-  };
-  const place = i => {
-    const list = crowd[i];
-    list.forEach((p, k) => { p.x = CROWD_X - k * 11; p.y = LANES[i] + 10; });
-  };
-  const send = () => {
-    if (E.over || pool <= 0) { if (!pool) E.say('Wait for more people to come out.', SOFT); return; }
-    if (crowd[lane].length >= 4) { E.say('This street is full. Help another one.', SOFT); return; }
-    pool--;
-    const p = E.img(CROWD_X + 60, LANES[lane] + 10, FACES[(Math.random() * FACES.length) | 0]);
-    p.life = 10000 + Math.random() * 4000;   // people go home after a while
-    crowd[lane].push(p);
-    place(lane);
-    sfx.play('select');
-    show();
-  };
-  E.button(R - 60, 210, 56, 14, 'Send', send);
-  LANES.forEach((y, i) => { const z = E.box(MID - 10, y, 372, 22, 0, 0.001).setInteractive({ useHandCursor: true }); z.on('pointerdown', () => { lane = i; show(); send(); }); });
-  const spawn = () => {
-    waveN++;
-    const i = (Math.random() * LANES.length) | 0;
-    const need = waveN > 3 && Math.random() < 0.5 ? 2 : 1;
-    const img = E.img(L - 6, LANES[i] + 12, 'c30_tank').setScale(0.6);
-    const tag = E.t(L - 6, LANES[i] - 22, need > 1 ? 'needs 2' : '', 11, BAD, { ox: 0.5 });
-    tanks.push({ img, tag, lane: i, need, x: L - 6, state: 'roll', wait: 0, v: 22 + Math.min(18, waveN * 1.5) });
-  };
-  const drop = (t, i) => { t.img.destroy(); t.tag.destroy(); tanks.splice(i, 1); };
-  E.key = code => {
-    if (code === 'ArrowUp' || code === 'KeyW') { lane = (lane + LANES.length - 1) % LANES.length; show(); }
-    else if (code === 'ArrowDown' || code === 'KeyS') { lane = (lane + 1) % LANES.length; show(); }
-    else if (code === 'Space' || code === 'Enter') send();
-  };
-  E.tick = dt => {
-    refill += dt;
-    if (refill > 1250) { refill = 0; if (pool < 5) { pool++; show(); } }
-    crowd.forEach((list, i) => {
-      for (let k = list.length - 1; k >= 0; k--) {
-        const p = list[k];
-        p.life -= dt;
-        if (p.life <= 0) { S.tweens.add({ targets: p, alpha: 0, x: p.x + 20, duration: 400, onComplete: () => p.destroy() }); list.splice(k, 1); place(i); }
-      }
-    });
-    spawnIn -= dt;
-    if (spawnIn <= 0 && tanks.length < 3) { spawn(); spawnIn = Math.max(2000, 4200 - waveN * 160); }
-    for (let k = tanks.length - 1; k >= 0; k--) {
-      const t = tanks[k], front = t.x + 18;
-      if (t.state === 'roll') {
-        t.x += t.v * dt / 1000;
-        const list = crowd[t.lane], wall = CROWD_X - list.length * 11 - 6;
-        if (list.length && front >= wall) {
-          if (list.length >= t.need) { t.state = 'halt'; t.wait = 1100; E.say('It stops. The crowd holds the street.', GOOD); sfx.play('ok'); }
-          else { t.state = 'push'; t.wait = 700; const p = list.pop(); if (p) S.tweens.add({ targets: p, alpha: 0, y: p.y - 10, duration: 300, onComplete: () => p.destroy() }); E.say('Too few to stop this one. It needs 2 people in its way.', BAD); }
-        } else if (front >= SQUARE_X - 4) {
-          drop(t, k);
-          if (!E.bad('A tank reached the parliament building.')) return;
-          continue;
-        }
-      } else if (t.state === 'push') {
-        t.wait -= dt; if (t.wait <= 0) t.state = 'roll';
-      } else if (t.state === 'halt') {
-        t.wait -= dt;
-        if (t.wait <= 0) { t.state = 'back'; turned++; burst(S, t.x, LANES[t.lane], 0xffe6a8, 10, 18); show(); if (turned >= TURN) { E.good('The coup fails. The crowds held.'); E.win(); } }
-      } else {
-        t.x -= 50 * dt / 1000; t.img.setAlpha(Math.max(0, t.img.alpha - dt / 1400));
-        if (t.x < L - 30) { drop(t, k); continue; }
-      }
-      t.img.x = t.x; t.tag.x = t.x;
-    }
-  };
-  show();
-  E.peek = () => ({ lane, pool, turned, tanks: tanks.map(t => ({ lane: t.lane, x: t.x, need: t.need, state: t.state })), crowd: crowd.map(l => l.length) });
-  E.act = () => { turned = TURN; show(); E.win(); };
-}
 
 // ---------------------------------------------------------------- 2. hold back the sea
 
@@ -322,7 +223,7 @@ function table(E) {
 
 export const GAMES = {
   square: {
-    goal: 'August 1991: stand in the way of the coup\'s army until 8 turn back',
+    goal: 'August 1991: block the coup\'s tanks. Turn back 8.',
     learn: ['In summer 1991 military and police elements tried a coup', 'Massive demonstrations showed the democratic current since 1986', 'Boris Yeltsin stood up to the coup, and Gorbachev\'s authority weakened after it'],
     play: square,
   },
