@@ -25,19 +25,21 @@ Old flat backdrops. The same few pictures stand in for every place.
 ## 3. Painted, but blocks and silhouettes
 - ch30 map, signing, wall, summit, rift (D's chapter 30 cutscene chat has these)
 - ch23 revolution (half redone on `merge-work-code1`), ch23 banners
-- **ch24 march (REDONE, waiting for D's OK)**, ch24 blitz
 - ch28 vote, flags, city. ch27 mural, plaza, sierra
 - ch29 gate, skyline. ch25 orbit (redone on `all-chapters`), planet, kerala
-- ch23 boom, seal. ch24 flags, tear. ch28 seal, rift. ch29 tear, terraces. ch25 rift, close. ch27 rift. ch23 ticker
+- ch23 boom, seal. ch28 seal, rift. ch29 tear, terraces. ch25 rift, close. ch27 rift. ch23 ticker
 
 ## 4. Close, needs a pass
-- ch24 ruins, ch29 ruins (good smoke, flat walls, tiny people)
+- ch29 ruins (good smoke, flat walls, tiny people)
 - ch22 shaken, mobilize, sarajevo. ch27 radio. ch20 exam. ch16 market, harbor, seal. ch17 departure
 
 ## 5. At the bar
 - ch1 all. ch2 all. ch3 all. ch4 all
 - ch16 voyage, deck, rift. ch17 oldOrder, steam, lastTrain. ch18 all. ch19 all
 - ch20 window, pyramids, gate, legacy, garden. ch21 all. ch22 trench, nile
+- ch24 all (redone 2026-12-16)
 
 ## Chapter 24 progress (branch `scenery`)
-Done: march. Next after D's OK: shared painters, then blitz, tear, ruins, flags.
+All five shots done: march (D approved), blitz, tear, ruins, flags (D has not answered yet).
+Shared painters: `src/cutscenes/scenery.js`. Style guide: `docs/cutscene-style.md`.
+Next: pick from group 1 at the top of this list.
