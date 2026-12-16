@@ -18,6 +18,7 @@
 //   accra      1957: carry party flags to the stage, sort two roads to
 //                    freedom in Africa
 //
+export { axis as arena } from './axis.js';
 import { skipButton } from '../../core/testmode.js';
 import { paintArt } from './art.js';
 import { TILE } from '../../core/tiles.js';

@@ -14,6 +14,7 @@
 //   moscow   1957: hear the thaw, order the years, launch Sputnik
 // The learning games are in src/minigames/learn/ch26.js.
 //
+export { warden as arena } from './warden.js';
 import { skipButton } from '../../core/testmode.js';
 import { paintArt } from './art.js';
 import { TILE } from '../../core/tiles.js';

@@ -13,6 +13,7 @@
 // Three co-op jobs use src/core/coop.js. Each has two pads that must be held
 // at the same time. With a friend, stand on both. Alone, the first pad stays
 // down for a while, long enough to run to the other one.
+export { dragon as arena } from './dragon.js';
 import { skipButton } from '../../core/testmode.js';
 import { paintArt } from './art.js';
 import { TILE } from '../../core/tiles.js';

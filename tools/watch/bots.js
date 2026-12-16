@@ -16,6 +16,9 @@ import { FIGHT as ch28 } from './fights/ch28.js';
 import { FIGHT as ch18 } from './fights/ch18.js';
 import { FIGHT as ch19 } from './fights/ch19.js';
 import { FIGHT as ch21 } from './fights/ch21.js';
+import { FIGHT as ch24 } from './fights/ch24.js';
+import { FIGHT as ch25 } from './fights/ch25.js';
+import { FIGHT as ch26 } from './fights/ch26.js';
 
 let say = () => {};
 
@@ -40,7 +43,7 @@ export const FIGHTS = [
     },
     won: 'The furnace goes dark. Next: chapter 20.'
   },
-  ch18, ch19, ch20, ch21, ch22, ch23, ch27, ch28, ch29
+  ch18, ch19, ch20, ch21, ch22, ch23, ch24, ch25, ch26, ch27, ch28, ch29
 ].filter(Boolean);
 // ONLY=ch20 (env, in node) runs just that fight
 const only = typeof process !== 'undefined' && process.env && process.env.ONLY;
