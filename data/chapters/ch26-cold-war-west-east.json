@@ -280,8 +280,7 @@
  "cutscenes": {
   "intro": [
    {
-    "bg": "city",
-    "weather": "ash",
+    "anim": "ch26/ruins",
     "title": "West and East",
     "sub": "Europe, 1945",
     "lines": [
@@ -294,7 +293,7 @@
     ]
    },
    {
-    "bg": "walls",
+    "anim": "ch26/curtain",
     "title": "An Iron Curtain",
     "sub": "1946",
     "cut": "wipe",
@@ -305,8 +304,7 @@
     ]
    },
    {
-    "bg": "plain",
-    "weather": "rain",
+    "anim": "ch26/airlift",
     "title": "The Cold War",
     "sub": "Berlin, 1948",
     "cut": "wipe",
