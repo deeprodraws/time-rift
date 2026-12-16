@@ -250,7 +250,7 @@ const GAMES = {
     // A wrong answer: the card slides to where it belongs and the reason fills the
     // space above, until the player has read it and moves on.
     const explain = (it, lead) => {
-      S.tweens.add({ targets: c, x: bins[it.b].x, y: BIN_Y - CARD_H / 2 - 5, duration: 260, ease: 'Cubic.easeOut' });
+      S.tweens.add({ targets: c, x: clamp(bins[it.b].x, L + CARD_W / 2, R - CARD_W / 2), y: BIN_Y - CARD_H / 2 - 5, duration: 260, ease: 'Cubic.easeOut' });
       S.tweens.add({ targets: bins[it.b].r, alpha: 0.4, yoyo: true, repeat: 3, duration: 180 });
       const t = E.t(MID, 0, `${lead}It goes in "${spec.bins[it.b]}". ${it.why || ''}`, 14, C.ink, { ox: 0.5, wrap: 330, align: 'center' });
       const y0 = 84, bg = E.add(S.add.rectangle(MID, y0, 360, t.height + 10, 0x2a1420, 0.96).setOrigin(0.5, 0).setStrokeStyle(1, C.badN));

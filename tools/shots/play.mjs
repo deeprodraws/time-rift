@@ -1,6 +1,7 @@
 // node play.mjs script.mjs  : drives the real game in headless Chrome, in real time
 import { spawn } from 'node:child_process'; import fs from 'node:fs'; import path from 'node:path';
-const D = 'C:/Users/mikic/AppData/Local/Temp/claude/s/816970272837/scratchpad/', port = 9300 + Math.floor(Math.random() * 500), prof = D + 'prof_p' + port;
+const D = (process.env.SHOTS || (process.env.TEMP + '/timerift-shots')).replace(/\\/g, '/') + '/', port = 9300 + Math.floor(Math.random() * 500), prof = D + 'prof_p' + port;
+fs.mkdirSync(D + 'lf', { recursive: true });
 const ch = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--hide-scrollbars', '--mute-audio', '--disable-background-timer-throttling', `--user-data-dir=${prof}`, `--remote-debugging-port=${port}`, '--window-size=960,540', 'about:blank'], { stdio: 'ignore' });
 export const sleep = ms => new Promise(r => setTimeout(r, ms));
 let ws, id = 0; const wait = new Map(); export const errs = [];
@@ -21,7 +22,8 @@ export async function click(x, y) { await cmd('Input.dispatchMouseEvent', { type
 export async function chapter(cid, area) {
   await open('http://127.0.0.1:8099/');
   for (let i = 0; i < 100 && !(await ev(`return !!document.getElementById('sound-off')`)); i++) await sleep(150);
-  await ev(`document.getElementById('sound-off').click()`);
+  // the button is in the page before main.js listens to it: click until the screen closes
+  for (let i = 0; i < 100 && !(await ev(`const b=document.getElementById('sound-off');b.click();return document.getElementById('sound-gate').classList.contains('hidden')`)); i++) await sleep(150);
   for (let i = 0; i < 100 && !(await ev(`return !!(window.timeRift&&timeRift.scene.isActive('Menu'))`)); i++) await sleep(200);
   await sleep(400);
   await ev(`const g=timeRift,m=g.scene.getScene('Menu'),meta=g.cache.json.get('chapterIndex').chapters.find(c=>c.id==='${cid}');m.story=true;m.begin(meta,'mage');`);
