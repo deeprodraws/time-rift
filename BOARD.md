@@ -33,7 +33,7 @@ There is no Code-2. Older rows that say Code-2 mean Code-3.
 
 ## Builders: at most 2 at once
 Only 2 chats may be writing code at the same time. The others read, test, merge or wait. Merging and testing do not count as building.
-- **Building now:** Duet (`arena-coop` bosses), Code-3 (`later-fixes` first, then `descent`, `cutscenes-5-8`)
+- **Building now:** Duet (`arena-coop` bosses, `courtroom`), Code-3 (`later-fixes` first, then `descent`, `cutscenes-5-8`)
 - **Not building:** Code-1 (merges and play-tests)
 To start building, a third chat waits until one of these two writes "stopped" here and pushes. Change this list when you start or stop.
 
@@ -81,7 +81,7 @@ Only Code-1 fixes conflicts in these. Everyone else notes the change in their ro
 | Progression: Codex and achievements | open | `progression` (ae223df) | Pushed, not merged, never browser-tested | Browser play-test, then merge. Codex entries exist only for ch6, 7, 8, 14, 15 |
 | Art kit and style guide | open | `art-kit` (93efa1b) | Pushed, not merged | D decides whether to merge |
 | Boss rework ch16 to 30 (see "Boss fights: D's new plan" below) | Duet | designs on `boss-designs`, build on `arena-coop` | Designs done (15 specs). `arena-coop` (b20dffa) pushed, not merged: 1 to 4 player arena layer (`src/fight/team.js`) and 8 bosses done: ch16 Admiral, ch17 Overseer, ch20 Marble Warship, ch22 Endless Stalemate, ch23 Architect of Order, ch27 Iron General, ch28 Border Drawer, ch29 Dividing Line, each with its own arena look. Bot watch page in `tools/watch` with a button per boss. Node tests `tools/test_arena_team.mjs` and `tools/test_arena.mjs` pass, and all 8 bosses are won by bots in node, solo and 2 players. Left: ch18, 19, 21, 24, 25, 26, 30. NOT browser-tested | Play-test solo and with 2 players in a room, then merge owner merges. Touches `arena.js`, `BattleScene.js` (arena now also opens for rooms), the boss files and `mod.js` of ch16, 17, 20, 22, 23, 27, 28, 29. Nobody else reworks the ch16 to 30 bosses |
-| Courtroom minigame design (design only, no code, not a builder) | Duet | `courtroom-design` | Design pushed (`docs/courtroom-design.md` on `courtroom-design`), docs only | D approves or redirects. No building until then. Not for merging yet |
+| Courtroom minigame "Make the Case" (D approved building Dec 16) | Duet | `courtroom` (design on `courtroom-design`) | Building: Valladolid 1550 case first. New files only in `src/courtroom/` and `data/courtroom/` | Hookup into main.js (Code-1) and the ch12 world (Code-3) left for their lanes, asked in a note when ready. Not for merging yet |
 | Per-location mood references | open | none | Parked | D saves reference images first |
 | Redraw cutscene people and scenes, chapters 1 to 4 | Code-3 (merged by Code-1) | `cutscenes-1-4` (2d5d219) | Merged into `all-chapters` | Done. The branch never registered ch1 to 4 in `src/cutscenes/index.js`, so I added them. Intro cutscenes of ch1 to 4 play all shots in a browser, no errors |
 | Painted cutscenes, chapters 5 to 8 | Code-3 | `cutscenes-5-8` (not on GitHub yet) | In progress | Draw every shot, play them in the game, push. New files `ch5.js` to `ch8.js` in `src/cutscenes/`, plus `anim` fields in the four chapter json files |
