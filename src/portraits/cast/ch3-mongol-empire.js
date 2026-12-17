@@ -388,13 +388,13 @@ export default {
     moods: { 'Fine. My riders': 'happy', 'Ha. You would': 'happy', 'Busy. Very busy': 'happy' }
   },
   'Chief of the far camps': {
-    skin: 'light', jaw: 'gaunt', nose: 'hooked', hair: BROWN, beard: 'jaw', brow: '#3c2418', iris: '#3c2418',
+    skin: 'tan', jaw: 'gaunt', nose: 'hooked', hair: BROWN, beard: 'jaw', brow: '#3c2418', iris: '#3c2418',
     body: deel(['#54245c', '#8e3fa8', '#ac60c4'], '#f4d03f', '#e8dcc0'),
     hat: under(steppeHat(['#1c1424', '#3a2c48', '#5c4a70'], ['#8c8498', '#d8d0dc', '#fffaf0'], '#f4d03f')),
     moods: { 'You rode all': 'surprised', 'Brave, then': 'happy', 'Silly, then': 'happy', 'The raiders': 'worried' }
   },
   'Chief': {
-    skin: 'deep', jaw: 'wide', nose: 'broad', hair: BLACK, beard: 'full', thick: true,
+    skin: 'tan', jaw: 'wide', nose: 'broad', hair: BLACK, beard: 'full', thick: true,
     body: deel(['#70341c', '#b5652b', '#d0884c'], '#2f7d6d', '#f4d03f'),
     hat: (H, h) => { neat(H, h); sidebraid(H, h, '#48b8b0'); feltCap(TEAL, [TEAL[0], '#f4d03f'])(H, h); },
     moods: { 'Chinggis Khan!': 'happy' }
@@ -407,7 +407,7 @@ export default {
     moods: { 'They call me': 'happy', 'Instead of killing': 'happy', 'Here, take a short': 'happy', 'You hit three': 'happy', 'Ha! The khan': 'happy', 'Shoot from': 'angry' }
   },
   'Tumen commander': {
-    skin: 'light', jaw: 'square', nose: 'straight', hair: SALT, beard: 'jaw', thick: true, lidded: true, old: true,
+    skin: 'tan', jaw: 'square', nose: 'straight', hair: SALT, beard: 'jaw', thick: true, lidded: true, old: true,
     body: B => { armour(NAVY)(B); B.L(RED[1], [[18, 86], [46, 91], [74, 84]], 5); },
     hat: under(mailHelmet),
     moods: { 'You are the rider': 'happy', 'The shah of': 'angry', 'He was frozen': 'angry' }
@@ -572,7 +572,7 @@ export default {
     moods: { 'Yes, I am': 'worried', 'The kings': 'worried' }
   },
   'Messenger from Karakorum': {
-    skin: 'deep', jaw: 'narrow', nose: 'long', hair: BLACK, stubble: true, eyeW: 11,
+    skin: 'tan', jaw: 'narrow', nose: 'long', hair: BLACK, stubble: true, eyeW: 11,
     body: B => { deel(['#801c24', '#b8312a', '#d85040'], '#f1ece0', '#f4d03f')(B); B.L('#e8dcc0', [[22, 70], [64, 91]], 5); },
     hat: under(leatherCap(['#3c2418', '#6c4428', '#8c6440'], '#f4d03f')),
     moods: { 'Batu! Batu!': 'surprised', 'Every prince': 'worried', 'Europe is spared': 'surprised' }

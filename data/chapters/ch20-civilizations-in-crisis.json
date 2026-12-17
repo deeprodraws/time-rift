@@ -1413,7 +1413,7 @@
       },
       {
        "name": "Newspaper Editor",
-       "sprite": "c20_editor",
+       "sprite": "c20_newspapereditor",
        "talk": [
         {
          "lines": [
@@ -2551,7 +2551,7 @@
       },
       {
        "name": "Boat Builder",
-       "sprite": "c20_boat",
+       "sprite": "c20_boatbuilder",
        "talk": [
         {
          "lines": [
@@ -3333,7 +3333,7 @@
       },
       {
        "name": "War Junk Captain",
-       "sprite": "c20_junkcap",
+       "sprite": "c20_warjunkcaptain",
        "talk": [
         {
          "lines": [
@@ -3736,7 +3736,7 @@
       },
       {
        "name": "Foreign Ambassador",
-       "sprite": "c20_diplomat",
+       "sprite": "c20_foreignambassador",
        "talk": [
         {
          "lines": [

@@ -3390,7 +3390,7 @@
       },
       {
        "name": "Duke",
-       "sprite": "c11_noble1",
+       "sprite": "c11_duke",
        "talk": [
         {
          "lines": [
@@ -4215,7 +4215,7 @@
       },
       {
        "name": "Spinner",
-       "sprite": "c11_weaver1",
+       "sprite": "c11_spinner",
        "talk": [
         {
          "lines": [

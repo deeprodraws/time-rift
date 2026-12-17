@@ -808,6 +808,24 @@ export const CAST = {
   c29_hillfolk: { skin: 'brown', robe: '#2a2a3a', hat: 'band', hatCol: RED, sash: '#4a7aa8', item: 'staff' },
   c29_porter: { skin: 'tan', tunic: '#5a6a44', legs: '#4a5a3a', hat: 'kasa', item: 'tray' },
 };
+// Walking figures that match the dialogue faces (sex, age, skin, headwear).
+Object.assign(CAST, {
+  c29_schoolchild: { ...CAST.c29_student, kid: true },
+  c29_printshopowner: { ...CAST.c29_printer, old: true },
+  c29_refugeegrandmother: { ...CAST.c29_grandma, old: true },
+  c29_oldunionman: { ...CAST.c29_unionman, old: true },
+  c29_communeleader: { ...CAST.c29_cadre, old: true },
+  c29_villagegrandmother: { ...CAST.c29_hillfolk, old: true },
+  c29_redguard: { ...CAST.c29_redguard, tresses: '#1a1018' },
+  c29_newsboy: { ...CAST.c29_newsboy, kid: true },
+  c29_sparrowboy: { ...CAST.c29_sparrowboy, kid: true },
+  c29_farmer: { ...CAST.c29_farmer, old: true },
+  c29_chung: { ...CAST.c29_chung, old: true },
+  c29_sluicekeeper: { ...CAST.c29_sluicekeeper, old: true },
+  c29_prof: { ...CAST.c29_prof, old: true },
+  c29_teaseller: { ...CAST.c29_teaseller, old: true },
+  c29_keeper: { ...CAST.c29_keeper, old: true }
+});
 
 export function paintArt(scene) {
   paintBuildings(scene);

@@ -833,6 +833,25 @@ export const CAST = {
   c20_diplomat: { skin: 'pale', tunic: '#22202e', legs: '#22202e', hat: topHat(), collar: '#ffffff', beard: '#8a6a4a', sash: RED, item: 'scroll', boots: DARK },
   c20_governor: { skin: 'pale', robe: '#2a5a5a', hat: qingHat(), moustache: DARK, collar: GOLDC, item: fan },
 };
+// Walking figures that match the dialogue faces (sex, age, skin, headwear).
+Object.assign(CAST, {
+  c20_sudanesewidow: { skin: 'brown', robe: '#a8845a', hat: 'scarf', hatCol: '#6a4a7a' },
+  c20_villagewoman: { skin: 'brown', robe: '#6a8aa8', hat: 'scarf', hatCol: '#e8dcc0' },
+  c20_newrecruit: { skin: 'tan', tunic: '#5a4a3a', legs: '#3a3a44', hat: 'turban', hatCol: '#c8c0a8', item: 'staff' },
+  c20_youngspearman: { skin: 'tan', tunic: '#5a4a3a', legs: '#3a3a44', hat: 'band', hatCol: '#c8262c', hair: '#1a1018', item: 'staff' },
+  c20_newspapereditor: { ...CAST.c20_editor, old: true },
+  c20_boatbuilder: { ...CAST.c20_boat, old: true },
+  c20_warjunkcaptain: { ...CAST.c20_junkcap, old: true },
+  c20_foreignambassador: { ...CAST.c20_diplomat, old: true },
+  c20_janissaryelder: { ...CAST.c20_janissary, old: true },
+  c20_palacetreasurer: { ...CAST.c20_treasurer, old: true },
+  c20_grainkeeper: { ...CAST.c20_sfarmer, old: true },
+  c20_refugee: { ...CAST.c20_refugee, tresses: '#1a1018' },
+  c20_abduh: { ...CAST.c20_abduh, old: true },
+  c20_prisoner: { ...CAST.c20_prisoner, old: true },
+  c20_rpilot: { ...CAST.c20_rpilot, old: true },
+  c20_governor: { ...CAST.c20_governor, old: true }
+});
 
 export function paintArt(scene) {
   paintBarracks(scene);

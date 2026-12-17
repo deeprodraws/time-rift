@@ -535,7 +535,7 @@ export default {
     moods: { 'We are leaving': 'worried', 'Some say pray': 'sad', 'Come with us': 'worried' }
   },
   'Weaver': {
-    skin: 'light', jaw: 'narrow', nose: 'long', hair: BLACK, stubble: true, thick: true,
+    skin: 'tan', jaw: 'narrow', nose: 'long', hair: BLACK, stubble: true, thick: true,
     body: B => { plain(['#3c4c54', '#6a7e84', '#98aeb4'], '#e8dcc0')(B); B.L('#c8262c', [[22, 84], [46, 90], [72, 82]], 4); },
     hat: under(roundCap(LINEN, '#c8b8a8', '#8c6c8c')),
     moods: { 'Half the weavers': 'sad', 'So I want': 'angry', 'Pay me fairly': 'angry' }
@@ -664,7 +664,7 @@ export default {
 
   // ------------------------------------------------------------ Moscow under the Tatars
   'Tribute Collector': {
-    skin: 'light', jaw: 'wide', nose: 'small', hair: BLACK, moustache: true, stubble: true,
+    skin: 'tan', jaw: 'wide', nose: 'small', hair: BLACK, moustache: true, stubble: true,
     body: B => { plain(LEATHER, '#c8b8a8')(B); B.L('#8a6a4a', [[14, 80], [30, 66], [40, 70]], 9); B.L('#8a6a4a', [[78, 80], [62, 66], [52, 70]], 9); },
     hat: under(furHat),
     item: lift(2, fursack),

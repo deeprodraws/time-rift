@@ -1384,7 +1384,7 @@
       },
       {
        "name": "Muslim Jurist",
-       "sprite": "c7_jurist",
+       "sprite": "c7_juristold",
        "talk": [
         {
          "lines": [

@@ -116,7 +116,7 @@
    "style": "timber",
    "people": [
     {
-     "sprite": "healer",
+     "sprite": "c4_herbalist",
      "name": "Herbalist",
      "lines": [
       "Persian medicine and Chinese medicine now sit on the same shelves. The Mongol roads carry books as well as silk."
@@ -135,7 +135,7 @@
    "style": "timber",
    "people": [
     {
-     "sprite": "c4_clerk",
+     "sprite": "c4_juniorclerk",
      "name": "Junior Clerk",
      "lines": [
       "Muslims from Central Asia and Persia get many of the trusted posts. The Khan finds them safer than the Chinese he conquered."
@@ -447,7 +447,7 @@
    "style": "brick",
    "people": [
     {
-     "sprite": "c4_scholar",
+     "sprite": "c4_candidate",
      "name": "Exam Candidate",
      "lines": [
       "The Ming exams test the Confucian classics. They matter more than under any dynasty before.",
@@ -514,7 +514,7 @@
    "style": "japan",
    "people": [
     {
-     "sprite": "c4_smith",
+     "sprite": "c4_smithboy",
      "name": "Apprentice Smith",
      "lines": [
       "The master folds and hammers the steel again and again. A curved sword must be hard at the edge and not break in a fight."
@@ -638,7 +638,7 @@
    "style": "brick",
    "people": [
     {
-     "sprite": "c4_cham",
+     "sprite": "c4_chamboy",
      "name": "Young Cham",
      "lines": [
       "The Vietnamese keep moving south for land. Many of my people may one day have to live up in the hills."

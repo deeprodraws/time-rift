@@ -826,7 +826,7 @@
       },
       {
        "name": "Indian Weaver",
-       "sprite": "c16_weaver",
+       "sprite": "c16_indianweaver",
        "talk": [
         {
          "lines": [
@@ -898,7 +898,7 @@
       },
       {
        "name": "Spice Seller",
-       "sprite": "c16_spicer",
+       "sprite": "c16_spiceseller",
        "talk": [
         {
          "lines": [
@@ -1834,7 +1834,7 @@
       },
       {
        "name": "Chief Examiner",
-       "sprite": "c16_examiner",
+       "sprite": "c16_chiefexaminer",
        "talk": [
         {
          "lines": [
@@ -2490,7 +2490,7 @@
       },
       {
        "name": "Chinese Ship Captain",
-       "sprite": "c16_chinese2",
+       "sprite": "c16_chineseshipcaptain",
        "talk": [
         {
          "lines": [
@@ -2522,7 +2522,7 @@
       },
       {
        "name": "Lacquer Seller",
-       "sprite": "c16_potter",
+       "sprite": "c16_lacquerseller",
        "talk": [
         {
          "lines": [

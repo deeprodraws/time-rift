@@ -63,7 +63,7 @@
    "style": "timber",
    "people": [
     {
-     "sprite": "c6_merchant",
+     "sprite": "c6_elder",
      "name": "Guild Elder",
      "lines": [
       "Some traders risk money far abroad hoping for profit. That is the start of capitalism, though most folk do not live that way."
@@ -293,7 +293,7 @@
    "style": "stone",
    "people": [
     {
-     "sprite": "c6_priest",
+     "sprite": "c6_oldpriest",
      "name": "Village Priest",
      "lines": [
       "Christian folk here mix deep faith with feast days and merry journeys to holy places. Both are part of village life."
@@ -333,7 +333,7 @@
    "style": "stone",
    "people": [
     {
-     "sprite": "c6_priest",
+     "sprite": "c6_deacon",
      "name": "Church Deacon",
      "lines": [
       "Western Christians follow the pope. We Orthodox do not. The split between our churches was old before this attack."

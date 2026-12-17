@@ -567,6 +567,24 @@ export const CAST = {
   c24_senghor: { skin: 'dark', tunic: '#5a4a6a', legs: '#2a2a3a', hat: 'cap', hatCol: INK, collar: '#ffffff', item: 'book' },
   c24_rallyfan: { skin: 'dark', robe: '#2f8a3a', hat: fez, sash: GOLDC },
 };
+// Walking figures that match the dialogue faces (sex, age, skin, headwear).
+Object.assign(CAST, {
+  c24_fortguard: { ...CAST.c24_guard, skin: 'brown' },
+  c24_oldclerk: { ...CAST.c24_rationclerk, old: true },
+  c24_shelterwarden: { ...CAST.c24_warden, old: true },
+  c24_britishinterpreter: { ...CAST.c24_officer, old: true },
+  c24_schoolinspector: { ...CAST.c24_teacher, old: true },
+  c24_radarop: { ...CAST.c24_radarop, beard: undefined, moustache: undefined, tresses: '#a8502a' },
+  c24_sovsgt: { ...CAST.c24_sovsgt, beard: undefined, moustache: undefined, tresses: '#d8b060' },
+  c24_londoner: { ...CAST.c24_londoner, beard: undefined, moustache: undefined, tresses: '#2a1c18' },
+  c24_child: { ...CAST.c24_child, kid: true },
+  c24_navycmdr: { ...CAST.c24_navycmdr, old: true },
+  c24_fdr: { ...CAST.c24_fdr, old: true },
+  c24_witness: { ...CAST.c24_witness, old: true },
+  c24_refugee: { ...CAST.c24_refugee, old: true },
+  c24_vet: { ...CAST.c24_vet, old: true },
+  c24_senghor: { ...CAST.c24_senghor, old: true }
+});
 
 export function paintArt(scene) {
   paintBuildings(scene);

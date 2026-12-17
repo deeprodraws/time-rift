@@ -798,6 +798,23 @@ export const CAST = {
   c23_argentine: { skin: 'tan', tunic: '#5a6a8a', legs: '#3a3a44', hat: 'cap', hatCol: '#3a3a44', moustache: '#1a1418', item: 'hammer' },
   c23_citizen: { skin: 'fair', tunic: '#4a4a52', legs: '#3a3a42', hat: 'cap', hatCol: '#3a3a42', sash: BANNER },
 };
+// Walking figures that match the dialogue faces (sex, age, skin, headwear).
+Object.assign(CAST, {
+  c23_liftoperator: { skin: 'dark', tunic: '#3a4a7a', legs: '#3a3a44', hat: 'cap', hatCol: '#3a4a7a', trim: '#ffd25a', sash: '#ffd25a' },
+  c23_moscowshopclerk: { skin: 'fair', robe: '#5a5a62', hat: 'longhair', hair: '#c89a4a', collar: '#f4f1e8' },
+  c23_motherofthree: { skin: 'tan', robe: '#8a6a7a', hat: 'scarf', hatCol: '#5a3a22', vest: '#d8c8b0', item: 'tray' },
+  c23_bandleader: { skin: 'dark', tunic: '#f4f1e8', legs: '#3a3a44', hat: 'default', old: true, vest: '#22202e' },
+  c23_coastalmerchant: { ...CAST.c23_merchant, old: true },
+  c23_studentwriter: { skin: 'fair', robe: '#8ab0c8', hat: 'longhair', hair: '#1a1018', item: 'scroll' },
+  c23_planner: { skin: 'fair', tunic: '#6a6a5a', legs: '#4a4a44', hat: 'bald', collar: '#f4f1e8', item: 'scroll' },
+  c23_oldprinter: { ...CAST.c23_printer, old: true },
+  c23_estateworker: { ...CAST.c23_campesino, old: true },
+  c23_staffofficer: { ...CAST.c23_officer, old: true },
+  c23_kid: { ...CAST.c23_kid, kid: true },
+  c23_veteran: { ...CAST.c23_veteran, old: true },
+  c23_mayor: { ...CAST.c23_mayor, old: true },
+  c23_babushka: { ...CAST.c23_babushka, old: true }
+});
 delete CAST.c23_clerk_ru;
 
 // The Depression's people keep a little less colour, like the street they stand in.

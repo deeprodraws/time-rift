@@ -629,6 +629,29 @@ export const CAST = {
   // the bishop's ceremonial mitre is kept for the cutscene only
   c30_bishop_c: { skin: 'tan', robe: '#f4ecd8', hat: mitre, collar: BR, sash: '#8a2a5a', item: 'staff' },
 };
+// Walking figures that match the dialogue faces (sex, age, skin, headwear).
+Object.assign(CAST, {
+  c30_nightguard: { skin: 'tan', tunic: '#5a3a4a', legs: '#3a3a44', hat: 'cap', hatCol: '#3a3a44', beard: '#2a1c18' },
+  c30_firstcustomer: { skin: 'fair', tunic: '#3a3a4a', legs: '#3a3a44', hat: 'cap', hatCol: '#3a2a22', hair: '#2a1c18' },
+  c30_businessreporter: { skin: 'dark', robe: '#a89a7a', hat: 'longhair', hair: '#1a1018', collar: '#f4f0e8' },
+  c30_reporter: { skin: 'tan', robe: '#a89a7a', hat: 'longhair', hair: '#3a2018', sash: '#5c4830' },
+  c30_womanbythewindow: { skin: 'fair', robe: '#8a6a8a', hat: 'longhair', hair: '#c8c4cc', old: true },
+  c30_counterworker: { ...CAST.c30_cook, beard: undefined, moustache: undefined, tresses: '#d8b060' },
+  c30_loanofficer: { skin: 'fair', robe: '#3a4a6a', hat: 'longhair', hair: '#b8582a', collar: '#f4f0e8' },
+  c30_caseworker: { skin: 'tan', robe: '#4a7a6a', hat: 'longhair', hair: '#3a2018', collar: '#f4f0e8' },
+  c30_factoryeconomist: { ...CAST.c30_economist, beard: undefined, moustache: undefined, tresses: '#8a3a22' },
+  c30_factoryplanner: { skin: 'fair', tunic: '#4a4a52', legs: '#3a3a44', hat: 'bald', old: true },
+  c30_oldfactoryworker: { ...CAST.c30_elder, skin: 'fair', old: true },
+  c30_villagegrandfather: { ...CAST.c30_elder, old: true },
+  c30_scientist: { ...CAST.c30_scientist, beard: undefined, moustache: undefined, tresses: '#1a1018', skin: 'brown' },
+  c30_chair: { ...CAST.c30_chair, old: true },
+  c30_gorbachev: { ...CAST.c30_gorbachev, old: true },
+  c30_yeltsin: { ...CAST.c30_yeltsin, old: true },
+  c30_babushka: { ...CAST.c30_babushka, old: true },
+  c30_gerardi: { ...CAST.c30_gerardi, old: true },
+  c30_jobless: { ...CAST.c30_jobless, old: true },
+  c30_mother: { ...CAST.c30_mother, old: true }
+});
 
 export function paintArt(scene) {
   const T = (key, w, h, f, noLine) => tex(scene, key, w, h, f, noLine);

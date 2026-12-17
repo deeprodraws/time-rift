@@ -111,7 +111,7 @@
    "style": "ottoman",
    "people": [
     {
-     "sprite": "c20_janissary",
+     "sprite": "c20_janissaryelder",
      "name": "Janissary Elder",
      "lines": [
       "Once we were the finest foot soldiers in the world. Now armies with new drill and guns pass us by.",
@@ -131,7 +131,7 @@
    "style": "ottoman",
    "people": [
     {
-     "sprite": "c20_soldier",
+     "sprite": "c20_newrecruit",
      "name": "New Recruit",
      "lines": [
       "We drill in the European manner and carry new weapons. The sultan is counting on us.",
@@ -414,7 +414,7 @@
    "style": "stone",
    "people": [
     {
-     "sprite": "c20_treasurer",
+     "sprite": "c20_palacetreasurer",
      "name": "Palace Treasurer",
      "lines": [
       "The Suez Canal opened in 1869, a marvel. But the debts grew, and Egypt's shares were sold.",
@@ -533,7 +533,7 @@
    "style": "earth",
    "people": [
     {
-     "sprite": "c20_weaver",
+     "sprite": "c20_sudanesewidow",
      "name": "Sudanese Widow",
      "lines": [
       "War took many men from this river. Those of us left plant, weave and keep the children fed."
@@ -571,7 +571,7 @@
    "style": "cloth",
    "people": [
     {
-     "sprite": "c20_teacher",
+     "sprite": "c20_ulama",
      "name": "Quran Teacher",
      "lines": [
       "Movements to renew Islam by holy struggle have spread in several parts of Africa.",
@@ -591,7 +591,7 @@
    "style": "cloth",
    "people": [
     {
-     "sprite": "c20_soldier",
+     "sprite": "c20_youngspearman",
      "name": "Young Spearman",
      "lines": [
       "Spears and courage face machine guns and artillery. In 1898 the British broke our army."
@@ -629,7 +629,7 @@
    "style": "cloth",
    "people": [
     {
-     "sprite": "c20_sfarmer",
+     "sprite": "c20_grainkeeper",
      "name": "Grain Keeper",
      "lines": [
       "We count the sacks with care. An army must eat, and so must the villages."
@@ -767,7 +767,7 @@
    "style": "timber",
    "people": [
     {
-     "sprite": "c20_farmer",
+     "sprite": "c20_villagewoman",
      "name": "Village Woman",
      "lines": [
       "There are so many more of us now, and no empty land. Dikes go unrepaired and floods come.",

@@ -1755,7 +1755,7 @@
       },
       {
        "name": "Court Musician",
-       "sprite": "c4_musician",
+       "sprite": "c4_courtmusician",
        "talk": [
         {
          "lines": [
@@ -2174,7 +2174,7 @@
       },
       {
        "name": "Granary Keeper",
-       "sprite": "c4_keeper",
+       "sprite": "c4_keeperold",
        "talk": [
         {
          "lines": [

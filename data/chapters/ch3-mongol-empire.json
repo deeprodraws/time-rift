@@ -981,7 +981,7 @@
      },
      "o": {
       "name": "Old herder",
-      "sprite": "herder",
+      "sprite": "oldherder",
       "talk": [
        {
         "if": [],
@@ -995,7 +995,7 @@
      },
      "h": {
       "name": "Herder",
-      "sprite": "herder",
+      "sprite": "herdsman",
       "talk": [
        {
         "if": [],
@@ -1829,7 +1829,7 @@
      },
      "f": {
       "name": "Siege workshop",
-      "sprite": "artisan",
+      "sprite": "oldartisan",
       "talk": [
        {
         "if": [

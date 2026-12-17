@@ -51,7 +51,7 @@
    "style": "timber",
    "people": [
     {
-     "sprite": "ch1_toolmaker",
+     "sprite": "ch1_grinder",
      "name": "Stone Grinder",
      "lines": [
       "This is the New Stone Age, the Neolithic. We shape and polish stone on purpose now, not just chip off a sharp edge.",
@@ -133,7 +133,7 @@
    "style": "brick",
    "people": [
     {
-     "sprite": "ch1_teacher",
+     "sprite": "ch1_recorder",
      "name": "Record Keeper",
      "lines": [
       "Cuneiform started around 3500 BCE. Writing lets the city keep track of taxes, trades and laws.",

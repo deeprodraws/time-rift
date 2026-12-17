@@ -654,7 +654,7 @@ export const CAST = {
   c13_chief2: { skin: 'brown', robe: '#3f5aa8', hat: 'band', hatCol: '#f0c040', trim: '#c8d0dc', item: 'staff' },
   c13_chief3: { skin: 'dark', robe: '#7a3f8a', hat: 'band', hatCol: '#f0c040', trim: '#f0c040', item: 'staff' },
   c13_chief4: { skin: 'dark', robe: '#2f6a4a', hat: 'band', hatCol: '#f0c040', trim: '#f0c040', sash: '#f0c040', item: goldItem },
-  c13_kola: { skin: 'dark', robe: '#8a5a3a', hat: cloth('#e8d8b0', '#c84a3a'), item: kolaItem },
+  c13_kolaman: { skin: 'dark', robe: '#8a5a3a', hat: cloth('#e8d8b0', '#c84a3a'), item: kolaItem },
   c13_dutch: { skin: 'pale', tunic: '#22202e', legs: '#22202e', hat: dutchHat, collar: '#ffffff', moustache: '#c9a860', item: 'book', boots: '#2a1c18' },
   c13_dancer: { skin: 'dark', robe: '#f0c040', hat: cloth('#d6432e', '#f0c040'), sash: '#2f8a4a', item: yamItem },
   c13_goldsmith: { skin: 'dark', tunic: '#6a4a3a', legs: '#c9a870', hat: 'band', hatCol: '#f0c040', item: goldItem },

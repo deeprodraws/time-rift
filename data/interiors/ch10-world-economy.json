@@ -30,7 +30,7 @@
    "style": "stone",
    "people": [
     {
-     "sprite": "c10_chartmaker",
+     "sprite": "c10_chartboy",
      "name": "Chart Apprentice",
      "lines": [
       "Norse sailors crossed the ocean long ago and reached a land they called Vinland. They did not keep up the voyages."
@@ -185,7 +185,7 @@
    "style": "timber",
    "people": [
     {
-     "sprite": "c10_islander",
+     "sprite": "c10_islandman",
      "name": "Grieving Islander",
      "lines": [
       "Our bodies had never met these diseases, so we had no defense. Whole families are gone. Please remember them."
@@ -204,7 +204,7 @@
    "style": "timber",
    "people": [
     {
-     "sprite": "c10_islander",
+     "sprite": "c10_islandman",
      "name": "Taino Farmer",
      "lines": [
       "Our maize and sweet potatoes feed many mouths. I hear the newcomers mean to carry them across the sea."

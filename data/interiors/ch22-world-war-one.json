@@ -11,7 +11,7 @@
    "style": "stone",
    "people": [
     {
-     "sprite": "c22_clerk",
+     "sprite": "c22_clockmaker",
      "name": "Clockmaker",
      "lines": [
       "Germany became one nation in 1871 and grew fast. That upset the old balance among the powers."
@@ -184,7 +184,7 @@
    "style": "stone",
    "people": [
     {
-     "sprite": "c22_sergeant",
+     "sprite": "c22_oldsergeant",
      "name": "Old Sergeant",
      "lines": [
       "Machine guns and heavy artillery make attack far deadlier. Few officers have grasped it."
@@ -304,7 +304,7 @@
    "style": "brick",
    "people": [
     {
-     "sprite": "c22_elite",
+     "sprite": "c22_indianclerk",
      "name": "Indian Clerk",
      "lines": [
       "The Indian National Congress began in 1885 as a meeting ground for educated Indians.",
@@ -344,7 +344,7 @@
    "style": "brick",
    "people": [
     {
-     "sprite": "c22_merchant",
+     "sprite": "c22_indianmerchant",
      "name": "Indian Merchant",
      "lines": [
       "War orders gave Indian industry a lift, while shortages and high prices hurt the poor."
@@ -363,7 +363,7 @@
    "style": "brick",
    "people": [
     {
-     "sprite": "c22_peasant",
+     "sprite": "c22_soldierswife",
      "name": "Soldier's Wife",
      "lines": [
       "Great numbers of Indian soldiers served Britain in the war. We were promised much in return."
@@ -402,7 +402,7 @@
    "style": "brick",
    "people": [
     {
-     "sprite": "c22_peasant",
+     "sprite": "c22_villagemigrant",
      "name": "Village Migrant",
      "lines": [
       "Land was turned to cotton and jute for Britain. Grain ran short and famines struck."
@@ -462,7 +462,7 @@
    "style": "earth",
    "people": [
     {
-     "sprite": "c22_journalist",
+     "sprite": "c22_schoolmaster",
      "name": "Schoolmaster",
      "lines": [
       "Britain has held Egypt since 1882. The canal is what it guards most closely."
@@ -598,7 +598,7 @@
    "style": "earth",
    "people": [
     {
-     "sprite": "c22_baker",
+     "sprite": "c22_breadseller",
      "name": "Bread Seller",
      "lines": [
       "Hunger made the towns restless. When bread costs too much, politics comes to every door."
@@ -657,7 +657,7 @@
    "style": "earth",
    "people": [
     {
-     "sprite": "c22_peasant",
+     "sprite": "c22_villagemother",
      "name": "Village Mother",
      "lines": [
       "Great landlords own more and more. Many families work land that is no longer theirs."

@@ -51,7 +51,7 @@
    "style": "timber",
    "people": [
     {
-     "sprite": "c16_spicer",
+     "sprite": "c16_spiceseller",
      "name": "Spice Seller",
      "lines": [
       "Pepper grows along this coast. It passes through many hands before anyone in Europe tastes it."
@@ -110,7 +110,7 @@
    "style": "timber",
    "people": [
     {
-     "sprite": "c16_headman",
+     "sprite": "c16_townelder",
      "name": "Town Elder",
      "lines": [
       "In 1502 da Gama came back with soldiers and forced ports on two coasts to pay tribute.",
@@ -514,7 +514,7 @@
    "style": "japan",
    "people": [
     {
-     "sprite": "c16_magistrate",
+     "sprite": "c16_townmagistrate",
      "name": "Town Magistrate",
      "lines": [
       "The Tokugawa family now holds the office of shogun. The daimyo are watched closely.",

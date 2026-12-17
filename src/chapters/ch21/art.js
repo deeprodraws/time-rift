@@ -978,6 +978,12 @@ export const CAST = {
   c21_jstudent: { skin: 'pale', tunic: '#22202e', legs: '#22202e', hat: peakCap('#22202e', GOLDC), hair: '#1a1018', collar: GOLDC, item: umbrella, boots: '#1a1418' },
   c21_jofficer: { skin: 'tan', tunic: '#2a3a5a', legs: '#f1ece0', hat: peakCap('#2a3a5a', '#e8b84a'), moustache: '#1a1018', collar: '#c8262c', sash: GOLDC, item: 'sword', boots: '#1a1418' },
 };
+// Walking figures that match the dialogue faces (sex, age, skin, headwear).
+Object.assign(CAST, {
+  c21_harborboatman: { ...CAST.c21_boatman, skin: 'brown' },
+  c21_shogunateofficial: { ...CAST.c21_official, old: true },
+  c21_diplomat: { ...CAST.c21_diplomat, old: true }
+});
 
 void INK;
 
