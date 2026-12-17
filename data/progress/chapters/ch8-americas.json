@@ -1,0 +1,534 @@
+{
+  "chapter": "ch8-americas",
+  "number": 8,
+  "collection": "Keeper of the Americas",
+  "codex": [
+    {
+      "id": "c8-moctezuma-ii",
+      "name": "Moctezuma II",
+      "type": "person",
+      "year": "1502 to 1520",
+      "text": "Moctezuma II ruled the Aztec state from 1502 to 1520. By then the Aztec king stood for civil power and acted as the gods' representative on earth. The ruler of Tenochtitlan, called the Great Speaker, was treated more and more as a living god.",
+      "why": "By his time the cult of sacrifice and conquest had been joined with the political power of the ruler and the nobles.",
+      "links": [
+        "c8-huitzilopochtli",
+        "c8-triple-alliance"
+      ],
+      "src": "p-06",
+      "hint": "Approach the Great Speaker in his palace",
+      "find": [
+        {
+          "term": "Moctezuma II"
+        },
+        {
+          "term": "Great Speaker"
+        },
+        {
+          "flag": "speaker_met"
+        }
+      ]
+    },
+    {
+      "id": "c8-nezhualcoyotl",
+      "name": "Nezhualcoyotl",
+      "type": "person",
+      "text": "Nezhualcoyotl was the king of Texcoco and a leading Aztec king of the 1400s. He wrote hymns to the lord of the close vicinity, an invisible creative force that supported all the gods. His poems ask about life after death and whether the gods are real.",
+      "why": "He shows that the Aztecs asked deep spiritual questions, though his idea of one great god was too abstract to become popular.",
+      "links": [
+        "c8-huitzilopochtli"
+      ],
+      "src": "p-07",
+      "hint": "Sing back to the poet from Texcoco",
+      "find": [
+        {
+          "term": "Nezhualcoyotl"
+        },
+        {
+          "flag": "poet_done"
+        }
+      ]
+    },
+    {
+      "id": "c8-pachacuti",
+      "name": "Pachacuti",
+      "type": "person",
+      "year": "1438 to 1471",
+      "text": "Pachacuti was the Inca ruler from 1438 to 1471. He launched a series of military alliances and campaigns that won the whole area from Cuzco to the shores of Lake Titicaca. The creator god Viracocha was his favorite.",
+      "why": "His campaigns started the fast growth of the Inca Empire, which in time stretched some 3,000 miles.",
+      "links": [
+        "c8-huayna-capac",
+        "c8-split-inheritance"
+      ],
+      "src": "p-14",
+      "hint": "Answer the priest of Viracocha in Cuzco",
+      "find": [
+        {
+          "term": "Pachacuti"
+        },
+        {
+          "term": "Viracocha"
+        },
+        {
+          "flag": "vira_done"
+        }
+      ]
+    },
+    {
+      "id": "c8-huayna-capac",
+      "name": "Huayna Capac",
+      "type": "person",
+      "year": "1493 to 1527",
+      "text": "Huayna Capac ruled the Incas from 1493 to 1527. He held the earlier conquests together and put down rebellions on the frontiers. By his death the empire stretched from what is now Colombia to Chile and east to northern Argentina.",
+      "why": "Royal multiple marriages created rival heirs, and a civil war in the 1520s left the empire weak just as the Spanish arrived.",
+      "links": [
+        "c8-pachacuti",
+        "c8-chan-chan"
+      ],
+      "src": "p-14",
+      "hint": "Bring good news to the Inca in Cuzco",
+      "find": [
+        {
+          "term": "Huayna Capac"
+        },
+        {
+          "flag": "inca_met"
+        },
+        {
+          "scroll": "civil war"
+        }
+      ]
+    },
+    {
+      "id": "c8-tenochtitlan-founded",
+      "name": "Tenochtitlan is founded",
+      "type": "event",
+      "year": "about 1325",
+      "text": "Around 1325 about 10,000 Aztecs reached the shores of Lake Texcoco. Their legends said their wandering would end when they saw an eagle on a cactus with a serpent in its beak. They founded Tenochtitlan on a marshy island in the lake.",
+      "why": "The island city became the Aztec capital and by 1520 had over 150,000 people, as large as Paris or Seville at the time.",
+      "links": [
+        "c8-triple-alliance",
+        "c8-chinampas"
+      ],
+      "src": "p-05",
+      "hint": "Follow the eagle across the old lake",
+      "find": [
+        {
+          "term": "Tenochtitlan"
+        },
+        {
+          "flag": "marsh_paid"
+        }
+      ]
+    },
+    {
+      "id": "c8-triple-alliance",
+      "name": "The alliance of 1434",
+      "type": "event",
+      "year": "1434",
+      "text": "By 1428 the Aztecs had become an independent power. In 1434 Tenochtitlan joined with Tlacopan and Texcoco in an alliance that controlled much of the central plateau. In reality the Aztecs dominated their allies and took the biggest share of tribute and land.",
+      "why": "From this alliance the Aztec Empire grew, forcing subject peoples to pay tribute, give up land and sometimes serve as soldiers.",
+      "links": [
+        "c8-tenochtitlan-founded",
+        "c8-moctezuma-ii"
+      ],
+      "src": "p-05",
+      "hint": "Read about the lake cities, or find two old stones",
+      "find": [
+        {
+          "scroll": "1434"
+        },
+        {
+          "learn": "harvest"
+        },
+        {
+          "secret": "c8-s-lake-stones"
+        }
+      ]
+    },
+    {
+      "id": "c8-toltecs",
+      "name": "The rise and fall of the Toltecs",
+      "type": "event",
+      "year": "about 968 to 1150",
+      "text": "The Toltecs were nomads from the north who set up a capital at Tula about 968. Their culture was strongly militaristic and included a cult of war and sacrifice. About 1150 nomadic invaders from the north apparently destroyed the Toltec Empire.",
+      "why": "The Aztecs later saw the Toltecs as the givers of civilization and carried on their warrior culture.",
+      "links": [
+        "c8-huitzilopochtli",
+        "c8-cahokia"
+      ],
+      "src": "p-03",
+      "hint": "Ask the lookout in Tula what he sees",
+      "find": [
+        {
+          "term": "Toltecs"
+        },
+        {
+          "term": "Tula"
+        },
+        {
+          "flag": "tula_done"
+        }
+      ]
+    },
+    {
+      "id": "c8-chinampas",
+      "name": "Chinampas",
+      "type": "concept",
+      "text": "Chinampas were beds of aquatic weeds, mud and earth placed in cane frames rooted to the lake floor. They were narrow, so water reached every plant, and willow trees helped hold the roots. Four corn crops a year were possible.",
+      "why": "The Aztecs built more than 20,000 acres of these floating gardens, which helped feed Tenochtitlan's huge population.",
+      "links": [
+        "c8-tenochtitlan-founded",
+        "c8-calpulli"
+      ],
+      "src": "p-08",
+      "hint": "Help a farmer in the floating gardens",
+      "find": [
+        {
+          "term": "Chinampas"
+        },
+        {
+          "flag": "garden_paid"
+        }
+      ]
+    },
+    {
+      "id": "c8-calpulli",
+      "name": "Calpulli",
+      "type": "concept",
+      "text": "The calpulli were Aztec clans that later grew to include neighbors, allies and dependents living together. They gave land to heads of households, organized labor gangs and military units, and kept a temple and a school. Councils of family heads governed them.",
+      "why": "As the empire grew, a nobility rose from the leading calpulli families and the gap between nobles and commoners widened.",
+      "links": [
+        "c8-chinampas",
+        "c8-mita"
+      ],
+      "src": "p-09",
+      "hint": "Talk with the elder of a city ward",
+      "find": [
+        {
+          "term": "Calpulli"
+        },
+        {
+          "term": "Pipiltin"
+        },
+        {
+          "flag": "calpulli_met"
+        }
+      ]
+    },
+    {
+      "id": "c8-huitzilopochtli",
+      "name": "Huitzilopochtli and sacrifice",
+      "type": "concept",
+      "text": "Huitzilopochtli was the Aztec tribal god, seen as the sun fighting the night in the daytime sky. The Aztecs believed the gods needed human hearts and blood to stay strong. The Great Temple honored him and Tlaloc, the old rain god.",
+      "why": "Rulers used this cult of war and sacrifice to drive conquest, though how much was faith and how much was political terror is still debated.",
+      "links": [
+        "c8-moctezuma-ii",
+        "c8-toltecs",
+        "c8-sun-stone"
+      ],
+      "src": "p-06",
+      "hint": "Meet the priest at the Great Temple",
+      "find": [
+        {
+          "term": "Huitzilopochtli"
+        },
+        {
+          "term": "Flower wars"
+        },
+        {
+          "flag": "priest_met"
+        },
+        {
+          "secret": "c8-s-sealed-storeroom"
+        }
+      ]
+    },
+    {
+      "id": "c8-split-inheritance",
+      "name": "Split inheritance",
+      "type": "concept",
+      "text": "Under royal split inheritance, a dead Inca's titles and power went to the next ruler. His palaces, lands and wealth stayed with his male descendants to support the cult of his mummy forever. The Incas took this practice from the Chimor kingdom.",
+      "why": "Each new Inca had to win new lands and wealth of his own, so the system kept pushing the empire to conquer more.",
+      "links": [
+        "c8-pachacuti",
+        "c8-chan-chan"
+      ],
+      "src": "p-15",
+      "hint": "Listen to the keeper of the royal mummies",
+      "find": [
+        {
+          "term": "Split inheritance"
+        },
+        {
+          "flag": "mummy_met"
+        },
+        {
+          "secret": "c8-s-king-list"
+        }
+      ]
+    },
+    {
+      "id": "c8-mita",
+      "name": "Mita",
+      "type": "concept",
+      "text": "Unlike the Aztecs, the Incas mostly did not take tribute in goods. Instead communities took turns working on state and church lands, and sometimes on building projects or in mines. These turns of labor were called mita.",
+      "why": "The mita was an essential part of Inca control, letting the state use the work of the peoples it conquered.",
+      "links": [
+        "c8-quipu",
+        "c8-calpulli"
+      ],
+      "src": "p-16",
+      "hint": "Ask a wall builder on the Inca road about their work",
+      "find": [
+        {
+          "term": "Mita"
+        },
+        {
+          "flag": "mita_met"
+        },
+        {
+          "learn": "metate"
+        }
+      ]
+    },
+    {
+      "id": "c8-inca-socialism",
+      "name": "Inca socialism",
+      "type": "concept",
+      "text": "Soon after the conquest of Peru, Garcilaso de la Vega, the son of a Spaniard and an Indian noblewoman, wrote a glowing history of the Incas. He showed an empire where every community gave to the whole and the state shared out resources by need.",
+      "why": "Peruvian socialists of the 1900s later used this view as a model, but it ignored the hierarchy and the labor taken from subject peoples.",
+      "links": [
+        "c8-mita"
+      ],
+      "src": "p-17",
+      "hint": "Some secrets wait behind a sealed door",
+      "find": [
+        {
+          "secret": "c8-s-sealed-storeroom"
+        }
+      ]
+    },
+    {
+      "id": "c8-quipu",
+      "name": "Quipu",
+      "type": "artifact",
+      "text": "The Incas had no system of writing. Instead they used the quipu, a set of knotted strings that worked like an abacus. With it they took censuses and kept financial records.",
+      "why": "The quipu shows a huge empire could be run without writing, so no single trait should be used to define a civilization.",
+      "links": [
+        "c8-mita"
+      ],
+      "src": "p-19",
+      "hint": "Knot the census with the quipu keeper",
+      "find": [
+        {
+          "term": "Quipu"
+        },
+        {
+          "flag": "quipu_done"
+        }
+      ]
+    },
+    {
+      "id": "c8-sun-stone",
+      "name": "The Aztec stone calendar",
+      "type": "artifact",
+      "text": "This Aztec stone calendar is about 12 feet across and 4 feet thick and weighs about 24 tons. Construction crews dug it up by accident in Mexico City in 1790. The Mesoamerican calendar was religious, and many ceremonies fell on set points in its cycle.",
+      "why": "The Aztecs also believed the world had been destroyed four times before and would be destroyed again.",
+      "links": [
+        "c8-huitzilopochtli"
+      ],
+      "src": "p-08",
+      "hint": "Ask the priest of the war god about the stone",
+      "find": [
+        {
+          "flag": "huitz_met"
+        },
+        {
+          "boss": true
+        },
+        {
+          "secret": "c8-s-sealed-storeroom"
+        }
+      ]
+    },
+    {
+      "id": "c8-florentine-codex",
+      "name": "The Florentine Codex",
+      "type": "artifact",
+      "text": "In the mid-1500s the Spanish missionary Bernardino de Sahagun made an extraordinary encyclopedia of Aztec culture. He used many Indian informants to describe life before the Europeans came. He wanted to learn their customs and language in order to convert them.",
+      "why": "Though written after the conquest, it is still a basic source that most scholars use as a starting point on Aztec life.",
+      "links": [
+        "c8-calpulli"
+      ],
+      "src": "p-11",
+      "hint": "A loose page lies at the quiet end of the market",
+      "find": [
+        {
+          "secret": "c8-s-codex-page"
+        }
+      ]
+    },
+    {
+      "id": "c8-chan-chan",
+      "name": "Chan-Chan",
+      "type": "place",
+      "text": "Chan-Chan was the capital of Chimor, a powerful coastal kingdom that ruled most of the north coast of Peru until the Incas conquered it in 1465. The city covered more than two square miles. It held 10 large walled compounds, probably one palace for each king.",
+      "why": "The Incas probably took split inheritance from Chimor, which shows how Inca culture blended older Andean ways.",
+      "links": [
+        "c8-split-inheritance",
+        "c8-huayna-capac"
+      ],
+      "src": "p-15",
+      "hint": "A traveler on the Inca road misses home",
+      "find": [
+        {
+          "secret": "c8-s-coast-traveler"
+        }
+      ]
+    },
+    {
+      "id": "c8-cahokia",
+      "name": "Cahokia",
+      "type": "place",
+      "text": "Cahokia was a town of the Mississippian culture near present-day East St. Louis, Illinois. It covered 5 square miles and may have had more than 30,000 people. Its largest earthen pyramid, now called Monk's Mound, covers 15 acres.",
+      "why": "Its stepped earth temples and burial mounds suggest that the Mississippian towns probably had contact with Mesoamerica.",
+      "links": [
+        "c8-toltecs"
+      ],
+      "src": "p-04",
+      "hint": "Something from the far north lies in Tula",
+      "find": [
+        {
+          "term": "Cahokia"
+        },
+        {
+          "scroll": "Cahokia"
+        },
+        {
+          "secret": "c8-s-river-pot"
+        }
+      ]
+    }
+  ],
+  "secrets": [
+    {
+      "id": "c8-s-codex-page",
+      "kind": "artifact",
+      "area": "tenoch",
+      "at": [
+        26,
+        9
+      ],
+      "name": "A page from a big book",
+      "sprite": "book",
+      "text": "A page about Aztec life that seems to come from the future. It says the good weaver is skilled, a maker of many-colored capes and a blender of colors. The Spanish missionary Bernardino de Sahagun gathered descriptions like this from Aztec informants.",
+      "codex": "c8-florentine-codex"
+    },
+    {
+      "id": "c8-s-river-pot",
+      "kind": "artifact",
+      "area": "tula",
+      "at": [
+        34,
+        1
+      ],
+      "name": "A pot from the far north",
+      "sprite": "box",
+      "text": "A well-made clay pot that came from far to the north. Towns of the Mississippian culture there grew maize and beans, built stepped temples of earth along the rivers and buried some of their dead with fine pottery.",
+      "codex": "c8-cahokia"
+    },
+    {
+      "id": "c8-s-king-list",
+      "kind": "artifact",
+      "area": "cuzco",
+      "at": [
+        42,
+        2
+      ],
+      "name": "A Chimu king list",
+      "sprite": "scroll",
+      "text": "A record of the kings of Chimor, the old coastal kingdom. It names ten rulers. The Inca custom of split inheritance probably began in Chimor.",
+      "codex": "c8-split-inheritance"
+    },
+    {
+      "id": "c8-s-coast-traveler",
+      "kind": "npc",
+      "area": "road",
+      "at": [
+        58,
+        19
+      ],
+      "name": "A traveler from the coast",
+      "look": "pilgrim",
+      "lines": [
+        "I come from the coast, from Chimor. Our kings once ruled about 600 miles of shore from the great city of Chan-Chan.",
+        "Then the Inca armies came. They took our kingdom by seizing its irrigation system."
+      ],
+      "quest": {
+        "needs": "c8-s-king-list",
+        "before": [
+          "Our people kept a list of our kings, ten rulers in all. I lost my copy in Cuzco, up in the far corner past the terraces.",
+          "Bring it back to me, and I will tell you about the walled palaces of Chan-Chan."
+        ],
+        "after": [
+          "My king list! All ten names. Thank you, friend.",
+          "Chan-Chan covers more than two square miles. It has ten great walled compounds. They say each was the home of a different king, and each became a tomb for his mummy when he died.",
+          "The Inca custom of letting a dead ruler keep his palaces and lands probably began with us."
+        ],
+        "codex": "c8-chan-chan"
+      }
+    },
+    {
+      "id": "c8-s-lake-stones",
+      "kind": "duo",
+      "area": "marsh",
+      "at": [
+        [
+          1,
+          1
+        ],
+        [
+          16,
+          27
+        ]
+      ],
+      "name": "The two lakeside stones",
+      "text": "The stones rumble open. Carved inside is a message from the future: by 1428 the Aztecs were an independent power. In 1434 Tenochtitlan allied with two other city-states, but the Aztecs dominated them and took the biggest share of tribute.",
+      "codex": "c8-triple-alliance"
+    },
+    {
+      "id": "c8-s-sealed-storeroom",
+      "kind": "room",
+      "area": "tenoch",
+      "at": [
+        46,
+        14
+      ],
+      "name": "The sealed storeroom",
+      "needs": {
+        "codex": 11
+      },
+      "intro": "Painted records and strange books from many times are stacked behind the palace. Someone has been collecting what different people wrote about the Americas.",
+      "items": [
+        {
+          "name": "A history of the Incas",
+          "sprite": "book",
+          "text": "A history by Garcilaso de la Vega, the son of a Spaniard and an Indian noblewoman. It shows the Inca Empire as a carefully organized system where every community gave to the whole and the state shared out resources by need.",
+          "codex": "c8-inca-socialism"
+        },
+        {
+          "name": "A sketch of a giant stone",
+          "sprite": "map",
+          "text": "A sketch of the great Aztec stone calendar, about 12 feet across and 24 tons. Construction crews dug it up by accident in Mexico City in 1790. The Aztecs believed the world had been destroyed four times and would be destroyed again.",
+          "codex": "c8-sun-stone"
+        },
+        {
+          "name": "Notes on a debate",
+          "sprite": "scroll",
+          "text": "Notes on why the Aztecs sacrificed people. Many scholars see it as a religious act, giving the gods life, the most precious thing. Others say the rulers, priests and nobles used it to terrify their neighbors and keep the lower classes down.",
+          "codex": "c8-huitzilopochtli"
+        }
+      ]
+    }
+  ]
+}

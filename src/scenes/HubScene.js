@@ -22,6 +22,7 @@ import { sfx } from '../core/sfx.js';
 import { clamp, rand, pick } from '../core/util.js';
 import { loadChapter } from '../data/chapters.js';
 import { startChapter, HAS_ARENA } from '../core/launch.js';
+import { attachHub, openCodex, openAchievements } from '../progress/index.js';
 import { SKY_PAD, portalBox, onIsland, paintIsland, freeIsland, makeHubCritters } from '../core/islandart.js';
 import { ISLANDS, UNITS, UNIT_ISLANDS, chapNo, unitOf } from '../core/islands.js';
 import { heroKey, myTone } from '../core/skin.js';
@@ -69,6 +70,7 @@ class IslandScene extends Phaser.Scene {
     this.tiles = tilesFor(false);
     this.heroKey = heroKey(this, this.cls, myTone());
     makeHubCritters(this);
+    attachHub(this);   // C opens the Codex (src/progress)
     const art = paintIsland(this, this.def);
     this.events.once('shutdown', () => freeIsland(this, this.def));
     this.mapW = art.width; this.mapH = art.height;
@@ -557,6 +559,9 @@ class IslandScene extends Phaser.Scene {
     root.add(button(this, bx, 118, bw, 20, 'Change hero', () => this.scene.start('Menu', { pickHero: true })));
     root.add(button(this, bx, 146, bw, 20, 'Join a room with a code', () => this.scene.start('Lobby', { role: 'join' }), { stroke: 0x7df0ff, color: '#7df0ff' }));
     root.add(button(this, bx, 174, bw, 20, 'Main menu', () => this.scene.start('Menu')));
+    // Long-term progress (src/progress).
+    [['Codex', openCodex], ['Achievements', openAchievements]].forEach(([label, fn], i) =>
+      root.add(button(this, bx + i * (bw / 2 + 2), 200, bw / 2 - 2, 18, label, () => fn(this), { size: 14, stroke: 0xc98aff, color: '#e0b8ff' })));
   }
 
   // ---------- frame ----------

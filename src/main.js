@@ -42,8 +42,10 @@ function installRelease(game) {
   window.addEventListener('blur', release);
   document.addEventListener('visibilitychange', release);
 }
+import { initProgress } from './progress/index.js';
 
 function start() {
+  initProgress();
   const z = calcZoom();
   const game = new Phaser.Game({
     type: Phaser.AUTO,

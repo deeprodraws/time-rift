@@ -1,0 +1,519 @@
+{
+  "chapter": "ch6-europe-mongol-era",
+  "number": 6,
+  "collection": "Keeper of Medieval Europe",
+  "codex": [
+    {
+      "id": "c6-godric",
+      "name": "Godric",
+      "type": "person",
+      "text": "Godric was an Englishman of the 1100s and the son of an ordinary farmer. He began as a peddler, then traded by sea and owned several ships. Later he sold everything, gave the money to the poor and lived as a wandering hermit.",
+      "why": "His life shows the tension many Europeans felt between making money and living for God.",
+      "links": [
+        "c6-capitalism"
+      ],
+      "src": "p-02",
+      "hint": "Help a peddler in an English market town",
+      "find": [
+        {
+          "term": "Godric"
+        },
+        {
+          "flag": "godric_done"
+        }
+      ]
+    },
+    {
+      "id": "c6-aquinas",
+      "name": "Thomas Aquinas",
+      "type": "person",
+      "year": "1225 to 1274",
+      "text": "Thomas Aquinas was an Italian monk who taught in Paris. In books called Summas, he tried to sum up all important knowledge. He said faith must always come first, but human reason can understand a great deal about the natural order.",
+      "why": "He tried to join classical philosophy with Christian faith, though later church leaders said he gave reason too much room.",
+      "links": [
+        "c6-renaissance"
+      ],
+      "src": "p-08",
+      "hint": "Pass a test of reason at the schools in France",
+      "find": [
+        {
+          "term": "Thomas Aquinas"
+        },
+        {
+          "flag": "aquinas_done"
+        }
+      ]
+    },
+    {
+      "id": "c6-chaucer",
+      "name": "Geoffrey Chaucer",
+      "type": "person",
+      "text": "Geoffrey Chaucer is called the father of English literature. He wrote the Canterbury Tales in English, not Church Latin. His lively stories mixed Christian faith with earthy themes and poked fun at Christians who did not live as they preached.",
+      "why": "He shows how writers began using their own everyday languages, as the hold of Latin weakened.",
+      "links": [
+        "c6-wycliffe",
+        "c6-renaissance"
+      ],
+      "src": "p-09",
+      "hint": "Trade tales with a writer in London after the plague",
+      "find": [
+        {
+          "term": "Geoffrey Chaucer"
+        },
+        {
+          "term": "Vernacular"
+        },
+        {
+          "flag": "chaucer_done"
+        }
+      ]
+    },
+    {
+      "id": "c6-marco-polo",
+      "name": "Marco Polo",
+      "type": "person",
+      "year": "1273",
+      "text": "Marco Polo was a merchant from Venice. He set out for China in 1273 and reached it two years later. He admired the Chinese cities and their government, and his travel book made many Europeans curious about the wider world.",
+      "why": "Mongol rule made overland travel to China much easier, and these contacts brought Europe new technologies and a taste for Asian goods.",
+      "links": [
+        "c6-tatars"
+      ],
+      "src": "p-15",
+      "hint": "Look for a lost travel page in the far woods of Russia",
+      "find": [
+        {
+          "term": "Marco Polo"
+        },
+        {
+          "secret": "c6-s-polo-page"
+        }
+      ]
+    },
+    {
+      "id": "c6-jacques-coeur",
+      "name": "Jacques Coeur",
+      "type": "person",
+      "year": "about 1395 to 1456",
+      "text": "Jacques Coeur was a merchant and the son of a furrier. He built a trading company, bought spices in Damascus and became a supplier to the French king. Nobles who owed him money turned the king against him, and his property was taken.",
+      "why": "His rise and fall show the big chances and the big risks of the new kinds of trade.",
+      "links": [
+        "c6-capitalism"
+      ],
+      "src": "p-12",
+      "hint": "A tired traveler in England has lost something",
+      "find": [
+        {
+          "secret": "c6-s-lost-merchant"
+        }
+      ]
+    },
+    {
+      "id": "c6-wycliffe",
+      "name": "John Wycliffe",
+      "type": "person",
+      "text": "John Wycliffe was an English religious scholar. He attacked the privileges of the Catholic clergy and translated parts of the Bible into English. His work strongly influenced the Czech priest Jan Hus, who was burned at the stake for heresy.",
+      "why": "Their complaints about a rich and political Church would come back far more seriously after 1500.",
+      "links": [
+        "c6-chaucer"
+      ],
+      "src": "p-10",
+      "hint": "Something written in English lies hidden in London",
+      "find": [
+        {
+          "secret": "c6-s-english-bible"
+        }
+      ]
+    },
+    {
+      "id": "c6-fourth-crusade",
+      "name": "The Fourth Crusade",
+      "type": "event",
+      "year": "1204",
+      "text": "In 1204 a crusader army from the west, supposedly on its way to help the Christian lands around Jerusalem, attacked and looted Constantinople, even though it was a Christian city. This followed a Byzantine attack on Catholic Christians living there.",
+      "why": "It badly hurt relations between eastern and western Christians and made the Byzantine state even weaker.",
+      "links": [
+        "c6-fall-of-constantinople"
+      ],
+      "src": "p-03",
+      "hint": "Save the mosaic in a city being looted",
+      "find": [
+        {
+          "term": "Fourth Crusade"
+        },
+        {
+          "flag": "mosaic_done"
+        }
+      ]
+    },
+    {
+      "id": "c6-fall-of-constantinople",
+      "name": "The Ottomans take Constantinople",
+      "type": "event",
+      "year": "1453",
+      "text": "The Ottomans were Turkish peoples who became Muslims in their Central Asian homeland. As Byzantium weakened, they formed a kingdom east of Constantinople and entered the Balkans in 1382. In 1453 they conquered Constantinople, ending the Byzantine Empire.",
+      "why": "It ended the empire that had been the center of Orthodox Christianity and set up a new political and religious order for the whole region.",
+      "links": [
+        "c6-fourth-crusade"
+      ],
+      "src": "p-04",
+      "hint": "Ask a worried Byzantine official about the future",
+      "find": [
+        {
+          "term": "Ottomans"
+        },
+        {
+          "term": "Byzantine Empire"
+        },
+        {
+          "flag": "official_done"
+        }
+      ]
+    },
+    {
+      "id": "c6-tatars",
+      "name": "The Tatars conquer Russia",
+      "type": "event",
+      "year": "1237 to 1242",
+      "text": "Between 1237 and 1242 the Mongols, whom the Russians called Tatars, took the major Russian cities. Russian princes kept their thrones but had to pay tribute. Moscow gained from collecting that tribute and later led the fight to free Russia.",
+      "why": "Mongol rule pulled Russia further away from the rest of Europe while tying it more closely to Central Asia.",
+      "links": [
+        "c6-icons",
+        "c6-marco-polo",
+        "c6-poland"
+      ],
+      "src": "p-04",
+      "hint": "Carry tribute furs for the Prince of Moscow",
+      "find": [
+        {
+          "term": "Tatars"
+        },
+        {
+          "term": "Tribute"
+        },
+        {
+          "term": "Moscow"
+        },
+        {
+          "flag": "rus_done"
+        },
+        {
+          "secret": "c6-s-twin-stones"
+        }
+      ]
+    },
+    {
+      "id": "c6-hundred-years-war",
+      "name": "The Hundred Years' War",
+      "type": "event",
+      "year": "1337 to 1453",
+      "text": "England and France fought the Hundred Years' War from 1337 to 1453 over English claims to lands in France. The fighting stopped and started many times, and in the end the French won. By the late 1300s, cannons were used in the war.",
+      "why": "It shows that European kings still saw war as a main job, and its costs made France's troubles after the plague even worse.",
+      "links": [
+        "c6-black-death"
+      ],
+      "src": "p-07",
+      "hint": "Seal the rift by Parliament in London",
+      "find": [
+        {
+          "term": "Hundred Years' War"
+        },
+        {
+          "scroll": "Hundred Years' War"
+        },
+        {
+          "boss": true
+        }
+      ]
+    },
+    {
+      "id": "c6-black-death",
+      "name": "The Black Death",
+      "type": "event",
+      "year": "1347",
+      "text": "The Black Death was bubonic plague, spread to Europe through trade with the Middle East. Starting in 1347, it killed up to a third of Europe's people. Afterward many peasants turned their old payments and work service into a money rent.",
+      "why": "With workers scarce, serfdom loosened for some peasants and big revolts broke out, shaking Europe's whole society.",
+      "links": [
+        "c6-hundred-years-war"
+      ],
+      "src": "p-14",
+      "hint": "Touch the ripple in time by the London guildhall",
+      "find": [
+        {
+          "term": "Black Death"
+        },
+        {
+          "term": "Money rent"
+        },
+        {
+          "flag": "plague"
+        }
+      ]
+    },
+    {
+      "id": "c6-parliament",
+      "name": "Parliament",
+      "type": "concept",
+      "year": "1265",
+      "text": "The first British parliament met in 1265. It had a House of Lords for nobles and church leaders, and a House of Commons of wealthy townspeople. Kings needed its permission before they could add any new taxes.",
+      "why": "Parliaments showed a growing belief that kings should be checked, though they spoke only for a small upper slice of people.",
+      "links": [
+        "c6-magna-carta"
+      ],
+      "src": "p-07",
+      "hint": "Win a vote for the king's officer in London",
+      "find": [
+        {
+          "term": "Parliament"
+        },
+        {
+          "flag": "tax_done"
+        }
+      ]
+    },
+    {
+      "id": "c6-guilds",
+      "name": "Guilds",
+      "type": "concept",
+      "text": "Guilds were sworn groups of people in the same trade in one city. They limited members, trained apprentices and checked quality. When a wool ship came in, every clothier in the guild shared in the purchase so no one could monopolize the profits.",
+      "why": "Guilds aimed for security and rough equality instead of the biggest profit, an alternative to capitalism.",
+      "links": [
+        "c6-capitalism"
+      ],
+      "src": "p-13",
+      "hint": "Share out the wool with the London clothiers",
+      "find": [
+        {
+          "term": "Guild"
+        },
+        {
+          "flag": "guild_done"
+        }
+      ]
+    },
+    {
+      "id": "c6-capitalism",
+      "name": "The start of capitalism",
+      "type": "concept",
+      "text": "By the 1300s, the bigger Italian and German bankers and long-distance merchants invested in trade ventures to make a profit. In cities like London, groups of merchants each bought shares in a voyage. Risks were big, but profits of 100 percent or more were possible.",
+      "why": "This was the origin of capitalism in Western Europe, though it was not yet typical of Europe's economy.",
+      "links": [
+        "c6-guilds",
+        "c6-jacques-coeur",
+        "c6-godric"
+      ],
+      "src": "p-12",
+      "hint": "Hear a London merchant talk about shares",
+      "find": [
+        {
+          "term": "Capitalism"
+        },
+        {
+          "flag": "shares_met"
+        },
+        {
+          "secret": "c6-s-share-paper"
+        }
+      ]
+    },
+    {
+      "id": "c6-renaissance",
+      "name": "The early Renaissance",
+      "type": "concept",
+      "text": "In the Italian city-states a new movement revived classical styles and focused more on this world. Giotto painted with a new sense of perspective, and Dante wrote in Italian. This was the first phase of what was later called the Renaissance.",
+      "why": "It turned European art and writing toward more worldly goals, a change that spread much wider after 1450.",
+      "links": [
+        "c6-aquinas",
+        "c6-chaucer"
+      ],
+      "src": "p-09",
+      "hint": "Match thinkers and artists to their work in Amiens",
+      "find": [
+        {
+          "term": "Renaissance"
+        },
+        {
+          "learn": "buttress"
+        }
+      ]
+    },
+    {
+      "id": "c6-magna-carta",
+      "name": "The Magna Carta",
+      "type": "artifact",
+      "year": "1215",
+      "text": "In 1215 powerful nobles, angry at an unpopular king's efforts to raise money, forced King John of England to sign the Magna Carta. It said the king needed the nobles' permission to raise taxes. It even called for a council of nobles to check the king.",
+      "why": "It set up the idea of limits between rulers and nobles, which the first parliaments later put into action.",
+      "links": [
+        "c6-parliament"
+      ],
+      "src": "p-07",
+      "hint": "Answer the Lord in Parliament about old charters",
+      "find": [
+        {
+          "term": "Magna Carta"
+        },
+        {
+          "flag": "lords_yes"
+        }
+      ]
+    },
+    {
+      "id": "c6-icons",
+      "name": "Russian icons",
+      "type": "artifact",
+      "text": "Icons are portraits of saints painted in the Byzantine style. Because the Mongols were tolerant about religion, Christianity and icon painting carried on in Russia. Icons became something of a Russian specialty.",
+      "why": "They show how Russia kept its Byzantine Christian culture even under Mongol rule.",
+      "links": [
+        "c6-tatars"
+      ],
+      "src": "p-04",
+      "hint": "Help an icon painter lay gold leaf in Russia",
+      "find": [
+        {
+          "term": "Icons"
+        },
+        {
+          "flag": "icon_done"
+        }
+      ]
+    },
+    {
+      "id": "c6-poland",
+      "name": "Poland",
+      "type": "place",
+      "text": "Mongol armies also wrecked Poland and Hungary, but they never set up a state there. By the late 1300s Poland was recovering, with new cities and renewed Catholic activity. It became the most tolerant state in Europe and in time was home to up to three quarters of Europe's Jews.",
+      "why": "Its tolerance stood out at a time when Western Europe was growing less tolerant of Jews and other minorities.",
+      "links": [
+        "c6-tatars"
+      ],
+      "src": "p-05",
+      "hint": "Some secrets wait behind a sealed door",
+      "find": [
+        {
+          "secret": "c6-s-sealed-library"
+        }
+      ]
+    }
+  ],
+  "secrets": [
+    {
+      "id": "c6-s-english-bible",
+      "kind": "artifact",
+      "area": "london",
+      "at": [
+        40,
+        4
+      ],
+      "name": "A page in English",
+      "sprite": "book",
+      "text": "A worn page of the New Testament, written in English instead of Latin. In England the religious scholar John Wycliffe began translating parts of the Bible into English, so ordinary believers could read it more easily.",
+      "codex": "c6-wycliffe"
+    },
+    {
+      "id": "c6-s-share-paper",
+      "kind": "artifact",
+      "area": "constantinople",
+      "at": [
+        2,
+        6
+      ],
+      "name": "A merchant's share paper",
+      "sprite": "scroll",
+      "text": "A paper that records one merchant's share in a trading voyage. Merchants who bought shares split the profits or the losses. Italian cities like Venice and Genoa traded all over the Mediterranean and the Black Sea.",
+      "codex": "c6-capitalism"
+    },
+    {
+      "id": "c6-s-polo-page",
+      "kind": "artifact",
+      "area": "rus",
+      "at": [
+        38,
+        1
+      ],
+      "name": "A torn travel page",
+      "sprite": "map",
+      "text": "A torn page from a travel book. It praises the cities and the well-run government of China, though it calls the Chinese idolaters, meaning not Christian. The Venetian Marco Polo wrote a travel book like this after reaching China.",
+      "codex": "c6-marco-polo"
+    },
+    {
+      "id": "c6-s-lost-merchant",
+      "kind": "npc",
+      "area": "england",
+      "at": [
+        37,
+        8
+      ],
+      "name": "A tired traveling merchant",
+      "look": "merchant",
+      "lines": [
+        "Rugs, Chinese silk, spices and sugar from Indonesia. I carried them all for my old master, one of the most extraordinary merchants in Europe.",
+        "He rose so high. Then the nobles who owed him money turned the king against him."
+      ],
+      "quest": {
+        "needs": "c6-s-share-paper",
+        "before": [
+          "Merchants say a share in a trading voyage can bring a profit of 100 percent or more, or a painful loss.",
+          "I dropped my own share paper far to the east, in the great city of mosaics. Find it for me and I will tell you his whole story."
+        ],
+        "after": [
+          "My share paper! Thank you, friend. Now listen.",
+          "His name was Jacques Coeur, the son of a furrier. He bought spices in Damascus and supplied the French king himself.",
+          "But he was tortured until he admitted to crimes. His property was taken, and he died on a Greek island while serving in a papal fleet against the Turks."
+        ],
+        "codex": "c6-jacques-coeur"
+      }
+    },
+    {
+      "id": "c6-s-twin-stones",
+      "kind": "duo",
+      "area": "rus",
+      "at": [
+        [
+          4,
+          9
+        ],
+        [
+          37,
+          14
+        ]
+      ],
+      "name": "The two old stones",
+      "text": "The stones rumble open. Carved inside: the Mongols took the Russian cities between 1237 and 1242. Russian princes kept their thrones but paid tribute, and many peasants became serfs of powerful landowners for protection.",
+      "codex": "c6-tatars"
+    },
+    {
+      "id": "c6-s-sealed-library",
+      "kind": "room",
+      "area": "france",
+      "at": [
+        3,
+        6
+      ],
+      "name": "The sealed library",
+      "needs": {
+        "codex": 11
+      },
+      "intro": "Dusty shelves fill the room. Someone has left notes here about the lands far to the east and about new ideas coming out of Italy.",
+      "items": [
+        {
+          "name": "A map of the eastern kingdoms",
+          "sprite": "map",
+          "text": "A map of the lands just west of Russia. The Mongols wrecked Poland and Hungary but never set up a state there. Poland later became the most tolerant state in Europe, and Jews moved there in growing numbers.",
+          "codex": "c6-poland"
+        },
+        {
+          "name": "A painter's sketch",
+          "sprite": "scroll",
+          "text": "A sketch in the new Italian style. The painter Giotto, who died in 1337, brought in a new understanding of perspective, far different from the stiff religious figures painted before.",
+          "codex": "c6-renaissance"
+        },
+        {
+          "name": "A student's lecture notes",
+          "sprite": "book",
+          "text": "Notes from a lecture in the schools. In the 1300s and 1400s, scholasticism turned into endless debates over questions like how many angels could dance on the head of a pin.",
+          "codex": "c6-aquinas"
+        }
+      ]
+    }
+  ]
+}
