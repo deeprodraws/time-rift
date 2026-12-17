@@ -5,22 +5,9 @@
 
 import { rect, poly, oval, blob, curve, stroke, onto, rnd, wash, cloud } from '../core/anime.js';
 import { W, H, ease, zoomTo, riftTear, heroParty } from './kit.js';
+import { boom } from './ch23boom.js';
 
 // ---------------------------------------------------------------- shared pieces
-
-// A tower block with rows of windows, some lit. x is its left side, y its top.
-function tower(c, x, y, w, base, body, lit, r, o = {}) {
-  rect(c, body, x, y, w, base - y);
-  onto(c, () => {
-    rect(c, o.shade || '#00000033', x + w * 0.62, y, w * 0.38, base - y);
-    for (let yy = y + 6; yy < base - 4; yy += 7) for (let xx = x + 3; xx < x + w - 3; xx += 5) {
-      const on = r() < (o.on ?? 0.45);
-      rect(c, on ? lit : '#1a1830', xx, yy, 2, 3);
-    }
-  });
-  if (o.spire) { poly(c, body, [[x + w * 0.3, y], [x + w / 2, y - o.spire], [x + w * 0.7, y]]); rect(c, body, x + w / 2 - 1, y - o.spire - 10, 2, 10); }
-  if (o.steps) for (let i = 1; i <= 3; i++) rect(c, body, x + i * 4, y - i * 6, w - i * 8, 6);
-}
 
 // A tiny figure for a crowd, seen from far off. s is its scale.
 function tiny(c, x, y, s, coat, hat) {
@@ -47,67 +34,6 @@ function banner(c, x, y, w, h) {
   oval(c, '#e8e4d8', x + w / 2, y + h * 0.36, w * 0.2, w * 0.2);
   oval(c, '#1e1c22', x + w / 2, y + h * 0.36, w * 0.1, w * 0.07);
   for (let i = 0; i < w; i += 6) poly(c, '#7a1418', [[x + i, y + h], [x + i + 3, y + h + 5], [x + i + 6, y + h]]);
-}
-
-// ---------------------------------------------------------------- shot 1: the boom
-
-function boom(A) {
-  A.image(A.bake('c23_boom_sky', W, H, c => {
-    wash(c, ['#1c1448', '#4a2a6a', '#a84a6a', '#f08a5a', '#ffc878'], 0, 170);
-    const r = rnd(5);
-    for (let i = 0; i < 60; i++) rect(c, '#fff4e0', r() * W, r() * r() * 70, 1, 1);
-    cloud(c, 120, 60, 1.2, ['#6a3a6a', '#b8607a', '#f0a080'], 4); cloud(c, 380, 44, 1.5, ['#6a3a6a', '#b8607a', '#f0a080'], 9);
-  }));
-  // searchlights over the skyline
-  A.live((c, f) => {
-    for (const [x, sp, ph] of [[120, 0.05, 0], [360, 0.04, 2]]) {
-      const a = -Math.PI / 2 + Math.sin(f * sp + ph) * 0.5;
-      poly(c, '#fff4d022', [[x - 3, 180], [x + 3, 180], [x + Math.cos(a + 0.06) * 320, 180 + Math.sin(a + 0.06) * 320], [x + Math.cos(a - 0.06) * 320, 180 + Math.sin(a - 0.06) * 320]]);
-    }
-  });
-  A.image(A.bake('c23_boom_city', W, H, c => {
-    const r = rnd(11);
-    // far towers, then near ones
-    for (let x = -10; x < W; x += 22) tower(c, x, 110 + (x * 13) % 40, 20, 200, '#3a2a4a', '#f0b070', r, { on: 0.25 });
-    tower(c, 196, 34, 44, 200, '#4a3a58', '#ffd890', r, { spire: 26, steps: true, on: 0.5 });     // the tallest one
-    tower(c, 60, 78, 46, 200, '#4a3450', '#ffd890', r, { steps: true });
-    tower(c, 300, 66, 50, 200, '#52405e', '#ffd890', r, { steps: true, on: 0.55 });
-    tower(c, 400, 92, 40, 200, '#463450', '#ffd890', r);
-    // a radio mast on a roof, with its red light
-    stroke(c, '#2a2030', [[426, 92], [432, 50], [438, 92]], 2); stroke(c, '#2a2030', [[428, 76], [436, 76]], 1); oval(c, '#ff4a4a', 432, 48, 2, 2);
-    // the street
-    rect(c, '#1e1a26', 0, 198, W, 72);
-    rect(c, '#6a6474', 0, 196, W, 4); rect(c, '#8a8494', 0, 196, W, 1);
-    rect(c, '#2a2432', 0, 200, W, 10);                                  // the sidewalk
-    for (const x of [40, 160, 280, 400]) { oval(c, '#33283a', x, 206, 40, 7); oval(c, '#4a3634', x, 205, 24, 4); }  // lamp light on it
-    rect(c, '#3e3846', 0, 210, W, 2);                                   // the kerb
-    for (let x = 6; x < W; x += 32) rect(c, '#8a7a5a', x, 236, 16, 2);   // a painted line down the road
-    for (const x of [40, 160, 280, 400]) {
-      stroke(c, '#1a1620', [[x, 200], [x, 150]], 3);
-      oval(c, '#ffd890', x - 6, 150, 4, 4); oval(c, '#ffd890', x + 6, 150, 4, 4); rect(c, '#1a1620', x - 8, 146, 16, 2);
-    }
-  }, { outline: '#120c1c' }));
-  // jazz notes drift up from a club door
-  A.live((c, f) => {
-    for (let i = 0; i < 6; i++) {
-      const k = ((f + i * 9) % 54) / 54, x = 96 + i * 4 + Math.sin(f / 6 + i) * 8, y = 196 - k * 90;
-      if (k > 0.9) continue;
-      rect(c, '#ffe0a0', x + 3, y - 7, 1, 7); rect(c, '#ffe0a0', x + 4, y - 7, 3, 1); oval(c, '#ffe0a0', x + 1, y, 2.5, 2);
-    }
-  });
-  // a motor car crosses the street
-  const car = A.image(A.bake('c23_boom_car', 70, 34, c => {
-    poly(c, '#1a1a22', [[4, 24], [10, 14], [20, 12], [26, 2], [50, 2], [56, 12], [66, 16], [66, 26], [4, 26]]);
-    onto(c, () => { rect(c, '#6a88a8', 30, 5, 8, 7); rect(c, '#6a88a8', 41, 5, 8, 7); rect(c, '#4a4a5a', 4, 20, 62, 1); });
-    rect(c, '#fff4c0', 63, 17, 3, 3);
-    for (const x of [16, 54]) { oval(c, '#0c0c10', x, 27, 6, 6); oval(c, '#8a8a96', x, 27, 2.5, 2.5); }
-  }, { outline: '#0a0810' }), -80, 206);
-  return {
-    tick(t) {
-      car.setX(-80 + ((t * 0.09) % (W + 160)));
-      zoomTo(A, 1 + 0.08 * ease(t / 6000), 218, 120);
-    }
-  };
 }
 
 // ---------------------------------------------------------------- shot 2: three revolutions
