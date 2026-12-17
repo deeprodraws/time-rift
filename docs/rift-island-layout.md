@@ -91,3 +91,17 @@ The picture is concept art, not game art. Open point: it still draws a pagoda be
 F is in the game, without the pagoda. New art is in `src/core/crossroads.js`.
 
 ![built](rift-island/built.png)
+
+## Built again from D's picture (2026-12-17, branch `island-revamp`)
+D sent a new picture (`rift-island/reference.webp`) and chose to use the picture itself, so the island
+is now cut from it. This replaces F.
+
+![built again](rift-island/built2.png)
+
+- `tools/build_rift_island.py` cuts the picture into `assets/rift/`. Walking areas, gate places and
+  everything you can walk behind are lists at the top of that script. Change the script, run it, and
+  never edit the files in `assets/rift/` by hand.
+- `src/core/riftart.js` puts the pieces on screen and moves them: rifts, waterfall, pond, golden rings.
+- Ten gates, three chapters each, clockwise from the south. Names and people are in `src/core/islands.js`.
+- Doors: tavern down the front stairs, Arena north-east, Memory Tree (Codex) east, pagoda (achievements) west.
+- Check it with `tools/shots/hub.mjs`.

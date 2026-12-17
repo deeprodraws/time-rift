@@ -14,6 +14,7 @@ export default class BootScene extends Phaser.Scene {
     this.load.json('chapterIndex', 'data/chapters/index.json');
     this.load.json('manifest', 'assets/manifest.json');
     this.load.json('npcs', 'assets/people/npcs.json');
+    this.load.json('riftMap', 'assets/rift/rift.json');
   }
 
   create() {
