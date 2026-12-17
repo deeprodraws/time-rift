@@ -1,0 +1,142 @@
+{
+ "chapter": "ch11-transformation-of-the-west",
+ "number": 11,
+ "collection": "Keeper of New Questions",
+ "codex": [
+  {
+   "id": "c11-martin-luther",
+   "name": "Martin Luther",
+   "type": "person",
+   "year": "1517",
+   "text": "Luther, a German monk, nailed 95 theses to a church door in Wittenberg. He protested the sale of indulgences and taught that salvation came through faith.",
+   "why": "He started the Protestant Reformation and split western Christianity.",
+   "hint": "Visit Wittenberg",
+   "src": "p-320",
+   "find": [
+    {
+     "area": "wittenberg"
+    }
+   ]
+  },
+  {
+   "id": "c11-machiavelli",
+   "name": "Machiavelli",
+   "type": "person",
+   "year": "1469 to 1527",
+   "text": "Niccolo Machiavelli wrote The Prince, a realistic look at how to seize and keep power.",
+   "why": "It treated politics as it was, not as religion said it should be.",
+   "hint": "Visit Florence",
+   "src": "p-318",
+   "find": [
+    {
+     "area": "florence"
+    }
+   ]
+  },
+  {
+   "id": "c11-witch-hunts",
+   "name": "Witch hunts",
+   "type": "event",
+   "year": "1500s and 1600s",
+   "text": "A wave of attacks on suspected witches swept parts of Western Europe and New England, far larger than anything before.",
+   "why": "It reflects deep social and cultural upheaval.",
+   "hint": "Visit England",
+   "src": "p-325",
+   "find": [
+    {
+     "area": "england"
+    }
+   ]
+  },
+  {
+   "id": "c11-newton",
+   "name": "Isaac Newton",
+   "type": "person",
+   "year": "1687",
+   "text": "Newton published Principia Mathematica, which drew earlier observations and theories into a framework of natural laws.",
+   "why": "It was the capstone of the Scientific Revolution.",
+   "hint": "Visit London",
+   "src": "p-327",
+   "find": [
+    {
+     "area": "london"
+    }
+   ]
+  },
+  {
+   "id": "c11-galileo",
+   "name": "Galileo",
+   "type": "person",
+   "year": "1564 to 1642",
+   "text": "Galileo publicized Copernicus's ideas and added findings of his own about gravity and the planets. The Catholic church condemned him.",
+   "why": "His work showed that traditional ideas did not hold up.",
+   "hint": "Visit London",
+   "src": "p-327",
+   "find": [
+    {
+     "area": "london"
+    }
+   ]
+  },
+  {
+   "id": "c11-louis-xiv",
+   "name": "Louis XIV",
+   "type": "person",
+   "year": "1643 to 1715",
+   "text": "Louis XIV of France was the leading example of absolute monarchy.",
+   "why": "Absolute rulers built bigger armies and bureaucracies.",
+   "hint": "Visit France",
+   "src": "p-328",
+   "find": [
+    {
+     "area": "france"
+    }
+   ]
+  },
+  {
+   "id": "c11-domestic-system",
+   "name": "Domestic system",
+   "type": "concept",
+   "year": "1700s",
+   "text": "Capitalist merchants handed out materials and orders to workers, who made goods for pay with hand tools, often at home.",
+   "why": "It drew huge numbers into market production before factories.",
+   "hint": "Visit Yorkshire",
+   "src": "p-336",
+   "find": [
+    {
+     "area": "yorkshire"
+    }
+   ]
+  },
+  {
+   "id": "c11-adam-smith",
+   "name": "Adam Smith",
+   "type": "person",
+   "year": "1776",
+   "text": "In The Wealth of Nations, Adam Smith argued that people act from self-interest, but through competition they advance the economy. Government should avoid regulating it.",
+   "why": "The Enlightenment applied reason to economics too.",
+   "hint": "Beat the chapter boss",
+   "src": "p-333",
+   "find": [
+    {
+     "boss": true
+    }
+   ]
+  },
+  {
+   "id": "c11-diderot",
+   "name": "Denis Diderot",
+   "type": "person",
+   "text": "Diderot was a leader of the French Enlightenment, best known for editing the Encyclopedie, which gathered scientific and social knowledge.",
+   "why": "It spread Enlightenment ideas widely.",
+   "hint": "Beat the chapter boss",
+   "src": "p-333",
+   "find": [
+    {
+     "boss": true
+    }
+   ]
+  }
+ ],
+ "secrets": []
+}

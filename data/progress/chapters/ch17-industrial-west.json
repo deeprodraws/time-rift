@@ -1,0 +1,125 @@
+{
+ "chapter": "ch17-industrial-west",
+ "number": 17,
+ "collection": "Keeper of the Two Revolutions",
+ "codex": [
+  {
+   "id": "c17-age-of-revolution",
+   "name": "Age of revolution",
+   "type": "event",
+   "year": "1775 to 1848",
+   "text": "The age of revolution was a time of political upheaval. It began roughly with the American Revolution and ran through the French Revolution and other movements up to 1848.",
+   "why": "It changed how Western societies thought about government.",
+   "hint": "Visit Paris",
+   "src": "p-497",
+   "find": [
+    {
+     "area": "paris"
+    }
+   ]
+  },
+  {
+   "id": "c17-proto-industrialization",
+   "name": "Proto-industrialization",
+   "type": "concept",
+   "text": "Workers at home made cloth and metal goods for merchants who gave them materials and orders. It was a first shift away from a farm economy.",
+   "why": "It prepared the way for factory industry.",
+   "hint": "Visit A British mill town",
+   "src": "p-499",
+   "find": [
+    {
+     "area": "mill"
+    }
+   ]
+  },
+  {
+   "id": "c17-american-revolution",
+   "name": "American Revolution",
+   "type": "event",
+   "year": "1775",
+   "text": "The revolt of Britain's Atlantic colonies, beginning in 1775, opened the age of revolution.",
+   "why": "It was the first of a chain of political upheavals in the Atlantic world.",
+   "hint": "Visit Berlin",
+   "src": "p-497",
+   "find": [
+    {
+     "area": "berlin"
+    }
+   ]
+  },
+  {
+   "id": "c17-french-revolution",
+   "name": "French Revolution",
+   "type": "event",
+   "year": "1789 to 1800",
+   "text": "The French Revolution overthrew the Bourbon monarchy and the old regime. It ended with the French Empire under Napoleon.",
+   "why": "It was the source of many liberal movements and constitutions.",
+   "hint": "Visit London",
+   "src": "p-500",
+   "find": [
+    {
+     "area": "london"
+    }
+   ]
+  },
+  {
+   "id": "c17-louis-xvi",
+   "name": "Louis XVI",
+   "type": "person",
+   "text": "King Louis XVI, short of money, called the traditional parliament to consider tax reform.",
+   "why": "The meeting he called opened the way to revolution.",
+   "hint": "Visit Sydney",
+   "src": "p-500",
+   "find": [
+    {
+     "area": "sydney"
+    }
+   ]
+  },
+  {
+   "id": "c17-robespierre",
+   "name": "Robespierre",
+   "type": "person",
+   "year": "1758 to 1794",
+   "text": "Maximilien Robespierre led the radical phase of the French Revolution, when thousands were executed. He was guillotined in 1794.",
+   "why": "He shows how far a revolution driven by ideas could go.",
+   "hint": "Beat the chapter boss",
+   "src": "p-501",
+   "find": [
+    {
+     "boss": true
+    }
+   ]
+  },
+  {
+   "id": "c17-nationalism",
+   "name": "Nationalism",
+   "type": "concept",
+   "text": "Nationalism urged people to feel loyal to a nation. In revolutionary France, with its new anthem, it began to replace older loyalties to church or place.",
+   "why": "It became one of the strongest forces of the age.",
+   "hint": "Beat the chapter boss",
+   "src": "p-502",
+   "find": [
+    {
+     "boss": true
+    }
+   ]
+  },
+  {
+   "id": "c17-congress-of-vienna",
+   "name": "Congress of Vienna",
+   "type": "event",
+   "year": "1815",
+   "text": "At the Congress of Vienna diplomats met to restore stability after Napoleon. They did not punish France too harshly, to keep a balance of power.",
+   "why": "It tried to hold back revolution and keep Europe balanced.",
+   "hint": "Beat the chapter boss",
+   "src": "p-503",
+   "find": [
+    {
+     "boss": true
+    }
+   ]
+  }
+ ],
+ "secrets": []
+}

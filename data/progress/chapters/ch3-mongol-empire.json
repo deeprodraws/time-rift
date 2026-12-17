@@ -1,0 +1,140 @@
+{
+ "chapter": "ch3-mongol-empire",
+ "number": 3,
+ "collection": "Keeper of the Steppe",
+ "codex": [
+  {
+   "id": "c3-kuriltai",
+   "name": "Kuriltai of 1206",
+   "type": "event",
+   "year": "1206",
+   "text": "At a kuriltai, a meeting of the Mongol chiefs, Temujin was named Chinggis Khan, supreme ruler of the Mongols.",
+   "why": "It united rival nomad groups under one leader.",
+   "hint": "Visit the steppe",
+   "src": "p-128",
+   "find": [
+    {
+     "area": "steppe"
+    }
+   ]
+  },
+  {
+   "id": "c3-tumen",
+   "name": "Tumen",
+   "type": "concept",
+   "text": "Mongol armies were built from tumens, basic fighting units of 10,000 horsemen that were split into smaller units. Heavy cavalry carried lances and light cavalry used bows.",
+   "why": "Strict organization made a small people very hard to stop.",
+   "hint": "Visit the steppe",
+   "src": "p-129",
+   "find": [
+    {
+     "area": "steppe"
+    }
+   ]
+  },
+  {
+   "id": "c3-khwarazm",
+   "name": "Khwarazm",
+   "type": "place",
+   "year": "1220",
+   "text": "Khwarazm was a great Central Asian state holding key Silk Road cities. Its ruler's insult to Chinggis Khan's envoys brought a ferocious invasion.",
+   "why": "Cities that resisted were destroyed, while skilled artisans were spared.",
+   "hint": "Visit Khwarazm",
+   "src": "p-124",
+   "find": [
+    {
+     "area": "khwarazm"
+    }
+   ]
+  },
+  {
+   "id": "c3-karakorum",
+   "name": "Karakorum",
+   "type": "place",
+   "text": "Chinggis Khan would not live in conquered cities. He built his capital at Karakorum on the steppes and called wise and clever people there from across the empire.",
+   "why": "Ideas and skills from many lands met at the Mongol court.",
+   "hint": "Visit Karakorum",
+   "src": "p-131",
+   "find": [
+    {
+     "area": "karakorum"
+    }
+   ]
+  },
+  {
+   "id": "c3-shamanism",
+   "name": "Mongol religious tolerance",
+   "type": "concept",
+   "text": "Chinggis Khan followed the nature spirit beliefs of his ancestors, but all religions were tolerated in his empire.",
+   "why": "Tolerance helped him rule many different peoples.",
+   "hint": "Visit Karakorum",
+   "src": "p-131",
+   "find": [
+    {
+     "area": "karakorum"
+    }
+   ]
+  },
+  {
+   "id": "c3-batu",
+   "name": "Batu",
+   "type": "person",
+   "year": "1236",
+   "text": "Batu, a grandson of Chinggis Khan, ruled the Golden Horde and began the invasion of Russia in 1236.",
+   "why": "Russia spent a long period under Mongol, or Tatar, rule.",
+   "hint": "Visit Russia",
+   "src": "p-132",
+   "find": [
+    {
+     "area": "rus"
+    }
+   ]
+  },
+  {
+   "id": "c3-winter-invasion",
+   "name": "Winter invasion of Russia",
+   "type": "event",
+   "year": "1237 to 1240",
+   "text": "The Mongols, called Tatars by the Russians, carried out the only successful winter invasions in Russian history. Frozen ground gave good footing to their horses.",
+   "why": "Divided Russian princes could not unite to stop them.",
+   "hint": "Visit Russia",
+   "src": "p-133",
+   "find": [
+    {
+     "area": "rus"
+    }
+   ]
+  },
+  {
+   "id": "c3-ain-jalut",
+   "name": "Battle of Ain Jalut",
+   "type": "event",
+   "year": "1260",
+   "text": "The Mamluk, or slave, rulers of Egypt defeated the Mongols. Their commander Baibars had once been enslaved by the Mongols himself.",
+   "why": "It ended the Mongol drive to the west.",
+   "hint": "Beat the chapter boss",
+   "src": "p-135",
+   "find": [
+    {
+     "boss": true
+    }
+   ]
+  },
+  {
+   "id": "c3-black-death",
+   "name": "Black Death",
+   "type": "event",
+   "year": "mid 1300s",
+   "text": "Plague spread along the trade routes linked by Mongol rule. It was unusually severe, killing 75 million to 200 million people in Eurasia.",
+   "why": "The same connections that carried goods carried disease.",
+   "hint": "Visit the Silk Road",
+   "src": "p-140",
+   "find": [
+    {
+     "area": "silk"
+    }
+   ]
+  }
+ ],
+ "secrets": []
+}

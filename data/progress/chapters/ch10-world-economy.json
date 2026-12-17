@@ -1,0 +1,139 @@
+{
+ "chapter": "ch10-world-economy",
+ "number": 10,
+ "collection": "Keeper of the Silver Road",
+ "codex": [
+  {
+   "id": "c10-caravel",
+   "name": "Caravel",
+   "type": "artifact",
+   "text": "The Portuguese caravel used new combinations of sails to make use of different winds. With better hulls, ships could sail in the open ocean.",
+   "why": "Europeans no longer had to hug the coast.",
+   "hint": "Visit the harbor",
+   "src": "p-294",
+   "find": [
+    {
+     "area": "harbor"
+    }
+   ]
+  },
+  {
+   "id": "c10-cape-of-good-hope",
+   "name": "Rounding the Cape",
+   "type": "event",
+   "year": "1488",
+   "text": "Portuguese ships rounded the Cape of Good Hope, and Vasco da Gama sailed on to India in 1497 and 1498.",
+   "why": "It opened an all-water route from Europe to Asia.",
+   "hint": "Visit the harbor",
+   "src": "p-293",
+   "find": [
+    {
+     "area": "harbor"
+    }
+   ]
+  },
+  {
+   "id": "c10-hispaniola",
+   "name": "Hispaniola",
+   "type": "place",
+   "year": "1490s",
+   "text": "The Spanish settled Hispaniola soon after Columbus's first voyage, then moved into Cuba, Jamaica and Puerto Rico.",
+   "why": "It was the starting base for Spanish conquest in the Americas.",
+   "hint": "Visit Hispaniola",
+   "src": "p-305",
+   "find": [
+    {
+     "area": "hispaniola"
+    }
+   ]
+  },
+  {
+   "id": "c10-smallpox",
+   "name": "Smallpox",
+   "type": "event",
+   "year": "1500s and 1600s",
+   "text": "Native Americans had no natural immunity to diseases such as smallpox and measles. In North and South America more than half the population died.",
+   "why": "It was the deadliest part of the Columbian Exchange.",
+   "hint": "Visit Hispaniola",
+   "src": "p-298",
+   "find": [
+    {
+     "area": "hispaniola"
+    }
+   ]
+  },
+  {
+   "id": "c10-potosi",
+   "name": "Potosi silver",
+   "type": "place",
+   "year": "about 1600",
+   "text": "A huge vein of silver ore at Potosi drew about 150,000 miners by 1600. Latin American silver became a global currency.",
+   "why": "American silver tied Europe, the Americas and Asia together.",
+   "hint": "Visit Potosi",
+   "src": "p-292",
+   "find": [
+    {
+     "area": "potosi"
+    }
+   ]
+  },
+  {
+   "id": "c10-mita",
+   "name": "Mita",
+   "type": "concept",
+   "text": "Short of workers, the Spanish revived the mita, an Inca system of drafting people for short terms of labor, and used it for the mines.",
+   "why": "An old system was turned to a harsh new purpose.",
+   "hint": "Visit the mine",
+   "src": "p-292",
+   "find": [
+    {
+     "area": "mine"
+    }
+   ]
+  },
+  {
+   "id": "c10-macao",
+   "name": "Macao",
+   "type": "place",
+   "text": "China kept European activity in check. Most of the limited trade with Europeans went through the port of Macao, leased by Portugal.",
+   "why": "Much of Asia stayed outside European control.",
+   "hint": "Visit Macao",
+   "src": "p-304",
+   "find": [
+    {
+     "area": "macao"
+    }
+   ]
+  },
+  {
+   "id": "c10-core-nations",
+   "name": "Core nations",
+   "type": "concept",
+   "text": "Core nations, mostly in Europe, profited from the world economy. They controlled banking and shipping and sold manufactured goods for raw materials.",
+   "why": "The world economy made the gaps between regions wider.",
+   "hint": "Beat the chapter boss",
+   "src": "p-302",
+   "find": [
+    {
+     "boss": true
+    }
+   ]
+  },
+  {
+   "id": "c10-lepanto",
+   "name": "Battle of Lepanto",
+   "type": "event",
+   "year": "1571",
+   "text": "A Spanish-led fleet defeated the Ottoman navy at Lepanto. After it, hopes of a Muslim rival to European sea power faded.",
+   "why": "It showed the growing edge of Europe at sea.",
+   "hint": "Beat the chapter boss",
+   "src": "p-301",
+   "find": [
+    {
+     "boss": true
+    }
+   ]
+  }
+ ],
+ "secrets": []
+}

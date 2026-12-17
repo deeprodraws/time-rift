@@ -21,12 +21,12 @@ import { sfx } from '../core/sfx.js';
 import { clamp, rand, pick } from '../core/util.js';
 import { loadChapter } from '../data/chapters.js';
 import { startChapter, HAS_ARENA } from '../core/launch.js';
+import { attachHub, openCodex, openAchievements } from '../progress/index.js';
 import { SKY_PAD, portalBox, onIsland, paintIsland, freeIsland, makeHubCritters } from '../core/islandart.js';
 import { cutRiftParts, stageRift, riftWalk } from '../core/riftart.js';
 import { ISLANDS, GATES, UNITS, UNIT_ISLANDS, chapNo, unitOf } from '../core/islands.js';
 import { heroKey, myTone } from '../core/skin.js';
 import { plaqueSprite } from '../core/plaques.js';
-import { attachHub, openCodex, openAchievements } from '../progress/index.js';
 
 const SPEED = 78;
 const Z = 1.25;   // unless the island sets its own zoom

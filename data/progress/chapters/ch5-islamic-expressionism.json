@@ -1,0 +1,139 @@
+{
+ "chapter": "ch5-islamic-expressionism",
+ "number": 5,
+ "collection": "Keeper of the House of Letters",
+ "codex": [
+  {
+   "id": "c5-buyids",
+   "name": "Buyids",
+   "type": "concept",
+   "year": "945",
+   "text": "The Buyids, a Persian splinter dynasty, captured Baghdad. They ruled with the title of sultan and kept the Abbasid caliphs as figureheads.",
+   "why": "The caliph kept the name, but others held the power.",
+   "hint": "Visit the Caliph's Palace",
+   "src": "p-168",
+   "find": [
+    {
+     "area": "palace"
+    }
+   ]
+  },
+  {
+   "id": "c5-shah-nama",
+   "name": "Shah-Nama",
+   "type": "artifact",
+   "year": "about 1000",
+   "text": "Firdawsi's epic poem, the Shah-Nama, tells the history of Persia from creation to the Islamic conquests.",
+   "why": "Persian became a great language of Islamic literature.",
+   "hint": "Visit the Scholars' Quarter",
+   "src": "p-172",
+   "find": [
+    {
+     "area": "scholars"
+    }
+   ]
+  },
+  {
+   "id": "c5-al-razi",
+   "name": "al-Razi",
+   "type": "person",
+   "text": "al-Razi sorted all material substances into three groups: animal, vegetable and mineral.",
+   "why": "Careful classifying and experiment pushed science forward.",
+   "hint": "Visit al-Razi's Workshop",
+   "src": "p-173",
+   "find": [
+    {
+     "area": "razilab"
+    }
+   ]
+  },
+  {
+   "id": "c5-hospitals",
+   "name": "Muslim hospitals",
+   "type": "place",
+   "text": "Cities such as Cairo had some of the best hospitals in the world. Doctors and pharmacists had to study a set course and pass an exam before practicing.",
+   "why": "Medicine was organized and tested, not left to chance.",
+   "hint": "Visit the Hospital",
+   "src": "p-173",
+   "find": [
+    {
+     "area": "hospital"
+    }
+   ]
+  },
+  {
+   "id": "c5-al-ghazali",
+   "name": "al-Ghazali",
+   "type": "person",
+   "year": "1058 to 1111",
+   "text": "al-Ghazali was a brilliant theologian who tried to join Greek thought with the teachings of the Qur'an. Not all of the ulama accepted his work.",
+   "why": "It shows the tension between reason and revelation.",
+   "hint": "Visit Baghdad",
+   "src": "p-174",
+   "find": [
+    {
+     "area": "baghdad"
+    }
+   ]
+  },
+  {
+   "id": "c5-mahmud-of-ghazni",
+   "name": "Mahmud of Ghazni",
+   "type": "person",
+   "year": "early 1000s",
+   "text": "Mahmud of Ghazni, a ruler in Afghanistan, raided northwestern India again and again.",
+   "why": "His raids began nearly three centuries of Muslim conquest in India.",
+   "hint": "Visit Delhi",
+   "src": "p-177",
+   "find": [
+    {
+     "area": "delhi"
+    }
+   ]
+  },
+  {
+   "id": "c5-bhakti",
+   "name": "Bhakti",
+   "type": "concept",
+   "text": "Bhakti mystics stressed a strong emotional bond with a god or goddess. Songs by poets such as Mira Bai and Kabir used local languages common people understood.",
+   "why": "Devotion that was open to all reshaped popular religion in India.",
+   "hint": "Visit the Sufi Lodge",
+   "src": "p-181",
+   "find": [
+    {
+     "area": "lodge"
+    }
+   ]
+  },
+  {
+   "id": "c5-malacca",
+   "name": "Malacca",
+   "type": "place",
+   "text": "Malacca, a port at the tip of the Malayan peninsula, was a center of trade among the islands of Southeast Asia. Islam spread from port to port.",
+   "why": "Peaceful trade carried Islam through Southeast Asia.",
+   "hint": "Visit the Islands",
+   "src": "p-184",
+   "find": [
+    {
+     "area": "sea"
+    }
+   ]
+  },
+  {
+   "id": "c5-saladin",
+   "name": "Saladin",
+   "type": "person",
+   "year": "late 1100s",
+   "text": "Saladin was the Muslim leader who won back most of the crusader outposts for Islam.",
+   "why": "He turned the tide of the Crusades.",
+   "hint": "Beat the chapter boss",
+   "src": "p-168",
+   "find": [
+    {
+     "boss": true
+    }
+   ]
+  }
+ ],
+ "secrets": []
+}

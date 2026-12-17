@@ -1,0 +1,142 @@
+{
+ "chapter": "ch9-world-in-1450",
+ "number": 9,
+ "collection": "Keeper of the Turning Tide",
+ "codex": [
+  {
+   "id": "c9-compass",
+   "name": "Compass",
+   "type": "artifact",
+   "text": "A compass is a simple thing, a magnetized iron needle, yet it let sailors keep a sense of direction far from land.",
+   "why": "A small device changed what voyages were possible.",
+   "hint": "Visit Genoa",
+   "src": "p-254",
+   "find": [
+    {
+     "area": "genoa"
+    }
+   ]
+  },
+  {
+   "id": "c9-vivaldi-brothers",
+   "name": "Vivaldi brothers",
+   "type": "person",
+   "year": "1291",
+   "text": "Two Genoese brothers set out to find a western route to the Indies and disappeared.",
+   "why": "They were early signs of the push into the Atlantic.",
+   "hint": "Visit Genoa",
+   "src": "p-264",
+   "find": [
+    {
+     "area": "genoa"
+    }
+   ]
+  },
+  {
+   "id": "c9-zheng-he",
+   "name": "Zheng He",
+   "type": "person",
+   "year": "1405 to 1433",
+   "text": "Admiral Zheng He, a Muslim from western China, led great Ming fleets into the Indian Ocean, building trade ties and seeking tribute.",
+   "why": "China had the strength to rule the seas, then stopped the voyages.",
+   "hint": "Visit the fleet",
+   "src": "p-257",
+   "find": [
+    {
+     "area": "fleet"
+    }
+   ]
+  },
+  {
+   "id": "c9-black-death",
+   "name": "Black Death",
+   "type": "event",
+   "year": "1348",
+   "text": "Bubonic plague, the Black Death, spread across Asia and reached Europe in the middle of the 1300s.",
+   "why": "It struck Europe at a time when it was already strained.",
+   "hint": "Visit the French town",
+   "src": "p-255",
+   "find": [
+    {
+     "area": "plague"
+    }
+   ]
+  },
+  {
+   "id": "c9-petrarch",
+   "name": "Petrarch",
+   "type": "person",
+   "year": "1304 to 1374",
+   "text": "Francesco Petrarch was an Italian author and humanist and one of the major literary figures of the Renaissance.",
+   "why": "The Renaissance was first of all a cultural movement.",
+   "hint": "Visit Florence",
+   "src": "p-262",
+   "find": [
+    {
+     "area": "florence"
+    }
+   ]
+  },
+  {
+   "id": "c9-brunelleschi",
+   "name": "Brunelleschi's dome",
+   "type": "artifact",
+   "year": "1400s",
+   "text": "The architect Filippo Brunelleschi solved the problem of building the huge dome of Florence cathedral without wooden scaffolding from the ground.",
+   "why": "New engineering marked the Italian Renaissance.",
+   "hint": "Visit Florence",
+   "src": "p-263",
+   "find": [
+    {
+     "area": "florence"
+    }
+   ]
+  },
+  {
+   "id": "c9-henry-the-navigator",
+   "name": "Henry the Navigator",
+   "type": "person",
+   "year": "died 1460",
+   "text": "Prince Henry of Portugal, a student of astronomy and sailing, paid for about a third of Portuguese voyages of exploration before his death.",
+   "why": "Royal backing drove Portugal down the coast of Africa.",
+   "hint": "Visit Portugal",
+   "src": "p-265",
+   "find": [
+    {
+     "area": "portugal"
+    }
+   ]
+  },
+  {
+   "id": "c9-polynesians",
+   "name": "Polynesians in Hawaii",
+   "type": "event",
+   "year": "before the 600s",
+   "text": "Polynesians reached the empty islands of Hawaii in great war canoes that carried all they needed to settle, including pigs.",
+   "why": "People crossed huge oceans far from the main trade network.",
+   "hint": "Visit Hawaii",
+   "src": "p-267",
+   "find": [
+    {
+     "area": "hawaii"
+    }
+   ]
+  },
+  {
+   "id": "c9-gold-famine",
+   "name": "Gold famine",
+   "type": "concept",
+   "year": "about 1400",
+   "text": "Europe had little gold, and it kept draining to Asia to pay for goods. By 1400 the shortage threatened the whole economy.",
+   "why": "It gave Europeans a strong reason to seek new routes.",
+   "hint": "Beat the chapter boss",
+   "src": "p-260",
+   "find": [
+    {
+     "boss": true
+    }
+   ]
+  }
+ ],
+ "secrets": []
+}

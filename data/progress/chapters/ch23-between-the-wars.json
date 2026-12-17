@@ -1,0 +1,125 @@
+{
+ "chapter": "ch23-between-the-wars",
+ "number": 23,
+ "collection": "Keeper of the Restless Years",
+ "codex": [
+  {
+   "id": "c23-assembly-line",
+   "name": "Assembly line",
+   "type": "concept",
+   "year": "1913",
+   "text": "Henry Ford brought in the assembly line for cars in 1913. Conveyor belts moved parts past workers who did small repeated tasks.",
+   "why": "It spread a new kind of mass production.",
+   "hint": "Visit New York",
+   "src": "p-703",
+   "find": [
+    {
+     "area": "jazz"
+    }
+   ]
+  },
+  {
+   "id": "c23-red-scare",
+   "name": "Red Scare",
+   "type": "event",
+   "year": "1920s",
+   "text": "A Red Scare, a strong fear of communism, gripped the United States early in the 1920s and raised resistance to outside influences.",
+   "why": "Fear of revolution shaped Western politics.",
+   "hint": "Visit Mexico",
+   "src": "p-703",
+   "find": [
+    {
+     "area": "mexico"
+    }
+   ]
+  },
+  {
+   "id": "c23-zaibatsu",
+   "name": "Zaibatsu",
+   "type": "concept",
+   "text": "The zaibatsu were huge Japanese industrial combines linked to the state. They organized much of the growth of heavy industry.",
+   "why": "They drove Japan's industrial strength.",
+   "hint": "Visit Russia",
+   "src": "p-704",
+   "find": [
+    {
+     "area": "russia"
+    }
+   ]
+  },
+  {
+   "id": "c23-francisco-madero",
+   "name": "Francisco Madero",
+   "type": "person",
+   "year": "1910",
+   "text": "Francisco Madero, a moderate reformer, was arrested by Diaz. Once released he began a revolution against him and held power for a time.",
+   "why": "He lit the spark of the Mexican Revolution.",
+   "hint": "Visit China",
+   "src": "p-707",
+   "find": [
+    {
+     "area": "china"
+    }
+   ]
+  },
+  {
+   "id": "c23-emiliano-zapata",
+   "name": "Emiliano Zapata",
+   "type": "person",
+   "text": "Emiliano Zapata led rebels who fought for land, and with Pancho Villa helped remove Diaz from power.",
+   "why": "He made land reform central to the revolution.",
+   "hint": "Visit The Great Depression",
+   "src": "p-708",
+   "find": [
+    {
+     "area": "crash"
+    }
+   ]
+  },
+  {
+   "id": "c23-soldaderas",
+   "name": "Soldaderas",
+   "type": "concept",
+   "text": "Soldaderas were women who traveled with Mexico's armies and sometimes took up arms.",
+   "why": "Women played a real part in the revolution.",
+   "hint": "Beat the chapter boss",
+   "src": "p-708",
+   "find": [
+    {
+     "boss": true
+    }
+   ]
+  },
+  {
+   "id": "c23-constitution-of-1917",
+   "name": "Constitution of 1917",
+   "type": "event",
+   "year": "1917",
+   "text": "Mexico's Constitution of 1917 promised land reform, limited foreign ownership, guaranteed workers' rights and restricted church schooling.",
+   "why": "It marked the formal end of the revolution.",
+   "hint": "Beat the chapter boss",
+   "src": "p-708",
+   "find": [
+    {
+     "boss": true
+    }
+   ]
+  },
+  {
+   "id": "c23-new-economic-policy",
+   "name": "New Economic Policy",
+   "type": "event",
+   "year": "1921",
+   "text": "Lenin began the New Economic Policy in 1921. The state still set basic policy, but individual initiative was allowed, and food production recovered.",
+   "why": "It was a retreat that let Russia recover.",
+   "hint": "Beat the chapter boss",
+   "src": "p-712",
+   "find": [
+    {
+     "boss": true
+    }
+   ]
+  }
+ ],
+ "secrets": []
+}

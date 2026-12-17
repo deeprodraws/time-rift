@@ -185,7 +185,7 @@ export function glowTexture(scene, key, color, w, h) {
 // ---------- the Codex book ----------
 // One open leather book that fills the screen: a cover, two parchment pages,
 // the shadow of the spine and the edges of the pages underneath.
-export const BOOK = { cover: [10, 6, 448, 258], left: [20, 14, 212, 238], right: [236, 14, 212, 238] };
+export const BOOK = { cover: [8, 6, 450, 258], left: [18, 14, 212, 238], right: [236, 14, 212, 238] };
 
 function seeded(seed) {
   let s = seed >>> 0;

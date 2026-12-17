@@ -19,7 +19,7 @@
     {
       "id": "untouchable",
       "name": "Untouchable",
-      "desc": "Win a boss fight without being hit by a single bullet or knocked down. The boss's pulse that hits everyone does not count.",
+      "desc": "Win a boss fight with no bullet hits and no knockdowns. The boss's pulse does not count.",
       "need": {
         "event": "untouchable"
       }

@@ -1,0 +1,141 @@
+{
+ "chapter": "ch27-latin-america",
+ "number": 27,
+ "collection": "Keeper of Revolution and Reaction",
+ "codex": [
+  {
+   "id": "c27-zapatistas",
+   "name": "Zapatistas",
+   "type": "concept",
+   "year": "1994",
+   "text": "The Zapatistas, named for Emiliano Zapata, rose in Mexico's southern state of Chiapas in 1994. The government answered with both repression and talks.",
+   "why": "Old demands for land returned in a new age.",
+   "hint": "Visit Mexico City",
+   "src": "p-833",
+   "find": [
+    {
+     "area": "plaza"
+    }
+   ]
+  },
+  {
+   "id": "c27-vicente-fox",
+   "name": "Vicente Fox",
+   "type": "person",
+   "year": "2000",
+   "text": "Vicente Fox of the conservative National Action Party became president of Mexico, promising to clean up corruption.",
+   "why": "His win ended the long rule of one party.",
+   "hint": "Visit Mexico City",
+   "src": "p-834",
+   "find": [
+    {
+     "area": "plaza"
+    }
+   ]
+  },
+  {
+   "id": "c27-jacobo-arbenz",
+   "name": "Jacobo Arbenz",
+   "type": "person",
+   "year": "1951",
+   "text": "Colonel Jacobo Arbenz became president of Guatemala in 1951 after a free election, with a more radical nationalist program.",
+   "why": "His reforms brought pressure from the United States.",
+   "hint": "Visit Guatemala",
+   "src": "p-836",
+   "find": [
+    {
+     "area": "coast"
+    }
+   ]
+  },
+  {
+   "id": "c27-united-fruit-company",
+   "name": "United Fruit Company",
+   "type": "concept",
+   "text": "The United Fruit Company was a powerful foreign company in Guatemala. It pressed the United States to act against Arbenz's government.",
+   "why": "Foreign business could shape a nation's politics.",
+   "hint": "Visit Cuba",
+   "src": "p-836",
+   "find": [
+    {
+     "area": "cuba"
+    }
+   ]
+  },
+  {
+   "id": "c27-banana-republics",
+   "name": "Banana republics",
+   "type": "concept",
+   "text": "Banana republics was a name for governments that depended on tropical exports and were often corrupt and subservient to foreign interests.",
+   "why": "It sums up the problem of dependence.",
+   "hint": "Visit Santiago",
+   "src": "p-846",
+   "find": [
+    {
+     "area": "santiago"
+    }
+   ]
+  },
+  {
+   "id": "c27-fidel-castro",
+   "name": "Fidel Castro",
+   "type": "person",
+   "year": "1959",
+   "text": "Fidel Castro, a young lawyer, opposed the Batista government and led the revolution that brought it down in January 1959.",
+   "why": "Cuba became a socialist state near the United States.",
+   "hint": "Visit Rio de Janeiro",
+   "src": "p-837",
+   "find": [
+    {
+     "area": "favela"
+    }
+   ]
+  },
+  {
+   "id": "c27-che-guevara",
+   "name": "Che Guevara",
+   "type": "person",
+   "year": "1967",
+   "text": "Che Guevara, an Argentine revolutionary, helped Castro overthrow Batista. He died in 1967 while leading a guerrilla movement in Bolivia.",
+   "why": "He tried to spread the Cuban model.",
+   "hint": "Beat the chapter boss",
+   "src": "p-838",
+   "find": [
+    {
+     "boss": true
+    }
+   ]
+  },
+  {
+   "id": "c27-salvador-allende",
+   "name": "Salvador Allende",
+   "type": "person",
+   "year": "1973",
+   "text": "Salvador Allende, a socialist president of Chile, nationalized industries and banks. The military overthrew him in 1973.",
+   "why": "It showed how reform could end in a coup.",
+   "hint": "Beat the chapter boss",
+   "src": "p-842",
+   "find": [
+    {
+     "boss": true
+    }
+   ]
+  },
+  {
+   "id": "c27-augusto-pinochet",
+   "name": "Augusto Pinochet",
+   "type": "person",
+   "year": "1973",
+   "text": "General Augusto Pinochet took power in the 1973 coup against Allende and ruled Chile with harsh repression.",
+   "why": "It was a leading case of military rule.",
+   "hint": "Beat the chapter boss",
+   "src": "p-829",
+   "find": [
+    {
+     "boss": true
+    }
+   ]
+  }
+ ],
+ "secrets": []
+}

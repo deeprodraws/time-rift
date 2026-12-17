@@ -1,0 +1,139 @@
+{
+ "chapter": "ch13-atlantic-africa",
+ "number": 13,
+ "collection": "Keeper of the Crossing",
+ "codex": [
+  {
+   "id": "c13-nzinga-mvemba",
+   "name": "Nzinga Mvemba",
+   "type": "person",
+   "year": "1507 to 1543",
+   "text": "Nzinga Mvemba, king of Kongo, became a Christian. When his own subjects were enslaved, he tried to end the slave trade and limit the Portuguese.",
+   "why": "Even a friendly African king could only partly resist the trade.",
+   "hint": "Visit Kongo",
+   "src": "p-375",
+   "find": [
+    {
+     "area": "kongo"
+    }
+   ]
+  },
+  {
+   "id": "c13-benin",
+   "name": "Benin",
+   "type": "place",
+   "text": "The kingdom of Benin was at the height of its power when the Europeans arrived. They were impressed by the power of its ruler.",
+   "why": "Europeans met strong African states, not empty land.",
+   "hint": "Visit Benin City",
+   "src": "p-384",
+   "find": [
+    {
+     "area": "benin"
+    }
+   ]
+  },
+  {
+   "id": "c13-golden-stool",
+   "name": "Golden stool",
+   "type": "artifact",
+   "year": "about 1700",
+   "text": "Under Osei Tutu the title asantehene marked the supreme leader of the Asante. His golden stool became the symbol of a union of many Akan clans.",
+   "why": "Asante grew into a powerful state during the slave trade era.",
+   "hint": "Visit Kumasi",
+   "src": "p-383",
+   "find": [
+    {
+     "area": "kumasi"
+    }
+   ]
+  },
+  {
+   "id": "c13-el-mina",
+   "name": "El Mina",
+   "type": "place",
+   "year": "1481",
+   "text": "The Portuguese built a fort at El Mina on the Gold Coast, in what is now Ghana.",
+   "why": "Coastal forts became bases for trade, including the trade in people.",
+   "hint": "Visit El Mina",
+   "src": "p-374",
+   "find": [
+    {
+     "area": "elmina"
+    }
+   ]
+  },
+  {
+   "id": "c13-triangular-trade",
+   "name": "Triangular trade",
+   "type": "concept",
+   "text": "Enslaved people were carried to the Americas, sugar and tobacco went on to Europe, and European goods went to Africa to start the circuit again.",
+   "why": "It tied three continents to the trade in human beings.",
+   "hint": "Visit El Mina",
+   "src": "p-379",
+   "find": [
+    {
+     "area": "elmina"
+    }
+   ]
+  },
+  {
+   "id": "c13-palmares",
+   "name": "Palmares",
+   "type": "place",
+   "year": "1600s",
+   "text": "Palmares in Brazil was a huge kingdom of people who had escaped slavery, with perhaps 8,000 to 10,000 people. It resisted for a century until Zumbi was killed in 1694.",
+   "why": "Enslaved people fought back and built their own societies.",
+   "hint": "Visit Palmares",
+   "src": "p-395",
+   "find": [
+    {
+     "area": "palmares"
+    }
+   ]
+  },
+  {
+   "id": "c13-african-religions",
+   "name": "Candomble and vodun",
+   "type": "concept",
+   "text": "Brazilian candomble and Haitian vodun are versions of African religions that flourished in the Americas, despite attempts to suppress them.",
+   "why": "Africans carried their cultures with them and adapted them.",
+   "hint": "Visit Palmares",
+   "src": "p-395",
+   "find": [
+    {
+     "area": "palmares"
+    }
+   ]
+  },
+  {
+   "id": "c13-wilberforce",
+   "name": "William Wilberforce",
+   "type": "person",
+   "text": "Wilberforce was a British statesman who led the movement to abolish the slave trade, with support from religious reformers.",
+   "why": "Britain ended its part in the Atlantic slave trade in 1808.",
+   "hint": "Beat the chapter boss",
+   "src": "p-396",
+   "find": [
+    {
+     "boss": true
+    }
+   ]
+  },
+  {
+   "id": "c13-shaka",
+   "name": "Shaka",
+   "type": "person",
+   "year": "1818",
+   "text": "Shaka, a brilliant military leader, organized Zulu regiments by lineage and age, with iron discipline and a short stabbing spear.",
+   "why": "His conquests reshaped southern Africa.",
+   "hint": "Beat the chapter boss",
+   "src": "p-388",
+   "find": [
+    {
+     "boss": true
+    }
+   ]
+  }
+ ],
+ "secrets": []
+}

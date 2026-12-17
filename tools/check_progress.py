@@ -31,27 +31,27 @@ def style(where, s, errs, limit=None):
 
 def check(cid):
     errs = []
-    data = json.load(open(P('data', 'progress', 'chapters', cid + '.json')))
-    index = json.load(open(P('data', 'chapters', 'index.json')))['chapters']
+    data = json.load(open(P('data', 'progress', 'chapters', cid + '.json'), encoding='utf-8'))
+    index = json.load(open(P('data', 'chapters', 'index.json'), encoding='utf-8'))['chapters']
     meta = next((m for m in index if m['id'] == cid), None)
     if not meta: return [f'{cid} is not in data/chapters/index.json']
-    ch = json.load(open(P('data', 'chapters', meta['file'])))
+    ch = json.load(open(P('data', 'chapters', meta['file']), encoding='utf-8'))
     world = ch.get('world') or {}
     areas = world.get('areas') or {}
     terms = {v['term'] for v in ch.get('vocab', [])}
     scrolls = [s for a in areas.values() for s in a.get('scrolls', [])]
     # Flags: any word that appears in the chapter JSON or its code folder.
-    blob = open(P('data', 'chapters', meta['file'])).read()
+    blob = open(P('data', 'chapters', meta['file']), encoding='utf-8').read()
     mod = (world.get('module') or world.get('mod') or '')
     if mod:
         d = os.path.dirname(P('src', mod))
         for f in os.listdir(d):
-            if f.endswith('.js'): blob += open(os.path.join(d, f)).read()
+            if f.endswith('.js'): blob += open(os.path.join(d, f), encoding='utf-8').read()
     learn_keys = set()
     num = data.get('number')
     lf = P('src', 'minigames', 'learn', f'ch{num}.js')
     if os.path.exists(lf):
-        learn_keys = set(re.findall(r'^  ([A-Za-z_]\w*): \{', open(lf).read(), re.M))
+        learn_keys = set(re.findall(r'^  ([A-Za-z_]\w*): \{', open(lf, encoding='utf-8').read(), re.M))
 
     codex = data.get('codex', [])
     secrets = data.get('secrets', [])
