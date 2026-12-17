@@ -240,7 +240,7 @@ const CAUSES = [
 ];
 
 const crowd = {
-  goal: 'Gather 30 marchers, then storm the Bastille',
+  goal: 'Gather 24 marchers, then storm the Bastille',
   learn: [
     'Many groups with different grievances made the French Revolution',
     'Ideas, social change, weak government and a slump came together',
@@ -257,7 +257,7 @@ const crowd = {
     E.add(S.add.image(gx, gy - 2, prison(S)));
     E.t(gx, gy + 24, 'Bastille', 11, GOLD, { ox: 0.5 }).setStroke('#120a18', 3);
 
-    let x = 66, y = 196, size = 6, time = 70, cause = 0, spawn = 0, grace = 0, target = null;
+    let x = 66, y = 196, size = 12, time = 120, cause = 0, spawn = 0, grace = 0, target = null;
     const trail = [], followers = [], colors = [0xc84a3a, 0x4a6aa8, 0xd8c8a0, 0x6a8a5a];
     const leader = E.add(S.add.container(x, y));
     leader.add([S.add.ellipse(0, 5, 12, 5, 0x120a18, 0.45), S.add.rectangle(0, 0, 6, 8, 0x2f4a7a).setStrokeStyle(1, 0x120a18),
@@ -290,7 +290,7 @@ const crowd = {
         S.add.circle(0, -7, 3, 0xe8c8a0), S.add.triangle(0, -11, 0, 5, 6, 0, 12, 5, 0x22202e), S.add.rectangle(6, -3, 1, 16, 0x8a8a98)]);
       guards.push({ c, vx, vy });
     };
-    addGuard(180, 146, 46, 0); addGuard(260, 96, 0, 42);
+    addGuard(180, 146, 34, 0); addGuard(260, 96, 0, 30);
     let wave = 0;
 
     S.input.on('pointerdown', onDown);
@@ -309,7 +309,7 @@ const crowd = {
       else if (target) { dx = target.x - x; dy = target.y - y; if (Math.hypot(dx, dy) < 3) { target = null; dx = dy = 0; } }
       const d = Math.hypot(dx, dy);
       if (d) {
-        const sp = 72 * dt, nx = x + dx / d * sp, ny = y + dy / d * sp;
+        const sp = 84 * dt, nx = x + dx / d * sp, ny = y + dy / d * sp;
         if (!hits(nx, y)) x = nx;
         if (!hits(x, ny)) y = ny;
         trail.unshift([x, y]);
@@ -320,21 +320,21 @@ const crowd = {
         const p = trail[Math.min(trail.length - 1, (i + 1) * 4)] || [x, y];
         f.setPosition(p[0] + ((i % 3) - 1) * 3, p[1] + ((i % 2) * 4 - 2));
       });
-      const w = Math.floor((70 - time) / 16);
+      const w = Math.floor((120 - time) / 30);
       if (w > wave) {
         wave = w;
-        if (w === 1) addGuard(90, 148, 56, 0);
-        if (w === 2) addGuard(344, 100, 0, 58);
-        if (w === 3) addGuard(300, 196, 70, 0);
+        if (w === 1) addGuard(90, 148, 36, 0);
+        if (w === 2) addGuard(344, 100, 0, 36);
+        if (w === 3) addGuard(300, 196, 40, 0);
         E.say('More royal troops enter the streets!', BAD);
       }
       for (const q of guards) {
         const nx = q.c.x + q.vx * dt, ny = q.c.y + q.vy * dt;
         if (hits(nx, ny)) { q.vx = -q.vx; q.vy = -q.vy; } else q.c.setPosition(nx, ny);
         // a guard breaks up whoever he touches: the leader or the tail
-        if (grace <= 0 && [leader, ...followers].some(f => Math.hypot(f.x - q.c.x, f.y - q.c.y) < 9)) {
-          grace = 1.4;
-          const lost = Math.min(size, 4);
+        if (grace <= 0 && [leader, ...followers].some(f => Math.hypot(f.x - q.c.x, f.y - q.c.y) < 8)) {
+          grace = 2.2;
+          const lost = Math.min(size, 3);
           size -= lost; grow(); sfx.play('bad'); S.cameras.main.shake(160, 0.006);
           E.pop(q.c.x, q.c.y - 10, `-${lost}`, BAD);
           E.say('The guards scatter part of your crowd!', BAD);
@@ -343,22 +343,22 @@ const crowd = {
       }
       if (token && Math.hypot(token.x - x, token.y - y) < 12) {
         const [name, why] = CAUSES[cause % CAUSES.length];
-        cause++; size += 4; grow(); sfx.play('pickup');
-        burst(S, x, y, 0xffd75e, 10, 24); E.pop(x, y - 12, '+4 ' + name);
+        cause++; size += 5; grow(); sfx.play('pickup');
+        burst(S, x, y, 0xffd75e, 10, 24); E.pop(x, y - 12, '+5 ' + name);
         E.say(why, GOOD);
         nextToken();
       }
       if (Math.hypot(x - gx, y - gy - 6) < 24) {
-        if (size >= 30) { off(); E.win('July 14, 1789. The crowd storms the Bastille, a political prison that became the symbol of the revolution.'); return; }
-        if (spawn <= 0) { spawn = 2; E.say(`Only ${size} of you. You need 30 to break in.`, BAD); }
+        if (size >= 24) { off(); E.win('July 14, 1789. The crowd storms the Bastille, a political prison that became the symbol of the revolution.'); return; }
+        if (spawn <= 0) { spawn = 2; E.say(`Only ${size} of you. You need 24 to break in.`, BAD); }
       }
       spawn -= dt;
-      bar.setText(`Marchers ${size}/30      Time ${Math.ceil(time)}`);
+      bar.setText(`Marchers ${size}/24      Time ${Math.ceil(time)}`);
       if (time <= 0) { off(); E.lose('Night fell before the crowd was big enough. Gather the causes faster.'); }
     };
     E.peek = () => ({ x, y, size, time, token: token && { x: token.x, y: token.y } });
     // the test robot jumps to what it needs next
-    E.act = () => { const t = size >= 30 ? { x: gx, y: gy + 16 } : token; x = t.x; y = t.y; grace = 1; };
+    E.act = () => { const t = size >= 24 ? { x: gx, y: gy + 16 } : token; x = t.x; y = t.y; grace = 1; };
   },
 };
 
