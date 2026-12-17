@@ -14,7 +14,7 @@ Chapter 30: new house fronts, cathedral, restaurant, bank, fountain, stalls, tan
 
 ## Jobs left
 1. DONE, see above.
-2. Burger game: new `src/chapters/ch30/kitchen.js`. Several patties with progress bars and a green flip zone, order tickets, faster rushes, co-op kept. `coop30.js` and its test change with it.
+2. DONE (branch `burger`, 2026-12-16): the burger game is `src/chapters/ch30/kitchen.js` (4-spot grill, progress bars with a green flip zone, order tickets, 3 rush speeds, painted patties). `node tools/test_coop30.mjs` passes; played in a browser solo, no errors. NOT tried with two real players in a room, and nobody has played it by hand. Merged 2026-12-17.
 3. Tank game: DONE (Dec 16) on branch `tanks`, not on later-fixes yet. New `ch30/square.js`, `ch30/games.js` imports it. Played in a browser: win, lose, click. D has not played it.
 4. Plaques and rooms: DONE (Dec 16) on branch `plaques`, not merged. 300 signs and 138 rooms, chapters 23 to 30, checked against the textbook. In the real game every room was entered and every sign read, with no errors. Rerun with `tools/shots/walkdoors.mjs <chapter id> [pic]` (set `PORT` and `SHOTS`), one chapter at a time.
    - Where a person stands at a door, the "go in" hint is hidden but the door works (for example Company Office, The Bank, The Firehouse, Inside the Cathedral).
