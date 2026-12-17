@@ -217,7 +217,7 @@ function freq(tok) {
   return m ? 440 * Math.pow(2, (SEMI[m[1]] + (m[2] - 4) * 12 - 9) / 12) : 0;
 }
 
-const VOLUME = 0.6;
+const VOLUME = 0.22;
 let ctx = null, master = null, noise = null, timer = null;
 let asked = null, watcher = null;   // the name the game asked for; `wanted` is what that means here
 let wanted = null, cur = null, step = 0, nextT = 0, rate = 1, muted = true;   // silent until the player picks sound on (see sfx.js)
@@ -302,7 +302,7 @@ const ADVENTURE = 'assets/music/sands-of-home.mp3', BOSS = 'assets/music/boss-bl
 // Cutscenes and menus get the big theme; walking around gets a calmer one
 // written for the chapter's region; the fight has its own.
 const FILES = { story: ADVENTURE, caravan: ADVENTURE, world: ADVENTURE, bazaar: 'assets/music/bazaar-stroll.mp3', battle: BOSS };
-const FILE_VOLUME = 0.4;
+const FILE_VOLUME = 0.13;
 let tape = null, tapeName = null;
 
 function fade(a, to, ms, then) {

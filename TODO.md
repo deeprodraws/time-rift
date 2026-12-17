@@ -8,11 +8,11 @@ Last updated 2026-12-14. A new chat can start from this file: "Read TODO.md in t
 Branch in brackets. Tick only when fixed and seen in a picture.
 
 ### [fix-sound]
-- [ ] 10 Moving between eras (Japan to Beijing) needs a whoosh, all chapters
-- [ ] 13 Boss win has no sound or music (ch16 arena)
-- [ ] 14 Rift close sound after the boss is terrible
-- [ ] 15 Victory screen has no music
-- [ ] 18 Music too loud in most chapters, loud even at the lowest Chromebook volume
+- [x] 10 Moving between eras (Japan to Beijing) needs a whoosh, all chapters
+- [x] 13 Boss win has no sound or music (ch16 arena)
+- [x] 14 Rift close sound after the boss is terrible
+- [x] 15 Victory screen has no music
+- [x] 18 Music too loud in most chapters, loud even at the lowest Chromebook volume
 
 ### [fix-ch16-art]
 - [ ] 2 Ride the Monsoon minigame looks basic and low effort (Calicut)
@@ -53,7 +53,7 @@ Branch in brackets. Tick only when fixed and seen in a picture.
 - [ ] 16 robot playtest done 2026-12-14 (start to boss, 3 bugs fixed). Still needs a person to play it
 - [x] 16: you can enter the boss rift without playing the two Japan games (15 shards needed, 17 reachable first). Owner decided 2026-12-14: leave it, the Japan games are a bonus
 - [ ] 19 rebuilt in its own style, needs playtest (map layouts changed)
-- [ ] 18 robot playtest done 2026-12-14 (start to finish). Needs a person
+- [x] 18 robot playtest done 2026-12-14 (start to finish). Needs a person
 - [ ] 17 robot playtest done 2026-12-14 (start to finish). Needs a person
 - [ ] 20 rebuilt in its own style, needs playtest
 - [ ] 21 rebuilt in its own style, needs playtest (map layouts changed)

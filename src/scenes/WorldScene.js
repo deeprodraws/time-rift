@@ -185,7 +185,7 @@ export default class WorldScene extends Phaser.Scene {
       burst(this, this.sx(this.px), this.sy(this.py - 10), 0x7df0ff, 12, 30);
       floatText(this, this.sx(this.px), this.sy(this.py - 22), `Time shard +${won}`, '#7df0ff');
     }
-    if (act.fx) { this.cameras.main.shake(900, 0.008); this.cameras.main.flash(300, 255, 236, 190); sfx.play(RIPPLES.includes(act.mod) ? 'rift' : 'phase'); }
+    if (act.fx) { this.cameras.main.shake(900, 0.008); this.cameras.main.flash(300, 255, 236, 190); sfx.play(RIPPLES.includes(act.mod) ? 'eraWhoosh' : 'phase'); }
     if (act.charge) s.charge = Math.min(COMBO_CAP, s.charge + act.charge);
     if (act.mod && this.mod) this.mod.action(act.mod, act);
     if (act.mod && this.code && this.code.act) this.code.act(this, act.mod);
@@ -453,7 +453,7 @@ export default class WorldScene extends Phaser.Scene {
       return;
     }
     this.leaving = true;
-    sfx.play(def.rift || TIME_JUMP.test(def.travel || '') ? 'rift' : def.as ? 'door' : 'exit');
+    sfx.play(def.rift || TIME_JUMP.test(def.travel || '') ? 'eraWhoosh' : def.as ? 'door' : 'exit');
     const cam = this.cameras.main;
     cam.fadeOut(350, 0, 0, 0);
     if (def.scene) {   // out of the overworld, to another scene of this chapter (a sea to sail)
