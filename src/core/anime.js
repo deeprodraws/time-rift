@@ -136,6 +136,9 @@ export function outline(c, w, h, col = '#24122a') {
 
 const BEAT = 1000 / 12;
 
+// A live layer whose painter returns this is not sent to the screen again that beat.
+export const SKIP = Symbol('skip');
+
 export function stageFor(scene, layer) {
   const lives = [], made = [];
   const A = {
@@ -156,7 +159,7 @@ export function stageFor(scene, layer) {
       const key = 'anim_live' + lives.length;
       if (scene.textures.exists(key)) scene.textures.remove(key);
       const t = scene.textures.createCanvas(key, W, H), c = t.getContext();
-      const draw = f => { c.clearRect(0, 0, W, H); paint(c, f); t.refresh(); };
+      const draw = f => { c.clearRect(0, 0, W, H); if (paint(c, f) !== SKIP) t.refresh(); };
       draw(0);
       lives.push(draw);
       made.push(key);

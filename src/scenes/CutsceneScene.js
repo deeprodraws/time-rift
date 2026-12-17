@@ -129,7 +129,7 @@ export default class CutsceneScene extends Phaser.Scene {
     this.talker = painter ? this.caption : this.dialog;
     if (painter) {
       const stage = stageFor(this, this.stage);
-      this.anim = { stage, shot: painter(stage), since: this.time.now };
+      this.anim = { stage, shot: painter(stage), since: null };
       this.animate();
     } else {
       paintBackdrop(this, this.stage, shot.bg);
@@ -165,7 +165,8 @@ export default class CutsceneScene extends Phaser.Scene {
     if (cut === 'fade') this.cameras.main.fadeIn(350, 0, 0, 0);
     if (cut === 'flash') this.cameras.main.flash(500, 220, 200, 255);
     if (cut === 'wipe') {
-      this.wipe = this.add.rectangle(0, TOP, W, BOTTOM - TOP, 0x000000).setOrigin(0).setDepth(160);
+      // a painted shot has no black bars, so its wipe covers the whole screen
+      this.wipe = this.add.rectangle(0, painter ? 0 : TOP, W, painter ? H : BOTTOM - TOP, 0x000000).setOrigin(0).setDepth(160);
       this.tweens.add({ targets: this.wipe, x: W, duration: 420, ease: 'Quad.easeInOut' });
     }
     if (shot.fx === 'shake') this.shake(5, 900);
@@ -477,7 +478,7 @@ export default class CutsceneScene extends Phaser.Scene {
   animate() {
     const a = this.anim;
     if (!a) return;
-    const t = this.time.now - a.since;
+    const t = a.since == null ? 0 : this.time.now - a.since;
     a.stage.beat(t);
     a.shot.tick(t, { talking: this.caption.active && this.caption.shown < (this.caption.full || '').length, line: this.lineNo, speaker: this.lineWho });
   }
@@ -485,6 +486,8 @@ export default class CutsceneScene extends Phaser.Scene {
   update(time, delta) {
     this.dialog.update(delta);
     this.caption.update(delta);
+    // The clock is stale while a scene is being created, so a shot counts from its first frame.
+    if (this.anim && this.anim.since == null) this.anim.since = this.time.now;
     this.animate();
     this.applyCam();
     // rim lights follow their actors through walks, hops, falls and fades
