@@ -116,6 +116,10 @@ class IslandScene extends Phaser.Scene {
       const b = portalBox(p);
       this.portals.push({ id, img: null, cx: b.cx, base: b.base, mid: b.base - (p.circle ? 6 : 16), p, armed: true, meta: null });
     }
+    // The way back: you arrive on whichever side of its circle the rest of the
+    // island is, so the circle is behind you and not across your path.
+    const gate = this.portals.find(pt => pt.p.home), rest = this.portals.filter(pt => pt !== gate);
+    if (gate) gate.up = rest.reduce((sum, pt) => sum + pt.base, 0) / rest.length < gate.base;
     this.top = this.add.container(0, 0).setDepth(50).setScale(this.Z);
     if (!map) this.top.add(this.add.image(0, 0, T + '_top').setOrigin(0));
 
@@ -181,7 +185,8 @@ class IslandScene extends Phaser.Scene {
     const down = this.data0.from === 'tavern' && this.signs.find(s => s.door === 'Tavern');
     const at = this.data0.at || (down ? { x: down.x, y: down.y - 24 } : back?.p.gate?.out) || null;
     this.px = at ? at.x : start ? start.cx : this.def.spawn.x;
-    this.py = at ? at.y : start ? start.base + 22 : this.def.spawn.y;
+    // Feet far enough from the home circle that no part of you stands on it.
+    this.py = at ? at.y : !start ? this.def.spawn.y : start.base + (!start.p.home ? 22 : start.up ? -28 : 38);
     this.portals.forEach(pt => { pt.armed = pt !== start; });
     this.walkT = 0;
     this.faceUp = false;
@@ -311,7 +316,7 @@ class IslandScene extends Phaser.Scene {
     [this.layer, this.top, this.night, this.fx].forEach(c => c.setPosition(x, y));
     const far = (o, f, pad) => o.setPosition(-Math.round((this.camX * f + pad) * this.Z), -Math.round((this.camY * f + pad) * this.Z));
     if (this.skyFar) { far(this.skyFar, 0.2, SKY_PAD); far(this.skyMid, 0.5, SKY_PAD); far(this.fogs, 0.8, 0); }
-    this.labels.forEach(({ pt, root }) => root.setPosition(Math.round(pt.cx * this.Z) + x, Math.round((pt.p.circle ? pt.base - 30 : pt.p.y - (pt.p.gate ? 7 : 3)) * this.Z) + y));
+    this.labels.forEach(({ pt, root }) => root.setPosition(Math.round(pt.cx * this.Z) + x, Math.round((pt.p.circle ? pt.base + (pt.up ? 26 : -30) : pt.p.y - (pt.p.gate ? 7 : 3)) * this.Z) + y));
   }
 
   busy() { return this.dialog.active || this.dialog.justClosed || !!this.overlay || this.leaving; }
