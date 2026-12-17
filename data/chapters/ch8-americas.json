@@ -368,7 +368,7 @@
  "cutscenes": {
   "intro": [
    {
-    "bg": "lake",
+    "anim": "ch8/lake", "bg": "lake",
     "time": "dawn",
     "title": "About 1325",
     "sub": "Lake Texcoco",
@@ -427,7 +427,7 @@
     ]
    },
    {
-    "bg": "aztec",
+    "anim": "ch8/city", "bg": "aztec",
     "time": "dusk",
     "title": "About 1510",
     "sub": "Tenochtitlan",
@@ -503,7 +503,7 @@
     ]
    },
    {
-    "bg": "rift",
+    "anim": "ch8/quay", "bg": "rift",
     "cut": "fade",
     "cam": {
      "from": [
@@ -567,7 +567,7 @@
   ],
   "outro": [
    {
-    "bg": "aztec",
+    "anim": "ch8/still", "bg": "aztec",
     "time": "dusk",
     "title": "The stone is still",
     "sub": "Tenochtitlan",
@@ -622,7 +622,7 @@
     ]
    },
    {
-    "bg": "ocean",
+    "anim": "ch8/isolation", "bg": "ocean",
     "time": "dusk",
     "title": "1492",
     "sub": "The end of isolation",
@@ -658,7 +658,7 @@
     ]
    },
    {
-    "bg": "rift",
+    "anim": "ch8/closed8", "bg": "rift",
     "time": "night",
     "weather": "stars",
     "cam": {

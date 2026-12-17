@@ -20,7 +20,7 @@ const FAIR = tones('#e8b48c', '#b87864', '#ffd8b0'), RUDDY = tones('#d89c74', '#
 // ---------------------------------------------------------------- tools for this chapter
 
 // A person on their feet as pictures: four steps of a walk or a sway. Returns move(x, y, step).
-function walker(A, key, size, o, k = 1.3) {
+export function walker(A, key, size, o, k = 1.3) {
   const h = Math.round(size * k);
   const w = Math.ceil(120 * h / 105) + 8, hh = Math.ceil(h * 1.45) + 8;
   const pic = fr => A.bake(`c6_${key}_${fr}`, w, hh, c => person(c, w / 2, hh - 4, h, { ...o, ph: fr / 4 * TAU }));
@@ -77,7 +77,7 @@ const pole = (c, x, y, len) => { stroke(c, '#3c2430', [[x, y], [x, y - len]], 2,
 // ---------------------------------------------------------------- close ups
 
 // Head and shoulders. o: skin tones, robe, cloak, hair, beard, and what is on the head.
-const facePaint = o => (c, blink, sway) => {
+export const facePaint = o => (c, blink, sway) => {
   const t = o.t, S = (p, l) => sheet(c, p, l), robe = o.robe;
   if (o.veil) S(g => { poly(g, dk(o.veil, 0.35), curve([[56, 44], [44, 80], [34 - sway, 130], [30 - sway, 176], [70, 170], [132, 150], [136, 70], [118, 34], [80, 30]], true)); });
   S(g => {
