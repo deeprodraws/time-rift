@@ -14,7 +14,12 @@ Chapter 30: new house fronts, cathedral, restaurant, bank, fountain, stalls, tan
 1. DONE, see above.
 2. Burger game: new `src/chapters/ch30/kitchen.js`. Several patties with progress bars and a green flip zone, order tickets, faster rushes, co-op kept. `coop30.js` and its test change with it.
 3. Tank game: DONE (Dec 16) on branch `tanks`, not on later-fixes yet. New `ch30/square.js`, `ch30/games.js` imports it. Played in a browser: win, lose, click. D has not played it.
-4. Plaques and rooms. Files for ch23 to 27 exist in `data/plaques` and `data/interiors`. The helper was cut off, so they are UNREVIEWED: check facts against the textbook and that each spot is walkable. Still needed: ch28, 29, 30. Chapter 27 may be half done. Chapter 30 door tiles are in `DOORS` in `ch30/buildings.js`.
+4. Plaques and rooms: WRITTEN (Dec 16) on branch `plaques`, not merged. 300 signs and 138 rooms, chapters 23 to 30, checked against the textbook. `tools/check_interiors.py` and `tools/mapshot.js` find no problems. Real game test: `tools/shots/walkdoors.mjs <chapter id> [pic]` (set `PORT` and `SHOTS`), one chapter at a time.
+   - Passed: ch25, 27, 28 (all rooms and signs). ch23: all but The Palace Hall in Russia. The test starts the hero inside a wall there, so walk in from the side by hand to check.
+   - ch24, 29, 30: every sign read. Not entered, the hero stopped 1 or 2 pixels short because the test let go of the key too soon (now fixed, NOT rerun): Front Room Shop, Radar Hut, Inside the Red Fort, Locked Side Room, House on Stilts, Village School, Rights Office, Corner Shop, Deli.
+   - ch26: never tested in the real game (the page loaded too slowly).
+   - Known: where a person stands at a door, the "go in" hint is hidden but the door works (for example Company Office, The Bank, The Firehouse, Inside the Cathedral). In ch26 and the ch27 favela some door mats are hidden behind scenery. Stalingrad, Pacific and the ch25 halls have no rooms.
+   - Eight rooms were changed to layouts without spear racks after most pictures were taken.
 5. Cutscene smoke. `src/cutscenes/smoke.js` plus edits in the cutscene files. Helper was cut off, UNREVIEWED and maybe half done. Look at every scene with smoke.
 6. Redraw weak buildings and scenery in chapters 23 to 29, one chapter per chat.
 7. Graphify repo steps: the graphify branch is now merged in origin/all-chapters. Pull it in, then `graphify claude install`, `graphify extract . --code-only`, `graphify cluster-only . --no-label`. Tell D the result.

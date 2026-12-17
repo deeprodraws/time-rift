@@ -20,11 +20,11 @@ export async function key(k, hold = 60) { const [code, vk] = KC[k] || [/\d/.test
 export async function click(x, y) { await cmd('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y }); await cmd('Input.dispatchMouseEvent', { type: 'mousePressed', x, y, button: 'left', clickCount: 1 }); await sleep(50); await cmd('Input.dispatchMouseEvent', { type: 'mouseReleased', x, y, button: 'left', clickCount: 1 }); }
 // into a chapter's overworld, past the cutscene and first words. window.s = the scene
 export async function chapter(cid, area) {
-  await open('http://127.0.0.1:8099/');
+  await open(`http://127.0.0.1:${process.env.PORT || 8099}/`);
   for (let i = 0; i < 100 && !(await ev(`return !!document.getElementById('sound-off')`)); i++) await sleep(150);
   // the button is in the page before main.js listens to it: click until the screen closes
   for (let i = 0; i < 100 && !(await ev(`const b=document.getElementById('sound-off');b.click();return document.getElementById('sound-gate').classList.contains('hidden')`)); i++) await sleep(150);
-  for (let i = 0; i < 100 && !(await ev(`return !!(window.timeRift&&timeRift.scene.isActive('Menu'))`)); i++) await sleep(200);
+  for (let i = 0; i < 400 && !(await ev(`return !!(window.timeRift&&timeRift.scene.isActive('Menu'))`)); i++) await sleep(200);
   await sleep(400);
   await ev(`const g=timeRift,m=g.scene.getScene('Menu'),meta=g.cache.json.get('chapterIndex').chapters.find(c=>c.id==='${cid}');m.story=true;m.begin(meta,'mage');`);
   for (let i = 0; i < 100; i++) { const a = await ev(`const g=timeRift,c=g.scene.getScene('Cutscene');if(g.scene.isActive('Cutscene')&&c.next){c.scene.start(c.next.key,c.next.data);}const w=g.scene.getScenes(true).find(q=>q.state&&q.layer&&q.dialog);if(w){window.s=w;return true}return false`); if (a) break; await sleep(250); }
