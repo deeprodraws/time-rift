@@ -366,25 +366,17 @@ const crowd = {
 
 // ---------------------------------------------------------------- 2. the factory floor
 
-const FLOOR_NEWS = [
-  [3, 'Steam power groups many workers near the engine, in one factory.'],
-  [15, 'Machines cost a lot, so early owners pushed the pace and paid little.'],
-  [28, 'Orders from abroad! By the 1800s Britain exported three quarters of its textiles.'],
-  [41, 'Many hands here are children. By the 1830s people want legal limits.'],
-  [54, 'Craftsmen fear for their futures. Some join Luddite attacks on machines.'],
-  [66, 'Chartists ask for the vote, hoping government will regulate new machines.'],
-];
-
 const factory = {
   goal: 'Weave 100 bolts in 75 seconds. No strike!',
   learn: [
     'Steam engines pulled workers together into factories',
     'A faster pace made more cloth, but wore down workers, many of them children',
     'Strain led to protest, from Luddism to the Chartists',
+    'Orders from abroad grew: by the 1800s Britain exported three quarters of its textiles',
   ],
   run(E) {
     const S = E.S;
-    let cloth = 0, time = 75, coal = 80, anger = 10, speed = 2, rest = 0, news = 0, warned = 0;
+    let cloth = 0, time = 75, coal = 80, anger = 10, speed = 2, rest = 0, warned = 0;
     const RATE = [0, 0.3, 0.44, 0.62], JAM = [0, 0.025, 0.065, 0.13], MOOD = [0, -1.6, 1.3, 3.8], BURN = [0, 2.6, 4, 6.2];
 
     const looms = [0, 1, 2, 3].map(i => {
@@ -445,10 +437,6 @@ const factory = {
     const b4 = button(S, L + 258, 190, 76, 18, 'R  Rest', pause, { size: 11 });
     [b1, b2, b3, b4].forEach(b => E.add(b));
     const pace = E.t(R, 193, '', 11, INK, { ox: 1 }).setStroke('#120a18', 3);
-    // the history notes get their own line at the bottom that stays put,
-    // so they can be read while the pace and coal messages keep changing above it
-    E.add(S.add.rectangle(MID, 238, 400, 26, 0x120a18, 0.85).setStrokeStyle(1, 0x6a5a8a));
-    const hist = E.t(MID, 238, 'History note: the first one is coming up.', 11, INK, { ox: 0.5, oy: 0.5, wrap: 390, align: 'center' });
     E.say('Keys 1-4 or click a jammed loom. Feed the coal. Watch their tempers.', DIM);
 
     let beat = 0;
@@ -488,7 +476,6 @@ const factory = {
           sfx.play('rumble');
         }
       }
-      if (news < FLOOR_NEWS.length && elapsed >= FLOOR_NEWS[news][0]) hist.setText(FLOOR_NEWS[news++][1]);
       if (anger > 75 && !warned) { warned = 1; E.say('The hands are muttering about a strike. Rest or slow down!', BAD); }
       if (anger < 60) warned = 0;
       coalBar.scaleX = coal / 100; angerBar.scaleX = anger / 100;
