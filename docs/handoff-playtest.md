@@ -70,3 +70,12 @@ Done: all 24 shots. Ch5 (7), ch6 (6), ch7 (5), ch8 (6). Every shot played in the
 - Ch6 and ch8 are new. Story facts follow Stearns chapters 6 and 8.
 - General knowledge, NOT from the book: costumes, hats, armour and flag designs; the domed skyline and walls of Constantinople; Russian log houses and wooden church; the printing workshop layout; the coffin; shapes of the Aztec temple, calendar stone, canoes and ships; the Andes way station. The draft ch5 and ch7 sets were not rechecked against the book.
 - Merge owner: merge after `smoke` and `scenery`. If `src/cutscenes/index.js` clashes, keep every import.
+# Painted cutscenes, chapters 9, 10 and 11 (branch cutscenes-9-11, from scenery)
+
+DONE 2026-12-16, pushed, not merged. All 16 shots are painted and each chapter's intro and outro were played in the real game in headless Chrome with no errors. D has not approved them. Not tried on a Chromebook.
+
+- Shots: ch9 compass, steppe, genoa, walls, gama, home. ch10 quay, potosi, galleons, home. ch11 cotton, wittenberg, war, westphalia, reason, home.
+- Files: new `src/cutscenes/ch9.js`, `ch9sea.js` (ships, towns, the close-up `bust`, `dropIn` heroes), `ch10.js`, `ch11.js`. Shared file: `src/cutscenes/index.js` (imports and entries for ch9, ch10, ch11). Data: the three chapter files got `anim` on each shot and lost the flat shots' `cam` moves. Dialogue unchanged.
+- Facts from Stearns ch9 to 11: compass, decline of the land routes, Genoa, 1453, Vasco da Gama, Potosi and the mita, silver to China, Indian cotton, Luther 1517, the war and 1648, Newton, Diderot, coffeehouses.
+- NOT from the book (general knowledge): the needle floating in a bowl, how the ships look, the Genoa lighthouse, the Constantinople walls, great church and cannon, red crosses on the sails, the flat mountain at the Cape, the Lisbon castle and flag, llamas and silver bars, blue and white jars, the buildings in India, Wittenberg and the West, soldiers' kit, the hall, the prism. All faces are invented.
+- Merge after `smoke` and `scenery`.
