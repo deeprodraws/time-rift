@@ -39,7 +39,7 @@ const EMOTES = [
 const EMOTE_MS = { ...Object.fromEntries(EMOTES.map(e => [e.id, e.ms])), sip: 1900 };
 // How a sitting body is cut off and where it sits: crop rows off the bottom,
 // and lift: how far above the seat point the hips are.
-const SIT = { stool: { crop: 9, lift: 4 }, bench: { crop: 9, lift: 3 }, chair: { crop: 9, lift: 4 }, floor: { crop: 11, lift: 0 } };
+const SIT = { stool: { crop: 9, lift: 4 }, bench: { crop: 9, lift: 3 }, chair: { crop: 9, lift: 4 }, floor: { crop: 8, lift: 0 } };
 // Skin, for the hand that waves and holds a drink: the four hero tones, and
 // what each person in the room is painted with.
 const SKIN = ['#faba95', '#e3a574', '#b5764c', '#865036'];
@@ -82,6 +82,27 @@ function paintSitLegs(scene) {
   const line = '#1b1226', cloth = '#4a3a5a', light = '#6a5880', boot = '#5a3a22';
   paint('tav_sit_front', [3, 9].flatMap(x => [[line, x - 1, 0, 6, 9], [cloth, x, 0, 4, 6], [light, x, 1, 4, 2], [boot, x, 6, 4, 2]]));
   paint('tav_sit_side', [[line, 2, 0, 12, 5], [cloth, 3, 1, 10, 3], [light, 3, 1, 10, 1], [line, 9, 3, 6, 6], [cloth, 10, 4, 3, 2], [boot, 10, 6, 4, 2]]);
+}
+
+// Sitting on the floor: folded legs under the body, in the colour of the clothes
+// just above where the standing picture was cut.
+function floorLap(scene, key, frame, crop) {
+  const f = scene.textures.getFrame(key, frame);
+  let cloth = '#4a3a5a';
+  for (const dx of [0, -2, 2, -4, 4]) {
+    const c = scene.textures.getPixel(Math.floor(f.width / 2) + dx, f.height - crop - 2, key, frame);
+    if (c && c.alpha > 200 && c.r + c.g + c.b > 120) { cloth = `rgb(${c.r},${c.g},${c.b})`; break; }
+  }
+  const name = 'tav_lap' + cloth;
+  if (scene.textures.exists(name)) return name;
+  const tex = scene.textures.createCanvas(name, 20, 8), g = tex.getContext();
+  const P = (col, x, y, w, h) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
+  P('#1b1226', 3, 0, 14, 8); P('#1b1226', 0, 2, 20, 5);
+  P(cloth, 4, 0, 12, 7); P(cloth, 1, 3, 18, 3);
+  P('rgba(255,255,255,0.18)', 1, 3, 6, 1); P('rgba(255,255,255,0.18)', 13, 3, 6, 1);
+  P('rgba(0,0,0,0.3)', 4, 5, 12, 1); P('#5a3a22', 6, 6, 4, 1); P('#5a3a22', 10, 6, 4, 1);
+  tex.refresh();
+  return name;
 }
 
 let art = null;   // painted once per page load
@@ -170,6 +191,10 @@ class Avatar {
     if (bent) {
       this.legs.setTexture(side ? 'tav_sit_side' : 'tav_sit_front').setFlipX(dir === 4)
         .setPosition(Math.round(this.x) + (dir === 0 ? 3 : dir === 4 ? -3 : 0), y - HERO_CROP - 2);
+      this.legs.sortY = front + 0.5;
+    } else if (seat && seat.kind === 'floor') {
+      this.legs.setVisible(true).setFlipX(false).setTexture(floorLap(s, this.img.texture.key, this.img.frame.name, HERO_CROP))
+        .setPosition(Math.round(this.x), y - HERO_CROP - 3);
       this.legs.sortY = front + 0.5;
     }
     this.sh.setPosition(Math.round(this.x), Math.round(this.y) - 1).setVisible(!seat);
@@ -364,6 +389,11 @@ export default class TavernScene extends Phaser.Scene {
       const c = SIT[n.seat.kind] || SIT.stool;
       n.img.setCrop(0, 0, n.img.frame.width, n.img.frame.height - c.crop);
       n.img.y = n.seat.y - c.lift + c.crop;
+      if (n.seat.kind === 'floor') {
+        const lap = this.add.image(def.x, n.seat.y - 3, floorLap(this, n.img.texture.key, n.img.frame.name, c.crop)).setOrigin(0.5, 0);
+        lap.sortY = n.img.y + 0.5;
+        this.layer.add(lap);
+      }
     }
     if (def.pose === 'stand' || def.pose === 'sitBack') n.sh = def.bar ? null : this.shadow(def.x, def.y);
     if (def.prop) {
