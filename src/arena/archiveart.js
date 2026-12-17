@@ -18,7 +18,7 @@ function seeded(n) {
 }
 
 // A canvas texture with small drawing helpers. Returns false if it exists.
-function canvas(scene, key, w, h, draw) {
+export function canvas(scene, key, w, h, draw) {
   if (scene.textures.exists(key)) return key;
   const tex = scene.textures.createCanvas(key, w, h);
   const g = tex.getContext();

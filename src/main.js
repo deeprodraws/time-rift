@@ -10,6 +10,7 @@ import WorldScene from './scenes/WorldScene.js';
 import InteriorScene from './scenes/InteriorScene.js';
 import LobbyScene from './scenes/LobbyScene.js';
 import HubScene, { Unit1Scene, Unit2Scene, Unit3Scene, Unit4Scene, Unit5Scene, Unit6Scene, Unit7Scene, Unit8Scene } from './scenes/HubScene.js';
+import TavernScene from './scenes/TavernScene.js';
 import Ch1WorldScene, { Ch1ArtScene } from './chapters/ch1/Ch1WorldScene.js';
 import SailScene from './chapters/ch2/SailScene.js';
 import C4FieldScene from './chapters/ch4/FieldScene.js';
@@ -56,7 +57,7 @@ function start() {
     fps: { target: 60 },
     render: { antialias: false, powerPreference: 'high-performance' },
     banner: false,
-    scene: [BootScene, MenuScene, LobbyScene, HubScene, CutsceneScene, WorldScene, BattleScene, ArenaScene, ResultsScene, Ch1WorldScene, Ch1ArtScene, SailScene, C4FieldScene, Ch3World, Ch3Art, InteriorScene, Unit1Scene, Unit2Scene, Unit3Scene, Unit4Scene, Unit5Scene, Unit6Scene, Unit7Scene, Unit8Scene, ArchiveScene]
+    scene: [BootScene, MenuScene, LobbyScene, HubScene, TavernScene, CutsceneScene, WorldScene, BattleScene, ArenaScene, ResultsScene, Ch1WorldScene, Ch1ArtScene, SailScene, C4FieldScene, Ch3World, Ch3Art, InteriorScene, Unit1Scene, Unit2Scene, Unit3Scene, Unit4Scene, Unit5Scene, Unit6Scene, Unit7Scene, Unit8Scene, ArchiveScene]
   });
   installScaling(game);
   installRelease(game);
@@ -108,14 +109,17 @@ if (testAllowed()) {
 // Browsers only allow sound after a click or key press. M mutes everything.
 window.addEventListener('pointerdown', () => { if (!gateOpen()) music.unlock(); });
 // While a name or room code is being typed, M is just a letter.
-const typing = () => {
-  const g = window.timeRift;
-  return !!g && g.scene.isActive('Lobby') && ['name', 'code'].includes(g.scene.getScene('Lobby').stage);
-};
+// Is the player typing? An answer box on the page (even while it is switched off
+// for the other player's turn), or a name or room code typed onto the game screen.
+const typing = ev => !!ev?.target?.matches?.('input, textarea') || !!document.querySelector('input[type=text], textarea')
+  || (() => {
+    const g = window.timeRift;
+    return !!g && g.scene.isActive('Lobby') && ['name', 'code'].includes(g.scene.getScene('Lobby').stage);
+  })();
 window.addEventListener('keydown', ev => {
   if (gateOpen()) return;
   music.unlock();
-  if ((ev.key === 'm' || ev.key === 'M') && !typing()) sfx.toggleMute();
+  if ((ev.key === 'm' || ev.key === 'M') && !typing(ev)) sfx.toggleMute();
 });
 
 // Wait briefly for the pixel fonts so the first text is not drawn in a fallback.

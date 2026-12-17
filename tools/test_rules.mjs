@@ -121,9 +121,19 @@ ev = g.wait(RULES.handOver);
 ok(types(ev).includes('hurt') && g.s.players[holder].lives === 2, 'the holder loses a life when it bursts');
 ok(g.s.phase === 'reading' && g.s.seat === holder, 'and starts the next question');
 
+// Two deep answers win back a life here too.
+g = match('artifact', 2);
+holder = g.s.seat;
+g.wait(g.s.fuseEnd - g.now);
+ok(g.s.players[holder].lives === 2, 'set up: the holder is on two lives');
+healed = false;
+for (let i = 0; i < 6 && !healed; i++) { g.ready(); g.s.fuseEnd = g.now + 60000; healed = types(g.right(g.s.seat === holder ? 'deep' : 'common')).includes('heal'); }
+ok(healed && g.s.players[holder].lives === 3, 'two deep answers restore a life in the artifact game');
+
 // Lots of passes never change the question unless it is used up.
 g = match('artifact', 2);
 const q2 = g.s.prompt;
+g.s.fuseEnd = g.now + 60000;
 for (let i = 0; i < 10; i++) g.right();
 ok(g.s.prompt === q2 && g.s.used.length === 10, 'the question stays until the burst');
 while (g.s.prompt === q2) { if (g.s.phase === 'turn') g.s.fuseEnd = g.now + 60000; g.right(); }

@@ -3,530 +3,178 @@
   "id": "ocean-city",
   "text": "A port or city in the Indian Ocean or Asian sea trade",
   "level": 1,
-  "chapters": [
-   2,
-   7,
-   16
-  ],
+  "chapters": [2, 7, 16],
   "answers": {
-   "common": [
-    "calicut",
-    "malacca",
-    "goa",
-    "bombay",
-    "calcutta"
-   ],
-   "uncommon": [
-    "kilwa",
-    "mombasa",
-    "zanzibar",
-    "ormuz",
-    "batavia",
-    "canton",
-    "madras",
-    "nagasaki",
-    "macao",
-    "hong-kong"
-   ],
-   "deep": [
-    "sofala",
-    "malindi",
-    "mogadishu",
-    "cochin",
-    "manila",
-    "diu",
-    "mozambique"
-   ]
+   "common": ["calicut", "malacca", "goa", "bombay", "calcutta"],
+   "uncommon": ["kilwa", "mombasa", "zanzibar", "ormuz", "batavia", "canton", "madras", "nagasaki", "macao", "hong-kong"],
+   "deep": ["sofala", "malindi", "mogadishu", "cochin", "manila", "diu", "mozambique"]
   },
   "pages": {
    "mozambique": 375
-  }
+  },
+  "clever": ["zanzibar", "hong-kong"],
+  "relic": ["diu", "malindi", "cochin"],
+  "treasure": "sofala"
  },
  {
   "id": "russia-ruler",
   "text": "A ruler of Russia or the Soviet Union",
   "level": 2,
-  "chapters": [
-   14,
-   21,
-   22,
-   23,
-   24,
-   28,
-   30
-  ],
+  "chapters": [14, 21, 22, 23, 24, 28, 30],
   "answers": {
-   "common": [
-    "peter-the-great",
-    "catherine-the-great",
-    "ivan-iv",
-    "lenin",
-    "stalin",
-    "nicholas-ii",
-    "putin",
-    "gorbachev"
-   ],
-   "uncommon": [
-    "ivan-iii",
-    "alexander-ii",
-    "nicholas-i",
-    "michael-romanov",
-    "khrushchev",
-    "yeltsin"
-   ],
-   "deep": [
-    "alexander-i",
-    "alexis-romanov",
-    "paul-i",
-    "ivan-v",
-    "peter-iii"
-   ]
-  }
+   "common": ["peter-the-great", "catherine-the-great", "ivan-iv", "lenin", "stalin", "nicholas-ii", "putin", "gorbachev"],
+   "uncommon": ["ivan-iii", "alexander-ii", "nicholas-i", "michael-romanov", "khrushchev", "yeltsin"],
+   "deep": ["alexander-i", "alexis-romanov", "paul-i", "ivan-v", "peter-iii"]
+  },
+  "clever": ["khrushchev", "yeltsin"],
+  "relic": ["ivan-v", "peter-iii", "paul-i"],
+  "treasure": "alexis-romanov"
  },
  {
   "id": "gunpowder-ruler",
   "text": "An Ottoman, Safavid or Mughal ruler",
   "level": 2,
-  "chapters": [
-   15,
-   20
-  ],
+  "chapters": [15, 20],
   "answers": {
-   "common": [
-    "suleyman-the-magnificent",
-    "akbar",
-    "babur",
-    "shah-jahan",
-    "aurangzeb",
-    "abbas-the-great"
-   ],
-   "uncommon": [
-    "mehmed-ii",
-    "ismail",
-    "jahangir",
-    "mahmud-ii",
-    "abdul-hamid",
-    "humayun"
-   ],
-   "deep": [
-    "selim-iii",
-    "tahmasp",
-    "osman",
-    "bayazid",
-    "nur-jahan"
-   ]
-  }
+   "common": ["suleyman-the-magnificent", "akbar", "babur", "shah-jahan", "aurangzeb", "abbas-the-great"],
+   "uncommon": ["mehmed-ii", "ismail", "jahangir", "mahmud-ii", "abdul-hamid", "humayun"],
+   "deep": ["selim-iii", "tahmasp", "osman", "bayazid", "nur-jahan"]
+  },
+  "clever": ["mehmed-ii"],
+  "relic": ["bayazid", "tahmasp"],
+  "treasure": "nur-jahan"
  },
  {
   "id": "columbian",
   "text": "Something that moved between the Americas and the rest of the world in the Columbian Exchange",
   "level": 1,
-  "chapters": [
-   10,
-   12,
-   13
-  ],
+  "chapters": [10, 12, 13],
   "answers": {
-   "common": [
-    "maize",
-    "potato",
-    "horse",
-    "smallpox",
-    "sugar",
-    "tobacco",
-    "cattle",
-    "wheat",
-    "coffee",
-    "disease"
-   ],
-   "uncommon": [
-    "measles",
-    "tomato",
-    "manioc",
-    "sheep",
-    "cacao",
-    "rice"
-   ],
-   "deep": [
-    "sweet-potato",
-    "peanuts",
-    "poultry",
-    "yams",
-    "apples",
-    "grain",
-    "grapes",
-    "influenza"
-   ]
+   "common": ["maize", "potato", "horse", "smallpox", "sugar", "tobacco", "cattle", "wheat", "coffee", "disease"],
+   "uncommon": ["measles", "tomato", "manioc", "sheep", "cacao", "rice"],
+   "deep": ["sweet-potato", "peanuts", "poultry", "yams", "apples", "grain", "grapes", "influenza"]
   },
-  "pages": {}
+  "pages": {},
+  "clever": ["tomato", "cacao"],
+  "relic": ["yams", "influenza", "grapes"],
+  "treasure": "peanuts"
  },
  {
   "id": "explorer",
   "text": "An explorer, traveller, conquistador or sponsor of voyages",
   "level": 1,
-  "chapters": [
-   10,
-   12,
-   16
-  ],
+  "chapters": [10, 12, 16],
   "answers": {
-   "common": [
-    "columbus",
-    "vasco-da-gama",
-    "magellan",
-    "marco-polo",
-    "zheng-he",
-    "cortes",
-    "pizarro"
-   ],
-   "uncommon": [
-    "ibn-battuta",
-    "james-cook",
-    "henry-the-navigator",
-    "vespucci"
-   ],
-   "deep": [
-    "cabral",
-    "balboa",
-    "champlain",
-    "coronado",
-    "piano-carpini",
-    "alvarado"
-   ]
-  }
+   "common": ["columbus", "vasco-da-gama", "magellan", "marco-polo", "zheng-he", "cortes", "pizarro"],
+   "uncommon": ["ibn-battuta", "james-cook", "henry-the-navigator", "vespucci"],
+   "deep": ["cabral", "balboa", "champlain", "coronado", "piano-carpini", "alvarado"]
+  },
+  "clever": ["ibn-battuta", "james-cook"],
+  "relic": ["alvarado", "champlain", "cabral"],
+  "treasure": "piano-carpini"
  },
  {
   "id": "asia-goods",
   "text": "A trade good carried across Asia or the Indian Ocean",
   "level": 1,
-  "chapters": [
-   2,
-   5,
-   16
-  ],
+  "chapters": [2, 5, 16],
   "answers": {
-   "common": [
-    "silk",
-    "porcelain",
-    "pepper",
-    "spices",
-    "gold",
-    "silver",
-    "tea",
-    "textiles"
-   ],
-   "uncommon": [
-    "cinnamon",
-    "cloves",
-    "nutmeg",
-    "opium",
-    "ivory",
-    "horse",
-    "copper",
-    "carpets",
-    "sugar",
-    "paper",
-    "glass"
-   ],
-   "deep": [
-    "mace",
-    "lacquerware",
-    "gems",
-    "rice",
-    "timber",
-    "jewels"
-   ]
+   "common": ["silk", "porcelain", "pepper", "spices", "gold", "silver", "tea", "textiles"],
+   "uncommon": ["cinnamon", "cloves", "nutmeg", "opium", "ivory", "horse", "copper", "carpets", "sugar", "paper", "glass"],
+   "deep": ["mace", "lacquerware", "gems", "rice", "timber", "jewels"]
   },
   "pages": {
    "horse": 67,
    "sugar": 260,
    "paper": 450,
    "rice": 450
-  }
+  },
+  "clever": ["cinnamon", "paper"],
+  "relic": ["timber", "lacquerware"],
+  "treasure": "mace"
  },
  {
   "id": "african-state",
   "text": "An African kingdom, empire or state before 1900",
   "level": 2,
-  "chapters": [
-   7,
-   13,
-   18
-  ],
+  "chapters": [7, 13, 18],
   "answers": {
-   "common": [
-    "mali",
-    "ghana",
-    "songhay",
-    "egypt",
-    "kongo",
-    "zulu",
-    "ethiopia"
-   ],
-   "uncommon": [
-    "benin",
-    "asante",
-    "dahomey",
-    "great-zimbabwe",
-    "kush",
-    "hausa",
-    "swahili-city-states",
-    "yoruba"
-   ],
-   "deep": [
-    "oyo",
-    "mwene-mutapa",
-    "kanem-bornu",
-    "sokoto",
-    "segu",
-    "axum",
-    "buganda",
-    "bunyoro",
-    "swazi",
-    "lesotho",
-    "morocco"
-   ]
+   "common": ["mali", "ghana", "songhay", "egypt", "kongo", "zulu", "ethiopia"],
+   "uncommon": ["benin", "asante", "dahomey", "great-zimbabwe", "kush", "hausa", "swahili-city-states", "yoruba"],
+   "deep": ["oyo", "mwene-mutapa", "kanem-bornu", "sokoto", "segu", "axum", "buganda", "bunyoro", "swazi", "lesotho", "morocco"]
   },
   "pages": {
    "morocco": 215
-  }
+  },
+  "clever": ["great-zimbabwe", "benin"],
+  "relic": ["bunyoro", "segu", "lesotho", "swazi"],
+  "treasure": "mwene-mutapa"
  },
  {
   "id": "latin-leader",
   "text": "A leader in Latin America, 1780 to 1920",
   "level": 2,
-  "chapters": [
-   19
-  ],
+  "chapters": [19],
   "answers": {
-   "common": [
-    "bolivar",
-    "hidalgo",
-    "san-martin",
-    "juarez",
-    "pancho-villa",
-    "zapata"
-   ],
-   "uncommon": [
-    "toussaint-louverture",
-    "santa-anna",
-    "porfirio-diaz",
-    "iturbide",
-    "madero",
-    "sarmiento",
-    "rosas",
-    "pedro-i",
-    "pedro-ii",
-    "maximilian"
-   ],
-   "deep": [
-    "tupac-amaru",
-    "huerta",
-    "obregon",
-    "dessalines",
-    "marti"
-   ]
-  }
+   "common": ["bolivar", "hidalgo", "san-martin", "juarez", "pancho-villa", "zapata"],
+   "uncommon": ["toussaint-louverture", "santa-anna", "porfirio-diaz", "iturbide", "madero", "sarmiento", "rosas", "pedro-i", "pedro-ii", "maximilian"],
+   "deep": ["tupac-amaru", "huerta", "obregon", "dessalines", "marti"]
+  },
+  "clever": ["toussaint-louverture"],
+  "relic": ["obregon", "huerta"],
+  "treasure": "dessalines"
  },
  {
   "id": "industrial-invention",
   "text": "A machine, invention or technology of the industrial age",
   "level": 1,
-  "chapters": [
-   17,
-   18,
-   22
-  ],
+  "chapters": [17, 18, 22],
   "answers": {
-   "common": [
-    "steam-engine",
-    "railroad",
-    "telegraph",
-    "steamship",
-    "telephone",
-    "airplane",
-    "automobile",
-    "radio"
-   ],
-   "uncommon": [
-    "machine-gun",
-    "tank",
-    "submarine",
-    "power-loom",
-    "poison-gas",
-    "repeating-rifle",
-    "computer",
-    "television",
-    "atomic-bomb"
-   ],
-   "deep": [
-    "sewing-machine",
-    "electricity",
-    "flying-shuttle",
-    "assembly-line",
-    "bessemer-process",
-    "internal-combustion-engine",
-    "barbed-wire",
-    "battleship",
-    "bicycle",
-    "tractor"
-   ]
-  }
+   "common": ["steam-engine", "railroad", "telegraph", "steamship", "telephone", "airplane", "automobile", "radio"],
+   "uncommon": ["machine-gun", "tank", "submarine", "power-loom", "poison-gas", "repeating-rifle", "computer", "television", "atomic-bomb"],
+   "deep": ["sewing-machine", "electricity", "flying-shuttle", "assembly-line", "bessemer-process", "internal-combustion-engine", "barbed-wire", "battleship", "bicycle", "tractor"]
+  },
+  "clever": ["atomic-bomb", "television"],
+  "relic": ["flying-shuttle", "tractor", "battleship"],
+  "treasure": "bessemer-process"
  },
  {
   "id": "early-tech",
   "text": "A tool or technology used before 1750",
   "level": 2,
-  "chapters": [
-   1,
-   2,
-   5,
-   8,
-   16
-  ],
+  "chapters": [1, 2, 5, 8, 16],
   "answers": {
-   "common": [
-    "compass",
-    "gunpowder",
-    "printing-press",
-    "paper",
-    "cannon",
-    "guns",
-    "wheel"
-   ],
-   "uncommon": [
-    "astrolabe",
-    "caravel",
-    "lateen-sail",
-    "paper-money",
-    "plow",
-    "telescope",
-    "microscope"
-   ],
-   "deep": [
-    "chinampas",
-    "quipu",
-    "stirrup",
-    "sternpost-rudder",
-    "dhow",
-    "junk",
-    "crossbow",
-    "clock",
-    "water-mill",
-    "catapult"
-   ]
-  }
+   "common": ["compass", "gunpowder", "printing-press", "paper", "cannon", "guns", "wheel"],
+   "uncommon": ["astrolabe", "caravel", "lateen-sail", "paper-money", "plow", "telescope", "microscope"],
+   "deep": ["chinampas", "quipu", "stirrup", "sternpost-rudder", "dhow", "junk", "crossbow", "clock", "water-mill", "catapult"]
+  },
+  "clever": ["telescope", "astrolabe"],
+  "relic": ["sternpost-rudder", "stirrup", "water-mill"],
+  "treasure": "quipu"
  },
  {
   "id": "europe-thinker",
   "text": "A European thinker, scientist or religious reformer",
   "level": 1,
-  "chapters": [
-   11,
-   17
-  ],
+  "chapters": [11, 17],
   "answers": {
-   "common": [
-    "luther",
-    "galileo",
-    "newton",
-    "marx",
-    "darwin",
-    "copernicus",
-    "locke",
-    "voltaire",
-    "einstein"
-   ],
-   "uncommon": [
-    "rousseau",
-    "calvin",
-    "descartes",
-    "adam-smith",
-    "kepler",
-    "freud",
-    "machiavelli",
-    "pasteur",
-    "engels",
-    "aquinas"
-   ],
-   "deep": [
-    "harvey",
-    "francis-bacon",
-    "diderot",
-    "wollstonecraft",
-    "vesalius",
-    "petrarch",
-    "dante",
-    "mendel",
-    "pavlov",
-    "wycliffe",
-    "jan-hus",
-    "john-wesley",
-    "bentham"
-   ]
-  }
+   "common": ["luther", "galileo", "newton", "marx", "darwin", "copernicus", "locke", "voltaire", "einstein"],
+   "uncommon": ["rousseau", "calvin", "descartes", "adam-smith", "kepler", "freud", "machiavelli", "pasteur", "engels", "aquinas"],
+   "deep": ["harvey", "francis-bacon", "diderot", "wollstonecraft", "vesalius", "petrarch", "dante", "mendel", "pavlov", "wycliffe", "jan-hus", "john-wesley", "bentham"]
+  },
+  "clever": ["machiavelli", "freud"],
+  "relic": ["vesalius", "bentham", "jan-hus", "wycliffe"],
+  "treasure": "wollstonecraft"
  },
  {
   "id": "colony",
   "text": "A place ruled as a colony by Europeans or the United States",
   "level": 1,
-  "chapters": [
-   18
-  ],
+  "chapters": [18],
   "answers": {
-   "common": [
-    "india",
-    "egypt",
-    "australia",
-    "south-africa",
-    "vietnam",
-    "algeria",
-    "congo",
-    "hong-kong",
-    "indonesia",
-    "canada",
-    "mexico",
-    "brazil"
-   ],
-   "uncommon": [
-    "java",
-    "philippines",
-    "hawaii",
-    "new-zealand",
-    "sudan",
-    "nigeria",
-    "kenya",
-    "burma",
-    "singapore",
-    "ceylon",
-    "morocco",
-    "angola",
-    "senegal",
-    "peru",
-    "cuba",
-    "haiti",
-    "jamaica",
-    "indochina",
-    "cambodia"
-   ],
-   "deep": [
-    "malaya",
-    "gold-coast",
-    "rhodesia",
-    "mozambique",
-    "libya",
-    "tunisia",
-    "samoa",
-    "natal",
-    "cape-colony",
-    "puerto-rico",
-    "laos",
-    "bengal",
-    "goa",
-    "german-east-africa",
-    "argentina",
-    "barbados"
-   ]
+   "common": ["india", "egypt", "australia", "south-africa", "vietnam", "algeria", "congo", "hong-kong", "indonesia", "canada", "mexico", "brazil"],
+   "uncommon": ["java", "philippines", "hawaii", "new-zealand", "sudan", "nigeria", "kenya", "burma", "singapore", "ceylon", "morocco", "angola", "senegal", "peru", "cuba", "haiti", "jamaica", "indochina", "cambodia"],
+   "deep": ["malaya", "gold-coast", "rhodesia", "mozambique", "libya", "tunisia", "samoa", "natal", "cape-colony", "puerto-rico", "laos", "bengal", "goa", "german-east-africa", "argentina", "barbados"]
   },
   "pages": {
    "canada": 521
@@ -534,417 +182,149 @@
   "also": {
    "Ghana": "gold-coast",
    "Zimbabwe": "rhodesia"
-  }
+  },
+  "clever": ["philippines", "jamaica"],
+  "relic": ["natal", "barbados", "laos", "german-east-africa", "argentina"],
+  "treasure": "samoa"
  },
  {
   "id": "reformer",
   "text": "A reformer, rebel or resistance leader in Asia, Africa or the Pacific, 1750 to 1920",
   "level": 3,
-  "chapters": [
-   18,
-   20,
-   21,
-   22
-  ],
+  "chapters": [18, 20, 21, 22],
   "answers": {
-   "common": [
-    "gandhi",
-    "sun-yat-sen",
-    "mahdi",
-    "muhammad-ali",
-    "ataturk"
-   ],
-   "uncommon": [
-    "lin-zexu",
-    "cixi",
-    "hong-xiuquan",
-    "tilak",
-    "ahmad-orabi",
-    "mahmud-ii",
-    "ram-mohan-roy",
-    "usman-dan-fodio",
-    "shaka",
-    "jinnah"
-   ],
-   "deep": [
-    "cetshwayo",
-    "al-afghani",
-    "muhammad-abduh",
-    "zeng-guofan",
-    "samory",
-    "liliuokalani",
-    "liang-qichao",
-    "selim-iii",
-    "ahmadou-sekou",
-    "khalifa-abdallahi",
-    "zaghlul",
-    "li-dazhao",
-    "fukuzawa-yukichi",
-    "ito-hirobumi"
-   ]
-  }
+   "common": ["gandhi", "sun-yat-sen", "mahdi", "muhammad-ali", "ataturk"],
+   "uncommon": ["lin-zexu", "cixi", "hong-xiuquan", "tilak", "ahmad-orabi", "mahmud-ii", "ram-mohan-roy", "usman-dan-fodio", "shaka", "jinnah"],
+   "deep": ["cetshwayo", "al-afghani", "muhammad-abduh", "zeng-guofan", "samory", "liliuokalani", "liang-qichao", "selim-iii", "ahmadou-sekou", "khalifa-abdallahi", "zaghlul", "li-dazhao", "fukuzawa-yukichi", "ito-hirobumi"]
+  },
+  "clever": ["shaka", "jinnah"],
+  "relic": ["ahmadou-sekou", "khalifa-abdallahi", "zaghlul", "li-dazhao", "muhammad-abduh"],
+  "treasure": "liliuokalani"
  },
  {
   "id": "mongol-target",
   "text": "A place or land the Mongols attacked or ruled",
   "level": 2,
-  "chapters": [
-   3,
-   4
-  ],
+  "chapters": [3, 4],
   "answers": {
-   "common": [
-    "china",
-    "russia",
-    "persia",
-    "baghdad",
-    "korea",
-    "japan",
-    "hungary",
-    "europe",
-    "central-asia"
-   ],
-   "uncommon": [
-    "poland",
-    "kiev",
-    "vietnam",
-    "samarkand",
-    "khwarazm",
-    "tibet",
-    "iraq",
-    "moscow"
-   ],
-   "deep": [
-    "bukhara",
-    "xi-xia",
-    "jin",
-    "kara-khitai",
-    "georgia",
-    "ryazan",
-    "anatolia",
-    "germany"
-   ]
+   "common": ["china", "russia", "persia", "baghdad", "korea", "japan", "hungary", "europe", "central-asia"],
+   "uncommon": ["poland", "kiev", "vietnam", "samarkand", "khwarazm", "tibet", "iraq", "moscow"],
+   "deep": ["bukhara", "xi-xia", "jin", "kara-khitai", "georgia", "ryazan", "anatolia", "germany"]
   },
   "pages": {
    "japan": 143,
    "vietnam": 157,
    "russia": 133,
    "germany": 134
-  }
+  },
+  "clever": ["vietnam", "moscow"],
+  "relic": ["ryazan", "kara-khitai", "jin"],
+  "treasure": "bukhara"
  },
  {
   "id": "religion",
   "text": "A religion, branch or religious movement",
   "level": 1,
-  "chapters": [
-   2,
-   5,
-   11,
-   15,
-   16
-  ],
+  "chapters": [2, 5, 11, 15, 16],
   "answers": {
-   "common": [
-    "islam",
-    "christianity",
-    "buddhism",
-    "hinduism",
-    "judaism",
-    "confucianism",
-    "catholicism",
-    "protestantism"
-   ],
-   "uncommon": [
-    "daoism",
-    "sikhism",
-    "sufism",
-    "shiism",
-    "sunni",
-    "orthodox",
-    "shinto",
-    "zen",
-    "calvinism",
-    "lutheranism",
-    "taiping-rebellion"
-   ],
-   "deep": [
-    "neo-confucianism",
-    "anglicanism",
-    "din-i-ilahi",
-    "bhakti",
-    "animism",
-    "jesuits",
-    "shamanism",
-    "deism",
-    "zoroastrianism"
-   ]
-  }
+   "common": ["islam", "christianity", "buddhism", "hinduism", "judaism", "confucianism", "catholicism", "protestantism"],
+   "uncommon": ["daoism", "sikhism", "sufism", "shiism", "sunni", "orthodox", "shinto", "zen", "calvinism", "lutheranism", "taiping-rebellion"],
+   "deep": ["neo-confucianism", "anglicanism", "din-i-ilahi", "bhakti", "animism", "jesuits", "shamanism", "deism", "zoroastrianism"]
+  },
+  "clever": ["zen", "sikhism"],
+  "relic": ["neo-confucianism", "deism", "bhakti"],
+  "treasure": "din-i-ilahi"
  },
  {
   "id": "americas",
   "text": "A people, state or city of the Americas before 1500",
   "level": 2,
-  "chapters": [
-   8
-  ],
+  "chapters": [8],
   "answers": {
-   "common": [
-    "aztec",
-    "inca",
-    "maya",
-    "toltec",
-    "olmec"
-   ],
-   "uncommon": [
-    "tenochtitlan",
-    "cuzco",
-    "teotihuacan",
-    "cahokia",
-    "iroquois",
-    "chichen-itza",
-    "pueblo"
-   ],
-   "deep": [
-    "anasazi",
-    "chimor",
-    "moche",
-    "mississippian",
-    "tiwanaku",
-    "huari",
-    "taino",
-    "tula",
-    "chan-chan",
-    "tlatelolco",
-    "texcoco"
-   ]
-  }
+   "common": ["aztec", "inca", "maya", "toltec", "olmec"],
+   "uncommon": ["tenochtitlan", "cuzco", "teotihuacan", "cahokia", "iroquois", "chichen-itza", "pueblo"],
+   "deep": ["anasazi", "chimor", "moche", "mississippian", "tiwanaku", "huari", "taino", "tula", "chan-chan", "tlatelolco", "texcoco"]
+  },
+  "clever": ["tenochtitlan", "iroquois"],
+  "relic": ["texcoco", "tlatelolco", "huari", "tula", "chimor"],
+  "treasure": "chan-chan"
  },
  {
   "id": "ww1",
   "text": "A country or empire that fought in World War I",
   "level": 1,
-  "chapters": [
-   22
-  ],
+  "chapters": [22],
   "answers": {
-   "common": [
-    "germany",
-    "britain",
-    "france",
-    "russia",
-    "austria-hungary",
-    "ottoman-empire",
-    "united-states",
-    "italy"
-   ],
-   "uncommon": [
-    "japan",
-    "serbia",
-    "india",
-    "australia",
-    "canada"
-   ],
-   "deep": [
-    "belgium",
-    "new-zealand",
-    "south-africa"
-   ]
+   "common": ["germany", "britain", "france", "russia", "austria-hungary", "ottoman-empire", "united-states", "italy"],
+   "uncommon": ["japan", "serbia", "india", "australia", "canada"],
+   "deep": ["belgium", "new-zealand", "south-africa"]
   },
   "pages": {
    "india": 679,
    "australia": 679,
    "south-africa": 679
-  }
+  },
+  "clever": ["japan", "canada"],
+  "relic": ["south-africa"],
+  "treasure": "new-zealand"
  },
  {
   "id": "writing",
   "text": "A treaty, law code, declaration or famous work of literature or ideas",
   "level": 3,
-  "chapters": [
-   1,
-   5,
-   7,
-   10,
-   11,
-   14,
-   19
-  ],
+  "chapters": [1, 5, 7, 10, 11, 14, 19],
   "answers": {
-   "common": [
-    "bible",
-    "declaration-of-independence",
-    "magna-carta",
-    "treaty-of-versailles",
-    "code-of-hammurabi",
-    "quran"
-   ],
-   "uncommon": [
-    "declaration-of-the-rights-of-man",
-    "ninety-five-theses",
-    "treaty-of-tordesillas",
-    "treaty-of-westphalia",
-    "monroe-doctrine",
-    "the-prince",
-    "wealth-of-nations",
-    "on-the-origin-of-species",
-    "treaty-of-paris",
-    "canterbury-tales",
-    "mahabharata",
-    "ramayana"
-   ],
-   "deep": [
-    "balfour-declaration",
-    "tale-of-genji",
-    "sundiata",
-    "analects",
-    "shah-nama",
-    "rubaiyat",
-    "edict-of-nantes",
-    "treaty-of-guadalupe-hidalgo",
-    "treaty-of-brest-litovsk",
-    "vindication-of-the-rights-of-woman"
-   ]
-  }
+   "common": ["bible", "declaration-of-independence", "magna-carta", "treaty-of-versailles", "code-of-hammurabi", "quran"],
+   "uncommon": ["declaration-of-the-rights-of-man", "ninety-five-theses", "treaty-of-tordesillas", "treaty-of-westphalia", "monroe-doctrine", "the-prince", "wealth-of-nations", "on-the-origin-of-species", "treaty-of-paris", "canterbury-tales", "mahabharata", "ramayana"],
+   "deep": ["balfour-declaration", "tale-of-genji", "sundiata", "analects", "shah-nama", "rubaiyat", "edict-of-nantes", "treaty-of-guadalupe-hidalgo", "treaty-of-brest-litovsk", "vindication-of-the-rights-of-woman"]
+  },
+  "clever": ["the-prince", "canterbury-tales"],
+  "relic": ["edict-of-nantes", "rubaiyat", "treaty-of-brest-litovsk"],
+  "treasure": "tale-of-genji"
  },
  {
   "id": "revolt",
   "text": "A revolt, rebellion or revolution",
   "level": 1,
-  "chapters": [
-   14,
-   17,
-   19,
-   20
-  ],
+  "chapters": [14, 17, 19, 20],
   "answers": {
-   "common": [
-    "french-revolution",
-    "american-revolution",
-    "russian-revolution",
-    "haitian-revolution",
-    "mexican-revolution",
-    "industrial-revolution",
-    "scientific-revolution"
-   ],
-   "uncommon": [
-    "glorious-revolution",
-    "taiping-rebellion",
-    "boxer-rebellion",
-    "english-civil-war",
-    "revolutions-of-1848",
-    "chinese-revolution",
-    "young-turk-revolution",
-    "cuban-revolution",
-    "iranian-revolution",
-    "cultural-revolution",
-    "neolithic-revolution",
-    "sepoy-rebellion"
-   ],
-   "deep": [
-    "mahdist-revolt",
-    "pugachev-rebellion",
-    "decembrist-uprising",
-    "tupac-amaru",
-    "greek-revolution",
-    "comunero-revolt",
-    "maji-maji",
-    "russian-revolution-of-1905"
-   ]
+   "common": ["french-revolution", "american-revolution", "russian-revolution", "haitian-revolution", "mexican-revolution", "industrial-revolution", "scientific-revolution"],
+   "uncommon": ["glorious-revolution", "taiping-rebellion", "boxer-rebellion", "english-civil-war", "revolutions-of-1848", "chinese-revolution", "young-turk-revolution", "cuban-revolution", "iranian-revolution", "cultural-revolution", "neolithic-revolution", "sepoy-rebellion"],
+   "deep": ["mahdist-revolt", "pugachev-rebellion", "decembrist-uprising", "tupac-amaru", "greek-revolution", "comunero-revolt", "maji-maji", "russian-revolution-of-1905"]
   },
   "also": {
    "Haiti": "haitian-revolution"
-  }
+  },
+  "clever": ["boxer-rebellion", "glorious-revolution"],
+  "relic": ["comunero-revolt", "decembrist-uprising", "greek-revolution"],
+  "treasure": "maji-maji"
  },
  {
   "id": "system",
   "text": "An economic or political system, or a big idea",
   "level": 2,
-  "chapters": [
-   6,
-   10,
-   11,
-   12,
-   17
-  ],
+  "chapters": [6, 10, 11, 12, 17],
   "answers": {
-   "common": [
-    "capitalism",
-    "socialism",
-    "nationalism",
-    "feudalism",
-    "mercantilism",
-    "imperialism",
-    "democracy",
-    "fascism",
-    "colonialism"
-   ],
-   "uncommon": [
-    "serfdom",
-    "liberalism",
-    "conservatism",
-    "marxism",
-    "feminism",
-    "slavery",
-    "industrialization",
-    "absolute-monarchy",
-    "caste-system",
-    "enlightenment",
-    "totalitarianism",
-    "monarchy",
-    "globalization",
-    "apartheid"
-   ],
-   "deep": [
-    "encomienda",
-    "mita",
-    "manorialism",
-    "guilds",
-    "anarchism",
-    "factory-system",
-    "plantation-system",
-    "humanism",
-    "zionism",
-    "social-darwinism"
-   ]
-  }
+   "common": ["capitalism", "socialism", "nationalism", "feudalism", "mercantilism", "imperialism", "democracy", "fascism", "colonialism"],
+   "uncommon": ["serfdom", "liberalism", "conservatism", "marxism", "feminism", "slavery", "industrialization", "absolute-monarchy", "caste-system", "enlightenment", "totalitarianism", "monarchy", "globalization", "apartheid"],
+   "deep": ["encomienda", "mita", "manorialism", "guilds", "anarchism", "factory-system", "plantation-system", "humanism", "zionism", "social-darwinism"]
+  },
+  "clever": ["marxism", "slavery"],
+  "relic": ["encomienda", "manorialism", "anarchism", "social-darwinism"],
+  "treasure": "mita"
  },
  {
   "id": "japan",
   "text": "Someone or something from Japan, 1550 to 1914",
   "level": 2,
-  "chapters": [
-   16,
-   21
-  ],
+  "chapters": [16, 21],
   "answers": {
-   "common": [
-    "tokugawa",
-    "meiji",
-    "samurai",
-    "shogun",
-    "edo",
-    "nagasaki"
-   ],
-   "uncommon": [
-    "daimyo",
-    "hideyoshi",
-    "nobunaga",
-    "ieyasu",
-    "zaibatsu",
-    "diet",
-    "fukuzawa-yukichi",
-    "ito-hirobumi",
-    "kyoto"
-   ],
-   "deep": [
-    "deshima",
-    "national-learning",
-    "mitsubishi",
-    "dutch-studies",
-    "terakoya",
-    "iwasaki-yataro",
-    "ashikaga"
-   ]
-  }
+   "common": ["tokugawa", "meiji", "samurai", "shogun", "edo", "nagasaki"],
+   "uncommon": ["daimyo", "hideyoshi", "nobunaga", "ieyasu", "zaibatsu", "diet", "fukuzawa-yukichi", "ito-hirobumi", "kyoto"],
+   "deep": ["deshima", "national-learning", "mitsubishi", "dutch-studies", "terakoya", "iwasaki-yataro", "ashikaga"]
+  },
+  "clever": ["hideyoshi", "kyoto"],
+  "relic": ["terakoya", "iwasaki-yataro", "national-learning"],
+  "treasure": "deshima"
  }
 ]

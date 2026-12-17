@@ -687,6 +687,7 @@ class IslandScene extends Phaser.Scene {
       if (inside && pt.armed && !this.busy()) { pt.armed = false; this.usePortal(pt); }
       if (!inside && Math.hypot(this.px - pt.cx, this.py - pt.base) > (pt.p.circle ? 20 : 18)) pt.armed = true;
     }
+
   }
 }
 
