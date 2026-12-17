@@ -66,12 +66,17 @@ window.addEventListener('keydown', ev => {
   if (gateOpen()) ev.stopImmediatePropagation();   // capture phase: runs before the game sees it
 }, true);
 
+// Is the player typing? An answer box on the page (even while it is switched off
+// for the other player's turn), or a name typed straight onto the game screen.
+const typing = ev => ev.target.matches?.('input, textarea') || !!document.querySelector('input[type=text], textarea')
+  || !!window.timeRift?.scene.getScenes(true).some(s => s.scene.key === 'Lobby' && (s.stage === 'name' || s.stage === 'code'));
+
 // Browsers only allow sound after a click or key press. M mutes everything.
 window.addEventListener('pointerdown', () => { if (!gateOpen()) music.unlock(); });
 window.addEventListener('keydown', ev => {
   if (gateOpen()) return;
   music.unlock();
-  if (ev.key === 'm' || ev.key === 'M') sfx.toggleMute();
+  if ((ev.key === 'm' || ev.key === 'M') && !typing(ev)) sfx.toggleMute();
 });
 
 // Wait briefly for the pixel fonts so the first text is not drawn in a fallback.

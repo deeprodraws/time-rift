@@ -335,15 +335,20 @@ export default class ArchiveScene extends Phaser.Scene {
   think() {
     const s = this.match;
     if (s.phase !== 'turn' || s.seat !== this.partner) return;
-    if (this.plan?.turn !== s.turn) this.plan = { turn: s.turn, at: this.clock + rand(2500, 6500) };
+    if (this.plan?.turn !== s.turn) {
+      // The longer the question runs, the likelier the Archivist's mind goes blank.
+      const blank = Math.random() < Math.min(0.65, 0.25 + 0.06 * s.used.length);
+      this.plan = { turn: s.turn, at: this.clock + rand(3000, 7500), blank };
+    }
     if (this.clock < this.plan.at) return;
     this.plan.at = Infinity;
     const q = this.ctx.prompts[s.prompt], used = s.used.map(u => u.id);
     const known = [...q.answers.common, ...q.answers.uncommon].filter(id => !used.includes(id));
-    const text = Math.random() < 0.8 && known.length ? this.ctx.archive.entries[known[Math.floor(Math.random() * known.length)]].name : 'hmm';
+    const text = !this.plan.blank && Math.random() < 0.85 && known.length ? this.ctx.archive.entries[known[Math.floor(Math.random() * known.length)]].name : 'hmm';
     this.hear(submit(s, this.ctx, { seat: this.partner, turn: s.turn, text }, this.clock));
     // A refused try in the artifact game: think again.
-    if (s.phase === 'turn' && s.turn === this.plan.turn) this.plan.at = this.clock + rand(1200, 3000);
+    // Once blank, the Archivist stays stuck: the fuse or the clock catches them.
+    if (s.phase === 'turn' && s.turn === this.plan.turn && !this.plan.blank) this.plan.at = this.clock + rand(1200, 3000);
   }
 
   // ---------- what just happened ----------

@@ -17,4 +17,5 @@
 ## Second round of D's notes (done)
 - Tavern: nook, Codex arch and bar openings much wider. Skin tone squares in the ESC menu; wave and mug hands match. Drinking animation (after a toast, and now and then while holding a drink). Mug hides behind you when you face away.
 - Arena: the practice partner is drawn as Archivist Ode. ASK D: is that the "Archivist from the boss design"? No other design was found in the repo or chats.
+- The Archivist can now lose (sometimes goes blank). M no longer mutes while typing.
 - Sounds in all three games (`src/core/sfx.js`, Code-1's lane, additions only), alarm and flashing words before the artifact bursts.
