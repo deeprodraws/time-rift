@@ -27,6 +27,7 @@ import { dressPanel } from '../ch4/gamepanel.js';
 import { TILE } from '../../core/tiles.js';
 import { txt, burst, floatText } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
+import { music } from '../../core/music.js';
 import { rand } from '../../core/util.js';
 import { W, H } from '../../config.js';
 import { playLearn } from '../../minigames/learn.js';
@@ -342,6 +343,7 @@ function stations(S) {
 // ---------------------------------------------------------------- minigames
 
 const OWNERS = { line: 'foreman', crowd: 'robespierre', factory: 'engineer', alliance: 'bismarck', spot: 'teacher', lanes: 'customs', sort: 'diplomat' };
+const GAME_MUSIC = { line: 'battle', factory: 'battle', crowd: 'europe', alliance: 'europe', spot: 'tavern', lanes: 'tavern', sort: 'tavern' };
 const TITLES = { line: 'The Factory Line', crowd: 'March on the Bastille', factory: 'The factory floor', alliance: "Bismarck's alliances", spot: 'The odd one out', lanes: 'The settler societies', sort: 'Two alliances' };
 
 function minigame(S, kind) {
@@ -353,9 +355,13 @@ function minigame(S, kind) {
   if (LEARN[kind]) gameBackdrop(S, root, kind);    // the painted place behind the game
   const g = { kind, root, over: false };
   st.game = g;
+  // each game has its own track from the existing set; the area's music returns afterwards
+  const back = S.world && S.world.music || 'world';
+  music.play(GAME_MUSIC[kind] || 'tavern');
   const finish = won => {
     if (g.over) return;
     g.over = true;
+    music.play(back);
     S.time.delayedCall(120, () => {
       st.game = null;
       S.closeOverlay();

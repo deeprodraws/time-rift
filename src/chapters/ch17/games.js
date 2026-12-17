@@ -301,8 +301,10 @@ const crowd = {
     E.say('Arrows or WASD, or click a spot. Collect the stars, dodge the royal guards.', DIM);
     grow(); nextToken();
 
+    let drum = 0;
     E.tick = dt => {
       time -= dt; grace -= dt;
+      drum -= dt; if (drum <= 0) { drum = 0.7; sfx.play('drum'); }   // a marching drum
       let dx = 0, dy = 0;
       for (const k of E.held) { dx += MOVE[k][0]; dy += MOVE[k][1]; }
       if (dx || dy) target = null;
@@ -443,8 +445,13 @@ const factory = {
     const b4 = button(S, L + 258, 190, 76, 18, 'R  Rest', pause, { size: 11 });
     [b1, b2, b3, b4].forEach(b => E.add(b));
     const pace = E.t(R, 193, '', 11, INK, { ox: 1 }).setStroke('#120a18', 3);
+    // the history notes get their own line at the bottom that stays put,
+    // so they can be read while the pace and coal messages keep changing above it
+    E.add(S.add.rectangle(MID, 238, 400, 26, 0x120a18, 0.85).setStrokeStyle(1, 0x6a5a8a));
+    const hist = E.t(MID, 238, 'History note: the first one is coming up.', 11, INK, { ox: 0.5, oy: 0.5, wrap: 390, align: 'center' });
     E.say('Keys 1-4 or click a jammed loom. Feed the coal. Watch their tempers.', DIM);
 
+    let beat = 0;
     E.key = code => {
       const m = /^Digit([1-4])$/.exec(code);
       if (m) fix(looms[m[1] - 1]);
@@ -454,6 +461,7 @@ const factory = {
       if (code === 'KeyR') pause();
     };
     E.tick = (dt, now) => {
+      beat -= dt; if (beat <= 0) { beat = 0.45; sfx.play('tick'); }   // the looms clatter
       time -= dt; rest -= dt;
       const elapsed = 75 - time, hard = 1 + elapsed / 75;   // jams double by the end
       const running = rest <= 0 && coal > 0;
@@ -480,7 +488,7 @@ const factory = {
           sfx.play('rumble');
         }
       }
-      if (news < FLOOR_NEWS.length && elapsed >= FLOOR_NEWS[news][0]) E.say(FLOOR_NEWS[news++][1], INK);
+      if (news < FLOOR_NEWS.length && elapsed >= FLOOR_NEWS[news][0]) hist.setText(FLOOR_NEWS[news++][1]);
       if (anger > 75 && !warned) { warned = 1; E.say('The hands are muttering about a strike. Rest or slow down!', BAD); }
       if (anger < 60) warned = 0;
       coalBar.scaleX = coal / 100; angerBar.scaleX = anger / 100;

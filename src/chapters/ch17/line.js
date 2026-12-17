@@ -694,7 +694,8 @@ export function playLine(S, root, onEnd) {
     state.phase = 'closing';
     onKey = null;
     sendFinal();
-    label(240, 130, 'Shift over!', 16, GOLD);
+    add(S.add.rectangle(240, 130, 280, 40, 0x120a18, 0.92).setStrokeStyle(2, 0xffd75e));   // a banner so it reads on any backdrop
+    label(240, 130, 'Shift over!', 22, '#fff4c0');
     let waited = 0, total = mine, heard = loader === me || solo();
     frame = dt => {
       waited += dt;
