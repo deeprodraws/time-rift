@@ -49,3 +49,13 @@ keeps only the tower, gates and stairs. Tidy, but emptier.
 - Gate names do not match what is inside. Gates hold three chapters in book order, so gate 3
   "Land-Based Empires" holds ch7 to 9 and gate 5 "Revolutions" holds ch13 to 15.
 - The Keeper and the notice board still say gate 9 is not open, but it now lists chapters.
+
+## D. The clockwork wheel (added after D's note on A)
+D: A keeps the first version's positions and ignores the gate ring. Here the island is rebuilt around
+the ring: gates on the rim, clock tower in the middle, the two gardens as round courts inside the
+wheel, arena stairs below the tower, sky dock behind the south gate. The jobs are the same as in A.
+
+![wheel](rift-island/wheel.png)
+
+The island is bigger, so the whole ring no longer fits one screen at the current zoom. The camera
+would follow the player. Wonder islets (B) can still be added later.
