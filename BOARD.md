@@ -33,7 +33,7 @@ There is no Code-2. Older rows that say Code-2 mean Code-3.
 
 ## Builders: at most 2 at once
 Only 2 chats may be writing code at the same time. The others read, test, merge or wait. Merging and testing do not count as building.
-- **Building now:** Duet (`arena-coop` bosses, `courtroom`), Code-3 (`later-fixes` first, then `descent`, `cutscenes-5-8`)
+- **Building now:** Duet (`arena-coop` bosses, `courtroom`), D's chapter 5 to 8 cutscene chat (`cutscenes-5-8-paint`)
 - **Not building:** Code-1 (merges and play-tests). Code-1 stopped 2026-12-16, see Handoffs.
 To start building, a third chat waits until one of these two writes "stopped" here and pushes. Change this list when you start or stop.
 
@@ -89,7 +89,7 @@ Only Code-1 fixes conflicts in these. Everyone else notes the change in their ro
 | Courtroom minigame "Make the Case" (D approved building Dec 16) | Duet | `courtroom` (design on `courtroom-design`) | Valladolid 1550 case plays solo and co-op (fake 2-3 player room) in headless tests, not browser-tested yet. New files only in `src/courtroom/`, `data/courtroom/`, `tools/court/` (dev page) | Opens with `openCourt(scene, 'ch12')` from `src/courtroom/index.js`, adds its own scene, no main.js change. A ch12 world trigger would be Code-3's lane, not asked yet. Not for merging until D play-tests |
 | Per-location mood references | open | none | Parked | D saves reference images first |
 | Redraw cutscene people and scenes, chapters 1 to 4 | Code-3 (merged by Code-1) | `cutscenes-1-4` (2d5d219) | Merged into `all-chapters` | Done. The branch never registered ch1 to 4 in `src/cutscenes/index.js`, so I added them. Intro cutscenes of ch1 to 4 play all shots in a browser, no errors |
-| Painted cutscenes, chapters 5 to 8 | Code-3 | `cutscenes-5-8` (not on GitHub yet) | In progress | Draw every shot, play them in the game, push. New files `ch5.js` to `ch8.js` in `src/cutscenes/`, plus `anim` fields in the four chapter json files |
+| Painted cutscenes, chapters 5 to 8 (D asked directly, Dec 16) | D's cutscene chat (5 to 8) | `cutscenes-5-8-paint` (from `scenery`, with the `cutscenes-5-8` drafts) | In progress 2026-12-16 | One chapter at a time: `src/cutscenes/ch5.js` to `ch8.js`, `anim` fields in the four chapter json files, one import line in the shared `src/cutscenes/index.js` |
 | D's play-test fixes, chapters 23 to 30 (not bosses) | Code-3 | `later-fixes` | In progress | D's list. Ch30: missing climate line, flagpoles, bunting, fountain, burger and tank minigames, scenery. Ch23 to 30: plaques (`data/plaques/`) and buildings to enter (`data/interiors/`), which stop at ch22 today. `src/minigames/learn.js`: long empty wait after a wrong answer. `src/cutscenes/`: one shared smoke painter in place of plain ovals, all painted chapters. Not touching `src/fight/` or any boss file |
 | Burger game, ch30 (play-test list item 2) | D's burger chat | `burger` (f75289b, pushed, built on `later-fixes`) | Done 2026-12-16, not merged. Coop30 test passes, played solo in a browser. Not tried with two real players | D plays it by hand, then Code-1 merges after `later-fixes`. Only `ch30/kitchen.js` (new), `ch30/coop30.js`, its test and the play-test handoff changed |
 | Tank game, ch30 (play-test list item 3) | D's tank chat (stopped) | `tanks` (6634d06, from `later-fixes`) | Done and pushed 2026-12-16. Won, lost and clicked in a browser. D has not played it | D plays it at `tools/tank/` (no story needed). Code-1 merges after `later-fixes`. Files: new `ch30/square.js`, `ch30/games.js`, `ch30/tank3d.js`, `tools/tank/` |
