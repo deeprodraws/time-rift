@@ -6,8 +6,8 @@
 import { rect, poly, oval, blob, curve, stroke, onto, rnd, wash } from '../core/anime.js';
 import { cloud, plume, mist } from './smoke.js';
 import { W, H, ease, zoomTo, riftTear, heroParty } from './kit.js';
-import { glints } from './ch21.js';
 import { orbit } from './ch25orbit.js';
+import { kerala } from './ch25kerala.js';
 
 // ---------------------------------------------------------------- shared pieces
 
@@ -16,123 +16,11 @@ const STARS = (c, seed, n, y1 = H) => {
   for (let i = 0; i < n; i++) rect(c, r() > 0.85 ? '#fff4d8' : '#8c9cd8', r() * W, r() * y1, r() > 0.95 ? 2 : 1, 1);
 };
 
-// A coconut palm: a bending trunk and a crown of drooping fronds.
-function palm(c, x, y, top, lean, dark = '#1c2c2c', lit = '#3c5c4c') {
-  stroke(c, dark, curve([[x, y], [x + lean * 0.35, (y + top) / 2], [x + lean, top]]), 7, 4);
-  const X = x + lean;
-  for (const [dx, dy] of [[-44, 18], [-38, -6], [-14, -22], [16, -24], [40, -6], [46, 20], [-4, 26]]) {
-    const pts = curve([[X, top], [X + dx * 0.55, top + dy - 8], [X + dx, top + dy + 8]]);
-    stroke(c, dark, pts, 7, 1); stroke(c, lit, pts.map(([a, b]) => [a, b - 2]), 2, 1);
-    for (let i = 3; i < pts.length - 1; i += 2) stroke(c, dark, [pts[i], [pts[i][0] + Math.sign(dx) * 2, pts[i][1] + 9 - i * 0.4]], 2, 1);
-  }
-  for (const [dx, dy] of [[-4, 5], [3, 7], [0, 2]]) oval(c, '#5c4428', X + dx, top + dy, 3, 4);
-}
-
 // A small standing figure seen from a distance, for crowds and rooftops.
 function figure(c, x, y, s, coat, skin = '#b07850', hair = '#1c1418') {
   poly(c, coat, [[x - 6 * s, y], [x - 5 * s, y - 18 * s], [x, y - 21 * s], [x + 5 * s, y - 18 * s], [x + 6 * s, y]]);
   oval(c, skin, x, y - 25 * s, 4 * s, 4.5 * s);
   oval(c, hair, x, y - 28 * s, 4.2 * s, 2.4 * s);
-}
-
-// ---------------------------------------------------------------- shot 2: Kerala
-
-function kerala(A) {
-  A.image(A.bake('c25_ker_bg', W, H, c => {
-    wash(c, ['#2c2454', '#7c3c6c', '#e0745c', '#ffc07c', '#ffe0a8'], 0, 150);
-    oval(c, '#fff0c0', 120, 128, 26, 26); oval(c, '#fffbe8', 120, 128, 18, 18);
-    const soft = ['#8c4468', '#e88c78', '#ffc8a0'];
-    cloud(c, 300, 52, 1.3, soft, 3); cloud(c, 60, 70, 0.9, soft, 9);
-    // the backwater and the far shore of palms
-    poly(c, '#5c3c64', curve([[-10, 140], [40, 128], [110, 134], [190, 124], [270, 132], [350, 122], [430, 130], [490, 126], [490, 144], [-10, 144]]));
-    for (let x = 6; x < W + 20; x += 41) {
-      const top = 92 + (x * 13) % 22, lean = ((x * 7) % 5) * 3 - 6, X = x + lean;
-      stroke(c, '#3c2c4c', curve([[x, 140], [x + lean * 0.4, (140 + top) / 2], [X, top]]), 3, 2);
-      for (const [dx, dy] of [[-20, 10], [-16, -4], [-4, -10], [10, -10], [18, -2], [22, 10]]) stroke(c, '#3c2c4c', curve([[X, top], [X + dx * 0.55, top + dy - 4], [X + dx, top + dy + 6]]), 3, 1);
-    }
-    rect(c, '#3c2c4c', 0, 138, W, 6);
-    wash(c, ['#ffc890', '#d0786c', '#6c3c5c'], 144, 176);
-    for (let i = 0; i < 10; i++) rect(c, '#fff0c0', 120 - 18 + Math.sin(i * 1.9) * 6, 146 + i * 3, 36 - i * 3, 1);
-  }));
-  A.live((c, f) => glints(c, f, 146, 174, ['#ffe0b0', '#f0a084', '#8c4c6c'], 25, 50));
-  // the town: steep tiled roofs on low white houses, rising toward us
-  A.image(A.bake('c25_ker_town', W, H, c => {
-    const house = (x, y, w, h, roof, wall) => {
-      rect(c, wall, x, y - h, w, h);
-      rect(c, '#00000033', x + w - 6, y - h, 6, h);
-      poly(c, roof, [[x - 8, y - h + 2], [x + w * 0.2, y - h - h * 0.9], [x + w * 0.8, y - h - h * 0.9], [x + w + 8, y - h + 2]]);
-      poly(c, '#5c2418', [[x + w * 0.5, y - h - h * 0.9], [x + w * 0.8, y - h - h * 0.9], [x + w + 8, y - h + 2], [x + w * 0.6, y - h + 2]]);
-      for (let k = 1; k < 5; k++) stroke(c, '#7c3424', [[x - 8 + k * 2, y - h + 2 - k * h * 0.18], [x + w + 8 - k * 2, y - h + 2 - k * h * 0.18]], 1);
-      for (let i = x + 6; i < x + w - 8; i += 14) { rect(c, '#3c2c38', i, y - h * 0.7, 7, 9); rect(c, '#ffc870', i + 1, y - h * 0.7 + 1, 5, 3); }
-    };
-    wash(c, ['#6c4c4c', '#5c4c3c', '#6c5444'], 174, 198);   // the bank between the water and the lane
-    for (let x = 4; x < W; x += 9) stroke(c, '#3c4c34', [[x, 178 + (x * 7) % 5], [x + 2, 172 + (x * 5) % 6]], 1);
-    house(10, 196, 70, 26, '#b4543c', '#e8dcc8'); house(96, 192, 54, 22, '#a84c34', '#d8ccb8');
-    house(330, 194, 64, 24, '#b45c40', '#e0d0bc'); house(404, 198, 80, 28, '#a84830', '#ecdcc4');
-    wash(c, ['#7c5c48', '#5c4438', '#3c2c2c'], 196, H);
-    for (const [x, w] of [[30, 120], [330, 140]]) { rect(c, '#9c7c5c', x, 206, w, 3); rect(c, '#5c4434', x, 209, w, 2); }
-    // the big house in the middle with the dish on its roof
-    const X = 176, Y = 222, Wd = 140, Ht = 48;
-    rect(c, '#f0e4d0', X, Y - Ht, Wd, Ht); rect(c, '#c8b8a8', X + Wd - 14, Y - Ht, 14, Ht);
-    poly(c, '#c0583c', [[X - 12, Y - Ht + 2], [X + 18, Y - Ht - 34], [X + Wd - 18, Y - Ht - 34], [X + Wd + 12, Y - Ht + 2]]);
-    poly(c, '#6c2818', [[X + Wd * 0.5, Y - Ht - 34], [X + Wd - 18, Y - Ht - 34], [X + Wd + 12, Y - Ht + 2], [X + Wd * 0.6, Y - Ht + 2]]);
-    for (let k = 1; k < 7; k++) stroke(c, '#8c3c28', [[X - 12 + k * 4, Y - Ht + 2 - k * 5.4], [X + Wd + 12 - k * 4, Y - Ht + 2 - k * 5.4]], 1);
-    rect(c, '#e8d8a8', X + 52, Y - Ht - 40, 36, 8); rect(c, '#a8946c', X + 52, Y - Ht - 34, 36, 2);   // the flat platform
-    rect(c, '#3c2c34', X + 18, Y - 30, 22, 30); rect(c, '#5c3c2c', X + 20, Y - 28, 18, 28);
-    rect(c, '#2c2438', X + 70, Y - 34, 40, 22); rect(c, '#e8d8c0', X + 68, Y - 36, 44, 2);
-    rect(c, '#6c5848', X - 4, Y, Wd + 8, 4); rect(c, '#8c7464', X - 8, Y + 4, Wd + 16, 3);
-  }, { outline: '#1c1024' }));
-  // the window glows the cold blue of a television
-  const glow = A.live((c, f) => {
-    const flick = [0, 1, 0, 2, 1, 0][f % 6];
-    rect(c, ['#7cc0ff', '#a8dcff', '#5c94e0'][flick], 247, 189, 38, 20);
-    for (let i = 0; i < 6; i++) rect(c, '#e0f4ff', 249 + ((i * 7 + f * 3) % 34), 191 + i * 3, 4, 1);
-  });
-  const dish = A.image(A.bake('c25_ker_dish', 40, 40, c => {
-    blob(c, '#d8dce4', [[4, 6], [20, 2], [34, 10], [36, 24], [22, 30], [8, 22]]);
-    blob(c, '#a8acb8', [[10, 10], [22, 7], [30, 13], [30, 22], [20, 26], [12, 20]]);
-    stroke(c, '#5c5c6c', [[20, 16], [32, 4]], 2); rect(c, '#3c3c4c', 31, 2, 4, 4);
-    stroke(c, '#5c5c6c', [[18, 26], [18, 38]], 3); rect(c, '#4c4c5c', 12, 37, 12, 3);
-  }, { outline: true }), 226, 108);
-  // songs from far away arrive as notes drifting down the dish's beam
-  const tunes = ['#ff8ca8', '#8cf0b0', '#ffd870'];
-  let now = 0;
-  A.live((c, f) => {
-    for (let i = 0; i < 12; i++) {
-      const k = ((now / 2600) + i / 12) % 1, from = [[470, 20], [10, 30], [300, -10]][i % 3];
-      const x = from[0] + (258 - from[0]) * k + Math.sin(k * 9 + i) * 8, y = from[1] + (120 - from[1]) * k;
-      const col = tunes[i % 3];
-      oval(c, col, x, y, 3, 2.4); stroke(c, col, [[x + 2, y], [x + 2, y - 9]], 1); if (i % 2) stroke(c, col, [[x + 2, y - 9], [x + 6, y - 7]], 1);
-    }
-    for (let i = 0; i < 14; i++) { const r = rnd(i + 3), x = r() * W, y = 200 + r() * 60; if ((f + i * 2) % 10 < 5) rect(c, '#fff8a0', x + Math.sin(f / 3 + i) * 3, y, 2, 2); }
-  });
-  // a family on the roof terrace, and fronds right in front of us
-  A.image(A.bake('c25_ker_folk', W, H, c => {
-    // a family in the yard looking up at the new dish
-    figure(c, 140, 236, 1.1, '#e0e8f0'); figure(c, 156, 236, 0.8, '#c8486c', '#a87454'); figure(c, 340, 238, 1.1, '#6c8c4c');
-    for (const x of [140, 156, 340]) { c.globalAlpha = 0.35; oval(c, '#000000', x + 3, 237, 9, 2); c.globalAlpha = 1; }
-  }, { outline: true }));
-  A.image(A.bake('c25_ker_near', W, H, c => {
-    poly(c, '#24301c', [[-10, 236], [120, 230], [260, 240], [420, 228], [490, 234], [490, H], [-10, H]]);
-    onto(c, () => { const r = rnd(4); for (let i = 0; i < 160; i++) rect(c, r() > 0.5 ? '#34482c' : '#141c10', r() * W, 230 + r() * 40, 3 + r() * 8, 1); });
-    palm(c, 18, H + 10, 70, 22, '#101c14', '#2c4430'); palm(c, 470, H + 10, 90, -26, '#101c14', '#2c4430');
-    for (let i = 0; i < 7; i++) {           // banana leaves: broad, torn, leaning out from the stem
-      const x = i < 4 ? 46 + i * 20 : 390 + (i - 4) * 24, dir = i % 2 ? 1 : -1, len = 34 + (i * 7) % 14, y0 = 252 - (i * 5) % 12;
-      const tip = [x + dir * len, y0 - len * 0.7], mid = [x + dir * len * 0.5, y0 - len * 0.5];
-      stroke(c, '#1c3424', [[x, H], [x, y0]], 3);
-      blob(c, '#1c3c28', [[x, y0], [mid[0] - dir * 2, mid[1] - 10], tip, [mid[0] + dir * 6, mid[1] + 8]]);
-      stroke(c, '#4c7448', curve([[x, y0], mid, tip]), 1);
-      for (let k = 0.3; k < 0.9; k += 0.2) { const px = x + dir * len * k, py = y0 - len * 0.7 * k; stroke(c, '#0c1c10', [[px, py], [px + dir * 3, py + 6]], 1); }
-    }
-  }, { outline: '#0c1008' }));
-  return {
-    tick(t) {
-      now = t;
-      dish.setAngle(Math.sin(t / 1800) * 2);
-      glow.setAlpha(0.85 + 0.15 * Math.sin(t / 90));
-      zoomTo(A, 1 + 0.16 * ease(t / 7500), 250, 130);
-    }
-  };
 }
 
 // ---------------------------------------------------------------- shot 3: the rift
