@@ -14,6 +14,8 @@ import ch10 from './ch10.js';
 import ch11 from './ch11.js';
 import ch12 from './ch12.js';
 import ch13 from './ch13.js';
+import ch14 from './ch14.js';
+import ch15 from './ch15.js';
 import ch16 from './ch16.js';
 import ch17 from './ch17.js';
 import ch18 from './ch18.js';
@@ -30,7 +32,7 @@ import ch28 from './ch28.js';
 import ch29 from './ch29.js';
 import ch30 from './ch30.js';
 
-const SETS = { ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8, ch9, ch10, ch11, ch12, ch13, ch16, ch17, ch18, ch19, ch20, ch21, ch22, ch23, ch24, ch25, ch26, ch27, ch28, ch29, ch30 };
+const SETS = { ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8, ch9, ch10, ch11, ch12, ch13, ch14, ch15, ch16, ch17, ch18, ch19, ch20, ch21, ch22, ch23, ch24, ch25, ch26, ch27, ch28, ch29, ch30 };
 
 export function animShot(name) {
   const [set, shot] = String(name || '').split('/');
