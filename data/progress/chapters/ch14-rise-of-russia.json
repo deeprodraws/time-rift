@@ -1,0 +1,572 @@
+{
+  "chapter": "ch14-rise-of-russia",
+  "number": 14,
+  "collection": "Keeper of the Tsars",
+  "codex": [
+    {
+      "id": "c14-ivan3",
+      "name": "Ivan III, the Great",
+      "type": "person",
+      "year": "1462 to 1505",
+      "text": "Ivan III, called Ivan the Great, ruled from 1462 to 1505. He organized a strong army, and by 1480 Moscow no longer paid anything to the Mongols. He gained a vast kingdom that ran from the borders of the Polish Lithuanian kingdom to the Ural Mountains.",
+      "why": "He freed Russia from the Mongols and gave the new Russian government a military focus that it kept for a long time.",
+      "links": [
+        "c14-third-rome",
+        "c14-ivan4",
+        "c14-onion-domes"
+      ],
+      "src": "p-03",
+      "hint": "Meet Ivan III near the Kremlin palace in Moscow",
+      "find": [
+        {
+          "term": "Ivan III"
+        },
+        {
+          "flag": "ivan_met"
+        }
+      ]
+    },
+    {
+      "id": "c14-ivan4",
+      "name": "Ivan IV, the Terrible",
+      "type": "person",
+      "year": "1533 to 1584",
+      "text": "Ivan IV ruled from 1533 to 1584 and was justly called Ivan the Terrible. He killed or exiled many boyars, the powerful landlord nobles, because he suspected them of plotting against him. In one of his violent rages he killed his own son and heir.",
+      "why": "He strengthened the tsar's autocracy against the nobles, kept conquering new lands, and brought printing to Russia.",
+      "links": [
+        "c14-ivan3",
+        "c14-cossacks",
+        "c14-time-of-troubles"
+      ],
+      "src": "p-04",
+      "hint": "Find the tsar on the southern frontier",
+      "find": [
+        {
+          "term": "Ivan IV"
+        },
+        {
+          "term": "Boyars"
+        },
+        {
+          "flag": "ivan4_met"
+        }
+      ]
+    },
+    {
+      "id": "c14-alexis",
+      "name": "Alexis Romanov",
+      "type": "person",
+      "text": "Alexis Romanov came after Michael, the first Romanov tsar. Alexis abolished the assemblies of nobles and took new powers over the Russian church. In his time, new laws bound peasants to the land and limited their chances to travel.",
+      "why": "He brought back the Orthodox tradition of state control over the church and made serfdom tighter.",
+      "links": [
+        "c14-old-believers",
+        "c14-serfdom",
+        "c14-peter"
+      ],
+      "src": "p-07",
+      "hint": "A weary pilgrim in the serf village has lost something",
+      "find": [
+        {
+          "secret": "c14-s-exile"
+        }
+      ]
+    },
+    {
+      "id": "c14-peter",
+      "name": "Peter the Great",
+      "type": "person",
+      "year": "1689 to 1725",
+      "text": "Peter I, the son of Tsar Alexis, ruled from 1689 to 1725. He stood 6 feet 8 inches tall, traveled in the West in disguise, and worked as a ship's carpenter in Holland. He won land on the Baltic Sea from Sweden and moved the capital to his new city, St. Petersburg.",
+      "why": "He built up the tsar's power and copied chosen Western ways, mostly to make Russia's military stronger.",
+      "links": [
+        "c14-westernization",
+        "c14-alexis",
+        "c14-catherine"
+      ],
+      "src": "p-07",
+      "hint": "Meet the very tall tsar at the St. Petersburg shipyard",
+      "find": [
+        {
+          "term": "Peter the Great"
+        },
+        {
+          "term": "St. Petersburg"
+        },
+        {
+          "flag": "peter_met"
+        },
+        {
+          "flag": "petersburg_done"
+        }
+      ]
+    },
+    {
+      "id": "c14-catherine",
+      "name": "Catherine the Great",
+      "type": "person",
+      "year": "1762 to 1796",
+      "text": "Catherine was born a Prussian princess and became Orthodox after her marriage to the heir to the Russian throne was arranged. Officers of the palace guard made her empress in 1762. She flirted with Enlightenment ideas but gave nobles new powers over their serfs.",
+      "why": "Like Peter, she copied the West only selectively, showing an enlightened image while she kept a firm hold on power.",
+      "links": [
+        "c14-instruction",
+        "c14-partitions",
+        "c14-peasant-revolts",
+        "c14-radishchev"
+      ],
+      "src": "p-12",
+      "hint": "Meet the empress at her palace, or seal the rift in her garden",
+      "find": [
+        {
+          "term": "Catherine the Great"
+        },
+        {
+          "flag": "cat_met"
+        },
+        {
+          "boss": true
+        }
+      ]
+    },
+    {
+      "id": "c14-radishchev",
+      "name": "Radishchev",
+      "type": "person",
+      "text": "Radishchev was a noble and one of the first Western-inspired radicals in Russia. He wanted serfdom abolished and a more liberal government. Catherine's police harassed him, and his writings were banned.",
+      "why": "He was an early sign of a radical intelligentsia that kept growing in Russia despite government repression.",
+      "links": [
+        "c14-catherine",
+        "c14-peasant-revolts"
+      ],
+      "src": "p-12",
+      "hint": "Find the troubled noble in Catherine's garden",
+      "find": [
+        {
+          "term": "Radishchev"
+        },
+        {
+          "flag": "rad_met"
+        },
+        {
+          "secret": "c14-s-sealed-room"
+        }
+      ]
+    },
+    {
+      "id": "c14-time-of-troubles",
+      "name": "The Time of Troubles",
+      "type": "event",
+      "year": "1604 to 1613",
+      "text": "Ivan IV died without an heir, and nobles competed with each other for power while Sweden and Poland attacked Russia. In 1613 an assembly of boyars chose a member of the Romanov family as tsar. The Romanov dynasty ruled Russia until the great revolution of 1917.",
+      "why": "The Time of Troubles put no lasting limits on the tsar's power, and the new Romanov tsars went back to expanding Russia.",
+      "links": [
+        "c14-ivan4",
+        "c14-alexis"
+      ],
+      "src": "p-07",
+      "hint": "Look for time shards in the serf village",
+      "find": [
+        {
+          "term": "Time of Troubles"
+        },
+        {
+          "term": "Romanov dynasty"
+        },
+        {
+          "scroll": "Time of Troubles"
+        }
+      ]
+    },
+    {
+      "id": "c14-peasant-revolts",
+      "name": "Razin and Pugachev revolts",
+      "type": "event",
+      "year": "1670 and the 1770s",
+      "text": "In 1670 a great serf revolt under Stepan Razin declared freedom from landlord control. In the 1770s the Cossack chieftain Emelian Pugachev claimed to be the true tsar and promised an end to serfdom, taxes and military conscription. Both revolts were finally put down.",
+      "why": "Most peasants stayed loyal to the tsar but bitterly resented their landlords, so revolts against landlord power kept coming back.",
+      "links": [
+        "c14-serfdom",
+        "c14-catherine",
+        "c14-radishchev"
+      ],
+      "src": "p-16",
+      "hint": "Hear the elder's news in the village, or meet a prisoner at court",
+      "find": [
+        {
+          "term": "Stepan Razin"
+        },
+        {
+          "term": "Pugachev"
+        },
+        {
+          "flag": "village_done"
+        },
+        {
+          "flag": "pug_met"
+        }
+      ]
+    },
+    {
+      "id": "c14-partitions",
+      "name": "The Partitions of Poland",
+      "type": "event",
+      "year": "1772, 1793 and 1795",
+      "text": "Poland's government was very weak, because any member of the nobility could veto an important measure in its parliament. Russia, Prussia and Austria divided Poland in three partitions, in 1772, 1793 and 1795. Poland disappeared as an independent state, and Russia took the largest share.",
+      "why": "The partitions gave Russia a base for more and more involvement in the affairs of Europe.",
+      "links": [
+        "c14-catherine"
+      ],
+      "src": "p-13",
+      "hint": "Help the envoy to Poland at Catherine's court",
+      "find": [
+        {
+          "term": "Partitions of Poland"
+        },
+        {
+          "flag": "env_quiz"
+        },
+        {
+          "flag": "court_done"
+        }
+      ]
+    },
+    {
+      "id": "c14-third-rome",
+      "name": "Tsar and the Third Rome",
+      "type": "concept",
+      "text": "The early tsars claimed descent from Rurik, the legendary founder of Russia. They called Russia the third Rome, after Rome and Byzantium, with a Christian mission. In Central Asia the tsar called himself khan of the north, and Muslim leaders swore loyalty to him on the Qur'an.",
+      "why": "These claims made the tsars' power look legitimate, but they mixed the image of a gentle Christian ruler with that of an all-powerful khan.",
+      "links": [
+        "c14-ivan3",
+        "c14-multinational"
+      ],
+      "src": "p-02",
+      "hint": "Read the time shards in Moscow, or swear an oath on the steppe",
+      "find": [
+        {
+          "term": "Tsar"
+        },
+        {
+          "term": "Third Rome"
+        },
+        {
+          "term": "Khan of the North"
+        },
+        {
+          "scroll": "Rurik dynasty"
+        },
+        {
+          "flag": "oath"
+        },
+        {
+          "secret": "c14-s-genealogy"
+        }
+      ]
+    },
+    {
+      "id": "c14-serfdom",
+      "name": "Russian serfdom",
+      "type": "concept",
+      "year": "1649",
+      "text": "Before the Mongols, most Russian peasants were free farmers. Later many fell into debt and had to accept servile status under noble landlords. A law of 1649 made serfdom hereditary, and landlords could tax, police and even sell their serfs.",
+      "why": "Serfdom grew harsher in Russia just as it was easing in Western Europe, until it was very close to outright slavery.",
+      "links": [
+        "c14-peasant-revolts",
+        "c14-grain-trade",
+        "c14-alexis"
+      ],
+      "src": "p-14",
+      "hint": "Hear the village elder's story",
+      "find": [
+        {
+          "term": "Serfs"
+        },
+        {
+          "flag": "elder_met"
+        },
+        {
+          "scroll": "1785"
+        }
+      ]
+    },
+    {
+      "id": "c14-cossacks",
+      "name": "The Cossacks",
+      "type": "concept",
+      "text": "Cossacks were peasant-adventurers who settled newly seized lands, especially in the south, and many had fled serfdom. They combined farming with daring military feats on horseback. In the 1500s they conquered the Caspian Sea area and moved across the Urals into Western Siberia.",
+      "why": "Cossack pioneers gave Russia the fighters and settlers it needed to keep pushing its frontier outward.",
+      "links": [
+        "c14-ivan4",
+        "c14-multinational"
+      ],
+      "src": "p-05",
+      "hint": "Visit the Cossack camp on the steppe",
+      "find": [
+        {
+          "term": "Cossacks"
+        },
+        {
+          "flag": "ataman_met"
+        },
+        {
+          "secret": "c14-s-twin-stones"
+        }
+      ]
+    },
+    {
+      "id": "c14-old-believers",
+      "name": "The Old Believers",
+      "type": "concept",
+      "text": "Tsar Alexis wanted to purge the church of superstitions and errors that he believed had crept in during Mongol times. Religious conservatives who refused his reforms were called Old Believers. Many were exiled to Siberia or Southern Russia, where they kept their religion.",
+      "why": "Even as exiles, the Old Believers helped spread Russian settlement into new lands.",
+      "links": [
+        "c14-alexis"
+      ],
+      "src": "p-07",
+      "hint": "Talk to the villager who keeps the old faith",
+      "find": [
+        {
+          "term": "Old Believers"
+        },
+        {
+          "flag": "ob_met"
+        },
+        {
+          "secret": "c14-s-church-book"
+        }
+      ]
+    },
+    {
+      "id": "c14-westernization",
+      "name": "Peter's Westernization",
+      "type": "concept",
+      "text": "Peter made male nobles shave their beards and wear Western clothes, and with Western advisors he created Russia's first navy. Ballet and scientific academies came in too. But the changes were only for the upper class, and Peter did not try to involve ordinary Russians.",
+      "why": "Westernization was selective: it was meant to make the autocratic state stronger, not to bring in the West's new political ideas.",
+      "links": [
+        "c14-peter",
+        "c14-onion-domes",
+        "c14-instruction"
+      ],
+      "src": "p-11",
+      "hint": "Help Peter trim his nobles' beards",
+      "find": [
+        {
+          "term": "Westernization"
+        },
+        {
+          "learn": "beards"
+        },
+        {
+          "flag": "beards_won"
+        }
+      ]
+    },
+    {
+      "id": "c14-grain-trade",
+      "name": "Grain for the West",
+      "type": "concept",
+      "text": "By the 1700s, serf labor on noble estates grew grain surpluses that Western merchants bought to feed the growing cities of Western Europe. In return, the merchants sold luxury furnishings and clothing to Russian aristocrats. Most of this trade was in Western hands.",
+      "why": "Like Latin America, Russia became a supplier of food and raw materials built on cheap forced labor, which made it depend on Western markets.",
+      "links": [
+        "c14-serfdom"
+      ],
+      "src": "p-15",
+      "hint": "Someone dropped something by the harbor in St. Petersburg",
+      "find": [
+        {
+          "secret": "c14-s-grain-ledger"
+        }
+      ]
+    },
+    {
+      "id": "c14-multinational",
+      "name": "A multinational empire",
+      "type": "concept",
+      "text": "Russia's expansion added many new peoples, making it a multicultural empire like those of the Mughals and Ottomans. It included a large Muslim minority that was not pressed to blend into Russian culture. Of the new multinational empires, Russia's was the most successful, lasting until 1991.",
+      "why": "Russian and Ottoman expansion ended independent Central Asia, the age-old source of nomadic peoples and invasions.",
+      "links": [
+        "c14-third-rome",
+        "c14-cossacks"
+      ],
+      "src": "p-05",
+      "hint": "Open the sealed room behind Catherine's garden",
+      "find": [
+        {
+          "secret": "c14-s-sealed-room"
+        }
+      ]
+    },
+    {
+      "id": "c14-onion-domes",
+      "name": "Onion domes",
+      "type": "artifact",
+      "text": "The tsars brought Italian artists and architects to design churches and the royal palace in the Kremlin in Moscow. The architects changed Renaissance styles to fit Russian building traditions. The result was the ornate, onion-shaped domes of Russian churches.",
+      "why": "The domes show an early Russian habit of looking to the West for upper-class art and status.",
+      "links": [
+        "c14-ivan3",
+        "c14-westernization"
+      ],
+      "src": "p-06",
+      "hint": "Help the Italian architect at the cathedral",
+      "find": [
+        {
+          "term": "Onion domes"
+        },
+        {
+          "learn": "domes"
+        },
+        {
+          "flag": "domes_won"
+        }
+      ]
+    },
+    {
+      "id": "c14-instruction",
+      "name": "The Instruction of 1767",
+      "type": "artifact",
+      "year": "1767",
+      "text": "Catherine wrote her Instruction for the officials drafting a new code of Russian laws. It borrowed heavily from Western philosophers and said that Russia is a European State. It also said the sovereign must be absolute, because Russia's lands were so vast.",
+      "why": "Its reforms in law and punishment were never put into practice, which shows the gap between Catherine's image and her rule.",
+      "links": [
+        "c14-catherine",
+        "c14-westernization"
+      ],
+      "src": "p-10",
+      "hint": "Help the French guest at Catherine's court",
+      "find": [
+        {
+          "term": "Instruction of 1767"
+        },
+        {
+          "flag": "sort_won"
+        },
+        {
+          "scroll": "Instruction of 1767"
+        },
+        {
+          "secret": "c14-s-sealed-room"
+        }
+      ]
+    }
+  ],
+  "secrets": [
+    {
+      "id": "c14-s-genealogy",
+      "kind": "artifact",
+      "area": "moscow",
+      "at": [
+        42,
+        6
+      ],
+      "name": "A huge family tree book",
+      "sprite": "book",
+      "text": "A huge book of the tsar's family tree, filled with lives of the saints and church decisions. Ivan IV had books like this made to show that God meant Russia to be a truly Christian empire, ruled by tsars descended from Rurik.",
+      "codex": "c14-third-rome"
+    },
+    {
+      "id": "c14-s-church-book",
+      "kind": "artifact",
+      "area": "steppe",
+      "at": [
+        4,
+        21
+      ],
+      "name": "A worn church book",
+      "sprite": "book",
+      "text": "A worn church book, dropped near the southern road by someone in a hurry. Tsar Alexis wanted to clear the church of errors from the Mongol times. The Old Believers who refused his reforms were exiled to Siberia or Southern Russia.",
+      "codex": "c14-old-believers"
+    },
+    {
+      "id": "c14-s-grain-ledger",
+      "kind": "artifact",
+      "area": "petersburg",
+      "at": [
+        38,
+        18
+      ],
+      "name": "A merchant's ledger",
+      "sprite": "scroll",
+      "text": "A Western merchant's ledger, dropped near the harbor. One page lists grain bought from Russian noble estates to feed the cities of Western Europe. The other lists luxury furnishings and clothing sold to Russian aristocrats in return.",
+      "codex": "c14-grain-trade"
+    },
+    {
+      "id": "c14-s-exile",
+      "kind": "npc",
+      "area": "village",
+      "at": [
+        13,
+        4
+      ],
+      "name": "A weary pilgrim",
+      "look": "pilgrim",
+      "lines": [
+        "My brother would not give up the old faith, so they sent him away with the other Old Believers. Some went to Siberia, some to Southern Russia.",
+        "Even in exile, our people keep their religion. And wherever they settle, Russia grows a little bigger."
+      ],
+      "quest": {
+        "needs": "c14-s-church-book",
+        "before": [
+          "My brother left in such a hurry. He dropped his church book on the southern steppe, near the road that leads to this village.",
+          "Bring it back to me, and I will tell you about the tsar who sent our people away."
+        ],
+        "after": [
+          "His book! God keep you, traveler. Now listen.",
+          "The tsar was Alexis Romanov, who came after Michael, the first Romanov tsar. He abolished the assemblies of nobles and took new power over the church.",
+          "He said errors had crept into the church in the Mongol times. And in his day, new laws bound us peasants to the land and limited our travel."
+        ],
+        "codex": "c14-alexis"
+      }
+    },
+    {
+      "id": "c14-s-twin-stones",
+      "kind": "duo",
+      "area": "steppe",
+      "at": [
+        [
+          21,
+          15
+        ],
+        [
+          41,
+          16
+        ]
+      ],
+      "name": "The two old stones",
+      "text": "The stones grind open. Carved inside: the Cossacks were peasant pioneers who farmed and fought on horseback. In the 1500s they conquered the Caspian Sea area and crossed the Urals into Western Siberia, a land only thinly settled by nomadic Asian peoples.",
+      "codex": "c14-cossacks"
+    },
+    {
+      "id": "c14-s-sealed-room",
+      "kind": "room",
+      "area": "court",
+      "at": [
+        38,
+        1
+      ],
+      "name": "The sealed map room",
+      "needs": {
+        "codex": 11
+      },
+      "intro": "A quiet room hidden behind the palace garden. Maps of the empire cover the walls, and a few banned papers lie in a drawer.",
+      "items": [
+        {
+          "name": "A map of the whole empire",
+          "sprite": "map",
+          "text": "A map of Russia's empire, reaching from Eastern Europe across Central Asia and Siberia. Its growth added many new peoples, including a large Muslim minority that was not pressed to blend into Russian culture. This empire lasted until 1991.",
+          "codex": "c14-multinational"
+        },
+        {
+          "name": "Banned pages",
+          "sprite": "scroll",
+          "text": "Pages by a noble named Radishchev, who saw peasants barely able to work their own plots. He wrote: Tremble, cruel-hearted landlord! On the brow of each of your peasants I see your condemnation written.",
+          "codex": "c14-radishchev"
+        },
+        {
+          "name": "A copy of the Instruction",
+          "sprite": "book",
+          "text": "A copy of Catherine's Instruction of 1767. It says that Russia is a European State, and that the sovereign is absolute because such a vast land needs one ruler with full power. Catherine's successor later banned it as subversive.",
+          "codex": "c14-instruction"
+        }
+      ]
+    }
+  ]
+}

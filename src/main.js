@@ -10,6 +10,7 @@ import WorldScene from './scenes/WorldScene.js';
 import InteriorScene from './scenes/InteriorScene.js';
 import LobbyScene from './scenes/LobbyScene.js';
 import HubScene, { Unit1Scene, Unit2Scene, Unit3Scene, Unit4Scene, Unit5Scene, Unit6Scene, Unit7Scene, Unit8Scene } from './scenes/HubScene.js';
+import TavernScene from './scenes/TavernScene.js';
 import Ch1WorldScene, { Ch1ArtScene } from './chapters/ch1/Ch1WorldScene.js';
 import SailScene from './chapters/ch2/SailScene.js';
 import C4FieldScene from './chapters/ch4/FieldScene.js';
@@ -42,8 +43,10 @@ function installRelease(game) {
   window.addEventListener('blur', release);
   document.addEventListener('visibilitychange', release);
 }
+import { initProgress } from './progress/index.js';
 
 function start() {
+  initProgress();
   const z = calcZoom();
   const game = new Phaser.Game({
     type: Phaser.AUTO,
@@ -56,7 +59,7 @@ function start() {
     fps: { target: 60 },
     render: { antialias: false, powerPreference: 'high-performance' },
     banner: false,
-    scene: [BootScene, MenuScene, LobbyScene, HubScene, CutsceneScene, WorldScene, BattleScene, ArenaScene, ResultsScene, Ch1WorldScene, Ch1ArtScene, SailScene, C4FieldScene, Ch3World, Ch3Art, InteriorScene, Unit1Scene, Unit2Scene, Unit3Scene, Unit4Scene, Unit5Scene, Unit6Scene, Unit7Scene, Unit8Scene, ArchiveScene]
+    scene: [BootScene, MenuScene, LobbyScene, HubScene, TavernScene, CutsceneScene, WorldScene, BattleScene, ArenaScene, ResultsScene, Ch1WorldScene, Ch1ArtScene, SailScene, C4FieldScene, Ch3World, Ch3Art, InteriorScene, Unit1Scene, Unit2Scene, Unit3Scene, Unit4Scene, Unit5Scene, Unit6Scene, Unit7Scene, Unit8Scene, ArchiveScene]
   });
   installScaling(game);
   installRelease(game);

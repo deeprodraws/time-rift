@@ -29,7 +29,7 @@ function kit(c, ox = 0, oy = 0, lights = []) {
   const P = (col, x, y, w = 1, h = 1) => { c.fillStyle = col; c.fillRect(x, y, w, h); };
   const L = (x, y, r, col, a = 1) => lights.push({ x: x + ox, y: y + oy, r, col, a });
   const k = {
-    P, L, lights,
+    c, P, L, lights,
     shadow(x, y, w, h = 3, a = 0.3) { P(`rgba(24,12,48,${a})`, x, y, w, h); P(`rgba(24,12,48,${a / 2})`, x + 1, y + h, w - 2, 1); },
     cobbles(x0, y0, w, h, pal = ['#a8a3b2', '#b5b0c0', '#9d98a8', '#c0bbcb'], gap = '#7a7588') {
       P(gap, x0, y0, w, h);
