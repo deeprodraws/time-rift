@@ -2,6 +2,46 @@
 
 Last updated 2026-12-14. A new chat can start from this file: "Read TODO.md in the all-chapters worktree and do the next item."
 
+
+## D's play-test, chapters 16 and 17 (2026-12-17, build 9ef10a2)
+
+Branch in brackets. Tick only when fixed and seen in a picture.
+
+### [fix-sound]
+- [ ] 10 Moving between eras (Japan to Beijing) needs a whoosh, all chapters
+- [ ] 13 Boss win has no sound or music (ch16 arena)
+- [ ] 14 Rift close sound after the boss is terrible
+- [ ] 15 Victory screen has no music
+- [ ] 18 Music too loud in most chapters, loud even at the lowest Chromebook volume
+
+### [fix-ch16-art]
+- [ ] 2 Ride the Monsoon minigame looks basic and low effort (Calicut)
+- [ ] 4 Malacca water looks basic. Better water in all chapters
+- [ ] 5 Vasco da Gama's sprite is much smaller than everyone else
+- [ ] 7 Chief examiner sprite does not match the portrait
+- [ ] 8 Beijing flags cast no shadows, the whole map looks low effort
+- [ ] 9 Nagasaki ship minigame has low effort graphics
+
+### [fix-ch17]
+- [ ] 16 Cutscene ch17/oldOrder: hat does not cover the forehead (D thought this was fixed)
+- [ ] 17 Cutscene ch17/steam is the wrong, older version. D says it was revamped
+- [ ] 19 March on the Bastille is way too hard
+- [ ] 20 Robespierre looks angry while praising you. Console: Cannot read properties of null (reading 'cut')
+- [ ] 21 Mill minigames need sound effects and their own music
+- [ ] 22 "Shift over" text is hard to see
+- [ ] 25 Shift managing game: cannot play and read the history text at the bottom at once
+- [ ] 26 Berlin: entrance marker overlaps a steel pipe (bottom right)
+
+### [fix-engine]
+- [ ] 0 First load is very slow, add a loading screen
+- [ ] 1 East African trader's indoor portrait spills off and looks wrong (ch16)
+- [ ] 3 The info board after a minigame is just text on black, make it look good
+- [ ] 6 Finishing a collect quest in front of a building walks you into it
+- [ ] 11 Cannot open the Codex from the journal
+- [ ] 12 Boss fight: the boat ignores WASD for the first 5 seconds or so (ch16)
+- [ ] 23 Enter should do the action in every minigame where it fits
+- [ ] 24 Coal miner's indoor dialogue popup looks off (ch17)
+
 ## Rules
 - Work on `all-chapters` only, in `.claude/worktrees/all-chapters` (the main folder belongs to Claude Duet).
 - Never push to main or deploy without asking. Ask before each push.

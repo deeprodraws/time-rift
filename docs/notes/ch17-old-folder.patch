@@ -1,0 +1,515 @@
+diff --git a/src/cutscenes/ch17.js b/src/cutscenes/ch17.js
+index 1d50f78..62f2205 100644
+--- a/src/cutscenes/ch17.js
++++ b/src/cutscenes/ch17.js
+@@ -5,7 +5,7 @@
+ 
+ import { W, H } from '../config.js';
+ import { rect, poly, oval, blob, curve, stroke, onto, rnd, wash, cloud, mix } from '../core/anime.js';
+-import { INK, ease, zoomTo, talkFace, eyes, riftTear, heroParty } from './kit.js';
++import { INK, ease, zoomTo, talkFace, eyes, riftTear, heroParty, lips } from './kit.js';
+ 
+ // ---------------------------------------------------------------- small pieces
+ 
+@@ -72,9 +72,9 @@ function skin(c, pts, col, shade, edge = 104) {
+   c.restore();
+ }
+ 
+-function mouth(c, x, y, talk, lip = '#8a3830') {
++function mouth(c, x, y, talk, lip = '#8a3830', mood = 'smile') {
+   if (talk) { blob(c, '#3a0c14', [[x - 7, y - 1], [x, y - 3], [x + 7, y - 1], [x + 4, y + 7], [x - 4, y + 7]]); oval(c, '#c8505a', x, y + 4, 4, 1.6); }
+-  else stroke(c, lip, curve([[x - 7, y - 1], [x, y + 1], [x + 7, y - 1]]), 2);
++  else lips(c, x, y, 8, mood, lip);
+ }
+ 
+ // ---------------------------------------------------------------- people, big
+@@ -98,7 +98,7 @@ function noble(A, [talk, blink, sway]) {
+     blob(c, wsh, [[52, 40], [44, 70], [48, 100], [62, 112], [72, 80], [108, 80], [120, 112], [134, 100], [136, 70], [128, 40], [90, 20]]);
+     skin(c, [[64, 50], [76, 40], [104, 40], [116, 50], [117, 76], [106, 98], [90, 108], [74, 98], [63, 76]], '#fcd4bc', '#e4aa94', 102);
+     oval(c, '#f0a0a0', 72, 84, 6, 3.5); oval(c, '#e89090', 108, 84, 5, 3.5);
+-    mouth(c, 90, 92, talk, '#b04450');
++    mouth(c, 90, 92, talk, '#b04450', 'smirk');
+     rect(c, '#3a1c18', 101, 87, 2, 2);                        // a beauty spot
+     stroke(c, '#c8806c', [[91, 62], [96, 80], [88, 82]], 2);
+     eyes(c, 77, 103, 66, blink, { iris: '#4a6488', lid: '#fcd4bc', look: 0 });
+@@ -145,16 +145,18 @@ function patriot(A, [, blink, sway]) {
+     blob(c, '#e8e0d0', [[74, 108], [90, 104], [106, 108], [98, 128], [90, 120], [82, 128]]);
+     blob(c, '#7a4a28', [[58, 46], [54, 86], [66, 96], [70, 60], [112, 60], [116, 96], [126, 84], [122, 46]]);
+     skin(c, [[63, 50], [76, 42], [104, 42], [117, 50], [116, 78], [104, 100], [90, 109], [76, 100], [64, 78]], '#eab088', '#c48462', 101);
+-    mouth(c, 90, 93, 0);
++    mouth(c, 90, 93, 0, '#8a3830', 'frown');
+     stroke(c, '#a8684c', [[91, 62], [97, 80], [87, 82]], 2);
+     eyes(c, 77, 104, 67, blink, { iris: '#35546a', look: 1 });
+-    stroke(c, '#5a3418', [[66, 58], [76, 56], [86, 60]], 4, 3); stroke(c, '#5a3418', [[95, 60], [105, 56], [115, 58]], 3, 4);
++    stroke(c, '#5a3418', [[65, 56], [75, 57], [86, 61]], 4, 3); stroke(c, '#5a3418', [[95, 61], [105, 57], [116, 56]], 3, 4);
+     for (const [a, b] of [[70, 92], [78, 100], [102, 99], [109, 90], [90, 102]]) rect(c, '#b07c60', a, b, 2, 1);
+     // the three-cornered hat
+-    blob(c, '#24202c', [[62, 40], [66, 18], [90, 10], [114, 18], [118, 40], [90, 44]]);
++    c.save(); c.translate(0, -6);
++    blob(c, '#24202c', [[60, 52], [64, 20], [90, 10], [116, 20], [120, 52], [90, 58]]);
+     blob(c, '#16141e', [[30, 30], [58, 40], [90, 56], [122, 40], [150, 30], [136, 52], [108, 58], [90, 62], [72, 58], [44, 52]]);
+     stroke(c, '#d8b050', curve([[32, 31], [60, 42], [90, 56], [120, 42], [148, 31]]), 2);
+     oval(c, '#f4f0e4', 114, 36 + (sway ? 1 : 0), 7, 7); oval(c, '#2a2434', 114, 36 + (sway ? 1 : 0), 3, 3);
++    c.restore();
+     // the hand on the musket
+     c.save(); c.translate(16, -18);
+     blob(c, '#2c4a84', [[96, 232], [106, 174], [132, 164], [144, 184], [130, 232]]);
+@@ -178,10 +180,10 @@ function citizen(A, [talk, blink, sway]) {
+     poly(c, '#c8845c', [[79, 92], [101, 92], [103, 114], [90, 122], [77, 114]]);
+     skin(c, [[62, 52], [76, 42], [104, 42], [117, 52], [115, 76], [103, 98], [90, 107], [77, 98], [64, 76]], '#f0b894', '#cc8a6c', 103);
+     oval(c, '#e89478', 74, 84, 5, 3);
+-    mouth(c, 90, 91, talk, '#a83838');
++    mouth(c, 90, 91, talk, '#a83838', 'frown');
+     stroke(c, '#b87058', [[91, 64], [95, 79], [88, 81]], 2);
+     eyes(c, 77, 104, 66, blink, { iris: '#4a3018', look: -1 });
+-    stroke(c, '#3a2018', [[67, 58], [77, 54], [86, 57]], 3, 2); stroke(c, '#3a2018', [[95, 56], [105, 52], [114, 57]], 2, 3);
++    stroke(c, '#3a2018', [[67, 55], [77, 55], [86, 59]], 3, 2); stroke(c, '#3a2018', [[95, 59], [105, 54], [114, 54]], 2, 3);
+     blob(c, '#3a2018', [[60, 58], [64, 38], [90, 32], [116, 38], [122, 62], [104, 44], [88, 50], [74, 44]]);
+     // the liberty cap, its tip folded over
+     blob(c, '#c8303a', [[56, 40], [58, 20], [76, 6], [100, 4], [126, 10 + lift], [140, 30 + lift], [134, 48 + lift], [124, 30], [122, 42]]);
+@@ -226,18 +228,21 @@ function engineer(A, [, blink, sway]) {
+     blob(c, '#4a4c60', [[52, 46], [54, 24], [80, 12], [110, 16], [130, 32], [128, 48], [90, 40]]);
+     blob(c, '#66687e', [[64, 26], [82, 16], [106, 20], [86, 26], [70, 34]]);
+     blob(c, '#30303e', [[50, 46], [72, 40], [100, 40], [128, 48], [106, 54], [80, 50], [58, 54]]);
+-    // a rolled sleeve and the long spouted oil can
++    // two working arms: the far one hangs, the near one holds up the long spouted oil can
+     const dy = sway ? 3 : 0;
+-    blob(c, '#c8bca8', [[8, 214], [20, 166], [46, 158], [54, 184], [36, 214]]);
+-    stroke(c, '#c8bca8', [[30, 182], [40, 150]], 20, 17);
+-    c.save(); c.translate(0, -24);
+-    stroke(c, '#e0a078', [[40, 172], [56, 158 + dy]], 15, 11);
+-    poly(c, '#d8a040', [[48, 136 + dy], [74, 140 + dy], [72, 166 + dy], [46, 162 + dy]]);
+-    onto(c, () => { rect(c, '#f4d070', 50, 138 + dy, 4, 26); rect(c, '#9a6c24', 66, 138 + dy, 8, 28); });
+-    stroke(c, '#d8a040', curve([[50, 138 + dy], [32, 122 + dy], [14, 118 + dy]]), 4, 2);
+-    stroke(c, '#9a6c24', curve([[72, 142 + dy], [84, 148 + dy], [70, 162 + dy]]), 3);
+-    oval(c, '#e0a078', 62, 160 + dy, 11, 8);
+-    for (let i = 0; i < 3; i++) stroke(c, '#b87854', [[55 + i * 6, 154 + dy], [56 + i * 6, 164 + dy]], 1);
++    stroke(c, '#c8bca8', curve([[136, 132], [158, 164], [160, 214]]), 34, 28);
++    stroke(c, '#968a80', curve([[146, 140], [164, 168], [166, 212]]), 8, 6);
++    stroke(c, '#c8bca8', curve([[44, 132], [18, 162], [14, 190]]), 36, 28);
++    stroke(c, '#c8bca8', curve([[14, 190], [26, 180], [34, 164 + dy]]), 28, 22);
++    stroke(c, '#e0a078', [[32, 170 + dy], [50, 146 + dy]], 21, 17);
++    stroke(c, '#968a80', [[23, 166 + dy], [41, 179 + dy]], 7);
++    c.save(); c.translate(-12, -22);
++    poly(c, '#d8a040', [[48, 130 + dy], [82, 135 + dy], [79, 168 + dy], [45, 163 + dy]]);
++    onto(c, () => { rect(c, '#f4d070', 51, 133 + dy, 5, 32); rect(c, '#9a6c24', 72, 133 + dy, 10, 36); });
++    stroke(c, '#d8a040', curve([[52, 133 + dy], [32, 116 + dy], [10, 112 + dy]]), 5, 2);
++    stroke(c, '#9a6c24', curve([[80, 138 + dy], [96, 148 + dy], [78, 164 + dy]]), 4);
++    oval(c, '#e0a078', 62, 166 + dy, 16, 12);
++    for (let i = 0; i < 4; i++) stroke(c, '#b87854', [[50 + i * 7, 160 + dy], [52 + i * 7, 175 + dy]], 1);
+     c.restore();
+   }, { outline: true });
+ }
+@@ -401,8 +406,11 @@ function oldOrder(A) {
+     c.save(); c.beginPath(); c.ellipse(202, 61, 41, 37, 0, Math.PI, 0); c.rect(161, 60, 82, 122); c.clip();
+     for (let i = 0; i < 9; i++) {
+       let x = 214, y = 112, a = i / 9 * Math.PI * 2 + r();
+-      const pts = [[x, y]], len = Math.floor(1 + k * (3 + r() * 4));
+-      for (let j = 0; j < len; j++) { a += (r() - 0.5) * 0.9; x += Math.cos(a) * (9 + r() * 9); y += Math.sin(a) * (9 + r() * 9); pts.push([x, y]); }
++      const full = [[x, y]];          // the whole crack is decided first, then uncovered
++      for (let j = 0; j < 7; j++) { a += (r() - 0.5) * 0.9; x += Math.cos(a) * (9 + r() * 9); y += Math.sin(a) * (9 + r() * 9); full.push([x, y]); }
++      const reach = k * (3 + i % 4 + 1), n = Math.floor(reach), part = reach - n;
++      const pts = full.slice(0, n + 1), [p0, p1] = [full[n], full[n + 1]];
++      pts.push([p0[0] + (p1[0] - p0[0]) * part, p0[1] + (p1[1] - p0[1]) * part]);
+       stroke(c, '#4c3c5c', pts.map(([p, q]) => [p + 1, q + 1]), 2, 1);
+       stroke(c, '#ffffff', pts, 2, 1);
+     }
+@@ -634,18 +642,25 @@ function steam(A) {
+     const a = f * 0.2, CX = 56, CY = 168, R = 58;
+     const iron = '#38425c', lit = '#8c9cb4', ink = '#1c1424';
+     const ring = (r, col, w) => { const pts = []; for (let i = 0; i <= 32; i++) { const q = i / 32 * Math.PI * 2; pts.push([CX + Math.cos(q) * r, CY + Math.sin(q) * r]); } stroke(c, col, pts, w); };
+-    const tip = Math.sin(a) * 11, pin = [CX + Math.cos(a) * 26, CY + Math.sin(a) * 26];
++    const pin = [CX + Math.cos(a) * 26, CY + Math.sin(a) * 26];
++    // the beam rocks just far enough to keep the connecting rod one length
++    const PX = 54, PY = 98, ARM = 58, ROD = 89.6;
++    const dx = pin[0] - PX, dy = pin[1] - PY, d = Math.hypot(dx, dy);
++    const th = Math.atan2(dy, dx) - Math.acos(Math.max(-1, Math.min(1, (ARM * ARM + d * d - ROD * ROD) / (2 * ARM * d))));
++    const end = [PX + Math.cos(th) * ARM, PY + Math.sin(th) * ARM];
++    const tip = (end[1] - PY) * 62 / ARM;
+     const bar = (p, q, w) => { stroke(c, ink, [p, q], w + 3); stroke(c, iron, [p, q], w); stroke(c, lit, [[p[0] - 1, p[1] - w / 3], [q[0] - 1, q[1] - w / 3]], 2); };
+     // the column, the beam and its rods
+     poly(c, ink, [[42, 100], [66, 100], [80, H], [28, H]]); poly(c, '#4c3440', [[45, 102], [63, 102], [76, H], [32, H]]);
+     bar([54 - 62, 98 - tip], [54 + 62, 98 + tip], 11);
+-    bar([54 - 54, 98 - tip * 0.87], [2, 200], 5);
++    bar([54 - 54, 98 - tip * 0.87], [54 - 54, 200 - tip * 0.87], 5);
++    rect(c, ink, -9, 190, 18, 26); rect(c, '#6a5468', -7, 192, 14, 24); rect(c, '#e8b050', -9, 188, 18, 4);   // the pump it drives
+     oval(c, ink, 54, 98, 8, 8); oval(c, '#e8b050', 54, 98, 5, 5);
+     ring(R, ink, 12); ring(R, iron, 8); ring(R + 2, lit, 1); ring(R - 9, ink, 2);
+     for (let i = 0; i < 6; i++) { const q = a + i / 6 * Math.PI * 2; bar([CX, CY], [CX + Math.cos(q) * (R - 4), CY + Math.sin(q) * (R - 4)], 4); }
+     oval(c, ink, CX, CY, 13, 13); oval(c, '#e8b050', CX, CY, 9, 9); oval(c, '#fff0b0', CX - 2, CY - 2, 3, 3);
+-    bar([54 + 58, 98 + tip * 0.94], pin, 5);
+-    oval(c, ink, 112, 98 + tip * 0.94, 5, 5); oval(c, '#e8b050', 112, 98 + tip * 0.94, 3, 3);
++    bar(end, pin, 5);
++    oval(c, ink, end[0], end[1], 5, 5); oval(c, '#e8b050', end[0], end[1], 3, 3);
+     oval(c, ink, pin[0], pin[1], 6, 6); oval(c, '#e8b050', pin[0], pin[1], 4, 4);
+     rect(c, ink, -2, 212, 138, 60); rect(c, '#5c3844', 0, 214, 134, 56); rect(c, '#a86458', 0, 214, 134, 3);
+     for (let x = 8; x < 130; x += 20) oval(c, '#e8b050', x, 222, 2, 2);
+diff --git a/src/cutscenes/closeup.js b/src/cutscenes/closeup.js
+index 4c51dd5..6a945ae 100644
+--- a/src/cutscenes/closeup.js
++++ b/src/cutscenes/closeup.js
+@@ -22,8 +22,41 @@ export function limbs(c, col, pts, w0, w1) {
+   for (let i = 1; i < pts.length; i++) capsule(c, col, pts[i - 1], pts[i], at(i - 1), at(i));
+ }
+ 
++// An elbow is round, not a corner: the middle point of three becomes a soft bend.
++export function bend(pts) {
++  if (pts.length !== 3) return pts;
++  const [a, b, c] = pts, p = [a[0] + (b[0] - a[0]) * 0.45, a[1] + (b[1] - a[1]) * 0.45], q = [c[0] + (b[0] - c[0]) * 0.45, c[1] + (b[1] - c[1]) * 0.45], out = [a];
++  for (let i = 0; i <= 8; i++) { const k = i / 8, j = 1 - k; out.push([0, 1].map(n => j * j * p[n] + 2 * j * k * b[n] + k * k * q[n])); }
++  return [...out, c];
++}
++
++// A bare forearm: full below the elbow, narrow at the wrist, the flesh hanging under the bone.
++export function forearm(sheet, t, a, b, w0, w1, o = {}) {
++  const d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / d, ny = (b[0] - a[0]) / d, under = o.under ?? (ny >= 0 ? 1 : -1);
++  const wide = k => w1 + (w0 - w1) * (k < 0.28 ? 0.86 + 0.14 * Math.sin(k / 0.28 * Math.PI / 2) : (1 + Math.cos((k - 0.28) / 0.72 * Math.PI)) / 2);
++  const at = (k, v) => [a[0] + (b[0] - a[0]) * k + nx * v * under, a[1] + (b[1] - a[1]) * k + ny * v * under];
++  const ks = [...Array(15)].map((_, i) => i / 14), top = ks.map(k => at(k, -wide(k) * 0.46)), low = ks.map(k => at(k, wide(k) * 0.54));
++  sheet(g => {
++    poly(g, t.skin, [...top, ...low.slice().reverse()]); oval(g, t.skin, a[0], a[1], w0 * 0.43, w0 * 0.43);
++    onto(g, () => {
++      poly(g, mix(t.skin, t.shade, 0.5), [...ks.map(k => at(k, wide(k) * 0.12)), at(1.1, w1), at(-0.3, w0)]);
++      poly(g, t.shade, [...ks.map(k => at(k, wide(k) * 0.26)), at(1.1, w1), at(-0.3, w0)]);
++      stroke(g, t.light, ks.slice(1, 12).map(k => at(k, -wide(k) * 0.3)), 3, 1);
++      stroke(g, mix(t.skin, t.shade, 0.6), [at(0.62, -w1 * 0.05), at(0.94, w1 * 0.04)], 1);
++    });
++  });
++}
++
++// The mouth of a sleeve, wrapped round the arm at (x, y): a curved band, with the dark
++// inside of the sleeve showing on the far side. a: the way the arm runs on from here.
++export function cuff(sheet, x, y, a, w, col, trim, inside = '#2c1c20') {
++  const arc = (r, dx) => { const P = place(x, y, a); return P([...Array(9)].map((_, i) => { const v = -1 + i / 4; return [dx + r * Math.sqrt(Math.max(0, 1 - v * v)), v * w / 2]; })); };
++  sheet(g => { stroke(g, inside, arc(w * 0.2, 3), 3); stroke(g, col, arc(w * 0.2, 0), 7); stroke(g, trim, arc(w * 0.2, 1), 2); });
++}
++
+ // A sleeve or bare forearm: shaded underneath, lit on top, with folds.
+ export function sleeve(sheet, pts, w0, w1, col, o = {}) {
++  pts = bend(pts);
+   sheet(g => {
+     limbs(g, col, pts, w0, w1);
+     onto(g, () => {
+@@ -127,7 +160,6 @@ export function bigHead(c, sheet, o) {
+   const jaw = { full: [[121, 98], [108, 112], [92, 112], [76, 100]], strong: [[121, 96], [116, 108], [104, 115], [92, 112], [76, 99]], soft: [[121, 92], [115, 105], [105, 112], [93, 108], [77, 95]] }[o.jaw ?? 'full'];
+   sheet(g => {
+     poly(g, t.skin, curve([[64, 56], [74, 42], [108, 42], [121, 52], [121, 64], [123, 78], ...jaw, [66, 80]], true));
+-    poly(g, t.skin, curve(n ? [[112, 60], [119, 62], [125, 72], [131, 83], [127, 88], [114, 88], [108, 80]] : [[112, 62], [118, 64], [122, 73], [128, 82], [124, 87], [114, 87], [108, 80]], true));
+     onto(g, () => {
+       poly(g, t.shade, [[58, 40], [80, 40], [76, 60], [79, 76], [75, 90], [84, 104], [92, 116], [58, 116]]);
+       for (let y = 44; y < 100; y += 2) rect(g, t.shade, y < 60 ? 78 : y < 76 ? 77 : 76, y, 3, 1);
+@@ -135,19 +167,22 @@ export function bigHead(c, sheet, o) {
+       poly(g, t.light, [[96, 46], [118, 48], [121, 56], [108, 58], [98, 55]]);
+       oval(g, mix(t.skin, t.light, 0.45), 92, 81, 8, 4);
+       g.globalAlpha = o.blush ?? 0.16; oval(g, '#e05050', 90, 87, 8, 4); g.globalAlpha = 1;
+-      const tip = n ? [128, 83] : [125, 82];
+-      stroke(g, t.light, [[116, 64], [121, 74], tip], 3, 2);
+-      stroke(g, t.shade, curve([[106, 62], [108, 72], [106, 82], [109, 87]]), 2, 1);
+-      poly(g, t.shade, [[108, 85], [128, 85], [124, 90], [110, 90]]); rect(g, t.dark, 116, n ? 86 : 85, 5, 2);
++      // nose: it starts between the eyes and stays inside the face, the far eye sits past it
++      const ny = n ? 84 : 82, tip = n ? 109 : 107;
++      poly(g, t.shade, curve([[103, 62], [106, 70], [tip + 3, ny - 4], [tip + 4, ny + 1], [tip, ny + 4], [tip - 4, ny - 4], [102, 70]], true));
++      stroke(g, t.light, curve([[102, 65], [104, 73], [tip - 2, ny - 3]]), 3, n ? 4 : 3);
++      oval(g, mix(t.skin, t.light, 0.5), tip - 2, ny - 1, n ? 4 : 3, 3);
++      stroke(g, t.dark, curve([[tip - 9, ny - 2], [tip - 10, ny + 2], [tip - 6, ny + 4], [tip, ny + 4], [tip + 4, ny + 1]]), 1);
++      rect(g, t.dark, tip - 7, ny + 2, 3, 2);
+       rect(g, t.shade, 84, 61, 14, 2); rect(g, t.shade, 110, 61, 9, 2);
+       if (o.old) { for (const p of [[[96, 50], [106, 49], [118, 51]], [[94, 54], [104, 53], [112, 54]], [[78, 70], [82, 72]], [[78, 75], [82, 75]], [[84, 77], [91, 78], [97, 77]], [[102, 88], [98, 94]]]) stroke(g, t.shade, curve(p), 1); }
+     });
+   });
+-  bigEye(c, 91, 69, o.blink, { ...o, t }); bigEye(c, 115, 69, o.blink, { ...o, t, eye: (o.eye ?? 6) - 0.6 });
++  bigEye(c, 89, 69, o.blink, { ...o, t }); bigEye(c, 114, 69, o.blink, { ...o, t, eye: (o.eye ?? 6) - 1 });
+   const b = o.brow ?? '#2c1814', bw = o.browW ?? 4, low = o.stern ? 3 : 0, up = o.wide ? -3 : 0;
+   stroke(c, b, curve([[78, 62 + up], [85, 57 + up], [93, 57 + up + low * 0.4], [101, 61 + low + up]]), bw, 2);
+   stroke(c, b, curve([[108, 60 + low + up], [114, 56 + up + low * 0.4], [121, 59 + up]]), bw, 2);
+-  if (o.jaw && o.jaw !== 'full') mouthOf(c, o, 111, 99);
++  if (o.jaw && o.jaw !== 'full') mouthOf(c, o, 107, 98);
+ }
+ 
+ // Lips with a top, a bottom and a line between, or open to speak.
+@@ -176,11 +211,25 @@ export function fullBeard(c, sheet, { col, hi, lo, lip = '#b85c4c', talk = 0, lo
+     });
+   });
+   if (mouth) {
+-    if (talk) { oval(c, '#3a0c14', 110, 103, 8, 5); rect(c, '#fff4e8', 105, 99, 10, 2); oval(c, '#b84850', 110, 106, 5, 2); }
+-    else { oval(c, lip, 110, 102, 8, 3); rect(c, '#5c2024', 103, 101, 15, 1); rect(c, mix(lip, '#ffe0d0', 0.4), 107, 103, 7, 1); }
++    if (talk) { oval(c, '#3a0c14', 107, 103, 8, 5); rect(c, '#fff4e8', 102, 99, 10, 2); oval(c, '#b84850', 107, 106, 5, 2); }
++    else { oval(c, lip, 107, 102, 8, 3); rect(c, '#5c2024', 100, 101, 15, 1); rect(c, mix(lip, '#ffe0d0', 0.4), 104, 103, 7, 1); }
+   }
+   sheet(g => {
+-    poly(g, mix(col, hi, 0.25), curve([[92, 101], [94, 96], [103, 91], [116, 90], [124, 91], [129, 96], [122, 99], [114, 97], [104, 100], [96, 104]], true));
+-    onto(g, () => stroke(g, hi, curve([[96, 99], [104, 94], [114, 93], [124, 94]]), 1));
++    poly(g, mix(col, hi, 0.25), curve([[90, 102], [92, 97], [100, 93], [107, 94], [114, 93], [121, 96], [123, 101], [115, 99], [107, 98], [99, 101]], true));
++    onto(g, () => stroke(g, hi, curve([[94, 99], [101, 95], [107, 96], [114, 95], [120, 97]]), 1));
+   }, null);
+ }
++
++// A sleeve is outlined all round, but at the shoulder it is one garment with the coat.
++// Rub out that line inside the ellipse, leaving the outside edge of the picture alone.
++export function melt(c, x, y, rx, ry) {
++  const w = c.canvas.width, h = c.canvas.height, d = c.getImageData(0, 0, w, h), a = d.data, was = new Uint8ClampedArray(a);
++  const R = parseInt(INK.slice(1, 3), 16), G = parseInt(INK.slice(3, 5), 16), B = parseInt(INK.slice(5, 7), 16);
++  const at = (u, v) => (v * w + u) * 4, solid = (u, v) => u >= 0 && v >= 0 && u < w && v < h && was[at(u, v) + 3] > 120;
++  const ink = i => was[i] === R && was[i + 1] === G && was[i + 2] === B;
++  for (let v = Math.max(0, Math.floor(y - ry)); v < Math.min(h, y + ry); v++) for (let u = Math.max(0, Math.floor(x - rx)); u < Math.min(w, x + rx); u++) {
++    if (((u - x) / rx) ** 2 + ((v - y) / ry) ** 2 > 1 || !solid(u, v) || !ink(at(u, v)) || !solid(u - 2, v) || !solid(u + 2, v) || !solid(u, v - 2) || !solid(u, v + 2)) continue;
++    for (const [p, q] of [[0, -1], [1, 0], [1, -1], [0, 1], [-1, 0], [2, 0], [0, -2]]) if (solid(u + p, v + q) && !ink(at(u + p, v + q))) { const i = at(u, v), j = at(u + p, v + q); a[i] = was[j]; a[i + 1] = was[j + 1]; a[i + 2] = was[j + 2]; break; }
++  }
++  c.putImageData(d, 0, 0);
++}
+diff --git a/src/cutscenes/heroes.js b/src/cutscenes/heroes.js
+index 9e51fb6..88aa031 100644
+--- a/src/cutscenes/heroes.js
++++ b/src/cutscenes/heroes.js
+@@ -5,13 +5,14 @@
+ 
+ import { rect, poly, oval, blob, curve, stroke, onto, outline } from '../core/anime.js';
+ import { castTone, paintedSkin } from '../core/skin.js';
++import { fuse, hand as drawHand } from './limbs.js';
+ 
+ export const HERO_W = 96, HERO_H = 120, HERO_FRAMES = 8;
+ export const HERO_FOOT = 113;   // where the boots touch the ground
+ const CX = 48, INK = '#1c1026';
+ 
+ // One outlined piece laid over what is already there.
+-function part(c, paint, line = INK) {
++export function part(c, paint, line = INK) {
+   const k = document.createElement('canvas');
+   k.width = HERO_W; k.height = HERO_H;
+   const p = k.getContext('2d', { willReadFrequently: true });
+@@ -22,7 +23,7 @@ function part(c, paint, line = INK) {
+ 
+ // A hanging cloth. y0..y1, half width w0 at the top and w1 at the hem.
+ // phase runs 0..2PI over one loop, wind is how far the hem is carried sideways.
+-function cloth(c, { y0, y1, w0, w1, wind, phase, base, dark, light, hem, trim, folds = 3, waist = 0 }) {
++export function cloth(c, { y0, y1, w0, w1, wind, phase, base, dark, light, hem, trim, folds = 3, waist = 0 }) {
+   const N = 12, at = (u, k) => {                    // u: -1 left edge .. 1 right edge, k: 0 top .. 1 hem
+     const swing = wind * Math.pow(k, 1.6) + Math.sin(phase - k * 4 + u * 0.7) * 3.2 * k;
+     const lift = Math.sin(phase - 4 + u * 2.6) * 2.4 * k * k - Math.abs(wind) * 0.25 * k * k * (u * Math.sign(wind) > 0 ? 1 : 0);
+@@ -45,7 +46,7 @@ function cloth(c, { y0, y1, w0, w1, wind, phase, base, dark, light, hem, trim, f
+ }
+ 
+ // A leg with a thigh, a knee and a boot whose toe points where the hero looks.
+-function leg(c, dir, hip, knee, foot, col, hi, boot, cuff) {
++export function leg(c, dir, hip, knee, foot, col, hi, boot, cuff) {
+   part(c, p => {
+     stroke(p, col, [[CX + hip, 74], [CX + knee, 91]], 10, 7);
+     stroke(p, col, [[CX + knee, 91], [CX + foot, 104]], 7, 5);
+@@ -59,7 +60,7 @@ function leg(c, dir, hip, knee, foot, col, hi, boot, cuff) {
+ }
+ 
+ // Shoulders that slope, a waist that draws in, then the hips.
+-function torso(c, col, shade, dir) {
++export function torso(c, col, shade, dir) {
+   part(c, p => {
+     poly(p, col, [[CX - 5, 41], [CX + 5, 41], [CX + 14, 47], [CX + 9, 66], [CX + 11, 78], [CX - 11, 78], [CX - 9, 66], [CX - 14, 47]]);
+     onto(p, () => poly(p, shade, [[CX - dir * 2, 40], [CX - dir * 16, 44], [CX - dir * 16, 80], [CX - dir * 4, 80]]));
+@@ -67,24 +68,23 @@ function torso(c, col, shade, dir) {
+ }
+ 
+ // Upper arm and forearm with a bend at the elbow, a cuff and a hand with a thumb.
+-function arm(c, s, col, hi, glove, hand = [20, 76], elbow = [19, 62], cuff) {
+-  part(c, p => {
+-    stroke(p, col, [[CX + s * 12, 48], [CX + s * elbow[0], elbow[1]]], 8, 6);
+-    stroke(p, col, [[CX + s * elbow[0], elbow[1]], [CX + s * hand[0], hand[1] - 3]], 6, 4);
+-    oval(p, col, CX + s * 12, 48, 5, 5);
+-    onto(p, () => stroke(p, hi, [[CX + s * 13, 46], [CX + s * (elbow[0] + 1), elbow[1] - 2]], 2, 1));
+-  });
+-  part(c, p => {
+-    const x = CX + s * hand[0], y = hand[1];
+-    glove = paintedSkin(glove, inTone);
+-    if (cuff) rect(p, cuff, x - 3, y - 5, 7, 3);
+-    oval(p, glove, x, y, 3.5, 3.5); rect(p, glove, x - s * 4, y - 2, 3, 3);
+-  });
++export function arm(c, s, col, hi, glove, hand = [20, 76], elbow = [19, 62], cuff) {
++  const k = document.createElement('canvas'); k.width = HERO_W; k.height = HERO_H;
++  const p = k.getContext('2d', { willReadFrequently: true });
++  stroke(p, col, [[CX + s * 11, 49], [CX + s * elbow[0], elbow[1]]], 9, 6);
++  stroke(p, col, [[CX + s * elbow[0], elbow[1]], [CX + s * hand[0], hand[1] - 3]], 6, 5);
++  oval(p, col, CX + s * 11, 49, 5, 5); oval(p, col, CX + s * elbow[0], elbow[1], 3.4, 3.4);
++  onto(p, () => stroke(p, hi, [[CX + s * 13, 46], [CX + s * (elbow[0] + 1), elbow[1] - 2]], 2, 1));
++  outline(p, HERO_W, HERO_H, INK);
++  fuse(p, c, CX + s * 11, 49);          // the sleeve grows out of the shoulder
++  c.drawImage(k, 0, 0);
++  drawHand(c, CX + s * hand[0], hand[1] + 1, s, 'fist', paintedSkin(glove, inTone));
++  if (cuff) part(c, q => rect(q, cuff, CX + s * hand[0] - 3, hand[1] - 5, 7, 3));
+ }
+ 
+ // The face, turned three quarters toward what the hero is watching: brow, eye,
+ // nose, mouth, chin and ear. The hair, hood or helmet goes on around it.
+-function face(c, dir, { skin, shade, iris = '#3a2418', brow = '#3a2014', lip = '#a0483c', lash = false }) {
++export function face(c, dir, { skin, shade, iris = '#3a2418', brow = '#3a2014', lip = '#a0483c', lash = false }) {
+   const X = v => CX + dir * v, L = (v, w) => dir > 0 ? CX + v : CX - v - w;
+   const P = pts => pts.map(([a, b]) => [X(a), b]);
+   skin = paintedSkin(skin, inTone); shade = paintedSkin(shade, inTone);
+@@ -108,7 +108,7 @@ function face(c, dir, { skin, shade, iris = '#3a2418', brow = '#3a2014', lip = '
+   });
+ }
+ 
+-function neck(c, skin, shade) { skin = paintedSkin(skin, inTone); shade = paintedSkin(shade, inTone); part(c, p => { rect(p, skin, CX - 4, 34, 9, 10); rect(p, shade, CX - 4, 38, 9, 3); }); }
++export function neck(c, skin, shade) { skin = paintedSkin(skin, inTone); shade = paintedSkin(shade, inTone); part(c, p => { rect(p, skin, CX - 4, 34, 9, 10); rect(p, shade, CX - 4, 38, 9, 3); }); }
+ 
+ const PAINT = {
+   knight(c, dir, ph) {
+@@ -177,6 +177,7 @@ const PAINT = {
+       stroke(p, '#b07a3c', curve([[x - dir * 3, 36], [x + dir * 6, 50], [x, 68], [x + dir * 6, 84], [x - dir * 3, 98]]), 3);
+       stroke(p, '#f0e8d0', [[x - dir * 3, 37], [x - dir * 3, 97]], 1);
+     });
++    drawHand(c, CX + dir * 26, 68, dir, 'fist', '#6a4a34');     // fingers closed round it
+     neck(c, '#d89c70', '#a8704c');
+     face(c, dir, { skin: '#dfa476', shade: '#ac7450', iris: '#3c7a44', brow: '#3a1c10' });
+     part(c, p => {       // hood, drawn back far enough to frame the face, with a fringe under it
+@@ -206,6 +207,7 @@ const PAINT = {
+       stroke(p, '#8a5a30', [[x, 34], [x - dir * 2, 112]], 3);
+       oval(p, '#4ac8f0', x, 29, 7, 7); rect(p, '#e8fcff', x - 3, 25, 3, 3); rect(p, '#c8922c', x - 5, 36, 11, 3);
+     });
++    drawHand(c, CX + dir * 29, 66, dir, 'fist', paintedSkin('#e8b088', inTone));     // fingers closed round it
+     neck(c, '#eeba94', '#c88a68');
+     face(c, dir, { skin: '#f6c6a0', shade: '#d0906c', iris: '#6a3c9c', brow: '#7a3418', lip: '#c03c4c', lash: true });
+     part(c, p => {       // long hair behind the ear, falling down the back
+@@ -216,10 +218,19 @@ const PAINT = {
+       blob(p, '#8a4428', P([[-12, 36], [-13, 20], [-4, 13], [8, 14], [14, 20], [8, 19], [6, 23], [2, 20], [0, 26], [1, 38], [-4, 34], [-7, 40]]));
+       onto(p, () => stroke(p, '#b86838', P([[-9, 22], [-1, 17], [9, 18]]), 2, 1));
+     });
+-    part(c, p => {       // wide hat with a bent tip
+-      oval(p, '#54308a', CX, 16, 22, 5.5);
+-      poly(p, '#7a48b8', [[CX - 13, 16], [CX + 13, 16], [CX + 5, 3], [CX - dir * 4 + Math.sin(ph) * 1.5, 1], [CX - dir * 18, 5 + Math.sin(ph) * 2], [CX - dir * 6, 7]]);
+-      onto(p, () => { rect(p, '#e8b84a', CX - 16, 10, 32, 4); rect(p, '#4a2a80', CX - dir * 12 - 6, 0, 12, 18); });
++    part(c, p => {       // wide brim
++      oval(p, '#54308a', CX, 18, 22, 6);
++      onto(p, () => { oval(p, '#6c40a4', CX, 18 - 2, 20, 3); });
++    });
++    part(c, p => {       // tall crown, its tip folded over
++      const s = -dir, X = v => CX + s * v, w = Math.sin(ph) * 1.2, P = pts => pts.map(([u, v]) => [X(u), 18 + v]);
++      poly(p, '#7a48b8', P([[-13, 0], [-10, -8], [-5, -15], [2, -17], [11, -14 + w], [19, -8 + w], [12, -9 + w], [8, -9], [10, -5], [13, 0], [6, 3], [-6, 3]]));
++      onto(p, () => {
++        poly(p, '#54308a', P([[6, -18], [22, -18], [22, 6], [8, 6], [7, -4], [4, -12]]));
++        stroke(p, '#a074d8', P([[-9, -5], [-5, -12], [0, -15]]), 2, 1);
++        poly(p, '#e8b84a', P([[-14, -5], [0, -3], [14, -5], [14, -1], [0, 1], [-14, -1]]));
++        poly(p, '#b88430', P([[7, -4], [14, -5], [14, -1], [7, 0]]));
++      });
+     });
+   },
+ 
+@@ -240,6 +251,7 @@ const PAINT = {
+       stroke(p, '#c8922c', [[x, 32], [x - dir * 2, 112]], 3);
+       oval(p, '#ffd75e', x, 24, 9, 9); oval(p, '#7a5a20', x, 24, 5, 5); oval(p, '#fff8c8', x, 24, 3, 3);
+     });
++    drawHand(c, CX + dir * 29, 66, dir, 'fist', paintedSkin('#e0a880', inTone));     // fingers closed round it
+     neck(c, '#e8b48c', '#c08460');
+     face(c, dir, { skin: '#f0bc92', shade: '#c88a66', iris: '#2c6c8c', brow: '#8a5a24', lip: '#b8485a', lash: true });
+     part(c, p => {       // white hood with gold edge, fair hair showing
+@@ -334,6 +346,7 @@ const BACK = {
+       stroke(p, '#b07a3c', curve([[x - 3, 36], [x + 6, 50], [x, 68], [x + 6, 84], [x - 3, 98]]), 3);
+       stroke(p, '#f0e8d0', [[x - 3, 37], [x - 3, 97]], 1);
+     });
++    drawHand(c, CX + 25, 68, 1, 'fist', '#6a4a34');     // fingers closed round it
+     neck(c, '#d89c70', '#a8704c');
+     part(c, p => {       // hood with a soft point and a seam
+       blob(p, '#348450', [[CX - 13, 39], [CX - 14, 22], [CX - 7, 11], [CX + side * 4, 7], [CX + 8, 12], [CX + 14, 22], [CX + 13, 39], [CX, 47]]);
+@@ -354,11 +367,21 @@ const BACK = {
+       stroke(p, '#8a5a30', [[x, 34], [x - 2, 112]], 3);
+       oval(p, '#4ac8f0', x, 29, 7, 7); rect(p, '#e8fcff', x - 3, 25, 3, 3); rect(p, '#c8922c', x - 5, 36, 11, 3);
+     });
++    drawHand(c, CX + 29, 66, 1, 'fist', paintedSkin('#e8b088', inTone));     // fingers closed round it
+     part(c, p => cloth(p, { y0: 20, y1: 60, w0: 10, w1: 11, wind: wind * 0.8, phase: ph - 0.8, base: '#8a4428', dark: '#5e2a1a', light: '#b86838', folds: 3 }));
+-    part(c, p => {       // wide hat with a bent tip
++    part(c, p => {       // wide brim
+       oval(p, '#54308a', CX, 19, 22, 6);
+-      poly(p, '#7a48b8', [[CX - 13, 19], [CX + 13, 19], [CX + 5, 5], [CX - side * 4 + Math.sin(ph) * 1.5, 1], [CX - side * 18, 6 + Math.sin(ph) * 2], [CX - side * 6, 9]]);
+-      onto(p, () => { rect(p, '#e8b84a', CX - 16, 13, 32, 4); rect(p, '#4a2a80', CX - side * 12 - 6, 0, 12, 21); });
++      onto(p, () => { oval(p, '#6c40a4', CX, 19 - 2, 20, 3); });
++    });
++    part(c, p => {       // tall crown, its tip folded over
++      const s = -side, X = v => CX + s * v, w = Math.sin(ph) * 1.2, P = pts => pts.map(([u, v]) => [X(u), 19 + v]);
++      poly(p, '#7a48b8', P([[-13, 0], [-10, -8], [-5, -15], [2, -17], [11, -14 + w], [19, -8 + w], [12, -9 + w], [8, -9], [10, -5], [13, 0], [6, 3], [-6, 3]]));
++      onto(p, () => {
++        poly(p, '#54308a', P([[6, -18], [22, -18], [22, 6], [8, 6], [7, -4], [4, -12]]));
++        stroke(p, '#a074d8', P([[-9, -5], [-5, -12], [0, -15]]), 2, 1);
++        poly(p, '#e8b84a', P([[-14, -5], [0, -3], [14, -5], [14, -1], [0, 1], [-14, -1]]));
++        poly(p, '#b88430', P([[7, -4], [14, -5], [14, -1], [7, 0]]));
++      });
+     });
+   },
+ 
+@@ -378,6 +401,7 @@ const BACK = {
+       stroke(p, '#c8922c', [[x, 32], [x - 2, 112]], 3);
+       oval(p, '#ffd75e', x, 24, 9, 9); oval(p, '#7a5a20', x, 24, 5, 5); oval(p, '#fff8c8', x, 24, 3, 3);
+     });
++    drawHand(c, CX + 29, 66, 1, 'fist', paintedSkin('#e0a880', inTone));     // fingers closed round it
+     neck(c, '#e8b48c', '#c08460');
+     part(c, p => {       // white hood with a gold edge
+       blob(p, '#fbf6ea', [[CX - 13, 39], [CX - 14, 22], [CX - 8, 12], [CX, 9], [CX + 8, 12], [CX + 14, 22], [CX + 13, 39], [CX, 46]]);
+@@ -387,7 +411,7 @@ const BACK = {
+ };
+ 
+ // A thin edge of light on the side that faces the glow.
+-function rim(c, dir, col) {
++export function rim(c, dir, col) {
+   const img = c.getImageData(0, 0, HERO_W, HERO_H), d = img.data, was = new Uint8ClampedArray(d);
+   const n = parseInt(col.slice(1), 16), rgb = [n >> 16, (n >> 8) & 255, n & 255];
+   const solid = (x, y) => x >= 0 && x < HERO_W && was[(y * HERO_W + x) * 4 + 3] > 120;
+diff --git a/src/cutscenes/kit.js b/src/cutscenes/kit.js
+index 068c43c..902a14d 100644
+--- a/src/cutscenes/kit.js
++++ b/src/cutscenes/kit.js
+@@ -4,7 +4,7 @@
+ // finished chapter.
+ 
+ import { W, H } from '../config.js';
+-import { rect, poly, oval, stroke } from '../core/anime.js';
++import { rect, poly, oval, stroke, curve, blob } from '../core/anime.js';
+ import { hero, HERO_FRAMES, HERO_FOOT } from './heroes.js';
+ 
+ export const INK = '#24122a';
+@@ -32,6 +32,18 @@ export function eyes(c, x1, x2, y, blink, o = {}) {
+ }
+ 
+ // The tear in time, for painting inside an A.live layer. open runs 0..1.
++// A mouth that says something about the mood. Never a flat line.
++export function lips(c, x, y, w, mood = 'smile', col = '#7a3428') {
++  const line = pts => stroke(c, col, curve(pts), 2);
++  if (mood === 'smile') line([[x - w, y - 3], [x - w * 0.5, y + 1], [x, y + 2], [x + w * 0.5, y + 1], [x + w, y - 3]]);
++  else if (mood === 'smirk') line([[x - w, y + 1], [x - w * 0.2, y + 2], [x + w * 0.6, y], [x + w + 1, y - 4]]);
++  else if (mood === 'frown') line([[x - w, y + 3], [x - w * 0.5, y], [x, y - 1], [x + w * 0.5, y], [x + w, y + 3]]);
++  else if (mood === 'grin') {
++    blob(c, col, [[x - w - 1, y - 4], [x, y - 2], [x + w + 1, y - 4], [x + w * 0.6, y + 4], [x, y + 6], [x - w * 0.6, y + 4]]);
++    poly(c, '#fff8ec', [[x - w + 2, y - 2], [x + w - 2, y - 2], [x + w - 4, y + 1], [x - w + 4, y + 1]]);
++  } else if (mood === 'open') { oval(c, col, x, y + 1, w * 0.6, 6); oval(c, '#3a0c14', x, y + 1, w * 0.45, 4.5); }
++}
++
+ export function riftTear(c, f, cx, cy, open) {
+   if (open <= 0.02) return;
+   const half = 44 * open, tall = 68 * (0.3 + 0.7 * Math.min(1, open * 1.4));
+diff --git a/src/cutscenes/limbs.js b/src/cutscenes/limbs.js
+index 98623d1..dd2a560 100644
+--- a/src/cutscenes/limbs.js
++++ b/src/cutscenes/limbs.js
+@@ -60,19 +60,20 @@ export function reach(c, dir, side, to, { col, hi, dark = mix(col, '#1c1030', 0.
+   return { hand: [Math.round(H[0]), Math.round(H[1])], elbow: E, wrist: W };
+ }
+ 
+-// A hand with fingers. (x, y) is the middle of the palm in the picture.
++// A small hand: one clean shape and a thumb. At six pixels wide, lines between
++// the fingers only look like ribs. (x, y) is the middle of the palm in the picture.
+ //   grip: knuckles up, fingers curled over an edge, a handle or a shaft
+ //   fist: closed round something upright, a staff, a spear, reins
+ //   open: palm up, fingertips curling up in front of what it carries
+ //   pinch: thumb and finger holding something small at the front
+ //   hang: relaxed at the side
+-// s skin, l light, d the line between fingers, t thumb
++// s skin, l light, d shade, t thumb
+ const HANDS = {
+-  grip: ['.ssss...', 'sllllss.', 'ssssslss', 'tssdsdsd', 'ttsdsdsd', '.tsdsdsd', '..s.s.s.'],
+-  fist: ['.ssssl.', 'ssslsss', 'sssdddd', 'sssssls', 'sssdddd', 'tssssls', '.tsdddd', '..ssss.'],
+-  open: ['...........ls', '.tt.......lsd', '.stt.....lsds', 'ssstt.lllsdsd', 'sssssssssdsd.', '.sssssssdsd..', '..sssssss....'],
+-  pinch: ['..lllss...', '.sslssssl.', 'ssssssdsss', 'sssssd..ts', 'ssssdtttt.', '.sdsds....', '..sdsd....'],
+-  hang: ['.ssss.', 'slllss', 'slsssst', 'ssssst', 'sdsdst', 'sdsds.', 'sdsds.', '.dsd..']
++  grip: ['.ssss.', 'sllsss', 'slssss', 'ssssss', 'tssssd', '.tsdd.'],
++  fist: ['.ssss.', 'sllsss', 'ttsssd', 'stsssd', 'ssssdd', '.sddd.'],
++  open: ['.........ss', '.tt.....sss', '.ttt..lllss', 'ssslllssss.', 'sssssssss..', '.ssdddd....'],
++  pinch: ['.sss...', 'sllsss.', 'sssssss', 'ssssttt', 'sssdd..', '.sdd...'],
++  hang: ['.sss.', 'sllss', 'slsss', 'sssst', 'sssst', 'sssd.', '.sdd.']
+ };
+ export function hand(c, x, y, dir, pose, skin) {
+   const map = HANDS[pose], w = Math.max(...map.map(r => r.length)), tone = { s: skin, l: mix(skin, '#fff0d8', 0.35), d: mix(skin, '#5c2c30', 0.45), t: mix(skin, '#fff0d8', 0.15) };

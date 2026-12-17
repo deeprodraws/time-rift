@@ -33,6 +33,7 @@ There is no Code-2. Older rows that say Code-2 mean Code-3.
 
 ## Builders: at most 2 at once
 Only 2 chats may be writing code at the same time. The others read, test, merge or wait. Merging and testing do not count as building.
+- **Dec 17:** D asked for four cloud chats at once to fix the ch16 and 17 play-test list in `TODO.md`. This overrides the two builder limit for these four: `fix-sound`, `fix-ch16-art`, `fix-ch17`, `fix-engine`.
 - **Building now:** D's face-match chat. Duet, D's Codex chat and D's island chat stopped (Dec 17). Its work is merged.
 - **Not building:** Code-1 (merges and play-tests). Code-1 stopped 2026-12-16, see Handoffs.
 To start building, a third chat waits until one of these two writes "stopped" here and pushes. Change this list when you start or stop.
@@ -114,6 +115,10 @@ Only Code-1 fixes conflicts in these. Everyone else notes the change in their ro
 | Rift Island: build the Astral Crossroads (D said build it, Dec 17) | D's island chat (stopped) | `island-plan` (pushed) | MERGED into `all-chapters` 2026-12-17 | Replaced by `island-revamp`, do not merge on its own. Includes `progression` (merged) and the tavern files from `descent-play`; arena code is the `all-chapters` one |
 | Dialogue face does not match the walking sprite (D asked directly, Dec 17) | D's face-match chat (Claude) | `face-match` (from `all-chapters`) | MERGED into `all-chapters` 2026-12-17 | D looks, then Code-1 merges. Check again with `node tools/shots/facematch.mjs` |
 | Unit islands: portals crowding the paths, and new islands for units missing one (D asked directly, Dec 17) | D's unit island chat (Claude) (stopped) | `island-portals` @ c13d969 (pushed, from `all-chapters`) | Done 2026-12-17. Unit 8's gates are off the road (units 1 to 7 were fine). New islands: Cold War Age (ch25-27) and Modern World (ch28-30). Walked in a browser, no errors. Not tried on a Chromebook | Both Unit 9 islands redone after D found them too flat (2e90a58). D to look, then Code-1 merges. `src/core/islands.js`, `src/scenes/HubScene.js` and `src/main.js` changed; the plain chapter list (`openUnit`) is gone |
+| D's play-test fixes: sound | cloud chat (started by the report chat, Dec 17) | `fix-sound` | Started | Items in `TODO.md`. Push the branch, Code-1 merges |
+| D's play-test fixes: chapter 16 art | cloud chat (started by the report chat, Dec 17) | `fix-ch16-art` | Started | Items in `TODO.md`. Push the branch, Code-1 merges |
+| D's play-test fixes: chapter 17 | cloud chat (started by the report chat, Dec 17) | `fix-ch17` | Started | Items in `TODO.md`. Push the branch, Code-1 merges |
+| D's play-test fixes: engine and UI | cloud chat (started by the report chat, Dec 17) | `fix-engine` | Started | Items in `TODO.md`. Push the branch, Code-1 merges |
 
 ## Boss fights: D's new plan (Dec 15)
 D wants the bosses for chapters 16 to 30 remade. Old bosses were mostly question fights, so each one is being rebuilt around his framework (full text in `docs/boss-framework.md` on `boss-designs`). His rules:
