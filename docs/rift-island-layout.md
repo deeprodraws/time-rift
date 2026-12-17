@@ -123,8 +123,12 @@ is now cut from it. This replaces F.
 - `QUICK=1` makes `hub.mjs` do only the walking test.
 
 ### The tavern's entrance
-- D wants to walk straight down the front stairs and into the tavern, so its door faces the stairs and you see the
-  house from behind. A sign arch, the carpet with gold arrowheads, lanterns and the light from the door show the way in.
-- `tools/rift_tavern.py` draws the house and the arch. `build_rift_island.py` places them and adds 52 rows of cliff at
-  the bottom, so the map is 836x522 now.
-- The door is the whole width of the carpet (`line` on the sign in `islands.js`), and the landing slants towards it.
+- D wants to walk straight down the front stairs and into the tavern, so you see the house from behind. Nothing may
+  hang across the stairs: the sign is on an iron bracket to their right, with the mug on the same board.
+- At the foot is a shaded stone landing, then a porch with a pitched roof over an open oak arch. Light falls out of it
+  over the landing and the last steps. The runner is plum with dull gold, with no arrows.
+- One lamp post each side. Barrels and a chalk board stand at the top, flower pots on the landing. A lantern swings
+  over the door and sparks drift up (`riftart.js`).
+- `tools/rift_tavern.py` draws the pieces. `build_rift_island.py` places them and adds 80 rows of cliff at the bottom,
+  so the map is 836x550 now.
+- The door is the whole width of the runner (`line` on the sign in `islands.js`), and the landing slants towards it.

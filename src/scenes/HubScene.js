@@ -165,6 +165,7 @@ class IslandScene extends Phaser.Scene {
     for (const s of this.signs) if (s.door) {
       const [x, y] = s.label;
       s.text = txt(this, x, y, s.title || s.name, { size: 12, ox: 0.5, oy: 0.5, color: '#ffd75e' }).setStroke('#1b1226', 3);
+      if (s.title) s.text.setLineSpacing(-4);
       this.fx.add(s.text);
     }
     this.signs.filter(s => s.plaque).forEach(s => plaqueSprite(this, s.x, s.y, () => {

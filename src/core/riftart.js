@@ -63,10 +63,19 @@ export function stageRift(scene, map, { ground, stand, top, fx }) {
   }
   const inn = map.parts.tavern, smoke = [0, 1, 2, 3].map(() => scene.add.image(0, 0, 'rift_puff'));
   top.add(smoke);
+  // A lantern swings over its door, and sparks drift up out of the light.
+  const lamp = put('lantern', top), lampX = lamp.x;
+  const sparks = Array.from({ length: 7 }, () => scene.add.rectangle(0, 0, 1, 1, 0xffd88a));
+  top.add(sparks);
   return time => {
+    lamp.x = lampX + Math.round(Math.sin(time / 700) * 1.4);
+    sparks.forEach((s, i) => {
+      const t = (time / 5200 + i / 7) % 1;
+      s.setPosition(Math.round(inn.x + 44 + (i * 11) % 29 + Math.sin(t * 9 + i * 2) * 3), Math.round(inn.y + 46 - t * 52)).setAlpha(Math.sin(t * Math.PI) * 0.9);
+    });
     smoke.forEach((s, i) => {
       const t = (time / 4200 + i / 4) % 1;
-      s.setPosition(Math.round(inn.x + 90 + t * 9 + Math.sin(t * 7 + i) * 2), Math.round(inn.y + 2 - t * 30)).setScale(0.5 + t * 0.7).setAlpha(Math.min(1, t * 8) * (1 - t) * 0.6);
+      s.setPosition(Math.round(inn.x + 90 + t * 9 + Math.sin(t * 7 + i) * 2), Math.round(inn.y + 34 - t * 30)).setScale(0.5 + t * 0.7).setAlpha(Math.min(1, t * 8) * (1 - t) * 0.6);
     });
     fall.setFrame('fall' + Math.floor(time / 90) % 6);
     ripple.setVisible(Math.floor(time / 650) % 2 === 1);

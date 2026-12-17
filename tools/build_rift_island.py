@@ -18,7 +18,7 @@ import numpy as np
 from scipy import ndimage as nd
 from sklearn.cluster import KMeans
 from PIL import Image, ImageDraw, ImageFilter
-from rift_tavern import arch, back
+import rift_tavern as inn
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'assets', 'rift')
@@ -41,21 +41,18 @@ PAVED = [
     [(590, 188), (600, 180), (616, 184), (622, 196), (672, 196), (668, 212), (656, 228), (646, 240), (654, 262), (654, 290), (642, 304), (628, 308), (596, 296)],
     # behind the bridge, up to the pagoda's door
     [(94, 181), (110, 178), (114, 160), (142, 157), (146, 151), (172, 151), (182, 155), (180, 166), (150, 163), (128, 170), (119, 183), (119, 197), (94, 197)],
-    # the foot of the front stairs
-    [(398, 446), (463, 446), (478, 452), (483, 462), (470, 470), (392, 470), (379, 462), (382, 452)],
 ]
 WALK = PAVED + [
-    [(398, 385), (463, 385), (463, 450), (398, 450)],                                                                  # front stairs
+    [(398, 385), (463, 385), (463, 436), (398, 436)],                                                                  # front stairs
     [(356, 120), (356, 112), (372, 112), (392, 90), (398, 80), (438, 80), (444, 90), (464, 112), (480, 112), (480, 120)],   # the clock tower
     # the bridge and the pagoda's garden, one open space
     [(93, 180), (108, 172), (110, 156), (140, 154), (140, 144), (168, 144), (178, 149), (215, 148), (215, 161), (182, 167), (194, 172), (204, 180), (206, 201), (188, 198), (171, 189), (152, 186), (136, 189), (121, 199), (93, 199)],
     [(624, 202), (624, 162), (588, 162), (588, 148), (632, 150), (634, 138), (663, 138), (664, 150), (692, 148), (692, 162), (670, 162), (670, 202)],   # the arena
     [(688, 346), (710, 330), (722, 309), (684, 300), (684, 290), (700, 300), (770, 300), (786, 290), (790, 300), (772, 311), (757, 310), (754, 324), (732, 347)]]   # the memory tree
-NOWALK = [[(376, 446), (398, 446), (415, 464), (415, 470), (376, 470)], [(448, 464), (465, 446), (486, 446), (486, 470), (448, 470)],   # beside the tavern's porch: a slant, so you slide in
-          [(264, 339), (282, 339), (282, 348), (264, 348)], [(554, 340), (573, 340), (573, 349), (554, 349)],           # tree trunks
+NOWALK = [[(264, 339), (282, 339), (282, 348), (264, 348)], [(554, 340), (573, 340), (573, 349), (554, 349)],           # tree trunks
           [(160, 338), (226, 346), (228, 357), (160, 350)], [(204, 297), (210, 297), (210, 301), (204, 301)],           # notice board, lamp
           [(617, 148), (630, 148), (630, 158), (617, 158)], [(667, 148), (681, 148), (681, 158), (667, 158)],
-          [(480, 390), (490, 390), (490, 400), (480, 400)]]
+          [(480, 392), (502, 392), (502, 402), (480, 402)], [(360, 390), (391, 390), (391, 400), (360, 400)]]          # the tavern's sign and barrels
 
 # ---------- things you can walk behind: an outline and where its feet are ----------
 box = lambda x0, y0, x1, y1: [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
@@ -78,7 +75,6 @@ STAND = {
     'lampN2': (108, [(492, 76), (497, 81), (496, 90), (493, 92), (493, 104), (495, 108), (489, 108), (491, 104), (491, 92), (488, 90), (487, 81)]),
     'lampS1': (446, [(375, 391), (382, 398), (381, 414), (377, 416), (377, 438), (381, 442), (381, 448), (369, 448), (370, 442), (373, 438), (373, 416), (369, 414), (369, 398)]),
     'lampS2': (446, [(487, 398), (493, 402), (492, 416), (488, 418), (488, 438), (493, 442), (493, 448), (480, 448), (481, 442), (485, 438), (485, 418), (481, 416), (481, 402)]),
-    'lampS3': (400, [(485, 369), (493, 379), (491, 394), (486, 396), (487, 400), (482, 400), (483, 396), (479, 394), (476, 379)]),
     'lampP': (197, [(111, 160), (117, 166), (115, 177), (112, 178), (112, 192), (115, 197), (106, 197), (109, 192), (109, 178), (106, 177), (104, 166)]),
     'rail': (200, [(117, 188), (122, 182), (140, 176), (160, 175), (178, 179), (190, 187), (190, 197), (184, 196), (176, 190), (160, 185), (140, 186), (128, 194), (118, 197)]),
     'willow': (181, [(212, 160), (224, 152), (236, 158), (237, 170), (228, 174), (228, 181), (221, 181), (221, 174), (210, 168)]),
@@ -210,10 +206,10 @@ def stairs(top, bot, left, right, flare, step, wall, runner=0):
                 elif noise(g, n, 4) > 0.6: img[y, x] = hexa('#9c88b1')
                 if x - a < 7 - k: img[y, x] = hexa('#75628c')                 # the wall's shadow
         if runner:
-            m = (left + right) // 2; q = runner // 2; tone = ('#8a5ad0', '#6a3fb0', '#3a2068', '#54308e')[0 if k == 0 else 2 if k == step - 1 else 3 if k == step - 2 else 1]
+            m = (left + right) // 2; q = runner // 2; tone = ('#8c3a5c', '#6e2848', '#38122a', '#521c38')[0 if k == 0 else 2 if k == step - 1 else 3 if k == step - 2 else 1]
             img[y, m - q:m + q] = hexa(tone)
-            for x in (m - q + 1, m + q - 3): img[y, x:x + 2] = hexa('#f0cf7a' if k == 0 else '#8a5f28' if k >= step - 2 else '#d2a24c')
-            if n % 2 and 1 <= k <= 3: img[y, m - (2 - abs(k - 2)) - 1:m + (2 - abs(k - 2)) + 1] = hexa('#d2a24c')
+            for x in (m - q + 1, m + q - 3): img[y, x:x + 2] = hexa('#d8b060' if k == 0 else '#6e4a24' if k >= step - 2 else '#b0823c')
+            if n % 2 and 1 <= k <= 3: img[y, m - (2 - abs(k - 2)) - 1:m + (2 - abs(k - 2)) + 1] = hexa('#a0703a')
         for x0, light in ((a - wall, True), (b, False)):
             img[y, x0:x0 + wall] = hexa('#9c88a8' if light else '#85718f'); img[y, x0:x0 + 2] = hexa('#c9b8d6' if light else '#a08cae'); img[y, x0 + wall - 2:x0 + wall] = hexa('#65527a')
             if (y - top) % 10 == 9: img[y, x0:x0 + wall] = hexa('#5a476e')
@@ -221,31 +217,39 @@ def stairs(top, bot, left, right, flare, step, wall, runner=0):
             img[y, x0 - 1] = img[y, x0 + wall] = O
     for x0 in (left - wall, right): post(x0, top + 3, wall, 7)
     for x0 in (left - flare - wall, right + flare): post(x0, bot, wall, 10)
-stairs(392, 447, 399, 463, 4, 7, 9, 30)
+stairs(392, 434, 399, 463, 4, 7, 9, 30)
 stairs(163, 198, 630, 666, 2, 5, 5)
 
-# the tavern (rift_tavern.py) stands below the stairs with its door to them: the carpet runs on into the porch, and the
-# light from the door falls out over the landing and the last steps
-DOWN = 52                                        # the picture is this much taller than the one it comes from
+# the tavern (rift_tavern.py) stands below the stairs with its door to them: a stone landing at the foot of the stairs,
+# then the porch. It gets darker on the way down, and the light from the door falls out over the landing
+DOWN = 80                                        # the picture is this much taller than the one it comes from
 img = np.concatenate([img, np.zeros((DOWN, W, 3), np.int16)])
 for y in range(DOWN):                            # more cliff: the clean rows at the foot, there and back, darker and darker
     n, k = divmod(y, 20); row = img[(469 - k) if n % 2 == 0 else (450 + k)].copy(); row[352:512] = row[520:680]
-    for side in (np.s_[:225], np.s_[645:]): row[side] = img[469 - y][side]   # clouds and the cliff's edges: there once
+    for side in (np.s_[:225], np.s_[645:]): row[side] = img[469 - y if y < 45 else 380 + y][side]   # clouds and the cliff's edges: there once
     img[H + y] = row * (1 - 0.6 * y / DOWN)
-for y in range(447, 478):
-    k = y - 447; edge = y in (447, 448)
-    img[y, 416:446] = hexa('#8a5ad0' if edge else '#6a3fb0')
-    for x in (417, 443): img[y, x:x + 2] = hexa('#d2a24c')
-    for top in (452, 460):                       # gold arrowheads pointing in
-        q = 5 - (y - top)
-        if 0 <= q <= 5:
-            for x in (431 - q - 1, 431 + q - 1): img[y, x:x + 2] = hexa('#f0cf7a')
 Y2, X2 = np.mgrid[0:H + DOWN, 0:W]
-far = (476 - Y2) / 46; lit = np.clip(1 - far, 0, 1) * np.clip(1.35 - np.abs(X2 - 430.5) / (15 + 22 * np.clip(far, 0, 1)), 0, 1) * (Y2 < 480)
-lit = np.ceil(np.clip(lit, 0, 1) * 6) / 6
-img = np.where(lit[..., None] > 0, img * (1 - lit[..., None] * 0.55) + np.array([255, 190, 90]) * lit[..., None] * 0.62, img); img = np.clip(img, 0, 255).astype(np.int16)
-parts['tavern'] = (back(), 373, H + DOWN - 72); parts['tavsign'] = (arch(), 383, 385)
-FEET = {'tavern': H + DOWN, 'tavsign': 453}
+LAND = poly([(399, 434), (462, 434), (477, 441), (483, 452), (483, 484), (379, 484), (379, 452), (385, 441)], W, H + DOWN)
+row = Y2 // 7; off = X2 + (row % 2) * 6 + (noise(row, 3) * 5).astype(int); pave = np.array(STONE)[(noise(off // 12, row) * 4).astype(int)]
+pave[(Y2 % 7 == 6) | (off % 12 == 11)] = hexa('#745781'); steps = img.copy(); img[LAND] = pave[LAND]
+img[LAND & ~nd.binary_erosion(LAND)] = hexa('#5a4169'); img[433:436, 399:463] = hexa('#45325e')
+for y in range(434, 500):                        # the runner goes on to the door
+    img[y, 416:446] = hexa('#6e2848' if y % 4 else '#652343')
+    for x in (417, 443): img[y, x:x + 2] = hexa('#b0823c')
+shade = np.clip((Y2 - 396) / 78, 0, 1) * 0.38 * ((LAND | ((Y2 < 434) & (X2 >= 386) & (X2 <= 476) & (Y2 > 396) & (np.abs(X2 - 430.5) < 34))))
+img = img * (1 - np.ceil(shade * 16)[..., None] / 16)
+lit = np.clip(1 - np.sqrt(((X2 - 430.5) / 50) ** 2 + ((Y2 - 478) / 62) ** 2), 0, 1) * (LAND | ((Y2 >= 418) & (Y2 < 436) & (np.abs(X2 - 430.5) < 34)))
+img = img + np.ceil(lit * 7)[..., None] / 7 * np.array([150, 88, 18])
+door = (Y2 >= 464) & (Y2 < 502) & (X2 >= 414) & (X2 <= 447)                                     # what you see through the arch
+for lim, c in ((9, '#e08a34'), (1.0, '#f0a448'), (0.74, '#f9c068'), (0.48, '#ffdc90'), (0.26, '#fff2c4')): img[door & (((X2 - 430.5) / 17) ** 2 + ((Y2 - 492) / 27) ** 2 < lim)] = hexa(c)
+for y in range(491, 500):                        # and the mat
+    img[y, 419:443] = hexa('#f0cf7a' if y in (492, 498) else '#a83a4c'); img[y, 419] = img[y, 442] = hexa('#f0cf7a')
+img = np.clip(img, 0, 255).astype(np.int16)
+FEET = {}
+for name, a, x, foot in (('tavern', inn.back(), 373, H + DOWN), ('tavsign', inn.sign(), 481, 399), ('barrelL', inn.barrel(), 361, 397), ('menu', inn.board(), 375, 399),
+                         ('barrelR', inn.barrel(), 488, 402), ('potL', inn.pot(), 381, 463), ('potR', inn.pot(), 466, 463), ('lantern', inn.lantern(), 427, 478)):
+    parts[name] = (a, x, foot - a.shape[0])
+    if name != 'lantern': FEET[name] = foot      # the lantern swings, so the game places it
 whole, img = img, img[:H].copy()
 
 # the round court: rings of stone, steps all the way round it
@@ -291,7 +295,7 @@ water &= img[..., 2] > img[..., 0] * 1.35
 src = img.copy(); src[::2] = np.roll(img[::2], 1, axis=1); src[1::2] = np.roll(img[1::2], -1, axis=1); cut('ripple', water, src)
 
 # things standing on new paving must not bring the old paving with them
-ON_PAVING = {'oak1', 'oak2', 'lampW', 'board', 'treeL', 'treeR', 'bushL', 'bushR', 'bushP', 'treeS', 'appleE', 'treeE1', 'treeE2', 'treeE3', 'hedgeE', 'lampS3', 'willow'}
+ON_PAVING = {'oak1', 'oak2', 'lampW', 'board', 'treeL', 'treeR', 'bushL', 'bushR', 'bushP', 'treeS', 'appleE', 'treeE1', 'treeE2', 'treeE3', 'hedgeE', 'willow'}
 MOVE = {'board': (-3, -21)}   # the board steps back, so you can stand in front of it
 for name, (foot, pts) in STAND.items():
     m = poly(pts)
@@ -307,11 +311,11 @@ for name, (foot, pts) in STAND.items():
         (a, x, y), (dx, dy) = parts[name], MOVE[name]; parts[name] = (a, x + dx, y + dy); STAND[name] = (foot + dy, pts)
 
 # bushes round the tavern, where the ground of the picture ends
-for name, bx, by in (('bushR', 333, 456), ('bushL', 478, 455), ('bushR', 352, 468)):
+for name, bx, by in (('bushR', 331, 470), ('bushL', 476, 470), ('bushR', 345, 484), ('bushL', 470, 486)):
     a = parts[name][0]; h, w = a.shape[:2]; on = a[..., 3] > 0
     if bx < 400: a, on = a[:, ::-1], on[:, ::-1]
     for t in (img, whole):
-        n = min(h, t.shape[0] - by); t[by:by + n, bx:bx + w][on[:n]] = a[:n, :, :3][on[:n]]
+        n = max(0, min(h, t.shape[0] - by)); t[by:by + n, bx:bx + w][on[:n]] = a[:n, :, :3][on[:n]]
 
 # ---------- write it all out ----------
 Image.fromarray(np.clip(np.concatenate([img, whole[H:]]), 0, 255).astype(np.uint8)).save(os.path.join(OUT, 'island.png'), optimize=True)
@@ -319,7 +323,8 @@ walk = np.zeros((H, W), bool)
 for p in WALK: walk |= poly(p)
 walk |= disc(RX + 20, RY + 12, CY + 8)
 for p in NOWALK: walk &= ~poly(p)
-walk = np.concatenate([walk, np.zeros((DOWN, W), bool)]); walk[462:479, 416:447] = True   # into the porch
+walk = np.concatenate([walk, np.zeros((DOWN, W), bool)]); walk |= poly([(398, 434), (463, 434), (474, 446), (474, 458), (448, 478), (447, 504), (415, 504), (414, 478), (388, 458), (388, 446)], W, H + DOWN)   # the landing, slanting in to the porch
+walk[454:464, 381:396] = walk[454:464, 466:481] = False
 Image.fromarray((walk * 255).astype(np.uint8)).convert('1').save(os.path.join(OUT, 'walk.png'), optimize=True)
 sheet = Image.new('RGBA', (512, 1024)); X = Y = rowh = 0; info = {}
 for name, (a, x, y) in sorted(parts.items(), key=lambda q: -q[1][0].shape[0]):

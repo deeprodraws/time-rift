@@ -73,14 +73,14 @@ function hub(locked, map) {
     weather: 'blossom',
     // x, y, colour, size, strength
     glows: [
-      ...[[283, 121], [344, 86], [492, 86], [551, 121], [622, 167], [728, 140], [207, 273], [111, 171], [109, 219], [375, 409], [486, 384], [488, 409]].map(([x, y]) => [x, y, warm, 0.45, 0.35]),
-      [431, 466, 0xffa040, 0.9, 0.55], [396, 431, 0xffb050, 0.35, 0.4], [466, 431, 0xffb050, 0.35, 0.4], [431, 508, 0xffa040, 1, 0.3],   // the tavern
+      ...[[283, 121], [344, 86], [492, 86], [551, 121], [622, 167], [728, 140], [207, 273], [111, 171], [109, 219], [375, 409], [488, 409]].map(([x, y]) => [x, y, warm, 0.45, 0.35]),
+      [431, 478, 0xffa040, 0.8, 0.5], [409, 482, 0xffb050, 0.3, 0.4], [452, 482, 0xffb050, 0.3, 0.4], [431, 536, 0xffa040, 1, 0.3],   // the tavern
       [418, 246, blue, 1.2, 0.2], [418, 66, warm, 0.7, 0.25], [650, 130, warm, 0.9, 0.35], [648, 51, 0xffd070, 0.8, 0.35],
       [742, 205, 0xffb040, 1.7, 0.35], [740, 258, 0xff9a40, 0.8, 0.35], [656, 312, 0xa060ff, 0.5, 0.5], [189, 36, 0x9fb0ff, 1.1, 0.3]
     ],
     signs: [
       { x: 194, y: 360, name: 'Notice board', board: true, reach: 42 },
-      { x: 431, y: 483, line: 469, reach: 36, name: 'Lost Hour tavern', title: 'The Lost Hour', door: 'Tavern', label: [431, 415.5], fixed: true, out: [431, 454] },
+      { x: 431, y: 494, line: 485, reach: 40, name: 'Lost Hour tavern', title: 'The Lost\nHour', door: 'Tavern', label: [531, 364], fixed: true, out: [431, 450] },
       { x: 648, y: 144, name: 'Knowledge Arena', door: 'Archive', label: [648, 160] },
       { x: 740, y: 304, name: 'Memory Tree', door: 'codex', label: [738, 290] },
       { x: 154, y: 156, reach: 26, name: 'Pagoda of Honors', door: 'honors', label: [152, 164] },
@@ -93,7 +93,7 @@ function hub(locked, map) {
 
 // The people on the hub. `talks` are said in turn, one set per chat.
 const HUB_PEOPLE = [
-  { name: 'The Keeper', sprite: 'vizier', x: 384, y: 380, talks: [
+  { name: 'The Keeper', sprite: 'vizier', x: 388, y: 368, talks: [
     ['Oh! A traveler. The rifts spat you out too? Happens to the best of us.',
       'Welcome to Rift Island. Ten gates ring the circle. The sign on each one tells you which chapters wait inside.',
       'The golden tree to the east remembers what you find. The Arena above it tests it.',
@@ -113,7 +113,7 @@ const HUB_PEOPLE = [
   { name: 'The Weaver', sprite: 'weaver', x: 350, y: 388, talks: [
     ['I wove every banner on this island. Yes, they all have an hourglass. I only know how to do the hourglass.']
   ] },
-  { name: 'The Monk', sprite: 'monk', x: 516, y: 374, talks: [
+  { name: 'The Monk', sprite: 'monk', x: 566, y: 378, talks: [
     ['Over the red bridge stands the Pagoda of Honors. It shows what you have achieved.'],
     ['I came here to find silence. Then they gave the cat a bell.']
   ] },
