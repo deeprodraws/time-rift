@@ -58,9 +58,15 @@ function skin(c, pts, col, shade, edge = 104) {
   c.restore();
 }
 
-function mouth(c, x, y, talk, lip = '#8a3830') {
+// a closed mouth: smile, frown or smirk
+function lips(c, x, y, w, mood, col) {
+  const h = w / 2, e = mood === 'frown' ? 1 : -1, m = mood === 'frown' ? -1 : 1, k = mood === 'smirk' ? 1 : 0;
+  stroke(c, col, curve([[x - h, y + e - k], [x, y + m], [x + h, y + e + k]]), 2);
+}
+
+function mouth(c, x, y, talk, lip = '#8a3830', mood = 'smile') {
   if (talk) { blob(c, '#3a0c14', [[x - 7, y - 1], [x, y - 3], [x + 7, y - 1], [x + 4, y + 7], [x - 4, y + 7]]); oval(c, '#c8505a', x, y + 4, 4, 1.6); }
-  else stroke(c, lip, curve([[x - 7, y - 1], [x, y + 1], [x + 7, y - 1]]), 2);
+  else lips(c, x, y, 8, mood, lip);
 }
 
 // ---------------------------------------------------------------- people, big
@@ -84,7 +90,7 @@ function noble(A, [talk, blink, sway]) {
     blob(c, wsh, [[52, 40], [44, 70], [48, 100], [62, 112], [72, 80], [108, 80], [120, 112], [134, 100], [136, 70], [128, 40], [90, 20]]);
     skin(c, [[64, 50], [76, 40], [104, 40], [116, 50], [117, 76], [106, 98], [90, 108], [74, 98], [63, 76]], '#fcd4bc', '#e4aa94', 102);
     oval(c, '#f0a0a0', 72, 84, 6, 3.5); oval(c, '#e89090', 108, 84, 5, 3.5);
-    mouth(c, 90, 92, talk, '#b04450');
+    mouth(c, 90, 92, talk, '#b04450', 'smirk');
     rect(c, '#3a1c18', 101, 87, 2, 2);                        // a beauty spot
     stroke(c, '#c8806c', [[91, 62], [96, 80], [88, 82]], 2);
     eyes(c, 77, 103, 66, blink, { iris: '#4a6488', lid: '#fcd4bc', look: 0 });
@@ -131,16 +137,18 @@ function patriot(A, [, blink, sway]) {
     blob(c, '#e8e0d0', [[74, 108], [90, 104], [106, 108], [98, 128], [90, 120], [82, 128]]);
     blob(c, '#7a4a28', [[58, 46], [54, 86], [66, 96], [70, 60], [112, 60], [116, 96], [126, 84], [122, 46]]);
     skin(c, [[63, 50], [76, 42], [104, 42], [117, 50], [116, 78], [104, 100], [90, 109], [76, 100], [64, 78]], '#eab088', '#c48462', 101);
-    mouth(c, 90, 93, 0);
+    mouth(c, 90, 93, 0, '#8a3830', 'frown');
     stroke(c, '#a8684c', [[91, 62], [97, 80], [87, 82]], 2);
     eyes(c, 77, 104, 67, blink, { iris: '#35546a', look: 1 });
-    stroke(c, '#5a3418', [[66, 58], [76, 56], [86, 60]], 4, 3); stroke(c, '#5a3418', [[95, 60], [105, 56], [115, 58]], 3, 4);
+    stroke(c, '#5a3418', [[65, 56], [75, 57], [86, 61]], 4, 3); stroke(c, '#5a3418', [[95, 61], [105, 57], [116, 56]], 3, 4);
     for (const [a, b] of [[70, 92], [78, 100], [102, 99], [109, 90], [90, 102]]) rect(c, '#b07c60', a, b, 2, 1);
     // the three-cornered hat
-    blob(c, '#24202c', [[62, 40], [66, 18], [90, 10], [114, 18], [118, 40], [90, 44]]);
+    c.save(); c.translate(0, -6);
+    blob(c, '#24202c', [[60, 52], [64, 20], [90, 10], [116, 20], [120, 52], [90, 58]]);
     blob(c, '#16141e', [[30, 30], [58, 40], [90, 56], [122, 40], [150, 30], [136, 52], [108, 58], [90, 62], [72, 58], [44, 52]]);
     stroke(c, '#d8b050', curve([[32, 31], [60, 42], [90, 56], [120, 42], [148, 31]]), 2);
     oval(c, '#f4f0e4', 114, 36 + (sway ? 1 : 0), 7, 7); oval(c, '#2a2434', 114, 36 + (sway ? 1 : 0), 3, 3);
+    c.restore();
     // the hand on the musket
     c.save(); c.translate(16, -18);
     blob(c, '#2c4a84', [[96, 232], [106, 174], [132, 164], [144, 184], [130, 232]]);
@@ -164,10 +172,10 @@ function citizen(A, [talk, blink, sway]) {
     poly(c, '#c8845c', [[79, 92], [101, 92], [103, 114], [90, 122], [77, 114]]);
     skin(c, [[62, 52], [76, 42], [104, 42], [117, 52], [115, 76], [103, 98], [90, 107], [77, 98], [64, 76]], '#f0b894', '#cc8a6c', 103);
     oval(c, '#e89478', 74, 84, 5, 3);
-    mouth(c, 90, 91, talk, '#a83838');
+    mouth(c, 90, 91, talk, '#a83838', 'frown');
     stroke(c, '#b87058', [[91, 64], [95, 79], [88, 81]], 2);
     eyes(c, 77, 104, 66, blink, { iris: '#4a3018', look: -1 });
-    stroke(c, '#3a2018', [[67, 58], [77, 54], [86, 57]], 3, 2); stroke(c, '#3a2018', [[95, 56], [105, 52], [114, 57]], 2, 3);
+    stroke(c, '#3a2018', [[67, 55], [77, 55], [86, 59]], 3, 2); stroke(c, '#3a2018', [[95, 59], [105, 54], [114, 54]], 2, 3);
     blob(c, '#3a2018', [[60, 58], [64, 38], [90, 32], [116, 38], [122, 62], [104, 44], [88, 50], [74, 44]]);
     // the liberty cap, its tip folded over
     blob(c, '#c8303a', [[56, 40], [58, 20], [76, 6], [100, 4], [126, 10 + lift], [140, 30 + lift], [134, 48 + lift], [124, 30], [122, 42]]);
@@ -212,18 +220,21 @@ function engineer(A, [, blink, sway]) {
     blob(c, '#4a4c60', [[52, 46], [54, 24], [80, 12], [110, 16], [130, 32], [128, 48], [90, 40]]);
     blob(c, '#66687e', [[64, 26], [82, 16], [106, 20], [86, 26], [70, 34]]);
     blob(c, '#30303e', [[50, 46], [72, 40], [100, 40], [128, 48], [106, 54], [80, 50], [58, 54]]);
-    // a rolled sleeve and the long spouted oil can
+    // two working arms: the far one hangs, the near one holds up the long spouted oil can
     const dy = sway ? 3 : 0;
-    blob(c, '#c8bca8', [[8, 214], [20, 166], [46, 158], [54, 184], [36, 214]]);
-    stroke(c, '#c8bca8', [[30, 182], [40, 150]], 20, 17);
-    c.save(); c.translate(0, -24);
-    stroke(c, '#e0a078', [[40, 172], [56, 158 + dy]], 15, 11);
-    poly(c, '#d8a040', [[48, 136 + dy], [74, 140 + dy], [72, 166 + dy], [46, 162 + dy]]);
-    onto(c, () => { rect(c, '#f4d070', 50, 138 + dy, 4, 26); rect(c, '#9a6c24', 66, 138 + dy, 8, 28); });
-    stroke(c, '#d8a040', curve([[50, 138 + dy], [32, 122 + dy], [14, 118 + dy]]), 4, 2);
-    stroke(c, '#9a6c24', curve([[72, 142 + dy], [84, 148 + dy], [70, 162 + dy]]), 3);
-    oval(c, '#e0a078', 62, 160 + dy, 11, 8);
-    for (let i = 0; i < 3; i++) stroke(c, '#b87854', [[55 + i * 6, 154 + dy], [56 + i * 6, 164 + dy]], 1);
+    stroke(c, '#c8bca8', curve([[136, 132], [158, 164], [160, 214]]), 34, 28);
+    stroke(c, '#968a80', curve([[146, 140], [164, 168], [166, 212]]), 8, 6);
+    stroke(c, '#c8bca8', curve([[44, 132], [18, 162], [14, 190]]), 36, 28);
+    stroke(c, '#c8bca8', curve([[14, 190], [26, 180], [34, 164 + dy]]), 28, 22);
+    stroke(c, '#e0a078', [[32, 170 + dy], [50, 146 + dy]], 21, 17);
+    stroke(c, '#968a80', [[23, 166 + dy], [41, 179 + dy]], 7);
+    c.save(); c.translate(-12, -22);
+    poly(c, '#d8a040', [[48, 130 + dy], [82, 135 + dy], [79, 168 + dy], [45, 163 + dy]]);
+    onto(c, () => { rect(c, '#f4d070', 51, 133 + dy, 5, 32); rect(c, '#9a6c24', 72, 133 + dy, 10, 36); });
+    stroke(c, '#d8a040', curve([[52, 133 + dy], [32, 116 + dy], [10, 112 + dy]]), 5, 2);
+    stroke(c, '#9a6c24', curve([[80, 138 + dy], [96, 148 + dy], [78, 164 + dy]]), 4);
+    oval(c, '#e0a078', 62, 166 + dy, 16, 12);
+    for (let i = 0; i < 4; i++) stroke(c, '#b87854', [[50 + i * 7, 160 + dy], [52 + i * 7, 175 + dy]], 1);
     c.restore();
   }, { outline: true });
 }
@@ -387,8 +398,11 @@ function oldOrder(A) {
     c.save(); c.beginPath(); c.ellipse(202, 61, 41, 37, 0, Math.PI, 0); c.rect(161, 60, 82, 122); c.clip();
     for (let i = 0; i < 9; i++) {
       let x = 214, y = 112, a = i / 9 * Math.PI * 2 + r();
-      const pts = [[x, y]], len = Math.floor(1 + k * (3 + r() * 4));
-      for (let j = 0; j < len; j++) { a += (r() - 0.5) * 0.9; x += Math.cos(a) * (9 + r() * 9); y += Math.sin(a) * (9 + r() * 9); pts.push([x, y]); }
+      const full = [[x, y]];          // the whole crack is decided first, then uncovered
+      for (let j = 0; j < 7; j++) { a += (r() - 0.5) * 0.9; x += Math.cos(a) * (9 + r() * 9); y += Math.sin(a) * (9 + r() * 9); full.push([x, y]); }
+      const reach = k * (3 + i % 4 + 1), n = Math.min(6, Math.floor(reach)), part = Math.min(1, reach - n);
+      const pts = full.slice(0, n + 1), [p0, p1] = [full[n], full[n + 1]];
+      pts.push([p0[0] + (p1[0] - p0[0]) * part, p0[1] + (p1[1] - p0[1]) * part]);
       stroke(c, '#4c3c5c', pts.map(([p, q]) => [p + 1, q + 1]), 2, 1);
       stroke(c, '#ffffff', pts, 2, 1);
     }
@@ -620,18 +634,25 @@ function steam(A) {
     const a = f * 0.2, CX = 56, CY = 168, R = 58;
     const iron = '#38425c', lit = '#8c9cb4', ink = '#1c1424';
     const ring = (r, col, w) => { const pts = []; for (let i = 0; i <= 32; i++) { const q = i / 32 * Math.PI * 2; pts.push([CX + Math.cos(q) * r, CY + Math.sin(q) * r]); } stroke(c, col, pts, w); };
-    const tip = Math.sin(a) * 11, pin = [CX + Math.cos(a) * 26, CY + Math.sin(a) * 26];
+    const pin = [CX + Math.cos(a) * 26, CY + Math.sin(a) * 26];
+    // the beam rocks just far enough to keep the connecting rod one length
+    const PX = 54, PY = 98, ARM = 58, ROD = 89.6;
+    const dx = pin[0] - PX, dy = pin[1] - PY, d = Math.hypot(dx, dy);
+    const th = Math.atan2(dy, dx) - Math.acos(Math.max(-1, Math.min(1, (ARM * ARM + d * d - ROD * ROD) / (2 * ARM * d))));
+    const end = [PX + Math.cos(th) * ARM, PY + Math.sin(th) * ARM];
+    const tip = (end[1] - PY) * 62 / ARM;
     const bar = (p, q, w) => { stroke(c, ink, [p, q], w + 3); stroke(c, iron, [p, q], w); stroke(c, lit, [[p[0] - 1, p[1] - w / 3], [q[0] - 1, q[1] - w / 3]], 2); };
     // the column, the beam and its rods
     poly(c, ink, [[42, 100], [66, 100], [80, H], [28, H]]); poly(c, '#4c3440', [[45, 102], [63, 102], [76, H], [32, H]]);
     bar([54 - 62, 98 - tip], [54 + 62, 98 + tip], 11);
-    bar([54 - 54, 98 - tip * 0.87], [2, 200], 5);
+    bar([54 - 54, 98 - tip * 0.87], [54 - 54, 200 - tip * 0.87], 5);
+    rect(c, ink, -9, 190, 18, 26); rect(c, '#6a5468', -7, 192, 14, 24); rect(c, '#e8b050', -9, 188, 18, 4);   // the pump it drives
     oval(c, ink, 54, 98, 8, 8); oval(c, '#e8b050', 54, 98, 5, 5);
     ring(R, ink, 12); ring(R, iron, 8); ring(R + 2, lit, 1); ring(R - 9, ink, 2);
     for (let i = 0; i < 6; i++) { const q = a + i / 6 * Math.PI * 2; bar([CX, CY], [CX + Math.cos(q) * (R - 4), CY + Math.sin(q) * (R - 4)], 4); }
     oval(c, ink, CX, CY, 13, 13); oval(c, '#e8b050', CX, CY, 9, 9); oval(c, '#fff0b0', CX - 2, CY - 2, 3, 3);
-    bar([54 + 58, 98 + tip * 0.94], pin, 5);
-    oval(c, ink, 112, 98 + tip * 0.94, 5, 5); oval(c, '#e8b050', 112, 98 + tip * 0.94, 3, 3);
+    bar(end, pin, 5);
+    oval(c, ink, end[0], end[1], 5, 5); oval(c, '#e8b050', end[0], end[1], 3, 3);
     oval(c, ink, pin[0], pin[1], 6, 6); oval(c, '#e8b050', pin[0], pin[1], 4, 4);
     rect(c, ink, -2, 212, 138, 60); rect(c, '#5c3844', 0, 214, 134, 56); rect(c, '#a86458', 0, 214, 134, 3);
     for (let x = 8; x < 130; x += 20) oval(c, '#e8b050', x, 222, 2, 2);
