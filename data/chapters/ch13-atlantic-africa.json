@@ -372,6 +372,7 @@
  "cutscenes": {
   "intro": [
    {
+    "anim": "ch13/coast",
     "bg": "sea",
     "time": "dawn",
     "title": "1450 - 1850",
@@ -407,6 +408,7 @@
     ]
    },
    {
+    "anim": "ch13/kongo",
     "bg": "court",
     "time": "gold",
     "title": "The 1520s",
@@ -462,6 +464,7 @@
   ],
   "outro": [
    {
+    "anim": "ch13/memory",
     "bg": "sea",
     "time": "dusk",
     "title": "1807 - 1888",
@@ -496,6 +499,7 @@
     ]
    },
    {
+    "anim": "ch13/close",
     "bg": "plain",
     "time": "night",
     "weather": "stars",

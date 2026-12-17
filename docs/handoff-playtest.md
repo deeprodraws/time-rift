@@ -79,3 +79,9 @@ DONE 2026-12-16, pushed, not merged. All 16 shots are painted and each chapter's
 - Facts from Stearns ch9 to 11: compass, decline of the land routes, Genoa, 1453, Vasco da Gama, Potosi and the mita, silver to China, Indian cotton, Luther 1517, the war and 1648, Newton, Diderot, coffeehouses.
 - NOT from the book (general knowledge): the needle floating in a bowl, how the ships look, the Genoa lighthouse, the Constantinople walls, great church and cannon, red crosses on the sails, the flat mountain at the Cape, the Lisbon castle and flag, llamas and silver bars, blue and white jars, the buildings in India, Wittenberg and the West, soldiers' kit, the hall, the prism. All faces are invented.
 - Merge after `smoke` and `scenery`.
+## Painted cutscenes, chapters 12 and 13 (branch `cutscenes-12-13`, 2026-12-17)
+Done: all eight shots. Ch12: `sack`, `will`, `peoples`, `close`. Ch13: `coast`, `kongo`, `memory`, `close`. Nothing half done.
+- Files: `src/cutscenes/ch12*.js`, `ch13*.js`. Shared files touched: `src/cutscenes/index.js` (registers ch12, ch13) and an `anim` field on each shot in the two chapter JSON files. Dialogue unchanged. Shared painters and smoke unchanged.
+- Checked: each shot in pictures, then all eight played in the real game with no errors. D has not approved them yet, except asking that heroes not stand on the bed in `will` (fixed). Not tried on a Chromebook.
+- `tools/build_ch12_world.py` and `build_ch13_world.py` write the chapter JSON without `anim`. If either is run again, put the fields back.
+- Not from the textbook: the look of Cuzco (stonework detail, thatch, Andes), Spanish helmets and dress, llamas, the dice, the church and palaces; El Mina's shape, caravels, palms; the Kongo hall, raffia patterns, royal cap and cape; Equiano's face and coat; the Palmares palisade; baobab, lamps and the stool's shape.
