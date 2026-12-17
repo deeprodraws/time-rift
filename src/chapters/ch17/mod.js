@@ -343,7 +343,7 @@ function stations(S) {
 // ---------------------------------------------------------------- minigames
 
 const OWNERS = { line: 'foreman', crowd: 'robespierre', factory: 'engineer', alliance: 'bismarck', spot: 'teacher', lanes: 'customs', sort: 'diplomat' };
-const GAME_MUSIC = { line: 'battle', factory: 'battle', crowd: 'europe', alliance: 'europe', spot: 'tavern', lanes: 'tavern', sort: 'tavern' };
+const GAME_MUSIC = { line: 'battle', factory: 'battle', crowd: 'caravan', alliance: 'bazaar', spot: 'tavern', lanes: 'tavern', sort: 'tavern' };
 const TITLES = { line: 'The Factory Line', crowd: 'March on the Bastille', factory: 'The factory floor', alliance: "Bismarck's alliances", spot: 'The odd one out', lanes: 'The settler societies', sort: 'Two alliances' };
 
 function minigame(S, kind) {

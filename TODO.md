@@ -23,14 +23,14 @@ Branch in brackets. Tick only when fixed and seen in a picture.
 - [ ] 9 Nagasaki ship minigame has low effort graphics
 
 ### [fix-ch17]
-- [ ] 16 Cutscene ch17/oldOrder: hat does not cover the forehead (D thought this was fixed)
-- [ ] 17 Cutscene ch17/steam is the wrong, older version. D says it was revamped
-- [ ] 19 March on the Bastille is way too hard
-- [ ] 20 Robespierre looks angry while praising you. Console: Cannot read properties of null (reading 'cut')
-- [ ] 21 Mill minigames need sound effects and their own music
-- [ ] 22 "Shift over" text is hard to see
-- [ ] 25 Shift managing game: cannot play and read the history text at the bottom at once
-- [ ] 26 Berlin: entrance marker overlaps a steel pipe (bottom right)
+- [x] 16 Cutscene ch17/oldOrder: hat does not cover the forehead (D thought this was fixed)
+- [x] 17 Cutscene ch17/steam is the wrong, older version. D says it was revamped. Only 2 commits ever touched it, so the newer version is the never-committed edits in docs/notes/ch17-old-folder.patch, now applied by hand
+- [x] 19 March on the Bastille is way too hard
+- [ ] 20 Robespierre looks angry while praising you. Console: Cannot read properties of null (reading 'cut'). Face fixed (praise line is now happy), but the console error did not show up in a headless run, so not ticked
+- [x] 21 Mill minigames need sound effects and their own music
+- [x] 22 "Shift over" text is hard to see
+- [x] 25 Shift managing game: cannot play and read the history text at the bottom at once
+- [x] 26 Berlin: entrance marker overlaps a steel pipe (bottom right)
 
 ### [fix-engine]
 - [ ] 0 First load is very slow, add a loading screen
