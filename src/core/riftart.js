@@ -54,7 +54,20 @@ export function stageRift(scene, map, { ground, stand, top, fx }) {
     const no = txt(scene, pt.cx, y, `${p.gate.from}\u2013${p.gate.to}`, { size: 11, color: p.locked ? '#9a98a4' : '#ffe9b0', ox: 0.5, oy: 0.5 });
     fx.add([plate, no]);
   }
+  // Smoke from the tavern's chimney.
+  if (!scene.textures.exists('rift_puff')) {
+    const t = scene.textures.createCanvas('rift_puff', 9, 9), g = t.getContext();
+    g.fillStyle = '#cbbede'; for (const [x, y, w, h] of [[2, 0, 5, 9], [0, 2, 9, 5], [1, 1, 7, 7]]) g.fillRect(x, y, w, h);
+    g.fillStyle = '#efe6f6'; g.fillRect(2, 1, 4, 3);
+    t.refresh();
+  }
+  const inn = map.parts.tavern, smoke = [0, 1, 2, 3].map(() => scene.add.image(0, 0, 'rift_puff'));
+  top.add(smoke);
   return time => {
+    smoke.forEach((s, i) => {
+      const t = (time / 4200 + i / 4) % 1;
+      s.setPosition(Math.round(inn.x + 90 + t * 9 + Math.sin(t * 7 + i) * 2), Math.round(inn.y + 2 - t * 30)).setScale(0.5 + t * 0.7).setAlpha(Math.min(1, t * 8) * (1 - t) * 0.6);
+    });
     fall.setFrame('fall' + Math.floor(time / 90) % 6);
     ripple.setVisible(Math.floor(time / 650) % 2 === 1);
     rings.y = ringY + Math.round(Math.sin(time / 900) * 2);

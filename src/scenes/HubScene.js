@@ -164,7 +164,7 @@ class IslandScene extends Phaser.Scene {
     this.signs = this.def.signs;   // things you can read
     for (const s of this.signs) if (s.door) {
       const [x, y] = s.label;
-      s.text = txt(this, x, y, s.name, { size: 12, ox: 0.5, oy: 0.5, color: '#ffd75e' }).setStroke('#1b1226', 3);
+      s.text = txt(this, x, y, s.title || s.name, { size: 12, ox: 0.5, oy: 0.5, color: '#ffd75e' }).setStroke('#1b1226', 3);
       this.fx.add(s.text);
     }
     this.signs.filter(s => s.plaque).forEach(s => plaqueSprite(this, s.x, s.y, () => {
@@ -179,7 +179,7 @@ class IslandScene extends Phaser.Scene {
     const start = back || home;
     // `at` is where you come out of a building.
     const down = this.data0.from === 'tavern' && this.signs.find(s => s.door === 'Tavern');
-    const at = this.data0.at || (down ? { x: down.x, y: down.y - 24 } : back?.p.gate?.out) || null;
+    const at = this.data0.at || (down ? { x: down.out[0], y: down.out[1] } : back?.p.gate?.out) || null;
     this.px = at ? at.x : start ? start.cx : this.def.spawn.x;
     this.py = at ? at.y : start ? start.base + 22 : this.def.spawn.y;
     this.portals.forEach(pt => { pt.armed = pt !== start; });
@@ -594,11 +594,12 @@ class IslandScene extends Phaser.Scene {
 
     const far = l => Math.hypot(this.px - l.pt.cx, this.py - l.pt.mid);
     // A building's name steps aside when you stand by it: the line below says it.
-    for (const s of this.signs) if (s.text) s.text.setAlpha(clamp(s.text.alpha + (Math.hypot(s.label[0] - this.px, s.label[1] + 12 - this.py) < 44 ? -1 : 1) * dt / 200, 0, 1));
+    for (const s of this.signs) if (s.text && !s.fixed) s.text.setAlpha(clamp(s.text.alpha + (Math.hypot(s.label[0] - this.px, s.label[1] + 12 - this.py) < 44 ? -1 : 1) * dt / 200, 0, 1));
     // Walk into a doorway to go through it.
     for (const d of this.signs) if (d.door && d.door !== 'codex' && d.door !== 'honors') {
-      const far = Math.hypot(d.x - this.px, d.y - this.py);
-      if (far < 10 && !this.busy()) this.enter(d);
+      // `line` is a doorway as wide as its carpet: go in past it, anywhere on it.
+      const inside = d.line ? Math.abs(d.x - this.px) < 18 && this.py > d.line : Math.hypot(d.x - this.px, d.y - this.py) < 10;
+      if (inside && !this.busy()) this.enter(d);
     }
     const closest = this.labels.reduce((best, l) => (far(l) < 76 && (!best || far(l) < far(best)) ? l : best), null);
     for (const l of this.labels) {

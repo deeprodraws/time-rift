@@ -121,3 +121,10 @@ is now cut from it. This replaces F.
 - The notice board stands further back so you read it from the front. The bridge and the pagoda's garden are one
   open space. The way to the arena is about three times wider, so three trees and a hedge are gone.
 - `QUICK=1` makes `hub.mjs` do only the walking test.
+
+### The tavern's entrance
+- D wants to walk straight down the front stairs and into the tavern, so its door faces the stairs and you see the
+  house from behind. A sign arch, the carpet with gold arrowheads, lanterns and the light from the door show the way in.
+- `tools/rift_tavern.py` draws the house and the arch. `build_rift_island.py` places them and adds 52 rows of cliff at
+  the bottom, so the map is 836x522 now.
+- The door is the whole width of the carpet (`line` on the sign in `islands.js`), and the landing slants towards it.

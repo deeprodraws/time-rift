@@ -18,6 +18,7 @@ import numpy as np
 from scipy import ndimage as nd
 from sklearn.cluster import KMeans
 from PIL import Image, ImageDraw, ImageFilter
+from rift_tavern import arch, back
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'assets', 'rift')
@@ -41,7 +42,7 @@ PAVED = [
     # behind the bridge, up to the pagoda's door
     [(94, 181), (110, 178), (114, 160), (142, 157), (146, 151), (172, 151), (182, 155), (180, 166), (150, 163), (128, 170), (119, 183), (119, 197), (94, 197)],
     # the foot of the front stairs
-    [(398, 446), (463, 446), (478, 452), (482, 470), (378, 470), (382, 452)],
+    [(398, 446), (463, 446), (478, 452), (483, 462), (470, 470), (392, 470), (379, 462), (382, 452)],
 ]
 WALK = PAVED + [
     [(398, 385), (463, 385), (463, 450), (398, 450)],                                                                  # front stairs
@@ -50,7 +51,8 @@ WALK = PAVED + [
     [(93, 180), (108, 172), (110, 156), (140, 154), (140, 144), (168, 144), (178, 149), (215, 148), (215, 161), (182, 167), (194, 172), (204, 180), (206, 201), (188, 198), (171, 189), (152, 186), (136, 189), (121, 199), (93, 199)],
     [(624, 202), (624, 162), (588, 162), (588, 148), (632, 150), (634, 138), (663, 138), (664, 150), (692, 148), (692, 162), (670, 162), (670, 202)],   # the arena
     [(688, 346), (710, 330), (722, 309), (684, 300), (684, 290), (700, 300), (770, 300), (786, 290), (790, 300), (772, 311), (757, 310), (754, 324), (732, 347)]]   # the memory tree
-NOWALK = [[(264, 339), (282, 339), (282, 348), (264, 348)], [(554, 340), (573, 340), (573, 349), (554, 349)],           # tree trunks
+NOWALK = [[(376, 446), (398, 446), (415, 464), (415, 470), (376, 470)], [(448, 464), (465, 446), (486, 446), (486, 470), (448, 470)],   # beside the tavern's porch: a slant, so you slide in
+          [(264, 339), (282, 339), (282, 348), (264, 348)], [(554, 340), (573, 340), (573, 349), (554, 349)],           # tree trunks
           [(160, 338), (226, 346), (228, 357), (160, 350)], [(204, 297), (210, 297), (210, 301), (204, 301)],           # notice board, lamp
           [(617, 148), (630, 148), (630, 158), (617, 158)], [(667, 148), (681, 148), (681, 158), (667, 158)],
           [(480, 390), (490, 390), (490, 400), (480, 400)]]
@@ -222,6 +224,30 @@ def stairs(top, bot, left, right, flare, step, wall, runner=0):
 stairs(392, 447, 399, 463, 4, 7, 9, 30)
 stairs(163, 198, 630, 666, 2, 5, 5)
 
+# the tavern (rift_tavern.py) stands below the stairs with its door to them: the carpet runs on into the porch, and the
+# light from the door falls out over the landing and the last steps
+DOWN = 52                                        # the picture is this much taller than the one it comes from
+img = np.concatenate([img, np.zeros((DOWN, W, 3), np.int16)])
+for y in range(DOWN):                            # more cliff: the clean rows at the foot, there and back, darker and darker
+    n, k = divmod(y, 20); row = img[(469 - k) if n % 2 == 0 else (450 + k)].copy(); row[352:512] = row[520:680]
+    for side in (np.s_[:225], np.s_[645:]): row[side] = img[469 - y][side]   # clouds and the cliff's edges: there once
+    img[H + y] = row * (1 - 0.6 * y / DOWN)
+for y in range(447, 478):
+    k = y - 447; edge = y in (447, 448)
+    img[y, 416:446] = hexa('#8a5ad0' if edge else '#6a3fb0')
+    for x in (417, 443): img[y, x:x + 2] = hexa('#d2a24c')
+    for top in (452, 460):                       # gold arrowheads pointing in
+        q = 5 - (y - top)
+        if 0 <= q <= 5:
+            for x in (431 - q - 1, 431 + q - 1): img[y, x:x + 2] = hexa('#f0cf7a')
+Y2, X2 = np.mgrid[0:H + DOWN, 0:W]
+far = (476 - Y2) / 46; lit = np.clip(1 - far, 0, 1) * np.clip(1.35 - np.abs(X2 - 430.5) / (15 + 22 * np.clip(far, 0, 1)), 0, 1) * (Y2 < 480)
+lit = np.ceil(np.clip(lit, 0, 1) * 6) / 6
+img = np.where(lit[..., None] > 0, img * (1 - lit[..., None] * 0.55) + np.array([255, 190, 90]) * lit[..., None] * 0.62, img); img = np.clip(img, 0, 255).astype(np.int16)
+parts['tavern'] = (back(), 373, H + DOWN - 72); parts['tavsign'] = (arch(), 383, 385)
+FEET = {'tavern': H + DOWN, 'tavsign': 453}
+whole, img = img, img[:H].copy()
+
 # the round court: rings of stone, steps all the way round it
 def disc(rx, ry, cy=CY): return ((xx - CX) / rx) ** 2 + ((yy - cy) / ry) ** 2 <= 1
 for i in range(STEPS, 0, -1):
@@ -280,12 +306,20 @@ for name, (foot, pts) in STAND.items():
     if name in MOVE:
         (a, x, y), (dx, dy) = parts[name], MOVE[name]; parts[name] = (a, x + dx, y + dy); STAND[name] = (foot + dy, pts)
 
+# bushes round the tavern, where the ground of the picture ends
+for name, bx, by in (('bushR', 333, 456), ('bushL', 478, 455), ('bushR', 352, 468)):
+    a = parts[name][0]; h, w = a.shape[:2]; on = a[..., 3] > 0
+    if bx < 400: a, on = a[:, ::-1], on[:, ::-1]
+    for t in (img, whole):
+        n = min(h, t.shape[0] - by); t[by:by + n, bx:bx + w][on[:n]] = a[:n, :, :3][on[:n]]
+
 # ---------- write it all out ----------
-Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)).save(os.path.join(OUT, 'island.png'), optimize=True)
+Image.fromarray(np.clip(np.concatenate([img, whole[H:]]), 0, 255).astype(np.uint8)).save(os.path.join(OUT, 'island.png'), optimize=True)
 walk = np.zeros((H, W), bool)
 for p in WALK: walk |= poly(p)
 walk |= disc(RX + 20, RY + 12, CY + 8)
 for p in NOWALK: walk &= ~poly(p)
+walk = np.concatenate([walk, np.zeros((DOWN, W), bool)]); walk[462:479, 416:447] = True   # into the porch
 Image.fromarray((walk * 255).astype(np.uint8)).convert('1').save(os.path.join(OUT, 'walk.png'), optimize=True)
 sheet = Image.new('RGBA', (512, 1024)); X = Y = rowh = 0; info = {}
 for name, (a, x, y) in sorted(parts.items(), key=lambda q: -q[1][0].shape[0]):
@@ -294,8 +328,9 @@ for name, (a, x, y) in sorted(parts.items(), key=lambda q: -q[1][0].shape[0]):
     sheet.paste(Image.fromarray(a, 'RGBA'), (X, Y))
     info[name] = {'s': [X, Y, w, h], 'x': x, 'y': y}
     if name in STAND: info[name]['foot'] = STAND[name][0]
+    if name in FEET: info[name]['foot'] = FEET[name]
     X += w + 1; rowh = max(rowh, h)
 sheet.crop((0, 0, 512, Y + rowh)).save(os.path.join(OUT, 'parts.png'), optimize=True)
 gates = [{'cx': c, 'base': f} for c, f in GATES]
-json.dump({'w': W, 'h': H, 'court': {'x': CX, 'y': CY, 'rx': RX}, 'gates': gates, 'parts': info}, open(os.path.join(OUT, 'rift.json'), 'w'), separators=(',', ':'))
+json.dump({'w': W, 'h': H + DOWN, 'court': {'x': CX, 'y': CY, 'rx': RX}, 'gates': gates, 'parts': info}, open(os.path.join(OUT, 'rift.json'), 'w'), separators=(',', ':'))
 for f in sorted(os.listdir(OUT)): print(f, os.path.getsize(os.path.join(OUT, f)) // 1024, 'KB')
