@@ -56,6 +56,8 @@ Format: `Lane | date | branch @ last commit | done | half-done | exact next step
 1. MERGED 2026-12-17: `coop-polish`
 2. MERGED 2026-12-17: `island-revamp`, `portal-spawn`, `codex-revamp` (new Rift Island, tavern, Codex). D still publishes `firebase-rules.json` for players to see each other in the tavern. Not merged: `descent-play` games (The Descent, Pass the Artifact)
 3. `arena-coop` (9fa0e17): after a browser play-test, solo and 2 players
+MERGED 2026-12-17 too: goal arrow and timer commits (ch7, 15, 19, 23-30) and `playtest-report`. NOT merged: `all-chapters-descent` (Descent, Pass the Artifact), the old local `all-chapters` folder's other commits (journal pages f6c5778, builder sync 11e4534, rejected one-pile chores).
+
 Not queued: `descent` (in progress), `art-kit` (D decides), `boss-designs` (docs only, D decides).
 
 ## Shared files that clash
