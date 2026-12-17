@@ -7,7 +7,7 @@
 
 import { rect, poly, oval, curve, stroke, rnd, mix } from '../core/anime.js';
 import { W, H, ease, zoomTo, riftTear, heroParty } from './kit.js';
-import { plume, thread, mist } from './smoke.js';
+import { plume, thread, mist, cloud } from './smoke.js';
 import { tone, hash, camera, glow, sky, sideWall, frontWall, houseFront, paving, person } from './scenery.js';
 
 // ---------------------------------------------------------------- ending 1: two Europes
@@ -25,10 +25,9 @@ export function split(A) {
   }));
   // the cloud that rises in the sky on the second line: the shadow of the bomb
   const bomb = A.image(A.bake('c26_split_bomb', 220, 150, c => {
-    const D = '#2a1c3c', M = '#4c3050', L = '#a8586c';
-    for (let y = 70; y < 146; y += 5) { const w = 16 + Math.abs(y - 112) * 0.3; oval(c, D, 110, y, w, 8); oval(c, M, 110 - w * 0.3, y - 1, w * 0.55, 6); rect(c, L, 110 - w + 2, y - 3, 3, 4); }
-    for (const [x, y, r] of [[52, 56, 24], [168, 56, 24], [78, 38, 30], [144, 36, 30], [110, 28, 34], [88, 62, 26], [134, 62, 26], [110, 56, 32]]) { oval(c, D, x, y, r, r * 0.8); oval(c, M, x - r * 0.18, y - r * 0.12, r * 0.72, r * 0.55); oval(c, L, x - r * 0.45, y - r * 0.28, r * 0.3, r * 0.22); }
-    oval(c, D, 110, 90, 50, 9); oval(c, M, 100, 88, 34, 5);
+    const T = ['#2c1c40', '#54345c', '#c4687c'], lit = { light: [-0.9, 0.35] };
+    for (let y = 148; y > 66; y -= 7) cloud(c, 110 + (y % 3) - 1, y, y > 134 ? 0.34 : y < 82 ? 0.26 : 0.19, T, y, lit);      // a narrow stem
+    for (const [x, y, k, sd] of [[110, 44, 0.86, 5], [78, 58, 0.62, 8], [142, 58, 0.62, 11], [96, 64, 0.62, 17], [124, 64, 0.62, 2], [110, 58, 0.66, 27]]) cloud(c, x, y, k, T, sd, lit);   // the cap
   }), 130, -10);
   A.image(A.bake('c26_split_city', W, H, c => {
     paving(c, CAM, 136, ['#a07484', '#6c5470', '#4c4060', '#342c4c', '#221c38'], { line: '#2c2444', light: '#ffd0a0', seed: 27 });
