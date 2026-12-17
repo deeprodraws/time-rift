@@ -7,7 +7,7 @@ const rooms = read('interiors'), signs = read('plaques'), bad = [];
 let okR = 0, okS = 0;
 setTimeout(() => { console.log('TIMEOUT', bad); process.exit(1); }, 900000);
 await chapter(cid);
-for (const area of Object.keys(signs).filter(a => !process.env.AREA || a === process.env.AREA)) {
+for (const area of Object.keys({ ...signs, ...rooms }).filter(a => !process.env.AREA || a === process.env.AREA)) {
   if (await ev(`return s.state.area`) !== area) {
     await ev(`const ex=Object.values(s.world.areas).flatMap(a=>Object.values(a.exits||{})).find(e=>e.to==='${area}');s.enterArea('${area}',null,ex&&ex.at)`);
     await sleep(900); await hush();
@@ -18,9 +18,9 @@ for (const area of Object.keys(signs).filter(a => !process.env.AREA || a === pro
     const [x, y] = [r.at[0] * 16 + 8, r.at[1] * 16];
     let got = '';
     for (let t = 0; t < 3 && got !== r.name; t++) {
-      await hush(); await ev(`s.px=${x};s.py=s.canStep(${x},${y + 19})?${y + 19}:${y + 15};s.doorArmed=true`); await sleep(200);
+      await hush(); await ev(`s.px=${x};s.py=s.canStep(${x},${y + 19})?${y + 19}:${y + 15};s.doorArmed=true`); await sleep(600);
       const hint = await ev(`return s.hint.text`);
-      if (!t && !hint.startsWith('Walk up')) bad.push(`${area}: no "go in" hint at ${r.name} (${hint})`);
+      if (!t && !/walk up to go in/i.test(hint)) bad.push(`${area}: no "go in" hint at ${r.name} (${hint})`);
       // small steps, like 60 frames a second: in slow headless runs one step is up to 8 pixels and stops short of the door
       await ev(`s.speedMul=0.25`); await key('ArrowUp', 2200); await ev(`s.speedMul=1`); await sleep(350);
       got = await ev(`return timeRift.scene.isActive('Interior')?timeRift.scene.getScene('Interior').room.name:''`);
@@ -38,7 +38,7 @@ for (const area of Object.keys(signs).filter(a => !process.env.AREA || a === pro
     }
     await ev(`timeRift.scene.getScene('Interior').leave()`); await sleep(600); okR++;
   }
-  for (const p of signs[area]) {
+  for (const p of signs[area] || []) {
     const [x, y] = [p.at[0] * 16 + 8, p.at[1] * 16 + 13];
     let ok = false;
     for (const [dx, dy] of [[0, 12], [-14, 0], [14, 0], [0, 4], [-11, 11], [11, 11], [0, -12], [-11, -11], [11, -11]]) {
