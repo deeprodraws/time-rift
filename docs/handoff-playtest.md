@@ -91,3 +91,6 @@ Done: all eight shots. ch14 `city`, `plain`, `hall`, `rift`. ch15 `camp`, `panip
 - Checked: pictures of every shot, and all eight played in the game with no errors. D has not approved them. Not tried on a Chromebook.
 - From the textbook: Ivan III as tsar and "third Rome", Italian builders in the Kremlin, Cossacks and runaway peasants, Catherine, serfs bought and sold, Alaska; Panipat April 1526, cannon against over a thousand elephants, Mughal gardens, Taj Mahal built by Shah Jahan for Mumtaz Mahal.
 - Not from the textbook (general knowledge): every costume, face, crown and flag; the look of the Kremlin walls and domes; log houses and the Cossack stockade; the palace in the last ch14 shot; the carts between the guns at Panipat (the book says Babur copied Turkish massing of guns, at a later battle); the Delhi skyline and tapering tower; the elephants' howdahs.
+
+## Unit islands (Dec 17, branch `island-portals`, not on the list above)
+Done and pushed: Unit 8's gates moved off the road, new islands for chapters 25 to 27 and 28 to 30. Waiting for D to look and Code-1 to merge.
