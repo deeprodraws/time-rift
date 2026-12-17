@@ -26,7 +26,7 @@ Other branches: `descent` (needs `src/arena/DescentScene.js` and about 40 more q
 Serve this folder: `python -m http.server 8099 --bind 127.0.0.1`. `tools/shots/play.mjs` drives the real game in real time (example `t1.mjs`). KNOWN BUG: screenshots taken early came back showing the old title screen, so check every picture before trusting it. The scripts save to an old temp folder, change the path `D` first.
 
 ## Cutscene art style (branch `scenery`, 2026-12-16)
-Done: all five chapter 24 shots (`march`, `blitz`, `tear`, `ruins`, `flags`). D approved `march`. D has been sent the other four and has not answered yet.
+Done: all five chapter 24 shots (`march`, `blitz`, `tear`, `ruins`, `flags`). D approved all five.
 - Shared painters: `src/cutscenes/scenery.js`. Rules and examples: `docs/cutscene-style.md`. Every shot in the game ranked worst first: `docs/cutscene-ranking.md`.
 - Checked: each shot in pictures at several moments, and all five played in the real game with no errors. Not tried on a Chromebook.
-- Next: fix what D says about the four shots, then take one chapter from group 1 of the ranking. Chapter 30 belongs to D's chapter 30 cutscene chat, and chapter 23 `revolution` is half done on `merge-work-code1`.
+- Next: take one chapter from group 1 of the ranking. Chapter 30 belongs to D's chapter 30 cutscene chat, and chapter 23 `revolution` is half done on `merge-work-code1`.

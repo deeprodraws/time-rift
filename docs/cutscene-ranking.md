@@ -40,6 +40,6 @@ Old flat backdrops. The same few pictures stand in for every place.
 - ch24 all (redone 2026-12-16)
 
 ## Chapter 24 progress (branch `scenery`)
-All five shots done: march (D approved), blitz, tear, ruins, flags (D has not answered yet).
+All five shots done: march, blitz, tear, ruins, flags. D approved all of them.
 Shared painters: `src/cutscenes/scenery.js`. Style guide: `docs/cutscene-style.md`.
 Next: pick from group 1 at the top of this list.

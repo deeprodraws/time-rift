@@ -1,6 +1,6 @@
 # Cutscene style: painted pixel art
 
-D approved this look on chapter 24 (`march`, 2026-12-16). Match it in every cutscene you redo.
+D approved this look on all five chapter 24 shots (2026-12-16). Match it in every cutscene you redo.
 The order of work is in `docs/cutscene-ranking.md`. How shots run is in `docs/cutscene-guide.md`.
 
 Look at these first: `src/cutscenes/ch24march.js`, `ch24blitz.js`, `ch24after.js`.
