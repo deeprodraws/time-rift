@@ -6,7 +6,7 @@
 
 import { rect, poly, oval, curve, stroke, rnd, onto } from '../core/anime.js';
 import { W, H, ease, zoomTo, riftTear, heroParty } from './kit.js';
-import { thread, mist } from './smoke.js';
+import { thread } from './smoke.js';
 import { tone, hash, sheet, glow, sky, frontWall, houseFront, jagged, rubble, water, searchlight, person } from './scenery.js';
 import { bigHead, sheetOf, tones, strands } from './closeup.js';
 
@@ -88,22 +88,20 @@ export function airlift(A) {
   // wet concrete that mirrors the sky and the houses
   const mirror = sheet(c => { back(c); city(c); });
   A.live((c, f) => water(c, f, mirror, { y0: GROUND, y1: H, tint: '#242648', strength: 0.34, squash: 1.7, sway: 1.4, lines: '#c8b0d0', glints: [[GAP[0], 14, '#ffd8a0'], [436, 6, '#fff0d0'], [262, 4, '#ffd890']] }));
-  // floodlight mast and runway lamps
+  // floodlight mast, runway lamps, and the big one's propellers
   A.image(A.bake('c26_air_mast', W, H, c => {
     for (const dx of [-7, 7]) stroke(c, '#1c1c34', [[436 + dx, 176], [436 + dx * 0.4, 60]], 2);
     for (let y = 70; y < 172; y += 14) { stroke(c, '#1c1c34', [[431, y], [441, y + 14]], 1); stroke(c, '#1c1c34', [[441, y], [431, y + 14]], 1); }
     rect(c, '#1c1c34', 424, 50, 24, 12); for (const x of [427, 434, 441]) rect(c, '#fff4d0', x, 53, 4, 6);
   }));
-  A.live((c, f) => {
-    searchlight(c, 430, 56, -2.15, 250, 52, '#fff0d8', 0.3); glow(c, '#fff0c8', 436, 56, 26, 18, 0.8);
-    for (let i = 0; i < 12; i++) { const k = i / 11, x = 214 - k * 190, y = 172 + k * k * 34, on = (f + i * 2) % 16 < 12; glow(c, '#ffc060', x, y, 5 + k * 4, 3, on ? 0.9 : 0.3); rect(c, on ? '#fff0c0' : '#8c6c48', x, y, 2, 2); }
-  });
   // the big one, coming in just over the roofs
   const big = A.image(A.bake('c26_air_big', 240, 96, transport, { outline: '#0c0a20' }), -300, 0);
-  const prop = A.live((c, f) => {
-    const x = big.x - 120, y = big.y - 48;
-    for (const [px, py] of [[82, 62], [108, 74]]) { c.globalAlpha = 0.3; oval(c, '#dce4ff', x + px, y + py, 2, 13); c.globalAlpha = 0.85; const a = f * 2.2 + px; stroke(c, '#c8ccec', [[x + px - Math.sin(a) * 2, y + py - Math.cos(a) * 13], [x + px + Math.sin(a) * 2, y + py + Math.cos(a) * 13]], 1); c.globalAlpha = 1; }
-    if (f % 12 < 5) { glow(c, '#ff4040', x + 208, y + 7, 7, 7, 1); rect(c, '#ff6a5a', x + 207, y + 6, 2, 2); }
+  A.live((c, f) => {
+    const px0 = big.x - 120, py0 = big.y - 48;
+    for (const [px, py] of [[82, 62], [108, 74]]) { c.globalAlpha = 0.3; oval(c, '#dce4ff', px0 + px, py0 + py, 2, 13); c.globalAlpha = 0.85; const a = f * 2.2 + px; stroke(c, '#c8ccec', [[px0 + px - Math.sin(a) * 2, py0 + py - Math.cos(a) * 13], [px0 + px + Math.sin(a) * 2, py0 + py + Math.cos(a) * 13]], 1); c.globalAlpha = 1; }
+    if (f % 12 < 5) { glow(c, '#ff4040', px0 + 208, py0 + 7, 7, 7, 1); rect(c, '#ff6a5a', px0 + 207, py0 + 6, 2, 2); }
+    searchlight(c, 430, 56, -2.15, 250, 52, '#fff0d8', 0.3); glow(c, '#fff0c8', 436, 56, 26, 18, 0.8);
+    for (let i = 0; i < 12; i++) { const k = i / 11, x = 214 - k * 190, y = 172 + k * k * 34, on = (f + i * 2) % 16 < 12; glow(c, '#ffc060', x, y, 5 + k * 4, 3, on ? 0.9 : 0.3); rect(c, on ? '#fff0c0' : '#8c6c48', x, y, 2, 2); }
   });
   // the heap the children stand on, the truck and its sacks
   A.image(A.bake('c26_air_heap', W, H, c => {
@@ -129,18 +127,14 @@ export function airlift(A) {
     p(414, 208, 56, { dir: -1, light: 1, coat: '#6c7048', legs: '#54543c', hat: 'tin', hatCol: '#5c6440', arm: v < 2 ? 'up' : 'down', ph });
   }));
   const folk = A.image(people[0], 0, 0);
-  A.live((c, f) => {
-    mist(c, f, { y: 214, h: 8, speed: 0.4, seed: 26, gap: 0.45, alpha: 0.35, cols: ['#2c2c50', '#54507c', '#c89cac'], light: [-0.8, -0.4] });
-    thread(c, f, 204, 132, { h: 40, w: 4, wind: 14, sway: 4, light: [-1, 0], seed: 9, alpha: 0.65, cols: ['#34305c', '#5c4c78', '#b88ca0'] });
-    for (let i = 0; i < 80; i++) { const x = (i * 61 + f * 2.4) % (W + 20) - 10, y = (i * 37 + f * 11) % H; c.globalAlpha = 0.55; stroke(c, '#c0c8f0', [[x, y], [x - 1, y + 5]], 1); } c.globalAlpha = 1;
-    for (let i = 0; i < 9; i++) { const k = ((f + i * 7) % 18) / 18; c.globalAlpha = 0.6 * (1 - k); c.strokeStyle = '#c8d0f0'; c.lineWidth = 1; c.beginPath(); c.ellipse(30 + (i * 97) % 430, 208 + (i * 13) % 34, 1 + k * 8, 0.5 + k * 2.4, 0, 0, Math.PI * 2); c.stroke(); } c.globalAlpha = 1;
-  });
   const child = A.image(boy(A, 0, 0), 336, 40);
   let now = 0;
   A.live((c, f) => {
     const open = ease((now - 3600) / 1800);
-    c.globalAlpha = Math.min(0.4, open); rect(c, '#2a1a58', 0, 0, W, GROUND); c.globalAlpha = 1;
-    riftTear(c, f, 240, 98, open * 1.2);
+    if (open > 0) { c.globalAlpha = Math.min(0.4, open); rect(c, '#2a1a58', 0, 0, W, GROUND); c.globalAlpha = 1; riftTear(c, f, 240, 98, open * 1.2); }
+    thread(c, f, 204, 132, { h: 40, w: 4, wind: 14, sway: 4, light: [-1, 0], seed: 9, alpha: 0.65, cols: ['#34305c', '#5c4c78', '#b88ca0'] });
+    for (let i = 0; i < 80; i++) { const x = (i * 61 + f * 2.4) % (W + 20) - 10, y = (i * 37 + f * 11) % H; c.globalAlpha = 0.55; rect(c, '#c0c8f0', x, y, 1, 5); } c.globalAlpha = 1;
+    for (let i = 0; i < 9; i++) { const k = ((f + i * 7) % 18) / 18; c.globalAlpha = 0.6 * (1 - k); c.strokeStyle = '#c8d0f0'; c.lineWidth = 1; c.beginPath(); c.ellipse(30 + (i * 97) % 430, 208 + (i * 13) % 34, 1 + k * 8, 0.5 + k * 2.4, 0, 0, Math.PI * 2); c.stroke(); } c.globalAlpha = 1;
   });
   const party = heroParty(A, { light: '#d8d0ff', land: 6200 });
   let flashed = false;
@@ -149,7 +143,7 @@ export function airlift(A) {
       now = t; party.tick(t);
       // three transports, one after another, each lower and nearer than the last
       const k = ((t + 2600) % 7600) / 7600;
-      big.setPosition(600 - k * 720, 46 + k * 52).setAngle(-3); prop.setAlpha(1);
+      big.setPosition(600 - k * 720, 46 + k * 52).setAngle(-3);
       far.forEach((p, i) => { const q = ((t / 11000) + 0.3 + i * 0.45) % 1; p.setPosition(520 - q * 560, 40 + q * 60 + i * 8); });
       folk.setTexture(people[Math.floor(t / 300) % 4]);
       child.setTexture(boy(A, t % 2600 > 1900 ? 1 : 0, t % 3300 > 3170 ? 1 : 0)).setPosition(336, 40 + (Math.sin(t / 900) > 0 ? 1 : 0)).setAlpha(1 - ease((t - 4200) / 900));
