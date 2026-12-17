@@ -80,12 +80,18 @@ function arc(a, b, up, n = 46) {
 
 // ---------------------------------------------------------------- the surface
 
-const h3 = (i, j, k) => { const v = Math.sin(i * 127.1 + j * 311.7 + k * 74.7) * 43758.5453; return v - Math.floor(v); };
+// Value noise from a table of fixed random numbers, so that baking stays quick.
+const TABLE = (() => { const r = rnd(77), t = new Float32Array(4096); for (let i = 0; i < 4096; i++) t[i] = r(); return t; })();
 function noise(x, y, z) {
-  const i = Math.floor(x), j = Math.floor(y), k = Math.floor(z), f = t => t * t * (3 - 2 * t), u = f(x - i), v = f(y - j), w = f(z - k), m = (a, b, t) => a + (b - a) * t;
-  return m(m(m(h3(i, j, k), h3(i + 1, j, k), u), m(h3(i, j + 1, k), h3(i + 1, j + 1, k), u), v), m(m(h3(i, j, k + 1), h3(i + 1, j, k + 1), u), m(h3(i, j + 1, k + 1), h3(i + 1, j + 1, k + 1), u), v), w);
+  const i = Math.floor(x), j = Math.floor(y), k = Math.floor(z);
+  let u = x - i, v = y - j, w = z - k; u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v); w = w * w * (3 - 2 * w);
+  const n = (i * 73 + j * 179 + k * 283) & 4095;
+  const a = TABLE[n], b = TABLE[(n + 73) & 4095], c = TABLE[(n + 179) & 4095], d = TABLE[(n + 252) & 4095];
+  const e = TABLE[(n + 283) & 4095], f = TABLE[(n + 356) & 4095], g = TABLE[(n + 462) & 4095], h = TABLE[(n + 535) & 4095];
+  const p = a + (b - a) * u, q = c + (d - c) * u, r = e + (f - e) * u, t = g + (h - g) * u, lo = p + (q - p) * v;
+  return lo + (r + (t - r) * v - lo) * w;
 }
-const fbm = (x, y, z, n = 4) => { let s = 0, a = 0.5; for (let i = 0; i < n; i++) { s += a * noise(x, y, z); x = x * 2.03 + 7.1; y = y * 2.03 + 3.3; z = z * 2.03 + 1.7; a *= 0.5; } return s / (1 - Math.pow(0.5, n)); };
+const fbm = (x, y, z, n = 4) => { let s = 0, a = 0.5, t = 0; for (let i = 0; i < n; i++) { s += a * noise(x, y, z); t += a; x = x * 2.03 + 7.1; y = y * 2.03 + 3.3; z = z * 2.03 + 1.7; a *= 0.5; } return s / t; };
 const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const lerp = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
 
@@ -141,6 +147,13 @@ function paintEarth(c) {
   }
   const near = (i, j, r) => [[r, 0], [-r, 0], [0, r], [0, -r], [r * 0.7, r * 0.7], [-r * 0.7, r * 0.7], [r * 0.7, -r * 0.7], [-r * 0.7, -r * 0.7]].some(([u, v]) => mask[(j + Math.round(v)) * w + i + Math.round(u)] === 2);
   const halfway = unit([SUN[0], SUN[1], SUN[2] + 1]);
+  // clouds: long streaks round the planet, worked out once and read twice (for the shadow)
+  const clouds = new Float32Array(w * h);
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+    const n = j * w + i; if (!mask[n]) continue;
+    const p = geo[n * 2 + 1] * RAD, q = geo[n * 2] * RAD, X = Math.cos(p) * Math.cos(q), Y = Math.sin(p), Z = Math.cos(p) * Math.sin(q);
+    clouds[n] = smooth(0.54, 0.74, fbm(X * 4.2 + fbm(X * 3, Y * 3, Z * 3, 2) * 2.4, Y * 9.5, Z * 4.2 + fbm(Z * 3, X * 3, Y * 3, 2) * 2.4, 4));
+  }
   for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
     const n = j * w + i; if (!mask[n]) continue;
     const dx = (x0 + i + 0.5 - cx) / R, dy = (cy - y0 - j - 0.5) / R, dz = Math.sqrt(1 - dx * dx - dy * dy);
@@ -163,9 +176,7 @@ function paintEarth(c) {
       if (near(i, j, 1.5)) col = [80, 162, 184];
       if (la > 74 + n1 * 8) col = [206, 222, 240];                       // pack ice
     }
-    // clouds: long streaks round the planet, with their shadow a little to the east
-    const cloudAt = (X, Y, Z) => smooth(0.54, 0.74, fbm(X * 4.2 + fbm(X * 3, Y * 3, Z * 3, 3) * 2.4, Y * 9.5, Z * 4.2 + fbm(Z * 3, X * 3, Y * 3, 3) * 2.4, 5));
-    const cl = cloudAt(ex, ey, ez), sh = cloudAt(Math.cos(p) * Math.cos(q - 0.03), ey + 0.012, Math.cos(p) * Math.sin(q - 0.03));
+    const cl = clouds[n], sh = clouds[Math.max(0, n - w * 2 + 3)];
     col = col.map(v => v * (1 - sh * 0.32 * (1 - cl)));
     col = lerp(col, [240, 244, 252], cl * 0.92);
     // day, dusk and night
@@ -203,7 +214,7 @@ function paintSpace(c) {
   // the band of our galaxy, and stars
   const img = c.getImageData(0, 0, W, H), a = img.data;
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-    const d = Math.abs((x - 330) * 0.42 + (y - 60) * 0.9) / 70, k = Math.max(0, 1 - d) * Math.max(0, fbm(x / 34, y / 34, 2) - 0.34) * 2.2;
+    const d = Math.abs((x - 330) * 0.42 + (y - 60) * 0.9) / 70, k = d < 1 ? (1 - d) * Math.max(0, fbm(x / 34, y / 34, 2) - 0.34) * 2.2 : 0;
     const q = Math.floor(k * 9 + BAYER[(x & 3) + (y & 3) * 4] / 16) / 9, o = (y * W + x) * 4;
     a[o] = 2 + q * 46; a[o + 1] = 3 + q * 34; a[o + 2] = 11 + q * 70;
   }

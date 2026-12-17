@@ -102,8 +102,8 @@ export function close(A) {
     const l = { light: 1, glowCol: '#ffc078', darkCol: '#241844' }, r = { ...l, light: -1 };
     person(c, 45, 219, 66, { ...l, dir: 1, coat: '#e8dcd0', gown: true, legs: '#d8c8c4', sash: '#d09838', skin: '#98604c', hair: '#b0a8bc', arm: v ? 'up' : 'down', ph: 0.6 });
     person(c, 82, 220, 62, { ...l, light: 1, dir: -1, coat: '#3c6ca0', legs: '#2c3454', skin: '#c08060', hair: '#1c0c20', arm: v ? 'down' : 'up', ph: 2 });
-    person(c, 424, 220, 62, { ...r, dir: 1, coat: '#c85460', gown: true, legs: '#5c3450', sash: '#f0c860', skin: '#a86c54', hat: 'scarf', hatCol: '#3c7c78', arm: v ? 'down' : 'up', ph: 1 });
-    person(c, 459, 219, 68, { ...r, dir: -1, coat: '#4c7460', legs: '#34344c', skin: '#e0a884', hair: '#8c5c38', hat: 'cap', hatCol: '#54445c', arm: v ? 'up' : 'down', ph: 3 });
+    person(c, 423, 220, 62, { ...r, dir: 1, coat: '#c85460', gown: true, legs: '#5c3450', sash: '#f0c860', skin: '#a86c54', hat: 'scarf', hatCol: '#3c7c78', arm: v ? 'down' : 'carry', ph: 1 });
+    person(c, 451, 219, 68, { ...r, dir: -1, coat: '#4c7460', legs: '#34344c', skin: '#e0a884', hair: '#8c5c38', hat: 'cap', hatCol: '#54445c', arm: v ? 'carry' : 'down', ph: 3 });
   }));
   const talkers = A.image(folk[0]);
   const party = heroParty(A, { light: '#ffe0c0', ground: 216 });
