@@ -15,12 +15,12 @@ function bust(paint) {
   outline(k.getContext('2d'), 180, 220, '#1c0c1c');
   return k;
 }
-function put(c, k, x, y, s = 1, flip = false) {
+export function put(c, k, x, y, s = 1, flip = false) {
   c.save(); c.imageSmoothingEnabled = false; c.translate(x + (flip ? k.width * s : 0), y); c.scale(flip ? -s : s, s); c.drawImage(k, 0, 0); c.restore();
 }
 
 // A face for the close-ups and for the painting. o: skin tones, shirt, hat, beard.
-function face({ T, shirt = '#d8c8b0', hat = 'straw', hair = '#241418', tash = false, woman = false, blink = 0, old = 0, look = [1.8, -1] }) {
+export function face({ T, shirt = '#d8c8b0', hat = 'straw', hair = '#241418', tash = false, woman = false, blink = 0, old = 0, look = [1.8, -1] }) {
   const r = rnd(12);
   return bust((c, s) => {
     if (woman) s(g => poly(g, hair, curve([[58, 46], [90, 30], [118, 42], [104, 52], [76, 72], [78, 116], [86, 150], [54, 156], [44, 100]], true)));
