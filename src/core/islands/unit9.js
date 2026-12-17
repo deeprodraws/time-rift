@@ -166,7 +166,7 @@ export default function unit9() {
       plaque(164, 222, 'The Big Dish', 'By the mid-1960s a system of satellites linked the continents. TV pictures and phone calls could cross the world.', 'In 1990 the World Wide Web joined in. Messages could now arrive almost at once.'),
       plaque(206, 256, 'TV Shop Window', 'Shows and music from many countries play here. India has its own huge film industry, called Bollywood.'),
       plaque(226, 156, 'Bombed Houses', 'The war left large parts of Europe in ruins. Homes, bridges and railways were broken.', 'For about two years after 1945, nobody could be sure that Europe would recover.'),
-      plaque(318, 140, 'The Wall', 'In 1961 a wall went up through Berlin to stop people leaving the East.', 'It came down in 1989, and Germany was united again in 1990.'),
+      plaque(318, 140, 'The Wall', 'In 1961 a wall went up through Berlin to stop people leaving the East.', 'The wall divided Berlin for 28 years, until 1989.'),
       plaque(478, 226, 'The Mural Wall', 'After the revolution Mexico told its story on public walls. A mural costs a lot and takes a long time.', 'Later, rebels in Cuba and Nicaragua turned to posters. They were cheap and reached many people.'),
       plaque(372, 246, 'The Palace', 'One party, the PRI, ruled Mexico from the 1940s to 2000. It offered calm and steady government.')
     ],
