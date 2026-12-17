@@ -7,6 +7,7 @@ import { rect, poly, oval, blob, curve, stroke, onto, rnd, wash, cloud } from '.
 import { W, H, ease, zoomTo, riftTear, heroParty } from './kit.js';
 import { boom } from './ch23boom.js';
 import { revolution } from './ch23rev.js';
+import { ticker } from './ch23ticker.js';
 
 // ---------------------------------------------------------------- shared pieces
 
@@ -35,58 +36,6 @@ function banner(c, x, y, w, h) {
   oval(c, '#e8e4d8', x + w / 2, y + h * 0.36, w * 0.2, w * 0.2);
   oval(c, '#1e1c22', x + w / 2, y + h * 0.36, w * 0.1, w * 0.07);
   for (let i = 0; i < w; i += 6) poly(c, '#7a1418', [[x + i, y + h], [x + i + 3, y + h + 5], [x + i + 6, y + h]]);
-}
-
-// ---------------------------------------------------------------- shot 3: the ticker
-
-// A tiny 3 by 5 font for the numbers on the board.
-const FONT = ['111101101101111', '010110010010111', '111001111100111', '111001111001111', '101101111001001', '111100111001111', '111100111101111', '111001001001001', '111101111101111', '111101111001111'];
-function digits(c, v, x, y, col) {
-  String(v).padStart(2, '0').split('').forEach((d, i) => {
-    const g = FONT[+d];
-    for (let k = 0; k < 15; k++) if (g[k] === '1') rect(c, col, x + i * 5 + (k % 3), y + Math.floor(k / 3), 1, 1);
-  });
-}
-
-function ticker(A) {
-  A.image(A.bake('c23_tick_room', W, H, c => {
-    wash(c, ['#2a2430', '#3a3040', '#4a3c48'], 0, H);
-    // the big board of prices, high on the wall
-    rect(c, '#1a1a1e', 40, 24, 400, 120); rect(c, '#6a5a3a', 36, 20, 408, 4); rect(c, '#6a5a3a', 36, 144, 408, 4);
-    for (let x = 50; x < 430; x += 64) for (let y = 34; y < 136; y += 18) rect(c, '#2a2a30', x, y, 56, 12);
-    // tall windows and the city outside
-    for (const x of [8, 452]) { rect(c, '#5a6a8a', x, 30, 20, 120); onto(c, () => { for (let y = 40; y < 150; y += 10) rect(c, '#ffd89066', x + 4, y, 3, 4); }); rect(c, '#2a2026', x + 9, 30, 2, 120); }
-    rect(c, '#3a2a24', 0, 186, W, 84); rect(c, '#5a4030', 0, 186, W, 3);
-  }, { outline: '#120c18' }));
-  // prices that keep falling, in red
-  A.live((c, f) => {
-    for (let x = 50, i = 0; x < 430; x += 64) for (let y = 34; y < 136; y += 18, i++) {
-      const v = Math.max(1, 99 - Math.floor((f * (1 + (i % 4))) / 3) - (i * 7) % 30);
-      const red = (f + i) % 6 < 3;
-      digits(c, v, x + 6, y + 3, red ? '#ff4a4a' : '#ffd060');
-      poly(c, '#ff4a4a', [[x + 34, y + 3], [x + 42, y + 3], [x + 38, y + 9]]);
-    }
-  });
-  // ticker tape pouring down
-  A.live((c, f) => {
-    for (let i = 0; i < 60; i++) {
-      const x = (i * 71) % W + Math.sin(f / 5 + i) * 6, y = ((i * 43 + f * (3 + i % 3)) % (H + 40)) - 20;
-      stroke(c, i % 4 ? '#f4f0e0' : '#d8d0b8', [[x, y], [x + Math.sin(i + f / 4) * 4, y + 8], [x + 2, y + 14]], 2);
-    }
-  });
-  const CX = 240, CY = 84;
-  let now = 0;
-  A.live((c, f) => riftTear(c, f, CX, CY, ease((now - 2200) / 1600)));
-  const party = heroParty(A, { light: '#f0d0b0', land: 3600 });
-  let burst = false;
-  return {
-    tick(t) {
-      now = t;
-      party.tick(t);
-      if (!burst && t > 2400) { burst = true; A.scene.cameras.main.shake(700, 0.006); }
-      zoomTo(A, 1 + 0.1 * ease(t / 6000), 240, 90);
-    }
-  };
 }
 
 // ---------------------------------------------------------------- shot 4: the banners

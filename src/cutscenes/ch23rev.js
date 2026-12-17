@@ -175,17 +175,17 @@ function students(c, v) {
     const x = 6 + i * 7.8 + hash(i, 2) * 4, y = 184 + (i % 3) * 4, h = 26 + (i % 3) * 3, up = (i + v) % 4 === 0;
     person(c, x, y - ((i + s) % 2), h, { ...EVE, dir: i < 10 ? 1 : -1, light: 1, coat: ['#48587c', '#6c7490', '#2c2c48', '#8c8ca0', '#e8e0d0'][i % 5], legs: '#2c2440', gown: i % 2 === 0, skin: SKIN_C[i % 3], hair: '#140c18', hat: i % 3 === 0 ? 'cap' : 'none', hatCol: '#1c1c34', arm: up ? 'up' : 'down', ph: v + i });
   }
-  // white banners with black writing: "save the nation"
+  // white banners with black writing: "democracy", a call of the movement
   for (const [x, y, ph] of [[18, 112, 0], [126, 114, 2]]) {
     const sw = Math.round(Math.sin(v * 1.57 + ph) * 1.6);
     stroke(c, '#3c2030', [[x + 8, y - 6], [x + 8, 182]], 2); rect(c, '#3c2030', x - 4, y - 4, 26, 2);
     poly(c, '#f4ecdc', [[x - 2, y - 2], [x + 19, y - 2], [x + 19 + sw, y + 41], [x - 2 + sw, y + 41]]); poly(c, '#c8b4b0', [[x - 2, y - 2], [x, y - 2], [x + sw, y + 41], [x - 2 + sw, y + 41]]); rect(c, '#fff8e8', x + 18 + sw / 2, y - 1, 1, 40);
-    lettering(c, '救', x + 9 + sw * 0.3, y + 9, 17, '#1c101c', 'serif'); lettering(c, '國', x + 9 + sw * 0.7, y + 29, 17, '#1c101c', 'serif');
+    lettering(c, '民', x + 9 + sw * 0.3, y + 9, 17, '#1c101c', 'sans-serif'); lettering(c, '主', x + 9 + sw * 0.7, y + 29, 17, '#1c101c', 'sans-serif');
   }
   const front = (x, y, h, o, extra) => { thrown(c, x, y, h * 0.14, h * 0.5); person(c, x, y, h, { ...EVE, light: 1, hair: '#120a14', ...o }); extra?.(); };
   const leaflet = col => (g, hx, hy) => { poly(g, col, [[hx - 6, hy - 14], [hx + 7, hy - 12], [hx + 5, hy + 1], [hx - 7, hy - 1]]); for (let k = 0; k < 3; k++) rect(g, '#5c4454', hx - 4, hy - 10 + k * 3, 8, 1); oval(g, SKIN_C[0], hx, hy + 1, 3.4, 3.4); };
-  front(40, 221, 82, { dir: 1, coat: '#44587c', gown: true, legs: '#34405c', skin: SKIN_C[0], sash: undefined, arm: 'up', ph: v * 1.5, hold: leaflet('#f8f0e0') });
-  front(84, 224, 90, { dir: -1, coat: '#2c2c4c', legs: '#24243c', skin: SKIN_C[1], hat: 'cap', hatCol: '#20203c', arm: s ? 'cheer' : 'up', ph: v * 1.5 + 1 }, () => { for (let y = 172; y < 194; y += 6) rect(c, '#f8d888', 83, y, 2, 2); });
+  front(34, 221, 82, { dir: 1, coat: '#44587c', gown: true, legs: '#34405c', skin: SKIN_C[0], sash: undefined, arm: 'up', ph: v * 1.5, hold: leaflet('#f8f0e0') });
+  front(90, 224, 90, { dir: -1, coat: '#2c2c4c', legs: '#24243c', skin: SKIN_C[1], hat: 'cap', hatCol: '#20203c', arm: s ? 'cheer' : 'up', ph: v * 1.5 + 1 }, () => { for (let y = 172; y < 194; y += 6) rect(c, '#f8d888', 89, y, 2, 2); });
   front(124, 220, 74, { dir: -1, coat: '#f0e8dc', gown: true, legs: '#2c2440', skin: SKIN_C[2], sash: '#2c2440', arm: 'carry', ph: 0, hold: leaflet('#f0d8a8') });
   c.restore();
 }
