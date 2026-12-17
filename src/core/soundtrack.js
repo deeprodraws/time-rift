@@ -16,7 +16,12 @@ export const TRACKS = {
   ch2_port: [M + 'ch2/ch2-port-towns.mp3', 'caravan'],
   ch2_boss: [M + 'ch2/ch2-boss-steppe-storm.mp3', 'battle'],
   ch15_stroll: [M + 'bazaar-stroll.mp3', 'bazaar'],
-  ch15_breeze: [M + 'ch15/ch15-bazaar-breeze.mp3', 'bazaar']
+  ch15_breeze: [M + 'ch15/ch15-bazaar-breeze.mp3', 'bazaar'],
+  ch16_story: [M + 'ch16/ch16-story.mp3', 'story'],
+  ch16_ports: [M + 'ch16/ch16-ports.mp3', 'caravan'],
+  ch16_boss: [M + 'ch16/ch16-boss.mp3', 'battle'],
+  ch17_story: [M + 'ch17/ch17-story.mp3', 'story'],
+  ch17_cities: [M + 'ch17/ch17-cities.mp3', 'europe']
 };
 
 const each = (ids, track) => Object.fromEntries(ids.map(id => [id, track]));
@@ -33,6 +38,16 @@ const CHAPTERS = {
   // The two bazaar cities. Panipat and Mughal India keep the chapter's theme.
   'ch15-gunpowder-empires': {
     areas: { istanbul: 'ch15_breeze', isfahan: 'ch15_stroll' }
+  },
+  'ch16-asian-transitions': {
+    story: 'ch16_story',
+    areas: each(['calicut', 'malacca', 'beijing', 'nagasaki'], 'ch16_ports'),
+    boss: 'ch16_boss'
+  },
+  // No boss track yet (the shared battle tune plays): TR Ch17 Boss is next to download.
+  'ch17-industrial-west': {
+    story: 'ch17_story',
+    areas: each(['paris', 'mill', 'berlin', 'london', 'sydney', 'station'], 'ch17_cities')
   }
 };
 
