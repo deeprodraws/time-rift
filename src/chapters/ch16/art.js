@@ -557,6 +557,16 @@ function mingCap(col = '#1e1e26') {
     k.locks();
   };
 }
+// The chief examiner's tall black cap: long wings and a teal jewel on the brow.
+function examinerCap(col = '#1c1424', gem = '#48b8b0') {
+  return (P, E, o, back, k) => {
+    P(col, 8, 0, 8, 7); P(sh(col, 1.4), 8, 0, 8, 1, true); P(sh(col, 0.8), 8, 1, 1, 6, true); P(sh(col, -0.8), 15, 1, 1, 6, true);
+    P(col, 3, 4, 18, 2); P(sh(col, 1.2), 3, 4, 18, 1, true); P(sh(col, -1), 3, 6, 18, 1, true);
+    P(col, 2, 3, 2, 3); P(col, 20, 3, 2, 3);
+    if (!back) { P(gem, 11, 4, 2, 2, true); P(sh(gem, 1.5), 11, 4, 1, 1, true); }
+    k.locks();
+  };
+}
 // A scholar's square black hat, as the Jesuits at the Ming court wore it.
 function scholarHat(col = '#22202e') {
   return (P, E, o, back, k) => { P(col, 7, 1, 10, 7); P(sh(col, 1.2), 7, 1, 10, 1, true); P(sh(col, 0.6), 7, 2, 1, 6, true); k.locks(); };
@@ -564,6 +574,9 @@ function scholarHat(col = '#22202e') {
 
 export const CAST = {
   // Calicut
+  // Vasco da Gama: crimson doublet, gold chain, black plumed hat, long black beard (matches his portrait).
+  // (c16_dagama is overridden by the pre-made npcs sheet, which draws him small, so he has his own key.)
+  c16_vasco: { skin: 'fair', tunic: '#8c1c28', legs: '#241c2c', hat: feltHat('#14101a', '#e8b84a'), beard: '#1a1018', beard2: 1, moustache: '#1a1018', collar: '#f4f1e8', sash: GOLDC, trim: GOLDC, item: 'sword', boots: '#2a1c18' },
   c16_dagama: { skin: 'fair', tunic: '#1e2a4a', legs: '#2a2a3a', hat: feltHat('#22202e', '#b8312a'), beard: '#3a2a22', beard2: 1, collar: '#f4f1e8', trim: GOLDC, item: 'sword', boots: '#2a1c18' },
   c16_sailor: { skin: 'fair', tunic: '#8a6a4a', legs: '#4a4458', hat: 'cap', hatCol: '#b8312a', beard: '#5a3a22', item: 'staff' },
   c16_pilot: { skin: 'brown', robe: '#f1ece0', hat: 'turban', hatCol: '#2f5fa8', beard: '#2a1c18', beard2: 1, item: 'scroll' },
@@ -607,7 +620,7 @@ Object.assign(CAST, {
   c16_indianweaver: { skin: 'brown', robe: '#5c48a0', hat: 'longhair', hair: '#2a1c18', sash: '#1c9c7c', item: cloth },
   c16_spiceseller: { skin: 'brown', robe: '#c87824', hat: 'scarf', hatCol: '#b83458', old: true, item: spiceSack },
   c16_lacquerseller: { skin: 'pale', robe: '#444490', hat: 'longhair', hair: '#1a1018', item: lacquerBox },
-  c16_chiefexaminer: { ...CAST.c16_examiner, old: true },
+  c16_chiefexaminer: { skin: 'tan', robe: '#30284c', hat: examinerCap(), beard: '#c9c9c9', beard2: 1, moustache: '#c9c9c9', old: true, collar: '#48b8b0', sash: '#4c4070', trim: '#6a5a9a', item: 'staff' },
   c16_chineseshipcaptain: { ...CAST.c16_chinese2, old: true },
   c16_townelder: { ...CAST.c16_headman, old: true },
   c16_townmagistrate: { ...CAST.c16_magistrate, old: true },

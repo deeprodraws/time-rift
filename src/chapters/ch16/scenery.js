@@ -6,6 +6,7 @@
 // from enterArea: it paints (once) and swaps the textures in.
 import { PAL, sh, hash, tex, stoneWall, flag } from './art.js';
 import { W, H } from '../../config.js';
+import { paintWater, depthAt } from '../../core/water.js';
 
 const SHADOW = '#1a0c2a';
 
@@ -14,6 +15,14 @@ const LAND = {
   malacca:  { sky: 2, earth: '#4a7438', road: '#8a5a34', sea: '#3a6a5c', wall: '#c8bca0', skyline: ['#4a6a9a', '#88a8b8', '#f0c088', '#ffe0a8'] },
   beijing:  { sky: 3, earth: '#8a8478', road: '#e4ded0', sea: '#3a6a80', wall: '#a82c24', skyline: ['#7a9ac8', '#a8c0dc', '#d8dce0', '#f4e8d0'] },
   nagasaki: { sky: 3, earth: '#566a48', road: '#8a8a94', sea: '#24406a', wall: '#6a6a76', skyline: ['#1e2450', '#4a4478', '#b86a80', '#f4a070'] },
+};
+
+// Sea colours for each port, shallow to abyss, with the light that hits the crests.
+const SEAS = {
+  calicut:  { shallow: '#62c4b0', mid: '#34988e', deep: '#2a7a80', abyss: '#1e5a6e', crest: '#a8ecd8', crestHi: '#fff0c8', trough: '#103848', glint: '#fff8e0', foam: '#fff6e4', foamD: '#b4e4d0', bank: '#0e2e3c' },
+  malacca:  { shallow: '#6ab89a', mid: '#44907c', deep: '#3a6a5c', abyss: '#2a4c4e', crest: '#a8dcc0', crestHi: '#fff0c8', trough: '#142c34', glint: '#fff8e0', foam: '#f4f4e4', foamD: '#b0d8c0', bank: '#10282e' },
+  beijing:  { shallow: '#6ab0c8', mid: '#4a8aa8', deep: '#3a6a80', abyss: '#2a5068', crest: '#b0dcec', crestHi: '#f4f8ff', trough: '#183448', glint: '#ffffff', foam: '#f4fafc', foamD: '#b8d8e4', bank: '#14303e' },
+  nagasaki: { shallow: '#4a7eb0', mid: '#325c94', deep: '#24406a', abyss: '#1a2e54', crest: '#d098b8', crestHi: '#ffc490', trough: '#101c3c', glint: '#f4a070', foam: '#f4e4e8', foamD: '#a8a8cc', bank: '#0e1838' },
 };
 
 // Far land: [colour, height, tallest, shape, spacing]. 0 rounded, 1 sharp, 2 roofs, 3 islands.
@@ -145,13 +154,12 @@ function floor(R, E, theme, L, at, ch, tx, ty, f) {
   };
 
   if (ch === '~') {
+    // the shared water painter, tinted for this port (shallows glow, foam at the quays)
     const wet = (a, b) => { const c = at(a, b); return c === '~' || c === 'X'; };
-    R(L.sea, x, y, 16, 16);
-    for (let j = 0; j < 16; j += 4) if (soft(x, y + j, 24, 3) > 0.52) R(sh(L.sea, -0.8), x, y + j, 16, 4, 0.7);
-    // long swells, with the low sun broken up on their crests
-    for (let i = 0; i < 2; i++) { const px = x + (((n(i) * 10) | 0) + f * 4) % 9; R(sh(L.sea, 1.5), px, y + 3 + i * 8, 7, 1); R(sh(L.sea, -1.3), px, y + 4 + i * 8, 7, 1); }
-    if (soft(x * 2, y, 40, 11) > 0.68) R(theme === 'nagasaki' ? '#f4a070' : PAL.light, x + 2 + f * 3 + (n(5) * 6 | 0), y + 6 + (n(6) * 6 | 0), 4, 1);
-    if (!wet(tx, ty - 1)) { R(SHADOW, x, y, 16, 6, 0.4); R('#f4f8ff', x + f * 2, y + 6, 13, 1); }
+    paintWater((col, px, py, w, hh) => R(col, x + px, y + py, w, hh), tx, ty, f, {
+      land: { u: !wet(tx, ty - 1), d: !wet(tx, ty + 1), l: !wet(tx - 1, ty), r: !wet(tx + 1, ty) },
+      depth: depthAt(wet, tx, ty), pal: SEAS[theme],
+    });
   } else if (ch === 'v') {
     R('#3a2416', x, y, 16, 16);
     for (let j = 0; j < 16; j += 4) { R(sh('#a8743f', n(j) - 0.5), x, y + j, 16, 3); R('#e0b878', x, y + j, 16, 1); }
