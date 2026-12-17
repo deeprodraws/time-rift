@@ -8,6 +8,7 @@ import { cloud, plume, mist } from './smoke.js';
 import { W, H, ease, zoomTo, riftTear, heroParty } from './kit.js';
 import { orbit } from './ch25orbit.js';
 import { kerala } from './ch25kerala.js';
+import { rift } from './ch25rift.js';
 
 // ---------------------------------------------------------------- shared pieces
 
@@ -21,55 +22,6 @@ function figure(c, x, y, s, coat, skin = '#b07850', hair = '#1c1418') {
   poly(c, coat, [[x - 6 * s, y], [x - 5 * s, y - 18 * s], [x, y - 21 * s], [x + 5 * s, y - 18 * s], [x + 6 * s, y]]);
   oval(c, skin, x, y - 25 * s, 4 * s, 4.5 * s);
   oval(c, hair, x, y - 28 * s, 4.2 * s, 2.4 * s);
-}
-
-// ---------------------------------------------------------------- shot 3: the rift
-
-function rift(A) {
-  A.image(A.bake('c25_rift_room', W, H, c => {
-    // a front room at night lit only by the set
-    wash(c, ['#141428', '#1c1c38', '#24203c'], 0, 186);
-    for (let y = 8; y < 186; y += 24) rect(c, '#1a1a34', 0, y, W, 2);
-    for (const [rx, ry, col] of [[170, 120, '#1e2242'], [130, 92, '#22284c'], [96, 70, '#283058']]) oval(c, col, 240, 96, rx, ry);   // the set's glow on the wall
-    rect(c, '#2c2440', 40, 30, 70, 56); rect(c, '#3c4c7c', 44, 34, 62, 48);       // a window with the night outside
-    for (let i = 0; i < 8; i++) rect(c, '#8c9cd8', 46 + (i * 23) % 58, 38 + (i * 11) % 40, 1, 1);
-    rect(c, '#2c2440', 74, 34, 2, 48); rect(c, '#2c2440', 44, 56, 62, 2);
-    rect(c, '#3c2c34', 400, 40, 44, 60); rect(c, '#e8c890', 404, 44, 36, 52);    // a framed calendar
-    for (let y = 58; y < 92; y += 7) for (let x = 407; x < 436; x += 6) rect(c, '#a8845c', x, y, 4, 4);
-    wash(c, ['#3c2c34', '#24182c', '#140c1c'], 186, H);
-    for (let x = -40; x < W; x += 30) stroke(c, '#2c2034', [[240 + (x - 240) * 0.3, 186], [x, H]], 1);
-    // the cabinet and the set
-    rect(c, '#4c3424', 150, 150, 180, 40); rect(c, '#6c4c34', 150, 150, 180, 4); rect(c, '#2c1c14', 156, 160, 80, 26); rect(c, '#2c1c14', 244, 160, 80, 26);
-    rect(c, '#2c2c3c', 170, 46, 140, 104); rect(c, '#4c4c5c', 170, 46, 140, 4); rect(c, '#1c1c2c', 300, 46, 10, 104);
-    rect(c, '#101018', 180, 54, 104, 80);
-    for (const [x, col] of [[292, '#c8a84c'], [292, '#8c8c9c']]) oval(c, col, x + 2, col === '#c8a84c' ? 70 : 90, 4, 4);
-    stroke(c, '#5c5c6c', [[220, 46], [196, 18]], 2); stroke(c, '#5c5c6c', [[250, 46], [276, 16]], 2);
-  }, { outline: '#0c0814' }));
-  const CX = 232, CY = 94;
-  let now = 0;
-  A.live((c, f) => {
-    // static on the screen, with a song breaking through now and then
-    const r = rnd(f + 1), open = ease((now - 1200) / 1600);
-    for (let y = 56; y < 132; y += 2) for (let x = 182; x < 282; x += 4) { const v = r(); rect(c, v > 0.66 ? '#e8ecf4' : v > 0.33 ? '#8c90a4' : '#3c3c4c', x, y, 4, 2); }
-    if (now < 1100 && f % 7 < 4) {             // a singer on a far-off stage flickers through
-      rect(c, '#c84c8c', 184, 58, 96, 72); for (let i = 0; i < 5; i++) rect(c, '#ffd0e8', 190 + i * 20, 60, 6, 50 - i % 2 * 12);
-      figure(c, 232, 128, 1.7, '#ffe070', '#c88c64', '#2c1c24'); stroke(c, '#2c2c34', [[238, 92], [243, 82]], 2);
-    }
-    // the set's cold light on the walls and floor
-    c.globalAlpha = 0.07 + 0.03 * (f % 3);
-    poly(c, '#bcd8ff', [[180, 190], [284, 190], [360, H], [100, H]]); c.globalAlpha = 1;
-    riftTear(c, f, CX, CY, open * 1.25);
-  });
-  const party = heroParty(A, { light: '#c8dcff', land: 2600 });
-  let flashed = false;
-  return {
-    tick(t) {
-      now = t;
-      party.tick(t);
-      if (!flashed && t > 2400) { flashed = true; A.scene.cameras.main.flash(380, 200, 220, 255); A.scene.cameras.main.shake(400, 0.006); }
-      zoomTo(A, 1.12 - 0.12 * ease(t / 3000), CX, CY);
-    }
-  };
 }
 
 // ---------------------------------------------------------------- shot 4: two faces
