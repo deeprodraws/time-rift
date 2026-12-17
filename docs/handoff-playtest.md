@@ -30,3 +30,10 @@ Done: all five chapter 24 shots (`march`, `blitz`, `tear`, `ruins`, `flags`). D 
 - Shared painters: `src/cutscenes/scenery.js`. Rules and examples: `docs/cutscene-style.md`. Every shot in the game ranked worst first: `docs/cutscene-ranking.md`.
 - Checked: each shot in pictures at several moments, and all five played in the real game with no errors. Not tried on a Chromebook.
 - Next: take one chapter from group 1 of the ranking. Chapter 30 belongs to D's chapter 30 cutscene chat, and chapter 23 `revolution` is half done on `merge-work-code1`.
+
+## Painted cutscenes, chapters 14 and 15 (branch `cutscenes-14-15`, 2026-12-17)
+Done: all eight shots. ch14 `city`, `plain`, `hall`, `rift`. ch15 `camp`, `panipat`, `garden`, `rift`.
+- New files: `src/cutscenes/ch14.js`, `ch15.js`, `eastkit.js` (portraits, horse, war elephant, onion dome, rift night). Shared file changed: `src/cutscenes/index.js` (two imports, two entries). `anim` added to the shots in the two chapter data files, dialogue unchanged. No shared painter edited.
+- Checked: pictures of every shot, and all eight played in the game with no errors. D has not approved them. Not tried on a Chromebook.
+- From the textbook: Ivan III as tsar and "third Rome", Italian builders in the Kremlin, Cossacks and runaway peasants, Catherine, serfs bought and sold, Alaska; Panipat April 1526, cannon against over a thousand elephants, Mughal gardens, Taj Mahal built by Shah Jahan for Mumtaz Mahal.
+- Not from the textbook (general knowledge): every costume, face, crown and flag; the look of the Kremlin walls and domes; log houses and the Cossack stockade; the palace in the last ch14 shot; the carts between the guns at Panipat (the book says Babur copied Turkish massing of guns, at a later battle); the Delhi skyline and tapering tower; the elephants' howdahs.
