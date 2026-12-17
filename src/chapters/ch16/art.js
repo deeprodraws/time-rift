@@ -406,6 +406,43 @@ function paintBeijing(scene) {
     roof(GREYTILE, 0, 2, 208, 12, { lift: 1, top: 0.9 });
   });
 
+
+  // A guardian lion on a carved plinth, as stood before Ming gates. Lit from the upper left.
+  T('c16_lion', 30, 38, p => {
+    const { R, A, E, cast, block, grain } = p, ST = '#cfc7b2';
+    cast(2, 36, 24, 3);
+    block('#d8d0bc', 3, 26, 24, 11); grain('#d8d0bc', 4, 27, 22, 9, 0.12, 2);
+    R(sh('#d8d0bc', 1), 3, 26, 24, 1); R(sh('#d8d0bc', -1.2), 3, 31, 24, 1); R('#8a8070', 8, 33, 14, 1);
+    for (const x of [7, 14, 21]) { R(sh('#d8d0bc', -0.9), x, 28, 1, 3); R(sh('#d8d0bc', 0.8), x + 1, 28, 1, 3); }
+    // haunches and chest
+    E(sh(ST, -0.7), 18, 22, 7, 6); E(ST, 17, 21, 6, 5); E(sh(ST, 0.8), 15, 19, 3, 2);
+    E(sh(ST, -0.4), 11, 22, 5, 5); E(ST, 10, 21, 4, 4);
+    R(sh(ST, -1), 7, 23, 4, 4); R(ST, 7, 23, 3, 4); R(sh(ST, -1.3), 7, 26, 4, 1);   // forelegs
+    R(sh(ST, -1), 12, 23, 4, 4); R(ST, 12, 23, 3, 4); R(sh(ST, -1.3), 12, 26, 4, 1);
+    E(sh(ST, -0.5), 5, 26, 2, 2); E(sh('#c8a050', 0), 5, 26, 1.5, 1.5);   // the ball under the paw
+    // the head with its curled mane and open mouth
+    E(sh(ST, -0.9), 10, 11, 8, 8); E(ST, 9, 10, 7, 7);
+    for (const [cx, cy] of [[4, 12], [6, 17], [10, 18], [14, 16], [15, 10], [13, 5], [8, 3], [4, 6]]) { E(sh(ST, 0.5), cx, cy, 2, 2); R(sh(ST, -1.3), cx - 1, cy + 1, 2, 1); }
+    E(sh(ST, 0.9), 8, 8, 3, 2);
+    R('#2a2028', 6, 9, 2, 2); R('#2a2028', 11, 9, 2, 2); R('#f4f0e0', 6, 9, 1, 1); R('#f4f0e0', 11, 9, 1, 1);
+    R(sh(ST, -1.2), 8, 12, 3, 2); R('#4a2a32', 7, 14, 5, 2); R('#f4f0e0', 8, 14, 1, 1); R('#f4f0e0', 10, 14, 1, 1);
+    R(sh(ST, -1.4), 6, 8, 3, 1); R(sh(ST, -1.4), 11, 8, 3, 1);
+    grain(ST, 4, 4, 16, 18, 0.1, 6);
+  });
+  // A bronze incense burner on three legs, with green age on its shoulders.
+  T('c16_burner', 26, 34, p => {
+    const { R, A, E, cast } = p, BR = '#8a6a34';
+    cast(1, 32, 20, 3);
+    for (const x of [5, 12, 18]) { R(sh(BR, -1.2), x, 24, 3, 8); R(BR, x, 24, 2, 8); R(sh(BR, 1), x, 24, 1, 7); }
+    E(sh(BR, -1), 12, 19, 11, 9); E(BR, 11, 18, 10, 8); E(sh(BR, 1), 8, 14, 5, 3);
+    R(sh(BR, -1.5), 3, 21, 18, 1); R('#2f7a5a', 5, 13, 3, 1); R('#2f7a5a', 13, 12, 2, 2); R('#3f9a72', 9, 22, 4, 1);
+    R(sh(BR, 1.3), 5, 17, 14, 1); R(sh(BR, -0.8), 5, 18, 14, 1);
+    R(BR, 0, 15, 3, 4); R(sh(BR, -1), 1, 16, 2, 2); R(BR, 21, 15, 3, 4); R(sh(BR, -1), 22, 16, 2, 2);   // ear handles
+    R(sh(BR, -1.2), 5, 9, 14, 3); R(BR, 5, 9, 13, 2); R(sh(BR, 1.2), 5, 9, 13, 1);                     // lid
+    E(BR, 12, 6, 3, 3); E(sh(BR, 1), 11, 5, 1.5, 1.5); R(sh(BR, -1.3), 12, 8, 2, 2);
+    A('#ffd58a', 0.5, 7, 13, 10, 1);
+  });
+
   // The examiners' watchtower.
   T('c16_tower', 48, 64, p => {
     const { R, A, cast, roof, pillar } = p;
