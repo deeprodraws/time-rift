@@ -292,7 +292,7 @@ export default class ArenaScene extends Phaser.Scene {
     music.stop();
     // The recap is where the history gets its name: after you have done it.
     const S = this.script;
-    const show = () => { if (won) { sfx.play('bossWin'); music.play('victory'); } this.banner(won ? S.winTitle : 'SUNK', won ? S.recap : S.lost, () => this.leave(won)); };
+    const show = () => { if (won) this.winTune(); this.banner(won ? S.winTitle : 'SUNK', won ? S.recap : S.lost, () => this.leave(won)); };
     if (!won) return show();
     S.finale(this, () => {
       sealRift(this, this.add.layer().setDepth(440), S.bossAt.x, S.bossAt.y, {
@@ -304,7 +304,25 @@ export default class ArenaScene extends Phaser.Scene {
     });
   }
 
+  // The boss-win music: "Triumphant" from OpenGameArt (CC0, public domain). Plays once.
+  winTune() {
+    if (sfx.isMuted()) return;
+    try {
+      const a = this.tune = new Audio('assets/sfx/triumphant.mp3');
+      a.volume = 0.35;
+      a.play().catch(() => {});
+    } catch (e) { /* audio is optional */ }
+  }
+
+  fadeWinTune() {
+    const a = this.tune;
+    if (!a) return;
+    this.tune = null;
+    const t = setInterval(() => { a.volume = Math.max(0, a.volume - 0.03); if (a.volume <= 0) { clearInterval(t); a.pause(); } }, 40);
+  }
+
   leave(won) {
+    this.fadeWinTune();
     this.cfg.bossPhase = won ? 0 : this.phase;
     const secs = Math.round((Date.now() - this.startedAt) / 1000);
     const time = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`;
