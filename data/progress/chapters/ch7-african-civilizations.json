@@ -1,0 +1,521 @@
+{
+  "chapter": "ch7-african-civilizations",
+  "number": 7,
+  "collection": "Keeper of African Kingdoms",
+  "codex": [
+    {
+      "id": "c7-sundiata",
+      "name": "Sundiata",
+      "type": "person",
+      "year": "died about 1260",
+      "text": "Sundiata, called the Lion Prince, came out of years of family and regional fighting to build a unified state and became mansa, or emperor, of Mali. Griots say he set up Malinke society, with 16 clans of free people, 5 clans with religious duties and 4 clans of specialists like blacksmiths.",
+      "why": "He founded the Mali Empire, and his garrisons kept travel safe for the traders that Mali depended on.",
+      "links": [
+        "c7-griots",
+        "c7-sudanic-states"
+      ],
+      "src": "p-08",
+      "hint": "Ask the village blacksmith about the old clans",
+      "find": [
+        {
+          "term": "Sundiata"
+        },
+        {
+          "term": "Mansa"
+        },
+        {
+          "flag": "clan_done"
+        },
+        {
+          "flag": "guard_met"
+        }
+      ]
+    },
+    {
+      "id": "c7-ibn-battuta",
+      "name": "Ibn Battuta",
+      "type": "person",
+      "year": "1304 to 1368",
+      "text": "Ibn Battuta was a traveler from Morocco who visited Mali soon after Mansa Musa's pilgrimage. He found its food and customs less refined than he was used to, but praised how much its people hated injustice. He called Kilwa one of the most beautiful towns in the world.",
+      "why": "His reports show that Mali and the Swahili coast had become part of a wider Islamic world that travelers could cross.",
+      "links": [
+        "c7-hajj",
+        "c7-kilwa"
+      ],
+      "src": "p-02",
+      "hint": "Talk with a traveler from Morocco in Timbuktu",
+      "find": [
+        {
+          "term": "Ibn Battuta"
+        },
+        {
+          "flag": "battuta_done"
+        }
+      ]
+    },
+    {
+      "id": "c7-lalibela",
+      "name": "King Lalibela",
+      "type": "person",
+      "year": "died 1221",
+      "text": "Lalibela was a king of Christian Ethiopia, the kingdom that grew from Axum. He sponsored a building project in which 11 great churches were sculpted from the rock. One of them, Bet Giorgis, has a roof shaped like a huge cross that lies at ground level.",
+      "why": "Ethiopia stayed Christian and fiercely independent even though its neighbors were more and more Muslim.",
+      "links": [],
+      "src": "p-06",
+      "hint": "A page in an old church language lies in the city of books",
+      "find": [
+        {
+          "term": "Lalibela"
+        },
+        {
+          "secret": "c7-s-geez-page"
+        }
+      ]
+    },
+    {
+      "id": "c7-hajj",
+      "name": "Mansa Musa's hajj",
+      "type": "event",
+      "year": "1324",
+      "text": "In 1324 Mansa Kankan Musa, the ruler of Mali, crossed the Sahara to Cairo on the hajj to Mecca with more than a hundred camels. He spent and gave away so much gold that its price in Cairo went down. From Mecca he brought home the architect Ishak al-Sahili.",
+      "why": "The pilgrimage brought the attention of the Muslim world to Mali and showed off the wealth of West African gold.",
+      "links": [
+        "c7-timbuktu",
+        "c7-ibn-battuta"
+      ],
+      "src": "p-02",
+      "hint": "Meet the lord of Mali at his pavilion",
+      "find": [
+        {
+          "term": "Mansa Musa"
+        },
+        {
+          "term": "Ishak al-Sahili"
+        },
+        {
+          "flag": "musa_met"
+        },
+        {
+          "learn": "clay"
+        }
+      ]
+    },
+    {
+      "id": "c7-chinese-fleets",
+      "name": "The Chinese fleets",
+      "type": "event",
+      "year": "1417 and 1431",
+      "text": "Large fleets sent by the Chinese state sailed straight from China to the East African coast in 1417 and 1431. They stopped to load ivory, gold and rare woods. After 1431 China ended these trips, and Chinese goods reached the coast in Arab or Indian ships instead.",
+      "why": "The fleets show how far the trade of the Swahili ports reached, all the way across the Indian Ocean to China.",
+      "links": [
+        "c7-kilwa"
+      ],
+      "src": "p-13",
+      "hint": "Help a fleet from far away load before the wind turns",
+      "find": [
+        {
+          "flag": "loaded"
+        }
+      ]
+    },
+    {
+      "id": "c7-songhay",
+      "name": "The rise and fall of Songhay",
+      "type": "event",
+      "year": "1464 to 1591",
+      "text": "As Mali weakened, Songhay rose on the middle Niger with its capital at Gao. Sunni Ali, who ruled from 1464 to 1492, used his cavalry to seize Timbuktu and Djenne and build an empire. In 1591 a Moroccan army with muskets crossed the Sahara and beat Songhay's much larger forces.",
+      "why": "Songhay carried on Mali's mix of Islam and local tradition until the 1591 defeat set off revolts that broke the empire apart.",
+      "links": [
+        "c7-sudanic-states",
+        "c7-timbuktu"
+      ],
+      "src": "p-10",
+      "hint": "Name the empire that came after Mali, or wake two old stones",
+      "find": [
+        {
+          "term": "Songhay"
+        },
+        {
+          "term": "Sunni Ali"
+        },
+        {
+          "term": "Askia"
+        },
+        {
+          "secret": "c7-s-twin-stones"
+        }
+      ]
+    },
+    {
+      "id": "c7-griots",
+      "name": "Griots",
+      "type": "concept",
+      "text": "Griots were professional oral historians in Mali who kept the traditions and advised kings. They told the epic of Sundiata by voice instead of writing it down. In the epic, Sundiata's mare jumps a deep ravine while the horse of his rival Sumaworo, king of the Sosos, falls in.",
+      "why": "Many African societies passed on knowledge by voice instead of writing, and griots kept the memory of great kings and events alive.",
+      "links": [
+        "c7-sundiata"
+      ],
+      "src": "p-08",
+      "hint": "Hear a tale from the storyteller in the village",
+      "find": [
+        {
+          "term": "Griots"
+        },
+        {
+          "flag": "epic_won"
+        },
+        {
+          "learn": "ravine"
+        }
+      ]
+    },
+    {
+      "id": "c7-sudanic-states",
+      "name": "The Sudanic states",
+      "type": "concept",
+      "text": "The Sudanic states of the grasslands, like Ghana, Mali and Songhay, were conquest states that took taxes and tribute from the peoples under them. Their rulers were seen as sacred. Rulers backed Islam with mosques and preachers, but much of the population never converted.",
+      "why": "They show how African kings blended Islam with older ideas of kingship to make their own rule stronger.",
+      "links": [
+        "c7-sahel",
+        "c7-songhay",
+        "c7-hajj"
+      ],
+      "src": "p-07",
+      "hint": "Answer a jurist's questions in Timbuktu",
+      "find": [
+        {
+          "term": "Sudanic"
+        },
+        {
+          "flag": "jur_done"
+        }
+      ]
+    },
+    {
+      "id": "c7-swahili",
+      "name": "Swahili culture",
+      "type": "concept",
+      "text": "Swahili, which means coastal, was a Bantu language with many Arabic words, written in Arabic script. Rulers and merchants on the coast were mostly Muslim, while most common people kept their older beliefs. Families traced descent through both the mother's line and the father's line.",
+      "why": "Swahili culture mixed African and Islamic ways, and the Swahili people spread it along the whole East African coast.",
+      "links": [
+        "c7-kilwa"
+      ],
+      "src": "p-14",
+      "hint": "Take a language lesson in Kilwa",
+      "find": [
+        {
+          "term": "Swahili"
+        },
+        {
+          "flag": "swahili_done"
+        },
+        {
+          "flag": "lineage_met"
+        }
+      ]
+    },
+    {
+      "id": "c7-stateless",
+      "name": "Societies without states",
+      "type": "concept",
+      "text": "Many African societies had no king or state. Power was held by a council of families or by the whole community, so nobody paid taxes to support a ruler, an army or nobles. In the West African forest, secret societies settled village disputes and could limit the power of rulers.",
+      "why": "They show that Africans organized their lives in many different ways, not only through kings and empires.",
+      "links": [
+        "c7-sudanic-states"
+      ],
+      "src": "p-03",
+      "hint": "A wanderer at Great Zimbabwe has lost something",
+      "find": [
+        {
+          "secret": "c7-s-wanderer"
+        }
+      ]
+    },
+    {
+      "id": "c7-slave-trade",
+      "name": "The trans-Saharan slave trade",
+      "type": "concept",
+      "text": "After the Muslim conquest of North Africa, a slave trade in Africans grew on a new scale. Caravans across the Sahara often carried slaves along with gold. One scholar estimates 4.8 million people were sent across the Sahara over about 700 years, though the real number may be lower.",
+      "why": "It was one more way that Islamic civilization changed Africa south of the Sahara, and it had a major impact on women and children.",
+      "links": [
+        "c7-sahel"
+      ],
+      "src": "p-12",
+      "hint": "Records hidden behind a sealed stone door",
+      "find": [
+        {
+          "secret": "c7-s-stone-house"
+        }
+      ]
+    },
+    {
+      "id": "c7-bird-of-god",
+      "name": "The bird of God",
+      "type": "artifact",
+      "text": "The bird of God was an eagle that served as a link between the world and the spirits. Its symbol has been found at the ruins of Great Zimbabwe and all through the land the kingdom controlled.",
+      "why": "It shows that Great Zimbabwe was a religious center as well as the seat of a kingdom.",
+      "links": [
+        "c7-great-zimbabwe"
+      ],
+      "src": "p-18",
+      "hint": "Bring the stolen eagle carvings home at Great Zimbabwe",
+      "find": [
+        {
+          "flag": "birds_done"
+        },
+        {
+          "learn": "wall"
+        }
+      ]
+    },
+    {
+      "id": "c7-benin-bronzes",
+      "name": "The bronzes of Benin",
+      "type": "artifact",
+      "text": "Artists in Benin, a city-state of the Edo peoples, made magnificent works of ivory and cast bronze. Much of this art celebrated the power of the oba, or ruler, and his family line. After the Portuguese came in the 1480s, some bronzes began to show Portuguese soldiers.",
+      "why": "Benin built a strong kingdom of its own, and its art shows African rulers dealing with the Portuguese on equal terms.",
+      "links": [],
+      "src": "p-17",
+      "hint": "A bronze plaque fell through the rift near a village",
+      "find": [
+        {
+          "term": "Oba"
+        },
+        {
+          "learn": "wall"
+        },
+        {
+          "secret": "c7-s-bronze-plaque"
+        }
+      ]
+    },
+    {
+      "id": "c7-kongo-shells",
+      "name": "Kongo's seashell money",
+      "type": "artifact",
+      "text": "Kongo was a kingdom on the lower Congo River, ruled by a king called the manikongo. On the seacoast, women made salt from seawater and collected the seashells that served as money in the kingdom. The word mani means blacksmith, which shows how much ironwork mattered.",
+      "why": "Kongo shows how Bantu peoples built their own kingdoms, separate from what was happening elsewhere in Africa.",
+      "links": [
+        "c7-great-zimbabwe"
+      ],
+      "src": "p-18",
+      "hint": "Something small and shiny lies on a far beach",
+      "find": [
+        {
+          "secret": "c7-s-sea-shell"
+        }
+      ]
+    },
+    {
+      "id": "c7-timbuktu",
+      "name": "Timbuktu",
+      "type": "place",
+      "text": "Timbuktu was a trading city of Mali, just off the flood plain at the great bend of the Niger River. It was said to have 50,000 people. Its Sankore mosque held a library and a university, and the book trade was said to be the most profitable business in town.",
+      "why": "Timbuktu made Mali a center of Islamic learning as well as a center of trade.",
+      "links": [
+        "c7-hajj",
+        "c7-songhay"
+      ],
+      "src": "p-08",
+      "hint": "Find the lost books of the Sankore library",
+      "find": [
+        {
+          "term": "Timbuktu"
+        },
+        {
+          "flag": "books_done"
+        }
+      ]
+    },
+    {
+      "id": "c7-sahel",
+      "name": "The Sahel",
+      "type": "place",
+      "text": "The Sahel is the grassland at the southern edge of the Sahara. Camels thrived in the desert but died of disease in the wet forests, so the Sahel became the place where north and south met. Gold from the forests was traded there for salt and dates from the Sahara.",
+      "why": "States along the Sahel grew strong as the middlemen of this trade, though the open plains left them open to attack and drought.",
+      "links": [
+        "c7-sudanic-states",
+        "c7-slave-trade"
+      ],
+      "src": "p-07",
+      "hint": "Talk with the salt trader in Timbuktu",
+      "find": [
+        {
+          "term": "Sahel"
+        },
+        {
+          "flag": "salt_met"
+        }
+      ]
+    },
+    {
+      "id": "c7-kilwa",
+      "name": "Kilwa",
+      "type": "place",
+      "text": "Kilwa was one of about 30 trading ports on the Swahili coast of East Africa. It had access to gold from the interior, and it was the farthest point south that ships from India could reach and still get home in one monsoon season. It flourished from the 1200s to the 1400s.",
+      "why": "Ports like Kilwa tied Africa's gold and ivory to the trade of the whole Indian Ocean.",
+      "links": [
+        "c7-swahili",
+        "c7-chinese-fleets"
+      ],
+      "src": "p-13",
+      "hint": "Prove your wits to the sultan of a coral port",
+      "find": [
+        {
+          "term": "Kilwa"
+        },
+        {
+          "flag": "sultan_done"
+        }
+      ]
+    },
+    {
+      "id": "c7-great-zimbabwe",
+      "name": "Great Zimbabwe",
+      "type": "place",
+      "text": "Great Zimbabwe was the largest of about 200 stone house sites built by Shona-speaking peoples between the Zambezi and Limpopo rivers. Its walls were 15 feet thick and 30 feet high, made of cut stone with no mortar. By the 1400s its king took the title Mwene Mutapa.",
+      "why": "Some Europeans once claimed outsiders built it, but archeologists proved it was the work of a Bantu kingdom.",
+      "links": [
+        "c7-bird-of-god",
+        "c7-kongo-shells"
+      ],
+      "src": "p-18",
+      "hint": "Help the stonemason build a wall with no mortar",
+      "find": [
+        {
+          "term": "Great Zimbabwe"
+        },
+        {
+          "term": "Mwene Mutapa"
+        },
+        {
+          "flag": "wall_done"
+        },
+        {
+          "flag": "mutapa_done"
+        }
+      ]
+    }
+  ],
+  "secrets": [
+    {
+      "id": "c7-s-geez-page",
+      "kind": "artifact",
+      "area": "timbuktu",
+      "at": [
+        42,
+        1
+      ],
+      "name": "A page in Ge'ez",
+      "sprite": "book",
+      "text": "A page that is not in Arabic. It is in Ge'ez, the old language of Axum. Christian Ethiopia used Ge'ez for religion and Amharic for everyday speech, and its kings traced their family back to the biblical marriage of Solomon and Sheba.",
+      "codex": "c7-lalibela"
+    },
+    {
+      "id": "c7-s-bronze-plaque",
+      "kind": "artifact",
+      "area": "village",
+      "at": [
+        36,
+        24
+      ],
+      "name": "A bronze plaque",
+      "sprite": "icon",
+      "text": "A bronze plaque from the city-state of Benin, carried here by the rift. It shows the oba, the ruler, with helmeted men holding muskets on each side. They are Portuguese, and showing them there was a mark of the oba's power.",
+      "codex": "c7-benin-bronzes"
+    },
+    {
+      "id": "c7-s-sea-shell",
+      "kind": "artifact",
+      "area": "kilwa",
+      "at": [
+        1,
+        19
+      ],
+      "name": "A small seashell",
+      "sprite": "coin",
+      "text": "A small seashell, half buried in the sand. In the kingdom of Kongo, on the lower Congo River, women collected seashells like this on the coast, and the shells served as money.",
+      "codex": "c7-kongo-shells"
+    },
+    {
+      "id": "c7-s-wanderer",
+      "kind": "npc",
+      "area": "zimbabwe",
+      "at": [
+        8,
+        1
+      ],
+      "name": "A dusty wanderer",
+      "look": "stranger",
+      "lines": [
+        "Not every land has a king, you know. I have walked through villages where a council of families holds the power a king would have.",
+        "No court, no army to feed with taxes. And when people quarrel too much, some of them just leave and start a new village."
+      ],
+      "quest": {
+        "needs": "c7-s-sea-shell",
+        "before": [
+          "I had a seashell, a lucky one. In some kingdoms, shells like it are money.",
+          "I lost it on the beach of a Swahili port built of stone and coral. Bring it back and I will tell you how villages keep the peace without a king."
+        ],
+        "after": [
+          "My shell! Thank you, friend. Now listen.",
+          "In the forests of West Africa, secret societies of men and women control customs and beliefs. They settle village disputes.",
+          "Their members are loyal to the society beyond their own family lines, and the societies can even limit the power of rulers."
+        ],
+        "codex": "c7-stateless"
+      }
+    },
+    {
+      "id": "c7-s-twin-stones",
+      "kind": "duo",
+      "area": "timbuktu",
+      "at": [
+        [
+          1,
+          20
+        ],
+        [
+          42,
+          20
+        ]
+      ],
+      "name": "The two old stones",
+      "text": "The stones grind open. Carved inside: Songhay made Gao on the Niger its capital by 1010. After Sunni Ali, Muslim rulers with the military title askia took over, and Muhammad the Great pushed Songhay's borders even wider.",
+      "codex": "c7-songhay"
+    },
+    {
+      "id": "c7-s-stone-house",
+      "kind": "room",
+      "area": "zimbabwe",
+      "at": [
+        38,
+        9
+      ],
+      "name": "The sealed stone house",
+      "needs": {
+        "codex": 11
+      },
+      "intro": "A small stone house, its walls fitted together with no mortar. Someone has left records here about the faiths and the trade that crossed Africa.",
+      "items": [
+        {
+          "name": "A caravan's tally",
+          "sprite": "scroll",
+          "text": "A record of a caravan from the Sahel across the Sahara. It lists gold, and it lists people. Enslaved people in the Islamic world worked as servants, laborers, soldiers and officials. Children of enslaved mothers were often freed, which kept the demand for new captives high.",
+          "codex": "c7-slave-trade"
+        },
+        {
+          "name": "A Coptic gospel page",
+          "sprite": "book",
+          "text": "A gospel page in Coptic, the language of Egypt's Christians. When Arab armies conquered Egypt, the Copts kept their faith, because Muslim rulers saw them as followers of a revealed religion. Christian Nubia fought off Muslim attempts to enter it and stayed independent until the 1200s.",
+          "codex": "c7-lalibela"
+        },
+        {
+          "name": "A map of the gold trade",
+          "sprite": "map",
+          "text": "A map from Great Zimbabwe to the port of Sofala. Representatives of the Mwene Mutapa went to the coast to buy Indian textiles, and glass beads and porcelain dug up at Great Zimbabwe are evidence of that trade.",
+          "codex": "c7-great-zimbabwe"
+        }
+      ]
+    }
+  ]
+}

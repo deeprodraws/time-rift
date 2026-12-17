@@ -29,7 +29,8 @@ export default class BootScene extends Phaser.Scene {
       if (npcs) addCharacters(this, npcs);   // before any painted art, which skips keys that exist
       makePeople(this);          // first, so these win over the older 16x16 placeholders
       makePlaceholders(this);
-      this.scene.start('Menu');
+      if (window.TR_DEMO === 'codex') import('../progress/demo.js').then(m => m.startCodexDemo(this));
+      else this.scene.start('Menu');
     };
     if (!keys.length && !npcs) { done(); return; }
     Object.keys(images).forEach(key => this.load.image(key, 'assets/' + images[key]));
