@@ -41,7 +41,7 @@ export function portrait(A, key, p, blink, talk, mirror = false) {
     }, PW, PH);
     if (mirror) { c.translate(PW, 0); c.scale(-1, 1); }
     c.drawImage(k, 0, 0);
-    c.drawImage(k, 0, PH - 3, PW, 1, 0, PH, PW, 44);      // the coat runs on below, for before the caption opens
+    c.save(); c.translate(0, PH * 2); c.scale(1, -1); c.drawImage(k, 0, PH - 44, PW, 44, 0, PH - 44, PW, 44); c.restore();      // the coat runs on below
   });
 }
 
@@ -55,7 +55,7 @@ export function sitter(A, key, p, x, y, mirror = false) {
 }
 
 // An onion dome standing on base, r wide at its belly. Lit from the side `to` (1 right).
-export function onion(c, cx, base, r, ramp, { to = 1, ribs = 6, cross = '#ffe490' } = {}) {
+export function onion(c, cx, base, r, ramp, { to = 1, ribs = 6, cross = '#ffe490', bar = true } = {}) {
   const PROF = [[0, 0.74], [0.16, 0.95], [0.32, 1], [0.5, 0.86], [0.66, 0.6], [0.8, 0.3], [0.9, 0.12], [1, 0.05]];
   const h = r * 2.3;
   const wide = v => { for (let i = 1; i < PROF.length; i++) if (v <= PROF[i][0]) { const [a, A] = PROF[i - 1], [b, B] = PROF[i]; return A + (B - A) * (v - a) / (b - a); } return 0.05; };
@@ -68,7 +68,7 @@ export function onion(c, cx, base, r, ramp, { to = 1, ribs = 6, cross = '#ffe490
       rect(c, ramp[Math.max(0, Math.min(ramp.length - 1, Math.floor(k * ramp.length)))], x, y, 1, 1);
     }
   }
-  if (cross) { rect(c, cross, cx - 0.5, base - h - r * 0.9, 1, r * 0.9 + 1); rect(c, cross, cx - r * 0.3, base - h - r * 0.65, r * 0.6 + 1, 1); }
+  if (cross) { rect(c, cross, cx - 0.5, base - h - r * 0.9, 1, r * 0.9 + 1); if (bar) rect(c, cross, cx - r * 0.3, base - h - r * 0.65, r * 0.6 + 1, 1); else oval(c, cross, cx, base - h - r * 0.4, Math.max(1, r * 0.14), Math.max(1, r * 0.14)); }
 }
 export const GOLD = ['#6c3c24', '#a86428', '#d89830', '#f4c850', '#fff0a8'];
 
