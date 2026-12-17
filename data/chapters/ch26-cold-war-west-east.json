@@ -320,7 +320,7 @@
   ],
   "outro": [
    {
-    "bg": "walls",
+    "anim": "ch26/split",
     "title": "Two Europes",
     "sub": "Divided for a generation",
     "lines": [
@@ -333,7 +333,7 @@
     ]
    },
    {
-    "bg": "rift",
+    "anim": "ch26/sputnik",
     "weather": "stars",
     "lines": [
      {
