@@ -38,3 +38,19 @@ Done: all five chapter 24 shots (`march`, `blitz`, `tear`, `ruins`, `flags`). D 
 - Shared painters: `src/cutscenes/scenery.js`. Rules and examples: `docs/cutscene-style.md`. Every shot in the game ranked worst first: `docs/cutscene-ranking.md`.
 - Checked: each shot in pictures at several moments, and all five played in the real game with no errors. Not tried on a Chromebook.
 - Next: take one chapter from group 1 of the ranking. Chapter 30 belongs to D's chapter 30 cutscene chat, and chapter 23 `revolution` is half done on `merge-work-code1`.
+
+## Cutscenes, chapters 23, 25 and 26 (branch `cutscenes-23-26`, 2026-12-16)
+
+All 15 shots repainted to `docs/cutscene-style.md`. Nothing left to do in this job.
+- ch23: boom, revolution, ticker, banners, seal (`ch23boom/rev/ticker/dark/kit.js`)
+- ch25: orbit, kerala, rift, planet, close (`ch25orbit/kerala/rift/two/close/parts.js`)
+- ch26: ruins, curtain, airlift, and two new painted endings, split and sputnik (`ch26ruins/curtain/airlift/after/parts.js`; only the two outro `anim` fields changed in the json, no dialogue)
+
+Checked: every shot in pictures, and each chapter's opening and ending played in the real game with no errors.
+Not checked: D has not approved them, and nobody has tried a Chromebook. In headless Chrome they run at 6 to 15 frames a second
+(chapter 24, approved, gave 6 to 10 in the same way). Some shots take 1 to 2 seconds to paint before they appear.
+Seen but not changed: the long title "The World Between the Wars" is cut at the left edge (engine title, not the art).
+Details that are not from the textbook (buildings, clothes, vehicles, flag designs, the bomb cloud and so on) are general knowledge.
+
+For Code-1: the branch sits on `scenery` (which sits on `smoke` and `later-fixes`) with `all-chapters` merged in, so merge those first.
+It replaces the ch23 `revolution` from `merge-work-code1`: do not merge that `ch23.js`. `src/cutscenes/index.js` needed no change.

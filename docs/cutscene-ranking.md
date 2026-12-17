@@ -43,3 +43,6 @@ Old flat backdrops. The same few pictures stand in for every place.
 All five shots done: march, blitz, tear, ruins, flags. D approved all of them.
 Shared painters: `src/cutscenes/scenery.js`. Style guide: `docs/cutscene-style.md`.
 Next: pick from group 1 at the top of this list.
+
+## Chapters 23, 25, 26 (branch `cutscenes-23-26`)
+All 15 shots repainted, not yet approved by D. Skip their entries in the groups above.
