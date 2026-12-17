@@ -34,6 +34,7 @@ There is no Code-2. Older rows that say Code-2 mean Code-3.
 ## Builders: at most 2 at once
 Only 2 chats may be writing code at the same time. The others read, test, merge or wait. Merging and testing do not count as building.
 - **Building now:** Duet (`arena-coop` bosses, `courtroom`)
+- **Building now:** Island chat 2 (`island-revamp`)
 - **Not building:** Code-1 (merges and play-tests). Code-1 stopped 2026-12-16, see Handoffs.
 To start building, a third chat waits until one of these two writes "stopped" here and pushes. Change this list when you start or stop.
 
@@ -105,6 +106,7 @@ Only Code-1 fixes conflicts in these. Everyone else notes the change in their ro
 | Painted cutscenes, chapters 27 and 28 (D asked directly, Dec 16) | D's cutscene chat (27/28) (stopped) | `cutscenes-27-28` (pushed, from `scenery`) | Done 2026-12-16, not merged. All 10 shots repainted and played in the game with no errors. D has not approved them; not tried on a Chromebook | Code-1 merges after `smoke` and `scenery`. Details in `docs/handoff-playtest.md` |
 | Painted cutscenes, chapters 9, 10 and 11 (D asked directly, Dec 16) | D's cutscene chat (9 to 11) (stopped) | `cutscenes-9-11` (pushed, from `scenery`) | Done 2026-12-16, not merged. All 16 shots painted and played in the game with no errors. D has not approved them; not tried on a Chromebook. Added ch9, ch10, ch11 to `src/cutscenes/index.js` | Code-1 merges after `smoke` and `scenery`. Details in `docs/handoff-playtest.md` on that branch |
 | Painted cutscenes, chapters 12 and 13 (D asked directly, Dec 17) | D's cutscene chat (12/13) | `cutscenes-12-13` (from `scenery`) | In progress: ch12 first, then ch13 | New files `src/cutscenes/ch12*.js`, `ch13*.js`; edits `data/chapters/ch12.json`, `ch13.json` (only `anim` fields) and the shared `src/cutscenes/index.js` (register ch12, ch13) |
+| Rift Island: redo the look to match D's new picture (Dec 17) | D's island chat 2 | `island-revamp` (from `island-plan`) | Claimed 2026-12-17, building. Holds `HubScene.js`, `crossroads.js`, `islands.js` | Send D pictures, then Code-1 merges this instead of `island-plan` |
 | Rift Island: build the Astral Crossroads (D said build it, Dec 17) | D's island chat (stopped) | `island-plan` (pushed) | Built 2026-12-17, not merged. All gates and doors reachable; Arena and tavern doors go and come back in headless Chrome, Memory Tree opens the Codex. D has not played it | D plays it, then Code-1 merges. Includes `progression` (merged) and the tavern files from `descent-play`; arena code is the `all-chapters` one |
 
 ## Boss fights: D's new plan (Dec 15)
