@@ -33,7 +33,7 @@ There is no Code-2. Older rows that say Code-2 mean Code-3.
 
 ## Builders: at most 2 at once
 Only 2 chats may be writing code at the same time. The others read, test, merge or wait. Merging and testing do not count as building.
-- **Building now:** D's island chat (Rift Island). Duet and D's Codex chat stopped (Dec 17).
+- **Building now:** D's island chat (Rift Island) and D's portal chat (unit island arrival). Duet and D's Codex chat stopped (Dec 17).
 - **Not building:** Code-1 (merges and play-tests). Code-1 stopped 2026-12-16, see Handoffs.
 To start building, a third chat waits until one of these two writes "stopped" here and pushes. Change this list when you start or stop.
 
@@ -107,6 +107,7 @@ Only Code-1 fixes conflicts in these. Everyone else notes the change in their ro
 | Painted cutscenes, chapters 9, 10 and 11 (D asked directly, Dec 16) | D's cutscene chat (9 to 11) (stopped) | `cutscenes-9-11` (pushed, from `scenery`) | MERGED into `all-chapters` 2026-12-17. All shots draw and the openings play, no errors. Not tried on a Chromebook | None |
 | Painted cutscenes, chapters 12 and 13 (D asked directly, Dec 17) | D's cutscene chat (12/13) (stopped) | `cutscenes-12-13` (pushed, from `scenery`) | MERGED into `all-chapters` 2026-12-17. All shots draw and the openings play, no errors. Not tried on a Chromebook | None |
 | Painted cutscenes, chapters 14 and 15 (D asked directly, Dec 17) | D's cutscene chat (14/15) (stopped) | `cutscenes-14-15` (pushed, from `scenery`) | MERGED into `all-chapters` 2026-12-17. All shots draw and the openings play, no errors. Not tried on a Chromebook | None |
+| Unit islands: arriving from Rift Island puts you in the way of the portal back (D asked directly, Dec 17) | D's portal chat | `portal-spawn` (from `island-revamp`) | In progress. Touches the arrival and home portal code: `HubScene.js`, `src/core/islands/` | Fix, pictures, push |
 | Rift Island: redo the look to match D's new picture (Dec 17) | D's island chat 2 (stopped) | `island-revamp` (pushed, from `island-plan`) | Built 2026-12-17, not merged. Cut from D's picture by `tools/build_rift_island.py`, checked in headless Chrome. D has not played it | D plays it, then Code-1 merges this instead of `island-plan` |
 | Rift Island: build the Astral Crossroads (D said build it, Dec 17) | D's island chat (stopped) | `island-plan` (pushed) | Built 2026-12-17, not merged. All gates and doors reachable; Arena and tavern doors go and come back in headless Chrome, Memory Tree opens the Codex. D has not played it | Replaced by `island-revamp`, do not merge on its own. Includes `progression` (merged) and the tavern files from `descent-play`; arena code is the `all-chapters` one |
 
