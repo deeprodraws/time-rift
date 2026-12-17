@@ -292,7 +292,7 @@ export default class ArenaScene extends Phaser.Scene {
     music.stop();
     // The recap is where the history gets its name: after you have done it.
     const S = this.script;
-    const show = () => { if (won) { sfx.play('win'); music.play('victory'); } this.banner(won ? S.winTitle : 'SUNK', won ? S.recap : S.lost, () => this.leave(won)); };
+    const show = () => { if (won) { sfx.play('bossWin'); music.play('victory'); } this.banner(won ? S.winTitle : 'SUNK', won ? S.recap : S.lost, () => this.leave(won)); };
     if (!won) return show();
     S.finale(this, () => {
       sealRift(this, this.add.layer().setDepth(440), S.bossAt.x, S.bossAt.y, {
