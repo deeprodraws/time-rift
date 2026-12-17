@@ -6,6 +6,7 @@
 // from enterArea: it paints (once) and swaps the textures in.
 import { PAL, sh, hash, tex, stoneWall, flag } from './art.js';
 import { W, H } from '../../config.js';
+import { paintWater, depthAt } from '../../core/water.js';
 
 const SHADOW = '#1a0c2a';
 
@@ -14,6 +15,14 @@ const LAND = {
   malacca:  { sky: 2, earth: '#4a7438', road: '#8a5a34', sea: '#3a6a5c', wall: '#c8bca0', skyline: ['#4a6a9a', '#88a8b8', '#f0c088', '#ffe0a8'] },
   beijing:  { sky: 3, earth: '#8a8478', road: '#e4ded0', sea: '#3a6a80', wall: '#a82c24', skyline: ['#7a9ac8', '#a8c0dc', '#d8dce0', '#f4e8d0'] },
   nagasaki: { sky: 3, earth: '#566a48', road: '#8a8a94', sea: '#24406a', wall: '#6a6a76', skyline: ['#1e2450', '#4a4478', '#b86a80', '#f4a070'] },
+};
+
+// Sea colours for each port, shallow to abyss, with the light that hits the crests.
+const SEAS = {
+  calicut:  { shallow: '#62c4b0', mid: '#34988e', deep: '#2a7a80', abyss: '#1e5a6e', crest: '#a8ecd8', crestHi: '#fff0c8', trough: '#103848', glint: '#fff8e0', foam: '#fff6e4', foamD: '#b4e4d0', bank: '#0e2e3c' },
+  malacca:  { shallow: '#6ab89a', mid: '#44907c', deep: '#3a6a5c', abyss: '#2a4c4e', crest: '#a8dcc0', crestHi: '#fff0c8', trough: '#142c34', glint: '#fff8e0', foam: '#f4f4e4', foamD: '#b0d8c0', bank: '#10282e' },
+  beijing:  { shallow: '#6ab0c8', mid: '#4a8aa8', deep: '#3a6a80', abyss: '#2a5068', crest: '#b0dcec', crestHi: '#f4f8ff', trough: '#183448', glint: '#ffffff', foam: '#f4fafc', foamD: '#b8d8e4', bank: '#14303e' },
+  nagasaki: { shallow: '#4a7eb0', mid: '#325c94', deep: '#24406a', abyss: '#1a2e54', crest: '#d098b8', crestHi: '#ffc490', trough: '#101c3c', glint: '#f4a070', foam: '#f4e4e8', foamD: '#a8a8cc', bank: '#0e1838' },
 };
 
 // Far land: [colour, height, tallest, shape, spacing]. 0 rounded, 1 sharp, 2 roofs, 3 islands.
@@ -145,13 +154,12 @@ function floor(R, E, theme, L, at, ch, tx, ty, f) {
   };
 
   if (ch === '~') {
+    // the shared water painter, tinted for this port (shallows glow, foam at the quays)
     const wet = (a, b) => { const c = at(a, b); return c === '~' || c === 'X'; };
-    R(L.sea, x, y, 16, 16);
-    for (let j = 0; j < 16; j += 4) if (soft(x, y + j, 24, 3) > 0.52) R(sh(L.sea, -0.8), x, y + j, 16, 4, 0.7);
-    // long swells, with the low sun broken up on their crests
-    for (let i = 0; i < 2; i++) { const px = x + (((n(i) * 10) | 0) + f * 4) % 9; R(sh(L.sea, 1.5), px, y + 3 + i * 8, 7, 1); R(sh(L.sea, -1.3), px, y + 4 + i * 8, 7, 1); }
-    if (soft(x * 2, y, 40, 11) > 0.68) R(theme === 'nagasaki' ? '#f4a070' : PAL.light, x + 2 + f * 3 + (n(5) * 6 | 0), y + 6 + (n(6) * 6 | 0), 4, 1);
-    if (!wet(tx, ty - 1)) { R(SHADOW, x, y, 16, 6, 0.4); R('#f4f8ff', x + f * 2, y + 6, 13, 1); }
+    paintWater((col, px, py, w, hh) => R(col, x + px, y + py, w, hh), tx, ty, f, {
+      land: { u: !wet(tx, ty - 1), d: !wet(tx, ty + 1), l: !wet(tx - 1, ty), r: !wet(tx + 1, ty) },
+      depth: depthAt(wet, tx, ty), pal: SEAS[theme],
+    });
   } else if (ch === 'v') {
     R('#3a2416', x, y, 16, 16);
     for (let j = 0; j < 16; j += 4) { R(sh('#a8743f', n(j) - 0.5), x, y + j, 16, 3); R('#e0b878', x, y + j, 16, 1); }
@@ -187,23 +195,40 @@ function floor(R, E, theme, L, at, ch, tx, ty, f) {
       if (n(8) > 0.8) { E('#8a8474', x + 4 + (n(9) * 8 | 0), y + 5 + (n(10) * 7 | 0), 2, 1); R('#c8c0a8', x + 4 + (n(9) * 8 | 0), y + 4 + (n(10) * 7 | 0), 2, 1); }
     } else { patches(L.earth, 0.8); tufts('#2a5a2a'); }
   } else if (theme === 'beijing') {
-    if (ch === ',') {                                     // the marble way
-      R(L.road, x, y, 16, 16); R(sh(L.road, -1), x + (ty % 2) * 8, y, 1, 16); R(sh(L.road, -1), x, y, 16, 1); R('#fffaf0', x, y + 1, 16, 1);
+    if (ch === ',') {                                     // the marble way: slabs with veins and carved clouds
+      const tone = soft(x, y, 30, 12) * 0.6 + hash(tx >> 1, ty, 13) * 0.4, slab = tone > 0.62 ? '#efe9db' : tone < 0.36 ? '#d6cfbc' : L.road;
+      R(slab, x, y, 16, 16); R('#b4ac98', x + (ty % 2) * 8, y, 1, 16); R('#b4ac98', x, y, 16, 1); R('#fffaf0', x, y + 1, 16, 1); R('#fffaf0', x + 1 + (ty % 2) * 8, y + 1, 1, 15);
+      for (let i = 0; i < 2; i++) {                       // grey-blue veins
+        const vx = x + 2 + (n(i) * 11 | 0), vy = y + 3 + (n(i + 4) * 8 | 0);
+        for (let k = 0; k < 6; k++) R(k % 2 ? '#b8b4c0' : '#cfcbd4', vx + k, vy + (k >> 1), 1, 1);
+      }
+      if (n(7) > 0.82) { R('#b8b4a8', x + 4, y + 10, 5, 1); R('#b8b4a8', x + 9, y + 11, 1, 2); }    // a hairline crack
+      if (at(tx, ty - 1) === ',' && at(tx, ty + 1) === ',' && (tx % 6 === 3 || tx % 6 === 4)) {   // a carved cloud roundel astride the middle seam
+        const cy = at(tx, ty - 2) !== ',' ? y + 16 : y, ox = tx % 6 === 3 ? x + 16 : x;
+        E('#a89c84', ox, cy + 1, 13, 12); E('#efe6d2', ox, cy, 12, 11); E('#c4b89c', ox, cy, 9, 8); E('#efe6d2', ox, cy, 7, 6); E('#c4b89c', ox, cy, 4, 3); E('#efe6d2', ox - 1, cy - 1, 2, 1);
+        for (const [dx, dy] of [[-10, 0], [10, 0], [0, -9], [0, 9]]) R('#a89c84', ox + dx - 1, cy + dy, 3, 2);
+      }
       if (at(tx, ty - 1) !== ',') R('#b8a888', x, y, 16, 3);
       if (at(tx, ty + 1) !== ',') { R('#b8a888', x, y + 13, 16, 3); R(SHADOW, x, y + 15, 16, 1, 0.5); }
-    } else if (ch === 's') {                              // the exam yard, swept tan earth
+    } else if (ch === 's') {                              // the exam yard: swept tan earth with rake furrows
       patches('#c4a070', 0.45);
-      if (n(8) > 0.85) { R('#f1ece0', x + 4, y + 6, 6, 4); R('#6a5a4a', x + 5, y + 7, 4, 1); }
-    } else {                                              // grey brick laid herringbone
-      R('#5a564e', x, y, 16, 16);
+      for (let j = 2; j < 16; j += 4) {
+        for (let i = 0; i < 16; i += 4) { const wob = Math.round(Math.sin((x + i) / 9 + j) * 0.9); R('#a8845a', x + i, y + j + wob, 4, 1); R('#dcbc8c', x + i, y + j + wob + 1, 4, 1); }
+      }
+      if (n(8) > 0.85) { R('#f1ece0', x + 4, y + 6, 6, 4); R('#6a5a4a', x + 5, y + 7, 4, 1); R(SHADOW, x + 5, y + 10, 6, 1, 0.3); }
+      if (n(12) > 0.9) { R('#8a6a44', x + 3, y + 9, 2, 3); R('#8a6a44', x + 9, y + 5, 2, 3); }    // footprints
+    } else {                                              // grey brick laid herringbone, worn and mossy
+      R('#4e4a44', x, y, 16, 16);
       for (let j = 0; j < 16; j += 8) for (let i = 0; i < 16; i += 8) {
-        const flat = ((i + j) / 8) % 2, col = sh(L.earth, (hash(tx * 2 + i, ty * 2 + j, 6) - 0.5) * 1.1);
+        const flat = ((i + j) / 8) % 2, col = sh(L.earth, (hash(tx * 2 + i, ty * 2 + j, 6) - 0.5) * 1.1 + (soft(x + i, y + j, 36, 14) - 0.5) * 1.1);
         for (let k = 0; k < 8; k += 4) {
-          if (flat) { R(col, x + i, y + j + k, 7, 3); R(sh(col, 0.8), x + i, y + j + k, 7, 1); }
-          else { R(col, x + i + k, y + j, 3, 7); R(sh(col, 0.8), x + i + k, y + j, 1, 7); }
+          if (flat) { R(col, x + i, y + j + k, 7, 3); R(sh(col, 0.8), x + i, y + j + k, 7, 1); R(sh(col, -0.7), x + i + 6, y + j + k, 1, 3); }
+          else { R(col, x + i + k, y + j, 3, 7); R(sh(col, 0.8), x + i + k, y + j, 1, 7); R(sh(col, -0.7), x + i + k + 2, y + j, 1, 7); }
         }
       }
-      if (n(5) > 0.9) { R('#d8a830', x + 5, y + 7, 3, 2); R('#e8c04c', x + 9, y + 10, 2, 2); }   // fallen ginkgo leaves
+      if (n(5) > 0.9) { R('#d8a830', x + 5, y + 7, 3, 2); R('#e8c04c', x + 9, y + 10, 2, 2); R('#a87820', x + 6, y + 8, 1, 1); }   // fallen ginkgo leaves
+      if (n(6) > 0.86) { for (let k = 0; k < 7; k++) R(k % 3 ? '#2a2620' : '#3a3630', x + 3 + k, y + 3 + (k >> 1) + (k % 2), 1, 1); }  // a crack
+      if (n(9) > 0.82) { R('#5a7a3a', x + 2 + (n(10) * 9 | 0), y + 7, 3, 1); R('#7a9a4a', x + 3 + (n(10) * 9 | 0), y + 6, 1, 1); }       // moss in the joints
     }
   } else {                                                // Nagasaki
     if (ch === ',') {                                     // rounded stone street
@@ -227,6 +252,8 @@ function wall(R, theme, L, at, tx, ty, ch) {
     R(L.wall, x, y, 16, 16); R(sh(L.wall, -0.9), x, y + 11, 16, 5);
     R('#d8a830', x, y, 16, 6); for (let i = 0; i < 16; i += 4) { R('#f4d060', x + i, y, 2, 5); R('#8a6418', x + i + 3, y, 1, 6); }
     R(SHADOW, x, y + 6, 16, 3, 0.4);
+    for (const sx of [3, 11]) { R('#e8c04c', x + sx, y + 9, 2, 2); R('#fff0a0', x + sx, y + 9, 1, 1); R('#8a6418', x + sx + 1, y + 10, 1, 1); }
+    R(sh(L.wall, 0.8), x + (tx % 2) * 8 + 7, y + 6, 1, 10); R(sh(L.wall, -1.4), x, y + 15, 16, 1);
     return;
   }
   if (theme === 'beijing') {                              // white marble terrace with a carved rail
@@ -489,6 +516,15 @@ export function paintScenery(scene) {
   }
   T('c16_splash', 7, 4, ({ A }) => { A('#e8f6ff', 0.9, 1, 1, 1, 1); A('#e8f6ff', 0.9, 5, 1, 1, 1); A('#e8f6ff', 0.6, 0, 0, 1, 1); A('#e8f6ff', 0.6, 6, 0, 1, 1); A('#e8f6ff', 0.7, 2, 3, 3, 1); }, { noLine: true });
   T('c16_puff', 16, 12, ({ E }) => { E('#d8d0d0', 8, 6, 7, 5, 0.55); E('#f4f0f0', 6, 4, 4, 3, 0.6); }, { noLine: true });
+  // the cast shadow of a pennant on its pole: a slanting pole and a waving flag, down and to the right
+  for (const k of [0, 1]) T('c16_pennant_sh' + k, 54, 28, ({ A }) => {
+    for (let t = 0; t < 30; t++) A(SHADOW, 0.5, t, Math.round(t * 0.4), 1, 2);
+    for (let i = 0; i < 17; i++) {
+      const x = 15 + i, d = Math.round(Math.sin(i / 3 + k * 2) * 1.3), top = Math.round(x * 0.4) + d, thick = Math.max(1, Math.round((12 - i / 2) * 0.55));
+      A(SHADOW, 0.42, x, top, 1, thick);
+    }
+  }, { noLine: true });
+  T('c16_leaf', 5, 4, ({ R }) => { R('#d8a830', 1, 0, 3, 3); R('#ffe080', 1, 0, 2, 1); R('#b8802c', 3, 2, 2, 1); R('#b8802c', 0, 3, 2, 1); }, { noLine: true });
   T('c16_boat', 40, 24, ({ R, E }) => { E('#0a1a2a', 20, 21, 18, 3, 0.35); R('#5a3622', 6, 14, 28, 6); R('#8a5a34', 3, 12, 34, 3); R('#c89060', 3, 12, 34, 1); E('#c9a860', 17, 10, 8, 5); R('#8a6a34', 9, 11, 17, 2); R('#e8d8b0', 30, 2, 1, 10); });
   for (const k of [0, 1]) T('c16_pennant' + k, 22, 36, ({ R }) => {
     R('#3a2418', 1, 0, 2, 36); R('#e8b84a', 0, 0, 4, 2);
@@ -536,7 +572,7 @@ export function dress(S, theme, area) {
 
   const keep = o => { st.fx.push(o); return o; };
   const inWorld = (o, zy) => { if (zy !== undefined) o.zy = zy; S.layer.add(o); return keep(o); };
-  const anim = st.anim = { far: [], flags: [], rain: [], splashes: [] };
+  const anim = st.anim = { far: [], flags: [], shadows: [], rain: [], splashes: [] };
   farLayers(S, theme).forEach((k, n) => {
     const img = S.add.image(0, LAND[theme].sky * 16, k).setOrigin(0, 1);
     anim.far.push({ img: inWorld(img, -9e7 + n), drag: DRAG[n] });
@@ -550,7 +586,10 @@ export function dress(S, theme, area) {
     occ.push(img);
     if (ch === 'Q') S.tweens.add({ targets: img, angle: { from: -1.3, to: 1.3 }, duration: 1700 + (tx % 5) * 210, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
   }));
-  for (const [x, y] of life.pennants) anim.flags.push(inWorld(S.add.image(x * 16 + 8, y * 16 + 12, 'c16_pennant0').setOrigin(0.1, 1)));
+  for (const [x, y] of life.pennants) {
+    anim.shadows.push(inWorld(S.add.image(x * 16 + 8, y * 16 + 11, 'c16_pennant_sh0').setOrigin(0.05, 0.1), -4e7));
+    anim.flags.push(inWorld(S.add.image(x * 16 + 8, y * 16 + 12, 'c16_pennant0').setOrigin(0.1, 1)));
+  }
   life.boats.forEach(([x, y], i) => {
     const b = inWorld(S.add.image(x * 16, y * 16, 'c16_boat').setFlipX(i % 2 === 1));
     S.tweens.add({ targets: b, x: b.x + (i % 2 ? -30 : 30), duration: 6000 + i * 900, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
@@ -582,6 +621,13 @@ export function dress(S, theme, area) {
       anim.rain.push({ img: screen(S.add.tileSprite(0, 0, W, H, tex).setOrigin(0).setAlpha(alpha), depth), fall });
     for (let i = 0; i < 22; i++) anim.splashes.push(screen(S.add.image(0, 0, 'c16_splash').setVisible(false), 57));
   }
+  if (theme === 'beijing') {                              // ginkgo leaves turning in the air
+    for (let i = 0; i < 16; i++) {
+      const leaf = screen(S.add.image(Math.floor(hash(i, 1, 51) * W), -10, 'c16_leaf').setAlpha(0.9), 57);
+      S.tweens.add({ targets: leaf, y: H + 10, duration: 7000 + hash(i, 2, 51) * 5000, delay: hash(i, 3, 51) * 6000, repeat: -1 });
+      S.tweens.add({ targets: leaf, x: leaf.x + 40 + hash(i, 4, 51) * 50, angle: 180 + hash(i, 5, 51) * 180, duration: 2300 + hash(i, 6, 51) * 1500, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+    }
+  }
   screen(S.add.image(0, 0, 'c16_light_' + theme).setOrigin(0), 59);
 }
 
@@ -608,6 +654,8 @@ export function animate(S, time) {
   for (const l of a.far) l.img.x = Math.round(S.camX * l.drag);
   const flap = Math.floor(time / 300) % 2 ? 'c16_pennant1' : 'c16_pennant0';
   for (const f of a.flags) if (f.texture.key !== flap) f.setTexture(flap);
+  const flapSh = flap === 'c16_pennant1' ? 'c16_pennant_sh1' : 'c16_pennant_sh0';
+  for (const f of a.shadows) if (f.texture.key !== flapSh) f.setTexture(flapSh);
   for (const r of a.rain) { r.img.tilePositionY = -time * r.fall % 128; r.img.tilePositionX = time * r.fall * RAIN_SLANT % 128; }
   // drops breaking on the ground: each splash shows briefly, then jumps elsewhere
   a.splashes.forEach((p, i) => {

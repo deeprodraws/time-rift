@@ -11,6 +11,7 @@ import { txt, button, floatText } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
 import { clamp, rand } from '../../core/util.js';
 import { SEA, paintSea, paintMonopolyArt } from './monoart.js';
+import { paintGameArt } from './gameart.js';
 
 const L = 48, R = 432, MID = 240, TOP = 62, BOT = 208;
 const INK = '#fff4dc', GOLD = '#ffd75e', GOOD = '#8ade6a', BAD = '#ff8a7a', DIM = '#bfe4e0';
@@ -89,28 +90,10 @@ export function playGame(S, root, kind, onEnd) {
   return E;
 }
 
-// a painted stretch of sea inside the panel
-function sea(E, top, mid, low) {
-  const S = E.S;
-  E.add(S.add.rectangle(L - 4, TOP, R - L + 8, BOT - TOP, top).setOrigin(0));
-  E.add(S.add.rectangle(L - 4, TOP + 40, R - L + 8, BOT - TOP - 40, mid).setOrigin(0));
-  E.add(S.add.rectangle(L - 4, BOT - 30, R - L + 8, 30, low).setOrigin(0));
-  for (let i = 0; i < 34; i++) E.add(S.add.rectangle(L + (i * 97) % (R - L - 12), TOP + 44 + (i * 37) % (BOT - TOP - 52), 9, 1, 0xbfe4e0, 0.45).setOrigin(0));
-}
-
-// a little ship: hull, mast and a sail or flag that names its people
-function ship(E, x, y, kind) {
+// a little ship, painted in gameart.js: its waterline sits 8 below (x, y); `left` turns it to face left
+function ship(E, x, y, kind, left) {
   const S = E.S, c = E.add(S.add.container(x, y));
-  const sail = { spanish: 0xf4e0a0, chinese: 0xc4623a, japanese: 0xd8c8a0 }[kind] || 0xf4f1e8;
-  const box = (bx, by, w, h, col) => S.add.rectangle(bx, by, w, h, col);
-  c.add([S.add.ellipse(0, 9, 34, 6, 0x0a1420, 0.45), box(0, 4, 30, 8, 0x6a3e24).setStrokeStyle(1, 0x1a0c10),
-    box(-13, -1, 8, 4, 0x8a5a34), box(0, -8, 2, 20, 0x3a2416), box(0, -9, 18, 13, sail).setStrokeStyle(1, 0x1a0c10)]);
-  if (kind === 'chinese') for (const dy of [-12, -8, -4]) c.add(box(0, dy, 20, 1, 0x3a2416));
-  if (kind === 'portuguese') c.add([box(0, -9, 3, 11, 0xc8262c), box(0, -9, 11, 3, 0xc8262c)]);
-  if (kind === 'spanish') c.add([box(0, -9, 20, 2, 0xc8262c).setAngle(35), box(0, -9, 20, 2, 0xc8262c).setAngle(-35)]);
-  if (kind === 'english') c.add([box(6, -20, 10, 7, 0xf4f1e8), box(6, -20, 10, 1, 0xc8262c), box(6, -20, 1, 7, 0xc8262c)]);
-  if (kind === 'dutch') [0xe8802e, 0xf4f1e8, 0x2f5fa8].forEach((col, i) => c.add(box(6, -22 + i * 3, 10, 3, col)));
-  if (kind === 'japanese') c.add(S.add.circle(0, -9, 3, 0x22202e));
+  c.add(S.add.image(0, 8, 'c16_g_ship_' + kind).setOrigin(0.5, 34 / 46).setFlipX(!!left));
   return c;
 }
 
@@ -131,26 +114,32 @@ const monsoon = {
   ],
   run(E) {
     const S = E.S, NEED = 7, SEASONS = 16;
-    sea(E, 0x5a8a9a, 0x2a7a80, 0x1c5a68);
+    paintGameArt(S);
+    E.add(S.add.image(L - 4, TOP, 'c16_g_monsoon_sea').setOrigin(0));
+    const swell = E.add(S.add.tileSprite(L - 4, TOP + 44, R - L + 8, BOT - TOP - 44, 'c16_g_swell').setOrigin(0).setAlpha(0.55));
+    const clouds = [0, 1, 2].map(i => E.add(S.add.image(L + i * 150, TOP + 6 + i * 7, 'c16_g_cloud').setAlpha(0.5 - i * 0.08)));
     const want = i => [0, 1, 2].filter(k => k !== i)[Math.floor(Math.random() * 2)];
     let at = 1, goal = 1, x = PORTS[1].x, cargo = -1, done = 0, hull = 3, wind = 1, left = 7, season = 0, warned = false;
     const wants = [want(0), want(1), want(2)];
     const cards = PORTS.map((p, i) => {
-      E.add(S.add.ellipse(p.x, 182, 92, 24, 0xd8b078).setStrokeStyle(1, 0x5a3622));
-      E.add(S.add.rectangle(p.x - 24, 170, 22, 14, 0xefe0c0)); E.add(S.add.triangle(p.x - 24, 160, 0, 10, 14, 0, 28, 10, p.col));
-      E.add(S.add.rectangle(p.x + 28, 164, 3, 22, 0x6a4630)); E.add(S.add.ellipse(p.x + 28, 152, 24, 9, 0x3c7a46));
+      E.add(S.add.image(p.x, 178, ['c16_g_isle_arab', 'c16_g_isle_india', 'c16_g_isle_china'][i]).setOrigin(0.5, 46 / 64));
+      E.add(S.add.image(p.x, 82, 'c16_g_bubble').setOrigin(0.5, 0));
       E.t(p.x, 184, p.name, 12, INK, { ox: 0.5 }).setStroke('#2a1a10', 3);
       E.t(p.x, 196, 'sells ' + p.good, 12, GOLD, { ox: 0.5 }).setStroke('#2a1a10', 3);
-      const w = E.t(p.x, 90, '', 12, INK, { ox: 0.5, wrap: 104, align: 'center' }).setStroke('#101828', 3);
+      const w = E.t(p.x, 85, '', 12, INK, { ox: 0.5, wrap: 92, align: 'center' });
       E.add(S.add.rectangle(p.x, 160, 104, 92, 0, 0).setInteractive({ useHandCursor: true })).on('pointerdown', () => press(i));
       return w;
     });
     const vane = E.t(MID, 66, '', 12, INK, { ox: 0.5 }).setStroke('#101828', 3);
-    const score = E.t(L, 68, '', 12, GOLD), hp = E.t(R, 68, '', 12, BAD, { ox: 1 });
-    const boat = ship(E, x, 140, 'trader');
-    const load = E.t(x, 112, '', 12, GOLD, { ox: 0.5 }).setStroke('#101828', 3);
+    const score = E.t(L, 68, '', 12, GOLD).setStroke('#101828', 3), hp = E.t(R, 68, '', 12, '#ffb0a0', { ox: 1 }).setStroke('#101828', 3);
+    const boat = ship(E, x, 144, 'trader');
+    const foam = Array.from({ length: 12 }, () => E.add(S.add.image(0, 0, 'c16_g_foam').setAlpha(0))); let wakeT = 0, wi = 0, storm = 0;
+    const dim = E.add(S.add.rectangle(L - 4, TOP, R - L + 8, BOT - TOP, 0x0a1a2a, 0).setOrigin(0));
+    const rain = E.add(S.add.tileSprite(L - 4, TOP, R - L + 8, BOT - TOP, 'c16_rain').setOrigin(0).setAlpha(0));
+    const flash = E.add(S.add.rectangle(L - 4, TOP, R - L + 8, BOT - TOP, 0xe8f4ff, 0).setOrigin(0));
+    const load = E.t(x, 156, '', 12, GOLD, { ox: 0.5 }).setStroke('#101828', 3);
     const streaks = [];
-    for (let i = 0; i < 14; i++) streaks.push(E.add(S.add.rectangle(L + (i * 61) % (R - L), 114 + (i * 29) % 44, 14, 1, 0xffffff, 0.5)));
+    for (let i = 0; i < 14; i++) streaks.push(E.add(S.add.rectangle(L + (i * 61) % (R - L), 126 + (i * 29) % 38, 14, 1, 0xffffff, 0.32)));
     const show = () => {
       vane.setText(wind > 0 ? 'WIND >>> to China' : '<<< WIND to the west');
       score.setText(`Cargoes ${done}/${NEED}  Seasons left ${SEASONS - season}`); hp.setText('Hull ' + hull);
@@ -199,8 +188,15 @@ const monsoon = {
         if ((PORTS[goal].x - x) * d <= 0) { x = PORTS[goal].x; arrive(goal); }
         else if (d !== wind && !warned) E.say('Sailing against the monsoon is slow. Turn back, or wait in port.', DIM);
       }
-      boat.setPosition(x, 140 + Math.sin(left * 5) * (left < 2 ? 3 : 1));
-      load.setPosition(x, 112);
+      boat.setPosition(x, 144 + Math.sin(left * 5) * (left < 2 ? 3 : 1)).setAngle(Math.sin(left * 4) * (left < 2 ? 4 : 1.2));
+      load.setPosition(x, 156);
+      // a foam wake behind a moving boat, drifting clouds and swell, and the storm closing in
+      if (!docked()) { wakeT -= dt; if (wakeT <= 0) { wakeT = 0.07; const f = foam[wi++ % foam.length], back = boat.scaleX < 0 ? 1 : -1; f.setPosition(x + back * 19, 152 + rand(-1, 2)).setAlpha(0.8).setScale(1); S.tweens.add({ targets: f, alpha: 0, scaleX: 2.4, duration: 650 }); } }
+      for (const [i, cl] of clouds.entries()) { cl.x += wind * dt * (5 + i * 3); if (cl.x > R + 60) cl.x = L - 60; if (cl.x < L - 60) cl.x = R + 60; }
+      swell.tilePositionX -= wind * dt * 12; swell.tilePositionY += dt * 2;
+      storm += ((left < 2 ? 1 : 0) - storm) * Math.min(1, dt * 3);
+      dim.setAlpha(storm * 0.32); rain.setAlpha(storm * 0.5); rain.tilePositionY -= 260 * dt; rain.tilePositionX += 70 * dt;
+      if (storm > 0.5 && Math.random() < dt * 1.3) { flash.setAlpha(0.55); S.tweens.add({ targets: flash, alpha: 0, duration: 260 }); }
       vane.setColor(left < 2 ? BAD : INK);
       for (const s of streaks) { s.x += wind * (left < 2 ? 190 : 80) * dt; if (s.x > R - 8) s.x = L + 6; if (s.x < L + 6) s.x = R - 8; }
     };
@@ -374,20 +370,22 @@ const harbor = {
   ],
   run(E) {
     const S = E.S, GATE = 190;
-    sea(E, 0x4a4478, 0x24406a, 0x182c50);
-    E.add(S.add.rectangle(GATE, TOP + 20, 2, BOT - TOP - 26, 0xffd75e, 0.7).setOrigin(0));
+    paintGameArt(S);
+    E.add(S.add.image(L - 4, TOP, 'c16_g_harbor_sea').setOrigin(0));
+    E.add(S.add.image(GATE, TOP + 12, 'c16_g_boom').setOrigin(0.5, 0));
+    for (const gy of [TOP + 21, TOP + 137]) { const glow = E.add(S.add.ellipse(GATE, gy, 18, 18, 0xffb860, 0.22)); S.tweens.add({ targets: glow, alpha: 0.05, scale: 1.25, duration: 700 + gy * 3, yoyo: true, repeat: -1 }); }
     for (const [way, [label, y]] of Object.entries(WAYS)) E.add(button(S, L, y - 9, 92, 18, label, () => send(way), { size: 10 }));
     const mix = list => list.map(k => [Math.random(), k]).sort((a, b) => a[0] - b[0]).map(p => p[1]);
     const order = mix(EARLY).concat(mix(LATE));
     const ships = [];
     let next = 0, spawned = 0, sent = 0, wrong = 0;
-    const score = E.t(MID, 68, '', 12, GOLD, { ox: 0.5 }), bad = E.t(R, 68, '', 12, BAD, { ox: 1 });
+    const score = E.t(MID, 68, '', 12, GOLD, { ox: 0.5 }).setStroke('#101828', 3), bad = E.t(R, 68, '', 12, '#ffb0a0', { ox: 1 }).setStroke('#101828', 3);
     const show = () => { score.setText(`Ships ${sent}/${order.length}`); bad.setText('Mistakes ' + wrong + '/3'); };
     const spawn = () => {
       const kind = order[spawned++];
-      const x = R - 30, c = ship(E, x, 134 + rand(-8, 8), kind === 'books' ? 'dutch' : kind);
-      if (kind === 'books') c.add([S.add.rectangle(10, -1, 11, 8, 0xa8743f).setStrokeStyle(1, 0x1a0c10), S.add.rectangle(10, -2, 7, 4, 0xc8262c)]);
-      if (kind === 'japanese') c.add(S.add.triangle(24, 2, 0, 0, 8, 5, 0, 10, 0xffd75e));
+      const x = R - 30, c = ship(E, x, 134 + rand(-8, 8), kind === 'books' ? 'dutch' : kind, true);
+      c.bob = S.tweens.add({ targets: c, y: c.y + 1.6, angle: { from: -1.4, to: 1.4 }, duration: 900 + rand(0, 400), yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+      if (kind === 'books') c.add([S.add.rectangle(2, -4, 11, 8, 0xa8743f).setStrokeStyle(1, 0x1a0c10), S.add.rectangle(2, -5, 7, 4, 0xc8262c)]);
       c.add(txt(S, 0, 13, FLAGS[kind][0], { size: 12, spacing: -2, color: INK, ox: 0.5, align: 'center' }).setStroke('#101828', 3));
       ships.push({ kind, c, x });
     };
@@ -396,6 +394,7 @@ const harbor = {
       sent++;
       if (right) { sfx.play('pickup'); E.pop(s.x, 100, 'Correct', GOOD); E.say(WHY[s.kind], GOOD); }
       else { wrong++; sfx.play('bad'); E.pop(s.x, 100, 'Wrong', BAD); E.say(WHY[s.kind], BAD); }
+      if (s.c.bob) s.c.bob.stop();
       S.tweens.add({ targets: s.c, x: way === 'away' ? R - 20 : 150, y: way ? WAYS[way][1] : 134, alpha: 0, duration: 800, onComplete: () => s.c.destroy() });
       show();
       if (wrong >= 3) E.lose('The shogun needs a sharper eye at this gate.');

@@ -674,7 +674,7 @@
      "people": [
       {
        "name": "Vasco da Gama",
-       "sprite": "c16_dagama",
+       "sprite": "c16_vasco",
        "talk": [
         {
          "lines": [
@@ -1714,6 +1714,46 @@
        "c16_pagoda",
        41,
        19
+      ],
+      [
+       "c16_lion",
+       10,
+       9
+      ],
+      [
+       "c16_lion",
+       14,
+       9
+      ],
+      [
+       "c16_lion",
+       30,
+       9
+      ],
+      [
+       "c16_lion",
+       34,
+       9
+      ],
+      [
+       "c16_burner",
+       20,
+       10
+      ],
+      [
+       "c16_burner",
+       25,
+       10
+      ],
+      [
+       "c16_burner",
+       17,
+       15
+      ],
+      [
+       "c16_burner",
+       28,
+       15
       ]
      ],
      "people": [
