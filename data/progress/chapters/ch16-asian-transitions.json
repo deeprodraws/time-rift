@@ -10,7 +10,7 @@
    "year": "1498",
    "text": "Vasco da Gama was the Portuguese captain who reached India by sea in 1498. A pilot lent by the sultan of Malindi guided his ships across the Arabian Sea.",
    "why": "His voyage opened a sea road from Europe into the trade of Asia.",
-   "hint": "Visit Calicut: The captain who sailed round Africa to India",
+   "hint": "Visit Calicut",
    "src": "p-448",
    "find": [
     {
@@ -24,7 +24,7 @@
    "type": "place",
    "text": "Calicut was a great market port on the Malabar Coast of India, one of the first goals of the Europeans who went out to Asia.",
    "why": "Europeans came as traders to Asian markets that were already rich.",
-   "hint": "Visit Calicut: The great port da Gama reached in India",
+   "hint": "Visit Calicut",
    "src": "p-449",
    "find": [
     {
@@ -38,7 +38,7 @@
    "type": "concept",
    "text": "Since ancient times the seasonal monsoon winds, with the ships and tools sailors had, set the main trade routes of Asia.",
    "why": "Whoever sailed Asian waters had to follow the winds.",
-   "hint": "Visit Malacca: What decided when ships could cross Asian seas",
+   "hint": "Visit Malacca",
    "src": "p-450",
    "find": [
     {
@@ -52,7 +52,7 @@
    "type": "concept",
    "text": "Much sailing in the Asian network was coasting: following the shoreline and judging position by towns and natural landmarks.",
    "why": "It shows how sailors found their way before open ocean methods.",
-   "hint": "Visit Beijing: Sailing by towns and landmarks",
+   "hint": "Visit Beijing",
    "src": "p-450",
    "find": [
     {
@@ -66,7 +66,7 @@
    "type": "place",
    "text": "The Portuguese captured Ormuz, a fortified trade town at the southern end of the Persian Gulf, to force their way into the Asian sea trade.",
    "why": "Forts at key points let a small kingdom push into a huge trade network.",
-   "hint": "Visit Beijing: A fort at the mouth of the Persian Gulf",
+   "hint": "Visit Beijing",
    "src": "p-453",
    "find": [
     {
@@ -81,7 +81,7 @@
    "year": "1510",
    "text": "The Portuguese took Goa, a port on the west coast of India, in 1510 and made it a fortified trading center.",
    "why": "It became a main base of the Portuguese trading empire in Asia.",
-   "hint": "Visit Nagasaki: A Portuguese base on India's west coast",
+   "hint": "Visit Nagasaki",
    "src": "p-453",
    "find": [
     {
@@ -96,7 +96,7 @@
    "year": "1560s",
    "text": "Spain conquered Luzon and the smaller islands to the south in the Philippines and governed them as part of its empire.",
    "why": "Direct rule let the Spanish launch a major missionary effort.",
-   "hint": "Beat the boss: The northern island Spain conquered",
+   "hint": "Beat the chapter boss",
    "src": "p-457",
    "find": [
     {
@@ -110,7 +110,7 @@
    "type": "concept",
    "text": "Where Europeans went ashore in early Asia they often set up tribute regimes, much like those Spain forced on Native American peoples.",
    "why": "It shows methods from the Americas carried into Asia.",
-   "hint": "Beat the boss: Rule where the conquered pay in goods",
+   "hint": "Beat the chapter boss",
    "src": "p-455",
    "find": [
     {
@@ -125,7 +125,7 @@
    "year": "1540s",
    "text": "Francis Xavier, a Jesuit, worked among poor fishing people and untouchables on the southwest coast of India, where missionaries converted tens of thousands.",
    "why": "Christianity spread in India mostly among those at the bottom of society.",
-   "hint": "Beat the boss: A Jesuit who served poor fishers",
+   "hint": "Beat the chapter boss",
    "src": "p-456",
    "find": [
     {

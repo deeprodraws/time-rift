@@ -10,7 +10,7 @@
    "year": "1985",
    "text": "Mikhail Gorbachev led the Soviet Union from 1985. He pressed to cut waste and arms and to reform the economy.",
    "why": "His reforms led to changes he could not control.",
-   "hint": "Visit Paris: The last reforming Soviet leader",
+   "hint": "Visit Paris",
    "src": "p-923",
    "find": [
     {
@@ -24,7 +24,7 @@
    "type": "concept",
    "text": "Glasnost was Gorbachev's policy of openness, which allowed new criticism.",
    "why": "Open talk exposed the system's failures.",
-   "hint": "Visit Paris: The policy of openness",
+   "hint": "Visit Paris",
    "src": "p-923",
    "find": [
     {
@@ -38,7 +38,7 @@
    "type": "concept",
    "text": "Perestroika was Gorbachev's economic restructuring, with more room for private ownership and less central control.",
    "why": "It tried to revive a stagnant economy.",
-   "hint": "Visit Berlin: The policy of restructuring",
+   "hint": "Visit Berlin",
    "src": "p-924",
    "find": [
     {
@@ -53,7 +53,7 @@
    "year": "1991",
    "text": "Russia's Boris Yeltsin stood up to the 1991 coup attempt. By the end of that year the Soviet Union was over.",
    "why": "Russia emerged as its own state.",
-   "hint": "Visit Moscow: The Russian who faced down a coup",
+   "hint": "Visit Moscow",
    "src": "p-928",
    "find": [
     {
@@ -68,7 +68,7 @@
    "year": "1989",
    "text": "On June 4, 1989, Chinese troops marched on protesters, many of them students, in Beijing's Tiananmen Square.",
    "why": "China kept tight political control while its economy changed.",
-   "hint": "Visit Guatemala City: A square in Beijing",
+   "hint": "Visit Guatemala City",
    "src": "p-931",
    "find": [
     {
@@ -83,7 +83,7 @@
    "year": "2010",
    "text": "The Arab Spring was a wave of mass protests against repressive governments that began late in 2010.",
    "why": "It shook several long standing regimes.",
-   "hint": "Visit New York: Protests across Arab lands",
+   "hint": "Visit New York",
    "src": "p-933",
    "find": [
     {
@@ -98,7 +98,7 @@
    "year": "1991",
    "text": "In 1991 a coalition of Western and moderate Arab states defeated Iraq, leaving Saddam Hussein in power.",
    "why": "It showed American power after the Cold War.",
-   "hint": "Beat the boss: The war over Kuwait",
+   "hint": "Beat the chapter boss",
    "src": "p-934",
    "find": [
     {
@@ -113,7 +113,7 @@
    "year": "2001",
    "text": "Al Qaeda was the group behind the September 11 attacks. The Afghan regime that had sheltered it was soon toppled.",
    "why": "The attacks changed world politics.",
-   "hint": "Beat the boss: The group behind September 11",
+   "hint": "Beat the chapter boss",
    "src": "p-938",
    "find": [
     {
@@ -128,7 +128,7 @@
    "year": "2001",
    "text": "After September 11, 2001, the United States made fighting terrorism its focus, in what it called the War on Terror.",
    "why": "It reshaped policy around the world.",
-   "hint": "Beat the boss: America's campaign after 2001",
+   "hint": "Beat the chapter boss",
    "src": "p-937",
    "find": [
     {

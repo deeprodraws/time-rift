@@ -10,7 +10,7 @@
    "year": "1931",
    "text": "In 1931 the Japanese military seized Manchuria and declared it the independent state of Manchukuo.",
    "why": "It was an early step on the road to world war.",
-   "hint": "Visit London: Japan's puppet state",
+   "hint": "Visit London",
    "src": "p-742",
    "find": [
     {
@@ -25,7 +25,7 @@
    "year": "1938",
    "text": "At Munich in 1938 Britain and France tried to compromise with Hitler over Czechoslovakia. The attempt soon failed.",
    "why": "Appeasement did not stop the war.",
-   "hint": "Visit The Eastern Front: A failed bargain with Hitler",
+   "hint": "Visit The Eastern Front",
    "src": "p-746",
    "find": [
     {
@@ -39,7 +39,7 @@
    "type": "concept",
    "text": "Blitzkrieg was the fast, hard German offensive that overwhelmed France's outdated defenses.",
    "why": "It changed how war was fought.",
-   "hint": "Visit The Pacific: Lightning war",
+   "hint": "Visit The Pacific",
    "src": "p-749",
    "find": [
     {
@@ -54,7 +54,7 @@
    "year": "1940",
    "text": "Winston Churchill, Britain's new prime minister, led the British people through what he called their darkest hour.",
    "why": "His leadership helped Britain hold out.",
-   "hint": "Visit Yalta: Britain's wartime leader",
+   "hint": "Visit Yalta",
    "src": "p-749",
    "find": [
     {
@@ -69,7 +69,7 @@
    "year": "1940",
    "text": "Britain beat back the German air attack through Churchill's leadership, a strong cabinet and new air tactics using radar.",
    "why": "It was a key check on Nazi Germany.",
-   "hint": "Visit Delhi: The war fought in British skies",
+   "hint": "Visit Delhi",
    "src": "p-749",
    "find": [
     {
@@ -84,7 +84,7 @@
    "year": "1942",
    "text": "In 1942 German forces drove deep into Russia but failed to capture Stalingrad and other key cities.",
    "why": "The Soviet stand helped turn the war.",
-   "hint": "Visit Accra: The city that would not fall",
+   "hint": "Visit Accra",
    "src": "p-750",
    "find": [
     {
@@ -99,7 +99,7 @@
    "year": "1943",
    "text": "Kursk was one of the greatest battles in history, with thousands of tanks deployed and destroyed by both sides.",
    "why": "It showed the huge scale of the Eastern war.",
-   "hint": "Beat the boss: A giant battle of tanks",
+   "hint": "Beat the chapter boss",
    "src": "p-750",
    "find": [
     {
@@ -114,7 +114,7 @@
    "year": "1942",
    "text": "At the Wannsee Conference in 1942 leading Nazis decided on their so called final solution, and the regime turned to systematic genocide.",
    "why": "It organized the Holocaust.",
-   "hint": "Beat the boss: A meeting that planned genocide",
+   "hint": "Beat the chapter boss",
    "src": "p-751",
    "find": [
     {
@@ -128,7 +128,7 @@
    "type": "event",
    "text": "The Holocaust was the Nazi genocide of at least 6 million Jews, along with millions of others.",
    "why": "It stands as a warning of what organized hatred can do.",
-   "hint": "Beat the boss: The Nazi genocide",
+   "hint": "Beat the chapter boss",
    "src": "p-751",
    "find": [
     {

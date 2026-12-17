@@ -10,7 +10,7 @@
    "year": "1994",
    "text": "The Zapatistas, named for Emiliano Zapata, rose in Mexico's southern state of Chiapas in 1994. The government answered with both repression and talks.",
    "why": "Old demands for land returned in a new age.",
-   "hint": "Visit Mexico City: Rebels of Chiapas",
+   "hint": "Visit Mexico City",
    "src": "p-833",
    "find": [
     {
@@ -25,7 +25,7 @@
    "year": "2000",
    "text": "Vicente Fox of the conservative National Action Party became president of Mexico, promising to clean up corruption.",
    "why": "His win ended the long rule of one party.",
-   "hint": "Visit Mexico City: The president who ended PRI rule",
+   "hint": "Visit Mexico City",
    "src": "p-834",
    "find": [
     {
@@ -40,7 +40,7 @@
    "year": "1951",
    "text": "Colonel Jacobo Arbenz became president of Guatemala in 1951 after a free election, with a more radical nationalist program.",
    "why": "His reforms brought pressure from the United States.",
-   "hint": "Visit Guatemala: Guatemala's reforming colonel",
+   "hint": "Visit Guatemala",
    "src": "p-836",
    "find": [
     {
@@ -54,7 +54,7 @@
    "type": "concept",
    "text": "The United Fruit Company was a powerful foreign company in Guatemala. It pressed the United States to act against Arbenz's government.",
    "why": "Foreign business could shape a nation's politics.",
-   "hint": "Visit Cuba: A banana giant",
+   "hint": "Visit Cuba",
    "src": "p-836",
    "find": [
     {
@@ -68,7 +68,7 @@
    "type": "concept",
    "text": "Banana republics was a name for governments that depended on tropical exports and were often corrupt and subservient to foreign interests.",
    "why": "It sums up the problem of dependence.",
-   "hint": "Visit Santiago: A mocking name for dependent states",
+   "hint": "Visit Santiago",
    "src": "p-846",
    "find": [
     {
@@ -83,7 +83,7 @@
    "year": "1959",
    "text": "Fidel Castro, a young lawyer, opposed the Batista government and led the revolution that brought it down in January 1959.",
    "why": "Cuba became a socialist state near the United States.",
-   "hint": "Visit Rio de Janeiro: Cuba's revolutionary lawyer",
+   "hint": "Visit Rio de Janeiro",
    "src": "p-837",
    "find": [
     {
@@ -98,7 +98,7 @@
    "year": "1967",
    "text": "Che Guevara, an Argentine revolutionary, helped Castro overthrow Batista. He died in 1967 while leading a guerrilla movement in Bolivia.",
    "why": "He tried to spread the Cuban model.",
-   "hint": "Beat the boss: An Argentine guerrilla",
+   "hint": "Beat the chapter boss",
    "src": "p-838",
    "find": [
     {
@@ -113,7 +113,7 @@
    "year": "1973",
    "text": "Salvador Allende, a socialist president of Chile, nationalized industries and banks. The military overthrew him in 1973.",
    "why": "It showed how reform could end in a coup.",
-   "hint": "Beat the boss: Chile's socialist president",
+   "hint": "Beat the chapter boss",
    "src": "p-842",
    "find": [
     {
@@ -128,7 +128,7 @@
    "year": "1973",
    "text": "General Augusto Pinochet took power in the 1973 coup against Allende and ruled Chile with harsh repression.",
    "why": "It was a leading case of military rule.",
-   "hint": "Beat the boss: Chile's general",
+   "hint": "Beat the chapter boss",
    "src": "p-829",
    "find": [
     {

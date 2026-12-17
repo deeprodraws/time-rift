@@ -10,7 +10,7 @@
    "year": "1600s",
    "text": "Mataram was the kingdom that ruled inland Java in the seventeenth century. The Dutch East India Company paid it tribute for the right to trade at Batavia.",
    "why": "Its weakness let the Dutch push inland.",
-   "hint": "Visit Batavia: The inland kingdom of Java",
+   "hint": "Visit Batavia",
    "src": "p-532",
    "find": [
     {
@@ -24,7 +24,7 @@
    "type": "concept",
    "text": "Sepoys were Indian soldiers who served the British East India Company. They made up a large part of its ranks.",
    "why": "Britain won and held India largely with Indian troops.",
-   "hint": "Visit Plassey: Indian soldiers in Company pay",
+   "hint": "Visit Plassey",
    "src": "p-533",
    "find": [
     {
@@ -38,7 +38,7 @@
    "type": "concept",
    "text": "The British Raj was the British political establishment in India. Its name comes from Sanskrit.",
    "why": "It grew from a trading company into rule over much of India.",
-   "hint": "Visit Calcutta: The name for British rule in India",
+   "hint": "Visit Calcutta",
    "src": "p-533",
    "find": [
     {
@@ -53,7 +53,7 @@
    "year": "1757",
    "text": "At Plassey fewer than 3,000 British troops and sepoys defeated an Indian army of nearly 50,000 under the ruler of Bengal.",
    "why": "It marked the rise of British control over northern India.",
-   "hint": "Visit Delhi: The 1757 battle in Bengal",
+   "hint": "Visit Delhi",
    "src": "p-533",
    "find": [
     {
@@ -68,7 +68,7 @@
    "year": "1757",
    "text": "Robert Clive was the architect of British victory in the south of India and led the forces that won at Plassey.",
    "why": "His victories turned a trading company into a ruling power.",
-   "hint": "Visit Natal: The Company man who won at Plassey",
+   "hint": "Visit Natal",
    "src": "p-533",
    "find": [
     {
@@ -82,7 +82,7 @@
    "type": "concept",
    "text": "Madras, Calcutta and Bombay became the centers of three Presidencies, which made up most of the land the British ruled directly.",
    "why": "They were the core of direct British rule.",
-   "hint": "Visit Honolulu: Three districts ruled directly",
+   "hint": "Visit Honolulu",
    "src": "p-534",
    "find": [
     {
@@ -96,7 +96,7 @@
    "type": "concept",
    "text": "Princely States were lands of Indian princes allied with the British. Company agents stayed at their courts to make sure they obeyed. They were over a third of British India.",
    "why": "The British ruled much of India through local princes.",
-   "hint": "Beat the boss: Indian lands ruled by allied princes",
+   "hint": "Beat the chapter boss",
    "src": "p-534",
    "find": [
     {
@@ -111,7 +111,7 @@
    "year": "1770",
    "text": "Nabobs were Company men who went to India to get rich quickly, often by graft. Their misconduct led to the Bengal famine of 1770, which killed as much as a third of the people there.",
    "why": "The scandal forced Britain to reform Company rule.",
-   "hint": "Beat the boss: Company men scorned for their greed",
+   "hint": "Beat the chapter boss",
    "src": "p-536",
    "find": [
     {
@@ -126,7 +126,7 @@
    "year": "1830s",
    "text": "Ram Mohan Roy was a Western-educated Indian leader whose support helped the British outlaw sati in the 1830s.",
    "why": "Reform in India depended partly on Indian allies.",
-   "hint": "Beat the boss: A reformer who helped end sati",
+   "hint": "Beat the chapter boss",
    "src": "p-538",
    "find": [
     {
