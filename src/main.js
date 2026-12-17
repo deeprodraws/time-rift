@@ -44,6 +44,7 @@ function installRelease(game) {
   document.addEventListener('visibilitychange', release);
 }
 import { initProgress } from './progress/index.js';
+import { installReport } from './core/report.js';
 
 function start() {
   initProgress();
@@ -63,6 +64,7 @@ function start() {
   });
   installScaling(game);
   installRelease(game);
+  installReport(game);
   window.timeRift = game;   // handy in the dev console
 }
 
