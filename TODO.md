@@ -40,7 +40,6 @@ Last updated 2026-12-14. A new chat can start from this file: "Read TODO.md in t
   - [ ] Lights are too bright and shine weirdly: the fire glow washes out people and floor (D's screenshot)
 - [x] Mongol horse ride (chapter 3): redrawn lean, with views for all directions (src/chapters/ch3/horse.js). Owner to look
 - [x] Overlapping text: goal arrow over control hints, long goals, banners, journal, long chapter names (2026-12-14). Not all seen on screen
-- [ ] Chapter 19 goal arrow still has the old limit (goalArrow: top 34 to 46). Another session owns ch19
 - [ ] Journal lists only 7 quests, some chapters have many more
 - [x] Red hit messages: shorter, held long enough to read, all chapters (core/ui.js floatText, 2026-12-14). Owner to look
 
@@ -56,7 +55,6 @@ Last updated 2026-12-14. A new chat can start from this file: "Read TODO.md in t
 - [x] Minigame text looks squished sideways. Fixed 2026-12-14, commit 9eb9fd2 (core/pixel.js and card sizes). Not checked on a Chromebook
 - [x] Minigame boxes cover parts of the text. Check every minigame for overlap. Fixed in many minigames, commit 9eb9fd2. Most were only checked on their opening screen
 - [x] One-trip carrying done in all chapters (one pickup, one hand-in, no slowdown). Browser tested on the chapter 16 crates only
-- [ ] Ch7 loading race and ch15 ices are now much easier, maybe shorten their timers
 - [ ] Still a walk to each object: ch1 baskets, ch5 berries and arrows, ch6 tiles, ch7 books and birds, ch10 ore, ch11 primers and lost things, ch12 gold
 - [ ] Ch4 and ch6 to 10 builders are out of step with their JSON, do not rerun them before fixing that
 
