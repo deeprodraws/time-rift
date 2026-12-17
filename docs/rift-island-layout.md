@@ -59,3 +59,17 @@ wheel, arena stairs below the tower, sky dock behind the south gate. The jobs ar
 
 The island is bigger, so the whole ring no longer fits one screen at the current zoom. The camera
 would follow the player. Wonder islets (B) can still be added later.
+
+## E. Same circle, three new buildings (current direction)
+D liked the gate ring. The old three buildings copied units 1 to 3, which D does not want. A to D
+above are dropped. The ring stays as it is, and the outskirts get three buildings that belong to the
+Rift itself: moonstone, brass, midnight blue and violet light.
+
+![rift buildings](rift-island/rift-buildings.png)
+
+- **North, the Hourglass:** replaces the clock tower. Sand runs upward when you beat a boss. Door: tavern.
+- **West, the Orrery Arena:** its own entrance to the Knowledge Arena, no longer through the tavern.
+- **East, the Memory Tree:** door to the Codex. Each lantern lights as you restore a unit.
+
+Sketch art only, not in the game. `rift-island/paint.js` holds the drawing code for whoever builds it.
+The old villagers copied the same units and are left out; new Rift characters are still to be designed.
