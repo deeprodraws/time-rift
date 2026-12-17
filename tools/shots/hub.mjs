@@ -41,7 +41,7 @@ for (const x of [403, 431, 459]) { await hub(); await ev(`s.px=${x};s.py=400`); 
 await hub(); await ev(`s.px=420;s.py=400`); await key('ArrowDown', 9000); console.log('feet', await ev(`return [s.px,s.py,s.busy(),s.leaving]`)); await sleep(2500); console.log('stairs lead to', await where());
 await hub({ from: 'tavern' }); console.log('back from the tavern at', await ev(`return [s.px,s.py]`)); await sleep(1500);
 await shot('hub-tavern'); await ev(`s.px=420;s.py=362`); await key('ArrowUp', 5000); await sleep(2500); console.log('south gate leads to', await where()); await shot('hub-unit1');
-await hub({ from: 'unit9b' }); await ev(`s.px=492;s.py=345`); await sleep(300); await key('ArrowUp', 900); await sleep(900); await shot('hub-list');
+for (const g of ['unit9', 'unit9b']) { await hub({ from: g }); await ev(`s.portals.find(p=>p.id==='${g}').armed=true;const p=s.portals.find(p=>p.id==='${g}');s.px=p.cx;s.py=p.base+12`); await key('ArrowUp', 900); await sleep(2500); console.log(g, 'gate leads to', await where()); }
 await hub(); await ev(`s.px=648;s.py=175`); await key('ArrowUp', 4000); await sleep(4000); console.log('arena door leads to', await where());
 for (const [x, y, n] of [[740, 306, 'codex'], [152, 156, 'honors']]) { await hub(); await ev(`s.px=${x};s.py=${y}`); await sleep(400); await key(' '); await sleep(900); console.log(n, 'opened', await ev(`return !!s.overlay||s.busy()`), await where()); }
 // the whole island in one picture

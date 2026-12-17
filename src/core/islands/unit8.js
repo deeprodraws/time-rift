@@ -151,8 +151,9 @@ export default function unit8() {
   const COLS = 30, ROWS = 26;
   const map = grid(COLS, ROWS).done(), W = COLS * TILE, H = ROWS * TILE;
   const way = road(W, H,
-    [[170, 290], [198, 272], [204, 244], [208, 220], [232, 210], [272, 206], [318, 218], [356, 222], [392, 210], [402, 192]],
-    [[232, 210], [200, 180], [200, 152]]);
+    [[170, 290], [198, 272], [204, 244], [208, 220], [232, 210], [272, 206], [318, 218], [356, 224], [386, 238], [392, 242]],
+    [[232, 210], [196, 190], [176, 178]],
+    [[170, 290], [138, 284], [104, 278]]);
   // The trench: a zigzag across the island with a plank crossing on the road.
   const LINE = [[16, 214], [62, 240], [106, 218], [150, 244], [204, 236], [252, 260], [296, 246]];
   const trenchY = x => {
@@ -195,7 +196,7 @@ export default function unit8() {
       else if (r < 0.28 && (x > 250 || y < 120)) { P('#3f6a35', x + 1, y + 2, 1, 2); P('#d83034', x, y, 3, 2); }
     });
     // shell craters holding grey water
-    for (const [cx, cy, rx] of [[96, 184, 15], [138, 130, 10], [118, 268, 11], [296, 300, 17], [318, 110, 9], [52, 196, 9]]) {
+    for (const [cx, cy, rx] of [[96, 184, 15], [138, 130, 10], [64, 282, 10], [296, 300, 17], [318, 110, 9], [52, 196, 9]]) {
       const ry = Math.round(rx * 0.55);
       for (let y = -ry - 3; y <= ry + 3; y++) for (let x = -rx - 4; x <= rx + 4; x++) {
         const q = (x / rx) ** 2 + (y / ry) ** 2, o = (x / (rx + 4)) ** 2 + (y / (ry + 3)) ** 2;
@@ -222,9 +223,9 @@ export default function unit8() {
     smoke: [[92, 104], [138, 128], [296, 296]],
     portals: {
       home: homeGate(170, 284),
-      c22: topic(248, 200, '#8a6ad0', 'ch22-world-war-one'),
-      c23: topic(322, 216, '#5a4a7a', 'ch23-between-the-wars'),
-      c24: topic(196, 232, '#5c6478', 'ch24-second-world-war')
+      c22: topic(100, 268, '#8a6ad0', 'ch22-world-war-one'),
+      c23: topic(176, 172, '#5a4a7a', 'ch23-between-the-wars'),
+      c24: topic(392, 236, '#5c6478', 'ch24-second-world-war')
     },
     props: [
       ['ruin', 80, 68, 100, 152, ruin, [64, 132, 74, 20]],
@@ -238,14 +239,14 @@ export default function unit8() {
       ['bags1', 48, 18, 160, 222, sandbags, [137, 212, 46, 9]],
       ['bags2', 48, 18, 286, 236, sandbags, [263, 226, 46, 9]],
       ['bags3', 48, 18, 60, 222, sandbags, [37, 212, 46, 9]],
-      ['wire1', 44, 20, 66, 272, wire, [45, 264, 42, 8]],
+      ['wire1', 44, 20, 48, 262, wire, [27, 254, 42, 8]],
       ['wire2', 44, 20, 248, 290, wire, [227, 282, 42, 8]],
-      ['wire3', 44, 20, 344, 252, wire, [323, 244, 42, 8]],
+      ['wire3', 44, 20, 310, 264, wire, [289, 256, 42, 8]],
       ['tree1', 34, 50, 44, 172, deadTree, [39, 166, 10, 6]],
       ['tree2', 34, 50, 152, 108, deadTree, [147, 102, 10, 6]],
-      ['tree3', 34, 50, 412, 262, deadTree, [407, 256, 10, 6]],
+      ['tree3', 34, 50, 432, 208, deadTree, [427, 202, 10, 6]],
       ['tree4', 34, 50, 284, 86, deadTree, [279, 80, 10, 6]],
-      ['lamp1', 10, 30, 156, 170, k => k.lamp(1, 1), [153, 165, 6, 5]],
+      ['lamp1', 10, 30, 148, 186, k => k.lamp(1, 1), [145, 181, 6, 5]],
       ['lamp2', 10, 30, 290, 196, k => k.lamp(1, 1), [287, 191, 6, 5]],
       ['lamp3', 10, 30, 228, 276, k => k.lamp(1, 1), [225, 271, 6, 5]],
       ['crate', 12, 12, 92, 226, k => k.crate(1, 1), [87, 219, 10, 7]],
@@ -253,13 +254,13 @@ export default function unit8() {
     ],
     signs: [
       { x: 226, y: 302, name: 'Signpost', lines: ['UNIT 8: COLD WAR AND DECOLONIZATION', 'Three chapters wait here: 22, the First World War. 23, the years between the wars. 24, the Second World War.', 'The purple circle takes you back to Rift Island.'] },
-      { x: 184, y: 140, name: 'Peace Conference Hall', plaque: true, lines: ['In 1919 the winners met near Paris to make peace. The treaty created the League of Nations.', 'The United States never joined it.'] },
+      { x: 250, y: 138, name: 'Peace Conference Hall', plaque: true, lines: ['In 1919 the winners met near Paris to make peace. The treaty created the League of Nations.', 'The United States never joined it.'] },
       { x: 316, y: 164, name: 'Colonies Rise', plaque: true, lines: ['Colonial peoples gave soldiers and labor to the war.', 'Afterward protest grew, as with Gandhi in India and the 1919 revolt in Egypt.'] },
-      { x: 100, y: 236, name: 'Field Gun', plaque: true, lines: ['Artillery and machine guns were so deadly that armies dug into trenches to survive.'] },
-      { x: 160, y: 232, name: 'Trenches', plaque: true, lines: ['Miles of trenches ran across France. Neither side could break through.', 'Huge numbers died to gain small pieces of land.'] },
+      { x: 66, y: 236, name: 'Field Gun', plaque: true, lines: ['Artillery and machine guns were so deadly that armies dug into trenches to survive.'] },
+      { x: 146, y: 256, name: 'Trenches', plaque: true, lines: ['Miles of trenches ran across France. Neither side could break through.', 'Huge numbers died to gain small pieces of land.'] },
       { x: 360, y: 304, name: 'War Graves', plaque: true, lines: ['About 10 million soldiers are known to have died in the First World War, and about 20 million were wounded.'] }
     ],
-    lights: [{ x: 248, y: 200, r: 50, col: [190, 170, 255], a: 0.5 }],
+    lights: [{ x: 176, y: 172, r: 50, col: [190, 170, 255], a: 0.5 }],
     people: [
       { name: 'Soldier', sprite: 'sepoy', x: 134, y: 190, talks: [
         ['The Western Front is one long trench from Belgium to Switzerland.', 'We move very little and dig very much.'],
@@ -273,7 +274,7 @@ export default function unit8() {
         ['Gandhi calls it satyagraha. Truth-force. Strong protest without violence.'],
         ['The Rowlatt Act of 1919 cut our rights, a free press among them.']
       ] },
-      { name: 'Effendi', sprite: 'townsman', x: 384, y: 232, talks: [
+      { name: 'Effendi', sprite: 'townsman', x: 344, y: 250, talks: [
         ['Egypt asked to send a delegation and was refused. Out of that came the Wafd Party.', "Its leader is Sa'd Zaghlul."],
         ['Lands ruled by Britain and France under the League are called mandates.']
       ] }

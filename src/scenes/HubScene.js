@@ -24,9 +24,10 @@ import { startChapter, HAS_ARENA } from '../core/launch.js';
 import { attachHub, openCodex, openAchievements } from '../progress/index.js';
 import { SKY_PAD, portalBox, onIsland, paintIsland, freeIsland, makeHubCritters } from '../core/islandart.js';
 import { cutRiftParts, stageRift, riftWalk } from '../core/riftart.js';
-import { ISLANDS, GATES, UNITS, UNIT_ISLANDS, chapNo, unitOf } from '../core/islands.js';
+import { ISLANDS, GATES, UNITS, chapNo, unitOf } from '../core/islands.js';
 import { heroKey, myTone } from '../core/skin.js';
 import { plaqueSprite } from '../core/plaques.js';
+import { paintPeople } from '../core/people.js';
 
 const SPEED = 78;
 const Z = 1.25;   // unless the island sets its own zoom
@@ -159,6 +160,7 @@ class IslandScene extends Phaser.Scene {
     this.makeAir();
 
     // People.
+    if (this.def.cast) paintPeople(this, this.def.cast);   // modern people, from the chapters
     this.npcs = this.def.people.map(def => {
       const img = this.add.image(def.x, def.y, def.sprite).setOrigin(0.5, 1).setFlipX(!!def.flip);
       this.layer.add(img);
@@ -414,15 +416,14 @@ class IslandScene extends Phaser.Scene {
   }
 
   usePortal(pt) {
-    if (pt.p.home) return this.travel(pt, 'Hub', 'unit' + this.def.unit);
+    if (pt.p.home) return this.travel(pt, 'Hub', this.def.gate || 'unit' + this.def.unit);
     if (pt.p.locked) {
       sfx.play('bad');
       this.dialog.say([{ name: 'Sealed gate', text: `The gate is cold and locked tight. Unit ${pt.p.unit}, ${UNITS[pt.p.unit - 1].name.replace('\n', ' ')}, is still on its way.` }]);
       return;
     }
     if (pt.p.unit) {
-      if (UNIT_ISLANDS[pt.p.unit]) return this.travel(pt, UNIT_ISLANDS[pt.p.unit], 'home');
-      return this.openUnit(pt);
+      return this.travel(pt, pt.p.gate.to, 'home');
     }
     return this.enterPortal(pt);
   }
@@ -445,32 +446,14 @@ class IslandScene extends Phaser.Scene {
     cam.once('camerafadeoutcomplete', then);
   }
 
-  // A unit with no island yet: a list of its chapters.
-  openUnit(pt) {
-    sfx.play('portalOpen');
-    const u = UNITS[pt.p.unit - 1];
-    const g = pt.p.gate;
-    const list = this.chapters.filter(m => unitOf(m) === u.n && (!g || (chapNo(m) >= g.from && chapNo(m) <= g.to)));
-    const root = this.panel(g ? `CHAPTERS ${g.from} TO ${g.to}: ${g.name.toUpperCase()}` : `UNIT ${u.n}: ${u.name.replace('\n', ' ').toUpperCase()}`, pt.p.tint);
-    root.add(txt(this, W / 2, 76, 'Pick a chapter', { ox: 0.5, oy: 0.5, color: '#c9b8ff' }));
-    const step = list.length > 4 ? 20 : 25, hh = list.length > 4 ? 18 : 21;
-    list.forEach((m, i) => {
-      const n = chapNo(m), name = shortTitle(m);
-      const full = n < 99 ? `${n}. ${name}` : (m.title || name);
-      root.add(button(this, W / 2 - 172, 88 + i * step, 344, hh, full, () => { this.closeOverlay(); this.enterPortal(pt, m, true); }));
-    });
-    root.add(button(this, W / 2 - 60, Math.max(194, 88 + list.length * step + 3), 120, 18, 'Back', () => this.closeOverlay()));
-  }
-
-  async enterPortal(pt, meta = pt.meta, fromList = false) {
-    pt = { ...pt, meta };
+  async enterPortal(pt) {
     if (!pt.meta) {
       sfx.play('bad');
       this.dialog.say([{ name: 'Sealed rift', text: 'The gate is cold and locked tight. Some other era is still on its way.' }]);
     const step = list.length > 4 ? 20 : 25, hh = list.length > 4 ? 18 : 21;
       return;
     }
-    if (!fromList) sfx.play('portalOpen');   // from a unit's list, the button already clicked
+    sfx.play('portalOpen');
     // the short heading, on two lines at most so it stays clear of the status line
     const head = chapterHeading(pt.meta.title).toUpperCase(), k = head.indexOf(': ');
     const long = head.length > 34 && k > 0 && head.length - k - 2 <= 40;
@@ -691,3 +674,5 @@ export class Unit5Scene extends IslandScene { constructor() { super('Unit5'); } 
 export class Unit6Scene extends IslandScene { constructor() { super('Unit6'); } }
 export class Unit7Scene extends IslandScene { constructor() { super('Unit7'); } }
 export class Unit8Scene extends IslandScene { constructor() { super('Unit8'); } }
+export class Unit9Scene extends IslandScene { constructor() { super('Unit9'); } }
+export class Unit9bScene extends IslandScene { constructor() { super('Unit9b'); } }
