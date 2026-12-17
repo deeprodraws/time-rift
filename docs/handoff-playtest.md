@@ -30,3 +30,13 @@ Done: all five chapter 24 shots (`march`, `blitz`, `tear`, `ruins`, `flags`). D 
 - Shared painters: `src/cutscenes/scenery.js`. Rules and examples: `docs/cutscene-style.md`. Every shot in the game ranked worst first: `docs/cutscene-ranking.md`.
 - Checked: each shot in pictures at several moments, and all five played in the real game with no errors. Not tried on a Chromebook.
 - Next: take one chapter from group 1 of the ranking. Chapter 30 belongs to D's chapter 30 cutscene chat, and chapter 23 `revolution` is half done on `merge-work-code1`.
+
+## Chapter 27 and 28 cutscenes (2026-12-16, branch `cutscenes-27-28`, from `scenery`)
+
+All ten shots repainted, in the style of `docs/cutscene-style.md`. Played in the game with no console errors. D has not approved them; not tried on a Chromebook.
+
+- Chapter 27: `ch27camp.js` (radio, sierra), `ch27plaza.js` (mural, plaza, rift). Chapter 28: `ch28town.js` (flags, city, vote), `ch28sky.js` (rift, seal). Shared painters not edited.
+- Textbook supports: the morning radio before Chile's 1973 coup; Castro's bearded guerrillas; Rivera and Orozco murals (Indian past, Christian symbols, socialist ideas); high-rises beside shantytowns; arbitrary borders; India 1947, Ghana 1957; South Africa's first democratic election, 1994.
+- Not from the book: every costume, building and place detail (Andes view, radio set, Mexico City cathedral and palace, New Delhi buildings, flag designs, the school polling station, the giant ruler).
+
+Next: D looks, then Code-1 merges after `smoke` and `scenery`.
