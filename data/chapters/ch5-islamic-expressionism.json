@@ -378,7 +378,7 @@
  "cutscenes": {
   "intro": [
    {
-    "bg": "city",
+    "anim": "ch5/baghdad", "bg": "city",
     "time": "gold",
     "title": "749",
     "sub": "The Abbasids take power",
@@ -452,7 +452,7 @@
     ]
    },
    {
-    "bg": "hall",
+    "anim": "ch5/buyid", "bg": "hall",
     "time": "gold",
     "title": "945",
     "sub": "Baghdad",
@@ -560,7 +560,7 @@
     ]
    },
    {
-    "bg": "desert",
+    "anim": "ch5/hulegu", "bg": "desert",
     "time": "smoke",
     "weather": "ash",
     "title": "1258",
@@ -626,7 +626,7 @@
     ]
    },
    {
-    "bg": "city",
+    "anim": "ch5/riftport", "bg": "city",
     "time": "night",
     "weather": "stars",
     "cut": "fade",
@@ -733,7 +733,7 @@
   ],
   "outro": [
    {
-    "bg": "walls",
+    "anim": "ch5/fall", "bg": "walls",
     "time": "smoke",
     "weather": "ash",
     "title": "1258",
@@ -798,7 +798,7 @@
     ]
    },
    {
-    "bg": "city",
+    "anim": "ch5/afterward", "bg": "city",
     "time": "dusk",
     "title": "Afterward",
     "cut": "wipe",
@@ -877,7 +877,7 @@
     ]
    },
    {
-    "bg": "city",
+    "anim": "ch5/closed5", "bg": "city",
     "time": "night",
     "weather": "stars",
     "cam": {

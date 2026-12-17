@@ -27,7 +27,7 @@ Chapter 30: new house fronts, cathedral, restaurant, bank, fountain, stalls, tan
 7. Graphify repo steps: the graphify branch is now merged in origin/all-chapters. Pull it in, then `graphify claude install`, `graphify extract . --code-only`, `graphify cluster-only . --no-label`. Tell D the result.
 8. Push the branch, update the row in BOARD.md, send D pictures.
 
-Other branches: `descent` (needs `src/arena/DescentScene.js` and about 40 more questions), `cutscenes-5-8` (ch5 and ch7 drafts, black strip on the ch5 horizon, Mansa Musa's face too small).
+Other branches: `descent` (needs `src/arena/DescentScene.js` and about 40 more questions), chapters 5 to 8 are done, see the last section.
 
 ## Taking pictures
 Serve this folder: `python -m http.server 8099 --bind 127.0.0.1`. `tools/shots/play.mjs` drives the real game in real time (example `check30.mjs`). Pictures go to `%TEMP%/timerift-shots/lf`, or set `SHOTS`. The old title-screen bug is fixed (the script clicked "Play muted" too early). Headless runs slowly, so give timed things a few seconds. A script can print TIMEOUT after "no errors"; its pictures are still good.
@@ -63,3 +63,10 @@ All ten shots repainted, in the style of `docs/cutscene-style.md`. Played in the
 - Not from the book: every costume, building and place detail (Andes view, radio set, Mexico City cathedral and palace, New Delhi buildings, flag designs, the school polling station, the giant ruler).
 
 Next: D looks, then Code-1 merges after `smoke` and `scenery`.
+## Chapter 5 to 8 cutscenes (2026-12-16, branch `cutscenes-5-8-paint`, from `scenery`)
+Done: all 24 shots. Ch5 (7), ch6 (6), ch7 (5), ch8 (6). Every shot played in the game with no console errors. D has not approved them; not tried on a Chromebook.
+- Files: `src/cutscenes/ch5.js` to `ch8.js` (+ `ch5people.js`, `ch7people.js`), `anim` fields in the four chapter json files, four imports in the shared `src/cutscenes/index.js`. Dialogue unchanged. Shared painter files not edited.
+- Ch5 and ch7 came from the `cutscenes-5-8` drafts (that branch is now replaced, do not merge it). Fixed: hard dark line along the riverbank (ch5 `afterward`), Mansa Musa's face on horseback, salt slabs, an empty 1591 battle.
+- Ch6 and ch8 are new. Story facts follow Stearns chapters 6 and 8.
+- General knowledge, NOT from the book: costumes, hats, armour and flag designs; the domed skyline and walls of Constantinople; Russian log houses and wooden church; the printing workshop layout; the coffin; shapes of the Aztec temple, calendar stone, canoes and ships; the Andes way station. The draft ch5 and ch7 sets were not rechecked against the book.
+- Merge owner: merge after `smoke` and `scenery`. If `src/cutscenes/index.js` clashes, keep every import.
