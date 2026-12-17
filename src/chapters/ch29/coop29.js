@@ -44,7 +44,7 @@ export const COOP = {
     title: 'Building the tanker', readName: 'Shipwright', doName: 'Crane operator',
     readHelp: 'Welders flash on the finished blocks. One slot on the plan stays empty the whole time. Click it to call it.',
     doHelp: 'Move the hook over the called slot with LEFT/RIGHT or a click, then press SPACE or Drop. The block swings.',
-    go: 'Drop', drift: 1500,
+    go: 'Drop', drift: 2500, round: 14000,   // the reader needs time to find the slot first
     miss: ['Too slow. The block swung away.', 'Wrong slot. The block has to come back up.'],
     reset: 'Three bad drops. The shipwright starts the plan again.',
     facts: [
@@ -98,6 +98,10 @@ export function playCoop(S, root, m, key, role, onEnd) {
   const spec = COOP[key];
   const other = role === spec.reader ? spec.doer : spec.reader;
   const E = { S, root, spec, m, role, over: false, cur: 0, call: null, t: 0, lastDrift: 0, roundAt: 0, resolved: 0, shuffleAt: 0 };
+  const roundMs = spec.round || ROUND_MS;
+  // the crane block holds still for a full swing after you move it, so it
+  // doesn't jump off the slot you just aimed at
+  const calm = () => { if (key === 'crane') E.lastDrift = E.t; };
   window.__coop = E;   // for a test robot
   const timers = [], offs = [];
 
@@ -239,6 +243,7 @@ export function playCoop(S, root, m, key, role, onEnd) {
     if (E.over || !does()) return;
     if (E.cur === i) return confirm();
     E.cur = i;
+    calm();
   }
   function confirm() {
     if (E.over || !does() || E.resolved === r()) return;
@@ -306,8 +311,8 @@ export function playCoop(S, root, m, key, role, onEnd) {
     if (E.over) return;
     if (code === 'Escape') return close(false);
     if (!does()) return;
-    if (code === 'ArrowLeft' || code === 'KeyA') E.cur = Math.max(0, E.cur - 1);
-    else if (code === 'ArrowRight' || code === 'KeyD') E.cur = Math.min(N - 1, E.cur + 1);
+    if (code === 'ArrowLeft' || code === 'KeyA') { E.cur = Math.max(0, E.cur - 1); calm(); }
+    else if (code === 'ArrowRight' || code === 'KeyD') { E.cur = Math.min(N - 1, E.cur + 1); calm(); }
     else if (code === 'Space' || code === 'Enter') confirm();
   };
 
@@ -320,7 +325,7 @@ export function playCoop(S, root, m, key, role, onEnd) {
       E.resolved = -2;
       newRound();
     }
-    if (amRunner && E.resolved !== r() && E.t - E.roundAt > ROUND_MS) resolve('time');
+    if (amRunner && E.resolved !== r() && E.t - E.roundAt > roundMs) resolve('time');
     if (amRunner && spec.drift && E.t - E.lastDrift > spec.drift) {
       E.lastDrift = E.t;
       const push = key === 'supply' ? 1 : (Math.random() < 0.5 ? -1 : 1);
@@ -341,7 +346,7 @@ export function playCoop(S, root, m, key, role, onEnd) {
     const hearts = m.get('hearts', HEARTS);
     E.icons.forEach((h, i) => h.setFillStyle(i < hearts ? 0xc8564a : 0x3a3a44));
     score.setText(`${m.get('hits', 0)}/${NEED}`);
-    const frac = Math.max(0, 1 - (E.t - E.roundAt) / ROUND_MS);
+    const frac = Math.max(0, 1 - (E.t - E.roundAt) / roundMs);
     clock.setSize(Math.round(200 * (D_ ? frac : 1)), 3).setPosition(MID - 100, 60);
 
     // reader view
