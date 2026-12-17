@@ -2383,7 +2383,7 @@
       "u"
      ],
      "load": {
-      "seconds": 100,
+      "seconds": 45,
       "need": 6,
       "drop": [
        19,

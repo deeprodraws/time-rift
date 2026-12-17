@@ -541,7 +541,7 @@ AREAS = {
         exits={'u': {'to': 'timbuktu', 'at': 'u', 'travel': 'The tear pulls you back west, and back in time...\n\nTimbuktu, the 1330s.'}},
         walkers=[{'sprite': 'c7_porter2', 'path': [[2, 15], [37, 15]]}, {'sprite': 'c7_swahili2', 'path': [[16, 8], [37, 8]]}],
         c7={'tears': ['u'],
-            'load': {'seconds': 100, 'need': 6, 'drop': [19, 21], 'if': 'load_start', 'done': 'loaded_ok',
+            'load': {'seconds': 45, 'need': 6, 'drop': [19, 21], 'if': 'load_start', 'done': 'loaded_ok',
                      'piles': [{'item': 'ivory', 'at': [34, 17], 'name': 'ivory'}, {'item': 'gold', 'at': [26, 16], 'name': 'gold'},
                                {'item': 'wood', 'at': [37, 18], 'name': 'rare wood'}]}}),
     'zimbabwe': area(zimbabwe(), ZIM_PEOPLE,
