@@ -30,3 +30,10 @@ Done: all five chapter 24 shots (`march`, `blitz`, `tear`, `ruins`, `flags`). D 
 - Shared painters: `src/cutscenes/scenery.js`. Rules and examples: `docs/cutscene-style.md`. Every shot in the game ranked worst first: `docs/cutscene-ranking.md`.
 - Checked: each shot in pictures at several moments, and all five played in the real game with no errors. Not tried on a Chromebook.
 - Next: take one chapter from group 1 of the ranking. Chapter 30 belongs to D's chapter 30 cutscene chat, and chapter 23 `revolution` is half done on `merge-work-code1`.
+
+## Painted cutscenes, chapters 12 and 13 (branch `cutscenes-12-13`, 2026-12-17)
+Done: all eight shots. Ch12: `sack`, `will`, `peoples`, `close`. Ch13: `coast`, `kongo`, `memory`, `close`. Nothing half done.
+- Files: `src/cutscenes/ch12*.js`, `ch13*.js`. Shared files touched: `src/cutscenes/index.js` (registers ch12, ch13) and an `anim` field on each shot in the two chapter JSON files. Dialogue unchanged. Shared painters and smoke unchanged.
+- Checked: each shot in pictures, then all eight played in the real game with no errors. D has not approved them yet, except asking that heroes not stand on the bed in `will` (fixed). Not tried on a Chromebook.
+- `tools/build_ch12_world.py` and `build_ch13_world.py` write the chapter JSON without `anim`. If either is run again, put the fields back.
+- Not from the textbook: the look of Cuzco (stonework detail, thatch, Andes), Spanish helmets and dress, llamas, the dice, the church and palaces; El Mina's shape, caravels, palms; the Kongo hall, raffia patterns, royal cap and cape; Equiano's face and coat; the Palmares palisade; baobab, lamps and the stool's shape.
