@@ -44,6 +44,11 @@ function place(S) {
 export function updateDoors(S) {
   place(S);
   if (!S.doors || !S.doors.length || S.doorsFor !== S.layer || S.indoor) return;
+  // This is not called while a popup or talk is up. If one closed since the last
+  // frame, a key held through it (finishing a quest at the door) must be let go first.
+  const closed = Math.max(S.dialog ? S.dialog.closedAt || 0 : 0, S.closedOverlayAt || 0);
+  if (closed > (S.doorTick || 0)) S.doorArmed = false;
+  S.doorTick = S.time.now;
   // A mat lies over the scenery (walls and roofs would hide it) and under whoever stands on it.
   for (const d of S.doors) {
     const on = (px, py) => Math.abs(px - d.x) < 16 && py > d.top - 4 && py < d.top + 30;
@@ -53,6 +58,8 @@ export function updateDoors(S) {
   if (!near) { S.doorArmed = true; return; }
   // With someone to talk to at the door, keep that hint and add the door to it.
   if (S.hint) S.hint.setText(S.npcs.some(n => S.near(n, 24)) ? S.hint.text.split('  |  ')[0] + '  |  walk up to go in' : 'Walk up to go in: ' + near.room.name);
+  // Whatever popup or talk is up, the key held then must be let go before it opens a door.
+  if (S.busy() || S.leaving) { S.doorArmed = false; return; }
   const k = S.keys, p = S.input.activePointer;
   const up = k.UP.isDown || k.W.isDown || (p.primaryDown && p.worldY < S.sy(S.py - 12));
   if (!up) { S.doorArmed = true; return; }

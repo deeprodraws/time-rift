@@ -47,6 +47,7 @@ import { initProgress } from './progress/index.js';
 import { installReport } from './core/report.js';
 
 function start() {
+  window.trLoad && window.trLoad(40, 'Starting...');
   initProgress();
   const z = calcZoom();
   const game = new Phaser.Game({
@@ -98,6 +99,31 @@ window.addEventListener('keydown', ev => {
   if (gateOpen()) ev.stopImmediatePropagation();   // capture phase: runs before the game sees it
 }, true);
 
+// Enter does what Space does inside minigames, boss arenas and battles, so
+// every game can be played with either key. One fix here instead of in each
+// game: Enter is swallowed and a Space press (and release) goes out in its place.
+// Never while typing a name or room code, and never on the menus.
+const GAME_SCENES = ['Arena', 'Battle'];
+function inMinigame() {
+  const g = window.timeRift;
+  if (!g || gateOpen()) return false;
+  if (window.__learn) return true;
+  return g.scene.getScenes(true).some(s => GAME_SCENES.includes(s.sys.settings.key) || (s.mod && s.mod.busy && s.mod.busy()));
+}
+let enterSwap = false;
+for (const type of ['keydown', 'keyup']) {
+  window.addEventListener(type, ev => {
+    if (ev.code !== 'Enter') return;
+    if (type === 'keydown' && !inMinigame()) { enterSwap = false; return; }
+    if (type === 'keydown') enterSwap = true;
+    else if (!enterSwap) return;   // this Enter did not start as a swap
+    else enterSwap = false;
+    ev.stopImmediatePropagation();
+    ev.preventDefault();
+    window.dispatchEvent(new KeyboardEvent(type, { key: ' ', code: 'Space', keyCode: 32, which: 32, repeat: ev.repeat, bubbles: true, cancelable: true }));
+  }, true);
+}
+
 // TEMPORARY test mode switch (see core/testmode.js). Remove before release.
 if (testAllowed()) {
   const t = document.createElement('button');
@@ -127,4 +153,4 @@ window.addEventListener('keydown', ev => {
 const fonts = document.fonts
   ? Promise.all([document.fonts.load('16px VT323'), document.fonts.load('8px "Press Start 2P"')])
   : Promise.resolve();
-Promise.race([fonts, new Promise(r => setTimeout(r, 2500))]).then(start, start);
+Promise.race([fonts, new Promise(r => setTimeout(r, 1200))]).then(start, start);

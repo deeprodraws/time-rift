@@ -20,7 +20,7 @@
 import { testOn } from '../core/testmode.js';
 import { W, H } from '../config.js';
 import { fitCamera, snap } from '../core/pixel.js';
-import { txt, button, burst, floatText, fitHint } from '../core/ui.js';
+import { txt, button, burst, floatText, fitHint, drawBoard } from '../core/ui.js';
 import { DialogBox } from '../core/dialog.js';
 import { paintMap, tilesFor, TILE } from '../core/tiles.js';
 import { music } from '../core/music.js';
@@ -725,7 +725,7 @@ export default class WorldScene extends Phaser.Scene {
   panel(title) {
     const root = this.add.container(0, 0).setDepth(400);
     root.add(this.add.rectangle(0, 0, W, H, 0x000000, 0.6).setOrigin(0).setInteractive());
-    root.add(this.add.rectangle(40, 24, W - 80, H - 48, 0x120e1c).setOrigin(0).setStrokeStyle(2, 0xe8b84a));
+    drawBoard(this, root, 40, 24, W - 80, H - 48, title);
     root.add(txt(this, W / 2, 38, title, { title: true, size: 8, ox: 0.5, oy: 0.5, color: '#ffd75e' }));
     this.overlay = root;
     return root;

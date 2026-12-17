@@ -33,14 +33,14 @@ Branch in brackets. Tick only when fixed and seen in a picture.
 - [x] 26 Berlin: entrance marker overlaps a steel pipe (bottom right)
 
 ### [fix-engine]
-- [ ] 0 First load is very slow, add a loading screen
-- [ ] 1 East African trader's indoor portrait spills off and looks wrong (ch16)
-- [ ] 3 The info board after a minigame is just text on black, make it look good
-- [ ] 6 Finishing a collect quest in front of a building walks you into it
-- [ ] 11 Cannot open the Codex from the journal
-- [ ] 12 Boss fight: the boat ignores WASD for the first 5 seconds or so (ch16)
-- [ ] 23 Enter should do the action in every minigame where it fits
-- [ ] 24 Coal miner's indoor dialogue popup looks off (ch17)
+- [x] 0 First load is very slow, add a loading screen
+- [x] 1 East African trader's indoor portrait spills off and looks wrong (ch16)
+- [x] 3 The info board after a minigame is just text on black, make it look good
+- [x] 6 Finishing a collect quest in front of a building walks you into it
+- [x] 11 Cannot open the Codex from the journal
+- [x] 12 Boss fight: the boat ignores WASD for the first 5 seconds or so (ch16)
+- [x] 23 Enter should do the action in every minigame where it fits
+- [x] 24 Coal miner's indoor dialogue popup looks off (ch17)
 
 ## Rules
 - Work on `all-chapters` only, in `.claude/worktrees/all-chapters` (the main folder belongs to Claude Duet).

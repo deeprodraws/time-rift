@@ -99,7 +99,15 @@ function pens(scene) {
 
 const ready = (scene, fn) => {
   if (PD.ready) { fn(); return; }
-  loadProgressData().then(() => { if (scene.sys.isActive()) fn(); }).catch(() => {});
+  // The first time the data takes a moment (slow school wifi): say so, and say it if it fails.
+  if (scene.codexLoading) return;
+  const note = txt(scene, W / 2, H / 2, 'Opening the Codex...', { ox: 0.5, oy: 0.5, color: '#ffd75e' }).setDepth(500);
+  scene.codexLoading = note;
+  const done = () => { scene.codexLoading = null; if (note.scene) note.destroy(); };
+  loadProgressData().then(() => { done(); if (scene.sys.isActive()) fn(); }).catch(() => {
+    note.setText('The Codex would not load. Try again.');
+    scene.time.delayedCall(2000, done);
+  });
 };
 
 // ---------- the Historical Codex ----------

@@ -157,3 +157,32 @@ export function floatText(scene, x, y, str, color = '#ffffff', o = {}) {
   scene.tweens.add({ targets: t, alpha: 0, delay: hold, duration: 400, onComplete: () => t.destroy() });
   return t;
 }
+
+// A good looking board for a panel: a shaded dark-violet card with a golden
+// double frame, corner gems and a ribbon for the title. Drawn into `root`.
+export function drawBoard(scene, root, x, y, w, h, title) {
+  const key = `board_${w}x${h}`;
+  if (!scene.textures.exists(key)) {
+    const t = scene.textures.createCanvas(key, w, h), c = t.getContext();
+    const g = c.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, '#2c2150'); g.addColorStop(0.5, '#1c1636'); g.addColorStop(1, '#100c20');
+    c.fillStyle = g; c.fillRect(0, 0, w, h);
+    c.fillStyle = 'rgba(255,255,255,0.035)';   // a faint woven pattern
+    for (let yy = 0; yy < h; yy += 4) for (let xx = (yy / 4) % 2 ? 2 : 0; xx < w; xx += 4) c.fillRect(xx, yy, 1, 1);
+    const v = c.createRadialGradient(w / 2, h / 2, h * 0.25, w / 2, h / 2, w * 0.62);   // dark corners
+    v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.45)');
+    c.fillStyle = v; c.fillRect(0, 0, w, h);
+    t.refresh();
+  }
+  root.add(scene.add.rectangle(x + 3, y + 3, w, h, 0x000000, 0.5).setOrigin(0));
+  root.add(scene.add.image(x, y, key).setOrigin(0));
+  root.add(scene.add.rectangle(x, y, w, h).setOrigin(0).setStrokeStyle(2, 0xe8b84a).setFillStyle());
+  root.add(scene.add.rectangle(x + 5, y + 5, w - 10, h - 10).setOrigin(0).setStrokeStyle(1, 0x7a5fc0).setFillStyle());
+  [[x + 5, y + 5], [x + w - 5, y + 5], [x + 5, y + h - 5], [x + w - 5, y + h - 5]].forEach(([gx, gy]) => {
+    root.add(scene.add.rectangle(gx, gy, 7, 7, 0xffd75e).setAngle(45).setStrokeStyle(1, 0x6a4a10));
+  });
+  if (title !== undefined) {
+    root.add(scene.add.rectangle(x + w / 2, y + 14, 230, 17, 0x3a2a60).setStrokeStyle(1, 0xe8b84a));
+    root.add(scene.add.rectangle(x + w / 2, y + 7, 226, 2, 0x6a52a8));
+  }
+}

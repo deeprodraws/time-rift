@@ -76,7 +76,8 @@ class WorldProgress {
   }
 
   openCodex() {
-    if (this.S.busy()) return;
+    // the journal does not count as busy: the Codex button and C both close it first
+    if (this.S.busy() && !(this.S.overlay && this.S.overlay.isJournal && !this.S.dialog.active && !this.S.quiz)) return;
     openCodex(this.S, { chapter: this.chId });
   }
 
