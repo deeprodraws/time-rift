@@ -1,0 +1,33 @@
+# Handoff: D's play-test fixes (branch later-fixes, not pushed)
+
+**2026-12-16, Code-1:** `plaques` (with `later-fixes` up to fd75039) and `smoke` are merged into `all-chapters`. The three door notes under job 4 are FIXED in `src/core/doors.js`. All 30 chapters pass `walkdoors.mjs`. A "no go in hint" line in its output for a door next to a sign is expected (the sign hint wins). `TIMEOUT []` after "no errors" is harmless. Not merged: `later-fixes` 47a6465 (ch30 cutscenes, not pushed). Jobs 2, 6, 7 and 8 are unchanged.
+
+Work in `.claude/worktrees/later-fixes`. Do ONE numbered job per chat. Do not merge, only Code-1 merges into all-chapters.
+
+## In the branch, seen in pictures
+Chapter 30: new house fronts, cathedral, restaurant, bank, fountain, stalls, tank, palms, posts under every string, flower beds, lighter night (tint on scenery only, people keep their colours).
+
+## Job 1 done (checked on screen, `test_coop30.mjs` all passed)
+- Climate chart, New York trees, smiley on the Berlin Wall: fine.
+- Sorting game: reason panel and SPACE to the next card work. Fixed: the card stuck out of the frame (`learn.js`).
+- Paris flags were hidden behind the hall. Cause: `WorldScene.js` re-sorted by `y` and ignored `zy`. Fixed in `WorldScene.js`. This also changes chapters 14 to 29, which set `zy` (now the same while walking as while talking). Only chapter 30 was looked at.
+
+## Jobs left
+1. DONE, see above.
+2. Burger game: new `src/chapters/ch30/kitchen.js`. Several patties with progress bars and a green flip zone, order tickets, faster rushes, co-op kept. `coop30.js` and its test change with it.
+3. Tank game: DONE (Dec 16) on branch `tanks`, not on later-fixes yet. New `ch30/square.js`, `ch30/games.js` imports it. Played in a browser: win, lose, click. D has not played it.
+4. Plaques and rooms: DONE (Dec 16) on branch `plaques`, not merged. 300 signs and 138 rooms, chapters 23 to 30, checked against the textbook. In the real game every room was entered and every sign read, with no errors. Rerun with `tools/shots/walkdoors.mjs <chapter id> [pic]` (set `PORT` and `SHOTS`), one chapter at a time.
+   - Where a person stands at a door, the "go in" hint is hidden but the door works (for example Company Office, The Bank, The Firehouse, Inside the Cathedral).
+   - Two door mats in ch26 (Home Goods Shop, Student Cafe) and all six in the ch27 favela are hidden behind scenery. The hint still shows. The fix belongs in `src/core/doors.js` (Code-1).
+   - On a very slow computer (under about 16 frames a second) the hero can stop a pixel short of a door and not go in. Also `src/core/doors.js` (the `near.top + 11` limit).
+   - Stalingrad, the Pacific and the ch25 halls have signs but no rooms.
+   - Added later the same day: chapter 2 (30 rooms, had none) and chapter 3 (41 rooms, had 1). Every door was entered in the real game. A door drawn across two tiles uses a half number in `at`, such as `[19.5, 9]`. The rooms in Samarkand and Kiev open only after the story opens those cities.
+5. ~~Cutscene smoke.~~ DONE on branch `smoke` (from `later-fixes`, not pushed). Every painted shot was rendered and looked at: fine. The older cutscenes (ch5 to 15, 26) still drew circles, now painted too: `src/core/cine.js` (puffs, muskets, cannons, blasts), `src/core/backdrops.js` (gun smoke, clouds, chimney, volcano), helpers at the end of `src/cutscenes/smoke.js`. All 85 older shots play with no errors. Whoever merges: take `smoke` after or with `later-fixes`. New cutscenes (ch5 to 8) should use `smoke.js`, not ovals.
+6. Redraw weak buildings and scenery in chapters 23 to 29, one chapter per chat.
+7. Graphify repo steps: the graphify branch is now merged in origin/all-chapters. Pull it in, then `graphify claude install`, `graphify extract . --code-only`, `graphify cluster-only . --no-label`. Tell D the result.
+8. Push the branch, update the row in BOARD.md, send D pictures.
+
+Other branches: `descent` (needs `src/arena/DescentScene.js` and about 40 more questions), `cutscenes-5-8` (ch5 and ch7 drafts, black strip on the ch5 horizon, Mansa Musa's face too small).
+
+## Taking pictures
+Serve this folder: `python -m http.server 8099 --bind 127.0.0.1`. `tools/shots/play.mjs` drives the real game in real time (example `check30.mjs`). Pictures go to `%TEMP%/timerift-shots/lf`, or set `SHOTS`. The old title-screen bug is fixed (the script clicked "Play muted" too early). Headless runs slowly, so give timed things a few seconds. A script can print TIMEOUT after "no errors"; its pictures are still good.

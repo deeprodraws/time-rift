@@ -1,0 +1,43 @@
+{
+  "ruins": [
+    {"at": [16, 7], "key": "c26_facade", "name": "A Patched-Up Flat", "room": "home", "style": "brick", "people": [{"sprite": "c26_mother", "name": "Seamstress", "lines": ["Six of us share these two rooms. The roof holds, so we are among the lucky ones."]}]},
+    {"at": [37, 5], "key": "c26_church", "name": "The Open Church", "room": "temple", "style": "stone", "people": [{"sprite": "c26_refugee2", "name": "Church Helper", "lines": ["We give soup to anyone who knocks. Nobody has to say which side of the border they come from."]}, {"sprite": "c26_refugee", "name": "Displaced Man", "lines": ["I walked here from the east. I am looking for my brother's name on the lists."]}]},
+    {"at": [27, 14], "key": "c26_facade2", "name": "The Bridge Crew's Workshop", "room": "workshop", "style": "timber", "people": [{"sprite": "c26_railman", "name": "Bridge Welder", "lines": ["Every beam we mend brings the food trains closer. I have not slept much this week."]}]},
+    {"at": [37, 14], "key": "c26_facade2", "name": "A Family Shelter", "room": "store", "style": "stone", "people": [{"sprite": "c26_boy", "name": "Schoolboy", "lines": ["Our school is gone, so Father teaches me here. Today we did sums with bricks."]}]}
+  ],
+  "berlin": [
+    {"at": [14, 14], "key": "c26_terminal", "name": "The Airport Hall", "room": "hall", "style": "stone", "people": [{"sprite": "c26_pilot", "name": "Flight Controller", "lines": ["Landing, unloading, taking off. If one plane is late, the whole line is late."]}, {"sprite": "c26_marshall", "name": "Supply Officer", "lines": ["I count sacks in my sleep. A city full of people is counting on this list."]}]},
+    {"at": [40, 13], "key": "c26_hangar", "name": "The Hangar", "room": "store", "style": "earth", "people": [{"sprite": "c26_berliner", "name": "Night Loader", "lines": ["We unload at night as well. In the cold your hands stop feeling the rope."]}]},
+    {"at": [22, 20], "key": "c26_flat2", "name": "A Berlin Flat", "room": "home", "style": "brick", "people": [{"sprite": "c26_berliner2", "name": "Young Mother", "lines": ["The planes never seem to stop. My little one counts them from the window."]}]},
+    {"at": [30, 20], "key": "c26_flat", "name": "The Bank Branch", "room": "shop", "style": "stone", "people": [{"sprite": "c26_banker", "name": "Bank Manager", "lines": ["The new money is good. People bring it here with real hope."]}]},
+    {"at": [39, 19], "key": "c26_flat2", "name": "A House Near the Border", "room": "home", "style": "timber", "people": [{"sprite": "c26_soviet", "name": "Off-Duty Soldier", "lines": ["My town at home was burned by the Germans. That is why we want friendly states between us and them."]}]}
+  ],
+  "boom": [
+    {"at": [8, 6], "key": "c26_block", "name": "A New Council Flat", "room": "home", "style": "stone", "people": [{"sprite": "c26_shopper", "name": "Proud Tenant", "lines": ["Hot water from the tap! My mother carried hers up from the yard in a bucket."]}, {"sprite": "c26_kid", "name": "Small Boy", "lines": ["I have my own bed now. And we are saving for a television."]}]},
+    {"at": [20, 6], "key": "c26_clinic", "name": "The Free Clinic", "room": "school", "style": "stone", "people": [{"sprite": "c26_shopper2", "name": "Waiting Patient", "lines": ["In the old days I would have stayed home and worried about the bill."]}]},
+    {"at": [34, 6], "key": "c26_block", "name": "The Planners' Office", "room": "workshop", "style": "stone", "people": [{"sprite": "c26_planner", "name": "Road Planner", "lines": ["I trained as an engineer. Now I plan for the whole country: homes, roads and jobs, all on one map."]}]},
+    {"at": [21, 20], "key": "c26_market", "name": "The Common Market Hall", "room": "hall", "style": "stone", "people": [{"sprite": "c26_customs", "name": "Trade Delegate", "lines": ["Farm prices are the hard part. Every country wants to protect its own farmers."]}]},
+    {"at": [8, 20], "key": "c26_cafe", "name": "The Corner Cafe", "room": "shop", "style": "timber", "people": [{"sprite": "c26_guest", "name": "Kitchen Worker", "lines": ["I wash dishes here at night and work in a factory by day. I send the money home."]}]},
+    {"at": [34, 26], "key": "c26_shop", "name": "The Home Goods Shop", "room": "store", "style": "brick", "people": [{"sprite": "c26_parent", "name": "Shop Assistant", "lines": ["Washing machines sell best. Last week we sold out of them again."]}]}
+  ],
+  "protest": [
+    {"at": [10, 7], "key": "c26_univ", "name": "The Lecture Hall", "room": "school", "style": "stone", "people": [{"sprite": "c26_student", "name": "History Student", "lines": ["My professor speaks and we write. Nobody asks what we think. That is what we want to change."]}, {"sprite": "c26_leader", "name": "Night Speaker", "lines": ["We talk until late every night. Every person in this room may speak."]}]},
+    {"at": [32, 6], "key": "c26_tvshop", "name": "The TV Shop", "room": "shop", "style": "brick", "people": [{"sprite": "c26_tv", "name": "Shop Clerk", "lines": ["People stand at the window for the evening news, then go home without a word."]}]},
+    {"at": [24, 26], "key": "c26_cafe", "name": "The Student Cafe", "room": "shop", "style": "timber", "people": [{"sprite": "c26_feminist", "name": "Waitress and Writer", "lines": ["I serve coffee by day and type by night. My article asks why my brother earns more than I do."]}]},
+    {"at": [37, 25], "key": "c26_records", "name": "The Record Shop", "room": "store", "style": "cloth", "people": [{"sprite": "c26_marcher2", "name": "Record Collector", "lines": ["This song came from America, went to Liverpool and came back as something new."]}]}
+  ],
+  "wall": [
+    {"at": [5, 25], "key": "c26_flat", "name": "A West Berlin Flat", "room": "home", "style": "brick", "people": [{"sprite": "c26_westie", "name": "Retired Tailor", "lines": ["From my window I can see the house where I was born. It is on the other side now."]}]},
+    {"at": [22, 6], "key": "c26_e_block", "name": "An East Berlin Flat", "room": "home", "style": "stone", "people": [{"sprite": "c26_teacher", "name": "Quiet Neighbor", "lines": ["Speak softly, the walls are thin. I miss my brother, but I will not say more than that."]}, {"sprite": "c26_athlete", "name": "Swimming Champion", "lines": ["I have trained since I was small. The state pays for everything and expects medals."]}]},
+    {"at": [36, 6], "key": "c26_e_block", "name": "A Pensioner's Flat", "room": "home", "style": "stone", "people": [{"sprite": "c26_easterner", "name": "Pensioner", "lines": ["The state takes care of old people like me. Finding a good pair of shoes is another matter."]}]},
+    {"at": [36, 16], "key": "c26_e_factory", "name": "The State Factory", "room": "workshop", "style": "stone", "people": [{"sprite": "c26_striker", "name": "Machine Worker", "lines": ["We met the target again. Where the machines go and who wants them, nobody tells us."]}]},
+    {"at": [20, 23], "key": "c26_e_shop", "name": "The Shoe Shop", "room": "shop", "style": "stone", "people": [{"sprite": "c26_hungarian", "name": "Shoe Seller", "lines": ["I have only very large sizes, left over from spring. Come back on Tuesday. Perhaps."]}]},
+    {"at": [29, 23], "key": "c26_e_shop", "name": "The Hardware Shop", "room": "store", "style": "timber", "people": [{"sprite": "c26_party", "name": "Shop Manager", "lines": ["I sent in my order on time. The plan has no bathtub plugs this year."]}]},
+    {"at": [38, 23], "key": "c26_e_shop", "name": "The Grocery", "room": "shop", "style": "brick", "people": [{"sprite": "c26_eplanner", "name": "Grocer", "lines": ["Cabbage today. If something special comes, the news runs down the street before I unpack."]}]}
+  ],
+  "moscow": [
+    {"at": [34, 8], "key": "c26_dome", "name": "Inside the Cathedral", "room": "temple", "style": "taj", "people": [{"sprite": "c26_grandma", "name": "Candle Keeper", "lines": ["We are mostly old women here now. The young ones are told to stay away."]}]},
+    {"at": [26, 13], "key": "c26_mausoleum", "name": "Lenin's Tomb", "room": "temple", "style": "stone", "people": [{"sprite": "c26_muscovite", "name": "Tomb Guard", "lines": ["Hats off and no talking, please. The line outside goes around the square."]}]},
+    {"at": [20, 25], "key": "c26_e_block", "name": "A Shared Flat", "room": "home", "style": "brick", "people": [{"sprite": "c26_muscovite2", "name": "Tired Engineer", "lines": ["Three families share one kitchen. You learn to cook quickly and to argue quietly."]}, {"sprite": "c26_doctor", "name": "Hospital Doctor", "lines": ["I worked all night, then stood in line for bread. Now there is the washing."]}]}
+  ]
+}

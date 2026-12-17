@@ -3,7 +3,8 @@
 // docs/cutscene-guide.md. Its people are in ch2cityfolk.js. Original art in code.
 
 import { W, H } from '../config.js';
-import { rect, poly, oval, curve, stroke, onto, rnd, wash, cloud, mix } from '../core/anime.js';
+import { rect, poly, oval, curve, stroke, onto, rnd, wash, mix } from '../core/anime.js';
+import { cloud } from './smoke.js';
 import { INK, ease, zoomTo, talkFace } from './kit.js';
 import { HERO_FRAMES, HERO_FOOT } from './heroes.js';
 import { layer, person, merchant } from './ch2cityfolk.js';

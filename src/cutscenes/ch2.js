@@ -5,7 +5,8 @@
 // horses and buildings in ch2parts.js, Constantinople in ch2city.js.
 
 import { W, H } from '../config.js';
-import { rect, poly, oval, blob, curve, stroke, onto, rnd, wash, cloud, mix } from '../core/anime.js';
+import { rect, poly, oval, blob, curve, stroke, onto, rnd, wash, mix } from '../core/anime.js';
+import { cloud, plume, burst, billow, heap, fire, dust as kick } from './smoke.js';
 import { INK, ease, zoomTo, talkFace, riftTear, heroParty } from './kit.js';
 import { city } from './ch2city.js';
 import { layer } from './ch2cityfolk.js';
@@ -412,7 +413,10 @@ function grass(c, f, y0, y1, n, seed, cols, lean = 0) {
   }
 }
 
-function dust(c, f, x, y, s, n, seed, col) { for (let k = 0; k < n; k++) { const q = ((f + k * 3 + seed) % 14) / 14; c.globalAlpha = 0.55 * (1 - q); oval(c, col, x - 26 * s - q * 44 * s, y - 2 - q * 14 * s, (3 + q * 12) * s, (2 + q * 8) * s); oval(c, mix(col, '#ffffff', 0.4), x - 27 * s - q * 44 * s, y - 4 * s - q * 15 * s, (2 + q * 7) * s, (1 + q * 4) * s); } c.globalAlpha = 1; }
+// Dust thrown back by a galloping horse that runs to the right. s: the rider's size.
+function dust(c, f, x, y, s, n, seed, col) {
+  kick(c, f, x - 18 * s, y + 1, { len: 62 * s, h: 17 * s, r: Math.max(2.4, 12 * s), n: n + 3, life: 16, seed, cols: [mix(col, '#4c2c30', 0.5), mix(col, '#6c4438', 0.2), col, mix(col, '#ffffff', 0.5)] });
+}
 
 function steppe(A) {
   let line = 0, since = 0, now = 0;
@@ -504,11 +508,13 @@ function steppe(A) {
 function sandstorm(c, f, cx, cy, k, inward = false) {
   if (k <= 0.02) return;
   const cols = ['#8c5c3c', '#b8844c', '#d8a860', '#f0d090'];
-  for (let i = 0; i < 26; i++) {                              // billows first, so the streaks run over them
+  const out = [];                                             // billows first, so the streaks run over them
+  for (let i = 0; i < 24; i++) {
     let q = ((f * 0.8 + i * 23) % 70) / 70; if (inward) q = 1 - q;
     const side = i % 2 ? 1 : -1, x = cx + side * (6 + q * q * (190 + (i * 31) % 70)) * k + Math.sin(q * 7 + i) * 6, y = cy + (q * 92 + (i % 5) * 5 - 8) * k;
-    c.globalAlpha = 0.5 * Math.min(1, q * 5) * (1 - q); oval(c, cols[i % 3], x, y, (6 + q * 24) * k, (4 + q * 13) * k); oval(c, cols[i % 3 + 1], x - side * 3, y - 3, (4 + q * 15) * k, (2 + q * 7) * k); c.globalAlpha = 1;
+    billow(out, x, y, (5 + q * 15) * k, i % 5 * 3, side * q * 5 + i, i * 13, Math.max(Math.pow(q, 1.6), 0.5 - q * 5), 0, 0, 4);
   }
+  heap(c, out, { cols: ['#6c4038', '#a06c44', '#d8a860', '#f8dca0'], light: [0.1, -1], flat: 0.7, rough: 0.6, alpha: 0.85 });
   for (let i = 0; i < 40; i++) {
     let q = ((f * (1 + (i % 4) * 0.3) + i * 13) % 60) / 60; if (inward) q = 1 - q;
     const side = i % 2 ? 1 : -1, pts = [];
@@ -665,8 +671,8 @@ function engine(c, f) {
   }
   tiny(c, 446, 206, 28, f, { look: -1, skin: '#d49a6c', top: '#6c3c4c', hat: '#6c4c38', sash: '#e8b040', hand: [0.28, 0.5] });
   stamp(c, 'engine stones', 32, 24, 452, 192, 0, 0, k => layer(k, g => { for (const [x, y] of [[10, 16], [19, 16], [14, 10]]) oval(g, '#988880', x, y, 5, 4.5); onto(g, () => { for (const [x, y] of [[9, 14], [18, 14], [13, 8]]) oval(g, '#d8c0b0', x, y, 2, 1.4); }); }, INK, 32, 24));
-  if (T >= 5 && T < 30) { const k = (T - 5) / 25, x = 380 - k * 244, y = 92 - Math.sin(k * Math.PI) * 60 + k * 40; for (let i = 1; i < 5; i++) { c.globalAlpha = 0.3 - i * 0.05; oval(c, '#f0c0a0', x + i * 7, y - i * (0.5 - k) * 5, 4 - i * 0.5, 4 - i * 0.5); } c.globalAlpha = 1; oval(c, INK, x, y, 5, 5); oval(c, '#b8a498', x, y, 4, 4); oval(c, '#f0d8c0', x - 1, y - 1, 1.6, 1.2); }
-  if (T >= 30 && T < 41) { const q = (T - 30) / 11; c.globalAlpha = 1 - q; oval(c, '#f0b070', 136, 132, 4 + q * 18, 3 + q * 12); oval(c, '#fff0c0', 136, 132, 3 + q * 8, 2 + q * 5); for (let i = 0; i < 11; i++) { const px = 136 + Math.cos(i * 2.4) * q * 30, py = 132 + Math.sin(i * 2.4) * q * 18 + q * q * 18; rect(c, INK, px - 1, py - 1, 5, 4); rect(c, '#a06050', px, py, 3, 2); } c.globalAlpha = 1; }
+  if (T >= 5 && T < 30) { const k = (T - 5) / 25, x = 380 - k * 244, y = 92 - Math.sin(k * Math.PI) * 60 + k * 40; for (let i = 1; i < 12; i++) if (i % 4) rect(c, i < 5 ? '#f0c0a0' : '#8c5c5c', x + 3 + i * 3, y - i * (0.5 - k) * 2.2 + (i % 3) - 1, 3, 1); oval(c, INK, x, y, 5, 5); oval(c, '#b8a498', x, y, 4, 4); oval(c, '#f0d8c0', x - 1, y - 1, 1.6, 1.2); }
+  if (T >= 30 && T < 41) { const q = (T - 30) / 11; burst(c, q, 136, 132, { kind: 'thud', r: 17, seed: 2, cols: ['#5c3430', '#9c6448', '#d89c68', '#ffe0a8'] }); c.globalAlpha = 1 - q; for (let i = 0; i < 11; i++) { const px = 136 + Math.cos(i * 2.4) * q * 30, py = 132 + Math.sin(i * 2.4) * q * 18 + q * q * 18; rect(c, INK, px - 1, py - 1, 5, 4); rect(c, '#a06050', px, py, 3, 2); } c.globalAlpha = 1; }
 }
 
 function breaks(A) {
@@ -710,11 +716,10 @@ function breaks(A) {
   const fires = [[62, 120], [176, 118], [262, 112], [360, 122], [468, 120]];
   bagh.push(A.live((c, f) => {
     if (line === 0) return;
-    for (const [x, y] of fires) {
-      glow(c, x, y, 36, '#ff7830', 0.5);
-      for (let i = 0; i < 10; i++) { const k = ((f * 0.6 + i * 6 + x) % 60) / 60, sx = x + k * k * 50 + Math.sin(i + f / 9) * 3, sy = y - 8 - k * 92; c.globalAlpha = 0.6 * (1 - k); oval(c, i % 2 ? '#1c1020' : '#3c2430', sx, sy, 4 + k * 17, 3 + k * 11); oval(c, '#a85038', sx - 2 - k * 4, sy + 2 + k * 3, (2 + k * 8) * (1 - k), (1 + k * 4) * (1 - k)); }
-      c.globalAlpha = 1; flame(c, f, x, y + 4, 0.55, x);
-    }
+    fires.forEach(([x, y], i) => {                            // the city burns, the smoke lit from below and joining overhead
+      plume(c, f + i * 37, x, y, { kind: 'city', h: 86 + (i * 29) % 34, r0: 5, r1: 16 + i % 3 * 3, wind: 46 + i * 5, n: 16, life: 96, seed: i + 1, light: [-0.2, 1], reach: 0.4, heat: 0.85, cols: ['#150d1c', '#2a1826', '#4c2830', '#84402f'], glow: ['#7c2018', '#d85020', '#ffb040'] });
+      glow(c, x, y, 36, '#ff7830', 0.5); fire(c, f, x, y + 4, { w: 18, h: 19, seed: i, sparks: 5, wind: 3 });
+    });
     for (const [x] of fires) for (let i = 0; i < 6; i++) if ((f + i) % 5 < 3) rect(c, '#ffb050', x - 8 + Math.sin(f / 3 + i * 2) * 5, 162 + i * 5, 16 - i * 2, 1);
     for (const [x0, y, i] of [[196, 168, 0], [292, 174, 1], [452, 170, 2]]) {                      // small boats under the walls
       const x = x0 + Math.sin(f / 23 + i) * 5, by = y + Math.sin(f / 5 + i * 2) * 1.2;

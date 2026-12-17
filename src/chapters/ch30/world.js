@@ -9,8 +9,13 @@
 import { tex, sh, hash } from './art.js';
 import { TILE } from '../../core/tiles.js';
 import { W, H } from '../../config.js';
+import { RISE, WIN, mergeWalls, wallTexture } from './buildings.js';
 
 const T = TILE;
+const seedOf = (x, y) => (x * 7 + y * 3) % 6;
+// the area's walls, with the border tiles joined into long runs
+const joined = new WeakMap();
+const wallsOf = c => { if (!joined.has(c)) joined.set(c, mergeWalls(c.walls)); return joined.get(c); };
 
 // Each area's ground: map char -> [colour, pattern].
 const GROUND = {
@@ -97,12 +102,14 @@ function paintTile(R, A, ch, look, tx, ty, rows) {
       if ((tx * 3 + ty * 5 + i + j) % 7 === 0) { R('#2a4fa8', tx0 + 3, ty0 + 2, 2, 4); R('#2a4fa8', tx0 + 2, ty0 + 3, 4, 2); R('#f2b134', tx0 + 3, ty0 + 3, 2, 2); }   // painted tile
     }
   } else if (pat === 'bed') {
-    R('#5a3a26', x, y, T, T); R('#6e4a30', x, y, T, 2);
-    for (let i = 0; i < 10; i++) {
-      const bx = x + (n(i, 13) * 14 | 0), by = y + 2 + (n(i, 14) * 12 | 0);
-      R(sh(col, n(i, 2) - 0.3), bx, by, 2, 3); R(sh(col, 0.8), bx, by, 1, 1);
-      if (n(i, 20) < 0.4) { const f = ['#f2b134', '#d6457a', '#ff8a3a', '#fff1c8'][i % 4]; R(f, bx, by - 1, 2, 2); R(sh(f, 0.8), bx, by - 1, 1, 1); }
-    }
+    R(sh(col, -1), x, y, T, T);
+    for (let i = 0; i < 30; i++) { const bx = x + (n(i, 13) * 15 | 0), by = y + (n(i, 14) * 15 | 0), k = n(i, 2); R(sh(col, k * 1.6 - 0.8), bx, by, 2, 2); R(sh(col, k * 1.6 - 0.2), bx, by, 1, 1); }
+    const drift = ['#f2b134', '#e0457a', '#ff8a3a', '#fff1c8', '#b86ae0'][Math.floor(hash(tx >> 1, ty >> 1, 23) * 5)];
+    for (let i = 0; i < 9; i++) { const bx = x + 1 + (i % 3) * 5 + (n(i, 15) * 3 | 0), by = y + 2 + ((i / 3) | 0) * 5 + (n(i, 16) * 3 | 0); R(sh(drift, -0.9), bx, by + 1, 3, 2); R(drift, bx, by, 3, 2); R(sh(drift, 0.9), bx, by, 1, 1); R('#ffe890', bx + 1, by + 1, 1, 1); }
+    // a clipped box hedge where the bed ends
+    const G = (yy, xx) => rows[yy] && rows[yy][xx], hedge = (hx, hy, hw, hh) => { R('#1f4a2a', hx, hy, hw, hh); R('#3f7a40', hx, hy, hw, Math.max(1, hh - 2)); for (let i = 0; i < hw * hh / 5; i++) R(i % 2 ? '#5a9a50' : '#2f6234', hx + (n(i, 31) * (hw - 1) | 0), hy + (n(i, 32) * (hh - 1) | 0), 1, 1); };
+    if (G(ty - 1, tx) !== ':' && G(ty - 1, tx) !== 'X') hedge(x, y, T, 4); if (G(ty + 1, tx) !== ':' && G(ty + 1, tx) !== 'X') hedge(x, y + 11, T, 5);
+    if (G(ty, tx - 1) !== ':' && G(ty, tx - 1) !== 'X') hedge(x, y, 4, T); if (G(ty, tx + 1) !== ':' && G(ty, tx + 1) !== 'X') hedge(x + 12, y, 4, T);
   } else if (pat === 'earth' || pat === 'yard') {
     for (let i = 0; i < 3; i++) { const bx = x + (n(i, 4) * 11 | 0), by = y + (n(i, 6) * 12 | 0); R(dark, bx, by + 1, 4, 1); R(lite, bx + 1, by, 3, 1); }
     if (pat === 'earth' && n(3, 9) < 0.14) { R('#6a8a3a', x + 4, y + 9, 1, 3); R('#8aaa4a', x + 5, y + 8, 1, 4); R('#6a8a3a', x + 6, y + 10, 1, 2); }
@@ -179,9 +186,9 @@ const FG = {
   },
   guatemala: {
     wires: [
-      { a: tt(1, 18), b: tt(11, 18), h: 32, sag: 8, kind: 'bunting' },
-      { a: tt(1, 22), b: tt(11, 22), h: 32, sag: 8, kind: 'bunting' },
-      { a: tt(33, 16), b: tt(42, 16), h: 32, sag: 7, kind: 'bunting' },
+      { a: tt(1, 18), b: tt(11, 18), h: 42, sag: 8, kind: 'bunting' },
+      { a: tt(1, 22), b: tt(11, 22), h: 42, sag: 8, kind: 'bunting' },
+      { a: tt(33, 16), b: tt(42, 16), h: 42, sag: 7, kind: 'bunting' },
       { a: tt(1, 23.5), b: tt(43, 23.5), h: 48, sag: 6, kind: 'plain' },
     ],
     leaves: { col: '#2f7a3a', hi: '#6ab04a', frond: true, spots: [[0, 0, 4], [44, 0, 4], [0, 28, 3], [44, 28, 3]] },
@@ -191,6 +198,43 @@ const FG = {
     leaves: { col: '#3a6a30', hi: '#7aa04a', spots: [[0, 28, 3], [44, 28, 2], [0, 12, 2], [44, 12, 2]] },
   },
 };
+// A string this long has to hang from something: split each into spans and stand
+// a post at every join. Trolley wires hang from steel masts on both kerbs.
+const SPAN = { bunting: 84, bulbs: 100, plain: 168 };
+const POSTS = {};
+for (const [id, f] of Object.entries(FG)) {
+  const seen = new Map(), spans = [];
+  for (const v of f.wires) {
+    const dx = v.b[0] - v.a[0], dy = v.b[1] - v.a[1], k = Math.max(1, Math.round(Math.hypot(dx, dy) / SPAN[v.kind]));
+    const at = i => [Math.round(v.a[0] + dx * i / k), Math.round(v.a[1] + dy * i / k)];
+    for (let i = 0; i < k; i++) spans.push({ ...v, a: at(i), b: at(i + 1), sag: v.kind === 'plain' ? v.sag : Math.max(4, v.sag * 0.8) });
+    if (id !== 'moscow') for (let i = 0; i <= k; i++) { const [x, y] = at(i); seen.set(x + ',' + y, { x, y, h: v.h, kind: v.kind }); }
+  }
+  if (id === 'moscow') for (const x of [3, 14.5, 23, 33.5, 41.5]) {
+    seen.set(x + 'n', { x: x * T, y: 11.1 * T, h: 54, kind: 'mast' }); seen.set(x + 's', { x: x * T, y: 15.2 * T, h: 54, kind: 'mast' });
+    spans.push({ a: [x * T, 11.1 * T], b: [x * T, 15.2 * T], h: 52, sag: 2, kind: 'plain' });
+  }
+  f.wires = spans;
+  POSTS[id] = [...seen.values()];
+}
+function postTexture(S, kind, h) {
+  const key = `c30_post_${kind}_${h}`;
+  tex(S, key, 22, h + 8, ({ R, E }) => {
+    const b = h + 6, top = b - h;
+    E('#1a1030', 13, b, 7, 2, 0.35);
+    if (kind === 'bunting') {        // a painted festival pole with a gold ball and a stone foot
+      for (let y = top; y < b; y++) { const c = ((y + 40) >> 2) % 2 ? '#f4ecd8' : '#c8303a'; R(c, 10, y, 3, 1); R(sh(c, 0.8), 10, y, 1, 1); R(sh(c, -0.9), 12, y, 1, 1); }
+      E('#e8b84a', 11.5, top - 2, 2.5, 2.5); R('#fff2b0', 10, top - 4, 1, 1); R('#9a8a74', 7, b - 4, 9, 4); R('#c8b89a', 7, b - 4, 9, 1);
+    } else if (kind === 'bulbs') {   // an iron garden post with a scroll
+      R('#2a2e3a', 10, top, 3, h); R('#5a6072', 10, top, 1, h); E('#d9a441', 11.5, top - 1, 2, 2); R('#2a2e3a', 7, top + 3, 9, 1); R('#2a2e3a', 7, top + 4, 1, 2); R('#2a2e3a', 15, top + 4, 1, 2); R('#3a3f4e', 8, b - 5, 7, 5); R('#6a7084', 8, b - 5, 7, 1);
+    } else if (kind === 'mast') {    // a steel trolley mast with its bracket
+      R('#4a5464', 9, top - 2, 4, h + 2); R('#8290a4', 9, top - 2, 1, h + 2); R('#2e3644', 12, top - 2, 1, h + 2); R('#4a5464', 2, top + 1, 18, 2); R('#8290a4', 2, top + 1, 18, 1); for (const x of [2, 18]) R('#c85a3a', x, top + 3, 2, 2); R('#3a4250', 7, b - 8, 8, 8); R('#8290a4', 7, b - 8, 8, 1);
+    } else {                         // a wooden pole with a crossarm and insulators
+      R('#5a4230', 10, top - 4, 3, h + 4); R('#86684a', 10, top - 4, 1, h + 4); for (let y = top; y < b; y += 7) R('#3a2a20', 11, y, 1, 2); R('#4a3426', 3, top, 17, 2); R('#86684a', 3, top, 17, 1); for (const x of [4, 10, 17]) { R('#9ac8c0', x, top - 2, 2, 2); } R('#6a7078', 13, top + 8, 4, 7); R('#a0a8b0', 13, top + 8, 4, 1);
+    }
+  });
+  return key;
+}
 const BUNT = ['#2a5ab0', '#ffffff', '#f2b134', '#d6457a', '#2f8a5a', '#c4572e'];
 
 // walks a wire: cb(x, y, height, colour) for every pixel of the wire and what hangs from it
@@ -230,15 +274,17 @@ function leafClusters(id) {
 }
 
 // the top rows of these props are copied into the overhead layer, so you walk under canopies and awnings
-const LIFT = { c30_tree: 44, c30_palm: 52, c30_streettree: 36, c30_birch: 44, c30_fir: 40, c30_stall: 16 };
+const LIFT = { c30_tree: 44, c30_palm: 56, c30_streettree: 36, c30_birch: 44, c30_fir: 40, c30_stall: 18 };
 
 // ---------------------------------------------------------------- light
 // Every lamp, floodlight, candle, lit window and bulb gets a glow drawn
 // additively. How strong depends on the hour each place is shown at.
 const LIGHT = { summit: 0.75, berlin: 0.7, moscow: 0.35, guatemala: 0.6, newyork: 0.8 };
 // the dusk that the lights cut through: [colour, strength]
-const DUSK = { summit: [0x16244a, 0.3], berlin: [0x080c2a, 0.5], moscow: [0x283040, 0.1], guatemala: [0x3a1a24, 0.12], newyork: [0x2a183a, 0.3] };
-const WIN = {};   // lit windows per wall texture, relative to the image's top left
+const DUSK = { summit: [0x16244a, 0.08], berlin: [0x080c2a, 0.12], moscow: [0x283040, 0.05], guatemala: [0x3a1a24, 0.05], newyork: [0x2a183a, 0.08] };
+// Most of the night is a tint on the ground, walls and props only. People and the
+// hero keep their own colours, so nobody looks dark or see-through.
+export const NIGHT = { summit: 0xbcc2de, berlin: 0x8289b8, moscow: 0xe4e6ee, guatemala: 0xf4e8e0, newyork: 0xc6b6cc };
 
 // every light in an area: [x, y, radius, colour, flicker]
 function lightsFor(S, id, c) {
@@ -254,21 +300,20 @@ function lightsFor(S, id, c) {
     else if (k === 'c30_candles') out.push([px, y * T + 10, 26, 0xff9a3a, 1]);
     else if (k === 'c30_grill') out.push([px, y * T + 4, 34, 0xff8a3a, 1]);
     else if (/^c30_door_/.test(k)) out.push([px, top + 26, 40, 0xb08aff, 0]);
-    else if (k === 'c30_screen') out.push([px, top + 22, 40, 0x6ab0ff, 0]);
+    else if (k === 'c30_screen') out.push([px, top + 24, 34, 0x6ab0ff, 0]);
     else if (k === 'c30_hall') out.push([px - 60, top + 70, 34, 0xffd890, 0], [px, top + 82, 46, 0xffd890, 0], [px + 60, top + 70, 34, 0xffd890, 0]);
-    else if (k === 'c30_restaurant') out.push([px - 34, top + 40, 30, 0xffd070, 0], [px, top + 60, 40, 0xffd070, 0], [px + 34, top + 40, 30, 0xffd070, 0]);
-    else if (k === 'c30_cathedral') out.push([px, top + 100, 40, 0xffc870, 0]);
+    else if (k === 'c30_restaurant') out.push([px - 30, top + 54, 22, 0xffc060, 0], [px + 31, top + 54, 22, 0xffc060, 0], [px, top + 78, 22, 0xffc060, 0]);
+    else if (k === 'c30_cathedral') out.push([px, top + 112, 36, 0xffc870, 0], [px, top + 64, 18, 0xc8a0ff, 0]);
     else if (k === 'c30_office') out.push([px + 20, top + 40, 26, 0xffd890, 0]);
     else if (k === 'c30_telex') out.push([px, top + 10, 16, 0x8aff9a, 0]);
     else if (k === 'c30_firehouse') out.push([px, top + 70, 40, 0xffc070, 0], [px, top + 20, 16, 0xff4a3a, 0]);
-    else if (k === 'c30_bankfront') out.push([px, top + 26, 44, 0xff4040, 0], [px, top + 70, 30, 0xfff0c0, 0]);
+    else if (k === 'c30_bankfront') out.push([px, top + 31, 34, 0xff4040, 0], [px, top + 80, 24, 0xffd890, 0]);
     else if (k === 'c30_news' || k === 'c30_cart') out.push([px, top + 12, 24, 0xffd890, 0]);
     else if (k === 'c30_subway') out.push([px, top + 10, 24, 0x9aff9a, 0]);
     else if (k === 'c30_memorial') out.push([px - 24, y * T + 6, 18, 0xffb050, 1], [px + 24, y * T + 6, 18, 0xffb050, 1]);
   }
-  for (const [kind, x, y, ww, hh] of c.walls || []) {
-    if (ww < 2) continue;   // the thin edge walls stay dark
-    const key = wallTexture(S, kind, ww, hh, (x * 7 + y * 3) % 6), h = S.textures.get(key).getSourceImage().height;
+  for (const [kind, x, y, ww, hh] of wallsOf(c)) {
+    const key = wallTexture(S, kind, ww, hh, seedOf(x, y), y), h = S.textures.get(key).getSourceImage().height;
     for (const [wx, wy] of WIN[key] || []) out.push([x * T + wx, (y + hh) * T - h + wy, 8, 0xffc870, 0]);
   }
   for (const [x, y] of bulbs(id)) out.push([x, y, 11, 0xffd070, 0]);
@@ -277,11 +322,11 @@ function lightsFor(S, id, c) {
 
 // a screen-sized colour grade: warm or cold light from above, deeper colour below, dark edges
 const GRADE = {
-  summit: ['#ffb070', 0.14, '#1a2a5a', 0.3, 0.42],
-  berlin: ['#6a8ac0', 0.12, '#0a0a24', 0.4, 0.56],
-  moscow: ['#d8e0e8', 0.14, '#2a3a3a', 0.2, 0.36],
-  guatemala: ['#ffcf8a', 0.18, '#5a2a2a', 0.16, 0.36],
-  newyork: ['#ff9a5a', 0.2, '#1a1a3a', 0.3, 0.46],
+  summit: ['#ffb070', 0.1, '#1a2a5a', 0.14, 0.3],
+  berlin: ['#6a8ac0', 0.1, '#0a0a24', 0.16, 0.36],
+  moscow: ['#d8e0e8', 0.1, '#2a3a3a', 0.12, 0.28],
+  guatemala: ['#ffcf8a', 0.14, '#5a2a2a', 0.1, 0.28],
+  newyork: ['#ff9a5a', 0.14, '#1a1a3a', 0.14, 0.32],
 };
 function fgTexture(S, id, c) {
   const key = 'c30_fg_' + id;
@@ -462,8 +507,8 @@ function paintGround(S, id, c) {
     const mask = new Uint8Array(w * h);
     const mark = (x, y) => { x = Math.round(x); y = Math.round(y); if (x >= 0 && y >= 0 && x < w && y < h) mask[y * w + x] = 1; };
     // walls and buildings: their footprint swept along the sun
-    for (const [kind, x, y, ww, hh] of c.walls || []) {
-      const rise = WALLS[kind][0], x0 = x * T, y0 = y * T, x1 = (x + ww) * T, y1 = (y + hh) * T;
+    for (const [kind, x, y, ww, hh] of wallsOf(c)) {
+      const rise = RISE[kind], x0 = x * T, y0 = y * T, x1 = (x + ww) * T, y1 = (y + hh) * T;
       for (let t = 0; t <= rise; t++) {
         const ox = t * SUN_X, oy = t * SUN_Y;
         for (let yy = y0; yy < y1; yy++) { mark(x0 + ox, yy + oy); mark(x1 - 1 + ox, yy + oy); }
@@ -487,14 +532,15 @@ function paintGround(S, id, c) {
     }
     // wires and bunting overhead throw thin shadows too
     for (const wv of FG[id] ? FG[id].wires : []) wire(wv, (px, py, hgt) => { mark(px + hgt * SUN_X, py + hgt + hgt * SUN_Y); }, true);
+    for (const q of POSTS[id] || []) for (let t = 0; t < q.h; t++) { mark(q.x + t * SUN_X, q.y - 2 + t * SUN_Y); mark(q.x + 1 + t * SUN_X, q.y - 2 + t * SUN_Y); }
     // the canopy at the edges: soft blobs of shade
     for (const l of leafClusters(id)) {
       const cx = l.x + l.h * SUN_X, cy = l.y + l.h * SUN_Y + 6, rr = l.rr * 0.9;
       for (let yy = -rr; yy <= rr; yy++) for (let xx = -rr; xx <= rr; xx++) if ((xx * xx + yy * yy * 1.6) <= rr * rr) mark(cx + xx, cy + yy);
     }
     // fill the wall sweeps solid: for each wall, every pixel inside the swept box
-    for (const [kind, x, y, ww, hh] of c.walls || []) {
-      const rise = WALLS[kind][0], x0 = x * T, y0 = y * T, x1 = (x + ww) * T, y1 = (y + hh) * T;
+    for (const [kind, x, y, ww, hh] of wallsOf(c)) {
+      const rise = RISE[kind], x0 = x * T, y0 = y * T, x1 = (x + ww) * T, y1 = (y + hh) * T;
       for (let yy = y0; yy < y1 + rise * SUN_Y; yy++) {
         const tLo = Math.max(0, (yy - (y1 - 1)) / SUN_Y), tHi = Math.min(rise, (yy - y0) / SUN_Y);
         if (tLo > tHi) continue;
@@ -515,166 +561,13 @@ function paintGround(S, id, c) {
     ctx.putImageData(img, 0, 0);
 
     // ---- contact shadows: dark at the very foot of every wall and prop
-    for (const [, x, y, ww, hh] of c.walls || []) { A('#1a1030', 0.4, x * T, (y + hh) * T, ww * T, 1); A('#1a1030', 0.2, x * T, (y + hh) * T + 1, ww * T, 2); }
+    for (const [, x, y, ww, hh] of wallsOf(c)) { A('#1a1030', 0.4, x * T, (y + hh) * T, ww * T, 1); A('#1a1030', 0.2, x * T, (y + hh) * T + 1, ww * T, 2); }
     for (const [k, x, y, o] of c.decor || []) {
       if (o && (o.flat || o.if)) continue;
       const iw = S.textures.get(k).getSourceImage().width;
       E('#1a1030', x * T + 8 + 2, y * T + 15, iw * 0.4, 2.5, 0.35);
     }
   }, true);
-  return key;
-}
-
-// ---------------------------------------------------------------- walls
-
-// kind: [height of the front face, face colour, top colour]
-const WALLS = {
-  railing: [10, '#8a8478', '#c8c0b0'],
-  berlinwall: [24, '#d8d4c8', '#b8b4aa'],
-  flats: [30, '#9a9890', '#6a6a6a'],
-  westhouse: [28, '#d8c49a', '#7a4a3a'],
-  ochre: [26, '#e0b04a', '#4a7a5a'],
-  govt: [28, '#e8e4dc', '#8a8a86'],
-  colonial: [20, '#5a8ac0', '#b8503a'],
-  brick: [40, '#9a4a36', '#4a4246'],
-  glass: [46, '#3a6a8a', '#5a6a76'],
-};
-const PASTEL = ['#5a8ac0', '#e8c060', '#d88aa0', '#7ab0a0', '#e89a5a', '#f0e8d0'];
-const TAG = ['#e83a5a', '#f2b134', '#3ac0e0', '#7ae05a', '#b05ae0', '#ffffff', '#ff7a3a'];
-
-function wallTexture(S, kind, ww, hh, seed) {
-  let [rise, face, top] = WALLS[kind];
-  if (kind === 'colonial') face = PASTEL[seed % PASTEL.length];
-  if (kind === 'westhouse') face = ['#d8c49a', '#c8a888', '#e0d4b0', '#b8b098'][seed % 4];
-  const key = `c30_w_${kind}_${ww}x${hh}_${seed}`;
-  if (S.textures.exists(key)) return key;
-  const w = ww * T, d = hh * T;
-  const n = (i, j = 0) => hash(i + seed * 13, j, 4);
-  const lit = (x, y) => { if (y < d + 14) (WIN[key] = WIN[key] || []).push([x, y]); };   // lower windows are often hidden by the wall in front
-  tex(S, key, w, d + rise, p => {
-    const { R, A, E } = p;
-    // the top face
-    R(top, 0, 0, w, d); R(sh(top, 0.9), 0, 0, w, 1); R(sh(top, 0.6), 0, 0, 1, d); R(sh(top, -0.9), w - 2, 0, 2, d);
-    for (let i = 0; i < w * d / 14; i++) R(sh(top, n(i) - 0.5), n(i, 1) * (w - 2), n(i, 2) * (d - 2), 2, 1);
-    // the front face, darker to the right and at the foot
-    R(face, 0, d, w, rise); A('#1a1030', 0.35, 0, d, w, 2); A('#1a1030', 0.3, 0, d + rise - 3, w, 3);
-    A('#1a1030', 0.2, w - Math.min(10, w >> 2), d, Math.min(10, w >> 2), rise); R(sh(face, 0.8), 0, d, 1, rise);
-    const windows = (y, step, wh, ww2, chance, glass = '#2a3a5a', frame = '#f4ecd8', x0 = 5) => {
-      for (let x = x0; x + ww2 <= w - 3; x += step) {
-        const on = n(x, y + 7) < chance;
-        R(sh(face, -1.3), x - 1, y - 1, ww2 + 2, wh + 2); R(on ? '#ffd98a' : glass, x, y, ww2, wh);
-        if (on) { lit(x + ww2 / 2, y + wh / 2); R('#fff4c8', x, y, ww2, 1); } else A('#ffffff', 0.25, x, y, 1, wh);
-        if (ww2 > 4) R(frame, x + (ww2 >> 1), y, 1, wh);
-        R(sh(face, 0.9), x - 1, y + wh + 1, ww2 + 2, 1);
-      }
-    };
-    if (kind === 'railing') {
-      // a stone base with an iron railing and gilt tips
-      R(sh(top, -0.3), 0, d - 3, w, 3);
-      for (let x = 1; x < w; x += 3) { R('#1e1a24', x, d - 8, 1, 8); R('#d8b048', x, d - 9, 1, 1); }
-      R('#1e1a24', 0, d - 7, w, 1); R('#1e1a24', 0, d - 3, w, 1);
-      for (let y = d + 2; y < d + rise; y += 4) R(sh(face, -0.5), 0, y, w, 1);
-      return;
-    }
-    if (kind === 'berlinwall') {
-      // L-shaped concrete slabs with a round pipe along the top. The West side faces us,
-      // covered in paint. The East side was kept bare.
-      R('#c8c4ba', 0, 0, w, d); R('#e8e4da', 0, d - 6, w, 4); R('#f4f0e6', 0, d - 6, w, 1); R('#8a867c', 0, d - 2, w, 2);   // the pipe
-      for (let x = 0; x < w; x += 19) { R(sh(face, -0.6), x, d, 1, rise); R(sh(face, 0.5), x + 1, d, 1, rise); }           // slab joints
-      for (let i = 0; i < w * rise / 9; i++) {   // drips of spray paint and shapes, not words
-        const x = n(i, 30) * w, y = d + 3 + n(i, 31) * (rise - 6), col = TAG[(i + seed) % TAG.length];
-        if (n(i, 32) < 0.5) E(col, x, y, 2 + n(i, 33) * 5, 1.5 + n(i, 34) * 3, 0.85);
-        else { R(col, x, y, 1 + (n(i, 35) * 7 | 0), 1); if (n(i, 36) < 0.3) R(col, x + 1, y + 1, 1, 3); }
-      }
-      for (let x = 6; x < w - 10; x += 23 + (n(x, 40) * 10 | 0)) {   // big bubble shapes and a heart now and then
-        const col = TAG[(x + seed) % TAG.length];
-        E(sh(col, -0.8), x + 5, d + rise / 2 + 1, 6, 5); E(col, x + 4, d + rise / 2, 6, 5); E(sh(col, 0.9), x + 2, d + rise / 2 - 2, 2, 1.5);
-        if (n(x, 41) < 0.3) { E('#e83a5a', x + 14, d + 8, 2, 2); E('#e83a5a', x + 17, d + 8, 2, 2); R('#e83a5a', x + 13, d + 9, 6, 2); R('#e83a5a', x + 15, d + 11, 2, 2); }
-      }
-      A('#1a1030', 0.35, 0, d + rise - 4, w, 4);
-      return;
-    }
-    if (kind === 'flats') {
-      // East Berlin panel blocks: grey concrete in a grid, small windows, a flat roof with vents
-      for (let x = 6; x < w - 6; x += 22) { R(sh(top, -0.7), x, 4, 6, 5); R(sh(top, 0.6), x, 4, 6, 1); }
-      for (let y = d + 1; y < d + rise; y += 9) R(sh(face, -0.5), 0, y, w, 1);
-      for (let x = 0; x < w; x += 12) R(sh(face, -0.4), x, d, 1, rise);
-      windows(d + 3, 12, 5, 6, 0.45, '#2a3048', '#c8c4bc', 4); windows(d + 12, 12, 5, 6, 0.4, '#2a3048', '#c8c4bc', 4); windows(d + 21, 12, 5, 6, 0.3, '#2a3048', '#c8c4bc', 4);
-      for (let x = 10; x < w - 6; x += 24) { R('#5a5a58', x - 2, d + 9, 10, 1); R('#5a5a58', x - 2, d + 18, 10, 1); }   // balconies
-      return;
-    }
-    if (kind === 'westhouse') {
-      // old Berlin houses: a pitched roof, a cornice, tall windows and a shop at street level
-      for (let y = 1; y < d - 1; y += 3) R(sh(top, y % 6 ? 0.2 : -0.3), 0, y, w, 2);
-      R(sh(top, -1.2), 0, d - 2, w, 2);
-      R(sh(face, 1), 0, d + 1, w, 2); R(sh(face, -0.8), 0, d + 3, w, 1);   // the cornice
-      windows(d + 6, 11, 8, 5, 0.6, '#2a2a40', '#f4ecd8', 4);
-      R(sh(face, -0.6), 0, d + 16, w, 1);
-      for (let x = 4; x + 14 < w; x += 26) {   // shop windows with striped awnings
-        R('#ffd98a', x, d + rise - 9, 12, 8); lit(x + 6, d + rise - 5); R('#3a2a1a', x + 6, d + rise - 9, 1, 8);
-        for (let k = 0; k < 14; k++) R(k % 4 < 2 ? '#c43a3a' : '#f4ecd8', x - 1 + k, d + rise - 12, 1, 3);
-      }
-      return;
-    }
-    if (kind === 'ochre') {
-      // Moscow classical: yellow walls, white columns and cornices, a green tin roof
-      for (let x = 0; x < w; x += 4) R(sh(top, x % 8 ? 0.2 : -0.4), x, 0, 1, d);
-      R('#f4ecdc', 0, d, w, 3); R(sh(face, -0.7), 0, d + 3, w, 1);
-      for (let x = 3; x < w - 2; x += 14) { R('#f4ecdc', x, d + 4, 3, rise - 6); R('#c8c0b0', x + 2, d + 4, 1, rise - 6); }   // pilasters
-      windows(d + 7, 14, 8, 5, 0.25, '#3a4048', '#f4ecdc', 9);
-      R('#f4ecdc', 0, d + rise - 5, w, 2);
-      return;
-    }
-    if (kind === 'govt') {
-      // a big white government building: a parapet, rows of windows, a columned porch
-      R(sh(top, -1), 3, 3, w - 6, 1); R(sh(top, -1), 3, 3, 1, d - 6); R(sh(top, 0.8), 3, d - 3, w - 6, 1);
-      for (let y = d + 6; y < d + rise; y += 7) R(sh(face, -0.3), 0, y, w, 1);
-      windows(d + 3, 9, 5, 5, 0.25, '#4a5868', '#ffffff', 4); windows(d + 11, 9, 5, 5, 0.2, '#4a5868', '#ffffff', 4);
-      const cx = w >> 1;
-      R(sh(face, 0.6), cx - 30, d + 17, 60, 2);
-      for (let x = cx - 28; x <= cx + 26; x += 9) { R('#ffffff', x, d + 19, 3, rise - 21); R('#c8c4bc', x + 2, d + 19, 1, rise - 21); }
-      R('#2a2a34', cx - 4, d + rise - 9, 9, 9);
-      return;
-    }
-    if (kind === 'colonial') {
-      // Spanish colonial: a red tile roof, a painted arcade, iron grilles on the windows
-      for (let y = 1; y < d - 1; y += 3) for (let x = (y % 6 ? 0 : 2); x < w; x += 4) { R(sh(top, 0.4), x, y, 3, 2); R(sh(top, -0.9), x, y + 2, 4, 1); R(sh(top, 1.1), x, y, 1, 1); }
-      R(sh(top, -1.2), 0, d - 2, w, 2);
-      for (let x = 2; x + 10 < w; x += 13) {   // arches, shaded inside
-        R(sh(face, -1.6), x, d + 6, 10, rise - 6); E(sh(face, -1.6), x + 5, d + 6, 5, 4);
-        R(sh(face, 0.8), x - 1, d + 6, 1, rise - 6);
-        if (n(x, 3) < 0.45) { R('#ffd98a', x + 3, d + 9, 4, 4); lit(x + 5, d + 11); }
-        R('#2a1a1a', x + 3, d + 13, 4, 1);
-      }
-      R(sh(face, 1), 0, d + 2, w, 2);
-      return;
-    }
-    if (kind === 'brick') {
-      // New York brick: courses of brick, rows of windows, a black fire escape
-      for (let y = d + 1; y < d + rise; y += 2) for (let x = (y % 4 ? 0 : 3); x < w; x += 6) R(sh(face, n(x, y) * 0.5 - 0.35), x, y, 5, 1);
-      if (w >= 48) {   // a water tower on the roof
-        const tx = 10 + (seed % 3) * 8;
-        R('#3a2a20', tx, 2, 1, 10); R('#3a2a20', tx + 9, 2, 1, 10);
-        R('#7a5a3a', tx - 1, -1 + 2, 12, 8); R('#9a7a4a', tx - 1, 1, 12, 1); for (let k = 0; k < 12; k += 3) R('#5a3a2a', tx - 1 + k, 2, 1, 7);
-      }
-      windows(d + 3, 10, 6, 5, 0.45, '#2a2a3e', '#d8d0c0', 4); windows(d + 13, 10, 6, 5, 0.4, '#2a2a3e', '#d8d0c0', 4); windows(d + 23, 10, 6, 5, 0.35, '#2a2a3e', '#d8d0c0', 4);
-      for (let x = 2; x + 18 < w; x += 30) {   // fire escape landings and the zigzag stair
-        for (const y of [d + 10, d + 20, d + 30]) { R('#16141c', x, y, 18, 1); for (let k = 0; k < 18; k += 2) R('#16141c', x + k, y - 3, 1, 3); R('#16141c', x, y - 3, 18, 1); }
-        for (let k = 0; k < 9; k++) R('#16141c', x + 4 + k, d + 11 + k, 1, 1);
-      }
-      R('#2a2a34', (w >> 1) - 4, d + rise - 9, 8, 9); R('#e8d8b0', (w >> 1) - 5, d + rise - 10, 10, 1);
-      return;
-    }
-    if (kind === 'glass') {
-      // a glass tower: the sky reflected, darker at the foot, steel mullions
-      for (let y = 0; y < rise; y++) R(sh('#8ab0d0', -y / rise * 1.4), 0, d + y, w, 1);
-      for (let x = 0; x < w; x += 6) R('#2a3440', x, d, 1, rise);
-      for (let y = d + 4; y < d + rise; y += 5) R('#2a3440', 0, y, w, 1);
-      for (let i = 0; i < w * rise / 150; i++) { const x = ((n(i, 21) * w / 6) | 0) * 6 + 1, y = d + 5 + ((n(i, 22) * (rise - 6) / 5) | 0) * 5; R('#ffd98a', x, y, 5, 4); lit(x + 2, y + 2); }
-      A('#ffffff', 0.3, 2, d + 2, 3, rise - 4); A('#ffb070', 0.2, 0, d, w, 4);
-      return;
-    }
-  });
   return key;
 }
 
@@ -692,18 +585,20 @@ const FLAGS = [
 
 function smallArt(S) {
   const t = (k, w, h, f, n) => tex(S, k, w, h, f, n);
-  FLAGS.forEach((f, i) => t('c30_fl_' + i, 22, 48, ({ R }) => {
-    for (let x = 3; x < 21; x++) {
-      const y0 = 3 + Math.round(Math.sin(x / 2.6) * 1.2);
-      for (let y = 0; y < 12; y++) {
+  FLAGS.forEach((f, i) => { for (let k = 0; k < 4; k++) t(`c30_fl_${i}_${k}`, 28, 22, ({ R }) => {
+    for (let x = 0; x < 25; x++) {
+      const ph = x / 3.6 - k * Math.PI / 2, lift = x / 25, y0 = 2 + Math.round(Math.sin(ph) * 1.8 * lift + lift * 1.5), slope = Math.cos(ph);
+      for (let y = 0; y < 15; y++) {
         let col;
-        if (f[0] === 'v') col = f[1 + Math.min(2, ((x - 3) / 6) | 0)];
-        else if (f[0] === 'h') col = f[1 + Math.min(2, (y / 4) | 0)];
-        else col = Math.hypot(x - 12, y - 6) < 3.6 ? f[2] : f[1];
-        R(y === 0 ? sh(col, 0.5) : x % 5 === 0 ? sh(col, -0.3) : col, x, y0 + y, 1, 1);
+        if (f[0] === 'v') col = f[1 + Math.min(2, (x / 8.4) | 0)];
+        else if (f[0] === 'h') col = f[1 + Math.min(2, (y / 5) | 0)];
+        else col = Math.hypot(x - 12, y - 7) < 4.4 ? f[2] : f[1];
+        const shade = slope > 0.5 ? 0.35 : slope < -0.5 ? -0.75 : -0.1;   // lit on the rise of each fold, shaded in its hollow
+        R(sh(col, shade + (y === 0 ? 0.4 : 0) - (y === 14 ? 0.5 : 0)), x, y0 + y, 1, 1);
       }
     }
-  }));
+    R('#d8dce4', 0, 2, 1, 2); R('#d8dce4', 0, 14, 1, 2);   // the rope rings
+  }); });
   t('c30_perchshadow', 14, 4, ({ E }) => E('#1a1030', 7, 2, 6, 1.6, 0.4), true);
 }
 
@@ -714,11 +609,14 @@ export function build(S, id, c) {
   const tween = cfg => { const t = S.tweens.add(cfg); keep.push({ destroy: () => t.remove() }); return t; };
   const later = (ms, fn) => { const e = S.time.addEvent({ delay: ms, loop: true, callback: fn }); keep.push({ destroy: () => e.remove() }); };
   const flat = (img, z) => { img.zy = z; S.layer.add(img); return img; };
-  flat(S.add.image(0, 0, paintGround(S, id, c)).setOrigin(0), -5e8);
+  const dim = img => img.setTint(NIGHT[id]);
+  dim(flat(S.add.image(0, 0, paintGround(S, id, c)).setOrigin(0), -5e8));
 
-  (c.walls || []).forEach(([kind, x, y, ww, hh]) => {
-    S.layer.add(S.add.image(x * T, (y + hh) * T, wallTexture(S, kind, ww, hh, (x * 7 + y * 3) % 6)).setOrigin(0, 1));
+  wallsOf(c).forEach(([kind, x, y, ww, hh]) => {
+    S.layer.add(dim(S.add.image(x * T, (y + hh) * T, wallTexture(S, kind, ww, hh, seedOf(x, y), y)).setOrigin(0, 1)));
   });
+
+  for (const q of POSTS[id] || []) { const im = S.add.image(q.x, q.y + 2, postTexture(S, q.kind, q.h)).setOrigin(0.5, 1); im.zy = q.y; S.layer.add(im); dim(im); }
 
   const walker = (px, py, key, horiz, to) => {   // a person walking back and forth, with walk frames and a shadow
     const img = S.add.image(px, py - 2, key).setOrigin(0.5, 1);
@@ -750,9 +648,11 @@ export function build(S, id, c) {
       p.zy = py + 4; S.layer.add(p);
       tween({ targets: p, x: px + 10, y: py - 40, alpha: { from: 0.55, to: 0 }, scale: { from: 0.4, to: 1.8 }, duration: 2600, delay: i * 860, repeat: -1 });
     } else if (kind === 'flag') {
-      const f = S.add.image(px - 1, py - 40, 'c30_fl_' + ((extra || 0) % FLAGS.length)).setOrigin(0.1, 0);
+      // flown from the top of its pole, high over people's heads, rippling in four frames
+      const n = (extra || 0) % FLAGS.length, f = S.add.image(px, py - 67, `c30_fl_${n}_0`).setOrigin(0, 0);
       f.zy = py + 1; S.layer.add(f);
-      tween({ targets: f, scaleX: 0.84, duration: 700 + x * 13, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+      let k = x % 4;
+      later(150, () => { k = (k + 1) % 4; f.setTexture(`c30_fl_${n}_${k}`); });
     } else if (kind === 'crowd') walker(px, py, extra[0], true, extra[1] * T + 8);
     else if (kind === 'crowdv') walker(px, py, extra[0], false, extra[1] * T + 16);
     else if (kind === 'car') {   // cars and taxis driving along a road
@@ -767,7 +667,7 @@ export function build(S, id, c) {
       tween({ targets: img, scaleY: 0.97, duration: 900 + hash(x, y, 5) * 600, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
       tween({ targets: img, duration: 2600 + hash(x, y, 6) * 2400, repeat: -1, onRepeat: () => img.setFlipX(!img.flipX) });
     } else if (kind === 'perch') {   // Berliners standing on top of the Wall, cheering
-      const top = py - WALLS.berlinwall[0] - 2;
+      const top = py - RISE.berlinwall - 2;
       const s = S.add.image(px + 2, top + 1, 'c30_perchshadow'); s.zy = py + 0.5; S.layer.add(s);
       const img = S.add.image(px, top, extra[0]).setOrigin(0.5, 1); img.zy = py + 0.6; S.layer.add(img);
       tween({ targets: img, y: top - 3, duration: 300 + hash(x, y, 7) * 200, yoyo: true, repeat: -1, repeatDelay: 600 + hash(x, y, 8) * 1600, ease: 'Quad.easeOut' });
@@ -790,15 +690,14 @@ export function build(S, id, c) {
     } else if (kind === 'leaves') for (let i = 0; i < 6; i++) {   // leaves drifting down
       const l = S.add.image(px + hash(i, 1) * 60 - 30, py - 50, 'c30_leaf'); l.zy = 1e6; S.layer.add(l);
       tween({ targets: l, x: l.x + 30 + hash(i, 3) * 20, y: py + 10 + hash(i, 2) * 30, angle: 300, alpha: { from: 1, to: 0 }, duration: 4200 + i * 150, delay: i * 640, repeat: -1 });
-    } else if (kind === 'fountain') for (let i = 0; i < 9; i++) {
-      const d = S.add.rectangle(px, py - 18, 1, 2, 0xe8f6ff); d.zy = py + 2; S.layer.add(d);
-      tween({ targets: d, x: px + (i - 4) * 4, duration: 700, delay: i * 80, repeat: -1 });
-      tween({ targets: d, y: py - 36, duration: 350, delay: i * 80, yoyo: true, repeat: -1, ease: 'Quad.easeOut' });
+    } else if (kind === 'fountain') {   // the water slips from bowl to bowl (four painted frames)
+      let k = 0;
+      later(130, () => { const d = S.c30.decor.find(q => q.key === 'c30_fountain'); k = (k + 1) % 4; if (d) d.img.setTexture('c30_fountain_' + k); });
     }
   }
 
   // what hangs overhead goes over everyone
-  flat(S.add.image(0, 0, fgTexture(S, id, c)).setOrigin(0), 1e7);
+  dim(flat(S.add.image(0, 0, fgTexture(S, id, c)).setOrigin(0), 1e7));
 
   // dusk falls first, then the lamps, floodlights, candles and windows cut through it
   const [dc, da] = DUSK[id];
@@ -818,4 +717,4 @@ export function build(S, id, c) {
 }
 
 // exported for the preview tool and tests
-export { GROUND, WALLS, FG, GRADE, LIGHT, DUSK, paintGround, wallTexture, smallArt, lightArt, fgTexture, lightsFor, gradeTexture };
+export { GROUND, FG, GRADE, LIGHT, DUSK, paintGround, wallTexture, smallArt, lightArt, fgTexture, lightsFor, gradeTexture };

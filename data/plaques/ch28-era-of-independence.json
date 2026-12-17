@@ -1,0 +1,52 @@
+{
+  "delhi": [
+    {"at": [13, 9], "name": "Parliament House", "text": ["India has stayed a democracy ever since independence. It is the largest working democracy in the world.", "The Congress Party led for most of those years. Rival parties still speak up here and run many of the states."]},
+    {"at": [31, 7], "name": "The Veteran's Bungalow", "text": ["Many who struggled for freedom hoped it would bring jobs and equal rights for everyone.", "There was not enough to go around. Old rivalries came back once the British had gone."]},
+    {"at": [28, 25], "name": "Cinema", "text": ["India has the largest film industry in the world.", "Many films and shows follow the growing middle class in cities like Delhi and Mumbai."]},
+    {"at": [15, 21], "name": "Tube Well", "text": ["The Green Revolution brought better seeds, fertilizer and irrigation. Harvests grew, above all in the Punjab.", "Farmers with money to invest gained the most. The gap between rich and poor villagers grew wider."]},
+    {"at": [9, 24], "name": "The Landlord's Fields", "text": ["Wealthy landlords backed the fight for freedom. Afterward they still held power over tenants and workers without land."]},
+    {"at": [37, 22], "name": "Polling Booth", "text": ["Free elections and an outspoken press set India apart from many other new nations.", "In 1977 voters sent Prime Minister Indira Gandhi out of office. Three years later she was back."]}
+  ],
+  "megacity": [
+    {"at": [26, 9], "name": "Grand Hotel", "text": ["Bright lights like these drew young people and poor villagers to the city. They came to look for the good life.", "There were few factories to hire them. Most found low pay, or no steady job at all."]},
+    {"at": [37, 9], "name": "High-Rise Flats", "text": ["The rich and the middle class live up here. The shacks begin just across the drain."]},
+    {"at": [38, 22], "name": "Neon Billboard", "text": ["Cars, televisions and computers were luxuries. Most people here could never buy one.", "Money spent on goods like these could not be spent on schools, farms or factories."]},
+    {"at": [30, 24], "name": "Ration Shop", "text": ["The state pays part of the price of bread and kerosene, so that poor families can afford them.", "Foreign lenders often asked governments to cut this help. When prices jumped, people rioted."]},
+    {"at": [8, 23], "name": "Shared Water Tap", "text": ["Most shanty towns began with no running water, power or sewers.", "Many governments gave up plans to clear them. They brought in pipes and wires instead."]},
+    {"at": [13, 8], "name": "Homemade Houses", "text": ["Newcomers built on any open ground they could find. Nobody had planned for so many people."]},
+    {"at": [19, 15], "name": "The Open Drain", "text": ["Dirty water spreads disease. Mothers in poor quarters worry every day about clean food and healthy children."]}
+  ],
+  "accra": [
+    {"at": [22, 12], "name": "Statue of Nkrumah", "text": ["Kwame Nkrumah led Ghana to independence in 1957. Giant statues of him soon rose in towns and villages.", "The grand shows helped to hide the trouble his plans were in."]},
+    {"at": [8, 9], "name": "Party Headquarters", "text": ["Nkrumah promised schools for all and new industry. Rival parties tried to block his plans.", "In the early 1960s he banned those parties and ruled through officials of his own."]},
+    {"at": [17, 9], "name": "The New Flag", "text": ["This land was called the Gold Coast under the British. Nkrumah chose the name Ghana.", "The name comes from an ancient African kingdom. That kingdom lay much farther to the north."]},
+    {"at": [36, 8], "name": "Cocoa Trees", "text": ["Cocoa is by far the biggest crop that Ghana sells abroad.", "Soon after independence the price fell. Tens of thousands of farmers were badly hurt."]},
+    {"at": [9, 20], "name": "Cocoa Buying Shed", "text": ["Many new nations lived by selling only two or three crops or minerals.", "A bad year on the world market could wipe out the money for roads, dams and factories."]},
+    {"at": [35, 19], "name": "The Jail", "text": ["Leaders of rival parties were locked up in the early 1960s.", "In 1966 the army took power while Nkrumah was abroad. He died in exile in 1972."]}
+  ],
+  "cairo": [
+    {"at": [12, 9], "name": "The Royal Palace", "text": ["In July 1952 army officers threw out King Farouk. Hardly any blood was shed.", "They believed that Egyptians would now rule Egypt for the first time in well over two thousand years."]},
+    {"at": [21, 9], "name": "The Mosque", "text": ["A schoolteacher named Hasan al-Banna founded the Muslim Brotherhood in 1928.", "It called for reform and a return to Islam. In 1954 the officers broke it up along with every political party."]},
+    {"at": [5, 22], "name": "Medical Clinic", "text": ["The Muslim Brotherhood built clinics, backed trade unions and taught women. It won many followers among the poor."]},
+    {"at": [19, 23], "name": "State Factory", "text": ["Nasser's government ran industry with plans like those of the Soviet Union.", "The state became the main employer in Egypt. Many of its projects ran short of money."]},
+    {"at": [32, 20], "name": "Bakery", "text": ["The government kept the price of wheat and cooking oil low.", "The help was popular, but it cost a great deal as the population grew."]},
+    {"at": [33, 12], "name": "The Nile", "text": ["The Aswan Dam was meant to be the heart of Nasser's plans. It opened up new farmland.", "It also held back the rich silt that once fed the fields of the delta. New harm followed the new land."]}
+  ],
+  "tehran": [
+    {"at": [16, 7], "name": "Bazaar Stalls", "text": ["The shah favored foreign investors and a few big businessmen. Small bazaar merchants felt pushed aside.", "The merchants had long been close to the religious leaders. Both turned against him."]},
+    {"at": [7, 17], "name": "The Teahouse", "text": ["The shah had a huge secret police force. People learned to be careful about what they said.", "Even the middle class, who gained from his reforms, grew tired of living without a voice."]},
+    {"at": [28, 9], "name": "The Mosque", "text": ["Local prayer leaders guided daily life for most Iranians. The shah ignored them, and they were angry.", "Many listened to the Ayatollah Khomeini, who was living in exile in Paris."]},
+    {"at": [21, 23], "name": "Army Truck", "text": ["The shah treated his officers well and forgot the common soldiers.", "When the crowds filled the streets in 1978, his armies refused to fire on them."]},
+    {"at": [38, 21], "name": "Oil Company Sign", "text": ["In 1953 the United States helped put the shah back in power. It wanted to keep control over Iran's oil.", "Later the price of oil fell. Many workers lost their jobs just before the revolution."]},
+    {"at": [30, 17], "name": "The Avenue", "text": ["Huge crowds marched here, and women played a vital part. The shah fled, and an Islamic republic began in 1979.", "The new rulers made women wear veils and shut many of them out of careers."]}
+  ],
+  "southafrica": [
+    {"at": [27, 8], "name": "Polling Station", "text": ["In 1994 all adults in South Africa could vote for the first time. People waited for hours in the heat.", "Nelson Mandela and the African National Congress won. He became the first black president."]},
+    {"at": [37, 8], "name": "The Mine", "text": ["Mines and factories needed cheap labor. The best paid jobs were kept for white workers.", "The country's mineral wealth also paid for the police and army that held apartheid up."]},
+    {"at": [33, 6], "name": "Mine Dump", "text": ["Many men had to leave wives and children in the poor homelands to find work."]},
+    {"at": [7, 20], "name": "Township Houses", "text": ["Under apartheid, the law decided where people could live by race.", "Schools, hospitals and parks were separate too. They were never equal."]},
+    {"at": [12, 20], "name": "Township Water Post", "text": ["The homelands were set aside for black South Africans. They held some of the poorest land in the country."]},
+    {"at": [28, 24], "name": "The Fence", "text": ["Nonwhite South Africans had to carry passes. A pass said where a person could live and work.", "Anyone caught without one could be sent to jail."]},
+    {"at": [33, 22], "name": "Night Fire", "text": ["The African National Congress was banned, and its leaders went to prison. Some people turned to armed struggle.", "A world boycott hurt the economy. Nelson Mandela walked free in 1990."]}
+  ]
+}

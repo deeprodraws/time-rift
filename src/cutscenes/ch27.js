@@ -3,7 +3,8 @@
 // opens, the same wall painted at dusk, and the rift closing over it.
 // Original art, painted in code. See src/core/anime.js for the kit.
 
-import { rect, poly, oval, blob, curve, stroke, onto, rnd, wash, cloud } from '../core/anime.js';
+import { rect, poly, oval, blob, curve, stroke, onto, rnd, wash } from '../core/anime.js';
+import { cloud, plume, thread, mist, fire } from './smoke.js';
 import { W, H, ease, zoomTo, riftTear, heroParty } from './kit.js';
 
 // ---------------------------------------------------------------- shared pieces
@@ -128,10 +129,7 @@ function radio(A) {
   const set = A.image(radioSet(A), 150, 92);
   let now = 0;
   A.live((c, f) => {
-    for (let i = 0; i < 3; i++) {          // steam off the coffee
-      const k = ((f + i * 7) % 20) / 20, x = 104 + i * 6 + Math.sin(f / 3 + i) * 4 * k;
-      c.globalAlpha = 0.5 * (1 - k); stroke(c, '#f4ece0', [[x, 210 - k * 40], [x + 3, 204 - k * 40]], 2); c.globalAlpha = 1;
-    }
+    for (const [x, i] of [[103, 0], [115, 3]]) thread(c, f, x, 213, { h: i ? 40 : 54, w: 3.4, wind: 8, sway: 5, seed: i, speed: 0.7, alpha: 0.75, light: [1, 0], cols: ['#8c7470', '#ccb8a8', '#fff4e4'] });      // steam off the coffee
     // the voice coming out of the speaker
     for (let i = 0; i < 4; i++) {
       const k = ((f + i * 4) % 16) / 16, R = 96 + k * 60;
@@ -163,12 +161,11 @@ function sierra(A) {
     const ridge = (pts, col, rim) => { poly(c, col, curve(pts).concat([[490, 200], [-10, 200]])); stroke(c, rim, curve(pts), 1); };
     ridge([[-10, 110], [60, 70], [120, 92], [190, 58], [260, 88], [330, 64], [400, 84], [490, 60]], '#1c3448', '#4c6c84');
     ridge([[-10, 128], [80, 96], [150, 118], [230, 90], [320, 116], [410, 94], [490, 110]], '#163024', '#3c6450');
-    c.globalAlpha = 0.14;
-    for (let i = 0; i < 26; i++) oval(c, '#9cb4c4', (i * 53) % W, 112 + (i * 7) % 18, 30 + (i * 13) % 30, 3 + (i % 3));
-    c.globalAlpha = 1;
+    mist(c, 0, { y: 120, h: 12, seed: 3, gap: 0.2, alpha: 0.5, cols: ['#2c4c58', '#54788a', '#8cb0bc'] });      // night mist in the valley
     ridge([[-10, 150], [70, 130], [160, 146], [250, 126], [350, 142], [430, 128], [490, 136]], '#0e2418', '#2c5038');
     for (let i = 0; i < 60; i++) { const x = r() * W, y = 132 + r() * 30; oval(c, i % 2 ? '#0a1c12' : '#143020', x, y, 6 + r() * 6, 4 + r() * 3); }
   }));
+  A.live((c, f) => mist(c, f, { y: 162, h: 13, speed: 0.2, seed: 7, gap: 0.3, alpha: 0.4, cols: ['#1c3c38', '#3c6460', '#70988c'] }));      // and creeping out of the trees
   // the clearing, the palms, a hammock and the rebels round the fire
   A.image(A.bake('c27_cs_sierra_camp', W, H, c => {
     poly(c, '#1a1c14', curve([[-10, 176], [100, 168], [240, 174], [380, 166], [490, 172]]).concat([[490, H], [-10, H]]));
@@ -210,18 +207,11 @@ function sierra(A) {
   let now = 0;
   A.live((c, f) => {
     // the fire itself, sparks and smoke
-    for (let i = 0; i < 6; i++) {
-      const h = 14 + ((f * 3 + i * 7) % 9) + (i % 2) * 6, x = 238 + i * 3.4;
-      poly(c, i % 2 ? '#ff7a2a' : '#ffb848', [[x - 4, 228], [x + Math.sin(f + i) * 2, 228 - h], [x + 4, 228]]);
-    }
-    poly(c, '#fff0a0', [[243, 228], [247, 214 - (f % 3) * 2], [251, 228]]);
+    plume(c, f, 247, 208, { h: 132, r0: 3.4, r1: 15, wind: 42, n: 18, life: 100, light: [-0.1, 1], cols: ['#121a1e', '#232c30', '#3e4444', '#6a6658'], glow: ['#6c2c18', '#d86424', '#ffb850'], heat: 0.8, reach: 0.35, fade: 0.4 });
+    fire(c, f, 246, 229, { w: 26, h: 27, seed: 2, sparks: 0, wind: 2 });
     for (let i = 0; i < 12; i++) {
       const k = ((f * 1.3 + i * 9) % 40) / 40, x = 246 + Math.sin(i * 2 + k * 6) * 10 * k, y = 214 - k * 90;
       if (k < 0.9) rect(c, i % 3 ? '#ffc060' : '#fff0c0', x, y, 1, 1);
-    }
-    for (let i = 0; i < 5; i++) {
-      const k = ((f * 0.6 + i * 8) % 40) / 40;
-      c.globalAlpha = 0.16 * (1 - k); oval(c, '#9c9ca8', 246 + k * 40 + Math.sin(k * 5 + i) * 6, 200 - k * 120, 6 + k * 18, 4 + k * 10); c.globalAlpha = 1;
     }
     // fireflies along the edge of the trees
     for (let i = 0; i < 14; i++) if ((f + i * 5) % 18 < 9) rect(c, '#d8f08a', (i * 61 + Math.sin(f / 6 + i) * 8) % W, 150 + (i * 13) % 30 + Math.sin(f / 4 + i) * 3, 1, 1);
