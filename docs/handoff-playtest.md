@@ -30,3 +30,13 @@ Done: all five chapter 24 shots (`march`, `blitz`, `tear`, `ruins`, `flags`). D 
 - Shared painters: `src/cutscenes/scenery.js`. Rules and examples: `docs/cutscene-style.md`. Every shot in the game ranked worst first: `docs/cutscene-ranking.md`.
 - Checked: each shot in pictures at several moments, and all five played in the real game with no errors. Not tried on a Chromebook.
 - Next: take one chapter from group 1 of the ranking. Chapter 30 belongs to D's chapter 30 cutscene chat, and chapter 23 `revolution` is half done on `merge-work-code1`.
+
+# Painted cutscenes, chapters 9, 10 and 11 (branch cutscenes-9-11, from scenery)
+
+DONE 2026-12-16, pushed, not merged. All 16 shots are painted and each chapter's intro and outro were played in the real game in headless Chrome with no errors. D has not approved them. Not tried on a Chromebook.
+
+- Shots: ch9 compass, steppe, genoa, walls, gama, home. ch10 quay, potosi, galleons, home. ch11 cotton, wittenberg, war, westphalia, reason, home.
+- Files: new `src/cutscenes/ch9.js`, `ch9sea.js` (ships, towns, the close-up `bust`, `dropIn` heroes), `ch10.js`, `ch11.js`. Shared file: `src/cutscenes/index.js` (imports and entries for ch9, ch10, ch11). Data: the three chapter files got `anim` on each shot and lost the flat shots' `cam` moves. Dialogue unchanged.
+- Facts from Stearns ch9 to 11: compass, decline of the land routes, Genoa, 1453, Vasco da Gama, Potosi and the mita, silver to China, Indian cotton, Luther 1517, the war and 1648, Newton, Diderot, coffeehouses.
+- NOT from the book (general knowledge): the needle floating in a bowl, how the ships look, the Genoa lighthouse, the Constantinople walls, great church and cannon, red crosses on the sails, the flat mountain at the Cape, the Lisbon castle and flag, llamas and silver bars, blue and white jars, the buildings in India, Wittenberg and the West, soldiers' kit, the hall, the prism. All faces are invented.
+- Merge after `smoke` and `scenery`.
