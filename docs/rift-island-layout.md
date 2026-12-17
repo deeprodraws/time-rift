@@ -114,7 +114,9 @@ is now cut from it. This replaces F.
   picture has less speckle and 72 colours. Keep new hub art this plain.
 
 ### D's second notes
-- Gates are the old colored portals again (`portalFrames` in `islandart.js`), bigger, with a chapter plate on top.
+- Gates are the colored portals again, the size of the chapter portals and turned to face the middle of the court.
+  `src/core/unitgate.js` draws them. Gold trim, a jeweled shield, jewels in the arch and gold banded feet mark
+  them as unit portals. Their feet are solid (`riftart.js`), not part of the walk mask.
 - On this island you slide along edges instead of stopping (`slip` in `HubScene.js`).
 - The notice board stands further back so you read it from the front. The bridge and the pagoda's garden are one
   open space. The way to the arena is about three times wider, so three trees and a hedge are gone.

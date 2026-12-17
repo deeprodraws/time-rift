@@ -6,7 +6,7 @@
 // assets/rift/rift.json says where each piece goes. Change the script, not the files.
 
 import { txt } from './ui.js';
-import { portalFrames, portalBox } from './islandart.js';
+import { GATE, gateTurn, unitGate } from './unitgate.js';
 
 const T = 'rift_parts';
 
@@ -38,15 +38,20 @@ export function stageRift(scene, map, { ground, stand, top, fx }) {
   const ripple = put('ripple', ground), fall = put('fall0', ground);
   for (const name of Object.keys(map.parts)) if (map.parts[name].foot) put(name, stand);
   const rings = put('orrery', top), ringY = rings.y;
-  // The gates are the same painted portals as on the unit islands, only bigger,
-  // each in its own colour, with its chapters on a plate at the top.
+  // The gates stand round the court and face its middle, with their chapters on
+  // a plate on top. Their two feet are solid, the mouth is where you step in.
   for (const pt of scene.portals) {
-    const p = pt.p, b = portalBox(p), key = `hub_portal_${pt.id}`;
-    portalFrames(scene, key, p);
-    pt.img = scene.add.image(pt.cx + 1, pt.base + 2, key + '_0').setOrigin(0.5, 1);   // IslandScene.spin turns it
+    const p = pt.p, key = `hub_portal_${pt.id}`, turn = gateTurn(pt.cx, pt.base, map.court);
+    unitGate(scene, key, p, turn);
+    pt.img = scene.add.image(pt.cx, pt.base, key + '_0').setDisplayOrigin(GATE.mid, GATE.foot);   // IslandScene.spin turns it
     stand.add(pt.img);
-    const plate = scene.add.rectangle(pt.cx, b.base - b.h - 1, 33, 12, 0x1b1226).setStrokeStyle(1, p.locked ? 0x6a6478 : 0xe8b84a);
-    const no = txt(scene, pt.cx, b.base - b.h - 1, `${p.gate.from}\u2013${p.gate.to}`, { size: 13, color: p.locked ? '#9a98a4' : '#ffe9b0', ox: 0.5, oy: 0.5 });
+    for (const s of [-1, 1]) {
+      const x = s * 19 * turn.wide;
+      scene.blocks.push([pt.cx + x - 4, pt.base + x * turn.slope - 5, 8, 6]);
+    }
+    const y = pt.base - GATE.top - 6;
+    const plate = scene.add.rectangle(pt.cx, y, 29, 10, 0x1b1226).setStrokeStyle(1, p.locked ? 0x6a6478 : 0xe8b84a);
+    const no = txt(scene, pt.cx, y, `${p.gate.from}\u2013${p.gate.to}`, { size: 11, color: p.locked ? '#9a98a4' : '#ffe9b0', ox: 0.5, oy: 0.5 });
     fx.add([plate, no]);
   }
   return time => {

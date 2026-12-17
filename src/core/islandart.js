@@ -523,17 +523,6 @@ function bakeLight(scene, T, W, H, lights, o = {}) {
   tl.refresh(); tb.refresh();
 }
 
-// The four turning pictures of one portal, for a map that places them itself.
-export function portalFrames(scene, key, p) {
-  const b = portalBox(p);
-  for (let f = 0; f < 4; f++) {
-    if (scene.textures.exists(`${key}_${f}`)) scene.textures.remove(`${key}_${f}`);
-    const tex = scene.textures.createCanvas(`${key}_${f}`, b.w + 6, b.h + 6);
-    kit(tex.getContext()).portal(2, 4, p, f);
-    tex.refresh();
-  }
-}
-
 // The cat on Rift Island (people.js has no animals).
 export function makeHubCritters(scene) {
   if (scene.textures.exists('hub_cat')) return;

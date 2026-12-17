@@ -26,8 +26,8 @@ full = Image.open(os.path.join(ROOT, 'docs', 'rift-island', 'reference.webp')).c
 half = full.resize((W, H), Image.BOX)
 img = np.asarray(half).astype(np.int16).copy()
 
-# ---------- the ten gates, clockwise from the left: middle x and foot. The game paints them (islandart.js) ----------
-GATES = [(268, 222), (326, 176), (418, 161), (508, 176), (567, 222), (565, 282), (492, 318), (418, 335), (344, 318), (271, 282)]
+# ---------- the ten gates, clockwise from the left: middle x and foot. The game paints them (unitgate.js) ----------
+GATES = [(268, 214), (326, 176), (418, 161), (508, 176), (567, 214), (565, 290), (492, 318), (418, 335), (344, 318), (271, 290)]
 
 # ---------- paving: drawn here, and all of it can be walked on ----------
 CX, CY, RX, RY, STEPS = 418, 246, 160, 84, 4     # the round court, with steps down all the way round
@@ -54,7 +54,6 @@ NOWALK = [[(264, 339), (282, 339), (282, 348), (264, 348)], [(554, 340), (573, 3
           [(160, 338), (226, 346), (228, 357), (160, 350)], [(204, 297), (210, 297), (210, 301), (204, 301)],           # notice board, lamp
           [(617, 148), (630, 148), (630, 158), (617, 158)], [(667, 148), (681, 148), (681, 158), (667, 158)],
           [(480, 390), (490, 390), (490, 400), (480, 400)]]
-for cx, foot in GATES: NOWALK += [[(cx + a, foot - 5), (cx + b, foot - 5), (cx + b, foot + 1), (cx + a, foot + 1)] for a, b in ((-27, -19), (19, 27))]
 
 # ---------- things you can walk behind: an outline and where its feet are ----------
 box = lambda x0, y0, x1, y1: [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
@@ -298,5 +297,5 @@ for name, (a, x, y) in sorted(parts.items(), key=lambda q: -q[1][0].shape[0]):
     X += w + 1; rowh = max(rowh, h)
 sheet.crop((0, 0, 512, Y + rowh)).save(os.path.join(OUT, 'parts.png'), optimize=True)
 gates = [{'cx': c, 'base': f} for c, f in GATES]
-json.dump({'w': W, 'h': H, 'gates': gates, 'parts': info}, open(os.path.join(OUT, 'rift.json'), 'w'), separators=(',', ':'))
+json.dump({'w': W, 'h': H, 'court': {'x': CX, 'y': CY, 'rx': RX}, 'gates': gates, 'parts': info}, open(os.path.join(OUT, 'rift.json'), 'w'), separators=(',', ':'))
 for f in sorted(os.listdir(OUT)): print(f, os.path.getsize(os.path.join(OUT, f)) // 1024, 'KB')

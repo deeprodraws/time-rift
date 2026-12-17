@@ -63,7 +63,7 @@ function hub(locked, map) {
   const portals = {};
   for (const g of GATES) {
     const at = map.gates[g.at], shut = locked.includes(g.unit);
-    portals[g.id] = portal(at.cx, at.base, shut ? null : g.color, 1.3, { unit: g.unit, locked: shut, gate: g });
+    portals[g.id] = portal(at.cx, at.base, shut ? null : g.color, 1, { unit: g.unit, locked: shut, gate: g });
   }
   const warm = 0xffb050, blue = 0x7a6aff;
   return {

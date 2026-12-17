@@ -41,10 +41,10 @@ await hub(); await ev(`s.px=420;s.py=400`); await key('ArrowDown', 9000); consol
 await hub({ from: 'tavern' }); console.log('back from the tavern at', await ev(`return [s.px,s.py]`)); await sleep(1500);
 await ev(`s.px=420;s.py=362`); await key('ArrowUp', 5000); await sleep(2500); console.log('south gate leads to', await where()); await shot('hub-unit1');
 await hub({ from: 'unit9b' }); await ev(`s.px=492;s.py=345`); await sleep(300); await key('ArrowUp', 900); await sleep(900); await shot('hub-list');
-await hub(); await ev(`s.px=648;s.py=158`); await key('ArrowUp', 900); await sleep(2500); console.log('arena door leads to', await where());
+await hub(); await ev(`s.px=648;s.py=175`); await key('ArrowUp', 4000); await sleep(4000); console.log('arena door leads to', await where());
 for (const [x, y, n] of [[740, 306, 'codex'], [152, 156, 'honors']]) { await hub(); await ev(`s.px=${x};s.py=${y}`); await sleep(400); await key(' '); await sleep(900); console.log(n, 'opened', await ev(`return !!s.overlay||s.busy()`), await where()); }
 // the whole island in one picture
 await hub(); await cmd('Emulation.setDeviceMetricsOverride', { width: 1672, height: 940, deviceScaleFactor: 1, mobile: false }); await sleep(600);
 await ev(`s.scale.resize(1672,940);s.cameras.main.setViewport(0,0,1672,940).setZoom(2).centerOn(418,235);s.moveCamera=()=>{[s.layer,s.top,s.night,s.fx].forEach(c=>c.setPosition(0,0))};s.hint.setAlpha(0);s.labels.forEach(l=>l.root.destroy());s.labels=[];s.children.list.filter(o=>o.depth>=100).forEach(o=>o.setAlpha(0));s.children.list.filter(o=>o.depth>=71).forEach(o=>o.setVisible(false))`);
-await sleep(1200); await shot('hub-whole');
+await sleep(3500); await shot("hub-whole");
 await done();

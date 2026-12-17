@@ -274,12 +274,13 @@ class IslandScene extends Phaser.Scene {
   }
 
   blockedAt(x, y) {
-    if (this.walkable) return !(x >= 0 && y >= 0 && x < this.mapW && y < this.mapH && this.walkable[Math.floor(y) * this.mapW + Math.floor(x)]);
+    const hit = () => this.blocks.some(([bx, by, bw, bh]) => x >= bx && x < bx + bw && y >= by && y < by + bh);
+    if (this.walkable) return !(x >= 0 && y >= 0 && x < this.mapW && y < this.mapH && this.walkable[Math.floor(y) * this.mapW + Math.floor(x)]) || hit();
     if (!onIsland(this.def, x, y, 6)) return true;
     const row = this.def.map[Math.floor(y / TILE)];
     const ch = row && row[Math.floor(x / TILE)];
     if (ch === undefined || this.tiles.blocked(ch)) return true;
-    return this.blocks.some(([bx, by, bw, bh]) => x >= bx && x < bx + bw && y >= by && y < by + bh);
+    return hit();
   }
 
   free(x, y) {
@@ -310,7 +311,7 @@ class IslandScene extends Phaser.Scene {
     [this.layer, this.top, this.night, this.fx].forEach(c => c.setPosition(x, y));
     const far = (o, f, pad) => o.setPosition(-Math.round((this.camX * f + pad) * this.Z), -Math.round((this.camY * f + pad) * this.Z));
     if (this.skyFar) { far(this.skyFar, 0.2, SKY_PAD); far(this.skyMid, 0.5, SKY_PAD); far(this.fogs, 0.8, 0); }
-    this.labels.forEach(({ pt, root }) => root.setPosition(Math.round(pt.cx * this.Z) + x, Math.round((pt.p.circle ? pt.base - 30 : pt.p.y + (pt.p.gate ? 7 : -3)) * this.Z) + y));
+    this.labels.forEach(({ pt, root }) => root.setPosition(Math.round(pt.cx * this.Z) + x, Math.round((pt.p.circle ? pt.base - 30 : pt.p.y - (pt.p.gate ? 7 : 3)) * this.Z) + y));
   }
 
   busy() { return this.dialog.active || this.dialog.justClosed || !!this.overlay || this.leaving; }
