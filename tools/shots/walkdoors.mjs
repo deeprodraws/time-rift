@@ -16,10 +16,11 @@ for (const area of Object.keys(signs)) {
     const [x, y] = [r.at[0] * 16 + 8, r.at[1] * 16];
     let got = '';
     for (let t = 0; t < 3 && got !== r.name; t++) {
-      await hush(); await ev(`s.px=${x};s.py=${y + 19};s.doorArmed=true`); await sleep(200);
+      await hush(); await ev(`s.px=${x};s.py=s.canStep(${x},${y + 19})?${y + 19}:${y + 15};s.doorArmed=true`); await sleep(200);
       const hint = await ev(`return s.hint.text`);
       if (!t && !hint.startsWith('Walk up')) bad.push(`${area}: no "go in" hint at ${r.name} (${hint})`);
-      await key('ArrowUp', 1600); await sleep(350);
+      // small steps, like 60 frames a second: in slow headless runs one step is up to 8 pixels and stops short of the door
+      await ev(`s.speedMul=0.25`); await key('ArrowUp', 2200); await ev(`s.speedMul=1`); await sleep(350);
       got = await ev(`return timeRift.scene.isActive('Interior')?timeRift.scene.getScene('Interior').room.name:''`);
     }
     if (got !== r.name) { bad.push(`${area}: CANNOT ENTER ${r.name} (${await ev(`return s.px+','+s.py+' busy '+s.busy()`)})`); continue; }
