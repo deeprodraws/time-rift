@@ -1,0 +1,47 @@
+<!doctype html>
+<!-- Dev page: opens the chapter 30 tank game on its own, with no story to play
+     through first. Win, lose or quit starts it again. Not part of the game. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Time Rift tank game (dev)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <style>html,body{margin:0;background:#0b0816;height:100%;display:flex;align-items:center;justify-content:center}canvas{image-rendering:pixelated}</style>
+</head>
+<body>
+  <div id="game"></div>
+  <script src="../../vendor/phaser.min.js"></script>
+  <script type="module">
+    import { W, H } from '../../src/config.js';
+    import { calcZoom, installScaling, fitCamera } from '../../src/core/pixel.js';
+    import { txt } from '../../src/core/ui.js';
+    import { paintArt } from '../../src/chapters/ch30/art.js';
+    import { playGame } from '../../src/chapters/ch30/games.js';
+
+    class Tank extends Phaser.Scene {
+      constructor() { super('TankDev'); }
+      create() {
+        fitCamera(this);
+        paintArt(this);
+        const root = this.add.container(0, 0);
+        root.add(this.add.rectangle(42, 26, 396, 218, 0x0e0b1e).setOrigin(0).setStrokeStyle(2, 0xd8b050));
+        root.add(this.add.image(42, 26, 'c30_bg_square').setOrigin(0));
+        root.add(txt(this, 240, 34, 'Hold the square', { title: true, color: '#ffd66b', ox: 0.5 }));
+        playGame(this, root, 'square', () => this.scene.restart());
+      }
+    }
+    const go = () => {
+      const z = calcZoom();
+      const game = new Phaser.Game({
+        type: Phaser.AUTO, parent: 'game', width: W * z, height: H * z,
+        backgroundColor: '#0b0816', pixelArt: true, scale: { mode: Phaser.Scale.NONE },
+        render: { antialias: false }, banner: false, scene: [Tank]
+      });
+      installScaling(game);
+      window.tankDev = game;
+    };
+    (document.fonts ? Promise.all([document.fonts.load('16px VT323'), document.fonts.load('8px "Press Start 2P"')]) : Promise.resolve()).then(go, go);
+  </script>
+</body>
+</html>
