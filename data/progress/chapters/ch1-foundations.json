@@ -1,0 +1,139 @@
+{
+ "chapter": "ch1-foundations",
+ "number": 1,
+ "collection": "Keeper of the First Fires",
+ "codex": [
+  {
+   "id": "c1-paleolithic-age",
+   "name": "Paleolithic Age",
+   "type": "concept",
+   "text": "The Paleolithic, or Old Stone Age, ended around 12,000 B.C.E. People used rough stone tools and lived by hunting and gathering.",
+   "why": "For most of human history, this was how people lived.",
+   "hint": "Visit the Rock Shelter",
+   "src": "p-50",
+   "find": [
+    {
+     "area": "shelter"
+    }
+   ]
+  },
+  {
+   "id": "c1-homo-sapiens-sapiens",
+   "name": "Homo sapiens sapiens",
+   "type": "concept",
+   "text": "Homo sapiens sapiens is the human species that came out of the end of the Paleolithic as the most successful one.",
+   "why": "All people living today belong to this species.",
+   "hint": "Visit the Rock Shelter",
+   "src": "p-50",
+   "find": [
+    {
+     "area": "shelter"
+    }
+   ]
+  },
+  {
+   "id": "c1-lascaux-paintings",
+   "name": "Lascaux cave paintings",
+   "type": "artifact",
+   "year": "15,000 to 10,000 B.C.E.",
+   "text": "Animals painted on the wall of a cave at Lascaux, France, show how large the hunt loomed for hunting and gathering people.",
+   "why": "The art is evidence of both their economy and their symbols.",
+   "hint": "Visit Lascaux Cave",
+   "src": "p-51",
+   "find": [
+    {
+     "area": "cave"
+    }
+   ]
+  },
+  {
+   "id": "c1-neolithic-revolution",
+   "name": "Neolithic Revolution",
+   "type": "event",
+   "year": "about 9000 B.C.E.",
+   "text": "Some groups, first around the Black Sea in the northern Middle East, began to replace hunting and gathering with regular planting of grain and other crops.",
+   "why": "Farming fed far more people and left a surplus for other work.",
+   "hint": "Visit the First Village",
+   "src": "p-52",
+   "find": [
+    {
+     "area": "village"
+    }
+   ]
+  },
+  {
+   "id": "c1-potters-wheel",
+   "name": "Potter's wheel",
+   "type": "artifact",
+   "year": "about 6000 B.C.E.",
+   "text": "Farming societies could support new inventions. The potter's wheel helped make the pots and vases that stored farm products.",
+   "why": "A food surplus had to be kept somewhere, and tools grew around it.",
+   "hint": "Visit the First Village",
+   "src": "p-54",
+   "find": [
+    {
+     "area": "village"
+    }
+   ]
+  },
+  {
+   "id": "c1-patriarchy",
+   "name": "Patriarchy",
+   "type": "concept",
+   "text": "Agricultural societies came to be patriarchal. Women were held to be inferior and, apart from individual cases, were kept from positions of authority.",
+   "why": "Farming brought gains, but it also brought new inequalities.",
+   "hint": "Visit the First Village",
+   "src": "p-54",
+   "find": [
+    {
+     "area": "village"
+    }
+   ]
+  },
+  {
+   "id": "c1-cuneiform",
+   "name": "Cuneiform",
+   "type": "artifact",
+   "year": "about 3500 B.C.E.",
+   "text": "The Sumerians wrote with a wedge-shaped stylus on clay tablets. Writing helped officials keep records and helped merchants trade over long distances.",
+   "why": "Writing is one of the key features of early civilization.",
+   "hint": "Visit the City Between the Rivers",
+   "src": "p-57",
+   "find": [
+    {
+     "area": "city"
+    }
+   ]
+  },
+  {
+   "id": "c1-code-of-hammurabi",
+   "name": "Code of Hammurabi",
+   "type": "artifact",
+   "year": "1700s B.C.E.",
+   "text": "Hammurabi, a ruler of the Babylonian Empire, is known for a law code. Much of Mesopotamian law dealt with women, giving some protections but stressing their inferiority.",
+   "why": "Written law shows how a society ranked its people.",
+   "hint": "Beat the chapter boss",
+   "src": "p-55",
+   "find": [
+    {
+     "boss": true
+    }
+   ]
+  },
+  {
+   "id": "c1-jericho",
+   "name": "Jericho",
+   "type": "place",
+   "text": "Jericho in the Middle East was one of the first towns, appearing as farming and the keeping of animals took hold.",
+   "why": "Settled farming made towns possible.",
+   "hint": "Beat the chapter boss",
+   "src": "p-49",
+   "find": [
+    {
+     "boss": true
+    }
+   ]
+  }
+ ],
+ "secrets": []
+}

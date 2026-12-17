@@ -1,8 +1,18 @@
 {
   "chapters": [
+    "ch1-foundations.json",
+    "ch2-global-1200.json",
+    "ch3-mongol-empire.json",
+    "ch4-east-asia-warlords.json",
+    "ch5-islamic-expressionism.json",
     "ch6-europe-mongol-era.json",
     "ch7-african-civilizations.json",
     "ch8-americas.json",
+    "ch9-world-in-1450.json",
+    "ch10-world-economy.json",
+    "ch11-transformation-of-the-west.json",
+    "ch12-early-latin-america.json",
+    "ch13-atlantic-africa.json",
     "ch14-rise-of-russia.json",
     "ch15-gunpowder-empires.json",
     "ch16-asian-transitions.json",
