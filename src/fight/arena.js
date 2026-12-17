@@ -304,12 +304,12 @@ export default class ArenaScene extends Phaser.Scene {
     });
   }
 
-  // The boss-win music: "Triumphant" from OpenGameArt (CC0, public domain). Plays once.
+  // The boss-win music: "Victory Fanfare Short" from OpenGameArt (CC0, public domain), cut to 5 s. Plays once.
   winTune() {
     if (sfx.isMuted()) return;
     try {
-      const a = this.tune = new Audio('assets/sfx/triumphant.mp3');
-      a.volume = 0.35;
+      const a = this.tune = new Audio('assets/sfx/win-short.mp3');
+      a.volume = 0.4;
       a.play().catch(() => {});
     } catch (e) { /* audio is optional */ }
   }
