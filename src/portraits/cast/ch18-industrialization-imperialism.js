@@ -2,6 +2,7 @@
 // hair from cast16.js. moods: how a line starts -> which face (else neutral).
 import { SKINS, INK } from '../rig.js';
 import { BLACK, BROWN, GREY, GINGER, FAIR, GOLD, tunic, wrapRobe, plain, armour, drape, turban, cap, hairCap, short, shaggy, bun } from '../cast16.js';
+import { folk } from '../townsfolk-late.js';
 
 const SILVER = '#d0ccdc';
 const AUBURN = ['#401814', '#782c1c', '#a84824', '#d87840'];
@@ -559,5 +560,22 @@ export default {
     hat: (H, h) => { H.B(h[1], [[58, 24], [68, 30], [70, 52], [63, 50], [61, 36]]); H.L(h[1], [[66, 44], [74, 60], [70, 76]], 7, 3); H.L('#c8262c', [[69, 74], [72, 80]], 3, 1); H.B('#4c3c34', [[24, 28], [27, 13], [46, 8], [63, 14], [67, 30], [46, 23]]); H.L('#7c6454', [[32, 14], [46, 11], [60, 16]], 2); H.L('#2c201c', [[25, 27], [44, 21], [66, 28]], 3); },
     item: B => { const cx = 15, cy = 79; for (let i = 0; i < 10; i++) { const a = i / 10 * 6.29; B.L('#6c6880', [[cx + Math.cos(a) * 8, cy + Math.sin(a) * 8], [cx + Math.cos(a) * 14, cy + Math.sin(a) * 14]], 5, 4); } B.O('#8884a0', cx, cy, 10.5); B.O('#b0acc4', cx - 1, cy - 1, 7); B.O('#48424c', cx, cy, 3); },
     moods: { 'That is three bundles in': 'happy' }
-  }
+  },
+
+  // townsfolk
+  'Company Clerk': folk('light narrow small brown gl', 'coat #5a4a3a #f4f1e8', 'tricorn+long #3a2a22 #8a7a5a', 'paper'),
+  'Javanese Merchant': folk('brown round broad black mo', 'coat #7a2f3a #c98a3a', 'band #c98a3a', 'purse'),
+  'Household Manager': folk('brown soft small black f ear', 'robe #2f6a5a #ffd25a', 'bun', 'keys'),
+  'Court Messenger': folk('brown narrow straight black wide', 'wrap #b8582a #ffd25a', 'band+shaggy #ffd25a', 'scroll', { 'After the Mughal emperor': 'sad' }),
+  'Banker\'s Son': folk('brown square straight black goatee mo', 'vest #c98a3a #f1ece0', 'pagri #c8262c #ffd25a', 'purse', { 'Great bankers here had g': 'happy' }),
+  'Retired Company Man': folk('light gaunt long white full mo old bald gl', 'coat #4a4a3a #ffffff', 'bald', 'ledger #5a3a22', { 'Many of us once grew ric': 'happy' }),
+  'British Judge': folk('rosy long hooked white old lid', 'round #26242e #b8312a', 'wig', 'scroll #b8312a'),
+  'English Teacher': folk('brown long straight grey full mo gl', 'vest #3a4a6a #f1ece0', 'turban #f1ece0 #3a4a6a', 'slate'),
+  'Evangelical Preacher': folk('light gaunt straight brown thick', 'coat #2a2632 #f4f1e8', 'brim #22202e #3a3440', 'cross'),
+  'Lady of the Court': folk('brown round broad black f ear', 'drape #7a2f3a #ffd25a', 'flower+long #e8607c #ffd25a', 'lei', { 'In 1857 a great rebellio': 'happy' }),
+  'Indian Officer': folk('brown square hooked black full mo thick', 'uni #b8242c #ffd25a', 'turban #f1ece0 #22304a', 'medal', { 'The anger ran deeper tha': 'worried' }),
+  'Zulu Grandmother': folk('deep wide broad white f old lid', 'drape #8a5a32 #c8262c', 'isicholo+bare #b8443a #f1ece0', 'beads #f1ece0'),
+  'Herder': folk('deep narrow broad black goatee', 'drape #b8582a #f1ece0', 'band+coils #f1ece0', 'crook', { 'Missionaries and officia': 'worried' }),
+  'Palace Attendant': folk('brown wide broad grey old bald stubble', 'drape #c9a23a #b8582a', 'bald', 'lei'),
+  'Plantation Worker': folk('tan round small black stubble', 'plain #3a4a6a #c8b890', 'straw #d8c08a', 'sickle')
 };

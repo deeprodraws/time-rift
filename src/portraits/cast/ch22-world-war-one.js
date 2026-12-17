@@ -2,6 +2,7 @@
 // rig.js, shared clothes and hair from cast16.js. moods: how a line starts ->
 // which face (else neutral).
 import { BLACK, BROWN, GREY, GINGER, FAIR, GOLD, tunic, wrapRobe, drape, hairCap } from '../cast16.js';
+import { folk } from '../townsfolk-late.js';
 
 const SILVER = '#d0ccdc';
 const WHITE = ['#6c5c70', '#b8acb8', '#e4dcd8', '#fffaf0'];
@@ -1051,5 +1052,41 @@ export default {
       'As many as a million Arm': 'sad',
       'Most of us had been loya': 'sad'
     }
-  }
+  },
+
+  // townsfolk
+  'Clockmaker': folk('light long long grey goatee mo old gl', 'apron #3a3a44 #6a5a4a', 'balding', 'keys'),
+  'Young Student': folk('tan narrow straight black wide', 'coat #4a5a44 #b8312a', 'cap #2a2a3a #e8c450', 'book #7a2a2a', { 'The Ottomans are losing ': 'worried' }),
+  'Baker': folk('tan round broad brown bigmo', 'apron #c9a870 #e8e4dc', 'fez #b8303c', 'bread', { 'Generals drew up war pla': 'worried' }),
+  'Shipyard Hand': folk('tan square broad brown mo stubble', 'vest #6a6a72 #c8b890', 'flat #5a4630', 'hammer'),
+  'City Official': folk('light wide long white full mo old bald lid', 'coat #2a2a3a #c8262c', 'bald', 'scroll'),
+  'Typesetter': folk('light narrow small brown mo gl', 'apron #5a4a3a #3a3440', 'flat #4a4458', 'paper', { 'Newspapers now reach mil': 'happy' }),
+  'Coffee Seller': folk('tan soft hooked black full mo', 'vest #e8b84a #2f5a7a', 'pagri #e8802e #f4eedc', 'tray', { 'Europe fought few big wa': 'worried' }),
+  'Country Visitor': folk('brown gaunt straight dark bigmo', 'wrap #c9b48a #7a5a3a', 'turban #c8262c #e8c450', 'staff'),
+  'Bosnian Mother': folk('tan soft straight dark f', 'vest #2a2a5a #f4f1e8', 'scarf+long #3a2a4a #c8262c', 'beads'),
+  'Old Sergeant': folk('light square broad grey bigmo old thick', 'uni #8a7a4a #6a5a3a', 'brodie #6a6a42', 'medal', { 'Machine guns and heavy a': 'worried' }),
+  'German Traveler': folk('rosy long straight fair mo', 'uni #5a6a5a #4a5048', 'helmet', 'musket', { 'Germany fears being caug': 'worried' }),
+  'Field Nurse': folk('rosy round small auburn f', 'apron #8ab0d8 #f4f4f8', 'veil #f4f4f8 #c8262c', 'box #e8e4dc', { 'Shellfire causes terribl': 'sad' }),
+  'Shop Steward': folk('tan wide broad brown full mo', 'coat #7a4a3a #c8262c', 'flat #3a3a44', 'paper', { 'The government now runs ': 'worried' }),
+  'Junior Delegate': folk('light soft small black wide gl', 'coat #3a3a3a #3f5a8a', 'part', 'book #2a3a5a', { 'Germany is made to take ': 'worried', 'Austria-Hungary is broke': 'sad' }),
+  'Indian Clerk': folk('brown narrow straight black mo gl', 'coat #26242e #f4f1e8', 'cap #22202e #c9a860', 'scroll'),
+  'Young Barrister': folk('tan long hooked black mo lid', 'coat #2a2a3a #7a2f3a', 'fez #f0e8d4', 'book #5a3a22', { 'The Rowlatt Act curbed r': 'happy' }),
+  'Indian Merchant': folk('brown wide broad salt jawbeard mo', 'vest #c9a860 #2f5a7a', 'pagri #c8363c #ffd25a', 'purse', { 'War orders gave Indian i': 'worried' }),
+  'Soldier\'s Wife': folk('brown soft small black f ear', 'drape #c9b48a #c8262c', 'scarf+long #c8262c #e8c450', 'paper', { 'Great numbers of Indian ': 'worried' }),
+  'Village Migrant': folk('brown narrow broad black f wide', 'drape #5a7a6a #c9b48a', 'scarf+braid #e8802e #f4eedc', 'sack'),
+  'Admirer of Tagore': folk('tan long long white long mo old', 'robe #7a6a8a #d8d0c0', 'long', 'book #c8a050'),
+  'Admirer of Tilak': folk('brown square hooked black bigmo thick', 'drape #e8802e #f4eedc', 'pagri #f4eedc #c8262c', 'scroll', { 'Tilak turned Hindu festi': 'angry' }),
+  'Schoolmaster': folk('tan gaunt straight grey goatee mo old gl', 'coat #3a3a44 #5a3a22', 'fez #8a1c28', 'book #3c5c48'),
+  'Egyptian Clerk': folk('tan round straight dark mo', 'coat #3c3448 #2f7a5a', 'fez #c0303c', 'ledger #3f5a8a', { 'In the war Britain decla': 'worried', 'Egyptians asked to plead': 'angry' }),
+  'Fellah Farmer': folk('brown long broad black full mo stubble', 'round #5a6a8a #e8dcc0', 'turban #efe9da #c8b890', 'hoe'),
+  'Working Woman': folk('tan square straight black f', 'apron #2a2a5a #8a7a6a', 'scarf #c8262c #3a2a4a', 'basket #f4d03f', { 'War brought factory jobs': 'worried', 'In 1919 poor women march': 'happy' }),
+  'Woman Teacher': folk('light long long brown f gl lid', 'round #34303e #ffffff', 'bun', 'chalk', { 'Veiled women of good fam': 'happy' }),
+  'Cotton Trader': folk('light soft hooked black goatee mo', 'coat #2f5a7a #e8b84a', 'pagri #2f7a5a #e8c450', 'sack', { 'The war made a boom in c': 'worried' }),
+  'Returned Laborer': folk('deep gaunt broad black stubble', 'uni #a88a50 #c8262c', 'fez #a8242c', 'sack', { 'The British took men and': 'worried' }),
+  'Pan-African Visitor': folk('brown long straight salt goatee mo gl bald', 'coat #3a3438 #7a2f3a', 'bald', 'book #7a2a2a', { 'Africans fought and labo': 'worried' }),
+  'Village Mother': folk('brown gaunt small grey f old', 'drape #8a4a5a #c9b48a', 'scarf #d8c8a8 #7a5a3a', 'pot #b86838', { 'Great landlords own more': 'angry' }),
+  'Arab Visitor': folk('tan narrow hooked black jawbeard mo thick', 'vest #c9a860 #4a3a5a', 'scarf+bare #f4f1e8 #2a2430', 'scroll #e8b84a'),
+  'Zionist Traveler': folk('light long long brown long mo', 'coat #2a2a3a #3f5a8a', 'brim #2a1224 #4a4458', 'scroll #3f6fa8', { 'Arabs who live there obj': 'worried' }),
+  'Law Student': folk('brown soft small black wide', 'coat #5a6a4c #2f4a7a', 'part', 'book #2a3a5a'),
+  'Mosque Caretaker': folk('tan wide broad grey full mo old', 'robe #2e2a34 #e8b84a', 'fez #a8303c', 'keys')
 };

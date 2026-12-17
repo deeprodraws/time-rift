@@ -3,6 +3,7 @@
 // moods: how a line starts -> which face (else neutral).
 import { INK } from '../rig.js';
 import { BLACK, BROWN, GREY, GINGER, FAIR, GOLD, tunic, plain, drape, habit, hairCap, short, shaggy, bun, sleek } from '../cast16.js';
+import { folk } from '../townsfolk-late.js';
 
 const SILVER = '#d0ccdc';
 const WHITE = ['#6c5c70', '#b8acb8', '#e4dcd8', '#fffaf0'];
@@ -567,7 +568,40 @@ export default {
     body: B => { apron(['#34445c', '#5a6a7a', '#788c9c'], ['#24385c', '#385484'])(B); B.B('#a8341c', [[34, 65], [45, 70], [57, 65], [52, 76], [46, 73], [40, 77]]); for (const x of [30, 60]) B.O(GOLD, x, 80, 1.8); },
     hat: (H, h) => { neat(H, h); sideburn(H, h, 50); sombrero(['#4c3c30', '#8c7458', '#ac9474'], '#2a2434', 2, 2)(H); H.L('#6e3040', [[51, 44], [57, 49]]); },
     item: B => { B.L(WOOD, [[58, 92], [78, 60]], 5); B.P(IRON, [[65, 52], [72, 47], [91, 65], [84, 71]]); B.L(SILVER, [[72, 48], [90, 65]], 2); B.P('#3a3448', [[62, 50], [66, 48], [69, 55], [65, 57]]); B.L('#4a4660', [[82, 92], [85, 78]], 5); B.L('#4a4660', [[80, 78], [90, 77]], 4); }
-  }
+  },
+
+  // townsfolk
+  'Church Sexton': folk('light wide broad grey old stubble', 'robe #2a2832 #7a2f6a', 'skull #2a2832 #7a2f6a', 'keys'),
+  'Creole Mother': folk('light soft straight dark f ear', 'dress #3a5a4a #ffd25a', 'mantilla #2a2430 #8a7a94', 'beads #e8e0d0', { 'We read about liberty an': 'sad' }),
+  'Village Weaver': folk('tan wide small black f', 'drape #7a2f5a #e8b84a', 'scarf+long #2f5fa8 #e8b84a', 'spindle'),
+  'Tax Clerk': folk('light narrow long grey gl lid', 'uni #7a2030 #ffd25a', 'bicorn #2a2430 #ffd25a', 'ledger #2f5a3a', { 'The kings of the last ce': 'worried' }),
+  'Young Reader': folk('light round small brown child wide', 'coat #5a2a3a #3f6a8a', 'shaggy', 'book #2f5a7a'),
+  'Mestizo Father': folk('brown square broad black bigmo', 'bands #f1ece0 #b8312a', 'wide #d8b868 #b8312a', 'hoe'),
+  'Home From Sea': folk('deep narrow broad black stubble ear', 'bands #e8e4d8 #2f4a7a', 'band+coils #b8312a', 'rope'),
+  'Cautious Lawyer': folk('tan long straight dark mo gl', 'coat #3a3a52 #22202e', 'part', 'scroll #3a3a52', { 'Mexico starts life as a ': 'happy' }),
+  'Staff Officer': folk('tan square long black bigmo thick', 'uni #5a4a3a #c9a870', 'kepi #22305a #ffd25a', 'paper', { 'Peru\'s upper class is wa': 'worried' }),
+  'Mountain Scout': folk('tan gaunt hooked black stubble mo', 'vest #c9a870 #7a3a2a', 'wide #5a4636 #c9a870', 'spyglass', { 'In the north Bolivar has': 'sad' }),
+  'Chilean Volunteer': folk('tan soft straight brown mo', 'uni #2f5fa8 #b8312a', 'kepi #22202e #f4f1e8', 'musket', { 'Soldiers come from many ': 'sad', 'Winning the war is one j': 'worried' }),
+  'Liberal Minister': folk('light square hooked dark jawbeard mo lid', 'coat #3a3a52 #b8312a', 'swept', 'scroll #b8312a'),
+  'Conservative Lady': folk('light long long grey f old lid', 'dress #2f6a4a #ffd25a', 'mantilla #e8e0d0 #a89878', 'fan #2a2430'),
+  'Old Veteran': folk('tan wide broad white full mo old', 'uni #3a5a3a #b8312a', 'kepi #3a5a3a #b8312a', 'medal', { 'Santa Anna led us more t': 'sad' }),
+  'Village Woman': folk('brown round broad black f', 'apron #e8dcc0 #b8602c', 'loose+braid #c9a870', 'basket #e8c450', { 'On paper the old castes ': 'sad' }),
+  'Young Woman Teacher': folk('rosy narrow small auburn f wide', 'round #3a4a6a #ffffff', 'bun', 'chalk'),
+  'Chaplain': folk('light gaunt long brown lid', 'habit #2a2832', 'tonsure', 'cross', { 'The new nations quarrel ': 'worried' }),
+  'Shopkeeper': folk('light round broad black full mo', 'apron #5a2a3a #d8d0c0', 'balding', 'box #3f6a5a', { 'Juarez fell from office ': 'sad', 'After him General Diaz w': 'happy' }),
+  'Customs Officer': folk('light square straight brown jawbeard mo', 'uni #22305a #ffd25a', 'peaked #22305a #e8e0d0', 'ledger #7a2a2a', { 'The duties collected her': 'happy' }),
+  'Porteno Lady': folk('rosy narrow straight black f ear', 'dress #2a3a5a #e8a0b8', 'flower+bun #c8262c #ffd25a', 'fan #c8262c'),
+  'Young Writer': folk('brown narrow small black goatee mo wide', 'coat #4a3a2a #7a2f3a', 'curly', 'pen'),
+  'Old Gaucho': folk('tan gaunt hooked grey long bigmo old', 'vest #b8312a #f1ece0', 'brim+long #2a2630 #b8312a', 'rope', { 'Rosas ruled from 1829 to': 'angry' }),
+  'Italian Mother': folk('light wide long dark f ear', 'apron #8a6a4a #d8d0c0', 'scarf #5a4a3a #c8262c', 'bread', { 'We came for work and lan': 'happy' }),
+  'Hatmaker': folk('tan narrow straight dark mo', 'apron #b8582a #6a4024', 'cap #3a3a46 #c9a870', 'box #a8844c', { 'Cheap foreign goods pour': 'sad', 'A country that sells onl': 'sad' }),
+  'Coffee Broker': folk('light soft broad brown bigmo', 'coat #f1ece0 #2f5fa8', 'boater #e8d8a0 #5a3622', 'cane'),
+  'Free Black Woman': folk('deep soft small black f ear', 'dress #2f6a4a #f4f1e8', 'wrap #f4f1e8 #c8262c', 'basket #e8a030', { 'Some buy their freedom o': 'happy' }),
+  'Journalist': folk('rosy long long ginger gl stubble', 'coat #6a5a3a #3a2a22', 'bowler #5a4a3a', 'pen'),
+  'Literary Critic': folk('light gaunt hooked black goatee mo gl lid', 'coat #3a2a4a #b8312a', 'slick', 'book #2a6a5a'),
+  'Railway Laborer': folk('brown wide broad black bigmo stubble', 'vest #5a6a7a #c8b890', 'straw #c9a870', 'hammer'),
+  'Palace Courtier': folk('rosy soft straight white lid', 'uni #2f6a4a #ffd25a', 'wig', 'medal #3f6fa8', { 'Brazil became independen': 'worried', 'The monarchy fell in 188': 'sad' }),
+  'Fazenda Worker': folk('deep square broad black jawbeard', 'plain #b8582a #7a5a3a', 'straw #b89858', 'sack', { 'Coffee brought more ensl': 'sad' })
 };
 
 // a bead of sweat from a hard ride or the tropics

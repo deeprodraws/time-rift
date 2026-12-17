@@ -3,6 +3,7 @@
 // (else neutral). Clothes follow each walking sprite and the textbook's years.
 import { SKINS, INK } from '../rig.js';
 import { BLACK, BROWN, GREY, GINGER, FAIR, GOLD, tunic, wrapRobe, plain, hairCap, short, shaggy, bun } from '../cast16.js';
+import { folk } from '../townsfolk-late.js';
 
 const SILVER = '#d0ccdc';
 const WHITE = ['#6c5c70', '#b8acb8', '#e4dcd8', '#fffaf0'];
@@ -679,5 +680,28 @@ export default {
     hat: (H, h) => { short(H, h); sideburn(H, h, 44); kepi(NAVY, '#c8262c')(H); },
     item: holding(sabre, 'tan', 76, 83, 5),
     moods: { 'Our army rests on callin': 'happy', 'Western advisors helped ': 'happy', 'Attention! Tell me the m': 'angry' }
-  }
+  },
+
+  // townsfolk
+  'War Office Clerk': folk('light narrow small black gl', 'vest #2a2a3a #5a6a7a', 'eboshi #1a1018', 'paper', { 'Russia prided itself on ': 'worried' }),
+  'Orderly': folk('light soft broad fair jawbeard', 'apron #c8c4bc #e8e4dc', 'cap #e8e4dc #c8262c', 'book #3f6a5a', { 'Disease strikes men here': 'worried' }),
+  'Peasant Recruit': folk('light round broad brown wide', 'uni #9a8a6a #5a5468', 'flat #9a8a6a', 'musket', { 'Serfs are taken as soldi': 'sad' }),
+  'Infantry Soldier': folk('tan square straight brown bigmo', 'uni #5a6a44 #5a3622', 'peaked #5a6a44 #c8262c', 'musket', { 'Our rifles load slowly a': 'worried' }),
+  'Supply Clerk': folk('light wide long ginger mo gl', 'uni #8a7a4c #5a3622', 'flat #5a6a44', 'ledger #5a3a22'),
+  'Village Woman': folk('light round small fair f', 'apron #b8503a #f1ece0', 'scarf #e8d8a8 #b8503a', 'basket #c8262c', { 'Our men are at the war a': 'worried' }),
+  'Old Peasant': folk('tan gaunt hooked white long mo old', 'bands #8a7a5a #c8262c', 'papakha #6a5a4a', 'staff'),
+  'Peasant Wife': folk('rosy wide broad brown f', 'drape #7a4a6a #f1ece0', 'scarf+braid #c8463a #e8d8a8', 'bread', { 'We are free now, but we ': 'happy' }),
+  'Nobleman': folk('light long long dark bigmo lid', 'coat #2a3a5a #e8b84a', 'top #2a2420 #e8b84a', 'cane'),
+  'Zemstvo Teacher': folk('light narrow straight auburn f gl', 'round #3a4a6a #ffffff', 'bun', 'book #8a3a2a'),
+  'Well-off Peasant': folk('tan round broad brown full mo', 'vest #7a5a2a #3f5a4a', 'papakha #3a2a22', 'sack'),
+  'Winter Craftsman': folk('tan long hooked dark jawbeard stubble', 'plain #6a7a4a #c8b890', 'papakha #8a7a5c', 'hammer'),
+  'Old Man': folk('tan soft straight grey full mo old bald', 'bands #6a5a6a #c8b890', 'balding', 'cane', { 'My father could be bough': 'sad' }),
+  'Metal Worker': folk('tan square broad black full thick stubble', 'apron #4a4450 #6a4a30', 'flat #2a2a36', 'hammer', { 'Count Witte pushed railw': 'worried' }),
+  'Young Organizer': folk('light narrow long black gl thick', 'coat #3a3a52 #c8262c', 'peaked #3a3a52 #2f7a5a', 'paper'),
+  'Retainer': folk('tan square hooked black thick', 'wrap #34406a #e8e0d0', 'topknot', 'sword', { 'Many samurai are in debt': 'worried' }),
+  'Rice Dealer': folk('light wide small black bigmo lid', 'wrap #7a5a2a #2f4a7a', 'topknot', 'sack', { 'Trade has grown inside J': 'happy' }),
+  'Shogunate Official': folk('light long long grey goatee old lid', 'vest #3a2a44 #8a8a9a', 'eboshi #241830', 'fan #efe2d4'),
+  'Ferryman': folk('tan round broad black stubble mo', 'wrap #3a5a7a #e8dcc0', 'band+shaggy #f1ece0', 'oar'),
+  'Government Official': folk('light soft straight black mo', 'coat #2a2832 #e8b84a', 'part', 'medal'),
+  'Silk Reeler': folk('light soft small black f wide', 'apron #5a7a9a #e8e0d0', 'scarf #f1ece0 #c8262c', 'silk')
 };

@@ -1,6 +1,7 @@
 // Chapter 16's faces. Each has their own jaw, nose, headwear and one item that
 // belongs to their job. Framing and emotions come from rig.js.
 
+import { folk } from './townsfolk-late.js';
 // ---------------------------------------------------------------- hair ramps
 const BLACK = ['#140c18', '#2a1c2a', '#4c3844', '#7a6470'];
 const BROWN = ['#321a20', '#5c3428', '#8a5434', '#b88050'];
@@ -294,7 +295,32 @@ export const CAST16 = {
     body: wrapRobe(['#2c2c58', '#444490', '#6868bc']),
     hat: (H, h) => { bun(H, h); H.L('#c8262c', [[56, 12], [72, 18]], 2); H.O(GOLD, 73, 18, 2); },
     item: B => { B.B('#8c1c20', [[66, 74], [88, 74], [84, 86], [77, 89], [70, 86]]); B.L('#2a1224', [[67, 74], [87, 74]], 3); B.L(GOLD, [[70, 79], [77, 82], [84, 79]]); }
-  }
+  },
+
+  // townsfolk
+  'Arab Glass Seller': folk('tan long hooked black full mo', 'vest #7a2f3a #e8dcc0', 'turban #efe6d8 #7a2f3a', 'glass'),
+  'Cloth Seller': folk('brown soft small black bigmo', 'plain #f4f1e8 #e8dcc0', 'pagri #e8802e #2f7a5a', 'cloth #d8602c'),
+  'East African Trader': folk('deep wide broad black jawbeard', 'drape #e8dcc0 #d6432e', 'cap #2f6a5a #e8c450', 'tusk'),
+  'Old Pilot': folk('brown gaunt straight white long mo old', 'robe #f1ece0 #2f5fa8', 'turban #2f5fa8 #f1ece0', 'scroll #2f5fa8'),
+  'Town Elder': folk('brown round broad grey bigmo old', 'drape #f1ece0 #d8a838', 'pagri #c8262c #ffd25a', 'staff'),
+  'Fort Commander': folk('light square hooked black full mo thick', 'armor #5a1e22 #ffd25a', 'morion', 'sword'),
+  'Sentry': folk('light narrow straight ginger stubble', 'round #8a6a4a #e8dcc0', 'cap #b8312a #e8dcc0', 'spear'),
+  'Old Gunner': folk('rosy wide long grey jawbeard mo old', 'armor #5a3a3a #c9ccd6', 'flat #6a6270', 'rope'),
+  'Malay Villager': folk('tan round broad black wide', 'bands #6a7a4a #e8c450', 'straw #d8c08a', 'hoe'),
+  'Warehouse Keeper': folk('light soft small brown mo gl', 'round #34303e #ffffff', 'brim #22202e #7a2a3a', 'ledger'),
+  'Mission Friar': folk('light round long brown jawbeard mo', 'habit #6a4a32', 'tonsure', 'book #3a2a22'),
+  'Dock Worker': folk('brown square broad black stubble thick', 'vest #a8845a #c8b890', 'band+shaggy #c8262c', 'sack'),
+  'Lookout': folk('rosy gaunt small fair wide', 'bands #8a6a4a #b8312a', 'cap #3f5a8a #e8dcc0', 'spyglass'),
+  'Captured Englishman': folk('rosy long straight auburn goatee mo', 'coat #5a2a3a #c8b890', 'brim #3a2a22 #8a7a5a'),
+  'Temple Storyteller': folk('tan soft small white long mo old', 'wrap #5a7a5a #d8c8a0', 'skull #5a3a22 #e8c474', 'fan #e8c474'),
+  'Porcelain Maker': folk('light narrow small black', 'apron #6a5a4a #a89878', 'topknot', 'pot #d8e8f8'),
+  'Exam Proctor': folk('light square straight dark goatee mo lid thick', 'round #a8242a #ffd25a', 'ming #241c2c', 'scroll'),
+  'Young Official': folk('light soft straight black mo', 'round #2a3a6a #ffd25a', 'ming #34283c', 'fan #f4ead0'),
+  'Retainer': folk('light long hooked black thick', 'wrap #3a4a6a #c8262c', 'topknot', 'sword'),
+  'Temple Scholar': folk('light gaunt long black old gl bald', 'wrap #4a5a6a #d8d0c0', 'bald', 'box #5a3a22'),
+  'Chinese Shopkeeper': folk('light wide broad black bigmo', 'wrap #3a4a6a #c8b890', 'skull #2c2a3a #c8262c', 'purse'),
+  'Town Magistrate': folk('light long long grey goatee mo lid', 'vest #2a2a3a #7a6a5a', 'eboshi #1a1018', 'fan #c8b890'),
+  'Dutch Clerk': folk('rosy round small fair gl', 'coat #2a3a2a #e8e0d0', 'brim+long #22202e #5a6a4a', 'ledger #7a2a2a')
 };
 
 // Shared by the other chapters' faces (cast/*.js).
