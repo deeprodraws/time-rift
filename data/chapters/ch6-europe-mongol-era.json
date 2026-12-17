@@ -360,7 +360,7 @@
  "cutscenes": {
   "intro": [
    {
-    "bg": "walls",
+    "anim": "ch6/sack", "bg": "walls",
     "time": "dusk",
     "weather": "sand",
     "title": "1204",
@@ -411,7 +411,7 @@
     ]
    },
    {
-    "bg": "steppe",
+    "anim": "ch6/tribute", "bg": "steppe",
     "weather": "stars",
     "time": "night",
     "title": "1237 to 1242",
@@ -461,7 +461,7 @@
     ]
    },
    {
-    "bg": "castle",
+    "anim": "ch6/parliament", "bg": "castle",
     "title": "England and France",
     "sub": "Kings, nobles and Parliament",
     "cut": "fade",
@@ -521,7 +521,7 @@
   ],
   "outro": [
    {
-    "bg": "castle",
+    "anim": "ch6/war", "bg": "castle",
     "time": "dusk",
     "weather": "rain",
     "title": "1337 to 1453",
@@ -570,7 +570,7 @@
     ]
    },
    {
-    "bg": "castle",
+    "anim": "ch6/plague", "bg": "castle",
     "weather": "rain",
     "time": "smoke",
     "title": "1347",
@@ -599,7 +599,7 @@
     ]
    },
    {
-    "bg": "castle",
+    "anim": "ch6/closed6", "bg": "castle",
     "time": "night",
     "weather": "stars",
     "cam": {
