@@ -117,7 +117,7 @@ const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
               if(!Array.isArray(p.text)||!p.text.length||p.text.length>2||p.text.some(t=>t.length>150)) problems.push(at+': text must be 1 or 2 pieces of at most 150 letters'); }
             // a door mat needs a reachable tile to stand on and a wall above it
             const mats=new Set(doors.map(d=>d.at.join()));
-            for(const d of doors){ const [x,y]=d.at, at='door '+d.name+' at '+x+','+y;
+            for(const d of doors){ const x=Math.floor(d.at[0]), y=d.at[1], at='door '+d.name+' at '+d.at.join();   // a door drawn across two tiles has a half number
               if(!free(x,y)) problems.push(at+': mat is on a blocked tile');
               else if(!seen.has(x+','+y)) problems.push(at+': mat is cut off');
               if(free(x,y-1)) problems.push(at+': no wall above the mat'); }

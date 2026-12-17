@@ -1,5 +1,5 @@
 // Walks into every door and reads every sign of a chapter in the real game, and lists what fails.
-//   SHOTS=<folder> PORT=<port> node tools/shots/walkdoors.mjs <chapter id> [pic]   ("pic": also a picture per room and area)
+//   [AREA=<one area>] SHOTS=<folder> PORT=<port> node tools/shots/walkdoors.mjs <chapter id> [pic]   ("pic": also a picture per room and area)
 import fs from 'node:fs';
 import { chapter, ev, shot, sleep, key, done, hush } from './play.mjs';
 const [cid, pic] = process.argv.slice(2), read = d => JSON.parse(fs.readFileSync(`data/${d}/${cid}.json`, 'utf8'));
@@ -7,11 +7,13 @@ const rooms = read('interiors'), signs = read('plaques'), bad = [];
 let okR = 0, okS = 0;
 setTimeout(() => { console.log('TIMEOUT', bad); process.exit(1); }, 900000);
 await chapter(cid);
-for (const area of Object.keys(signs)) {
+for (const area of Object.keys(signs).filter(a => !process.env.AREA || a === process.env.AREA)) {
   if (await ev(`return s.state.area`) !== area) {
     await ev(`const ex=Object.values(s.world.areas).flatMap(a=>Object.values(a.exits||{})).find(e=>e.to==='${area}');s.enterArea('${area}',null,ex&&ex.at)`);
     await sleep(900); await hush();
   }
+  // raiders would stop the hero with a question in the middle of the walk
+  await ev(`for(const e of s.enemies||[]){if(e.img)e.img.setVisible(false);if(e.sh)e.sh.setVisible(false)}s.enemies=[]`);
   for (const r of rooms[area] || []) {
     const [x, y] = [r.at[0] * 16 + 8, r.at[1] * 16];
     let got = '';
@@ -23,7 +25,7 @@ for (const area of Object.keys(signs)) {
       await ev(`s.speedMul=0.25`); await key('ArrowUp', 2200); await ev(`s.speedMul=1`); await sleep(350);
       got = await ev(`return timeRift.scene.isActive('Interior')?timeRift.scene.getScene('Interior').room.name:''`);
     }
-    if (got !== r.name) { bad.push(`${area}: CANNOT ENTER ${r.name} (${await ev(`return s.px+','+s.py+' busy '+s.busy()`)})`); continue; }
+    if (got !== r.name) { bad.push(`${area}: CANNOT ENTER ${r.name} (${await ev(`return s.px+','+s.py+' busy '+s.busy()+' '+(s.dialog&&s.dialog.active)+' '+timeRift.scene.getScenes(true).map(x=>x.scene.key)`)})`); continue; }
     const look = await ev(`const i=timeRift.scene.getScene('Interior');return i.people.filter(p=>p.img.texture.key!==p.def.sprite).map(p=>p.def.sprite+' for '+p.def.name)`);
     if (look.length) bad.push(`${area}: ${r.name} missing drawing ${look}`);
     // stand by each person and read every line
