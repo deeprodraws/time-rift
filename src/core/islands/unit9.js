@@ -22,7 +22,7 @@ const GLOW = '#ffe0a0';
 // ---------- the north ----------
 
 // A far off city, only its shapes and a few windows. 120 x 84.
-const skyline = (seed, warm) => k => {
+export const skyline = (seed, warm) => k => {
   const { P } = pen(k);
   for (let i = 0, x = 2; x < 110; i++) {
     const w = 14 + Math.floor(rnd(i, seed) * 14), t = 6 + Math.floor(rnd(i, seed, 1) * 40);
@@ -250,7 +250,7 @@ function belltower(k) {
 }
 
 // A market stall under a striped awning. 46 x 36.
-const stall = (a, goods) => k => {
+export const stall = (a, goods) => k => {
   const { P, box, ball } = pen(k);
   k.shadow(3, 31, 40, 4, 0.45);
   for (const x of [4, 39]) box(x, 8, 3, 26, WOOD);
@@ -303,7 +303,7 @@ function palm(k) {
 // ---------- street things ----------
 
 // A tall street lamp with one bent arm. 20 x 44.
-const streetLamp = (hot, glow) => k => {
+export const streetLamp = (hot, glow) => k => {
   const { P, box, line } = pen(k);
   k.shadow(3, 40, 10, 3, 0.4);
   box(4, 8, 4, 35, DARK); box(2, 39, 8, 5, DARK); line(6, 8, 13, 4, O, 4); line(6, 8, 13, 4, '#5a5668', 2);
@@ -312,7 +312,7 @@ const streetLamp = (hot, glow) => k => {
 };
 
 // A small round car of the time. 34 x 22.
-const car = set => k => {
+export const car = set => k => {
   const { P, box, ball } = pen(k);
   k.shadow(2, 18, 32, 3, 0.45);
   box(8, 2, 18, 9, set); P('#9ad8f0', 11, 4, 5, 5); P('#9ad8f0', 18, 4, 5, 5);
