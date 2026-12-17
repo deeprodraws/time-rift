@@ -15,12 +15,12 @@ Branch in brackets. Tick only when fixed and seen in a picture.
 - [ ] 18 Music too loud in most chapters, loud even at the lowest Chromebook volume
 
 ### [fix-ch16-art]
-- [ ] 2 Ride the Monsoon minigame looks basic and low effort (Calicut)
-- [ ] 4 Malacca water looks basic. Better water in all chapters
-- [ ] 5 Vasco da Gama's sprite is much smaller than everyone else
-- [ ] 7 Chief examiner sprite does not match the portrait
-- [ ] 8 Beijing flags cast no shadows, the whole map looks low effort
-- [ ] 9 Nagasaki ship minigame has low effort graphics
+- [x] 2 Ride the Monsoon minigame looks basic and low effort (Calicut)
+- [x] 4 Malacca water looks basic. Better water in all chapters
+- [x] 5 Vasco da Gama's sprite is much smaller than everyone else
+- [x] 7 Chief examiner sprite does not match the portrait
+- [x] 8 Beijing flags cast no shadows, the whole map looks low effort
+- [x] 9 Nagasaki ship minigame has low effort graphics
 
 ### [fix-ch17]
 - [ ] 16 Cutscene ch17/oldOrder: hat does not cover the forehead (D thought this was fixed)
