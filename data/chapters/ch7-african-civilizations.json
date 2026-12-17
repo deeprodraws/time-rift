@@ -336,7 +336,7 @@
  "cutscenes": {
   "intro": [
    {
-    "bg": "desert",
+    "anim": "ch7/hajj", "bg": "desert",
     "time": "dusk",
     "weather": "sand",
     "title": "1324",
@@ -396,7 +396,7 @@
     ]
    },
    {
-    "bg": "savanna",
+    "anim": "ch7/timbuktu", "bg": "savanna",
     "title": "Timbuktu",
     "sub": "The 1330s",
     "cut": "fade",
@@ -462,7 +462,7 @@
   ],
   "outro": [
    {
-    "bg": "savanna",
+    "anim": "ch7/sundiata", "bg": "savanna",
     "time": "dusk",
     "weather": "ash",
     "title": "The epic of Sundiata",
@@ -528,7 +528,7 @@
     ]
    },
    {
-    "bg": "savanna",
+    "anim": "ch7/songhay", "bg": "savanna",
     "title": "1464 to 1591",
     "sub": "After Mali",
     "cut": "wipe",
@@ -578,7 +578,7 @@
     ]
    },
    {
-    "bg": "savanna",
+    "anim": "ch7/closed7", "bg": "savanna",
     "time": "night",
     "weather": "stars",
     "cam": {

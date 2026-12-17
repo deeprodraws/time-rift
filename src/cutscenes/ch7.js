@@ -8,6 +8,7 @@ import { W, H, INK, ease, zoomTo, talkFace, riftTear } from './kit.js';
 import { layer } from './ch2cityfolk.js';
 import { dk, lt, smear, bust, tuft, bird, smoke, flame } from './ch3people.js';
 import { cast, party } from './ch3.js';
+import { tiny } from './ch1people.js';
 import { spr, put, mini, dromedary, farDrom, steed, horseman, person7, griot, paintMusa, paintSundiata, behind, GOLD, GOLDHI, GOLDLO } from './ch7people.js';
 
 const clamp = k => k < 0 ? 0 : k > 1 ? 1 : k;
@@ -129,13 +130,13 @@ const musaHorse = (A, fr) => A.bake('c7_musahorse' + fr, 190, 206, c => {       
   L(p => { poly(p, '#d8b468', [[36, 104], [56, 104], [60, 160], [32, 160]]); onto(p, () => { rect(p, '#8c6840', 30, 100, 9, 64); rect(p, '#2c5c8c', 30, 152, 32, 4); for (const x of [43, 50]) rect(p, '#b84c34', x, 104, 1, 60); rect(p, '#8c3424', 30, 130, 32, 4); }); });
   L(p => { oval(p, '#54341f', 49, 92, 9, 10); rect(p, '#180c10', 54, 91, 2, 2); onto(p, () => rect(p, '#3c2420', 38, 80, 6, 24)); }); L(p => { poly(p, '#2c5c8c', curve([[39, 90], [41, 78], [52, 77], [59, 88], [48, 86]], true)); onto(p, () => rect(p, GOLD, 38, 85, 22, 2)); });
   L(p => { stroke(p, GOLD, [[62 + sw, 30], [62, 130]], 3); }); L(p => { stroke(p, '#d8b468', [[46, 108], [52, 120], [61, 116]], 8, 6); oval(p, '#54341f', 62, 116, 4, 4); });
-  steed(g, 96, 200, 1.34, ph, { pose: 'walk', col: '#f0e8e0', mane: '#c8bcc4', cloth: '#a82c3c', trim: GOLD, rider: horseman({ robe: '#f4ead4', skin: '#6c4230', wrap: '#ffffff', sash: GOLD, boot: '#c8502c', cape: '#2c6c5c', crown: GOLD, big: 1.3 }) });
   L(p => {
     const X = 74 + sw, Z = pts => pts.map(([a, b]) => [X + a, b]);
     blob(p, '#c83c34', Z([[-50, 50], [-40, 24], [0, 8], [40, 24], [50, 50], [0, 43]]));
     onto(p, () => { poly(p, '#842440', Z([[-60, 6], [-20, 6], [-34, 56], [-60, 56]])); for (const a of [-32, -11, 11, 32]) stroke(p, GOLD, curve(Z([[0, 8], [a * 0.8, 26], [a * 1.1, 52]])), 1); stroke(p, GOLD, curve(Z([[-50, 50], [0, 42], [50, 50]])), 3); }); for (let i = 0; i < 16; i++) rect(p, GOLD, X - 49 + i * 6.4, 49 - Math.sin(i / 15 * 3.14) * 5, 2, 6 + (i + fr) % 2);
     oval(p, GOLD, X, 6, 3, 4);
   });
+  steed(g, 96, 200, 1.34, ph, { pose: 'walk', col: '#f0e8e0', mane: '#c8bcc4', cloth: '#a82c3c', trim: GOLD, rider: horseman({ robe: '#f4ead4', skin: '#8c5a3c', wrap: '#ffffff', sash: GOLD, boot: '#c8502c', cape: '#2c6c5c', crown: GOLD, big: 1.75 }) });
   c.drawImage(k, 0, 0);
 });
 
@@ -244,7 +245,7 @@ function timbuktu(A) {
     if (at >= 0) { const o = ease((now - at) / 1100); smear(c, 0.28 * o, () => { oval(c, '#c8a0ff', 250, 190, 180 * o, 16 * o); oval(c, '#f4e4ff', 250, 186, 90 * o, 8 * o); }); riftTear(c, f, 256, 76, o * 0.84); }
   });
   const men = cast(A, person7, [{ who: 'student', x: 28, y: 214, dir: 1 }, { who: 'teacher', x: 98, y: 215, dir: -1 }, { who: 'trader', x: 350, y: 214, dir: 1 }, { who: 'vendor', x: 432, y: 215, dir: -1 }]);
-  const salt = A.image(A.bake('c7_salt', 60, 40, c => layer(c, g => { for (const [x, y] of [[4, 8], [14, 5], [26, 10]]) { poly(g, '#eef2fa', [[x, y + 26], [x + 3, y], [x + 17, y], [x + 18, y + 26]]); poly(g, '#a8b4d0', [[x + 14, y], [x + 17, y], [x + 18, y + 26], [x + 14, y + 26]]); rect(g, '#ffffff', x + 4, y + 2, 1, 20); rect(g, '#c4ccdf', x + 2, y + 13, 14, 1); } }, INK, 60, 40)), 292, 180);
+  const salt = A.image(A.bake('c7_salt', 60, 40, c => layer(c, g => { for (const [x, y, lean] of [[4, 12, 2], [17, 9, 0], [31, 14, -3]]) { poly(g, '#c4b4ac', [[x, 36], [x + 2 + lean, y], [x + 12 + lean, y - 1], [x + 12, 36]]); poly(g, '#8c7880', [[x + 12, 36], [x + 12 + lean, y - 1], [x + 16 + lean, y + 2], [x + 16, 34]]); stroke(g, '#e4dcd0', [[x + 3 + lean, y + 2], [x + 2, 33]], 1); for (let k = 0; k < 7; k++) rect(g, k % 2 ? '#a89490' : '#dcd0c4', x + 3 + (k * 5) % 8, y + 3 + (k * 7) % (33 - y), 2, 1); for (const u of [y + 6, 30]) stroke(g, '#8c5c34', [[x, u], [x + 12, u + 1], [x + 16, u - 1]], 1); } }, INK, 60, 40)), 292, 180);
   const four = party(A, { light: '#e8d0ff', ground: 214, land: 0 });
   for (const n of ['student', 'teacher', 'trader', 'vendor']) for (const d of [-1, 1]) for (let i = 0; i < 8; i++) person7(A, n, d, i);
   return {
@@ -404,6 +405,8 @@ function emptyQuarter(c) {
 }
 const BACKS = [{ robe: '#e8d8b0', skin: '#54341f', sash: '#c84430', hem: '#c84430', short: 22, helm: '#b8c0d0', quilt: '#b87850' }, { robe: '#34508c', skin: '#6c4430', sash: '#e8d8b0', hem: '#e8d8b0', cape: '#f0e4cc', wrap: '#f4f0e4' }, { robe: '#a8482c', skin: '#4c3024', sash: GOLD, hem: GOLD, short: 24, wrap: '#e8c060' }];
 const songBack = (A, n, fr) => A.bake(`c7_songback${n}_${fr}`, W, H, c => { const o = BACKS[n]; behind(c, [150, 60, 404][n], 226, [124, 128, 122][n], { ...o, ph: fr / 6 * 6.28, hold: n === 1 ? undefined : n ? -1 : 1, deco: o.quilt ? (g, Q, S) => { for (let y = 28; y < 92; y += 8) stroke(g, o.quilt, Q([[-20, y], [20, y]]), 1); for (let x = -16; x < 18; x += 8) stroke(g, o.quilt, Q([[x * 0.8, 92], [x, 24]]), 1); void S; } : undefined, hair: (piece, Q, S) => piece(g => { if (o.helm) { blob(g, o.helm, Q([[-11, 100], [-10, 112], [0, 118], [10, 112], [11, 100], [0, 98]])); onto(g, () => { poly(g, dk(o.helm, 0.4), Q([[-14, 120], [-4, 120], [-5, 96], [-14, 96]])); stroke(g, '#ffffff', Q([[4, 114], [8, 106]]), S(2), 1); rect(g, GOLD, ...Q([[-12, 102]])[0], S(24), S(2)); }); stroke(g, '#c8442c', curve(Q([[0, 118], [-5, 126], [-13, 124]])), S(4), 1); } else { blob(g, o.wrap, Q([[-12, 101], [-13, 110], [-5, 119], [6, 119], [13, 110], [12, 101], [0, 97]])); onto(g, () => { poly(g, dk(o.wrap, 0.3), Q([[-16, 122], [-6, 122], [-7, 94], [-16, 94]])); for (const a of [102, 108, 113]) stroke(g, dk(o.wrap, 0.35), curve(Q([[-13, a], [0, a - 4], [13, a + 2]])), 1); }); poly(g, dk(o.wrap, 0.1), Q([[-2, 99], [5, 99], [7 + Math.sin(fr) * 1, 80], [0, 80]])); } }) }); });
+// A small ball of powder smoke, faded by k.
+const powder = (c, x, y, s, k) => { c.globalAlpha = k; cloud(c, x, y, s, ['#c8b4ac', '#e8dcd0', '#fff8f0'], 6); c.globalAlpha = 1; };
 // A standard on its pole, (x, y) the foot. a: how far it has dipped, 0 upright.
 function standard7(c, x, y, len, a, f, col, mark) {
   const tx = x + Math.sin(a) * len, ty = y - Math.cos(a) * len, at = k => [x + (tx - x) * k, y + (ty - y) * k], nx = a < 0 ? Math.cos(a) : -Math.cos(a), slack = clamp(Math.abs(a) * 1.6);
@@ -441,6 +444,13 @@ function songhay(A) {
       }
       for (let i = 0; i < 4; i++) put(c, farDrom(0.16, (Math.floor(f / 4) + i) % 8, 'm', { hide: '#7c5050', a: '#8c3444', b: '#8c3444', load: 'tent' }), 70 + i * 112 + k * 10, 134 + k * 3);
       if (q > 2.5) for (let i = 0; i < 12; i++) { const b = ((q - 2.5) * 1.1 + i * 0.37) % 2.6; if (b < 1.6) { const x = 46 + (i * 83) % 400, y = 133; if (b < 0.12) oval(c, '#fff4b0', x, y, 3, 2); smear(c, 0.7 * (1 - b / 1.6), () => oval(c, '#f4ece4', x + b * 4, y - b * 7, 3 + b * 5, 2 + b * 3)); } }          // puffs of powder smoke, far off
+      for (let i = 0; i < 9; i++) {
+        const x = 192 + i * 23 - k * 14, y = 180 + (i % 3) * 7, shot = q > 1.5 ? (q * 0.9 + i * 0.41) % 3 : 9;
+        smear(c, 0.35, () => oval(c, '#4c2430', x + 3, y, 10, 2));
+        tiny(c, x, y, 34 + (i % 3) * 2, f + i, { look: -1, walk: f / 2.4 + i, top: ['#a83c3c', '#34546c', '#c8a878'][i % 3], hat: i % 4 === 3 ? '#f0e8d8' : '#b83434', skin: ['#b07850', '#c8906c', '#8c5c40'][i % 3], hand: [0.2, 0.56], hold: (g, hx, hy, h) => { stroke(g, '#3c2420', [[hx + h * 0.1, hy + h * 0.16], [hx - h * 0.34, hy - h * 0.2]], 2); stroke(g, '#a8b0c0', [[hx - h * 0.14, hy - h * 0.05], [hx - h * 0.46, hy - h * 0.3]], 1); } });
+        if (shot < 0.16) { oval(c, '#fff4b0', x - 19, y - 32, 5, 3); rect(c, '#ffffff', x - 21, y - 33, 4, 2); }
+        if (shot < 1.4) powder(c, x - 22 - shot * 9, y - 33 - shot * 8, 0.16 + shot * 0.14, 0.8 * (1 - shot / 1.4));
+      }
       for (let i = 0; i < 20; i++) { const x = ((i * 43 - f * 2.6) % 540 + 540) % 540 - 30, y = 160 + (i * 31) % 80; smear(c, 0.35, () => rect(c, '#f8e0b0', x, y, 12 + i % 12, 1)); }
     });
     A.add(A.scene.add.ellipse(150, 222, 60, 8, 0x2c1424, 0.5)); A.add(A.scene.add.ellipse(60, 222, 60, 8, 0x2c1424, 0.5)); A.add(A.scene.add.ellipse(404, 222, 60, 8, 0x2c1424, 0.5));
