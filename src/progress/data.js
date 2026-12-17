@@ -17,7 +17,12 @@ const D = {
   learnKeys: new Map()   // a learning minigame's spec object -> its key ("clock")
 };
 
+// One more try if a request is dropped: thirty chapter files are asked for at
+// once, and the small local server can refuse one.
 const getJSON = async path => {
+  try { return await readJSON(path); } catch (e) { await new Promise(ok => setTimeout(ok, 400)); return readJSON(path); }
+};
+const readJSON = async path => {
   const r = await fetch(path, { cache: 'no-cache' });
   if (!r.ok) throw new Error(path + ' ' + r.status);
   return r.json();
