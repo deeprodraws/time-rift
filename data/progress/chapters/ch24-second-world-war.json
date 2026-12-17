@@ -10,14 +10,11 @@
    "year": "1931",
    "text": "In 1931 the Japanese military seized Manchuria and declared it the independent state of Manchukuo.",
    "why": "It was an early step on the road to world war.",
-   "hint": "Japan's puppet state",
+   "hint": "Visit London: Japan's puppet state",
    "src": "p-742",
    "find": [
     {
-     "term": "Manchukuo"
-    },
-    {
-     "boss": true
+     "area": "london"
     }
    ]
   },
@@ -28,14 +25,11 @@
    "year": "1938",
    "text": "At Munich in 1938 Britain and France tried to compromise with Hitler over Czechoslovakia. The attempt soon failed.",
    "why": "Appeasement did not stop the war.",
-   "hint": "A failed bargain with Hitler",
+   "hint": "Visit The Eastern Front: A failed bargain with Hitler",
    "src": "p-746",
    "find": [
     {
-     "term": "Munich conference"
-    },
-    {
-     "boss": true
+     "area": "stalingrad"
     }
    ]
   },
@@ -45,11 +39,11 @@
    "type": "concept",
    "text": "Blitzkrieg was the fast, hard German offensive that overwhelmed France's outdated defenses.",
    "why": "It changed how war was fought.",
-   "hint": "Lightning war",
+   "hint": "Visit The Pacific: Lightning war",
    "src": "p-749",
    "find": [
     {
-     "term": "Blitzkrieg"
+     "area": "pacific"
     }
    ]
   },
@@ -60,11 +54,11 @@
    "year": "1940",
    "text": "Winston Churchill, Britain's new prime minister, led the British people through what he called their darkest hour.",
    "why": "His leadership helped Britain hold out.",
-   "hint": "Britain's wartime leader",
+   "hint": "Visit Yalta: Britain's wartime leader",
    "src": "p-749",
    "find": [
     {
-     "term": "Winston Churchill"
+     "area": "yalta"
     }
    ]
   },
@@ -75,11 +69,11 @@
    "year": "1940",
    "text": "Britain beat back the German air attack through Churchill's leadership, a strong cabinet and new air tactics using radar.",
    "why": "It was a key check on Nazi Germany.",
-   "hint": "The war fought in British skies",
+   "hint": "Visit Delhi: The war fought in British skies",
    "src": "p-749",
    "find": [
     {
-     "term": "Battle of Britain"
+     "area": "delhi"
     }
    ]
   },
@@ -90,11 +84,11 @@
    "year": "1942",
    "text": "In 1942 German forces drove deep into Russia but failed to capture Stalingrad and other key cities.",
    "why": "The Soviet stand helped turn the war.",
-   "hint": "The city that would not fall",
+   "hint": "Visit Accra: The city that would not fall",
    "src": "p-750",
    "find": [
     {
-     "term": "Stalingrad"
+     "area": "accra"
     }
    ]
   },
@@ -105,11 +99,11 @@
    "year": "1943",
    "text": "Kursk was one of the greatest battles in history, with thousands of tanks deployed and destroyed by both sides.",
    "why": "It showed the huge scale of the Eastern war.",
-   "hint": "A giant battle of tanks",
+   "hint": "Beat the boss: A giant battle of tanks",
    "src": "p-750",
    "find": [
     {
-     "term": "Kursk"
+     "boss": true
     }
    ]
   },
@@ -120,11 +114,11 @@
    "year": "1942",
    "text": "At the Wannsee Conference in 1942 leading Nazis decided on their so called final solution, and the regime turned to systematic genocide.",
    "why": "It organized the Holocaust.",
-   "hint": "A meeting that planned genocide",
+   "hint": "Beat the boss: A meeting that planned genocide",
    "src": "p-751",
    "find": [
     {
-     "term": "Wannsee Conference"
+     "boss": true
     }
    ]
   },
@@ -134,11 +128,11 @@
    "type": "event",
    "text": "The Holocaust was the Nazi genocide of at least 6 million Jews, along with millions of others.",
    "why": "It stands as a warning of what organized hatred can do.",
-   "hint": "The Nazi genocide",
+   "hint": "Beat the boss: The Nazi genocide",
    "src": "p-751",
    "find": [
     {
-     "term": "Holocaust"
+     "boss": true
     }
    ]
   }

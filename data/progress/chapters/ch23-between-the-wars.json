@@ -10,14 +10,11 @@
    "year": "1913",
    "text": "Henry Ford brought in the assembly line for cars in 1913. Conveyor belts moved parts past workers who did small repeated tasks.",
    "why": "It spread a new kind of mass production.",
-   "hint": "Ford's moving belt",
+   "hint": "Visit New York: Ford's moving belt",
    "src": "p-703",
    "find": [
     {
-     "term": "Assembly line"
-    },
-    {
-     "boss": true
+     "area": "jazz"
     }
    ]
   },
@@ -28,14 +25,11 @@
    "year": "1920s",
    "text": "A Red Scare, a strong fear of communism, gripped the United States early in the 1920s and raised resistance to outside influences.",
    "why": "Fear of revolution shaped Western politics.",
-   "hint": "American fear of communists",
+   "hint": "Visit Mexico: American fear of communists",
    "src": "p-703",
    "find": [
     {
-     "term": "Red Scare"
-    },
-    {
-     "boss": true
+     "area": "mexico"
     }
    ]
   },
@@ -45,11 +39,11 @@
    "type": "concept",
    "text": "The zaibatsu were huge Japanese industrial combines linked to the state. They organized much of the growth of heavy industry.",
    "why": "They drove Japan's industrial strength.",
-   "hint": "Japan's giant business groups",
+   "hint": "Visit Russia: Japan's giant business groups",
    "src": "p-704",
    "find": [
     {
-     "term": "Zaibatsu"
+     "area": "russia"
     }
    ]
   },
@@ -60,11 +54,11 @@
    "year": "1910",
    "text": "Francisco Madero, a moderate reformer, was arrested by Diaz. Once released he began a revolution against him and held power for a time.",
    "why": "He lit the spark of the Mexican Revolution.",
-   "hint": "The reformer who challenged Diaz",
+   "hint": "Visit China: The reformer who challenged Diaz",
    "src": "p-707",
    "find": [
     {
-     "term": "Francisco Madero"
+     "area": "china"
     }
    ]
   },
@@ -74,11 +68,11 @@
    "type": "person",
    "text": "Emiliano Zapata led rebels who fought for land, and with Pancho Villa helped remove Diaz from power.",
    "why": "He made land reform central to the revolution.",
-   "hint": "A rebel who fought for land",
+   "hint": "Visit The Great Depression: A rebel who fought for land",
    "src": "p-708",
    "find": [
     {
-     "term": "Emiliano Zapata"
+     "area": "crash"
     }
    ]
   },
@@ -88,11 +82,11 @@
    "type": "concept",
    "text": "Soldaderas were women who traveled with Mexico's armies and sometimes took up arms.",
    "why": "Women played a real part in the revolution.",
-   "hint": "Women of the revolutionary armies",
+   "hint": "Beat the boss: Women of the revolutionary armies",
    "src": "p-708",
    "find": [
     {
-     "term": "Soldaderas"
+     "boss": true
     }
    ]
   },
@@ -103,11 +97,11 @@
    "year": "1917",
    "text": "Mexico's Constitution of 1917 promised land reform, limited foreign ownership, guaranteed workers' rights and restricted church schooling.",
    "why": "It marked the formal end of the revolution.",
-   "hint": "Mexico's new charter",
+   "hint": "Beat the boss: Mexico's new charter",
    "src": "p-708",
    "find": [
     {
-     "term": "Constitution of 1917"
+     "boss": true
     }
    ]
   },
@@ -118,11 +112,11 @@
    "year": "1921",
    "text": "Lenin began the New Economic Policy in 1921. The state still set basic policy, but individual initiative was allowed, and food production recovered.",
    "why": "It was a retreat that let Russia recover.",
-   "hint": "Lenin's partial return to private trade",
+   "hint": "Beat the boss: Lenin's partial return to private trade",
    "src": "p-712",
    "find": [
     {
-     "term": "New Economic Policy"
+     "boss": true
     }
    ]
   }

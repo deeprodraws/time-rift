@@ -10,14 +10,11 @@
    "year": "1914",
    "text": "Archduke Franz Ferdinand, heir to the Austro-Hungarian throne, was assassinated in 1914.",
    "why": "His death set off the First World War.",
-   "hint": "The heir whose death began a war",
+   "hint": "Visit Sarajevo: The heir whose death began a war",
    "src": "p-673",
    "find": [
     {
-     "term": "Franz Ferdinand"
-    },
-    {
-     "boss": true
+     "area": "sarajevo"
     }
    ]
   },
@@ -28,14 +25,11 @@
    "year": "1914",
    "text": "Sarajevo, a city in Bosnia, was where the Austrian Archduke was shot.",
    "why": "A local killing drew the great alliances into war.",
-   "hint": "The city of the fatal shot",
+   "hint": "Visit Western Front: The city of the fatal shot",
    "src": "p-673",
    "find": [
     {
-     "term": "Sarajevo"
-    },
-    {
-     "boss": true
+     "area": "front"
     }
    ]
   },
@@ -45,11 +39,11 @@
    "type": "concept",
    "text": "Jingoism was warlike nationalism that spread widely among the middle and working classes of Europe before the war.",
    "why": "It made governments more willing to fight.",
-   "hint": "Warlike love of country",
+   "hint": "Visit British Home Front: Warlike love of country",
    "src": "p-672",
    "find": [
     {
-     "term": "Jingoism"
+     "area": "home"
     }
    ]
   },
@@ -59,11 +53,11 @@
    "type": "place",
    "text": "The Western Front ran roughly from Belgium to Switzerland. It saw trench warfare and terrible losses on all sides.",
    "why": "It became the symbol of the war's slaughter.",
-   "hint": "The line of trenches",
+   "hint": "Visit Paris and Versailles: The line of trenches",
    "src": "p-674",
    "find": [
     {
-     "term": "Western Front"
+     "area": "paris"
     }
    ]
   },
@@ -73,11 +67,11 @@
    "type": "person",
    "text": "Tsar Nicholas II insisted on taking command at the front. The poor leadership helped spark mutinies and peasant revolts.",
    "why": "His failures opened the way to revolution in Russia.",
-   "hint": "The tsar who took command",
+   "hint": "Visit Bombay: The tsar who took command",
    "src": "p-675",
    "find": [
     {
-     "term": "Nicholas II"
+     "area": "bombay"
     }
    ]
   },
@@ -87,11 +81,11 @@
    "type": "concept",
    "text": "Total war drew in whole societies. Governments mobilized millions of men and women, controlled information, and civilians became targets.",
    "why": "It greatly expanded the power of the state.",
-   "hint": "War that reaches everyone at home",
+   "hint": "Visit Cairo: War that reaches everyone at home",
    "src": "p-677",
    "find": [
     {
-     "term": "Total war"
+     "area": "cairo"
     }
    ]
   },
@@ -102,11 +96,11 @@
    "year": "1915",
    "text": "In 1915 Turkish forces defeated an assault at Gallipoli, a peninsula south of Istanbul, where Australian and New Zealand troops were heavily involved.",
    "why": "The war reached far beyond Europe.",
-   "hint": "A doomed landing near Istanbul",
+   "hint": "Beat the boss: A doomed landing near Istanbul",
    "src": "p-679",
    "find": [
     {
-     "term": "Gallipoli"
+     "boss": true
     }
    ]
   },
@@ -117,11 +111,11 @@
    "year": "1915",
    "text": "In 1915 mainly Turkish forces attacked the Armenian people of Anatolia. Over a million Armenians died and thousands fled.",
    "why": "It was one of the first genocides of the century.",
-   "hint": "The 1915 killings in Anatolia",
+   "hint": "Beat the boss: The 1915 killings in Anatolia",
    "src": "p-680",
    "find": [
     {
-     "term": "Armenian genocide"
+     "boss": true
     }
    ]
   },
@@ -132,11 +126,11 @@
    "year": "1919",
    "text": "Georges Clemenceau, the French premier at Versailles, pushed for heavy payments from Germany.",
    "why": "A harsh peace left lasting anger.",
-   "hint": "The French leader at the peace talks",
+   "hint": "Beat the boss: The French leader at the peace talks",
    "src": "p-682",
    "find": [
     {
-     "term": "Georges Clemenceau"
+     "boss": true
     }
    ]
   }

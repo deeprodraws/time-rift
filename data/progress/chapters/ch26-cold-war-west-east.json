@@ -10,14 +10,11 @@
    "year": "1946",
    "text": "Winston Churchill coined the phrase Iron Curtain in 1946 for the division he saw forming between free and repressed societies in Europe.",
    "why": "It gave a name to the split of the Cold War.",
-   "hint": "Churchill's name for a divided Europe",
+   "hint": "Visit A ruined city: Churchill's name for a divided Europe",
    "src": "p-797",
    "find": [
     {
-     "term": "Iron Curtain"
-    },
-    {
-     "boss": true
+     "area": "ruins"
     }
    ]
   },
@@ -28,14 +25,11 @@
    "year": "1947",
    "text": "The Marshall Plan, begun by the United States in 1947, lent large sums to help Western nations rebuild after the war.",
    "why": "It sped recovery and spread American economic influence.",
-   "hint": "American loans to rebuild",
+   "hint": "Visit Berlin: American loans to rebuild",
    "src": "p-797",
    "find": [
     {
-     "term": "Marshall Plan"
-    },
-    {
-     "boss": true
+     "area": "berlin"
     }
    ]
   },
@@ -46,11 +40,11 @@
    "year": "1949",
    "text": "NATO was a Western military alliance formed in 1949.",
    "why": "It turned the divisions of Europe into a military standoff.",
-   "hint": "The West's alliance",
+   "hint": "Visit Western Europe: The West's alliance",
    "src": "p-798",
    "find": [
     {
-     "term": "NATO"
+     "area": "boom"
     }
    ]
   },
@@ -60,11 +54,11 @@
    "type": "concept",
    "text": "The Warsaw Pact joined the Soviet Union and its Eastern European empire, in answer to the West's alliance.",
    "why": "Europe now had two armed blocs.",
-   "hint": "The Soviet side's alliance",
+   "hint": "Visit Streets of change: The Soviet side's alliance",
    "src": "p-797",
    "find": [
     {
-     "term": "Warsaw Pact"
+     "area": "protest"
     }
    ]
   },
@@ -74,11 +68,11 @@
    "type": "concept",
    "text": "After the Second World War most Western European nations built welfare states that provided social services and economic support.",
    "why": "It changed what people expected of government.",
-   "hint": "A government that looks after its people",
+   "hint": "Visit East Berlin: A government that looks after its people",
    "src": "p-800",
    "find": [
     {
-     "term": "Welfare state"
+     "area": "wall"
     }
    ]
   },
@@ -89,11 +83,11 @@
    "year": "1957",
    "text": "In 1957 six Western European nations set up the European Economic Community, or Common Market, to build a single economy. It later became the European Union.",
    "why": "It was the start of European unity.",
-   "hint": "Six nations joining their economies",
+   "hint": "Visit Moscow: Six nations joining their economies",
    "src": "p-802",
    "find": [
     {
-     "term": "Common Market"
+     "area": "moscow"
     }
    ]
   },
@@ -104,11 +98,11 @@
    "year": "1949",
    "text": "The Second Sex, published in 1949 by the French intellectual Simone de Beauvoir, helped begin a new feminism.",
    "why": "It inspired a new push for women's rights.",
-   "hint": "A book by Simone de Beauvoir",
+   "hint": "Beat the boss: A book by Simone de Beauvoir",
    "src": "p-812",
    "find": [
     {
-     "term": "The Second Sex"
+     "boss": true
     }
    ]
   },
@@ -119,11 +113,11 @@
    "year": "1961",
    "text": "The Berlin Wall was built in 1961 to stop the flow of people from East Berlin to West Berlin.",
    "why": "It became the sharpest sign of a divided Europe.",
-   "hint": "A barrier through a city",
+   "hint": "Beat the boss: A barrier through a city",
    "src": "p-816",
    "find": [
     {
-     "term": "Berlin Wall"
+     "boss": true
     }
    ]
   },
@@ -133,11 +127,11 @@
    "type": "concept",
    "text": "Solidarity was an independent labor movement in Poland, born in a time of a stagnant economy and low morale.",
    "why": "It challenged communist rule from among workers.",
-   "hint": "Poland's independent union",
+   "hint": "Beat the boss: Poland's independent union",
    "src": "p-817",
    "find": [
     {
-     "term": "Solidarity"
+     "boss": true
     }
    ]
   }

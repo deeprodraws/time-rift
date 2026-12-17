@@ -10,14 +10,11 @@
    "year": "1815",
    "text": "At the Congress of Vienna Tsar Alexander I sponsored the Holy Alliance, an idea joining monarchs to defend religion and the old order.",
    "why": "Russia became a guardian of conservatism.",
-   "hint": "A tsar's pact of monarchs",
+   "hint": "Visit The Crimea: A tsar's pact of monarchs",
    "src": "p-618",
    "find": [
     {
-     "term": "Holy Alliance"
-    },
-    {
-     "boss": true
+     "area": "crimea"
     }
    ]
   },
@@ -28,14 +25,11 @@
    "year": "1825",
    "text": "In 1825 Western-minded army officers revolted. The Decembrist uprising failed and made Tsar Nicholas I even more conservative.",
    "why": "It pushed the government toward repression.",
-   "hint": "An officers' revolt in winter",
+   "hint": "Visit The Crimea: An officers' revolt in winter",
    "src": "p-619",
    "find": [
     {
-     "term": "Decembrist uprising"
-    },
-    {
-     "boss": true
+     "area": "crimea"
     }
    ]
   },
@@ -46,11 +40,11 @@
    "year": "1854 to 1856",
    "text": "Russia fought the Ottomans, France and Britain in the Crimean War and lost to Western industrial strength.",
    "why": "The defeat pushed Russia into reform.",
-   "hint": "The war that exposed Russia",
+   "hint": "Visit A Russian Village: The war that exposed Russia",
    "src": "p-620",
    "find": [
     {
-     "term": "Crimean War"
+     "area": "village"
     }
    ]
   },
@@ -61,11 +55,11 @@
    "year": "1860s",
    "text": "Tsar Alexander II freed the serfs and began an age of reform, including new local councils.",
    "why": "His reforms started Russia's effort to catch up.",
-   "hint": "The tsar who freed the serfs",
+   "hint": "Visit St. Petersburg: The tsar who freed the serfs",
    "src": "p-622",
    "find": [
     {
-     "term": "Alexander II"
+     "area": "petersburg"
     }
    ]
   },
@@ -76,11 +70,11 @@
    "year": "1860s",
    "text": "Zemstvos were local political councils created by Alexander II. They gave some Russians, mostly middle class professionals, experience in government.",
    "why": "They were a small school of self rule.",
-   "hint": "Local councils of the reforms",
+   "hint": "Visit Edo Bay: Local councils of the reforms",
    "src": "p-622",
    "find": [
     {
-     "term": "Zemstvos"
+     "area": "edo"
     }
    ]
   },
@@ -90,11 +84,11 @@
    "type": "place",
    "text": "The trans-Siberian railroad joined European Russia with the Pacific. It was nearly complete by the end of the 1880s.",
    "why": "It was the crowning work of Russia's rail drive.",
-   "hint": "The longest line to the Pacific",
+   "hint": "Visit Tokyo: The longest line to the Pacific",
    "src": "p-622",
    "find": [
     {
-     "term": "Trans-Siberian railroad"
+     "area": "tokyo"
     }
    ]
   },
@@ -105,11 +99,11 @@
    "year": "1892 to 1903",
    "text": "Count Sergei Witte, minister of finance, used high tariffs, better banking and Western investment to build up Russian industry.",
    "why": "The state drove Russian industrialization.",
-   "hint": "A finance minister who built industry",
+   "hint": "Beat the boss: A finance minister who built industry",
    "src": "p-623",
    "find": [
     {
-     "term": "Sergei Witte"
+     "boss": true
     }
    ]
   },
@@ -119,11 +113,11 @@
    "type": "concept",
    "text": "Intelligentsia is the Russian word for intellectuals as a class. In the nineteenth century many of them sought radical change.",
    "why": "Their ideas fed the revolutionary movements.",
-   "hint": "Russia's class of thinkers",
+   "hint": "Beat the boss: Russia's class of thinkers",
    "src": "p-624",
    "find": [
     {
-     "term": "Intelligentsia"
+     "boss": true
     }
    ]
   },
@@ -133,11 +127,11 @@
    "type": "person",
    "text": "Lenin, from a family of officials, changed Marxist theory to fit Russia. His brother had been hanged after arrest by the political police.",
    "why": "He led the most radical Marxists to power.",
-   "hint": "The leader of the Bolsheviks",
+   "hint": "Beat the boss: The leader of the Bolsheviks",
    "src": "p-625",
    "find": [
     {
-     "term": "Lenin"
+     "boss": true
     }
    ]
   }
