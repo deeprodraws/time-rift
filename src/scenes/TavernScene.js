@@ -19,6 +19,7 @@ import { txt, button } from '../core/ui.js';
 import { DialogBox } from '../core/dialog.js';
 import { music } from '../core/music.js';
 import { dirOf, heroFrame, sheetFor, DIR_SOUTH } from '../core/heroanim.js';
+import { heroKey, myTone, toneSquares } from '../core/skin.js';
 import { sfx } from '../core/sfx.js';
 import { clamp, rand, pick } from '../core/util.js';
 import { TAV_SPAWN, ARENA_DOOR, paintTavern, makeTavernBits, bakeTavernLight } from '../core/tavernart.js';
@@ -35,10 +36,37 @@ const EMOTES = [
   { id: 'sit', key: 'FOUR', label: '4 Sit', ms: 0 },
   { id: 'idle', key: 'FIVE', label: '5 Idle', ms: 3200 }
 ];
-const EMOTE_MS = Object.fromEntries(EMOTES.map(e => [e.id, e.ms]));
+const EMOTE_MS = { ...Object.fromEntries(EMOTES.map(e => [e.id, e.ms])), sip: 1900 };
 // How a sitting body is cut off and where it sits: crop rows off the bottom,
 // and lift: how far above the seat point the hips are.
 const SIT = { stool: { crop: 9, lift: 4 }, bench: { crop: 9, lift: 3 }, chair: { crop: 9, lift: 4 }, floor: { crop: 11, lift: 0 } };
+// Skin, for the hand that waves and holds a drink: the four hero tones, and
+// what each person in the room is painted with.
+const SKIN = ['#faba95', '#e3a574', '#b5764c', '#865036'];
+const FOLK = { bram: '#eca97c', pip: '#c98a5e', lyra: '#faba95', ode: '#9a6440', batu: '#c98a5e', duarte: '#fdd3b4', nami: '#8d6155', taro: '#c98a5e',
+  parisa: '#faba95', veer: '#c98a5e', emre: '#eca97c', leyla: '#c98a5e', kofi: '#8d6155', ren: '#eca97c', dara: '#c98a5e' };
+const shade = hex => '#' + [1, 3, 5].map(i => Math.round(parseInt(hex.slice(i, i + 2), 16) * 0.78).toString(16).padStart(2, '0')).join('');
+
+// An open hand for waving, or a mug held in a hand, in one skin colour.
+function handKey(scene, skin, mug) {
+  const key = (mug ? 'tav_cup' : 'tav_hand') + skin;
+  if (scene.textures.exists(key)) return key;
+  const tex = scene.textures.createCanvas(key, 9, mug ? 8 : 10), g = tex.getContext();
+  const P = (c, x, y, w = 1, h = 1) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
+  const O = '#1b1226', dark = shade(skin);
+  if (mug) {
+    P(O, 0, 0, 7, 8); P(O, 6, 1, 3, 6);
+    P('#f4ead0', 1, 1, 5, 2); P('#8a5a3a', 1, 3, 5, 4); P('#c79a2e', 1, 4, 5, 1);
+    P(skin, 6, 2, 2, 4); P(skin, 5, 3, 1, 1); P(skin, 5, 5, 1, 1); P(dark, 6, 5, 2, 1);
+  } else {
+    P(O, 1, 0, 7, 10);
+    for (const [x, y] of [[2, 1], [3, 0], [4, 0], [5, 1]]) P(skin, x, y + 1, 1, 5);
+    P(skin, 2, 5, 5, 4); P(skin, 6, 4, 1, 3); P(dark, 2, 8, 5, 1);
+  }
+  tex.refresh();
+  return key;
+}
+
 // Heroes are drawn head heavy: cutting that much leaves only a head in the
 // chair. They lose just their legs and get bent ones, so they really sit.
 const HERO_CROP = 4;
@@ -64,22 +92,37 @@ class Avatar {
   constructor(scene, cls, name, isMe) {
     this.scene = scene;
     this.cls = cls;
+    this.isMe = isMe;
     const want = String(cls || 'knight');
     this.key = scene.textures.exists('hero_' + want) ? 'hero_' + want : scene.textures.exists(want) ? want : (scene.textures.exists('hero_knight') ? 'hero_knight' : 'knight');
-    this.sheet = sheetFor(scene, this.key);
+    this.tone = isMe ? myTone() : 0;
+    this.base = this.key;
+    this.setTone(this.tone);
     this.img = scene.add.image(0, 0, this.key).setOrigin(0.5, 1);
     scene.layer.add(this.img);
     paintSitLegs(scene);
     this.legs = scene.add.image(0, 0, 'tav_sit_front').setOrigin(0.5, 0).setVisible(false);
     scene.layer.add(this.legs);
     this.sh = scene.shadow(0, 0);
-    this.icon = scene.add.image(0, 0, 'tav_hand').setOrigin(0.5, 1).setVisible(false);
-    this.mug = scene.add.image(0, 0, 'tav_mug').setOrigin(0.5, 1).setVisible(false);
-    scene.fx.add([this.icon, this.mug]);
+    this.icon = scene.add.image(0, 0, handKey(scene, SKIN[this.tone])).setOrigin(0.5, 1).setVisible(false);
+    this.mug = scene.add.image(0, 0, handKey(scene, SKIN[this.tone], true)).setOrigin(0.5, 0.5).setVisible(false);
+    scene.fx.add(this.icon);
+    scene.layer.add(this.mug);        // in the room, so your body can hide it
     this.tag = isMe ? null : txt(scene, 0, 0, name || 'Traveler', { ox: 0.5, oy: 1, size: 12, color: '#7df0ff' }).setDepth(72);
     this.x = 0; this.y = 0; this.dir = DIR_SOUTH; this.walkT = 0;
     this.emote = ''; this.emoteAt = -1e9; this.emoteId = -1; this.seat = null; this.drink = false;
     this.noteAt = 0;
+  }
+
+  setTone(t) {
+    this.tone = t;
+    this.key = this.base.startsWith('hero_') ? heroKey(this.scene, this.base.slice(5), t) : this.base;
+    this.sheet = sheetFor(this.scene, this.key);
+    if (this.img) {
+      this.img.setTexture(this.key);
+      this.icon.setTexture(handKey(this.scene, SKIN[t]));
+      this.mug.setTexture(handKey(this.scene, SKIN[t], true));
+    }
   }
 
   setName(n) { if (this.tag && this.tag.text !== n) this.tag.setText(n); }
@@ -94,6 +137,8 @@ class Avatar {
     const s = this.scene;
     this.x = st.x; this.y = st.y; this.walkT = st.walkT || 0;
     let dir = st.dir, dy = 0;
+    // a toast ends with a drink
+    if (this.emote === 'toast' && now - this.emoteAt >= EMOTE_MS.toast) this.startEmote('sip', now);
     const age = now - this.emoteAt, on = this.emote && (EMOTE_MS[this.emote] === 0 || age < EMOTE_MS[this.emote]);
     if (!on) this.emote = '';
     const moving = this.walkT > 0;
@@ -134,18 +179,34 @@ class Avatar {
     let icon = null, iy = head - 2, angle = 0;
     if (on && this.emote === 'wave') { icon = 'tav_hand'; angle = Math.sin(age / 90) * 0.5; }
     this.icon.setVisible(!!icon);
-    if (icon) this.icon.setTexture(icon).setPosition(Math.round(this.x + 9), Math.round(iy + 4)).setRotation(angle);
-    // the drink: held at your side, raised for a toast, lifted to sip while idle
-    let mugShow = this.drink, mx = this.x + (dir >= 3 && dir <= 5 ? -7 : 7), my = head + 21;
+    if (icon) this.icon.setTexture(handKey(s, SKIN[this.tone])).setPosition(Math.round(this.x + 9), Math.round(iy + 4)).setRotation(angle);
+    // the drink: held at your side, raised for a toast, tipped up to your mouth to sip
+    let mugShow = this.drink, tilt = 0;
+    const left = dir >= 3 && dir <= 5, hand = left ? -1 : 1, back = dir >= 5;      // back: facing away
+    let mx = this.x + hand * 8, my = head + 22;
     if (on && this.emote === 'toast') {
       mugShow = true;
       const t = Math.min(1, age / 450);
-      mx = this.x + 6; my = y - 12 - t * 24;
-      if (age > 450 && !this.sparked) { this.sparked = true; s.floatIcon('tav_spark', mx, my - 8, { rise: 6, ms: 500 }); }
+      mx = this.x + 7; my = y - 16 - t * 24;
+      if (age > 450 && !this.sparked) { this.sparked = true; s.floatIcon('tav_spark', mx, my - 10, { rise: 6, ms: 500 }); }
     } else this.sparked = false;
-    if (on && this.emote === 'idle' && this.drink && age > 900 && age < 1900) { mx = this.x + 3; my = head + 14; }
+    if (on && this.emote === 'sip') {
+      mugShow = true;
+      const up = Math.min(1, age / 350, Math.max(0, (EMOTE_MS.sip - age) / 350));   // lift, drink, lower
+      const facing = dir === 2 || dir === 6 ? 1 : hand;
+      mx = this.x + facing * (8 - (back ? 1 : 5) * up);
+      my = head + 22 - 6 * up;
+      if (age > 350 && age < 1500) {
+        tilt = -facing * (0.75 + 0.3 * Math.min(1, (age - 350) / 900));
+        this.img.y -= Math.floor((age - 350) / 260) % 2;           // gulp
+      }
+      const gulp = Math.floor((age - 350) / 330);
+      if (gulp >= 0 && gulp < 3 && gulp !== this.gulped) { this.gulped = gulp; if (this.isMe) sfx.play('gulp'); }
+      if (age > 1550 && !this.ahh) { this.ahh = true; s.floatIcon('tav_spark', this.x + facing * 9, head + 12, { rise: 6, ms: 500 }); }
+    } else { this.gulped = -1; this.ahh = false; }
     if (on && this.emote === 'dance') mugShow = false;
-    this.mug.setVisible(!!mugShow).setPosition(Math.round(mx), Math.round(my));
+    this.mug.setVisible(!!mugShow).setPosition(Math.round(mx), Math.round(my)).setRotation(tilt).setFlipX(left);
+    this.mug.sortY = (this.img.sortY ?? this.img.y) + (back ? -0.5 : 0.6);
     if (this.tag) this.tag.setPosition(Math.round(s.sx(this.x)), Math.round(s.sy(head - 2)));
   }
 
@@ -354,7 +415,7 @@ export default class TavernScene extends Phaser.Scene {
       if (n.sh) n.sh.setPosition(Math.round(n.x), Math.round(n.y) - 1);
       // a little reaction: a wave back, or a mug raised
       if (n.react && time > n.react.until) { if (n.react.img) n.react.img.destroy(); n.react = null; }
-      if (n.react && n.react.img) n.react.img.setPosition(Math.round(n.x + 8), Math.round(this.headOf(n) + 2)).setRotation(n.react.kind === 'wave' ? Math.sin(time / 90) * 0.5 : 0);
+      if (n.react && n.react.img) n.react.img.setPosition(Math.round(n.x + 8), Math.round(this.headOf(n) + 2)).setRotation(n.react.kind === 'wave' ? Math.sin(time / 90) * 0.5 : -0.9 * Math.min(1, Math.max(0, (time - n.react.from - 500) / 350)));
       if (d.bard && Math.random() < dt / (this.danceBoost > time ? 260 : 900)) this.floatIcon('tav_note', n.x + rand(-10, 10), n.y - 30, { rise: 18, ms: 1100, tint: pick([0xffffff, 0xffd75e, 0xc98aff]) });
     }
   }
@@ -370,9 +431,9 @@ export default class TavernScene extends Phaser.Scene {
 
   react(n, kind, line, ms = 1600) {
     if (!n || n.def.cat || n.react) return;
-    const img = kind ? this.add.image(n.x, n.y - 30, kind === 'wave' ? 'tav_hand' : 'tav_mug').setOrigin(0.5, 1) : null;
+    const img = kind ? this.add.image(n.x, n.y - 30, handKey(this, FOLK[n.def.id] || SKIN[0], kind !== 'wave')).setOrigin(0.5, 1) : null;
     if (img) this.fx.add(img);
-    n.react = { kind, img, until: this.time.now + ms };
+    n.react = { kind, img, from: this.time.now, until: this.time.now + ms };
     if (line) this.say(n, line, ms + 300);
   }
 
@@ -629,6 +690,8 @@ export default class TavernScene extends Phaser.Scene {
     root.add(button(this, bx, 80, bw, 22, 'Back to the tavern', () => this.closeOverlay(), { fill: 0x1f6b3a, hover: 0x2f8f52 }));
     root.add(button(this, bx, 110, bw, 20, 'Leave to Rift Island', () => { this.closeOverlay(); this.leave(); }));
     root.add(txt(this, W / 2, 150, 'Keys: SPACE talk.  1 wave, 2 dance, 3 toast, 4 sit, 5 idle.', { ox: 0.5, size: 12, color: '#c9b8ff' }));
+    root.add(txt(this, W / 2, 168, 'Your skin tone', { ox: 0.5, size: 12, color: '#ffe8c0' }));
+    root.add(toneSquares(this, W / 2 - 37, 192, 14, t => this.me.setTone(t)));
   }
 
   leave() { this.exitTo('Hub', { cls: this.cls, from: 'tavern' }); }
@@ -717,6 +780,9 @@ export default class TavernScene extends Phaser.Scene {
     this.chatter(time, dt);
     if (!this.busy() && time - (this.closedAt || 0) > 200) this.walk(dt, time);
     this.me.drink = !!this.drink;
+    // with a drink in hand you take a sip now and then
+    if (!this.drink || this.walkT > 0 || this.me.emote) this.sipAt = time + 5000;
+    else if (time > this.sipAt && !this.busy()) { this.me.startEmote('sip', time); this.emoteNo++; }
     this.me.draw(time, { x: this.px, y: this.py, dir: this.dir8, walkT: this.walkT, seat: this.seat });
     try { this.drawOthers(time); } catch (err) { if (!this.othersBroke) { this.othersBroke = true; console.error('Tavern players:', err); } }
     if (this.peers) this.peers.update(time);

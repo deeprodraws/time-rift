@@ -30,6 +30,7 @@ import { paintArtifact } from './artifactart.js';
 import { paintDisc } from './descentart.js';
 import { makeAnswerField } from './field.js';
 import DescentScene from './DescentScene.js';
+import { makeTavernBits } from '../core/tavernart.js';
 
 const ORDER = ['descent', 'artifact', 'archive'];     // keys 1, 2, 3
 const GAMES = {
@@ -80,6 +81,7 @@ export default class ArchiveScene extends Phaser.Scene {
     this.picking = false;
     if (!this.scene.get('Descent')) this.scene.add('Descent', DescentScene);
     this.urns = paintArtifact(this);
+    makeTavernBits(this);             // for Archivist Ode, your practice partner
     this.input.keyboard.on('keydown-ESC', () => this.escape());
     ['ONE', 'TWO', 'THREE'].forEach((k, i) => this.input.keyboard.on('keydown-' + k, () => { if (this.picking) this.pick(ORDER[i]); }));
     this.events.once('shutdown', () => this.dropField());
@@ -188,6 +190,7 @@ export default class ArchiveScene extends Phaser.Scene {
       this.say(x + w - 6, y + 2, String(i + 1), { ox: 1, color: '#77748a' });
     });
     this.btn(180, 246, 120, 18, this.backLabel(), () => this.leave());
+    if (sfx.isMuted()) this.btn(316, 246, 132, 18, 'Sound is OFF: turn on', () => { sfx.setMuted(false); sfx.play('find'); this.showGames(); }, { fill: 0x6a2a1a, hover: 0x8a3a24, stroke: 0xff9a5a });
   }
 
   pick(id) {
@@ -270,9 +273,10 @@ export default class ArchiveScene extends Phaser.Scene {
       const root = this.add.container(x, TOP);
       const pillar = this.add.image(0, -8, paintPillar(this)).setOrigin(0.5, 0);
       const ring = this.add.ellipse(0, 0, 50, 12).setStrokeStyle(2, TINT[i]);
-      const key = heroKey(this, cls, i ? 0 : myTone()), sheet = sheetFor(this, key);
+      const ode = i === this.partner;       // the real Archivist, from the tavern library
+      const key = ode ? 'tav_reader' : heroKey(this, cls, i ? 0 : myTone()), sheet = ode ? null : sheetFor(this, key);
       const hero = this.add.image(0, 3, sheet || key, sheet ? heroFrame(DIR_SOUTH, 0) : undefined).setOrigin(0.5, 1);
-      hero.setScale(Math.min(2, 44 / hero.height));
+      hero.setScale(ode ? 1.35 : Math.min(2, 44 / hero.height));
       const name = txt(this, 0, 16, p.name, { ox: 0.5, oy: 0.5, color: COLORS[i] }).setStroke('#120a18', 3);
       const hearts = Array.from({ length: RULES.lives }, (_, k) => txt(this, (k - 1) * 13, 29, '\u2665', { ox: 0.5, oy: 0.5, color: '#ff5a6e' }).setStroke('#120a18', 3));
       const deep = txt(this, 0, 41, '', { size: 12, ox: 0.5, oy: 0.5, color: '#7df0ff' }).setStroke('#120a18', 3);
@@ -298,7 +302,8 @@ export default class ArchiveScene extends Phaser.Scene {
 
     const banner = this.say(240, 112, '', { ox: 0.5, oy: 0.5, color: '#ffffff', align: 'center', wrap: 420, spacing: -2 }).setStroke('#120a18', 5);
     const word = this.say(240, 242, '', { ox: 0.5, oy: 0.5, color: '#ffffff' }).setStroke('#120a18', 4);
-    this.live = { number, question, time, seconds, tablets, banner, word, seats, urn, wordUntil: 0, reason: '' };
+    const alert = this.say(240, 76, "IT'S ABOUT TO BURST!", { title: true, size: 8, ox: 0.5, oy: 0.5, color: '#ff5a4a' }).setStroke('#120a18', 5).setVisible(false);
+    this.live = { number, question, time, seconds, tablets, banner, word, seats, urn, alert, wordUntil: 0, reason: '', tick: 6, alarmAt: 0 };
     this.cheer(1600, 0.7);
     sfx.play('rumble');
     this.makeField();
@@ -350,7 +355,7 @@ export default class ArchiveScene extends Phaser.Scene {
     const word = (str, color) => { L.word.setText(str).setColor(color); L.wordUntil = this.time.now + 3000; };
     for (const e of events) {
       if (e.type === 'accept') {
-        sfx.play(e.rarity === 'deep' ? 'super' : 'ok');
+        sfx.play(e.rarity === 'deep' ? 'find' : 'ok');
         word(`${e.name}!${e.rarity === 'deep' ? '  A DEEP CUT!' : e.rarity === 'uncommon' ? '  Nice one.' : ''}`, e.rarity === 'deep' ? '#7df0ff' : '#8fe88f');
         this.fly(e);
         this.cheer(e.rarity === 'deep' ? 1600 : 800, e.rarity === 'deep' ? 1 : e.rarity === 'uncommon' ? 0.6 : 0.3);
@@ -385,7 +390,7 @@ export default class ArchiveScene extends Phaser.Scene {
         sfx.play('whoosh');
         if (this.field) { this.field.value = ''; this.field.disabled = true; this.field.placeholder = 'A new question...'; }
       } else if (e.type === 'over') {
-        sfx.play('super');
+        sfx.play(this.partner >= 0 && s.winner === this.partner ? 'lose' : 'win');
         this.cheer(4000);
         this.time.delayedCall(2600, () => this.showEnd());
       }
@@ -433,7 +438,7 @@ export default class ArchiveScene extends Phaser.Scene {
 
   explode(i) {
     const urn = this.live.urn, seat = this.live.seats[i];
-    sfx.play('boom');
+    sfx.play('explode');
     this.cameras.main.flash(300, 255, 190, 110);
     this.cameras.main.shake(420, 0.018);
     for (const [c, n, d] of [[0xff6a2a, 30, 90], [0xffd75e, 26, 70], [0xe0a83c, 16, 46], [0x7df0ff, 12, 60]]) burst(this, urn.x, urn.y, c, n, d);
@@ -458,7 +463,7 @@ export default class ArchiveScene extends Phaser.Scene {
       const from = urn.seat < 0 ? { x: seat.x, y: 100 } : { x: urn.x, y: urn.y };
       urn.hop = { from, t0: this.time.now, ms: urn.seat < 0 ? 500 : 380 };
       urn.seat = s.seat;
-      if (turn) sfx.play('whoosh');
+      if (turn) sfx.play('pass');
     }
     const level = dangerOf(s, this.clock);
     if (level !== urn.level) { urn.level = level; urn.body.setTexture(this.urns[level]); if (level) sfx.play('crack'); }
@@ -470,7 +475,24 @@ export default class ArchiveScene extends Phaser.Scene {
     urn.body.setScale(1 + [0.02, 0.04, 0.08, 0.16][level] * Math.sin(time / [320, 200, 110, 60][level]));
     urn.glow.setAlpha(turn ? 0.35 + level * 0.2 + 0.1 * Math.sin(time / 120) : 0.3);
     // it ticks, faster and faster
-    if (turn && this.time.now > urn.tickAt) { urn.tickAt = this.time.now + [900, 600, 340, 170][level]; sfx.play('select'); }
+    if (turn && this.time.now > urn.tickAt) { urn.tickAt = this.time.now + [900, 600, 340, 170][level]; sfx.play('tick'); }
+  }
+
+  // Sound and words that time is nearly up.
+  warn(s, left) {
+    const L = this.live, turn = s.phase === 'turn';
+    const burst = this.mode === 'artifact' && turn && s.fuseEnd - this.clock < 4500;
+    L.alert.setVisible(burst && Math.floor(this.time.now / 250) % 2 === 0);
+    if (burst && this.time.now >= L.alarmAt) {
+      // faster as it gets closer
+      L.alarmAt = this.time.now + Math.max(360, (s.fuseEnd - this.clock) / 5);
+      sfx.play('alarm');
+      sfx.play('heartbeat');
+    }
+    if (this.mode !== 'archive') return;
+    const secs = turn ? Math.ceil(left / 1000) : 6;
+    if (secs < L.tick && secs > 0 && secs <= 5) sfx.play('tick');
+    L.tick = secs > 5 ? 6 : secs;
   }
 
   // A beam from the vault onto whoever must answer, redder as time runs out.
@@ -601,6 +623,7 @@ export default class ArchiveScene extends Phaser.Scene {
       if (!seat.fallen) seat.hero.setY(3 - (mine && Math.sin(time / 160) > 0 ? 2 : 0) - (s.winner === i ? Math.round(Math.abs(Math.sin(time / 180)) * 8) : 0));
       seat.deep.setText(p.deep && !p.out ? '\u2605'.repeat(p.deep) + ' deep' : '');
     });
+    this.warn(s, left);
     this.spot(lit, this.mode === 'artifact' ? dangerOf(s, this.clock) === 3 : left < 5000);
     this.moveArtifact(time);
   }

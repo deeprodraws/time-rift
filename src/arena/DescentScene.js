@@ -252,7 +252,7 @@ export default class DescentScene extends Phaser.Scene {
     put(this.add.rectangle(84, 178, 312, 86, 0x120e1c, 0.96).setOrigin(0).setStrokeStyle(2, t ? num(t.color) : 0x77748a));
     if (t) {
       const rank = TIERS.indexOf(t);
-      sfx.play(['ok', 'ok', 'ok', 'pickup', 'super', 'super'][rank]);
+      sfx.play(['ok', 'ok', 'pickup', 'find', 'find', 'treasure'][rank]);
       line(190, f.name.length > 26 ? f.name : `${f.name}!`, { color: '#ffffff' });
       line(206, `${t.name.toUpperCase()}  +${t.points}`, { title: true, size: 8, color: t.color });
       line(219, t.note, { color: '#c9b8ff' });
@@ -296,7 +296,7 @@ export default class DescentScene extends Phaser.Scene {
     store({ ...saved, best: Math.max(saved.best || 0, d.points), ...(first ? { day: daySeed(), score: d.points } : {}) });
     this.depth = this.depthTo = d.points;
     this.clearPage();
-    sfx.play('super');
+    sfx.play(d.points ? 'win' : 'lose');
     this.plate(14, 5, 452, 236, 0.95);
     this.say(240, 17, `YOU REACHED ${yearText(yearAt(d.points))}`, { title: true, size: 12, ox: 0.5, oy: 0.5, color: '#7df0ff' });
     const note = this.today && !first ? `  (today's score stays ${saved.score})` : record && d.points ? '  New best!' : '';
@@ -368,7 +368,7 @@ export default class DescentScene extends Phaser.Scene {
     L.time.scaleX = left / DIVE.time;
     L.time.setFillStyle(left < 5000 ? 0xff5a4a : left < 10000 ? 0xffc04a : 0x8fe88f);
     L.seconds.setText(open ? String(secs) : '');
-    if (open && secs < L.hurry) { L.hurry = secs; if (secs) sfx.play('select'); }
+    if (open && secs < L.hurry) { L.hurry = secs; if (secs) sfx.play(secs <= 5 ? 'tick' : 'select'); if (secs === 5) sfx.play('alarm'); }
     if (this.time.now > L.wordUntil) L.word.setText('');
 
     L.sockets.forEach((k, i) => { if (i === d.index && open) k.gem.setStrokeStyle(1, Math.sin(time / 150) > 0 ? 0xffffff : 0x7df0ff); });

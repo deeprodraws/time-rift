@@ -289,6 +289,7 @@ export function paintTavern(scene) {
   k.floor(14, 218, 136, 104, ['#4a3a3a', '#50403e', '#463634', '#4e3c38', '#443232']);
   // the bar: one step up, lighter boards
   k.floor(344, 72, 122, 116, ['#8a5a3a', '#80523a', '#93603e', '#86583a', '#7c5034']);
+  P('#3e2618', 340, 118, 4, 74); P('#a8704a', 340, 118, 1, 74); P(O, 339, 118, 1, 75);   // the step along the bar's open side
   P('#3e2618', 344, 188, 36, 4); P('#6a4430', 344, 188, 36, 1); P(O, 344, 192, 36, 1);   // the step down at the bar's mouth
   // the stairs landing and the Arena hall: stone
   k.stones(208, 72, 48, 28, ['#6a6058', '#7a7068', '#706458', '#857a70'], '#3a3230');
@@ -397,17 +398,17 @@ export function paintTavern(scene) {
   }, [86, 164, 12, 6]);
   sprite('plant2', 20, 20, 22, 120, s => s.plant(10, 20, true), [16, 114, 12, 6]);
   // the half wall between the nook and the main hall
-  vwall('hw_hearth', 168, 174, 100, 202, HALF);   // leaves a narrow doorway by the stairs
-  post('p_hearth1', 171, 106); post('p_hearth2', 171, 202);
+  vwall('hw_hearth', 168, 174, 100, 124, HALF);   // a stub: the nook is wide open to the hall
+  post('p_hearth1', 171, 106); post('p_hearth2', 171, 124);
   // a footstool, a basket of yarn and a stack of cushions fill the nook
   sprite('footstool', 14, 10, 66, 170, s => { s.P(O, 1, 0, 12, 7); s.P('#9a3a2e', 2, 1, 10, 4); s.P('#a8463a', 2, 1, 10, 1); s.P('#5a1a16', 2, 5, 10, 1); s.P(O, 2, 7, 2, 3); s.P(O, 10, 7, 2, 3); }, [60, 164, 12, 6]);
   sprite('yarn', 14, 12, 150, 114, s => {
     s.P(O, 1, 4, 12, 8); s.P('#a8704a', 2, 5, 10, 6); for (let x = 3; x < 12; x += 2) s.P('#8a5a3a', x, 5, 1, 6);
     s.E(O, 5, 4, 3, 3); s.E('#3f86b5', 5, 4, 2, 2); s.E(O, 9, 3, 3, 3); s.E('#e8b84a', 9, 3, 2, 2); s.P('#e8b84a', 11, 6, 2, 1);
   }, [144, 108, 12, 6]);
-  sprite('cushions', 18, 12, 156, 186, s => {
+  sprite('cushions', 18, 12, 30, 196, s => {
     s.E(O, 9, 9, 8, 3); s.E('#2f7a5a', 9, 9, 7, 2); s.E(O, 9, 6, 7, 3); s.E('#c79a2e', 9, 6, 6, 2); s.E(O, 9, 3, 6, 3); s.E('#a8463a', 9, 3, 5, 2);
-  }, [147, 180, 18, 6]);
+  }, [21, 190, 18, 6]);
 
   // ===== 3. the Codex library (bottom left) =====
   // the wall between the nook and the library, with an arch in it.
@@ -429,20 +430,20 @@ export function paintTavern(scene) {
     });
     for (let x = 0; x < w; x += 24) { Q('#4a2e20', x, y, 2, fh); }
   };
-  hwall('lw_left', 14, 110, 202, 218, FULL, shelfFace);
-  hwall('lw_right', 140, 156, 202, 218, FULL, shelfFace);
+  hwall('lw_left', 14, 94, 202, 218, FULL, shelfFace);
+  hwall('lw_right', 152, 156, 202, 218, FULL, shelfFace);
   // the arch over the doorway: only its top, so you walk under it
-  sprite('lw_arch', 30, 16 + 10, 125, 202 - FULL + 26, s => {
+  sprite('lw_arch', 58, 16 + 10, 123, 202 - FULL + 26, s => {
     const Q = s.P;
-    fullCap(s, 30, 16);
-    Q('#3e2618', 0, 16, 30, 10);
-    for (let x = 0; x < 30; x++) {   // round underside
-      const t = Math.abs(x - 14.5) / 15, dy = Math.round((1 - Math.sqrt(1 - t * t)) * 8);
+    fullCap(s, 58, 16);
+    Q('#3e2618', 0, 16, 58, 10);
+    for (let x = 0; x < 58; x++) {   // round underside
+      const t = Math.abs(x - 28.5) / 29, dy = Math.round((1 - Math.sqrt(1 - t * t)) * 8);
       Q('#2a1a12', x, 16 + 2 + dy, 1, 8 - dy); Q('#c79a2e', x, 16 + 1 + dy, 1, 1);
     }
     // a little plaque on top of the arch: CODEX
-    Q(O, 4, 3, 22, 10); Q('#2a4f5a', 5, 4, 20, 8); Q('#7df0ff', 5, 4, 20, 1);
-    s.label('CODEX', 5, 24, 6, '#f4d03f', 0);
+    Q(O, 18, 3, 22, 10); Q('#2a4f5a', 19, 4, 20, 8); Q('#7df0ff', 19, 4, 20, 1);
+    s.label('CODEX', 19, 38, 6, '#f4d03f', 0);
   }, null, 218);
   vwall('lw_side', 150, 156, 218, 322, FULL);
   // inside: a teal rug, the lectern with the Codex on it, a reading chair, a desk
@@ -586,8 +587,8 @@ export function paintTavern(scene) {
   sprite('barrels', 24, 16, 452, 150, s => { s.barrel(1, 16); s.barrel(12, 16); }, [440, 142, 24, 8]);
   sprite('crates', 28, 26, 452, 182, s => { s.crate(2, 26); s.crate(14, 26); s.crate(8, 15); }, [438, 174, 28, 8]);
   // its half wall and the rail along its front edge
-  vwall('hw_bar', 338, 344, 100, 188, HALF);
-  post('p_bar1', 341, 106); post('p_bar2', 341, 188);
+  vwall('hw_bar', 338, 344, 100, 118, HALF);      // a stub: step up into the bar from the side
+  post('p_bar1', 341, 106); post('p_bar2', 341, 118);
   sprite('bartable2', 22, 22, 378, 160, s => { s.roundTable(11, 22, 8); s.mug(5, 12, '#6a7a8a'); s.candle(12, 12, 3); }, [370, 152, 16, 8]);
   hwall('hw_barfront', 380, 466, 184, 190, HALF);
   post('p_bar3', 383, 190);
