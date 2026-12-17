@@ -39,7 +39,7 @@ export const TAVERN_PEOPLE = [
     chat: ['Shh.', 'Hmm. Fascinating.', 'Shh. Some of us are reading.', 'Turn the page... softly.'],
     talks: [
       ['Welcome to the quiet corner. That book on the stand is the Historical Codex.',
-        'One day every era you finish will write its pages in it. For now most of the pages are blank. The Codex is still being written.'],
+        'What you discover writes its own pages in it. Some are still blank. Go and find what belongs there.'],
       ['Shh. Read, think, then speak. In that order.'],
       ['People ask why the Codex glows. I tell them it is excited to be read.']
     ] },

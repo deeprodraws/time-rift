@@ -3,7 +3,7 @@
 // Walk in through the clock tower door on Rift Island and down the stairs. Inside:
 // a fire, a bar with free (and alcohol-free) drinks, a bard, people who chat
 // with each other, a quiet Historical Codex corner and the doorway to the
-// Knowledge Arena (arena/ArchiveScene.js). The Codex is still on its way. Other players who are in the
+// Knowledge Arena (arena/ArchiveScene.js). Other players who are in the
 // tavern at the same time show up too (net/TavernPeers.js).
 //
 // Things you can do: talk (SPACE), and five emotes, by key or by clicking the
@@ -22,6 +22,7 @@ import { dirOf, heroFrame, sheetFor, DIR_SOUTH } from '../core/heroanim.js';
 import { heroKey, myTone, toneSquares } from '../core/skin.js';
 import { sfx } from '../core/sfx.js';
 import { clamp, rand, pick } from '../core/util.js';
+import { openCodex } from '../progress/index.js';
 import { TAV_SPAWN, ARENA_DOOR, paintTavern, makeTavernBits, bakeTavernLight } from '../core/tavernart.js';
 import { TAVERN_PEOPLE, TAVERN_CHATS, TAVERN_DRINKS } from '../data/tavern.js';
 import { TavernPeers } from '../net/TavernPeers.js';
@@ -661,20 +662,8 @@ export default class TavernScene extends Phaser.Scene {
     if (words) { sfx.play('talk'); this.dialog.say(words.map(text => ({ name: '', text }))); }
   }
 
-  // The Codex itself is built elsewhere (the progression work). When that
-  // code is in the game it registers a function under 'openCodex' in the
-  // game registry, and the lectern opens it. Until then: a placeholder.
-  openCodex() {
-    const open = this.registry.get('openCodex');
-    if (typeof open === 'function') {
-      try { open(this, { from: 'tavern' }); return; } catch (err) { console.error('Codex:', err); }
-    }
-    sfx.play('talk');
-    this.dialog.say([
-      { name: 'The Historical Codex', text: 'A huge glowing book. Its first page reads: "Every person, event and artifact you discover will be written here."' },
-      { name: 'The Historical Codex', text: 'The rest of the pages are still blank. The Codex is coming soon.' }
-    ]);
-  }
+  // The book on the stand is the real Codex (src/progress).
+  openCodex() { openCodex(this); }
 
   openArena() {
     this.exitTo('Archive', { cls: this.cls, back: { scene: 'Tavern', data: { cls: this.cls, from: 'arena' } } });
