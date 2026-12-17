@@ -50,6 +50,8 @@ Format: `Lane | date | branch @ last commit | done | half-done | exact next step
 - Music | 2026-12-16 | `music-2` (pushed, includes `music`) | Loop endings: quiet ending fades and restarts, loud ending rests 2.5 s. All 18 recorded songs tested in headless Chrome. D picked Ch17 Boss A, Ch18 Cutscene A, Ch18 Colonies B, Ch18 Boss B, Ch19 Cutscene A. | Those five are not downloaded (limit used up Dec 16, last download 7:41 PM). | 1) Dec 17 about 4:17 PM (if still 0 left, 7:50 PM): download the five, save as mp3 in `assets/music/chNN/` at about -15 LUFS (boss -12), add to `soundtrack.js`, run `python tools/music_ends.py`, push. 2) Code-1 merges `music-2`. The daily-music-download task stays PAUSED. | Nothing broken. |
 
 ## Merge queue (Code-1)
+**MERGING NOW: Code-1, 2026-12-16, `plaques` + `smoke` (branch `merge-plaques`). No other merges until this line is gone.**
+
 Pushed and waiting for Code-1 to merge into `all-chapters`. Merged already: `fix-title-doors`, `cutscenes-1-4`, `coop-core`, `chapter-23` to `chapter-30`, `graphify`.
 1. `coop-polish` (74b4c74): small, ready
 2. `tavern` + `arena` (same commit e499f8e): after D plays them. Needs D's Firebase rules publish for other players
