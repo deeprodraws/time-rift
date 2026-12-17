@@ -33,7 +33,7 @@ There is no Code-2. Older rows that say Code-2 mean Code-3.
 
 ## Builders: at most 2 at once
 Only 2 chats may be writing code at the same time. The others read, test, merge or wait. Merging and testing do not count as building.
-- **Building now:** Duet (`arena-coop` bosses, `courtroom`), D's cutscene chat (ch9 to 11)
+- **Building now:** Duet (`arena-coop` bosses, `courtroom`)
 - **Not building:** Code-1 (merges and play-tests). Code-1 stopped 2026-12-16, see Handoffs.
 To start building, a third chat waits until one of these two writes "stopped" here and pushes. Change this list when you start or stop.
 
@@ -105,7 +105,7 @@ Only Code-1 fixes conflicts in these. Everyone else notes the change in their ro
 | Music: ElevenMusic tracks for ch16 to 30 (D asked directly, Dec 16) | D's music chat (stopped) | `music` (from `all-chapters`, pushed) | First batch done 2026-12-16, not merged: ch16 cutscene, walking, boss and ch17 cutscene, walking, level-matched. Each plays in the right place (checked in a browser, muted; D has not heard them in the game) | Code-1 merges (edits `src/core/soundtrack.js`). Next batch, chapter order: Ch17 Boss, then Ch18. D picks A or B first |
 | Music batch 2: TR Ch17 Boss (A), Ch18 Cutscene (A), Ch18 Colonies (B), Ch18 Boss (B), Ch19 Cutscene (A), and a loop ending for every recorded track (D asked directly, Dec 16) | D's music chat 2 | `music-2` (from `music` + `all-chapters`) | Loop endings done and pushed (all 18 songs tested). The five tracks are NOT downloaded yet: the daily limit was used up. Touches `src/core/music.js`, new `src/core/loopends.js`, `tools/music_ends.py` | Download after the limit resets (Dec 17), import, run `python tools/music_ends.py`, then Code-1 merges |
 | Painted cutscenes, chapters 27 and 28 (D asked directly, Dec 16) | D's cutscene chat (27/28) (stopped) | `cutscenes-27-28` (pushed, from `scenery`) | Done 2026-12-16, not merged. All 10 shots repainted and played in the game with no errors. D has not approved them; not tried on a Chromebook | Code-1 merges after `smoke` and `scenery`. Details in `docs/handoff-playtest.md` |
-| Painted cutscenes, chapters 9, 10 and 11 (D asked directly, Dec 16) | D's cutscene chat (9 to 11) | `cutscenes-9-11` (from `scenery`) | Claimed 2026-12-16, building. Will add one line per shot set to `src/cutscenes/index.js` (shared file) | Repaint 16 shots, one chapter at a time |
+| Painted cutscenes, chapters 9, 10 and 11 (D asked directly, Dec 16) | D's cutscene chat (9 to 11) (stopped) | `cutscenes-9-11` (pushed, from `scenery`) | Done 2026-12-16, not merged. All 16 shots painted and played in the game with no errors. D has not approved them; not tried on a Chromebook. Added ch9, ch10, ch11 to `src/cutscenes/index.js` | Code-1 merges after `smoke` and `scenery`. Details in `docs/handoff-playtest.md` on that branch |
 | Rift Island layout plan: leftover buildings and people from the first island (D asked directly, Dec 16) | D's island chat | `island-plan` | Done 2026-12-16 (stopped): four layouts (D: clockwork wheel added) with pictures in `docs/rift-island-layout.md` on `island-plan`. No game code | D picks a layout. Building it touches `islands.js` and `HubScene.js` (Code-1's lane) |
 
 ## Boss fights: D's new plan (Dec 15)
