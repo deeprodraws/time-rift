@@ -155,7 +155,7 @@ const MOODS = {
   'Pamphlet Seller': { 'Force one: ideas! Rousse': 'happy', 'Read all about it. Kings': 'happy' },
   'Potato Seller': { 'Force two: people. Since': 'happy', 'But more children means ': 'worried', 'France grew by half in f': 'happy' },
   'Home Weaver': { 'Rich businessmen now ask': 'angry', 'Home work for wages. Som': 'happy' },
-  'Maximilien Robespierre': { 'I am a lawyer, and I kno': 'angry', 'Well led. Go and tell th': 'angry', 'We gave France the metri': 'worried', 'My own turn at the guill': 'sad' },
+  'Maximilien Robespierre': { 'I am a lawyer, and I kno': 'angry', 'Well led. Go and tell th': 'happy', 'We gave France the metri': 'worried', 'My own turn at the guill': 'sad' },
   'Guard at the Bastille': { 'July 14, 1789. The crowd': 'surprised', 'Still, it became the gre': 'happy', 'Stone walls are no match': 'happy' },
   'French Peasant': { 'We seized the manor reco': 'happy', 'Bad harvests in 1787 and': 'angry', 'Bad harvests deepened th': 'worried', 'No more landlord dues. I': 'happy' },
   'Paris Artisan': { 'Have you heard the new s': 'happy', 'We feel this country is ': 'happy', 'I hum it at work. My nei': 'happy' },
