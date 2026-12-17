@@ -33,7 +33,7 @@ There is no Code-2. Older rows that say Code-2 mean Code-3.
 
 ## Builders: at most 2 at once
 Only 2 chats may be writing code at the same time. The others read, test, merge or wait. Merging and testing do not count as building.
-- **Building now:** D's island chat (Rift Island), D's Codex chat (`codex-revamp`). Duet stopped (D said so, Dec 17).
+- **Building now:** D's island chat (Rift Island). Duet and D's Codex chat stopped (Dec 17).
 - **Building now:** Island chat 2 (`island-revamp`)
 - **Not building:** Code-1 (merges and play-tests). Code-1 stopped 2026-12-16, see Handoffs.
 To start building, a third chat waits until one of these two writes "stopped" here and pushes. Change this list when you start or stop.
@@ -56,7 +56,7 @@ Format: `Lane | date | branch @ last commit | done | half-done | exact next step
 Pushed and waiting for Code-1 to merge into `all-chapters`. Merged already: `fix-title-doors`, `cutscenes-1-4`, `coop-core`, `chapter-23` to `chapter-30`, `graphify`. Also merged 2026-12-16: `plaques` (with `later-fixes` up to fd75039) and `smoke`. Not merged: `later-fixes` 47a6465 (ch30 cutscenes, local only, not pushed).
 1. `coop-polish` (74b4c74): small, ready
 2. `tavern` + `arena` (same commit e499f8e): after D plays them. Needs D's Firebase rules publish for other players
-3. `progression` (ae223df): needs a browser play-test first
+3. `codex-revamp` (5348170, replaces `progression`): ready after D looks
 4. `arena-coop` (9fa0e17): after a browser play-test, solo and 2 players
 Not queued: `descent` (in progress), `art-kit` (D decides), `boss-designs` (docs only, D decides).
 
@@ -83,7 +83,7 @@ Only Code-1 fixes conflicts in these. Everyone else notes the change in their ro
 | Knowledge Arena | Code-3 | `arena` (same commit as `tavern`) | Pushed, not merged. One computer, 1 to 4 players | Merge together with `tavern`. `ArchiveScene.js` and `main.js` will clash: keep the `back` setting from `arena`, and keep the hub stairs too |
 | Knowledge Arena, both Krillion-style games: The Descent (solo) and Pass the Artifact (1 to 4 players, one computer) | D's Descent chat (stopped, usage limit) | `descent-play` (pushed, from `descent`) | Screens done, walked from Rift Island in headless Chrome, not merged. Still 21 questions | D plays it. Then about 40 more questions. Dec 16, D asked: sitting and arena hall fixed (`TavernScene.js`, `tavernart.js`, Duet's tavern) and the tower door line in `HubScene.js` (Code-1's). Also openings, drinking, arena sounds (new entries in `src/core/sfx.js`) |
 | Publish Firebase rules for tavern and arena | D | `tavern` (`firebase-rules.json`) | Waiting on D | D publishes the rules (other players need them) |
-| Progression: Codex and achievements | D's Codex chat | `codex-revamp` (from `all-chapters` + `progression`) | Building. Edits `src/progress/`, `data/progress/`; resolves `progression` merge conflicts in `src/main.js`, `HubScene.js` (small), `BattleScene.js`, `ResultsScene.js` on own branch. Island chat: call `openCodex(scene)`, please do not edit `src/progress/` | Build, test, push. Code-1 merges |
+| Progression: Codex and achievements | D's Codex chat (stopped) | `codex-revamp` @ 5348170 (pushed) | Done, not merged. Codex by unit, Lantern Keeper reads achievements, entries for ch16-30. Checker passes; ch7, 16, 30 tried in browser. Island: Memory Tree calls `openCodex(scene)`, lanterns use `litUnits()` (both in `src/progress/index.js`) | D looks, Code-1 merges. Small `HubScene.js` change: import, `attachHub`, two menu buttons |
 | Art kit and style guide | open | `art-kit` (93efa1b) | Pushed, not merged | D decides whether to merge |
 | Boss rework ch16 to 30 (see "Boss fights: D's new plan" below) | Duet | designs on `boss-designs`, build on `arena-coop` | Designs done (15 specs). `arena-coop` (1e7d06c) pushed, not merged: 1 to 4 player arena layer (`src/fight/team.js`) and all 15 bosses done: ch16 Admiral, ch17 Overseer, ch18 Iron Leviathan, ch19 Iron Caudillo, ch20 Marble Warship, ch21 Twin Engines, ch22 Endless Stalemate, ch23 Architect of Order, ch24 Axis of Aggression, ch25 Yellow Dragon, ch26 Iron Warden, ch27 Iron General, ch28 Border Drawer, ch29 Dividing Line, ch30 Rift Storm, each with its own arena look. Bot watch page in `tools/watch` with a button per boss. Node tests `tools/test_arena_team.mjs` and `tools/test_arena.mjs` pass, and all 15 bosses are won by bots in node, solo and 2 players. NOT browser-tested | Play-test solo and with 2 players in a room, then merge owner merges. Touches `arena.js`, `BattleScene.js` (arena now also opens for rooms), the boss files and `mod.js` of ch16 to 30. Nobody else reworks the ch16 to 30 bosses |
 | Courtroom minigame "Make the Case" (D approved building Dec 16) | Duet | `courtroom` (design on `courtroom-design`) | Valladolid 1550 case plays solo and co-op (fake 2-3 player room) in headless tests, not browser-tested yet. New files only in `src/courtroom/`, `data/courtroom/`, `tools/court/` (dev page) | Opens with `openCourt(scene, 'ch12')` from `src/courtroom/index.js`, adds its own scene, no main.js change. A ch12 world trigger would be Code-3's lane, not asked yet. Not for merging until D play-tests |
