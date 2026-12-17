@@ -20,7 +20,7 @@ Chapter 30: new house fronts, cathedral, restaurant, bank, fountain, stalls, tan
    - On a very slow computer (under about 16 frames a second) the hero can stop a pixel short of a door and not go in. Also `src/core/doors.js` (the `near.top + 11` limit).
    - Stalingrad, the Pacific and the ch25 halls have signs but no rooms.
    - Added later the same day: chapter 2 (30 rooms, had none) and chapter 3 (41 rooms, had 1). Every door was entered in the real game. A door drawn across two tiles uses a half number in `at`, such as `[19.5, 9]`. The rooms in Samarkand and Kiev open only after the story opens those cities.
-5. Cutscene smoke. `src/cutscenes/smoke.js` plus edits in the cutscene files. Helper was cut off, UNREVIEWED and maybe half done. Look at every scene with smoke.
+5. ~~Cutscene smoke.~~ DONE on branch `smoke` (from `later-fixes`, not pushed). Every painted shot was rendered and looked at: fine. The older cutscenes (ch5 to 15, 26) still drew circles, now painted too: `src/core/cine.js` (puffs, muskets, cannons, blasts), `src/core/backdrops.js` (gun smoke, clouds, chimney, volcano), helpers at the end of `src/cutscenes/smoke.js`. All 85 older shots play with no errors. Whoever merges: take `smoke` after or with `later-fixes`. New cutscenes (ch5 to 8) should use `smoke.js`, not ovals.
 6. Redraw weak buildings and scenery in chapters 23 to 29, one chapter per chat.
 7. Graphify repo steps: the graphify branch is now merged in origin/all-chapters. Pull it in, then `graphify claude install`, `graphify extract . --code-only`, `graphify cluster-only . --no-label`. Tell D the result.
 8. Push the branch, update the row in BOARD.md, send D pictures.
