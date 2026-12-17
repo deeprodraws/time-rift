@@ -1,5 +1,7 @@
 # Handoff: D's play-test fixes (branch later-fixes, not pushed)
 
+**2026-12-16, Code-1:** `plaques` (with `later-fixes` up to fd75039) and `smoke` are merged into `all-chapters`. The three door notes under job 4 are FIXED in `src/core/doors.js`. All 30 chapters pass `walkdoors.mjs`. A "no go in hint" line in its output for a door next to a sign is expected (the sign hint wins). `TIMEOUT []` after "no errors" is harmless. Not merged: `later-fixes` 47a6465 (ch30 cutscenes, not pushed). Jobs 2, 6, 7 and 8 are unchanged.
+
 Work in `.claude/worktrees/later-fixes`. Do ONE numbered job per chat. Do not merge, only Code-1 merges into all-chapters.
 
 ## In the branch, seen in pictures
