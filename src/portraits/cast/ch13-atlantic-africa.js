@@ -4,6 +4,7 @@
 // moods: how a line starts -> which face (else neutral).
 import { tonsure, topknot, sleek, short, shaggy, bun, cap } from '../cast16.js';
 import { BLACK, BROWN, GREY, GINGER, FAIR, GOLD, tunic, wrapRobe, plain, drape, doublet, armour, habit, hairCap } from '../cast16.js';
+import { folk } from '../townsfolk-late.js';
 
 const WHITE = ['#6c5c70', '#b8acb8', '#e4dcd8', '#fffaf0'];
 const SALT = ['#241c28', '#4a3e4a', '#7a6c74', '#aca0a4'];   // dark going grey
@@ -522,5 +523,27 @@ export default {
     body: B => { tunic(B, ['#1c4c44', '#2f7d6d', '#48a48c']); },
     hat: (H, h) => { short(H, h); },
     moods: { 'Zumbi is': 'happy' }
-  }
+  },
+
+  // townsfolk
+  'Kongo Courtier': folk('deep square broad black goatee', 'round #c8402a #f08a5a', 'cap #f08a5a #c8262c', 'chain'),
+  'Church Teacher': folk('light long long brown old gl', 'habit #5a4a3a', 'hood #5a4a3a', 'cross'),
+  'Cloth Maker': folk('deep round broad black', 'drape #3f5aa8 #d6432e', 'balding', 'shuttle #f0c040'),
+  'River Trader': folk('deep wide broad black full mo', 'robe #e8e0d0 #3f5aa8', 'wrap+bare #3f5aa8 #f0c040', 'gold'),
+  'Kongo Grandmother': folk('deep soft small white f old', 'dress #c9883a #b8312a', 'scarf #3f5aa8 #f4d03f', 'beads', { 'The ships want mostly yo': 'sad', 'Whole families are broke': 'sad' }),
+  'Kongo Farmer': folk('deep gaunt broad black stubble', 'plain #8a7a5a #5a4630', 'wrap+bare #e8d8b0 #7a5a3a', 'hoe', { 'Small states here quarre': 'sad' }),
+  'Palace Elder': folk('deep long straight white long old bald lid', 'robe #f1ece0 #b8312a', 'cap #b8312a #ffd25a', 'staff'),
+  'Young Caster': folk('brown narrow small black wide', 'apron #8a5a3a #6a4024', 'band #5a3a2a', 'hammer', { 'African metalworkers, we': 'happy' }),
+  'Court Official': folk('light narrow hooked brown thick', 'vest #7a2a2a #e8e0d0', 'tricorn #22202e #c9ccd6', 'scroll'),
+  'Asante Soldier': folk('deep square broad black jawbeard', 'armor #b8312a #ffd25a', 'band+crop #e8c450', 'musket'),
+  'Family Elder': folk('deep wide broad white full mo old bald', 'drape #2f8a4a #f0c040', 'bald', 'staff', { 'Some servants in a house': 'sad' }),
+  'Apprentice Weaver': folk('deep round small black child wide', 'drape #3f5aa8 #f0c040', 'crop', 'spindle'),
+  'Market Woman': folk('deep wide small black f ear', 'drape #3f7a5a #e8c450', 'wrap #e8c450 #b8312a', 'basket #d8402c'),
+  'Fort Clerk': folk('rosy narrow long ginger goatee mo gl', 'round #2a2838 #ffffff', 'brim+long #22202e #4a4458', 'book #5a3a22', { 'Between 1501 and 1867 ab': 'angry' }),
+  'Palmares Mother': folk('brown round broad black f', 'plain #d6432e #3f5aa8', 'scarf #f4f1e8 #3f5aa8', '', { 'There were far fewer wom': 'sad' }),
+  'Healer': folk('brown gaunt straight grey f old ear', 'drape #6a7a4a #c8a050', 'wrap #7a3a5a #e8c474', 'plant #c8d880'),
+  'Palmares Farmer': folk('brown square broad black mo stubble', 'vest #5a6a3a #c8b890', 'straw #d8b868', 'hoe'),
+  'Woodcarver': folk('deep soft broad salt goatee', 'plain #e8dcc0 #7a5a3a', 'cap #b8312a #e8dcc0', 'tusk', { 'In Suriname others who e': 'happy' }),
+  'Newcomer': folk('deep gaunt small black wide', 'plain #a8a090 #7a6a52', 'none', '', { 'I survived the Middle Pa': 'sad' }),
+  'Store Keeper': folk('brown long straight black mo', 'robe #e8e0d0 #3f5aa8', 'skull #3f5aa8 #f4d03f', 'keys', { 'Sugar, mines, docks, kit': 'sad' })
 };

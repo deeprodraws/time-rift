@@ -3,6 +3,7 @@
 // moods: how a line starts -> which face (else neutral).
 import { tonsure, topknot, sleek, short, shaggy, bun, cap } from '../cast16.js';
 import { BLACK, BROWN, GREY, GINGER, FAIR, GOLD, tunic, wrapRobe, plain, drape, doublet, armour, habit, hairCap } from '../cast16.js';
+import { folk } from '../townsfolk-late.js';
 
 const WHITE = ['#6c5c70', '#b8acb8', '#e4dcd8', '#fffaf0'];
 const SALT = ['#241c28', '#4a3e4a', '#7a6c74', '#aca0a4'];   // dark going grey
@@ -528,5 +529,26 @@ export default {
     hat: (H, h) => { powder(h, '#d06c8c', 3)(H); H.L('#fffaf0', [[54, 12], [64, 6], [72, 10]], 4, 1); H.O('#fffaf0', 36, 13, 2); },
     item: B => beads(B, ['#fffaf0'], 1.8, 8),
     moods: { 'Some landlords': 'worried' }
-  }
+  },
+
+  // townsfolk
+  'Palace Secretary': folk('rosy narrow long fair gl', 'coat #a8487a #ffd25a', 'wig', 'book #3c4c7c', { 'Ivan the Great married t': 'happy' }),
+  'Cathedral Deacon': folk('light long straight grey full mo lid', 'robe #2a2430 #5a4a6a', 'kamilavka+long #241c2c', 'cross'),
+  'Tower Guard': folk('tan square broad dark bigmo thick', 'armor #b8312a #ffd25a', 'boyar+crop #3a3438 #6a4a30', 'axe', { 'After Ivan the Terrible ': 'sad' }),
+  'Young Clerk': folk('light soft small brown goatee', 'robe #3f5a3a #ffd25a', 'boyar #6a4628 #8a6438', 'book #7a2a2a', { 'The Romanov family will ': 'worried' }),
+  'Boyar Wife': folk('rosy round small auburn f ear lid', 'dress #d88aa8 #ffffff', 'flower+bun #ffd25a #c8262c', 'beads #ffd25a', { 'Tsar Ivan the Fourth had': 'sad' }),
+  'Moscow Woman': folk('light round straight brown f', 'drape #3f6aa8 #c8a050', 'scarf #d84a3a #ffd25a', 'bread'),
+  'Fur Trader': folk('rosy wide broad ginger bigmo', 'coat #2c2838 #8a5434', 'brim #22202e #7a5a3a', 'sack'),
+  'Cossack Captain': folk('tan square hooked black bigmo thick', 'coat #3f5a8a #b8312a', 'papakha #2a2228', 'sword'),
+  'Lord\'s Steward': folk('light narrow hooked dark mo lid', 'coat #3a4a3a #c9a860', 'cap #2c2a3a #8a7a5a', 'ledger #5a3a22', { 'Laws now let the master ': 'worried' }),
+  'Peasant Boy': folk('tan round small fair child wide', 'round #c8b898 #b8312a', 'shaggy', 'bread', { 'Grandmother says peasant': 'sad' }),
+  'Barn Keeper': folk('tan wide broad brown full mo', 'bands #e0d8c8 #b8312a', 'cap #6a5a4a #9a8a6a', 'sickle', { 'Most winters are hard he': 'sad' }),
+  'Village Spinner': folk('light soft small fair f wide', 'apron #5a6a9a #ece6da', 'scarf+long #ece6da #b8312a', 'spindle', { 'We spin and carve at hom': 'sad' }),
+  'Old Widow': folk('tan gaunt hooked grey f old lid', 'drape #b8463a #e8e0d0', 'scarf #e8c860 #7a5a3a', 'sheaf', { 'Pugachev promised an end': 'angry' }),
+  'Service Noble': folk('light square straight auburn mo', 'coat #3f6a5a #ffd25a', 'tricorn #2a2430 #ffd25a', 'medal'),
+  'Foreign Craftsman': folk('tan long long black goatee mo', 'apron #3f5a7a #8a5a3a', 'flat #7a2a3a', 'ruler'),
+  'Navy Officer': folk('tan square straight brown jawbeard', 'uni #3f6aa8 #e8e0d0', 'bicorn #22202e #ffd25a', 'spyglass', { 'Peter built Russia its f': 'worried' }),
+  'Court Lady': folk('rosy narrow small white f ear', 'dress #8ab0d8 #ffffff', 'updo', 'fan #ffd8e0', { 'Ballet came to us from t': 'sad', 'Christmas trees are a cu': 'happy' }),
+  'Old Noble': folk('light wide hooked grey long mo old thick', 'robe #6a2a5a #c9a860', 'boyar #3a2a22 #6a4a30', 'staff'),
+  'Visiting Thinker': folk('rosy gaunt long grey gl lid', 'coat #7a5a3a #f4f1e8', 'swept', 'paper', { 'She joined Prussia and A': 'sad' })
 };

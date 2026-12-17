@@ -916,5 +916,202 @@ export default {
     hat: under(wrapCloth(['#28486c', '#3f6fa8', '#6090c8'], '#fffaf0')),
     item: lift(0, B => { B.L(WOOD[1], [[72, 92], [80, 44]], 4); B.P('#a89cac', [[70, 44], [90, 40], [88, 52], [72, 54]]); hand(B, 74, 84, DEEP); }),
     moods: {}
+  },
+  // ---- townsfolk
+  'Shrine Keeper': {
+    skin: 'brown', jaw: 'gaunt', nose: 'hooked', hair: WHITE, old: true, lidded: true, earring: GOLD,
+    body: tilma(['#a89478', '#d8c4a4', '#f4e4c4'], TURQ[1]),
+    hat: (H, h) => { loose(H, h); bandOn('#3fae8a', 6)(H, h); },
+    item: B => feather(B, GREEN, 74, 88, 8, -22, 8),
+    moods: { 'We honor many': 'worried' }
+  },
+  'Young Teacher': {
+    skin: 'tan', jaw: 'narrow', nose: 'straight', hair: BLACK, child: true,
+    body: tilma(COTTON, BLUE[1], true),
+    hat: (H, h) => { short(H, h); bandOn(OCHRE[1], 5)(H, h); },
+    item: B => codex(B, 56, 72), brow: '#160c1c',
+    moods: { 'The Mexica': 'happy' }
+  },
+  'Tortilla Maker': {
+    skin: 'tan', jaw: 'round', nose: 'broad', hair: BLACK, female: true,
+    body: huipil(COTTON, GREEN[1], RED[1]),
+    hat: (H, h) => { bun(H, h); horns(H, h, GOLD); },
+    item: B => { B.O('#8c5c34', 72, 86, 15, 7); for (const y of [83, 79, 75]) B.O('#f0d090', 72, y, 10, 3.6); B.L('#c89850', [[66, 76], [78, 75]], 1); },
+    moods: { 'Maize is a fine': 'sad' }
+  },
+  'Chinampa Grower': {
+    skin: 'brown', jaw: 'square', nose: 'broad', hair: BLACK, stubble: true, thick: true,
+    body: tilma(DUN, EARTH[1]),
+    hat: (H, h) => { shaggy(H, h); bandOn(GREEN[1], 5)(H, h); },
+    item: B => staff(B, 76, (b, x) => hand(b, x - 2, 77, BRWN)),
+    moods: { 'My raised lake': 'happy' }
+  },
+  'Grandmother': {
+    skin: 'brown', jaw: 'soft', nose: 'hooked', hair: WHITE, female: true, old: true, lidded: true,
+    body: huipil(DUN, BLUE[1], COTTON[1]),
+    hat: (H, h) => { bun(H, h); },
+    back: (H, h) => H.B(h[1], [[24, 26], [44, 12], [66, 18], [73, 40], [70, 62], [60, 58], [30, 54]]),
+    moods: { 'My son was': 'sad' }
+  },
+  'Feather Artist': {
+    skin: 'tan', jaw: 'soft', nose: 'small', hair: BLACK, earring: GOLD, eyeW: 11,
+    body: B => { tilma(COTTON, PURPLE[1], true)(B); collar(B, [TURQ[1], RED[1], YELLOW[1]]); },
+    hat: (H, h) => { short(H, h); wreath(TURQ, [[32, 22, -8, -12, RED], [56, 19, 11, -11, YELLOW]])(H, h); },
+    item: B => { for (const [c, dx] of [[RED, -10], [YELLOW, -2], [TURQ, 6], [GREEN, 13]]) feather(B, c, 74, 90, dx, -18, 6); },
+    moods: { 'Peoples who': 'happy' }
+  },
+  'Eldest Daughter': {
+    skin: 'brown', jaw: 'round', nose: 'small', hair: BLACK, female: true, child: true, eyeW: 11,
+    body: huipil(COTTON, RED[1], YELLOW[1]),
+    hat: (H, h) => { bun(H, h); horns(H, h, RED[1]); },
+    item: B => bundleOn(B, ['#b8a8a8', '#f1ece0']), brow: '#160c1c',
+    moods: { 'Father says': 'worried' }
+  },
+  'Temple Servant': {
+    skin: 'tan', jaw: 'narrow', nose: 'long', hair: BLACK, lidded: true,
+    body: robe(INDIGO, BLUE[2]),
+    hat: (H, h) => { loose(H, h); bandOn(COTTON[1], 4)(H, h); },
+    item: B => staff(B, 76, (b, x) => hand(b, x - 2, 77, TANH)),
+    moods: { 'Offerings from': 'happy' }
+  },
+  'Night Priest': {
+    skin: 'tan', jaw: 'gaunt', nose: 'hooked', hair: BLACK, thick: true,
+    body: robe(['#100c18', '#2a2030', '#48384c'], RED[1]),
+    hat: (H, h) => { matted(H, h); },
+    item: B => collar(B, [GOLD, RED[1]]), earring: GOLD,
+    moods: { 'We believe the': 'happy' }
+  },
+  'Palace Attendant': {
+    skin: 'tan', jaw: 'long', nose: 'straight', hair: BLACK,
+    body: tilma(['#a8988c', '#d8cfbc', '#f4ecdc'], TURQ[1], true),
+    hat: (H, h) => { neat(H, h); plumes([TURQ, TURQ])(H, h); },
+    item: B => flower(B, 72),
+    moods: { 'Tenochtitlan': 'happy' }
+  },
+  'Young Eagle Warrior': {
+    skin: 'brown', jaw: 'square', nose: 'small', hair: BLACK, child: true,
+    body: featherSuit(EARTH, '#d8c498'),
+    hat: eagleHelm,
+    item: B => spear(B), brow: '#160c1c',
+    moods: { 'The Mexica': 'happy' }
+  },
+  'Lady of the House': {
+    skin: 'tan', jaw: 'narrow', nose: 'small', hair: BLACK, female: true, earring: GOLD,
+    body: B => { huipil(['#1c5c64', '#2f9aa0', '#58c8c0'], GOLD, PURPLE[1])(B); collar(B, [GOLD, GREEN[2]]); },
+    hat: (H, h) => { bun(H, h); horns(H, h, TURQ[2]); },
+    moods: {}
+  },
+  'Tribute Counter': {
+    skin: 'tan', jaw: 'wide', nose: 'broad', hair: GREY, moustache: true,
+    body: tilma(COTTON, RED[1]),
+    hat: (H, h) => { neat(H, h); bandOn(BLUE[1], 5)(H, h); },
+    item: B => { codex(B, 56, 72); B.L(WOOD[1], [[24, 90], [34, 66]], 2); B.O('#2a1224', 34, 66, 2); hand(B, 28, 84, TANH); },
+    moods: { 'The ruler': 'happy' }
+  },
+  'Bird Keeper': {
+    skin: 'brown', jaw: 'round', nose: 'hooked', hair: BLACK, child: true, eyeW: 11,
+    body: robe(['#38243c', '#5a3a5a', '#7c587c'], GOLD),
+    hat: (H, h) => { short(H, h); feather(H, RED, 58, 18, 14, -10, 7); bandOn(GOLD, 3)(H, h); },
+    item: B => { B.O(GREEN[1], 72, 76, 9, 11); B.O(YELLOW[1], 72, 68, 6); B.D('#2a1224', 70, 66, 2, 2); B.P('#e8802e', [[66, 68], [61, 71], [67, 72]]); B.L(GREEN[2], [[76, 74], [80, 88]], 4, 1); hand(B, 72, 88, BRWN); }, brow: '#160c1c',
+    moods: { 'No beasts here': 'happy' }
+  },
+  'Mexica Mother': {
+    skin: 'brown', jaw: 'soft', nose: 'broad', hair: BLACK, female: true,
+    body: huipil(COTTON, RED[1], TURQ[1]),
+    hat: (H, h) => { bun(H, h); horns(H, h, RED[1]); },
+    item: B => { for (const [x, y] of [[68, 80], [78, 82]]) { B.O(GREEN[1], x, y + 4, 4, 10); B.O(YELLOW[1], x + 1, y, 3.5, 9); B.D(YELLOW[2], x, y - 4, 2, 2); B.D(YELLOW[0], x + 1, y + 1, 2, 2); } },
+    moods: { 'This is poor,': 'sad' }
+  },
+  'Fisher': {
+    skin: 'tan', jaw: 'wide', nose: 'small', hair: BLACK, stubble: true, moustache: 'big',
+    body: tilma(COTTON, BLUE[1]),
+    hat: (H, h) => { shaggy(H, h); bandOn(BLUE[1], 4)(H, h); },
+    item: B => { B.L(WOOD[1], [[80, 92], [78, 56]], 3); B.O('#5c6c8c', 72, 76, 12, 5); B.P('#5c6c8c', [[83, 76], [90, 70], [89, 83]]); B.D('#fffaf0', 64, 74, 2, 2); },
+    moods: { 'Since Tula': 'happy' }
+  },
+  'Clan Elder': {
+    skin: 'tan', jaw: 'long', nose: 'long', hair: WHITE, old: true, lidded: true, earring: GOLD,
+    body: B => { tilma(['#a8885c', '#c9b48a', '#e8d8b0'], OCHRE[1], true)(B); collar(B, [GREEN[2]]); },
+    hat: (H, h) => { loose(H, h); },
+    item: B => staff(B, 76, (b, x) => hand(b, x - 2, 77, TANH)),
+    moods: { 'Our clans, the': 'happy' }
+  },
+  'Temple Attendant': {
+    skin: 'tan', jaw: 'soft', nose: 'broad', hair: BLACK,
+    body: B => { robe(['#3c2418', '#5a3a2a', '#7c5844'], GOLD)(B); collar(B, [TURQ[1], TURQ[2]]); },
+    hat: (H, h) => { sleek(H, h); plumes([RED, MAROON])(H, h); },
+    item: B => staff(B, 14, (b, x) => hand(b, x - 2, 77, TANH)),
+    moods: { 'Our pyramid': 'happy' }
+  },
+  'Visiting Trader': {
+    skin: 'brown', jaw: 'square', nose: 'hooked', hair: BLACK, beard: 'goatee', moustache: true,
+    body: B => { tilma(['#806848', '#a8906a', '#c8b08c'], TURQ[1])(B); strap(B, LEATHER[1]); },
+    hat: (H, h) => { neat(H, h); bandOn(TURQ[1], 5)(H, h); },
+    item: B => { B.P('#10101c', [[64, 80], [72, 64], [80, 78], [74, 90]]); B.P('#585874', [[68, 78], [72, 68], [73, 80]]); hand(B, 74, 88, BRWN); },
+    moods: { 'Far to the': 'happy' }
+  },
+  'Temple Priest': {
+    skin: 'tan', jaw: 'gaunt', nose: 'hooked', hair: GREY, old: true, earring: GOLD,
+    body: B => { robe(['#a87c18', '#e8b830', '#fff080'], RED[1])(B); },
+    hat: llautu(YELLOW, RED[1]),
+    item: B => { B.O(GOLD, 72, 78, 13); B.O('#fff0a0', 72, 78, 8); B.D('#8c5c24', 68, 75, 2, 2); B.D('#8c5c24', 75, 75, 2, 2); B.L('#8c5c24', [[68, 82], [76, 82]], 1); },
+    moods: { 'The high priest': 'happy' }
+  },
+  'Cloth Maker': {
+    skin: 'tan', jaw: 'soft', nose: 'straight', hair: SALT, female: true, old: true,
+    body: lliclla(BLUE, ['#b8a8a8', '#f1ece0', '#fffaf0']),
+    hat: (H, h) => { bun(H, h); bandOn(RED[1], 3)(H, h); },
+    back: (H, h) => H.B(h[1], [[24, 26], [44, 12], [66, 18], [73, 40], [72, 66], [62, 62], [30, 54]]), item: B => { B.L(WOOD[1], [[76, 92], [72, 60]], 3); B.O('#b8312a', 73, 68, 6, 8); hand(B, 75, 84, TANH); },
+    moods: { 'Every household': 'happy' }
+  },
+  'Nobleman': {
+    skin: 'tan', jaw: 'square', nose: 'long', hair: BLACK, thick: true, earring: GOLD,
+    body: B => { unku(BLUE, GOLD, RED[1])(B); },
+    hat: llautu(YELLOW, GOLD),
+    item: B => staff(B, 76, (b, x) => hand(b, x - 2, 77, TANH)),
+    moods: { 'A dead Inca': 'happy' }
+  },
+  'Record Keeper': {
+    skin: 'brown', jaw: 'narrow', nose: 'straight', hair: GREY, moustache: true, lidded: true,
+    body: unku(['#a87c28', '#d8a43a', '#f4cc68'], '#2a2030', RED[1]),
+    hat: llautu(BLACKCLOTH, RED[1]),
+    item: B => quipu(B, 58),
+    moods: { 'We count people': 'happy' }
+  },
+  'Metal and Stone Worker': {
+    skin: 'brown', jaw: 'wide', nose: 'broad', hair: BLACK, stubble: true, moustache: 'big',
+    body: tilma(['#806848', '#a8906a', '#c8b08c'], EARTH[0]),
+    hat: llautu(EARTH, EARTH[2]),
+    item: B => { B.L(WOOD[1], [[62, 92], [74, 66]], 4); B.P('#d89c3c', [[66, 64], [80, 58], [86, 68], [72, 74]]); B.L('#f8d478', [[70, 64], [80, 61]], 2); hand(B, 64, 87, BRWN); },
+    moods: { 'Our smiths': 'happy' }
+  },
+  'Store Clerk': {
+    skin: 'brown', jaw: 'round', nose: 'small', hair: BLACK, child: true,
+    body: unku(EARTH, RED[1], YELLOW[1]),
+    hat: llautu(RED, YELLOW[1]),
+    item: B => quipu(B, 56), brow: '#160c1c',
+    moods: { 'The state gives': 'happy' }
+  },
+  'Traveling Elder': {
+    skin: 'brown', jaw: 'gaunt', nose: 'long', hair: WHITE, old: true, beard: 'wisp', lidded: true,
+    body: B => { tilma(MOSS, EARTH[1], true)(B); strap(B, LEATHER[1]); },
+    hat: (H, h) => { loose(H, h); bandOn(EARTH[1], 4)(H, h); },
+    item: B => staff(B, 76, (b, x) => hand(b, x - 2, 77, BRWN)),
+    moods: { 'When our lord\'s': 'sad' }
+  },
+  'Garrison Soldier': {
+    skin: 'brown', jaw: 'square', nose: 'broad', hair: GREY, old: true, thick: true,
+    body: B => { unku(MAROON, GOLD, RED[1])(B); },
+    hat: llautu(YELLOW, YELLOW[1]),
+    item: B => spear(B),
+    moods: { 'The empire has': 'happy' }
+  },
+  'Way Station Keeper': {
+    skin: 'tan', jaw: 'wide', nose: 'straight', hair: BLACK, moustache: true,
+    body: unku(['#3c4c6c', '#5a6a8a', '#7c8cac'], COTTON[1], RED[1]),
+    hat: llautu(YELLOW, TURQ[1]),
+    item: B => bundleOn(B, ['#8a6a3a', '#c89c58']),
+    moods: { 'We pray at': 'happy' }
   }
+  // ---- end townsfolk
 };

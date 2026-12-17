@@ -410,6 +410,16 @@ const ruff = (B, col = '#fffaf0') => { for (let i = 0; i < 9; i++) B.O(col, 24 +
 const pallor = H => { H.L('#dce6f4', [[30, 36], [38, 34]], 1); };
 
 // ---------------------------------------------------------------- the cast
+// ---- townsfolk items
+const twCup = B => { B.B('#8c4c2c', [[63, 74], [81, 73], [77, 86], [67, 86]]); B.L('#d89060', [[64, 75], [80, 74]], 3); B.O('#d68c5a', 72, 86, 6, 4); };
+const sombreroFolk = (c, band = '#8c2838') => hat(H => {
+  H.B(c[1], [[28, 24], [30, 10], [39, 4], [52, 4], [61, 10], [63, 24]]);
+  H.L(band, [[29, 19], [45, 16], [62, 19]], 4);
+  H.B(c[1], [[9, 27], [22, 20], [45, 18], [69, 20], [82, 27], [66, 29], [45, 25], [24, 29]]);
+  H.L(c[2], [[16, 25], [30, 21], [52, 20], [74, 24]], 2);
+  H.L(c[0], [[16, 28], [30, 26], [45, 23], [62, 25], [76, 28]]);
+});
+
 export default {
   // ------------------------------------------------------------ Wittenberg
   'Martin Luther': {
@@ -1201,5 +1211,174 @@ export default {
     hat: under(skull(['#4c4038', '#6c5c50', '#8c7c6c'])),
     item: lift(0, B => { B.L(WOOD[0], [[72, 92], [78, 50]], 4); hand(B, 74, 84, TANH); B.L('#c8b890', [[56, 92], [90, 88]], 3); }),
     moods: {}
+  },
+  // ---- townsfolk
+  'Indulgence Seller': {
+    skin: 'rosy', jaw: 'round', nose: 'hooked', hair: BROWN, lidded: true,
+    body: B => { furred(['#501830', '#7a2a4a', '#9c4868'])(B); B.L(GOLD, [[30, 68], [46, 84], [62, 68]], 3); },
+    hat: under(beret(['#801c24', '#b8312a', '#d85040'], '#f4d03f')),
+    item: B => { B.B(LEATHER[1], [[62, 76], [70, 70], [82, 76], [80, 92], [66, 92]]); B.O(GOLD, 72, 84, 4); },
+    moods: {}
+  },
+  'Witch-Hunter': {
+    skin: 'light', jaw: 'gaunt', nose: 'long', hair: BLACK, beard: 'goatee', moustache: true, thick: true, eyeW: 9,
+    body: B => { tunic(B, BLACKCLOTH); B.B('#fffaf0', [[30, 65], [46, 70], [62, 65], [58, 76], [46, 72], [34, 76]]); },
+    hat: tallHat(['#14101a', '#24202c', '#423c50'], '#5a4a3a'),
+    item: B => book(B, ['#2a1c18', '#4c3228'], 58, 72),
+    moods: {}
+  },
+  'Lutheran Pastor': {
+    skin: 'light', jaw: 'long', nose: 'straight', hair: GREY, old: true,
+    body: B => { tunic(B, BLACKCLOTH); B.L('#fffaf0', [[40, 68], [42, 80]], 6); B.L('#fffaf0', [[52, 68], [50, 80]], 6); },
+    hat: bob,
+    item: lift(8, B => book(B, ['#4c1420', '#7a1f2b'], 58, 82)),
+    moods: { 'Here we teach': 'worried' }
+  },
+  'Printer\'s Apprentice': {
+    skin: 'light', jaw: 'soft', nose: 'small', hair: GINGER, child: true, eyeW: 11,
+    body: B => { tunic(B, ['#806848', '#a8906a', '#c8b08c']); apron(B, '#3a3448'); B.O('#24202c', 40, 84, 3); },
+    hat: under(beret(['#24202c', '#3a3448', '#585470'])),
+    item: B => { B.L(WOOD[1], [[76, 92], [73, 72]], 5); B.O(LEATHER[1], 72, 68, 11, 8); B.O('#24202c', 72, 64, 8, 4); hand(B, 75, 85, LIGHT); }, brow: '#160c1c',
+    moods: { 'Luther uses our': 'happy' }
+  },
+  'Castle Captain': {
+    skin: 'tan', jaw: 'square', nose: 'broad', hair: BLACK, moustache: 'big', thick: true,
+    body: armour(['#781c18', '#b8312a', '#d85040']),
+    hat: morion,
+    item: B => spear(B),
+    moods: { 'Luther posted': 'worried' }
+  },
+  'Peasant Mother': {
+    skin: 'rosy', jaw: 'wide', nose: 'broad', hair: BROWN, female: true,
+    body: B => { tunic(B, ['#684c5c', '#8a6a7a', '#ac8c9c']); apron(B, '#d8c8a0'); },
+    hat: coif('#f1ece0'),
+    item: B => { B.O('#a86828', 72, 84, 12, 8); B.O('#e0a850', 71, 82, 9, 5); },
+    moods: { 'We grow mostly': 'happy' }
+  },
+  'Young Wife': {
+    skin: 'light', jaw: 'narrow', nose: 'small', hair: FAIR, female: true, eyeW: 11,
+    body: B => { tunic(B, ['#584054', '#7a5a6a', '#9c7c8c']); B.L('#f1ece0', [[30, 66], [46, 78], [62, 66]], 5); },
+    hat: (H, h) => { bun(H, h); mobCap('#fffaf0', '#c8c0c0')(H, h); },
+    item: lift(8, B => book(B, ['#2c2418', '#4c3c28'], 58, 82)),
+    moods: { 'Protestants': 'happy' }
+  },
+  'Old Monk': {
+    skin: 'light', jaw: 'gaunt', nose: 'hooked', hair: WHITE, old: true, lidded: true, bald: true,
+    body: B => { habit(['#1c1c24', '#2a2a32', '#484850'])(B); cordBelt(B, '#5a4a3a'); },
+    hat: tonsure,
+    item: lift(6, B => book(B, ['#4c2c18', '#8a5434'], 58, 80)),
+    moods: { 'Luther says': 'sad' }
+  },
+  'Cathedral Canon': {
+    skin: 'light', jaw: 'round', nose: 'broad', hair: GREY, old: true,
+    body: B => { furred(['#2c1c3c', '#4a3060', '#685080'], WHITE[2])(B); },
+    hat: biretta,
+    moods: { 'Renaissance': 'happy' }
+  },
+  'Court Secretary': {
+    skin: 'light', jaw: 'narrow', nose: 'long', hair: BROWN, beard: 'goatee', moustache: true,
+    body: official(['#1c3c30', '#2f5a4a', '#4c7c68'], BRASS[1]),
+    hat: under(beret(['#14101a', '#1e1a24', '#3c3448'])),
+    item: B => { B.P(PAPER[1], [[58, 76], [86, 72], [88, 88], [60, 92]]); B.L(PAPER[0], [[58, 76], [74, 85], [86, 72]], 2); B.O(RED[1], 74, 85, 3); hand(B, 60, 86, LIGHT); },
+    moods: { 'A city prince': 'happy' }
+  },
+  'Sculptor\'s Apprentice': {
+    skin: 'tan', jaw: 'square', nose: 'straight', hair: BLACK, child: true,
+    body: B => { tunic(B, ['#807868', '#a8a090', '#c8c0b0']); apron(B, '#7c5434'); },
+    hat: (H, h) => { curls(H, h); },
+    item: B => { B.B('#e8e4ec', [[66, 92], [68, 80], [64, 70], [72, 62], [80, 70], [76, 80], [82, 92]]); B.L('#a8a4bc', [[69, 71], [76, 71]], 1); hand(B, 62, 88, TANH); }, brow: '#160c1c',
+    moods: { 'My master': 'happy' }
+  },
+  'Merchant': {
+    skin: 'light', jaw: 'wide', nose: 'hooked', hair: BROWN, moustache: 'big',
+    body: B => { tunic(B, ['#24381c', '#3f5a3a', '#5c7c58']); doublet(['#8c6c38', '#c8a870', '#e8cc98'])(B); },
+    hat: tricorn(['#14141c', '#2a2a3a', '#484860'], '#8a5a2a'),
+    item: B => { B.O('#f4ead0', 72, 82, 12, 9); B.L('#c8b890', [[62, 80], [82, 84]], 1); B.L('#c8b890', [[64, 87], [80, 77]], 1); },
+    moods: { 'Silver from the': 'happy' }
+  },
+  'Gentlewoman': {
+    skin: 'light', jaw: 'soft', nose: 'small', hair: BROWN, female: true, earring: GOLD,
+    body: B => { tunic(B, ['#1c5c5c', '#3f8a8a', '#60acac']); ruff(B); },
+    hat: (H, h) => { bun(H, h); tallHat(['#14101a', '#1e1a24', '#3c3448'], '#e8e0d0')(H, h); },
+    back: fall,
+    moods: { 'A writer named': 'angry' }
+  },
+  'Actor': {
+    skin: 'rosy', jaw: 'narrow', nose: 'straight', hair: GINGER, beard: 'goatee', moustache: true,
+    body: B => { doublet(['#a87c20', '#d8a83a', '#f4cc68'])(B); ruff(B); },
+    hat: under(beret(['#28486c', '#3f6ab8', '#6090d8'], '#f4ead0')),
+    item: B => scroll(B, 58, 70), earring: GOLD,
+    moods: { 'Writers like': 'happy' }
+  },
+  'Home Spinner': {
+    skin: 'light', jaw: 'round', nose: 'small', hair: BROWN, lidded: true,
+    body: B => { tunic(B, ['#48382c', '#6a5a4a', '#8c7c68']); },
+    hat: under(beret(['#24202c', '#3a3448', '#585470'])),
+    item: B => { B.L(WOOD[1], [[76, 92], [72, 60]], 3); B.O('#f4ead0', 73, 68, 8, 10); B.L('#c8b890', [[66, 66], [80, 70]], 1); hand(B, 75, 84, LIGHT); },
+    moods: { 'A merchant': 'happy' }
+  },
+  'Smallholder': {
+    skin: 'tan', jaw: 'square', nose: 'broad', hair: GINGER, beard: 'jaw', moustache: true,
+    body: B => tunic(B, ['#54442c', '#7a6a50', '#9c8c70']),
+    hat: sombreroFolk(['#60481c', '#8a6a3a', '#ac8c58']),
+    item: B => { B.L(WOOD[1], [[78, 92], [70, 60]], 5); B.P(STEEL[1], [[62, 54], [76, 50], [78, 64], [66, 68]]); hand(B, 75, 82, TANH); },
+    moods: { 'In 1649 they': 'angry' }
+  },
+  'Day Laborer': {
+    skin: 'tan', jaw: 'gaunt', nose: 'straight', hair: BLACK, stubble: true, lidded: true,
+    body: B => tunic(B, ['#54483a', '#7a6a5a', '#9c8c7c']),
+    hat: (H, h) => { shaggy(H, h); bandOn('#b8312a', 4)(H, h); },
+    item: B => { B.L(WOOD[1], [[80, 94], [72, 56]], 5); B.L(WOOD[2], [[68, 58], [77, 54]], 4); hand(B, 76, 80, TANH); },
+    moods: { 'We have no land': 'worried' }
+  },
+  'Palace Chamberlain': {
+    skin: 'light', jaw: 'long', nose: 'long', hair: GREY, old: true,
+    body: B => { furred(['#481820', '#6a2a3a', '#8c4858'], GOLD)(B); ruff(B); },
+    hat: wig(),
+    item: B => { B.P(PAPER[1], [[60, 76], [84, 74], [86, 90], [62, 92]]); B.O(RED[1], 73, 83, 4); hand(B, 62, 86, LIGHT); },
+    moods: { 'King Louis': 'happy' }
+  },
+  'Old Noble': {
+    skin: 'light', jaw: 'gaunt', nose: 'hooked', hair: GREY, old: true, lidded: true,
+    body: B => { doublet(['#8c3c68', '#b85a8a', '#d880ac'])(B); B.B('#fffaf0', [[36, 66], [46, 70], [56, 66], [50, 84], [46, 86], [42, 84]]); },
+    hat: wig(['#8c6c38', '#c8a060', '#e8c890']),
+    item: B => sword(B),
+    moods: { 'The king now': 'angry' }
+  },
+  'Royal Minister': {
+    skin: 'light', jaw: 'narrow', nose: 'straight', hair: BLACK, eyeW: 9,
+    body: B => { tunic(B, BLACKCLOTH); B.B('#fffaf0', [[34, 65], [46, 70], [58, 65], [52, 82], [46, 74], [40, 82]]); },
+    hat: wig(['#24140c', '#3a2a22', '#5c4438']),
+    item: lift(6, B => book(B, ['#801c24', '#b8312a'], 58, 80)),
+    moods: { 'We follow': 'happy' }
+  },
+  'Academician': {
+    skin: 'light', jaw: 'soft', nose: 'long', hair: BROWN,
+    body: official(['#1c2c4c', '#2a3a5a', '#48587c'], STEEL[2]),
+    hat: wig(),
+    item: B => { B.L(BRASS[0], [[58, 92], [84, 62]], 9); B.L(BRASS[1], [[60, 89], [84, 62]], 6); B.L(BRASS[2], [[70, 76], [74, 71]], 8); hand(B, 64, 85, LIGHT); }, glasses: '#8c5c24',
+    moods: { 'The crown pays': 'happy' }
+  },
+  'Coffee Drinker': {
+    skin: 'rosy', jaw: 'wide', nose: 'broad', hair: BROWN, moustache: true,
+    body: B => { tunic(B, ['#502018', '#7a3a2a', '#9c5844']); doublet(['#b8a888', '#e8dcc0', '#fffaf0'])(B); B.L('#7a3a2a', [[16, 92], [26, 70]], 10); B.L('#7a3a2a', [[76, 92], [68, 70]], 10); },
+    hat: tricorn(['#14141c', '#2a2a3a', '#484860'], '#d8d0c0'),
+    item: twCup,
+    moods: { 'Coffee and': 'happy' }
+  },
+  'Cloth Manufacturer': {
+    skin: 'light', jaw: 'round', nose: 'straight', hair: GREY, moustache: true, thick: true,
+    body: B => { tunic(B, ['#38243c', '#5a3a5a', '#7c587c']); B.B('#e8dcc0', [[34, 66], [46, 76], [58, 66], [54, 92], [40, 92]]); B.L(GOLD, [[46, 78], [46, 92]], 2); },
+    hat: tricorn(['#14101a', '#1e1a24', '#3c3448'], '#d8d0c0'),
+    item: B => scroll(B, 60, 72, '#3f6fa8'),
+    moods: { 'I put wool out': 'happy' }
+  },
+  'Chapel Preacher': {
+    skin: 'tan', jaw: 'long', nose: 'hooked', hair: BLACK, lidded: true,
+    body: B => { tunic(B, ['#2c2420', '#48403c', '#68605c']); B.L('#fffaf0', [[34, 66], [46, 78], [58, 66]], 5); },
+    hat: sleek,
+    item: B => staff(B, 77, (b, x) => hand(b, x - 2, 77, TANH)),
+    moods: { 'After the': 'happy' }
   }
+  // ---- end townsfolk
 };

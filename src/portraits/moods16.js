@@ -34,5 +34,20 @@ export const MOODS16 = {
   "Daimyo's Retainer": {"My lord must live half o": "worried", "It costs a fortune. That": "angry", "Peace at last, after so ": "happy"},
   "Japanese Doctor": {"I come to Deshima to lea": "happy", "In China the scholars ig": "worried"},
   "Chinese Ship Captain": {"Mine is one of the few C": "sad", "Now the Manchus rule as ": "worried", "Japanese pirates raided ": "angry"},
-  "Lacquer Seller": {"The shogun now limits ho": "worried", "Pottery and lacquerware ": "happy"}
+  "Lacquer Seller": {"The shogun now limits ho": "worried", "Pottery and lacquerware ": "happy"},
+
+  // townsfolk
+  'Arab Glass Seller': { 'Our trade has three grea': 'happy' },
+  'Cloth Seller': { 'Gold, ivory and silk cha': 'happy' },
+  'Old Pilot': { 'Big bulk goods like rice': 'happy' },
+  'Town Elder': { 'In 1502 da Gama came bac': 'angry', 'Their ships carry heavy ': 'worried' },
+  'Fort Commander': { 'Ships without a Portugue': 'angry' },
+  'Sentry': { 'Stone walls and cannon l': 'happy' },
+  'Old Gunner': { 'Portugal is a small king': 'worried' },
+  'Captured Englishman': { 'We English fought the Du': 'sad' },
+  'Exam Proctor': { 'From this height we watc': 'sad' },
+  'Young Official': { 'Zheng He led seven great': 'happy' },
+  'Retainer': { 'Nobunaga, then Hideyoshi': 'worried' },
+  'Temple Scholar': { 'Nobunaga crushed the arm': 'angry', 'Later rulers feared conv': 'worried' },
+  'Town Magistrate': { 'Peace has come after lon': 'worried' }
 };
