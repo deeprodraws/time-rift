@@ -112,3 +112,10 @@ is now cut from it. This replaces F.
 - The floor hourglass is a plain compass star.
 - Calmer art: the script draws paving, court, steps and gates in the game's flat style, and the rest of the
   picture has less speckle and 72 colours. Keep new hub art this plain.
+
+### D's second notes
+- Gates are the old colored portals again (`portalFrames` in `islandart.js`), bigger, with a chapter plate on top.
+- On this island you slide along edges instead of stopping (`slip` in `HubScene.js`).
+- The notice board stands further back so you read it from the front. The bridge and the pagoda's garden are one
+  open space. The way to the arena is about three times wider, so three trees and a hedge are gone.
+- `QUICK=1` makes `hub.mjs` do only the walking test.

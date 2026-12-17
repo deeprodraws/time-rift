@@ -6,6 +6,7 @@
 // assets/rift/rift.json says where each piece goes. Change the script, not the files.
 
 import { txt } from './ui.js';
+import { portalFrames, portalBox } from './islandart.js';
 
 const T = 'rift_parts';
 
@@ -35,36 +36,20 @@ export function stageRift(scene, map, { ground, stand, top, fx }) {
     return img;
   };
   const ripple = put('ripple', ground), fall = put('fall0', ground);
-  const spins = [];
-  for (const name of Object.keys(map.parts)) if (map.parts[name].foot) {
-    put(name, stand);
-    const n = /^gate(\d+)$/.exec(name);
-    if (!n) continue;
-    // the turning rift in its mouth: as deep as the gate, cut off where the mouth ends
-    const g = map.gates[n[1] - 1], [sx, sy] = g.swirl, size = map.parts.swirl0.s[2], r = (size - 1) / 2;
-    const s = scene.add.image(sx, g.base, T, 'swirl0').setDisplayOrigin(r, g.base - sy + r);
-    const a = Math.max(0, g.clip[0] - (sy - r)), b = Math.min(size, g.clip[1] - (sy - r));
-    s.setCrop(0, a, size, b - a);
-    stand.add(s);
-    spins.push(s);
-  }
+  for (const name of Object.keys(map.parts)) if (map.parts[name].foot) put(name, stand);
   const rings = put('orrery', top), ringY = rings.y;
-  // what is written over each gate
+  // The gates are the same painted portals as on the unit islands, only bigger,
+  // each in its own colour, with its chapters on a plate at the top.
   for (const pt of scene.portals) {
-    const { gate, at, locked } = pt.p;
-    if (!gate) continue;
-    const [x, y] = at.sign, room = at.width - 5;
-    const say = (dy, str, size, color) => {
-      const t = txt(scene, x, y + dy, str, { size, color, ox: 0.5, oy: 0.5 });
-      if (t.width > room) t.setScale(room / t.width, 1);
-      fx.add(t);
-    };
-    say(-4.5, `${gate.from}\u2013${gate.to}`, 10, locked ? '#9a98a4' : '#ffe9b0');
-    say(3.5, gate.name, 8, locked ? '#9a98a4' : '#ffffff');
+    const p = pt.p, b = portalBox(p), key = `hub_portal_${pt.id}`;
+    portalFrames(scene, key, p);
+    pt.img = scene.add.image(pt.cx + 1, pt.base + 2, key + '_0').setOrigin(0.5, 1);   // IslandScene.spin turns it
+    stand.add(pt.img);
+    const plate = scene.add.rectangle(pt.cx, b.base - b.h - 1, 33, 12, 0x1b1226).setStrokeStyle(1, p.locked ? 0x6a6478 : 0xe8b84a);
+    const no = txt(scene, pt.cx, b.base - b.h - 1, `${p.gate.from}\u2013${p.gate.to}`, { size: 13, color: p.locked ? '#9a98a4' : '#ffe9b0', ox: 0.5, oy: 0.5 });
+    fx.add([plate, no]);
   }
   return time => {
-    const f = Math.floor(time / 130) % map.swirls;
-    spins.forEach((s, i) => s.setFrame('swirl' + (f + i * 5) % map.swirls));
     fall.setFrame('fall' + Math.floor(time / 90) % 6);
     ripple.setVisible(Math.floor(time / 650) % 2 === 1);
     rings.y = ringY + Math.round(Math.sin(time / 900) * 2);

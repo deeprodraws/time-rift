@@ -150,10 +150,8 @@ class IslandScene extends Phaser.Scene {
       }
     });
 
-    // Rift Island's gates have their names on them, the others show a plaque.
-    this.labels = [];
     if (map) this.moveRift = stageRift(this, map, { ground: this.shadows, stand: this.layer, top: this.top, fx: this.fx });
-    else this.makeLabels();
+    this.makeLabels();
     this.makeAir();
 
     // People.
@@ -241,7 +239,8 @@ class IslandScene extends Phaser.Scene {
     this.labels = this.portals.map(pt => {
       let text;
       const color = '#ffd75e';
-      if (pt.p.home) text = 'Rift Island';
+      if (pt.p.gate) text = `${pt.p.gate.from}\u2013${pt.p.gate.to}: ${pt.p.gate.name}`;
+      else if (pt.p.home) text = 'Rift Island';
       else text = pt.meta ? (chapNo(pt.meta) < 99 ? `${chapNo(pt.meta)}. ` : '') + shortTitle(pt.meta) : 'Sealed';
       const root = this.add.container(0, 0).setDepth(65);
       const t = txt(this, 0, 0, text, { ox: 0.5, oy: 1, color, align: 'center', wrap: 150, spacing: -3 });
@@ -284,6 +283,7 @@ class IslandScene extends Phaser.Scene {
   }
 
   free(x, y) {
+    if (this.walkable) return !this.blockedAt(x - 3, y - 2) && !this.blockedAt(x + 3, y - 2) && !this.blockedAt(x, y);
     return !this.blockedAt(x - 4, y - 6) && !this.blockedAt(x + 4, y - 6) && !this.blockedAt(x - 4, y - 1) && !this.blockedAt(x + 4, y - 1);
   }
 
@@ -291,7 +291,7 @@ class IslandScene extends Phaser.Scene {
     if (!this.free(x, y)) return false;
     return !this.npcs.some(n => {
       const d = Math.hypot(n.x - x, n.y - y);
-      return d < 9 && d < Math.hypot(n.x - this.px, n.y - this.py);
+      return d < (this.walkable ? 7 : 9) && d < Math.hypot(n.x - this.px, n.y - this.py);
     });
   }
 
@@ -310,7 +310,7 @@ class IslandScene extends Phaser.Scene {
     [this.layer, this.top, this.night, this.fx].forEach(c => c.setPosition(x, y));
     const far = (o, f, pad) => o.setPosition(-Math.round((this.camX * f + pad) * this.Z), -Math.round((this.camY * f + pad) * this.Z));
     if (this.skyFar) { far(this.skyFar, 0.2, SKY_PAD); far(this.skyMid, 0.5, SKY_PAD); far(this.fogs, 0.8, 0); }
-    this.labels.forEach(({ pt, root }) => root.setPosition(Math.round(pt.cx * this.Z) + x, Math.round((pt.p.circle ? pt.base - 30 : pt.p.y - 3) * this.Z) + y));
+    this.labels.forEach(({ pt, root }) => root.setPosition(Math.round(pt.cx * this.Z) + x, Math.round((pt.p.circle ? pt.base - 30 : pt.p.y + (pt.p.gate ? 7 : -3)) * this.Z) + y));
   }
 
   busy() { return this.dialog.active || this.dialog.justClosed || !!this.overlay || this.leaving; }
@@ -372,7 +372,7 @@ class IslandScene extends Phaser.Scene {
       this.dialog.say(lines.map(text => ({ name: npc.def.name, text })));
       return;
     }
-    const sign = this.signs.find(s => this.near(s, 20));
+    const sign = this.signs.find(s => this.near(s, s.reach || 20));
     if (sign && sign.door) return this.enter(sign);
     if (sign) { sfx.play('talk'); this.dialog.say((sign.board ? this.boardText() : sign.lines).map(text => ({ name: sign.name, text }))); }
   }
@@ -586,7 +586,7 @@ class IslandScene extends Phaser.Scene {
     }
 
     const npc = this.npcs.find(n => this.near(n, 24));
-    const sign = !npc && this.signs.find(s => this.near(s, 20));
+    const sign = !npc && this.signs.find(s => this.near(s, s.reach || 20));
     const gate = this.portals.find(pt => Math.abs(this.px - pt.cx) < 26 && this.py > pt.base - 16 && this.py < pt.base + 34);
     this.hint.setText(npc ? `SPACE: talk to ${npc.def.name}` : sign ? (sign.door === 'codex' ? 'SPACE: open the Codex' : sign.door === 'honors' ? 'SPACE: see your achievements' : sign.door ? `SPACE: enter the ${sign.name}` : sign.plaque ? `SPACE: read about ${sign.name}` : `SPACE: read the ${sign.name.toLowerCase()}`)
       : gate ? this.gateHint(gate) : this.isHub ? 'Explore the island, or step into a portal' : 'Follow the path. Each gate is a chapter');
@@ -618,6 +618,18 @@ class IslandScene extends Phaser.Scene {
     return chapNo(gate.meta) < 99 ? `Chapter ${chapNo(gate.meta)}: ${shortTitle(gate.meta)}` : shortTitle(gate.meta) || gate.meta.title;
   }
 
+  // On Rift Island you slide along an edge instead of stopping dead at it: if
+  // there is a way past a few pixels to either side, drift towards it.
+  slip(mx, my, step) {
+    if (!this.walkable) return;
+    for (let n = 1; n <= 8; n++) for (const d of [n, -n]) {
+      const sx = my ? d : 0, sy = mx ? d : 0;
+      if (!this.canStep(this.px + mx + sx, this.py + my + sy)) continue;
+      const k = Math.min(1, step / n), x = this.px + sx * k, y = this.py + sy * k;
+      if (this.canStep(x, y)) { this.px = x; this.py = y; return; }
+    }
+  }
+
   walk(dt) {
     const step = SPEED * dt / 1000, k = this.keys;
     let dx = (k.RIGHT.isDown || k.D.isDown ? 1 : 0) - (k.LEFT.isDown || k.A.isDown ? 1 : 0);
@@ -633,6 +645,10 @@ class IslandScene extends Phaser.Scene {
     const ox = this.px, oy = this.py;
     if (dx && this.canStep(this.px + dx * step, this.py)) this.px += dx * step;
     if (dy && this.canStep(this.px, this.py + dy * step)) this.py += dy * step;
+    if (this.px === ox && this.py === oy) {
+      if (dx) this.slip(dx * step, 0, step);
+      else if (dy) this.slip(0, dy * step, step);
+    }
     if (dx || dy) { this.faceUp = dy < 0 && Math.abs(dy) >= Math.abs(dx); this.dir8 = dirOf(dx, dy); }
     const moving = ox !== this.px || oy !== this.py;
     this.walkT = moving ? this.walkT + dt : 0;

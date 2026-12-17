@@ -44,16 +44,16 @@ export const unitOf = m => m.unit || Math.ceil(chapNo(m) / 3);
 // island. Unit 9 has none, so its two gates list their own chapters. `out` is
 // where you come out, for the two gates with another gate right in front.
 export const GATES = [
-  { id: 'unit1', unit: 1, at: 7, from: 1, to: 3, name: 'Foundations' },
-  { id: 'unit2', unit: 2, at: 8, from: 4, to: 6, name: 'Middle Ages' },
-  { id: 'unit3', unit: 3, at: 9, from: 7, to: 9, name: 'World in 1450' },
-  { id: 'unit4', unit: 4, at: 0, from: 10, to: 12, name: 'Age of Sail', out: { x: 314, y: 232 } },
-  { id: 'unit5', unit: 5, at: 1, from: 13, to: 15, name: 'Gunpowder Age' },
-  { id: 'unit6', unit: 6, at: 2, from: 16, to: 18, name: 'Industrial Age' },
-  { id: 'unit7', unit: 7, at: 3, from: 19, to: 21, name: 'Empires Fall' },
-  { id: 'unit8', unit: 8, at: 4, from: 22, to: 24, name: 'World Wars', out: { x: 522, y: 232 } },
-  { id: 'unit9', unit: 9, at: 5, from: 25, to: 27, name: 'Cold War Age' },
-  { id: 'unit9b', unit: 9, at: 6, from: 28, to: 30, name: 'Modern World' }
+  { id: 'unit1', unit: 1, at: 7, from: 1, to: 3, name: 'Foundations', color: '#c98a4a' },
+  { id: 'unit2', unit: 2, at: 8, from: 4, to: 6, name: 'Middle Ages', color: '#2fa6a0' },
+  { id: 'unit3', unit: 3, at: 9, from: 7, to: 9, name: 'World in 1450', color: '#d8a020' },
+  { id: 'unit4', unit: 4, at: 0, from: 10, to: 12, name: 'Age of Sail', color: '#5a80e0', out: { x: 314, y: 232 } },
+  { id: 'unit5', unit: 5, at: 1, from: 13, to: 15, name: 'Gunpowder Age', color: '#c8465a' },
+  { id: 'unit6', unit: 6, at: 2, from: 16, to: 18, name: 'Industrial Age', color: '#d9722e' },
+  { id: 'unit7', unit: 7, at: 3, from: 19, to: 21, name: 'Empires Fall', color: '#7a9a3a' },
+  { id: 'unit8', unit: 8, at: 4, from: 22, to: 24, name: 'World Wars', color: '#8a6ad0', out: { x: 522, y: 232 } },
+  { id: 'unit9', unit: 9, at: 5, from: 25, to: 27, name: 'Cold War Age', color: '#2faa90' },
+  { id: 'unit9b', unit: 9, at: 6, from: 28, to: 30, name: 'Modern World', color: '#d05a9a' }
 ];
 
 // Rift Island: the circle of gates in the middle, the clock tower north, the
@@ -63,7 +63,7 @@ function hub(locked, map) {
   const portals = {};
   for (const g of GATES) {
     const at = map.gates[g.at], shut = locked.includes(g.unit);
-    portals[g.id] = portal(at.cx, at.base, shut ? null : '#6a6aff', 0.9, { unit: g.unit, locked: shut, gate: g, at });
+    portals[g.id] = portal(at.cx, at.base, shut ? null : g.color, 1.3, { unit: g.unit, locked: shut, gate: g });
   }
   const warm = 0xffb050, blue = 0x7a6aff;
   return {
@@ -78,11 +78,11 @@ function hub(locked, map) {
       [742, 205, 0xffb040, 1.7, 0.35], [740, 258, 0xff9a40, 0.8, 0.35], [656, 312, 0xa060ff, 0.5, 0.5], [189, 36, 0x9fb0ff, 1.1, 0.3]
     ],
     signs: [
-      { x: 242, y: 362, name: 'Notice board', board: true },
+      { x: 194, y: 360, name: 'Notice board', board: true, reach: 42 },
       { x: 420, y: 464, name: 'The Tavern', door: 'Tavern', label: [420, 452] },
       { x: 648, y: 144, name: 'Knowledge Arena', door: 'Archive', label: [648, 160] },
       { x: 740, y: 304, name: 'Memory Tree', door: 'codex', label: [738, 290] },
-      { x: 152, y: 152, name: 'Pagoda of Honors', door: 'honors', label: [152, 164] },
+      { x: 154, y: 156, reach: 26, name: 'Pagoda of Honors', door: 'honors', label: [152, 164] },
       { x: 418, y: 87, name: 'Clocktower', lines: ['The Clocktower keeps the time of every era at once. That is why it is never right about today.'] },
       { x: 656, y: 334, name: 'Rift shrine', lines: ['A small shrine with a sliver of rift inside. It hums when somebody opens a gate.'] }
     ],
@@ -105,7 +105,7 @@ const HUB_PEOPLE = [
     ['The Memory Tree is the Codex. Stand under it, or press C anywhere on the island.'],
     ['I write down everything that happens here. Today a traveler arrived and the cat ignored them. Riveting.']
   ] },
-  { name: 'The Gatekeeper', sprite: 'innkeeper', x: 316, y: 366, talks: [
+  { name: 'The Gatekeeper', sprite: 'innkeeper', x: 302, y: 346, talks: [
     ['The gates run like a clock. Start at the south one and go round to your left: 1 to 3, 4 to 6, and so on.'],
     ['I went through the gate on the left once. Came back with sand in both boots and a goat.']
   ] },

@@ -2,12 +2,12 @@
 
 The buildings, trees, cliff and sky come from the picture, with fewer colours and less
 fine detail so they sit with the rest of the game. The paving, the round court with its
-steps, the floor star and the ten gates are drawn here in the game's own flat style.
+steps and the floor star are drawn here in the game's own flat style.
 
     python tools/build_rift_island.py            (needs Pillow, numpy, scipy, scikit-learn)
 
 Reads  docs/rift-island/reference.webp
-Writes assets/rift/island.png   the whole picture at game size, without people or gates
+Writes assets/rift/island.png   the whole picture at game size, without people
        assets/rift/parts.png    everything that stands up or moves, packed in one sheet
        assets/rift/walk.png     white where you can walk
        assets/rift/rift.json    where each part goes
@@ -26,12 +26,8 @@ full = Image.open(os.path.join(ROOT, 'docs', 'rift-island', 'reference.webp')).c
 half = full.resize((W, H), Image.BOX)
 img = np.asarray(half).astype(np.int16).copy()
 
-# ---------- the ten gates, clockwise from the left: middle x, top, foot, the sign's box, where the mouth ends ----------
-GATES = [
-    (268, 156, 222, (246, 175, 292, 194), 218), (326, 106, 176, (304, 125, 350, 144), 173), (418, 89, 161, (394, 107, 444, 126), 157),
-    (508, 106, 176, (486, 125, 532, 144), 173), (567, 156, 222, (545, 175, 591, 194), 218), (565, 216, 282, (543, 233, 589, 252), 281),
-    (492, 250, 318, (469, 268, 515, 287), 317), (418, 274, 335, (392, 293, 444, 311), 332), (344, 250, 318, (321, 268, 367, 287), 317),
-    (271, 216, 282, (249, 233, 295, 252), 281)]
+# ---------- the ten gates, clockwise from the left: middle x and foot. The game paints them (islandart.js) ----------
+GATES = [(268, 222), (326, 176), (418, 161), (508, 176), (567, 222), (565, 282), (492, 318), (418, 335), (344, 318), (271, 282)]
 
 # ---------- paving: drawn here, and all of it can be walked on ----------
 CX, CY, RX, RY, STEPS = 418, 246, 160, 84, 4     # the round court, with steps down all the way round
@@ -39,25 +35,26 @@ PAVED = [
     # round the court, the plaza, and up to the clock tower's stairs
     [(236, 184), (262, 176), (296, 170), (306, 160), (356, 112), (480, 112), (530, 160), (540, 170), (574, 176), (602, 188), (604, 236), (614, 262), (618, 296), (628, 306), (640, 316), (620, 326), (642, 336), (692, 340), (716, 332), (712, 344), (690, 352), (682, 362), (612, 366), (604, 384), (572, 384), (508, 391), (463, 396), (397, 396), (332, 398), (312, 388), (296, 368), (250, 366), (234, 380), (160, 374), (146, 340), (165, 314), (205, 303), (230, 290), (240, 262), (238, 232)],
     # west, to the bridge
-    [(153, 228), (150, 216), (186, 205), (190, 198), (198, 184), (238, 184), (238, 203), (212, 210), (212, 228), (240, 232), (240, 262), (232, 286), (232, 303), (205, 303), (206, 292), (219, 284), (219, 262), (212, 246), (166, 238)],
-    # east, to the arena's stairs
-    [(600, 188), (612, 198), (658, 198), (656, 204), (640, 208), (626, 214), (632, 232), (630, 254), (618, 262), (616, 296), (600, 296)],
+    [(205, 200), (240, 200), (240, 236), (205, 236)], [(153, 228), (150, 216), (186, 205), (190, 198), (198, 184), (238, 184), (238, 203), (212, 210), (212, 228), (240, 232), (240, 262), (232, 286), (232, 303), (205, 303), (206, 292), (219, 284), (219, 262), (212, 246), (166, 238)],
+    # east, a wide way to the arena's stairs
+    [(590, 188), (600, 180), (616, 184), (622, 196), (672, 196), (668, 212), (656, 228), (646, 240), (654, 262), (654, 290), (642, 304), (628, 308), (596, 296)],
+    # behind the bridge, up to the pagoda's door
+    [(94, 181), (110, 178), (114, 160), (142, 157), (146, 151), (172, 151), (182, 155), (180, 166), (150, 163), (128, 170), (119, 183), (119, 197), (94, 197)],
     # the foot of the front stairs
     [(398, 446), (463, 446), (478, 452), (482, 470), (378, 470), (382, 452)],
 ]
 WALK = PAVED + [
     [(398, 385), (463, 385), (463, 450), (398, 450)],                                                                  # front stairs
     [(356, 120), (356, 112), (372, 112), (392, 90), (398, 80), (438, 80), (444, 90), (464, 112), (480, 112), (480, 120)],   # the clock tower
-    [(200, 182), (200, 198), (188, 194), (172, 184), (150, 180), (132, 184), (118, 195), (95, 197), (95, 183), (112, 183), (130, 174), (155, 168), (180, 174)],   # the bridge
-    [(98, 186), (118, 190), (124, 172), (166, 167), (174, 162), (214, 158), (214, 149), (174, 152), (166, 146), (142, 146), (142, 157), (112, 157), (112, 170)],  # the pagoda
-    [(626, 200), (631, 190), (636, 164), (590, 160), (590, 150), (635, 152), (637, 140), (660, 140), (661, 152), (690, 150), (690, 160), (658, 164), (658, 200)],   # the arena
+    # the bridge and the pagoda's garden, one open space
+    [(93, 180), (108, 172), (110, 156), (140, 154), (140, 144), (168, 144), (178, 149), (215, 148), (215, 161), (182, 167), (194, 172), (204, 180), (206, 201), (188, 198), (171, 189), (152, 186), (136, 189), (121, 199), (93, 199)],
+    [(624, 202), (624, 162), (588, 162), (588, 148), (632, 150), (634, 138), (663, 138), (664, 150), (692, 148), (692, 162), (670, 162), (670, 202)],   # the arena
     [(688, 346), (710, 330), (722, 309), (684, 300), (684, 290), (700, 300), (770, 300), (786, 290), (790, 300), (772, 311), (757, 310), (754, 324), (732, 347)]]   # the memory tree
 NOWALK = [[(264, 339), (282, 339), (282, 348), (264, 348)], [(554, 340), (573, 340), (573, 349), (554, 349)],           # tree trunks
-          [(140, 310), (234, 310), (234, 385), (140, 385)], [(204, 296), (211, 296), (211, 302), (204, 302)],           # notice board, lamp
-          [(603, 190), (613, 190), (613, 198), (603, 198)], [(598, 212), (616, 212), (616, 236), (598, 236)], [(212, 206), (236, 206), (236, 229), (212, 229)],
-          [(106, 191), (116, 191), (116, 198), (106, 198)], [(617, 148), (630, 148), (630, 158), (617, 158)], [(667, 148), (681, 148), (681, 158), (667, 158)],
+          [(160, 338), (226, 346), (228, 357), (160, 350)], [(204, 297), (210, 297), (210, 301), (204, 301)],           # notice board, lamp
+          [(617, 148), (630, 148), (630, 158), (617, 158)], [(667, 148), (681, 148), (681, 158), (667, 158)],
           [(480, 390), (490, 390), (490, 400), (480, 400)]]
-for cx, top, foot, _, _ in GATES: NOWALK += [[(cx + a, foot - 5), (cx + b, foot - 5), (cx + b, foot + 1), (cx + a, foot + 1)] for a, b in ((-27, -19), (19, 27))]
+for cx, foot in GATES: NOWALK += [[(cx + a, foot - 5), (cx + b, foot - 5), (cx + b, foot + 1), (cx + a, foot + 1)] for a, b in ((-27, -19), (19, 27))]
 
 # ---------- things you can walk behind: an outline and where its feet are ----------
 box = lambda x0, y0, x1, y1: [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
@@ -84,10 +81,6 @@ STAND = {
     'lampP': (197, [(111, 160), (117, 166), (115, 177), (112, 178), (112, 192), (115, 197), (106, 197), (109, 192), (109, 178), (106, 177), (104, 166)]),
     'rail': (200, [(117, 188), (122, 182), (140, 176), (160, 175), (178, 179), (190, 187), (190, 197), (184, 196), (176, 190), (160, 185), (140, 186), (128, 194), (118, 197)]),
     'willow': (181, [(212, 160), (224, 152), (236, 158), (237, 170), (228, 174), (228, 181), (221, 181), (221, 174), (210, 168)]),
-    'appleE': (197, [(600, 176), (608, 167), (618, 172), (624, 180), (618, 188), (611, 188), (611, 197), (605, 197), (605, 186), (599, 184)]),
-    'treeE1': (236, [(641, 203), (648, 201), (656, 208), (658, 222), (650, 227), (648, 234), (643, 234), (644, 226), (630, 224), (628, 216), (636, 212)]),
-    'hedgeE': (236, [(604, 214), (608, 212), (611, 222), (616, 233), (608, 238), (601, 236), (602, 226)]),
-    'treeE2': (298, [(620, 262), (632, 254), (645, 256), (652, 270), (648, 280), (637, 282), (637, 298), (629, 297), (630, 280), (616, 277), (616, 270)]),
     'treeE3': (264, [(630, 244), (640, 236), (650, 230), (664, 232), (668, 248), (656, 262), (646, 252), (632, 250)]),
 }
 # the painted people: box, feet. Only the cat stays, the others are painted over.
@@ -177,6 +170,7 @@ calm = img.copy()   # what stands on the paving is cut from this, before the pav
 
 # ---------- the paving ----------
 hexa = lambda h: np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)])
+O = hexa('#1b1226')   # the game's outline colour
 yy, xx = np.mgrid[0:H, 0:W]
 noise = lambda a, b, k=0: np.abs(np.sin(a * 127.1 + b * 311.7 + k * 74.7) * 43758.5453) % 1
 floor = np.zeros((H, W), bool)
@@ -197,12 +191,37 @@ img[floor] = slab[floor]
 edge = floor & ~nd.binary_erosion(floor, iterations=1, border_value=1); img[edge] = hexa('#5a4169')
 img[nd.binary_erosion(floor, iterations=1, border_value=1) & ~nd.binary_erosion(floor, iterations=2, border_value=1)] = hexa('#a487a8')
 
-# the front stairs and the arena's, as plain steps between low walls
-for top, bot, l0, l1, r0, r1, n, wall in ((394, 446, 397, 397, 464, 464, 8, 12), (164, 197, 637, 632, 658, 658, 7, 5)):
+# stairs: slabs with a lit lip and a shadow under it, between block walls with a post at each corner
+def stairs(top, bot, left, right, flare, step, wall, runner=0):
+    def post(x, y, w, h):
+        img[y - h - 1:y + 2, x - 1:x + w + 1] = O
+        img[y - h:y + 1, x:x + w] = hexa('#8d7896'); img[y - h:y + 1, x:x + 3] = hexa('#b7a3b8'); img[y - h:y + 1, x + w - 3:x + w] = hexa('#65527a')
+        img[y - h - 4:y - h + 1, x - 2:x + w + 2] = O; img[y - h - 3:y - h, x - 1:x + w + 1] = hexa('#c9b8d6'); img[y - h - 1, x - 1:x + w + 1] = hexa('#8d7896')
+        m = x + w // 2; img[y - h - 9:y - h - 3, m - 3:m + 4] = O; img[y - h - 8:y - h - 3, m - 2:m + 3] = hexa('#e8b84a'); img[y - h - 8:y - h - 6, m - 2:m + 1] = hexa('#fff0c0')
     for y in range(top, bot):
-        t = (y - top) / (bot - top); a, b = round(l0 + (l1 - l0) * t), round(r0 + (r1 - r0) * t); k = (y - top) * n / (bot - top) % 1 * (bot - top) / n
-        img[y, a:b] = hexa('#b9a6c8' if k < 1 else '#9280a8' if k < (bot - top) / n - 2 else '#57436f')
-        for x0 in (a - wall, b): img[y, x0:x0 + wall] = hexa('#9a87ae' if y > top + 1 else '#c9b8d6'); img[y, x0] = img[y, x0 + wall - 1] = hexa('#45325e')
+        out = round(flare * ((y - top) / (bot - top)) ** 2); a, b = left - out, right + out; n, k = divmod(y - top, step)
+        base = hexa('#c4b2d2') if k == 0 else hexa('#45325e') if k == step - 1 else hexa('#6b5682') if k == step - 2 else hexa('#a794ba')
+        img[y, a:b] = base
+        if 0 < k < step - 2:
+            for x in range(a, b):
+                g = (x + n * 9) // 17
+                if (x + n * 9) % 17 == 0: img[y, x] = hexa('#85729b')
+                elif noise(g, n, 4) > 0.6: img[y, x] = hexa('#9c88b1')
+                if x - a < 7 - k: img[y, x] = hexa('#75628c')                 # the wall's shadow
+        if runner:
+            m = (left + right) // 2; q = runner // 2; tone = ('#8a5ad0', '#6a3fb0', '#3a2068', '#54308e')[0 if k == 0 else 2 if k == step - 1 else 3 if k == step - 2 else 1]
+            img[y, m - q:m + q] = hexa(tone)
+            for x in (m - q + 1, m + q - 3): img[y, x:x + 2] = hexa('#f0cf7a' if k == 0 else '#8a5f28' if k >= step - 2 else '#d2a24c')
+            if n % 2 and 1 <= k <= 3: img[y, m - (2 - abs(k - 2)) - 1:m + (2 - abs(k - 2)) + 1] = hexa('#d2a24c')
+        for x0, light in ((a - wall, True), (b, False)):
+            img[y, x0:x0 + wall] = hexa('#9c88a8' if light else '#85718f'); img[y, x0:x0 + 2] = hexa('#c9b8d6' if light else '#a08cae'); img[y, x0 + wall - 2:x0 + wall] = hexa('#65527a')
+            if (y - top) % 10 == 9: img[y, x0:x0 + wall] = hexa('#5a476e')
+            elif (y - top) % 10 == 0: img[y, x0 + 1:x0 + wall - 1] = hexa('#b7a3b8')
+            img[y, x0 - 1] = img[y, x0 + wall] = O
+    for x0 in (left - wall, right): post(x0, top + 3, wall, 7)
+    for x0 in (left - flare - wall, right + flare): post(x0, bot, wall, 10)
+stairs(392, 447, 399, 463, 4, 7, 9, 30)
+stairs(163, 198, 630, 666, 2, 5, 5)
 
 # the round court: rings of stone, steps all the way round it
 def disc(rx, ry, cy=CY): return ((xx - CX) / rx) ** 2 + ((yy - cy) / ry) ** 2 <= 1
@@ -227,35 +246,6 @@ def star(points, turn, long, short, light, dark):
 star(4, np.pi / 4, 0.62, 0.22, '#8f9be0', '#6a74c4'); star(4, 0, 0.88, 0.2, '#f0cf7a', '#c8923e')
 img[D <= 0.12] = hexa('#fff0c0')
 
-# ---------- one gate, drawn ten times, and the turning rift in it ----------
-O, LIT, MID, DIM, GOLD, GOLD2 = [hexa(h) for h in ('#1b1226', '#b7a3b8', '#8d7896', '#65527a', '#e8b84a', '#9a6a2c')]
-def gate(cx, top, foot, sign, mouth):
-    a = np.zeros((foot - top + 4, 69, 4), np.uint8); h = a.shape[0] - 1; m = 34
-    def R(c, x0, y0, x1, y1): a[max(0, y0):y1, max(0, x0):x1] = (*c, 255)
-    g, f = np.mgrid[0:a.shape[0], 0:69]; e = ((f - m) / 31.5) ** 2 + ((g - 24) / 23.0) ** 2
-    arch = (e <= 1) & (g <= 24); a[arch] = (*O, 255)
-    body = (((f - m) / 30.2) ** 2 + ((g - 24) / 21.8) ** 2 <= 1) & (g <= 24)
-    turn = np.arctan2(g - 24, f - m); block = np.floor((turn + np.pi) * 11 / np.pi).astype(int)
-    for q, c in ((block % 2 == 0, MID), (block % 2 == 1, LIT * 0.5 + MID * 0.5)): a[body & q] = (*c.astype(int), 255)
-    a[body & (((f - m) / 28.2) ** 2 + ((g - 24) / 19.8) ** 2 > 1) & (f < m + 12)] = (*LIT, 255)
-    a[body & (f > m + 17)] = (*DIM, 255)
-    a[(((f - m) / 21.5) ** 2 + ((g - 24) / 13.5) ** 2 <= 1) & (g <= 24)] = (*O, 255)
-    for x0, light in ((4, 1), (52, 0)):                     # pillars, their caps and feet
-        R(O, x0, 22, x0 + 13, h); R(MID if light else DIM, x0 + 1, 22, x0 + 12, h - 1); R(LIT if light else MID, x0 + 1, 22, x0 + 4, h - 1)
-        for y in range(30, h - 10, 9): R(O * 0.5 + DIM * 0.5, x0 + 1, y, x0 + 12, y + 1)
-        R(O, x0 - 2, h - 10, x0 + 15, h + 1); R(MID, x0 - 1, h - 9, x0 + 14, h); R(LIT, x0 - 1, h - 9, x0 + 14, h - 7); R(DIM, x0 - 1, h - 3, x0 + 14, h)
-    s0, s1 = sign[1] - top, sign[3] - top
-    R(O, 17, s1, 52, mouth - top + 1); R(hexa('#2a1a66'), 18, s1 + 1, 51, mouth - top + 1)
-    R(hexa('#8f7bd0'), 17, mouth - top + 1, 52, h); R(hexa('#6a58b0'), 17, h - 1, 52, h)
-    x0, x1 = sign[0] - cx + m, sign[2] - cx + m
-    R(O, x0 - 1, s0 - 1, x1 + 1, s1 + 1); R(GOLD2, x0, s0, x1, s1); R(GOLD, x0, s0, x1, s0 + 1); R(hexa('#17143a'), x0 + 1, s0 + 1, x1 - 1, s1 - 1)
-    R(O, m - 5, 0, m + 6, 13); R(GOLD2, m - 4, 1, m + 5, 12); R(GOLD, m - 4, 1, m + 3, 10); R(hexa('#9a6aff'), m - 2, 4, m + 3, 9); R(hexa('#e8d6ff'), m - 1, 4, m + 1, 6)
-    return a
-SWIRL = []
-for i, (cx, top, foot, sign, mouth) in enumerate(GATES):
-    parts[f'gate{i + 1}'] = (gate(cx, top, foot, sign, mouth), cx - 34, top); STAND[f'gate{i + 1}'] = (foot, None)
-    SWIRL.append((cx, (sign[3] + mouth + 1) // 2 + (2 if mouth - sign[3] < 24 else 0)))
-
 # ---------- the golden rings over the arena float, so lift them off and paint sky behind ----------
 r, g, b = raw[..., 0], raw[..., 1], raw[..., 2]
 gold = (r > b * 1.05) & (r > 60); area = np.zeros((H, W), bool); area[29:74, 619:681] = True
@@ -264,14 +254,6 @@ hole = grow(gold, 2) & area
 for y in range(29, 74): img[y, hole[y]] = np.median(img[y, 560:600], axis=0)
 
 # ---------- moving pictures ----------
-FR = 12
-R = 14
-for f in range(FR):
-    a = np.zeros((R * 2 + 1, R * 2 + 1, 4), np.uint8); g, h = np.mgrid[-R:R + 1, -R:R + 1]; q = np.hypot(g, h) / R
-    w = np.sin(np.arctan2(g, h) * 2 - np.log(q + 0.1) * 4.5 - f / FR * 2 * np.pi)
-    c = np.where((w > 0.55)[..., None], hexa('#b8b4ff'), np.where((w > -0.2)[..., None], hexa('#6f62f0'), hexa('#4432b8')))
-    c[q > 0.86] = hexa('#4432b8'); c[q < 0.24] = hexa('#dff2ff')
-    a[..., :3] = c; a[..., 3] = (q <= 1.02) * 255; parts[f'swirl{f}'] = (a, 0, 0)
 fall = np.zeros((H, W), bool); fall[242:296, 92:121] = True
 fall &= (img[..., 2] > 110) & (img[..., 2] > img[..., 0] * 1.5)
 for f in range(6):
@@ -285,8 +267,8 @@ src = img.copy(); src[::2] = np.roll(img[::2], 1, axis=1); src[1::2] = np.roll(i
 
 # things standing on new paving must not bring the old paving with them
 ON_PAVING = {'oak1', 'oak2', 'lampW', 'board', 'treeL', 'treeR', 'bushL', 'bushR', 'bushP', 'treeS', 'appleE', 'treeE1', 'treeE2', 'treeE3', 'hedgeE', 'lampS3', 'willow'}
+MOVE = {'board': (-3, -21)}   # the board steps back, so you can stand in front of it
 for name, (foot, pts) in STAND.items():
-    if not pts: continue
     m = poly(pts)
     if name in ON_PAVING:
         old = is_paving(raw) & m; seed = m & ~nd.binary_erosion(m, iterations=2) & old
@@ -295,7 +277,9 @@ for name, (foot, pts) in STAND.items():
         lab, k = nd.label(m); m = lab == 1 + np.argmax(nd.sum(m, lab, range(1, k + 1)))
         line = nd.binary_dilation(m) & ~m; keep = calm.copy(); keep[line] = O; m |= line
         cut(name, m, keep)
-    else: cut(name, m, calm if name[:4] != 'gate' else img)
+    else: cut(name, m, calm)
+    if name in MOVE:
+        (a, x, y), (dx, dy) = parts[name], MOVE[name]; parts[name] = (a, x + dx, y + dy); STAND[name] = (foot + dy, pts)
 
 # ---------- write it all out ----------
 Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)).save(os.path.join(OUT, 'island.png'), optimize=True)
@@ -313,6 +297,6 @@ for name, (a, x, y) in sorted(parts.items(), key=lambda q: -q[1][0].shape[0]):
     if name in STAND: info[name]['foot'] = STAND[name][0]
     X += w + 1; rowh = max(rowh, h)
 sheet.crop((0, 0, 512, Y + rowh)).save(os.path.join(OUT, 'parts.png'), optimize=True)
-gates = [{'cx': c, 'top': t, 'base': f, 'sign': [(s[0] + s[2]) / 2, (s[1] + s[3]) / 2], 'width': s[2] - s[0], 'swirl': list(sw), 'clip': [s[3] + 1, m]} for (c, t, f, s, m), sw in zip(GATES, SWIRL)]
-json.dump({'w': W, 'h': H, 'swirls': FR, 'gates': gates, 'parts': info}, open(os.path.join(OUT, 'rift.json'), 'w'), separators=(',', ':'))
+gates = [{'cx': c, 'base': f} for c, f in GATES]
+json.dump({'w': W, 'h': H, 'gates': gates, 'parts': info}, open(os.path.join(OUT, 'rift.json'), 'w'), separators=(',', ':'))
 for f in sorted(os.listdir(OUT)): print(f, os.path.getsize(os.path.join(OUT, f)) // 1024, 'KB')
