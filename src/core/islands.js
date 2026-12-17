@@ -6,7 +6,8 @@
 // feet: cx (middle) and base (bottom). You step in from in front of it.
 
 import { TILE } from './tiles.js';
-import { grid, portal, lamp, bench, banner } from './islandkit.js';
+import { grid, portal, lamp } from './islandkit.js';
+import { clocktower, arena, memoryTree, tree as rimTree, waterfall, banner } from './crossroads.js';
 import unit1 from './islands/unit1.js';
 import unit2 from './islands/unit2.js';
 import unit3 from './islands/unit3.js';
@@ -45,21 +46,7 @@ export const CIRCLE = { x: 288, y: 312 };
 const RING = [[344, 232], [446, 254], [466, 326], [400, 382], [288, 398], [176, 382], [110, 326], [130, 254], [232, 232]];
 const ringAt = i => ({ cx: RING[i][0], base: RING[i][1] });
 
-function hubMap() {
-  const g = grid(36, 35), put = g.put;
-  // The Japan garden (west): pagoda, stone lanterns, a koi pond, sakura.
-  put(4, 9, 'LXYXL');
-  put(3, 7, 'S'); put(9, 7, 'S'); put(11, 9, 'S'); put(2, 10, 'S'); put(12, 12, 'P');
-  put(8, 11, '~~~'); put(8, 12, '~~~'); put(7, 12, 'K'); put(11, 11, 'B');
-  put(3, 16, 'S'); put(2, 14, 'B'); put(3, 24, 'S'); put(6, 26, 'B');
-  // The Ottoman garden (east): marble court, mosque, palms and a fountain.
-  g.area(24, 5, 10, 9, 'm'); g.area(25, 6, 7, 5, 'X');
-  put(28, 10, '&');
-  put(24, 8, 'Q'); put(32, 9, 'Q'); put(33, 11, 'C');
-  put(24, 12, 'gFg'); put(29, 12, 'J');
-  put(33, 15, 'Q'); put(32, 24, 'Q'); put(29, 26, 'C');
-  return g.done();
-}
+const hubMap = () => grid(36, 37).done();
 
 // The round paved court with the circle in it, raised a step above the grass.
 function court(k, locked) {
@@ -124,6 +111,8 @@ function stairway(k, cx, y) {
   }
 }
 
+// The Astral Crossroads: the gate ring in the middle, the Clocktower to the north,
+// the Memory Tree (Codex) west, the Knowledge Arena east, the tavern stairs south.
 // `locked` is the list of units with nothing built yet.
 function hub(locked) {
   const portals = {};
@@ -131,9 +120,12 @@ function hub(locked) {
     const at = ringAt(i);
     portals['unit' + u.n] = portal(at.cx, at.base, locked.includes(u.n) ? null : u.color, 0.9, { unit: u.n, locked: locked.includes(u.n) });
   });
+  const green = ['#3f8a50', '#74c070', '#285c40'], pink = ['#c25a9a', '#f49ccb', '#86386e'], teal = ['#2f7a78', '#66c0b0', '#1f5260'];
+  const trees = [[44, 222, pink], [66, 168, green], [196, 108, teal], [380, 108, teal], [512, 170, green], [534, 232, pink],
+    [34, 300, green], [542, 306, green], [60, 414, teal], [516, 414, pink], [160, 462, green], [414, 462, green]];
   return {
     name: 'Rift Island', tex: 'hub', map: hubMap(), portals,
-    shelves: [{ cx: 288, cy: 250, rx: 272, ry: 222 }],
+    shelves: [{ cx: 288, cy: 262, rx: 274, ry: 240 }],
     spawn: { x: CIRCLE.x, y: CIRCLE.y + 4 },
     // The hub is seen a little further off than the unit islands, and while you
     // are on the court the view holds still with all nine gates in it.
@@ -141,89 +133,56 @@ function hub(locked) {
     frame: { x: CIRCLE.x, top: 143, cy: CIRCLE.y, rx: 204, ry: 124 },
     ground(k) {
       const pal = ['#a8a3b2', '#b5b0c0', '#9d98a8', '#c0bbcb'];
-      k.cobbles(208, 150, 160, 96, pal);             // the square under the tower
-      k.cobbles(256, 110, 64, 44, pal);              // up to the tower door
-      k.cobbles(96, 226, 116, 26, pal);              // west road to the Japan garden
-      k.cobbles(364, 226, 132, 26, pal);             // east road to the Ottoman garden
+      k.cobbles(256, 170, 64, 32, pal);                          // up to the tower
+      k.cobbles(112, 190, 34, 30, pal); k.cobbles(112, 214, 108, 24, pal);   // to the Memory Tree
+      k.cobbles(430, 190, 34, 30, pal); k.cobbles(356, 214, 108, 24, pal);   // to the Arena
       court(k, locked);
-      stairway(k, 372, 282);
-      k.flowerPatch(52, 366, 34, 7, ['#ffd9e6', '#f08fb0', '#ffffff']);
-      k.flowerPatch(492, 366, 34, 7, ['#e8455a', '#f4d03f', '#ffffff']);
-      k.flowerPatch(130, 212, 34, 7, ['#ffd9e6', '#f08fb0', '#ffffff']);
-      k.flowerPatch(188, 446, 36, 8, ['#c98aff', '#f08fb0', '#ffffff']);
-      k.flowerPatch(352, 446, 36, 8, ['#c98aff', '#9fc4ff', '#ffffff']);
+      stairway(k, 288, 454);
+      k.flowerPatch(48, 352, 34, 7, ['#c98aff', '#f08fb0', '#ffffff']);
+      k.flowerPatch(494, 352, 34, 7, ['#9fc4ff', '#c98aff', '#ffffff']);
+      k.flowerPatch(196, 462, 40, 8, ['#c98aff', '#f08fb0', '#ffffff']);
+      k.flowerPatch(340, 462, 40, 8, ['#f4d03f', '#9fc4ff', '#ffffff']);
+      k.flowerPatch(232, 96, 30, 6, ['#ffd9e6', '#9fc4ff', '#ffffff']);
+      k.flowerPatch(318, 96, 30, 6, ['#ffd9e6', '#9fc4ff', '#ffffff']);
     },
     props: [
-      ['tower', 48, 120, 288, 158, k => k.clockTower(0, 10), [266, 136, 44, 22]],
-      lamp('lamp1', 214, 158), lamp('lamp2', 362, 158), lamp('lamp3', 196, 238), lamp('lamp4', 380, 238), lamp('lamp5', 96, 204), lamp('lamp6', 480, 204),
-      banner('banner1', 52, 236, '#d6432e', '#f4ead0'), banner('banner2', 526, 236, '#2a6f9a', '#e8b84a'), banner('banner3', 166, 122, '#c88a1a', '#fff3b8'),
-      ['board', 28, 28, 84, 384, k => k.board(1, 5), [71, 378, 26, 6]],
-      bench('bench1', 232, 154), bench('bench2', 344, 154),
-      ['barrel', 10, 14, 196, 156, k => k.barrel(1, 1), [192, 149, 8, 7]],
-      ['crate', 12, 12, 206, 156, k => k.crate(1, 1), [201, 149, 10, 7]],
-      ['pot1', 10, 14, 262, 160, k => k.pot(1, 5), [258, 155, 8, 5]],
-      ['pot2', 10, 14, 314, 160, k => k.pot(1, 5), [310, 155, 8, 5]]
+      ['clocktower', 132, 170, 288, 182, clocktower, [222, 150, 132, 30]],
+      ['tree', 150, 150, 130, 204, memoryTree, [80, 176, 100, 22]],
+      ['arena', 140, 160, 447, 204, arena, [384, 160, 126, 38]],
+      ...trees.map(([x, y, c], i) => [`leaf${i}`, 34, 44, x, y, rimTree(...c, i + 3), [x - 5, y - 8, 10, 8]]),
+      ['fall1', 16, 70, 54, 448, waterfall], ['fall2', 16, 70, 522, 448, waterfall],
+      lamp('lamp1', 214, 200), lamp('lamp2', 362, 200), lamp('lamp3', 76, 260), lamp('lamp4', 500, 260),
+      ['bannerW', 16, 46, 246, 478, banner, [242, 474, 8, 5]], ['bannerE', 16, 46, 330, 478, banner, [326, 474, 8, 5]],
+      ['board', 28, 28, 92, 388, k => k.board(1, 5), [79, 382, 26, 6]]
     ],
-    lights: [
-      { x: 28.5 * TILE, y: 10 * TILE, r: 60, col: [255, 210, 140], a: 0.6 },   // mosque doors
-      { x: 6.5 * TILE, y: 9 * TILE, r: 48, col: [255, 150, 90], a: 0.5 }       // pagoda
-    ],
-    glows: [[284, 118, 0xc98aff, 0.8, 0.45], [CIRCLE.x, CIRCLE.y, 0xc98aff, 1.3, 0.35]],
-    signs: [{ x: 84, y: 388, name: 'Notice board', board: true }, { x: 372, y: 300, name: 'Knowledge Arena', arena: true },
-      { x: 104, y: 176, name: 'Buddhist Pagoda', plaque: true, lines: ["Buddhism spread from India across much of Asia. In Japan some monasteries hired armed men to protect them."] },
-      { x: 456, y: 192, name: 'Ottoman Mosque', plaque: true, lines: ['A great dome and pencil-thin minarets are typical of Ottoman mosques.', 'The architect Sinan built the Suleymaniye for Suleyman the Magnificent.'] }
-    ],
+    lights: [],
+    glows: [[288, 90, 0xffc060, 0.7, 0.35], [130, 106, 0xc47cf0, 1.1, 0.4], [447, 92, 0xffd070, 0.8, 0.4], [CIRCLE.x, CIRCLE.y, 0xc98aff, 1.3, 0.35]],
+    signs: [{ x: 92, y: 392, name: 'Notice board', board: true },
+      { x: 288, y: 454, name: 'The Tavern', stairs: true, to: 'Tavern' },
+      { x: 447, y: 196, name: 'Knowledge Arena', door: 'Archive' },
+      { x: 130, y: 204, name: 'Memory Tree', door: 'codex' },
+      { x: 288, y: 186, name: 'Clocktower', lines: ['The Clocktower keeps the time of every era at once. That is why it is never right about today.'] }],
     people: HUB_PEOPLE
   };
 }
 
 // The people on the hub. `talks` are said in turn, one set per chat.
 const HUB_PEOPLE = [
-  { name: 'The Keeper', sprite: 'vizier', x: 288, y: 186, talks: [
+  { name: 'The Keeper', sprite: 'vizier', x: 414, y: 418, talks: [
     ['Oh! A traveler. The rifts spat you out too? Happens to the best of us.',
-      'This is Rift Island. Nine gates ring the circle, one for each unit of world history.',
-      'Eight of them carry you to islands of their own. The ninth is not awake yet.',
-      'Walk into a glowing one and pick where to go.'],
+      'This is the Astral Crossroads. Nine gates ring the circle, one for each unit of world history.',
+      'The tree to the west remembers what you find. The Arena to the east tests it.',
+      'The stairs to the south lead to the tavern. Walk into a glowing gate to travel.'],
     ['The clock in my tower runs backwards on Thursdays. I stopped asking why.'],
     ['Beat a boss and the rift drops you right back here. Rude, but reliable.'],
     ['Press ESC if you want to leave the island. I will not take it personally. Much.']
   ] },
-  { name: 'Ronin Kenji', sprite: 'samurai', x: 72, y: 250, talks: [
-    ['Looking for Feudal Japan? Its gate moved to the island behind the Networks of Exchange portal.',
-      'If you go, remember bushido. Loyalty first, then courage.'],
-    ['Samurai were paid in rice, measured in koku. Try paying for anything here with rice. Nobody takes it.'],
-    ['I challenged the clock tower to a duel once. The tower won.']
-  ] },
-  { name: 'Hasan', sprite: 'janissary', x: 506, y: 262, flip: true, talks: [
-    ['The gunpowder empires wait in the Revolutions gate, chapter 15. Ottomans, Safavids, Mughals. Loud ones.',
-      'I was taken as a boy in the devshirme and trained for the sultan. Now I guard a floating rock. Career growth.'],
-    ['Suleyman, Shah Abbas, Akbar. Learn the names. The wraith will ask.'],
-    ['Do not touch the fountain. I am told Sinan built it. I am not checking.']
-  ] },
-  { name: 'The Chronicler', sprite: 'chronicler', x: 234, y: 134, talks: [
-    ['The Land-Based Empires gate is Unit 3. 1450 to 1750. Big maps, bigger egos.',
-      'The Anachronist waits in there too. It hates it when things happen in the right order.'],
-    ['I write down everything that happens on this island. Today a traveler arrived and the cat ignored them. Riveting.']
-  ] },
-  { name: 'Monk Ryokan', sprite: 'monk', x: 170, y: 144, wander: 2, talks: [
-    ['The koi have swum in the same circle for three hundred years. They seem fine with it.'],
-    ['The sakura here bloom all year. Time is broken, so the trees just decided.']
-  ] },
-  { name: 'Lady Hana', sprite: 'lady', x: 80, y: 178, talks: [
-    ['The pagoda behind me came from Kyoto. Nobody asked Kyoto.'],
-    ['A poem for you.  Floating rock at night. A traveler falls from the sky. Please mind the edge.']
-  ] },
-  { name: 'Baki the Poet', sprite: 'ot_poet', x: 516, y: 200, talks: [
-    ['I am Baki, the sultan of poets. The real sultan was busy, so they gave me the title.'],
-    ['The moon over the rift is brighter than the moon over Istanbul. Do not tell Istanbul.']
-  ] },
-  { name: 'Ayla', sprite: 'townswoman', x: 484, y: 228, wander: 2, talks: [
-    ['I came through a gate to sell figs. There is nobody here to buy figs.'],
-    ['Every night the palms and the cherry trees argue about whose island this is. The cat wins.']
+  { name: 'The Chronicler', sprite: 'chronicler', x: 186, y: 214, talks: [
+    ['The Memory Tree is the Codex. Stand under it, or press C anywhere on the island.'],
+    ['I write down everything that happens here. Today a traveler arrived and the cat ignored them. Riveting.']
   ] },
   { name: 'Clock the cat', sprite: 'hub_cat', x: 330, y: 290, small: true, talks: [
-    ['Mrrp.', 'The tag on its collar says CLOCK. It has never once been on time.'],
-    ['The cat is staring at the grey gate. It knows something.']
+    ['Mrrp.', 'The tag on its collar says CLOCK. It has never once been on time.']
   ] }
 ];
 

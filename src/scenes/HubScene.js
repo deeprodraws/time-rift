@@ -160,10 +160,12 @@ class IslandScene extends Phaser.Scene {
     });
     this.signs = this.def.signs;   // things you can read
     this.downTip = null;
-    for (const s of this.signs) if (s.arena) {
+    for (const s of this.signs) if (s.door) {
+      this.fx.add(txt(this, s.x, s.y - 6, s.name, { ox: 0.5, oy: 0.5, color: '#ffd75e' }).setStroke('#1b1226', 3));
+    } else if (s.stairs) {
       this.blocks = this.blocks.concat([[s.x - 19, s.y - 21, 38, 39]]);   // a hole, not a floor
       for (const dx of [-21, 21]) addFire(this, s.x + dx, s.y - 33, { size: 0.55, reach: 30, into: this.fx });
-      this.arenaName = txt(this, s.x, s.y - 52, s.name, { ox: 0.5, oy: 0.5, color: '#ffd75e' }).setStroke('#1b1226', 3);
+      this.arenaName = txt(this, s.x, s.y + 36, s.name, { ox: 0.5, oy: 0.5, color: '#ffd75e' }).setStroke('#1b1226', 3);
       this.fx.add(this.arenaName);
       this.downTip = txt(this, s.x, s.y + 30, 'SPACE: go down', { ox: 0.5, oy: 0.5, color: '#ffffff' }).setStroke('#1b1226', 4).setVisible(false);
       this.downTip.setInteractive({ useHandCursor: true }).on('pointerdown', () => { if (!this.busy()) this.descend(s); });
@@ -180,7 +182,8 @@ class IslandScene extends Phaser.Scene {
     const home = this.portals.find(pt => pt.p.home);
     const start = back || home;
     // `at` is where you come up again, from the stairs for instance.
-    const at = this.data0.at;
+    const down = this.data0.from === 'tavern' && this.signs.find(s => s.stairs);
+    const at = this.data0.at || (down ? { x: down.x, y: down.y - 16 } : null);
     this.px = at ? at.x : start ? start.cx : this.def.spawn.x;
     this.py = at ? at.y : start ? start.base + 22 : this.def.spawn.y;
     this.portals.forEach(pt => { pt.armed = pt !== start; });
@@ -308,7 +311,7 @@ class IslandScene extends Phaser.Scene {
     // on the hub's court the view settles so the whole ring is on screen
     const f = this.def.frame;
     if (f) {
-      const d = Math.hypot((this.px - f.x) / f.rx, (this.py - f.cy) / f.ry), k = clamp((1.2 - d) / 0.45, 0, 1);
+      const d = Math.hypot((this.px - f.x) / f.rx, (this.py - f.cy) / f.ry), k = clamp((1.05 - d) / 0.45, 0, 1);
       this.camX += (f.x - this.VW / 2 - this.camX) * k;
       this.camY += (f.top - this.camY) * k;
     }
@@ -365,7 +368,7 @@ class IslandScene extends Phaser.Scene {
       'Nine gates ring the circle. Gates 1 to 8 each lead to an island of their own.',
       names.slice(0, 3).join(', ') + '.',
       names.slice(3, 6).join(', ') + '.',
-      names.slice(6).join(', ') + ' (not open yet).',
+      names.slice(6).join(', ') + '.',
       'FOUND: one padlock. The Keeper says it is taken.'];
   }
 
@@ -379,8 +382,9 @@ class IslandScene extends Phaser.Scene {
       this.dialog.say(lines.map(text => ({ name: npc.def.name, text })));
       return;
     }
-    const sign = this.signs.find(s => this.near(s, s.arena ? 30 : 20));
-    if (sign && sign.arena) return this.descend(sign);
+    const sign = this.signs.find(s => this.near(s, s.stairs ? 30 : 20));
+    if (sign && sign.stairs) return this.descend(sign);
+    if (sign && sign.door) return this.enter(sign);
     if (sign) { sfx.play('talk'); this.dialog.say((sign.board ? this.boardText() : sign.lines).map(text => ({ name: sign.name, text }))); }
   }
 
@@ -425,11 +429,21 @@ class IslandScene extends Phaser.Scene {
           onComplete: () => {
             me.setVisible(false);
             this.cameras.main.fadeOut(550, 4, 2, 10);
-            this.cameras.main.once('camerafadeoutcomplete', () => this.scene.start('Archive', { cls: this.cls }));
+            this.cameras.main.once('camerafadeoutcomplete', () => this.scene.start(stairs.to, { cls: this.cls }));
           }
         });
       }
     });
+  }
+
+  // Through a building's door. The Memory Tree opens the Codex where you stand.
+  enter(sign) {
+    if (sign.door === 'codex') return openCodex(this);
+    if (this.leaving) return;
+    this.leaving = true;
+    sfx.play('door');
+    this.cameras.main.fadeOut(450, 4, 2, 10);
+    this.cameras.main.once('camerafadeoutcomplete', () => this.scene.start(sign.door, { cls: this.cls }));
   }
 
   // ---------- portals ----------
@@ -628,16 +642,21 @@ class IslandScene extends Phaser.Scene {
     }
 
     const npc = this.npcs.find(n => this.near(n, 24));
-    const sign = !npc && this.signs.find(s => this.near(s, s.arena ? 30 : 20));
+    const sign = !npc && this.signs.find(s => this.near(s, s.stairs ? 30 : 20));
     const gate = this.portals.find(pt => Math.abs(this.px - pt.cx) < 26 && this.py > pt.base - 16 && this.py < pt.base + 34);
-    this.hint.setText(npc ? `SPACE: talk to ${npc.def.name}` : sign ? (sign.arena ? 'SPACE: go down to the Knowledge Arena' : sign.plaque ? `SPACE: read about ${sign.name}` : `SPACE: read the ${sign.name.toLowerCase()}`)
+    this.hint.setText(npc ? `SPACE: talk to ${npc.def.name}` : sign ? (sign.stairs ? 'SPACE: go down to the tavern' : sign.door === 'codex' ? 'SPACE: open the Codex' : sign.door ? `SPACE: enter the ${sign.name}` : sign.plaque ? `SPACE: read about ${sign.name}` : `SPACE: read the ${sign.name.toLowerCase()}`)
       : gate ? this.gateHint(gate) : this.isHub ? 'Explore the island, or step into a portal' : 'Follow the path. Each gate is a chapter');
 
     const far = l => Math.hypot(this.px - l.pt.cx, this.py - l.pt.mid);
     // At the stairs no gate's name may cover them, and the way down is spelled out.
-    const stairs = this.signs.find(s => s.arena && this.near(s, 30));
+    const stairs = this.signs.find(s => s.stairs && this.near(s, 30));
     if (this.downTip) this.downTip.setVisible(!!stairs && !this.busy());
     if (this.arenaName) this.arenaName.setVisible(!stairs);
+    // Walk into a doorway to go through it.
+    for (const d of this.signs) if (d.door && d.door !== 'codex') {
+      const far = Math.hypot(d.x - this.px, d.y - this.py);
+      if (far < 10 && !this.busy()) this.enter(d);
+    }
     const closest = stairs ? null : this.labels.reduce((best, l) => (far(l) < 76 && (!best || far(l) < far(best)) ? l : best), null);
     if (stairs) this.labels.forEach(l => l.root.setAlpha(0));
     for (const l of this.labels) {

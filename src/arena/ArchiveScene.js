@@ -31,7 +31,7 @@ const topY = lives => TOP + (RULES.lives - lives) * STEP;
 const slot = i => ({ x: 24 + (i % 4) * 110 + 51, y: 82 + Math.floor(i / 4) * 20 });
 // Unit 9 takes the chapters after 24.
 const chaptersOf = n => (n === 9 ? [25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36] : [n * 3 - 2, n * 3 - 1, n * 3]);
-const STAIRS = { x: 372, y: 326 };    // just in front of the hole
+const STAIRS = { x: 447, y: 222 };    // Rift Island, outside the Arena door
 
 export default class ArchiveScene extends Phaser.Scene {
   constructor() { super('Archive'); }

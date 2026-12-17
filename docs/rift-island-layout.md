@@ -86,3 +86,8 @@ ring stays central and each landmark has one clear purpose.
 - **South, Tavern:** social hub, down the front stairs.
 
 The picture is concept art, not game art. Open point: it still draws a pagoda behind the Memory Tree.
+
+## Built (2026-12-17, branch `island-plan`)
+F is in the game, without the pagoda. New art is in `src/core/crossroads.js`.
+
+![built](rift-island/built.png)
