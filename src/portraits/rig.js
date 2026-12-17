@@ -60,7 +60,12 @@ function brushes(c, f, k = 1) {   // k < 1: a child
     fit: (w = 1.14, n = 3) => set(ctx, p => map([45 + (p[0] - 45) * w, p[1] + n])),
     cut: y => { ctx.save(); ctx.globalCompositeOperation = 'destination-out'; poly(ctx, '#000', [[-30, -40], [118, -40], [118, y], [-30, y]].map(map)); ctx.restore(); }
   });
-  return { head: set(c, H), body: set(c, S), on: ctx => set(ctx, H) };
+  // A hat keeps its fit on the head, but whatever hangs far past the head or
+  // towers above it is drawn in closer, so no hat swamps its wearer.
+  const hat = ([x, y]) => { const d = x - 45, w = Math.abs(d); return H([w > 19 ? 45 + Math.sign(d) * (19 + (w - 19) * 0.45) : x, y < 19 ? 19 + (y - 19) * 0.65 : y]); };
+  // Held things are drawn in from the right edge so the picture never cuts them off.
+  const held = ([x, y]) => S([x > 76 ? 76 + (x - 76) * 0.6 : x, y]);
+  return { head: set(c, H), body: set(c, S), hat: set(c, hat), held: set(c, held), on: ctx => set(ctx, H) };
 }
 
 // spec: { skin, jaw, nose, hair: ramp, brow, eyeW, female, old, beard,
@@ -114,19 +119,27 @@ export function paint(c, spec, mood = 'neutral') {
     c.drawImage(part, 0, 0);
   };
 
+  k.hat.onFace = H.onFace;
   const beard = spec.beard;
   if (beard === 'full' || beard === 'long' || beard === 'jaw') {
     const drop = beard === 'long' ? 14 : beard === 'full' ? 5 : 2, thin = beard === 'jaw';
     const inner = thin ? [[58, 46], [56, 57], [46, 63], [34, 60], [31, 50]] : [[58, 46], [56, 54], [48, 60], [36, 56], [32, 49]];
     H.onFace(hair[1], [[90, 39], [60, 39], ...inner, [27, 45], [-2, 45], [-2, 92], [90, 92]]);
     // hanging below the chin
-    const chin = jaw.filter(p => p[1] >= 55);
-    H.P(hair[1], [...chin.map(([x, y]) => [x, y + drop]), ...chin.slice().reverse().map(([x, y]) => [x, y - 3])]);
-    if (!thin) { H.L(hair[2], [[38, 63], [43, 66 + drop]]); H.L(hair[2], [[49, 62], [46, 65 + drop]]); }
+    const chin = Math.max(...jaw.map(p => p[1]));
+    const low = jaw.filter(p => p[1] >= 55), d = thin ? drop : 2;   // along the jaw, so no skin shows under the edge
+    H.P(hair[1], [...low.map(([x, y]) => [x, y + d]), ...low.slice().reverse().map(([x, y]) => [x, y - 3])]);
+    if (!thin) {   // one mass from cheek to cheek, narrowing to its end below the chin
+      H.B(hair[1], [[31, 53], [33, chin - 2], [39, chin + drop - 1], [44, chin + drop + 1], [49, chin + drop - 2], [56, chin - 2], [59, 50], [53, 58], [44, 61], [36, 58]]);
+      H.L(hair[2], [[38, chin - 3], [43, chin + drop - 2]]); H.L(hair[2], [[50, chin - 4], [46, chin + drop - 3]]);
+    }
   } else if (beard === 'goatee') {
-    H.B(hair[1], [[36, 61], [45, 62], [50, 61], [46, 70], [40, 69]]);
+    const chin = Math.max(...jaw.map(p => p[1]));   // sits on the chin, not on the neck
+    H.B(hair[1], [[36, chin - 6], [43, chin - 4], [50, chin - 6], [47, chin + 2], [43, chin + 4], [39, chin + 2]]);
   } else if (beard === 'wisp') {
-    H.L(hair[2], [[40, 62], [39, 70], [42, 77]], 3, 1); H.L(hair[3], [[45, 63], [46, 72]], 2, 1);
+    const chin = Math.max(...jaw.map(p => p[1]));   // a thin tuft growing from the chin
+    H.B(hair[2], [[36, chin - 5], [43, chin - 3], [50, chin - 5], [46, chin + 1], [44, chin + 7], [42, chin + 8], [40, chin + 1]]);
+    H.L(hair[3], [[43, chin - 2], [43, chin + 5]]);
   }
 
   mouth(H, f.mouth, skin, spec);
@@ -159,8 +172,21 @@ export function paint(c, spec, mood = 'neutral') {
     H.L(spec.glasses, [[38, 40], [45, 40]]); H.L(spec.glasses, [[59, 40], [65, 41]]);
   }
 
-  if (spec.hat) spec.hat(H, hair);
-  if (spec.item) spec.item(k.body, H);
+  if (spec.hat) spec.hat(k.hat, hair);
+  if (spec.item) {
+    // What the body holds never crosses the face: it is painted on its own
+    // sheet, the face is cut out of it, then it goes on. Pipes and the like
+    // that belong on the face use H, the second brush.
+    const layer = document.createElement('canvas');
+    layer.width = layer.height = SIZE;
+    const lc = layer.getContext('2d', { willReadFrequently: true });
+    lc.translate(0, HEADROOM);
+    spec.item(brushes(lc, f, spec.child ? 0.84 : 1).held, H);
+    lc.setTransform(1, 0, 0, 1, 0, 0);
+    lc.globalCompositeOperation = 'destination-out';
+    lc.drawImage(sheet, 0, HEADROOM);
+    c.drawImage(layer, 0, -HEADROOM);
+  }
   if (mood === 'worried') { H.B('#9cd8f0', [[23, 31], [26, 37], [23, 40], [20, 37]]); H.D('#ffffff', 22, 36); }
   c.restore();
   outline(c);

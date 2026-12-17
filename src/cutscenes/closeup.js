@@ -22,8 +22,41 @@ export function limbs(c, col, pts, w0, w1) {
   for (let i = 1; i < pts.length; i++) capsule(c, col, pts[i - 1], pts[i], at(i - 1), at(i));
 }
 
+// An elbow is round, not a corner: the middle point of three becomes a soft bend.
+export function bend(pts) {
+  if (pts.length !== 3) return pts;
+  const [a, b, c] = pts, p = [a[0] + (b[0] - a[0]) * 0.45, a[1] + (b[1] - a[1]) * 0.45], q = [c[0] + (b[0] - c[0]) * 0.45, c[1] + (b[1] - c[1]) * 0.45], out = [a];
+  for (let i = 0; i <= 8; i++) { const k = i / 8, j = 1 - k; out.push([0, 1].map(n => j * j * p[n] + 2 * j * k * b[n] + k * k * q[n])); }
+  return [...out, c];
+}
+
+// A bare forearm: full below the elbow, narrow at the wrist, the flesh hanging under the bone.
+export function forearm(sheet, t, a, b, w0, w1, o = {}) {
+  const d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / d, ny = (b[0] - a[0]) / d, under = o.under ?? (ny >= 0 ? 1 : -1);
+  const wide = k => w1 + (w0 - w1) * (k < 0.28 ? 0.86 + 0.14 * Math.sin(k / 0.28 * Math.PI / 2) : (1 + Math.cos((k - 0.28) / 0.72 * Math.PI)) / 2);
+  const at = (k, v) => [a[0] + (b[0] - a[0]) * k + nx * v * under, a[1] + (b[1] - a[1]) * k + ny * v * under];
+  const ks = [...Array(15)].map((_, i) => i / 14), top = ks.map(k => at(k, -wide(k) * 0.46)), low = ks.map(k => at(k, wide(k) * 0.54));
+  sheet(g => {
+    poly(g, t.skin, [...top, ...low.slice().reverse()]); oval(g, t.skin, a[0], a[1], w0 * 0.43, w0 * 0.43);
+    onto(g, () => {
+      poly(g, mix(t.skin, t.shade, 0.5), [...ks.map(k => at(k, wide(k) * 0.12)), at(1.1, w1), at(-0.3, w0)]);
+      poly(g, t.shade, [...ks.map(k => at(k, wide(k) * 0.26)), at(1.1, w1), at(-0.3, w0)]);
+      stroke(g, t.light, ks.slice(1, 12).map(k => at(k, -wide(k) * 0.3)), 3, 1);
+      stroke(g, mix(t.skin, t.shade, 0.6), [at(0.62, -w1 * 0.05), at(0.94, w1 * 0.04)], 1);
+    });
+  });
+}
+
+// The mouth of a sleeve, wrapped round the arm at (x, y): a curved band, with the dark
+// inside of the sleeve showing on the far side. a: the way the arm runs on from here.
+export function cuff(sheet, x, y, a, w, col, trim, inside = '#2c1c20') {
+  const arc = (r, dx) => { const P = place(x, y, a); return P([...Array(9)].map((_, i) => { const v = -1 + i / 4; return [dx + r * Math.sqrt(Math.max(0, 1 - v * v)), v * w / 2]; })); };
+  sheet(g => { stroke(g, inside, arc(w * 0.2, 3), 3); stroke(g, col, arc(w * 0.2, 0), 7); stroke(g, trim, arc(w * 0.2, 1), 2); });
+}
+
 // A sleeve or bare forearm: shaded underneath, lit on top, with folds.
 export function sleeve(sheet, pts, w0, w1, col, o = {}) {
+  pts = bend(pts);
   sheet(g => {
     limbs(g, col, pts, w0, w1);
     onto(g, () => {
@@ -127,7 +160,6 @@ export function bigHead(c, sheet, o) {
   const jaw = { full: [[121, 98], [108, 112], [92, 112], [76, 100]], strong: [[121, 96], [116, 108], [104, 115], [92, 112], [76, 99]], soft: [[121, 92], [115, 105], [105, 112], [93, 108], [77, 95]] }[o.jaw ?? 'full'];
   sheet(g => {
     poly(g, t.skin, curve([[64, 56], [74, 42], [108, 42], [121, 52], [121, 64], [123, 78], ...jaw, [66, 80]], true));
-    poly(g, t.skin, curve(n ? [[112, 60], [119, 62], [125, 72], [131, 83], [127, 88], [114, 88], [108, 80]] : [[112, 62], [118, 64], [122, 73], [128, 82], [124, 87], [114, 87], [108, 80]], true));
     onto(g, () => {
       poly(g, t.shade, [[58, 40], [80, 40], [76, 60], [79, 76], [75, 90], [84, 104], [92, 116], [58, 116]]);
       for (let y = 44; y < 100; y += 2) rect(g, t.shade, y < 60 ? 78 : y < 76 ? 77 : 76, y, 3, 1);
@@ -135,19 +167,22 @@ export function bigHead(c, sheet, o) {
       poly(g, t.light, [[96, 46], [118, 48], [121, 56], [108, 58], [98, 55]]);
       oval(g, mix(t.skin, t.light, 0.45), 92, 81, 8, 4);
       g.globalAlpha = o.blush ?? 0.16; oval(g, '#e05050', 90, 87, 8, 4); g.globalAlpha = 1;
-      const tip = n ? [128, 83] : [125, 82];
-      stroke(g, t.light, [[116, 64], [121, 74], tip], 3, 2);
-      stroke(g, t.shade, curve([[106, 62], [108, 72], [106, 82], [109, 87]]), 2, 1);
-      poly(g, t.shade, [[108, 85], [128, 85], [124, 90], [110, 90]]); rect(g, t.dark, 116, n ? 86 : 85, 5, 2);
+      // nose: it starts between the eyes and stays inside the face, the far eye sits past it
+      const ny = n ? 84 : 82, tip = n ? 109 : 107;
+      poly(g, t.shade, curve([[103, 62], [106, 70], [tip + 3, ny - 4], [tip + 4, ny + 1], [tip, ny + 4], [tip - 4, ny - 4], [102, 70]], true));
+      stroke(g, t.light, curve([[102, 65], [104, 73], [tip - 2, ny - 3]]), 3, n ? 4 : 3);
+      oval(g, mix(t.skin, t.light, 0.5), tip - 2, ny - 1, n ? 4 : 3, 3);
+      stroke(g, t.dark, curve([[tip - 9, ny - 2], [tip - 10, ny + 2], [tip - 6, ny + 4], [tip, ny + 4], [tip + 4, ny + 1]]), 1);
+      rect(g, t.dark, tip - 7, ny + 2, 3, 2);
       rect(g, t.shade, 84, 61, 14, 2); rect(g, t.shade, 110, 61, 9, 2);
       if (o.old) { for (const p of [[[96, 50], [106, 49], [118, 51]], [[94, 54], [104, 53], [112, 54]], [[78, 70], [82, 72]], [[78, 75], [82, 75]], [[84, 77], [91, 78], [97, 77]], [[102, 88], [98, 94]]]) stroke(g, t.shade, curve(p), 1); }
     });
   });
-  bigEye(c, 91, 69, o.blink, { ...o, t }); bigEye(c, 115, 69, o.blink, { ...o, t, eye: (o.eye ?? 6) - 0.6 });
+  bigEye(c, 89, 69, o.blink, { ...o, t }); bigEye(c, 114, 69, o.blink, { ...o, t, eye: (o.eye ?? 6) - 1 });
   const b = o.brow ?? '#2c1814', bw = o.browW ?? 4, low = o.stern ? 3 : 0, up = o.wide ? -3 : 0;
   stroke(c, b, curve([[78, 62 + up], [85, 57 + up], [93, 57 + up + low * 0.4], [101, 61 + low + up]]), bw, 2);
   stroke(c, b, curve([[108, 60 + low + up], [114, 56 + up + low * 0.4], [121, 59 + up]]), bw, 2);
-  if (o.jaw && o.jaw !== 'full') mouthOf(c, o, 111, 99);
+  if (o.jaw && o.jaw !== 'full') mouthOf(c, o, 107, 98);
 }
 
 // Lips with a top, a bottom and a line between, or open to speak.
@@ -176,11 +211,25 @@ export function fullBeard(c, sheet, { col, hi, lo, lip = '#b85c4c', talk = 0, lo
     });
   });
   if (mouth) {
-    if (talk) { oval(c, '#3a0c14', 110, 103, 8, 5); rect(c, '#fff4e8', 105, 99, 10, 2); oval(c, '#b84850', 110, 106, 5, 2); }
-    else { oval(c, lip, 110, 102, 8, 3); rect(c, '#5c2024', 103, 101, 15, 1); rect(c, mix(lip, '#ffe0d0', 0.4), 107, 103, 7, 1); }
+    if (talk) { oval(c, '#3a0c14', 107, 103, 8, 5); rect(c, '#fff4e8', 102, 99, 10, 2); oval(c, '#b84850', 107, 106, 5, 2); }
+    else { oval(c, lip, 107, 102, 8, 3); rect(c, '#5c2024', 100, 101, 15, 1); rect(c, mix(lip, '#ffe0d0', 0.4), 104, 103, 7, 1); }
   }
   sheet(g => {
-    poly(g, mix(col, hi, 0.25), curve([[92, 101], [94, 96], [103, 91], [116, 90], [124, 91], [129, 96], [122, 99], [114, 97], [104, 100], [96, 104]], true));
-    onto(g, () => stroke(g, hi, curve([[96, 99], [104, 94], [114, 93], [124, 94]]), 1));
+    poly(g, mix(col, hi, 0.25), curve([[90, 102], [92, 97], [100, 93], [107, 94], [114, 93], [121, 96], [123, 101], [115, 99], [107, 98], [99, 101]], true));
+    onto(g, () => stroke(g, hi, curve([[94, 99], [101, 95], [107, 96], [114, 95], [120, 97]]), 1));
   }, null);
+}
+
+// A sleeve is outlined all round, but at the shoulder it is one garment with the coat.
+// Rub out that line inside the ellipse, leaving the outside edge of the picture alone.
+export function melt(c, x, y, rx, ry) {
+  const w = c.canvas.width, h = c.canvas.height, d = c.getImageData(0, 0, w, h), a = d.data, was = new Uint8ClampedArray(a);
+  const R = parseInt(INK.slice(1, 3), 16), G = parseInt(INK.slice(3, 5), 16), B = parseInt(INK.slice(5, 7), 16);
+  const at = (u, v) => (v * w + u) * 4, solid = (u, v) => u >= 0 && v >= 0 && u < w && v < h && was[at(u, v) + 3] > 120;
+  const ink = i => was[i] === R && was[i + 1] === G && was[i + 2] === B;
+  for (let v = Math.max(0, Math.floor(y - ry)); v < Math.min(h, y + ry); v++) for (let u = Math.max(0, Math.floor(x - rx)); u < Math.min(w, x + rx); u++) {
+    if (((u - x) / rx) ** 2 + ((v - y) / ry) ** 2 > 1 || !solid(u, v) || !ink(at(u, v)) || !solid(u - 2, v) || !solid(u + 2, v) || !solid(u, v - 2) || !solid(u, v + 2)) continue;
+    for (const [p, q] of [[0, -1], [1, 0], [1, -1], [0, 1], [-1, 0], [2, 0], [0, -2]]) if (solid(u + p, v + q) && !ink(at(u + p, v + q))) { const i = at(u, v), j = at(u + p, v + q); a[i] = was[j]; a[i + 1] = was[j + 1]; a[i + 2] = was[j + 2]; break; }
+  }
+  c.putImageData(d, 0, 0);
 }

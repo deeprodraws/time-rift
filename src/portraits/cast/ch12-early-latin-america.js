@@ -410,6 +410,34 @@ const ruff = (B, col = '#fffaf0') => { for (let i = 0; i < 9; i++) B.O(col, 24 +
 const pallor = H => { H.L('#dce6f4', [[30, 36], [38, 34]], 1); };
 
 // ---------------------------------------------------------------- the cast
+// ---- townsfolk items
+const twBasket = B => { B.B(WOOD[1], [[56, 78], [88, 76], [83, 92], [61, 92]]); B.L(WOOD[2], [[57, 79], [87, 77]], 4); for (const x of [63, 70, 77]) B.L(WOOD[0], [[x, 82], [x + 1, 91]], 2); };
+const twRope = B => { for (const [r, c] of [[11, '#8c6c44'], [7, '#c8a870'], [3, '#8c6c44']]) { const q = []; for (let i = 0; i <= 12; i++) q.push([72 + Math.cos(i / 12 * 6.3) * r, 80 + Math.sin(i / 12 * 6.3) * r * 0.8]); B.L(c, q, 3); } };
+const sombreroFolk = (c, band = '#8c2838') => hat(H => {
+  H.B(c[1], [[28, 24], [30, 10], [39, 4], [52, 4], [61, 10], [63, 24]]);
+  H.L(band, [[29, 19], [45, 16], [62, 19]], 4);
+  H.B(c[1], [[9, 27], [22, 20], [45, 18], [69, 20], [82, 27], [66, 29], [45, 25], [24, 29]]);
+  H.L(c[2], [[16, 25], [30, 21], [52, 20], [74, 24]], 2);
+  H.L(c[0], [[16, 28], [30, 26], [45, 23], [62, 25], [76, 28]]);
+});
+const unkuFolk = (t, band) => B => { tunic(B, t); B.L(band, [[18, 84], [46, 90], [74, 82]], 7); for (let x = 24; x < 70; x += 8) B.P(t[0], [[x, 85], [x + 4, 84], [x + 4, 89], [x, 90]]); B.L(band, [[34, 66], [46, 76], [58, 66]], 3); };
+const wrap = (t, trim, knot = [56, 4]) => hat(H => {
+  H.B(t[0], [[21, 29], [19, 16], [29, 6], [46, 2], [63, 6], [72, 17], [70, 31], [58, 25], [44, 23], [30, 25]]);
+  H.B(t[1], [[27, 9], [46, 3], [63, 7], [71, 17], [66, 26], [56, 20], [40, 16]]);
+  H.O(t[1], knot[0], knot[1] + 2, 9, 5.5); H.O(t[2], knot[0] + 2, knot[1], 5, 2.6);
+  H.L(t[0], [[knot[0] - 6, knot[1] + 5], [knot[0] + 6, knot[1] + 1]], 2);
+  H.L(t[0], [[22, 21], [38, 12], [58, 13], [68, 23]]);
+  H.L(trim, [[21, 27], [32, 21], [46, 20], [60, 23], [70, 29]], 3);
+});
+const lliclla = (t, sh, pin = BRASS[2]) => B => {
+  tunic(B, t);
+  B.B(sh[0], [[8, 92], [13, 74], [30, 66], [42, 70], [38, 92]]); B.B(sh[0], [[84, 92], [78, 74], [62, 66], [50, 70], [54, 92]]);
+  B.B(sh[1], [[14, 92], [18, 76], [31, 68], [38, 72], [33, 92]]); B.B(sh[1], [[78, 92], [74, 76], [61, 68], [54, 72], [57, 92]]);
+  B.L(pin, [[40, 70], [46, 82]], 2); B.O(pin, 40, 70, 3.2); B.O(sh[2], 40, 70, 1.4);
+  B.L(t[0], [[22, 88], [70, 88]], 2);
+};
+const strap = (B, col) => { B.L(col, [[20, 68], [66, 92]], 5); B.L(col, [[68, 68], [30, 92]], 4); };
+
 export default {
   // ------------------------------------------------------------ Cuzco
   'Mancio Serra de Leguizamon': {
@@ -893,5 +921,109 @@ export default {
     hat: under(barretina),
     item: lift(0, B => { paddle(B, 76); hand(B, 74, 86, ROSY); }),
     moods: {}
+  },
+  // ---- townsfolk
+  'Cathedral Priest': {
+    skin: 'light', jaw: 'round', nose: 'hooked', hair: GREY, old: true, bald: true,
+    body: B => { habit(['#3c2c20', '#5a4a3a', '#7c6a58'])(B); B.L(BRASS[1], [[46, 74], [46, 90]], 4); B.L(BRASS[1], [[40, 79], [52, 79]], 3); },
+    hat: tonsure,
+    moods: { 'In Spanish': 'happy' }
+  },
+  'Andean Noble': {
+    skin: 'brown', jaw: 'long', nose: 'hooked', hair: BLACK, earring: GOLD, thick: true,
+    body: B => { unkuFolk(['#1c4c3c', '#2f6a5a', '#4c8c78'], '#e8c450')(B); ruff(B); },
+    hat: (H, h) => { bob(H, h); beret(['#24140c', '#3a2a22', '#5c4438'], '#e8c450')(H, h); },
+    item: B => staff(B, 77, (b, x) => hand(b, x - 2, 77, BRWN)),
+    moods: { 'The Spanish': 'worried' }
+  },
+  'Household Clerk': {
+    skin: 'tan', jaw: 'narrow', nose: 'straight', hair: BLACK, moustache: true, lidded: true,
+    body: B => tunic(B, ['#54381c', '#7a5a3a', '#9c7c58']),
+    hat: under(beret(['#24140c', '#3a2a22', '#5c4438'])),
+    item: B => { book(B, ['#4c2c18', '#8a5434'], 58, 72); quill(B); },
+    moods: { 'Early conquerors': 'happy' }
+  },
+  'Creole Lady': {
+    skin: 'light', jaw: 'narrow', nose: 'small', hair: BROWN, female: true, earring: GOLD,
+    body: B => { tunic(B, ['#1c2444', '#2a3a6a', '#48588c']); ruff(B); },
+    hat: veil(['#14121c', '#22202e', '#404058']),
+    moods: { 'Spain rules us': 'angry' }
+  },
+  'Mission Friar': {
+    skin: 'light', jaw: 'gaunt', nose: 'long', hair: SALT, old: true, beard: 'jaw', moustache: true, bald: true,
+    body: B => { habit(['#48403c', '#6a6058', '#8c8278'])(B); cordBelt(B); },
+    hat: tonsure,
+    item: lift(6, B => book(B, ['#801c24', '#b8312a'], 58, 80)),
+    moods: { 'Friars baptized': 'happy' }
+  },
+  'Old Soldier': {
+    skin: 'tan', jaw: 'square', nose: 'broad', hair: WHITE, old: true, beard: 'full', thick: true,
+    body: armour(['#24242c', '#3a3a44', '#585864']),
+    hat: morion,
+    item: B => sword(B),
+    moods: { 'Spain had': 'worried' }
+  },
+  'Mestiza Mother': {
+    skin: 'tan', jaw: 'soft', nose: 'small', hair: BLACK, female: true, earring: GOLD,
+    body: lliclla(['#54285c', '#7a4a8a', '#9c6cac'], ['#1c6448', '#2f8a6a', '#4cac8c']),
+    hat: under(wrap(['#b08418', '#e8c450', '#fff0a0'], '#2f8a6a', [34, 6])),
+    back: fall, item: twBasket,
+    moods: { 'Wheat, cattle': 'happy' }
+  },
+  'Fleet Sailor': {
+    skin: 'tan', jaw: 'wide', nose: 'broad', hair: WHITE, old: true, beard: 'jaw', moustache: true,
+    body: B => { tunic(B, ['#807868', '#a8a090', '#c8c0b0']); strap(B, LEATHER[1]); },
+    hat: knit(['#585460', '#8a8478', '#aca89c']),
+    item: twRope,
+    moods: { 'Spain learned': 'happy' }
+  },
+  'Merchant of the Guild': {
+    skin: 'light', jaw: 'round', nose: 'long', hair: BROWN, moustache: 'big',
+    body: furred(['#301824', '#4a2a3a', '#6c4858'], GOLD),
+    hat: under(beret(['#14121c', '#22202e', '#404058'], '#e8b84a')),
+    item: B => book(B, ['#1c3c24', '#2c6440'], 58, 72),
+    moods: { 'A few merchant': 'worried' }
+  },
+  'Dockside Mother': {
+    skin: 'deep', jaw: 'soft', nose: 'broad', hair: BLACK, female: true, earring: GOLD,
+    body: B => { tunic(B, ['#801c24', '#b8312a', '#d85040']); B.L('#e8c450', [[34, 66], [45, 76], [56, 66]], 4); },
+    hat: under(wrap(['#28486c', '#3f6aa8', '#6090c8'], '#e8c450', [58, 4])),
+    moods: { 'African men and': 'sad' }
+  },
+  'Fort Gunner': {
+    skin: 'tan', jaw: 'square', nose: 'straight', hair: BROWN, moustache: 'big', stubble: true,
+    body: B => { armour(['#781c18', '#b8312a', '#d85040'])(B); strap(B, '#e8c450'); },
+    hat: morion,
+    item: B => { B.L(WOOD[1], [[86, 94], [76, 68]], 7); B.L('#4a4660', [[78, 74], [68, 44]], 5); B.L('#8c88a4', [[76, 66], [69, 46]], 2); hand(B, 81, 82, TANH); },
+    moods: { 'English, French': 'worried' }
+  },
+  'Trade Clerk': {
+    skin: 'light', jaw: 'long', nose: 'long', hair: BLACK, beard: 'goatee', eyeW: 9,
+    body: official(['#3c3c2c', '#5c5c44', '#7c7c60'], BRASS[1]),
+    hat: under(ribbonCap(['#4c1420', '#7a1f2b', '#9c3840'])),
+    item: B => scroll(B, 58, 70), glasses: '#4a4660',
+    moods: { 'All legal cargo': 'happy' }
+  },
+  'Lawyer': {
+    skin: 'tan', jaw: 'narrow', nose: 'hooked', hair: BLACK, moustache: 'big',
+    body: B => { tunic(B, BLACKCLOTH); B.B('#f4f1e8', [[30, 65], [46, 70], [62, 65], [56, 74], [46, 72], [36, 74]]); },
+    hat: biretta,
+    item: B => quill(B),
+    moods: { 'Our officials': 'happy' }
+  },
+  'Planter': {
+    skin: 'rosy', jaw: 'wide', nose: 'small', hair: GINGER, moustache: 'big',
+    body: B => { tunic(B, ['#c0b4a8', '#f4f1e8', '#fffaf0']); B.L('#7a6a52', [[24, 70], [34, 92]], 7); B.L('#7a6a52', [[66, 70], [58, 92]], 7); },
+    hat: sombreroFolk(['#b8a888', '#e8dcc0', '#fffaf0'], '#801c24'),
+    item: B => book(B, ['#4c2c18', '#8a5434'], 58, 74),
+    moods: { 'Brazil was the': 'happy' }
+  },
+  'Mill Worker': {
+    skin: 'deep', jaw: 'square', nose: 'broad', hair: BLACK, thick: true, stubble: true,
+    body: B => tunic(B, ['#b8b0a0', '#e8e0d0', '#fffaf0']),
+    hat: (H, h) => { curls(H, h); bandOn('#d6432e', 5)(H, h); },
+    item: B => { for (const x of [66, 73, 80]) { B.L('#6a8a3a', [[x - 2, 94], [x + 4, 56]], 5); for (const y of [66, 78]) B.D('#c8d480', x, y, 5, 2); } hand(B, 72, 85, DEEP); },
+    moods: { 'Cane must be': 'sad' }
   }
+  // ---- end townsfolk
 };

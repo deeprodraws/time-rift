@@ -1,0 +1,53 @@
+{
+  "tokyo": [
+    {"at": [12, 8], "name": "Occupation Headquarters", "text": ["General Douglas MacArthur led the American occupation. It broke up Japan's army and freed political prisoners.", "A new constitution gave women the vote and took political power away from the emperor."]},
+    {"at": [23, 8], "name": "Old Town House", "text": ["Bombing flattened much of urban Japan. Many families were poor, hungry or without a home.", "Old arts such as the tea ceremony, painting and flower arranging lived on."]},
+    {"at": [33, 6], "name": "The Shrine", "text": ["Shinto is no longer the religion of the state. The emperor no longer claims to be a god.", "People are still free to come here and pray."]},
+    {"at": [24, 23], "name": "The School", "text": ["The Americans opened high schools to more students and cut nationalism from the textbooks.", "Later, hard exams decided who went to university. Japan soon trained a great many engineers."]},
+    {"at": [9, 23], "name": "Print Shop", "text": ["The new constitution protects civil liberties. It also says that Japan will never again keep forces for war."]},
+    {"at": [35, 23], "name": "A House Going Up", "text": ["Rebuilding was fast. From the mid-1950s the economy grew by about 10 percent or more a year.", "Government and business worked closely together. Some in the West called it Japan, Incorporated."]},
+    {"at": [30, 14], "name": "Army Jeep", "text": ["The occupation lasted until 1952, but the United States kept bases in Japan long afterward.", "Japan spent little on its own defense. The money went into new machines and factories instead."]}
+  ],
+  "quemoy": [
+    {"at": [9, 6], "name": "The Pillbox", "text": ["Chiang Kai-shek's Nationalists lost the civil war in 1949 and fell back to Taiwan.", "They kept a few small islands close to the mainland. Quemoy is one of them."]},
+    {"at": [23, 6], "name": "Radio Hut", "text": ["The communists shelled Quemoy and Matsu in 1955 and again in 1958.", "The United States backed Taiwan, and people feared a much wider war."]},
+    {"at": [31, 6], "name": "Watchtower", "text": ["The mainland is just across the water. For years each side said that it was the real China."]},
+    {"at": [13, 8], "name": "The Trench", "text": ["China agreed to shell the islands only on every other day. That let both sides keep their honor."]},
+    {"at": [14, 20], "name": "Supply Landing", "text": ["American ships brought supplies on the days without shelling."]},
+    {"at": [19, 16], "name": "Fallen Leaflets", "text": ["In time the two sides bombarded each other with paper. Each leaflet said that life was better over here."]}
+  ],
+  "shipyard": [
+    {"at": [10, 5], "name": "Company Apartments", "text": ["Hyundai built thousands of homes and sold them to its workers below the usual price.", "It also built schools, a technical college and an arena for Tae Kwon Do."]},
+    {"at": [17, 20], "name": "The Great Ship", "text": ["The yards built huge oil tankers. Workers held a grand ceremony for each new launch.", "Korean steel passed Japan's, thanks to new technology, skilled engineers and low wages."]},
+    {"at": [14, 23], "name": "Cars for Export", "text": ["South Korea began with cheap goods. By the 1970s it was also selling steel and cars abroad."]},
+    {"at": [12, 19], "name": "Assembly Shed", "text": ["Workers had six-day weeks and three days of vacation a year.", "The company took care of their needs, and it expected loyalty in return."]},
+    {"at": [20, 13], "name": "Yard Crane", "text": ["The government gave big companies money and support. Groups such as Hyundai and Daewoo grew very powerful."]},
+    {"at": [23, 8], "name": "The Company Flag", "text": ["Chung Ju-yung left his village at 16 and walked 150 miles to Seoul to find work.", "He started as a day laborer. Later he built Hyundai, and many Koreans saw him as a hero."]}
+  ],
+  "commune": [
+    {"at": [10, 13], "name": "The Communal Fields", "text": ["In 1958 Mao launched the Great Leap Forward. Farm families were gathered into large communes.", "Leaders told people how to work and how to live. Many peasants resisted."]},
+    {"at": [34, 13], "name": "Water Gates", "text": ["The communes were meant to make the things farmers needed, such as tractors and cement for irrigation."]},
+    {"at": [8, 17], "name": "Tree Stumps", "text": ["The furnaces needed fuel, so forests were cut down. Rain then washed soil off the bare hills and into the rivers."]},
+    {"at": [23, 18], "name": "The Commune Hall", "text": ["The plan failed within months. Then drought came as well, and a terrible famine spread across China.", "China had to buy large amounts of grain from abroad to feed its people."]},
+    {"at": [37, 18], "name": "The Granaries", "text": ["By 1960 leaders knew that the Great Leap had to end. Mao lost his post as head of state.", "Zhou Enlai, Liu Shaoqi and Deng Xiaoping tried a more practical way."]},
+    {"at": [8, 23], "name": "Backyard Furnaces", "text": ["Villages were told to make steel at home. They used many hands and few machines.", "The results were dismal. These furnaces became a symbol of the failed plan."]},
+    {"at": [31, 21], "name": "Drying Grain", "text": ["A campaign set out to kill the sparrows because they ate seeds.", "Without birds the insects multiplied. They ate far more than the sparrows ever had."]}
+  ],
+  "beijing": [
+    {"at": [18, 9], "name": "The Great Gate", "text": ["Mao proclaimed the People's Republic of China in Beijing in 1949.", "By 1966 he had lost some of his power. He called on the young to help him take it back."]},
+    {"at": [13, 22], "name": "Red Guard Brigade", "text": ["These students waved little red books of Mao's sayings. They shamed his rivals in public.", "Their targets included teachers, factory managers and leaders of the party itself."]},
+    {"at": [37, 22], "name": "Students on the March", "text": ["Those who were accused had to confess in public. Many were jailed or sent to work in the villages.", "Some were killed. Liu Shaoqi lost his life. Deng Xiaoping was put in prison."]},
+    {"at": [25, 24], "name": "Wall of Posters", "text": ["Mao called his rivals capitalist-roaders. He said that they were leading China back to the old ways."]},
+    {"at": [16, 17], "name": "Loudspeakers", "text": ["By late 1968 the country was close to chaos. The army pushed Mao to call the campaign off."]},
+    {"at": [6, 22], "name": "Tea Stall", "text": ["Before 1949 many Chinese women had their husbands chosen for them. The new laws let them choose.", "Women went out to work, but most still did the cooking, cleaning and child care too."]}
+  ],
+  "vietnam": [
+    {"at": [23, 18], "name": "The French Fort", "text": ["The French built a giant fortress in these hills near Laos. In 1954 the Viet Minh captured it.", "The defeat ended French rule in the north. Vietnam was a colony no more."]},
+    {"at": [37, 12], "name": "Rice Store", "text": ["Under the French, Vietnam sold huge amounts of rice abroad. Its own peasants ate less and less.", "The Viet Minh helped villagers in the famine of 1944 and 1945. People remembered it."]},
+    {"at": [9, 20], "name": "Stilt Houses", "text": ["The hill peoples are not ethnic Vietnamese. Many of them gave their support to the Viet Minh."]},
+    {"at": [16, 26], "name": "Field Kitchen", "text": ["The Viet Minh promised land and schools. They kept those promises in the places they held, so villagers backed them."]},
+    {"at": [22, 6], "name": "Hill Steps", "text": ["General Vo Nguyen Giap used guerrilla tactics much like Mao's. Small bands struck and then slipped away."]},
+    {"at": [17, 14], "name": "The Muddy Road", "text": ["Ho Chi Minh declared independence in Hanoi in 1945. The French came back, and the war dragged on for years.", "The French held the fortified towns. The Viet Minh held much of the countryside."]},
+    {"at": [36, 15], "name": "Road to the South", "text": ["A peace meeting in Geneva promised elections for all of Vietnam within two years. They were never held.", "The United States backed a separate government in the south. Another war lay ahead."]}
+  ]
+}

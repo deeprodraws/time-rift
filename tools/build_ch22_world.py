@@ -4,7 +4,7 @@ Every place, person and fact follows Chapter 22 of Stearns, World
 Civilizations, in our own words.    python tools/build_ch22_world.py
 
 The "c22" block of each area is read only by src/chapters/ch22: walls (kind,
-x, y, w, h), decor, moving things, stations and people.
+x, y, w, h and an optional door column), decor, moving things, stations and people.
 """
 import json
 import re
@@ -102,9 +102,10 @@ class Map(Map):
         super().__init__(w, h, fill)
         self.walls, self.moving, self.stations = [], [], []
 
-    def wall(self, kind, x, y, w=1, h=1):
+    def wall(self, kind, x, y, w=1, h=1, door=None):
+        """door: tile column of the front door from the left, when not the middle one."""
         self.rect(x, y, w, h, 'X')
-        self.walls.append([kind, x, y, w, h])
+        self.walls.append([kind, x, y, w, h] + ([door] if door is not None else []))
 
     def frame(self, kind, gaps=()):
         """Walls all round, leaving the exit cells open."""
@@ -531,7 +532,7 @@ def cairo():
     m.exit('x', side(0, (14, 15)))
     m.deco('c22_govhouse', 34, 6, half=5, up=3)
     m.deco('c22_mosque', 25, 24, half=3, up=3)
-    for r in ((20, 2, 3, 3), (20, 8, 4, 3), (26, 9, 4, 2), (32, 10, 3, 2), (38, 9, 4, 3), (22, 18, 5, 2), (29, 17, 3, 4),
+    for r in ((20, 2, 3, 3), (20, 8, 4, 3), (26, 9, 4, 2, 1), (32, 10, 3, 2), (38, 9, 4, 3), (22, 18, 5, 2, 0), (29, 17, 3, 4),
               (34, 19, 3, 3), (39, 17, 3, 3), (31, 23, 5, 2), (20, 6, 2, 1)):
         m.wall('mud', *r)
     m.deco('c22_mudhouse', 4, 6, half=1, up=1); m.deco('c22_mudhouse', 6, 22, half=1, up=1); m.deco('c22_mudhouse', 3, 20, half=1, up=1)

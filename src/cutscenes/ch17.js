@@ -4,25 +4,11 @@
 // code. See src/core/anime.js for the brushes and kit.js for the shared pieces.
 
 import { W, H } from '../config.js';
-import { rect, poly, oval, blob, curve, stroke, onto, rnd, wash, cloud, mix } from '../core/anime.js';
+import { rect, poly, oval, blob, curve, stroke, onto, rnd, wash, mix } from '../core/anime.js';
+import { cloud, plume, billow, heap, landing } from './smoke.js';
 import { INK, ease, zoomTo, talkFace, eyes, riftTear, heroParty } from './kit.js';
 
 // ---------------------------------------------------------------- small pieces
-
-// Puffs of smoke or steam that rise from (x, y), drift and thin out.
-function plume(c, f, x, y, s, cols, o = {}) {
-  const n = o.n ?? 9, drift = o.drift ?? 1;
-  for (let i = n - 1; i >= 0; i--) {
-    const k = ((f * (o.speed ?? 0.9) + i * (60 / n)) % 60) / 60;
-    const px = x + drift * k * k * 70 * s + Math.sin(i * 2.3 + f / 9) * 4 * s, py = y - k * (o.rise ?? 62) * s;
-    const r = (4 + k * 17) * s;
-    c.globalAlpha = k > 0.6 ? Math.max(0, 1 - (k - 0.6) / 0.4) : 1;
-    oval(c, cols[0], px + 2 * s, py + 3 * s, r * 1.1, r * 0.85);
-    oval(c, cols[1], px, py, r, r * 0.8);
-    oval(c, cols[2], px - r * 0.25, py - r * 0.3, r * 0.55, r * 0.4);
-  }
-  c.globalAlpha = 1;
-}
 
 // A flag on a pole that ripples. stripes: [colour] top to bottom, or side by side when up.
 function flag(c, f, x, y, w, h, stripes, o = {}) {
@@ -488,7 +474,7 @@ function oldOrder(A) {
     if (line === 0) return;
     clipSide(c, true, () => {
       flag(c, f, 24, 70, 76, 46, ['#c8303a', '#f4ecdc', '#c8303a', '#f4ecdc', '#c8303a', '#f4ecdc', '#c8303a', '#f4ecdc', '#c8303a', '#f4ecdc', '#c8303a', '#f4ecdc', '#c8303a'], { canton: '#24386c', pole: 130, thick: 3 });
-      for (let i = 0; i < 3; i++) plume(c, f + i * 9, 176 + i * 17, 146, 0.3, ['#8090a0', '#b0bcc4', '#e0e8ec'], { n: 4, speed: 0.6, drift: 0.4 });
+      for (let i = 0; i < 3; i++) plume(c, f + i * 19, 176 + i * 17, 147, { h: 24, r0: 1.4, r1: 5, wind: 9, n: 11, life: 60, seed: i, cols: ['#7c8c9c', '#a8b4bc', '#e8f0f4'] });
     });
     clipSide(c, false, () => {
       const r = rnd(17);
@@ -567,7 +553,7 @@ function steam(A) {
 
   const smoke = A.live((c, f) => {
     if (line !== 0) return;
-    for (const [x, y, s, i] of [[170, 62, 0.95, 0], [262, 46, 1.2, 4], [298, 74, 0.8, 8]]) plume(c, f + i * 7, x, y, s, ['#2c1c30', '#5c3c4c', '#a8646c'], { n: 10, speed: 0.55, drift: 1.3 });
+    for (const [x, y, s, i] of [[170, 62, 0.95, 0], [262, 46, 1.2, 4], [298, 74, 0.8, 8]]) plume(c, f + i * 11, x + 2, y, { h: 62 * s, r0: 3.6 * s, r1: 18 * s, wind: 118 * s, bend: 1.1, n: 19, life: 112, seed: i, fade: 0.6, light: [-0.7, 0.55], cols: ['#20152a', '#3c2436', '#68404e', '#a45c60', '#e88c68'] });
   });
   mill.push(smoke);
 
@@ -650,7 +636,7 @@ function steam(A) {
     rect(c, ink, -2, 212, 138, 60); rect(c, '#5c3844', 0, 214, 134, 56); rect(c, '#a86458', 0, 214, 134, 3);
     for (let x = 8; x < 130; x += 20) oval(c, '#e8b050', x, 222, 2, 2);
     rect(c, ink, 103, 199, 11, 16); rect(c, '#e8b050', 105, 201, 7, 13); rect(c, ink, 101, 197, 15, 5); rect(c, '#fff0b0', 106, 202, 2, 11);
-    plume(c, f * 2, 108, 196, 0.5, ['#a89098', '#d8c4c4', '#fff4ec'], { n: 6, drift: 0.5, rise: 50 });
+    plume(c, f, 108, 196, { kind: 'steam', h: 50, r0: 2.4, r1: 11, wind: 20, n: 13, life: 24, cols: ['#8c6474', '#c09c9c', '#ecd4c8', '#fff8ec'], light: [0.7, -0.6] });
   }));
 
   const man = A.image(engineer(A, [0, 0, 0]), 312, 80);
@@ -740,9 +726,7 @@ function steam(A) {
   const dust = A.live((c, f) => {
     if (line !== 1) return;
     [96, 168, 264, 336].forEach((x, i) => {
-      const k = (now - since - (700 + i * 190) - 420) / 450;
-      if (k <= 0 || k >= 1) return;
-      for (let j = 0; j < 9; j++) oval(c, '#c8a0b0', x + 40 + (j - 4) * 9 * (0.4 + k), 213 - Math.abs(Math.sin(j)) * 8 * k, 6 * (1 - k) + 1, 4 * (1 - k) + 1);
+      landing(c, (now - since - (700 + i * 190) - 400) / 700, x + 40, 216, { cols: ['#4c3050', '#8c6480', '#c8a0b0', '#f4d8dc'] });
     });
   });
   paris.push(dust);
@@ -812,10 +796,10 @@ function departure(A) {
 
   century.push(A.live((c, f) => {
     if (line !== 0) return;
-    for (const [x, y, i] of [[190, 98, 0], [246, 110, 3], [266, 126, 6]]) plume(c, f + i * 8, x, y, 0.42, ['#8c8494', '#b8b0b8', '#e4dcd8'], { n: 7, speed: 0.6 });
+    for (const [x, y, i] of [[190, 98, 0], [246, 110, 3], [266, 126, 6]]) plume(c, f + i * 8, x + 1, y, { h: 42, r0: 2, r1: 9, wind: 46, n: 15, life: 96, seed: i, cols: ['#7c748c', '#a49ca8', '#ccc4c4', '#f4ecdc'] });
     // a steamer setting out across the sea
     const x = 308 + Math.min(150, f * 0.55), y = 166 + Math.sin(f / 7);
-    plume(c, f, x + 4, y - 24, 0.45, ['#5c5468', '#8c8494', '#c4bcc0'], { n: 8, drift: -1.1, rise: 40 });
+    plume(c, f, x + 3, y - 25, { kind: 'funnel', h: 24, r0: 2.4, r1: 8, wind: -62, cols: ['#4c4458', '#7c7484', '#b4acb0', '#e8dcd0'] });
     poly(c, INK, [[x - 34, y - 9], [x + 37, y - 11], [x + 27, y + 4], [x - 26, y + 4]]);
     poly(c, '#3c3450', [[x - 32, y - 8], [x + 34, y - 9], [x + 26, y + 1], [x - 25, y + 1]]);
     rect(c, '#c8483c', x - 26, y + 1, 52, 3); rect(c, '#f4ecdc', x - 18, y - 15, 30, 7); rect(c, '#c8483c', x - 1, y - 26, 8, 12); rect(c, INK, x - 1, y - 26, 8, 3);
@@ -991,7 +975,7 @@ function departure(A) {
     }
     // the engine, heading out to the left
     const e = slide;
-    plume(c, f, 34 + e, 92, 1.1, ['#8c8494', '#d8d0d4', '#fffaf4'], { n: 11, drift: 2, rise: 70, speed: 1.1 });
+    plume(c, f, 35 + e, 88, { h: 78, r0: 6, r1: 25, wind: 150, bend: 1, n: 22, life: 60, fade: 0.55, cols: ['#7c7488', '#aca4b0', '#dcd4d8', '#fffaf4'] });
     poly(c, INK, [[24 + e, 92], [46 + e, 92], [42 + e, 118], [28 + e, 118]]); rect(c, INK, 20 + e, 86, 30, 8);
     rect(c, INK, 10 + e, 114, 84, 54); rect(c, '#2c3448', 12 + e, 116, 80, 50); rect(c, '#5c6c8c', 12 + e, 120, 80, 6);
     for (const x of [32, 56, 80]) rect(c, '#e8b850', x + e, 116, 3, 50);
@@ -1002,7 +986,7 @@ function departure(A) {
     wheel(24 + e, 180, 9); wheel(56 + e, 176, 14); wheel(90 + e, 176, 14);
     stroke(c, '#c8ccd8', [[56 + e + Math.cos(turn / 3) * 8, 176 + Math.sin(turn / 3) * 8], [90 + e + Math.cos(turn / 3) * 8, 176 + Math.sin(turn / 3) * 8]], 3);
     garland(14 + e, 78 + e, 122);
-    plume(c, f * 1.6, 44 + e, 186, 0.7, ['#b8b0bc', '#e4dcdc', '#fffaf4'], { n: 6, drift: -1, rise: 26 });
+    plume(c, f, 40 + e, 187, { kind: 'steam', h: 20, r0: 4, r1: 13, wind: -46, bend: 0.8, n: 14, life: 26, flat: 0.8, cols: ['#a09cac', '#ccc8d0', '#ece8e8', '#fffaf4'] });
   }));
 
   const her = A.image(seeingOff(A, [0, 0, 0]), 104, 88);
@@ -1109,16 +1093,16 @@ function lastTrain(A) {
     }
     // the whistle's steam, leaving the roof and thinning behind it
     const fade = Math.max(0, 1 - (now - 3200) / 3500);
+    const puffs = [];
     for (let i = 0; i < 20; i++) {
       const born = 200 + i * 120, age = (now - born) / 2600;
       if (age < 0 || fade <= 0) continue;
       const g = Math.min(1, (born - 200) / 2400), a = Math.min(1, age), sb = 0.1 + (1 - g) ** 2 * 1.05;
       const px = RX + Math.sin(i * 1.7) * 3 * a + a * 34, py = VY + 2 + (1 - g) ** 2 * 50 - 80 * sb - a * 30;
-      c.globalAlpha = fade * (0.9 - a * 0.7);
       const q = 2 + sb * 6 + a * 11;
-      oval(c, '#54708c', px + 2, py + 3, q, q * 0.75); oval(c, '#a4bcd0', px, py, q * 0.9, q * 0.7); oval(c, '#e4f0f8', px - q * 0.2, py - q * 0.25, q * 0.45, q * 0.35);
-      c.globalAlpha = 1;
+      billow(puffs, px, py, q, i % 4 * 2, a * 3 + i, i * 13, Math.max(Math.pow(a, 1.5) * 0.9, 1 - fade * 1.3), 0.03, 0, q < 4 ? 2 : 4);
     }
+    heap(c, puffs, { cols: ['#34506c', '#6c8ca8', '#b0c8d8', '#f0fafc'], light: [0.8, -0.6], rough: 0.5 });
     const k = (now - 3600) / 1400;                         // the burst it leaves
     if (k > 0 && k < 1) for (let i = 0; i < 34; i++) {
       const a = i * 2.4, R = 8 + k * (50 + (i * 37) % 120), q = (1 - k) * (2 + (i % 3) * 2);

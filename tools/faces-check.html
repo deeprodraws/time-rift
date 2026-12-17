@@ -45,7 +45,7 @@ for (const name in cast) {
     const skin = SKINS[spec.skin].map(rgb), hair = (spec.hair || ['#1c1020', '#34202c', '#5c4048', '#8c7070']).slice(1, 2).map(rgb), ink = [rgb(INK)];
     let rim = 0;
     for (let y = 44; y < 62; y++) {
-      if (spec.rimOk || spec.stubble || (y > 49 && y < 59) || (spec.moustache === 'big' && y > 46 && y < 62)) continue;   // stubble, and the rows a moustache sits in
+      if (spec.rimOk || spec.beard === 'goatee' || spec.stubble || (y > 49 && y < 59) || (spec.moustache === 'big' && y > 46 && y < 62)) continue;   // stubble, and the rows a moustache sits in
       let x = 0; while (x < 45 && (!solid(x, y) || is(d, (y * SIZE + x) * 4, ink))) x++;
       let s = 0; while (s < 6 && is(d, (y * SIZE + x + s) * 4, skin)) s++;
       if (s > 0 && s < 6 && is(d, (y * SIZE + x + s) * 4, hair) && is(d, (y * SIZE + x + s + 1) * 4, hair)) rim++;

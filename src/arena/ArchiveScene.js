@@ -47,7 +47,7 @@ const TOP = 172, STEP = 14;
 const seatX = (i, n) => Math.round(240 + (i - (n - 1) / 2) * 104);
 const topY = lives => TOP + (RULES.lives - lives) * STEP;
 const slot = i => ({ x: 24 + (i % 4) * 110 + 51, y: 82 + Math.floor(i / 4) * 20 });
-const STAIRS = { x: 372, y: 326 };    // just in front of the hole
+const STAIRS = { x: 648, y: 170 };    // in front of the Knowledge Arena door on Rift Island (was the stairs)
 
 export default class ArchiveScene extends Phaser.Scene {
   constructor() { super('Archive'); }

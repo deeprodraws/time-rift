@@ -1,0 +1,48 @@
+{
+  "summit": [
+    {"at": [25, 9], "name": "The Summit Hall", "text": ["In 2016 a climate pact was signed here in Paris by 196 nations.", "The goal was to keep global warming under 1.5 degrees Celsius. Each country set targets of its own."]},
+    {"at": [6, 5], "name": "Wind Turbines", "text": ["Wind power makes electricity without burning coal or oil. Many regions began to build turbines like these."]},
+    {"at": [8, 10], "name": "Solar Panels", "text": ["China became a world leader in making solar and wind power.", "It also kept selling coal power plants to other countries, some of them in Africa."]},
+    {"at": [36, 9], "name": "Model of a Dutch Basin", "text": ["About a quarter of the Netherlands lies below the level of the sea.", "The Dutch tried out protective basins that can hold the water when tides surge."]},
+    {"at": [39, 9], "name": "Rising Temperatures", "text": ["Burning fuel and cutting down forests leave heat-trapping gases in the air. The world slowly gets warmer.", "Polar ice melts and the seas rise. Islands and coasts are in danger."]},
+    {"at": [26, 19], "name": "The Round Table", "text": ["Older industrial nations and newer ones had long argued over who should act first. Here they agreed.", "In 2017 the United States said it would leave the pact. Keeping a promise was harder than signing it."]},
+    {"at": [36, 20], "name": "Press Booth", "text": ["The United Nations reports on climate change and brings countries together to talk about it."]}
+  ],
+  "berlin": [
+    {"at": [7, 9], "name": "Watchtower", "text": ["This tower stood over the border between East and West Berlin.", "By 1989 the Soviet leader Mikhail Gorbachev said that every nation had the right to decide its own fate."]},
+    {"at": [20, 8], "name": "The Empty Strip", "text": ["Poland and Hungary moved away from communist rule before East Germany did.", "In 1989 change spread from one country to the next. Only Romania saw outright violence."]},
+    {"at": [10, 13], "name": "The Painted Wall", "text": ["People on the western side covered the Wall with color.", "In 1989 East Germany pushed out its communist leaders, and the Wall came down."]},
+    {"at": [27, 15], "name": "The Open Crossing", "text": ["East and West Germans met here as the Wall was opened. Germany became one country again in 1990."]},
+    {"at": [6, 16], "name": "Newsstand", "text": ["Solidarity began as a free trade union in Poland, with ties to the Catholic church.", "It was crushed in 1981 but came back. By the end of the decade it led the country."]},
+    {"at": [31, 16], "name": "Border Post", "text": ["A free election in East Germany in 1990 was won by parties that were not communist."]},
+    {"at": [14, 5], "name": "East Berlin Flats", "text": ["Across Eastern Europe, factories made too few goods and polluted the air and water.", "People could see that Western Europe lived better. They wanted that life too."]},
+    {"at": [8, 20], "name": "West Berlin Shops", "text": ["Full shop windows in the West made communism look weak to its own people."]}
+  ],
+  "moscow": [
+    {"at": [11, 7], "name": "The New Restaurant", "text": ["The first McDonald's in Moscow opened in 1990, after 14 years of talks.", "The line went around the block. The Soviet Union was opening up to the world economy."]},
+    {"at": [22, 7], "name": "News Board", "text": ["Gorbachev's policy of glasnost means openness. People could now speak and write about what was wrong."]},
+    {"at": [8, 4], "name": "Ministry Building", "text": ["Perestroika means rebuilding the economy. Gorbachev allowed more private business and fewer orders from the center.", "The economy still did not grow. Some wanted faster change, and others wanted none."]},
+    {"at": [6, 9], "name": "Street Grill", "text": ["Shops had long been short of food and goods. Almost a third of the nation's income went to the military."]},
+    {"at": [25, 26], "name": "The Parliament", "text": ["In the summer of 1991, army and police leaders tried to take over. Huge crowds came out to stop them.", "The plot failed. By the end of the year the Soviet Union was gone."]},
+    {"at": [37, 19], "name": "The Quiet Park", "text": ["Three Baltic states used the failed plot to break free in 1991.", "In Latvia, people pulled down a statue of Lenin. Other republics soon left as well."]},
+    {"at": [33, 15], "name": "Evening News Board", "text": ["Boris Yeltsin became the leading figure in Russia after the Soviet Union ended.", "A few people grew very rich in the years that followed. The economy as a whole did badly."]}
+  ],
+  "guatemala": [
+    {"at": [25, 10], "name": "The Cathedral", "text": ["Bishop Juan José Gerardi led a church study of the war. It blamed the government for 90 percent of the abuses.", "Two days after the report came out, the bishop was murdered. Crowds of mourners filled the streets."]},
+    {"at": [5, 9], "name": "Human Rights Office", "text": ["Local activists asked groups in other countries for help. If the world was watching, it was harder to make people vanish."]},
+    {"at": [15, 9], "name": "Telex Machine", "text": ["Contacts abroad could save a life. News of an arrest went out, and letters of protest came back."]},
+    {"at": [29, 11], "name": "Wall of Photos", "text": ["About 200,000 Guatemalans were killed or disappeared in more than three decades of war.", "More than a million people were forced from their homes."]},
+    {"at": [19, 14], "name": "Plaza Fountain", "text": ["A peace agreement was signed in 1996. People could begin to speak about what had happened here."]},
+    {"at": [33, 18], "name": "Market Stalls", "text": ["The United States had backed harsh governments in the region because they were against communism.", "Pressure from many countries helped to change that policy. Free elections slowly returned."]},
+    {"at": [33, 23], "name": "The Bus North", "text": ["Peace and voting did not end poverty or violence. Many people from Central America left to look for a safer life."]}
+  ],
+  "newyork": [
+    {"at": [17, 7], "name": "Wall of Names", "text": ["On September 11, 2001, attackers flew hijacked planes into the World Trade Center. Both towers fell.", "Another plane hit the Pentagon near Washington. People left photos, flowers and notes for those they lost."]},
+    {"at": [27, 5], "name": "The Empty Ground", "text": ["The group behind the attacks was Al Qaeda. It had been sheltered in Afghanistan.", "The United States went to war there with wide support from other nations."]},
+    {"at": [13, 7], "name": "The Firehouse", "text": ["After the attacks, terrorism became the main concern of American foreign policy."]},
+    {"at": [22, 21], "name": "The Square", "text": ["In February 2003, millions of people around the world marched against a war in Iraq.", "The invasion went ahead. The claims about dangerous weapons turned out to be mostly wrong."]},
+    {"at": [33, 7], "name": "The Bank", "text": ["In 2008 housing prices had grown far too high, and banks had taken wild risks.", "The crash began in the United States and hurt economies around the world."]},
+    {"at": [39, 26], "name": "Glass Office Tower", "text": ["After the Cold War, the United States was the only superpower left.", "By 2005 it spent more on defense than the next 25 countries put together."]},
+    {"at": [11, 19], "name": "Street Cart", "text": ["Factories had been moving to places with lower wages. The crash of 2008 made people angrier about global trade."]}
+  ]
+}

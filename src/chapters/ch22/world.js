@@ -108,9 +108,12 @@ const WALLS = {
   stucco: [20, '#a08a74', '#70605a'], mud: [18, '#94785a', '#ac9470'],
 };
 
-function wallTexture(S, kind, ww, hh, seed) {
+// door: the tile column of the front door, counted from the left. By default the
+// middle one. The interiors data puts each entrance mat on the tile below it.
+function wallTexture(S, kind, ww, hh, seed, door) {
   const [rise, face, top] = WALLS[kind];
-  const key = `c22_w_${kind}_${ww}x${hh}_${seed}`;
+  const key = `c22_w_${kind}_${ww}x${hh}_${seed}` + (door == null ? '' : `_d${door}`);
+  const dx = (door == null ? ww >> 1 : door) * T + 4;   // door centred on its tile
   if (S.textures.exists(key)) return key;
   const w = ww * T, d = hh * T;
   const n = (i, j = 0) => hash(i + seed * 13, j, 4);
@@ -141,6 +144,7 @@ function wallTexture(S, kind, ww, hh, seed) {
     for (let i = 0; i < w * rise / 12; i++) R(sh(face, n(i, 3) - 0.5), n(i, 4) * (w - 2), d + n(i, 5) * (rise - 2), 2, 1);
     const windows = (step, wh, lit) => {
       for (let x = 5; x + 8 <= w - 3; x += step) {
+        if (x + 8 > dx - 2 && x - 2 < dx + 10) continue;   // keep the door clear
         R(sh(face, -1.4), x - 1, d + 4, 8, wh + 2); R(n(x, 7) < lit ? '#ffe6a8' : '#2e3844', x, d + 5, 6, wh); R('#c8c0ac', x + 3, d + 5, 1, wh); R(sh(face, 1), x - 2, d + wh + 6, 10, 1);
       }
     };
@@ -162,7 +166,7 @@ function wallTexture(S, kind, ww, hh, seed) {
           if (w > 30) { E('#6a543e', 12, d >> 1, 6, 4); E('#8a7458', 11, (d >> 1) - 1, 4, 2); }
         }
       }
-      R('#2a1e18', w >> 1, d + rise - 11, 7, 11); R(sh(face, 1), (w >> 1) - 1, d + rise - 12, 9, 1);
+      R('#2a1e18', dx, d + rise - 11, 8, 11); R(sh(face, 1), dx - 1, d + rise - 12, 10, 1);
     } else if (kind === 'brick' || kind === 'ledge' || kind === 'rail' || kind === 'balustrade') {
       for (let y = d + 4; y < d + rise; y += 4) { R(sh(face, -0.9), 0, y, w, 1); for (let x = (y % 8 ? 3 : 7); x < w; x += 9) R(sh(face, -0.9), x, y - 3, 1, 3); }
       if (kind === 'brick') windows(16, 10, 0.45);
@@ -203,8 +207,8 @@ export function build(S, id, c) {
   const flat = (img, z) => { img.zy = z; S.layer.add(img); return img; };
   flat(S.add.image(0, 0, paintGround(S, id, c)).setOrigin(0), -5e8);
 
-  (c.walls || []).forEach(([kind, x, y, ww, hh], i) => {
-    S.layer.add(S.add.image(x * T, (y + hh) * T, wallTexture(S, kind, ww, hh, (x + y) % 3)).setOrigin(0, 1));
+  (c.walls || []).forEach(([kind, x, y, ww, hh, door], i) => {
+    S.layer.add(S.add.image(x * T, (y + hh) * T, wallTexture(S, kind, ww, hh, (x + y) % 3, door)).setOrigin(0, 1));
     if (kind === 'belt') for (let k = 0; k < ww / 4; k++) {   // crates ride the belts
       const box = S.add.image(x * T + 6, (y + hh) * T - 11, 'c22_beltbox').setOrigin(0.5, 1);
       box.zy = (y + hh) * T + 1; S.layer.add(box);

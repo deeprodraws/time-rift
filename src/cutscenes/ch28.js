@@ -4,7 +4,8 @@
 // drawn borders fade.
 // Original art, painted in code. See src/core/anime.js for the kit.
 
-import { rect, poly, oval, stroke, onto, rnd, wash, cloud } from '../core/anime.js';
+import { rect, poly, oval, stroke, onto, rnd, wash } from '../core/anime.js';
+import { cloud } from './smoke.js';
 import { W, H, ease, zoomTo, riftTear, heroParty } from './kit.js';
 
 // ---------------------------------------------------------------- shared pieces

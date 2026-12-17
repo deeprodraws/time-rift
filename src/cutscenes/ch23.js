@@ -3,7 +3,8 @@
 // rift closing under a gathering storm.
 // Original art, painted in code. See src/core/anime.js for the kit.
 
-import { rect, poly, oval, blob, curve, stroke, onto, rnd, wash, cloud } from '../core/anime.js';
+import { rect, poly, oval, blob, curve, stroke, onto, rnd, wash } from '../core/anime.js';
+import { cloud, mist } from './smoke.js';
 import { W, H, ease, zoomTo, riftTear, heroParty } from './kit.js';
 
 // ---------------------------------------------------------------- shared pieces
@@ -146,6 +147,9 @@ function revolution(A) {
     flag(c, PW + 30, 120, 24, 13, ['#c8262c', '#a81e24'], f, 1.3);
     flag(c, PW + 130, 116, 24, 13, ['#c8262c', '#a81e24'], f, 0.8);
     // dust in Mexico, snow in Russia
+    c.save(); c.beginPath(); c.rect(0, 0, PW - 2, H); c.clip();
+    mist(c, f, { x0: 0, x1: PW, y: 162, h: 13, speed: 1.1, seed: 2, gap: 0.25, alpha: 0.7, cols: ['#c08850', '#e0b074', '#f8dca4'] }); mist(c, f, { x0: 0, x1: PW, y: 250, h: 18, speed: 1.7, seed: 6, gap: 0.3, alpha: 0.65, cols: ['#b07c48', '#d8a468', '#f4d498'] });
+    c.restore();
     for (let i = 0; i < 30; i++) { const x = (i * 37 + f * 2) % PW, y = 140 + ((i * 53) % 120); rect(c, '#f8e8c0aa', x, y, 2, 1); }
     for (let i = 0; i < 40; i++) { const x = PW + (i * 41 + Math.sin(f / 8 + i) * 6) % PW, y = (i * 29 + f * 2) % H; rect(c, '#ffffff', x, y, 2, 2); }
   });

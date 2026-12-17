@@ -3,7 +3,8 @@
 // that opens over the trade road. Their people, animals and tents are in
 // ch3people.js. Original art, painted in code.
 
-import { rect, poly, oval, blob, curve, stroke, onto, rnd, wash, cloud, mix } from '../core/anime.js';
+import { rect, poly, oval, blob, curve, stroke, onto, rnd, wash, mix } from '../core/anime.js';
+import { cloud, dust, plume, fire } from './smoke.js';
 import { paintedSkin, castTone } from '../core/skin.js';
 import { W, H, INK, ease, zoomTo, talkFace, riftTear, heroParty } from './kit.js';
 import { HERO_FRAMES } from './heroes.js';
@@ -88,19 +89,25 @@ function kuriltai(A) {
   const blades = Array.from({ length: 54 }, (_, i) => { const R = rnd(i + 90); return [R() * W, 190 + R() * 76, R()]; });
   A.live((c, f) => {
     for (let i = 0; i < 26; i++) if ((f + i * 5) % 9 < 6) { const y = 150 + (i * 13) % 70, x = y < 178 ? 214 + (i * 7) % 24 : (i * 41) % 190; rect(c, i % 4 ? '#fff0c0' : '#ffffff', x + Math.sin(f / 5 + i) * 3, y, 3 + i % 5, 1); }
-    for (const [x, y, s] of [[270, 136, 3], [318, 131, 4], [396, 107, 6], [462, 127, 4]]) smoke(c, x, y, f + x, { r: s * 0.7, h: 22 + s * 5, lean: 10 + s * 2, n: 22, k: 0.6 });
+    for (const [x, y, s] of [[270, 136, 3], [318, 131, 4], [396, 107, 6], [462, 127, 4]]) smoke(c, x, y, f + x, { r: s * 0.8, h: 24 + s * 6, lean: 12 + s * 3, k: 0.9, light: [-0.8, 0.3] });
     for (let i = 0; i < 6; i++) bird(c, ((i * 96 + f * (1.1 + i * 0.15)) % 540) - 30, 26 + (i * 23) % 58, 0.55 + (i % 3) * 0.12, f, i, '#4c3468');
     blades.forEach(([x, y, k]) => { if (y < 212) tuft(c, x, y, 6 + k * 5, Math.sin(f / 4 - x * 0.04) * 2.2, ['#5c6834', '#a8a450', '#e8d484']); });
   });
-  const clan = cast(A, person3, [{ who: 'chief', x: 238, y: 206, dir: -1 }, { who: 'lady', x: 300, y: 204, dir: -1 }, { who: 'guard', x: 374, y: 205, dir: -1 }, { who: 'archer', x: 440, y: 207, dir: -1 }]);
+  const clan = cast(A, person3, [{ who: 'chief', x: 246, y: 206, dir: -1 }, { who: 'lady', x: 302, y: 204, dir: -1 }, { who: 'guard', x: 362, y: 205, dir: -1 }, { who: 'archer', x: 434, y: 207, dir: -1 }]);
   const girl = A.image(ponyGirl(A, 0, false), 520, 128);
   A.live((c, f) => {
     if (rode < 0) return;
-    const x = girl.x + 50; for (let i = 0; i < 7; i++) { const k = ((f + i * 3) % 18) / 18; c.globalAlpha = 0.5 * (1 - k); oval(c, i % 2 ? '#e8d090' : '#c4a860', x - 26 - k * 46, 222 - k * 10, 4 + k * 9, 2 + k * 5); } c.globalAlpha = 1;
+    dust(c, f, girl.x + 30, 223, { len: 78, h: 22, r: 12, n: 11, life: 18, cols: ['#8c7048', '#c4a860', '#e8d090', '#fff4c8'], light: [0.4, -1] });
   });
   A.live((c, f) => blades.forEach(([x, y, k]) => y >= 212 && tuft(c, x, y, 7 + k * 6 + (y - 190) * 0.06, Math.sin(f / 4 - x * 0.04) * 2.6, ['#5c6834', '#a8a450', '#e8d484'])));
+  A.image(A.bake('c3_cairn', W, H, c => {            // the standard is planted in a cairn of stones tied with blue silk
+    c.globalAlpha = 0.4; oval(c, '#2c2c18', 202, 212, 24, 4); c.globalAlpha = 1;
+    layer(c, g => { rect(g, '#7c5230', 193, 36, 7, 174); onto(g, () => { rect(g, '#b8844c', 194, 36, 2, 174); rect(g, '#54341e', 198, 36, 2, 174); for (const y of [84, 122, 160]) { rect(g, '#c8323c', 192, y, 9, 8); rect(g, '#e8bc48', 192, y, 9, 2); } }); });
+    const r = rnd(4); for (const [y, n, w] of [[199, 2, 8], [204, 4, 7], [209, 5, 8]]) for (let i = 0; i < n; i++) layer(c, g => { const x = 196.5 + (i - (n - 1) / 2) * w; oval(g, ['#8c8490', '#a89ca0', '#746c80'][(i + y) % 3], x, y, w * 0.62, 4.4); onto(g, () => { oval(g, '#d0c4bc', x - 1, y - 2, 2.6, 1.4); rect(g, '#544c64', x - 6, y + 2, 14, 3); for (let k = 0; k < 2; k++) rect(g, '#6c9c5c', x - 3 + r() * 5, y + r() * 2, 1, 1); }); });
+    layer(c, g => { stroke(g, '#3c84c8', [[191, 176], [202, 180]], 5); poly(g, '#3c84c8', [[200, 178], [206, 184], [208, 200], [203, 201], [199, 184]]); onto(g, () => { stroke(g, '#a0d4f0', [[191, 175], [202, 179]], 1); stroke(g, '#245c98', [[203, 184], [205, 200]], 1); }); });
+  }));
+  A.live((c, f) => standard(c, 196, 38, f));
   const man = A.image(bust(A, 'c3_tem_00', false, c => paintTemujin(c, 0, 0)), 2, 46);
-  A.live((c, f) => standard(c, 162, 38, f, { pole: 12 }));
   for (let i = 0; i < BEASTS; i++) ponyGirl(A, i, false);
   return {
     tick(t, say) {
@@ -236,7 +243,7 @@ function khwarazm(A) {
     for (let i = 0; i < 5; i++) bird(c, ((i * 130 + f * 1.1) % 560) - 40, 38 + (i * 27) % 50, 0.55, f, i, '#4c1c44');
     if (horde >= 0) {                 // the Mongol columns come over the edge of the plain
       const k = ease((now - horde) / 3800);
-      for (let i = 0; i < 16; i++) { const d = (i * 7) % 16, x = -44 + k * (128 - d * 5) + (f * 0.25 + i * 5) % 9, y = 144 + d * 0.9; c.globalAlpha = 0.5; oval(c, i % 2 ? '#ffd890' : '#d8986c', x - 12, y - 4 - (f + i) % 5, 13, 5); c.globalAlpha = 1; }
+      for (let i = 0; i < 4; i++) dust(c, f + i * 5, -50 + k * (134 - i * 26), 152 - i * 3, { len: 60, h: 24, r: 10, n: 8, life: 34, seed: i, cols: ['#9c5c58', '#d8986c', '#ffc88c', '#ffe8b8'], light: [-0.5, -0.8] });      // their dust rolls up the sky behind them
       for (let i = 0; i < 14; i++) { const d = i, x = -50 + k * (140 - (d * 37) % 66) - (d % 3) * 8, y = 142 + d * 1.2; rider(c, x, y, 0.3 + d * 0.012, f, i, { hat: i % 3 ? 'helm' : 'fur', coat: ['#3c5c9c', '#7c3c80', '#2c6c5c', '#8c4c34'][i % 4], tug: i % 5 === 1 }); }
     }
   });
@@ -246,8 +253,8 @@ function khwarazm(A) {
     if (burn < 0) return;
     const k = ease((now - burn) / 1500), thin = horde < 0 ? k : k * (1 - 0.75 * clamp((now - horde) / 1800));      // burning down by the time the riders come
     c.globalAlpha = 0.2 * k; oval(c, '#ffb050', 42, 206, 70, 34); c.globalAlpha = 1;
-    smoke(c, 48, 196, f, { r: 10, h: 150, lean: 60, n: 26, k: thin, cols: ['#2c1c34', '#54344c', '#8c5860'] }); smoke(c, 34, 200, f + 13, { r: 8, h: 120, lean: 40, n: 20, k: thin, seed: 3, cols: ['#2c1c34', '#4c3048', '#7c5058'] });
-    flame(c, 28, 214, 24 * k, 34 * k, f, 1); flame(c, 56, 214, 22 * k, 30 * k, f, 4); flame(c, 42, 200, 20 * k, 32 * k, f, 7);
+    plume(c, f, 44, 202, { kind: 'city', h: 178, r0: 11, r1: 27, wind: 66, n: 22, life: 110, size: 0.35 + 0.65 * thin, grow: clamp((now - burn) / 4200), light: [-0.5, 0.8], cols: ['#24152c', '#452a42', '#704658', '#a86868', '#e49a78'], glow: ['#8c2818', '#e06020', '#ffb848'], reach: 0.36 });
+    fire(c, f, 42, 213, { w: 50, h: 46 * k, seed: 1, sparks: 0, wind: 6 }); fire(c, f + 4, 36, 216, { w: 34, h: 24 * k, seed: 5, sparks: 0, wind: 4 });
     for (let i = 0; i < 18; i++) { const q = ((f * 0.9 + i * 7) % 34) / 34; rect(c, q < 0.5 ? '#ffe080' : '#ff8840', 20 + (i * 11) % 46 + Math.sin(f / 4 + i) * 5 + q * 26, 212 - q * 130, 1 + i % 2, 1 + i % 2); }
   });
   void fire;
@@ -355,7 +362,7 @@ function riftroad(A) {
   A.live((c, f) => {
     const open = ease((now - 300) / 1500);
     for (let i = 0; i < 9; i++) if ((f + i * 7) % 24 < 3) { const x = (i * 83) % 470, y = 10 + (i * 29) % 70; rect(c, '#ffffff', x - 1, y, 3, 1); rect(c, '#ffffff', x, y - 1, 1, 3); }
-    for (const [x, y, s] of [[44, 119, 5], [112, 130, 3], [462, 127, 3]]) smoke(c, x, y, f + x, { r: s * 0.7, h: 24 + s * 5, n: 22, k: 0.6, cols: ['#2c2860', '#6c5ca0', '#a898d0'] });
+    for (const [x, y, s] of [[44, 119, 5], [112, 130, 3], [462, 127, 3]]) smoke(c, x, y, f + x, { r: s * 0.8, h: 26 + s * 6, k: 0.8, cols: ['#2c2860', '#5c4e94', '#a090cc'], light: [x < 240 ? 0.8 : -0.8, -0.3] });
     c.globalAlpha = 0.16 + 0.03 * Math.sin(f / 2); for (const [x, y, w] of [[44, 176, 92], [112, 160, 48], [462, 152, 40]]) oval(c, '#ffb050', x + (x < 240 ? 1 : -1) * w * 0.08, y + 2, w * 0.24, 5); c.globalAlpha = 1;
     for (let i = 4; i >= 0; i--) {                  // a late caravan on its way down the road
       const k = ((f * 0.0016 + i * 0.085) % 0.62), x = 492 - k * 340, y = 163 - k * 8; farCamel(c, x, y, 0.36, f, i, { dir: -1, hide: ['#6c5880', '#5c4c74', '#7c6890'][i % 3], bale1: '#8c3468', bale2: '#3c5c9c' });

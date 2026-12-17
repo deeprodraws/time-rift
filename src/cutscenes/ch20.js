@@ -3,7 +3,8 @@
 // empires at evening, and the marble boat. Original art, painted in code. See
 // src/core/anime.js for the brushes and kit.js for the shared pieces.
 
-import { rect, poly, oval, blob, curve, stroke, onto, rnd, wash, cloud, mix } from '../core/anime.js';
+import { rect, poly, oval, blob, curve, stroke, onto, rnd, wash, mix } from '../core/anime.js';
+import { cloud, plume, burst, fire, dust } from './smoke.js';
 import { W, H, INK, ease, zoomTo, talkFace, eyes, riftTear, heroParty } from './kit.js';
 
 const clamp01 = k => k < 0 ? 0 : k > 1 ? 1 : k;
@@ -385,10 +386,8 @@ function window_(A) {
     men.slice(0, 3).forEach(draw);
     // the corps' great soup kettle, upright on its fire, then thrown over
     const kx = 330, ky = 206;
-    for (let i = 0; i < 7; i++) {
-      const x = kx - 18 + i * 6, lick = 5 + (f * 3 + i * 5) % 8;
-      poly(c, '#e8602c', [[x - 4, ky + 6], [x, ky + 6 - lick], [x + 4, ky + 6]]); rect(c, '#ffd860', x - 1, ky + 3, 2, 3);
-    }
+    if (turned < 0.95) plume(c, f, kx, ky - 24, { kind: 'steam', h: 46, r0: 6, r1: 13, wind: 16, n: 12, life: 30, alpha: 0.9 * (1 - turned), cols: ['#a87c84', '#d8b4ac', '#f4e0d0', '#fffaf0'], light: [0.5, 0.6] });
+    fire(c, f, kx, ky + 8, { w: 42, h: 15, seed: 2, sparks: 4 });
     const k = turned, cx = kx + k * 30, cy = ky - 12 + k * 14, a = k * Math.PI * 0.62;
     const R = pts => pts.map(([px, py]) => [cx + px * Math.cos(a) - py * Math.sin(a), cy + px * Math.sin(a) + py * Math.cos(a)]);
     oval(c, 'rgba(30,10,30,0.4)', cx, ky + 8, 28, 6);
@@ -486,17 +485,6 @@ function soldier(c, x, y, s, look = 1) {
   stroke(c, '#e8f0f4', [[x + look * 9 * s, y - 24 * s], [x + look * 13 * s, y - 29 * s]], 1);
 }
 
-function smoke(c, x, y, r, k, seed) {
-  if (k <= 0 || k >= 1) return;
-  const R = rnd(seed), grow = 0.4 + k;
-  c.globalAlpha = k < 0.6 ? 1 : (1 - k) / 0.4;
-  const puffs = Array.from({ length: 7 }, () => [x + (R() - 0.5) * r * 2.4 * grow - k * 14, y + (R() - 0.7) * r * grow - k * 12, r * (0.45 + R() * 0.5) * grow]);
-  for (const [a, b, p] of puffs) oval(c, '#b8a4a0', a + 1, b + 3, p, p * 0.8);
-  for (const [a, b, p] of puffs) oval(c, '#e8ded4', a, b, p * 0.92, p * 0.72);
-  for (const [a, b, p] of puffs) oval(c, '#fffaf0', a - 2, b - 2, p * 0.5, p * 0.38);
-  c.globalAlpha = 1;
-}
-
 // An old scholar of Cairo, three quarters to the left, 180 x 200.
 function scholar(A, [, blink, sway]) {
   return A.bake(`c20_scholar_${blink}${sway}`, 180, 200, c => {
@@ -592,13 +580,11 @@ function pyramids(A) {
     const w = Math.sin(f / 3) * 2;
     rect(c, '#2c4488', 151, 130 + w, 7, 11); rect(c, '#f4f0e4', 158, 130 + w, 7, 11); rect(c, '#c8323c', 165, 130 + w, 7, 11);
     for (let i = 0; i < 11; i++) soldier(c, 116 + i * 9.4, 176 + i * 0.3, 0.82, 1);
-    for (let i = 0; i < 8; i++) { const k = ((f + i * 5) % 26) / 26; smoke(c, 204 + (i % 4) * 10, 148 + (i % 4) * 11, 8, k, i + 2); }
+    for (let i = 0; i < 8; i++) { const k = ((f + i * 5) % 26) / 26; burst(c, k, 203 + (i % 4) * 4, 141 + (i % 4) * 8 - (i > 3 ? 3 : 0), { kind: 'gun', r: 7.5, dir: -0.05, seed: i + Math.floor((f + i * 5) / 26) * 3, wind: -6, rise: 0.8 }); }
     // the near charge sweeps across in front of it
+    for (const [x0, y, s, sp, i] of [[470, 194, 0.78, 2.4, 0], [330, 196, 0.76, 2.4, 1], [420, 212, 1.02, 3, 2]]) dust(c, f + i * 5, 540 - ((540 - x0 + f * sp) % 620) + 18 * s, y + 2, { dir: 1, len: 78 * s, h: 24 * s, r: 12 * s, n: 11, life: 20, seed: i, cols: ['#a0684c', '#d09c68', '#f4d09c', '#fff0cc'] });
     ride(470, 194, 0.78, 2, 2.4, '#d88830'); ride(330, 196, 0.76, 0, 2.4, '#4a5cb0');
     ride(420, 212, 1.02, 1, 3, '#a8323c');
-    const r = rnd(23);
-    for (let i = 0; i < 22; i++) { const x = 250 + r() * 240, y = 196 + r() * 22; c.globalAlpha = 0.55; oval(c, '#f4d8a8', x + ((f * 2 + i * 9) % 22), y - ((f + i * 3) % 8), 4 + r() * 8, 2 + r() * 4); }
-    c.globalAlpha = 1;
   });
   A.image(A.bake('c20_nile_gun', 190, 100, c => {
     // a field gun and its gunner, close by on the left
@@ -616,8 +602,8 @@ function pyramids(A) {
   let boom = 0;
   A.live((c, f) => {
     const k = (f % 34) / 34;
-    if (k < 0.08) { poly(c, '#ff9a30', [[142, 182], [176, 164], [164, 180], [190, 184], [166, 190], [178, 204]]); poly(c, '#fff4a0', [[142, 184], [164, 176], [158, 184], [170, 188], [156, 190]]); }
-    smoke(c, 168, 182, 18, k * 1.2, Math.floor(f / 34) + 4);
+    burst(c, k * 1.15 + 0.01, 144, 183, { kind: 'cannon', r: 24, dir: -0.06, seed: Math.floor(f / 34) + 4, n: 14, wind: -8, rise: 0.7, cols: ['#9c8480', '#ccb8ac', '#f0e4d4', '#fffcf0'] });
+    if (k < 0.5) dust(c, f, 60, 232, { dir: -1, len: 46, h: 12, r: 8, n: 6, life: 17, cols: ['#a0684c', '#d09c68', '#f4d09c', '#fff0cc'] });      // the gun jumps back
     for (let i = 0; i < 60; i++) { const r = rnd(i + 40); const d = r(); rect(c, '#ffe8c0', (r() * W + f * (3 + d * 7)) % W, 130 + r() * 130, 3 + d * 9, 1); }
   });
   A.image(A.bake('c20_nile_roof', 250, 70, c => {
