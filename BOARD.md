@@ -112,6 +112,7 @@ Only Code-1 fixes conflicts in these. Everyone else notes the change in their ro
 | Rift Island: redo the look to match D's new picture (Dec 17) | D's island chat 2 (stopped) | `island-revamp` (pushed, from `island-plan`) | MERGED into `all-chapters` 2026-12-17 | D plays it, then Code-1 merges this instead of `island-plan` |
 | Rift Island: build the Astral Crossroads (D said build it, Dec 17) | D's island chat (stopped) | `island-plan` (pushed) | MERGED into `all-chapters` 2026-12-17 | Replaced by `island-revamp`, do not merge on its own. Includes `progression` (merged) and the tavern files from `descent-play`; arena code is the `all-chapters` one |
 | Dialogue face does not match the walking sprite (D asked directly, Dec 17) | D's face-match chat (Claude) | `face-match` (from `all-chapters`) | MERGED into `all-chapters` 2026-12-17 | D looks, then Code-1 merges. Check again with `node tools/shots/facematch.mjs` |
+| Unit islands: portals crowding the paths, and new islands for units missing one (D asked directly, Dec 17) | D's unit island chat (Claude) | `island-portals` (from `all-chapters`) | In progress. Touches `src/core/islands.js` and `src/scenes/HubScene.js` (Code-1's files) | Fix portal spots, build the missing island(s) |
 
 ## Boss fights: D's new plan (Dec 15)
 D wants the bosses for chapters 16 to 30 remade. Old bosses were mostly question fights, so each one is being rebuilt around his framework (full text in `docs/boss-framework.md` on `boss-designs`). His rules:
