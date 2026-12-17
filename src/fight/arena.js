@@ -66,7 +66,17 @@ export default class ArenaScene extends Phaser.Scene {
     this.frozen = true;
     this.target = null;
     this.demoing = true;   // you can already steer while the boss shows its trick (no firing, no damage)
-    this.script.demo(this, () => { this.demoing = false; this.frozen = false; });
+    // A label, so it is clear that the wait is on purpose and that you can already move.
+    const back = this.add.rectangle(W / 2, 36, 330, 20, 0x140f26, 0.97).setStrokeStyle(1, 0xffd75e);
+    const label = txt(this, W / 2, 36, `WATCH: ${this.script.name} shows its trick.  Move now, fire in a moment`, { size: 12, ox: 0.5, oy: 0.5, color: '#ffd75e' });
+    const note = this.add.container(0, 0, [back, label]).setDepth(455);
+    this.tweens.add({ targets: note, alpha: 0.8, duration: 600, yoyo: true, repeat: -1 });
+    this.script.demo(this, () => {
+      this.demoing = false; this.frozen = false;
+      note.destroy(true);
+      const go = txt(this, W / 2, 36, 'GO!', { title: true, size: 12, ox: 0.5, oy: 0.5, color: '#7ad65a' }).setDepth(455);
+      this.tweens.add({ targets: go, alpha: 0, y: 28, duration: 700, onComplete: () => go.destroy() });
+    });
   }
 
   clearShells() {

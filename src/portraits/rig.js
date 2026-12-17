@@ -123,8 +123,9 @@ export function paint(c, spec, mood = 'neutral') {
   const beard = spec.beard;
   if (beard === 'full' || beard === 'long' || beard === 'jaw') {
     const drop = beard === 'long' ? 14 : beard === 'full' ? 5 : 2, thin = beard === 'jaw';
-    const inner = thin ? [[58, 46], [56, 57], [46, 63], [34, 60], [31, 50]] : [[58, 46], [56, 54], [48, 60], [36, 56], [32, 49]];
-    H.onFace(hair[1], [[90, 39], [60, 39], ...inner, [27, 45], [-2, 45], [-2, 92], [90, 92]]);
+    // the sideburn starts at the ear, not at the hat, and stays thin there, so the face keeps its own outline above the cheek
+    const inner = thin ? [[60, 49], [57, 58], [46, 63], [34, 60], [30, 52]] : [[60, 49], [57, 55], [48, 60], [36, 56], [31, 52]];
+    H.onFace(hair[1], [[90, 46], [64, 46], ...inner, [26, 49], [-2, 49], [-2, 92], [90, 92]]);
     // hanging below the chin
     const chin = Math.max(...jaw.map(p => p[1]));
     const low = jaw.filter(p => p[1] >= 55), d = thin ? drop : 2;   // along the jaw, so no skin shows under the edge
