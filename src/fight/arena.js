@@ -65,7 +65,8 @@ export default class ArenaScene extends Phaser.Scene {
   demo() {
     this.frozen = true;
     this.target = null;
-    this.script.demo(this, () => { this.frozen = false; });
+    this.demoing = true;   // you can already steer while the boss shows its trick (no firing, no damage)
+    this.script.demo(this, () => { this.demoing = false; this.frozen = false; });
   }
 
   clearShells() {
@@ -137,7 +138,7 @@ export default class ArenaScene extends Phaser.Scene {
     this.input.keyboard.on('keydown-E', () => this.dash());
     this.input.keyboard.on('keydown-SHIFT', () => this.dash());
     this.input.on('pointerdown', (p, over) => {
-      if (over.length || this.frozen || this.over || p.button > 0 || p.worldY < 22) return;
+      if (over.length || (this.frozen && !this.demoing) || this.over || p.button > 0 || p.worldY < 22) return;
       this.target = { x: p.worldX, y: p.worldY };
     });
   }
@@ -230,6 +231,7 @@ export default class ArenaScene extends Phaser.Scene {
     this.A.beat(this.clock);
     if (this.over) return;
     this.safeFor -= dt; this.dashFor -= dt; this.dashCool -= dt; this.shotCool -= dt;
+    if (this.demoing && this.frozen) this.move(dt);
     if (!this.frozen) {
       this.move(dt);
       if (this.keys.SPACE.isDown) this.shoot();

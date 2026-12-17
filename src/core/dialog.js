@@ -18,11 +18,18 @@ export class DialogBox {
     this.root = scene.add.container(0, 0).setDepth(300).setVisible(false);
     const bg = scene.add.rectangle(16, this.y, W - 32, this.h, 0x000000).setOrigin(0).setStrokeStyle(2, 0xffffff);
     this.name = txt(scene, 26, this.y + 4, '', { color: '#ffd75e' });
-    this.body = txt(scene, 26, this.y + 19, '', { wrap: W - 56, spacing: -2 });
+    // faceIn: a small face inside the box (rooms are too small for a big one standing on it)
+    this.faceIn = !!o.faceIn;
+    this.body = txt(scene, 26, this.y + 19, '', { wrap: W - 56 - (this.faceIn ? 58 : 0), spacing: -2 });
     this.more = txt(scene, W - 30, this.y + this.h - 16, '>', { color: '#ffd75e' });
     // the speaker's face, if they have one, stands on the box
     const faceY = this.y >= SIZE ? this.y - SIZE + 1 : this.y + this.h - 1;
     this.face = scene.add.image(W - 24, faceY, '__DEFAULT').setOrigin(1, 0).setVisible(false);
+    if (this.faceIn) {
+      const sc = Math.min(1, (this.h - 6) / SIZE);
+      this.face.setScale(sc).setPosition(W - 22, this.y + 3);
+      bg.setStrokeStyle(2, 0xffffff);
+    }
     this.root.add([bg, this.name, this.body, this.more, this.face]);
 
     // How many lines fit under a speaker's name.

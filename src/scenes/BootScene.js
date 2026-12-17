@@ -33,11 +33,14 @@ export default class BootScene extends Phaser.Scene {
       makePlaceholders(this);
       if (window.TR_DEMO === 'codex') import('../progress/demo.js').then(m => m.startCodexDemo(this));
       else this.scene.start('Menu');
+      if (window.trLoaded) window.trLoaded();
     };
     if (!keys.length && !npcs) { done(); return; }
+    window.trLoad && window.trLoad(50, 'Loading pictures...');
     Object.keys(images).forEach(key => this.load.image(key, 'assets/' + images[key]));
     Object.entries(sheets).forEach(([key, sh]) => this.load.spritesheet(key, 'assets/' + sh.file, { frameWidth: sh.w, frameHeight: sh.h }));
     if (npcs) this.load.image('npcSheet', 'assets/people/npcs.png?v=' + npcs.v);
+    this.load.on('progress', v => window.trLoad && window.trLoad(50 + v * 50, 'Loading pictures...'));
     this.load.once('complete', done);
     this.load.start();
   }

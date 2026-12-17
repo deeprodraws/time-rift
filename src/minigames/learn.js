@@ -158,9 +158,15 @@ export function playLearn(S, root, spec, onEnd) {
     }
     const learn = (spec.learn || []).slice(0, 3);
     if (learn.length) {
-      E.t(MID, 114, 'What you just learned', 12, C.soft, { ox: 0.5 });
-      let y = 128;
-      learn.forEach(s => { const t = E.t(L + 14, y, '- ' + s, 12, C.ink, { wrap: R - L - 28 }); y += t.height + 3; });
+      // a lighter plate with gold bullets, so the lesson stands out from the stars
+      const plate = E.add(S.add.rectangle(MID, 111, R - L - 4, 100, 0x2a2048, 0.85).setOrigin(0.5, 0).setStrokeStyle(1, 0x7a5fc0));
+      E.t(MID, 116, 'What you just learned', 12, C.gold, { ox: 0.5 });
+      let y = 132;
+      learn.forEach(s => {
+        E.add(S.add.rectangle(L + 12, y + 6, 4, 4, 0xffd75e).setAngle(45));
+        const t = E.t(L + 22, y, s, 12, C.ink, { wrap: R - L - 40 }); y += t.height + 4;
+      });
+      plate.setSize(R - L - 4, Math.max(40, y - 108));
     }
     const go = () => { E.endKey = null; onEnd(won); };
     const again = () => { E.endKey = null; E.start(); };
@@ -176,6 +182,7 @@ export function playLearn(S, root, spec, onEnd) {
     E.act = () => (won ? go() : again());
   };
 
+  E.finish = end;
   E.start();
   return E;
 }
