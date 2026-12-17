@@ -360,16 +360,3 @@ export function cornerTex(scene) {
     for (let i = 0; i < 14; i++) P('#8a7448', i, 13 - i);
   }, true);
 }
-
-// The Lantern Keeper who reads out your deeds at the Memory Tree: a hooded
-// head and shoulders with a lit lantern. No hands on show.
-export function keeperTex(scene) {
-  return paintTex(scene, 'prog_keeper', 32, 34, P => {
-    P('#4a2a63', 9, 2, 14, 3); P('#4a2a63', 7, 4, 18, 16); P('#6a3f8a', 9, 3, 12, 2);
-    P('#2a1838', 10, 7, 12, 14); P('#e0b090', 11, 9, 10, 11); P('#c99070', 11, 18, 10, 2);
-    P('#f1ece0', 11, 8, 10, 2); P('#f1ece0', 10, 9, 2, 6); P('#f1ece0', 20, 9, 2, 6);
-    P('#2a1a14', 13, 12, 2, 2); P('#2a1a14', 18, 12, 2, 2); P('#8e4a4a', 14, 16, 4, 1);
-    P('#4a2a63', 5, 21, 22, 13); P('#6a3f8a', 8, 21, 4, 13); P('#d8a84a', 13, 21, 6, 2); P('#d8a84a', 15, 23, 2, 11);
-    P('#8a6a2a', 24, 17, 1, 5); P('#8a6a2a', 21, 22, 8, 1); P('#ffd75e', 22, 23, 6, 6); P('#fff3b0', 24, 25, 2, 3); P('#8a6a2a', 21, 29, 8, 1);
-  });
-}

@@ -13,7 +13,7 @@ import { sfx } from '../core/sfx.js';
 import { PD, loadProgressData } from './data.js';
 import { progress } from './store.js';
 import * as E from './engine.js';
-import { BOOK, bookTex, emblemTex, sealTex, keeperTex } from './art.js';
+import { BOOK, bookTex, emblemTex, sealTex } from './art.js';
 
 const INK = '#3a2414', FADED = '#7a6440', RED = '#8e2a2a', BLUE = '#2f4f7a';
 const TYPE = { person: 'Person', event: 'Event', concept: 'Idea', artifact: 'Artifact', place: 'Place' };
@@ -296,9 +296,9 @@ export function openAchievements(scene) {
       const got = all.filter(a => mine[a.id]);
       const latest = got.slice().sort((a, c) => mine[c.id] - mine[a.id])[0];
 
-      b.add(scene.add.image(LX + LW / 2, LY + 10, keeperTex(scene)).setOrigin(0.5, 0).setScale(3));
-      b.add(ink(LX + LW / 2, LY + 114, 'Lantern Keeper', { ox: 0.5, color: RED }));
-      b.add(ink(LX + 14, LY + 136, keeperLines(got.length, all.length, latest), { size: 14, wrap: LW - 28, spacing: -2 }));
+      b.add(scene.add.image(LX + LW / 2, LY + 4, 'keeper').setOrigin(0.5, 0).setScale(2));
+      b.add(ink(LX + LW / 2, LY + 126, 'Lantern Keeper', { ox: 0.5, color: RED }));
+      b.add(ink(LX + 14, LY + 146, keeperLines(got.length, all.length, latest), { size: 14, wrap: LW - 28, spacing: -2 }));
 
       b.add(ink(RX + 12, LY + 6, `Deeds  ${got.length} of ${all.length}`, { color: RED }));
       const top = LY + 26;
