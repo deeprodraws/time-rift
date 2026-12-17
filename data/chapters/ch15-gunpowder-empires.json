@@ -1559,7 +1559,7 @@
       },
       {
        "name": "Guild Officer",
-       "sprite": "c15_guild",
+       "sprite": "c15_guildold",
        "talk": [
         {
          "lines": [

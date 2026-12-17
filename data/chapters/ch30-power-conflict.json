@@ -5760,7 +5760,7 @@
       },
       {
        "name": "Factory Economist",
-       "sprite": "c30_economist",
+       "sprite": "c30_factoryeconomist",
        "talk": [
         {
          "lines": [

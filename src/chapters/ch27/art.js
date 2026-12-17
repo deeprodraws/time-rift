@@ -618,6 +618,32 @@ export const CAST = {
   c27_pipekid: { skin: 'brown', tunic: GOLDC, legs: '#3a4a7a', hat: 'cap', hatCol: CO, item: 'hammer' },
   c27_market: { skin: 'brown', robe: '#c8262c', top: '#2a4fa8', hat: bowler('#3a3a2a', '#14141a'), collar: GOLDC, item: 'tray' },
 };
+// Walking figures that match the dialogue faces (sex, age, skin, headwear).
+Object.assign(CAST, {
+  c27_unionmember: { ...CAST.c27_obrero, beard: undefined, moustache: undefined, hat: 'scarf', hatCol: '#c8262c' },
+  c27_presidentialaide: { skin: 'tan', tunic: '#2a3a5a', legs: '#3a3a44', hat: 'default', hair: '#1a1018', collar: '#f4f1e8', item: 'book' },
+  c27_meetingleader: { skin: 'tan', tunic: '#2f7a4a', legs: '#3a3a44', hat: 'default', moustache: '#d8d8d8', old: true, item: 'scroll' },
+  c27_choirleader: { ...CAST.c27_lady, skin: 'dark', old: true },
+  c27_flowerseller: { ...CAST.c27_lady, skin: 'brown', old: true },
+  c27_shopowner: { skin: 'fair', tunic: '#7a3a3a', legs: '#3a3a44', hat: 'bald', moustache: '#3a2a22' },
+  c27_shopkeeper: { skin: 'tan', tunic: '#d8a02e', legs: '#3a3a44', hat: 'default', hair: '#2a1c18', moustache: '#2a1c18' },
+  c27_estateowner: { ...CAST.c27_planter, hair: '#6a4a2a', beard: undefined, moustache: '#6a4a2a' },
+  c27_kidwithawrench: { ...CAST.c27_pipekid, kid: true },
+  c27_pupil: { ...CAST.c27_pipekid, hat: 'default', hair: '#2a1c18', tresses: '#2a1c18', kid: true },
+  c27_youngweaver: { ...CAST.c27_weaver, kid: true },
+  c27_teenageteacher: { ...CAST.c27_student, kid: true, tresses: '#4a2a1a' },
+  c27_womanfrom: { ...CAST.c27_student, old: true, tresses: '#8a8690' },
+  c27_adultstudent: { ...CAST.c27_cutter, old: true },
+  c27_storekeeper: { ...CAST.c27_coffee_woman, old: true },
+  c27_seamstress: { ...CAST.c27_family, old: true },
+  c27_painter: { ...CAST.c27_painter, kid: true },
+  c27_pri: { ...CAST.c27_pri, old: true },
+  c27_allende: { ...CAST.c27_allende, old: true },
+  c27_priest: { ...CAST.c27_priest, old: true },
+  c27_unionist: { ...CAST.c27_unionist, old: true },
+  c27_exile: { ...CAST.c27_exile, old: true },
+  c27_student: { ...CAST.c27_student, tresses: '#2a1c18' }
+});
 
 export function paintArt(scene) {
   paintBuildings(scene);

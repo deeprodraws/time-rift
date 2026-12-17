@@ -1351,7 +1351,7 @@
       },
       {
        "name": "Quartermaster",
-       "sprite": "c19_quarter",
+       "sprite": "c19_quartermaster",
        "talk": [
         {
          "lines": [
@@ -3225,7 +3225,7 @@
       },
       {
        "name": "Novelist",
-       "sprite": "c19_writer",
+       "sprite": "c19_novelist",
        "talk": [
         {
          "lines": [

@@ -951,6 +951,15 @@ export const CAST = {
   c17_maker: { skin: 'pale', tunic: '#3a3a46', legs: '#2a2a3a', hat: topHat(), collar: '#f4f1e8', vest: '#e8b84a', beard: '#5a3a22', item: cane, boots: '#22202e' },
   c17_oldman: { skin: 'pale', tunic: '#5a5a6a', legs: '#4a4458', hat: sideburns(), hair: '#e8e4dc', beard: '#e8e4dc', beard2: 1, item: 'staff' },
 };
+// Walking figures that match the dialogue faces (sex, age, skin, headwear).
+Object.assign(CAST, {
+  c17_seamstress: { skin: 'fair', robe: '#5a4a6a', hat: 'longhair', hair: '#3a2418', collar: '#f4f1e8' },
+  c17_schoolmaster: { skin: 'fair', tunic: '#2f4a52', legs: '#3a3a44', hat: 'default', hair: '#4a2a1a', collar: '#f4f1e8', item: 'book' },
+  c17_colonialsecretary: { ...CAST.c17_official, old: true },
+  c17_child: { ...CAST.c17_child, kid: true },
+  c17_newsie: { ...CAST.c17_newsie, kid: true },
+  c17_newsboy: { ...CAST.c17_newsboy, kid: true }
+});
 
 // ---------------------------------------------------------------- minigame backdrops
 

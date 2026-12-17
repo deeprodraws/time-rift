@@ -30,7 +30,7 @@
    "style": "stone",
    "people": [
     {
-     "sprite": "c19_creole",
+     "sprite": "c19_creolemother",
      "name": "Creole Mother",
      "lines": [
       "Spain keeps the highest posts for those born in Europe. My sons were born here and are passed over.",
@@ -89,7 +89,7 @@
    "style": "stone",
    "people": [
     {
-     "sprite": "c19_student",
+     "sprite": "c19_youngreader",
      "name": "Young Reader",
      "lines": [
       "Enlightenment books travel here even when officials frown. Ideas do not stop at customs.",
@@ -251,7 +251,7 @@
    "style": "stone",
    "people": [
     {
-     "sprite": "c19_courtier",
+     "sprite": "c19_conservativelady",
      "name": "Conservative Lady",
      "lines": [
       "To us society is like a body, each part with its place. Liberals would cut it into lone individuals.",
@@ -291,7 +291,7 @@
    "style": "earth",
    "people": [
     {
-     "sprite": "c19_peasant",
+     "sprite": "c19_villagewoman",
      "name": "Village Woman",
      "lines": [
       "New laws break up land held in common by villages. Big owners are quick to buy.",
@@ -331,7 +331,7 @@
    "style": "stone",
    "people": [
     {
-     "sprite": "c19_priest",
+     "sprite": "c19_chaplain",
      "name": "Chaplain",
      "lines": [
       "The new nations quarrel over the church. Should it stay the only faith? Who should run the schools?"
@@ -392,7 +392,7 @@
    "style": "stone",
    "people": [
     {
-     "sprite": "c19_porteno",
+     "sprite": "c19_portenolady",
      "name": "Porteno Lady",
      "lines": [
       "Sarmiento wants schools, railways and immigrants. He calls that civilization.",
@@ -432,7 +432,7 @@
    "style": "earth",
    "people": [
     {
-     "sprite": "c19_gaucho",
+     "sprite": "c19_oldgaucho",
      "name": "Old Gaucho",
      "lines": [
       "Rosas ruled from 1829 to 1852. He had the gauchos behind him and crushed those who opposed him."
@@ -451,7 +451,7 @@
    "style": "brick",
    "people": [
     {
-     "sprite": "c19_immigrant",
+     "sprite": "c19_italianmother",
      "name": "Italian Mother",
      "lines": [
       "Ships bring Europeans by the thousand, many from Italy and Spain. The city doubles and doubles.",
@@ -532,7 +532,7 @@
    "style": "stone",
    "people": [
     {
-     "sprite": "c19_brazilian",
+     "sprite": "c19_freeblackwoman",
      "name": "Free Black Woman",
      "lines": [
       "Some buy their freedom or are freed, but old stigmas of color and slavery still block the way."
@@ -591,7 +591,7 @@
    "style": "stone",
    "people": [
     {
-     "sprite": "c19_writer",
+     "sprite": "c19_literarycritic",
      "name": "Literary Critic",
      "lines": [
       "Machado de Assis writes sharply about how our society behaves. He is a writer of mixed ancestry.",
@@ -651,7 +651,7 @@
    "style": "earth",
    "people": [
     {
-     "sprite": "c19_worker",
+     "sprite": "c19_fazendaworker",
      "name": "Fazenda Worker",
      "lines": [
       "Coffee brought more enslaved people here. About a quarter of Brazil was enslaved at mid century.",

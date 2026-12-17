@@ -31,7 +31,7 @@
    "style": "timber",
    "people": [
     {
-     "sprite": "c18_merchant",
+     "sprite": "c18_javanesemerchant",
      "name": "Javanese Merchant",
      "lines": [
       "Coffee grows so well in the hills that villages are now pressed to deliver it to the Dutch.",
@@ -239,7 +239,7 @@
    "style": "earth",
    "people": [
     {
-     "sprite": "c18_elder",
+     "sprite": "c18_zulugrandmother",
      "name": "Zulu Grandmother",
      "lines": [
       "Our wealth is in cattle. When newcomers take grazing land, they take our life with it."
@@ -340,7 +340,7 @@
    "style": "timber",
    "people": [
     {
-     "sprite": "c18_preacher",
+     "sprite": "c18_mteacher",
      "name": "Mission Teacher",
      "lines": [
       "Missionaries came from New England and opened schools. Many Hawaiians learned to read.",

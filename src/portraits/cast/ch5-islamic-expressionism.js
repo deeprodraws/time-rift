@@ -493,7 +493,7 @@ export default {
     moods: { 'I was a farmer': 'sad', 'Others joined': 'angry' }
   },
   'Old Woman': {
-    skin: 'brown', jaw: 'round', nose: 'broad', hair: GREY, female: true, old: true, lidded: true,
+    skin: 'tan', jaw: 'round', nose: 'broad', hair: GREY, female: true, old: true, lidded: true,
     body: B => { drape(['#6c4c10', '#a8803c', '#d8b060'], ['#3c2a60', '#5c48a0'])(B); },
     hat: under(wrap(['#a87c28', '#e8b84a', '#fff0a0'], '#8c6c8c', [46, 3])),
     moods: { 'The rich ladies': 'worried' }
@@ -622,7 +622,7 @@ export default {
     moods: { 'I am a scholar': 'sad', 'We swell': 'neutral' }
   },
   "Widow's Neighbor": {
-    skin: 'brown', jaw: 'round', nose: 'small', hair: GREY, female: true, old: true,
+    skin: 'tan', jaw: 'round', nose: 'small', hair: GREY, female: true, old: true,
     body: B => { drape(['#541844', '#8c2c74', '#b8509c'], ['#3c2a60', '#5c48a0'])(B); },
     hat: under(wrap(['#541844', '#8c2c74', '#b8509c'], '#f4d03f', [44, 3])),
     moods: { 'Some newcomers': 'worried', 'A few high-caste': 'sad' }
@@ -728,7 +728,7 @@ export default {
     moods: { 'We Buyids': 'happy', 'Clever.': 'happy', 'No. Even': 'angry', 'Enjoy my city': 'angry' }
   },
   'Ibn Khaldun': {
-    skin: 'deep', jaw: 'narrow', nose: 'long', hair: SALT, beard: 'jaw', moustache: true, lidded: true, iris: '#2a1224',
+    skin: 'brown', jaw: 'narrow', nose: 'long', hair: SALT, beard: 'jaw', moustache: true, lidded: true, iris: '#2a1224',
     body: B => { gown(LINEN, '#8c6c4c')(B); shawl(B, ['#6c5c44', '#a89870', '#d0c298']); },
     hat: under((H, h) => { turban(LINEN, '#8c6c4c')(H, h); tail(H.fit(1.14, 1.5), LINEN); }),
     item: lift(4, B => { B.P(PAPER[1], [[58, 70], [84, 66], [86, 90], [60, 92]]); B.L(WOOD[1], [[56, 70], [86, 66]], 4); for (const y of [75, 80, 85]) B.L('#2a1224', [[62, y + 1], [80, y - 1]]); hand(B, 62, 88, DEEP); }),

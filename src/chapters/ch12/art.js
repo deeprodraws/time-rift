@@ -838,9 +838,10 @@ export const CAST = {
   c12_mitayo: { skin: 'brown', tunic: '#a8784a', legs: '#5a4630', hat: chullo('#b8312a', '#e8c450'), item: pick },
   c12_tupac: { skin: 'brown', tunic: '#22202e', legs: '#22202e', hat: chapeu('#22202e', '#d6432e'), hair: '#1e1a24', collar: '#f4f1e8', sash: '#e8b84a', item: 'sword', boots: '#2a1c18' },
   c12_creole: { skin: 'fair', tunic: '#2a3a6a', legs: '#2a2a3a', hat: chapeu('#22202e'), collar: '#f4f1e8', moustache: '#3a2a22', item: 'book', boots: '#2a1c18' },
+  c12_creolelady: { skin: 'fair', robe: '#2a3a6a', hat: 'hood', hatCol: '#f4f1e8', collar: '#f4f1e8' },
   c12_weaver: { skin: 'brown', robe: '#3f6aa8', hat: 'brim', hatCol: '#3a2a22', hair: '#1e1a24', sash: '#d6432e', trim: '#e8c450', item: wool },
   // Mexico City
-  c12_poet: { skin: 'brown', tunic: '#f4f1e8', legs: '#f4f1e8', hat: 'longhair', hair: '#1e1a24', sash: '#2f8a6a', trim: '#2f8a6a', item: 'scroll' },
+  c12_poet: { skin: 'brown', hatCol: '#2f8a8a', tunic: '#f4f1e8', legs: '#f4f1e8', hat: 'band', hair: '#1e1a24', sash: '#2f8a6a', trim: '#2f8a6a', item: 'scroll' },
   c12_ally: { skin: 'brown', tunic: '#e8dcc0', legs: '#c9a870', hat: 'band', hatCol: '#d6432e', hair: '#1e1a24', sash: '#d6432e', item: spear },
   c12_planner: { skin: 'fair', robe: '#3a3a52', hat: chapeu('#2a2a3a'), collar: '#f4f1e8', beard: '#5a3a22', item: 'scroll' },
   c12_conquistador: { skin: 'tan', tunic: '#3a3a44', armor: true, legs: '#5a3a2a', hat: morion, beard: '#d8d8d8', item: 'sword', boots: '#2a1c18' },
@@ -862,7 +863,7 @@ export const CAST = {
   // Seville and Valladolid
   c12_board: { skin: 'fair', robe: INK, hat: chapeu(INK), collar: '#ffffff', beard: '#5a4a3a', trim: '#e8b84a', item: 'scroll' },
   c12_clerk: { skin: 'tan', tunic: '#7a5a3a', legs: '#3a3a52', hat: 'cap', hatCol: '#3a2a22', item: 'book' },
-  c12_lascasas: { skin: 'fair', robe: '#f4f1e8', hat: 'hood', hatCol: INK, sash: INK, beard: '#d8d8d8', item: 'book' },
+  c12_lascasas: { skin: 'fair', hair: '#b8b0b0', robe: '#f4f1e8', hat: 'bald', sash: INK, item: 'book' },
   c12_sepulveda: { skin: 'fair', robe: '#3a2a3a', hat: 'cap', hatCol: INK, collar: '#f4f1e8', beard: '#3a2a22', beard2: 1, item: 'book' },
   c12_judge: { skin: 'fair', robe: INK, hat: 'cap', hatCol: INK, collar: '#ffffff', moustache: '#8a8a8a', item: scales },
   c12_veteran: { skin: 'tan', tunic: '#5a5a6a', armor: true, legs: '#3a3a52', hat: 'helmet', beard: '#d8d8d8', beard2: 1, item: 'staff' },

@@ -1917,7 +1917,7 @@
       },
       {
        "name": "Newsboy",
-       "sprite": "c22_student",
+       "sprite": "c22_newsboy",
        "talk": [
         {
          "lines": [
@@ -4897,7 +4897,7 @@
       },
       {
        "name": "Shell Filler",
-       "sprite": "c22_union",
+       "sprite": "c22_shellfiller",
        "talk": [
         {
          "lines": [
@@ -6503,7 +6503,7 @@
       },
       {
        "name": "German Delegate",
-       "sprite": "c22_envoy",
+       "sprite": "c22_germandelegate",
        "talk": [
         {
          "lines": [
@@ -9225,7 +9225,7 @@
       },
       {
        "name": "Bread Seller",
-       "sprite": "c22_baker",
+       "sprite": "c22_breadseller",
        "talk": [
         {
          "lines": [

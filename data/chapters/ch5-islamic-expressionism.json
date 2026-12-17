@@ -1535,7 +1535,7 @@
      },
      "8": {
       "name": "Pilgrim",
-      "sprite": "b5_pilgrim",
+      "sprite": "b5_oldpilgrim",
       "talk": [
        {
         "lines": [
@@ -2198,7 +2198,7 @@
      },
      "3": {
       "name": "Vagabond",
-      "sprite": "b5_peasant2",
+      "sprite": "b5_vagabond",
       "talk": [
        {
         "lines": [
@@ -3216,7 +3216,7 @@
      },
      "5": {
       "name": "Malay Trader",
-      "sprite": "b5_trader",
+      "sprite": "b5_malay",
       "talk": [
        {
         "lines": [
@@ -3227,7 +3227,7 @@
      },
      "6": {
       "name": "Ruler of Demak",
-      "sprite": "b5_trader",
+      "sprite": "b5_demakruler",
       "talk": [
        {
         "lines": [
@@ -3343,7 +3343,7 @@
      },
      "0": {
       "name": "Clove Grower",
-      "sprite": "b5_trader",
+      "sprite": "b5_clover",
       "talk": [
        {
         "lines": [
@@ -3974,7 +3974,7 @@
     "npcs": {
      "1": {
       "name": "Chief Physician",
-      "sprite": "b5_doctor",
+      "sprite": "b5_doctorold",
       "talk": [
        {
         "lines": [
@@ -4028,7 +4028,7 @@
      },
      "3": {
       "name": "Patient",
-      "sprite": "b5_peasant2",
+      "sprite": "b5_patient",
       "talk": [
        {
         "lines": [

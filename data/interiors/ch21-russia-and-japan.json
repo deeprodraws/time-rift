@@ -285,7 +285,7 @@
    "style": "brick",
    "people": [
     {
-     "sprite": "c21_striker",
+     "sprite": "c21_weaver",
      "name": "Factory Woman",
      "lines": [
       "Fines for being late, searches at the gate and long hours. Women here are paid least of all.",
@@ -463,7 +463,7 @@
    "style": "japan",
    "people": [
     {
-     "sprite": "c21_official",
+     "sprite": "c21_shogunateofficial",
      "name": "Shogunate Official",
      "lines": [
       "American warships came in 1853. We could not match them, so we had to open our ports.",

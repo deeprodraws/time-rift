@@ -602,6 +602,17 @@ export const CAST = {
   c16_chinese2: { skin: 'pale', tunic: '#3a4a6a', legs: '#22202e', hat: 'cap', hatCol: '#22202e', moustache: '#2a1c18', item: 'staff' },
   c16_potter: { skin: 'pale', robe: '#6a5a4a', hat: 'topknot', hair: '#1a1018', item: lacquerBox },
 };
+// Walking figures that match the dialogue faces (sex, age, skin, headwear).
+Object.assign(CAST, {
+  c16_indianweaver: { skin: 'brown', robe: '#5c48a0', hat: 'longhair', hair: '#2a1c18', sash: '#1c9c7c', item: cloth },
+  c16_spiceseller: { skin: 'brown', robe: '#c87824', hat: 'scarf', hatCol: '#b83458', old: true, item: spiceSack },
+  c16_lacquerseller: { skin: 'pale', robe: '#444490', hat: 'longhair', hair: '#1a1018', item: lacquerBox },
+  c16_chiefexaminer: { ...CAST.c16_examiner, old: true },
+  c16_chineseshipcaptain: { ...CAST.c16_chinese2, old: true },
+  c16_townelder: { ...CAST.c16_headman, old: true },
+  c16_townmagistrate: { ...CAST.c16_magistrate, old: true },
+  c16_pilot: { ...CAST.c16_pilot, old: true }
+});
 
 export function paintArt(scene) {
   paintCalicut(scene);

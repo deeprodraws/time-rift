@@ -425,7 +425,7 @@ export default {
     }
   },
   'Harbor Watchman': {
-    skin: 'brown', jaw: 'square', nose: 'broad', hair: BLACK, stubble: true, thick: true,
+    skin: 'tan', jaw: 'square', nose: 'broad', hair: BLACK, stubble: true, thick: true,
     body: B => { tunic(B, ['#3c4048', '#5c6470', '#8890a0']); B.L('#c8a064', [[22, 70], [66, 92]], 5); },
     hat: under(hat(H => {   // a leather watch cap with a nose-guard-less brim
       H.B('#5a3a22', [[24, 28], [25, 14], [36, 7], [56, 7], [66, 14], [67, 28], [46, 23]]);
@@ -848,7 +848,7 @@ export default {
     moods: {}
   },
   'Island Colonist': {
-    skin: 'brown', jaw: 'round', nose: 'broad', hair: BROWN, stubble: true,
+    skin: 'tan', jaw: 'round', nose: 'broad', hair: BROWN, stubble: true,
     body: B => { tunic(B, ['#6c5a3c', '#a08c60', '#c8b484']); B.L('#4c3020', [[24, 70], [62, 92]], 4); },
     hat: under(straw),
     item: lift(0, B => {   // a sack of seed

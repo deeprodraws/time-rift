@@ -298,7 +298,7 @@ export default {
     moods: { 'We were driven': 'sad', 'He wanted': 'sad' }
   },
   'Musketeer': {
-    skin: 'light', jaw: 'long', nose: 'broad', hair: BROWN, moustache: 'big', thick: true,
+    skin: 'tan', jaw: 'long', nose: 'broad', hair: BROWN, moustache: 'big', thick: true,
     body: B => { tunic(B, ['#4c1420', '#8c2838', '#b84450']); B.L('#e8dcc0', [[18, 68], [66, 90]], 4); for (const x of [30, 38, 46, 54]) B.D('#f4d868', x, 72 + (x - 18) * 0.45, 2, 4); },
     hat: khud(),
     item: B => { B.L('#6c4420', [[80, 92], [70, 36]], 4); B.L('#2a1224', [[66, 38], [74, 34]], 5); },

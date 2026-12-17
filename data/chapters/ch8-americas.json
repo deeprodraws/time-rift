@@ -1842,7 +1842,7 @@
       },
       {
        "name": "Feather Seller",
-       "sprite": "c8_feather",
+       "sprite": "c8_featherman",
        "talk": [
         {
          "lines": [
@@ -2465,7 +2465,7 @@
       },
       {
        "name": "Calpulli Land Officer",
-       "sprite": "c8_elder2",
+       "sprite": "c8_mexica2",
        "talk": [
         {
          "lines": [
@@ -2972,7 +2972,7 @@
      "people": [
       {
        "name": "Toltec Priest",
-       "sprite": "c8_tolpriest",
+       "sprite": "c8_oldtolpriest",
        "talk": [
         {
          "lines": [
@@ -3349,7 +3349,7 @@
       },
       {
        "name": "Mummy Attendant",
-       "sprite": "c8_attendant",
+       "sprite": "c8_oldattendant",
        "talk": [
         {
          "lines": [

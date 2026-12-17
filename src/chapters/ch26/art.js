@@ -1104,6 +1104,31 @@ export const CAST = {
   c26_muscovite: { skin: 'pale', tunic: '#4a3a3a', legs: '#3a3a3a', hat: ushanka('#5a4a3a') },
   c26_muscovite2: { skin: 'fair', robe: '#5a4a5a', hat: 'scarf', hatCol: '#e8dcc0', item: 'tray' },
 };
+// Walking figures that match the dialogue faces (sex, age, skin, headwear).
+Object.assign(CAST, {
+  c26_refugee: { ...CAST.c26_refugee, old: true },
+  c26_schoolgirl: { ...CAST.c26_kid, tresses: '#d8b060', kid: true },
+  c26_smallboy: { ...CAST.c26_kid, kid: true },
+  c26_oldstriker: { ...CAST.c26_striker, old: true },
+  c26_stateplanner: { ...CAST.c26_eplanner, old: true },
+  c26_bankmanager: { ...CAST.c26_banker, old: true },
+  c26_roadplanner: { ...CAST.c26_planner, old: true },
+  c26_retiredtailor: { ...CAST.c26_westie, old: true },
+  c26_quietneighbor: { ...CAST.c26_teacher, old: true, tresses: '#c8c4cc' },
+  c26_mapper: { ...CAST.c26_mapper, beard: undefined, moustache: undefined, tresses: '#8a3a22' },
+  c26_marcher: { ...CAST.c26_marcher, moustache: '#1a1018' },
+  c26_marcher2: { ...CAST.c26_marcher2, skin: 'brown' },
+  c26_boy: { ...CAST.c26_boy, kid: true },
+  c26_girl: { ...CAST.c26_girl, kid: true },
+  c26_diplomat: { ...CAST.c26_diplomat, old: true },
+  c26_speech: { ...CAST.c26_speech, old: true },
+  c26_grandma: { ...CAST.c26_grandma, old: true },
+  c26_shopper2: { ...CAST.c26_shopper2, old: true },
+  c26_easterner: { ...CAST.c26_easterner, old: true },
+  c26_athlete: { ...CAST.c26_athlete, tresses: '#d8b060' },
+  c26_teacher: { ...CAST.c26_teacher, tresses: '#3a2a22' },
+  c26_womandoctor: { ...CAST.c26_doctor, tresses: '#2a1c18' }
+});
 
 // The East's people are drained toward grey like their streets.
 const EAST = /^c26_(soviet|teacher|striker|hungarian|party|eplanner|guard|easterner|smog|muscovite|grandma|farmer)/;

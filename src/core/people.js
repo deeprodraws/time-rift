@@ -202,7 +202,7 @@ function hat(P, E, o, back) {
       const h = o.hair || '#1e1a24';
       E(h, 11.5, 7, 6.2, 5.2, false, 10); P(h, 5, 9, 2, 15); P(h, 17, 9, 2, 15);
       if (back) { P(h, 6, 9, 12, 17); P('#f4f1e8', 10, 18, 4, 1, true); }
-      else { P(SKIN[o.skin] || SKIN.tan, 9, 10, 6, 1); }
+      else { P(SKIN[o.skin] || o.skin || SKIN.tan, 9, 10, 6, 1, true); }
       break;
     }
     case 'topknot': E(hair, 11.5, 7.5, 6, 4.5, false, 9); P(hair, 10, 0, 4, 4); locks(); break;
@@ -214,7 +214,17 @@ function hat(P, E, o, back) {
   }
 }
 
+// Three traits any person can add so the walking figure matches their face:
+// kid (lower head, shorter body), old (white at the temples and in the beard)
+// and tresses (a colour: long hair falling beside the face, under any hat).
+const WHITE_HAIR = '#d6d2cc';
 function person(P, E, o, walk, back) {
+  if (o.kid) {
+    const low = y => (y < 16 ? y + 4 : 20 + Math.floor((y - 16) * 10 / 14)), P0 = P, E0 = E;
+    P = (col, x, y, w = 1, h = 1, raw) => { for (let j = 0; j < h; j++) P0(col, x, low(y + j), w, 1, raw); };
+    E = (col, cx, cy, rx, ry, raw, ymax = 99) => E0(col, cx, cy + 4, rx, ry, raw, ymax + 4);
+  }
+  if (o.old) o = { ...o, hair: WHITE_HAIR, beard: o.beard && WHITE_HAIR, moustache: o.moustache && WHITE_HAIR };
   const skin = SKIN[o.skin] || o.skin || SKIN.tan;
   const body = o.robe || o.tunic || '#8a5a36', seam = mix(body, 0.5);
   const long = !!o.robe, boots = o.boots || '#3a2a22';
@@ -290,7 +300,9 @@ function person(P, E, o, walk, back) {
       P(skinD, 8, 14, 1, 1, true); P(skinD, 15, 14, 1, 1, true);
     }
   }
+  if (o.tresses) { P(o.tresses, 6, 10, 2, 9); P(o.tresses, 16, 10, 2, 9); if (back) P(o.tresses, 7, 10, 10, 9); }
   hat(P, E, o, back);
+  if (o.old) { P(WHITE_HAIR, 7, 9, 1, 3, true); P(WHITE_HAIR, 16, 9, 1, 3, true); P(WHITE_HAIR, 8, 9, 1, 1, true); P(WHITE_HAIR, 15, 9, 1, 1, true); }
   if (back) return;
   // something in the hand
   const it = o.item, ry = 23 + ra;

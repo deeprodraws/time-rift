@@ -49,7 +49,7 @@
    "style": "stone",
    "people": [
     {
-     "sprite": "c9_oarsman",
+     "sprite": "c9_sailorboy",
      "name": "Sailor's Cousin",
      "lines": [
       "The Ottoman Turks grow stronger in the east. People here fear a new Muslim advance, and look for other routes."
@@ -200,7 +200,7 @@
    "style": "timber",
    "people": [
     {
-     "sprite": "c9_schoolmaster",
+     "sprite": "c9_youngscholar",
      "name": "Young Scholar",
      "lines": [
       "Hunger came before the sickness. Too many people and poor harvests left many weak when the plague arrived."
@@ -278,7 +278,7 @@
    "style": "stone",
    "people": [
     {
-     "sprite": "c9_venetian",
+     "sprite": "c9_patroness",
      "name": "Art Patron",
      "lines": [
       "We look to ancient Greece and Rome for models. This rebirth is called the Renaissance.",

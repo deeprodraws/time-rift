@@ -770,7 +770,7 @@ export default {
     }
   },
   'Pamphlet Seller': {
-    skin: 'brown', jaw: 'long', nose: 'straight', hair: BLACK, moustache: true, eyeW: 10,
+    skin: 'tan', jaw: 'long', nose: 'straight', hair: BLACK, moustache: true, eyeW: 10,
     body: B => { plain(['#4c3c30', '#7c6450', '#a08868'], '#e8dcc0')(B); B.L('#8c5434', [[22, 70], [56, 92]], 4); },
     hat: under(flatCap(['#5c1c1c', '#8c3028', '#b4503c'])),
     item: lift(0, B => { for (let i = 0; i < 4; i++) B.P(i % 2 ? '#f4ead0' : '#fffaf0', [[54 + i * 6, 70 + i], [66 + i * 6, 68 + i], [68 + i * 6, 90], [56 + i * 6, 92]]); B.L('#14101a', [[56, 78], [70, 76]]); hand(B, 56, 92, BRWN); }),
@@ -838,7 +838,7 @@ export default {
     }
   },
   'Lecturer': {
-    skin: 'brown', jaw: 'square', nose: 'straight', hair: BLACK, moustache: true, lidded: true, brow: true,
+    skin: 'tan', jaw: 'square', nose: 'straight', hair: BLACK, moustache: true, lidded: true, brow: true,
     body: B => { gown(['#14101a', '#2a2234', '#453a54'], '#f4f4f8')(B); },
     hat: wig(['#8c8498', '#d0c8d8', '#f4f0f8']),
     item: lift(2, B => { B.L(WOOD[1], [[84, 92], [80, 50]], 3); book(B, ['#2c5080', '#4c78b0'], 56, 72); hand(B, 62, 92, BRWN); }),
@@ -1024,7 +1024,7 @@ export default {
     }
   },
   'Coffeehouse Debater': {
-    skin: 'brown', jaw: 'round', nose: 'broad', hair: BLACK, moustache: true, brow: true, thick: true,
+    skin: 'tan', jaw: 'round', nose: 'broad', hair: BLACK, moustache: true, brow: true, thick: true,
     body: B => { doublet(['#5c4a24', '#8c7438', '#b89c58'])(B); },
     hat: (H, h) => { wig(['#6c5c70', '#a8a0b0', '#e4dcd8'])(H, h); },
     item: lift(2, B => { B.B('#f1ece0', [[58, 80], [80, 80], [76, 92], [62, 92]]); B.O('#4c2c18', 69, 80, 11, 3); B.L('#f1ece0', [[80, 82], [88, 84], [82, 90]], 2); hand(B, 56, 92, BRWN); }),
@@ -1073,7 +1073,7 @@ export default {
     }
   },
   'Grocer': {
-    skin: 'brown', jaw: 'wide', nose: 'broad', hair: BLACK, moustache: true, thick: true,
+    skin: 'tan', jaw: 'wide', nose: 'broad', hair: BLACK, moustache: true, thick: true,
     body: B => { plain(['#4c5424', '#788038', '#9ca850'], '#f4ead0')(B); apron(B, '#f4ead0'); },
     hat: under(flatCap(['#5c1c1c', '#8c3028', '#b4503c'])),
     item: lift(2, B => { B.B('#8c5434', [[54, 78], [82, 78], [80, 94], [56, 94]]); B.O('#fffaf0', 68, 78, 14, 3); B.O('#f4ead0', 68, 78, 11, 2); B.L('#4c2c18', [[56, 86], [80, 86]], 2); hand(B, 54, 92, BRWN); }),

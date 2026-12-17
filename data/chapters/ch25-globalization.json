@@ -6454,7 +6454,7 @@
       },
       {
        "name": "Guest Worker",
-       "sprite": "c25_migrant",
+       "sprite": "c25_guestworker",
        "talk": [
         {
          "lines": [

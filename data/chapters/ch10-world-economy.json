@@ -832,7 +832,7 @@
       },
       {
        "name": "Sailmaker",
-       "sprite": "c10_sailmaker",
+       "sprite": "c10_sailmakerman",
        "talk": [
         {
          "lines": [
@@ -1686,7 +1686,7 @@
       },
       {
        "name": "Islander",
-       "sprite": "c10_islander",
+       "sprite": "c10_islandman",
        "talk": [
         {
          "lines": [

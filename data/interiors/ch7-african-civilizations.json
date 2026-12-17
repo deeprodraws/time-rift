@@ -307,7 +307,7 @@
    "style": "earth",
    "people": [
     {
-     "sprite": "c7_hunter",
+     "sprite": "c7_oldhunter",
      "name": "Old Hunter",
      "lines": [
       "In the forest lands, secret societies of men and of women guard custom. They can even check the power of a chief."
@@ -527,7 +527,7 @@
    "style": "earth",
    "people": [
     {
-     "sprite": "c7_herder",
+     "sprite": "c7_herderwife",
      "name": "Herder's Wife",
      "lines": [
       "So many cattle graze these hills that the soil wears out. A great town can use up the land that feeds it."

@@ -2132,7 +2132,7 @@
       },
       {
        "name": "Print Shop Owner",
-       "sprite": "c29_printer",
+       "sprite": "c29_printshopowner",
        "talk": [
         {
          "lines": [
@@ -5241,7 +5241,7 @@
       },
       {
        "name": "Refugee Grandmother",
-       "sprite": "c29_grandma",
+       "sprite": "c29_refugeegrandmother",
        "talk": [
         {
          "lines": [
