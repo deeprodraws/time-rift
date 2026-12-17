@@ -13,7 +13,7 @@ import { sfx } from '../core/sfx.js';
 import { PD, loadProgressData } from './data.js';
 import { progress } from './store.js';
 import * as E from './engine.js';
-import { BOOK, bookTex, emblemTex, sealTex } from './art.js';
+import { BOOK, bookTex, emblemTex, sealTex, ribbonTex } from './art.js';
 
 const INK = '#3a2414', FADED = '#7a6440', RED = '#8e2a2a', BLUE = '#2f4f7a';
 const TYPE = { person: 'Person', event: 'Event', concept: 'Idea', artifact: 'Artifact', place: 'Place' };
@@ -22,6 +22,9 @@ const TYPEINK = { person: 0x9a5a1e, event: 0x2f5f7a, concept: 0x6a3f7a, artifact
 // "Chapter 6: Europe in the Mongol Era" -> "Europe in the Mongol Era"
 const shortTitle = c => String(c.title).replace(/^Chapter\s+\d+\s*:\s*/i, '');
 const unitName = n => (UNITS[n - 1] ? UNITS[n - 1].name.replace('\n', ' ') : '');
+
+// The ribbons hang off the right edge of the book.
+const TABX = BOOK.cover[0] + BOOK.cover[2] - 4;
 
 // ---------- the open book, in any scene ----------
 
@@ -86,10 +89,10 @@ function pens(scene) {
   const measure = (s, o) => { const t = ink(0, 0, s, o); const h = t.height; t.destroy(); return h; };
   // The tab above the book that shuts it.
   const closeTab = (b, root) => {
-    const r = scene.add.rectangle(446, 6, 26, 20, 0x2a140a).setOrigin(0).setStrokeStyle(1, 0xe8c070);
+    const r = scene.add.image(TABX, 14, ribbonTex(scene, '#2a140a', false)).setOrigin(0);
     r.setInteractive({ useHandCursor: true }).on('pointerdown', () => root.close());
     b.add(r);
-    b.add(txt(scene, 459, 16, 'X', { title: true, size: 8, ox: 0.5, oy: 0.5, color: '#e8c070' }));
+    b.add(txt(scene, TABX + 9, 24, 'X', { title: true, size: 8, ox: 0.5, oy: 0.5, color: '#e8c070' }));
   };
   return { ink, clickable, paginate, measure, closeTab };
 }
@@ -141,11 +144,11 @@ function drawCodex(scene, opts) {
   const drawShelf = b => {
     const m = meta(), ch = PD.chapters[st.ch];
     UNITS.forEach((u, i) => {
-      const on = u.n === m.unit, x = 10 + i * 48;
-      const r = scene.add.rectangle(x, on ? 6 : 10, 46, on ? 20 : 16, on ? 0x8e2a2a : 0x4a3a62).setOrigin(0).setStrokeStyle(1, 0xe8c070, on ? 1 : 0.4);
+      const on = u.n === m.unit, y = 40 + i * 24;
+      const r = scene.add.image(TABX, y, ribbonTex(scene, u.color, on)).setOrigin(0);
       r.setInteractive({ useHandCursor: true }).on('pointerdown', () => { const c = shelf.find(k => k.unit === u.n); if (c) { sfx.play('select'); go(c.id); } });
       b.add(r);
-      b.add(txt(scene, x + 23, on ? 16 : 18, String(u.n), { title: true, size: 8, ox: 0.5, oy: 0.5, color: '#f3e6c8' }));
+      b.add(txt(scene, TABX + (on ? 11 : 9), y + 10, String(u.n), { title: true, size: 8, ox: 0.5, oy: 0.5, color: on ? '#ffffff' : '#f3e6c8' }));
     });
 
     let y = LY + 6;
@@ -205,7 +208,7 @@ function drawCodex(scene, opts) {
   const drawEntry = b => {
     const e = PD.entries[st.pick], m = meta(), have = E.hasEntry(e.id);
     const X = LX + 12, WR = LW - 24, X2 = RX + 12;
-    b.add(clickable(ink(10, 6, '< All pages', { size: 14, color: '#e8c070' }), () => { st.read = false; st.follow = true; draw(); }));
+    b.add(clickable(ink(X, bottom - 18, '< All pages', { size: 14, color: BLUE }), () => { st.read = false; st.follow = true; draw(); }));
     b.add(scene.add.image(X, LY + 8, emblemTex(scene, e.type)).setOrigin(0).setAlpha(have ? 1 : 0.3));
     const name = ink(X + 37, LY + 6, have ? e.name : 'Missing page', { size: 18, wrap: WR - 37, spacing: -5, color: have ? INK : FADED });
     b.add(name);
@@ -232,7 +235,7 @@ function drawCodex(scene, opts) {
       b.add(t);
       return t;
     };
-    fit(X, ty + 4, e.text, bottom - 6);
+    fit(X, ty + 4, e.text, bottom - 20);
     b.add(ink(X2, LY + 8, 'Why it matters', { color: RED }));
     const links = (e.links || []).filter(id => PD.entries[id]);
     const why = fit(X2, LY + 28, e.why, src.y - 4 - (links.length ? 16 + links.length * 16 : 0));
@@ -304,7 +307,7 @@ export function openAchievements(scene) {
     const descStyle = { size: 14, wrap: LW - 34, spacing: -3 };
     const draw = () => root.redraw(b => {
       closeTab(b, root);
-      b.add(clickable(ink(10, 6, '< Codex', { size: 14, color: '#e8c070' }), () => { root.close(); scene.time.delayedCall(0, () => openCodex(scene)); }));
+      b.add(clickable(ink(LX + LW / 2, bottom - 18, '< Codex', { size: 14, ox: 0.5, color: BLUE }), () => { root.close(); scene.time.delayedCall(0, () => openCodex(scene)); }));
       const all = PD.achievements, mine = progress().ach;
       const got = all.filter(a => mine[a.id]);
       const latest = got.slice().sort((a, c) => mine[c.id] - mine[a.id])[0];
