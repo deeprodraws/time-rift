@@ -200,7 +200,7 @@ export default class ArchiveScene extends Phaser.Scene {
     this.showSetup();
   }
 
-  backLabel() { return this.back.scene === 'Tavern' ? 'Back to tavern' : 'Back upstairs'; }
+  backLabel() { return this.back.scene === 'Tavern' ? 'Back to tavern' : 'Back to Rift Island'; }
 
   showSetup() {
     this.clearPage();
