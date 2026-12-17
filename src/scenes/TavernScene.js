@@ -39,6 +39,22 @@ const EMOTE_MS = Object.fromEntries(EMOTES.map(e => [e.id, e.ms]));
 // How a sitting body is cut off and where it sits: crop rows off the bottom,
 // and lift: how far above the seat point the hips are.
 const SIT = { stool: { crop: 9, lift: 4 }, bench: { crop: 9, lift: 3 }, chair: { crop: 9, lift: 4 }, floor: { crop: 11, lift: 0 } };
+// Heroes are drawn head heavy: cutting that much leaves only a head in the
+// chair. They lose just their legs and get bent ones, so they really sit.
+const HERO_CROP = 4;
+
+// Bent legs for a sitting hero: knees towards you, or sticking out sideways.
+function paintSitLegs(scene) {
+  const paint = (key, blocks) => {
+    if (scene.textures.exists(key)) return;
+    const tex = scene.textures.createCanvas(key, 16, 9), g = tex.getContext();
+    for (const [c, x, y, w, h] of blocks) { g.fillStyle = c; g.fillRect(x, y, w, h); }
+    tex.refresh();
+  };
+  const line = '#1b1226', cloth = '#4a3a5a', light = '#6a5880', boot = '#5a3a22';
+  paint('tav_sit_front', [3, 9].flatMap(x => [[line, x - 1, 0, 6, 9], [cloth, x, 0, 4, 6], [light, x, 1, 4, 2], [boot, x, 6, 4, 2]]));
+  paint('tav_sit_side', [[line, 2, 0, 12, 5], [cloth, 3, 1, 10, 3], [light, 3, 1, 10, 1], [line, 9, 3, 6, 6], [cloth, 10, 4, 3, 2], [boot, 10, 6, 4, 2]]);
+}
 
 let art = null;   // painted once per page load
 
@@ -53,6 +69,9 @@ class Avatar {
     this.sheet = sheetFor(scene, this.key);
     this.img = scene.add.image(0, 0, this.key).setOrigin(0.5, 1);
     scene.layer.add(this.img);
+    paintSitLegs(scene);
+    this.legs = scene.add.image(0, 0, 'tav_sit_front').setOrigin(0.5, 0).setVisible(false);
+    scene.layer.add(this.legs);
     this.sh = scene.shadow(0, 0);
     this.icon = scene.add.image(0, 0, 'tav_hand').setOrigin(0.5, 1).setVisible(false);
     this.mug = scene.add.image(0, 0, 'tav_mug').setOrigin(0.5, 1).setVisible(false);
@@ -93,10 +112,21 @@ class Avatar {
     let y = Math.round(this.y) + dy;
     if (seat) {
       const c = SIT[seat.kind] || SIT.stool;
-      this.img.setCrop(0, 0, this.img.frame.width, this.img.frame.height - c.crop);
-      y = seat.y - c.lift + c.crop;
+      this.img.setCrop(0, 0, this.img.frame.width, this.img.frame.height - HERO_CROP);
+      y = seat.y - c.lift + HERO_CROP;
     } else if (this.img.isCropped) this.img.setCrop();
     this.img.setPosition(Math.round(this.x), y);
+    // sitting, you sort in front of the chair you are in
+    const front = seat ? seat.y - (SIT[seat.kind] || SIT.stool).lift + (SIT[seat.kind] || SIT.stool).crop : null;
+    this.img.sortY = front;
+    // legs: none on the floor rug, and none seen from behind
+    const bent = !!seat && seat.kind !== 'floor' && dir !== 6, side = dir === 0 || dir === 4;
+    this.legs.setVisible(bent);
+    if (bent) {
+      this.legs.setTexture(side ? 'tav_sit_side' : 'tav_sit_front').setFlipX(dir === 4)
+        .setPosition(Math.round(this.x) + (dir === 0 ? 3 : dir === 4 ? -3 : 0), y - HERO_CROP - 2);
+      this.legs.sortY = front + 0.5;
+    }
     this.sh.setPosition(Math.round(this.x), Math.round(this.y) - 1).setVisible(!seat);
     const head = y - 30;
 
@@ -120,7 +150,7 @@ class Avatar {
   }
 
   destroy() {
-    [this.img, this.sh, this.icon, this.mug, this.tag].forEach(o => { if (o && o.scene) o.destroy(); });
+    [this.img, this.legs, this.sh, this.icon, this.mug, this.tag].forEach(o => { if (o && o.scene) o.destroy(); });
   }
 }
 
@@ -729,6 +759,13 @@ export default class TavernScene extends Phaser.Scene {
     const ox = this.px, oy = this.py;
     if (dx && this.canStep(this.px + dx * step, this.py)) this.px += dx * step;
     if (dy && this.canStep(this.px, this.py + dy * step)) this.py += dy * step;
+    // Walking up beside the arena hall or the stairs slides you into the opening
+    // instead of stopping dead against its edge.
+    else if (dy < 0 && !dx && this.py < 112) {
+      const mouth = [ARENA_DOOR.x, TAV_SPAWN.x].find(x => Math.abs(this.px - x) < 34);
+      const to = mouth && this.px + Math.sign(mouth - this.px) * Math.min(step, Math.abs(mouth - this.px));
+      if (mouth && to !== this.px && this.canStep(to, this.py)) this.px = to;
+    }
     if (dx || dy) this.dir8 = dirOf(dx, dy);
     const moving = ox !== this.px || oy !== this.py;
     this.walkT = moving ? this.walkT + dt : 0;

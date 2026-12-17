@@ -606,7 +606,7 @@ export function paintTavern(scene) {
   }, [180, 100, 12, 6]);
   sprite('hallplant', 20, 20, 190, 210, s => s.plant(10, 20, true), [184, 204, 12, 6]);
   sprite('hallkegs', 24, 16, 324, 210, s => { s.barrel(1, 16); s.barrel(12, 16); }, [312, 202, 24, 8]);
-  sprite('hallbarrel', 14, 22, 326, 108, s => { s.barrel(1, 22); s.plant(7, 9); }, [320, 100, 12, 8]);
+  sprite('hallbarrel', 14, 22, 270, 108, s => { s.barrel(1, 22); s.plant(7, 9); }, [264, 100, 12, 8]);
   table('t1', 214, 148, 14, (s, cx, fy) => {   // the board-game table
     const ty = fy - 12;
     s.P(O, cx - 7, ty - 3, 14, 6);
@@ -734,7 +734,7 @@ export function paintTavern(scene) {
   const open = (x, y) => {
     if (x < 14 || x >= W - 14 || y >= 321) return false;
     if (y >= 74) return true;
-    return y >= 58 && ((x >= 212 && x < 252) || (x >= 292 && x < 324));   // up the stairs, or into the Arena hall
+    return y >= 58 && ((x >= 212 && x < 252) || (x >= 286 && x < 330));   // up the stairs, or into the Arena hall
   };
   const steam = [];
   [[214, 148], [300, 148], [256, 206], [214, 252], [304, 252], [420, 164], [180, 304], [234, 304], [288, 304]].forEach(([x, y]) => steam.push([x - 6, y - 16], [x + 6, y - 16]));

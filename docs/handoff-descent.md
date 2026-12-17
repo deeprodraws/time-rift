@@ -7,7 +7,7 @@
 
 ## Left
 - Still only 21 questions. About 40 more needed (the helper was stopped by a usage limit before saving any). At least 8 per unit, every answer checked with `tools/check_arena.py`.
-- Tavern door (`HubScene.js`, Code-1's file): the walk-in window is only 2 px (blocked at y 164, triggers below 166). A slow computer can stop just short. Widen to `TAV_DOOR.y + 12`.
+- Fixed (D asked): heroes really sit (torso and bent legs), barrel moved away from the arena hall, hall wider and slides you in, tavern door window on the island widened (`HubScene.js`, Code-1's file, one line).
 - Play from separate computers: needs new database rules, ask D first.
 - This branch is based on `descent`, so its Rift Island is older than `all-chapters`. Merge after `tavern` / `arena`.
 

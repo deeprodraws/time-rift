@@ -496,7 +496,7 @@ export default class HubScene extends Phaser.Scene {
     }
 
     // Walk up to the tavern door to go in.
-    const atDoor = Math.abs(this.px - TAV_DOOR.x) < 8 && this.py < TAV_DOOR.y + 8;
+    const atDoor = Math.abs(this.px - TAV_DOOR.x) < 8 && this.py < TAV_DOOR.y + 12;   // wide enough for slow computers
     if (atDoor && this.tavArmed && !this.busy()) { this.tavArmed = false; this.enterTavern(); }
     if (!atDoor && Math.hypot(this.px - TAV_DOOR.x, this.py - TAV_DOOR.y) > 16) this.tavArmed = true;
   }
