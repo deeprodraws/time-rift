@@ -33,7 +33,7 @@ There is no Code-2. Older rows that say Code-2 mean Code-3.
 
 ## Builders: at most 2 at once
 Only 2 chats may be writing code at the same time. The others read, test, merge or wait. Merging and testing do not count as building.
-- **Building now:** D's island chat (Rift Island). Duet and D's Codex chat stopped (Dec 17).
+- **Building now:** D's island chat (Rift Island) and D's face-match chat. Duet and D's Codex chat stopped (Dec 17).
 - **Not building:** Code-1 (merges and play-tests). Code-1 stopped 2026-12-16, see Handoffs.
 To start building, a third chat waits until one of these two writes "stopped" here and pushes. Change this list when you start or stop.
 
@@ -111,6 +111,7 @@ Only Code-1 fixes conflicts in these. Everyone else notes the change in their ro
 | Unit islands: arriving from Rift Island puts you in the way of the portal back (D asked directly, Dec 17) | D's portal chat (stopped) | `portal-spawn` @ f5fe064 (pushed, from `island-revamp`) | Done 2026-12-17, not merged. You now land on the island side of the home circle. All 8 unit islands checked in headless Chrome. D has not played it | D plays it, then Code-1 merges it after (or instead of only) `island-revamp`. Only `HubScene.js` changed |
 | Rift Island: redo the look to match D's new picture (Dec 17) | D's island chat 2 (stopped) | `island-revamp` (pushed, from `island-plan`) | Built 2026-12-17, not merged. Cut from D's picture by `tools/build_rift_island.py`, checked in headless Chrome. D has not played it | D plays it, then Code-1 merges this instead of `island-plan` |
 | Rift Island: build the Astral Crossroads (D said build it, Dec 17) | D's island chat (stopped) | `island-plan` (pushed) | Built 2026-12-17, not merged. All gates and doors reachable; Arena and tavern doors go and come back in headless Chrome, Memory Tree opens the Codex. D has not played it | Replaced by `island-revamp`, do not merge on its own. Includes `progression` (merged) and the tavern files from `descent-play`; arena code is the `all-chapters` one |
+| Dialogue face does not match the walking sprite (D asked directly, Dec 17) | D's face-match chat (Claude) | `face-match` (from `all-chapters`) | Started 2026-12-17 | Check every speaker in ch1 to 30, fix, send D pictures |
 
 ## Boss fights: D's new plan (Dec 15)
 D wants the bosses for chapters 16 to 30 remade. Old bosses were mostly question fights, so each one is being rebuilt around his framework (full text in `docs/boss-framework.md` on `boss-designs`). His rules:
