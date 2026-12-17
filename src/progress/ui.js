@@ -273,6 +273,19 @@ function drawCodex(scene, opts) {
 
 // ---------- achievements: the Lantern Keeper reads your deeds ----------
 
+// The Keeper breathes: everything above the feet rises one pixel and settles.
+// The whole picture stays underneath, so no gap opens at the seam.
+function keeper(scene, x, y) {
+  const all = () => scene.add.image(0, 0, 'keeper').setOrigin(0.5, 0).setScale(2);
+  const top = all();
+  top.setCrop(0, 0, top.width, top.height - 7);
+  const c = scene.add.container(x, y, [all(), top]);
+  let up = false;
+  const beat = scene.time.addEvent({ delay: 1100, loop: true, callback: () => { up = !up; top.y = up ? -2 : 0; } });
+  c.once('destroy', () => beat.remove());
+  return c;
+}
+
 function keeperLines(got, all, latest) {
   if (!got) return 'The tree is quiet, traveler. Do one brave thing and I will sing about it. Badly.';
   const last = latest ? `Newest verse: "${latest.name}." I rhymed it with nothing.` : '';
@@ -296,7 +309,7 @@ export function openAchievements(scene) {
       const got = all.filter(a => mine[a.id]);
       const latest = got.slice().sort((a, c) => mine[c.id] - mine[a.id])[0];
 
-      b.add(scene.add.image(LX + LW / 2, LY + 4, 'keeper').setOrigin(0.5, 0).setScale(2));
+      b.add(keeper(scene, LX + LW / 2, LY + 4));
       b.add(ink(LX + LW / 2, LY + 126, 'Lantern Keeper', { ox: 0.5, color: RED }));
       b.add(ink(LX + 14, LY + 146, keeperLines(got.length, all.length, latest), { size: 14, wrap: LW - 28, spacing: -2 }));
 
