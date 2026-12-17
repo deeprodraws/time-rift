@@ -73,3 +73,16 @@ Rift itself: moonstone, brass, midnight blue and violet light.
 
 Sketch art only, not in the game. `rift-island/paint.js` holds the drawing code for whoever builds it.
 The old villagers copied the same units and are left out; new Rift characters are still to be designed.
+
+## F. The Astral Crossroads (D's chosen direction, 2026-12-17)
+This replaces A to E. The island is one connected place, not three historical exhibits. The portal
+ring stays central and each landmark has one clear purpose.
+
+![astral crossroads](rift-island/astral-crossroads.webp)
+
+- **North, Clocktower:** the island's identity and timekeeping.
+- **West, Memory Tree:** direct Codex entrance.
+- **East, Arena:** direct Knowledge Arena entrance, no longer hidden behind the tavern.
+- **South, Tavern:** social hub, down the front stairs.
+
+The picture is concept art, not game art. Open point: it still draws a pagoda behind the Memory Tree.
