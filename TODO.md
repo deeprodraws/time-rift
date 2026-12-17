@@ -50,43 +50,43 @@ Branch in brackets. Tick only when fixed and seen in a picture.
 - Keep messages short. No em dashes or semicolons.
 
 ## Chapters 16 to 30
-- [x] 16 robot playtest done 2026-12-14 (start to boss, 3 bugs fixed). Still needs a person to play it
+- [ ] 16 robot playtest done 2026-12-14 (start to boss, 3 bugs fixed). Still needs a person to play it
 - [x] 16: you can enter the boss rift without playing the two Japan games (15 shards needed, 17 reachable first). Owner decided 2026-12-14: leave it, the Japan games are a bonus
-- [x] 19 rebuilt in its own style, needs playtest (map layouts changed)
-- [x] 18 robot playtest done 2026-12-14 (start to finish). Needs a person
-- [x] 17 robot playtest done 2026-12-14 (start to finish). Needs a person
-- [x] 20 rebuilt in its own style, needs playtest
-- [x] 21 rebuilt in its own style, needs playtest (map layouts changed)
-- [x] 22 merged locally with its own look, needs playtest
-- [x] 23 to 30 not started (at most 2 builders at once, on Sonnet)
-- [x] Redo 16 and 18 to 21 to docs/chapter-style.md (own world, depth, new games)
-- [x] Full walk-through of the merged game
+- [ ] 19 rebuilt in its own style, needs playtest (map layouts changed)
+- [ ] 18 robot playtest done 2026-12-14 (start to finish). Needs a person
+- [ ] 17 robot playtest done 2026-12-14 (start to finish). Needs a person
+- [ ] 20 rebuilt in its own style, needs playtest
+- [ ] 21 rebuilt in its own style, needs playtest (map layouts changed)
+- [ ] 22 merged locally with its own look, needs playtest
+- [ ] 23 to 30 not started (at most 2 builders at once, on Sonnet)
+- [ ] Redo 16 and 18 to 21 to docs/chapter-style.md (own world, depth, new games)
+- [ ] Full walk-through of the merged game
 
 ## New requests
 - [x] Echoes look like ghosts (src/core/ghost.js, any character named "Echo ..."): the four in chapter 11. Owner to look
-- [x] Dialogue portraits: large version of the speaker above the text box, with emotions that match the line. DONE for every chapter (1 to 22 and feudal Japan, 2026-12-15, src/portraits/cast, faces-check ALL CLEAR). Owner has seen sample sheets of ch3 and ch11 only. Still to check: faces in the running game, indoor conversations (commit f8d7de5 not seen working), shared faces (two Clerks in ch2, Old Soldier in ch20, Serf Woman ch14, Palace Dancer ch15)
+- [ ] Dialogue portraits: large version of the speaker above the text box, with emotions that match the line. DONE for every chapter (1 to 22 and feudal Japan, 2026-12-15, src/portraits/cast, faces-check ALL CLEAR). Owner has seen sample sheets of ch3 and ch11 only. Still to check: faces in the running game, indoor conversations (commit f8d7de5 not seen working), shared faces (two Clerks in ch2, Old Soldier in ch20, Serf Woman ch14, Palace Dancer ch15)
 - [x] Buildings no longer hide the hero: a faint copy shows through them, and doorways draw the hero on top. Owner to look
 - [x] Most buildings can be entered (515 rooms, chapters 1 and 3 to 22, src/core/doors.js, data/interiors). Owner to look, and the room text needs a history read-through
 - [x] Rift Island has a gate for every chapter: a portal walk south of the square, numbered in book order (chapter 15 keeps its blue gate). Owner to look
 - [x] Rift Island is a 9-unit hub with islands for Units 1 and 2 (src/core/islands.js). Replaced the portal walk. Owner to look
 - [x] Islands for Units 3 to 8, one file each in src/core/islands/. Unit 9 stays locked. Owner to look
 - [x] Sound effects for every transition: portal, time rift, boss fight start, door (src/core/transitions.js). Owner liked them
-- [x] Boss fights: redo so they are not Undertale style, unique mechanics, several phases per boss (agree on a design first). Owner's ideas for 16 to 30 are in docs/boss-fights.md
-- [x] Chapter 16 action boss (src/chapters/ch16/admiral.js, design in docs/spice-sovereign-design.md): all three phases built and liked by the owner. PARKED, the owner will come back to boss fights later. Solo only, Calicut moments not built.
-- [x] Multiplayer: explore together merged in from open-world-mp and shared time shards added (2026-12-14). Emotes added (keys 5 to 0). Tested 2026-12-14 with four players on slowed-down browsers against a pretend server. The host now passes to the next player when they quit. Quest progress is shared (the host's). Still to do: owner tries it on the real server, Teamwork missions: chapter 17 Factory Line built (walk and carry, src/chapters/ch17/line.js), tested with a robot solo and with four players, owner to play it. Other chapters get their own kind, agree the design first
+- [ ] Boss fights: redo so they are not Undertale style, unique mechanics, several phases per boss (agree on a design first). Owner's ideas for 16 to 30 are in docs/boss-fights.md
+- [ ] Chapter 16 action boss (src/chapters/ch16/admiral.js, design in docs/spice-sovereign-design.md): all three phases built and liked by the owner. PARKED, the owner will come back to boss fights later. Solo only, Calicut moments not built.
+- [ ] Multiplayer: explore together merged in from open-world-mp and shared time shards added (2026-12-14). Emotes added (keys 5 to 0). Tested 2026-12-14 with four players on slowed-down browsers against a pretend server. The host now passes to the next player when they quit. Quest progress is shared (the host's). Still to do: owner tries it on the real server, Teamwork missions: chapter 17 Factory Line built (walk and carry, src/chapters/ch17/line.js), tested with a robot solo and with four players, owner to play it. Other chapters get their own kind, agree the design first
 
 ## Bugs and looks (2026-12-14)
-- [x] Improve worldbuilding in the weak exploration worlds, mainly the earlier chapters (D, 2026-12-17)
+- [ ] Improve worldbuilding in the weak exploration worlds, mainly the earlier chapters (D, 2026-12-17)
   - [ ] Lights are too bright and shine weirdly: the fire glow washes out people and floor (D's screenshot)
 - [x] Mongol horse ride (chapter 3): redrawn lean, with views for all directions (src/chapters/ch3/horse.js). Owner to look
 - [x] Overlapping text: goal arrow over control hints, long goals, banners, journal, long chapter names (2026-12-14). Not all seen on screen
-- [x] Journal lists only 7 quests, some chapters have many more
+- [ ] Journal lists only 7 quests, some chapters have many more
 - [x] Red hit messages: shorter, held long enough to read, all chapters (core/ui.js floatText, 2026-12-14). Owner to look
 
 ## Knowledge Arena (under Rift Island)
 - [x] Questions and answer checker, rules for both games, Deep Archive playable on one computer (src/arena/, data/arena/, tools/test_rules.mjs). Owner to play
-- [x] Step 4: Deep Archive over multiplayer. Needs new database rules, ask first
-- [x] Step 5 Pass the Artifact screens, step 6 underground hall art and sound, step 7 Chromebooks and real server
+- [ ] Step 4: Deep Archive over multiplayer. Needs new database rules, ask first
+- [ ] Step 5 Pass the Artifact screens, step 6 underground hall art and sound, step 7 Chromebooks and real server
 
 ## From the chapter 16 playtest (2026-12-14)
 - [x] Test mode (temporary): TEST button on screen (local copy only). Gold outline on the right answer, any pick counts, SKIP on minigames, WIN in solo boss fights. Sailing (ch2) and the ch4 field battle have no skip. Remove before release (core/testmode.js)
@@ -95,21 +95,21 @@ Branch in brackets. Tick only when fixed and seen in a picture.
 - [x] Minigame text looks squished sideways. Fixed 2026-12-14, commit 9eb9fd2 (core/pixel.js and card sizes). Not checked on a Chromebook
 - [x] Minigame boxes cover parts of the text. Check every minigame for overlap. Fixed in many minigames, commit 9eb9fd2. Most were only checked on their opening screen
 - [x] One-trip carrying done in all chapters (one pickup, one hand-in, no slowdown). Browser tested on the chapter 16 crates only
-- [x] Still a walk to each object: ch1 baskets, ch5 berries and arrows, ch6 tiles, ch7 books and birds, ch10 ore, ch11 primers and lost things, ch12 gold
-- [x] Ch4 and ch6 to 10 builders are out of step with their JSON, do not rerun them before fixing that
+- [ ] Still a walk to each object: ch1 baskets, ch5 berries and arrows, ch6 tiles, ch7 books and birds, ch10 ore, ch11 primers and lost things, ch12 gold
+- [ ] Ch4 and ch6 to 10 builders are out of step with their JSON, do not rerun them before fixing that
 
 ## Cutscenes
-- [x] Animated painted cutscenes for EVERY chapter, nothing plain (owner 2026-12-15). Guide: docs/cutscene-guide.md. Done: ch16 to 22, ch2 `city` (model shot, people in ch2city.js). Wave 1 running: ch1+ch2 redo (no figure()), ch3+ch4 new. Next waves: ch5 to 15, feudal-japan, then 23 to 30 as they are made
-- [x] PAUSED by owner 2026-12-15, keep drawn cutscenes: AI video cutscenes (idea 2026-12-15): generate clips (HappyWan or Pavo), then `python tools/pixelclip.py tools/clips/<clip>.mp4 <name>` makes a pixel sheet in assets/clips/<name> (tested on a fake clip only). Play check: tools/clip.html?name=<name>. Still to do: a game scene that plays a clip, and a real clip from the owner (mill picture + prompt sent 2026-12-15)
-- [x] Cutscenes redone as our own pixel animation for chapters 16 to 22 (src/cutscenes/, kit in src/core/anime.js, check with tools/cine.html). Owner liked them. 16 and 19 to 22 play through inside the game with no errors (2026-12-14). Still to check: chapters outside 16 to 22
+- [ ] Animated painted cutscenes for EVERY chapter, nothing plain (owner 2026-12-15). Guide: docs/cutscene-guide.md. Done: ch16 to 22, ch2 `city` (model shot, people in ch2city.js). Wave 1 running: ch1+ch2 redo (no figure()), ch3+ch4 new. Next waves: ch5 to 15, feudal-japan, then 23 to 30 as they are made
+- [ ] PAUSED by owner 2026-12-15, keep drawn cutscenes: AI video cutscenes (idea 2026-12-15): generate clips (HappyWan or Pavo), then `python tools/pixelclip.py tools/clips/<clip>.mp4 <name>` makes a pixel sheet in assets/clips/<name> (tested on a fake clip only). Play check: tools/clip.html?name=<name>. Still to do: a game scene that plays a clip, and a real clip from the owner (mill picture + prompt sent 2026-12-15)
+- [ ] Cutscenes redone as our own pixel animation for chapters 16 to 22 (src/cutscenes/, kit in src/core/anime.js, check with tools/cine.html). Owner liked them. 16 and 19 to 22 play through inside the game with no errors (2026-12-14). Still to check: chapters outside 16 to 22
 
 ## Questions to answer
 - [x] PixelLab people: 15 made and in the game 2026-12-14 (assets/people/npcs.png). More: unzip a PixelLab download and run `python tools/import_npcs.py <that folder>`. Trial used up, account page says 5 slower generations a day after that (2 per character)
-- [x] After all 30 chapters: how many characters are in the game, and how many PixelLab credits to make a sprite for each
+- [ ] After all 30 chapters: how many characters are in the game, and how many PixelLab credits to make a sprite for each
 
 ## Chores
-- [x] Download all ElevenMusic tracks, 5 per day (version A). Saved so far: Ch1, Ch2, Ch5 cutscenes, Ch2 Sailing, plus Bazaar Stroll, Bazaar Breeze, Sands of Home, Boss Blitzfire, Ch1 Shelter and Cave, Village and City, Boss, Ch2 Port Towns, Ch2 Boss (all in the game). Next: Ch3 Cutscene, Steppe and Silk Road, Khwarazm City, Rus in Winter, Boss
-- [x] Chapters 16 to 24 tracks made 2026-12-14 (27 tracks, 3 each). Download them (5 per day) and wire into src/core/soundtrack.js. Chapters 25 to 30 still need generating (daily limit reached)
+- [ ] Download all ElevenMusic tracks, 5 per day (version A). Saved so far: Ch1, Ch2, Ch5 cutscenes, Ch2 Sailing, plus Bazaar Stroll, Bazaar Breeze, Sands of Home, Boss Blitzfire, Ch1 Shelter and Cave, Village and City, Boss, Ch2 Port Towns, Ch2 Boss (all in the game). Next: Ch3 Cutscene, Steppe and Silk Road, Khwarazm City, Rus in Winter, Boss
+- [ ] Chapters 16 to 24 tracks made 2026-12-14 (27 tracks, 3 each). Download them (5 per day) and wire into src/core/soundtrack.js. Chapters 25 to 30 still need generating (daily limit reached)
   - 2026-12-16: downloaded and in the game (branch `music`): TR Ch16 Cutscene A, Ch16 Ports A, Ch16 Boss A, Ch17 Cutscene A, Ch17 Cities B. Next, in chapter order: TR Ch17 Boss, then Ch18. D picks A or B before each download. Ch30 World Cities and Ch30 Boss were generated (not downloaded). Ch25 to 29 still need generating
-- [x] Restore the Chrome saves on localhost:8080 from the `__backup` key
-- [x] Decide whether to keep tools/explore.js, harness.html, shot.html
+- [ ] Restore the Chrome saves on localhost:8080 from the `__backup` key
+- [ ] Decide whether to keep tools/explore.js, harness.html, shot.html
