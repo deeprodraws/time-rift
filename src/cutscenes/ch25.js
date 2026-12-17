@@ -7,6 +7,7 @@ import { rect, poly, oval, blob, curve, stroke, onto, rnd, wash } from '../core/
 import { cloud, plume, mist } from './smoke.js';
 import { W, H, ease, zoomTo, riftTear, heroParty } from './kit.js';
 import { glints } from './ch21.js';
+import { orbit } from './ch25orbit.js';
 
 // ---------------------------------------------------------------- shared pieces
 
@@ -27,153 +28,11 @@ function palm(c, x, y, top, lean, dark = '#1c2c2c', lit = '#3c5c4c') {
   for (const [dx, dy] of [[-4, 5], [3, 7], [0, 2]]) oval(c, '#5c4428', X + dx, top + dy, 3, 4);
 }
 
-// The communications satellite: a drum with two wings of solar cells and a dish.
-function satellite(A) {
-  return A.bake('c25_sat', 92, 40, c => {
-    for (const x of [2, 60]) {
-      rect(c, '#24305c', x, 12, 30, 16);
-      for (let i = 0; i < 5; i++) for (let j = 0; j < 2; j++) rect(c, j ? '#3c5490' : '#5c7cc0', x + 1 + i * 6, 13 + j * 8, 5, 7);
-      rect(c, '#9cb4e8', x + 1, 13, 28, 1);
-    }
-    rect(c, '#8c8c9c', 32, 19, 28, 2);
-    rect(c, '#c8b48c', 38, 8, 16, 24); rect(c, '#f0e0b4', 38, 8, 5, 24); rect(c, '#8c7458', 50, 8, 4, 24);
-    for (let y = 11; y < 30; y += 5) rect(c, '#a8946c', 38, y, 16, 1);
-    oval(c, '#e8e8f0', 46, 5, 7, 3); oval(c, '#a8a8b8', 46, 6, 5, 2); rect(c, '#8c8c9c', 45, 6, 2, 3);
-  }, { outline: true });
-}
-
 // A small standing figure seen from a distance, for crowds and rooftops.
 function figure(c, x, y, s, coat, skin = '#b07850', hair = '#1c1418') {
   poly(c, coat, [[x - 6 * s, y], [x - 5 * s, y - 18 * s], [x, y - 21 * s], [x + 5 * s, y - 18 * s], [x + 6 * s, y]]);
   oval(c, skin, x, y - 25 * s, 4 * s, 4.5 * s);
   oval(c, hair, x, y - 28 * s, 4.2 * s, 2.4 * s);
-}
-
-// ---------------------------------------------------------------- the planet, with real coastlines
-
-// Rough coastlines as [longitude, latitude] pairs. The globe is drawn by asking, for every
-// screen pixel, which longitude and latitude it shows, so the continents have the right shapes
-// and every city lands where it really is.
-const LAND = {
-  eurasia: [[-5.5, 36], [-9, 37], [-9.5, 39], [-9, 43], [-2, 43.5], [-1.5, 46], [-4.5, 48.5], [-1.5, 49.5], [2, 51], [5, 53], [8.5, 54], [8.5, 57], [10.5, 57.5], [12, 54.5], [14, 54], [19, 54.7], [21, 56], [23.5, 59.3], [29, 60], [22, 60.5], [21, 63], [25, 65], [21, 65.5], [17.5, 62], [19, 60], [17, 57], [12.5, 56], [11, 59], [8, 58], [5, 58.5], [5, 62], [10, 64], [14, 67.5], [20, 70], [26, 71], [32, 70], [40, 67.5], [60, 68], [70, 73], [80, 73], [100, 77], [113, 74], [130, 71], [140, 72], [150, 62], [142, 53], [140, 48], [132, 43], [129, 35], [126, 38], [121, 40], [122, 31], [121, 25], [110, 21], [108, 16], [109, 12], [105, 9], [100, 13], [100, 7], [104, 1.5], [101, 3], [98, 8], [98, 16], [94, 17], [92, 22], [88, 22], [86, 20], [80, 15], [80, 10], [77.5, 8], [76, 10], [73, 16], [72.8, 21], [70, 21], [67, 25], [61, 25], [57, 26], [56.5, 27], [52, 28], [50, 30], [48, 30], [48.5, 28], [50, 26], [51, 24.5], [54, 24], [56, 26], [56.5, 24], [59.5, 22.5], [57, 19], [52, 16], [48, 14], [43.5, 12.8], [42.8, 16], [39, 21.5], [35, 28], [34, 27.8], [34.5, 31.5], [35, 33.5], [36, 36], [34, 36.5], [30, 36.5], [27, 37], [26.5, 40], [29, 41], [28, 41.2], [23, 40], [22, 37], [21, 38.5], [19.5, 41], [18, 43], [13.5, 45.5], [12.5, 44], [18.5, 40], [16, 38], [15.5, 40], [12, 42], [10, 44], [8, 44], [6, 43], [3, 43], [0, 39], [-0.5, 38], [-2, 36.8]],
-  africa: [[-5.9, 35.8], [10, 37], [11, 33], [20, 31.5], [25, 31.5], [32, 31.3], [34, 28], [33, 27], [35, 24], [37, 20], [39, 15.5], [43, 12], [51, 11.8], [46, 6], [41, -2], [39, -6], [40, -15], [35, -24], [33, -28], [28, -33], [20, -35], [18, -32], [14, -23], [12, -15], [13, -6], [9, 3], [5, 6], [-4, 5], [-8, 4.5], [-13, 8], [-17, 14.7], [-16.5, 20], [-13, 27], [-10, 30], [-9.5, 32]],
-  britain: [[-5.5, 50], [1.5, 51], [1.8, 53], [-0.5, 54.5], [-2, 57.5], [-4, 58.5], [-6, 56.5], [-5, 54.5], [-3, 53.5], [-4.5, 52]],
-  ireland: [[-10, 52], [-6, 52], [-6, 54.5], [-8.5, 54.5]],
-  greenland: [[-43, 60], [-50, 63], [-54, 68], [-58, 75], [-68, 78], [-60, 82], [-30, 83.5], [-18, 80], [-20, 72], [-22, 70], [-30, 68], [-40, 65]],
-  arabia_gulf: [[48, 30], [51, 27], [53, 25.5], [56, 26.6], [56, 25], [52, 24], [50, 26]],
-};
-const WATER = {
-  black: [[28, 41.5], [28, 44], [30, 46], [33, 46], [35, 45], [38, 47], [40, 43], [41.5, 41.5], [37, 41], [32, 42], [29, 41.2]],
-  caspian: [[47, 45], [50, 46.5], [53, 45], [54, 41], [53, 37], [50, 37], [49, 40], [47, 43]],
-};
-const inPoly = (pts, lo, la) => {
-  let in_ = false;
-  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
-    const [xi, yi] = pts[i], [xj, yj] = pts[j];
-    if ((yi > la) !== (yj > la) && lo < (xj - xi) * (la - yi) / (yj - yi) + xi) in_ = !in_;
-  }
-  return in_;
-};
-const RAD = Math.PI / 180, GLOBE = { cx: 250, cy: 412, R: 330, k: 0.86, lat0: -40 * RAD, lon0: 46 * RAD };
-// Where a place on Earth shows on the screen (or null if it is round the back).
-function onGlobe(lon, lat) {
-  const { cx, cy, R, k, lat0, lon0 } = GLOBE, p = lat * RAD, dl = lon * RAD - lon0;
-  if (Math.sin(lat0) * Math.sin(p) + Math.cos(lat0) * Math.cos(p) * Math.cos(dl) <= 0) return null;
-  return [cx + R * Math.cos(p) * Math.sin(dl), cy - R * k * (Math.cos(lat0) * Math.sin(p) - Math.sin(lat0) * Math.cos(p) * Math.cos(dl))];
-}
-// The land colour at a longitude and latitude, or null for sea.
-function landAt(lo, la) {
-  if (WATER.black && (inPoly(WATER.black, lo, la) || inPoly(WATER.caspian, lo, la))) return null;
-  if (inPoly(LAND.arabia_gulf, lo, la)) return null;
-  const isLand = inPoly(LAND.eurasia, lo, la) || inPoly(LAND.africa, lo, la) || inPoly(LAND.britain, lo, la) || inPoly(LAND.ireland, lo, la) || inPoly(LAND.greenland, lo, la);
-  if (!isLand) return null;
-  if (la > 78 || (lo < -20 && la > 60)) return '#e8f0f8';                                         // ice
-  if (la > 64) return '#aab8a4';                                                                 // tundra
-  if (lo > 70 && lo < 96 && la > 27 && la < 37) return '#d8d4cc';                                // the Himalaya and Tibet
-  if (lo > 30 && lo < 33.5 && la > 22 && la < 31.2) return '#4c8444';                            // the Nile
-  if (la > 13 && la < 31 && lo > -16 && lo < 37) return ((lo * 3 + la * 5) | 0) % 7 === 0 ? '#c8a060' : '#d8b878';          // the Sahara
-  if (lo > 36 && lo < 60 && la > 15 && la < 31) return '#d4b070';                                // Arabia
-  if (lo > 55 && lo < 72 && la > 25 && la < 40) return '#b8a070';                                // Iran and Afghanistan
-  if (lo > 88 && lo < 118 && la > 37 && la < 48) return '#c4aa78';                               // the Gobi
-  if (la > 50) return '#3c6a40';                                                                 // northern forest
-  if (la < 12 && lo > -12 && lo < 40) return '#2c6c34';                                          // tropical Africa
-  if (lo > 68 && lo < 90 && la < 25) return '#5c8c3c';                                           // India
-  return '#4c7c44';
-}
-
-// ---------------------------------------------------------------- shot 1: orbit
-
-function orbit(A) {
-  A.image(A.bake('c25_orbit_bg', W, H, c => {
-    wash(c, ['#02040e', '#060c26', '#0c1640'], 0, H);
-    STARS(c, 5, 260);
-    // a far glow where the sun is coming round
-    for (let i = 7; i > 0; i--) oval(c, ['#0c1640', '#14205a', '#1c2c70', '#2c4088', '#4c64a8', '#8ca4dc', '#dce8ff'][7 - i], 18, 168, 30 + i * 18, 18 + i * 9);
-  }));
-  // the planet, painted on its own layer so its shading stays inside it
-  A.image(A.bake('c25_orbit_earth', W, H, c => {
-    const { cx: CX, cy: CY, R } = GLOBE;
-    oval(c, '#5c8cdc', CX, CY, R + 6, R * 0.86 + 6);
-    oval(c, '#1c4c94', CX, CY, R, R * 0.86);
-    onto(c, () => {
-      const r = rnd(12);
-      for (let i = 0; i < 140; i++) rect(c, r() > 0.5 ? '#2c5ca4' : '#163c7c', r() * W, 130 + r() * 140, 6 + r() * 30, 1);
-      // the continents, drawn pixel by pixel from real longitudes and latitudes
-      const { cx, cy, R, k, lat0, lon0 } = GLOBE;
-      for (let py = 110; py < 272; py += 2) for (let px = 0; px < W; px += 2) {
-        const dx = (px + 1 - cx) / R, dy = (cy - py - 1) / (R * k), rho = Math.hypot(dx, dy);
-        if (rho >= 0.995) continue;
-        const cc = Math.asin(rho), sc = Math.sin(cc);
-        const la = Math.asin(Math.cos(cc) * Math.sin(lat0) + (rho ? dy * sc * Math.cos(lat0) / rho : 0)) / RAD;
-        const lo = (lon0 + Math.atan2(dx * sc, rho * Math.cos(lat0) * Math.cos(cc) - dy * Math.sin(lat0) * sc)) / RAD;
-        const col = landAt(((lo + 540) % 360) - 180, la);
-        if (col) rect(c, col, px, py, 2, 2);
-      }
-      // cloud bands
-      for (const [x, y, w] of [[60, 180, 70], [210, 192, 110], [330, 172, 60], [120, 232, 90], [380, 222, 70]]) {
-        stroke(c, '#dce8f4', curve([[x, y], [x + w * 0.4, y - 4], [x + w, y + 2]]), 4, 1);
-        stroke(c, '#ffffff', curve([[x + 6, y - 1], [x + w * 0.5, y - 5], [x + w - 10, y + 1]]), 2, 1);
-      }
-      // the night side on the right
-      for (let i = 0; i < 10; i++) { const x0 = 300 + i * 18; c.globalAlpha = 0.1 + i * 0.06; rect(c, '#040820', x0, 130, W - x0, 140); }
-      c.globalAlpha = 1;
-      // a thin lit rim along the day side
-      stroke(c, '#a8d0ff', curve([[-10, 196], [80, 162], [170, 146], [250, 140]]), 2, 1);
-    });
-  }));
-  const sat = A.image(satellite(A), 300, 40);
-  // jet routes, cables and the satellite's beams light up one after another
-  // real cities, placed by longitude and latitude so each one sits on land
-  const cities = [[12.5, 41.9], [29, 41], [31.2, 30], [46.7, 24.7], [51.4, 35.7], [55.3, 25.2], [67, 24.9], [72.9, 19], [77.2, 28.6]]
-    .map(([lo, la]) => onGlobe(lo, la)).map(([x, y]) => [Math.round(x), Math.round(y)]);
-  // Rome, Istanbul, Cairo, Riyadh, Tehran, Dubai, Karachi, Mumbai, Delhi
-  const routes = [[0, 1], [1, 2], [2, 3], [3, 5], [1, 4], [4, 6], [5, 7], [6, 8], [7, 8], [2, 5]];
-  let now = 0;
-  A.live((c, f) => {
-    cities.forEach(([x, y], i) => { const on = now > 600 + i * 260; if (!on) return; oval(c, '#ffd070', x, y, 3, 2); rect(c, '#fff8d8', x - 1, y - 1, 2, 2); if ((f + i) % 6 < 3) oval(c, '#ffe8a0', x, y, 5, 3); });
-    routes.forEach(([a, b], i) => {
-      const k = Math.max(0, Math.min(1, (now - 1200 - i * 420) / 900));
-      if (!k) return;
-      const [ax, ay] = cities[a], [bx, by] = cities[b], mx = (ax + bx) / 2, my = Math.min(ay, by) - 26 - Math.abs(bx - ax) * 0.12;
-      const pts = curve([[ax, ay], [mx, my], [bx, by]], false, 12), n = Math.max(2, Math.ceil(pts.length * k));
-      for (let j = 1; j < n; j++) if ((j + f) % 3) stroke(c, i % 2 ? '#8cf0ff' : '#ffd890', [pts[j - 1], pts[j]], 1);
-      if (k < 1) { const [hx, hy] = pts[n - 1]; rect(c, '#ffffff', hx - 1, hy - 1, 3, 3); }
-    });
-    // beams from the satellite down to the cities it is passing
-    const sx = sat.x + 46, sy = sat.y + 32;
-    if (now > 2600) for (const i of [5, 6, 7]) {
-      const [x, y] = cities[i];
-      for (let k = 0; k < 1; k += 0.05) if (Math.floor(k * 20 + f) % 4 === 0) rect(c, '#bcf4ff', sx + (x - sx) * k, sy + (y - sy) * k, 2, 2);
-    }
-    if (f % 8 < 2) rect(c, '#ff6c5c', sat.x + 45, sat.y - 2, 2, 2);
-  });
-  return {
-    tick(t) {
-      now = t;
-      sat.setPosition(330 - t * 0.012, 34 + Math.sin(t / 1400) * 3);
-      zoomTo(A, 1 + 0.1 * ease(t / 8000), 250, 190);
-    }
-  };
 }
 
 // ---------------------------------------------------------------- shot 2: Kerala
