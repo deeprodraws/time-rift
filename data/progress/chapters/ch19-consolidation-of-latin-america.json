@@ -1,0 +1,146 @@
+{
+ "chapter": "ch19-consolidation-of-latin-america",
+ "number": 19,
+ "collection": "Keeper of the New Republics",
+ "codex": [
+  {
+   "id": "c19-creoles",
+   "name": "Creoles",
+   "type": "concept",
+   "text": "Creoles were American-born whites. By the late eighteenth century their elites grew more self-aware and began to question Spain's policies.",
+   "why": "Their doubts fed the independence movements.",
+   "hint": "Whites born in the colonies",
+   "src": "p-559",
+   "find": [
+    {
+     "term": "Creoles"
+    },
+    {
+     "boss": true
+    }
+   ]
+  },
+  {
+   "id": "c19-miguel-de-hidalgo",
+   "name": "Miguel de Hidalgo",
+   "type": "person",
+   "year": "1810",
+   "text": "Father Miguel de Hidalgo was a Mexican priest who began an independence movement among Indians and mestizos in 1810. After early victories he was captured and executed.",
+   "why": "His revolt drew the poor into the fight for independence.",
+   "hint": "A priest who raised a revolt",
+   "src": "p-560",
+   "find": [
+    {
+     "term": "Father Miguel de Hidalgo"
+    },
+    {
+     "boss": true
+    }
+   ]
+  },
+  {
+   "id": "c19-agustin-de-iturbide",
+   "name": "Agustin de Iturbide",
+   "type": "person",
+   "year": "1821",
+   "text": "Agustin de Iturbide was a conservative Creole officer who joined forces with the rebels. Their combined army entered Mexico City in 1821, and he later became emperor.",
+   "why": "Mexico's independence was shaped by cautious elites.",
+   "hint": "An officer who changed sides",
+   "src": "p-560",
+   "find": [
+    {
+     "term": "Agustin de Iturbide"
+    }
+   ]
+  },
+  {
+   "id": "c19-simon-bolivar",
+   "name": "Simon Bolivar",
+   "type": "person",
+   "text": "Simon Bolivar was a Creole leader of independence in northern South America. With other rebel armies he helped to liberate Peru.",
+   "why": "He is the great figure of South American independence.",
+   "hint": "The liberator of the north",
+   "src": "p-562",
+   "find": [
+    {
+     "term": "Simon Bolivar"
+    }
+   ]
+  },
+  {
+   "id": "c19-gran-colombia",
+   "name": "Gran Colombia",
+   "type": "place",
+   "year": "1830",
+   "text": "Gran Colombia was a large state created by Bolivar from the old viceroyalty of New Granada. It broke apart in 1830.",
+   "why": "It shows how hard it was to keep the new nations united.",
+   "hint": "Bolivar's large united state",
+   "src": "p-565",
+   "find": [
+    {
+     "term": "Gran Colombia"
+    }
+   ]
+  },
+  {
+   "id": "c19-pedro-i",
+   "name": "Pedro I",
+   "type": "person",
+   "year": "1822",
+   "text": "Dom Pedro I, the young monarch of Brazil, declared independence in 1822 and issued a liberal constitution in 1824.",
+   "why": "Brazil broke from Portugal and kept a monarchy.",
+   "hint": "Brazil's first emperor",
+   "src": "p-574",
+   "find": [
+    {
+     "term": "Pedro I"
+    }
+   ]
+  },
+  {
+   "id": "c19-caudillos",
+   "name": "Caudillos",
+   "type": "concept",
+   "text": "Caudillos were independent leaders who ruled local areas by force. They rose as large armies became loyal to their own commanders.",
+   "why": "They made stable national government difficult.",
+   "hint": "Strongmen with private loyalty",
+   "src": "p-565",
+   "find": [
+    {
+     "term": "Caudillos"
+    }
+   ]
+  },
+  {
+   "id": "c19-santa-anna",
+   "name": "Santa Anna",
+   "type": "person",
+   "year": "1835",
+   "text": "General Antonio Lopez de Santa Anna seized power in Mexico as a caudillo in 1835. He was defeated by the Texans in 1836.",
+   "why": "He is a leading example of rule by personality.",
+   "hint": "Mexico's caudillo general",
+   "src": "p-566",
+   "find": [
+    {
+     "term": "Santa Anna"
+    }
+   ]
+  },
+  {
+   "id": "c19-monroe-doctrine",
+   "name": "Monroe Doctrine",
+   "type": "event",
+   "year": "1823",
+   "text": "The Monroe Doctrine of 1823 said that any European attempt to colonize in the Americas would be seen as an unfriendly act by the United States.",
+   "why": "It warned Europe away from the new nations.",
+   "hint": "A warning from the United States",
+   "src": "p-567",
+   "find": [
+    {
+     "term": "Monroe Doctrine"
+    }
+   ]
+  }
+ ],
+ "secrets": []
+}

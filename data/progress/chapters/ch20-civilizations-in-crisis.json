@@ -1,0 +1,133 @@
+{
+ "chapter": "ch20-civilizations-in-crisis",
+ "number": 20,
+ "collection": "Keeper of the Reformers",
+ "codex": [
+  {
+   "id": "c20-ayan",
+   "name": "Ayan",
+   "type": "concept",
+   "text": "The ayan were local landowning families. Officials worked with them to cheat the sultan of taxes and to squeeze the peasants.",
+   "why": "Their power drained the Ottoman state.",
+   "hint": "Landowners who kept the tax money",
+   "src": "p-592",
+   "find": [
+    {
+     "term": "Ayan"
+    },
+    {
+     "boss": true
+    }
+   ]
+  },
+  {
+   "id": "c20-mahmud-ii",
+   "name": "Mahmud II",
+   "type": "person",
+   "year": "1826",
+   "text": "Sultan Mahmud II built a small professional army with European advisers. In 1826 he had the Janissaries provoked into mutiny, then began wide reforms on Western models.",
+   "why": "He broke the old military corps that blocked change.",
+   "hint": "The sultan who ended the Janissaries",
+   "src": "p-593",
+   "find": [
+    {
+     "term": "Mahmud II"
+    },
+    {
+     "boss": true
+    }
+   ]
+  },
+  {
+   "id": "c20-tanzimat-reforms",
+   "name": "Tanzimat reforms",
+   "type": "event",
+   "year": "1839 to 1876",
+   "text": "The Tanzimat was a series of Ottoman reforms. It set up a Western style university, a state postal system, railways and new laws, leading to a constitution in 1876.",
+   "why": "It was a broad effort to save the empire by change.",
+   "hint": "Decades of Ottoman reform",
+   "src": "p-593",
+   "find": [
+    {
+     "term": "Tanzimat reforms"
+    }
+   ]
+  },
+  {
+   "id": "c20-abdul-hamid",
+   "name": "Abdul Hamid",
+   "type": "person",
+   "year": "1878 to 1908",
+   "text": "Sultan Abdul Hamid tried to return to absolute rule. He cancelled the constitution and limited civil liberties.",
+   "why": "He shows the pull back from reform.",
+   "hint": "The sultan who scrapped the constitution",
+   "src": "p-594",
+   "find": [
+    {
+     "term": "Abdul Hamid"
+    }
+   ]
+  },
+  {
+   "id": "c20-young-turks",
+   "name": "Young Turks",
+   "type": "concept",
+   "year": "1908",
+   "text": "The Young Turks were members of a reform society who stayed loyal to the empire but wanted the 1876 constitution back and deeper reforms.",
+   "why": "They brought constitutional government back.",
+   "hint": "Reformers who wanted 1876 again",
+   "src": "p-594",
+   "find": [
+    {
+     "term": "Young Turks"
+    }
+   ]
+  },
+  {
+   "id": "c20-muhammad-ali",
+   "name": "Muhammad Ali",
+   "type": "person",
+   "year": "1811",
+   "text": "Muhammad Ali won the struggle for power in Egypt after the Mamluks fell. By 1811 he controlled all Egypt and built an army on Western lines.",
+   "why": "He made Egypt a leader in reform.",
+   "hint": "The ruler who remade Egypt's army",
+   "src": "p-598",
+   "find": [
+    {
+     "term": "Muhammad Ali"
+    }
+   ]
+  },
+  {
+   "id": "c20-khedives",
+   "name": "Khedives",
+   "type": "concept",
+   "year": "1867",
+   "text": "The khedives were the line of rulers descended from Muhammad Ali. They held this title after 1867.",
+   "why": "Their debts later opened Egypt to foreign control.",
+   "hint": "The title of Egypt's later rulers",
+   "src": "p-599",
+   "find": [
+    {
+     "term": "Khedives"
+    }
+   ]
+  },
+  {
+   "id": "c20-suez-canal",
+   "name": "Suez Canal",
+   "type": "place",
+   "year": "1869",
+   "text": "The Suez Canal, opened in 1869, joined the Mediterranean and Red seas. European investors financed it.",
+   "why": "Debt and the canal led Britain into Egyptian politics.",
+   "hint": "A waterway across an isthmus",
+   "src": "p-599",
+   "find": [
+    {
+     "term": "Suez Canal"
+    }
+   ]
+  }
+ ],
+ "secrets": []
+}

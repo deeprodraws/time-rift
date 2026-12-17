@@ -1,0 +1,145 @@
+{
+ "chapter": "ch29-east-asia-pacific-rim",
+ "number": 29,
+ "collection": "Keeper of the Pacific Rim",
+ "codex": [
+  {
+   "id": "c29-douglas-macarthur",
+   "name": "Douglas MacArthur",
+   "type": "person",
+   "text": "General Douglas MacArthur headed the American occupation of Japan, which quickly took apart the wartime political system.",
+   "why": "The occupation reshaped Japan.",
+   "hint": "The general who ran occupied Japan",
+   "src": "p-890",
+   "find": [
+    {
+     "term": "Douglas MacArthur"
+    },
+    {
+     "boss": true
+    }
+   ]
+  },
+  {
+   "id": "c29-liberal-democratic-party",
+   "name": "Liberal Democratic Party",
+   "type": "concept",
+   "year": "1955",
+   "text": "The Liberal Democratic Party ran Japan's government from 1955 into the 1990s and led much of its economic rebuilding.",
+   "why": "Long one party rule gave steady direction.",
+   "hint": "Japan's long ruling party",
+   "src": "p-891",
+   "find": [
+    {
+     "term": "Liberal Democratic Party"
+    },
+    {
+     "boss": true
+    }
+   ]
+  },
+  {
+   "id": "c29-korean-war",
+   "name": "Korean War",
+   "type": "event",
+   "year": "1950 to 1953",
+   "text": "North Korea attacked South Korea in 1950. United Nations forces, largely American, defended the South.",
+   "why": "It left Korea divided.",
+   "hint": "The war that began in 1950",
+   "src": "p-891",
+   "find": [
+    {
+     "term": "Korean War"
+    }
+   ]
+  },
+  {
+   "id": "c29-kim-il-sung",
+   "name": "Kim Il-sung",
+   "type": "person",
+   "year": "1950",
+   "text": "Kim Il-sung long led communist North Korea and started the Korean War by attacking the South.",
+   "why": "His state stayed communist after the war.",
+   "hint": "North Korea's ruler",
+   "src": "p-891",
+   "find": [
+    {
+     "term": "Kim Il-sung"
+    }
+   ]
+  },
+  {
+   "id": "c29-park-chung-hee",
+   "name": "Park Chung-hee",
+   "type": "person",
+   "year": "1961",
+   "text": "General Park Chung-hee seized power in South Korea in 1961, a year after students forced Syngman Rhee out.",
+   "why": "Military rule went along with fast industry.",
+   "hint": "A general who seized Seoul",
+   "src": "p-897",
+   "find": [
+    {
+     "term": "Park Chung-hee"
+    }
+   ]
+  },
+  {
+   "id": "c29-chung-ju-yung",
+   "name": "Chung Ju-yung",
+   "type": "person",
+   "text": "Chung Ju-yung walked 150 miles to Seoul at 16 to work as a day laborer and went on to create Hyundai.",
+   "why": "He became a folk hero of Korean industry.",
+   "hint": "The founder of a Korean giant",
+   "src": "p-898",
+   "find": [
+    {
+     "term": "Chung Ju-yung"
+    }
+   ]
+  },
+  {
+   "id": "c29-hyundai",
+   "name": "Hyundai",
+   "type": "concept",
+   "text": "Hyundai grew into a Korean industrial giant. Its workers put in six day weeks and got few vacation days.",
+   "why": "It shows the discipline behind the Pacific Rim boom.",
+   "hint": "A Korean company of ships and cars",
+   "src": "p-898",
+   "find": [
+    {
+     "term": "Hyundai"
+    }
+   ]
+  },
+  {
+   "id": "c29-lee-kuan-yew",
+   "name": "Lee Kuan Yew",
+   "type": "person",
+   "text": "Lee Kuan Yew led Singapore for three decades with a tightly controlled government under the People's Action Party.",
+   "why": "Growth came with limits on dissent.",
+   "hint": "Singapore's long serving leader",
+   "src": "p-899",
+   "find": [
+    {
+     "term": "Lee Kuan Yew"
+    }
+   ]
+  },
+  {
+   "id": "c29-quemoy-and-matsu",
+   "name": "Quemoy and Matsu",
+   "type": "place",
+   "year": "1955 and 1958",
+   "text": "In 1955 and 1958 the communists shelled Quemoy and Matsu, small islands held by the Nationalists, and the United States backed its ally.",
+   "why": "Taiwan stayed a Cold War flash point.",
+   "hint": "Two shelled islands",
+   "src": "p-893",
+   "find": [
+    {
+     "term": "Quemoy and Matsu"
+    }
+   ]
+  }
+ ],
+ "secrets": []
+}

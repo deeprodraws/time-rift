@@ -1,0 +1,132 @@
+{
+ "chapter": "ch25-globalization",
+ "number": 25,
+ "collection": "Keeper of the Global Web",
+ "codex": [
+  {
+   "id": "c25-globalization",
+   "name": "Globalization",
+   "type": "concept",
+   "text": "Globalization is the growth of international contacts and influences. It sped up after the Second World War and into the twenty-first century.",
+   "why": "It now shapes economies and daily culture.",
+   "hint": "The world growing connected",
+   "src": "p-772",
+   "find": [
+    {
+     "term": "Globalization"
+    },
+    {
+     "boss": true
+    }
+   ]
+  },
+  {
+   "id": "c25-united-nations",
+   "name": "United Nations",
+   "type": "concept",
+   "year": "1946",
+   "text": "The United Nations began regular meetings in 1946 and soon set up its headquarters in New York.",
+   "why": "It gave the world a new place to act together.",
+   "hint": "A world body in New York",
+   "src": "p-775",
+   "find": [
+    {
+     "term": "United Nations"
+    },
+    {
+     "boss": true
+    }
+   ]
+  },
+  {
+   "id": "c25-security-council",
+   "name": "Security Council",
+   "type": "concept",
+   "text": "The five permanent members of the Security Council had to agree on major action, which often kept the UN out of great power quarrels.",
+   "why": "It limits what the UN can do.",
+   "hint": "Where five powers can block",
+   "src": "p-775",
+   "find": [
+    {
+     "term": "Security Council"
+    }
+   ]
+  },
+  {
+   "id": "c25-guest-workers",
+   "name": "Guest workers",
+   "type": "concept",
+   "year": "1960s",
+   "text": "By the 1950s and 1960s new migration brought guest workers from Turkey and North Africa to Europe.",
+   "why": "Migration became a mark of a global economy.",
+   "hint": "Workers invited to Europe",
+   "src": "p-777",
+   "find": [
+    {
+     "term": "Guest workers"
+    }
+   ]
+  },
+  {
+   "id": "c25-intelsat",
+   "name": "Intelsat",
+   "type": "concept",
+   "year": "1960s",
+   "text": "By the mid 1960s a system of communications satellites, run by an international body called Intelsat, made phone calls and television far easier to send.",
+   "why": "Satellites tied the continents together.",
+   "hint": "The satellite body",
+   "src": "p-774",
+   "find": [
+    {
+     "term": "Intelsat"
+    }
+   ]
+  },
+  {
+   "id": "c25-world-wide-web",
+   "name": "World Wide Web",
+   "type": "concept",
+   "year": "1990",
+   "text": "By 1990 the World Wide Web added the Internet to global communications, allowing nearly instant messaging.",
+   "why": "Information began to cross the world at once.",
+   "hint": "The web of the Internet",
+   "src": "p-774",
+   "find": [
+    {
+     "term": "World Wide Web"
+    }
+   ]
+  },
+  {
+   "id": "c25-jet-lag",
+   "name": "Jet lag",
+   "type": "concept",
+   "year": "1966",
+   "text": "The term jet lag entered English in 1966, as fast flights carried people across time zones.",
+   "why": "Even the language showed the new speed of travel.",
+   "hint": "Tiredness from fast flights",
+   "src": "p-774",
+   "find": [
+    {
+     "term": "Jet lag"
+    }
+   ]
+  },
+  {
+   "id": "c25-wto",
+   "name": "WTO",
+   "type": "concept",
+   "year": "1999",
+   "text": "The World Trade Organization works to cut tariffs and promote global trade. Its Seattle meeting in 1999 drew large protests.",
+   "why": "Globalization brought both trade and resistance.",
+   "hint": "The trade body met by protests",
+   "src": "p-781",
+   "find": [
+    {
+     "term": "WTO"
+    }
+   ]
+  }
+ ],
+ "secrets": []
+}

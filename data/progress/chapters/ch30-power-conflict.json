@@ -1,0 +1,147 @@
+{
+ "chapter": "ch30-power-conflict",
+ "number": 30,
+ "collection": "Keeper of a Changing World",
+ "codex": [
+  {
+   "id": "c30-mikhail-gorbachev",
+   "name": "Mikhail Gorbachev",
+   "type": "person",
+   "year": "1985",
+   "text": "Mikhail Gorbachev led the Soviet Union from 1985. He pressed to cut waste and arms and to reform the economy.",
+   "why": "His reforms led to changes he could not control.",
+   "hint": "The last reforming Soviet leader",
+   "src": "p-923",
+   "find": [
+    {
+     "term": "Mikhail Gorbachev"
+    },
+    {
+     "boss": true
+    }
+   ]
+  },
+  {
+   "id": "c30-glasnost",
+   "name": "Glasnost",
+   "type": "concept",
+   "text": "Glasnost was Gorbachev's policy of openness, which allowed new criticism.",
+   "why": "Open talk exposed the system's failures.",
+   "hint": "The policy of openness",
+   "src": "p-923",
+   "find": [
+    {
+     "term": "Glasnost"
+    },
+    {
+     "boss": true
+    }
+   ]
+  },
+  {
+   "id": "c30-perestroika",
+   "name": "Perestroika",
+   "type": "concept",
+   "text": "Perestroika was Gorbachev's economic restructuring, with more room for private ownership and less central control.",
+   "why": "It tried to revive a stagnant economy.",
+   "hint": "The policy of restructuring",
+   "src": "p-924",
+   "find": [
+    {
+     "term": "Perestroika"
+    }
+   ]
+  },
+  {
+   "id": "c30-boris-yeltsin",
+   "name": "Boris Yeltsin",
+   "type": "person",
+   "year": "1991",
+   "text": "Russia's Boris Yeltsin stood up to the 1991 coup attempt. By the end of that year the Soviet Union was over.",
+   "why": "Russia emerged as its own state.",
+   "hint": "The Russian who faced down a coup",
+   "src": "p-928",
+   "find": [
+    {
+     "term": "Boris Yeltsin"
+    }
+   ]
+  },
+  {
+   "id": "c30-tiananmen-square",
+   "name": "Tiananmen Square",
+   "type": "event",
+   "year": "1989",
+   "text": "On June 4, 1989, Chinese troops marched on protesters, many of them students, in Beijing's Tiananmen Square.",
+   "why": "China kept tight political control while its economy changed.",
+   "hint": "A square in Beijing",
+   "src": "p-931",
+   "find": [
+    {
+     "term": "Tiananmen Square"
+    }
+   ]
+  },
+  {
+   "id": "c30-arab-spring",
+   "name": "Arab Spring",
+   "type": "event",
+   "year": "2010",
+   "text": "The Arab Spring was a wave of mass protests against repressive governments that began late in 2010.",
+   "why": "It shook several long standing regimes.",
+   "hint": "Protests across Arab lands",
+   "src": "p-933",
+   "find": [
+    {
+     "term": "Arab Spring"
+    }
+   ]
+  },
+  {
+   "id": "c30-first-u-s-iraq-war",
+   "name": "First U.S.-Iraq War",
+   "type": "event",
+   "year": "1991",
+   "text": "In 1991 a coalition of Western and moderate Arab states defeated Iraq, leaving Saddam Hussein in power.",
+   "why": "It showed American power after the Cold War.",
+   "hint": "The war over Kuwait",
+   "src": "p-934",
+   "find": [
+    {
+     "term": "First U.S.-Iraq War"
+    }
+   ]
+  },
+  {
+   "id": "c30-al-qaeda",
+   "name": "Al Qaeda",
+   "type": "concept",
+   "year": "2001",
+   "text": "Al Qaeda was the group behind the September 11 attacks. The Afghan regime that had sheltered it was soon toppled.",
+   "why": "The attacks changed world politics.",
+   "hint": "The group behind September 11",
+   "src": "p-938",
+   "find": [
+    {
+     "term": "Al Qaeda"
+    }
+   ]
+  },
+  {
+   "id": "c30-war-on-terror",
+   "name": "War on Terror",
+   "type": "event",
+   "year": "2001",
+   "text": "After September 11, 2001, the United States made fighting terrorism its focus, in what it called the War on Terror.",
+   "why": "It reshaped policy around the world.",
+   "hint": "America's campaign after 2001",
+   "src": "p-937",
+   "find": [
+    {
+     "term": "War on Terror"
+    }
+   ]
+  }
+ ],
+ "secrets": []
+}

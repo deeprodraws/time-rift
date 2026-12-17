@@ -1,0 +1,147 @@
+{
+ "chapter": "ch24-second-world-war",
+ "number": 24,
+ "collection": "Keeper of the Second Conflict",
+ "codex": [
+  {
+   "id": "c24-manchukuo",
+   "name": "Manchukuo",
+   "type": "place",
+   "year": "1931",
+   "text": "In 1931 the Japanese military seized Manchuria and declared it the independent state of Manchukuo.",
+   "why": "It was an early step on the road to world war.",
+   "hint": "Japan's puppet state",
+   "src": "p-742",
+   "find": [
+    {
+     "term": "Manchukuo"
+    },
+    {
+     "boss": true
+    }
+   ]
+  },
+  {
+   "id": "c24-munich-conference",
+   "name": "Munich conference",
+   "type": "event",
+   "year": "1938",
+   "text": "At Munich in 1938 Britain and France tried to compromise with Hitler over Czechoslovakia. The attempt soon failed.",
+   "why": "Appeasement did not stop the war.",
+   "hint": "A failed bargain with Hitler",
+   "src": "p-746",
+   "find": [
+    {
+     "term": "Munich conference"
+    },
+    {
+     "boss": true
+    }
+   ]
+  },
+  {
+   "id": "c24-blitzkrieg",
+   "name": "Blitzkrieg",
+   "type": "concept",
+   "text": "Blitzkrieg was the fast, hard German offensive that overwhelmed France's outdated defenses.",
+   "why": "It changed how war was fought.",
+   "hint": "Lightning war",
+   "src": "p-749",
+   "find": [
+    {
+     "term": "Blitzkrieg"
+    }
+   ]
+  },
+  {
+   "id": "c24-winston-churchill",
+   "name": "Winston Churchill",
+   "type": "person",
+   "year": "1940",
+   "text": "Winston Churchill, Britain's new prime minister, led the British people through what he called their darkest hour.",
+   "why": "His leadership helped Britain hold out.",
+   "hint": "Britain's wartime leader",
+   "src": "p-749",
+   "find": [
+    {
+     "term": "Winston Churchill"
+    }
+   ]
+  },
+  {
+   "id": "c24-battle-of-britain",
+   "name": "Battle of Britain",
+   "type": "event",
+   "year": "1940",
+   "text": "Britain beat back the German air attack through Churchill's leadership, a strong cabinet and new air tactics using radar.",
+   "why": "It was a key check on Nazi Germany.",
+   "hint": "The war fought in British skies",
+   "src": "p-749",
+   "find": [
+    {
+     "term": "Battle of Britain"
+    }
+   ]
+  },
+  {
+   "id": "c24-stalingrad",
+   "name": "Stalingrad",
+   "type": "place",
+   "year": "1942",
+   "text": "In 1942 German forces drove deep into Russia but failed to capture Stalingrad and other key cities.",
+   "why": "The Soviet stand helped turn the war.",
+   "hint": "The city that would not fall",
+   "src": "p-750",
+   "find": [
+    {
+     "term": "Stalingrad"
+    }
+   ]
+  },
+  {
+   "id": "c24-kursk",
+   "name": "Kursk",
+   "type": "event",
+   "year": "1943",
+   "text": "Kursk was one of the greatest battles in history, with thousands of tanks deployed and destroyed by both sides.",
+   "why": "It showed the huge scale of the Eastern war.",
+   "hint": "A giant battle of tanks",
+   "src": "p-750",
+   "find": [
+    {
+     "term": "Kursk"
+    }
+   ]
+  },
+  {
+   "id": "c24-wannsee-conference",
+   "name": "Wannsee Conference",
+   "type": "event",
+   "year": "1942",
+   "text": "At the Wannsee Conference in 1942 leading Nazis decided on their so called final solution, and the regime turned to systematic genocide.",
+   "why": "It organized the Holocaust.",
+   "hint": "A meeting that planned genocide",
+   "src": "p-751",
+   "find": [
+    {
+     "term": "Wannsee Conference"
+    }
+   ]
+  },
+  {
+   "id": "c24-holocaust",
+   "name": "Holocaust",
+   "type": "event",
+   "text": "The Holocaust was the Nazi genocide of at least 6 million Jews, along with millions of others.",
+   "why": "It stands as a warning of what organized hatred can do.",
+   "hint": "The Nazi genocide",
+   "src": "p-751",
+   "find": [
+    {
+     "term": "Holocaust"
+    }
+   ]
+  }
+ ],
+ "secrets": []
+}

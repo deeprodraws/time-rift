@@ -1,0 +1,144 @@
+{
+ "chapter": "ch28-era-of-independence",
+ "number": 28,
+ "collection": "Keeper of the New Nations",
+ "codex": [
+  {
+   "id": "c28-green-revolution",
+   "name": "Green Revolution",
+   "type": "concept",
+   "text": "The Green Revolution brought improved seeds, fertilizers and irrigation. Farmers in places such as the Punjab invested heavily in it.",
+   "why": "It raised food production.",
+   "hint": "New seeds and more grain",
+   "src": "p-877",
+   "find": [
+    {
+     "term": "Green Revolution"
+    },
+    {
+     "boss": true
+    }
+   ]
+  },
+  {
+   "id": "c28-congress-party",
+   "name": "Congress Party",
+   "type": "concept",
+   "text": "The Congress Party of Jawaharlal Nehru governed India in its first decades of freedom, committed to social reform and economic development.",
+   "why": "It kept civilian rule strong.",
+   "hint": "Nehru's party",
+   "src": "p-877",
+   "find": [
+    {
+     "term": "Congress Party"
+    },
+    {
+     "boss": true
+    }
+   ]
+  },
+  {
+   "id": "c28-indira-gandhi",
+   "name": "Indira Gandhi",
+   "type": "person",
+   "text": "Indira Gandhi rose to lead India as prime minister. Her career ended in downfall.",
+   "why": "A woman could reach the top, though most women faced limits.",
+   "hint": "Nehru's daughter",
+   "src": "p-865",
+   "find": [
+    {
+     "term": "Indira Gandhi"
+    }
+   ]
+  },
+  {
+   "id": "c28-benazir-bhutto",
+   "name": "Benazir Bhutto",
+   "type": "person",
+   "year": "1980s",
+   "text": "Benazir Bhutto was twice prime minister of Pakistan, in the 1980s and 1990s. She first ran for office to avenge her father's execution.",
+   "why": "Women leaders often came from political families.",
+   "hint": "Pakistan's woman prime minister",
+   "src": "p-866",
+   "find": [
+    {
+     "term": "Benazir Bhutto"
+    }
+   ]
+  },
+  {
+   "id": "c28-corazon-aquino",
+   "name": "Corazon Aquino",
+   "type": "person",
+   "year": "1986 to 1992",
+   "text": "Corazon Aquino was the first president of the Philippines after Marcos. Her husband had been assassinated by the old regime.",
+   "why": "She led a return to democracy.",
+   "hint": "The president after Marcos",
+   "src": "p-865",
+   "find": [
+    {
+     "term": "Corazon Aquino"
+    }
+   ]
+  },
+  {
+   "id": "c28-free-officers",
+   "name": "Free Officers",
+   "type": "concept",
+   "year": "1952",
+   "text": "The Free Officers grew from a secret group in the Egyptian army and overthrew King Farouk in 1952.",
+   "why": "Soldiers took the lead in Egypt's revolution.",
+   "hint": "Army rebels of Egypt",
+   "src": "p-874",
+   "find": [
+    {
+     "term": "Free Officers"
+    }
+   ]
+  },
+  {
+   "id": "c28-muslim-brotherhood",
+   "name": "Muslim Brotherhood",
+   "type": "concept",
+   "year": "1928",
+   "text": "The Muslim Brotherhood, founded by Hasan al-Banna, set up clinics and backed unions, land reform and women's education.",
+   "why": "It offered a religious road to change.",
+   "hint": "A movement founded by a schoolteacher",
+   "src": "p-875",
+   "find": [
+    {
+     "term": "Muslim Brotherhood"
+    }
+   ]
+  },
+  {
+   "id": "c28-aswan-dam",
+   "name": "Aswan Dam",
+   "type": "artifact",
+   "text": "The Aswan Dam was the cornerstone of Nasser's drive to develop Egypt, but it proved a great disappointment.",
+   "why": "Big projects did not always solve poverty.",
+   "hint": "Nasser's great dam",
+   "src": "p-876",
+   "find": [
+    {
+     "term": "Aswan Dam"
+    }
+   ]
+  },
+  {
+   "id": "c28-desertification",
+   "name": "Desertification",
+   "type": "concept",
+   "text": "Cutting forests and overgrazing wore out soil and spread deserts, a serious problem by the 1980s.",
+   "why": "Growth could damage the land people live on.",
+   "hint": "Deserts on the move",
+   "src": "p-864",
+   "find": [
+    {
+     "term": "Desertification"
+    }
+   ]
+  }
+ ],
+ "secrets": []
+}
