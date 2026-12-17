@@ -3,7 +3,8 @@
 // Original art, painted in code. See src/core/anime.js for the kit.
 
 import { W, H } from '../config.js';
-import { rect, poly, oval, blob, curve, stroke, onto, rnd, wash, cloud } from '../core/anime.js';
+import { rect, poly, oval, blob, curve, stroke, onto, rnd, wash } from '../core/anime.js';
+import { cloud, landing } from './smoke.js';
 import { hero, HERO_FRAMES, HERO_FOOT } from './heroes.js';
 
 const ease = k => k <= 0 ? 0 : k >= 1 ? 1 : 1 - (1 - k) * (1 - k);
@@ -464,9 +465,7 @@ function rift(A) {
   const heroes = names.map((n, i) => A.image(hero(A, n, facing[i], 0), spots[i] - 8, -130));
   A.live((c, f) => {
     for (let i = 0; i < 4; i++) {
-      const k = (now - (1700 + i * 190)) / 500;
-      if (k <= 0 || k >= 1) continue;
-      for (let j = 0; j < 9; j++) oval(c, '#c89aa8', spots[i] + 40 + (j - 4) * 9 * (0.4 + k), 214 - Math.sin(j) * 8 * k, 6 * (1 - k) + 1, 4 * (1 - k) + 1);
+      landing(c, (now - (1700 + i * 190)) / 700, spots[i] + 40, 217, { cols: ['#4c2c50', '#84587c', '#c89aa8', '#f4d4d0'] });
     }
   });
   let shook = false;

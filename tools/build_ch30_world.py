@@ -201,7 +201,7 @@ def summit():
     for k, (x, y) in zip('abcd', ((5, 14), (5, 20), (39, 14), (39, 20))):
         m.deco('c30_booth_' + k, x, y, half=2, up=2)
     for i, x in enumerate((14, 16, 18, 26, 28, 30)):
-        m.deco('c30_pole', x, 11); m.move('flag', x, 11, i)
+        m.deco('c30_flagpole', x, 11); m.move('flag', x, 11, i)
     m.deco('c30_turbine', 4, 6); m.deco('c30_turbine', 9, 4)
     m.deco('c30_solar', 6, 9, half=1); m.deco('c30_solar', 10, 9, half=1)
     m.deco('c30_dikemodel', 34, 8, half=1); m.deco('c30_screen', 39, 8, half=1, up=1)

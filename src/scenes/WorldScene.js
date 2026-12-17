@@ -956,11 +956,12 @@ export default class WorldScene extends Phaser.Scene {
     }
 
     // Draw order by feet position (the map and the shadows are first in the list and stay there).
+    // A chapter gives zy to what does not stand on its own y: flags, overhead strings, flat things.
     const list = this.layer.list;
     for (let i = 3; i < list.length; i++) {
       const o = list[i];
       let j = i - 1;
-      while (j >= 2 && list[j].y > o.y) { list[j + 1] = list[j]; j--; }
+      while (j >= 2 && (list[j].zy ?? list[j].y) > (o.zy ?? o.y)) { list[j + 1] = list[j]; j--; }
       list[j + 1] = o;
     }
 

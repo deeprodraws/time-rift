@@ -3,26 +3,13 @@
 // war at sea and the new factories, and the night pier in Tokyo.
 // Original art, painted in code. See src/core/anime.js for the kit.
 
-import { rect, poly, oval, blob, curve, stroke, onto, outline, rnd, wash, cloud } from '../core/anime.js';
+import { rect, poly, oval, blob, curve, stroke, onto, outline, rnd, wash } from '../core/anime.js';
+import { cloud, plume, burst, fire } from './smoke.js';
 import { INK, W, H, ease, zoomTo, talkFace, eyes, riftTear, heroParty } from './kit.js';
 
 const clamp = k => k <= 0 ? 0 : k >= 1 ? 1 : k;
 
 // ---------------------------------------------------------------- shared pieces
-
-// A column of smoke rising from a point and leaning with the wind.
-export function plume(c, f, x, y, o = {}) {
-  const n = o.n ?? 9, cols = o.cols ?? ['#2a2430', '#453c48', '#62565e'];
-  for (let i = n - 1; i >= 0; i--) {
-    const k = ((i + f * (o.speed ?? 0.12)) % n) / n;
-    const px = x + k * (o.lean ?? 40) + Math.sin(k * 7 + i) * 3, py = y - k * (o.rise ?? 50);
-    const r = (o.r ?? 4) * (0.5 + k * 1.8) * (k > 0.85 ? (1 - k) / 0.15 : 1);
-    if (r < 0.8) continue;
-    oval(c, cols[0], px, py + r * 0.2, r, r * 0.8);
-    oval(c, cols[1], px - r * 0.15, py - r * 0.1, r * 0.75, r * 0.6);
-    oval(c, cols[2], px - r * 0.3, py - r * 0.3, r * 0.4, r * 0.3);
-  }
-}
 
 // Short bright dashes of water that slide along.
 export function glints(c, f, y0, y1, cols, seed = 3, n = 90) {
@@ -157,8 +144,8 @@ function crimea(A) {
   const fleet = [[232, 137, 1.05], [338, 142, 1.3], [446, 132, 0.85], [196, 128, 0.62], [384, 128, 0.7]];
   A.live((c, f) => {
     glints(c, f, 147, 200, ['#e8c490', '#8aa0a8', '#547080'], 4);
-    plume(c, f, 240, 119, { r: 3, rise: 26, lean: 44, cols: ['#4a404c', '#665a64', '#86767a'] });
-    plume(c, f + 9, 451, 112, { r: 2.6, rise: 24, lean: 34, cols: ['#4a404c', '#665a64', '#86767a'] });
+    plume(c, f, 240, 119, { kind: 'funnel', h: 30, r0: 1.8, r1: 8, wind: 46, life: 90, seed: 1, light: [0.5, 0.7], cols: ['#3c3440', '#5c4c58', '#8c7474', '#d4a488'] });
+    plume(c, f + 9, 451, 112, { kind: 'funnel', h: 26, r0: 1.6, r1: 7, wind: 38, life: 90, seed: 2, light: [-0.5, 0.7], cols: ['#3c3440', '#5c4c58', '#8c7474', '#d4a488'] });
     fleet.forEach(([x, y, s], i) => {          // broadsides, one ship after another
       const k = (f + i * 13) % 46;
       if (k < 2) { oval(c, '#ffb43c', x - 18 * s, y - 4 * s, 8 * s, 4 * s); oval(c, '#fff4c0', x - 16 * s, y - 4 * s, 4 * s, 2.5 * s); }
@@ -225,18 +212,8 @@ function crimea(A) {
     const hand = k > 34 || k < 2 ? [136, 164] : [132, 170];
     stroke(c, '#e8d8b0', curve([hand, [148, 184], [158, 178]]), 1);
     // the gun fires out over the water
-    const P = (along, side) => [251 + along * 0.86 + side * 0.51, 145 - along * 0.51 + side * 0.86];
-    if (k < 2) {
-      poly(c, '#ff8a2a', [P(0, -8), P(22, -20), P(20, -6), P(52, 0), P(22, 6), P(26, 20), P(0, 8)]);
-      poly(c, '#ffe08a', [P(0, -5), P(20, -8), P(34, 0), P(18, 9), P(0, 5)]);
-      oval(c, '#fffce0', ...P(6, 0), 7, 6);
-    }
-    if (k < 24) for (let j = 0; j < 9; j++) {
-      const [x, y] = P(6 + j * 6 + k * 1.6 - (j % 2) * 4, (j % 3 - 1) * (4 + k * 0.5));
-      const r = (4 + k * 0.6 - j * 0.3) * (k > 15 ? (24 - k) / 9 : 1);
-      if (r < 1) continue;
-      oval(c, '#94848c', x, y + 1, r, r * 0.85); oval(c, '#d4c4c0', x - 1, y - 1, r * 0.8, r * 0.65); oval(c, '#f4e8dc', x - 2, y - 2, r * 0.4, r * 0.3);
-    }
+    const P = (along, side) => [249 + along * 0.86 + side * 0.51, 145 - along * 0.51 + side * 0.86];
+    burst(c, (k + 0.6) / 33, ...P(0, 0), { kind: 'cannon', r: 25, dir: -0.535, seed: Math.floor((f + 38) / 40), n: 15, wind: 12, rise: 0.6, cols: ['#6c5c6c', '#a08c90', '#d4c0b4', '#fff0dc'], light: [0.2, 0.9] });
   });
   A.image(A.bake('c21_cr_shot', 110, 60, c => {          // a stack of round shot
     for (const [x, y] of [[16, 46], [38, 48], [60, 46], [82, 48], [27, 29], [49, 30], [71, 29], [38, 13], [60, 13]]) { oval(c, '#2c2a38', x, y, 12, 11); oval(c, '#54526a', x - 3, y - 3, 6, 5); rect(c, '#b8b8d0', x - 5, y - 6, 3, 2); }
@@ -410,8 +387,8 @@ function edobay(A) {
   const ship = A.image(frigate(A, 0), 150, 30);
   A.live((c, f) => {
     const x = ship.x, y = ship.y;
-    plume(c, f, x + 178, y + 64, { r: 6, rise: 62, lean: 96, n: 12, speed: 0.16, cols: ['#1c1822', '#342c3a', '#54485a'] });
-    plume(c, f + 5, far.x + 80, far.y + 30, { r: 3, rise: 30, lean: 46, cols: ['#342c3a', '#54485a', '#746a7a'] });
+    plume(c, f, x + 178, y + 64, { kind: 'funnel', h: 78, r0: 5, r1: 23, wind: 138, bend: 1.15, n: 22, life: 92, seed: 3, light: [-0.7, -0.7], cols: ['#17131d', '#2e2633', '#52464f', '#8c7c80', '#c0aca4'] });
+    plume(c, f + 5, far.x + 80, far.y + 30, { kind: 'funnel', h: 34, r0: 2, r1: 10, wind: 60, life: 96, seed: 4, light: [-0.7, -0.7], cols: ['#3a3442', '#5c5468', '#8c8490', '#c8c0c0'] });
     for (let i = 0; i < 22; i++) {          // foam at the bow and behind the wheel
       const k = ((f * 0.6 + i * 5) % 22) / 22;
       rect(c, i % 2 ? '#e8fcf8' : '#a8dcdc', x + 46 + (i % 2 ? k * 40 : 90 + k * 160), y + 154 + Math.sin(i * 3 + f / 3) * 2 + k * 8, 10 - k * 6, 2);
@@ -598,7 +575,7 @@ function crossroads(A) {
       const s = 0.6 + r(), x = 250 + ((r() * 250 - f * s * 1.2) % 232 + 232) % 232, y = (r() * 230 + f * s * 0.9) % 230;
       rect(c, ['#ffb8cc', '#ffdce4', '#f48cb0'][i % 3], x + Math.sin(f / 5 + i) * 4, y, (f + i) % 8 < 4 ? 3 : 2, 2);
     }
-    [[12, 16], [178, -12], [236, -14]].forEach(([x, lean], i) => plume(c, f + i * 11, x, 129, { r: 1.6, rise: 24, lean, speed: 0.08, cols: ['#8c84ac', '#aca4c4', '#c8c0dc'] }));
+    [[12, 16], [178, -12], [236, -14]].forEach(([x, lean], i) => plume(c, f + i * 11, x, 129, { h: 30, r0: 1.3, r1: 5.5, wind: lean * 1.2, n: 13, life: 110, seed: i, cols: ['#7c749c', '#a49cc0', '#ccc4dc', '#f0e8f4'] }));
   });
   A.live((c, f) => {          // a three horse sleigh on the snow, a boat on the paddy canal
     const x = Math.min(112, -70 + f * 2.2), y = 190;
@@ -723,24 +700,24 @@ function war(A) {
     }
   }));
   A.live((c, f) => {
-    plume(c, f, 40, 128, { r: 5, rise: 64, lean: 60, n: 12, cols: ['#20222e', '#363846', '#50505e'] });
-    plume(c, f + 7, 112, 130, { r: 3.4, rise: 44, lean: 40, cols: ['#2c2e3c', '#444654', '#60606e'] });
+    plume(c, f, 40, 128, { kind: 'city', h: 82, r0: 4.5, r1: 17, wind: 70, n: 19, life: 105, seed: 1, light: [0.4, -0.8], cols: ['#15161f', '#292a36', '#464854', '#787c88'], reach: 0.3 });
+    plume(c, f + 7, 112, 130, { kind: 'city', h: 56, r0: 3, r1: 12, wind: 48, n: 16, life: 100, seed: 2, light: [0.4, -0.8], cols: ['#22232e', '#383a48', '#585a68', '#8c909c'], reach: 0.25 });
+    fire(c, f, 40, 130, { w: 15, h: 9, seed: 1, sparks: 3 }); fire(c, f, 112, 131, { w: 9, h: 6, seed: 2, sparks: 1 });
     glints(c, f, 144, 236, ['#c8d8dc', '#6c8498', '#1c3048'], 17, 100);
-    for (const [x, y, p] of [[40, 133, 0], [170, 137, 17]]) if ((f + p) % 30 < 3) { oval(c, '#ff8a2a', x, y, 9, 5); oval(c, '#ffe08a', x, y, 4, 3); }
+    for (const [x, y, p] of [[40, 133, 0], [170, 137, 17]]) { const T = f + p, k = (T % 30) / 22; burst(c, k, x, y, { kind: 'blast', r: 11, n: 8, seed: Math.floor(T / 30) + p, flash: 0.35, wind: 6, rise: 0.9, cols: ['#20202a', '#3c3c48', '#62626e', '#9c9ca4'] }); }
   });
   const astern = A.image(battleship(A), 300, 112).setScale(0.36);
   const ship = A.image(battleship(A), 24, 74);
   A.live((c, f) => {
     const x = ship.x, y = ship.y;
-    plume(c, f, x + 134, y + 38, { r: 4.4, rise: 44, lean: -74, n: 12, speed: 0.22 });
-    plume(c, f + 4, x + 176, y + 38, { r: 4.4, rise: 40, lean: -70, n: 12, speed: 0.22 });
+    plume(c, f, x + 134, y + 38, { kind: 'funnel', h: 60, r0: 4.2, r1: 18, wind: -118, bend: 1.1, n: 19, life: 60, seed: 60, light: [-0.3, -0.9], cols: ['#191820', '#302f3a', '#52515e', '#888a98', '#b4b8c4'] });
+    plume(c, f + 4, x + 176, y + 38, { kind: 'funnel', h: 54, r0: 4.2, r1: 18, wind: -118, bend: 1.1, n: 19, life: 60, seed: 54, light: [-0.3, -0.9], cols: ['#191820', '#302f3a', '#52515e', '#888a98', '#b4b8c4'] });
     stroke(c, '#c8a878', [[x + 78, y + 14], [x + 78, y - 7]], 2); rect(c, '#e8b84a', x + 77, y - 9, 3, 3);
     const w = Math.sin(f / 2) * 2;
     poly(c, '#f4f0e8', [[x + 77, y - 4], [x + 62, y - 3 + w], [x + 50, y - 4 - w], [x + 50, y + 12 - w], [x + 62, y + 13 + w], [x + 77, y + 12]]);
     oval(c, '#c8262c', x + 63, y + 4 + w * 0.6, 5, 5);
     const k = f % 26;                       // the forward guns fire
-    if (k < 2) { poly(c, '#ffb43c', [[x + 288, y + 84], [x + 330, y + 72], [x + 316, y + 84], [x + 344, y + 90], [x + 314, y + 92], [x + 326, y + 102]]); oval(c, '#fff4c0', x + 296, y + 84, 10, 6); }
-    if (k < 16) for (let j = 0; j < 6; j++) oval(c, j % 2 ? '#c8bcbc' : '#9c94a0', x + 296 + j * 8 + k * 2, y + 82 - (j % 3) * 4 - k, 4 + k * 0.7 - j * 0.4, 3 + k * 0.5 - j * 0.3);
+    for (const [dx, dy, j] of [[296, 80, 0], [292, 88, 1]]) burst(c, (k - j + 0.6) / 22, x + dx, y + dy, { kind: 'cannon', r: 15, dir: -0.16, seed: Math.floor(f / 26) * 2 + j, n: 12, wind: -14, rise: 0.8, cols: ['#70707c', '#a09ca4', '#d0c8c8', '#fcf4e8'] });
     for (const [sx, sy, p] of [[360, 160, 5], [414, 152, 24], [20, 174, 14]]) {
       const n = (f + p) % 34;
       if (n >= 9) continue;
@@ -799,9 +776,9 @@ function war(A) {
   const smoke = A.live((c, f) => {
     if (!works.alpha) return;
     c.globalAlpha = works.alpha;
-    for (const [x, y, p] of [[176, 44, 0], [214, 66, 5], [356, 38, 9], [398, 60, 2], [446, 76, 13]]) plume(c, f + p, x, y, { r: 4.4, rise: 40, lean: 56, n: 11, speed: 0.14, cols: ['#5c3c60', '#86607c', '#b88490'] });
+    for (const [x, y, p] of [[176, 44, 0], [214, 66, 5], [356, 38, 9], [398, 60, 2], [446, 76, 13]]) plume(c, f + p * 4, x, y, { h: 52, r0: 4, r1: 17, wind: 80, bend: 1.2, n: 17, life: 90, seed: p, light: [x < 300 ? 0.7 : -0.7, 0.6], cols: ['#442c50', '#6a4868', '#9c6c7c', '#d89484', '#ffc898'] });
     const k = (engine.y - 176) / 60, ex = engine.x - 8 * engine.sx, ey = engine.y - 132 * engine.sy;
-    plume(c, f * 2, ex, ey, { r: 3 + k * 6, rise: 30 + k * 34, lean: 60 + k * 30, n: 10, speed: 0.2, cols: ['#a88494', '#d8b4b8', '#fbe4d8'] });
+    plume(c, f, ex, ey, { h: 36 + k * 40, r0: 2.6 + k * 4, r1: 10 + k * 14, wind: 76 + k * 40, n: 19, life: 46, light: [-0.5, 0.7], cols: ['#7c5c74', '#b48c94', '#e4bcac', '#ffe8cc'] });
     c.globalAlpha = 1;
   });
   let cut = null;
@@ -854,7 +831,7 @@ function docks(A) {
   A.live((c, f) => glints(c, f, 154, 220, ['#8ca0d8', '#3c5090', '#c8a070'], 23, 70));
   const ships = [A.image(steamer(A), 90, 110).setScale(0.6), A.image(steamer(A), 180, 74).setScale(1.3)];
   A.live((c, f) => {
-    ships.forEach((s, i) => plume(c, f + i * 9, s.x + 86 * s.sx, s.y + 22 * s.sy, { r: 4 * s.sx, rise: 30 * s.sx, lean: -54 * s.sx, n: 11, cols: ['#1c2040', '#2c3258', '#464c74'] }));
+    ships.forEach((s, i) => [86, 112].forEach(fx => plume(c, f + i * 9 + fx, s.x + (fx - 9) * s.sx, s.y + 22 * s.sy, { kind: 'funnel', h: 34 * s.sx, r0: 3.6 * s.sx, r1: 13 * s.sx, wind: -84 * s.sx, n: 15, life: 84, seed: fx, light: [0.8, -0.6], cols: ['#12152e', '#222848', '#3c466c', '#6c7aa4'] })));
     ships.forEach(s => { for (let i = 0; i < 14; i++) rect(c, '#a8bce8', s.x + 10 * s.sx - i * 7 * s.sx - (f % 4), s.y + (73 + (i + f) % 3) * s.sy, 8 * s.sx, 1); });
   });
   const CX = 240, CY = 72;

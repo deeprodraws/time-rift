@@ -6,6 +6,7 @@
 
 import { rect, poly, oval, blob, curve, stroke, onto, rnd, wash, mix } from '../core/anime.js';
 import { W, H, ease, zoomTo, riftTear, heroParty } from './kit.js';
+import { plume, fire, thread, mist, cloud } from './smoke.js';
 
 // ---------------------------------------------------------------- shared pieces
 
@@ -30,11 +31,42 @@ function redflag(A, wave) {
 
 // ---------------------------------------------------------------- shot 1: 1945
 
+// Someone clearing rubble, about 30 tall, seen against the sun: solid dark shapes with a
+// warm edge. pose: 'lift' (bent to a block), 'pick' (swinging a pick), 'carry' (a basket).
+function digger(c, x, y, pose, dir) {
+  const D = '#1c1420', L = '#4c3638', P = pts => pts.map(([a, b]) => [x + a * dir, y + b]), edge = x < 330 ? 1 : -1;
+  const X = (a, w) => dir > 0 ? x + a : x - a - w, R = (col, a, b, w, h) => rect(c, col, X(a, w), y + b, w, h);
+  oval(c, '#1a141f', x, y + 1, 11, 2);
+  if (pose === 'lift') {
+    poly(c, D, P([[-7, 0], [-8, -10], [-4, -12], [-1, -8], [-2, 0]])); poly(c, D, P([[0, 0], [0, -9], [5, -10], [6, 0]]));
+    poly(c, D, P([[-9, -11], [-5, -19], [4, -22], [8, -17], [4, -11], [-3, -9]])); poly(c, L, P([[-5, -18], [4, -21], [6, -19], [-4, -16]]));
+    poly(c, D, P([[4, -19], [12, -8], [10, -6], [3, -14]])); R(D, 6, -27, 8, 8); R('#6c4c44', 12, -24, 2, 4); R('#54404a', 4, -28, 11, 2); R(L, 8, -7, 10, 7); R('#8c6858', 8, -7, 10, 1);
+  } else {
+    R(D, -5, -11, 4, 11); R(D, 1, -11, 4, 11); R(L, -5, -2, 5, 2); R(L, 1, -2, 5, 2);
+    poly(c, D, P([[-6, -9], [-6, -21], [6, -21], [6, -9]])); R(L, -6, -12, 12, 2);
+    R(D, -4, -30, 8, 9); R('#6c4c44', 3, -27, 2, 4);
+    if (pose === 'pick') { R('#54404a', -6, -31, 12, 2); R(D, -3, -33, 6, 2); stroke(c, D, P([[4, -18], [10, -22], [13, -29]]), 3); stroke(c, '#6c4c3c', P([[8, -19], [16, -38]]), 1); stroke(c, D, P([[9, -36], [16, -39], [22, -35]]), 2); }
+    else { R('#8c6858', -4, -31, 8, 2); R('#c8a08c', -4, -29, 8, 1); poly(c, L, P([[6, -18], [17, -18], [15, -9], [8, -9]])); for (let i = 0; i < 4; i++) R('#7c5c54', 7 + i * 2.4, -20 + i % 2, 2, 2); stroke(c, D, P([[3, -19], [8, -13], [13, -12]]), 3); }
+  }
+  rect(c, '#b87c5c', x + edge * (pose === 'lift' ? 4 : 5), y - 20, 1, 7);      // the sun along one side
+}
+
 function ruins(A) {
-  A.image(A.bake('c29_ruins_bg', W, H, c => {
-    wash(c, ['#4c5c7c', '#8c8ca0', '#c8a898', '#e8c09c', '#f4d8a8'], 0, 180);
+  // the sun sits low behind the city at (330, 166), so smoke is lit from that side
+  A.image(A.bake('c29_ruins_sky', W, H, c => {
+    wash(c, ['#4c5c7c', '#8c8ca0', '#c8a898', '#e8c09c', '#f4d8a8'], 0, 190);
+    for (const [x, y, s, k] of [[96, 34, 1.5, 5], [268, 20, 1.1, 12], [430, 44, 1.4, 8], [196, 72, 0.7, 21]]) cloud(c, x, y, s, ['#686c8c', '#9c8ca0', '#e0b8a4'], k, { light: [0.5, 0.5] });
     glow(c, '#fff0c8', 330, 168, 120, 46, 0.9);
     oval(c, '#fff4d8', 330, 166, 16, 14);
+  }));
+  // whole districts still burning, far off: tall pale columns that lean together
+  A.live((c, f) => {
+    const far = { kind: 'city', cols: ['#6c6478', '#8c7c88', '#b4988f', '#e8c09c'], glow: null, life: 190, rough: 0.5 };
+    plume(c, f, 140, 178, { ...far, h: 120, r0: 5, r1: 17, wind: 62, n: 17, seed: 2, light: [1, 0.3] });
+    plume(c, f + 50, 252, 180, { ...far, h: 86, r0: 4, r1: 12, wind: 44, n: 15, seed: 7, light: [1, 0.2] });
+    plume(c, f + 90, 352, 178, { ...far, h: 64, r0: 3, r1: 9, wind: 30, n: 14, seed: 5, light: [-0.4, 0.9] });
+  });
+  A.image(A.bake('c29_ruins_city', W, H, c => {
     // a far city with no roofs left
     const r = rnd(17);
     for (let x = -4; x < W; x += 12 + r() * 14) {
@@ -43,25 +75,42 @@ function ruins(A) {
       if (r() > 0.5) for (let wy = 186 - h; wy < 176; wy += 9) rect(c, '#f4d8a8', x + 3, wy, 3, 4);   // sky through the windows
     }
     wash(c, ['#5c4c54', '#3c3038', '#241c29'], 182, H);
-    // nearer shells of buildings, lit from behind
+  }));
+  // the two nearest ruins are still alight inside
+  const homes = [[56, 150, 26, 0], [404, 140, 30, 3]];
+  A.live((c, f) => {
+    for (const [x, y, w, i] of homes) {
+      const big = w > 20, flick = 1 + Math.sin(f * 1.3 + i) * 0.06;
+      plume(c, f + i * 31, x, y, { kind: 'city', h: big ? 165 : 110, r0: big ? 9 : 5, r1: big ? 25 : 15, wind: big ? 64 : 46, n: big ? 21 : 17, life: 130, seed: i + 1, heat: 0.75, reach: 0.34, light: [x < 330 ? 1 : -1, -0.15],
+        cols: ['#1f1a26', '#3c323e', '#66525a', '#a07c74', '#dcab8c'], glow: ['#6c2420', '#c84c20', '#ff9c3c'] });
+      glow(c, '#ff8030', x, y + 26, w * 1.5 * flick, 40 * flick, 0.75);
+      fire(c, f, x, big ? y + 62 : 222, { w: big ? w * 1.9 : 26, h: big ? 46 : 26, seed: i, sparks: 0 });
+      fire(c, f + 5, x + (big ? 4 : 0), y + (big ? 34 : 24), { w: big ? w * 1.3 : 18, h: big ? 34 : 24, seed: i + 2, sparks: 0 });
+    }
+  });
+  A.image(A.bake('c29_ruins_near', W, H, c => {
+    const r = rnd(45);
+    // nearer shells of buildings, lit from behind, their windows blown clean through
     for (const [x, w, h] of [[20, 70, 120], [180, 40, 70], [360, 90, 140]]) {
-      poly(c, '#241c29', [[x, 230], [x, 230 - h], [x + w * 0.3, 230 - h - 8], [x + w * 0.5, 230 - h + 20], [x + w * 0.7, 230 - h + 6], [x + w, 230 - h + 30], [x + w, 230]]);
-      rect(c, '#4c3a3c', x + w - 3, 236 - h, 3, h - 8);
-      // blown-out holes where the sky shows through, no two alike
-      for (let wy = 240 - h; wy < 214; wy += 18) for (let wx = x + 8; wx < x + w - 10; wx += 16) {
-        if (r() < 0.45) continue;
-        const hw = 4 + r() * 5, hh = 6 + r() * 6;
-        poly(c, r() > 0.5 ? '#e8c09c' : '#c8a898', [[wx, wy + hh], [wx + r() * 2, wy + 1], [wx + hw * 0.6, wy + r() * 3], [wx + hw, wy + 2], [wx + hw, wy + hh]]);
+      poly(c, '#241c29', [[x, 230], [x, 230 - h], [x + w * 0.12, 226 - h], [x + w * 0.2, 219 - h], [x + w * 0.3, 222 - h], [x + w * 0.36, 238 - h], [x + w * 0.5, 250 - h], [x + w * 0.58, 244 - h], [x + w * 0.7, 236 - h], [x + w * 0.8, 240 - h], [x + w * 0.88, 256 - h], [x + w, 260 - h], [x + w, 230]]);
+      onto(c, () => {
+        for (let k = 0; k < 60; k++) rect(c, r() > 0.5 ? '#30263a' : '#1a141f', x + r() * w, 230 - r() * h, 2 + r() * 4, 1);      // brick courses
+        for (let y = 250 - h; y < 226; y += 18) rect(c, '#3a2c38', x, y - 5, w, 1);                                                // floor lines
+        rect(c, '#4c3a3c', x < 330 ? x + w - 3 : x, 224 - h, 3, h);
+      });
+      c.save(); c.globalCompositeOperation = 'destination-out';
+      for (let wy = 240 - h; wy < 212; wy += 18) for (let wx = x + 8; wx < x + w - 10; wx += 16) {
+        if (r() < 0.3) continue;
+        const hw = 5 + r() * 5, hh = 7 + r() * 6;
+        poly(c, '#000', [[wx, wy + hh], [wx + r() * 2, wy + 1], [wx + hw * 0.6, wy + r() * 3], [wx + hw, wy + 2], [wx + hw, wy + hh]]);
       }
+      c.restore();
+      stroke(c, '#241c29', [[x + w * 0.5, 252 - h], [x + w * 0.53, 238 - h], [x + w * 0.6, 231 - h]], 1); stroke(c, '#241c29', [[x + w * 0.9, 260 - h], [x + w * 0.92, 246 - h]], 1);      // bent iron
     }
     for (let i = 0; i < 90; i++) { const x = r() * W, y = 226 + r() * 44, s = 2 + r() * 7; poly(c, r() > 0.5 ? '#3c3038' : '#4c3c40', [[x - s, y], [x - s * 0.2, y - s * 0.8], [x + s, y]]); }
+    for (const [x, w] of [[55, 52], [405, 60]]) for (let i = 0; i < 40; i++) { const a = r() * 2 - 1, s = 2 + r() * 5, X = x + a * w, Y = 231 - (1 - a * a) * r() * 14; poly(c, ['#2c2230', '#3c3038', '#54403f'][i % 3], [[X - s, Y], [X, Y - s * 0.8], [X + s, Y]]); }   // what fell off them, heaped at the foot
     // people clearing the rubble by hand
-    for (const [x, s, bend] of [[140, 1, 1], [168, 0.9, 0], [262, 1.1, 1], [300, 1, 0]]) {
-      const y = 238;
-      oval(c, '#1c1418', x + (bend ? 4 : 0) * s, y - 26 * s, 4 * s, 4.5 * s);
-      poly(c, '#1c1418', bend ? [[x - 6 * s, y], [x - 4 * s, y - 14 * s], [x + 6 * s, y - 24 * s], [x + 6 * s, y - 14 * s], [x + 4 * s, y]] : [[x - 6 * s, y], [x - 5 * s, y - 20 * s], [x + 5 * s, y - 20 * s], [x + 6 * s, y]]);
-      if (!bend) stroke(c, '#1c1418', [[x + 5 * s, y - 18 * s], [x + 10 * s, y - 32 * s]], 2);
-    }
+    digger(c, 138, 238, 'lift', -1); digger(c, 166, 237, 'pick', 1); digger(c, 258, 239, 'lift', 1); digger(c, 303, 238, 'carry', -1);
     rect(c, '#1c1418', 186, 226, 22, 10); for (let i = 0; i < 4; i++) rect(c, '#4c3c40', 188 + i * 5, 222, 4, 4);   // a barrow of bricks
     // a shrine gate still standing in the ash, lit on its sunward side
     rect(c, '#1c1418', 236, 168, 5, 62); rect(c, '#1c1418', 276, 168, 5, 62);
@@ -70,14 +119,12 @@ function ruins(A) {
     rect(c, '#6c4038', 224, 156, 68, 1);
     oval(c, '#140e12', 258, 232, 40, 4);   // its shadow on the ground
   }));
-  // smoke still rising, birds coming back
+  // embers in the rubble, dust lying along the street, ash coming down, birds coming back
   A.live((c, f) => {
-    for (let i = 0; i < 14; i++) {
-      const src = [60, 210, 400][i % 3], k = ((f * 0.5 + i * 13) % 80) / 80;
-      c.globalAlpha = 0.3 * (1 - k);
-      oval(c, '#6c6070', src + k * 50, 200 - k * 160, 8 + k * 22, 6 + k * 12);
-    }
-    c.globalAlpha = 1;
+    for (const [x, , w, i] of homes) for (let k = 0; k < 16; k++) { const on = (f + k * 5 + i) % 13; rect(c, on < 4 ? '#ffc050' : on < 9 ? '#d85424' : '#7c2c20', x - w + (k * 37 % (w * 2)), 221 + (k * 23) % 11, 1 + k % 2, 1); }
+    for (const [x, s] of [[120, 1], [318, 4]]) thread(c, f, x, 232, { h: 58, w: 4, wind: 18, sway: 6, light: [1, 0], seed: s, alpha: 0.75, cols: ['#5c4c54', '#8c7478', '#c8a494'] });
+    mist(c, f, { y: 236, h: 11, speed: 0.3, seed: 3, gap: 0.42, alpha: 0.55, cols: ['#5c4a50', '#8c7068', '#c89c80'], light: [0.4, -1] });
+    for (let i = 0; i < 34; i++) { const q = ((f * (0.5 + i % 3 * 0.2) + i * 19) % 130) / 130; rect(c, i % 5 ? '#b8a098' : '#ff9c50', (i * 53 + q * 70 + Math.sin(q * 9 + i) * 8) % W, i % 5 ? q * 240 : 220 - q * 190, 1, 1); }
     for (let i = 0; i < 5; i++) {
       const x = (f * 2 + i * 70) % 560 - 40, y = 60 + i * 9 + Math.sin(f / 3 + i) * 3, up = (f + i) % 4 < 2;
       stroke(c, '#2c2930', [[x - 5, y + (up ? -3 : 2)], [x, y], [x + 5, y + (up ? -3 : 2)]], 1);

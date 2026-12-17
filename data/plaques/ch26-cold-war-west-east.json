@@ -1,0 +1,54 @@
+{
+  "ruins": [
+    {"at": [8, 7], "name": "Bombed Houses", "text": ["The war left large parts of Europe in ruins. Homes, bridges and railways were broken.", "For about two years after 1945, nobody could be sure that Europe would recover."]},
+    {"at": [34, 5], "name": "Church That Survived", "text": ["The spire is broken, but people still come here for help. The war left hundreds of thousands of refugees.", "Some had been forced to work in Nazi Germany. Others lost their homes when borders were moved."]},
+    {"at": [28, 16], "name": "Railway Line", "text": ["Trains could not cross the broken bridges, so food was slow to reach people.", "Many people in France and Germany were too hungry to do a full day of work."]},
+    {"at": [10, 17], "name": "Wooden Footbridge", "text": ["People patched what they could by hand. Real rebuilding needed money from outside.", "In 1947 the United States announced the Marshall Plan. Its loans helped Western Europe rebuild."]},
+    {"at": [6, 25], "name": "Refugee Tents", "text": ["Camps like this held people waiting to go home, or to find out where home now was.", "Poland lost land to the Soviet Union and was given land that had been German."]},
+    {"at": [24, 6], "name": "Burned Office Block", "text": ["While Europe was weak, its colonies pushed harder for freedom.", "Most colonial powers soon decided that holding on cost too much."]}
+  ],
+  "berlin": [
+    {"at": [11, 14], "name": "Airport Terminal", "text": ["The United States, Britain and France ran the western part of Berlin. The Soviet zone lay all around it.", "The Soviets blockaded the city, so supplies had to come by air."]},
+    {"at": [30, 8], "name": "Runway", "text": ["The United States answered the blockade with a huge airlift. Plane after plane kept the city supplied.", "The crisis ended, but Germany was now splitting into two countries, East and West."]},
+    {"at": [26, 13], "name": "Sacks of Flour", "text": ["A whole city had to be supplied from the air. Every sack that lands here means bread for someone in Berlin."]},
+    {"at": [11, 20], "name": "Supply Depot", "text": ["The airlift was more than food. It showed that the United States would stand up to Soviet pressure.", "Old allies had become rivals. The Cold War took shape between 1945 and 1947."]},
+    {"at": [35, 24], "name": "Zone Border Sign", "text": ["The western zones became West Germany. The Soviet zone became East Germany.", "The border between them was soon lined with fences and armed guards."]},
+    {"at": [28, 20], "name": "Repaired Flats", "text": ["The Western powers gave their zones a stable new currency. They hoped it would help Germany recover.", "NATO was formed in 1949. West Germany was later allowed to build up some armed forces again."]}
+  ],
+  "boom": [
+    {"at": [23, 6], "name": "Free Clinic", "text": ["In the welfare state the government helps with doctor's bills, lost jobs and the cost of raising children.", "Western Europe and Canada did more of this than the United States did."]},
+    {"at": [11, 6], "name": "New Housing", "text": ["Bombs had destroyed many homes, so governments built new ones. Over a fourth of the British people lived in them by the 1950s.", "Taxes paid for the welfare state. Even so, most people had more money to spend than before."]},
+    {"at": [18, 20], "name": "Common Market Building", "text": ["Six flags for six nations: West Germany, France, Italy, Belgium, the Netherlands and Luxembourg. They set up the Common Market in 1957.", "Step by step they cut the taxes on trade between them. The market later became the European Union, and many members share the euro."]},
+    {"at": [12, 19], "name": "Pavement Cafe", "text": ["People had more free time and more money. Planning a good holiday became very important.", "Each year huge numbers of Germans went on holiday to sunny Italy and Spain."]},
+    {"at": [8, 11], "name": "Family Car", "text": ["Car makers and other factories grew quickly. The French, German and Italian economies raced ahead.", "For a time Western Europe was growing faster than the United States."]},
+    {"at": [30, 24], "name": "Shop Window", "text": ["Televisions, cars and kitchen machines filled Western homes. Supermarkets and malls copied an American idea.", "Ads hinted that new things could make you and your family happy."]},
+    {"at": [38, 12], "name": "City Garden", "text": ["Farms needed fewer and fewer people. New machines and seeds let a small number grow much more food.", "In France more and more people worked as teachers, clerks, nurses and bank workers."]}
+  ],
+  "protest": [
+    {"at": [7, 7], "name": "The University", "text": ["More young people could study now, and many wanted a say in how things were run.", "In 1968 student protests in France came close to a revolution."]},
+    {"at": [28, 6], "name": "Television Shop", "text": ["In these years a television became a normal thing to own.", "American shows were popular in Europe too. They gave viewers a picture of life in the United States."]},
+    {"at": [20, 10], "name": "Protest Banner", "text": ["The United States bombed and fought in Vietnam for years, yet it could not win.", "A cease-fire came in 1973. By 1975 all of Vietnam was under communist rule."]},
+    {"at": [20, 13], "name": "Street Barricade", "text": ["Students won some new rights. That, and tough policing, ended the biggest protests by the early 1970s.", "Women won more rights too. Divorce became easier, and more women went to university."]},
+    {"at": [34, 25], "name": "Record Shop Window", "text": ["Pop music carried young people's ideas across borders. British bands set the fashion for the West.", "Young people in Britain made their own styles of clothes and hair. Some were meant to shock."]},
+    {"at": [36, 19], "name": "The Green", "text": ["Fast growth worried some people. In the 1970s the Green movement asked for limits, to protect nature."]},
+    {"at": [28, 24], "name": "Cafe Terrace", "text": ["By the 1970s women were up to 44 percent of all workers in most Western countries.", "Their pay was still lower than the pay of men. Most worked as clerks and few became managers."]}
+  ],
+  "wall": [
+    {"at": [9, 9], "name": "The Berlin Wall", "text": ["So many East Germans left that their government closed the border in 1961.", "The wall did not keep enemies out. It kept its own people in."]},
+    {"at": [5, 6], "name": "Western Kiosk", "text": ["On this side there were full shops and free newspapers.", "The difference between the two halves of one city was easy to see. That is one reason people had been leaving."]},
+    {"at": [15, 15], "name": "Checkpoint", "text": ["Barbed wire and armed patrols guarded the borders of Eastern Europe.", "The wall divided Berlin for 28 years, until 1989."]},
+    {"at": [24, 14], "name": "State Banner", "text": ["Posters, schools and parades all taught loyalty to the Party.", "Communist rule brought mass education and new industry. It did not allow rival parties."]},
+    {"at": [20, 9], "name": "Coal Heap", "text": ["Factories here dumped their waste close by. Making more goods mattered more than clean land.", "Up to a quarter of the land in the Soviet bloc was badly damaged."]},
+    {"at": [25, 23], "name": "Shops with Little to Sell", "text": ["Plans favored steel, machines and weapons. Simple things for the home were hard to find.", "Long lines were part of daily life. People learned to buy whatever there was."]},
+    {"at": [33, 6], "name": "Prefabricated Flats", "text": ["Families left the farms for city jobs and crowded flats. They had fewer children than before.", "The state gave basic security, but little choice."]}
+  ],
+  "moscow": [
+    {"at": [8, 11], "name": "Space Rocket", "text": ["In 1957 the Soviet Union launched Sputnik, the first satellite in space. The American one came later.", "Soviet flights with people on board stayed ahead for many years."]},
+    {"at": [21, 7], "name": "Space Poster", "text": ["The state put much of its money and its best minds into rockets, science and weapons.", "Scientists were honored people. Far less went to homes and goods for daily life."]},
+    {"at": [31, 8], "name": "Cathedral", "text": ["The state taught that religion was superstition. Churches stayed open only under tight control.", "Jews often faced unfair treatment. Muslims had a little more freedom if they stayed loyal."]},
+    {"at": [24, 13], "name": "Lenin's Tomb", "text": ["On May Day tanks, missiles and soldiers passed here. Leaders watched from stands in front of the tomb.", "The parade linked the rulers of the day to Lenin and the revolution."]},
+    {"at": [17, 3], "name": "Kremlin Wall", "text": ["Stalin died in 1953, and a group of leaders shared power. Police terror eased and a few writers could raise hard questions.", "The one-party state and the planned economy did not change."]},
+    {"at": [23, 25], "name": "Workers' Flats", "text": ["By the 1950s more than half of the Soviet people lived in towns. Homes were crowded.", "The state gave welfare and schooling, but shops had long lines and poor goods."]},
+    {"at": [12, 17], "name": "Broad Avenue", "text": ["After Stalin a small thaw took place. By the 1960s some Western tourists came, and more Western news and art.", "The thaw had limits. Some critics were sent to mental hospitals or forced to leave."]}
+  ]
+}

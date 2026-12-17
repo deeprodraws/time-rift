@@ -85,7 +85,7 @@ export function enter(S, id, c) {
     const s = { ...def, x: tx(def.at[0]), y: ty(def.at[1]) };
     if (def.pic) {
       const px = tx(def.pic[0]), py = def.pic[1] * TILE + 16;
-      if (def.mission === 'c30_wall') s.img = S.add.image(px, py, 'c30_slab').setOrigin(0.5, 1);
+      if (def.mission === 'c30_wall') s.img = S.add.image(px, py, 'c30_slab').setOrigin(0.5, 1).setTint(0x8289b8);   // night, as on the Wall beside it (NIGHT.berlin in world.js)
       else if (def.id === 'grill') { s.img = S.add.image(px + 1, py - 15, 'c30_patty').setOrigin(0.5, 1); s.img.zy = py + 1; }
       else if (def.id === 'pass') { s.img = S.add.image(px, py - 15, 'c30_burger').setOrigin(0.5, 1); s.img.zy = py + 1; }
       else if (def.id === 'telex') { s.img = S.add.image(px + 11, py - 14, 'c30_note').setOrigin(0.5, 1); s.img.zy = py + 1; }
@@ -257,7 +257,7 @@ function draw(S) {
     if (s.mission === 'c30_wall' && s.img) {
       const i = slabOf(s);
       if (done || m.get('b' + i, false)) s.img.setVisible(!done).setTexture('c30_slab_open');   // when done the map shows the open gap
-      else s.img.setVisible(true).setTexture(m.get('h' + i, 0) > 0 ? 'c30_slab_hit' : 'c30_slab');
+      else s.img.setVisible(true).setTexture(['c30_slab', 'c30_slab_hit', 'c30_slab_hit2'][Math.min(2, Math.ceil(m.get('h' + i, 0) / 2.5))]);
     } else if (s.id === 'pass') {
       const n = m.get('stock', 0);
       if (s.img) s.img.setVisible(on && n > 0);

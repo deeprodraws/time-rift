@@ -3,7 +3,8 @@
 // locks at night. Original art, painted in code. See core/anime.js for the kit.
 
 import { W, H } from '../config.js';
-import { rect, poly, oval, blob, curve, stroke, onto, rnd, wash, cloud, mix } from '../core/anime.js';
+import { rect, poly, oval, blob, curve, stroke, onto, rnd, wash, mix } from '../core/anime.js';
+import { cloud, plume, fire, mist } from './smoke.js';
 import { INK, ease, zoomTo, talkFace, eyes, riftTear, heroParty } from './kit.js';
 
 // ---------------------------------------------------------------- shared pieces
@@ -175,12 +176,8 @@ function hill(A) {
   }, { outline: '#3c2c44' }), 0, 100);
   A.live((c, f) => {
     // mist creeping through the valley
-    c.globalAlpha = 0.28;
-    for (let i = 0; i < 9; i++) {
-      const x = ((i * 83 + f * (0.5 + (i % 3) * 0.3)) % 640) - 80, y = 146 + (i * 17) % 30;
-      oval(c, '#d8ccd4', x, y, 52, 5); oval(c, '#d8ccd4', x + 26, y - 3, 30, 5);
-    }
-    c.globalAlpha = 1;
+    mist(c, f, { y: 154, h: 13, speed: 0.45, seed: 2, gap: 0.35, alpha: 0.5, cols: ['#8c8098', '#b4a8b8', '#dcd0d8'] });
+    mist(c, f, { y: 178, h: 19, speed: 0.8, seed: 5, gap: 0.3, alpha: 0.6, cols: ['#9c90a4', '#c0b4c0', '#ece0e4'] });
   });
   A.image(A.bake('c19_hill_ground', W, H, c => {
     // the rocky slope of the hill, wet and dark
@@ -442,11 +439,9 @@ function winds(A) {
   let line = 0, now = 0;
   A.live((c, f) => {
     if (line === 0) {
-      for (const [sx, sy, seed] of [[318, 120, 0], [388, 116, 17]]) for (let i = 0; i < 16; i++) {   // smoke leaning with the wind
-        const k = ((f * 0.5 + i * 3.5 + seed) % 56) / 56;
-        c.globalAlpha = 0.6 * (1 - k);
-        oval(c, i % 2 ? '#3c2448' : '#6a3862', sx + k * k * 60 + Math.sin(i * 2 + f / 9) * 3, sy - 3 - k * 60, 3 + k * 13, 2 + k * 6);
-        c.globalAlpha = 1;
+      for (const [sx, sy, seed] of [[388, 119, 17], [318, 123, 0]]) {   // plantations burning, the smoke leaning with the wind
+        plume(c, f + seed * 3, sx, sy, { kind: 'city', h: 84, r0: 3.4, r1: 15, wind: 74, n: 17, life: 104, seed, light: [-0.9, 0.35], reach: 0.3, cols: ['#28183c', '#48284c', '#7c405c', '#bc6c6c', '#f4a880'] });
+        fire(c, f, sx, sy + 2, { w: 14, h: 12, seed, sparks: 3, wind: 3 });
       }
       for (let i = 0; i < 24; i++) {     // wind in long strokes
         const y = 20 + (i * 47) % 160, x = ((i * 131 + f * (7 + (i % 4) * 3)) % 640) - 90;
@@ -507,10 +502,8 @@ function winds(A) {
         put(h, x, y, (step + i) % 2);
       }
       if (!flown) bear();
-      for (let i = 0; i < 18; i++) {   // their dust
-        const x = ((i * 71 + f * 2) % 500) - 10, y = 214 + (i * 13) % 40;
-        c.globalAlpha = 0.3; oval(c, '#f4ac90', x, y, 16 + (i % 4) * 6, 5 + (i % 3) * 2); c.globalAlpha = 1;
-      }
+      mist(c, f, { y: 226, h: 17, speed: 1.3, seed: 3, gap: 0.3, alpha: 0.55, cols: ['#a86458', '#d8907c', '#ffc8a4'] });   // their dust
+      mist(c, f, { y: 254, h: 24, speed: 1.9, seed: 8, gap: 0.35, alpha: 0.6, cols: ['#8c4c48', '#c47c68', '#f4b48c'] });
     }
   });
   const quayImg = A.image(quay);
@@ -859,12 +852,7 @@ function docks(A) {
   }));
   A.live((c, f) => {
     // smoke from the funnels
-    for (const [fx, fy, seed] of [[395, 14, 0], [435, 20, 9]]) for (let i = 0; i < 7; i++) {
-      const k = ((f * 1.3 + i * 10 + seed) % 70) / 70;
-      c.globalAlpha = 0.75 * (1 - k);
-      oval(c, i % 2 ? '#8c6c84' : '#b894a0', fx - k * 90, fy - 6 - k * 14 + Math.sin(i + f / 7) * 3, 6 + k * 16, 4 + k * 9);
-      c.globalAlpha = 1;
-    }
+    for (const [fx, fy, seed] of [[435, 24, 9], [395, 18, 0]]) plume(c, f + seed * 4, fx, fy, { kind: 'funnel', h: 9, r0: 6, r1: 17, wind: -190, bend: 0.8, n: 22, life: 96, seed, fade: 0.55, light: [-0.4, 0.8], cols: ['#54405c', '#846880', '#b8949c', '#f0ccac'] });
   });
   A.image(A.bake('c19_docks_ship', W, H, c => {
     // the steamer alongside, her bow rising over the quay
@@ -1048,6 +1036,7 @@ function canal(A) {
   // A steamer seen from astern. k is its size, x and y its waterline.
   const steamer = (c, x, y, k, f) => {
     const P = pts => pts.map(([a, b]) => [x + a * k, y + b * k + Math.sin(f / 7) * k]);
+    plume(c, f, x, y - 71 * k, { kind: 'funnel', h: 34 * k, r0: Math.max(1.2, 6 * k), r1: Math.max(2.5, 15 * k), wind: 58 * k, n: k < 0.5 ? 12 : 16, life: 74, light: [-0.7, 0.5], cols: ['#0e1226', '#202a48', '#44507c', '#8c94bc'] });
     rimmed(c, '#20243c', P([[-36, -26], [36, -26], [31, -4], [20, 2], [-20, 2], [-31, -4]]), '#05040c');
     poly(c, '#7c2c38', P([[-30, -6], [30, -6], [20, 2], [-20, 2]]));
     stroke(c, '#8c9cc0', P([[-36, -25], [36, -25]]), Math.max(1, 2 * k));

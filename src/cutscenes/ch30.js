@@ -5,6 +5,7 @@
 
 import { rect, poly, oval, blob, curve, stroke, onto, rnd, wash } from '../core/anime.js';
 import { W, H, ease, zoomTo, riftTear, heroParty } from './kit.js';
+import { burst } from './smoke.js';
 
 // ---------------------------------------------------------------- shared pieces
 
@@ -150,7 +151,8 @@ function wall(A) {
       const k = ((f * 0.8 + i * 18) % 54) / 54;
       rimmed(c, 314 + i * 9 - k * 14, 190 + k * 34, 1.2 + k * 0.5, ['#2a2434', '#24283a', '#30282a'][i], '#e8eeff', {});
     }
-    for (let i = 0; i < 6; i++) {   // chips flying off the slabs
+    for (let i = 0; i < 6; i++) {   // chips flying off the slabs, and the puff of concrete dust at each blow
+      const T = f * 1.5 + i * 9; burst(c, (T % 30) / 26, 58 + i * 70, 166, { kind: 'thud', r: 10, dir: -1.2, seed: i + Math.floor(T / 30), n: 8, cols: ['#4c4c5c', '#7c7c88', '#b0b0b8', '#dce0ec'] });
       const k = ((f * 1.5 + i * 9) % 30) / 30, x = 60 + i * 70 + k * 20, y = 170 - Math.sin(k * Math.PI) * 30;
       rect(c, ['#d83a4a', '#d8d4cc', '#3aa0d8'][i % 3], x, y, 3, 2);
     }
