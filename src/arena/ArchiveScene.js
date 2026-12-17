@@ -1,27 +1,45 @@
-// The Deep Archive, played on one computer: pick who is playing, pass the
-// keyboard round, last one with a life wins. This file only draws and listens.
-// Every decision is in arena/rules.js, so a room host can run the same rules.
+// The Knowledge Arena's hall. First you pick a game. Two are played here on one
+// computer, passing the keyboard round until one player has a life left:
+//   The Deep Archive    your own timer, a wrong answer costs a life
+//   Pass the Artifact   one hidden fuse, hand it on by answering
+// The third, The Descent (solo), is its own scene: arena/DescentScene.js.
+// This file only draws and listens. Every decision is in arena/rules.js, so a
+// room host can run the same rules.
 //
 // Each player stands on a stone pillar over the pit. A lost life drops the
 // pillar a step deeper, and the last one falls in. A crowd watches from the
 // stands, and a spotlight follows whoever must answer.
 //
-// Started with { cls }: your class, so you can walk back to Rift Island.
+// Started with { cls, back }. cls is your class. back says where leaving goes:
+// { scene, data }. Without it you walk back to Rift Island. From the tavern:
+//   this.scene.start('Archive', { cls: this.cls, back: { scene: 'Tavern', data: { cls: this.cls } } });
 
-import { W, H, CLASSES, CLASS_ORDER, FONT_BODY } from '../config.js';
+import { W, CLASS_ORDER } from '../config.js';
 import { fitCamera } from '../core/pixel.js';
 import { txt, button, floatText, burst } from '../core/ui.js';
 import { sfx } from '../core/sfx.js';
 import { music } from '../core/music.js';
 import { heroKey, myTone } from '../core/skin.js';
 import { sheetFor, heroFrame, DIR_SOUTH } from '../core/heroanim.js';
-import { UNITS } from '../core/islands.js';
+import { UNITS, chaptersOf } from './units.js';
 import { rand } from '../core/util.js';
 import { addFire, lightTex } from './fire.js';
-import { makeContext, poolFor, startMatch, tick, submit, summary, RULES, MAX_TYPED } from './rules.js';
+import { makeContext, poolFor, startMatch, tick, submit, summary, dangerOf, RULES } from './rules.js';
 import { paintArena, paintLip, paintFans, paintPillar, rowY, PIT, TORCHES, BRAZIERS, BRAZIER_Y } from './archiveart.js';
+import { paintArtifact } from './artifactart.js';
+import { paintDisc } from './descentart.js';
+import { makeAnswerField } from './field.js';
+import DescentScene from './DescentScene.js';
+import { makeTavernBits } from '../core/tavernart.js';
+
+const ORDER = ['descent', 'artifact', 'archive'];     // keys 1, 2, 3
+const GAMES = {
+  archive: { title: 'THE DEEP ARCHIVE', rule: 'Name one that fits. No repeats. Last one wins.' },
+  artifact: { title: 'PASS THE ARTIFACT', rule: 'It will burst! Answer to hand it on.' }
+};
 
 const PARTNER = 'Archivist';
+const loses = name => name + (name === 'You' ? ' lose' : ' loses');
 const COLORS = ['#ff9a9a', '#9be79b', '#a9c8ff', '#ffe27a'];
 const TINT = [0xff9a9a, 0x9be79b, 0xa9c8ff, 0xffe27a];
 // pillar tops: full lives stand high, each lost life is a step down
@@ -29,8 +47,6 @@ const TOP = 172, STEP = 14;
 const seatX = (i, n) => Math.round(240 + (i - (n - 1) / 2) * 104);
 const topY = lives => TOP + (RULES.lives - lives) * STEP;
 const slot = i => ({ x: 24 + (i % 4) * 110 + 51, y: 82 + Math.floor(i / 4) * 20 });
-// Unit 9 takes the chapters after 24.
-const chaptersOf = n => (n === 9 ? [25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36] : [n * 3 - 2, n * 3 - 1, n * 3]);
 const STAIRS = { x: 372, y: 326 };    // just in front of the hole
 
 export default class ArchiveScene extends Phaser.Scene {
@@ -38,6 +54,7 @@ export default class ArchiveScene extends Phaser.Scene {
 
   init(data) {
     this.cls = (data && data.cls) || 'knight';
+    this.back = (data && data.back) || { scene: 'Hub', data: { cls: this.cls, at: STAIRS } };
   }
 
   preload() {
@@ -60,11 +77,17 @@ export default class ArchiveScene extends Phaser.Scene {
     this.humans = 2;
     this.units = new Set(UNITS.map(u => u.n));
     this.match = null;
+    this.mode = 'archive';
+    this.picking = false;
+    if (!this.scene.get('Descent')) this.scene.add('Descent', DescentScene);
+    this.urns = paintArtifact(this);
+    makeTavernBits(this);             // for Archivist Ode, your practice partner
     this.input.keyboard.on('keydown-ESC', () => this.escape());
+    ['ONE', 'TWO', 'THREE'].forEach((k, i) => this.input.keyboard.on('keydown-' + k, () => { if (this.picking) this.pick(ORDER[i]); }));
     this.events.once('shutdown', () => this.dropField());
     music.play('story');
     this.cameras.main.fadeIn(400, 0, 0, 0);
-    this.showSetup();
+    this.showGames();
   }
 
   // ---------- the room ----------
@@ -108,7 +131,7 @@ export default class ArchiveScene extends Phaser.Scene {
     this.pit.removeAll(true);
     this.beam.clear();
     this.live = null;
-    this.floats = [];
+    this.picking = false;
   }
 
   say(x, y, str, o) {
@@ -138,12 +161,53 @@ export default class ArchiveScene extends Phaser.Scene {
     for (const [gx, gy] of [[x + 5, y + 5], [x + w - 8, y + 5], [x + 5, y + h - 8], [x + w - 8, y + h - 8]]) add(gx, gy, 3, 3, 0xf0d27a);
   }
 
+  // The first page: which game?
+  showGames() {
+    this.clearPage();
+    this.match = null;
+    this.picking = true;
+    this.board(64, 12, 352, 50);
+    this.say(240, 29, 'THE KNOWLEDGE ARENA', { title: true, size: 12, ox: 0.5, oy: 0.5, color: '#ffd75e' });
+    this.say(240, 48, 'Three games of what you know. Pick one.', { ox: 0.5, oy: 0.5, color: '#c9b8ff' });
+    [
+      ['descent', 'The Descent', 'Solo', '7 questions. The rarer your answer, the deeper you sink through time.', 0x7df0ff],
+      ['artifact', 'Pass the Artifact', '1 to 4 players', 'Answer to hand it on before its hidden fuse runs out.', 0xff9a5a],
+      ['archive', 'The Deep Archive', '1 to 4 players', 'Take turns. A wrong answer drops your pillar.', 0xb08aff]
+    ].forEach(([id, name, who, what, color], i) => {
+      const x = 24 + i * 147, y = 72, w = 138, h = 166, mid = x + w / 2;
+      const card = this.add.rectangle(x, y, w, h, 0x120e1c, 0.94).setOrigin(0).setStrokeStyle(2, color).setInteractive({ useHandCursor: true });
+      card.on('pointerover', () => card.setFillStyle(0x2a2148, 0.96)).on('pointerout', () => card.setFillStyle(0x120e1c, 0.94)).on('pointerdown', () => this.pick(id));
+      this.page.add(card);
+      const glow = this.add.image(mid, y + 30, lightTex(this, 'light_pit', '150,90,255')).setDisplaySize(120, 56).setBlendMode(Phaser.BlendModes.ADD);
+      const pic = id === 'descent' ? this.add.image(mid, y + 32, paintDisc(this))
+        : id === 'artifact' ? this.add.image(mid, y + 30, this.urns[0]).setScale(1.5)
+          : this.add.image(mid, y + 8, paintPillar(this)).setOrigin(0.5, 0).setCrop(0, 0, 72, 44);
+      this.page.add([glow, pic]);
+      if (id !== 'archive') this.tweens.add({ targets: pic, y: pic.y + 4, duration: 900 + i * 150, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+      this.say(mid, y + 66, name, { ox: 0.5, oy: 0.5, color: '#ffd75e' });
+      this.say(mid, y + 80, who, { ox: 0.5, oy: 0.5, color: '#9be79b' });
+      this.say(mid, y + 90, what, { ox: 0.5, color: '#e8e0f8', wrap: 126, align: 'center', spacing: -4 });
+      this.say(x + w - 6, y + 2, String(i + 1), { ox: 1, color: '#77748a' });
+    });
+    this.btn(180, 246, 120, 18, this.backLabel(), () => this.leave());
+    if (sfx.isMuted()) this.btn(316, 246, 132, 18, 'Sound is OFF: turn on', () => { sfx.setMuted(false); sfx.play('find'); this.showGames(); }, { fill: 0x6a2a1a, hover: 0x8a3a24, stroke: 0xff9a5a });
+  }
+
+  pick(id) {
+    sfx.play('select');
+    if (id === 'descent') { this.dropField(); this.scene.start('Descent', { cls: this.cls, back: { scene: 'Archive', data: { cls: this.cls, back: this.back } } }); return; }
+    this.mode = id;
+    this.showSetup();
+  }
+
+  backLabel() { return this.back.scene === 'Tavern' ? 'Back to tavern' : 'Back upstairs'; }
+
   showSetup() {
     this.clearPage();
     this.match = null;
     this.board(64, 18, 352, 56);
-    this.say(240, 37, 'THE DEEP ARCHIVE', { title: true, size: 12, ox: 0.5, oy: 0.5, color: '#ffd75e' });
-    this.say(240, 59, 'Name one that fits. No repeats. Last one wins.', { ox: 0.5, oy: 0.5, color: '#c9b8ff' });
+    this.say(240, 37, GAMES[this.mode].title, { title: true, size: 12, ox: 0.5, oy: 0.5, color: '#ffd75e' });
+    this.say(240, 59, GAMES[this.mode].rule, { ox: 0.5, oy: 0.5, color: '#c9b8ff' });
     this.shade(82, 178);
 
     this.say(240, 94, 'Who is playing on this computer?', { ox: 0.5, oy: 0.5, color: '#ffd75e' });
@@ -163,7 +227,7 @@ export default class ArchiveScene extends Phaser.Scene {
     this.say(240, 192, count ? `${count} question${count === 1 ? '' : 's'} ready` : 'No questions yet. Turn on more units.', { ox: 0.5, oy: 0.5, color: count ? '#c9b8ff' : '#ff8a8a' });
 
     if (count) this.btn(140, 204, 200, 26, 'ENTER THE ARENA', () => this.begin(), { fill: 0x1f6b3a, hover: 0x2f8f52, title: true });
-    this.btn(180, 236, 120, 18, 'Back upstairs', () => this.leave());
+    this.btn(180, 236, 120, 18, 'Other games', () => this.showGames());
   }
 
   chapters() {
@@ -176,7 +240,7 @@ export default class ArchiveScene extends Phaser.Scene {
     const names = this.humans === 1 ? ['You', PARTNER] : Array.from({ length: this.humans }, (_, i) => 'Player ' + (i + 1));
     this.clock = 0;
     this.partner = this.humans === 1 ? 1 : -1;
-    this.match = startMatch(this.ctx, { mode: 'archive', names, chapters: this.chapters(), now: 0, seed: 1 + Math.floor(Math.random() * 1e9) });
+    this.match = startMatch(this.ctx, { mode: this.mode, names, chapters: this.chapters(), now: 0, seed: 1 + Math.floor(Math.random() * 1e9) });
     this.showTable();
     this.hear([{ type: 'prompt' }]);
   }
@@ -185,7 +249,7 @@ export default class ArchiveScene extends Phaser.Scene {
     this.clearPage();
     const s = this.match, n = s.players.length;
     this.page.add(this.add.rectangle(0, 0, W, 15, 0x000000, 0.7).setOrigin(0));
-    this.say(40, -1, 'The Deep Archive', { color: '#c9b8ff' });
+    this.say(40, -1, this.mode === 'artifact' ? 'Pass the Artifact' : 'The Deep Archive', { color: '#c9b8ff' });
     const number = this.say(240, -1, '', { ox: 0.5, color: '#ffffff' });
     this.say(W - 4, -1, '[ESC] Leave', { ox: 1, color: '#ffd75e' }).setInteractive({ useHandCursor: true }).on('pointerdown', () => this.escape());
 
@@ -209,9 +273,10 @@ export default class ArchiveScene extends Phaser.Scene {
       const root = this.add.container(x, TOP);
       const pillar = this.add.image(0, -8, paintPillar(this)).setOrigin(0.5, 0);
       const ring = this.add.ellipse(0, 0, 50, 12).setStrokeStyle(2, TINT[i]);
-      const key = heroKey(this, cls, i ? 0 : myTone()), sheet = sheetFor(this, key);
+      const ode = i === this.partner;       // the real Archivist, from the tavern library
+      const key = ode ? 'tav_reader' : heroKey(this, cls, i ? 0 : myTone()), sheet = ode ? null : sheetFor(this, key);
       const hero = this.add.image(0, 3, sheet || key, sheet ? heroFrame(DIR_SOUTH, 0) : undefined).setOrigin(0.5, 1);
-      hero.setScale(Math.min(2, 44 / hero.height));
+      hero.setScale(ode ? 1.35 : Math.min(2, 44 / hero.height));
       const name = txt(this, 0, 16, p.name, { ox: 0.5, oy: 0.5, color: COLORS[i] }).setStroke('#120a18', 3);
       const hearts = Array.from({ length: RULES.lives }, (_, k) => txt(this, (k - 1) * 13, 29, '\u2665', { ox: 0.5, oy: 0.5, color: '#ff5a6e' }).setStroke('#120a18', 3));
       const deep = txt(this, 0, 41, '', { size: 12, ox: 0.5, oy: 0.5, color: '#7df0ff' }).setStroke('#120a18', 3);
@@ -223,45 +288,31 @@ export default class ArchiveScene extends Phaser.Scene {
       return { root, ring, hero, hearts, deep, x, lives: RULES.lives, fallen: false };
     });
 
-    const banner = this.say(240, 124, '', { ox: 0.5, oy: 0.5, color: '#ffffff', align: 'center', wrap: 420, spacing: -2 }).setStroke('#120a18', 5);
+    // the artifact, in the hands of whoever must answer
+    let urn = null;
+    if (this.mode === 'artifact') {
+      timeBack.setVisible(false);
+      time.setVisible(false);
+      const glow = this.add.image(0, 0, lightTex(this)).setBlendMode(Phaser.BlendModes.ADD).setDisplaySize(90, 90);
+      const body = this.add.image(0, 0, this.urns[0]);
+      urn = this.add.container(240, 150, [glow, body]);
+      Object.assign(urn, { glow, body, seat: -1, level: 0, tickAt: 0 });
+      this.page.add(urn);
+    }
+
+    const banner = this.say(240, 112, '', { ox: 0.5, oy: 0.5, color: '#ffffff', align: 'center', wrap: 420, spacing: -2 }).setStroke('#120a18', 5);
     const word = this.say(240, 242, '', { ox: 0.5, oy: 0.5, color: '#ffffff' }).setStroke('#120a18', 4);
-    this.live = { number, question, time, seconds, tablets, banner, word, seats, wordUntil: 0, reason: '' };
+    const alert = this.say(240, 76, "IT'S ABOUT TO BURST!", { title: true, size: 8, ox: 0.5, oy: 0.5, color: '#ff5a4a' }).setStroke('#120a18', 5).setVisible(false);
+    this.live = { number, question, time, seconds, tablets, banner, word, seats, urn, alert, wordUntil: 0, reason: '', tick: 6, alarmAt: 0 };
     this.cheer(1600, 0.7);
     sfx.play('rumble');
     this.makeField();
   }
 
-  // ---------- the answer box (a real text field, so keyboards behave) ----------
+  // ---------- typing ----------
 
   makeField() {
-    const f = document.createElement('input');
-    f.type = 'text';
-    f.maxLength = MAX_TYPED;
-    f.autocomplete = 'off';
-    f.spellcheck = false;
-    f.setAttribute('autocapitalize', 'off');
-    f.setAttribute('aria-label', 'Your answer');
-    f.style.cssText = `position:fixed;z-index:4;box-sizing:border-box;margin:0;padding:0 6px;text-align:center;font-family:${FONT_BODY};color:#f6e9c2;background:#1a1430;border:2px solid #d9b25a;border-radius:0;outline:none`;
-    // Typing is only typing: M does not mute, space does not reach the game.
-    f.addEventListener('keydown', ev => {
-      ev.stopPropagation();
-      if (ev.key === 'Enter') { ev.preventDefault(); this.send(); }
-      if (ev.key === 'Escape') this.escape();
-    });
-    f.addEventListener('pointerdown', ev => ev.stopPropagation());
-    document.body.appendChild(f);
-    this.field = f;
-    this.placeField();
-  }
-
-  placeField() {
-    const f = this.field;
-    if (!f) return;
-    const r = this.game.canvas.getBoundingClientRect(), k = r.width / W;
-    const at = `${r.left},${r.top},${k}`;
-    if (at === f.dataset.at) return;
-    f.dataset.at = at;
-    Object.assign(f.style, { left: r.left + 120 * k + 'px', top: r.top + 253 * k + 'px', width: 240 * k + 'px', height: 16 * k + 'px', fontSize: 15 * k + 'px' });
+    this.field = makeAnswerField(this, { send: () => this.send(), escape: () => this.escape() });
   }
 
   dropField() {
@@ -284,13 +335,20 @@ export default class ArchiveScene extends Phaser.Scene {
   think() {
     const s = this.match;
     if (s.phase !== 'turn' || s.seat !== this.partner) return;
-    if (this.plan?.turn !== s.turn) this.plan = { turn: s.turn, at: this.clock + rand(2500, 6500) };
+    if (this.plan?.turn !== s.turn) {
+      // The longer the question runs, the likelier the Archivist's mind goes blank.
+      const blank = Math.random() < Math.min(0.65, 0.25 + 0.06 * s.used.length);
+      this.plan = { turn: s.turn, at: this.clock + rand(3000, 7500), blank };
+    }
     if (this.clock < this.plan.at) return;
     this.plan.at = Infinity;
     const q = this.ctx.prompts[s.prompt], used = s.used.map(u => u.id);
     const known = [...q.answers.common, ...q.answers.uncommon].filter(id => !used.includes(id));
-    const text = Math.random() < 0.8 && known.length ? this.ctx.archive.entries[known[Math.floor(Math.random() * known.length)]].name : 'hmm';
+    const text = !this.plan.blank && Math.random() < 0.85 && known.length ? this.ctx.archive.entries[known[Math.floor(Math.random() * known.length)]].name : 'hmm';
     this.hear(submit(s, this.ctx, { seat: this.partner, turn: s.turn, text }, this.clock));
+    // A refused try in the artifact game: think again.
+    // Once blank, the Archivist stays stuck: the fuse or the clock catches them.
+    if (s.phase === 'turn' && s.turn === this.plan.turn && !this.plan.blank) this.plan.at = this.clock + rand(1200, 3000);
   }
 
   // ---------- what just happened ----------
@@ -302,7 +360,7 @@ export default class ArchiveScene extends Phaser.Scene {
     const word = (str, color) => { L.word.setText(str).setColor(color); L.wordUntil = this.time.now + 3000; };
     for (const e of events) {
       if (e.type === 'accept') {
-        sfx.play(e.rarity === 'deep' ? 'super' : 'ok');
+        sfx.play(e.rarity === 'deep' ? 'find' : 'ok');
         word(`${e.name}!${e.rarity === 'deep' ? '  A DEEP CUT!' : e.rarity === 'uncommon' ? '  Nice one.' : ''}`, e.rarity === 'deep' ? '#7df0ff' : '#8fe88f');
         this.fly(e);
         this.cheer(e.rarity === 'deep' ? 1600 : 800, e.rarity === 'deep' ? 1 : e.rarity === 'uncommon' ? 0.6 : 0.3);
@@ -310,14 +368,17 @@ export default class ArchiveScene extends Phaser.Scene {
         L.reason = '';
       } else if (e.type === 'used') { sfx.play('bad'); word('Already in the book. Try another.', '#ffd75e'); }
       else if (e.type === 'vague') { sfx.play('talk'); word('Which one? Type more of it.', '#ffd75e'); }
-      else if (e.type === 'hurt') {
+      else if (e.type === 'miss') {
+        if (this.mode === 'artifact') { sfx.play('bad'); word('Not in the archive. Try again!', '#ff8a8a'); }
+      } else if (e.type === 'hurt') {
         sfx.play('hit');
         this.cameras.main.shake(260, 0.012);
         for (const f of this.fans) f.up = 0;          // the crowd sits down hard
         this.drop(e.seat, e.lives);
-        const why = e.why === 'timeout' ? 'Out of time!' : 'Not in the archive.';
-        L.reason = `${why}\n${who(e.seat)} loses a life.`;
-        word(`${why} ${who(e.seat)} loses a life.`, '#ff8a8a');
+        const why = e.why === 'burst' ? 'It burst!' : e.why === 'timeout' ? 'Out of time!' : 'Not in the archive.';
+        if (e.why === 'burst') this.explode(e.seat);
+        L.reason = `${why}\n${loses(who(e.seat))} a life.`;
+        word(`${why} ${loses(who(e.seat))} a life.`, '#ff8a8a');
       } else if (e.type === 'heal') {
         sfx.play('heal');
         floatText(this, L.seats[e.seat].x + 56, 190, 'Life restored!', '#7df0ff');
@@ -334,7 +395,7 @@ export default class ArchiveScene extends Phaser.Scene {
         sfx.play('whoosh');
         if (this.field) { this.field.value = ''; this.field.disabled = true; this.field.placeholder = 'A new question...'; }
       } else if (e.type === 'over') {
-        sfx.play('super');
+        sfx.play(this.partner >= 0 && s.winner === this.partner ? 'lose' : 'win');
         this.cheer(4000);
         this.time.delayedCall(2600, () => this.showEnd());
       }
@@ -345,8 +406,9 @@ export default class ArchiveScene extends Phaser.Scene {
 
   // An accepted answer flies from its player up into the next tablet.
   fly(e) {
-    const L = this.live, seat = L.seats[e.seat], i = this.match.used.length - 1;
-    const at = slot(Math.max(0, i) % 8);
+    const L = this.live, seat = L.seats[e.seat];
+    // The last answer of a question clears the tablets: then it flies to the last one.
+    const at = slot(Math.min(7, (this.match.used.length || 8) - 1));
     const t = txt(this, seat.x, seat.root.y - 30, e.name, { ox: 0.5, oy: 0.5, color: e.rarity === 'deep' ? '#7df0ff' : '#ffffff' }).setStroke('#120a18', 4);
     this.page.add(t);
     burst(this, seat.x, seat.root.y - 24, e.rarity === 'deep' ? 0x7df0ff : 0xffd75e, e.rarity === 'common' ? 8 : 22, 46);
@@ -377,11 +439,72 @@ export default class ArchiveScene extends Phaser.Scene {
     sfx.play('rumble');
   }
 
+  // ---------- the artifact ----------
+
+  explode(i) {
+    const urn = this.live.urn, seat = this.live.seats[i];
+    sfx.play('explode');
+    this.cameras.main.flash(300, 255, 190, 110);
+    this.cameras.main.shake(420, 0.018);
+    for (const [c, n, d] of [[0xff6a2a, 30, 90], [0xffd75e, 26, 70], [0xe0a83c, 16, 46], [0x7df0ff, 12, 60]]) burst(this, urn.x, urn.y, c, n, d);
+    const ring = this.add.circle(urn.x, urn.y, 12).setStrokeStyle(3, 0xffe6a0);
+    this.page.add(ring);
+    this.tweens.add({ targets: ring, scale: 7, alpha: 0, duration: 520, ease: 'Cubic.easeOut', onComplete: () => ring.destroy() });
+    const smoke = Array.from({ length: 7 }, (_, k) => this.add.image(seat.x + rand(-14, 14), urn.y + rand(-8, 8), lightTex(this, 'light_soot', '70,62,84')).setDisplaySize(34, 34));
+    this.page.add(smoke);
+    smoke.forEach(o => this.tweens.add({ targets: o, y: o.y - rand(24, 50), x: o.x + rand(-16, 16), displayWidth: 70, displayHeight: 70, alpha: 0, duration: rand(900, 1500), onComplete: () => o.destroy() }));
+    urn.gone = this.time.now + 900;      // then a fresh one appears
+  }
+
+  moveArtifact(time) {
+    const urn = this.live.urn, s = this.match;
+    if (!urn) return;
+    const away = this.time.now < (urn.gone || 0) || s.phase === 'over';
+    urn.setVisible(!away);
+    if (away) { urn.seat = -1; return; }
+    const seat = this.live.seats[s.seat], turn = s.phase === 'turn';
+    if (urn.seat !== s.seat) {
+      // thrown in an arc to the next pair of hands
+      const from = urn.seat < 0 ? { x: seat.x, y: 100 } : { x: urn.x, y: urn.y };
+      urn.hop = { from, t0: this.time.now, ms: urn.seat < 0 ? 500 : 380 };
+      urn.seat = s.seat;
+      if (turn) sfx.play('pass');
+    }
+    const level = dangerOf(s, this.clock);
+    if (level !== urn.level) { urn.level = level; urn.body.setTexture(this.urns[level]); if (level) sfx.play('crack'); }
+    const k = Math.min(1, (this.time.now - urn.hop.t0) / urn.hop.ms);
+    const shake = turn ? [0, 0.4, 1, 2][level] : 0;
+    const hold = seat.root.y - 20, side = seat.x + 26;      // in their hands, beside them
+    urn.x = urn.hop.from.x + (side - urn.hop.from.x) * k + rand(-shake, shake);
+    urn.y = urn.hop.from.y + (hold - urn.hop.from.y) * k - Math.sin(k * Math.PI) * 34 + rand(-shake, shake);
+    urn.body.setScale(1 + [0.02, 0.04, 0.08, 0.16][level] * Math.sin(time / [320, 200, 110, 60][level]));
+    urn.glow.setAlpha(turn ? 0.35 + level * 0.2 + 0.1 * Math.sin(time / 120) : 0.3);
+    // it ticks, faster and faster
+    if (turn && this.time.now > urn.tickAt) { urn.tickAt = this.time.now + [900, 600, 340, 170][level]; sfx.play('tick'); }
+  }
+
+  // Sound and words that time is nearly up.
+  warn(s, left) {
+    const L = this.live, turn = s.phase === 'turn';
+    const burst = this.mode === 'artifact' && turn && s.fuseEnd - this.clock < 4500;
+    L.alert.setVisible(burst && Math.floor(this.time.now / 250) % 2 === 0);
+    if (burst && this.time.now >= L.alarmAt) {
+      // faster as it gets closer
+      L.alarmAt = this.time.now + Math.max(360, (s.fuseEnd - this.clock) / 5);
+      sfx.play('alarm');
+      sfx.play('heartbeat');
+    }
+    if (this.mode !== 'archive') return;
+    const secs = turn ? Math.ceil(left / 1000) : 6;
+    if (secs < L.tick && secs > 0 && secs <= 5) sfx.play('tick');
+    L.tick = secs > 5 ? 6 : secs;
+  }
+
   // A beam from the vault onto whoever must answer, redder as time runs out.
-  spot(seat, left) {
+  spot(seat, hurry) {
     const g = this.beam.clear();
     if (!seat) return;
-    const hurry = left < 5000, x = seat.x, y = seat.root.y;
+    const x = seat.x, y = seat.root.y;
     const pulse = hurry ? 0.5 + 0.5 * Math.sin(this.time.now / 90) : 0;
     const col = hurry ? 0xff4a3a : 0xffe6a0;
     for (const [w, a] of [[34, 0.07], [24, 0.08], [14, 0.09]]) {
@@ -419,7 +542,7 @@ export default class ArchiveScene extends Phaser.Scene {
     }
     this.btn(62, 236, 112, 20, 'Play again', () => this.begin(), { fill: 0x1f6b3a, hover: 0x2f8f52 });
     this.btn(184, 236, 112, 20, 'Change players', () => this.showSetup());
-    this.btn(306, 236, 112, 20, 'Back upstairs', () => this.leave());
+    this.btn(306, 236, 112, 20, 'Other games', () => this.showGames());
   }
 
   // ---------- leaving ----------
@@ -431,13 +554,14 @@ export default class ArchiveScene extends Phaser.Scene {
       floatText(this, 240, 140, 'Press ESC again to leave', '#ffd75e');
       return;
     }
-    this.leave();
+    if (this.picking) this.leave();
+    else this.showGames();
   }
 
   leave() {
     this.match = null;
     this.dropField();
-    this.scene.start('Hub', { cls: this.cls, at: STAIRS });
+    this.scene.start(this.back.scene, this.back.data);
   }
 
   // ---------- every frame ----------
@@ -464,7 +588,7 @@ export default class ArchiveScene extends Phaser.Scene {
       this.think();
     }
     if (this.live !== L) return;
-    this.placeField();
+    this.field.place();
 
     const q = this.ctx.prompts[s.prompt];
     L.number.setText(`Question ${s.number}`);
@@ -474,12 +598,13 @@ export default class ArchiveScene extends Phaser.Scene {
     const left = s.phase === 'turn' ? Math.max(0, s.deadline - this.clock) : 0;
     L.time.scaleX = s.phase === 'turn' ? left / whole : 1;
     L.time.setFillStyle(s.phase !== 'turn' ? 0x6d6796 : left < 5000 ? 0xff5a4a : left < 9000 ? 0xffc04a : 0x8fe88f);
-    L.seconds.setText(s.phase === 'turn' ? String(Math.ceil(left / 1000)) : '');
+    L.seconds.setText(s.phase === 'turn' && this.mode === 'archive' ? String(Math.ceil(left / 1000)) : '');
 
+    const skip = Math.max(0, s.used.length - L.tablets.length);      // the newest eight
     L.tablets.forEach((t, i) => {
-      const u = s.used[i];
+      const u = s.used[i + skip];
       // the newest tablet stays blank until its answer has landed
-      const str = u && !(L.flying && i === s.used.length - 1) ? (u.rarity === 'deep' ? '\u2605 ' : '') + u.name : '';
+      const str = u && !(L.flying && i + skip === s.used.length - 1) ? (u.rarity === 'deep' ? '\u2605 ' : '') + u.name : '';
       t.back.setStrokeStyle(1, str ? TINT[u.seat] : 0x55506a).setFillStyle(0x120e1c, str ? 0.92 : 0.45);
       if (t.label.text !== str) {
         t.label.setText(str).setColor(u ? COLORS[u.seat] : '#ffffff').setFontSize(16);
@@ -503,6 +628,8 @@ export default class ArchiveScene extends Phaser.Scene {
       if (!seat.fallen) seat.hero.setY(3 - (mine && Math.sin(time / 160) > 0 ? 2 : 0) - (s.winner === i ? Math.round(Math.abs(Math.sin(time / 180)) * 8) : 0));
       seat.deep.setText(p.deep && !p.out ? '\u2605'.repeat(p.deep) + ' deep' : '');
     });
-    this.spot(lit, left);
+    this.warn(s, left);
+    this.spot(lit, this.mode === 'artifact' ? dangerOf(s, this.clock) === 3 : left < 5000);
+    this.moveArtifact(time);
   }
 }
