@@ -7,34 +7,31 @@
 //   import { openCodex } from '../progress/index.js';
 //   openCodex(this);                       // or openCodex(this, { chapter: 'ch6' })
 import { W, H } from '../config.js';
-import { txt, button, Bar } from '../core/ui.js';
+import { txt } from '../core/ui.js';
+import { UNITS } from '../core/islands.js';
 import { sfx } from '../core/sfx.js';
 import { PD, loadProgressData } from './data.js';
 import { progress } from './store.js';
 import * as E from './engine.js';
-import { BOOK, bookTex, emblemTex, sealTex, ribbonTex, cornerTex } from './art.js';
+import { BOOK, bookTex, emblemTex, sealTex, keeperTex } from './art.js';
 
-const GOLD = '#ffd75e', DIM = '#7a7290', SOFT = '#c9c2dc', CYAN = '#7df0ff';
-const TYPE = {
-  person: { label: 'Person', col: 0xffb35e }, event: { label: 'Event', col: 0x7df0ff },
-  concept: { label: 'Idea', col: 0xc98aff }, artifact: { label: 'Artifact', col: 0xffd75e },
-  place: { label: 'Place', col: 0x7ddf8a }
-};
-const FILTERS = [null, 'person', 'event', 'concept', 'artifact', 'place'];
+const INK = '#3a2414', FADED = '#7a6440', RED = '#8e2a2a', BLUE = '#2f4f7a';
+const TYPE = { person: 'Person', event: 'Event', concept: 'Idea', artifact: 'Artifact', place: 'Place' };
+const TYPEINK = { person: 0x9a5a1e, event: 0x2f5f7a, concept: 0x6a3f7a, artifact: 0x8a6a1e, place: 0x3f6b3a };
 
-// ---------- a screen that works in any scene ----------
+// "Chapter 6: Europe in the Mongol Era" -> "Europe in the Mongol Era"
+const shortTitle = c => String(c.title).replace(/^Chapter\s+\d+\s*:\s*/i, '');
+const unitName = n => (UNITS[n - 1] ? UNITS[n - 1].name.replace('\n', ' ') : '');
 
-function sheet(scene, title, color = 0xe8b84a, opts = {}) {
+// ---------- the open book, in any scene ----------
+
+function sheet(scene) {
   // Close whatever panel the scene had open (the Hub menu, the journal).
   if (scene.overlay && !scene.overlay.isProgress && scene.closeOverlay) scene.closeOverlay();
   const root = scene.add.container(0, 0).setDepth(400);
   root.isProgress = true;
-  root.add(scene.add.rectangle(0, 0, W, H, 0x000000, opts.bare ? 0.78 : 0.7).setOrigin(0).setInteractive());
-  if (!opts.bare) {
-    root.add(scene.add.rectangle(14, 8, W - 28, H - 16, 0x120e1c).setOrigin(0).setStrokeStyle(2, color));
-    root.add(scene.add.rectangle(16, 10, W - 32, 1, 0xffffff, 0.08).setOrigin(0));
-    root.add(txt(scene, W / 2, 20, title, { title: true, size: 8, ox: 0.5, oy: 0.5, color: GOLD }));
-  }
+  root.add(scene.add.rectangle(0, 0, W, H, 0x000000, 0.8).setOrigin(0).setInteractive());
+  root.add(scene.add.image(0, 0, bookTex(scene)).setOrigin(0));
   const body = scene.add.container(0, 0);
   root.add(body);
   let closed = false;
@@ -47,44 +44,25 @@ function sheet(scene, title, color = 0xe8b84a, opts = {}) {
   };
   // Closed a moment later, so the scene's own ESC key (open the menu) sees
   // this screen still open and leaves it alone.
-  const onKey = ev => { if (ev.key === 'Escape' || (root.closeKey && ev.key.toLowerCase() === root.closeKey)) scene.time.delayedCall(0, close); else if (root.onKey) root.onKey(ev); };
-  scene.input.keyboard.on('keydown', onKey);
+  const onKey = ev => {
+    const esc = ev.key === 'Escape';
+    if (esc && root.onBack && root.onBack()) return;
+    if (esc || ev.key === 'c' || ev.key === 'C') scene.time.delayedCall(0, close);
+    else if (root.onKey) root.onKey(ev);
+  };
+  // Added a moment later, so the key press that opened the book does not also turn it.
+  scene.time.delayedCall(0, () => { if (!closed) scene.input.keyboard.on('keydown', onKey); });
   root.on('destroy', () => { closed = true; scene.input.keyboard.off('keydown', onKey); });
-  if (!opts.bare) root.add(button(scene, W - 64, 13, 44, 15, 'Close', close, { size: 14 }));
   if ('overlay' in scene || scene.panel) scene.overlay = root;
-  root.body = body;
   root.close = close;
   // Rebuild the inside without flicker.
   root.redraw = fn => { body.removeAll(true); fn(body); };
   return root;
 }
 
-const ready = (scene, fn) => {
-  if (PD.ready) { fn(); return; }
-  loadProgressData().then(() => { if (scene.sys.isActive()) fn(); }).catch(() => {});
-};
-
-const small = (scene, x, y, s, o = {}) => txt(scene, x, y, s, { size: 14, ...o });
-// "Chapter 6: Europe in the Mongol Era" -> "Europe in the Mongol Era"
-const shortTitle = c => String(c.title).replace(/^Chapter\s+\d+\s*:\s*/i, '');
-
-// ---------- the Historical Codex ----------
-
-export function openCodex(scene, opts = {}) {
-  if (scene.overlay && scene.overlay.isProgress) return;
-  ready(scene, () => drawCodex(scene, opts));
-}
-
-function drawCodex(scene, opts) {
-  const root = sheet(scene, null, 0, { bare: true });
-  root.closeKey = 'c';
-  const [LX, LY, LW] = BOOK.left, [RX] = BOOK.right;
-  const lc = LX + LW / 2, rc = RX + LW / 2;
-  // Inks on parchment.
-  const INK = '#3a2414', FADED = '#8a7350', RED = '#8e2a2a', BLUE = '#2f4f7a';
-  const TYPEINK = { person: 0x9a5a1e, event: 0x2f5f7a, concept: 0x6a3f7a, artifact: 0x8a6a1e, place: 0x3f6b3a };
-  const RIBBONS = ['#8e2a2a', '#2f4f7a', '#3f6b3a', '#6a3f7a', '#9a6a1e', '#2a6a6a'];
-  const ink = (x, y, s, o = {}) => txt(scene, x, y, s, { size: 14, color: INK, ...o });
+// Text on parchment, and text that does something when clicked.
+function pens(scene) {
+  const ink = (x, y, s, o = {}) => txt(scene, x, y, s, { size: 16, color: INK, ...o });
   const clickable = (t, fn) => {
     const base = t.style.color;
     t.setInteractive({ useHandCursor: true })
@@ -93,248 +71,259 @@ function drawCodex(scene, opts) {
       .on('pointerdown', () => { sfx.play('select'); fn(); });
     return t;
   };
-  root.add(scene.add.image(0, 0, bookTex(scene)).setOrigin(0));
-  root.bringToTop(root.body);
-  if (!PD.order.length) { root.body.add(ink(lc, 120, 'This book is still empty.', { ox: 0.5 })); return; }
-
-  const st = {
-    ch: PD.chapters[opts.chapter] ? opts.chapter : PD.order[0],
-    filter: 0, page: 0, pick: opts.entry || null, tabTop: 0,
-    part: 0, shown: null   // which side of the entry: 0 = about it, 1 = why it matters
+  // Splits things into pages that fit "room" pixels, measured with make(item).
+  const paginate = (items, room, make) => {
+    const pages = [[]];
+    let used = 0;
+    items.forEach(it => {
+      const h = make(it);
+      if (used + h > room && pages[pages.length - 1].length) { pages.push([]); used = 0; }
+      pages[pages.length - 1].push(it);
+      used += h;
+    });
+    return pages;
   };
-  if (!opts.chapter && !opts.entry) {
+  const measure = (s, o) => { const t = ink(0, 0, s, o); const h = t.height; t.destroy(); return h; };
+  // The tab above the book that shuts it.
+  const closeTab = (b, root) => {
+    const r = scene.add.rectangle(446, 6, 26, 20, 0x2a140a).setOrigin(0).setStrokeStyle(1, 0xe8c070);
+    r.setInteractive({ useHandCursor: true }).on('pointerdown', () => root.close());
+    b.add(r);
+    b.add(txt(scene, 459, 16, 'X', { title: true, size: 8, ox: 0.5, oy: 0.5, color: '#e8c070' }));
+  };
+  return { ink, clickable, paginate, measure, closeTab };
+}
+
+const ready = (scene, fn) => {
+  if (PD.ready) { fn(); return; }
+  loadProgressData().then(() => { if (scene.sys.isActive()) fn(); }).catch(() => {});
+};
+
+// ---------- the Historical Codex ----------
+
+// The one way in: the Memory Tree, the hub menu and the C key all call this.
+// opts: { chapter } opens on that chapter, { entry } opens that entry.
+export function openCodex(scene, opts = {}) {
+  if (scene.overlay && scene.overlay.isProgress) return;
+  ready(scene, () => drawCodex(scene, opts));
+}
+
+function drawCodex(scene, opts) {
+  const root = sheet(scene);
+  const { ink, clickable, paginate, measure, closeTab } = pens(scene);
+  const [LX, LY, LW, LH] = BOOK.left, [RX] = BOOK.right;
+  const bottom = LY + LH;
+  const shelf = PD.shelf;
+  if (!shelf.length) { root.redraw(b => b.add(ink(LX + 16, LY + 20, 'This book is empty.'))); return; }
+
+  const st = { ch: shelf[0].id, pick: null, page: 0, read: false, follow: true };
+  if (opts.entry && PD.entries[opts.entry]) { st.ch = PD.entries[opts.entry].chapter; st.pick = opts.entry; st.read = true; }
+  else if (shelf.some(c => c.id === opts.chapter)) st.ch = opts.chapter;
+  else {
     // Open on the chapter with the newest find.
     let newest = 0;
+    st.ch = PD.order[0] || st.ch;
     Object.entries(progress().codex).forEach(([id, t]) => { const e = PD.entries[id]; if (e && t > newest) { newest = t; st.ch = e.chapter; } });
   }
-  if (st.pick && PD.entries[st.pick]) { st.ch = PD.entries[st.pick].chapter; st.follow = true; }
-  const TABS = 8;
 
-  const list = () => PD.chapters[st.ch].entries.filter(e => !FILTERS[st.filter] || e.type === FILTERS[st.filter]);
-  const room = chId => Object.values(PD.secrets).find(s => s.chapter === chId && s.kind === 'room');
+  const meta = () => shelf.find(c => c.id === st.ch);
+  // Found pages first, then the ones still missing.
+  const list = () => {
+    const all = PD.chapters[st.ch] ? PD.chapters[st.ch].entries : [];
+    return [...all.filter(e => E.hasEntry(e.id)), ...all.filter(e => !E.hasEntry(e.id))];
+  };
+  const go = id => { st.ch = id; st.pick = null; st.page = 0; draw(); };
+  const read = id => { st.pick = id; st.read = true; st.follow = true; sfx.play('select'); draw(); };
+  const rowText = e => (E.hasEntry(e.id) ? e.name : 'Missing: ' + (e.hint || 'not found yet'));
+  const rowStyle = e => (E.hasEntry(e.id) ? { size: 16, wrap: LW - 34, spacing: -5 } : { size: 14, wrap: LW - 34, spacing: -3 });
 
-  // Turning the right-hand page: a sheet of parchment lifts off toward the spine.
-  const turn = to => {
-    if (st.part === to) return;
-    st.part = to;
-    sfx.play('select');
-    draw();
-    const leaf = scene.add.rectangle(RX, LY, LW, BOOK.right[3], 0xe2cfa2).setOrigin(0);
-    root.add(leaf);
-    scene.tweens.add({ targets: leaf, scaleX: 0, alpha: 0.6, duration: 180, ease: 'Quad.easeIn', onComplete: () => leaf.destroy() });
+  // The book open at a chapter: the unit's chapters left, its pages right.
+  const drawShelf = b => {
+    const m = meta(), ch = PD.chapters[st.ch];
+    UNITS.forEach((u, i) => {
+      const on = u.n === m.unit, x = 10 + i * 48;
+      const r = scene.add.rectangle(x, on ? 6 : 10, 46, on ? 20 : 16, on ? 0x8e2a2a : 0x4a3a62).setOrigin(0).setStrokeStyle(1, 0xe8c070, on ? 1 : 0.4);
+      r.setInteractive({ useHandCursor: true }).on('pointerdown', () => { const c = shelf.find(k => k.unit === u.n); if (c) { sfx.play('select'); go(c.id); } });
+      b.add(r);
+      b.add(txt(scene, x + 23, on ? 16 : 18, String(u.n), { title: true, size: 8, ox: 0.5, oy: 0.5, color: '#f3e6c8' }));
+    });
+
+    let y = LY + 6;
+    const head = ink(LX + LW / 2, y, `Unit ${m.unit}: ${unitName(m.unit)}`, { size: 16, color: RED, ox: 0.5, align: 'center', wrap: LW - 16, spacing: -4 });
+    b.add(head);
+    y += head.height + 2;
+    shelf.filter(c => c.unit === m.unit).forEach(c => {
+      const written = PD.chapters[c.id], on = c.id === st.ch;
+      const count = written ? `${E.chapterFound(c.id)}/${written.entries.length}` : '-';
+      const t = ink(LX + 30, y, shortTitle(c).split(':')[0], { size: 14, wrap: LW - 76, spacing: -3, color: on ? RED : written ? INK : FADED });
+      if (on) b.add(scene.add.rectangle(LX + 6, y - 1, LW - 12, t.height + 2).setOrigin(0).setStrokeStyle(1, 0x8e2a2a));
+      b.add(ink(LX + 10, y, String(c.number), { size: 14, color: on ? RED : FADED }));
+      b.add(clickable(t, () => go(c.id)));
+      b.add(ink(LX + LW - 10, y, count, { size: 14, ox: 1, color: FADED }));
+      y += t.height + 3;
+    });
+    b.add(clickable(ink(LX + LW / 2, bottom - 20, "Keeper's deeds (achievements) >", { size: 14, ox: 0.5, color: BLUE }),
+      () => { root.close(); scene.time.delayedCall(0, () => openAchievements(scene)); }));
+
+    let ry = LY + 6;
+    const title = ink(RX + 12, ry, shortTitle(m), { size: 16, color: RED, wrap: LW - 40, spacing: -4 });
+    b.add(title);
+    ry += title.height + 1;
+    if (!ch) {
+      b.add(ink(RX + 12, ry + 10, 'These pages are lost. Nothing is written here yet.', { wrap: LW - 24, color: FADED }));
+      return;
+    }
+    const found = E.chapterFound(st.ch), total = ch.entries.length, full = total && found === total;
+    if (full) b.add(scene.add.image(RX + LW - 16, LY + 14, sealTex(scene)).setAngle(-12));
+    const sum = ink(RX + 12, ry, full ? 'Every page found' : `${found} of ${total} pages found`, { size: 14, color: FADED });
+    b.add(sum);
+    ry += sum.height + 3;
+    b.add(scene.add.rectangle(RX + 12, ry - 2, LW - 24, 1, 0x7a5230, 0.6).setOrigin(0));
+    const items = list();
+    const pages = paginate(items, bottom - 22 - ry, e => measure(rowText(e), rowStyle(e)) - 1);
+    if (!items.some(e => e.id === st.pick)) st.pick = items.length ? items[0].id : null;
+    if (st.follow) { const at = pages.findIndex(pg => pg.some(e => e.id === st.pick)); if (at >= 0) st.page = at; st.follow = false; }
+    st.page = Math.max(0, Math.min(st.page, pages.length - 1));
+    pages[st.page].forEach(e => {
+      const have = E.hasEntry(e.id), on = e.id === st.pick;
+      if (on) b.add(ink(RX + 6, ry, '>', { size: 14, color: RED }));
+      b.add(scene.add.rectangle(RX + 18, ry + 8, 4, 4, have ? TYPEINK[e.type] : 0xb8a274));
+      const t = ink(RX + 24, ry, rowText(e), { ...rowStyle(e), color: on ? RED : have ? INK : FADED });
+      b.add(clickable(t, () => read(e.id)));
+      ry += t.height - 1;
+    });
+    if (pages.length > 1) {
+      const py = bottom - 20, mid = RX + LW / 2;
+      b.add(ink(mid, py, `${st.page + 1} / ${pages.length}`, { size: 14, ox: 0.5, color: FADED }));
+      const turn = d => { st.page += d; st.pick = pages[st.page][0].id; draw(); };
+      if (st.page > 0) b.add(clickable(ink(mid - 36, py, '< back', { size: 14, ox: 1, color: BLUE }), () => turn(-1)));
+      if (st.page < pages.length - 1) b.add(clickable(ink(mid + 36, py, 'more >', { size: 14, color: BLUE }), () => turn(1)));
+    }
   };
 
-  const draw = () => root.redraw(b => {
-    const ch = PD.chapters[st.ch];
-
-    // Ribbon bookmarks down the right edge: close, then one per chapter.
-    const tabX = BOOK.cover[0] + BOOK.cover[2] - 4;
-    const closeTab = scene.add.image(tabX, 16, ribbonTex(scene, '#2a140a', false)).setOrigin(0);
-    b.add(closeTab);
-    b.add(txt(scene, tabX + 9, 26, 'X', { title: true, size: 8, ox: 0.5, oy: 0.5, color: '#e8c070' }));
-    closeTab.setInteractive({ useHandCursor: true }).on('pointerdown', () => root.close());
-    const k = PD.order.indexOf(st.ch);
-    if (k < st.tabTop) st.tabTop = k;
-    if (k >= st.tabTop + TABS) st.tabTop = k - TABS + 1;
-    PD.order.slice(st.tabTop, st.tabTop + TABS).forEach((id, i) => {
-      const c = PD.chapters[id], on = id === st.ch, y = 42 + i * 24;
-      const done = c.entries.length && E.chapterFound(id) === c.entries.length;
-      const tab = scene.add.image(tabX, y, ribbonTex(scene, RIBBONS[PD.order.indexOf(id) % RIBBONS.length], on)).setOrigin(0);
-      tab.setInteractive({ useHandCursor: true }).on('pointerdown', () => { sfx.play('select'); st.ch = id; st.page = 0; st.pick = null; draw(); });
-      b.add(tab);
-      b.add(txt(scene, tabX + (on ? 11 : 9), y + 10, String(c.number), { title: true, size: 8, ox: 0.5, oy: 0.5, color: done ? '#ffd75e' : '#f3e6c8' }));
-    });
-    if (st.tabTop > 0) b.add(clickable(txt(scene, tabX + 9, 238, '^', { title: true, size: 8, ox: 0.5, color: '#e8c070' }), () => { st.tabTop--; draw(); }));
-    if (st.tabTop + TABS < PD.order.length) b.add(clickable(txt(scene, tabX + 9, 250, 'v', { title: true, size: 8, ox: 0.5, color: '#e8c070' }), () => { st.tabTop++; draw(); }));
-
-    // ---- left page: the chapter and its contents ----
-    const found = E.chapterFound(st.ch), total = ch.entries.length, full = total && found === total;
-    b.add(txt(scene, lc, 24, `CHAPTER ${ch.number}`, { title: true, size: 8, ox: 0.5, color: RED }));
-    const head = ink(lc, 34, shortTitle(ch), { size: 16, wrap: LW - 36, align: 'center', ox: 0.5, spacing: -4 });
-    b.add(head);
-    let y = head.y + head.height + 3;
-    // A small ink rule with a diamond.
-    b.add(scene.add.rectangle(lc - 50, y + 2, 100, 1, 0x7a5230).setOrigin(0, 0.5));
-    b.add(scene.add.rectangle(lc, y + 2, 5, 5, 0x7a5230).setAngle(45));
-    y += 7;
-    if (ch.collection) {
-      const col = ink(lc, y, ch.collection, { size: 13, ox: 0.5, align: 'center', wrap: LW - 36, spacing: -3, color: full ? RED : FADED });
-      b.add(col);
-      y += col.height + 1;
-    }
-    const count = ink(lc, y, full ? 'Every page found' : `${found} of ${total} pages found`, { size: 13, ox: 0.5, color: FADED });
-    b.add(count);
-    y += count.height;
-    if (full) b.add(scene.add.image(LX + LW - 22, 30, sealTex(scene)).setAngle(-12));
-    const r = room(st.ch);
-    if (r && r.needs && r.needs.codex) {
-      const open = found >= r.needs.codex;
-      const door = ink(lc, y, open ? 'A sealed door has opened somewhere' : `A sealed door waits for ${r.needs.codex} pages`, { size: 13, ox: 0.5, align: 'center', wrap: LW - 36, spacing: -3, color: open ? RED : FADED });
-      b.add(door);
-      y += door.height + 1;
-    }
-    y += 3;
-
-    const items = list();
-    // Split the list into pages that fit. A long name wraps onto a second
-    // line instead of being cut.
-    const limit = LY + BOOK.left[3] - 20, top = y + 14, nameW = LW - 40;
-    const label = e => (E.hasEntry(e.id) ? e.name : '? ? ?');
-    const pagesOf = [[]];
-    let used = 0;
-    items.forEach(e => {
-      const t = ink(0, 0, label(e), { wrap: nameW, spacing: -3 });
-      const rh = t.height - 3;   // the font has room above and below its letters
-      t.destroy();
-      if (used + rh > limit - top && pagesOf[pagesOf.length - 1].length) { pagesOf.push([]); used = 0; }
-      pagesOf[pagesOf.length - 1].push(e);
-      used += rh;
-    });
-    const pages = pagesOf.length;
-    if (!st.pick || !items.find(e => e.id === st.pick)) st.pick = (items.find(e => E.hasEntry(e.id)) || items[0] || {}).id || null;
-    if (st.follow) { const at = pagesOf.findIndex(pg => pg.some(e => e.id === st.pick)); if (at >= 0) st.page = at; st.follow = false; }
-    st.page = Math.min(st.page, pages - 1);
-    b.add(clickable(ink(LX + 14, y, 'Show: ' + (FILTERS[st.filter] ? TYPE[FILTERS[st.filter]].label + 's' : 'everything'), { size: 13, color: BLUE }),
-      () => { st.filter = (st.filter + 1) % FILTERS.length; st.page = 0; st.pick = null; draw(); }));
-    let ry = top;
-    pagesOf[st.page].forEach(e => {
-      const have = E.hasEntry(e.id), on = e.id === st.pick;
-      b.add(scene.add.rectangle(LX + 20, ry + 6, 3, 3, have ? TYPEINK[e.type] : 0xb8a274));
-      if (on) b.add(txt(scene, LX + 7, ry - 1, '>', { size: 14, color: RED }));
-      const t = ink(LX + 26, ry - 1, label(e), { wrap: nameW, spacing: -3, color: on ? RED : have ? INK : FADED });
-      b.add(clickable(t, () => { st.pick = e.id; draw(); }));
-      ry += t.height - 3;
-    });
-    if (pages > 1) {
-      const py = LY + BOOK.left[3] - 16;
-      b.add(ink(lc, py, `${st.page + 1} / ${pages}`, { size: 13, ox: 0.5, color: FADED }));
-      if (st.page > 0) b.add(clickable(ink(lc - 34, py, '< back', { size: 13, ox: 1, color: BLUE }), () => { st.page--; draw(); }));
-      if (st.page < pages - 1) b.add(clickable(ink(lc + 34, py, 'more >', { size: 13, color: BLUE }), () => { st.page++; draw(); }));
-    }
-
-    // ---- right page: one entry ----
-    const e = PD.entries[st.pick];
-    if (!e) return;
-    if (st.shown !== e.id) { st.shown = e.id; st.part = 0; }
-    const X = RX + 12, WR = LW - 24, have = E.hasEntry(e.id);
-    b.add(scene.add.image(X, 22, emblemTex(scene, e.type)).setOrigin(0).setAlpha(have ? 1 : 0.28));
-    const name = ink(X + 37, 22, have ? e.name : '? ? ?', { size: 18, wrap: WR - 37, spacing: -5, color: have ? INK : FADED });
+  // One entry across both pages: what it is on the left, why it matters on the right.
+  const drawEntry = b => {
+    const e = PD.entries[st.pick], m = meta(), have = E.hasEntry(e.id);
+    const X = LX + 12, WR = LW - 24, X2 = RX + 12;
+    b.add(clickable(ink(10, 6, '< All pages', { size: 14, color: '#e8c070' }), () => { st.read = false; st.follow = true; draw(); }));
+    b.add(scene.add.image(X, LY + 8, emblemTex(scene, e.type)).setOrigin(0).setAlpha(have ? 1 : 0.3));
+    const name = ink(X + 37, LY + 6, have ? e.name : 'Missing page', { size: 18, wrap: WR - 37, spacing: -5, color: have ? INK : FADED });
     b.add(name);
-    const kind = ink(X + 37, name.y + name.height, TYPE[e.type].label + (have && e.year ? `  ·  ${e.year}` : ''), { size: 13, color: FADED });
+    const kind = ink(X + 37, name.y + name.height, TYPE[e.type] + (have && e.year ? `  -  ${e.year}` : ''), { size: 14, color: FADED, wrap: WR - 37, spacing: -3 });
     b.add(kind);
-    let ty = Math.max(54, kind.y + kind.height + 3);
+    const ty = Math.max(LY + 44, kind.y + kind.height + 2);
     b.add(scene.add.rectangle(X, ty, WR, 1, 0x7a5230, 0.6).setOrigin(0));
-    ty += 4;
-    // The source sits just above the page turn and wraps onto a second line if it needs one.
-    const by = LY + BOOK.right[3] - 15;
-    const book = ink(X, 0, `Textbook: Chapter ${ch.number}, ${shortTitle(ch)}`, { size: 12, wrap: WR, spacing: -3, color: FADED });
-    book.y = by - 1 - book.height;
-    b.add(book);
-    const bottom = book.y - 3;
 
+    const src = ink(X2, 0, `Textbook: Chapter ${m.number}, ${shortTitle(m)}`, { size: 12, wrap: WR, spacing: -3, color: FADED });
+    src.y = bottom - 6 - src.height;
+    b.add(src);
     if (!have) {
-      const nyd = ink(X, ty, 'Not yet discovered', { size: 16, color: FADED });
-      b.add(nyd);
+      b.add(ink(X, ty + 6, 'Not yet found.', { color: FADED }));
       if (e.hint) {
-        const wl = ink(X, nyd.y + nyd.height + 2, 'Where to look', { color: RED });
-        b.add(wl);
-        b.add(ink(X, wl.y + wl.height, e.hint, { wrap: WR, spacing: -2 }));
+        b.add(ink(X2, LY + 8, 'Where to look', { color: RED }));
+        b.add(ink(X2, LY + 28, e.hint, { wrap: WR, spacing: -2 }));
       }
       return;
     }
-    // The words, shrunk a little if they would run past the bottom.
-    let size = 14, parts;
-    const lay = () => {
-      parts = [];
-      let yy = ty;
-      const put = o => { parts.push(o); b.add(o); yy = o.y + o.height + 2; return o; };
-      if (st.part === 0) put(ink(X, yy, e.text, { size, wrap: WR, spacing: -2 }));
-      else {
-        put(ink(X, yy, 'Why it matters', { size, color: RED }));
-        put(ink(X, yy, e.why, { size, wrap: WR, spacing: -2 }));
-        const links = (e.links || []).filter(id => PD.entries[id]);
-        if (links.length) {
-          yy += 3;
-          const lab = put(ink(X, yy, 'See also:', { size: 13, color: FADED }));
-          let lx = X + lab.width + 5, ly = lab.y;
-          links.forEach(id => {
-            const l = PD.entries[id], known = E.hasEntry(id);
-            const t = ink(lx, ly, known ? l.name : '? ? ?', { size: 13, wrap: WR, spacing: -3, color: known ? BLUE : FADED });
-            if (lx + t.width > X + WR) { lx = X; ly = yy; t.setPosition(lx, ly); }
-            if (known) clickable(t, () => { st.pick = id; st.ch = l.chapter; st.follow = true; st.filter = 0; draw(); });
-            parts.push(t); b.add(t);
-            lx += t.width + 8;
-            yy = ly + t.height + 2;
-          });
-        }
-      }
-      return yy;
+    // Shrink the words a little only if they would run off the page.
+    const fit = (x, y, s, max) => {
+      let size = 16, t = ink(x, y, s, { size, wrap: WR, spacing: -2 });
+      while (t.y + t.height > max && size > 12) { t.destroy(); t = ink(x, y, s, { size: --size, wrap: WR, spacing: -2 }); }
+      b.add(t);
+      return t;
     };
-    while (lay() > bottom && size > 12) { parts.forEach(p => p.destroy()); size--; }
-
-    // Turning the page: the folded corner and a word for each side.
-    if (st.part === 0) {
-      const corner = scene.add.image(RX + LW - 14, LY + BOOK.right[3] - 14, cornerTex(scene)).setOrigin(0);
-      corner.setInteractive({ useHandCursor: true }).on('pointerdown', () => turn(1));
-      b.add(corner);
-      b.add(clickable(ink(RX + LW - 18, by, 'Why it matters >', { size: 13, ox: 1, color: BLUE }), () => turn(1)));
-    } else {
-      b.add(clickable(ink(X, by, '< About', { size: 13, color: BLUE }), () => turn(0)));
+    fit(X, ty + 4, e.text, bottom - 6);
+    b.add(ink(X2, LY + 8, 'Why it matters', { color: RED }));
+    const links = (e.links || []).filter(id => PD.entries[id]);
+    const why = fit(X2, LY + 28, e.why, src.y - 4 - (links.length ? 16 + links.length * 16 : 0));
+    if (links.length) {
+      let y = why.y + why.height + 6;
+      b.add(ink(X2, y, 'See also', { size: 14, color: FADED }));
+      y += 15;
+      links.forEach(id => {
+        const l = PD.entries[id], known = E.hasEntry(id);
+        const t = ink(X2 + 6, y, known ? l.name : 'a missing page', { size: 14, wrap: WR - 6, spacing: -3, color: known ? BLUE : FADED });
+        b.add(known ? clickable(t, () => { st.ch = l.chapter; read(id); }) : t);
+        y += t.height + 1;
+      });
     }
+  };
+
+  const draw = () => root.redraw(b => {
+    closeTab(b, root);
+    if (st.read && PD.entries[st.pick]) drawEntry(b); else drawShelf(b);
   });
 
+  root.onBack = () => { if (!st.read) return false; st.read = false; st.follow = true; draw(); return true; };
   root.onKey = ev => {
-    const items = list(), i = items.findIndex(e => e.id === st.pick);
-    if (ev.key === ' ' || ev.key === 'Enter') turn(1 - st.part);
-    else if (ev.key === 'ArrowDown' || ev.key === 's') { if (i < items.length - 1) { st.pick = items[i + 1].id; st.follow = true; draw(); } }
-    else if (ev.key === 'ArrowUp' || ev.key === 'w') { if (i > 0) { st.pick = items[i - 1].id; st.follow = true; draw(); } }
-    else if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft' || ev.key === 'd' || ev.key === 'a') {
-      const k = PD.order.indexOf(st.ch), d = (ev.key === 'ArrowRight' || ev.key === 'd') ? 1 : -1;
-      st.ch = PD.order[(k + d + PD.order.length) % PD.order.length]; st.page = 0; st.pick = null; draw();
+    const items = list(), i = items.findIndex(e => e.id === st.pick), k = ev.key;
+    if (k === ' ' || k === 'Enter') {
+      if (st.read) { st.read = false; st.follow = true; draw(); } else if (st.pick) read(st.pick);
+    } else if (k === 'ArrowDown' || k === 's' || k === 'ArrowUp' || k === 'w') {
+      const next = items[i + (k === 'ArrowDown' || k === 's' ? 1 : -1)];
+      if (next) { st.pick = next.id; st.follow = true; draw(); }
+    } else if (k === 'ArrowRight' || k === 'ArrowLeft' || k === 'd' || k === 'a') {
+      const n = shelf.findIndex(c => c.id === st.ch), d = (k === 'ArrowRight' || k === 'd') ? 1 : -1;
+      st.read = false;
+      go(shelf[(n + d + shelf.length) % shelf.length].id);
     }
   };
   draw();
 }
 
-// ---------- achievements ----------
+// ---------- achievements: the Lantern Keeper reads your deeds ----------
+
+function keeperLines(got, all, latest) {
+  if (!got) return 'The tree is quiet, traveler. Do one brave thing and I will sing about it. Badly.';
+  const last = latest ? `Newest verse: "${latest.name}." I rhymed it with nothing.` : '';
+  if (got === all) return `All ${all} deeds! I have run out of verses and lantern oil. ${last}`;
+  return `${got} deed${got === 1 ? '' : 's'} to your name! The leaves will not stop talking about it. ${last}`;
+}
 
 export function openAchievements(scene) {
   if (scene.overlay && scene.overlay.isProgress) return;
   ready(scene, () => {
-    const root = sheet(scene, 'ACHIEVEMENTS');
-    const st = { page: 0 };
-    const PER = 8;
+    const root = sheet(scene);
+    const { ink, clickable, paginate, measure, closeTab } = pens(scene);
+    const [LX, LY, LW, LH] = BOOK.left, [RX] = BOOK.right;
+    const bottom = LY + LH, st = { page: 0 };
+    let pages = [[]];
+    const descStyle = { size: 14, wrap: LW - 34, spacing: -3 };
     const draw = () => root.redraw(b => {
-      const all = PD.achievements, got = all.filter(a => progress().ach[a.id]).length;
-      b.add(small(scene, W / 2, 32, `${got} of ${all.length} earned`, { ox: 0.5, color: SOFT }));
-      const pages = Math.ceil(all.length / PER);
-      all.slice(st.page * PER, st.page * PER + PER).forEach((a, i) => {
-        const x = 24 + (i % 2) * 218, y = 48 + Math.floor(i / 2) * 48;
-        const have = !!progress().ach[a.id];
-        b.add(scene.add.rectangle(x, y, 212, 44, have ? 0x2a2040 : 0x17121f).setOrigin(0).setStrokeStyle(1, have ? 0xffd75e : a.locked ? 0x3a3450 : 0x4a4060));
-        // A star: lit when earned.
-        const sx = x + 11, sy = y + 12;
-        b.add(scene.add.star(sx, sy, 5, 3, 7, have ? 0xffd75e : 0x3a3450).setStrokeStyle(1, have ? 0xfff3b0 : 0x5a5070));
-        b.add(small(scene, x + 22, y + 3, a.name, { color: have ? GOLD : a.locked ? DIM : '#ffffff' }));
-        b.add(txt(scene, x + 22, y + 15, a.locked || a.desc, { size: 12, wrap: 186, color: a.locked ? DIM : SOFT, spacing: -3 }));
-        const pr = !have && !a.locked && E.achProgress(a);
-        if (pr) {
-          b.add(txt(scene, x + 206, y + 3, `${Math.min(pr[0], pr[1])}/${pr[1]}`, { size: 12, ox: 1, color: CYAN }));
-          const bar = new Bar(scene, x + 22, y + 29, 120, 2, 0x7df0ff);
-          bar.set(pr[0] / pr[1]);
-          bar.frame.setStrokeStyle(0);
-          bar.parts.forEach(p => b.add(p));
-        }
+      closeTab(b, root);
+      b.add(clickable(ink(10, 6, '< Codex', { size: 14, color: '#e8c070' }), () => { root.close(); scene.time.delayedCall(0, () => openCodex(scene)); }));
+      const all = PD.achievements, mine = progress().ach;
+      const got = all.filter(a => mine[a.id]);
+      const latest = got.slice().sort((a, c) => mine[c.id] - mine[a.id])[0];
+
+      b.add(scene.add.image(LX + LW / 2, LY + 10, keeperTex(scene)).setOrigin(0.5, 0).setScale(3));
+      b.add(ink(LX + LW / 2, LY + 114, 'Lantern Keeper', { ox: 0.5, color: RED }));
+      b.add(ink(LX + 14, LY + 136, keeperLines(got.length, all.length, latest), { size: 14, wrap: LW - 28, spacing: -2 }));
+
+      b.add(ink(RX + 12, LY + 6, `Deeds  ${got.length} of ${all.length}`, { color: RED }));
+      const top = LY + 26;
+      pages = paginate(all, bottom - 22 - top, a => 16 + measure(a.locked || a.desc, descStyle) + 5);
+      st.page = Math.max(0, Math.min(st.page, pages.length - 1));
+      let y = top;
+      pages[st.page].forEach(a => {
+        const have = !!mine[a.id], pr = !have && !a.locked && E.achProgress(a);
+        const desc = ink(RX + 16, y + 15, a.locked || a.desc, { ...descStyle, color: have ? INK : FADED });
+        const h = desc.height + 17;
+        const box = scene.add.rectangle(RX + 10, y, LW - 20, h, have ? 0xf6e2a8 : 0x000000, have ? 0.55 : 0).setOrigin(0).setStrokeStyle(1, have ? 0x8e2a2a : 0xb09868);
+        b.add(box);
+        b.add(desc);
+        b.add(ink(RX + 16, y + 1, a.name, { color: have ? INK : FADED }));
+        const tag = have ? 'done' : pr ? `${Math.min(pr[0], pr[1])}/${pr[1]}` : '';
+        if (tag) b.add(ink(RX + LW - 16, y + 2, tag, { size: 14, ox: 1, color: have ? RED : FADED }));
+        y += h + 4;
       });
-      if (pages > 1) {
-        b.add(small(scene, W / 2, 250, `${st.page + 1} / ${pages}`, { ox: 0.5, oy: 0.5, color: DIM }));
-        if (st.page > 0) b.add(button(scene, W / 2 - 70, 244, 40, 13, '<', () => { st.page--; draw(); }, { size: 12 }));
-        if (st.page < pages - 1) b.add(button(scene, W / 2 + 30, 244, 40, 13, '>', () => { st.page++; draw(); }, { size: 12 }));
-      }
+      const py = bottom - 19, mid = RX + LW / 2;
+      b.add(ink(mid, py, `${st.page + 1} / ${pages.length}`, { size: 14, ox: 0.5, color: FADED }));
+      if (st.page > 0) b.add(clickable(ink(mid - 36, py, '< back', { size: 14, ox: 1, color: BLUE }), () => { st.page--; draw(); }));
+      if (st.page < pages.length - 1) b.add(clickable(ink(mid + 36, py, 'more >', { size: 14, color: BLUE }), () => { st.page++; draw(); }));
     });
     root.onKey = ev => {
-      const pages = Math.ceil(PD.achievements.length / PER);
-      if ((ev.key === 'ArrowRight' || ev.key === 'd') && st.page < pages - 1) { st.page++; draw(); }
+      if ((ev.key === 'ArrowRight' || ev.key === 'd') && st.page < pages.length - 1) { st.page++; draw(); }
       if ((ev.key === 'ArrowLeft' || ev.key === 'a') && st.page > 0) { st.page--; draw(); }
     };
     draw();

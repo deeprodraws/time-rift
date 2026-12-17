@@ -3,10 +3,13 @@
 // the achievements. Adding a chapter is one data file and
 // one line in the index: no code changes.
 
+import { unitOf, chapNo } from '../core/islands.js';
+
 const D = {
   ready: false,
   chapters: {},     // chapter id -> chapter progress (see below)
   order: [],        // chapter ids in Codex order
+  shelf: [],        // every chapter of the game, written or not: {id, number, title, unit}
   entries: {},      // entry id -> entry (with .chapter)
   secrets: {},      // secret id -> secret (with .chapter)
   achievements: [], // in display order
@@ -63,6 +66,7 @@ export function loadProgressData() {
       D.chapters[ch.id] = ch;
       D.order.push(ch.id);
     });
+    D.shelf = (chapterIndex.chapters || []).map(m => ({ id: m.id, number: chapNo(m), title: m.title, unit: unitOf(m) })).sort((a, b) => a.number - b.number);
     D.achievements = ach.achievements || [];
     D.achievements.forEach(a => { D.achById[a.id] = a; });
     // Learning minigames are matched by their spec object (the same module the chapter imports).
