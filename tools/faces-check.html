@@ -6,7 +6,7 @@
 <pre id="out">running</pre>
 <script type="module">
 const q = new URLSearchParams(location.search), id = q.get('chapter');
-const { paint, SIZE, SKINS, INK, MOODS } = await import('/src/portraits/rig.js');
+const { paint, SIZE, SKINS, INK, MOODS, hatFit } = await import('/src/portraits/rig.js');
 const cast = id ? (await import(`/src/portraits/cast/${id}.js`)).default : (await import('/src/portraits/cast16.js')).CAST16;
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 const is = (d, i, cols) => cols.some(c => d[i] === c[0] && d[i + 1] === c[1] && d[i + 2] === c[2]);
@@ -17,8 +17,12 @@ for (const name in cast) {
     const cv = document.createElement('canvas'); cv.width = cv.height = SIZE;
     const c = cv.getContext('2d', { willReadFrequently: true });
     try { paint(c, spec, mood); } catch (e) { problems.push(`${name} ${mood}: does not draw (${e.message})`); continue; }
+    hatFit.spill = 0;
     const d = c.getImageData(0, 0, SIZE, SIZE).data, solid = (x, y) => d[(y * SIZE + x) * 4 + 3] > 0;
     const say = what => { if (!seen.has(what)) { seen.add(what); problems.push(`${name} (${mood}): ${what}`); } };
+
+    // the rig trims any cheek or temple that sticks out past the hat or hair; a lot trimmed means the hat is drawn too narrow
+    if (hatFit.spill > 40) say(`the hat or hair is much narrower than the head (${hatFit.spill}px of face trimmed): widen the hat`);
 
     // cut off by the edge of the picture
     for (let x = 0; x < SIZE; x++) if (solid(x, 0)) { say('runs off the top of the picture'); break; }

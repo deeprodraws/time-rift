@@ -105,6 +105,11 @@ export function paint(c, spec, mood = 'neutral') {
   }
   if (spec.old) { F.L(skin[1], [[48, 50], [52, 55], [50, 59]]); F.L(skin[1], [[33, 50], [32, 56]]); F.L(skin[1], [[36, 27], [52, 26]]); F.L(skin[1], [[59, 40], [62, 39]]); F.L(skin[1], [[59, 43], [62, 45]]); }
   if (spec.stubble) { fc.globalCompositeOperation = 'source-atop'; for (let x = 23; x < 68; x += 2) for (let y = 53; y < 66; y += 2) if ((x + y) % 4 === 0 && (y > 56 || x < 33 || x > 54)) F.D(skin[1], x, y); }
+  // The hat or hair is drawn first, on its own layer, and the face is trimmed to it:
+  // skin may never reach past the end of the hat or hair, and the beard, which
+  // follows the face, can not either. Below the brim the face eases back out.
+  const hat = spec.hat ? hatLayer(spec, hair, f) : null;
+  if (hat && !spec.bald) trimFace(sheet, hat.data, hat.bottom);   // a bald crown is its own shape
   c.drawImage(sheet, 0, 0);
 
   // Paint that can only land on the face. Facial hair drawn with it reaches the
@@ -119,13 +124,11 @@ export function paint(c, spec, mood = 'neutral') {
     c.drawImage(part, 0, 0);
   };
 
-  k.hat.onFace = H.onFace;
   const beard = spec.beard;
   if (beard === 'full' || beard === 'long' || beard === 'jaw') {
     const drop = beard === 'long' ? 14 : beard === 'full' ? 5 : 2, thin = beard === 'jaw';
-    // the sideburn starts at the ear, not at the hat, and stays thin there, so the face keeps its own outline above the cheek
-    const inner = thin ? [[60, 49], [57, 58], [46, 63], [34, 60], [30, 52]] : [[60, 49], [57, 55], [48, 60], [36, 56], [31, 52]];
-    H.onFace(hair[1], [[90, 46], [64, 46], ...inner, [26, 49], [-2, 49], [-2, 92], [90, 92]]);
+    const inner = thin ? [[58, 46], [56, 57], [46, 63], [34, 60], [31, 50]] : [[58, 46], [56, 54], [48, 60], [36, 56], [32, 49]];
+    H.onFace(hair[1], [[90, 39], [60, 39], ...inner, [27, 45], [-2, 45], [-2, 92], [90, 92]]);
     // hanging below the chin
     const chin = Math.max(...jaw.map(p => p[1]));
     const low = jaw.filter(p => p[1] >= 55), d = thin ? drop : 2;   // along the jaw, so no skin shows under the edge
@@ -173,7 +176,10 @@ export function paint(c, spec, mood = 'neutral') {
     H.L(spec.glasses, [[38, 40], [45, 40]]); H.L(spec.glasses, [[59, 40], [65, 41]]);
   }
 
-  if (spec.hat) spec.hat(k.hat, hair);
+  if (hat) {
+    c.drawImage(hat.layer, 0, 0);
+    hat.onFace.forEach(([col, pts]) => H.onFace(col, pts));   // facial hair the hat asked for
+  }
   if (spec.item) {
     // What the body holds never crosses the face: it is painted on its own
     // sheet, the face is cut out of it, then it goes on. Pipes and the like
@@ -191,6 +197,64 @@ export function paint(c, spec, mood = 'neutral') {
   if (mood === 'worried') { H.B('#9cd8f0', [[23, 31], [26, 37], [23, 40], [20, 37]]); H.D('#ffffff', 22, 36); }
   c.restore();
   outline(c);
+}
+
+export const hatFit = { spill: 0 };   // for tools/faces-check: pixels trimmed off the face
+function hatLayer(spec, hair, f) {
+  const layer = document.createElement('canvas');
+  layer.width = layer.height = SIZE;
+  const lc = layer.getContext('2d', { willReadFrequently: true });
+  lc.translate(0, HEADROOM);
+  const hb = brushes(lc, f, spec.child ? 0.84 : 1).hat, onFace = [];
+  hb.onFace = (col, pts) => onFace.push([col, pts]);   // replayed once the face is final
+  spec.hat(hb, hair);
+  lc.setTransform(1, 0, 0, 1, 0, 0);
+  const data = lc.getImageData(0, 0, SIZE, SIZE).data;
+  // the brim: the lowest rows above the eyes where the hat is wide (hanging locks and ties do not count)
+  let bottom = -1;
+  for (let y = 0; y <= 46; y++) { const [a, z] = rowSpan(data, y); if (a >= 0 && z - a >= 28) bottom = y; }
+  return { layer, data, bottom, onFace };
+}
+
+function rowSpan(d, y) { let a = -1, z = -1; for (let x = 0; x < SIZE; x++) if (d[(y * SIZE + x) * 4 + 3] > 0) { if (a < 0) a = x; z = x; } return [a, z]; }
+
+function trimFace(sheet, hd, bottom) {
+  if (bottom < 0) return;
+  const sc = sheet.getContext('2d', { willReadFrequently: true });
+  const img = sc.getImageData(0, 0, SIZE, SIZE), fd = img.data;
+  const [ba, bz] = rowSpan(hd, bottom);
+  let cut = 0;
+  for (let y = 0; y < SIZE; y++) {   // y is a row of the sheet, which sits HEADROOM higher than the picture
+    const py = y + HEADROOM;
+    let lo, hi;
+    if (py <= bottom) { [lo, hi] = rowSpan(hd, py); if (lo < 0 || hi - lo < 28) continue; }   // only the brim rows, not the rounded crown above them
+    else { const e = py - bottom; if (e > 50) break; lo = ba - e / 4; hi = bz + e / 4; }
+    for (let x = 0; x < SIZE; x++) {
+      if ((x < lo || x > hi) && fd[(y * SIZE + x) * 4 + 3] > 0) { fd[(y * SIZE + x) * 4 + 3] = 0; cut++; }
+    }
+  }
+  hatFit.spill = cut;
+  if (!cut) return;
+  // trimming can leave a few pixels of cheek cut off from the rest: drop them
+  const lab = new Int32Array(SIZE * SIZE), size = [0];
+  for (let i = 0; i < SIZE * SIZE; i++) {
+    if (lab[i] || !fd[i * 4 + 3]) continue;
+    const id = size.length; size.push(0);
+    const st = [i]; lab[i] = id;
+    while (st.length) {
+      const q = st.pop(); size[id]++;
+      const x = q % SIZE, y = (q - x) / SIZE;
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const u = x + dx, v = y + dy;
+        if (u < 0 || v < 0 || u >= SIZE || v >= SIZE) continue;
+        const j = v * SIZE + u;
+        if (!lab[j] && fd[j * 4 + 3]) { lab[j] = id; st.push(j); }
+      }
+    }
+  }
+  const main = size.indexOf(Math.max(...size.slice(1)));
+  for (let i = 0; i < SIZE * SIZE; i++) if (lab[i] && lab[i] !== main) fd[i * 4 + 3] = 0;
+  sc.putImageData(img, 0, 0);
 }
 
 function mouth(H, kind, skin, spec) {
