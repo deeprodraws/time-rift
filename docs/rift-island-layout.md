@@ -105,3 +105,10 @@ is now cut from it. This replaces F.
 - Ten gates, three chapters each, clockwise from the south. Names and people are in `src/core/islands.js`.
 - Doors: tavern down the front stairs, Arena north-east, Memory Tree (Codex) east, pagoda (achievements) west.
 - Check it with `tools/shots/hub.mjs`.
+
+### D's notes, done the same day
+- People now use the sprites from the rest of the game. Only the cat is from the picture.
+- The court has steps all the way round. `hub.mjs` walks off it between the gates and into every gate.
+- The floor hourglass is a plain compass star.
+- Calmer art: the script draws paving, court, steps and gates in the game's flat style, and the rest of the
+  picture has less speckle and 72 colours. Keep new hub art this plain.

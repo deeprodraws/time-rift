@@ -68,13 +68,13 @@ function hub(locked, map) {
   const warm = 0xffb050, blue = 0x7a6aff;
   return {
     name: 'Rift Island', tex: 'hub', picture: true, portals,
-    spawn: { x: 418, y: 232 },
+    spawn: { x: 418, y: 254 },
     zoom: 1,
     weather: 'blossom',
     // x, y, colour, size, strength
     glows: [
       ...[[283, 121], [344, 86], [492, 86], [551, 121], [622, 167], [728, 140], [207, 273], [111, 171], [109, 219], [375, 409], [486, 384], [488, 409]].map(([x, y]) => [x, y, warm, 0.45, 0.35]),
-      [418, 226, blue, 1.5, 0.3], [418, 66, warm, 0.7, 0.25], [650, 130, warm, 0.9, 0.35], [648, 51, 0xffd070, 0.8, 0.35],
+      [418, 246, blue, 1.2, 0.2], [418, 66, warm, 0.7, 0.25], [650, 130, warm, 0.9, 0.35], [648, 51, 0xffd070, 0.8, 0.35],
       [742, 205, 0xffb040, 1.7, 0.35], [740, 258, 0xff9a40, 0.8, 0.35], [656, 312, 0xa060ff, 0.5, 0.5], [189, 36, 0x9fb0ff, 1.1, 0.3]
     ],
     signs: [
@@ -92,7 +92,7 @@ function hub(locked, map) {
 
 // The people on the hub. `talks` are said in turn, one set per chat.
 const HUB_PEOPLE = [
-  { name: 'The Keeper', sprite: 'rift_keeper', x: 384, y: 380, talks: [
+  { name: 'The Keeper', sprite: 'vizier', x: 384, y: 380, talks: [
     ['Oh! A traveler. The rifts spat you out too? Happens to the best of us.',
       'Welcome to Rift Island. Ten gates ring the circle. The sign on each one tells you which chapters wait inside.',
       'The golden tree to the east remembers what you find. The Arena above it tests it.',
@@ -101,18 +101,18 @@ const HUB_PEOPLE = [
     ['Beat a boss and the rift drops you right back here. Rude, but reliable.'],
     ['Press ESC if you want to leave the island. I will not take it personally. Much.']
   ] },
-  { name: 'The Chronicler', sprite: 'rift_explorer', x: 601, y: 372, flip: true, talks: [
+  { name: 'The Chronicler', sprite: 'chronicler', x: 601, y: 372, flip: true, talks: [
     ['The Memory Tree is the Codex. Stand under it, or press C anywhere on the island.'],
     ['I write down everything that happens here. Today a traveler arrived and the cat ignored them. Riveting.']
   ] },
-  { name: 'The Gatekeeper', sprite: 'rift_ranger', x: 316, y: 366, talks: [
+  { name: 'The Gatekeeper', sprite: 'innkeeper', x: 316, y: 366, talks: [
     ['The gates run like a clock. Start at the south one and go round to your left: 1 to 3, 4 to 6, and so on.'],
     ['I went through the gate on the left once. Came back with sand in both boots and a goat.']
   ] },
-  { name: 'The Weaver', sprite: 'rift_weaver', x: 350, y: 388, talks: [
+  { name: 'The Weaver', sprite: 'weaver', x: 350, y: 388, talks: [
     ['I wove every banner on this island. Yes, they all have an hourglass. I only know how to do the hourglass.']
   ] },
-  { name: 'The Monk', sprite: 'rift_monk', x: 516, y: 374, talks: [
+  { name: 'The Monk', sprite: 'monk', x: 516, y: 374, talks: [
     ['Over the red bridge stands the Pagoda of Honors. It shows what you have achieved.'],
     ['I came here to find silence. Then they gave the cat a bell.']
   ] },
