@@ -5,6 +5,7 @@
 // TRACKS and call music.play('name').
 
 import { TRACKS as PLACE_TRACKS, trackFor } from './soundtrack.js';
+import { LOOP_ENDS } from './loopends.js';
 
 const TRACKS = {
   // Title + cutscenes: slow plucked arpeggios in the Japanese "in" scale (D Eb G A Bb).
@@ -280,7 +281,38 @@ const ADVENTURE = 'assets/music/sands-of-home.mp3', BOSS = 'assets/music/boss-bl
 // written for the chapter's region; the fight has its own.
 const FILES = { story: ADVENTURE, caravan: ADVENTURE, world: ADVENTURE, bazaar: 'assets/music/bazaar-stroll.mp3', battle: BOSS };
 const FILE_VOLUME = 0.4;
-let tape = null, tapeName = null;
+let tape = null, tapeName = null, looper = null;
+
+// How a recording comes round again (see loopends.js). A quiet ending fades out
+// and starts over. A loud one finishes, rests, then starts over. A file with no
+// entry rests too.
+const FADE_OUT = 3, REST_MS = 2500;
+function restart(a) {
+  a._rest = 0; a._fading = false;
+  a.currentTime = 0;
+  a.volume = muted ? 0 : FILE_VOLUME;
+  a.play().catch(() => {});
+}
+function loopTick() {
+  const a = tape;
+  if (!a) return;
+  if (a._rest) { if (performance.now() >= a._rest) restart(a); return; }
+  const { fade: from, gap: end } = a._ends, t = a.currentTime;
+  if (from !== undefined) {
+    const k = (t - from) / FADE_OUT;
+    if (k >= 1 || a.ended) restart(a);
+    else if (k > 0) {
+      clearInterval(a._fade);
+      a._fading = true;
+      a.volume = muted ? 0 : FILE_VOLUME * (1 - k);
+    }
+  } else if (a.ended || (end !== undefined && t >= end)) {
+    a.pause();
+    a._rest = performance.now() + REST_MS;
+  }
+}
+// play() on a finished or resting track would cut the rest short.
+const resume = a => { if (a.paused && !a._rest && !a.ended) a.play().catch(() => {}); };
 
 function fade(a, to, ms, then) {
   const from = a.volume, t0 = performance.now();
@@ -299,11 +331,13 @@ function stopTape() {
 }
 function playTape(name) {
   const file = FILES[name];
-  if (tape && tapeName === file) { tape.playbackRate = 1; if (tape.paused) tape.play().catch(() => {}); return true; }
+  if (tape && tapeName === file) { tape.playbackRate = 1; resume(tape); return true; }
   stopTape();
   try {
     const a = new Audio(file);
-    a.loop = true; a.preload = 'auto'; a.volume = 0;
+    a.preload = 'auto'; a.volume = 0;
+    a._ends = LOOP_ENDS[file] || {};
+    if (!looper) looper = setInterval(loopTick, 100);
     a.addEventListener('error', () => {
       Object.keys(FILES).forEach(k => { if (FILES[k] === file) delete FILES[k]; });
       if (tape === a) { tape = null; tapeName = null; begin(); }
@@ -348,11 +382,11 @@ export const music = {
     for (const k in map) if (!TRACKS[k]) TRACKS[k] = TRACKS[fallbacks[k] || 'world'];
   },
   // For tests: what is playing right now.
-  state() { return { wanted, file: tapeName, playing: !!tape && !tape.paused, seconds: tape ? tape.currentTime : 0, chiptune: !!cur }; },
+  state() { return { wanted, file: tapeName, playing: !!tape && !tape.paused, resting: !!(tape && tape._rest), seconds: tape ? tape.currentTime : 0, chiptune: !!cur }; },
   setRate(r) { rate = r; if (tape) tape.playbackRate = Math.min(1.25, r); },
   setMuted(m) {
     muted = m;
-    if (tape) { clearInterval(tape._fade); tape.volume = m ? 0 : FILE_VOLUME; }
+    if (tape) { clearInterval(tape._fade); tape.volume = m ? 0 : FILE_VOLUME; if (tape._fading) loopTick(); }
     if (master) master.gain.value = m ? 0 : VOLUME;
   },
   // Browsers only allow sound after a user gesture; main.js calls this on the first one.
@@ -369,7 +403,7 @@ export const music = {
         begin();
       }
       if (ctx.state === 'suspended') ctx.resume();
-      if (tape && tape.paused) tape.play().catch(() => {});
+      if (tape) resume(tape);
     } catch (e) { /* audio is optional */ }
   }
 };
