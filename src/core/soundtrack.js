@@ -21,7 +21,12 @@ export const TRACKS = {
   ch16_ports: [M + 'ch16/ch16-ports.mp3', 'caravan'],
   ch16_boss: [M + 'ch16/ch16-boss.mp3', 'battle'],
   ch17_story: [M + 'ch17/ch17-story.mp3', 'story'],
-  ch17_cities: [M + 'ch17/ch17-cities.mp3', 'europe']
+  ch17_cities: [M + 'ch17/ch17-cities.mp3', 'europe'],
+  ch17_boss: [M + 'ch17/ch17-boss.mp3', 'battle'],
+  ch18_story: [M + 'ch18/ch18-story.mp3', 'story'],
+  ch18_colonies: [M + 'ch18/ch18-colonies.mp3', 'ocean'],
+  ch18_boss: [M + 'ch18/ch18-boss.mp3', 'battle'],
+  ch19_story: [M + 'ch19/ch19-story.mp3', 'story']
 };
 
 const each = (ids, track) => Object.fromEntries(ids.map(id => [id, track]));
@@ -44,10 +49,19 @@ const CHAPTERS = {
     areas: each(['calicut', 'malacca', 'beijing', 'nagasaki'], 'ch16_ports'),
     boss: 'ch16_boss'
   },
-  // No boss track yet (the shared battle tune plays): TR Ch17 Boss is next to download.
   'ch17-industrial-west': {
     story: 'ch17_story',
-    areas: each(['paris', 'mill', 'berlin', 'london', 'sydney', 'station'], 'ch17_cities')
+    areas: each(['paris', 'mill', 'berlin', 'london', 'sydney', 'station'], 'ch17_cities'),
+    boss: 'ch17_boss'
+  },
+  'ch18-industrialization-imperialism': {
+    story: 'ch18_story',
+    areas: each(['batavia', 'plassey', 'calcutta', 'delhi', 'natal', 'honolulu'], 'ch18_colonies'),
+    boss: 'ch18_boss'
+  },
+  // Walking and boss tracks not downloaded yet.
+  'ch19-consolidation-of-latin-america': {
+    story: 'ch19_story'
   }
 };
 
