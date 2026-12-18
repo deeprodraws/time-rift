@@ -406,6 +406,43 @@ function paintBeijing(scene) {
     roof(GREYTILE, 0, 2, 208, 12, { lift: 1, top: 0.9 });
   });
 
+
+  // A guardian lion on a carved plinth, as stood before Ming gates. Lit from the upper left.
+  T('c16_lion', 30, 38, p => {
+    const { R, A, E, cast, block, grain } = p, ST = '#cfc7b2';
+    cast(2, 36, 24, 3);
+    block('#d8d0bc', 3, 26, 24, 11); grain('#d8d0bc', 4, 27, 22, 9, 0.12, 2);
+    R(sh('#d8d0bc', 1), 3, 26, 24, 1); R(sh('#d8d0bc', -1.2), 3, 31, 24, 1); R('#8a8070', 8, 33, 14, 1);
+    for (const x of [7, 14, 21]) { R(sh('#d8d0bc', -0.9), x, 28, 1, 3); R(sh('#d8d0bc', 0.8), x + 1, 28, 1, 3); }
+    // haunches and chest
+    E(sh(ST, -0.7), 18, 22, 7, 6); E(ST, 17, 21, 6, 5); E(sh(ST, 0.8), 15, 19, 3, 2);
+    E(sh(ST, -0.4), 11, 22, 5, 5); E(ST, 10, 21, 4, 4);
+    R(sh(ST, -1), 7, 23, 4, 4); R(ST, 7, 23, 3, 4); R(sh(ST, -1.3), 7, 26, 4, 1);   // forelegs
+    R(sh(ST, -1), 12, 23, 4, 4); R(ST, 12, 23, 3, 4); R(sh(ST, -1.3), 12, 26, 4, 1);
+    E(sh(ST, -0.5), 5, 26, 2, 2); E(sh('#c8a050', 0), 5, 26, 1.5, 1.5);   // the ball under the paw
+    // the head with its curled mane and open mouth
+    E(sh(ST, -0.9), 10, 11, 8, 8); E(ST, 9, 10, 7, 7);
+    for (const [cx, cy] of [[4, 12], [6, 17], [10, 18], [14, 16], [15, 10], [13, 5], [8, 3], [4, 6]]) { E(sh(ST, 0.5), cx, cy, 2, 2); R(sh(ST, -1.3), cx - 1, cy + 1, 2, 1); }
+    E(sh(ST, 0.9), 8, 8, 3, 2);
+    R('#2a2028', 6, 9, 2, 2); R('#2a2028', 11, 9, 2, 2); R('#f4f0e0', 6, 9, 1, 1); R('#f4f0e0', 11, 9, 1, 1);
+    R(sh(ST, -1.2), 8, 12, 3, 2); R('#4a2a32', 7, 14, 5, 2); R('#f4f0e0', 8, 14, 1, 1); R('#f4f0e0', 10, 14, 1, 1);
+    R(sh(ST, -1.4), 6, 8, 3, 1); R(sh(ST, -1.4), 11, 8, 3, 1);
+    grain(ST, 4, 4, 16, 18, 0.1, 6);
+  });
+  // A bronze incense burner on three legs, with green age on its shoulders.
+  T('c16_burner', 26, 34, p => {
+    const { R, A, E, cast } = p, BR = '#8a6a34';
+    cast(1, 32, 20, 3);
+    for (const x of [5, 12, 18]) { R(sh(BR, -1.2), x, 24, 3, 8); R(BR, x, 24, 2, 8); R(sh(BR, 1), x, 24, 1, 7); }
+    E(sh(BR, -1), 12, 19, 11, 9); E(BR, 11, 18, 10, 8); E(sh(BR, 1), 8, 14, 5, 3);
+    R(sh(BR, -1.5), 3, 21, 18, 1); R('#2f7a5a', 5, 13, 3, 1); R('#2f7a5a', 13, 12, 2, 2); R('#3f9a72', 9, 22, 4, 1);
+    R(sh(BR, 1.3), 5, 17, 14, 1); R(sh(BR, -0.8), 5, 18, 14, 1);
+    R(BR, 0, 15, 3, 4); R(sh(BR, -1), 1, 16, 2, 2); R(BR, 21, 15, 3, 4); R(sh(BR, -1), 22, 16, 2, 2);   // ear handles
+    R(sh(BR, -1.2), 5, 9, 14, 3); R(BR, 5, 9, 13, 2); R(sh(BR, 1.2), 5, 9, 13, 1);                     // lid
+    E(BR, 12, 6, 3, 3); E(sh(BR, 1), 11, 5, 1.5, 1.5); R(sh(BR, -1.3), 12, 8, 2, 2);
+    A('#ffd58a', 0.5, 7, 13, 10, 1);
+  });
+
   // The examiners' watchtower.
   T('c16_tower', 48, 64, p => {
     const { R, A, cast, roof, pillar } = p;
@@ -557,6 +594,16 @@ function mingCap(col = '#1e1e26') {
     k.locks();
   };
 }
+// The chief examiner's tall black cap: long wings and a teal jewel on the brow.
+function examinerCap(col = '#1c1424', gem = '#48b8b0') {
+  return (P, E, o, back, k) => {
+    P(col, 8, 0, 8, 7); P(sh(col, 1.4), 8, 0, 8, 1, true); P(sh(col, 0.8), 8, 1, 1, 6, true); P(sh(col, -0.8), 15, 1, 1, 6, true);
+    P(col, 3, 4, 18, 2); P(sh(col, 1.2), 3, 4, 18, 1, true); P(sh(col, -1), 3, 6, 18, 1, true);
+    P(col, 2, 3, 2, 3); P(col, 20, 3, 2, 3);
+    if (!back) { P(gem, 11, 4, 2, 2, true); P(sh(gem, 1.5), 11, 4, 1, 1, true); }
+    k.locks();
+  };
+}
 // A scholar's square black hat, as the Jesuits at the Ming court wore it.
 function scholarHat(col = '#22202e') {
   return (P, E, o, back, k) => { P(col, 7, 1, 10, 7); P(sh(col, 1.2), 7, 1, 10, 1, true); P(sh(col, 0.6), 7, 2, 1, 6, true); k.locks(); };
@@ -564,6 +611,9 @@ function scholarHat(col = '#22202e') {
 
 export const CAST = {
   // Calicut
+  // Vasco da Gama: crimson doublet, gold chain, black plumed hat, long black beard (matches his portrait).
+  // (c16_dagama is overridden by the pre-made npcs sheet, which draws him small, so he has his own key.)
+  c16_vasco: { skin: 'fair', tunic: '#8c1c28', legs: '#241c2c', hat: feltHat('#14101a', '#e8b84a'), beard: '#1a1018', beard2: 1, moustache: '#1a1018', collar: '#f4f1e8', sash: GOLDC, trim: GOLDC, item: 'sword', boots: '#2a1c18' },
   c16_dagama: { skin: 'fair', tunic: '#1e2a4a', legs: '#2a2a3a', hat: feltHat('#22202e', '#b8312a'), beard: '#3a2a22', beard2: 1, collar: '#f4f1e8', trim: GOLDC, item: 'sword', boots: '#2a1c18' },
   c16_sailor: { skin: 'fair', tunic: '#8a6a4a', legs: '#4a4458', hat: 'cap', hatCol: '#b8312a', beard: '#5a3a22', item: 'staff' },
   c16_pilot: { skin: 'brown', robe: '#f1ece0', hat: 'turban', hatCol: '#2f5fa8', beard: '#2a1c18', beard2: 1, item: 'scroll' },
@@ -602,6 +652,17 @@ export const CAST = {
   c16_chinese2: { skin: 'pale', tunic: '#3a4a6a', legs: '#22202e', hat: 'cap', hatCol: '#22202e', moustache: '#2a1c18', item: 'staff' },
   c16_potter: { skin: 'pale', robe: '#6a5a4a', hat: 'topknot', hair: '#1a1018', item: lacquerBox },
 };
+// Walking figures that match the dialogue faces (sex, age, skin, headwear).
+Object.assign(CAST, {
+  c16_indianweaver: { skin: 'brown', robe: '#5c48a0', hat: 'longhair', hair: '#2a1c18', sash: '#1c9c7c', item: cloth },
+  c16_spiceseller: { skin: 'brown', robe: '#c87824', hat: 'scarf', hatCol: '#b83458', old: true, item: spiceSack },
+  c16_lacquerseller: { skin: 'pale', robe: '#444490', hat: 'longhair', hair: '#1a1018', item: lacquerBox },
+  c16_chiefexaminer: { skin: 'tan', robe: '#30284c', hat: examinerCap(), beard: '#c9c9c9', beard2: 1, moustache: '#c9c9c9', old: true, collar: '#48b8b0', sash: '#4c4070', trim: '#6a5a9a', item: 'staff' },
+  c16_chineseshipcaptain: { ...CAST.c16_chinese2, old: true },
+  c16_townelder: { ...CAST.c16_headman, old: true },
+  c16_townmagistrate: { ...CAST.c16_magistrate, old: true },
+  c16_pilot: { ...CAST.c16_pilot, old: true }
+});
 
 export function paintArt(scene) {
   paintCalicut(scene);

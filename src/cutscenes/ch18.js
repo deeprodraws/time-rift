@@ -3,7 +3,8 @@
 // See src/core/anime.js for the brushes and ch16.js for a finished chapter.
 
 import { W, H } from '../config.js';
-import { rect, poly, oval, blob, curve, stroke, onto, outline, rnd, mix, wash, cloud } from '../core/anime.js';
+import { rect, poly, oval, blob, curve, stroke, onto, outline, rnd, mix, wash } from '../core/anime.js';
+import { cloud, plume, burst, landing } from './smoke.js';
 import { INK, ease, zoomTo, talkFace, eyes, riftTear, heroParty } from './kit.js';
 import { HERO_FOOT } from './heroes.js';
 
@@ -141,11 +142,8 @@ function redcoat(c, x, y, s, f, i) {
   rect(c, '#f4f0e0', x - 1 * s, y - 13 * s, Math.max(1, s), 6 * s);
   oval(c, '#e0a880', x, y - 16 * s, 2 * s, 2 * s); oval(c, '#f4f0e0', x, y - 18 * s, 3 * s, 1.8 * s);
   stroke(c, '#3a2418', [[x - 1 * s, y - 11 * s], [x - 10 * s, y - 13 * s]], 1);
-  if ((f + i * 5) % 17 < 5) {
-    const k = (f + i * 5) % 17;
-    if (!k) oval(c, '#ffe070', x - 12 * s, y - 13 * s, 3 * s, 2 * s);
-    oval(c, '#e8e4e0', x - (13 + k * 3) * s, y - (13 + k) * s, (2 + k) * s, (1.6 + k * 0.6) * s);
-  }
+  const T = f + i * 5, k = T % 17;
+  if (k < 12) burst(c, (k + 0.5) / 12, x - 11 * s, y - 13 * s, { kind: 'gun', r: 6 * s, dir: Math.PI, seed: i + Math.floor(T / 17), wind: 5 });
 }
 
 function tent(c, x, y, s) {
@@ -243,12 +241,8 @@ function isandlwana(A) {
     path(20, [130, 250], [200, 222], [284, 201], 1, 50, 0.0045);
     path(12, [200, 150], [214, 162], [250, 170], 1, 14, 0.003);
     list.sort((a, b) => a[1] - b[1]).forEach(([x, y, s, step, i, dir]) => warrior(c, x, y, s, step, i, dir));
-    for (let i = 0; i < 4; i++) {
-      const k = ((f + i * 22) % 88) / 88, x = 290 + i * 42 - k * 26, y = 170 - k * 46;
-      c.globalAlpha = 0.6 * (1 - k);
-      for (let j = 0; j < 5; j++) oval(c, j % 2 ? '#f4f0e4' : '#c8c4bc', x + (j - 2) * (3 + k * 8), y - (j % 2) * (2 + k * 7), 4 + k * 8, 3 + k * 5);
-      c.globalAlpha = 1;
-    }
+    // the volleys' smoke hangs over the firing line and drifts off across the camp
+    for (let i = 0; i < 4; i++) burst(c, ((f + i * 22) % 88 + 6) / 94, 292 + i * 40, 178, { kind: 'cannon', r: 15, dir: -Math.PI / 2 - 0.5, seed: i, n: 12, flash: 0.001, glow: null, wind: -26, rise: 1.2, hold: 0.2, cols: ['#a8a89c', '#ccc8bc', '#ece8dc', '#fffcf0'] });
   });
   const man = A.image(induna(A, [0, 0]), -2, 74);
   layerC(A, 'c18_isa_grass', c => {
@@ -565,8 +559,8 @@ function sepoy(c, x, y, s, f, i) {
   oval(c, '#9a6440', x, y - 25 * s, 3 * s, 3 * s); oval(c, i % 3 ? '#e8e0cc' : '#2c4478', x - 0.5 * s, y - 28 * s, 4 * s, 2.6 * s);
   stroke(c, '#3a2418', [[x - 3 * s, y - 17 * s], [x + 13 * s, y - 22 * s]], Math.max(1, 1.6 * s));
   stroke(c, '#d8e0ec', [[x + 13 * s, y - 22 * s], [x + 18 * s, y - 24 * s]], 1);
-  const k = (f + i * 7) % 31;
-  if (k < 7) { if (!k) oval(c, '#ffe070', x + 20 * s, y - 24 * s, 4 * s, 3 * s); oval(c, '#dcd8d4', x + (21 + k * 3) * s, y - (24 + k * 1.3) * s, (2 + k) * s, (1.6 + k * 0.7) * s); }
+  const T = f + i * 7, k = T % 31;
+  if (k < 15) burst(c, (k + 0.5) / 15, x + 18 * s, y - 24 * s, { kind: 'gun', r: 7.5 * s, dir: -0.2, seed: i + Math.floor(T / 31), wind: 7, cols: ['#8c8c98', '#b8b8bc', '#dcdcd8', '#f8f4ec'] });
 }
 
 function mango(c, x, y, s, seed) {
@@ -628,7 +622,7 @@ function plassey(A) {
     for (let i = 0; i < 4; i++) stroke(c, '#c89050', [[418 - Math.cos(i * 0.79) * 11, 213 - Math.sin(i * 0.79) * 11], [418 + Math.cos(i * 0.79) * 11, 213 + Math.sin(i * 0.79) * 11]], 2);
     oval(c, '#c89050', 418, 213, 3, 3);
     const k = f % 40;
-    if (k < 14) { if (k < 2) blob(c, '#ffe070', [[454, 198], [480, 186], [470, 197], [486, 202], [456, 202]]); oval(c, '#e4e0d8', 462 + k * 2, 194 - k * 1.5, 5 + k * 1.4, 4 + k); }
+burst(c, (k + 0.5) / 30, 453, 198, { kind: 'cannon', r: 17, dir: -0.22, seed: Math.floor(f / 40), wind: 10, cols: ['#747884', '#a4a4a8', '#d4d0c8', '#f4f0e4'] });
   });
   const officer = A.image(clive(A, [0, 0]), 14, 68);
   const rain = A.live((c, f) => {
@@ -680,7 +674,7 @@ function plassey(A) {
     const spin = run / 6;
     for (const [w, r] of [[x + 14, 11], [x + 42, 9], [x + 64, 7]]) { const wy = at(w) - r + 2; oval(c, '#140810', w, wy, r, r); oval(c, '#a8443c', w, wy, r - 3, r - 3); stroke(c, '#140810', [[w - Math.cos(spin) * r, wy - Math.sin(spin) * r], [w + Math.cos(spin) * r, wy + Math.sin(spin) * r]], 2); }
     stroke(c, '#d8d0e0', [[x + 14 + Math.cos(spin) * 5, at(x + 14) - 9 + Math.sin(spin) * 5], [x + 42 + Math.cos(spin) * 5, at(x + 42) - 7 + Math.sin(spin) * 5]], 2);
-    for (let i = 0; i < 9; i++) { const k = ((i * 9 + f * 2) % 81) / 81; oval(c, '#4a2c48', x + 66 - k * 200, y - 58 - Math.sin(k * 2) * 28, 6 + k * 24, 5 + k * 13); oval(c, '#c87868', x + 66 - k * 200, y - 62 - Math.sin(k * 2) * 28 - k * 4, 3 + k * 14, 2 + k * 6); }
+    plume(c, f, x + 66, y - 54, { kind: 'funnel', h: 52, r0: 6, r1: 25, wind: -235, bend: 0.85, n: 26, life: 58, fade: 0.55, light: [0.7, 0.6], cols: ['#2c1834', '#502a44', '#8c4850', '#d47c5c', '#ffc080'], glow: ['#8c2818', '#e06020', '#ffc058'], heat: 0.8, reach: 0.1 });
   });
   // a machine gun on its wheels, close to us
   const gun = layerC(A, 'c18_maxim', c => {
@@ -860,9 +854,7 @@ function batavia(A) {
   const dust = A.live((c, f) => {
     if (now < 0) return;
     [96, 168, 264, 336].forEach((x, i) => {
-      const k = (now - (1220 + i * 190)) / 500;
-      if (k <= 0 || k >= 1) return;
-      for (let j = 0; j < 9; j++) oval(c, '#f0d0b0', x + 40 + (j - 4) * 9 * (0.4 + k), 217 - Math.abs(Math.sin(j)) * 8 * k, 6 * (1 - k) + 1, 4 * (1 - k) + 1);
+      landing(c, (now - (1200 + i * 190)) / 700, x + 40, 220, { cols: ['#6c4448', '#b08078', '#f0d0b0', '#fff0dc'] });
     });
   });
   void sky; void dust; void HERO_FOOT;
@@ -945,11 +937,7 @@ function scholar(A, [blink, sway, up]) {
 function steamer(c, x, y, s, f, seed, dir, night) {
   const bob = Math.sin(f / 7 + seed) * 1.2 * s;
   const P = pts => pts.map(([a, b]) => [x + a * s * dir, y + b * s + bob]);
-  for (const fx of [-6, 14]) oval(c, night ? '#26304e' : '#5a3458', x + fx * s * dir, y - 40 * s + bob, 4 * s, 3.4 * s);
-  for (let i = 0; i < 7; i++) {
-    const k = ((i * 11 + f * 1.2 + seed * 7) % 77) / 77;
-    for (const fx of [-6, 14]) oval(c, night ? '#26304e' : '#5a3458', x + (fx - k * 76) * s * dir, y + (-40 - k * 22) * s, (3 + k * 12) * s, (2.4 + k * 7) * s);
-  }
+  for (const fx of [14, -6]) plume(c, f + fx, x + fx * s * dir, y - 37 * s + bob, { kind: 'funnel', h: 24 * s, r0: Math.max(1, 3.2 * s), r1: Math.max(2.4, 11.5 * s), wind: -92 * s * dir, n: s < 0.5 ? 12 : 16, life: 80, seed: seed + fx, light: night ? [-0.4, -0.9] : [0, 0.9], cols: night ? ['#10162c', '#1e2846', '#384668', '#6878a0'] : ['#2c1c3c', '#4c2c50', '#844e68', '#d8806c'] });
   for (const [mx, top] of [[-34, -48], [34, -44]]) { stroke(c, night ? '#0a0c1c' : '#2c1c30', P([[mx, -8], [mx, top]]), 1); stroke(c, night ? '#0a0c1c' : '#2c1c30', P([[mx - 9, top + 10], [mx + 9, top + 10]]), 1); stroke(c, night ? '#141830' : '#3c2838', P([[mx, top], [mx < 0 ? -48 : 49, -10]]), 1); }
   for (const fx of [-8, 12]) { poly(c, night ? '#7a2c34' : '#b8403c', P([[fx, -14], [fx - 2, -36], [fx + 6, -36], [fx + 8, -14]])); poly(c, '#141020', P([[fx - 2, -36], [fx - 2, -31], [fx + 6, -31], [fx + 6, -36]])); }
   poly(c, night ? '#3c4464' : '#e8d8c4', P([[-24, -18], [28, -18], [28, -9], [-26, -9]]));

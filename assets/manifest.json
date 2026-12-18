@@ -1,5 +1,8 @@
 {
   "images": {
+    "rift_island": "rift/island.png",
+    "rift_parts": "rift/parts.png",
+    "rift_walk": "rift/walk.png",
     "hero_knight": "people/hero_knight.png",
     "hero_knight_w": "people/hero_knight_w.png",
     "hero_knight_u": "people/hero_knight_u.png",

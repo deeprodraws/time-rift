@@ -3098,7 +3098,7 @@
       },
       {
        "name": "Harbor Boatman",
-       "sprite": "c21_boatman",
+       "sprite": "c21_harborboatman",
        "talk": [
         {
          "lines": [

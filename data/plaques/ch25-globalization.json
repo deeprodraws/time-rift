@@ -1,0 +1,54 @@
+{
+  "kerala": [
+    {"at": [10, 5], "name": "The Big Dish", "text": ["By the mid-1960s a system of satellites linked the continents. TV pictures and phone calls could cross the world.", "In 1990 the World Wide Web joined in. Messages could now arrive almost at once."]},
+    {"at": [23, 11], "name": "TV Shop Window", "text": ["Shows and music from many countries play here. India has its own huge film industry, called Bollywood.", "Bollywood mixes Indian stories with some Hollywood methods. People far from India watch it too."]},
+    {"at": [35, 10], "name": "Bottling Plant", "text": ["A soft drink plant in Kerala was accused of spoiling the local water.", "Big companies bring jobs and goods. People also ask what those companies do to land and water."]},
+    {"at": [11, 20], "name": "Pageant Stage", "text": ["Officials in Kerala tried a contest with traditional dress and questions on local culture.", "It failed. Those who wanted to compete did not know the old ways, and those who knew them stayed away."]},
+    {"at": [28, 18], "name": "Village Well", "text": ["Globalization did not reach everyone equally. By 2008 only about a third of the world could get on the Internet.", "In much of the countryside of South Asia it still felt far away."]},
+    {"at": [20, 20], "name": "Jetty", "text": ["Many people from Kerala worked abroad, most of all in the Persian Gulf.", "When migrants came home they brought new styles and ideas. They belonged to two cultures at once."]}
+  ],
+  "halls": [
+    {"at": [21, 9], "name": "Security Council Table", "text": ["The UN Security Council can send forces to keep the peace. All five permanent members must agree on big steps.", "That rule kept it out of quarrels between the great powers."]},
+    {"at": [6, 9], "name": "Money Fund Desk", "text": ["The International Monetary Fund helps keep currencies steady. It lends to countries in short-term trouble.", "Its founders remembered how the world economy broke down in the 1930s."]},
+    {"at": [12, 9], "name": "World Bank Desk", "text": ["The World Bank first lent money to rebuild after the war. Later it lent to poorer regions to help them grow."]},
+    {"at": [30, 9], "name": "World Trade Desk", "text": ["The World Trade Organization started in 1995. It works to lower tariffs and other barriers to trade.", "Regional groups such as the European Union and NAFTA opened borders to trade as well."]},
+    {"at": [12, 22], "name": "Human Rights Desk", "text": ["The Universal Declaration of 1948 named rights such as freedom of religion and access to education.", "Not every country kept its promises. Even so, child labor and child marriage became less common."]},
+    {"at": [19, 20], "name": "The Globe", "text": ["A conference on the environment, a plan against a disease, a trade deal. More and more problems were shared.", "Seven leading industrial powers used to meet each year. After 2008 a larger Group of 20 took the lead."]},
+    {"at": [38, 24], "name": "Press Room", "text": ["Groups such as Amnesty International speak up for human rights. By the 1990s people signed petitions on the Internet.", "Some nations say world bodies meddle in their own affairs."]}
+  ],
+  "port": [
+    {"at": [18, 9], "name": "Company Office", "text": ["Multinational companies make and sell goods in many countries at once.", "Many are richer and more powerful than the governments of the places where they work."]},
+    {"at": [13, 21], "name": "Loading Crane", "text": ["Cars put together in the United States used parts from Japan, Korea and Mexico.", "Some Japanese cars had more American parts in them than cars from Detroit did."]},
+    {"at": [27, 21], "name": "Second Crane", "text": ["Firms looked for low wages and weak rules. When a better place appeared, they moved.", "The workers and buildings they left behind had to manage alone."]},
+    {"at": [8, 5], "name": "Stacked Boxes", "text": ["Trade grew quickly after World War II. Goods that once stayed near home now crossed oceans.", "By the 1980s foreign business made up a quarter or more of American company profits."]},
+    {"at": [33, 19], "name": "Factory Goods", "text": ["American firms ran factories in northern Mexico. Workers there earned about a tenth of American wages.", "Many women took these jobs. Some found them better than work in local firms."]},
+    {"at": [18, 18], "name": "Delivery Truck", "text": ["In the 1980s Japanese car makers opened factories in the United States, Europe and other places.", "A car could have a Japanese name and still be built by workers far from Japan."]},
+    {"at": [21, 22], "name": "Harbor Edge", "text": ["Huge oil tankers also crossed these seas. When one broke open, beaches and animals suffered for years.", "Large spills did great harm in places such as Alaska, Malaysia and Spain."]}
+  ],
+  "seattle": [
+    {"at": [7, 5], "name": "Burger Bar", "text": ["One American burger chain opened its first foreign outlets in Canada and Puerto Rico in 1967.", "In 1990 it opened in the Soviet Union. People saw that as a sign that the Cold War was ending."]},
+    {"at": [20, 5], "name": "World Food Shop", "text": ["Thai, Ethiopian, Vietnamese and Middle Eastern food spread to big cities around the world.", "Indian restaurants became a normal part of life in Britain."]},
+    {"at": [36, 5], "name": "City Offices", "text": ["The World Trade Organization met in Seattle in 1999 to talk about cutting tariffs further.", "Critics said its rules helped big companies more than workers or nature."]},
+    {"at": [18, 13], "name": "Protest Banner", "text": ["Labor unions marched beside people who wanted to save sea turtles. It was an unusual team.", "Farmers and activists came from France, Korea, Canada, Mexico and other countries."]},
+    {"at": [24, 19], "name": "Bus Shelter", "text": ["By 2000, at least one in four Americans lived in a home where English was not the first language.", "Migrants brought new food, music and ideas. Some local people feared for their jobs."]},
+    {"at": [12, 25], "name": "Music and Game Store", "text": ["Reggae spread from the West Indies. Japanese and South Korean stars won fans across Asia and beyond.", "Pokémon came from Japan and thrilled American children in the 1990s."]}
+  ],
+  "rising": [
+    {"at": [12, 10], "name": "Toy Factory", "text": ["After 1978 China invited foreign experts and trade. Private business returned, but the Communist Party kept control.", "In the 1990s its output grew by about 10 percent every year."]},
+    {"at": [20, 7], "name": "Tall Smokestacks", "text": ["High stacks did not get rid of smoke. They sent it to other places.", "Smoke from American and European industry harmed forests and health in Canada and Scandinavia."]},
+    {"at": [33, 10], "name": "Glass Tower", "text": ["By 2010 China had passed Japan and had the second largest economy in the world.", "In 2003 it used about half of all the concrete made on Earth."]},
+    {"at": [38, 6], "name": "Scaffolding", "text": ["In 1900 about one person in five lived in an industrial society. By 2000 it was three in five.", "By 2009 half of all people lived in cities."]},
+    {"at": [24, 22], "name": "Cement Truck", "text": ["Roads, railways, homes and factories went up at great speed across the rising economies.", "Much of the labor was cheap. Many builders had come from farming villages."]},
+    {"at": [38, 18], "name": "Bicycles", "text": ["New goods reached ordinary people. Even in villages, many families could buy a bicycle.", "A new group of rich business owners appeared too. The gap between rich and poor was easy to see."]},
+    {"at": [15, 18], "name": "Loading Platform", "text": ["Brazilian steel sold well in the United States by the late 1970s. Turkey sold cloth to Germany.", "Governments in Brazil, Mexico and Turkey had backed industry for decades."]}
+  ],
+  "sky": [
+    {"at": [18, 10], "name": "Summit Hall", "text": ["The first big world meeting on the environment took place in Sweden in 1972.", "In 1997 nations met at Kyoto in Japan and agreed on limits for the gases that warm the planet."]},
+    {"at": [12, 8], "name": "Health Tent", "text": ["Global travel can spread disease quickly. It also lets doctors share knowledge and medicine.", "People began to live longer almost everywhere in the later twentieth century."]},
+    {"at": [37, 10], "name": "Towers of Dubai", "text": ["Dubai became a center for banks, offices and trade. Western firms designed many of its towers.", "Most of the builders were migrants. They worked hard in great heat for low pay."]},
+    {"at": [5, 23], "name": "Chernobyl Reactor", "text": ["In April 1986 a fire and explosion tore the lid off this nuclear reactor in Ukraine.", "Radiation drifted across Europe. The land nearby is still not safe."]},
+    {"at": [11, 17], "name": "Oxygen Cart", "text": ["In the 1980s people in Mexico City bought oxygen on the street because the air was so dirty.", "Controls on cars and trucks helped. By 2012 the air was clearly better."]},
+    {"at": [18, 17], "name": "Recycling Bins", "text": ["By the 1970s chemicals in refrigerators were harming the ozone layer, which shields us from the sun.", "In 1987 nations agreed in Montreal to stop making them. The layer slowly began to heal."]},
+    {"at": [30, 20], "name": "City Lake", "text": ["Cutting down rain forests, dumping waste and burning fuel hurt the whole planet.", "Interest in clean design grew in many lands. Large problems still wait for an answer."]}
+  ]
+}

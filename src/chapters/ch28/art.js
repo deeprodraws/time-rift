@@ -976,6 +976,24 @@ export const CAST = {
   c28_celebrant: { skin: 'dark', robe: '#e8b830', sash: '#c8262c', vest: '#1e6a3a', hat: hairCut('#1a1418') },
   c28_queuer2: { skin: 'dark', robe: '#a83a3a', top: '#e8e0d0', hat: 'scarf', hatCol: '#e8b830' },
 };
+// Walking figures that match the dialogue faces (sex, age, skin, headwear).
+Object.assign(CAST, {
+  c28_grandmotherinthequeue: { ...CAST.c28_elder, old: true },
+  c28_oldworshipper: { skin: 'tan', robe: '#8a7a60', hat: 'cap', hatCol: '#f4f1e8', beard: '#d8d8d8', beard2: 1, old: true, item: 'staff' },
+  c28_machineworker: { ...CAST.c28_worker, skin: 'brown' },
+  c28_tailor: { ...CAST.c28_worker, old: true },
+  c28_jailedrival: { ...CAST.c28_rival, old: true },
+  c28_memberforcongress: { ...CAST.c28_aide, old: true },
+  c28_ticketseller: { ...CAST.c28_vendor, old: true },
+  c28_worriedmember: { ...CAST.c28_mp, old: true },
+  c28_teahousekeeper: { ...CAST.c28_merchant, old: true },
+  c28_minerswife: { ...CAST.c28_mother, old: true },
+  c28_landless: { ...CAST.c28_landless, old: true },
+  c28_cocoafarmer: { ...CAST.c28_cocoafarmer, old: true },
+  c28_fellah: { ...CAST.c28_fellah, old: true },
+  c28_prisoner: { ...CAST.c28_prisoner, old: true },
+  c28_student: { ...CAST.c28_student, tresses: '#1a1018' }
+});
 
 export function paintArt(scene) {
   const T = (k, w, h, f, n) => tex(scene, k, w, h, f, n);

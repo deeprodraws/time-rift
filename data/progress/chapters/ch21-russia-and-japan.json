@@ -1,0 +1,140 @@
+{
+ "chapter": "ch21-russia-and-japan",
+ "number": 21,
+ "collection": "Keeper of the Iron Road",
+ "codex": [
+  {
+   "id": "c21-holy-alliance",
+   "name": "Holy Alliance",
+   "type": "event",
+   "year": "1815",
+   "text": "At the Congress of Vienna Tsar Alexander I sponsored the Holy Alliance, an idea joining monarchs to defend religion and the old order.",
+   "why": "Russia became a guardian of conservatism.",
+   "hint": "Visit The Crimea",
+   "src": "p-618",
+   "find": [
+    {
+     "area": "crimea"
+    }
+   ]
+  },
+  {
+   "id": "c21-decembrist-uprising",
+   "name": "Decembrist uprising",
+   "type": "event",
+   "year": "1825",
+   "text": "In 1825 Western-minded army officers revolted. The Decembrist uprising failed and made Tsar Nicholas I even more conservative.",
+   "why": "It pushed the government toward repression.",
+   "hint": "Visit The Crimea",
+   "src": "p-619",
+   "find": [
+    {
+     "area": "crimea"
+    }
+   ]
+  },
+  {
+   "id": "c21-crimean-war",
+   "name": "Crimean War",
+   "type": "event",
+   "year": "1854 to 1856",
+   "text": "Russia fought the Ottomans, France and Britain in the Crimean War and lost to Western industrial strength.",
+   "why": "The defeat pushed Russia into reform.",
+   "hint": "Visit A Russian Village",
+   "src": "p-620",
+   "find": [
+    {
+     "area": "village"
+    }
+   ]
+  },
+  {
+   "id": "c21-alexander-ii",
+   "name": "Alexander II",
+   "type": "person",
+   "year": "1860s",
+   "text": "Tsar Alexander II freed the serfs and began an age of reform, including new local councils.",
+   "why": "His reforms started Russia's effort to catch up.",
+   "hint": "Visit St. Petersburg",
+   "src": "p-622",
+   "find": [
+    {
+     "area": "petersburg"
+    }
+   ]
+  },
+  {
+   "id": "c21-zemstvos",
+   "name": "Zemstvos",
+   "type": "concept",
+   "year": "1860s",
+   "text": "Zemstvos were local political councils created by Alexander II. They gave some Russians, mostly middle class professionals, experience in government.",
+   "why": "They were a small school of self rule.",
+   "hint": "Visit Edo Bay",
+   "src": "p-622",
+   "find": [
+    {
+     "area": "edo"
+    }
+   ]
+  },
+  {
+   "id": "c21-trans-siberian-railroad",
+   "name": "Trans-Siberian railroad",
+   "type": "place",
+   "text": "The trans-Siberian railroad joined European Russia with the Pacific. It was nearly complete by the end of the 1880s.",
+   "why": "It was the crowning work of Russia's rail drive.",
+   "hint": "Visit Tokyo",
+   "src": "p-622",
+   "find": [
+    {
+     "area": "tokyo"
+    }
+   ]
+  },
+  {
+   "id": "c21-sergei-witte",
+   "name": "Sergei Witte",
+   "type": "person",
+   "year": "1892 to 1903",
+   "text": "Count Sergei Witte, minister of finance, used high tariffs, better banking and Western investment to build up Russian industry.",
+   "why": "The state drove Russian industrialization.",
+   "hint": "Beat the chapter boss",
+   "src": "p-623",
+   "find": [
+    {
+     "boss": true
+    }
+   ]
+  },
+  {
+   "id": "c21-intelligentsia",
+   "name": "Intelligentsia",
+   "type": "concept",
+   "text": "Intelligentsia is the Russian word for intellectuals as a class. In the nineteenth century many of them sought radical change.",
+   "why": "Their ideas fed the revolutionary movements.",
+   "hint": "Beat the chapter boss",
+   "src": "p-624",
+   "find": [
+    {
+     "boss": true
+    }
+   ]
+  },
+  {
+   "id": "c21-lenin",
+   "name": "Lenin",
+   "type": "person",
+   "text": "Lenin, from a family of officials, changed Marxist theory to fit Russia. His brother had been hanged after arrest by the political police.",
+   "why": "He led the most radical Marxists to power.",
+   "hint": "Beat the chapter boss",
+   "src": "p-625",
+   "find": [
+    {
+     "boss": true
+    }
+   ]
+  }
+ ],
+ "secrets": []
+}

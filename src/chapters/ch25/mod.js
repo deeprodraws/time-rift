@@ -219,7 +219,7 @@ export function enterArea(S, id) {
     S.topLayer.add(labelBg); S.topLayer.add(label);
     const ring = S.add.image(x, y + 4, S.textures.exists('c25_light') ? 'c25_light' : 'c25_plate_on').setBlendMode(1).setTint(0x3ad0c0).setScale(0.5).setAlpha(0);
     S.topLayer.add(ring);
-    st.plates.push({ def, job, img, label, labelBg, ring, x, y, on: false });
+    st.plates.push({ def, job, img, label, labelBg, ring, x, y, on: false, armed: true });
   }
   props(S, id);
   for (const p of st.plates) drawPlate(S, p);
@@ -305,14 +305,23 @@ function pads(S, time) {
         if (!p.blockedSaid) { p.blockedSaid = true; floatText(S, S.sx(p.x), S.sy(p.y - 30), 'Your teammate has this pad', '#8af0e0'); }
       } else if (time >= job.stepAt) {
         p.blockedSaid = false;
-        if (!L[role] || L[role].step !== step) {
-          sfx.play('pickup');
-          burst(S, S.sx(p.x), S.sy(p.y), 0x3ad0c0, 8, 18);
+        const fresh = !L[role] || L[role].step !== step;
+        // a new step needs a fresh press: step off and back on, so two
+        // players standing still don't clear every step in a row
+        if (!fresh || p.armed) {
+          if (fresh) {
+            p.armed = false;
+            sfx.play('pickup');
+            burst(S, S.sx(p.x), S.sy(p.y), 0x3ad0c0, 8, 18);
+          }
+          L[role] = { step, until: time + (m.isSolo() ? LATCH_SOLO : LATCH_TEAM) };
+          if (m.get('h:' + role) !== step) m.setState('h:' + role, step);
+        } else if (!flags(S)[job.def.flag] && !p.stepSaid) {
+          p.stepSaid = true;
+          floatText(S, S.sx(p.x), S.sy(p.y - 30), m.isSolo() ? 'Next step: press both pads again' : 'Step off and back on for the next one', '#8af0e0');
         }
-        L[role] = { step, until: time + (m.isSolo() ? LATCH_SOLO : LATCH_TEAM) };
-        if (m.get('h:' + role) !== step) m.setState('h:' + role, step);
       }
-    } else p.blockedSaid = false;
+    } else { p.blockedSaid = false; p.armed = true; p.stepSaid = false; }
     // a pad you let go of pops back up when its time runs out
     if (L[role] && time > L[role].until) {
       const stale = L[role].step !== step;   // its step is already done
@@ -323,8 +332,10 @@ function pads(S, time) {
     }
     const down = m.get('h:' + role) === step;
     if (down !== p.on) { p.on = down; drawPlate(S, p); }
-    if (L[role] && !on) {
-      const left = Math.ceil((L[role].until - time) / 1000);
+    // the countdown: shown from the moment your pad is down (alone, also
+    // while you still stand on it), never for a pad from a finished step
+    if (L[role] && L[role].step === step && (!on || m.isSolo())) {
+      const left = Math.max(0, Math.ceil((L[role].until - time) / 1000));
       const other = p.job.def.roles.find(r => r !== role);
       if (m.get('h:' + other) !== step) hud = `${job.def.steps.length > 1 ? `Step ${step + 1}/${job.def.steps.length}. ` : ''}Get to the other pad: ${left}s`;
     }
@@ -617,7 +628,7 @@ function goalArrow(S, time) {
   if (!a) return;
   const t = S.busy() ? null : goalTarget(S);
   if (!t || Math.hypot(t.x - S.px, t.y - S.py) < 22) { a.setVisible(false); return; }
-  const Z = S.Z, m = 12, top = 34, bot = H - 26;
+  const Z = S.Z, m = 12, top = 46, bot = H - 26;   // below the HUD chips
   const px = (S.px - S.camX) * Z, py = (S.py - 12 - S.camY) * Z;
   const sx = (t.x - S.camX) * Z, sy = (t.y - t.h - 10 - S.camY) * Z;
   if (sx > m && sx < W - m && sy > top && sy < bot) {
@@ -630,7 +641,7 @@ function goalArrow(S, time) {
     if (dy > 0.001) k = Math.min(k, (bot - py) / dy);
     if (dy < -0.001) k = Math.min(k, (top - py) / dy);
     k = Math.max(0, k - 2 - 2 * Math.sin(time / 150));
-    a.setPosition(Math.round(px + dx * k), Math.round(py + dy * k)).setRotation(ang);
+    a.setPosition(Math.round(px + dx * k), Math.max(top, Math.round(py + dy * k))).setRotation(ang);
   }
   a.setVisible(true);
 }

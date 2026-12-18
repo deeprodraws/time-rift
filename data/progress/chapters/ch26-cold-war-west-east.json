@@ -1,0 +1,140 @@
+{
+ "chapter": "ch26-cold-war-west-east",
+ "number": 26,
+ "collection": "Keeper of the Divided West",
+ "codex": [
+  {
+   "id": "c26-iron-curtain",
+   "name": "Iron Curtain",
+   "type": "concept",
+   "year": "1946",
+   "text": "Winston Churchill coined the phrase Iron Curtain in 1946 for the division he saw forming between free and repressed societies in Europe.",
+   "why": "It gave a name to the split of the Cold War.",
+   "hint": "Visit A ruined city",
+   "src": "p-797",
+   "find": [
+    {
+     "area": "ruins"
+    }
+   ]
+  },
+  {
+   "id": "c26-marshall-plan",
+   "name": "Marshall Plan",
+   "type": "event",
+   "year": "1947",
+   "text": "The Marshall Plan, begun by the United States in 1947, lent large sums to help Western nations rebuild after the war.",
+   "why": "It sped recovery and spread American economic influence.",
+   "hint": "Visit Berlin",
+   "src": "p-797",
+   "find": [
+    {
+     "area": "berlin"
+    }
+   ]
+  },
+  {
+   "id": "c26-nato",
+   "name": "NATO",
+   "type": "concept",
+   "year": "1949",
+   "text": "NATO was a Western military alliance formed in 1949.",
+   "why": "It turned the divisions of Europe into a military standoff.",
+   "hint": "Visit Western Europe",
+   "src": "p-798",
+   "find": [
+    {
+     "area": "boom"
+    }
+   ]
+  },
+  {
+   "id": "c26-warsaw-pact",
+   "name": "Warsaw Pact",
+   "type": "concept",
+   "text": "The Warsaw Pact joined the Soviet Union and its Eastern European empire, in answer to the West's alliance.",
+   "why": "Europe now had two armed blocs.",
+   "hint": "Visit Streets of change",
+   "src": "p-797",
+   "find": [
+    {
+     "area": "protest"
+    }
+   ]
+  },
+  {
+   "id": "c26-welfare-state",
+   "name": "Welfare state",
+   "type": "concept",
+   "text": "After the Second World War most Western European nations built welfare states that provided social services and economic support.",
+   "why": "It changed what people expected of government.",
+   "hint": "Visit East Berlin",
+   "src": "p-800",
+   "find": [
+    {
+     "area": "wall"
+    }
+   ]
+  },
+  {
+   "id": "c26-common-market",
+   "name": "Common Market",
+   "type": "event",
+   "year": "1957",
+   "text": "In 1957 six Western European nations set up the European Economic Community, or Common Market, to build a single economy. It later became the European Union.",
+   "why": "It was the start of European unity.",
+   "hint": "Visit Moscow",
+   "src": "p-802",
+   "find": [
+    {
+     "area": "moscow"
+    }
+   ]
+  },
+  {
+   "id": "c26-the-second-sex",
+   "name": "The Second Sex",
+   "type": "artifact",
+   "year": "1949",
+   "text": "The Second Sex, published in 1949 by the French intellectual Simone de Beauvoir, helped begin a new feminism.",
+   "why": "It inspired a new push for women's rights.",
+   "hint": "Beat the chapter boss",
+   "src": "p-812",
+   "find": [
+    {
+     "boss": true
+    }
+   ]
+  },
+  {
+   "id": "c26-berlin-wall",
+   "name": "Berlin Wall",
+   "type": "artifact",
+   "year": "1961",
+   "text": "The Berlin Wall was built in 1961 to stop the flow of people from East Berlin to West Berlin.",
+   "why": "It became the sharpest sign of a divided Europe.",
+   "hint": "Beat the chapter boss",
+   "src": "p-816",
+   "find": [
+    {
+     "boss": true
+    }
+   ]
+  },
+  {
+   "id": "c26-solidarity",
+   "name": "Solidarity",
+   "type": "concept",
+   "text": "Solidarity was an independent labor movement in Poland, born in a time of a stagnant economy and low morale.",
+   "why": "It challenged communist rule from among workers.",
+   "hint": "Beat the chapter boss",
+   "src": "p-817",
+   "find": [
+    {
+     "boss": true
+    }
+   ]
+  }
+ ],
+ "secrets": []
+}

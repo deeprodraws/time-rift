@@ -1,0 +1,12 @@
+import { chapter, ev, shot, sleep, key, done, hush } from './play.mjs';
+setTimeout(() => { console.log('TIMEOUT'); process.exit(1); }, 100000);
+await chapter('ch30-power-conflict');
+await ev(`s.state.flags.c30_chair_met=true;s.refresh();const n=s.npcs.find(q=>q.def.id==='scientist');s.px=n.x-14;s.py=n.y+12`); await sleep(600);
+await ev(`s.talk(s.npcs.find(q=>q.def.id==='scientist'))`); await sleep(3200); await shot('c1');
+await ev(`s.dialog.openedAt=0;s.dialog.advance();`); await sleep(300); await ev(`return s.dialog.i`).then(i => i === 0 && ev(`s.dialog.openedAt=0;s.dialog.advance()`)); await sleep(3600); await shot('c2');
+await hush(); await sleep(400);
+await ev(`const ex=Object.values(s.world.areas).flatMap(a=>Object.values(a.exits||{})).find(e=>e.to==='guatemala');s.enterArea('guatemala',null,ex.at)`); await sleep(900); await hush(); await sleep(300);
+await ev(`s.code.act(s,'game:vote')`); await sleep(1600);
+const p = await ev(`return __learn.peek()`); await key(p.answer ? 'ArrowLeft' : 'ArrowRight'); await sleep(900); await shot('c3');
+await key(' '); await sleep(500); await shot('c4'); console.log(await ev(`return __learn.peek()`));
+await done();

@@ -1,31 +1,53 @@
 {
- "silk": [
-  {
-   "at": [
-    57,
-    23
-   ],
-   "key": "door tile",
-   "name": "The Post Station House",
-   "room": "home",
-   "style": "earth",
-   "people": [
-    {
-     "sprite": "merchant3",
-     "name": "Caravan Trader",
-     "lines": [
-      "Mongol rule lets goods and ideas cross Eurasia faster than before. Printing and gunpowder are moving west with them.",
-      "The Mongols were fierce in conquest, then tolerant in rule. Buddhists, Muslims and Christians can all share this room."
-     ]
-    },
-    {
-     "sprite": "herder",
-     "name": "Station Keeper",
-     "lines": [
-      "Our khans took on advisors from the peoples they beat. Persians and Chinese know how to run cities. Herders learn fast."
-     ]
-    }
-   ]
-  }
- ]
+  "steppe": [
+    {"at": [9, 7], "key": "c3_guesttent", "name": "The Guest Tent", "room": "home", "style": "cloth", "people": [{"sprite": "hoelun", "name": "Grandmother", "lines": ["Sit. Drink. Nobody asks a guest's name before he has eaten. Out here that rule keeps people alive."]}]},
+    {"at": [15, 6], "key": "c3_bowtent", "name": "The Bow Maker's Tent", "room": "workshop", "style": "cloth", "people": [{"sprite": "herder", "name": "Bow Maker", "lines": ["A short bow is made for the saddle. My son shoots backward at a gallop. He is nine, and he shows off."]}]},
+    {"at": [22, 7], "key": "c3_warriortent", "name": "The Warriors' Tent", "room": "guard", "style": "cloth", "people": [{"sprite": "chief3", "name": "Old Warrior", "lines": ["Lance, hatchet, iron mace. Good weapons. But give me the bow, and I do not need to come close."]}]},
+    {"at": [28, 8], "key": "c3_chieftent", "name": "The Chief's Tent", "room": "hall", "style": "cloth", "people": [{"sprite": "chief", "name": "Clan Chief", "lines": ["The free men chose me. If I lead badly, they will choose another, or simply ride away."]}, {"sprite": "hoelun", "name": "Chief's Wife", "lines": ["I speak in the council, and they listen. The men hold the titles. I hold the opinions."]}]},
+    {"at": [7, 13], "key": "c3_felttent", "name": "The Felt Maker's Tent", "room": "workshop", "style": "cloth", "people": [{"sprite": "khw_weaver", "name": "Felt Maker", "lines": ["Wet the wool, roll it, stamp on it. Then do it again until your legs give up. Now it is a wall.", "The sheep give us our walls, our boots and our supper."]}]},
+    {"at": [29, 13], "key": "c3_herdertent", "name": "The Herder's Tent", "room": "home", "style": "cloth", "people": [{"sprite": "herdboy", "name": "Younger Brother", "lines": ["When the grass is gone, we go too. The whole tent fits on one wagon.", "I want to ride in front. I always have to ride with the pots."]}]},
+    {"at": [26, 18], "key": "c3_elders", "name": "The Elders' Tent", "room": "hall", "style": "cloth", "people": [{"sprite": "shaman", "name": "Clan Elder", "lines": ["Clans steal horses, then clans take revenge. It has gone on since before my father's time.", "One strong leader could end it. That is why the chiefs are coming."]}]},
+    {"at": [10, 19], "key": "c3_milktent", "name": "The Milk Tent", "room": "store", "style": "cloth", "people": [{"sprite": "herder", "name": "Milk Keeper", "lines": ["Milk in summer, meat in winter. For grain and tea we have to trade with the farmers, or raid them."]}]}
+  ],
+  "khwarazm": [
+    {"at": [4, 5], "key": "c3_ridertent", "name": "The Riders' Tent", "room": "guard", "style": "cloth", "people": [{"sprite": "scout", "name": "Mongol Scout", "lines": ["I ride ahead of the army. When I turn and run, the enemy chases me. Right into the others.", "Pretending to lose is my job. I am very good at it."]}]},
+    {"at": [10, 4], "key": "c3_commandtent", "name": "The Commander's Tent", "room": "hall", "style": "cloth", "people": [{"sprite": "chief2", "name": "Tumen Officer", "lines": ["Ten thousand riders in a tumen, and every man knows his place in it.", "We sent a caravan and envoys first. The answer was an insult. So now the army is here."]}]},
+    {"at": [13, 9], "key": "c3_powdertent", "name": "The Powder Tent", "room": "store", "style": "cloth", "people": [{"sprite": "artisan3", "name": "Powder Mixer", "lines": ["Please do not bring that lamp any closer. I have asked everyone nicely.", "The Mongols ride well, but city walls do not care about horses. That is why they need us."]}]},
+    {"at": [5, 11], "key": "c3_cooktent", "name": "The Camp Kitchen", "room": "home", "style": "cloth", "people": [{"sprite": "herder", "name": "Camp Cook", "lines": ["The army brings its food on four legs. It walks behind us until supper."]}]},
+    {"at": [4, 31], "key": "c3_horsetent", "name": "The Saddle Tent", "room": "workshop", "style": "cloth", "people": [{"sprite": "herdboy", "name": "Groom", "lines": ["Every rider brings spare horses. When one is tired, he changes and keeps going.", "So the army is fast, and I have all these saddles to fix."]}]},
+    {"at": [11, 33], "key": "c3_recruits", "name": "The Turkic Riders' Tent", "room": "guard", "style": "cloth", "people": [{"sprite": "baibars", "name": "New Recruit", "lines": ["I fought for the shah last year. Now I ride for the khan. Tens of thousands of us do.", "He picks men for skill, not for family. My old master never did that."]}]},
+    {"at": [35, 8], "key": "c3_scholarhouse", "name": "The Scholars' House", "room": "school", "style": "persian", "people": [{"sprite": "khw_scholar", "name": "Muslim Teacher", "lines": ["We have hidden the best books under the floor. Please forget that I told you.", "I told my students to stay home and stay quiet. Courage will not stop that army."]}]},
+    {"at": [28, 14], "key": "c3_weavershop", "name": "The Samarkand Weaver's Shop", "room": "shop", "style": "persian", "people": [{"sprite": "khw_weaver", "name": "Weaver's Sister", "lines": ["The soldiers spare people with a craft. I taught my neighbor one knot last night. I hope it is enough."]}]},
+    {"at": [35, 27], "key": "c3_silkhouse", "name": "The Silk Road Merchant's House", "room": "home", "style": "persian", "people": [{"sprite": "merchant3", "name": "Merchant's Brother", "lines": ["This road made us rich. Silk went west, silver came east, and we sat in the middle.", "One foolish answer from the shah, and it all burns."]}]}
+  ],
+  "karakorum": [
+    {"at": [26, 9], "key": "c3_palacetent", "name": "Inside the Palace of Tents", "room": "hall", "style": "cloth", "people": [{"sprite": "policeman", "name": "Palace Guard", "lines": ["The pillars are gilded, and yes, people try to scratch them. Keep your hands where I can see them."]}, {"sprite": "khw_scholar", "name": "Visiting Holy Man", "lines": ["The khan asked me about my faith. Then he asked the next man about his. He listened to both."]}]},
+    {"at": [5, 5], "key": "c3_prayertent", "name": "The Tent of Many Faiths", "room": "temple", "style": "cloth", "people": [{"sprite": "friar", "name": "Christian Priest", "lines": ["A Buddhist prayed here this morning. A Muslim prays here at noon. I have the evenings."]}, {"sprite": "daoist", "name": "Daoist Monk", "lines": ["We argue, and then we share the stove. It is a cold country."]}]},
+    {"at": [11, 6], "key": "c3_scripttent", "name": "The Writing School", "room": "school", "style": "cloth", "people": [{"sprite": "scribe", "name": "Young Scribe", "lines": ["Our language had no letters of its own. Now it does, and I am learning them all by tomorrow.", "A law that is written down is the same law in every camp."]}]},
+    {"at": [39, 5], "key": "c3_lawtent", "name": "The Khan's Court", "room": "hall", "style": "cloth", "people": [{"sprite": "policeman", "name": "Judge", "lines": ["Stealing a horse is a very serious crime here. A man without a horse can die on the steppe."]}]},
+    {"at": [45, 7], "key": "c3_storetent", "name": "The Tribute Store", "room": "store", "style": "cloth", "people": [{"sprite": "scribe", "name": "Store Keeper", "lines": ["Cloth from one end of the empire, silver from the other. I count it, and I do not ask questions."]}]},
+    {"at": [5, 24], "key": "c3_weavertent", "name": "The Captive Weavers' Tent", "room": "workshop", "style": "cloth", "people": [{"sprite": "khw_weaver", "name": "Weaver from Bukhara", "lines": ["I did not choose to come here. They took me because of my hands.", "The work is good and the pay is fair. I still dream about my own street."]}]},
+    {"at": [12, 27], "key": "c3_smithtent", "name": "The Metal Workshop", "room": "workshop", "style": "cloth", "people": [{"sprite": "artisan2", "name": "Chinese Metalworker", "lines": ["Yesterday an arrowhead. Today a silver cup. This city wants everything at once."]}]},
+    {"at": [17, 31], "key": "c3_familytent", "name": "A Family Tent", "room": "home", "style": "cloth", "people": [{"sprite": "hoelun", "name": "Mother", "lines": ["My husband rides with the army. I run the herd, the tent and the children. Who do you think is tired?"]}]},
+    {"at": [32, 30], "key": "c3_messtent", "name": "The Messengers' Tent", "room": "home", "style": "cloth", "people": [{"sprite": "messenger", "name": "Resting Messenger", "lines": ["I bandage my body tight and ride for days. Please let me close my eyes until the bell."]}]},
+    {"at": [40, 24], "key": "c3_tradertent", "name": "The Traders' Tent", "room": "shop", "style": "cloth", "people": [{"sprite": "merchant3", "name": "Muslim Trader", "lines": ["The khan's men guard the roads. I carried silver for a month and lost nothing but sleep."]}, {"sprite": "innkeeper", "name": "Tea Seller", "lines": ["In the old days every tribe on the way wanted a toll. Now there is one khan, and one toll."]}]},
+    {"at": [45, 28], "key": "c3_engineertent", "name": "The Engineers' Tent", "room": "workshop", "style": "cloth", "people": [{"sprite": "engineer", "name": "Siege Engineer", "lines": ["The Chinese know powder. We know towers and stones. Together we have knocked down some very good walls."]}]}
+  ],
+  "rus": [
+    {"at": [24.5, 6], "key": "c3_peasanthut", "name": "A Peasant's Hut", "room": "home", "style": "timber", "people": [{"sprite": "rus_woman", "name": "Peasant Mother", "lines": ["We pay our prince. Then we pay the Tatars. After that we boil the cabbage again."]}]},
+    {"at": [28.5, 6], "key": "c3_fugitivehut", "name": "The Crowded Hut", "room": "home", "style": "timber", "people": [{"sprite": "rus_woman", "name": "Woman from Ryazan", "lines": ["My city refused to pay. Now there is no city. These good people gave us their floor."]}]},
+    {"at": [34.5, 6], "key": "c3_chronicle", "name": "The Chronicler's Hut", "room": "school", "style": "timber", "people": [{"sprite": "rus_priest", "name": "Chronicler", "lines": ["I write down every town that burned. Someone must remember the names.", "My hand shakes. It is only partly the cold."]}]},
+    {"at": [24.5, 9], "key": "c3_grainhut", "name": "The Winter Store", "room": "store", "style": "timber", "people": [{"sprite": "herdboy", "name": "Boy with a Basket", "lines": ["Mother says that half of this is for the winter and half is for the Tatars. I counted. It is not enough."]}]},
+    {"at": [35.5, 9], "key": "c3_chapel", "name": "The Village Chapel", "room": "temple", "style": "timber", "people": [{"sprite": "rus_priest", "name": "Old Priest", "lines": ["They took our bread and our horses. They did not touch my icons. I do not understand them."]}]},
+    {"at": [10, 26], "key": "c3_hordetent", "name": "The Golden Horde Tent", "room": "guard", "style": "cloth", "people": [{"sprite": "scout", "name": "Horde Rider", "lines": ["Everyone else stops fighting in winter. We start. Rivers freeze, and a frozen river is a road."]}]},
+    {"at": [47.5, 27], "key": "c3_sophia", "name": "Inside Saint Sophia", "room": "temple", "style": "stone", "people": [{"sprite": "rus_priest", "name": "Choir Master", "lines": ["Outside, the city is ash. In here, the walls still shine. We sing so that we do not have to listen."]}]},
+    {"at": [40.5, 25], "key": "c3_kievhouse", "name": "A House in Kiev", "room": "home", "style": "timber", "people": [{"sprite": "rus_woman", "name": "Survivor", "lines": ["I hid under the floor for two days. When I came up, our street was gone."]}]},
+    {"at": [43.5, 34], "key": "c3_kievshop", "name": "An Empty Workshop", "room": "workshop", "style": "timber", "people": [{"sprite": "artisan", "name": "Last Craftsman", "lines": ["The Tatars took my brothers away because they work in gold. I said that I only fix barrels."]}]}
+  ],
+  "silk": [
+    {"at": [57, 6], "key": "c3_poststation", "name": "The Post Station House", "room": "home", "style": "cloth", "people": [{"sprite": "merchant3", "name": "Caravan Trader", "lines": ["Mongol rule lets goods and ideas cross Eurasia faster than before. Printing and gunpowder are moving west with them.", "The Mongols were fierce in conquest, then tolerant in rule. Buddhists, Muslims and Christians can all share this room."]}, {"sprite": "herder", "name": "Station Keeper", "lines": ["Our khans took on advisors from the peoples they beat. Persians and Chinese know how to run cities. Herders learn fast."]}]},
+    {"at": [62, 7], "key": "c3_silkstore", "name": "The Silk Store", "room": "store", "style": "cloth", "people": [{"sprite": "khw_weaver", "name": "Silk Packer", "lines": ["This bale began in China. It will be sold ten times before anyone wears it. The price doubles each time."]}]},
+    {"at": [4, 7], "key": "c3_westinn", "name": "The Western Inn", "room": "shop", "style": "cloth", "people": [{"sprite": "innkeeper", "name": "Innkeeper's Brother", "lines": ["I can say good morning in six languages. I can say pay first in nine."]}, {"sprite": "friar", "name": "Traveling Friar", "lines": ["I carry letters from the Pope, and my feet hurt. The khan's answer will probably be no."]}]},
+    {"at": [9, 26], "key": "c3_sicktent", "name": "The Sick Tent", "room": "home", "style": "cloth", "people": [{"sprite": "scout", "name": "Sick Rider", "lines": ["The same road that brought the silk brought this fever. Do not sit on my saddle bags. The rats like them."]}]}
+  ]
 }

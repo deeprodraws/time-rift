@@ -129,7 +129,7 @@
    "style": "persian",
    "people": [
     {
-     "sprite": "b5_ulama",
+     "sprite": "b5_lawscholar",
      "name": "Law Scholar",
      "lines": [
       "Sunni and Shi'a disagree over who should have led the community. Both pray to the one God and honor the Qur'an."
@@ -174,7 +174,7 @@
    "style": "persian",
    "people": [
     {
-     "sprite": "b5_merchant",
+     "sprite": "b5_oldmerchant",
      "name": "Old Merchant",
      "lines": [
       "The Seljuks are Sunni Turks. They beat the Byzantines badly, and Turkish herders began settling in Anatolia."
@@ -271,7 +271,7 @@
    "style": "brick",
    "people": [
     {
-     "sprite": "b5_peasant2",
+     "sprite": "b5_boy",
      "name": "Chemist's Helper",
      "lines": [
       "My master sorts every substance as animal, vegetable or mineral. He trusts a careful test more than an old claim."
@@ -290,7 +290,7 @@
    "style": "brick",
    "people": [
     {
-     "sprite": "b5_trader",
+     "sprite": "b5_bookman",
      "name": "Bookseller",
      "lines": [
       "Persian rugs and tiles are famous, but look at this writing. A skilled scribe makes each page a work of art.",
@@ -310,7 +310,7 @@
    "style": "brick",
    "people": [
     {
-     "sprite": "b5_pilgrim",
+     "sprite": "b5_student",
      "name": "Traveling Student",
      "lines": [
       "Through Spain and Sicily, Europeans are recovering Greek works, translated and improved in Muslim lands."

@@ -975,6 +975,11 @@ export const CAST = {
   c18_sailor: { skin: 'tan', tunic: '#f1ece0', legs: '#22304a', hat: 'cap', hatCol: '#22304a', collar: '#22304a', beard: '#5a3a22', item: 'staff' },
   c18_whaler: { skin: 'fair', tunic: '#4a5a6a', legs: '#3a3a52', hat: 'cap', hatCol: '#5a3a22', beard: '#e0e0e0', beard2: 1, item: harpoon, boots: '#2a1c18' },
 };
+// Walking figures that match the dialogue faces (sex, age, skin, headwear).
+Object.assign(CAST, {
+  c18_zulugrandmother: { skin: 'dark', robe: '#8a5a32', hat: 'scarf', hatCol: '#b8443a', old: true, item: 'staff' },
+  c18_javanesemerchant: { skin: 'brown', tunic: '#7a2f3a', legs: '#3a3a44', hat: 'cap', hatCol: '#c8962e', moustache: '#1a1018', sash: '#e8b84a' }
+});
 
 void W_; void DARK;
 

@@ -520,6 +520,24 @@ export const CAST = {
   c22_turk: { skin: 'tan', tunic: '#6a6448', legs: '#4a4434', hat: fez, moustache: '#2a1c18', beard: '#4a4a4a', sash: '#3a2a22', item: 'staff' },
   c22_armenian: { skin: 'fair', robe: '#5a3a3a', hat: 'hood', hatCol: '#7a5a4a', sash: '#3a2a22' },
 };
+// Walking figures that match the dialogue faces (sex, age, skin, headwear).
+Object.assign(CAST, {
+  c22_soldierswife: { skin: 'tan', robe: '#b8343a', hat: 'scarf', hatCol: '#c8262c' },
+  c22_villagemigrant: { skin: 'brown', robe: '#5a7a6a', hat: 'scarf', hatCol: '#e8802e' },
+  c22_villagemother: { skin: 'brown', robe: '#8a4a5a', hat: 'scarf', hatCol: '#d8c8a8', old: true },
+  c22_indianclerk: { skin: 'brown', tunic: '#24242e', legs: '#3a3a44', hat: 'cap', hatCol: '#22202e', moustache: '#1a1018', collar: '#f4f1e8', item: 'book' },
+  c22_newsboy: { ...CAST.c22_student, kid: true },
+  c22_shellfiller: { ...CAST.c22_union, old: true },
+  c22_germandelegate: { ...CAST.c22_envoy, old: true },
+  c22_breadseller: { ...CAST.c22_baker, old: true },
+  c22_clockmaker: { ...CAST.c22_clerk, old: true },
+  c22_oldsergeant: { ...CAST.c22_sergeant, old: true },
+  c22_indianmerchant: { ...CAST.c22_merchant, old: true },
+  c22_schoolmaster: { ...CAST.c22_journalist, old: true },
+  c22_wilson: { ...CAST.c22_wilson, old: true },
+  c22_dubois: { ...CAST.c22_dubois, old: true },
+  c22_turk: { ...CAST.c22_turk, old: true }
+});
 
 export function paintArt(scene) {
   paintBuildings(scene);

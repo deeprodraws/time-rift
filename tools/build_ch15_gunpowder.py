@@ -634,7 +634,7 @@ AREAS = {
         exits={
             'x': {'to': 'isfahan', 'at': 'q', 'travel': 'West over the mountains...\n\nIsfahan.'}},
         c15={'stations': [{'at': [37, 15], 'name': 'the emperor\'s pavilion', 'id': 'pavilion'}],
-             'icecart': [7, 7], 'iceTime': 26}),
+             'icecart': [7, 7], 'iceTime': 18}),
 }
 
 QUESTS = [

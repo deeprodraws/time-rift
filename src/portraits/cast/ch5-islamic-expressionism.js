@@ -381,6 +381,14 @@ const sackb = (B, c) => { B.B(c[0], [[56, 70], [66, 64], [78, 68], [86, 82], [82
 const kris = B => { B.L('#4a4660', [[80, 90], [76, 74], [82, 62], [78, 48]], 4, 2); B.L('#e4e0f0', [[80, 88], [77, 74], [82, 62], [79, 50]]); B.L(BRASS[1], [[72, 88], [88, 90]], 4); B.L(WOOD[0], [[80, 90], [80, 96]], 5); hand(B, 80, 90, TANH); };
 
 // ---------------------------------------------------------------- the cast
+// ---- townsfolk items
+const twBasket = B => { B.B(WOOD[1], [[56, 78], [88, 76], [83, 92], [61, 92]]); B.L(WOOD[2], [[57, 79], [87, 77]], 4); for (const x of [63, 70, 77]) B.L(WOOD[0], [[x, 82], [x + 1, 91]], 2); };
+const twRope = B => { for (const [r, c] of [[11, '#8c6c44'], [7, '#c8a870'], [3, '#8c6c44']]) { const q = []; for (let i = 0; i <= 12; i++) q.push([72 + Math.cos(i / 12 * 6.3) * r, 80 + Math.sin(i / 12 * 6.3) * r * 0.8]); B.L(c, q, 3); } };
+const twCloth = B => { B.B('#b8312a', [[54, 80], [86, 75], [90, 92], [58, 92]]); B.L('#f4d03f', [[56, 83], [87, 79]], 3); B.L('#f1ece0', [[58, 89], [89, 86]], 2); };
+const WHITEY = ['#b8a8a8', '#f1ece0', '#fffaf0'];
+const purseFolk = B => { B.B('#7c5434', [[62, 76], [69, 70], [76, 70], [83, 77], [81, 92], [64, 92]]); B.L('#382014', [[64, 76], [80, 76]], 3); B.O('#ffd25a', 72, 85, 3.4); };
+const twTray = (B, cols) => { B.B(BRASS[1], [[54, 82], [88, 80], [84, 90], [58, 91]]); B.L(BRASS[2], [[56, 82], [86, 80]], 2); cols.forEach((c, i) => B.O(c, 63 + i * 9, 80, 4.5, 3.5)); };
+
 export default {
   // ------------------------------------------------------------ coffee in the Yemeni hills
   'Sufi from Morocco': {
@@ -485,7 +493,7 @@ export default {
     moods: { 'I was a farmer': 'sad', 'Others joined': 'angry' }
   },
   'Old Woman': {
-    skin: 'brown', jaw: 'round', nose: 'broad', hair: GREY, female: true, old: true, lidded: true,
+    skin: 'tan', jaw: 'round', nose: 'broad', hair: GREY, female: true, old: true, lidded: true,
     body: B => { drape(['#6c4c10', '#a8803c', '#d8b060'], ['#3c2a60', '#5c48a0'])(B); },
     hat: under(wrap(['#a87c28', '#e8b84a', '#fff0a0'], '#8c6c8c', [46, 3])),
     moods: { 'The rich ladies': 'worried' }
@@ -614,7 +622,7 @@ export default {
     moods: { 'I am a scholar': 'sad', 'We swell': 'neutral' }
   },
   "Widow's Neighbor": {
-    skin: 'brown', jaw: 'round', nose: 'small', hair: GREY, female: true, old: true,
+    skin: 'tan', jaw: 'round', nose: 'small', hair: GREY, female: true, old: true,
     body: B => { drape(['#541844', '#8c2c74', '#b8509c'], ['#3c2a60', '#5c48a0'])(B); },
     hat: under(wrap(['#541844', '#8c2c74', '#b8509c'], '#f4d03f', [44, 3])),
     moods: { 'Some newcomers': 'worried', 'A few high-caste': 'sad' }
@@ -720,7 +728,7 @@ export default {
     moods: { 'We Buyids': 'happy', 'Clever.': 'happy', 'No. Even': 'angry', 'Enjoy my city': 'angry' }
   },
   'Ibn Khaldun': {
-    skin: 'deep', jaw: 'narrow', nose: 'long', hair: SALT, beard: 'jaw', moustache: true, lidded: true, iris: '#2a1224',
+    skin: 'brown', jaw: 'narrow', nose: 'long', hair: SALT, beard: 'jaw', moustache: true, lidded: true, iris: '#2a1224',
     body: B => { gown(LINEN, '#8c6c4c')(B); shawl(B, ['#6c5c44', '#a89870', '#d0c298']); },
     hat: under((H, h) => { turban(LINEN, '#8c6c4c')(H, h); tail(H.fit(1.14, 1.5), LINEN); }),
     item: lift(4, B => { B.P(PAPER[1], [[58, 70], [84, 66], [86, 90], [60, 92]]); B.L(WOOD[1], [[56, 70], [86, 66]], 4); for (const y of [75, 80, 85]) B.L('#2a1224', [[62, y + 1], [80, y - 1]]); hand(B, 62, 88, DEEP); }),
@@ -754,5 +762,164 @@ export default {
       H.B('#e8e0d0', [[24, 30], [26, 16], [46, 11], [64, 16], [68, 30], [46, 25]]); H.L('#c8b8a8', [[24, 24], [44, 19], [66, 24]], 2); H.L('#c8b8a8', [[30, 14], [60, 22]], 2);
     },
     moods: { 'I came in with': 'happy' }
+  },
+  // ---- townsfolk
+  'Sailor\'s Wife': {
+    skin: 'tan', jaw: 'soft', nose: 'straight', hair: BLACK, female: true, earring: GOLD,
+    body: gown(['#48386c', '#6a5a8a', '#8c7cac'], '#c9b48a'),
+    hat: under(wrap(['#a8885c', '#c9b48a', '#e8d8b0'], '#6a5a8a', [32, 6])),
+    back: fall,
+    moods: { 'My husband': 'worried' }
+  },
+  'Spice Merchant': {
+    skin: 'tan', jaw: 'round', nose: 'hooked', hair: BLACK, beard: 'full', moustache: true,
+    body: B => { gown(['#5c3820', '#8a5a36', '#ac7c54'], '#b8242c')(B); B.L('#b8242c', [[18, 86], [46, 91], [72, 84]], 6); },
+    hat: under(turban(LINEN, '#8a5a36')),
+    item: B => twTray(B, ['#b8242c', '#e8b84a', '#6a8a3a']),
+    moods: { 'A trader from': 'happy' }
+  },
+  'Prayer Leader': {
+    skin: 'tan', jaw: 'long', nose: 'long', hair: WHITE, old: true, beard: 'long', moustache: true,
+    body: B => { gown(BLACKCLOTH, '#f1ece0')(B); B.L('#f1ece0', [[34, 66], [40, 92]], 6); B.L('#f1ece0', [[58, 66], [54, 92]], 6); },
+    hat: under(turban(WHITEY, '')),
+    item: lift(8, B => book(B, ['#1c4c34', '#2f7a5a'], 58, 82)),
+    moods: { 'Muslims pray,': 'happy' }
+  },
+  'Daughter of the House': {
+    skin: 'light', jaw: 'narrow', nose: 'small', hair: BLACK, female: true, eyeW: 11,
+    body: gown(['#44183c', '#6a2a5a', '#8c4878'], '#e8b84a'),
+    hat: under(wrap(['#181824', '#2a2a3a', '#484860'], '#e8b84a', [52, 3])),
+    back: fall, earring: GOLD,
+    moods: { 'Elite women are': 'worried' }
+  },
+  'Carpenter\'s Wife': {
+    skin: 'brown', jaw: 'round', nose: 'broad', hair: SALT, female: true, old: true,
+    body: wrapRobe(RUST),
+    hat: under(wrap(['#1c4c44', '#2f7d6d', '#48a48c'], '#e8dcc0', [36, 5])),
+    back: fall,
+    moods: { 'My grandmother': 'sad' }
+  },
+  'Law Scholar': {
+    skin: 'brown', jaw: 'narrow', nose: 'hooked', hair: SALT, beard: 'long', moustache: true, thick: true,
+    body: gown(GREYBLUE, '#f1ece0'),
+    hat: under(flatTurban(LINEN, '#3f6fa8')),
+    item: B => scroll(B, 58, 72),
+    moods: { 'Sunni and Shi\'a': 'worried' }
+  },
+  'Jewish Neighbor': {
+    skin: 'light', jaw: 'soft', nose: 'long', hair: BROWN, beard: 'jaw', moustache: true,
+    body: B => { gown(['#24243c', '#3a3a52', '#585874'], '#c79a2e')(B); },
+    hat: under(roundCap(['#181824', '#2a2a3a', '#48485c'], '#c79a2e')),
+    item: B => scroll(B, 60, 70, '#3f6fa8'),
+    moods: { 'Jews and': 'happy' }
+  },
+  'Cloth Seller': {
+    skin: 'brown', jaw: 'soft', nose: 'broad', hair: BLACK, female: true, earring: GOLD,
+    body: gown(RED, '#e8c860'),
+    hat: under(wrap(['#b8983c', '#e8c860', '#fff0b0'], '#b8242c', [58, 5])),
+    back: fall, item: twCloth,
+    moods: { 'Even while the': 'happy' }
+  },
+  'Old Merchant': {
+    skin: 'tan', jaw: 'gaunt', nose: 'hooked', hair: WHITE, old: true, lidded: true, beard: 'jaw', moustache: true,
+    body: gown(['#1c4c44', '#2f7d6d', '#48a48c'], '#c9b48a'),
+    hat: under(turban(['#a84c14', '#d0782c', '#f0a050'], '#f1ece0')),
+    item: purseFolk,
+    moods: { 'The Seljuks are': 'worried' }
+  },
+  'Clerk from India': {
+    skin: 'brown', jaw: 'narrow', nose: 'straight', hair: BLACK, moustache: 'big',
+    body: B => { wrapRobe(['#b8ac94', '#f1ece0', '#fffaf0'])(B); B.L('#b8242c', [[18, 86], [46, 91], [72, 84]], 6); },
+    hat: under(boundCap(['#a87c28', '#e8b84a', '#fff0a0'])),
+    item: B => scroll(B, 58, 72), earring: GOLD,
+    moods: { 'Here in': 'happy' }
+  },
+  'Young Physician': {
+    skin: 'brown', jaw: 'soft', nose: 'small', hair: BLACK, beard: 'jaw',
+    body: B => { wrapRobe(LINEN)(B); B.L('#2f7a5a', [[18, 86], [46, 91], [72, 84]], 6); },
+    hat: under(turban(['#1c4c34', '#2f7a5a', '#48a078'], '#f1ece0')),
+    item: lift(6, B => book(B, ['#801c24', '#b8312a'], 58, 80)),
+    moods: { 'Before I could': 'happy' }
+  },
+  'Teacher of Law': {
+    skin: 'light', jaw: 'square', nose: 'hooked', hair: GREY, beard: 'full', moustache: true, thick: true,
+    body: gown(PLUM, '#e8b84a'),
+    hat: under(turban(['#8c8494', '#d8d4e0', '#fffaf0'], '#54245c')),
+    moods: { 'Some of us fear': 'worried' }
+  },
+  'Translator': {
+    skin: 'light', jaw: 'long', nose: 'long', hair: BROWN, beard: 'goatee', moustache: true, eyeW: 9,
+    body: gown(['#243c3c', '#3a6464', '#5c9490'], '#f1ece0'),
+    hat: under(softCap(['#4c1420', '#7a1f2b', '#9c3840'])),
+    item: B => { scroll(B, 56, 74); B.L('#f1ece0', [[24, 90], [34, 68]], 3, 1); hand(B, 28, 84, TANH); },
+    moods: { 'Greek, Persian': 'happy' }
+  },
+  'Chemist\'s Helper': {
+    skin: 'tan', jaw: 'round', nose: 'small', hair: BLACK, child: true, eyeW: 11,
+    body: B => tunic(B, ['#605470', '#80749c', '#a098bc']),
+    hat: (H, h) => { shaggy(H, h); H.L('#c9b48a', [[25, 27], [44, 21], [67, 27]], 4); },
+    item: B => { B.O('#2f9aa0', 72, 82, 10); B.O('#a8e8e0', 69, 79, 3); B.L('#2f9aa0', [[72, 74], [72, 64]], 5); B.L('#e8dcc0', [[68, 64], [76, 64]], 3); }, brow: '#160c1c',
+    moods: { 'My master sorts': 'happy' }
+  },
+  'Bookseller': {
+    skin: 'brown', jaw: 'wide', nose: 'broad', hair: BLACK, moustache: 'big',
+    body: gown(['#5c2438', '#8c3c54', '#ac5c74'], '#e8c860'),
+    hat: under(flatTurban(['#8c5c24', '#c89040', '#e8bc70'], '#4c1420')),
+    item: B => { for (const [c, y] of [['#1c4c34', 86], ['#801c24', 80], ['#28486c', 74]]) { B.P(c, [[56, y], [84, y - 3], [86, y + 4], [58, y + 7]]); B.L(PAPER[1], [[60, y + 4], [84, y + 1]], 2); } },
+    moods: { 'Persian rugs': 'happy' }
+  },
+  'Traveling Student': {
+    skin: 'deep', jaw: 'narrow', nose: 'broad', hair: BLACK, eyeW: 11,
+    body: B => { gown(['#2c5044', '#4a7a6a', '#6c9c8c'], '#f4d03f')(B); B.L(LEATHER[1], [[68, 68], [30, 92]], 5); },
+    hat: under(wrap(['#a84c14', '#e8802e', '#f8ac54'], '#f4d03f', [44, 3])),
+    moods: { 'Through Spain': 'happy' }
+  },
+  'Turkic Horseman': {
+    skin: 'tan', jaw: 'wide', nose: 'small', hair: BLACK, moustache: 'big', lidded: true,
+    body: armour(['#24381c', '#3a5a2a', '#587c44']),
+    hat: under(mailHelmet),
+    item: bow,
+    moods: { 'Our rulers came': 'happy' }
+  },
+  'Newly Muslim Weaver': {
+    skin: 'brown', jaw: 'long', nose: 'straight', hair: BLACK, moustache: true, stubble: true,
+    body: B => tunic(B, ['#605440', '#8a7a5a', '#ac9c7c']),
+    hat: under(roundCap(['#b8ac94', '#e7dfcc', '#fffaf0'], '#2f7a5a')),
+    item: twCloth,
+    moods: { 'My whole': 'happy' }
+  },
+  'Imam': {
+    skin: 'brown', jaw: 'soft', nose: 'straight', hair: GREY, old: true, beard: 'jaw', moustache: true,
+    body: B => { gown(['#1c4c34', '#2f7a5a', '#48a078'], '#f1ece0')(B); },
+    hat: under(turban(WHITEY, '')),
+    moods: { 'Our scholars': 'worried' }
+  },
+  'Shrine Keeper': {
+    skin: 'brown', jaw: 'gaunt', nose: 'long', hair: WHITE, old: true, lidded: true, beard: 'long',
+    body: B => { wrapRobe(['#3c2c20', '#5a4a3a', '#7c6a58'])(B); beads(B, ['#2f9aa0', '#c8a256'], 2.4, 18); },
+    hat: under(roundCap(['#1c4c2c', '#2f7a4a', '#48a068'], '#e8dcc0')),
+    item: B => staff(B, 76, DEEP),
+    moods: { 'Sufi lodges': 'happy' }
+  },
+  'Temple Priest': {
+    skin: 'brown', jaw: 'long', nose: 'straight', hair: BLACK, bald: true,
+    body: B => { drape(['#c8b890', '#f4ead0', '#fffaf0'], ['#a85818', '#e8802e'])(B); beads(B, ['#6a3420', '#8c4828'], 2.6, 14); },
+    item: lift(8, B => book(B, ['#a84c14', '#e8802e'], 58, 82)), earring: GOLD,
+    moods: { 'Devotion to': 'happy' }
+  },
+  'Market Woman': {
+    skin: 'tan', jaw: 'wide', nose: 'broad', hair: BROWN, female: true,
+    body: B => { wrapRobe(OCHRE)(B); B.L('#28486c', [[14, 84], [30, 70]], 5); },
+    hat: under(wrap(['#1c2c5c', '#2f4a8a', '#4c6cac'], '#f4d03f', [48, 2])),
+    back: fall, item: twBasket,
+    moods: { 'Women run much': 'happy' }
+  },
+  'Island Sailor': {
+    skin: 'deep', jaw: 'square', nose: 'broad', hair: BLACK, moustache: true, thick: true,
+    body: B => { tunic(B, ['#b8ac94', '#e7dfcc', '#fffaf0']); B.L('#2a4f7a', [[18, 86], [46, 91], [72, 84]], 6); },
+    hat: (H, h) => { coils(H, h); H.L('#b8242c', [[24, 29], [44, 22], [67, 28]], 5); H.L('#b8242c', [[66, 27], [76, 36]], 3, 1); },
+    item: twRope,
+    moods: { 'Our ports sit': 'happy' }
   }
+  // ---- end townsfolk
 };

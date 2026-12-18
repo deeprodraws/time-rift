@@ -388,13 +388,13 @@ export default {
     moods: { 'Fine. My riders': 'happy', 'Ha. You would': 'happy', 'Busy. Very busy': 'happy' }
   },
   'Chief of the far camps': {
-    skin: 'light', jaw: 'gaunt', nose: 'hooked', hair: BROWN, beard: 'jaw', brow: '#3c2418', iris: '#3c2418',
+    skin: 'tan', jaw: 'gaunt', nose: 'hooked', hair: BROWN, beard: 'jaw', brow: '#3c2418', iris: '#3c2418',
     body: deel(['#54245c', '#8e3fa8', '#ac60c4'], '#f4d03f', '#e8dcc0'),
     hat: under(steppeHat(['#1c1424', '#3a2c48', '#5c4a70'], ['#8c8498', '#d8d0dc', '#fffaf0'], '#f4d03f')),
     moods: { 'You rode all': 'surprised', 'Brave, then': 'happy', 'Silly, then': 'happy', 'The raiders': 'worried' }
   },
   'Chief': {
-    skin: 'deep', jaw: 'wide', nose: 'broad', hair: BLACK, beard: 'full', thick: true,
+    skin: 'tan', jaw: 'wide', nose: 'broad', hair: BLACK, beard: 'full', thick: true,
     body: deel(['#70341c', '#b5652b', '#d0884c'], '#2f7d6d', '#f4d03f'),
     hat: (H, h) => { neat(H, h); sidebraid(H, h, '#48b8b0'); feltCap(TEAL, [TEAL[0], '#f4d03f'])(H, h); },
     moods: { 'Chinggis Khan!': 'happy' }
@@ -407,7 +407,7 @@ export default {
     moods: { 'They call me': 'happy', 'Instead of killing': 'happy', 'Here, take a short': 'happy', 'You hit three': 'happy', 'Ha! The khan': 'happy', 'Shoot from': 'angry' }
   },
   'Tumen commander': {
-    skin: 'light', jaw: 'square', nose: 'straight', hair: SALT, beard: 'jaw', thick: true, lidded: true, old: true,
+    skin: 'tan', jaw: 'square', nose: 'straight', hair: SALT, beard: 'jaw', thick: true, lidded: true, old: true,
     body: B => { armour(NAVY)(B); B.L(RED[1], [[18, 86], [46, 91], [74, 84]], 5); },
     hat: under(mailHelmet),
     moods: { 'You are the rider': 'happy', 'The shah of': 'angry', 'He was frozen': 'angry' }
@@ -572,7 +572,7 @@ export default {
     moods: { 'Yes, I am': 'worried', 'The kings': 'worried' }
   },
   'Messenger from Karakorum': {
-    skin: 'deep', jaw: 'narrow', nose: 'long', hair: BLACK, stubble: true, eyeW: 11,
+    skin: 'tan', jaw: 'narrow', nose: 'long', hair: BLACK, stubble: true, eyeW: 11,
     body: B => { deel(['#801c24', '#b8312a', '#d85040'], '#f1ece0', '#f4d03f')(B); B.L('#e8dcc0', [[22, 70], [64, 91]], 5); },
     hat: under(leatherCap(['#3c2418', '#6c4428', '#8c6440'], '#f4d03f')),
     moods: { 'Batu! Batu!': 'surprised', 'Every prince': 'worried', 'Europe is spared': 'surprised' }
@@ -626,5 +626,57 @@ export default {
     body: B => { deel(['#38383f', '#5a5a66', '#7a7a88'], '#8a6a4a', '#c0c0cc')(B); },
     hat: under((H, h) => { bagsUnder(H); leatherCap(['#3a3a40', '#5c5c66', '#80808c'], '#a8a4b8')(H, h); }),
     moods: { 'Stay back': 'worried', 'The same roads': 'sad', 'Look. The rats': 'worried', 'It devastated': 'sad' }
+  },
+  // ---- townsfolk
+  'A rival raider': {
+    skin: 'tan', jaw: 'square', nose: 'broad', hair: BLACK, stubble: true, thick: true, moustache: true,
+    body: B => { tunic(B, LEATHER); B.L(RED[1], [[18, 86], [46, 90], [72, 84]], 5); },
+    hat: under(leatherCap(['#181018', '#2a1c18', '#5a4438'], '#8c6c44')),
+    moods: {}
+  },
+  'A city defender': {
+    skin: 'tan', jaw: 'wide', nose: 'straight', hair: BLACK, beard: 'full', thick: true,
+    body: armour(TEAL),
+    hat: under(turban(LINEN, TEAL[1])),
+    moods: {}
+  },
+  'A drunk brawler': {
+    skin: 'rosy', jaw: 'round', nose: 'broad', hair: BROWN, stubble: true, lidded: true,
+    body: B => { tunic(B, ['#2c1c14', '#5a3a2a', '#7c5438']); B.L('#e8dcc0', [[34, 66], [44, 82], [56, 66]], 3); },
+    hat: (H, h) => { shaggy(H, h); H.L('#e8dcc0', [[25, 27], [44, 21], [67, 27]], 4); H.D('#b8312a', 55, 22, 3, 2); },
+    moods: {}
+  },
+  'Horse thief': {
+    skin: 'tan', jaw: 'narrow', nose: 'hooked', hair: BLACK, beard: 'goatee', moustache: true, lidded: true, eyeW: 9,
+    body: B => { tunic(B, ['#2c2420', '#4a3a30', '#6a584c']); B.L('#8c6c44', [[16, 90], [30, 76], [62, 72], [78, 84]], 4); },
+    hat: under(steppeHat(['#2c1c14', '#4a3228', '#6c4c3c'], ['#241c20', '#443840', '#6c5c64'], '#6a4a34')),
+    moods: { 'You ride the': 'worried' }
+  },
+  'A Russian soldier': {
+    skin: 'light', jaw: 'square', nose: 'straight', hair: FAIR, beard: 'full', thick: true,
+    body: B => { armour(MAROON)(B); B.L(GOLD, [[34, 66], [45, 72], [56, 66]], 3); },
+    hat: under(mailHelmet),
+    moods: {}
+  },
+  'A bandit': {
+    skin: 'brown', jaw: 'gaunt', nose: 'long', hair: BLACK, moustache: 'big', stubble: true,
+    body: B => { tunic(B, ['#44243c', '#5a3a4a', '#7c5868']); B.B('#2a2a3a', [[24, 70], [44, 82], [66, 70], [62, 64], [45, 74], [30, 64]]); },
+    hat: (H, h) => { sleek(H, h); H.L('#801c24', [[25, 29], [44, 21], [67, 28]], 6); H.L('#b8312a', [[66, 28], [76, 36]], 4, 1); },
+    moods: {}
+  },
+  'Caravan Trader': {
+    skin: 'tan', jaw: 'round', nose: 'hooked', hair: BLACK, beard: 'jaw', moustache: true,
+    body: B => { gown(['#1c4c3c', '#2f7a5a', '#48a078'], '#b8242c')(B); B.L('#b8242c', [[18, 86], [46, 91], [72, 84]], 6); },
+    hat: under(turban(['#a87c28', '#e8b84a', '#fff0a0'], '#2f7a5a')),
+    item: lift(4, B => { B.B(WOOD[1], [[58, 82], [88, 80], [84, 92], [62, 94]]); for (const [x, c] of [[64, '#b8242c'], [72, '#ffd25a'], [80, '#3f6fa8']]) B.O(c, x, 80, 4, 3); }),
+    moods: { 'Mongol rule': 'happy' }
+  },
+  'Station Keeper': {
+    skin: 'brown', jaw: 'wide', nose: 'broad', hair: SALT, female: true, old: true, lidded: true, earring: GOLD,
+    body: deel(['#6c2c20', '#a8503a', '#c87058'], '#3f86b5', '#e8b84a'),
+    hat: under(wrap(['#a87c28', '#e8b84a', '#fff0a0'], '#3f86b5', [32, 6])),
+    back: fall,
+    moods: { 'Our khans took': 'happy' }
   }
+  // ---- end townsfolk
 };

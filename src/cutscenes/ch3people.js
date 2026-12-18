@@ -4,6 +4,7 @@
 
 import { rect, poly, oval, blob, curve, stroke, onto, rnd, mix } from '../core/anime.js';
 import { INK } from './kit.js';
+import { plume, fire } from './smoke.js';
 import { HERO_W, HERO_H, HERO_FRAMES, part, cloth, leg, torso, face, neck, rim } from './heroes.js';
 import { reach, hand } from './limbs.js';
 import { layer } from './ch2cityfolk.js';
@@ -865,18 +866,14 @@ export function bird(c, x, y, s, f, i, col) {
   stroke(c, col, [[x - 7 * s, y - up], [x - 2 * s, y - s], [x, y]], 1); stroke(c, col, [[x, y], [x + 2 * s, y - s], [x + 7 * s, y - up]], 1); rect(c, col, x - 1, y, 3, 1);
 }
 
-// A column of smoke that climbs, leans with the wind and thins out. r: puff size at the foot, h: how high.
-export function smoke(c, x, y, f, { r = 4, h = 46, lean = 14, n = 12, cols = ['#a87c94', '#dcb0b0', '#fff0dc'], k = 1, seed = 0 } = {}) {
-  const puffs = [];
-  for (let i = 0; i < n; i++) { const q = ((f * 0.5 + i * 40 / n) % 40) / 40; puffs.push([q, x + lean * q ** 1.4 + Math.sin(f / 9 + q * 7 + seed) * r * 0.7 * q, y - h * q, r * (0.5 + q * 1.5)]); }
-  puffs.sort((p, q) => q[0] - p[0]);
-  for (const [q, a, b, p] of puffs) { c.globalAlpha = k * 0.55 * (1 - q) ** 0.8; oval(c, cols[0], a + p * 0.2, b + p * 0.25, p, p * 0.85); oval(c, cols[1], a, b, p * 0.85, p * 0.7); oval(c, cols[2], a - p * 0.25, b - p * 0.25, p * 0.45, p * 0.35); }
-  c.globalAlpha = 1;
+// A column of smoke that climbs, leans with the wind and thins out. r: size at the foot, h: how high,
+// k: how strong it is. glow: the colours of a fire under it.
+export function smoke(c, x, y, f, { r = 4, h = 46, lean = 14, n = 14, cols = ['#a87c94', '#dcb0b0', '#fff0dc'], k = 1, seed = 0, ...o } = {}) {
+  if (k <= 0.03) return;
+  const r1 = Math.max(3, r * 2.5);
+  plume(c, f, x, y, { kind: 'chimney', h, r0: Math.max(1.1, r * 0.55), r1, wind: lean, n: Math.min(n, r1 < 8 ? 13 : 18), life: 84, seed: seed + Math.round(x) % 9, alpha: Math.min(1, 0.4 + k * 0.6), cols: [mix(cols[0], '#24122a', 0.15), ...cols], light: [-0.7, -0.6], ...o });
 }
 
 export function flame(c, x, y, w, h, f, seed) {
-  for (const [col, k] of [['#c82c20', 1], ['#f07028', 0.78], ['#ffb840', 0.54], ['#fff4b0', 0.28]]) for (let i = 0; i < 3; i++) {
-    const lick = h * k * (0.62 + 0.38 * Math.abs(Math.sin(f * 0.8 + i * 1.9 + seed))) * (i === 1 ? 1 : 0.7), fx = x + (i - 1) * w * 0.28, t = Math.sin(f * 0.7 + i + seed) * w * 0.14;
-    poly(c, col, curve([[fx - w * 0.3 * k, y], [fx - w * 0.26 * k, y - lick * 0.4], [fx + t, y - lick], [fx + w * 0.24 * k, y - lick * 0.42], [fx + w * 0.3 * k, y], [fx, y + 1]], true, 5));
-  }
+  if (h > 2) fire(c, f, x, y, { w: Math.max(5, w), h, seed, sparks: w > 12 ? 4 : 2, wind: w * 0.12 });
 }

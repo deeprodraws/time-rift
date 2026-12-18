@@ -4,6 +4,7 @@
 // Characters stand on GROUND_Y.
 
 import { W, H } from '../config.js';
+import { bankKey, cloudKey, columnFx, CLOUD_BASE } from '../cutscenes/smoke.js';
 
 export const GROUND_Y = 168;
 const TOP = 18, BOTTOM = 196;
@@ -219,7 +220,6 @@ function lakeScene(g, city) {
   };
   peak(430, 66, 78, true); peak(404, 72, 40, true);
   peak(318, 46, 76);
-  g.fillStyle(0xffffff, 0.35).fillEllipse(324, 41, 12, 5).fillEllipse(334, 35, 18, 6).fillEllipse(350, 31, 22, 5);
   haze(g, 0xf0f0dc, 108, 26, 0.8);
   ridge(g, 0x7a9c90, 136, 15, 30, 6, 0x98b6a0);
   haze(g, 0xdce8cc, 126, 10, 0.45);
@@ -285,6 +285,9 @@ function glitter(scene, layer, x, col, a) {
   layer.add(gl);
   scene.tweens.add({ targets: gl, alpha: 0.45, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
 }
+
+// The volcano above the lake lets off a little smoke.
+const volcanoSmoke = (scene, layer) => columnFx(scene, layer, 318, 47, { h: 24, r0: 2, r1: 7, wind: 30, cols: ['#98a8c4', '#d4dcec', '#ffffff'] });
 
 const PAINT = {
   // The Heian court in Kyoto: vermilion pillars under a sunset sky.
@@ -390,12 +393,10 @@ const PAINT = {
     sky(g, 0x8a8f9a, 0xe9d7a8);
     hills(g, 0xa89a78, GROUND_Y, 3); hills(g, 0x8f8262, GROUND_Y, 7);
     ground(g, 0xbfa46a);
-    for (let i = 0; i < 9; i++) {
-      const puff = scene.add.graphics();
-      puff.fillStyle(0xe8e4dc, 0.55).fillCircle(0, 0, 9 + (i % 3) * 4).fillCircle(10, -4, 7);
-      puff.setPosition(40 + i * 50, GROUND_Y - 30 - (i % 4) * 14);
-      layer.add(puff);
-      scene.tweens.add({ targets: puff, x: puff.x - 40, y: puff.y - 16, alpha: 0.2, duration: 3600 + i * 300, yoyo: true, repeat: -1 });
+    for (let i = 0; i < 9; i++) {      // old gun smoke, rolling slowly off the field
+      const bank = scene.add.image(30 + i * 53, GROUND_Y - 12 - [2, 16, 6, 0, 22][i % 5], bankKey(scene, i % 3, i % 2 ? 0xa89c94 : 0xc4b8ac)).setFlipX(i % 2 === 1).setScale(1.15 - (i % 3) * 0.18);
+      layer.add(bank);
+      scene.tweens.add({ targets: bank, x: bank.x - 40, y: bank.y - 16, duration: 3600 + i * 300, yoyo: true, repeat: -1 });
     }
     for (let x = 30; x < W; x += 60) { g.fillStyle(0x3a3a44, 1).fillRect(x, GROUND_Y - 6, 18, 5); g.fillStyle(0x5a3d24, 1).fillCircle(x + 5, GROUND_Y + 1, 4); }
   },
@@ -659,7 +660,7 @@ const PAINT = {
     poly(g, 0x4f5f86, [[106, 112], [113.5, 88], [121, 112]]); poly(g, 0x7486b0, [[106, 112], [113.5, 88], [112, 112]]);
     g.fillStyle(0xe8b84a, 1).fillRect(113, 82, 1, 6).fillRect(111, 84, 5, 1);
     g.fillStyle(0x2a2440, 1).fillRect(112, 118, 3, 5).fillRect(82, 140, 2, 6).fillRect(90, 140, 2, 6);
-    g.fillStyle(0xffffff, 0.3).fillEllipse(44, 134, 6, 3).fillEllipse(48, 128, 9, 4);
+    columnFx(scene, layer, 41, 138, { h: 26, r0: 1.2, r1: 5, wind: 14 });
     tree(g, 16, 154, 7, 0x3f7a44, 0x7ab85a); tree(g, 176, 152, 5, 0x3f7a44, 0x7ab85a); tree(g, 232, 150, 4, 0x4f8a54, 0x86c06a);
     tree(g, 262, 151, 5, 0x4f8a54, 0x86c06a); tree(g, 296, 156, 6, 0x3f7a44, 0x7ab85a); tree(g, 458, 158, 8, 0x356e3c, 0x6fae52);
     earth(g, 0x6e9e4a, 0x3c6632, 0x55843e, 6);
@@ -732,10 +733,8 @@ const PAINT = {
   ocean(scene, layer, g) {
     grad(g, 0x3a8adc, 0xd8f0f4, TOP, GROUND_Y - 28, 12);
     glow(g, 384, 50, 10, 0xfff4c8);
-    [[250, 126, 1.2], [330, 130, 0.8], [440, 128, 1]].forEach(([x, y, s]) => {
-      g.fillStyle(0xbfd0e4, 1).fillEllipse(x, y + 2 * s, 70 * s, 10 * s);
-      g.fillStyle(0xf0f4fa, 1).fillEllipse(x, y - 2 * s, 64 * s, 12 * s).fillCircle(x - 14 * s, y - 9 * s, 10 * s).fillCircle(x + 2 * s, y - 15 * s, 13 * s).fillCircle(x + 18 * s, y - 8 * s, 9 * s);
-      g.fillStyle(0xffffff, 1).fillCircle(x - 16 * s, y - 12 * s, 6 * s).fillCircle(x, y - 19 * s, 8 * s);
+    [[250, 118, 0.62, 3], [330, 121, 0.4, 8], [440, 119, 0.52, 5]].forEach(([x, y, s, seed]) => {
+      layer.add(scene.add.image(x, y, cloudKey(scene, s, ['#a8c0dc', '#e4ecf6', '#ffffff'], seed)).setOrigin(0.5, CLOUD_BASE));
     });
     poly(g, 0x9cbcc4, [[-10, 140], [0, 124], [40, 117], [86, 121], [130, 129], [172, 134], [204, 140]]);
     poly(g, 0xb8d0cc, [[0, 124], [40, 117], [86, 121], [130, 129], [128, 131], [86, 125], [40, 122], [0, 128]]);
@@ -755,9 +754,8 @@ const PAINT = {
     for (let i = 0; i < 70; i++) g.fillStyle(i % 5 ? 0xffffff : 0xc9d4ff, 0.4 + (i % 3) * 0.25).fillRect(Math.floor(rnd(i, 91) * W), TOP + Math.floor(rnd(i, 93) * 96), 1, 1);
     glow(g, 132, 58, 13, 0x9ab4ff, 0xf4f2e0);
     g.fillStyle(0xd4d0bc, 1).fillCircle(128, 54, 3).fillCircle(137, 62, 2).fillCircle(126, 64, 1.5);
-    [[300, 132, 1.3], [420, 134, 1], [30, 135, 0.8]].forEach(([x, y, s]) => {
-      g.fillStyle(0x6a80c0, 1).fillEllipse(x, y - 1, 80 * s, 10 * s).fillCircle(x - 12 * s, y - 6 * s, 8 * s).fillCircle(x + 10 * s, y - 8 * s, 10 * s);
-      g.fillStyle(0x1c2858, 1).fillEllipse(x, y + 1, 80 * s, 10 * s).fillCircle(x - 12 * s, y - 4 * s, 8 * s).fillCircle(x + 10 * s, y - 6 * s, 10 * s);
+    [[300, 127, 0.66, 4], [420, 129, 0.5, 9], [30, 130, 0.42, 6]].forEach(([x, y, s, seed]) => {
+      layer.add(scene.add.image(x, y, cloudKey(scene, s, ['#141e4c', '#2c3c78', '#7488c8'], seed)).setOrigin(0.5, CLOUD_BASE));
     });
     waves(scene, layer, 0x0c1f4a, 0x24488c);
     g.fillStyle(0x08142e, 1).fillRect(0, GROUND_Y + 28, W, BOTTOM - GROUND_Y - 28);
@@ -844,9 +842,9 @@ const PAINT = {
   },
 
   // A highland lake under two snow volcanoes: reeds and marsh (Lake Texcoco before the city).
-  lake(scene, layer, g) { lakeScene(g, false); },
+  lake(scene, layer, g) { lakeScene(g, false); volcanoSmoke(scene, layer); },
   // The same lake two centuries on: an island city of white houses, temples, causeways and floating gardens.
-  aztec(scene, layer, g) { lakeScene(g, true); },
+  aztec(scene, layer, g) { lakeScene(g, true); volcanoSmoke(scene, layer); },
 
   // The high Andes: snow peaks, a red mountain riddled with mines, a town at its foot.
   andes(scene, layer, g) {
@@ -935,11 +933,9 @@ export function paintAtmosphere(scene, back, front, key, n = 0) {
   if (day) {
     const tint = key === 'city' || key === 'harbor' ? 0xffc8a8 : key === 'plain' ? 0xd8d2c4 : key === 'desert' || key === 'savanna' ? 0xfff0d0 : 0xffffff;
     for (let i = 0; i < 3; i++) {
-      const c = scene.add.graphics();
-      c.fillStyle(0x8a94b8, 0.22).fillEllipse(2, 3, 54 + i * 14, 8);
-      c.fillStyle(tint, 0.5).fillEllipse(0, 0, 54 + i * 14, 10).fillEllipse(-12, -5, 30, 9).fillEllipse(14, -4, 26, 8);
-      c.fillStyle(0xffffff, 0.34).fillEllipse(-10, -7, 18, 4);
-      c.setPosition(60 + i * 150 + (n % 2) * 40, TOP + 18 + (i * 17) % 34);
+      const cols = [mix(tint, 0x7884ac, 0.45), mix(tint, 0xaab8d8, 0.18), tint].map(v => '#' + v.toString(16).padStart(6, '0'));
+      const c = scene.add.image(0, 0, cloudKey(scene, 0.42 + i * 0.07, cols, 2 + i * 5 + (n % 3))).setOrigin(0.5, CLOUD_BASE).setAlpha(0.92);
+      c.setPosition(60 + i * 150 + (n % 2) * 40, TOP + 24 + (i * 17) % 34);
       back.addAt(c, 1);
       scene.tweens.add({ targets: c, x: c.x + 36, duration: 15000 + i * 2500, yoyo: true, repeat: -1 });
     }

@@ -1,6 +1,7 @@
 // Chapter 20's faces. Framing and emotions come from rig.js, shared clothes and
 // hair from cast16.js. moods: how a line starts -> which face (else neutral).
 import { BLACK, BROWN, GREY, GINGER, FAIR, GOLD, tunic, wrapRobe, plain, drape, habit, hairCap } from '../cast16.js';
+import { folk } from '../townsfolk-late.js';
 
 const SILVER = '#d0ccdc';
 const WHITE = ['#6c5c70', '#b8acb8', '#e4dcd8', '#fffaf0'];
@@ -666,5 +667,50 @@ export default {
     hat: (H, h) => { nape(H, h); qingHat(['#14101a', '#2c2434', '#4c4058'], '#e86c5c')(H); },
     item: B => { B.P('#d8ecf4', [[2, 68], [34, 64], [37, 90], [5, 92]]); B.P('#22304a', [[7, 76], [22, 74], [22, 70], [27, 69], [28, 82], [8, 84]]); B.P('#22304a', [[10, 70], [13, 70], [13, 76], [10, 76]]); for (const x of [11, 18, 25]) B.O('#6c2c1c', x, 84, 3); B.L('#22304a', [[5, 88], [35, 85]], 2); },
     moods: { 'We provincial leaders be': 'happy', 'Even so, in 1894 and 189': 'sad' }
-  }
+  },
+
+  // townsfolk
+  'Palace Clerk': folk('tan narrow hooked black mo', 'uni #2a3a6a #ffd25a', 'fez #b8303c', 'scroll', { 'Rival ministers, scholar': 'worried' }),
+  'Coppersmith': folk('tan wide broad dark bigmo stubble', 'apron #8a6a4a #5a3a22', 'cap #7a2f3a #c9a860', 'pot #c8743c'),
+  'Greek Merchant': folk('light round long dark bigmo', 'vest #22202e #2a3a5a', 'cap #22202e #b8312a', 'ledger #7a2a2a'),
+  'Provincial Landlord': folk('tan soft broad brown full mo lid', 'vest #8a6a2a #5a6a3a', 'turban #e8b84a #5a6a3a', 'purse', { 'Much of the tax we gathe': 'worried', 'The peasants pay in full': 'happy' }),
+  'Mosque Scholar': folk('tan long straight white long mo old', 'robe #e8e2d0 #5a7a5a', 'turban #f4f1e8 #b8b0a0', 'book #2f5a3a', { 'Some of my colleagues fe': 'worried' }),
+  'Janissary Elder': folk('tan square hooked grey bigmo old thick', 'uni #b8303c #ffd25a', 'bork #f0ece0 #d8a838', 'musket'),
+  'New Recruit': folk('tan round small black stubble wide', 'uni #5a4a3a #c9c0a8', 'turban #c9c0a8 #7a6a52', 'staff', { 'Russia and Austria have ': 'sad' }),
+  'German Engineer': folk('rosy square straight fair bigmo', 'uni #3a4a6a #b8312a', 'helmet', 'spanner', { 'European money built muc': 'worried' }),
+  'Typesetter': folk('tan gaunt long black mo gl', 'vest #2a2632 #e8e2d0', 'fez #a8242c', 'paper'),
+  'Law Clerk': folk('tan soft small brown wide', 'coat #2a3a6a #2f7a5a', 'fez #8a2030', 'book #7a2a2a'),
+  'Girls\' School Teacher': folk('tan narrow straight dark f gl', 'plain #5a3a6a #e8dcc0', 'scarf+long #e8dcc0 #5a3a6a', 'book #2f6a5a', { 'Reformers argue that a n': 'worried' }),
+  'Assistant Editor': folk('light long straight brown jawbeard mo', 'coat #2a2632 #b8312a', 'fez #b8403c', 'paper'),
+  'Young Officer': folk('tan square straight black mo thick', 'uni #3a4a3a #ffd25a', 'fez #9c2430', 'sword', { 'We lost more wars in the': 'sad', 'We cannot bring ourselve': 'worried' }),
+  'Old Imam': folk('tan gaunt hooked grey full mo old lid', 'robe #d8ccb0 #3f5a4a', 'turban #efe9da #2f6a5a', 'beads #5a3a22'),
+  'Desert Guide': folk('deep long hooked black jawbeard', 'drape #c9b48a #7a5a3a', 'scarf+bare #e8dcc0 #3f5aa8', 'staff', { 'In 1798 the French crush': 'angry' }),
+  'Al-Azhar Scholar': folk('brown soft straight white long mo old gl', 'robe #4a3a2a #c9a860', 'turban #2f6a5a #f4f1e8', 'scroll #2f6a5a'),
+  'Cotton Dealer': folk('light wide broad brown bigmo lid', 'coat #3a3a3a #7a2f3a', 'fez #7a1c28', 'purse', { 'Cotton made landlords ri': 'happy', 'Egypt sells one great cr': 'happy' }),
+  'Cloth Seller': folk('tan round hooked dark full mo', 'bands #a8845a #2f5fa8', 'skull #e8dcc0 #7a5a3a', 'cloth #2f8a7a'),
+  'Peasant Farmer': folk('brown square broad black bigmo stubble', 'round #6a8aa8 #e8dcc0', 'skull #c8a070 #7a5a3a', 'plant #fffaf0', { 'Muhammad Ali taxed us ha': 'worried' }),
+  'Army Veteran': folk('brown gaunt broad grey jawbeard mo old', 'uni #d8d0c0 #8a2a2a', 'fez #8a2a2a', 'medal', { 'Colonel Arabi rose in 18': 'angry' }),
+  'Palace Treasurer': folk('tan wide long salt goatee mo lid', 'coat #2a2632 #e8b84a', 'fez #c0343c', 'keys', { 'The Suez Canal opened in': 'sad', 'Lenders now check our ac': 'worried' }),
+  'Herdsman': folk('deep wide broad black full mo', 'plain #a8905c #5a4630', 'turban #d8c8a0 #7a5a3a', 'crook', { 'Egyptian officials took ': 'worried' }),
+  'Sufi Disciple': folk('brown narrow small black goatee wide', 'habit #6a7a5a', 'skull #f4f1e8 #6a7a5a', 'beads #8a5a32'),
+  'Mounted Fighter': folk('deep square straight black full mo thick', 'drape #efe9da #c8262c', 'turban #c8262c #f4f1e8', 'spear', { 'In 1883 we beat an army ': 'happy' }),
+  'Religious Judge': folk('deep long long white long mo old', 'vest #2f6a5a #efe9da', 'turban #2f6a5a #e8c474', 'book #7a2a2a'),
+  'Sudanese Widow': folk('brown soft small black f', 'drape #a8845a #7a3a2a', 'scarf+long #6a4a7a #e8dcc0', 'cloth #c8b890', { 'War took many men from t': 'worried' }),
+  'River Boatman': folk('deep round broad black jawbeard stubble', 'vest #e8dcc0 #c8c0a8', 'skull #f4f1e8 #2f5fa8', 'oar'),
+  'Quran Teacher': folk('tan long straight grey full mo gl', 'robe #3f6a7a #e8dcc0', 'turban #f4f1e8 #3f6a7a', 'slate'),
+  'Young Spearman': folk('brown narrow broad black wide', 'plain #5a4a3a #c9c0a8', 'band+coils #c8262c', 'spear'),
+  'Traveling Trader': folk('tan long hooked auburn bigmo ear', 'drape #3f5a7a #e8b84a', 'cap #7a2f3a #e8b84a', 'sack'),
+  'Grain Keeper': folk('deep soft small salt goatee old', 'bands #8a9a6a #e8dcc0', 'skull #f4f1e8 #c8262c', 'sheaf'),
+  'Treasury Scribe': folk('tan round straight brown gl lid', 'uni #34507a #c9ccd6', 'fez #a82c34', 'pen', { 'Every new state needs re': 'sad' }),
+  'Displaced Mother': folk('light gaunt small black f', 'drape #7a6a5a #5a5046', 'straw+long #b8a070', 'sack', { 'In North Africa the Fren': 'happy' }),
+  'Canton Official': folk('light wide straight dark bigmo lid', 'vest #5a2a6a #3a2a4a', 'qing #2c2434 #e8403c', 'fan #e8dcc0', { 'The emperor sent Commiss': 'angry', 'The war that followed sh': 'worried' }),
+  'Failed Candidate': folk('light gaunt long black stubble wide', 'robe #6a7a9a #d8d0c0', 'skull #22202e #6a7a9a', 'brush', { 'Rich families now buy de': 'happy' }),
+  'Junk Captain': folk('tan square broad black bigmo thick', 'wrap #3a4a6a #c8b890', 'qing #3a3a46 #e8c450', 'sword', { 'After the war of 1839 to': 'worried' }),
+  'Village Woman': folk('brown round small black f', 'wrap #6a8aa8 #e8dcc0', 'scarf #e8dcc0 #8a6a4a', 'plant #fffaf0'),
+  'British Trader': folk('rosy long hooked ginger bigmo', 'coat #2a3a5a #c9a860', 'top #2a2a3a #8a8a94', 'purse'),
+  'Chinese Go-Between': folk('light soft broad black goatee mo', 'vest #7a5a2a #2a3a5a', 'skull #22202e #c8262c', 'ledger #7a2a2a'),
+  'Foreign Envoy': folk('rosy square straight brown full mo', 'uni #2a2832 #ffd25a', 'bicorn #22202e #ffd25a', 'scroll'),
+  'Reformer': folk('light narrow straight black gl thick', 'wrap #3a4a6a #e8e0d0', 'skull #22202e #e8c450', 'scroll #3f6fa8'),
+  'Senior Examiner': folk('light long long white long mo old lid', 'robe #8c2028 #ffd25a', 'qing #241c2c #3f6fc8', 'scroll'),
+  'Returned Student': folk('light soft small black gl wide', 'uni #2c3040 #c9ccd6', 'part', 'book #7a5a2a')
 };

@@ -704,21 +704,22 @@ function hennin(col = '#7a2f6a') {
 
 export const CAST = {
   // London
-  c6_warden: { skin: 'fair', robe: '#2f5a8a', hat: 'cap', hatCol: '#1e1a24', beard: '#6a4a2a', collar: '#e8b84a', item: 'book', sash: '#e8b84a' },
+  c6_warden: { skin: 'fair', robe: '#2f5a8a', hat: 'cap', hatCol: '#1e1a24', beard: '#a8a0a0', collar: '#e8b84a', item: 'book', sash: '#e8b84a' },
   c6_sailor: { skin: 'tan', tunic: '#7a6a50', legs: '#3a3a52', hat: 'cap', hatCol: '#b8312a', beard: '#5a3a1a', item: woolItem, boots: '#3a2a20' },
   c6_sailor2: { skin: 'fair', tunic: '#3f6a8a', legs: '#5a4630', hat: 'hood', hatCol: '#6a5a40', moustache: '#8a5a2a', item: purse, boots: '#3a2a20' },
   c6_clothier: { skin: 'fair', tunic: '#b8312a', legs: '#3a3a52', hat: 'hood', hatCol: '#2f7a5a', moustache: '#5a3a1a', item: woolItem },
   c6_clothier2: { skin: 'tan', robe: '#3f6ab8', hat: wimple(), item: woolItem },
-  c6_clothier3: { skin: 'fair', tunic: '#5a7a3a', legs: '#4a3a2a', hat: 'cap', hatCol: '#7a2f3a', beard: '#c8c8c8', item: woolItem },
+  c6_clothier3: { skin: 'fair', moustache: '#5a3a22', tunic: '#5a7a3a', legs: '#4a3a2a', hat: 'cap', hatCol: '#7a2f3a', item: woolItem },
   c6_clothier4: { skin: 'pale', robe: '#8a4a7a', hat: wimple('#e8dcc8'), sash: '#e8b84a', item: woolItem },
   c6_greedy: { skin: 'fair', robe: '#5a2a5a', hat: 'cap', hatCol: '#e8b84a', moustache: '#2a1c18', trim: '#e8b84a', sash: '#e8b84a', item: purse },
   c6_apprentice: { skin: 'fair', tunic: '#a8906a', legs: '#5a4630', hat: 'band', hatCol: '#3f6ab8', hair: '#8a5a2a', item: 'hammer' },
   c6_officer: { skin: 'fair', robe: '#b8312a', hat: 'cap', hatCol: '#1e1a24', moustache: '#3a2a22', collar: '#e8b84a', trim: '#e8b84a', item: 'scroll' },
-  c6_lord: { skin: 'fair', robe: '#3a2a6a', hat: 'cap', hatCol: '#b8312a', beard: '#5a3a1a', collar: '#f1ece0', trim: '#e8b84a', sash: '#e8b84a', item: 'sword' },
+  c6_lord: { skin: 'fair', robe: '#3a2a6a', hat: 'cap', hatCol: '#b8312a', beard: '#c8c8c8', collar: '#f1ece0', trim: '#e8b84a', sash: '#e8b84a', item: 'sword' },
   c6_commoner: { skin: 'tan', robe: '#5a6a4a', hat: 'hood', hatCol: '#3a4a3a', beard: '#3a2a22', item: 'scroll' },
   c6_clockmaker: { skin: 'fair', tunic: '#6a5a4a', legs: '#3a3a52', hat: 'cap', hatCol: '#2a2a3a', beard: '#d8d8d8', beard2: 1, item: gear, vest: '#4a3020' },
-  c6_glasses: { skin: 'fair', robe: '#5a4a3a', hat: 'bald', beard: '#a8a8a8', collar: '#f1ece0', item: glasses },
+  c6_glasses: { skin: 'fair', hatCol: '#c8a050', robe: '#5a4a3a', hat: 'cap', collar: '#f1ece0', item: glasses },
   c6_merchant: { skin: 'fair', robe: '#2f7a5a', hat: 'cap', hatCol: '#1e1a24', moustache: '#2a1c18', sash: '#e8b84a', item: 'book' },
+  c6_elder: { skin: 'fair', robe: '#2f7a5a', hat: 'cap', hatCol: '#1e1a24', moustache: '#c8c8c8', hair: '#c8c8c8', sash: '#e8b84a', item: 'book' },
   c6_banker: { skin: 'tan', robe: '#7a2f3a', hat: 'cap', hatCol: '#3a2a22', beard: '#2a1c18', collar: '#e8b84a', item: purse },
   c6_brewer: { skin: 'fair', robe: '#8a6a3a', hat: wimple(), item: mug, sash: '#f1ece0' },
   c6_serf: { skin: 'tan', tunic: '#7a6a50', legs: '#5a4630', hat: 'default', hair: '#5a3a1a', beard: '#5a3a1a', item: spade },
@@ -736,13 +737,15 @@ export const CAST = {
   c6_father: { skin: 'tan', tunic: '#5a6a4a', legs: '#4a3a2a', hat: 'default', hair: '#c8c8c8', beard: '#c8c8c8', beard2: 1, item: 'staff' },
   c6_feaster: { skin: 'fair', robe: '#b8312a', hat: 'cap', hatCol: '#2f7a5a', beard: '#5a3a1a', sash: '#e8b84a', item: mug },
   c6_thief: { skin: 'tan', tunic: '#3a3440', legs: '#2a2a3a', hat: 'hood', hatCol: '#2a2a3a', moustache: '#2a1c18', item: purse },
-  c6_poor: { skin: 'tan', tunic: '#6a5a4a', legs: '#4a3a2a', hat: 'hood', hatCol: '#5a4a3a', beard: '#5a5a5a' },
+  c6_poor: { skin: 'tan', tunic: '#6a5a4a', legs: '#4a3a2a', hat: 'hood', hatCol: '#5a4a3a' },
   c6_poor2: { skin: 'fair', robe: '#6a6050', hat: wimple('#c8c0b0') },
-  c6_poor3: { skin: 'brown', tunic: '#5a5040', legs: '#3a3a3a', hat: 'default', hair: '#1e1a24', item: 'staff' },
+  c6_poor3: { skin: 'brown', beard: '#c8c8c8', tunic: '#5a5040', legs: '#3a3a3a', hat: 'default', hair: '#c8c8c8', item: 'staff' },
   c6_reginald: { skin: 'fair', robe: '#2a2a3a', hat: 'bald', collar: '#f1ece0', item: quill },
   c6_hermit: { skin: 'tan', robe: '#6a5a40', hat: 'longhair', hair: '#d8d8d8', beard: '#d8d8d8', beard2: 1, item: 'staff', sash: '#3a2a22' },
   // Constantinople
   c6_priest: { skin: 'tan', robe: '#1e1a24', hat: kamilavka(), beard: '#3a2a22', beard2: 1, item: cross, collar: '#e8b84a' },
+  c6_deacon: { skin: 'tan', robe: '#c8902c', hair: '#5a3a1a', collar: '#f1ece0', sash: '#8a2a2a' },
+  c6_oldpriest: { skin: 'fair', robe: '#2a2a32', hat: 'bald', hair: '#b8b0b0', sash: '#8a6a3a', item: cross },
   c6_byzofficial: { skin: 'tan', robe: '#6a2a7a', hat: 'cap', hatCol: '#e8b84a', beard: '#2a1c18', collar: '#e8b84a', trim: '#e8b84a', item: 'scroll' },
   c6_crusader: { skin: 'fair', tunic: '#f1ece0', legs: '#6a6a7a', armor: true, hat: 'helmet', hatCol: '#b8c0cc', sash: '#b8312a', item: 'sword', boots: '#3a3440' },
   c6_looter: { skin: 'fair', tunic: '#e8dcc8', legs: '#5a5a6a', armor: true, hat: 'helmet', hatCol: '#9aa2ae', sash: '#b8312a', item: bundle, boots: '#3a3440' },
@@ -761,7 +764,7 @@ export const CAST = {
   c6_pole: { skin: 'fair', robe: '#7a2f3a', hat: 'cap', hatCol: '#f1ece0', moustache: '#8a5a2a', item: 'book' },
   c6_trapper: { skin: 'fair', tunic: '#6a4a2a', legs: '#4a3a2a', hat: 'fur', beard: '#8a5a2a', item: furItem, boots: '#2a1c18' },
   c6_trapper2: { skin: 'tan', tunic: '#5a5a3a', legs: '#3a3a3a', hat: 'fur', hair: '#1e1a24', item: furItem, boots: '#2a1c18' },
-  c6_trapper3: { skin: 'fair', tunic: '#7a5a3a', legs: '#5a4630', hat: 'fur', beard: '#c8c8c8', item: furItem, boots: '#2a1c18' },
+  c6_trapper3: { skin: 'fair', tunic: '#7a5a3a', legs: '#5a4630', hat: 'fur', beard: '#6a4a2a', item: furItem, boots: '#2a1c18' },
   // France
   c6_mason: { skin: 'tan', tunic: '#a8906a', legs: '#5a4630', hat: 'cap', hatCol: '#d8d0c0', beard: '#5a3a1a', item: chisel },
   c6_aquinas: { skin: 'fair', robe: '#f1ece0', vest: '#1e1a24', hat: 'bald', collar: '#1e1a24', item: 'book' },
@@ -772,6 +775,7 @@ export const CAST = {
   c6_mercenary: { skin: 'tan', tunic: '#6a6a7a', legs: '#3a3a52', armor: true, hat: 'helmet', hatCol: '#8a929e', beard: '#2a1c18', item: pike, boots: '#2a1c18' },
   c6_painter: { skin: 'fair', robe: '#8a5a36', hat: 'cap', hatCol: '#b8312a', item: brushPot },
   c6_pilgrim: { skin: 'tan', robe: '#6a5a40', hat: 'brim', hatCol: '#5a4a30', beard: '#5a3a1a', item: 'staff', sash: '#f1ece0' },
+  c6_oldpilgrim: { skin: 'tan', robe: '#6a5a40', hat: 'brim', hatCol: '#d8b848', beard: '#c8c8c8', item: 'staff', sash: '#f1ece0' },
 };
 
 // ---------------------------------------------------------------- boss

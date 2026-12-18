@@ -20,7 +20,7 @@
 import { testOn } from '../core/testmode.js';
 import { W, H } from '../config.js';
 import { fitCamera, snap } from '../core/pixel.js';
-import { txt, button, burst, floatText, fitHint } from '../core/ui.js';
+import { txt, button, burst, floatText, fitHint, drawBoard } from '../core/ui.js';
 import { DialogBox } from '../core/dialog.js';
 import { paintMap, tilesFor, TILE } from '../core/tiles.js';
 import { music } from '../core/music.js';
@@ -37,6 +37,7 @@ import { loadSave, storeSave, clearSave, saveId } from '../core/save.js';
 import { QuestionDeck } from '../data/QuestionDeck.js';
 import { WorldPeers } from '../net/WorldPeers.js';
 import { clamp, shuffle, rand, pick } from '../core/util.js';
+import { attachWorld, progressHook, openCodex } from '../progress/index.js';
 
 const SPEED = 78;
 const WISP_SPEED = 24;
@@ -135,6 +136,7 @@ export default class WorldScene extends Phaser.Scene {
     // A chapter's own gameplay code as plain functions (world.module, for example src/chapters/ch4/mod.js).
     this.code = chapter.code || null;
     if (this.code && this.code.create) this.code.create(this);
+    attachWorld(this);   // Codex and hidden discoveries (src/progress)
 
     // Playing in a multiplayer room: show the others and share the rift gate.
     this.peers = null;
@@ -183,7 +185,7 @@ export default class WorldScene extends Phaser.Scene {
       burst(this, this.sx(this.px), this.sy(this.py - 10), 0x7df0ff, 12, 30);
       floatText(this, this.sx(this.px), this.sy(this.py - 22), `Time shard +${won}`, '#7df0ff');
     }
-    if (act.fx) { this.cameras.main.shake(900, 0.008); this.cameras.main.flash(300, 255, 236, 190); sfx.play(RIPPLES.includes(act.mod) ? 'rift' : 'phase'); }
+    if (act.fx) { this.cameras.main.shake(900, 0.008); this.cameras.main.flash(300, 255, 236, 190); sfx.play(RIPPLES.includes(act.mod) ? 'eraWhoosh' : 'phase'); }
     if (act.charge) s.charge = Math.min(COMBO_CAP, s.charge + act.charge);
     if (act.mod && this.mod) this.mod.action(act.mod, act);
     if (act.mod && this.code && this.code.act) this.code.act(this, act.mod);
@@ -451,7 +453,7 @@ export default class WorldScene extends Phaser.Scene {
       return;
     }
     this.leaving = true;
-    sfx.play(def.rift || TIME_JUMP.test(def.travel || '') ? 'rift' : def.as ? 'door' : 'exit');
+    sfx.play(def.rift || TIME_JUMP.test(def.travel || '') ? 'eraWhoosh' : def.as ? 'door' : 'exit');
     const cam = this.cameras.main;
     cam.fadeOut(350, 0, 0, 0);
     if (def.scene) {   // out of the overworld, to another scene of this chapter (a sea to sail)
@@ -662,7 +664,7 @@ export default class WorldScene extends Phaser.Scene {
     const e = this.deck.next();
     const wrong = this.deck.distractors(e.id, 2, it => it.definition).map(d => d.it.definition);
     const options = shuffle([e.it.definition, ...wrong]);
-    return { title, prompt: 'What is: ' + e.it.term + '?', options, answer: options.indexOf(e.it.definition), done: ok => this.deck.mark(e.id, ok) };
+    return { title, prompt: 'What is: ' + e.it.term + '?', options, answer: options.indexOf(e.it.definition), term: e.it.term, done: ok => this.deck.mark(e.id, ok) };
   }
 
   ask(q, onDone) {
@@ -694,6 +696,7 @@ export default class WorldScene extends Phaser.Scene {
     z.done = true;
     const ok = testOn() || i === z.q.answer;   // test mode: any pick counts
     if (z.q.done) z.q.done(ok);
+    progressHook('answer', this, { ok, term: z.q.term, chapter: this.chapter.id });
     z.rows[z.q.answer].setFillStyle(0x1f6b3a);
     if (!ok) z.rows[i].setFillStyle(0x7a1f2a);
     if (z.q.reveal) z.q.reveal.forEach((str, k) => { const l = z.labels[k].setText(str); for (let fs = 14; l.height > 40 && fs >= 10; fs -= 2) l.setFontSize(fs); });
@@ -722,7 +725,7 @@ export default class WorldScene extends Phaser.Scene {
   panel(title) {
     const root = this.add.container(0, 0).setDepth(400);
     root.add(this.add.rectangle(0, 0, W, H, 0x000000, 0.6).setOrigin(0).setInteractive());
-    root.add(this.add.rectangle(40, 24, W - 80, H - 48, 0x120e1c).setOrigin(0).setStrokeStyle(2, 0xe8b84a));
+    drawBoard(this, root, 40, 24, W - 80, H - 48, title);
     root.add(txt(this, W / 2, 38, title, { title: true, size: 8, ox: 0.5, oy: 0.5, color: '#ffd75e' }));
     this.overlay = root;
     return root;
@@ -776,6 +779,7 @@ export default class WorldScene extends Phaser.Scene {
     if (page < notePages) add(button(this, 124, H - 48, 96, 18, 'Scrolls >', () => { this.journalPage = page + 1; this.drawJournal(); }));
     add(button(this, W - 222, H - 48, 96, 18, this.cfg.hub ? 'Back to island' : 'Quit to menu', () => { this.save(); goHome(this, this.cfg); }, { sound: this.cfg.hub ? null : 'select' }));
     add(button(this, W - 120, H - 48, 72, 18, 'Close', () => this.closeOverlay()));
+    add(button(this, W - 104, 30, 56, 15, 'Codex [C]', () => openCodex(this, { chapter: this.chapter.id }), { size: 14, stroke: 0x7df0ff, color: '#7df0ff' }));
   }
 
   askContinue() {
@@ -956,11 +960,12 @@ export default class WorldScene extends Phaser.Scene {
     }
 
     // Draw order by feet position (the map and the shadows are first in the list and stay there).
+    // A chapter gives zy to what does not stand on its own y: flags, overhead strings, flat things.
     const list = this.layer.list;
     for (let i = 3; i < list.length; i++) {
       const o = list[i];
       let j = i - 1;
-      while (j >= 2 && list[j].y > o.y) { list[j + 1] = list[j]; j--; }
+      while (j >= 2 && (list[j].zy ?? list[j].y) > (o.zy ?? o.y)) { list[j + 1] = list[j]; j--; }
       list[j + 1] = o;
     }
 

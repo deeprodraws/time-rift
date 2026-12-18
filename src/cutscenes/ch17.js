@@ -4,25 +4,11 @@
 // code. See src/core/anime.js for the brushes and kit.js for the shared pieces.
 
 import { W, H } from '../config.js';
-import { rect, poly, oval, blob, curve, stroke, onto, rnd, wash, cloud, mix } from '../core/anime.js';
+import { rect, poly, oval, blob, curve, stroke, onto, rnd, wash, mix } from '../core/anime.js';
+import { cloud, plume, billow, heap, landing } from './smoke.js';
 import { INK, ease, zoomTo, talkFace, eyes, riftTear, heroParty } from './kit.js';
 
 // ---------------------------------------------------------------- small pieces
-
-// Puffs of smoke or steam that rise from (x, y), drift and thin out.
-function plume(c, f, x, y, s, cols, o = {}) {
-  const n = o.n ?? 9, drift = o.drift ?? 1;
-  for (let i = n - 1; i >= 0; i--) {
-    const k = ((f * (o.speed ?? 0.9) + i * (60 / n)) % 60) / 60;
-    const px = x + drift * k * k * 70 * s + Math.sin(i * 2.3 + f / 9) * 4 * s, py = y - k * (o.rise ?? 62) * s;
-    const r = (4 + k * 17) * s;
-    c.globalAlpha = k > 0.6 ? Math.max(0, 1 - (k - 0.6) / 0.4) : 1;
-    oval(c, cols[0], px + 2 * s, py + 3 * s, r * 1.1, r * 0.85);
-    oval(c, cols[1], px, py, r, r * 0.8);
-    oval(c, cols[2], px - r * 0.25, py - r * 0.3, r * 0.55, r * 0.4);
-  }
-  c.globalAlpha = 1;
-}
 
 // A flag on a pole that ripples. stripes: [colour] top to bottom, or side by side when up.
 function flag(c, f, x, y, w, h, stripes, o = {}) {
@@ -72,9 +58,15 @@ function skin(c, pts, col, shade, edge = 104) {
   c.restore();
 }
 
-function mouth(c, x, y, talk, lip = '#8a3830') {
+// a closed mouth: smile, frown or smirk
+function lips(c, x, y, w, mood, col) {
+  const h = w / 2, e = mood === 'frown' ? 1 : -1, m = mood === 'frown' ? -1 : 1, k = mood === 'smirk' ? 1 : 0;
+  stroke(c, col, curve([[x - h, y + e - k], [x, y + m], [x + h, y + e + k]]), 2);
+}
+
+function mouth(c, x, y, talk, lip = '#8a3830', mood = 'smile') {
   if (talk) { blob(c, '#3a0c14', [[x - 7, y - 1], [x, y - 3], [x + 7, y - 1], [x + 4, y + 7], [x - 4, y + 7]]); oval(c, '#c8505a', x, y + 4, 4, 1.6); }
-  else stroke(c, lip, curve([[x - 7, y - 1], [x, y + 1], [x + 7, y - 1]]), 2);
+  else lips(c, x, y, 8, mood, lip);
 }
 
 // ---------------------------------------------------------------- people, big
@@ -98,7 +90,7 @@ function noble(A, [talk, blink, sway]) {
     blob(c, wsh, [[52, 40], [44, 70], [48, 100], [62, 112], [72, 80], [108, 80], [120, 112], [134, 100], [136, 70], [128, 40], [90, 20]]);
     skin(c, [[64, 50], [76, 40], [104, 40], [116, 50], [117, 76], [106, 98], [90, 108], [74, 98], [63, 76]], '#fcd4bc', '#e4aa94', 102);
     oval(c, '#f0a0a0', 72, 84, 6, 3.5); oval(c, '#e89090', 108, 84, 5, 3.5);
-    mouth(c, 90, 92, talk, '#b04450');
+    mouth(c, 90, 92, talk, '#b04450', 'smirk');
     rect(c, '#3a1c18', 101, 87, 2, 2);                        // a beauty spot
     stroke(c, '#c8806c', [[91, 62], [96, 80], [88, 82]], 2);
     eyes(c, 77, 103, 66, blink, { iris: '#4a6488', lid: '#fcd4bc', look: 0 });
@@ -145,16 +137,18 @@ function patriot(A, [, blink, sway]) {
     blob(c, '#e8e0d0', [[74, 108], [90, 104], [106, 108], [98, 128], [90, 120], [82, 128]]);
     blob(c, '#7a4a28', [[58, 46], [54, 86], [66, 96], [70, 60], [112, 60], [116, 96], [126, 84], [122, 46]]);
     skin(c, [[63, 50], [76, 42], [104, 42], [117, 50], [116, 78], [104, 100], [90, 109], [76, 100], [64, 78]], '#eab088', '#c48462', 101);
-    mouth(c, 90, 93, 0);
+    mouth(c, 90, 93, 0, '#8a3830', 'frown');
     stroke(c, '#a8684c', [[91, 62], [97, 80], [87, 82]], 2);
     eyes(c, 77, 104, 67, blink, { iris: '#35546a', look: 1 });
-    stroke(c, '#5a3418', [[66, 58], [76, 56], [86, 60]], 4, 3); stroke(c, '#5a3418', [[95, 60], [105, 56], [115, 58]], 3, 4);
+    stroke(c, '#5a3418', [[65, 56], [75, 57], [86, 61]], 4, 3); stroke(c, '#5a3418', [[95, 61], [105, 57], [116, 56]], 3, 4);
     for (const [a, b] of [[70, 92], [78, 100], [102, 99], [109, 90], [90, 102]]) rect(c, '#b07c60', a, b, 2, 1);
     // the three-cornered hat
-    blob(c, '#24202c', [[62, 40], [66, 18], [90, 10], [114, 18], [118, 40], [90, 44]]);
+    c.save(); c.translate(0, -6);
+    blob(c, '#24202c', [[60, 52], [64, 20], [90, 10], [116, 20], [120, 52], [90, 58]]);
     blob(c, '#16141e', [[30, 30], [58, 40], [90, 56], [122, 40], [150, 30], [136, 52], [108, 58], [90, 62], [72, 58], [44, 52]]);
     stroke(c, '#d8b050', curve([[32, 31], [60, 42], [90, 56], [120, 42], [148, 31]]), 2);
     oval(c, '#f4f0e4', 114, 36 + (sway ? 1 : 0), 7, 7); oval(c, '#2a2434', 114, 36 + (sway ? 1 : 0), 3, 3);
+    c.restore();
     // the hand on the musket
     c.save(); c.translate(16, -18);
     blob(c, '#2c4a84', [[96, 232], [106, 174], [132, 164], [144, 184], [130, 232]]);
@@ -178,10 +172,10 @@ function citizen(A, [talk, blink, sway]) {
     poly(c, '#c8845c', [[79, 92], [101, 92], [103, 114], [90, 122], [77, 114]]);
     skin(c, [[62, 52], [76, 42], [104, 42], [117, 52], [115, 76], [103, 98], [90, 107], [77, 98], [64, 76]], '#f0b894', '#cc8a6c', 103);
     oval(c, '#e89478', 74, 84, 5, 3);
-    mouth(c, 90, 91, talk, '#a83838');
+    mouth(c, 90, 91, talk, '#a83838', 'frown');
     stroke(c, '#b87058', [[91, 64], [95, 79], [88, 81]], 2);
     eyes(c, 77, 104, 66, blink, { iris: '#4a3018', look: -1 });
-    stroke(c, '#3a2018', [[67, 58], [77, 54], [86, 57]], 3, 2); stroke(c, '#3a2018', [[95, 56], [105, 52], [114, 57]], 2, 3);
+    stroke(c, '#3a2018', [[67, 55], [77, 55], [86, 59]], 3, 2); stroke(c, '#3a2018', [[95, 59], [105, 54], [114, 54]], 2, 3);
     blob(c, '#3a2018', [[60, 58], [64, 38], [90, 32], [116, 38], [122, 62], [104, 44], [88, 50], [74, 44]]);
     // the liberty cap, its tip folded over
     blob(c, '#c8303a', [[56, 40], [58, 20], [76, 6], [100, 4], [126, 10 + lift], [140, 30 + lift], [134, 48 + lift], [124, 30], [122, 42]]);
@@ -226,18 +220,21 @@ function engineer(A, [, blink, sway]) {
     blob(c, '#4a4c60', [[52, 46], [54, 24], [80, 12], [110, 16], [130, 32], [128, 48], [90, 40]]);
     blob(c, '#66687e', [[64, 26], [82, 16], [106, 20], [86, 26], [70, 34]]);
     blob(c, '#30303e', [[50, 46], [72, 40], [100, 40], [128, 48], [106, 54], [80, 50], [58, 54]]);
-    // a rolled sleeve and the long spouted oil can
+    // two working arms: the far one hangs, the near one holds up the long spouted oil can
     const dy = sway ? 3 : 0;
-    blob(c, '#c8bca8', [[8, 214], [20, 166], [46, 158], [54, 184], [36, 214]]);
-    stroke(c, '#c8bca8', [[30, 182], [40, 150]], 20, 17);
-    c.save(); c.translate(0, -24);
-    stroke(c, '#e0a078', [[40, 172], [56, 158 + dy]], 15, 11);
-    poly(c, '#d8a040', [[48, 136 + dy], [74, 140 + dy], [72, 166 + dy], [46, 162 + dy]]);
-    onto(c, () => { rect(c, '#f4d070', 50, 138 + dy, 4, 26); rect(c, '#9a6c24', 66, 138 + dy, 8, 28); });
-    stroke(c, '#d8a040', curve([[50, 138 + dy], [32, 122 + dy], [14, 118 + dy]]), 4, 2);
-    stroke(c, '#9a6c24', curve([[72, 142 + dy], [84, 148 + dy], [70, 162 + dy]]), 3);
-    oval(c, '#e0a078', 62, 160 + dy, 11, 8);
-    for (let i = 0; i < 3; i++) stroke(c, '#b87854', [[55 + i * 6, 154 + dy], [56 + i * 6, 164 + dy]], 1);
+    stroke(c, '#c8bca8', curve([[136, 132], [158, 164], [160, 214]]), 34, 28);
+    stroke(c, '#968a80', curve([[146, 140], [164, 168], [166, 212]]), 8, 6);
+    stroke(c, '#c8bca8', curve([[44, 132], [18, 162], [14, 190]]), 36, 28);
+    stroke(c, '#c8bca8', curve([[14, 190], [26, 180], [34, 164 + dy]]), 28, 22);
+    stroke(c, '#e0a078', [[32, 170 + dy], [50, 146 + dy]], 21, 17);
+    stroke(c, '#968a80', [[23, 166 + dy], [41, 179 + dy]], 7);
+    c.save(); c.translate(-12, -22);
+    poly(c, '#d8a040', [[48, 130 + dy], [82, 135 + dy], [79, 168 + dy], [45, 163 + dy]]);
+    onto(c, () => { rect(c, '#f4d070', 51, 133 + dy, 5, 32); rect(c, '#9a6c24', 72, 133 + dy, 10, 36); });
+    stroke(c, '#d8a040', curve([[52, 133 + dy], [32, 116 + dy], [10, 112 + dy]]), 5, 2);
+    stroke(c, '#9a6c24', curve([[80, 138 + dy], [96, 148 + dy], [78, 164 + dy]]), 4);
+    oval(c, '#e0a078', 62, 166 + dy, 16, 12);
+    for (let i = 0; i < 4; i++) stroke(c, '#b87854', [[50 + i * 7, 160 + dy], [52 + i * 7, 175 + dy]], 1);
     c.restore();
   }, { outline: true });
 }
@@ -401,8 +398,11 @@ function oldOrder(A) {
     c.save(); c.beginPath(); c.ellipse(202, 61, 41, 37, 0, Math.PI, 0); c.rect(161, 60, 82, 122); c.clip();
     for (let i = 0; i < 9; i++) {
       let x = 214, y = 112, a = i / 9 * Math.PI * 2 + r();
-      const pts = [[x, y]], len = Math.floor(1 + k * (3 + r() * 4));
-      for (let j = 0; j < len; j++) { a += (r() - 0.5) * 0.9; x += Math.cos(a) * (9 + r() * 9); y += Math.sin(a) * (9 + r() * 9); pts.push([x, y]); }
+      const full = [[x, y]];          // the whole crack is decided first, then uncovered
+      for (let j = 0; j < 7; j++) { a += (r() - 0.5) * 0.9; x += Math.cos(a) * (9 + r() * 9); y += Math.sin(a) * (9 + r() * 9); full.push([x, y]); }
+      const reach = k * (3 + i % 4 + 1), n = Math.min(6, Math.floor(reach)), part = Math.min(1, reach - n);
+      const pts = full.slice(0, n + 1), [p0, p1] = [full[n], full[n + 1]];
+      pts.push([p0[0] + (p1[0] - p0[0]) * part, p0[1] + (p1[1] - p0[1]) * part]);
       stroke(c, '#4c3c5c', pts.map(([p, q]) => [p + 1, q + 1]), 2, 1);
       stroke(c, '#ffffff', pts, 2, 1);
     }
@@ -488,7 +488,7 @@ function oldOrder(A) {
     if (line === 0) return;
     clipSide(c, true, () => {
       flag(c, f, 24, 70, 76, 46, ['#c8303a', '#f4ecdc', '#c8303a', '#f4ecdc', '#c8303a', '#f4ecdc', '#c8303a', '#f4ecdc', '#c8303a', '#f4ecdc', '#c8303a', '#f4ecdc', '#c8303a'], { canton: '#24386c', pole: 130, thick: 3 });
-      for (let i = 0; i < 3; i++) plume(c, f + i * 9, 176 + i * 17, 146, 0.3, ['#8090a0', '#b0bcc4', '#e0e8ec'], { n: 4, speed: 0.6, drift: 0.4 });
+      for (let i = 0; i < 3; i++) plume(c, f + i * 19, 176 + i * 17, 147, { h: 24, r0: 1.4, r1: 5, wind: 9, n: 11, life: 60, seed: i, cols: ['#7c8c9c', '#a8b4bc', '#e8f0f4'] });
     });
     clipSide(c, false, () => {
       const r = rnd(17);
@@ -567,7 +567,7 @@ function steam(A) {
 
   const smoke = A.live((c, f) => {
     if (line !== 0) return;
-    for (const [x, y, s, i] of [[170, 62, 0.95, 0], [262, 46, 1.2, 4], [298, 74, 0.8, 8]]) plume(c, f + i * 7, x, y, s, ['#2c1c30', '#5c3c4c', '#a8646c'], { n: 10, speed: 0.55, drift: 1.3 });
+    for (const [x, y, s, i] of [[170, 62, 0.95, 0], [262, 46, 1.2, 4], [298, 74, 0.8, 8]]) plume(c, f + i * 11, x + 2, y, { h: 62 * s, r0: 3.6 * s, r1: 18 * s, wind: 118 * s, bend: 1.1, n: 19, life: 112, seed: i, fade: 0.6, light: [-0.7, 0.55], cols: ['#20152a', '#3c2436', '#68404e', '#a45c60', '#e88c68'] });
   });
   mill.push(smoke);
 
@@ -634,23 +634,30 @@ function steam(A) {
     const a = f * 0.2, CX = 56, CY = 168, R = 58;
     const iron = '#38425c', lit = '#8c9cb4', ink = '#1c1424';
     const ring = (r, col, w) => { const pts = []; for (let i = 0; i <= 32; i++) { const q = i / 32 * Math.PI * 2; pts.push([CX + Math.cos(q) * r, CY + Math.sin(q) * r]); } stroke(c, col, pts, w); };
-    const tip = Math.sin(a) * 11, pin = [CX + Math.cos(a) * 26, CY + Math.sin(a) * 26];
+    const pin = [CX + Math.cos(a) * 26, CY + Math.sin(a) * 26];
+    // the beam rocks just far enough to keep the connecting rod one length
+    const PX = 54, PY = 98, ARM = 58, ROD = 89.6;
+    const dx = pin[0] - PX, dy = pin[1] - PY, d = Math.hypot(dx, dy);
+    const th = Math.atan2(dy, dx) - Math.acos(Math.max(-1, Math.min(1, (ARM * ARM + d * d - ROD * ROD) / (2 * ARM * d))));
+    const end = [PX + Math.cos(th) * ARM, PY + Math.sin(th) * ARM];
+    const tip = (end[1] - PY) * 62 / ARM;
     const bar = (p, q, w) => { stroke(c, ink, [p, q], w + 3); stroke(c, iron, [p, q], w); stroke(c, lit, [[p[0] - 1, p[1] - w / 3], [q[0] - 1, q[1] - w / 3]], 2); };
     // the column, the beam and its rods
     poly(c, ink, [[42, 100], [66, 100], [80, H], [28, H]]); poly(c, '#4c3440', [[45, 102], [63, 102], [76, H], [32, H]]);
     bar([54 - 62, 98 - tip], [54 + 62, 98 + tip], 11);
-    bar([54 - 54, 98 - tip * 0.87], [2, 200], 5);
+    bar([54 - 54, 98 - tip * 0.87], [54 - 54, 200 - tip * 0.87], 5);
+    rect(c, ink, -9, 190, 18, 26); rect(c, '#6a5468', -7, 192, 14, 24); rect(c, '#e8b050', -9, 188, 18, 4);   // the pump it drives
     oval(c, ink, 54, 98, 8, 8); oval(c, '#e8b050', 54, 98, 5, 5);
     ring(R, ink, 12); ring(R, iron, 8); ring(R + 2, lit, 1); ring(R - 9, ink, 2);
     for (let i = 0; i < 6; i++) { const q = a + i / 6 * Math.PI * 2; bar([CX, CY], [CX + Math.cos(q) * (R - 4), CY + Math.sin(q) * (R - 4)], 4); }
     oval(c, ink, CX, CY, 13, 13); oval(c, '#e8b050', CX, CY, 9, 9); oval(c, '#fff0b0', CX - 2, CY - 2, 3, 3);
-    bar([54 + 58, 98 + tip * 0.94], pin, 5);
-    oval(c, ink, 112, 98 + tip * 0.94, 5, 5); oval(c, '#e8b050', 112, 98 + tip * 0.94, 3, 3);
+    bar(end, pin, 5);
+    oval(c, ink, end[0], end[1], 5, 5); oval(c, '#e8b050', end[0], end[1], 3, 3);
     oval(c, ink, pin[0], pin[1], 6, 6); oval(c, '#e8b050', pin[0], pin[1], 4, 4);
     rect(c, ink, -2, 212, 138, 60); rect(c, '#5c3844', 0, 214, 134, 56); rect(c, '#a86458', 0, 214, 134, 3);
     for (let x = 8; x < 130; x += 20) oval(c, '#e8b050', x, 222, 2, 2);
     rect(c, ink, 103, 199, 11, 16); rect(c, '#e8b050', 105, 201, 7, 13); rect(c, ink, 101, 197, 15, 5); rect(c, '#fff0b0', 106, 202, 2, 11);
-    plume(c, f * 2, 108, 196, 0.5, ['#a89098', '#d8c4c4', '#fff4ec'], { n: 6, drift: 0.5, rise: 50 });
+    plume(c, f, 108, 196, { kind: 'steam', h: 50, r0: 2.4, r1: 11, wind: 20, n: 13, life: 24, cols: ['#8c6474', '#c09c9c', '#ecd4c8', '#fff8ec'], light: [0.7, -0.6] });
   }));
 
   const man = A.image(engineer(A, [0, 0, 0]), 312, 80);
@@ -740,9 +747,7 @@ function steam(A) {
   const dust = A.live((c, f) => {
     if (line !== 1) return;
     [96, 168, 264, 336].forEach((x, i) => {
-      const k = (now - since - (700 + i * 190) - 420) / 450;
-      if (k <= 0 || k >= 1) return;
-      for (let j = 0; j < 9; j++) oval(c, '#c8a0b0', x + 40 + (j - 4) * 9 * (0.4 + k), 213 - Math.abs(Math.sin(j)) * 8 * k, 6 * (1 - k) + 1, 4 * (1 - k) + 1);
+      landing(c, (now - since - (700 + i * 190) - 400) / 700, x + 40, 216, { cols: ['#4c3050', '#8c6480', '#c8a0b0', '#f4d8dc'] });
     });
   });
   paris.push(dust);
@@ -812,10 +817,10 @@ function departure(A) {
 
   century.push(A.live((c, f) => {
     if (line !== 0) return;
-    for (const [x, y, i] of [[190, 98, 0], [246, 110, 3], [266, 126, 6]]) plume(c, f + i * 8, x, y, 0.42, ['#8c8494', '#b8b0b8', '#e4dcd8'], { n: 7, speed: 0.6 });
+    for (const [x, y, i] of [[190, 98, 0], [246, 110, 3], [266, 126, 6]]) plume(c, f + i * 8, x + 1, y, { h: 42, r0: 2, r1: 9, wind: 46, n: 15, life: 96, seed: i, cols: ['#7c748c', '#a49ca8', '#ccc4c4', '#f4ecdc'] });
     // a steamer setting out across the sea
     const x = 308 + Math.min(150, f * 0.55), y = 166 + Math.sin(f / 7);
-    plume(c, f, x + 4, y - 24, 0.45, ['#5c5468', '#8c8494', '#c4bcc0'], { n: 8, drift: -1.1, rise: 40 });
+    plume(c, f, x + 3, y - 25, { kind: 'funnel', h: 24, r0: 2.4, r1: 8, wind: -62, cols: ['#4c4458', '#7c7484', '#b4acb0', '#e8dcd0'] });
     poly(c, INK, [[x - 34, y - 9], [x + 37, y - 11], [x + 27, y + 4], [x - 26, y + 4]]);
     poly(c, '#3c3450', [[x - 32, y - 8], [x + 34, y - 9], [x + 26, y + 1], [x - 25, y + 1]]);
     rect(c, '#c8483c', x - 26, y + 1, 52, 3); rect(c, '#f4ecdc', x - 18, y - 15, 30, 7); rect(c, '#c8483c', x - 1, y - 26, 8, 12); rect(c, INK, x - 1, y - 26, 8, 3);
@@ -991,7 +996,7 @@ function departure(A) {
     }
     // the engine, heading out to the left
     const e = slide;
-    plume(c, f, 34 + e, 92, 1.1, ['#8c8494', '#d8d0d4', '#fffaf4'], { n: 11, drift: 2, rise: 70, speed: 1.1 });
+    plume(c, f, 35 + e, 88, { h: 78, r0: 6, r1: 25, wind: 150, bend: 1, n: 22, life: 60, fade: 0.55, cols: ['#7c7488', '#aca4b0', '#dcd4d8', '#fffaf4'] });
     poly(c, INK, [[24 + e, 92], [46 + e, 92], [42 + e, 118], [28 + e, 118]]); rect(c, INK, 20 + e, 86, 30, 8);
     rect(c, INK, 10 + e, 114, 84, 54); rect(c, '#2c3448', 12 + e, 116, 80, 50); rect(c, '#5c6c8c', 12 + e, 120, 80, 6);
     for (const x of [32, 56, 80]) rect(c, '#e8b850', x + e, 116, 3, 50);
@@ -1002,7 +1007,7 @@ function departure(A) {
     wheel(24 + e, 180, 9); wheel(56 + e, 176, 14); wheel(90 + e, 176, 14);
     stroke(c, '#c8ccd8', [[56 + e + Math.cos(turn / 3) * 8, 176 + Math.sin(turn / 3) * 8], [90 + e + Math.cos(turn / 3) * 8, 176 + Math.sin(turn / 3) * 8]], 3);
     garland(14 + e, 78 + e, 122);
-    plume(c, f * 1.6, 44 + e, 186, 0.7, ['#b8b0bc', '#e4dcdc', '#fffaf4'], { n: 6, drift: -1, rise: 26 });
+    plume(c, f, 40 + e, 187, { kind: 'steam', h: 20, r0: 4, r1: 13, wind: -46, bend: 0.8, n: 14, life: 26, flat: 0.8, cols: ['#a09cac', '#ccc8d0', '#ece8e8', '#fffaf4'] });
   }));
 
   const her = A.image(seeingOff(A, [0, 0, 0]), 104, 88);
@@ -1109,16 +1114,16 @@ function lastTrain(A) {
     }
     // the whistle's steam, leaving the roof and thinning behind it
     const fade = Math.max(0, 1 - (now - 3200) / 3500);
+    const puffs = [];
     for (let i = 0; i < 20; i++) {
       const born = 200 + i * 120, age = (now - born) / 2600;
       if (age < 0 || fade <= 0) continue;
       const g = Math.min(1, (born - 200) / 2400), a = Math.min(1, age), sb = 0.1 + (1 - g) ** 2 * 1.05;
       const px = RX + Math.sin(i * 1.7) * 3 * a + a * 34, py = VY + 2 + (1 - g) ** 2 * 50 - 80 * sb - a * 30;
-      c.globalAlpha = fade * (0.9 - a * 0.7);
       const q = 2 + sb * 6 + a * 11;
-      oval(c, '#54708c', px + 2, py + 3, q, q * 0.75); oval(c, '#a4bcd0', px, py, q * 0.9, q * 0.7); oval(c, '#e4f0f8', px - q * 0.2, py - q * 0.25, q * 0.45, q * 0.35);
-      c.globalAlpha = 1;
+      billow(puffs, px, py, q, i % 4 * 2, a * 3 + i, i * 13, Math.max(Math.pow(a, 1.5) * 0.9, 1 - fade * 1.3), 0.03, 0, q < 4 ? 2 : 4);
     }
+    heap(c, puffs, { cols: ['#34506c', '#6c8ca8', '#b0c8d8', '#f0fafc'], light: [0.8, -0.6], rough: 0.5 });
     const k = (now - 3600) / 1400;                         // the burst it leaves
     if (k > 0 && k < 1) for (let i = 0; i < 34; i++) {
       const a = i * 2.4, R = 8 + k * (50 + (i * 37) % 120), q = (1 - k) * (2 + (i % 3) * 2);

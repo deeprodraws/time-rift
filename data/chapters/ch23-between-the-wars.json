@@ -3773,7 +3773,7 @@
       },
       {
        "name": "Printer",
-       "sprite": "c23_printer",
+       "sprite": "c23_oldprinter",
        "talk": [
         {
          "lines": [
@@ -5617,7 +5617,7 @@
       },
       {
        "name": "Moscow Shop Clerk",
-       "sprite": "c23_clerk",
+       "sprite": "c23_moscowshopclerk",
        "talk": [
         {
          "lines": [
@@ -7157,7 +7157,7 @@
       },
       {
        "name": "Coastal Merchant",
-       "sprite": "c23_merchant",
+       "sprite": "c23_coastalmerchant",
        "talk": [
         {
          "lines": [
@@ -10579,7 +10579,7 @@
       },
       {
        "name": "Soviet Planner",
-       "sprite": "c23_soviet",
+       "sprite": "c23_planner",
        "talk": [
         {
          "lines": [

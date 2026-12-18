@@ -8,7 +8,8 @@ globalThis.localStorage = globalThis.localStorage || { getItem: () => null, setI
 import fs from 'node:fs';
 const { Emitter } = await import('../src/core/util.js');
 const C = await import('../src/chapters/ch30/coop30.js');
-const { MISSIONS, offer, use, SLABS, HITS, SERVE, STORIES, COOK_MS } = C._test;
+const { MISSIONS, offer, use, SLABS, HITS, SERVE, STORIES } = C._test;
+const K = await import('../src/chapters/ch30/kitchen.js');
 const data = JSON.parse(fs.readFileSync(new URL('../data/chapters/ch30-power-conflict.json', import.meta.url)));
 
 let fails = 0;
@@ -34,12 +35,13 @@ const obj = () => { const o = new Proxy({}, { get: (t, k) => (k in t ? t[k] : (t
 function scene(room, uid) {
   const ev = new Emitter(), keys = {}, later = [];
   const S = {
-    cfg: room ? { room } : {}, events: { once: (e, f) => ev.on(e, f), emit: e => ev.emit(e) },
+    cfg: room ? { room } : {}, events: { once: (e, f) => ev.on(e, f), emit: e => ev.emit(e), on() {}, off() {} },
     state: { flags: {}, area: null }, px: 0, py: 0, npcs: [], said: [],
     time: { now: 10000, delayedCall: (ms, f) => later.push(f) },
-    add: { image: obj, rectangle: obj, text: obj, particles: obj, graphics: obj, circle: obj },
+    add: { image: obj, rectangle: obj, text: obj, particles: obj, graphics: obj, circle: obj, container: obj, star: obj },
+    panel: () => { S.overlay = obj(); return S.overlay; }, closeOverlay() { S.overlay = null; }, overlay: null,
     layer: { add() {} }, topLayer: { add() {} },
-    input: { keyboard: { on: (k, f) => { keys[k] = f; } } },
+    input: { keyboard: { on: (k, f) => { keys[k] = f; }, off() {} } },
     busy: () => false, sx: x => x, sy: y => y, refresh() {},
     apply(d) { (d.set || []).forEach(f => { S.state.flags[f] = true; }); },
     dialog: { say: l => S.said.push(l) },
@@ -62,6 +64,16 @@ function enterArea(S, id, uid) {
 const spots = S => S.c30co.spots;
 const spot = (S, id) => spots(S).find(s => s.id === id);
 
+// Cook one burger on grill spot i: wait for the green zone, flip, wait, take off.
+function cook(S, i = 0) {
+  const k = S.c30co.kitchen;
+  k.act(i);
+  for (let side = 0; side < 2; side++) { const p = k.spots[i]; S.time.now = p.t0 + p.r.side + p.r.win / 2; k.act(i); }
+}
+function openAt(S, id) { press(S, spot(S, id)); S.run(); return S.c30co.kitchen; }
+
+const held = {};   // the two jobs, seen held by two different players
+
 // Play one quest to the end with one or two scenes. who(s) picks which scene presses a spot.
 async function play(mid, area, scenes, who) {
   for (const S of scenes) S.state.flags[MISSIONS[mid].job] = true;
@@ -71,10 +83,17 @@ async function play(mid, area, scenes, who) {
     const S0 = scenes[0];
     let pressed = false;
     if (mid === 'c30_burger') {
-      const cook = who('grill'), serve = who('pass');
-      press(cook, spot(cook, 'grill')); cook.time.now += COOK_MS; press(cook, spot(cook, 'grill'));
-      await wait(scenes.length > 1 ? 250 : 0);
-      if (offer(serve, spot(serve, 'pass'))) press(serve, spot(serve, 'pass'));
+      const c = who('grill'), sv = who('pass');
+      const ck = c.c30co.kitchen || openAt(c, 'grill');
+      const sk = sv.c30co.kitchen || openAt(sv, 'pass');
+      if (ck) cook(c);
+      await wait(scenes.length > 1 ? 300 : 0);
+      if (sk) { sk.serve(); sk.tick(); }
+      await wait(scenes.length > 1 ? 300 : 0);
+      // who has which job while both stand in the kitchen
+      const h = MISSIONS[mid].roles.map(r => scenes[0].c30co.m[mid].holder(r));
+      if (h[0] && h[1] && h[0] !== h[1]) held[mid] = h;
+      for (const S of scenes) { const k = S.c30co.kitchen; if (k) { k.tick(); S.run(); if (k.over) k.leave(); S.run(); } }
       pressed = true;
     } else {
       const list = spots(S0);   // take turns round the spots, so both players get a go
@@ -105,12 +124,24 @@ for (const [mid, d] of Object.entries(MISSIONS)) {
   ok(fin, mid + ' solo: finished by one player');
   ok(S.said.length === 1, mid + ' solo: the finish line is said once');
 }
-// a burnt patty is thrown away, not served
+// the kitchen: flipping too soon does nothing, a burnt patty is scraped off,
+// a slow customer walks off, and the rush gets faster
 {
   const S = scene(null); C.create(S); enterArea(S, 'moscow'); S.state.flags.c30_burger_job = true;
-  const g = spot(S, 'grill');
-  press(S, g); S.time.now += 5000; use(S, g);
-  ok(S.c30co.m.c30_burger.get('stock', 0) === 0 && S.c30co.patty === null, 'a burnt patty goes in the bin');
+  const k = openAt(S, 'grill'), m = S.c30co.m.c30_burger;
+  k.act(0); S.time.now += 500; k.act(0);
+  ok(k.spots[0] && k.spots[0].side === 1, 'too soon to flip: it stays on side 1');
+  S.time.now += 60000; ok(K.zone(k.spots[0], S.time.now) === 'burnt', 'left alone it burns');
+  k.act(0);
+  ok(k.spots[0] === null && m.get('cooked', 0) === 0, 'a burnt patty goes in the bin');
+  k.serve(); ok(m.get('served', 0) === 0, 'nothing to serve from an empty pass');
+  k.tick(); const first = K.tickets(m)[0].k;
+  S.time.now += 90000; k.tick();
+  ok(k.walked > 0 && K.tickets(m)[0].k > first, 'a customer who waits too long walks off');
+  cook(S, 2); ok(K.stock(m) === 1 && k.perfects === 2, 'two green flips in the middle are perfect');
+  ok(K.rushOf(0).side > K.rushOf(2).side && K.rushOf(2).side > K.rushOf(4).side, 'each rush is faster');
+  k.leave(); ok(S.overlay === null && S.c30co.kitchen === null, 'the kitchen can be left');
+  const again = openAt(S, 'pass'); ok(again && K.stock(m) === 1, 'the burger is still on the pass after coming back');
 }
 
 // ---- two players in the same area: each keeps one job, both finish
@@ -127,7 +158,8 @@ for (const [mid, d] of Object.entries(MISSIONS)) {
   const fin = await play(mid, d.area, [A, B], id => roleOf(id) === r0 ? A : B);
   ok(fin, mid + ' duo: both players get it done');
   const m = A.c30co.m[mid];
-  ok(m.holder(r0) && m.holder(r1) && m.holder(r0) !== m.holder(r1), mid + ' duo: one job each (' + m.holder(r0) + ', ' + m.holder(r1) + ')');
+  const h = held[mid] || [m.holder(r0), m.holder(r1)];   // the kitchen lets its jobs go when you leave
+  ok(h[0] && h[1] && h[0] !== h[1], mid + ' duo: one job each (' + h[0] + ', ' + h[1] + ')');
 }
 
 // ---- two players: you cannot take the job your partner holds

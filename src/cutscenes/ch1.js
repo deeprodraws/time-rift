@@ -5,7 +5,8 @@
 // the brushes and kit.js for the shared pieces.
 
 import { W, H } from '../config.js';
-import { rect, poly, oval, blob, curve, stroke, onto, rnd, wash, cloud, mix } from '../core/anime.js';
+import { rect, poly, oval, blob, curve, stroke, onto, rnd, wash, mix } from '../core/anime.js';
+import { cloud, thread, plume } from './smoke.js';
 import { INK, ease, zoomTo, talkFace, riftTear, heroParty, eyes } from './kit.js';
 import { tiny, folkFrame, elder, keeper, gatherer, hunter, fireMaker, elderBig } from './ch1people.js';
 import { layer } from './ch2cityfolk.js';
@@ -211,14 +212,9 @@ export function glow(c, x, y, r, col, a) {
   c.globalAlpha = 1;
 }
 
-// Thin smoke that rises and wavers.
+// Thin smoke that rises and winds round itself.
 export function wisp(c, f, x, y, tall, col = '#c8c0d0', a = 0.55) {
-  for (let i = 0; i < 12; i++) {
-    const k = ((f * 0.8 + i * 5) % 60) / 60;
-    c.globalAlpha = a * (1 - k);
-    oval(c, col, x + Math.sin(k * 8 - f / 7) * 7 * k + k * k * 12, y - k * tall, 1 + k * 7, 1 + k * 5);
-  }
-  c.globalAlpha = 1;
+  thread(c, f, x, y, { h: tall * 1.05, w: 1.6 + tall / 34, wind: 4 + tall * 0.16, sway: 1.5 + tall / 17, seed: Math.round(x) % 7, alpha: Math.min(1, a * 1.5), cols: [mix(col, '#4c3858', 0.45), col, mix(col, '#ffffff', 0.6)], light: [1, -1] });
 }
 
 // ---------------------------------------------------------------- the band
@@ -661,6 +657,10 @@ function fire(A) {
     for (let i = 0; i < 90; i++) { const a = r() * Math.PI, len = 6 + r() * 13, x = SX - 20 + r() * 40, y = BASE + 1 + r() * 7; stroke(c, ['#d8bc78', '#a88c50', '#7c6438', '#f0dca0'][i % 4], [[x, y], [x + Math.cos(a) * len, y - Math.sin(a) * len * 0.5]], 1); }       // a nest of yucca fibre
     for (const [a, b] of [[-30, 12], [28, -10], [-20, 24]]) { stroke(c, INK, [[SX + a, BASE + 6], [SX + b, BASE - 7]], 5); stroke(c, '#8c5c3c', [[SX + a, BASE + 6], [SX + b, BASE - 7]], 3); stroke(c, '#c08c5c', [[SX + a, BASE + 5], [SX + b, BASE - 8]], 1); }
     // smoke, then sparks, then embers, then fire
+    if (now > 1200 && now < 7200) {           // the tinder smothers and billows before it catches, lit from below once it glows
+      const g = ease((now - 1200) / 2600), out = Math.min(1, (7200 - now) / 1800);
+      plume(c, f, SX + lean * 0.5, BASE - 4, { h: 96, r0: 3, r1: 12 * out, size: 0.5 + 0.5 * g * out, grow: g, wind: 16 + lean * 2, n: 15, life: 54, light: [-0.2, 1], cols: ['#4c3c44', '#7c6464', '#b0948c', '#e0c8b4'], glow: now > 2900 ? ['#8c3c20', '#e07c30', '#ffd080'] : null, reach: 0.3 });
+    }
     if (now > 300) { c.save(); c.translate(Math.round(lean * 0.4), 0); wisp(c, f, SX + 2, BASE - 8, 40 + 80 * ease((now - 300) / 2600), '#d8d0e0', 0.6); wisp(c, f + 31, SX - 4, BASE - 8, 30 + 50 * ease((now - 300) / 2600), '#b8acc8', 0.4); c.restore(); }
     if (now > 2000) for (let i = 0; i < 18; i++) {
       const k = ((f * 2 + i * 7) % 18) / 18, a = i * 2.3;

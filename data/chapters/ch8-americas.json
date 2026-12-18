@@ -368,7 +368,7 @@
  "cutscenes": {
   "intro": [
    {
-    "bg": "lake",
+    "anim": "ch8/lake", "bg": "lake",
     "time": "dawn",
     "title": "About 1325",
     "sub": "Lake Texcoco",
@@ -427,7 +427,7 @@
     ]
    },
    {
-    "bg": "aztec",
+    "anim": "ch8/city", "bg": "aztec",
     "time": "dusk",
     "title": "About 1510",
     "sub": "Tenochtitlan",
@@ -503,7 +503,7 @@
     ]
    },
    {
-    "bg": "rift",
+    "anim": "ch8/quay", "bg": "rift",
     "cut": "fade",
     "cam": {
      "from": [
@@ -567,7 +567,7 @@
   ],
   "outro": [
    {
-    "bg": "aztec",
+    "anim": "ch8/still", "bg": "aztec",
     "time": "dusk",
     "title": "The stone is still",
     "sub": "Tenochtitlan",
@@ -622,7 +622,7 @@
     ]
    },
    {
-    "bg": "ocean",
+    "anim": "ch8/isolation", "bg": "ocean",
     "time": "dusk",
     "title": "1492",
     "sub": "The end of isolation",
@@ -658,7 +658,7 @@
     ]
    },
    {
-    "bg": "rift",
+    "anim": "ch8/closed8", "bg": "rift",
     "time": "night",
     "weather": "stars",
     "cam": {
@@ -1842,7 +1842,7 @@
       },
       {
        "name": "Feather Seller",
-       "sprite": "c8_feather",
+       "sprite": "c8_featherman",
        "talk": [
         {
          "lines": [
@@ -2465,7 +2465,7 @@
       },
       {
        "name": "Calpulli Land Officer",
-       "sprite": "c8_elder2",
+       "sprite": "c8_mexica2",
        "talk": [
         {
          "lines": [
@@ -2972,7 +2972,7 @@
      "people": [
       {
        "name": "Toltec Priest",
-       "sprite": "c8_tolpriest",
+       "sprite": "c8_oldtolpriest",
        "talk": [
         {
          "lines": [
@@ -3349,7 +3349,7 @@
       },
       {
        "name": "Mummy Attendant",
-       "sprite": "c8_attendant",
+       "sprite": "c8_oldattendant",
        "talk": [
         {
          "lines": [

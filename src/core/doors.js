@@ -35,8 +35,8 @@ function place(S) {
   S.doors = (rooms[key] || []).map(room => {
     const x = room.at[0] * TILE + 8, top = room.at[1] * TILE;
     const mat = S.add.image(x, top + 2, 'doormat').setOrigin(0.5, 0);
-    S.shadows.add(mat);
-    return { room, x, top };
+    S.layer.add(mat);
+    return { room, x, top, mat };
   });
 }
 
@@ -44,13 +44,31 @@ function place(S) {
 export function updateDoors(S) {
   place(S);
   if (!S.doors || !S.doors.length || S.doorsFor !== S.layer || S.indoor) return;
+  // This is not called while a popup or talk is up. If one closed since the last
+  // frame, a key held through it (finishing a quest at the door) must be let go first.
+  const closed = Math.max(S.dialog ? S.dialog.closedAt || 0 : 0, S.closedOverlayAt || 0);
+  if (closed > (S.doorTick || 0)) S.doorArmed = false;
+  S.doorTick = S.time.now;
+  // A mat lies over the scenery (walls and roofs would hide it) and under whoever stands on it.
+  for (const d of S.doors) {
+    const on = (px, py) => Math.abs(px - d.x) < 16 && py > d.top - 4 && py < d.top + 30;
+    d.mat.zy = on(S.px, S.py) || S.npcs.some(n => on(n.x, n.y)) ? d.top + 1 : 5e7;
+  }
   const near = S.doors.find(d => Math.abs(S.px - d.x) <= 10 && S.py >= d.top && S.py <= d.top + 22);
   if (!near) { S.doorArmed = true; return; }
-  if (S.hint && !S.npcs.some(n => S.near(n, 24))) S.hint.setText('Walk up to go in: ' + near.room.name);
+  // With someone to talk to at the door, keep that hint and add the door to it.
+  if (S.hint) S.hint.setText(S.npcs.some(n => S.near(n, 24)) ? S.hint.text.split('  |  ')[0] + '  |  walk up to go in' : 'Walk up to go in: ' + near.room.name);
+  // Whatever popup or talk is up, the key held then must be let go before it opens a door.
+  if (S.busy() || S.leaving) { S.doorArmed = false; return; }
   const k = S.keys, p = S.input.activePointer;
   const up = k.UP.isDown || k.W.isDown || (p.primaryDown && p.worldY < S.sy(S.py - 12));
   if (!up) { S.doorArmed = true; return; }
-  if (!S.doorArmed || S.busy() || S.leaving || S.py > near.top + 11) return;
+  // On a slow computer one step is up to 8 pixels, so the hero can stop short of the wall:
+  // that counts too, when a whole step no longer fits (a wall, or a person in the doorway).
+  let free = 1;   // pixels the hero can still go up, one at a time, to 8
+  while (free <= 8 && S.canStep(S.px, S.py - free)) free++;
+  const short = S.py > near.top + 11 && (S.py > near.top + 19 || free > 8);
+  if (!S.doorArmed || S.busy() || S.leaving || short) return;
   S.doorArmed = false;
   sfx.play('door');
   S.scene.launch('Interior', { room: near.room, from: S.scene.key, heroKey: S.heroKey });

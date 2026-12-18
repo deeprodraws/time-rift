@@ -765,7 +765,7 @@ export default {
     }
   },
   'Caravan Keeper': {
-    skin: 'deep', jaw: 'square', nose: 'hooked', hair: BLACK, moustache: 'big', beard: 'jaw', thick: true, iris: '#2a1008',
+    skin: 'tan', jaw: 'square', nose: 'hooked', hair: BLACK, moustache: 'big', beard: 'jaw', thick: true, iris: '#2a1008',
     body: B => { fur(B, ['#6c5444', '#a8886c', '#d8c0a0']); neckline(['#8c4420', '#c86a3a', '#e48c58'], '#f4ead0')(B); B.L('#6c4420', [[68, 68], [30, 92]], 5); B.L('#a87048', [[67, 68], [29, 92]], 2); },
     hat: (H, h) => { nape(H, h); hat(H2 => {   // a cloth wound against the sun, its tail loose
       H2.B('#285878', [[22, 29], [20, 17], [30, 8], [47, 4], [63, 8], [71, 18], [69, 30], [46, 23]]);

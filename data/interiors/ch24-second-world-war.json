@@ -1,0 +1,23 @@
+{
+  "london": [
+    {"at": [8, 9], "key": "c24_terrace", "name": "A Worker's House", "room": "home", "style": "brick", "people": [{"sprite": "c24_londoner", "name": "Factory Worker", "lines": ["I make shells all day and watch for fires at night. My sister drives a truck now.", "War work has opened jobs to women. I hope some of them stay open."]}]},
+    {"at": [21, 9], "key": "c24_terrace2", "name": "A Front Room Shop", "room": "shop", "style": "timber", "people": [{"sprite": "c24_rationclerk", "name": "Shopkeeper", "lines": ["No coupon, no sugar. The government rations goods now, so the war effort comes first."]}, {"sprite": "c24_child", "name": "Shop Helper", "lines": ["The bombers fly over almost every night. Last night they hit our street."]}]},
+    {"at": [34, 9], "key": "c24_terrace", "name": "An Officer's Lodging", "room": "home", "style": "brick", "people": [{"sprite": "c24_officer", "name": "Map Officer", "lines": ["I study my maps here at night. The Germans hold Norway, Denmark and the north of France.", "France fell so fast this spring. German tanks, trucks and planes all struck together."]}]},
+    {"at": [16, 22], "key": "c24_radarhut", "name": "The Radar Hut", "room": "workshop", "style": "earth", "people": [{"sprite": "c24_sailor", "name": "Radar Repairman", "lines": ["A dot on this screen is a plane still far away. That warning is worth a hundred guns."]}]},
+    {"at": [33, 26], "key": "c24_shelter", "name": "The Shelter", "room": "store", "style": "stone", "people": [{"sprite": "c24_shelterwarden", "name": "Shelter Warden", "lines": ["Mind your step. We have beds, water and blankets. The raid may last until morning."]}, {"sprite": "c24_czech", "name": "Mother in the Shelter", "lines": ["We sing so the children cannot hear the bombs. Nobody here talks of giving up."]}]}
+  ],
+  "stalingrad": [],
+  "pacific": [],
+  "yalta": [
+    {"at": [21, 10], "key": "c24_palace", "name": "The Conference Palace", "room": "hall", "style": "stone", "people": [{"sprite": "c24_britishinterpreter", "name": "British Interpreter", "lines": ["Each side uses the word democracy. I am not sure that it means the same thing to everyone."]}, {"sprite": "c24_guard", "name": "Soviet Guard", "lines": ["So much of my country is in ruins. We do not want an unfriendly neighbor ever again."]}]}
+  ],
+  "delhi": [
+    {"at": [20, 8], "key": "c24_fort", "name": "Inside the Red Fort", "room": "hall", "style": "mughal", "people": [{"sprite": "c24_fortguard", "name": "Fort Guard", "lines": ["Indian troops fought for Britain in two world wars. Now they will serve their own country."]}]},
+    {"at": [12, 10], "name": "The Barracks", "room": "home", "style": "brick", "people": [{"sprite": "c24_vet", "name": "Indian Veteran", "lines": ["We saw the British lose Singapore. After that, nobody believed they could not be beaten."]}]},
+    {"at": [28, 10], "name": "A Newspaper Office", "room": "workshop", "style": "timber", "people": [{"sprite": "c24_student", "name": "Young Reporter", "lines": ["Labour won the British election in 1945. The new government is ready to let India go.", "The Muslim League wants a state of its own. Congress did not want the land divided."]}]},
+    {"at": [36, 22], "key": "c24_tent", "name": "A Family's Tent", "room": "home", "style": "cloth", "people": [{"sprite": "c24_refugee", "name": "Grandmother", "lines": ["We left our house, our fields and our well. I brought the key with me. I do not know why."]}]}
+  ],
+  "accra": [
+    {"at": [33, 10], "key": "c24_hall", "name": "The Meeting Hall", "room": "hall", "style": "timber", "people": [{"sprite": "c24_rallyfan", "name": "Party Organizer", "lines": ["We call big rallies and boycotts. The older leaders told us to be careful and slow.", "Nkrumah went to prison for this cause. It did not stop him."]}, {"sprite": "c24_schoolinspector", "name": "School Inspector", "lines": ["More and more educated Africans are running this colony. Soon we will run our own country."]}]}
+  ]
+}

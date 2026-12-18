@@ -621,7 +621,7 @@
    "style": "stone",
    "people": [
     {
-     "sprite": "c11_weaver3",
+     "sprite": "c11_spinner",
      "name": "Spinner",
      "lines": [
       "Weavers are so quick now that we spinners can hardly keep them supplied with yarn.",
@@ -680,7 +680,7 @@
    "style": "stone",
    "people": [
     {
-     "sprite": "c11_preacher",
+     "sprite": "c11_luther",
      "name": "Chapel Preacher",
      "lines": [
       "After the religious wars many came to see that no one would force all of Europe back into one church.",

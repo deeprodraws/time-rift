@@ -25,6 +25,17 @@ const DEFS = {
   super: [330, 0.6, 'sawtooth', 1320],
   pickup: [880, 0.12, 'square', 1760],
   talk: [300, 0.04, 'square', 320],
+  // the tavern and the Knowledge Arena
+  gulp: [260, 0.09, 'sine', 110, 0.12],
+  tick: [1500, 0.035, 'square', 1500, 0.04],
+  alarm: [[0, 880, 0.13, 'square', 880, 0.09], [0.15, 620, 0.13, 'square', 620, 0.09]],
+  heartbeat: [[0, 80, 0.12, 'sine', 45, 0.3], [0.16, 70, 0.12, 'sine', 40, 0.24]],
+  explode: [[0, 160, 0.7, 'sawtooth', 24, 0.2], [0, 1800, 0.22, 'square', 90, 0.08], [0.02, 70, 1.1, 'sine', 26, 0.3]],
+  pass: [[0, 300, 0.16, 'triangle', 900, 0.08], [0.1, 900, 0.07, 'square', 1300, 0.04]],
+  find: [[0, 523, 0.14, 'triangle', 523, 0.08], [0.1, 659, 0.14, 'triangle', 659, 0.08], [0.2, 784, 0.22, 'triangle', 784, 0.08]],
+  treasure: [[0, 523, 0.12, 'square', 523, 0.05], [0.09, 659, 0.12, 'square', 659, 0.05], [0.18, 784, 0.12, 'square', 784, 0.05], [0.27, 1046, 0.5, 'square', 1046, 0.05], [0.27, 1568, 0.6, 'sine', 1568, 0.04]],
+  win: [[0, 392, 0.14, 'square', 392, 0.06], [0.13, 523, 0.14, 'square', 523, 0.06], [0.26, 659, 0.14, 'square', 659, 0.06], [0.39, 784, 0.55, 'square', 784, 0.06], [0.39, 523, 0.55, 'triangle', 523, 0.08]],
+  lose: [[0, 330, 0.25, 'triangle', 310, 0.1], [0.24, 262, 0.25, 'triangle', 247, 0.1], [0.48, 196, 0.6, 'triangle', 110, 0.12]],
   // cutscenes (the fifth number is loudness)
   boom: [120, 0.45, 'sawtooth', 28, 0.16],
   crack: [1400, 0.07, 'square', 180, 0.07],
@@ -33,12 +44,6 @@ const DEFS = {
   whoosh: [180, 0.22, 'triangle', 900, 0.07],
   alert: [880, 0.1, 'square', 1320, 0.06],
   // layered sounds: a list of [delay s, startHz, seconds, wave, endHz, loudness]
-  riftpull: [[0, 90, 1.1, 'sawtooth', 600, 0.06], [0, 200, 1.1, 'triangle', 1600, 0.05]],
-  seal: [
-    [0, 150, 1.1, 'sawtooth', 30, 0.16], [0, 70, 1.6, 'sine', 32, 0.3], [0, 2400, 0.25, 'square', 300, 0.04],
-    [0.05, 523, 2.2, 'triangle', 523, 0.06], [0.05, 784, 2.2, 'triangle', 784, 0.05],
-    [0.05, 1046, 2.4, 'sine', 1046, 0.05], [0.05, 1568, 2.6, 'sine', 1568, 0.03]
-  ]
   // The sounds for moving between places are in transitions.js.
 };
 

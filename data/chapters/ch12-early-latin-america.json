@@ -340,6 +340,7 @@
  "cutscenes": {
   "intro": [
    {
+    "anim": "ch12/sack",
     "bg": "walls",
     "time": "dusk",
     "title": "1533",
@@ -393,6 +394,7 @@
     ]
    },
    {
+    "anim": "ch12/will",
     "bg": "hall",
     "time": "night",
     "title": "September 1589",
@@ -448,6 +450,7 @@
   ],
   "outro": [
    {
+    "anim": "ch12/peoples",
     "bg": "walls",
     "time": "dawn",
     "title": "A new empire",
@@ -493,6 +496,7 @@
     ]
    },
    {
+    "anim": "ch12/close",
     "bg": "city",
     "time": "night",
     "weather": "stars",

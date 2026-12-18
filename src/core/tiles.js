@@ -28,6 +28,7 @@
 // ground picture, the part that sticks up goes on a "top" picture that is
 // drawn over the characters, so you can walk behind trees and towers.
 
+import { paintWater, depthAt } from './water.js';
 export const TILE = 16;
 
 const GROUNDS = new Set(['.', ',', ':', '_', 'v', 'r', '=', '~', 'z', 'm', 's', 'a', 'g', 'd', 'l', 'f']);
@@ -73,7 +74,7 @@ const GOLD = '#e8b84a';
 
 // ---------- ground ----------
 
-function paintGround(c, g, px, py, tx, ty, nb, f) {
+function paintGround(c, g, px, py, tx, ty, nb, f, waterDepth = 1) {
   const R = (col, x, y, w, h) => { c.fillStyle = col; c.fillRect(px + x, py + y, w, h); };
   const dots = (cols, n, seed, w = 1) => {
     for (let i = 0; i < n; i++) R(cols[i % cols.length], Math.floor(rnd(tx, ty, seed + i) * (17 - w)), Math.floor(rnd(tx, ty, seed + i + 31) * 16), w, 1);
@@ -273,22 +274,9 @@ function paintGround(c, g, px, py, tx, ty, nb, f) {
       break;
     }
     case '~': {
-      R('#2f73a6', 0, 0, 16, 16);
-      if (rnd(tx >> 1, ty >> 1, 5) < 0.5) R('#2b6a9a', 0, 0, 16, 16);
-      for (let i = 0; i < 3; i++) {
-        const x = (Math.floor(rnd(tx, ty, i) * 12) + f * 3) % 12;
-        R('#5fa3cf', x, 2 + i * 5 + Math.floor(rnd(tx, ty, i + 9) * 2), 3 + Math.floor(rnd(tx, ty, i + 20) * 2), 1);
-      }
-      if (rnd(tx, ty, 77) < 0.18 && f === 0) R('#d9f1fa', 4 + Math.floor(rnd(tx, ty, 78) * 8), 4 + Math.floor(rnd(tx, ty, 79) * 8), 1, 1);
+      // the shared water look lives in water.js (depth, swells, glints, foam)
       const land = n => n !== '~' && n !== '=';
-      // A dark bank under the northern shore, soft ripples along the others.
-      if (land(nb.u)) {
-        R('#1f5a86', 0, 0, 16, 3); R('#18496e', 0, 0, 16, 1);
-        for (let x = f * 3 + Math.floor(rnd(tx, ty, 30) * 4); x < 16; x += 7) R('#bfe3f2', x, 3, 3, 1);
-      }
-      if (land(nb.d)) { R('#3f86b5', 0, 14, 16, 2); for (let x = 2 + f * 3; x < 16; x += 8) R('#bfe3f2', x, 15, 2, 1); }
-      if (land(nb.l)) { R('#3f86b5', 0, 0, 2, 16); R('#bfe3f2', 0, 4 + f * 3, 1, 2); }
-      if (land(nb.r)) { R('#3f86b5', 14, 0, 2, 16); R('#bfe3f2', 15, 9 - f * 3, 1, 2); }
+      paintWater(R, tx, ty, f, { land: { u: land(nb.u), d: land(nb.d), l: land(nb.l), r: land(nb.r) }, depth: waterDepth });
       break;
     }
     case 'z':
@@ -932,7 +920,8 @@ export function paintMap(scene, key, rows, o = {}) {
           const n = raw(tx + dx, ty + dy);
           if ('#ID^AEHRijO'.includes(n)) nb[k] = 'x';
         });
-        paintGround(c, gAt(tx, ty), tx * TILE, ty * TILE, tx, ty, nb, f);
+        const g = gAt(tx, ty);
+        paintGround(c, g, tx * TILE, ty * TILE, tx, ty, nb, f, g === '~' ? depthAt((x, y) => gAt(x, y) === '~' || gAt(x, y) === '=', tx, ty) : 1);
       }
     }
     // Depth: walls and roofs throw a shadow south and east, trees a long soft one.

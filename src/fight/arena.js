@@ -65,7 +65,18 @@ export default class ArenaScene extends Phaser.Scene {
   demo() {
     this.frozen = true;
     this.target = null;
-    this.script.demo(this, () => { this.frozen = false; });
+    this.demoing = true;   // you can already steer while the boss shows its trick (no firing, no damage)
+    // A label, so it is clear that the wait is on purpose and that you can already move.
+    const back = this.add.rectangle(W / 2, 36, 330, 20, 0x140f26, 0.97).setStrokeStyle(1, 0xffd75e);
+    const label = txt(this, W / 2, 36, `WATCH: ${this.script.name} shows its trick.  Move now, fire in a moment`, { size: 12, ox: 0.5, oy: 0.5, color: '#ffd75e' });
+    const note = this.add.container(0, 0, [back, label]).setDepth(455);
+    this.tweens.add({ targets: note, alpha: 0.8, duration: 600, yoyo: true, repeat: -1 });
+    this.script.demo(this, () => {
+      this.demoing = false; this.frozen = false;
+      note.destroy(true);
+      const go = txt(this, W / 2, 36, 'GO!', { title: true, size: 12, ox: 0.5, oy: 0.5, color: '#7ad65a' }).setDepth(455);
+      this.tweens.add({ targets: go, alpha: 0, y: 28, duration: 700, onComplete: () => go.destroy() });
+    });
   }
 
   clearShells() {
@@ -137,7 +148,7 @@ export default class ArenaScene extends Phaser.Scene {
     this.input.keyboard.on('keydown-E', () => this.dash());
     this.input.keyboard.on('keydown-SHIFT', () => this.dash());
     this.input.on('pointerdown', (p, over) => {
-      if (over.length || this.frozen || this.over || p.button > 0 || p.worldY < 22) return;
+      if (over.length || (this.frozen && !this.demoing) || this.over || p.button > 0 || p.worldY < 22) return;
       this.target = { x: p.worldX, y: p.worldY };
     });
   }
@@ -230,6 +241,7 @@ export default class ArenaScene extends Phaser.Scene {
     this.A.beat(this.clock);
     if (this.over) return;
     this.safeFor -= dt; this.dashFor -= dt; this.dashCool -= dt; this.shotCool -= dt;
+    if (this.demoing && this.frozen) this.move(dt);
     if (!this.frozen) {
       this.move(dt);
       if (this.keys.SPACE.isDown) this.shoot();
@@ -292,7 +304,7 @@ export default class ArenaScene extends Phaser.Scene {
     music.stop();
     // The recap is where the history gets its name: after you have done it.
     const S = this.script;
-    const show = () => this.banner(won ? S.winTitle : 'SUNK', won ? S.recap : S.lost, () => this.leave(won));
+    const show = () => { if (won) this.winTune(); this.banner(won ? S.winTitle : 'SUNK', won ? S.recap : S.lost, () => this.leave(won)); };
     if (!won) return show();
     S.finale(this, () => {
       sealRift(this, this.add.layer().setDepth(440), S.bossAt.x, S.bossAt.y, {
@@ -304,7 +316,25 @@ export default class ArenaScene extends Phaser.Scene {
     });
   }
 
+  // The boss-win music: "Victory Fanfare Short" from OpenGameArt (CC0, public domain). Plays once.
+  winTune() {
+    if (sfx.isMuted()) return;
+    try {
+      const a = this.tune = new Audio('assets/sfx/win-short.mp3');
+      a.volume = 0.4;
+      a.play().catch(() => {});
+    } catch (e) { /* audio is optional */ }
+  }
+
+  fadeWinTune() {
+    const a = this.tune;
+    if (!a) return;
+    this.tune = null;
+    const t = setInterval(() => { a.volume = Math.max(0, a.volume - 0.03); if (a.volume <= 0) { clearInterval(t); a.pause(); } }, 40);
+  }
+
   leave(won) {
+    this.fadeWinTune();
     this.cfg.bossPhase = won ? 0 : this.phase;
     const secs = Math.round((Date.now() - this.startedAt) / 1000);
     const time = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`;

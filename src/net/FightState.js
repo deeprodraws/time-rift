@@ -42,7 +42,7 @@ export class FightState {
       this.state.players[p.id] = {
         id: p.id, name: p.name, cls: p.cls, isBot: !!p.isBot, tone: p.tone || 0,
         hp: B.playerMaxHp, maxHp: B.playerMaxHp, down: false, downUntil: 0,
-        correct: 0, total: 0, streak: 0, bestStreak: 0, damage: 0, healing: 0, hitsTaken: 0,
+        correct: 0, total: 0, streak: 0, bestStreak: 0, damage: 0, healing: 0, hitsTaken: 0, downs: 0,
         missed: {}
       };
     });
@@ -125,6 +125,7 @@ export class FightState {
     this.emit('playerHit', { playerId: p.id, amount, source });
     if (p.hp > 0) return;
     p.down = true;
+    p.downs = (p.downs || 0) + 1;
     p.downUntil = Date.now() + B.downMs;
     p.streak = 0;
     this.emit('playerDown', { playerId: p.id });
@@ -213,6 +214,7 @@ export class FightState {
         id, name: p.name, cls: p.cls, isBot: p.isBot, tone: p.tone,
         correct: p.correct, total: p.total, accuracy: p.total ? p.correct / p.total : 0,
         bestStreak: p.bestStreak, damage: p.damage, healing: p.healing,
+        hitsTaken: p.hitsTaken || 0, downs: p.downs || 0,
         score: Math.round(p.damage + p.healing * 0.8 + p.bestStreak * 5)
       };
     });

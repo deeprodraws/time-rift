@@ -111,7 +111,7 @@
    "style": "stone",
    "people": [
     {
-     "sprite": "c17_maker",
+     "sprite": "c17_seamstress",
      "name": "Seamstress",
      "lines": [
       "In the radical phase the government executed thousands it called enemies. We call it the Terror.",
@@ -131,7 +131,7 @@
    "style": "stone",
    "people": [
     {
-     "sprite": "c17_teacher",
+     "sprite": "c17_schoolmaster",
      "name": "Schoolmaster",
      "lines": [
       "Napoleon keeps equality under the law and careers for talent. He does not care for free speech.",
@@ -458,7 +458,7 @@
    "style": "stone",
    "people": [
     {
-     "sprite": "c17_official",
+     "sprite": "c17_colonialsecretary",
      "name": "Colonial Secretary",
      "lines": [
       "Britain first sent convicts here in 1788. Free settlers and gold seekers came in far greater numbers.",

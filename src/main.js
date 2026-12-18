@@ -10,6 +10,7 @@ import WorldScene from './scenes/WorldScene.js';
 import InteriorScene from './scenes/InteriorScene.js';
 import LobbyScene from './scenes/LobbyScene.js';
 import HubScene, { Unit1Scene, Unit2Scene, Unit3Scene, Unit4Scene, Unit5Scene, Unit6Scene, Unit7Scene, Unit8Scene } from './scenes/HubScene.js';
+import TavernScene from './scenes/TavernScene.js';
 import Ch1WorldScene, { Ch1ArtScene } from './chapters/ch1/Ch1WorldScene.js';
 import SailScene from './chapters/ch2/SailScene.js';
 import C4FieldScene from './chapters/ch4/FieldScene.js';
@@ -42,8 +43,12 @@ function installRelease(game) {
   window.addEventListener('blur', release);
   document.addEventListener('visibilitychange', release);
 }
+import { initProgress } from './progress/index.js';
+import { installReport } from './core/report.js';
 
 function start() {
+  window.trLoad && window.trLoad(40, 'Starting...');
+  initProgress();
   const z = calcZoom();
   const game = new Phaser.Game({
     type: Phaser.AUTO,
@@ -56,10 +61,11 @@ function start() {
     fps: { target: 60 },
     render: { antialias: false, powerPreference: 'high-performance' },
     banner: false,
-    scene: [BootScene, MenuScene, LobbyScene, HubScene, CutsceneScene, WorldScene, BattleScene, ArenaScene, ResultsScene, Ch1WorldScene, Ch1ArtScene, SailScene, C4FieldScene, Ch3World, Ch3Art, InteriorScene, Unit1Scene, Unit2Scene, Unit3Scene, Unit4Scene, Unit5Scene, Unit6Scene, Unit7Scene, Unit8Scene, ArchiveScene]
+    scene: [BootScene, MenuScene, LobbyScene, HubScene, TavernScene, CutsceneScene, WorldScene, BattleScene, ArenaScene, ResultsScene, Ch1WorldScene, Ch1ArtScene, SailScene, C4FieldScene, Ch3World, Ch3Art, InteriorScene, Unit1Scene, Unit2Scene, Unit3Scene, Unit4Scene, Unit5Scene, Unit6Scene, Unit7Scene, Unit8Scene, ArchiveScene]
   });
   installScaling(game);
   installRelease(game);
+  installReport(game);
   window.timeRift = game;   // handy in the dev console
 }
 
@@ -93,6 +99,31 @@ window.addEventListener('keydown', ev => {
   if (gateOpen()) ev.stopImmediatePropagation();   // capture phase: runs before the game sees it
 }, true);
 
+// Enter does what Space does inside minigames, boss arenas and battles, so
+// every game can be played with either key. One fix here instead of in each
+// game: Enter is swallowed and a Space press (and release) goes out in its place.
+// Never while typing a name or room code, and never on the menus.
+const GAME_SCENES = ['Arena', 'Battle'];
+function inMinigame() {
+  const g = window.timeRift;
+  if (!g || gateOpen()) return false;
+  if (window.__learn) return true;
+  return g.scene.getScenes(true).some(s => GAME_SCENES.includes(s.sys.settings.key) || (s.mod && s.mod.busy && s.mod.busy()));
+}
+let enterSwap = false;
+for (const type of ['keydown', 'keyup']) {
+  window.addEventListener(type, ev => {
+    if (ev.code !== 'Enter') return;
+    if (type === 'keydown' && !inMinigame()) { enterSwap = false; return; }
+    if (type === 'keydown') enterSwap = true;
+    else if (!enterSwap) return;   // this Enter did not start as a swap
+    else enterSwap = false;
+    ev.stopImmediatePropagation();
+    ev.preventDefault();
+    window.dispatchEvent(new KeyboardEvent(type, { key: ' ', code: 'Space', keyCode: 32, which: 32, repeat: ev.repeat, bubbles: true, cancelable: true }));
+  }, true);
+}
+
 // TEMPORARY test mode switch (see core/testmode.js). Remove before release.
 if (testAllowed()) {
   const t = document.createElement('button');
@@ -122,4 +153,4 @@ window.addEventListener('keydown', ev => {
 const fonts = document.fonts
   ? Promise.all([document.fonts.load('16px VT323'), document.fonts.load('8px "Press Start 2P"')])
   : Promise.resolve();
-Promise.race([fonts, new Promise(r => setTimeout(r, 2500))]).then(start, start);
+Promise.race([fonts, new Promise(r => setTimeout(r, 1200))]).then(start, start);

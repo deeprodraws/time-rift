@@ -289,6 +289,7 @@
   "intro": [
    {
     "bg": "plain",
+    "anim": "ch15/camp",
     "time": "dawn",
     "weather": "sand",
     "title": "1450 - 1750",
@@ -335,6 +336,7 @@
    },
    {
     "bg": "plain",
+    "anim": "ch15/panipat",
     "time": "day",
     "title": "Panipat",
     "sub": "Just north of Delhi",
@@ -385,6 +387,7 @@
   "outro": [
    {
     "bg": "garden",
+    "anim": "ch15/garden",
     "time": "dusk",
     "title": "The age of guns",
     "sub": "Three empires, one weapon",
@@ -419,6 +422,7 @@
    },
    {
     "bg": "garden",
+    "anim": "ch15/rift",
     "time": "night",
     "weather": "stars",
     "cam": {
@@ -1555,7 +1559,7 @@
       },
       {
        "name": "Guild Officer",
-       "sprite": "c15_guild",
+       "sprite": "c15_guildold",
        "talk": [
         {
          "lines": [
@@ -2371,7 +2375,7 @@
       7,
       7
      ],
-     "iceTime": 26,
+     "iceTime": 18,
      "decor": [
       [
        "c15_mpavilion",

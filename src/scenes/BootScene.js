@@ -14,6 +14,8 @@ export default class BootScene extends Phaser.Scene {
     this.load.json('chapterIndex', 'data/chapters/index.json');
     this.load.json('manifest', 'assets/manifest.json');
     this.load.json('npcs', 'assets/people/npcs.json');
+    this.load.json('riftMap', 'assets/rift/rift.json');
+    this.load.image('keeper', 'assets/people/keeper.png');   // PixelLab, the Codex's Lantern Keeper
   }
 
   create() {
@@ -29,12 +31,16 @@ export default class BootScene extends Phaser.Scene {
       if (npcs) addCharacters(this, npcs);   // before any painted art, which skips keys that exist
       makePeople(this);          // first, so these win over the older 16x16 placeholders
       makePlaceholders(this);
-      this.scene.start('Menu');
+      if (window.TR_DEMO === 'codex') import('../progress/demo.js').then(m => m.startCodexDemo(this));
+      else this.scene.start('Menu');
+      if (window.trLoaded) window.trLoaded();
     };
     if (!keys.length && !npcs) { done(); return; }
+    window.trLoad && window.trLoad(50, 'Loading pictures...');
     Object.keys(images).forEach(key => this.load.image(key, 'assets/' + images[key]));
     Object.entries(sheets).forEach(([key, sh]) => this.load.spritesheet(key, 'assets/' + sh.file, { frameWidth: sh.w, frameHeight: sh.h }));
     if (npcs) this.load.image('npcSheet', 'assets/people/npcs.png?v=' + npcs.v);
+    this.load.on('progress', v => window.trLoad && window.trLoad(50 + v * 50, 'Loading pictures...'));
     this.load.once('complete', done);
     this.load.start();
   }

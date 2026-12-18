@@ -2013,7 +2013,7 @@
       },
       {
        "name": "Ration Clerk",
-       "sprite": "c24_rationclerk",
+       "sprite": "c24_oldclerk",
        "talk": [
         {
          "lines": [

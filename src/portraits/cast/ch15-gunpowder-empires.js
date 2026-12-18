@@ -3,6 +3,7 @@
 // moods: how a line starts -> which face (else neutral).
 import { tonsure, topknot, sleek, short, shaggy, bun, cap } from '../cast16.js';
 import { BLACK, BROWN, GREY, GINGER, FAIR, GOLD, tunic, wrapRobe, plain, drape, doublet, armour, habit, hairCap } from '../cast16.js';
+import { folk } from '../townsfolk-late.js';
 
 const WHITE = ['#6c5c70', '#b8acb8', '#e4dcd8', '#fffaf0'];
 const SALT = ['#241c28', '#4a3e4a', '#7a6c74', '#aca0a4'];   // dark going grey
@@ -297,7 +298,7 @@ export default {
     moods: { 'We were driven': 'sad', 'He wanted': 'sad' }
   },
   'Musketeer': {
-    skin: 'light', jaw: 'long', nose: 'broad', hair: BROWN, moustache: 'big', thick: true,
+    skin: 'tan', jaw: 'long', nose: 'broad', hair: BROWN, moustache: 'big', thick: true,
     body: B => { tunic(B, ['#4c1420', '#8c2838', '#b84450']); B.L('#e8dcc0', [[18, 68], [66, 90]], 4); for (const x of [30, 38, 46, 54]) B.D('#f4d868', x, 72 + (x - 18) * 0.45, 2, 4); },
     hat: khud(),
     item: B => { B.L('#6c4420', [[80, 92], [70, 36]], 4); B.L('#2a1224', [[66, 38], [74, 34]], 5); },
@@ -561,5 +562,14 @@ export default {
     hat: under(turban(['#4c1c58', '#8e3fa8', '#c088d8'], '#f4d868')),
     item: B => { B.P('#fff4e0', [[58, 68], [84, 66], [86, 90], [60, 92]]); B.P('#e8c474', [[62, 71], [82, 69], [83, 87], [63, 89]]); B.O('#c8262c', 70, 78, 3.4); B.O('#2c58a8', 78, 82, 3); B.L('#6c4420', [[88, 90], [80, 72]], 2, 1); },
     moods: { 'See the Europeans': 'happy', 'Jahangir': 'happy' }
-  }
+  },
+
+  // townsfolk
+  'Camp Scholar': folk('tan narrow hooked grey full mo old', 'robe #3f3a6a #c9a860', 'turban #e8e0d4 #3f3a6a', 'pen', { 'Three great Muslim empir': 'happy', 'Each rose in lands broke': 'sad' }),
+  'Guild Craftsman': folk('tan wide broad black full mo', 'apron #7a5a3a #e8b84a', 'turban #7a2f3a #e8b84a', 'hammer'),
+  'Shopkeeper': folk('tan round straight dark f ear', 'drape #d6432e #2f7a5a', 'scarf #e8b84a #2f5fa8', 'scroll #2f7a5a', { 'Shah Abbas laid out a gr': 'happy' }),
+  'Carpet Merchant': folk('tan soft hooked black bigmo thick', 'robe #7a2f3a #e8b84a', 'turban #efe6d8 #7a2f3a', 'cloth #a8303c'),
+  'Silk Official': folk('light long straight auburn mo', 'armor #2f5fa8 #c8262c', 'turban #f4f1e8 #c8262c', 'silk'),
+  'Loom Worker': folk('tan narrow small black f wide', 'wrap #3fb5a8 #f4f1e8', 'scarf+long #f4f1e8 #3fb5a8', 'shuttle #e8607c'),
+  'Rajput Noble': folk('brown square straight black bigmo ear', 'coat #e8802e #f4d03f', 'pagri #c8262c #f4d03f', 'sword', { 'Akbar married into Rajpu': 'worried' })
 };

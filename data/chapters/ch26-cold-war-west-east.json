@@ -320,7 +320,7 @@
   ],
   "outro": [
    {
-    "bg": "walls",
+    "anim": "ch26/split",
     "title": "Two Europes",
     "sub": "Divided for a generation",
     "lines": [
@@ -333,7 +333,7 @@
     ]
    },
    {
-    "bg": "rift",
+    "anim": "ch26/sputnik",
     "weather": "stars",
     "lines": [
      {
@@ -5288,7 +5288,7 @@
       },
       {
        "name": "Schoolgirl",
-       "sprite": "c26_kid",
+       "sprite": "c26_schoolgirl",
        "talk": [
         {
          "lines": [
@@ -8111,7 +8111,7 @@
       },
       {
        "name": "Old Striker",
-       "sprite": "c26_striker",
+       "sprite": "c26_oldstriker",
        "talk": [
         {
          "lines": [
@@ -8219,7 +8219,7 @@
       },
       {
        "name": "State Planner",
-       "sprite": "c26_eplanner",
+       "sprite": "c26_stateplanner",
        "talk": [
         {
          "lines": [
@@ -9764,7 +9764,7 @@
       },
       {
        "name": "Woman Doctor",
-       "sprite": "c26_doctor",
+       "sprite": "c26_womandoctor",
        "talk": [
         {
          "lines": [

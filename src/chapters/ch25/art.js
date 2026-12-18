@@ -545,6 +545,28 @@ export const CAST = {
   c25_demographer: { skin: 'tan', tunic: '#6a3a5a', legs: '#3a3a44', hat: bun, hair: '#3a3a3a', item: 'book' },
   c25_kyoto: { skin: 'pale', tunic: '#3a4a3a', legs: '#3a3a44', hat: crop, hair: '#1a1418', collar: '#ffffff', item: 'scroll' },
 };
+// Walking figures that match the dialogue faces (sex, age, skin, headwear).
+Object.assign(CAST, {
+  c25_guestworker: { ...CAST.c25_migrant, old: true },
+  c25_languageteacher: { ...CAST.c25_migrant, beard: undefined, moustache: undefined, tresses: '#8a3a22' },
+  c25_conferencehost: { ...CAST.c25_delegate72, beard: undefined, moustache: undefined, tresses: '#c8c4cc', old: true },
+  c25_partsbuyer: { ...CAST.c25_boardmaker, hat: 'bald', beard: '#2a1c18' },
+  c25_youngcustomer: { ...CAST.c25_hk, hat: 'default', hair: '#2a1c18', kid: true },
+  c25_recordseller: { ...CAST.c25_reporter, skin: 'dark', hat: 'band', hatCol: '#f4d03f', hair: '#1a1018', beard: '#1a1018' },
+  c25_vaccinenurse: { ...CAST.c25_nurse, skin: 'dark' },
+  c25_teenagecousin: { ...CAST.c25_rider, kid: true },
+  c25_officemanager: { ...CAST.c25_callcenter, old: true },
+  c25_shopowner: { ...CAST.c25_tokyo, old: true },
+  c25_lineboss: { ...CAST.c25_foreman, old: true },
+  c25_cyclist: { ...CAST.c25_cyclist, beard: undefined, moustache: undefined, tresses: '#1a1018' },
+  c25_child: { ...CAST.c25_child, kid: true },
+  c25_wellkeeper: { ...CAST.c25_wellkeeper, old: true },
+  c25_delegate: { ...CAST.c25_delegate, old: true },
+  c25_exec: { ...CAST.c25_exec, old: true },
+  c25_trader: { ...CAST.c25_trader, old: true },
+  c25_banker: { ...CAST.c25_banker, old: true },
+  c25_demographer: { ...CAST.c25_demographer, old: true }
+});
 
 export function paintArt(scene) {
   paintKerala(scene);

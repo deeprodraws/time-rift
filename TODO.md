@@ -2,6 +2,46 @@
 
 Last updated 2026-12-14. A new chat can start from this file: "Read TODO.md in the all-chapters worktree and do the next item."
 
+
+## D's play-test, chapters 16 and 17 (2026-12-17, build 9ef10a2)
+
+Branch in brackets. Tick only when fixed and seen in a picture.
+
+### [fix-sound]
+- [x] 10 Moving between eras (Japan to Beijing) needs a whoosh, all chapters
+- [x] 13 Boss win has no sound or music (ch16 arena)
+- [x] 14 Rift close sound after the boss is terrible
+- [x] 15 Victory screen has no music
+- [x] 18 Music too loud in most chapters, loud even at the lowest Chromebook volume
+
+### [fix-ch16-art]
+- [x] 2 Ride the Monsoon minigame looks basic and low effort (Calicut)
+- [x] 4 Malacca water looks basic. Better water in all chapters
+- [x] 5 Vasco da Gama's sprite is much smaller than everyone else
+- [x] 7 Chief examiner sprite does not match the portrait
+- [x] 8 Beijing flags cast no shadows, the whole map looks low effort
+- [x] 9 Nagasaki ship minigame has low effort graphics
+
+### [fix-ch17]
+- [x] 16 Cutscene ch17/oldOrder: hat does not cover the forehead (D thought this was fixed)
+- [x] 17 Cutscene ch17/steam is the wrong, older version. D says it was revamped. Only 2 commits ever touched it, so the newer version is the never-committed edits in docs/notes/ch17-old-folder.patch, now applied by hand
+- [x] 19 March on the Bastille is way too hard
+- [ ] 20 Robespierre looks angry while praising you. Console: Cannot read properties of null (reading 'cut'). Face fixed (praise line is now happy), but the console error did not show up in a headless run, so not ticked
+- [x] 21 Mill minigames need sound effects and their own music
+- [x] 22 "Shift over" text is hard to see
+- [x] 25 Shift managing game: cannot play and read the history text at the bottom at once
+- [x] 26 Berlin: entrance marker overlaps a steel pipe (bottom right)
+
+### [fix-engine]
+- [x] 0 First load is very slow, add a loading screen
+- [x] 1 East African trader's indoor portrait spills off and looks wrong (ch16)
+- [x] 3 The info board after a minigame is just text on black, make it look good
+- [x] 6 Finishing a collect quest in front of a building walks you into it
+- [x] 11 Cannot open the Codex from the journal
+- [x] 12 Boss fight: the boat ignores WASD for the first 5 seconds or so (ch16)
+- [x] 23 Enter should do the action in every minigame where it fits
+- [x] 24 Coal miner's indoor dialogue popup looks off (ch17)
+
 ## Rules
 - Work on `all-chapters` only, in `.claude/worktrees/all-chapters` (the main folder belongs to Claude Duet).
 - Never push to main or deploy without asking. Ask before each push.
@@ -13,7 +53,7 @@ Last updated 2026-12-14. A new chat can start from this file: "Read TODO.md in t
 - [ ] 16 robot playtest done 2026-12-14 (start to boss, 3 bugs fixed). Still needs a person to play it
 - [x] 16: you can enter the boss rift without playing the two Japan games (15 shards needed, 17 reachable first). Owner decided 2026-12-14: leave it, the Japan games are a bonus
 - [ ] 19 rebuilt in its own style, needs playtest (map layouts changed)
-- [ ] 18 robot playtest done 2026-12-14 (start to finish). Needs a person
+- [x] 18 robot playtest done 2026-12-14 (start to finish). Needs a person
 - [ ] 17 robot playtest done 2026-12-14 (start to finish). Needs a person
 - [ ] 20 rebuilt in its own style, needs playtest
 - [ ] 21 rebuilt in its own style, needs playtest (map layouts changed)
@@ -36,9 +76,10 @@ Last updated 2026-12-14. A new chat can start from this file: "Read TODO.md in t
 - [ ] Multiplayer: explore together merged in from open-world-mp and shared time shards added (2026-12-14). Emotes added (keys 5 to 0). Tested 2026-12-14 with four players on slowed-down browsers against a pretend server. The host now passes to the next player when they quit. Quest progress is shared (the host's). Still to do: owner tries it on the real server, Teamwork missions: chapter 17 Factory Line built (walk and carry, src/chapters/ch17/line.js), tested with a robot solo and with four players, owner to play it. Other chapters get their own kind, agree the design first
 
 ## Bugs and looks (2026-12-14)
+- [ ] Improve worldbuilding in the weak exploration worlds, mainly the earlier chapters (D, 2026-12-17)
+  - [ ] Lights are too bright and shine weirdly: the fire glow washes out people and floor (D's screenshot)
 - [x] Mongol horse ride (chapter 3): redrawn lean, with views for all directions (src/chapters/ch3/horse.js). Owner to look
 - [x] Overlapping text: goal arrow over control hints, long goals, banners, journal, long chapter names (2026-12-14). Not all seen on screen
-- [ ] Chapter 19 goal arrow still has the old limit (goalArrow: top 34 to 46). Another session owns ch19
 - [ ] Journal lists only 7 quests, some chapters have many more
 - [x] Red hit messages: shorter, held long enough to read, all chapters (core/ui.js floatText, 2026-12-14). Owner to look
 
@@ -54,7 +95,6 @@ Last updated 2026-12-14. A new chat can start from this file: "Read TODO.md in t
 - [x] Minigame text looks squished sideways. Fixed 2026-12-14, commit 9eb9fd2 (core/pixel.js and card sizes). Not checked on a Chromebook
 - [x] Minigame boxes cover parts of the text. Check every minigame for overlap. Fixed in many minigames, commit 9eb9fd2. Most were only checked on their opening screen
 - [x] One-trip carrying done in all chapters (one pickup, one hand-in, no slowdown). Browser tested on the chapter 16 crates only
-- [ ] Ch7 loading race and ch15 ices are now much easier, maybe shorten their timers
 - [ ] Still a walk to each object: ch1 baskets, ch5 berries and arrows, ch6 tiles, ch7 books and birds, ch10 ore, ch11 primers and lost things, ch12 gold
 - [ ] Ch4 and ch6 to 10 builders are out of step with their JSON, do not rerun them before fixing that
 

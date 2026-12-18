@@ -1,0 +1,138 @@
+{
+ "chapter": "ch2-global-1200",
+ "number": 2,
+ "collection": "Keeper of the Monsoon Seas",
+ "codex": [
+  {
+   "id": "c2-dhow",
+   "name": "Dhow",
+   "type": "artifact",
+   "text": "Dhows were small sailing ships with one or two masts and large triangular lateen sails. They were faster and easier to handle than most other ships.",
+   "why": "They carried the steadiest exchange from Morocco to Malaya.",
+   "hint": "Visit the Zenj Coast",
+   "src": "p-82",
+   "find": [
+    {
+     "area": "zenj"
+    }
+   ]
+  },
+  {
+   "id": "c2-swahili",
+   "name": "Swahili",
+   "type": "concept",
+   "text": "The trading towns of the Zenj coast in East Africa shared Swahili, a language meaning coastal that mixed Arabic with Bantu.",
+   "why": "It shows African and Arab influences blending through trade.",
+   "hint": "Visit the Zenj Coast",
+   "src": "p-94",
+   "find": [
+    {
+     "area": "zenj"
+    }
+   ]
+  },
+  {
+   "id": "c2-song-dynasty",
+   "name": "Song dynasty",
+   "type": "concept",
+   "year": "960 to 1279",
+   "text": "Under the Song, China had moveable type for printing, paper, porcelain, compasses, gunpowder and the sternpost rudder.",
+   "why": "Chinese technology led much of the world around 1200.",
+   "hint": "Visit Hangzhou",
+   "src": "p-86",
+   "find": [
+    {
+     "area": "hangzhou"
+    }
+   ]
+  },
+  {
+   "id": "c2-scholar-gentry",
+   "name": "Scholar-gentry",
+   "type": "concept",
+   "text": "The scholar-gentry were an elite trained in the Confucian classics who served in the government. They have been called the gatekeepers of Chinese civilization.",
+   "why": "They helped Chinese civilization last over a very long time.",
+   "hint": "Visit Hangzhou",
+   "src": "p-85",
+   "find": [
+    {
+     "area": "hangzhou"
+    }
+   ]
+  },
+  {
+   "id": "c2-baghdad-hospitals",
+   "name": "Hospitals of Baghdad",
+   "type": "place",
+   "text": "In the Abbasid age, hospitals in Baghdad and Cairo were models for those in cities from the Mediterranean to Yangchow in China.",
+   "why": "Learning flowed outward from the Islamic heartlands.",
+   "hint": "Visit Baghdad",
+   "src": "p-90",
+   "find": [
+    {
+     "area": "baghdad"
+    }
+   ]
+  },
+  {
+   "id": "c2-delhi-sultanate",
+   "name": "Delhi sultanate",
+   "type": "concept",
+   "text": "Muslim rule in Sind had actually shrunk until Turkish armies from Afghanistan arrived. The Delhi sultanate that followed stayed apart from its mostly Hindu subjects.",
+   "why": "Muslims ruled much of India without absorbing it.",
+   "hint": "Visit Sind",
+   "src": "p-91",
+   "find": [
+    {
+     "area": "sind"
+    }
+   ]
+  },
+  {
+   "id": "c2-greek-fire",
+   "name": "Greek fire",
+   "type": "artifact",
+   "year": "from the early 700s",
+   "text": "Byzantine warships threw flames called Greek fire at their enemies. The weapon helped defeat would-be conquerors of Constantinople.",
+   "why": "It helped the Byzantine Empire survive for centuries.",
+   "hint": "Visit Constantinople",
+   "src": "p-96",
+   "find": [
+    {
+     "area": "constantinople"
+    }
+   ]
+  },
+  {
+   "id": "c2-sundiata",
+   "name": "Sundiata",
+   "type": "person",
+   "year": "mid 1200s",
+   "text": "Sundiata, the Lion Prince of the Keita clan, built a unified state that became the Mali Empire. Court griots, or storytellers, made him a legend.",
+   "why": "Mali became a great power linked to the Islamic world.",
+   "hint": "Visit Mali",
+   "src": "p-95",
+   "find": [
+    {
+     "area": "mali"
+    }
+   ]
+  },
+  {
+   "id": "c2-fourth-crusade",
+   "name": "Fourth Crusade",
+   "type": "event",
+   "year": "1204",
+   "text": "A crusade meant for the Holy Land turned on the Byzantine capital. The crusaders looted and burned Constantinople and massacred thousands.",
+   "why": "Christians badly weakened another Christian empire.",
+   "hint": "Beat the chapter boss",
+   "src": "p-99",
+   "find": [
+    {
+     "boss": true
+    }
+   ]
+  }
+ ],
+ "secrets": []
+}

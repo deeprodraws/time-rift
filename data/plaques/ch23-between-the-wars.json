@@ -1,0 +1,51 @@
+{
+  "jazz": [
+    {"at": [7, 9], "name": "The New Skyscraper", "text": ["New materials let builders go higher than ever before. In 1928 and 1929 a skyscraper craze swept New York.", "People called such towers Cathedrals of Commerce. Some borrowed details from the churches of the Middle Ages."]},
+    {"at": [28, 8], "name": "Radio Studio", "text": ["The first commercial radio station opened in Pittsburgh in 1922.", "Radio was one of the new goods that huge numbers of people bought in the 1920s."]},
+    {"at": [6, 24], "name": "Jazz Club", "text": ["Jazz began in African American communities in the South. Musicians soon carried it to Europe.", "Middle-class women now went to nightclubs, smoked and danced in public. People who loved tradition were often upset."]},
+    {"at": [27, 24], "name": "Movie Palace", "text": ["By 1920 Hollywood led the film world. Many of its stars came from other countries.", "Movies and music became things that the United States sold to the whole world."]},
+    {"at": [16, 9], "name": "News Stand", "text": ["The Senate refused the Versailles treaty and kept the country out of the League of Nations.", "Early in the decade a Red Scare spread. Many Americans feared communists and other foreign ideas."]},
+    {"at": [38, 24], "name": "Car Showroom", "text": ["In 1913 Henry Ford began using conveyor belts to bring the parts to the workers.", "Each worker did one small task again and again. Experts even tried piping in music to speed up the work."]}
+  ],
+  "mexico": [
+    {"at": [15, 11], "name": "Village Fields", "text": ["Big estates called haciendas held much of the land. Many villagers lost their own land.", "President Cárdenas gave out more than 40 million acres. Most became ejidos, farms shared by a whole village."]},
+    {"at": [14, 18], "name": "The Great Mural", "text": ["Diego Rivera and José Clemente Orozco painted huge murals on public buildings.", "They honored Mexico's Indian past and the hopes of the revolution. The paintings were meant to teach and delight everyone."]},
+    {"at": [24, 13], "name": "Plaza Bandstand", "text": ["Singers here perform corridos, ballads about the heroes and battles of the revolution.", "After the fighting, leaders slowly built one big party, later called the PRI. It came to control Mexican politics."]},
+    {"at": [28, 7], "name": "The Hacienda", "text": ["A small elite owned estates like this one. The people who worked the land owned very little.", "The Constitution of 1917 promised land reform and rights for workers. Change came slowly."]},
+    {"at": [17, 19], "name": "Army Railway", "text": ["Whole armies moved by train in the revolution. Railroad workers joined Pancho Villa in the north.", "The ten years of civil war killed about 1.5 million people and ruined many farms and industries."]},
+    {"at": [37, 19], "name": "Train Station", "text": ["Under Díaz, foreign companies gained rights to Mexico's mines and railroads.", "The rich felt prosperous. Workers and villagers who protested met harsh force."]}
+  ],
+  "russia": [
+    {"at": [6, 7], "name": "Orthodox Church", "text": ["Village life in Russia was full of old customs and faith. The new rulers wanted people to turn away from religion.", "Communist schools taught science and party ideas in place of the old faith."]},
+    {"at": [24, 7], "name": "Palace of the Old Regime", "text": ["After strikes and food riots in March 1917, the tsar could not rely on his soldiers. He gave up the throne.", "Liberal leaders then governed for eight months. They wanted a parliament, but kept Russia in the war."]},
+    {"at": [6, 17], "name": "Bread Shop", "text": ["War made food scarce. Hungry crowds rioted in the capital in March 1917.", "The crowds wanted more than bread. They called for a new kind of government."]},
+    {"at": [31, 17], "name": "House of the Soviet", "text": ["A soviet was a council of workers. Lenin's Bolsheviks won control of the councils in the big cities.", "In November 1917 they took power. Lenin shut down the elected parliament soon after."]},
+    {"at": [24, 16], "name": "City Square", "text": ["The tsar's troops struck at the crowds but could not stop them.", "Civil war followed from 1918 to 1921. Hunger and lost jobs hurt people even more than the world war had."]},
+    {"at": [16, 24], "name": "Market Stalls", "text": ["In 1921 Lenin's New Economic Policy let small shops and peasant farmers trade more freely.", "It was meant to be temporary. Food production began to recover."]}
+  ],
+  "china": [
+    {"at": [13, 7], "name": "University Hall", "text": ["On May 4, 1919 students marched against Japan's new gains in China. Strikes and boycotts followed.", "They wanted democracy, rights for women and simpler writing so that everyone could learn to read."]},
+    {"at": [29, 7], "name": "Warlord's Headquarters", "text": ["After the last emperor left the throne in 1912, generals ruled their own regions.", "Sun Yat-sen's followers made him president, but he soon had to step aside for the warlord Yuan Shikai."]},
+    {"at": [28, 18], "name": "The Teahouse", "text": ["The Communist Party of China was founded in secret at Shanghai in the summer of 1921.", "It was tiny. Spies of the local warlord watched the meeting."]},
+    {"at": [21, 12], "name": "Marchers' Street", "text": ["In 1927 Chiang Kai-shek's army took Shanghai. He then turned on the communists.", "Many workers were killed. Later he attacked the communists' bases in the countryside too."]},
+    {"at": [6, 16], "name": "Crowded Lanes", "text": ["Laborers in China's cities worked in harsh conditions.", "Still, nine of every ten Chinese lived as peasants. Famine, disease and landlords pressed on them."]},
+    {"at": [10, 22], "name": "River Wharf", "text": ["Merchants and bankers in port cities such as Shanghai and Canton grew rich on trade.", "Their money helped pay for armies and politicians. This gave them real power after 1912."]}
+  ],
+  "crash": [
+    {"at": [7, 7], "name": "The Closed Bank", "text": ["Banks had put much of their money into stocks. When prices fell in October 1929, many banks failed.", "People who had saved there lost their money too. Banks in Austria and Germany soon collapsed as well."]},
+    {"at": [33, 7], "name": "Soup Kitchen", "text": ["Up to a third of factory and manual workers in the West lost their jobs for long periods.", "When people cannot buy, shops and factories sell less. Then even more workers lose their jobs."]},
+    {"at": [6, 22], "name": "Camp of the Homeless", "text": ["People without work or homes lived in rough camps and begged for food.", "By 1932 factories in the West were making as much as a third less than before."]},
+    {"at": [20, 21], "name": "Job Notices", "text": ["In Britain 22 percent of workers had no job. Germany had six million unemployed.", "Many students finished school and could not find work."]},
+    {"at": [35, 20], "name": "Building Site", "text": ["Roosevelt took office in 1933. His New Deal gave many people jobs on public works.", "It did not end the Depression. Spending for World War II finally did that."]},
+    {"at": [18, 5], "name": "Workers' Homes", "text": ["Losing a job hurt whole families. Some wives found low-paid work when their husbands could not.", "Social Security was set up to protect workers in old age and when they lost a job."]}
+  ],
+  "posters": [
+    {"at": [24, 8], "name": "Ministry of the Leader", "text": ["This hall stands for many states of the 1930s. One leader, one party and no real elections.", "A totalitarian state tries to direct nearly everything people do. Hitler and Stalin both built such states."]},
+    {"at": [22, 13], "name": "The Strongman's Statue", "text": ["Fascists said parliaments were weak and that a strong leader should guide the nation.", "Mussolini led Italy from 1922 and Hitler led Germany from 1933. They helped General Franco win Spain's civil war in 1939."]},
+    {"at": [15, 18], "name": "The Loudspeakers", "text": ["Leaders learned to use radio, the press and great speeches to win crowds.", "In Nazi Germany propaganda never stopped. Other parties were shut down, so few could answer back."]},
+    {"at": [6, 5], "name": "Wall of Posters", "text": ["Pictures from the Soviet Union showed smiling children and happy workers. They praised Stalin's new collective farms.", "The truth was terrible. Millions of people starved or were killed."]},
+    {"at": [31, 12], "name": "Hate on the Walls", "text": ["The Nazis blamed Jews for Germany's troubles. These were lies. In 1935 Jews lost their German citizenship, and their property was attacked and seized.", "This hatred led to the Holocaust. The Nazis murdered six million Jews, and millions of other people too."]},
+    {"at": [11, 13], "name": "Police Barrier", "text": ["Secret police watched for anyone who disagreed. Hitler's Gestapo arrested hundreds of thousands.", "Stalin sent many thousands to labor camps in Siberia. Many others were put to death."]},
+    {"at": [12, 24], "name": "Propaganda Press", "text": ["In the Soviet Union the state and the party controlled the news.", "Writers and artists had to show heroic workers and peasants. Those who refused risked a prison camp."]}
+  ]
+}

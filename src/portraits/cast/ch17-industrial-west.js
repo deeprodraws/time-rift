@@ -1,6 +1,7 @@
 // Chapter 17's faces. Framing and emotions come from rig.js, shared clothes and
 // hair from cast16.js. moods: how a line starts -> which face (else neutral).
 import { BLACK, BROWN, GREY, GINGER, FAIR, GOLD, plain, tunic, cap, hairCap, short, shaggy, bun } from '../cast16.js';
+import { folk } from '../townsfolk-late.js';
 
 // a high collar with a tied cravat
 const cravat = (t, knot = '#fff8ea') => B => {
@@ -154,7 +155,7 @@ const MOODS = {
   'Pamphlet Seller': { 'Force one: ideas! Rousse': 'happy', 'Read all about it. Kings': 'happy' },
   'Potato Seller': { 'Force two: people. Since': 'happy', 'But more children means ': 'worried', 'France grew by half in f': 'happy' },
   'Home Weaver': { 'Rich businessmen now ask': 'angry', 'Home work for wages. Som': 'happy' },
-  'Maximilien Robespierre': { 'I am a lawyer, and I kno': 'angry', 'Well led. Go and tell th': 'angry', 'We gave France the metri': 'worried', 'My own turn at the guill': 'sad' },
+  'Maximilien Robespierre': { 'I am a lawyer, and I kno': 'angry', 'Well led. Go and tell th': 'happy', 'We gave France the metri': 'worried', 'My own turn at the guill': 'sad' },
   'Guard at the Bastille': { 'July 14, 1789. The crowd': 'surprised', 'Still, it became the gre': 'happy', 'Stone walls are no match': 'happy' },
   'French Peasant': { 'We seized the manor reco': 'happy', 'Bad harvests in 1787 and': 'angry', 'Bad harvests deepened th': 'worried', 'No more landlord dues. I': 'happy' },
   'Paris Artisan': { 'Have you heard the new s': 'happy', 'We feel this country is ': 'happy', 'I hum it at work. My nei': 'happy' },
@@ -510,7 +511,7 @@ const FACES = {
     skin: 'brown', jaw: 'gaunt', nose: 'long', hair: BROWN, moustache: 'big', stubble: true,
     body: B => { tunic(B, ['#2c4c60', '#4f6f80', '#7c9cac']); B.P('#d8b890', [[36, 65], [55, 65], [45, 80]]); B.L('#c8262c', [[24, 70], [60, 92]], 4); },
     hat: (H, h) => { shaggy(H, h); H.B('#7a5a3a', [[24, 26], [28, 14], [46, 10], [62, 15], [68, 27], [46, 22]]); H.L('#a0805c', [[34, 15], [50, 13]], 2); H.L('#5a3e28', [[24, 25], [45, 20], [67, 26]], 3); H.B('#5a3e28', [[62, 22], [74, 30], [66, 32]]); },
-    item: B => { B.P('#d0ccdc', [[70, 74], [67, 50], [76, 70]]); B.P('#ffffff', [[71, 71], [68, 55], [73, 69]]); B.P('#a8a4bc', [[78, 70], [87, 50], [83, 74]]); B.P('#e4e0f0', [[79, 69], [85, 55], [82, 70]]); B.L('#6c6880', [[73, 72], [76, 84], [78, 92]], 4); B.L('#6c6880', [[81, 72], [82, 84], [80, 92]], 4); B.O('#c8a064', 79, 83, 7, 4); }
+    item: B => { B.P('#d0ccdc', [[70, 74], [67, 50], [76, 70]]); B.P('#ffffff', [[71, 71], [68, 55], [73, 69]]); B.P('#a8a4bc', [[76, 72], [83, 50], [84, 74]]); B.P('#e4e0f0', [[78, 70], [82, 56], [82, 71]]); B.L('#6c6880', [[73, 72], [76, 84], [78, 92]], 4); B.L('#6c6880', [[81, 72], [82, 84], [80, 92]], 4); B.O('#c8a064', 79, 83, 7, 4); }
   },
   'Migrant Farmer': {
     skin: 'light', jaw: 'round', nose: 'broad', hair: FAIR, beard: 'jaw', stubble: true, eyeW: 11,
@@ -590,4 +591,29 @@ const FACES = {
 };
 
 for (const name in FACES) FACES[name].moods = MOODS[name];
+// townsfolk
+Object.assign(FACES, {
+  'Reforming Lawyer': folk('light long straight brown jawbeard gl', 'coat #4a4458 #b8312a', 'top #3a3a46 #8a8a94', 'paper', { 'Enlightenment writers go': 'happy', 'Business families have g': 'happy' }),
+  'Printer': folk('light wide broad dark bigmo', 'apron #5a6a4a #4a4458', 'flat #7a5a3a', 'paper', { 'The king was short of mo': 'worried', 'Revolutionary leaders so': 'sad' }),
+  'Former Jailer': folk('light square broad brown bigmo thick', 'uni #2f4a7a #b8312a', 'bicorn #22202e #f4f1e8', 'keys'),
+  'Cabinetmaker': folk('light soft straight auburn mo', 'apron #7a3a2e #c8a064', 'cap #b8312a #e8dcc0', 'hammer'),
+  'Seamstress': folk('rosy narrow small dark f', 'dress #5a4a6a #f4f1e8', 'bun', 'cloth #d8607c', { 'Robespierre fell in 1794': 'sad' }),
+  'Schoolmaster': folk('light long long brown gl lid', 'coat #3a4a5a #3c5c48', 'part', 'book #7a2a2a', { 'Napoleon keeps equality ': 'happy' }),
+  'Young Piecer': folk('rosy round small brown child wide', 'vest #5a5a5a #a8a89a', 'shaggy', 'spindle', { 'I crawl under the machin': 'sad' }),
+  'Mill Mechanic': folk('light square straight ginger stubble mo', 'apron #5a6a7a #3a2a22', 'flat #4a4a56', 'spanner'),
+  'Old Hand Weaver': folk('light gaunt hooked grey jawbeard old', 'vest #6a5a3a #d8d0c0', 'balding', 'shuttle #a8303c', { 'Some workers threaten to': 'worried' }),
+  'Coal Miner': folk('tan wide broad black full mo stubble', 'vest #3a3440 #7a6a5a', 'flat #2a2a3a', 'shovel'),
+  'Mill Woman': folk('light soft small brown f', 'apron #4f6f80 #e8e0d0', 'bonnet #e8e0d0 #5a6a4a', 'cloth #c8b890'),
+  'Court Noble': folk('rosy long hooked grey bigmo old lid', 'uni #5a2a2e #e8b84a', 'helmet', 'cane'),
+  'University Student': folk('light narrow straight fair wide', 'coat #3a5a4a #e8b84a', 'flat #3a5a4a', 'book #3c4c7c'),
+  'Professor': folk('rosy round long white full mo old gl', 'coat #5a6a4a #5a4630', 'bowler #3a2a22', 'book #5a3a22'),
+  'Union Organizer': folk('tan square straight black f thick', 'plain #7a3040 #f1ece0', 'flat #3a3440', 'paper', { 'Germany passed social in': 'sad' }),
+  'Shop Manager': folk('light wide small dark bigmo', 'coat #c9b48a #b8312a', 'bowler #7a5a3a', 'purse'),
+  'Suffragette': folk('rosy narrow straight auburn f ear', 'drape #f1ece0 #5a3a7a', 'lady #2f6a5a #5a3a7a #3f8a4a', 'flag #5a3a7a'),
+  'Painter': folk('light gaunt long brown goatee mo', 'vest #4f6f80 #e8dcc0', 'flat #241c2c', 'palette'),
+  'Football Player': folk('tan square broad brown bigmo', 'bands #b8303c #f4f1e8', 'part', 'ball', { 'Shorter hours gave worke': 'happy' }),
+  'Colonial Secretary': folk('light long hooked salt mo lid', 'uni #3a4a5a #e8b84a', 'peaked #3a4a5a #e8b84a', 'scroll', { 'Britain first sent convi': 'happy' }),
+  'Signalman': folk('tan round straight black bigmo', 'uni #3a5a4a #2a3a2a', 'peaked #2a3a2a #ffd25a', 'flag #c8262c'),
+  'Retired Diplomat': folk('rosy soft long white bigmo old lid', 'coat #2a2632 #e8b84a', 'top #22202e #8a8a94', 'cane', { 'Europe has split into tw': 'worried' })
+});
 export default FACES;

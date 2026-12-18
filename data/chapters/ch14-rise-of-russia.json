@@ -273,6 +273,7 @@
   "intro": [
    {
     "bg": "city",
+    "anim": "ch14/city",
     "time": "dawn",
     "title": "1462 - 1796",
     "sub": "The rise of Russia",
@@ -313,6 +314,7 @@
    },
    {
     "bg": "plain",
+    "anim": "ch14/plain",
     "time": "dusk",
     "weather": "sand",
     "title": "The frontier",
@@ -369,6 +371,7 @@
   "outro": [
    {
     "bg": "hall",
+    "anim": "ch14/hall",
     "time": "gold",
     "title": "A great power",
     "sub": "From Moscow to the Pacific",
@@ -414,6 +417,7 @@
    },
    {
     "bg": "garden",
+    "anim": "ch14/rift",
     "time": "night",
     "weather": "stars",
     "cam": {
@@ -1013,7 +1017,7 @@
       },
       {
        "name": "Old Muscovite",
-       "sprite": "c14_prince",
+       "sprite": "c14_oldmuscovite",
        "talk": [
         {
          "lines": [
@@ -1751,7 +1755,7 @@
       },
       {
        "name": "Cossack Chief",
-       "sprite": "c14_ataman",
+       "sprite": "c14_oldataman",
        "talk": [
         {
          "lines": [

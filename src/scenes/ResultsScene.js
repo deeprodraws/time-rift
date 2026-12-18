@@ -8,6 +8,7 @@ import { txt, button } from '../core/ui.js';
 import { truncate } from '../core/util.js';
 import { music } from '../core/music.js';
 import { faceKey } from '../core/skin.js';
+import { progressHook } from '../progress/hooks.js';
 
 const PER_PAGE = 3;
 
@@ -19,8 +20,8 @@ export default class ResultsScene extends Phaser.Scene {
   create() {
     fitCamera(this);
     const s = this.summary;
-    // No jingle after a win: the rift sealing in the fight is the payoff (D asked).
-    if (s.result === 'won') music.stop(); else music.play('story');
+    progressHook('fightEnd', this, { summary: s, cfg: this.cfg });
+    music.play('story');   // the victory screen has music too
     const won = s.result === 'won';
     const secs = Math.round(s.durationMs / 1000);
     const time = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`;

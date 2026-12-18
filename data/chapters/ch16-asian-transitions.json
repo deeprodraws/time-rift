@@ -674,7 +674,7 @@
      "people": [
       {
        "name": "Vasco da Gama",
-       "sprite": "c16_dagama",
+       "sprite": "c16_vasco",
        "talk": [
         {
          "lines": [
@@ -826,7 +826,7 @@
       },
       {
        "name": "Indian Weaver",
-       "sprite": "c16_weaver",
+       "sprite": "c16_indianweaver",
        "talk": [
         {
          "lines": [
@@ -898,7 +898,7 @@
       },
       {
        "name": "Spice Seller",
-       "sprite": "c16_spicer",
+       "sprite": "c16_spiceseller",
        "talk": [
         {
          "lines": [
@@ -1714,6 +1714,46 @@
        "c16_pagoda",
        41,
        19
+      ],
+      [
+       "c16_lion",
+       10,
+       9
+      ],
+      [
+       "c16_lion",
+       14,
+       9
+      ],
+      [
+       "c16_lion",
+       30,
+       9
+      ],
+      [
+       "c16_lion",
+       34,
+       9
+      ],
+      [
+       "c16_burner",
+       20,
+       10
+      ],
+      [
+       "c16_burner",
+       25,
+       10
+      ],
+      [
+       "c16_burner",
+       17,
+       15
+      ],
+      [
+       "c16_burner",
+       28,
+       15
       ]
      ],
      "people": [
@@ -1834,7 +1874,7 @@
       },
       {
        "name": "Chief Examiner",
-       "sprite": "c16_examiner",
+       "sprite": "c16_chiefexaminer",
        "talk": [
         {
          "lines": [
@@ -2490,7 +2530,7 @@
       },
       {
        "name": "Chinese Ship Captain",
-       "sprite": "c16_chinese2",
+       "sprite": "c16_chineseshipcaptain",
        "talk": [
         {
          "lines": [
@@ -2522,7 +2562,7 @@
       },
       {
        "name": "Lacquer Seller",
-       "sprite": "c16_potter",
+       "sprite": "c16_lacquerseller",
        "talk": [
         {
          "lines": [

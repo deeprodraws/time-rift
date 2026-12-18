@@ -240,7 +240,7 @@ const CAUSES = [
 ];
 
 const crowd = {
-  goal: 'Gather 30 marchers, then storm the Bastille',
+  goal: 'Gather 24 marchers, then storm the Bastille',
   learn: [
     'Many groups with different grievances made the French Revolution',
     'Ideas, social change, weak government and a slump came together',
@@ -257,7 +257,7 @@ const crowd = {
     E.add(S.add.image(gx, gy - 2, prison(S)));
     E.t(gx, gy + 24, 'Bastille', 11, GOLD, { ox: 0.5 }).setStroke('#120a18', 3);
 
-    let x = 66, y = 196, size = 6, time = 70, cause = 0, spawn = 0, grace = 0, target = null;
+    let x = 66, y = 196, size = 12, time = 120, cause = 0, spawn = 0, grace = 0, target = null;
     const trail = [], followers = [], colors = [0xc84a3a, 0x4a6aa8, 0xd8c8a0, 0x6a8a5a];
     const leader = E.add(S.add.container(x, y));
     leader.add([S.add.ellipse(0, 5, 12, 5, 0x120a18, 0.45), S.add.rectangle(0, 0, 6, 8, 0x2f4a7a).setStrokeStyle(1, 0x120a18),
@@ -290,7 +290,7 @@ const crowd = {
         S.add.circle(0, -7, 3, 0xe8c8a0), S.add.triangle(0, -11, 0, 5, 6, 0, 12, 5, 0x22202e), S.add.rectangle(6, -3, 1, 16, 0x8a8a98)]);
       guards.push({ c, vx, vy });
     };
-    addGuard(180, 146, 46, 0); addGuard(260, 96, 0, 42);
+    addGuard(180, 146, 34, 0); addGuard(260, 96, 0, 30);
     let wave = 0;
 
     S.input.on('pointerdown', onDown);
@@ -301,15 +301,17 @@ const crowd = {
     E.say('Arrows or WASD, or click a spot. Collect the stars, dodge the royal guards.', DIM);
     grow(); nextToken();
 
+    let drum = 0;
     E.tick = dt => {
       time -= dt; grace -= dt;
+      drum -= dt; if (drum <= 0) { drum = 0.7; sfx.play('drum'); }   // a marching drum
       let dx = 0, dy = 0;
       for (const k of E.held) { dx += MOVE[k][0]; dy += MOVE[k][1]; }
       if (dx || dy) target = null;
       else if (target) { dx = target.x - x; dy = target.y - y; if (Math.hypot(dx, dy) < 3) { target = null; dx = dy = 0; } }
       const d = Math.hypot(dx, dy);
       if (d) {
-        const sp = 72 * dt, nx = x + dx / d * sp, ny = y + dy / d * sp;
+        const sp = 84 * dt, nx = x + dx / d * sp, ny = y + dy / d * sp;
         if (!hits(nx, y)) x = nx;
         if (!hits(x, ny)) y = ny;
         trail.unshift([x, y]);
@@ -320,21 +322,21 @@ const crowd = {
         const p = trail[Math.min(trail.length - 1, (i + 1) * 4)] || [x, y];
         f.setPosition(p[0] + ((i % 3) - 1) * 3, p[1] + ((i % 2) * 4 - 2));
       });
-      const w = Math.floor((70 - time) / 16);
+      const w = Math.floor((120 - time) / 30);
       if (w > wave) {
         wave = w;
-        if (w === 1) addGuard(90, 148, 56, 0);
-        if (w === 2) addGuard(344, 100, 0, 58);
-        if (w === 3) addGuard(300, 196, 70, 0);
+        if (w === 1) addGuard(90, 148, 36, 0);
+        if (w === 2) addGuard(344, 100, 0, 36);
+        if (w === 3) addGuard(300, 196, 40, 0);
         E.say('More royal troops enter the streets!', BAD);
       }
       for (const q of guards) {
         const nx = q.c.x + q.vx * dt, ny = q.c.y + q.vy * dt;
         if (hits(nx, ny)) { q.vx = -q.vx; q.vy = -q.vy; } else q.c.setPosition(nx, ny);
         // a guard breaks up whoever he touches: the leader or the tail
-        if (grace <= 0 && [leader, ...followers].some(f => Math.hypot(f.x - q.c.x, f.y - q.c.y) < 9)) {
-          grace = 1.4;
-          const lost = Math.min(size, 4);
+        if (grace <= 0 && [leader, ...followers].some(f => Math.hypot(f.x - q.c.x, f.y - q.c.y) < 8)) {
+          grace = 2.2;
+          const lost = Math.min(size, 3);
           size -= lost; grow(); sfx.play('bad'); S.cameras.main.shake(160, 0.006);
           E.pop(q.c.x, q.c.y - 10, `-${lost}`, BAD);
           E.say('The guards scatter part of your crowd!', BAD);
@@ -343,35 +345,26 @@ const crowd = {
       }
       if (token && Math.hypot(token.x - x, token.y - y) < 12) {
         const [name, why] = CAUSES[cause % CAUSES.length];
-        cause++; size += 4; grow(); sfx.play('pickup');
-        burst(S, x, y, 0xffd75e, 10, 24); E.pop(x, y - 12, '+4 ' + name);
+        cause++; size += 5; grow(); sfx.play('pickup');
+        burst(S, x, y, 0xffd75e, 10, 24); E.pop(x, y - 12, '+5 ' + name);
         E.say(why, GOOD);
         nextToken();
       }
       if (Math.hypot(x - gx, y - gy - 6) < 24) {
-        if (size >= 30) { off(); E.win('July 14, 1789. The crowd storms the Bastille, a political prison that became the symbol of the revolution.'); return; }
-        if (spawn <= 0) { spawn = 2; E.say(`Only ${size} of you. You need 30 to break in.`, BAD); }
+        if (size >= 24) { off(); E.win('July 14, 1789. The crowd storms the Bastille, a political prison that became the symbol of the revolution.'); return; }
+        if (spawn <= 0) { spawn = 2; E.say(`Only ${size} of you. You need 24 to break in.`, BAD); }
       }
       spawn -= dt;
-      bar.setText(`Marchers ${size}/30      Time ${Math.ceil(time)}`);
+      bar.setText(`Marchers ${size}/24      Time ${Math.ceil(time)}`);
       if (time <= 0) { off(); E.lose('Night fell before the crowd was big enough. Gather the causes faster.'); }
     };
     E.peek = () => ({ x, y, size, time, token: token && { x: token.x, y: token.y } });
     // the test robot jumps to what it needs next
-    E.act = () => { const t = size >= 30 ? { x: gx, y: gy + 16 } : token; x = t.x; y = t.y; grace = 1; };
+    E.act = () => { const t = size >= 24 ? { x: gx, y: gy + 16 } : token; x = t.x; y = t.y; grace = 1; };
   },
 };
 
 // ---------------------------------------------------------------- 2. the factory floor
-
-const FLOOR_NEWS = [
-  [3, 'Steam power groups many workers near the engine, in one factory.'],
-  [15, 'Machines cost a lot, so early owners pushed the pace and paid little.'],
-  [28, 'Orders from abroad! By the 1800s Britain exported three quarters of its textiles.'],
-  [41, 'Many hands here are children. By the 1830s people want legal limits.'],
-  [54, 'Craftsmen fear for their futures. Some join Luddite attacks on machines.'],
-  [66, 'Chartists ask for the vote, hoping government will regulate new machines.'],
-];
 
 const factory = {
   goal: 'Weave 100 bolts in 75 seconds. No strike!',
@@ -379,10 +372,11 @@ const factory = {
     'Steam engines pulled workers together into factories',
     'A faster pace made more cloth, but wore down workers, many of them children',
     'Strain led to protest, from Luddism to the Chartists',
+    'Orders from abroad grew: by the 1800s Britain exported three quarters of its textiles',
   ],
   run(E) {
     const S = E.S;
-    let cloth = 0, time = 75, coal = 80, anger = 10, speed = 2, rest = 0, news = 0, warned = 0;
+    let cloth = 0, time = 75, coal = 80, anger = 10, speed = 2, rest = 0, warned = 0;
     const RATE = [0, 0.3, 0.44, 0.62], JAM = [0, 0.025, 0.065, 0.13], MOOD = [0, -1.6, 1.3, 3.8], BURN = [0, 2.6, 4, 6.2];
 
     const looms = [0, 1, 2, 3].map(i => {
@@ -445,6 +439,7 @@ const factory = {
     const pace = E.t(R, 193, '', 11, INK, { ox: 1 }).setStroke('#120a18', 3);
     E.say('Keys 1-4 or click a jammed loom. Feed the coal. Watch their tempers.', DIM);
 
+    let beat = 0;
     E.key = code => {
       const m = /^Digit([1-4])$/.exec(code);
       if (m) fix(looms[m[1] - 1]);
@@ -454,6 +449,7 @@ const factory = {
       if (code === 'KeyR') pause();
     };
     E.tick = (dt, now) => {
+      beat -= dt; if (beat <= 0) { beat = 0.45; sfx.play('tick'); }   // the looms clatter
       time -= dt; rest -= dt;
       const elapsed = 75 - time, hard = 1 + elapsed / 75;   // jams double by the end
       const running = rest <= 0 && coal > 0;
@@ -480,7 +476,6 @@ const factory = {
           sfx.play('rumble');
         }
       }
-      if (news < FLOOR_NEWS.length && elapsed >= FLOOR_NEWS[news][0]) E.say(FLOOR_NEWS[news++][1], INK);
       if (anger > 75 && !warned) { warned = 1; E.say('The hands are muttering about a strike. Rest or slow down!', BAD); }
       if (anger < 60) warned = 0;
       coalBar.scaleX = coal / 100; angerBar.scaleX = anger / 100;

@@ -77,7 +77,7 @@ export default class InteriorScene extends Phaser.Scene {
     this.add.rectangle(0, H - 17, W, 17, 0x000000, 0.6).setOrigin(0).setDepth(100);
     this.hint = txt(this, W / 2, H - 16, '', { ox: 0.5 }).setDepth(101);
 
-    this.dialog = new DialogBox(this, { y: H - 100, h: 82 });
+    this.dialog = new DialogBox(this, { y: H - 92, h: 72, faceIn: true });
     this.keys = this.input.keyboard.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT');
     this.input.keyboard.on('keydown-SPACE', () => this.talk());
     this.input.keyboard.on('keydown-ENTER', () => this.talk());

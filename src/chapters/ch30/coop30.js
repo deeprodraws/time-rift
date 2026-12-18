@@ -4,9 +4,9 @@
 //   c30_wall    Berlin, 1989. One player swings a hammer from the East side,
 //               the other from the West. Three slabs come down. (The Wall was
 //               breached from both sides: West and East Germany met.)
-//   c30_burger  Moscow, 1990. The cook flips patties at the grill; the server
-//               takes them from the pass and hands them down a line that goes
-//               around the block. (The first McDonald's opened after 14 years
+//   c30_burger  Moscow, 1990. A kitchen screen (kitchen.js): the cook flips
+//               patties at the grill; the server hands them to customers in a
+//               line that goes around the block. (The first McDonald's opened after 14 years
 //               of talks.)
 //   c30_report  Guatemala, 1998. The listener writes down three families'
 //               stories; the sender wires each one abroad. (International
@@ -20,6 +20,7 @@ import { createMission } from '../../core/coop.js';
 import { TILE } from '../../core/tiles.js';
 import { txt, burst, floatText } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
+import { openKitchen, stock, SERVE } from './kitchen.js';
 
 const MISSIONS = {
   c30_wall: { roles: ['east', 'west'], job: 'c30_wall_job', done: 'c30_wall_done', area: 'berlin',
@@ -35,9 +36,6 @@ const MISSIONS = {
 const SLABS = 3;          // slabs to bring down
 const HITS = 6;           // hammer blows per slab
 const HIT_MS = 280;       // the fastest swing
-const SERVE = 5;          // people to feed in the line
-const COOK_MS = 900;      // a patty needs this long on the grill
-const BURN_MS = 3600;     // and is burnt after this
 const STORIES = 3;
 const WIRE_MS = 900;      // the telex needs a moment between stories
 const USE_R = 22;         // how close to stand to use a spot
@@ -51,12 +49,12 @@ const SL = [0, 1, 2], F3 = ['f0', 'f1', 'f2'];
 // ---------------------------------------------------------------- set up (once per world scene)
 
 export function create(S) {
-  const st = S.c30co = { m: {}, spots: [], patty: null, lastHit: -1e9, lastWire: -1e9, busyAt: 0, area: null };
+  const st = S.c30co = { m: {}, spots: [], kitchen: null, lastHit: -1e9, lastWire: -1e9, busyAt: 0, area: null };
   for (const [id, def] of Object.entries(MISSIONS)) {
     const m = createMission(S, id, def.roles);
     st.m[id] = m;
     m.on('done', v => { if (v) finished(S, id); });
-    for (const k of ['h0', 'h1', 'h2', 'b0', 'b1', 'b2', 'stock', 'served', 'f0', 'f1', 'f2', 'sent']) m.on(k, () => { if (st.area) draw(S); });
+    for (const k of ['h0', 'h1', 'h2', 'b0', 'b1', 'b2', 'cooked', 'line', 'served', 'f0', 'f1', 'f2', 'sent']) m.on(k, () => { if (st.area) draw(S); });
   }
   st.label = txt(S, 0, 0, '', { ox: 0.5, color: '#fff1c8' }).setDepth(101).setVisible(false);
   const press = () => {
@@ -77,7 +75,7 @@ export function enter(S, id, c) {
   if (!st) return;
   st.spots.forEach(s => { if (s.img) s.img.destroy(); if (s.zone) s.zone.destroy(); if (s.count) s.count.destroy(); });
   st.spots = [];
-  st.patty = null;   // a patty on the grill does not travel
+  if (st.kitchen) st.kitchen.leave();
   st.area = c ? id : null;
   st.label.setVisible(false);
   if (!c || !c.coop || !c.coop.length) { st.area = null; return; }
@@ -85,7 +83,7 @@ export function enter(S, id, c) {
     const s = { ...def, x: tx(def.at[0]), y: ty(def.at[1]) };
     if (def.pic) {
       const px = tx(def.pic[0]), py = def.pic[1] * TILE + 16;
-      if (def.mission === 'c30_wall') s.img = S.add.image(px, py, 'c30_slab').setOrigin(0.5, 1);
+      if (def.mission === 'c30_wall') s.img = S.add.image(px, py, 'c30_slab').setOrigin(0.5, 1).setTint(0x8289b8);   // night, as on the Wall beside it (NIGHT.berlin in world.js)
       else if (def.id === 'grill') { s.img = S.add.image(px + 1, py - 15, 'c30_patty').setOrigin(0.5, 1); s.img.zy = py + 1; }
       else if (def.id === 'pass') { s.img = S.add.image(px, py - 15, 'c30_burger').setOrigin(0.5, 1); s.img.zy = py + 1; }
       else if (def.id === 'telex') { s.img = S.add.image(px + 11, py - 14, 'c30_note').setOrigin(0.5, 1); s.img.zy = py + 1; }
@@ -135,8 +133,7 @@ function offer(S, s) {
   if (!active(S, s.mission)) return null;
   if (s.mission === 'c30_wall') return m.get('b' + slabOf(s), false) ? null : { text: s.label };
   switch (s.id) {
-    case 'grill': return { text: st.patty === null ? 'put a patty on' : s.label };
-    case 'pass': return m.get('stock', 0) > 0 ? { text: s.label } : null;
+    case 'grill': case 'pass': return { text: s.label };
     case 'telex': return heard(m) > m.get('sent', 0) ? { text: s.label } : null;
     case 'f0': case 'f1': case 'f2': return !m.get(s.id, false) ? { text: s.label } : null;
   }
@@ -177,28 +174,9 @@ function use(S, s) {
       say(S, s.x, wy - 22, `Slabs down: ${n}/${SLABS}`, '#ffd75e');
       if (n >= SLABS) m.setState('done', true);
     } else say(S, s.x, wy - 22, `Crack! ${h}/${HITS}`, '#e8e4dc');
-  } else if (s.id === 'grill') {
-    if (st.patty === null) {
-      st.patty = now; sfx.play('pickup');
-      say(S, s.x, s.y - 34, 'Sizzle... flip it when it browns');
-    } else if (now - st.patty < COOK_MS) {
-      say(S, s.x, s.y - 34, 'Still raw. Wait a moment', '#c8c0b0'); return;
-    } else if (now - st.patty > BURN_MS) {
-      st.patty = null; sfx.play('bad');
-      say(S, s.x, s.y - 34, 'Burnt! Put on a fresh one', '#ffb0a0');
-    } else {
-      st.patty = null;
-      m.setState('stock', m.get('stock', 0) + 1);
-      sfx.play('ok'); burst(S, S.sx(s.x), S.sy(s.y - 18), 0xd89a4a, 8, 16);
-      say(S, s.x, s.y - 34, 'A burger on the pass');
-    }
-  } else if (s.id === 'pass') {
-    const n = Math.min(SERVE, m.get('served', 0) + 1);
-    m.setState('stock', m.get('stock', 0) - 1);
-    m.setState('served', n);
-    sfx.play('ok'); burst(S, S.sx(s.x + 20), S.sy(s.y - 20), 0xf2b134, 10, 20);
-    say(S, s.x, s.y - 34, `Fed ${n}/${SERVE} in the line`, '#ffd75e');
-    if (n >= SERVE) m.setState('done', true);
+  } else if (s.id === 'grill' || s.id === 'pass') {
+    kitchen(S);
+    return;
   } else if (s.id === 'telex') {
     if (now - st.lastWire < WIRE_MS) { say(S, s.x, s.y - 34, 'The telex is still clattering...', '#c8c0b0'); return; }
     st.lastWire = now;
@@ -216,15 +194,39 @@ function use(S, s) {
   S.refresh();
 }
 
+// The kitchen screen, opened from the grill or the pass.
+function kitchen(S) {
+  const st = S.c30co, m = st.m.c30_burger;
+  st.kitchen = openKitchen(S, {
+    m,
+    can: role => claim(S, 'c30_burger', role),
+    partner: () => partnerHere(S),
+    mine: role => m.holder(role) === (S.__coop && S.__coop.uid),
+    close: won => {
+      st.kitchen = null;
+      st.busyAt = S.time.now;
+      for (const r of MISSIONS.c30_burger.roles) m.releaseRole(r);
+      draw(S);
+      S.refresh();
+      if (won && st.finish) { const say = st.finish; st.finish = null; say(); }
+    },
+  });
+}
+
 // The mission is finished in the room. Everyone who was given the job gets it done.
 function finished(S, mid) {
   const def = MISSIONS[mid], f = flags(S);
   if (!f[def.job] || f[def.done]) return;
   S.apply({ set: [def.done] });
   if (S.state.area !== def.area) return;
-  sfx.play('phase');
-  burst(S, S.sx(S.px), S.sy(S.py - 20), 0xf2b134, 16, 30);
-  S.time.delayedCall(500, () => { if (!S.busy()) S.dialog.say([{ name: def.finish[0], text: def.finish[1] }]); });
+  const say = () => {
+    sfx.play('phase');
+    burst(S, S.sx(S.px), S.sy(S.py - 20), 0xf2b134, 16, 30);
+    S.time.delayedCall(500, () => { if (!S.busy()) S.dialog.say([{ name: def.finish[0], text: def.finish[1] }]); });
+  };
+  // in the kitchen: let the end card be read first
+  if (mid === 'c30_burger' && S.c30co.kitchen) { S.c30co.finish = say; return; }
+  say();
 }
 
 // ---------------------------------------------------------------- every frame
@@ -232,15 +234,9 @@ function finished(S, mid) {
 export function update(S, time) {
   const st = S.c30co;
   if (!st) return;
+  if (st.kitchen && S.overlay !== st.kitchen.root) st.kitchen.leave();   // closed some other way
   if (S.busy()) st.busyAt = time;
   if (!st.area) return;
-  // the patty browns and then burns
-  const g = st.spots.find(x => x.id === 'grill');
-  if (g && g.img) {
-    const t = st.patty === null ? -1 : time - st.patty;
-    g.img.setVisible(t >= 0 && active(S, 'c30_burger'));
-    if (t >= 0) g.img.setTexture(t > BURN_MS ? 'c30_burnt' : 'c30_patty').setAlpha(t < COOK_MS ? 0.75 : 1);
-  }
   // the floating hint over the spot you could use
   const s = S.busy() ? null : nearest(S, USE_R + 4);
   if (s) {
@@ -257,9 +253,11 @@ function draw(S) {
     if (s.mission === 'c30_wall' && s.img) {
       const i = slabOf(s);
       if (done || m.get('b' + i, false)) s.img.setVisible(!done).setTexture('c30_slab_open');   // when done the map shows the open gap
-      else s.img.setVisible(true).setTexture(m.get('h' + i, 0) > 0 ? 'c30_slab_hit' : 'c30_slab');
+      else s.img.setVisible(true).setTexture(['c30_slab', 'c30_slab_hit', 'c30_slab_hit2'][Math.min(2, Math.ceil(m.get('h' + i, 0) / 2.5))]);
+    } else if (s.id === 'grill') {
+      if (s.img) s.img.setVisible(on);
     } else if (s.id === 'pass') {
-      const n = m.get('stock', 0);
+      const n = stock(m);
       if (s.img) s.img.setVisible(on && n > 0);
       if (s.count) s.count.setText(on && n > 1 ? 'x' + n : '');
     } else if (s.id === 'telex') {
@@ -294,7 +292,7 @@ export function hud(S) {
   if (st.area === 'berlin' && active(S, 'c30_wall')) return `Wall slabs down ${broken(st.m.c30_wall)}/${SLABS}${role('c30_wall')}`;
   if (st.area === 'moscow' && active(S, 'c30_burger')) {
     const m = st.m.c30_burger;
-    return `Fed ${m.get('served', 0)}/${SERVE}  On the pass ${m.get('stock', 0)}${role('c30_burger')}`;
+    return `Fed ${m.get('served', 0)}/${SERVE}  On the pass ${stock(m)}${role('c30_burger')}`;
   }
   if (st.area === 'guatemala' && active(S, 'c30_report')) {
     const m = st.m.c30_report;
@@ -323,7 +321,7 @@ export function target(S, mid) {
     return pt(open[0]);
   }
   if (mid === 'c30_burger') {
-    if (m.get('stock', 0) > 0 && mine('server')) return at('pass');
+    if (partnerHere(S) && m.holder('server') === S.__coop.uid) return at('pass');
     return at('grill');
   }
   if (mid === 'c30_report') {
@@ -336,4 +334,4 @@ export function target(S, mid) {
 }
 
 // exported for tests
-export const _test = { MISSIONS, offer, use, partnerHere, SLABS, HITS, SERVE, STORIES, COOK_MS, BURN_MS };
+export const _test = { MISSIONS, offer, use, partnerHere, SLABS, HITS, SERVE, STORIES };

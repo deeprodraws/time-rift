@@ -5445,7 +5445,7 @@
       },
       {
        "name": "Jailed Rival",
-       "sprite": "c28_rival",
+       "sprite": "c28_jailedrival",
        "talk": [
         {
          "lines": [
@@ -10270,7 +10270,7 @@
      "people": [
       {
        "name": "Grandmother in the Queue",
-       "sprite": "c28_elder",
+       "sprite": "c28_grandmotherinthequeue",
        "talk": [
         {
          "lines": [

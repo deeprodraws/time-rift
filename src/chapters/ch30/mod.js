@@ -23,7 +23,8 @@ import { W, H } from '../../config.js';
 import { playLearn } from '../../minigames/learn.js';
 import { LEARN } from '../../minigames/learn/ch30.js';
 import { playGame, GAMES } from './games.js';
-import { build } from './world.js';
+import { build, NIGHT } from './world.js';
+import { updateChart } from './chart.js';
 import * as coop from './coop30.js';
 
 const tx = x => x * TILE + 8;
@@ -110,6 +111,7 @@ export function enterArea(S, id) {
   for (const [key, x, y, opt] of c.decor || []) {
     const img = S.add.image(tx(x) + ((opt && opt.dx) || 0), y * TILE + 16, key).setOrigin(0.5, 1);
     if (opt && opt.flat) img.zy = -5e7;   // everyone walks over it
+    if (S.textures.exists(key) && !S.textures.exists(key + '_u') && !/candles/.test(key)) img.setTint(NIGHT[id]);   // night falls on things, not on people
     if (opt && opt.if) img.setVisible(S.ok(opt.if));
     S.layer.add(img);
     st.decor.push({ img, key, x, y, opt });
@@ -144,6 +146,7 @@ export function update(S, time, dt) {
   const st = S.c30;
   if (!st || !st.c) return;
   depthSort(S);
+  updateChart(S, time);
   if (st.game && S.overlay !== st.game.root) st.game = null;   // closed some other way
   if (st.game) return;
   goalArrow(S, time);
@@ -311,7 +314,7 @@ function goalArrow(S, time) {
   if (!a) return;
   const t = S.busy() ? null : goalTarget(S);
   if (!t || Math.hypot(t.x - S.px, t.y - S.py) < 22) { a.setVisible(false); return; }
-  const Z = S.Z, m = 12, top = 34, bot = H - 26;
+  const Z = S.Z, m = 12, top = 46, bot = H - 26;   // below the HUD chips
   const px = (S.px - S.camX) * Z, py = (S.py - 12 - S.camY) * Z;
   const sx = (t.x - S.camX) * Z, sy = (t.y - t.h - 10 - S.camY) * Z;
   if (sx > m && sx < W - m && sy > top && sy < bot) {
@@ -324,7 +327,7 @@ function goalArrow(S, time) {
     if (dy > 0.001) k = Math.min(k, (bot - py) / dy);
     if (dy < -0.001) k = Math.min(k, (top - py) / dy);
     k = Math.max(0, k - 2 - 2 * Math.sin(time / 150));
-    a.setPosition(Math.round(px + dx * k), Math.round(py + dy * k)).setRotation(ang);
+    a.setPosition(Math.round(px + dx * k), Math.max(top, Math.round(py + dy * k))).setRotation(ang);
   }
   a.setVisible(true);
 }

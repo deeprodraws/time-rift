@@ -71,7 +71,7 @@
    "style": "stone",
    "people": [
     {
-     "sprite": "c12_creole",
+     "sprite": "c12_creolelady",
      "name": "Creole Lady",
      "lines": [
       "Spain rules us through two viceroys, one in Lima and one in Mexico City. They speak for the king.",
@@ -299,7 +299,7 @@
    "style": "stone",
    "people": [
     {
-     "sprite": "c12_miner",
+     "sprite": "c12_artist",
      "name": "Church Builder",
      "lines": [
       "Gold strikes after 1695 drew a rush inland. Towns grew fast and built churches that shine like this.",

@@ -829,6 +829,24 @@ export const CAST = {
   c19_reporter: { skin: 'pale', tunic: '#6a5a3a', legs: '#4a4458', hat: 'brim', hatCol: '#5a4a3a', collar: '#ffffff', item: pen, boots: '#2a1c18' },
   c19_railworker: { skin: 'brown', tunic: '#5a6a7a', legs: '#4a4458', hat: sombrero('#c9a870', '#3a3a46'), moustache: '#1a1018', item: spike, boots: '#2a1c18' },
 };
+// Walking figures that match the dialogue faces (sex, age, skin, headwear).
+Object.assign(CAST, {
+  c19_creolemother: { skin: 'fair', robe: '#3a5a4a', hat: 'scarf', hatCol: '#2a2430', trim: '#ffd25a' },
+  c19_villagewoman: { skin: 'brown', robe: '#b8602c', hat: 'longhair', hair: '#1a1018', vest: '#e8dcc0' },
+  c19_portenolady: { skin: 'fair', robe: '#2a3a5a', hat: 'longhair', hair: '#1a1018', trim: '#e8a0b8' },
+  c19_italianmother: { skin: 'fair', robe: '#8a6a4a', hat: 'scarf', hatCol: '#5a4a3a', sash: '#c8262c' },
+  c19_freeblackwoman: { skin: 'dark', robe: '#2f6a4a', hat: 'scarf', hatCol: '#f4f1e8', trim: '#c8262c', item: 'tray' },
+  c19_conservativelady: { skin: 'fair', robe: '#2f6a4a', hat: 'scarf', hatCol: '#e8e0d0', old: true, trim: '#ffd25a' },
+  c19_literarycritic: { ...CAST.c19_writer, skin: 'fair' },
+  c19_novelist: { ...CAST.c19_writer, old: true },
+  c19_fazendaworker: { ...CAST.c19_worker, skin: 'dark' },
+  c19_chaplain: { skin: 'fair', robe: '#22202e', hat: 'default', hair: '#5a3a22', collar: '#f4f1e8', item: 'book' },
+  c19_youngreader: { ...CAST.c19_student, kid: true },
+  c19_quartermaster: { ...CAST.c19_quarter, old: true },
+  c19_oldgaucho: { ...CAST.c19_gaucho, old: true },
+  c19_rancher: { ...CAST.c19_rancher, old: true },
+  c19_abolitionist: { ...CAST.c19_abolitionist, old: true }
+});
 
 export function paintArt(scene) {
   paintMexico(scene);

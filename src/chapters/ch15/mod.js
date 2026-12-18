@@ -167,7 +167,7 @@ export function act(S, str) {
   const [what, arg] = str.split(':');
   if (what === 'carry') {
     f.carrying = 1; f.carryItem = arg; f.carryArea = st.id;
-    if (arg === 'ice') st.iceLeft = ((st.c && st.c.iceTime) || 26) * 1000;
+    if (arg === 'ice') st.iceLeft = ((st.c && st.c.iceTime) || 18) * 1000;
     if (st.carryImg) st.carryImg.setTexture('c15_' + arg).setVisible(true);
     sfx.play('pickup');
     floatText(S, S.sx(S.px), S.sy(S.py - 34), 'Picked up ' + loadName(S, arg), '#ffd75e');

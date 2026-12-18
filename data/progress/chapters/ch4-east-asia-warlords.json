@@ -1,0 +1,138 @@
+{
+ "chapter": "ch4-east-asia-warlords",
+ "number": 4,
+ "collection": "Keeper of the Two Courts",
+ "codex": [
+  {
+   "id": "c4-dadu",
+   "name": "Dadu",
+   "type": "place",
+   "text": "Kubilai Khan's capital at Dadu, today's Beijing, stood on a site used by earlier dynasties. He brought Chinese rituals and classical music into his court.",
+   "why": "A Mongol ruler took on the style of a Chinese emperor.",
+   "hint": "Visit Dadu",
+   "src": "p-146",
+   "find": [
+    {
+     "area": "dadu"
+    }
+   ]
+  },
+  {
+   "id": "c4-chabi",
+   "name": "Chabi",
+   "type": "person",
+   "text": "Chabi, wife of Kubilai Khan, was one of his most important advisers on politics and diplomacy.",
+   "why": "Mongol women kept real influence after the conquest of China.",
+   "hint": "Visit Dadu",
+   "src": "p-147",
+   "find": [
+    {
+     "area": "dadu"
+    }
+   ]
+  },
+  {
+   "id": "c4-white-lotus",
+   "name": "White Lotus Society",
+   "type": "concept",
+   "text": "The White Lotus Society was a secret religious group sworn to overthrow the Yuan dynasty.",
+   "why": "It is typical of the peasant resistance to Mongol rule.",
+   "hint": "Visit the countryside",
+   "src": "p-150",
+   "find": [
+    {
+     "area": "country"
+    }
+   ]
+  },
+  {
+   "id": "c4-zhu-yuanzhang",
+   "name": "Zhu Yuanzhang",
+   "type": "person",
+   "year": "1368",
+   "text": "Zhu Yuanzhang became the Hongwu emperor and founded the Ming dynasty, which lasted until 1644.",
+   "why": "Chinese rule replaced Mongol rule.",
+   "hint": "Visit the countryside",
+   "src": "p-150",
+   "find": [
+    {
+     "area": "country"
+    }
+   ]
+  },
+  {
+   "id": "c4-foot-binding",
+   "name": "Foot-binding",
+   "type": "concept",
+   "text": "Foot-binding is one of the starkest signs of how Confucian society under the Ming limited women and placed them below men.",
+   "why": "It shows how sharply gender roles could be drawn.",
+   "hint": "Visit the fields",
+   "src": "p-152",
+   "find": [
+    {
+     "area": "fields"
+    }
+   ]
+  },
+  {
+   "id": "c4-bushi",
+   "name": "Bushi",
+   "type": "concept",
+   "text": "Bushi were regional warrior leaders in Japan. From fortresses they ruled small domains, gave justice, ran public works and collected revenue, mostly for themselves.",
+   "why": "Real power in Japan moved from the court to warriors.",
+   "hint": "Visit the bushi fort",
+   "src": "p-153",
+   "find": [
+    {
+     "area": "fort"
+    }
+   ]
+  },
+  {
+   "id": "c4-gempei-wars",
+   "name": "Gempei Wars",
+   "type": "event",
+   "year": "1180 to 1185",
+   "text": "For five years the Taira and Minamoto families fought on Honshu. The Minamoto won and set up a military government, the bakufu.",
+   "why": "It began rule by shoguns in Japan.",
+   "hint": "Visit the bushi fort",
+   "src": "p-154",
+   "find": [
+    {
+     "area": "fort"
+    }
+   ]
+  },
+  {
+   "id": "c4-tran-dynasty",
+   "name": "Tran dynasty",
+   "type": "concept",
+   "year": "1225 to 1400",
+   "text": "The Tran came to power in Vietnam in 1225. Vietnam fought off Mongol invasions, though victory left towns destroyed.",
+   "why": "Vietnam kept its independence from the Mongols.",
+   "hint": "Visit the Red River",
+   "src": "p-157",
+   "find": [
+    {
+     "area": "river"
+    }
+   ]
+  },
+  {
+   "id": "c4-invasions-of-japan",
+   "name": "Mongol invasions of Japan",
+   "type": "event",
+   "year": "1274 and 1281",
+   "text": "Hojo Tokimune, Japan's most powerful leader, beheaded the Mongol envoys. The Mongols invaded twice with weapons using gunpowder, and failed both times.",
+   "why": "Japan was one of the few places that turned the Mongols back.",
+   "hint": "Beat the chapter boss",
+   "src": "p-144",
+   "find": [
+    {
+     "boss": true
+    }
+   ]
+  }
+ ],
+ "secrets": []
+}

@@ -1,0 +1,137 @@
+{
+ "chapter": "ch12-early-latin-america",
+ "number": 12,
+ "collection": "Keeper of Two Worlds",
+ "codex": [
+  {
+   "id": "c12-cortes",
+   "name": "Hernan Cortes",
+   "type": "person",
+   "year": "1519",
+   "text": "Cortes led about 600 men to the coast of Mexico, defeated the Aztec Empire and captured Tenochtitlan. Mexico City was built on its ruins.",
+   "why": "It gave Spain the heart of New Spain.",
+   "hint": "Visit Mexico City",
+   "src": "p-346",
+   "find": [
+    {
+     "area": "mexico"
+    }
+   ]
+  },
+  {
+   "id": "c12-encomienda",
+   "name": "Encomienda",
+   "type": "concept",
+   "text": "Encomiendas were grants first given to individual conquerors, who could use the Native people under them as workers or tax them.",
+   "why": "They turned conquest into a system of forced labor.",
+   "hint": "Visit Cuzco",
+   "src": "p-351",
+   "find": [
+    {
+     "area": "cuzco"
+    }
+   ]
+  },
+  {
+   "id": "c12-huancavelica",
+   "name": "Huancavelica",
+   "type": "place",
+   "text": "Huancavelica held the greatest deposit of mercury in South America. The mercury was used to get silver, linking it to Potosi.",
+   "why": "Silver wealth depended on brutal labor in these mines.",
+   "hint": "Visit Cuzco",
+   "src": "p-352",
+   "find": [
+    {
+     "area": "cuzco"
+    }
+   ]
+  },
+  {
+   "id": "c12-galleons",
+   "name": "Silver fleets",
+   "type": "artifact",
+   "text": "Each year fleets from Spain traded goods for precious metals, then met at Havana. Large, heavily armed galleons carried the silver of the crown home.",
+   "why": "The fleet system protected the wealth Spain drew from America.",
+   "hint": "Visit Havana",
+   "src": "p-353",
+   "find": [
+    {
+     "area": "havana"
+    }
+   ]
+  },
+  {
+   "id": "c12-las-casas",
+   "name": "Las Casas",
+   "type": "person",
+   "text": "Bartolome de Las Casas, once a conqueror himself, became a Dominican priest and defended the Indians against Sepulveda at Valladolid.",
+   "why": "Spaniards openly debated whether conquest was just.",
+   "hint": "Visit Seville and Valladolid",
+   "src": "p-350",
+   "find": [
+    {
+     "area": "spain"
+    }
+   ]
+  },
+  {
+   "id": "c12-board-of-trade",
+   "name": "Board of Trade",
+   "type": "concept",
+   "text": "A Board of Trade in Seville controlled all commerce with America. It registered ships and passengers, kept charts and collected taxes.",
+   "why": "Spain tried to keep colonial trade in its own hands.",
+   "hint": "Visit Seville and Valladolid",
+   "src": "p-353",
+   "find": [
+    {
+     "area": "spain"
+    }
+   ]
+  },
+  {
+   "id": "c12-minas-gerais",
+   "name": "Minas Gerais",
+   "type": "place",
+   "year": "1695",
+   "text": "Gold strikes in the mountains of Brazil, in a region called Minas Gerais, set off a great rush from the coast.",
+   "why": "Gold gave the colony of Brazil a new boom.",
+   "hint": "Visit Brazil",
+   "src": "p-359",
+   "find": [
+    {
+     "area": "brazil"
+    }
+   ]
+  },
+  {
+   "id": "c12-sociedad-de-castas",
+   "name": "Sociedad de castas",
+   "type": "concept",
+   "text": "American society was ranked by racial origin, with Europeans at the top, enslaved Africans and Native Americans at the bottom and mixed groups between.",
+   "why": "Race and birthplace shaped what a person could become.",
+   "hint": "Beat the chapter boss",
+   "src": "p-361",
+   "find": [
+    {
+     "boss": true
+    }
+   ]
+  },
+  {
+   "id": "c12-tupac-amaru",
+   "name": "Tupac Amaru II",
+   "type": "person",
+   "year": "1781",
+   "text": "Claiming descent from the Incas, Tupac Amaru II led more than 70,000 Indians, mestizos and others in a revolt against bad government in Peru.",
+   "why": "It threw the viceroyalty into turmoil for almost three years.",
+   "hint": "Beat the chapter boss",
+   "src": "p-367",
+   "find": [
+    {
+     "boss": true
+    }
+   ]
+  }
+ ],
+ "secrets": []
+}

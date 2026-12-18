@@ -226,6 +226,28 @@ export const TRANSITIONS = {
     }
   },
 
+  // Between eras (Japan to Beijing): just moving air. A soft rush sweeps from
+  // one ear to the other and settles, with a light second layer on top.
+  eraWhoosh(ac, t) {
+    whoosh(ac, t, 1.0, [[0, 200], [0.4, 2200], [1.0, 260]], 0.5, 0.4, { q: 1.4, wet: 0.35, p0: -0.9, p1: 0.9 });
+    whoosh(ac, t + 0.05, 0.8, [[0, 600], [0.35, 4200], [0.8, 700]], 0.18, 0.32, { q: 2.5, wet: 0.3, p0: -0.6, p1: 0.7 });
+  },
+
+  // A rift being drawn shut: air rushing in, no whine.
+  riftpull(ac, t) {
+    whoosh(ac, t, 1.1, [[0, 2600], [0.9, 300], [1.1, 200]], 0.4, 0.5, { q: 1.2, swirl: [[10, 3], 300], wet: 0.5, p0: -0.5, p1: 0.5 });
+  },
+
+  // The rift closing for good: a soft thump, a breath out, then a warm bell chord.
+  seal(ac, t) {
+    note(ac, t, 0.6, 150, 55, 0.4, 0.01, 'sine', { wet: 0.4 });
+    whoosh(ac, t, 0.9, [[0, 3000], [0.9, 250]], 0.28, 0.03, { q: 1, wet: 0.7 });
+    for (const [f, p] of [[392, -0.4], [494, 0.4], [587, -0.2], [784, 0.2]]) {
+      note(ac, t + 0.15, 1.8, f, f, 0.05, 0.05, 'sine', { wet: 0.8, p0: p, p1: p });
+    }
+    sparkle(ac, t + 0.3, [1568, 2093, 2637], 0.12, 0.03);
+  },
+
   // Arriving: a breath drawing in that opens into a warm, shimmering chord.
   arrive(ac, t) {
     whoosh(ac, t, 0.55, [[0, 250], [0.55, 3200]], 0.3, 0.52, { q: 2, swirl: [[5, 18], 300], wet: 0.6 });
