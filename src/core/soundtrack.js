@@ -26,7 +26,12 @@ export const TRACKS = {
   ch18_story: [M + 'ch18/ch18-story.mp3', 'story'],
   ch18_colonies: [M + 'ch18/ch18-colonies.mp3', 'ocean'],
   ch18_boss: [M + 'ch18/ch18-boss.mp3', 'battle'],
-  ch19_story: [M + 'ch19/ch19-story.mp3', 'story']
+  ch19_story: [M + 'ch19/ch19-story.mp3', 'story'],
+  ch19_latin_america: [M + 'ch19/ch19-latin-america.mp3', 'ocean'],
+  ch19_boss: [M + 'ch19/ch19-boss.mp3', 'battle'],
+  ch20_story: [M + 'ch20/ch20-story.mp3', 'story'],
+  ch20_old_empires: [M + 'ch20/ch20-old-empires.mp3', 'ocean'],
+  ch20_boss: [M + 'ch20/ch20-boss.mp3', 'battle']
 };
 
 const each = (ids, track) => Object.fromEntries(ids.map(id => [id, track]));
@@ -59,9 +64,15 @@ const CHAPTERS = {
     areas: each(['batavia', 'plassey', 'calcutta', 'delhi', 'natal', 'honolulu'], 'ch18_colonies'),
     boss: 'ch18_boss'
   },
-  // Walking and boss tracks not downloaded yet.
   'ch19-consolidation-of-latin-america': {
-    story: 'ch19_story'
+    story: 'ch19_story',
+    areas: each(['hidalgo', 'andes', 'mexico', 'buenosaires', 'rio', 'panama'], 'ch19_latin_america'),
+    boss: 'ch19_boss'
+  },
+  'ch20-civilizations-in-crisis': {
+    story: 'ch20_story',
+    areas: each(['istanbul', 'istanbul08', 'cairo', 'sudan', 'canton', 'beijing'], 'ch20_old_empires'),
+    boss: 'ch20_boss'
   }
 };
 
