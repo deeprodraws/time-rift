@@ -159,6 +159,19 @@ function kit({ R, A, E }) {
 }
 
 // lit on the left, with a dark eave line. peak 0 is a flat-topped hip, 0.5 a gable.
+export function snowCap(scene, key, out, deep = 6) {   // a copy of a picture with snow lying on top of it
+  if (scene.textures.exists(out)) return;
+  const src = scene.textures.get(key).getSourceImage(), w = src.width, h = src.height, t = scene.textures.createCanvas(out, w, h), c = t.getContext();
+  c.drawImage(src, 0, 0);
+  const img = c.getImageData(0, 0, w, h), d = img.data, solid = (x, y) => y >= 0 && y < h && d[(y * w + x) * 4 + 3] > 230;
+  for (let x = 0; x < w; x++) {
+    let y = 0; while (y < h && !solid(x, y)) y++;
+    if (y > h * 0.7) continue;
+    const n = Math.round(deep * (0.65 + 0.5 * Math.sin(x * 0.45) * Math.sin(x * 0.17 + 1) + (hash(x, 1, 3) - 0.5) * 0.3));
+    for (let k = 1; k <= n && solid(x, y + k); k++) { const i = ((y + k) * w + x) * 4, col = k === n ? [150, 170, 206] : k > n - 2 ? [206, 220, 238] : [246, 250, 255]; d[i] = col[0]; d[i + 1] = col[1]; d[i + 2] = col[2]; }
+  }
+  c.putImageData(img, 0, 0); t.refresh();
+}
 export function tileRoof(p, col, x, y, w, h, peak = 0.3) {
   const { R } = p;
   for (let j = 0; j < h; j++) {

@@ -11,6 +11,8 @@
 //   hens, smoke [[x, y, tint]], fires [[x, y, radius]], lamps [[x, y, options]]
 //   spins, sways, under   things that turn, drift, or drift flat on the ground
 //   after(S)    last changes to what the chapter itself put down
+//   more        extra PROPS to paint, for pictures made from them
+//   flakes      how many snowflakes drift past
 //   behind(S)   others (animals to catch) that make a {fade: 1} thing see-through when they pass behind it
 //   swap        {'picture@col': 'other picture'}   replaces a building set by the chapter data
 // "hide" is a story flag (or !flag) that takes the thing away.
@@ -29,6 +31,7 @@ export function paintWorlds(scene, worlds) {
     const art = { ...PROPS, ...w.art }, folk = { ...PEOPLE_AT_WORK, ...w.folk }, want = new Set();
     Object.keys(w.art || {}).forEach(k => want.add(k));   // its own pictures, painted first, may stand in for older ones
     for (const s of [...(w.set || []), ...(w.busy || [])]) want.add(s[0]);
+    (w.more || []).forEach(k => want.add(k));
     for (const s of [...(w.walks || [])]) want.add(s.sprite);
     for (const s of [...(w.spins || []), ...(w.sways || [])]) want.add(s.key);
     for (const k of [...Object.values(w.tiles || {}).flat(), ...Object.values(w.swap || {}), ...(w.hens ? ['k_hen'] : [])]) want.add(k);
@@ -40,7 +43,7 @@ export function paintWorlds(scene, worlds) {
 }
 
 export function buildWorld(S, w) {
-  const st = { flips: [], smoke: [], hides: [], fades: [], behind: w.behind, swap: w.swap || {}, at: 0 }, tw = [], twoStep = k => S.textures.exists(k + '_w');
+  const st = { flips: [], smoke: [], hides: [], fades: [], flakes: [], behind: w.behind, swap: w.swap || {}, at: 0 }, tw = [], twoStep = k => S.textures.exists(k + '_w');
   S.shadows.addAt(S.add.image(0, 0, w.ground(S)).setOrigin(0), 0);
   const top = S.topLayer.list[0];
   if (top && top.texture.key === S.groundKey + '_top') top.setVisible(false);   // tall parts of the old map
@@ -75,6 +78,7 @@ export function buildWorld(S, w) {
   for (const [x, y, r] of w.fires || []) lamp(S, x, y, { r: r * 1.6, drop: 3, halo: r / 3 });
   for (const [x, y, o] of w.lamps || []) lamp(S, x, y, o);
   if (w.after) w.after(S);
+  if (w.flakes) for (let i = 0; i < w.flakes; i++) { const o = S.add.rectangle(0, 0, 1 + i % 2, 1 + i % 2, 0xffffff).setAlpha(0.6 + (i % 4) * 0.1); S.topLayer.add(o); st.flakes.push(o); }
   S.layer.once('destroy', () => tw.forEach(t => t.remove()));
   // an older save may stand where something is built now: step to the nearest open spot
   for (let r = 8; r < 160 && !S.free(S.px, S.py); r += 8) for (let a = 0; a < 16; a++) { const x = S.px + Math.cos(a * Math.PI / 8) * r, y = S.py + Math.sin(a * Math.PI / 8) * r; if (S.free(x, y)) { S.px = x; S.py = y; break; } }
@@ -91,6 +95,7 @@ export function tickWorld(S, st, time) {
     const to = hid({ x: S.px, y: S.py }) || (st.behind && (st.behind(S) || []).some(hid)) ? 0.45 : 1;
     i.alpha += (to - i.alpha) * 0.15;
   }
+  st.flakes.forEach((o, i) => { const v = 14 + (i % 5) * 4, x = i * 53.7 + Math.sin(time / 900 + i) * 7 + time * 0.004, y = i * 37.3 + time * v / 1000; o.setPosition(S.px - 170 + (((x - S.px) % 340) + 340) % 340, S.py - 100 + (((y - S.py) % 200) + 200) % 200); });   // falling snow, wrapped round the player
   for (const f of st.flips) f.img.setTexture(Math.floor(time / f.ms) % 2 ? f.key + '_w' : f.key);
   for (const s of st.smoke) { const t = (time / 3600 + s.ph) % 1; s.img.setPosition(s.x + t * 12, s.y - t * 30).setScale(0.07 + t * 0.15).setAlpha(0.6 * Math.sin(t * Math.PI)); }
 }

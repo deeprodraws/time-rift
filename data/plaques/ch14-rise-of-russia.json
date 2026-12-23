@@ -5,25 +5,35 @@
     {"at": [16, 17], "name": "Kremlin Wall", "text": ["The Kremlin in Moscow was the home of the tsars.", "From here Ivan III ended payments to the Mongols by 1480 and built a huge kingdom."]},
     {"at": [20, 9], "name": "Icon", "text": ["An icon is a holy painting, like Mary with the Christ Child.", "Russian painters used styles from Byzantine art. Under Western influence icons later grew more lifelike."]},
     {"at": [31, 24], "name": "Fur Trader's Stall", "text": ["Russia traded furs and other raw materials.", "English merchants sold manufactured goods in exchange for them in the time of Ivan IV."]},
-    {"at": [12, 27], "name": "A Boyar's House", "text": ["Boyars were the powerful aristocratic landlords.", "Ivan IV, the Terrible, attacked their power to strengthen the rule of the tsar."]}
+    {"at": [12, 27], "name": "A Boyar's House", "text": ["Boyars were the powerful aristocratic landlords.", "Ivan IV, the Terrible, attacked their power to strengthen the rule of the tsar."]},
+    {"at": [42, 23], "name": "Drying Furs", "text": ["Not all of Russia's trade went west. It also sold furs and other goods to parts of Central Asia outside its borders."]},
+    {"at": [27, 23], "name": "Market Stall", "text": ["Under the Mongols, trade shrank and little was made in Russia.", "The land came to depend mostly on farming and the work of peasants."]}
   ],
   "steppe": [
     {"at": [55, 10], "name": "Ural Mountains", "text": ["Early tsars pushed Russian lands south and east, into the Ural Mountains and beyond.", "The government encouraged Russians to move and settle there."]},
-    {"at": [36, 17], "name": "Settler's Wagon", "text": ["Ivan III and Ivan IV recruited peasants to move to newly seized lands. Others fled serfdom.", "These peasant adventurers were the Cossacks."]}
+    {"at": [36, 17], "name": "Settler's Wagon", "text": ["Ivan III and Ivan IV recruited peasants to move to newly seized lands. Others fled serfdom.", "These peasant adventurers were the Cossacks."]},
+    {"at": [31, 9], "name": "Cossack Watchtower", "text": ["Cossacks were peasants who had become free fighting men.", "They gave the tsars soldiers and settlers, and helped Russia expand as far as Siberia."]},
+    {"at": [20, 20], "name": "New Farm", "text": ["In newly taken lands, peasants sometimes farmed as free people for a while.", "Later serfdom was usually spread to these places too."]}
   ],
   "village": [
-    {"at": [34, 10], "name": "Landlord's Manor", "text": ["Landlords had great power over serfs, peasants tied to the land.", "An act of 1649 made serfdom hereditary, so children of serfs were born serfs."]}
+    {"at": [34, 10], "name": "Landlord's Manor", "text": ["Landlords had great power over serfs, peasants tied to the land.", "An act of 1649 made serfdom hereditary, so children of serfs were born serfs."]},
+    {"at": [34, 5], "name": "Village Pond", "text": ["Serfs still ran much of daily life through their own village governments.", "They leaned on their community more than country people in Western Europe did."]},
+    {"at": [20, 23], "name": "Stubble Field", "text": ["Farming here changed little. If serfs grew more, the landlord or the state usually took it.", "So they had little reason to try new methods."]}
   ],
   "petersburg": [
     {"at": [20, 7], "name": "Tower of St. Petersburg", "text": ["Peter the Great founded St. Petersburg in 1703 on the Baltic Sea.", "He made this new city his capital and called it Russia's window on the West."]},
     {"at": [31, 7], "name": "Mathematics School", "text": ["Peter ordered that sons of the nobility be taught mathematics and geometry.", "He wanted Western science and technical skill for Russia."]},
     {"at": [25, 13], "name": "Statue in the New Capital", "text": ["This statue stands in St. Petersburg, the city Peter the Great built as he turned Russia toward the West."]},
-    {"at": [10, 20], "name": "Shipyard", "text": ["Peter worked as a ship's carpenter in Holland to learn Western skills.", "With help from Western advisors, he created the first Russian navy."]}
+    {"at": [10, 20], "name": "Shipyard", "text": ["Peter worked as a ship's carpenter in Holland to learn Western skills.", "With help from Western advisors, he created the first Russian navy."]},
+    {"at": [43, 16], "name": "Building Site", "text": ["New workshops in Russia ran on forced serf labor. Whole villages were sold to work in them.", "Peter encouraged this to speed up manufacturing."]},
+    {"at": [12, 21], "name": "Iron for the Fleet", "text": ["Peter built up mines and metalworks. Russia's own iron fed state workshops that made weapons and ships."]}
   ],
   "court": [
     {"at": [19, 9], "name": "Palace of Catherine", "text": ["Catherine the Great ruled from 1762 to 1796.", "She combined an interest in reform with a strong defense of the tsar's central power."]},
     {"at": [10, 13], "name": "Palace Garden Statue", "text": ["Catherine encouraged the arts, literature and education for the upper class. Russia's elite copied many Western styles."]},
     {"at": [36, 13], "name": "Palace Garden Statue", "text": ["Catherine read Western philosophers and borrowed their ideas. Yet in her reign the landlords gained even more power over the peasants."]},
-    {"at": [39, 26], "name": "Iron Cage", "text": ["Pugachev, a Cossack who claimed to be the true tsar, led a great peasant revolt in 1773 and 1774.", "Catherine crushed it and had him killed."]}
+    {"at": [39, 26], "name": "Iron Cage", "text": ["Pugachev, a Cossack who claimed to be the true tsar, led a great peasant revolt in 1773 and 1774.", "Catherine crushed it and had him killed."]},
+    {"at": [6, 11], "name": "Garden Temple", "text": ["Catherine liked Western art and buildings. She urged leading nobles to tour the West and send their children to school there."]},
+    {"at": [39, 11], "name": "Glass House", "text": ["Catherine paid for a few model villages to impress friends from the West.", "Meanwhile she left the serfs to their landlords more completely than any ruler before her."]}
   ]
 }

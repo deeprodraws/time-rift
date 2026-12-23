@@ -116,4 +116,10 @@ export function castersOf(S, decor, set = []) {
   for (const [key, x, y, ...b] of set) if (typeof b[0] === 'number') add(key, x, y, /palm|bare|tree|willow/.test(key) ? 0.5 : 1);
   return out;
 }
+// Paint a picture onto the ground, its foot at x, foot. Good for trees nobody walks behind.
+export function stamp(t, S, key, x, foot, flip) {
+  const i = S.textures.get(key).getSourceImage();
+  if (flip) { t.c.save(); t.c.translate(Math.round(x), 0); t.c.scale(-1, 1); t.c.drawImage(i, Math.round(-i.width / 2), Math.round(foot - i.height)); t.c.restore(); }
+  else t.c.drawImage(i, Math.round(x - i.width / 2), Math.round(foot - i.height));
+}
 export { noise, hash, rgb, step };
