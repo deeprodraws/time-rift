@@ -22,6 +22,8 @@ import { txt, floatText } from '../core/ui.js';
 import { sfx } from '../core/sfx.js';
 import { roomEmotes } from './Emotes.js';
 import { Progress } from './Progress.js';
+import { RIDE_INFO } from '../core/travel/where.js';
+import { loadRide, rideReady, makeRide, placeRide, turnRide, rideShadow, dropRide } from '../core/travel/rides.js';
 import { dirOf, heroFrame, sheetFor, DIR_SOUTH } from '../core/heroanim.js';
 
 const SEND_EVERY_MS = 200;
@@ -80,6 +82,7 @@ export class WorldPeers {
       const p = this.peers[uid] || (this.peers[uid] = { view: null });
       if (p.look !== seat.name + seat.cls) { p.look = seat.name + seat.cls; this.hide(p); }   // redraw after a class change
       p.a = v.a; p.x = v.x; p.y = v.y; p.d = v.d || 0; p.m = !!v.m;
+      if (p.r !== (v.r || '')) { p.r = v.r || ''; this.hide(p); }   // got on or off a ride
     }
     for (const uid in this.peers) if (!seats[uid]) this.dropPeer(uid);
     // The host is the one who starts the fight for everyone.
@@ -138,6 +141,7 @@ export class WorldPeers {
     const v = p.view;
     if (v.img.scene) v.img.destroy();
     if (v.sh.scene) v.sh.destroy();
+    if (v.ride) dropRide(v.ride);
     v.tag.destroy();
     p.view = null;
   }
@@ -191,7 +195,16 @@ export class WorldPeers {
       v.walkT = walking ? v.walkT + dt : 0;
       if (walking && dist > 1.5) v.dir = dirOf(dx, dy);
       else v.dir = p.d;
-      if (v.sheet) {
+      if (p.r && !v.ride && view === s && Object.hasOwn(RIDE_INFO, p.r)) {   // their horse, bicycle...
+        const a = p.d * Math.PI / 4;
+        if (rideReady(s, p.r)) { v.ride = makeRide(s, s.layer, p.r, v.x, v.y); turnRide(v.ride, Math.cos(a), Math.sin(a)); } else loadRide(s, p.r);
+      }
+      if (v.ride) {
+        if (walking && dist > 1.5) turnRide(v.ride, dx, dy);
+        if (!v.sheet) v.img.setFlipX(v.ride.left);
+        placeRide(v.ride, Math.round(v.x), Math.round(v.y), walking, dt, v.img, v.sheet);
+        v.sh.setScale(rideShadow(v.ride), 1.2);
+      } else if (v.sheet) {
         v.img.setTexture(v.sheet, heroFrame(v.dir, v.walkT)).setPosition(Math.round(v.x), Math.round(v.y));
       } else {
         const step = walking && Math.floor(v.walkT / 150) % 2 === 1;
@@ -199,7 +212,7 @@ export class WorldPeers {
         v.img.setTexture(s.frame(v.key, step, v.dir >= 5 && v.dir <= 7)).setPosition(Math.round(v.x), Math.round(v.y) - (step ? 1 : 0));
       }
       v.sh.setPosition(Math.round(v.x), Math.round(v.y) - 1);
-      const at = this.onScreen(view, v.x, v.y - 30);
+      const at = this.onScreen(view, v.x, v.y - 30 - (v.ride ? v.ride.lift : 0));
       v.tag.setPosition(Math.round(at.x), Math.round(at.y));
     }
   }
@@ -209,7 +222,9 @@ export class WorldPeers {
   send(time, view, place) {
     if (this.room.migrating || view.px == null || time - this.lastSendAt < SEND_EVERY_MS) return;
     const msg = { a: place, x: Math.round(view.px), y: Math.round(view.py), d: view.dir8 ?? DIR_SOUTH, m: view.walkT > 0 ? 1 : 0 };
-    const key = msg.a + ',' + msg.x + ',' + msg.y + ',' + msg.d + ',' + msg.m;
+    const tv = view === this.scene && view.travelling;
+    if (tv && tv.riding) msg.r = tv.kind;
+    const key = msg.a + ',' + msg.x + ',' + msg.y + ',' + msg.d + ',' + msg.m + ',' + (msg.r || '');
     if (key === this.lastSent) return;
     this.lastSent = key;
     this.lastSendAt = time;

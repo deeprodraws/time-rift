@@ -72,6 +72,7 @@ export default class Ch3World extends WorldScene {
     this.relayCool = {};
     this.lastShot = 0;
     this.dir8 = DIR_SOUTH;
+    this.ownRides = true;      // your own horse, so no rides from core/travel
     super.create();
     this.keys3 = this.input.keyboard.addKeys('SHIFT,F,R,X');
     this.input.keyboard.on('keydown-F', () => this.shoot());
@@ -307,7 +308,8 @@ export default class Ch3World extends WorldScene {
     const npc = this.npcs.find(n => this.visible(n) && this.near(n, this.mounted ? 30 : 24));
     if (npc) { this.talk(npc); return; }
     const plaque = nearPlaque(this);
-    if (plaque) readPlaque(this, plaque);
+    if (plaque) { readPlaque(this, plaque); return; }
+    this.travelling.interact();
   }
 
   talk(npc) {
@@ -565,8 +567,12 @@ export default class Ch3World extends WorldScene {
       if (this.tired && this.stamina > 30) this.tired = false;
       this.stamina = Math.min(100, this.stamina);
     }
+    // Paving is quicker, and a dash (E) is a short burst.
+    const go = this.travelling.steer(dx, dy, 1, dt);
+    dx = go.dx; dy = go.dy;
+    speed = Math.min(speed * go.k, Math.max(speed, 7000 / dt));      // small enough that a burst never jumps a wall
     // On foot, ice keeps you sliding. On horseback it is firm ground.
-    const slick = ground === 'i' && !riding;
+    const slick = ground === 'i' && !riding && !this.travelling.dashing;
     const kk = slick ? 1 - Math.exp(-dt / 700) : 1;
     this.vx += (dx * speed - this.vx) * kk;
     this.vy += (dy * speed - this.vy) * kk;
@@ -583,6 +589,7 @@ export default class Ch3World extends WorldScene {
     }
     this.galloping = galloping && moving;
     this.place(moving, dt);
+    this.travelling.draw(moving, dt);
 
     if (this.invuln > 0) this.invuln -= dt;
     this.player.setAlpha(this.invuln > 0 && Math.floor(this.invuln / 100) % 2 ? 0.4 : 1);
@@ -736,6 +743,7 @@ export default class Ch3World extends WorldScene {
     this.sortLayer();
     const talkTo = this.npcs.find(n => this.visible(n) && this.near(n, this.mounted ? 30 : 24));
     this.hint.setText(talkTo ? `SPACE: talk to ${talkTo.def.name}` : 'Goal: ' + this.goalText);
+    this.travelling.update(time, talkTo);
     this.updateGoalArrow(time);
     updateDoors(this);
     updatePlaques(this, talkTo);
