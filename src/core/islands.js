@@ -15,6 +15,8 @@ import unit5 from './islands/unit5.js';
 import unit6 from './islands/unit6.js';
 import unit7 from './islands/unit7.js';
 import unit8 from './islands/unit8.js';
+import unit9 from './islands/unit9.js';
+import unit9b from './islands/unit9b.js';
 
 // ---------- units ----------
 
@@ -29,9 +31,6 @@ export const UNITS = [
   { n: 8, name: 'Cold War and\nDecolonization', color: '#8a6ad0' },
   { n: 9, name: 'Globalization', color: '#2faa90' }
 ];
-// Units with an island of their own, and the scene it is. The others list
-// their chapters when you step into their portal.
-export const UNIT_ISLANDS = { 1: 'Unit1', 2: 'Unit2', 3: 'Unit3', 4: 'Unit4', 5: 'Unit5', 6: 'Unit6', 7: 'Unit7', 8: 'Unit8' };
 
 export const chapNo = m => { const k = /Chapter (\d+)/.exec(m.title || ''); return k ? +k[1] : (m.number || 99); };
 // Three chapters to a unit, in book order. "unit" in index.json overrides it.
@@ -40,20 +39,20 @@ export const unitOf = m => m.unit || Math.ceil(chapNo(m) / 3);
 // ---------- Rift Island, the hub ----------
 
 // The ten gates, clockwise round the circle from the south, three chapters each.
-// `at` is the gate's place in assets/rift/rift.json. A gate leads to its unit's
-// island. Unit 9 has none, so its two gates list their own chapters. `out` is
+// `at` is the gate's place in assets/rift/rift.json. A gate leads to the island
+// scene `to`. Unit 9 has two gates, with an island for each. `out` is
 // where you come out, for the two gates with another gate right in front.
 export const GATES = [
-  { id: 'unit1', unit: 1, at: 7, from: 1, to: 3, name: 'Foundations', color: '#c98a4a' },
-  { id: 'unit2', unit: 2, at: 8, from: 4, to: 6, name: 'Middle Ages', color: '#2fa6a0' },
-  { id: 'unit3', unit: 3, at: 9, from: 7, to: 9, name: 'World in 1450', color: '#d8a020' },
-  { id: 'unit4', unit: 4, at: 0, from: 10, to: 12, name: 'Age of Sail', color: '#5a80e0', out: { x: 314, y: 232 } },
-  { id: 'unit5', unit: 5, at: 1, from: 13, to: 15, name: 'Gunpowder Age', color: '#c8465a' },
-  { id: 'unit6', unit: 6, at: 2, from: 16, to: 18, name: 'Industrial Age', color: '#d9722e' },
-  { id: 'unit7', unit: 7, at: 3, from: 19, to: 21, name: 'Empires Fall', color: '#7a9a3a' },
-  { id: 'unit8', unit: 8, at: 4, from: 22, to: 24, name: 'World Wars', color: '#8a6ad0', out: { x: 522, y: 232 } },
-  { id: 'unit9', unit: 9, at: 5, from: 25, to: 27, name: 'Cold War Age', color: '#2faa90' },
-  { id: 'unit9b', unit: 9, at: 6, from: 28, to: 30, name: 'Modern World', color: '#d05a9a' }
+  { id: 'unit1', unit: 1, at: 7, from: 1, to: 3, name: 'Foundations', to: 'Unit1', color: '#c98a4a' },
+  { id: 'unit2', unit: 2, at: 8, from: 4, to: 6, name: 'Middle Ages', to: 'Unit2', color: '#2fa6a0' },
+  { id: 'unit3', unit: 3, at: 9, from: 7, to: 9, name: 'World in 1450', to: 'Unit3', color: '#d8a020' },
+  { id: 'unit4', unit: 4, at: 0, from: 10, to: 12, name: 'Age of Sail', to: 'Unit4', color: '#5a80e0', out: { x: 314, y: 232 } },
+  { id: 'unit5', unit: 5, at: 1, from: 13, to: 15, name: 'Gunpowder Age', to: 'Unit5', color: '#c8465a' },
+  { id: 'unit6', unit: 6, at: 2, from: 16, to: 18, name: 'Industrial Age', to: 'Unit6', color: '#d9722e' },
+  { id: 'unit7', unit: 7, at: 3, from: 19, to: 21, name: 'Empires Fall', to: 'Unit7', color: '#7a9a3a' },
+  { id: 'unit8', unit: 8, at: 4, from: 22, to: 24, name: 'World Wars', to: 'Unit8', color: '#8a6ad0', out: { x: 522, y: 232 } },
+  { id: 'unit9', unit: 9, at: 5, from: 25, to: 27, name: 'Cold War Age', to: 'Unit9', color: '#2faa90' },
+  { id: 'unit9b', unit: 9, at: 6, from: 28, to: 30, name: 'Modern World', to: 'Unit9b', color: '#d05a9a' }
 ];
 
 // Rift Island: the circle of gates in the middle, the clock tower north, the
@@ -122,4 +121,4 @@ const HUB_PEOPLE = [
   ] }
 ];
 
-export const ISLANDS = { Hub: hub, Unit1: unit1, Unit2: unit2, Unit3: unit3, Unit4: unit4, Unit5: unit5, Unit6: unit6, Unit7: unit7, Unit8: unit8 };
+export const ISLANDS = { Hub: hub, Unit1: unit1, Unit2: unit2, Unit3: unit3, Unit4: unit4, Unit5: unit5, Unit6: unit6, Unit7: unit7, Unit8: unit8, Unit9: unit9, Unit9b: unit9b };
