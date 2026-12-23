@@ -1,10 +1,10 @@
 // The camel: a saddled dromedary, one hump, for Mali, Cairo and the Sudan.
 // It paces like a real one: both legs on one side swing forward together, so the
 // body rides highest as the free pair passes (frames 2 and 4) and the head nods.
-import { brush, finish, ramp, mix, hex, riderLeg } from './brush.js';
+import { brush, finish, ramp, mix, hex, riderLeg, wear } from './brush.js';
 
 const COAT = ramp('#cf9c5c'), WOOL = ramp('#8e5c36'), PALE = ramp('#e2bd86'), PAD = ramp('#7a5442'),
-  LEATHER = ramp('#7c4a2a'), GOLD = ramp('#eab23c'), INK = hex('#170f1e'), GLINT = hex('#fdf8e8'),
+  LEATHER = ramp('#7c4a2a'), GOLD = ramp('#eab23c'), INK = hex('#170f1e'),
   RED = ramp('#b8303a'), BLUE = ramp('#2c4c86'), CREAM = ramp('#ecd6a4');
 const dim = (r, k) => r.map(c => mix(c, hex('#221430'), k));
 const FAR = dim(COAT, 0.34), FARPAD = dim(PAD, 0.3), LINE = mix(COAT[0], INK, 0.7);
@@ -113,19 +113,24 @@ function sideView(f) {
 // ---------------------------------------------------------------- front and back
 // Both are 44 wide with the middle between columns 21 and 22.
 
-// How high each foot is lifted: [the camel's right, its left]. Its right is on our left from the front.
-const LIFTS = [[0, 0], [0, 1], [0, 4], [1, 0], [4, 0]];
+// How high each foot is on the picture: [the camel's right, its left], from the
+// front and from behind. A foot stretched away from us sits a little higher up.
+const LIFTS = {
+  down: [[0, 0], [0, 3], [0, 6], [3, 0], [6, 0]],
+  up: [[0, 0], [3, 0], [0, 6], [0, 3], [6, 0]]
+};
 
 // A long leg head on: thigh, knobbly knee, thin cannon, broad two-toed foot.
 // x is the left of the cannon's two columns, s the side of the camel it is on.
-function post(b, x, s, top, lift) {
-  const foot = 54 - lift, knee = Math.round((top + foot) / 2), out = lift > 1 ? s : 0, r = COAT, hi = s < 0 ? 3 : 2;
+function post(b, x, s, top, lift, behind = false) {
+  const foot = 54 - lift, knee = Math.round((top + foot) / 2), out = lift > 3 ? s : 0, r = COAT, hi = s < 0 ? 3 : 2;
   b.limb(r, x + 0.5 - s * 0.3, top, 1.6, x + 0.5 + out, knee, 0.7, s < 0 ? 0.1 : -0.05);
   b.dot(r[hi], x + out - (s < 0 ? 1 : 0), knee, 2, 3); b.dot(r[hi - 1], x + 1 + out, knee, s < 0 ? 1 : 2, 3);
   b.dot(r[1], x + out, knee + 2, 2, 1);
   b.dot(r[hi], x, knee + 3, 1, foot - knee - 4); b.dot(r[hi - 1], x + 1, knee + 3, 1, foot - knee - 4);
   b.dot(r[hi], x - 1, foot - 1, 4, 1); b.dot(r[1], x + (s < 0 ? 0 : 1), foot - 1);
   b.dot(PAD[3], x - 1, foot, 2, 1); b.dot(PAD[2], x + 1, foot, 2, 1); b.dot(PAD[2], s < 0 ? x - 2 : x + 3, foot);
+  if (behind && lift > 3) b.dot(PAD[1], x - 1, foot - 1, 4, 1);      // the sole shows as the heel comes up
 }
 function riderLegs(b, hip) {
   for (const s of [-1, 1]) {
@@ -143,75 +148,65 @@ function dome(b, oy, bottom, sw) {
   for (const x of [9, 12, 15, 28, 31, 34]) tassel(b, x, bottom + 1 + oy, sw, x % 2 ? RED : BLUE);
 }
 
-// The head from the front, turned a little: small ears out sideways, a woolly
-// crown, eyes at the very sides under heavy lids, a narrow nose, a cleft lip.
+// The head dead on: small ears out sideways, a woolly crown, eyes at the very
+// sides under heavy lids, a narrow nose, nostrils and a cleft lip.
 const FACE = [
-  'oo..ottto.oo',
-  'ohootTTTtoso',
-  '.oshlttTsso.',
-  '..olhbbbso..',
-  '.oHHhbbbHHo.',
-  '.oDDDbbDDDo.',
-  '.oeGebbeGeo.',
-  '..oolbbsoo..',
-  '...olbbso...',
-  '..oqqzzzpo..',
-  '..oqnzznpo..',
-  '..oqzkkzpo..',
-  '..oqkzzkpo..',
-  '..okqzzpko..',
-  '...oqzzpo...',
-  '....oooo....'
+  '.....otto.....',
+  'ooo.otTTto.ooo',
+  'oHHoohttsooHho',
+  '.ohHhhttssHho.',
+  '..oohhbbbsoo..',
+  '..ohhhbbbsso..',
+  '.ohHHHbbHHHso.',
+  '.oheeebbeeeso.',
+  '..oeehbbseeo..',
+  '...ohhbbsso...',
+  '...ohhbbsso...',
+  '...ohqzzpso...',
+  '..ohqnzznpso..',
+  '..ohqqkkzpso..',
+  '..oqqkzzkppo..',
+  '...oqkzzkpo...',
+  '....oqzzpo....',
+  '.....oooo.....'
 ];
 
 function downView(f) {
-  const b = brush(44, 57), oy = -RISE[f], ny = oy + NOD[f], sw = SWAY[f], [ll, lr] = LIFTS[f];
+  const b = brush(44, 57), oy = -RISE[f], ny = oy + NOD[f], sw = SWAY[f], [ll, lr] = LIFTS.down[f];
   b.oval(FAR, 21.5, 34 + oy, 10, 7, 0.06);
   dome(b, oy, 36, sw);
   post(b, 17, -1, 39 + oy, ll); post(b, 25, 1, 39 + oy, lr);
   b.rim(0.5);
-  b.oval(COAT, 21.5, 38 + oy, 6.4, 5.4, 0.04);           // chest
-  for (const [x, y] of [[19, 40], [20, 41], [22, 41], [24, 40]]) b.dot(WOOL[2], x, y + oy, 1, 2);
+  b.oval(COAT, 21.5, 39 + oy, 6.4, 4.8, -0.05);          // chest
   b.front(true);
   riderLegs(b, 24 + oy);
-  // The neck dips out of the chest and rises beside the rider, so the camel's
-  // head never hides him and its long S shows even from the front.
+  // the neck comes straight at us: low out of the chest, then up behind the chin
   b.rim(0.6);
-  b.limb(COAT, 22.5, 38 + oy, 3.8, 30, 36 + oy, 3, 0.04, false);
-  b.limb(COAT, 30, 36 + oy, 3, 35, 29 + ny, 2.3, 0.04, false);
-  b.limb(COAT, 35, 29 + ny, 2.3, 35 + sw * 0.5, 19 + ny, 1.9, 0.06, false);
-  for (const [x, y] of [[27, 39], [29, 39], [31, 38], [33, 36]]) b.dot(WOOL[2], x, y + oy, 1, 2);
-  b.dot(BLUE[2], 33, 26 + ny, 5, 1); b.dot(GOLD[3], 35, 26 + ny); tassel(b, 35, 27 + ny, sw);
+  b.limb(COAT, 21.5, 40 + oy, 3.2, 21.5, 30 + ny, 2.3, 0.12);
+  b.dot(BLUE[2], 19, 38 + ny, 6, 1); b.dot(GOLD[3], 21, 38 + ny, 2, 1); b.dot(RED[2], 21 + sw, 39 + ny, 2, 2);
   b.rim(0.7);
   b.stamp(FACE, {
-    o: LINE, s: COAT[1], b: COAT[2], l: COAT[3], h: COAT[4], H: COAT[4], t: WOOL[2], T: WOOL[1], D: WOOL[2],
-    e: INK, G: GLINT, q: PALE[4], z: PALE[3], p: PALE[1], n: INK, k: WOOL[2]
-  }, 30 + sw, 10 + ny);
+    o: LINE, s: COAT[1], b: COAT[2], l: COAT[3], h: COAT[4], H: PALE[4], t: WOOL[3], T: WOOL[2],
+    e: INK, q: PALE[4], z: PALE[3], p: PALE[1], n: INK, k: WOOL[2]
+  }, 15 + sw, 19 + ny);
   b.rim();
-  b.dot(RED[2], 34 + sw, 18 + ny, 4, 1);                 // halter
+  b.dot(RED[2], 20 + sw, 29 + ny, 4, 1);                 // halter
   return b;
 }
 
 function upView(f) {
-  const b = brush(44, 57), oy = -RISE[f], ny = oy + NOD[f], sw = SWAY[f], [lr, ll] = LIFTS[f];
-  // neck and head going away, turned a little to the left of the rider
-  b.limb(COAT, 18, 28 + oy, 3, 10, 24 + ny, 2.2, -0.05);
-  b.limb(COAT, 10, 24 + ny, 2.2, 8, 15 + ny, 1.7, 0, false);
-  b.oval(COAT, 7.5, 13 + ny, 2.6, 2.5, 0.08);
-  b.limb(COAT, 6, 13.5 + ny, 1.8, 3, 14.5 + ny, 1.3, 0.1, false);
-  b.dot(PALE[3], 2, 14 + ny, 1, 2); b.dot(WOOL[0], 2, 16 + ny, 2, 1);
-  b.limb(WOOL, 7, 10.5 + ny, 1, 9, 11.5 + ny, 0.8, 0.1);
-  b.dot(COAT[3], 10, 12 + ny); b.dot(COAT[1], 10, 13 + ny);
-  b.dot(INK, 5, 13 + ny, 2, 1); b.dot(COAT[4], 5, 12 + ny, 2, 1); b.dot(RED[2], 4, 14 + ny, 1, 2);
-  b.dot(BLUE[2], 7, 18 + ny, 4, 1);
+  const b = brush(44, 57), oy = -RISE[f], ny = oy + NOD[f], sw = SWAY[f], [lr, ll] = LIFTS.up[f];
+  // neck and head straight ahead of the rider, so he hides nearly all of them
+  b.limb(COAT, 21.5, 28 + oy, 3.4, 21.5, 15 + ny, 2.2, -0.05);
+  b.oval(COAT, 21.5 + sw, 12 + ny, 3, 3, 0.05);
   b.oval(COAT, 21.5, 34 + oy, 10, 7, 0.02);
   b.front(true);
   dome(b, oy, 34, sw);
   riderLegs(b, 24 + oy);
-  post(b, 17, -1, 40 + oy, ll); post(b, 25, 1, 40 + oy, lr);
-  // two lean haunches, the nearest thing to us
+  post(b, 17, -1, 40 + oy, ll, true); post(b, 25, 1, 40 + oy, lr, true);
+  // two lean haunches, the nearest thing to us; the hip over a lifted leg drops
   b.rim(0.5);
-  b.oval(COAT, 18.4, 38 + oy, 4.2, 4.8, 0.2); b.oval(COAT, 24.6, 38 + oy, 4.2, 4.8, 0.04);
+  b.oval(COAT, 18.4, 38 + oy + (ll > 3 ? 1 : 0), 4.2, 4.8, 0.2); b.oval(COAT, 24.6, 38 + oy + (lr > 3 ? 1 : 0), 4.2, 4.8, 0.04);
   b.rim(0.8);
   b.limb(COAT, 21.5, 36 + oy, 0.7, 21.5 + sw, 43 + oy, 0.4, 0.1);
   b.limb(WOOL, 21.5 + sw, 43 + oy, 1.4, 21.5 + sw * 2, 47 + oy, 0.7, 0);
@@ -227,5 +222,6 @@ export default {
   seat: { side: -6, down: 0, up: 0 },
   bob: f => RISE[f],
   shadow: { side: 2.9, down: 1.7, up: 1.7 },
-  draw: (face, f) => finish(face === 'down' ? downView(f) : face === 'up' ? upView(f) : sideView(f))
+  dressed: true,           // the rider's own legs, so one set of pictures per hero class
+  draw: (face, f, cls) => { wear(cls); return finish(face === 'down' ? downView(f) : face === 'up' ? upView(f) : sideView(f)); }
 };
