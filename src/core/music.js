@@ -6,6 +6,8 @@
 
 import { TRACKS as PLACE_TRACKS, trackFor } from './soundtrack.js';
 import { LOOP_ENDS } from './loopends.js';
+import { LOOP_POINTS } from './looppoints.js';
+import { LoopTape } from './looptape.js';
 
 const TRACKS = {
   // Title + cutscenes: slow plucked arpeggios in the Japanese "in" scale (D Eb G A Bb).
@@ -306,7 +308,8 @@ const FILES = { story: ADVENTURE, caravan: ADVENTURE, world: ADVENTURE, bazaar: 
 const FILE_VOLUME = 0.13;
 let tape = null, tapeName = null, looper = null;
 
-// How a recording comes round again (see loopends.js). A quiet ending fades out
+// Walking and boss recordings loop inside the song (see looptape.js). The rest
+// come round by how they end (see loopends.js). A quiet ending fades out
 // and starts over. A loud one finishes, rests, then starts over. A file with no
 // entry rests too.
 const FADE_OUT = 3, REST_MS = 2500;
@@ -357,9 +360,10 @@ function playTape(name) {
   if (tape && tapeName === file) { tape.playbackRate = 1; resume(tape); return true; }
   stopTape();
   try {
-    const a = new Audio(file);
+    const points = LOOP_POINTS[file];
+    const a = points ? new LoopTape(file, points, () => ctx) : new Audio(file);
     a.preload = 'auto'; a.volume = 0;
-    a._ends = LOOP_ENDS[file] || {};
+    if (!points) a._ends = LOOP_ENDS[file] || {};
     if (!looper) looper = setInterval(loopTick, 100);
     a.addEventListener('error', () => {
       Object.keys(FILES).forEach(k => { if (FILES[k] === file) delete FILES[k]; });
