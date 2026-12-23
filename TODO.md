@@ -63,6 +63,9 @@ Branch in brackets. Tick only when fixed and seen in a picture.
 - [ ] Full walk-through of the merged game
 
 ## New requests
+- [ ] Listen through all boss and exploration music on loop, to catch obvious seams and hear whether any track gets annoying (D, 2026-12-23). Needs a person: the loop tests so far were muted. Loop points are in `src/core/loopends.js`, on branch `music-2`
+- [ ] Movement speed: make walking faster in every chapter, and maybe add a dash (D, 2026-12-23). Normal speed is `SPEED = 78` in `src/scenes/WorldScene.js`. Chapter 3 has its own foot and horse speeds. Check co-op, carrying, chases and timed quests after the change
+- [ ] Teleport between the eras of a chapter, in every chapter, so nobody has to walk back to an exit (D, 2026-12-23). Still to decide with D: only eras already visited, or all of them, and how to open it (map, journal or a key)
 - [x] Echoes look like ghosts (src/core/ghost.js, any character named "Echo ..."): the four in chapter 11. Owner to look
 - [ ] Dialogue portraits: large version of the speaker above the text box, with emotions that match the line. DONE for every chapter (1 to 22 and feudal Japan, 2026-12-15, src/portraits/cast, faces-check ALL CLEAR). Owner has seen sample sheets of ch3 and ch11 only. Still to check: faces in the running game, indoor conversations (commit f8d7de5 not seen working), shared faces (two Clerks in ch2, Old Soldier in ch20, Serf Woman ch14, Palace Dancer ch15)
 - [x] Buildings no longer hide the hero: a faint copy shows through them, and doorways draw the hero on top. Owner to look
