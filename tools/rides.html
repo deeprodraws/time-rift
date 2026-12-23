@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#6d8a52"><canvas id="c"></canvas><script type="module">
+// Preview of one ride with a real hero on it: ?kind=camel&zoom=3 (rows: side, side flipped, down, up; columns: frames).
+const q = new URLSearchParams(location.search), kind = q.get('kind') || 'horse', Z = +(q.get('zoom') || 3), cls = q.get('cls') || 'knight';
+const CW = 76, CH = 72, R = (await import(`../src/core/rides/${kind}.js`)).default;
+const hero = new Image(); hero.src = `../assets/people/hero_${cls}_8.png`; await hero.decode().catch(() => {});
+const fw = hero.width / 5, fh = hero.height / 8, c = document.getElementById('c');
+c.width = CW * R.frames * Z; c.height = CH * 4 * Z; const g = c.getContext('2d'); g.imageSmoothingEnabled = false; g.scale(Z, Z);
+const pic = (d, buf) => { const k = document.createElement('canvas'); k.width = d.w; k.height = d.h; k.getContext('2d').putImageData(new ImageData(buf, d.w, d.h), 0, 0); return k; };
+[['side', 0, 0], ['side', 1, 4], ['down', 0, 2], ['up', 0, 6]].forEach(([face, flip, dir], row) => {
+  for (let f = 0; f < R.frames; f++) {
+    const d = R.draw(face, f), px = CW * f + CW / 2, py = CH * row + CH - 8, y = py + 1 - d.h;
+    const put = im => { g.save(); g.translate(px, 0); if (flip) g.scale(-1, 1); g.drawImage(im, -Math.floor(d.w / 2), y); g.restore(); };
+    g.fillStyle = 'rgba(20,10,40,.3)'; g.beginPath(); g.ellipse(px, py - 1, 6 * R.shadow[face], 3, 0, 0, 7); g.fill();
+    put(pic(d, d.base));
+    const seat = R.seat[face] * (flip ? -1 : 1);
+    g.drawImage(hero, 0, dir * fh, fw, fh - 6, Math.round(px - fw / 2 + seat), py - fh - R.lift[face] - R.bob(f), fw, fh - 6);
+    put(pic(d, d.top));
+  }
+});
+document.title = 'ready';
+</script>

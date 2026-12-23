@@ -14,10 +14,10 @@ export const HORSE_FRAMES = 5;      // 0 stands, 1 to 4 are one gallop stride
 export const HORSE_LIFT = { side: 12, down: 16, up: 15 };
 export const RIDER_LEGS = 6;        // rows cut off the bottom of a rider's picture: the legs here replace them
 
-const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
-const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
+export const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+export const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
 // Five tones from one colour: shadows lean to violet, lights lean to warm cream.
-const ramp = h => {
+export const ramp = h => {
   const c = hex(h), dusk = [34, 16, 52], sun = [255, 232, 188];
   return [mix(c, dusk, 0.56), mix(c, dusk, 0.3), c, mix(c, sun, 0.22), mix(c, sun, 0.46)];
 };
@@ -32,7 +32,7 @@ export const HORSE_COATS = Object.keys(COATS);
 
 // ---------------------------------------------------------------- the brush
 
-function brush(w, h) {
+export function brush(w, h) {
   const px = new Array(w * h).fill(null);
   let part = 0, top = false, edge = 0.3;
 
@@ -112,7 +112,7 @@ function brush(w, h) {
 }
 
 // The outline takes a deep shade of whatever it wraps.
-function finish(b) {
+export function finish(b) {
   const { px, w, h } = b, base = new Uint8ClampedArray(w * h * 4), top = new Uint8ClampedArray(w * h * 4);
   const at = (x, y) => (x < 0 || y < 0 || x >= w || y >= h ? null : px[y * w + x]);
   const put = (buf, i, c) => { buf.set([c[0], c[1], c[2], 255], i * 4); };
@@ -137,7 +137,7 @@ const CLOTH = ramp('#c02c34'), GOLD = ramp('#eab23c'), LEATHER = ramp('#7c4a2a')
   PANTS = ramp('#3e5a86'), HOOF = ramp('#4a3a3e'), INK = hex('#170f1e'), GLINT = hex('#fdf8e8');
 
 // The rider's leg: thigh, shin, felt boot with a turned-up toe, and a stirrup.
-function riderLeg(b, hip, knee, foot, toe, k = 1) {
+export function riderLeg(b, hip, knee, foot, toe, k = 1) {
   b.rim(0.7);
   b.limb(PANTS, hip[0], hip[1], 2.2 * k, knee[0], knee[1], 1.7 * k);
   b.limb(BOOT, knee[0], knee[1], 1.7 * k, foot[0], foot[1], 1.3 * k, 0.05);
@@ -149,7 +149,7 @@ function riderLeg(b, hip, knee, foot, toe, k = 1) {
 }
 
 // A horse's leg in three joints, ending in a hoof.
-function leg(b, r, sock, top, knee, foot, thick, bias = 0) {
+export function leg(b, r, sock, top, knee, foot, thick, bias = 0) {
   b.limb(r, top[0], top[1], thick, knee[0], knee[1], 0.8, bias);
   b.limb(sock, knee[0], knee[1], 0.7, foot[0], foot[1] - 1, 0.6, bias, false);
   const x = Math.round(foot[0]), y = Math.round(foot[1]);
