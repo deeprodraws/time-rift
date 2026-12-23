@@ -11,6 +11,7 @@ The one place every Claude reads before working. This board wins over HANDOFF.md
 6. Update your row when you finish or get stuck, and push.
 
 ## D's standing rules
+- In-game art is Opus 5.6's job (D, 2026-12-23): worlds, sprites, portraits, cutscenes, minigame and boss art. Chats on other models leave the art to an Opus 5.6 chat.
 - Chapter content only from D's Stearns textbook PDFs, in our own words.
 - Never merge to `main`. Ask D before touching the live site (time-rift-f093b.web.app).
 - Send D progress pictures (or a short video or watch page) after each visible step, before building the next piece.
@@ -34,7 +35,7 @@ There is no Code-2. Older rows that say Code-2 mean Code-3.
 ## Builders: at most 2 at once
 Only 2 chats may be writing code at the same time. The others read, test, merge or wait. Merging and testing do not count as building.
 - **Dec 17:** D asked for four cloud chats at once to fix the ch16 and 17 play-test list in `TODO.md`. This overrides the two builder limit for these four: `fix-sound`, `fix-ch16-art`, `fix-ch17`, `fix-engine`.
-- **Building now:** D's face-match chat. Duet, D's Codex chat and D's island chat stopped (Dec 17). Its work is merged.
+- **Building now:** early chapter enhancer (branch `early-worlds`, ch1 to 15 worlds and lights, Dec 23). D's face-match chat has finished. Duet, D's Codex chat and D's island chat stopped (Dec 17). Its work is merged.
 - **Not building:** Code-1 (merges and play-tests). Code-1 stopped 2026-12-16, see Handoffs.
 To start building, a third chat waits until one of these two writes "stopped" here and pushes. Change this list when you start or stop.
 
