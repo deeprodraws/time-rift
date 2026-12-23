@@ -133,8 +133,31 @@ export function finish(b) {
 
 // ---------------------------------------------------------------- shared bits
 
-const CLOTH = ramp('#c02c34'), GOLD = ramp('#eab23c'), LEATHER = ramp('#7c4a2a'), BOOT = ramp('#3c3044'),
-  PANTS = ramp('#3e5a86'), HOOF = ramp('#4a3a3e'), INK = hex('#170f1e'), GLINT = hex('#fdf8e8');
+const CLOTH = ramp('#c02c34'), GOLD = ramp('#eab23c'), LEATHER = ramp('#7c4a2a'), HOOF = ramp('#4a3a3e'), INK = hex('#170f1e'), GLINT = hex('#fdf8e8');
+
+// What the rider wears below the waist. PANTS, BOOT and HEM are filled in by wear(), so
+// every ride's leg code simply uses them. A robe hangs over the knee and ends in a hem.
+export const PANTS = ramp('#3e5a86'), BOOT = ramp('#3c3044'), HEM = ramp('#e8a030');
+const OUTFITS = {
+  rider: { legs: '#3e5a86', boot: '#3c3044' },               // chapter 3's own riders
+  knight: { legs: '#8d97ae', boot: '#76809a' },              // plate armour
+  archer: { legs: '#57515e', boot: '#8a4a24' },
+  healer: { legs: '#dbe2f2', boot: '#8a4622', robe: true },
+  mage: { legs: '#6c3596', boot: '#5c3234', robe: true }
+};
+let robed = false;
+export function wear(cls) {
+  const o = OUTFITS[cls] || OUTFITS.rider;
+  PANTS.splice(0, 5, ...ramp(o.legs)); BOOT.splice(0, 5, ...ramp(o.boot));
+  robed = !!o.robe;
+}
+// The skirt of a robe from the knee down to a hem part way to the foot. Draw it after the leg.
+export function robe(b, knee, foot, r, legs = PANTS, bias = 0) {
+  if (!robed) return;
+  const at = t => [knee[0] + (foot[0] - knee[0]) * t, knee[1] + (foot[1] - knee[1]) * t], end = at(0.62), w = Math.max(1, Math.round(r));
+  b.limb(legs, knee[0], knee[1], r, end[0], end[1], r * 1.05, bias, false);
+  b.dot(HEM[legs === PANTS ? 3 : 1], Math.round(end[0]) - w, Math.round(end[1] + r * 0.6), w * 2 + 1, 1);
+}
 
 // The rider's leg: thigh, shin, felt boot with a turned-up toe, and a stirrup.
 export function riderLeg(b, hip, knee, foot, toe, k = 1) {
@@ -144,6 +167,7 @@ export function riderLeg(b, hip, knee, foot, toe, k = 1) {
   b.dot(GOLD[2], Math.round(knee[0] - k), knee[1] + 1, k < 1 ? 2 : 3, 1);
   b.limb(BOOT, foot[0], foot[1], 1.2 * k, foot[0] + toe, foot[1], k, 0.1, false);
   if (toe) b.dot(BOOT[3], foot[0] + toe + Math.sign(toe), foot[1] - 1);
+  robe(b, knee, foot, 2.2 * k);
   if (Math.abs(toe) > 1.6) b.dot(GOLD[1], foot[0], foot[1] + 1, 2, 1);   // head on, the foot hides the iron
   b.rim();
 }
@@ -383,13 +407,14 @@ function upView(f, k) {
 }
 
 // One picture: its size and two RGBA buffers, base and top.
-export function drawHorse(face, f, coat) {
+export function drawHorse(face, f, coat, cls) {
+  wear(cls);
   const view = face === 'down' ? downView : face === 'up' ? upView : sideView;
   return finish(view(f, COATS[coat] || COATS.bay));
 }
 
-export const horseKey = (coat, face = 'side', f = 0, top = false) =>
-  `pony_${coat}${face === 'side' ? '' : '_' + face}${f ? '_' + f : ''}${top ? '_top' : ''}`;
+export const horseKey = (coat, face = 'side', f = 0, top = false, cls = '') =>
+  `pony_${coat}${cls && '_' + cls}${face === 'side' ? '' : '_' + face}${f ? '_' + f : ''}${top ? '_top' : ''}`;
 
 // Which view to use for a movement (dx, dy). Screen y points down.
 export const horseFace = (dx, dy) => (Math.abs(dy) > Math.abs(dx) * 1.15 ? (dy > 0 ? 'down' : 'up') : 'side');

@@ -9,5 +9,6 @@ export default {
   seat: { side: -2, down: 0, up: 0 },   // rider's sideways shift, for a ride facing right
   bob: f => (f % 2 ? 1 : 0),            // extra pixels the rider rises on a frame
   shadow: { side: 2.2, down: 1.35, up: 1.35 },   // width of the shadow
-  draw: (face, f) => drawHorse(face, f, 'bay')   // -> { w, h, base, top } RGBA buffers
+  dressed: true,           // draws the rider's own legs, so there is one set of pictures per hero class
+  draw: (face, f, cls) => drawHorse(face, f, 'bay', cls)   // -> { w, h, base, top } RGBA buffers
 };

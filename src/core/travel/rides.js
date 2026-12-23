@@ -7,13 +7,13 @@ const kinds = {};   // kind -> its module, once loaded
 const broken = {};
 
 // Fetch a ride's art and paint its textures. Resolves false when it cannot be had.
-export function loadRide(S, kind) {
+export function loadRide(S, kind, cls) {
   const paint = R => {
-    if (S.textures.exists(key(kind, 'side', 0))) return true;
+    if (S.textures.exists(key(kind, cls, 'side', 0))) return true;
     for (const face of ['side', 'down', 'up']) for (let f = 0; f < R.frames; f++) {
-      const d = R.draw(face, f);
+      const d = R.draw(face, f, cls);
       for (const [buf, top] of [[d.base, false], [d.top, true]]) {
-        const t = S.textures.createCanvas(key(kind, face, f, top), d.w, d.h);
+        const t = S.textures.createCanvas(key(kind, cls, face, f, top), d.w, d.h);
         t.getContext().putImageData(new ImageData(buf, d.w, d.h), 0, 0);
         t.refresh();
       }
@@ -25,14 +25,14 @@ export function loadRide(S, kind) {
   return import(`../rides/${kind}.js`).then(m => paint(kinds[kind] = m.default))
     .catch(err => { broken[kind] = true; console.error('Ride:', kind, err); return false; });
 }
-export const rideReady = (S, kind) => !!kinds[kind] && S.textures.exists(key(kind, 'side', 0));
+export const rideReady = (S, kind, cls) => !!kinds[kind] && S.textures.exists(key(kind, cls, 'side', 0));
 
-const key = (kind, face, f, top) => `ride_${kind}_${face}_${f}${top ? '_top' : ''}`;
+const key = (kind, cls, face, f, top) => `ride_${kind}${kinds[kind] && kinds[kind].dressed ? '_' + cls : ''}_${face}_${f}${top ? '_top' : ''}`;
 
-export function makeRide(S, layer, kind, x, y) {
-  const r = { kind, face: 'side', left: false, t: 0, lift: 0 };
-  r.base = S.add.image(x, y, key(kind, 'side', 0)).setOrigin(0.5, 1);
-  r.top = S.add.image(x, y, key(kind, 'side', 0, true)).setOrigin(0.5, 1);
+export function makeRide(S, layer, kind, cls, x, y) {
+  const r = { kind, cls, face: 'side', left: false, t: 0, lift: 0 };
+  r.base = S.add.image(x, y, key(kind, cls, 'side', 0)).setOrigin(0.5, 1);
+  r.top = S.add.image(x, y, key(kind, cls, 'side', 0, true)).setOrigin(0.5, 1);
   layer.add([r.base, r.top]);
   return r;
 }
@@ -47,8 +47,8 @@ export function placeRide(r, x, y, moving, dt, rider, sheet) {
   const R = kinds[r.kind], side = r.face === 'side', flip = side && r.left;
   r.t = moving ? r.t + dt : 0;
   const f = moving ? 1 + Math.floor(r.t / R.beat) % (R.frames - 1) : 0;
-  r.base.setTexture(key(r.kind, r.face, f)).setFlipX(flip).setPosition(x, y + 1);
-  r.top.setTexture(key(r.kind, r.face, f, true)).setFlipX(flip).setPosition(x, y + 1);
+  r.base.setTexture(key(r.kind, r.cls, r.face, f)).setFlipX(flip).setPosition(x, y + 1);
+  r.top.setTexture(key(r.kind, r.cls, r.face, f, true)).setFlipX(flip).setPosition(x, y + 1);
   r.base.zy = y - 0.4; r.top.zy = y + 0.4;
   r.lift = R.lift[r.face] + (moving ? R.bob(f) : 0);
   if (rider) {

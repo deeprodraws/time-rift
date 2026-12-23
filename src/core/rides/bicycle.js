@@ -4,16 +4,15 @@
 // Wheels, spokes and frame tubes are thin, so they are inked straight onto the
 // picture without the brush's outline: that is what keeps daylight in the wheels.
 // Solid parts (legs, saddle, lamp) use the brush and finish() like every ride.
-import { brush, finish, ramp, mix, hex } from './brush.js';
+import { brush, finish, ramp, mix, hex, PANTS, BOOT, wear, robe } from './brush.js';
 
 const SIZE = { side: [56, 40], down: [36, 44], up: [36, 44] };
 
 const TYRE = hex('#1d1822'), TYRE_LIT = hex('#423d4c'), RIM = hex('#6f7486'), SPOKE = hex('#b4bac6'), HUB = hex('#e4e6ea'),
   TUBE = ['#0f0c15', '#2c2937', '#686c84', '#a9b0c2'].map(hex), INK = hex('#120d1a'), GLOW = hex('#fff6cf');
-const PANTS = ramp('#3e5a86'), BOOT = ramp('#7a4a34'), LEATHER = ramp('#94552c'), BRASS = ramp('#dca43a'), STEEL = ramp('#8d93a4'),
+const LEATHER = ramp('#94552c'), BRASS = ramp('#dca43a'), STEEL = ramp('#8d93a4'),
   RED = ramp('#d2322e');
 const dark = r => r.map(c => mix(c, hex('#1c1230'), 0.42));
-const FAR_PANTS = dark(PANTS), FAR_BOOT = dark(BOOT);
 
 // A picture built up in order: finished brush work and bare ink, each either
 // behind the rider or (top) in front of him.
@@ -88,6 +87,7 @@ function sideLeg(s, hip, crank, turn, pants, boot, front) {
     b.limb(boot, ankle[0], ankle[1] + 0.6, 1, ankle[0] + 2.6, ankle[1] + 0.8, 0.8, 0.1, false);
     b.limb(pants, hip[0], hip[1], 2.1, knee[0], knee[1], 1.6);
     b.limb(pants, knee[0], knee[1], 1.6, knee[0] + (ankle[0] - knee[0]) * 0.45, knee[1] + (ankle[1] - knee[1]) * 0.45, 1.4, 0, false);
+    robe(b, knee, ankle, 1.9, pants);
   });
   s.line(TUBE[3], px - 1, py + 1, px + 1, py + 1, front);      // the pedal under the boot
 }
@@ -99,7 +99,7 @@ function sideView(f) {
 
   wheel(s, ...rear, 8, f);
   wheel(s, ...fore, 8, f);
-  sideLeg(s, [hip[0] + 1, hip[1]], crank, TURN[f] + 180, FAR_PANTS, FAR_BOOT, false);
+  sideLeg(s, [hip[0] + 1, hip[1]], crank, TURN[f] + 180, dark(PANTS), dark(BOOT), false);
 
   // mudguards
   for (let a = 185; a <= 300; a += 4) s.ink(TUBE[a > 225 && a < 255 ? 2 : 1], rear[0] + Math.cos(a * RAD) * 9, rear[1] + Math.sin(a * RAD) * 9);
@@ -156,6 +156,7 @@ function endLeg(s, side, up, hipY, g, behind) {
     b.limb(PANTS, X(side, 4), hipY, 1.7, X(side, out), knee, 1.7, side < 0 ? 0.08 : -0.06);
     b.limb(BOOT, X(side, out), knee + 1, 1.2, X(side, 5), foot - 1, 0.9, side < 0 ? 0.08 : -0.02);
     b.limb(PANTS, X(side, out), knee, 1.6, X(side, out - 0.5), knee + 2, 1.3, side < 0 ? 0.12 : 0, false);
+    robe(b, [X(side, out), knee], [X(side, 5), foot - 1], 1.9, PANTS, side < 0 ? 0.12 : 0);
     b.dot(BOOT[behind ? 1 : 3], X(side, 5) - 1, foot, 3, 1);
     b.dot(BOOT[behind ? 0 : 1], X(side, 5) - 1, foot + 1, 3, 1);
   });
@@ -229,5 +230,6 @@ export default {
   seat: { side: -5, down: 0, up: 0 },
   bob: () => 0,                               // a bicycle rolls smoothly
   shadow: { side: 2.9, down: 1.2, up: 1.2 },
-  draw: (face, f) => (face === 'down' ? downView : face === 'up' ? upView : sideView)(f)
+  dressed: true,
+  draw: (face, f, cls) => { wear(cls); return (face === 'down' ? downView : face === 'up' ? upView : sideView)(f); }
 };

@@ -52,9 +52,9 @@ export class Travel {
     this.kind = kind;
     if (!kind) return;
     const layer = S.layer;
-    loadRide(S, kind).then(ok => {
+    loadRide(S, kind, S.myCls).then(ok => {
       if (!ok || S.layer !== layer || !S.sys.isActive()) return;
-      if (had && this.found(kind) && !onTheClock(S)) { this.ride = makeRide(S, layer, kind, S.px, S.py); this.mount(true); return; }
+      if (had && this.found(kind) && !onTheClock(S)) { this.ride = makeRide(S, layer, kind, S.myCls, S.px, S.py); this.mount(true); return; }
       const near = openSpots(S, 26).filter(t => t.d >= 3 && this.anchors.list.every(a => Math.hypot(a.x - t.x, a.y - t.y) > 34));
       const at = near.sort((a, b) => a.d - b.d)[0];
       if (at) this.park(at.x, at.y);
@@ -66,7 +66,7 @@ export class Travel {
   learn(kind) { this.S.state.rides = { ...this.S.state.rides, [kind]: 1 }; }
 
   park(x, y) {
-    if (!this.ride) this.ride = makeRide(this.S, this.S.layer, this.kind, x, y);
+    if (!this.ride) this.ride = makeRide(this.S, this.S.layer, this.kind, S.myCls, x, y);
     if (this.ride.sh) this.ride.sh.destroy();
     this.ride.x = x; this.ride.y = y;
     this.ride.sh = this.S.shadow(x, y).setScale(1.6, 1.1);
@@ -79,13 +79,13 @@ export class Travel {
 
   toggle() {
     const S = this.S;
-    if (S.busy() || !this.kind || !rideReady(S, this.kind)) return;
+    if (S.busy() || !this.kind || !rideReady(S, this.kind, S.myCls)) return;
     if (this.riding) { this.dismount(); return; }
     if (this.nearRide()) { this.mount(); return; }
     if (!this.found(this.kind)) return;
     if (onTheClock(S)) { this.no(); return; }
     // it comes to you
-    if (!this.ride) this.ride = makeRide(S, S.layer, this.kind, S.px, S.py);
+    if (!this.ride) this.ride = makeRide(S, S.layer, this.kind, S.myCls, S.px, S.py);
     burst(S, S.sx(S.px), S.sy(S.py - 8), 0xd8c8a8, 8, 22);
     this.mount();
   }

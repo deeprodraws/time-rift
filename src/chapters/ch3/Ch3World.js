@@ -59,7 +59,7 @@ export default class Ch3World extends WorldScene {
   set tiles(v) {}
 
   create() {
-    makeCh3Sprites(this);
+    makeCh3Sprites(this, this.cfg.players.find(p => p.id === this.cfg.localPlayerId).cls);
     this.mounted = null;
     this.goalArrow = null; this.goalPick = null;
     this.stamina = 100;
@@ -199,7 +199,7 @@ export default class Ch3World extends WorldScene {
   }
 
   heroSheet() { return sheetFor(this, this.heroKey) || this.heroKey; }
-  ponyKey(f = 0, top = false) { return horseKey(COATS[this.coat], this.horseFace, f, top); }
+  ponyKey(f = 0, top = false) { return horseKey(COATS[this.coat], this.horseFace, f, top, this.myCls); }
 
   // An area can list more than one kind of foe: the first whose "if" holds is the one about.
   foeDef() { return [].concat(this.area.enemy || []).find(d => this.ok(d.if)) || null; }

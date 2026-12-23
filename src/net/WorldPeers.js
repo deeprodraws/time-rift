@@ -196,8 +196,8 @@ export class WorldPeers {
       if (walking && dist > 1.5) v.dir = dirOf(dx, dy);
       else v.dir = p.d;
       if (p.r && !v.ride && view === s && Object.hasOwn(RIDE_INFO, p.r)) {   // their horse, bicycle...
-        const a = p.d * Math.PI / 4;
-        if (rideReady(s, p.r)) { v.ride = makeRide(s, s.layer, p.r, v.x, v.y); turnRide(v.ride, Math.cos(a), Math.sin(a)); } else loadRide(s, p.r);
+        const a = p.d * Math.PI / 4, cls = this.clsOf(uid);
+        if (rideReady(s, p.r, cls)) { v.ride = makeRide(s, s.layer, p.r, cls, v.x, v.y); turnRide(v.ride, Math.cos(a), Math.sin(a)); } else loadRide(s, p.r, cls);
       }
       if (v.ride) {
         if (walking && dist > 1.5) turnRide(v.ride, dx, dy);

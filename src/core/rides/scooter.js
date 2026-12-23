@@ -3,14 +3,14 @@
 //
 // The exhaust puff and the wheel spokes are inked without an outline, so they
 // stay light; everything solid uses the brush and finish() like every ride.
-import { brush, finish, ramp, mix, hex } from './brush.js';
+import { brush, finish, ramp, mix, hex, PANTS, BOOT, wear, robe } from './brush.js';
 
 const SIZE = { side: [68, 40], down: [46, 44], up: [48, 44] };
 
 const TEAL = ramp('#2f9c98'), CREAM = ramp('#eadbb6'), SEAT = ramp('#8e4630'), STEEL = ramp('#9298a8'), RUBBER = ramp('#35303e'),
-  PANTS = ramp('#3e5a86'), BOOT = ramp('#7a4a34'), RED = ramp('#d2322e'), GLOW = hex('#fff6cf'), WHITE = hex('#ffffff'), INK = hex('#170f1e');
+  RED = ramp('#d2322e'), GLOW = hex('#fff6cf'), WHITE = hex('#ffffff'), INK = hex('#170f1e');
 const dark = r => r.map(c => mix(c, hex('#1c1230'), 0.42));
-const FAR_PANTS = dark(PANTS), FAR_BOOT = dark(BOOT), INNER = dark(TEAL);
+const INNER = dark(TEAL);
 
 // The engine shakes the body a pixel on every other frame. The wheels stay down.
 const SHAKE = [0, 0, 1, 0, 1];
@@ -59,6 +59,7 @@ function sideLeg(b, x, oy, g, pants, boot) {
   b.limb(boot, x + 8.5, g - 5.4 + oy, 1.2, x + 11.5, g - 5.2 + oy, 1, 0.1, false);
   b.limb(pants, x, g - 16 + oy, 2.4, x + 8, g - 14.5 + oy, 2);
   b.limb(pants, x + 8, g - 14.5 + oy, 1.9, x + 8.5, g - 9.5 + oy, 1.6, 0, false);
+  robe(b, [x + 8, g - 14 + oy], [x + 8.5, g - 6 + oy], 2.3, pants);
   b.rim();
 }
 
@@ -68,7 +69,7 @@ function sideView(f) {
   wheel(b, 46, g - 4.6, f);
   // far handlebar, and the rider's far leg
   b.limb(STEEL, 39, g - 23 + oy, 0.7, 37, g - 23 + oy, 0.7);
-  sideLeg(b, 24, oy, g, FAR_PANTS, FAR_BOOT);
+  sideLeg(b, 24, oy, g, dark(PANTS), dark(BOOT));
 
   // exhaust pipe, then the back wheel
   b.limb(STEEL, 5, g - 3 + oy, 1, 12, g - 3 + oy, 1, 0.1);
@@ -121,6 +122,7 @@ function downView(f) {
     b.limb(BOOT, X(s, 8.5), g - 8 + oy, 1.4, X(s, 8.5), g - 6 + oy, 1.3, 0.05);
     b.limb(PANTS, X(s, 5), g - 18 + oy, 1.8, X(s, 9), g - 15.5 + oy, 2, s < 0 ? 0.1 : -0.04);
     b.limb(PANTS, X(s, 9), g - 15 + oy, 1.9, X(s, 8.5), g - 9 + oy, 1.5, s < 0 ? 0.08 : -0.06, false);
+    robe(b, [X(s, 9), g - 15 + oy], [X(s, 8.5), g - 6 + oy], 2.2, PANTS, s < 0 ? 0.08 : -0.06);
     b.dot(BOOT[3], X(s, 9) - 1, g - 5 + oy, 3, 1);
     b.rim();
   }
@@ -158,6 +160,7 @@ function upView(f) {
     b.limb(BOOT, X(s, 9.5), g - 8 + oy, 1.4, X(s, 9.5), g - 5.4 + oy, 1.3, 0);
     b.limb(PANTS, X(s, 5), g - 17 + oy, 2, X(s, 9.5), g - 14.5 + oy, 2, s < 0 ? 0.1 : -0.04);
     b.limb(PANTS, X(s, 9.5), g - 14 + oy, 1.9, X(s, 9.5), g - 9 + oy, 1.5, s < 0 ? 0.08 : -0.06, false);
+    robe(b, [X(s, 9.5), g - 14 + oy], [X(s, 9.5), g - 6 + oy], 2.2, PANTS, s < 0 ? 0.08 : -0.06);
     b.rim();
   }
   edgeWheel(b, M, g, f);
@@ -186,5 +189,6 @@ export default {
   seat: { side: -7, down: 0, up: 0 },
   bob: f => -SHAKE[f],                        // he shakes with the engine
   shadow: { side: 3.3, down: 1.5, up: 1.5 },
-  draw: (face, f) => (face === 'down' ? downView : face === 'up' ? upView : sideView)(f)
+  dressed: true,
+  draw: (face, f, cls) => { wear(cls); return (face === 'down' ? downView : face === 'up' ? upView : sideView)(f); }
 };

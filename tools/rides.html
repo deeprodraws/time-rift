@@ -8,7 +8,7 @@ c.width = CW * R.frames * Z; c.height = CH * 4 * Z; const g = c.getContext('2d')
 const pic = (d, buf) => { const k = document.createElement('canvas'); k.width = d.w; k.height = d.h; k.getContext('2d').putImageData(new ImageData(buf, d.w, d.h), 0, 0); return k; };
 [['side', 0, 0], ['side', 1, 4], ['down', 0, 2], ['up', 0, 6]].forEach(([face, flip, dir], row) => {
   for (let f = 0; f < R.frames; f++) {
-    const d = R.draw(face, f), px = CW * f + CW / 2, py = CH * row + CH - 8, y = py + 1 - d.h;
+    const d = R.draw(face, f, cls), px = CW * f + CW / 2, py = CH * row + CH - 8, y = py + 1 - d.h;
     const put = im => { g.save(); g.translate(px, 0); if (flip) g.scale(-1, 1); g.drawImage(im, -Math.floor(d.w / 2), y); g.restore(); };
     g.fillStyle = 'rgba(20,10,40,.3)'; g.beginPath(); g.ellipse(px, py - 1, 6 * R.shadow[face], 3, 0, 0, 7); g.fill();
     put(pic(d, d.base));
