@@ -747,19 +747,23 @@ export default class WorldScene extends Phaser.Scene {
   drawJournal() {
     if (this.overlay) this.overlay.destroy(true);
     const s = this.state;
+    // Unfinished quests first, then the finished ones, seven to a page.
+    const pending = q => q.steps.find(st => !this.ok(st.done));
+    const started = (this.world.quests || []).filter(q => !q.start || this.ok(q.start));
+    const quests = [...started.filter(q => pending(q)), ...started.filter(q => !pending(q))];
+    const questPages = Math.max(1, Math.ceil(quests.length / 7));
     const notePages = Math.ceil(s.notes.length / 2);
-    const page = clamp(this.journalPage, 0, notePages);
-    const root = this.panel(page === 0 ? 'JOURNAL: QUESTS' : `JOURNAL: SCROLLS ${page}/${notePages}`);
+    const last = questPages + notePages - 1;
+    const page = clamp(this.journalPage, 0, last);
+    const root = this.panel(page >= questPages ? `JOURNAL: SCROLLS ${page - questPages + 1}/${notePages}`
+      : questPages > 1 ? `JOURNAL: QUESTS ${page + 1}/${questPages}` : 'JOURNAL: QUESTS');
     root.isJournal = true;
     const add = o => { root.add(o); return o; };
-    if (page === 0) {
-      // Unfinished quests first, then the finished ones.
-      const pending = q => q.steps.find(st => !this.ok(st.done));
-      const started = (this.world.quests || []).filter(q => !q.start || this.ok(q.start));
-      const quests = [...started.filter(q => pending(q)), ...started.filter(q => !pending(q))];
+    if (page < questPages) {
       if (!quests.length) add(txt(this, 56, 60, 'No quests yet. Talk to people!', { color: '#9c96c8' }));
-      const gap = quests.length > 6 ? 22 : 25;   // chapter 17 has seven
-      quests.slice(0, 7).forEach((q, i) => {
+      const shown = quests.slice(page * 7, page * 7 + 7);
+      const gap = shown.length > 6 ? 22 : 25;
+      shown.forEach((q, i) => {
         const step = pending(q);
         const y = 48 + i * gap;
         add(txt(this, 56, y, (step ? '> ' : '* ') + q.title, { color: step ? '#ffffff' : '#6fcf6f' }));
@@ -769,14 +773,15 @@ export default class WorldScene extends Phaser.Scene {
       add(txt(this, W / 2, 213, `Shards ${s.shards}/${this.need}    Scrolls ${s.notes.length}    Combo +${s.charge}%`, { ox: 0.5, oy: 0.5, color: '#7df0ff' }));
     } else {
       let ny = 54;
-      s.notes.slice((page - 1) * 2, page * 2).forEach(note => {
+      const first = (page - questPages) * 2;
+      s.notes.slice(first, first + 2).forEach(note => {
         const t = add(txt(this, 56, ny, note, { wrap: W - 112, spacing: -2, color: '#f3ecdc' }));
         for (let fs = 14; t.height > 78 && fs >= 10; fs -= 2) t.setFontSize(fs);
         ny += t.height + 8;
       });
     }
     if (page > 0) add(button(this, 48, H - 48, 70, 18, '< Back', () => { this.journalPage = page - 1; this.drawJournal(); }));
-    if (page < notePages) add(button(this, 124, H - 48, 96, 18, 'Scrolls >', () => { this.journalPage = page + 1; this.drawJournal(); }));
+    if (page < last) add(button(this, 124, H - 48, 96, 18, page + 1 < questPages ? 'More quests >' : 'Scrolls >', () => { this.journalPage = page + 1; this.drawJournal(); }));
     add(button(this, W - 222, H - 48, 96, 18, this.cfg.hub ? 'Back to island' : 'Quit to menu', () => { this.save(); goHome(this, this.cfg); }, { sound: this.cfg.hub ? null : 'select' }));
     add(button(this, W - 120, H - 48, 72, 18, 'Close', () => this.closeOverlay()));
     add(button(this, W - 104, 30, 56, 15, 'Codex [C]', () => openCodex(this, { chapter: this.chapter.id }), { size: 14, stroke: 0x7df0ff, color: '#7df0ff' }));

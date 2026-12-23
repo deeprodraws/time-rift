@@ -24,12 +24,13 @@ Co-op AP World History game. Phaser 3.80.1, plain JavaScript, no build step. Sto
 - Uncommitted since 6b067de: chapter 16 dialogue portraits, new music tracks, playtest fixes, ghost echoes, see-through hero behind buildings, 515 enterable rooms, the portal walk (about to be replaced).
 - Room text in `data/interiors` needs a history read-through. `python tools/check_interiors.py` checks its shape.
 
-## State
-- Chapters 16 to 22 are on local `all-chapters`. Nothing pushed since chapters 11 to 16.
-- Rebuilt to the style guide and merged: 16 to 22. No builders are running. Next: build 23 to 30, or playtest 16 to 22.
-- 23 to 30 not started.
-- Nobody has played the new chapters or their games. Chapter 19's maps changed.
-- ElevenMusic: a scheduled task `daily-music-download` runs at about 4:14 PM every day.
+## State (2026-12-17, origin/all-chapters at a60a50e)
+- Chapters 1 to 30 are built and merged, with painted cutscenes, portraits, rooms and signs.
+- Rift Island, the unit islands, tavern, Codex, co-op core and transition sounds are merged.
+- Not merged: face-match, burger, tanks, music, music-2, arena-coop, descent-play, courtroom, question-quality. See `TODO.md`.
+- Not tested: co-op for ch23, 24, 25, 26, 28, 29, full boss fights ch23 to 30, a hand play-test of ch16 to 30, Chromebooks.
+- D still has to publish `firebase-rules.json`.
+- ElevenMusic: the `daily-music-download` task stays paused (see the Music handoff in `BOARD.md`).
 
 ## How to build and check
 - At most 2 builder agents at once, `model: sonnet`, `isolation: worktree`. Base brief: `docs/chapter-brief.md`. First step for them: `git switch -c chapter-N all-chapters`.

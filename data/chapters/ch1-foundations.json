@@ -882,11 +882,11 @@
      ".b....vvvvvvv1vFvvvv3vvvvv.....b..",
      ".b.AX.vv6vvvvvlvvlvvvvvvvv.AX.Y.Y.",
      ".............,,,@,............p...",
-     "..ab.K....Y....,..................",
+     "...b.K....Y....,..................",
      "...Y.....K2....,..Y.....4....AX...",
      "....p..........,..K.K............>",
      ".....Y......*.....Y......Y*Y...K.>",
-     ".....a.Y............p.Y..Y.....a..",
+     "......aY............p.Y..Y........",
      "...........................:::::::",
      "::::::::::...........::r:::~~~~~~~",
      "~~~~~~~~~~:rr::::::::~~~~~~~~~~~~~",
@@ -918,10 +918,10 @@
        "gather_start"
       ],
       "name": "Gathered food",
-      "text": "A basket of seeds, nuts and berries. Into the bag it goes.",
+      "text": "All three baskets of seeds, nuts and berries, side by side. You stack them and lift the lot.",
       "do": {
        "add": {
-        "baskets": 1
+        "baskets": 3
        }
       }
      }
@@ -984,7 +984,7 @@
         "lines": [
          "The hunters get all the stories. We gatherers get all the calories.",
          "Women here pick the seeds, nuts and berries. Most days that brings in more food than the hunt does.",
-         "I left three baskets out on the scrubland. Bring them back to me?"
+         "I left three baskets together out by the west bushes. Bring them back to me?"
         ],
         "do": {
          "set": [
@@ -1016,7 +1016,7 @@
          "!gather_done"
         ],
         "lines": [
-         "Three baskets. One by the west bushes, one near the river, one far to the east."
+         "Three baskets, stacked out by the west bushes."
         ]
        },
        {

@@ -108,7 +108,7 @@ def shelter():
     m.put(24, 9, '4')       # hunter
     m.put(18, 4, '5')       # elder
     m.put(8, 6, '6')        # a kid
-    m.put(5, 12, 'a'); m.put(31, 12, 'a'); m.put(2, 8, 'a')       # gathered food to bring back
+    m.put(6, 12, 'a')       # gathered food to bring back, all in one trip
     m.put(4, 10, 'p'); m.put(30, 7, 'p'); m.put(20, 12, 'p')      # wild animals prowling
     m.put(12, 11, '*'); m.put(26, 11, '*')
     m.put(W - 1, 10, '>'); m.put(W - 1, 11, '>')
@@ -272,7 +272,7 @@ AREAS = {
         },
         'items': {
             'a': {'sprite': 'ch1_basket', 'if': ['gather_start'], 'name': 'Gathered food',
-                  'text': 'A basket of seeds, nuts and berries. Into the bag it goes.', 'do': {'add': {'baskets': 1}}}
+                  'text': 'All three baskets of seeds, nuts and berries, side by side. You stack them and lift the lot.', 'do': {'add': {'baskets': 3}}}
         },
         'npcs': {
             '1': npc('Firekeeper', 'ch1_firekeeper', talk=[
@@ -293,13 +293,13 @@ AREAS = {
                 {'if': ['!gather_start'], 'mark': True, 'lines': [
                     'The hunters get all the stories. We gatherers get all the calories.',
                     'Women here pick the seeds, nuts and berries. Most days that brings in more food than the hunt does.',
-                    'I left three baskets out on the scrubland. Bring them back to me?'],
+                    'I left three baskets together out by the west bushes. Bring them back to me?'],
                  'do': {'set': ['gather_start']}},
                 {'if': ['gather_start', 'baskets>=3', '!gather_done'], 'mark': True, 'lines': [
                     'All three! Do not tell the hunters how easy that was.'],
                  'do': {'set': ['gather_done'], 'shards': 1,
                         'note': 'In hunting and gathering bands, women did much of the gathering of seeds, nuts and berries, which often supplied more of the food than hunting did.'}},
-                {'if': ['gather_start', '!gather_done'], 'lines': ['Three baskets. One by the west bushes, one near the river, one far to the east.']},
+                {'if': ['gather_start', '!gather_done'], 'lines': ['Three baskets, stacked out by the west bushes.']},
                 {'lines': ['I know every seed on this land. When it sprouts, where it grows. Somebody should do something with that knowledge someday.']}
             ]),
             '3': npc('Toolmaker', 'ch1_toolmaker', talk=[
