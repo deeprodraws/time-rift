@@ -1,3 +1,4 @@
+import './core/textguard.js';
 import { W, H } from './config.js';
 import { calcZoom, installScaling } from './core/pixel.js';
 import BootScene from './scenes/BootScene.js';
