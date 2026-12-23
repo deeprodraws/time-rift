@@ -2,6 +2,7 @@
 //   node tools/check_travel.js <out folder> <chapter id> [more ids]
 // For every area: how many Rift Anchors stand there, which ride waits, and a picture
 // of the whole map. Then it plays one area: dash, ride, and an anchor jump.
+// AREAS=a,b keeps to those areas. TRAVEL_EVAL=file.js runs that file in the page instead (S is the world).
 const { spawn } = require('child_process'), fs = require('fs'), path = require('path'), http = require('http'), os = require('os');
 const ROOT = path.join(__dirname, '..'), [outArg, ...ids] = process.argv.slice(2), OUT = path.resolve(outArg);
 fs.mkdirSync(OUT, { recursive: true });
@@ -36,7 +37,9 @@ const server = http.createServer((q, res) => { const u = decodeURIComponent(new 
       for (let k = 0; k < 60 && !open; k++) { await ev(`(()=>{const c=window.timeRift.scene.getScene('Cutscene'); if(window.timeRift.scene.isActive('Cutscene')) c.scene.start(c.next.key, c.next.data); return 1})()`); await sleep(400); open = await ev(`!!(${F})`); }
       if (!open) { console.log(id, 'no world'); continue; }
       await ev(`window.S=${F}; window.hush=()=>{ for(let i=0;i<40&&S.dialog.active;i++) S.dialog.hide?S.dialog.hide():S.dialog.advance(); S.dialog.active=false; S.dialog.justClosed=false; if(S.overlay) S.closeOverlay(); if(S.quiz) S.quiz=null; }; 1`);
-      const info = await ev(`[Object.keys(S.world.areas)]`); let played = false;
+      if (process.env.TRAVEL_EVAL) { await sleep(1500); console.log(id, await ev(fs.readFileSync(process.env.TRAVEL_EVAL, 'utf8'))); await shot(`${id}.eval.png`); console.log('errors:', errors.length ? [...new Set(errors)].slice(0, 5) : 'none'); errors.length = 0; continue; }
+      const only = process.env.AREAS && process.env.AREAS.split(',');
+      const info = await ev(`[Object.keys(S.world.areas)${only ? `.filter(a=>${JSON.stringify(only)}.includes(a))` : ''}]`); let played = false;
       for (const area of info[0]) {
         try {
           await ev(`hush(); S.leaving=false; (()=>{const a=S.world.areas['${area}'],e=Object.keys(a.exits||{})[0]; S.enterArea('${area}',null,a.map.some(r=>r.includes('@'))?undefined:e);})(); hush(); 1`); await sleep(700); await ev(`hush(); 1`); await sleep(500); await ev(`hush(); 1`);
