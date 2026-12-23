@@ -16,6 +16,7 @@
 import { skipButton } from '../../core/testmode.js';
 import { paintArt } from './art.js';
 import { TILE } from '../../core/tiles.js';
+import { lamp } from '../../core/light.js';
 import { txt, burst, floatText, button } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
 import { rand, shuffle } from '../../core/util.js';
@@ -114,9 +115,7 @@ export function enterArea(S, id) {
     S.layer.add(img);
     st.decor.push({ img, key, opt });
     if (key === 'c14_fire0') {
-      const glow = S.add.image(tx(x), y * TILE + 6, 'glow').setAlpha(0.7);
-      S.topLayer.add(glow);
-      S.tweens.add({ targets: glow, alpha: 0.4, scale: 0.9, duration: 420, yoyo: true, repeat: -1 });
+      lamp(S, tx(x), y * TILE + 6, { r: 52, drop: 8 });
       st.fires.push({ img, x });
     }
     if (key === 'c14_grass') {

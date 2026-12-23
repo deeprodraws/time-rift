@@ -13,6 +13,7 @@
 //                      that move (looms, water wheels, shadow puppets).
 
 import { paintMap, tilesFor, TILE } from '../../core/tiles.js';
+import { lamp, nightLight, softKey } from '../../core/light.js';
 import { txt, burst, floatText } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
 import { music } from '../../core/music.js';
@@ -278,18 +279,15 @@ export default class Ch5Mod {
   // Warm pools of light around lamps and lit windows, with a slow flicker.
   lights() {
     const s = this.s;
-    // At night the lamps sit above the dark tint, so they really glow.
+    // The dark is one still picture with soft holes at the lamps, so people near a lamp keep their colours.
     this.nightLayer = s.add.container(0, 0).setDepth(72).setScale(s.Z);
     const spots = [];
-    s.rows.forEach((row, ty) => { for (let tx = 0; tx < row.length; tx++) if (row[tx] === 'L') spots.push([tx * TILE + 8, ty * TILE - 4, 1.3]); });
-    (this.area.glows || []).forEach(([tx, ty, sc]) => spots.push([tx * TILE + 8, ty * TILE + 8, sc || 1.6]));
-    spots.forEach(([x, y, sc], i) => {
-      const g = s.add.image(x, y, 'glow').setScale(sc * 2).setTint(0xffb050).setAlpha(0.85).setBlendMode(Phaser.BlendModes.ADD);
-      this.nightLayer.add(g);
-      s.tweens.add({ targets: g, alpha: 0.6, duration: 500 + (i % 4) * 130, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
-      const pool = s.add.image(x, y + 14, 'glow').setScale(sc * 2.2, sc * 1.1).setTint(0xffc070).setAlpha(0.35).setBlendMode(Phaser.BlendModes.ADD);
-      s.shadows.add(pool);
-    });
+    s.rows.forEach((row, ty) => { for (let tx = 0; tx < row.length; tx++) if (row[tx] === 'L') spots.push({ x: tx * TILE + 8, y: ty * TILE - 4, lamp: 1, r: 76 }); });
+    (this.area.glows || []).forEach(([tx, ty, sc]) => spots.push({ x: tx * TILE + 8, y: ty * TILE + 8, r: 58 * (sc || 1.4) }));
+    const [col, a] = this.area.tint || [0x080c2c, 0.5];
+    s.tintRect.setFillStyle(col, 0);
+    this.nightLayer.add(nightLight(s, spots.map(l => ({ ...l, y: l.y + (l.lamp ? 8 : 0) })), col, a));
+    spots.filter(l => l.lamp).forEach(l => lamp(s, l.x, l.y - 13, { r: 46, a: 0.22, drop: 27, over: this.nightLayer }));
   }
 
   // ---------- guards ----------
@@ -303,7 +301,7 @@ export default class Ch5Mod {
       const img = s.add.image(pts[0].x, pts[0].y, 'b5_guard').setOrigin(0.5, 1);
       s.layer.add(img);
       const sh = s.shadow(pts[0].x, pts[0].y);
-      const lamp = s.add.image(pts[0].x, pts[0].y - 14, 'glow').setScale(1.1).setTint(0xffc060).setAlpha(0.9).setBlendMode(Phaser.BlendModes.ADD);
+      const lamp = s.add.image(pts[0].x, pts[0].y - 14, softKey(s)).setScale(0.3).setTint(0xffa040).setAlpha(0.6).setBlendMode(Phaser.BlendModes.ADD);
       (this.nightLayer || s.topLayer).add(lamp);
       const mark = s.add.image(pts[0].x, pts[0].y - 36, 'b5_alert').setVisible(false);
       s.topLayer.add(mark);

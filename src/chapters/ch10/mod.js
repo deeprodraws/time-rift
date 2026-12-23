@@ -18,6 +18,7 @@
 import { skipButton } from '../../core/testmode.js';
 import { paintArt, paintFloor, panelArt } from './art.js';
 import { TILE } from '../../core/tiles.js';
+import { lamp, softKey } from '../../core/light.js';
 import { txt, burst, floatText, button } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
 import { rand, shuffle } from '../../core/util.js';
@@ -135,9 +136,7 @@ export function enterArea(S, id) {
     S.layer.add(img);
     st.decor.push({ img, key, opt });
     if (key === 'c10_lantern') {
-      const glow = S.add.image(tx(x), y * TILE - 8, 'glow').setAlpha(0.6).setScale(0.8);
-      S.topLayer.add(glow);
-      S.tweens.add({ targets: glow, alpha: 0.35, duration: 700 + (x % 4) * 130, yoyo: true, repeat: -1 });
+      lamp(S, tx(x), y * TILE - 8, { drop: 20 });
     }
     if (key === 'c10_caravel' || key === 'c10_junk' || key === 'c10_dutchship') {
       S.tweens.add({ targets: img, y: img.y + 1, angle: key === 'c10_junk' ? -0.6 : 0.6, duration: 1600 + x * 20, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
@@ -310,7 +309,7 @@ function makeDark(S) {
   st.sconces = st.c.sconces.map(([x, y]) => {
     const sx = tx(x), sy = ty(y) - 14;
     const base = S.add.image(sx, sy, 'c10_sconce').setOrigin(0.5, 1);
-    const glow = S.add.image(sx, sy - 14, 'glow').setScale(0.9).setAlpha(0.7);
+    const glow = S.add.image(sx, sy - 14, softKey(S)).setScale(0.5).setTint(0xffa040).setAlpha(0.6);
     const flame = S.add.image(sx, sy - 12, 'c10_flame0').setOrigin(0.5, 1);
     st.light.add([glow, base, flame]);
     return { x: sx, y: ty(y), flame, glow };

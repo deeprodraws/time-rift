@@ -23,6 +23,7 @@ import { floatText, burst } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
 import { music } from '../../core/music.js';
 import { rand, pick, shuffle } from '../../core/util.js';
+import { lamp } from '../../core/light.js';
 import { ch1Tiles, paintCh1, TILE } from './tiles1.js';
 import { makeCreatures } from './art1.js';
 import { fireDrill, migration, canals, cuneiform } from './games1.js';
@@ -77,12 +78,6 @@ function makeExtras(scene) {
     g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.45, 'rgba(255,255,255,0.85)'); g.addColorStop(1, 'rgba(255,255,255,0)');
     c.fillStyle = g; c.fillRect(0, 0, r * 2, r * 2);
   }));
-  // Warm firelight, added on top of the map.
-  canvasTex(scene, 'ch1_warm', 48, 32, c => {
-    const g = c.createRadialGradient(24, 16, 0, 24, 16, 24);
-    g.addColorStop(0, 'rgba(255,170,80,0.55)'); g.addColorStop(0.5, 'rgba(255,120,40,0.2)'); g.addColorStop(1, 'rgba(255,90,20,0)');
-    c.fillStyle = g; c.fillRect(0, 0, 48, 32);
-  });
   // Planting plots: tilled, sprouting, ripe, cut.
   canvasTex(scene, 'ch1_plot0', 14, 8, c => { R(c, '#5a3a22', 1, 2, 12, 5); R(c, '#7a5232', 1, 2, 12, 1); R(c, '#3a2414', 2, 6, 10, 1); });
   canvasTex(scene, 'ch1_sprout', 14, 10, c => {
@@ -207,9 +202,9 @@ export default class Ch1WorldScene extends WorldScene {
         const x = tx * TILE + 8, y = ty * TILE + 14, eid = `${id}:${tx},${ty}`;
         if (ch === 'F') {
           const img = this.add.image(x, ty * TILE + 13, 'ch1_fire').setOrigin(0.5, 1);
-          const glow = this.add.image(x, ty * TILE + 8, 'ch1_warm').setBlendMode(Phaser.BlendModes.ADD).setScale(1.6);
-          this.layer.add(img); this.topLayer.add(glow);
-          this.fires.push({ img, glow, x, y });
+          const { halo: glow, pool } = lamp(this, x, ty * TILE + 6, { r: 54, drop: 8, flicker: false });
+          this.layer.add(img);
+          this.fires.push({ img, glow, pool, x, y });
         } else if (ch === 'p') {
           if (this.state.taken[eid]) continue;
           const img = this.add.image(x, y, 'ch1_prowler').setOrigin(0.5, 1);
@@ -218,10 +213,11 @@ export default class Ch1WorldScene extends WorldScene {
         } else if (ch === 'q') {
           const lit = !!this.state.taken[eid];
           const img = this.add.image(x, y + 1, lit ? 'ch1_sconce_1' : 'ch1_sconce').setOrigin(0.5, 1);
-          const glow = this.add.image(x, y - 10, 'ch1_warm').setBlendMode(Phaser.BlendModes.ADD).setVisible(lit);
-          this.layer.add(img); this.topLayer.add(glow);
+          const { halo: glow, pool } = lamp(this, x, y - 12, { r: 34, flicker: false });
+          glow.setVisible(lit); pool.setVisible(lit);
+          this.layer.add(img);
           this.solid.add(tx + ',' + ty);
-          this.lamps.push({ img, glow, x, y, eid, lit });
+          this.lamps.push({ img, glow, pool, x, y, eid, lit });
         } else if (ch === 'u') {
           const stage = this.state.taken[eid] || 0;   // 0 empty, 1 planted, 2 harvested
           const img = this.add.image(x, ty * TILE + 13, 'ch1_plot0').setOrigin(0.5, 1);
@@ -297,7 +293,7 @@ export default class Ch1WorldScene extends WorldScene {
     const s = this.state;
     if (!this.fires) return;
     const lit = !this.area.fireFlag || this.ok(this.area.fireFlag);
-    this.fires.forEach(f => { f.img.setVisible(lit); f.glow.setVisible(lit); });
+    this.fires.forEach(f => { f.img.setVisible(lit); f.glow.setVisible(lit); f.pool.setVisible(lit); });
     this.rifts.forEach(r => r.img.setAlpha(this.ok(r.def.if) ? 1 : 0.35));
     if (this.torch) this.torch.setVisible(!!s.flags.torch);
   }
@@ -349,7 +345,7 @@ export default class Ch1WorldScene extends WorldScene {
     lamp.lit = true;
     this.state.taken[lamp.eid] = 1;
     lamp.img.setTexture('ch1_sconce_1');
-    lamp.glow.setVisible(true);
+    lamp.glow.setVisible(true); lamp.pool.setVisible(true);
     sfx.play('pulse');
     burst(this, this.sx(lamp.x), this.sy(lamp.y - 10), 0xffb050, 10, 20);
     const n = this.lamps.filter(l => l.lit).length;
@@ -426,9 +422,9 @@ export default class Ch1WorldScene extends WorldScene {
     for (const f of this.fires) {
       if (!f.img.visible) continue;
       f.img.setTexture(Math.floor(time / 140 + f.x) % 2 ? 'ch1_fire_1' : 'ch1_fire');
-      f.glow.setAlpha(0.75 + 0.25 * Math.sin(time / 90 + f.x));
+      f.glow.setAlpha(0.5 + 0.1 * Math.sin(time / 90 + f.x));
     }
-    for (const l of this.lamps) if (l.lit) l.glow.setAlpha(0.6 + 0.2 * Math.sin(time / 110 + l.x));
+    for (const l of this.lamps) if (l.lit) l.glow.setAlpha(0.48 + 0.1 * Math.sin(time / 110 + l.x));
 
     // The torch rides in your hand.
     if (this.torch.visible) {

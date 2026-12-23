@@ -17,6 +17,9 @@
 import { skipButton } from '../../core/testmode.js';
 import { paintArt, panelArt } from './art.js';
 import { TILE } from '../../core/tiles.js';
+import { lamp } from '../../core/light.js';
+import { WORLDS } from './worlds.js';
+import { buildWorld, tickWorld, paintWorlds } from '../../core/worldkit.js';
 import { txt, burst, floatText, button } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
 import { rand } from '../../core/util.js';
@@ -47,7 +50,7 @@ const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const flags = S => S.state.flags;
 const at = p => ({ x: tx(p[0]), y: ty(p[1]) });
 
-export function boot(scene) { paintArt(scene); }
+export function boot(scene) { paintWorlds(scene, WORLDS); paintArt(scene); }
 
 // ---------------------------------------------------------------- set up
 
@@ -143,14 +146,14 @@ export function enterArea(S, id) {
   if (f.carrying && f.carryArea !== id) dropLoad(S);
   if (f.relay_on && id !== 'road') delete f.relay_on;
 
-  for (const [key, x, y, opt] of c.decor || []) {
+  const world = WORLDS[id], swap = (world && world.swap) || {};
+  for (const [key0, x, y, opt] of c.decor || []) {
+    const key = swap[key0 + '@' + x] || key0;
     const img = S.add.image(tx(x) + ((opt && opt.dx) || 0), y * TILE + 16, key).setOrigin(0.5, 1);
     if (FLAT.has(key)) S.shadows.add(img); else S.layer.add(img);
     st.decor.push({ img, key, opt });
     if (key === 'c8_brazier' || key === 'c8_fire') {
-      const glow = S.add.image(tx(x), y * TILE + (key === 'c8_fire' ? 8 : -2), 'glow').setAlpha(0.6).setScale(0.8).setTint(0xffa040);
-      S.topLayer.add(glow);
-      S.tweens.add({ targets: glow, alpha: 0.3, duration: 600 + (x % 4) * 130, yoyo: true, repeat: -1 });
+      if (key === 'c8_fire') lamp(S, tx(x), y * TILE + 8, { r: 46, drop: 6 }); else lamp(S, tx(x), y * TILE - 2);
     }
   }
 
@@ -190,6 +193,7 @@ export function enterArea(S, id) {
 
   st.carryImg = S.add.image(S.px, S.py - 30, ITEM_TEX[f.carryItem] || 'c8_cane').setVisible(!!f.carrying);
   S.topLayer.add(st.carryImg);
+  st.scene = world ? buildWorld(S, world) : null;
 }
 
 // ---------------------------------------------------------------- acts
@@ -227,6 +231,7 @@ function dropLoad(S) {
 export function update(S, time, dt) {
   const st = S.c8;
   if (!st || !st.c) return;
+  if (st.scene) tickWorld(S, st.scene, time);
   if (st.game) { st.game.tick(dt); return; }
   for (const t of st.tears) t.setTexture(Math.floor(time / 220) % 2 ? 'c8_tear2' : 'c8_tear');
 

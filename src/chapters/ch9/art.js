@@ -13,7 +13,7 @@ import { paintPeople } from '../../core/people.js';
 function rgb(hex) { const n = parseInt(hex.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
 function hexOf(r, g, b) { const c = v => Math.max(0, Math.min(255, Math.round(v))); return '#' + ((1 << 24) | (c(r) << 16) | (c(g) << 8) | c(b)).toString(16).slice(1); }
 // k < 0: into shadow, cooler and a little purple. k > 0: into light, warmer.
-function sh(hex, k) {
+export function sh(hex, k) {
   const [r, g, b] = rgb(hex);
   if (k < 0) { const f = 1 + k * 0.32; return hexOf(r * f * 0.95, g * f * 0.92, b * f * 1.04 + 6 * -k); }
   const t = k * 0.28;
@@ -28,7 +28,7 @@ function hash(x, y, s = 0) { let h = (x * 374761393 + y * 668265263 + s * 214748
 
 const LINE = '#120a18';
 
-function tex(scene, key, w, h, paint, o = {}) {
+export function tex(scene, key, w, h, paint, o = {}) {
   if (scene.textures.exists(key)) return;
   const t = scene.textures.createCanvas(key, w, h), c = t.getContext();
   const R = (col, x, y, ww = 1, hh = 1) => { if (ww <= 0 || hh <= 0) return; c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), Math.round(ww), Math.round(hh)); };
@@ -174,7 +174,7 @@ const SAIL = '#efe3c4', ROPE = '#b89a68', SEA_SH = '#1a2a4a', GOLD = '#e8b84a', 
 
 // A Mediterranean tile roof, seen from the front: rows of curved clay tiles,
 // lit on the left, with a dark eave line. peak 0 is a flat-topped hip, 0.5 a gable.
-function tileRoof(p, col, x, y, w, h, peak = 0.3) {
+export function tileRoof(p, col, x, y, w, h, peak = 0.3) {
   const { R } = p;
   for (let j = 0; j < h; j++) {
     const t = j / Math.max(1, h - 1), inset = Math.round((1 - t) * w * peak);
@@ -192,7 +192,7 @@ function tileRoof(p, col, x, y, w, h, peak = 0.3) {
 }
 
 // a round-topped window, shuttered or open
-function archWin(p, x, y, w, h, o = {}) {
+export function archWin(p, x, y, w, h, o = {}) {
   const { R, E } = p, frame = o.frame || '#f2e6c8';
   E(frame, x + w / 2, y + w / 2, w / 2 + 1, w / 2 + 1);
   R(frame, x - 1, y + w / 2, w + 2, h - w / 2 + 1);
@@ -220,7 +220,7 @@ function wake(p, x, y, w) {
 }
 
 // A wooden hull seen from the side, its bow to the right.
-function hull(p, x, y, w, h, col = WOOD, o = {}) {
+export function hull(p, x, y, w, h, col = WOOD, o = {}) {
   const { R } = p;
   for (let j = 0; j < h; j++) {
     const t = j / Math.max(1, h - 1);
@@ -622,16 +622,28 @@ function paintPortugal(scene) {
     R(b, 57, 4, 2, 7);
     R('#3f6aa8', 76, 4, 8, 5); R('#f4f1e8', 78, 5, 4, 3); R(DARKWOOD, 76, 4, 1, 10);
   });
-  tex(scene, 'c9_shipyard', 120, 76, p => {
-    const { R, A, cast, planks, thatch } = p;
-    cast(6, 74, 108, 5);
-    for (const x of [10, 40, 74, 106]) { R(DARKWOOD, x, 22, 4, 52); R(sh(DARKWOOD, 1), x, 22, 1, 52); }
-    thatch('#a8885a', 4, 6, 112, 18, { peak: 0.12 });
-    R('#3a2a22', 14, 24, 92, 50); A('#ffd58a', 0.15, 14, 50, 92, 24);
-    // the ribs of a new deep-hulled ship
-    for (let i = 24; i < 96; i += 6) { R('#c9a870', i, 44 + Math.abs(i - 60) / 6, 2, 26 - Math.abs(i - 60) / 6); R(sh('#c9a870', 1), i, 44 + Math.abs(i - 60) / 6, 1, 4); }
-    planks('#a07850', 20, 66, 80, 6, false);
-    for (let i = 0; i < 5; i++) R('#c9a870', 100 + (i % 2) * 2, 64 - i * 3, 14, 2);   // a stack of timber
+  // the open shed: a deep, round hull on the stocks, its ribs half covered with planks
+  tex(scene, 'c9_shipyard', 120, 80, p => {
+    const { R, A, E, cast, grain } = p, wd = '#cf9a5c', oak = '#8a5a34';
+    cast(6, 78, 108, 5);
+    R('#2a2028', 8, 22, 104, 55); for (let x = 8; x < 112; x += 7) { R('#3a2c30', x, 22, 5, 40); R('#221820', x + 5, 22, 1, 40); }   // the back wall, in shade
+    R('#8a6a48', 8, 62, 104, 15); grain('#8a6a48', 8, 62, 104, 15, 0.2, 4); A('#fff0c8', 0.18, 8, 66, 60, 11); A('#1a0c2a', 0.35, 8, 60, 104, 3);
+    for (let i = 0; i < 26; i++) R('#e0c090', 12 + hash(i, 1, 3) * 94, 66 + hash(i, 2, 3) * 9, 2, 1);                               // shavings
+    for (const x of [30, 48, 66, 84]) { R('#5a3a26', x - 5, 71, 10, 3); R(sh('#5a3a26', 1), x - 5, 71, 10, 1); }                     // blocks under the keel
+    for (let x = 16; x < 104; x++) {                                                                                                 // the hull
+      const u = (x - 60) / 44, top = 34 + Math.round(-u * u * 9 + (u < -0.55 ? -3 : 0)) , low = 70 - Math.round(Math.abs(u) ** 2.6 * 24);
+      for (let y = top; y <= low; y++) {
+        const planked = y > 47 + Math.round(Math.sin(x / 9) * 2) + (x > 70 ? 5 : 0), rib = (x - 16) % 8 < 2;
+        if (planked) { const v = (y - top) / (low - top); R(sh(wd, (v < 0.5 ? 0.5 : v > 0.8 ? -1 : -0.2) + (y % 4 === 3 ? -1 : 0) + (hash(x >> 3, y >> 2, 6) - 0.5) * 0.5), x, y, 1, 1); }
+        else if (rib) R(sh(wd, (x - 16) % 8 ? -0.7 : 0.8), x, y, 1, 1);
+      }
+      R(sh(wd, 1), x, top, 1, 2); if (x % 2) R(sh(wd, -0.6), x, 46, 1, 1);
+    }
+    for (let i = 0; i < 9; i++) R(oak, 15 - Math.floor(i / 3), 27 + i * 4, 3, 4);
+    for (const [x, y] of [[20, 58], [92, 56]]) { R(oak, x, y, 2, 19); R(oak, x - 7, y, 18, 2); R(sh(oak, 1), x - 7, y, 18, 1); }      // scaffolds
+    for (const x of [8, 40, 74, 108]) { R(oak, x, 20, 4, 57); R(sh(oak, 1), x, 20, 1, 57); R(sh(oak, -1), x + 3, 20, 1, 57); R('#9a8f78', x - 1, 75, 6, 3); }
+    R(oak, 6, 20, 108, 4); R(sh(oak, 1), 6, 20, 108, 1);
+    tileRoof(p, '#a8583a', 1, 3, 118, 17, 0.07); for (let i = 0; i < 12; i++) A(i % 2 ? '#e8a070' : '#6a7a3a', 0.4, 8 + hash(i, 7, 5) * 100, 6 + hash(i, 8, 6) * 10, 4, 1);
   });
   tex(scene, 'c9_hull', 54, 34, p => {
     const { R, cast } = p;

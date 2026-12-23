@@ -2,7 +2,7 @@
 import { spawn } from 'node:child_process'; import fs from 'node:fs'; import path from 'node:path';
 const D = (process.env.SHOTS || (process.env.TEMP + '/timerift-shots')).replace(/\\/g, '/') + '/', port = 9300 + Math.floor(Math.random() * 500), prof = D + 'prof_p' + port;
 fs.mkdirSync(D + 'lf', { recursive: true });
-const ch = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--hide-scrollbars', '--mute-audio', '--disable-background-timer-throttling', `--user-data-dir=${prof}`, `--remote-debugging-port=${port}`, '--window-size=960,540', 'about:blank'], { stdio: 'ignore' });
+const ch = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', ...(process.env.GPU ? ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']), '--hide-scrollbars', '--mute-audio', '--disable-background-timer-throttling', `--user-data-dir=${prof}`, `--remote-debugging-port=${port}`, '--window-size=960,540', 'about:blank'], { stdio: 'ignore' });
 export const sleep = ms => new Promise(r => setTimeout(r, ms));
 let ws, id = 0; const wait = new Map(); export const errs = [];
 export async function open(url) {
@@ -33,4 +33,4 @@ export async function chapter(cid, area) {
   await hush();
 }
 export async function hush() { for (let i = 0; i < 20 && await ev(`return s.dialog.active`); i++) { await ev(`s.dialog.openedAt=0;s.dialog.advance()`); await sleep(60); } await ev(`if(s.banner){s.banner.destroy(true);s.banner=null}`); }
-export async function done() { if (errs.length) console.log('ERRORS', [...new Set(errs)].join('\n')); else console.log('no errors'); try { await cmd('Browser.close'); } catch {} await sleep(400); ch.kill(); await sleep(300); try { fs.rmSync(prof, { recursive: true, force: true }); } catch {} process.exit(0); }
+export async function done() { if (errs.length) console.log('ERRORS', [...new Set(errs)].join('\n')); else console.log('no errors'); try { await Promise.race([cmd('Browser.close'), sleep(1500)]); } catch {} await sleep(400); ch.kill(); await sleep(300); try { fs.rmSync(prof, { recursive: true, force: true }); } catch {} process.exit(0); }

@@ -3,6 +3,20 @@
 Last updated 2026-12-14. A new chat can start from this file: "Read TODO.md in the all-chapters worktree and do the next item."
 
 
+## Early worlds, chapters 1 to 15 (branch `early-worlds`, started 2026-12-23)
+
+Ranking of all 81 areas: `docs/early-worlds-ranking.md`. Pictures: `tools/shots/survey.mjs` and `spots.mjs`. Reach check: `tools/shots/reach.mjs`.
+
+- [x] Every area photographed and ranked
+- [x] Fire and lamp light: soft light in `src/core/light.js`, used by ch1, 4, 5, 6, 8, 10, 11 and 14. The shared `glow` picture is unchanged
+- [x] Sample area: ch9 coast of Portugal (`src/chapters/ch9/shore.js`, ground helpers in `src/core/land.js`)
+- [x] D said yes to the style (Dec 23)
+- [x] Chapter 9, all six areas (`src/chapters/ch9/worlds.js`)
+- [x] Chapter 8, all six areas (`src/chapters/ch8/worlds.js`)
+- [ ] Next, one chapter at a time: 14, 11, 13, 12, 10, 7, 6, 3, 4, 1, 15, 5, 2
+- [ ] Try the new areas on a real Chromebook
+- How to add an area: describe it in the chapter's `worlds.js`. `src/core/worldkit.js` lists what a description may hold, `terrain.js` has the ground, `town.js` and `props.js` have the pictures and people
+
 ## D's play-test, chapters 16 and 17 (2026-12-17, build 9ef10a2)
 
 Branch in brackets. Tick only when fixed and seen in a picture.

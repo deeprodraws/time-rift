@@ -30,6 +30,8 @@
 
 import { skipButton } from '../../core/testmode.js';
 import { paintArt, paintFloor, panelArt } from './art.js';
+import { WORLDS } from './worlds.js';
+import { buildWorld, tickWorld, paintWorlds } from '../../core/worldkit.js';
 import { TILE } from '../../core/tiles.js';
 import { txt, burst, floatText, button } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
@@ -60,7 +62,7 @@ const ty = y => y * TILE + 14;
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const flags = S => S.state.flags;
 
-export function boot(scene) { paintArt(scene); }
+export function boot(scene) { paintArt(scene); paintWorlds(scene, WORLDS); }
 
 // ---------------------------------------------------------------- set up
 
@@ -118,6 +120,7 @@ export function enterArea(S, id) {
   const st = S.c9;
   const area = S.area || S.world.areas[id];
   const c = area.c9;
+  st.scene = WORLDS[id] ? buildWorld(S, WORLDS[id]) : null;   // places painted as a whole
   Object.assign(st, { id, c, people: [], decor: [], tears: [], herd: [], stations: [], carryImg: null });
   if (!c) { setHud(S, ''); return; }
   const f = flags(S);
@@ -126,10 +129,11 @@ export function enterArea(S, id) {
   if (f.carrying && f.carryArea !== id) dropLoad(S);
 
   // Wear on the paving: shade under the buildings, damp at the foot of walls, cracks, puddles.
-  if (S.rows.some(r => r.includes('_'))) S.shadows.addAt(S.add.image(0, 0, paintFloor(S, 'c9_floorfx', S.rows)).setOrigin(0), 0);
+  if (!st.scene && S.rows.some(r => r.includes('_'))) S.shadows.addAt(S.add.image(0, 0, paintFloor(S, 'c9_floorfx', S.rows)).setOrigin(0), 0);
 
   // Buildings and props, each painted with its own shading and cast shadow.
-  for (const [key, x, y, opt] of c.decor || []) {
+  for (const [key0, x, y, opt] of c.decor || []) {
+    const key = (st.scene && st.scene.swap[key0 + '@' + x]) || key0;
     const img = S.add.image(tx(x) + ((opt && opt.dx) || 0), y * TILE + 16 + ((opt && opt.dy) || 0), key).setOrigin(0.5, 1);
     S.layer.add(img);
     st.decor.push({ img, key, opt });
@@ -215,6 +219,7 @@ export function update(S, time, dt) {
   const st = S.c9;
   if (!st || !st.c) return;
   if (st.game) { st.game.tick(dt); return; }
+  if (st.scene) tickWorld(S, st.scene, time);
   for (const t of st.tears) t.setTexture(Math.floor(time / 220) % 2 ? 'c9_tear2' : 'c9_tear');
   const f = flags(S);
   if (st.carryImg && f.carrying) st.carryImg.setPosition(S.snap(S.px), S.snap(S.py - 30 + Math.sin(time / 200)));
