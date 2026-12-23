@@ -683,12 +683,12 @@ function plagueBoss(c) {
 
 // Every horse picture (see horse.js): four coats, three views, standing and
 // galloping, each in a layer behind the rider and one in front of him.
-function makeHorses(scene) {
+function makeHorses(scene, cls = '') {   // cls: the hero in the saddle, or the plain riders
   for (const coat of HORSE_COATS) for (const face of Object.keys(HORSE_SIZE)) for (let f = 0; f < HORSE_FRAMES; f++) {
-    if (scene.textures.exists(horseKey(coat, face, f))) continue;
-    const art = drawHorse(face, f, coat);
+    if (scene.textures.exists(horseKey(coat, face, f, false, cls))) continue;
+    const art = drawHorse(face, f, coat, cls);
     for (const top of [false, true]) {
-      const tex = scene.textures.createCanvas(horseKey(coat, face, f, top), art.w, art.h), c = tex.getContext();
+      const tex = scene.textures.createCanvas(horseKey(coat, face, f, top, cls), art.w, art.h), c = tex.getContext();
       const img = c.createImageData(art.w, art.h);
       img.data.set(top ? art.top : art.base);
       c.putImageData(img, 0, 0);
@@ -697,8 +697,9 @@ function makeHorses(scene) {
   }
 }
 
-export function makeCh3Sprites(scene) {
+export function makeCh3Sprites(scene, cls) {
   makeHorses(scene);
+  if (cls) makeHorses(scene, cls);
   [0, 1].forEach(f => {
     const s = f ? '_w' : '';
     outlined(scene, 'sheep' + s, 15, 12, P => sheep((c, x, y, w, h) => P(c, x + 1, y + 1, w, h), f));

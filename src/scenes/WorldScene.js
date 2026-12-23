@@ -30,6 +30,7 @@ import { heroKey } from '../core/skin.js';
 import { updateDoors } from '../core/doors.js';
 import { updatePlaques, readPlaque, nearPlaque } from '../core/plaques.js';
 import { Guide } from '../core/guide.js';
+import { Travel } from '../core/travel/index.js';
 import { dirOf, heroFrame, sheetFor, DIR_SOUTH } from '../core/heroanim.js';
 import { goHome } from '../core/launch.js';
 import { sfx } from '../core/sfx.js';
@@ -129,6 +130,7 @@ export default class WorldScene extends Phaser.Scene {
     this.input.keyboard.on('keydown-J', () => this.toggleJournal());
     this.input.keyboard.on('keydown-ESC', () => this.toggleJournal());
     this.input.keyboard.on('keydown', ev => { if (ev.key >= '1' && ev.key <= '3') this.answer(Number(ev.key) - 1); });
+    this.travelling = new Travel(this, { rides: !this.ownRides });   // dash, roads, rides and Rift Anchors
     this.time.addEvent({ delay: 650, loop: true, callback: () => this.shimmer() });
     this.time.addEvent({ delay: 4000, loop: true, callback: () => this.save() });
     this.events.once('shutdown', () => { if (!this.leaving) this.save(); });
@@ -566,7 +568,8 @@ export default class WorldScene extends Phaser.Scene {
     const npc = this.npcs.find(n => this.near(n, 24));
     if (npc) { this.talk(npc); return; }
     const plaque = nearPlaque(this);
-    if (plaque) readPlaque(this, plaque);
+    if (plaque) { readPlaque(this, plaque); return; }
+    this.travelling.interact();
   }
 
   talk(npc) {
@@ -868,8 +871,8 @@ export default class WorldScene extends Phaser.Scene {
 
     if (this.code && this.code.update) this.code.update(this, time, dt);
     updatePlaques(this, true);   // in place at once, even while someone is talking
+    this.travelling.always();
     if (this.busy() || time - (this.closedOverlayAt || 0) < 200) return;
-    const step = SPEED * (this.speedMul || 1) * dt / 1000;
 
     // Player: keyboard first, otherwise walk toward a held pointer.
     const k = this.keys;
@@ -883,9 +886,16 @@ export default class WorldScene extends Phaser.Scene {
         if (d > 4) { dx = tx / d; dy = ty / d; }
       }
     } else if (dx && dy) { dx *= 0.7071; dy *= 0.7071; }
-    const ox = this.px, oy = this.py;
-    if (dx && this.canStep(this.px + dx * step, this.py)) this.px += dx * step;
-    if (dy && this.canStep(this.px, this.py + dy * step)) this.py += dy * step;
+    const go = this.travelling.steer(dx, dy, this.speedMul || 1, dt);
+    dx = go.dx; dy = go.dy;
+    const ox = this.px, oy = this.py, far = SPEED * go.k * dt / 1000;
+    // Fast moves go in small steps, so a slow frame never jumps a wall or a doorway.
+    const hops = Math.max(1, Math.ceil(far / 5)), step = far / hops;
+    for (let i = 0; i < hops && (dx || dy); i++) {
+      if (dx && this.canStep(this.px + dx * step, this.py)) this.px += dx * step;
+      if (dy && this.canStep(this.px, this.py + dy * step)) this.py += dy * step;
+      if (this.exitArmed && this.area.exits && this.area.exits[this.tileAt(this.px, this.py)]) break;
+    }
     if (dx || dy) { this.faceUp = dy < 0 && Math.abs(dy) >= Math.abs(dx); this.dir8 = dirOf(dx, dy); }
     const moving = ox !== this.px || oy !== this.py;
     this.walkT = moving ? this.walkT + dt : 0;
@@ -898,6 +908,7 @@ export default class WorldScene extends Phaser.Scene {
       this.player.setPosition(this.snap(this.px), this.snap(this.py) - (stepFrame ? 1 : 0));
     }
     this.playerSh.setPosition(this.snap(this.px), this.snap(this.py) - 1);
+    this.travelling.draw(moving, dt);
 
     // Blink while safe from wisps.
     if (this.invuln > 0) this.invuln -= dt;
@@ -920,7 +931,7 @@ export default class WorldScene extends Phaser.Scene {
       if (this.free(nx, ny) && !this.area.exits?.[this.tileAt(nx, ny)]) { w.x = nx; w.y = ny; } else { w.think = 0; }
       w.img.setPosition(Math.round(w.x), Math.round(w.y - 3 + Math.sin(time / 260 + w.x) * 2));
       w.sh.setPosition(Math.round(w.x), Math.round(w.y) - 1);
-      if (this.invuln <= 0 && this.near(w, 11)) { this.meetWisp(w); break; }
+      if (this.invuln <= 0 && !this.travelling.dashing && this.near(w, 11)) { this.meetWisp(w); break; }
     }
 
     // Shards, items, exits and the gate.
@@ -979,6 +990,7 @@ export default class WorldScene extends Phaser.Scene {
     updateDoors(this);
     updatePlaques(this, talkTo);
     this.moveCamera();
+    this.travelling.update(time, talkTo);
     this.guide.update(time);
   }
 }
