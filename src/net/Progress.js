@@ -128,7 +128,7 @@ export class Progress {
       changed = true;
     }
     if (!changed) return;
-    if (reset) s.enterArea(s.state.area);   // put everything back on the map
+    if (reset) s.enterArea(s.world.start);   // everyone begins again at the beginning, with everything back on the map
     this.clearTaken();
     s.refresh();
     s.save();

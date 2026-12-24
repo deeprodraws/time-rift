@@ -10,7 +10,8 @@ import { floatText, burst } from '../ui.js';
 import { sfx } from '../sfx.js';
 import { heroFrame } from '../heroanim.js';
 import { Anchors, openSpots } from './anchors.js';
-import { jumpBetween } from './jump.js';
+import { jumpBetween, jumpToEra } from './jump.js';
+import { markVisit, snapshot, canLeaveEra } from './eras.js';
 import { roadsIn, rideIn, onTheClock, RIDE_INFO } from './where.js';
 import { loadRide, rideReady, makeRide, turnRide, placeRide, rideShadow, dropRide, sit } from './rides.js';
 
@@ -46,11 +47,15 @@ export class Travel {
 
   // ---------- once per area ----------
 
+  // Just before another area opens.
+  leave() { try { snapshot(this.S); } catch (err) { console.error('Era picture:', err); } }
+
   enter() {
     const S = this.S;
     this.layer = S.layer;
     this.ride = null; this.dashLeft = 0;
     this.roads = roadsIn(S);
+    markVisit(S, !this.entered); this.entered = true;
     this.anchors.build();
     const trial = S.cfg.trial, kind = this.useRides ? rideIn(S) : null, had = this.riding || !!trial;
     if (trial && trial.wake && this.anchors.list.length) {   // the test menu's anchor visit: all awake, and you beside one
@@ -252,36 +257,74 @@ export class Travel {
     if (this.nearRide()) { this.mount(); return true; }
     const at = this.anchors.here();
     if (!at) return false;
-    if (this.anchors.awake().length < 2) { this.anchors.sign.nudge(); sfx.play('talk'); return true; }
+    if (this.anchors.awake().length < 2 && !canLeaveEra(this.S)) { this.anchors.sign.nudge(); sfx.play('talk'); return true; }
     if (onTheClock(this.S)) { this.no(); return true; }
-    this.anchors.open(at, to => this.warp(at, to));
+    this.anchors.open(at, (era, to) => this.warp(at, to, era));
     return true;
   }
 
-  warp(from, to) {
-    const S = this.S, layer = S.layer, r = this.ride, st = S['c' + (/^ch(\d+)-/.exec(S.cfg.chapter.id) || [])[1]];
+  // Everything that makes up the hero right now.
+  parts() {
+    const S = this.S, r = this.ride, st = S['c' + (/^ch(\d+)-/.exec(S.cfg.chapter.id) || [])[1]];
+    return [S.player, S.playerSh, S.through, ...(this.riding && r ? [r.base, r.top] : []), S.horse, S.horseTop, S.carried, st && st.carryImg]
+      .filter((p, i, a) => p && p.scene && a.indexOf(p) === i);
+  }
+
+  // Which player of the room you are, 0 to 3.
+  seat() { const p = this.S.peers; return p ? Math.max(0, Object.keys(p.room.players).sort().indexOf(p.uid)) % 4 : 0; }
+
+  // At an entrance, too, the second to fourth player each stand a step to the side.
+  stepAside() {
+    const S = this.S, seat = this.seat(), x = S.px, y = S.py;
+    if (!seat) return;
+    const at = [[16, 0], [0, 16], [0, -16], [-16, 0], [16, 16], [16, -16]].map(([dx, dy]) => ({ x: x + dx, y: y + dy }))
+      .filter(p => S.free(p.x, p.y) && !(S.area.exits || {})[S.tileAt(p.x, p.y)])[seat - 1];
+    if (!at) return;
+    S.px = at.x; S.py = at.y;
+    S.player.setPosition(S.snap(S.px), S.snap(S.py)); S.playerSh.setPosition(S.snap(S.px), S.snap(S.py) - 1);
+  }
+
+  // Stand just in front of a stone, facing us. In a room everyone has a spot of their own,
+  // so friends who jump to the same stone do not land on top of each other.
+  standAt(to) {
+    const S = this.S, mine = [[0, 14], [18, 8], [-18, 8], [0, 26]][this.seat()];
+    const at = [mine, [0, 14], [14, 4], [-14, 4], [0, 0]].map(([x, y]) => ({ x: to.x + x, y: to.y + y })).find(p => S.free(p.x, p.y)) || to;
+    S.px = at.x; S.py = at.y; S.dir8 = 2; this.dir = { x: 0, y: 1 };
+    if (S.sheet8 && !this.riding) S.player.setTexture(S.sheet8, heroFrame(2, 0));
+    S.player.setPosition(S.snap(S.px), S.snap(S.py));
+    S.playerSh.setPosition(S.snap(S.px), S.snap(S.py) - 1);
+    if (this.riding && this.ride) { turnRide(this.ride, 1, 0); this.draw(false, 0); }
+  }
+
+  // Jump to a stone here, or (era: an area id) to a place in another era.
+  warp(from, to, era) {
+    const S = this.S;
+    if (S.leaving) return;                // already on the way to somewhere, or to the boss
+    if (onTheClock(S)) { this.no(); return; }
     S.leaving = true;                     // nobody can talk to you or move you on the way
     this.bar.clear();
     S.hint.setText('');
-    const parts = [S.player, S.playerSh, S.through, ...(this.riding && r ? [r.base, r.top] : []), S.horse, S.horseTop, S.carried, st && st.carryImg]
-      .filter((p, i, a) => p && p.scene && a.indexOf(p) === i);
-    jumpBetween(S, {
-      parts, from, to,
-      place: () => {
-        // stand just in front of the stone, facing us
-        const at = [[0, 14], [14, 4], [-14, 4], [0, 0]].map(([x, y]) => ({ x: to.x + x, y: to.y + y })).find(p => S.free(p.x, p.y)) || to;
-        S.px = at.x; S.py = at.y; S.dir8 = 2; this.dir = { x: 0, y: 1 };
-        if (S.sheet8 && !this.riding) S.player.setTexture(S.sheet8, heroFrame(2, 0));
-        S.player.setPosition(S.snap(S.px), S.snap(S.py));
-        S.playerSh.setPosition(S.snap(S.px), S.snap(S.py) - 1);
-        if (this.riding) { turnRide(r, 1, 0); this.draw(false, 0); }
-      },
+    const trip = era ? jumpToEra(S, {
+      parts: () => this.parts(), from, name: S.world.areas[era].name,
+      arrive: () => {
+        S.enterArea(era, to.a ? { x: to.x, y: to.y + 14 } : null, to.at || undefined);
+        this.enter();                    // stones and rides stand there before anyone sees it
+        if (to.a) this.standAt(to); else this.stepAside();
+        S.moveCamera();
+        return this.anchors.list.find(v => v.x === to.x && v.y === to.y) || null;
+      }
+    }) : jumpBetween(S, {
+      parts: this.parts(), from, to,
+      place: () => this.standAt(to),
       look: (x, y) => { const px = S.px, py = S.py; S.px = x; S.py = y; S.moveCamera(); S.px = px; S.py = py; }
-    }).catch(err => console.error('Rift Anchor:', err)).then(() => {
-      if (S.layer !== layer) return;
+    });
+    trip.catch(err => console.error('Rift Anchor:', err)).then(() => {
+      // The boss fight may have begun meanwhile (a friend walked into the rift): stay out of its way.
+      if (!S.sys.isActive() || (S.peers && S.peers.going)) return;
       S.leaving = false;
       S.closedOverlayAt = 0;
-      if (S.sys.isActive()) { S.moveCamera(); S.save(); }
+      S.moveCamera();
+      S.save();
     });
   }
 }
