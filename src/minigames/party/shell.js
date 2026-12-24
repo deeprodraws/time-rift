@@ -39,7 +39,7 @@ export class Shell {
     this.chapter = o.chapter || +(((S.cfg && S.cfg.chapter && S.cfg.chapter.id) || '').match(/\d+/) || [0])[0];
     this.land = landOf(this.chapter);
     // the facts were written for cards
-    this.goal = game.solo || spec.mode === 'spot' ? game.line : (spec.goal || game.line).replace(/\bcard\b/, 'crate').replace(/^Tap the/, 'Jump the');
+    this.goal = game.solo || game.ownGoal || spec.mode === 'spot' ? game.line : (spec.goal || game.line).replace(/\bcard\b/, 'crate').replace(/^Tap the/, 'Jump the');
     this.facts = cheerful(spec);
     paintProps(S);
     this.view = S.add.container(0, 0); root.add(this.view);
@@ -99,19 +99,20 @@ export class Shell {
   shake(s = 0.25) { this.shakeT = Math.max(this.shakeT, s); }
   tween(o) { return this.S.tweens.add(o); }
 
-  // The plank at the top: a small line over a big one.
-  ask(small, big, col = CREAM) {
+  // The plank at the top: a small line over a big one. even: both lines matter, so both are big.
+  ask(small, big, col = CREAM, even = false) {
     if (this.said === small + '|' + big) return;
     this.said = small + '|' + big;
-    this.plankS.setText(small); this.plankB.setColor(col).setText(big);
+    this.plankS.setText(small).setColor(even ? CREAM : '#c9b8ff'); this.fit(this.plankS, 296, 18, even ? 16 : 12); this.plankS.setY(even ? 12 : 10);
+    this.plankB.setColor(col).setText(big);
     this.fit(this.plankB, 292, small ? 25 : 34, 16);
-    this.plankB.setY(small ? 27 : 21);
+    this.plankB.setY(even ? 28 : small ? 27 : 21);
     this.plank.setScale(1, 0.7); this.tween({ targets: this.plank, scaleY: 1, duration: 160, ease: 'Back.easeOut' });
   }
   // The big word in the middle ("Swap!").
-  shout(s, col = GOLD) {
+  shout(s, col = GOLD, y = 112, size = 16) {
     if (this.big) this.big.destroy();
-    const b = this.big = txt(this.S, W / 2, 112, s, { title: true, size: 16, color: col, ox: 0.5, oy: 0.5 }).setStroke('#120a18', 6).setScale(0.3);
+    const b = this.big = txt(this.S, W / 2, y, s, { title: true, size, color: col, ox: 0.5, oy: 0.5 }).setStroke('#120a18', 6).setScale(0.3);
     this.hud.add(b);
     this.tween({ targets: b, scale: 1, duration: 200, ease: 'Back.easeOut' });
     this.tween({ targets: b, alpha: 0, delay: 850, duration: 250, onComplete: () => b.destroy() });
@@ -354,12 +355,12 @@ export class Shell {
     if (this.game.look) this.game.look(this, p, dt);
     p.walkT = p.mv && !p.z ? p.walkT + dt * 1000 : 0;
     const f = p.fall ? Math.min(1, p.fall) : 0;
-    const x = snap(p.x, 1), y = snap(p.y - (p.z || 0) + f * f * 90, 1);
+    const x = snap(p.x, 1), y = snap(p.y - (p.z || 0) - (p.up || 0) + f * f * 90, 1);
     if (p.sheet) p.img.setFrame(heroFrame(p.fall ? Math.floor(p.fall * 14) % 8 : p.stun > 0 ? Math.floor(this.t * 16) % 8 : p.dir, p.dash > 0 ? 130 : p.walkT));
     p.img.setPosition(x, y).setScale(1 - f * 0.55).setAlpha(f ? 1 - f * f : p.blink > this.t ? (Math.floor(this.t * 14) % 2 ? 0.45 : 1) : 1);
     p.img.sy = p.fall ? -999 : p.y;
     const hide = p.fall > 0 || p.hidden;
-    p.sh.setPosition(x, snap(p.y - 1, 1)).setVisible(!hide).setScale(p.z ? Math.max(0.5, 1 - p.z / 90) : 1);
+    p.sh.setPosition(x, snap(p.y - 1 - (p.up || 0), 1)).setVisible(!hide).setScale(p.z ? Math.max(0.5, 1 - p.z / 90) : 1);
     p.img.setVisible(!p.hidden && f < 1);
     p.tag.setPosition(x, y - 37).setVisible(!hide && !((p.me || (p.bot && this.game.quietNames)) && this.t > 4));
     if (p.mark) p.mark.setPosition(x, y - 42 + Math.sin(this.t * 6) * 1.5).setVisible(!hide && this.t <= 4 ? false : !hide);
@@ -373,7 +374,7 @@ export class Shell {
     }
     let sx = 0, sy = 0;
     if (this.shakeT > 0) { this.shakeT -= dt; const a = this.shakeT * 12; sx = (Math.random() - 0.5) * a; sy = (Math.random() - 0.5) * a; }
-    this.world.setPosition(snap(-this.camX + sx, 1), snap(sy, 1));
+    this.world.setPosition(snap(-this.camX + sx, 1), snap(-(this.camY || 0) + sy, 1));
   }
 
   down(e) {
@@ -440,7 +441,7 @@ export class Shell {
     const stars = this.won ? Math.max(1, this.game.stars(this, me)) : 0;
     progressHook('learn', S, { spec: this.spec, won: this.won, stars, cls: S.myCls });
     sfx.play(this.won ? 'win' : 'lose');
-    this.hud.setVisible(false); this.world.setVisible(false); this.camX = 0;
+    this.hud.setVisible(false); this.world.setVisible(false); this.camX = 0; this.camY = 0;
     card.removeAll(true);
     card.add(S.add.rectangle(0, 0, W, H, 0x120a20, 0.5).setOrigin(0));
     const order = this.players.filter(p => !p.gone).sort((a, b) => b.score - a.score);

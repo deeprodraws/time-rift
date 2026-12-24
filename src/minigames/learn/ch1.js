@@ -89,7 +89,7 @@ export const LEARN = {
   // The Canal Overseer. Rebuild the chains that run from farming to
   // civilization, as section 1.2 and 1.3 tell them.
   canals: {
-    mode: 'order',
+    mode: 'order', party: 'canals',
     goal: 'Put each chain in order, cause first',
     rounds: 2,
     chains: [
