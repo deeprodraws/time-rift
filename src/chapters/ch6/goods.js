@@ -40,7 +40,7 @@ export const FOLK = {
 };
 
 const AUTUMN = ['#5e2f26', '#8c4426', '#b8642c', '#dc9038', '#f4c258'], AMBER = ['#5a4424', '#806228', '#aa8630', '#d0ac44', '#ecd272'], LEAF = ['#28482e', '#3a6438', '#548244', '#7aa452', '#a8c86c'], PINE = ['#1c3630', '#28493c', '#386048', '#517c56', '#7a9c6a'], MAY = ['#8a4a6a', '#b86a86', '#dc94a6', '#f2bec4', '#fff0ec'], GRAPE = ['#2f4a2c', '#44683a', '#648a46', '#8eae58', '#bcd078'];
-const fourLegs = (p, o) => {   // a lean animal seen from the side, facing left. f moves its legs and head
+export const fourLegs = (p, o) => {   // a lean animal seen from the side, facing left. f moves its legs and head
   const { R, E } = p, c = o.c, d = sh(c, -0.9), l = sh(c, 0.7), f = o.f, y = o.y, L = o.leg, x = o.x || 0; p.cast(x + 6, o.h - 2, o.len, 3);
   for (const [k, q] of [[8, f ? 1 : 0], [o.len, f ? -1 : 0]]) { R(d, x + k + 2 - q, y + 4, 2, L); R(c, x + k + q, y + 5, 2, L); R('#2a2028', x + k + q, y + 4 + L, 2, 2); R('#2a2028', x + k + 2 - q, y + 3 + L, 2, 2); }
   E(d, x + 8 + o.len / 2, y + 1, o.len / 2 + 2, o.fat + 0.8); E(c, x + 7.5 + o.len / 2, y, o.len / 2 + 2, o.fat); E(l, x + 6 + o.len / 2, y - o.fat * 0.5, o.len / 2 - 1, o.fat * 0.42);
@@ -50,11 +50,11 @@ const sheep = f => p => { fourLegs(p, { c: '#e6dcc8', len: 11, y: 9, leg: 3, fat
 const cow = f => p => { fourLegs(p, { c: '#9a5a3a', len: 21, y: 12, leg: 7, fat: 5.4, h: 28, f }); const { R, E } = p, hy = f ? 9 : 6; E('#ece0cc', 21, 11, 4, 3); E('#ece0cc', 13, 14, 2.6, 2); E('#8a4e32', 6.5, hy + 4, 4.4, 3.6); E('#ece0cc', 4, hy + 5, 2.4, 2.4); R('#2a2028', 5, hy + 2, 1, 1); R('#e8dcc0', 6, hy - 1, 1, 3); R('#e8dcc0', 9, hy - 1, 1, 3); R('#8a4e32', 31, 10, 1, 8); R('#4a2e24', 30, 17, 2, 3); };
 const horse = f => p => { fourLegs(p, { c: '#b08050', len: 21, y: 16, leg: 9, fat: 5.6, h: 34, f }); const { R, E } = p, hy = f ? 6 : 3; for (let i = 0; i < 9; i++) { R('#b08050', 7 + i * 0.4, hy + 3 + i, 6, 2); R('#3a2824', 12 + i * 0.4, hy + 1 + i, 3, 3); } E('#a87848', 6, hy + 4, 4, 3); E('#8a6040', 3, hy + 6, 2.4, 2); R('#2a2028', 6, hy + 3, 1, 1); R('#8a6040', 9, hy - 1, 2, 3); for (let i = 0; i < 12; i++) R('#3a2824', 31 + Math.sin(i / 4) * 1.2, 14 + i, 2, 1); R('#8a2f34', 15, 9, 10, 8); R('#e0b048', 15, 15, 10, 1); R('#5a3a28', 16, 8, 7, 3); };
 // a market booth 30 wide under a striped cloth. what: a list of colours laid out on the board, or a painter
-const booth = (a, c, what) => [30, 36, p => build(p, b => {
+export const booth = (a, c, what) => [30, 36, p => build(p, b => {
   const F = 34; p.cast(3, 34, 24, 3); b.box(3, 9, 2, F - 9, 2, round('#7a5236')); b.box(25, 9, 2, F - 9, 2, round('#7a5236')); b.box(5, 12, 20, 10, -7, '#4a3238'); b.box(2, F - 13, 26, 3, 6, wood('#b08450', 7, false)); b.box(3, F - 10, 24, 9, 2, wood('#8a6040', 4)); what(b, F - 13);
   b.fill(0, 3, 30, 10, 9, (X, Y, i, j) => tones(Math.floor(i / 5) % 2 ? c : a)[j < 2 ? 4 : j > 7 ? 1 : 3], (i, j) => j < 8 || i % 5 > 0 && i % 5 < 4 ? j * 0.2 : false);
 })];
-const heap = (cols, r = 2) => (b, y) => { for (let i = 0; i < 4; i++) for (let k = 0; k < 3; k++) b.ball(5 + i * 6 + (k === 2 ? 1.5 : k * 3), y - (k === 2 ? 3 : 1), r, r, 8 + k * 0.4, cols[i % cols.length]); };
+export const heap = (cols, r = 2) => (b, y) => { for (let i = 0; i < 4; i++) for (let k = 0; k < 3; k++) b.ball(5 + i * 6 + (k === 2 ? 1.5 : k * 3), y - (k === 2 ? 3 : 1), r, r, 8 + k * 0.4, cols[i % cols.length]); };
 const cog = (stripe, col, flag) => afloat(112, 82, b => {   // a round bellied trading ship with a castle at each end
   hull(b, 8, 54, 94, 24, 0, '#94643e', { bow: 12, stern: 7, top: u => 4 - Math.max(0, 0.14 - u) * 34 - Math.max(0, u - 0.8) * 26, wale: '#5e3e2c', low: '#5a3c34' }); mast(b, 53, 4, 54); b.box(49, 12, 11, 7, 9, round('#8a6040')); 
   b.box(30, 19, 48, 2, 12, round('#8a6040', false)); b.fill(31, 21, 46, 27, 11, (X, Y, i, j) => step(tones(Math.floor(i / 8) % 2 ? col : stripe), 0.8 - Math.abs(i / 46 - 0.34) * 0.5 - (j > 23 ? 0.24 : 0), X, Y), (i, j) => j < 26 - Math.sin(i / 46 * Math.PI) * 4 && i >= 1 - Math.sin(j / 8) && i < 45 + Math.sin(j / 8) ? Math.sin(j / 27 * Math.PI) * 4 : false);

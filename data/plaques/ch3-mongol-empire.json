@@ -1,19 +1,37 @@
 {
   "steppe": [
     {"at": [4, 10], "name": "Home on Wheels", "text": ["Mongols used oxen to haul their tents on huge wagons when they moved with the seasons.", "Movable homes made them one of the most mobile societies of their age."]},
-    {"at": [22, 30], "name": "Felt Gathering Ground", "text": ["A kuriltai was a meeting of Mongol chiefs that chose the supreme ruler.", "In 1206 Temujin was named Chinggis Khan, ruler of all the Mongol tribes."]}
+    {"at": [22, 30], "name": "Felt Gathering Ground", "text": ["A kuriltai was a meeting of Mongol chiefs that chose the supreme ruler.", "In 1206 Temujin was named Chinggis Khan, ruler of all the Mongol tribes."]},
+    {"at": [24, 15], "name": "Living from the Herds", "text": ["Mongols depended on their sheep for food, clothing and shelter.", "They followed the grass with their animals and rode both horses and camels."]},
+    {"at": [31, 22], "name": "The Deadly Bow", "text": ["A Mongol rider could empty a quiver of arrows with great aim while the horse kept running.", "Lances, hatchets and iron maces were for close fighting."]},
+    {"at": [44, 16], "name": "The Boy Temujin", "text": ["Temujin lost his father young and had to fight to keep his family alive.", "Within about ten years he had beaten his rivals and united the tribes."]}
   ],
   "khwarazm": [
     {"at": [23, 19], "name": "City Walls", "text": ["The great cities of Khwarazm were besieged and stormed one after another.", "The Mongols used siege weapons and tactics they had perfected in North China."]},
-    {"at": [44, 9], "name": "River Floodgate", "text": ["At Gurganj, the old capital of Khwarazm, the Mongols opened the floodgates of a nearby river and flooded the city."]}
+    {"at": [44, 9], "name": "River Floodgate", "text": ["At Gurganj, the old capital of Khwarazm, the Mongols opened the floodgates of a nearby river and flooded the city."]},
+    {"at": [16, 16], "name": "Machines from China", "text": ["Early on, the Mongols had trouble with walled cities.", "Captured Chinese craftsmen taught them to build siege engines, and then few walls could stop them."]},
+    {"at": [40, 10], "name": "The Shah and the Caravan", "text": ["Chinggis Khan sent a trade caravan to open friendly ties with Khwarazm.", "It was destroyed, and Muhammad Shah would not make it right. That choice brought war to his land."]},
+    {"at": [38, 27], "name": "Cities on the Silk Road", "text": ["Khwarazm held some of the great trading cities of Central Asia.", "Many were ruined in the war. In time, trade and crafts grew again under Mongol rule."]}
   ],
   "karakorum": [
-    {"at": [28, 9], "name": "Palace of Tents", "text": ["Chinggis Khan would not live in conquered cities. At Karakorum he lived in a lavish palace of tents with gilded pillars.", "Here he met scholars, engineers and holy men from across his empire."]}
+    {"at": [28, 9], "name": "Palace of Tents", "text": ["Chinggis Khan would not live in conquered cities. At Karakorum he lived in a lavish palace of tents with gilded pillars.", "Here he met scholars, engineers and holy men from across his empire."]},
+    {"at": [31, 17], "name": "A Capital on the Grass", "text": ["Karakorum was the Mongol capital from about 1220 to 1260.", "Clever people from every part of the empire were called here to serve the khan."]},
+    {"at": [22, 20], "name": "One Law for All", "text": ["Chinggis Khan gave his empire a written code of laws, and special police enforced it.", "It was meant to stop the feuds that had long split the nomad peoples."]},
+    {"at": [18, 13], "name": "Many Faiths", "text": ["Muslims, Buddhists, Daoists and Christians could all worship freely under the Mongols.", "Holy men of different faiths came to the khan's court."]},
+    {"at": [42, 22], "name": "Riders with News", "text": ["A special force of messengers carried orders across the empire.", "They bound their bodies tight to stay in the saddle for days and changed horses along the way."]}
   ],
   "rus": [
-    {"at": [46, 27], "name": "Cathedral of Saint Sophia", "text": ["When the Mongols destroyed Kiev, Russia's greatest city, this cathedral was spared.", "The rest of the city was looted and burned."]}
+    {"at": [46, 27], "name": "Cathedral of Saint Sophia", "text": ["When the Mongols destroyed Kiev, Russia's greatest city, this cathedral was spared.", "The rest of the city was looted and burned."]},
+    {"at": [12, 21], "name": "Why Winter?", "text": ["The Mongols chose to fight Russia in winter.", "Frozen ground gave their horses good footing, and frozen rivers became roads to the cities."]},
+    {"at": [30, 10], "name": "Saved by Submitting", "text": ["Prince Alexander Nevsky of Novgorod gave in to Mongol demands for a time.", "That is largely why his city was spared."]},
+    {"at": [24, 20], "name": "The Spring Thaw", "text": ["In spring the ice melted and the roads turned to deep mud.", "Horses could not move well in it, so Batu's army turned back and waited for winter."]},
+    {"at": [39, 33], "name": "Two Centuries of Tribute", "text": ["After the conquest, Russian princes had to obey the khan of the Golden Horde and pay him tribute.", "It went on for nearly two and a half centuries."]}
   ],
   "silk": [
-    {"at": [27, 9], "name": "Merchant Rest Station", "text": ["The Mongols set up rest stations for tired merchants and protected caravans on the Silk Roads.", "This encouraged trade and travel across Asia."]}
+    {"at": [27, 9], "name": "Merchant Rest Station", "text": ["The Mongols set up rest stations for tired merchants and protected caravans on the Silk Roads.", "This encouraged trade and travel across Asia."]},
+    {"at": [8, 18], "name": "Safe Roads", "text": ["One ruler's law now reached most of the way across Asia.", "Merchants could travel farther and more safely than before."]},
+    {"at": [55, 24], "name": "Kubilai's Court", "text": ["Kubilai Khan ruled China but wanted to keep Mongol ways too.", "He welcomed travelers, scholars and people of many religions to his court."]},
+    {"at": [22, 22], "name": "The Battle That Stopped Them", "text": ["In 1260 an army from Egypt under Baibars beat the Mongols.", "Baibars had once been captured by Mongols and sold as a slave."]},
+    {"at": [12, 23], "name": "The Unseen Traveler", "text": ["The same safe roads that carried silk also carried disease.", "Most fatal of all was the plague that later reached the Middle East and Europe."]}
   ]
 }

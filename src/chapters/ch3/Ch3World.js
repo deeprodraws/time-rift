@@ -36,6 +36,8 @@ import { PEOPLE } from '../../core/people.js';
 import { updateDoors } from '../../core/doors.js';
 import { updatePlaques, readPlaque, nearPlaque } from '../../core/plaques.js';
 import { CH3_TILES, CH3_PEOPLE, paintCh3Map, makeCh3Sprites } from './art.js';
+import { WORLDS } from './worlds.js';
+import { buildWorld, tickWorld, paintWorlds } from '../../core/worldkit.js';
 import { horseKey, horseFace, HORSE_FRAMES, HORSE_LIFT, RIDER_LEGS } from './horse.js';
 
 // Added before the game boots, so the boot scene paints these people with everyone else.
@@ -60,6 +62,7 @@ export default class Ch3World extends WorldScene {
 
   create() {
     makeCh3Sprites(this);
+    paintWorlds(this, WORLDS);
     this.mounted = null;
     this.goalArrow = null; this.goalPick = null;
     this.stamina = 100;
@@ -106,6 +109,12 @@ export default class Ch3World extends WorldScene {
   }
 
   paintArea() {
+    if (WORLDS[this.state.area]) {   // painted by worlds.js instead, so only the size of the map is needed
+      for (const k of ['c3_blank', 'c3_blank_b']) if (!this.textures.exists(k)) this.textures.createCanvas(k, 2, 2);
+      this.groundKey = 'c3_blank';
+      const cols = Math.max(...this.rows.map(r => r.length)), rows = this.rows.length;
+      return { cols, rows, width: cols * TILE, height: rows * TILE };
+    }
     const exits = this.area.exits || {};
     const painted = this.rows.map(row => row.replace(/./g, ch => (exits[ch] && exits[ch].as) || ch));
     return paintCh3Map(this, 'worldmap', painted, { area: this.area.look || 'steppe' });   // the core uses this as this.map
@@ -119,6 +128,7 @@ export default class Ch3World extends WorldScene {
     this.rows = m;
     this.paintArea();
     this.placeNewProps();
+    if (this.c3turn) this.c3turn();
   }
 
   // A change can put a prop on the map (a broken gate, a heap of rubble) while
@@ -151,7 +161,14 @@ export default class Ch3World extends WorldScene {
     this.followers = []; this.runners = []; this.horse = null;
     this.propTiles = new Set();
     this.propsReady = false;
+    const world = WORLDS[id];
+    if (world && world.sprites && !area._drawn) {   // the same animals and engines, better drawn
+      const to = o => (o && world.sprites[o.sprite] ? { ...o, sprite: world.sprites[o.sprite] } : o), all = o => o && Object.fromEntries(Object.entries(o).map(([k, v]) => [k, to(v)]));
+      area.walkers = (area.walkers || []).map(to); area.npcs = all(area.npcs); area.props = all(area.props); area.runner = to(area.runner); area._drawn = true;
+    }
+    this.c3turn = null; this.placed = null;
     super.enterArea(id, pos, fromExit);
+    this.placed = world ? buildWorld(this, world) : null;
     this.placeNewProps();   // the ones the core just placed
     this.propsReady = true;
     if (this.mounted === null) this.mounted = !!this.state.flags.horse;
@@ -482,6 +499,7 @@ export default class Ch3World extends WorldScene {
   update(time, delta) {
     const dt = Math.min(delta, 100);
     this.dialog.update(dt);
+    if (this.placed) tickWorld(this, this.placed, time);
 
     for (const m of this.motes) {
       m.x += m.vx * dt / 1000;
@@ -813,7 +831,7 @@ export default class Ch3World extends WorldScene {
   sortLayer() {
     // Draw order by feet. A horse and rider sort as one: horse, rider, then what is in front of him.
     const list = this.layer.list;
-    const key = o => (o === this.player ? this.py + 0.5 : o === this.carried ? this.py + 0.6 : o.sortY ?? o.y);
+    const key = o => (o === this.player ? this.py + 0.5 : o === this.carried ? this.py + 0.6 : o.sortY ?? o.zy ?? o.y);
     for (let i = 3; i < list.length; i++) {
       const o = list[i], ko = key(o);
       let j = i - 1;

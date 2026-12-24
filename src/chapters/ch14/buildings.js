@@ -14,7 +14,7 @@ const make = (w, h, f) => [w, h, p => { cast(p, w, h); build(p, f); }];
 
 // ---------------------------------------------------------------- snow
 // Remember how far everything stands out, then lay snow wherever something juts out under open air.
-const snowfall = (b, f, deep = 4) => {
+export const snowfall = (b, f, deep = 4) => {
   const { W, H } = b, Z = new Float32Array(W * H).fill(-60), put = b.fill, bare = []; b.bare = (...r) => bare.push(r);
   b.fill = (x, y, w, h, z, m, inside, glow) => { let q = 0; const g = typeof m === 'string' ? (c => () => c)(rgb(m)) : m; put(x, y, w, h, z, (X, Y, i, j, a, c) => { const v = g(X, Y, i, j, a, c); if (v) Z[Y * W + X] = z + q; return v; }, inside ? (i, j) => { const r = inside(i, j); q = typeof r === 'number' ? r : 0; return r; } : null, glow); };
   f(b); b.fill = put;
@@ -25,9 +25,9 @@ const snowfall = (b, f, deep = 4) => {
   }
   for (const [x, y, t, down, z] of laid) for (let k = 0; k < t && y + k < H; k++) if (Z[(y + k) * W + x] > -50) put(x, y + k, 1, 1, Math.max(z, Z[(y + k) * W + x]) + 0.5, () => SNOW[Math.max(0, (k === t - 1 && t > 1 ? 1 : k ? 3 : 4) - (down ? 1 : 0))]);
 };
-const winter = (w, h, f, deep) => [w, h, p => { cast(p, w, h); build(p, b => snowfall(b, f, deep)); }];
+export const winter = (w, h, f, deep) => [w, h, p => { cast(p, w, h); build(p, b => snowfall(b, f, deep)); }];
 // a roof material with snow lying over the upper part of it
-const snowy = (m, cover = 0.6, s = 1) => (x, y, i, j, w, h) => { const e = h * cover + (noise(x, 3, 11, s) - 0.5) * h * 0.7 + (noise(x, y, 4, s + 1) - 0.5) * 3; return j < e - 1.4 ? step(SNOW, 0.74 + (noise(x, y, 9, s) - 0.5) * 0.6 - (hash(x, y, s) > 0.93 ? 0.2 : 0), x, y) : j < e ? SNOW[1] : m(x, y, i, j, w, h); };
+export const snowy = (m, cover = 0.6, s = 1) => (x, y, i, j, w, h) => { const e = h * cover + (noise(x, 3, 11, s) - 0.5) * h * 0.7 + (noise(x, y, 4, s + 1) - 0.5) * 3; return j < e - 1.4 ? step(SNOW, 0.74 + (noise(x, y, 9, s) - 0.5) * 0.6 - (hash(x, y, s) > 0.93 ? 0.2 : 0), x, y) : j < e ? SNOW[1] : m(x, y, i, j, w, h); };
 
 // ---------------------------------------------------------------- materials
 export const logs = (hex, H = 5) => (x, y, i, j) => { const t = tones(hex), r = Math.floor(j / H), d = j % H; if (d === H - 1) return t[0]; const kx = Math.floor(i / 17), k = hash(kx, r, 6) > 0.72 && Math.abs(i - kx * 17 - 8) < 2 && (d === 1 || d === 2); return k ? t[d === 1 ? 0 : 1] : step(t, 0.86 - d / (H - 1) * 0.6 + (noise(i + r * 37, r * 11, 8, 2) - 0.5) * 0.34 + (hash(r, 2, 5) - 0.5) * 0.14, x, y); };
@@ -38,7 +38,7 @@ const facets = hex => (x, y, i, j) => { const t = tones(hex), a = (i + (Math.flo
 const hide = hex => (x, y, i, j, w) => { const t = tones(hex), k = Math.floor((i + j * 0.12) / 13), r = Math.floor((j + k * 5) / 15), sx = (i + j * 0.12) % 13, sy = (j + k * 5) % 15; return sx < 1 || sy < 1 ? t[(x + y) % 3 ? 0 : 3] : step(t, 0.36 + hash(k, r, 4) * 0.34 + (noise(x, y, 6, 4) - 0.5) * 0.4 - (i > w * 0.62 ? 0.22 : 0), x, y); };
 
 // ---------------------------------------------------------------- parts
-const cross = (b, cx, y, z = 4, hex = '#e8b84a') => { b.box(cx - 1, y, 2, 11, z, hex); b.box(cx - 2, y + 1, 4, 1, z, hex); b.box(cx - 4, y + 3, 8, 2, z, hex); b.box(cx - 3, y + 7, 3, 1, z, hex); b.box(cx, y + 8, 3, 1, z, hex); };
+export const cross = (b, cx, y, z = 4, hex = '#e8b84a') => { b.box(cx - 1, y, 2, 11, z, hex); b.box(cx - 2, y + 1, 4, 1, z, hex); b.box(cx - 4, y + 3, 8, 2, z, hex); b.box(cx - 3, y + 7, 3, 1, z, hex); b.box(cx, y + 8, 3, 1, z, hex); };
 // an onion dome. y is the tip, its height is 2.5 times r. look: ribs, swirl or scales
 export const onion = (b, cx, y, r, z, hex, look = 'ribs', other) => {
   const h = Math.round(r * 2.5), t = tones(hex), t2 = other ? tones(other) : t, wide = j => { const u = (j + 0.5) / h; return u < 0.36 ? r * 0.72 * (u / 0.36) ** 1.8 + 0.6 : r * Math.sin(0.7 + (u - 0.36) * 2.52) ** 0.75; }, sc = scales(hex, 4, 3);
@@ -47,7 +47,7 @@ export const onion = (b, cx, y, r, z, hex, look = 'ribs', other) => {
     const k = a * (r > 13 ? 9 : 6) + (look === 'swirl' ? j / h * 2.6 : 0); if (k % 1 < (r > 13 ? 0.2 : 0.26)) return step(t, v - 0.42, X, Y); return step(Math.floor(k) % 2 ? t2 : t, v, X, Y); }, (i, j) => Math.abs(i + 0.5 - r - 1) <= wide(j));
   b.box(cx - 2, y - 2, 4, 4, z + 1, round('#e8b84a')); cross(b, cx, y - 12, z + 1);
 };
-const drum = (b, cx, y, w, h, z, hex, n = 2) => { b.box(cx - w / 2, y, w, h, z, round(hex)); b.trim(cx - w / 2 - 1, y, w + 2, hex, 2, z + 1.5); for (let i = 0; i < n; i++) { const X = Math.round(cx - w / 2 + (i + 1) * w / (n + 1)) - 1; b.arch(X - 1, y + 4, 4, h - 6, z + 1, plain(hex, 0.8)); b.arch(X, y + 5, 2, h - 8, z - 5, '#2a2440'); } };
+export const drum = (b, cx, y, w, h, z, hex, n = 2) => { b.box(cx - w / 2, y, w, h, z, round(hex)); b.trim(cx - w / 2 - 1, y, w + 2, hex, 2, z + 1.5); for (let i = 0; i < n; i++) { const X = Math.round(cx - w / 2 + (i + 1) * w / (n + 1)) - 1; b.arch(X - 1, y + 4, 4, h - 6, z + 1, plain(hex, 0.8)); b.arch(X, y + 5, 2, h - 8, z - 5, '#2a2440'); } };
 // a steep tent roof with three faces
 export const tent = (b, cx, y, w, h, z, hex, o = {}) => { const m = o.mat || scales(hex, 5, 4), hw = j => (j + 1) / h * w / 2 + (j > h - 5 ? (j - h + 5) * 0.5 : 0); b.fill(cx - w / 2 - 3, y, w + 6, h, z, (X, Y, i, j) => { const u = (i + 0.5 - w / 2 - 3) / hw(j), c = o.snow && noise(X, Y, 5, 7) * 0.7 + (u < 0 ? 0.24 : 0.02) > 0.52 ? SNOW[u < 0 ? 4 : 2] : m(X, Y, i, j, w, h); return Math.abs(Math.abs(u) - 0.36) < 0.05 + 0.3 / hw(j) ? c.map(q => q * 1.12) : c.map(q => q * (u < -0.36 ? 1.08 : u < 0.36 ? 0.94 : 0.68)); }, (i, j) => Math.abs(i + 0.5 - w / 2 - 3) <= hw(j)); b.box(cx - w / 2 - 3, y + h, w + 6, 2, z + 1, plain(hex, 0.25)); };
 // a wall of round logs, with the ends crossing at the corners

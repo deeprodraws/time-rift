@@ -24,7 +24,8 @@ Ranking of all 81 areas: `docs/early-worlds-ranking.md`. Pictures: `tools/shots/
 - [x] Chapter 10, all five areas with height, 28 new buildings and ships, and 12 new signs (`src/chapters/ch10/worlds.js`)
 - [x] Chapter 7, all four areas with height, 37 new buildings and ships, and 18 new signs (`src/chapters/ch7/worlds.js`)
 - [x] Chapter 6: worlds and buildings of London, Godric's England, Constantinople, Russia and Amiens redone, 21 new history signs (pictures sent to D)
-- [ ] Next, one chapter at a time: 3, 4, 1, 15, 5, 2
+- [x] Chapter 3: worlds and buildings of the steppe, Khwarazm, Karakorum, Russia and the Silk Road redone, 18 new history signs, and the flood, the thaw and the broken gates follow the story (`src/chapters/ch3/worlds.js`, pictures sent to D)
+- [ ] Next, one chapter at a time: 4, 1, 15, 5, 2
 - [ ] Try the new areas on a real Chromebook
 - How to add an area: describe it in the chapter's `worlds.js`. `src/core/worldkit.js` lists what a description may hold, `terrain.js` has the ground, `town.js` and `props.js` have the pictures and people
 
