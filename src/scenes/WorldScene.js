@@ -31,6 +31,7 @@ import { updateDoors } from '../core/doors.js';
 import { updatePlaques, readPlaque, nearPlaque } from '../core/plaques.js';
 import { Guide } from '../core/guide.js';
 import { Travel } from '../core/travel/index.js';
+import { keptMap } from '../core/mapkeep.js';
 import { dirOf, heroFrame, sheetFor, DIR_SOUTH } from '../core/heroanim.js';
 import { goHome } from '../core/launch.js';
 import { sfx } from '../core/sfx.js';
@@ -232,9 +233,10 @@ export default class WorldScene extends Phaser.Scene {
     if (area.image) {
       const cols = Math.max(...this.rows.map(r => r.length)), rows = this.rows.length;
       this.map = { width: cols * TILE, height: rows * TILE, cols, rows };
-    } else if (this.mod && this.mod.paintMap) {
-      this.map = this.mod.paintMap(this, 'worldmap', painted, { indoor: this.indoor, style: area.style });
-    } else this.map = this.paintArea(painted, area);
+    } else {
+      this.map = keptMap(this, 'worldmap', this.mapSig(painted), () => (this.mod && this.mod.paintMap
+        ? this.mod.paintMap(this, 'worldmap', painted, { indoor: this.indoor, style: area.style }) : this.paintArea(painted, area)));
+    }
     this.layer = this.add.container(0, 0).setScale(this.Z);
     this.ground = this.add.image(0, 0, this.groundKey).setOrigin(0);
     this.layer.add(this.ground);
@@ -379,6 +381,9 @@ export default class WorldScene extends Phaser.Scene {
 
   // A chapter's own overworld scene can swap in its own tiles by overriding these two.
   tileSet(indoor) { return tilesFor(indoor); }
+  // Everything the painted map depends on.
+  mapSig(rows) { const a = this.area; return JSON.stringify([this.chapter.id, this.state.area, this.indoor, a.style, a.look, a.era, rows]); }
+
   paintArea(rows, area) { return paintMap(this, 'worldmap', rows, { indoor: this.indoor, style: area.style }); }
 
   showBanner(area) {
