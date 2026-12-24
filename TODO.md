@@ -14,6 +14,8 @@ Ranking of all 81 areas: `docs/early-worlds-ranking.md`. Pictures: `tools/shots/
 - [x] Chapter 9, all six areas (`src/chapters/ch9/worlds.js`)
 - [x] Chapter 8, all six areas (`src/chapters/ch8/worlds.js`)
 - [x] Chapter 14, all five areas (`src/chapters/ch14/worlds.js`)
+- [x] Real height in chapters 14, 8 and 9 (D, Dec 23: "mostly like a flat map with items on top of it"): raised ground with walls, cliffs and stairs, dark things close to the camera, haze far away
+- Every later area gets this from the start: `rise` (see `src/core/height.js`), `front` and `haze`. Then run `reach.mjs`, because raised ground closes tiles
 - [ ] Next, one chapter at a time: 11, 13, 12, 10, 7, 6, 3, 4, 1, 15, 5, 2
 - [ ] Try the new areas on a real Chromebook
 - How to add an area: describe it in the chapter's `worlds.js`. `src/core/worldkit.js` lists what a description may hold, `terrain.js` has the ground, `town.js` and `props.js` have the pictures and people

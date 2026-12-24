@@ -3,6 +3,7 @@
 
 import { sh } from '../../core/paintkit.js';
 import { houseRow } from '../../core/town.js';
+import { bank, masonry } from '../../core/height.js';
 import { land, pal, slab, cobble, planks, water, weave, mix, hash } from '../../core/terrain.js';
 
 const STONE = pal('#a08c78', '#b39f88', '#c4b098', '#d2c0a8', '#dfd0ba'), STREET = pal('#6e6670', '#807680', '#92878c', '#a49a9a', '#b6aca6'), GROUT = pal('#87756a')[0], DARKG = pal('#554c5a')[0];
@@ -12,13 +13,21 @@ const DOCKS = [[128, 160, 416], [352, 384, 448], [576, 608, 416]];   // left, ri
 
 const street = cobble(STREET, DARKG), piazza = slab(STONE, 21, 14, GROUT), band = weave(BRICK, pal('#7a463a')[0]), quay = slab(QUAY, 34, 13, pal('#66626e')[0]), deck = planks(WOOD, 6), sea = water(SEA, { lift: (x, y) => y < 356 ? -0.2 : 0 });
 
+// the city climbs from the quay in two steps; under the merchants' street the tall wall is hollowed into arched stores
+const WALLSTONE = masonry(pal('#6c5e58', '#9c8a78', '#ae9b86', '#c0ad96', '#d0bea6'), 15, 7);
+const vaults = (x, t, H, n) => { const u = x % 40 - 20, a = Math.abs(u), top = t - 17; if (H < 20 || a > 12) return WALLSTONE(x, t, H, n); const d = top < 0 ? Math.hypot(u, top) : a; return d < 9 ? (d > 7.6 ? [40, 26, 46] : (Math.floor(x / 40) % 3 ? mix([64, 42, 54], [38, 24, 44], Math.abs(top) / 14) : mix([226, 150, 76], [96, 56, 56], a / 9))) : d < 12 ? pal(Math.floor(Math.atan2(top, u) * 5) & 1 && top < 0 ? '#c8b49a' : '#dccab0')[0] : WALLSTONE(x, t, H, n); };
+const STAIR = pal('#e4d6c0', '#b8a792', '#6e605c');
+const RISE = [
+  { on: [[0, 0, 45, 15]], h: 1, look: WALLSTONE, tread: STAIR, steps: [[8, 11], [21, 24], [33, 36]] },
+  { on: [[0, 0, 45, 9]], h: 1, tall: [[30, 45, 2]], look: vaults, tread: STAIR, steps: [[3, 4], [11, 12], [22, 25], [32, 34], [40, 42]] },
+];
 function ground(S) {
-  return land(S, 'c9_genoaland', {
+  return land(S, 'c9_genoaland', { rise: RISE,
     at(x, y, n, r, m) {
       for (const [a, b, end] of DOCKS) if (y >= 320 && y < end && x >= a && x < b) return x < a + 2 || x >= b - 2 ? WOOD[0] : deck(x, y, n);
       if (y >= 334) return sea(x, y, n, r, m);
       if (y >= 320) return y > 330 && hash(x >> 1, y, 3) > 0.4 ? pal('#4f6a4a')[0] : mix(quay(x, y - 6, n, r), [30, 24, 48], 0.42);
-      if (y >= 284 + (x > 700 ? 40 : 0)) return y < 287 ? [214, 206, 192] : y < 289 ? [94, 88, 100] : quay(x, y, n, r);
+      if (y >= 272) return quay(x, y, n, r);
       const lane = 148 + Math.sin(x / 60) * 5;
       if (y < lane) { const gut = Math.abs(y - 128); return gut < 2 ? DARKG : street(x, y, n, r, m); }
       if (y < lane + 3) return pal('#b8aca0')[0];
@@ -50,18 +59,19 @@ export const GENOA = {
   set: [
     ['c9_hillrow', 400, 68, 5, 1, 44, 3], ['k_light', 62, 474],
     ['k_stallA', 272, 192, 14, 11, 19, 11], ['k_stallB', 448, 192, 27, 11, 28, 11], ['k_fishstall', 640, 288, 39, 17, 41, 17],
-    ['k_fountain', 504, 238, 30, 13, 32, 14], ['k_hoist', 262, 319, 14, 19, 15, 19], ['k_ropeposts', 152, 176, 6, 10, 6, 10],
-    ['k_cargo', 664, 318, 40, 19, 42, 19], ['k_cart', 582, 192, 35, 11, 37, 11], ['k_basket', 676, 276], ['k_south', 336, 208, 20, 12, 21, 12, { zy: 207 }], ['k_racks', 200, 318, 11, 19, 13, 19],
+    ['k_fountain', 504, 238, 30, 13, 32, 14], ['k_hoist', 262, 319, 14, 19, 15, 19], ['k_ropeposts', 152, 190, 6, 11, 10, 11],
+    ['k_cargo', 664, 318, 40, 19, 42, 19], ['k_cart', 582, 207, 35, 12, 37, 12], ['k_basket', 676, 276], ['k_south', 336, 208, 20, 12, 21, 12, { zy: 207 }], ['k_racks', 200, 318, 11, 19, 13, 19],
     ['k_barge', 440, 366], ['k_rowboat', 218, 372], ['k_rowboat', 520, 456, { flip: 1 }], ['k_barge', 300, 470, { flip: 1 }],
   ],
-  tiles: { L: 'k_lamp' }, walls: [[12, 10, 12, 10]],
-  busy: [['k_roper', 92, 180, 0], ['k_roper', 214, 180, 1], ['k_baker', 628, 292, 0], ['k_lady', 480, 246, 0], ['k_fisher', 172, 314, 0]],
+  tiles: { L: 'k_lamp' },
+  rise: RISE, haze: [120, '#f4d8bc', 0.4], front: [['k_cargo', 60, 502], ['k_barge', 250, 500], ['k_ropeposts', 420, 506], ['k_cargo', 560, 504, { flip: 1 }], ['k_barge', 690, 500, { flip: 1 }]],
+  busy: [['k_roper', 92, 194, 0], ['k_roper', 214, 194, 1], ['k_baker', 628, 292, 0], ['k_lady', 480, 246, 0], ['k_fisher', 172, 314, 0]],
   walks: [
-    { sprite: 'k_docker', path: [[36.5, 24], [36.5, 18.4], [34, 16.4]], speed: 25, pause: 1500 },
-    { sprite: 'k_porter', path: [[22, 23], [22, 18.4], [18.6, 16]], speed: 22, pause: 1900 },
+    { sprite: 'k_docker', path: [[36.5, 24], [35.6, 18.4], [35, 14.8]], speed: 25, pause: 1500 },
+    { sprite: 'k_porter', path: [[22, 23], [22.4, 18.4], [22.4, 14.8]], speed: 22, pause: 1900 },
     { sprite: 'k_mule', path: [[42, 14.6], [27, 15.4]], speed: 15, beat: 300, pause: 3600 },
     { sprite: 'k_gent', path: [[25, 8.2], [38, 8.6]], speed: 18, pause: 3000 },
-    { sprite: 'k_kid', path: [[34, 9.6], [38, 12.2], [34, 15]], speed: 36, pause: 900 },
+    { sprite: 'k_kid', path: [[33.6, 9], [33.4, 12.6], [30, 15.2]], speed: 36, pause: 900 },
   ],
   under: [{ make: glints, to: { x: 5, alpha: 0.25 }, ms: 1900 }],
   sways: [{ key: 'k_skiff', x: 330, y: 440, to: { x: 260, y: 428 }, ms: 21000 }],

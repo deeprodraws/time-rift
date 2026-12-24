@@ -3,6 +3,7 @@
 
 import { sh } from '../../core/paintkit.js';
 import { leaves } from '../../core/town.js';
+import { bank, masonry } from '../../core/height.js';
 import { land, pal, earth, grass, water, planks, mix, hash, noise, step, fineAt } from '../../core/terrain.js';
 import { roadMap } from '../../core/land.js';
 
@@ -12,13 +13,19 @@ const veld = grass(GOLD), lush = grass(GREEN), path = earth(RED), sand = earth(S
 const ROADS = [[[50, 246], [110, 262], [200, 246], [330, 226], [440, 232], [530, 214]], [[142, 304], [180, 262]], [[218, 372], [250, 330], [240, 250]], [[290, 300], [300, 250]], [[440, 232], [470, 330], [540, 366]], [[330, 226], [336, 170], [330, 140]], [[250, 340], [360, 400], [500, 410], [600, 380]]];
 const POOL = [576, 372, 44, 19];
 
+// the long wharf stands on posts over the beach, and a granite hill looks over the pool (solid, so no animal can be lost on it)
+const posts = (x, t, H, n) => { const u = (x - 72) % 27; return u < 5 ? WOOD[u < 1 ? 1 : u < 3 ? 3 : 0] : t < 5 ? WOOD[0] : mix([70, 48, 58], [150, 118, 92], t / H + (n - 0.5) * 0.3); };
+const RISE = [
+  { on: [[4, 7, 39, 8]], h: 1, look: posts, tread: pal('#c8a478', '#94704c', '#4a3428'), steps: [[6, 8], [21, 23], [37, 38]] },
+  { on: [[35, 18, 41, 19]], h: 2, look: bank(pal('#5e3a36', '#80503f', '#a0684c', '#bc8260', '#d8a27c')), rough: 7, tread: WOOD },
+];
 function ground(S) {
   const near = roadMap(S.map.width, S.map.height, ROADS), W = S.map.width;
   const dune = Array.from({ length: W }, (_, x) => 206 + Math.sin(x / 64) * 7 + noise(x, 0, 18, 3) * 10);
-  return land(S, 'c9_africaland', {
+  return land(S, 'c9_africaland', { rise: RISE,
     at(x, y, n, r, m) {
       if (y < 112) return y > 106 && (x < 64 || x >= 640) ? [240, 252, 246] : sea(x, y, n, r, m);
-      if (y < 144 && x >= 64 && x < 640) return y < 115 ? WOOD[4] : y > 140 ? WOOD[0] : deck(x, y, n);
+      if (y < 148 && x >= 64 && x < 640) return y < 115 ? WOOD[4] : y > 141 ? WOOD[0] : deck(x, y, n);
       if (y < dune[x]) return (x < 64 || x >= 640) && y < 124 ? mix(sand(x, y, n, r, m), [150, 130, 90], 0.3) : sand(x, y, n, r, m);
       const pd = Math.hypot((x - POOL[0]) / POOL[2], (y - POOL[1]) / POOL[3]) + (n - 0.5) * 0.3;
       if (pd < 0.82) return r > 0.988 ? [214, 238, 230] : step(pal('#2f6a78', '#3f8088', '#589a98', '#7ab4a8'), 0.2 + m * 0.5 + (y < POOL[1] ? 0.25 : 0), x, y);
@@ -28,11 +35,12 @@ function ground(S) {
       return m * 0.8 + n * 0.3 > 0.68 ? lush(x, y, n, r, m) : veld(x, y, n, r, m);
     },
     tall: [[118, 166, 286, 40], [198, 246, 350, 40], [268, 314, 286, 40], [430, 478, 382, 100], [364, 408, 272, 30], [476, 520, 352, 30], [572, 616, 272, 30]],
-    dim: (x, y) => y >= 144 && y < 154 && x >= 64 && x < 646 ? 0.3 * (1 - (y - 144) / 11) : 0,
     then({ R, A, E }) {
       for (let x = 72; x < 640; x += 54) { R('#3a2a2a', x, 106, 5, 12); R('#a07a56', x, 105, 3, 11); R('#d0b088', x, 104, 5, 2); }
       for (let i = 0; i < 40; i++) { const x = 20 + hash(i, 1, 95) * 660, y = 158 + hash(i, 2, 95) * 40; R(['#ffffff', '#d8a890', '#b89c6c'][i % 3], x, y, 2, 1); }
       for (let i = 0; i < 70; i++) { const x = 20 + hash(i, 3, 95) * 660, y = 226 + hash(i, 4, 95) * 200; if (Math.hypot((x - POOL[0]) / 50, (y - POOL[1]) / 26) < 1) continue; const g = i % 4 ? ['#a07c3a', '#ecd48c'] : ['#6c7a38', '#acb260']; A('#1a0c2a', 0.18, x - 2, y, 9, 2); for (let k = -2; k < 4; k++) { R(g[0], x + k, y - 4 - (k & 1) * 2, 1, 6); R(g[1], x + k, y - 5 - (k & 1) * 2, 1, 2); } }
+      // rounded boulders piled on the hill
+      for (const [x, y, w, h] of [[590, 300, 22, 13], [628, 294, 26, 17], [656, 304, 16, 10], [606, 311, 18, 10], [640, 314, 20, 9], [574, 314, 12, 7]]) { E('#5a3838', x + 2, y + 2, w, h); E('#a06a50', x, y, w - 1, h - 1); E('#c48e6c', x - w * 0.18, y - h * 0.24, w * 0.7, h * 0.62); E('#e2b48e', x - w * 0.32, y - h * 0.48, w * 0.36, h * 0.26); R('#6e4440', x + w * 0.2, y - h * 0.3, 1, h); }
       for (let i = 0; i < 12; i++) { const x = 40 + hash(i, 5, 95) * 620, y = 230 + hash(i, 6, 95) * 190; E('#7a4a38', x, y + 1, 5, 2.6); E('#b07858', x - 1, y, 4, 2); R('#d8a480', x - 3, y - 2, 4, 1); }
       for (let i = 0; i < 16; i++) { const a = i * 0.42, x = POOL[0] + Math.cos(a) * 43, y = POOL[1] + Math.sin(a) * 18; if (hash(i, 7, 95) > 0.35) for (let k = 0; k < 4; k++) { R('#4f6a34', x + k * 2, y - 7 - (k % 2) * 3, 1, 8 + (k % 2) * 3); R('#a8b85c', x + k * 2, y - 8 - (k % 2) * 3, 1, 3); } }
     },
@@ -68,10 +76,11 @@ export const AFRICA = {
     ['c9_apot', 200, 296, 12, 17, 12, 18], ['c9_china', 236, 180, 13, 10, 16, 10], ['c9_trade', 168, 206, 9, 12, 11, 12], ['k_basket', 268, 300], ['k_basket', 118, 380], ['k_upboat', 648, 166, 39, 10, 41, 10], ['k_woodpile', 250, 392, 14, 23, 16, 24],
   ],
   tiles: { T: ['c9_scrubA', 'c9_scrubB'], W: 'k_fence' }, behind: S => S.c9.herd,
-  walls: [[33, 22, 38, 23]],
+  walls: [[33, 22, 38, 23], [35, 18, 41, 19]],
+  rise: RISE, haze: [90, '#d8f0ee', 0.4], front: [['c9_scrubA', 30, 460], ['c9_scrubB', 56, 464], ['c9_scrubB', 210, 462], ['c9_scrubA', 330, 464], ['c9_scrubB', 352, 460], ['c9_scrubA', 520, 462], ['c9_scrubB', 660, 462]],
   busy: [['k_potter', 262, 168, 1, 'halted'], ['k_coastwoman', 226, 302, 1], ['k_coastman', 150, 220, 0], ['k_coastwoman', 268, 392, 0]],
   walks: [
-    { sprite: 'k_docker', path: [[27, 7.6], [27, 9.4], [22, 9.8]], speed: 23, pause: 1500, hide: 'halted' },
+    { sprite: 'k_docker', path: [[27, 7.8], [23, 7.9], [23, 11]], speed: 23, pause: 1500, hide: 'halted' },
     { sprite: 'k_docker', path: [[31, 7.8], [20, 7.8]], speed: 24, pause: 1900, hide: 'halted' },
     { sprite: 'k_coastkid', path: [[10, 20], [15.4, 19], [15, 16]], speed: 34, pause: 1000 },
     { sprite: 'k_goat', path: [[5, 18.6], [6.4, 19.8]], speed: 7, beat: 340, pause: 4600 },

@@ -3,25 +3,32 @@
 
 import { sh, archWin } from '../../core/paintkit.js';
 import { houseRow, tree } from '../../core/town.js';
+import { bank, masonry } from '../../core/height.js';
 import { land, pal, slab, weave, earth, grass, mix, inBox, hash } from '../../core/terrain.js';
 
 const BRICK = pal('#b26a50', '#bb7458', '#c57f61', '#cd8a6b', '#d59676'), MARB = pal('#b4ac9c', '#c6bfae', '#d6d0c0', '#e6e1d2'), GREY = pal('#8a8078', '#9c9288', '#aea498', '#c0b6a8');
 const DUST = pal('#a88460', '#ba9670', '#cba882', '#dab994', '#e6c9a6'), LAWN = pal('#4c6a38', '#5c7c40', '#6e8e4a', '#82a056', '#98b264'), GRAVEL = pal('#c0a880', '#d0ba92', '#ddc9a4', '#e8d8b8');
 const brick = weave(BRICK, pal('#9e5a46')[0]), marble = slab(MARB, 24, 16, pal('#8e8678')[0]), grey = slab(GREY, 18, 11, pal('#665c5a')[0]), dust = earth(DUST), lawn = grass(LAWN, { flowers: pal('#f4ead0', '#e8a0a8') }), gravel = earth(GRAVEL);
-const LINE = pal('#d8d0bc', '#ece6d6'), GARDEN = [208, 316, 464, 398];
+const LINE = pal('#d8d0bc', '#ece6d6'), GARDEN = [208, 338, 464, 398];
 
+// the cathedral on its marble platform, the town below it, and the garden lowest of all
+const FSTAIR = pal('#f2ead8', '#c8bca6', '#7e7268');
+const RISE = [
+  { on: [[0, 0, 39, 19]], h: 1, look: masonry(pal('#7a5a48', '#b48a68', '#c49a76', '#d2aa86', '#e0bc98'), 14, 7), tread: FSTAIR, steps: [[6, 8], [19, 22], [32, 34]] },
+  { on: [[15, 0, 29, 9]], h: 1, look: (x, t, H, n) => t > 5 && t < 11 && x % 20 > 3 ? (x % 20 < 5 || t < 7 ? [188, 178, 160] : [92, 122, 104]) : masonry(pal('#9a9080', '#d0c6b2', '#ddd4c0', '#e8e0ce'), 20, 14)(x, t, H, n), tread: FSTAIR, steps: [[17, 23]] },
+];
 function ground(S) {
-  return land(S, 'c9_florland', {
+  return land(S, 'c9_florland', { rise: RISE,
     at(x, y, n, r, m) {
       const wob = (n - 0.5) * 14;
       if (inBox(x, y, GARDEN)) {
-        const cx = Math.abs(x - 336), cy = Math.abs(y - 357), d = Math.hypot(cx, cy * 1.25);
-        if (x < 212 || x >= 460 || y < 320 || y >= 394) return LINE[(x + y) & 1];
+        const cx = Math.abs(x - 336), cy = Math.abs(y - 368), d = Math.hypot(cx, cy * 1.25);
+        if (x < 212 || x >= 460 || y < 342 || y >= 394) return LINE[(x + y) & 1];
         if (cx < 9 || cy < 8 || (d < 36 && d > 20)) return gravel(x, y, n, r, m);
         return lawn(x, y, n, r, m);
       }
       if (x < 236 + wob && y < 146 + wob && y > 60) return dust(x, y, n, r, m);          // the building yard
-      if (x > 240 && x < 420 && y < 164) return y > 160 || x < 244 || x > 416 ? LINE[0] : marble(x, y, n, r);
+      if (x > 238 && x < 482 && y < 176) return y > 157 || x < 243 || x > 477 ? LINE[0] : marble(x, y, n, r);
       if (y > 180 && y < 222) return y < 183 || y > 218 ? LINE[1] : grey(x, y, n, r);    // the street from the gate
       if (y < 80) return grey(x, y, n, r);
       const gx = (x + 24) % 80, gy = (y + 16) % 72;
@@ -77,13 +84,14 @@ export const FLORENCE = {
   ],
   swap: { 'c9_statue@19': 'c9_statueB' },
   tiles: { C: 'c9_cypress', F: 'k_fountain' }, walls: [[5, 4, 5, 4]],
-  busy: [['k_mason', 132, 130, 0], ['k_mason', 176, 122, 1], ['k_wright', 40, 160, 0], ['k_lady', 356, 332, 1], ['k_dyer', 550, 226, 0], ['k_pupil', 220, 280, 0]],
+  rise: RISE, haze: [110, '#f8dcb4', 0.4], front: [['c9_cypress', 40, 436], ['k_roses', 120, 430], ['c9_cypress', 196, 440], ['k_hedge', 300, 430], ['c9_cypress', 470, 440], ['k_roses', 540, 430], ['c9_cypress', 604, 436]],
+  busy: [['k_mason', 132, 130, 0], ['k_mason', 176, 122, 1], ['k_wright', 40, 160, 0], ['k_lady', 400, 312, 1], ['k_dyer', 550, 226, 0], ['k_pupil', 220, 280, 0]],
   folk: { k_dyer: { skin: 'tan', robe: '#8a4a5a', top: '#e8dcc0', hat: 'scarf', hatCol: '#c8963a' } },
   walks: [
     { sprite: 'k_docker', path: [[5, 10.4], [10.6, 10.8], [15, 9.6]], speed: 21, pause: 1600 },
     { sprite: 'k_gent', path: [[8, 12.6], [22, 12.2], [32, 12.6]], speed: 19, pause: 2600 },
-    { sprite: 'k_lady', path: [[31, 18.6], [30, 21], [29.6, 23]], speed: 15, pause: 3000 },
-    { sprite: 'k_kid', path: [[22, 10.4], [28, 10], [31, 11]], speed: 34, pause: 900 },
+    { sprite: 'k_lady', path: [[33.4, 18.6], [33.4, 21.6], [30.6, 23]], speed: 15, pause: 3000 },
+    { sprite: 'k_kid', path: [[21, 9.6], [21, 12], [31, 12.4]], speed: 34, pause: 900 },
     { sprite: 'k_mule', path: [[2.4, 13.4], [17, 13.6]], speed: 14, beat: 310, pause: 4200 },
   ],
   smoke: [[180, 20], [500, 18]],

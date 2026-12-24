@@ -3,23 +3,33 @@
 
 import { sh } from '../../core/paintkit.js';
 import { tree, leaves } from '../../core/town.js';
+import { bank, masonry } from '../../core/height.js';
 import { land, pal, earth, grass, water, furrow, mix, inBox, hash, noise, step, fineAt } from '../../core/terrain.js';
 import { roadMap } from '../../core/land.js';
 
 const GREEN = pal('#3c6a34', '#4c7c3a', '#5f9044', '#78a650', '#94ba62'), FOREST = pal('#1f4630', '#2a5636', '#38683c', '#4a7c44', '#62924e'), RED = pal('#8a4a34', '#9c583c', '#ae6848', '#c07a56', '#d08e68'), SAND = pal('#dcc490', '#e8d2a0', '#f0deb2', '#f8eac8');
 const LAGOON = pal('#1c6f94', '#2488a4', '#34a4b4', '#54bec0', '#84d4c8', '#d8f6ec'), POND = pal('#3a5a4e', '#456a58', '#527a64'), LEAF = pal('#3f7a3a', '#5f9e4a', '#8cc464'), SOIL = pal('#5e3628', '#744636', '#8a5642');
 const turf = grass(GREEN, { flowers: pal('#f4f0dc', '#f0b84a', '#e8607a'), rare: 0.992 }), fern = grass(FOREST, { flowers: pal('#d8503a', '#8ac060') }), clay = earth(RED), sand = earth(SAND, { chip: pal('#fff8e8')[0] }), rows = furrow(SOIL, 8, LEAF), lag = water(LAGOON, { calm: 0.76, lift: (x, y) => Math.max(-0.25, 0.42 - (y - 384) / 130) });
-const ROADS = [[[50, 304], [130, 268], [260, 262], [330, 256], [430, 252], [560, 256]], [[326, 246], [300, 300], [300, 352]], [[430, 252], [470, 310], [452, 352]], [[330, 256], [290, 200], [300, 150], [470, 140], [600, 180]], [[130, 268], [150, 330], [160, 352]]];
+const ROADS = [[[50, 304], [130, 268], [260, 262], [330, 256], [430, 252], [560, 256]], [[326, 246], [296, 300], [296, 360]], [[430, 252], [470, 310], [452, 352]], [[330, 256], [262, 214], [256, 146], [470, 140], [630, 152], [630, 200]], [[416, 146], [416, 250]], [[130, 268], [196, 310], [208, 360]]];
 const TARO = [64, 192, 176, 256], BEDS = [480, 192, 608, 256];
 const RIDGE = [];   // height of three mountain ranges
 const peak = (x, k) => { const c = [[210, 480, 640], [90, 330, 570], [20, 250, 420, 640]][k], h = [96, 78, 56][k]; let t = 0; c.forEach((a, i) => { t = Math.max(t, h * (0.75 + hash(i, k, 4) * 0.4) - Math.abs(x - a) * (0.52 + hash(i, k, 5) * 0.3)); }); return 112 - k * 0 - Math.max(18, t) - noise(x, k * 9, 14, 6) * 9; };
 const streamX = y => 226 + Math.sin(y / 34) * 9 + (y > 250 ? (y - 250) * 0.06 : 0);
 
+// high forest, farm land, beach: the stream falls over both edges
+const basalt = bank(pal('#2e2a36', '#423c48', '#585060', '#6e6470', '#86785e'));
+const fall = y0 => (x, t, H, n) => { const s = Math.abs(x - streamX(y0)); return s < 9 ? s > 7.6 ? [120, 176, 186] : (x * 3 + (t >> 2)) % 7 < 2 || t > H - 4 ? [244, 255, 252] : [168, 220, 226] : t < 7 + hash(x, 3, 8) * 5 ? step(FOREST, n, x, t) : basalt(x, t, H, n); };
+const HSTAIR = pal('#a49a98', '#746c74', '#38323e');
+const RISE = [
+  { on: [[0, 0, 41, 20]], h: 1, look: fall(340), rough: 4, tread: HSTAIR, steps: [[12, 13], [17, 19], [28, 29]] },
+  { on: [[0, 0, 41, 9]], h: 2, tall: [[37, 41, 1]], look: fall(172), rough: 7, tread: HSTAIR, steps: [[15, 16], [25, 26], [38, 39]] },
+];
+RISE.sky = 100;
 function ground(S) {
   const near = roadMap(S.map.width, S.map.height, ROADS), W = S.map.width;
   for (let k = 0; k < 3; k++) RIDGE[k] = Array.from({ length: W + 8 }, (_, x) => peak(x, k));
-  const shore = Array.from({ length: W }, (_, x) => 380 + Math.sin(x / 50) * 4 + noise(x, 0, 16, 3) * 5), dune = Array.from({ length: W }, (_, x) => 346 + Math.sin(x / 70 + 1) * 6 + noise(x, 2, 14, 5) * 8);
-  return land(S, 'c9_hawailand', {
+  const shore = Array.from({ length: W }, (_, x) => 380 + Math.sin(x / 50) * 4 + noise(x, 0, 16, 3) * 5), dune = Array.from({ length: W }, (_, x) => 354 + Math.sin(x / 70 + 1) * 4 + noise(x, 2, 14, 5) * 5);
+  return land(S, 'c9_hawailand', { rise: RISE,
     at(x, y, n, r, m) {
       if (y < 96) {
         let k = 2; while (k >= 0 && y < RIDGE[k][x]) k--;
@@ -73,18 +83,19 @@ export const HAWAII = {
   ground,
   art: { c9_hala: [58, 64, hala], c9_fern: [34, 22, bush], c9_lava: [17, 23, lava], c9_hhut: [56, 56, hut], c9_imu: [32, 22, imu], c9_tapa: [40, 22, crafts] },
   set: [
-    ['c9_hhut', 168, 334, 9, 19, 11, 20], ['c9_hhut', 392, 330, 23, 19, 25, 20], ['c9_imu', 280, 300, 17, 18, 18, 18], ['c9_tapa', 360, 338],
+    ['c9_hhut', 168, 334, 9, 19, 11, 20], ['c9_hhut', 392, 330, 23, 19, 25, 20], ['c9_imu', 280, 300, 17, 18, 18, 18], ['c9_tapa', 350, 334],
     ['c9_hala', 100, 144, 6, 8, 6, 8], ['c9_hala', 330, 128, 20, 7, 20, 7], ['c9_hala', 520, 150, 32, 9, 32, 9], ['c9_hala', 640, 146, 39, 8, 39, 8],
-    ['c9_fern', 60, 156], ['c9_fern', 180, 134], ['c9_fern', 270, 128], ['c9_fern', 384, 148], ['c9_fern', 486, 124], ['c9_fern', 590, 132], ['c9_fern', 40, 200], ['c9_fern', 628, 214], ['c9_fern', 250, 182],
+    ['c9_fern', 60, 156], ['c9_fern', 180, 134], ['c9_fern', 270, 128], ['c9_fern', 384, 148], ['c9_fern', 486, 124], ['c9_fern', 590, 132], ['c9_fern', 40, 200], ['c9_fern', 628, 214], ['c9_fern', 450, 206],
     ['k_palm', 70, 368, 4, 22, 4, 22], ['k_palmB', 372, 372, 23, 22, 23, 22], ['k_palm', 618, 370, 38, 22, 38, 22], ['k_upboat', 330, 378, 19, 23, 21, 23], ['k_rowboat', 120, 436],
   ],
   tiles: { T: 'c9_hala', Q: ['k_palm', 'k_palmB'], W: 'c9_lava' },
-  busy: [['k_islewoman', 304, 304, 1], ['k_islewoman', 352, 350, 0], ['k_islander', 86, 208, 0], ['k_islander', 148, 240, 1], ['k_islander', 556, 226, 0]],
+  rise: RISE, haze: [130, '#d8ecec', 0.45], front: [['k_palm', 40, 512], ['c9_fern', 90, 492], ['k_palmB', 270, 514], ['c9_fern', 420, 494], ['k_palm', 480, 514], ['k_palmB', 640, 512]],
+  busy: [['k_islewoman', 304, 304, 1], ['k_islewoman', 326, 332, 0], ['k_islander', 86, 208, 0], ['k_islander', 148, 240, 1], ['k_islander', 556, 226, 0]],
   walks: [
     { sprite: 'k_pig', path: [[7, 17.6], [11, 17.2], [12.4, 18]], speed: 9, beat: 300, pause: 3800 },
-    { sprite: 'k_pig', path: [[25.6, 21], [22, 21.2]], speed: 8, beat: 300, pause: 5200 },
-    { sprite: 'k_islekid', path: [[16, 22.2], [18, 21.4], [14.6, 21]], speed: 34, pause: 1000 },
-    { sprite: 'k_islander', path: [[33, 9.4], [26, 9.2], [23, 10]], speed: 18, pause: 2600 },
+    { sprite: 'k_pig', path: [[27.4, 20.4], [26.2, 20.6]], speed: 8, beat: 300, pause: 5200 },
+    { sprite: 'k_islekid', path: [[16, 23], [18.6, 22.6], [14.6, 22.6]], speed: 34, pause: 1000 },
+    { sprite: 'k_islander', path: [[33, 9], [26.4, 8.8], [26.4, 12.6]], speed: 18, pause: 2600 },
   ],
   under: [{ make: foam, to: { y: -5, alpha: 0.3 }, ms: 2600 }],
   sways: [{ key: 'k_skiff', x: 500, y: 470, to: { x: 590 }, ms: 26000 }],

@@ -3,17 +3,24 @@
 
 import { sh } from '../../core/paintkit.js';
 import { houseRow, timberHouse, stall } from '../../core/town.js';
+import { bank, masonry } from '../../core/height.js';
 import { land, pal, cobble, earth, grass, planks, mix, inBox, hash } from '../../core/terrain.js';
 import { lineDist, roadMap } from '../../core/land.js';
 
 const MUD = pal('#5c4c42', '#69574a', '#776352', '#86705c', '#957e68'), MOSS = pal('#48523c', '#545f42', '#626e4a', '#727d54', '#848c60'), STONE = pal('#66626a', '#757078', '#858086', '#969094'), WOOD = pal('#5a3c2a', '#7e583a', '#93694a', '#a87c58', '#b98e66');
 const mud = earth(MUD, { chip: pal('#a8927a')[0] }), moss = grass(MOSS), stones = cobble(STONE, pal('#4a4650')[0], { moss: MOSS[1] }), boards = planks(WOOD, 8);
-const ROADS = [[[168, 196], [168, 236], [250, 244], [330, 232], [420, 262], [470, 330], [560, 380]], [[330, 232], [360, 160], [480, 146]], [[168, 236], [130, 322], [300, 340], [470, 330]], [[300, 340], [330, 240]]];
+const ROADS = [[[168, 196], [168, 236], [250, 244], [330, 232], [420, 262], [470, 330], [560, 380]], [[420, 262], [500, 250], [500, 150], [380, 146]], [[96, 330], [96, 400], [230, 376]], [[384, 330], [384, 392]], [[560, 330], [560, 400]], [[168, 236], [130, 322], [300, 340], [470, 330]], [[300, 340], [330, 240]]];
 const YARD = [528, 112, 624, 218], WARD = [32, 32, 320, 208];
 
+// the church stands on its old mound behind a field-stone wall, and the poorest lane lies in the hollow
+const PSTAIR = pal('#a8a09c', '#7e7678', '#443e48');
+const RISE = [
+  { on: [[0, 0, 39, 21]], h: 1, look: bank(pal('#3e332e', '#54463c', '#6a594a', '#806d5a', '#9a8870')), rough: 5, tread: PSTAIR, steps: [[5, 7], [23, 25], [34, 36]] },
+  { on: [[23, 0, 39, 13]], h: 1, tall: [[33, 39, 2]], look: masonry(pal('#46424a', '#6c676c', '#7c777a', '#8e888a', '#a09a98'), 10, 6), rough: 2, tread: PSTAIR, steps: [[30, 32]] },
+];
 function ground(S) {
   const near = roadMap(S.map.width, S.map.height, ROADS);
-  return land(S, 'c9_plagueland', {
+  return land(S, 'c9_plagueland', { rise: RISE,
     at(x, y, n, r, m) {
       if (inBox(x, y, WARD)) {
         if (x < 48 || x >= 304) return pal('#6a625c')[0];
@@ -66,12 +73,13 @@ export const PLAGUE = {
     ['k_well', 224, 262, 13, 15, 14, 15], ['k_pyre', 424, 336, 25, 19, 27, 20], ['k_woodpile', 384, 334, 23, 20, 24, 20], ['k_cart', 74, 250, 3, 14, 5, 15], ['k_basket', 494, 262], ['c9_plstall', 432, 256],
   ],
   tiles: { T: 'k_bare' },
+  rise: RISE, haze: [110, '#a8a4b0', 0.45], front: [['k_bare', 30, 470], ['k_woodpile', 140, 464], ['k_bare', 262, 476], ['k_bare', 440, 474, { flip: 1 }], ['k_stone', 560, 458], ['k_bare', 626, 470]],
   walls: [[33, 13, 38, 13], [33, 11, 33, 12]],
   busy: [['k_digger', 582, 200, 0], ['k_mourner', 560, 204, 0], ['k_mourner', 540, 316, 1], ['k_villager', 244, 270, 1]],
   walks: [
     { sprite: 'k_mourner', path: [[22, 9.5], [25, 8.6], [27, 8.8]], speed: 11, beat: 380, pause: 3600 },
     { sprite: 'k_villager', path: [[10.4, 13.4], [15.8, 17.4], [18, 20.6]], speed: 14, pause: 3200 },
-    { sprite: 'k_mule', path: [[28, 19.4], [30.4, 22.6]], speed: 9, beat: 360, pause: 6000 },
+    { sprite: 'k_mule', path: [[21.6, 20.8], [22.4, 18.2]], speed: 9, beat: 360, pause: 6000 },
     { sprite: 'k_crow', path: [[34.4, 7.4], [37.4, 7.2]], speed: 5, beat: 900, pause: 4000 },
     { sprite: 'k_crow', path: [[4, 24.4], [8, 23.8]], speed: 5, beat: 800, pause: 5000 },
   ],
