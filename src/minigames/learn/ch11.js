@@ -195,6 +195,7 @@ export const LEARN = {
 
   // Coffeehouse debater in Paris. Match each thinker to the big idea.
   coffee: {
+    party: 'coffee',
     mode: "match",
     goal: "Match each thinker to their big idea",
     left: "Thinker",

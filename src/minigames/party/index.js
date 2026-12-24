@@ -11,13 +11,18 @@ import { canals } from './canals.js';
 import { carts } from './carts.js';
 import { siege } from './siege.js';
 import { stars } from './stars.js';
+import { fleet } from './fleet.js';
+import { coffee } from './coffee.js';
+import { barber } from './barber.js';
+import { snow } from './snow.js';
 import { txt, button } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
 import { W } from '../../config.js';
 
 // One game at a time: only a chapter spec that names its game (party: 'camps') is
 // played this way. The rest stay on their cards until D has tried and liked each one.
-const GAMES = { camps, canals, carts, siege, stars };
+// barber (Peter's Beard Shop) is parked: D found it too goofy. No chapter names it.
+const GAMES = { camps, canals, carts, siege, stars, fleet, coffee, barber, snow };
 // First drafts, parked. The dev page tools/party.html?all=1 can still open them.
 const DRAFTS = { match: () => floor, spot: () => floor, order: () => dash, sort: () => haul, lanes: s => (s.scene ? null : slash) };
 export const partyFor = spec => {

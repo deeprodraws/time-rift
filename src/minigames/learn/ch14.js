@@ -87,6 +87,7 @@ export const LEARN = {
   // Peter the Great's barber. Peter trims the nobles and leaves the peasants alone.
   // Sort each thing: did Peter Westernize it, or did it stay the old Russian way?
   beards: {
+    party: 'snow',
     mode: "sort",
     goal: "Did Peter Westernize it, or did it stay the same?",
     bins: ["Peter Westernized it", "Kept the old way"],

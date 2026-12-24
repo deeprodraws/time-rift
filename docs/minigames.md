@@ -1,7 +1,8 @@
 # How to build a Time Rift minigame
 
-Two games are done and D (the owner) loved both: **Two Camps** (`src/minigames/party/camps.js`, `camps-art.js`) and
-**Race to Sumer** (`canals.js`, `canals-art.js`). They are the bar for quality and the best examples to read. A new
+Five games are done and D (the owner) loved them all. The first two: **Two Camps** (`src/minigames/party/camps.js`, `camps-art.js`) and
+**Race to Sumer** (`canals.js`, `canals-art.js`). Then **The Great Cart Race** (`carts.js`, driven from behind the cart), **The Frozen Siege** (`siege.js`, solo, side view) and
+**Stars over Dadu** (`stars.js`, a side-view jumping game). They are the bar for quality and the best examples to read. A new
 game must be as rich as those, but must feel like a *different* game: another verb, another camera, another place.
 
 ## What D likes and does not like
@@ -15,6 +16,17 @@ game must be as rich as those, but must feel like a *different* game: another ve
   (message, water, tree) covering the thing the player must see at that moment.
 - People are solid, about 4 heads tall: hero sheets, or `makePerson` from `src/core/people.js`. Never draw fingers.
 - Grim facts (`grim: true` in a spec) are already filtered out of `P.facts`. Keep the tone cheerful, no gore.
+
+## Keep it simple (D's biggest note, 2026-12-24)
+D on the first Treasure Fleet, Coffeehouse Rush and Peter's Beard Shop: fun, but the controls were hard, the rivals were
+too strong, and "people are having to learn so many new mechanics for every game ... a bit overstimulating". So:
+- **The same hands in every game.** Arrows go the way they point (no rudders, throttles, balancing or slippery floors).
+  SPACE does the one obvious thing, and aims for itself. The title card needs two lines, never more than three.
+- **One new idea a game**, and at most one surprise. No meters to manage on top of the question.
+- **Rivals a normal player can beat:** clearly slower than the player (about 0.65 to 0.75), reading for 2 to 4 seconds,
+  right about 55% of the time, attacking a person at most once every 12 to 20 seconds.
+- **Calm:** few shouts, shakes and flashes, not many things moving at once, few names on screen (about six).
+- Funny is good, goofy is not: the beard shop was "too goofy and weird" and is parked.
 
 ## The rules of a game
 - Facts come only from the chapter's spec (`P.facts`, from D's textbook). Never invent, reword or drop facts.
@@ -53,4 +65,4 @@ say so in your report. No git commands that change anything (no add, commit, sta
   anything overlapping? Fix it and look again. Expect at least three rounds of that.
 
 ## Speed on a Chromebook
-D tests on a Chromebook, so check speed before showing a game: `node tools/shots/gameprof.mjs CH KEY` (script under about 1 ms a frame is great, 2.5 is the limit), `slowload.mjs CH KEY` (time to paint the art) and `gpu.mjs CH KEY` (compare with Two Camps). Hundreds of thin strips must go through one batch (`Slices` in `carts-art.js`), not one Image each. Prove a drawing speed-up changed nothing by comparing pictures (`cartpix.mjs`, `arthash.mjs`).
+Players use Chromebooks, so check speed before showing a game: `node tools/shots/gameprof.mjs CH KEY` (script under about 1 ms a frame is great, 2.5 is the limit), `slowload.mjs CH KEY` (time to paint the art) and `gpu.mjs CH KEY` (compare with Two Camps). Hundreds of thin strips must go through one batch (`Slices` in `carts-art.js`), not one Image each. Prove a drawing speed-up changed nothing by comparing pictures (`cartpix.mjs`, `arthash.mjs`).
