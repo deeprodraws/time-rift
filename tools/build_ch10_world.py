@@ -156,7 +156,7 @@ HARBOR_PEOPLE = {
         T(['Round hull, deep keel. She will not tip over in an ocean swell.'], ['got_hull']),
         T(['A new caravel for the prince? Talk to him first. He pays the bills.']),
     ]),
-    'sailmaker': NPC('Sailmaker', 'c10_sailmaker', [
+    'sailmaker': NPC('Sailmaker', 'c10_sailmakerman', [
         T(['A caravel carries new combinations of sails. Square ones to run before the wind, and others to work with the wind from the side.',
            'With these she can use winds from different directions. Take them to the jetty.'],
           ['henry_met', '!got_sails', '!hold_sails'], True,
@@ -306,7 +306,7 @@ HISP_PEOPLE = {
         T(['Busy, busy. The admiral wants a word with newcomers first. He is by the royal standard.'], ['!col_met']),
         T(['Corn goes out, horses come in. That is the Columbian Exchange, if you like a fancy name.']),
     ]),
-    'islander': NPC('Islander', 'c10_islander', [
+    'islander': NPC('Islander', 'c10_islandman', [
         T(['Since the ships came, a sickness moves from village to village. Smallpox. Measles.',
            'Our people never met these diseases before. Our bodies have no defense against them.',
            'More than half of the people may die. Some say far more. Whole islands are left empty.'],
@@ -736,33 +736,82 @@ HEROES = [A('hero_knight', 150, hidden=True), A('hero_archer', 210, hidden=True)
 
 CUTSCENES = {
     'intro': [
-        {'bg': 'sea', 'time': 'dawn', 'title': '1450 - 1750', 'sub': 'The world economy',
-         'cam': {'from': [140, 100, 1.2], 'to': [320, 100, 1.2], 'dur': 10000},
-         'props': [PR('ship', 120, id='ship')],
-         'lines': [
-             {'text': 'For centuries, Europe bought Asian spices through Arab ships and Italian middlemen. Then small Portugal looked at the Atlantic.'},
-             {'text': 'New ships, new sails, a compass and guns. Each year they sail a little farther down the coast of Africa.'}]},
-        {'bg': 'plain', 'time': 'dusk', 'weather': 'sand', 'title': 'About 1600', 'sub': 'Potosi, Bolivia', 'cut': 'wipe',
-         'cam': {'from': [240, 110, 1.3], 'to': [240, 100, 1.1], 'dur': 8000},
-         'actors': [A('c10_miner1', 200, id='m1'), A('c10_miner2', 240, id='m2'), A('c10_overseer', 300, id='ov', flip=True)],
-         'lines': [
-             {'text': 'A century later, a mountain of silver in the Andes pays for it all. Silver becomes the money of the whole world.'},
-             {'text': 'And the silver is tearing at time. The heroes arrive at the start of the story, on a Portuguese quay.',
-              'do': [B(0, 'flash', color=0xc9b8ff)]}]},
+        {
+            'anim': 'ch10/quay',
+            'bg': 'harbor',
+            'time': 'dawn',
+            'title': '1450 - 1750',
+            'sub': 'The world economy',
+            'props': [{'kind': 'ship', 'x': 120, 'id': 'ship', 'y': 165}],
+            'lines': [
+                {
+                    'text': 'For centuries, Europe bought Asian spices through Arab ships and Italian middlemen. Then small Portugal looked at the Atlantic.',
+                },
+                {
+                    'text': 'New ships, new sails, a compass and guns. Each year they sail a little farther down the coast of Africa.',
+                },
+            ],
+        },
+        {
+            'anim': 'ch10/potosi',
+            'bg': 'andes',
+            'time': 'dusk',
+            'title': 'About 1600',
+            'sub': 'Potosi, Bolivia',
+            'cut': 'wipe',
+            'actors': [
+                {'sprite': 'c10_miner1', 'x': 200, 'id': 'm1'},
+                {'sprite': 'c10_miner2', 'x': 240, 'id': 'm2'},
+                {'sprite': 'c10_overseer', 'x': 300, 'id': 'ov', 'flip': True},
+            ],
+            'lines': [
+                {
+                    'text': 'A century later, a mountain of silver in the Andes pays for it all. Silver becomes the money of the whole world.',
+                },
+                {
+                    'text': 'And the silver is tearing at time. The heroes arrive at the start of the story, on a Portuguese quay.',
+                    'do': [{'at': 0, 'do': 'flash', 'color': 13220095}],
+                },
+            ],
+        },
     ],
     'outro': [
-        {'bg': 'sea', 'time': 'dusk', 'title': 'The world shrinks', 'sub': 'Silver goes round the globe',
-         'cam': {'from': [240, 110, 1.3], 'to': [240, 104, 1.0], 'dur': 9000},
-         'props': [PR('ship', 240, id='ship')],
-         'lines': [
-             {'text': 'Silver from the Americas flows to Europe, then on to China and India. Porcelain, silk and spices flow back.'},
-             {'text': 'Western Europe now dominates the sea routes. But China, still strong, trades on its own terms.'}]},
-        {'bg': 'city', 'time': 'night', 'weather': 'stars',
-         'cam': {'from': [240, 100, 1.1], 'to': [240, 90, 1.25], 'dur': 4000},
-         'props': [PR('rift', 240, id='rift', y=82, open=True)],
-         'actors': [dict(h, hidden=False) for h in HEROES],
-         'beats': [B(900, 'hop', who='hero*'), B(1300, 'rift', prop='rift', close=True), B(2400, 'flash', color=0xc9b8ff)],
-         'lines': [{'text': 'The rift closes. The silver keeps moving, and the world keeps getting smaller.'}]}],
+        {
+            'anim': 'ch10/galleons',
+            'bg': 'ocean',
+            'time': 'dusk',
+            'title': 'The world shrinks',
+            'sub': 'Silver goes round the globe',
+            'props': [{'kind': 'ship', 'x': 240, 'id': 'ship'}],
+            'lines': [
+                {
+                    'text': 'Silver from the Americas flows to Europe, then on to China and India. Porcelain, silk and spices flow back.',
+                },
+                {
+                    'text': 'Western Europe now dominates the sea routes. But China, still strong, trades on its own terms.',
+                },
+            ],
+        },
+        {
+            'anim': 'ch10/home',
+            'bg': 'harbor',
+            'time': 'night',
+            'weather': 'stars',
+            'props': [{'kind': 'rift', 'x': 240, 'id': 'rift', 'y': 82, 'open': True}],
+            'actors': [
+                {'sprite': 'hero_knight', 'x': 150, 'hidden': False},
+                {'sprite': 'hero_archer', 'x': 210, 'hidden': False},
+                {'sprite': 'hero_mage', 'x': 270, 'hidden': False, 'flip': True},
+                {'sprite': 'hero_healer', 'x': 330, 'hidden': False, 'flip': True},
+            ],
+            'beats': [
+                {'at': 900, 'do': 'hop', 'who': 'hero*'},
+                {'at': 1300, 'do': 'rift', 'prop': 'rift', 'close': True},
+                {'at': 2400, 'do': 'flash', 'color': 13220095},
+            ],
+            'lines': [{'text': 'The rift closes. The silver keeps moving, and the world keeps getting smaller.'}],
+        },
+    ],
 }
 
 CHAPTER = {
@@ -777,7 +826,7 @@ CHAPTER = {
     'causeEffect': [{'cause': c, 'effect': e} for c, e in CAUSE],
     'cutscenes': CUTSCENES,
     'world': {
-        'name': 'The World Economy', 'start': 'harbor', 'shardsNeeded': 15, 'zoom': 1.5, 'music': 'caravan',
+        'name': 'The World Economy', 'start': 'harbor', 'shardsNeeded': 15, 'zoom': 1.5, 'music': 'ocean',
         'gateAt': 'the plaza in Macao', 'module': 'chapters/ch10/mod.js',
         'intro': 'Find 15 time shards to open the rift. Start with Prince Henry, just above you. Follow the gold arrow. Press J for your journal.',
         'quests': QUESTS, 'areas': AREAS},
@@ -941,7 +990,9 @@ def main():
         idx = json.load(f)
     entry = {'id': CHAPTER['id'], 'title': CHAPTER['title'], 'subtitle': 'Caravels, silver and the Columbian Exchange',
              'number': 10, 'years': '1450-1750', 'color': '#c9d4de', 'file': OUT}
-    idx['chapters'] = [c for c in idx['chapters'] if c['id'] != CHAPTER['id']] + [entry]
+    old = next((c for c in idx['chapters'] if c['id'] == CHAPTER['id']), None)
+    if old: old.update(entry)    # keep its place in the list
+    else: idx['chapters'].append(entry)
     with open('data/chapters/index.json', 'w', encoding='utf-8', newline='\n') as f:
         json.dump(idx, f, ensure_ascii=False, indent=2)
         f.write('\n')

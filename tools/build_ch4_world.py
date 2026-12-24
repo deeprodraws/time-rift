@@ -276,7 +276,7 @@ DADU_PEOPLE = {
         T(['The Khan admires Chinese civilization, but he fears his Mongols will vanish into it.',
            'So he builds a Chinese palace and keeps a Mongol camp beside it. A man with one foot in each saddle.']),
     ]),
-    'musician': NPC('Court Musician', 'c4_musician', [
+    'musician': NPC('Court Musician', 'c4_courtmusician', [
         T(['The Khan brought Chinese rituals and classical music into his court. We play for every ceremony.', 'The Mongol lords prefer songs about horses. We compromise. Songs about Chinese horses.']),
     ]),
     'khan': NPC('Kubilai Khan', 'c4_khan', [
@@ -340,7 +340,7 @@ FIELDS_PEOPLE = {
     'farmer': NPC('Farmer', 'c4_farmer', [
         T(['The Khan lowered our taxes and our forced labor. And now we pay the government directly, not the old local tax farmers.', 'Funny. The barbarians treat farmers better than some emperors did.']),
     ]),
-    'keeper': NPC('Granary Keeper', 'c4_keeper', [
+    'keeper': NPC('Granary Keeper', 'c4_keeperold', [
         T(['This granary was falling apart in the late Song. The Khan restored the whole system.', 'In good years we store grain. In famine years we hand it out. Simple. Like most good ideas.'], ['!gran_met'], True,
           {'set': ['gran_met'], 'note': 'Kubilai restored the granary system for famine relief, which had been badly neglected in the late Song, and tried to reduce peasant taxes and forced labor.'}),
         T(['Rats are the true enemy of the granary. Not Mongols. Rats.']),
@@ -426,7 +426,7 @@ COUNTRY_PEOPLE = {
         T(['Rice! You carried it all this way? Into the granary it goes.'], ['carrying'], True, {'mod': 'deliver'}),
         T(['Three sacks! This village will see the spring.', 'Take this strange glowing thing. It fell into the granary. We cannot eat it.'], ['rice>=3', '!rice_done'], True,
           {'set': ['rice_done'], 'shards': 1, 'note': 'By the 1350s Yuan decline was plain: banditry, piracy, famine and local uprisings, while corrupt officials and rising taxes and forced labor squeezed the peasants.'}),
-        T(['We need three sacks from the storehouse to the north-east. Watch the road. Bandits.'], ['zhu_met', '!rice_done']),
+        T(['We need three sacks from the storehouse to the north-east. Set them down here, at the granary door. Watch the road. Bandits.'], ['zhu_met', '!rice_done']),
         T(['The granary is full again. Thank you, traveller.']),
     ]),
     'mender': NPC('Road Mender', 'c4_peasant2', [
@@ -439,6 +439,7 @@ COUNTRY_PEOPLE = {
           {'set': ['graft_met'], 'note': 'After Chabi died around 1281 and her son a few years later, Yuan rule decayed. Corrupt Muslim and Chinese officials took graft, and taxes and forced labor rose.'}),
     ], hideIf='ming'),
     'storeclerk': NPC('Storehouse Clerk', 'c4_clerk', [
+        T(['That makes three sacks. Any more and the master will notice. Go and see the elder at the granary.'], ['rice>=3', '!rice_done']),
         T(['My master skims tax rice and stacks it here. Half of it was taken from that village.',
            'I cannot hand it out myself. But if three sacks walked off with you... all at once, mind. Bandits watch the road.'], ['zhu_met', '!rice_done', '!carrying'], True, {'mod': 'carry:rice'}),
         T(['You already have the sacks. Off you go, quickly!'], ['carrying']),
@@ -790,6 +791,8 @@ AREAS = {
                      'text': 'Time lurches forward. Zhu\'s rebel band grows, beats rival warlords and the Mongols alike... It is 1368.', 'do': {'set': ['ming'], 'fx': True, 'mod': 'ming'}}},
         exits={'u': {'to': 'dadu', 'at': 'u', 'travel': TO_DADU}},
         c4={'carry': {'hud': 'Carrying a sack of rice'}, 'bandits': [[28, 13], [14, 17]],
+            # one trip: the village granary takes all three sacks at once
+            'stations': [{'item': 'rice', 'at': [9, 25], 'name': 'village granary', 'flag': False}], 'count': 'rice', 'countOf': 3,
             # famine: dry, failed fields, green again once the Ming farmers clear and irrigate them
             'crops': [[24, 8, 14, 4, 'c4_dry', 'ming', 'c4_crop'], [24, 16, 10, 9, 'c4_dry', 'ming', 'c4_crop'], [13, 19, 7, 4, 'c4_dry', 'ming', 'c4_crop']], 'ming': {'name': 'The countryside, 1368', 'sub': 'The Ming dynasty begins', 'tint': [0x203a50, 0.06]}}),
     'fort': area(fort(), FORT_PEOPLE,
@@ -942,46 +945,145 @@ HEROES = [A('hero_knight', 150, hidden=True), A('hero_archer', 210, hidden=True)
 
 CUTSCENES = {
     'intro': [
-        {'bg': 'plain', 'time': 'dusk', 'weather': 'sand', 'title': '1260 - 1368', 'sub': 'East Asia in the era of warlords',
-         'cam': {'from': [140, 100, 1.3], 'to': [340, 100, 1.3], 'dur': 11000},
-         'actors': [A('c4_rider', 60, id='horde', row=6, gap=30, back=True, dark=True, **{'from': 'left'})],
-         'lines': [
-             {'text': 'Kubilai Khan, grandson of Chinggis, conquers the Song. By 1279 all of China is his, ruled by a Mongol dynasty: the Yuan.'},
-             {'text': 'Kubilai has one problem. He does not know when to stop.', 'do': [B(0, 'exit', who='horde*', side='right', dur=2600, fast=False)]}]},
-        {'bg': 'storm', 'weather': 'rain', 'title': '1274 and 1281', 'sub': 'Japan', 'cut': 'wipe',
-         'cam': {'from': [240, 100, 1.0], 'to': [240, 96, 1.2], 'dur': 8000},
-         'lines': [
-             {'text': 'Korea gives in, and gives him ships and sailors. Twice his fleets sail for Japan. Twice the samurai hold the beaches.'},
-             {'text': 'Twice a typhoon wrecks the fleet. The Japanese call the storms kamikaze, divine winds.',
-              'do': [B(0, 'shake', amt=0.01, dur=1400), B(400, 'flash', color=0xffffff)]}]},
-        {'bg': 'city', 'title': 'Dadu', 'sub': 'Present-day Beijing', 'cut': 'fade',
-         'cam': {'from': [240, 110, 1.3], 'to': [240, 100, 1.1], 'dur': 8000},
-         'actors': [A('c4_khan', 240, id='khan'), A('c4_chabi', 280, id='chabi', flip=True), A('c4_guard', 170, id='g1'), A('c4_guard', 330, id='g2', flip=True)],
-         'lines': [
-             {'text': 'In his new capital, everyone has a rank. Mongols on top. Their Central Asian and Muslim allies next. Then the Chinese. Southerners last.'},
-             {'text': 'And now something is tearing at time around the Khan. The heroes arrive, and the registrar has questions.',
-              'do': [B(0, 'emote', who='khan', mark='?'), B(600, 'flash', color=0xc9b8ff)]}]},
+        {
+            'anim': 'ch4/yuan',
+            'bg': 'steppe',
+            'time': 'dusk',
+            'weather': 'sand',
+            'title': '1260 - 1368',
+            'sub': 'East Asia in the era of warlords',
+            'cam': {'from': [140, 100, 1.3], 'to': [340, 100, 1.3], 'dur': 11000},
+            'actors': [
+                {
+                    'sprite': 'c4_rider',
+                    'x': 60,
+                    'id': 'horde',
+                    'row': 6,
+                    'gap': 30,
+                    'back': True,
+                    'dark': True,
+                    'from': 'left',
+                },
+            ],
+            'lines': [
+                {
+                    'text': 'Kubilai Khan, grandson of Chinggis, conquers the Song. By 1279 all of China is his, ruled by a Mongol dynasty: the Yuan.',
+                },
+                {
+                    'text': 'Kubilai has one problem. He does not know when to stop.',
+                    'do': [{'at': 0, 'do': 'exit', 'who': 'horde*', 'side': 'right', 'dur': 2600, 'fast': False}],
+                },
+            ],
+        },
+        {
+            'anim': 'ch4/kamikaze',
+            'bg': 'storm',
+            'weather': 'rain',
+            'title': '1274 and 1281',
+            'sub': 'Japan',
+            'cut': 'wipe',
+            'cam': {'from': [240, 100, 1.0], 'to': [240, 96, 1.2], 'dur': 8000},
+            'lines': [
+                {
+                    'text': 'Korea gives in, and gives him ships and sailors. Twice his fleets sail for Japan. Twice the samurai hold the beaches.',
+                },
+                {
+                    'text': 'Twice a typhoon wrecks the fleet. The Japanese call the storms kamikaze, divine winds.',
+                    'do': [
+                        {'at': 0, 'do': 'shake', 'amt': 0.01, 'dur': 1400},
+                        {'at': 400, 'do': 'flash', 'color': 16777215},
+                    ],
+                },
+            ],
+        },
+        {
+            'anim': 'ch4/dadu',
+            'bg': 'china',
+            'title': 'Dadu',
+            'sub': 'Present-day Beijing',
+            'cut': 'fade',
+            'cam': {'from': [240, 110, 1.3], 'to': [240, 100, 1.1], 'dur': 8000},
+            'actors': [
+                {'sprite': 'c4_khan', 'x': 240, 'id': 'khan'},
+                {'sprite': 'c4_chabi', 'x': 280, 'id': 'chabi', 'flip': True},
+                {'sprite': 'c4_guard', 'x': 170, 'id': 'g1'},
+                {'sprite': 'c4_guard', 'x': 330, 'id': 'g2', 'flip': True},
+            ],
+            'lines': [
+                {
+                    'text': 'In his new capital, everyone has a rank. Mongols on top. Their Central Asian and Muslim allies next. Then the Chinese. Southerners last.',
+                },
+                {
+                    'text': 'And now something is tearing at time around the Khan. The heroes arrive, and the registrar has questions.',
+                    'do': [
+                        {'at': 0, 'do': 'emote', 'who': 'khan', 'mark': '?'},
+                        {'at': 600, 'do': 'flash', 'color': 13220095},
+                    ],
+                },
+            ],
+        },
     ],
     'outro': [
-        {'bg': 'garden', 'time': 'dusk', 'weather': 'petals', 'title': 'About 1281', 'sub': 'The death of Chabi',
-         'cam': {'from': [240, 110, 1.3], 'to': [240, 104, 1.0], 'dur': 9000},
-         'actors': [A('c4_khan', 240, id='khan')],
-         'lines': [
-             {'text': 'Chabi dies, and a few years later her son. Kubilai loses heart. His heirs are weak, and corruption spreads.'},
-             {'text': 'Taxes rise. Famine, bandits and the White Lotus follow.', 'do': [B(0, 'grade', time='night', dur=3000)]}]},
-        {'bg': 'plain', 'title': '1368', 'sub': 'The Ming', 'cut': 'wipe',
-         'cam': {'from': [320, 108, 1.2], 'to': [240, 104, 1.0], 'dur': 6000},
-         'actors': [A('c4_hongwu', 240, id='hw'), A('c4_empress', 280, id='ma', flip=True), A('c4_rider', 120, id='m1', row=3, gap=26)],
-         'lines': [
-             {'text': 'A beggar monk named Zhu Yuanzhang becomes the Hongwu emperor and founds the Ming. The Mongols are driven beyond the Great Wall.',
-              'do': [B(0, 'exit', who='m1*', side='left', dur=2400)]},
-             {'text': 'Japan and Vietnam stay free of the Khan. China becomes Chinese-ruled once more.'}]},
-        {'bg': 'city', 'time': 'night', 'weather': 'stars',
-         'cam': {'from': [240, 100, 1.1], 'to': [240, 90, 1.25], 'dur': 4000},
-         'props': [PR('rift', 240, id='rift', y=82, open=True)],
-         'actors': [dict(h, hidden=False) for h in HEROES],
-         'beats': [B(900, 'hop', who='hero*'), B(1300, 'rift', prop='rift', close=True), B(2400, 'flash', color=0xc9b8ff)],
-         'lines': [{'text': 'The rift closes. Even a Great Khan has to stop somewhere.'}]}],
+        {
+            'anim': 'ch4/grief',
+            'bg': 'china',
+            'time': 'dusk',
+            'weather': 'petals',
+            'title': 'About 1281',
+            'sub': 'The death of Chabi',
+            'cam': {'from': [240, 110, 1.3], 'to': [240, 104, 1.0], 'dur': 9000},
+            'actors': [{'sprite': 'c4_khan', 'x': 240, 'id': 'khan'}],
+            'lines': [
+                {
+                    'text': 'Chabi dies, and a few years later her son. Kubilai loses heart. His heirs are weak, and corruption spreads.',
+                },
+                {
+                    'text': 'Taxes rise. Famine, bandits and the White Lotus follow.',
+                    'do': [{'at': 0, 'do': 'grade', 'time': 'night', 'dur': 3000}],
+                },
+            ],
+        },
+        {
+            'anim': 'ch4/ming',
+            'bg': 'china',
+            'title': '1368',
+            'sub': 'The Ming',
+            'cut': 'wipe',
+            'cam': {'from': [320, 108, 1.2], 'to': [240, 104, 1.0], 'dur': 6000},
+            'actors': [
+                {'sprite': 'c4_hongwu', 'x': 240, 'id': 'hw'},
+                {'sprite': 'c4_empress', 'x': 280, 'id': 'ma', 'flip': True},
+                {'sprite': 'c4_rider', 'x': 120, 'id': 'm1', 'row': 3, 'gap': 26},
+            ],
+            'lines': [
+                {
+                    'text': 'A beggar monk named Zhu Yuanzhang becomes the Hongwu emperor and founds the Ming. The Mongols are driven beyond the Great Wall.',
+                    'do': [{'at': 0, 'do': 'exit', 'who': 'm1*', 'side': 'left', 'dur': 2400}],
+                },
+                {'text': 'Japan and Vietnam stay free of the Khan. China becomes Chinese-ruled once more.'},
+            ],
+        },
+        {
+            'anim': 'ch4/farewell',
+            'bg': 'china',
+            'time': 'night',
+            'weather': 'stars',
+            'cam': {'from': [240, 100, 1.1], 'to': [240, 90, 1.25], 'dur': 4000},
+            'props': [{'kind': 'rift', 'x': 240, 'id': 'rift', 'y': 82, 'open': True}],
+            'actors': [
+                {'sprite': 'hero_knight', 'x': 150, 'hidden': False},
+                {'sprite': 'hero_archer', 'x': 210, 'hidden': False},
+                {'sprite': 'hero_mage', 'x': 270, 'hidden': False, 'flip': True},
+                {'sprite': 'hero_healer', 'x': 330, 'hidden': False, 'flip': True},
+            ],
+            'beats': [
+                {'at': 900, 'do': 'hop', 'who': 'hero*'},
+                {'at': 1300, 'do': 'rift', 'prop': 'rift', 'close': True},
+                {'at': 2400, 'do': 'flash', 'color': 13220095},
+            ],
+            'lines': [{'text': 'The rift closes. Even a Great Khan has to stop somewhere.'}],
+        },
+    ],
 }
 
 CHAPTER = {
@@ -996,7 +1098,7 @@ CHAPTER = {
     'causeEffect': [{'cause': c, 'effect': e} for c, e in CAUSE],
     'cutscenes': CUTSCENES,
     'world': {
-        'name': 'East Asia in the Era of Warlords', 'start': 'dadu', 'shardsNeeded': 18, 'zoom': 1.5, 'music': 'caravan',
+        'name': 'East Asia in the Era of Warlords', 'start': 'dadu', 'shardsNeeded': 18, 'zoom': 1.5, 'music': 'eastasia',
         'gateAt': 'the palace terrace in Dadu', 'module': 'chapters/ch4/mod.js',
         'intro': 'Find 18 time shards to open the rift. Start with the registrar beside you, by the south gate. Press J for your journal.',
         'quests': QUESTS, 'areas': AREAS},
@@ -1160,7 +1262,9 @@ def main():
     with open('data/chapters/index.json', encoding='utf-8') as f:
         idx = json.load(f)
     entry = {'id': CHAPTER['id'], 'title': CHAPTER['title'], 'subtitle': 'Yuan, Ming, samurai, Vietnam', 'file': OUT}
-    idx['chapters'] = [entry] + [c for c in idx['chapters'] if c['id'] != CHAPTER['id']]
+    old = next((c for c in idx['chapters'] if c['id'] == CHAPTER['id']), None)
+    if old: old.update(entry)    # keep its place in the list
+    else: idx['chapters'].append(entry)
     with open('data/chapters/index.json', 'w', encoding='utf-8', newline='\n') as f:
         json.dump(idx, f, ensure_ascii=False, indent=2)
         f.write('\n')

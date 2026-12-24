@@ -99,6 +99,36 @@ def NPC(name, sprite, talk, **more):
 # 1. TIMBUKTU, Mali, the 1330s
 # ==========================================================================
 
+# The trodden paths, stalls and ground marks that dress the two towns.
+TIMBUKTU_DRESSING = [
+    ['c7_well', 9, 17], ['c7_pots', 7, 5], ['c7_pots', 12, 3], ['c7_pots', 34, 6], ['c7_pots', 8, 22],
+    ['c7_pots', 24, 21], ['c7_pots', 14, 22], ['c7_baskets', 11, 13], ['c7_baskets', 29, 13], ['c7_baskets', 19, 17],
+    ['c7_baskets', 13, 17], ['c7_baskets', 38, 22], ['c7_shrub', 3, 18], ['c7_shrub', 40, 23], ['c7_shrub', 2, 12],
+    ['c7_shrub', 41, 5], ['c7_shrub', 7, 28], ['c7_shrub', 36, 28], ['c7_shrub', 24, 18], ['c7_shrub', 9, 9],
+    ['c7_shrub', 33, 10], ['c7_shrub', 39, 3], ['c7_shrub', 18, 21], ['c7_shrub', 2, 24],
+]
+TIMBUKTU_GROUND = [
+    ['c7_dune', 6, 18], ['c7_dune', 37, 10, {'flip': True}], ['c7_dune', 34, 17], ['c7_dune2', 12, 10],
+    ['c7_dune2', 23, 19, {'flip': True}], ['c7_dune2', 40, 23], ['c7_dune2', 16, 23], ['c7_dune2', 31, 2],
+    ['c7_dune', 20, 2, {'flip': True}], ['c7_dune2', 6, 28], ['c7_trod', 5, 6], ['c7_trod', 37, 7], ['c7_trod', 10, 4],
+    ['c7_trod', 5, 23], ['c7_trod', 11, 23], ['c7_trod', 21, 24], ['c7_trod', 26, 22], ['c7_trod', 34, 23],
+    ['c7_trod', 9, 18], ['c7_tracks', 12, 16], ['c7_tracks', 25, 16, {'flip': True}], ['c7_tracks', 36, 16],
+    ['c7_tracks', 15, 19], ['c7_tracks', 24, 19, {'flip': True}], ['c7_tracks', 4, 12], ['c7_tracks', 36, 12],
+    ['c7_mat', 20, 17], ['c7_mat', 12, 13], ['c7_mat', 28, 13, {'flip': True}], ['c7_mat', 15, 6],
+]
+KILWA_DRESSING = [
+    ['c7_pots', 7, 12], ['c7_baskets', 23, 12], ['c7_pots', 33, 13], ['c7_baskets', 16, 14], ['c7_pots', 37, 13],
+]
+KILWA_GROUND = [
+    ['c7_trod', 10, 7], ['c7_trod', 29, 7], ['c7_trod', 4, 13], ['c7_trod', 20, 13], ['c7_tracks', 12, 16],
+    ['c7_tracks', 28, 16, {'flip': True}], ['c7_mat', 15, 15], ['c7_mat', 24, 10, {'flip': True}],
+]
+TIMBUKTU_PATHS = [
+    [21, 12, 2], [21, 13, 2], [1, 14, 42], [1, 15, 38], [40, 15, 3], [29, 16, 2], [29, 17, 2], [29, 18, 2], [29, 19, 2],
+    [29, 20, 2], [29, 21, 2], [29, 22, 2], [29, 23, 2], [29, 24, 2], [3, 25, 38], [3, 26, 38],
+]
+
+
 def timbuktu():
     m = Map(44, 30, ':')
     m.border('R')
@@ -141,6 +171,9 @@ def timbuktu():
 
     # Four lost books for the Sankore library.
     for i, (x, y) in enumerate(((4, 10), (40, 17), (17, 27), (25, 2)), 1): m.put(x, y, str(i))
+    for x, y, n in TIMBUKTU_PATHS: m.rect(x, y, n, 1, ',')
+    m.put(9, 17, 'X')       # the well
+    m.decor.extend(TIMBUKTU_DRESSING)
     return m
 
 
@@ -188,7 +221,7 @@ TIMBUKTU_PEOPLE = {
           {'set': ['books_done'], 'shards': 1, 'note': 'By the 1300s the Sankore mosque at Timbuktu held a library and a university of scholars, jurists and Muslim theologians. Mansa Musa began it in 1324.'}),
         T(['Shh. People are reading.'])
     ]),
-    'jurist': NPC('Muslim Jurist', 'c7_jurist', [
+    'jurist': NPC('Muslim Jurist', 'c7_juristold', [
         T(['I study the Sharia, the law of Islam. Answer me this, traveler.'], ['!jur_done'], True, None,
           Q('vocab', ['A sound answer. Take this for your trouble.'], {'set': ['jur_done'], 'shards': 1, 'note': 'Islam brought the Sharia, Islamic law, to West Africa. In Mali the old forms of kingship were reinforced by Islam, and Islam became something of a royal cult.'},
             'No. Study more, and come back.', 2)),
@@ -359,6 +392,7 @@ def kilwa():
     m.put(2, 2, 'u')
     m.put(37, 2, '*'); m.put(13, 18, '*')
     m.put(24, 3, 'w'); m.put(5, 18, 'w')
+    m.decor.extend(KILWA_DRESSING)
     return m
 
 
@@ -525,7 +559,7 @@ AREAS = {
                  {'sprite': 'c7_camel', 'path': [[8, 19], [34, 19]], 'speed': 14, 'beat': 280},
                  {'sprite': 'c7_porter', 'path': [[3, 12], [40, 12]]},
                  {'sprite': 'c7_townswoman', 'path': [[18, 25], [38, 25], [38, 27]]}],
-        c7={'tears': ['u', 'q']}),
+        c7={'tears': ['u', 'q'], 'ground': TIMBUKTU_GROUND}),
     'village': area(village(), VILLAGE_PEOPLE,
         name='A Malinke village', sub='Life on the savanna', ambient='leaves', birds={'sprite': 'gull', 'n': 2},
         scrolls=['Making a living from the land was the main work of most people in Mali. Life centered on the farming year and the village, not on the court or long-distance trade.',
@@ -540,7 +574,7 @@ AREAS = {
                  'The Portuguese arrived around 1500 and raided Kilwa and Mombasa. They built Fort Jesus at Mombasa in 1592 but never controlled the northern Swahili trade.'],
         exits={'u': {'to': 'timbuktu', 'at': 'u', 'travel': 'The tear pulls you back west, and back in time...\n\nTimbuktu, the 1330s.'}},
         walkers=[{'sprite': 'c7_porter2', 'path': [[2, 15], [37, 15]]}, {'sprite': 'c7_swahili2', 'path': [[16, 8], [37, 8]]}],
-        c7={'tears': ['u'],
+        c7={'tears': ['u'], 'ground': KILWA_GROUND,
             'load': {'seconds': 45, 'need': 6, 'drop': [19, 21], 'if': 'load_start', 'done': 'loaded_ok',
                      'piles': [{'item': 'ivory', 'at': [34, 17], 'name': 'ivory'}, {'item': 'gold', 'at': [26, 16], 'name': 'gold'},
                                {'item': 'wood', 'at': [37, 18], 'name': 'rare wood'}]}}),
@@ -674,42 +708,143 @@ HEROES = [A('hero_knight', 150, hidden=True), A('hero_archer', 210, hidden=True)
 
 CUTSCENES = {
     'intro': [
-        {'bg': 'plain', 'time': 'dusk', 'weather': 'sand', 'title': '1324', 'sub': 'The pilgrimage of Mansa Musa',
-         'cam': {'from': [140, 100, 1.3], 'to': [340, 100, 1.3], 'dur': 11000},
-         'actors': [A('c7_camel', 60, id='car', row=6, gap=34, back=True, **{'from': 'left'}), A('c7_musa', 260, id='musa')],
-         'lines': [
-             {'text': 'More than a hundred camels cross the Sahara and come into Cairo. Mansa Musa, lord of Mali, is making the hajj to Mecca.'},
-             {'text': 'He gives away so much gold that the price of gold in Cairo falls. The whole Muslim world hears about Mali.',
-              'do': [B(0, 'sparkle', x=260, y=90), B(600, 'exit', who='car*', side='right', dur=3000, fast=False)]}]},
-        {'bg': 'city', 'title': 'Timbuktu', 'sub': 'The 1330s', 'cut': 'fade',
-         'cam': {'from': [240, 110, 1.3], 'to': [240, 100, 1.1], 'dur': 8000},
-         'actors': [A('c7_musa', 240, id='musa'), A('c7_ishak', 280, id='ishak', flip=True), A('c7_guard', 170, id='g1'), A('c7_librarian', 330, id='lib', flip=True)],
-         'lines': [
-             {'text': 'Back home, Mansa Musa brings scholars and an architect to his cities. Timbuktu fills with books, mosques and merchants.'},
-             {'text': 'But something is tearing at time around Mali. The heroes arrive, right in the middle of the market.',
-              'do': [B(0, 'emote', who='musa', mark='?'), B(600, 'flash', color=0xc9b8ff)]}]},
+        {
+            'anim': 'ch7/hajj',
+            'bg': 'desert',
+            'time': 'dusk',
+            'weather': 'sand',
+            'title': '1324',
+            'sub': 'The pilgrimage of Mansa Musa',
+            'cam': {'from': [140, 100, 1.3], 'to': [340, 100, 1.3], 'dur': 11000},
+            'actors': [
+                {
+                    'sprite': 'c7_camel',
+                    'x': 60,
+                    'id': 'car',
+                    'row': 6,
+                    'gap': 34,
+                    'back': True,
+                    'from': 'left',
+                },
+                {'sprite': 'c7_musa', 'x': 260, 'id': 'musa'},
+            ],
+            'lines': [
+                {
+                    'text': 'More than a hundred camels cross the Sahara and come into Cairo. Mansa Musa, lord of Mali, is making the hajj to Mecca.',
+                },
+                {
+                    'text': 'He gives away so much gold that the price of gold in Cairo falls. The whole Muslim world hears about Mali.',
+                    'do': [
+                        {'at': 0, 'do': 'sparkle', 'x': 260, 'y': 90},
+                        {
+                            'at': 600,
+                            'do': 'exit',
+                            'who': 'car*',
+                            'side': 'right',
+                            'dur': 3000,
+                            'fast': False,
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            'anim': 'ch7/timbuktu',
+            'bg': 'savanna',
+            'title': 'Timbuktu',
+            'sub': 'The 1330s',
+            'cut': 'fade',
+            'cam': {'from': [240, 110, 1.3], 'to': [240, 100, 1.1], 'dur': 8000},
+            'actors': [
+                {'sprite': 'c7_musa', 'x': 240, 'id': 'musa'},
+                {'sprite': 'c7_ishak', 'x': 280, 'id': 'ishak', 'flip': True},
+                {'sprite': 'c7_guard', 'x': 170, 'id': 'g1'},
+                {'sprite': 'c7_librarian', 'x': 330, 'id': 'lib', 'flip': True},
+            ],
+            'lines': [
+                {
+                    'text': 'Back home, Mansa Musa brings scholars and an architect to his cities. Timbuktu fills with books, mosques and merchants.',
+                },
+                {
+                    'text': 'But something is tearing at time around Mali. The heroes arrive, right in the middle of the market.',
+                    'do': [
+                        {'at': 0, 'do': 'emote', 'who': 'musa', 'mark': '?'},
+                        {'at': 600, 'do': 'flash', 'color': 13220095},
+                    ],
+                },
+            ],
+        },
     ],
     'outro': [
-        {'bg': 'battle', 'time': 'dusk', 'weather': 'ash', 'title': 'The epic of Sundiata', 'sub': 'As the griots tell it',
-         'cam': {'from': [240, 110, 1.3], 'to': [240, 104, 1.0], 'dur': 9000},
-         'actors': [A('c7_sundiata', 200, id='sun'), A('c7_fakoli', 160, id='fak'), A('c7_sumaworo_p', 320, id='sum', flip=True)],
-         'lines': [
-             {'text': 'Sundiata\'s mare jumps the ravine. Sumaworo\'s horse falls. Fakoli strikes the sorcerer king down.',
-              'do': [B(0, 'fall', who='sum'), B(300, 'shake', amt=5, dur=600)]},
-             {'text': 'Sundiata becomes mansa of Mali, and laughter returns to Manden.', 'do': [B(0, 'hop', who='sun')]}]},
-        {'bg': 'plain', 'title': '1464 to 1591', 'sub': 'After Mali', 'cut': 'wipe',
-         'cam': {'from': [320, 108, 1.2], 'to': [240, 104, 1.0], 'dur': 6000},
-         'actors': [A('c7_songhay', 240, id='sa'), A('c7_guard', 120, id='r1', row=3, gap=26)],
-         'lines': [
-             {'text': 'As Mali fades, Songhay rises. Sunni Ali seizes Timbuktu and Djenne. The askia rulers push Songhay even farther.'},
-             {'text': 'In 1591 a Moroccan army with muskets crosses the Sahara and defeats Songhay. Revolts follow, and the empire breaks apart.',
-              'do': [B(0, 'exit', who='r1*', side='left', dur=2400)]}]},
-        {'bg': 'city', 'time': 'night', 'weather': 'stars',
-         'cam': {'from': [240, 100, 1.1], 'to': [240, 90, 1.25], 'dur': 4000},
-         'props': [PR('rift', 240, id='rift', y=82, open=True)],
-         'actors': [dict(h, hidden=False) for h in HEROES],
-         'beats': [B(900, 'hop', who='hero*'), B(1300, 'rift', prop='rift', close=True), B(2400, 'flash', color=0xc9b8ff)],
-         'lines': [{'text': 'The rift closes. The griots will have a new story to tell.'}]}],
+        {
+            'anim': 'ch7/sundiata',
+            'bg': 'savanna',
+            'time': 'dusk',
+            'weather': 'ash',
+            'title': 'The epic of Sundiata',
+            'sub': 'As the griots tell it',
+            'cam': {'from': [240, 110, 1.3], 'to': [240, 104, 1.0], 'dur': 9000},
+            'actors': [
+                {'sprite': 'c7_sundiata', 'x': 200, 'id': 'sun'},
+                {'sprite': 'c7_fakoli', 'x': 160, 'id': 'fak'},
+                {'sprite': 'c7_sumaworo_p', 'x': 320, 'id': 'sum', 'flip': True},
+            ],
+            'lines': [
+                {
+                    'text': "Sundiata's mare jumps the ravine. Sumaworo's horse falls. Fakoli strikes the sorcerer king down.",
+                    'do': [
+                        {'at': 0, 'do': 'fall', 'who': 'sum'},
+                        {'at': 300, 'do': 'shake', 'amt': 5, 'dur': 600},
+                    ],
+                },
+                {
+                    'text': 'Sundiata becomes mansa of Mali, and laughter returns to Manden.',
+                    'do': [{'at': 0, 'do': 'hop', 'who': 'sun'}],
+                },
+            ],
+        },
+        {
+            'anim': 'ch7/songhay',
+            'bg': 'savanna',
+            'title': '1464 to 1591',
+            'sub': 'After Mali',
+            'cut': 'wipe',
+            'cam': {'from': [320, 108, 1.2], 'to': [240, 104, 1.0], 'dur': 6000},
+            'actors': [
+                {'sprite': 'c7_songhay', 'x': 240, 'id': 'sa'},
+                {'sprite': 'c7_guard', 'x': 120, 'id': 'r1', 'row': 3, 'gap': 26},
+            ],
+            'lines': [
+                {
+                    'text': 'As Mali fades, Songhay rises. Sunni Ali seizes Timbuktu and Djenne. The askia rulers push Songhay even farther.',
+                },
+                {
+                    'text': 'In 1591 a Moroccan army with muskets crosses the Sahara and defeats Songhay. Revolts follow, and the empire breaks apart.',
+                    'do': [{'at': 0, 'do': 'exit', 'who': 'r1*', 'side': 'left', 'dur': 2400}],
+                },
+            ],
+        },
+        {
+            'anim': 'ch7/closed7',
+            'bg': 'savanna',
+            'time': 'night',
+            'weather': 'stars',
+            'cam': {'from': [240, 100, 1.1], 'to': [240, 90, 1.25], 'dur': 4000},
+            'props': [{'kind': 'rift', 'x': 240, 'id': 'rift', 'y': 82, 'open': True}],
+            'actors': [
+                {'sprite': 'hero_knight', 'x': 150, 'hidden': False},
+                {'sprite': 'hero_archer', 'x': 210, 'hidden': False},
+                {'sprite': 'hero_mage', 'x': 270, 'hidden': False, 'flip': True},
+                {'sprite': 'hero_healer', 'x': 330, 'hidden': False, 'flip': True},
+            ],
+            'beats': [
+                {'at': 900, 'do': 'hop', 'who': 'hero*'},
+                {'at': 1300, 'do': 'rift', 'prop': 'rift', 'close': True},
+                {'at': 2400, 'do': 'flash', 'color': 13220095},
+            ],
+            'lines': [{'text': 'The rift closes. The griots will have a new story to tell.'}],
+        },
+    ],
 }
 
 CHAPTER = {
@@ -724,7 +859,7 @@ CHAPTER = {
     'causeEffect': [{'cause': c, 'effect': e} for c, e in CAUSE],
     'cutscenes': CUTSCENES,
     'world': {
-        'name': 'African Civilizations and the Spread of Islam', 'start': 'timbuktu', 'shardsNeeded': 16, 'zoom': 1.5, 'music': 'caravan',
+        'name': 'African Civilizations and the Spread of Islam', 'start': 'timbuktu', 'shardsNeeded': 16, 'zoom': 1.5, 'music': 'africa',
         'gateAt': "the griot's tree in the village", 'module': 'chapters/ch7/mod.js',
         'intro': 'Find 16 time shards to open the rift. Start with Mansa Musa at his pavilion, east of here. Follow the gold arrow. Press J for your journal.',
         'quests': QUESTS, 'areas': AREAS},
@@ -881,7 +1016,9 @@ def main():
         idx = json.load(f)
     entry = {'id': CHAPTER['id'], 'title': CHAPTER['title'], 'subtitle': 'Mali, the Swahili coast, Great Zimbabwe', 'file': OUT,
              'number': 7, 'years': '1200 - 1600', 'color': '#d9822e'}
-    idx['chapters'] = [c for c in idx['chapters'] if c['id'] != CHAPTER['id']] + [entry]
+    old = next((c for c in idx['chapters'] if c['id'] == CHAPTER['id']), None)
+    if old: old.update(entry)    # keep its place in the list
+    else: idx['chapters'].append(entry)
     with open('data/chapters/index.json', 'w', encoding='utf-8', newline='\n') as f:
         json.dump(idx, f, ensure_ascii=False, indent=2)
         f.write('\n')
