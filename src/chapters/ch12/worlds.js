@@ -8,6 +8,7 @@ import { land, pal, slab, cobble, weave, earth, grass, planks, water, furrow, mi
 import { masonry, bank } from '../../core/height.js';
 import { roadMap } from '../../core/land.js';
 import { FOLK, pick } from './goods.js';
+import { BUILDINGS } from './buildings.js';
 
 const tall = (S, set) => castersOf(S, S.area.c12.decor.filter(d => !/galleon|canoe|llama/.test(d[0])), set);
 const scatter = (n, seed, f, [a, b, c, d]) => { for (let i = 0; i < n; i++) f(a + hash(i, 1, seed) * (c - a), b + hash(i, 2, seed) * (d - b), i); };
@@ -233,3 +234,6 @@ const BRAZIL = {
   hens: [[590, 118], [602, 124], [520, 330]], smoke: [[590, 40]],
 };
 export const WORLDS = { cuzco: CUZCO, mexico: MEXICO, havana: HAVANA, spain: SPAIN, brazil: BRAZIL };
+// the redrawn buildings stand in for the old ones, and each city gets its own houses in place of one shared house
+Object.assign(CUZCO.art, BUILDINGS);
+CUZCO.swap = { c12_casa: 'b_casacuz' }; MEXICO.swap = { c12_casa: 'b_casamex', 'c12_casa@28': 'b_casamex2' }; HAVANA.swap = { c12_casa: 'b_casahav', 'c12_casa@28': 'b_casahav2' }; SPAIN.swap = { c12_casa: 'b_casasev' }; BRAZIL.swap = { c12_casa: 'b_casabra' };
