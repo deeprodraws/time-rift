@@ -52,6 +52,7 @@ export const LEARN = {
 
   // The schoolmaster in Calcutta. Match each name to what it was. (18.1.3 and 18.1.5)
   reform: {
+    party: 'elephants',
     mode: "match",
     goal: "Match each name to what it was",
     left: "Name",

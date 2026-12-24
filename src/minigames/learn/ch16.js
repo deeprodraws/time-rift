@@ -46,6 +46,7 @@ export const LEARN = {
 
   // The old samurai at Nagasaki. Put each story in order.
   unify: {
+    party: 'castle',
     mode: "order",
     goal: "Put each story in order",
     time: 9,

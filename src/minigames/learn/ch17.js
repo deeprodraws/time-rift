@@ -39,6 +39,7 @@ export const LEARN = {
 
   // The customs clerk at Sydney. Sail the mail steamer and catch only what fits the land called out.
   lanes: {
+    party: 'airmail',
     mode: "lanes",
     scene: "sea",
     sprite: "ff_ship",

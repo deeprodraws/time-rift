@@ -21,15 +21,30 @@ game must be as rich as those, but must feel like a *different* game: another ve
 D on the first Treasure Fleet, Coffeehouse Rush and Peter's Beard Shop: fun, but the controls were hard, the rivals were
 too strong, and "people are having to learn so many new mechanics for every game ... a bit overstimulating". So:
 - **The same hands in every game.** Arrows go the way they point (no rudders, throttles, balancing or slippery floors).
-  SPACE does the one obvious thing, and aims for itself. The title card needs two lines, never more than three.
+  SPACE does the one obvious thing, forgivingly, but the player aims (D asked for automatic aiming to go). The title card needs two lines, never more than three.
 - **One new idea a game**, and at most one surprise. No meters to manage on top of the question.
-- **Rivals a normal player can beat:** clearly slower than the player (about 0.65 to 0.75), reading for 2 to 4 seconds,
-  right about 55% of the time, attacking a person at most once every 12 to 20 seconds.
+- **Rivals a normal player can beat, but only just:** about 0.8 to 0.87 of the player's speed, reading for 1.5 to 3
+  seconds, right about 60% of the time. (At 0.95 D could not win; at 0.7 it was too easy.) They go for a person, a person at most once every 12 to 20 seconds.
 - **Calm:** few shouts, shakes and flashes, not many things moving at once, few names on screen (about six).
 - Funny is good, goofy is not: the beard shop was "too goofy and weird" and is parked.
 
+## Chapters 16 to 30: teach first (2026-12-24)
+D has **not read chapters 16 to 30**, so a game that only tests is plain guessing. A player who knows nothing must be able
+to play, learn and win. Everything is in `src/minigames/party/teach.js`:
+- **Story pages** (`teach: [...]` in the spec, shown before the title card): 2 to 4 pages, each a heading, at most about 45
+  plain words that tell a story (who, where, when, why it matters), and up to 3 names with one line each. Explain every
+  name, foreign word and place. No page may be needed to work the controls. `picture(S, i)` adds a small picture.
+- **`Deck`** deals each player's facts: 6 to 8 a round, new ones with `hint` true. Then the right answer glows, it earns
+  points but does not count toward passing, and its `why` shows. It returns without the glow, and a miss returns soon.
+- **Things on screen explain themselves:** an answer is a name plus what it looks like, never a bare foreign word.
+- Robots to test: one that guesses whenever nothing glows (nearly always fails), and a **learner** that knows nothing at
+  first and remembers a fact it has seen once 70% of the time and twice 90% (passes about three times in four).
+- D cannot notice wrong history here. Check every line you write against the textbook with `pymupdf`:
+  `C:/Users/mikic/OneDrive/Documents/School/AP World/Textbook.pdf` (never copy its sentences, never commit it).
+
 ## The rules of a game
-- Facts come only from the chapter's spec (`P.facts`, from D's textbook). Never invent, reword or drop facts.
+- Facts come only from the chapter's spec (`P.facts`, from D's textbook). Never invent, reword or drop facts
+  (story pages may add background, if the textbook says it).
 - **History must be needed to win.** A robot that guesses at random should nearly always fail; one that knows about
   80% should pass around three times in four; one that knows everything passes with room to spare.
 - 60 to 95 seconds a round. Every action gets feedback, and every answer shows its `why` for 2 to 4 seconds, without

@@ -12,6 +12,7 @@
 //   event(P, src, type, a) something another computer told us
 //   pack / unpack          extra numbers to share about a player
 //   over(P)                true when the round is done
+//   picture(S, i)          a small picture for story page i (see teach.js)
 //   goal                   { need, word } for the pass line; pl.pts counts toward it
 import { W, H, CLASS_ORDER, CLASSES, BOT_NAMES } from '../../config.js';
 import { txt, button } from '../../core/ui.js';
@@ -22,12 +23,13 @@ import { heroKey, faceKey, myTone } from '../../core/skin.js';
 import { sheetFor, heroFrame, dirOf } from '../../core/heroanim.js';
 import { progressHook } from '../../progress/hooks.js';
 import { rng } from '../../fight/paint.js';
+import { study, mustStudy } from './teach.js';
 import { paintBackdrop, paintProps, plate, landOf } from './art.js';
 
 export const INK = '#2a1828', CREAM = '#fff4d8', GOLD = '#ffd75e', GOOD = '#a8ff9a', BAD = '#ff9a90';
 const VEC = [[1, 0], [0.7, 0.7], [0, 1], [-0.7, 0.7], [-1, 0], [-0.7, -0.7], [0, -1], [0.7, -0.7]];
 export const vec = d => VEC[d] || VEC[2];
-const LOBBY_MS = 30000;
+const LOBBY_MS = 30000, READ_MS = 60000;      // READ_MS more when there are story pages to read first
 
 // Some facts are too grim for a cheerful race. They carry `grim: true` in the
 // chapter spec and are asked only in the slow card version.
@@ -143,9 +145,12 @@ export class Shell {
     card.add(button(S, W - 58, 6, 50, 14, 'Leave', () => this.leave(false), { size: 11 }));
     if (net) {
       if (net.isStarter) net.setGo({ st: 'lobby', key: this.key, n: this.S.cfg.players ? (this.seatName(net.uid)) : '' });
-      else { net.setGo({ st: 'in' }); this.goBtn.setVisible(false); }
+      else { if (!mustStudy(this.spec)) net.setGo({ st: 'in' }); this.goBtn.setVisible(false); }
     }
     this.drawLobby();
+    // a friend counts as in once they have read the pages
+    if (mustStudy(this.spec)) study(this, () => { this.lobbyAt = Math.min(this.lobbyAt, Date.now() - 400); if (net && !net.isStarter) net.setGo({ st: 'in' }); });
+    else if (this.spec.teach) card.add(button(S, 40, 236, 90, 18, 'Read again', () => { if (!this.pages) study(this, () => {}); }, { size: 13 }));
   }
 
   seatName(uid) { const s = this.net && this.net.seats()[uid]; return s ? s.name : '?'; }
@@ -182,10 +187,11 @@ export class Shell {
     const o = net.order();
     if (net.isStarter) {
       const n = net.joined().length, others = Object.keys(net.seats()).length;
-      const left = Math.ceil((LOBBY_MS - (Date.now() - this.lobbyAt)) / 1000);
+      const left = Math.ceil((LOBBY_MS + (this.spec.teach ? READ_MS : 0) - (Date.now() - this.lobbyAt)) / 1000);
       this.goBtn.label.setText(n < others ? `SPACE to start (${n} in, ${Math.max(0, left)})` : 'All here. SPACE to start');
       if (left <= 0 && n > 1) this.go();
-    } else if (o && o.st === 'go') this.begin(o.seed, o.line, o.t0);
+    } else if (o && o.st === 'go' && !o.line.some(p => p.id === net.uid)) this.leave(false);      // still reading when they left
+    else if (o && o.st === 'go') this.begin(o.seed, o.line, o.t0);
     else {
       if (!this.waitText) { this.waitText = this.text(240, 246, '', 13, GOLD); this.waitText.setStroke('#120a18', 3); this.card.add(this.waitText); }
       if (o) { this.sawOrder = true; this.waitText.setText(`Waiting for ${this.seatName(net.starter)} to start`); }
@@ -211,7 +217,7 @@ export class Shell {
     const { S, net } = this;
     sfx.play('phase');
     this.phase = 'play'; this.t0 = t0; this.t = -3.4; this.seed = seed; this.rnd = rng(seed);
-    this.card.removeAll(true); this.waitText = null;
+    this.card.removeAll(true); this.waitText = null; this.pages = null;
     const myId = net ? net.uid : 'me';
     this.players = line.map((p, i) => ({ ...p, i, me: p.id === myId, x: 210 + i * 20, y: 150, z: 0, vx: 0, vy: 0, kx: 0, ky: 0, ix: 0, iy: 0, dir: 2, walkT: 0, stun: 0, dash: 0, cool: 0, fall: 0, state: 0, score: 0, shown: 0, pts: 0, streak: 0, think: 0 }));
     this.me = this.players.find(p => p.me) || this.players[0];
@@ -382,7 +388,8 @@ export class Shell {
     this.keys[c] = true;
     if (!first && !(e.repeat === false)) return;
     const fire = c === 'Space' || c === 'Enter' || c === 'KeyE';
-    if (this.phase === 'lobby') { if (fire && Date.now() - this.lobbyAt > 350) this.go(); else if (c === 'Escape') this.leave(false); }
+    if (this.pages) this.pages.key(c);
+    else if (this.phase === 'lobby') { if (fire && Date.now() - this.lobbyAt > 350) this.go(); else if (c === 'Escape') this.leave(false); }
     else if (this.phase === 'results') { if (this.resultKey) this.resultKey(c, fire); }
     else if (this.phase === 'play' && this.t >= 0) {
       if (this.game.key && this.game.key(this, c)) return;
