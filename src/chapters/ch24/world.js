@@ -227,6 +227,7 @@ export function build(S, id, c) {
   }
 
   const mapW = rows[0].length * T, mapH = rows.length * T;
+  glowArt(S);   // before the fires below, which use its glow picture
   for (const [kind, x, y, extra] of c.moving || []) {
     const px = x * T + 8, py = y * T + 16;
     if (kind === 'smoke') for (let i = 0; i < 3; i++) {
@@ -274,7 +275,6 @@ export function build(S, id, c) {
   const lm = S.add.image(0, 0, lightMap(S, id, c)).setOrigin(0); lm.zy = 3e6; S.layer.add(lm);
   const sun = sunMap(S, id);
   if (sun) { const s = S.add.image(0, 0, sun).setOrigin(0); s.zy = 3.1e6; if (s.setBlendMode) s.setBlendMode(1); S.layer.add(s); }
-  glowArt(S);
   lightsOf(S, id, c).forEach(([lx, ly, r, st, halo, hy], i) => {
     if (!halo) return;
     if (halo !== 'win') {   // a warm pool on the ground under the light
