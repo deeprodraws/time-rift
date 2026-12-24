@@ -18,6 +18,8 @@
 import { skipButton } from '../../core/testmode.js';
 import { paintArt, paintFloor, panelArt } from './art.js';
 import { TILE } from '../../core/tiles.js';
+import { WORLDS } from './worlds.js';
+import { buildWorld, tickWorld, paintWorlds } from '../../core/worldkit.js';
 import { lamp, softKey } from '../../core/light.js';
 import { txt, burst, floatText, button } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
@@ -46,7 +48,7 @@ const ty = y => y * TILE + 14;
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const flags = S => S.state.flags;
 
-export function boot(scene) { paintArt(scene); }
+export function boot(scene) { paintWorlds(scene, WORLDS); paintArt(scene); }
 
 // ---------------------------------------------------------------- set up
 
@@ -121,17 +123,19 @@ export function enterArea(S, id) {
   const area = S.area || S.world.areas[id];
   const c = area.c10;
   Object.assign(st, { id, c, people: [], decor: [], sheep: [], sconces: [], glints: [], stations: [], marks: [], dropMark: null, carryImg: null, game: null });
+  st.scene = null;
   if (!c) { setHud(S, ''); return; }
-  const f = flags(S);
+  const f = flags(S), world = WORLDS[id], swap = (world && world.swap) || {};
 
   // A load does not travel between times and places.
   if (f.carrying && f.carryArea !== id) dropLoad(S);
 
   // Wear on the paving: shade under the buildings, damp by the water, cracks, puddles.
-  if (!c.dark && S.rows.some(r => r.includes('_'))) S.shadows.addAt(S.add.image(0, 0, paintFloor(S, 'c10_floorfx', S.rows)).setOrigin(0), 0);
+  if (!world && !c.dark && S.rows.some(r => r.includes('_'))) S.shadows.addAt(S.add.image(0, 0, paintFloor(S, 'c10_floorfx', S.rows)).setOrigin(0), 0);
 
   // Buildings, ships and props, each with its own shading and cast shadow.
-  for (const [key, x, y, opt] of c.decor || []) {
+  for (const [key0, x, y, opt] of c.decor || []) {
+    const key = swap[key0 + '@' + x] || swap[key0] || key0;
     const img = S.add.image(tx(x) + ((opt && opt.dx) || 0), y * TILE + 16, key).setOrigin(0.5, 1);
     S.layer.add(img);
     st.decor.push({ img, key, opt });
@@ -143,8 +147,10 @@ export function enterArea(S, id) {
     }
   }
 
-  // Corn rows laid over the grass.
-  for (const [x, y, w, h] of c.corn || []) {
+  st.scene = world ? buildWorld(S, world) : null;   // the painted place, see worlds.js
+
+  // Corn rows laid over the grass (the painted island grows its own).
+  for (const [x, y, w, h] of world ? [] : c.corn || []) {
     for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) {
       if ((S.rows[j] || '')[i] !== '.') continue;
       S.shadows.addAt(S.add.image(i * TILE, j * TILE, 'c10_corn').setOrigin(0), 0);
@@ -232,6 +238,7 @@ export function update(S, time, dt) {
   const st = S.c10;
   if (!st || !st.c) return;
   depthSort(S);
+  if (st.scene) tickWorld(S, st.scene, time);
   if (st.game && S.overlay !== st.game.root) st.game = null;   // closed some other way
   if (st.game) { st.game.tick(dt); return; }
 
