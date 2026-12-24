@@ -67,7 +67,7 @@ export const MARSHWORLD = {
   busy: [['a_woman', 146, 192, 0], ['a_farmer', 312, 348, 0], ['k_islander', 356, 250, 0]],
   walks: [{ sprite: 'a_porter', path: [[8, 22], [10, 19], [10, 16], [12, 15]], speed: 18, pause: 2600 }, { sprite: 'a_kid', path: [[6, 21], [4, 22.6], [7, 23.6]], speed: 32, pause: 1200 }, { sprite: 'a_turkey', path: [[14, 12.6], [17, 13.4]], speed: 6, beat: 340, pause: 3600 }, { sprite: 'a_turkey', path: [[13, 5], [16, 5.4]], speed: 6, beat: 340, pause: 4400 }],
   sways: [{ key: 'a_boatC', x: 430, y: 330, to: { x: 560, y: 346 }, ms: 30000 }],
-  smoke: [[168, 176], [120, 108]],
+  smoke: [[154, 176], [120, 110]],
 };
 
 // ------------------------------------------------------------ Tula in ruins

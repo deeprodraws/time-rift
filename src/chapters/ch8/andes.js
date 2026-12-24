@@ -64,7 +64,7 @@ export const CUZCO = {
   tiles: {}, busy: [['i_woman', 268, 172, 1], ['i_farmer', 100, 78, 0], ['i_mason', 506, 384, 0], ['i_farmer', 660, 82, 1], ['i_woman', 440, 398, 1]],
   rise: ZRISE, haze: [130, '#d4e2f0', 0.45], drop: ['c8_terrace@3', 'c8_terrace@40'], walls: [[2, 26, 4, 26]], front: [['i_tree', 40, 500], ['i_tree', 330, 506], ['a_rockhigh', 380, 490], ['i_tree', 640, 502], ['a_rockhigh', 200, 490]],
   walks: [{ sprite: 'i_llama', path: [[2, 15.4], [12, 15.4]], speed: 14, beat: 300, pause: 3400 }, { sprite: 'i_porter', path: [[40, 15.6], [32, 15.4], [29, 15.4]], speed: 20, pause: 2200 }, { sprite: 'i_llama', path: [[18, 24.6], [15, 23.6]], speed: 7, beat: 380, pause: 5200 }, { sprite: 'i_man', path: [[26, 19], [16, 18.8]], speed: 17, pause: 2600 }, { sprite: 'i_kid', path: [[30, 23.6], [28, 23], [32, 23.4]], speed: 33, pause: 1000 }],
-  smoke: [[140, 312], [560, 314], [594, 92]],
+  smoke: [[140, 312], [560, 328], [574, 98]],
 };
 
 // the road climbs onto high ground twice and dips to the bridge between
