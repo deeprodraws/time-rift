@@ -41,7 +41,12 @@ export const TRACKS = {
   ch23_story: [M + 'ch23/ch23-story.mp3', 'story'],
   ch23_between_the_wars: [M + 'ch23/ch23-between-the-wars.mp3', 'europe'],
   ch23_boss: [M + 'ch23/ch23-boss.mp3', 'battle'],
-  ch24_story: [M + 'ch24/ch24-story.mp3', 'story']
+  ch24_story: [M + 'ch24/ch24-story.mp3', 'story'],
+  ch24_world_war: [M + 'ch24/ch24-world-war.mp3', 'europe'],
+  ch24_boss: [M + 'ch24/ch24-boss.mp3', 'battle'],
+  ch25_globalization: [M + 'ch25/ch25-globalization.mp3', 'europe'],
+  ch30_world_cities: [M + 'ch30/ch30-world-cities.mp3', 'europe'],
+  ch30_boss: [M + 'ch30/ch30-boss.mp3', 'battle']
 };
 
 const each = (ids, track) => Object.fromEntries(ids.map(id => [id, track]));
@@ -99,9 +104,19 @@ const CHAPTERS = {
     areas: each(['jazz', 'mexico', 'russia', 'china', 'crash', 'posters'], 'ch23_between_the_wars'),
     boss: 'ch23_boss'
   },
-  // Ch24 walking and boss tracks not downloaded yet
   'ch24-second-world-war': {
-    story: 'ch24_story'
+    story: 'ch24_story',
+    areas: each(['london', 'stalingrad', 'pacific', 'yalta', 'delhi', 'accra'], 'ch24_world_war'),
+    boss: 'ch24_boss'
+  },
+  // Ch25 cutscene and boss tracks not downloaded yet
+  'ch25-globalization': {
+    areas: each(['kerala', 'halls', 'port', 'seattle', 'rising', 'sky'], 'ch25_globalization')
+  },
+  // Ch30 cutscene track not downloaded yet
+  'ch30-power-conflict': {
+    areas: each(['summit', 'berlin', 'moscow', 'guatemala', 'newyork'], 'ch30_world_cities'),
+    boss: 'ch30_boss'
   }
 };
 

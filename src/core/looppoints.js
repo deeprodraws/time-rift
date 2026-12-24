@@ -24,8 +24,13 @@ export const LOOP_POINTS = {
   'assets/music/ch22/ch22-world-at-war.mp3': [18.485, 156.939],
   'assets/music/ch23/ch23-between-the-wars.mp3': [44.768, 150.530],
   'assets/music/ch23/ch23-boss.mp3': [31.189, 118.446],
+  'assets/music/ch24/ch24-boss.mp3': [21.856, 112.260],
+  'assets/music/ch24/ch24-world-war.mp3': [37.365, 122.663],
+  'assets/music/ch25/ch25-globalization.mp3': [29.419, 106.219],
   'assets/music/ch2/ch2-boss-steppe-storm.mp3': [16.171, 66.166],
   'assets/music/ch2/ch2-port-towns.mp3': [12.427, 77.354],
   'assets/music/ch2/ch2-sail.mp3': [22.293, 73.406],
+  'assets/music/ch30/ch30-boss.mp3': [40.747, 141.483],
+  'assets/music/ch30/ch30-world-cities.mp3': [44.736, 138.845],
   'assets/music/sands-of-home.mp3': [39.285, 135.287]
 };

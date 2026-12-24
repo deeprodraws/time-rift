@@ -35,11 +35,16 @@ export const LOOP_ENDS = {
   'assets/music/ch23/ch23-between-the-wars.mp3': { gap: 163.00 },
   'assets/music/ch23/ch23-boss.mp3': { gap: 150.00 },
   'assets/music/ch23/ch23-story.mp3': { fade: 174.25 },
+  'assets/music/ch24/ch24-boss.mp3': { fade: 167.50 },
   'assets/music/ch24/ch24-story.mp3': { fade: 169.00 },
+  'assets/music/ch24/ch24-world-war.mp3': { gap: 167.75 },
+  'assets/music/ch25/ch25-globalization.mp3': { gap: 153.60 },
   'assets/music/ch2/ch2-boss-steppe-storm.mp3': { gap: 87.25 },
   'assets/music/ch2/ch2-port-towns.mp3': { fade: 86.25 },
   'assets/music/ch2/ch2-sail.mp3': { gap: 86.00 },
   'assets/music/ch2/ch2-story.mp3': { fade: 53.75 },
+  'assets/music/ch30/ch30-boss.mp3': { gap: 165.50 },
+  'assets/music/ch30/ch30-world-cities.mp3': { gap: 164.00 },
   'assets/music/ch5/ch5-story.mp3': { gap: 54.25 },
   'assets/music/sands-of-home.mp3': { gap: 170.00 }
 };
