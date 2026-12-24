@@ -18,6 +18,8 @@
 
 import { skipButton } from '../../core/testmode.js';
 import { paintArt } from './art.js';
+import { WORLDS } from './worlds.js';
+import { buildWorld, tickWorld, paintWorlds } from '../../core/worldkit.js';
 import { TILE } from '../../core/tiles.js';
 import { txt, burst, floatText, button } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
@@ -43,7 +45,7 @@ const ty = y => y * TILE + 14;
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const flags = S => S.state.flags;
 
-export function boot(scene) { paintArt(scene); }
+export function boot(scene) { paintWorlds(scene, WORLDS); paintArt(scene); }   // worlds.js first: its pictures stand in for the older ones
 
 // ---------------------------------------------------------------- set up
 
@@ -109,7 +111,7 @@ export function enterArea(S, id) {
   const st = S.c15;
   const area = S.area || S.world.areas[id];
   const c = area.c15;
-  Object.assign(st, { id, c, people: [], decor: [], stations: [], carryImg: null, game: null, iceLeft: 0 });
+  Object.assign(st, { id, c, people: [], decor: [], stations: [], carryImg: null, game: null, iceLeft: 0, scene: null });
   if (!c) { setHud(S, ''); return; }
   const f = flags(S);
 
@@ -127,6 +129,8 @@ export function enterArea(S, id) {
       S.tweens.add({ targets: img, y: img.y - 1, duration: 900 + x * 23, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
     }
   }
+
+  st.scene = WORLDS[id] ? buildWorld(S, WORLDS[id]) : null;   // the painted place, see worlds.js
 
   // People, made exactly like the ones WorldScene makes from the map.
   for (const def of c.people || []) {
@@ -190,6 +194,7 @@ function dropLoad(S) {
 export function update(S, time, dt) {
   const st = S.c15;
   if (!st || !st.c) return;
+  if (st.scene) tickWorld(S, st.scene, time);
   depthSort(S);
   if (st.game && S.overlay !== st.game.root) st.game = null;   // closed some other way
   if (st.game) { st.game.tick(dt); return; }

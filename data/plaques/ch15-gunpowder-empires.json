@@ -1,21 +1,42 @@
 {
   "panipat": [
     {"at": [12, 19], "name": "Matchlock Cannon", "text": ["Babur had his cannon lashed together with leather strips at the center of his army.", "Their roar and fire won the Battle of Panipat in 1526."]},
-    {"at": [18, 25], "name": "War Elephants", "text": ["Sultan Ibrahim's army had more than a thousand war elephants.", "Babur's cannon panicked them, and they trampled their own soldiers as they fled."]}
+    {"at": [16, 24], "name": "War Elephants", "text": ["Sultan Ibrahim's army had more than a thousand war elephants.", "Babur's cannon panicked them, and they trampled their own soldiers as they fled."]},
+    {"at": [7, 8], "name": "A Prince Without a Home", "text": ["Babur inherited the kingdom of Ferghana, then lost it. He was driven from Samarkand too.", "So he built a small kingdom around Kabul and looked toward India."]},
+    {"at": [28, 12], "name": "Muskets and Cannon", "text": ["All three Muslim empires of this age relied on large cannon, and more and more on muskets.", "Many of their enemies had few guns, or did not use them as well."]},
+    {"at": [36, 14], "name": "Guns From Kabul", "text": ["Babur's men hauled these cannon all the way from Kabul.", "After this battle they used them again to beat the other armies that tried to stop him."]},
+    {"at": [30, 23], "name": "The Lodi Sultans", "text": ["The Lodis ruled North India for nearly a century.", "Their capital was Delhi, just south of here. Muslim dynasties had ruled from it since the early 1200s."]}
   ],
   "istanbul": [
     {"at": [10, 7], "name": "Aqueduct", "text": ["The Ottomans built aqueducts from the surrounding hills to bring water to the growing capital.", "They learned from Byzantine engineering."]},
     {"at": [19, 7], "name": "Imperial Mosque", "text": ["Ottoman sultans filled their capital with grand mosques.", "The most spectacular was the Suleymaniye, built for Suleyman, with a huge dome and thin minarets."]},
-    {"at": [34, 7], "name": "Coffeehouse", "text": ["Men gathered at coffeehouses to drink, smoke, gossip, do business and play chess.", "They were a center of social life in the city."]}
+    {"at": [34, 7], "name": "Coffeehouse", "text": ["Men gathered at coffeehouses to drink, smoke, gossip, do business and play chess.", "They were a center of social life in the city."]},
+    {"at": [2, 16], "name": "The Broken Walls", "text": ["Three rings of land walls guarded this city for centuries.", "In 1453 Mehmed the Conqueror attacked for seven weeks. His giant cannon broke the walls, and the city fell."]},
+    {"at": [13, 12], "name": "Traders of Many Faiths", "text": ["Much of the trade was run by Christian and Jewish merchants.", "As people of the book, they were under the protection of the Ottoman rulers."]},
+    {"at": [30, 12], "name": "The Janissaries", "text": ["Most Janissaries were taken as boys from Christian families in the Balkans, then schooled and converted to Islam.", "They controlled the guns, and in time they could remove a sultan."]},
+    {"at": [34, 17], "name": "Gifts to the City", "text": ["Sultans and high officials paid for mansions, rest houses, religious schools and hospitals.", "Gardens, public and private, made the city beautiful too."]},
+    {"at": [18, 21], "name": "Ottoman Galleys", "text": ["Strong fleets of galleys won the islands of Rhodes, Crete and Cyprus.", "They made the Ottomans a great power in the Mediterranean Sea."]},
+    {"at": [3, 20], "name": "A Crowded Harbor", "text": ["The city stood on both sides of the Bosporus, the strait between Europe and Asia.", "Merchant ships packed its harbors, and travelers came from as far away as England and Malaya."]}
   ],
   "isfahan": [
     {"at": [19, 8], "name": "Mosque of Isfahan", "text": ["Isfahan was the Safavid capital under Abbas the Great, a planned city laid out to the shah's design.", "It is a showcase of Safavid architecture."]},
     {"at": [10, 9], "name": "Bazaar Arcades", "text": ["Abbas built roads and rest houses and kept merchants safe.", "He wanted his empire to be a major center of trade and Islamic culture."]},
-    {"at": [30, 26], "name": "Carpet Workshop", "text": ["Abbas set up workshops that made silk cloth and splendid Persian carpets.", "Buyers wanted them in lands as far away as Europe and Southeast Asia."]}
+    {"at": [30, 26], "name": "Carpet Workshop", "text": ["Abbas set up workshops that made silk cloth and splendid Persian carpets.", "Buyers wanted them in lands as far away as Europe and Southeast Asia."]},
+    {"at": [17, 11], "name": "The Great Square", "text": ["Shah Abbas planned his capital around this square.", "Two-story shops line it, with great mosques, offices, and tall arches that open onto gardens."]},
+    {"at": [5, 9], "name": "Water in a Dry Land", "text": ["The land around Isfahan is dry, dusty and brown for much of the year.", "Pools and gardens near the mosques gave people a cool, green place to rest."]},
+    {"at": [18, 27], "name": "The Miniature Painters", "text": ["The shah paid for workshops where master painters taught their apprentices.", "They made tiny pictures full of detail and bright color."]},
+    {"at": [27, 17], "name": "Women in Trade", "text": ["Law and custom held women back, but many still took part in trade, and some lent money.", "Travelers noticed their bright robes, and that many did not cover their faces."]},
+    {"at": [37, 17], "name": "Ships in the Gulf", "text": ["Abbas urged his merchants to trade with India and China, and with the Portuguese, Dutch and English.", "European ships were becoming a common sight in the Persian Gulf."]}
   ],
   "mughal": [
     {"at": [19, 10], "name": "Taj Mahal", "text": ["Shah Jahan built this tomb for his wife, Mumtaz Mahal. He was buried beside her.", "It is the most famous building of Mughal India."]},
     {"at": [33, 12], "name": "Emperor's Pavilion", "text": ["Under Jahangir and Shah Jahan, Mughal India reached its peak of splendor.", "Their courts blended Indian and Persian ceremony."]},
-    {"at": [18, 23], "name": "Life-Size Pachisi Board", "text": ["Pachisi is a board game.", "Mughal emperors played it on life-sized boards, with palace dancers as the game pieces."]}
+    {"at": [18, 23], "name": "Life-Size Pachisi Board", "text": ["Pachisi is a board game.", "Mughal emperors played it on life-sized boards, with palace dancers as the game pieces."]},
+    {"at": [19, 14], "name": "Flowers of Stone", "text": ["Persian builders covered their walls with colored tiles. Indian artisans used white marble instead.", "They set semiprecious stones into it in the shapes of flowers and patterns."]},
+    {"at": [24, 16], "name": "The Mirror Pool", "text": ["Marble pools like this one were a favorite of Mughal builders.", "The most famous pool of all reflects the Taj Mahal."]},
+    {"at": [31, 14], "name": "Power Behind the Throne", "text": ["Nur Jahan, the wife of Jahangir, filled the court with her relatives and ran much of the empire.", "She also gave a great deal of money to charities in the cities."]},
+    {"at": [30, 23], "name": "Polo", "text": ["Jahangir and Shah Jahan both loved to watch polo.", "They also enjoyed elephant fights, dancers and the pleasure gardens they had laid out."]},
+    {"at": [41, 22], "name": "Indian Cotton", "text": ["Indian cotton cloth was cheap and easy to wash, so people in Britain rushed to buy it.", "Our words calico, pajamas and chintz are left over from that trade."]},
+    {"at": [12, 19], "name": "Who Paid for It", "text": ["Wonders like the Taj Mahal cost a fortune, and the ordinary people paid for them.", "Meanwhile life was getting harder for peasants and workers in the towns."]}
   ]
 }
