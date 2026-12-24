@@ -212,6 +212,7 @@ export default class WorldScene extends Phaser.Scene {
 
   enterArea(id, pos, fromExit) {
     const area = this.world.areas[id];
+    if (this.layer && this.area && this.travelling) this.travelling.leave();   // a small picture for the anchor map
     this.area = area;
     this.state.area = id;
     this.rows = area.map;
@@ -466,6 +467,7 @@ export default class WorldScene extends Phaser.Scene {
     }
     cam.once('camerafadeoutcomplete', () => {
       const arrive = () => {
+        if (this.peers && this.peers.going) return;   // a friend started the boss fight meanwhile
         this.enterArea(def.to, null, def.at);
         this.leaving = false;
         cam.fadeIn(350, 0, 0, 0);

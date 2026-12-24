@@ -16,7 +16,10 @@ const server = http.createServer((q, res) => { const u = decodeURIComponent(new 
   await new Promise(r => server.listen(0, '127.0.0.1', r));
   const url = `http://127.0.0.1:${server.address().port}/index.html`, port = 9300 + Math.floor(Math.random() * 600), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'travel-'));
   const chrome = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', '--remote-debugging-port=' + port, '--user-data-dir=' + dir, '--window-size=960,627', '--mute-audio', 'about:blank'], { stdio: 'ignore' });
-  setTimeout(() => { console.log('out of time'); chrome.kill(); process.exit(1); }, 58000);   // one or two chapters fit
+  // chrome.kill() alone leaves the browser running on Windows, so ask it to close, then take the whole tree.
+  let ask = null;
+  const shut = () => { try { ask && ask(); } catch (e) { /* gone */ } setTimeout(() => { try { require('child_process').execSync(`taskkill /PID ${chrome.pid} /T /F`, { stdio: 'ignore' }); } catch (e) { /* closed itself */ } }, 400); };
+  setTimeout(() => { console.log('out of time'); shut(); setTimeout(() => process.exit(1), 900); }, 58000);   // one or two chapters fit
   try {
     let page; for (let k = 0; k < 100 && !page; k++) { await sleep(200); try { page = (await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find(x => x.type === 'page'); } catch (e) {} }
     const ws = new WebSocket(page.webSocketDebuggerUrl); await new Promise(r => (ws.onopen = r));
@@ -29,6 +32,7 @@ const server = http.createServer((q, res) => { const u = decodeURIComponent(new 
     const until = async code => { for (let k = 0; k < 120; k++) { if (await ev(`(()=>{try{return !!(${code})}catch(e){return false}})()`)) return true; await sleep(250); } return false; };
     const shot = async f => { const box = await ev(`(()=>{const b=document.querySelector('canvas').getBoundingClientRect(); return {x:b.x,y:b.y,width:b.width,height:b.height,scale:1}})()`); const s = await send('Page.captureScreenshot', { format: 'png', clip: box }); fs.writeFileSync(path.join(OUT, f), Buffer.from(s.result.data, 'base64')); };
     const key = async (k, code, vk, ms = 60) => { await send('Input.dispatchKeyEvent', { type: 'keyDown', key: k, code, windowsVirtualKeyCode: vk }); await sleep(ms); await send('Input.dispatchKeyEvent', { type: 'keyUp', key: k, code, windowsVirtualKeyCode: vk }); };
+    ask = () => send('Browser.close');
     await send('Page.enable'); await send('Runtime.enable');
     for (const id of ids) {
       await send('Page.navigate', { url: 'about:blank' }); await send('Page.navigate', { url });
@@ -73,5 +77,5 @@ const server = http.createServer((q, res) => { const u = decodeURIComponent(new 
       }
       console.log(id, 'errors:', errors.length ? [...new Set(errors)].slice(0, 5) : 'none'); errors.length = 0;
     }
-  } finally { chrome.kill(); server.close(); setTimeout(() => process.exit(0), 300); }
+  } finally { shut(); server.close(); setTimeout(() => process.exit(0), 900); }
 })();

@@ -18,14 +18,14 @@ export class Notice {
   hold(v, ms) { this.at = v; this.until = performance.now() + ms; }
   nudge() { this.nudgeAt = performance.now(); }
 
-  update(list, near, hidden) {
+  update(list, near, hidden, far) {
     const S = this.S, now = performance.now(), v = near || (now < (this.until || 0) ? this.at : null);
     const want = v && !hidden && list.includes(v) ? 1 : 0;
     this.box.alpha += (want - this.box.alpha) * 0.22;
     if (this.box.alpha < 0.02) { this.box.setVisible(false); return; }
     this.box.setVisible(true);
     if (v) this.at = v;
-    const a = this.at, awake = list.filter(o => o.a.on).length, ready = awake > 1;
+    const a = this.at, awake = list.filter(o => o.a.on).length, ready = awake > 1 || (far && awake > 0);
     const line = ready ? 'SPACE: jump' : 'Wake one more to jump';
     if (this.t.text !== line) this.t.setText(line);
     const w = Math.max(this.t.width + 14, list.length * 12 + 12), h = 27, since = now - this.nudgeAt;
