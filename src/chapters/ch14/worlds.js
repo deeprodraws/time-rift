@@ -11,6 +11,7 @@ import { land, pal, slab, cobble, earth, grass, planks, water, furrow, mix, hash
 import { masonry, bank } from '../../core/height.js';
 import { roadMap } from '../../core/land.js';
 import { FOLK, GOODS } from './folk.js';
+import { BUILDINGS } from './buildings.js';
 
 const pick = (...k) => Object.fromEntries(k.flatMap(n => [n, n + '_w']).filter(n => GOODS[n]).map(n => [n, GOODS[n]]));
 const tall = (S, no, set) => castersOf(S, S.area.c14.decor.filter(d => !no.test(d[0])), set);
@@ -24,11 +25,7 @@ const bush = (dark, mid, lite) => ({ E }, x, y) => { E(dark, x, y + 3, 11, 8); E
 
 // ------------------------------------------------------------ Moscow in the snow
 const SNOWED = ['k_woodpile', 'k_well', 'k_cart', 'k_stallA'];
-const CAPPED = ['c14_palace', 'c14_iconstand', 'c14_kwall', 'c14_ktower', 'c14_boyarhouse', 'c14_furstall', 'c14_izba', 'c14_izba2'];
-export const snowCopies = scene => { CAPPED.forEach(k => { if (scene.textures.exists(k)) snowCap(scene, k, k + '_snow', /wall|tower/.test(k) ? 4 : 8); }); 
-  const t = scene.textures.get('c14_boyarhouse_snow'), c = t.getContext && t.getContext();   // timber towers under the two loose spires
-  if (c) { const d = c.getImageData(0, 0, t.width, t.height).data, solid = (x, y) => d[(y * t.width + x) * 4 + 3] > 200; for (let x = 0; x < t.width; x++) { let y = 0; while (y < 30 && !solid(x, y)) y++; let e = y; while (e < 40 && solid(x, e)) e++; if (y > 26 || e > 38) continue; for (let q = e; q < t.height && !solid(x, q); q++) { c.fillStyle = (q - e) % 5 === 4 ? '#5e4030' : x % 9 < 6 ? '#96683e' : '#7e5636'; c.fillRect(x, q, 1, 1); } } t.refresh(); }
-  for (const k of SNOWED) snowCap(scene, k, k + '_snow', 5); };
+export const snowCopies = scene => { for (const k of SNOWED) snowCap(scene, k, k + '_snow', 5); };   // the buildings have their own snow
 const SNOW = pal('#a4b8d8', '#b8c9e4', '#ccdaee', '#dde7f5', '#ecf2fb', '#f8fbff'), SLUSH = pal('#77707c', '#8a828a', '#a0989c', '#b8b2b4', '#d0ced2'), ICE = pal('#86b0c8', '#9cc4d6', '#b4d6e2', '#d0e8ee');
 const drift = earth(SNOW, { chip: pal('#ffffff')[0] }), slush = earth(SLUSH, { chip: pal('#eef2f8')[0] }), kstone = cobble(pal('#6e7288', '#7e8296', '#9094a6', '#a4a8b8'), pal('#565a70')[0]);
 const MPATHS = [[[368, 250], [368, 176], [280, 176], [96, 180]], [[368, 176], [440, 176], [536, 172], [680, 160]], [[200, 180], [200, 172]], [[344, 176], [344, 164]], [[368, 260], [368, 460]], [[16, 320], [740, 320]], [[152, 440], [220, 420], [368, 400], [460, 452]], [[552, 400], [664, 390], [664, 330]], [[648, 452], [600, 410], [552, 400]], [[256, 330], [256, 400]]];
@@ -69,11 +66,11 @@ export const MOSCOW = {
   art: pick('r_kremwall', 'r_bell', 'r_chapel', 'r_skyline', 'r_snowfir', 'r_bare', 'r_sleigh', 'r_furs'),
   rise: MRISE, haze: [130, '#b8c8ea', 0.5], drop: ['c14_birch@4', 'c14_birch@18', 'c14_birch@24', 'c14_birch@42'], walls: [[18, 0, 26, 3], [1, 14, 17, 14], [27, 14, 44, 14]],
   front: [['r_snowfir', 26, 484], ['r_snowfir', 54, 492, { flip: 1 }], ['r_snowfir', 100, 496], ['r_snowfir', 552, 492], ['r_snowfir', 584, 498, { flip: 1 }], ['r_snowfir', 690, 490], ['r_snowfir', 716, 482, { flip: 1 }]],
-  swap: { ...Object.fromEntries(CAPPED.map(k => [k, k + '_snow'])), c14_kwall: 'r_kremwall', c14_fir: 'r_snowfir', c14_birch: 'r_bare' },
+  swap: { c14_izba: 'b_mizba', c14_izba2: 'b_mizba2', c14_kwall: 'r_kremwall', c14_fir: 'r_snowfir', c14_birch: 'r_bare' },
   set: [['r_bell', 656, 96, 39, 4, 42, 5], ['r_chapel', 90, 98, 4, 4, 6, 5], ['k_well_snow', 376, 104, 23, 6, 23, 6], ['k_woodpile_snow', 336, 228, 20, 13, 21, 13], ['k_stallA_snow', 440, 398, 25, 24, 29, 24], ['r_furs', 616, 392, 37, 23, 39, 24], ['k_cart_snow', 258, 404, 15, 24, 17, 25], ['r_snowfir', 700, 160, 43, 9, 43, 9], ['r_snowfir', 24, 180, 1, 10, 1, 11], ['k_woodpile_snow', 312, 462, 18, 28, 20, 28], ['k_pyre', 392, 200, 24, 12, 24, 12], ['r_bare', 424, 88, 26, 5, 26, 5], ['r_bare', 312, 96, 19, 5, 19, 5], ['r_snowfir', 60, 384, 3, 23, 3, 23], ['r_snowfir', 480, 336, 30, 20, 30, 20], ['r_snowfir', 100, 334, 6, 20, 6, 20]],
   busy: [['r_woman', 452, 412, 1], ['r_logs', 330, 246, 0], ['r_blue', 372, 118, 0]],
   walks: [{ sprite: 'r_sleigh', path: [[4, 18.6], [20, 18.6], [38, 18.6]], speed: 34, beat: 170, pause: 3600 }, { sprite: 'r_blue', path: [[20, 10], [14, 10.2], [8, 10.2]], speed: 17, pause: 2600 }, { sprite: 'r_man', path: [[24, 10.2], [30, 10.2], [38, 9.6]], speed: 17, pause: 2600 }, { sprite: 'r_kid', path: [[37, 17.2], [41.6, 17.2]], speed: 40, beat: 420, pause: 700 }, { sprite: 'r_kid', path: [[42, 17.6], [37.6, 17.5]], speed: 34, beat: 420, pause: 900 }, { sprite: 'r_logs', path: [[22.4, 27], [22.4, 21], [22.4, 11.4]], speed: 20, pause: 2000 }, { sprite: 'k_crow', path: [[7, 2], [9, 2.4]], speed: 5, beat: 800, pause: 4000 }],
-  smoke: [[392, 176], [470, 392], [662, 390], [180, 380]], fires: [[392, 192, 30]],
+  smoke: [[392, 176], [470, 370], [668, 362], [176, 322]], fires: [[392, 192, 30]],
 };
 
 // ------------------------------------------------------------ the southern steppe
@@ -121,7 +118,7 @@ export const STEPPE = {
   set: [['r_pavilion', 112, 142, 5, 7, 8, 8], ['r_tower', 472, 142, 28, 8, 30, 8], ['r_cabin', 280, 318, 15, 18, 18, 19], ['k_woodpile', 330, 316, 20, 19, 21, 19], ['k_upboat', 688, 302, 42, 18, 44, 18], ['k_racks', 752, 302, 46, 18, 48, 18], ['r_furs', 660, 112, 40, 6, 42, 6], ['k_cart', 60, 318, 3, 19, 4, 19], ['k_basket', 652, 176], ['r_fir', 890, 236, 55, 14, 55, 14], ['r_fir', 934, 270, 58, 16, 58, 16], ['r_fir', 830, 70, 51, 4, 51, 4], ['r_fir', 944, 92, 58, 5, 58, 5], ['r_fir', 204, 78, 12, 4, 12, 4], ['r_fir', 224, 88, 13, 5, 13, 5], ['r_fir', 186, 92, 11, 5, 11, 5], ['r_fir', 452, 84, 28, 4, 28, 4], ['r_fir', 470, 94, 29, 5, 29, 5], ['r_fir', 24, 300, 1, 18, 1, 18], ['r_fir', 44, 290, 2, 17, 2, 17], ['r_fir', 380, 372, 23, 22, 23, 22], ['r_fir', 404, 384, 25, 23, 25, 23], ['k_barge', 780, 366], ['k_rowboat', 660, 376]],
   busy: [['r_cossack', 96, 156, 0], ['r_farmer', 256, 344, 0], ['r_farmer', 312, 368, 1], ['r_logs', 318, 330, 0], ['k_fisher', 726, 302, 0]],
   walks: [{ sprite: 'r_horse', path: [[23, 8.4], [26, 9.2], [23, 10]], speed: 12, beat: 260, pause: 3800 }, { sprite: 'r_grey', path: [[37, 5], [33, 4]], speed: 10, beat: 280, pause: 4600 }, { sprite: 'r_cossack', path: [[47, 14.4], [33, 14.6]], speed: 20, pause: 2800 }, { sprite: 'k_sheep', path: [[27, 14.6], [30, 15.2]], speed: 7, beat: 380, pause: 4800 }, { sprite: 'k_sheep', path: [[31, 17], [28, 17.6]], speed: 6, beat: 380, pause: 5600 }],
-  sways: [{ key: 'k_skiff', x: 930, y: 384, to: { x: 850, y: 376 }, ms: 24000 }], smoke: [[632, 180], [280, 266]],
+  sways: [{ key: 'k_skiff', x: 930, y: 384, to: { x: 850, y: 376 }, ms: 24000 }], smoke: [[632, 180], [280, 260]],
 };
 
 // ------------------------------------------------------------ the serf village
@@ -161,13 +158,13 @@ function villageGround(S) {
 }
 export const VILLAGE = {
   ground: villageGround, folk: FOLK, art: pick('r_fall', 'r_fall2', 'r_fir', 'r_cow', 'r_goose', 'r_horse', 'c14_field'),
-  swap: { c14_birch: 'r_fall' }, rise: VRISE, haze: [120, '#d8c8b0', 0.4], drop: [3, 6, 9, 12, 15, 18].map(x => 'c14_fence@' + x),
+  swap: { c14_birch: 'r_fall', 'c14_izba@28': 'b_izba28', 'c14_izba@30': 'b_izba30', 'c14_izba2@40': 'b_izba40' }, rise: VRISE, haze: [120, '#d8c8b0', 0.4], drop: [3, 6, 9, 12, 15, 18].map(x => 'c14_fence@' + x),
   front: [['r_fall', 40, 500], ['r_fall2', 70, 508, { flip: 1 }], ['r_fall', 330, 506], ['r_fir', 404, 500], ['r_fall2', 560, 508], ['r_fall', 690, 500, { flip: 1 }], ['r_fir', 720, 494]],
   set: [['k_woodpile', 240, 178, 14, 10, 15, 10, { zy: 176 }], ['k_woodpile', 540, 430, 33, 26, 34, 26], ['k_cart', 440, 354, 26, 21, 28, 21], ['r_fall2', 260, 72, 16, 4, 16, 4], ['r_fall', 560, 58, 34, 3, 35, 3], ['k_stone', 38, 184, 2, 11, 2, 11], ['k_stone', 116, 116, 7, 6, 7, 6], ['k_grave', 128, 140, 8, 7, 8, 8], ['k_hedge', 700, 206, 42, 11, 44, 11], ['c14_fence', 56, 273], ['c14_fence', 104, 273], ['c14_fence', 136, 273], ['c14_fence', 236, 273], ['c14_fence', 284, 273]],
   walls: [[27, 2, 32, 4]],
   busy: [['r_farmer', 60, 330, 0], ['r_farmer', 220, 372, 1], ['r_blue', 226, 200, 0], ['r_logs', 566, 412, 1], ['r_woman', 440, 98, 1]],
   walks: [{ sprite: 'r_goose', path: [[27.4, 6], [31, 5.8]], speed: 7, beat: 320, pause: 3000 }, { sprite: 'r_goose', path: [[29, 6.6], [32, 7]], speed: 7, beat: 320, pause: 4200 }, { sprite: 'r_cow', path: [[42.6, 17.6], [39.6, 17]], speed: 6, beat: 460, pause: 5600 }, { sprite: 'r_woman', path: [[26, 15], [12, 14.8], [11, 12.6]], speed: 15, pause: 3000 }, { sprite: 'r_kid', path: [[27, 12.6], [31, 13], [30, 16]], speed: 33, pause: 1000 }, { sprite: 'r_logs', path: [[33, 23], [36, 24.4], [38.6, 21.6]], speed: 17, pause: 2600 }, { sprite: 'k_crow', path: [[4, 25], [8, 23.4]], speed: 5, beat: 700, pause: 3600 }],
-  smoke: [[204, 98], [298, 98], [474, 98], [512, 370], [672, 370]],
+  smoke: [[204, 90], [298, 90], [474, 90], [512, 362], [670, 362]],
 };
 
 // ------------------------------------------------------------ St. Petersburg in the rain
@@ -265,3 +262,6 @@ export const COURT = {
   walks: [{ sprite: 'r_carriage', path: [[4, 15.2], [17, 15.2]], speed: 22, beat: 220, pause: 6000 }, { sprite: 'r_dame', path: [[30, 15], [42, 14.8]], speed: 14, pause: 2800 }, { sprite: 'r_gent', path: [[27, 9.4], [34, 9.4]], speed: 15, pause: 3000 }, { sprite: 'r_peacock', path: [[27, 24], [32, 24.4]], speed: 8, beat: 380, pause: 4600 }, { sprite: 'r_peacock', path: [[12.6, 11.4], [17, 11]], speed: 8, beat: 380, pause: 5200 }],
 };
 export const WORLDS = { moscow: MOSCOW, steppe: STEPPE, village: VILLAGE, petersburg: PETERSBURG, court: COURT };
+// the redrawn buildings stand in for the old ones, and houses that shared one picture get their own
+Object.assign(MOSCOW.art, BUILDINGS);
+STEPPE.swap = { 'c14_tent@42': 'b_tent2' }; PETERSBURG.swap = { 'c14_house_y@45': 'b_house45' };
