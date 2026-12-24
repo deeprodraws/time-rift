@@ -148,6 +148,7 @@ export function enterArea(S, id) {
 
   const world = WORLDS[id], swap = (world && world.swap) || {};
   for (const [key0, x, y, opt] of c.decor || []) {
+    if (((WORLDS[id] || {}).drop || []).includes(key0 + '@' + x)) continue;
     const key = swap[key0 + '@' + x] || key0;
     const img = S.add.image(tx(x) + ((opt && opt.dx) || 0), y * TILE + 16, key).setOrigin(0.5, 1);
     if (FLAT.has(key)) S.shadows.add(img); else S.layer.add(img);

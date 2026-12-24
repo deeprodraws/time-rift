@@ -4,6 +4,7 @@
 
 import { sh } from '../../core/paintkit.js';
 import { land, pal, slab, cobble, earth, grass, water, planks, mix, hash, noise, step, fineAt, zones, castersOf } from '../../core/terrain.js';
+import { bank } from '../../core/height.js';
 import { roadMap } from '../../core/land.js';
 import { FOLK, GOODS } from './folk.js';
 
@@ -22,11 +23,20 @@ function mountain(x, y, n, r, front, back) {
   return mix([120, 170, 214], [208, 226, 236], Math.min(1, y / 30));
 }
 
+// close-fitted Inca stone for the big drops
+const inca = p => (x, t, H, n) => { const row = Math.floor(t / 9), j = Math.round((noise(x, row * 7, 13, 3) - 0.5) * 3), ly = (t + j + 9) % 9, r2 = Math.floor((t + j) / 9), u = x + Math.floor(hash(r2, 4, 3) * 13), w = 11 + (r2 & 1) * 3, col = Math.floor(u / w); if (ly === 0 || u - col * w === 0) return p[0]; const c = step(p.slice(1), 0.08 + hash(col, r2, 5) * 0.6 + n * 0.3, x, t); return ly === 1 ? mix(c, [255, 250, 230], 0.25) : c; };
+const FITTED = inca(pal('#4a4854', '#74727e', '#85838e', '#96949e', '#a8a6ae')), INCASTEP = pal('#d4d0cc', '#a09ca4', '#54505e'), GORGE = bank(pal('#4a4450', '#645a60', '#7c7070', '#948880', '#b0a494'));
+// a city on a slope: temple terrace, square, houses, and the valley floor
+const ZRISE = [
+  { on: [[0, 0, 43, 24]], h: 2, look: FITTED, tread: INCASTEP, steps: [[9, 10], [13, 15], [22, 24], [40, 42]] },
+  { on: [[0, 0, 43, 11], [0, 12, 12, 12], [31, 12, 43, 12]], h: 1, tall: [[0, 12, 2], [31, 43, 2]], look: FITTED, tread: INCASTEP, steps: [[20, 24], [8, 9], [35, 36]] },
+];
+ZRISE.sky = 36;
 function cuzcoGround(S) {
   const at = zones(S), W = S.map.width, f = peaks(W, 26, 1), b = peaks(W, 14, 2), H = S.map.height;
-  const LANES = [[[136, 168], [136, 240]], [[568, 168], [568, 240]], [[136, 262], [136, 372], [200, 400], [560, 400]], [[552, 262], [552, 384]], [[360, 340], [360, 400]]];
+  const LANES = [[[136, 168], [136, 240]], [[568, 168], [568, 240]], [[136, 262], [136, 372], [200, 388], [560, 388]], [[552, 262], [552, 384]], [[360, 340], [360, 440]], [[230, 390], [230, 446]]];
   const near = roadMap(W, H, LANES), lane = (x, y) => near(x, y) < 9;
-  return land(S, 'c8_cuzcoland', {
+  return land(S, 'c8_cuzcoland', { rise: ZRISE,
     at(x, y, n, r, m) {
       if (y < 34) return mountain(x, y, n, r, f, b);
       const z = at(x, y), q = Math.min(x - 208, 496 - x, y - 176, 336 - y);
@@ -41,9 +51,8 @@ function cuzcoGround(S) {
       const { R, A, E } = t;
       A('#1a0c2a', 0.2, 0, 34, W, 5);
       terraces(t, 18, 40, 92, 2); terraces(t, 590, 40, 96, 2); terraces(t, 230, 40, 60, 1, 12); terraces(t, 412, 40, 64, 1, 12);
-      terraces(t, 18, 400, 62, 2, 12); terraces(t, 612, 412, 70, 2, 11);
       // low walls round the noble compounds
-      fitted(t, 84, 98, 44, 10); fitted(t, 160, 98, 44, 10); fitted(t, 516, 98, 44, 10); fitted(t, 592, 98, 36, 10); fitted(t, 272, 158, 16, 14); fitted(t, 432, 158, 16, 14);
+      fitted(t, 84, 98, 44, 10); fitted(t, 160, 98, 44, 10); fitted(t, 516, 98, 44, 10); fitted(t, 592, 98, 36, 10);
       for (let y = 40; y < H; y += 13) for (const x of [0, W - 14]) { const k = hash(y, x, 3) * 4; E('#4e5868', x + 7 + k, y + 7, 10, 8); E('#8e98a2', x + 5 + k, y + 4, 7, 5); R('#c8d0d6', x + k, y, 6, 1); }
       for (let i = 0; i < 40; i++) { const x = 30 + hash(i, 1, 33) * 640, y = 120 + hash(i, 2, 33) * 320; if ('_,'.includes(at(x, y))) continue; for (let k = 0; k < 5; k++) { R('#7e8048', x + k, y - 3 - (k & 1) * 3, 1, 6); R('#e0d69c', x + k, y - 4 - (k & 1) * 3, 1, 2); } }
     },
@@ -51,17 +60,26 @@ function cuzcoGround(S) {
 }
 export const CUZCO = {
   ground: cuzcoGround, folk: FOLK, art: { ...pick('i_llama', 'i_cloths', 'i_tree', 'i_spuds', 'a_jars', 'a_rockhigh', 'a_produce'), c8_terrace: [52, 28, p => { p.R('#6a4c38', 0, 2, 52, 24); for (let k = 0; k < 2; k++) { for (let i = 1; i < 50; i += 4) for (let j = 0; j < 2; j++) { p.R('#5f9446', i, 3 + k * 13 + j * 4, 3, 3); p.R('#b4d068', i, 2 + k * 13 + j * 4, 2, 2); } fitted(p, 0, 10 + k * 13, 52, 5, -0.2); } }] },
-  set: [['i_cloths', 236, 160, 13, 9, 16, 9], ['i_tree', 200, 116, 12, 6, 12, 6], ['i_tree', 500, 116, 31, 6, 31, 6], ['i_tree', 226, 440, 13, 26, 14, 26], ['i_tree', 480, 440, 30, 26, 30, 26], ['a_jars', 612, 158, 37, 8, 39, 8], ['i_spuds', 402, 424, 24, 25, 26, 25], ['k_woodpile', 214, 366, 12, 21, 14, 22], ['a_produce', 640, 318, 39, 18, 41, 18], ['a_jars', 74, 330, 4, 19, 5, 20], ['a_rockhigh', 640, 200, 39, 11, 40, 11], ['a_rockhigh', 60, 212, 3, 12, 4, 12], ['a_rockhigh', 480, 366, 29, 22, 30, 22], ['i_cloths', 616, 224, 37, 13, 40, 13]],
-  tiles: {}, busy: [['i_woman', 268, 172, 1], ['i_farmer', 100, 78, 0], ['i_mason', 506, 384, 0], ['i_farmer', 660, 82, 1], ['i_woman', 440, 424, 1]],
-  walks: [{ sprite: 'i_llama', path: [[2, 15.4], [12, 15.4]], speed: 14, beat: 300, pause: 3400 }, { sprite: 'i_porter', path: [[40, 15.6], [32, 15.4], [30, 14]], speed: 20, pause: 2200 }, { sprite: 'i_llama', path: [[18, 24.6], [15, 23.6]], speed: 7, beat: 380, pause: 5200 }, { sprite: 'i_man', path: [[26, 19], [16, 18.8]], speed: 17, pause: 2600 }, { sprite: 'i_kid', path: [[30, 24], [28, 26], [32, 26]], speed: 33, pause: 1000 }],
+  set: [['i_cloths', 236, 160, 13, 9, 16, 9], ['i_tree', 200, 116, 12, 6, 12, 6], ['i_tree', 500, 116, 31, 6, 31, 6], ['i_tree', 270, 460, 16, 28, 16, 28], ['i_tree', 480, 460, 30, 28, 30, 28], ['i_tree', 110, 462, 6, 28, 6, 28], ['a_jars', 612, 158, 37, 8, 39, 8], ['i_spuds', 416, 456, 25, 28, 27, 28], ['k_woodpile', 214, 366, 12, 21, 14, 22], ['a_produce', 640, 318, 39, 18, 41, 18], ['a_jars', 74, 330, 4, 19, 5, 20], ['a_rockhigh', 640, 200, 39, 11, 40, 11], ['a_rockhigh', 60, 212, 3, 12, 4, 12], ['a_rockhigh', 480, 366, 29, 22, 30, 22]],
+  tiles: {}, busy: [['i_woman', 268, 172, 1], ['i_farmer', 100, 78, 0], ['i_mason', 506, 384, 0], ['i_farmer', 660, 82, 1], ['i_woman', 440, 398, 1]],
+  rise: ZRISE, haze: [130, '#d4e2f0', 0.45], drop: ['c8_terrace@3', 'c8_terrace@40'], walls: [[2, 26, 4, 26]], front: [['i_tree', 40, 500], ['i_tree', 330, 506], ['a_rockhigh', 380, 490], ['i_tree', 640, 502], ['a_rockhigh', 200, 490]],
+  walks: [{ sprite: 'i_llama', path: [[2, 15.4], [12, 15.4]], speed: 14, beat: 300, pause: 3400 }, { sprite: 'i_porter', path: [[40, 15.6], [32, 15.4], [29, 15.4]], speed: 20, pause: 2200 }, { sprite: 'i_llama', path: [[18, 24.6], [15, 23.6]], speed: 7, beat: 380, pause: 5200 }, { sprite: 'i_man', path: [[26, 19], [16, 18.8]], speed: 17, pause: 2600 }, { sprite: 'i_kid', path: [[30, 23.6], [28, 23], [32, 23.4]], speed: 33, pause: 1000 }],
   smoke: [[140, 312], [560, 314], [594, 92]],
 };
 
+// the road climbs onto high ground twice and dips to the bridge between
+const RRISE = [
+  { on: [[0, 0, 22, 12]], h: 2, look: GORGE, rough: 6, tread: INCASTEP, steps: [[17, 18]] },
+  { on: [[0, 0, 26, 6]], h: 2, look: FITTED, tread: INCASTEP, steps: [[8, 9], [17, 18]] },
+  { on: [[38, 0, 59, 8]], h: 2, look: FITTED, tread: INCASTEP, steps: [[45, 46], [52, 53]] },
+  { on: [[48, 9, 59, 15]], h: 2, look: GORGE, rough: 6, tread: INCASTEP, joins: true, steps: [[55, 56]] },
+];
+RRISE.sky = 36;
 function roadGround(S) {
   const at = zones(S), W = S.map.width, H = S.map.height, f = peaks(W, 25, 1), b = peaks(W, 13, 3);
   const L = Array.from({ length: H }, (_, y) => 433 + (noise(0, y, 26, 3) - 0.5) * 12), Rr = Array.from({ length: H }, (_, y) => 479 + (noise(9, y, 22, 5) - 0.5) * 12);
   const river = water(pal('#1f5a78', '#2c7490', '#4490a4', '#6cb0ba', '#eafaf8'), { calm: 0.6 });
-  return land(S, 'c8_roadland', {
+  return land(S, 'c8_roadland', { rise: RRISE,
     at(x, y, n, r, m) {
       if (y >= 32 && x > L[y] - 2 && x < Rr[y] + 2) {   // the gorge: cliff faces, haze, a fast river far below
         const a = x - L[y], c = Rr[y] - x, d = Math.min(a, c);
@@ -80,7 +98,7 @@ function roadGround(S) {
     dim: (x, y) => y >= 34 && y < 44 ? 0.2 * (1 - (y - 34) / 10) : 0,
     then(t) {
       const { R, E, A } = t;
-      terraces(t, 20, 40, 108, 2, 12); terraces(t, 312, 38, 108, 2, 12); terraces(t, 170, 222, 82, 3, 13); terraces(t, 20, 214, 118, 3, 13); terraces(t, 496, 46, 64, 2, 12); terraces(t, 596, 214, 96, 2, 13); terraces(t, 736, 212, 92, 3, 13); terraces(t, 760, 134, 60, 2, 13); terraces(t, 832, 38, 96, 2, 12);
+      terraces(t, 20, 40, 108, 2, 12); terraces(t, 312, 38, 108, 2, 12); terraces(t, 20, 246, 118, 2, 12); terraces(t, 312, 246, 84, 1, 13); terraces(t, 496, 46, 64, 2, 12); terraces(t, 760, 134, 60, 2, 13); terraces(t, 832, 38, 96, 2, 12);
       for (let i = 0; i < 7; i++) A('#e4f2f4', 0.13, 440 + hash(i, 1, 3) * 10, 50 + i * 40, 30, 5);   // spray and haze
       for (let i = 0; i < 70; i++) { const x = 20 + hash(i, 1, 43) * 920, y = 60 + hash(i, 2, 43) * 250; if (',v~'.includes(at(x, y)) || ',v~'.includes(at(x, y - 6)) || (x > 420 && x < 492)) continue; for (let k = 0; k < 5; k++) { R('#7e8048', x + k, y - 3 - (k & 1) * 3, 1, 6); R('#e0d69c', x + k, y - 4 - (k & 1) * 3, 1, 2); } }
       for (let y = 36; y < H; y += 13) for (const x of [0, W - 14]) { if (!x && y > 150 && y < 194) continue; const k = hash(y, x, 3) * 4; E('#4e5868', x + 7 + k, y + 7, 10, 8); E('#8e98a2', x + 5 + k, y + 4, 7, 5); R('#c8d0d6', x + k, y, 6, 1); }
@@ -95,8 +113,9 @@ const span = p => {   // the hanging bridge of twisted grass rope
 export const ROAD = {
   ground: roadGround, folk: FOLK, art: { ...pick('i_llama', 'i_tree', 'i_spuds', 'i_cloths', 'a_jars', 'a_rockhigh', 'a_produce'), c8_ropebridge: [58, 42, span], c8_terrace: CUZCO.art.c8_terrace },
   tiles: { K: 'a_rockhigh' },
-  set: [['a_jars', 38, 128, 1, 7, 2, 7], ['i_tree', 232, 238, 14, 14, 14, 14], ['i_cloths', 330, 214, 19, 13, 22, 13], ['i_tree', 530, 152, 33, 8, 33, 8], ['k_marble', 736, 90, 44, 5, 47, 5], ['i_tree', 900, 250, 56, 15, 56, 15]],
-  busy: [['i_farmer', 60, 82, 0], ['i_farmer', 220, 258, 0], ['i_farmer', 530, 92, 1], ['i_mason', 744, 104, 1], ['i_mason', 650, 100, 0], ['i_woman', 370, 226, 1]],
-  walks: [{ sprite: 'i_llama', path: [[14, 9.8], [15, 13.6]], speed: 7, beat: 380, pause: 5200 }, { sprite: 'i_porter', path: [[24.4, 10.6], [35, 10.6]], speed: 19, pause: 2600 }, { sprite: 'i_llama', path: [[48, 15.4], [36, 16.4]], speed: 13, beat: 300, pause: 4200 }, { sprite: 'i_kid', path: [[37, 12], [39, 10], [36, 8.6]], speed: 32, pause: 1200 }, { sprite: 'i_llama', path: [[49.6, 8.6], [48.4, 11]], speed: 6, beat: 380, pause: 5600 }],
+  set: [['a_jars', 38, 128, 1, 7, 2, 7], ['i_tree', 250, 286, 15, 17, 15, 17], ['i_cloths', 330, 198, 19, 11, 22, 11], ['i_tree', 530, 152, 33, 8, 33, 8], ['k_marble', 736, 90, 44, 5, 47, 5], ['i_tree', 900, 250, 56, 15, 56, 15]],
+  busy: [['i_farmer', 60, 82, 0], ['i_farmer', 120, 284, 0], ['i_farmer', 530, 92, 1], ['i_mason', 744, 104, 1], ['i_mason', 650, 100, 0], ['i_woman', 340, 208, 1]],
+  rise: RRISE, haze: [100, '#d4e2f0', 0.45], front: [['i_tree', 90, 372], ['a_rockhigh', 140, 360], ['i_tree', 380, 374], ['a_rockhigh', 560, 360], ['i_tree', 610, 372], ['a_rockhigh', 820, 362], ['i_tree', 890, 374]],
+  walks: [{ sprite: 'i_llama', path: [[12, 10.4], [15, 11.4]], speed: 7, beat: 380, pause: 5200 }, { sprite: 'i_porter', path: [[24.4, 10.6], [35, 10.6]], speed: 19, pause: 2600 }, { sprite: 'i_llama', path: [[48, 15.4], [36, 16.4]], speed: 13, beat: 300, pause: 4200 }, { sprite: 'i_kid', path: [[37, 14], [39, 12], [36.4, 9.6]], speed: 32, pause: 1200 }, { sprite: 'i_llama', path: [[50.4, 11.6], [49.2, 13]], speed: 6, beat: 380, pause: 5600 }],
   smoke: [[84, 108], [232, 18], [676, 204], [900, 140]],
 };

@@ -1,12 +1,15 @@
 // Real height for painted areas: raised ground with a wall or cliff down to the lower ground, and stairs.
 //
 // A world lists its raised ground in "rise", lowest first:
+// rise.sky = 34 leaves that many pixels at the top alone, for a painted skyline.
 //   { on: [[col0, row0, col1, row1], ...]   the tiles that are up high
 //     h: 2                                  how many tiles tall the drop is on its south side (those tiles are blocked)
+//     tall: [[col0, col1, h], ...]          a different drop on some columns
 //     look: face function                   masonry(...) or bank(...)
 //     rough: 6                              how far the edge wanders, in pixels (0 for built walls)
 //     steps: [[col0, col1], ...]            stairs down the south side
 //     side: [{ at: 'e' or 'w', rows: [r0, r1], w: 2 }]   stairs down one side
+//     joins: true                           it runs on level into the other raised pieces it touches
 //     tread: [light, mid, dark]  }          colours of the stairs
 // worldkit blocks the tiles, land() draws the drop when it is given relief(S, rise).
 
@@ -14,16 +17,18 @@ import { rgb, hash, noise, step } from './land.js';
 
 const T = 16, mix = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k], INK = [26, 12, 42];
 const has = (d, c, r) => d.on.some(b => c >= b[0] && c <= b[2] && r >= b[1] && r <= b[3]);
+const drop = (d, c) => { for (const t of d.tall || []) if (c >= t[0] && c <= t[1]) return t[2]; return d.h; };
 const inSide = (d, c, r) => (d.side || []).some(s => r >= s.rows[0] && r <= s.rows[1] && (s.at === 'e' ? has(d, c - 1 - sideAt(d, c, r, -1), r) : has(d, c + 1 + sideAt(d, c, r, 1), r)) && !has(d, c, r) && sideAt(d, c, r, s.at === 'e' ? -1 : 1) < s.w);
 function sideAt(d, c, r, dir) { for (let i = 0; i < 6; i++) if (has(d, c + dir * (i + 1), r)) return i; return 99; }   // tiles away from the high ground
 
 // calls block(col, row) for every tile the drops close off
 export function blockRise(rise, cols, rows, block) {
+  const high = (c, r) => rise.some(d => has(d, c, r));   // pieces that touch count as one height
   for (const d of rise) for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
     if (!has(d, c, r)) continue;
-    if (!has(d, c, r + 1)) for (let k = 1; k <= d.h; k++) if (!(d.steps || []).some(s => c >= s[0] && c <= s[1])) block(c, r + k);
-    for (const i of [-1, 1]) if (!has(d, c + i, r) && !inSide(d, c + i, r)) block(c + i, r);
-    if (r > 0 && !has(d, c, r - 1)) block(c, r - 1);
+    if (!has(d, c, r + 1)) for (let k = 1; k <= drop(d, c); k++) if (!(d.steps || []).some(s => c >= s[0] && c <= s[1])) block(c, r + k);
+    for (const i of [-1, 1]) if (!has(d, c + i, r) && !inSide(d, c + i, r) && !(d.joins && high(c + i, r))) block(c + i, r);
+    if (r > 0 && !has(d, c, r - 1) && !(d.joins && high(c, r - 1))) block(c, r - 1);
   }
   for (const d of rise) for (const s of d.side || []) for (let c = 0; c < cols; c++) if (inSide(d, c, s.rows[1])) for (let k = 1; k <= d.h; k++) block(c, s.rows[1] + k);
 }
@@ -48,13 +53,13 @@ export function relief(rise, W, H, at) {
     const off = new Int8Array(W), rough = d.rough || 0, south = [];
     for (let x = 0; x < W; x++) off[x] = Math.round((noise(x, 0, 22, 17) - 0.5) * rough * 2 + (noise(x, 0, 6, 18) - 0.5) * rough);
     for (let c = 0; c < cols; c++) { south[c] = []; for (let r = 0; r < rows; r++) if (has(d, c, r) && !has(d, c, r + 1)) south[c].push(r); }
-    return { d, off, south, px: d.h * T - 2, up: (c, r) => has(d, c, r) };
+    return { d, off, south, pxs: Array.from({ length: cols }, (_, c) => drop(d, c) * T - 2), up: (c, r) => has(d, c, r) };
   });
   // most tiles are nowhere near a drop: note once per tile which raised pieces matter there
   const cells = Array.from({ length: cols * rows }, (_, i) => {
     const c = i % cols, r = (i / cols) | 0, list = [];
     for (const e of D) {
-      const up = e.up(c, r), h = e.d.h;
+      const up = e.up(c, r), h = drop(e.d, c);
       const near = (e.south[c] || []).some(s => r >= s && r <= s + h + 2) || [1, 2].some(k => e.up(c - k, r) !== up) || e.up(c + 1, r) !== up || (e.d.side || []).some(s => r >= s.rows[0] && r <= s.rows[1] + h + 1 && [1, 2, 3, 4].some(k => e.up(c + k, s.rows[1]) || e.up(c - k, s.rows[1])));
       if (near) list.push(e); else if (up) list.push(null);
     }
@@ -62,10 +67,11 @@ export function relief(rise, W, H, at) {
   });
   const flat = (tr, k, edge) => mix(k === 0 ? mix(tr[0], [255, 250, 230], 0.3) : k < 4 ? mix(tr[0], tr[1], 0.35 + k * 0.12) : k === 4 ? mix(tr[2], tr[1], 0.25) : mix(tr[2], INK, 0.3), INK, edge ? 0.22 : 0);
   return (x, y, n, r, m) => {
+    if (y < (rise.sky || 0)) return at(x, y, n, r, m);   // far mountains painted along the top
     let base = null, dark = 0, lite = 0, ups = 0; const cx = x >> 4, cy = y >> 4;
     for (const piece of cells[cy * cols + cx]) {
       if (!piece) { ups++; lite = Math.max(lite, 0.03 + ups * 0.03); base = null; dark = 0; continue; }   // well inside high ground
-      const { d, off, south, px, up } = piece;
+      const { d, off, south, up } = piece, px = piece.pxs[cx]; if (d.joins && !up(cx, cy) && D.some(q => q !== piece && q.up(cx, cy))) continue;
       const tr = d.tread;
       for (const e of south[cx] || []) {
         const st = (d.steps || []).find(s => cx >= s[0] && cx <= s[1]), t = y - (e + 1) * T - (st ? 0 : off[x]);
