@@ -62,7 +62,7 @@ export default class DescentScene extends Phaser.Scene {
 
     this.trail = this.add.container(0, 0);
     this.glow = this.add.image(W / 2, DISC_Y + 2, lightTex(this, 'light_disc', '110,220,255')).setBlendMode(Phaser.BlendModes.ADD);
-    this.disc = this.add.image(W / 2, DISC_Y + 2, this.shaft.disc).setOrigin(0.5, 8 / 22);
+    this.disc = this.add.image(W / 2, DISC_Y + 2, this.shaft.disc).setOrigin(0.5, 0.25).setScale(0.5);
     const key = heroKey(this, this.cls, myTone()), sheet = sheetFor(this, key);
     this.hero = this.add.image(W / 2, DISC_Y + 4, sheet || key, sheet ? heroFrame(DIR_SOUTH, 0) : undefined).setOrigin(0.5, 1);
     this.hero.setScale(Math.min(2, 44 / this.hero.height));

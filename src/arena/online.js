@@ -1,4 +1,4 @@
-// The Knowledge Arena over the internet: Deep Archive and Pass the Artifact
+// The Knowledge Arena over the internet: Deep Archive
 // with 2 to 4 computers and a room code. Mixed into ArchiveScene.
 //
 // The host's browser is the only one that runs arena/rules.js. It writes what
@@ -13,7 +13,7 @@ import { sfx } from '../core/sfx.js';
 
 const NAME_KEY = 'timeRiftName';      // the same as the lobby's
 const HEARTBEAT = 500;
-const TITLES = { archive: 'The Deep Archive', artifact: 'Pass the Artifact' };
+const TITLES = { archive: 'The Deep Archive' };
 
 export const online = {
   // Is it this computer's turn to type for that seat?
@@ -199,7 +199,7 @@ export const online = {
     })).catch(() => {});
   },
 
-  // Keeps everyone's clock and the artifact's danger up to date.
+  // Keeps everyone's clock up to date.
   netPulse() {
     if (this.clock - this.net.sent >= HEARTBEAT) this.netPublish([]);
   },

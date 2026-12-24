@@ -100,45 +100,6 @@ g.ready(); ok(g.s.seat === sleeper, 'set up: the sleeper is up again');
 g.wait(RULES.turnFirst);
 ok(g.s.phase === 'over' && g.s.winner !== sleeper, 'two silent turns removes a player');
 
-// ---- Pass the Artifact
-g = match('artifact', 4);
-ok(g.s.fuseEnd - g.now >= RULES.fuseLow && g.s.fuseEnd - g.now <= RULES.fuseHigh, 'hidden fuse of 25 to 45 seconds');
-let seen = view(g.s, g.now);
-ok(!('fuseEnd' in seen) && !('fuseLength' in seen) && seen.deadline === null && seen.danger === 0, 'players cannot see the fuse');
-ok(view(g.s, g.s.fuseEnd - 100).danger === 3, 'it looks dangerous near the end');
-
-let end = g.s.fuseEnd;
-holder = g.s.seat;
-g.wait(1000);
-ok(types(g.say('nope')).includes('miss') && me(g).lives === 3 && g.s.seat === holder, 'a wrong answer only costs time');
-g.right();
-ok(g.s.seat !== holder && g.s.fuseEnd === end, 'passing keeps the same fuse');
-g.wait(g.s.fuseEnd - g.now - 1000);
-g.say(g.answer());
-ok(g.s.fuseEnd - g.now === RULES.handOver, 'a new holder gets at least 4 seconds');
-holder = g.s.seat;
-ev = g.wait(RULES.handOver);
-ok(types(ev).includes('hurt') && g.s.players[holder].lives === 2, 'the holder loses a life when it bursts');
-ok(g.s.phase === 'reading' && g.s.seat === holder, 'and starts the next question');
-
-// Two deep answers win back a life here too.
-g = match('artifact', 2);
-holder = g.s.seat;
-g.wait(g.s.fuseEnd - g.now);
-ok(g.s.players[holder].lives === 2, 'set up: the holder is on two lives');
-healed = false;
-for (let i = 0; i < 6 && !healed; i++) { g.ready(); g.s.fuseEnd = g.now + 60000; healed = types(g.right(g.s.seat === holder ? 'deep' : 'common')).includes('heal'); }
-ok(healed && g.s.players[holder].lives === 3, 'two deep answers restore a life in the artifact game');
-
-// Lots of passes never change the question unless it is used up.
-g = match('artifact', 2);
-const q2 = g.s.prompt;
-g.s.fuseEnd = g.now + 60000;
-for (let i = 0; i < 10; i++) g.right();
-ok(g.s.prompt === q2 && g.s.used.length === 10, 'the question stays until the burst');
-while (g.s.prompt === q2) { if (g.s.phase === 'turn') g.s.fuseEnd = g.now + 60000; g.right(); }
-ok(g.s.players.every(p => p.lives === 3), 'a used up question costs nobody a life');
-
 // ---- connections and host changes
 g = match('archive', 3);
 holder = g.s.seat;
@@ -156,12 +117,12 @@ g.wait(5000);
 setConnected(g.s, ctx, g.s.seat, true, g.now);
 ok(g.s.players.every(p => p.away === null && !p.out) && g.s.phase === 'turn', 'coming back in time changes nothing');
 
-g = match('artifact', 3);
+g = match('archive', 3);
 g.right();
 const moved = view(g.s, g.now);                 // all a new host is sure to have
 resume(moved, 500000);
 tick(moved, ctx, 500000 + RULES.reading);
-ok(moved.phase === 'turn' && moved.fuseEnd > moved.turnStart && moved.used.length === 1, 'a new host carries on');
+ok(moved.phase === 'turn' && moved.deadline > moved.turnStart && moved.used.length === 1, 'a new host carries on');
 ok(moved.turn !== g.s.turn, 'answers meant for the old host are dropped');
 
 // ---- chapters, and the end screen
@@ -174,7 +135,7 @@ ok(sum.rarest[0].rarity === 'deep' && sum.missed[0].names.length === 4, 'the end
 
 // ---- many random games always finish with a winner
 for (let seed = 1; seed <= 300; seed++) {
-  g = match(seed % 2 ? 'archive' : 'artifact', 2 + (seed % 3), seed);
+  g = match('archive', 2 + (seed % 3), seed);
   let r = seed;
   for (let i = 0; i < 3000 && g.s.phase !== 'over'; i++) {
     r = (r * 48271) % 2147483647;

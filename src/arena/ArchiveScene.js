@@ -1,7 +1,6 @@
 // The Knowledge Arena's hall. First you pick a game. Two are played here on one
 // computer, passing the keyboard round until one player has a life left:
 //   The Deep Archive    your own timer, a wrong answer costs a life
-//   Pass the Artifact   one hidden fuse, hand it on by answering
 // The third, The Descent (solo), is its own scene: arena/DescentScene.js.
 // This file only draws and listens. Every decision is in arena/rules.js, so a
 // room host can run the same rules.
@@ -24,21 +23,19 @@ import { sheetFor, heroFrame, DIR_SOUTH } from '../core/heroanim.js';
 import { UNITS, chaptersOf } from './units.js';
 import { rand } from '../core/util.js';
 import { addFire, lightTex } from './fire.js';
-import { makeContext, poolFor, startMatch, tick, submit, summary, dangerOf, RULES } from './rules.js';
+import { makeContext, poolFor, startMatch, tick, submit, summary, RULES } from './rules.js';
 import { paintArena, paintLip, paintFans, paintPillar, rowY, PIT, TORCHES, BRAZIERS, BRAZIER_Y } from './archiveart.js';
 import { makeHallLife, makeBeam } from './halllife.js';
 import { hallSfx } from './hallsfx.js';
-import { paintArtifact } from './artifactart.js';
 import { paintDisc } from './descentart.js';
 import { makeAnswerField } from './field.js';
 import DescentScene from './DescentScene.js';
 import { online } from './online.js';
 import { makeTavernBits } from '../core/tavernart.js';
 
-const ORDER = ['descent', 'artifact', 'archive'];     // keys 1, 2, 3
+const ORDER = ['descent', 'archive'];     // keys 1, 2
 const GAMES = {
-  archive: { title: 'THE DEEP ARCHIVE', rule: 'Name one that fits. No repeats. Last one wins.' },
-  artifact: { title: 'PASS THE ARTIFACT', rule: 'It will burst! Answer to hand it on.' }
+  archive: { title: 'THE DEEP ARCHIVE', rule: 'Name one that fits. No repeats. Last one wins.' }
 };
 
 const PARTNER = 'Archivist';
@@ -84,10 +81,9 @@ export default class ArchiveScene extends Phaser.Scene {
     this.mode = 'archive';
     this.picking = false;
     if (!this.scene.get('Descent')) this.scene.add('Descent', DescentScene);
-    this.urns = paintArtifact(this);
     makeTavernBits(this);             // for Archivist Ode, your practice partner
     this.input.keyboard.on('keydown-ESC', () => this.escape());
-    ['ONE', 'TWO', 'THREE'].forEach((k, i) => this.input.keyboard.on('keydown-' + k, () => { if (this.picking) this.pick(ORDER[i]); }));
+    ['ONE', 'TWO'].forEach((k, i) => this.input.keyboard.on('keydown-' + k, () => { if (this.picking) this.pick(ORDER[i]); }));
     this.net = null;
     this.netBusy = false;
     this.events.once('shutdown', () => { this.netLeave(); this.dropField(); hallSfx.ambience(false); });
@@ -177,20 +173,18 @@ export default class ArchiveScene extends Phaser.Scene {
     this.picking = true;
     this.board(64, 12, 352, 50);
     this.say(240, 29, 'THE KNOWLEDGE ARENA', { title: true, size: 12, ox: 0.5, oy: 0.5, color: '#ffd75e' });
-    this.say(240, 48, 'Three games of what you know. Pick one.', { ox: 0.5, oy: 0.5, color: '#c9b8ff' });
+    this.say(240, 48, 'Two games of what you know. Pick one.', { ox: 0.5, oy: 0.5, color: '#c9b8ff' });
     [
       ['descent', 'The Descent', 'Solo', '7 questions. The rarer your answer, the deeper you sink through time.', 0x7df0ff],
-      ['artifact', 'Pass the Artifact', '1 to 4 players', 'Answer to hand it on before its hidden fuse runs out.', 0xff9a5a],
       ['archive', 'The Deep Archive', '1 to 4 players', 'Take turns. A wrong answer drops your pillar.', 0xb08aff]
     ].forEach(([id, name, who, what, color], i) => {
-      const x = 24 + i * 147, y = 72, w = 138, h = 166, mid = x + w / 2;
+      const x = 97 + i * 147, y = 72, w = 138, h = 166, mid = x + w / 2;
       const card = this.add.rectangle(x, y, w, h, 0x120e1c, 0.94).setOrigin(0).setStrokeStyle(2, color).setInteractive({ useHandCursor: true });
       card.on('pointerover', () => card.setFillStyle(0x2a2148, 0.96)).on('pointerout', () => card.setFillStyle(0x120e1c, 0.94)).on('pointerdown', () => this.pick(id));
       this.page.add(card);
       const glow = this.add.image(mid, y + 30, lightTex(this, 'light_pit', '150,90,255')).setDisplaySize(120, 56).setBlendMode(Phaser.BlendModes.ADD);
       const pic = id === 'descent' ? this.add.image(mid, y + 32, paintDisc(this))
-        : id === 'artifact' ? this.add.image(mid, y + 30, this.urns[0]).setScale(1.5)
-          : this.add.image(mid, y + 32, 'hall_book0_0').setScale(3);
+        : this.add.image(mid, y + 32, 'hall_book0_0').setScale(3);
       this.page.add([glow, pic]);
       if (id !== 'archive') this.tweens.add({ targets: pic, y: pic.y + 4, duration: 900 + i * 150, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
       this.say(mid, y + 66, name, { ox: 0.5, oy: 0.5, color: '#ffd75e' });
@@ -260,7 +254,7 @@ export default class ArchiveScene extends Phaser.Scene {
     this.clearPage();
     const s = this.match, n = s.players.length;
     this.page.add(this.add.rectangle(0, 0, W, 15, 0x000000, 0.7).setOrigin(0));
-    this.say(40, -1, this.mode === 'artifact' ? 'Pass the Artifact' : 'The Deep Archive', { color: '#c9b8ff' });
+    this.say(40, -1, 'The Deep Archive', { color: '#c9b8ff' });
     const number = this.say(240, -1, '', { ox: 0.5, color: '#ffffff' });
     this.say(W - 4, -1, '[ESC] Leave', { ox: 1, color: '#ffd75e' }).setInteractive({ useHandCursor: true }).on('pointerdown', () => this.escape());
 
@@ -299,22 +293,9 @@ export default class ArchiveScene extends Phaser.Scene {
       return { root, ring, hero, hearts, deep, x, lives: RULES.lives, fallen: false };
     });
 
-    // the artifact, in the hands of whoever must answer
-    let urn = null;
-    if (this.mode === 'artifact') {
-      timeBack.setVisible(false);
-      time.setVisible(false);
-      const glow = this.add.image(0, 0, lightTex(this)).setBlendMode(Phaser.BlendModes.ADD).setDisplaySize(90, 90);
-      const body = this.add.image(0, 0, this.urns[0]);
-      urn = this.add.container(240, 150, [glow, body]);
-      Object.assign(urn, { glow, body, seat: -1, level: 0, tickAt: 0 });
-      this.page.add(urn);
-    }
-
     const banner = this.say(240, 112, '', { ox: 0.5, oy: 0.5, color: '#ffffff', align: 'center', wrap: 420, spacing: -2 }).setStroke('#120a18', 5);
     const word = this.say(240, 242, '', { ox: 0.5, oy: 0.5, color: '#ffffff' }).setStroke('#120a18', 4);
-    const alert = this.say(240, 76, "IT'S ABOUT TO BURST!", { title: true, size: 8, ox: 0.5, oy: 0.5, color: '#ff5a4a' }).setStroke('#120a18', 5).setVisible(false);
-    this.live = { number, question, time, seconds, tablets, banner, word, seats, urn, alert, wordUntil: 0, reason: '', tick: 6, alarmAt: 0 };
+    this.live = { number, question, time, seconds, tablets, banner, word, seats, wordUntil: 0, reason: '', tick: 6 };
     this.cheer(1600, 0.7);
     hallSfx.play('rise');
     this.makeField();
@@ -359,8 +340,7 @@ export default class ArchiveScene extends Phaser.Scene {
     const known = [...q.answers.common, ...q.answers.uncommon].filter(id => !used.includes(id));
     const text = !this.plan.blank && Math.random() < 0.85 && known.length ? this.ctx.archive.entries[known[Math.floor(Math.random() * known.length)]].name : 'hmm';
     this.hear(submit(s, this.ctx, { seat: this.partner, turn: s.turn, text }, this.clock));
-    // A refused try in the artifact game: think again.
-    // Once blank, the Archivist stays stuck: the fuse or the clock catches them.
+    // Once blank, the Archivist stays stuck: the clock catches them.
     if (s.phase === 'turn' && s.turn === this.plan.turn && !this.plan.blank) this.plan.at = this.clock + rand(1200, 3000);
   }
 
@@ -383,15 +363,12 @@ export default class ArchiveScene extends Phaser.Scene {
         L.reason = '';
       } else if (e.type === 'used') { hallSfx.play('reject'); word('Already in the book. Try another.', '#ffd75e'); }
       else if (e.type === 'vague') { hallSfx.play('vague'); word('Which one? Type more of it.', '#ffd75e'); }
-      else if (e.type === 'miss') {
-        if (this.mode === 'artifact') { hallSfx.play('reject'); word('Not in the archive. Try again!', '#ff8a8a'); }
-      } else if (e.type === 'hurt') {
+      else if (e.type === 'hurt') {
         hallSfx.play('hurt');
         this.cameras.main.shake(260, 0.012);
         for (const f of this.fans) f.up = 0;          // the crowd sits down hard
         this.drop(e.seat, e.lives);
         const why = e.why === 'burst' ? 'It burst!' : e.why === 'timeout' ? 'Out of time!' : 'Not in the archive.';
-        if (e.why === 'burst') this.explode(e.seat);
         L.reason = `${why}\n${loses(who(e.seat))} a life.`;
         word(`${why} ${loses(who(e.seat))} a life.`, '#ff8a8a');
       } else if (e.type === 'heal') {
@@ -455,62 +432,9 @@ export default class ArchiveScene extends Phaser.Scene {
     hallSfx.play('fall');
   }
 
-  // ---------- the artifact ----------
-
-  explode(i) {
-    const urn = this.live.urn, seat = this.live.seats[i];
-    sfx.play('explode');
-    this.cameras.main.flash(300, 255, 190, 110);
-    this.cameras.main.shake(420, 0.018);
-    for (const [c, n, d] of [[0xff6a2a, 30, 90], [0xffd75e, 26, 70], [0xe0a83c, 16, 46], [0x7df0ff, 12, 60]]) burst(this, urn.x, urn.y, c, n, d);
-    const ring = this.add.circle(urn.x, urn.y, 12).setStrokeStyle(3, 0xffe6a0);
-    this.page.add(ring);
-    this.tweens.add({ targets: ring, scale: 7, alpha: 0, duration: 520, ease: 'Cubic.easeOut', onComplete: () => ring.destroy() });
-    const smoke = Array.from({ length: 7 }, (_, k) => this.add.image(seat.x + rand(-14, 14), urn.y + rand(-8, 8), lightTex(this, 'light_soot', '70,62,84')).setDisplaySize(34, 34));
-    this.page.add(smoke);
-    smoke.forEach(o => this.tweens.add({ targets: o, y: o.y - rand(24, 50), x: o.x + rand(-16, 16), displayWidth: 70, displayHeight: 70, alpha: 0, duration: rand(900, 1500), onComplete: () => o.destroy() }));
-    urn.gone = this.time.now + 900;      // then a fresh one appears
-  }
-
-  moveArtifact(time) {
-    const urn = this.live.urn, s = this.match;
-    if (!urn) return;
-    const away = this.time.now < (urn.gone || 0) || s.phase === 'over';
-    urn.setVisible(!away);
-    if (away) { urn.seat = -1; return; }
-    const seat = this.live.seats[s.seat], turn = s.phase === 'turn';
-    if (urn.seat !== s.seat) {
-      // thrown in an arc to the next pair of hands
-      const from = urn.seat < 0 ? { x: seat.x, y: 100 } : { x: urn.x, y: urn.y };
-      urn.hop = { from, t0: this.time.now, ms: urn.seat < 0 ? 500 : 380 };
-      urn.seat = s.seat;
-      if (turn) sfx.play('pass');
-    }
-    const level = s.danger ?? dangerOf(s, this.clock);
-    if (level !== urn.level) { urn.level = level; urn.body.setTexture(this.urns[level]); if (level) sfx.play('crack'); }
-    const k = Math.min(1, (this.time.now - urn.hop.t0) / urn.hop.ms);
-    const shake = turn ? [0, 0.4, 1, 2][level] : 0;
-    const hold = seat.root.y - 20, side = seat.x + 26;      // in their hands, beside them
-    urn.x = urn.hop.from.x + (side - urn.hop.from.x) * k + rand(-shake, shake);
-    urn.y = urn.hop.from.y + (hold - urn.hop.from.y) * k - Math.sin(k * Math.PI) * 34 + rand(-shake, shake);
-    urn.body.setScale(1 + [0.02, 0.04, 0.08, 0.16][level] * Math.sin(time / [320, 200, 110, 60][level]));
-    urn.glow.setAlpha(turn ? 0.35 + level * 0.2 + 0.1 * Math.sin(time / 120) : 0.3);
-    // it ticks, faster and faster
-    if (turn && this.time.now > urn.tickAt) { urn.tickAt = this.time.now + [900, 600, 340, 170][level]; sfx.play('tick'); }
-  }
-
   // Sound and words that time is nearly up.
   warn(s, left) {
     const L = this.live, turn = s.phase === 'turn';
-    const burst = this.mode === 'artifact' && turn && (s.fuseEnd ? s.fuseEnd - this.clock < 4500 : s.danger === 3);
-    L.alert.setVisible(burst && Math.floor(this.time.now / 250) % 2 === 0);
-    if (burst && this.time.now >= L.alarmAt) {
-      // faster as it gets closer
-      L.alarmAt = this.time.now + Math.max(360, s.fuseEnd ? (s.fuseEnd - this.clock) / 5 : 0);
-      sfx.play('alarm');
-      sfx.play('heartbeat');
-    }
-    if (this.mode !== 'archive') return;
     const secs = turn ? Math.ceil(left / 1000) : 6;
     if (secs < L.tick && secs > 0 && secs <= 5) hallSfx.play('warn');
     L.tick = secs > 5 ? 6 : secs;
@@ -650,8 +574,7 @@ export default class ArchiveScene extends Phaser.Scene {
       seat.deep.setText(p.deep && !p.out ? '\u2605'.repeat(p.deep) + ' deep' : '');
     });
     this.warn(s, left);
-    this.spot(lit, this.mode === 'artifact' ? (s.danger ?? dangerOf(s, this.clock)) === 3 : left < 5000);
-    this.moveArtifact(time);
+    this.spot(lit, left < 5000);
   }
 }
 

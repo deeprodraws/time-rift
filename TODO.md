@@ -91,7 +91,9 @@ Branch in brackets. Tick only when fixed and seen in a picture.
 - [x] Step 4: both arena games over multiplayer by room code, 2 to 4 computers, no database rule change (src/arena/online.js). Tested in two tabs; D to try on two computers
 - [x] New hall art: library walls, crowd of scholars, well of books, real fire. D to look
 - [x] Hall sounds from ElevenMusic (assets/sfx/hall/, played by src/arena/hallsfx.js). D to listen
-- [ ] Step 5 Pass the Artifact screens, step 6 underground hall art and sound, step 7 Chromebooks and real server
+- [x] Solo descent: make the visuals more detailed and better looking (D, 2026-12-24)
+- [x] Pass the Artifact (hot potato) removed: holding it until the last second was too strong (D, 2026-12-24)
+- [ ] Step 6 underground hall art and sound, step 7 Chromebooks and real server
 
 ## From the chapter 16 playtest (2026-12-14)
 - [x] Test mode (temporary): TEST button on screen (local copy only). Gold outline on the right answer, any pick counts, SKIP on minigames, WIN in solo boss fights. Sailing (ch2) and the ch4 field battle have no skip. Remove before release (core/testmode.js)
