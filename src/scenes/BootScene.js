@@ -1,6 +1,7 @@
 // Loads the chapter list and the asset manifest, then fills in placeholder
 // art for every sprite the manifest does not provide.
 
+import { firstScene } from '../front.js';
 import { fitCamera } from '../core/pixel.js';
 import { makePlaceholders } from '../core/textures.js';
 import { makePeople } from '../core/people.js';
@@ -32,7 +33,7 @@ export default class BootScene extends Phaser.Scene {
       makePeople(this);          // first, so these win over the older 16x16 placeholders
       makePlaceholders(this);
       if (window.TR_DEMO === 'codex') import('../progress/demo.js').then(m => m.startCodexDemo(this));
-      else this.scene.start('Menu');
+      else this.scene.start(firstScene(location.search));
       if (window.trLoaded) window.trLoaded();
     };
     if (!keys.length && !npcs) { done(); return; }

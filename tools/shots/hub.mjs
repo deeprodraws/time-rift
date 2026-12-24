@@ -2,7 +2,7 @@
 //   SHOTS=<folder> PORT=<port> node tools/shots/hub.mjs
 import { open, ev, shot, sleep, key, done, cmd } from './play.mjs';
 setTimeout(() => { console.log('TIMEOUT'); process.exit(1); }, 400000);
-await open(`http://127.0.0.1:${process.env.PORT || 8099}/`);
+await open(`http://127.0.0.1:${process.env.PORT || 8099}/?menu`);
 await cmd('Emulation.setDeviceMetricsOverride', { width: 1440, height: 810, deviceScaleFactor: 1, mobile: false });
 for (let i = 0; i < 100 && !(await ev(`const b=document.getElementById('sound-off');if(!b)return false;b.click();return document.getElementById('sound-gate').classList.contains('hidden')`)); i++) await sleep(150);
 for (let i = 0; i < 400 && !(await ev(`return !!(window.timeRift&&timeRift.scene.isActive('Menu'))`)); i++) await sleep(200);

@@ -24,7 +24,9 @@ import { DIVE, TIERS, startDive, tick, answer, next, missed, yearAt, yearText, a
 import { buildShaft, BAND } from './descentart.js';
 import { lightTex } from './fire.js';
 import { makeAnswerField } from './field.js';
-import { UNITS, chaptersOf } from './units.js';
+import { UNITS, chaptersFor, coveredChapters, startedUnits } from './units.js';
+import { shareText, shareUrl, copyText } from './share.js';
+import { CURRENT_CHAPTER } from '../front.js';
 
 const SAVE = 'timeRift.descent';
 const DISC_Y = 150;                       // where the disc rides on the screen
@@ -32,14 +34,14 @@ const PER_POINT = BAND / 100;             // a hundred points is one age
 const REMEMBER = 35;                      // free dives avoid this many recent questions
 const tierOf = id => TIERS.find(t => t.id === id);
 const num = css => parseInt(css.slice(1), 16);
-const GOOD = { fill: 0x1f6b3a, hover: 0x2f8f52, stroke: 0x8fe88f };
+export const GOOD = { fill: 0x1f6b3a, hover: 0x2f8f52, stroke: 0x8fe88f };
 
 // { day, score, best, seen: [question ids] }
-function load() { try { return JSON.parse(localStorage.getItem(SAVE)) || {}; } catch { return {}; } }
+export function loadDives() { try { return JSON.parse(localStorage.getItem(SAVE)) || {}; } catch { return {}; } }
 function store(v) { try { localStorage.setItem(SAVE, JSON.stringify(v)); } catch { /* private window: play on without saving */ } }
 
 export default class DescentScene extends Phaser.Scene {
-  constructor() { super('Descent'); }
+  constructor(key = 'Descent') { super(key); }
 
   init(data) {
     this.cls = (data && data.cls) || 'knight';
@@ -56,7 +58,7 @@ export default class DescentScene extends Phaser.Scene {
     this.ctx = makeContext(this.cache.json.get('arenaEntries'), this.cache.json.get('arenaPrompts'));
     this.shaft = buildShaft(this);
     this.dive = this.live = null;
-    this.units = new Set(UNITS.map(u => u.n));
+    this.units = new Set(startedUnits());
     this.depth = this.depthTo = 0;        // in points: what is shown, and where it is going
     this.sureUntil = 0;
 
@@ -117,7 +119,7 @@ export default class DescentScene extends Phaser.Scene {
     this.clearPage();
     this.dive = null;
     this.depthTo = 0;
-    const saved = load(), done = saved.day === daySeed();
+    const saved = loadDives(), done = saved.day === daySeed();
 
     this.plate(28, 8, 424, 62, 0.94);
     this.say(240, 24, 'THE DESCENT', { title: true, size: 16, ox: 0.5, oy: 0.5, color: '#7df0ff' });
@@ -126,35 +128,41 @@ export default class DescentScene extends Phaser.Scene {
 
     // Today's Dive
     this.plate(24, 170, 172, 70, 0.94);
-    this.say(110, 180, 'Same seven for everyone', { ox: 0.5, oy: 0.5, color: '#c9b8ff' });
+    this.say(110, 180, `Chapters 1 to ${CURRENT_CHAPTER}, same for all`, { ox: 0.5, oy: 0.5, color: '#c9b8ff' });
     this.btn(34, 190, 152, 24, "TODAY'S DIVE", () => this.begin(true), { ...GOOD, title: true });
     this.say(110, 226, done ? `Today: ${saved.score} of ${DIVE.perfect}` : 'Not played yet today', { ox: 0.5, oy: 0.5, color: done ? '#ffd75e' : '#9be79b' });
 
-    // Free Dive
-    this.plate(204, 170, 252, 70, 0.94);
-    this.say(330, 180, 'New questions from these units:', { ox: 0.5, oy: 0.5, color: '#c9b8ff' });
-    UNITS.forEach((u, i) => {
-      const on = this.units.has(u.n);
-      this.btn(213 + i * 26, 190, 23, 20, String(u.n), () => { on ? this.units.delete(u.n) : this.units.add(u.n); this.showStart(); },
-        on ? GOOD : { color: '#77748a', stroke: 0x55506a });
-    });
-    const enough = this.units.size && poolFor(this.ctx, this.chapters()).length >= DIVE.questions;
-    if (enough) this.btn(213, 215, 152, 21, 'FREE DIVE', () => this.begin(false), { ...GOOD, title: true });
-    else this.say(289, 226, 'Turn on more units', { ox: 0.5, oy: 0.5, color: '#ff8a8a' });
-    this.say(411, 226, saved.best ? `Best: ${saved.best}` : '', { ox: 0.5, oy: 0.5, color: '#ffd75e' });
-
+    this.freeDive(204);
     this.btn(180, 247, 120, 18, 'Other games', () => this.leave());
   }
 
-  chapters() { return [...this.units].flatMap(chaptersOf); }
+  // The Free Dive panel, with its left edge at x.
+  freeDive(x) {
+    const saved = loadDives();
+    this.plate(x, 170, 252, 70, 0.94);
+    this.say(x + 126, 180, 'New questions from these units:', { ox: 0.5, oy: 0.5, color: '#c9b8ff' });
+    UNITS.forEach((u, i) => {
+      const on = this.units.has(u.n);
+      this.btn(x + 9 + i * 26, 190, 23, 20, String(u.n), () => { on ? this.units.delete(u.n) : this.units.add(u.n); this.repick(); },
+        on ? GOOD : { color: '#77748a', stroke: 0x55506a });
+    });
+    if (this.enough()) this.btn(x + 9, 215, 152, 21, 'FREE DIVE', () => this.begin(false), { ...GOOD, title: true });
+    else this.say(x + 85, 226, 'Turn on more units', { ox: 0.5, oy: 0.5, color: '#ff8a8a' });
+    this.say(x + 207, 226, saved.best ? `Best: ${saved.best}` : '', { ox: 0.5, oy: 0.5, color: '#ffd75e' });
+  }
+
+  enough() { return this.units.size > 0 && poolFor(this.ctx, this.chapters()).length >= DIVE.questions; }
+  chapters() { return chaptersFor(this.units); }
+  repick() { this.showStart(); }           // after a unit is switched
+  menuLabel() { return 'Dive menu'; }
 
   begin(today) {
-    const saved = load();
+    const saved = loadDives();
     this.today = today;
     this.clock = 0;
     this.depth = this.depthTo = 0;
     this.dive = today
-      ? startDive(this.ctx, { seed: daySeed(), now: 0 })
+      ? startDive(this.ctx, { chapters: coveredChapters(), seed: daySeed(), now: 0 })
       : startDive(this.ctx, { chapters: this.chapters(), seed: 1 + Math.floor(Math.random() * 1e9), now: 0, avoid: saved.seen || [] });
     if (!today) store({ ...saved, seen: [...this.dive.list, ...(saved.seen || []).filter(id => !this.dive.list.includes(id))].slice(0, REMEMBER) });
     this.showDive();
@@ -290,7 +298,7 @@ export default class DescentScene extends Phaser.Scene {
   // ---------- the end ----------
 
   showEnd() {
-    const d = this.dive, saved = load();
+    const d = this.dive, saved = loadDives();
     const first = this.today && saved.day !== daySeed();
     const record = d.points > (saved.best || 0);
     store({ ...saved, best: Math.max(saved.best || 0, d.points), ...(first ? { day: daySeed(), score: d.points } : {}) });
@@ -312,9 +320,17 @@ export default class DescentScene extends Phaser.Scene {
       this.say(400, y + 11, best, { ox: 1, color: '#ffe9a8' });
       this.say(456, y + 14, `+${f.points}`, { ox: 1, oy: 0.5, color: t ? t.color : '#8a86a0' });
     });
-    this.btn(62, 247, 112, 19, 'Free dive', () => { if (poolFor(this.ctx, this.chapters()).length >= DIVE.questions) this.begin(false); else this.showStart(); }, GOOD);
-    this.btn(184, 247, 112, 19, 'Dive menu', () => this.showStart());
-    this.btn(306, 247, 112, 19, 'Other games', () => this.leave());
+    const shareBtn = this.btn(62, 247, 112, 19, 'Share', async () => {
+      const day = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      const ok = await copyText(shareText(d, {
+        title: !this.today ? 'Free Dive' : `Today's Dive, ${day}${first ? '' : ' (another try)'}`,
+        scope: this.today ? `Chapters 1 to ${CURRENT_CHAPTER}` : `Units ${[...this.units].sort((a, b) => a - b).join(', ')}`,
+        url: shareUrl(location)
+      }));
+      if (shareBtn.active) shareBtn.label.setText(ok ? 'Copied! Paste it' : 'Could not copy');
+    }, GOOD);
+    this.btn(184, 247, 112, 19, 'Free dive', () => { this.enough() ? this.begin(false) : this.repick(); });
+    this.btn(306, 247, 112, 19, this.menuLabel(), () => this.showStart());
   }
 
   // ---------- leaving ----------

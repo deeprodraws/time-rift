@@ -10,7 +10,7 @@ const COVERS = [['#a8483e', '#6a2824'], ['#3f6f9e', '#234264'], ['#4f8a56', '#2c
 const WINGS = [[-3, -5], [-1, -2], [2, 1], [-1, -2]];       // how high the pages are at mid wing and tip
 
 // An open book, beating its covers like wings.
-function paintBooks(scene) {
+export function paintBooks(scene) {
   return COVERS.map(([cover, dark], c) => WINGS.map(([near, tip], f) => canvas(scene, `hall_book${c}_${f}`, 17, 13, ({ P }) => {
     for (let k = 1; k <= 8; k++) {
       const lift = Math.round(k < 5 ? near * k / 4 : near + (tip - near) * (k - 4) / 4);

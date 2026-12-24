@@ -3,6 +3,7 @@ import { W, H } from './config.js';
 import { calcZoom, installScaling } from './core/pixel.js';
 import BootScene from './scenes/BootScene.js';
 import MenuScene from './scenes/MenuScene.js';
+import FrontScene from './scenes/FrontScene.js';
 import BattleScene from './scenes/BattleScene.js';
 import ArenaScene from './fight/arena.js';
 import ResultsScene from './scenes/ResultsScene.js';
@@ -63,7 +64,7 @@ function start() {
     fps: { target: 60 },
     render: { antialias: false, powerPreference: 'high-performance' },
     banner: false,
-    scene: [BootScene, MenuScene, LobbyScene, HubScene, TavernScene, CutsceneScene, WorldScene, BattleScene, ArenaScene, ResultsScene, Ch1WorldScene, Ch1ArtScene, SailScene, C4FieldScene, Ch3World, Ch3Art, InteriorScene, Unit1Scene, Unit2Scene, Unit3Scene, Unit4Scene, Unit5Scene, Unit6Scene, Unit7Scene, Unit8Scene, Unit9Scene, Unit9bScene, ArchiveScene]
+    scene: [BootScene, FrontScene, MenuScene, LobbyScene, HubScene, TavernScene, CutsceneScene, WorldScene, BattleScene, ArenaScene, ResultsScene, Ch1WorldScene, Ch1ArtScene, SailScene, C4FieldScene, Ch3World, Ch3Art, InteriorScene, Unit1Scene, Unit2Scene, Unit3Scene, Unit4Scene, Unit5Scene, Unit6Scene, Unit7Scene, Unit8Scene, Unit9Scene, Unit9bScene, ArchiveScene]
   });
   installScaling(game);
   installRelease(game);

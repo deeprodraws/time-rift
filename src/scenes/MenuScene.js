@@ -22,6 +22,7 @@ import { txt, button, chapterHeading, titleParts } from '../core/ui.js';
 import { sfx } from '../core/sfx.js';
 import { music } from '../core/music.js';
 import { startChapter, HAS_ARENA } from '../core/launch.js';
+import { FRONT } from '../front.js';
 import { loadSave } from '../core/save.js';
 import { paintMenu, skylineWidth, streamColor, STREAM_Y, STREAM_H } from '../core/menuart.js';
 import { faceKey, toneSquares, myTone } from '../core/skin.js';
@@ -139,6 +140,7 @@ export default class MenuScene extends Phaser.Scene {
       this.tweens.add({ targets: explore.rect, alpha: 0.75, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
       this.page.add(explore);
       this.page.add(button(this, 244, 252, 176, 15, 'JOIN A ROOM WITH A CODE', () => this.scene.start('Lobby', { role: 'join' }), { stroke: 0x7df0ff, color: '#7df0ff' }));
+      this.page.add(button(this, 6, 6, 84, 16, FRONT === 'arena' ? '< Main page' : 'Quiz games', () => this.scene.start('Front')));
       this.focus(true);
     });
   }

@@ -20,7 +20,7 @@ import { sfx } from '../core/sfx.js';
 import { music } from '../core/music.js';
 import { heroKey, myTone } from '../core/skin.js';
 import { sheetFor, heroFrame, DIR_SOUTH } from '../core/heroanim.js';
-import { UNITS, chaptersOf } from './units.js';
+import { UNITS, chaptersFor, startedUnits } from './units.js';
 import { rand } from '../core/util.js';
 import { addFire, lightTex } from './fire.js';
 import { makeContext, poolFor, startMatch, tick, submit, summary, RULES } from './rules.js';
@@ -55,6 +55,7 @@ export default class ArchiveScene extends Phaser.Scene {
   init(data) {
     this.cls = (data && data.cls) || 'knight';
     this.back = (data && data.back) || { scene: 'Hub', data: { cls: this.cls, at: STAIRS } };
+    this.open = data && data.open;       // 'setup' or 'online': skip the choice of game
   }
 
   preload() {
@@ -76,7 +77,7 @@ export default class ArchiveScene extends Phaser.Scene {
     for (const x of BRAZIERS) addFire(this, x, BRAZIER_Y, { size: 1.5, reach: 80 });
     this.page = this.add.container(0, 0);
     this.humans = 2;
-    this.units = new Set(UNITS.map(u => u.n));
+    this.units = new Set(startedUnits());
     this.match = null;
     this.mode = 'archive';
     this.picking = false;
@@ -90,7 +91,7 @@ export default class ArchiveScene extends Phaser.Scene {
     hallSfx.ambience(true);
     music.play('story');
     this.cameras.main.fadeIn(400, 0, 0, 0);
-    this.showGames();
+    if (this.open === 'online') this.showOnline(); else if (this.open) this.showSetup(); else this.showGames();
   }
 
   // ---------- the room ----------
@@ -231,12 +232,12 @@ export default class ArchiveScene extends Phaser.Scene {
     this.say(240, 192, count ? `${count} question${count === 1 ? '' : 's'} ready` : 'No questions yet. Turn on more units.', { ox: 0.5, oy: 0.5, color: count ? '#c9b8ff' : '#ff8a8a' });
 
     if (count) this.btn(140, 204, 200, 26, 'ENTER THE ARENA', () => this.begin(), { fill: 0x1f6b3a, hover: 0x2f8f52, title: true });
-    this.btn(116, 236, 120, 18, 'Other games', () => this.showGames());
+    this.btn(116, 236, 120, 18, this.gamesLabel(), () => this.games());
     this.btn(244, 236, 120, 18, 'Play online', () => this.showOnline(), { fill: 0x2a3a7a, hover: 0x3a4e9a, stroke: 0x7df0ff });
   }
 
   chapters() {
-    return [...this.units].flatMap(chaptersOf);
+    return chaptersFor(this.units);
   }
 
   // ---------- the match ----------
@@ -481,7 +482,7 @@ export default class ArchiveScene extends Phaser.Scene {
       else this.say(62, 240, 'Host picks next', { color: '#c9b8ff' });
       this.btn(184, 236, 112, 20, 'Leave room', () => this.showSetup());
     }
-    this.btn(306, 236, 112, 20, 'Other games', () => this.showGames());
+    this.btn(306, 236, 112, 20, this.gamesLabel(), () => this.games());
   }
 
   // ---------- leaving ----------
@@ -494,8 +495,12 @@ export default class ArchiveScene extends Phaser.Scene {
       return;
     }
     if (this.picking) this.leave();
-    else this.showGames();
+    else this.games();
   }
+
+  // The other games are on the front page, for a player who came from there.
+  games() { if (this.back.scene === 'Front') this.leave(); else this.showGames(); }
+  gamesLabel() { return this.back.scene === 'Front' ? 'Main page' : 'Other games'; }
 
   leave() {
     this.netLeave();

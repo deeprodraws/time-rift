@@ -2,7 +2,7 @@
 //   PORT=<port> node tools/shots/gates9.mjs
 import { open, ev, sleep, done } from './play.mjs';
 setTimeout(() => { console.log('TIMEOUT'); process.exit(1); }, 300000);
-await open(`http://127.0.0.1:${process.env.PORT || 8099}/`);
+await open(`http://127.0.0.1:${process.env.PORT || 8099}/?menu`);
 for (let i = 0; i < 100 && !(await ev(`const b=document.getElementById('sound-off');if(!b)return false;b.click();return document.getElementById('sound-gate').classList.contains('hidden')`)); i++) await sleep(150);
 for (let i = 0; i < 400 && !(await ev(`return !!(window.timeRift&&timeRift.scene.isActive('Menu'))`)); i++) await sleep(200);
 await ev(`localStorage.setItem('timeRift.hubSeen','1')`);

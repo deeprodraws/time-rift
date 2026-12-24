@@ -86,6 +86,13 @@ Branch in brackets. Tick only when fixed and seen in a picture.
 - [ ] Journal lists only 7 quests, some chapters have many more
 - [x] Red hit messages: shorter, held long enough to read, all chapters (core/ui.js floatText, 2026-12-14). Owner to look
 
+## Front page (branch front-page)
+- [x] New front page: Today's Dive in the middle, Free Dive and The Deep Archive beside it, Enter the Rift below (2026-12-24). D to play
+- [x] Today's Dive only asks about chapters class has covered: CURRENT_CHAPTER in src/front.js, now 15
+- [x] Share button copies your score
+- [ ] When class starts in January: D says the first day, then raise CURRENT_CHAPTER to 16 a few days later
+- [ ] After a dive, link an answer to its chapter in the adventure (after D likes the page)
+
 ## Knowledge Arena (under Rift Island)
 - [x] Questions and answer checker, rules for both games, Deep Archive playable on one computer (src/arena/, data/arena/, tools/test_rules.mjs). Owner to play
 - [x] Step 4: both arena games over multiplayer by room code, 2 to 4 computers, no database rule change (src/arena/online.js). Tested in two tabs; D to try on two computers

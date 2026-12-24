@@ -149,7 +149,7 @@ function paintStream(scene, width) {
 }
 
 // ---------------------------------------------------------------- islands
-function paintIsles(scene) {
+export function paintIsles(scene) {
   for (let v = 0; v < 4; v++) {
     const { tex, P } = canvas(scene, 'menu_isle' + v, ISLE_W, ISLE_H);
     const top = 12, cx = ISLE_W / 2;
