@@ -48,8 +48,13 @@ const SHELTER = {
 // ------------------------------------------------------------ Lascaux
 const FLOOR = pal('#3c2c2c', '#4e3a36', '#624a42', '#785c4e', '#947462'), STONE = pal('#4e3a38', '#6e5448', '#927260', '#b4947a', '#d6b898'), TOP = pal('#1a1218', '#241a20', '#30242a', '#3e3034');
 const caveF = earth(FLOOR);
+// is this spot cave floor (not rock)? cavelight.js asks too, so the light stops where the rock is painted
+export function caveOpen(S) {
+  const W = S.map.width, H = S.map.height, open = (x, y) => { const r = S.rows[Math.floor(y / 16)], ch = r && r[Math.floor(x / 16)]; return !!ch && ch !== 'R' && ch !== 'H'; };
+  return (x, y) => open(Math.max(0, Math.min(W - 1, x + (noise(y, 5, 11, 31) - 0.5) * 11)), Math.max(0, Math.min(H - 1, y + (noise(x, 7, 13, 32) - 0.5) * 5)));
+}
 function cave(S) {
-  grow(S, { K: ['n_dark', 'n_dark', 'n_darkB'] }, CAVE); const tall = casts(S, CAVE); if (S.textures.exists('c1_caveland')) return 'c1_caveland'; const W = S.map.width, H = S.map.height, open = (x, y) => { const r = S.rows[Math.floor(y / 16)], ch = r && r[Math.floor(x / 16)]; return !!ch && ch !== 'R' && ch !== 'H'; }, at = (x, y) => open(Math.max(0, Math.min(W - 1, x + (noise(y, 5, 11, 31) - 0.5) * 11)), Math.max(0, Math.min(H - 1, y + (noise(x, 7, 13, 32) - 0.5) * 5))), floor = new Uint8Array(W * H).map((_, i) => at(i % W, i / W | 0) ? 1 : 0), isF = (x, y) => floor[Math.max(0, Math.min(H - 1, y | 0)) * W + Math.max(0, Math.min(W - 1, x | 0))] === 1;
+  grow(S, { K: ['n_dark', 'n_dark', 'n_darkB'] }, CAVE); const tall = casts(S, CAVE); if (S.textures.exists('c1_caveland')) return 'c1_caveland'; const W = S.map.width, H = S.map.height, at = caveOpen(S), floor = new Uint8Array(W * H).map((_, i) => at(i % W, i / W | 0) ? 1 : 0), isF = (x, y) => floor[Math.max(0, Math.min(H - 1, y | 0)) * W + Math.max(0, Math.min(W - 1, x | 0))] === 1;
   return land(S, 'c1_caveland', { tall,
     at(x, y, n, r, m) {
       if (isF(x, y)) { const up = isF(x, y - 9) ? 0 : 0.35, side = isF(x - 6, y) && isF(x + 6, y) ? 0 : 0.2, c = caveF(x, y, n * 0.9 + 0.05, r, m); return up + side ? mix(c, TOP[0], up + side) : c; }

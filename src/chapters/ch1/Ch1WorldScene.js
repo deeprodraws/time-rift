@@ -24,6 +24,7 @@ import { sfx } from '../../core/sfx.js';
 import { music } from '../../core/music.js';
 import { rand, pick, shuffle } from '../../core/util.js';
 import { lamp } from '../../core/light.js';
+import { cavePlan, flame, moveFlame, cutFlame } from './cavelight.js';
 import { ch1Tiles, paintCh1, TILE } from './tiles1.js';
 import { makeCreatures } from './art1.js';
 import { WORLDS } from './worlds.js';
@@ -75,9 +76,9 @@ function canvasTex(scene, key, w, h, draw) {
 function makeExtras(scene) {
   const R = (c, col, x, y, w, h) => { c.fillStyle = col; c.fillRect(x, y, w, h); };
   // Soft round lights, cut out of the cave's darkness (white = fully lit).
-  [['ch1_light_l', 64], ['ch1_light_m', 44], ['ch1_light_s', 28]].forEach(([key, r]) => canvasTex(scene, key, r * 2, r * 2, c => {
+  [['ch1_light_m', 56], ['ch1_light_s', 36]].forEach(([key, r]) => canvasTex(scene, key, r * 2, r * 2, c => {
     const g = c.createRadialGradient(r, r, 0, r, r, r);
-    g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.45, 'rgba(255,255,255,0.85)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+    g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.3, 'rgba(255,255,255,0.7)'); g.addColorStop(0.6, 'rgba(255,255,255,0.25)'); g.addColorStop(1, 'rgba(255,255,255,0)');
     c.fillStyle = g; c.fillRect(0, 0, r * 2, r * 2);
   }));
   // Planting plots: tilled, sprouting, ripe, cut. Each is a small mound of darker soil in the field.
@@ -136,6 +137,9 @@ const GAMES = {
     }
   }
 };
+
+// How far each flame lights the cave (map pixels): a fat lamp, your torch, and no torch at all.
+const LAMP_LIGHT = { up: 12, core: 46, reach: 132 }, TORCH_LIGHT = { up: 18, core: 84, reach: 176 }, NO_TORCH = { up: 10, core: 26, reach: 150, s: 0.8 };
 
 const LAMP_NOTE = 'Figure 1.2 shows prehistoric paintings of animals on the wall of a cave in Lascaux, France, from 15,000 to 10,000 BCE. They show how central the hunt was to the economy and beliefs of hunting and gathering peoples.';
 const PEN = { x0: 27, x1: 31, y0: 3, y1: 5 };   // inside the village goat pen, in tiles
@@ -221,7 +225,7 @@ export default class Ch1WorldScene extends WorldScene {
           const lit = !!this.state.taken[eid];
           const img = this.add.image(x, y + 1, lit ? 'ch1_sconce_1' : 'ch1_sconce').setOrigin(0.5, 1);
           const { halo: glow, pool } = lamp(this, x, y - 12, { r: 34, flicker: false });
-          glow.setVisible(lit); pool.setVisible(lit);
+          glow.setVisible(lit); pool.setVisible(false);   // the light on the floor comes from cavelight.js
           this.layer.add(img);
           this.solid.add(tx + ',' + ty);
           this.lamps.push({ img, glow, pool, x, y, eid, lit });
@@ -268,6 +272,8 @@ export default class Ch1WorldScene extends WorldScene {
     this.layer.add(this.torch);
 
     // Light: dusk at the rock shelter, near dark in the cave.
+    this.cavePlan = area.dark ? cavePlan(this) : null;
+    this.torchLight = null;
     if (area.dusk) this.tintRect.setFillStyle(0x2a1440, 0.2);
     if (area.dark) this.tintRect.setFillStyle(0x000000, 0);
     this.syncCounts();
@@ -355,7 +361,7 @@ export default class Ch1WorldScene extends WorldScene {
     lamp.lit = true;
     this.state.taken[lamp.eid] = 1;
     lamp.img.setTexture('ch1_sconce_1');
-    lamp.glow.setVisible(true); lamp.pool.setVisible(true);
+    lamp.glow.setVisible(true);
     sfx.play('pulse');
     burst(this, this.sx(lamp.x), this.sy(lamp.y - 10), 0xffb050, 10, 20);
     const n = this.lamps.filter(l => l.lit).length;
@@ -748,9 +754,15 @@ export default class Ch1WorldScene extends WorldScene {
     rt.clear();
     rt.fill(0x07040c, 0.93);
     const hole = (key, x, y) => { const r = this.textures.get(key).getSourceImage().width / 2; rt.erase(key, Math.round(x - r), Math.round(y - r)); };
-    const flick = Math.sin(time / 90) * 1.5;
-    hole(this.state.flags.torch ? 'ch1_light_l' : 'ch1_light_s', this.sx(this.px) + flick, this.sy(this.py - 10));
-    for (const l of this.lamps) if (l.lit) { hole('ch1_light_m', this.sx(l.x), this.sy(l.y - 12)); hole('ch1_light_m', this.sx(l.x), this.sy(l.y - 22)); }
+    const mine = this.state.flags.torch ? TORCH_LIGHT : NO_TORCH;
+    if (!this.cavePlan) return;
+    if (!this.torchLight) this.torchLight = flame(this, this.cavePlan, 'ch1_torchlight', this.px, this.py - 2, mine);
+    moveFlame(this, this.torchLight, this.px, this.py - 2, mine);
+    cutFlame(this, rt, this.torchLight, time, 0);
+    for (const l of this.lamps) if (l.lit) {
+      if (!l.light) l.light = flame(this, this.cavePlan, 'ch1_lamplight_' + l.eid, l.x, l.y - 2, LAMP_LIGHT);
+      cutFlame(this, rt, l.light, time, l.x + l.y);
+    }
     if (this.gate && this.state.shards >= this.need) hole('ch1_light_m', this.sx(this.gate.x), this.sy(this.gate.y - 12));
     for (const r of this.rifts) if (this.ok(r.def.if)) hole('ch1_light_s', this.sx(r.img.x), this.sy(r.img.y - 14));
   }
