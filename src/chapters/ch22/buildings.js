@@ -169,3 +169,4 @@ export const BUILDINGS = {
   z_lodger: cairene(64, 78, { wall: '#dcb890', s: 16, flat: 1, top: 18, bays: [[14, 26, 18, 20]], wins: [[42, 28], [42, 44]], col: '#6a3a2c' }), z_guest: cairene(64, 76, { band: 1, s: 18, bays: [[34, 20, 18, 20]], wins: [[14, 22], [14, 40]] }), z_student: cairene(90, 52, { wall: '#ecd0a4', s: 20, top: 8, bays: [[10, 12, 18, 16], [62, 12, 18, 16]], wins: [], col: '#34607a' }),
   z_resid: residency, z_mosque: mosque, z_mudA: village(66, 58, 3), z_mudB: village(66, 56, 4), z_mudC: village(66, 58, 7), z_tentM: tent(60, 54, '#c8bc94', null, { flag: RED, dw: 14 }),
 };
+export { house, mansard, cairene, village, banded };   // shared with chapter 20

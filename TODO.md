@@ -33,7 +33,8 @@ Ranking of all 81 areas: `docs/early-worlds-ranking.md`. Pictures: `tools/shots/
 - [x] Chapter 24: green missing-picture boxes in London's fires fixed
 - [x] Chapter 18: Batavia, Plassey, Calcutta, Delhi, Natal and Honolulu repainted with height, 35 new buildings and ships, and 28 new history signs (`src/chapters/ch18/worlds.js`)
 - [x] Chapter 22: all six areas repainted with height, new buildings, props, people and 32 new signs (2026-12-24)
-- [ ] Later chapters that need the same redo, in this order: 20, 19, 17. New buildings only: 23, 24, 25, 28, 29. Touch-ups: 26, 27, 30
+- [x] Chapter 20: all six areas repainted with height, new buildings, props, people and 37 new signs (2026-12-24)
+- [ ] Later chapters that need the same redo, in this order: 19, 17. New buildings only: 23, 24, 25, 28, 29. Touch-ups: 26, 27, 30
 - [x] Merged `early-worlds` into `all-chapters` on GitHub (D said yes, Dec 24)
 - [ ] Try the new areas on a real Chromebook
 - How to add an area: describe it in the chapter's `worlds.js`. `src/core/worldkit.js` lists what a description may hold, `terrain.js` has the ground, `town.js` and `props.js` have the pictures and people

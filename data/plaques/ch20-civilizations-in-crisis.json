@@ -2,27 +2,66 @@
   "istanbul": [
     {"at": [20, 7], "name": "Sultan's Palace", "text": ["Ottoman sultans ruled from their palace. Weak rule let ministers, religious experts and Janissary leaders fight each other for power."]},
     {"at": [9, 9], "name": "Mosque", "text": ["Religious leaders often sided with the Janissaries against reform.", "In 1826 Mahmud II broke the power of the Janissaries and their religious allies."]},
-    {"at": [9, 20], "name": "Janissary Barracks", "text": ["The Janissaries were the corps that long led the Ottoman army. They saw new Western-style troops as a threat to their power."]}
+    {"at": [12, 20], "name": "Janissary Barracks", "text": ["The Janissaries were the corps that long led the Ottoman army. They saw new Western-style troops as a threat to their power."]},
+    {"at": [9, 22], "name": "Tipped-Over Kettle", "text": ["The Janissaries were the old army of the sultan. Turning over a soup kettle meant they were in revolt.", "In 1826 Mahmud II goaded them into it. His new army was ready, and it killed them and their families."]},
+    {"at": [28, 22], "name": "The New Army", "text": ["Selim III tried to build a modern army first. In 1807 the Janissaries drove him from the throne, and he was later killed.", "Mahmud II built his new army in secret."]},
+    {"at": [31, 10], "name": "Market Stalls", "text": ["Cheap goods from Europe poured in. In 1838 a treaty ended import taxes on British goods.", "Turkish craft workers could not keep up. Some of them rioted in the cities."]},
+    {"at": [26, 24], "name": "Harbor Crates", "text": ["Christian and Jewish merchants did well from trade with Europe.", "Laws made during the reforms gave these groups more rights."]},
+    {"at": [42, 10], "name": "The Landlords", "text": ["Powerful landlords called ayan kept much of the tax money that peasants paid.", "The sultan had little left to run the empire."]}
   ],
   "istanbul08": [
     {"at": [32, 7], "name": "Railway Station", "text": ["The Tanzimat reforms of 1839 to 1876 reshaped the empire with Western ideas, including a state postal system, telegraphs and railways."]},
-    {"at": [5, 8], "name": "Printing House", "text": ["Newspapers appeared in major Ottoman towns during the reform era. Printed words helped spread new political ideas."]}
+    {"at": [5, 8], "name": "Printing House", "text": ["Newspapers appeared in major Ottoman towns during the reform era. Printed words helped spread new political ideas."]},
+    {"at": [24, 9], "name": "New Railway", "text": ["The empire began building railways in the 1860s. One famous line later linked Berlin in Germany to Baghdad."]},
+    {"at": [31, 13], "name": "Broken Promise", "text": ["In 1876 the empire got a constitution, a set of rules that limits a ruler.", "Sultan Abdul Hamid soon threw it out and ruled alone for thirty years."]},
+    {"at": [26, 23], "name": "Banned News", "text": ["Abdul Hamid jailed writers and shut down free newspapers.", "People who left the country printed papers in secret and sent them home."]},
+    {"at": [19, 24], "name": "The Young Turks", "text": ["In 1889 a group began meeting in Paris. They wanted the constitution back. People called them the Young Turks.", "In 1908 the army helped them win, with almost no fighting."]},
+    {"at": [4, 18], "name": "Life for Women", "text": ["The reforms did little for women at first. Seclusion and the veil stayed.", "After 1908 some women in the cities won more freedom."]}
   ],
   "cairo": [
     {"at": [7, 6], "name": "Pyramids", "text": ["These were built for the ancient pharaohs of Egypt.", "In 1798 Napoleon's guns crushed Egypt's Mamluk horsemen in a battle fought near the pyramids."]},
     {"at": [22, 7], "name": "Al-Azhar", "text": ["Al-Azhar is an old Muslim university in Cairo.", "In the mid-1800s, thinkers from across the Islamic world met here to debate how to resist Europe."]},
     {"at": [7, 22], "name": "Khedive's Palace", "text": ["Khedives ruled Egypt. Money wasted on palace luxury and failed wars pushed the country deep into debt to European bankers."]},
-    {"at": [22, 18], "name": "Cotton Fields", "text": ["Egypt grew more and more cotton for Europe's factories.", "Landlords got rich, but less land grew food and most peasants went hungry."]}
+    {"at": [22, 18], "name": "Cotton Fields", "text": ["Egypt grew more and more cotton for Europe's factories.", "Landlords got rich, but less land grew food and most peasants went hungry."]},
+    {"at": [11, 7], "name": "Knights in Armor", "text": ["Horsemen called Mamluks ruled Egypt before Napoleon came. They still fought in armor from the Middle Ages.", "Losing so badly shocked the whole Muslim world."]},
+    {"at": [29, 10], "name": "City Market", "text": ["Muhammad Ali took control of Egypt by 1811. He hired French officers and made peasants join his army.", "He never had to give Egypt back to the sultan."]},
+    {"at": [27, 18], "name": "Water Wheel", "text": ["Muhammad Ali had farmers grow cotton to sell abroad. That took land and water away from food crops."]},
+    {"at": [33, 19], "name": "The Suez Canal", "text": ["A canal opened in 1869 joined the Mediterranean Sea to the Red Sea.", "It was a short cut from Europe to India, so Britain cared very much about who ruled Egypt."]},
+    {"at": [28, 15], "name": "Arabi's Revolt", "text": ["Ahmad Arabi was a farmer's son who became an army officer. In 1882 he led a revolt after Egyptian officers lost their jobs.", "British warships shelled the coast. Then British troops landed and took over."]},
+    {"at": [10, 24], "name": "Who Really Ruled", "text": ["After 1882 the khedive kept his palace, but British officials told his ministers what to do."]}
+  ],
+  "sudan": [
+    {"at": [18, 11], "name": "War Drums", "text": ["Muhammad Ahmad said he was the Mahdi, a leader sent by God to make the world right.", "He led a holy war against the Egyptians and the British who backed them."]},
+    {"at": [30, 11], "name": "Spears and Shields", "text": ["The Mahdi's men trusted in his blessings and his magic charms. They won many fights with surprise attacks.", "They even took Khartoum, the main city."]},
+    {"at": [12, 9], "name": "Camel Herders", "text": ["Egypt pushed into the Sudan in the 1820s and collected heavy taxes.", "It also tried to end the slave trade. Merchants and nomads who lived from that trade were furious."]},
+    {"at": [26, 18], "name": "Horsemen", "text": ["The Mahdi died soon after his great victory. The Khalifa Abdallahi took his place and built a strong state."]},
+    {"at": [30, 21], "name": "Millet Fields", "text": ["Peasants here paid high taxes to Egyptian officials who were often dishonest.", "That is one reason so many of them joined the Mahdi."]},
+    {"at": [20, 24], "name": "River Boats", "text": ["Whoever held the Nile held the Sudan. In 1896 Britain sent an army up the river under General Kitchener."]},
+    {"at": [32, 20], "name": "Omdurman, 1898", "text": ["Thousands of Mahdist soldiers charged with spears and swords. British machine guns and cannons cut them down.", "Within a year their state was gone."]}
   ],
   "canton": [
     {"at": [20, 8], "name": "Government Office", "text": ["Qing officials ran China for the Manchu emperor. Lin Zexu was sent to the south to stamp out the opium trade."]},
     {"at": [32, 21], "name": "Foreign Trading Post", "text": ["Europeans traded from their own areas at Canton. Lin blockaded them and seized the opium stored there."]},
-    {"at": [9, 22], "name": "Chinese War Junk", "text": ["China's old war junks were no match for British gunboats in the Opium War, which broke out in 1839."]},
-    {"at": [30, 22], "name": "British Gunboat", "text": ["British gunboats beat China at sea and forced the emperor to seek peace.", "Later, Europeans forced China to open up to more trade."]}
+    {"at": [5, 22], "name": "Chinese War Junk", "text": ["China's old war junks were no match for British gunboats in the Opium War, which broke out in 1839."]},
+    {"at": [28, 22], "name": "British Gunboat", "text": ["British gunboats beat China at sea and forced the emperor to seek peace.", "Later, Europeans forced China to open up to more trade."]},
+    {"at": [18, 20], "name": "Pit of Ruined Opium", "text": ["Opium is a strong drug that is very hard to stop using. Lin Zexu had seized chests of it destroyed.", "Britain answered with war."]},
+    {"at": [41, 21], "name": "Opium Chests", "text": ["British merchants brought opium here from India. One chest held about 133 pounds.", "Early in the 1800s they sold about 4,500 chests a year. By 1839 it was close to 40,000."]},
+    {"at": [37, 10], "name": "Tea for Silver", "text": ["For years Europe paid China in silver for tea, silk and porcelain.", "Once Britain sold opium, the silver flowed the other way, out of China."]},
+    {"at": [23, 22], "name": "Harvest Bins", "text": ["New crops from the Americas, such as corn and potatoes, fed more people. China's population grew very fast.", "Soon there was not enough land for everyone."]},
+    {"at": [12, 17], "name": "Working Women", "text": ["Rich families kept women at home. Women in poor families worked in the fields and sold food at markets."]},
+    {"at": [18, 23], "name": "Hong Kong", "text": ["China lost the war. In 1842 it had to open more ports to trade and give Britain the island of Hong Kong."]},
+    {"at": [12, 22], "name": "Go-Between Traders", "text": ["Some Chinese merchants grew rich by trading with foreigners on the south coast. They were called compradors."]}
   ],
   "beijing": [
     {"at": [20, 7], "name": "Forbidden City Gate", "text": ["Behind these walls lay the emperor's palace.", "In 1898 Cixi crushed a reform drive and kept her nephew, the emperor, shut inside."]},
     {"at": [35, 8], "name": "Foreign Legation", "text": ["The Boxer Rebellion tried to drive foreigners out of China. Western armies crushed it, and foreign control grew even stronger."]},
-    {"at": [33, 26], "name": "Marble Boat", "text": ["It was widely reported that Cixi took money meant for modern warships and spent it on a huge stone boat in the imperial gardens."]}
+    {"at": [33, 26], "name": "Marble Boat", "text": ["It was widely reported that Cixi took money meant for modern warships and spent it on a huge stone boat in the imperial gardens."]},
+    {"at": [19, 20], "name": "Test Tables", "text": ["To get a government job, a man had to pass very hard exams. By the 1800s many cheated.", "Some hid notes. Others paid someone to sit the test for them. The last exams were held in 1905."]},
+    {"at": [27, 14], "name": "Palace Road", "text": ["The last emperor, Puyi, was a small boy. He lost the throne in 1912.", "China had been ruled by emperors for more than two thousand years."]},
+    {"at": [28, 17], "name": "The Boxers", "text": ["The Boxers wanted to throw foreigners out of China. Some of the royal family secretly backed them.", "Their rising lasted from 1898 to 1901."]},
+    {"at": [12, 16], "name": "Hungry Families", "text": ["Officials stole money meant for the walls that held back the Yellow River.", "By the 1850s floods had covered whole farm districts, and many people had to flee."]},
+    {"at": [4, 24], "name": "The Taiping Rebels", "text": ["Hong Xiuquan failed his exams and started a rebellion. He promised land for poor people and freedom for women.", "It took years to stop him. Local leaders had to raise their own armies."]},
+    {"at": [19, 26], "name": "Cutting the Braid", "text": ["The Manchu rulers made Chinese men wear one long braid called a queue.", "Young rebels cut theirs off to show they were done with the emperor."]},
+    {"at": [29, 8], "name": "War with Japan", "text": ["Japan beat China in a war in 1894 and 1895. It shocked many people in China.", "They began to say that small changes were not enough."]}
   ]
 }

@@ -21,6 +21,8 @@
 import { skipButton } from '../../core/testmode.js';
 import { paintArt, gameBackdrop, paintGround, paintPlace, propsOf } from './art.js';
 import { GAMES } from './games.js';
+import { buildWorld, tickWorld, paintWorlds } from '../../core/worldkit.js';
+import { WORLDS } from './worlds.js';
 import { TILE } from '../../core/tiles.js';
 import { txt, burst, floatText } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
@@ -56,7 +58,7 @@ const ty = y => y * TILE + 14;
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const flags = S => S.state.flags;
 
-export function boot(scene) { paintArt(scene); }
+export function boot(scene) { paintWorlds(scene, WORLDS); paintArt(scene); }
 
 // ---------------------------------------------------------------- set up
 
@@ -124,10 +126,12 @@ export function enterArea(S, id) {
   // A load does not travel between times and places.
   if (f.carrying && f.carryArea !== id) dropLoad(S);
 
-  const lights = ownWorld(S, id, area);
+  const world = WORLDS[id];   // the painted place, see worlds.js
+  st.scene = world ? buildWorld(S, world) : null;
+  const lights = world ? {} : ownWorld(S, id, area);
 
   // Buildings, boats and props, each with its own shading and shadow.
-  for (const [key, x, y, opt] of c.decor || []) {
+  if (!world) for (const [key, x, y, opt] of c.decor || []) {
     if (!S.textures.exists(key)) continue;
     const img = S.add.image(tx(x) + ((opt && opt.dx) || 0), y * TILE + 16, key).setOrigin(0.5, 1);
     if (opt && opt.flat) img.zy = -5e7;   // laid on the ground: everyone walks over it
@@ -141,13 +145,13 @@ export function enterArea(S, id) {
   }
 
   // trees, jars, braziers and the rest, standing where the map puts them
-  for (const [key, x, y] of propsOf(area.map)) {
+  if (!world) for (const [key, x, y] of propsOf(area.map)) {
     const img = S.add.image(tx(x), y * TILE + 16, key).setOrigin(0.5, 1);
     S.layer.add(img);
     lit(S, img, lights[key]);
     if (/standard|palm|tent/.test(key)) S.tweens.add({ targets: img, angle: { from: -1.2, to: 1.2 }, duration: 1500 + (x % 5) * 200, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
   }
-  air(S, id);
+  if (!world) air(S, id);
 
   // People, made exactly like the ones WorldScene makes from the map.
   for (const def of c.people || []) {
@@ -267,6 +271,7 @@ function dropLoad(S) {
 export function update(S, time, dt) {
   const st = S.c20;
   if (!st || !st.c) return;
+  if (st.scene) tickWorld(S, st.scene, time);
   depthSort(S);
   const sec = Math.min(dt, 50) / 1000;
   for (const k of st.far) k.img.x = Math.round(S.camX * k.drag);
