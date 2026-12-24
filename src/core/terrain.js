@@ -32,11 +32,13 @@ export function land(S, key, o) {
   if (S.textures.exists(key)) return key;
   grainMaps();
   const W = S.map.width, H = S.map.height, at = o.rise ? relief(o.rise, W, H, o.at) : o.at;
+  // most ground is far from any shadow: note once per tile which casters reach it
+  const cols = Math.ceil(W / 16), near = Array.from({ length: cols * Math.ceil(H / 16) }, (_, i) => { const x = (i % cols) * 16, y = Math.floor(i / cols) * 16; return (o.tall || []).filter(([a, b, foot, h]) => y <= foot + 5 + h * 0.13 && y + 15 >= foot - h * 0.5 && x + 15 >= a && x <= b + h * 0.5); });
   return paintLand(S, key, W, H, (x, y) => {
     const i = (y % N) * N + x % N, c = at(x, y, fine[i], hash(x, y, 7), wide[i]);
     if (!c) return null;
     let d = o.dim ? o.dim(x, y) : 0;
-    for (const [a, b, foot, h] of o.tall || []) {
+    for (const [a, b, foot, h] of near[(y >> 4) * cols + (x >> 4)]) {
       if (y > foot + 5 + h * 0.13 || y < foot - h * 0.5 || x < a || x > b + h * 0.5) continue;
       const k = x - b;
       if (k >= 0 && y < foot + 5 + k * 0.25 && y > foot - h * 0.5 + k * 0.9) d = Math.max(d, 0.36 - k / h * 0.2);

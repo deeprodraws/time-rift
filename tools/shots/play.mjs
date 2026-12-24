@@ -1,6 +1,6 @@
 // node play.mjs script.mjs  : drives the real game in headless Chrome, in real time
 import { spawn } from 'node:child_process'; import fs from 'node:fs'; import path from 'node:path';
-const D = (process.env.SHOTS || (process.env.TEMP + '/timerift-shots')).replace(/\\/g, '/') + '/', port = 9300 + Math.floor(Math.random() * 500), prof = D + 'prof_p' + port;
+const D = (process.env.SHOTS || (process.env.TEMP + '/timerift-shots')).replace(/\\/g, '/') + '/', port = 9300 + Math.floor(Math.random() * 500), prof = D + 'prof_p' + port + '_' + process.pid;   // a fresh browser each run, so no old save is found
 fs.mkdirSync(D + 'lf', { recursive: true });
 const ch = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', ...(process.env.GPU ? ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']), '--hide-scrollbars', '--mute-audio', '--disable-background-timer-throttling', `--user-data-dir=${prof}`, `--remote-debugging-port=${port}`, '--window-size=960,540', 'about:blank'], { stdio: 'ignore' });
 export const sleep = ms => new Promise(r => setTimeout(r, ms));

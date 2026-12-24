@@ -7,7 +7,7 @@ const rooms = read('interiors'), signs = read('plaques'), bad = [];
 let okR = 0, okS = 0;
 setTimeout(() => { console.log('TIMEOUT', bad); process.exit(1); }, 900000);
 await chapter(cid);
-for (const area of Object.keys({ ...signs, ...rooms }).filter(a => !process.env.AREA || a === process.env.AREA)) {
+for (const area of Object.keys({ ...signs, ...rooms }).filter(a => !process.env.AREA || process.env.AREA.split(',').includes(a))) {
   if (await ev(`return s.state.area`) !== area) {
     await ev(`const ex=Object.values(s.world.areas).flatMap(a=>Object.values(a.exits||{})).find(e=>e.to==='${area}');s.enterArea('${area}',null,ex&&ex.at)`);
     await sleep(900); await hush();
