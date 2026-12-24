@@ -63,7 +63,9 @@ Branch in brackets. Tick only when fixed and seen in a picture.
 - [ ] Full walk-through of the merged game
 
 ## New requests
-- [ ] Push `merge-tavern` to GitHub (D, 2026-12-23). The Robespierre `cut` error fix (`3529f2e`) and the journal, Unit 9 islands and arena games merge (`1887444`) are only on this computer.
+- [ ] Push `merge-tavern` to GitHub (D, 2026-12-23). The Robespierre `cut` error fix (`3529f2e`) and the journal, Unit 9 islands and arena games merge (`1887444`) are only on this computer. So is the movement work (`40f76ea`): dash, faster roads, rides, Rift Anchors and the stutter fixes. D tested it and is happy with it.
+- [ ] Try the dash and rides on a Chromebook after the next play-test upload (D saw a little buffering on a laptop before `d6860dd`), and with a real second player.
+- [ ] Before release: remove the RIDES test button (`src/core/ridetest.js`, its hooks in `main.js` and `launch.js`) along with the TEST button.
 - [x] Echoes look like ghosts (src/core/ghost.js, any character named "Echo ..."): the four in chapter 11. Owner to look
 - [ ] Dialogue portraits: large version of the speaker above the text box, with emotions that match the line. DONE for every chapter (1 to 22 and feudal Japan, 2026-12-15, src/portraits/cast, faces-check ALL CLEAR). Owner has seen sample sheets of ch3 and ch11 only. Still to check: faces in the running game, indoor conversations (commit f8d7de5 not seen working), shared faces (two Clerks in ch2, Old Soldier in ch20, Serf Woman ch14, Palace Dancer ch15)
 - [x] Buildings no longer hide the hero: a faint copy shows through them, and doorways draw the hero on top. Owner to look
