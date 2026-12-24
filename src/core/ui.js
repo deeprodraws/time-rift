@@ -186,3 +186,14 @@ export function drawBoard(scene, root, x, y, w, h, title) {
     root.add(scene.add.rectangle(x + w / 2, y + 7, 226, 2, 0x6a52a8));
   }
 }
+
+// For a line of text that several parts of the game write over each other every frame:
+// only the last wording of a frame is drawn, and only when it changed. Drawing text is slow.
+export function drawOnce(scene, t) {
+  let drawn = t.text;
+  t.setText = v => { t._text = v == null ? '' : String(v); return t; };
+  const flush = () => { if (t.scene && t._text !== drawn) { drawn = t._text; t.updateText(); } };
+  scene.events.on('postupdate', flush);
+  t.once('destroy', () => scene.events.off('postupdate', flush));
+  return t;
+}

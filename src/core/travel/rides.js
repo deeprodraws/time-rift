@@ -6,32 +6,41 @@ import { heroFrame } from '../heroanim.js';
 const kinds = {};   // kind -> its module, once loaded
 const broken = {};
 
+// One picture of a ride, as its two textures.
+function paintOne(S, R, kind, cls, face, f) {
+  const d = R.draw(face, f, cls);
+  for (const [buf, top] of [[d.base, false], [d.top, true]]) {
+    const k = key(kind, cls, face, f, top);
+    if (S.textures.exists(k)) continue;
+    const t = S.textures.createCanvas(k, d.w, d.h);
+    t.getContext().putImageData(new ImageData(buf, d.w, d.h), 0, 0);
+    t.refresh();
+  }
+}
+
+// Paint a ride a few milliseconds at a time, so the game never stops for it. The standing
+// side view goes last: rideReady looks for it to know that everything else is there.
+async function paint(S, R, kind, cls) {
+  const jobs = R.dressed ? [['none', 'side', 0]] : [];   // standing empty: side on, no legs
+  for (const face of ['down', 'up', 'side']) for (let f = R.frames - 1; f >= 0; f--) jobs.push([cls, face, f]);
+  let from = performance.now();
+  for (const [c, face, f] of jobs) {
+    if (performance.now() - from > 3) { await new Promise(r => setTimeout(r, 12)); from = performance.now(); }
+    paintOne(S, R, kind, c, face, f);
+  }
+  return true;
+}
+
 // Fetch a ride's art and paint its textures. Resolves false when it cannot be had.
+const painting = {};
 export function loadRide(S, kind, cls) {
-  const paint = R => {
-    if (S.textures.exists(key(kind, cls, 'side', 0))) return true;
-    for (const face of ['side', 'down', 'up']) for (let f = 0; f < R.frames; f++) {
-      const d = R.draw(face, f, cls);
-      for (const [buf, top] of [[d.base, false], [d.top, true]]) {
-        const t = S.textures.createCanvas(key(kind, cls, face, f, top), d.w, d.h);
-        t.getContext().putImageData(new ImageData(buf, d.w, d.h), 0, 0);
-        t.refresh();
-      }
-    }
-    if (R.dressed && !S.textures.exists(key(kind, 'none', 'side', 0))) {   // standing empty: side on, no legs
-      const d = R.draw('side', 0, 'none');
-      for (const [buf, top] of [[d.base, false], [d.top, true]]) {
-        const t = S.textures.createCanvas(key(kind, 'none', 'side', 0, top), d.w, d.h);
-        t.getContext().putImageData(new ImageData(buf, d.w, d.h), 0, 0);
-        t.refresh();
-      }
-    }
-    return true;
-  };
-  if (kinds[kind]) return Promise.resolve(paint(kinds[kind]));
   if (broken[kind]) return Promise.resolve(false);
-  return import(`../rides/${kind}.js`).then(m => paint(kinds[kind] = m.default))
-    .catch(err => { broken[kind] = true; console.error('Ride:', kind, err); return false; });
+  if (rideReady(S, kind, cls)) return Promise.resolve(true);
+  const k = key(kind, cls, 'side', 0) + cls;
+  return painting[k] = painting[k] || (kinds[kind] ? Promise.resolve() : import(`../rides/${kind}.js`).then(m => { kinds[kind] = m.default; }))
+    .then(() => paint(S, kinds[kind], kind, cls))
+    .catch(err => { broken[kind] = true; console.error('Ride:', kind, err); return false; })
+    .finally(() => { delete painting[k]; });
 }
 export const rideReady = (S, kind, cls) => !!kinds[kind] && S.textures.exists(key(kind, cls, 'side', 0));
 

@@ -20,7 +20,7 @@
 import { testOn } from '../core/testmode.js';
 import { W, H } from '../config.js';
 import { fitCamera, snap } from '../core/pixel.js';
-import { txt, button, burst, floatText, fitHint, drawBoard } from '../core/ui.js';
+import { txt, button, burst, floatText, fitHint, drawOnce, drawBoard } from '../core/ui.js';
 import { DialogBox } from '../core/dialog.js';
 import { paintMap, tilesFor, TILE } from '../core/tiles.js';
 import { music } from '../core/music.js';
@@ -113,7 +113,7 @@ export default class WorldScene extends Phaser.Scene {
     this.shardText = txt(this, W / 2, 0, '', { ox: 0.5, color: '#7df0ff' }).setDepth(101);
     this.chargeText = txt(this, W - 4, 0, '', { ox: 1, color: '#ffd75e' }).setDepth(101);
     this.add.rectangle(0, H - 15, W, 15, 0x000000, 0.72).setOrigin(0).setDepth(100);
-    this.hint = txt(this, 6, H - 16, '', { color: '#ffffff' }).setDepth(101);
+    this.hint = drawOnce(this, txt(this, 6, H - 16, '', { color: '#ffffff' }).setDepth(101));
     const jb = txt(this, W - 4, H - 16, '[J] Journal', { ox: 1, color: '#ffd75e' }).setDepth(101);
     jb.setInteractive({ useHandCursor: true }).on('pointerdown', () => this.toggleJournal());
     fitHint(this, this.hint, jb);
