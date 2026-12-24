@@ -7,6 +7,8 @@ Last updated 2026-12-14. A new chat can start from this file: "Read TODO.md in t
 
 Ranking of all 81 areas: `docs/early-worlds-ranking.md`. Pictures: `tools/shots/survey.mjs` and `spots.mjs`. Reach check: `tools/shots/reach.mjs`.
 
+- [x] Harder quiz questions: written, merged and tested on branch `harder-questions` (4 close answers, longer timers)
+- [ ] Harder quiz questions: put `harder-questions` into `all-chapters` once the `sfx` branch is finished (D said yes, Dec 24)
 - [x] Every area photographed and ranked
 - [x] Fire and lamp light: soft light in `src/core/light.js`, used by ch1, 4, 5, 6, 8, 10, 11 and 14. The shared `glow` picture is unchanged
 - [x] Sample area: ch9 coast of Portugal (`src/chapters/ch9/shore.js`, ground helpers in `src/core/land.js`)

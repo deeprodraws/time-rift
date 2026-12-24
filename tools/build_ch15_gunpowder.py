@@ -666,33 +666,46 @@ QUESTS = [
 # Questions (boss fight and every test in the world)
 # ==========================================================================
 
+# Each term has a kind (person, group, place, battle, idea). Wrong answers in the
+# fight come from the same kind first, so a person is never up against a place.
+# No exact years: the timeline game is where dates are asked, and only as order.
 VOCAB = [
-    ('Gunpowder empires', 'Ottoman, Safavid and Mughal states built on cannon and muskets'),
-    ('Babur', 'Founder of the Mughal dynasty, known as the Tiger'),
-    ('Battle of Panipat', 'Battle of 1526 where Babur\'s cannon routed the Lodi army'),
-    ('Lodi sultans', 'Rulers of North India whom Babur defeated in 1526'),
-    ('Mehmed II', 'Ottoman sultan who took Constantinople in 1453'),
-    ('Janissaries', 'Ottoman infantry recruited as boys, who controlled the firearms'),
-    ('Grand vizier', 'Head of the Ottoman bureaucracy, often more powerful than the sultan'),
-    ('Dhimmis', 'Christians and Jews, people of the book, protected by Muslim rulers'),
-    ('Suleymaniye', 'Great mosque of Constantinople, built in the 1550s by Sinan'),
-    ('Suleyman', 'Ottoman sultan called the Magnificent, ruled 1520 to 1566'),
-    ('Lepanto', 'Sea battle of 1571 where Spain and Venice beat the Ottoman fleet'),
-    ('Safavids', 'Shi\'a dynasty of Persia that began as a family of Sufi preachers'),
-    ('Red Heads', 'Name for Safavid followers, after their distinctive headgear'),
-    ('Isma\'il', 'Sufi commander who took Tabriz in 1501 and became shah'),
-    ('Chaldiran', 'Battle of 1514 where Ottoman guns beat the Safavid cavalry'),
-    ('Abbas the Great', 'Safavid shah from 1587 to 1629 who rebuilt the army and trade'),
-    ('Isfahan', 'Safavid capital that Abbas I built around a great square'),
-    ('Mullahs', 'Local mosque officials and prayer leaders in Safavid Iran'),
-    ('Akbar', 'Mughal emperor who worked for peace between Hindus and Muslims'),
-    ('Jizya', 'Head tax on Hindus that Akbar abolished'),
-    ('Din-i-Ilahi', 'Akbar\'s new faith, meant to unite Hindus and Muslims'),
-    ('Sati', 'Burning of high-caste widows, which Akbar prohibited'),
-    ('Rajputs', 'Hindu rulers whose families married into the Mughal aristocracy'),
-    ('Taj Mahal', 'White marble tomb Shah Jahan built for Mumtaz Mahal'),
-    ('Nur Jahan', 'Jahangir\'s wife, who held great power at his court'),
-    ('Calico', 'Indian cotton cloth named after the port of Calicut'),
+    ('Gunpowder empires', 'Ottoman, Safavid and Mughal states built on cannon and muskets', 'idea'),
+    ('Babur', 'Founder of the Mughal dynasty, known as the Tiger', 'person'),
+    ('Battle of Panipat', 'Battle where Babur\'s cannon routed the Lodi army north of Delhi', 'battle'),
+    ('Lodi sultans', 'Rulers of North India whom Babur defeated with cannon', 'group'),
+    ('Mehmed II', 'Ottoman sultan whose siege cannon took Constantinople', 'person'),
+    ('Janissaries', 'Ottoman infantry recruited as boys, who controlled the firearms', 'group'),
+    ('Grand vizier', 'Head of the Ottoman bureaucracy, often more powerful than the sultan', 'person'),
+    ('Dhimmis', 'Christians and Jews, people of the book, protected by Muslim rulers', 'group'),
+    ('Suleymaniye', 'Great mosque of Constantinople, built by the architect Sinan', 'place'),
+    ('Suleyman', 'Ottoman sultan known as the Magnificent', 'person'),
+    ('Battle of Lepanto', 'Sea battle where Spain and Venice beat the Ottoman galley fleet', 'battle'),
+    ('Safavids', 'Shi\'a dynasty of Persia that began as a family of Sufi preachers', 'group'),
+    ('Red Heads', 'Nickname for Safavid followers, from the caps they wore', 'group'),
+    ('Isma\'il', 'Sufi commander who took Tabriz and was proclaimed shah', 'person'),
+    ('Battle of Chaldiran', 'Battle where Ottoman guns crushed the Safavid cavalry', 'battle'),
+    ('Abbas the Great', 'Safavid shah who rebuilt the army and built up trade', 'person'),
+    ('Isfahan', 'Safavid capital that Abbas I built around a great square', 'place'),
+    ('Mullahs', 'Local mosque officials and prayer leaders in Safavid Iran', 'group'),
+    ('Akbar', 'Mughal emperor who worked for peace between Hindus and Muslims', 'person'),
+    ('Jizya', 'Head tax on Hindus that Akbar abolished', 'idea'),
+    ('Din-i-Ilahi', 'Akbar\'s new faith, meant to unite Hindus and Muslims', 'idea'),
+    ('Sati', 'Burning of high-caste widows, which Akbar prohibited', 'idea'),
+    ('Rajputs', 'Hindu rulers whose families married into the Mughal aristocracy', 'group'),
+    ('Taj Mahal', 'White marble tomb Shah Jahan built for his wife', 'place'),
+    ('Nur Jahan', 'Empress who packed the Mughal court with her male relatives', 'person'),
+    ('Calico', 'Indian cotton cloth that sold well to Europe\'s working classes', 'idea'),
+    ('Battle of Khanua', 'Battle where Babur massed muskets and cannon to beat a Hindu army', 'battle'),
+    ('Siege of Vienna', 'Ottoman attack on the capital of the Austrian Habsburgs', 'battle'),
+    ('Hoogly', 'Portuguese trading post in Bengal that Mughal armies captured', 'place'),
+    ('Shah Mosque', 'Blue-tiled house of prayer on the great square of Isfahan', 'place'),
+    ('Saint Sophia', 'Cathedral that Mehmed II turned into a great mosque', 'place'),
+    ('Aurangzeb', 'Mughal emperor who brought back the head tax on unbelievers', 'person'),
+    ('Humayan', 'Son of the Mughal founder, driven out of India into exile in Persia', 'person'),
+    ('Purdah', 'Seclusion of Indian women in their homes', 'idea'),
+    ('Sikhs', 'Sect in northwest India that Mughal persecution turned anti-Muslim', 'group'),
+    ('Marattas', 'Western India peoples who rebelled against Mughal control', 'group'),
 ]
 
 TIMELINE = [
@@ -720,19 +733,57 @@ REGIONS = [
     ('Rajput princes', 'Mughal India'), ('Delhi, Agra and Lahore', 'Mughal India'),
 ]
 
+# Each cause brings its own three wrong effects: true facts from the same empire
+# and time, written like the right one, that this cause did not lead to.
 CAUSE = [
-    ('Babur\'s cannon roared and fired at Panipat', 'The Lodi elephants panicked and trampled their own soldiers'),
-    ('Mehmed II\'s siege cannon battered the walls', 'Constantinople fell to the Ottomans in 1453'),
-    ('The Janissaries controlled the firearms', 'They grew strong enough to depose sultans'),
-    ('Isma\'il threw his cavalry against Ottoman guns', 'The Safavids lost the Battle of Chaldiran in 1514'),
-    ('Tabriz was too far from Ottoman supplies', 'The Ottomans could not hold it through the winter'),
-    ('The Sherley brothers taught cannon casting', 'Abbas built a standing army of nearly 40,000'),
-    ('Abbas built roads and rest houses', 'Merchants and travelers could cross Persia safely'),
-    ('Persian silk and carpets sold well abroad', 'Abbas set up royal workshops to make them'),
-    ('Ottoman princes were kept inside the palace', 'Many grew up to be weak rulers'),
-    ('Akbar wanted cooperation with Hindus', 'He abolished the jizya and allowed new temples'),
-    ('Indian cotton was cheap and easy to wash', 'European traders bought calico, chintz and muslin'),
-    ('Shah Jahan\'s wife Mumtaz Mahal died', 'He built the Taj Mahal as her tomb'),
+    ('Babur\'s cannon roared and fired at Panipat', 'The Lodi war elephants panicked and trampled their own soldiers', [
+        'Babur beat a much larger Hindu army at the Battle of Khanua',
+        'Mughal armies captured the Portuguese trading post at Hoogly',
+        'Humayan\'s armies were shattered and he fled to Persia']),
+    ('Mehmed II\'s siege cannon battered the walls', 'The Ottomans captured Constantinople', [
+        'Ottoman armies laid siege to Vienna',
+        'Ottoman galleys captured Rhodes, Crete and Cyprus',
+        'The Ottomans conquered Syria and Egypt']),
+    ('The Janissaries controlled the firearms', 'The Janissaries grew strong enough to depose sultans', [
+        'Janissaries were taken as boys from conquered lands like the Balkans',
+        'Christian and Jewish merchants handled much of the Ottoman trade',
+        'Ottoman galleys captured Rhodes, Crete and Cyprus']),
+    ('Isma\'il threw his cavalry against Ottoman guns', 'The Safavids were crushed at the Battle of Chaldiran', [
+        'Isma\'il\'s armies captured the city of Tabriz',
+        'Afghan tribes besieged the Safavid capital at Isfahan',
+        'Abbas built a standing army of nearly 40,000']),
+    ('Tabriz was too far from Ottoman supplies', 'The Ottomans had to pull back before winter', [
+        'The Safavids were crushed at the Battle of Chaldiran',
+        'Persian replaced Turkish as the language of the court',
+        'Isma\'il retreated to his palace and turned to drink']),
+    ('The Sherley brothers taught cannon casting', 'Abbas built a standing army of nearly 40,000', [
+        'Abbas built roads and rest houses for merchants',
+        'Abbas laid out Isfahan around a great square',
+        'Abbas set up royal silk and carpet workshops']),
+    ('Abbas built roads and rest houses', 'Merchants and travelers could cross Persia safely', [
+        'Persian carpets were in demand in many lands',
+        'Abbas founded colleges and public baths',
+        'Isfahan was laid out around a great square']),
+    ('Persian silk and carpets sold well abroad', 'Abbas set up royal workshops to make more of them', [
+        'Abbas had roads and rest houses built for travelers',
+        'Abbas founded several colleges in his capital',
+        'Abbas had great tiled mosques built at Isfahan']),
+    ('Ottoman princes were kept inside the palace', 'Later sultans were weak and poorly prepared to rule', [
+        'Corruption spread among Ottoman officials',
+        'Silver from the Americas set off a long inflation',
+        'Warrior aristocrats retreated to their rural estates']),
+    ('Akbar wanted cooperation with Hindus', 'Akbar ended the jizya and allowed new temples', [
+        'Akbar encouraged widows to remarry',
+        'Akbar worked to improve the calendar',
+        'Akbar personally rescued a widow from sati']),
+    ('Indian cotton was cheap and easy to wash', 'Indian cloth sold well to Europe\'s working classes', [
+        'Aurangzeb scolded his daughter for her see-through cotton',
+        'Mughal armies captured the Portuguese post at Hoogly',
+        'Jahangir and Shah Jahan expanded the painting workshops']),
+    ('Shah Jahan\'s wife Mumtaz Mahal died', 'Shah Jahan built a white marble tomb for her', [
+        'Shah Jahan planned a black marble tomb across the river',
+        'Shah Jahan expanded the painting workshops',
+        'Shah Jahan enjoyed polo matches and elephant fights']),
 ]
 
 # ==========================================================================
@@ -782,10 +833,10 @@ CHAPTER = {
     'boss': {'name': 'The Great Bombard', 'hp': 2300, 'sprite': 'c15_bombard',
              'bullets': {'rain': 'c15_ball', 'side': 'c15_stone', 'aimed': 'c15_shot', 'fan': 'c15_stone'}},
     'storyMusic': 'story',
-    'vocab': [{'term': t, 'definition': d} for t, d in VOCAB],
+    'vocab': [{'term': t, 'definition': d, 'kind': k} for t, d, k in VOCAB],
     'timeline': [{'event': e, 'year': y} for e, y in TIMELINE],
     'regions': [{'term': t, 'region': r} for t, r in REGIONS],
-    'causeEffect': [{'cause': c, 'effect': e} for c, e in CAUSE],
+    'causeEffect': [{'cause': c, 'effect': e, 'wrong': w} for c, e, w in CAUSE],
     'cutscenes': CUTSCENES,
     'world': {
         'name': 'The Gunpowder Empires', 'start': 'panipat', 'shardsNeeded': 15, 'zoom': 1.5, 'music': 'caravan',
@@ -872,14 +923,17 @@ def check():
             note_if(st['done'])
             if len(st['text']) > 40: errs.append(f'quest step too long: {st["text"]}')
     for f in sorted(flags_used - flags_set - {'shards'}): errs.append(f'flag "{f}" is tested but never set')
-    for t, d in VOCAB:
+    for t, d, k in VOCAB:
         if len(t) > 24 or len(d) > 75: errs.append(f'vocab too long: {t} ({len(d)})')
+        if k not in ('person', 'group', 'place', 'battle', 'idea'): errs.append(f'vocab kind unknown: {t} {k}')
+        if t.split()[-1].lower()[:4] in d.lower(): errs.append(f'definition gives away its term: {t}')
     for e, y in TIMELINE:
         if len(e) > 34: errs.append(f'timeline event too long: {e}')
     for t, r in REGIONS:
         if len(t) > 26 or len(r) > 16: errs.append(f'region too long: {t}')
-    for c, e in CAUSE:
+    for c, e, w in CAUSE:
         if len(c) > 62 or len(e) > 75: errs.append(f'cause/effect too long: {c} -> {e}')
+        if len(w) != 3 or e in w or any(len(x) > 75 for x in w): errs.append(f'cause needs 3 short wrong effects: {c}')
     if len({y for _, y in TIMELINE}) < 5: errs.append('timeline needs 5 distinct years')
     for s in player_text():
         if BANNED.search(s): errs.append(f'em dash or semicolon in: {s[:60]}')

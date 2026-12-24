@@ -16,111 +16,168 @@
  "vocab": [
   {
    "term": "Vasco da Gama",
-   "definition": "Portuguese captain who reached India by sea in 1498"
+   "definition": "Portuguese captain who first reached Calicut by sea",
+   "kind": "person"
   },
   {
    "term": "Calicut",
-   "definition": "Great market port on India's Malabar Coast"
+   "definition": "Great market port on India's Malabar Coast",
+   "kind": "place"
   },
   {
    "term": "Mercantilists",
-   "definition": "Thinkers who said a kingdom's power came from its gold and silver"
+   "definition": "Thinkers who said a kingdom's power came from its gold and silver",
+   "kind": "group"
   },
   {
    "term": "Monsoon winds",
-   "definition": "Seasonal winds that shaped the old sea routes of Asia"
+   "definition": "Seasonal air currents that set the old sea routes of Asia",
+   "kind": "thing"
   },
   {
    "term": "Coasting",
-   "definition": "Sailing along the shore and steering by towns and landmarks"
+   "definition": "Sailing along the shore and steering by towns and landmarks",
+   "kind": "idea"
   },
   {
    "term": "Factories",
-   "definition": "Warehouses where spices were stored until they were shipped"
+   "definition": "Warehouses where spices were stored until they were shipped",
+   "kind": "place"
   },
   {
    "term": "Ormuz",
-   "definition": "Portuguese fort town at the south end of the Persian Gulf"
+   "definition": "Portuguese fort town at the south end of the Persian Gulf",
+   "kind": "place"
   },
   {
    "term": "Goa",
-   "definition": "Portuguese fort town on India's west coast, taken in 1510"
+   "definition": "Portuguese fort town on the western coast of India",
+   "kind": "place"
   },
   {
    "term": "Malacca",
-   "definition": "Port at the tip of the Malay peninsula, stormed in 1511"
+   "definition": "Port on the tip of the Malay peninsula, later taken by the Dutch",
+   "kind": "place"
   },
   {
    "term": "Batavia",
-   "definition": "Dutch port on the island of Java, built in 1620"
+   "definition": "Dutch port on Java, close to the sources of key spices",
+   "kind": "place"
   },
   {
    "term": "Tribute regime",
-   "definition": "Rule where conquered leaders paid set amounts of crops"
+   "definition": "Rule where conquered leaders paid set amounts of crops",
+   "kind": "idea"
   },
   {
    "term": "Luzon",
-   "definition": "Northern Philippine island conquered by Spain in the 1560s"
+   "definition": "Northern Philippine island that Spain conquered state by state",
+   "kind": "place"
   },
   {
    "term": "Mindanao",
-   "definition": "Southern Philippine island whose Muslim rulers resisted Spain"
+   "definition": "Southern Philippine island whose Muslim rulers resisted Spain",
+   "kind": "place"
   },
   {
    "term": "Francis Xavier",
-   "definition": "Jesuit who converted low-caste fishers in India from the 1540s"
+   "definition": "Jesuit who converted low-caste fishers on India's southwest coast",
+   "kind": "person"
   },
   {
    "term": "Robert di Nobili",
-   "definition": "Jesuit who tried to convert high-caste Hindus first"
+   "definition": "Jesuit who tried to convert high-caste Hindus first",
+   "kind": "person"
   },
   {
    "term": "Hongwu",
-   "definition": "Peasant leader who drove out the Mongols and founded the Ming"
+   "definition": "Peasant leader who drove out the Mongols and founded the Ming",
+   "kind": "person"
   },
   {
    "term": "Yongle",
-   "definition": "Third Ming emperor, who sent out the Zheng He voyages"
+   "definition": "Third Ming emperor, who sent out the Zheng He voyages",
+   "kind": "person"
   },
   {
    "term": "Zheng He",
-   "definition": "Admiral who led seven great Ming voyages from 1405 to 1433"
+   "definition": "Admiral who led seven great Ming expeditions as far as Africa",
+   "kind": "person"
   },
   {
    "term": "Scholar-gentry",
-   "definition": "Confucian elite who ran China and owned much of its land"
+   "definition": "Confucian elite who ran China and owned much of its land",
+   "kind": "group"
   },
   {
    "term": "Macao and Canton",
-   "definition": "The only two ports where Europeans could trade in Ming China"
+   "definition": "The only two ports where Europeans could trade in Ming China",
+   "kind": "place"
   },
   {
    "term": "Matteo Ricci",
-   "definition": "Jesuit at the Ming court who fixed clocks and calendars"
+   "definition": "Jesuit at the Ming court who fixed clocks and calendars",
+   "kind": "person"
   },
   {
    "term": "Oda Nobunaga",
-   "definition": "First of the unifiers of Japan, who made wide use of guns"
+   "definition": "First of the unifiers of Japan, who made wide use of guns",
+   "kind": "person"
   },
   {
    "term": "Toyotomi Hideyoshi",
-   "definition": "Peasant's son who became master of Japan and invaded Korea"
+   "definition": "Peasant's son who became master of Japan and invaded Korea",
+   "kind": "person"
   },
   {
    "term": "Tokugawa Ieyasu",
-   "definition": "Became shogun in 1603 and ruled Japan from Edo"
+   "definition": "Vassal of Hideyoshi who became shogun and ruled Japan from Edo",
+   "kind": "person"
   },
   {
    "term": "Edo",
-   "definition": "Tokugawa capital city, later called Tokyo"
+   "definition": "Tokugawa capital city, later called Tokyo",
+   "kind": "place"
   },
   {
    "term": "Deshima",
-   "definition": "Island in Nagasaki Bay where the Dutch traders were kept"
+   "definition": "Island in Nagasaki Bay where the Dutch traders were kept",
+   "kind": "place"
   },
   {
    "term": "National Learning",
-   "definition": "Ideas that praised Japan's own past over Chinese imports"
+   "definition": "Ideas that praised Japan's own past over Chinese imports",
+   "kind": "idea"
+  },
+  {
+   "term": "Daimyo",
+   "definition": "Regional lords of Japan whom the three unifiers brought under control",
+   "kind": "group"
+  },
+  {
+   "term": "Eunuchs",
+   "definition": "Palace servants who came to dominate life in the Forbidden City",
+   "kind": "group"
+  },
+  {
+   "term": "Neo-Confucianism",
+   "definition": "Strict teachings that raised the status of Ming officials",
+   "kind": "idea"
+  },
+  {
+   "term": "Junks",
+   "definition": "Big Chinese ships whose war fleets could face Portuguese guns",
+   "kind": "thing"
+  },
+  {
+   "term": "Cinnamon",
+   "definition": "Tree bark spice that drew Europeans inland on Ceylon",
+   "kind": "thing"
+  },
+  {
+   "term": "Coffee",
+   "definition": "Crop the Dutch grew in the highlands of western Java",
+   "kind": "thing"
   }
  ],
  "timeline": [
@@ -242,63 +299,138 @@
  "causeEffect": [
   {
    "cause": "Calicut's merchants sneered at Portuguese goods",
-   "effect": "Da Gama had to pay with the silver he brought for emergencies"
+   "effect": "Da Gama had to pay with his emergency silver",
+   "wrong": [
+    "Da Gama first believed the local Hindus were Christians",
+    "Franciscans converted low-caste fishers in India",
+    "Chinese merchants sailed with compasses and big ships"
+   ]
   },
   {
    "cause": "Mercantilists said a kingdom must keep its gold",
-   "effect": "The Portuguese decided to take by force what they could not buy"
+   "effect": "The Portuguese chose to take by force what they could not buy",
+   "wrong": [
+    "The Portuguese set out to convert Asian peoples to Catholicism",
+    "The Spanish sent forces to conquer the Philippine Islands",
+    "Asian merchants were quite willing to take Portuguese silver"
+   ]
   },
   {
    "cause": "Portuguese ships had better guns and sails",
-   "effect": "Sea warfare broke into a peaceful trading system"
+   "effect": "Sea warfare broke into a peaceful trading system",
+   "wrong": [
+    "Asian armies on land still far outnumbered Europeans",
+    "Missionaries found Islam already widespread in Asia",
+    "Arab traders had no sense of common cause"
+   ]
   },
   {
    "cause": "Patrols and raids could not control the spice trade",
-   "effect": "From 1507 the Portuguese took ports and built forts"
+   "effect": "The Portuguese captured ports and built forts",
+   "wrong": [
+    "The Dutch built a new port at Batavia on Java",
+    "The Spanish conquered Luzon one state at a time",
+    "The Dutch grew coffee in the highlands of Java"
+   ]
   },
   {
    "cause": "Corruption and overloaded ships weakened Portugal",
-   "effect": "Dutch and English fleets broke the Portuguese trading empire"
+   "effect": "Dutch and English fleets broke Portugal's empire",
+   "wrong": [
+    "The English lost the fight for the Spice Islands",
+    "Spain failed again and again to conquer Mindanao",
+    "Japan confined the Dutch traders to Deshima"
+   ]
   },
   {
    "cause": "The Dutch uprooted spice plants they did not control",
-   "effect": "They held a monopoly on cloves, nutmeg and mace"
+   "effect": "The Dutch won control of cloves, nutmeg and mace",
+   "wrong": [
+    "The Dutch conquered the coffee lands of western Java",
+    "The English focused on India's cotton cloth trade",
+    "The Dutch conquered coastal Ceylon for its cinnamon"
+   ]
   },
   {
    "cause": "Spice demand fell and pepper grew in many places",
-   "effect": "The Dutch turned to fees for carrying goods inside Asia"
+   "effect": "The Dutch earned fees carrying goods inside Asia",
+   "wrong": [
+    "The Dutch uprooted clove trees on other islands",
+    "The Dutch captured the Portuguese fort at Malacca",
+    "The Dutch built Batavia near the spice islands"
+   ]
   },
   {
    "cause": "High-caste converts would not worship with low castes",
-   "effect": "Di Nobili's rivals won, and the pope stopped him preaching"
+   "effect": "Di Nobili's rivals won, and the pope stopped him preaching",
+   "wrong": [
+    "Francis Xavier converted thousands of low-caste fishers",
+    "Di Nobili learned Sanskrit and ate a vegetarian diet",
+    "Friars served as officials in Philippine villages"
+   ]
   },
   {
    "cause": "Maize, sweet potatoes and peanuts grew on poor soil",
-   "effect": "China's population rose to as many as 150 million by 1600"
+   "effect": "China's population rose to as many as 150 million",
+   "wrong": [
+    "Rich merchants bought land instead of growing trade",
+    "Scholar-gentry families bought up peasant lands",
+    "Ming writers fully developed the Chinese novel"
+   ]
   },
   {
    "cause": "Everyone wanted China's silk, tea and porcelain",
-   "effect": "China got more American silver than any other society"
+   "effect": "China got more American silver than any other society",
+   "wrong": [
+    "Europeans could trade only at Macao and Canton",
+    "The Ming stopped sending out great overseas fleets",
+    "Ming rulers joined old walls into the Great Wall"
+   ]
   },
   {
    "cause": "The pope banned ancestral rites for Chinese converts",
-   "effect": "The emperor said he and his people would not become Christian"
+   "effect": "The emperor said he and his people would not become Christian",
+   "wrong": [
+    "The Jesuits kept their influence with the new Qing emperors",
+    "Ricci and Schall fixed clocks and calendars at the Ming court",
+    "Jesuits wore Chinese dress and learned the elite's manners"
+   ]
   },
   {
    "cause": "Eunuchs cut weak Ming emperors off from the world",
-   "effect": "Corruption spread and the Ming empire decayed"
+   "effect": "Corruption spread and the Ming empire decayed",
+   "wrong": [
+    "Ming exams became longer and more complex",
+    "Ming novels like Monkey became classics",
+    "Jesuit scholars gained a place at the Ming court"
+   ]
   },
   {
-   "cause": "Portuguese guns reached Japan in the 1540s",
-   "effect": "Japan made its own, and guns helped the unifiers win"
+   "cause": "Portuguese guns reached Japan",
+   "effect": "Japan made its own guns, which helped the unifiers win",
+   "wrong": [
+    "Nobunaga protected the Christian missionaries",
+    "Hideyoshi invaded Korea with huge armies",
+    "Japanese artists copied Western paintings of Mary"
+   ]
   },
   {
    "cause": "Japanese converts refused their overlords' orders",
-   "effect": "Hideyoshi ordered the Christian missionaries to leave Japan"
+   "effect": "Hideyoshi ordered the missionaries to leave Japan",
+   "wrong": [
+    "Nobunaga took the missionaries under his protection",
+    "Hideyoshi invaded Korea with nearly 150,000 soldiers",
+    "Ieyasu built a strong domain on the Kanto plain"
+   ]
   },
   {
    "cause": "Daimyo had to live half of each year at Edo",
-   "effect": "The shogun could watch them, and the cost drained their wealth"
+   "effect": "The shoguns could watch the daimyo and drain their wealth",
+   "wrong": [
+    "Dutch traders were confined to the island of Deshima",
+    "Japanese ships were banned from sailing overseas",
+    "Western books were banned to keep out Christian ideas"
+   ]
   }
  ],
  "cutscenes": {

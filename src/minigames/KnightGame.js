@@ -1,9 +1,9 @@
 // Knight - vocab. A term charges across the top of the box toward the knight;
-// slash the matching definition (click it or press 1-3) before it arrives.
+// slash the matching definition (click it or press 1-4) before it arrives.
 
 import { Minigame } from './Minigame.js';
 import { txt, burst } from '../core/ui.js';
-import { shuffle, lerp } from '../core/util.js';
+import { lerp } from '../core/util.js';
 
 export class KnightGame extends Minigame {
   nextRound() {
@@ -12,9 +12,9 @@ export class KnightGame extends Minigame {
     const b = this.box;
     const e = this.ctx.deck.next();
     this.entry = e;
-    const wrong = this.ctx.deck.distractors(e.id, 2, it => it.definition).map(d => d.it.definition);
-    this.opts = shuffle([e.it.definition, ...wrong]);
-    this.answer = this.opts.indexOf(e.it.definition);
+    const c = this.ctx.deck.choices(e.id, it => it.definition);
+    this.opts = c.options;
+    this.answer = c.answer;
 
     this.hero = this.scene.add.image(b.x + 14, b.y + 14, 'knight');
     this.term = txt(this.scene, 0, b.y + 14, e.it.term, { oy: 0.5, color: '#ffd75e' });
@@ -23,9 +23,9 @@ export class KnightGame extends Minigame {
     this.term.x = this.x0;
     this.root.add([this.hero, this.term]);
 
-    this.T = 10000 * this.ctx.timeScale();
+    this.T = 18000 * this.ctx.timeScale();   // room to read all four answers
     this.t = 0;
-    this.rows = this.makeRows(this.opts, b.y + 28, 44, i => this.pick(i));
+    this.rows = this.makeRows(this.opts, b.y + 28, Math.floor((b.h - 30) / this.opts.length), i => this.pick(i));
   }
 
   tick(dt) {

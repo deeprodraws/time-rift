@@ -23,6 +23,7 @@ import { music } from '../../core/music.js';
 import { sfx } from '../../core/sfx.js';
 import { loadSave, storeSave, saveId } from '../../core/save.js';
 import { QuestionDeck } from '../../data/QuestionDeck.js';
+import { makeChoices } from '../../data/choices.js';
 import { clamp, shuffle, rand, pick } from '../../core/util.js';
 import { currentStep } from '../../core/guide.js';
 
@@ -188,7 +189,7 @@ export default class SailScene extends Phaser.Scene {
     this.input.keyboard.on('keydown-ENTER', () => this.interact());
     this.input.keyboard.on('keydown-Q', () => this.askQuit());
     this.input.keyboard.on('keydown-ESC', () => this.askQuit());
-    this.input.keyboard.on('keydown', ev => { if (ev.key >= '1' && ev.key <= '3') this.answer(Number(ev.key) - 1); });
+    this.input.keyboard.on('keydown', ev => { if (ev.key >= '1' && ev.key <= '4') this.answer(Number(ev.key) - 1); });
     this.time.addEvent({ delay: 3000, loop: true, callback: () => this.save() });
     this.events.once('shutdown', () => { if (!this.leaving) this.save(); });
 
@@ -429,9 +430,8 @@ export default class SailScene extends Phaser.Scene {
     const title = 'A rift wisp rises from the waves!';
     if (kind === 'cause') {
       const it = pick(ch.causeEffect);
-      const wrong = shuffle(ch.causeEffect.filter(o => o !== it)).slice(0, 2).map(o => o.effect);
-      const options = shuffle([it.effect, ...wrong]);
-      return { title, prompt: 'What did this lead to?  ' + it.cause, options, answer: options.indexOf(it.effect) };
+      const { options, answer } = makeChoices(it, ch.causeEffect, o => o.effect);
+      return { title, prompt: 'What did this lead to?  ' + it.cause, options, answer };
     }
     if (kind === 'region') {
       const it = pick(ch.regions);
@@ -449,9 +449,8 @@ export default class SailScene extends Phaser.Scene {
       return { title, prompt: 'Which of these happened FIRST?', options: three.map(o => o.event), answer: three.indexOf(first), reveal: three.map(o => `${o.event} (${o.year})`) };
     }
     const e = this.deck.next();
-    const wrong = this.deck.distractors(e.id, 2, it => it.definition).map(d => d.it.definition);
-    const options = shuffle([e.it.definition, ...wrong]);
-    return { title, prompt: 'What is: ' + e.it.term + '?', options, answer: options.indexOf(e.it.definition), done: ok => this.deck.mark(e.id, ok) };
+    const { options, answer } = this.deck.choices(e.id, it => it.definition);
+    return { title, prompt: 'What is: ' + e.it.term + '?', options, answer, done: ok => this.deck.mark(e.id, ok) };
   }
 
   ask(q, onDone) {
@@ -462,12 +461,14 @@ export default class SailScene extends Phaser.Scene {
     root.add(txt(this, x + 10, y + 4, q.title, { color: '#b06bff' }));
     root.add(txt(this, x + 10, y + 19, q.prompt, { color: '#ffd75e', wrap: w - 20, spacing: -2 }));
     const labels = [];
+    // Three or four answers share the same room under the question.
+    const step = Math.floor(138 / q.options.length), rh = step - 4;
     const rows = q.options.map((str, i) => {
-      const ry = y + 62 + i * 46;
-      const bg = this.add.rectangle(x + 8, ry, w - 16, 42, 0x14102a).setOrigin(0).setStrokeStyle(1, 0x8a84b8);
-      const num = txt(this, x + 14, ry + 21, String(i + 1), { oy: 0.5, color: '#ffd75e' });
-      const label = txt(this, x + 28, ry + 21, str, { oy: 0.5, wrap: w - 44, spacing: -2 });
-      for (let fs = 14; label.height > 40 && fs >= 10; fs -= 2) label.setFontSize(fs);
+      const ry = y + 62 + i * step;
+      const bg = this.add.rectangle(x + 8, ry, w - 16, rh, 0x14102a).setOrigin(0).setStrokeStyle(1, 0x8a84b8);
+      const num = txt(this, x + 14, ry + rh / 2, String(i + 1), { oy: 0.5, color: '#ffd75e' });
+      const label = txt(this, x + 28, ry + rh / 2, str, { oy: 0.5, wrap: w - 44, spacing: -2 });
+      for (let fs = 14; label.height > rh - 2 && fs >= 10; fs -= 2) label.setFontSize(fs);
       bg.setInteractive({ useHandCursor: true }).on('pointerdown', () => this.answer(i));
       root.add([bg, num, label]);
       labels.push(label);
@@ -485,7 +486,7 @@ export default class SailScene extends Phaser.Scene {
     if (z.q.done) z.q.done(ok);
     z.rows[z.q.answer].setFillStyle(0x1f6b3a);
     if (!ok) z.rows[i].setFillStyle(0x7a1f2a);
-    if (z.q.reveal) z.q.reveal.forEach((str, k) => { const l = z.labels[k].setText(str); for (let fs = 14; l.height > 40 && fs >= 10; fs -= 2) l.setFontSize(fs); });
+    if (z.q.reveal) z.q.reveal.forEach((str, k) => { const l = z.labels[k].setText(str); for (let fs = 14; l.height > z.rows[k].height - 2 && fs >= 10; fs -= 2) l.setFontSize(fs); });
     sfx.play(ok ? 'ok' : 'bad');
     this.time.delayedCall(ok ? (z.q.reveal ? 1500 : 800) : 2400, () => {
       z.root.destroy(true);

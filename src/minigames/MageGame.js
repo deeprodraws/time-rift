@@ -57,7 +57,7 @@ export class MageGame extends Minigame {
       return { name, bg, ax: rx, ay: y + h / 2 };
     });
 
-    this.T = 13000 * this.ctx.timeScale();
+    this.T = 18000 * this.ctx.timeScale();
     this.t = 0;
     this.cur = 0;
     this.highlight();

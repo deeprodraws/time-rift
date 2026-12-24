@@ -40,6 +40,9 @@ const PHASE_TINT = [0xffffff, 0xffd0b0, 0xff9a8a];
 const PANEL = { w: 82, h: 78, slots: [[4, 104], [4, 188], [394, 104], [394, 188]] };
 const SHOT = { knight: 0xff8a8a, archer: 0x8fe88f, mage: 0x9cc4ff, healer: 0xffe27a };
 
+// The boss question covers the whole bottom row while it is open, so four long answers stay readable.
+const RIFT = { x: 4, y: BOX.y, w: W - 8, h: BOX.h };
+
 export default class BattleScene extends Phaser.Scene {
   constructor() { super('Battle'); }
 
@@ -257,27 +260,27 @@ export default class BattleScene extends Phaser.Scene {
     sfx.play('alert');
     this.stage.flash(0xc9b8ff, 0.3, 200);
     const objs = [];
-    const x0 = BOX.x + 6, w = BOX.w - 12;
-    objs.push(this.add.rectangle(BOX.x + 1, BOX.y + 1, BOX.w - 2, BOX.h - 2, 0x1a0f30, 1).setOrigin(0).setDepth(40));
-    objs.push(txt(this, BOX.x + BOX.w / 2, BOX.y + 4, 'HISTORY STRIKE!', { title: true, ox: 0.5, color: '#ffd75e' }).setDepth(41));
-    const q = txt(this, x0, BOX.y + 16, prompt, { wrap: w, color: '#ffffff' }).setDepth(41);
+    const x0 = RIFT.x + 6, w = RIFT.w - 12;
+    objs.push(this.add.rectangle(RIFT.x + 1, RIFT.y + 1, RIFT.w - 2, RIFT.h - 2, 0x1a0f30, 1).setOrigin(0).setDepth(40));
+    objs.push(txt(this, RIFT.x + RIFT.w / 2, RIFT.y + 4, 'HISTORY STRIKE!', { title: true, ox: 0.5, color: '#ffd75e' }).setDepth(41));
+    const q = txt(this, x0, RIFT.y + 16, prompt, { wrap: w, color: '#ffffff' }).setDepth(41);
     let size = 16;
     while (q.height > 54 && size > 11) q.setFontSize(--size);
     objs.push(q);
-    const timer = this.add.rectangle(BOX.x + 1, BOX.y + BOX.h - 4, BOX.w - 2, 3, 0xffd75e).setOrigin(0).setDepth(41);
+    const timer = this.add.rectangle(RIFT.x + 1, RIFT.y + RIFT.h - 4, RIFT.w - 2, 3, 0xffd75e).setOrigin(0).setDepth(41);
     objs.push(timer);
     this.tweens.add({ targets: timer, scaleX: 0, duration: ms || 12000 });
     const btns = [];
-    let y = Math.max(BOX.y + 34, q.y + q.height + 4);
-    const room = (BOX.y + BOX.h - 7 - y) / 3;
+    let y = Math.max(RIFT.y + 34, q.y + q.height + 4);
+    const room = (RIFT.y + RIFT.h - 7 - y) / options.length;
     options.forEach((opt, i) => {
-      const t = txt(this, x0 + 18, y + 1, opt, { wrap: w - 22, color: '#e8e0ff' }).setDepth(42);
+      const hgt = Math.max(14, room - 2);   // rows share the room evenly, text centred in each
+      const t = txt(this, x0 + 18, y + hgt / 2, opt, { wrap: w - 22, color: '#e8e0ff', oy: 0.5 }).setDepth(42);
       let s = 16;
-      while (t.height > room - 2 && s > 10) t.setFontSize(--s);
-      const hgt = Math.max(14, Math.min(room - 1, t.height + 2));
+      while (t.height > hgt - 2 && s > 10) t.setFontSize(--s);
       const r = this.add.rectangle(x0, y, w, hgt, 0x2a1d4a).setOrigin(0).setStrokeStyle(1, 0x7b3fe4).setDepth(41)
         .setInteractive({ useHandCursor: true }).on('pointerdown', () => this.pickRift(i));
-      const k = txt(this, x0 + 3, y + 1, String(i + 1), { color: '#ffd75e' }).setDepth(42);
+      const k = txt(this, x0 + 3, y + hgt / 2, String(i + 1), { color: '#ffd75e', oy: 0.5 }).setDepth(42);
       objs.push(r, t, k);
       btns.push(r);
       y += hgt + 2;
@@ -297,12 +300,12 @@ export default class BattleScene extends Phaser.Scene {
     const r = this.rift;
     if (!r) return;
     if (answer != null && r.btns[answer]) r.btns[answer].setStrokeStyle(2, 0x4fd66b).setFillStyle(0x1f4a2a);
-    const t = txt(this, BOX.x + BOX.w / 2, BOX.y + 4, correct ? 'RIGHT! HISTORY HITS HARD' : 'NOT QUITE', { title: true, ox: 0.5, color: correct ? '#7dff9a' : '#ff8a8a' }).setDepth(43);
+    const t = txt(this, RIFT.x + RIFT.w / 2, RIFT.y + 4, correct ? 'RIGHT! HISTORY HITS HARD' : 'NOT QUITE', { title: true, ox: 0.5, color: correct ? '#7dff9a' : '#ff8a8a' }).setDepth(43);
     r.objs[1].setVisible(false);
     r.objs.push(t);
     sfx.play(correct ? 'super' : 'bad');
     r.done = true;
-    this.time.delayedCall(correct ? 900 : 1700, () => { if (this.rift === r) this.closeRift(true); });
+    this.time.delayedCall(correct ? 900 : 3000, () => { if (this.rift === r) this.closeRift(true); });
   }
 
   closeRift(resume) {
@@ -691,7 +694,7 @@ export default class BattleScene extends Phaser.Scene {
       const f = pl.hp / pl.maxHp;
       p.hp.set(f).setColor(f > 0.5 ? 0x4fd66b : f > 0.25 ? 0xffd75e : 0xff6b6b);
       p.stats.setText(`HP ${pl.hp}  ${pl.correct}/${pl.total}`);
-      p.streak.setText(pl.streak >= 2 ? 'streak x' + pl.streak : '');
+      p.streak.setText(pl.streak >= 2 ? `x${pl.streak} +${Math.round(Math.min(pl.streak, B.streakCap) * B.streakBonus * 100)}%` : '');
     });
     const m = st.mech;
     const line = this.mechLine(m);

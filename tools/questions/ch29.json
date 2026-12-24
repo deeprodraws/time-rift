@@ -1,0 +1,259 @@
+{
+ "file": "ch29-east-asia-pacific-rim.json",
+ "vocab": {
+  "Douglas MacArthur": {
+   "kind": "person",
+   "definition": "American general who led the occupation of Japan"
+  },
+  "Occupation of Japan": {
+   "kind": "event",
+   "definition": "Postwar American rule that disbanded the army and gave women the vote"
+  },
+  "Zaibatsu": {
+   "kind": "group",
+   "definition": "Huge Japanese business groups the occupation tried to break up"
+  },
+  "Liberal Democratic Party": {
+   "kind": "group",
+   "definition": "Group formed from two moderate parties that ran Japan for decades"
+  },
+  "Japan Incorporated": {
+   "kind": "idea",
+   "definition": "Western label for close teamwork of the state and big business"
+  },
+  "Korean War": {
+   "kind": "event",
+   "definition": "War that ended in an armistice near the old north-south border"
+  },
+  "Police action": {
+   "kind": "idea",
+   "definition": "Label the United Nations gave its largely American fight in Korea"
+  },
+  "Kim Il-sung": {
+   "kind": "person",
+   "definition": "Communist ruler of North Korea whose son took over after him"
+  },
+  "Syngman Rhee": {
+   "kind": "person",
+   "definition": "Authoritarian South Korean president forced out by student protests"
+  },
+  "Park Chung-hee": {
+   "kind": "person",
+   "definition": "General who seized South Korea and was killed by his intelligence chief"
+  },
+  "Hyundai": {
+   "kind": "group",
+   "definition": "Korean industrial giant that built ships, cars and homes"
+  },
+  "Chung Ju-yung": {
+   "kind": "person",
+   "definition": "Founder of Hyundai, who walked to Seoul at 16 to work as a day laborer"
+  },
+  "Guomindang": {
+   "kind": "group",
+   "definition": "Nationalist party of Chiang Kai-shek that fell back to Taiwan"
+  },
+  "Quemoy and Matsu": {
+   "kind": "place",
+   "definition": "Small Nationalist-held islands the communists bombarded"
+  },
+  "Lee Kuan Yew": {
+   "kind": "person",
+   "definition": "Prime minister who ran Singapore with tight controls for three decades"
+  },
+  "Pacific Rim": {
+   "kind": "place",
+   "definition": "Zone of stable, growing noncommunist states along Asia's ocean coast"
+  },
+  "Little Tigers": {
+   "kind": "place",
+   "definition": "Southeast Asian lands like Indonesia and Thailand that boomed later"
+  },
+  "People's Republic": {
+   "kind": "place",
+   "definition": "Communist state Mao proclaimed in Beijing after the civil war"
+  },
+  "Lin Biao": {
+   "kind": "person",
+   "definition": "Mao's commander, trained at Chiang's Whampoa Academy"
+  },
+  "Great Leap Forward": {
+   "kind": "idea",
+   "definition": "Mao's push to industrialize through rural communes"
+  },
+  "Backyard furnaces": {
+   "kind": "idea",
+   "definition": "Village effort to make steel by hand labor instead of machines"
+  },
+  "Communes": {
+   "kind": "idea",
+   "definition": "Huge rural units where peasants worked in labor brigades"
+  },
+  "Cultural Revolution": {
+   "kind": "event",
+   "definition": "Mao's last campaign, using mobs to crush his pragmatist rivals"
+  },
+  "Red Guards": {
+   "kind": "group",
+   "definition": "Student brigades that publicly ridiculed and abused Mao's rivals"
+  },
+  "Capitalist-roaders": {
+   "kind": "group",
+   "definition": "Mao's label for party rivals said to betray the revolution"
+  },
+  "Gang of Four": {
+   "kind": "group",
+   "definition": "Radical clique led by Mao's wife, arrested after his death"
+  },
+  "Zhou Enlai": {
+   "kind": "person",
+   "definition": "Cosmopolitan, moderate premier who backed China's pragmatists"
+  },
+  "Deng Xiaoping": {
+   "kind": "person",
+   "definition": "Pragmatist jailed by the Red Guards who later opened China to markets"
+  },
+  "Viet Minh": {
+   "kind": "group",
+   "definition": "Communist-led Vietnamese movement that fought the French"
+  },
+  "Ho Chi Minh": {
+   "kind": "person",
+   "definition": "Communist leader who proclaimed Vietnam independent in Hanoi"
+  },
+  "Vo Nguyen Giap": {
+   "kind": "person",
+   "definition": "Viet Minh general who used Mao-style guerrilla tactics"
+  },
+  "Dien Bien Phu": {
+   "kind": "place",
+   "definition": "Giant French fortress near Laos that the Viet Minh captured"
+  },
+  "Geneva Conference": {
+   "kind": "event",
+   "definition": "Meeting after the French defeat that split Vietnam at the 17th parallel"
+  },
+  "Ngo Dinh Diem": {
+   "kind": "person",
+   "definition": "Catholic, U.S.-backed South Vietnam president who held rigged votes"
+  },
+  "Gia Long": {
+   "kind": "person",
+   "definition": "Nguyen emperor who united Vietnam and ruled from Hue"
+  }
+ },
+ "add": [],
+ "causes": [
+  {
+   "cause": "The occupation broke up big estates",
+   "effect": "Small farmers came to own their land",
+   "wrong": [
+    "Shintoism lost its place as state religion",
+    "Japanese women won the right to vote",
+    "Japan's big business groups regrouped"
+   ]
+  },
+  {
+   "cause": "North Korea invaded the South in 1950",
+   "effect": "UN forces under MacArthur joined the war",
+   "wrong": [
+    "The U.S. set up a Republic of Korea in the south",
+    "Kim Il-sung's son took power after him",
+    "South Korea later hosted the Olympic games"
+   ],
+   "newCause": "North Korea invaded South Korea"
+  },
+  {
+   "cause": "UN forces pushed toward the Chinese border",
+   "effect": "Chinese volunteers drove them back",
+   "wrong": [
+    "South Korea and the U.S. signed a defense treaty",
+    "The Soviets occupied northern Korea",
+    "Army officers took over South Korea's rule"
+   ]
+  },
+  {
+   "cause": "Students protested in 1960",
+   "effect": "Syngman Rhee was forced from power",
+   "wrong": [
+    "Park Chung-hee was killed by his own spy chief",
+    "Hyundai came to run the southeastern coast",
+    "Korean steel output passed Japan's"
+   ],
+   "newCause": "South Korean students staged mass protests"
+  },
+  {
+   "cause": "The communists had no navy",
+   "effect": "The Guomindang held on in Taiwan",
+   "wrong": [
+    "The U.S. cut diplomatic ties with Taiwan",
+    "Japan became Taiwan's top trading partner",
+    "Chiang Kai-shek's son took over in Taiwan"
+   ]
+  },
+  {
+   "cause": "China fired only on alternate days",
+   "effect": "U.S. ships supplied the islands on the off days",
+   "wrong": [
+    "U.S. aid to Taiwan ended as it prospered",
+    "Native Taiwanese grew restless under mainland rule",
+    "Taiwan's land reform helped small farmers"
+   ]
+  },
+  {
+   "cause": "Villages cut trees to fuel backyard furnaces",
+   "effect": "Erosion fouled rivers and shrank farmland",
+   "wrong": [
+    "Peasants resisted being collectivized",
+    "Women won the right to choose their spouses",
+    "Workers seized factories in Shanghai"
+   ]
+  },
+  {
+   "cause": "A campaign wiped out the sparrows",
+   "effect": "Insect pests ravaged the crops",
+   "wrong": [
+    "Villages tried to make steel by hand",
+    "Mao rejected UN family planning advice",
+    "Commune leaders regimented peasant lives"
+   ]
+  },
+  {
+   "cause": "The Great Leap failed and drought struck",
+   "effect": "Famine forced China to import grain",
+   "wrong": [
+    "Zhou Enlai was driven into seclusion",
+    "China and the U.S. moved toward friendship",
+    "The Gang of Four was arrested"
+   ]
+  },
+  {
+   "cause": "Mao wanted to crush rivals like Liu Shaoqi",
+   "effect": "He launched the Cultural Revolution",
+   "wrong": [
+    "He launched the Great Leap Forward",
+    "He proclaimed the People's Republic",
+    "He rejected Western family planning ideas"
+   ]
+  },
+  {
+   "cause": "The Viet Minh gave land and famine aid",
+   "effect": "Villagers backed the fight against France",
+   "wrong": [
+    "The French reoccupied Saigon with British help",
+    "Diem held rigged elections in the south",
+    "Minh Mang persecuted Vietnam's Catholics"
+   ]
+  },
+  {
+   "cause": "The Viet Minh took Dien Bien Phu",
+   "effect": "France left and Geneva split Vietnam in two",
+   "wrong": [
+    "Ho Chi Minh proclaimed Vietnam's independence",
+    "The VNQDD was crushed by French repression",
+    "Gia Long made Hue the imperial capital"
+   ]
+  }
+ ],
+ "addCauses": []
+}

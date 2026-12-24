@@ -1,0 +1,249 @@
+{
+ "file": "ch27-latin-america.json",
+ "vocab": {
+  "PRI": {
+   "kind": "group",
+   "definition": "Mexico's long-ruling party that took in labor, peasant and army sectors"
+  },
+  "Zapatistas": {
+   "kind": "group",
+   "definition": "Guerrilla rebels in Chiapas named for a peasant revolutionary hero"
+  },
+  "Vicente Fox": {
+   "kind": "person",
+   "definition": "Conservative PAN leader who ended the PRI's hold on the presidency"
+  },
+  "NAFTA": {
+   "kind": "event",
+   "definition": "Trade agreement that tied Mexico closer to the United States"
+  },
+  "Juan José Arévalo": {
+   "kind": "person",
+   "definition": "Guatemalan reformer president who pursued spiritual socialism"
+  },
+  "Jacobo Arbenz": {
+   "kind": "person",
+   "definition": "Guatemalan president whose land reform threatened United Fruit"
+  },
+  "United Fruit Company": {
+   "kind": "group",
+   "definition": "U.S. firm that was the biggest foreign business in Guatemala"
+  },
+  "Banana republics": {
+   "kind": "idea",
+   "definition": "Corrupt Central American regimes that served U.S. interests"
+  },
+  "Fulgencio Batista": {
+   "kind": "person",
+   "definition": "Cuban strongman whose reforms gave way to corrupt dictatorship"
+  },
+  "Fidel Castro": {
+   "kind": "person",
+   "definition": "Lawyer who led the revolution that made Cuba socialist"
+  },
+  "Che Guevara": {
+   "kind": "person",
+   "definition": "Argentine revolutionary who fought with Castro and died in Bolivia"
+  },
+  "Barbudos": {
+   "kind": "group",
+   "definition": "Bearded guerrillas who fought Batista's army in Cuba"
+  },
+  "Salvador Allende": {
+   "kind": "person",
+   "definition": "Socialist president of Chile who died as the military seized power"
+  },
+  "Augusto Pinochet": {
+   "kind": "person",
+   "definition": "Chilean general who ruled through almost two decades of repression"
+  },
+  "Popular Unity": {
+   "kind": "group",
+   "definition": "Allende's movement, whose motto rallied the left across Latin America"
+  },
+  "Dirty war": {
+   "kind": "event",
+   "definition": "Military campaign of torture, arrests and disappearances"
+  },
+  "Liberation theology": {
+   "kind": "idea",
+   "definition": "Catholic thought joining faith with socialist ideas to help the poor"
+  },
+  "Oscar Romero": {
+   "kind": "person",
+   "definition": "Salvadoran archbishop killed for speaking out for social reform"
+  },
+  "Good Neighbor Policy": {
+   "kind": "idea",
+   "definition": "U.S. promise to deal more fairly and stop direct interventions"
+  },
+  "Alliance for Progress": {
+   "kind": "idea",
+   "definition": "U.S. development aid plan meant to head off revolution"
+  },
+  "Juan Perón": {
+   "kind": "person",
+   "definition": "Argentine populist leader backed by urban workers"
+  },
+  "Getúlio Vargas": {
+   "kind": "person",
+   "definition": "Brazilian leader whose state took over the petroleum industry"
+  },
+  "Favelas": {
+   "kind": "place",
+   "definition": "Brazilian shantytowns that grew as people moved to the cities"
+  },
+  "Lula": {
+   "kind": "person",
+   "definition": "Working-class Workers Party leader elected president of Brazil"
+  },
+  "Magical realism": {
+   "kind": "idea",
+   "definition": "Fiction mixing politics, history and the fantastic"
+  },
+  "Lithography": {
+   "kind": "idea",
+   "definition": "Cheap color printing process used for revolutionary posters"
+  },
+  "Dilma Rousseff": {
+   "kind": "person",
+   "definition": "Brazil's first female president, who fell in a corruption scandal"
+  },
+  "Pablo Neruda": {
+   "kind": "person",
+   "definition": "Chilean poet who wrote the poem The United Fruit Co."
+  }
+ },
+ "add": [
+  {
+   "term": "Falklands War",
+   "definition": "War over the Islas Malvinas that Argentina's generals lost to Britain",
+   "kind": "event"
+  },
+  {
+   "term": "Bolivian Revolution",
+   "definition": "Uprising of miners, peasants and city groups that nationalized mines",
+   "kind": "event"
+  },
+  {
+   "term": "Chiapas",
+   "definition": "Poor, heavily Indian southern Mexican state where rebels rose up",
+   "kind": "place"
+  },
+  {
+   "term": "Havana",
+   "definition": "Cuban capital the rebels entered amid wild scenes of joy",
+   "kind": "place"
+  },
+  {
+   "term": "Panama Canal",
+   "definition": "Waterway a Carter treaty promised to hand over to its host nation",
+   "kind": "place"
+  }
+ ],
+ "causes": [
+  {
+   "cause": "Guatemala lived on coffee and banana exports",
+   "effect": "Its economy rose and fell with world prices",
+   "wrong": [
+    "Guerrillas rose and met brutal army repression",
+    "Civilian rule came back after years of army rule",
+    "Menchu's father was tortured and imprisoned"
+   ]
+  },
+  {
+   "cause": "Arbenz moved to take unused estate land",
+   "effect": "United Fruit and the U.S. turned against him",
+   "wrong": [
+    "Labor groups helped elect Arévalo as president",
+    "Arbenz planned to run the transport network",
+    "Guatemala's economy swung with coffee prices"
+   ]
+  },
+  {
+   "cause": "A CIA-helped force invaded Guatemala in 1954",
+   "effect": "The land reform was turned back",
+   "wrong": [
+    "Arévalo began a series of social reforms",
+    "The U.S. put economic limits on Guatemala",
+    "The Latin American left backed Arbenz"
+   ],
+   "newCause": "A CIA-helped force invaded Guatemala"
+  },
+  {
+   "cause": "Batista returned as a dictator in 1952",
+   "effect": "Opposition grew, including Fidel Castro",
+   "wrong": [
+    "Cuba adopted a democratic constitution",
+    "Most of Cuba's imports came from the U.S.",
+    "Cuba's literacy beat most of the region"
+   ],
+   "newCause": "Batista returned to power as a corrupt dictator"
+  },
+  {
+   "cause": "Cuba broke with the United States",
+   "effect": "Cuba came to depend on Soviet aid",
+   "wrong": [
+    "Che Guevara died in Bolivia",
+    "Raúl Castro took over the government",
+    "Batista fled Cuba into exile"
+   ]
+  },
+  {
+   "cause": "Allende pushed land and factory reforms",
+   "effect": "Conservative and middle-class Chileans grew alarmed",
+   "wrong": [
+    "Christian Democrats formed a party in Chile",
+    "Brazil's army overthrew its elected president",
+    "Chile's military had long stayed out of politics"
+   ]
+  },
+  {
+   "cause": "The military seized power in Chile in 1973",
+   "effect": "Almost two decades of repression followed",
+   "wrong": [
+    "Workers took control of their factories",
+    "Popular Unity's motto spread across the left",
+    "The U.S. tried to undercut Allende's rule"
+   ],
+   "newCause": "The military seized power in Chile"
+  },
+  {
+   "cause": "Corruption and repression weakened the PRI",
+   "effect": "An opposition candidate won Mexico's presidency",
+   "wrong": [
+    "Mexico became the second largest U.S. trade partner",
+    "Mexico prospered for a time from its oil",
+    "Mexico joined talks for a free trade pact"
+   ]
+  },
+  {
+   "cause": "People moved from the countryside to cities",
+   "effect": "Shantytowns like the favelas spread",
+   "wrong": [
+    "Protestant churches made major inroads",
+    "Almost one million Cubans fled the island",
+    "Ecuador was the first to let women vote"
+   ]
+  },
+  {
+   "cause": "Murals were costly and slow to make",
+   "effect": "Revolutionaries turned to cheap printed posters",
+   "wrong": [
+    "Brazilian artists staged a Modern Art Week",
+    "A generation of novelists used magical realism",
+    "Realist novels exposed the plight of the poor"
+   ]
+  },
+  {
+   "cause": "Argentina's generals lost the war with Britain",
+   "effect": "The military regime was discredited",
+   "wrong": [
+    "Perón was driven out by a military group",
+    "Argentina defaulted on its foreign debt",
+    "Women became a pillar of Peronist rule"
+   ]
+  }
+ ],
+ "addCauses": []
+}

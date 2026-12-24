@@ -62,12 +62,11 @@ export class Minigame {
   makeRows(texts, y0, rowH, onPick) {
     const { x, w } = this.box;
     const h = rowH - 3;
-    return texts.map((str, i) => {
+    const rows = texts.map((str, i) => {
       const y = y0 + i * rowH;
       const bg = this.scene.add.rectangle(x + 5, y, w - 10, h, 0x14102a).setOrigin(0).setStrokeStyle(1, 0x8a84b8);
       const num = txt(this.scene, x + 10, y + Math.round(h / 2), String(i + 1), { oy: 0.5, color: '#ffd75e' });
       const label = txt(this.scene, x + 24, y + Math.round(h / 2), str, { oy: 0.5, wrap: w - 34, spacing: -3 });
-      if (label.height > h) label.setFontSize(12);
       const row = { bg, num, label, y, h, marked: false };
       bg.setInteractive({ useHandCursor: true });
       bg.on('pointerdown', () => onPick(i));
@@ -76,6 +75,9 @@ export class Minigame {
       this.root.add([bg, num, label]);
       return row;
     });
+    // Every answer shares one size, the biggest that fits, so none stands out.
+    for (let size = 15; size >= 11 && rows.some(r => r.label.height > h); size--) rows.forEach(r => r.label.setFontSize(size));
+    return rows;
   }
 
   markRow(row, color) {

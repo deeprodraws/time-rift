@@ -1,0 +1,342 @@
+{
+ "file": "ch9-world-in-1450.json",
+ "vocab": {
+  "Compass": {
+   "kind": "thing",
+   "definition": "Chinese invention, a magnetized needle that shows direction at sea"
+  },
+  "Lodestone": {
+   "kind": "thing",
+   "definition": "Naturally magnetized iron used to make early compass needles"
+  },
+  "Compass card": {
+   "kind": "thing",
+   "definition": "Italian addition that set the needle over a set of indicators"
+  },
+  "Astrolabe": {
+   "kind": "thing",
+   "definition": "Instrument for finding latitude at sea by reckoning from the stars"
+  },
+  "Sufi movement": {
+   "kind": "idea",
+   "definition": "Mystical Islamic piety that grew stronger in the Middle East"
+  },
+  "Al-Ghazali": {
+   "kind": "person",
+   "definition": "Muslim thinker who wrote The Destruction of the Philosophers"
+  },
+  "Ottoman Turks": {
+   "kind": "group",
+   "definition": "Muslim power that ruled around much of the Black Sea and the Balkans"
+  },
+  "Ming dynasty": {
+   "kind": "group",
+   "definition": "Chinese ruling house, meaning \"brilliant,\" that followed the Mongols"
+  },
+  "Zhu Yuanzhang": {
+   "kind": "person",
+   "definition": "Rebel from a peasant family who founded the Ming dynasty"
+  },
+  "Zheng He": {
+   "kind": "person",
+   "definition": "Muslim eunuch admiral who led the great Ming fleets"
+  },
+  "Yunglo": {
+   "kind": "person",
+   "definition": "Third Ming emperor, who sent out the treasure fleets"
+  },
+  "Treasure ships": {
+   "kind": "thing",
+   "definition": "Huge Ming vessels that sailed the Indian Ocean for trade and tribute"
+  },
+  "Tribute": {
+   "kind": "idea",
+   "definition": "Payments sent to the Chinese emperor by rulers who accepted his power"
+  },
+  "Black Death": {
+   "kind": "event",
+   "definition": "Bubonic plague that killed a third of Europe's people"
+  },
+  "Hundred Years' War": {
+   "kind": "event",
+   "definition": "War between Britain and France that brought in paid soldiers"
+  },
+  "Gold famine": {
+   "kind": "event",
+   "definition": "Shortage of gold in Europe caused by paying for Asian luxuries"
+  },
+  "Acre": {
+   "kind": "place",
+   "definition": "Last crusader stronghold in the Middle East, taken by Muslims"
+  },
+  "Renaissance": {
+   "kind": "idea",
+   "definition": "Rebirth of Greek and Roman styles that began in Italy"
+  },
+  "Petrarch": {
+   "kind": "person",
+   "definition": "Italian writer who took pride in his age and in personal achievement"
+  },
+  "Brunelleschi": {
+   "kind": "person",
+   "definition": "Architect who built the dome of Florence Cathedral"
+  },
+  "Giotto": {
+   "kind": "person",
+   "definition": "Florentine painter who turned art toward nature and real people"
+  },
+  "Perspective": {
+   "kind": "idea",
+   "definition": "Painting technique for showing depth, used by later Italian painters"
+  },
+  "Vivaldi brothers": {
+   "kind": "group",
+   "definition": "Genoese pair who sailed west for the Indies and vanished"
+  },
+  "Henry the Navigator": {
+   "kind": "person",
+   "definition": "Portuguese prince who sponsored about a third of the voyages"
+  },
+  "Vasco da Gama": {
+   "kind": "person",
+   "definition": "Portuguese explorer, the first European to reach India by sea"
+  },
+  "Ferdinand and Isabella": {
+   "kind": "group",
+   "definition": "Rulers whose marriage united Castile and Aragon"
+  },
+  "Polynesians": {
+   "kind": "group",
+   "definition": "Pacific islanders who spread out from Tahiti, Samoa and Fiji"
+  },
+  "Maori": {
+   "kind": "group",
+   "definition": "Polynesians of New Zealand who made the most elaborate Polynesian art"
+  },
+  "Caste system": {
+   "kind": "idea",
+   "definition": "Hawaiian social order with priests and nobles at the top"
+  }
+ },
+ "add": [
+  {
+   "term": "Fall of Constantinople",
+   "definition": "Turkish conquest that finished off the Byzantine Empire",
+   "kind": "event"
+  },
+  {
+   "term": "Florence",
+   "definition": "Italian city where the Renaissance was first launched",
+   "kind": "place"
+  },
+  {
+   "term": "Genoa",
+   "definition": "Western Italian port, less well placed than Venice for trade with Asia",
+   "kind": "place"
+  },
+  {
+   "term": "Canary Islands",
+   "definition": "Atlantic home of a hunting people, found again by Genoese sailors",
+   "kind": "place"
+  },
+  {
+   "term": "Azores",
+   "definition": "Distant Atlantic islands where Portugal gave land to colonists",
+   "kind": "place"
+  }
+ ],
+ "causes": [
+  {
+   "cause": "The Mongol empires fell apart",
+   "effect": "Overland travel across Asia became more dangerous",
+   "wrong": [
+    "Middle Eastern landlords seized power over peasants",
+    "The Ottomans took control around the Black Sea",
+    "Sufi piety gained ground in Middle Eastern culture"
+   ]
+  },
+  {
+   "cause": "Overland routes became unsafe",
+   "effect": "Trade turned to the sea, above all the Indian Ocean",
+   "wrong": [
+    "The Ming pushed the Mongols far to the north",
+    "Venice conquered lands along the Adriatic coast",
+    "Arab traders began to lose ground in the Mediterranean"
+   ]
+  },
+  {
+   "cause": "Landlords seized power over Middle Eastern peasants",
+   "effect": "Peasants became serfs and farm output suffered",
+   "wrong": [
+    "Al-Ghazali attacked the joining of faith and reason",
+    "Islamic science went on, but its role shrank",
+    "Literature turned from feasting to religious ideas"
+   ]
+  },
+  {
+   "cause": "Confucian bureaucrats resented Zheng He",
+   "effect": "They opposed the voyages and barely wrote about him",
+   "wrong": [
+    "African giraffes became the unicorns of Chinese fable",
+    "Chinese traders settled in the Philippines and Malaysia",
+    "China's output of textiles and porcelain grew"
+   ]
+  },
+  {
+   "cause": "Mongol wars, a new wall and Beijing cost a fortune",
+   "effect": "The Ming emperor called a halt to the voyages",
+   "wrong": [
+    "Chinese merchants stayed busy in Southeast Asia",
+    "Korea, Vietnam and Tibet paid tribute to the Ming",
+    "Zheng He sailed with an improved compass and maps"
+   ]
+  },
+  {
+   "cause": "Zheng He's fleets carried well-armed troops",
+   "effect": "Many local rulers paid tribute to the Chinese emperor",
+   "wrong": [
+    "Confucian officials barely wrote about the admiral",
+    "The fleets traded chinaware and copper coins",
+    "Chinese trading groups settled in Indonesia"
+   ]
+  },
+  {
+   "cause": "Europe's population outgrew its food supply",
+   "effect": "Recurrent famine weakened resistance to disease",
+   "wrong": [
+    "Nobles turned to jousting and court rituals",
+    "Kings hired soldiers who were not aristocrats",
+    "Gold drained from Europe to pay for Asian goods"
+   ]
+  },
+  {
+   "cause": "Plague followed the trade routes from Asia",
+   "effect": "It spread into India, the Middle East and Europe",
+   "wrong": [
+    "Rebels drove the Mongols out of China",
+    "Zheng He's fleets reached the coast of Africa",
+    "Indian Ocean merchants rivaled Arab traders"
+   ]
+  },
+  {
+   "cause": "The plague killed a third of Europe",
+   "effect": "Bitter strikes and peasant uprisings broke out",
+   "wrong": [
+    "Genoese sailors rediscovered the Canary Islands",
+    "Portugal took control of the Azores",
+    "Paid soldiers fought in the Hundred Years' War"
+   ]
+  },
+  {
+   "cause": "Europe bought spices and silks from Asia",
+   "effect": "Gold drained away, threatening a gold famine",
+   "wrong": [
+    "Muslims captured Acre, the last crusader fort",
+    "Europeans began to fear a new Muslim surge",
+    "City-states encouraged new trading ventures"
+   ]
+  },
+  {
+   "cause": "Muslims took Acre in 1291",
+   "effect": "Egyptian traders became middlemen in the Asian trade",
+   "wrong": [
+    "The Ottoman Turks captured Constantinople",
+    "Spain's rulers pushed to convert or expel Muslims",
+    "European gold drained away to pay for luxuries"
+   ],
+   "newCause": "Muslims took Acre, the last crusader stronghold"
+  },
+  {
+   "cause": "Europe wanted to bypass the Middle East",
+   "effect": "Europeans began exploring other routes to Asia",
+   "wrong": [
+    "Europeans learned of printing and gunpowder from Asia",
+    "Spain set up the church courts of the Inquisition",
+    "Florence Cathedral got its huge new dome"
+   ]
+  },
+  {
+   "cause": "Italy had more contact with Roman tradition",
+   "effect": "The Renaissance got its start in Italy",
+   "wrong": [
+    "Spain gained a strong religious mission",
+    "Genoa's ships were ready for new roles at sea",
+    "Spanish Christians drove back Muslim rulers"
+   ]
+  },
+  {
+   "cause": "Brunelleschi used ribs tied with horizontal ties",
+   "effect": "The dome rose without wooden scaffolding",
+   "wrong": [
+    "Giotto painted a fly so real his master swatted it",
+    "Painters began to use perspective and new colors",
+    "Architects turned from Gothic to classical styles"
+   ]
+  },
+  {
+   "cause": "City-states wanted tax money",
+   "effect": "Italian governments encouraged new ventures",
+   "wrong": [
+    "Petrarch took pride in his city and his age",
+    "Genoa was less well placed than Venice for trade",
+    "The early Renaissance barely spread beyond Italy"
+   ]
+  },
+  {
+   "cause": "Galleys were shallow and run by oars",
+   "effect": "Europeans needed an oceangoing sailing ship",
+   "wrong": [
+    "European mapmaking improved steadily",
+    "Seafarers made the compass easier to read",
+    "Prince Henry studied astronomy and sailing"
+   ]
+  },
+  {
+   "cause": "Arab merchants and Chinese shared the astrolabe",
+   "effect": "European sailors could find their latitude at sea",
+   "wrong": [
+    "Italian navigators added the compass card",
+    "Knowledge of the compass reached Scandinavia",
+    "Chinese ships began to venture far from the coast"
+   ]
+  },
+  {
+   "cause": "Colonists wanted cash crops for Europe",
+   "effect": "Sugar estates spread on the Atlantic islands",
+   "wrong": [
+    "Ships from Barcelona sailed down the African coast",
+    "Genoese sailors rediscovered the Canary Islands",
+    "Vasco da Gama became the first European to reach India"
+   ]
+  },
+  {
+   "cause": "Settlers brought pigs to Hawaii",
+   "effect": "Hawaii's native plants and animals suffered",
+   "wrong": [
+    "Hawaiians wove fabrics and nets from grass",
+    "Hawaii was split into warlike regional kingdoms",
+    "Priests and nobles kept many lands for themselves"
+   ]
+  },
+  {
+   "cause": "Contact with the Society Islands ended about 1400",
+   "effect": "Hawaii was cut off until European explorers arrived",
+   "wrong": [
+    "The Maori adapted to a colder and harsher land",
+    "Hawaiian commoners were barred from some activities",
+    "Maori tribes kept slaves taken as prisoners of war"
+   ],
+   "newCause": "Contact with the Society Islands came to an end"
+  },
+  {
+   "cause": "Hawaiians had no written language",
+   "effect": "Oral genealogies kept their shared history",
+   "wrong": [
+    "Hawaiians built their culture without using metals",
+    "The Maori made the most elaborate Polynesian art",
+    "Hawaiian society was split into strict castes"
+   ]
+  }
+ ],
+ "addCauses": []
+}

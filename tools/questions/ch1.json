@@ -1,0 +1,348 @@
+{
+ "file": "ch1-foundations.json",
+ "vocab": {
+  "Paleolithic Age": {
+   "kind": "event",
+   "definition": "The Old Stone Age: crude stone tools and hunting and gathering"
+  },
+  "Neolithic Age": {
+   "kind": "event",
+   "definition": "The New Stone Age, when tools became more precise and farming began"
+  },
+  "Homo sapiens sapiens": {
+   "kind": "group",
+   "definition": "Our own species of human, which spread over the whole world"
+  },
+  "Hunting and gathering": {
+   "kind": "idea",
+   "definition": "Getting food by tracking wild animals and collecting nuts and berries"
+  },
+  "Neolithic Revolution": {
+   "kind": "event",
+   "definition": "The changes in tools and ways of life that led to agriculture"
+  },
+  "Agriculture": {
+   "kind": "idea",
+   "definition": "Regular planting of grain and other crops, plus domesticated animals"
+  },
+  "Domestication": {
+   "kind": "idea",
+   "definition": "Taming animals like sheep, pigs and goats to raise for food and work"
+  },
+  "Nomadic herding": {
+   "kind": "idea",
+   "definition": "Moving herds of horses, cattle or camels from place to place"
+  },
+  "Surplus": {
+   "kind": "thing",
+   "definition": "Extra food beyond what people need right away, which can be stored"
+  },
+  "Patriarchy": {
+   "kind": "idea",
+   "definition": "A system in which women are treated as inferior and men hold authority"
+  },
+  "Civilization": {
+   "kind": "idea",
+   "definition": "A complex society with cities, a government, trade and usually writing"
+  },
+  "Civilis": {
+   "kind": "idea",
+   "definition": "Latin word meaning of the citizens, first used by the Romans"
+  },
+  "Barbarians": {
+   "kind": "group",
+   "definition": "What the Greeks called all outsiders who did not share their culture"
+  },
+  "Mesopotamia": {
+   "kind": "place",
+   "definition": "The land between the Tigris and Euphrates rivers, in present-day Iraq"
+  },
+  "Cuneiform": {
+   "kind": "thing",
+   "definition": "Writing made by pressing a wedge-shaped stylus into clay tablets"
+  },
+  "Bronze": {
+   "kind": "thing",
+   "definition": "A mix of tin and copper used for tools and weapons"
+  },
+  "Code of Hammurabi": {
+   "kind": "idea",
+   "definition": "Babylonian laws carved on a stone slab, setting crimes and punishments"
+  },
+  "Polytheism": {
+   "kind": "idea",
+   "definition": "Belief in many gods and goddesses"
+  },
+  "Bureaucracy": {
+   "kind": "group",
+   "definition": "Officials who keep records and staff courts and tax collection"
+  },
+  "Irrigation": {
+   "kind": "thing",
+   "definition": "Canals and ditches that bring river water to farm fields"
+  },
+  "Potter's wheel": {
+   "kind": "thing",
+   "definition": "A spinning tool for shaping clay pots that store farm products"
+  },
+  "Peasant villages": {
+   "kind": "group",
+   "definition": "Farming communities that were centers of local governance"
+  },
+  "The week": {
+   "kind": "idea",
+   "definition": "A cycle of days giving rest from work, worship and a market day"
+  }
+ },
+ "add": [
+  {
+   "term": "Classical period",
+   "definition": "Era when China, Persia, India and the Mediterranean expanded",
+   "kind": "event"
+  },
+  {
+   "term": "Postclassical period",
+   "definition": "Era after Rome and the Han fell, when Christianity and Islam spread",
+   "kind": "event"
+  },
+  {
+   "term": "Sumerians",
+   "definition": "Early Mesopotamian people whose law put wives to death for adultery",
+   "kind": "group"
+  },
+  {
+   "term": "Jericho",
+   "definition": "One of the first towns, built in the Middle East",
+   "kind": "place"
+  },
+  {
+   "term": "East Africa",
+   "definition": "Region where early versions of the human species first emerged",
+   "kind": "place"
+  },
+  {
+   "term": "Egypt",
+   "definition": "Nile river civilization that relied less on slavery than the Middle East",
+   "kind": "place"
+  }
+ ],
+ "causes": [
+  {
+   "cause": "A region reaches the number of people it can feed",
+   "effect": "Some people move on, and humans spread to new areas",
+   "wrong": [
+    "Bands stay small, often with just 30 to 40 people",
+    "Groups trade gifts and marry into neighboring bands",
+    "Men hunt while women gather seeds, nuts and berries"
+   ]
+  },
+  {
+   "cause": "Fire is used for cooking",
+   "effect": "Early humans can eat more kinds of food, especially animal protein",
+   "wrong": [
+    "Early humans begin to shape stones and build simple boats",
+    "Humans gain the ability to make a wide range of spoken sounds",
+    "Women's gathering often gives more calories than men's hunting"
+   ]
+  },
+  {
+   "cause": "Hunting and gathering needs a lot of space",
+   "effect": "People end up widely scattered in small bands",
+   "wrong": [
+    "People begin to bake bread from gathered grains",
+    "Humans develop a greater capacity for sharing",
+    "Early humans paint hunting scenes on cave walls"
+   ]
+  },
+  {
+   "cause": "Groups live far apart for thousands of years",
+   "effect": "Each region develops its own language and habits",
+   "wrong": [
+    "Humans cross a land bridge from Asia into Alaska",
+    "Early humans craft stones into weapons and tools",
+    "Many Europeans carry a bit of Neanderthal ancestry"
+   ]
+  },
+  {
+   "cause": "People bake bread from gathered grains",
+   "effect": "They may have looked for ways to get more grains like barley and wheat",
+   "wrong": [
+    "Climate change or over-hunting may have shrunk the animal supply",
+    "Improved tools make it possible to produce hoes and other farm tools",
+    "Farming starts separately in Southern China, based on rice"
+   ]
+  },
+  {
+   "cause": "Agriculture produces a much larger food supply",
+   "effect": "Populations grow larger, with some surplus for other work",
+   "wrong": [
+    "A nomadic herding economy develops in many regions",
+    "Hunting and gathering continues in much of the Americas",
+    "Farming is introduced separately in Central America with corn"
+   ]
+  },
+  {
+   "cause": "Farmers settle in crowded villages",
+   "effect": "Contagious diseases spread more easily",
+   "wrong": [
+    "Villages make most of the goods they need",
+    "Families try to limit how many children they have",
+    "Agriculture spreads only slowly to new regions"
+   ]
+  },
+  {
+   "cause": "Farmers store surplus food",
+   "effect": "Raiders are attracted and war becomes more common",
+   "wrong": [
+    "Contagious diseases spread in crowded villages",
+    "Farm work becomes harder, especially for men",
+    "Women are kept away from positions of authority"
+   ]
+  },
+  {
+   "cause": "Farming demands harder work",
+   "effect": "Farming societies imagine a golden age in the past, free from labor",
+   "wrong": [
+    "Farming societies form wealthy groups that are hard to remove",
+    "Farming societies develop a more formal priesthood",
+    "Farming societies grow suspicious of traders and their motives"
+   ]
+  },
+  {
+   "cause": "Powerful people gather large landholdings",
+   "effect": "Inequality becomes a lasting part of the human condition",
+   "wrong": [
+    "Peasant villages become centers of local governance",
+    "Most farming societies keep worshipping many gods",
+    "Only a small share of people live in cities"
+   ]
+  },
+  {
+   "cause": "Birth rates rise and men oversee grain growing",
+   "effect": "Women are more often confined to household activities",
+   "wrong": [
+    "Up to half of children die before they become adults",
+    "Wealthy families have more children than working families",
+    "Egypt gives upper class women more respect"
+   ]
+  },
+  {
+   "cause": "Agriculture has many drawbacks",
+   "effect": "Some groups resist it and agriculture spreads slowly",
+   "wrong": [
+    "Farming is introduced separately in Southern China",
+    "World population climbs to about 100 million people",
+    "Women likely make the first farming innovations"
+   ]
+  },
+  {
+   "cause": "Farming regions have more people than their neighbors",
+   "effect": "Agriculture spreads by migration, size and force",
+   "wrong": [
+    "Nomadic herding develops as another way of life",
+    "Farming villages develop some long-distance trade",
+    "Some regions keep hunting and gathering into recent times"
+   ]
+  },
+  {
+   "cause": "Families need children to help with the work",
+   "effect": "Birth rates rise to an average of seven to eight children",
+   "wrong": [
+    "Some boys spend years in school learning to write",
+    "Peasant villages make most of the goods they need",
+    "Women gain a voice through prayer and religious service"
+   ]
+  },
+  {
+   "cause": "Hard work leaves little rest",
+   "effect": "Agricultural societies introduce the idea of the week",
+   "wrong": [
+    "Agricultural societies honor gods of planting and creation",
+    "Agricultural societies build networks of peasant villages",
+    "Agricultural societies grow suspicious of traders"
+   ]
+  },
+  {
+   "cause": "Villages need a few outside goods like salt",
+   "effect": "Almost all farming societies develop some trade",
+   "wrong": [
+    "Almost all farming societies introduce the week",
+    "Almost all farming societies build unequal class systems",
+    "Most farming societies keep their belief in many gods"
+   ]
+  },
+  {
+   "cause": "Irrigation in the Tigris-Euphrates grows complex",
+   "effect": "Villages must coordinate and define property rights more clearly",
+   "wrong": [
+    "The wheel is introduced for carts, and horse use improves",
+    "Bronze, a mix of tin and copper, is used for tools and weapons",
+    "Some governments set up inns for travelers and a postal system"
+   ]
+  },
+  {
+   "cause": "Cities grow too big to feed themselves",
+   "effect": "Trade grows, and merchants and craftspeople become important",
+   "wrong": [
+    "Governments create small armies under state control",
+    "Rulers issue law codes that define crimes and punishments",
+    "Some governments become skilled at wars of conquest"
+   ]
+  },
+  {
+   "cause": "Governments and merchants need to keep records",
+   "effect": "Writing develops, beginning with cuneiform",
+   "wrong": [
+    "Governments issue formal codes of law",
+    "The world's first postal system is set up",
+    "Monotheism first emerges in Jewish religion"
+   ]
+  },
+  {
+   "cause": "Writing lets knowledge be stored",
+   "effect": "Math, astronomy and other subjects begin to improve",
+   "wrong": [
+    "Most families still cannot spare children for school",
+    "Cities become centers of culture and politics",
+    "Governments still have little impact on remote villages"
+   ]
+  },
+  {
+   "cause": "Writing takes years to master",
+   "effect": "Students face strict discipline, such as whipping",
+   "wrong": [
+    "Merchants can now communicate across long distances",
+    "Bureaucracies can keep records of courts and taxes",
+    "Knowledge depends less on memory and spoken stories"
+   ]
+  },
+  {
+   "cause": "Egypt expands south along the Nile",
+   "effect": "The first government in sub-Saharan Africa forms in Ethiopia",
+   "wrong": [
+    "Civilization appears in West Africa south of the Sahara",
+    "Egypt depends less on slavery than the Middle East",
+    "Early Japanese governments send study trips to China"
+   ]
+  },
+  {
+   "cause": "A society gains a surplus of food",
+   "effect": "It supports priests, religious buildings and new inventions",
+   "wrong": [
+    "Farming spreads separately to Central America with corn",
+    "Nomadic herding of horses, cattle and camels develops",
+    "Climate change may shrink the supply of wild animals"
+   ]
+  },
+  {
+   "cause": "Hunters and gatherers see signs of trouble",
+   "effect": "They usually just move away instead of fighting",
+   "wrong": [
+    "They exchange gifts and marry into nearby groups",
+    "Their women often bring in more calories than the men",
+    "Their women have a voice in informal councils"
+   ]
+  }
+ ],
+ "addCauses": []
+}

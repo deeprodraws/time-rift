@@ -1,0 +1,233 @@
+{
+ "file": "ch26-cold-war-west-east.json",
+ "vocab": {
+  "Iron Curtain": {
+   "kind": "thing",
+   "definition": "Churchill's name for the line dividing Europe"
+  },
+  "Cold War": {
+   "kind": "event",
+   "definition": "Long standoff between the United States and the Soviet Union"
+  },
+  "Marshall Plan": {
+   "kind": "work",
+   "definition": "American loans to rebuild Western Europe after the war"
+  },
+  "Berlin airlift": {
+   "kind": "event",
+   "definition": "U.S. flights that broke the Soviet blockade of a divided city"
+  },
+  "NATO": {
+   "kind": "group",
+   "definition": "Western military alliance of the U.S., Canada and Europe"
+  },
+  "Warsaw Pact": {
+   "kind": "group",
+   "definition": "Military alliance of the Soviet Union and Eastern Europe"
+  },
+  "Decolonization": {
+   "kind": "event",
+   "definition": "European colonies winning their independence"
+  },
+  "Welfare state": {
+   "kind": "idea",
+   "definition": "Government that gives health care, housing and other aid"
+  },
+  "Technocrats": {
+   "kind": "group",
+   "definition": "Experts in engineering or economics who plan for government"
+  },
+  "Christian Democrats": {
+   "kind": "group",
+   "definition": "Postwar parties backing free elections and moderate reform"
+  },
+  "Common Market": {
+   "kind": "group",
+   "definition": "Six nations that cut tariffs between them"
+  },
+  "Guest workers": {
+   "kind": "group",
+   "definition": "Immigrants from Turkey and North Africa who faced discrimination"
+  },
+  "Coca-colonization": {
+   "kind": "idea",
+   "definition": "Complaint that American culture was taking over Europe"
+  },
+  "Greens": {
+   "kind": "group",
+   "definition": "Environmental movement against unlimited growth"
+  },
+  "The Second Sex": {
+   "kind": "work",
+   "definition": "Simone de Beauvoir's book that inspired new feminism"
+  },
+  "Berlin Wall": {
+   "kind": "thing",
+   "definition": "Barrier built to stop East Germans fleeing west"
+  },
+  "Socialist realism": {
+   "kind": "idea",
+   "definition": "Official Soviet art praising workers and the state"
+  },
+  "De-Stalinization": {
+   "kind": "idea",
+   "definition": "Khrushchev's campaign condemning the late dictator's rule"
+  },
+  "Nikita Khrushchev": {
+   "kind": "person",
+   "definition": "Soviet leader who denounced Stalin and was later ousted"
+  },
+  "Peaceful coexistence": {
+   "kind": "idea",
+   "definition": "Khrushchev's policy of competing with the West without war"
+  },
+  "Sputnik": {
+   "kind": "thing",
+   "definition": "First space satellite, launched well ahead of the U.S. one"
+  },
+  "Solidarity": {
+   "kind": "group",
+   "definition": "Independent Polish labor movement that challenged the regime"
+  },
+  "Solzhenitsyn": {
+   "kind": "person",
+   "definition": "Exiled writer who exposed the Soviet prison camps"
+  },
+  "Charles de Gaulle": {
+   "kind": "person",
+   "definition": "French president who let Algeria go free"
+  },
+  "Suez crisis": {
+   "kind": "event",
+   "definition": "Attack on Egypt by Britain and France over a canal"
+  },
+  "Cuban missile crisis": {
+   "kind": "event",
+   "definition": "Tense U.S. and Soviet standoff over weapons in Cuba"
+  }
+ },
+ "add": [
+  {
+   "term": "Harry Truman",
+   "definition": "U.S. president less eager than Roosevelt to deal with the Soviets",
+   "kind": "person"
+  },
+  {
+   "term": "The Gulag Archipelago",
+   "definition": "Solzhenitsyn's trilogy on the Siberian prison camps",
+   "kind": "work"
+  },
+  {
+   "term": "The Feminine Mystique",
+   "definition": "Betty Friedan's book that echoed the call for women's rights",
+   "kind": "work"
+  },
+  {
+   "term": "Hydrogen bomb",
+   "definition": "Weapon that, with the atomic bomb, made the Soviets a superpower",
+   "kind": "thing"
+  }
+ ],
+ "causes": [
+  {
+   "cause": "Bridges and rail lines lay in ruins",
+   "effect": "Food could not reach hungry cities",
+   "wrong": [
+    "Britain returned to rule Malaya",
+    "Soviet troops set up communist regimes",
+    "Germany was split into four zones"
+   ]
+  },
+  {
+   "cause": "The Marshall Plan lent money to rebuild",
+   "effect": "Western Europe recovered and communists lost ground",
+   "wrong": [
+    "The Soviets took German factories as war payments",
+    "Churchill warned of an Iron Curtain across Europe",
+    "France and Germany quarreled over farm policy"
+   ]
+  },
+  {
+   "cause": "The West made a stable German currency",
+   "effect": "The Soviets blockaded Berlin",
+   "wrong": [
+    "West Germany outlawed extremist parties",
+    "The Soviets built nuclear weapons",
+    "France left NATO's military command"
+   ]
+  },
+  {
+   "cause": "The Soviets blockaded Berlin",
+   "effect": "An American airlift supplied the city",
+   "wrong": [
+    "The U.S. backed Greece and Turkey",
+    "Churchill coined the phrase Iron Curtain",
+    "Soviet troops crushed a Hungarian revolt"
+   ]
+  },
+  {
+   "cause": "NATO was formed",
+   "effect": "The Soviet bloc answered with the Warsaw Pact",
+   "wrong": [
+    "Khrushchev condemned Stalin at a party congress",
+    "Soviet troops crushed a revolt in East Germany",
+    "U.S. aid toppled a new Guatemalan government"
+   ]
+  },
+  {
+   "cause": "East Germans fled to the richer West",
+   "effect": "East Germany built the Berlin Wall",
+   "wrong": [
+    "The Soviet army ousted Czech reformers",
+    "Poland halted the collectivization of farms",
+    "Albania formed a rigid Stalinist regime"
+   ]
+  },
+  {
+   "cause": "Egypt nationalized the Suez Canal",
+   "effect": "Britain and France attacked, then backed down",
+   "wrong": [
+    "France fought a long war in Algeria",
+    "The Dutch faced nationalists in Indonesia",
+    "De Gaulle negotiated freedom for Algeria"
+   ]
+  },
+  {
+   "cause": "Planners put heavy industry first",
+   "effect": "Consumer goods were scarce and lines were long",
+   "wrong": [
+    "Scientists won great prestige and power",
+    "Church attendance dwindled under repression",
+    "Russian became the first foreign language taught"
+   ]
+  },
+  {
+   "cause": "Khrushchev's Siberian farm plan failed",
+   "effect": "Khrushchev fell from power",
+   "wrong": [
+    "Political trials became less common",
+    "The Soviets launched Sputnik",
+    "Censorship eased after Stalin"
+   ]
+  },
+  {
+   "cause": "The Soviets put missiles in Cuba",
+   "effect": "A crisis ended with the missiles removed",
+   "wrong": [
+    "Western tourists began visiting the Soviet Union",
+    "The Soviets launched the first space satellite",
+    "Yugoslavia stayed neutral in the Cold War"
+   ]
+  },
+  {
+   "cause": "Western Europe needed more workers",
+   "effect": "Guest workers came from Turkey, Africa and Asia",
+   "wrong": [
+    "Britain nationalized its health care system",
+    "Thatcher cut welfare and housing costs",
+    "Millions of Germans vacationed in Italy and Spain"
+   ]
+  }
+ ],
+ "addCauses": []
+}
