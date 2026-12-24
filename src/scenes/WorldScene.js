@@ -155,7 +155,7 @@ export default class WorldScene extends Phaser.Scene {
   // ---------- state ----------
 
   save() {
-    if (this.fresh) return;
+    if (this.fresh || this.cfg.trial) return;   // trial: a test visit, never saved
     this.state.x = Math.round(this.px);
     this.state.y = Math.round(this.py);
     storeSave(this.saveKey, this.state);

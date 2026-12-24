@@ -146,10 +146,11 @@ const OUTFITS = {
   mage: { legs: '#6c3596', boot: '#5c3234', robe: true }
 };
 let robed = false;
+export let bare = false;   // wear('none'): nobody is riding, so no legs are drawn
 export function wear(cls) {
   const o = OUTFITS[cls] || OUTFITS.rider;
   PANTS.splice(0, 5, ...ramp(o.legs)); BOOT.splice(0, 5, ...ramp(o.boot));
-  robed = !!o.robe;
+  robed = !!o.robe && cls !== 'none'; bare = cls === 'none';
 }
 // The skirt of a robe from the knee down to a hem part way to the foot. Draw it after the leg.
 export function robe(b, knee, foot, r, legs = PANTS, bias = 0) {
@@ -161,6 +162,7 @@ export function robe(b, knee, foot, r, legs = PANTS, bias = 0) {
 
 // The rider's leg: thigh, shin, felt boot with a turned-up toe, and a stirrup.
 export function riderLeg(b, hip, knee, foot, toe, k = 1) {
+  if (bare) return;
   b.rim(0.7);
   b.limb(PANTS, hip[0], hip[1], 2.2 * k, knee[0], knee[1], 1.7 * k);
   b.limb(BOOT, knee[0], knee[1], 1.7 * k, foot[0], foot[1], 1.3 * k, 0.05);

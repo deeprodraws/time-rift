@@ -18,6 +18,14 @@ export function loadRide(S, kind, cls) {
         t.refresh();
       }
     }
+    if (R.dressed && !S.textures.exists(key(kind, 'none', 'side', 0))) {   // standing empty: side on, no legs
+      const d = R.draw('side', 0, 'none');
+      for (const [buf, top] of [[d.base, false], [d.top, true]]) {
+        const t = S.textures.createCanvas(key(kind, 'none', 'side', 0, top), d.w, d.h);
+        t.getContext().putImageData(new ImageData(buf, d.w, d.h), 0, 0);
+        t.refresh();
+      }
+    }
     return true;
   };
   if (kinds[kind]) return Promise.resolve(paint(kinds[kind]));
@@ -44,11 +52,13 @@ export function turnRide(r, dx, dy) {
 
 // Put the ride at (x, y) and, if given, the rider on it.
 export function placeRide(r, x, y, moving, dt, rider, sheet) {
+  if (!rider) r.face = 'side';            // nobody on it: it stands side on
+  const cls = rider ? r.cls : 'none';
   const R = kinds[r.kind], side = r.face === 'side', flip = side && r.left;
   r.t = moving ? r.t + dt : 0;
   const f = moving ? 1 + Math.floor(r.t / R.beat) % (R.frames - 1) : 0;
-  r.base.setTexture(key(r.kind, r.cls, r.face, f)).setFlipX(flip).setPosition(x, y + 1);
-  r.top.setTexture(key(r.kind, r.cls, r.face, f, true)).setFlipX(flip).setPosition(x, y + 1);
+  r.base.setTexture(key(r.kind, cls, r.face, f)).setFlipX(flip).setPosition(x, y + 1);
+  r.top.setTexture(key(r.kind, cls, r.face, f, true)).setFlipX(flip).setPosition(x, y + 1);
   r.base.zy = y - 0.4; r.top.zy = y + 0.4;
   r.lift = R.lift[r.face] + (moving ? R.bob(f) : 0);
   if (rider) {

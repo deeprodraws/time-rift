@@ -1,8 +1,9 @@
 // Rift Anchors: two or three standing stones in every big outdoor area. Walk up to one
 // to wake it. SPACE at a woken stone opens the map and takes you to any other woken one.
 import { W, H } from '../../config.js';
-import { txt, burst, floatText } from '../ui.js';
+import { txt, burst } from '../ui.js';
 import { sfx } from '../sfx.js';
+import { Notice } from './notice.js';
 
 const TILE = 16, WAKE = 16;
 export const REACH = 20;
@@ -83,7 +84,7 @@ function choose(S, spots) {
 }
 
 export class Anchors {
-  constructor(S) { this.S = S; this.list = []; }
+  constructor(S) { this.S = S; this.list = []; this.sign = new Notice(S); }
 
   // A new area: remembered stones, or choose where they stand the first time.
   build() {
@@ -104,6 +105,10 @@ export class Anchors {
     });
   }
 
+  notice(hidden) { this.sign.update(this.list, this.here(), hidden); }
+
+  wakeAll() { for (const v of this.list) { v.a.on = 1; v.img.setTexture('anchor_on'); v.glow.setVisible(true); } }
+
   awake() { return this.list.filter(v => v.a.on); }
   here() { return this.list.find(v => v.a.on && this.S.near(v, REACH)); }
 
@@ -121,12 +126,8 @@ export class Anchors {
     v.img.setTexture('anchor_on'); v.glow.setVisible(true);
     sfx.play('find');
     burst(S, S.sx(v.x), S.sy(v.y - 14), 0x8df6ff, 12, 30);
-    const n = this.awake().length;
-    floatText(S, S.sx(v.x), S.sy(v.y - 34), `Rift Anchor awake ${n}/${this.list.length}`, '#8df6ff');
-    if (!S.state.told?.anchor) {
-      S.state.told = { ...S.state.told, anchor: 1 };
-      S.dialog.say([{ name: 'Rift Anchor', text: 'The stone hums and lights up. Wake another one in this place, then press SPACE at either to jump between them.' }]);
-    }
+    S.state.told = { ...S.state.told, anchor: 1 };
+    this.sign.hold(v, 4500);
     S.save();
   }
 

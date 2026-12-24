@@ -41,6 +41,7 @@ const DEFS = {
   crack: [1400, 0.07, 'square', 180, 0.07],
   rumble: [60, 0.9, 'sawtooth', 38, 0.1],
   drum: [110, 0.35, 'sine', 42, 0.22],
+  anchorland: [[0, 1240, 0.09, 'triangle', 620, 0.1], [0.05, 659, 0.22, 'triangle', 659, 0.08], [0.12, 988, 0.34, 'sine', 988, 0.08]],   // out of a Rift Anchor
   whoosh: [180, 0.22, 'triangle', 900, 0.07],
   alert: [880, 0.1, 'square', 1320, 0.06],
   // layered sounds: a list of [delay s, startHz, seconds, wave, endHz, loudness]

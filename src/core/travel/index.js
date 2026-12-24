@@ -10,6 +10,7 @@ import { floatText, burst } from '../ui.js';
 import { sfx } from '../sfx.js';
 import { heroFrame } from '../heroanim.js';
 import { Anchors, openSpots } from './anchors.js';
+import { jumpBetween } from './jump.js';
 import { roadsIn, rideIn, onTheClock, RIDE_INFO } from './where.js';
 import { loadRide, rideReady, makeRide, turnRide, placeRide, rideShadow, dropRide, sit } from './rides.js';
 
@@ -20,7 +21,7 @@ export class Travel {
     this.S = S;
     this.anchors = new Anchors(S);
     this.layer = null;
-    this.dashLeft = 0; this.wait = 0;
+    this.dashLeft = 0; this.readyAt = 0;
     this.dir = { x: 0, y: 1 };
     this.ride = null; this.riding = false;
     this.useRides = rides;
@@ -37,6 +38,10 @@ export class Travel {
     this.bar = S.add.graphics().setDepth(59);
   }
 
+  // Real time, so the dash also recharges while you talk, read or play a small game.
+  get wait() { return Math.max(0, this.readyAt - performance.now()); }
+  set wait(ms) { this.readyAt = performance.now() + ms; }
+
   get dashing() { return this.dashLeft > 0; }
 
   // ---------- once per area ----------
@@ -47,7 +52,13 @@ export class Travel {
     this.ride = null; this.dashLeft = 0;
     this.roads = roadsIn(S);
     this.anchors.build();
-    const kind = this.useRides ? rideIn(S) : null, had = this.riding;
+    const trial = S.cfg.trial, kind = this.useRides ? rideIn(S) : null, had = this.riding || !!trial;
+    if (trial && trial.wake && this.anchors.list.length) {   // the test menu's anchor visit: all awake, and you beside one
+      this.anchors.wakeAll();
+      trial.wake = false;
+      const v = this.anchors.list[0];
+      if (S.free(v.x, v.y + 14)) { S.px = v.x; S.py = v.y + 14; }
+    }
     this.riding = false;
     this.kind = kind;
     if (!kind) return;
@@ -95,7 +106,7 @@ export class Travel {
     if (!quiet && onTheClock(S)) { this.no(); return; }
     if (r.sh) { r.sh.destroy(); r.sh = null; }
     this.riding = true;
-    turnRide(r, this.dir.x, this.dir.y);
+    turnRide(r, this.dir.x || 1, 0);      // side on, its best look, until you move
     if (!quiet) sfx.play('ok');
     if (!this.found(kind)) {
       this.learn(kind);
@@ -149,7 +160,6 @@ export class Travel {
     if (this.layer !== S.layer) this.enter();
     const clock = onTheClock(S);
     if (clock && this.riding) this.dismount();
-    this.wait = Math.max(0, this.wait - dt);
     if (dx || dy) { const d = Math.hypot(dx, dy); this.dir = { x: dx / d, y: dy / d }; }
     let k = this.riding ? Math.max(base, RIDE_INFO[this.kind].speed) : base;
     this.road = !clock && this.onRoad();
@@ -212,53 +222,66 @@ export class Travel {
   // ---------- every frame ----------
 
   // Also runs while someone is talking.
-  always() { this.liftLoad(); if (this.S.busy()) this.bar.clear(); }
+  always() {
+    this.liftLoad();
+    if (this.S.busy()) { this.drawBar(); this.anchors.notice(true); }
+  }
 
   // Last thing in the frame: stones, the dash bar and the hint line.
   update(time, talkTo) {
     const S = this.S;
     this.anchors.update(time);
+    this.anchors.notice(!!talkTo || this.nearRide());
+    this.drawBar();
+    if (talkTo) return;
+    if (this.nearRide()) S.hint.setText(`SPACE: ride the ${RIDE_INFO[this.kind].name.toLowerCase()}`);
+    else if (!S.state.told?.dash && S.state.told?.anchor) S.hint.setText((this.useRides ? 'SHIFT' : 'E') + ': dash     ' + S.hint.text);
+  }
+
+  drawBar() {
+    const S = this.S;
     this.bar.clear();
-    if (this.wait > 0) {
+    if (this.wait > 0 && !S.leaving && !S.overlay) {
       const x = Math.round(S.sx(S.px)) - 9, y = Math.round(S.sy(S.py)) + 3;
       this.bar.fillStyle(0x0d0a12, 0.7).fillRect(x - 1, y - 1, 20, 4).fillStyle(0x5fd8ff, 1).fillRect(x, y, Math.round(18 * (1 - this.wait / DASH_WAIT)), 2);
     }
-    if (talkTo) return;
-    if (this.nearRide()) S.hint.setText(`SPACE: ride the ${RIDE_INFO[this.kind].name.toLowerCase()}`);
-    else if (this.anchors.here()) S.hint.setText(this.anchors.awake().length > 1 ? 'SPACE: jump to another Rift Anchor' : 'Wake another Rift Anchor to jump between them');
-    else if (!S.state.told?.dash && S.state.told?.anchor) S.hint.setText((this.useRides ? 'SHIFT' : 'E') + ': dash     ' + S.hint.text);
   }
 
   // SPACE with nobody to talk to. True if it did something.
   interact() {
     if (this.nearRide()) { this.mount(); return true; }
     const at = this.anchors.here();
-    if (!at || this.anchors.awake().length < 2) return false;
+    if (!at) return false;
+    if (this.anchors.awake().length < 2) { this.anchors.sign.nudge(); sfx.play('talk'); return true; }
     if (onTheClock(this.S)) { this.no(); return true; }
-    this.anchors.open(at, to => this.warp(to));
+    this.anchors.open(at, to => this.warp(at, to));
     return true;
   }
 
-  warp(to) {
-    const S = this.S, cam = S.cameras.main, layer = S.layer;
-    S.leaving = true;
-    sfx.play('eraWhoosh');
-    burst(S, S.sx(S.px), S.sy(S.py - 12), 0x8df6ff, 16, 40);
-    cam.fadeOut(200, 40, 120, 160);
-    cam.once('camerafadeoutcomplete', () => {
-      if (S.layer === layer) {
-        // stand just in front of the stone
+  warp(from, to) {
+    const S = this.S, layer = S.layer, r = this.ride, st = S['c' + (/^ch(\d+)-/.exec(S.cfg.chapter.id) || [])[1]];
+    S.leaving = true;                     // nobody can talk to you or move you on the way
+    this.bar.clear();
+    S.hint.setText('');
+    const parts = [S.player, S.playerSh, S.through, ...(this.riding && r ? [r.base, r.top] : []), S.horse, S.horseTop, S.carried, st && st.carryImg]
+      .filter((p, i, a) => p && p.scene && a.indexOf(p) === i);
+    jumpBetween(S, {
+      parts, from, to,
+      place: () => {
+        // stand just in front of the stone, facing us
         const at = [[0, 14], [14, 4], [-14, 4], [0, 0]].map(([x, y]) => ({ x: to.x + x, y: to.y + y })).find(p => S.free(p.x, p.y)) || to;
         S.px = at.x; S.py = at.y; S.dir8 = 2; this.dir = { x: 0, y: 1 };
         if (S.sheet8 && !this.riding) S.player.setTexture(S.sheet8, heroFrame(2, 0));
         S.player.setPosition(S.snap(S.px), S.snap(S.py));
         S.playerSh.setPosition(S.snap(S.px), S.snap(S.py) - 1);
-        this.draw(false, 0);
-        S.moveCamera();
-      }
+        if (this.riding) { turnRide(r, 1, 0); this.draw(false, 0); }
+      },
+      look: (x, y) => { const px = S.px, py = S.py; S.px = x; S.py = y; S.moveCamera(); S.px = px; S.py = py; }
+    }).catch(err => console.error('Rift Anchor:', err)).then(() => {
+      if (S.layer !== layer) return;
       S.leaving = false;
-      cam.fadeIn(260, 40, 120, 160);
-      S.save();
+      S.closedOverlayAt = 0;
+      if (S.sys.isActive()) { S.moveCamera(); S.save(); }
     });
   }
 }
