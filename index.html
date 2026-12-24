@@ -29,6 +29,7 @@
     #sound-gate button:hover, #sound-gate button:focus { background: #3b2c73; border-color: #ffd66b; outline: none; }
     #sound-gate button:active { transform: translateY(3px); box-shadow: 0 2px 0 #120c26; }
     #sound-gate small { font-family: 'VT323', monospace; font-size: 20px; color: #6d6796; }
+    #sound-gate .credit { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center; }
 
     /* Speaker button, top left corner, to change it any time. */
     #sound-btn { position: fixed; top: 8px; left: 8px; z-index: 5; width: 34px; height: 34px; padding: 0;
@@ -95,6 +96,7 @@
       <button id="sound-on" type="button">PLAY WITH SOUND</button>
     </div>
     <small>You can change this any time with the speaker button or the M key.</small>
+    <small class="credit">Music and sounds made with ElevenMusic</small>
   </div>
   <button id="sound-btn" type="button" title="Sound (M)" aria-label="Turn sound on"></button>
   <script src="vendor/phaser.min.js"></script>
