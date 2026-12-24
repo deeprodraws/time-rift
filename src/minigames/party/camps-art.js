@@ -3,8 +3,13 @@
 // The land has two levels. EDGE(x) is where the upper level ends, CLIFF pixels of
 // rock hang below it, and the valley floor starts at BASE(x). camps.js uses the same
 // functions for walking, so what looks like a cliff is one.
-import { canvasTex, sh, mixc, rgb, rng, LINE } from '../../fight/paint.js';
+import { canvasTex, sh as shade, mixc as blend, rgb as parts, rng, LINE } from '../../fight/paint.js';
 import { makePerson } from '../../core/people.js';
+// The ground is painted pixel by pixel from a few colors, so each color is worked out once.
+const RGB = new Map(), MIX = new Map(), SH = new Map();
+const rgb = h => { let v = RGB.get(h); if (!v) RGB.set(h, v = parts(h)); return v; };
+const mixc = (a, b, t) => { let m = MIX.get(a); if (!m) MIX.set(a, m = new Map()); let n = m.get(b); if (!n) m.set(b, n = new Map()); let v = n.get(t); if (!v) { v = blend(a, b, t); if (n.size < 64) n.set(t, v); } return v; };
+const sh = (h, k) => { let m = SH.get(h); if (!m) SH.set(h, m = new Map()); let v = m.get(k); if (!v) { v = shade(h, k); if (m.size < 64) m.set(k, v); } return v; };
 
 export const CLIFF = 27;
 const smooth = (a, b, v) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };

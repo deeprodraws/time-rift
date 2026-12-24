@@ -1,0 +1,56 @@
+# How to build a Time Rift minigame
+
+Two games are done and D (the owner) loved both: **Two Camps** (`src/minigames/party/camps.js`, `camps-art.js`) and
+**Race to Sumer** (`canals.js`, `canals-art.js`). They are the bar for quality and the best examples to read. A new
+game must be as rich as those, but must feel like a *different* game: another verb, another camera, another place.
+
+## What D likes and does not like
+- Hates: a flat, basic map; labels that cover the play area; low effort; every game feeling the same.
+- Loves: a real place from the chapter, with height, layers and moving things (water, fire, crowds, crops that grow);
+  one strong color mood; rivals; a surprise hazard; getting shoved, and shoving back.
+- Words live in the top bar (`P.ask`), never on the play area. Short signs in the sky or off the path are fine.
+- **What you need to answer must stay visible the whole time**, together with the choice you are looking at
+  (`P.ask(prompt, choice, color, true)` draws both lines big). D got annoyed at having to walk away to reread a prompt.
+- Hazards must be obvious and fair: a warning first, a safe spot that is *bigger* than it looks, and nothing
+  (message, water, tree) covering the thing the player must see at that moment.
+- People are solid, about 4 heads tall: hero sheets, or `makePerson` from `src/core/people.js`. Never draw fingers.
+- Grim facts (`grim: true` in a spec) are already filtered out of `P.facts`. Keep the tone cheerful, no gore.
+
+## The rules of a game
+- Facts come only from the chapter's spec (`P.facts`, from D's textbook). Never invent, reword or drop facts.
+- **History must be needed to win.** A robot that guesses at random should nearly always fail; one that knows about
+  80% should pass around three times in four; one that knows everything passes with room to spare.
+- 60 to 95 seconds a round. Every action gets feedback, and every answer shows its `why` for 2 to 4 seconds, without
+  hiding the next question from somebody who is ready for it. Use `P.remember(why)` for wrong ones.
+- The game must work for a player who only has arrows/WASD and SPACE (a school Chromebook).
+- Performance: paint once into textures (`canvasTex`), then only move pictures. No new textures per frame, aim for
+  under about 400 ms to build, few live objects off screen.
+- Screen is 480x270. The top bar covers x 88-392, y 0-44. Score chips cover y 254-268. Quit is at the top right,
+  `P.passText` at the top left. In the real game a Sound button and a TEST button sit in the top left corner, x 0-20.
+
+## The code
+- Read the comment at the top of `shell.js`, then `camps.js` or `canals.js`. The shell gives lobby, countdown, rivals,
+  chips, results, room play and sharing. Useful hooks: `sky` (first picture), `build`, `step`, `draw`, `mine`, `bot`,
+  `act`, `key`, `move` (replaces the shell's own top-down moving), `event`/`P.tell`, `pack`/`unpack`, `over`, `passed`, `stars`,
+  `ownGoal: true` (title card shows `line`), `quietNames: true`, `endWord`, `solo: true`. `P.camX`/`P.camY` scroll the world.
+- **Room play:** each browser decides only for its own player (`P.owns(p)`); anything random that everyone sees must come
+  from `P.rnd()` in `build` or from the shared clock `P.t`; things that happen to others travel by `P.tell`. Up to 4 people.
+- Style: like the files beside it. Comments say why, in plain words. Small functions, no libraries.
+
+## Working beside others
+Several builders work in this same folder at once. Touch only: your own `NAME.js` and `NAME-art.js` in
+`src/minigames/party/`, and your own test script `tools/shots/NAME*.mjs`. Do **not** edit `shell.js`, `net.js`, `index.js`,
+`art.js`, `learn/`, `tools/shots/party*.mjs`, or another game. If you truly need a change there, work around it and
+say so in your report. No git commands that change anything (no add, commit, stash, checkout). No `graphify update`.
+
+## Testing
+- The server is already running on http://127.0.0.1:8172 (do not start or stop it). `tools/party.html?ch=N&k=KEY` opens a
+  game, `&mp=2` opens two pretend players side by side.
+- Set `SHOTS` to your own folder. Write a robot like the branches in `tools/shots/party.mjs` (it steps the game by hand with
+  rendering off, so 3 rounds take under a minute). Always run node with `</dev/null` and `timeout 58`; at most two browsers at once.
+- Check: random, 80% and perfect robots; two pretend players staying in step and both finishing; no errors.
+- **Look at your own pictures** (one contact sheet, plus a full-size frame or two) and be a harsh critic: flat? empty? muddled?
+  anything overlapping? Fix it and look again. Expect at least three rounds of that.
+
+## Speed on a Chromebook
+D tests on a Chromebook, so check speed before showing a game: `node tools/shots/gameprof.mjs CH KEY` (script under about 1 ms a frame is great, 2.5 is the limit), `slowload.mjs CH KEY` (time to paint the art) and `gpu.mjs CH KEY` (compare with Two Camps). Hundreds of thin strips must go through one batch (`Slices` in `carts-art.js`), not one Image each. Prove a drawing speed-up changed nothing by comparing pictures (`cartpix.mjs`, `arthash.mjs`).

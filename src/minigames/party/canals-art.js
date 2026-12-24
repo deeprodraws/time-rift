@@ -1,7 +1,12 @@
 // The land of the canal race (chapter 1): fields that step down from the river to a
 // Sumerian city. Every terrace is TH tall: a brick wall, a field, a canal, a dyke.
-import { canvasTex, sh, mixc, rgb, rng, LINE } from '../../fight/paint.js';
+import { canvasTex, sh as shade, mixc as blend, rgb as parts, rng, LINE } from '../../fight/paint.js';
 import { makePerson } from '../../core/people.js';
+// The ground is painted pixel by pixel from a few colors, so each color is worked out once.
+const RGB = new Map(), MIX = new Map(), SH = new Map();
+const rgb = h => { let v = RGB.get(h); if (!v) RGB.set(h, v = parts(h)); return v; };
+const mixc = (a, b, t) => { let m = MIX.get(a); if (!m) MIX.set(a, m = new Map()); let n = m.get(b); if (!n) m.set(b, n = new Map()); let v = n.get(t); if (!v) { v = blend(a, b, t); if (n.size < 64) n.set(t, v); } return v; };
+const sh = (h, k) => { let m = SH.get(h); if (!m) SH.set(h, m = new Map()); let v = m.get(k); if (!v) { v = shade(h, k); if (m.size < 64) m.set(k, v); } return v; };
 
 export const TOP = 84, TH = 150, WALL = 30, CANAL = 111, CANAL_H = 15;      // heights inside one terrace
 export const GATES = [108, 243, 378], MOUNDS = [[175, 76], [311, 76]], GATE_Y = 141;

@@ -7,7 +7,7 @@ export const LEARN = {
   // gunpowder, were borrowed from settled peoples. Each right sort is a stone
   // that hits the tower.
   catapult: {
-    mode: 'sort',
+    mode: 'sort', party: 'siege',
     goal: 'Steppe skill or borrowed? Right ones hit the tower',
     bins: ['Mongol steppe skills', 'Taken from conquered'],
     count: 10,

@@ -290,7 +290,7 @@ export class Shell {
             p.ix = (k.ArrowRight || k.KeyD ? 1 : 0) - (k.ArrowLeft || k.KeyA ? 1 : 0); p.iy = (k.ArrowDown || k.KeyS ? 1 : 0) - (k.ArrowUp || k.KeyW ? 1 : 0);
           } else this.game.bot(this, p, dt);
         }
-        this.move(p, dt);
+        if (this.game.move) this.game.move(this, p, dt); else this.move(p, dt);      // a game may bring its own way of moving
         if (live) this.game.mine(this, p, dt);
       } else this.follow(p, dt);
       this.draw(p, dt);

@@ -51,7 +51,7 @@ export const LEARN = {
   // The Scribe Teacher in the Sumerian city. Match each feature of early
   // civilization (section 1.3) to what it did.
   cuneiform: {
-    mode: 'match',
+    mode: 'match', party: 'carts',
     goal: 'Match each piece of civilization to what it did',
     left: 'Invention',
     right: 'What it brought',

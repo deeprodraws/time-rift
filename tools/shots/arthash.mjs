@@ -1,0 +1,5 @@
+// Fingerprints of the painted grounds, to prove a speed-up changed no pixel, and how long they take. node arthash.mjs
+import { open, ev, sleep, done } from './play.mjs';
+setTimeout(async () => { console.log('took too long'); await done(); }, 40000);
+await open('http://127.0.0.1:8172/tools/party.html?ch=3&k=catapult'); for (let i = 0; i < 100 && !(await ev('return !!(window.__learn&&window.__learn.party)')); i++) await sleep(150); await sleep(1200);
+console.log(await ev(`const S=__learn.party.S,o=[];for(const [f,n] of [['camps','landTex'],['canals','topTex'],['canals','cityTex'],['camps','propTex'],['canals','propTex']]){const m=await import('/src/minigames/party/'+f+'-art.js'),b=new Set(Object.keys(S.textures.list)),t=performance.now();m[n](S);const ms=performance.now()-t;let h=5381;for(const k of Object.keys(S.textures.list))if(!b.has(k)){const c=S.textures.get(k).getSourceImage(),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;for(let i=0;i<d.length;i++)h=(h*33^d[i])|0}o.push(f+' '+n+' '+Math.round(ms)+' ms #'+h)}return o.join('\\n')`)); await done();
