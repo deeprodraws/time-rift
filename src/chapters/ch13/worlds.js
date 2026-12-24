@@ -4,6 +4,7 @@
 //   Kumasi     forest capital: the golden stool on a spur of the hill, a gold stream at the bottom
 //   El Mina    a grey and quiet shore under a fort on black rock. No captives are drawn here, and no cheer
 //   Palmares   free villages climbing a green mountainside behind palisades
+import { BUILDINGS } from './buildings.js';
 import { sh } from '../../core/paintkit.js';
 import { land, pal, slab, cobble, earth, grass, planks, water, furrow, mix, inBox, hash, noise, step, fineAt, castersOf, stamp } from '../../core/terrain.js';
 import { masonry, bank } from '../../core/height.js';
@@ -60,7 +61,7 @@ const KONGO = {
     { sprite: 't_woman2', path: [[38, 12.4], [29, 12.6], [23, 12.4]], speed: 17, pause: 2600 }, { sprite: 't_farmer', path: [[4, 11.6], [12, 12.4], [18, 12.4]], speed: 17, pause: 3000 },
     { sprite: 'k_coastkid', path: [[11, 10.4], [15.6, 10.2]], speed: 33, pause: 1100 }, { sprite: 'k_goat', path: [[36, 12.8], [38, 13.2]], speed: 7, beat: 340, pause: 5000 },
   ],
-  hens: [[560, 176], [574, 170], [110, 160]], smoke: [[130, 14], [560, 74]],
+  hens: [[560, 176], [574, 170], [110, 160]], smoke: [[552, 62], [616, 80]],
 };
 
 // ------------------------------------------------------------ Benin City
@@ -92,7 +93,7 @@ const BENIN = {
   rise: BRISE, haze: [120, '#f4d0a8', 0.36], drop: gone('c13_tree'), front: [['t_front', 60, 514], ['t_front', 220, 518], ['t_front', 420, 516], ['t_front', 640, 514]],
   set: [
     ['t_beninrow', 352, 46, 2, 1, 39, 1], ['t_umbrella', 392, 162, 24, 9, 24, 9],
-    ['t_house', 60, 370, 2, 20, 5, 22], ['t_house', 210, 372, 11, 21, 15, 22], ['t_house', 480, 372, 28, 21, 32, 22], ['t_house', 660, 366, 39, 21, 41, 22], ['t_giant', 290, 392, 18, 24, 18, 24], ['t_tree', 420, 342, 26, 20, 26, 20], ['t_tree', 550, 384, 34, 23, 34, 23],
+    ['t_house', 60, 370, 2, 20, 5, 22], ['b_red2', 210, 372, 11, 21, 15, 22], ['b_red3', 480, 372, 28, 21, 32, 22], ['b_red4', 660, 366, 39, 21, 41, 22], ['t_giant', 290, 392, 18, 24, 18, 24], ['t_tree', 420, 342, 26, 20, 26, 20], ['t_tree', 550, 384, 34, 23, 34, 23],
     ['t_mat', 520, 288, 31, 17, 33, 17], ['t_pots', 150, 292, 8, 17, 10, 17], ['t_pots', 620, 420, 37, 25, 39, 25], ['t_yam', 170, 432, 10, 26, 11, 26], ['t_yam', 440, 432, 27, 26, 28, 26],
   ],
   tiles: {}, walls: [],
@@ -101,7 +102,7 @@ const BENIN = {
     { sprite: 't_woman', path: [[4, 16], [18, 16.2], [30, 15.8]], speed: 18, pause: 2600 }, { sprite: 't_woman2', path: [[40, 16.2], [22, 16.4], [22, 21.6]], speed: 17, pause: 2800 }, { sprite: 't_cloth', path: [[27.4, 13.4], [24, 14.6]], speed: 14, pause: 4000 },
     { sprite: 'k_coastkid', path: [[24, 22.4], [30, 23.6], [24, 25.4]], speed: 34, pause: 900 }, { sprite: 'k_goat', path: [[14, 23.8], [16.4, 24]], speed: 7, beat: 340, pause: 5200 },
   ],
-  hens: [[250, 384], [262, 376], [600, 380]], smoke: [[86, 96], [150, 98]], fires: [[64, 158, 26]],
+  hens: [[250, 384], [262, 376], [600, 380]], smoke: [[98, 72], [136, 66]], fires: [[97, 162, 26]],
 };
 
 // ------------------------------------------------------------ Kumasi
@@ -140,7 +141,7 @@ const KUMASI = {
     { sprite: 't_woman2', path: [[5, 15.8], [16, 15.6], [27, 15.8]], speed: 18, pause: 2600 }, { sprite: 't_woman', path: [[39, 16], [30, 15.8], [28.4, 10.6]], speed: 17, pause: 2800 },
     { sprite: 'k_coastkid', path: [[24, 18.4], [22, 20.6], [25, 21]], speed: 34, pause: 900 }, { sprite: 'k_goat', path: [[24.4, 25.2], [27, 25.5]], speed: 7, beat: 340, pause: 5200 },
   ],
-  hens: [[560, 176], [572, 182], [150, 376]], smoke: [[130, 40], [480, 24], [600, 44], [166, 168]],
+  hens: [[560, 176], [572, 182], [150, 376]], smoke: [[130, 32], [480, 16], [600, 32], [166, 168]],
 };
 
 // ------------------------------------------------------------ El Mina
@@ -213,6 +214,11 @@ const PALMARES = {
     { sprite: 't_guard', path: [[27, 13], [34, 13]], speed: 17, pause: 3000 }, { sprite: 't_guard', path: [[11, 13], [19, 13]], speed: 17, pause: 3400 }, { sprite: 't_woman', path: [[12, 21], [21, 21.4], [21.4, 15]], speed: 18, pause: 2600 },
     { sprite: 'k_coastkid', path: [[24, 21], [30, 21.8], [27, 23.4]], speed: 34, pause: 900 }, { sprite: 'k_goat', path: [[17, 24], [19, 24.6]], speed: 7, beat: 340, pause: 5200 },
   ],
-  hens: [[250, 420], [262, 428], [470, 214]], smoke: [[186, 130], [280, 146], [456, 146], [218, 356], [504, 356]],
+  hens: [[250, 420], [262, 428], [470, 214]], smoke: [[186, 118], [280, 144], [456, 134], [218, 354], [504, 354]],
 };
 export const WORLDS = { kongo: KONGO, benin: BENIN, kumasi: KUMASI, elmina: ELMINA, palmares: PALMARES };
+// the redrawn buildings stand in for the old ones. Kongo and Palmares no longer share a hut, and neighbours differ
+Object.assign(KONGO.art, BUILDINGS); BENIN.art.t_house = BUILDINGS.t_house;
+Object.assign(KONGO.swap, { c13_hut: 'b_hutk1', 'c13_hut@38': 'b_hutk2', 'c13_hut@5': 'b_hutk3', 'c13_hut@37': 'b_hutk4' });
+KUMASI.swap = { 'c13_asantehouse@15': 'b_asante2', 'c13_asantehouse@30': 'b_asante3', 'c13_asantehouse@37': 'b_asante4', 'c13_asantehouse@37,22': 'b_asante6', 'c13_asantehouse@7': 'b_asante5' };
+PALMARES.swap = { 'c13_hut@17': 'b_hutp2', 'c13_hut@28': 'b_hutp3', 'c13_hut@34': 'b_hutp4', 'c13_hut@13': 'b_hutp5', 'c13_hut@31': 'b_hutp6', 'c13_palisade@11': 'b_stakes2', 'c13_palisade@14': 'b_stakes3', 'c13_palisade@33': 'b_stakes3', 'c13_palisade@36': 'b_stakes2' };
