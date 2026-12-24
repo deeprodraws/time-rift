@@ -32,6 +32,9 @@ import { updatePlaques, readPlaque, nearPlaque } from '../core/plaques.js';
 import { Guide } from '../core/guide.js';
 import { Travel } from '../core/travel/index.js';
 import { keptMap } from '../core/mapkeep.js';
+
+// Chapters 16 to 21 lay their own ground in every area that has these settings, so the shared one is not painted there.
+const OWN_GROUND = ['c16', 'c17', 'c18', 'c19', 'c20', 'c21'];
 import { dirOf, heroFrame, sheetFor, DIR_SOUTH } from '../core/heroanim.js';
 import { goHome } from '../core/launch.js';
 import { sfx } from '../core/sfx.js';
@@ -234,8 +237,10 @@ export default class WorldScene extends Phaser.Scene {
       const cols = Math.max(...this.rows.map(r => r.length)), rows = this.rows.length;
       this.map = { width: cols * TILE, height: rows * TILE, cols, rows };
     } else {
-      this.map = keptMap(this, 'worldmap', this.mapSig(painted), () => (this.mod && this.mod.paintMap
-        ? this.mod.paintMap(this, 'worldmap', painted, { indoor: this.indoor, style: area.style }) : this.paintArea(painted, area)));
+      const own = !this.indoor && this.code && this.code.enterArea && OWN_GROUND.some(k => area[k]);
+      this.map = own ? paintMap(this, 'worldmap', painted, { topOnly: true })
+        : keptMap(this, 'worldmap', this.mapSig(painted), () => (this.mod && this.mod.paintMap
+          ? this.mod.paintMap(this, 'worldmap', painted, { indoor: this.indoor, style: area.style }) : this.paintArea(painted, area)));
     }
     this.layer = this.add.container(0, 0).setScale(this.Z);
     this.ground = this.add.image(0, 0, this.groundKey).setOrigin(0);
@@ -376,6 +381,10 @@ export default class WorldScene extends Phaser.Scene {
     this.showBanner(area);
     if (area.enter) this.apply(area.enter);
     if (this.mod) this.mod.enterArea(id, area, fromExit);
+    if (this.groundKey === 'worldmap' && this.ground.width === 1) {      // it brought no ground after all
+      this.paintArea(painted, area);
+      this.ground.setTexture('worldmap');
+    }
     this.save();
   }
 

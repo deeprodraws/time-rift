@@ -4,6 +4,7 @@
 // of the whole map. Then it plays one area: dash, ride, and an anchor jump.
 // AREAS=a,b keeps to those areas. TRAVEL_EVAL=file.js runs that file in the page instead (S is the world);
 // SLOW=4 makes the processor act four times slower, like a Chromebook.
+// PROFILE=file.json records which functions the processor spends its time in while that file runs.
 // CAST=1 counts how many different pictures reached the screen between the two times in window.BUSY.
 // FILM=12 then takes that many pictures in a row.
 const { spawn } = require('child_process'), fs = require('fs'), path = require('path'), http = require('http'), os = require('os');
@@ -47,7 +48,7 @@ const server = http.createServer((q, res) => { const u = decodeURIComponent(new 
       await ev(`window.S=${F}; window.hush=()=>{ for(let i=0;i<40&&S.dialog.active;i++) S.dialog.hide?S.dialog.hide():S.dialog.advance(); S.dialog.active=false; S.dialog.justClosed=false; if(S.overlay) S.closeOverlay(); if(S.quiz) S.quiz=null; }; 1`);
       if (process.env.SLOW) await send('Emulation.setCPUThrottlingRate', { rate: +process.env.SLOW });
       if (process.env.CAST) { cast.on = 1; await send('Page.startScreencast', { format: 'jpeg', quality: 40, everyNthFrame: 1 }); }
-      if (process.env.TRAVEL_EVAL) { await sleep(1500); console.log(id, await ev(fs.readFileSync(process.env.TRAVEL_EVAL, 'utf8'))); if (cast.on) { const [from, to] = await ev('window.BUSY || [0, 0]'), f = cast.got.filter(x => x[0] >= from && x[0] <= to); console.log(`screen while busy for ${Math.round(to - from)} ms: ${f.length} pictures, ${new Set(f.map(x => x[1])).size} different`); } await shot(`${id}.eval.png`); for (let i = 0; i < +(process.env.FILM || 0); i++) { await shot(`film${String(i).padStart(2, '0')}.png`); await sleep(60); } console.log('errors:', errors.length ? [...new Set(errors)].slice(0, 5) : 'none'); errors.length = 0; continue; }
+      if (process.env.TRAVEL_EVAL) { await sleep(1500); if (process.env.PROFILE) { await send('Profiler.enable'); await send('Profiler.setSamplingInterval', { interval: 500 }); await send('Profiler.start'); } console.log(id, await ev(fs.readFileSync(process.env.TRAVEL_EVAL, 'utf8'))); if (process.env.PROFILE) fs.writeFileSync(process.env.PROFILE, JSON.stringify((await send('Profiler.stop')).result.profile)); if (cast.on) { const [from, to] = await ev('window.BUSY || [0, 0]'), f = cast.got.filter(x => x[0] >= from && x[0] <= to); console.log(`screen while busy for ${Math.round(to - from)} ms: ${f.length} pictures, ${new Set(f.map(x => x[1])).size} different`); } await shot(`${id}.eval.png`); for (let i = 0; i < +(process.env.FILM || 0); i++) { await shot(`film${String(i).padStart(2, '0')}.png`); await sleep(60); } console.log('errors:', errors.length ? [...new Set(errors)].slice(0, 5) : 'none'); errors.length = 0; continue; }
       const only = process.env.AREAS && process.env.AREAS.split(',');
       const info = await ev(`[Object.keys(S.world.areas)${only ? `.filter(a=>${JSON.stringify(only)}.includes(a))` : ''}]`); let played = false;
       for (const area of info[0]) {
