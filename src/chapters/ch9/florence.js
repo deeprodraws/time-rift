@@ -73,13 +73,13 @@ const cypress = p => tree(p, 20, 58, [[10, 44, 7, 9], [10, 33, 7, 10], [10, 22, 
 
 export const FLORENCE = {
   ground,
-  art: { c9_florrow: [496, 66, p => houseRow(p, 496, 66, { seed: 9, cols: ['#dcb880', '#cf9f68', '#e4cfa6', '#c8906a', '#d8c294'], roofs: ['#b8603f', '#a95538', '#c4704a'], shuts: ['#5f7a5a', '#7a5238', '#6a5a48'] })], c9_belltower: [44, 126, tower], c9_cypress: [20, 58, cypress], c9_statueB: [30, 58, statue] },
+  art: { c9_florrow: [496, 66, p => houseRow(p, 496, 66, { seed: 9, cols: ['#dcb880', '#cf9f68', '#e4cfa6', '#c8906a', '#d8c294'], roofs: ['#b8603f', '#a95538', '#c4704a'], shuts: ['#5f7a5a', '#7a5238', '#6a5a48'] })], c9_cypress: [20, 58, cypress], c9_statueB: [30, 58, statue] },
   set: [
-    ['c9_florrow', 336, 62, 6, 1, 36, 3], ['c9_belltower', 448, 130, 27, 5, 28, 7],
+    ['c9_florrow', 336, 62, 6, 1, 36, 3], ['b_bell', 448, 130, 27, 5, 28, 7],
     ['k_bricks', 60, 126, 2, 7, 4, 7], ['k_marble', 126, 112, 7, 6, 8, 6], ['k_lime', 178, 104, 10, 6, 11, 6], ['k_timber', 188, 142, 10, 8, 12, 8], ['k_bricks', 92, 92, 5, 5, 6, 5], ['k_saw', 60, 158, 3, 9, 4, 9],
-    ['k_stallB', 344, 318, 20, 19, 22, 19], ['k_cloths', 576, 212, 34, 12, 37, 12], ['k_cloths', 576, 250, 34, 14, 37, 14],
+    ['b_stallT', 344, 318, 20, 19, 22, 19], ['k_cloths', 576, 212, 34, 12, 37, 12], ['k_cloths', 576, 250, 34, 14, 37, 14],
     ['k_hedge', 238, 350, 13, 20, 16, 21], ['k_hedge', 436, 350, 25, 20, 28, 21], ['k_hedge', 238, 394, 13, 23, 14, 24, { flip: 1 }], ['k_hedge', 436, 394, 26, 23, 28, 24, { flip: 1 }],
-    ['k_fountain', 336, 374, 20, 22, 21, 22], ['k_roses', 290, 344], ['k_roses', 384, 344], ['k_roses', 384, 392], ['k_well', 80, 356, 4, 21, 5, 21],
+    ['k_fountain', 336, 374, 20, 22, 21, 22], ['k_roses', 290, 344], ['k_roses', 384, 344], ['k_roses', 384, 392], ['b_wellF', 80, 356, 4, 21, 5, 21],
     ['k_cart', 184, 384, 10, 23, 12, 23],
   ],
   swap: { 'c9_statue@19': 'c9_statueB' },

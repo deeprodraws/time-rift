@@ -70,9 +70,9 @@ function surf(S) { return land(S, 'c9_africsurf', { at: (x, y) => (y > 98 && y <
 export const AFRICA = {
   ground,
   art: { c9_baobab: [108, 120, baobab], c9_ahutA: [58, 54, hut('#a8482e', 1)], c9_ahutB: [58, 54, hut('#3f6a7a', 0)], c9_scrubA: [26, 27, scrub(0)], c9_scrubB: [26, 27, scrub(1)], c9_china: [58, 27, china], c9_trade: [52, 27, trade], c9_apot: [26, 30, pot(0)], c9_apot_w: [26, 30, pot(1)] },
-  swap: { 'c9_hut@8': 'c9_ahutA', 'c9_hut@13': 'c9_ahutB' },
+  swap: { 'c9_hut@8': 'b_coralA', 'c9_hut@13': 'b_coralC' },
   set: [
-    ['c9_baobab', 454, 384, 27, 22, 29, 23, { fade: 1 }], ['c9_ahutB', 292, 290, 17, 17, 19, 17],
+    ['c9_baobab', 454, 384, 27, 22, 29, 23, { fade: 1 }], ['b_coralB', 292, 290, 17, 17, 19, 17],
     ['c9_apot', 200, 296, 12, 17, 12, 18], ['c9_china', 236, 180, 13, 10, 16, 10], ['c9_trade', 168, 206, 9, 12, 11, 12], ['k_basket', 268, 300], ['k_basket', 118, 380], ['k_upboat', 648, 166, 39, 10, 41, 10], ['k_woodpile', 250, 392, 14, 23, 16, 24],
   ],
   tiles: { T: ['c9_scrubA', 'c9_scrubB'], W: 'k_fence' }, behind: S => S.c9.herd,
