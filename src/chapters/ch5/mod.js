@@ -20,11 +20,23 @@ import { music } from '../../core/music.js';
 import { W, H } from '../../config.js';
 import { paintCh5Map, ch5Tiles, WATER } from './painter.js';
 import { makeCh5Art, BUILDINGS } from './art.js';
+import { WORLDS } from './worlds.js';
+import { buildWorld, tickWorld, paintWorlds } from '../../core/worldkit.js';
+
+// The painted places come first: their pictures stand in for the older ones in art.js.
+const paintAll = game => { paintWorlds({ textures: game.textures }, WORLDS); makeCh5Art(game); };
+// A painted place brings its own ground, so the tile painter only has to say how big the map is.
+const blank = (sc, key, rows) => {
+  for (const k of [key, key + '_b', key + '_top']) if (sc.textures.exists(k)) sc.textures.remove(k);
+  sc.textures.createCanvas(key, 8, 8);
+  const cols = Math.max(...rows.map(r => r.length));
+  return { width: cols * TILE, height: rows.length * TILE, cols, rows: rows.length };
+};
 
 export function prepare() {
   // Recorded cutscene track (made with ElevenMusic). Falls back to the chiptune if the file fails.
   if (music.addFiles) music.addFiles({ ch5_story: 'assets/music/ch5/ch5-story.mp3' }, { ch5_story: 'caravan' });
-  if (window.timeRift) makeCh5Art(window.timeRift);
+  if (window.timeRift) paintAll(window.timeRift);
 }
 
 const DIRS = { N: [0, -1], E: [1, 0], S: [0, 1], W: [-1, 0] };
@@ -58,10 +70,10 @@ export default class Ch5Mod {
     this.anims = [];
     this.sortUI = null;
     this.hintText = '';
-    makeCh5Art(scene.game);
+    paintAll(scene.game);
     this.makeGuide();
     // WorldScene calls these without "this", so they are arrow functions.
-    this.paintMap = (sc, key, rows, o) => (o.indoor ? paintMap(sc, key, rows, o) : paintCh5Map(sc, key, rows, o));
+    this.paintMap = (sc, key, rows, o) => (WORLDS[sc.state.area] ? blank(sc, key, rows) : o.indoor ? paintMap(sc, key, rows, o) : paintCh5Map(sc, key, rows, o));
     this.tilesFor = indoor => (indoor ? tilesFor(true) : ch5Tiles(this));
     const kb = scene.input.keyboard;
     scene.events.on('postupdate', this.post, this);
@@ -233,13 +245,21 @@ export default class Ch5Mod {
     if (this.nightLayer) { this.nightLayer.destroy(true); this.nightLayer = null; }
     // Even-width buildings sit half a tile over so they line up with the tiles under them.
     s.props.forEach(p => { if (p.def.dx) p.img.x += p.def.dx; });
+    // The painted place, see worlds.js. Its houses can differ from the ones the chapter data names.
+    const w = WORLDS[id], seen = {};
+    this.scene = w ? buildWorld(s, w) : null;
+    if (w) s.props.forEach(p => {
+      const k = p.def.sprite, list = (w.as || {})[k];
+      if (list) { p.img.setTexture(list[(seen[k] = (seen[k] ?? -1) + 1) % list.length]); }
+      if ((w.fade || []).includes(k)) this.scene.fades.push(p.img);
+    });
     // Anything with a second picture (a loom, a wheel, a puppet show) moves.
     s.props.forEach(p => { if (s.textures.exists(p.def.sprite + '_w')) this.anims.push(p); });
     // Saved while sailing? Then you are still in your boat.
     const ch = s.tileAt(s.px, s.py);
     this.sailing = !area.indoor && WATER.has(ch);
     if (this.sailing) s.playerSh.setVisible(false);
-    if (!area.indoor) this.buildingShadows();
+    if (!area.indoor && !w) this.buildingShadows();
     if (area.night) this.lights();
     if (area.guards) this.setupGuards(area);
     if (area.canal) this.setupCanal(area.canal);
@@ -284,7 +304,7 @@ export default class Ch5Mod {
     const spots = [];
     s.rows.forEach((row, ty) => { for (let tx = 0; tx < row.length; tx++) if (row[tx] === 'L') spots.push({ x: tx * TILE + 8, y: ty * TILE - 4, lamp: 1, r: 76 }); });
     (this.area.glows || []).forEach(([tx, ty, sc]) => spots.push({ x: tx * TILE + 8, y: ty * TILE + 8, r: 58 * (sc || 1.4) }));
-    const [col, a] = this.area.tint || [0x080c2c, 0.5];
+    const [col, a] = (WORLDS[s.state.area] || {}).night || this.area.tint || [0x080c2c, 0.5];
     s.tintRect.setFillStyle(col, 0);
     this.nightLayer.add(nightLight(s, spots.map(l => ({ ...l, y: l.y + (l.lamp ? 8 : 0) })), col, a));
     spots.filter(l => l.lamp).forEach(l => lamp(s, l.x, l.y - 13, { r: 46, a: 0.22, drop: 27, over: this.nightLayer }));
@@ -425,8 +445,8 @@ export default class Ch5Mod {
     if (!on) { cn.green[i].forEach(o => o.destroy()); cn.green[i] = null; return; }
     const imgs = [];
     for (let ty = y0; ty <= y1; ty++) for (let tx = x0; tx <= x1; tx++) {
-      const img = s.add.image(tx * TILE, ty * TILE, 'b5_greenfield').setOrigin(0).setAlpha(quiet ? 1 : 0);
-      s.shadows.addAt(img, 0);
+      const img = s.add.image(tx * TILE, ty * TILE, ['b5_greenfield', 'w_barleyB', 'w_barleyC'][(tx * 7 + ty * 5 + ((tx * ty) >> 1)) % 3]).setOrigin(0).setAlpha(quiet ? 1 : 0);
+      s.shadows.addAt(img, this.scene ? 1 : 0);   // over the painted ground
       if (!quiet) s.tweens.add({ targets: img, alpha: 1, duration: 900, delay: (tx - x0 + ty - y0) * 40 });
       imgs.push(img);
     }
@@ -634,7 +654,9 @@ export default class Ch5Mod {
   post(time) {
     const s = this.s;
     if (!this.area || !s.player || !s.player.scene) return;
+    if (this.scene) tickWorld(s, this.scene, time);
     if (this.sailing) {
+      if (s.through) s.through.setAlpha(0);   // the faint hero drawn through walls would stand in the sail
       if (this.lastX !== undefined && Math.abs(s.px - this.lastX) > 0.01) this.flip = s.px < this.lastX;
       s.player.setTexture('b5_dhow' + (Math.floor(time / 400) % 2 ? '_w' : '')).setFlipX(!!this.flip)
         .setPosition(Math.round(s.px), Math.round(s.py) + 6 + Math.round(Math.sin(time / 500)));

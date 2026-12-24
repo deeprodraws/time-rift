@@ -107,7 +107,7 @@ function outline(c, w, h) {
 }
 
 function canvasTex(tm, key, w, h, paint, o = {}) {
-  if (tm.exists(key)) tm.remove(key);
+  if (tm.exists(key)) return;   // already drawn in buildings.js or goods.js
   const tex = tm.createCanvas(key, w, h), c = tex.getContext();
   const R = (col, x, y, rw = 1, rh = 1) => { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), rw, rh); };
   paint(R, c);
@@ -633,7 +633,7 @@ export function makeCh5Art(game) {
   const tm = game.textures;
   const scene = { textures: tm };
   Object.entries(CAST).forEach(([k, d]) => { if (!tm.exists(k)) makePerson(scene, k, d); });
-  if (tm.exists('b5_palace')) return;
+  if (tm.exists('b5_cone')) return;
   const mud = WALLC.mud, white = WALLC.white;
   house(tm, 'b5_house1', 4, 5, mud, 11, { awning: ['#b8242c', '#f4ead0'], plant: true });
   house(tm, 'b5_house2', 4, 5, mud, 12, { doorX: 8, windows: [[30, 30], [46, 30]], lattice: '#4a6a3a' });

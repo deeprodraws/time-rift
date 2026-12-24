@@ -247,3 +247,6 @@ export const BUILDINGS = {
   c15_mpavilion: hall, c15_icecart: icecart, c15_pachisi: pachisi, y_taj: taj, y_tmin: tajMinaret, y_mTower: drumTower(sandstone, '#d8785c', ['#d8785c', MARBLE]),
   y_mN: wallRun(704, sandstone, vine('#96402c', '#f0d8c0', '#f0d8c0', 12), '#d8785c'), y_mA: wallSide(15, sandstone, '#d8785c'), y_mB: wallSide(6, sandstone, '#d8785c'), y_mC: wallSide(24, sandstone, '#d8785c'),
 };
+
+// shared with the other chapters that build in brick, tile and marble (chapter 5)
+export { build, make, line, sack, dark, glow, point, cusped, glazed, vine, marble, finial, bulb, smooth, arabesque, chhatri, merlons, niche, comb, planks2, awning, hang, cloth, heap, rug, pennon, wheel, wallRun, wallSide, relief, lit };
