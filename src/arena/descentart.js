@@ -6,79 +6,24 @@
 // at half size.
 
 import { W } from '../config.js';
-import { Pic, ramp, mix, tone, hash, noise, rockAt } from './raster.js';
-import { AGES_ART, farViews, nearViews, hangings, buried, PW, GY, HOLE } from './descentages.js';
+import { Pic, ramp, tone, hash, noise } from './raster.js';
+import { AGES_ART, GY } from './descentages.js';
+import { BAND } from './shaftpaint.js';
+import { startShaft, takeView, stillComing } from './shaftjobs.js';
 import { addFire, lightTex } from './fire.js';
 import { zoom } from '../core/pixel.js';
 
-export const BAND = 300;               // height of one age
+export { BAND };
 export const G = GY / 2;               // where its ground is
-const FAR = 24;                        // the far view hangs over by this much
 const LAST = AGES_ART.length - 1;
-const COUNT = AGES_ART.length;
 
 // At an odd zoom half-size pixels fall between screen pixels, so soften those.
 const show = (scene, pic, key) => pic.texture(scene, key, zoom % 2 === 1);
 
-function paintFar(scene, i) {
-  const key = `descent_far${i}`;
-  if (scene.textures.exists(key)) return key;
-  const p = new Pic(PW, (BAND + FAR) * 2);
-  p.sky(AGES_ART[i].sky);
-  farViews[i](p);
-  return show(scene, p, key);
-}
-
-const ROCK = AGES_ART.map(a => ramp(...a.rock)), TOP = AGES_ART.map(a => ramp(...a.top));
-
-function paintNear(scene, i) {
-  const key = `descent_near${i}`;
-  if (scene.textures.exists(key)) return key;
-  const p = new Pic(PW, BAND * 2), end = BAND * 2, R = ROCK[i], T = TOP[i], below = ROCK[Math.min(i + 1, LAST)], last = i === LAST;
-  nearViews[i](p);
-
-  // the cavern: a roof of rock, walls at both sides, the ground, and the shaft
-  // going on through it, with its back wall in shadow
-  const ceiling = x => (i ? 14 + ((x - 480) / 480) ** 2 * 34 + noise(x / 34, i) * 20 + noise(x / 9, i + 5) * 7 : 0);
-  const side = y => (i ? 9 : Math.max(0, (y - 400) / 14)) + (i ? 1 : Math.min(1, y / 500)) * (noise(y / 40, i + 20) * 24 + noise(y / 10, i + 30) * 8);
-  const lip = (y, s) => (last ? -1e4 * s : (noise(y / 13, i + 40 + s) - 0.4) * 15 - (y - GY < 10 ? (10 - (y - GY)) * 0.5 : 0));
-  for (let y = 0; y < end; y++) {
-    const s0 = side(y), s1 = side(y + 300), l = HOLE[0] + lip(y, 1), e = HOLE[1] - lip(y, -1);
-    for (let x = 0; x < PW; x++) {
-      const L = x < 480 ? 1 : -1, d = y - GY, roof = ceiling(x) - y, wall = Math.max(s0 - x, s1 - (PW - 1 - x));
-      const inside = last ? false : x >= l && x < e;
-      if (d >= 0 && !inside) {
-        const grain = noise(x / 5, y / 3) - 0.5;
-        if (d < 9 + noise(x / 12, i) * 7) p.px(tone(T, 0.82 - d / 17 + grain * 0.5, x, y), x, y);
-        else p.px(tone(noise(x / 8, y / 6) * 0.5 + (y - GY) / 76 > 1.02 ? below : R, rockAt(x + i * 137, y + i * 61, L) + 0.06 - (d < 20 ? 0.12 : 0), x, y), x, y);
-      } else if (d >= 0) {
-        const n = Math.min(x - l, e - x) / 150;
-        p.px(tone(d > 52 ? below : R, rockAt(x + 400 + i * 137, y + i * 61, 0, 34, 20) * 0.42 + n * 0.1 - 0.02 - (d < 6 ? 0.1 : 0), x, y), x, y);
-      } else if (roof > 0 || wall > 0) {
-        const in1 = roof > 0 && x > HOLE[0] + 6 && x < HOLE[1] - 6;
-        p.px(tone(R, in1 ? rockAt(x + 400 + i * 137, y + i * 61, 0, 34, 20) * 0.42 : rockAt(x + i * 137, y + i * 61, L) - Math.min(0.2, Math.max(roof, wall) / 160), x, y), x, y);
-      }
-    }
-  }
-  if (i) hangings(p, i, ceiling);
-  if (!last) {
-    // old carved signs on the back wall, still glowing
-    for (let k = 0; k < 9; k++) {
-      const x = 384 + k * 24, y = 562 - Math.round(Math.cos((k - 4) / 4) * 8);
-      for (let b = 0; b < 12; b++) if (hash(k * 5 + i, b) > 0.42) { const u = b % 3, v = Math.floor(b / 3); p.rect('#4cc8e8', x - 5 + u * 4, y + v * 4, 3, 2); if (hash(b, k) > 0.5) p.rect('#4cc8e8', x - 5 + u * 4, y + v * 4, 2, 5); }
-      p.lamp(x, y + 7, 20, '#40b8e8', 0.32);
-    }
-  }
-  [44, 150, 236, 676, 792, 884].forEach((x, k) => {
-    const a = x + hash(k, i) * 30, b = GY + 28 + hash(k, i + 9) * 16;
-    p.oval(R[0], a + 9, b + 9, 16, 13); p.oval(R[1], a + 9, b + 10, 14, 11);
-    if (k % 3 === i % 3) for (const [u, h, t] of [[2, 15, -4], [9, 20, 0], [16, 13, 4]]) {      // a pocket of crystals
-      const C = ramp('#183c6c', '#48b8e0', '#e8ffff');
-      p.slab([[a + u - 3, b + 18], [a + u - 3 + t, b + 21 - h], [a + u + t, b + 16 - h], [a + u + 3 + t, b + 21 - h], [a + u + 3, b + 18]], C, { side: 0.8 }); p.lamp(a + 9, b + 9, 22, '#48b8e0', 0.14);
-    } else buried[i](p, a, b);
-  });
-  p.finish({ rim: AGES_ART[i].light, a: i === LAST ? 0.34 : 0.46, line: AGES_ART[i].line });
-  return show(scene, p, key);
+// One age's far or near view, from the background thread, or painted here and now.
+function view(scene, what, i) {
+  const key = `descent_${what}${i}`;
+  return scene.textures.exists(key) ? key : show(scene, takeView(what, i), key);
 }
 
 // The stone disc the diver rides down on, `s` times the plain size.
@@ -182,6 +127,7 @@ function shift(p, dx, dy) {
 // far down the top of the screen is. The ages below are painted one at a time in
 // the next moments, so opening the game never waits for all of them.
 export function buildShaft(scene) {
+  startShaft();
   for (const k in sprites) {
     const key = 'descent_' + k, [w, h, draw] = sprites[k];
     if (scene.textures.exists(key)) continue;
@@ -196,14 +142,19 @@ export function buildShaft(scene) {
   root.add(near);
   const done = new Set(), todo = [];
   const paint = {
-    far: i => far[i].addAt(scene.add.image(0, 0, paintFar(scene, i)).setOrigin(0).setScale(0.5), 0),
-    near: i => near.addAt(scene.add.image(0, i * BAND, paintNear(scene, i)).setOrigin(0).setScale(0.5).setData('age', i), 0)
+    far: i => far[i].addAt(scene.add.image(0, 0, view(scene, 'far', i)).setOrigin(0).setScale(0.5), 0),
+    near: i => near.addAt(scene.add.image(0, i * BAND, view(scene, 'near', i)).setOrigin(0).setScale(0.5).setData('age', i), 0)
   };
   const need = (what, i) => { if (!done.has(what + i)) { done.add(what + i); paint[what](i); } };
   AGES_ART.forEach((_, i) => todo.push(['far', i], ['near', i]));
   need('far', 0); need('near', 0);
   near.add(life);
-  const queue = scene.time.addEvent({ delay: 90, loop: true, callback: () => { while (todo.length && done.has(todo[0].join(''))) todo.shift(); if (todo.length) need(...todo.shift()); else queue.remove(); } });
+  // The other ages, one at a time and out of sight, as the background thread delivers them.
+  const queue = scene.time.addEvent({ delay: 90, loop: true, callback: () => {
+    while (todo.length && done.has(todo[0].join(''))) todo.shift();
+    if (!todo.length) queue.remove();
+    else if (scene.textures.exists('descent_' + todo[0].join('')) || !stillComing(...todo[0])) need(...todo.shift());
+  } });
 
   const put = (c, key, x, y) => { const o = scene.add.image(x, y, 'descent_' + key).setScale(0.5); c.add(o); return o; };
   const walk = { rider: 100, camel: 210, bird: 130 };

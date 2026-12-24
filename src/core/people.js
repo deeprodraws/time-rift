@@ -450,8 +450,9 @@ export function paintPeople(scene, table) {
   });
 }
 
-export function makePeople(scene) {
-  paintPeople(scene, PEOPLE);
+// The built-in cast, one person per step (adventure.js).
+export function* peopleSteps(scene) {
+  for (const key of Object.keys(PEOPLE)) { paintPeople(scene, { [key]: PEOPLE[key] }); yield; }
   // Soft shapes used for depth: ground shadows, drifting cloud shadows, a vignette.
   const blob = (key, w, h, a, col = '24,12,48') => canvas(scene, key, w, h, (P, c) => {
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {

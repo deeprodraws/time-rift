@@ -77,7 +77,6 @@ export default class MenuScene extends Phaser.Scene {
     const ghost = txt(this, W / 2 + 2, 22, 'TIME RIFT', { title: true, size: 24, ox: 0.5, oy: 0.5, color: '#7b3fe4' }).setDepth(4);
     this.tweens.add({ targets: [title, ghost], y: '+=2', duration: 1200, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
     txt(this, W / 2, 39, 'AP World History Boss Raid', { ox: 0.5, oy: 0.5, color: '#c9b8ff' }).setDepth(5);
-    txt(this, W - 4, 2, 'Music made with ElevenMusic', { ox: 1, size: 10, color: '#4f4a72' }).setDepth(5);
 
     this.page = this.add.container(0, 0);
     this.status = txt(this, W / 2, H - 10, '', { ox: 0.5, oy: 0.5, color: '#ff8a8a' }).setDepth(30);

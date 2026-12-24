@@ -1,64 +1,94 @@
-// Loads the chapter list and the asset manifest, then fills in placeholder
-// art for every sprite the manifest does not provide.
+// Opens the first screen, then stays on unseen as the loader for the later stages
+// (core/stages.js): it holds the file list, fetches pictures and does the painting.
 
 import { firstScene } from '../front.js';
-import { fitCamera } from '../core/pixel.js';
-import { makePlaceholders } from '../core/textures.js';
-import { makePeople } from '../core/people.js';
-import { txt } from '../core/ui.js';
-import { W, H } from '../config.js';
+import { topPainted } from '../arena/shaftjobs.js';
+import { need, onReady, setLoader, hurry, isRushed } from '../core/stages.js';
+
+const MANIFEST = ['json', 'manifest', 'assets/manifest.json'];
+const QUIET = 5, HURRIED = 60;      // milliseconds of painting a frame
 
 export default class BootScene extends Phaser.Scene {
   constructor() { super('Boot'); }
 
-  preload() {
-    this.load.json('chapterIndex', 'data/chapters/index.json');
-    this.load.json('manifest', 'assets/manifest.json');
-    this.load.json('npcs', 'assets/people/npcs.json');
-    this.load.json('riftMap', 'assets/rift/rift.json');
-    this.load.image('keeper', 'assets/people/keeper.png');   // PixelLab, the Codex's Lantern Keeper
+  async create() {
+    this.scene.setVisible(false);
+    setLoader(this);
+    const demo = window.TR_DEMO === 'codex', first = firstScene(location.search);
+    const say = (pct, text) => window.trLoad && window.trLoad(pct, text);
+    try {
+      if (demo || first !== 'Front') {
+        hurry(true);
+        say(60, 'Opening the rift...');
+        await need('adventure');
+        hurry(false);
+        if (demo) (await import('../progress/demo.js')).startCodexDemo(this);
+        else this.scene.start(first);
+      } else {
+        say(70, 'Loading pictures...');
+        const data = ['entries', 'prompts'].map(n => ['json', 'arena' + n[0].toUpperCase() + n.slice(1), `data/arena/${n}.json`]);
+        await this.fetch([MANIFEST, ...data]);       // the dive's questions, before it opens
+        await Promise.all([this.pictures(key => key.startsWith('hero_knight')), topPainted()]);
+        this.scene.launch(first);
+        onReady('adventure', () => this.scene.stop());      // its work is done
+      }
+    } catch (err) {
+      console.error(err);
+      say(100, 'The game did not load. Check your internet, then reload the page.');
+      return;
+    }
+    if (window.trLoaded) window.trLoaded();
   }
 
-  create() {
-    fitCamera(this);
-    txt(this, W / 2, H / 2, 'Loading...', { ox: 0.5, oy: 0.5 });
+  // ---------- files ----------
 
-    const manifest = this.cache.json.get('manifest') || {};
-    const images = manifest.images || {};
-    const sheets = manifest.sheets || {};   // spritesheets: { key: { file, w, h } }
-    const keys = Object.keys(images).concat(Object.keys(sheets));
-    const npcs = this.cache.json.get('npcs');   // PixelLab characters, see tools/import_npcs.py
-    const done = () => {
-      if (npcs) addCharacters(this, npcs);   // before any painted art, which skips keys that exist
-      makePeople(this);          // first, so these win over the older 16x16 placeholders
-      makePlaceholders(this);
-      if (window.TR_DEMO === 'codex') import('../progress/demo.js').then(m => m.startCodexDemo(this));
-      else this.scene.start(firstScene(location.search));
-      if (window.trLoaded) window.trLoaded();
-    };
-    if (!keys.length && !npcs) { done(); return; }
-    window.trLoad && window.trLoad(50, 'Loading pictures...');
-    Object.keys(images).forEach(key => this.load.image(key, 'assets/' + images[key]));
-    Object.entries(sheets).forEach(([key, sh]) => this.load.spritesheet(key, 'assets/' + sh.file, { frameWidth: sh.w, frameHeight: sh.h }));
-    if (npcs) this.load.image('npcSheet', 'assets/people/npcs.png?v=' + npcs.v);
-    this.load.on('progress', v => window.trLoad && window.trLoad(50 + v * 50, 'Loading pictures...'));
-    this.load.once('complete', done);
-    this.load.start();
+  // The adventure's lists.
+  async lists() {
+    await this.fetch([['json', 'chapterIndex', 'data/chapters/index.json'], ['json', 'npcs', 'assets/people/npcs.json'], ['json', 'riftMap', 'assets/rift/rift.json'],
+      ['image', 'keeper', 'assets/people/keeper.png']]);     // PixelLab, the Codex's Lantern Keeper
   }
-}
 
-// One picture holds every character, a row each, so hundreds cost one download.
-// A row that is missing or cut off is skipped and the chapter paints its own.
-function addCharacters(scene, { w, h, keys }) {
-  if (!scene.textures.exists('npcSheet')) return;
-  const sheet = scene.textures.get('npcSheet').getSourceImage();
-  keys.forEach((key, row) => {
-    if ((row + 1) * h > sheet.height) return;
-    ['', '_w', '_u', '_uw'].forEach((suffix, col) => {
-      if (scene.textures.exists(key + suffix)) return;
-      const t = scene.textures.createCanvas(key + suffix, w, h);
-      t.getContext().drawImage(sheet, col * w, row * h, w, h, 0, 0, w, h);
-      t.refresh();
-    });
-  });
+  // The manifest's pictures whose key passes the test, and with them all the characters' sheet.
+  async pictures(test) {
+    await this.fetch([MANIFEST]);
+    const { images = {}, sheets = {} } = this.cache.json.get('manifest') || {};   // sheets: { key: { file, w, h } }
+    const npcs = this.cache.json.get('npcs');                                     // PixelLab characters, see tools/import_npcs.py
+    const want = [
+      ...Object.entries(images).map(([key, file]) => ['image', key, 'assets/' + file]),
+      ...Object.entries(sheets).map(([key, s]) => ['spritesheet', key, 'assets/' + s.file, { frameWidth: s.w, frameHeight: s.h }])
+    ];
+    if (npcs) want.push(['image', 'npcSheet', 'assets/people/npcs.png?v=' + npcs.v]);
+    await this.fetch(want.filter(([, key]) => test(key)));
+  }
+
+  // Load what is not here yet. What fails is tried once more. One missing picture is
+  // no disaster (it gets painted), but a missing list is, and so is getting nothing.
+  async fetch(list) {
+    const missing = () => list.filter(([type, key]) => !(type === 'json' ? this.cache.json : this.textures).exists(key));
+    const start = missing().length;
+    for (let go = 0; go < 2 && missing().length; go++) {
+      await new Promise(done => {
+        missing().forEach(([type, ...args]) => this.load[type](...args));
+        this.load.once('complete', done);
+        this.load.start();
+      });
+    }
+    const lost = missing();
+    if ((start && lost.length === start) || lost.some(([type]) => type === 'json')) throw new Error('did not load: ' + lost[0][2]);
+  }
+
+  // ---------- painting ----------
+
+  paint(steps) {
+    return new Promise((resolve, reject) => { this.job = { steps, resolve, reject }; });
+  }
+
+  update() {
+    const job = this.job;
+    if (!job) return;
+    const until = performance.now() + (isRushed() ? HURRIED : QUIET);
+    try {
+      while (performance.now() < until) if (job.steps.next().done) { this.job = null; job.resolve(); return; }
+    } catch (err) { this.job = null; job.reject(err); }
+  }
 }

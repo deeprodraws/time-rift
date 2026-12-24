@@ -90,6 +90,9 @@ Branch in brackets. Tick only when fixed and seen in a picture.
 - [x] New front page: Today's Dive in the middle, Free Dive and The Deep Archive beside it, Enter the Rift below (2026-12-24). D to play
 - [x] Today's Dive only asks about chapters class has covered: CURRENT_CHAPTER in src/front.js, now 15
 - [x] Share button copies your score
+- [x] Front page opens first, the adventure loads behind it (2026-12-24): about 3 seconds on a slowed browser, was 15 to 18. src/core/stages.js; run tools/test_front.mjs after changing what the front page imports
+- [ ] Chapter 16 question ch16-ship-types has no Good Dig answer (tools/test_descent.mjs fails on it). Fix before opening chapter 16
+- [ ] D decides: where the ElevenMusic credit goes, now that it is off the front page and chapter menu
 - [ ] When class starts in January: D says the first day, then raise CURRENT_CHAPTER to 16 a few days later
 - [ ] After a dive, link an answer to its chapter in the adventure (after D likes the page)
 

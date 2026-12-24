@@ -2,13 +2,13 @@
 // the way into the adventure below. It stands at the top of The Descent's shaft,
 // so a dive starts right here with nothing to load. Settings are in front.js.
 
-import { W } from '../config.js';
 import { sfx } from '../core/sfx.js';
 import { paintIsles } from '../core/menuart.js';
 import DescentScene, { GOOD, loadDives } from '../arena/DescentScene.js';
 import { DIVE, daySeed } from '../arena/descent.js';
 import { lightTex } from '../arena/fire.js';
 import { paintBooks } from '../arena/halllife.js';
+import { need, isReady, hurry } from '../core/stages.js';
 import { CURRENT_CHAPTER } from '../front.js';
 
 const MID = { ox: 0.5, oy: 0.5 };
@@ -26,10 +26,13 @@ export default class FrontScene extends DescentScene {
     if (!this.textures.exists('menu_arch')) paintIsles(this);
     if (!this.textures.exists('hall_book0_0')) paintBooks(this);
     super.create();
+    // The rest of the game loads behind this page. If that fails, a click tries again.
+    this.time.delayedCall(400, () => need('adventure').catch(() => {}));
   }
 
   clearPage() {
     super.clearPage();
+    hurry(false);
     this.home = false;
   }
 
@@ -49,8 +52,6 @@ export default class FrontScene extends DescentScene {
 
     this.say(240, 21, 'TIME RIFT', { ...MID, title: true, size: 24, color: '#ffd75e' }).setStroke('#120a18', 6);
     this.say(240, 42, 'How deep does your history go?', MID).setStroke('#120a18', 4);
-    this.say(240, 57, 'Name one thing that fits. Rarer answers sink you deeper.', { ...MID, color: '#c9b8ff' }).setStroke('#120a18', 4);
-    this.say(W - 4, 1, 'Music made with ElevenMusic', { ox: 1, size: 10, color: '#8f88b8' });
 
     // the middle: Today's Dive
     this.box(148, 170, 184, 60, 0x7df0ff);
@@ -69,7 +70,7 @@ export default class FrontScene extends DescentScene {
     const door = this.box(12, 236, 456, 28, 0xb08aff, 0x1c1038);
     door.setInteractive({ useHandCursor: true })
       .on('pointerover', () => door.setFillStyle(0x38206a, 0.96)).on('pointerout', () => door.setFillStyle(0x1c1038, 0.96))
-      .on('pointerdown', () => { sfx.play('portal'); this.scene.start('Menu'); });
+      .on('pointerdown', () => { sfx.play('portal'); this.enter('adventure', 'Opening the rift...', () => this.scene.start('Menu')); });
     for (const x of [30, 450]) {
       this.pic(x, 262, 'menu_halo').setTint(0xb08aff).setBlendMode(ADD).setAlpha(0.5).setScale(0.8);
       this.pic(x, 263, 'menu_glow').setOrigin(0.5, 1).setTint(0xb08aff).setScale(0.8);
@@ -108,8 +109,34 @@ export default class FrontScene extends DescentScene {
   }
 
   archive(open) {
-    this.dropField();
-    this.scene.start('Archive', { cls: this.cls, open, back: { scene: 'Front', data: { cls: this.cls } } });
+    this.enter('arena', 'Lighting the torches...', () =>
+      this.scene.start('Archive', { cls: this.cls, open, back: { scene: 'Front', data: { cls: this.cls } } }));
+  }
+
+  // ---------- the parts that load after this page (core/stages.js) ----------
+
+  // Go somewhere, waiting for it to load if it has not yet.
+  enter(stage, words, go, tries = 1) {
+    if (isReady(stage)) { go(); return; }
+    this.clearPage();
+    this.plate(96, 178, 288, 50, 0.96);
+    const line = this.say(240, 192, words, { ...MID, color: '#ffd75e' });
+    const track = this.add.rectangle(140, 206, 200, 8, 0x140e24).setOrigin(0).setStrokeStyle(1, 0xd9b25a);
+    const glow = this.add.rectangle(141, 207, 40, 6, 0xffd75e).setOrigin(0);
+    this.page.add([track, glow]);
+    this.tweens.add({ targets: glow, x: 299, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+    this.btn(180, 247, 120, 18, 'Main page', () => this.showStart());
+    hurry(true);
+    const here = () => line.active && this.sys.isActive();       // still on this page?
+    need(stage).then(() => { if (here()) go(); }, err => {
+      console.warn('[front]', err);
+      if (!here()) return;
+      hurry(false);
+      line.setText('That did not load. Is the internet on?').setColor('#ff8a8a');
+      track.destroy(); glow.destroy();
+      // Some browsers remember a file that failed, and only a fresh page asks for it again.
+      this.btn(180, 204, 120, 18, 'Try again', () => (tries > 1 ? location.reload() : this.enter(stage, words, go, tries + 1)), GOOD);
+    });
   }
 
   // ---------- small differences from a dive in the arena ----------
