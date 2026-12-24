@@ -30,6 +30,8 @@ import { W, H } from '../../config.js';
 import { playLearn } from '../../minigames/learn.js';
 import { LEARN } from '../../minigames/learn/ch18.js';
 import { playGame, GAMES } from './games.js';
+import { buildWorld, tickWorld, paintWorlds } from '../../core/worldkit.js';
+import { WORLDS } from './worlds.js';
 
 const ITEM_NAMES = { chest: 'a sea chest', book: 'English books', cane: 'a bundle of sugar cane' };
 // Each load has one place to go, a counter, a "done" flag and the flag that starts the job.
@@ -56,7 +58,7 @@ const ty = y => y * TILE + 14;
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const flags = S => S.state.flags;
 
-export function boot(scene) { paintArt(scene); }
+export function boot(scene) { paintWorlds(scene, WORLDS); paintArt(scene); }
 
 // ---------------------------------------------------------------- set up
 
@@ -136,14 +138,16 @@ export function enterArea(S, id) {
   if (!c) { setHud(S, ''); return; }
   const f = flags(S);
 
-  ownGround(S, id, area);
+  const world = WORLDS[id];   // the painted place, see worlds.js
+  if (!world) ownGround(S, id, area);
+  st.scene = world ? buildWorld(S, world) : null;
   weather(S, id);
 
   // A load does not travel between times and places.
   if (f.c18_carrying && f.c18_carryArea !== id) dropLoad(S);
 
   // Buildings, ships and props, each with its own shading and shadow.
-  for (const [key, x, y, opt] of c.decor || []) {
+  if (!world) for (const [key, x, y, opt] of c.decor || []) {
     const img = S.add.image(tx(x) + ((opt && opt.dx) || 0), y * TILE + 16, key).setOrigin(0.5, 1);
     if (opt && opt.flat) img.zy = -5e7;   // laid on the ground: everyone walks over it
     S.layer.add(img);
@@ -221,8 +225,8 @@ function smoke(S, x, y) {
 // Screen-wide layers: light, monsoon rain or blown dust and palm fronds hanging
 // in front. Cloud shadows come from the shared world, so they stay on the land.
 const SKY = {
-  batavia: { tint: 0xffb46a, a: 0.07, n: 22 }, plassey: { tint: 0x14283c, a: 0.2, n: 55 },
-  calcutta: { tint: 0x2a5a70, a: 0.13, n: 40 }, delhi: { tint: 0xff6a2a, a: 0.11, n: 22, dust: 0xffb46a },
+  batavia: { tint: 0xffb46a, a: 0.04, n: 22 }, plassey: { tint: 0x14283c, a: 0.13, n: 55 },
+  calcutta: { tint: 0x2a5a70, a: 0.06, n: 40 }, delhi: { tint: 0xff6a2a, a: 0.05, n: 22, dust: 0xffb46a },
   natal: { tint: 0xffd27a, a: 0.07, n: 22, dust: 0xe8d09a }, honolulu: { tint: 0x6ad0ff, a: 0.05, n: 18, dust: 0xffb0c4 },
 };
 function weather(S, id) {
@@ -283,6 +287,7 @@ function dropLoad(S) {
 export function update(S, time, dt) {
   const st = S.c18;
   if (!st || !st.c) return;
+  if (st.scene) tickWorld(S, st.scene, time);
   depthSort(S);
   animate(S, dt);
   if (st.game && S.overlay !== st.game.root) st.game = null;   // closed some other way

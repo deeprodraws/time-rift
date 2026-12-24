@@ -1,36 +1,64 @@
 {
   "batavia": [
     {"at": [3, 6], "name": "Dutch Canal Houses", "text": ["The Dutch tried to build a little Holland in Java, with tall houses along canals.", "The canals bred mosquitoes, so they had to adapt to the tropics."]},
-    {"at": [36, 8], "name": "Country Villa", "text": ["Later the Dutch moved to roomy houses better suited to the climate. Many adopted Javanese food, dress and customs."]},
-    {"at": [32, 21], "name": "Dutch East India Ship", "text": ["The Dutch East India Company traded from Batavia, founded in 1619.", "From this base it slowly took control of more and more of Java."]}
+    {"at": [38, 8], "name": "Country Villa", "text": ["Later the Dutch moved to roomy houses better suited to the climate. Many adopted Javanese food, dress and customs."]},
+    {"at": [32, 21], "name": "Dutch East India Ship", "text": ["The Dutch East India Company traded from Batavia, founded in 1619.", "From this base it slowly took control of more and more of Java."]},
+    {"at": [15, 11], "name": "City Canal", "text": ["The still water bred disease. Malaria, dysentery and typhoid killed many of the Dutch who came here."]},
+    {"at": [8, 21], "name": "Company Warehouse", "text": ["At first the Dutch had to pay tribute to the sultans of Mataram, who ruled most of Java.", "They cared about spices then, not about land."]},
+    {"at": [24, 12], "name": "Javanese Lord's Hall", "text": ["When princes fought over the throne, the Dutch backed one side and asked for land as payment.", "By the 1750s the kingdom of Mataram was split up."]},
+    {"at": [36, 15], "name": "Cloth on the Line", "text": ["Some Dutch men gave up tight wool clothes and wore long wrapped skirts called sarongs.", "They worked in the cool morning and rested in the heat of the day."]}
   ],
   "plassey": [
     {"at": [14, 11], "name": "Cannon at Plassey", "text": ["At Plassey in 1757, fewer than 3,000 British and sepoy troops beat an Indian army of nearly 50,000."]},
     {"at": [31, 11], "name": "The Nawab's Tent", "text": ["Siraj ud-daula was the nawab, or ruler, of Bengal.", "Clive had secretly bought off his chief general and allies before the battle began."]},
-    {"at": [8, 23], "name": "Banker's House", "text": ["Hindu bankers gave Clive money to buy off the nawab's officers.", "The nawab had not paid his debts to them and had seized their treasure."]}
+    {"at": [8, 23], "name": "Banker's House", "text": ["Hindu bankers gave Clive money to buy off the nawab's officers.", "The nawab had not paid his debts to them and had seized their treasure."]},
+    {"at": [13, 13], "name": "Map Table", "text": ["Both sides used spies. Even the nawab's top spy was secretly being paid by Clive."]},
+    {"at": [6, 15], "name": "Sepoy Camp", "text": ["Sepoys got better weapons, bright uniforms and regular pay.", "In later years Indian soldiers in the army outnumbered the British by almost five to one."]},
+    {"at": [34, 19], "name": "The Nawab's Camp", "text": ["Many of these troops had not been paid. Clive's men had. That mattered as much as the guns did."]}
   ],
   "calcutta": [
     {"at": [20, 7], "name": "Government House", "text": ["Calcutta was the capital of one of three Presidencies.", "These were the large regions of India that the British ruled directly."]},
-    {"at": [7, 8], "name": "English School", "text": ["Macaulay wanted to teach Indians in English.", "Western schools created a new Indian middle class that later led the push for independence."]},
-    {"at": [36, 12], "name": "Christian Chapel", "text": ["Evangelical missionaries pushed to reform Indian society through Christianity and Western learning."]},
-    {"at": [30, 21], "name": "British Ship", "text": ["The East India Company began as a trading company and grew into a ruler of India.", "News between London and Calcutta took months by sailing ship."]}
+    {"at": [5, 8], "name": "English School", "text": ["Macaulay wanted to teach Indians in English.", "Western schools created a new Indian middle class that later led the push for independence."]},
+    {"at": [38, 12], "name": "Christian Chapel", "text": ["Evangelical missionaries pushed to reform Indian society through Christianity and Western learning."]},
+    {"at": [30, 21], "name": "British Ship", "text": ["The East India Company began as a trading company and grew into a ruler of India.", "News between London and Calcutta took months by sailing ship."]},
+    {"at": [9, 14], "name": "Surveyor's Sight", "text": ["The British measured the land and wrote down who owned it.", "They also set forests aside and decided who could use them."]},
+    {"at": [40, 7], "name": "Bungalow", "text": ["A bungalow is a low house with a long shady porch. The style began in India and suited the heat."]},
+    {"at": [29, 11], "name": "Palanquin", "text": ["Company men who came home rich were nicknamed nabobs. Many made that money through bribes and cheating.", "In the 1790s Lord Cornwallis cleaned up the government here."]},
+    {"at": [12, 17], "name": "Rice Field", "text": ["In 1770 a famine struck Bengal and up to a third of the people died.", "Greedy Company officials had helped to ruin the land."]},
+    {"at": [12, 12], "name": "Ram Mohan Roy", "text": ["In some families a widow was burned on her husband's funeral fire.", "Roy, an Indian thinker, helped the British to outlaw this in the 1830s."]}
   ],
   "delhi": [
     {"at": [20, 7], "name": "Mughal Fort", "text": ["Delhi was the old center of Mughal power.", "By 1857 the Mughal Empire had broken down and the British controlled most of India."]},
-    {"at": [14, 12], "name": "Telegraph Line", "text": ["The telegraph let orders travel quickly from Europe to the colonies.", "It made it easier to control far away lands."]},
+    {"at": [13, 11], "name": "Telegraph Line", "text": ["The telegraph let orders travel quickly from Europe to the colonies.", "It made it easier to control far away lands."]},
     {"at": [9, 22], "name": "Sepoy Barracks", "text": ["Sepoys were Indian soldiers who served in European colonial armies.", "In 1857 their mutiny grew into a great rebellion."]},
-    {"at": [16, 23], "name": "Rifle Cartridge Crates", "text": ["New cartridges were greased with cow and pig fat, which offended both Hindus and Muslims.", "This helped set off the revolt of 1857."]}
+    {"at": [16, 23], "name": "Rifle Cartridge Crates", "text": ["New cartridges were greased with cow and pig fat, which offended both Hindus and Muslims.", "This helped set off the revolt of 1857."]},
+    {"at": [32, 20], "name": "Garden of the Emperor", "text": ["The rebels of 1857 took Delhi and named the old, blind Mughal emperor as their leader.", "He had held no real power for years."]},
+    {"at": [23, 18], "name": "Sikh Soldier", "text": ["Not every Indian soldier joined the revolt. Sikh regiments stayed with the British, and that helped to end it."]},
+    {"at": [13, 10], "name": "Bazaar", "text": ["Craft workers lost their trade to cheap factory cloth from Britain. Many of them joined the riots."]},
+    {"at": [12, 25], "name": "After the Revolt", "text": ["Afterward the British were slower to change Indian customs, but they built far more railways.", "In 1885 Indian leaders formed the Indian National Congress."]}
   ],
   "natal": [
     {"at": [4, 11], "name": "Zulu Shields", "text": ["At Isandlwana in 1879 more than 20,000 Zulu warriors beat a British army.", "The win did not last. Europe's industry soon gave it the upper hand."]},
     {"at": [27, 12], "name": "Telegraph Line", "text": ["Telegraphs, steamships and railroads let Europeans send orders and weapons to faraway wars."]},
-    {"at": [10, 22], "name": "Boer Wagon", "text": ["The Boers were descendants of Dutch settlers at the Cape.", "They moved inland and fought Bantu peoples for land."]}
+    {"at": [10, 22], "name": "Boer Wagon", "text": ["The Boers were descendants of Dutch settlers at the Cape.", "They moved inland and fought Bantu peoples for land."]},
+    {"at": [10, 7], "name": "Zulu Homestead", "text": ["Shaka built the Zulu kingdom in the early 1800s. He trained young men to fight in regiments called impis.", "They carried short stabbing spears and shields made from cattle hide."]},
+    {"at": [17, 19], "name": "Diamond Digging", "text": ["Diamonds were found near the Boer lands in 1867. Fortune hunters like Cecil Rhodes rushed in."]},
+    {"at": [35, 18], "name": "British Camp", "text": ["Just after the defeat at Isandlwana, a little over 100 soldiers held off a Zulu attack at Rorke's Drift."]},
+    {"at": [37, 7], "name": "Farm on the Veld", "text": ["The Boers forced the Khoikhoi people to work as slaves.", "When British rule reached the Cape, many Boers packed up and left on the Great Trek."]},
+    {"at": [29, 14], "name": "Road to the Gold", "text": ["Gold was found in the Boer land of the Transvaal in 1885.", "Britain and the Boers fought over the land from 1899 to 1902."]}
   ],
   "honolulu": [
     {"at": [20, 8], "name": "Royal Palace of Hawaii", "text": ["Kamehameha united Hawaii into one kingdom with British weapons and advice.", "Later rulers were weak, and American planters gained great power."]},
-    {"at": [7, 8], "name": "Mission Church", "text": ["Protestant missionaries from New England arrived in 1819.", "Many Hawaiians became Christians, and the missionaries set up a wide school system."]},
-    {"at": [36, 20], "name": "Sugar Mill", "text": ["Sugar made planters rich and powerful.", "They pushed for special treaties with the United States to sell their sugar."]},
-    {"at": [35, 11], "name": "Sugar Cane Fields", "text": ["Settlers leased and bought land from Hawaiians to grow crops for export. Sugar became the key one."]},
-    {"at": [25, 22], "name": "Steamship", "text": ["Industrial powers used steamships to move goods and troops.", "Hawaii was drawn into the world economy and then taken by the United States."]}
+    {"at": [5, 8], "name": "Mission Church", "text": ["Protestant missionaries from New England arrived in 1819.", "Many Hawaiians became Christians, and the missionaries set up a wide school system."]},
+    {"at": [38, 20], "name": "Sugar Mill", "text": ["Sugar made planters rich and powerful.", "They pushed for special treaties with the United States to sell their sugar."]},
+    {"at": [32, 12], "name": "Sugar Cane Fields", "text": ["Settlers leased and bought land from Hawaiians to grow crops for export. Sugar became the key one."]},
+    {"at": [25, 22], "name": "Steamship", "text": ["Industrial powers used steamships to move goods and troops.", "Hawaii was drawn into the world economy and then taken by the United States."]},
+    {"at": [5, 20], "name": "Outrigger Canoe", "text": ["Captain James Cook of Britain reached these islands in the 1770s and opened them to the West."]},
+    {"at": [11, 15], "name": "Muumuu", "text": ["Missionaries wanted women to cover up, so they handed out nightgowns from America.", "Hawaiians turned them into a new dress, the muumuu."]},
+    {"at": [26, 10], "name": "Royal Garden", "text": ["Hawaiian queens helped to end the old rules, called taboos, that held women back."]},
+    {"at": [18, 14], "name": "A Great Loss", "text": ["Sickness brought by outsiders killed huge numbers of people.", "About half a million lived here before. By 1850 only about 80,000 were left."]},
+    {"at": [34, 14], "name": "Who Cut the Cane", "text": ["With so few Hawaiians left, planters brought in workers from China.", "After 1868 many more came from Japan."]},
+    {"at": [23, 19], "name": "Sailors' Store", "text": ["Whaling ships stopped here for food and rest. The port grew rich and rowdy."]},
+    {"at": [16, 22], "name": "Navy Landing", "text": ["By 1887 the United States Navy had the right to use Pearl Harbor.", "The last ruler was removed in 1893 and the islands were annexed in 1898."]}
   ]
 }

@@ -30,6 +30,9 @@ Ranking of all 81 areas: `docs/early-worlds-ranking.md`. Pictures: `tools/shots/
 - [x] Chapter 15: worlds and buildings of Panipat, Constantinople, Isfahan and Mughal India redone, with new history signs (`src/chapters/ch15/worlds.js`)
 - [x] Chapter 5: worlds and buildings of Mocha, Baghdad, the farmland, the scholars' quarter, Delhi and the islands redone, plus its four rooms, 28 new history signs (`src/chapters/ch5/worlds.js`, pictures sent to D)
 - [x] Chapter 2: Zenj, Hangzhou, Baghdad, Sind, Constantinople and Mali repainted with height, 35 new buildings, people at work and 28 new history signs. All fifteen chapters are painted
+- [x] Chapter 24: green missing-picture boxes in London's fires fixed
+- [x] Chapter 18: Batavia, Plassey, Calcutta, Delhi, Natal and Honolulu repainted with height, 35 new buildings and ships, and 28 new history signs (`src/chapters/ch18/worlds.js`)
+- [ ] Later chapters that need the same redo, in this order: 22, 20, 19, 17. New buildings only: 23, 24, 25, 28, 29. Touch-ups: 26, 27, 30
 - [x] Merged `early-worlds` into `all-chapters` on GitHub (D said yes, Dec 24)
 - [ ] Try the new areas on a real Chromebook
 - How to add an area: describe it in the chapter's `worlds.js`. `src/core/worldkit.js` lists what a description may hold, `terrain.js` has the ground, `town.js` and `props.js` have the pictures and people
