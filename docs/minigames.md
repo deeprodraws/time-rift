@@ -36,6 +36,12 @@ to play, learn and win. Everything is in `src/minigames/party/teach.js`:
   name, foreign word and place. No page may be needed to work the controls. `picture(S, i)` adds a small picture.
 - **`Deck`** deals each player's facts: 6 to 8 a round, new ones with `hint` true. Then the right answer glows, it earns
   points but does not count toward passing, and its `why` shows. It returns without the glow, and a miss returns soon.
+- **D skips the story pages** (2026-12-24: "I sure as hell am not reading your briefs", and wants to keep testing that way).
+  So the round alone must teach: play your own game without the pages and ask whether the glow, the pictures and the
+  `why` lines make sense to somebody who has never heard of any of it. Keep the pages, short, for those who want them.
+- **Dark but important history stays in** (D had sati put back: "It's dark, but important"). Do not mark such a fact `grim`.
+  Mark it `solemn: true` and let the game go quiet for it: no fanfare, petals, cheering or jokes, only the points and
+  the `why` (see `solemn` in `elephants.js`). Explain it plainly and with respect.
 - **Things on screen explain themselves:** an answer is a name plus what it looks like, never a bare foreign word.
 - Robots to test: one that guesses whenever nothing glows (nearly always fails), and a **learner** that knows nothing at
   first and remembers a fact it has seen once 70% of the time and twice 90% (passes about three times in four).
@@ -81,3 +87,11 @@ say so in your report. No git commands that change anything (no add, commit, sta
 
 ## Speed on a Chromebook
 Players use Chromebooks, so check speed before showing a game: `node tools/shots/gameprof.mjs CH KEY` (script under about 1 ms a frame is great, 2.5 is the limit), `slowload.mjs CH KEY` (time to paint the art) and `gpu.mjs CH KEY` (compare with Two Camps). Hundreds of thin strips must go through one batch (`Slices` in `carts-art.js`), not one Image each. Prove a drawing speed-up changed nothing by comparing pictures (`cartpix.mjs`, `arthash.mjs`).
+
+## Calm games (from The Big Dig and Lantern Dragons on)
+
+D had fun but could not learn with four players and so much going on. So:
+- `rivals: 1` in a game: alone you meet one rival, not three. A room of friends gets no rivals.
+- No pop-up screens during play. Fact cards that stopped the game were tried and D found them annoying. The explanation is a strip on the screen, and the next question waits about two seconds. Real players come from the chapter, so the names are not new to them.
+- One thing to read at a time: the last explanation goes when the next question comes.
+- Small effects, one surprise a round, and rivals never bump a person on purpose.

@@ -139,8 +139,8 @@ export class Shell {
     card.add(this.text(240, 162, 'To pass: ' + game.goal.text, 12, '#8a2a50'));
     this.lobbyRow = S.add.container(0, 0); card.add(this.lobbyRow);
     this.lobbySaw = '';
-    this.lobbyAt = Date.now();
-    this.goBtn = button(S, 170, 236, 140, 20, 'SPACE to start', () => this.go(), { fill: 0x1f6b3a, hover: 0x2f8f52, stroke: 0xffd75e, size: 15 });
+    this.lobbyAt = Date.now(); this.askedAt = 0; this.readAt = 0;
+    this.goBtn = button(S, 170, 236, 140, 20, 'SPACE to start', () => this.askGo(), { fill: 0x1f6b3a, hover: 0x2f8f52, stroke: 0xffd75e, size: 15 });
     card.add(this.goBtn);
     card.add(button(S, W - 58, 6, 50, 14, 'Leave', () => this.leave(false), { size: 11 }));
     if (net) {
@@ -149,7 +149,7 @@ export class Shell {
     }
     this.drawLobby();
     // a friend counts as in once they have read the pages
-    if (mustStudy(this.spec)) study(this, () => { this.lobbyAt = Math.min(this.lobbyAt, Date.now() - 400); if (net && !net.isStarter) net.setGo({ st: 'in' }); });
+    if (mustStudy(this.spec)) study(this, () => { this.readAt = Date.now(); if (net && !net.isStarter) net.setGo({ st: 'in' }); });
     else if (this.spec.teach) card.add(button(S, 40, 236, 90, 18, 'Read again', () => { if (!this.pages) study(this, () => {}); }, { size: 13 }));
   }
 
@@ -162,7 +162,8 @@ export class Shell {
       : [{ id: 'me', name: 'You', cls: me, tone: myTone() }];
     if (this.game.solo) return list.slice(0, 1);
     const free = CLASS_ORDER.filter(c => !list.some(p => p.cls === c));
-    for (let i = 0; list.length < 4; i++) list.push({ id: 'bot' + i, name: BOT_NAMES[i], cls: free[i] || CLASS_ORDER[i], tone: 0, bot: true });
+    const seats = this.game.rivals == null ? 4 : Math.max(list.length, 1 + this.game.rivals);      // a calm game brings fewer rivals
+    for (let i = 0; list.length < seats; i++) list.push({ id: 'bot' + i, name: BOT_NAMES[i], cls: free[i] || CLASS_ORDER[i], tone: 0, bot: true });
     return list;
   }
 
@@ -184,6 +185,7 @@ export class Shell {
     const net = this.net;
     if (!net) return;
     this.drawLobby();
+    if (this.waitText) this.waitText.setVisible(!this.pages && !(net.isStarter && net.joined().length >= Math.min(4, Object.keys(net.seats()).length)));
     const o = net.order();
     if (net.isStarter) {
       const n = net.joined().length, others = Object.keys(net.seats()).length;
@@ -197,6 +199,17 @@ export class Shell {
       if (o) { this.sawOrder = true; this.waitText.setText(`Waiting for ${this.seatName(net.starter)} to start`); }
       else if (this.sawOrder || Date.now() - this.lobbyAt > 5000) this.leave(false);
     }
+  }
+
+  // Somebody tapping through the story pages must not start by accident, or leave behind a friend who still reads.
+  askGo() {
+    const now = Date.now(), net = this.net;
+    if (now - (this.readAt || 0) < 700) return;
+    if (net && net.isStarter && this.spec.teach && net.joined().length < Math.min(4, Object.keys(net.seats()).length) && !(this.askedAt && now - this.askedAt > 900)) {
+      if (!this.askedAt) { this.askedAt = now; this.waitText = this.text(240, 246, '', 13, GOLD).setStroke('#120a18', 3); this.waitText.setText('Friends may still be reading. SPACE again to start anyway'); this.waitText.setY(263); this.card.add(this.waitText); }
+      return;
+    }
+    this.go();
   }
 
   go() {
@@ -389,7 +402,7 @@ export class Shell {
     if (!first && !(e.repeat === false)) return;
     const fire = c === 'Space' || c === 'Enter' || c === 'KeyE';
     if (this.pages) this.pages.key(c);
-    else if (this.phase === 'lobby') { if (fire && Date.now() - this.lobbyAt > 350) this.go(); else if (c === 'Escape') this.leave(false); }
+    else if (this.phase === 'lobby') { if (fire && Date.now() - this.lobbyAt > 350) this.askGo(); else if (c === 'Escape') this.leave(false); }
     else if (this.phase === 'results') { if (this.resultKey) this.resultKey(c, fire); }
     else if (this.phase === 'play' && this.t >= 0) {
       if (this.game.key && this.game.key(this, c)) return;
@@ -487,7 +500,7 @@ export class Shell {
     };
     const miss = this.review.slice(0, 3);
     if (miss.length) { head('Worth another look', '#a83a3a'); miss.forEach(s => say(s, 112)); y += 4; }
-    head('Remember this', '#7a3fc0'); (this.spec.learn || []).slice(0, 3).forEach(s => say(s, 204));
+    head('Remember this', '#7a3fc0'); (this.spec.partyLearn || this.spec.learn || []).slice(0, 3).forEach(s => say(s, 204));
     // buttons
     const canAgain = !net || net.isStarter, go = () => this.leave(this.won), again = () => this.again();
     const btn = (x, w, s, fn, main) => card.add(button(S, x, 238, w, 18, s, fn, main ? { fill: 0x1f6b3a, hover: 0x2f8f52, stroke: 0xffd75e, size: 13 } : { size: 13 }));

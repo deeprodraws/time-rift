@@ -40,6 +40,18 @@ export const LEARN = {
   // The customs clerk at Sydney. Sail the mail steamer and catch only what fits the land called out.
   lanes: {
     party: 'airmail',
+    // checked against the textbook: Canada p. 481, United States p. 471 and 479 to 480,
+    // Australia p. 481, New Zealand p. 481 and 512, votes for women p. 458
+    teach: [
+      { h: "Canada", t: "In the 1800s many Europeans sailed away to start again in new lands. Britain had won Canada from France in wars. After losing the United States, Britain did not want to lose Canada too, so from 1839 it let Canada run more of its own affairs.",
+        facts: [["Ontario", "the part of Canada where self-rule began"], ["Quebec", "a province (like a state) for French speakers"]] },
+      { h: "The United States", t: "This country had already broken away from Britain. It kept growing west, over land where Native Americans lived. North and South fought a civil war, partly over slavery. The North won, and then factories and railways boomed.",
+        facts: [["Louisiana Purchase", "land it bought, reaching past the Mississippi River"], ["Monroe Doctrine", "an 1823 warning to Europe: stay out of the Americas"]] },
+      { h: "Australia", t: "In 1788 a British ship left prisoners at a place called Sydney. Aboriginal people already lived in Australia, and settlers took over their land. Free settlers came to raise sheep, and British factories bought the wool. Then gold was found, and crowds rushed in.",
+        facts: [["Convicts", "prisoners sent far away as a punishment"], ["Federal nation", "states joined under one shared government"]] },
+      { h: "New Zealand", t: "The Maori, a well organized people, lived here long before any Europeans. Dutch sailors visited, then the English explored. Britain took control in 1840, partly because it feared the French might. Settlers and Maori fought wars over land. Later, Maori won seats in parliament.",
+        facts: [["Maori", "say MOW-ree, MOW like cow: the first people here"], ["Votes for women", "women here could vote by 1893"]] },
+    ],
     mode: "lanes",
     scene: "sea",
     sprite: "ff_ship",
