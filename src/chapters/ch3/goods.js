@@ -10,7 +10,7 @@ const jar = P => { P('#b0643c', 0, 13, 7, 8, true); P('#d08850', 1, 14, 2, 5, tr
 const cloth = P => { P('#c8463a', 0, 13, 8, 3, true); P('#e8c060', 0, 16, 8, 3, true); P('#3f6f9a', 0, 19, 8, 3, true); };
 const pole = P => { P('#9a7248', 2, 0, 1, 26, true); P('#e8dcc0', 1, 0, 3, 1, true); P('#e8dcc0', 4, 1, 1, 4, true); };
 export const FOLK = {
-  m_milk: { skin: 'tan', robe: '#3f6f9a', top: '#e8c060', hat: 'scarf', hatCol: '#c8463a', item: pail }, m_felt: { skin: 'tan', robe: '#8a4a5a', hat: 'fur', hatCol: '#6a4630', sash: '#e8c060', item: 'hammer' },
+  m_milk: { skin: 'tan', robe: '#3f6f9a', top: '#e8c060', hat: 'scarf', hatCol: '#c8463a', item: pail }, m_felter: { skin: 'tan', robe: '#8a4a5a', hat: 'fur', hatCol: '#6a4630', sash: '#e8c060', item: 'hammer' },
   m_rope: { skin: 'brown', tunic: '#5a7a5a', legs: '#4a3a30', hat: 'fur', hatCol: '#5a3a28', moustache: '#1e1a24', item: pole }, m_archer: { skin: 'tan', tunic: '#a85a34', legs: '#3a3a4a', hat: 'fur', hatCol: '#4a3428', sash: '#e8c060', item: 'bow' },
   m_kid: { skin: 'tan', tunic: '#c8703a', legs: '#4a4a5a', hat: 'cap', hatCol: '#6a4630', kid: 1 }, m_kid2: { skin: 'tan', robe: '#c85a7a', hair: '#1e1a24', kid: 1 },
   m_water: { skin: 'tan', robe: '#d8c4a0', hat: 'scarf', hatCol: '#3f8a94', item: jar }, m_seller: { skin: 'tan', robe: '#e8dcc0', hat: 'turban', hatCol: '#c8703a', beard: '#2a1c18', sash: '#3f6f9a', item: cloth },

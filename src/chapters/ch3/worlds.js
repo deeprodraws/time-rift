@@ -21,24 +21,24 @@ const art = {
 const folk = { ...FOLK, q_ruswoman: WEST.q_ruswoman, q_kid2: WEST.q_kid2 };
 
 // ------------------------------------------------------------ reading the map
-const GROUND = '.,:_~iua', FELT = ['u_gerA', 'u_gerB', 'u_gerC', 'u_gerD'];
+const FELT = ['u_gerA', 'u_gerB', 'u_gerC', 'u_gerD'];
 const rowsOf = S => S.area._base || S.rows;
 // how strongly a kind of ground is felt at a point: 1 in the middle of it, 0 outside, a smooth slope between
-const soft = (S, chars) => {
+export const soft = (S, chars, GROUND = '.,:_~iua') => {
   const rows = rowsOf(S), H = rows.length, W = rows[0].length, g = new Float32Array(W * H);
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { let k = x; while (k > 0 && !GROUND.includes(rows[y][k])) k--; g[y * W + x] = chars.includes(rows[y][GROUND.includes(rows[y][k]) ? k : x]) ? 1 : 0; }
   const at = (x, y) => g[Math.max(0, Math.min(H - 1, y)) * W + Math.max(0, Math.min(W - 1, x))];
   return (x, y) => { const u = x / 16 - 0.5, v = y / 16 - 0.5, i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j; return (at(i, j) * (1 - a) + at(i + 1, j) * a) * (1 - b) + (at(i, j + 1) * (1 - a) + at(i + 1, j + 1) * a) * b; };
 };
 // the lie of the land: light on slopes that face up and left, shade behind them
-const swell = (W, H, size, s) => { const w = (W >> 2) + 3, g = new Float32Array(w * ((H >> 2) + 3)), e = (x, y) => noise(x, y * 1.7, size, s) + noise(x, y * 1.7, size * 0.4, s + 1) * 0.3; for (let y = 0; y < (H >> 2) + 3; y++) for (let x = 0; x < w; x++) g[y * w + x] = (e(x * 4 + 5, y * 4 + 5) - e(x * 4 - 5, y * 4 - 5)) * size * 0.05; return (x, y) => { const u = x / 4, v = y / 4, i = u | 0, j = v | 0, a = u - i, b = v - j, n = j * w + i; return (g[n] * (1 - a) + g[n + 1] * a) * (1 - b) + (g[n + w] * (1 - a) + g[n + w + 1] * a) * b; }; };
-const wob = (x, y, k) => (noise(x, y, 22, 71) - 0.5) * k * 2 + (noise(x, y, 6, 72) - 0.5) * k * 0.7;
-const ridges = (W, base, gap, big, seed) => [0, 1, 2].map(k => Array.from({ length: W + 8 }, (_, x) => base + k * gap + noise(x, k * 9, 64 - k * 14, seed) * big + noise(x, k * 9, 9, seed + 1) * 2));
-const hills = (R, cols, sky, x, y, n, h, snow) => { let k = 2; while (k >= 0 && y < R[k][x]) k--; if (k < 0) return mix(sky[0], sky[1], y / h); if (!k && snow && y < R[0][x] + 2 + n * 3 && y < h * 0.4 + noise(x, y, 7, 4) * 3) return snow[R[0][x + 5] < R[0][x] ? 1 : 0]; return step(cols[k], (R[k][x + 5] < R[k][x] ? 0.45 : 0.1) + n * 0.45, x, y); };
-const scatter = (n, seed, f, [a, b, c, d]) => { for (let i = 0; i < n; i++) f(a + hash(i, 1, seed) * (c - a), b + hash(i, 2, seed) * (d - b), i); };
+export const swell = (W, H, size, s) => { const w = (W >> 2) + 3, g = new Float32Array(w * ((H >> 2) + 3)), e = (x, y) => noise(x, y * 1.7, size, s) + noise(x, y * 1.7, size * 0.4, s + 1) * 0.3; for (let y = 0; y < (H >> 2) + 3; y++) for (let x = 0; x < w; x++) g[y * w + x] = (e(x * 4 + 5, y * 4 + 5) - e(x * 4 - 5, y * 4 - 5)) * size * 0.05; return (x, y) => { const u = x / 4, v = y / 4, i = u | 0, j = v | 0, a = u - i, b = v - j, n = j * w + i; return (g[n] * (1 - a) + g[n + 1] * a) * (1 - b) + (g[n + w] * (1 - a) + g[n + w + 1] * a) * b; }; };
+export const wob = (x, y, k) => (noise(x, y, 22, 71) - 0.5) * k * 2 + (noise(x, y, 6, 72) - 0.5) * k * 0.7;
+export const ridges = (W, base, gap, big, seed) => [0, 1, 2].map(k => Array.from({ length: W + 8 }, (_, x) => base + k * gap + noise(x, k * 9, 64 - k * 14, seed) * big + noise(x, k * 9, 9, seed + 1) * 2));
+export const hills = (R, cols, sky, x, y, n, h, snow) => { let k = 2; while (k >= 0 && y < R[k][x]) k--; if (k < 0) return mix(sky[0], sky[1], y / h); if (!k && snow && y < R[0][x] + 2 + n * 3 && y < h * 0.4 + noise(x, y, 7, 4) * 3) return snow[R[0][x + 5] < R[0][x] ? 1 : 0]; return step(cols[k], (R[k][x + 5] < R[k][x] ? 0.45 : 0.1) + n * 0.45, x, y); };
+export const scatter = (n, seed, f, [a, b, c, d]) => { for (let i = 0; i < n; i++) f(a + hash(i, 1, seed) * (c - a), b + hash(i, 2, seed) * (d - b), i); };
 
 // a tuft of long grass, a few thin blades with pale tips
-const tuft = (t, x, y, c = ['#5c7a38', '#8a9c48', '#c8c070', '#f0e2a0']) => { x = Math.round(x); y = Math.round(y); for (let i = 0; i < 7; i++) { const h = 4 + Math.floor(hash(x + i, y, 4) * 6), lean = (i - 3) * 0.13; for (let k = 0; k < h; k++) t.R(c[Math.min(3, Math.floor(k / h * 3.99))], x + i * 1.6 - 5 + lean * k * k * 0.3, y - k, 1, 1); } };
+export const tuft = (t, x, y, c = ['#5c7a38', '#8a9c48', '#c8c070', '#f0e2a0']) => { x = Math.round(x); y = Math.round(y); for (let i = 0; i < 7; i++) { const h = 4 + Math.floor(hash(x + i, y, 4) * 6), lean = (i - 3) * 0.13; for (let k = 0; k < h; k++) t.R(c[Math.min(3, Math.floor(k / h * 3.99))], x + i * 1.6 - 5 + lean * k * k * 0.3, y - k, 1, 1); } };
 
 // what the letters of the map stand for: tents, wagons, log houses and small things are put where the map has them
 const from = (S, o = {}) => {
@@ -101,7 +101,7 @@ const STEPPE = {
     ['m_saddles', 208, 240, 11, 14, 14, 14], [HORSE('dun'), 176, 184, 10, 10, 11, 10], [HORSE('bay'), 552, 288, 33, 17, 35, 17], [HORSE('grey'), 576, 312, 35, 18, 36, 18, { flip: 1 }], [HORSE('black'), 776, 232, 47, 13, 49, 13], [HORSE('bay'), 806, 250, 49, 14, 51, 14, { flip: 1 }], [HORSE('dun'), 756, 420, 46, 25, 48, 25],
     ['m_airag', 488, 416, 30, 25, 30, 25], ['m_shields', 480, 480, 29, 29, 31, 29], ['m_larch', 720, 112, 44, 6, 45, 6], ['m_larch', 744, 124, 46, 7, 46, 7], ['m_larch', 856, 352, 53, 21, 53, 21], ['m_larch', 88, 352, 5, 21, 5, 21], ['m_larch', 872, 380, 54, 23, 54, 23],
   ],
-  busy: [['m_milk', 326, 204, 0], ['m_archer', 562, 186, 1], ['m_felt', 508, 246, 0]], walls: [],
+  busy: [['m_milk', 326, 204, 0], ['m_archer', 562, 186, 1], ['m_felter', 508, 246, 0]], walls: [],
   walks: [
     { sprite: 'm_rope', path: [[36, 16], [33, 16.4], [32, 19]], speed: 16, pause: 2800 }, { sprite: 'm_kid', path: [[12, 14], [14, 16.6], [22, 16.8]], speed: 34, pause: 900 }, { sprite: 'q_sheep', path: [[47, 28], [52, 26.4], [49, 32]], speed: 8, beat: 300, pause: 3600 }, { sprite: 'q_sheep', path: [[50, 29], [53, 30]], speed: 7, beat: 320, pause: 4200 },
   ],
@@ -197,7 +197,7 @@ const KARAKORUM = {
     ['m_wares', 264, 272, 15, 16, 17, 16], ['m_rugs', 96, 272, 5, 16, 6, 16], ['m_bales', 680, 256, 41, 15, 43, 15], ['m_felt', 344, 416, 20, 25, 22, 25], ['m_shields', 560, 448, 34, 27, 36, 27], ['m_airag', 120, 384, 7, 23, 7, 23], ['m_saddles', 512, 528, 31, 32, 33, 32], ['m_hearth', 200, 352, 12, 21, 12, 21], ['m_butt', 792, 416, 49, 25, 49, 25],
     [HORSE('grey'), 552, 224, 34, 13, 34, 13], [HORSE('dun'), 760, 256, 47, 15, 48, 15], [HORSE('black'), 728, 336, 44, 20, 46, 20], ['m_larch', 24, 128, 1, 7, 1, 7], ['m_larch', 48, 144, 3, 8, 3, 8], ['m_larch', 560, 80, 35, 4, 35, 4], ['m_larch', 808, 144, 50, 8, 50, 8], ['m_larch', 56, 480, 3, 29, 3, 29], ['m_larch', 32, 500, 2, 30, 2, 30], ['m_camel', 296, 336, 17, 20, 19, 20],
   ],
-  busy: [['m_smith', 224, 354, 1], ['m_felt', 316, 422, 0], ['m_lady', 122, 278, 1]], walls: [],
+  busy: [['m_smith', 224, 354, 1], ['m_felter', 316, 422, 0], ['m_lady', 122, 278, 1]], walls: [],
   walks: [
     { sprite: 'm_monk', path: [[18, 10], [22, 9.8]], speed: 11, pause: 4200 }, { sprite: 'm_lady', path: [[32, 10], [35, 9.6]], speed: 12, pause: 3800 }, { sprite: 'm_seller', path: [[8, 16.4], [14, 16.6], [20, 17.6]], speed: 16, pause: 2800 }, { sprite: 'm_soldier', path: [[27, 14], [27, 31]], speed: 18, pause: 2400 }, { sprite: 'm_kid', path: [[33, 22], [36, 24], [32, 25]], speed: 34, pause: 900 }, { sprite: 'm_townman', path: [[44, 17.4], [30, 19.4]], speed: 15, pause: 3000 },
   ],

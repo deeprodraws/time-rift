@@ -21,6 +21,8 @@ import { txt, burst, floatText, button } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
 import { rand } from '../../core/util.js';
 import { W, H } from '../../config.js';
+import { WORLDS } from './worlds.js';
+import { buildWorld, tickWorld, paintWorlds } from '../../core/worldkit.js';
 import { dressPanel, backdrop, sweepLine, tugBar, groundShadow } from './gamepanel.js';
 import { playLearn } from '../../minigames/learn.js';
 import { LEARN } from '../../minigames/learn/ch4.js';
@@ -51,7 +53,7 @@ const ty = y => y * TILE + 14;
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const flags = S => S.state.flags;
 
-export function boot(scene) { paintArt(scene); }
+export function boot(scene) { paintWorlds(scene, WORLDS); paintArt(scene); }
 
 // ---------------------------------------------------------------- set up
 
@@ -108,6 +110,7 @@ function refresh(S) {
     const alt = d.opt && d.opt.if && S.ok(d.opt.if);
     d.img.setTexture(alt ? d.opt.sprite : d.key);
   }
+  if (S.c4turn) S.c4turn();
   const f = flags(S);
   if (f.carrying) setHud(S, carryText(S));
   else if (st.c.rank) setHud(S, 'Your papers: ' + RANKS[rank(S)]);
@@ -124,7 +127,8 @@ export function enterArea(S, id) {
   const st = S.c4;
   const area = S.area || S.world.areas[id];
   const c = area.c4;
-  Object.assign(st, { id, c, crops: [], people: [], decor: [], tears: [], censors: [], ponies: [], bandits: [], soldiers: [], paddies: [], stations: [], carryImg: null, torchImg: null, cone: null, penMark: null });
+  Object.assign(st, { id, c, crops: [], people: [], decor: [], tears: [], censors: [], ponies: [], bandits: [], soldiers: [], paddies: [], stations: [], carryImg: null, torchImg: null, cone: null, penMark: null, scene: null });
+  S.c4turn = null;
   st.barBg.setVisible(false); st.bar.setVisible(false); st.barText.setVisible(false);
   if (!c) { setHud(S, ''); return; }
   const f = flags(S);
@@ -133,7 +137,9 @@ export function enterArea(S, id) {
   if (f.carrying && f.carryArea !== id) dropLoad(S);
 
   // Buildings and props, each with its own shading and cast shadow.
+  const world = WORLDS[id], drop = (world && world.drop) || [];
   for (const [key, x, y, opt] of c.decor || []) {
+    if (drop.includes(key)) continue;   // redrawn in worlds.js
     const img = S.add.image(tx(x) + ((opt && opt.dx) || 0), y * TILE + 16, key).setOrigin(0.5, 1);
     S.layer.add(img);
     st.decor.push({ img, key, opt });
@@ -141,6 +147,8 @@ export function enterArea(S, id) {
       lamp(S, tx(x), y * TILE - 4);
     }
   }
+
+  st.scene = world ? buildWorld(S, world) : null;   // the painted place, see worlds.js
 
   // People, made exactly like the ones WorldScene makes from the map.
   for (const def of c.people || []) {
@@ -157,7 +165,7 @@ export function enterArea(S, id) {
 
   // Crops (and dry, failed fields) over the plain ground.
   st.crops = [];
-  for (const [x, y, w, h, key, altIf, altKey] of c.crops || []) {
+  for (const [x, y, w, h, key, altIf, altKey] of world ? [] : c.crops || []) {
     for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) {
       if ((S.rows[j] || '')[i] !== '.') continue;
       const img = S.add.image(i * TILE, j * TILE, key).setOrigin(0);
@@ -293,6 +301,7 @@ export function update(S, time, dt) {
   if (!st || !st.c) return;
   if (st.game) { st.game.tick(dt); return; }
   for (const t of st.tears) t.setTexture(Math.floor(time / 220) % 2 ? 'c4_tear2' : 'c4_tear');
+  if (st.scene) tickWorld(S, st.scene, time);
 
   const f = flags(S);
   if (st.carryImg && f.carrying) st.carryImg.setPosition(S.snap(S.px), S.snap(S.py - 30 + Math.sin(time / 200)));
@@ -597,7 +606,8 @@ function makeColumn(S) {
   }
   // the paddies: ripe, burnt, or eaten bare
   st.c.paddies.forEach(([x, y, w, h], i) => {
-    const imgs = [];
+    const imgs = [], world = WORLDS[st.id];
+    if (world && world.paddy) { const img = S.add.image(x * TILE - 4, y * TILE - 4, world.paddy(S, i, w, h, 0)).setOrigin(0); S.shadows.addAt(img, 1); st.paddies.push({ i, x, y, w, h, imgs: [img], pic: s => world.paddy(S, i, w, h, s) }); return; }
     for (let j = 0; j < h; j++) for (let k = 0; k < w; k++) {
       const img = S.add.image((x + k) * TILE, (y + j) * TILE, 'c4_ripe').setOrigin(0);
       S.shadows.addAt(img, 0);
@@ -617,7 +627,7 @@ function paddyState(S, i) { return flags(S)['paddy' + i] || 0; }
 function paintPaddies(S) {
   for (const p of S.c4.paddies) {
     const s = paddyState(S, p.i);
-    p.imgs.forEach(img => img.setTexture(['c4_ripe', 'c4_burnt', 'c4_eaten'][s]));
+    p.imgs.forEach(img => img.setTexture(p.pic ? p.pic(s) : ['c4_ripe', 'c4_burnt', 'c4_eaten'][s]));
   }
 }
 
