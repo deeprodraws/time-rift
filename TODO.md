@@ -88,7 +88,7 @@ Branch in brackets. Tick only when fixed and seen in a picture.
 
 ## Knowledge Arena (under Rift Island)
 - [x] Questions and answer checker, rules for both games, Deep Archive playable on one computer (src/arena/, data/arena/, tools/test_rules.mjs). Owner to play
-- [ ] Step 4: Deep Archive over multiplayer. Needs new database rules, ask first
+- [x] Step 4: both arena games over multiplayer by room code, 2 to 4 computers, no database rule change (src/arena/online.js). Tested in two tabs; D to try on two computers
 - [ ] Step 5 Pass the Artifact screens, step 6 underground hall art and sound, step 7 Chromebooks and real server
 
 ## From the chapter 16 playtest (2026-12-14)
