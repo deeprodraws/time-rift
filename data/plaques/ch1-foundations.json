@@ -1,9 +1,28 @@
 {
+  "shelter": [
+    {"at": [7, 9], "name": "Hunting and Gathering", "text": ["Men hunted while women gathered seeds, nuts and berries.", "The food women gathered often gave the group more energy than the meat did."]},
+    {"at": [20, 8], "name": "Cooking with Fire", "text": ["Cooking over fire let early people eat many more kinds of food, especially meat.", "Yucca leaves have thin threads that catch fire easily when they are dry."]},
+    {"at": [19, 14], "name": "Wood and Water", "text": ["By about 12,000 years ago, people were shaping stone with care and building things from wood.", "That included simple boats, which helped them find food."]},
+    {"at": [29, 11], "name": "Always Moving", "text": ["Hunting and gathering could not feed many people in one place.", "When an area got too full, some people moved on to the next one. That is how humans spread around the world."]}
+  ],
   "cave": [
-    {"at": [15, 3], "name": "Cave Paintings", "text": ["Painted animals like those in Lascaux, France, date from about 15,000 to 10,000 BCE.", "They show how central the hunt was to the food and the symbols of hunting and gathering peoples."]}
+    {"at": [15, 3], "name": "Cave Paintings", "text": ["Painted animals like those in Lascaux, France, date from about 15,000 to 10,000 BCE.", "They show how central the hunt was to the food and the symbols of hunting and gathering peoples."]},
+    {"at": [8, 14], "name": "A Small, Spread Out World", "text": ["About 12,000 years ago there were only around 10 million people on Earth.", "They lived far apart because hunting and gathering needs a lot of space."]},
+    {"at": [24, 10], "name": "A Very Long Story", "text": ["The human story goes back about 2.5 million years.", "Our own species appeared in East Africa more than 300,000 years ago."]},
+    {"at": [18, 14], "name": "Groups Grew Different", "text": ["People lived in small groups, far from most others.", "Over time, each region built its own language and way of life."]}
+  ],
+  "village": [
+    {"at": [10, 9], "name": "More Food, More People", "text": ["Farming made far more food than hunting and gathering.", "Within a few thousand years, the world grew from about 10 million people to 100 million."]},
+    {"at": [20, 7], "name": "The Potter's Wheel", "text": ["Extra food meant some people could spend time inventing things.", "The potter's wheel came around 6000 BCE. It made the pots that stored the harvest."]},
+    {"at": [12, 18], "name": "Was Farming Better?", "text": ["Farming meant harder work and less free time than hunting and gathering.", "Disease also spread more easily in crowded villages. Many groups knew about farming and still said no."]},
+    {"at": [5, 8], "name": "Big Families", "text": ["Farm families often had seven or eight children, who helped with the work.", "Up to half of them died before they grew up."]}
   ],
   "city": [
     {"at": [7, 10], "name": "Irrigation Canals", "text": ["Canals carry water to the fields so farmers can grow more food.", "Running big irrigation systems was one reason early governments formed."]},
-    {"at": [14, 18], "name": "City Wall", "text": ["As farming produced surplus worth taking, people had to think about defense.", "Organizing defense against invaders was another job that early governments took on."]}
+    {"at": [14, 18], "name": "City Wall", "text": ["As farming produced surplus worth taking, people had to think about defense.", "Organizing defense against invaders was another job that early governments took on."]},
+    {"at": [31, 11], "name": "The Age of Bronze", "text": ["Bronze is a mix of copper and tin.", "Around 4000 BCE, people began using it for tools and weapons."]},
+    {"at": [22, 11], "name": "Cities Need Trade", "text": ["A city cannot grow all its own food, so it depends on trade.", "Writing helped merchants do business with people far away."]},
+    {"at": [25, 14], "name": "The Idea of a Week", "text": ["Every farming society came up with the week, though it was not always seven days long.", "It gave people a rest from hard work, time for religion, and a chance to go to market."]},
+    {"at": [5, 6], "name": "Who Feeds the City?", "text": ["Only a small part of the people lived in cities.", "Most were farmers in villages, and early governments often had little effect on faraway ones."]}
   ]
 }

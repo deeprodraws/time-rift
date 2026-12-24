@@ -26,6 +26,8 @@ import { rand, pick, shuffle } from '../../core/util.js';
 import { lamp } from '../../core/light.js';
 import { ch1Tiles, paintCh1, TILE } from './tiles1.js';
 import { makeCreatures } from './art1.js';
+import { WORLDS } from './worlds.js';
+import { buildWorld, tickWorld, paintWorlds } from '../../core/worldkit.js';
 import { fireDrill, migration, canals, cuneiform } from './games1.js';
 
 // Chapter 1's recorded cutscene track (made with ElevenMusic). The old chiptune theme is the fallback.
@@ -78,19 +80,15 @@ function makeExtras(scene) {
     g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.45, 'rgba(255,255,255,0.85)'); g.addColorStop(1, 'rgba(255,255,255,0)');
     c.fillStyle = g; c.fillRect(0, 0, r * 2, r * 2);
   }));
-  // Planting plots: tilled, sprouting, ripe, cut.
-  canvasTex(scene, 'ch1_plot0', 14, 8, c => { R(c, '#5a3a22', 1, 2, 12, 5); R(c, '#7a5232', 1, 2, 12, 1); R(c, '#3a2414', 2, 6, 10, 1); });
-  canvasTex(scene, 'ch1_sprout', 14, 10, c => {
-    R(c, '#5a3a22', 1, 4, 12, 5); R(c, '#7a5232', 1, 4, 12, 1);
-    [2, 6, 10].forEach(x => { R(c, '#3f7a3a', x, 2, 1, 3); R(c, '#6aa64a', x + 1, 1, 1, 2); R(c, '#6aa64a', x - 1, 3, 1, 1); });
+  // Planting plots: tilled, sprouting, ripe, cut. Each is a small mound of darker soil in the field.
+  const bed = (c, w, y) => { R(c, '#3a241c', 1, y + 1, w - 2, 8); R(c, '#5a3a2c', 2, y, w - 4, 7); for (let i = 0; i < w - 6; i += 5) { R(c, '#7a5240', 3 + i, y + 1 + (i % 2), 3, 1); R(c, '#4a2e24', 4 + i, y + 4, 3, 1); } };
+  canvasTex(scene, 'ch1_plot0', 30, 10, c => { bed(c, 30, 0); [6, 14, 22].forEach(x => R(c, '#2a1814', x, 3, 3, 2)); });
+  canvasTex(scene, 'ch1_sprout', 30, 16, c => { bed(c, 30, 6); [4, 10, 16, 22].forEach((x, i) => { const y = 4 + (i % 2) * 2; R(c, '#3f7a3a', x + 1, y, 1, 6); R(c, '#8ac45a', x + 2, y - 2, 2, 3); R(c, '#6aa64a', x - 1, y, 2, 2); }); });
+  canvasTex(scene, 'ch1_wheat', 30, 26, c => {
+    bed(c, 30, 16);
+    for (let i = 0; i < 13; i++) { const x = 2 + i * 2, y = 2 + (i * 5) % 6; R(c, i % 2 ? '#8a7a38' : '#a8944a', x, y + 6, 1, 17 - y); R(c, '#c89030', x, y, 2, 7); R(c, '#f0c850', x, y, 1, 6); R(c, '#fff0a0', x, y - 1, 1, 2); }
   });
-  canvasTex(scene, 'ch1_wheat', 14, 16, c => {
-    R(c, '#5a3a22', 1, 11, 12, 4);
-    [1, 4, 7, 10, 12].forEach((x, i) => {
-      R(c, '#a8884a', x, 5 + (i % 2), 1, 7); R(c, '#e8c050', x, 1 + (i % 2), 1, 4); R(c, '#f8e08a', x, 1 + (i % 2), 1, 1); R(c, '#c89a3a', x + 1, 3 + (i % 2), 1, 2);
-    });
-  });
-  canvasTex(scene, 'ch1_stubble', 14, 8, c => { R(c, '#5a3a22', 1, 2, 12, 5); [2, 5, 8, 11].forEach(x => R(c, '#c8a85a', x, 1, 1, 3)); });
+  canvasTex(scene, 'ch1_stubble', 30, 12, c => { bed(c, 30, 2); for (let i = 0; i < 9; i++) { R(c, '#d8b45a', 3 + i * 3, 1 + (i % 2), 1, 5); R(c, '#a88440', 4 + i * 3, 2 + (i % 2), 1, 4); } });
   // A crack of blue rift light, for the ways between ages.
   canvasTex(scene, 'ch1_rift', 12, 30, c => {
     const pts = [[6, 0], [4, 5], [7, 9], [4, 14], [8, 19], [5, 24], [6, 29]];
@@ -152,6 +150,7 @@ export default class Ch1WorldScene extends WorldScene {
   create() {
     makeCreatures(this);
     makeExtras(this);
+    paintWorlds(this, WORLDS);
     this.mini = null;
     this.dark = null;
     this.raiders = [];
@@ -170,6 +169,12 @@ export default class Ch1WorldScene extends WorldScene {
   tileSet() { return ch1Tiles; }
 
   paintArea(rows, area) {
+    if (WORLDS[Object.keys(this.world.areas).find(k => this.world.areas[k] === area)]) {   // worlds.js paints the whole place, so the old tiles are not needed
+      canvasTex(this, 'c1_blank', 4, 4, () => {});
+      this.groundKey = 'c1_blank';
+      const cols = Math.max(...rows.map(r => r.length));
+      return { width: cols * TILE, height: rows.length * TILE, cols, rows: rows.length };
+    }
     ['worldmap', 'worldmap_b', 'worldmap_top'].forEach(k => { if (this.textures.exists(k)) this.textures.remove(k); });
     const w = Math.max(...rows.map(r => r.length)) * TILE, h = rows.length * TILE;
     const a = this.textures.createCanvas('worldmap', w, h);
@@ -186,6 +191,8 @@ export default class Ch1WorldScene extends WorldScene {
     (this.raiders || []).forEach(r => { r.img.destroy(); r.sh.destroy(); });
     this.raiders = [];
     this.raidClock = 2500;
+    this.scenery = null;
+    this.c1turn = null;
     super.enterArea(id, pos, fromExit);
     const area = this.area;
     this.prowlers = [];
@@ -235,6 +242,8 @@ export default class Ch1WorldScene extends WorldScene {
         }
       }
     });
+
+    this.scenery = WORLDS[id] ? buildWorld(this, WORLDS[id]) : null;   // the painted place, see worlds.js
 
     // Rift cracks mark the ways between ages.
     Object.entries(area.exits || {}).forEach(([ch, def]) => {
@@ -291,6 +300,7 @@ export default class Ch1WorldScene extends WorldScene {
   refresh() {
     super.refresh();
     const s = this.state;
+    if (this.c1turn) this.c1turn();
     if (!this.fires) return;
     const lit = !this.area.fireFlag || this.ok(this.area.fireFlag);
     this.fires.forEach(f => { f.img.setVisible(lit); f.glow.setVisible(lit); f.pool.setVisible(lit); });
@@ -414,6 +424,7 @@ export default class Ch1WorldScene extends WorldScene {
 
   update(time, delta) {
     super.update(time, delta);
+    if (this.scenery) tickWorld(this, this.scenery, time);
     const dt = Math.min(delta, 100);
     const s = this.state;
     const free = !this.busy();

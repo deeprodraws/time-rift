@@ -26,7 +26,8 @@ Ranking of all 81 areas: `docs/early-worlds-ranking.md`. Pictures: `tools/shots/
 - [x] Chapter 6: worlds and buildings of London, Godric's England, Constantinople, Russia and Amiens redone, 21 new history signs (pictures sent to D)
 - [x] Chapter 3: worlds and buildings of the steppe, Khwarazm, Karakorum, Russia and the Silk Road redone, 18 new history signs, and the flood, the thaw and the broken gates follow the story (`src/chapters/ch3/worlds.js`, pictures sent to D)
 - [x] Chapter 4: worlds and buildings of Dadu, the fields, the countryside, the bushi fort and the Red River redone, 18 new history signs, and the Ming founding and the burnt paddies change the land (`src/chapters/ch4/worlds.js`, pictures sent to D)
-- [ ] Next, one chapter at a time: 1, 15, 5, 2
+- [x] Chapter 1: worlds and buildings of the rock shelter, Lascaux, the first village and the city between the rivers redone, 15 new history signs, and the planted field and full granary show it (`src/chapters/ch1/worlds.js`, pictures sent to D)
+- [ ] Next, one chapter at a time: 15, 5, 2
 - [ ] Try the new areas on a real Chromebook
 - How to add an area: describe it in the chapter's `worlds.js`. `src/core/worldkit.js` lists what a description may hold, `terrain.js` has the ground, `town.js` and `props.js` have the pictures and people
 
