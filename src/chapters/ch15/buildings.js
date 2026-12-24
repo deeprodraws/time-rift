@@ -82,14 +82,40 @@ const cannon = lashed => make(58, 38, (b, F) => {
   b.fill(9, F - 27, 43, 12, 8, (X, Y, i, j) => { const v = j / 11; return i % 13 < 2 || i > 40 ? step(tones('#c88a3c'), 1.05 - v * 0.9, X, Y) : i % 13 === 2 ? tones('#8a5a2c')[0] : step(tones('#b07834'), 0.98 - v * 0.95, X, Y); }, (i, j) => Math.abs(j - 5.5) <= 5.8 - i * 0.045 + (i > 39 ? 1.4 : 0)); b.ball(8, F - 21, 3, 3, 9, '#c88a3c'); b.ball(51, F - 21, 2, 3, 11, '#1e1420'); b.box(15, F - 30, 2, 3, 12, '#e8b060');
   if (lashed) { for (const x of [18, 35]) { b.box(x, F - 28, 4, 15, 13, (X, Y, i, j) => j % 4 === 3 ? tones('#c08a5a')[1] : tones('#c08a5a')[3]); b.ball(x + 2, F - 13, 3, 2.4, 14, '#a8704a'); } b.box(0, F - 14, 17, 3, 13, (X, Y, i, j) => i % 5 === 4 ? tones('#a8704a')[0] : tones('#c08a5a')[3]); b.box(39, F - 14, 19, 3, 13, (X, Y, i, j) => i % 5 === 4 ? tones('#a8704a')[0] : tones('#c08a5a')[3]); }
 });
-// a Lodi war elephant in plate and quilt, with archers' tower. It faces left
-const elephant = make(68, 70, (b, F) => {
-  const G = '#8a8494', D = '#6c6678'; for (const [x, z, c] of [[19, 1, D], [46, 1, D], [13, 5, G], [40, 5, G]]) { b.box(x, F - 22, 9, 21, z, round(c)); b.box(x - 1, F - 3, 11, 3, z + 0.5, plain(c, 0.45)); for (let i = 1; i < 9; i += 3) b.box(x + i, F - 2, 2, 2, z + 1, '#d8d0d0'); }
-  b.ball(34, F - 28, 24, 14, 6, G); b.box(56, F - 33, 2, 17, 5, plain(D, 0.5)); b.box(55, F - 17, 4, 4, 5, '#4a4452');
-  b.fill(20, F - 42, 32, 25, 13, (X, Y, i, j, w, h) => j < 2 || j > 21 || i < 2 || i > 29 ? tones(GOLD)[2 + (X % 2)] : (i % 8 === 4 && j % 7 === 4) ? tones(GOLD)[4] : step(tones('#9a2430'), 0.8 - i / 50 - j / 60, X, Y), (i, j) => j < 21 + (i % 4 < 2 ? 3 : 1));
-  b.box(24, F - 56, 24, 15, 15, wood('#a86c3c', 5)); b.box(22, F - 57, 28, 3, 17, plain(GOLD, 0.7)); b.box(24, F - 46, 24, 2, 16.5, plain(GOLD, 0.55)); for (const x of [29, 38]) { b.ball(x + 2, F - 59, 3, 3, 14, '#a8744c'); b.ball(x + 2, F - 61.5, 3.4, 2, 15, x > 30 ? '#3f8a6a' : CREAM); } line(b, 44, F - 63, 42, F - 47, 18, '#8a6040', 1);
-  b.ball(12, F - 34, 11, 11, 11, G); b.ball(19, F - 32, 6, 9, 14, '#9a94a4'); b.fill(4, F - 45, 15, 11, 16, (X, Y, i, j) => j % 4 === 3 ? tones(GOLD)[1] : tones('#a8a4b4')[2 + (i + j) % 2], (i, j) => Math.hypot((i - 7) / 7.5, (j - 6) / 7) < 1); b.ball(11, F - 41, 2, 2, 18, GOLD); b.box(7, F - 34, 2, 2, 18, '#1a1220');
-  for (let k = 0; k < 20; k++) b.box(3 + Math.sin(k / 7) * 1.6 + (k > 15 ? (15 - k) * 0.7 : 0), F - 29 + k, 6 - k * 0.12, 1, 13, (X, Y, i) => k % 3 === 2 ? tones(D)[1] : tones(G)[i < 3 ? 3 : 1]); for (let k = 0; k < 11; k++) b.box(8 - k * 0.8, F - 24 + k * 0.5 - (k > 6 ? (k - 6) * 0.8 : 0), 2, 3, 15, k > 8 ? GOLD : '#f6f0e0');
+// An Indian elephant, facing left. It is modelled as rounded solids [x, up, rx, ry, thickness, lift] and limbs
+// [x0, up0, r0, x1, up1, r1, lift], then lit from the upper left, so hide, cloth and headpiece all follow the body
+const HIDE = [[52, 44, 60], [82, 74, 88], [110, 102, 114], [138, 130, 138], [166, 158, 162], [196, 188, 186]];
+const relief = (solids, limbs) => (x, u) => {
+  let h = -99; for (const [cx, cu, rx, ry, t, o] of solids) { const q = 1 - ((x - cx) / rx) ** 2 - ((u - cu) / ry) ** 2; if (q > 0) h = Math.max(h, o + t * Math.sqrt(q)); }
+  for (const [x0, u0, r0, x1, u1, r1, o] of limbs) { const dx = x1 - x0, du = u1 - u0, t = Math.max(0, Math.min(1, ((x - x0) * dx + (u - u0) * du) / (dx * dx + du * du || 1))), r = r0 + (r1 - r0) * t, q = r * r - (x - x0 - dx * t) ** 2 - (u - u0 - du * t) ** 2; if (q > 0) h = Math.max(h, o + Math.sqrt(q)); }
+  return h;
+};
+const lit = (f, x, u) => { const h = f(x, u), e = 1.2, g = (a, b) => { const p = f(x + a, u + b); return p < -50 ? h - 3 : p; }, nx = g(-e, 0) - g(e, 0), nu = g(0, -e) - g(0, e), l = Math.hypot(nx, nu, 2 * e); return Math.max(0, (-0.48 * nx + 0.66 * nu + 0.58 * 2 * e) / l); };
+const FARLEGS = relief([], [[42, 28, 7, 43, 10, 5, 0], [43, 10, 5, 42, 3, 5.4, 0], [59, 26, 8, 56, 11, 5, 0], [56, 11, 5, 58, 3, 5.4, 0]]);
+const BEAST = relief([[50, 35, 24, 15, 13, 0], [38, 37, 14, 16, 13, 1], [64, 33, 13, 15, 12, 1], [29, 42, 10, 12, 11, 1], [20, 44, 9.5, 10, 11, 4], [18, 51, 7.5, 6.5, 9, 4], [17, 37, 7, 7, 9, 4]],
+  [[32, 30, 8, 30, 13, 5.4, 4], [30, 13, 5.4, 30, 3, 6, 4], [67, 30, 9.5, 69, 14, 5.6, 4], [69, 14, 5.6, 67, 3, 6, 4], [13, 42, 6, 9, 32, 5, 5], [9, 32, 5, 7, 21, 3.9, 5], [7, 21, 3.9, 7, 11, 3, 5], [7, 11, 3, 10, 6, 2.4, 5], [10, 6, 2.4, 14, 7, 1.9, 5]]);
+const rider = (b, F, x, u, z, skin, coat, hat) => { b.box(x - 4, F - u - 7, 9, 8, z, plain(coat, 0.6)); b.box(x + 3, F - u - 6, 2, 7, z, plain(coat, 0.3)); b.box(x - 4, F - u - 2, 9, 1, z, plain(GOLD, 0.6)); b.box(x - 3, F - u - 13, 7, 6, z, plain(skin, 0.72)); b.box(x - 2, F - u - 11, 1, 2, z, '#1a1220'); b.box(x + 1, F - u - 11, 1, 2, z, '#1a1220'); b.box(x - 2, F - u - 8, 4, 1, z, '#2a1c18'); b.fill(x - 4, F - u - 17, 10, 5, z, (X, Y, i, j) => step(tones(hat), 0.95 - i / 22 - j / 14, X, Y), (i, j) => !((i === 0 || i === 9) && (j === 0 || j === 4)) && !(j === 0 && (i < 2 || i > 7))); };
+const elephant = (cloth, trim, war) => make(84, 82, (b, F) => {
+  const all = (f, z, m, on) => b.fill(0, 0, 84, 82, z, (X, Y, i, j) => m(i + 0.5, F - j - 0.5, X, Y), (i, j) => f(i + 0.5, F - j - 0.5) > -50 && F - j - 0.5 > 0 && (!on || on(i + 0.5, F - j - 0.5)));
+  const nails = (x, z, c) => { for (let k = 0; k < 3; k++) b.box(x + k * 3, F - 2, 2, 2, z, c); };
+  line(b, 76, F - 38, 79, F - 20, 1, '#5e5664', 2); b.box(78, F - 20, 3, 6, 2, '#2a2028');
+  all(FARLEGS, 0, (x, u, X, Y) => step(HIDE, lit(FARLEGS, x, u) * 0.42 - (u > 18 ? 0.12 : 0), X, Y)); nails(38, 1, '#8a828a'); nails(54, 1, '#8a828a');
+  all(BEAST, 6, (x, u, X, Y) => { const trunk = x < 13 && u < 34 && u % 3 < 1 ? 0.14 : 0, knee = (Math.abs(x - 30) < 5 && (Math.abs(u - 13) < 0.6 || Math.abs(u - 16) < 0.6)) || (Math.abs(x - 69) < 5 && Math.abs(u - 14) < 0.6) ? 0.12 : 0, belly = x > 37 && x < 62 && u < 25 ? 0.16 : 0; return step(HIDE, lit(BEAST, x, u) * 0.86 + 0.04 - trunk - knee - belly + (noise(X, Y, 5, 7) - 0.5) * 0.12, X, Y); }); nails(25, 9, '#d8ccc0'); nails(62, 9, '#d8ccc0');
+  // the cloth on its back, with a scalloped hem
+  const hem = x => 23 + ((x - 51) / 13) ** 2 * 2 + Math.abs(((x - 38) % 6.5) - 3.25) * 0.7;
+  all(BEAST, 10, (x, u, X, Y) => { const e = Math.min(x - 38, 64.5 - x, u - hem(x)), l = lit(BEAST, x, u); if (e < 2.2) return step(tones(GOLD), l * 0.85 + 0.1, X, Y); if (e > 3 && e < 4) return step(tones(trim), l * 0.9, X, Y); const d = Math.abs(((x - 38) % 8.8) - 4.4) + Math.abs((u % 8) - 4); return e > 5 && d < 1.7 ? step(tones(GOLD), l + 0.1, X, Y) : step(tones(cloth), l * 0.95, X, Y); }, (x, u) => x > 38 && x < 64.5 && u > hem(x));
+  // the ear hangs over the neck like a leaf
+  const edge = j => j < 5 ? 9 + j * 1.5 : j < 12 ? 16.5 - (j - 5) * 0.35 : 14 - (j - 12) * 1.05, ear = (i, j) => i >= (j < 2 ? 3 - j : j * 0.16) && i < edge(j) && j < 23;
+  b.fill(21, F - 52, 22, 26, 7, () => HIDE[0], (i, j) => ear(i - 3, j - 2) || ear(i - 2, j - 1) || ear(i, j - 1)); b.fill(22, F - 53, 18, 23, 7.5, (X, Y, i, j) => { const w = edge(j), rim = w - i; return rim < 1.6 ? HIDE[5] : rim < 3.4 && j > 4 ? [176, 146, 152] : i <= j * 0.16 + 0.5 ? HIDE[1] : j > 7 && j < 19 && Math.abs(i - 6 - (j - 6) * 0.2) < 0.6 ? HIDE[3] : HIDE[i + j < 16 ? 5 : 4]; }, ear);
+  // headpiece, eye and tusks
+  all(BEAST, 15, (x, u, X, Y) => { const e = Math.min(u - 43 - Math.abs(x - 14) * 0.9, 55 - u); return e < 1.5 ? step(tones(GOLD), 0.8, X, Y) : Math.abs(x - 14) + Math.abs(u - 50) < 1.8 ? tones(trim)[4] : step(tones(cloth), lit(BEAST, x, u), X, Y); }, (x, u) => u > 43 + Math.abs(x - 14) * 0.9 && u < 55 && x < 21);
+  b.box(17, F - 43, 3, 2, 16, '#16101c'); b.box(17, F - 43, 1, 1, 17, '#f0e8e0'); b.box(16, F - 45, 5, 1, 16, plain('#5e5664', 0.4)); b.box(17, F - 40, 3, 1, 16, plain('#5e5664', 0.4));
+  for (let k = 0; k < 12; k++) b.box(14 - k * 1.05, F - 34 + 5 * Math.sin(k / 11 * 2.5), k < 5 ? 3 : 2, k < 7 ? 3 : 2, 16, k < 2 ? GOLD : k < 6 ? '#e4d8bc' : '#fffaec');
+  // seat, driver and archers
+  rider(b, F, 30, 51, 18, '#a8704c', war ? '#e0a040' : '#fbf4e4', war ? '#3f8a5a' : '#c8344a'); line(b, 25, F - 60, 21, F - 52, 21, '#d8c8a0', 1);
+  if (war) { rider(b, F, 46, 57, 15, '#a8704c', '#4a7a6a', CREAM); rider(b, F, 58, 57, 15, '#8f5a3c', '#a8485a', '#5a8ab0'); for (const [x, h] of [[52, 23], [64, 21]]) { b.box(x, F - 57 - h, 1, h, 14, '#c89a60'); b.box(x, F - 60 - h, 1, 4, 14, '#e8eef4'); } }
+  else { b.box(41, F - 60, 21, 6, 14, plain('#c8344a', 0.7)); b.ball(46, F - 60, 5, 3, 15, '#f0c860'); b.ball(57, F - 60, 5, 3, 15, '#2f9ea4'); }
+  b.box(38, F - 56, 28, 9, 19, (X, Y, i, j) => j < 2 ? tones(GOLD)[4 - j] : j > 6 ? tones(GOLD)[1] : i % 5 === 0 ? tones('#7a4630')[1] : step(tones('#b0703c'), 0.95 - i / 50 - j / 22, X, Y)); for (const x of [37, 64]) { b.box(x, F - 59, 3, 12, 20, plain(GOLD, 0.6)); b.ball(x + 1, F - 60, 2, 2, 21, GOLD); } b.box(36, F - 48, 32, 2, 20, plain('#8a4f34', 0.7));
 });
 
 // ---------------------------------------------------------------- Constantinople
@@ -212,7 +238,7 @@ const pachisi = [208, 82, p => { const { R } = p, W = 208, H = 80, q = 10, cx = 
 
 const HB = '#b8a088';
 export const BUILDINGS = {
-  c15_pavilion: pavilion, c15_carts: carts, c15_powder: powder, c15_cannon: cannon(0), c15_cannon_lashed: cannon(1), c15_elephant: elephant,
+  c15_pavilion: pavilion, c15_carts: carts, c15_powder: powder, c15_cannon: cannon(0), c15_cannon_lashed: cannon(1), c15_elephant: elephant('#a82a34', '#2f6a8a', true), y_royal: elephant('#2f5a9a', '#c8344a', false),
   y_tentA: tent(46, 56, RED, CREAM, { flag: '#2f6a5a' }), y_tentB: tent(42, 50, '#3f6a8a', CREAM, { n: 6 }), y_tentC: tent(50, 48, '#d8c49a', '#c4a878', { n: 7, wall: 8, k: 1.1, trim: '#8a6040' }), y_tentD: tent(40, 54, '#2f6a5a', '#e8d090', { flag: RED, n: 6 }),
   c15_aqueduct: aqueduct, c15_coffeehouse: coffeehouse, c15_booth: booth, c15_crates: crates, y_mosque: mosque, y_sebil: sebil, y_customs: customs, ...STALLS,
   y_konakA: konak(58, 72, '#a85a44', '#a8543c', { lit: 1, vine: 1 }), y_konakB: konak(52, 88, '#c8a868', '#9a4c3a', { top: 20, col2: '#d8bc80', n: 3, lit: 2, door: '#7a3a34' }), y_konakC: konak(56, 72, '#6a8a8a', '#a8543c', { lit: 2, door: '#8a4a30' }), y_konakD: konak(50, 72, '#8a6a7a', '#9a4c3a', { n: 3 }),

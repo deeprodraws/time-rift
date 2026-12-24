@@ -117,7 +117,14 @@ const ISFAHAN = {
 const GREEN = pal('#2e5c34', '#427a40', '#5e9a4e', '#86bc64', '#c0dc8c'), SAND = pal('#96603c', '#b07a4e', '#c89464', '#deb080', '#f0cca0'), REDP = pal('#8a3e2c', '#a24e38', '#b86046', '#cc785a', '#e09878'), WHITE = pal('#c8bcc8', '#dad0d6', '#eae2e2', '#f6f0ec', '#fffcf6'), JUMNA = pal('#2c5c68', '#38707a', '#4a8890', '#6aa6a4', '#a0cabc', '#f4faee'), PLW = pal('#1c5a70', '#246e84', '#2f8698', '#4ea4b0', '#8accc8', '#f4fcf8'), GSKY = [pal('#b0aebc', '#beb8c0', '#ccc4c4'), pal('#a0a89c', '#aeb4a4', '#bec0ae'), pal('#8a9a70', '#9cac7c', '#b0bc8c')];
 const green = grass(GREEN, { flowers: pal('#ffffff', '#f07a9a', '#f0b840'), rare: 0.975 }), sandy = earth(SAND), redp = slab(REDP, 14, 9, pal('#74322a')[0], { worn: 1 }), white = slab(WHITE, 16, 12, pal('#b4a8b8')[0], {}), jumna = water(JUMNA), plw = water(PLW);
 const MRISE = [{ on: [[14, 0, 29, 10]], h: 1, look: (x, t, H, n) => t < 3 ? WHITE[4] : t > 11 ? REDP[t === 12 ? 4 : 1] : (x % 16 > 3 && x % 16 < 13 && t > 4) ? ((x % 16 < 5 || x % 16 > 11) ? WHITE[1] : pal('#b0a0b4')[0]) : WHITE[2], tread: pal('#fffaf4', '#dcd0d6', '#a898ac'), steps: [[17, 19], [25, 27]] }];
-const BLOOM = pal('#f0687e', '#fbe8d8', '#f4b040', '#f0687e', '#fff0b0', '#c84460', '#d8c0b8', '#d08428');
+// a flower bed: leafy clumps, with blooms of all sizes that drift from one color to the next
+const BLOOM = [pal('#c03a5c', '#f0708c', '#ffc0c8'), pal('#d0c0c0', '#fbf0e4', '#fff8c0'), pal('#d07a24', '#f6b03c', '#fff0a0'), pal('#8a5ab0', '#b88ad8', '#f0dcf8')];
+const flowerbed = (x, y) => {
+  for (let gy = Math.floor(y / 5) + 1; gy >= Math.floor(y / 5) - 1; gy--) for (let gx = Math.floor(x / 6) - 1; gx <= Math.floor(x / 6) + 1; gx++) {
+    if (hash(gx, gy, 61) < 0.3) continue; const cx = gx * 6 + 1 + hash(gx, gy, 62) * 4, cy = gy * 5 + 1 + hash(gx, gy, 63) * 3, d = Math.hypot(x - cx, (y - cy) * 1.15), r = 1.2 + hash(gx, gy, 64) * 1.3; if (d > r) continue;
+    const c = BLOOM[Math.floor(noise(gx * 9, gy * 9, 30, 66) * 5.2 + hash(gx, gy, 65) * 0.8) % 4]; return d < 0.7 ? c[2] : y > cy + 0.6 ? c[0] : c[1]; }
+  const l = noise(x, y, 5, 67) + (hash(x, y, 68) - 0.5) * 0.35; return GREEN[l > 0.72 ? 3 : l > 0.5 ? 2 : l > 0.3 ? 1 : 0];
+};
 const beds = (x, y) => { const c = x < 352 ? 240 : 472; return Math.min(16 - Math.abs(x - c), y - 180, 300 - y); };
 function mughal(S) {
   grow(S, { C: ['y_cyp'], J: ['y_rose', 'y_marig'], edge: 0 }, MUGHAL); const tall = casts(S, MUGHAL); if (S.textures.exists('c15_mughalland')) return 'c15_mughalland'; const W = S.map.width, sl = swell(W, S.map.height, 70, 5), R = ridges(W, 3, 3, 5, 43), court = soft(S, 'm', '.,mgls'), road = soft(S, ',', '.,mgls');
@@ -127,7 +134,7 @@ function mughal(S) {
       const p = Math.min(x - 336, 383 - x, y - 194, 287 - y); if (p >= 0) return p < 3 ? WHITE[p > 1.5 ? 0 : 4] : p < 5 ? PLW[0] : plw(x, y, n * 0.6 + 0.12, r, m); if (p > -9 && y > 176) return p > -2 ? WHITE[2] : ((x + y) % 12 < 2 && p < -3) ? REDP[2] : white(x, y, n * 0.7 + 0.2, r, m);
       if (court(x, y) + wob(x, y, 0.01) > 0.5) { const star = Math.abs(((x + 8) % 32) - 16) + Math.abs(((y + 8) % 32) - 16); return star < 6 && star > 3.4 ? REDP[2] : star < 1.6 ? pal('#4a8a8a')[0] : white(x, y, n * 0.7 + 0.22, r, m); }
       if (x > 520 && x < 664 && y > 188 && y < 242) { const e = Math.min(x - 520, 663 - x, 241 - y); return e < 2 ? REDP[4] : e > 4 && e < 7 ? WHITE[1] : redp(x, y, n * 0.8 + 0.12, r, m); }
-      const b = beds(x, y); if (b > 0) { const j = (y - 180) % 20, u = (x + (Math.floor((y - 180) / 20) % 2) * 4) % 8, d = Math.hypot(u - 3.5, (j % 10) - 4.5); return b < 2 ? REDP[3] : b < 4 ? GREEN[0] : d < 1.3 ? BLOOM[4] : d < 3 ? BLOOM[Math.floor((y - 180) / 20) % 3 + (u < 3 ? 0 : 5)] : GREEN[Math.floor(hash(x >> 1, y >> 1, 9) * 2.6)]; }
+      const b = beds(x, y); if (b > 0) { return b < 2 ? REDP[3] : b < 4 ? GREEN[(x + y) % 3 ? 1 : 2] : flowerbed(x, y); }
       const cross = Math.min(Math.abs(y - 246), 99), near = x > 236 && x < 492; if (near && cross < 7 && y > 190) return cross > 5 ? REDP[1] : redp(x, y, n * 0.8 + 0.2, r, m); const q = road(x, y) + wob(x, y, 0.14); if (q > 0.5) return sandy(x, y, n * 0.9 + 0.08 + s, r, m);
       if (y > 356 && y < 470 && x > 296 && x < 560) { const g = noise(x, y, 26, 8) + s; if (g > 0.58) return sandy(x, y, n * 0.9 + 0.1, r, m); return green(x, y, n * 0.7 + 0.2 + (Math.floor(x / 24) % 2) * 0.07, r, m); } if (y > 340 && x > 496 && Math.abs(y - 376 - wob(x, y, 6)) < 20) return sandy(x, y, n * 0.9, r, m);
       return green(x, y, n * 0.76 + 0.12 + s + (y < 330 && Math.floor((x + y) / 20) % 2 ? 0.05 : 0), r, m * 0.8);
@@ -143,10 +150,10 @@ const MUGHAL = {
   set: [
     ['y_mN', 352, 66], ['y_mN', 352, 490], ['y_mA', 8, 320, { zy: 20 }], ['y_mB', 8, 464, { zy: 330 }], ['y_mC', 696, 464, { zy: 20 }], ['y_mTower', 14, 80], ['y_mTower', 690, 80], ['y_mTower', 14, 480], ['y_mTower', 690, 480], ['y_mTower', 14, 322],
     ['y_taj', 360, 160, 18, 5, 26, 9], ['y_tmin', 248, 164, 15, 9, 15, 9], ['y_tmin', 472, 164, 29, 9, 29, 9], ['y_lotus', 360, 284], ['y_lotus', 358, 216, { flip: 1 }],
-    at('y_inlay', 25, 13, 27, 13), at('y_blocks', 16, 13, 18, 13), at('y_cushions', 32, 17, 35, 17), ['c15_elephant', 624, 320, 37, 19, 40, 19], ...[[32, 'Cotton'], [35, 'Silver'], [38, 'Cotton']].map(([c, k]) => at('y_st' + k, c - 1, 22, c + 1, 22)), at('v_cloth', 36, 25, 39, 25),
-    ['y_mango', 176, 128, 10, 7, 11, 7], ['y_mangoB', 48, 160, 2, 9, 3, 9], ['y_mango', 164, 234, 9, 14, 10, 14], ['y_mangoB', 40, 262, 2, 15, 2, 15], ['k_palm', 148, 300, 9, 18, 9, 18], ['k_palmB', 496, 128], ['y_mango', 524, 316, 32, 19, 33, 19], ['k_palm', 668, 300, 41, 18, 41, 18], ['y_mangoB', 40, 436, 2, 26, 3, 26], ['y_mango', 316, 448, 19, 27, 20, 27], ['y_mangoB', 590, 460, 36, 28, 37, 28], ['k_palmB', 666, 132], ['y_orange', 508, 212, 31, 12, 31, 12], ['y_orange', 676, 208, 42, 12, 42, 12],
+    at('y_inlay', 25, 13, 27, 13), at('y_blocks', 16, 13, 18, 13), at('y_cushions', 32, 17, 35, 17), ['y_royal', 624, 320, 37, 19, 40, 19], ...[[32, 'Cotton'], [35, 'Silver'], [38, 'Cotton']].map(([c, k]) => at('y_st' + k, c - 1, 22, c + 1, 22)), at('v_cloth', 36, 25, 39, 25),
+    ['y_mango', 176, 128, 10, 7, 11, 7], ['y_mangoB', 48, 160, 2, 9, 3, 9], ['y_mango', 164, 234, 9, 14, 10, 14], ['y_mangoB', 40, 262, 2, 15, 2, 15], ['k_palm', 148, 300, 9, 18, 9, 18], ['k_palmB', 496, 128], ['y_mango', 488, 316, 30, 19, 30, 19], ['k_palm', 668, 300, 41, 18, 41, 18], ['y_mangoB', 40, 436, 2, 26, 3, 26], ['y_mango', 316, 448, 19, 27, 20, 27], ['y_mangoB', 590, 460, 36, 28, 37, 28], ['k_palmB', 666, 132], ['y_orange', 508, 212, 31, 12, 31, 12], ['y_orange', 676, 208, 42, 12, 42, 12],
   ],
-  busy: [['y_carver', 286, 240, 1], ['y_mguard', 530, 206, 0], ['y_mguard', 640, 206, 1], ['y_sariB', 598, 398, 1], ['y_kidM', 580, 296, 0], ['y_mali', 214, 214, 0]],
+  busy: [['y_carver', 284, 240, 1], ['y_mguard', 530, 206, 0], ['y_mguard', 640, 206, 1], ['y_sariB', 598, 398, 1], ['y_kidM', 580, 296, 0], ['y_mali', 214, 214, 0]],
   walks: [{ sprite: 'y_polo', path: [[21, 27], [27, 25.4], [22, 26]], speed: 46, pause: 500 }, { sprite: 'y_poloB', path: [[33, 27.6], [22, 24.8], [32, 24.6]], speed: 38, pause: 1500 }, { sprite: 'y_sari', path: [[4, 20.6], [18, 20.4]], speed: 14, pause: 3000 }, { sprite: 'y_runner', path: [[4.4, 7], [4.5, 19]], speed: 30, pause: 1800 }, { sprite: 'y_peacock', path: [[7, 11.4], [11, 12.4]], speed: 8, pause: 4200 }, { sprite: 'y_peacock', path: [[31, 6.2], [38, 5]], speed: 8, pause: 5200 }],
   front: [['y_frontM', 60, 492, { tint: 0x90a090 }], ['y_frontM', 650, 494, { flip: 1, tint: 0x90a090 }]],
 };
