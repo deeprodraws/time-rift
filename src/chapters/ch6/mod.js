@@ -22,6 +22,8 @@ import { txt, burst, floatText, button } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
 import { rand } from '../../core/util.js';
 import { W, H } from '../../config.js';
+import { WORLDS } from './worlds.js';
+import { buildWorld, tickWorld, paintWorlds } from '../../core/worldkit.js';
 import { dressPanel, backdrop, sweepLine, goldMark, tugBar, groundShadow } from '../ch4/gamepanel.js';
 import { playLearn } from '../../minigames/learn.js';
 import { LEARN } from '../../minigames/learn/ch6.js';
@@ -47,7 +49,7 @@ const ty = y => y * TILE + 14;
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const flags = S => S.state.flags;
 
-export function boot(scene) { paintArt(scene); }
+export function boot(scene) { paintWorlds(scene, WORLDS); paintArt(scene); }   // the new buildings go first, so they stand in for the old ones
 
 // ---------------------------------------------------------------- set up
 
@@ -110,7 +112,7 @@ export function enterArea(S, id) {
   const st = S.c6;
   const area = S.area || S.world.areas[id];
   const c = area.c6;
-  Object.assign(st, { id, c, people: [], decor: [], tears: [], stations: [], pickups: [], patrols: [], chaser: null, carryImg: null, cone: null });
+  Object.assign(st, { id, c, people: [], decor: [], tears: [], stations: [], pickups: [], patrols: [], chaser: null, carryImg: null, cone: null, scene: null });
   if (!c) { setHud(S, ''); return; }
   const f = flags(S);
 
@@ -118,7 +120,10 @@ export function enterArea(S, id) {
   if (f.carrying && f.carryArea !== id) dropLoad(S);
 
   // Buildings and props, each with its own shading and cast shadow.
-  for (const [key, x, y, opt] of c.decor || []) {
+  const world = WORLDS[id], swap = (world && world.swap) || {}, drop = (world && world.drop) || [];
+  for (const [key0, x, y, opt] of c.decor || []) {
+    if (drop.includes(key0 + '@' + x + ',' + y)) continue;
+    const key = swap[key0 + '@' + x] || swap[key0] || key0;
     const img = S.add.image(tx(x) + ((opt && opt.dx) || 0), y * TILE + 16, key).setOrigin(0.5, 1);
     S.layer.add(img);
     st.decor.push({ img, key, opt });
@@ -126,6 +131,8 @@ export function enterArea(S, id) {
       if (key === 'c6_fire') lamp(S, tx(x), y * TILE + 8, { r: 46, drop: 6 }); else lamp(S, tx(x), y * TILE - 6);
     }
   }
+
+  st.scene = world ? buildWorld(S, world) : null;   // the painted place, see worlds.js
 
   // People, made exactly like the ones WorldScene makes from the map.
   for (const def of c.people || []) {
@@ -214,6 +221,7 @@ export function update(S, time, dt) {
   if (st.game) { st.game.tick(dt); return; }
   for (const t of st.tears) t.setTexture(Math.floor(time / 220) % 2 ? 'c6_tear2' : 'c6_tear');
 
+  if (st.scene) tickWorld(S, st.scene, time);
   const f = flags(S);
   if (st.carryImg && f.carrying) st.carryImg.setPosition(S.snap(S.px), S.snap(S.py - 30 + Math.sin(time / 200)));
   for (const p of st.pickups) if (p.img.visible && !p.taken && !p.pk.lit) p.img.setY(Math.round(p.y - (p.lit ? 0 : 1 + Math.sin(time / 260 + p.i))));

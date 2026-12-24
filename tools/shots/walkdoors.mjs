@@ -13,7 +13,7 @@ for (const area of Object.keys({ ...signs, ...rooms }).filter(a => !process.env.
     await sleep(900); await hush();
   }
   // raiders would stop the hero with a question in the middle of the walk
-  await ev(`for(const e of s.enemies||[]){if(e.img)e.img.setVisible(false);if(e.sh)e.sh.setVisible(false)}s.enemies=[]`);
+  await ev(`for(const e of s.enemies||[]){if(e.img)e.img.setVisible(false);if(e.sh)e.sh.setVisible(false)}s.enemies=[];if(s.c6)s.c6.patrolCool=1e9`);
   for (const r of rooms[area] || []) {
     const [x, y] = [r.at[0] * 16 + 8, r.at[1] * 16];
     let got = '';

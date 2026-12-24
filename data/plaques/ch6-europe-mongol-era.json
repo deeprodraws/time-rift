@@ -1,11 +1,276 @@
 {
   "england": [
-    {"at": [34, 6], "name": "Saint's Shrine", "text": ["Christians visited shrines of the saints. Godric, a rich English trader of the 1100s, went more and more often.", "He later gave his goods to the poor and became a hermit."]}
+    {
+      "at": [
+        34,
+        6
+      ],
+      "name": "Saint's Shrine",
+      "text": [
+        "Christians visited shrines of the saints. Godric, a rich English trader of the 1100s, went more and more often.",
+        "He later gave his goods to the poor and became a hermit."
+      ]
+    },
+    {
+      "at": [
+        12,
+        4
+      ],
+      "name": "Three Fields",
+      "text": [
+        "Farmers split their land into three fields and rested a different one each year.",
+        "Resting gave the soil time to recover, and two fields out of three still grew food."
+      ]
+    },
+    {
+      "at": [
+        16,
+        18
+      ],
+      "name": "Peddler to Merchant",
+      "text": [
+        "Godric began as a farmer's son who sold small goods from village to village.",
+        "He saved, sailed, and in time owned shares in ships."
+      ]
+    },
+    {
+      "at": [
+        36,
+        17
+      ],
+      "name": "The Hermit and the Animals",
+      "text": [
+        "Late in life Godric gave away his goods and lived alone in the woods.",
+        "Stories say he hid hunted animals and let snakes warm themselves by his fire."
+      ]
+    }
   ],
   "constantinople": [
-    {"at": [30, 7], "name": "Byzantine Mosaic", "text": ["Byzantine artists made dazzling mosaics and icons, which are pictures of holy figures.", "Russia took up this style of icon painting."]}
+    {
+      "at": [
+        30,
+        7
+      ],
+      "name": "Byzantine Mosaic",
+      "text": [
+        "Byzantine artists made dazzling mosaics and icons, which are pictures of holy figures.",
+        "Russia took up this style of icon painting."
+      ]
+    },
+    {
+      "at": [
+        20,
+        7
+      ],
+      "name": "The Great Church",
+      "text": [
+        "Hagia Sophia was built for the emperor Justinian, long before this day.",
+        "Its huge dome made it the pride of the Byzantine Empire."
+      ]
+    },
+    {
+      "at": [
+        22,
+        17
+      ],
+      "name": "The Fourth Crusade",
+      "text": [
+        "In 1204 crusaders on their way east turned on Constantinople and looted it.",
+        "The people they robbed were Christians too."
+      ]
+    },
+    {
+      "at": [
+        11,
+        23
+      ],
+      "name": "Who Gained",
+      "text": [
+        "Venice had long wanted the trade of this city. After 1204 its merchants had the upper hand.",
+        "Byzantine rulers came back decades later, but the empire never got its old strength back."
+      ]
+    }
   ],
   "france": [
-    {"at": [12, 10], "name": "Gothic Cathedral Supports", "text": ["Gothic churches used pointed arches and flying buttresses, which are supports outside the main walls.", "France built 80 new cathedrals from 1180 to 1270."]}
+    {
+      "at": [
+        12,
+        10
+      ],
+      "name": "Gothic Cathedral Supports",
+      "text": [
+        "Gothic churches used pointed arches and flying buttresses, which are supports outside the main walls.",
+        "France built 80 new cathedrals from 1180 to 1270."
+      ]
+    },
+    {
+      "at": [
+        22,
+        13
+      ],
+      "name": "A Church for the Ages",
+      "text": [
+        "Work on Amiens Cathedral began in 1220 and went on until 1402.",
+        "A mason could spend a whole life here and never see it done."
+      ]
+    },
+    {
+      "at": [
+        11,
+        13
+      ],
+      "name": "Faith and Reason",
+      "text": [
+        "Thomas Aquinas taught that faith and reason could work together.",
+        "Students in Paris argued over Greek ideas and Christian ones in the same room."
+      ]
+    },
+    {
+      "at": [
+        19,
+        16
+      ],
+      "name": "A Writer by Trade",
+      "text": [
+        "Christine de Pisan wrote poems and ballads and defended women in her books.",
+        "Few women of her time got the chance to be read so widely."
+      ]
+    },
+    {
+      "at": [
+        14,
+        20
+      ],
+      "name": "Kings Who Hired",
+      "text": [
+        "Philip II of France paid officials from the middle class instead of relying only on nobles.",
+        "He also hired soldiers for pay, so his army answered to him."
+      ]
+    }
+  ],
+  "london": [
+    {
+      "at": [
+        14,
+        10
+      ],
+      "name": "The New Parliament",
+      "text": [
+        "Parliament first met in 1265. Lords sat in one part and Commons in the other.",
+        "Kings had to ask it before raising a new tax, but it met only when a king called it."
+      ]
+    },
+    {
+      "at": [
+        5,
+        8
+      ],
+      "name": "Magna Carta",
+      "text": [
+        "In 1215 England's nobles made their king agree to the Great Charter.",
+        "It said that a ruler had duties too, and that nobles had rights he could not ignore."
+      ]
+    },
+    {
+      "at": [
+        33,
+        10
+      ],
+      "name": "The City Clock",
+      "text": [
+        "European clockmakers led the world in this age.",
+        "The first big clocks helped churches keep the right hours for prayer. Soon whole towns lived by them."
+      ]
+    },
+    {
+      "at": [
+        13,
+        18
+      ],
+      "name": "Guild Rules",
+      "text": [
+        "Guilds watched over the quality of goods and limited how many apprentices a master could take.",
+        "Clothiers shared out loads of wool so that no one member grew too rich."
+      ]
+    },
+    {
+      "at": [
+        2,
+        17
+      ],
+      "name": "Free City Air",
+      "text": [
+        "Serfs belonged to their lord's land. A serf who stayed in a city for a year and a day could be free.",
+        "That made towns a place to start over."
+      ]
+    },
+    {
+      "at": [
+        36,
+        21
+      ],
+      "name": "Shares in a Ship",
+      "text": [
+        "A long voyage could make a fortune or sink one.",
+        "Merchants bought shares in many ships, so one storm would not ruin them all."
+      ]
+    },
+    {
+      "at": [
+        42,
+        16
+      ],
+      "name": "The Black Death",
+      "text": [
+        "Plague reached Europe in the 1340s along the trade routes.",
+        "Within a few years it killed a third or more of the people in many places. Towns dug pits because graves ran out."
+      ]
+    }
+  ],
+  "rus": [
+    {
+      "at": [
+        19,
+        14
+      ],
+      "name": "Winter War",
+      "text": [
+        "Mongol armies took most Russian cities between 1237 and 1242.",
+        "They liked to attack in winter, when frozen rivers became roads for their horses."
+      ]
+    },
+    {
+      "at": [
+        30,
+        14
+      ],
+      "name": "Tribute",
+      "text": [
+        "Russians called their new rulers Tatars. Local princes stayed in charge if they paid tribute.",
+        "The Tatars let the Russian church carry on as before."
+      ]
+    },
+    {
+      "at": [
+        13,
+        15
+      ],
+      "name": "Painted Prayers",
+      "text": [
+        "Icons are holy pictures painted on wood. Russian artists became famous for them.",
+        "They kept Russian faith and art alive during foreign rule."
+      ]
+    },
+    {
+      "at": [
+        23,
+        16
+      ],
+      "name": "Moscow Grows",
+      "text": [
+        "Moscow's princes collected tribute for the Tatars and grew strong doing it.",
+        "From the 1380s Moscow led the fight to push the Tatars back."
+      ]
+    }
   ]
 }

@@ -5,60 +5,60 @@ import { build, brick, ashlar, plaster, rubble, wood, plain, round, thatched, to
 import { hash, step, noise } from '../../core/land.js';
 
 // ---------------------------------------------------------------- shared parts
-const make = (w, h, f) => [w, h, p => { p.cast(6, h - 3, w - 18, 4); build(p, b => f(b, h - 3)); }];
+export const make = (w, h, f) => [w, h, p => { p.cast(6, h - 3, w - 18, 4); build(p, b => f(b, h - 3)); }];
 // a wall that only depends on the spot is worked out once and used again by every building that shares it
-const keep = f => { const m = []; return (x, y) => m[y * 320 + x] || (m[y * 320 + x] = f(x, y)); };
+export const keep = f => { const m = []; return (x, y) => m[y * 320 + x] || (m[y * 320 + x] = f(x, y)); };
 const OAK = '#5c3c2a', STRAW = '#c4a05a', SLATE = '#566276', RED = '#a84e38', TERRA = '#c06a42', GOLD = '#e0b048', IRON = '#2e2a38';
 const LIME = keep(ashlar('#cbbd9e', 11, 7)), SAND = keep(ashlar('#c4a87c', 10, 6)), PIETRA = keep(ashlar('#bc9c6c', 13, 8)), CREAM = keep(ashlar('#e6d6b6', 12, 7)), GREY = keep(ashlar('#b4aea6', 11, 7)), PORT = keep(ashlar('#ddd2ba', 12, 8)), GRIT = keep(rubble('#8c877f', 7)), GRITA = keep(ashlar('#98928a', 13, 7)), FIELD = keep(rubble('#a49a88', 7)), BRICK = keep(brick('#a4503a', 6, 3)), ROSE = keep(brick('#b8664c', 6, 3));
 // slates or flat tiles in rows. tips = rounded ends, like fish scales
-const slate = (hex, w = 5, h = 4, tips, moss) => (x, y, i, j) => {
+export const slate = (hex, w = 5, h = 4, tips, moss) => (x, y, i, j) => {
   const t = tones(hex), r = Math.floor(j / h), d = j % h, u = i + (r % 2) * (w >> 1), a = u % w, id = hash(Math.floor(u / w), r, 6);
   if (moss && id > 0.4 && noise(i, j, 12, 6) > 0.7) return tones('#6e8248')[d === h - 1 ? 0 : 2 + (a === 1)];
   if (tips) { if (d === h - 1) return a === 0 || a === w - 1 ? t[0] : t[3]; if (d === 0) return a === 0 || a === w - 1 ? t[2] : t[0]; }
   else if (d === h - 1) return t[id > 0.5 ? 0 : 1];
   return a === w - 1 ? t[1] : step(t, 0.42 + id * 0.34 + (d === 0 && !tips ? 0.14 : 0), x, y);
 };
-const scales = (hex, moss) => slate(hex, 5, 4, 1, moss), slabs = (hex, moss) => slate(hex, 9, 5, 0, moss);
-const thatch = (b, x, y, w, h, hex = STRAW, peak = 0.16, z = 8) => {
+export const scales = (hex, moss) => slate(hex, 5, 4, 1, moss), slabs = (hex, moss) => slate(hex, 9, 5, 0, moss);
+export const thatch = (b, x, y, w, h, hex = STRAW, peak = 0.16, z = 8) => {
   b.roof(x, y, w, h, hex, { mat: thatched(hex), peak, z, noRidge: 1, noRafters: 1 }); const e = Math.round(w * peak);
   b.fill(x + e - 2, y - 2, w - e * 2 + 4, 7, z + 3, thatched('#a07c40'), (i, j) => j < 5 || i % 6 < 4); for (let i = 1; i < w - e * 2; i += 6) b.box(x + e + i, y + 1, 1, 3, z + 4, '#6a4c2c');   // the sewn ridge
 };
 const glass = lit => lit ? (x, y, i, j) => (i + j) % 4 === 0 || (i - j + 400) % 4 === 0 ? [186, 118, 52] : step(tones('#ecb252'), 0.4 + j * 0.03, x, y) : (x, y, i, j) => (i + j) % 4 === 0 || (i - j + 400) % 4 === 0 ? [70, 70, 98] : (i + j) % 13 < 3 ? [88, 100, 134] : [30, 26, 48];
 // a stone window with n narrow lights of leaded glass
-const lites = (b, x, y, w, h, n, f, o = {}) => {
+export const lites = (b, x, y, w, h, n, f, o = {}) => {
   const z = o.z || 0, a = (w - (n - 1) * 2) / n; b.box(x - 2, y - 2, w + 4, h + 4, z + 1.5, plain(f, 0.6)); if (!o.bare) { b.box(x - 4, y - 4, w + 8, 2, z + 4, plain(f, 0.8)); b.box(x - 4, y - 2, 2, 3, z + 4, plain(f, 0.6)); b.box(x + w + 2, y - 2, 2, 3, z + 4, plain(f, 0.6)); }
   for (let i = 0; i < n; i++) b.box(x + Math.round(i * (a + 2)), y, Math.floor(a), h, z - 3, glass(o.lit === 1 || o.lit === i + 2), o.lit === 1 || o.lit === i + 2); if (h > 13) b.box(x, y + Math.round(h * 0.42), w, 2, z + 1, plain(f, 0.55)); b.box(x - 3, y + h + 1, w + 6, 2, z + 3, plain(f, 0.75));
 };
 // an oak frame with plaster between. braces: one mark for each bay, / \ x or a space
-const frame = (b, x, y, w, h, z, fill, braces, o = {}) => {
+export const frame = (b, x, y, w, h, z, fill, braces, o = {}) => {
   const oak = plain(o.oak || OAK, 0.55), n = braces.length, at = i => x + Math.round(i * (w - 3) / n); b.box(x, y, w, h, z, fill);
   for (let k = 0; k < n; k++) { const X = at(k) + 2, bw = at(k + 1) - X + 1, c = braces[k]; if (c === ' ') continue; b.fill(X, y + 2, bw, h - 4, z + 1, oak, (i, j) => { const u = i / bw - (j + 0.5) / (h - 4), v = i / bw + (j + 0.5) / (h - 4) - 1, q = 1.7 / bw; return (c !== '/' && Math.abs(u) < q) || (c !== '\\' && Math.abs(v) < q); }); }
   for (let k = 0; k <= n; k++) b.box(at(k), y, 3, h, z + 1.6, oak); b.box(x, y, w, 3, z + 1.8, oak); b.box(x, y + h - 3, w, 3, z + 1.8, oak); if (o.mid) b.box(x, y + (h >> 1) - 1, w, 2, z + 1.7, oak);
 };
-const jetty = (b, x, y, w, z, oak = OAK) => { b.box(x, y, w, 3, z + 3, plain(oak, 0.7)); for (let i = 2; i < w - 3; i += 7) { b.box(x + i, y + 3, 3, 2, z + 1, plain(oak, 0.8)); b.box(x + i, y + 5, 2, 1, z - 1, plain(oak, 0.3)); } };
-const gable = (b, x, y, w, h, z, m, edge, thick = 3) => {   // a pointed gable with boards or coping along its edges
+export const jetty = (b, x, y, w, z, oak = OAK) => { b.box(x, y, w, 3, z + 3, plain(oak, 0.7)); for (let i = 2; i < w - 3; i += 7) { b.box(x + i, y + 3, 3, 2, z + 1, plain(oak, 0.8)); b.box(x + i, y + 5, 2, 1, z - 1, plain(oak, 0.3)); } };
+export const gable = (b, x, y, w, h, z, m, edge, thick = 3) => {   // a pointed gable with boards or coping along its edges
   b.fill(x, y, w, h, z, m, (i, j) => Math.abs(i + 0.5 - w / 2) <= (j + 1) / h * w / 2); if (edge) b.fill(x - 2, y - 2, w + 4, h + 2, z + 4, plain(edge, 0.65), (i, j) => { const q = (j + 1) / (h + 1) * (w / 2 + 1.5) - Math.abs(i + 0.5 - w / 2 - 2); return q >= 0 && q < thick * (w / h > 1.6 ? 1.6 : 1.15); });
 };
-const cone = (b, cx, y, w, h, hex, z, o = {}) => {   // a pointed tower roof of slates
+export const cone = (b, cx, y, w, h, hex, z, o = {}) => {   // a pointed tower roof of slates
   const t = tones(hex); b.fill(cx - w / 2, y, w, h, z, (X, Y, i, j) => { const e = (j + 1) / h * w / 2, q = (i + 0.5 - w / 2) / e, r = Math.floor(j / 4), v = q < -0.7 ? 0.62 : 0.86 - Math.max(0, q + 0.3) * 0.62; return j % 4 === 3 ? t[q < 0.2 ? 1 : 0] : step(t, v + (hash(Math.floor((q + 2) * 5 + (r % 2) * 0.5), r, 3) - 0.5) * 0.24, X, Y); }, (i, j) => { const k = (j + 1) / h; return Math.abs(i + 0.5 - w / 2) <= (o.flare ? k ** 1.35 : k) * w / 2; });
   b.box(cx - w / 2, y + h - 2, w, 2, z + 1, plain(hex, 0.3)); b.box(cx - 1, y - (o.up || 5), 2, (o.up || 5) + 2, z + 1, o.metal || GOLD); b.ball(cx, y - 1, 2, 2, z + 1, o.metal || GOLD); if (o.vane) b.fill(cx + 1, y - o.up, 8, 5, z, o.vane, (i, j) => i < 6 || j % 4 !== 2);
 };
-const drum = (b, x, y, w, h, z, m) => b.fill(x, y, w, h, z, (X, Y, i, j) => { const u = (i + 0.5) / w, k = u < 0.08 ? 0.94 : 1.1 - Math.max(0, u - 0.3) * 0.62; return m(X, Y, i, j).map(v => v * k); });
-const crenel = (b, x, y, w, z, m, cap) => { const n = Math.max(2, Math.round((w + 4) / 11)), s = (w - 7) / (n - 1); b.box(x, y + 6, w, 4, z, m); for (let i = 0; i < n; i++) { const X = x + Math.round(i * s); b.box(X, y, 7, 7, z, m); b.box(X, y - 1, 7, 2, z + 1.5, plain(cap, 0.75)); } };
-const stack = (b, x, y, w, h, z, m, cap = '#a89c8c', pots = 1) => { b.box(x, y, w, h, z, m); b.trim(x - 1, y - 2, w + 2, cap, 2, z + 2); for (let i = 0; i < pots; i++) b.box(x + Math.round((i + 0.5) * w / pots) - 2, y - 5, 3, 3, z + 1, round('#b8664a')); };
-const dormer = (b, cx, y, w, h, z, wall, roof, o = {}) => { b.box(cx - w / 2, y, w, h, z, wall); b.win(cx - (w >> 1) + 2, y + 2, w - 4, h - 4, { z, frame: o.frame, panes: o.panes || '#e8dcc4', lit: o.lit, arch: o.arch }); gable(b, cx - w / 2 - 2, y - Math.round(w * 0.5), w + 4, Math.round(w * 0.5) + 1, z + 2, slate(roof), roof, 2); };
-const pointed = w => { const k = Math.round(w * 0.85); return (i, j) => Math.abs(i + 0.5 - w / 2) <= (j >= k ? w / 2 : w / 2 * (1 - (1 - (j + 0.6) / k) ** 1.7)); };
+export const drum = (b, x, y, w, h, z, m) => b.fill(x, y, w, h, z, (X, Y, i, j) => { const u = (i + 0.5) / w, k = u < 0.08 ? 0.94 : 1.1 - Math.max(0, u - 0.3) * 0.62; return m(X, Y, i, j).map(v => v * k); });
+export const crenel = (b, x, y, w, z, m, cap) => { const n = Math.max(2, Math.round((w + 4) / 11)), s = (w - 7) / (n - 1); b.box(x, y + 6, w, 4, z, m); for (let i = 0; i < n; i++) { const X = x + Math.round(i * s); b.box(X, y, 7, 7, z, m); b.box(X, y - 1, 7, 2, z + 1.5, plain(cap, 0.75)); } };
+export const stack = (b, x, y, w, h, z, m, cap = '#a89c8c', pots = 1) => { b.box(x, y, w, h, z, m); b.trim(x - 1, y - 2, w + 2, cap, 2, z + 2); for (let i = 0; i < pots; i++) b.box(x + Math.round((i + 0.5) * w / pots) - 2, y - 5, 3, 3, z + 1, round('#b8664a')); };
+export const dormer = (b, cx, y, w, h, z, wall, roof, o = {}) => { b.box(cx - w / 2, y, w, h, z, wall); b.win(cx - (w >> 1) + 2, y + 2, w - 4, h - 4, { z, frame: o.frame, panes: o.panes || '#e8dcc4', lit: o.lit, arch: o.arch }); gable(b, cx - w / 2 - 2, y - Math.round(w * 0.5), w + 4, Math.round(w * 0.5) + 1, z + 2, slate(roof), roof, 2); };
+export const pointed = w => { const k = Math.round(w * 0.85); return (i, j) => Math.abs(i + 0.5 - w / 2) <= (j >= k ? w / 2 : w / 2 * (1 - (1 - (j + 0.6) / k) ** 1.7)); };
 const GLASS = ['#3a5aa0', '#a83a44', '#d8a040', '#3a7a6a', '#6a4a8a'];
-const lancet = (b, x, y, w, h, f, z = 0, dark) => {   // a tall pointed church window with tracery
+export const lancet = (b, x, y, w, h, f, z = 0, dark) => {   // a tall pointed church window with tracery
   b.fill(x - 2, y - 3, w + 4, h + 5, z + 1.5, plain(f, 0.65), pointed(w + 4)); b.fill(x, y, w, h, z - 4, (X, Y, i, j) => dark ? [34, 28, 52] : j % 6 === 5 ? [54, 46, 62] : tones(GLASS[Math.floor(hash(i >> 1, Math.floor(j / 3), x) * 5)])[2], pointed(w), !dark);
   if (w > 6) { b.box(x + (w >> 1) - 1, y + 3, 1 + (w % 2), h - 3, z, plain(f, 0.6)); b.box(x, y + Math.round(w * 0.8), w, 1, z, plain(f, 0.5)); } b.box(x - 3, y + h, w + 6, 2, z + 3.5, plain(f, 0.75));
 };
 const pediment = (b, x, y, w, h, z, m, hex) => { gable(b, x, y, w, h, z, m, hex, 3); b.trim(x - 3, y + h, w + 6, hex, 3, z + 5); };
-const barrel = (b, x, y, z = 6) => { b.box(x, y, 8, 10, z, round('#9a6c42')); for (const j of [2, 7]) b.box(x, y + j, 8, 1, z + 0.5, '#4a3a38'); b.box(x + 1, y, 6, 1, z, '#c89a64'); };
-const bale = (b, x, y, z = 6) => { b.ball(x + 6, y + 5, 6, 5, z, '#e4dac2'); for (const i of [3, 8]) b.box(x + i, y + 1, 1, 8, z + 0.5, '#9a8058'); };
+export const barrel = (b, x, y, z = 6) => { b.box(x, y, 8, 10, z, round('#9a6c42')); for (const j of [2, 7]) b.box(x, y + j, 8, 1, z + 0.5, '#4a3a38'); b.box(x + 1, y, 6, 1, z, '#c89a64'); };
+export const bale = (b, x, y, z = 6) => { b.ball(x + 6, y + 5, 6, 5, z, '#e4dac2'); for (const i of [3, 8]) b.box(x + i, y + 1, 1, 8, z + 0.5, '#9a8058'); };
 const sheet = (b, x, y, w = 6, h = 8, z = 2) => { b.box(x, y, w, h, z, '#f4ead0'); for (let j = 2; j < h - 1; j += 2) b.box(x + 1, y + j, w - 2 - (j % 4 ? 0 : 1), 1, z, '#6a5e5c'); };
-const sign = (b, x, y, z, m, w = 12, h = 10) => { b.box(x - 1, y, w + 3, 2, z, IRON); b.box(x + 1, y + 2, 1, 2, z, IRON); b.box(x + w - 2, y + 2, 1, 2, z, IRON); b.box(x, y + 4, w, h, z + 1, plain(m, 0.6)); };
-const hollow = (y0, h) => (x, y) => step([[28, 20, 36], [42, 30, 46], [66, 46, 52]], (y - y0) / h, x, y);
+export const sign = (b, x, y, z, m, w = 12, h = 10) => { b.box(x - 1, y, w + 3, 2, z, IRON); b.box(x + 1, y + 2, 1, 2, z, IRON); b.box(x + w - 2, y + 2, 1, 2, z, IRON); b.box(x, y + 4, w, h, z + 1, plain(m, 0.6)); };
+export const hollow = (y0, h) => (x, y) => step([[28, 20, 36], [42, 30, 46], [66, 46, 52]], (y - y0) / h, x, y);
 
 // a cottage 56 wide with its door in the middle. o.walls(b, top, F) paints the front, o.top(b) the roof
 const cot = (h, top, o) => make(56, h, (b, F) => {

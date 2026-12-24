@@ -30,9 +30,9 @@ const winter = (w, h, f, deep) => [w, h, p => { cast(p, w, h); build(p, b => sno
 const snowy = (m, cover = 0.6, s = 1) => (x, y, i, j, w, h) => { const e = h * cover + (noise(x, 3, 11, s) - 0.5) * h * 0.7 + (noise(x, y, 4, s + 1) - 0.5) * 3; return j < e - 1.4 ? step(SNOW, 0.74 + (noise(x, y, 9, s) - 0.5) * 0.6 - (hash(x, y, s) > 0.93 ? 0.2 : 0), x, y) : j < e ? SNOW[1] : m(x, y, i, j, w, h); };
 
 // ---------------------------------------------------------------- materials
-const logs = (hex, H = 5) => (x, y, i, j) => { const t = tones(hex), r = Math.floor(j / H), d = j % H; if (d === H - 1) return t[0]; const kx = Math.floor(i / 17), k = hash(kx, r, 6) > 0.72 && Math.abs(i - kx * 17 - 8) < 2 && (d === 1 || d === 2); return k ? t[d === 1 ? 0 : 1] : step(t, 0.86 - d / (H - 1) * 0.6 + (noise(i + r * 37, r * 11, 8, 2) - 0.5) * 0.34 + (hash(r, 2, 5) - 0.5) * 0.14, x, y); };
-const scales = (hex, w = 5, h = 4) => (x, y, i, j) => { const t = tones(hex), r = Math.floor(j / h), u = i + (r % 2) * (w >> 1), a = u % w, d = j % h, id = hash(Math.floor(u / w), r, 4); return d === h - 1 && a % (w - 1) === 0 ? t[0] : a === w - 1 ? t[1] : step(t, 0.42 + id * 0.3 + (d === 0 ? -0.2 : d === h - 1 ? 0.2 : 0.04), x, y); };
-const boards = hex => (x, y, i, j) => { const t = tones(hex), k = Math.floor(i / 4), end = (j + Math.floor(hash(k, 1, 2) * 13)) % 13; return i % 4 === 3 ? t[0] : end === 0 ? t[1] : step(t, 0.4 + hash(k, Math.floor((j + hash(k, 1, 2) * 13) / 13), 3) * 0.32 + (i % 4 === 0 ? 0.14 : 0) + (noise(i * 9, j, 5, 3) - 0.5) * 0.24, x, y); };   // long split planks
+export const logs = (hex, H = 5) => (x, y, i, j) => { const t = tones(hex), r = Math.floor(j / H), d = j % H; if (d === H - 1) return t[0]; const kx = Math.floor(i / 17), k = hash(kx, r, 6) > 0.72 && Math.abs(i - kx * 17 - 8) < 2 && (d === 1 || d === 2); return k ? t[d === 1 ? 0 : 1] : step(t, 0.86 - d / (H - 1) * 0.6 + (noise(i + r * 37, r * 11, 8, 2) - 0.5) * 0.34 + (hash(r, 2, 5) - 0.5) * 0.14, x, y); };
+export const scales = (hex, w = 5, h = 4) => (x, y, i, j) => { const t = tones(hex), r = Math.floor(j / h), u = i + (r % 2) * (w >> 1), a = u % w, d = j % h, id = hash(Math.floor(u / w), r, 4); return d === h - 1 && a % (w - 1) === 0 ? t[0] : a === w - 1 ? t[1] : step(t, 0.42 + id * 0.3 + (d === 0 ? -0.2 : d === h - 1 ? 0.2 : 0.04), x, y); };
+export const boards = hex => (x, y, i, j) => { const t = tones(hex), k = Math.floor(i / 4), end = (j + Math.floor(hash(k, 1, 2) * 13)) % 13; return i % 4 === 3 ? t[0] : end === 0 ? t[1] : step(t, 0.4 + hash(k, Math.floor((j + hash(k, 1, 2) * 13) / 13), 3) * 0.32 + (i % 4 === 0 ? 0.14 : 0) + (noise(i * 9, j, 5, 3) - 0.5) * 0.24, x, y); };   // long split planks
 const sheet = hex => (x, y, i, j) => { const t = tones(hex); return i % 7 === 6 ? t[0] : i % 7 === 0 ? t[4] : (j + Math.floor(i / 7) * 5) % 12 === 11 ? t[1] : step(t, 0.42 + hash(Math.floor(i / 7), Math.floor((j + Math.floor(i / 7) * 5) / 12), 3) * 0.24 + (noise(x, y, 6, 4) - 0.5) * 0.2, x, y); };   // sheet iron with standing seams
 const facets = hex => (x, y, i, j) => { const t = tones(hex), a = (i + (Math.floor(j / 8) % 2) * 5) % 10, d = j % 8; if (a === 9 || d === 7) return t[0]; const u = a / 4 - 1, v = d / 3 - 1; return Math.abs(u) > Math.abs(v) ? t[u < 0 ? 3 : 1] : t[v < 0 ? 4 : 1]; };   // stones cut to points, like cushions
 const hide = hex => (x, y, i, j, w) => { const t = tones(hex), k = Math.floor((i + j * 0.12) / 13), r = Math.floor((j + k * 5) / 15), sx = (i + j * 0.12) % 13, sy = (j + k * 5) % 15; return sx < 1 || sy < 1 ? t[(x + y) % 3 ? 0 : 3] : step(t, 0.36 + hash(k, r, 4) * 0.34 + (noise(x, y, 6, 4) - 0.5) * 0.4 - (i > w * 0.62 ? 0.22 : 0), x, y); };
@@ -40,7 +40,7 @@ const hide = hex => (x, y, i, j, w) => { const t = tones(hex), k = Math.floor((i
 // ---------------------------------------------------------------- parts
 const cross = (b, cx, y, z = 4, hex = '#e8b84a') => { b.box(cx - 1, y, 2, 11, z, hex); b.box(cx - 2, y + 1, 4, 1, z, hex); b.box(cx - 4, y + 3, 8, 2, z, hex); b.box(cx - 3, y + 7, 3, 1, z, hex); b.box(cx, y + 8, 3, 1, z, hex); };
 // an onion dome. y is the tip, its height is 2.5 times r. look: ribs, swirl or scales
-const onion = (b, cx, y, r, z, hex, look = 'ribs', other) => {
+export const onion = (b, cx, y, r, z, hex, look = 'ribs', other) => {
   const h = Math.round(r * 2.5), t = tones(hex), t2 = other ? tones(other) : t, wide = j => { const u = (j + 0.5) / h; return u < 0.36 ? r * 0.72 * (u / 0.36) ** 1.8 + 0.6 : r * Math.sin(0.7 + (u - 0.36) * 2.52) ** 0.75; }, sc = scales(hex, 4, 3);
   b.fill(cx - r - 1, y, r * 2 + 2, h, z, (X, Y, i, j) => { const u = Math.max(-0.99, Math.min(0.99, (i + 0.5 - r - 1) / wide(j))), a = Math.asin(u) / 3.14 + 0.5, v = 0.98 - Math.abs(u + 0.38) * 0.72 - (j > h - 3 ? 0.2 : 0);
     if (look === 'scales') { const c = sc(X, Y, i, j); return c.map(q => q * (0.62 + v * 0.48)); }
@@ -49,28 +49,28 @@ const onion = (b, cx, y, r, z, hex, look = 'ribs', other) => {
 };
 const drum = (b, cx, y, w, h, z, hex, n = 2) => { b.box(cx - w / 2, y, w, h, z, round(hex)); b.trim(cx - w / 2 - 1, y, w + 2, hex, 2, z + 1.5); for (let i = 0; i < n; i++) { const X = Math.round(cx - w / 2 + (i + 1) * w / (n + 1)) - 1; b.arch(X - 1, y + 4, 4, h - 6, z + 1, plain(hex, 0.8)); b.arch(X, y + 5, 2, h - 8, z - 5, '#2a2440'); } };
 // a steep tent roof with three faces
-const tent = (b, cx, y, w, h, z, hex, o = {}) => { const m = o.mat || scales(hex, 5, 4), hw = j => (j + 1) / h * w / 2 + (j > h - 5 ? (j - h + 5) * 0.5 : 0); b.fill(cx - w / 2 - 3, y, w + 6, h, z, (X, Y, i, j) => { const u = (i + 0.5 - w / 2 - 3) / hw(j), c = o.snow && noise(X, Y, 5, 7) * 0.7 + (u < 0 ? 0.24 : 0.02) > 0.52 ? SNOW[u < 0 ? 4 : 2] : m(X, Y, i, j, w, h); return Math.abs(Math.abs(u) - 0.36) < 0.05 + 0.3 / hw(j) ? c.map(q => q * 1.12) : c.map(q => q * (u < -0.36 ? 1.08 : u < 0.36 ? 0.94 : 0.68)); }, (i, j) => Math.abs(i + 0.5 - w / 2 - 3) <= hw(j)); b.box(cx - w / 2 - 3, y + h, w + 6, 2, z + 1, plain(hex, 0.25)); };
+export const tent = (b, cx, y, w, h, z, hex, o = {}) => { const m = o.mat || scales(hex, 5, 4), hw = j => (j + 1) / h * w / 2 + (j > h - 5 ? (j - h + 5) * 0.5 : 0); b.fill(cx - w / 2 - 3, y, w + 6, h, z, (X, Y, i, j) => { const u = (i + 0.5 - w / 2 - 3) / hw(j), c = o.snow && noise(X, Y, 5, 7) * 0.7 + (u < 0 ? 0.24 : 0.02) > 0.52 ? SNOW[u < 0 ? 4 : 2] : m(X, Y, i, j, w, h); return Math.abs(Math.abs(u) - 0.36) < 0.05 + 0.3 / hw(j) ? c.map(q => q * 1.12) : c.map(q => q * (u < -0.36 ? 1.08 : u < 0.36 ? 0.94 : 0.68)); }, (i, j) => Math.abs(i + 0.5 - w / 2 - 3) <= hw(j)); b.box(cx - w / 2 - 3, y + h, w + 6, 2, z + 1, plain(hex, 0.25)); };
 // a wall of round logs, with the ends crossing at the corners
-const logWall = (b, x, y, w, h, z, hex, o = {}) => {
+export const logWall = (b, x, y, w, h, z, hex, o = {}) => {
   const H = o.H || 5, end = o.end || '#d0a46c'; b.box(x, y, w, h, z, logs(hex, H));
   for (const X of [x, x + w, ...(o.cross || []).map(q => x + q)]) for (let r = 0; r * H < h; r++) { const hh = Math.min(H, h - r * H); b.fill(X - 3 + (r % 2 ? 1 : 0), y + r * H, 5, hh, z + (r % 2 ? 3 : 4), (px, py, i, j) => tones(end)[Math.hypot(i - 2, j - hh / 2 + 0.5) < 0.8 ? 0 : j === 0 ? 3 : j === hh - 1 ? 0 : 2], (i, j) => !((i === 0 || i === 4) && (j === 0 || j === hh - 1))); }
 };
 // a window with a carved frame, a little roof over it and painted shutters
-const carved = (b, x, y, w, h, o = {}) => {
+export const carved = (b, x, y, w, h, o = {}) => {
   const c = o.c || '#ece2cc', z = o.z || 0, a = o.a || '#b8463a', n = w + 8; b.win(x, y, w, h, { frame: c, panes: c, lit: o.lit, z });
   if (o.shut) for (const X of [x - 7, x + w + 3]) b.box(X, y - 1, 4, h + 2, z + 2.5, (px, py, i, j, W, H) => { const t = tones(o.shut); return i === 0 ? t[4] : i === 3 || j === 0 || j === H - 1 ? t[1] : Math.abs(j - H / 2 + 0.5) < 1.6 ? rgb(c) : t[2]; });
   b.box(x - 4, y - 4, n, 2, z + 4, plain(a, 0.7)); b.fill(x - 4, y - 9, n, 5, z + 3, (px, py, i, j) => Math.abs(i + 0.5 - n / 2) < 1.2 && j > 1 && j < 4 ? rgb(a) : tones(c)[j ? 2 : 4], (i, j) => Math.abs(i + 0.5 - n / 2) <= (o.round ? Math.sqrt(1 - ((4.5 - j) / 5) ** 2) : (j + 1) / 5) * n / 2);
   b.fill(x - 3, y + h + 2, w + 6, 4, z + 2, (px, py, i, j) => tones(j === 1 && i % 3 === 1 ? a : c)[2], (i, j) => j < 2 || (i + (j > 2 ? 0 : 1)) % 4 < (j > 2 ? 1 : 3));
 };
 // the front of a gabled house: boards in the triangle, carved boards down both slopes, a ridge log on top
-const peak = (b, x, y, w, h, z, o) => {
+export const peak = (b, x, y, w, h, z, o) => {
   const run = i => Math.abs(i + 0.5 - w / 2) * h / (w / 2), t = tones(o.trim); b.fill(x + 4, y + 4, w - 8, h - 2, z, o.face, (i, j) => j + 4 >= run(i + 4));
   b.fill(x, y, w, h + 8, z + 7, (X, Y, i, j) => { const d = j - run(i); return d < 3 ? o.roof(X, Y, i, j, w, h) : d > 6.4 ? t[1] : (i % 5 === 2 && d > 4 && d < 6) ? rgb(o.dot || '#b8463a') : t[i < w / 2 ? 3 : 2]; }, (i, j) => { const d = j - run(i); return d >= 0 && d < (i % 4 < 2 ? 8 : 6.6); });
   const c = x + w / 2; b.box(c - 2, y - 2, 4, 6, z + 9, round(o.beam || '#7a5a3e')); b.box(c - 2, y - 6, 3, 5, z + 9, plain(o.beam || '#7a5a3e', 0.6)); b.box(c - 5, y - 6, 4, 2, z + 9, plain(o.beam || '#7a5a3e', 0.7)); b.fill(c - 2, y + 5, 4, 10, z + 9, plain(o.trim, 0.7), (i, j) => j < 8 || (i > 0 && i < 3));   // a horse head on the ridge log and a hanging board
 };
-const plankDoor = (b, x, y, w, h, o = {}) => { b.door(x, y, w, h, { arch: false, col: '#6e472e', frame: '#a8784c', d: 3, ...o }); for (const j of [3, h - 8]) b.box(x, y + j, w >> 1, 2, (o.z || 0) - 1, '#3a3038'); };
+export const plankDoor = (b, x, y, w, h, o = {}) => { b.door(x, y, w, h, { arch: false, col: '#6e472e', frame: '#a8784c', d: 3, ...o }); for (const j of [3, h - 8]) b.box(x, y + j, w >> 1, 2, (o.z || 0) - 1, '#3a3038'); };
 const pipe = (b, x, y, h, z = 12, hex = '#8a6a4a') => { b.box(x, y, 8, h, z, wood(hex, 3)); b.box(x - 1, y + 3, 10, 2, z + 1, plain(hex, 0.7)); b.box(x + 1, y + 1, 6, 2, z - 3, '#2a2028'); b.box(x - 2, y - 2, 12, 2, z + 2, plain(hex, 0.8)); };
-const woodpile = (b, x, y, n, rows, z = 6) => { for (let r = 0; r < rows; r++) for (let i = 0; i < n - (r % 2); i++) b.fill(x + i * 5 + (r % 2) * 2, y - r * 4, 5, 5, z + r * 0.1, (X, Y, u, v) => tones('#c8975e')[Math.hypot(u - 2, v - 2) < 0.8 ? 1 : v === 4 ? 0 : hash(i, r, 2) > 0.5 ? 2 : 3], (u, v) => !((u === 0 || u === 4) && (v === 0 || v === 4))); };
+export const woodpile = (b, x, y, n, rows, z = 6) => { for (let r = 0; r < rows; r++) for (let i = 0; i < n - (r % 2); i++) b.fill(x + i * 5 + (r % 2) * 2, y - r * 4, 5, 5, z + r * 0.1, (X, Y, u, v) => tones('#c8975e')[Math.hypot(u - 2, v - 2) < 0.8 ? 1 : v === 4 ? 0 : hash(i, r, 2) > 0.5 ? 2 : 3], (u, v) => !((u === 0 || u === 4) && (v === 0 || v === 4))); };
 
 // ---------------------------------------------------------------- the peasant log house
 const izba = (o, kind = make) => kind(84, o.h || 92, b => {
