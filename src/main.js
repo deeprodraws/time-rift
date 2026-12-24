@@ -20,6 +20,7 @@ import ArchiveScene from './arena/ArchiveScene.js';
 import { music } from './core/music.js';
 import { sfx } from './core/sfx.js';
 import { testOn, testAllowed, toggleTest } from './core/testmode.js';
+import { rideTestButton } from './core/ridetest.js';
 
 // A right click, a menu or switching window can swallow a key or button coming
 // back up, and the hero then walks on by himself. So the menu is blocked, and
@@ -135,6 +136,7 @@ if (testAllowed()) {
   t.addEventListener('click', () => { toggleTest(); show(); t.blur(); });
   show();
   document.body.appendChild(t);
+  rideTestButton(gateOpen);
 }
 
 // Browsers only allow sound after a click or key press. M mutes everything.

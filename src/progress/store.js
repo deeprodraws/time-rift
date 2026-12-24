@@ -30,8 +30,16 @@ export function progress() {
   return d;
 }
 
-let timer = null;
+let timer = null, held = false;
+// A test visit (core/ridetest.js) must not add to the real progress: while held nothing is
+// written, and letting go forgets whatever the visit added.
+export function holdProgress(on) {
+  if (on === held) return;
+  if (on) saveProgress(true); else mem = null;
+  held = on;
+}
 export function saveProgress(now) {
+  if (held) return;
   const write = () => { timer = null; try { localStorage.setItem(KEY, JSON.stringify(progress())); } catch (e) { /* storage blocked */ } };
   if (now) { if (timer) clearTimeout(timer); write(); return; }
   if (!timer) timer = setTimeout(write, 300);

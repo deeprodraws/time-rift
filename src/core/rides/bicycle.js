@@ -4,7 +4,7 @@
 // Wheels, spokes and frame tubes are thin, so they are inked straight onto the
 // picture without the brush's outline: that is what keeps daylight in the wheels.
 // Solid parts (legs, saddle, lamp) use the brush and finish() like every ride.
-import { brush, finish, ramp, mix, hex, PANTS, BOOT, wear, robe } from './brush.js';
+import { brush, finish, ramp, mix, hex, PANTS, BOOT, wear, robe, bare } from './brush.js';
 
 const SIZE = { side: [56, 40], down: [36, 44], up: [36, 44] };
 
@@ -81,7 +81,7 @@ function sideLeg(s, hip, crank, turn, pants, boot, front) {
   const px = crank[0] + Math.sin(turn * RAD) * 3, py = crank[1] - Math.cos(turn * RAD) * 3;
   const ankle = [px - 1, py - 2], knee = bend(hip, ankle, 6.4, 6.4, 1);
   s.line(HUB, crank[0], crank[1], px, py, front);
-  s.solid(front, b => {
+  if (!bare) s.solid(front, b => {
     b.rim(0.6);
     b.limb(boot, knee[0], knee[1], 1.5, ankle[0], ankle[1], 1.1, 0.05);
     b.limb(boot, ankle[0], ankle[1] + 0.6, 1, ankle[0] + 2.6, ankle[1] + 0.8, 0.8, 0.1, false);
@@ -151,7 +151,7 @@ const X = (side, v) => Math.round(17.5 + side * v);
 function endLeg(s, side, up, hipY, g, behind) {
   const foot = g - 2 - Math.round(up * 6), knee = hipY + (behind ? 6 : 5) - Math.round(up * 4), out = 6 + up * 1.2;
   s.line(TUBE[2], X(side, 2), g - 7, X(side, 4), foot + 2, true);
-  s.solid(true, b => {
+  if (!bare) s.solid(true, b => {
     b.rim(0.6);
     b.limb(PANTS, X(side, 4), hipY, 1.7, X(side, out), knee, 1.7, side < 0 ? 0.08 : -0.06);
     b.limb(BOOT, X(side, out), knee + 1, 1.2, X(side, 5), foot - 1, 0.9, side < 0 ? 0.08 : -0.02);

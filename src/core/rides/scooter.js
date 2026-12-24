@@ -3,7 +3,7 @@
 //
 // The exhaust puff and the wheel spokes are inked without an outline, so they
 // stay light; everything solid uses the brush and finish() like every ride.
-import { brush, finish, ramp, mix, hex, PANTS, BOOT, wear, robe } from './brush.js';
+import { brush, finish, ramp, mix, hex, PANTS, BOOT, wear, robe, bare } from './brush.js';
 
 const SIZE = { side: [68, 40], down: [46, 44], up: [48, 44] };
 
@@ -54,6 +54,7 @@ function wheel(b, cx, cy, f) {
 }
 
 function sideLeg(b, x, oy, g, pants, boot) {
+  if (bare) return;
   b.rim(0.6);
   b.limb(boot, x + 8.5, g - 9 + oy, 1.5, x + 8.5, g - 6 + oy, 1.3);
   b.limb(boot, x + 8.5, g - 5.4 + oy, 1.2, x + 11.5, g - 5.2 + oy, 1, 0.1, false);
@@ -117,7 +118,7 @@ function downView(f) {
   const b = brush(36, 44), g = 41, oy = SHAKE[f], X = (s, v) => Math.round(17.5 + s * v);
   b.front(true);
   // knees and boots showing past the shield
-  for (const s of [-1, 1]) {
+  for (const s of bare ? [] : [-1, 1]) {
     b.rim(0.6);
     b.limb(BOOT, X(s, 8.5), g - 8 + oy, 1.4, X(s, 8.5), g - 6 + oy, 1.3, 0.05);
     b.limb(PANTS, X(s, 5), g - 18 + oy, 1.8, X(s, 9), g - 15.5 + oy, 2, s < 0 ? 0.1 : -0.04);
@@ -155,7 +156,7 @@ function upView(f) {
   b.limb(RUBBER, 7, g - 22 + oy, 1, 5, g - 21.4 + oy, 1, 0.15); b.limb(RUBBER, 30, g - 22 + oy, 1, 32, g - 21.4 + oy, 1, 0.05);
   b.front(true);
   b.limb(INNER, 11, g - 4 + oy, 0.8, 26, g - 4 + oy, 0.8);             // footboard
-  for (const s of [-1, 1]) {
+  for (const s of bare ? [] : [-1, 1]) {
     b.rim(0.6);
     b.limb(BOOT, X(s, 9.5), g - 8 + oy, 1.4, X(s, 9.5), g - 5.4 + oy, 1.3, 0);
     b.limb(PANTS, X(s, 5), g - 17 + oy, 2, X(s, 9.5), g - 14.5 + oy, 2, s < 0 ? 0.1 : -0.04);
