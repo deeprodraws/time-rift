@@ -21,6 +21,7 @@
 // Data lives in data/chapters/ch3-mongol-empire.json, built by
 // tools/build_ch3_world.py, which documents the extra fields.
 
+import { repainted } from '../../core/mapkeep.js';
 import { skipButton } from '../../core/testmode.js';
 import WorldScene from '../../scenes/WorldScene.js';
 import { W, H } from '../../config.js';
@@ -106,9 +107,13 @@ export default class Ch3World extends WorldScene {
     return rows.map(r => r.join(''));
   }
 
-  paintArea() {
+  paintedRows() {
     const exits = this.area.exits || {};
-    const painted = this.rows.map(row => row.replace(/./g, ch => (exits[ch] && exits[ch].as) || ch));
+    return this.rows.map(row => row.replace(/./g, ch => (exits[ch] && exits[ch].as) || ch));
+  }
+
+  paintArea() {
+    const painted = this.paintedRows();
     return paintCh3Map(this, 'worldmap', painted, { area: this.area.look || 'steppe' });   // the core uses this as this.map
   }
 
@@ -118,7 +123,7 @@ export default class Ch3World extends WorldScene {
     if (m.join('\n') === this.rows.join('\n')) return;
     this.area.map = m;
     this.rows = m;
-    this.paintArea();
+    repainted(this, 'worldmap', this.mapSig(this.paintedRows()), this.paintArea());
     this.placeNewProps();
   }
 
@@ -156,7 +161,6 @@ export default class Ch3World extends WorldScene {
     this.placeNewProps();   // the ones the core just placed
     this.propsReady = true;
     if (this.mounted === null) this.mounted = !!this.state.flags.horse;
-    this.paintArea();
 
     // Enemies: rebuild the wisps as this area's foe.
     this.wisps.forEach(w => { w.img.destroy(); w.sh.destroy(); });
