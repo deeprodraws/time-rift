@@ -143,13 +143,13 @@ export const LEARN = {
       // p-06: Philip II Augustus built royal power, parliament was in Britain
       { q: "Which was NOT a move by Philip II?", opts: ["Paid middle-class officials", "Called the first Parliament", "Sent officials to far areas", "Hired mercenaries with taxes"], odd: 1, why: "The first parliament met in Britain. Philip II of France built power with officials and mercenaries." },
       // p-14 and p-04: results of the Black Death vs the Ottoman advance
-      { q: "Which did NOT follow the Black Death?", opts: ["Some serfs paid money rent", "Ottomans entered the Balkans", "Hostility to Jews grew", "Peasant revolts broke out"], odd: 1, why: "The Ottoman move into the Balkans was about Turkish expansion, not the plague." },
+      { grim: true, q: "Which did NOT follow the Black Death?", opts: ["Some serfs paid money rent", "Ottomans entered the Balkans", "Hostility to Jews grew", "Peasant revolts broke out"], odd: 1, why: "The Ottoman move into the Balkans was about Turkish expansion, not the plague." },
       // p-13 and p-12: guild goals vs capitalist investors
       { q: "Which was NOT a guild practice?", opts: ["Limit how many members", "Share a cargo among members", "Invest for 100 percent profit", "Guarantee good quality"], odd: 2, why: "Big bankers and merchants chased huge profits. Guilds wanted security and rough equality." },
       // p-10 and p-09: popular piety vs university philosophy
       { q: "Which was NOT popular piety?", opts: ["Veneration of Mary", "Pilgrimages to holy sites", "Debating angels on a pin", "Worship of the saints"], odd: 2, why: "Angel debates were scholasticism in the universities, far from ordinary believers." },
       // p-04: Russia under the Mongols, p-05: Poland hosted most of Europe's Jews
-      { q: "Which did NOT happen in Russia?", opts: ["Hosted most of Europe's Jews", "Princes paid tribute to Tatars", "Peasants turned to landlords", "Moscow rebuilt from tribute"], odd: 0, why: "Poland was the tolerant state that hosted up to three quarters of Europe's Jews." },
+      { grim: true, q: "Which did NOT happen in Russia?", opts: ["Hosted most of Europe's Jews", "Princes paid tribute to Tatars", "Peasants turned to landlords", "Moscow rebuilt from tribute"], odd: 0, why: "Poland was the tolerant state that hosted up to three quarters of Europe's Jews." },
       // p-09: early Renaissance features vs scholasticism
       { q: "Which was NOT part of the early Renaissance?", opts: ["Reviving classical styles", "Focus on this-world subjects", "Pride in artistic skill", "Endless debates in schools"], odd: 3, why: "Sterile school debates were the dead end the Renaissance moved away from." },
       // p-07: Magna Carta and parliament limited kings, Philip II's mercenaries strengthened him

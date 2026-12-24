@@ -22,6 +22,7 @@ import { txt, floatText } from '../core/ui.js';
 import { sfx } from '../core/sfx.js';
 import { roomEmotes } from './Emotes.js';
 import { Progress } from './Progress.js';
+import { watchInvites } from '../minigames/party/index.js';
 import { dirOf, heroFrame, sheetFor, DIR_SOUTH } from '../core/heroanim.js';
 
 const SEND_EVERY_MS = 200;
@@ -59,6 +60,7 @@ export class WorldPeers {
     });
     this.emotes = this.emotesFor(scene);
     this.insideEmotes = null;
+    this.stopInvites = watchInvites(scene);
     this.insideLayer = null;
     // The game's own step, not the world's: the world is paused while you are in a house.
     scene.game.events.on('poststep', this.update, this);
@@ -270,6 +272,7 @@ export class WorldPeers {
     if (this.dead) return;
     this.dead = true;
     this.emotes.destroy();
+    this.stopInvites();
     this.scene.game.events.off('poststep', this.update, this);
     if (this.insideEmotes) this.insideEmotes.destroy();
     this.room.off('start', this.onStart).off('closed', this.onClosed).off('change', this.onChange).off('newhost', this.onNewHost);

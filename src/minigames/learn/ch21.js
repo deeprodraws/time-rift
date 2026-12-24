@@ -83,7 +83,7 @@ export const LEARN = {
       { a: "Zemstvos", b: "Local councils", why: "Zemstvos ran roads, schools and regional matters." },
       { a: "Kulaks", b: "Go-getting farmers", why: "Kulaks bought more land and grew more after the Stolypin reforms." },
       { a: "Intelligentsia", b: "Educated radicals", why: "The intelligentsia were educated Russians who wanted deep change." },
-      { a: "Pogroms", b: "Attacks on Jews", why: "Pogroms drove many Jews to leave Russia." },
+      { grim: true, a: "Pogroms", b: "Attacks on Jews", why: "Pogroms drove many Jews to leave Russia." },
       { a: "Trans-Siberian", b: "Railway to the Pacific", why: "It linked European Russia with the Pacific." },
       { a: "Stolypin", b: "Peasant land reforms", why: "His reforms eased redemption payments and freed land sales." },
       { a: "Pavlov", b: "Studied reflexes", why: "Ivan Pavlov did research on conditioned reflexes." },

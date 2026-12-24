@@ -5,7 +5,7 @@ export const LEARN = {
   // The Firekeeper in the Neolithic shelter. Section 1.2 asks how farming
   // societies differed from hunting and gathering ones, so sort by that.
   firedrill: {
-    mode: 'sort',
+    mode: 'sort', party: 'camps',
     goal: 'Hunter-gatherer life or farming life? Sort each one.',
     bins: ['Hunter-gatherers', 'Farming societies'],
     count: 10,
