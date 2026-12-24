@@ -905,14 +905,16 @@ export function paintMap(scene, key, rows, o = {}) {
     if (scene.textures.exists(k)) scene.textures.remove(k);
     return scene.textures.createCanvas(k, w * TILE, h * TILE);
   };
-  const texA = make(key), texB = make(key + '_b'), texTop = make(key + '_top');
+  // o.topOnly: the chapter lays its own ground over this one, so only what is drawn over the characters is painted.
+  const blank = () => { if (scene.textures.exists(key)) scene.textures.remove(key); if (scene.textures.exists(key + '_b')) scene.textures.remove(key + '_b'); return scene.textures.createCanvas(key, 1, 1); };
+  const texA = o.topOnly ? blank() : make(key), texB = o.topOnly ? null : make(key + '_b'), texTop = make(key + '_top');
   const top = texTop.getContext();
   const raw = (tx, ty) => (rows[ty] && rows[ty][tx]) || '.';
   const gAt = (tx, ty) => groundAt(rows, Math.max(0, Math.min(w - 1, tx)), Math.max(0, Math.min(h - 1, ty)));
 
-  [texA, texB].forEach((tex, f) => {
+  (o.topOnly ? [texA] : [texA, texB]).forEach((tex, f) => {
     const c = tex.getContext();
-    for (let ty = 0; ty < h; ty++) {
+    for (let ty = 0; ty < h && !o.topOnly; ty++) {
       for (let tx = 0; tx < w; tx++) {
         const nb = { u: gAt(tx, ty - 1), d: gAt(tx, ty + 1), l: gAt(tx - 1, ty), r: gAt(tx + 1, ty) };
         // Walls and roofs next to a tile should not grow grass into it.
@@ -927,7 +929,7 @@ export function paintMap(scene, key, rows, o = {}) {
     // Depth: walls and roofs throw a shadow south and east, trees a long soft one.
     const TALL = '#ID^AHRijOE', TREES = 'TSPQCB|';
     const dark = (a, x, y, rw, rh) => { c.fillStyle = `rgba(24,12,48,${a})`; c.fillRect(x, y, rw, rh); };
-    for (let ty = 0; ty < h; ty++) {
+    for (let ty = 0; ty < h && !o.topOnly; ty++) {
       for (let tx = 0; tx < w; tx++) {
         const ch = raw(tx, ty), px = tx * TILE, py = ty * TILE;
         if (TALL.includes(ch)) {

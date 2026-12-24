@@ -20,7 +20,14 @@ const LIGHT = PAL.light;
 function rgb(hex) { const n = parseInt(hex.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
 function hexOf(r, g, b) { const c = v => Math.max(0, Math.min(255, Math.round(v))); return '#' + ((1 << 24) | (c(r) << 16) | (c(g) << 8) | c(b)).toString(16).slice(1); }
 // k < 0: into shadow, cooler and a little purple. k > 0: into light, warmer.
+const shades = new Map();     // the same few shades are asked for thousands of times
 function sh(hex, k) {
+  const name = hex + k;
+  let got = shades.get(name);
+  if (!got) { if (shades.size > 20000) shades.clear(); shades.set(name, got = shade(hex, k)); }
+  return got;
+}
+function shade(hex, k) {
   const [r, g, b] = rgb(hex);
   if (k < 0) { const f = 1 + k * 0.32; return hexOf(r * f * 0.95, g * f * 0.92, b * f * 1.04 + 6 * -k); }
   const t = k * 0.28;
@@ -1048,6 +1055,21 @@ export function paintGround(scene, key, rows, id, frame) {
     return '_';
   };
 
+  // The second picture only differs in the water: start from the first one and paint just those tiles.
+  const first = frame && key.endsWith('_b') && scene.textures.exists(key.slice(0, -2)) ? scene.textures.get(key.slice(0, -2)).getSourceImage() : null;
+  const wet = new Set();
+  if (first) {
+    c.drawImage(first, 0, 0);
+    c.save(); c.beginPath();
+    rows.forEach((row, ty) => {
+      for (let tx = 0; tx < row.length; tx++) if (ty >= 6 && ('X*@Gpx'.includes(row[tx]) ? under(tx, ty) : row[tx]) === '~') {
+        c.rect(tx * 16, ty * 16, 16, 16);
+        for (let j = -1; j < 2; j++) for (let i = -1; i < 2; i++) wet.add((ty + j) * 1000 + tx + i);     // the tiles around it may reach over the edge
+      }
+    });
+    c.clip();
+  }
+
   const cobbles = (x0, y0, base, tx, ty) => {
     R(sh(base, -1.2), x0, y0, 16, 16);
     for (let j = 0; j < 3; j++) for (let i = -1; i < 3; i++) {
@@ -1078,6 +1100,7 @@ export function paintGround(scene, key, rows, id, frame) {
       const x = tx * 16, y = ty * 16;
       if (ty < 6) continue;   // the sky, painted below
       if (ch === 'X' || ch === '*' || ch === '@' || ch === 'G' || ch === 'p' || ch === 'x') ch = under(tx, ty);
+      if (first && !wet.has(ty * 1000 + tx)) continue;
       if (ch === '~') {
         R('#1c2630', x, y, 16, 16);
         if (noise(tx >> 1, ty >> 1, 7) > 0.5) R('#212d38', x, y, 16, 16);
@@ -1154,6 +1177,7 @@ export function paintGround(scene, key, rows, id, frame) {
   sky.forEach((col, i) => R(col, 0, i * 12, W, 12));
   for (let i = 0; i < 900; i++) R(sky[(i % 6) + 1], (noise(i, 3) * W) | 0, (noise(i, 4) * 96) | 0, 6 + (i % 5) * 3, 2, 0.5);
   R('#120a18', 0, 94, W, 2);
+  if (first) c.restore();
   t.refresh();
 }
 
