@@ -139,3 +139,4 @@ export const BUILDINGS = {
   b_hutZ3: hut(46, 52, { hex: '#c49a70', seed: 28, band: checks('#e8dcc8', '#8a5a48'), straw: '#ccb068', more: (b, F) => { for (let i = 0; i < 3; i++) b.box(34 + i * 4, F - 12 + i, 2, 12 - i, 15, round('#e8dcc0')); } }),
   b_hutZ4: hut(46, 52, { hex: '#b07c58', seed: 31, band: dots('#e8dcc8', '#6a4a48'), straw: '#c0a45c', more: (b, F) => { b.fill(1, F - 11, 11, 11, 15, (X, Y, i, j) => Math.abs(i - 5) < 1 ? tones('#5a3a2c')[1] : tones('#e8d8c0')[(i + j) % 5 === 0 ? 0 : 2], (i, j) => Math.hypot((i - 5) / 5.5, (j - 5) / 5.5) < 1); } }),
 };
+export { clay, beams, cone as mudCone, plankdoor, grille, pots, LIMEWALL, merlons as spikes, carved, bowl, archway, chevron, zig };   // shared with chapter 2

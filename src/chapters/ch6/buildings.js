@@ -270,3 +270,4 @@ export const BUILDINGS = {
   b_frD: town(82, { wall: LIMEW('#e8e0c8', 27), oak: '#3e4a5a', door: '#b8803a', gable: 1, brace: '/x\\', lit: 2, loft: 1, front: plainFront(1, '#e0506a'), more: (b, F, t1) => b.leaf(18, t1 - 6, 20, 5, '#8a9ae0') }),
   b_frE: cruck(70, { wall: LIMEW('#ecd8ac', 29, 0.2), crucks: 1, door: '#4a6a8a', lit: 11, straw: '#c0a05c', peak: 0.16, more: (b, F, t) => { barrel(b, 40, F - 10, 7); barrel(b, 4, F - 10, 7); b.leaf(9, t - 2, 38, 6, '#7a4a8a'); } }),
 };
+export { banded, leadDome, ringWin };   // shared with chapter 2

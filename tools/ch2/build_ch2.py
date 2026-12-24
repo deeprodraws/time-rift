@@ -641,7 +641,7 @@ for aid, meta in AREAS.items():
     exit_def = {'scene': 'Sail', 'name': 'Back to the dhow' if aid != 'mali' else 'Caravan road north'}
     if my < len(rows) - 1:
         exit_def['step'] = [0, free_above(rows, mx, my)]
-    area = {'name': meta['name'], 'sub': meta['sub'], 'image': key, 'map': rows,
+    area = {'name': meta['name'], 'sub': meta['sub'], 'image': 'ch2_ground', 'map': rows,
             'scrolls': SCROLLS[aid], 'exits': {'+': exit_def}, 'npcs': {}}
     if meta['birds']:
         area['birds'] = meta['birds']
@@ -743,7 +743,7 @@ chapter = {
         'gateAt': 'Baghdad',
         'intro': f'Find {NEED} time shards across the Monsoon Sea, then enter the rift in Baghdad. Start with the ivory merchant in the Zenj market. Press J for your journal.',
         'quests': quests,
-        'assets': assets,
+        'module': 'chapters/ch2/mod.js',   # the ports are painted by src/chapters/ch2/worlds.js now
         'cast': cast,
         'sea': sea,
         'areas': areas,

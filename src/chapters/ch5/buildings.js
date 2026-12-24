@@ -164,3 +164,4 @@ export const BUILDINGS = {
   w_bN: wallRun(736, DARKW, vine('#a87850', '#e4c496', TURQ, 16), '#e4c496'), w_bS: wallSide(16, DARKW, '#e4c496'), w_bT: wallSide(10, DARKW, '#e4c496'), w_cL: wallRun(112, BAKED, vine(COBALT, CREAM, GOLD, 12), '#ecd4a8'), w_cS: wallSide(13, BAKED, '#ecd4a8'), w_sN: wallRun(672, DARKW, vine(TURQ, CREAM, GOLD, 14), '#e4c496'),
   w_dW: wallRun(304, REDS, vine('#d87a58', '#f0d8c0', '#8a3a2c', 14), '#e8a07c'),
 };
+export { deck, jarOn, washing, bay, windTower, ends, tilework, house, lead2, shaft, screen, glass };   // shared with chapter 2

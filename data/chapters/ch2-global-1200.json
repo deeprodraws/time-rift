@@ -852,20 +852,7 @@
     ]
    }
   ],
-  "assets": {
-   "ch2_zenj": "assets/ch2/ch2_zenj.png",
-   "ch2_zenj_top": "assets/ch2/ch2_zenj_top.png",
-   "ch2_hangzhou": "assets/ch2/ch2_hangzhou.png",
-   "ch2_hangzhou_top": "assets/ch2/ch2_hangzhou_top.png",
-   "ch2_baghdad": "assets/ch2/ch2_baghdad.png",
-   "ch2_baghdad_top": "assets/ch2/ch2_baghdad_top.png",
-   "ch2_sind": "assets/ch2/ch2_sind.png",
-   "ch2_sind_top": "assets/ch2/ch2_sind_top.png",
-   "ch2_constantinople": "assets/ch2/ch2_constantinople.png",
-   "ch2_constantinople_top": "assets/ch2/ch2_constantinople_top.png",
-   "ch2_mali": "assets/ch2/ch2_mali.png",
-   "ch2_mali_top": "assets/ch2/ch2_mali_top.png"
-  },
+  "module": "chapters/ch2/mod.js",
   "cast": {
    "c2_official": {
     "skin": "dark",
@@ -1375,7 +1362,7 @@
    "zenj": {
     "name": "The Zenj Coast",
     "sub": "Swahili trading towns, East Africa",
-    "image": "ch2_zenj",
+    "image": "ch2_ground",
     "map": [
      "........................................",
      "....................5...................",
@@ -1701,7 +1688,7 @@
    "hangzhou": {
     "name": "Hangzhou",
     "sub": "Southern Song China",
-    "image": "ch2_hangzhou",
+    "image": "ch2_ground",
     "map": [
      "........................................",
      "........................................",
@@ -1982,7 +1969,7 @@
    "baghdad": {
     "name": "Baghdad",
     "sub": "Abbasid caliphate",
-    "image": "ch2_baghdad",
+    "image": "ch2_ground",
     "map": [
      "........................................",
      "........................................",
@@ -2306,7 +2293,7 @@
    "sind": {
     "name": "Sind",
     "sub": "Delhi sultanate, India",
-    "image": "ch2_sind",
+    "image": "ch2_ground",
     "map": [
      "........................................",
      "........................................",
@@ -2593,7 +2580,7 @@
    "constantinople": {
     "name": "Constantinople",
     "sub": "Byzantine Empire",
-    "image": "ch2_constantinople",
+    "image": "ch2_ground",
     "map": [
      "XXXXX.....................................",
      "XXXXX.....................................",
@@ -2952,7 +2939,7 @@
    "mali": {
     "name": "Mali",
     "sub": "West Africa, across the Sahara",
-    "image": "ch2_mali",
+    "image": "ch2_ground",
     "map": [
      "........................................",
      "........................................",
