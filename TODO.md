@@ -110,8 +110,8 @@ Branch in brackets. Tick only when fixed and seen in a picture.
 - [ ] Multiplayer: explore together merged in from open-world-mp and shared time shards added (2026-12-14). Emotes added (keys 5 to 0). Tested 2026-12-14 with four players on slowed-down browsers against a pretend server. The host now passes to the next player when they quit. Quest progress is shared (the host's). Still to do: owner tries it on the real server, Teamwork missions: chapter 17 Factory Line built (walk and carry, src/chapters/ch17/line.js), tested with a robot solo and with four players, owner to play it. Other chapters get their own kind, agree the design first
 
 ## Bugs and looks (2026-12-14)
-- [ ] Improve worldbuilding in the weak exploration worlds, mainly the earlier chapters (D, 2026-12-17)
-  - [ ] Lights are too bright and shine weirdly: the fire glow washes out people and floor (D's screenshot)
+- [x] Improve worldbuilding in the weak exploration worlds, mainly the earlier chapters (D, 2026-12-17)
+  - [x] Lights are too bright and shine weirdly: the fire glow washes out people and floor (D's screenshot)
 - [x] Mongol horse ride (chapter 3): redrawn lean, with views for all directions (src/chapters/ch3/horse.js). Owner to look
 - [x] Overlapping text: goal arrow over control hints, long goals, banners, journal, long chapter names (2026-12-14). Not all seen on screen
 - [ ] Journal lists only 7 quests, some chapters have many more
