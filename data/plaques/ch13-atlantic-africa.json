@@ -2,22 +2,34 @@
   "kongo": [
     {"at": [19, 9], "name": "Palace of the King of Kongo", "text": ["King Nzinga Mvemba ruled Kongo from 1507 to 1543.", "With Portuguese advisors and missionaries, he brought his kingdom to Christianity."]},
     {"at": [10, 9], "name": "Church in Kongo", "text": ["Portuguese missionaries had a major success in Kongo.", "Members of the royal family became Christians."]},
-    {"at": [32, 22], "name": "Portuguese Ship", "text": ["Portugal explored the African coast by sea and set up trade with kingdoms like Kongo and Benin."]}
+    {"at": [32, 22], "name": "Portuguese Ship", "text": ["Portugal explored the African coast by sea and set up trade with kingdoms like Kongo and Benin."]},
+    {"at": [26, 13], "name": "Ambassadors", "text": ["In the early years Portugal and Kongo sent each other ambassadors and dealt with each other almost as equals."]},
+    {"at": [13, 21], "name": "The King's Protest", "text": ["When his own people were being enslaved, Nzinga Mvemba tried to end the slave trade and limit the Portuguese.", "He only partly succeeded, because Portugal controlled Kongo's trade and its contact with the outside world."]}
   ],
   "benin": [
     {"at": [19, 9], "name": "Palace of the Oba", "text": ["The oba was the king of Benin. Europeans were impressed by his power and his splendid court.", "He controlled most of the trade with them."]},
     {"at": [17, 11], "name": "Cast Bronze Heads", "text": ["Benin was famous for art, especially the casting of bronze.", "The best artists worked for the royal court and made works that honored the ruling family."]},
     {"at": [9, 11], "name": "Bronze Workshop", "text": ["Guilds of skilled artisans developed in many African societies. In Benin, casting bronze was a great artistic tradition."]},
-    {"at": [33, 11], "name": "Benin's Trade Goods", "text": ["For a long time Benin traded pepper, cloth and ivory with Europeans.", "Its ruler limited the slave trade as early as 1516."]}
+    {"at": [33, 11], "name": "Benin's Trade Goods", "text": ["For a long time Benin traded pepper, cloth and ivory with Europeans.", "Its ruler limited the slave trade as early as 1516."]},
+    {"at": [15, 16], "name": "A City with Old Roots", "text": ["Benin traced its beginnings to the city of Ife and to its Yoruba neighbors.", "It was at the height of its power when Europeans arrived."]},
+    {"at": [34, 17], "name": "Strangers in Bronze", "text": ["Artists noticed the newcomers. Portuguese soldiers and traders began to appear in Benin's bronzes.", "West African ivory carvers showed them too."]}
   ],
   "kumasi": [
     {"at": [22, 12], "name": "The Golden Stool", "text": ["The golden stool was the symbol of the Asante union.", "It stood for the asantehene, the supreme leader who bound many Akan clans together."]},
-    {"at": [12, 23], "name": "Weaving Loom", "text": ["Weaving, woodcarving and other crafts flourished in African societies even in the age of the slave trade."]}
+    {"at": [12, 23], "name": "Weaving Loom", "text": ["Weaving, woodcarving and other crafts flourished in African societies even in the age of the slave trade."]},
+    {"at": [16, 20], "name": "Kente Cloth", "text": ["Kente colors had meanings. Blue stood for peace, silver for purity and red for sacrifice.", "Some patterns were kept for the king alone."]},
+    {"at": [30, 22], "name": "Yam Harvest Festival", "text": ["The yam harvest festival came every year. It was a chance to show the power of the Asante ruler."]},
+    {"at": [35, 13], "name": "Gold and Kola", "text": ["The Asante lived around Kumasi, in a land of gold and kola nuts.", "It lay between the coast and the Hausa and Mande trading centers to the north."]}
   ],
   "elmina": [
-    {"at": [18, 10], "name": "Fort of El Mina", "text": ["The Portuguese built this trading fort in 1481 to secure gold and other goods. The Dutch seized it in 1637.", "Forts like it also sent captives overseas."]}
+    {"at": [18, 10], "name": "Fort of El Mina", "text": ["The Portuguese built this trading fort in 1481 to secure gold and other goods. The Dutch seized it in 1637.", "Forts like it also sent captives overseas."]},
+    {"at": [26, 13], "name": "Twelve Million People", "text": ["About 12 million Africans were shipped across the Atlantic between 1450 and 1850.", "On the ships, between one and two of every ten people died."]},
+    {"at": [25, 20], "name": "Voices That Helped End It", "text": ["Baquaqua and Equiano had both been enslaved, and both wrote about it.", "Their writings helped change what people thought of the slave trade."]},
+    {"at": [12, 14], "name": "Roads to the Gold", "text": ["Routes ran from El Mina and other trade forts straight to the gold regions inland."]}
   ],
   "palmares": [
-    {"at": [12, 8], "name": "Palisade of Palmares", "text": ["Palmares was a huge kingdom of runaway slaves in Brazil, with perhaps 8,000 to 10,000 people.", "It resisted Portuguese and Dutch attacks for a century."]}
+    {"at": [12, 8], "name": "Palisade of Palmares", "text": ["Palmares was a huge kingdom of runaway slaves in Brazil, with perhaps 8,000 to 10,000 people.", "It resisted Portuguese and Dutch attacks for a century."]},
+    {"at": [25, 13], "name": "The Last King", "text": ["Zumbi was the last king of Palmares. He was killed in 1694, after the kingdom had held out for about a century."]},
+    {"at": [18, 21], "name": "Five Villages", "text": ["Palmares had five main villages.", "The largest community of escaped slaves in Brazil in the 1600s seems to have been led by Angolans."]}
   ]
 }
