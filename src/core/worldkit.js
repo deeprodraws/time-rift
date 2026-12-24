@@ -12,6 +12,10 @@
 //   spins, sways, under   things that turn, drift, or drift flat on the ground
 //   after(S)    last changes to what the chapter itself put down
 //   more        extra PROPS to paint, for pictures made from them
+//   rise        raised ground with drops and stairs, see height.js (give the same list to land())
+//   drop        ['picture@col']   things from the chapter data to leave out
+//   front       [[picture, x, foot y, {flip, k}]]   close to the camera: drawn over everything, slides a little faster, clears when you are behind it
+//   haze        [height, colour, strength]   far ground fades into the air at the top of the map
 //   flakes      how many snowflakes drift past
 //   behind(S)   others (animals to catch) that make a {fade: 1} thing see-through when they pass behind it
 //   swap        {'picture@col': 'other picture'}   replaces a building set by the chapter data
@@ -22,6 +26,7 @@ import { PROPS, PEOPLE_AT_WORK } from './town.js';
 import { paintPeople } from './people.js';
 import { softKey, lamp } from './light.js';
 import { hash } from './land.js';
+import { blockRise } from './height.js';
 
 const T = 16;
 
@@ -30,7 +35,7 @@ export function paintWorlds(scene, worlds) {
   for (const w of Object.values(worlds)) {
     const art = { ...PROPS, ...w.art }, folk = { ...PEOPLE_AT_WORK, ...w.folk }, want = new Set();
     Object.keys(w.art || {}).forEach(k => want.add(k));   // its own pictures, painted first, may stand in for older ones
-    for (const s of [...(w.set || []), ...(w.busy || [])]) want.add(s[0]);
+    for (const s of [...(w.set || []), ...(w.busy || []), ...(w.front || [])]) want.add(s[0]);
     (w.more || []).forEach(k => want.add(k));
     for (const s of [...(w.walks || [])]) want.add(s.sprite);
     for (const s of [...(w.spins || []), ...(w.sways || [])]) want.add(s.key);
@@ -43,7 +48,7 @@ export function paintWorlds(scene, worlds) {
 }
 
 export function buildWorld(S, w) {
-  const st = { flips: [], smoke: [], hides: [], fades: [], flakes: [], behind: w.behind, swap: w.swap || {}, at: 0 }, tw = [], twoStep = k => S.textures.exists(k + '_w');
+  const st = { flips: [], smoke: [], hides: [], fades: [], flakes: [], front: [], behind: w.behind, swap: w.swap || {}, at: 0 }, tw = [], twoStep = k => S.textures.exists(k + '_w');
   S.shadows.addAt(S.add.image(0, 0, w.ground(S)).setOrigin(0), 0);
   const top = S.topLayer.list[0];
   if (top && top.texture.key === S.groundKey + '_top') top.setVisible(false);   // tall parts of the old map
@@ -52,6 +57,7 @@ export function buildWorld(S, w) {
   const put = (key, x, y, o = {}) => { const i = S.add.image(x, y, key).setOrigin(0.5, 1).setFlipX(!!o.flip); if (o.zy) i.zy = o.zy; (o.flat ? S.shadows : S.layer).add(i); hide(o.hide, i); return i; };
   const tween = (o) => tw.push(S.tweens.add({ yoyo: true, repeat: -1, ease: 'Sine.easeInOut', ...o }));
   (w.walls || []).forEach(b => block(...b));
+  if (w.rise) blockRise(w.rise, S.rows[0].length, S.rows.length, (x, y) => S.solid.add(x + ',' + y));
   for (const s of w.set || []) {
     const o = typeof s[s.length - 1] === 'object' ? s[s.length - 1] : {}, b = s.slice(3).filter(n => typeof n === 'number'), img = put(s[0], s[1], s[2], o);
     if (b.length) block(...b);
@@ -78,6 +84,12 @@ export function buildWorld(S, w) {
   for (const [x, y, r] of w.fires || []) lamp(S, x, y, { r: r * 1.6, drop: 3, halo: r / 3 });
   for (const [x, y, o] of w.lamps || []) lamp(S, x, y, o);
   if (w.after) w.after(S);
+  if (w.haze) {
+    const [h, col, a] = w.haze, key = 'haze' + h + col;
+    if (!S.textures.exists(key)) { const t = S.textures.createCanvas(key, 4, h), c = t.getContext(), g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, col); g.addColorStop(1, col + '00'); c.fillStyle = g; c.fillRect(0, 0, 4, h); t.refresh(); }
+    const i = S.add.image(0, 0, key).setOrigin(0).setDisplaySize(S.map.width, h).setAlpha(a); i.zy = 1e6; S.layer.add(i);
+  }
+  for (const [key, x, y, o = {}] of w.front || []) { const i = S.add.image(x, y, key).setOrigin(0.5, 1).setFlipX(!!o.flip).setScale(o.s || 1).setTint(o.tint || 0x8088a8); S.topLayer.addAt(i, 0); st.front.push({ i, x, y, k: o.k || 0.18 }); }
   if (w.flakes) for (let i = 0; i < w.flakes; i++) { const o = S.add.rectangle(0, 0, 1 + i % 2, 1 + i % 2, 0xffffff).setAlpha(0.6 + (i % 4) * 0.1); S.topLayer.add(o); st.flakes.push(o); }
   S.layer.once('destroy', () => tw.forEach(t => t.remove()));
   // an older save may stand where something is built now: step to the nearest open spot
@@ -89,6 +101,11 @@ export function tickWorld(S, st, time) {
   if (time > st.at) {
     st.at = time + 300;
     for (const [flag, list] of st.hides) { const on = !S.ok(flag); list.forEach(o => o.setVisible(on)); }
+  }
+  for (const f of st.front) {
+    const x = f.x + (f.x - S.camX - S.VW / 2) * f.k, i = f.i, y = f.y + Math.max(0, f.y - S.camY - S.VH) * f.k; i.setPosition(Math.round(x), Math.round(y));
+    const hid = o => Math.abs(o.x - x) < i.displayWidth / 2 + 6 && o.y > y - i.displayHeight - 4 && o.y - 26 < y;
+    const to = hid({ x: S.px, y: S.py }) || S.npcs.some(hid) ? 0.22 : 1; i.alpha += (to - i.alpha) * 0.12;
   }
   for (const i of st.fades) {
     const hid = o => o.y < i.y - 4 && o.y > i.y - i.height && Math.abs(o.x - i.x) < i.width / 2;

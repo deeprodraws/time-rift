@@ -10,6 +10,7 @@
 // slab, cobble, weave and the rest each make one kind of surface from a palette (dark to light).
 
 import { rgb, hash, noise, step, paintLand } from './land.js';
+import { relief } from './height.js';
 
 const N = 384, INK = [26, 12, 42];
 let fine = null, wide = null;
@@ -30,9 +31,9 @@ export const inBox = (x, y, b) => x >= b[0] && x < b[2] && y >= b[1] && y < b[3]
 export function land(S, key, o) {
   if (S.textures.exists(key)) return key;
   grainMaps();
-  const W = S.map.width, H = S.map.height;
+  const W = S.map.width, H = S.map.height, at = o.rise ? relief(o.rise, W, H, o.at) : o.at;
   return paintLand(S, key, W, H, (x, y) => {
-    const i = (y % N) * N + x % N, c = o.at(x, y, fine[i], hash(x, y, 7), wide[i]);
+    const i = (y % N) * N + x % N, c = at(x, y, fine[i], hash(x, y, 7), wide[i]);
     if (!c) return null;
     let d = o.dim ? o.dim(x, y) : 0;
     for (const [a, b, foot, h] of o.tall || []) {

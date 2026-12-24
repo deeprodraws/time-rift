@@ -112,7 +112,8 @@ export function enterArea(S, id) {
 
   // Churches, palaces, tents and ships, each with its own shading and shadow.
   for (const [key0, x, y, opt] of c.decor || []) {
-    const key = swap[key0] || key0;
+    if (world && (world.drop || []).includes(key0 + '@' + x)) continue;
+    const key = swap[key0 + '@' + x] || swap[key0] || key0;
     const shown = opt && opt.swap && S.ok(opt.when) ? opt.swap : key;
     const img = S.add.image(tx(x) + ((opt && opt.dx) || 0), y * TILE + 16, shown).setOrigin(0.5, 1);
     S.layer.add(img);
