@@ -1,1 +1,3 @@
 win-short.mp3: full "Victory Fanfare Short" from OpenGameArt.org (https://opengameart.org/content/victory-fanfare-short), CC0 / public domain.
+
+hall/*.mp3: made with ElevenMusic (https://elevenmusic.io, Sound tab, free plan, so the originals are in its public library), then trimmed. Used by src/arena/hallsfx.js.

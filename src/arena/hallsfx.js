@@ -1,8 +1,36 @@
-// The Knowledge Arena's sounds: struck bells, stone, paper and drums, made in
-// code (no audio files) and played through the echo of a stone hall. They obey
-// the game's own sound switch in core/sfx.js.
+// The Knowledge Arena's sounds. Each is a short file in assets/sfx/hall/, and
+// each also has a version made in code (SOUNDS, below), which plays if its file
+// is still loading or will not load. They obey the game's own sound switch in
+// core/sfx.js, and nothing is fetched while the sound is off.
 
 import { sfx } from '../core/sfx.js';
+
+// file name: loudness
+const FILES = { accept: 0.28, uncommon: 0.28, deep: 0.4, reject: 0.3, vague: 0.2, turn: 0.2, question: 0.3, warn: 0.38, hurt: 0.5, pillar: 0.32, rise: 0.32, fall: 0.42, win: 0.45, lose: 0.26, ambience: 0.55 };
+const LOOP = 13.3333;       // the ambience repeats after this long; its file runs on a little further
+const clips = {};           // name: AudioBuffer, once loaded
+let loading = null;
+
+function load() {
+  loading = loading || Promise.all(Object.keys(FILES).map(async name => {
+    try {
+      const got = await fetch(`assets/sfx/hall/${name}.mp3`);
+      if (got.ok) clips[name] = await ac.decodeAudioData(await got.arrayBuffer());
+    } catch (e) { /* its code version plays instead */ }
+  }));
+  return loading;
+}
+
+// Plays a loaded clip. Returns false if there is none.
+function clip(name) {
+  if (!clips[name]) return false;
+  const n = ac.createBufferSource(), g = ac.createGain();
+  n.buffer = clips[name];
+  g.gain.value = FILES[name];
+  n.connect(g).connect(ac.destination);
+  n.start();
+  return true;
+}
 
 let ac = null, dry = null, hall = null, hiss = null, room = null, wantRoom = false;
 
@@ -10,6 +38,7 @@ function start() {
   if (!ac) {
     ac = new (window.AudioContext || window.webkitAudioContext)();
     build(ac);
+    load();
   }
   if (ac.state === 'suspended') ac.resume();
 }
@@ -110,20 +139,23 @@ function roomTone() {
   return buf;
 }
 
-function syncRoom() {
-  const on = wantRoom && !sfx.isMuted();
+async function syncRoom() {
+  const wanted = () => wantRoom && !sfx.isMuted();
   try {
-    if (on && !room) {
+    if (wanted() && !room) {
       start();
-      const src = ac.createBufferSource(), g = ac.createGain();
-      src.buffer = roomTone.buf = roomTone.buf || roomTone();
+      await load();
+      if (!wanted() || room) return;         // left, muted or already started meanwhile
+      const src = ac.createBufferSource(), g = ac.createGain(), file = clips.ambience;
+      src.buffer = file || (roomTone.buf = roomTone.buf || roomTone());
       src.loop = true;
+      if (file) { src.loopStart = 0.2; src.loopEnd = 0.2 + LOOP; }
       g.gain.setValueAtTime(0.0001, ac.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.22, ac.currentTime + 1.2);
+      g.gain.exponentialRampToValueAtTime(file ? FILES.ambience : 0.22, ac.currentTime + 1.2);
       src.connect(g).connect(ac.destination);
       src.start();
       room = { src, g };
-    } else if (!on && room) {
+    } else if (!wanted() && room) {
       room.g.gain.setTargetAtTime(0, ac.currentTime, 0.12);
       room.src.stop(ac.currentTime + 0.8);
       room = null;
@@ -136,11 +168,12 @@ export const hallSfx = {
   names: Object.keys(SOUNDS),
   play(name) {
     if (sfx.isMuted() || !SOUNDS[name]) return;
-    try { start(); SOUNDS[name](); } catch (e) { /* audio is optional */ }
+    try { start(); if (!clip(name)) SOUNDS[name](); } catch (e) { /* audio is optional */ }
   },
   // The sound of the room itself, while a scene is open.
   ambience(on) { wantRoom = on; syncRoom(); },
-  // Renders one sound offline, to check it without a speaker.
+  loaded: () => Object.keys(clips),
+  // Renders the code version of one sound offline, to check it without a speaker.
   async render(name, seconds = 3) {
     const keep = [ac, dry, hall, hiss];
     ac = new OfflineAudioContext(1, 44100 * seconds, 44100);
