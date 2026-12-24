@@ -1,0 +1,239 @@
+// The Knowledge Arena over the internet: Deep Archive and Pass the Artifact
+// with 2 to 4 computers and a room code. Mixed into ArchiveScene.
+//
+// The host's browser is the only one that runs arena/rules.js. It writes what
+// everyone may see to /rooms/{CODE}/state. The others type into their own seat,
+// /rooms/{CODE}/players/{uid}/say, which only they can write, so nobody can
+// answer for someone else. The existing database rules already allow all of it.
+
+import { Room, MAX_PLAYERS } from '../net/Room.js';
+import { makeAnswerField } from './field.js';
+import { startMatch, submit, tick, view, resume, setConnected } from './rules.js';
+import { sfx } from '../core/sfx.js';
+
+const NAME_KEY = 'timeRiftName';      // the same as the lobby's
+const HEARTBEAT = 500;
+const TITLES = { archive: 'The Deep Archive', artifact: 'Pass the Artifact' };
+
+export const online = {
+  // Is it this computer's turn to type for that seat?
+  mine(seat) { return this.net ? this.net.uids[seat] === this.net.room.uid : seat !== this.partner; },
+
+  isGuest() { return !!this.net && !this.net.room.isHost; },
+
+  // ---------- host or join ----------
+
+  showOnline(message = '') {
+    this.netLeave();
+    this.clearPage();
+    this.match = null;
+    this.board(64, 18, 352, 56);
+    this.say(240, 37, 'PLAY ONLINE', { title: true, size: 12, ox: 0.5, oy: 0.5, color: '#ffd75e' });
+    this.say(240, 59, 'Each player uses their own computer.', { ox: 0.5, oy: 0.5, color: '#c9b8ff' });
+    this.shade(82, 178);
+
+    let saved = '';
+    try { saved = localStorage.getItem(NAME_KEY) || ''; } catch (e) { /* private mode */ }
+    this.say(240, 94, 'Your name', { ox: 0.5, oy: 0.5, color: '#ffd75e' });
+    this.field = makeAnswerField(this, { y: 102, send: () => this.netHost(), escape: () => this.showSetup() });
+    Object.assign(this.field, { maxLength: 12, value: saved });
+    this.field.setAttribute('aria-label', 'Your name');
+    this.btn(140, 124, 200, 22, 'HOST: ' + TITLES[this.mode], () => this.netHost(), { fill: 0x1f6b3a, hover: 0x2f8f52 });
+
+    this.say(240, 164, 'Or type a room code to join', { ox: 0.5, oy: 0.5, color: '#ffd75e' });
+    this.codeField = makeAnswerField(this, { y: 172, send: () => this.netJoin(), escape: () => this.showSetup() });
+    Object.assign(this.codeField, { maxLength: 4 });
+    this.codeField.style.textTransform = 'uppercase';
+    this.codeField.setAttribute('aria-label', 'Room code');
+    this.btn(180, 194, 120, 22, 'JOIN', () => this.netJoin());
+
+    this.netStatus = this.say(240, 228, message, { ox: 0.5, oy: 0.5, color: '#ff8a8a' });
+    this.btn(180, 240, 120, 16, 'Back', () => this.showSetup());
+  },
+
+  netName() {
+    const name = this.field.value.trim().slice(0, 12);
+    if (!name) { this.netStatus.setText('Type a name first'); return null; }
+    try { localStorage.setItem(NAME_KEY, name); } catch (e) { /* private mode */ }
+    return name;
+  },
+
+  netHost() {
+    const name = this.netName();
+    if (name) this.netConnect(() => Room.create({ id: 'arena-' + this.mode, title: TITLES[this.mode] }, name), 'Making a room...');
+  },
+
+  netJoin() {
+    const name = this.netName(), code = this.codeField.value.trim().toUpperCase();
+    if (!name) return;
+    if (code.length !== 4) { this.netStatus.setText('Room codes have 4 letters'); return; }
+    this.netConnect(() => Room.join(code, name, 'arena'), 'Joining ' + code + '...');
+  },
+
+  async netConnect(open, waiting) {
+    if (this.netBusy) return;
+    this.netBusy = true;
+    const status = this.netStatus;
+    status.setColor('#c9b8ff').setText(waiting);
+    try {
+      const room = await open();
+      // Left the page while it was connecting.
+      if (status !== this.netStatus || !status.active) room.leave();
+      else this.netEnter(room);
+    } catch (err) {
+      const msg = String((err && err.message) || err);
+      if (status.active) {
+        status.setColor('#ff8a8a').setText(/network|fetch|import|load/i.test(msg)
+          ? 'Could not reach the game server.' : msg.replace('fight', 'match'));
+      }
+    }
+    this.netBusy = false;
+  },
+
+  netEnter(room) {
+    this.net = { room, uids: [], tones: [], g: 0, k: 0, said: 0, seen: {}, sent: 0 };
+    this.partner = -1;
+    this.mode = room.meta.chapterId.split('-')[1];
+    const { api } = room.fb;
+    this.net.off = api.onValue(room.ref('state'), snap => { if (snap.exists()) this.netState(JSON.parse(snap.val())); });
+    room.on('change', () => this.netChange());
+    room.on('closed', () => this.showOnline('The room closed.'));
+    room.on('newhost', () => this.netTakeOver());
+    // Browsers stop drawing a hidden tab, which would freeze everyone's match.
+    this.net.keepAlive = setInterval(() => {
+      if (document.hidden && this.net && this.net.room.isHost && this.match && this.match.phase !== 'over') {
+        this.clock += 250;
+        this.hear(tick(this.match, this.ctx, this.clock));
+        this.netPulse();
+      }
+    }, 250);
+    this.showRoom();
+  },
+
+  netLeave() {
+    const net = this.net;
+    if (!net) return;
+    this.net = null;
+    clearInterval(net.keepAlive);
+    net.off();
+    net.room.leave();
+  },
+
+  // ---------- the waiting room ----------
+
+  showRoom() {
+    const room = this.net.room, seats = room.seats().slice(0, MAX_PLAYERS);
+    this.clearPage();
+    this.match = null;
+    this.inRoom = true;
+    this.board(64, 18, 352, 56);
+    this.say(240, 37, TITLES[this.mode], { title: true, size: 12, ox: 0.5, oy: 0.5, color: '#ffd75e' });
+    this.say(240, 59, 'Room code:  ' + room.code.split('').join(' '), { ox: 0.5, oy: 0.5, color: '#7df0ff' });
+    this.shade(82, 178);
+    for (let i = 0; i < MAX_PLAYERS; i++) {
+      const p = seats[i];
+      const tag = p ? (p.uid === room.meta.hostId ? ' (host)' : '') + (p.uid === room.uid ? ' - you' : '') : '';
+      this.say(240, 98 + i * 20, p ? p.name + tag : 'open seat', { ox: 0.5, oy: 0.5, color: p ? '#ffffff' : '#6d6796' });
+    }
+    const ready = seats.length >= 2;
+    if (!room.isHost) this.say(240, 196, 'Waiting for the host to start...', { ox: 0.5, oy: 0.5, color: '#c9b8ff' });
+    else if (ready) this.btn(140, 184, 200, 26, 'START', () => this.netStart(), { fill: 0x1f6b3a, hover: 0x2f8f52, title: true });
+    else this.say(240, 196, 'Waiting for another player...', { ox: 0.5, oy: 0.5, color: '#c9b8ff' });
+    this.btn(180, 236, 120, 18, 'Leave room', () => this.showSetup());
+  },
+
+  // Someone joined, left or typed.
+  netChange() {
+    const net = this.net;
+    if (!net) return;
+    const room = net.room;
+    if (!room.isHost) {
+      // The host went back to the waiting room.
+      if (room.meta.status === 'lobby') this.showRoom();
+      return;
+    }
+    if (this.inRoom) { this.showRoom(); return; }
+    const s = this.match;
+    if (!s) return;
+    net.uids.forEach((uid, seat) => {
+      const p = room.players[uid];
+      if (s.players[seat].away === null ? !p : !!p) this.hear(setConnected(s, this.ctx, seat, !!p, this.clock));
+      if (!p || !p.say || uid === room.uid) return;
+      let say;
+      try { say = JSON.parse(p.say); } catch (e) { return; }
+      if (say.g !== net.g || !(say.n > (net.seen[uid] || 0))) return;
+      net.seen[uid] = say.n;
+      this.hear(submit(s, this.ctx, { seat, turn: say.turn, text: String(say.text) }, this.clock));
+    });
+  },
+
+  // ---------- the host ----------
+
+  netStart() {
+    const net = this.net, room = net.room, seats = room.seats().slice(0, MAX_PLAYERS);
+    const { api } = room.fb;
+    if (seats.length < 2) { api.update(room.ref('meta'), { status: 'lobby' }); this.showRoom(); return; }
+    this.units.size || (this.units = new Set([1]));
+    net.uids = seats.map(p => p.uid);
+    net.tones = seats.map(p => p.tone || 0);
+    net.g = Date.now();
+    net.k = 0;
+    net.seen = {};
+    api.update(room.ref('meta'), { status: 'fighting' });
+    this.clock = 0;
+    this.match = startMatch(this.ctx, { mode: this.mode, names: seats.map(p => p.name), chapters: this.chapters(), now: 0, seed: 1 + Math.floor(Math.random() * 1e9) });
+    this.showTable();
+    this.hear([{ type: 'prompt' }]);
+  },
+
+  netPublish(events) {
+    const net = this.net, room = net.room;
+    net.sent = this.clock;
+    room.fb.api.set(room.ref('state'), JSON.stringify({
+      g: net.g, k: ++net.k, t: Math.round(this.clock), uids: net.uids, tones: net.tones,
+      s: view(this.match, this.clock), ev: events
+    })).catch(() => {});
+  },
+
+  // Keeps everyone's clock and the artifact's danger up to date.
+  netPulse() {
+    if (this.clock - this.net.sent >= HEARTBEAT) this.netPublish([]);
+  },
+
+  // The host left and this computer carries the match on.
+  netTakeOver() {
+    const net = this.net, room = net.room;
+    if (!room.isHost) return;
+    if (!this.match) { this.showRoom(); return; }
+    if (this.match.phase === 'over') { this.showEnd(); return; }
+    resume(this.match, this.clock);
+    net.sent = -HEARTBEAT;
+    if (this.field) { this.field.value = ''; this.field.disabled = true; }
+  },
+
+  // ---------- everyone else ----------
+
+  netState(p) {
+    const net = this.net;
+    if (!net || net.room.isHost) return;
+    const fresh = p.g !== net.g;
+    if (!fresh && p.k <= net.k) return;
+    // Arrived after the match was already over: stay in the waiting room.
+    if (fresh && p.s.phase === 'over') return;
+    Object.assign(net, { g: p.g, k: p.k, uids: p.uids, tones: p.tones });
+    this.match = p.s;
+    this.clock = p.t;
+    if (fresh) this.showTable();
+    this.hear(p.ev);
+  },
+
+  netSay(text) {
+    const net = this.net, room = net.room, s = this.match;
+    const now = Date.now();
+    if (now - net.said < 550) return;       // the host ignores faster tries
+    net.said = now;
+    room.fb.api.set(room.ref('players/' + room.uid + '/say'), JSON.stringify({ g: net.g, turn: s.turn, n: now, text }))
+      .catch(() => sfx.play('bad'));
+    this.field.value = '';
+  }
+};

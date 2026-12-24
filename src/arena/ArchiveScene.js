@@ -30,6 +30,7 @@ import { paintArtifact } from './artifactart.js';
 import { paintDisc } from './descentart.js';
 import { makeAnswerField } from './field.js';
 import DescentScene from './DescentScene.js';
+import { online } from './online.js';
 import { makeTavernBits } from '../core/tavernart.js';
 
 const ORDER = ['descent', 'artifact', 'archive'];     // keys 1, 2, 3
@@ -84,7 +85,9 @@ export default class ArchiveScene extends Phaser.Scene {
     makeTavernBits(this);             // for Archivist Ode, your practice partner
     this.input.keyboard.on('keydown-ESC', () => this.escape());
     ['ONE', 'TWO', 'THREE'].forEach((k, i) => this.input.keyboard.on('keydown-' + k, () => { if (this.picking) this.pick(ORDER[i]); }));
-    this.events.once('shutdown', () => this.dropField());
+    this.net = null;
+    this.netBusy = false;
+    this.events.once('shutdown', () => { this.netLeave(); this.dropField(); });
     music.play('story');
     this.cameras.main.fadeIn(400, 0, 0, 0);
     this.showGames();
@@ -132,6 +135,8 @@ export default class ArchiveScene extends Phaser.Scene {
     this.beam.clear();
     this.live = null;
     this.picking = false;
+    this.inRoom = false;
+    this.netStatus = null;
   }
 
   say(x, y, str, o) {
@@ -163,6 +168,7 @@ export default class ArchiveScene extends Phaser.Scene {
 
   // The first page: which game?
   showGames() {
+    this.netLeave();
     this.clearPage();
     this.match = null;
     this.picking = true;
@@ -203,6 +209,7 @@ export default class ArchiveScene extends Phaser.Scene {
   backLabel() { return this.back.scene === 'Tavern' ? 'Back to tavern' : 'Back to Rift Island'; }
 
   showSetup() {
+    this.netLeave();
     this.clearPage();
     this.match = null;
     this.board(64, 18, 352, 56);
@@ -227,7 +234,8 @@ export default class ArchiveScene extends Phaser.Scene {
     this.say(240, 192, count ? `${count} question${count === 1 ? '' : 's'} ready` : 'No questions yet. Turn on more units.', { ox: 0.5, oy: 0.5, color: count ? '#c9b8ff' : '#ff8a8a' });
 
     if (count) this.btn(140, 204, 200, 26, 'ENTER THE ARENA', () => this.begin(), { fill: 0x1f6b3a, hover: 0x2f8f52, title: true });
-    this.btn(180, 236, 120, 18, 'Other games', () => this.showGames());
+    this.btn(116, 236, 120, 18, 'Other games', () => this.showGames());
+    this.btn(244, 236, 120, 18, 'Play online', () => this.showOnline(), { fill: 0x2a3a7a, hover: 0x3a4e9a, stroke: 0x7df0ff });
   }
 
   chapters() {
@@ -269,12 +277,12 @@ export default class ArchiveScene extends Phaser.Scene {
     });
 
     const seats = s.players.map((p, i) => {
-      const x = seatX(i, n), cls = CLASS_ORDER[(CLASS_ORDER.indexOf(this.cls) + i) % 4];
+      const x = seatX(i, n), cls = CLASS_ORDER[((this.net ? 0 : CLASS_ORDER.indexOf(this.cls)) + i) % 4];
       const root = this.add.container(x, TOP);
       const pillar = this.add.image(0, -8, paintPillar(this)).setOrigin(0.5, 0);
       const ring = this.add.ellipse(0, 0, 50, 12).setStrokeStyle(2, TINT[i]);
       const ode = i === this.partner;       // the real Archivist, from the tavern library
-      const key = ode ? 'tav_reader' : heroKey(this, cls, i ? 0 : myTone()), sheet = ode ? null : sheetFor(this, key);
+      const key = ode ? 'tav_reader' : heroKey(this, cls, this.net ? this.net.tones[i] : i ? 0 : myTone()), sheet = ode ? null : sheetFor(this, key);
       const hero = this.add.image(0, 3, sheet || key, sheet ? heroFrame(DIR_SOUTH, 0) : undefined).setOrigin(0.5, 1);
       hero.setScale(ode ? 1.35 : Math.min(2, 44 / hero.height));
       const name = txt(this, 0, 16, p.name, { ox: 0.5, oy: 0.5, color: COLORS[i] }).setStroke('#120a18', 3);
@@ -317,12 +325,14 @@ export default class ArchiveScene extends Phaser.Scene {
 
   dropField() {
     if (this.field) this.field.remove();
-    this.field = null;
+    if (this.codeField) this.codeField.remove();
+    this.field = this.codeField = null;
   }
 
   send() {
     const s = this.match, text = this.field.value;
-    if (!s || s.phase !== 'turn' || s.seat === this.partner || !text.trim()) return;
+    if (!s || s.phase !== 'turn' || !this.mine(s.seat) || !text.trim()) return;
+    if (this.isGuest()) { this.netSay(text); return; }
     const turn = s.turn;
     const events = submit(s, this.ctx, { seat: s.seat, turn, text }, this.clock);
     // Sent too soon after the last try: keep the words so Enter works again.
@@ -356,6 +366,7 @@ export default class ArchiveScene extends Phaser.Scene {
   hear(events) {
     const L = this.live, s = this.match;
     if (!L) return;
+    if (this.net && !this.isGuest() && events.length) this.netPublish(events);
     const who = seat => s.players[seat].name;
     const word = (str, color) => { L.word.setText(str).setColor(color); L.wordUntil = this.time.now + 3000; };
     for (const e of events) {
@@ -387,15 +398,16 @@ export default class ArchiveScene extends Phaser.Scene {
         sfx.play('select');
         if (this.field) {
           this.field.value = '';
-          this.field.disabled = s.seat === this.partner;
-          this.field.placeholder = s.seat === this.partner ? `${PARTNER} is thinking...` : `${who(s.seat)}, type and press Enter`;
+          this.field.disabled = !this.mine(s.seat);
+          this.field.placeholder = this.mine(s.seat) ? `${who(s.seat)}, type and press Enter`
+            : s.seat === this.partner ? `${PARTNER} is thinking...` : `${who(s.seat)} is answering...`;
           if (!this.field.disabled) this.field.focus();
         }
       } else if (e.type === 'prompt') {
         sfx.play('whoosh');
         if (this.field) { this.field.value = ''; this.field.disabled = true; this.field.placeholder = 'A new question...'; }
       } else if (e.type === 'over') {
-        sfx.play(this.partner >= 0 && s.winner === this.partner ? 'lose' : 'win');
+        sfx.play((this.net ? !this.mine(s.winner) : this.partner >= 0 && s.winner === this.partner) ? 'lose' : 'win');
         this.cheer(4000);
         this.time.delayedCall(2600, () => this.showEnd());
       }
@@ -470,7 +482,7 @@ export default class ArchiveScene extends Phaser.Scene {
       urn.seat = s.seat;
       if (turn) sfx.play('pass');
     }
-    const level = dangerOf(s, this.clock);
+    const level = s.danger ?? dangerOf(s, this.clock);
     if (level !== urn.level) { urn.level = level; urn.body.setTexture(this.urns[level]); if (level) sfx.play('crack'); }
     const k = Math.min(1, (this.time.now - urn.hop.t0) / urn.hop.ms);
     const shake = turn ? [0, 0.4, 1, 2][level] : 0;
@@ -486,11 +498,11 @@ export default class ArchiveScene extends Phaser.Scene {
   // Sound and words that time is nearly up.
   warn(s, left) {
     const L = this.live, turn = s.phase === 'turn';
-    const burst = this.mode === 'artifact' && turn && s.fuseEnd - this.clock < 4500;
+    const burst = this.mode === 'artifact' && turn && (s.fuseEnd ? s.fuseEnd - this.clock < 4500 : s.danger === 3);
     L.alert.setVisible(burst && Math.floor(this.time.now / 250) % 2 === 0);
     if (burst && this.time.now >= L.alarmAt) {
       // faster as it gets closer
-      L.alarmAt = this.time.now + Math.max(360, (s.fuseEnd - this.clock) / 5);
+      L.alarmAt = this.time.now + Math.max(360, s.fuseEnd ? (s.fuseEnd - this.clock) / 5 : 0);
       sfx.play('alarm');
       sfx.play('heartbeat');
     }
@@ -518,7 +530,7 @@ export default class ArchiveScene extends Phaser.Scene {
 
   showEnd() {
     const s = this.match;
-    if (!s) return;
+    if (!s || s.phase !== 'over') return;
     const end = summary(s, this.ctx);
     this.clearPage();
     const winner = end.winner === null ? 'Nobody' : s.players[end.winner].name;
@@ -540,8 +552,14 @@ export default class ArchiveScene extends Phaser.Scene {
       y += q.height + a.height + 4;
       if (y > 208) break;
     }
-    this.btn(62, 236, 112, 20, 'Play again', () => this.begin(), { fill: 0x1f6b3a, hover: 0x2f8f52 });
-    this.btn(184, 236, 112, 20, 'Change players', () => this.showSetup());
+    if (!this.net) {
+      this.btn(62, 236, 112, 20, 'Play again', () => this.begin(), { fill: 0x1f6b3a, hover: 0x2f8f52 });
+      this.btn(184, 236, 112, 20, 'Change players', () => this.showSetup());
+    } else {
+      if (!this.isGuest()) this.btn(62, 236, 112, 20, 'Play again', () => this.netStart(), { fill: 0x1f6b3a, hover: 0x2f8f52 });
+      else this.say(62, 240, 'Host picks next', { color: '#c9b8ff' });
+      this.btn(184, 236, 112, 20, 'Leave room', () => this.showSetup());
+    }
     this.btn(306, 236, 112, 20, 'Other games', () => this.showGames());
   }
 
@@ -559,6 +577,7 @@ export default class ArchiveScene extends Phaser.Scene {
   }
 
   leave() {
+    this.netLeave();
     this.match = null;
     this.dropField();
     this.scene.start(this.back.scene, this.back.data);
@@ -581,11 +600,13 @@ export default class ArchiveScene extends Phaser.Scene {
     }
 
     const s = this.match, L = this.live;
-    if (!s || !L) return;
+    this.codeField?.place();
+    if (!s || !L) { this.field?.place(); return; }
     this.clock += dt;
-    if (s.phase !== 'over') {
+    if (s.phase !== 'over' && !this.isGuest()) {
       this.hear(tick(s, this.ctx, this.clock));
-      this.think();
+      if (this.net) this.netPulse();
+      else this.think();
     }
     if (this.live !== L) return;
     this.field.place();
@@ -629,7 +650,9 @@ export default class ArchiveScene extends Phaser.Scene {
       seat.deep.setText(p.deep && !p.out ? '\u2605'.repeat(p.deep) + ' deep' : '');
     });
     this.warn(s, left);
-    this.spot(lit, this.mode === 'artifact' ? dangerOf(s, this.clock) === 3 : left < 5000);
+    this.spot(lit, this.mode === 'artifact' ? (s.danger ?? dangerOf(s, this.clock)) === 3 : left < 5000);
     this.moveArtifact(time);
   }
 }
+
+Object.assign(ArchiveScene.prototype, online);

@@ -67,7 +67,8 @@ export class Room extends Emitter {
     throw new Error('Could not find a free room code. Try again.');
   }
 
-  static async join(code, name) {
+  // wanted: 'arena' from the Knowledge Arena, nothing from the chapter lobby.
+  static async join(code, name, wanted) {
     const fb = await connect();
     const { api } = fb;
     const room = new Room(fb, code.toUpperCase());
@@ -75,6 +76,8 @@ export class Room extends Emitter {
     if (!snap.exists() || !snap.val().meta) throw new Error('No room with code ' + room.code);
     const data = snap.val();
     const players = data.players || {};
+    const arena = String(data.meta.chapterId).startsWith('arena-');
+    if (arena !== (wanted === 'arena')) throw new Error(arena ? 'That code is for the Knowledge Arena' : 'That code is for a chapter room, not the Arena');
     room.meta = data.meta;
     room.players = players;
     if (!players[fb.uid]) {
