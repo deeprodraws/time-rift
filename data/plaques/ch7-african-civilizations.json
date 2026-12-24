@@ -1,13 +1,33 @@
 {
   "timbuktu": [
-    {"at": [37, 14], "name": "Slabs of Salt", "text": ["Salt from the Sahara was traded for gold from the forests of West Africa.", "States at the desert's edge, such as Ghana and Mali, grew strong on this trade."]}
+    {"at": [37, 14], "name": "Slabs of Salt", "text": ["Salt from the Sahara was traded for gold from the forests of West Africa.", "States at the desert's edge, such as Ghana and Mali, grew strong on this trade."]},
+    {"at": [25, 10], "name": "Sankore Mosque", "text": ["Sankore held a library and a university.", "Scholars, judges, and Muslim teachers all studied here."]},
+    {"at": [11, 14], "name": "The Book Trade", "text": ["People said that selling books was the best paid business in Timbuktu.", "In the Islamic world the book stood for civilization itself."]},
+    {"at": [31, 27], "name": "Mansa Musa's Journey", "text": ["In 1324 Mansa Musa crossed the desert to Mecca with more than a hundred camels.", "He spent and gave away so much gold in Cairo that the price of gold fell."]},
+    {"at": [3, 12], "name": "Safe Roads", "text": ["Mali's rulers placed soldiers in the provinces to keep order.", "Ibn Battuta wrote that travel here was safe and that crimes were punished."]},
+    {"at": [2, 16], "name": "City by the Niger", "text": ["Timbuktu stood near the great bend of the Niger River.", "About 50,000 people were said to live here."]}
   ],
   "kilwa": [
     {"at": [25, 19], "name": "Chinese Junk", "text": ["Large state fleets from China reached East Africa in 1417 and 1431.", "After that China stopped, and its goods came in Arab or Indian ships."]},
-    {"at": [9, 19], "name": "Dhow", "text": ["Arab and Indian traders sailed ships like this across the Indian Ocean.", "They took East African gold and ivory and brought back silks and porcelain."]}
+    {"at": [9, 19], "name": "Dhow", "text": ["Arab and Indian traders sailed ships like this across the Indian Ocean.", "They took East African gold and ivory and brought back silks and porcelain."]},
+    {"at": [13, 8], "name": "Coral Mosque", "text": ["Port towns on this coast built mosques, tombs, and palaces of cut stone and coral.", "The mosque at Mogadishu was begun in 1231."]},
+    {"at": [33, 8], "name": "The Ruling Family", "text": ["Many ruling families here said their ancestors came from Shiraz in Persia.", "The claim helped to support their right to rule."]},
+    {"at": [25, 14], "name": "Porcelain from China", "text": ["Ivory, gold, and iron left these ports by ship.", "Persian silk and Chinese porcelain came back for the ruling families."]},
+    {"at": [33, 15], "name": "Mud and Thatch", "text": ["Most common people lived in houses of mud and thatch.", "Their homes stood all around the stone and coral buildings of the rich."]},
+    {"at": [23, 18], "name": "One Monsoon", "text": ["Kilwa was as far south as a ship from India could sail and still get home in one monsoon season.", "About 30 trading towns grew up along this coast."]}
   ],
   "zimbabwe": [
     {"at": [9, 7], "name": "Hilltop Stone Walls", "text": ["Great Zimbabwe had stone walls up to 15 feet thick and 30 feet high, built without mortar.", "Archeologists have shown that Africans built them."]},
-    {"at": [36, 9], "name": "Stone Wall", "text": ["The word zimbabwe means stone house. About 200 such sites housed local rulers.", "Great Zimbabwe, the largest, was the center of a kingdom."]}
+    {"at": [36, 9], "name": "Stone Wall", "text": ["The word zimbabwe means stone house. About 200 such sites housed local rulers.", "Great Zimbabwe, the largest, was the center of a kingdom."]},
+    {"at": [20, 16], "name": "The Bird of God", "text": ["The people here honored an eagle called the bird of God.", "It linked the world of people with the world of spirits."]},
+    {"at": [13, 18], "name": "No Mortar", "text": ["Masons cut the stone so well that it needed no mortar.", "The great walls and the cone shaped tower were built this way."]},
+    {"at": [21, 27], "name": "Farmers and Herders", "text": ["The Shona people farmed and kept cattle between the Zambezi and Limpopo rivers.", "From the ninth century, newcomers from the west began to build royal courts in stone."]}
+  ],
+  "village": [
+    {"at": [11, 17], "name": "The Griot's Work", "text": ["Griots learned the history of their people by heart and gave advice to kings.", "The story of Sundiata was passed on aloud for centuries."]},
+    {"at": [6, 11], "name": "Clearing the Land", "text": ["Neighbors often cleared land together, with feasts and contests.", "Even a large farm was seldom more than 10 acres."]},
+    {"at": [7, 21], "name": "Millet and Sorghum", "text": ["Villages lived on millet, sorghum, rice, fruit, and vegetables.", "The same farms fed the trade caravans."]},
+    {"at": [21, 20], "name": "The Smith's Fire", "text": ["The story of Sundiata tells of a king who began many families of blacksmiths.", "Iron mattered both for weapons and for tools."]},
+    {"at": [19, 24], "name": "Gold to the Coast", "text": ["The kingdom controlled gold in the interior and traded through the port of Sofala.", "Glass beads and porcelain have been dug up at Great Zimbabwe."]}
   ]
 }

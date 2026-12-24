@@ -22,7 +22,8 @@ Ranking of all 81 areas: `docs/early-worlds-ranking.md`. Pictures: `tools/shots/
 - Every chapter from here on gets its buildings redrawn as well (D, Dec 24)
 - [x] Buildings redrawn in the chapters done before that: 13, 11, 14, 8, 9 (215 pictures, `src/chapters/chN/buildings.js`)
 - [x] Chapter 10, all five areas with height, 28 new buildings and ships, and 12 new signs (`src/chapters/ch10/worlds.js`)
-- [ ] Next, one chapter at a time: 7, 6, 3, 4, 1, 15, 5, 2
+- [x] Chapter 7, all four areas with height, 37 new buildings and ships, and 18 new signs (`src/chapters/ch7/worlds.js`)
+- [ ] Next, one chapter at a time: 6, 3, 4, 1, 15, 5, 2
 - [ ] Try the new areas on a real Chromebook
 - How to add an area: describe it in the chapter's `worlds.js`. `src/core/worldkit.js` lists what a description may hold, `terrain.js` has the ground, `town.js` and `props.js` have the pictures and people
 

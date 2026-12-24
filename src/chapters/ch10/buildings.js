@@ -5,17 +5,17 @@ import { build, brick, ashlar, plaster, rubble, wood, plain, round, thatched, to
 import { hash, noise, step } from '../../core/land.js';
 
 const TERRA = '#b8583c', LIME = '#e8dcc0', WHITE = '#f6f0e2', OCHRE = '#dca03c', TIMBER = '#7a5236', DARK = [30, 22, 40];
-const make = (w, h, f) => [w, h, p => { p.cast(6, h - 3, w - 18, 4); build(p, f); }];
-const afloat = (w, h, f) => [w, h, p => { p.E('#0c2a4a', w / 2, h - 4, w * 0.46, 4, 0.4); build(p, f); p.E('#dff4f0', w * 0.2, h - 3, w * 0.12, 1, 0.8); p.E('#dff4f0', w * 0.7, h - 2, w * 0.16, 1, 0.7); }];
-const line = (b, x0, y0, x1, y1, z, hex) => { const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)); for (let k = 0; k <= n; k++) b.box(x0 + (x1 - x0) * k / n, y0 + (y1 - y0) * k / n, 1, 1, z, hex); };
-const hollow = (b, x, y, w, h, z = -8, arch) => (arch ? b.arch : b.box)(x, y, w, h, z, (X, Y, i, j) => step([DARK, [48, 36, 52], [74, 54, 58]], j / h * 0.9 + hash(X, Y, 1) * 0.15, X, Y));
+export const make = (w, h, f) => [w, h, p => { p.cast(6, h - 3, w - 18, 4); build(p, f); }];
+export const afloat = (w, h, f) => [w, h, p => { p.E('#0c2a4a', w / 2, h - 4, w * 0.46, 4, 0.4); build(p, f); p.E('#dff4f0', w * 0.2, h - 3, w * 0.12, 1, 0.8); p.E('#dff4f0', w * 0.7, h - 2, w * 0.16, 1, 0.7); }];
+export const line = (b, x0, y0, x1, y1, z, hex) => { const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)); for (let k = 0; k <= n; k++) b.box(x0 + (x1 - x0) * k / n, y0 + (y1 - y0) * k / n, 1, 1, z, hex); };
+export const hollow = (b, x, y, w, h, z = -8, arch) => (arch ? b.arch : b.box)(x, y, w, h, z, (X, Y, i, j) => step([DARK, [48, 36, 52], [74, 54, 58]], j / h * 0.9 + hash(X, Y, 1) * 0.15, X, Y));
 const barrel = (b, x, y, z = 6) => { b.box(x, y, 9, 11, z, (X, Y, i, j) => j === 2 || j === 8 ? tones('#4a4450')[2] : round('#9a6a40')(X, Y, i, j, 9, 11)); b.box(x + 1, y - 1, 7, 2, z + 1, plain('#6a4830', 0.6)); };
-const crate = (b, x, y, w, h, z = 6) => { b.box(x, y, w, h, z, wood('#a87c4c', 4, false)); b.box(x, y, 2, h, z + 1, plain('#8a6038')); b.box(x + w - 2, y, 2, h, z + 1, plain('#8a6038')); };
-const sack = (b, x, y, r = 5, hex = '#d8c8a0') => { b.ball(x, y, r, r, 6, hex); b.box(x - 1, y - r - 1, 3, 3, 7, plain('#b09c74')); };
+export const crate = (b, x, y, w, h, z = 6) => { b.box(x, y, w, h, z, wood('#a87c4c', 4, false)); b.box(x, y, 2, h, z + 1, plain('#8a6038')); b.box(x + w - 2, y, 2, h, z + 1, plain('#8a6038')); };
+export const sack = (b, x, y, r = 5, hex = '#d8c8a0') => { b.ball(x, y, r, r, 6, hex); b.box(x - 1, y - r - 1, 3, 3, 7, plain('#b09c74')); };
 
 // ---------------------------------------------------------------- roofs of thatch and of glazed tile
 // a cone or ridge of palm thatch with a ragged edge. rw is the length of the ridge
-const thatch = (b, x, y, w, h, rw, hex, z = 8) => {
+export const thatch = (b, x, y, w, h, rw, hex, z = 8) => {
   const T = thatched(hex), half = j => rw / 2 + (w - rw) / 2 * Math.pow(j / (h - 4), 0.92);
   b.fill(x, y, w, h, z, (X, Y, i, j) => { const u = (i - w / 2) / Math.max(4, half(j)), c = T(X, Y, i + Math.floor(u * 3), j, w, h); return c.map(v => v * (u < -0.2 ? 1.04 : 1 - (u + 0.2) * 0.26)); }, (i, j) => { if (j > h - 4 + (hash(i, 4, x) > 0.5 ? 2 : 0) - (hash(i >> 1, 2, x) > 0.7 ? 3 : 0)) return false; return Math.abs(i + 0.5 - w / 2) <= half(Math.min(j, h - 4)) ? j / h * 2 : false; });
   b.box(x + w / 2 - rw / 2 - 1, y - 2, rw + 2, 5, z + 3, (X, Y, i, j) => i % 7 === 3 ? tones('#6a4a30')[1] : tones(hex)[j < 2 ? 4 : 2]);
@@ -32,13 +32,13 @@ const paper = (b, x, y, hex = '#d8402c') => { b.box(x + 3, y - 4, 1, 4, 9, '#3a2
 
 // ---------------------------------------------------------------- ships
 // a hull seen from the side. top(u) gives the deck line, bow and stern how far the ends curve in
-const hull = (b, x, y, w, h, z, hex, o) => {
+export const hull = (b, x, y, w, h, z, hex, o) => {
   const t = tones(hex), wale = tones(o.wale || '#5a3a28');
   b.fill(x, y, w, h, z, (X, Y, i, j) => { const d = j - o.top(i / w); if (d < 2) return tones(o.rail || '#c89858')[d < 1 ? 4 : 2]; if (h - j < 4) return tones('#3a2c34')[1]; if (h - j < 8) return tones(o.low || '#4a3430')[hash(X >> 3, j, 2) > 0.5 ? 2 : 1]; const r = Math.floor(d / 4); if (r === 1 || r === 3) return wale[d % 4 === 0 ? 3 : d % 4 === 3 ? 0 : 2]; if (o.band && r === 2) return o.band(i, d % 4); return d % 4 === 3 || (i + r * 17) % 29 === 0 ? t[0] : step(t, 0.45 + (noise(i, r * 9, 14, 3) - 0.5) * 0.6 + (d % 4 === 0 ? 0.16 : 0), X, Y); },
     (i, j) => { const u = i / w, v = (j / h); if (j < o.top(u)) return false; const L = o.bow * v * v, R = o.stern * v * v; return i >= L && i < w - R ? Math.sin(v * 2.2) * 5 : false; });
 };
-const mast = (b, x, y, h, z = 6) => { b.box(x, y, 3, h, z, round('#7a5438')); b.box(x - 2, y + 6, 7, 3, z + 2, plain('#5a3e2c')); };
-const pennant = (b, x, y, w, c1, c2) => b.fill(x, y, w, 7, 9, (X, Y, i, j) => tones(j < 4 ? c1 : c2)[2 + (Math.sin(i / 3) > 0.2 ? 1 : 0)], (i, j) => { const s = Math.round(Math.sin(i / 4) * 1.2) + 1; return j >= s && j < s + 5 - i / w * 3; });
+export const mast = (b, x, y, h, z = 6) => { b.box(x, y, 3, h, z, round('#7a5438')); b.box(x - 2, y + 6, 7, 3, z + 2, plain('#5a3e2c')); };
+export const pennant = (b, x, y, w, c1, c2) => b.fill(x, y, w, 7, 9, (X, Y, i, j) => tones(j < 4 ? c1 : c2)[2 + (Math.sin(i / 3) > 0.2 ? 1 : 0)], (i, j) => { const s = Math.round(Math.sin(i / 4) * 1.2) + 1; return j >= s && j < s + 5 - i / w * 3; });
 // the same drawing facing the other way, still lit from the upper left
 const mirror = (b, f) => { const fill = b.fill; b.fill = (x, y, w, h, z, m, inside, glow) => { x = Math.round(x); w = Math.round(w); fill(b.W - x - w, y, w, h, z, typeof m === 'string' ? m : (X, Y, i, j, a, c) => m(b.W - 1 - X, Y, w - 1 - i, j, a, c), inside && ((i, j) => inside(w - 1 - i, j)), glow); }; f(b); b.fill = fill; };
 // a square sail, full of wind
@@ -48,7 +48,7 @@ const sail = (b, x, y, w, h, o = {}) => {
     (i, j) => { const v = j / h, belly = Math.sin(v * Math.PI) * 4, foot = h - 1 - Math.sin((i - 4) / w * Math.PI) * 4; return i >= 4 - belly && i < w + 4 + belly && j <= foot ? Math.sin(v * Math.PI) * 3 : false; });
 };
 // a lateen: a three cornered sail on a slanting yard
-const lateen = (b, x, y, w, h, hex = '#f0e6cc') => { b.fill(x, y, w, h, 11, (X, Y, i, j) => (i + j) % 13 === 0 ? tones('#cdbf9e')[1] : step(tones(hex), 0.86 - i / w * 0.5 + (noise(i, j, 8, 5) - 0.5) * 0.2, X, Y), (i, j) => i / w <= j / h + 0.02 && j < h - Math.sin(i / w * Math.PI) * 3 ? Math.sin(i / w * 3) * 2 : false); line(b, x - 3, y - 4, x + w + 2, y + h + 1, 13, '#7a5438'); line(b, x - 3, y - 3, x + w + 2, y + h + 2, 13, '#5a3e2c'); };
+export const lateen = (b, x, y, w, h, hex = '#f0e6cc') => { b.fill(x, y, w, h, 11, (X, Y, i, j) => (i + j) % 13 === 0 ? tones('#cdbf9e')[1] : step(tones(hex), 0.86 - i / w * 0.5 + (noise(i, j, 8, 5) - 0.5) * 0.2, X, Y), (i, j) => i / w <= j / h + 0.02 && j < h - Math.sin(i / w * Math.PI) * 3 ? Math.sin(i / w * 3) * 2 : false); line(b, x - 3, y - 4, x + w + 2, y + h + 1, 13, '#7a5438'); line(b, x - 3, y - 3, x + w + 2, y + h + 2, 13, '#5a3e2c'); };
 const cross = (dx, dy) => { const a = Math.abs(dx), c = Math.abs(dy); return (a < 2 && c < 10) || (c < 2 && a < 10) || (c > 7 && c < 10 && a < 4) || (a > 7 && a < 10 && c < 4) ? '#c8382c' : null; };
 
 // ---------------------------------------------------------------- small houses
@@ -61,7 +61,7 @@ const bohio = o => make(50, 50, b => {
   for (const y of [32, 41]) b.box(8, y, 34, 1, 1.5, '#c8a468'); hollow(b, 19, 30, 12, F - 30); b.box(17, 28, 2, F - 28, 3, round('#7a5a3a')); b.box(31, 28, 2, F - 28, 3, round('#7a5a3a'));
   thatch(b, 0, 4, 50, 28, o.wide ? 26 : 5, o.straw); o.more(b, F);
 });
-const mud = (hex, s) => (x, y, i, j, w, h) => { const t = tones(hex), n = noise(x, y, 20, s); if (n > 0.72) return y % 5 === 4 || (x + (Math.floor(y / 5) % 2) * 5) % 10 === 9 ? t[0] : t[2 + (hash(Math.floor(x / 10), Math.floor(y / 5), s) > 0.5)]; if (hash(x >> 1, y, s) > 0.965) return tones('#e0bc78')[3]; return step(t, 0.52 + (n - 0.5) * 0.5 - (j > h - 5 ? 0.2 : 0), x, y); };
+export const mud = (hex, s) => (x, y, i, j, w, h) => { const t = tones(hex), n = noise(x, y, 20, s); if (n > 0.72) return y % 5 === 4 || (x + (Math.floor(y / 5) % 2) * 5) % 10 === 9 ? t[0] : t[2 + (hash(Math.floor(x / 10), Math.floor(y / 5), s) > 0.5)]; if (hash(x >> 1, y, s) > 0.965) return tones('#e0bc78')[3]; return step(t, 0.52 + (n - 0.5) * 0.5 - (j > h - 5 ? 0.2 : 0), x, y); };
 const adobe = o => make(82, 56, b => {
   const F = 53; b.box(5, 22, 72, F - 22, 0, mud(o.wall, o.seed)); b.box(4, F - 7, 74, 7, 1.5, rubble('#8a7e78', 6)); hollow(b, 35, F - 24, 12, 24); b.box(33, F - 27, 16, 3, 3, wood(TIMBER, 9, false)); if (o.cloth) b.box(35, F - 24, 12, 11, -2, (X, Y, i, j) => tones(o.cloth[Math.floor(j / 3) % o.cloth.length])[i % 4 === 3 ? 1 : 2]); else b.box(35, F - 24, 5, 24, -3, wood('#8a5a38', 5));
   for (let i = 0; i < 6; i++) b.box(11 + i * 12, 23, 3, 3, 4, plain('#6a4a34')); o.more(b, F); if (o.tile) b.roof(1, 8, 80, 14, o.tile, { peak: 0.08, moss: 0 }); else thatch(b, 0, 4, 82, 23, 62, o.straw);

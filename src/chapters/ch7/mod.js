@@ -15,6 +15,8 @@
 
 import { skipButton } from '../../core/testmode.js';
 import { paintArt } from './art.js';
+import { WORLDS } from './worlds.js';
+import { buildWorld, tickWorld, paintWorlds } from '../../core/worldkit.js';
 import { TILE } from '../../core/tiles.js';
 import { txt, burst, floatText, button } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
@@ -42,7 +44,7 @@ const flags = S => S.state.flags;
 // a fixed shuffle, so the scrub grows in the same places each visit
 const hash = (x, y, s) => { let h = (x * 374761393 + y * 668265263 + s * 2147483647) | 0; h = (h ^ (h >>> 13)) * 1274126177; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
 
-export function boot(scene) { paintArt(scene); }
+export function boot(scene) { paintWorlds(scene, WORLDS); paintArt(scene); }
 
 // ---------------------------------------------------------------- set up
 
@@ -111,21 +113,26 @@ export function enterArea(S, id) {
   if (st.race) endRace(S);
   Object.assign(st, { id, c, people: [], decor: [], tears: [], brush: [], plots: [], piles: [], race: null, load: null, carryImg: null });
   if (!c) { setHud(S, ''); return; }
-  const f = flags(S);
+  const f = flags(S), world = WORLDS[id], swap = (world && world.swap) || {}, drop = (world && world.drop) || [];
+  st.scene = null;
 
   // A load does not travel between times and places.
   if (f.carrying && f.carryArea !== id) dropLoad(S);
 
   // Buildings and props, each with its own shading and cast shadow.
-  for (const [key, x, y, opt] of c.decor || []) {
+  for (const [key0, x, y, opt] of c.decor || []) {
+    if (drop.includes(key0 + '@' + x + ',' + y)) continue;
+    const key = swap[key0 + '@' + x] || swap[key0] || key0;
     const img = S.add.image(tx(x) + ((opt && opt.dx) || 0), y * TILE + 16, key).setOrigin(0.5, 1);
     S.layer.add(img);
     st.decor.push({ img, key, opt });
   }
 
+  st.scene = world ? buildWorld(S, world) : null;   // the painted place, see worlds.js
+
   // Flat things on the ground (drifts of sand, trodden earth, mats): drawn under
   // every shadow and every pair of feet.
-  for (const [key, x, y, opt] of c.ground || []) {
+  for (const [key, x, y, opt] of world ? [] : c.ground || []) {
     const img = S.add.image(tx(x) + ((opt && opt.dx) || 0), y * TILE + 8 + ((opt && opt.dy) || 0), key);
     if (opt && opt.flip) img.setFlipX(true);
     S.shadows.addAt(img, 0);
@@ -202,6 +209,7 @@ export function update(S, time, dt) {
   const st = S.c7;
   if (!st || !st.c) return;
   if (st.game) { st.game.tick(dt); return; }
+  if (st.scene) tickWorld(S, st.scene, time);
   for (const t of st.tears) t.setTexture(Math.floor(time / 220) % 2 ? 'c7_tear2' : 'c7_tear');
   for (const b of st.brush) if (!b.done) b.img.setY(b.y + 2 + (Math.floor(time / 600 + b.i) % 2 ? 0 : 0.5));
 
