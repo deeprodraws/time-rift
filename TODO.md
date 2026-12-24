@@ -89,6 +89,8 @@ Branch in brackets. Tick only when fixed and seen in a picture.
 ## Knowledge Arena (under Rift Island)
 - [x] Questions and answer checker, rules for both games, Deep Archive playable on one computer (src/arena/, data/arena/, tools/test_rules.mjs). Owner to play
 - [x] Step 4: both arena games over multiplayer by room code, 2 to 4 computers, no database rule change (src/arena/online.js). Tested in two tabs; D to try on two computers
+- [x] New hall art: library walls, crowd of scholars, well of books, real fire. D to look
+- [ ] Hall sounds are made in code for now (src/arena/hallsfx.js). ElevenLabs ones need D: sign in to elevenlabs.io, or agree that ElevenMusic sounds go in its public library
 - [ ] Step 5 Pass the Artifact screens, step 6 underground hall art and sound, step 7 Chromebooks and real server
 
 ## From the chapter 16 playtest (2026-12-14)

@@ -1,8 +1,8 @@
-// Real-looking fire for torches and braziers: eight painted flame frames that
-// lick and sway, sparks rising off them, and a soft light that flickers on
+// Real-looking fire for torches and braziers: sixteen painted flame frames
+// that loop, sparks rising off them, and a soft light that flickers on
 // whatever is around.
 
-const W = 18, H = 28, FRAMES = 8;
+const W = 18, H = 30, FRAMES = 16;
 
 // A smooth round light, white hot in the middle, fading to nothing.
 export function lightTex(scene, key = 'light_fire', rgb = '255,150,60') {
@@ -19,29 +19,38 @@ export function lightTex(scene, key = 'light_fire', rgb = '255,150,60') {
   return key;
 }
 
-function flameFrames(scene) {
-  const keys = Array.from({ length: FRAMES }, (_, f) => `flame_${f}`);
+// Smooth noise that repeats every `py` cells upwards, so the flames can loop.
+function noise(x, y, py, salt) {
+  const at = (i, j) => { const n = Math.sin(i * 127.1 + (((j % py) + py) % py) * 311.7 + salt) * 43758.5453; return n - Math.floor(n); };
+  const i = Math.floor(x), j = Math.floor(y), s = t => t * t * (3 - 2 * t), u = s(x - i), v = s(y - j);
+  return (at(i, j) * (1 - u) + at(i + 1, j) * u) * (1 - v) + (at(i, j + 1) * (1 - u) + at(i + 1, j + 1) * u) * v;
+}
+
+// Coolest to hottest.
+const HEAT = [[122, 22, 14, 150], [176, 36, 14, 225], [222, 68, 16, 255], [250, 112, 24, 255], [255, 160, 44, 255], [255, 206, 88, 255], [255, 240, 172, 255], [255, 253, 232, 255]];
+
+// Hot gas rising: noise scrolls up through a flame shape and is coloured by its
+// heat, so tongues form, tear off and die the way they do in a real fire. Each
+// size is painted at its own size, so its pixels match the room's.
+function flameFrames(scene, size) {
+  const w = Math.round(W * size), h = Math.round(H * size);
+  const keys = Array.from({ length: FRAMES }, (_, f) => `flame_${w}_${f}`);
   if (scene.textures.exists(keys[0])) return keys;
   keys.forEach((key, f) => {
-    const tex = scene.textures.createCanvas(key, W, H), g = tex.getContext();
-    const p = f / FRAMES * Math.PI * 2;
-    const tall = 21 + 2.5 * Math.sin(p + 1) + 1.5 * Math.sin(2 * p);
-    const sway = row => (Math.sin(p - row * 0.42) + 0.5 * Math.sin(2 * p - row * 0.8)) * (row / tall) * 2.6;
-    // each layer is narrower, shorter and hotter than the one behind it
-    for (const [color, width, reach] of [['#b3260c', 1, 1], ['#ff6a12', 0.78, 0.88], ['#ffb52e', 0.54, 0.68], ['#fff1b8', 0.28, 0.42]]) {
-      g.fillStyle = color;
-      for (let row = 0; row < tall * reach; row++) {
-        const t = row / (tall * reach);
-        const half = 6.6 * width * Math.min(1, 0.55 + t * 2.4) * Math.pow(1 - t, 0.8);
-        const mid = W / 2 + sway(row);
-        const x0 = Math.round(mid - half), x1 = Math.round(mid + half);
-        if (x1 > x0) g.fillRect(x0, H - 1 - row, x1 - x0, 1);
-      }
+    const tex = scene.textures.createCanvas(key, w, h), g = tex.getContext(), img = g.createImageData(w, h);
+    const go = f / FRAMES;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const up = (h - 1 - y) / h, ny = up * 5;
+      const sway = (noise(3, up * 2 - go * 4, 4, 9) - 0.5) * up * 0.4 + Math.sin((up * 1.2 - go) * Math.PI * 2) * up * 0.07;
+      const across = Math.abs((x + 0.5) / w - 0.5 - sway) * 2;
+      const wide = 0.8 * Math.min(1, 0.7 + up * 2.2) * (1 - up) ** 0.62;
+      const n = noise(x / size / 3.6, ny - go * 6, 6, 1) * 0.65 + noise(x / size / 1.9, ny * 2 - go * 12, 12, 5) * 0.35;
+      const heat = (1 - across / Math.max(0.05, wide)) * 0.8 + (n - 0.5) * (0.6 + up * 1.5) + 0.14 - up * 0.42;
+      if (heat <= 0.02) continue;
+      const c = HEAT[Math.min(7, Math.floor(heat * 8.6))], i = (y * w + x) * 4;
+      for (let k = 0; k < 4; k++) img.data[i + k] = c[k];
     }
-    // a tongue of flame breaking off the top
-    const up = tall + 1 + (f % 4);
-    g.fillStyle = f % 4 < 2 ? '#ff8a1e' : '#b3260c';
-    if (up < H - 2) g.fillRect(Math.round(W / 2 + sway(tall) - 1), H - 1 - up, f % 4 < 2 ? 2 : 1, 2);
+    g.putImageData(img, 0, 0);
     tex.refresh();
   });
   return keys;
@@ -49,15 +58,15 @@ function flameFrames(scene) {
 
 // A fire standing on (x, y). `reach` is how far its light falls.
 export function addFire(scene, x, y, { size = 1, reach = 46, into = null } = {}) {
-  const keys = flameFrames(scene), light = lightTex(scene);
-  if (!scene.anims.exists('fire')) scene.anims.create({ key: 'fire', frames: keys.map(key => ({ key })), frameRate: 12, repeat: -1 });
+  const keys = flameFrames(scene, size), anim = 'fire_' + keys[0], light = lightTex(scene);
+  if (!scene.anims.exists(anim)) scene.anims.create({ key: anim, frames: keys.map(key => ({ key })), frameRate: 16, repeat: -1 });
   const add = o => { if (into) into.add(o); return o; };
   const lamp = (cy, w, h) => add(scene.add.image(x, cy, light).setBlendMode(Phaser.BlendModes.ADD).setDisplaySize(w, h));
 
   const spill = lamp(y - 8 * size, reach * 2, reach * 2);
   const halo = lamp(y - 9 * size, 30 * size, 36 * size);
-  add(scene.add.sprite(x, y + 1, keys[0]).setOrigin(0.5, 1).setScale(size))
-    .play({ key: 'fire', startFrame: Math.floor(Math.random() * FRAMES) });
+  add(scene.add.sprite(x, y + 1, keys[0]).setOrigin(0.5, 1))
+    .play({ key: anim, startFrame: Math.floor(Math.random() * FRAMES) });
 
   for (let i = 0; i < 5; i++) {
     const spark = add(scene.add.rectangle(x, y, 1, 1, i % 2 ? 0xffd75e : 0xff7a1a).setAlpha(0));

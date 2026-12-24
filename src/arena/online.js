@@ -100,9 +100,13 @@ export const online = {
     room.on('closed', () => this.showOnline('The room closed.'));
     room.on('newhost', () => this.netTakeOver());
     // Browsers stop drawing a hidden tab, which would freeze everyone's match.
+    // A hidden tab's timers can be slowed to one a second, so count real time.
+    this.net.drawn = performance.now();
     this.net.keepAlive = setInterval(() => {
-      if (document.hidden && this.net && this.net.room.isHost && this.match && this.match.phase !== 'over') {
-        this.clock += 250;
+      const net = this.net, now = performance.now();
+      if (net && now - net.drawn > 500 && net.room.isHost && this.match && this.match.phase !== 'over') {
+        this.clock += now - net.drawn;
+        net.drawn = now;
         this.hear(tick(this.match, this.ctx, this.clock));
         this.netPulse();
       }
