@@ -26,6 +26,8 @@ import { rand } from '../core/util.js';
 import { addFire, lightTex } from './fire.js';
 import { makeContext, poolFor, startMatch, tick, submit, summary, dangerOf, RULES } from './rules.js';
 import { paintArena, paintLip, paintFans, paintPillar, rowY, PIT, TORCHES, BRAZIERS, BRAZIER_Y } from './archiveart.js';
+import { makeHallLife, makeBeam } from './halllife.js';
+import { hallSfx } from './hallsfx.js';
 import { paintArtifact } from './artifactart.js';
 import { paintDisc } from './descentart.js';
 import { makeAnswerField } from './field.js';
@@ -69,7 +71,8 @@ export default class ArchiveScene extends Phaser.Scene {
     for (const [x, y] of TORCHES) addFire(this, x, y, { size: 0.9, reach: 62 });
     this.makeCrowd();
     this.makeAtmosphere();
-    this.beam = this.add.graphics().setBlendMode(Phaser.BlendModes.ADD);
+    this.life = makeHallLife(this);
+    this.beam = makeBeam(this);
     this.pit = this.add.container(0, 0);        // pillars and players
     this.add.image(0, 0, paintLip(this)).setOrigin(0);
     for (const x of BRAZIERS) addFire(this, x, BRAZIER_Y, { size: 1.5, reach: 80 });
@@ -84,7 +87,8 @@ export default class ArchiveScene extends Phaser.Scene {
     makeTavernBits(this);             // for Archivist Ode, your practice partner
     this.input.keyboard.on('keydown-ESC', () => this.escape());
     ['ONE', 'TWO', 'THREE'].forEach((k, i) => this.input.keyboard.on('keydown-' + k, () => { if (this.picking) this.pick(ORDER[i]); }));
-    this.events.once('shutdown', () => this.dropField());
+    this.events.once('shutdown', () => { this.dropField(); hallSfx.ambience(false); });
+    hallSfx.ambience(true);
     music.play('story');
     this.cameras.main.fadeIn(400, 0, 0, 0);
     this.showGames();
@@ -99,8 +103,7 @@ export default class ArchiveScene extends Phaser.Scene {
       for (let x = 14 + (row % 2) * 11; x < W; x += 22) {
         if (Math.random() < 0.12) continue;           // an empty seat
         const k = kinds[Math.floor(Math.random() * kinds.length)];
-        const img = this.add.image(x + rand(-2, 2), rowY(row, x) + 3, k[0]).setOrigin(0.5, 1).setScale(row === 2 ? 1.15 : 1);
-        if (row === 0) img.setTint(0x8f88b8);
+        const img = this.add.image(x + rand(-2, 2), rowY(row, x) + 3, k[0]).setOrigin(0.5, 1).setTint([0x8a80b0, 0xb4a8cc, 0xe0d0e0][row]);
         this.fans.push({ img, keys: k, y: img.y, ph: rand(0, 6.28), up: 0 });
       }
     }
@@ -181,7 +184,7 @@ export default class ArchiveScene extends Phaser.Scene {
       const glow = this.add.image(mid, y + 30, lightTex(this, 'light_pit', '150,90,255')).setDisplaySize(120, 56).setBlendMode(Phaser.BlendModes.ADD);
       const pic = id === 'descent' ? this.add.image(mid, y + 32, paintDisc(this))
         : id === 'artifact' ? this.add.image(mid, y + 30, this.urns[0]).setScale(1.5)
-          : this.add.image(mid, y + 8, paintPillar(this)).setOrigin(0.5, 0).setCrop(0, 0, 72, 44);
+          : this.add.image(mid, y + 32, 'hall_book0_0').setScale(3);
       this.page.add([glow, pic]);
       if (id !== 'archive') this.tweens.add({ targets: pic, y: pic.y + 4, duration: 900 + i * 150, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
       this.say(mid, y + 66, name, { ox: 0.5, oy: 0.5, color: '#ffd75e' });
@@ -305,7 +308,7 @@ export default class ArchiveScene extends Phaser.Scene {
     const alert = this.say(240, 76, "IT'S ABOUT TO BURST!", { title: true, size: 8, ox: 0.5, oy: 0.5, color: '#ff5a4a' }).setStroke('#120a18', 5).setVisible(false);
     this.live = { number, question, time, seconds, tablets, banner, word, seats, urn, alert, wordUntil: 0, reason: '', tick: 6, alarmAt: 0 };
     this.cheer(1600, 0.7);
-    sfx.play('rumble');
+    hallSfx.play('rise');
     this.makeField();
   }
 
@@ -360,18 +363,19 @@ export default class ArchiveScene extends Phaser.Scene {
     const word = (str, color) => { L.word.setText(str).setColor(color); L.wordUntil = this.time.now + 3000; };
     for (const e of events) {
       if (e.type === 'accept') {
-        sfx.play(e.rarity === 'deep' ? 'find' : 'ok');
+        hallSfx.play(e.rarity === 'common' ? 'accept' : e.rarity);
+        this.life.flare(e.rarity);
         word(`${e.name}!${e.rarity === 'deep' ? '  A DEEP CUT!' : e.rarity === 'uncommon' ? '  Nice one.' : ''}`, e.rarity === 'deep' ? '#7df0ff' : '#8fe88f');
         this.fly(e);
         this.cheer(e.rarity === 'deep' ? 1600 : 800, e.rarity === 'deep' ? 1 : e.rarity === 'uncommon' ? 0.6 : 0.3);
         if (e.rarity === 'deep') this.cameras.main.flash(250, 60, 160, 200);
         L.reason = '';
-      } else if (e.type === 'used') { sfx.play('bad'); word('Already in the book. Try another.', '#ffd75e'); }
-      else if (e.type === 'vague') { sfx.play('talk'); word('Which one? Type more of it.', '#ffd75e'); }
+      } else if (e.type === 'used') { hallSfx.play('reject'); word('Already in the book. Try another.', '#ffd75e'); }
+      else if (e.type === 'vague') { hallSfx.play('vague'); word('Which one? Type more of it.', '#ffd75e'); }
       else if (e.type === 'miss') {
-        if (this.mode === 'artifact') { sfx.play('bad'); word('Not in the archive. Try again!', '#ff8a8a'); }
+        if (this.mode === 'artifact') { hallSfx.play('reject'); word('Not in the archive. Try again!', '#ff8a8a'); }
       } else if (e.type === 'hurt') {
-        sfx.play('hit');
+        hallSfx.play('hurt');
         this.cameras.main.shake(260, 0.012);
         for (const f of this.fans) f.up = 0;          // the crowd sits down hard
         this.drop(e.seat, e.lives);
@@ -384,7 +388,7 @@ export default class ArchiveScene extends Phaser.Scene {
         floatText(this, L.seats[e.seat].x + 56, 190, 'Life restored!', '#7df0ff');
       } else if (e.type === 'out') { L.reason = `${who(e.seat)} is out!`; this.fall(e.seat); }
       else if (e.type === 'turn') {
-        sfx.play('select');
+        hallSfx.play('turn');
         if (this.field) {
           this.field.value = '';
           this.field.disabled = s.seat === this.partner;
@@ -392,10 +396,10 @@ export default class ArchiveScene extends Phaser.Scene {
           if (!this.field.disabled) this.field.focus();
         }
       } else if (e.type === 'prompt') {
-        sfx.play('whoosh');
+        hallSfx.play('question');
         if (this.field) { this.field.value = ''; this.field.disabled = true; this.field.placeholder = 'A new question...'; }
       } else if (e.type === 'over') {
-        sfx.play(this.partner >= 0 && s.winner === this.partner ? 'lose' : 'win');
+        hallSfx.play(this.partner >= 0 && s.winner === this.partner ? 'lose' : 'win');
         this.cheer(4000);
         this.time.delayedCall(2600, () => this.showEnd());
       }
@@ -424,7 +428,7 @@ export default class ArchiveScene extends Phaser.Scene {
     this.tweens.killTweensOf(seat.root);
     this.tweens.add({ targets: seat.root, y: topY(lives), duration: 600, ease: 'Bounce.easeOut' });
     burst(this, seat.x, PIT.y + 16, 0x8d82c0, 18, 50);
-    sfx.play('boom');
+    hallSfx.play('pillar');
   }
 
   // Out: the player tumbles off and the pillar sinks out of sight.
@@ -436,7 +440,7 @@ export default class ArchiveScene extends Phaser.Scene {
     this.tweens.add({ targets: seat.hero, y: 120, angle: i % 2 ? 160 : -160, alpha: 0, duration: 900, ease: 'Quad.easeIn' });
     this.tweens.add({ targets: seat.root, y: 300, delay: 300, duration: 900, ease: 'Quad.easeIn' });
     burst(this, seat.x, PIT.y + 10, 0xb08aff, 24, 70);
-    sfx.play('rumble');
+    hallSfx.play('fall');
   }
 
   // ---------- the artifact ----------
@@ -496,22 +500,15 @@ export default class ArchiveScene extends Phaser.Scene {
     }
     if (this.mode !== 'archive') return;
     const secs = turn ? Math.ceil(left / 1000) : 6;
-    if (secs < L.tick && secs > 0 && secs <= 5) sfx.play('tick');
+    if (secs < L.tick && secs > 0 && secs <= 5) hallSfx.play('warn');
     L.tick = secs > 5 ? 6 : secs;
   }
 
   // A beam from the vault onto whoever must answer, redder as time runs out.
   spot(seat, hurry) {
-    const g = this.beam.clear();
+    this.beam.clear();
     if (!seat) return;
-    const x = seat.x, y = seat.root.y;
-    const pulse = hurry ? 0.5 + 0.5 * Math.sin(this.time.now / 90) : 0;
-    const col = hurry ? 0xff4a3a : 0xffe6a0;
-    for (const [w, a] of [[34, 0.07], [24, 0.08], [14, 0.09]]) {
-      g.fillStyle(col, a + pulse * 0.08);
-      g.fillPoints([{ x: x - 5, y: 0 }, { x: x + 5, y: 0 }, { x: x + w, y }, { x: x - w, y }], true);
-    }
-    g.fillStyle(col, 0.3).fillEllipse(x, y, 62, 14);
+    this.beam.aim(seat.x, seat.root.y, hurry ? 0xff5a44 : 0xffe6a0, hurry ? 0.5 + 0.5 * Math.sin(this.time.now / 90) : 0);
   }
 
   // ---------- the end ----------
@@ -574,6 +571,7 @@ export default class ArchiveScene extends Phaser.Scene {
       m.x += Math.sin(time / 700 + m.ph) * 0.08;
       m.setAlpha(0.3 + 0.3 * Math.sin(time / 400 + m.ph));
     }
+    this.life.update(time);
     this.mist.setAlpha(0.55 + 0.2 * Math.sin(time / 900));
     for (const f of this.fans) {
       const up = now < f.up;
