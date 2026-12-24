@@ -4,6 +4,13 @@
 // of the chapter, which waits, paused, until you walk out again.
 import { sfx } from './sfx.js';
 
+// A save from before an indoor step was added has already done what follows it.
+function settle(S) {
+  for (const q of S.world.quests || []) for (const s of q.steps) {
+    if (s.after && S.state.flags[s.after]) S.state.flags[s.done] = 1;
+  }
+}
+
 const TILE = 16;
 const loaded = new Map();   // chapter id -> rooms by area (or null)
 
@@ -31,6 +38,7 @@ function place(S) {
   const key = S.state.area;
   if (!rooms || S.doorsFor === S.layer) return;
   S.doorsFor = S.layer;
+  settle(S);
   matTexture(S);
   S.doors = (rooms[key] || []).map(room => {
     const x = room.at[0] * TILE + 8, top = room.at[1] * TILE;

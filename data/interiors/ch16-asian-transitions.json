@@ -556,12 +556,105 @@
     {
      "sprite": "c16_dutch2",
      "name": "Dutch Clerk",
+     "at": [
+      4,
+      4
+     ],
      "lines": [
       "We stay on a little island in the harbor and are closely watched. It is the price of trading.",
       "Through our books a few Japanese still learn of Western science. They call it Dutch learning."
+     ],
+     "during": [
+      "We are traders, not priests. Some of these are our own things from home.",
+      "But the law is the law. We obey it, or we lose the only door Europe has into Japan."
+     ]
+    },
+    {
+     "sprite": "c16_magistrate",
+     "name": "Harbor Inspector",
+     "at": [
+      7,
+      4
+     ],
+     "lines": [
+      "The Dutch may trade here. Christianity and Western books may not come in."
+     ],
+     "during": [
+      "The Dutch may trade here. But two things may not come into Japan: anything Christian, and Western books.",
+      "Banned books could carry Christian ideas back in. Look at all four things and judge each one."
      ]
     }
-   ]
+   ],
+   "quest": {
+    "if": [
+     "deshima_seen"
+    ],
+    "done": "house_searched",
+    "who": "Harbor Inspector",
+    "choices": [
+     "Take it away",
+     "Let it stay"
+    ],
+    "note": "Japan let the Dutch and Chinese trade at Nagasaki but banned Christianity and Western books. The Dutch stayed on the small island of Deshima.",
+    "things": [
+     {
+      "flag": "hs_prayer",
+      "at": [
+       3,
+       3
+      ],
+      "art": "prayerbook",
+      "name": "A small black book",
+      "answer": 0,
+      "look": "A cross on the cover. Inside are Christian prayers.",
+      "right": "Yes. Christianity is banned. This goes.",
+      "wrong": "Look again. It is a Christian book, and Christianity is banned. Try again."
+     },
+     {
+      "flag": "hs_silk",
+      "at": [
+       9,
+       3
+      ],
+      "art": "silk",
+      "name": "Bolts of silk",
+      "answer": 1,
+      "look": "Fine Chinese silk, packed to be sold in Nagasaki.",
+      "right": "Yes. Silk is trade, and trade is why they are allowed here.",
+      "wrong": "No. This is trade goods, not religion or a book. Try again."
+     },
+     {
+      "flag": "hs_medbook",
+      "at": [
+       3,
+       5
+      ],
+      "art": "medbook",
+      "name": "A thick open book",
+      "answer": 0,
+      "look": "Drawings of bones and muscles. A European book of medicine. There is no cross in it.",
+      "right": "Yes. It is not about God, but it is a Western book, and those are banned.",
+      "wrong": "It is still a Western book, and all of them are banned for now. Try again."
+     },
+     {
+      "flag": "hs_pepper",
+      "at": [
+       9,
+       5
+      ],
+      "art": "pepper",
+      "name": "A sack of pepper",
+      "answer": 1,
+      "look": "A sack of black pepper, brought by ship to sell.",
+      "right": "Yes. Pepper is trade. It stays.",
+      "wrong": "Pepper is only trade goods. Nothing banned about it. Try again."
+     }
+    ],
+    "end": [
+     "Done. Trade stays, and Christianity and Western books stay out.",
+     "Between us: the ban on Western books ends in 1720. Then Japanese scholars study them through the Dutch."
+    ]
+   }
   }
  ]
 }

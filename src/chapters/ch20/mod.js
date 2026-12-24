@@ -18,6 +18,7 @@
 // launch.js imports this file (world.module) and calls boot. WorldScene calls
 // create, enterArea, update and act (an "act" is {mod: "..."} in the data).
 
+import { doorTarget } from '../../core/indoor.js';
 import { skipButton } from '../../core/testmode.js';
 import { paintArt, gameBackdrop, paintGround, paintPlace, propsOf } from './art.js';
 import { GAMES } from './games.js';
@@ -398,6 +399,7 @@ const GOALS = {
 const SHARDS = GOALS['shards>=18'];
 
 const stepKey = s => [].concat(s.done)[0];
+const goalOf = s => s && (GOALS[stepKey(s)] || s.door);
 
 // The goal line and arrow follow the first unfinished step that happens in
 // the area you are in, else the first unfinished step anywhere.
@@ -409,10 +411,10 @@ function pickGoal(S) {
     const step = q.steps.find(x => !S.ok(x.done));
     if (step) steps.push(step);
   }
-  const here = steps.find(x => (GOALS[stepKey(x)] || [])[0] === st.id);
+  const here = steps.find(x => (goalOf(x) || [])[0] === st.id);
   // shards are everywhere: chase them only when nothing else is left
   const pick = here || steps.find(x => GOALS[stepKey(x)] !== SHARDS && stepKey(x) !== 'never') || steps[0];
-  if (pick) { st.goal = GOALS[stepKey(pick)] || null; S.goalText = pick.text; }
+  if (pick) { st.goal = goalOf(pick) || null; S.goalText = pick.text; }
   else st.goal = S.state.shards >= S.need ? GOALS.never : SHARDS;
   if (st.goal === SHARDS && S.state.shards >= S.need) st.goal = GOALS.never;
 }
@@ -461,6 +463,7 @@ export function goalTarget(S) {
     const open = st.stations.filter(s => s.id === STATION_FOR[f.carryItem]);
     return near(open.map(s => ({ x: s.x, y: s.y, h: 18 })));
   }
+  if (String(what).startsWith('door:')) return doorTarget(S, what);
   if (what === 'gate') return S.gate ? { x: S.gate.x, y: S.gate.y, h: 40 } : null;
   const names = [].concat(what);
   return near(S.npcs.filter(n => names.includes(n.def.id) && n.img.visible && n.x > -900).map(n => ({ x: n.x, y: n.y, h: 34 })));

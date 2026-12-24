@@ -13,6 +13,7 @@
 //   newyork    New York, 2001 to 2008: September 11, the wars, the recession
 // At the end the delegates sign at the summit table.
 //
+import { doorTarget } from '../../core/indoor.js';
 import { skipButton } from '../../core/testmode.js';
 import { paintArt } from './art.js';
 import { TILE } from '../../core/tiles.js';
@@ -243,6 +244,7 @@ const GOALS = {
 };
 
 const stepKey = s => [].concat(s.done)[0];
+const goalOf = s => s && (GOALS[stepKey(s)] || s.door);
 
 // The goal line and arrow follow the first unfinished step that happens in
 // the area you are in, else the first unfinished step anywhere.
@@ -254,10 +256,10 @@ function pickGoal(S) {
     const step = q.steps.find(x => !S.ok(x.done));
     if (step) steps.push(step);
   }
-  const here = steps.find(x => (GOALS[stepKey(x)] || [])[0] === st.id);
+  const here = steps.find(x => (goalOf(x) || [])[0] === st.id);
   // shards are everywhere: chase them only when nothing else is left
   const pick = here || steps.find(x => stepKey(x) !== 'shards>=18' && stepKey(x) !== 'never') || steps[0];
-  if (pick) { st.goal = GOALS[stepKey(pick)] || null; S.goalText = pick.text; }
+  if (pick) { st.goal = goalOf(pick) || null; S.goalText = pick.text; }
   else st.goal = S.state.shards >= S.need ? GOALS.never : GOALS['shards>=18'];
   if (st.goal === GOALS['shards>=18'] && S.state.shards >= S.need) st.goal = GOALS.never;
 }
@@ -303,6 +305,7 @@ export function goalTarget(S) {
     const e = spots[Math.floor(spots.length / 2)];
     return { x: e.x, y: e.y, h: 6 };
   }
+  if (String(what).startsWith('door:')) return doorTarget(S, what);
   if (what === 'gate') return S.gate ? { x: S.gate.x, y: S.gate.y, h: 40 } : null;
   if (typeof what === 'string' && what.startsWith('coop:')) return coop.target(S, what.slice(5));
   const names = [].concat(what);
