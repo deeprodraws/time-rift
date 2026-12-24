@@ -596,7 +596,7 @@ FRANCE_PEOPLE = {
         T(['In Italy, Giotto paints with depth. Perspective, they call it. Dante writes poems in Italian.',
            'Petrarch reads Cicero and the old Roman writers. Something new is being born. Some call it the Renaissance.']),
     ]),
-    'pilgrim': NPC('Pilgrim', 'c6_pilgrim', [
+    'pilgrim': NPC('Pilgrim', 'c6_oldpilgrim', [
         T(['I come to pray to Our Lady, the Virgin Mary. Notre-Dame means "Our Lady."',
            'Pilgrimages to holy places are more popular than ever.']),
     ]),
@@ -820,45 +820,148 @@ HEROES = [A('hero_knight', 150, hidden=True), A('hero_archer', 210, hidden=True)
 
 CUTSCENES = {
     'intro': [
-        {'bg': 'walls', 'time': 'dusk', 'weather': 'sand', 'title': '1204', 'sub': 'Constantinople', 'cut': 'fade',
-         'cam': {'from': [140, 100, 1.3], 'to': [340, 100, 1.2], 'dur': 10000},
-         'actors': [A('c6_crusader', 60, id='army', row=5, gap=30, back=True, dark=True, **{'from': 'left'})],
-         'lines': [
-             {'text': 'Crusaders from the west, meant for Jerusalem, turn on Constantinople instead. A Christian city, looted by Christians.'},
-             {'text': 'East and west will not trust each other for centuries.', 'do': [B(0, 'exit', who='army*', side='right', dur=2600, fast=False)]}]},
-        {'bg': 'camp', 'time': 'night', 'title': '1237 to 1242', 'sub': 'Russia', 'cut': 'wipe',
-         'cam': {'from': [240, 100, 1.0], 'to': [240, 96, 1.2], 'dur': 8000},
-         'actors': [A('c6_tatar', 200, id='t1'), A('c6_prince', 280, id='p1', flip=True)],
-         'lines': [
-             {'text': 'The Mongols, the Tatars, sweep over Russia. Its princes keep their thrones but must pay tribute.'},
-             {'text': 'The west is spared. Its merchants even use the Mongol roads to reach China.', 'do': [B(0, 'emote', who='p1', mark='!')]}]},
-        {'bg': 'hall', 'title': 'England and France', 'sub': 'Kings, nobles and Parliament', 'cut': 'fade',
-         'cam': {'from': [240, 110, 1.3], 'to': [240, 100, 1.1], 'dur': 8000},
-         'actors': [A('c6_lord', 190, id='lord'), A('c6_officer', 240, id='off'), A('c6_commoner', 290, id='com', flip=True)],
-         'lines': [
-             {'text': 'In the west, kings grow stronger. But nobles and Parliament insist: no new taxes without permission.'},
-             {'text': 'And now England and France are spoiling for a war that will not end. Time itself is tearing around it.',
-              'do': [B(0, 'emote', who='off', mark='?'), B(600, 'flash', color=0xc9b8ff)]}]},
+        {
+            'anim': 'ch6/sack',
+            'bg': 'walls',
+            'time': 'dusk',
+            'weather': 'sand',
+            'title': '1204',
+            'sub': 'Constantinople',
+            'cut': 'fade',
+            'cam': {'from': [140, 100, 1.3], 'to': [340, 100, 1.2], 'dur': 10000},
+            'actors': [
+                {
+                    'sprite': 'c6_crusader',
+                    'x': 60,
+                    'id': 'army',
+                    'row': 5,
+                    'gap': 30,
+                    'back': True,
+                    'dark': True,
+                    'from': 'left',
+                },
+            ],
+            'lines': [
+                {
+                    'text': 'Crusaders from the west, meant for Jerusalem, turn on Constantinople instead. A Christian city, looted by Christians.',
+                },
+                {
+                    'text': 'East and west will not trust each other for centuries.',
+                    'do': [{'at': 0, 'do': 'exit', 'who': 'army*', 'side': 'right', 'dur': 2600, 'fast': False}],
+                },
+            ],
+        },
+        {
+            'anim': 'ch6/tribute',
+            'bg': 'steppe',
+            'weather': 'stars',
+            'time': 'night',
+            'title': '1237 to 1242',
+            'sub': 'Russia',
+            'cut': 'wipe',
+            'cam': {'from': [240, 100, 1.0], 'to': [240, 96, 1.2], 'dur': 8000},
+            'actors': [
+                {'sprite': 'c6_tatar', 'x': 200, 'id': 't1'},
+                {'sprite': 'c6_prince', 'x': 280, 'id': 'p1', 'flip': True},
+            ],
+            'lines': [
+                {
+                    'text': 'The Mongols, the Tatars, sweep over Russia. Its princes keep their thrones but must pay tribute.',
+                },
+                {
+                    'text': 'The west is spared. Its merchants even use the Mongol roads to reach China.',
+                    'do': [{'at': 0, 'do': 'emote', 'who': 'p1', 'mark': '!'}],
+                },
+            ],
+        },
+        {
+            'anim': 'ch6/parliament',
+            'bg': 'castle',
+            'title': 'England and France',
+            'sub': 'Kings, nobles and Parliament',
+            'cut': 'fade',
+            'cam': {'from': [240, 110, 1.3], 'to': [240, 100, 1.1], 'dur': 8000},
+            'actors': [
+                {'sprite': 'c6_lord', 'x': 190, 'id': 'lord'},
+                {'sprite': 'c6_officer', 'x': 240, 'id': 'off'},
+                {'sprite': 'c6_commoner', 'x': 290, 'id': 'com', 'flip': True},
+            ],
+            'lines': [
+                {
+                    'text': 'In the west, kings grow stronger. But nobles and Parliament insist: no new taxes without permission.',
+                },
+                {
+                    'text': 'And now England and France are spoiling for a war that will not end. Time itself is tearing around it.',
+                    'do': [
+                        {'at': 0, 'do': 'emote', 'who': 'off', 'mark': '?'},
+                        {'at': 600, 'do': 'flash', 'color': 13220095},
+                    ],
+                },
+            ],
+        },
     ],
     'outro': [
-        {'bg': 'plain', 'time': 'dusk', 'weather': 'rain', 'title': '1337 to 1453', 'sub': 'The Hundred Years\' War',
-         'cam': {'from': [240, 110, 1.3], 'to': [240, 104, 1.0], 'dur': 9000},
-         'actors': [A('c6_mercenary', 200, id='m1'), A('c6_crusader', 280, id='m2', flip=True)],
-         'lines': [
-             {'text': 'The war drags on for more than a century. Cannons batter castles, and by 1400 soldiers carry guns.',
-              'do': [B(0, 'shake', amt=0.01, dur=1400)]},
-             {'text': 'In the end the French win. And in 1453, the same year, the Ottoman Turks take Constantinople.'}]},
-        {'bg': 'storm', 'title': '1347', 'sub': 'The Black Death', 'cut': 'wipe',
-         'cam': {'from': [320, 108, 1.2], 'to': [240, 104, 1.0], 'dur': 6000},
-         'lines': [
-             {'text': 'Plague kills up to a third of Europe. Survivors demand better wages, marry later, and live in smaller families.'},
-             {'text': 'By 1450 Europe has printing, cannons and Arabic numerals, and a big question: how to reach Asia now that the Mongols are gone.'}]},
-        {'bg': 'city', 'time': 'night', 'weather': 'stars',
-         'cam': {'from': [240, 100, 1.1], 'to': [240, 90, 1.25], 'dur': 4000},
-         'props': [PR('rift', 240, id='rift', y=82, open=True)],
-         'actors': [dict(h, hidden=False) for h in HEROES],
-         'beats': [B(900, 'hop', who='hero*'), B(1300, 'rift', prop='rift', close=True), B(2400, 'flash', color=0xc9b8ff)],
-         'lines': [{'text': 'The rift closes. Even the longest war has to end sometime.'}]}],
+        {
+            'anim': 'ch6/war',
+            'bg': 'castle',
+            'time': 'dusk',
+            'weather': 'rain',
+            'title': '1337 to 1453',
+            'sub': "The Hundred Years' War",
+            'cam': {'from': [240, 110, 1.3], 'to': [240, 104, 1.0], 'dur': 9000},
+            'actors': [
+                {'sprite': 'c6_mercenary', 'x': 200, 'id': 'm1'},
+                {'sprite': 'c6_crusader', 'x': 280, 'id': 'm2', 'flip': True},
+            ],
+            'lines': [
+                {
+                    'text': 'The war drags on for more than a century. Cannons batter castles, and by 1400 soldiers carry guns.',
+                    'do': [{'at': 0, 'do': 'shake', 'amt': 0.01, 'dur': 1400}],
+                },
+                {
+                    'text': 'In the end the French win. And in 1453, the same year, the Ottoman Turks take Constantinople.',
+                },
+            ],
+        },
+        {
+            'anim': 'ch6/plague',
+            'bg': 'castle',
+            'weather': 'rain',
+            'time': 'smoke',
+            'title': '1347',
+            'sub': 'The Black Death',
+            'cut': 'wipe',
+            'cam': {'from': [320, 108, 1.2], 'to': [240, 104, 1.0], 'dur': 6000},
+            'lines': [
+                {
+                    'text': 'Plague kills up to a third of Europe. Survivors demand better wages, marry later, and live in smaller families.',
+                },
+                {
+                    'text': 'By 1450 Europe has printing, cannons and Arabic numerals, and a big question: how to reach Asia now that the Mongols are gone.',
+                },
+            ],
+        },
+        {
+            'anim': 'ch6/closed6',
+            'bg': 'castle',
+            'time': 'night',
+            'weather': 'stars',
+            'cam': {'from': [240, 100, 1.1], 'to': [240, 90, 1.25], 'dur': 4000},
+            'props': [{'kind': 'rift', 'x': 240, 'id': 'rift', 'y': 82, 'open': True}],
+            'actors': [
+                {'sprite': 'hero_knight', 'x': 150, 'hidden': False},
+                {'sprite': 'hero_archer', 'x': 210, 'hidden': False},
+                {'sprite': 'hero_mage', 'x': 270, 'hidden': False, 'flip': True},
+                {'sprite': 'hero_healer', 'x': 330, 'hidden': False, 'flip': True},
+            ],
+            'beats': [
+                {'at': 900, 'do': 'hop', 'who': 'hero*'},
+                {'at': 1300, 'do': 'rift', 'prop': 'rift', 'close': True},
+                {'at': 2400, 'do': 'flash', 'color': 13220095},
+            ],
+            'lines': [{'text': 'The rift closes. Even the longest war has to end sometime.'}],
+        },
+    ],
 }
 
 CHAPTER = {
@@ -873,7 +976,7 @@ CHAPTER = {
     'causeEffect': [{'cause': c, 'effect': e} for c, e in CAUSE],
     'cutscenes': CUTSCENES,
     'world': {
-        'name': 'Europe in the Mongol Era', 'start': 'london', 'shardsNeeded': 22, 'zoom': 1.5, 'music': 'world',
+        'name': 'Europe in the Mongol Era', 'start': 'london', 'shardsNeeded': 22, 'zoom': 1.5, 'music': 'europe',
         'gateAt': 'the Parliament hall in London', 'module': 'chapters/ch6/mod.js',
         'intro': 'Find 22 time shards to open the rift. Start with the guild warden beside you on the quay. Press J for your journal.',
         'quests': QUESTS, 'areas': AREAS},
@@ -1043,7 +1146,9 @@ def main():
         idx = json.load(f)
     entry = {'id': CHAPTER['id'], 'title': CHAPTER['title'], 'subtitle': 'Guilds, Parliament, crusade, Tatars, plague', 'file': OUT,
              'number': 6, 'years': '1200 - 1450', 'color': '#8ab4ff'}
-    idx['chapters'] = [entry] + [c for c in idx['chapters'] if c['id'] != CHAPTER['id']]
+    old = next((c for c in idx['chapters'] if c['id'] == CHAPTER['id']), None)
+    if old: old.update(entry)    # keep its place in the list
+    else: idx['chapters'].append(entry)
     with open('data/chapters/index.json', 'w', encoding='utf-8', newline='\n') as f:
         json.dump(idx, f, ensure_ascii=False, indent=2)
         f.write('\n')

@@ -941,46 +941,114 @@ HEROES = [A('hero_knight', 150, hidden=True), A('hero_archer', 210, hidden=True)
 
 CUTSCENES = {
     'intro': [
-        {'bg': 'sea', 'time': 'night', 'weather': 'stars', 'title': 'About 1100', 'sub': 'A needle and a magnet',
-         'cam': {'from': [180, 100, 1.3], 'to': [300, 100, 1.2], 'dur': 9000},
-         'props': [PR('ship', 240, id='junk')],
-         'lines': [
-             {'text': 'Chinese sailors steer by a magnetized needle. The compass lets a ship keep its course in the dark, in storms, in fog.'},
-             {'text': 'Arab merchants learn it on the Indian Ocean. By 1187 Europeans have it too.'}]},
-        {'bg': 'plain', 'time': 'dusk', 'weather': 'sand', 'title': 'The 1300s', 'sub': 'The end of the Mongol roads', 'cut': 'wipe',
-         'cam': {'from': [240, 100, 1.0], 'to': [240, 96, 1.2], 'dur': 8000},
-         'actors': [A('c9_rider', 360, id='r', flip=True)],
-         'lines': [
-             {'text': 'The great Mongol empires fall apart. The overland roads across Asia are no longer safe.',
-              'do': [B(0, 'exit', who='r', side='left', dur=3000)]},
-             {'text': 'The Arab world slowly declines. China builds great fleets. Western Europe, hit by plague, looks for a way out to the world.'}]},
-        {'bg': 'city', 'title': 'Genoa', 'sub': 'About 1400', 'cut': 'fade',
-         'cam': {'from': [240, 110, 1.3], 'to': [240, 100, 1.1], 'dur': 8000},
-         'actors': [A('c9_mapmaker', 240, id='mm')],
-         'lines': [
-             {'text': 'In the port of Genoa, a mapmaker is trying to draw the world as it really is.'},
-             {'text': 'Then time tears open around his workshop. The heroes arrive, and he has a job for them.',
-              'do': [B(0, 'emote', who='mm', mark='!'), B(600, 'flash', color=0xc9b8ff)]}]},
+        {
+            'anim': 'ch9/compass',
+            'bg': 'seanight',
+            'weather': 'stars',
+            'title': 'About 1100',
+            'sub': 'A needle and a magnet',
+            'props': [{'kind': 'junk', 'x': 240, 'id': 'junk'}],
+            'lines': [
+                {
+                    'text': 'Chinese sailors steer by a magnetized needle. The compass lets a ship keep its course in the dark, in storms, in fog.',
+                },
+                {'text': 'Arab merchants learn it on the Indian Ocean. By 1187 Europeans have it too.'},
+            ],
+        },
+        {
+            'anim': 'ch9/steppe',
+            'bg': 'steppe',
+            'time': 'dusk',
+            'weather': 'sand',
+            'title': 'The 1300s',
+            'sub': 'The end of the Mongol roads',
+            'cut': 'wipe',
+            'actors': [{'sprite': 'c9_rider', 'x': 360, 'id': 'r', 'flip': True}],
+            'lines': [
+                {
+                    'text': 'The great Mongol empires fall apart. The overland roads across Asia are no longer safe.',
+                    'do': [{'at': 0, 'do': 'exit', 'who': 'r', 'side': 'left', 'dur': 3000}],
+                },
+                {
+                    'text': 'The Arab world slowly declines. China builds great fleets. Western Europe, hit by plague, looks for a way out to the world.',
+                },
+            ],
+        },
+        {
+            'anim': 'ch9/genoa',
+            'bg': 'harbor',
+            'title': 'Genoa',
+            'sub': 'About 1400',
+            'cut': 'fade',
+            'actors': [{'sprite': 'c9_mapmaker', 'x': 240, 'id': 'mm'}],
+            'lines': [
+                {'text': 'In the port of Genoa, a mapmaker is trying to draw the world as it really is.'},
+                {
+                    'text': 'Then time tears open around his workshop. The heroes arrive, and he has a job for them.',
+                    'do': [
+                        {'at': 0, 'do': 'emote', 'who': 'mm', 'mark': '!'},
+                        {'at': 600, 'do': 'flash', 'color': 13220095},
+                    ],
+                },
+            ],
+        },
     ],
     'outro': [
-        {'bg': 'walls', 'time': 'smoke', 'weather': 'ash', 'title': '1453', 'sub': 'Constantinople',
-         'cam': {'from': [240, 110, 1.3], 'to': [240, 104, 1.0], 'dur': 8000},
-         'props': [PR('cannon', 140), PR('dome', 330)],
-         'lines': [
-             {'text': 'The Ottoman Turks take Constantinople. They control the Black Sea and press into the Balkans.',
-              'do': [B(0, 'boom'), B(200, 'shake', amt=0.01, dur=900)]}]},
-        {'bg': 'sea', 'title': '1498', 'sub': 'Around Africa', 'cut': 'wipe',
-         'cam': {'from': [320, 108, 1.2], 'to': [240, 104, 1.0], 'dur': 7000},
-         'props': [PR('ship', 200, id='car')],
-         'lines': [
-             {'text': 'Vasco da Gama of Portugal sails around Africa and becomes the first European to reach India by sea.'},
-             {'text': 'China has gone home. The Arabs have slipped. The balance of world power is shifting toward the West.'}]},
-        {'bg': 'city', 'time': 'night', 'weather': 'stars',
-         'cam': {'from': [240, 100, 1.1], 'to': [240, 90, 1.25], 'dur': 4000},
-         'props': [PR('rift', 240, id='rift', y=82, open=True)],
-         'actors': [dict(h, hidden=False) for h in HEROES],
-         'beats': [B(900, 'hop', who='hero*'), B(1300, 'rift', prop='rift', close=True), B(2400, 'flash', color=0xc9b8ff)],
-         'lines': [{'text': 'The rift closes. The mapmaker\'s chart is finished. The world will never look the same.'}]}],
+        {
+            'anim': 'ch9/walls',
+            'bg': 'walls',
+            'time': 'smoke',
+            'weather': 'ash',
+            'title': '1453',
+            'sub': 'Constantinople',
+            'props': [{'kind': 'cannon', 'x': 140}, {'kind': 'dome', 'x': 330}],
+            'lines': [
+                {
+                    'text': 'The Ottoman Turks take Constantinople. They control the Black Sea and press into the Balkans.',
+                    'do': [{'at': 0, 'do': 'boom'}, {'at': 200, 'do': 'shake', 'amt': 0.01, 'dur': 900}],
+                },
+            ],
+        },
+        {
+            'anim': 'ch9/gama',
+            'bg': 'ocean',
+            'title': '1498',
+            'sub': 'Around Africa',
+            'cut': 'wipe',
+            'props': [{'kind': 'ship', 'x': 200, 'id': 'car'}],
+            'lines': [
+                {
+                    'text': 'Vasco da Gama of Portugal sails around Africa and becomes the first European to reach India by sea.',
+                },
+                {
+                    'text': 'China has gone home. The Arabs have slipped. The balance of world power is shifting toward the West.',
+                },
+            ],
+        },
+        {
+            'anim': 'ch9/home',
+            'bg': 'harbor',
+            'time': 'night',
+            'weather': 'stars',
+            'props': [{'kind': 'rift', 'x': 240, 'id': 'rift', 'y': 82, 'open': True}],
+            'actors': [
+                {'sprite': 'hero_knight', 'x': 150, 'hidden': False},
+                {'sprite': 'hero_archer', 'x': 210, 'hidden': False},
+                {'sprite': 'hero_mage', 'x': 270, 'hidden': False, 'flip': True},
+                {'sprite': 'hero_healer', 'x': 330, 'hidden': False, 'flip': True},
+            ],
+            'beats': [
+                {'at': 900, 'do': 'hop', 'who': 'hero*'},
+                {'at': 1300, 'do': 'rift', 'prop': 'rift', 'close': True},
+                {'at': 2400, 'do': 'flash', 'color': 13220095},
+            ],
+            'lines': [
+                {
+                    'text': "The rift closes. The mapmaker's chart is finished. The world will never look the same.",
+                },
+            ],
+        },
+    ],
 }
 
 CHAPTER = {
@@ -995,7 +1063,7 @@ CHAPTER = {
     'causeEffect': [{'cause': c, 'effect': e} for c, e in CAUSE],
     'cutscenes': CUTSCENES,
     'world': {
-        'name': 'The World in 1450', 'start': 'genoa', 'shardsNeeded': 22, 'zoom': 1.5, 'music': 'bazaar',
+        'name': 'The World in 1450', 'start': 'genoa', 'shardsNeeded': 22, 'zoom': 1.5, 'music': 'europe',
         'gateAt': 'the end of the long pier in Genoa', 'module': 'chapters/ch9/mod.js',
         'intro': 'Find 22 time shards to open the rift. Start with the mapmaker in his workshop, just north of you. Press J for your journal.',
         'quests': QUESTS, 'areas': AREAS},
@@ -1180,7 +1248,9 @@ def main():
         idx = json.load(f)
     entry = {'id': CHAPTER['id'], 'title': CHAPTER['title'], 'subtitle': 'Ming fleets, plague, Renaissance, Polynesia',
              'file': OUT, 'number': 9, 'years': '1300 - 1453'}
-    idx['chapters'] = [entry] + [c for c in idx['chapters'] if c['id'] != CHAPTER['id']]
+    old = next((c for c in idx['chapters'] if c['id'] == CHAPTER['id']), None)
+    if old: old.update(entry)    # keep its place in the list
+    else: idx['chapters'].append(entry)
     with open('data/chapters/index.json', 'w', encoding='utf-8', newline='\n') as f:
         json.dump(idx, f, ensure_ascii=False, indent=2)
         f.write('\n')

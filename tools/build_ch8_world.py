@@ -295,7 +295,7 @@ TENOCH_PEOPLE = {
     'cacao': NPC('Cacao Trader', 'c8_trader', [
         T(['Cacao beans! Sometimes we use them as money, and gold dust too. But most trade here is barter. A pot for a basket, a basket for beans.']),
     ]),
-    'feathers': NPC('Feather Seller', 'c8_feather', [
+    'feathers': NPC('Feather Seller', 'c8_featherman', [
         T(['Plumes of tropical birds, brought from far away by the pochteca. A cloak of these is worth more than a house.']),
     ]),
     'cloth': NPC('Cloth Seller', 'c8_clothseller', [
@@ -384,7 +384,7 @@ GARDEN_PEOPLE = {
         T(['Willow saplings. Plant them at intervals. They give shade and their roots hold the garden in place.'], ['garden_met', '!plot4', '!hold_willow'], True, {'mod': 'carry:willow'}),
         T(['In fifty years these willows will be huge. The garden will be older than you.']),
     ]),
-    'official': NPC('Calpulli Land Officer', 'c8_elder2', [
+    'official': NPC('Calpulli Land Officer', 'c8_mexica2', [
         T(['Each community\'s calpulli divides up the land. Some fields feed the families. Some support the temples and the state.',
            'Nobles have private estates too, worked by servants or slaves. Not these. These are ours.']),
     ]),
@@ -488,7 +488,7 @@ def tula():
 
 
 TULA_PEOPLE = {
-    'priest': NPC('Toltec Priest', 'c8_tolpriest', [
+    'priest': NPC('Toltec Priest', 'c8_oldtolpriest', [
         T(['Welcome to Tula, capital of the Toltecs. Our people came from the north as nomads and built this city about 968.',
            'Our temple roof stands on colossal stone warriors. But your rift knocked all four of them off the platform!',
            'Push them back into their sockets on the platform. Walk into a column to push it. If you get stuck, ask me to reset them.'],
@@ -568,7 +568,7 @@ CUZCO_PEOPLE = {
         T(['This is the Temple of the Sun, center of our state religion. The sun is the highest god, and the Inca is its representative.',
            'We do not forbid the gods of the peoples we conquer. Their gods may stay. Their rulers bow to the sun.']),
     ]),
-    'attendant': NPC('Mummy Attendant', 'c8_attendant', [
+    'attendant': NPC('Mummy Attendant', 'c8_oldattendant', [
         T(['Here sit the mummies of the past Incas. We feed them, bring them gifts and carry them in the festivals. Oracles ask their advice.',
            'When an Inca dies, his title goes to the next Inca. But his palaces and lands stay with his family, to serve his mummy forever.',
            'So every new Inca needs new lands of his own. And how does he get them? Conquest.'], ['!mummy_met'], True,
@@ -955,50 +955,149 @@ HEROES = [A('hero_knight', 150, hidden=True), A('hero_archer', 210, hidden=True)
 
 CUTSCENES = {
     'intro': [
-        {'bg': 'plain', 'time': 'dawn', 'title': 'About 1325', 'sub': 'Lake Texcoco',
-         'cam': {'from': [160, 100, 1.3], 'to': [320, 100, 1.2], 'dur': 10000},
-         'actors': [A('c8_mexica', 60, id='walk', row=6, gap=28, back=True, **{'from': 'left'}),
-                    A('c8_cactus_eagle', 380, id='sign', scale=2)],
-         'lines': [
-             {'text': 'About ten thousand wanderers reach a great lake in central Mexico. Their neighbors distrust them. Their legend gives them hope.'},
-             {'text': 'An eagle on a cactus, with a serpent in its beak. Here, on a marshy island, they will build a city.',
-              'do': [B(0, 'move', who='walk*', x=200, dur=2600), B(800, 'emote', who='walk0', mark='!')]}]},
-        {'bg': 'plain', 'time': 'dusk', 'title': 'About 1510', 'sub': 'Tenochtitlan', 'cut': 'wipe',
-         'cam': {'from': [240, 104, 1.0], 'to': [240, 96, 1.2], 'dur': 9000},
-         'actors': [A('c8_templo', 240, id='temple', scale=1.6, back=True),
-                    A('c8_speaker', 170, id='speaker'), A('c8_jaguar', 300, id='j', flip=True), A('c8_eagleknight', 340, id='e', flip=True)],
-         'lines': [
-             {'text': 'Two centuries later the swamp is a city of 150,000, as large as Paris. Canals, causeways, palaces, and the Great Temple above it all.'},
-             {'text': 'Tribute pours in from the whole of central Mexico. Moctezuma II rules as a living god.'},
-             {'text': 'Then the great stone calendar begins to shake. The priests whisper that the world has ended four times before.',
-              'do': [B(0, 'shake', amt=0.01, dur=1400), B(400, 'flash', color=0xc9b8ff), B(500, 'emote', who='speaker', mark='?')]}]},
-        {'bg': 'rift', 'cut': 'fade',
-         'cam': {'from': [240, 100, 1.1], 'to': [240, 92, 1.2], 'dur': 5000},
-         'props': [PR('rift', 240, id='rift', y=82, open=True)],
-         'actors': [dict(h, hidden=False) for h in HEROES],
-         'beats': [B(600, 'hop', who='hero*')],
-         'lines': [{'text': 'The heroes tumble out of the rift onto a quay in Tenochtitlan. A tribute steward is already frowning at them.'}]},
+        {
+            'anim': 'ch8/lake',
+            'bg': 'lake',
+            'time': 'dawn',
+            'title': 'About 1325',
+            'sub': 'Lake Texcoco',
+            'cam': {'from': [160, 100, 1.3], 'to': [320, 100, 1.2], 'dur': 10000},
+            'actors': [
+                {
+                    'sprite': 'c8_mexica',
+                    'x': 60,
+                    'id': 'walk',
+                    'row': 6,
+                    'gap': 28,
+                    'back': True,
+                    'from': 'left',
+                },
+                {'sprite': 'c8_cactus_eagle', 'x': 380, 'id': 'sign', 'scale': 2},
+            ],
+            'lines': [
+                {
+                    'text': 'About ten thousand wanderers reach a great lake in central Mexico. Their neighbors distrust them. Their legend gives them hope.',
+                },
+                {
+                    'text': 'An eagle on a cactus, with a serpent in its beak. Here, on a marshy island, they will build a city.',
+                    'do': [
+                        {'at': 0, 'do': 'move', 'who': 'walk*', 'x': 200, 'dur': 2600},
+                        {'at': 800, 'do': 'emote', 'who': 'walk0', 'mark': '!'},
+                    ],
+                },
+            ],
+        },
+        {
+            'anim': 'ch8/city',
+            'bg': 'aztec',
+            'time': 'dusk',
+            'title': 'About 1510',
+            'sub': 'Tenochtitlan',
+            'cut': 'wipe',
+            'cam': {'from': [240, 104, 1.0], 'to': [240, 96, 1.2], 'dur': 9000},
+            'actors': [
+                {'sprite': 'c8_templo', 'x': 240, 'id': 'temple', 'scale': 1.6, 'back': True},
+                {'sprite': 'c8_speaker', 'x': 170, 'id': 'speaker'},
+                {'sprite': 'c8_jaguar', 'x': 300, 'id': 'j', 'flip': True},
+                {'sprite': 'c8_eagleknight', 'x': 340, 'id': 'e', 'flip': True},
+            ],
+            'lines': [
+                {
+                    'text': 'Two centuries later the swamp is a city of 150,000, as large as Paris. Canals, causeways, palaces, and the Great Temple above it all.',
+                },
+                {
+                    'text': 'Tribute pours in from the whole of central Mexico. Moctezuma II rules as a living god.',
+                },
+                {
+                    'text': 'Then the great stone calendar begins to shake. The priests whisper that the world has ended four times before.',
+                    'do': [
+                        {'at': 0, 'do': 'shake', 'amt': 0.01, 'dur': 1400},
+                        {'at': 400, 'do': 'flash', 'color': 13220095},
+                        {'at': 500, 'do': 'emote', 'who': 'speaker', 'mark': '?'},
+                    ],
+                },
+            ],
+        },
+        {
+            'anim': 'ch8/quay',
+            'bg': 'rift',
+            'cut': 'fade',
+            'cam': {'from': [240, 100, 1.1], 'to': [240, 92, 1.2], 'dur': 5000},
+            'props': [{'kind': 'rift', 'x': 240, 'id': 'rift', 'y': 82, 'open': True}],
+            'actors': [
+                {'sprite': 'hero_knight', 'x': 150, 'hidden': False},
+                {'sprite': 'hero_archer', 'x': 210, 'hidden': False},
+                {'sprite': 'hero_mage', 'x': 270, 'hidden': False, 'flip': True},
+                {'sprite': 'hero_healer', 'x': 330, 'hidden': False, 'flip': True},
+            ],
+            'beats': [{'at': 600, 'do': 'hop', 'who': 'hero*'}],
+            'lines': [
+                {
+                    'text': 'The heroes tumble out of the rift onto a quay in Tenochtitlan. A tribute steward is already frowning at them.',
+                },
+            ],
+        },
     ],
     'outro': [
-        {'bg': 'plain', 'time': 'dusk', 'title': 'The stone is still', 'sub': 'Tenochtitlan',
-         'cam': {'from': [240, 110, 1.3], 'to': [240, 104, 1.0], 'dur': 9000},
-         'actors': [A('c8_templo', 240, id='temple', scale=1.6, back=True), A('c8_priest2', 200, id='p'), A('c8_speaker', 280, id='s', flip=True)],
-         'lines': [
-             {'text': 'The calendar stone settles back onto its base. The fifth world goes on, for now.'},
-             {'text': 'Far to the south, the Inca runners keep running. Two great empires, and neither knows the other exists.',
-              'do': [B(0, 'grade', time='night', dur=3000)]}]},
-        {'bg': 'storm', 'title': '1492', 'sub': 'The end of isolation', 'cut': 'wipe',
-         'cam': {'from': [320, 108, 1.2], 'to': [240, 104, 1.0], 'dur': 6000},
-         'lines': [
-             {'text': 'For thousands of years the Americas developed on their own. In 1492 that isolation ends, with disastrous results.',
-              'do': [B(0, 'shake', amt=0.006, dur=900)]},
-             {'text': 'In 1520 the first Europeans walk the causeways into Tenochtitlan. They cannot believe what they see.'}]},
-        {'bg': 'rift', 'time': 'night', 'weather': 'stars',
-         'cam': {'from': [240, 100, 1.1], 'to': [240, 90, 1.25], 'dur': 4000},
-         'props': [PR('rift', 240, id='rift', y=82, open=True)],
-         'actors': [dict(h, hidden=False) for h in HEROES],
-         'beats': [B(900, 'hop', who='hero*'), B(1300, 'rift', prop='rift', close=True), B(2400, 'flash', color=0xc9b8ff)],
-         'lines': [{'text': 'The rift closes behind the heroes. Somewhere, a quipu keeper ties one more knot.'}]}],
+        {
+            'anim': 'ch8/still',
+            'bg': 'aztec',
+            'time': 'dusk',
+            'title': 'The stone is still',
+            'sub': 'Tenochtitlan',
+            'cam': {'from': [240, 110, 1.3], 'to': [240, 104, 1.0], 'dur': 9000},
+            'actors': [
+                {'sprite': 'c8_templo', 'x': 240, 'id': 'temple', 'scale': 1.6, 'back': True},
+                {'sprite': 'c8_priest2', 'x': 200, 'id': 'p'},
+                {'sprite': 'c8_speaker', 'x': 280, 'id': 's', 'flip': True},
+            ],
+            'lines': [
+                {'text': 'The calendar stone settles back onto its base. The fifth world goes on, for now.'},
+                {
+                    'text': 'Far to the south, the Inca runners keep running. Two great empires, and neither knows the other exists.',
+                    'do': [{'at': 0, 'do': 'grade', 'time': 'night', 'dur': 3000}],
+                },
+            ],
+        },
+        {
+            'anim': 'ch8/isolation',
+            'bg': 'ocean',
+            'time': 'dusk',
+            'title': '1492',
+            'sub': 'The end of isolation',
+            'cut': 'wipe',
+            'cam': {'from': [320, 108, 1.2], 'to': [240, 104, 1.0], 'dur': 6000},
+            'lines': [
+                {
+                    'text': 'For thousands of years the Americas developed on their own. In 1492 that isolation ends, with disastrous results.',
+                    'do': [{'at': 0, 'do': 'shake', 'amt': 0.006, 'dur': 900}],
+                },
+                {
+                    'text': 'In 1520 the first Europeans walk the causeways into Tenochtitlan. They cannot believe what they see.',
+                },
+            ],
+        },
+        {
+            'anim': 'ch8/closed8',
+            'bg': 'rift',
+            'time': 'night',
+            'weather': 'stars',
+            'cam': {'from': [240, 100, 1.1], 'to': [240, 90, 1.25], 'dur': 4000},
+            'props': [{'kind': 'rift', 'x': 240, 'id': 'rift', 'y': 82, 'open': True}],
+            'actors': [
+                {'sprite': 'hero_knight', 'x': 150, 'hidden': False},
+                {'sprite': 'hero_archer', 'x': 210, 'hidden': False},
+                {'sprite': 'hero_mage', 'x': 270, 'hidden': False, 'flip': True},
+                {'sprite': 'hero_healer', 'x': 330, 'hidden': False, 'flip': True},
+            ],
+            'beats': [
+                {'at': 900, 'do': 'hop', 'who': 'hero*'},
+                {'at': 1300, 'do': 'rift', 'prop': 'rift', 'close': True},
+                {'at': 2400, 'do': 'flash', 'color': 13220095},
+            ],
+            'lines': [{'text': 'The rift closes behind the heroes. Somewhere, a quipu keeper ties one more knot.'}],
+        },
+    ],
 }
 
 CHAPTER = {
@@ -1013,7 +1112,7 @@ CHAPTER = {
     'causeEffect': [{'cause': c, 'effect': e} for c, e in CAUSE],
     'cutscenes': CUTSCENES,
     'world': {
-        'name': 'The Americas', 'start': 'tenoch', 'shardsNeeded': 18, 'zoom': 1.5, 'music': 'caravan',
+        'name': 'The Americas', 'start': 'tenoch', 'shardsNeeded': 18, 'zoom': 1.5, 'music': 'americas',
         'gateAt': 'the steps of the Great Temple', 'module': 'chapters/ch8/mod.js',
         'intro': 'Find 18 time shards to open the rift. Start with the tribute steward beside you on the quay. Press J for your journal.',
         'quests': QUESTS, 'areas': AREAS},
@@ -1188,7 +1287,9 @@ def main():
         json.dump(CHAPTER, f, ensure_ascii=False, indent=1)
     with open('data/chapters/index.json', encoding='utf-8') as f:
         idx = json.load(f)
-    idx['chapters'] = [INDEX] + [c for c in idx['chapters'] if c['id'] != CHAPTER['id']]
+    old = next((c for c in idx['chapters'] if c['id'] == CHAPTER['id']), None)
+    if old: old.update(INDEX)    # keep its place in the list
+    else: idx['chapters'].append(INDEX)
     with open('data/chapters/index.json', 'w', encoding='utf-8', newline='\n') as f:
         json.dump(idx, f, ensure_ascii=False, indent=2)
         f.write('\n')
