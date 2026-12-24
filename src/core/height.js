@@ -92,6 +92,7 @@ export function relief(rise, W, H, at) {
       if (up(cx, cy)) { ups++; lite = Math.max(lite, 0.03 + ups * 0.03); if (base && !south[cx].includes(cy)) base = null; dark = 0; if (d.rough) { /* a ragged rim is drawn outside instead */ } else if (!up((x - 2) >> 4, cy) && !inSide(d, cx - 1, cy)) lite = 0.3; else if (!up((x + 2) >> 4, cy) && !inSide(d, cx + 1, cy)) dark = 0.3; continue; }
       // stairs on a side, seen from the front: treads run up and down, with a wedge of wall below them
       for (const s of d.side || []) {
+        if (has(d, cx, Math.min(cy, s.rows[1]))) continue;   // the plain south wall, not the stairs
         const dir = s.at === 'e' ? -1 : 1, k = sideAt(d, cx, Math.min(cy, s.rows[1]), dir); if (k >= s.w || cy < s.rows[0]) continue;
         const w = s.w * T, u = dir < 0 ? k * T + (x & 15) : k * T + 15 - (x & 15), i = Math.floor(u / 5), sink = Math.round(i * 5 / w * 11), foot = (s.rows[1] + 1) * T + sink, drop = Math.round((1 - i * 5 / w) * (px - 8));
         if (y < s.rows[0] * T + sink) { if (y >= s.rows[0] * T) { base = mix(d.look(x, y - s.rows[0] * T, px, n), INK, 0.3); dark = lite = 0; } }
