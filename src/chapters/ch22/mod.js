@@ -23,6 +23,8 @@ import { playLearn } from '../../minigames/learn.js';
 import { LEARN } from '../../minigames/learn/ch22.js';
 import { playGame, GAMES } from './games.js';
 import { build } from './world.js';
+import { buildWorld, tickWorld, paintWorlds } from '../../core/worldkit.js';
+import { WORLDS } from './worlds.js';
 
 const ITEM_NAMES = { news: 'a bundle of newspapers', supply: 'a supply crate', shell: 'an artillery shell', cloth: 'homespun cloth' };
 // Each load has one place to go, a counter and a "done" flag.
@@ -50,7 +52,7 @@ const ty = y => y * TILE + 14;
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const flags = S => S.state.flags;
 
-export function boot(scene) { paintArt(scene); }
+export function boot(scene) { paintWorlds(scene, WORLDS); paintArt(scene); }
 
 // ---------------------------------------------------------------- set up
 
@@ -123,14 +125,16 @@ export function enterArea(S, id) {
   (st.screen || []).forEach(o => o.destroy());
   st.screen = [];
   if (!c) { setHud(S, ''); return; }
-  st.screen = build(S, id, c);
+  const world = WORLDS[id];   // the painted place, see worlds.js
+  st.screen = build(S, id, c, !!world);
+  st.scene = world ? buildWorld(S, world) : null;
   const f = flags(S);
 
   // A load does not travel between times and places.
   if (f.carrying && f.carryArea !== id) dropLoad(S);
 
   // Buildings and props. Flat things lie on the ground.
-  for (const [key, x, y, opt] of c.decor || []) {
+  if (!world) for (const [key, x, y, opt] of c.decor || []) {
     const img = S.add.image(tx(x) + ((opt && opt.dx) || 0), y * TILE + 16, key).setOrigin(0.5, 1);
     if (opt && opt.flat) img.zy = -5e7;   // everyone walks over it
     S.layer.add(img);
@@ -186,6 +190,7 @@ function dropLoad(S) {
 export function update(S, time, dt) {
   const st = S.c22;
   if (!st || !st.c) return;
+  if (st.scene) tickWorld(S, st.scene, time);
   depthSort(S);
   if (st.game && S.overlay !== st.game.root) st.game = null;   // closed some other way
   if (st.game) return;

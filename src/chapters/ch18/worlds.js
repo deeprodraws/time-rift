@@ -251,3 +251,4 @@ const HONOLULU = {
 };
 
 export const WORLDS = { batavia: BATAVIA, plassey: PLASSEY, calcutta: CALCUTTA, delhi: DELHI, natal: NATAL, honolulu: HONOLULU };
+export { some, at, one, casts, roads, tile, surf, shore, river, DECK, pier, far, quay };   // shared with chapter 22

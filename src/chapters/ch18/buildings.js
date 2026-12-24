@@ -193,3 +193,4 @@ export const BUILDINGS = {
   // the same big sailing ship as the Dutch one, under a British flag
   x_indiaman: [DUTCH[0], DUTCH[1], p => { DUTCH[2](p); for (const [x, y, w] of [[45, 1, 16], [85, 1, 14], [123, 21, 20]]) { p.R('#24386e', x, y, w, 9); p.R('#3a5290', x + 2, y + 1, w - 4, 7); p.R('#f4f0e4', x, y + 3, w, 3); p.R('#f4f0e4', x + (w >> 1) - 2, y, 4, 9); p.R('#d83a34', x, y + 4, w, 1); p.R('#d83a34', x + (w >> 1) - 1, y, 2, 9); } }],
 };
+export { stairs, louvre, rail, pediment, flag, face, union, stripes, tent };   // shared with chapter 22
