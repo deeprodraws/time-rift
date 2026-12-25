@@ -643,7 +643,7 @@ VOCAB = [
     ('Code of Hammurabi', 'Babylonian laws carved on a stone slab, setting crimes and punishments'),
     ('Polytheism', 'Belief in many gods and goddesses'),
     ('Bureaucracy', 'Officials who keep records and staff courts and tax collection'),
-    ('Irrigation', 'Canals and ditches that bring river water to farm fields'),
+    ('Irrigation', 'Farm water system that governments helped regulate'),
     ('Potter\'s wheel', 'A spinning tool for shaping clay pots that store farm products'),
     ('Peasant villages', 'Farming communities that were centers of local governance'),
     ('The week', 'A cycle of days giving rest from work, worship and a market day'),
