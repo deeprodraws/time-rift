@@ -11,6 +11,7 @@ import { GOODS as WEST } from '../ch6/goods.js';
 import { GOODS as EAST } from '../ch4/goods.js';
 import { FOLK as folk, GOODS } from './goods.js';
 import { BUILDINGS, wallV } from './buildings.js';
+import { herd, HERD } from '../../core/herd.js';
 
 const some = (from, ...k) => Object.fromEntries(k.map(n => { if (!from[n]) throw new Error('no picture ' + n); return [n, from[n]]; }));
 const art = { ...GOODS, ...BUILDINGS, ...some(STEPPE, 'm_willow', 'm_rock', 'm_well'), ...some(EAST, 'v_plane', 'v_pineB'), ...some(WEST, 'q_bush', 'q_sheep', 'q_sheep_w'), n_wallA: wallV(6), n_wallB: wallV(7) };
@@ -126,4 +127,6 @@ const CITY = {
   walks: [{ sprite: 'n_woman', path: [[16, 9.3], [22, 9.4]], speed: 14, pause: 3000 }, { sprite: 'n_brickman', path: [[24, 9.5], [32, 9.7]], speed: 15, pause: 2800 }, { sprite: 'n_guard', path: [[15, 12], [21, 12.2]], speed: 13, pause: 3600 }, { sprite: 'n_kidA', path: [[24, 12.4], [30, 11.8]], speed: 32, pause: 900 }],
 };
 
+// animals the chapter's own code moves about, from the shared herd
+Object.assign(VILLAGE.art, herd('ch1_goat'), { ch1_goat_1: HERD.ch1_goat_w });
 export const WORLDS = { shelter: SHELTER, cave: CAVE, village: VILLAGE, city: CITY };

@@ -3,7 +3,7 @@ import { hash, noise, step, leaves } from '../../core/land.js';
 import { build, plain, round, wood, tones, ashlar, brick, rubble } from '../../core/facade.js';
 import { line } from '../ch10/buildings.js';
 import { donkey } from '../../core/animals.js';
-import { fourLegs } from '../ch6/goods.js';
+import { herd } from '../../core/herd.js';
 
 const basket = (a, b) => P => { P('#a87c4c', 0, 14, 8, 6, true); P(a, 1, 12, 6, 3, true); P(b, 3, 11, 2, 2, true); };
 const sickle = P => { P('#8a6040', 2, 12, 1, 9, true); P('#c8c0b4', 0, 10, 4, 2, true); }, fish = P => { P('#8a6040', 3, 2, 1, 22, true); P('#8ab0b8', 1, 6, 4, 6, true); P('#c8dcd8', 1, 6, 1, 5, true); };
@@ -20,7 +20,6 @@ const OLIVE = ['#38451f', '#55642c', '#78873c', '#a0ab54', '#ccce80'], OCHRE = '
 const two = (k, w, h, f) => ({ [k]: [w, h, f(0)], [k + '_w']: [w, h, f(1)] });
 const yucca = (s, bloom) => p => { const { R } = p; p.cast(6, 38, 18, 2); if (bloom) { R('#8a8a50', 14, 10, 2, 22); for (let i = 0; i < 26; i++) { const y = 2 + hash(i, s, 1) * 16; R(['#fffaf0', '#e8dcc0', '#d8c8a0'][i % 3], 15 + (hash(i, s, 2) - 0.5) * 9 * (0.4 + y / 20), y, 2, 2); } } for (let k = 0; k < 15; k++) { const a = -2.95 + k * 0.2, L = 10 + hash(k, s, 3) * 5; for (let i = 0; i < L; i++) R(OLIVE[k < 6 ? 3 : k > 10 ? 1 : 2], 15 + Math.cos(a) * i, 37 + Math.sin(a) * i * 0.95, i < L * 0.6 ? 2 : 1, 1); R('#e8dca0', 15 + Math.cos(a) * L, 37 + Math.sin(a) * L * 0.95, 1, 1); } };
 const rock = (w, h, c, s, moss) => [w, h, p => build(p, b => { p.cast(4, h - 2, w - 8, 3); b.fill(1, 1, w - 2, h - 2, 6, (X, Y, i, j) => { const u = i / w, v = j / h, k = (v < 0.34 + noise(X, 3, 6, s) * 0.2 ? 0.86 : u < 0.55 ? 0.52 : 0.26) + (noise(X, Y, 4, s) - 0.5) * 0.3; if (moss && v < 0.24 && noise(X, Y, 5, s + 2) > 0.45) return tones(moss)[2]; return hash(X >> 1, Y, s) > 0.95 ? tones(c)[0] : step(tones(c), k, X, Y); }, (i, j) => { const a = (i - w / 2 + 1) / (w / 2 - 1), v = j / (h - 2); return Math.abs(a) < Math.min(1, 0.5 + v * 0.8) - (hash(i >> 2, 1, s) - 0.5) * 0.12 && j > hash(i >> 2, 2, s) * 4 * Math.abs(a); }); })];
-const dog = f => p => { fourLegs(p, { c: '#b08a5c', len: 12, y: 9, leg: 4, fat: 3, h: 18, f, x: 1 }); const { R, E } = p; E('#c09a6a', 5, 6 + f, 3, 2.6); R('#c09a6a', 1, 6 + f, 3, 2); R('#2a1c18', 0, 6 + f, 1, 1); R('#2a1c18', 4, 5 + f, 1, 1); R('#7a5a3a', 6, 2 + f, 2, 3); R('#b08a5c', 21, 4 + f, 1, 4); R('#e0c090', 22, 3 + f, 1, 2); };
 const paint = (R, pts, c, x, y, s = 1) => pts.forEach(([a, b, w, h]) => R(c, x + a * s, y + b * s, Math.max(1, w * s), Math.max(1, h * s)));
 // cave paintings: a bull, a horse and a deer in red, yellow and black earth colours
 const beast = (w, h, kind, body, ink) => [w, h, p => {
@@ -59,5 +58,5 @@ export const GOODS = {
   n_cage: [34, 44, p => build(p, b => { p.cast(4, 42, 26, 2); b.box(2, 38, 30, 5, 5, wood('#8a6040', 5, false)); b.box(2, 4, 30, 4, 7, wood('#a87848', 5, false)); b.box(4, 8, 26, 30, -8, plain('#4a3634', 0.4)); for (let i = 0; i < 6; i++) b.box(3 + i * 5, 7, 2, 32, 6, round('#a87848')); b.box(2, 22, 30, 2, 7, plain('#c89860', 0.6)); b.box(28, 20, 4, 5, 9, plain('#d88a3c', 0.7)); })],
   n_reed: [60, 34, p => build(p, b => { p.R('#2a4a5a', 6, 30, 48, 3, 0.4); b.fill(2, 10, 56, 22, 5, (X, Y, i, j) => i % 9 === 4 ? tones('#7a5a30')[1] : step(tones('#c8a050'), 0.8 - j / 22 * 0.5 + (hash(i, j >> 1, 3) - 0.5) * 0.3, X, Y), (i, j) => { const u = Math.abs(i - 27.5) / 28, t = 12 - 12 * u ** 3.2; return j > t && j < t + 9 - u * 4; }); for (const [x, c] of [[20, '#b8643c'], [28, '#c88854'], [36, '#8a4c38']]) { b.ball(x, 18, 5, 5, 3, c); b.box(x - 2, 12, 4, 2, 4, plain(c, 0.8)); } })],
   n_reeds: [30, 34, p => { for (let i = 0; i < 17; i++) { const x = 3 + hash(i, 1, 4) * 24, h = 14 + hash(i, 2, 4) * 16, a = (hash(i, 3, 4) - 0.5) * 5; for (let k = 0; k < h; k++) p.R(['#4a6a34', '#6a8c42', '#94b058'][i % 3], x + a * (k / h) ** 2, 33 - k, 1, 1); if (i % 3 === 0) p.R('#8a5a38', x + a, 31 - h, 2, 5); } }],
-  ...two('n_dog', 26, 18, dog), ...two('n_donkey', 58, 47, f => p => build(p, b => { p.cast(10, 44, 34, 2); donkey(f, { bare: 1 })(b, 45); })), n_bull: beast(76, 44, 'bull', '#8a4028', '#2c1c20'), n_horse: beast(52, 34, 'horse', '#c8883c', '#2c1c20'), n_deer: beast(44, 40, 'deer', '#a8482c', '#4a2420'), n_bullR: beast(60, 36, 'bull', '#b8703a', '#4a2420'),
+  ...herd('n_dog'), ...two('n_donkey', 58, 47, f => p => build(p, b => { p.cast(10, 44, 34, 2); donkey(f, { bare: 1 })(b, 45); })), n_bull: beast(76, 44, 'bull', '#8a4028', '#2c1c20'), n_horse: beast(52, 34, 'horse', '#c8883c', '#2c1c20'), n_deer: beast(44, 40, 'deer', '#a8482c', '#4a2420'), n_bullR: beast(60, 36, 'bull', '#b8703a', '#4a2420'),
 };

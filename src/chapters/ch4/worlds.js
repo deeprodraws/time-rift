@@ -12,6 +12,7 @@ import { GOODS as STEPPE, FOLK as RIDERS } from '../ch3/goods.js';
 import { GOODS as PORT } from '../ch10/goods.js';
 import { FOLK as MINE, GOODS } from './goods.js';
 import { BUILDINGS, cityRun, citySide, fenceJ, fenceJV } from './buildings.js';
+import { herd } from '../../core/herd.js';
 
 const some = (from, ...k) => Object.fromEntries(k.map(n => { if (!from[n]) throw new Error('no picture ' + n); return [n, from[n]]; }));
 const art = {
@@ -89,7 +90,7 @@ const FIELDS = {
   drop: ['c4_granary', 'c4_farmhouse', 'c4_school'],
   set: [
     ['v_granary', 424, 272], ['v_farmA', 72, 272], ['v_school', 232, 272], ['v_sB', 504, 144, { zy: 10 }], ['v_sB', 504, 592, { zy: 180 }], ['v_corner', 500, 144], ['v_corner', 500, 200, { zy: 180 }], at('v_stook', 7, 15, 7, 15), at('v_stook', 8, 16, 8, 16), at('v_stook', 20, 18, 20, 18), ['m_jars', 176, 240],
-    ...Array.from({ length: 6 }, (_, i) => ['m_fence', 392 + i * 16, 64]), ...[24, 25, 28, 29].map(c => ['m_fence', c * 16 + 8, 144]), ...[4, 5, 6, 7].flatMap(r => [['m_fenceV', 392, r * 16 + 16], ['m_fenceV', 472, r * 16 + 16]]), ['v_buffalo', 224, 224],
+    ...Array.from({ length: 6 }, (_, i) => ['m_fence', 392 + i * 16, 64]), ...[24, 25, 28, 29].map(c => ['m_fence', c * 16 + 8, 144]), ...[4, 5, 6, 7].flatMap(r => [['m_fenceV', 392, r * 16 + 16], ['m_fenceV', 472, r * 16 + 16]]), ['v_buffalo', 100, 222],
   ],
   busy: [['v_farmhand', 150, 214, 0], ['v_farmwife', 300, 98, 1], ['v_farmhand', 80, 92, 0]], walls: [],
   walks: [{ sprite: 'v_farmwife', path: [[4, 9.4], [15, 9.6]], speed: 15, pause: 3000 }, { sprite: 'v_kid2', path: [[12, 17.6], [17, 17.8], [15, 18.2]], speed: 33, pause: 900 }], hens: [[58, 284], [98, 288], [104, 280]], smoke: [[80, 222, 0xf0ece4]],
@@ -199,4 +200,6 @@ const RIVER = {
   hens: [[600, 112], [728, 112]], smoke: [[716, 40, 0xe8ece8], [588, 384, 0xe8ece8]],
 };
 
+// animals the chapter's own code moves about, from the shared herd
+COUNTRY.art = { ...COUNTRY.art, ...herd('c4_pony') };
 export const WORLDS = { dadu: DADU, fields: FIELDS, country: COUNTRY, fort: FORT, river: RIVER };

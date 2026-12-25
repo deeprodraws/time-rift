@@ -266,8 +266,9 @@ function ride(S, time, dt) {
   if (moved && Math.abs(st.lastX - S.px) > 0.2) st.horse.setFlipX(S.px < st.lastX);
   st.lastX = S.px; st.lastY = S.py;
   st.horse.setTexture(moved && Math.floor(time / 110) % 2 ? 'c14_horse_w' : 'c14_horse');
-  st.horse.setPosition(S.snap(S.px), S.snap(S.py) - 0.5);
-  st.horse.zy = S.py - 0.5;
+  st.horse.setPosition(S.snap(S.px), S.snap(S.py));
+  st.horse.zy = S.py - 0.5;   // you sit up in the saddle, legs down its near side
+  for (const me of [S.player, S.through]) me.setOrigin(0.5, 1 + 17 / S.player.height);
   if (moved) {
     st.dust -= dt;
     if (st.dust <= 0) {

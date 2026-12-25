@@ -152,9 +152,9 @@ export default class Ch1WorldScene extends WorldScene {
   }
 
   create() {
+    paintWorlds(this, WORLDS);   // first, so its better drawn goats stand in for the old ones
     makeCreatures(this);
     makeExtras(this);
-    paintWorlds(this, WORLDS);
     this.mini = null;
     this.dark = null;
     this.raiders = [];

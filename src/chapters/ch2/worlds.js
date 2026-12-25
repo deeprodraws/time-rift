@@ -238,7 +238,7 @@ const MALI = {
     at('c7_well', 27, 14, 28, 14), at('g2_mudbricks', 29, 8, 30, 8), at('c7_saltslabs', 11, 12, 11, 12), ['c7_shrub', 200, 268, 12, 16, 12, 16],
     at('m_camel', 12, 18, 14, 19), at('m_camel', 15, 20, 17, 20, { flip: 1 }), at('m_saddles', 11, 20, 13, 20), at('s_tent', 34, 21, 38, 22), at('m_camel', 24, 22, 26, 23), at('m_bales', 21, 19, 23, 19), at('v_drum', 32, 19, 32, 19), ['c7_shrub', 600, 398, 37, 24, 37, 24], ['c7_shrub', 130, 404], ['m_rock', 420, 392, 26, 24, 26, 24], ['v_mortar', 604, 282, 37, 17, 37, 17],
   ],
-  busy: [['g2_mbellows', 104, 306, 1], ['g2_mwoman', 470, 246, 1], ['g2_mkid', 496, 326, 1], ['g2_mkid', 462, 334, 0], ['g2_mwomanB', 512, 334, 1], ['g2_mdriver', 246, 318, 1], ['g2_mdriver', 540, 370, 0], ['g2_mmason', 502, 146, 1]],
+  busy: [['g2_mbellows', 104, 306, 1], ['g2_mwoman', 470, 246, 1], ['g2_mkid', 496, 326, 1], ['g2_mkid', 462, 334, 0], ['g2_mwomanB', 512, 334, 1], ['g2_mdriver', 172, 330, 0], ['g2_mdriver', 540, 370, 0], ['g2_mmason', 502, 146, 1]],
   walks: [{ sprite: 'g2_mwoman', path: [[28, 15.6], [22, 15.6]], speed: 12, pause: 3000 }, { sprite: 'g2_mwomanB', path: [[9, 9.2], [9, 11.8], [16, 11.8]], speed: 12, pause: 3000 }],
   hens: [[150, 250], [164, 258], [596, 270]], smoke: [[126, 172, 0xd8ccc4], [126, 280, 0xd8ccc4]], fires: [[128, 296, 22]], front: [['m_front', 60, 476, { s: 1.4 }], ['m_front', 560, 480, { s: 1.4, flip: 1 }]],
 };

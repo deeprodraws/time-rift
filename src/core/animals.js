@@ -6,15 +6,15 @@ import { noise, step } from './land.js';
 import { round, tones } from './facade.js';
 
 // solids and limbs to a height at every point, and the light on it (the same as in chapter 15)
-const relief = (solids, limbs) => (x, u) => {
+export const relief = (solids, limbs) => (x, u) => {
   let h = -99; for (const [cx, cu, rx, ry, t, o] of solids) { const q = 1 - ((x - cx) / rx) ** 2 - ((u - cu) / ry) ** 2; if (q > 0) h = Math.max(h, o + t * Math.sqrt(q)); }
   for (const [x0, u0, r0, x1, u1, r1, o] of limbs) { const dx = x1 - x0, du = u1 - u0, t = Math.max(0, Math.min(1, ((x - x0) * dx + (u - u0) * du) / (dx * dx + du * du || 1))), r = r0 + (r1 - r0) * t, q = r * r - (x - x0 - dx * t) ** 2 - (u - u0 - du * t) ** 2; if (q > 0) h = Math.max(h, o + Math.sqrt(q)); }
   return h;
 };
-const lit = (f, x, u) => { const h = f(x, u), e = 1.2, g = (a, b) => { const p = f(x + a, u + b); return p < -50 ? h - 3 : p; }, nx = g(-e, 0) - g(e, 0), nu = g(0, -e) - g(0, e), l = Math.hypot(nx, nu, 2 * e); return Math.max(0, (-0.48 * nx + 0.66 * nu + 0.58 * 2 * e) / l); };
+export const lit = (f, x, u) => { const h = f(x, u), e = 1.2, g = (a, b) => { const p = f(x + a, u + b); return p < -50 ? h - 3 : p; }, nx = g(-e, 0) - g(e, 0), nu = g(0, -e) - g(0, e), l = Math.hypot(nx, nu, 2 * e); return Math.max(0, (-0.48 * nx + 0.66 * nu + 0.58 * 2 * e) / l); };
 const line = (b, x0, y0, x1, y1, z, hex, t = 1) => { const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0), 1); for (let k = 0; k <= n; k++) b.box(x0 + (x1 - x0) * k / n - (t - 1) / 2, y0 + (y1 - y0) * k / n - (t - 1) / 2, t, t, z, hex); };
 
-const shades = a => a.map(h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)));
+export const shades = a => a.map(h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)));
 const COATS = { grey: shades(['#4e4448', '#6e6260', '#8f827c', '#ac9f96', '#c4b8ac', '#d8cec0']), brown: shades(['#3c2a2a', '#5c4238', '#7c5a46', '#9a7458', '#b48e6e', '#cca886']) };
 const PALE = ['#b0a090', '#d0c2b0', '#e8dece', '#f8f0e2'].map(h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)));
 // f is the picture (0 or 1). o.walk moves the legs, o.coat is 'grey' or 'brown', o.bare leaves off the load.

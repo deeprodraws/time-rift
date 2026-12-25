@@ -8,6 +8,7 @@ import { masonry, bank } from '../../core/height.js';
 import { roadMap } from '../../core/land.js';
 import { FOLK, NEW, pick } from './goods.js';
 import { BUILDINGS } from './buildings.js';
+import { herd } from '../../core/herd.js';
 
 const art = { ...pick(...NEW, 't_tree', 't_dugout', 't_fern', 't_mat'), ...BUILDINGS };
 const tall = (S, set) => castersOf(S, S.area.c7.decor.filter(d => !/dhow|junk|shrub/.test(d[0])), set.filter(s => !/_far|dugout|rowboat|t_mat/.test(s[0])));
@@ -195,4 +196,6 @@ const ZIMBABWE = {
   hens: [[560, 382], [572, 388]], smoke: [[320, 118, 0xc8c0c4], [440, 120, 0xc8c0c4], [104, 260, 0xc8c0c4]],
 };
 
+// animals the chapter's own code moves about, from the shared herd
+for (const w of [TIMBUKTU, VILLAGE, KILWA, ZIMBABWE]) w.art = { ...w.art, ...herd('c7_camel', 'c7_goat', 'c7_cow') };
 export const WORLDS = { timbuktu: TIMBUKTU, village: VILLAGE, kilwa: KILWA, zimbabwe: ZIMBABWE };

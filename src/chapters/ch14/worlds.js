@@ -12,6 +12,7 @@ import { masonry, bank } from '../../core/height.js';
 import { roadMap } from '../../core/land.js';
 import { FOLK, GOODS } from './folk.js';
 import { BUILDINGS } from './buildings.js';
+import { herd } from '../../core/herd.js';
 
 const pick = (...k) => Object.fromEntries(k.flatMap(n => [n, n + '_w']).filter(n => GOODS[n]).map(n => [n, GOODS[n]]));
 const tall = (S, no, set) => castersOf(S, S.area.c14.decor.filter(d => !no.test(d[0])), set);
@@ -261,6 +262,8 @@ export const COURT = {
   busy: [['r_gardener', 256, 188, 1], ['r_gardener', 208, 366, 1], ['r_gardener', 528, 366, 0], ['r_gent', 312, 380, 0]],
   walks: [{ sprite: 'r_carriage', path: [[4, 15.2], [17, 15.2]], speed: 22, beat: 220, pause: 6000 }, { sprite: 'r_dame', path: [[30, 15], [42, 14.8]], speed: 14, pause: 2800 }, { sprite: 'r_gent', path: [[27, 9.4], [34, 9.4]], speed: 15, pause: 3000 }, { sprite: 'r_peacock', path: [[27, 24], [32, 24.4]], speed: 8, beat: 380, pause: 4600 }, { sprite: 'r_peacock', path: [[12.6, 11.4], [17, 11]], speed: 8, beat: 380, pause: 5200 }],
 };
+// animals the chapter's own code moves about, from the shared herd
+STEPPE.art = { ...STEPPE.art, ...herd('c14_horse') };
 export const WORLDS = { moscow: MOSCOW, steppe: STEPPE, village: VILLAGE, petersburg: PETERSBURG, court: COURT };
 // the redrawn buildings stand in for the old ones, and houses that shared one picture get their own
 Object.assign(MOSCOW.art, BUILDINGS);

@@ -432,6 +432,7 @@ export default class WorldScene extends Phaser.Scene {
 
   // The picture of a character: standing or mid-step, facing you or walking away.
   frame(key, step, up) {
+    if (this.textures.exists(key + '_a')) return key + (step ? '_b' : '_a');   // an animal with its own walking pictures
     const k = key + (up ? (step ? '_uw' : '_u') : (step ? '_w' : ''));
     return this.textures.exists(k) ? k : (step && this.textures.exists(key + '_w') ? key + '_w' : key);
   }
@@ -847,7 +848,7 @@ export default class WorldScene extends Phaser.Scene {
 
     // Passers-by keep walking even while you read.
     for (const w of this.walkers) {
-      if (w.wait > 0) { w.wait -= dt; continue; }
+      if (w.wait > 0) { w.wait -= dt; if (this.textures.exists(w.def.sprite + '_s')) w.img.setTexture(w.def.sprite + '_s'); continue; }
       const to = w.pts[w.to], dxw = to.x - w.x, dyw = to.y - w.y, dist = Math.hypot(dxw, dyw), sp = (w.def.speed || 22) * dt / 1000;
       if (dist <= sp) {
         w.x = to.x; w.y = to.y;

@@ -3,6 +3,7 @@
 
 import { sh, tileRoof, tex } from './paintkit.js';
 import { hash, noise, leaves } from './land.js';
+import { HERD } from './herd.js';
 
 const ROCK = '#a89a82', LIME = '#f2ead8', ROOF = '#c0623a', OAK = '#8a5a34', DARK = '#4a2e1c', SHADE = '#1a0c2a', BLUE = '#3f6aa8';
 const PINE = ['#22402e', '#2f5636', '#40703e', '#568a48', '#78a656'], OLIVE = ['#3f4e3a', '#566a4a', '#71865c', '#91a474', '#b4c294'], CYP = ['#1c3428', '#274636', '#355c40', '#4a764c'], SHRUB = ['#3c5530', '#50703a', '#6a8a44', '#8aa655'];
@@ -153,16 +154,7 @@ export const PROPS = {
   const { R } = p; p.cast(3, 30, 58, 2); for (const x of [3, 61]) { R(DARK, x, 3, 2, 27); R(OAK, x, 3, 1, 27); } for (let x = 4; x < 62; x++) R('#d8c8a4', x, 5 + Math.round(Math.sin((x - 4) / 57 * Math.PI) * 2), 1, 1);
   for (const [x, w, h, col] of [[8, 13, 15, '#f4efe2'], [23, 9, 11, '#d6705a'], [34, 12, 16, '#e8dcc0'], [48, 10, 12, '#5a86b8']]) for (let j = 0; j < h; j++) { const s = Math.round(Math.sin(j / 4 + f * 2.4 + x) * j / h * 2.4); for (let i = 0; i < w; i++) R(sh(col, i % 5 === 4 ? -0.6 : i % 5 === 1 ? 0.5 : j > h - 3 ? -0.5 : 0), x + i + s, 7 + j, 1, 1); }
 }]; });
-// lean animals, two steps each, looking right
-[0, 1].forEach(f => {
-  PROPS['k_ox' + (f ? '_w' : '')] = [50, 28, p => {   // the ox and its plough
-    const { R, E } = p, co = '#a8683c'; p.cast(16, 26, 28, 2);
-    for (const [x, d] of [[22, f], [26, -f], [36, -f], [39, f]]) { R(sh(co, -0.8), x + d, 17, 2, 8); R('#3a2a22', x + d, 24, 2, 2); }
-    E(co, 31, 13, 10.5, 4.6); E(sh(co, 0.8), 28, 11, 7, 2); R(co, 38, 7, 5, 7); E(co, 44, 8, 3.6, 2.8); R(sh(co, -1), 46, 9, 2, 2); R('#f4ead0', 42, 3, 1, 3); R('#f4ead0', 45, 3, 1, 3); R('#1a1018', 44, 7, 1, 1); R(sh(co, -1), 20, 11, 1, 8);
-    R('#6b4630', 37, 7, 3, 2); for (let i = 0; i < 18; i++) R('#6b4630', 20 - i, 15 + Math.floor(i / 5), 1, 1); R('#6b4630', 3, 11, 2, 9); R('#8a94a0', 5, 20, 7, 3); R('#5a6470', 4, 22, 7, 2);
-  }];
-  PROPS['k_sheep' + (f ? '_w' : '')] = [22, 16, p => { const { R } = p; p.cast(3, 14, 14, 2); for (const [x, d] of [[6, f], [8, -f], [13, -f], [15, f]]) R('#4a3a32', x + d, 11, 1, 4); leaves(R, [[7, 8, 4.5, 4], [12, 8, 4.5, 4], [10, 6, 5, 3.6]], ['#a8987e', '#c8baa0', '#e2d8c2', '#f4eee0'], 4); R('#4a3a32', 16, 5, 4, 4); R('#6a5648', 16, 5, 3, 1); R('#120a18', 18, 6, 1, 1); }];
-});
+Object.assign(PROPS, HERD);   // the animals
 
 const netItem = (P, E) => { E('#b8a47a', 1.5, 23, 3, 3.5); P('#7a6846', 0, 21, 1, 4, true); P('#7a6846', 2, 22, 1, 3, true); };
 const load = (P, E, o, back, k) => { E(k.hair, 11.5, 7.5, 6, 4.5, false, 9); E('#c9b48a', 13.5, 2.5, 8, 4); P('#a08a5c', 13, 0, 1, 6, true); k.locks(); };

@@ -532,7 +532,7 @@ export default class Ch3World extends WorldScene {
       b.sh.setPosition(Math.round(b.x + 5), Math.round(b.y));
     }
     for (const w of this.walkers) {
-      if (w.wait > 0) { w.wait -= dt; continue; }
+      if (w.wait > 0) { w.wait -= dt; if (this.textures.exists(w.def.sprite + '_s')) w.img.setTexture(w.def.sprite + '_s'); continue; }
       const to = w.pts[w.to], dxw = to.x - w.x, dyw = to.y - w.y, dist = Math.hypot(dxw, dyw), sp = (w.def.speed || 22) * dt / 1000;
       if (dist <= sp) {
         w.x = to.x; w.y = to.y;

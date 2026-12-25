@@ -9,6 +9,7 @@ import { masonry, bank } from '../../core/height.js';
 import { roadMap } from '../../core/land.js';
 import { FOLK, NEW, pick } from './goods.js';
 import { BUILDINGS } from './buildings.js';
+import { herd } from '../../core/herd.js';
 
 const tall = (S, set) => castersOf(S, S.area.c10.decor.filter(d => !/caravel|junk|dutch/.test(d[0])), set.filter(s => !/hull|caravel|sampan|rowboat|_row|dugout/.test(s[0])));
 const scatter = (n, seed, f, [a, b, c, d]) => { for (let i = 0; i < n; i++) f(a + hash(i, 1, seed) * (c - a), b + hash(i, 2, seed) * (d - b), i); };
@@ -241,6 +242,8 @@ const MACAO = {
   ],
   hens: [[210, 250], [222, 244]], smoke: [[190, 128, 0xe8e0d8]], sways: [{ key: 'm_sampan', x: 330, y: 466, to: { x: 300, y: 468 }, ms: 6200 }],
 };
+// animals the chapter's own code moves about, from the shared herd
+HISP.art = { ...HISP.art, ...herd('c10_sheep') };
 export const WORLDS = { harbor: HARBOR, hispaniola: HISP, potosi: POTOSI, mine: MINE, macao: MACAO };
 // each village and town gets its own houses in place of one shared house
 HISP.swap = { 'c10_casa@27': 'b_casaB', 'c10_hut@9': 'b_hutB', 'c10_hut@5': 'b_hutC' };

@@ -1,9 +1,10 @@
 // Pictures and people of chapter 3: crags, relay posts, camels and oxen, siege engines, market goods, snowy pines.
 import { sh } from '../../core/paintkit.js';
+import { herd } from '../../core/herd.js';
 import { hash, noise, step, leaves } from '../../core/land.js';
 import { build, plain, round, wood, tones } from '../../core/facade.js';
 import { line } from '../ch10/buildings.js';
-import { GOODS as WEST, fourLegs, booth, heap } from '../ch6/goods.js';
+import { GOODS as WEST, booth, heap } from '../ch6/goods.js';
 
 const pail = P => { P('#a87c4c', 0, 15, 7, 7, true); P('#fbf4e4', 0, 14, 7, 2, true); P('#6a4a34', 1, 11, 1, 3, true); P('#6a4a34', 5, 11, 1, 3, true); };
 const jar = P => { P('#b0643c', 0, 13, 7, 8, true); P('#d08850', 1, 14, 2, 5, true); P('#8a4a30', 2, 11, 3, 2, true); };
@@ -31,10 +32,6 @@ export const ROCK = { green: [['#5a4e5c', '#77696e', '#958580', '#b3a292', '#d2c
 const crags = {}; for (const [k, [rock, turf]] of Object.entries(ROCK)) for (const [w, h] of [[5, 3], [4, 2], [3, 3], [3, 2], [2, 2], [2, 1], [1, 2], [1, 1]]) crags['m_crag_' + k + w + h] = crag(w, h, rock, turf, w * 7 + h);
 export const CRAGS = [[5, 3], [4, 2], [3, 3], [3, 2], [2, 2], [2, 1], [1, 2], [1, 1]];
 
-const camel = f => p => { const C = '#b8864e', { R, E } = p; fourLegs(p, { c: C, len: 21, y: 19, leg: 10, fat: 5.6, h: 40, f, x: 3 }); for (const x of [18, 28]) { E(sh(C, -0.4), x, 14, 4.6, 6); E(C, x - 0.6, 13, 4, 5.4); E('#7a5434', x - 0.6, 8.6, 2.4, 2); } R('#a83a34', 20, 12, 7, 12); R('#e8c060', 20, 21, 7, 1); R('#e8c060', 20, 14, 7, 1); E('#e8dcc0', 23, 24, 5, 3.6); R('#8a6a48', 22, 20, 1, 7);
-  const hy = f ? 9 : 7; for (let i = 0; i < 9; i++) R(i < 3 ? sh(C, -0.4) : C, 12 - i * 0.9, 20 - i * 1.1 + (hy - 7), 5, 4); E(C, 5.5, hy + 3, 4.2, 3); E(sh(C, -0.6), 2.8, hy + 4, 2, 1.8); R('#2a2028', 5, hy + 1, 1, 1); R('#7a5434', 8, hy - 1, 2, 3); R('#a83a34', 4, hy + 1, 1, 5); R('#7a5434', 8, 22, 3, 5); };
-const ox = f => p => { fourLegs(p, { c: '#6a4a3a', len: 23, y: 13, leg: 6, fat: 6.2, h: 30, f, x: 1 }); const { R, E } = p, hy = f ? 10 : 7; for (let i = 0; i < 24; i++) R(sh('#5a3c30', hash(i, 1, 2)), 9 + i, 17, 1, 3 + hash(i, 2, 2) * 5); E('#7a5644', 13, 9, 4.4, 4); E('#5e4034', 7, hy + 4, 4.6, 4); E('#e0d0bc', 4, hy + 6, 2.4, 2); R('#2a2028', 5, hy + 3, 1, 1); R('#ecdcc0', 4, hy - 3, 1, 4); R('#ecdcc0', 10, hy - 3, 1, 4); R('#c8b89c', 5, hy, 6, 1); for (let i = 0; i < 9; i++) R('#3a2824', 33 + (i > 5 ? 1 : 0), 12 + i, 2 + (i > 5 ? 1 : 0), 1); };
-const antelope = f => p => { fourLegs(p, { c: '#cf9a5c', len: 13, y: 11, leg: 9, fat: 3.8, h: 28, f, x: -2 }); const { R, E } = p; E('#f6ecd8', 13, 13.5, 6, 1.6); R('#f6ecd8', 19, 8, 2, 4); for (let i = 0; i < 5; i++) R('#cf9a5c', 5 - i * 0.4, 9 - i, 3, 2); E('#c08a50', 3.6, 5, 2.8, 2); R('#2a2028', 3, 4, 1, 1); for (let i = 0; i < 5; i++) { R('#3a2a28', 5 + i * 0.5, 3 - i * 0.7, 1, 1); } };
 const relay = f => [46, 72, p => build(p, b => { p.cast(4, 70, 36, 3); const F = 70; b.box(21, 4, 3, F - 4, 4, round('#8a5a38')); b.box(20, 2, 5, 3, 5, '#e8c060'); b.fill(24, 6, 21, 13, 4, (X, Y, i, j) => tones('#d8382c')[Math.sin(i / 3.4 + (f ? 2.2 : 0)) > 0.2 ? 3 : 1], (i, j) => { const w = Math.sin(i / 3.4 + (f ? 2.2 : 0)) * 1.4 + 1.6; return j >= w && j < w + 9.5 - i * 0.12 && !(i > 15 && Math.abs(j - w - 4.6) < (i - 14) * 0.6); }); b.box(31, 9, 4, 4, 5, '#f4d070');
   for (const x of [3, 39]) b.box(x, F - 21, 3, 21, 6, round('#8a5a38')); b.box(1, F - 19, 43, 3, 8, round('#a87848', false)); b.box(9, F - 8, 24, 8, 8, wood('#8a6040', 6, false)); b.box(11, F - 9, 20, 3, 9, (X, Y, i) => tones('#5a9ab0')[2 + (i + (f ? 2 : 0)) % 5 % 2]); b.box(28, F - 18, 1, 9, 10, '#c8a878'); b.ball(9, F - 15, 4, 3, 10, '#8a3a34'); b.box(6, F - 17, 7, 2, 11, '#e8c060'); })];
 const mangonel = f => [64, 62, p => build(p, b => {   // the stone thrower Chinese engineers built for the Mongols
@@ -49,7 +46,7 @@ export const GOODS = {
   m_larch: [34, 60, p => { p.cast(8, 58, 18, 3); p.R('#7a5a48', 16, 44, 3, 15); for (let y = 2; y < 50; y++) { const hw = 1 + y / 50 * 14 * (0.5 + 0.5 * ((y % 8) / 8)); for (let i = -Math.round(hw); i < hw; i++) if (hash(i, y, 3) > 0.12) p.R(step(['#5a6a34', '#7a8a3c', '#9aa648', '#c0c460', '#e4dc88'], 0.72 - i / hw * 0.34 - (y % 8 > 5 ? 0.3 : 0) + (hash(i, y, 5) - 0.5) * 0.4, i, y), 17 + i, y); } }],
   m_rock: [24, 18, p => { p.cast(3, 16, 18, 3); for (let y = 1; y < 17; y++) for (let x = 1; x < 23; x++) { const u = (x - 11.5) / 11, v = (y - 11) / 10; if (u * u + v * v < 0.92 + noise(x, y, 5, 3) * 0.2) p.R(step(ROCK.green[0], 0.72 - u * 0.3 - v * 0.34 + (noise(x, y, 4, 6) - 0.5) * 0.7, x, y), x, y); } for (let i = 0; i < 9; i++) p.R('#85a258', 2 + i * 2.3, 15 - hash(i, 1, 2) * 3, 1, 3); }],
   m_grass: [24, 14, p => { for (let i = 0; i < 26; i++) { const x = 1 + hash(i, 1, 4) * 21, h = 5 + hash(i, 2, 4) * 8; for (let k = 0; k < h; k++) p.R(k > h - 3 ? '#ecd890' : k > h / 2 ? '#c0b860' : '#8a9a4a', x + k * k * 0.03, 13 - k, 1, 1); } }],
-  m_relay: relay(0), m_relay_w: relay(1), m_camel: [44, 40, camel(0)], m_camel_w: [44, 40, camel(1)], m_ox: [42, 30, ox(0)], m_ox_w: [42, 30, ox(1)], m_game: [26, 28, antelope(0)], m_game_w: [26, 28, antelope(1)],
+  m_relay: relay(0), m_relay_w: relay(1), ...herd('m_camel'), ...herd('m_ox'), ...herd('m_game'),
   m_mangonel: mangonel(0), m_mangonel_w: mangonel(1), m_ram: ram, m_ram_w: ram,
   m_fence: [18, 20, p => { const { R } = p; R('#5a4030', 2, 1, 3, 19); R('#a87848', 2, 1, 1, 18); for (const y of [5, 12]) { R('#8a6040', 0, y, 18, 3); R('#c09058', 0, y, 18, 1); } R('#5a4030', 11, 3, 3, 17); R('#a87848', 11, 3, 1, 16); }], m_fenceV: [8, 26, p => { const { R } = p; R('#5a4030', 2, 1, 4, 25); R('#a87848', 2, 1, 1, 24); R('#c09058', 1, 0, 5, 2); for (const y of [6, 13]) { R('#8a6040', 3, y, 2, 7); R('#c09058', 3, y, 1, 7); } }],
   m_hearth: [26, 28, p => { p.cast(3, 26, 20, 2); const { R, E } = p; for (let i = 0; i < 9; i++) { const a = i * 0.7; E(i % 2 ? '#8a8088' : '#6a6070', 13 + Math.cos(a) * 9, 22 + Math.sin(a) * 3.6, 2.6, 2.2); } E('#f0a040', 13, 21, 5, 3); E('#ffe08a', 13, 21.6, 2.6, 1.8); for (const s of [-1, 1]) for (let i = 0; i < 18; i++) R('#7a5236', 13 + s * i * 0.55, 3 + i, 1, 1); E('#2e2a38', 13, 14, 5.4, 4); R('#5a5668', 8, 11, 11, 1); E('#e8dcc0', 13, 10.6, 4, 1); }],

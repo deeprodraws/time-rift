@@ -9,6 +9,7 @@ import { masonry, bank } from '../../core/height.js';
 import { roadMap } from '../../core/land.js';
 import { FOLK, pick } from './goods.js';
 import { BUILDINGS } from './buildings.js';
+import { herd } from '../../core/herd.js';
 
 const tall = (S, set) => castersOf(S, S.area.c12.decor.filter(d => !/galleon|canoe|llama/.test(d[0])), set);
 const scatter = (n, seed, f, [a, b, c, d]) => { for (let i = 0; i < n; i++) f(a + hash(i, 1, seed) * (c - a), b + hash(i, 2, seed) * (d - b), i); };
@@ -233,6 +234,7 @@ const BRAZIL = {
   ],
   hens: [[590, 118], [602, 124], [520, 330]], smoke: [[590, 40]],
 };
+CUZCO.art = { ...CUZCO.art, ...herd('c12_llama') };   // the old llama, redrawn
 export const WORLDS = { cuzco: CUZCO, mexico: MEXICO, havana: HAVANA, spain: SPAIN, brazil: BRAZIL };
 // the redrawn buildings stand in for the old ones, and each city gets its own houses in place of one shared house
 Object.assign(CUZCO.art, BUILDINGS);

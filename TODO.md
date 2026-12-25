@@ -37,6 +37,7 @@ Ranking of all 81 areas: `docs/early-worlds-ranking.md`. Pictures: `tools/shots/
 - [x] Chapter 19: all six areas repainted with height, new buildings, props, people and 30 new signs (2026-12-24)
 - [x] Matte dirt (`dirt()` and `rut()` in `src/core/terrain.js`) in all repainted chapters, and one donkey with real anatomy for every chapter (`src/core/animals.js`)
 - [ ] Later chapters that need the same redo: 17. New buildings only: 23, 24, 25, 28, 29. Touch-ups: 26, 27, 30
+- [x] Every animal redrawn (sheep, goats, cows, oxen, yaks, buffalo, camels, horses, zebra, giraffe, llamas, pigs, dogs), seen up close in the game. Check new ones with tools/shots/animals.mjs and tools/shots/wild.mjs
 - [x] Merged `early-worlds` into `all-chapters` on GitHub (D said yes, Dec 24)
 - [ ] Try the new areas on a real Chromebook
 - How to add an area: describe it in the chapter's `worlds.js`. `src/core/worldkit.js` lists what a description may hold, `terrain.js` has the ground, `town.js` and `props.js` have the pictures and people
