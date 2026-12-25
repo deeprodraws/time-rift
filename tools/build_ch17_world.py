@@ -700,24 +700,39 @@ def LED(cause, why):
     return {'cause': cause, 'why': why}
 
 
+
+def TELL(lead, q, said, ask=None):
+    """An asker's question: what they say before it, and what they say once they remember."""
+    return dict(q, lead=lead, said=said, **({'ask': ask} if ask else {}))
+
+
 ECHOES = {
-    'paris': [{'id': 'baker', 'at': [35, 26], 'sprite': 'c17_echo_baker', 'name': 'A Paris baker',
-        'line': 'The harvest failed and my shelves stood empty. I never knew hunger could help bring down a king.',
+    'paris': [{'id': 'baker', 'at': [35, 26], 'sprite': 'c17_echo_baker', 'name': 'A Paris baker', 'asker': 'The baker',
         'questions': [
-            LED('Bad harvests hit France under Louis XVI',
-                'The slump of 1787 and 1788 came just when the king was short of money and could not manage reform.'),
-            ASK('Declaration of Rights',
-                ['French law code giving equality to men but not women',
-                 'Constitution giving all French men the vote',
-                 'Colonial statement breaking away from a distant king'],
-                'The new assembly issued it in 1789, and it named natural rights such as liberty, property and security.'),
-            LED('Peasants seized the manorial records',
-                'Their revolt pushed the assembly to abolish manorialism, which ended the old claims of landlords.'),
-            ASK('Robespierre',
-                ['General who made himself ruler and wrote new law codes',
-                 'King who called the old parliament to discuss taxes',
-                 'Philosopher who wanted rule by the general will'],
-                'He led the radicals, put down rival factions and was guillotined himself in 1794.')]}],
+            TELL('I had a bakery on this street. Then came the bad harvests, and my life changed. What did they lead to? I cannot remember.',
+                LED('Bad harvests hit France under Louis XVI',
+                    'The slump of 1787 and 1788 came just when the king was short of money and could not manage reform.'),
+                'Yes, the slump. My shelves stood empty. I never knew hunger could help bring down a king.'),
+            TELL('Someone read a paper aloud in my shop, and everyone cheered. The Declaration of Rights. What was it?',
+                ASK('Declaration of Rights',
+                    ['French law code giving equality to men but not women',
+                     'Constitution giving all French men the vote',
+                     'Colonial statement breaking away from a distant king'],
+                    'The new assembly issued it in 1789, and it named natural rights such as liberty, property and security.'),
+                'Yes, equal. A baker and a duke! I asked them to read that part again.',
+                'What was the Declaration of Rights?'),
+            TELL('My brother farmed outside the city. He said the peasants had seized the lord\'s records. What came of it?',
+                LED('Peasants seized the manorial records',
+                    'Their revolt pushed the assembly to abolish manorialism, which ended the old claims of landlords.'),
+                'Yes, the land! My brother wept when he told me. The field was his at last.'),
+            TELL('There was a name people only whispered while they waited for bread. Robespierre. Who was he?',
+                ASK('Robespierre',
+                    ['General who made himself ruler and wrote new law codes',
+                     'King who called the old parliament to discuss taxes',
+                     'Philosopher who wanted rule by the general will'],
+                    'He led the radicals, put down rival factions and was guillotined himself in 1794.'),
+                'Yes, him. We all kept our voices low. Then one day it was his turn.',
+                'Who was Robespierre?')]}],
     'london': [{'id': 'marcher', 'at': [14, 8], 'sprite': 'c17_echo_marcher', 'name': 'A suffrage marcher',
         'line': 'I marched in the rain so that my daughter could vote. Tell me, did she?',
         'questions': [
@@ -1079,7 +1094,9 @@ def check():
             busy = [n['at'] for n in a['c17']['people'] + a['c17']['stations'] + plaques] + [
                 [xx, yy] for yy, r in enumerate(rows) for xx, ch in enumerate(r) if ch in '@*G' or ch in exits]
             if any(abs(x - bx) < 3 and abs(y - by) < 3 for bx, by in busy): errs.append(f'{aid}: echo {e["id"]} is too close to something')
-            if len(e['line']) > 140: errs.append(f'echo line too long: {e["line"][:40]}')
+            for l in [e.get('line', '')] + [q.get(k, '') for q in e['questions'] for k in ('lead', 'said')]:
+                if len(l) > 140: errs.append(f'echo line too long ({len(l)}): {l[:40]}')
+            if not all(q.get('said') or e.get('line') for q in e['questions']): errs.append(f'{aid}: echo {e["id"]} has nothing to say')
             if not 3 <= len(e['questions']) <= 4: errs.append(f'{aid}: echo {e["id"]} needs 3 or 4 questions')
             for q in e['questions']:
                 if len(q['why']) > 140: errs.append(f'echo reason too long ({len(q["why"])}): {q["why"][:40]}')

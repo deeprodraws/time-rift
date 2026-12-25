@@ -39,6 +39,8 @@ Ranking of all 81 areas: `docs/early-worlds-ranking.md`. Pictures: `tools/shots/
 ## Echoes, the calm remake of the wisps (branch `echoes`, from `harder-questions`)
 
 - [x] Echo test in chapter 17: one each in Paris, London and the station, tested with test mode on and off (`src/core/echoes.js`, test: `tools/shots/echoes.mjs`)
+- [x] The Paris baker is one person from start to finish: faint figure, speaks first, asks, remembers (D: a light that turns into a baker "does not add up")
+- [ ] D tries the new baker, then the marcher and the soldier get the same
 - [ ] D tries the three echoes and says whether they go into the other later chapters and replace the old wisps
 - When `echoes` meets `sfx`: both use E (echo and dash). The echo is built to take E first, so check that once after the merge
 

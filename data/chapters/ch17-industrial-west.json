@@ -1285,11 +1285,13 @@
       ],
       "sprite": "c17_echo_baker",
       "name": "A Paris baker",
-      "line": "The harvest failed and my shelves stood empty. I never knew hunger could help bring down a king.",
+      "asker": "The baker",
       "questions": [
        {
         "cause": "Bad harvests hit France under Louis XVI",
-        "why": "The slump of 1787 and 1788 came just when the king was short of money and could not manage reform."
+        "why": "The slump of 1787 and 1788 came just when the king was short of money and could not manage reform.",
+        "lead": "I had a bakery on this street. Then came the bad harvests, and my life changed. What did they lead to? I cannot remember.",
+        "said": "Yes, the slump. My shelves stood empty. I never knew hunger could help bring down a king."
        },
        {
         "term": "Declaration of Rights",
@@ -1298,11 +1300,16 @@
          "Constitution giving all French men the vote",
          "Colonial statement breaking away from a distant king"
         ],
-        "why": "The new assembly issued it in 1789, and it named natural rights such as liberty, property and security."
+        "why": "The new assembly issued it in 1789, and it named natural rights such as liberty, property and security.",
+        "lead": "Someone read a paper aloud in my shop, and everyone cheered. The Declaration of Rights. What was it?",
+        "said": "Yes, equal. A baker and a duke! I asked them to read that part again.",
+        "ask": "What was the Declaration of Rights?"
        },
        {
         "cause": "Peasants seized the manorial records",
-        "why": "Their revolt pushed the assembly to abolish manorialism, which ended the old claims of landlords."
+        "why": "Their revolt pushed the assembly to abolish manorialism, which ended the old claims of landlords.",
+        "lead": "My brother farmed outside the city. He said the peasants had seized the lord's records. What came of it?",
+        "said": "Yes, the land! My brother wept when he told me. The field was his at last."
        },
        {
         "term": "Robespierre",
@@ -1311,7 +1318,10 @@
          "King who called the old parliament to discuss taxes",
          "Philosopher who wanted rule by the general will"
         ],
-        "why": "He led the radicals, put down rival factions and was guillotined himself in 1794."
+        "why": "He led the radicals, put down rival factions and was guillotined himself in 1794.",
+        "lead": "There was a name people only whispered while they waited for bread. Robespierre. Who was he?",
+        "said": "Yes, him. We all kept our voices low. Then one day it was his turn.",
+        "ask": "Who was Robespierre?"
        }
       ]
      }

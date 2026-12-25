@@ -10,6 +10,8 @@ const until = async (js, ms = 6000) => { for (let t = 0; t < ms; t += 60) { if (
 const esc = async () => { for (const type of ['keyDown', 'keyUp']) await cmd('Input.dispatchKeyEvent', { type, key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 }); };
 const go = async a => { await ev(`const ex=Object.values(s.world.areas).flatMap(a=>Object.values(a.exits||{})).find(e=>e.to==='${a}');s.enterArea('${a}',null,ex&&ex.at)`); await sleep(300); await hush(); };
 const stand = async (dy = 14) => { await ev(`const e=s.echoes[0];s.px=e.x;s.py=e.y+${dy}`); await sleep(150); };
+// an echo that is a person speaks first, then asks
+const asked = async shotName => { await until('s.quiz||s.dialog.active'); if (await ev('return s.dialog.active')) { await sleep(2400); if (shotName) await shot(shotName); await hush(); } return until('s.quiz'); };
 const pickIt = async right => { await sleep(300); const i = await ev(`const q=s.quiz.q;return ${right}?q.answer:(q.answer+1)%4`); await key(String(i + 1)); };
 const talkThrough = async () => { const said = []; for (let i = 0; i < 12 && await ev('return s.dialog.active'); i++) { const t = await ev(`return s.dialog.pages?JSON.stringify(s.dialog.pages[s.dialog.page??0]||''):''`); if (t && !said.includes(t)) said.push(t); await key(' '); await sleep(320); } return said; };
 
@@ -41,7 +43,7 @@ if (mode === 'quests') {
   await shot(`${mode}_${a}_1hint`);
   const c0 = await ev('return s.state.charge');
   if (mode === 'off') {
-    await key('e'); check(await until('s.quiz'), a + ': E opens the question');
+    await key('e'); check(await asked(`${mode}_${a}_1lead`), a + ': E opens the question');
     await sleep(300); await shot(`${mode}_${a}_2ask`);
     const p1 = await ev('return s.quiz.q.prompt');
     await esc(); await sleep(150);
@@ -49,7 +51,7 @@ if (mode === 'quests') {
     const x0 = await ev('return s.py'); await key('s', 300); check(await ev('return s.py') > x0, a + ': can walk away');
     const sizes = []; const seen = [p1];
     for (let t = 0; t < 4; t++) {   // every question once, each answered wrong
-      await stand(); await key(t % 2 ? ' ' : 'e'); await until('s.quiz');
+      await stand(); await key(t % 2 ? ' ' : 'e'); await asked();
       const q = await ev('const q=s.quiz.q;return {p:q.prompt,o:q.options,a:q.options[q.answer]}');
       if (t) { check(!seen.includes(q.p), a + ': a different question: ' + q.p); seen.push(q.p); } else check(q.p === p1, a + ': same question after leaving: ' + q.p);
       sizes.push(await ev('return parseInt(s.quiz.labels[0].style.fontSize)')); check(new Set(q.o).size === 4, '   ' + q.o.map(o => (o === q.a ? '*' : '') + o).join(' | '));
@@ -64,7 +66,7 @@ if (mode === 'quests') {
     check(await ev(`return s.state.area==='${a}'&&s.echoes.length===1`), a + ': unsolved echo still there after a reload');
     await stand();
   }
-  await key('e'); check(await until('s.quiz'), a + ': opens');
+  await key('e'); check(await asked(), a + ': opens');
   if (mode === 'on') { check(await ev('return s.quiz.rows.every((r,i)=>(r.strokeColor===0xffd75e)===(i===s.quiz.q.answer))'), a + ': gold outline on the right answer only'); await sleep(300); await shot(`${mode}_${a}_2ask`); }
   await pickIt(mode === 'off');   // test mode: a wrong pick must count
   check(await until('s.dialog.active'), a + ': the ghost speaks');
