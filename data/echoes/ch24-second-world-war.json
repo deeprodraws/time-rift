@@ -1,0 +1,161 @@
+{
+ "london": [
+  {
+   "id": "milkman",
+   "at": [
+    2,
+    9
+   ],
+   "name": "A London milkman",
+   "asker": "The milkman",
+   "look": {
+    "skin": "fair",
+    "tunic": "#f1ece0",
+    "legs": "#3a4a6a",
+    "hat": "cap",
+    "hatCol": "#3a4a6a",
+    "hair": "#6a4a2a",
+    "moustache": "#6a4a2a",
+    "sash": "#3a4a6a"
+   },
+   "questions": [
+    {
+     "cause": "Radar tracked German planes",
+     "why": "Radar showed where the bombers were, so British fighters could meet them in time.",
+     "lead": "My sister watched a glowing screen all night and could not say why. It was radar. What did it lead to?",
+     "said": "Yes, we held on! I delivered the milk every morning, over the broken glass."
+    },
+    {
+     "cause": "Hitler and Stalin signed a pact",
+     "why": "Hitler no longer had to fear a war with the Soviets, so he struck Poland in September 1939.",
+     "lead": "I read it on a doorstep. Hitler and Stalin, friends! What did that pact lead to?",
+     "said": "Yes, the war. I put the bottles down very quietly that morning."
+    },
+    {
+     "cause": "Britain and France gave in at Munich",
+     "why": "Hitler learned that threats worked, and in March 1939 he took what was left.",
+     "lead": "People danced in my street after Munich. No war, they said. What did it lead to?",
+     "said": "Yes, he took it all. We had danced, and somewhere else they wept."
+    },
+    {
+     "term": "Winston Churchill",
+     "wrong": [
+      "British leader who gave in to Hitler at Munich",
+      "British general who beat the Germans in the desert",
+      "British king who stayed in the bombed city"
+     ],
+     "why": "He had warned about Hitler for years, but few people wanted to listen before the war.",
+     "lead": "There was a voice on the radio, low and slow, and the whole pub went quiet. Churchill. Who was he?",
+     "said": "Yes, him. I am not a brave man, but I was, for as long as he was talking.",
+     "ask": "Who was Winston Churchill?"
+    }
+   ]
+  }
+ ],
+ "stalingrad": [
+  {
+   "id": "worker",
+   "at": [
+    33,
+    22
+   ],
+   "name": "A tank factory worker",
+   "asker": "The factory worker",
+   "look": {
+    "skin": "pale",
+    "tunic": "#5a6a7a",
+    "legs": "#4a5464",
+    "hat": "scarf",
+    "hatCol": "#a83a2e",
+    "hair": "#a87a42",
+    "sash": "#3a2418",
+    "item": "hammer"
+   },
+   "questions": [
+    {
+     "cause": "Stalin moved factories past the Urals",
+     "why": "The machines went by train, far beyond the reach of German planes, and were soon working again.",
+     "lead": "We took my factory apart, down to the bolts, and put it on a train. What did that lead to?",
+     "said": "Yes, out of reach. We were making tanks again before the walls were up."
+    },
+    {
+     "cause": "The Nazis treated Slavs brutally",
+     "why": "Some people had first hoped the Germans would free them from Stalin. The cruelty changed their minds.",
+     "lead": "A girl on my train had seen what the Nazis did to her village. What did such cruelty lead to?",
+     "said": "Yes, she went back to fight. She gave me her good coat. I kept it for her."
+    },
+    {
+     "term": "Blitzkrieg",
+     "wrong": [
+      "Long siege that starves a city into giving up",
+      "War in trenches where neither side can move",
+      "Bombing cities at night to scare the people"
+     ],
+     "why": "It beat Poland and France in weeks, but it failed in the huge spaces of Russia.",
+     "lead": "The Germans came so fast that we heard them before the news did. Blitzkrieg. What was it?",
+     "said": "Yes, lightning. But winter is slow, and so are we, and we won.",
+     "ask": "What was blitzkrieg?"
+    },
+    {
+     "term": "Kursk",
+     "wrong": [
+      "Long siege that starved the people of a northern city",
+      "Winter battle that stopped the Germans outside Moscow",
+      "Huge landing on the beaches of northern France"
+     ],
+     "why": "It came in 1943, after Stalingrad, and the Germans never got the upper hand in the east again.",
+     "lead": "I wrote my name inside one of the tanks. They told me it went to Kursk. What was Kursk?",
+     "said": "Yes, thousands of tanks. One of them had my name in it.",
+     "ask": "What was Kursk?"
+    }
+   ]
+  }
+ ],
+ "delhi": [
+  {
+   "id": "guard",
+   "at": [
+    38,
+    22
+   ],
+   "name": "A train guard",
+   "asker": "The train guard",
+   "look": {
+    "skin": "brown",
+    "tunic": "#4a5a7a",
+    "legs": "#e8dcc0",
+    "hat": "turban",
+    "hatCol": "#f1ece0",
+    "hair": "#1e1a24",
+    "beard": "#1e1a24",
+    "sash": "#8a5a36"
+   },
+   "questions": [
+    {
+     "cause": "Britain left India in a hurry",
+     "why": "New borders split Punjab and Bengal, and Muslims, Hindus and Sikhs fled across them in fear.",
+     "lead": "The British packed up, and my trains were full, even the roofs. What did leaving so fast lead to?",
+     "said": "Yes. I drank tea with men of every faith. After that summer, half their chairs were empty."
+    },
+    {
+     "cause": "Britain refused India a promise of freedom",
+     "why": "Congress would not back the war without that promise. Its leaders were soon in jail.",
+     "lead": "It was 1942, and they wanted our soldiers but would not promise us freedom. What did that lead to?",
+     "said": "Yes, Quit India! It was painted on every one of my carriages. I was slow to wash it off."
+    },
+    {
+     "term": "Muslim League",
+     "wrong": [
+      "Party led by Gandhi that called for one united India",
+      "Group of princes who wanted to stay under Britain",
+      "Party of Hindus who opposed any split"
+     ],
+     "why": "It backed Britain in the war while Congress leaders sat in jail, and it grew stronger.",
+     "lead": "My friend Karim wore a green badge for the Muslim League. We argued, and shared our lunch. What was it?",
+     "said": "Yes, Pakistan. Karim took my train there. He waved until I could not see him.",
+     "ask": "What was the Muslim League?"
+    }
+   ]
+  }
+ ]
+}

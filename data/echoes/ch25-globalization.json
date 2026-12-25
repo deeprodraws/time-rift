@@ -1,0 +1,187 @@
+{
+ "kerala": [
+  {
+   "id": "writer",
+   "at": [
+    2,
+    8
+   ],
+   "name": "A letter writer",
+   "asker": "The letter writer",
+   "look": {
+    "skin": "brown",
+    "tunic": "#f1ece0",
+    "legs": "#d8c8a0",
+    "hat": "none",
+    "hair": "#6a6a70",
+    "moustache": "#6a6a70",
+    "sash": "#5a8a5a",
+    "item": "scroll",
+    "old": true
+   },
+   "questions": [
+    {
+     "cause": "Jet planes and satellites sped up travel and calls",
+     "why": "Workers, music, goods and news could now cross the world in hours or seconds.",
+     "lead": "People paid me to write to sons far away. Then came jets and satellites. What did they lead to?",
+     "said": "Yes, so close! They could hear their sons laugh. Nobody needed my pen, and I was glad."
+    },
+    {
+     "term": "World Wide Web",
+     "wrong": [
+      "Group of satellites that carried phone calls",
+      "Cable under the sea that carried telegrams",
+      "Company that sold the first home computers"
+     ],
+     "why": "It spread in the 1990s and made the Internet easy for ordinary people to use.",
+     "lead": "My nephew sat me at a glowing screen and typed three letters, all w. The World Wide Web. What is it?",
+     "said": "Yes, instant. My letters took two weeks. I used to say they were better for it.",
+     "ask": "What is the World Wide Web?"
+    },
+    {
+     "term": "Intelsat",
+     "wrong": [
+      "Soviet satellite that was the first in space",
+      "Airline that flew workers to the Gulf",
+      "Agency that set the rules for world trade"
+     ],
+     "why": "By the mid 1960s it made calls and live television between continents much easier.",
+     "lead": "The dish on that roof listens to the sky. The man who put it up said Intelsat. What was that?",
+     "said": "Yes, up there. I always waved at the brightest one. It was probably a star.",
+     "ask": "What was Intelsat?"
+    },
+    {
+     "term": "Channel V",
+     "wrong": [
+      "State news channel shown only in Hindi",
+      "Film studio that made musicals for all India",
+      "Radio station for workers in the Gulf"
+     ],
+     "why": "Global media often changed to fit local taste, and mixed Indian music with songs from abroad.",
+     "lead": "My granddaughter danced in front of the television all day. Channel V, she said. What was it?",
+     "said": "Yes, that noise. I complained about it every day. I knew all the songs.",
+     "ask": "What was Channel V?"
+    }
+   ]
+  }
+ ],
+ "port": [
+  {
+   "id": "carworker",
+   "at": [
+    38,
+    5
+   ],
+   "name": "A laid-off car worker",
+   "asker": "The car worker",
+   "look": {
+    "skin": "dark",
+    "tunic": "#4a6a9a",
+    "legs": "#3a4a6a",
+    "hat": "cap",
+    "hatCol": "#8a3a3a",
+    "hair": "#1e1a24",
+    "moustache": "#1e1a24",
+    "sash": "#3a2418",
+    "item": "hammer"
+   },
+   "questions": [
+    {
+     "cause": "Wages were lower in Mexico",
+     "why": "Workers there earned about a tenth of U.S. pay, and the rules on pollution were looser.",
+     "lead": "I put doors on cars for twenty years. Then they said wages were lower in Mexico. What did that lead to?",
+     "said": "Yes, my job moved. I hope whoever got my locker liked the sticker on it."
+    },
+    {
+     "cause": "Wages were lower and English was spoken in India",
+     "why": "Calls had become so cheap that someone in India could help a customer in the United States.",
+     "lead": "My daughter answered phones. Then the company looked at India. What did that lead to?",
+     "said": "Yes, hers too. She called once to complain, and ended up talking for an hour."
+    },
+    {
+     "term": "Multinational company",
+     "wrong": [
+      "Firm owned by the governments of several nations",
+      "Firm that sells only goods made at home",
+      "Firm that lends money to nations in debt"
+     ],
+     "why": "One car could have parts from many countries, each made wherever it cost least.",
+     "lead": "My boss's boss's boss lived across an ocean. A multinational company. What does that mean?",
+     "said": "Yes, everywhere at once. I asked where the head office was. Nobody was sure.",
+     "ask": "What is a multinational company?"
+    },
+    {
+     "term": "Guest workers",
+     "wrong": [
+      "Tourists who took short jobs to pay for a trip",
+      "Managers sent abroad to run new factories",
+      "Students paid to study in the United States"
+     ],
+     "why": "Europe needed workers in the 1950s and 1960s, and many who came for a while stayed for good.",
+     "lead": "A sailor here had an uncle building cars in Germany, far from home. A guest worker. What were they?",
+     "said": "Yes, guests. He said his uncle stayed for thirty years. That is a long visit.",
+     "ask": "Who were the guest workers?"
+    }
+   ]
+  }
+ ],
+ "rising": [
+  {
+   "id": "mender",
+   "at": [
+    32,
+    21
+   ],
+   "name": "A bicycle mender",
+   "asker": "The bicycle mender",
+   "look": {
+    "skin": "fair",
+    "tunic": "#4a5a7a",
+    "legs": "#4a5a7a",
+    "hat": "cap",
+    "hatCol": "#4a5a7a",
+    "hair": "#3a3a44",
+    "sash": "#3a3a44",
+    "item": "hammer"
+   },
+   "questions": [
+    {
+     "cause": "China opened its economy after Mao's death",
+     "why": "From 1978 leaders allowed more private business and foreign trade, and exports grew fast.",
+     "lead": "My street was all bicycles. Then Mao died and the doors opened. What did that lead to?",
+     "said": "Yes, so fast! I fixed bicycles, then motorbikes. Then they paved over my shop."
+    },
+    {
+     "cause": "China burned more and more coal",
+     "why": "Coal ran the new factories and power plants, and its gases trap heat around the whole world.",
+     "lead": "Every new factory burned coal. I wiped black dust off my tools each night. What did it lead to?",
+     "said": "Yes, for the whole world. I thought the dust was only my problem."
+    },
+    {
+     "term": "Yellow Dragon",
+     "wrong": [
+      "Name for the walls around old Chinese cities",
+      "Name for the fast trains between Chinese cities",
+      "Name for the river that floods north China"
+     ],
+     "why": "Factories grew faster than the rules that were meant to keep the air clean.",
+     "lead": "Some mornings I could not see across the street. We said the Yellow Dragon had come. What was it?",
+     "said": "Yes, the bad air. My grandson drew the sun, and he made it brown.",
+     "ask": "What was the Yellow Dragon?"
+    },
+    {
+     "term": "One-child policy",
+     "wrong": [
+      "Chinese rule that sent one child per family to farms",
+      "Chinese rule that paid for one child's schooling",
+      "Chinese rule that let one child move to the city"
+     ],
+     "why": "It slowed population growth, and it also left China with many old people and fewer young ones.",
+     "lead": "I had five brothers. My son had none, because of the one-child policy. What was it?",
+     "said": "Yes, just one. We spoiled him terribly. He had a very shiny bicycle.",
+     "ask": "What was the one-child policy?"
+    }
+   ]
+  }
+ ]
+}

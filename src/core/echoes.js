@@ -42,6 +42,9 @@ function addFaint(S, e) {
   e.ghost = { x: e.x, y: e.y, img: S.add.image(e.x, e.y, e.key).setOrigin(0.5, 1) };
   e.ghost.img.setInteractive({ useHandCursor: true }).on('pointerdown', () => help(S, e));
   S.layer.add(e.ghost.img);
+  // Its own faint light, above the darkness of a night scene.
+  e.ghost.shine = S.add.image(e.x, e.y, e.key).setOrigin(0.5, 1).setBlendMode('ADD');
+  S.topLayer.add(e.ghost.shine);
 }
 
 function flicker(g, time) {
@@ -182,12 +185,13 @@ function drawGhost(S, e) {
   g.img.setFlipX(S.px < g.x);
   hover(S, g, S.frame(e.key, false, false));
   g.img.zy = e.y;
+  g.shine.setTexture(g.img.texture.key).setPosition(g.img.x, g.img.y).setFlipX(g.img.flipX).setAlpha(g.img.alpha * 0.4);
   [g.aura.glow, ...g.aura.motes].forEach(o => o.setAlpha(o.alpha * g.img.alpha));
 }
 
 function removeGhost(e) {
   if (!e.ghost) return;
-  const { img, aura } = e.ghost;
-  [img, aura.glow, ...aura.motes].forEach(o => o.destroy());
+  const { img, shine, aura } = e.ghost;
+  [img, shine, aura.glow, ...aura.motes].forEach(o => o.destroy());
   e.ghost = null;
 }
