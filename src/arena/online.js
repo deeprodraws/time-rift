@@ -1,18 +1,22 @@
 // The Knowledge Arena over the internet: Deep Archive
-// with 2 to 4 computers and a room code. Mixed into ArchiveScene.
+// with 2 to 10 computers and a room code. Mixed into ArchiveScene.
 //
 // The host's browser is the only one that runs arena/rules.js. It writes what
 // everyone may see to /rooms/{CODE}/state. The others type into their own seat,
 // /rooms/{CODE}/players/{uid}/say, which only they can write, so nobody can
 // answer for someone else. The existing database rules already allow all of it.
 
-import { Room, MAX_PLAYERS } from '../net/Room.js';
+import { CLASSES, CLASS_ORDER } from '../config.js';
+import { heroKey, faceKey, myTone, toneSquares } from '../core/skin.js';
+import { Room, ARENA_PLAYERS } from '../net/Room.js';
 import { makeAnswerField } from './field.js';
 import { UNITS } from './units.js';
+import { COLORS } from './seats.js';
 import { startMatch, submit, tick, view, resume, setConnected } from './rules.js';
 import { sfx } from '../core/sfx.js';
 
 const NAME_KEY = 'timeRiftName';      // the same as the lobby's
+const HERO_KEY = 'timeRiftArenaHero';
 const HEARTBEAT = 500;
 const TITLES = { archive: 'The Deep Archive' };
 
@@ -76,6 +80,19 @@ export const online = {
   // Back to the page this player came in by.
   showSetup(message) { if (this.joining) this.showJoin(message); else this.showHost(message); },
 
+  // The hero picked last time, or the one this player came in with.
+  myHero() {
+    let id = null;
+    try { id = localStorage.getItem(HERO_KEY); } catch (e) { /* private mode */ }
+    return CLASSES[id] ? id : CLASSES[this.cls] ? this.cls : CLASS_ORDER[0];
+  },
+
+  pickHero(id) {
+    try { localStorage.setItem(HERO_KEY, id); } catch (e) { /* private mode */ }
+    this.cls = id;
+    this.net.room.setClass(id);
+  },
+
   netName() {
     const name = this.field.value.trim().slice(0, 12);
     if (!name) { this.netStatus.setText('Type a name first'); return null; }
@@ -85,14 +102,14 @@ export const online = {
 
   netHost() {
     const name = this.netName();
-    if (name && this.units.size) this.netConnect(() => Room.create({ id: 'arena-' + this.mode, title: TITLES[this.mode] }, name), 'Making a room...');
+    if (name && this.units.size) this.netConnect(() => Room.create({ id: 'arena-' + this.mode, title: TITLES[this.mode] }, name, this.myHero()), 'Making a room...');
   },
 
   netJoin() {
     const name = this.netName(), code = this.codeField.value.trim().toUpperCase();
     if (!name) return;
     if (code.length !== 4) { this.netStatus.setText('Room codes have 4 letters'); return; }
-    this.netConnect(() => Room.join(code, name, 'arena'), 'Joining ' + code + '...');
+    this.netConnect(() => Room.join(code, name, 'arena', this.myHero()), 'Joining ' + code + '...');
   },
 
   async netConnect(open, waiting) {
@@ -116,7 +133,7 @@ export const online = {
   },
 
   netEnter(room) {
-    this.net = { room, uids: [], tones: [], g: 0, k: 0, said: 0, seen: {}, sent: 0 };
+    this.net = { room, uids: [], tones: [], heroes: [], g: 0, k: 0, said: 0, seen: {}, sent: 0 };
     this.mode = room.meta.chapterId.split('-')[1];
     const { api } = room.fb;
     this.net.off = api.onValue(room.ref('state'), snap => { if (snap.exists()) this.netState(JSON.parse(snap.val())); });
@@ -150,24 +167,40 @@ export const online = {
   // ---------- the waiting room ----------
 
   showRoom() {
-    const room = this.net.room, seats = room.seats().slice(0, MAX_PLAYERS);
+    const room = this.net.room, seats = room.seats().slice(0, ARENA_PLAYERS), me = room.players[room.uid];
     this.clearPage();
     this.match = null;
     this.inRoom = true;
-    this.board(64, 18, 352, 56);
-    this.say(240, 37, TITLES[this.mode], { title: true, size: 12, ox: 0.5, oy: 0.5, color: '#ffd75e' });
-    this.say(240, 59, 'Room code:  ' + room.code.split('').join(' '), { ox: 0.5, oy: 0.5, color: '#7df0ff' });
-    this.shade(82, 178);
-    for (let i = 0; i < MAX_PLAYERS; i++) {
-      const p = seats[i];
-      const tag = p ? (p.uid === room.meta.hostId ? ' (host)' : '') + (p.uid === room.uid ? ' - you' : '') : '';
-      this.say(240, 98 + i * 20, p ? p.name + tag : 'open seat', { ox: 0.5, oy: 0.5, color: p ? '#ffffff' : '#6d6796' });
+    this.board(64, 14, 352, 50);
+    this.say(240, 30, TITLES[this.mode], { title: true, size: 12, ox: 0.5, oy: 0.5, color: '#ffd75e' });
+    this.say(240, 51, 'Room code:  ' + room.code.split('').join(' '), { ox: 0.5, oy: 0.5, color: '#7df0ff' });
+    this.shade(70, 196);
+
+    for (let i = 0; i < ARENA_PLAYERS; i++) {
+      const p = seats[i], x = 52 + Math.floor(i / 5) * 194, y = 84 + (i % 5) * 18;
+      if (!p) { this.say(x + 22, y, 'open seat', { oy: 0.5, color: '#6d6796' }); continue; }
+      const face = this.add.image(x + 8, y, faceKey(this, CLASSES[p.cls] ? p.cls : CLASS_ORDER[0], p.tone));
+      this.page.add(face.setScale(16 / face.height));
+      const tag = (p.uid === room.meta.hostId ? ' (host)' : '') + (p.uid === room.uid ? ' - you' : '');
+      this.say(x + 22, y, p.name + tag, { oy: 0.5, color: COLORS[i] });
     }
+
+    // Pick a hero. Two players may pick the same one.
+    const w = Math.min(64, Math.floor(272 / CLASS_ORDER.length));
+    CLASS_ORDER.forEach((id, i) => {
+      const x = 48 + i * w, on = me && me.cls === id;
+      this.btn(x, 172, w - 4, 52, '', () => this.pickHero(id), on ? { fill: 0x3a2d6a, stroke: 0xffffff } : { stroke: 0x55506a });
+      const art = this.add.image(x + (w - 4) / 2, 210, heroKey(this, id, myTone())).setOrigin(0.5, 1);
+      this.page.add(art.setScale(Math.min(1, 34 / art.height)));
+      this.say(x + (w - 4) / 2, 216, CLASSES[id].name, { size: 12, ox: 0.5, oy: 0.5, color: on ? '#ffffff' : CLASSES[id].css });
+    });
+    this.say(334, 182, 'Skin', { oy: 0.5, color: '#ffd75e' });
+    this.page.add(toneSquares(this, 334, 202, 16, t => room.setTone(t)));
+
     const ready = seats.length >= 2;
-    if (!room.isHost) this.say(240, 196, 'Waiting for the host to start...', { ox: 0.5, oy: 0.5, color: '#c9b8ff' });
-    else if (ready) this.btn(140, 184, 200, 26, 'START', () => this.netStart(), { fill: 0x1f6b3a, hover: 0x2f8f52, title: true });
-    else this.say(240, 196, 'Waiting for another player...', { ox: 0.5, oy: 0.5, color: '#c9b8ff' });
-    this.btn(180, 236, 120, 18, 'Leave room', () => this.showSetup());
+    this.btn(48, 234, 100, 22, 'Leave room', () => this.showSetup());
+    if (room.isHost && ready) this.btn(232, 232, 200, 26, 'START', () => this.netStart(), { fill: 0x1f6b3a, hover: 0x2f8f52, title: true });
+    else this.say(332, 245, room.isHost ? 'Waiting for another player...' : 'Waiting for the host to start...', { ox: 0.5, oy: 0.5, color: '#c9b8ff' });
   },
 
   // Someone joined, left or typed.
@@ -198,11 +231,12 @@ export const online = {
   // ---------- the host ----------
 
   netStart() {
-    const net = this.net, room = net.room, seats = room.seats().slice(0, MAX_PLAYERS);
+    const net = this.net, room = net.room, seats = room.seats().slice(0, ARENA_PLAYERS);
     const { api } = room.fb;
     if (seats.length < 2) { api.update(room.ref('meta'), { status: 'lobby' }); this.showRoom(); return; }
     net.uids = seats.map(p => p.uid);
     net.tones = seats.map(p => p.tone || 0);
+    net.heroes = seats.map(p => CLASSES[p.cls] ? p.cls : CLASS_ORDER[0]);
     net.g = Date.now();
     net.k = 0;
     net.seen = {};
@@ -217,7 +251,7 @@ export const online = {
     const net = this.net, room = net.room;
     net.sent = this.clock;
     room.fb.api.set(room.ref('state'), JSON.stringify({
-      g: net.g, k: ++net.k, t: Math.round(this.clock), uids: net.uids, tones: net.tones,
+      g: net.g, k: ++net.k, t: Math.round(this.clock), uids: net.uids, tones: net.tones, heroes: net.heroes,
       s: view(this.match, this.clock), ev: events
     })).catch(() => {});
   },
@@ -247,7 +281,7 @@ export const online = {
     if (!fresh && p.k <= net.k) return;
     // Arrived after the match was already over: stay in the waiting room.
     if (fresh && p.s.phase === 'over') return;
-    Object.assign(net, { g: p.g, k: p.k, uids: p.uids, tones: p.tones });
+    Object.assign(net, { g: p.g, k: p.k, uids: p.uids, tones: p.tones, heroes: p.heroes });
     this.match = p.s;
     this.clock = p.t;
     if (fresh) this.showTable();

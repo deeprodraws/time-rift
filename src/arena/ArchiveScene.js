@@ -1,6 +1,6 @@
 // The Knowledge Arena's hall. First you pick a game. The Deep Archive is played
-// here by 2 to 4 friends, each on their own computer (online.js): your own timer,
-// a wrong answer costs a life, until one player has a life left.
+// here by 2 to 10 friends, each on their own computer (online.js): your own timer,
+// running out of time costs a heart, until one player has a heart left.
 // The Descent (solo) is its own scene: arena/DescentScene.js.
 // This file only draws and listens. Every decision is in arena/rules.js, so a
 // room host can run the same rules.
@@ -23,6 +23,7 @@ import { sheetFor, heroFrame, DIR_SOUTH } from '../core/heroanim.js';
 import { chaptersFor, startedUnits } from './units.js';
 import { rand } from '../core/util.js';
 import { addFire, lightTex } from './fire.js';
+import { seatAt, topFor, COLORS, TINT } from './seats.js';
 import { makeContext, tick, submit, summary, RULES } from './rules.js';
 import { paintArena, paintLip, paintFans, paintPillar, rowY, PIT, TORCHES, BRAZIERS, BRAZIER_Y } from './archiveart.js';
 import { makeHallLife, makeBeam } from './halllife.js';
@@ -33,12 +34,6 @@ import DescentScene from './DescentScene.js';
 import { online } from './online.js';
 
 const ORDER = ['descent', 'archive'];     // keys 1, 2
-const COLORS = ['#ff9a9a', '#9be79b', '#a9c8ff', '#ffe27a'];
-const TINT = [0xff9a9a, 0x9be79b, 0xa9c8ff, 0xffe27a];
-// pillar tops: full lives stand high, each lost life is a step down
-const TOP = 172, STEP = 14;
-const seatX = (i, n) => Math.round(240 + (i - (n - 1) / 2) * 104);
-const topY = lives => TOP + (RULES.lives - lives) * STEP;
 const slot = i => ({ x: 24 + (i % 4) * 110 + 51, y: 82 + Math.floor(i / 4) * 20 });
 const STAIRS = { x: 648, y: 170 };    // in front of the Knowledge Arena door on Rift Island (was the stairs)
 
@@ -168,7 +163,7 @@ export default class ArchiveScene extends Phaser.Scene {
     this.say(240, 48, 'Two games of what you know. Pick one.', { ox: 0.5, oy: 0.5, color: '#c9b8ff' });
     [
       ['descent', 'The Descent', 'Solo', '7 questions. The rarer your answer, the deeper you sink through time.', 0x7df0ff],
-      ['archive', 'The Deep Archive', '2 to 4 friends', 'Take turns. A wrong answer drops your pillar.', 0xb08aff]
+      ['archive', 'The Deep Archive', '2 to 10 friends', 'Take turns. Too slow and your pillar drops.', 0xb08aff]
     ].forEach(([id, name, who, what, color], i) => {
       const x = 97 + i * 147, y = 72, w = 138, h = 166, mid = x + w / 2;
       const card = this.add.rectangle(x, y, w, h, 0x120e1c, 0.94).setOrigin(0).setStrokeStyle(2, color).setInteractive({ useHandCursor: true });
@@ -227,23 +222,27 @@ export default class ArchiveScene extends Phaser.Scene {
     });
 
     const seats = s.players.map((p, i) => {
-      const x = seatX(i, n), cls = CLASS_ORDER[i % 4];
-      const root = this.add.container(x, TOP);
-      const pillar = this.add.image(0, -8, paintPillar(this)).setOrigin(0.5, 0);
-      const ring = this.add.ellipse(0, 0, 50, 12).setStrokeStyle(2, TINT[i]);
-      const key = heroKey(this, cls, this.net.tones[i]), sheet = sheetFor(this, key);
+      const at = seatAt(i, n), k = at.size, x = at.x;
+      const root = this.add.container(x, at.top);
+      const pillar = this.add.image(0, -8 * k, paintPillar(this)).setOrigin(0.5, 0).setScale(k);
+      const ring = this.add.ellipse(0, 0, 50 * k, 12 * k).setStrokeStyle(2, TINT[i]);
+      const key = heroKey(this, this.net.heroes[i], this.net.tones[i]), sheet = sheetFor(this, key);
       const hero = this.add.image(0, 3, sheet || key, sheet ? heroFrame(DIR_SOUTH, 0) : undefined).setOrigin(0.5, 1);
-      hero.setScale(Math.min(2, 44 / hero.height));
-      const name = txt(this, 0, 16, p.name, { ox: 0.5, oy: 0.5, color: COLORS[i] }).setStroke('#120a18', 3);
-      const hearts = Array.from({ length: RULES.lives }, (_, k) => txt(this, (k - 1) * 13, 29, '\u2665', { ox: 0.5, oy: 0.5, color: '#ff5a6e' }).setStroke('#120a18', 3));
-      const deep = txt(this, 0, 41, '', { size: 12, ox: 0.5, oy: 0.5, color: '#7df0ff' }).setStroke('#120a18', 3);
-      root.add([pillar, ring, hero, name, ...hearts, deep]);
+      hero.setScale(Math.min(2, at.tall / hero.height));
+      const name = txt(this, 0, 16 * k, p.name, { size: at.font, ox: 0.5, oy: 0.5, color: COLORS[i] }).setStroke('#120a18', 3);
+      const hearts = Array.from({ length: RULES.maxLives }, () => txt(this, 0, 29 * k, '\u2665', { size: at.font, ox: 0.5, oy: 0.5, color: '#ff5a6e' }).setStroke('#120a18', 3));
+      // the heart meter: full is an extra heart
+      const wide = 40 * k, meterBack = this.add.rectangle(0, 41 * k, wide + 2, 5, 0x120a18).setStrokeStyle(1, 0x55506a);
+      const meter = this.add.rectangle(-wide / 2, 41 * k, wide, 3, 0x7df0ff).setOrigin(0, 0.5);
+      root.add([pillar, ring, hero, name, ...hearts, meterBack, meter]);
       this.pit.add(root);
       // rise out of the pit
-      root.y = TOP + 110;
-      this.tweens.add({ targets: root, y: TOP, delay: 150 * i, duration: 700, ease: 'Back.easeOut' });
-      return { root, ring, hero, hearts, deep, x, lives: RULES.lives, fallen: false };
+      root.y = at.top + 110;
+      this.tweens.add({ targets: root, y: topFor(at, p.lives), delay: Math.min(150, 900 / n) * i, duration: 700, ease: 'Back.easeOut' });
+      return { root, ring, hero, hearts, meter, x, at, fallen: false };
     });
+    // the back row stands behind the front row
+    seats.filter(q => !q.at.back).forEach(q => this.pit.bringToTop(q.root));
 
     const banner = this.say(240, 112, '', { ox: 0.5, oy: 0.5, color: '#ffffff', align: 'center', wrap: 420, spacing: -2 }).setStroke('#120a18', 5);
     const word = this.say(240, 242, '', { ox: 0.5, oy: 0.5, color: '#ffffff' }).setStroke('#120a18', 4);
@@ -294,18 +293,20 @@ export default class ArchiveScene extends Phaser.Scene {
         if (e.rarity === 'deep') this.cameras.main.flash(250, 60, 160, 200);
         L.reason = '';
       } else if (e.type === 'used') { hallSfx.play('reject'); word('Already in the book. Try another.', '#ffd75e'); }
+      else if (e.type === 'miss') { hallSfx.play('reject'); word('Not in the archive. Try again!', '#ffd75e'); }
       else if (e.type === 'vague') { hallSfx.play('vague'); word('Which one? Type more of it.', '#ffd75e'); }
       else if (e.type === 'hurt') {
         hallSfx.play('hurt');
         this.cameras.main.shake(260, 0.012);
         for (const f of this.fans) f.up = 0;          // the crowd sits down hard
         this.drop(e.seat, e.lives);
-        const why = e.why === 'burst' ? 'It burst!' : e.why === 'timeout' ? 'Out of time!' : 'Not in the archive.';
-        L.reason = `${why}\n${who(e.seat)} loses a life.`;
-        word(`${why} ${who(e.seat)} loses a life.`, '#ff8a8a');
+        const why = 'Out of time!';
+        L.reason = `${why}\n${who(e.seat)} loses a heart.`;
+        word(`${why} ${who(e.seat)} loses a heart.`, '#ff8a8a');
       } else if (e.type === 'heal') {
         sfx.play('heal');
-        floatText(this, L.seats[e.seat].x + 56, 190, 'Life restored!', '#7df0ff');
+        floatText(this, L.seats[e.seat].x, L.seats[e.seat].root.y - 40, 'Extra heart!', '#7df0ff');
+        this.lift(e.seat, e.lives);
       } else if (e.type === 'out') { L.reason = `${who(e.seat)} is out!`; this.fall(e.seat); }
       else if (e.type === 'turn') {
         hallSfx.play('turn');
@@ -344,12 +345,18 @@ export default class ArchiveScene extends Phaser.Scene {
   // A lost life: the pillar grinds one step down, throwing up dust.
   drop(i, lives) {
     const seat = this.live.seats[i];
-    seat.lives = lives;
-    if (!lives) return;
+    if (!lives || lives > 1) return;
     this.tweens.killTweensOf(seat.root);
-    this.tweens.add({ targets: seat.root, y: topY(lives), duration: 600, ease: 'Bounce.easeOut' });
+    this.tweens.add({ targets: seat.root, y: topFor(seat.at, lives), duration: 600, ease: 'Bounce.easeOut' });
     burst(this, seat.x, PIT.y + 16, 0x8d82c0, 18, 50);
     hallSfx.play('pillar');
+  }
+
+  // An extra heart: the pillar climbs back up.
+  lift(i, lives) {
+    const seat = this.live.seats[i];
+    this.tweens.killTweensOf(seat.root);
+    this.tweens.add({ targets: seat.root, y: topFor(seat.at, lives), duration: 500, ease: 'Back.easeOut' });
   }
 
   // Out: the player tumbles off and the pillar sinks out of sight.
@@ -472,7 +479,7 @@ export default class ArchiveScene extends Phaser.Scene {
     const whole = s.phase === 'turn' ? s.deadline - s.turnStart : 1;
     const left = s.phase === 'turn' ? Math.max(0, s.deadline - this.clock) : 0;
     L.time.scaleX = s.phase === 'turn' ? left / whole : 1;
-    L.time.setFillStyle(s.phase !== 'turn' ? 0x6d6796 : left < 5000 ? 0xff5a4a : left < 9000 ? 0xffc04a : 0x8fe88f);
+    L.time.setFillStyle(s.phase !== 'turn' ? 0x6d6796 : left < whole * 0.3 ? 0xff5a4a : left < whole * 0.5 ? 0xffc04a : 0x8fe88f);
     L.seconds.setText(s.phase === 'turn' && this.mode === 'archive' ? String(Math.ceil(left / 1000)) : '');
 
     const skip = Math.max(0, s.used.length - L.tablets.length);      // the newest eight
@@ -499,12 +506,13 @@ export default class ArchiveScene extends Phaser.Scene {
       const p = s.players[i], mine = s.seat === i && s.phase !== 'over' && !p.out;
       if (mine && s.phase === 'turn') lit = seat;
       seat.ring.setVisible(mine || (s.phase === 'over' && s.winner === i)).setScale(1 + 0.08 * Math.sin(time / 160));
-      seat.hearts.forEach((h, k) => h.setColor(k < p.lives ? '#ff5a6e' : '#4a4460'));
+      const show = Math.max(RULES.lives, p.lives), gap = seat.at.font * 0.72;
+      seat.hearts.forEach((h, k) => h.setVisible(k < show).setX((k - (show - 1) / 2) * gap).setColor(k < p.lives ? '#ff5a6e' : '#4a4460'));
       if (!seat.fallen) seat.hero.setY(3 - (mine && Math.sin(time / 160) > 0 ? 2 : 0) - (s.winner === i ? Math.round(Math.abs(Math.sin(time / 180)) * 8) : 0));
-      seat.deep.setText(p.deep && !p.out ? '\u2605'.repeat(p.deep) + ' deep' : '');
+      seat.meter.scaleX = p.out ? 0 : p.meter / RULES.meter;
     });
     this.warn(s, left);
-    this.spot(lit, left < 5000);
+    this.spot(lit, left < whole * 0.3);
   }
 }
 

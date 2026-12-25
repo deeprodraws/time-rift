@@ -20,11 +20,14 @@ import { makeArchive, judge, RARITIES, MAX_LENGTH } from './match.js';
 export const MAX_TYPED = MAX_LENGTH;
 
 export const RULES = {
-  minPlayers: 2, maxPlayers: 4, lives: 3,
+  minPlayers: 2, maxPlayers: 10, lives: 2, maxLives: 5,
   reading: 3000, cooldown: 500,
-  turnFirst: 20000, turnStep: 2000, turnLeast: 12000,   // Deep Archive
+  turnFirst: 20000, turnStep: 2000, turnLeast: 12000,
   laps: 2,                                              // then a new question
-  deepToHeal: 2,                                        // deep answers that win back a life
+  crowd: 5,                                             // from this many players on, the quicker rules:
+  crowdFirst: 10000, crowdStep: 500, crowdLeast: 8000, crowdLaps: 1,
+  points: { common: 20, uncommon: 60, deep: 100 },      // rarer answers fill the heart meter faster
+  meter: 600,                                           // a full meter is an extra heart
   idleOut: 2,                                           // silent turns before removal
   skipAway: 10000, dropAway: 60000                      // lost connection
 };
@@ -40,12 +43,12 @@ export function poolFor(ctx, chapters) {
 
 export function startMatch(ctx, { mode, names, chapters, now, seed = 1 }) {
   if (mode !== 'archive') throw new Error('unknown mode ' + mode);
-  if (names.length < RULES.minPlayers || names.length > RULES.maxPlayers) throw new Error('2 to 4 players');
+  if (names.length < RULES.minPlayers || names.length > RULES.maxPlayers) throw new Error('2 to 10 players');
   const pool = poolFor(ctx, chapters);
   if (!pool.length) throw new Error('no questions for those chapters');
   const s = {
     mode, pool, asked: [], number: 0, seed: seed >>> 0 || 1,
-    players: names.map((name, seat) => ({ seat, name, lives: RULES.lives, out: false, idle: 0, deep: 0, away: null, lastTry: -RULES.cooldown })),
+    players: names.map((name, seat) => ({ seat, name, lives: RULES.lives, out: false, idle: 0, meter: 0, away: null, lastTry: -RULES.cooldown })),
     seat: 0, turn: 0, phase: 'reading', prompt: null, used: [], log: [], winner: null,
     readEnd: 0, turnStart: 0, deadline: null
   };
@@ -89,9 +92,8 @@ export function submit(s, ctx, { seat, turn, text }, now) {
   const r = judge(ctx.archive, ctx.prompts[s.prompt], text, new Set(s.used.map(u => u.id)));
   if (r.status === 'used' || r.status === 'vague') {      // try again, free
     events.push({ type: r.status, seat });
-  } else if (r.status === 'no') {
+  } else if (r.status === 'no') {                         // the clock is the only danger
     events.push({ type: 'miss', seat });
-    loseLife(s, ctx, p, now, events, 'wrong');
   } else {
     accept(s, ctx, p, r, now, events);
   }
@@ -168,11 +170,18 @@ function nextPrompt(s, ctx, now, events) {
   events.push({ type: 'prompt', prompt: s.prompt, number: s.number });
 }
 
+// Set by how many started, so the pace never slows down as players fall.
+const crowded = s => s.players.length >= RULES.crowd;
+function turnTime(s) {
+  const [first, step, least] = crowded(s) ? [RULES.crowdFirst, RULES.crowdStep, RULES.crowdLeast] : [RULES.turnFirst, RULES.turnStep, RULES.turnLeast];
+  return Math.max(least, first - step * (s.number - 1));
+}
+
 function beginTurn(s, now, events) {
   s.phase = 'turn';
   s.turn++;
   s.turnStart = now;
-  s.deadline = now + Math.max(RULES.turnLeast, RULES.turnFirst - RULES.turnStep * (s.number - 1));
+  s.deadline = now + turnTime(s);
   events.push({ type: 'turn', seat: s.seat, turn: s.turn });
 }
 
@@ -181,18 +190,16 @@ function accept(s, ctx, p, r, now, events) {
   s.used.push(answer);
   s.log.push({ ...answer, prompt: s.prompt });
   events.push({ type: 'accept', ...answer });
-  if (r.rarity === 'deep') {   // deep answers heal (tested in test_rules.mjs)
-    p.deep = Math.min(RULES.deepToHeal, p.deep + 1);
-    if (p.deep === RULES.deepToHeal && p.lives < RULES.lives) {
-      p.lives++;
-      p.deep = 0;
-      events.push({ type: 'heal', seat: p.seat });
-    }
+  p.meter = Math.min(RULES.meter, p.meter + RULES.points[r.rarity]);
+  if (p.meter === RULES.meter && p.lives < RULES.maxLives) {
+    p.lives++;
+    p.meter = 0;
+    events.push({ type: 'heal', seat: p.seat, lives: p.lives });
   }
   s.seat = nextSeat(s, p.seat, now);
   const q = ctx.prompts[s.prompt];
   const spent = s.used.length >= RARITIES.reduce((n, k) => n + q.answers[k].length, 0);
-  const lapped = s.used.length >= RULES.laps * alive(s).length;
+  const lapped = s.used.length >= (crowded(s) ? RULES.crowdLaps : RULES.laps) * alive(s).length;
   if (spent || lapped) nextPrompt(s, ctx, now, events);
   else beginTurn(s, now, events);
 }
