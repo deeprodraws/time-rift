@@ -23,6 +23,8 @@
 export { overseer as arena } from './overseer.js';
 import { skipButton } from '../../core/testmode.js';
 import { paintArt, gameBackdrop, paintGround } from './art.js';
+import { buildWorld, tickWorld, paintWorlds } from '../../core/worldkit.js';
+import { WORLDS } from './worlds.js';
 import { dressPanel } from '../ch4/gamepanel.js';
 import { TILE } from '../../core/tiles.js';
 import { txt, burst, floatText } from '../../core/ui.js';
@@ -63,7 +65,7 @@ const ty = y => y * TILE + 14;
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const flags = S => S.state.flags;
 
-export function boot(scene) { paintArt(scene); }
+export function boot(scene) { paintWorlds(scene, WORLDS); paintArt(scene); }
 
 // ---------------------------------------------------------------- set up
 
@@ -143,10 +145,12 @@ export function enterArea(S, id) {
   // A load does not travel between times and places.
   if (f[P + 'carrying'] && f[P + 'carryArea'] !== id) dropLoad(S);
 
-  ownGround(S, id, area);
+  const world = WORLDS[id];   // the painted place, see worlds.js
+  st.scene = world ? buildWorld(S, world) : null;
+  if (!world) ownGround(S, id, area);
 
   // Buildings, machines and props, each with its own shading and shadow.
-  for (const [key, x, y, opt] of c.decor || []) {
+  if (!world) for (const [key, x, y, opt] of c.decor || []) {
     const img = S.add.image(tx(x) + ((opt && opt.dx) || 0), y * TILE + 16, key).setOrigin(0.5, 1);
     if (opt && opt.flat) img.zy = -5e7;   // laid on the ground: everyone walks over it
     S.layer.add(img);
@@ -169,8 +173,8 @@ export function enterArea(S, id) {
     S.topLayer.add(mark);
   }
 
-  for (const [x, y] of c.over || []) S.topLayer.add(S.add.image(tx(x), ty(y) - 40, 'c17_overpipe').setAlpha(0.92));
-  weather(S, id);
+  if (!world) for (const [x, y] of c.over || []) S.topLayer.add(S.add.image(tx(x), ty(y) - 40, 'c17_overpipe').setAlpha(0.92));
+  if (!world || world.smog) weather(S, id);
 
   // Drop spots: a gold ring on the ground and a label over it.
   if (c.stations) st.stations = c.stations.map(s => {
@@ -299,6 +303,7 @@ export function update(S, time, dt) {
   if (!st || !st.c) return;
   depthSort(S);
   animate(S, dt);
+  if (st.scene) tickWorld(S, st.scene, time);
   lineCall(S);
   if (st.game && S.overlay !== st.game.root) st.game = null;   // closed some other way
   if (st.game) return;
