@@ -1,0 +1,151 @@
+{
+ "kongo": [
+  {
+   "id": "fisherman",
+   "at": [
+    2,
+    6
+   ],
+   "look": {
+    "skin": "dark",
+    "tunic": "#a87a3a",
+    "legs": "#6a4a32",
+    "hat": "none",
+    "hair": "#1e1a24",
+    "beard": "#1e1a24",
+    "sash": "#8a3a2e",
+    "boots": "#5a3a2a"
+   },
+   "name": "A villager",
+   "asker": "The villager",
+   "questions": [
+    {
+     "cause": "Nzinga Mvemba's subjects were being enslaved",
+     "page": "335",
+     "why": "He also tried to limit what the Portuguese could do in his kingdom.",
+     "lead": "People from my village went out in the morning and never came home. The king heard of it. What did he do?",
+     "said": "Yes, he tried. It matters to me that he tried. My sister was one of them."
+    },
+    {
+     "cause": "Portugal controlled Kongo's trade and contacts",
+     "page": "335",
+     "why": "Portugal was in charge of Kongo's trade and of its ties to the rest of the world.",
+     "lead": "Our king wanted to stop it. But every message to the outside went through the Portuguese. What came of it?",
+     "said": "Yes, only partly. One king against all those ships. I waited for my sister anyway."
+    },
+    {
+     "cause": "Plantations in Brazil began to develop",
+     "page": "336",
+     "why": "The great growth came after 1550. By 1600 no other trade on the African coast was as large.",
+     "lead": "Far away they were starting plantations in a place called Brazil. What did that do to us, here?",
+     "said": "Yes, more ships, and more after that. I stopped going down to the water."
+    }
+   ]
+  }
+ ],
+ "kumasi": [
+  {
+   "id": "yamfarmer",
+   "at": [
+    41,
+    4
+   ],
+   "look": {
+    "skin": "dark",
+    "robe": "#c8843a",
+    "hat": "scarf",
+    "hatCol": "#3a7a4a",
+    "hair": "#1e1a24",
+    "trim": "#3a7a4a",
+    "collar": "#c8843a",
+    "sash": "#8a3a2e"
+   },
+   "name": "A yam farmer",
+   "asker": "The yam farmer",
+   "questions": [
+    {
+     "cause": "Osei Tutu linked the clans under the golden stool",
+     "page": "343",
+     "why": "The stool was the symbol of the union, but the lands under him kept some power of their own.",
+     "lead": "Every clan here went its own way. Then came Osei Tutu and his golden stool. What did that do to us?",
+     "said": "Yes, one Asante. My husband's mother was from another clan. We had to be polite now."
+    },
+    {
+     "cause": "Firearms let states conquer their neighbors",
+     "page": "343",
+     "why": "Some historians call it the gun and slave cycle. It meant frequent war and broken societies.",
+     "lead": "Our soldiers had guns now, and the neighbors fell one after another. What came of that?",
+     "said": "Yes, people for guns, and guns for more people. I grew yams. I never asked where they all went."
+    },
+    {
+     "term": "Kente cloth",
+     "wrong": [
+      "Asante stool whose shape stood for the union of the clans",
+      "Benin metal casting that honors the ruler and his court",
+      "Indian textile that Asante traders bought for their gold"
+     ],
+     "page": "343, 354",
+     "why": "Blue stood for peace, silver for purity and red for sacrifice. Some patterns were only for the king.",
+     "lead": "The king had it at the yam festival, and I forgot to look at the yams. Kente. What was it?",
+     "said": "Yes, the colors! I stood there all day. I went home and looked at my brown field.",
+     "ask": "What was kente cloth?"
+    }
+   ]
+  }
+ ],
+ "elmina": [
+  {
+   "id": "captive",
+   "at": [
+    12,
+    5
+   ],
+   "look": {
+    "skin": "dark",
+    "robe": "#8a7a6a",
+    "hat": "none",
+    "hair": "#1e1a24",
+    "tresses": "#1e1a24",
+    "collar": "#8a7a6a",
+    "sash": "#5a4a3a"
+   },
+   "name": "A captive woman",
+   "asker": "The woman",
+   "questions": [
+    {
+     "term": "Middle Passage",
+     "wrong": [
+      "Overland route that took captives north across the Sahara",
+      "Coast road that linked the Portuguese forts and factories",
+      "Inland trail that brought captives down to the coast"
+     ],
+     "page": "350",
+     "why": "About 18 percent died on the way. Those who lived brought their languages, beliefs and memories.",
+     "lead": "I did not know that there was a name for what happened to me. The Middle Passage. What was it?",
+     "said": "Yes. I held a stranger's hand the whole way. I never learned her language. I never let go.",
+     "ask": "What was the Middle Passage?"
+    },
+    {
+     "term": "Triangular trade",
+     "wrong": [
+      "Gold to America, slaves to Europe, sugar and goods to Africa",
+      "Goods to America, sugar to Africa, slaves and gold to Europe",
+      "Sugar to Africa, goods to America, slaves and gold to Europe"
+     ],
+     "page": "339",
+     "why": "The European goods went to the coast of Africa, and then the triangle could begin again.",
+     "lead": "I was one part of something, and I never saw the rest of it. The triangular trade. What went where?",
+     "said": "Yes, three sides. Nobody ever told me that I was a side of something.",
+     "ask": "What was the triangular trade?"
+    },
+    {
+     "cause": "Ex-slaves like Equiano published their stories",
+     "page": "357",
+     "why": "Slaves who resisted also changed minds, as in the revolt on the ship Amistad in 1839.",
+     "lead": "Some of us lived to write it all down for others to read. What did their stories lead to?",
+     "said": "Yes, people listened at last. I could not write mine. Thank you for asking me."
+    }
+   ]
+  }
+ ]
+}

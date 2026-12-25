@@ -1,0 +1,148 @@
+{
+ "village": [
+  {
+   "id": "woodcutter",
+   "at": [
+    34,
+    21
+   ],
+   "look": {
+    "skin": "pale",
+    "tunic": "#8a7a5a",
+    "legs": "#4a4a44",
+    "hat": "fur",
+    "hair": "#8a6a42",
+    "beard": "#8a6a42",
+    "sash": "#a83a2e",
+    "boots": "#c8b48a"
+   },
+   "name": "A serf",
+   "asker": "The serf",
+   "questions": [
+    {
+     "cause": "Landlords pressed their peasants harder",
+     "page": "362",
+     "why": "The rules for those who stayed got tighter, so that there would be enough workers on the land.",
+     "lead": "The landlord wanted more from us every year. One night I heard my brother pack his things. What were people doing?",
+     "said": "Yes, he ran. I told them I had slept all night. I still have not slept."
+    },
+    {
+     "cause": "Alexis reformed the Church",
+     "page": "365",
+     "why": "Some were sent to southern Russia instead, and they helped to settle those lands for the tsar.",
+     "lead": "The tsar changed the church, and my neighbors would not accept it. What became of people like them?",
+     "said": "Yes, so far away. They kept the old faith there. The house next door stayed empty."
+    },
+    {
+     "term": "Razin's revolt",
+     "wrong": [
+      "Noble plot to win back the power that the boyars had lost",
+      "Church protest by believers who hated the new reforms",
+      "Tatar attack that tried to win back control of Moscow"
+     ],
+     "page": "365",
+     "why": "Serfs who ran away were harshly punished, and tsarist troops finally put the revolt down.",
+     "lead": "In 1670 people whispered one name after dark. Razin. What was his revolt?",
+     "said": "Yes, free! For a little while I said the word out loud. Then the tsar's troops came.",
+     "ask": "What was Razin's revolt?"
+    }
+   ]
+  }
+ ],
+ "petersburg": [
+  {
+   "id": "builder",
+   "at": [
+    23,
+    18
+   ],
+   "look": {
+    "skin": "fair",
+    "tunic": "#5a6a7a",
+    "legs": "#4a4a54",
+    "hat": "cap",
+    "hatCol": "#4a3a32",
+    "hair": "#a87a42",
+    "moustache": "#a87a42",
+    "sash": "#8a7a5a",
+    "boots": "#3a2a22",
+    "item": "hammer"
+   },
+   "name": "A dock builder",
+   "asker": "The builder",
+   "questions": [
+    {
+     "cause": "Peter won land on the Baltic from Sweden",
+     "page": "367",
+     "why": "Russia now had a window on the sea, with a port that was largely free of ice.",
+     "lead": "I was sent here to build by the sea, far from Moscow. Why here? What did the tsar's victory lead to?",
+     "said": "Yes, his new capital. He looked at the sea and saw a city. I looked down and saw wet boots."
+    },
+    {
+     "cause": "Peter wanted to change Russia's elite",
+     "page": "369",
+     "why": "Peter cut off their long sleeves himself in ceremonies. Only the upper class had to change.",
+     "lead": "The great nobles came here looking cold and unhappy. What had the tsar made them do?",
+     "said": "Yes, the beards! I kept mine for years. It was the only time I was glad to be poor."
+    },
+    {
+     "term": "Secret police",
+     "wrong": [
+      "Peter's guards who protected his ships from the Swedes",
+      "Peter's teachers who trained nobles in mathematics",
+      "Peter's council of nobles that helped him write new laws"
+     ],
+     "page": "366, 367",
+     "why": "Western kings did not go as far. The force lived on under other names into the twentieth century.",
+     "lead": "There are things I would not say out loud, not even now. The tsar had his secret police. What were they?",
+     "said": "Yes, hush. They even watched the clerks. I only ever talked about the weather.",
+     "ask": "What were the secret police?"
+    }
+   ]
+  }
+ ],
+ "court": [
+  {
+   "id": "maid",
+   "at": [
+    15,
+    7
+   ],
+   "look": {
+    "skin": "pale",
+    "robe": "#7a8aa0",
+    "hat": "scarf",
+    "hatCol": "#f1ece0",
+    "hair": "#a87a42",
+    "collar": "#f1ece0",
+    "sash": "#f1ece0",
+    "item": "tray"
+   },
+   "name": "A kitchen maid",
+   "asker": "The maid",
+   "questions": [
+    {
+     "cause": "Catherine gave nobles new powers over serfs",
+     "page": "372",
+     "why": "Serfs could be bought, sold, gambled away and punished. By 1800 half the peasants belonged to landlords.",
+     "lead": "The guests here said that the empress loved new ideas. I was a serf. What did her new laws mean for me?",
+     "said": "Yes, harsher. My master once lost a man in a game. A man, with a name. It was Ivan."
+    },
+    {
+     "cause": "The French Revolution broke out",
+     "page": "370",
+     "why": "She had sent nobles to tour the West, but she feared its politics and censored Russian writers too.",
+     "lead": "In 1789 there was news from France, and the guests stopped laughing. What did the empress do?",
+     "said": "Yes, no more of those books. I could not read them. I had only liked to hold them."
+    },
+    {
+     "cause": "Polish nobles could veto any law",
+     "page": "371",
+     "why": "It was done three times, in 1772, 1793 and 1795, and Russia took the largest share.",
+     "lead": "A lady from Poland cried in my kitchen. Any noble there could stop any law, she said. What did that lead to?",
+     "said": "Yes, until nothing was left. She asked me where she was from now. I did not know what to say."
+    }
+   ]
+  }
+ ]
+}
