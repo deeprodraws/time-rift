@@ -44,7 +44,9 @@ Ranking of all 81 areas: `docs/early-worlds-ranking.md`. Pictures: `tools/shots/
 - [x] D said to make them for the rest of the chapters
 - [x] Echoes in chapters 16 and 18 to 30: three people in each, all their lines in `data/echoes/<chapter>.json` (check: `python tools/check_echoes.py`, pictures: `tools/shots/echo_look.mjs`)
 - [ ] D plays a few of the new ones and says what feels off
-- [ ] Echoes in chapters 1 to 15, taking the place of the old wisps in 1 to 9 and 11
+- [x] Echoes in chapters 1 to 15 (three people in each), and the old wisps taken out of 1, 2, 4 to 9 and 11. In chapter 3 the `w` marks are raiders, so they stay
+- [x] Every echo question remade from the textbook only, each with its page number (check: `python tools/check_echoes.py --book Textbook.pdf`)
+- [ ] Chapter 3 quiz line to correct: "until the next winter" should be the winter of 1240 (p. 93)
 - When a chapter is repainted: run `node tools/shots/echoes.mjs CHAPTER off AREA` once, it fails if an echo can no longer be reached on foot. Move it with "at" in the json
 - When `echoes` meets `sfx`: both use E (echo and dash). The echo is built to take E first, so check that once after the merge
 

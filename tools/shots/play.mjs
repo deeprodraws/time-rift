@@ -4,7 +4,7 @@ const D = (process.env.SHOTS || (process.env.TEMP + '/timerift-shots')).replace(
 fs.mkdirSync(D + 'lf', { recursive: true });
 const ch = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', ...(process.env.GPU ? ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']), '--hide-scrollbars', '--mute-audio', '--disable-background-timer-throttling', `--user-data-dir=${prof}`, `--remote-debugging-port=${port}`, '--window-size=960,540', 'about:blank'], { stdio: 'ignore' });
 // LIMIT=90 : give up after that many seconds and close the browser (a run killed from outside leaves it open)
-if (process.env.LIMIT) setTimeout(() => { console.log('TIMED OUT', errs.slice(0, 2).join(' ')); cmd('Browser.close').catch(() => {}); setTimeout(() => { ch.kill(); process.exit(1); }, 1500); }, process.env.LIMIT * 1000).unref();
+if (process.env.LIMIT) setTimeout(() => { console.log('TIMED OUT', errs.slice(0, 2).join(' ')); cmd('Browser.close').catch(() => {}); setTimeout(async () => { ch.kill(); await tidy(); process.exit(1); }, 1500); }, process.env.LIMIT * 1000).unref();
 export const sleep = ms => new Promise(r => setTimeout(r, ms));
 let ws, id = 0; const wait = new Map(); export const errs = [];
 export async function open(url) {
@@ -35,4 +35,6 @@ export async function chapter(cid, area) {
   await hush();
 }
 export async function hush() { for (let i = 0; i < 20 && await ev(`return s.dialog.active`); i++) { await ev(`s.dialog.openedAt=0;s.dialog.advance()`); await sleep(60); } await ev(`if(s.banner){s.banner.destroy(true);s.banner=null}`); }
-export async function done() { if (errs.length) console.log('ERRORS', [...new Set(errs)].join('\n')); else console.log('no errors'); try { await Promise.race([cmd('Browser.close'), sleep(1500)]); } catch {} await sleep(400); ch.kill(); await sleep(300); try { fs.rmSync(prof, { recursive: true, force: true }); } catch {} process.exit(0); }
+// Chrome holds its folder for a moment after it closes, so keep trying: a folder left behind is about 50 MB
+async function tidy() { for (let i = 0; i < 20; i++) { await sleep(300); try { fs.rmSync(prof, { recursive: true, force: true }); return; } catch {} } console.log('LEFT BEHIND ' + prof); }
+export async function done() { if (errs.length) console.log('ERRORS', [...new Set(errs)].join('\n')); else console.log('no errors'); try { await Promise.race([cmd('Browser.close'), sleep(1500)]); } catch {} await sleep(400); ch.kill(); await tidy(); process.exit(0); }
