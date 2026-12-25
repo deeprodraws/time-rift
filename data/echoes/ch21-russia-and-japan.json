@@ -1,0 +1,162 @@
+{
+ "village": [
+  {
+   "id": "serf",
+   "at": [
+    32,
+    22
+   ],
+   "name": "A freed serf",
+   "asker": "The freed serf",
+   "look": {
+    "skin": "pale",
+    "tunic": "#8a6a4a",
+    "legs": "#5a4a3a",
+    "hat": "fur",
+    "hair": "#8a6a42",
+    "beard": "#8a6a42",
+    "sash": "#a83a2e",
+    "boots": "#c8b48a"
+   },
+   "questions": [
+    {
+     "cause": "Freed serfs had to pay for land they thought was theirs",
+     "why": "The payments went to the nobles and kept the peasants poor.",
+     "lead": "They read the paper in church. We were free! Then they told us we must pay for the land. What followed?",
+     "said": "Yes, we rose up. My family had plowed that field for a hundred years. Pay for it?"
+    },
+    {
+     "cause": "Russia needed a labor force that could move to new jobs",
+     "why": "Serfs were tied to one estate, but factories needed workers who could come to them.",
+     "lead": "My brother wanted factory work, but a serf could not leave. Russia needed workers. What did that lead to?",
+     "said": "Yes, freedom! My brother left the next morning. He forgot his hat."
+    },
+    {
+     "cause": "The West beat Russia with ships and guns in the Crimea",
+     "why": "The Western powers won because their industry was stronger, not because their soldiers were braver.",
+     "lead": "I was a soldier in the Crimea. Their guns reached us, and ours fell short. What did losing lead to?",
+     "said": "Yes, even the tsar saw it. We had courage enough. We did not have the guns."
+    },
+    {
+     "term": "Alexander II",
+     "wrong": [
+      "Tsar who crushed the Decembrists and feared change",
+      "Tsar who lost the war with Japan",
+      "Tsar who drove Napoleon out of Russia"
+     ],
+     "why": "He came to the throne during the Crimean War, and he ended serfdom in 1861.",
+     "lead": "My wife hung a picture of the tsar beside the stove. Alexander II. Why did we thank him?",
+     "said": "Yes, he freed us. We thanked him, and then we saw the bill.",
+     "ask": "Who was Alexander II?"
+    }
+   ]
+  }
+ ],
+ "petersburg": [
+  {
+   "id": "track",
+   "at": [
+    2,
+    24
+   ],
+   "name": "A track layer",
+   "asker": "The track layer",
+   "look": {
+    "item": "hammer",
+    "skin": "fair",
+    "tunic": "#4a5a6a",
+    "legs": "#3a3a44",
+    "hat": "cap",
+    "hatCol": "#3a3a44",
+    "hair": "#8a6a42",
+    "moustache": "#8a6a42",
+    "sash": "#3a2418"
+   },
+   "questions": [
+    {
+     "cause": "Russia built a huge railroad network",
+     "why": "Rails and engines need iron, engines burn coal, and trains could carry both across Russia.",
+     "lead": "I laid track until my hands were like leather. What did all those railroads lead to?",
+     "said": "Yes, iron and coal. Behind every rail I set down, a furnace was burning somewhere."
+    },
+    {
+     "cause": "Witte invited Western investors to build factories",
+     "why": "Russia had little money of its own to invest, so foreign money filled the gap.",
+     "lead": "The boss of my rail works spoke no Russian. Witte had invited men like him. What did that lead to?",
+     "said": "Yes, foreign owned. We learned one English word from him. Faster."
+    },
+    {
+     "cause": "Russia lost the war with Japan",
+     "why": "The defeat in 1905 showed how weak the government was, when people were already angry.",
+     "lead": "My son sailed off to fight Japan. We lost the war. What happened at home after that?",
+     "said": "Yes, everything stopped. No trains, no lamps. I put down my hammer too."
+    },
+    {
+     "term": "Trans-Siberian railroad",
+     "wrong": [
+      "Rail line linking Moscow with the Black Sea",
+      "Rail line that Japan built across Korea",
+      "Rail line linking Russia with Germany and France"
+     ],
+     "why": "It opened up Siberia and drew Russia into East Asia, where Japan also wanted power.",
+     "lead": "The longest job of my life was the Trans-Siberian railroad. Where did we build it? Where did it go?",
+     "said": "Yes, all the way to the ocean! I had never seen one. I took off my boots.",
+     "ask": "What was the Trans-Siberian railroad?"
+    }
+   ]
+  }
+ ],
+ "tokyo": [
+  {
+   "id": "docker",
+   "at": [
+    30,
+    23
+   ],
+   "name": "A dock worker",
+   "asker": "The dock worker",
+   "look": {
+    "skin": "fair",
+    "tunic": "#3a4a78",
+    "legs": "#3a4a78",
+    "hat": "band",
+    "hatCol": "#f1ece0",
+    "hair": "#1e1a24",
+    "sash": "#f1ece0",
+    "boots": "#c8b48a"
+   },
+   "questions": [
+    {
+     "cause": "Perry's fleet threatened to bombard Japan",
+     "why": "Perry came in 1853 with warships, and Japan had no fleet that could stop him.",
+     "lead": "I was a boy when the black ships came, with smoke but no sails up. What did they lead to?",
+     "said": "Yes, the ports opened. I ran to hide that day. Now I load their ships."
+    },
+    {
+     "cause": "Japan was poor in coal and other raw materials",
+     "why": "Factories needed coal and machines from abroad, so Japan had to sell things to pay for them.",
+     "lead": "I unload coal and machines, and I load silk. Japan had so little coal. What did that lead to?",
+     "said": "Yes, out with the silk and in with the coal. And men in uniform, looking at maps."
+    },
+    {
+     "cause": "Samurai lost their stipends and grew poor",
+     "why": "The government gave them bonds in place of their pay, and the bonds lost their value.",
+     "lead": "The man who worked beside me had been a samurai. They all lost their pay. What did it lead to?",
+     "said": "Yes, the last rising. He put down his load one day and went to join it."
+    },
+    {
+     "term": "Prefects",
+     "wrong": [
+      "Regional lords who ruled their own lands and armies",
+      "Former samurai who led the last uprising",
+      "Members elected to the new parliament"
+     ],
+     "why": "The daimyo system ended in 1871, and the government chose these new officials itself.",
+     "lead": "We had a lord when I was small. Then one day there were prefects instead. What were they?",
+     "said": "Yes, the new men. My mother bowed to the first one, and he asked her for forms.",
+     "ask": "What were the prefects?"
+    }
+   ]
+  }
+ ]
+}

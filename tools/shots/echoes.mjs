@@ -1,9 +1,11 @@
-// node echoes.mjs off|on|quests [paris|london|station] : tests the chapter 17 echoes in the real game (PORT, SHOTS as in play.mjs)
-//   off     test mode off: wrong answer, try again, leaving, right answer, save and reload, in all three places
+// node echoes.mjs CH off|on|quests [area] : tests a chapter's echoes in the real game, CH like ch17-industrial-west (PORT, SHOTS as in play.mjs)
+//   off     test mode off: wrong answer, try again, leaving, right answer, save and reload
 //   on      test mode on: gold outline, any pick is right
-//   quests  plays the whole quest line once, with the echoes in place
+//   quests  (chapter 17) plays the whole quest line once, with the echoes in place
 import { chapter, ev, shot, key, click, done, sleep, cmd, hush, errs } from './play.mjs';
-const mode = process.argv[2] || 'off', PLACES = process.argv[3] ? [process.argv[3]] : ['paris', 'london', 'station'];
+import fs from 'node:fs';
+const CH = process.argv[2], n0 = CH.split('-')[0], mode = process.argv[3] || 'off';
+const PLACES = process.argv[4] ? [process.argv[4]] : Object.keys(JSON.parse(fs.readFileSync(new URL(`../../data/echoes/${CH}.json`, import.meta.url))));
 process.on('uncaughtException', async e => { console.log('CRASH ' + String(e.stack).slice(0, 300)); await done(); });
 let bad = 0; const check = (ok, what) => { if (!ok) bad++; console.log((ok ? 'ok    ' : 'FAIL  ') + what); };
 const until = async (js, ms = 6000) => { for (let t = 0; t < ms; t += 60) { if (await ev(`return !!(${js})`)) return true; await sleep(60); } return false; };
@@ -15,7 +17,7 @@ const asked = async shotName => { await until('s.quiz||s.dialog.active'); if (aw
 const pickIt = async right => { await sleep(300); const i = await ev(`const q=s.quiz.q;return ${right}?q.answer:(q.answer+1)%4`); await key(String(i + 1)); };
 const talkThrough = async () => { const said = []; for (let i = 0; i < 12 && await ev('return s.dialog.active'); i++) { const t = await ev(`return s.dialog.pages?JSON.stringify(s.dialog.pages[s.dialog.page??0]||''):''`); if (t && !said.includes(t)) said.push(t); await key(' '); await sleep(320); } return said; };
 
-await chapter('ch17-industrial-west', 'paris');
+await chapter(CH, PLACES[0]);
 await ev(`localStorage.setItem('timeRift.test','${mode === 'off' ? 0 : 1}')`);
 
 if (mode === 'quests') {
@@ -40,24 +42,24 @@ if (mode === 'quests') {
   check(!(await ev('return s.echoHint.visible||!!s.quiz')), a + ': quiet from a distance');
   await stand(); await sleep(1200);
   check(await ev('return s.echoHint.visible&&!s.quiz'), a + ': hint shows, does not start by itself');
-  await shot(`${mode}_${a}_1hint`);
+  await shot(`${n0}_${mode}_${a}_1hint`);
   const c0 = await ev('return s.state.charge');
   if (mode === 'off') {
-    await key('e'); check(await asked(`${mode}_${a}_1lead`), a + ': E opens the question');
-    await sleep(300); await shot(`${mode}_${a}_2ask`);
+    await key('e'); check(await asked(`${n0}_${mode}_${a}_1lead`), a + ': E opens the question');
+    await sleep(300); await shot(`${n0}_${mode}_${a}_2ask`);
     const p1 = await ev('return s.quiz.q.prompt');
     await esc(); await sleep(150);
     check(await ev('return !s.quiz&&!s.overlay&&!s.busy()&&s.echoes.length===1'), a + ': Esc leaves, no journal opens');
     const x0 = await ev('return s.py'); await key('s', 300); check(await ev('return s.py') > x0, a + ': can walk away');
     const sizes = []; const seen = [p1];
-    for (let t = 0; t < 4; t++) {   // every question once, each answered wrong
+    const many = await ev("return s.echoes[0].def.questions.length"); for (let t = 0; t < many; t++) {   // every question once, each answered wrong
       await stand(); await key(t % 2 ? ' ' : 'e'); await asked();
       const q = await ev('const q=s.quiz.q;return {p:q.prompt,o:q.options,a:q.options[q.answer]}');
       if (t) { check(!seen.includes(q.p), a + ': a different question: ' + q.p); seen.push(q.p); } else check(q.p === p1, a + ': same question after leaving: ' + q.p);
-      sizes.push(await ev('return parseInt(s.quiz.labels[0].style.fontSize)')); check(new Set(q.o).size === 4, '   ' + q.o.map(o => (o === q.a ? '*' : '') + o).join(' | '));
-      await pickIt(false); if (!t) { await sleep(300); await shot(`${mode}_${a}_3wrong`); }
+      sizes.push(await ev('return parseInt(s.quiz.labels[0].style.fontSize)')); check(new Set(q.o).size === 4 && q.o.every(o => o && !/undefined/.test(o)), '   ' + q.o.map(o => (o === q.a ? '*' : '') + o).join(' | '));
+      await pickIt(false); if (!t) { await sleep(300); await shot(`${n0}_${mode}_${a}_3wrong`); }
       check(await until('s.dialog.active'), a + ': explains');
-      if (!t) { await sleep(2600); await key(' '); await sleep(2600); await shot(`${mode}_${a}_4why`); }
+      if (!t) { await sleep(2600); await key(' '); await sleep(2600); await shot(`${n0}_${mode}_${a}_4why`); }
       await hush(); await sleep(250);
     }
     check(Math.min(...sizes) >= 14, a + ': answers easy to read, sizes ' + sizes);
@@ -67,11 +69,11 @@ if (mode === 'quests') {
     await stand();
   }
   await key('e'); check(await asked(), a + ': opens');
-  if (mode === 'on') { check(await ev('return s.quiz.rows.every((r,i)=>(r.strokeColor===0xffd75e)===(i===s.quiz.q.answer))'), a + ': gold outline on the right answer only'); await sleep(300); await shot(`${mode}_${a}_2ask`); }
+  if (mode === 'on') { check(await ev('return s.quiz.rows.every((r,i)=>(r.strokeColor===0xffd75e)===(i===s.quiz.q.answer))'), a + ': gold outline on the right answer only'); await sleep(300); await shot(`${n0}_${mode}_${a}_2ask`); }
   await pickIt(mode === 'off');   // test mode: a wrong pick must count
   check(await until('s.dialog.active'), a + ': the ghost speaks');
-  await sleep(2600); await shot(`${mode}_${a}_5ghost`);
-  await hush(); await sleep(400); await shot(`${mode}_${a}_6combo`);
+  await sleep(2600); await shot(`${n0}_${mode}_${a}_5ghost`);
+  await hush(); await sleep(400); await shot(`${n0}_${mode}_${a}_6combo`);
   check(await ev('return s.state.charge') === c0 + 12, a + ': combo +12, now ' + await ev('return s.state.charge'));
   await sleep(2300); check(await ev('return !s.echoes[0].ghost'), a + ': the ghost has gone');
   await stand(); await key('e'); await sleep(200); check(!(await ev('return !!s.quiz')), a + ': stays solved');

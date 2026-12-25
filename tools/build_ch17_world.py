@@ -687,120 +687,11 @@ STATION_PEOPLE = {
 }
 
 # ==========================================================================
-# Echoes (src/core/echoes.js): one lost memory per place, each with its own review
-# questions. "term" and "cause" name entries of this chapter's vocab and causeEffect
-# as they are after tools/questions/ch17.json, and the right answer comes from there.
-# ==========================================================================
-
-def ASK(term, wrong, why):
-    return {'term': term, 'wrong': wrong, 'why': why}
-
-
-def LED(cause, why):
-    return {'cause': cause, 'why': why}
-
-
-
-def TELL(lead, q, said, ask=None):
-    """An asker's question: what they say before it, and what they say once they remember."""
-    return dict(q, lead=lead, said=said, **({'ask': ask} if ask else {}))
-
-
-ECHOES = {
-    'paris': [{'id': 'baker', 'at': [35, 26], 'sprite': 'c17_echo_baker', 'name': 'A Paris baker', 'asker': 'The baker',
-        'questions': [
-            TELL('I had a bakery on this street. Then came the bad harvests, and my life changed. What did they lead to? I cannot remember.',
-                LED('Bad harvests hit France under Louis XVI',
-                    'The slump of 1787 and 1788 came just when the king was short of money and could not manage reform.'),
-                'Yes, the slump. My shelves stood empty. I never knew hunger could help bring down a king.'),
-            TELL('Someone read a paper aloud in my shop, and everyone cheered. The Declaration of Rights. What was it?',
-                ASK('Declaration of Rights',
-                    ['French law code giving equality to men but not women',
-                     'Constitution giving all French men the vote',
-                     'Colonial statement breaking away from a distant king'],
-                    'The new assembly issued it in 1789, and it named natural rights such as liberty, property and security.'),
-                'Yes, equal. A baker and a duke! I asked them to read that part again.',
-                'What was the Declaration of Rights?'),
-            TELL('My brother farmed outside the city. He said the peasants had seized the lord\'s records. What came of it?',
-                LED('Peasants seized the manorial records',
-                    'Their revolt pushed the assembly to abolish manorialism, which ended the old claims of landlords.'),
-                'Yes, the land! My brother wept when he told me. The field was his at last.'),
-            TELL('There was a name people only whispered while they waited for bread. Robespierre. Who was he?',
-                ASK('Robespierre',
-                    ['General who made himself ruler and wrote new law codes',
-                     'King who called the old parliament to discuss taxes',
-                     'Philosopher who wanted rule by the general will'],
-                    'He led the radicals, put down rival factions and was guillotined himself in 1794.'),
-                'Yes, him. We all kept our voices low. Then one day it was his turn.',
-                'Who was Robespierre?')]}],
-    'london': [{'id': 'marcher', 'at': [14, 8], 'sprite': 'c17_echo_marcher', 'name': 'A suffrage marcher', 'asker': 'The marcher',
-        'questions': [
-            TELL('I walked behind Mrs. Pankhurst with so many other women. Feminists, people called us. What did we stand for?',
-                ASK('Feminist movements',
-                    ['Taught that women had a moral mission inside the home',
-                     'Asked for welfare for working mothers but not the vote',
-                     'Urged women to win factory jobs through revolution'],
-                    'By 1900 many middle-class women wanted a political voice and equal access to colleges and professions.'),
-                'Yes, the vote and so much more. I marched in the rain for my daughter. Tell me, did she get to vote?',
-                'What were the feminist movements?'),
-            TELL('Work ended earlier, and suddenly we had evenings of our own. You call it mass leisure culture. What was it?',
-                ASK('Mass leisure culture',
-                    ['Village festivals, religious holidays and folk games',
-                     'Private concerts, salons and hunts for the upper class',
-                     'Literacy classes and training run by the state'],
-                    'Better wages and shorter hours gave ordinary people the time and money for fun.'),
-                'Yes! We went to the music hall after a march once. I laughed until I forgot my sore feet.',
-                'What was mass leisure culture?'),
-            TELL('Every speaker in the square had an opinion on the social question. I shouted along. What was it?',
-                ASK('Social question',
-                    ['Debate over constitutions and the powers of kings',
-                     'Debate over whether species change over time',
-                     'Debate over which powers should hold colonies'],
-                    'After 1870 the needs of workers and women replaced constitutions as the main political issue.'),
-                'Yes. It was us they were arguing about, my friends at the factory and me.',
-                'What was the social question?'),
-            TELL('The factories made more and more, and the whole city began to look different. What did all those goods lead to?',
-                LED('Factories poured out more goods than before',
-                    'Factories made so much that people had to be persuaded to want things they had never needed.'),
-                'Yes, the posters! They told me I needed a new hat. I wore it to the march.')]}],
-    'station': [{'id': 'soldier', 'at': [10, 8], 'sprite': 'c17_echo_soldier', 'name': 'A young soldier', 'asker': 'The soldier',
-        'questions': [
-            TELL('I was a farm boy. Then an archduke was shot, far away, and they gave me a rifle. What did that one death lead to?',
-                LED('A Serbian nationalist killed an archduke',
-                    'Austria vowed to punish Serbia, Russia defended Serbia, and Germany and Britain joined their allies.'),
-                'Yes. All of Europe. They hung flowers on our train, and I told my mother it would be over quickly.'),
-            TELL('The officers drew two sides on a map. One was the Triple Entente. I should know this. What was it?',
-                ASK('Triple Entente',
-                    ['Bloc of Germany, Austria-Hungary and Italy',
-                     'Bloc of Britain, France and Italy',
-                     'Bloc of Russia, France and Austria-Hungary'],
-                    'France wanted to escape isolation, and Britain worried about the growing German navy.'),
-                'Yes, those three. On the map it was only ink. Nobody drew the boys on either side.',
-                'What was the Triple Entente?'),
-            TELL('My teacher spoke of Balkan nationalism. I was looking out of the window. What was it?',
-                ASK('Balkan nationalism',
-                    ['Push to unite the Balkans under Austrian rule',
-                     'Ottoman drive to win back its lost Balkan lands',
-                     'Agreement by Balkan states to share land peacefully'],
-                    'New Balkan nations grew up as Ottoman power declined, and Austria feared for its own southern Slavs.'),
-                'Yes, new countries. I could not find them on a map, and still I was sent to war over them.',
-                'What was Balkan nationalism?'),
-            TELL('On the train someone counted the Triple Alliance on three fingers. I have lost the names. What was it?',
-                ASK('Triple Alliance',
-                    ['Bloc of Britain, Russia and France',
-                     'Bloc of Germany, Austria-Hungary and Russia',
-                     'Bloc of Germany, Italy and the Ottoman Empire'],
-                    'Germany dropped its tie with Russia after 1890, so by 1907 it stood with Austria-Hungary and Italy.'),
-                'Yes, those three. Three against three. It sounded fair when they said it.',
-                'What was the Triple Alliance?')]}],
-}
-
-# ==========================================================================
 # Areas and quests
 # ==========================================================================
 
 
-def area(aid, m, people, **a):
+def area(m, people, **a):
     c17 = {'decor': m.decor, 'people': [], 'stations': m.stations, 'over': m.over}
     for key, d in people.items():
         if key not in m.at: raise SystemExit(f'{a["name"]}: {key} has no place on the map')
@@ -810,19 +701,18 @@ def area(aid, m, people, **a):
     a['map'] = m.rows()
     a['tint'] = [0x1a1426, 0.2]
     a['c17'] = c17
-    if aid in ECHOES: a['echoes'] = ECHOES[aid]
     return a
 
 
 AREAS = {
-    'paris': area('paris', paris(), PARIS_PEOPLE,
+    'paris': area(paris(), PARIS_PEOPLE,
         name='Paris, 1789-1794', sub='The age of revolution', ambient='leaves', birds={'sprite': 'pigeon', 'n': 3},
         scrolls=[
             'The age of revolution ran from the American rising of 1775, through France in 1789, to the revolts of 1848.',
             'The Congress of Vienna in 1815 restored the French monarchy and balanced the powers. Conservatives defended church and king.'],
         exits={'p': {'to': 'mill', 'at': 'x', 'if': ['c17_crowd_won'], 'locked': 'The deputy wants you to learn how this revolution goes first.',
                      'travel': 'Across the water to Britain...\n\nA mill town in the 1830s.'}}),
-    'mill': area('mill', mill(), MILL_PEOPLE,
+    'mill': area(mill(), MILL_PEOPLE,
         name='A British mill town, 1830s', sub='The first Industrial Revolution', ambient='leaves', birds={'sprite': 'pigeon', 'n': 2},
         scrolls=[
             'Before factories, seed drills and better crop rotation raised surpluses that could feed bigger cities.',
@@ -830,7 +720,7 @@ AREAS = {
         exits={'x': {'to': 'paris', 'at': 'p', 'travel': 'Back to Paris...'},
                'p': {'to': 'berlin', 'at': 'x', 'if': ['c17_factory_won'], 'locked': 'The mill still has work for you.',
                      'travel': 'East and forward in time...\n\nBerlin, the 1880s.'}}),
-    'berlin': area('berlin', berlin(), BERLIN_PEOPLE,
+    'berlin': area(berlin(), BERLIN_PEOPLE,
         name='Berlin, the 1880s', sub='A new nation and the social question', ambient='leaves', birds={'sprite': 'pigeon', 'n': 3},
         scrolls=[
             'France after 1870 built a conservative republic with votes for all men and more schooling, but no major social reform.',
@@ -838,7 +728,7 @@ AREAS = {
         exits={'x': {'to': 'mill', 'at': 'p', 'travel': 'Back to the mill town...'},
                'p': {'to': 'london', 'at': 'x', 'if': ['c17_alliance_won'], 'locked': 'Bismarck has not finished testing you.',
                      'travel': 'West to Britain again...\n\nLondon, 1908.'}}),
-    'london': area('london', london(), LONDON_PEOPLE,
+    'london': area(london(), LONDON_PEOPLE,
         name='London, 1908', sub='Votes, leisure and new ideas', ambient='petals', birds={'sprite': 'pigeon', 'n': 4},
         scrolls=[
             'By 1900 probably two thirds of people in the West lived above bare subsistence and could afford small treats.',
@@ -846,7 +736,7 @@ AREAS = {
         exits={'x': {'to': 'berlin', 'at': 'p', 'travel': 'Back to Berlin...'},
                'p': {'to': 'sydney', 'at': 'x', 'if': ['c17_spot_won'], 'locked': 'The schoolteacher says class is not over.',
                      'travel': 'Halfway round the world by steamship...\n\nSydney, 1901.'}}),
-    'sydney': area('sydney', sydney(), SYDNEY_PEOPLE,
+    'sydney': area(sydney(), SYDNEY_PEOPLE,
         name='Sydney, 1901', sub='The Western settler societies', ambient='petals', birds={'sprite': 'gull', 'n': 4},
         scrolls=[
             'The Louisiana Purchase, Texas and the rush to California carried the United States far past the Mississippi.',
@@ -854,7 +744,7 @@ AREAS = {
         exits={'x': {'to': 'london', 'at': 'p', 'travel': 'Back to London...'},
                'p': {'to': 'station', 'at': 'x', 'if': ['c17_lanes_won'], 'locked': 'The customs officer still needs a sailor.',
                      'travel': 'Back to Europe as the clouds gather...\n\nAugust 1914.'}}),
-    'station': area('station', station(), STATION_PEOPLE,
+    'station': area(station(), STATION_PEOPLE,
         name='A railway station, 1914', sub='Alliances and the road to war', ambient='leaves', birds={'sprite': 'pigeon', 'n': 2},
         scrolls=[
             'Britain worried about Germany\'s drive overseas and its new navy. France, tired of being alone, made friends with Britain.',
@@ -1107,20 +997,6 @@ def check():
                     if len(line) > 140: errs.append(f'line too long ({len(line)}): {line[:40]}')
                 note = (t.get('do') or {}).get('note')
                 if note and len(note) > 230: errs.append(f'note too long ({len(note)}): {note[:40]}')
-        plaques = json.load(open('data/plaques/' + OUT, encoding='utf-8')).get(aid, [])
-        for e in a.get('echoes', []):
-            x, y = e['at']
-            if rows[y][x] not in GROUND: errs.append(f'{aid}: echo {e["id"]} floats over "{rows[y][x]}" at {x},{y}')
-            busy = [n['at'] for n in a['c17']['people'] + a['c17']['stations'] + plaques] + [
-                [xx, yy] for yy, r in enumerate(rows) for xx, ch in enumerate(r) if ch in '@*G' or ch in exits]
-            if any(abs(x - bx) < 3 and abs(y - by) < 3 for bx, by in busy): errs.append(f'{aid}: echo {e["id"]} is too close to something')
-            for l in [q.get(k, '') for q in e['questions'] for k in ('lead', 'said')]:
-                if len(l) > 140: errs.append(f'echo line too long ({len(l)}): {l[:40]}')
-            if not all(q.get('lead') and q.get('said') for q in e['questions']): errs.append(f'{aid}: echo {e["id"]} has nothing to say')
-            if not 3 <= len(e['questions']) <= 4: errs.append(f'{aid}: echo {e["id"]} needs 3 or 4 questions')
-            for q in e['questions']:
-                if len(q['why']) > 140: errs.append(f'echo reason too long ({len(q["why"])}): {q["why"][:40]}')
-                if any(len(w) > 60 for w in q.get('wrong', [])): errs.append(f'echo answer too long: {q["wrong"]}')
         for s in a['scrolls']:
             if len(s) > 215: errs.append(f'scroll too long: {s[:40]}')
     for q in QUESTS:
@@ -1173,8 +1049,6 @@ def check():
             x, y = n['at']
             if not any((aid, x + dx, y + dy) in seen for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
                 errs.append(f'{aid}: cannot reach {n["name"]} at {x},{y}')
-        for e in a.get('echoes', []):
-            if (aid, *e['at']) not in seen: errs.append(f'{aid}: cannot reach echo {e["id"]}')
         for st in a['c17']['stations']:
             if (aid, *st['at']) not in seen: errs.append(f'{aid}: station {st["name"]} not walkable')
     return errs
@@ -1192,10 +1066,6 @@ def main():
     with open('data/chapters/' + OUT, 'w', encoding='utf-8', newline='\n') as f:
         json.dump(CHAPTER, f, ensure_ascii=False, indent=1)
     subprocess.run([sys.executable, 'tools/apply_questions.py', 'ch17'], check=True)
-    made = json.load(open('data/chapters/' + OUT, encoding='utf-8'))
-    known = {v['term'] for v in made['vocab']} | {c['cause'] for c in made['causeEffect']}
-    lost = [q.get('term') or q['cause'] for l in ECHOES.values() for e in l for q in e['questions'] if (q.get('term') or q['cause']) not in known]
-    if lost: sys.exit(f'ERROR echo questions about things not in vocab or causeEffect: {lost}')
     scrolls = sum(r.count('*') for a in AREAS.values() for r in a['map'])
     print(f'OK: wrote {OUT} ({len(VOCAB)} terms, {len(TIMELINE)} dates, {len(CAUSE)} causes, {scrolls} map shards)')
 

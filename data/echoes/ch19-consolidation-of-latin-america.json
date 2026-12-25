@@ -1,0 +1,172 @@
+{
+ "hidalgo": [
+  {
+   "id": "ringer",
+   "at": [
+    27,
+    6
+   ],
+   "name": "A bell ringer",
+   "asker": "The bell ringer",
+   "look": {
+    "skin": "tan",
+    "tunic": "#f1ece0",
+    "legs": "#f1ece0",
+    "hat": "brim",
+    "hatCol": "#d8b860",
+    "hair": "#1e1a24",
+    "moustache": "#1e1a24",
+    "sash": "#a83a2e"
+   },
+   "questions": [
+    {
+     "cause": "France invaded Spain and unseated its king",
+     "why": "Many people did not accept the king France chose, so they asked who should rule them now.",
+     "lead": "I rang the bell for every king. Then news came that France had taken ours. What did that lead to?",
+     "said": "Yes, nobody knew who to obey. I stood there with the rope in my hand."
+    },
+    {
+     "cause": "Creoles feared a social rebellion of the poor",
+     "why": "Hidalgo's army was poor Indians and mestizos. Many Creoles feared them more than they wanted freedom.",
+     "lead": "At first rich Creoles came to hear Father Hidalgo too. Then they grew afraid. What came of it?",
+     "said": "Yes, they left us. The front benches were empty the next Sunday."
+    },
+    {
+     "term": "Creoles",
+     "wrong": [
+      "Officials sent from Spain to run the colonies",
+      "People of mixed Indian and European descent",
+      "Enslaved Africans who escaped to the hills"
+     ],
+     "why": "Many were rich and educated, but the best posts often went to men born in Spain.",
+     "lead": "The front benches were for Spaniards. The Creoles sat just behind and hated it. Who were they?",
+     "said": "Yes, born here, like me. But they never sat with me.",
+     "ask": "Who were the Creoles?"
+    },
+    {
+     "term": "Toussaint L'Ouverture",
+     "wrong": [
+      "Led the army that crossed the Andes to free Chile",
+      "Led the French troops sent to win back St. Domingue",
+      "Led the republic of Gran Colombia after independence"
+     ],
+     "why": "The rising began in 1791, and Haiti became independent in 1804.",
+     "lead": "A sailor told me about Toussaint L'Ouverture. He whispered it, even in an empty church. Who was that?",
+     "said": "Yes, the one who broke the chains. I rang the bell a little louder that evening.",
+     "ask": "Who was Toussaint L'Ouverture?"
+    }
+   ]
+  }
+ ],
+ "mexico": [
+  {
+   "id": "widow",
+   "at": [
+    39,
+    4
+   ],
+   "name": "A village widow",
+   "asker": "The widow",
+   "look": {
+    "skin": "brown",
+    "robe": "#4a4458",
+    "hat": "scarf",
+    "hatCol": "#3a5a78",
+    "hair": "#1e1a24",
+    "trim": "#c8542e",
+    "collar": "#f1ece0"
+   },
+   "questions": [
+    {
+     "cause": "La Reforma forced the sale of village lands",
+     "why": "The liberals hoped to make small farmers, but big landowners often bought the fields.",
+     "lead": "Our village shared its fields. Then the new law said they must be sold. What did that lead to?",
+     "said": "Yes, the fields went to strangers. I still know where every stone was."
+    },
+    {
+     "cause": "Losing the civil war, conservatives turned to Europe",
+     "why": "Many conservatives wanted a king who would protect the church, and France wanted power in Mexico.",
+     "lead": "My husband fought in the civil war. The losing side asked Europe for help. What came of it?",
+     "said": "Yes, the foreign emperor. My husband marched off to fight him. He did not come back."
+    },
+    {
+     "cause": "The United States annexed Texas",
+     "why": "Mexico had never accepted losing Texas. U.S. troops went as far as Mexico City.",
+     "lead": "I was a girl when the Americans took Texas. Everybody was shouting. What did it lead to?",
+     "said": "Yes, half of it, gone. My uncle went to sleep in Mexico and woke up in another country."
+    },
+    {
+     "term": "Benito Juarez",
+     "wrong": [
+      "Creole officer who made himself emperor of Mexico",
+      "Caudillo who lost a war to the United States",
+      "General who ruled Mexico for over three decades"
+     ],
+     "why": "He would not accept a foreign prince, and he returned to power in 1867.",
+     "lead": "My husband kept a picture of Juarez by the door. Who was he?",
+     "said": "Yes, our president. He was born in a village poorer than mine.",
+     "ask": "Who was Benito Juarez?"
+    }
+   ]
+  }
+ ],
+ "rio": [
+  {
+   "id": "picker",
+   "at": [
+    8,
+    15
+   ],
+   "name": "A freed coffee worker",
+   "asker": "The coffee worker",
+   "look": {
+    "skin": "dark",
+    "tunic": "#e8e0d0",
+    "legs": "#6a7a9a",
+    "hat": "scarf",
+    "hatCol": "#d8a03a",
+    "hair": "#1e1a24",
+    "sash": "#a83a2e",
+    "boots": "#5a3a2a"
+   },
+   "questions": [
+    {
+     "cause": "Immigrants came to work the coffee estates",
+     "why": "With paid workers coming from Europe, planters had less reason to fight for slavery. It ended in 1888.",
+     "lead": "New workers came to the coffee estate, from Italy. They were paid. What did that lead to?",
+     "said": "Yes, and then I was free. I walked to Rio just because I could."
+    },
+    {
+     "cause": "The Portuguese court fled to Rio de Janeiro",
+     "why": "The king ruled from Rio, and later his son stayed and declared Brazil independent.",
+     "lead": "My grandmother saw the whole Portuguese court step off the ships here. What did that lead to?",
+     "said": "Yes, a free country. But not free people, not yet. She always added that."
+    },
+    {
+     "term": "Fazendas",
+     "wrong": [
+      "Cattle ranches worked by riders in Argentina",
+      "Hidden villages built by people who escaped slavery",
+      "City districts where new immigrants lived"
+     ],
+     "why": "As coffee spread, slavery grew with it. By 1880 coffee was 60 percent of Brazil's exports.",
+     "lead": "I was born on one of the fazendas. I remember the smell, and the bell before dawn. What were they?",
+     "said": "Yes, coffee, hill after hill. I never tasted a cup until I left.",
+     "ask": "What were the fazendas?"
+    },
+    {
+     "term": "Pedro I",
+     "wrong": [
+      "Portuguese king who moved his court to Rio",
+      "Emperor who ruled when slavery was ended",
+      "General who won freedom for the lands to the north"
+     ],
+     "why": "He was the Portuguese king's son, so Brazil became a monarchy while its neighbors became republics.",
+     "lead": "There was a Pedro before our Pedro. Grandmother cheered for him in the street. Who was Pedro I?",
+     "said": "Yes, the first one. She said he shouted it out, and the whole city shouted back.",
+     "ask": "Who was Pedro I?"
+    }
+   ]
+  }
+ ]
+}

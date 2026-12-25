@@ -27,7 +27,6 @@ import { dressPanel } from '../ch4/gamepanel.js';
 import { TILE } from '../../core/tiles.js';
 import { txt, burst, floatText } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
-import { attachEchoes, placeEchoes, updateEchoes } from '../../core/echoes.js';
 import { music } from '../../core/music.js';
 import { rand } from '../../core/util.js';
 import { W, H } from '../../config.js';
@@ -74,7 +73,6 @@ export function create(S) {
   st.hudBg = S.add.rectangle(2, 17, 10, 13, 0x000000, 0.55).setOrigin(0).setDepth(100).setVisible(false);
   st.hud = txt(S, 6, 16, '', { color: '#ffd75e' }).setDepth(101);
   st.goalArrow = S.add.image(0, 0, 'c17_goal').setDepth(102).setVisible(false);
-  attachEchoes(S);
   const orig = S.refresh.bind(S);
   S.refresh = () => { orig(); refresh(S); };
 }
@@ -137,7 +135,6 @@ export function enterArea(S, id) {
   const st = S.c17;
   const area = S.area || S.world.areas[id];
   const c = area.c17;
-  placeEchoes(S);
   if (st.fx) st.fx.forEach(o => o.destroy());
   Object.assign(st, { id, c, people: [], decor: [], stations: [], carryImg: null, game: null, fx: [], sky: [], fog: [], drops: [] });
   if (!c) { setHud(S, ''); return; }
@@ -299,7 +296,6 @@ function dropLoad(S) {
 
 export function update(S, time, dt) {
   const st = S.c17;
-  updateEchoes(S, time);
   if (!st || !st.c) return;
   depthSort(S);
   animate(S, dt);

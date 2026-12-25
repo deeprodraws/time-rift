@@ -10,21 +10,23 @@
 //          different question.
 //   Esc    leaves the question at any time.
 //
-// A chapter's world.module turns them on with three calls: attachEchoes(S) in
-// create, placeEchoes(S) in enterArea and updateEchoes(S, time) in update.
-// The echoes are data, on each area of the chapter JSON:
-//   "echoes": [{ "id": "baker", "at": [x, y], "sprite": "c17_echo_baker",
-//                "name": "A Paris baker", "asker": "The baker",
-//                "questions": [
-//                  { "term": "<a vocab term>", "wrong": ["", "", ""], "why": "One sentence.",
-//                    "lead": "Said before the question.", "said": "Said once they remember.",
-//                    "ask": "The question in other words (optional)" },
-//                  { "cause": "<a causeEffect cause>", "why": "", "lead": "", "said": "" }] }]
+// WorldScene calls attachEchoes(S) once and every chapter with a file in data/echoes
+// has them. data/echoes/<chapter id>.json lists, per area:
+//   { "<area>": [{ "id": "baker", "at": [tileX, tileY], "name": "A Paris baker", "asker": "The baker",
+//       "sprite": "c17_echo_baker",     a picture the chapter paints, or
+//       "look": { "skin": "tan" },      a person description (see core/people.js)
+//       "questions": [
+//         { "term": "<a vocab term>", "wrong": ["", "", ""], "why": "One sentence.",
+//           "lead": "Said before the question.", "said": "Said once they remember.",
+//           "ask": "The question in other words (optional)" },
+//         { "cause": "<a causeEffect cause>", "why": "", "lead": "", "said": "" }] }] }
 // The right answers always come from the chapter's own vocab and causeEffect lists.
+// tools/check_echoes.py checks the files.
 
 import { txt, burst, floatText } from './ui.js';
 import { sfx } from './sfx.js';
 import { hover } from './ghost.js';
+import { makePerson } from './people.js';
 import { makeChoices } from '../data/choices.js';
 import { W } from '../config.js';
 
@@ -37,7 +39,7 @@ const eidOf = (area, def) => `echo:${area}:${def.id}`;
 
 // A person who has almost been forgotten: faint, and flickering now and then.
 function addFaint(S, e) {
-  e.ghost = { x: e.x, y: e.y, img: S.add.image(e.x, e.y, e.def.sprite).setOrigin(0.5, 1) };
+  e.ghost = { x: e.x, y: e.y, img: S.add.image(e.x, e.y, e.key).setOrigin(0.5, 1) };
   e.ghost.img.setInteractive({ useHandCursor: true }).on('pointerdown', () => help(S, e));
   S.layer.add(e.ghost.img);
 }
@@ -47,10 +49,24 @@ function flicker(g, time) {
   g.img.setAlpha(0.74 + Math.sin(time / 900) * 0.06 - dip);
 }
 
-// ---------- the three calls a chapter makes ----------
+// ---------- set up ----------
+
+const loaded = new Map();   // chapter id -> echoes by area (or null)
+
+function fetchEchoes(id) {
+  if (!loaded.has(id)) {
+    loaded.set(id, null);
+    fetch(`data/echoes/${id}.json`).then(r => (r.ok ? r.json() : null)).then(j => loaded.set(id, j)).catch(() => {});
+  }
+  return loaded.get(id);
+}
 
 export function attachEchoes(S) {
   S.echoes = [];
+  S.echoesFor = null;
+  const tick = time => updateEchoes(S, time);
+  S.events.on('update', tick);
+  S.events.once('shutdown', () => S.events.off('update', tick));
   S.echoHint = txt(S, 0, 0, 'Press E', { ox: 0.5, oy: 0.5, color: '#dff6ff' }).setDepth(99).setVisible(false).setBackgroundColor('#101828').setPadding(6, 1, 6, 2);
   const kb = S.input.keyboard;
   const press = () => { const e = nearEcho(S); if (e) help(S, e); };
@@ -60,14 +76,18 @@ export function attachEchoes(S) {
   kb.on('keydown-ESC', () => leave(S));
 }
 
-export function placeEchoes(S) {
-  S.echoHint.setVisible(false);
-  S.echoes = (S.area.echoes || []).map(def => ({ def, eid: eidOf(S.state.area, def), x: def.at[0] * TILE + 8, y: def.at[1] * TILE + 14 }))
+// A new area, or the file arrived a little late.
+function placeEchoes(S, all) {
+  S.echoesFor = S.layer;
+  S.echoes = (all[S.state.area] || []).map(def => ({ def, key: def.sprite || `echo_${S.chapter.id}_${def.id}`, eid: eidOf(S.state.area, def), x: def.at[0] * TILE + 8, y: def.at[1] * TILE + 14 }))
     .filter(e => !S.state.taken[e.eid]);
-  S.echoes.forEach(e => addFaint(S, e));
+  S.echoes.forEach(e => { if (e.def.look) makePerson(S, e.key, e.def.look); addFaint(S, e); });
 }
 
-export function updateEchoes(S, time) {
+function updateEchoes(S, time) {
+  const all = fetchEchoes(S.chapter.id);
+  if (!all || !S.layer) return;
+  if (S.echoesFor !== S.layer) placeEchoes(S, all);
   for (const e of S.echoes) {
     if (e.ghost) { if (!e.solved) flicker(e.ghost, time); drawGhost(S, e); }
     if (!e.solved && S.state.taken[e.eid]) { e.solved = true; fadeGhost(S, e); }   // a teammate helped this one
@@ -160,7 +180,7 @@ function fadeGhost(S, e) {
 function drawGhost(S, e) {
   const g = e.ghost;
   g.img.setFlipX(S.px < g.x);
-  hover(S, g, S.frame(e.def.sprite, false, false));
+  hover(S, g, S.frame(e.key, false, false));
   g.img.zy = e.y;
   [g.aura.glow, ...g.aura.motes].forEach(o => o.setAlpha(o.alpha * g.img.alpha));
 }

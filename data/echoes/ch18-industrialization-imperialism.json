@@ -1,0 +1,173 @@
+{
+ "calcutta": [
+  {
+   "id": "clerk",
+   "at": [
+    2,
+    18
+   ],
+   "name": "A Bengali clerk",
+   "asker": "The clerk",
+   "look": {
+    "item": "book",
+    "skin": "tan",
+    "robe": "#f1ece0",
+    "hat": "none",
+    "hair": "#1e1a24",
+    "moustache": "#1e1a24",
+    "sash": "#c8b48a",
+    "collar": "#c8b48a"
+   },
+   "questions": [
+    {
+     "cause": "Nabobs cheated the Company and squeezed the peasants",
+     "why": "The famine of 1770 killed as many as a third of Bengal's people. Parliament could not ignore it.",
+     "lead": "My grandmother told me about the nabobs, and the taxes they took. How did it end?",
+     "said": "Yes, the famine. She was the only one of six children who lived."
+    },
+    {
+     "cause": "Evangelicals and Utilitarians pushed for reform",
+     "why": "The reformers wanted to remake India on British lines. Indians like Ram Mohan Roy also fought sati.",
+     "lead": "I copied letters for the reformers, hundreds of letters. What did they lead to?",
+     "said": "Yes, I remember now. My sister was a widow. She lived to be very old."
+    },
+    {
+     "cause": "Western schools gave colonized elites a common language",
+     "why": "People from far apart regions could now share ideas and plan together.",
+     "lead": "I learned English beside boys from every part of India. What did schools like that lead to?",
+     "said": "Yes, us! They taught us to copy their letters. We learned to write our own."
+    },
+    {
+     "term": "Lord Charles Cornwallis",
+     "wrong": [
+      "General who beat the ruler of Bengal at Plassey",
+      "Historian who pushed English-language schooling",
+      "Founder of the first Company trading post in India"
+     ],
+     "why": "His reforms in the 1790s cut the power of local British officials, who had been taking bribes.",
+     "lead": "My father was a clerk too, under Lord Cornwallis. I have the name but not the man. Who was he?",
+     "said": "Yes, the reformer. Father said the bribes stopped. Well, most of them.",
+     "ask": "Who was Lord Cornwallis?"
+    }
+   ]
+  }
+ ],
+ "delhi": [
+  {
+   "id": "cook",
+   "at": [
+    25,
+    24
+   ],
+   "name": "An army cook",
+   "asker": "The cook",
+   "look": {
+    "item": "tray",
+    "skin": "brown",
+    "tunic": "#e8dcc0",
+    "legs": "#8a7a5a",
+    "hat": "turban",
+    "hatCol": "#d8c8a0",
+    "beard": "#1e1a24",
+    "sash": "#7a3a2e"
+   },
+   "questions": [
+    {
+     "cause": "New rifle cartridges were greased with cow and pig fat",
+     "why": "Cow fat was forbidden to high-caste Hindus and pig fat to Muslims, so both were outraged.",
+     "lead": "I cooked for the regiment. One day nobody ate. They only talked about the cartridges. What came of it?",
+     "said": "Yes, they rose. The pots were still on the fire when they marched off."
+    },
+    {
+     "cause": "Sikh regiments refused to join the Great Rebellion",
+     "why": "Many Indian soldiers stayed loyal to Britain, and the rebels never had one plan or one leader.",
+     "lead": "We kept asking if the Sikh regiments would come. They would not. What did that lead to?",
+     "said": "Yes, we lost. I set out bowls for the whole camp that night. Few came back."
+    },
+    {
+     "term": "Sepoys",
+     "wrong": [
+      "Indian princes who kept their thrones under the British",
+      "British volunteers sent from London to guard the ports",
+      "Horsemen who guarded the last Mughal emperor"
+     ],
+     "why": "They wore European uniforms and drilled like Europeans, and European officers led them.",
+     "lead": "I fed a thousand sepoys a day. I can see their red coats. Who were they?",
+     "said": "Yes, my boys. Most were farmers' sons, and they always wanted more bread.",
+     "ask": "Who were the sepoys?"
+    },
+    {
+     "term": "Princely States",
+     "wrong": [
+      "Coastal districts that the Company ruled directly",
+      "Lands where British families settled to farm",
+      "Hill kingdoms that the British never reached"
+     ],
+     "why": "A British agent at each court made sure the ruler did as he was told.",
+     "lead": "I was born in one of the Princely States, before the army. What were they?",
+     "said": "Yes, that was home. We had our own prince, and a British gentleman who told him what to do.",
+     "ask": "What were the Princely States?"
+    }
+   ]
+  }
+ ],
+ "honolulu": [
+  {
+   "id": "farmer",
+   "at": [
+    29,
+    4
+   ],
+   "name": "A Hawaiian farmer",
+   "asker": "The farmer",
+   "look": {
+    "skin": "brown",
+    "tunic": "#c8b48a",
+    "legs": "#8a6a42",
+    "hat": "band",
+    "hatCol": "#5aa84a",
+    "hair": "#1e1a24",
+    "sash": "#5aa84a",
+    "boots": "#7a4a2e"
+   },
+   "questions": [
+    {
+     "cause": "Pacific islanders had no immunity to new diseases",
+     "why": "The islands had been cut off for so long that sicknesses from the outside were all new.",
+     "lead": "This valley was full of families when I was small. Then sickness came on the ships. What did it do?",
+     "said": "Yes. I kept the empty gardens weeded for a while, in case they came home."
+    },
+    {
+     "cause": "Sugar planters wanted outright U.S. control of Hawaii",
+     "why": "The planters sold their sugar in America and wanted U.S. rule to protect their business.",
+     "lead": "Sugar grew right up to my fence. The planters wanted America to rule here. What did that lead to?",
+     "said": "Yes, they took her throne. We sang her songs that night, very quietly."
+    },
+    {
+     "term": "Kamehameha",
+     "wrong": [
+      "Hawaiian queen who lost her throne to the planters",
+      "Maori chief who fought British settlers over land",
+      "Zulu king whose army won at Isandlwana"
+     ],
+     "why": "With British weapons and advisors he won his wars, and his kingdom was united by 1810.",
+     "lead": "My great-grandfather fought beside Kamehameha. I used to know all the stories. Who was he?",
+     "said": "Yes, one kingdom! Great-grandfather said the canoes covered the whole bay.",
+     "ask": "Who was Kamehameha?"
+    },
+    {
+     "term": "Captain James Cook",
+     "wrong": [
+      "Missionary who opened the first school in Hawaii",
+      "American officer who claimed Pearl Harbor",
+      "Trader who brought the first sugar cane to Hawaii"
+     ],
+     "why": "He came between 1777 and 1779. He was welcomed, but after a quarrel he was killed here.",
+     "lead": "The old people told of the first tall ships, and a Captain Cook. Who was he?",
+     "said": "Yes, the first. They thought his ships were floating islands. After him, more always came.",
+     "ask": "Who was Captain Cook?"
+    }
+   ]
+  }
+ ]
+}

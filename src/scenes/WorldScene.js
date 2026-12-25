@@ -38,6 +38,7 @@ import { QuestionDeck } from '../data/QuestionDeck.js';
 import { makeChoices } from '../data/choices.js';
 import { WorldPeers } from '../net/WorldPeers.js';
 import { clamp, shuffle, rand, pick } from '../core/util.js';
+import { attachEchoes } from '../core/echoes.js';
 import { attachWorld, progressHook, openCodex } from '../progress/index.js';
 
 const SPEED = 78;
@@ -137,6 +138,7 @@ export default class WorldScene extends Phaser.Scene {
     // A chapter's own gameplay code as plain functions (world.module, for example src/chapters/ch4/mod.js).
     this.code = chapter.code || null;
     if (this.code && this.code.create) this.code.create(this);
+    attachEchoes(this);  // people who forgot part of their story (data/echoes)
     attachWorld(this);   // Codex and hidden discoveries (src/progress)
 
     // Playing in a multiplayer room: show the others and share the rift gate.
