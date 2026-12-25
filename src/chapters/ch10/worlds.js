@@ -4,7 +4,7 @@
 //   Potosi      a cold brown town under the great red silver mountain
 //   Mine        cut rock, pit props and threads of silver, lit by torches
 //   Macao       grey granite steps under banyans, Portuguese arcades beside glazed Chinese roofs
-import { land, pal, slab, cobble, earth, grass, planks, water, furrow, mix, hash, noise, step, castersOf, stamp } from '../../core/terrain.js';
+import { land, pal, slab, cobble, dirt, earth, grass, planks, water, furrow, mix, hash, noise, step, castersOf, stamp } from '../../core/terrain.js';
 import { masonry, bank } from '../../core/height.js';
 import { roadMap } from '../../core/land.js';
 import { FOLK, NEW, pick } from './goods.js';
@@ -69,7 +69,7 @@ const HARBOR = {
 };
 
 // ------------------------------------------------------------ Hispaniola
-const RED = pal('#8e4c34', '#a45c3e', '#b87048', '#cc8658', '#e0a474'), ired = earth(RED), ISLE = pal('#2f6a3c', '#3f8044', '#58964e', '#78b05c', '#a4ca78'), igrass = grass(ISLE, { flowers: pal('#f05a7a', '#f8e070', '#f4f0f0'), rare: 0.975 }), BEACH = pal('#d0b080', '#dec294', '#ead2a8', '#f2dfbc', '#faedd2'), isand = earth(BEACH, { chip: [255, 246, 226] }), lagoon = water(pal('#1a8296', '#2696a4', '#3cacb0', '#62c6c0', '#9ce0d2', '#f6fdf6')), mound = furrow(pal('#74402e', '#8e5038', '#a86446', '#bc7a56'), 9);
+const RED = pal('#8e4c34', '#a45c3e', '#b87048', '#cc8658', '#e0a474'), ired = dirt(RED), ISLE = pal('#2f6a3c', '#3f8044', '#58964e', '#78b05c', '#a4ca78'), igrass = grass(ISLE, { flowers: pal('#f05a7a', '#f8e070', '#f4f0f0'), rare: 0.975 }), BEACH = pal('#d0b080', '#dec294', '#ead2a8', '#f2dfbc', '#faedd2'), isand = earth(BEACH, { chip: [255, 246, 226] }), lagoon = water(pal('#1a8296', '#2696a4', '#3cacb0', '#62c6c0', '#9ce0d2', '#f6fdf6')), mound = furrow(pal('#74402e', '#8e5038', '#a86446', '#bc7a56'), 9);
 const IRISE = [
   { on: [[0, 0, 39, 11]], h: 1, look: bank(pal('#5e3428', '#7a4432', '#965840', '#b06c4c', '#cc8a64')), rough: 4, tread: pal('#d8b080', '#96603e', '#4a2c26'), steps: [[7, 9], [18, 21], [34, 37]] },
   { on: [[18, 0, 39, 2]], h: 1, look: bank(pal('#5e3428', '#7a4432', '#965840', '#b06c4c', '#cc8a64')), rough: 4, tread: pal('#d8b080', '#96603e', '#4a2c26'), steps: [[19, 20], [32, 34]] },
@@ -115,7 +115,7 @@ const HISP = {
 };
 
 // ------------------------------------------------------------ Potosi
-const DUST = pal('#865a4a', '#9c6e56', '#b08462', '#c29a72', '#d6b48a'), pdust = earth(DUST, { chip: [226, 210, 180] }), proad = earth(pal('#a8826a', '#b8947a', '#c8a68a', '#d6b89c', '#e6ceb4')), puna = grass(pal('#8a7a48', '#a08e54', '#b8a464', '#ccba7a', '#e2d49a')), pstone = cobble(pal('#7e7078', '#92848a', '#a6989a', '#baaeac'), pal('#5a4c56')[0], 5);
+const DUST = pal('#865a4a', '#9c6e56', '#b08462', '#c29a72', '#d6b48a'), pdust = dirt(DUST, { chip: [226, 210, 180] }), proad = dirt(pal('#a8826a', '#b8947a', '#c8a68a', '#d6b89c', '#e6ceb4')), puna = grass(pal('#8a7a48', '#a08e54', '#b8a464', '#ccba7a', '#e2d49a')), pstone = cobble(pal('#7e7078', '#92848a', '#a6989a', '#baaeac'), pal('#5a4c56')[0], 5);
 const PFACE = masonry(pal('#5c4a4c', '#745e5a', '#8e766c', '#a68e80', '#c2aa98'), 11, 6), PTREAD = pal('#dcc4a8', '#8e766c', '#483a40');
 const PRISE = [
   { on: [[0, 0, 39, 21]], h: 1, look: PFACE, tread: PTREAD, steps: [[4, 5], [13, 16], [25, 27], [36, 37]] },
@@ -197,7 +197,7 @@ const MINE = {
 };
 
 // ------------------------------------------------------------ Macao
-const GRAN = pal('#8a8488', '#9c9698', '#aea8a6', '#c0bab4', '#d6d0c6'), mslab = slab(GRAN, 20, 12, pal('#66606a')[0]), mbrick = slab(pal('#9a8478', '#ac9688', '#bca898', '#ccbaa8'), 9, 6, pal('#786460')[0]), mearth = earth(pal('#8e7460', '#a0866e', '#b2987e', '#c4ac90', '#d8c4a8')), mgrass = grass(pal('#3a6a4a', '#4c7e52', '#64945c', '#84ae6e', '#acca8e'), { flowers: pal('#f08aa4', '#f8f0f0', '#f0c850') }), pearl = water(pal('#2c6a6c', '#387e7a', '#4a928a', '#68aa9a', '#98c8b2', '#f0faf0'));
+const GRAN = pal('#8a8488', '#9c9698', '#aea8a6', '#c0bab4', '#d6d0c6'), mslab = slab(GRAN, 20, 12, pal('#66606a')[0]), mbrick = slab(pal('#9a8478', '#ac9688', '#bca898', '#ccbaa8'), 9, 6, pal('#786460')[0]), mearth = dirt(pal('#8e7460', '#a0866e', '#b2987e', '#c4ac90', '#d8c4a8')), mgrass = grass(pal('#3a6a4a', '#4c7e52', '#64945c', '#84ae6e', '#acca8e'), { flowers: pal('#f08aa4', '#f8f0f0', '#f0c850') }), pearl = water(pal('#2c6a6c', '#387e7a', '#4a928a', '#68aa9a', '#98c8b2', '#f0faf0'));
 const MFACE = masonry(pal('#58525e', '#706a74', '#8a848a', '#a49ea0', '#beb8b4'), 16, 8), MTREAD = pal('#e0dad0', '#9c9698', '#4e4854');
 const MRISE = [
   { on: [[0, 0, 41, 16]], h: 1, look: MFACE, tread: MTREAD, steps: [[7, 10], [18, 24], [34, 36]] },

@@ -5,7 +5,7 @@
 //   Sind            red earth, cotton in bloom, a temple and a mosque that face each other across the road
 //   Constantinople  three walls, one great dome, marble streets going down to the Golden Horn
 //   Mali            red clay town on the edge of the Sahara, camels resting below it
-import { land, pal, slab, cobble, earth, grass, planks, water, furrow, mix, noise, step, castersOf, shoreMap } from '../../core/terrain.js';
+import { land, pal, slab, cobble, dirt, earth, grass, planks, water, furrow, mix, noise, step, castersOf, shoreMap } from '../../core/terrain.js';
 import { masonry, bank } from '../../core/height.js';
 import { swell, wob, ridges, hills, scatter, tuft } from '../ch3/worlds.js';
 import { GOODS as STEPPE } from '../ch3/goods.js';
@@ -45,7 +45,7 @@ const far = rows => S => { for (let r = 0; r < rows; r++) for (let c = 0; c < S.
 
 // ------------------------------------------------------------ Zenj
 const ZSAND = pal('#c49a70', '#dcb88c', '#ecd0a6', '#f6e2c0', '#fff4dc'), ZEARTH = pal('#a86a48', '#c0845c', '#d49e74', '#e6ba92', '#f4d6b2'), ZPAVE = pal('#a89886', '#c4b4a0', '#dccdb8', '#eee2ce', '#fdf6e6'), ZGRASS = pal('#3a6e3c', '#528a46', '#74a052', '#9aba66', '#c8d48c'), ZSEA = pal('#0e6a84', '#14829a', '#24a0ae', '#54c0be', '#a0e4d2', '#fcfffa'), ZDEEP = pal('#0c4c74', '#125e88', '#1c7698', '#3a96ac', '#7cc4c8', '#f0faf6');
-const zsand = earth(ZSAND), zearth = earth(ZEARTH), zpave = cobble(ZPAVE, pal('#8e7c6e')[0], 8), zgrass = grass(ZGRASS, { flowers: pal('#ffffff', '#f07a5a', '#f6c840'), rare: 0.985 }), zsea = water(ZSEA), zdeep = water(ZDEEP);
+const zsand = earth(ZSAND), zearth = dirt(ZEARTH), zpave = cobble(ZPAVE, pal('#8e7c6e')[0], 8), zgrass = grass(ZGRASS, { flowers: pal('#ffffff', '#f07a5a', '#f6c840'), rare: 0.985 }), zsea = water(ZSEA), zdeep = water(ZDEEP);
 const CORALW = masonry(pal('#8a7464', '#ac9580', '#cab49c', '#e2cfb6', '#f8ead4')), ZBANK = bank(pal('#7a4a34', '#96603f', '#b07a50', '#c89868', '#e0b888'));
 const ZRISE = [{ on: [[0, 0, 39, 17]], h: 1, look: CORALW, tread: pal('#fffaec', '#d8c8b0', '#94806e'), steps: [[7, 10], [17, 23], [30, 32]] }, { on: [[0, 0, 11, 1]], h: 1, look: ZBANK, rough: 3 }, { on: [[28, 0, 39, 1]], h: 1, look: ZBANK, rough: 3 }];
 const ZROAD = roads([[40, 152, 600, 152, 11], [312, 152, 332, 288, 17], [160, 248, 490, 248, 9], [112, 152, 124, 288, 9], [232, 146, 408, 172, 8], [500, 152, 508, 288, 8]]);
@@ -80,7 +80,7 @@ const ZENJ = {
 
 // ------------------------------------------------------------ Hangzhou
 const HSTONE = pal('#6e7880', '#87929a', '#a2acb0', '#bcc6c4', '#dce2da'), HMOSS = pal('#3a6450', '#4e7c58', '#6a9864', '#90b478', '#c0d49c'), HEARTH = pal('#8a7a68', '#a4937c', '#bcab90', '#d2c2a4', '#e8dcc0'), JADE = pal('#1c5e5c', '#26726c', '#36887c', '#58a490', '#96ccb0', '#eefaf0'), HMARB = pal('#98a0a4', '#b0b8b8', '#c8cec8', '#dee2d8', '#f6f6ea'), HSKY = [pal('#a0b8c4', '#aec4cc', '#c0d2d4'), pal('#7e9ea8', '#8eacb2', '#a2bcbc'), pal('#5a8480', '#6c948a', '#82a698')];
-const hstone = slab(HSTONE, 16, 9, pal('#5c666e')[0], { worn: 1 }), hmoss = grass(HMOSS, { flowers: pal('#ffffff', '#f4a0b8'), rare: 0.985 }), hearth = earth(HEARTH), jade = water(JADE), hmarb = slab(HMARB, 14, 14, pal('#8a9296')[0], { worn: 1 }), HWALL = masonry(pal('#5c666e', '#78848a', '#96a0a2', '#b4bcb8', '#d6dad0'));
+const hstone = slab(HSTONE, 16, 9, pal('#5c666e')[0], { worn: 1 }), hmoss = grass(HMOSS, { flowers: pal('#ffffff', '#f4a0b8'), rare: 0.985 }), hearth = dirt(HEARTH), jade = water(JADE), hmarb = slab(HMARB, 14, 14, pal('#8a9296')[0], { worn: 1 }), HWALL = masonry(pal('#5c666e', '#78848a', '#96a0a2', '#b4bcb8', '#d6dad0'));
 const HRISE = [{ on: [[11, 3, 28, 8]], h: 1, look: HWALL, tread: pal('#f8f8ec', '#bcc6c4', '#6e7880'), steps: [[16, 23]] }];
 const HROAD = roads([[30, 144, 620, 144, 9], [300, 140, 340, 320, 14], [30, 248, 610, 248, 11], [170, 172, 470, 200, 14], [64, 136, 96, 250, 8], [544, 136, 576, 250, 8]]);
 function hangzhou(S) {
@@ -114,7 +114,7 @@ const HANGZHOU = {
 
 // ------------------------------------------------------------ Baghdad
 const BSTONE = pal('#a87c58', '#c49870', '#dab48a', '#ebcda6', '#fbe8c6'), BEARTH = pal('#a0744c', '#bc8e62', '#d2aa7c', '#e4c49a', '#f4dcb8'), BGR = pal('#5a7a3c', '#74944a', '#96b05c', '#bcca7c', '#e2e2a8'), BMARB = pal('#b8aca0', '#ccc2b2', '#e0d6c4', '#f0e8d6', '#fefaec'), TIG = pal('#175468', '#1f6a7c', '#2f8490', '#52a2a2', '#94ccbc', '#f2faec'), BWALL = masonry(pal('#8a5a3c', '#ac7850', '#ca9668', '#e0b486', '#f4d4a8'), 12, 6);
-const bbrick = slab(BSTONE, 11, 6, pal('#90684a')[0], { worn: 1 }), bearth = earth(BEARTH), bgr = grass(BGR, { flowers: pal('#ffffff', '#f07a8a', '#f0c84a'), rare: 0.97 }), bmarb = slab(BMARB, 16, 16, pal('#a89a8c')[0], { worn: 1 }), tigris = water(TIG), BLUE = pal('#1f7a8a', '#38a0a8', '#f0c860');
+const bbrick = slab(BSTONE, 11, 6, pal('#90684a')[0], { worn: 1 }), bearth = dirt(BEARTH), bgr = grass(BGR, { flowers: pal('#ffffff', '#f07a8a', '#f0c84a'), rare: 0.97 }), bmarb = slab(BMARB, 16, 16, pal('#a89a8c')[0], { worn: 1 }), tigris = water(TIG), BLUE = pal('#1f7a8a', '#38a0a8', '#f0c860');
 const BRISE = [{ on: [[0, 0, 39, 17]], h: 1, look: BWALL, tread: pal('#fdf0d2', '#dab48a', '#90684a'), steps: [[3, 6], [16, 24], [31, 34]] }, { on: [[14, 3, 25, 8]], h: 1, look: BWALL, tread: pal('#fdf4e0', '#e0d6c4', '#a89a8c'), steps: [[16, 23]] }];
 const BROAD = roads([[30, 232, 610, 232, 12], [272, 140, 368, 290, 12], [40, 144, 210, 144, 9], [430, 144, 610, 144, 9], [70, 140, 76, 290, 8], [560, 140, 572, 290, 8]]);
 function baghdad(S) {
@@ -147,7 +147,7 @@ const BAGHDAD = {
 
 // ------------------------------------------------------------ Sind
 const SEARTH2 = pal('#9a4e34', '#b46444', '#cc7e58', '#e09c74', '#f2be98'), SFIELD = pal('#7a4a32', '#96603f', '#b07850', '#c89468', '#deb28a'), SGR = pal('#46703a', '#5e8a42', '#80a650', '#a8c068', '#d8dc94'), SSTONE2 = pal('#a87858', '#c49470', '#dab08a', '#eccaa6', '#fce6c8'), IND = pal('#24646a', '#2f7a7a', '#45948a', '#6cb09a', '#a8d4b0', '#f4fae8');
-const searth2 = earth(SEARTH2), sgr = grass(SGR, { flowers: pal('#fff6e0', '#f0a030', '#e8582c'), rare: 0.97 }), sstone2 = slab(SSTONE2, 15, 9, pal('#946648')[0], { worn: 1 }), indus = water(IND), sfield = furrow(SFIELD, 8), GHAT = masonry(pal('#8a5038', '#aa6c4c', '#c88862', '#e0a880', '#f6cca4'), 16, 8);
+const searth2 = dirt(SEARTH2), sgr = grass(SGR, { flowers: pal('#fff6e0', '#f0a030', '#e8582c'), rare: 0.97 }), sstone2 = slab(SSTONE2, 15, 9, pal('#946648')[0], { worn: 1 }), indus = water(IND), sfield = furrow(SFIELD, 8), GHAT = masonry(pal('#8a5038', '#aa6c4c', '#c88862', '#e0a880', '#f6cca4'), 16, 8);
 const SRISE2 = [{ on: [[0, 0, 39, 17]], h: 1, look: GHAT, tread: pal('#fde8cc', '#dab08a', '#946648'), steps: [[4, 10], [17, 22], [31, 34]] }, { on: [[2, 3, 11, 8]], h: 1, look: GHAT, tread: pal('#fde8cc', '#dab08a', '#946648'), steps: [[4, 11]] }];
 const SROAD2 = roads([[30, 232, 610, 232, 11], [306, 60, 334, 290, 14], [200, 104, 610, 104, 9], [430, 146, 600, 146, 10], [90, 150, 110, 290, 10], [480, 140, 520, 290, 10], [200, 172, 430, 190, 10]]);
 function sind(S) {
@@ -181,7 +181,7 @@ const SIND = {
 
 // ------------------------------------------------------------ Constantinople
 const CST = pal('#8c8288', '#a69a9c', '#c0b4b0', '#d8ccc4', '#f0e8dc'), CMAR = pal('#a8a0a8', '#c0b8bc', '#d6cecc', '#e8e2da', '#fcf8ee'), CROSE = pal('#a8686a', '#c08480', '#d49e94'), CGR = pal('#54704a', '#6c8854', '#8ca266', '#b0bc84', '#dadcb0'), CEARTH = pal('#94806c', '#ae9880', '#c4ae94', '#d8c4aa', '#ecdcc4'), HORN = pal('#143c68', '#1c4e7c', '#2a6690', '#4a88a8', '#8cbccc', '#f4fafa');
-const cst = slab(CST, 15, 9, pal('#746a74')[0], { worn: 1 }), cmar = slab(CMAR, 16, 16, pal('#9890a0')[0], { worn: 1 }), cgr = grass(CGR, { flowers: pal('#ffffff', '#c87ab0'), rare: 0.98 }), cearth = earth(CEARTH), horn = water(HORN), CWALL = masonry(pal('#786c74', '#968a8c', '#b4a8a2', '#d0c4b8', '#eee4d4'));
+const cst = slab(CST, 15, 9, pal('#746a74')[0], { worn: 1 }), cmar = slab(CMAR, 16, 16, pal('#9890a0')[0], { worn: 1 }), cgr = grass(CGR, { flowers: pal('#ffffff', '#c87ab0'), rare: 0.98 }), cearth = dirt(CEARTH), horn = water(HORN), CWALL = masonry(pal('#786c74', '#968a8c', '#b4a8a2', '#d0c4b8', '#eee4d4'));
 const CRISE2 = [{ on: [[5, 0, 41, 15]], h: 1, look: CWALL, tread: pal('#fcf8ee', '#c0b4b0', '#746a74'), steps: [[7, 9], [18, 26], [34, 36]] }, { on: [[15, 3, 31, 8]], h: 1, look: CWALL, tread: pal('#fcf8ee', '#d6cecc', '#8c8288'), steps: [[20, 28]] }];
 const CROAD2 = roads([[90, 232, 660, 232, 11], [340, 140, 380, 320, 13], [440, 140, 446, 170, 10], [250, 176, 480, 200, 10], [520, 150, 650, 150, 10], [130, 220, 144, 300, 8], [560, 220, 576, 300, 8], [150, 304, 660, 304, 9], [90, 100, 230, 104, 7], [92, 100, 98, 230, 6]]);
 function constantinople(S) {
@@ -216,7 +216,7 @@ const CONST = {
 
 // ------------------------------------------------------------ Mali
 const MCLAY = pal('#a85c38', '#c07648', '#d6925e', '#e8b07c', '#f8d2a2'), MSAND2 = pal('#c88a4c', '#dca464', '#ecc07e', '#f6d89c', '#fff0c4'), MGR = pal('#8a7a3a', '#a49446', '#c2ae58', '#dcc874', '#f4e4a0'), MPL = pal('#8e4a30', '#a86242', '#c07c56', '#d89a72', '#ecba94'), MWALL = bank(pal('#7e3f2a', '#9c5638', '#b86f4a', '#d08c62', '#e8b088')), MPLINTH = masonry(pal('#8a4a30', '#a86444', '#c4805a', '#dca078', '#f4c69c'), 14, 7);
-const mclay = earth(MCLAY), msand2 = earth(MSAND2), mgr = grass(MGR, { rare: 0.998 }), mpl = slab(MPL, 13, 7, pal('#7e3f2a')[0], { worn: 1 });
+const mclay = dirt(MCLAY), msand2 = dirt(MSAND2), mgr = grass(MGR, { rare: 0.998 }), mpl = slab(MPL, 13, 7, pal('#7e3f2a')[0], { worn: 1 });
 const MRISE2 = [{ on: [[0, 0, 39, 16]], h: 1, look: MWALL, rough: 3, tread: pal('#fbdcb0', '#d6925e', '#8e4a30'), steps: [[7, 11], [16, 24], [29, 33]] }, { on: [[11, 3, 28, 8]], h: 1, look: MPLINTH, tread: pal('#fbdcb0', '#d89a72', '#8e4a30'), steps: [[15, 24]] }];
 const MROAD2 = roads([[30, 208, 620, 208, 12], [290, 140, 350, 416, 14], [40, 144, 170, 144, 9], [480, 144, 610, 144, 9], [80, 140, 90, 270, 8], [540, 140, 570, 270, 8], [90, 360, 560, 360, 9]]);
 function mali(S) {

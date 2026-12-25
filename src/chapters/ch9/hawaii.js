@@ -4,12 +4,12 @@
 import { sh } from '../../core/paintkit.js';
 import { tree, leaves } from '../../core/town.js';
 import { bank, masonry } from '../../core/height.js';
-import { land, pal, earth, grass, water, furrow, mix, inBox, hash, noise, step, fineAt } from '../../core/terrain.js';
+import { land, pal, dirt, earth, grass, water, furrow, mix, inBox, hash, noise, step, fineAt } from '../../core/terrain.js';
 import { roadMap } from '../../core/land.js';
 
 const GREEN = pal('#3c6a34', '#4c7c3a', '#5f9044', '#78a650', '#94ba62'), FOREST = pal('#1f4630', '#2a5636', '#38683c', '#4a7c44', '#62924e'), RED = pal('#8a4a34', '#9c583c', '#ae6848', '#c07a56', '#d08e68'), SAND = pal('#dcc490', '#e8d2a0', '#f0deb2', '#f8eac8');
 const LAGOON = pal('#1c6f94', '#2488a4', '#34a4b4', '#54bec0', '#84d4c8', '#d8f6ec'), POND = pal('#3a5a4e', '#456a58', '#527a64'), LEAF = pal('#3f7a3a', '#5f9e4a', '#8cc464'), SOIL = pal('#5e3628', '#744636', '#8a5642');
-const turf = grass(GREEN, { flowers: pal('#f4f0dc', '#f0b84a', '#e8607a'), rare: 0.992 }), fern = grass(FOREST, { flowers: pal('#d8503a', '#8ac060') }), clay = earth(RED), sand = earth(SAND, { chip: pal('#fff8e8')[0] }), rows = furrow(SOIL, 8, LEAF), lag = water(LAGOON, { calm: 0.76, lift: (x, y) => Math.max(-0.25, 0.42 - (y - 384) / 130) });
+const turf = grass(GREEN, { flowers: pal('#f4f0dc', '#f0b84a', '#e8607a'), rare: 0.992 }), fern = grass(FOREST, { flowers: pal('#d8503a', '#8ac060') }), clay = dirt(RED), sand = earth(SAND, { chip: pal('#fff8e8')[0] }), rows = furrow(SOIL, 8, LEAF), lag = water(LAGOON, { calm: 0.76, lift: (x, y) => Math.max(-0.25, 0.42 - (y - 384) / 130) });
 const ROADS = [[[50, 304], [130, 268], [260, 262], [330, 256], [430, 252], [560, 256]], [[326, 246], [296, 300], [296, 360]], [[430, 252], [470, 310], [452, 352]], [[330, 256], [262, 214], [256, 146], [470, 140], [630, 152], [630, 200]], [[416, 146], [416, 250]], [[130, 268], [196, 310], [208, 360]]];
 const TARO = [64, 192, 176, 256], BEDS = [480, 192, 608, 256];
 const RIDGE = [];   // height of three mountain ranges

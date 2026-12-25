@@ -4,12 +4,12 @@
 import { sh } from '../../core/paintkit.js';
 import { leaves } from '../../core/town.js';
 import { bank, masonry } from '../../core/height.js';
-import { land, pal, earth, grass, water, planks, mix, hash, noise, step, fineAt } from '../../core/terrain.js';
+import { land, pal, dirt, earth, grass, water, planks, mix, hash, noise, step, fineAt } from '../../core/terrain.js';
 import { roadMap } from '../../core/land.js';
 
 const GOLD = pal('#a07c3a', '#b48e44', '#c8a252', '#d8b664', '#e6c97c'), GREEN = pal('#6c7a38', '#808c42', '#96a04e', '#acb260'), RED = pal('#9a5836', '#ae683e', '#c07a4a', '#d08e5c', '#dca070'), SAND = pal('#e0cc9c', '#ecd9ac', '#f4e6c0', '#fbf1d4');
 const SEA = pal('#1f6a92', '#2680a0', '#3198ac', '#48b0b8', '#74ccc4', '#cdf0e6'), WOOD = pal('#5a3e2c', '#7a583c', '#92694a', '#a87c58', '#bb9068');
-const veld = grass(GOLD), lush = grass(GREEN), path = earth(RED), sand = earth(SAND, { chip: pal('#ffffff')[0] }), deck = planks(WOOD, 7, false), sea = water(SEA, { calm: 0.75, lift: (x, y) => (y - 74) / 210 });
+const veld = grass(GOLD), lush = grass(GREEN), path = dirt(RED), sand = earth(SAND, { chip: pal('#ffffff')[0] }), deck = planks(WOOD, 7, false), sea = water(SEA, { calm: 0.75, lift: (x, y) => (y - 74) / 210 });
 const ROADS = [[[50, 246], [110, 262], [200, 246], [330, 226], [440, 232], [530, 214]], [[142, 304], [180, 262]], [[218, 372], [250, 330], [240, 250]], [[290, 300], [300, 250]], [[440, 232], [470, 330], [540, 366]], [[330, 226], [336, 170], [330, 140]], [[250, 340], [360, 400], [500, 410], [600, 380]]];
 const POOL = [576, 372, 44, 19];
 

@@ -3,7 +3,7 @@
 //   Malinke village  red earth and dry gold grass, a cleared field on a rise, round houses under a baobab
 //   Kilwa            a white coral town on a sea wall above a pale beach and a green sea
 //   Great Zimbabwe   cool high grass and grey granite, a hill of boulders above the great ring
-import { land, pal, slab, cobble, earth, grass, planks, water, mix, hash, noise, step, castersOf, stamp } from '../../core/terrain.js';
+import { land, pal, slab, cobble, dirt, earth, grass, planks, water, mix, hash, noise, step, castersOf, stamp } from '../../core/terrain.js';
 import { masonry, bank } from '../../core/height.js';
 import { roadMap } from '../../core/land.js';
 import { FOLK, NEW, pick } from './goods.js';
@@ -19,7 +19,7 @@ const hills = (R, cols, sky, x, y, n, h) => { let k = 2; while (k >= 0 && y < R[
 
 // ------------------------------------------------------------ Timbuktu
 const SAND = pal('#c89a58', '#d6ac68', '#e2bf7e', '#ecd096', '#f6e2b2'), CLAY = pal('#a87448', '#b88656', '#c89a68', '#d8b080', '#e6c498'), PAVE = pal('#b8987a', '#c8aa8a', '#d8bc9c', '#e6ceae');
-const dune = earth(SAND), clay = earth(CLAY), court = slab(PAVE, 16, 10, pal('#8e6c54')[0]), rug = (x, y, n) => step(CLAY, 0.35 + n * 0.5, x, y);
+const dune = earth(SAND), clay = dirt(CLAY), court = slab(PAVE, 16, 10, pal('#8e6c54')[0]), rug = (x, y, n) => step(CLAY, 0.35 + n * 0.5, x, y);
 const rippled = (x, y, n, r, m) => { const w = Math.sin((y + noise(x, y, 40, 5) * 34) / 3.1); return r > 0.99 ? SAND[4] : step(SAND, 0.3 + n * 0.3 + m * 0.2 + w * 0.12, x, y); };
 const MUDBRICK = masonry(pal('#7a4c34', '#965f3e', '#b0764c', '#c68e60', '#dcac7c'), 10, 5), TTREAD = pal('#f2d6a4', '#c08c5c', '#6a4232');
 const TRISE = [
@@ -64,7 +64,7 @@ const TIMBUKTU = {
 
 // ------------------------------------------------------------ the Malinke village
 const RED = pal('#94523a', '#aa6444', '#be7a52', '#d09266', '#e2ae82'), DRY = pal('#7a7c3a', '#949244', '#b0a452', '#cab868', '#e2d08a'), LUSH = pal('#4a6a36', '#5e8040', '#78964a', '#98ae58', '#bcc678');
-const red = earth(RED), dry = grass(DRY, { flowers: pal('#f0e0a0', '#e87a4a', '#fff4d0'), rare: 0.985 }), lush = grass(LUSH, { flowers: pal('#f0d060', '#f4f0e0', '#e8704a'), rare: 0.98 }), TILL = pal('#a06a48', '#b27c54', '#c08c62', '#cc9c70', '#dab088'), tilled = (x, y, n, r) => { const f = (y + noise(x, y, 46, 3) * 13) % 9; return r > 0.988 ? DRY[2] : f < 1.4 ? TILL[f < 0.7 ? 0 : 1] : step(TILL, 0.34 + n * 0.46 + (f < 3 ? 0.14 : 0), x, y); }, brook = water(pal('#33626a', '#3f7678', '#528c88', '#70a498', '#a0c4ac', '#f0f0d0'));
+const red = dirt(RED), dry = grass(DRY, { flowers: pal('#f0e0a0', '#e87a4a', '#fff4d0'), rare: 0.985 }), lush = grass(LUSH, { flowers: pal('#f0d060', '#f4f0e0', '#e8704a'), rare: 0.98 }), TILL = pal('#a06a48', '#b27c54', '#c08c62', '#cc9c70', '#dab088'), tilled = (x, y, n, r) => { const f = (y + noise(x, y, 46, 3) * 13) % 9; return r > 0.988 ? DRY[2] : f < 1.4 ? TILL[f < 0.7 ? 0 : 1] : step(TILL, 0.34 + n * 0.46 + (f < 3 ? 0.14 : 0), x, y); }, brook = water(pal('#33626a', '#3f7678', '#528c88', '#70a498', '#a0c4ac', '#f0f0d0'));
 const VBANK = bank(pal('#6a382c', '#864a36', '#a26244', '#ba7c56', '#d29c74')), VTREAD = pal('#eac898', '#a87450', '#5a342c');
 const VRISE = [
   { on: [[0, 0, 37, 9]], h: 1, look: VBANK, rough: 4, tread: VTREAD, steps: [[2, 4], [10, 12], [18, 22], [30, 32]] },
@@ -154,7 +154,7 @@ const KILWA = {
 
 // ------------------------------------------------------------ Great Zimbabwe
 const HIGH = pal('#4e6a48', '#647f50', '#7e965a', '#9cae6a', '#c0c888'), GRAN = pal('#7c7074', '#948688', '#ac9e9a', '#c4b8b0', '#dcd2c8'), DUST = pal('#a07058', '#b48468', '#c69a7c', '#d6b094', '#e6c8ae');
-const high = grass(HIGH, { flowers: pal('#e8a0c0', '#f4e8a0', '#f8f4f0'), rare: 0.98 }), dust = earth(DUST), granite = (x, y, n, r, m) => x < 500 && y < 130 && Math.abs(noise(x, y * 1.8, 60, 8) - 0.5) < 0.007 ? GRAN[0] : m > 0.78 && r > 0.4 ? HIGH[2] : step(GRAN, 0.24 + n * 0.5 + m * 0.2, x, y);
+const high = grass(HIGH, { flowers: pal('#e8a0c0', '#f4e8a0', '#f8f4f0'), rare: 0.98 }), dust = dirt(DUST), granite = (x, y, n, r, m) => x < 500 && y < 130 && Math.abs(noise(x, y * 1.8, 60, 8) - 0.5) < 0.007 ? GRAN[0] : m > 0.78 && r > 0.4 ? HIGH[2] : step(GRAN, 0.24 + n * 0.5 + m * 0.2, x, y);
 const CRAG = (x, t, H, n) => { const u = x + noise(x, 3, 20, 6) * 14, k = Math.floor(u / 17), v = u % 17; return v < 1 ? GRAN[0] : t < 2 ? GRAN[4] : step(GRAN, 0.82 - v / 26 - t / H * 0.3 + (n - 0.5) * 0.35 + hash(k, 2, 3) * 0.12, x, t); }, ZTREAD = pal('#ece4da', '#a89c98', '#5a4e58');
 const ZRISE = [
   { on: [[0, 0, 30, 7]], h: 1, look: CRAG, rough: 5, tread: ZTREAD, steps: [[2, 4], [9, 11], [21, 23]] },

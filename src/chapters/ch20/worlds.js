@@ -5,7 +5,7 @@
 //   Sudan 1898     a red sunset over tents and mud brick, millet along the river
 //   Canton 1839    warm and damp: green hills, tiled halls, chests on the quay, a gunboat in the river
 //   Beijing 1900   cold autumn: the red palace gate, golden ginkgo trees, a lake with a stone boat
-import { land, pal, slab, cobble, earth, grass, planks, water, weave, mix, noise, hash, step } from '../../core/terrain.js';
+import { land, pal, slab, cobble, dirt, rut, earth, grass, planks, water, weave, mix, noise, hash, step } from '../../core/terrain.js';
 import { masonry, bank } from '../../core/height.js';
 import { swell, wob, ridges, scatter, tuft } from '../ch3/worlds.js';
 import { some, at, one, casts, roads, surf, DECK, quay } from '../ch18/worlds.js';
@@ -50,7 +50,7 @@ const skyline = (layers, sky, x, y, n, cloud) => {
 
 // ------------------------------------------------------------ Istanbul, 1826
 const ISL = pal('#8a8a92', '#a4a4a8', '#c0beba', '#d8d4ca', '#f0ece0'), ICOB = pal('#6e6a74', '#88828a', '#a29a9e', '#bcb2ae', '#d8cec2'), IEARTH = pal('#9a7a58', '#b2906a', '#c8a880', '#dcc098', '#f0dab4'), IGR = pal('#347050', '#4a8a56', '#6aa860', '#98c878', '#ccE498'), ISEA = pal('#1f5a82', '#2c719a', '#4490b0', '#74b6c4', '#b0dcd8', '#f4fcfa');
-const isl = slab(ISL, 16, 16, pal('#78787f')[0]), icob = cobble(ICOB), iearth = earth(IEARTH), igr = grass(IGR, { flowers: pal('#ffffff', '#f4d04a', '#e8586a'), rare: 0.98 }), isea = water(ISEA);
+const isl = slab(ISL, 16, 16, pal('#78787f')[0]), icob = cobble(ICOB), iearth = dirt(IEARTH), igr = grass(IGR, { flowers: pal('#ffffff', '#f4d04a', '#e8586a'), rare: 0.98 }), isea = water(ISEA);
 const ILOOK = masonry(pal('#6a6672', '#86808a', '#a49ca0', '#c0b6b2', '#dcd2c6')), ITREAD = pal('#fbf4e6', '#d4cabc', '#8e8688');
 const IRISE = [{ on: [[0, 4, 43, 10]], h: 1, look: ILOOK, tread: ITREAD, steps: [[5, 7], [20, 24], [33, 35], [40, 41]] }]; IRISE.sky = SKY;
 const IHILL = [pal('#8ab0c0', '#9cbec8', '#b4ced0'), pal('#6a98a0', '#7ca8a8', '#94bab0'), pal('#4c8272', '#5e967c', '#7cae8a')];
@@ -115,7 +115,7 @@ const YEAR08 = {
 
 // ------------------------------------------------------------ Cairo, 1882
 const CSL = pal('#b89468', '#ceac7e', '#e2c698', '#f2dcb4', '#fff2d4'), CEARTH = pal('#b08458', '#c89c6c', '#dcb484', '#ecca9e', '#fae2be'), CGR = pal('#3a7a44', '#54964c', '#7ab458', '#aad070', '#dceca0'), CSOIL = pal('#6a4a34', '#86604a', '#a27a5c', '#bc9474'), CNILE = pal('#1c6470', '#2a7e84', '#429a94', '#76bca6', '#b4dcc0', '#f8fef4');
-const csl = slab(CSL, 14, 9, pal('#a88458')[0], { worn: 1 }), cearth = earth(CEARTH), cgr = grass(CGR), cnile = water(CNILE), CLOOK = masonry(pal('#8a6440', '#a87e54', '#c49a6c', '#dcb88a', '#f4dab0')), CTREAD = pal('#fff6dc', '#e4c698', '#a07c54'), CHILL = [pal('#ecd4a8', '#f2deb4', '#f8e8c4'), pal('#dcb888', '#e4c498', '#eed2a8'), pal('#c49468', '#d0a478', '#deb68a')];
+const csl = slab(CSL, 14, 9, pal('#a88458')[0], { worn: 1 }), cearth = dirt(CEARTH), cgr = grass(CGR), cnile = water(CNILE), CLOOK = masonry(pal('#8a6440', '#a87e54', '#c49a6c', '#dcb88a', '#f4dab0')), CTREAD = pal('#fff6dc', '#e4c698', '#a07c54'), CHILL = [pal('#ecd4a8', '#f2deb4', '#f8e8c4'), pal('#dcb888', '#e4c498', '#eed2a8'), pal('#c49468', '#d0a478', '#deb68a')];
 const CRISE = [{ on: [[0, 4, 34, 10]], h: 1, look: CLOOK, tread: CTREAD, steps: [[4, 4], [7, 10], [15, 15], [22, 26], [31, 33]] }]; CRISE.sky = SKY;
 function cairo(S) {
   const tall = casts(S, CAIRO); if (S.textures.exists('og_cairo')) return 'og_cairo'; const W = S.map.width, sl = swell(W, S.map.height, 56, 27), R = ridges(W, 40, 6, 6, 41), T1 = town(W, 35, { base: 53, vary: 9, wide: 18, dome: 0.3, tower: 0.4 }), T2 = town(W, 39, { base: 61, vary: 6, wide: 14, dome: 0.1, tower: 0.1 }); for (let x = 0; x < 270; x++) { T1[x] = 60 + R[0][x] * 0.1; T2[x] = 62; }
@@ -145,7 +145,7 @@ const CAIRO = {
 
 // ------------------------------------------------------------ The Sudan, 1898
 const DS = pal('#a85a34', '#c07040', '#d68a50', '#e8a668', '#f8c88c'), DR = pal('#9c5434', '#b46a42', '#cc8454', '#e0a06c', '#f4c090'), DSOIL = pal('#5c3a2e', '#784e3c', '#94664c', '#ae7e60'), DGR = pal('#5a7040', '#788a48', '#9ca854', '#c4c46c', '#ecdf94'), DNILE = pal('#5a3f6a', '#7a5278', '#a86c7c', '#dc967c', '#f8c48c', '#fff0c8');
-const ds = earth(DS), dr = earth(DR), dgr = grass(DGR), dnile = water(DNILE), DLOOK = bank(pal('#6a3428', '#844434', '#a05a40', '#bc7650', '#d89668')), DTREAD = pal('#f8d0a0', '#c88a5c', '#7a4634'), DHILL = [pal('#e88a60', '#f09868', '#f8ac74'), pal('#c06050', '#cc7056', '#dc8460'), pal('#7e3c48', '#90484c', '#a65a54')];
+const ds = dirt(DS), dr = dirt(DR), dgr = grass(DGR), dnile = water(DNILE), DLOOK = bank(pal('#6a3428', '#844434', '#a05a40', '#bc7650', '#d89668')), DTREAD = pal('#f8d0a0', '#c88a5c', '#7a4634'), DHILL = [pal('#e88a60', '#f09868', '#f8ac74'), pal('#c06050', '#cc7056', '#dc8460'), pal('#7e3c48', '#90484c', '#a65a54')];
 const DRISE = [{ on: [[0, 4, 43, 11]], h: 1, look: DLOOK, rough: 3, tread: DTREAD, steps: [[4, 6], [13, 16], [20, 24], [30, 34], [39, 41]] }]; DRISE.sky = SKY;
 function sudan(S) {
   const tall = casts(S, SUDAN); if (S.textures.exists('og_sudan')) return 'og_sudan'; const W = S.map.width, sl = swell(W, S.map.height, 60, 37), R = ridges(W, 34, 11, 12, 61), SK = pal('#c8486a', '#ffce78');
@@ -155,7 +155,7 @@ function sudan(S) {
       if (y < SKY) { const d = Math.hypot(x - 500, y - 34); if (y < R[0][x] && d < 15) return pal('#fff4c8')[0]; if (y < R[0][x] && d < 24 && (x + y) % 2) return pal('#ffe09c')[0]; return skyline(L, SK, x, y, n, pal('#f0786c')[0]); } const s = sl(x, y);
       if (y > 396) { const d = y - 400 + wob(x, y, 4); if (d < 0) return step(DSOIL, n * 0.7, x, y); return surf(dnile, DNILE[5], d, x, y, n, r, m, 0.02); }
       if (y > 316) { const f = Math.min(x - 400, 676 - x, y - 326, 390 - y); if (f > 0) { const q = y % 11; return q < 4 ? step(DSOIL, 0.2 + n * 0.6, x, y) : (x + (y / 11 | 0) * 4) % 9 < 5 ? step(DGR, 0.3 + n * 0.5, x, y) : step(DSOIL, 0.4 + n * 0.6, x, y); } const g = noise(x, y, 26, 5) * 0.7 + n * 0.14 + (y - 330) / 220; return g > 0.62 ? dgr(x, y, n * 0.8 + 0.1 + s, r, m) : dr(x, y, n * 0.84 + 0.1 + s, r, m); }
-      const p = Math.min(y - 200, 246 - y) + wob(x, y, 8); if (p > 0) return Math.abs((y - 208) % 20) < 2 ? step(DR, n * 0.4, x, y) : dr(x, y, n * 0.8 + 0.24 + s, r, m); const c = Math.min(x - 290, 430 - x, 184 - y) + wob(x, y, 6); if (c > 0 && y > 126) return dr(x, y, n * 0.7 + 0.34 + s, r, m);
+      const p = Math.min(y - 200, 246 - y) + wob(x, y, 8); if (p > 0) return rut(y - 208, x, y, 20) ? DR[r > 0.4 ? 1 : 0] : dr(x, y, n * 0.8 + 0.24 + s, r, m); const c = Math.min(x - 290, 430 - x, 184 - y) + wob(x, y, 6); if (c > 0 && y > 126) return dr(x, y, n * 0.7 + 0.34 + s, r, m);
       return ds(x, y, n * 0.84 + 0.08 + s + Math.sin((y + noise(x, y, 30, 3) * 40) / 5) * 0.05, r, m);
     },
     then(t) { scatter(46, 31, (x, y) => tuft(t, x, y, ['#7a5a38', '#a88448', '#d0b060', '#f4dc94']), [16, 80, 690, 392]); scatter(30, 9, (x, y) => { t.R('#7a4634', x, y, 3, 1); t.R('#d8a070', x + 1, y - 1, 2, 1); }, [16, 80, 690, 310]); },
@@ -175,7 +175,7 @@ const SUDAN = {
 
 // ------------------------------------------------------------ Canton, 1839
 const GSL = pal('#667074', '#7e8a8a', '#9aa49e', '#b8beb0', '#dadccA'), GEARTH = pal('#7e6248', '#987a58', '#b2946c', '#caae84', '#e4cca4'), GGR = pal('#256448', '#38804e', '#569e56', '#88c06c', '#c4e090'), GRIV = pal('#36605a', '#48786a', '#66947c', '#98b694', '#ccdab4', '#f8fcec');
-const gsl = slab(GSL, 16, 9, pal('#586266')[0], { worn: 1 }), gearth = earth(GEARTH), ggr = grass(GGR, { flowers: pal('#ffffff', '#f0a8c0', '#f4d04a'), rare: 0.982 }), griv = water(GRIV), GLOOK = masonry(pal('#4c5a5e', '#647276', '#808c8c', '#9ea8a2', '#c0c6b8')), GTREAD = pal('#f0f0dc', '#b8c0b2', '#68747a'), GHILL = [pal('#a8ccc4', '#b8d8cc', '#cae2d4'), pal('#78aca0', '#8abaa8', '#a0cab4'), pal('#458070', '#56937a', '#70a888')];
+const gsl = slab(GSL, 16, 9, pal('#586266')[0], { worn: 1 }), gearth = dirt(GEARTH), ggr = grass(GGR, { flowers: pal('#ffffff', '#f0a8c0', '#f4d04a'), rare: 0.982 }), griv = water(GRIV), GLOOK = masonry(pal('#4c5a5e', '#647276', '#808c8c', '#9ea8a2', '#c0c6b8')), GTREAD = pal('#f0f0dc', '#b8c0b2', '#68747a'), GHILL = [pal('#a8ccc4', '#b8d8cc', '#cae2d4'), pal('#78aca0', '#8abaa8', '#a0cab4'), pal('#458070', '#56937a', '#70a888')];
 const GRISE = [{ on: [[0, 4, 43, 10]], h: 1, look: GLOOK, tread: GTREAD, steps: [[6, 8], [20, 24], [35, 37]] }]; GRISE.sky = SKY;
 const GROAD = roads([[128, 128, 146, 176, 8], [576, 128, 592, 176, 8], [320, 128, 400, 184, 12], [0, 204, 704, 236, 12], [350, 236, 370, 340, 10], [546, 330, 560, 350, 12], [90, 336, 690, 370, 14]]);
 function canton(S) {
@@ -205,7 +205,7 @@ const CANTON = {
 
 // ------------------------------------------------------------ Beijing, 1900
 const BSL = pal('#7a7480', '#948c94', '#aea6a8', '#c8c0bc', '#e4dcd2'), BMAR = pal('#a8a4ac', '#c4c0c2', '#dcd8d4', '#ece8e0', '#fffcf4'), BBR = pal('#6e6470', '#867a82', '#a09294', '#baaca8', '#d8c8bc'), BDUST = pal('#a08a70', '#b89f80', '#ceb692', '#e0caa6', '#f2e0c0'), BGR = pal('#5a7a4a', '#769252', '#9cac5c', '#c8c474', '#ece09c'), BLAKE = pal('#2f6a72', '#42828a', '#5e9c9c', '#90bcb0', '#c8dcc8', '#fafcf0');
-const bsl = slab(BSL, 16, 16, pal('#6a6470')[0]), bmar = slab(BMAR, 16, 10, pal('#9a96a0')[0]), bbr = weave(BBR, pal('#5c5460')[0]), bdust = earth(BDUST), bgr = grass(BGR, { flowers: pal('#f4c040', '#e88a3a'), rare: 0.97 }), blake = water(BLAKE);
+const bsl = slab(BSL, 16, 16, pal('#6a6470')[0]), bmar = slab(BMAR, 16, 10, pal('#9a96a0')[0]), bbr = weave(BBR, pal('#5c5460')[0]), bdust = dirt(BDUST), bgr = grass(BGR, { flowers: pal('#f4c040', '#e88a3a'), rare: 0.97 }), blake = water(BLAKE);
 const BLOOK = masonry(pal('#5e4a50', '#7a6064', '#98797a', '#b69a94', '#d8c0b4')), BTREAD = pal('#fffaf0', '#d0c8c0', '#847a80'), BHILL = [pal('#a8b8d0', '#b8c6d8', '#cad4e0'), pal('#8494b0', '#94a4bc', '#a8b4c8')], BROOF = pal('#8a5a3a', '#b07a3c', '#d8a044');
 const BRISE = [{ on: [[0, 4, 43, 10]], h: 1, look: BLOOK, tread: BTREAD, steps: [[5, 7], [19, 25], [36, 38]] }]; BRISE.sky = SKY;
 const LEAF = pal('#f4c040', '#e8a030', '#f8dc78');
@@ -216,7 +216,7 @@ function beijing(S) {
     at(x, y, n, r, m) {
       if (y < SKY) return skyline(L, SK, x, y, n, pal('#ffffff')[0]); const s = sl(x, y);
       if (y < 176) { const c = Math.abs(x - 360); return c < 26 ? (c > 22 ? BMAR[4] : bmar(x, y, n * 0.8 + 0.16, r, m)) : bsl(x, y, n * 0.86 + 0.12 + s, r, m); }
-      if (y < 252) { const e = Math.min(y - 190, 251 - y) + wob(x, y, 4); return e < 0 ? bbr(x, y, n * 0.8 + 0.1 + s, r, m) : Math.abs((y - 214) % 18) < 2 ? step(BDUST, n * 0.4, x, y) : bdust(x, y, n * 0.84 + 0.12 + s, r, m); }
+      if (y < 252) { const e = Math.min(y - 190, 251 - y) + wob(x, y, 4); return e < 0 ? bbr(x, y, n * 0.8 + 0.1 + s, r, m) : rut(y - 214, x, y) ? BDUST[r > 0.4 ? 1 : 0] : bdust(x, y, n * 0.84 + 0.12 + s, r, m); }
       if (x >= 416 && x < 640 && y >= 304 && y < 416) { const q = Math.min(x - 416, 639 - x, y - 304, 415 - y); return q < 3 ? BMAR[4] : q < 5 ? BMAR[0] : surf(blake, BLAKE[5], q + 2, x, y, n, r, m, 0.02); }
       if (x >= 368 && x < 672 && y >= 272 && y < 448) { const q = Math.min(x - 368, 671 - x, y - 272, 447 - y); if (q < 3) return BMAR[q ? 4 : 1]; const pth = Math.min(x - 398, 658 - x, y - 288, 432 - y); if (pth > 0) return bmar(x, y, n * 0.8 + 0.12 + s, r, m); return hash(x >> 1, y >> 1, 12) > 0.93 ? LEAF[(x >> 1) % 3] : bgr(x, y, n * 0.8 + 0.1 + s, r, m); }
       if (x > 28 && x < 244 && y > 346 && y < 400) return bsl(x, y, n * 0.86 + 0.14 + s, r, m); const g = noise(x, y, 28, 51) * 0.8 + n * 0.12; if (g > 0.58) return hash(x >> 1, y >> 1, 12) > 0.94 ? LEAF[(x >> 1) % 3] : bgr(x, y, n * 0.8 + 0.1 + s, r, m); return bbr(x, y, n * 0.84 + 0.12 + s, r, m);

@@ -4,11 +4,11 @@
 import { sh } from '../../core/paintkit.js';
 import { houseRow, timberHouse, stall } from '../../core/town.js';
 import { bank, masonry } from '../../core/height.js';
-import { land, pal, cobble, earth, grass, planks, mix, inBox, hash } from '../../core/terrain.js';
+import { land, pal, cobble, dirt, grass, planks, mix, inBox, hash } from '../../core/terrain.js';
 import { lineDist, roadMap } from '../../core/land.js';
 
 const MUD = pal('#5c4c42', '#69574a', '#776352', '#86705c', '#957e68'), MOSS = pal('#48523c', '#545f42', '#626e4a', '#727d54', '#848c60'), STONE = pal('#66626a', '#757078', '#858086', '#969094'), WOOD = pal('#5a3c2a', '#7e583a', '#93694a', '#a87c58', '#b98e66');
-const mud = earth(MUD, { chip: pal('#a8927a')[0] }), moss = grass(MOSS), stones = cobble(STONE, pal('#4a4650')[0], { moss: MOSS[1] }), boards = planks(WOOD, 8);
+const mud = dirt(MUD, { chip: pal('#a8927a')[0] }), moss = grass(MOSS), stones = cobble(STONE, pal('#4a4650')[0], { moss: MOSS[1] }), boards = planks(WOOD, 8);
 const ROADS = [[[168, 196], [168, 236], [250, 244], [330, 232], [420, 262], [470, 330], [560, 380]], [[420, 262], [500, 250], [500, 150], [380, 146]], [[96, 330], [96, 400], [230, 376]], [[384, 330], [384, 392]], [[560, 330], [560, 400]], [[168, 236], [130, 322], [300, 340], [470, 330]], [[300, 340], [330, 240]]];
 const YARD = [528, 112, 624, 218], WARD = [32, 32, 320, 208];
 

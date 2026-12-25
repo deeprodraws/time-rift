@@ -5,7 +5,7 @@
 //   the fort        Japanese spring: a stone platform in its moat, cherry trees, a hill with the great Buddha
 //   the Red River   wet season: jade water, flooded paddies, limestone peaks in the mist
 // What the story changes (the Ming founding, burnt and eaten paddies) is painted when first needed and shown by flags.
-import { land, pal, slab, cobble, earth, grass, planks, water, mix, hash, noise, step, castersOf, stamp } from '../../core/terrain.js';
+import { land, pal, slab, cobble, dirt, grass, planks, water, mix, hash, noise, step, castersOf, stamp } from '../../core/terrain.js';
 import { masonry, bank } from '../../core/height.js';
 import { soft, swell, wob, ridges, hills, scatter, tuft } from '../ch3/worlds.js';
 import { GOODS as STEPPE, FOLK as RIDERS } from '../ch3/goods.js';
@@ -35,7 +35,7 @@ const paddy = (wat, green, tip) => (x, y, n) => { const r = Math.floor(y / 6), u
 
 // ------------------------------------------------------------ Dadu
 const AVE = pal('#a89a8c', '#beb0a0', '#d0c4b2', '#e0d6c4', '#f0e8d8'), LANE = pal('#86705e', '#a08872', '#b69e86', '#ccb69c', '#e0ceb4'), MARBLE = pal('#c0b8b4', '#d4ccc6', '#e4ded6', '#f0ebe2', '#fcf8f0'), PARK = pal('#4a6c40', '#628850', '#80a45e', '#a4c074', '#d0dc98'), COB = pal('#827a80', '#989094', '#aca4a6', '#c0b8b6', '#d6cec8');
-const avenue = slab(AVE, 18, 10, pal('#8c7e74')[0], { worn: 1 }), alley = earth(LANE), marble = slab(MARBLE, 16, 16, pal('#a8a0a4')[0], {}), park = grass(PARK, { flowers: pal('#ffffff', '#f0c050', '#d86a8a'), rare: 0.972 }), setts = cobble(COB, pal('#6a626c')[0], 6);
+const avenue = slab(AVE, 18, 10, pal('#8c7e74')[0], { worn: 1 }), alley = dirt(LANE), marble = slab(MARBLE, 16, 16, pal('#a8a0a4')[0], {}), park = grass(PARK, { flowers: pal('#ffffff', '#f0c050', '#d86a8a'), rare: 0.972 }), setts = cobble(COB, pal('#6a626c')[0], 6);
 const DRISE = [{ on: [[0, 0, 47, 21]], h: 1, look: masonry(pal('#6a6470', '#847c84', '#9c9498', '#b4acac', '#ccc4c0')), tread: pal('#f0e8dc', '#b8aca4', '#746a74'), steps: [[23, 23]] }, { on: [[0, 0, 47, 9]], h: 1, look: masonry(pal('#6a6470', '#847c84', '#9c9498', '#b4acac', '#ccc4c0')), tread: pal('#f0e8dc', '#b8aca4', '#746a74'), steps: [[23, 23]] }];
 function dadu(S) {
   grow(S, { T: ['v_ginkgo', 'v_plane', 'm_willow', 'v_pineB'], edge: 0 }, DADU); const tall = casts(S, DADU); if (S.textures.exists('c4_daduland')) return 'c4_daduland'; const sl = swell(S.map.width, S.map.height, 60, 5), court = soft(S, 'm', G4);
@@ -71,7 +71,7 @@ const DADU = {
 
 // ------------------------------------------------------------ the fields
 const TURF = pal('#5a7238', '#768c44', '#98a854', '#bcc46c', '#dedc94'), SOIL = pal('#6e4e3a', '#866048', '#a07a58', '#ba946c', '#d2b088'), GOLDEN = pal('#8a6a2c', '#b48c34', '#d8b044', '#f0d064', '#fcec9c'), LEAFY = pal('#5a6a30', '#7a883c', '#9ca24a', '#b8b458'), ROADB = pal('#90704e', '#a8885e', '#c0a072', '#d6ba8c', '#e8d2a8');
-const turf = grass(TURF, { flowers: pal('#ffffff', '#e87a5a', '#8a8ae0'), rare: 0.975 }), roadB = earth(ROADB), grain = grainOf(SOIL, LEAFY, GOLDEN), FSKY = [pal('#8a9cb8', '#9cacc0', '#b0bcc8'), pal('#7e9a9c', '#92ac9e', '#a8bea4'), pal('#7a9458', '#92a862', '#acbc70')];
+const turf = grass(TURF, { flowers: pal('#ffffff', '#e87a5a', '#8a8ae0'), rare: 0.975 }), roadB = dirt(ROADB), grain = grainOf(SOIL, LEAFY, GOLDEN), FSKY = [pal('#8a9cb8', '#9cacc0', '#b0bcc8'), pal('#7e9a9c', '#92ac9e', '#a8bea4'), pal('#7a9458', '#92a862', '#acbc70')];
 const FIELDBOX = [[2, 2, 20, 6], [1, 11, 22, 3], [18, 15, 5, 3]];
 function fields(S) {
   grow(S, { T: ['v_plane', 'v_ginkgo', 'v_maple'], edge: 1 }, FIELDS); const tall = casts(S, FIELDS); if (S.textures.exists('c4_fieldsland')) return 'c4_fieldsland'; const W = S.map.width, sl = swell(W, S.map.height, 60, 15), R = ridges(W, 2, 5, 8, 23);
@@ -79,7 +79,7 @@ function fields(S) {
     at(x, y, n, r, m) {
       if (y < 18) return hills(R, FSKY, pal('#8cbce0', '#f8ecd0'), x, y, n, 18); const d = Math.abs(y - 160 - Math.sin(x / 60) * 3) + (n - 0.5) * 5; if (d < 15) return Math.abs(d - 7) < 1.3 ? ROADB[1] : roadB(x, y, n, r, m);
       if (d < 19) return SOIL[1]; let e = -99; for (const b of FIELDBOX) e = Math.max(e, inside(x, y, b)); const path = Math.abs((x - 180) % 116) < 4 && y < 150; if (e > 3 && !path) return grain(x, y, n); if (e > 0 && !path) return SOIL[e > 1.5 ? 1 : 3];
-      if (x > 398 && x < 466 && y > 60 && y < 128) return m > 0.6 ? turf(x, y, n * 0.6, r, m) : earth(SOIL)(x, y, n, r, m); return turf(x, y, n * 0.8 + 0.1 + sl(x, y), r, m * 0.8);
+      if (x > 398 && x < 466 && y > 60 && y < 128) return m > 0.6 ? turf(x, y, n * 0.6, r, m) : dirt(SOIL)(x, y, n, r, m); return turf(x, y, n * 0.8 + 0.1 + sl(x, y), r, m * 0.8);
     },
     then(t) { scatter(46, 31, (x, y) => tuft(t, x, y), [16, 176, 380, 300]); },
   });
@@ -97,7 +97,7 @@ const FIELDS = {
 
 // ------------------------------------------------------------ the countryside
 const DRYG = pal('#6e6238', '#887a44', '#a49456', '#bcac6c', '#d6c88c'), DUSTY = pal('#7c5c44', '#967254', '#b08a66', '#c8a47c', '#dec098'), CRACK = pal('#6a4c3c', '#8e6c50', '#a88462', '#bc9874', '#ccac88'), RIVERC = pal('#3a6470', '#4a7880', '#5e8e92', '#7ca6a2', '#a4c0b4', '#eef4e4'), LUSH = pal('#416a38', '#578544', '#76a454', '#9cc06c', '#ccdc94');
-const dryg = grass(DRYG, { rare: 0.999 }), dustyRoad = earth(DUSTY), riverC = water(RIVERC), lush = grass(LUSH, { flowers: pal('#ffffff', '#f0c050', '#e07a9a'), rare: 0.972 }), crack = cracked(CRACK), rice = grainOf(pal('#5a4a3a', '#6e5a44'), pal('#4a7a38', '#649444', '#84ae54', '#a4c468'), pal('#8a9c3c', '#b4b84c', '#d8d064', '#f0e890'));
+const dryg = grass(DRYG, { rare: 0.999 }), dustyRoad = dirt(DUSTY), riverC = water(RIVERC), lush = grass(LUSH, { flowers: pal('#ffffff', '#f0c050', '#e07a9a'), rare: 0.972 }), crack = cracked(CRACK), rice = grainOf(pal('#5a4a3a', '#6e5a44'), pal('#4a7a38', '#649444', '#84ae54', '#a4c468'), pal('#8a9c3c', '#b4b84c', '#d8d064', '#f0e890'));
 const CBOX = [[24, 8, 14, 4], [24, 16, 10, 9], [13, 19, 7, 4]], CRISE = [{ on: [[0, 0, 40, 11]], h: 1, look: bank(pal('#5e4a3c', '#7a604a', '#967a5c', '#b09472', '#cab08c')), rough: 4, tread: pal('#ecd4a8', '#b09470', '#665044'), steps: [[6, 9], [20, 23], [34, 40]] }];
 CRISE.sky = 20;
 const CSKY = [pal('#9a94a0', '#aaa4a8', '#bab4b0'), pal('#948c74', '#a69e80', '#b8b090'), pal('#8a8050', '#a0945c', '#b4a86c')], MSKY = [pal('#8aa0b8', '#9cb0c4', '#b0c0cc'), pal('#789a88', '#8cac94', '#a2bea2'), pal('#648c4c', '#7ca45a', '#98ba6c')];
@@ -129,7 +129,7 @@ const COUNTRY = {
 
 // ------------------------------------------------------------ the bushi fort
 const MOSS = pal('#3f6444', '#558050', '#729c5c', '#98b870', '#c8d898'), MOAT = pal('#2c5668', '#3a6a7a', '#4e8290', '#6c9ea4', '#98c0bc', '#e8f4ee'), GRAVEL = pal('#a89c98', '#bcb0a8', '#cec4b8', '#ded6c8', '#eee8da'), PATHJ = pal('#80685a', '#9a806c', '#b29882', '#c8b098', '#deccb4'), PADW = pal('#3a6070', '#4c7884', '#66949a', '#8cb2b0', '#c0dad0');
-const moss = grass(MOSS, { flowers: pal('#f8c8d4', '#ffffff', '#f0d060'), rare: 0.968 }), moat = water(MOAT), pathJ = earth(PATHJ), rapeseed = paddy(PADW, pal('#3e7a3c', '#549444', '#72ae50', '#92c462'), pal('#a8d070', '#d4e898')), bridgeJ = planks(pal('#6a3a30', '#8a4c3a', '#a86448', '#c4805c', '#dca078'), 6);
+const moss = grass(MOSS, { flowers: pal('#f8c8d4', '#ffffff', '#f0d060'), rare: 0.968 }), moat = water(MOAT), pathJ = dirt(PATHJ), rapeseed = paddy(PADW, pal('#3e7a3c', '#549444', '#72ae50', '#92c462'), pal('#a8d070', '#d4e898')), bridgeJ = planks(pal('#6a3a30', '#8a4c3a', '#a86448', '#c4805c', '#dca078'), 6);
 const JRISE = [{ on: [[32, 0, 43, 17]], h: 1, look: bank(pal('#4e4a48', '#6a625a', '#867a6c', '#a49684', '#c0b49c')), rough: 4, tread: pal('#ece0c8', '#a89c8c', '#605860'), steps: [[36, 39]] }, { on: [[13, 6, 30, 20]], h: 1, look: masonry(pal('#5c5664', '#78707a', '#948c90', '#b0a8a6', '#ccc4bc')), tread: pal('#e8dccc', '#a89c94', '#5c5460'), steps: [[21, 22]] }];
 JRISE.sky = 18;
 const JSKY = [pal('#8c9cc0', '#a0aeca', '#b4bed2'), pal('#7e98a8', '#92aab0', '#a8bcb8'), pal('#64885c', '#7ca068', '#98b678')];
@@ -162,7 +162,7 @@ const FORT = {
 
 // ------------------------------------------------------------ the Red River
 const JUNG = pal('#2c5e44', '#3c7848', '#54944e', '#78b05c', '#aace80'), REDW = pal('#7a5a4c', '#94705a', '#ac876a', '#c2a07e', '#d6ba98', '#f8f0dc'), REDM = pal('#7a4838', '#945a44', '#ac7254', '#c28c6a', '#d8a888'), FLAG = pal('#a88c7c', '#bca08c', '#ceb49e', '#dec8b2', '#eedcc8'), CHAMS = pal('#94704c', '#ae885c', '#c6a070', '#dab88a', '#ecd0a6'), PADV = pal('#4a7c84', '#60949a', '#7cacac', '#a0c4bc', '#d4e8dc');
-const jung = grass(JUNG, { flowers: pal('#f8e070', '#ffffff', '#e8607a'), rare: 0.975 }), redRiver = water(REDW), redMud = earth(REDM), flagV = slab(FLAG, 14, 14, pal('#8c6c60')[0], { moss: pal('#7a9460')[0] }), chams = earth(CHAMS), plantV = paddy(PADV, pal('#2f7a44', '#44944a', '#62b052', '#84c862'), pal('#a0d868', '#d8f09c'));
+const jung = grass(JUNG, { flowers: pal('#f8e070', '#ffffff', '#e8607a'), rare: 0.975 }), redRiver = water(REDW), redMud = dirt(REDM), flagV = slab(FLAG, 14, 14, pal('#8c6c60')[0], { moss: pal('#7a9460')[0] }), chams = dirt(CHAMS), plantV = paddy(PADV, pal('#2f7a44', '#44944a', '#62b052', '#84c862'), pal('#a0d868', '#d8f09c'));
 const VRISE = [{ on: [[0, 0, 51, 16]], h: 1, look: bank(pal('#5e3e38', '#7a5044', '#966654', '#b08068', '#c89c80')), rough: 4, tread: pal('#ecc8a4', '#ac8066', '#5e4040'), steps: [[4, 6], [17, 20], [27, 30], [40, 44]] }];
 const states = [plantV, (x, y, n) => hash(x >> 1, y >> 1, 4) > 0.985 ? pal('#f08a40')[0] : y % 6 < 2 && hash(x >> 1, y / 6 | 0, 3) > 0.4 ? pal('#2a2430')[0] : step(pal('#3a3038', '#4c4044', '#625250', '#7a6860'), 0.2 + n * 0.7, x, y), (x, y, n) => (x + (y / 6 | 0) * 3) % 6 === 0 && y % 6 < 3 ? pal('#a8a45c')[0] : step(REDM, 0.15 + n * 0.5, x, y)];
 // one rice field: 0 ripe, 1 burnt, 2 eaten bare. A picture with a mud bank round it, a little larger than its tiles

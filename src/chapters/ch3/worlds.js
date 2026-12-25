@@ -5,7 +5,7 @@
 //   Russia          blue winter, a frozen river under its bank, log walls (and brown mud when the thaw comes)
 //   The Silk Road   rose coloured dunes, green oases, the caravans' rest station
 // The story changes these maps (area "changes" in the data): what follows it is hidden or shown by flags here.
-import { land, pal, slab, cobble, earth, grass, planks, water, mix, hash, noise, step, castersOf } from '../../core/terrain.js';
+import { land, pal, slab, cobble, dirt, earth, grass, planks, water, mix, hash, noise, step, castersOf } from '../../core/terrain.js';
 import { masonry, bank } from '../../core/height.js';
 import { FOLK, NEW, CRAGS, pick } from './goods.js';
 import { BUILDINGS, wallRun, wallSide } from './buildings.js';
@@ -68,7 +68,7 @@ const block = (c0, r0, c1, r1) => [c0, r0, c1, r1];
 
 // ------------------------------------------------------------ the steppe
 const MEAD = pal('#4c7a3c', '#649248', '#82aa52', '#a6c264', '#d2dc88'), TRACK = pal('#7e6448', '#987a56', '#b09066', '#c6a87c', '#dcc298'), RIVER = pal('#2a5c7c', '#387494', '#4e90a8', '#70acb8', '#a0ccc8', '#f0fbf4'), PLANK = pal('#5a4030', '#7a5a40', '#987450', '#b49066', '#ceac80');
-const meadow = grass(MEAD, { flowers: pal('#ffffff', '#f8dc58', '#e87890', '#8a9af0'), rare: 0.972 }), track = earth(TRACK), river = water(RIVER), bridge = planks(PLANK, 6);
+const meadow = grass(MEAD, { flowers: pal('#ffffff', '#f8dc58', '#e87890', '#8a9af0'), rare: 0.972 }), track = dirt(TRACK), river = water(RIVER), bridge = planks(PLANK, 6);
 const SSKY = [pal('#8098b8', '#94aac4', '#a8bccc'), pal('#7a9c9c', '#8cae9c', '#a2c0a4'), pal('#6a9458', '#80a862', '#9cbe70')];
 const carpet = (x, y, n) => {   // the great felt carpet of the kuriltai, 13 by 6 tiles
   const u = x - 208, v = y - 384, e = Math.min(u, 207 - u, v, 95 - v); if (e < 2) return pal('#e8d8b0')[0]; const t = c => step(c, 0.3 + n * 0.6, x, y), RED = pal('#8a2c30', '#a83a38', '#c04a40'), NAVY = pal('#26385c', '#34507a', '#446690'), GO = pal('#b8862c', '#d8a840', '#f0cc68');
@@ -110,7 +110,7 @@ const STEPPE = {
 
 // ------------------------------------------------------------ Khwarazm
 const DUST = pal('#a07048', '#b88658', '#cc9c68', '#deb47e', '#eecc9a'), FIELD = pal('#5c6e34', '#74863c', '#90a04a', '#b0b85e', '#d0d07c'), CANAL = pal('#2a6070', '#367888', '#4a94a0', '#6cb0b0', '#9cccbc', '#f4f8e4'), PAVE = pal('#a87e5c', '#bc926a', '#d0a67c', '#e0bc92', '#f0d2ac'), SAND2 = pal('#946848', '#ac7e56', '#c49668', '#d8ae7e', '#ecc89a');
-const dust = earth(DUST), field = grass(FIELD, { flowers: pal('#f0e0a0', '#d86848'), rare: 0.985 }), canal = water(CANAL), tile = slab(PAVE, 13, 8, pal('#8c6448')[0], { worn: 1 }), dust2 = earth(SAND2), kbridge = planks(pal('#5a4030', '#7a5a40', '#987450', '#b49066', '#ceac80'), 6);
+const dust = dirt(DUST), field = grass(FIELD, { flowers: pal('#f0e0a0', '#d86848'), rare: 0.985 }), canal = water(CANAL), tile = slab(PAVE, 13, 8, pal('#8c6448')[0], { worn: 1 }), dust2 = dirt(SAND2), kbridge = planks(pal('#5a4030', '#7a5a40', '#987450', '#b49066', '#ceac80'), 6);
 const KRISE = [{ on: [[0, 0, 23, 33]], h: 1, look: bank(pal('#7a4e3a', '#966448', '#b07c58', '#c8966c', '#deb084')), rough: 4, tread: pal('#f0cc98', '#b88c60', '#6e4836'), steps: [[1, 5], [13, 18]] }];
 KRISE.sky = 14;
 const KSKY = [pal('#b48c94', '#c09a98'), pal('#b87c6c', '#c48c74', '#d09c80'), pal('#a87050', '#bc845c', '#d09a6c')];
@@ -171,7 +171,7 @@ function flood(S) {
 
 // ------------------------------------------------------------ Karakorum
 const GOLDG = pal('#6a7a3a', '#849246', '#a2aa56', '#c4c06c', '#e8dc94'), ROAD = pal('#8c6c50', '#a48262', '#bc9a76', '#d2b48e', '#e6cea8');
-const golden = grass(GOLDG, { flowers: pal('#fff4d0', '#e8785a', '#b07ac0'), rare: 0.976 }), kroad = cobble(ROAD, pal('#7a5c46')[0], 6), kdirt = earth(ROAD), court = slab(pal('#a08064', '#b89676', '#ccac8a', '#dec29e', '#f0dab8'), 16, 10, pal('#846650')[0], { worn: 1 });
+const golden = grass(GOLDG, { flowers: pal('#fff4d0', '#e8785a', '#b07ac0'), rare: 0.976 }), kroad = cobble(ROAD, pal('#7a5c46')[0], 6), kdirt = dirt(ROAD), court = slab(pal('#a08064', '#b89676', '#ccac8a', '#dec29e', '#f0dab8'), 16, 10, pal('#846650')[0], { worn: 1 });
 const ARISE = [{ on: [[0, 0, 51, 10]], h: 1, look: bank(pal('#66543c', '#806c48', '#9c8658', '#b8a26e', '#d2be88')), rough: 4, tread: pal('#f0d8a4', '#b89870', '#6c5440'), steps: [[4, 8], [22, 29], [41, 45]] }];
 ARISE.sky = 24;
 const ASKY = [pal('#a094b4', '#b0a4bc', '#c0b2c0'), pal('#a09c94', '#b0aa94', '#c0b898'), pal('#8a9450', '#a0a65a', '#b8b868')];
@@ -206,7 +206,7 @@ const KARAKORUM = {
 
 // ------------------------------------------------------------ Russia
 const SNOWG = pal('#9cacce', '#b4c2de', '#ccd8ea', '#e2eaf6', '#f8fbff'), ICE = pal('#7aa8c8', '#90bcd6', '#a8d0e2', '#c2e2ec', '#dcf2f6'), KIEV = pal('#8a8290', '#a29aa4', '#bab2b8', '#d0cacc', '#e6e2e4'), MUD = pal('#5a463e', '#70584a', '#866c56', '#9c8268', '#b49c80'), GRASSB = pal('#5e6238', '#767842', '#90904e', '#aeac62', '#ccc880'), SPRING = pal('#2f4e64', '#3e647c', '#547e94', '#7498a4', '#a0b8b8', '#eef4f0');
-const thawed = grass(GRASSB, { flowers: pal('#ffffff', '#c8a0e0'), rare: 0.985 }), mud = earth(MUD), melt = water(SPRING), snowcap = pal('#ffffff', '#d0dcf0');
+const thawed = grass(GRASSB, { flowers: pal('#ffffff', '#c8a0e0'), rare: 0.985 }), mud = dirt(MUD), melt = water(SPRING), snowcap = pal('#ffffff', '#d0dcf0');
 const RRISE = [{ on: [[0, 0, 57, 13]], h: 1, look: bank(pal('#6c6a86', '#8482a0', '#a4a6c0', '#c4cade', '#e4eaf4')), rough: 4, tread: pal('#f8faff', '#b4bcd8', '#747890'), steps: [[3, 7], [15, 21], [27, 31], [44, 49]] }];
 RRISE.sky = 20;
 const RSKY = [pal('#8894b8', '#98a4c4', '#a8b4ce'), pal('#6c809c', '#7c90a8', '#90a2b4'), pal('#566e84', '#688094', '#7e94a4')];
@@ -252,7 +252,7 @@ const RUS = {
 
 // ------------------------------------------------------------ the Silk Road
 const DUNE = pal('#b87c60', '#cc9470', '#dcac84', '#eac49c', '#f8dcb8'), TRAIL = pal('#946650', '#ac7c60', '#c29474', '#d6ac8a', '#e8c4a4'), OASIS = pal('#42703e', '#5a8a48', '#7aa654', '#9ec068', '#c8d88c');
-const dune = earth(DUNE), trail = earth(TRAIL), oasis = grass(OASIS, { flowers: pal('#f8e070', '#e86a8a', '#ffffff'), rare: 0.965 }), yard = slab(pal('#a87454', '#bc8864', '#d09e78', '#e0b48c', '#f0cca8'), 14, 8, pal('#8c5c48')[0], { worn: 1 }), pool = water(CANAL);
+const dune = earth(DUNE), trail = dirt(TRAIL), oasis = grass(OASIS, { flowers: pal('#f8e070', '#e86a8a', '#ffffff'), rare: 0.965 }), yard = slab(pal('#a87454', '#bc8864', '#d09e78', '#e0b48c', '#f0cca8'), 14, 8, pal('#8c5c48')[0], { worn: 1 }), pool = water(CANAL);
 const ORISE = [{ on: [[0, 0, 65, 26]], h: 1, look: bank(pal('#8a5448', '#a86c58', '#c08468', '#d69e7c', '#eab894')), rough: 5, tread: pal('#fce0b4', '#c89470', '#7a5040'), steps: [[8, 12], [28, 33], [52, 56]] }];
 ORISE.sky = 28;
 const OSKY = [pal('#a08cac', '#b09cb4', '#c0acbc'), pal('#c08a80', '#cc9a88', '#daae98'), pal('#c88c68', '#d6a078', '#e6b88e')];

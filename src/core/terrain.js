@@ -96,10 +96,10 @@ const clodMap = () => {
     clods[y * N + x] = c >= 0 ? c : 10.5 + (F(x * 2 - 2, y * 3 - 2) - F(x * 2 + 2, y * 3 + 2)) * 1.15 + (r - 0.5) * 0.2;
   }
 };
-export const dirt = p => (x, y, n) => {
+export const dirt = q => { const p = q.length < 5 ? [q[0], q[1], mix(q[1], q[2], 0.5), q[2], q[3]] : q; return (x, y, n) => {
   if (!clods) clodMap(); const t = clods[(((y | 0) % N + N) % N) * N + ((x | 0) % N + N) % N];
   return t < 9 ? p[t] : p[Math.max(1, Math.min(3, Math.floor((t - 10 + (n - 0.5) * 0.22) * 5)))];
-};
+}; };
 // a cart rut: worn, broken and never quite straight. d is how far across the road, gap how far apart the ruts are
 export const rut = (d, x, y, gap = 18) => { const e = Math.abs(((d + (fineAt(x * 0.7, y * 0.2 + 40) - 0.5) * 9) % gap + gap) % gap - gap / 2); return e < 1.5 && fineAt(x * 1.3, y * 1.3 + 90) > 0.42; };
 export const grass = (p, o = {}) => (x, y, n, r, m) => {

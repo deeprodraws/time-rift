@@ -5,7 +5,7 @@
 //   Delhi     hot red dust, the fort and its bazaar on a terrace, barracks and a marble garden below
 //   Natal     gold grass under blue mountains, a Zulu homestead and a Boer farm on two hills, a river between
 //   Honolulu  green cliffs, a palace and a church, cane fields up on their terrace, white sand
-import { land, pal, slab, cobble, earth, grass, planks, water, weave, mix, noise, hash, step, castersOf, shoreMap } from '../../core/terrain.js';
+import { land, pal, slab, cobble, dirt, earth, grass, planks, water, weave, mix, noise, hash, step, castersOf, shoreMap } from '../../core/terrain.js';
 import { masonry, bank } from '../../core/height.js';
 import { swell, wob, ridges, hills, scatter, tuft } from '../ch3/worlds.js';
 import { GOODS as STEPPE } from '../ch3/goods.js';
@@ -47,7 +47,7 @@ const quay = (P, x, y, n) => (y % 6 === 0 || (x + (Math.floor(y / 6) % 2) * 9) %
 
 // ------------------------------------------------------------ Batavia
 const BGR = pal('#1f5a44', '#2f7450', '#4a905a', '#78b068', '#b4d482'), BEARTH = pal('#8a4a38', '#a45e44', '#bc7a56', '#d29a72', '#e6bc94'), BBRICK = pal('#8a4438', '#a2543f', '#b8684a', '#cc805a', '#e0a07a'), BSAND = pal('#b8905e', '#d0aa74', '#e2c28e', '#f0d8aa', '#fbecc8'), BSEA = pal('#0c5668', '#126a7a', '#1e828a', '#3c9e9a', '#80c8b4', '#eefcf0'), BSTONE = pal('#5a5a66', '#767682', '#92929a', '#b0b0b0', '#d0cec4'), BCAN = pal('#1f4a52', '#2c6064', '#407c78', '#6a9e90', '#a4c8b0');
-const bgr = grass(BGR, { flowers: pal('#ffffff', '#f07a5a', '#f6c840'), rare: 0.982 }), bearth = earth(BEARTH), bbrick = weave(BBRICK, pal('#6a343a')[0]), bsand = earth(BSAND), bsea = water(BSEA), bcan = water(BCAN);
+const bgr = grass(BGR, { flowers: pal('#ffffff', '#f07a5a', '#f6c840'), rare: 0.982 }), bearth = dirt(BEARTH), bbrick = weave(BBRICK, pal('#6a343a')[0]), bsand = earth(BSAND), bsea = water(BSEA), bcan = water(BCAN);
 const BSKY = [pal('#a8b8c8', '#b8c4cc', '#c8d0d0'), pal('#7a9ea4', '#8cb0ae', '#a4c0b4'), pal('#3f7a68', '#528c70', '#6ca07c')];
 const BRISE = [{ on: [[0, 2, 43, 16]], h: 1, look: masonry(pal('#5a4448', '#7a5a54', '#966e60', '#b08870', '#ccac90')), tread: pal('#f0dcc0', '#c8a888', '#84685c'), steps: [[12, 14], [18, 22], [33, 36]] }, { on: [[31, 2, 43, 10]], h: 1, look: bank(pal('#5a4030', '#74543a', '#8e6c48', '#a8885c', '#c4a878')), rough: 3, tread: pal('#f4e8d0', '#ccb898', '#8a7458'), steps: [[35, 37]] }]; BRISE.sky = 32;
 const BROAD = roads([[0, 224, 704, 224, 12], [310, 200, 346, 352, 10], [580, 120, 590, 220, 8], [430, 84, 440, 210, 7], [60, 214, 120, 250, 0]]);
@@ -83,7 +83,7 @@ const BATAVIA = {
 
 // ------------------------------------------------------------ Plassey
 const PGR = pal('#24503c', '#34664a', '#4c8056', '#709a62', '#a4bc7a'), PMUD = pal('#5a4638', '#745a44', '#8c7052', '#a48a68', '#c0aa86'), PRIV = pal('#4a5648', '#5e6a56', '#768064', '#949a7a', '#b8ba98', '#e8ead4'), PPAV = pal('#7a2a38', '#94383e', '#ac4a48', '#c4645a', '#dc8a74');
-const pgr = grass(PGR, { flowers: pal('#f8f4d8', '#e8c84a'), rare: 0.986 }), pmud = earth(PMUD), priv = water(PRIV);
+const pgr = grass(PGR, { flowers: pal('#f8f4d8', '#e8c84a'), rare: 0.986 }), pmud = dirt(PMUD), priv = water(PRIV);
 const PBANK = bank(pal('#3f3430', '#5a463a', '#745c48', '#8e765a', '#aa9474'));
 const PRISE = [{ on: [[0, 1, 10, 8]], h: 1, look: PBANK, rough: 4, tread: pal('#d8c4a0', '#a48a6a', '#64503f'), steps: [[5, 8]] }, { on: [[30, 1, 43, 16]], h: 1, look: PBANK, rough: 4, tread: pal('#d8c4a0', '#a48a6a', '#64503f'), steps: [[35, 38]], side: [{ at: 'w', rows: [12, 14], w: 2 }] }];
 const PROAD = roads([[0, 222, 90, 222, 10], [80, 236, 190, 244, 9], [180, 196, 250, 226, 9], [240, 184, 420, 196, 10], [410, 194, 480, 220, 9], [470, 216, 704, 222, 9], [120, 150, 136, 230, 6], [128, 366, 144, 380, 10], [136, 240, 146, 380, 6], [584, 230, 594, 330, 6], [548, 124, 560, 222, 8]]);
@@ -116,7 +116,7 @@ const PLASSEY = {
 
 // ------------------------------------------------------------ Calcutta
 const CGR = pal('#3a6a4a', '#4e8254', '#6c9c5e', '#96b872', '#c8d694'), CPAVE = pal('#a89c8c', '#beb2a0', '#d2c8b4', '#e4dcca', '#f6f0e0'), CEARTH = pal('#8c6850', '#a68062', '#bc9876', '#d2b28e', '#e6ceac'), CRIV = pal('#4a5c58', '#5c7068', '#748876', '#94a48a', '#bcc6a8', '#f2f4e4');
-const cgr = grass(CGR, { flowers: pal('#ffffff', '#f4a0b8', '#f6d050'), rare: 0.984 }), cpave = slab(CPAVE, 18, 10, pal('#94877a')[0], { worn: 1 }), cearth = earth(CEARTH), criv = water(CRIV);
+const cgr = grass(CGR, { flowers: pal('#ffffff', '#f4a0b8', '#f6d050'), rare: 0.984 }), cpave = slab(CPAVE, 18, 10, pal('#94877a')[0], { worn: 1 }), cearth = dirt(CEARTH), criv = water(CRIV);
 const CRISE = [{ on: [[0, 1, 43, 15]], h: 1, look: masonry(pal('#8a7a6c', '#a89684', '#c4b29c', '#dccdb6', '#f2e6d0')), tread: pal('#fffaee', '#d8cebc', '#988c7c'), steps: [[21, 25], [33, 35], [4, 6]] }, { on: [[15, 1, 28, 7]], h: 1, look: masonry(pal('#94887a', '#b4a896', '#d0c6b2', '#e6deca', '#fbf6e6')), tread: pal('#fffcf2', '#e0d8c8', '#a09484'), steps: [[20, 24]] }];
 const CROAD = roads([[0, 222, 704, 222, 12], [336, 130, 384, 352, 11], [112, 128, 128, 222, 9], [592, 96, 608, 110, 10], [570, 196, 582, 222, 9], [630, 100, 640, 214, 8], [500, 100, 640, 108, 7], [490, 104, 498, 214, 8], [60, 148, 250, 156, 8], [330, 320, 660, 336, 12], [540, 240, 552, 330, 8]]);
 function calcutta(S) {
@@ -149,7 +149,7 @@ const CALCUTTA = {
 
 // ------------------------------------------------------------ Delhi
 const DPAVE = pal('#94503c', '#ac644a', '#c27a5a', '#d6946e', '#eab48c'), DDUST = pal('#a87850', '#c09062', '#d4a878', '#e6c296', '#f6deb6'), DGR = pal('#6a7038', '#868a44', '#a4a452', '#c4be6c', '#e2d898'), DMARB = pal('#b0a8a4', '#c8c0ba', '#dcd6ce', '#ece8e0', '#fbf9f2'), DPOOL = pal('#1e5c70', '#2a7486', '#42929c', '#74b6b4', '#c0e4dc');
-const dpave = slab(DPAVE, 16, 9, pal('#7e4236')[0], { worn: 1 }), ddust = earth(DDUST), dgr = grass(DGR), dmarb = slab(DMARB, 14, 14, pal('#a49a96')[0]), dpool = water(DPOOL);
+const dpave = slab(DPAVE, 16, 9, pal('#7e4236')[0], { worn: 1 }), ddust = dirt(DDUST), dgr = grass(DGR), dmarb = slab(DMARB, 14, 14, pal('#a49a96')[0]), dpool = water(DPOOL);
 const DRISE = [{ on: [[0, 1, 43, 11]], h: 1, look: masonry(pal('#6a3430', '#8a463a', '#a65a46', '#c07458', '#dc9a78')), tread: pal('#f8d8b4', '#d09a74', '#844c3c'), steps: [[6, 8], [20, 26], [34, 37]] }, { on: [[28, 16, 40, 26]], h: 1, look: masonry(pal('#8a7c7c', '#aca09c', '#c8beb8', '#e0d8d0', '#f6f2ea')), tread: pal('#ffffff', '#dcd4cc', '#9a908c'), steps: [[33, 36]], side: [{ at: 'w', rows: [20, 22], w: 2 }] }];
 const DROAD = roads([[0, 222, 704, 222, 11], [330, 200, 390, 222, 14], [140, 226, 160, 360, 9], [400, 226, 420, 340, 9], [400, 336, 440, 350, 8], [410, 340, 420, 450, 7], [416, 444, 670, 452, 7]]);
 function delhi(S) {
@@ -183,7 +183,7 @@ const DELHI = {
 
 // ------------------------------------------------------------ Natal
 const NGR = pal('#8a7434', '#a88e40', '#c4aa52', '#dcc674', '#f2e2a4'), NGREEN = pal('#5a7038', '#748a42', '#94a452', '#b8c070', '#dcdc9c'), NRED = pal('#8e4a34', '#a85e40', '#c07850', '#d6966a', '#eab88c'), NRIV = pal('#2c5c6c', '#3a7480', '#549294', '#84b4a8', '#bcd8c4', '#f4fcf0');
-const ngr = grass(NGR), ngreen = grass(NGREEN, { flowers: pal('#f07a4a', '#ffffff', '#f6d050'), rare: 0.985 }), nred = earth(NRED), nriv = water(NRIV);
+const ngr = grass(NGR), ngreen = grass(NGREEN, { flowers: pal('#f07a4a', '#ffffff', '#f6d050'), rare: 0.985 }), nred = dirt(NRED), nriv = water(NRIV);
 const NSKY = [pal('#8498c0', '#94a8c8', '#a8bad0'), pal('#6a86a4', '#7c98ac', '#94acb4'), pal('#8a9870', '#a0a878', '#bab888')], NBANK = bank(pal('#6a4234', '#84543e', '#a06c4c', '#ba8a62', '#d4ac82'));
 const NRISE = [{ on: [[0, 2, 20, 11]], h: 1, look: NBANK, rough: 4, tread: pal('#f0d8b0', '#c49a70', '#7a5440'), steps: [[5, 8], [13, 16]] }, { on: [[29, 2, 43, 8]], h: 1, look: NBANK, rough: 4, tread: pal('#f0d8b0', '#c49a70', '#7a5440'), steps: [[34, 36]] }]; NRISE.sky = 32;
 const NROAD = roads([[0, 222, 120, 222, 11], [110, 200, 330, 212, 9], [320, 210, 430, 222, 9], [420, 216, 470, 246, 9], [460, 244, 600, 248, 9], [590, 220, 704, 226, 10], [556, 110, 574, 246, 7], [96, 100, 104, 214, 6], [100, 160, 220, 170, 7], [170, 340, 230, 372, 7], [200, 220, 212, 350, 6]]);
@@ -216,7 +216,7 @@ const NATAL = {
 
 // ------------------------------------------------------------ Honolulu
 const HGR = pal('#1f6e48', '#2f8a4e', '#4caa54', '#84c862', '#c8e884'), HSAND = pal('#d0ac7c', '#e2c496', '#f0dab0', '#faeccc', '#fffae6'), HSEA = pal('#0a6a90', '#1088a4', '#22a8b4', '#5cccc4', '#a8ecd8', '#ffffff'), HDEEP = pal('#0a4a7a', '#105e90', '#1a78a4', '#3898b8', '#80c8d0', '#f0fcfa'), HRED = pal('#7a3a30', '#944a38', '#ae6248', '#c87e5c', '#e0a27c'), HPATH = pal('#b89a78', '#ccb08c', '#dec6a2', '#eedab8', '#fbeed2');
-const hgr = grass(HGR, { flowers: pal('#ffffff', '#f8d048', '#f06a7a'), rare: 0.98 }), hsand = earth(HSAND), hsea = water(HSEA), hdeep = water(HDEEP), hred = earth(HRED), hpath = earth(HPATH);
+const hgr = grass(HGR, { flowers: pal('#ffffff', '#f8d048', '#f06a7a'), rare: 0.98 }), hsand = earth(HSAND), hsea = water(HSEA), hdeep = water(HDEEP), hred = dirt(HRED), hpath = dirt(HPATH);
 const HSKY = [pal('#4a8a8a', '#5c9c90', '#78b09a'), pal('#2f7a5c', '#408c60', '#5ca068'), pal('#2a7048', '#3c864e', '#589e58')];
 const HRISE = [{ on: [[0, 2, 27, 11]], h: 1, look: masonry(pal('#3a3440', '#524a54', '#6a626a', '#86807f', '#a8a298')), tread: pal('#f4ecd8', '#c8bca4', '#80766c'), steps: [[5, 8], [20, 24]] }, { on: [[31, 2, 43, 10]], h: 1, look: bank(pal('#5a2c2a', '#743c32', '#90503e', '#aa6a4e', '#c48a68')), rough: 3, tread: pal('#f0d0a8', '#c08a64', '#74443a'), steps: [[33, 35]] }]; HRISE.sky = 32;
 const HROAD = roads([[0, 222, 170, 222, 11], [160, 226, 300, 240, 9], [270, 246, 390, 252, 10], [380, 216, 560, 226, 9], [552, 190, 562, 226, 8], [550, 222, 690, 234, 8], [348, 126, 372, 250, 11], [108, 126, 120, 222, 9], [580, 232, 590, 350, 9], [214, 240, 230, 340, 8]]);

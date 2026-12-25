@@ -3,7 +3,7 @@
 //   Lascaux             dark brown rock lit by small lamps, herds painted on every wall
 //   The first village   soft spring green, houses on a low rise, ploughed soil and a goat pen
 //   The first city      hot and pale: gold wheat between canals outside, streets of mud brick on the mound inside
-import { land, pal, slab, cobble, earth, grass, furrow, water, mix, hash, noise, step, castersOf } from '../../core/terrain.js';
+import { land, pal, slab, cobble, dirt, earth, grass, furrow, water, mix, hash, noise, step, castersOf } from '../../core/terrain.js';
 import { masonry, bank } from '../../core/height.js';
 import { soft, swell, wob, ridges, hills, scatter, tuft } from '../ch3/worlds.js';
 import { GOODS as STEPPE } from '../ch3/goods.js';
@@ -21,7 +21,7 @@ const grow = (S, plan, w) => { if (w.own) return; w.own = w.set; const out = [];
 
 // ------------------------------------------------------------ the rock shelter
 const SCRUB = pal('#8a7448', '#a68e58', '#c0a86c', '#d6c088', '#ecdcb0'), DUST = pal('#96744e', '#b08c60', '#c8a474', '#dcbc8c', '#eed4ac'), CLIFF = pal('#7a5a4c', '#a07a5e', '#c49c74', '#e0bc8e', '#f6dcb0'), ASH = pal('#6a5448', '#806656', '#987c66', '#b09478', '#c8ac8e'), PECOS = pal('#24505e', '#316676', '#438090', '#62a0a6', '#94c8c0', '#e4f4e8');
-const scrub = grass(SCRUB, { rare: 0.999 }), dust = earth(DUST), ash = earth(ASH), pecos = water(PECOS);
+const scrub = grass(SCRUB, { rare: 0.999 }), dust = dirt(DUST), ash = earth(ASH), pecos = water(PECOS);
 const SRISE = [{ on: [[0, 0, 33, 12]], h: 1, look: bank(pal('#6a4a3c', '#88644e', '#a88062', '#c49c78', '#deb890')), rough: 4, tread: pal('#f0d4a4', '#b8946c', '#6a4c40'), steps: [[4, 7], [14, 17], [26, 29]] }, { on: [[0, 0, 33, 6]], h: 1, look: bank(pal('#6a4a3c', '#88644e', '#a88062', '#c49c78', '#deb890')), rough: 3, tread: pal('#f0d4a4', '#b8946c', '#6a4c40'), steps: [[1, 3], [12, 17], [27, 30]] }];
 const cliff = (x, y, n) => { const but = noise(x, 3, 34, 7) * 0.6 + noise(x, 9, 11, 8) * 0.4, v = y + (but - 0.5) * 9, r = Math.floor(v / 9), d = v - r * 9, crack = hash(Math.floor((x + wob(x, y, 2)) / 13 + r * 0.4), r, 5); let k = 0.22 + but * 0.62 + (d < 1.6 ? 0.26 : d > 7.6 ? -0.3 : 0) + (n - 0.5) * 0.3; if (Math.floor(x + wob(y, x, 2)) % 13 === 0 && crack > 0.5) k -= 0.36; if (hash(x >> 2, 4, 6) > 0.86) k -= 0.14; return step(CLIFF, k, x, y); };
 function shelter(S) {
@@ -74,7 +74,7 @@ const CAVE = {
 
 // ------------------------------------------------------------ the first village
 const MEADOW = pal('#4c7038', '#668c44', '#86aa54', '#aeca70', '#dce69c'), LANE = pal('#94704c', '#ae885c', '#c6a072', '#dab88a', '#eed2a8'), LOAM = pal('#54382e', '#6c4a3a', '#865e48', '#a2765a', '#be9474'), SEA = pal('#2e6684', '#3c7e9c', '#5298b0', '#76b8c4', '#a8dcd8', '#f0faf0');
-const meadow = grass(MEADOW, { flowers: pal('#ffffff', '#f4d050', '#e87a6a', '#a08ae0'), rare: 0.965 }), lane = earth(LANE), loam = furrow(LOAM), sea = water(SEA), VSKY = [pal('#8aa6bc', '#9cb6c8', '#b0c6d0'), pal('#769e8c', '#8cb09a', '#a4c2a8'), pal('#668e50', '#7ea45e', '#98ba70')];
+const meadow = grass(MEADOW, { flowers: pal('#ffffff', '#f4d050', '#e87a6a', '#a08ae0'), rare: 0.965 }), lane = dirt(LANE), loam = furrow(LOAM), sea = water(SEA), VSKY = [pal('#8aa6bc', '#9cb6c8', '#b0c6d0'), pal('#769e8c', '#8cb09a', '#a4c2a8'), pal('#668e50', '#7ea45e', '#98ba70')];
 const VRISE = [{ on: [[5, 0, 24, 5]], h: 1, look: bank(pal('#5e4636', '#7a5c44', '#987654', '#b4926a', '#ceb088')), rough: 4, tread: pal('#ecd2a4', '#ac8c64', '#604838'), steps: [[7, 9], [11, 13], [20, 23]] }]; VRISE.sky = 18;
 function village(S) {
   grow(S, { O: ['v_plane', 'v_plane', 'm_willow'], b: ['n_berry'], o: ['n_pots'], z: ['n_wood'], not: [...S.rows[0]].flatMap((_, x) => ['0', '1'].map(y => x + ',' + y)).concat('8,7', '22,15') }, VILLAGE); const tall = casts(S, VILLAGE); if (S.textures.exists('c1_villageland')) return 'c1_villageland'; const W = S.map.width, sl = swell(W, S.map.height, 60, 7), R = ridges(W, 1, 5, 9, 17), way = soft(S, ',', G1);
@@ -100,7 +100,7 @@ const VILLAGE = {
 
 // ------------------------------------------------------------ the city between the rivers
 const SILT = pal('#a4845a', '#be9e6e', '#d4b684', '#e6cc9e', '#f6e4c0'), PAVE = pal('#a07450', '#b88a62', '#cca076', '#deb68c', '#f0d0a8'), WHEAT = pal('#9a7028', '#c49434', '#e2b848', '#f6d868', '#fff0a4'), STALK = pal('#7a7434', '#988e40', '#b8a84c', '#d0bc5c'), CANAL = pal('#2e6276', '#3c7a8c', '#5494a0', '#7cb4b4', '#b0dccc', '#f0faec'), EUPH = pal('#4a6a6c', '#5c8080', '#749896', '#98b6ac', '#c4d6c4', '#f4f6e4');
-const silt = earth(SILT), pave = slab(PAVE, 10, 6, pal('#8a6044')[0], { worn: 1 }), canal = water(CANAL), euph = water(EUPH);
+const silt = dirt(SILT), pave = slab(PAVE, 10, 6, pal('#8a6044')[0], { worn: 1 }), canal = water(CANAL), euph = water(EUPH);
 const dryLawn = grass(pal('#7a8048', '#949a56', '#b2b46a', '#d0cc88', '#ece4b0'), { rare: 0.99 });
 const corn = (x, y, n) => { const r = Math.floor((y + 2) / 8), f = (y + 2) % 8, k = hash(x >> 1, r, 8), top = 2 + (k * 3 | 0); return f > 6 ? SILT[(x + r) % 5 ? 0 : 1] : f < top ? step(WHEAT, 0.25 + n * 0.5 + (f === top - 1 ? 0 : 0.22), x, y) : (x + (k * 2 | 0)) % 3 === 0 ? STALK[0] : step(STALK, 0.75 - f * 0.08 + n * 0.3, x, y); };
 const CRISE = [{ on: [[15, 2, 33, 7]], h: 1, look: masonry(pal('#8a5c3e', '#a87850', '#c49466', '#dcb080', '#f0cca0')), tread: pal('#f6dcb0', '#bc9468', '#74503a'), steps: [[16, 18], [21, 24], [29, 31]] }];

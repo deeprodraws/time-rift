@@ -5,7 +5,7 @@
 //   Paris      Versailles on its terrace, steps down to clipped gardens, flowers and fountains
 //   Bombay     the rains: pink and yellow houses with balconies on two levels above a green harbour
 //   Cairo      gold afternoon: pyramids far off, fields and the Nile, the old town stepping up to the British residence
-import { land, pal, slab, cobble, earth, grass, planks, water, weave, mix, noise, hash, step } from '../../core/terrain.js';
+import { land, pal, slab, cobble, dirt, rut, earth, grass, planks, water, weave, mix, noise, hash, step } from '../../core/terrain.js';
 import { masonry, bank } from '../../core/height.js';
 import { swell, wob, ridges, hills, scatter, tuft } from '../ch3/worlds.js';
 import { some, at, one, casts, roads, surf, river, DECK, far, quay } from '../ch18/worlds.js';
@@ -66,7 +66,7 @@ const SARAJEVO = {
 
 // ------------------------------------------------------------ The Western Front
 const FMUD = pal('#4a3830', '#5e483a', '#745a46', '#8c7056', '#a88c6e'), FDK = pal('#33282a', '#443432', '#58443a', '#6e5846', '#8a7058'), FGR = pal('#4a5c38', '#607044', '#7c8850', '#9ca464', '#c4c488'), FWAT = pal('#4a5a66', '#5e7078', '#7c8e90', '#a8b4ac', '#d8d8c4'), FROAD = pal('#6e5844', '#866c52', '#9e8264', '#b89c7c', '#d2b898');
-const fmud = earth(FMUD), fdk = earth(FDK), fgr = grass(FGR, { flowers: pal('#d8382e', '#e84a3a'), rare: 0.965 }), froad = earth(FROAD), fduck = planks(pal('#4a3628', '#664a34', '#846446', '#a08058', '#bc9c70'), 6, true);
+const fmud = dirt(FMUD), fdk = dirt(FDK), fgr = grass(FGR, { flowers: pal('#d8382e', '#e84a3a'), rare: 0.965 }), froad = dirt(FROAD), fduck = planks(pal('#4a3628', '#664a34', '#846446', '#a08058', '#bc9c70'), 6, true);
 const FSKY = [pal('#a85a48', '#b86a50', '#c87e5c'), pal('#6a4448', '#7a4e4a', '#8a5c50'), pal('#3e3036', '#4a383a', '#5a4642')];
 const FRISE = [{ on: [[0, 1, 8, 9], [9, 1, 23, 11], [24, 1, 43, 9]], h: 1, look: bank(pal('#33282a', '#4a3832', '#64503f', '#7e664e', '#9a8064')), rough: 4, tread: pal('#c0a078', '#8a6e52', '#4a3a32'), steps: [[15, 17], [34, 36]] }]; FRISE.sky = 16;
 const CRATERS = [[168, 88, 26, 11], [376, 56, 24, 10], [540, 104, 30, 12], [280, 146, 24, 10], [66, 140, 20, 8], [470, 138, 20, 8], [612, 42, 24, 10], [100, 66, 16, 7], [664, 118, 18, 8], [424, 392, 22, 9], [134, 372, 20, 8], [240, 60, 14, 6], [440, 40, 15, 6]];
@@ -79,7 +79,7 @@ function front(S) {
       const pits = PITS[(y >> 4) * 44 + (x >> 4)]; if (pits) for (const [cx, cy, rx, ry] of pits) { const u = (x - cx) / rx, v = (y - cy) / ry; if (u * u + v * v > 1.9) continue; const d = Math.sqrt(u * u + v * v) + (noise(x, y, 6, 3) - 0.5) * 0.16; if (d < 0.6) return step(FWAT, n * 0.5 + (v < 0 ? 0.1 : 0.4) + (noise(x, y * 3, 9, 5) > 0.66 ? 0.3 : 0), x, y); if (d < 1) return v < 0 ? step(FDK, 0.1 + n * 0.2, x, y) : step(FMUD, 0.4 + n * 0.3, x, y); if (d < 1.28) return step(FMUD, (v < 0 ? 0.95 : 0.5) + n * 0.1, x, y); }
       if (y < 192) { const g = noise(x, y, 16, 23); return g > 0.62 ? fdk(x, y, n * 0.8 + 0.12 + s, r, m) : fmud(x, y, n * 0.8 + 0.02 + s * 1.3, r, m); }
       if (y < 290) { if (y > 211 && y < 281 && x > 12 && x < 692) { const e = Math.min(y - 214, 278 - y) + wob(x, y, 2); if (e > 0) return (x % 62) < 2 ? FDK[0] : fduck(y, x, n * 0.9 + 0.1, r, m); } return fdk(x, y, n * 0.7 + 0.06, r, m); }
-      const p = Math.min(y - 334, 382 - y) + wob(x, y, 8); if (p > 0) { const t = Math.abs((y - 346) % 18); return t < 3 ? step(FROAD, n * 0.3, x, y) : froad(x, y, n * 0.8 + 0.1 + s, r, m); }
+      const p = Math.min(y - 334, 382 - y) + wob(x, y, 8); if (p > 0) { return rut(y - 346, x, y) ? FROAD[r > 0.4 ? 1 : 0] : froad(x, y, n * 0.8 + 0.1 + s, r, m); }
       const g = noise(x, y, 34, 27) * 0.8 + n * 0.16 + (y > 384 ? 0.18 : 0); return g > 0.52 ? fgr(x, y, n * 0.8 + 0.08 + s, r, m) : fmud(x, y, n * 0.8 + 0.06 + s, r, m);
     },
     then(t) { scatter(40, 31, (x, y) => tuft(t, x, y, ['#4a5c38', '#70804a', '#a0a868', '#d0cc94']), [16, 392, 690, 440]); scatter(26, 9, (x, y) => { t.R('#8a7a6a', x, y, 4, 1); t.R('#c8b8a0', x + 1, y - 1, 2, 1); }, [20, 24, 690, 150]); },
@@ -165,7 +165,7 @@ const PARIS = {
 
 // ------------------------------------------------------------ Bombay
 const OSTONE = pal('#8a6e64', '#a48678', '#be9e8c', '#d4b8a2', '#eed8c0'), OEARTH = pal('#7e4c38', '#985e44', '#b07454', '#c89070', '#e0b294'), OSEA = pal('#1c5058', '#28666a', '#3a8080', '#64a49a', '#a0ccb8', '#eefaf0'), OGR = pal('#2c6442', '#3f7e4a', '#5c9c54', '#8cbc6c', '#c4dc94'), OSAND = pal('#c09a74', '#d4b28a', '#e6caa2', '#f4e0bc', '#fff2d8');
-const ostone = slab(OSTONE, 16, 9, pal('#74584e')[0], { worn: 1 }), oearth = earth(OEARTH), osea = water(OSEA), ogr = grass(OGR, { flowers: pal('#ffffff', '#f0a040', '#e84a6a'), rare: 0.982 }), osand = earth(OSAND);
+const ostone = slab(OSTONE, 16, 9, pal('#74584e')[0], { worn: 1 }), oearth = dirt(OEARTH), osea = water(OSEA), ogr = grass(OGR, { flowers: pal('#ffffff', '#f0a040', '#e84a6a'), rare: 0.982 }), osand = earth(OSAND);
 const OLOOK = masonry(pal('#5e4844', '#7a5e56', '#96786a', '#b29482', '#d0b4a0')), OTREAD = pal('#fbe8d0', '#ceb09a', '#84685c');
 const ORISE = [{ on: [[9, 1, 41, 17]], h: 1, look: OLOOK, tread: OTREAD, steps: [[10, 12], [16, 20], [30, 32]] }, { on: [[9, 1, 41, 7]], h: 1, look: OLOOK, tread: OTREAD, steps: [[16, 18], [23, 25], [34, 36]] }];
 const OROAD = roads([[128, 146, 660, 146, 12], [270, 160, 282, 440, 11], [270, 274, 660, 278, 8], [128, 298, 660, 308, 10], [490, 160, 500, 300, 9], [310, 420, 330, 448, 14], [376, 104, 392, 146, 9], [576, 96, 590, 146, 7], [210, 96, 222, 146, 7]]);
@@ -197,7 +197,7 @@ const BOMBAY = {
 
 // ------------------------------------------------------------ Cairo
 const KEARTH = pal('#a8764e', '#c08e60', '#d4a676', '#e6c092', '#f6dab0'), KPAVE = pal('#a8845c', '#c09c70', '#d4b488', '#e6caa0', '#f6e2be'), KNILE = pal('#1f5c6c', '#2c7480', '#409094', '#70b2a4', '#acd4bc', '#f4fcf0'), KGR = pal('#3a7040', '#528a48', '#74a852', '#a4c868', '#d8e498'), KSOIL = pal('#5a4030', '#74543e', '#8e6c50', '#a88664');
-const kearth = earth(KEARTH), kpave = slab(KPAVE, 14, 9, pal('#98744e')[0], { worn: 1 }), knile = water(KNILE), kgr = grass(KGR);
+const kearth = dirt(KEARTH), kpave = slab(KPAVE, 14, 9, pal('#98744e')[0], { worn: 1 }), knile = water(KNILE), kgr = grass(KGR);
 const KSKY = [pal('#e8c8a0', '#ecd0a8', '#f0d8b0'), pal('#d8ac7c', '#e0b888', '#e8c498'), pal('#5a8a50', '#6c9c58', '#88b068')], KLOOK = masonry(pal('#7e5a40', '#9a7252', '#b48c66', '#cca882', '#e6caa0')), KTREAD = pal('#fff0d0', '#dcbc92', '#94714f');
 const KRISE = [{ on: [[20, 2, 43, 12]], h: 1, look: KLOOK, tread: KTREAD, steps: [[21, 24], [29, 31], [35, 39]] }, { on: [[24, 2, 43, 7]], h: 1, look: KLOOK, tread: KTREAD, steps: [[33, 35]] }]; KRISE.sky = 32;
 const KROAD = roads([[0, 222, 704, 226, 14], [350, 170, 370, 222, 8], [380, 126, 700, 136, 7], [540, 110, 556, 136, 9], [440, 240, 456, 420, 8], [340, 330, 480, 340, 7], [540, 240, 556, 420, 8], [470, 410, 660, 422, 9], [560, 330, 680, 340, 7]]);

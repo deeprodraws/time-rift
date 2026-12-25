@@ -4,7 +4,7 @@
 //   Havana    a coral stone port stepping down to bright water
 //   Spain     Seville on its brown river, and the hall at Valladolid
 //   Brazil    gold hills of red earth above the sugar coast. No extra enslaved people are used as scenery
-import { land, pal, slab, cobble, weave, earth, grass, planks, water, furrow, mix, inBox, hash, noise, step, castersOf, stamp } from '../../core/terrain.js';
+import { land, pal, slab, cobble, weave, dirt, earth, grass, planks, water, furrow, mix, inBox, hash, noise, step, castersOf, stamp } from '../../core/terrain.js';
 import { masonry, bank } from '../../core/height.js';
 import { roadMap } from '../../core/land.js';
 import { FOLK, pick } from './goods.js';
@@ -18,7 +18,7 @@ const ridges = (W, base, gap, big, seed) => [0, 1, 2].map(k => Array.from({ leng
 const hills = (R, cols, sky, x, y, n, h) => { let k = 2; while (k >= 0 && y < R[k][x]) k--; if (k < 0) return mix(sky[0], sky[1], y / h); return step(cols[k], (R[k][x + 5] < R[k][x] ? 0.45 : 0.1) + n * 0.45, x, y); };
 
 // ------------------------------------------------------------ Cuzco
-const ICHU = grass(pal('#7a7444', '#908850', '#a69c5e', '#bcb070', '#d4c88c'), { flowers: pal('#c8486a', '#f0e8c8') }), CSTONE = pal('#827c80', '#928c8c', '#a29c98', '#b4aea6', '#c8c2b6'), cstreet = cobble(CSTONE, pal('#5e5862')[0], 5), cplaza = slab(pal('#a89c8c', '#b8ac98', '#c6baa4', '#d4c8b2'), 18, 12, pal('#7a6e68')[0]), cearth = earth(pal('#8a6a4c', '#9c7a58', '#ae8a66', '#c09c78', '#d2b08c'));
+const ICHU = grass(pal('#7a7444', '#908850', '#a69c5e', '#bcb070', '#d4c88c'), { flowers: pal('#c8486a', '#f0e8c8') }), CSTONE = pal('#827c80', '#928c8c', '#a29c98', '#b4aea6', '#c8c2b6'), cstreet = cobble(CSTONE, pal('#5e5862')[0], 5), cplaza = slab(pal('#a89c8c', '#b8ac98', '#c6baa4', '#d4c8b2'), 18, 12, pal('#7a6e68')[0]), cearth = dirt(pal('#8a6a4c', '#9c7a58', '#ae8a66', '#c09c78', '#d2b08c'));
 const INCA = masonry(pal('#5e5a64', '#74707a', '#8a868c', '#a09c9e', '#bab6b2'), 13, 8), TERRACE = masonry(pal('#5a5450', '#6e6860', '#847c70', '#9a9282', '#b0a896'), 9, 5), CSTEP = pal('#c8c2b8', '#928c8c', '#524e5a');
 const CRISE = [
   { on: [[0, 0, 39, 17]], h: 1, look: INCA, tread: CSTEP, steps: [[4, 5], [18, 22], [34, 36]] },
@@ -59,7 +59,7 @@ const CUZCO = {
 };
 
 // ------------------------------------------------------------ Mexico City
-const lake = water(pal('#4a7a80', '#56888c', '#66989a', '#7eaeaa', '#a4c8bc', '#ecf2e0')), mearth = earth(pal('#a08c74', '#b09c82', '#c0ac92', '#d0bea4', '#e2d2b8')), mgrass = grass(pal('#5a7448', '#6c8854', '#809c62', '#98b074', '#b6c88e'), { flowers: pal('#e8703a', '#f0c850') }), mplaza = slab(pal('#b8a498', '#c6b2a4', '#d4c0b2', '#e2d0c2'), 16, 16, pal('#8a7470')[0]), logs = planks(pal('#4e3a30', '#6e5240', '#866650', '#9c7a60', '#b49074'), 6), TEZ = pal('#5e2e30', '#74383a', '#8a4644', '#9e5850', '#b8746a');
+const lake = water(pal('#4a7a80', '#56888c', '#66989a', '#7eaeaa', '#a4c8bc', '#ecf2e0')), mearth = dirt(pal('#a08c74', '#b09c82', '#c0ac92', '#d0bea4', '#e2d2b8')), mgrass = grass(pal('#5a7448', '#6c8854', '#809c62', '#98b074', '#b6c88e'), { flowers: pal('#e8703a', '#f0c850') }), mplaza = slab(pal('#b8a498', '#c6b2a4', '#d4c0b2', '#e2d0c2'), 16, 16, pal('#8a7470')[0]), logs = planks(pal('#4e3a30', '#6e5240', '#866650', '#9c7a60', '#b49074'), 6), TEZ = pal('#5e2e30', '#74383a', '#8a4644', '#9e5850', '#b8746a');
 const OLDSTONE = masonry(TEZ, 12, 7), MSTEP = pal('#d8c8b8', '#a08c80', '#5a4448'), milpa = furrow(pal('#4e3c30', '#604a3a', '#765a46'), 8, pal('#5a9044', '#7aac54', '#a8cc70'));
 const MRISE = [
   { on: [[7, 6, 41, 15]], h: 1, look: OLDSTONE, tread: MSTEP, steps: [[9, 11], [17, 22], [36, 38]], side: [{ at: 'w', rows: [14, 15], w: 1 }] },
@@ -146,7 +146,7 @@ const HAVANA = {
 };
 
 // ------------------------------------------------------------ Seville and Valladolid
-const ALB = pal('#c49a5c', '#d2aa6c', '#deba7e', '#e8ca94', '#f2dcb0'), sand = earth(ALB), sherr = weave(pal('#a86044', '#b86e50', '#c67e5e', '#d49072'), pal('#7e4636')[0]), sstone = slab(pal('#b8a890', '#c6b69e', '#d4c4ac', '#e2d4be'), 18, 12, pal('#8a7a68')[0]), sgrass = grass(pal('#6a7440', '#7e884c', '#949c5c', '#acb070', '#c6c88e'), { flowers: pal('#d6432e', '#f0e0a0') }), guad = water(pal('#5a6e58', '#6a7e64', '#7c9072', '#94a684', '#b4c09c', '#f0ecd0'));
+const ALB = pal('#c49a5c', '#d2aa6c', '#deba7e', '#e8ca94', '#f2dcb0'), sand = dirt(ALB), sherr = weave(pal('#a86044', '#b86e50', '#c67e5e', '#d49072'), pal('#7e4636')[0]), sstone = slab(pal('#b8a890', '#c6b69e', '#d4c4ac', '#e2d4be'), 18, 12, pal('#8a7a68')[0]), sgrass = grass(pal('#6a7440', '#7e884c', '#949c5c', '#acb070', '#c6c88e'), { flowers: pal('#d6432e', '#f0e0a0') }), guad = water(pal('#5a6e58', '#6a7e64', '#7c9072', '#94a684', '#b4c09c', '#f0ecd0'));
 const BRICK = (x, t, H, n) => t < 3 ? pal('#ecd8b4')[0] : t % 4 === 0 || (x + (t >> 2) * 5) % 10 === 0 ? pal('#7e4434')[0] : step(pal('#a85a40', '#b86a4c', '#c87e5c'), n, x, t), SSTEP = pal('#f0e0c0', '#c49a78', '#6e4638');
 const SRISE = [
   { on: [[0, 0, 41, 16]], h: 1, look: BRICK, tread: SSTEP, steps: [[8, 10], [15, 17], [22, 24], [30, 35]] },
@@ -191,7 +191,7 @@ const SPAIN = {
 };
 
 // ------------------------------------------------------------ Brazil
-const TERRA = pal('#94442f', '#a8523a', '#ba6448', '#cc7a5a', '#dc9676'), red = earth(TERRA), bgrass = grass(pal('#2c6638', '#3a7a40', '#4e904a', '#6aa85a', '#94c278'), { flowers: pal('#f0508a', '#f8d850') }), creek = water(pal('#5a7a64', '#6a8c70', '#7ea07e', '#9ab692', '#c0d0a8', '#f8f0c8')), atl = water(pal('#1f6e88', '#2a829a', '#3a96a8', '#58b0b8', '#90d0c8', '#f4fbf2')), beach = earth(pal('#d8bc8c', '#e4cc9e', '#eed8b0', '#f6e4c4', '#fcf0d8'));
+const TERRA = pal('#94442f', '#a8523a', '#ba6448', '#cc7a5a', '#dc9676'), red = dirt(TERRA), bgrass = grass(pal('#2c6638', '#3a7a40', '#4e904a', '#6aa85a', '#94c278'), { flowers: pal('#f0508a', '#f8d850') }), creek = water(pal('#5a7a64', '#6a8c70', '#7ea07e', '#9ab692', '#c0d0a8', '#f8f0c8')), atl = water(pal('#1f6e88', '#2a829a', '#3a96a8', '#58b0b8', '#90d0c8', '#f4fbf2')), beach = earth(pal('#d8bc8c', '#e4cc9e', '#eed8b0', '#f6e4c4', '#fcf0d8'));
 const REDBANK = bank(pal('#5e2a28', '#7e3a30', '#9c4c3a', '#b8624a', '#d28466')), BLOG = pal('#c89c68', '#94683f', '#4a3024');
 const BRISE = [
   { on: [[0, 0, 41, 21]], h: 1, look: REDBANK, rough: 5, tread: BLOG, steps: [[14, 17], [27, 29], [34, 36]] },

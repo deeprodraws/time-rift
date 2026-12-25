@@ -6,7 +6,7 @@
 //   Palmares   free villages climbing a green mountainside behind palisades
 import { BUILDINGS } from './buildings.js';
 import { sh } from '../../core/paintkit.js';
-import { land, pal, slab, cobble, earth, grass, planks, water, furrow, mix, inBox, hash, noise, step, fineAt, castersOf, stamp } from '../../core/terrain.js';
+import { land, pal, slab, cobble, dirt, earth, grass, planks, water, furrow, mix, inBox, hash, noise, step, fineAt, castersOf, stamp } from '../../core/terrain.js';
 import { masonry, bank } from '../../core/height.js';
 import { roadMap } from '../../core/land.js';
 import { FOLK, pick } from './goods.js';
@@ -20,7 +20,7 @@ function forest(t, S, keys, open = [], top = true, end = 480) {
   for (let y = 44; y < end; y += 15) for (const x of [6, t.W - 6]) { if (open.some(o => (o[0] === 'w') === (x < 9) && y > o[1] && y < o[2])) continue; stamp(t, S, keys[Math.floor(hash(x, y, 92) * keys.length)], x + (hash(y, x, 93) - 0.5) * 12, y + 8, hash(y, 4, 91) > 0.5); }
 }
 const GREEN = pal('#3c5c34', '#4a6e3a', '#5c8244', '#749852', '#94b066'), DEEP = pal('#24442e', '#305636', '#406a3e', '#54804a', '#729a5c'), CLAY = pal('#8a4a32', '#9e583a', '#b26844', '#c47c54', '#d6946c'), SAND = pal('#cbb084', '#d8c096', '#e4cfa8', '#eedcba', '#f6e8ce');
-const lush = grass(GREEN, { flowers: pal('#f0e0a0', '#e88a5a') }), deep = grass(DEEP, { flowers: pal('#d86a4a', '#a8c868') }), clay = earth(CLAY), sand = earth(SAND);
+const lush = grass(GREEN, { flowers: pal('#f0e0a0', '#e88a5a') }), deep = grass(DEEP, { flowers: pal('#d86a4a', '#a8c868') }), clay = dirt(CLAY), sand = earth(SAND);
 const LATERITE = bank(pal('#5a2e2a', '#7a4030', '#96523a', '#b06a4a', '#c88864')), LOGS = pal('#c89c68', '#94683f', '#4a3024');
 
 // ------------------------------------------------------------ Kongo
@@ -66,7 +66,7 @@ const KONGO = {
 
 // ------------------------------------------------------------ Benin City
 const BE = pal('#94503a', '#a65e42', '#b86e4e', '#ca825e', '#dc9c78'), BRICKY = (x, t, H, n) => t < 3 ? pal('#d08a68')[0] : t % 4 === 0 ? pal('#5e2a24')[0] : t % 4 === 1 ? step(pal('#a8543a', '#ba6446', '#cc7856'), n, x, t) : step(pal('#7e3a2c', '#924632', '#a4523a'), n, x, t);   // walls rubbed smooth in level ridges
-const bearth = earth(BE), court = slab(pal('#a8745a', '#b8846a', '#c8967a', '#d8aa8e'), 16, 10, pal('#7e4c3c')[0]), BSTEP = pal('#e0a888', '#b06e52', '#5e2e28'), plot = furrow(pal('#5e3228', '#74402f', '#8a5038'), 9, pal('#4a7a3a', '#6a9a48', '#94bc60'));
+const bearth = dirt(BE), court = slab(pal('#a8745a', '#b8846a', '#c8967a', '#d8aa8e'), 16, 10, pal('#7e4c3c')[0]), BSTEP = pal('#e0a888', '#b06e52', '#5e2e28'), plot = furrow(pal('#5e3228', '#74402f', '#8a5038'), 9, pal('#4a7a3a', '#6a9a48', '#94bc60'));
 const BRISE = [
   { on: [[0, 0, 43, 18]], h: 2, look: BRICKY, tread: BSTEP, steps: [[6, 8], [20, 23], [36, 38]] },
   { on: [[14, 0, 30, 10]], h: 1, look: BRICKY, tread: BSTEP, steps: [[19, 28]] },
@@ -106,7 +106,7 @@ const BENIN = {
 };
 
 // ------------------------------------------------------------ Kumasi
-const KU = pal('#a08452', '#b29662', '#c4a874', '#d4bc8a', '#e4d0a4'), kearth = earth(KU), stream = water(pal('#3a665c', '#487868', '#588a76', '#709c88', '#98b8a0', '#e8e4b0'));
+const KU = pal('#a08452', '#b29662', '#c4a874', '#d4bc8a', '#e4d0a4'), kearth = dirt(KU), stream = water(pal('#3a665c', '#487868', '#588a76', '#709c88', '#98b8a0', '#e8e4b0'));
 const KBANK = bank(pal('#4a3a2e', '#665038', '#826848', '#9e845c', '#baa078')), DAIS = (x, t, H, n) => t < 3 ? [232, 210, 170] : t > H - 4 ? [150, 62, 44] : (x + t) % 14 < 2 || (x - t + 700) % 14 < 2 ? [196, 160, 118] : step(pal('#d0b48c', '#dcc29c', '#e6d0ae'), n, x, t);
 const KURISE = [
   { on: [[0, 0, 43, 23]], h: 1, look: KBANK, rough: 5, tread: LOGS, steps: [[10, 12], [20, 21], [31, 33]] },
@@ -146,7 +146,7 @@ const KUMASI = {
 
 // ------------------------------------------------------------ El Mina
 const EL = pal('#5c6450', '#6a735a', '#7a8266', '#8e9478', '#a6a88e'), EP = pal('#7a6e64', '#8a7e72', '#9c9082', '#aea294', '#c0b6a8'), ESA = pal('#a89c8c', '#b6ab9a', '#c4baa8', '#d2c9b8', '#e0d8ca');
-const egrass = grass(EL), epath = earth(EP), esand = earth(ESA), sea = water(pal('#33424e', '#3d4e5a', '#4a5c68', '#5c6e78', '#7e9096', '#ccd6d6')), jetty = planks(pal('#3e3634', '#544a46', '#665a54', '#7a6e66', '#8e8278'), 6), BLACKROCK = bank(pal('#2c2a34', '#3e3b46', '#524e58', '#68646c', '#827e84'));
+const egrass = grass(EL), epath = dirt(EP), esand = earth(ESA), sea = water(pal('#33424e', '#3d4e5a', '#4a5c68', '#5c6e78', '#7e9096', '#ccd6d6')), jetty = planks(pal('#3e3634', '#544a46', '#665a54', '#7a6e66', '#8e8278'), 6), BLACKROCK = bank(pal('#2c2a34', '#3e3b46', '#524e58', '#68646c', '#827e84'));
 const EFLAG = slab(pal('#6e6a70', '#7e7a7e', '#8e8a8c', '#a09c9c'), 20, 12, pal('#4a4650')[0]);
 const ELRISE = [
   { on: [[0, 0, 43, 16]], h: 2, look: BLACKROCK, rough: 7, tread: pal('#b4aea8', '#7e7878', '#3a3640'), steps: [[5, 7], [20, 23], [35, 37]] },
@@ -179,7 +179,7 @@ const ELMINA = {
 };
 
 // ------------------------------------------------------------ Palmares
-const PE = pal('#7a5236', '#8e6242', '#a27450', '#b68862', '#ca9e78'), pearth = earth(PE), pmilpa = furrow(pal('#5a3c2a', '#6e4a34', '#845c40'), 8, pal('#5a8a3c', '#7aaa4c', '#a4c866')), PCLIFF = bank(pal('#3c3a34', '#565044', '#706854', '#8c8268', '#a89e80'));
+const PE = pal('#7a5236', '#8e6242', '#a27450', '#b68862', '#ca9e78'), pearth = dirt(PE), pmilpa = furrow(pal('#5a3c2a', '#6e4a34', '#845c40'), 8, pal('#5a8a3c', '#7aaa4c', '#a4c866')), PCLIFF = bank(pal('#3c3a34', '#565044', '#706854', '#8c8268', '#a89e80'));
 const PRISE = [
   { on: [[0, 0, 43, 17]], h: 2, look: PCLIFF, rough: 7, tread: LOGS, steps: [[5, 6], [20, 23], [38, 39]] },
   { on: [[0, 0, 43, 13]], h: 1, look: PCLIFF, rough: 6, tread: LOGS, steps: [[4, 5], [11, 12], [18, 25], [32, 33], [39, 40]] },

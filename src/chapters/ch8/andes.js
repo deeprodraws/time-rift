@@ -3,7 +3,7 @@
 //   road    a paved road over a blue gorge, terraces stepping down every slope, llama trains
 
 import { sh } from '../../core/paintkit.js';
-import { land, pal, slab, cobble, earth, grass, water, planks, mix, hash, noise, step, fineAt, zones, castersOf } from '../../core/terrain.js';
+import { land, pal, slab, cobble, dirt, earth, grass, water, planks, mix, hash, noise, step, fineAt, zones, castersOf } from '../../core/terrain.js';
 import { bank } from '../../core/height.js';
 import { roadMap } from '../../core/land.js';
 import { FOLK, GOODS } from './folk.js';
@@ -11,7 +11,7 @@ import { FOLK, GOODS } from './folk.js';
 const pick = (...k) => Object.fromEntries(k.flatMap(n => [n, n + '_w']).filter(n => GOODS[n]).map(n => [n, GOODS[n]]));
 const ICHU = pal('#6c7040', '#7e8048', '#929052', '#a8a260', '#beb674', '#d2c88c'), HIGH = pal('#4f6644', '#60774c', '#748a56', '#8a9e64', '#a2b276'), STONE = pal('#76747c', '#878590', '#9a98a0', '#acaaae', '#bebcbc'), GOLDSAND = pal('#b89a68', '#caac78', '#d8bc88', '#e4cc9c');
 const MAIZE = pal('#4c7a3a', '#6a9a46', '#92bc58', '#c4d47c'), SOIL = pal('#6a4c38', '#7c5a42', '#8e6a4e');
-const ichu = grass(ICHU), high = grass(HIGH, { flowers: pal('#e8c040', '#d8586a', '#e8e0f0'), rare: 0.988 }), sand = earth(GOLDSAND), paving = slab(STONE, 13, 9, pal('#5a5862')[0], { moss: HIGH[1] }), road = cobble(pal('#8a8488', '#9c9698', '#aea8a6', '#c0b8b2'), pal('#66606a')[0]), rough = earth(pal('#9a8260', '#ac9470', '#bea680', '#ccb692'));
+const ichu = grass(ICHU), high = grass(HIGH, { flowers: pal('#e8c040', '#d8586a', '#e8e0f0'), rare: 0.988 }), sand = earth(GOLDSAND), paving = slab(STONE, 13, 9, pal('#5a5862')[0], { moss: HIGH[1] }), road = cobble(pal('#8a8488', '#9c9698', '#aea8a6', '#c0b8b2'), pal('#66606a')[0]), rough = dirt(pal('#9a8260', '#ac9470', '#bea680', '#ccb692'));
 const SNOW = pal('#b8cce0', '#d6e2ee', '#eef4f8', '#ffffff'), CRAG = pal('#4e5868', '#606a7a', '#76808e', '#8e98a2');
 // a wall of close-fitted stones with sloping joints
 export function fitted(t, x, y, w, h, tone = 0) { for (let j = 0, row = 0; j < h; row++) { const hh = Math.min(h - j, 5 + Math.floor(hash(row, y, 4) * 3)); for (let i = -Math.floor(hash(row, x, 5) * 8); i < w;) { const ww = 7 + Math.floor(hash(i + x, row + y, 6) * 8), a = Math.max(0, i), b = Math.min(w, i + ww); if (b > a) { const c = sh('#94909a', tone + (hash(i + x, row, 7) - 0.4) * 0.9 - j / h * 0.5); t.R(sh(c, -1.6), x + a, y + j, b - a, hh); t.R(c, x + a, y + j, b - a - 1, hh - 1); t.R(sh(c, 0.9), x + a, y + j, b - a - 1, 1); } i += ww; } j += hh; } t.R('#c8c4c0', x, y, w, 2); }

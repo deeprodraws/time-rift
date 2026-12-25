@@ -7,7 +7,7 @@
 
 import { sh, snowCap } from '../../core/paintkit.js';
 import { houseRow } from '../../core/town.js';
-import { land, pal, slab, cobble, earth, grass, planks, water, furrow, mix, hash, noise, step, fineAt, zones, shoreMap, castersOf, stamp } from '../../core/terrain.js';
+import { land, pal, slab, cobble, dirt, earth, grass, planks, water, furrow, mix, hash, noise, step, fineAt, zones, shoreMap, castersOf, stamp } from '../../core/terrain.js';
 import { masonry, bank } from '../../core/height.js';
 import { roadMap } from '../../core/land.js';
 import { FOLK, GOODS } from './folk.js';
@@ -75,7 +75,7 @@ export const MOSCOW = {
 
 // ------------------------------------------------------------ the southern steppe
 const FEATHER = pal('#7a7c4c', '#90905a', '#a8a66a', '#c0bc80', '#d6d09c', '#e8e2b8'), LOW = pal('#5a6e3e', '#6c8048', '#829456', '#9caa68'), TRACK = pal('#a47c54', '#b68e62', '#c8a274', '#d8b68a'), BLACKSOIL = pal('#3e302c', '#4e3c34', '#62493c'), RIVER = pal('#2c5f86', '#366f94', '#4783a2', '#6099b0', '#86b6c2', '#d8ecec');
-const lowland = grass(LOW, { flowers: pal('#d8402e', '#e8583a', '#8a6ab0'), rare: 0.972 }), track = earth(TRACK), dnieper = water(RIVER, { calm: 0.74 }), plough = furrow(BLACKSOIL, 7, pal('#6a8a3e', '#94ae54'));
+const lowland = grass(LOW, { flowers: pal('#d8402e', '#e8583a', '#8a6ab0'), rare: 0.972 }), track = dirt(TRACK), dnieper = water(RIVER, { calm: 0.74 }), plough = furrow(BLACKSOIL, 7, pal('#6a8a3e', '#94ae54'));
 const SPATHS = [[[16, 208], [836, 208]], [[144, 208], [144, 410]], [[620, 208], [632, 190]], [[144, 330], [230, 330], [340, 330]], [[560, 200], [560, 160]], [[680, 160], [660, 200]], [[80, 170], [100, 208]], [[656, 214], [664, 290], [740, 296]], [[336, 214], [336, 128], [330, 80]], [[560, 160], [640, 76]]];
 const LOESS = bank(pal('#6e4a38', '#865c42', '#9e7450', '#b48c62', '#ceaa7c')), PLANKS = pal('#c89a68', '#a07448', '#5c3c2c');
 // high plain, with hills on it, and a river valley cut below
@@ -123,7 +123,7 @@ export const STEPPE = {
 
 // ------------------------------------------------------------ the serf village
 const FALL = pal('#5e5c38', '#70693c', '#847844', '#988850', '#ae9c60'), ROADMUD = pal('#4c3c34', '#5c483c', '#6e5646', '#806652', '#947a62'), STUB = pal('#8a6a34', '#a5823f', '#bf9b4e', '#d6b464', '#e8cc80'), LAWN = pal('#4a6a3c', '#5a7c46', '#6c9050', '#84a460');
-const meadow = grass(FALL), road = earth(ROADMUD, { chip: pal('#b89a7c')[0] }), neat = grass(LAWN), drive = earth(pal('#b8a07c', '#c8b28c', '#d6c29e', '#e2d2b2'));
+const meadow = grass(FALL), road = dirt(ROADMUD, { chip: pal('#b89a7c')[0] }), neat = grass(LAWN), drive = earth(pal('#b8a07c', '#c8b28c', '#d6c29e', '#e2d2b2'));
 const VPATHS = [[[368, 0], [368, 460]], [[0, 240], [736, 240]], [[88, 168], [88, 230]], [[184, 180], [240, 200], [368, 206]], [[600, 180], [600, 230]], [[448, 180], [420, 200], [368, 206]], [[504, 360], [470, 300], [368, 262]], [[488, 460], [420, 448], [368, 430]], [[648, 460], [560, 400], [504, 372]], [[424, 288], [392, 262]]];
 const CLAY = bank(pal('#3e302c', '#54423a', '#6a5446', '#826a56', '#9c846c')), FIELDSTONE = masonry(pal('#4c4a44', '#6e6a60', '#827c70', '#969082', '#aaa494'), 11, 7), LOGSTEP = pal('#b08a62', '#8a6848', '#4a3628');
 // the landlord above everyone, the church on its knoll, the serfs' field lowest of all

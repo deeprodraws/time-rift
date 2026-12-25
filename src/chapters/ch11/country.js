@@ -3,7 +3,7 @@
 //   Durham      soft wet green, grey stone, a common with a brook at the bottom
 //   the north   heather moor over gritstone, fields inside dry stone walls, cloth out to dry
 import { sh } from '../../core/paintkit.js';
-import { land, pal, slab, cobble, earth, grass, planks, water, furrow, mix, inBox, hash, noise, castersOf, stamp } from '../../core/terrain.js';
+import { land, pal, slab, cobble, dirt, grass, planks, water, furrow, mix, inBox, hash, noise, castersOf, stamp } from '../../core/terrain.js';
 import { masonry, bank } from '../../core/height.js';
 import { roadMap } from '../../core/land.js';
 import { FOLK, GOODS, pick } from './goods.js';
@@ -14,7 +14,7 @@ const scatter = (n, seed, f, box = [20, 30, 620, 440]) => { for (let i = 0; i < 
 
 // ------------------------------------------------------------ Wittenberg
 const WG = pal('#57683a', '#677842', '#7a8a4c', '#919c58', '#aaae68'), WM = pal('#6e5642', '#80664e', '#93785c', '#a68c6e', '#b8a082'), WC = pal('#686470', '#78747e', '#8a868c', '#9e999a', '#b0aaa6');
-const wgrass = grass(WG, { flowers: pal('#e0b050', '#c8703a') }), wmud = earth(WM), wcob = cobble(WC, pal('#4c4856')[0], { moss: WG[1] }), wslab = slab(pal('#8c847e', '#9e958c', '#b0a69a', '#c2b8aa'), 18, 12, pal('#645c5c')[0]), elbe = water(pal('#33525c', '#3d606a', '#4a707a', '#5c848c', '#7a9ea2', '#b8d0ce')), wharf = planks(pal('#4e382c', '#6c4e3a', '#806048', '#967458', '#aa8a6c'), 7, false);
+const wgrass = grass(WG, { flowers: pal('#e0b050', '#c8703a') }), wmud = dirt(WM), wcob = cobble(WC, pal('#4c4856')[0], { moss: WG[1] }), wslab = slab(pal('#8c847e', '#9e958c', '#b0a69a', '#c2b8aa'), 18, 12, pal('#645c5c')[0]), elbe = water(pal('#33525c', '#3d606a', '#4a707a', '#5c848c', '#7a9ea2', '#b8d0ce')), wharf = planks(pal('#4e382c', '#6c4e3a', '#806048', '#967458', '#aa8a6c'), 7, false);
 const WSTEP = pal('#c8c0b4', '#948c88', '#4c4654'), WSTONE = masonry(pal('#4c4654', '#76707a', '#878088', '#98908f', '#aaa29c'), 13, 7), WBANK = bank(pal('#4a3c36', '#625044', '#7a6654', '#907c66', '#a89680'));
 const WRISE = [
   { on: [[0, 0, 39, 22]], h: 1, look: WSTONE, tread: WSTEP, steps: [[16, 27]] },
@@ -70,7 +70,7 @@ export const WITTENBERG = {
 
 // ------------------------------------------------------------ Durham
 const EG = pal('#476038', '#557042', '#66824c', '#7c965a', '#98ac70'), EM = pal('#64543e', '#78664a', '#8c7a5a', '#a08e6c', '#b4a482'), WHEAT = pal('#9a8040', '#b2964c', '#c8ac5c', '#dcc274', '#ecd694');
-const egrass = grass(EG, { flowers: pal('#f0ead0', '#d8c050') }), emud = earth(EM), ecob = cobble(pal('#6a6c74', '#7a7c82', '#8c8c90', '#a09e9e'), pal('#4e505a')[0], { moss: EG[1] }), brook = water(pal('#3a5a5e', '#466a6c', '#547c7c', '#6a9290', '#8cb0a8', '#c8dcd4'));
+const egrass = grass(EG, { flowers: pal('#f0ead0', '#d8c050') }), emud = dirt(EM), ecob = cobble(pal('#6a6c74', '#7a7c82', '#8c8c90', '#a09e9e'), pal('#4e505a')[0], { moss: EG[1] }), brook = water(pal('#3a5a5e', '#466a6c', '#547c7c', '#6a9290', '#8cb0a8', '#c8dcd4'));
 const ESTEP = pal('#c4c0b8', '#8e8c8c', '#4a4852'), ESTONE = masonry(pal('#4a4852', '#706e74', '#807e82', '#928e8e', '#a6a29c'), 11, 6), EBANK = bank(pal('#443a34', '#5a4e42', '#726454', '#8a7c68', '#a29680'));
 const ERISE = [
   { on: [[0, 0, 39, 21]], h: 1, look: EBANK, rough: 5, tread: ESTEP, steps: [[5, 6], [13, 14], [19, 20], [29, 31]] },
@@ -118,7 +118,7 @@ export const ENGLAND = {
 
 // ------------------------------------------------------------ the north of England
 const YG = pal('#56683a', '#667844', '#7a8a50', '#929c60', '#acae78'), YH = pal('#4c3c4c', '#5e485a', '#745668', '#8e6880', '#ac849a'), YM = pal('#5e4e40', '#726050', '#887462', '#9e8a76', '#b2a08c'), YSOIL = pal('#4e3a2e', '#624a3a', '#785c48', '#8e7058');
-const ygrass = grass(YG, { flowers: pal('#f0ead8') }), heath = grass(YH, { flowers: pal('#d890b8', '#c878a8') }), ymud = earth(YM), leek = furrow(YSOIL, 8, pal('#4e6e3a', '#6a8c48', '#8cac60')), stubble = furrow(pal('#8a7848', '#a08c56', '#b6a266', '#ccba7e'), 6);
+const ygrass = grass(YG, { flowers: pal('#f0ead8') }), heath = grass(YH, { flowers: pal('#d890b8', '#c878a8') }), ymud = dirt(YM), leek = furrow(YSOIL, 8, pal('#4e6e3a', '#6a8c48', '#8cac60')), stubble = furrow(pal('#8a7848', '#a08c56', '#b6a266', '#ccba7e'), 6);
 const YSTEP = pal('#c0b6a4', '#8c8278', '#48424a'), GRIT = bank(pal('#3e3a40', '#565056', '#706860', '#8c8272', '#a89e8a')), DRY = masonry(pal('#454048', '#6c665f', '#7e776c', '#928a7c', '#a69e8e'), 9, 5);
 const YRISE = [
   { on: [[0, 0, 39, 20]], h: 1, look: GRIT, rough: 5, tread: YSTEP, steps: [[2, 3], [19, 20], [30, 32]] },

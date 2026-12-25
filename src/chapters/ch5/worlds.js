@@ -5,7 +5,7 @@
 //   scholars    a sunny street of learning on a terrace, with a walled garden
 //   Delhi       the bare plain outside the wall, the red city inside, stone steps down to the Jumna
 //   the sea     green islands with white beaches, seen from the deck of a dhow
-import { land, pal, slab, cobble, earth, grass, planks, water, furrow, mix, hash, noise, step, castersOf, shoreMap, zones } from '../../core/terrain.js';
+import { land, pal, slab, cobble, dirt, earth, grass, planks, water, furrow, mix, hash, noise, step, castersOf, shoreMap, zones } from '../../core/terrain.js';
 import { masonry, bank } from '../../core/height.js';
 import { soft, swell, wob, ridges, hills, scatter, tuft } from '../ch3/worlds.js';
 import { GOODS as STEPPE } from '../ch3/goods.js';
@@ -61,7 +61,7 @@ const MOCHA = {
 
 // ------------------------------------------------------------ Baghdad
 const BPAVE = pal('#80685c', '#9c8270', '#b69a82', '#ceb498', '#e6d0b2'), BEARTH = pal('#80603f', '#9c7a52', '#b89468', '#d0ae82', '#e6c89c'), BMARB = pal('#a89c98', '#beb2aa', '#d2c8bc', '#e4dcce', '#f6f0e2'), TIG = pal('#16405a', '#1e566e', '#2a7084', '#46909a', '#80bcb8', '#e8f4e8'), BBRICK = masonry(pal('#6e4a38', '#8e6448', '#ac805c', '#c89c74', '#e0b890'));
-const bpave = slab(BPAVE, 13, 7, pal('#6e5850')[0], { worn: 1 }), bearth = earth(BEARTH), bmarb = slab(BMARB, 16, 16, pal('#988a86')[0], { worn: 1 }), tigris = water(TIG);
+const bpave = slab(BPAVE, 13, 7, pal('#6e5850')[0], { worn: 1 }), bearth = dirt(BEARTH), bmarb = slab(BMARB, 16, 16, pal('#988a86')[0], { worn: 1 }), tigris = water(TIG);
 const BRISE = [{ on: [[16, 0, 29, 9]], h: 1, look: BBRICK, tread: pal('#f0e4cc', '#c8b498', '#8a7468'), steps: [[19, 26]] }, { on: [[1, 0, 14, 12]], h: 1, look: BBRICK, tread: pal('#e6d0b2', '#b69a82', '#80685c'), steps: [[4, 9]] }, { on: [[31, 0, 44, 8]], h: 1, look: BBRICK, tread: pal('#e6d0b2', '#b69a82', '#80685c'), steps: [[33, 41]] }];
 const tile8 = (x, y) => { const a = ((x % 16) + 16) % 16 - 7.5, b = ((y % 16) + 16) % 16 - 7.5, d = Math.abs(a) + Math.abs(b), q = Math.max(Math.abs(a), Math.abs(b)); return Math.min(d / 1.41, q); };
 function baghdad(S) {
@@ -93,7 +93,7 @@ const BAGHDAD = {
 
 // ------------------------------------------------------------ the farmland by the Tigris
 const FGR = pal('#6a6c34', '#88883e', '#a6a24e', '#c4bc66', '#e2d88e'), LUSH = pal('#3e6a34', '#548440', '#72a04e', '#96bc62', '#c4d888'), FDUST = pal('#9a7448', '#b68e5c', '#cea874', '#e2c08c', '#f2d8a8'), FCR = pal('#8a6444', '#aa8058', '#c49a6e', '#d8b488', '#ecd0a6'), FTIG = pal('#1e5a72', '#2a7488', '#3c909c', '#62b0b0', '#a0d4c8', '#f2faee');
-const fgr = grass(FGR, { rare: 0.997 }), lush = grass(LUSH, { flowers: pal('#fff4d8', '#f0c84a', '#e87a5a'), rare: 0.985 }), fdust = earth(FDUST), fcr = earth(FCR), ftig = water(FTIG), FBANK = bank(pal('#6a4630', '#8a6242', '#a87e56', '#c49a6c', '#dcb886'));
+const fgr = grass(FGR, { rare: 0.997 }), lush = grass(LUSH, { flowers: pal('#fff4d8', '#f0c84a', '#e87a5a'), rare: 0.985 }), fdust = dirt(FDUST), fcr = dirt(FCR), ftig = water(FTIG), FBANK = bank(pal('#6a4630', '#8a6242', '#a87e56', '#c49a6c', '#dcb886'));
 const FRISE = [{ on: [[0, 0, 39, 20]], h: 1, look: FBANK, rough: 4, tread: pal('#e6c896', '#bc945e', '#8a6644'), steps: [[5, 8], [23, 26], [33, 35]] }];
 function fields(S) {
   grow(S, { Q: PALMS, K: ['m_rock'], J: ['w_reeds'], O: ['k_well'], W: ['m_fence'], not: ['8,18', '23,15'] }, FIELDS); const tall = casts(S, FIELDS); if (S.textures.exists('c5_fields')) return 'c5_fields'; const W = S.map.width, sl = swell(W, S.map.height, 70, 5), road = soft(S, ',', GR), dry = soft(S, 'x', GR);
@@ -101,7 +101,7 @@ function fields(S) {
     at(x, y, n, r, m) {
       const sh = 58 + wob(x, y, 6), s = sl(x, y); if (y < sh) return surf(ftig, FTIG[5], () => FCR[0], sh - y, 0, x, y, n, r, m, 0); if (y < sh + 5) return step(FCR, 0.2 + n * 0.3, x, y);
       const q = dry(x, y) + wob(x, y, 0.07); if (q > 0.5) { if (q < 0.6) return FCR[4 - (n > 0.6)]; const a = noise(x, y, 11, 41), b = noise(x, y, 11, 77), c = Math.abs(a - 0.5) < 0.022 || Math.abs(b - 0.5) < 0.022; const f = (y % 8) < 1.2; return c ? FCR[0] : fcr(x, y, n * 0.8 + 0.1 + s - (f ? 0.28 : 0), r, m); }
-      if (x > 156 + wob(y, x, 7) && x < 356 + wob(y, x, 5) && y > 62 && y < 228 + wob(x, y, 6)) return step(FDUST, 0.36 + n * 0.3 + s + (noise(x, y, 9, 4) - 0.5) * 0.3, x, y); const p = road(x, y) + wob(x, y, 0.3) + (n - 0.5) * 0.2, tr = Math.abs(y - 216 - wob(x, y, 7)) < 9 + n * 5 && x > 350 || Math.abs(x - 392 - wob(y, x, 8)) < 6 + n * 4 && y > 210; if (p > 0.5 || tr) { const e = Math.abs((y - 208) % 14 - 7); return Math.abs(e - 5) < 1 && x > 500 ? FDUST[1] : fdust(x, y, n * 0.84 + 0.12 + s, r, m); }
+      if (x > 156 + wob(y, x, 7) && x < 356 + wob(y, x, 5) && y > 62 && y < 228 + wob(x, y, 6)) return fdust(x, y, n * 0.8 + 0.1 + s, r, m); const p = road(x, y) + wob(x, y, 0.3) + (n - 0.5) * 0.2, tr = Math.abs(y - 216 - wob(x, y, 7)) < 9 + n * 5 && x > 350 || Math.abs(x - 392 - wob(y, x, 8)) < 6 + n * 4 && y > 210; if (p > 0.5 || tr) { const e = Math.abs((y - 208) % 14 - 7); return Math.abs(e - 5) < 1 && x > 500 ? FDUST[1] : fdust(x, y, n * 0.84 + 0.12 + s, r, m); }
       const wet = 1 - (y - sh) / 46 + (m - 0.5) * 0.9; return wet > 0.3 ? lush(x, y, n * 0.86 + 0.06 + s, r, m) : m * 0.8 + s + n * 0.2 > 0.44 ? fgr(x, y, n * 0.86 + 0.08 + s, r, m) : fdust(x, y, n * 0.8 + 0.1 + s, r, m);
     },
     then(t) { scatter(60, 31, (x, y) => tuft(t, x, y), [10, 230, 630, 376]); scatter(34, 35, (x, y) => tuft(t, x, y, ['#3e6a34', '#6a9a48', '#98c060', '#c8dc8c']), [6, 66, 634, 90]); scatter(22, 33, (x, y) => { t.R('#7a5a40', x, y, 3, 2); t.R('#ecd4a4', x, y, 2, 1); }, [20, 230, 620, 376]); scatter(26, 51, (x, y) => tuft(t, x, y, ['#7a6438', '#a88c4c', '#c8ac64', '#dcc47c']), [54, 150, 150, 222]); },
@@ -120,7 +120,7 @@ const FIELDS = {
 
 // ------------------------------------------------------------ the scholars' quarter
 const SPAVE = pal('#a4846a', '#bc9c80', '#d2b496', '#e4caae', '#f6e2c6'), SEARTH = pal('#a07c58', '#ba946c', '#d0ae84', '#e2c49c', '#f2dab6'), SGARD = pal('#3f6a3a', '#568446', '#74a054', '#9abc6a', '#c8dc92'), SMARB = pal('#b4a89c', '#c8bcae', '#dad0c0', '#eae2d2', '#fbf6e8');
-const spave = slab(SPAVE, 15, 8, pal('#8e7060')[0], { worn: 1 }), searth = earth(SEARTH), sgard = grass(SGARD, { flowers: pal('#ffffff', '#f07a9a', '#f0c84a', '#e85a4a'), rare: 0.955 }), smarb = slab(SMARB, 14, 14, pal('#a09488')[0], { worn: 1 }), SSTONE = masonry(pal('#8a6450', '#a88068', '#c49c80', '#dab698', '#eed0b2')), SWAT = water(pal('#1f6a80', '#2a8494', '#3f9ea8', '#6cbcbc', '#a8dcd0', '#f4fcf0'));
+const spave = slab(SPAVE, 15, 8, pal('#8e7060')[0], { worn: 1 }), searth = dirt(SEARTH), sgard = grass(SGARD, { flowers: pal('#ffffff', '#f07a9a', '#f0c84a', '#e85a4a'), rare: 0.955 }), smarb = slab(SMARB, 14, 14, pal('#a09488')[0], { worn: 1 }), SSTONE = masonry(pal('#8a6450', '#a88068', '#c49c80', '#dab698', '#eed0b2')), SWAT = water(pal('#1f6a80', '#2a8494', '#3f9ea8', '#6cbcbc', '#a8dcd0', '#f4fcf0'));
 const SRISE = [{ on: [[0, 0, 41, 9]], h: 1, look: SSTONE, tread: pal('#fbeccf', '#d2b496', '#9c7c66'), steps: [[2, 6], [9, 13], [16, 21], [25, 30], [33, 40]] }];
 function scholars(S) {
   grow(S, { L: ['k_lamp'], Q: PALMS, T: ['v_plane'], B: ['y_orange'] }, SCHOLARS); const tall = casts(S, SCHOLARS); if (S.textures.exists('c5_scholars')) return 'c5_scholars'; const W = S.map.width, sl = swell(W, S.map.height, 60, 5);
@@ -146,7 +146,7 @@ const SCHOLARS = {
 
 // ------------------------------------------------------------ Delhi
 const PLAIN = pal('#94704a', '#b08a5c', '#c8a472', '#dcbc8a', '#eed4a6'), PGR = pal('#74703a', '#928c48', '#b0a65a', '#ccc074', '#e6da9a'), DROAD = pal('#a05c48', '#b87260', '#cc8a74', '#dea48c', '#f0c4aa'), DEARTH = pal('#a87850', '#c09064', '#d6aa7c', '#e6c298', '#f6dab2'), DCOURT = pal('#b8a89c', '#ccbeb0', '#ded2c2', '#eee4d4', '#fcf6ea'), JUM = pal('#2a6478', '#36808c', '#4c9a9c', '#74b8ae', '#b0d8c4', '#f6faea'), DSTONE = masonry(pal('#7a3c34', '#9c5444', '#b86c56', '#d08a70', '#e6aa8c')), DSKY = [pal('#a8b0c8', '#b8bccc', '#ccc8cc'), pal('#a89c90', '#b8aa98', '#c8baa4'), pal('#94845c', '#a89668', '#bca978')];
-const plain = earth(PLAIN), pgr = grass(PGR, { rare: 0.998 }), droad = slab(DROAD, 16, 9, pal('#8a4c40')[0], { worn: 1 }), dearth = earth(DEARTH), dcourt = slab(DCOURT, 14, 14, pal('#a08c84')[0], { worn: 1 }), jumna = water(JUM);
+const plain = dirt(PLAIN), pgr = grass(PGR, { rare: 0.998 }), droad = slab(DROAD, 16, 9, pal('#8a4c40')[0], { worn: 1 }), dearth = dirt(DEARTH), dcourt = slab(DCOURT, 14, 14, pal('#a08c84')[0], { worn: 1 }), jumna = water(JUM);
 const DRISE = [{ on: [[2, 17, 9, 22]], h: 1, look: DSTONE, tread: pal('#fbead6', '#dea48c', '#9c5444'), steps: [[2, 9]] }, { on: [[33, 17, 39, 22]], h: 1, look: DSTONE, tread: pal('#fbead6', '#dea48c', '#9c5444'), steps: [[33, 37]] }];
 function delhi(S) {
   grow(S, { L: ['k_lamp'], Q: PALMS, T: ['v_plane'], K: ['m_rock'], W: ['m_fence'] }, DELHI); const tall = casts(S, DELHI); if (S.textures.exists('c5_delhi')) return 'c5_delhi'; const W = S.map.width, sl = swell(W, S.map.height, 70, 5), R = ridges(W, 4, 7, 8, 31), road = soft(S, '_', GR), court = soft(S, 'm', GR);
