@@ -90,7 +90,7 @@ const ANDES = {
     one('z_rocks', 10, 24), at('x_kegs', 28, 18, 29, 18), at('la_packs', 40, 21, 42, 21), at('q_horse', 16, 20, 17, 20), at('q_horse', 14, 21, 15, 21, { flip: 1 }), one('l_ichu', 29, 26), one('l_ichu', 9, 17), one('l_ichu', 33, 17), at('z_rocks', 30, 27, 31, 27), one('x_fire', 34, 20), at('z_donkey', 13, 10, 15, 10, {}), at('z_donkey', 34, 9, 36, 9, {}),
     ...Array.from({ length: 12 }, (_, i) => ['z_rock', i % 2 ? 2 : 702, 290 + i * 16]),
   ],
-  busy: [['la_granad', 352, 344, 0], ['la_granad', 392, 340, 1], ['la_granadB', 436, 326, 1], ['la_cookA', 184, 356, 1], ['la_granadB', 146, 350, 0], ['la_mulero', 486, 408, 0], ['la_muleroB', 584, 410, 1], ['la_granad', 526, 346, 0], ['la_mulero', 252, 176, 0], ['la_muleroB', 600, 160, 1]],
+  busy: [['la_granad', 352, 344, 0], ['la_granad', 392, 340, 1], ['la_granadB', 412, 350, 1], ['la_cookA', 184, 356, 1], ['la_granadB', 146, 350, 0], ['la_mulero', 486, 408, 0], ['la_muleroB', 584, 410, 1], ['la_granad', 526, 346, 0], ['la_mulero', 252, 176, 0], ['la_muleroB', 600, 160, 1]],
   walks: [{ sprite: 'la_granadB', path: [[8.6, 10], [8.6, 16.4]], speed: 11, pause: 2800 }, { sprite: 'la_muleroB', path: [[30.6, 16.4], [30.6, 10.4]], speed: 11, pause: 3200 }, { sprite: 'la_granad', path: [[31, 18.6], [36.4, 18.6]], speed: 12, pause: 2600 }],
   fires: [[168, 340, 34], [552, 324, 30]], front: [['z_rocks', 50, 490, { s: 2.4, tint: 0xb8c0e0 }], ['z_rock', 670, 494, { s: 2.2, tint: 0xb8c0e0 }]],
 };
