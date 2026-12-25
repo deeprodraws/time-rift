@@ -9,6 +9,8 @@
 // right. A soft warm grade (fade below) ties each picture to the chapter.
 // Ground and walls are painted in world.js.
 import { paintPeople } from '../../core/people.js';
+import { tex as coreTex } from '../../core/paintkit.js';
+import { BUILDINGS } from './buildings.js';
 
 // ---------------------------------------------------------------- painter
 
@@ -828,6 +830,7 @@ Object.assign(CAST, {
 });
 
 export function paintArt(scene) {
+  for (const [k, [w, h, f]] of Object.entries(BUILDINGS)) coreTex(scene, k, w, h, p => { f(p); fade(p.c, w, h); });   // the detailed buildings come first, so they stand in for the older ones below
   paintBuildings(scene);
   paintSmall(scene);
   paintBacks(scene);

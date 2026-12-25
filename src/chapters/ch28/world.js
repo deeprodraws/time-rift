@@ -16,6 +16,7 @@
 //   5. foreground pieces (banyan roots, wires, palm fronds, crowds) drifting past the
 //      lens a little faster than the world, so the eye reads depth.
 import { tex, sh, hash } from './art.js';
+import { BUILDINGS } from './buildings.js';
 import { TILE } from '../../core/tiles.js';
 import { W, H } from '../../config.js';
 
@@ -78,23 +79,23 @@ const LIGHTS = {
   c28_parliament: [[0, -24, 84, '#ffe0b0', 0.45]],
   c28_bungalow: [[0, -14, 40, '#ffc070', 0.5]],
   c28_booth: [[0, -14, 34, '#ffd890', 0.55]],
-  c28_hotel: [[0, -34, 64, '#ffe0a0', 0.5]],
-  c28_highrise: [[0, -44, 60, '#ffe0a0', 0.45]],
-  c28_billboard: [[0, -40, 54, '#ff4a90', 0.55]],
+  c28_hotel: [[0, -20, 64, '#ffe0a0', 0.5]],
+  c28_highrise: [[0, -16, 60, '#ffe0a0', 0.45]],
+  c28_billboard: [[0, -56, 54, '#ff4a90', 0.55]],
   c28_ration: [[0, -12, 42, '#ffd070', 0.65]],
   c28_shack1: [[0, -8, 28, '#ff9a40', 0.55]],
   c28_shack2: [[0, -8, 28, '#ff9a40', 0.55]],
   c28_shack3: [[0, -8, 28, '#ff9a40', 0.55]],
   c28_partyhall: [[0, -22, 74, '#ffd070', 0.65]],
   c28_buying: [[0, -12, 42, '#ffc070', 0.55]],
-  c28_jail: [[0, -22, 32, '#d0d8ff', 0.35]],
+  c28_jail: [[0, -52, 32, '#d0d8ff', 0.35]],
   c28_statue: [[0, -30, 46, '#fff0d0', 0.45]],
   c28_palace: [[0, -30, 74, '#ffe0a0', 0.45]],
-  c28_mosque: [[0, -44, 54, '#ffd890', 0.5]],
+  c28_mosque: [[0, -20, 54, '#ffd890', 0.5]],
   c28_clinic: [[0, -14, 38, '#e8f0ff', 0.45]],
   c28_factory: [[0, -22, 52, '#ffb060', 0.5]],
-  c28_bakery: [[0, -12, 46, '#ffc070', 0.7]],
-  c28_mosque_ir: [[0, -44, 58, '#ffd890', 0.45]],
+  c28_bakery: [[-18, -26, 46, '#ffc070', 0.7]],
+  c28_mosque_ir: [[0, -22, 58, '#ffd890', 0.45]],
   c28_teahouse: [[0, -14, 58, '#ffb060', 0.8]],
   c28_stall: [[0, -12, 30, '#ffb060', 0.6]],
   c28_fountain: [[0, -6, 32, '#a0d0ff', 0.3]],
@@ -102,7 +103,7 @@ const LIGHTS = {
   c28_oilsign: [[0, -22, 30, '#ffe060', 0.45]],
   c28_school: [[0, -22, 48, '#ffd890', 0.45]],
   c28_house: [[0, -8, 26, '#ffb060', 0.5]],
-  c28_headframe: [[0, -66, 22, '#ff6a4a', 0.55]],
+  c28_headframe: [[-5, -122, 22, '#ff6a4a', 0.55]],
 };
 
 // wall kinds: [height of the front face, face colour, top colour, style]
@@ -509,7 +510,8 @@ function mergeWalls(walls) {
 // ---------------------------------------------------------------- light
 
 // Bright warm or neon pixels in a picture: windows and signs that glow.
-function emissive(img, step = 1) {
+// strict: only true lamp yellow counts, so that cream walls and stone do not shine at night.
+function emissive(img, step = 1, strict = false) {
   const c = canvas(img.width, img.height), x = c.getContext('2d');
   x.drawImage(img, 0, 0);
   const d = x.getImageData(0, 0, img.width, img.height).data, out = [];
@@ -517,7 +519,7 @@ function emissive(img, step = 1) {
     const k = (y * img.width + i) * 4, r = d[k], g = d[k + 1], b = d[k + 2];
     if (d[k + 3] < 200) continue;
     const warm = r > 225 && g > 180 && b < 200, neon = (r > 230 && g < 140 && b > 140) || (r < 140 && g > 220 && b > 220) || (r > 240 && g < 120 && b < 120);
-    if (warm || neon) out.push([i, y, r, g, b]);
+    if (strict ? warm && r - b > 98 : warm || neon) out.push([i, y, r, g, b]);
   }
   return out;
 }
@@ -554,11 +556,11 @@ function paintLight(S, id, c, walls) {
   const lights = lightSources(S, c);
   // things that shine by themselves, found in the pictures
   const glowPix = [];
-  const scan = (img, left, top) => { for (const [i, y, r, g, b] of emissive(img)) glowPix.push([left + i, top + y, `rgb(${r},${g},${b})`]); };
+  const scan = (img, left, top, strict) => { for (const [i, y, r, g, b] of emissive(img, 1, strict)) glowPix.push([left + i, top + y, `rgb(${r},${g},${b})`]); };
   for (const [k, x, y, o] of c.decor || []) {
     if ((o && o.flat) || !S.textures.exists(k)) continue;
     const img = S.textures.get(k).getSourceImage();
-    scan(img, Math.round(x * T + 8 - img.width / 2 + ((o && o.dx) || 0)), y * T + 16 - img.height);
+    scan(img, Math.round(x * T + 8 - img.width / 2 + ((o && o.dx) || 0)), y * T + 16 - img.height, k in BUILDINGS && k !== 'c28_billboard');
   }
   for (const [kind, x, y, ww, hh, key] of walls) { const img = S.textures.get(key).getSourceImage(); scan(img, x * T, (y + hh) * T - img.height); void kind; void ww; }
 
