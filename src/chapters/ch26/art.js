@@ -10,6 +10,8 @@
 // right, have lit and shaded faces and a shadow band under the eaves. Ground
 // and walls are painted in world.js.
 import { paintPeople } from '../../core/people.js';
+import { tex as facadeTex } from '../../core/paintkit.js';
+import { BUILDINGS } from './facades.js';
 
 // ---------------------------------------------------------------- painter
 
@@ -1134,6 +1136,7 @@ Object.assign(CAST, {
 const EAST = /^c26_(soviet|teacher|striker|hungarian|party|eplanner|guard|easterner|smog|muscovite|grandma|farmer)/;
 
 export function paintArt(scene) {
+  for (const k in BUILDINGS) facadeTex(scene, k, ...BUILDINGS[k]);   // drawn first, so they stand in for the older pictures below
   paintRuins(scene); paintRuinsMore(scene); paintClutter(scene);
   paintBerlin(scene);
   paintBoom(scene);

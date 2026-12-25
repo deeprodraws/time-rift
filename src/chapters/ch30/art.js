@@ -9,6 +9,8 @@
 // Light comes from the top left. Things cast shadows to the lower right, have
 // lit and shaded faces and some texture. Ground and walls are in world.js.
 import { paintPeople } from '../../core/people.js';
+import { tex as facadeTex } from '../../core/paintkit.js';
+import { BUILDINGS } from './facades.js';
 import { paintProps } from './props.js';
 
 export const PAL = { navy: '#263252', slate: '#5a6a88', brass: '#d9a441', red: '#c8413a', paper: '#efe6d2', lamp: '#ffd89a' };
@@ -654,6 +656,7 @@ Object.assign(CAST, {
 });
 
 export function paintArt(scene) {
+  for (const k in BUILDINGS) facadeTex(scene, k, ...BUILDINGS[k]);   // drawn first, so they stand in for the older pictures below
   const T = (key, w, h, f, noLine) => tex(scene, key, w, h, f, noLine);
   paintProps(T); paintSummit(T); paintBerlin(T); paintMoscow(T); paintGuatemala(T); paintNewYork(T); paintSmall(T);
   paintBacks(scene);
