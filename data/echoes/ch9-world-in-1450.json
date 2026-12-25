@@ -1,0 +1,134 @@
+{
+ "plague": [
+  {
+   "id": "survivor",
+   "at": [
+    20,
+    4
+   ],
+   "look": {
+    "skin": "pale",
+    "robe": "#6a6a5a",
+    "hat": "scarf",
+    "hatCol": "#a89a8a",
+    "hair": "#6a4a2a",
+    "collar": "#c8c0b0",
+    "sash": "#4a4a44",
+    "boots": "#3a2a22"
+   },
+   "name": "A farm worker",
+   "asker": "The farm worker",
+   "questions": [
+    {
+     "cause": "Europe's population outgrew its food supply",
+     "page": "218",
+     "why": "Hunger kept coming back after 1300, because nobody had found a new way to grow more food.",
+     "lead": "There were more mouths every year and never more food. What did that do to us, before the sickness came?",
+     "said": "Yes, we were already so weak. Then the sickness came and found us tired."
+    },
+    {
+     "cause": "Plague followed the trade routes from Asia",
+     "page": "218",
+     "why": "In China it cut the population by nearly 30 percent by 1400, and it moved on from there.",
+     "lead": "They said the sickness came all the way from Asia, along the trade routes. Where did it go?",
+     "said": "Yes, all that way, and then to my door. I had never even been to the next town."
+    },
+    {
+     "cause": "The plague killed a third of Europe",
+     "page": "219",
+     "why": "About 30 million people died, and the economy was thrown into disorder.",
+     "lead": "When it was over, so many were gone. The world did not go back to how it was. What came next?",
+     "said": "Yes, we were angry. I shouted at a lord. I had never even looked at one before."
+    }
+   ]
+  }
+ ],
+ "florence": [
+  {
+   "id": "carpenter",
+   "at": [
+    12,
+    4
+   ],
+   "look": {
+    "skin": "fair",
+    "tunic": "#5a7a6a",
+    "legs": "#6a4a3a",
+    "hat": "cap",
+    "hatCol": "#a83a2e",
+    "hair": "#3a2418",
+    "moustache": "#3a2418",
+    "sash": "#4a3222",
+    "item": "hammer"
+   },
+   "name": "A scaffold builder",
+   "asker": "The scaffold builder",
+   "questions": [
+    {
+     "cause": "Brunelleschi used ribs tied with horizontal ties",
+     "page": "223",
+     "why": "Eight large ribs and eight pairs of thinner ones, tied together, could hold the dome as it rose.",
+     "lead": "I build scaffolds. I waited years for the great dome to begin. I was sure they would need me. What did his plan do?",
+     "said": "Yes, no scaffolding. None! I stood there with my hammer. It is a beautiful dome, I admit."
+    },
+    {
+     "cause": "Italy had more contact with Roman tradition",
+     "page": "222",
+     "why": "By the fourteenth century Italy also led the West in banking and trade, which helped it along.",
+     "lead": "Here in Italy we never quite forgot the Romans. What came of that, in the end?",
+     "said": "Yes, it began here. A painter looked at my nose and called it Roman. I was proud all week."
+    },
+    {
+     "cause": "City-states wanted tax money",
+     "page": "223",
+     "why": "Promoting trade was seen as a clear part of a government's job in these ambitious cities.",
+     "lead": "The city always wanted more tax, even from a scaffold builder with no scaffold. What did that lead to?",
+     "said": "Yes, new ventures. Everybody had a grand plan that year. Mine was still scaffolds."
+    }
+   ]
+  }
+ ],
+ "hawaii": [
+  {
+   "id": "matweaver",
+   "at": [
+    26,
+    6
+   ],
+   "look": {
+    "skin": "brown",
+    "robe": "#b89a5a",
+    "hat": "band",
+    "hatCol": "#5a9a4a",
+    "hair": "#1e1a24",
+    "tresses": "#1e1a24",
+    "sash": "#8a5a36"
+   },
+   "name": "A mat weaver",
+   "asker": "The mat weaver",
+   "questions": [
+    {
+     "cause": "Settlers brought pigs to Hawaii",
+     "page": "227",
+     "why": "The great canoes carried everything needed to settle new land, and nobody had lived here before.",
+     "lead": "Our people brought pigs with them in the war canoes. I loved those pigs. What did they do to the islands?",
+     "said": "Yes, all those plants and birds. I still loved the pigs. I was only small."
+    },
+    {
+     "cause": "Contact with the Society Islands came to an end",
+     "page": "227",
+     "why": "From about 1400 there was no contact even with other Polynesians, until ships came in 1778.",
+     "lead": "Canoes used to come from the Society Islands. I watched for them. What happened when they stopped?",
+     "said": "Yes, only us. I kept a new mat ready for guests. It was still new when I was old."
+    },
+    {
+     "cause": "Hawaiians had no written language",
+     "page": "227",
+     "why": "The stories traced the families of the chiefs, and everyone shared them and the values in them.",
+     "lead": "We never wrote anything down. How did we remember who we were?",
+     "said": "Yes, all the names, back to the first canoes. I always fell asleep at the sixth. Please do not tell."
+    }
+   ]
+  }
+ ]
+}

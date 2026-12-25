@@ -113,7 +113,7 @@ def timbuktu():
     for x, y in ((34, 2), (41, 2), (2, 8), (41, 9), (13, 2)): m.put(x, y, 'Q')
     m.who('ishak', 13, 8); m.who('librarian', 31, 8)
     m.who('jurist', 16, 11); m.who('student', 28, 11)
-    m.put(2, 2, '*'); m.put(36, 4, 'w')
+    m.put(2, 2, '*')
 
     # The market street (rows 13-18): books, salt, gold and the juula.
     for x in range(5, 11): m.put(x, 13, 'N')
@@ -123,7 +123,7 @@ def timbuktu():
     m.deco('c7_saltslabs', 37, 13, solid=True)
     m.who('bookseller', 8, 14); m.who('salt', 34, 14); m.who('juula', 21, 15)
     m.who('trader', 26, 15); m.who('guard', 3, 15)
-    m.put(41, 11, '*'); m.put(12, 19, 'w')
+    m.put(41, 11, '*')
 
     # Houses and the mansa's pavilion (rows 19-28).
     m.deco('c7_clayhouse2', 5, 22, half=1, up=1)
@@ -134,7 +134,6 @@ def timbuktu():
     for x, y in ((16, 20), (40, 20), (29, 27), (14, 27)): m.put(x, y, 'Q')
     m.who('musa', 34, 24); m.who('chamberlain', 31, 24); m.who('royalguard', 38, 24)
     m.who('battuta', 9, 26)
-    m.put(27, 20, 'w')
     m.put(21, 27, '@')
     m.put(41, 27, 'u')                                 # a tear in time: east, to Kilwa
     m.put(2, 27, 'q')                                  # a tear in time: south, to Great Zimbabwe
@@ -266,7 +265,6 @@ def village():
     m.who('smith', 20, 22); m.who('hunter', 5, 23); m.who('mother', 29, 19)
     m.put(12, 19, 'G')
     m.put(35, 2, '*'); m.put(2, 24, '*')
-    m.put(30, 8, 'w'); m.put(26, 24, 'w')
     m.put(36, 13, '@')
     return m
 
@@ -358,7 +356,6 @@ def kilwa():
     m.who('dhowman', 8, 19); m.who('guide', 4, 3)
     m.put(2, 2, 'u')
     m.put(37, 2, '*'); m.put(13, 18, '*')
-    m.put(24, 3, 'w'); m.put(5, 18, 'w')
     return m
 
 
@@ -437,7 +434,6 @@ def zimbabwe():
     m.who('king', 29, 17); m.who('kguard', 27, 18); m.who('sofala', 20, 24); m.who('herder', 28, 25)
     m.put(3, 25, 'q')
     m.put(37, 25, '*'); m.put(19, 3, '*')
-    m.put(10, 9, 'w'); m.put(31, 24, 'w')
     for i, (x, y) in enumerate(((2, 5), (37, 4), (8, 15)), 5): m.put(x, y, str(i))
     return m
 

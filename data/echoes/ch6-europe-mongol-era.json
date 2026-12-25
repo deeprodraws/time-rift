@@ -1,0 +1,138 @@
+{
+ "london": [
+  {
+   "id": "laborer",
+   "at": [
+    29,
+    4
+   ],
+   "look": {
+    "skin": "fair",
+    "tunic": "#7a6a4a",
+    "legs": "#4a4a44",
+    "hat": "hood",
+    "hatCol": "#6a4a3a",
+    "hair": "#8a6a42",
+    "sash": "#3a2a22"
+   },
+   "name": "A day laborer",
+   "asker": "The laborer",
+   "questions": [
+    {
+     "cause": "The plague killed so many workers",
+     "page": "160",
+     "why": "Workers were suddenly scarce, though some landlords and employers tried to add new burdens instead.",
+     "lead": "So many on my street were gone, and there was still all that work to do. What came of that for those of us who lived?",
+     "said": "Yes, better wages. My hands shook when I said it. He paid me. I walked home very fast."
+    },
+    {
+     "cause": "A wool ship came in to a guild city",
+     "page": "159",
+     "why": "The guild did not want any one member to keep all the profit from the ship for himself.",
+     "lead": "I carried wool off the ships. The clothiers stood there in a row and watched each other. What did a wool ship mean?",
+     "said": "Yes, all of them had to share. They all shouted at me, too, all at once."
+    },
+    {
+     "cause": "Peasants wanted fewer burdens of serfdom",
+     "page": "160",
+     "why": "They wanted more access to land as well. The great protests came in 1358 in France and 1381 in Britain.",
+     "lead": "My cousin worked a lord's land and owed him for everything. One day he had enough. What came of that?",
+     "said": "Yes, they rose up, here and in France. My cousin went with them. I still leave the door open."
+    }
+   ]
+  }
+ ],
+ "rus": [
+  {
+   "id": "widow",
+   "at": [
+    20,
+    4
+   ],
+   "look": {
+    "skin": "pale",
+    "robe": "#6a4a5a",
+    "hat": "scarf",
+    "hatCol": "#b8443a",
+    "hair": "#a87a42",
+    "collar": "#e8dcc0",
+    "boots": "#3a2418"
+   },
+   "name": "A village woman",
+   "asker": "The woman",
+   "questions": [
+    {
+     "cause": "Mongols invaded Russia between 1237 and 1242",
+     "page": "150",
+     "why": "The Mongols set up their own capital, but they left the local Russian rulers where they were.",
+     "lead": "I was small when the Tatars came. Our prince kept his place, but something had changed for him. What was it?",
+     "said": "Yes, tribute. He had to stay at their court, too. He came home and did not speak for days."
+    },
+    {
+     "cause": "Peasants sought protection from Mongol raids",
+     "page": "150",
+     "why": "Other peasants ran away instead. Serfdom shaped village life in Russia for many centuries after that.",
+     "lead": "We were afraid of the next attack, so my father asked a big landowner for help. What did that lead to?",
+     "said": "Yes, serfs. He only wanted us to be safe. He told me it was just for one winter."
+    },
+    {
+     "cause": "The Mongols were religiously tolerant",
+     "page": "150",
+     "why": "Icons, or portraits of saints, came from Byzantium and became something of a Russian specialty.",
+     "lead": "I was sure they would close our church. They did not seem to mind what we believed. What came of that?",
+     "said": "Yes, the icons! I had hidden ours under the floor. The saint had dust on his nose for years."
+    }
+   ]
+  }
+ ],
+ "france": [
+  {
+   "id": "stonecarrier",
+   "at": [
+    25,
+    5
+   ],
+   "look": {
+    "skin": "fair",
+    "tunic": "#8a7a6a",
+    "legs": "#5a5a64",
+    "hat": "cap",
+    "hatCol": "#c8b48a",
+    "hair": "#6a4a2a",
+    "beard": "#6a4a2a",
+    "sash": "#4a3a2a"
+   },
+   "name": "A stone carrier",
+   "asker": "The stone carrier",
+   "questions": [
+    {
+     "term": "Gothic style",
+     "wrong": [
+      "Church architecture with low round domes and no windows",
+      "Painting that revived the classical styles of Rome",
+      "Religious buildings with round arches and gold icons"
+     ],
+     "page": "154, 155",
+     "why": "France alone built 80 new cathedrals between 1180 and 1270, with supports on the outside of the walls.",
+     "lead": "I carried stones for the cathedral for most of my life. Gothic, they call it. What was the Gothic style?",
+     "said": "Yes, so high! I never got to the top. I was always at the bottom, with the stones.",
+     "ask": "What was the Gothic style?"
+    },
+    {
+     "cause": "Church services needed precise times",
+     "page": "159",
+     "why": "Europe lagged well behind Asia in making iron and cloth, but this was one craft where it led.",
+     "lead": "The church wanted every service on time, and it was very strict about that. What came of it?",
+     "said": "Yes, clocks. Before that I could be a little late. It was a better world."
+    },
+    {
+     "cause": "Universities grew narrow and dull",
+     "page": "155",
+     "why": "Chaucer wrote lively stories in English about how people behaved, and he poked fun at false piety.",
+     "lead": "The students used to argue near my stones, and it got duller every year. What did writers do?",
+     "said": "Yes, words I knew! Someone read me a story. It was very rude, and I loved it."
+    }
+   ]
+  }
+ ]
+}

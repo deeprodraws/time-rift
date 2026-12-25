@@ -1,0 +1,147 @@
+{
+ "tenoch": [
+  {
+   "id": "canoeman",
+   "at": [
+    22,
+    30
+   ],
+   "look": {
+    "skin": "brown",
+    "tunic": "#e8dcc0",
+    "legs": "#e8dcc0",
+    "hat": "band",
+    "hatCol": "#a83a2e",
+    "hair": "#1e1a24",
+    "sash": "#3a7a6a",
+    "boots": "#8a5a36"
+   },
+   "name": "A canoe man",
+   "asker": "The canoe man",
+   "questions": [
+    {
+     "cause": "Some peoples surrendered to the Aztecs",
+     "page": "195",
+     "why": "More than 120,000 cotton mantles came in as tribute every year, besides food and slaves.",
+     "lead": "I brought tribute across the lake in my canoe. Some towns had surrendered and some had fought. What did it change?",
+     "said": "Yes, they paid less. The others sent so much cloth that my canoe nearly sank."
+    },
+    {
+     "cause": "Nobles broke free of their calpulli",
+     "page": "196",
+     "why": "These workers did not control any land. They stood below the commoners but still above the slaves.",
+     "lead": "The great families got land of their own and forgot their old calpulli. My brother worked for one of them. As what?",
+     "said": "Yes, almost a serf. He had no land, not one corner. He came to look at my canoe and smiled."
+    },
+    {
+     "term": "Pochteca",
+     "wrong": [
+      "Aztec nobles who rose from the leading calpulli families",
+      "Aztec priests who took part in the cult of sacrifice",
+      "Aztec clans that gave out land and raised warriors"
+     ],
+     "page": "195",
+     "why": "They dealt in things like cacao and the feathers of tropical birds, and they ran the great market.",
+     "lead": "I took them across the lake at the end of a very long road. The pochteca. Who were they?",
+     "said": "Yes, all that way for feathers. One paid me in cacao beans. I should not have eaten my wages.",
+     "ask": "Who were the pochteca?"
+    }
+   ]
+  }
+ ],
+ "cuzco": [
+  {
+   "id": "weaver",
+   "at": [
+    35,
+    4
+   ],
+   "look": {
+    "skin": "brown",
+    "robe": "#a83a4a",
+    "hat": "band",
+    "hatCol": "#d8a03a",
+    "hair": "#1e1a24",
+    "tresses": "#1e1a24",
+    "trim": "#3a6a8a",
+    "sash": "#d8a03a",
+    "collar": "#e8dcc0"
+   },
+   "name": "A weaver",
+   "asker": "The weaver",
+   "questions": [
+    {
+     "cause": "The Incas spread the Quechua language",
+     "page": "202",
+     "why": "They spread it on purpose, as a means of integrating so many different peoples.",
+     "lead": "My mother spoke one language to me. Then we all had to learn Quechua. What did that do for the empire?",
+     "said": "Yes, it held together. I dreamed in my mother's words. I worked in theirs."
+    },
+    {
+     "cause": "A dead Inca kept his lands for his mummy",
+     "page": "200",
+     "why": "The new ruler inherited the titles and the power, but the land and wealth stayed with the dead one.",
+     "lead": "The old ruler was dead, and he still owned everything. What did that custom mean for each new Inca?",
+     "said": "Yes, always another war. The dead kept it all, so the living had to go and take more."
+    },
+    {
+     "cause": "The Incas had no writing system",
+     "page": "205",
+     "why": "It worked like an abacus, and the Incas used it to count the people and to keep accounts.",
+     "lead": "A man came to count us, and he never wrote anything down. Nobody here could. What did they use?",
+     "said": "Yes, knots. I was one small knot on a string. I hope I was a neat one."
+    }
+   ]
+  }
+ ],
+ "road": [
+  {
+   "id": "loadcarrier",
+   "at": [
+    57,
+    4
+   ],
+   "look": {
+    "skin": "brown",
+    "tunic": "#8a5a3a",
+    "legs": "#c8a878",
+    "hat": "cap",
+    "hatCol": "#a83a4a",
+    "hair": "#1e1a24",
+    "sash": "#d8a03a",
+    "boots": "#6a4a32"
+   },
+   "name": "A load carrier",
+   "asker": "The load carrier",
+   "questions": [
+    {
+     "cause": "Tambos stood a day's walk apart",
+     "page": "202",
+     "why": "There were probably more than 10,000 tambos. They were also inns and supply centers for the armies.",
+     "lead": "Every night I came to another tambo, one day's walk from the last. What did so many tambos make possible?",
+     "said": "Yes, the runners. They passed me every day. One always said hello, but very fast."
+    },
+    {
+     "cause": "Sons of conquered chiefs studied in Cuzco",
+     "page": "202",
+     "why": "The boys were a kind of insurance. Local rulers kept their places in return for loyalty.",
+     "lead": "Our chief lost his war, and they took his boy to school in Cuzco. What came of that?",
+     "said": "Yes, our chief stayed loyal. He asked every traveler on this road about his son. I had no news."
+    },
+    {
+     "term": "Mita",
+     "wrong": [
+      "Inca custom of leaving a ruler's wealth to his mummy",
+      "Inca clans that shared out the land of a community",
+      "Inca way stations where travelers could rest and eat"
+     ],
+     "page": "202",
+     "why": "Whole communities owed this work, and it was an essential part of how the Incas ruled.",
+     "lead": "When they called my name, I put down my own work and I went. The mita. What was it?",
+     "said": "Yes, it was my turn again. I built a wall once. I touch it whenever I walk past.",
+     "ask": "What was the mita?"
+    }
+   ]
+  }
+ ]
+}
