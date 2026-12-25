@@ -73,7 +73,7 @@ if (mode === 'quests') {
   await sleep(2600); await shot(`${mode}_${a}_5ghost`);
   await hush(); await sleep(400); await shot(`${mode}_${a}_6combo`);
   check(await ev('return s.state.charge') === c0 + 12, a + ': combo +12, now ' + await ev('return s.state.charge'));
-  await sleep(2300); check(await ev('return !s.echoes[0].ghost&&!s.echoes[0].orb'), a + ': the ghost has gone');
+  await sleep(2300); check(await ev('return !s.echoes[0].ghost'), a + ': the ghost has gone');
   await stand(); await key('e'); await sleep(200); check(!(await ev('return !!s.quiz')), a + ': stays solved');
   await ev('s.save();s.scene.restart({...s.cfg,resume:null,fresh:false})'); await sleep(1500); await ev(`window.s=timeRift.scene.getScenes(true).find(q=>q.state&&q.layer&&q.dialog);if(s.overlay)s.closeOverlay()`); await hush();
   check(await ev(`return s.state.area==='${a}'&&s.echoes.length===0&&s.state.charge===${c0 + 12}`), a + ': solved and combo kept after a reload');

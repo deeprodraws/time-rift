@@ -3039,7 +3039,7 @@
       ],
       "sprite": "c17_echo_marcher",
       "name": "A suffrage marcher",
-      "line": "I marched in the rain so that my daughter could vote. Tell me, did she?",
+      "asker": "The marcher",
       "questions": [
        {
         "term": "Feminist movements",
@@ -3048,7 +3048,10 @@
          "Asked for welfare for working mothers but not the vote",
          "Urged women to win factory jobs through revolution"
         ],
-        "why": "By 1900 many middle-class women wanted a political voice and equal access to colleges and professions."
+        "why": "By 1900 many middle-class women wanted a political voice and equal access to colleges and professions.",
+        "lead": "I walked behind Mrs. Pankhurst with so many other women. Feminists, people called us. What did we stand for?",
+        "said": "Yes, the vote and so much more. I marched in the rain for my daughter. Tell me, did she get to vote?",
+        "ask": "What were the feminist movements?"
        },
        {
         "term": "Mass leisure culture",
@@ -3057,7 +3060,10 @@
          "Private concerts, salons and hunts for the upper class",
          "Literacy classes and training run by the state"
         ],
-        "why": "Better wages and shorter hours gave ordinary people the time and money for fun."
+        "why": "Better wages and shorter hours gave ordinary people the time and money for fun.",
+        "lead": "Work ended earlier, and suddenly we had evenings of our own. You call it mass leisure culture. What was it?",
+        "said": "Yes! We went to the music hall after a march once. I laughed until I forgot my sore feet.",
+        "ask": "What was mass leisure culture?"
        },
        {
         "term": "Social question",
@@ -3066,11 +3072,16 @@
          "Debate over whether species change over time",
          "Debate over which powers should hold colonies"
         ],
-        "why": "After 1870 the needs of workers and women replaced constitutions as the main political issue."
+        "why": "After 1870 the needs of workers and women replaced constitutions as the main political issue.",
+        "lead": "Every speaker in the square had an opinion on the social question. I shouted along. What was it?",
+        "said": "Yes. It was us they were arguing about, my friends at the factory and me.",
+        "ask": "What was the social question?"
        },
        {
         "cause": "Factories poured out more goods than before",
-        "why": "Factories made so much that people had to be persuaded to want things they had never needed."
+        "why": "Factories made so much that people had to be persuaded to want things they had never needed.",
+        "lead": "The factories made more and more, and the whole city began to look different. What did all those goods lead to?",
+        "said": "Yes, the posters! They told me I needed a new hat. I wore it to the march."
        }
       ]
      }
@@ -4159,11 +4170,13 @@
       ],
       "sprite": "c17_echo_soldier",
       "name": "A young soldier",
-      "line": "They hung flowers on our train. I told my mother it would all be over quickly.",
+      "asker": "The soldier",
       "questions": [
        {
         "cause": "A Serbian nationalist killed an archduke",
-        "why": "Austria vowed to punish Serbia, Russia defended Serbia, and Germany and Britain joined their allies."
+        "why": "Austria vowed to punish Serbia, Russia defended Serbia, and Germany and Britain joined their allies.",
+        "lead": "I was a farm boy. Then an archduke was shot, far away, and they gave me a rifle. What did that one death lead to?",
+        "said": "Yes. All of Europe. They hung flowers on our train, and I told my mother it would be over quickly."
        },
        {
         "term": "Triple Entente",
@@ -4172,7 +4185,10 @@
          "Bloc of Britain, France and Italy",
          "Bloc of Russia, France and Austria-Hungary"
         ],
-        "why": "France wanted to escape isolation, and Britain worried about the growing German navy."
+        "why": "France wanted to escape isolation, and Britain worried about the growing German navy.",
+        "lead": "The officers drew two sides on a map. One was the Triple Entente. I should know this. What was it?",
+        "said": "Yes, those three. On the map it was only ink. Nobody drew the boys on either side.",
+        "ask": "What was the Triple Entente?"
        },
        {
         "term": "Balkan nationalism",
@@ -4181,7 +4197,10 @@
          "Ottoman drive to win back its lost Balkan lands",
          "Agreement by Balkan states to share land peacefully"
         ],
-        "why": "New Balkan nations grew up as Ottoman power declined, and Austria feared for its own southern Slavs."
+        "why": "New Balkan nations grew up as Ottoman power declined, and Austria feared for its own southern Slavs.",
+        "lead": "My teacher spoke of Balkan nationalism. I was looking out of the window. What was it?",
+        "said": "Yes, new countries. I could not find them on a map, and still I was sent to war over them.",
+        "ask": "What was Balkan nationalism?"
        },
        {
         "term": "Triple Alliance",
@@ -4190,7 +4209,10 @@
          "Bloc of Germany, Austria-Hungary and Russia",
          "Bloc of Germany, Italy and the Ottoman Empire"
         ],
-        "why": "Germany dropped its tie with Russia after 1890, so by 1907 it stood with Austria-Hungary and Italy."
+        "why": "Germany dropped its tie with Russia after 1890, so by 1907 it stood with Austria-Hungary and Italy.",
+        "lead": "On the train someone counted the Triple Alliance on three fingers. I have lost the names. What was it?",
+        "said": "Yes, those three. Three against three. It sounded fair when they said it.",
+        "ask": "What was the Triple Alliance?"
        }
       ]
      }
