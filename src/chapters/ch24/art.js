@@ -8,6 +8,7 @@
 // right. A night grade (fade below) cools every picture. Ground and walls are
 // painted in world.js.
 import { paintPeople } from '../../core/people.js';
+import { BUILDINGS } from './buildings.js';
 
 // ---------------------------------------------------------------- painter
 
@@ -35,7 +36,7 @@ function outline(c, w, h) {
   for (let i = 0; i < pts.length; i += 2) c.fillRect(pts[i], pts[i + 1], 1, 1);
 }
 
-function tex(scene, key, w, h, paint, noLine) {
+function tex(scene, key, w, h, paint, noLine, keep) {
   if (scene.textures.exists(key)) return;
   const t = scene.textures.createCanvas(key, w, h), c = t.getContext();
   const R = (col, x, y, ww = 1, hh = 1) => { if (ww <= 0 || hh <= 0) return; c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), Math.round(ww), Math.round(hh)); };
@@ -120,7 +121,7 @@ function tex(scene, key, w, h, paint, noLine) {
   };
   paint(p);
   if (!noLine) outline(c, w, h);
-  if (!/_goal|_b_/.test(key)) fade(c, w, h);
+  if (!/_goal|_b_/.test(key)) fade(c, w, h, keep);
   t.refresh();
 }
 
@@ -587,6 +588,7 @@ Object.assign(CAST, {
 });
 
 export function paintArt(scene) {
+  for (const k in BUILDINGS) tex(scene, k, ...BUILDINGS[k], false, 0.8);   // the detailed buildings go first, so the older ones below are skipped
   paintBuildings(scene);
   paintSmall(scene);
   paintBacks(scene);

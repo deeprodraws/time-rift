@@ -20,7 +20,7 @@ const T = TILE;
 // dark: night colour and how dark the place is away from lights.
 // sun: warm light from the upper left [r, g, b, strength]. vig: dark edges.
 export const LIGHT = {
-  london: { sh: [0.42, 0.2, 0.44], dark: [6, 8, 24], a: 0.66, vig: 0.42, warm: 1 },
+  london: { sh: [0.42, 0.2, 0.44], dark: [12, 16, 44], a: 0.5, vig: 0.34, warm: 1 },
   stalingrad: { sh: [0.55, 0.22, 0.4], dark: [18, 26, 54], a: 0.3, vig: 0.4, warm: 1 },
   pacific: { sh: [0.75, 0.3, 0.5], dark: [4, 26, 40], a: 0.04, vig: 0.34, sun: [255, 236, 190, 0.2] },
   yalta: { sh: [0.95, 0.28, 0.48], dark: [30, 24, 58], a: 0.12, vig: 0.38, sun: [255, 196, 140, 0.22] },
