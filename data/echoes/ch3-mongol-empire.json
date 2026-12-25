@@ -1,0 +1,146 @@
+{
+ "khwarazm": [
+  {
+   "id": "potter",
+   "at": [
+    6,
+    29
+   ],
+   "look": {
+    "skin": "tan",
+    "tunic": "#7a6a8a",
+    "legs": "#5a4a3a",
+    "hat": "cap",
+    "hatCol": "#c8a45a",
+    "hair": "#1e1a24",
+    "beard": "#1e1a24",
+    "sash": "#a83a2e",
+    "item": "hammer"
+   },
+   "name": "A captured craftsman",
+   "asker": "The craftsman",
+   "questions": [
+    {
+     "cause": "Muhammad Shah ignored demands over the slain caravan",
+     "page": "84",
+     "why": "Chinggis Khan had sent the caravan himself. He wanted trade with Khwarazm, and he asked for payment first.",
+     "lead": "Our shah let a caravan be robbed and its people killed. He would not even say sorry. What did that lead to?",
+     "said": "Yes, they came. One proud man said no, and all of us paid for it."
+    },
+    {
+     "cause": "Captured Chinese artisans worked for the Mongol armies",
+     "page": "90",
+     "why": "Besides rams and catapults they built bamboo rockets, which spread fire and fear in besieged towns.",
+     "lead": "There were craftsmen from China in the camp, captives like me. What did the Mongol armies get from them?",
+     "said": "Yes, those machines. They threw rocks at my own city. I knew the man who built them. He was kind."
+    },
+    {
+     "cause": "Muslim scholars refused to encourage resistance",
+     "page": "85",
+     "why": "They were allowed to care for the survivors, in body and in spirit.",
+     "lead": "The scholars at the mosque told us not to fight back. We were sure they would die too. What happened to them?",
+     "said": "Yes, they lived. One of them came and sat with me in the evenings. We did not say much."
+    }
+   ]
+  }
+ ],
+ "rus": [
+  {
+   "id": "stableboy",
+   "at": [
+    45,
+    12
+   ],
+   "look": {
+    "skin": "pale",
+    "tunic": "#6a5a4a",
+    "legs": "#4a4a54",
+    "hat": "fur",
+    "hair": "#8a6a42",
+    "sash": "#8a3a2e",
+    "boots": "#5a3a2a"
+   },
+   "name": "A stable hand",
+   "asker": "The stable hand",
+   "questions": [
+    {
+     "cause": "Frozen earth and rivers gave the horses good footing",
+     "page": "93",
+     "why": "Frozen rivers were open roads to their enemies, so the Mongols liked best to fight in winter.",
+     "lead": "I looked after horses, so I watched theirs. They never slipped. What did the frozen ground let the Mongols do?",
+     "said": "Yes, in winter. We thought the cold was on our side. It was not."
+    },
+    {
+     "cause": "Kiev threw the Mongol envoys from its walls",
+     "page": "94",
+     "why": "The Mongols were enraged. The rest of the city was looted and destroyed, and its people were killed.",
+     "lead": "The ruler of Kiev had the Mongol envoys thrown from the walls. I still cannot believe it. What did that lead to?",
+     "said": "Yes, only the great church still stood. I had an aunt in Kiev. I never found out."
+    },
+    {
+     "cause": "Khagan Ogedei died at Karakorum",
+     "page": "94",
+     "why": "Batu had to get ready for the struggle over who would rule next.",
+     "lead": "We were sure that all of Europe would fall next. Then a man died, very far away. What did his death lead to?",
+     "said": "Yes, they turned around. One man died, and all those towns lived. They never knew his name."
+    }
+   ]
+  }
+ ],
+ "silk": [
+  {
+   "id": "driver",
+   "at": [
+    13,
+    4
+   ],
+   "look": {
+    "skin": "tan",
+    "tunic": "#a8845a",
+    "legs": "#6a5a4a",
+    "hat": "turban",
+    "hatCol": "#8a5a3a",
+    "beard": "#1e1a24",
+    "sash": "#3a5a6a",
+    "boots": "#5a3a2a"
+   },
+   "name": "A caravan driver",
+   "asker": "The driver",
+   "questions": [
+    {
+     "cause": "Fleas rode on rats in Mongol saddle bags",
+     "page": "92",
+     "why": "It crossed Central Asia with the cavalry, and ships took it on from the Black Sea.",
+     "lead": "I scratched for a week and blamed my camels. The rats were in the saddle bags. What did their fleas lead to?",
+     "said": "Yes, the sickness. I told the camels I was sorry. It was never them."
+    },
+    {
+     "term": "Mamluks",
+     "wrong": [
+      "Persian dynasty that welcomed the Mongols into Baghdad",
+      "Turkish tribe of Asia Minor that fought for Hulegu",
+      "Warrior guards who protected the Great Khan at Karakorum"
+     ],
+     "page": "85",
+     "why": "They beat the Mongols in 1260 at Ain Jalut, and that ended the Mongol drive to the west.",
+     "lead": "People whispered that somebody had beaten the Mongols at last. The Mamluks. Who were they?",
+     "said": "Yes, the ones from Egypt. The whole inn went quiet. Then everyone talked at once.",
+     "ask": "Who were the Mamluks?"
+    },
+    {
+     "term": "khanates",
+     "wrong": [
+      "Fortified rest stations for merchants on the Silk Road",
+      "Mongol fighting units, each made up of 10,000 warriors",
+      "Councils where the Mongol chieftains chose their ruler"
+     ],
+     "page": "92",
+     "why": "The empire was divided when Chinggis Khan died. One of the four was the Golden Horde.",
+     "lead": "There were guards at every border, and I had to learn a new ruler's name each time. What were the khanates?",
+     "said": "Yes, four of them. Four rulers, and every one of them wanted to look inside my bags.",
+     "ask": "What were the khanates?"
+    }
+   ]
+  }
+ ]
+}

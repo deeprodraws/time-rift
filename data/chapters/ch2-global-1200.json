@@ -1374,7 +1374,7 @@
     "Welcome aboard! Steer with the arrow keys or WASD. You can also click where you want to go.",
     "Watch the wind arrow. Sailing across the wind is fastest. Straight into the wind, we barely move, so zigzag.",
     "The monsoon turns with the seasons. In winter it blows out to sea, in summer back toward the land. The bar shows when it will turn.",
-    "Rift wisps float on the water. Touch one and answer its question. Sail into a harbor and press SPACE to go ashore."
+    "Sail into a harbor and press SPACE to go ashore."
    ],
    "cargo": [
     {
@@ -1452,65 +1452,7 @@
       "Far across this ocean lie the Americas, which had no lasting contact with the rest of the world around 1200."
      ]
     }
-   },
-   "wisps": [
-    [
-     1884,
-     276
-    ],
-    [
-     132,
-     324
-    ],
-    [
-     1740,
-     1068
-    ],
-    [
-     252,
-     1068
-    ],
-    [
-     852,
-     84
-    ],
-    [
-     1500,
-     612
-    ],
-    [
-     1308,
-     1068
-    ],
-    [
-     1140,
-     396
-    ],
-    [
-     132,
-     732
-    ],
-    [
-     492,
-     300
-    ],
-    [
-     1812,
-     564
-    ],
-    [
-     1260,
-     780
-    ],
-    [
-     852,
-     1068
-    ],
-    [
-     1524,
-     900
-    ]
-   ]
+   }
   },
   "areas": {
    "zenj": {

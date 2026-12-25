@@ -141,12 +141,11 @@ def cave():
     m.put(2, 15, 'KK'); m.put(27, 15, 'K'); m.put(12, 4, 'K'); m.put(14, 14, 'K')
     m.put(3, 17, '@')
     m.put(0, 17, '<')
-    # wall lamps to light (q), the painter, a wisp or three, two shards, the rift gate
+    # wall lamps to light (q), the painter, two shards, the rift gate
     for x, y in ((5, 15), (8, 12), (12, 9), (18, 6), (14, 3), (22, 3), (26, 9), (29, 14)):
         m.put(x, y, 'q')
     m.put(19, 4, '1')       # the painter
     m.put(4, 16, '2')       # a young apprentice by the entrance
-    m.put(15, 10, 'w'); m.put(25, 12, 'w'); m.put(23, 15, 'w')
     m.put(16, 14, '*'); m.put(11, 4, '*')
     m.put(30, 15, 'G')
     m.put(26, 4, '>')
@@ -231,7 +230,6 @@ def city():
     m.put(27, 7, '5')       # priest
     m.put(32, 14, '6')      # bronze smith
     m.put(16, 7, '7')       # a scribe student, sulking
-    m.put(12, 5, 'w'); m.put(24, 15, 'w'); m.put(31, 7, 'w')
     m.put(2, 4, '*'); m.put(22, 17, '*'); m.put(33, 3, '*')
     m.put(0, 12, '<'); m.put(0, 13, '<')
     m.put(33, 18, '}')

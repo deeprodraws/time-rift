@@ -7,7 +7,7 @@
 //    against the wind, so you can still go anywhere: just not in a straight line.
 //  - Sail into a harbour and press SPACE to go ashore. Caravan stops carry you
 //    over land. Signs tell you about places you cannot sail to.
-//  - Rift wisps float on the water. Touch one for a question; beat it for combo.
+//  - Rift wisps on the water, only if the chapter lists any (none now, the echoes on land took over).
 //
 // The picture and the land grid come from tools/ch2/paint_ch2.py. Ports,
 // cargo and signs are set in the chapter JSON under world.sea.

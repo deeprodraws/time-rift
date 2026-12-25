@@ -1,0 +1,134 @@
+{
+ "zenj": [
+  {
+   "id": "sailor",
+   "at": [
+    9,
+    4
+   ],
+   "look": {
+    "skin": "brown",
+    "tunic": "#e8dcc0",
+    "legs": "#c8b48a",
+    "hat": "turban",
+    "hatCol": "#f1ece0",
+    "beard": "#1e1a24",
+    "sash": "#3a6a7a",
+    "boots": "#7a4a2e"
+   },
+   "name": "A dhow sailor",
+   "asker": "The sailor",
+   "questions": [
+    {
+     "cause": "The monsoon winds change direction with the seasons",
+     "page": "41",
+     "why": "Arab traders used the seasonal winds to reach Africa and Asia, and the same winds brought them back.",
+     "lead": "The wind told us when to leave and when to turn around. We only obeyed. What did the monsoon mean for our dhows?",
+     "said": "Yes, home in summer. My daughter was a little taller every time."
+    },
+    {
+     "cause": "Lateen sails let dhows tack against the wind",
+     "page": "42",
+     "why": "Triangular sails could tack into the wind, which ships with square sails could not do.",
+     "lead": "Other ships waited for a better wind. We laughed and sailed away. What came of our clever sails?",
+     "said": "Yes, everyone wanted one. I have to say it leaked, but only on my side."
+    },
+    {
+     "cause": "Dhows carried Sufi teachers across the Indian Ocean",
+     "page": "42",
+     "why": "Early Muslim empires grew by armies on land, but here the faith was spread mostly by peaceful teachers.",
+     "lead": "Holy men sailed with us, in between the cargo. They asked for nothing. What came of their journeys?",
+     "said": "Yes, so far! One of them was seasick the whole way. He blessed us anyway."
+    }
+   ]
+  }
+ ],
+ "hangzhou": [
+  {
+   "id": "student",
+   "at": [
+    12,
+    4
+   ],
+   "look": {
+    "skin": "fair",
+    "robe": "#5a6a7a",
+    "hat": "topknot",
+    "hair": "#1e1a24",
+    "collar": "#e4e8ee",
+    "sash": "#3a4458",
+    "item": "book"
+   },
+   "name": "A failed student",
+   "asker": "The student",
+   "questions": [
+    {
+     "cause": "Chinese writing used thousands of characters",
+     "page": "44, 45",
+     "why": "So most officials came from well-educated families, and only a few peasants or merchants ever won a post.",
+     "lead": "I learned characters until I saw them in my sleep. There were thousands. What did that mean for the exams?",
+     "said": "Yes, so much schooling. My father paid for all of it. I failed three times."
+    },
+    {
+     "cause": "Foreigners wanted Chinese silk, tea and porcelain",
+     "page": "46",
+     "why": "Foreign demand made China one of the key points in the trade networks of Eurasia.",
+     "lead": "After the exams I carried goods to the ships instead. Foreigners took all we had. What did that do for China?",
+     "said": "Yes, we sold and sold. I carried porcelain for years. I only dropped one piece."
+    },
+    {
+     "cause": "Song rulers put the army under Confucian officials",
+     "page": "47",
+     "why": "The army could no longer hold off the nomadic peoples who threatened China from the north.",
+     "lead": "The army had to answer to scholars, men who had passed the exams I failed. What came of that?",
+     "said": "Yes, the north was lost. My uncle came south with one bag. He never unpacked it."
+    }
+   ]
+  }
+ ],
+ "constantinople": [
+  {
+   "id": "baker",
+   "at": [
+    9,
+    7
+   ],
+   "look": {
+    "skin": "tan",
+    "tunic": "#f1ece0",
+    "legs": "#8a7a6a",
+    "hat": "cap",
+    "hatCol": "#f1ece0",
+    "hair": "#3a2418",
+    "beard": "#3a2418",
+    "sash": "#8a5a36",
+    "item": "tray"
+   },
+   "name": "A baker",
+   "asker": "The baker",
+   "questions": [
+    {
+     "cause": "Rome and Constantinople disagreed even on bread",
+     "page": "58",
+     "why": "The two sides could not settle this and other differences, and in 1054 the church broke in two.",
+     "lead": "I baked the bread for the church. Would you believe that priests argued about bread? What came of the quarrel?",
+     "said": "Yes, two churches. I only baked it. Please do not blame me."
+    },
+    {
+     "cause": "Triple walls and Greek fire defended Constantinople",
+     "page": "56",
+     "why": "The triple walls were massive, and the fleet carried flame throwers that it aimed at enemies.",
+     "lead": "My family lived behind these walls longer than anyone could remember. What did the walls and the fire do for us?",
+     "said": "Yes, for centuries. I slept well behind those stones. I thought they would always be enough."
+    },
+    {
+     "cause": "Crusaders could not get the bribes they wanted",
+     "page": "58, 59",
+     "why": "Venice had paid for the crusade, hoping for a share of the money and a weaker trading rival.",
+     "lead": "Crusaders came to the city and wanted money. They were Christians, like us. What happened when they did not get it?",
+     "said": "Yes, they burned my street. I had given one of them a loaf that morning."
+    }
+   ]
+  }
+ ]
+}

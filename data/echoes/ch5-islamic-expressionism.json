@@ -1,0 +1,138 @@
+{
+ "mocha": [
+  {
+   "id": "sweeper",
+   "at": [
+    2,
+    17
+   ],
+   "look": {
+    "skin": "brown",
+    "tunic": "#c8b48a",
+    "legs": "#8a7a5a",
+    "hat": "turban",
+    "hatCol": "#e8dcc0",
+    "moustache": "#1e1a24",
+    "sash": "#6a4a3a"
+   },
+   "name": "A harbor sweeper",
+   "asker": "The sweeper",
+   "questions": [
+    {
+     "cause": "Sufis in Yemen want to stay awake to pray",
+     "page": "124",
+     "why": "By the early fifteenth century it kept them up the whole night. Some leaders tried to ban it and failed.",
+     "lead": "The Sufis here wanted to pray until morning. I could hardly stay up past supper. What did they do about it?",
+     "said": "Yes, coffee! I tried it too. I swept the whole harbor before dawn, twice."
+    },
+    {
+     "cause": "An exiled healer brings coffee to Mocha",
+     "page": "124",
+     "why": "The berries were too bitter to eat, but boiled in water they made a splendid drink.",
+     "lead": "They say a healer came home from exile with some bitter berries. What came of that?",
+     "said": "Yes, the miracle drink. He became a hero here. I only ever brought home sand."
+    },
+    {
+     "term": "Sufis",
+     "wrong": [
+      "Religious scholars who feared Greek ideas about nature",
+      "Slave soldiers from Egypt who beat the Mongols back",
+      "Persian rulers who made the caliphs into figureheads"
+     ],
+     "page": "134, 137",
+     "why": "Their mosques, their schools and their fame as healers helped them bring many people into the faith.",
+     "lead": "They were kind to me, and people said that some of them could heal the sick. The Sufis. Who were they?",
+     "said": "Yes, the wool! In this heat! I never understood how they stood it.",
+     "ask": "Who were the Sufis?"
+    }
+   ]
+  }
+ ],
+ "fields": [
+  {
+   "id": "canalman",
+   "at": [
+    36,
+    4
+   ],
+   "look": {
+    "skin": "tan",
+    "tunic": "#a89a7a",
+    "legs": "#8a7a5a",
+    "hat": "turban",
+    "hatCol": "#c8b48a",
+    "beard": "#1e1a24",
+    "sash": "#5a6a5a",
+    "boots": "#8a5a36"
+   },
+   "name": "An irrigation worker",
+   "asker": "The worker",
+   "questions": [
+    {
+     "cause": "Irrigation works on the Tigris fall apart",
+     "page": "127",
+     "why": "Those works had fed the land for centuries. Whole villages were abandoned when they collapsed.",
+     "lead": "My father kept the irrigation works running, and so did I. Then the repairs stopped. What came of it?",
+     "said": "Yes, they left. I stayed for a while and guarded the mud. Nobody wanted the mud."
+    },
+    {
+     "cause": "Peasants are taxed and driven off the land",
+     "page": "127",
+     "why": "Others became vagabonds who walked the highways and camped in the towns.",
+     "lead": "My neighbor lost his farm, and I met him on the road. He would not look at me. What became of people like him?",
+     "said": "Yes, that. He robbed me once. Then he saw who I was and gave it all back."
+    },
+    {
+     "cause": "Caliphs spend on new capitals and luxuries",
+     "page": "127",
+     "why": "Caliphs wanted to escape the troubles of Baghdad, but there was less and less money coming in.",
+     "lead": "The caliph built a new capital, and then the next one built another. What did that mean for us in the fields?",
+     "said": "Yes, the taxes. I must have paid for a whole palace door. Nobody ever showed it to me."
+    }
+   ]
+  }
+ ],
+ "delhi": [
+  {
+   "id": "carrier",
+   "at": [
+    26,
+    5
+   ],
+   "look": {
+    "skin": "brown",
+    "tunic": "#c8a878",
+    "legs": "#e8dcc0",
+    "hat": "scarf",
+    "hatCol": "#8a4a3a",
+    "hair": "#1e1a24",
+    "sash": "#5a4a6a"
+   },
+   "name": "A water carrier",
+   "asker": "The water carrier",
+   "questions": [
+    {
+     "cause": "Bhakti cults welcome women and all castes",
+     "page": "141",
+     "why": "Women and people of low caste found an open door there, so fewer looked for one in Islam.",
+     "lead": "I was low caste, and doors closed when I came. The bhakti singers waved me in. What did their welcome lead to?",
+     "said": "Yes, many of us stayed. I sang very badly. They asked me to come again."
+    },
+    {
+     "cause": "Sufis and merchants travel through India",
+     "page": "138",
+     "why": "People at the bottom of the caste system liked the more equal life the new faith promised.",
+     "lead": "A traveling Sufi drank from my jar and thanked me. Nobody had ever thanked me. What came of such journeys?",
+     "said": "Yes, my cousin did. He stood up straighter afterward. I noticed that first."
+    },
+    {
+     "cause": "Mongol conquests sweep Central Asia",
+     "page": "139",
+     "why": "India was safer than the lands that the Mongols, and later Timur, had conquered.",
+     "lead": "Travelers talked of the Mongols, and how one land fell after another. What did all that lead to?",
+     "said": "Yes, here, to us! There was such a line for my water. I learned to say hello in two new ways."
+    }
+   ]
+  }
+ ]
+}

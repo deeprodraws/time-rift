@@ -1,0 +1,133 @@
+{
+ "cave": [
+  {
+   "id": "gatherer",
+   "at": [
+    14,
+    9
+   ],
+   "look": {
+    "skin": "tan",
+    "tunic": "#8a6440",
+    "legs": "#6a4a32",
+    "hat": "none",
+    "hair": "#3a2418",
+    "tresses": "#3a2418",
+    "sash": "#5a3a2a",
+    "boots": "#5a3a2a"
+   },
+   "name": "A young gatherer",
+   "asker": "The gatherer",
+   "questions": [
+    {
+     "cause": "A region reaches the number of people it can feed",
+     "page": "10, 11",
+     "why": "Hunting and gathering worked well, but it could not feed large numbers of people in one place.",
+     "lead": "There were more of us every year, and finding enough berries took longer. What happened then?",
+     "said": "Yes, my brother went. We waved until he was very small. I still save him a few berries."
+    },
+    {
+     "cause": "Hunters and gatherers see signs of trouble",
+     "page": "14",
+     "why": "Hunting and gathering groups rarely fought. War grew more common once people settled and had a surplus to steal.",
+     "lead": "One evening we saw strangers near our camp, and everybody went quiet. What did we do when trouble came?",
+     "said": "Yes, we left that same night. I forgot my best stone. Nobody would go back for it."
+    },
+    {
+     "cause": "Fire is used for cooking",
+     "page": "9",
+     "why": "Making and using fire was a discovery unique to humans, and cooking opened up a wider variety of foods.",
+     "lead": "My mother taught me to keep the fire alive and to put our food in it. What did cooking change?",
+     "said": "Yes, meat! I burned it the first time. We ate it anyway, and nobody said a word."
+    }
+   ]
+  }
+ ],
+ "village": [
+  {
+   "id": "mother",
+   "at": [
+    12,
+    13
+   ],
+   "look": {
+    "skin": "tan",
+    "robe": "#a8845a",
+    "hat": "none",
+    "hair": "#1e1a24",
+    "tresses": "#1e1a24",
+    "sash": "#6a4a32",
+    "collar": "#c8b48a"
+   },
+   "name": "A village mother",
+   "asker": "The mother",
+   "questions": [
+    {
+     "cause": "Farmers settle in crowded villages",
+     "page": "14",
+     "why": "Farming brought people together in settled villages, and that gave contagious diseases more opportunities.",
+     "lead": "We had never lived so close together, so many families in one village. What did all that crowding lead to?",
+     "said": "Yes, the sickness. I had wanted neighbors all my life. Then I was afraid of their doors."
+    },
+    {
+     "cause": "Families need children to help with the work",
+     "page": "16",
+     "why": "Birth rates rose above hunting and gathering levels, but up to half of the children died before they grew up.",
+     "lead": "There was always more work than hands. Every family needed helpers. What did that lead to?",
+     "said": "Yes, so many children. I had eight. I learned to call all their names in one breath."
+    },
+    {
+     "cause": "Birth rates rise and men oversee grain growing",
+     "page": "14",
+     "why": "Work at home was still vital, but it counted for less than the grain growing that men oversaw.",
+     "lead": "The men watched over the grain, and I always had a baby in my arms. What did that change for women?",
+     "said": "Yes, the house. My grandmother walked all day to find food. I knew every crack in my own walls."
+    }
+   ]
+  }
+ ],
+ "city": [
+  {
+   "id": "digger",
+   "at": [
+    12,
+    6
+   ],
+   "look": {
+    "skin": "brown",
+    "tunic": "#c8a878",
+    "legs": "#c8a878",
+    "hat": "none",
+    "hair": "#1e1a24",
+    "beard": "#1e1a24",
+    "sash": "#7a5a3a",
+    "boots": "#8a5a36"
+   },
+   "name": "An irrigation worker",
+   "asker": "The worker",
+   "questions": [
+    {
+     "cause": "Irrigation in the Tigris-Euphrates grows complex",
+     "page": "16",
+     "why": "More sophisticated irrigation could not be run by one village alone, and people had to know who owned what.",
+     "lead": "I dug for the river water all my life. Every year the works grew bigger and harder to run. What did that lead to?",
+     "said": "Yes, we had to agree. We argued about whose field was whose until dark. Then we dug."
+    },
+    {
+     "cause": "Powerful people gather large landholdings",
+     "page": "14",
+     "why": "Once a wealthy group appears it is very hard to remove, and many others ended up owing it labor.",
+     "lead": "One family kept adding fields to its fields. In the end I worked on some of them. What did that lead to?",
+     "said": "Yes, and it lasted. Their children were rich, and mine worked for their children."
+    },
+    {
+     "cause": "Hard work leaves little rest",
+     "page": "16",
+     "why": "It gave people a release from hard work, time for religion and some space for local markets.",
+     "lead": "My back hurt from morning to night, all year. People cannot live like that. What did farming societies come up with?",
+     "said": "Yes, the week! A little rest at last. I slept right through the market."
+    }
+   ]
+  }
+ ]
+}

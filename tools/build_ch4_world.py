@@ -111,7 +111,7 @@ def dadu():
     m.put(24, 8, 'G')
     m.who('elder', 3, 6); m.who('huntress', 9, 6); m.who('kinswoman', 12, 7); m.who('prince', 36, 7)
     m.who('tutor', 38, 7); m.who('musician', 19, 8); m.who('khan', 21, 8)
-    m.put(44, 2, '*'); m.put(30, 9, 'w')
+    m.put(44, 2, '*')
 
     # Palace wall and its gatehouse.
     m.rect(1, 10, 46, 1, 'H'); m.put(22, 10, 'X_X')
@@ -128,7 +128,7 @@ def dadu():
     m.deco('c4_lantern', 22, 12); m.deco('c4_lantern', 24, 12)
     m.who('astronomer', 5, 16); m.who('doctor', 11, 16); m.who('architect', 17, 15); m.who('clerk', 13, 19)
     m.who('censor', 31, 15); m.who('scholar', 41, 15)
-    m.put(2, 12, '*'); m.put(19, 20, 'w')
+    m.put(2, 12, '*')
     m.put(0, 16, 'x'); m.put(0, 17, 'x')      # west gate: out to the fields
 
     # Inner wall and gatehouse.
@@ -147,7 +147,7 @@ def dadu():
     m.who('nestorian', 41, 31); m.who('daoist', 17, 29); m.who('monk', 22, 28); m.who('peddler', 13, 31)
     for i, (x, y) in enumerate(((2, 30), (20, 24), (44, 28)), 1): m.who(f'lost{i}', x, y)
     for i, x in enumerate((34, 36, 38), 1): m.who(f'stage{i}', x, 27)
-    m.put(45, 31, '*'); m.put(13, 27, 'w'); m.put(30, 25, 'w')
+    m.put(45, 31, '*')
     m.put(24, 31, '@')
     m.put(23, 33, 'q'); m.put(24, 33, 'q')     # south gate: the road to Vietnam
     m.put(47, 27, 'p'); m.put(47, 28, 'p')     # east gate: the fleet to Japan
@@ -318,7 +318,7 @@ def fields():
     m.deco('c4_school', 14, 16, half=2, up=1)
     m.who('chabi', 21, 11); m.who('general', 23, 12); m.who('farmer', 6, 11); m.who('keeper', 22, 15)
     m.who('teacher', 11, 17); m.who('rider', 17, 8)
-    m.put(2, 18, '*'); m.put(12, 7, 'w')
+    m.put(2, 18, '*')
     return m
 
 
@@ -393,7 +393,7 @@ def country():
     for i, (x, y) in enumerate(((15, 27), (19, 26), (26, 21), (37, 20)), 1): m.who(f'wild{i}', x, y)
     for x, y in ((16, 4), (27, 3), (38, 4), (2, 27), (24, 27), (38, 26)): m.put(x, y, 'T')
     m.put(20, 4, 'e')                          # the ripple in time, once Zhu has gone
-    m.put(40, 2, '*'); m.put(2, 11, '*'); m.put(14, 6, 'w'); m.put(30, 15, 'w')
+    m.put(40, 2, '*'); m.put(2, 11, '*')
     m.put(22, 28, 'u')                         # the tear back to Dadu
     return m
 
@@ -548,7 +548,7 @@ def fort():
     m.put(37, 14, 'XUX'); m.who('pilgrim1', 36, 16); m.who('pilgrim2', 40, 16)
     m.who('messenger', 5, 12); m.who('courtier', 26, 26); m.who('zen', 18, 2); m.who('champion', 14, 25)
     for x, y in ((3, 3), (10, 9), (33, 20), (40, 21), (8, 18), (26, 3)): m.put(x, y, 'S')
-    m.put(42, 28, '*'); m.put(2, 2, '*'); m.put(9, 21, 'w'); m.put(36, 10, 'w')
+    m.put(42, 28, '*'); m.put(2, 2, '*')
     return m
 
 
@@ -666,7 +666,7 @@ def river():
     m.who('general', 47, 10); m.who('king', 11, 11); m.who('official', 6, 11); m.who('visitor', 14, 7)
     m.who('market', 38, 7); m.who('poet', 33, 7); m.who('notable', 44, 7); m.who('monk', 20, 29)
     m.who('hilltrader', 4, 19); m.who('cham', 46, 27); m.who('soldier', 41, 24); m.who('examiner', 27, 16)
-    m.put(49, 29, '*'); m.put(3, 7, '*'); m.put(10, 19, 'w'); m.put(44, 15, 'w')
+    m.put(49, 29, '*'); m.put(3, 7, '*')
     return m
 
 

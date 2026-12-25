@@ -557,27 +557,6 @@ quests = [
 quests[2]['steps'][0]['done'] = 'saw_math'
 
 # ---------------------------------------------------------------- sea
-def sea_wisps():
-    g, cell = SEA['grid'], SEA['cell']
-    rows, cols = len(g), len(g[0])
-    def water(cx, cy, r=3):
-        for y in range(cy - r, cy + r + 1):
-            for x in range(cx - r, cx + r + 1):
-                if not (0 <= y < rows and 0 <= x < cols) or g[y][x] != '0':
-                    return False
-        return True
-    # spread wisps over open water: farthest-point picks from cells with room around them
-    cand = [(x, y) for y in range(4, rows - 4, 3) for x in range(4, cols - 4, 3) if water(x, y, 4)]
-    out = [tuple(SEA['start'])]
-    pts = []
-    while len(pts) < 14 and cand:
-        best = max(cand, key=lambda c: min((c[0] * cell - q[0]) ** 2 + (c[1] * cell - q[1]) ** 2 for q in out))
-        q = (best[0] * cell + cell // 2, best[1] * cell + cell // 2)
-        out.append(q)
-        pts.append([q[0], q[1]])
-    out = pts
-    return out
-
 sea = {
     'scene': 'Sail',
     'image': 'assets/ch2/sea.png',
@@ -589,7 +568,7 @@ sea = {
         "Welcome aboard! Steer with the arrow keys or WASD. You can also click where you want to go.",
         "Watch the wind arrow. Sailing across the wind is fastest. Straight into the wind, we barely move, so zigzag.",
         "The monsoon turns with the seasons. In winter it blows out to sea, in summer back toward the land. The bar shows when it will turn.",
-        "Rift wisps float on the water. Touch one and answer its question. Sail into a harbor and press SPACE to go ashore.",
+        "Sail into a harbor and press SPACE to go ashore.",
     ],
     'cargo': [
         {'name': 'Ivory', 'if': ['has_ivory']},
@@ -660,8 +639,6 @@ for aid, meta in AREAS.items():
 for t in areas['sind']['npcs']['5']['talk']:
     if t.get('do', {}).get('set') == ['has_numerals']:
         t['do']['set'] = ['has_numerals', 'saw_math']
-
-sea['wisps'] = sea_wisps()
 
 # ---------------------------------------------------------------- cutscenes
 intro = [

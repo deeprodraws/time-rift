@@ -187,7 +187,6 @@ def mocha():
     m.put(13, 16, '3'); m.put(18, 15, '4'); m.put(32, 12, '6'); m.put(16, 16, '7'); m.put(26, 22, '8')
     m.put(23, 13, '@')
     m.put(3, 23, '*')
-    m.put(8, 17, 'w'); m.put(28, 23, 'w')
     m.exit([(34, 12), (34, 13)], {'to': 'baghdad', 'at': '&', 'as': '=', 'step': [-1, 0], 'if': ['coffee_done'], 'name': 'Your dhow',
                                   'locked': 'The captain shakes his head. "The elder asked me to wait for you. Help the lodge first."',
                                   'travel': 'You sail north on a swift Arab dhow, and the rift pulls you five hundred years back in time...\n\nBaghdad, capital of the Abbasid caliphs. The 900s.'}, ch='%')
@@ -245,7 +244,6 @@ def baghdad():
     # people
     m.put(12, 22, '1'); m.put(10, 23, '2'); m.put(13, 24, '3'); m.put(4, 17, '4'); m.put(36, 18, '5'); m.put(28, 24, '6'); m.put(20, 25, '7')
     m.put(42, 25, '*')
-    m.put(6, 24, 'w'); m.put(40, 12, 'w')
     m.exit([(0, 16), (0, 17)], {'to': 'fields', 'at': '>'}, ch='<')
     m.exit([(45, 16), (45, 17)], {'to': 'scholars', 'at': '<', 'if': ['sultan_pass'], 'name': 'East gate',
                                    'locked': 'Slave soldiers bar the east gate. "Only on the sultan\'s word." Who is the sultan, anyway? Try the palace.'}, ch='>')
@@ -292,7 +290,6 @@ def fields():
     m.rect(32, 12, 8, 2, ',')
     m.put(24, 13, '1'); m.put(9, 15, '2'); m.put(35, 15, '3'); m.put(18, 22, '4')
     m.put(38, 22, '*')
-    m.put(5, 22, 'w'); m.put(29, 16, 'w')
     m.exit([(39, 12), (39, 13)], {'to': 'baghdad', 'at': '<'}, ch='>')
     return m
 
@@ -321,7 +318,6 @@ def scholars():
     m.put(6, 18, '1'); m.put(9, 18, '2'); m.put(17, 17, '3'); m.put(26, 14, '4'); m.put(28, 15, '5'); m.put(30, 14, '6')
     m.put(24, 21, '7'); m.put(35, 17, '8'); m.put(20, 14, '9')
     m.put(40, 3, '*')
-    m.put(12, 16, 'w'); m.put(37, 19, 'w')
     m.exit([(0, 11), (0, 12)], {'to': 'baghdad', 'at': '>'}, ch='<')
     m.exit([(41, 11), (41, 12)], {'to': 'delhi', 'at': '<', 'if': ['razi_done', 'exam_done'], 'name': 'The road east',
                                    'locked': 'A caravan master laughs. "India? Not before you have learned something here. Visit al-Razi and the hospital."',
@@ -382,7 +378,6 @@ def delhi():
     m.put(14, 24, '7'); m.put(26, 24, '8'); m.put(6, 16, '9'); m.put(29, 15, '0')
     m.each('e', (6, 5), (33, 7), (14, 10))
     m.put(42, 3, '*')
-    m.put(8, 18, 'w'); m.put(41, 18, 'w')
     m.exit([(0, 13), (0, 14)], {'to': 'scholars', 'at': '>', 'name': 'The road west',
                                 'travel': 'The rift pulls you back along the caravan road...\n\nBaghdad\'s scholars\' quarter.'}, ch='<')
     m.exit([(43, 13), (43, 14)], {'to': 'sea', 'at': '^', 'if': ['walls_held'], 'name': 'The road to the coast',
@@ -437,7 +432,6 @@ def sea():
     m.rect(46, 12, 2, 3, '='); m.put(47, 15, 'XVX')
     m.put(47, 9, '0'); m.put(50, 8, 'a')
     m.each('C', (44, 10), (50, 10), (46, 6))
-    m.put(11, 5, 'w'); m.put(5, 20, 'w')
     m.exit([(0, 15), (0, 16)], {'to': 'delhi', 'at': '>', 'name': 'Back to India',
                                 'travel': 'The rift carries you back across the ocean to Delhi.'}, ch='^')
     m.exit([(49, 6)], {'to': 'baghdad', 'at': '&', 'step': [0, -1], 'if': ['spice_done'], 'name': 'The rift',
