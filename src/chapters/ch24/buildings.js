@@ -7,6 +7,7 @@
 //   Accra 1957        the meeting hall in white concrete, the rally stage, market stalls
 // The names are the ones the chapter data asks for, so these stand in for the older, flatter pictures (see paintArt in art.js).
 // Every door keeps its old place. Shared tools live in core/facade.js.
+import { tree } from '../ch17/goods.js';
 import { brick, ashlar, plaster, rubble, wood, plain, round, tones, tiles } from '../../core/facade.js';
 import { hash, noise, step } from '../../core/land.js';
 import { make, line, sack, dark, awning, cloth, heap, merlons, niche, cusped, bulb, smooth } from '../ch15/buildings.js';
@@ -217,6 +218,7 @@ const stall = make(48, 58, (b, F) => {   // a market stall: cloth roof, baskets 
 });
 
 export const BUILDINGS = {
+  c24_banyan: tree(64, 74, '#5f8a48', 5),   // trees
   c24_terrace: terrace({ wall: '#94503e', tile: '#4a5268', doors: ['#34584a', '#6a3030', '#2c3e58'] }), c24_terrace2: terrace({ wall: '#a4745a', tile: '#544e62', doors: ['#5a3a50', '#3c5a4c', '#6a3a2c'], shop: 1 }),
   c24_ruin: ruin, c24_shelter: shelter, c24_radarhut: radar, c24_searchlight: light,
   c24_factory: factory, c24_ruinwall: ruinwall, c24_train: train, c24_tank: tank,

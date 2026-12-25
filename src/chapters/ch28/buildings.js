@@ -6,6 +6,9 @@
 //   Tehran         a tiled mosque, a teahouse, bazaar stalls, an oil truck
 //   South Africa   a school used for voting, a mine tower, waste rock, iron-roofed houses
 // They keep the names, widths and doors that the chapter data asks for. Shared tools live in core/facade.js.
+import { tree } from '../ch17/goods.js';
+import { GOODS as SAVANNA } from '../ch7/goods.js';
+import { GOODS as OLD } from '../ch10/goods.js';
 import { brick, ashlar, plaster, rubble, wood, plain, round, tones } from '../../core/facade.js';
 import { hash, noise, step } from '../../core/land.js';
 import { make, line, sack, dark, glow, point, glazed, vine, finial, bulb, smooth, arabesque, merlons, niche, planks2, awning, hang, cloth, heap, rug } from '../ch15/buildings.js';
@@ -240,6 +243,7 @@ const home = make(82, 56, (b, F) => {
 });
 
 export const BUILDINGS = {
+  c28_tree: tree(52, 70, '#5f8a48', 5), c28_banyan: OLD.m_banyan, c28_acacia: SAVANNA.s_acacia,   // trees
   c28_parliament: parliament, c28_bungalow: bungalow, c28_cinema: cinema, c28_booth: booth, c28_tubewell: tubewell,
   c28_hotel: hotel, c28_highrise: highrise, c28_billboard: billboard, c28_ration: ration, c28_shack1: shack(0), c28_shack2: shack(1), c28_shack3: shack(2),
   c28_partyhall: partyhall, c28_buying: buying, c28_jail: jail, c28_statue: statue,

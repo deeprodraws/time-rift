@@ -6,6 +6,9 @@
 //   Beijing 1966    the Gate of Heavenly Peace, the wall poster board
 //   Dien Bien Phu   houses on stilts, the rice store, the French bunkers
 // The names are the ones the map data asks for, so these stand in for the older, flatter pictures.
+import { tree } from '../ch17/goods.js';
+import { GOODS as PINES } from '../ch4/goods.js';
+import { GOODS as BUSH } from '../ch6/goods.js';
 import { brick, ashlar, plaster, wood, plain, round, tones, tiles, thatched } from '../../core/facade.js';
 import { hash, noise, step } from '../../core/land.js';
 import { build, make, line, sack, dark, glow, awning, hang, heap } from '../ch15/buildings.js';
@@ -252,6 +255,7 @@ const fort = [208, 74, p => { p.E('#1a140c', 104, 66, 98, 7, 0.3); build(p, b =>
 }); }];
 
 export const BUILDINGS = {
+  c29_tree: tree(46, 64, '#6a9450', 5), c29_hilltree: tree(48, 66, '#4f8a4c', 11), c29_pine: PINES.v_pineB, c29_shrub: BUSH.q_bush,   // trees
   c29_hq: hq, c29_machiya: machiya, c29_shrine: shrine, c29_torii: torii, c29_school: school, c29_printshop: press, c29_frame: frameHouse, c29_jeep: jeep,
   c29_pillbox: pillbox, c29_radiohut: radiohut, c29_watchtower: tower29, c29_supplyboat: supply, c29_nest: nest, c29_crates: crates,
   c29_apartments: flats('#b8b4a8', '#94705e', 3), c29_apartments2: flats('#a8b0b0', '#5e7e90', 7), c29_hull: hull, c29_scaffold: scaffold, c29_gantry: gantry, c29_crane: crane, c29_shed: shed, c29_cars: cars, c29_hullblock: hullblock, c29_plates: plates,

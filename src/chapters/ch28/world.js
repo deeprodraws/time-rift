@@ -17,6 +17,8 @@
 //      lens a little faster than the world, so the eye reads depth.
 import { tex, sh, hash } from './art.js';
 import { BUILDINGS } from './buildings.js';
+import { HOUSE } from './houses.js';
+import { tex as fine } from '../../core/paintkit.js';
 import { TILE } from '../../core/tiles.js';
 import { W, H } from '../../config.js';
 
@@ -327,6 +329,8 @@ function wallTexture(S, kind, ww, hh, top, seed) {
   const key = `c28_w_${kind}_${ww}x${hh}_${rise}_${seed}`;
   if (S.textures.exists(key)) return key;
   const w = ww * T, d = hh * T;
+  const house = !top && ww > 1 && hh > 1 && HOUSE(kind, w, d + rise + 8, seed);   // a solid block inside the place is an ordinary house
+  if (house) { fine(S, key, ...house); return key; }
   const n = (i, j = 0) => hash(i + seed * 13, j, 6);
   tex(S, key, w, d + rise, p => {
     const { R, A, E, L } = p;
@@ -519,7 +523,7 @@ function emissive(img, step = 1, strict = false) {
     const k = (y * img.width + i) * 4, r = d[k], g = d[k + 1], b = d[k + 2];
     if (d[k + 3] < 200) continue;
     const warm = r > 225 && g > 180 && b < 200, neon = (r > 230 && g < 140 && b > 140) || (r < 140 && g > 220 && b > 220) || (r > 240 && g < 120 && b < 120);
-    if (strict ? warm && r - b > 98 : warm || neon) out.push([i, y, r, g, b]);
+    if (strict === 'wall' ? (warm && r - b > 60) || neon : strict ? warm && r - b > 98 : warm || neon) out.push([i, y, r, g, b]);
   }
   return out;
 }
@@ -562,7 +566,7 @@ function paintLight(S, id, c, walls) {
     const img = S.textures.get(k).getSourceImage();
     scan(img, Math.round(x * T + 8 - img.width / 2 + ((o && o.dx) || 0)), y * T + 16 - img.height, k in BUILDINGS && k !== 'c28_billboard');
   }
-  for (const [kind, x, y, ww, hh, key] of walls) { const img = S.textures.get(key).getSourceImage(); scan(img, x * T, (y + hh) * T - img.height); void kind; void ww; }
+  for (const [kind, x, y, ww, hh, key] of walls) { const img = S.textures.get(key).getSourceImage(); scan(img, x * T, (y + hh) * T - img.height, ww > 1 && hh > 1 ? true : 'wall'); void kind; void ww; }
 
   tex(S, kd, w, h, ({ c: ctx }) => {
     if (!night) return;

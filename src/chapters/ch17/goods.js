@@ -36,6 +36,7 @@ const cab = f => (b, F) => {   // a two wheeled London cab
 };
 const armycart = f => (b, F) => { putHorse(b, F, 38, 0, { w: 57, k: 0.9, tack: 'collar', coat: 'grey', mane: 'slate', dapple: 1, dir: 1 }, f, 0); b.box(3, F - 20, 42, 8, 7, wood('#6a7a62', 5, false)); b.fill(3, F - 42, 40, 23, 6, (X, Y, i, j) => step(tones('#d8ccaa'), 0.95 - j / 40 - (i % 10 === 9 ? 0.3 : 0), X, Y), (i, j) => Math.hypot((i - 19.5) / 20, (j - 20) / 20) < 1 || j > 19); b.box(3, F - 22, 41, 2, 9, plain('#a8946c', 0.7)); line(b, 40, F - 15, 80, F - 24, 13, '#6a4a34', 2); wheel(b, 13, F - 9, 9, 11, '#7a8a70', 0); wheel(b, 35, F - 9, 9, 11, '#7a8a70', 0); };
 const coalcart = f => (b, F) => { putHorse(b, F, 34, 0, { w: 57, k: 0.9, tack: 'collar', coat: 'bay', dir: 1 }, f, 0); b.box(3, F - 26, 36, 14, 7, wood('#7a5a48', 5, false)); heap(b, 21, F - 25, 15, '#3f3a4a', 5); b.box(2, F - 27, 38, 2, 9, plain('#a88060', 0.7)); line(b, 36, F - 15, 76, F - 24, 13, '#6a4a34', 2); wheel(b, 20, F - 10, 10, 12, '#8a4a38', f); };
+export { tree };   // shared with chapters 24, 28 and 29
 export const GOODS = {
   i_lime: tree(52, 66, '#7aa04c', 3), i_limeB: tree(46, 58, '#92ac50', 8), i_linden: tree(54, 70, '#6a9450', 14), i_plane: tree(56, 74, '#849a54', 21), i_autumn: tree(50, 62, '#c89a44', 9),
   ...TWO('i_cab', 98, 66, cab), ...TWO('i_army', 100, 54, armycart), ...TWO('i_coalcart', 96, 52, coalcart),
