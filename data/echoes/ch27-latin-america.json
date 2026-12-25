@@ -1,0 +1,174 @@
+{
+ "coast": [
+  {
+   "id": "picker",
+   "at": [
+    14,
+    5
+   ],
+   "name": "A banana picker",
+   "asker": "The banana picker",
+   "look": {
+    "skin": "brown",
+    "tunic": "#e8dcc0",
+    "legs": "#5a7a9a",
+    "hat": "brim",
+    "hatCol": "#d8b860",
+    "hair": "#1e1a24",
+    "sash": "#5a8a4a",
+    "boots": "#5a3a2a"
+   },
+   "questions": [
+    {
+     "cause": "Arbenz moved to take unused estate land",
+     "why": "United Fruit was the biggest foreign company here, and it had friends in the U.S. government.",
+     "lead": "President Arbenz wanted the company's empty land for people like me. What did that lead to?",
+     "said": "Yes, they turned on him. I had already chosen my field. It had one good tree."
+    },
+    {
+     "cause": "Guatemala lived on coffee and banana exports",
+     "why": "With only two main crops, a bad price far away could ruin a whole year.",
+     "lead": "Bananas and coffee, that was all we sold. What did that lead to?",
+     "said": "Yes, up and down. Someone in another country ate fewer bananas, and I ate less too."
+    },
+    {
+     "cause": "A CIA-helped force invaded Guatemala",
+     "why": "The new rulers were friendly to the company and gave the old owners their land.",
+     "lead": "Planes came over, and Arbenz was gone. What happened to the land?",
+     "said": "Yes, taken back. I had it for one summer. I still dream about that tree."
+    },
+    {
+     "term": "Banana republics",
+     "wrong": [
+      "Farm villages where the pickers shared the land",
+      "Islands where only fruit was grown for sale",
+      "New democracies that gave land to the poor"
+     ],
+     "why": "Foreign companies and U.S. leaders often helped to keep such governments in power.",
+     "lead": "Foreigners had a name for countries like mine, and they laughed at it. Banana republics. What did it mean?",
+     "said": "Yes. It was never a joke to us. I picked the bananas.",
+     "ask": "What were banana republics?"
+    }
+   ]
+  }
+ ],
+ "cuba": [
+  {
+   "id": "driver",
+   "at": [
+    17,
+    4
+   ],
+   "name": "A Havana bus driver",
+   "asker": "The bus driver",
+   "look": {
+    "skin": "dark",
+    "tunic": "#a8c0d8",
+    "legs": "#4a5a7a",
+    "hat": "cap",
+    "hatCol": "#4a5a7a",
+    "hair": "#1e1a24",
+    "moustache": "#1e1a24",
+    "sash": "#3a2418"
+   },
+   "questions": [
+    {
+     "cause": "Batista returned to power as a corrupt dictator",
+     "why": "He had once been a reformer. After 1952 people lost hope that voting could change things.",
+     "lead": "I voted, and then Batista took power anyway. What did that lead to?",
+     "said": "Yes, a young lawyer with a lot to say. He took my bus once. He talked the whole way."
+    },
+    {
+     "cause": "Cuba broke with the United States",
+     "why": "America had bought most of Cuba's sugar, so Cuba needed a new friend to buy it.",
+     "lead": "My bus came from America. So did the spare parts. Then we broke with them. What did that lead to?",
+     "said": "Yes, the Soviets. They sent a new bus. It was built for snow."
+    },
+    {
+     "term": "Barbudos",
+     "wrong": [
+      "Rich planters who left Cuba for Florida",
+      "Soldiers who guarded Batista's palace",
+      "Cuban exiles who landed to fight Castro"
+     ],
+     "why": "They fought from the mountains, and in January 1959 they rode into Havana.",
+     "lead": "My son went up to the mountains and came back with a beard. A barbudo! Who were they?",
+     "said": "Yes, the bearded ones. His mother cried, and then she told him to shave.",
+     "ask": "Who were the barbudos?"
+    },
+    {
+     "term": "Che Guevara",
+     "wrong": [
+      "Chilean president who died when the army took power",
+      "Guatemalan leader who gave land to peasants",
+      "Cuban lawyer who led the revolution and then the state"
+     ],
+     "why": "He was a doctor, and he hoped to spread revolution across Latin America.",
+     "lead": "There was another one with Fidel, a doctor with a strange accent. Che, they called him. Who was he?",
+     "said": "Yes, the Argentine. My son kept his picture. Now I see it on shirts.",
+     "ask": "Who was Che Guevara?"
+    }
+   ]
+  }
+ ],
+ "santiago": [
+  {
+   "id": "bookseller",
+   "at": [
+    28,
+    5
+   ],
+   "name": "A Santiago bookseller",
+   "asker": "The bookseller",
+   "look": {
+    "skin": "fair",
+    "tunic": "#6a4a3a",
+    "legs": "#4a4458",
+    "hat": "none",
+    "hair": "#6a6a70",
+    "beard": "#6a6a70",
+    "collar": "#f1ece0",
+    "sash": "#3a2a22",
+    "item": "book"
+   },
+   "questions": [
+    {
+     "cause": "Allende pushed land and factory reforms",
+     "why": "Many owners and shopkeepers feared losing what they had, and the United States was against him too.",
+     "lead": "My customers argued about Allende's reforms in every corner of the shop. What did they lead to?",
+     "said": "Yes, half of them were afraid. They still bought books, but they stopped talking to each other."
+    },
+    {
+     "cause": "The military seized power in Chile",
+     "why": "General Pinochet banned parties, and thousands were jailed, tortured or killed.",
+     "lead": "One September morning there were planes above the palace. The army took over. What did that lead to?",
+     "said": "Yes, all those years. I hid eleven books under my floor. I kept every one."
+    },
+    {
+     "term": "Popular Unity",
+     "wrong": [
+      "Army group that seized power and closed the congress",
+      "Church group that helped poor families",
+      "Strike by truck owners that stopped all trade"
+     ],
+     "why": "It joined several left wing parties, and it won the election of 1970 by a small margin.",
+     "lead": "There was singing in this street when Popular Unity won. What was it?",
+     "said": "Yes, the songs! I am a terrible singer. I sang.",
+     "ask": "What was Popular Unity?"
+    },
+    {
+     "term": "Dirty war",
+     "wrong": [
+      "War between Argentina and Britain over some islands",
+      "Guerrilla war fought in the hills by peasants",
+      "Border fight between Chile and Argentina"
+     ],
+     "why": "In Argentina the army took thousands of people, and many families never learned what happened.",
+     "lead": "A friend in Argentina stopped writing to me. People there called it the dirty war. What was it?",
+     "said": "Yes. I wrote to him every year on his birthday. I hope someone read them.",
+     "ask": "What was the dirty war?"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+{
+ "berlin": [
+  {
+   "id": "fiddler",
+   "at": [
+    36,
+    4
+   ],
+   "name": "A street fiddler",
+   "asker": "The fiddler",
+   "look": {
+    "skin": "fair",
+    "tunic": "#5a4a6a",
+    "legs": "#3a4a6a",
+    "hat": "brim",
+    "hatCol": "#4a3a4a",
+    "hair": "#8a6a42",
+    "collar": "#a83a2e",
+    "sash": "#3a2a22"
+   },
+   "questions": [
+    {
+     "cause": "Soviets said they would not interfere in the bloc",
+     "why": "For forty years people had feared Soviet tanks. Without them, the old leaders could not hold on.",
+     "lead": "I heard it on the radio. Moscow would not send the tanks this time. What did that lead to?",
+     "said": "Yes, one after another! I played all night on top of the Wall. My fingers were blue."
+    },
+    {
+     "term": "Solidarity",
+     "wrong": [
+      "East German marches that began in the churches",
+      "Soviet plan to keep the Eastern bloc together",
+      "Czech writers who led their nation to freedom"
+     ],
+     "why": "It was crushed in the early 1980s, but it lived on and won Poland's free vote in 1989.",
+     "lead": "A Polish friend wore a little red badge under his coat. Solidarity. What was it?",
+     "said": "Yes, workers and priests, together. He gave me the badge that night.",
+     "ask": "What was Solidarity?"
+    },
+    {
+     "term": "Mikhail Gorbachev",
+     "wrong": [
+      "Polish labor leader who won the first free vote",
+      "East German leader who had the Wall built",
+      "Russian leader who announced the end of the USSR"
+     ],
+     "why": "He came to power in 1985 and hoped that reform would save the Soviet system.",
+     "lead": "The crowd here shouted for Gorbachev, a Soviet leader! I never thought I would hear that. Who was he?",
+     "said": "Yes, Gorby! He wanted to fix his house. He opened the door, and we all ran out.",
+     "ask": "Who was Mikhail Gorbachev?"
+    }
+   ]
+  }
+ ],
+ "moscow": [
+  {
+   "id": "sweeper",
+   "at": [
+    2,
+    20
+   ],
+   "name": "A park sweeper",
+   "asker": "The sweeper",
+   "look": {
+    "skin": "pale",
+    "robe": "#6a5a7a",
+    "hat": "scarf",
+    "hatCol": "#c87a4a",
+    "hair": "#a8a0a0",
+    "collar": "#e8dcc0",
+    "old": true
+   },
+   "questions": [
+    {
+     "cause": "Gorbachev allowed openness and criticism",
+     "why": "Once people could speak, they also spoke about freedom for their own nations.",
+     "lead": "I swept up newspapers for forty years, and suddenly they were worth reading. What did openness lead to?",
+     "said": "Yes, everyone had something to say! I read every page before I swept it."
+    },
+    {
+     "cause": "Military and police tried to seize power in Moscow",
+     "why": "The crowds stood up to the tanks, and afterward people looked to Yeltsin more than to Gorbachev.",
+     "lead": "In August 1991 there were tanks beside my flower beds. What came of it?",
+     "said": "Yes, we all went out. I told a tank driver to get off my grass. He did."
+    },
+    {
+     "term": "Perestroika",
+     "wrong": [
+      "Gorbachev's openness and freedom to criticize",
+      "Stalin's five-year plans for heavy industry",
+      "Yeltsin's war against the rebels in Chechnya"
+     ],
+     "why": "It moved too slowly to fill the shops, and shortages grew worse.",
+     "lead": "There were two new words that everyone said. One was openness. The other was perestroika. What was it?",
+     "said": "Yes, the economy. The shop on my corner got a new sign. It did not get any sausages.",
+     "ask": "What was perestroika?"
+    },
+    {
+     "term": "Commonwealth",
+     "wrong": [
+      "Military alliance of the Soviets and Eastern Europe",
+      "Trade bloc that Eastern European nations joined",
+      "New parliament that Gorbachev gave real power"
+     ],
+     "why": "Most of the republics were independent now, and they soon disagreed about money and the army.",
+     "lead": "I went to bed in the Soviet Union and woke up in something else. A commonwealth. What was it?",
+     "said": "Yes, a loose sort of thing. I still had to sweep the leaves. They were the same leaves.",
+     "ask": "What was the Commonwealth?"
+    }
+   ]
+  }
+ ],
+ "guatemala": [
+  {
+   "id": "candles",
+   "at": [
+    32,
+    4
+   ],
+   "name": "A candle seller",
+   "asker": "The candle seller",
+   "look": {
+    "skin": "brown",
+    "robe": "#8a3a5a",
+    "hat": "scarf",
+    "hatCol": "#3a6a9a",
+    "hair": "#1e1a24",
+    "collar": "#d8a03a",
+    "trim": "#3a8a6a",
+    "sash": "#3a6a9a",
+    "item": "tray"
+   },
+   "questions": [
+    {
+     "cause": "Rights groups abroad publicized abuses",
+     "why": "Governments that wanted aid and trade had to worry about what the world would say.",
+     "lead": "For years we could only whisper. Then groups in other countries printed our stories. What did that lead to?",
+     "said": "Yes, harder to hide. Someone far away knew my brother's name. That mattered to me."
+    },
+    {
+     "term": "Juan José Gerardi",
+     "wrong": [
+      "Guatemalan president whose land reform led to a coup",
+      "Salvadoran archbishop killed for defending the poor",
+      "Guatemalan general who ruled by force"
+     ],
+     "why": "His report in 1998 gathered the stories of thousands of people who suffered in the war.",
+     "lead": "I sold candles to Bishop Gerardi. He wrote down what had happened to us. Who was he?",
+     "said": "Yes, the bishop. I ran out of candles that week. I gave the last ones away.",
+     "ask": "Who was Bishop Gerardi?"
+    },
+    {
+     "term": "Americas Watch",
+     "wrong": [
+      "News agency that the Guatemalan army controlled",
+      "Trade group of coffee and banana sellers",
+      "Army school that trained Central American soldiers"
+     ],
+     "why": "Its reports helped turn world opinion against governments that hurt their own people.",
+     "lead": "A woman with a notebook sat with me for a whole day. She came from Americas Watch. What was that?",
+     "said": "Yes, that was it. She wrote every word. She asked me how to spell his name.",
+     "ask": "What was Americas Watch?"
+    }
+   ]
+  }
+ ]
+}

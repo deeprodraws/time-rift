@@ -1,0 +1,179 @@
+{
+ "tokyo": [
+  {
+   "id": "noodles",
+   "at": [
+    2,
+    8
+   ],
+   "name": "A noodle seller",
+   "asker": "The noodle seller",
+   "look": {
+    "skin": "pale",
+    "tunic": "#4a5a7a",
+    "legs": "#4a5a7a",
+    "hat": "band",
+    "hatCol": "#f1ece0",
+    "hair": "#1e1a24",
+    "collar": "#f1ece0",
+    "sash": "#f1ece0",
+    "item": "tray"
+   },
+   "questions": [
+    {
+     "cause": "The occupation broke up big estates",
+     "why": "Tenants had once given much of their crop to a landlord. Now they farmed for themselves.",
+     "lead": "My parents rented a rice field all their lives. Then the Americans broke up the big estates. What came of it?",
+     "said": "Yes, their own field. Father walked all around the edge of it, twice."
+    },
+    {
+     "term": "Occupation of Japan",
+     "wrong": [
+      "Soviet rule that split Japan into two countries",
+      "Army rule that led Japan into China and then the wider war",
+      "Wartime rule that sent women into the factories"
+     ],
+     "why": "It lasted until 1952. It also wrote a new constitution that gave power to parliament.",
+     "lead": "Tall American soldiers ate my noodles with forks. The occupation. What was it?",
+     "said": "Yes, and I voted! I wore my good kimono, and I told nobody who I chose.",
+     "ask": "What was the occupation of Japan?"
+    },
+    {
+     "term": "Douglas MacArthur",
+     "wrong": [
+      "American admiral who forced Japan to open its ports",
+      "Japanese general who ran the wartime government",
+      "American president who ended the war with Japan"
+     ],
+     "why": "He told Japan's leaders what to reform, and he let the emperor stay as a symbol.",
+     "lead": "Every day a car drove past with one man in dark glasses. MacArthur. Who was he?",
+     "said": "Yes, the general. He never stopped for noodles. His loss.",
+     "ask": "Who was Douglas MacArthur?"
+    },
+    {
+     "term": "Zaibatsu",
+     "wrong": [
+      "Small farm families who got land after the war",
+      "Shinto priests who lost their pay from the state",
+      "Army officers put on trial after the war"
+     ],
+     "why": "The breakup did not last. Big business soon came back together and helped the economy boom.",
+     "lead": "My brother worked for a company so big it owned the bank, the ships and the mine. A zaibatsu. What was it?",
+     "said": "Yes, one of those. They cut it into pieces. Then the pieces found each other again.",
+     "ask": "What were the zaibatsu?"
+    }
+   ]
+  }
+ ],
+ "commune": [
+  {
+   "id": "smith",
+   "at": [
+    34,
+    6
+   ],
+   "name": "A village blacksmith",
+   "asker": "The blacksmith",
+   "look": {
+    "skin": "tan",
+    "tunic": "#5a5a64",
+    "legs": "#4a4a54",
+    "hat": "band",
+    "hatCol": "#8a8a7a",
+    "hair": "#1e1a24",
+    "sash": "#3a2a22",
+    "item": "hammer"
+   },
+   "questions": [
+    {
+     "cause": "Villages cut trees to fuel backyard furnaces",
+     "why": "Without trees the rain washed the soil away, right when China needed more food.",
+     "lead": "They told every village to make steel, and we fed the trees to the fire. What did that lead to?",
+     "said": "Yes, the hills washed into the river. I am a smith. That steel could not make a spoon."
+    },
+    {
+     "cause": "A campaign wiped out the sparrows",
+     "why": "Sparrows ate some seed, but they ate far more insects.",
+     "lead": "We banged pots until the sparrows fell out of the sky. All of them. What did that lead to?",
+     "said": "Yes, the insects came. It was so quiet, and then all we could hear was chewing."
+    },
+    {
+     "cause": "The Great Leap failed and drought struck",
+     "why": "It was the worst famine of the communist years, and millions died.",
+     "lead": "The leaders reported wonderful harvests. I had seen the fields. What came of it?",
+     "said": "Yes. My wife gave me her bowl and said she had eaten. She had not."
+    },
+    {
+     "term": "Communes",
+     "wrong": [
+      "Small family farms given to peasants after the war",
+      "City offices that set the price of grain",
+      "Factories that the Soviets built for China"
+     ],
+     "why": "Leaders ran every part of life in them, from work and meals to child care.",
+     "lead": "They put twenty villages into one, and we all ate in one big hall. A commune. What was it?",
+     "said": "Yes, brigades. A bell to wake, a bell to eat, a bell to work. I had made the bell.",
+     "ask": "What were the communes?"
+    }
+   ]
+  }
+ ],
+ "vietnam": [
+  {
+   "id": "farmer",
+   "at": [
+    23,
+    22
+   ],
+   "name": "A rice farmer",
+   "asker": "The rice farmer",
+   "look": {
+    "skin": "tan",
+    "tunic": "#5a4a3a",
+    "legs": "#3a3a44",
+    "hat": "kasa",
+    "hair": "#1e1a24",
+    "sash": "#8a7a5a",
+    "boots": "#8a6a4a"
+   },
+   "questions": [
+    {
+     "cause": "The Viet Minh gave land and famine aid",
+     "why": "In the famine of 1944 and 1945 the French and Japanese did little, and the Viet Minh helped.",
+     "lead": "In the hungry year the Viet Minh brought rice to my village. Nobody else came. What did that lead to?",
+     "said": "Yes, we helped them. You do not forget who brought the rice."
+    },
+    {
+     "cause": "The Viet Minh took Dien Bien Phu",
+     "why": "France had lost its best fortress and its will to fight. Talks at Geneva drew a line across Vietnam.",
+     "lead": "I pushed a bicycle over the mountains, loaded with rice, for Dien Bien Phu. We won. What did it lead to?",
+     "said": "Yes, the French left. And then a line on a map, with my sister on the other side."
+    },
+    {
+     "term": "Vo Nguyen Giap",
+     "wrong": [
+      "Emperor who built a strong army and ruled from Hue",
+      "French general who lost the great fortress",
+      "Leader of the south who was backed by the U.S."
+     ],
+     "why": "He had been a teacher. He avoided big battles until his army was ready for one.",
+     "lead": "A small man in a plain uniform thanked us for the rice. They said it was Giap himself. Who was he?",
+     "said": "Yes, the general! He looked like a teacher. My bicycle was next to his boots.",
+     "ask": "Who was Vo Nguyen Giap?"
+    },
+    {
+     "term": "Ngo Dinh Diem",
+     "wrong": [
+      "Communist leader who declared Vietnam independent in Hanoi",
+      "General who beat the French at Dien Bien Phu",
+      "Emperor who united Vietnam long ago"
+     ],
+     "why": "The planned vote for all of Vietnam never came, and many in the south turned against him.",
+     "lead": "My sister wrote to me from the south about a new president. Diem. Who was he?",
+     "said": "Yes, him. She wrote that he won with more votes than there were voters.",
+     "ask": "Who was Ngo Dinh Diem?"
+    }
+   ]
+  }
+ ]
+}

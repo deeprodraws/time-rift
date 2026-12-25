@@ -41,7 +41,11 @@ Ranking of all 81 areas: `docs/early-worlds-ranking.md`. Pictures: `tools/shots/
 - [x] Echo test in chapter 17: one each in Paris, London and the station, tested with test mode on and off (`src/core/echoes.js`, test: `tools/shots/echoes.mjs`)
 - [x] The Paris baker is one person from start to finish: faint figure, speaks first, asks, remembers (D: a light that turns into a baker "does not add up")
 - [x] The London marcher and the station soldier work the same way as the baker (D said yes, Dec 25)
-- [ ] D tries the three echoes and says whether they go into the other later chapters and replace the old wisps
+- [x] D said to make them for the rest of the chapters
+- [x] Echoes in chapters 16 and 18 to 30: three people in each, all their lines in `data/echoes/<chapter>.json` (check: `python tools/check_echoes.py`, pictures: `tools/shots/echo_look.mjs`)
+- [ ] D plays a few of the new ones and says what feels off
+- [ ] Echoes in chapters 1 to 15, taking the place of the old wisps in 1 to 9 and 11
+- When a chapter is repainted: run `node tools/shots/echoes.mjs CHAPTER off AREA` once, it fails if an echo can no longer be reached on foot. Move it with "at" in the json
 - When `echoes` meets `sfx`: both use E (echo and dash). The echo is built to take E first, so check that once after the merge
 
 ## D's play-test, chapters 16 and 17 (2026-12-17, build 9ef10a2)

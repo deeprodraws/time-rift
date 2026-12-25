@@ -1,0 +1,173 @@
+{
+ "ruins": [
+  {
+   "id": "builder",
+   "at": [
+    32,
+    22
+   ],
+   "name": "A bridge builder",
+   "asker": "The bridge builder",
+   "look": {
+    "skin": "fair",
+    "tunic": "#6a6a5a",
+    "legs": "#4a4a44",
+    "hat": "cap",
+    "hatCol": "#4a4a44",
+    "hair": "#7a5a3a",
+    "sash": "#3a2418",
+    "item": "hammer"
+   },
+   "questions": [
+    {
+     "cause": "Bridges and rail lines lay in ruins",
+     "why": "There was food on some farms, but no way to carry it to the cities.",
+     "lead": "I built bridges all my life. In 1945 they all lay in the river. What did that lead to?",
+     "said": "Yes, hunger. A cart of potatoes sat on the far bank. We could see it."
+    },
+    {
+     "cause": "The Marshall Plan lent money to rebuild",
+     "why": "Work and food came back, so fewer people looked to the communists for answers.",
+     "lead": "Then crates of steel came from America. The Marshall Plan. What did it lead to?",
+     "said": "Yes, we got back up. My first new bridge was ugly. I loved it."
+    },
+    {
+     "term": "Iron Curtain",
+     "wrong": [
+      "Stalin's name for his new group of allies",
+      "Truman's name for his aid to Greece and Turkey",
+      "Hitler's name for his forts along the coast"
+     ],
+     "why": "East of the line, Soviet power held. West of it, the United States and its allies did.",
+     "lead": "We were free to travel again, but not east. There was a name for that line. The Iron Curtain. What was it?",
+     "said": "Yes, a line. My brother lived on the other side of it. I built bridges, but never that one.",
+     "ask": "What was the Iron Curtain?"
+    },
+    {
+     "term": "Welfare state",
+     "wrong": [
+      "Government run by engineers and other experts",
+      "Government that owns every farm and factory",
+      "Government that spends most of its money on the army"
+     ],
+     "why": "After the Depression and the war, voters wanted a state that looked after everyone.",
+     "lead": "When I was old a doctor saw me for free. They called it a welfare state. What does that mean?",
+     "said": "Yes, a government that helps. She fixed my knee. It only clicks when it rains.",
+     "ask": "What is a welfare state?"
+    }
+   ]
+  }
+ ],
+ "wall": [
+  {
+   "id": "baker",
+   "at": [
+    38,
+    6
+   ],
+   "name": "An East Berlin baker",
+   "asker": "The baker",
+   "look": {
+    "skin": "fair",
+    "tunic": "#f1ece0",
+    "legs": "#5a5a64",
+    "hat": "cap",
+    "hatCol": "#f1ece0",
+    "hair": "#8a6a42",
+    "sash": "#8a7a6a",
+    "item": "tray"
+   },
+   "questions": [
+    {
+     "cause": "East Germans fled to the richer West",
+     "why": "So many skilled workers were leaving that East Germany could not afford to lose any more.",
+     "lead": "Every week another customer was gone, off to the West. What did that lead to?",
+     "said": "Yes, the Wall. My sister lived four streets away. Then she lived in another world."
+    },
+    {
+     "cause": "Planners put heavy industry first",
+     "why": "The plans asked for steel and machines, so few factories made shoes, soap or good bread ovens.",
+     "lead": "The plan always wanted more steel. I only wanted flour. What did plans like that lead to?",
+     "said": "Yes, the lines! People joined a line first, and then asked what it was for."
+    },
+    {
+     "cause": "The Soviets blockaded Berlin",
+     "why": "Planes flew in food and coal for almost a year, until the Soviets gave up.",
+     "lead": "In 1948 the Soviets closed every road into West Berlin. What did that lead to?",
+     "said": "Yes, the planes! One landed every few minutes. I counted them while my dough was rising."
+    },
+    {
+     "cause": "NATO was formed",
+     "why": "Each side now had its own alliance, and Europe was split into two armed camps.",
+     "lead": "The West made an army club called NATO, and here everyone was nervous. What did that lead to?",
+     "said": "Yes, a club of our own. Nobody asked me if I wanted to join."
+    }
+   ]
+  }
+ ],
+ "moscow": [
+  {
+   "id": "watchman",
+   "at": [
+    13,
+    4
+   ],
+   "name": "A night watchman",
+   "asker": "The watchman",
+   "look": {
+    "skin": "pale",
+    "tunic": "#4a5464",
+    "legs": "#3a3a44",
+    "hat": "fur",
+    "hair": "#8a7a6a",
+    "moustache": "#8a7a6a",
+    "sash": "#3a2418",
+    "boots": "#2a1c18"
+   },
+   "questions": [
+    {
+     "term": "Sputnik",
+     "wrong": [
+      "First rocket to carry a person to the moon",
+      "First missile that could reach the United States",
+      "First space station, shared with the U.S."
+     ],
+     "why": "It went up in 1957. It shocked Americans and gave Soviet science great pride.",
+     "lead": "I guarded this yard at night. Then one night there was a new star, and it beeped. Sputnik. What was it?",
+     "said": "Yes, ours, and first! I took off my hat to it. It did not stop.",
+     "ask": "What was Sputnik?"
+    },
+    {
+     "term": "De-Stalinization",
+     "wrong": [
+      "Stalin's campaign to remove his rivals from the party",
+      "Khrushchev's campaign to plant crops in Siberia",
+      "Stalin's campaign to make every artist praise workers"
+     ],
+     "why": "In 1956 Khrushchev spoke against Stalin's cruelty, but the party kept its power.",
+     "lead": "One morning I came to work and Stalin's portrait was gone from the wall. What was happening?",
+     "said": "Yes, that was it. There was a clean square on the wall where he had been.",
+     "ask": "What was de-Stalinization?"
+    },
+    {
+     "cause": "Khrushchev's Siberian farm plan failed",
+     "why": "The harvests were poor and party leaders had lost trust in him, so they removed him in 1964.",
+     "lead": "My daughter went to Siberia to plant wheat, with songs and flags. The plan failed. What came of it?",
+     "said": "Yes, he was out. My daughter came home with a cough and a very good hat."
+    },
+    {
+     "term": "Socialist realism",
+     "wrong": [
+      "Secret Soviet novels about life in the camps",
+      "Modern Western art that Soviet leaders banned",
+      "Old Russian church art kept in museums"
+     ],
+     "why": "The state wanted cheerful, simple pictures that everyone could understand.",
+     "lead": "All the posters here had strong arms and big smiles. Socialist realism, they called it. What was it?",
+     "said": "Yes, that. They painted me once. They gave me more hair.",
+     "ask": "What was socialist realism?"
+    }
+   ]
+  }
+ ]
+}
