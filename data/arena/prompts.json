@@ -8629,16 +8629,16 @@
    "common": [
     "caravel",
     "junk",
-    "dhow",
     "galleon",
     "canoe",
     "warship",
-    "merchant-ship",
-    "slave-ship"
+    "merchant-ship"
    ],
    "uncommon": [
     "galley",
-    "treasure-ship"
+    "treasure-ship",
+    "dhow",
+    "slave-ship"
    ],
    "deep": [
     "nao",
