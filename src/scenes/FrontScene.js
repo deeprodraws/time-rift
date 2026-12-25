@@ -53,6 +53,8 @@ export default class FrontScene extends DescentScene {
     this.say(240, 21, 'TIME RIFT', { ...MID, title: true, size: 24, color: '#ffd75e' }).setStroke('#120a18', 6);
     this.say(240, 42, 'How deep does your history go?', MID).setStroke('#120a18', 4);
 
+    this.buddyButton();
+
     // the middle: Today's Dive
     this.box(148, 170, 184, 60, 0x7df0ff);
     this.say(240, 179, 'THE DESCENT', { ...MID, title: true, size: 8, color: '#7df0ff' });

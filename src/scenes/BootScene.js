@@ -28,7 +28,7 @@ export default class BootScene extends Phaser.Scene {
         say(70, 'Loading pictures...');
         const data = ['entries', 'prompts'].map(n => ['json', 'arena' + n[0].toUpperCase() + n.slice(1), `data/arena/${n}.json`]);
         await this.fetch([MANIFEST, ...data]);       // the dive's questions, before it opens
-        await Promise.all([this.pictures(key => key.startsWith('hero_knight')), topPainted()]);
+        await Promise.all([this.pictures(key => key === 'buddies'), topPainted()]);
         this.scene.launch(first);
         onReady('adventure', () => this.scene.stop());      // its work is done
       }

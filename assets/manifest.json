@@ -25,6 +25,11 @@
     "mage": "people/mage.png"
   },
   "sheets": {
+    "buddies": {
+      "file": "people/buddies.png",
+      "w": 64,
+      "h": 64
+    },
     "hero_knight_8": {
       "file": "people/hero_knight_8.png",
       "w": 32,

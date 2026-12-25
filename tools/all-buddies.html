@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Test helper, not part of the game: unlocks every Dig Buddy in this browser, then opens
+     the game. tools/all-buddies.html?undo puts the count of dives back. -->
+<meta charset="utf-8"><title>All buddies</title>
+<script>
+const K = 'timeRift.descent', B = K + '.before', v = JSON.parse(localStorage.getItem(K) || '{}');
+if (location.search === '?undo') {
+  if (localStorage.getItem(B) !== null) { v.days = JSON.parse(localStorage.getItem(B)) ?? undefined; localStorage.removeItem(B); }
+} else {
+  if (localStorage.getItem(B) === null) localStorage.setItem(B, JSON.stringify(v.days ?? null));
+  v.days = Math.max(60, v.days || 0);
+}
+localStorage.setItem(K, JSON.stringify(v));
+location.replace('/');
+</script>
