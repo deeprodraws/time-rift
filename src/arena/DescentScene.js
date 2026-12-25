@@ -381,8 +381,7 @@ export default class DescentScene extends Phaser.Scene {
     } else {
       sfx.play('hit');
       this.shake();
-      line(194, 'Out of time!', { color: '#ff8a8a' });
-      line(210, 'The disc stays where it is.', { color: '#c9b8ff' });
+      line(206, 'Out of time!', { color: '#ff8a8a' });
     }
     const names = missed(this.ctx, f.prompt, f.id);
     const also = line(235, (t ? 'Also hidden here: ' : 'You could have said: ') + names.join(', '), { color: '#ffe9a8' });
