@@ -1,32 +1,62 @@
 {
   "hidalgo": [
-    {"at": [20, 13], "name": "Father Hidalgo's Church", "text": ["Father Miguel de Hidalgo, a priest, began a revolt against Spain in 1810.", "American Indians and mestizos joined him. He was captured and executed."]}
+    {"at": [20, 13], "name": "Father Hidalgo's Church", "text": ["Father Miguel de Hidalgo, a priest, began a revolt against Spain in 1810.", "American Indians and mestizos joined him. He was captured and executed."]},
+    {"at": [12, 15], "name": "Who Were the Creoles?", "text": ["Creoles were people born in the Americas to Spanish families. Many were rich, but Spain gave the top jobs to people sent from Europe.", "They wanted more power. They also feared a revolt by the poor."]},
+    {"at": [13, 17], "name": "News from Haiti", "text": ["In 1791 enslaved people in a French colony rose up. By 1804 they had made their own free country, Haiti.", "The news gave hope to enslaved people everywhere. It frightened slave owners."]},
+    {"at": [5, 15], "name": "Trouble in Spain", "text": ["In 1808 French armies invaded Spain. People in the Americas began to ask who should rule them now.", "That is how many of the revolts against Spain began."]},
+    {"at": [31, 18], "name": "Women of the Revolution", "text": ["Many women helped in the fight for independence.", "Afterward they still could not vote or hold office."]},
+    {"at": [7, 26], "name": "The Tribute Tax", "text": ["American Indians had to pay a special tax called tribute.", "The new nations promised to end it. They were slow about it, because they needed the money."]}
   ],
   "andes": [
     {"at": [20, 11], "name": "The Andes Mountains", "text": ["San Martin led his revolutionary army across these mountains.", "The crossing helped free Chile from Spanish rule."]},
     {"at": [25, 19], "name": "Army Cannon", "text": ["San Martin once served in the Spanish army.", "Then he led the fight for independence in southern South America."]},
-    {"at": [22, 20], "name": "Banner of Independence", "text": ["Buenos Aires moved toward self-rule in 1810.", "From this region the struggle for independence spread to neighboring lands."]}
+    {"at": [22, 20], "name": "Banner of Independence", "text": ["Buenos Aires moved toward self-rule in 1810.", "From this region the struggle for independence spread to neighboring lands."]},
+    {"at": [10, 11], "name": "Rope Bridge", "text": ["Simon Bolivar led the revolt in the north of South America. Haiti sent him help.", "In return he promised to end slavery in the lands he freed."]},
+    {"at": [32, 20], "name": "Soldiers of Many Kinds", "text": ["The armies of independence joined people from many places. Chileans and Argentines fought side by side here.", "San Martin took his soldiers on to Peru after this."]},
+    {"at": [13, 26], "name": "The Last Battles", "text": ["Peru was the last great center of Spanish power. In 1824 the Spanish side lost the battle of Ayacucho.", "By 1825 all of Spanish South America was free."]},
+    {"at": [29, 24], "name": "Strongmen", "text": ["Soldiers were often loyal to their own commander more than to the new country.", "Some commanders took over whole regions by force. These strongmen were called caudillos."]}
   ],
   "mexico": [
     {"at": [8, 10], "name": "Government Palace", "text": ["Benito Juarez, an Indian who had been a state governor, led Mexico's liberals.", "French invasion toppled his government, but he won it back."]},
     {"at": [29, 8], "name": "Bell on the Hill of Bells", "text": ["This hill outside Queretaro is where the story of Maximilian ended in 1867."]},
-    {"at": [37, 8], "name": "Wall on the Hill of Bells", "text": ["Maximilian, an Austrian made emperor with French help, faced a firing squad here in 1867.", "Juarez would not spare him."]}
+    {"at": [37, 8], "name": "Wall on the Hill of Bells", "text": ["Maximilian, an Austrian made emperor with French help, faced a firing squad here in 1867.", "Juarez would not spare him."]},
+    {"at": [21, 8], "name": "General Santa Anna", "text": ["Antonio Lopez de Santa Anna took power in Mexico again and again.", "In 1836 he tried to crush settlers in Texas who wanted to rule themselves. They broke away."]},
+    {"at": [30, 24], "name": "Half of Mexico Lost", "text": ["The United States took in Texas, then went to war with Mexico and won.", "In the peace of 1848 Mexico gave up about half of its land."]},
+    {"at": [10, 23], "name": "La Reforma", "text": ["In 1854 Juarez and other liberals began a movement called La Reforma, which means the reform.", "They took away special rights of the church and the army."]},
+    {"at": [35, 19], "name": "Schools for Girls", "text": ["From 1842 children in Mexico City had to go to school. The first school for girls opened in 1869.", "Most new teachers were women. Training to teach let them study further."]},
+    {"at": [28, 15], "name": "Order and Progress", "text": ["Porfirio Diaz was one of the generals of Juarez. He became president in 1876 and held power for about 35 years.", "Business grew, but he rigged elections and most people stayed poor."]}
   ],
   "buenosaires": [
     {"at": [20, 7], "name": "Customs House", "text": ["Buenos Aires and its merchants dominated the Rio de la Plata region.", "Trade through the port made it a booming city."]},
     {"at": [7, 21], "name": "Immigrant Ship", "text": ["Ships brought a flood of European immigrants to Argentina.", "They supplied labor for its fast growing economy."]},
     {"at": [31, 21], "name": "Refrigerated Steamship", "text": ["Refrigerated ships let fresh beef go straight to Europe.", "Beef, wool and wheat drove Argentina's boom."]},
-    {"at": [37, 20], "name": "Cattle Pen", "text": ["Cattle ranching on the grassy plains, the pampas, made ranchers powerful.", "Hides and beef were key exports."]}
+    {"at": [37, 20], "name": "Cattle Pen", "text": ["Cattle ranching on the grassy plains, the pampas, made ranchers powerful.", "Hides and beef were key exports."]},
+    {"at": [19, 21], "name": "Swallows", "text": ["Some Italians worked the harvest at home and then sailed here for a second harvest. Seasons are opposite on this side of the world.", "They were called golondrinas, which means swallows."]},
+    {"at": [15, 21], "name": "A City of Newcomers", "text": ["Almost 3.5 million immigrants stayed in Argentina between 1857 and 1930.", "By 1914 about one in three people here had been born in another country."]},
+    {"at": [24, 21], "name": "As Rich as an Argentine", "text": ["Wool, beef and wheat made some families here very rich.", "People in Paris began to say \"as wealthy as an Argentine.\""]},
+    {"at": [38, 7], "name": "The Tango", "text": ["Tango music grew up in the cafes of this city. It mixes Spanish, African and other sounds.", "It became the music of working people."]},
+    {"at": [26, 12], "name": "The Rule of Rosas", "text": ["Juan Manuel de Rosas took power here in 1831. The gauchos who worked for the ranchers were loyal to him.", "He was a caudillo, a strongman who ruled by force."]},
+    {"at": [33, 18], "name": "End of the Gaucho Life", "text": ["Gauchos were the free cowboys of the plains. Railroads and a flood of newcomers changed their world.", "A long poem of 1872, Martin Fierro, tells of a gaucho and that lost life."]}
   ],
   "rio": [
     {"at": [12, 24], "name": "Palace of the Emperor", "text": ["Dom Pedro II ruled Brazil as a calm, modernizing emperor.", "Brazil was a monarchy while its neighbors were republics."]},
     {"at": [23, 26], "name": "Coffee Bushes", "text": ["Coffee became Brazil's main export, 60 percent of it by 1880.", "More coffee meant more slavery."]},
     {"at": [33, 27], "name": "Coffee Estate House", "text": ["Coffee estates were called fazendas. Enslaved people did much of the work until Brazil ended slavery in 1888."]},
-    {"at": [37, 9], "name": "Steamship", "text": ["Coffee went by ship to markets abroad.", "Demand from Europe's economy powered Brazil's growth after 1850."]}
+    {"at": [37, 9], "name": "Steamship", "text": ["Coffee went by ship to markets abroad.", "Demand from Europe's economy powered Brazil's growth after 1850."]},
+    {"at": [22, 11], "name": "A King Moves In", "text": ["In 1807 the royal family of Portugal fled from Napoleon and came to live here.", "The king went home later. His son Pedro stayed, and in 1822 he declared Brazil independent."]},
+    {"at": [32, 11], "name": "Coffee Harbor", "text": ["By 1880 more than half of what Brazil sold abroad was coffee.", "Railroads and steamships carried it from the farms to the world."]},
+    {"at": [27, 16], "name": "Women at Market", "text": ["Rich women had to follow strict family rules. Women in poor families often ran the local markets.", "That gave them more freedom to earn and to move around."]},
+    {"at": [33, 18], "name": "The End of Slavery", "text": ["Many enslaved people ran away or refused to work. Black and white reformers spoke out for them.", "In 1888 Brazil ended slavery. It was the last country in the Americas to do so."]},
+    {"at": [26, 22], "name": "New Workers", "text": ["More than 300,000 immigrants came to Brazil between 1850 and 1875.", "Most of them went to work on coffee farms in the south."]},
+    {"at": [5, 24], "name": "The Last Emperor", "text": ["Rich planters were angry when slavery ended. The army turned against the emperor too.", "In 1889 officers removed Pedro II, almost without a fight. Brazil became a republic."]}
   ],
   "panama": [
-    {"at": [9, 8], "name": "Canal Office", "text": ["The United States backed Panama's split from Colombia in 1903.", "In return it gained special rights to build and control a canal."]},
+    {"at": [11, 8], "name": "Canal Office", "text": ["The United States backed Panama's split from Colombia in 1903.", "In return it gained special rights to build and control a canal."]},
     {"at": [30, 9], "name": "Steam Shovel", "text": ["Digging the canal was a huge engineering feat.", "Work went on between 1881 and 1914."]},
-    {"at": [14, 15], "name": "Ship on the Panama Canal", "text": ["The canal opened in 1914.", "It linked the Atlantic and Pacific and cut a great deal of time off ocean trade."]}
+    {"at": [14, 15], "name": "Ship on the Panama Canal", "text": ["The canal opened in 1914.", "It linked the Atlantic and Pacific and cut a great deal of time off ocean trade."]},
+    {"at": [20, 12], "name": "What Each Land Sold", "text": ["Central America sold bananas and coffee. Cuba sold sugar and tobacco. Chile sold copper.", "A country that sells mostly one thing is in trouble when its price falls."]},
+    {"at": [34, 15], "name": "War of 1898", "text": ["The United States went to war with Spain in 1898. It won, and took Puerto Rico.", "Cuba became free of Spain, but the United States kept a lot of control there."]},
+    {"at": [24, 24], "name": "Money from the North", "text": ["By this time businesses from the United States owned mines, railroads and sugar lands across the region.", "Many people in Latin America began to fear their big neighbor."]},
+    {"at": [29, 24], "name": "Digging the Canal", "text": ["A canal here makes the trip between the Atlantic and the Pacific much shorter.", "Deep cuts like this one were the biggest part of the digging."]}
   ]
 }

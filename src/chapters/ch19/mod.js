@@ -31,6 +31,8 @@ import { rand } from '../../core/util.js';
 import { W, H } from '../../config.js';
 import { playLearn } from '../../minigames/learn.js';
 import { LEARN } from '../../minigames/learn/ch19.js';
+import { buildWorld, tickWorld, paintWorlds } from '../../core/worldkit.js';
+import { WORLDS } from './worlds.js';
 
 const ITEM_NAMES = { pack: 'an army pack', letter: 'a plea for mercy', beef: 'a crate of beef', sack: 'a sack of coffee' };
 // Each load has one place to go, a counter and a "done" flag.
@@ -60,7 +62,7 @@ const ty = y => y * TILE + 14;
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const flags = S => S.state.flags;
 
-export function boot(scene) { paintArt(scene); paintFx(scene); paintScenery(scene); }
+export function boot(scene) { paintWorlds(scene, WORLDS); paintArt(scene); paintFx(scene); paintScenery(scene); }
 
 // ---------------------------------------------------------------- set up
 
@@ -118,10 +120,12 @@ export function enterArea(S, id) {
   // A load does not travel between times and places.
   if (f.la_carrying && f.la_carryArea !== id) dropLoad(S);
 
-  ownGround(S, c, area);
+  const world = WORLDS[id];   // the painted place, see worlds.js
+  st.scene = world ? buildWorld(S, world) : null;
+  if (!world) ownGround(S, c, area);
 
   // Buildings, ships and props, each with its own shading and shadow.
-  for (const [key, x, y, opt] of c.decor || []) {
+  if (!world) for (const [key, x, y, opt] of c.decor || []) {
     if (!S.textures.exists(key)) continue;
     const img = S.add.image(tx(x) + ((opt && opt.dx) || 0), y * TILE + 16, key).setOrigin(0.5, 1);
     if (opt && opt.flat) img.zy = -5e7;   // laid on the ground: everyone walks over it
@@ -161,7 +165,7 @@ export function enterArea(S, id) {
     }
   }
 
-  atmosphere(S, c.theme);
+  if (!world) atmosphere(S, c.theme);
 
   // what you carry floats over your head
   st.carryImg = S.add.image(S.px, S.py - 30, 'c19_' + (f.la_carryItem || 'pack')).setVisible(!!f.la_carrying);
@@ -273,6 +277,7 @@ function dropLoad(S) {
 export function update(S, time, dt) {
   const st = S.c19;
   if (!st || !st.c) return;
+  if (st.scene) tickWorld(S, st.scene, time);
   depthSort(S);
   for (const l of st.far) l.img.x = Math.round(S.camX * l.drag);
   const flap = Math.floor(time / 420) % 2 ? 'c19_bunting1' : 'c19_bunting0';
