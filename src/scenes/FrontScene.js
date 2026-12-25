@@ -62,7 +62,7 @@ export default class FrontScene extends DescentScene {
 
     this.card(12, 0xd9b25a, this.shaft.disc, 0.4, 'Free Dive', 'Solo', 'Pick your units.\nNew questions.');
     this.btn(22, 204, 104, 18, 'Pick units', () => this.showPicker(), { stroke: 0xd9b25a });
-    this.card(344, 0xb08aff, 'hall_book0_0', 2, 'The Deep Archive', '2 to 10 friends', 'Take turns.\nDo not fall in.');
+    this.card(344, 0xb08aff, 'hall_book0_0', 2, 'The Deep Archive', 'Up to 10 players', "Don't fall in");
     this.btn(350, 204, 54, 18, 'Host', () => this.archive('host'), { stroke: 0xb08aff });
     this.btn(408, 204, 54, 18, 'Join', () => this.archive('join'), { stroke: 0x7df0ff, color: '#7df0ff' });
 
