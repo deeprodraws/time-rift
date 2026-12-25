@@ -15,7 +15,9 @@
 //   4. a colour grade for the mood of each place.
 //   5. foreground pieces (wires, branches, icicles, crowds) drifting past the
 //      lens a little faster than the world, so the eye reads depth.
-import { tex, sh, hash } from './art.js';
+import { tex, sh, hash, fade } from './art.js';
+import { tex as fine } from '../../core/paintkit.js';
+import { HOUSE } from './buildings.js';
 import { TILE } from '../../core/tiles.js';
 import { W, H } from '../../config.js';
 
@@ -304,6 +306,9 @@ function wallTexture(S, kind, ww, hh, top, seed) {
   const key = `c23_w_${kind}_${ww}x${hh}_${rise}_${seed}`;
   if (S.textures.exists(key)) return key;
   const w = ww * T, d = hh * T;
+  // a solid block inside the place is an ordinary house
+  const house = !top && ww > 1 && hh > 1 && HOUSE(kind, w, d + rise + 8, seed);
+  if (house) { fine(S, key, ...house); if (kind === 'brick') { const q = S.textures.get(key), c = q.getSourceImage(); fade(c.getContext('2d'), c.width, c.height, 0.5); q.refresh(); } return key; }
   const n = (i, j = 0) => hash(i + seed * 13, j, 6);
   tex(S, key, w, d + rise, p => {
     const { R, A, E, L } = p;
