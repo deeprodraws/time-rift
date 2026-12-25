@@ -22,30 +22,34 @@
    "questions": [
     {
      "cause": "Selim III's new army threatened the Janissaries",
-     "why": "They saw that troops with Western training could replace them, so they struck first, in 1807.",
-     "lead": "Janissaries drank coffee here and cursed Sultan Selim's new army. What did their anger lead to?",
+     "page": "553",
+     "why": "They had long been the strongest force in the army. In 1807 they rose against him.",
+     "lead": "Janissaries sat in my shop and cursed Sultan Selim's new army. What did their anger lead to?",
      "said": "Yes, they pulled him down. They did not pay me that day either."
     },
     {
      "cause": "Mahmud II secretly built a professional army",
-     "why": "European advisors helped train it. When the Janissaries mutinied in 1826, it was ready.",
-     "lead": "I heard drums behind a wall at night. Sultan Mahmud had a secret army. What did it lead to?",
-     "said": "Yes, I heard the cannon. In the morning all my best customers were gone."
+     "page": "553",
+     "why": "European advisors helped him build it. In 1826 his agents stirred up a mutiny, and the new army was waiting.",
+     "lead": "People whispered that Sultan Mahmud had a secret army. What did it lead to?",
+     "said": "Yes, the new army was ready. In the morning my best customers were gone."
     },
     {
      "cause": "Weak sultans let ministers and Janissaries fight for power",
-     "why": "With nobody firmly in charge, local officials and landowners kept more tax money for themselves.",
+     "page": "551, 552",
+     "why": "Rival ministers, religious experts and army commanders fought each other, and nobody led the empire well.",
      "lead": "My father sold coffee under weak sultans, when everyone fought for power. What did that lead to?",
-     "said": "Yes, nobody was in charge. Father paid his taxes to three different men."
+     "said": "Yes. Father said nobody was in charge, not even in his own shop."
     },
     {
      "term": "Ayan",
+     "page": "552",
      "wrong": [
-      "Religious experts who advised the sultan on the law",
-      "European officers hired to train the new army",
-      "Soldiers who guarded the gates of the palace"
+      "Religious experts who wanted to return to the past",
+      "European advisors who helped build a new army",
+      "Soldiers who rose up against Sultan Selim III"
      ],
-     "why": "They worked with local officials to keep tax money, and the sultan's government ran short.",
+     "why": "They worked with local officials to keep tax money, and the peasants were left poor.",
      "lead": "Rich men came in from the country and never asked my price. The ayan. Who were they?",
      "said": "Yes, the landowners. They tipped very well. Now I know whose money it was.",
      "ask": "Who were the ayan?"
@@ -74,10 +78,11 @@
    "questions": [
     {
      "term": "Suez Canal",
+     "page": "559",
      "wrong": [
-      "Waterway joining the Nile and the Mediterranean Sea",
-      "Huge dam that held back the Nile's yearly flood",
-      "Channel that brought drinking water to Cairo"
+      "Harbor at Alexandria that shipped cotton",
+      "River town that was the center of rule in Sudan",
+      "New works that watered the cotton fields"
      ],
      "why": "It was finished in 1869 and became a vital link between Europe and its empires in Asia.",
      "lead": "I dug sand for years. They said it would change the world. The Suez Canal. What was it?",
@@ -86,19 +91,22 @@
     },
     {
      "cause": "Egypt grew cotton in place of food crops",
-     "why": "Landlords grew rich from cotton while most peasants went hungry.",
+     "page": "559",
+     "why": "Landlords grew rich from cotton, while most of the peasants went hungry.",
      "lead": "I came home from digging, and my family's bean field was all cotton. What did that lead to?",
-     "said": "Yes, one crop. You cannot eat cotton. We learned that when the price fell."
+     "said": "Yes, one crop. And you cannot eat cotton."
     },
     {
      "cause": "The khedives could not repay European bankers",
-     "why": "The khedives spent far more than they had, and kept borrowing in Europe to cover it.",
-     "lead": "The khedive gave a grand party for the canal, all on borrowed money. What did the debts lead to?",
+     "page": "559, 560",
+     "why": "The khedives wasted a lot of money, and French and British bankers had bought up canal shares.",
+     "lead": "The khedive spent and spent, all on borrowed money. What did his debts lead to?",
      "said": "Yes, the lenders moved in. I dug the canal, and strangers owned it."
     },
     {
      "cause": "The khedive dismissed Egyptian officers to save money",
-     "why": "The khedive could not stop them alone, and in 1882 British troops came and stayed.",
+     "page": "560",
+     "why": "Arabi was already angry that Turks held so many of the top posts. The revolt came in 1882.",
      "lead": "My brother was an officer. The khedive sent him home to save money. What came of it?",
      "said": "Yes, my brother marched with Arabi. He polished his boots the night before."
     }
@@ -125,26 +133,29 @@
    "questions": [
     {
      "cause": "The British sold more and more opium in China",
-     "why": "China had once been paid in silver for its tea. Now the opium trade turned that around.",
-     "lead": "I carried tea out to the ships and silver back. Then opium came, and it all changed. How?",
-     "said": "Yes, the silver left. I carried the boxes the other way, and they were heavier."
+     "page": "567",
+     "why": "Before this, trade had run in China's favor. By 1839 nearly 40,000 chests of opium were coming in.",
+     "lead": "I carried tea out to the ships. Then the opium came in, more and more of it. What did that lead to?",
+     "said": "Yes, the silver went out. Those boxes were heavier than tea."
     },
     {
      "cause": "Lin Zexu seized and destroyed the opium",
-     "why": "British merchants were furious about their losses, and Britain sent warships to back them.",
+     "page": "568",
+     "why": "European merchants were furious and demanded military action. War broke out in late 1839.",
      "lead": "I watched Lin Zexu's men destroy the opium. I cheered. What did it lead to?",
-     "said": "Yes, war. From the hill I could see their ships. Some of them moved without any wind."
+     "said": "Yes, war. From the hill I could see the British ships. I stopped cheering."
     },
     {
      "term": "Compradors",
+     "page": "565",
      "wrong": [
-      "British traders who smuggled opium along the coast",
-      "Officials the emperor sent to stop the drug trade",
-      "Boatmen who carried tea down the rivers"
+      "European merchants who sold opium in China",
+      "Officials who took bribes at the state exams",
+      "Rebels who tried to overthrow the Qing dynasty"
      ],
-     "why": "They grew rich buying and selling with foreigners, and linked China to the outside world.",
-     "lead": "The men who hired me wore fine silk and spoke to foreigners all day. Compradors. Who were they?",
-     "said": "Yes, the rich ones. Mine could bargain in three languages and lie in all of them.",
+     "why": "Overseas trade made them rich, and they became a link between China and the outside world.",
+     "lead": "The men who hired me were rich, and they never carried a thing. Compradors. Who were they?",
+     "said": "Yes, the rich ones. Mine did not even carry his own umbrella.",
      "ask": "Who were the compradors?"
     }
    ]

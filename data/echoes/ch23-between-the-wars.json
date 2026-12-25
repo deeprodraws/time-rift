@@ -22,38 +22,42 @@
    "questions": [
     {
      "cause": "Sugar estates took village lands in Morelos",
-     "why": "Villages had farmed that land for centuries, and the courts would not give it back.",
+     "page": "668",
+     "why": "Indian villages there had long been in conflict with the big sugar estates.",
      "lead": "This was our corn field. Then the sugar estate moved its fence. What did that lead to?",
-     "said": "Yes, Zapata! He was from the next village. I gave him my mule."
+     "said": "Yes, Zapata! I would have given him my mule, if I had owned a mule."
     },
     {
      "cause": "Díaz sold mines and railroads to foreign companies",
-     "why": "Díaz ruled for decades. Foreigners and a few rich families did well while most people stayed poor.",
-     "lead": "My father dug silver for a company from far away. Díaz sold it to them. What did all that lead to?",
+     "page": "667",
+     "why": "Foreigners controlled much of the economy, and anyone who complained was silenced.",
+     "lead": "My father worked in a mine that belonged to foreigners. Díaz had let them in. What did all that lead to?",
      "said": "Yes, out he went. Father threw his hat so high that he never found it."
     },
     {
      "term": "Constitution of 1917",
+     "page": "668",
      "wrong": [
-      "Charter that let Díaz stay president for life",
-      "Treaty that ended a war with the United States",
-      "Charter that gave the church control of schools"
+      "Fixed election that put Díaz back in power",
+      "Deals that let foreigners run the railroads",
+      "Military coup that removed President Madero"
      ],
-     "why": "It also limited foreign ownership, but the land reform came slowly.",
+     "why": "It also limited foreign ownership of key resources, but the land reform was slow to come.",
      "lead": "After all the fighting they wrote it down, on paper. The Constitution of 1917. What was it?",
      "said": "Yes, land and rights. I could not read it. I held it for a while anyway.",
      "ask": "What was the Constitution of 1917?"
     },
     {
      "term": "Ejido",
+     "page": "668",
      "wrong": [
-      "Big sugar estate owned by one rich family",
-      "School that taught farm children to read",
-      "Union whose members shared their wages"
+      "Mexican estate owned by one rich family",
+      "Mexican school for children in the country",
+      "Mexican union that spoke for all workers"
      ],
-     "why": "Large estates were broken up to make them, most of all under President Cárdenas in the 1930s.",
+     "why": "President Cárdenas gave out more than 40 million acres in the 1930s, most of it in this form.",
      "lead": "My grandson farms on an ejido. He told me the word and I lost it. What is an ejido?",
-     "said": "Yes, together, the way it was before the fence. So he got it back.",
+     "said": "Yes, together. So he got a field at last. I hope it is the one by the old fence.",
      "ask": "What is an ejido?"
     }
    ]
@@ -80,38 +84,42 @@
    "questions": [
     {
      "cause": "The provisional government kept Russia in the war",
-     "why": "People wanted peace, bread and land, and the new government gave them more war.",
-     "lead": "The tsar was gone, but my brother was still in the trenches. What did that lead to?",
-     "said": "Yes, the Bolsheviks. They promised peace, and that was all I wanted to hear."
+     "page": "670",
+     "why": "People were tired of war, and fighting on made the economy even worse.",
+     "lead": "The tsar was gone, but my brother was still in the war. What did that lead to?",
+     "said": "Yes, the Bolsheviks. I did not care who it was. I wanted my brother home."
     },
     {
      "cause": "Civil war left Russia's economy in ruins",
-     "why": "Lenin let people trade a little for themselves, and food production began to recover.",
-     "lead": "After the civil war the factory had no coal, and I had no supper. What did Lenin do then?",
-     "said": "Yes, the markets opened again. I bought one egg. I carried it home in both hands."
+     "page": "671, 672",
+     "why": "It was a temporary policy that began in 1921, and food production started to recover.",
+     "lead": "After the civil war I had no work and no supper. What did Lenin do then?",
+     "said": "Yes, there was food to buy again. I bought one egg. I carried it home in both hands."
     },
     {
      "term": "Soviet",
+     "page": "670",
      "wrong": [
-      "Parliament elected by the whole country",
-      "Secret police who hunted the enemies of the tsar",
-      "Factory owned and run by foreign investors"
+      "Liberal government that ran Russia for eight months",
+      "Parliament that Lenin shut down",
+      "Peasant party that wanted land reform"
      ],
-     "why": "They sprang up in cities and army units, and at first they shared power with the government.",
+     "why": "One of them took over the city government and arrested the tsar's ministers.",
      "lead": "We raised our hands and chose Masha from the spinning room for the soviet. What was a soviet?",
      "said": "Yes, a council. Masha was so small they stood her on a box.",
      "ask": "What was a soviet?"
     },
     {
      "term": "Bolsheviks",
+     "page": "670",
      "wrong": [
-      "Liberals who ran the provisional government",
-      "Officers who fought to bring back the tsar",
-      "Peasants who wanted land but no government"
+      "Liberals who wanted a parliament and free religion",
+      "Party that won the most votes from the peasants",
+      "Ministers who had served the tsar"
      ],
-     "why": "They were a small, tightly run party, and they took power in the fall of 1917.",
-     "lead": "There were red posters on every wall that fall. The Bolsheviks. Who were they?",
-     "said": "Yes, Lenin's people. I heard the guns from my bed, and in the morning we had a new country.",
+     "why": "They took power in November 1917 and were soon renamed the Communist Party.",
+     "lead": "There was one name in every street that autumn. The Bolsheviks. Who were they?",
+     "said": "Yes, Lenin's people. I went to bed in one Russia and woke up in another.",
      "ask": "Who were the Bolsheviks?"
     }
    ]
@@ -139,32 +147,36 @@
    "questions": [
     {
      "cause": "Banks had invested heavily in stocks",
-     "why": "When stocks fell, the banks lost the money that people had put in them.",
+     "page": "681",
+     "why": "When the stock market fell in 1929, the banks fell with it.",
      "lead": "I never bought a stock in my life. I trusted the bank. The bank bought them. What did that lead to?",
      "said": "Yes, my savings. Thirty years of teaching, and a locked door."
     },
     {
      "cause": "Stock prices were pushed far too high",
-     "why": "People had bought stocks with borrowed money, sure that prices would always rise.",
-     "lead": "Even my milkman bought stocks. Prices went up and up. What did it lead to?",
-     "said": "Yes, the crash. He still brought my milk the next day. He did not say a word."
+     "page": "681",
+     "why": "In October 1929 people stopped trusting those prices, and stock values tumbled.",
+     "lead": "Even my neighbor bought stocks. Prices went up and up. What did it lead to?",
+     "said": "Yes, the crash. He did not say a word to me for a week. I baked him a pie."
     },
     {
      "cause": "Nations raised tariffs to protect their industries",
-     "why": "When every nation taxed foreign goods, nobody could sell abroad, and more jobs were lost.",
-     "lead": "Every country put a tax on every other country's goods. They said it would help. Did it?",
+     "page": "681, 683",
+     "why": "Tariffs kept out other countries' goods, so everybody sold less.",
+     "lead": "Every country put a tax on every other country's goods. They said it would help. What did it lead to?",
      "said": "Yes, worse. I used to teach it with two boys and one apple. Nobody got the apple."
     },
     {
      "term": "New Deal",
+     "page": "684",
      "wrong": [
-      "Hoover's plan to wait for business to recover",
-      "Law that taxed goods from other countries",
-      "Loans that helped Germany pay for the war"
+      "Hoover's plan to raise tariffs and cut spending",
+      "American demand that Europe repay its war debts",
+      "Loans from America that helped Europe rebuild"
      ],
-     "why": "It did not end the Depression, but it gave people work and made the government do more.",
-     "lead": "Then there was a new president on the radio, and his New Deal. What was it?",
-     "said": "Yes, jobs. My old students built a bridge. I walked across it twice.",
+     "why": "It began in 1933, and it also brought new rules for banks and some economic planning.",
+     "lead": "Then there was a new president, and his New Deal. What was it?",
+     "said": "Yes, jobs. Some of my old students found work at last. They came by to tell me.",
      "ask": "What was the New Deal?"
     }
    ]

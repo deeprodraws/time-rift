@@ -12,36 +12,40 @@
    "questions": [
     {
      "cause": "Bad harvests hit France under Louis XVI",
-     "why": "The slump of 1787 and 1788 came just when the king was short of money and could not manage reform.",
+     "page": "460",
+     "why": "The slump came in 1787 and 1788, just when the king was short of money and wanted tax reform.",
      "lead": "I had a bakery on this street. Then came the bad harvests, and my life changed. What did they lead to? I cannot remember.",
-     "said": "Yes, the slump. My shelves stood empty. I never knew hunger could help bring down a king."
+     "said": "Yes, the slump. My shelves stood empty, and I had to send my helper home."
     },
     {
      "term": "Declaration of Rights",
+     "page": "460",
      "wrong": [
-      "French law code giving equality to men but not women",
-      "Constitution giving all French men the vote",
-      "Colonial statement breaking away from a distant king"
+      "French constitution that gave all grown men the vote",
+      "American statement of freedom from British rule",
+      "New state religion that replaced the Catholic church"
      ],
-     "why": "The new assembly issued it in 1789, and it named natural rights such as liberty, property and security.",
+     "why": "It also named natural rights, such as liberty, property and security.",
      "lead": "Someone read a paper aloud in my shop, and everyone cheered. The Declaration of Rights. What was it?",
      "said": "Yes, equal. A baker and a duke! I asked them to read that part again.",
      "ask": "What was the Declaration of Rights?"
     },
     {
      "cause": "Peasants seized the manorial records",
-     "why": "Their revolt pushed the assembly to abolish manorialism, which ended the old claims of landlords.",
+     "page": "461",
+     "why": "Soon after, a proclamation ended manorialism and made people equal under the law.",
      "lead": "My brother farmed outside the city. He said the peasants had seized the lord's records. What came of it?",
      "said": "Yes, the land! My brother wept when he told me. The field was his at last."
     },
     {
      "term": "Robespierre",
+     "page": "461, 462",
      "wrong": [
-      "General who made himself ruler and wrote new law codes",
-      "King who called the old parliament to discuss taxes",
-      "Philosopher who wanted rule by the general will"
+      "King who called a meeting about taxes in a bad year",
+      "Philosopher who wanted rule by the general will",
+      "Writer who attacked the church in the name of liberty"
      ],
-     "why": "He led the radicals, put down rival factions and was guillotined himself in 1794.",
+     "why": "He took over the government after the king's trial. In 1794 he was arrested and guillotined himself.",
      "lead": "There was a name people only whispered while they waited for bread. Robespierre. Who was he?",
      "said": "Yes, him. We all kept our voices low. Then one day it was his turn.",
      "ask": "Who was Robespierre?"
@@ -62,43 +66,47 @@
    "questions": [
     {
      "term": "Feminist movements",
+     "page": "473",
      "wrong": [
-      "Taught that women had a moral mission inside the home",
-      "Asked for welfare for working mothers but not the vote",
-      "Urged women to win factory jobs through revolution"
+      "Wanted the state to own industry and end capitalism",
+      "Wanted women to stay in their roles in the home",
+      "Wanted better pay and hours through trade unions"
      ],
-     "why": "By 1900 many middle-class women wanted a political voice and equal access to colleges and professions.",
+     "why": "Many were middle-class women who said their moral role at home should give them a voice in politics.",
      "lead": "I walked behind Mrs. Pankhurst with so many other women. Feminists, people called us. What did we stand for?",
      "said": "Yes, the vote and so much more. I marched in the rain for my daughter. Tell me, did she get to vote?",
      "ask": "What were the feminist movements?"
     },
     {
      "term": "Mass leisure culture",
+     "page": "474",
      "wrong": [
-      "Village festivals, religious holidays and folk games",
-      "Private concerts, salons and hunts for the upper class",
-      "Literacy classes and training run by the state"
+      "Trade unions that bargained for pay and hours",
+      "Welfare programs run by the government",
+      "Cooperatives that sold goods for peasants"
      ],
-     "why": "Better wages and shorter hours gave ordinary people the time and money for fun.",
-     "lead": "Work ended earlier, and suddenly we had evenings of our own. You call it mass leisure culture. What was it?",
+     "why": "Popular newspapers won millions of readers, and music halls drew thousands of people.",
+     "lead": "There was suddenly so much to do for fun. You call it mass leisure culture. What was it?",
      "said": "Yes! We went to the music hall after a march once. I laughed until I forgot my sore feet.",
      "ask": "What was mass leisure culture?"
     },
     {
      "term": "Social question",
+     "page": "472",
      "wrong": [
-      "Debate over constitutions and the powers of kings",
-      "Debate over whether species change over time",
-      "Debate over which powers should hold colonies"
+      "Debate over constitutions and the power of kings",
+      "Rivalry between nations over new colonies",
+      "Rivalry between the two great alliances"
      ],
-     "why": "After 1870 the needs of workers and women replaced constitutions as the main political issue.",
+     "why": "After 1870 it mattered more in politics than constitutions did.",
      "lead": "Every speaker in the square had an opinion on the social question. I shouted along. What was it?",
      "said": "Yes. It was us they were arguing about, my friends at the factory and me.",
      "ask": "What was the social question?"
     },
     {
      "cause": "Factories poured out more goods than before",
-     "why": "Factories made so much that people had to be persuaded to want things they had never needed.",
+     "page": "474",
+     "why": "There were so many goods that people had to be talked into needing things they had never needed.",
      "lead": "The factories made more and more, and the whole city began to look different. What did all those goods lead to?",
      "said": "Yes, the posters! They told me I needed a new hat. I wore it to the march."
     }
@@ -118,42 +126,46 @@
    "questions": [
     {
      "cause": "A Serbian nationalist killed an archduke",
-     "why": "Austria vowed to punish Serbia, Russia defended Serbia, and Germany and Britain joined their allies.",
+     "page": "483",
+     "why": "Austria vowed to punish Serbia, Russia defended Serbia, and then Germany and Britain joined in.",
      "lead": "I was a farm boy. Then an archduke was shot, far away, and they gave me a rifle. What did that one death lead to?",
-     "said": "Yes. All of Europe. They hung flowers on our train, and I told my mother it would be over quickly."
+     "said": "Yes. All of Europe. I told my mother I would be home soon."
     },
     {
      "term": "Triple Entente",
+     "page": "482",
      "wrong": [
       "Bloc of Germany, Austria-Hungary and Italy",
       "Bloc of Britain, France and Italy",
       "Bloc of Russia, France and Austria-Hungary"
      ],
-     "why": "France wanted to escape isolation, and Britain worried about the growing German navy.",
+     "why": "France wanted to escape isolation, and Britain worried about Germany's large navy.",
      "lead": "The officers drew two sides on a map. One was the Triple Entente. I should know this. What was it?",
      "said": "Yes, those three. On the map it was only ink. Nobody drew the boys on either side.",
      "ask": "What was the Triple Entente?"
     },
     {
      "term": "Balkan nationalism",
+     "page": "482, 483",
      "wrong": [
-      "Push to unite the Balkans under Austrian rule",
-      "Ottoman drive to win back its lost Balkan lands",
-      "Agreement by Balkan states to share land peacefully"
+      "Alliance of small Balkan states that kept the peace",
+      "Race between great powers to build bigger navies",
+      "Austrian plan to give up its southern Slav lands"
      ],
-     "why": "New Balkan nations grew up as Ottoman power declined, and Austria feared for its own southern Slavs.",
+     "why": "New nations grew up as Ottoman power fell, and Austria worried because it had many southern Slavs.",
      "lead": "My teacher spoke of Balkan nationalism. I was looking out of the window. What was it?",
      "said": "Yes, new countries. I could not find them on a map, and still I was sent to war over them.",
      "ask": "What was Balkan nationalism?"
     },
     {
      "term": "Triple Alliance",
+     "page": "482",
      "wrong": [
       "Bloc of Britain, Russia and France",
       "Bloc of Germany, Austria-Hungary and Russia",
       "Bloc of Germany, Italy and the Ottoman Empire"
      ],
-     "why": "Germany dropped its tie with Russia after 1890, so by 1907 it stood with Austria-Hungary and Italy.",
+     "why": "Germany dropped its tie with Russia after 1890. By 1907 most of Europe was in one of two blocs.",
      "lead": "On the train someone counted the Triple Alliance on three fingers. I have lost the names. What was it?",
      "said": "Yes, those three. Three against three. It sounded fair when they said it.",
      "ask": "What was the Triple Alliance?"

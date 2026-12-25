@@ -22,43 +22,47 @@
    "questions": [
     {
      "cause": "The occupation broke up big estates",
-     "why": "Tenants had once given much of their crop to a landlord. Now they farmed for themselves.",
-     "lead": "My parents rented a rice field all their lives. Then the Americans broke up the big estates. What came of it?",
+     "page": "850",
+     "why": "The Americans wanted a more democratic Japan. The new owners soon became conservative voters.",
+     "lead": "My parents farmed a small field. Then the Americans broke up the big estates. What came of it?",
      "said": "Yes, their own field. Father walked all around the edge of it, twice."
     },
     {
      "term": "Occupation of Japan",
+     "page": "850, 851",
      "wrong": [
-      "Soviet rule that split Japan into two countries",
-      "Army rule that led Japan into China and then the wider war",
-      "Wartime rule that sent women into the factories"
+      "Rule by one party that kept power in Japan into the 1990s",
+      "War in Korea fought by American and other troops",
+      "Control of industry by huge business groups"
      ],
-     "why": "It lasted until 1952. It also wrote a new constitution that gave power to parliament.",
-     "lead": "Tall American soldiers ate my noodles with forks. The occupation. What was it?",
+     "why": "It lasted until 1952. A new constitution put parliament in charge.",
+     "lead": "American soldiers ate my noodles with forks. The occupation. What was it?",
      "said": "Yes, and I voted! I wore my good kimono, and I told nobody who I chose.",
      "ask": "What was the occupation of Japan?"
     },
     {
      "term": "Douglas MacArthur",
+     "page": "850, 852",
      "wrong": [
-      "American admiral who forced Japan to open its ports",
-      "Japanese general who ran the wartime government",
-      "American president who ended the war with Japan"
+      "American president who sent troops to Korea",
+      "Chinese leader who won the war with the Nationalists",
+      "General who fought the French in Vietnam"
      ],
-     "why": "He told Japan's leaders what to reform, and he let the emperor stay as a symbol.",
-     "lead": "Every day a car drove past with one man in dark glasses. MacArthur. Who was he?",
+     "why": "He worked quickly to change Japan's government, and he later led troops in the Korean War.",
+     "lead": "Every day a car drove past with one man in the back. MacArthur. Who was he?",
      "said": "Yes, the general. He never stopped for noodles. His loss.",
      "ask": "Who was Douglas MacArthur?"
     },
     {
      "term": "Zaibatsu",
+     "page": "850, 851",
      "wrong": [
-      "Small farm families who got land after the war",
-      "Shinto priests who lost their pay from the state",
-      "Army officers put on trial after the war"
+      "Small farmers who got land from the big estates",
+      "Unions for the workers of one Japanese company",
+      "Huge firms in South Korea, such as Hyundai"
      ],
-     "why": "The breakup did not last. Big business soon came back together and helped the economy boom.",
-     "lead": "My brother worked for a company so big it owned the bank, the ships and the mine. A zaibatsu. What was it?",
+     "why": "The breakup had little effect, because big business soon came together again.",
+     "lead": "My brother worked for a zaibatsu. He was very proud, and very tired. What was it?",
      "said": "Yes, one of those. They cut it into pieces. Then the pieces found each other again.",
      "ask": "What were the zaibatsu?"
     }
@@ -87,32 +91,36 @@
    "questions": [
     {
      "cause": "Villages cut trees to fuel backyard furnaces",
-     "why": "Without trees the rain washed the soil away, right when China needed more food.",
-     "lead": "They told every village to make steel, and we fed the trees to the fire. What did that lead to?",
-     "said": "Yes, the hills washed into the river. I am a smith. That steel could not make a spoon."
+     "page": "867",
+     "why": "China's forests were already thin, and bare soil washed away.",
+     "lead": "They told us to make steel, and we fed the trees to the fire. What did that lead to?",
+     "said": "Yes, the soil washed into the river. I am a smith, and I was ashamed of those furnaces."
     },
     {
      "cause": "A campaign wiped out the sparrows",
-     "why": "Sparrows ate some seed, but they ate far more insects.",
-     "lead": "We banged pots until the sparrows fell out of the sky. All of them. What did that lead to?",
+     "page": "867",
+     "why": "The birds had eaten seeds, but the insects did far more harm.",
+     "lead": "They told us to get rid of the sparrows, and we did. What did that lead to?",
      "said": "Yes, the insects came. It was so quiet, and then all we could hear was chewing."
     },
     {
      "cause": "The Great Leap failed and drought struck",
-     "why": "It was the worst famine of the communist years, and millions died.",
-     "lead": "The leaders reported wonderful harvests. I had seen the fields. What came of it?",
+     "page": "866",
+     "why": "It was the worst famine of the communist years in China.",
+     "lead": "The Great Leap failed, and then no rain came. What came of it?",
      "said": "Yes. My wife gave me her bowl and said she had eaten. She had not."
     },
     {
      "term": "Communes",
+     "page": "866",
      "wrong": [
-      "Small family farms given to peasants after the war",
-      "City offices that set the price of grain",
-      "Factories that the Soviets built for China"
+      "Small furnaces where villagers made steel",
+      "Large steel plants built in the cities",
+      "Private plots where families grew their own food"
      ],
-     "why": "Leaders ran every part of life in them, from work and meals to child care.",
-     "lead": "They put twenty villages into one, and we all ate in one big hall. A commune. What was it?",
-     "said": "Yes, brigades. A bell to wake, a bell to eat, a bell to work. I had made the bell.",
+     "why": "Leaders controlled every part of the members' lives.",
+     "lead": "They put our whole village into a commune. What was it?",
+     "said": "Yes, brigades. A bell to wake, a bell to work. I had made the bell.",
      "ask": "What were the communes?"
     }
    ]
@@ -139,38 +147,42 @@
    "questions": [
     {
      "cause": "The Viet Minh gave land and famine aid",
-     "why": "In the famine of 1944 and 1945 the French and Japanese did little, and the Viet Minh helped.",
-     "lead": "In the hungry year the Viet Minh brought rice to my village. Nobody else came. What did that lead to?",
-     "said": "Yes, we helped them. You do not forget who brought the rice."
+     "page": "874",
+     "why": "The Viet Minh really did make the changes they had promised, and people trusted them.",
+     "lead": "In the terrible famine the Viet Minh helped my village. What did that lead to?",
+     "said": "Yes, we stood with them. You do not forget who fed you."
     },
     {
      "cause": "The Viet Minh took Dien Bien Phu",
-     "why": "France had lost its best fortress and its will to fight. Talks at Geneva drew a line across Vietnam.",
-     "lead": "I pushed a bicycle over the mountains, loaded with rice, for Dien Bien Phu. We won. What did it lead to?",
-     "said": "Yes, the French left. And then a line on a map, with my sister on the other side."
+     "page": "874",
+     "why": "The fortress fell in 1954. Elections for all of Vietnam were promised within two years.",
+     "lead": "My son fought at Dien Bien Phu, and we won. What did it lead to?",
+     "said": "Yes, the French left. And then my sister and I were in two different countries."
     },
     {
      "term": "Vo Nguyen Giap",
+     "page": "874",
      "wrong": [
-      "Emperor who built a strong army and ruled from Hue",
-      "French general who lost the great fortress",
-      "Leader of the south who was backed by the U.S."
+      "Emperor who won all of Vietnam in 1802",
+      "President of the south who was backed by the U.S.",
+      "Leader who declared Vietnam independent in Hanoi"
      ],
-     "why": "He had been a teacher. He avoided big battles until his army was ready for one.",
-     "lead": "A small man in a plain uniform thanked us for the rice. They said it was Giap himself. Who was he?",
-     "said": "Yes, the general! He looked like a teacher. My bicycle was next to his boots.",
+     "why": "His way of fighting made up for the better weapons of the French and the Japanese.",
+     "lead": "My son served under Giap. He said it as if I should know. Who was he?",
+     "said": "Yes, the general! My son stood a little taller when he said that name.",
      "ask": "Who was Vo Nguyen Giap?"
     },
     {
      "term": "Ngo Dinh Diem",
+     "page": "875",
      "wrong": [
-      "Communist leader who declared Vietnam independent in Hanoi",
+      "Communist who declared Vietnam independent in Hanoi",
       "General who beat the French at Dien Bien Phu",
-      "Emperor who united Vietnam long ago"
+      "Emperor who made Hue the capital long ago"
      ],
-     "why": "The planned vote for all of Vietnam never came, and many in the south turned against him.",
+     "why": "Communists could not run against him, and most Vietnamese never felt close to him.",
      "lead": "My sister wrote to me from the south about a new president. Diem. Who was he?",
-     "said": "Yes, him. She wrote that he won with more votes than there were voters.",
+     "said": "Yes, him. She wrote that she had not even been asked.",
      "ask": "Who was Ngo Dinh Diem?"
     }
    ]

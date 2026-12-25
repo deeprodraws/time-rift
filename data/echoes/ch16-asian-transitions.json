@@ -20,37 +20,41 @@
    "questions": [
     {
      "cause": "Calicut's merchants sneered at Portuguese goods",
-     "why": "The Portuguese had little that Asian merchants wanted, so precious metal was all they could trade with.",
+     "page": "408, 411",
+     "why": "The Portuguese had brought little else that Asian merchants wanted.",
      "lead": "I carried bales on this dock. The new captain showed his goods, and our merchants sneered. What came of it?",
-     "said": "Yes, silver! I carried the pepper down to his ship myself. He did not look happy."
+     "said": "Yes, his silver! I carried the goods down to his ship myself. He did not look happy."
     },
     {
      "term": "Monsoon winds",
+     "page": "410",
      "wrong": [
-      "Sea currents that carried ships around southern Africa",
-      "Storms that sank most ships on the open sea",
-      "Steady winds that blew the same way all year"
+      "Huge war fleets of Chinese junks",
+      "Portuguese ships that could sail against the wind",
+      "Towns and landmarks that sailors steered by"
      ],
      "why": "With the ships and tools sailors had, these winds decided the main trade routes in Asia.",
-     "lead": "My whole year turned on the winds. The harbor filled, and then it emptied. The monsoon winds. What were they?",
-     "said": "Yes, by season. When the wind turned, the ships went home and I slept for a week.",
+     "lead": "My whole life turned on the winds. The monsoon winds. What were they?",
+     "said": "Yes, that is it. My mother always knew when the wind would turn. I never did.",
      "ask": "What were the monsoon winds?"
     },
     {
      "term": "Coasting",
+     "page": "410",
      "wrong": [
-      "Crossing the open sea and steering by a compass",
-      "Waiting in port until the winds turned around",
-      "Carrying other people's goods from port to port for a fee"
+      "Crossing the open sea with the help of a compass",
+      "Raiding coastal towns to control the spice trade",
+      "Buying cloth in one port to sell it in another"
      ],
-     "why": "Much Asian sailing was done this way. Arab and Chinese ships with compasses could also cross open water.",
-     "lead": "The small boats came here by coasting. I knew that word once. What did it mean?",
-     "said": "Yes, by the shore. My cousin sailed that way. He could name every temple on the coast.",
+     "why": "Arab and Chinese ships could cross open water, but even they liked the known routes along the coast.",
+     "lead": "Many boats came here by coasting. I knew that word once. What did it mean?",
+     "said": "Yes, by the shore. My cousin sailed that way. He could name every town on the coast.",
      "ask": "What was coasting?"
     },
     {
      "cause": "Portuguese ships had better guns and sails",
-     "why": "Few Asian fleets could match their firepower, and nobody had expected them.",
+     "page": "412",
+     "why": "Apart from China's great war fleets, no Asian ships could stand up to them.",
      "lead": "The strangers came back with more ships and more guns. What did that lead to? It is all smoke in my head.",
      "said": "Yes, guns. I had never been afraid of a trading ship before."
     }
@@ -80,38 +84,42 @@
    "questions": [
     {
      "cause": "Everyone wanted China's silk, tea and porcelain",
-     "why": "Foreign buyers had few goods that China wanted, so they paid in silver from the Americas.",
+     "page": "418",
+     "why": "People across Asia and Europe wanted China's goods, so the trade ran in China's favor.",
      "lead": "I kept the account books. Every page was silk, tea and porcelain going out. So what came in?",
-     "said": "Yes, silver! Boxes of it, from mountains I will never see. I counted until my eyes hurt."
+     "said": "Yes, silver! I counted it until my eyes hurt."
     },
     {
      "cause": "Eunuchs cut weak Ming emperors off from the world",
-     "why": "The emperors stopped hearing bad news, so nobody fixed the problems or punished the thieves.",
-     "lead": "I wrote reports for the emperor. The eunuchs took them at the door. What did that lead to?",
-     "said": "Yes, decay. I found my reports years later in a storeroom. Nobody had opened them."
+     "page": "424",
+     "why": "Officials stayed corrupt for decades, and that wore away the foundations of the empire.",
+     "lead": "The eunuchs ran the palace, and the emperor grew more and more alone. What did that lead to?",
+     "said": "Yes, decay. I copied neat reports all day, and I wondered if anyone read them."
     },
     {
      "term": "Matteo Ricci",
+     "page": "423",
      "wrong": [
-      "Jesuit who converted low-caste fishers on India's coast",
-      "Jesuit who lived like a brahman to win high-caste Hindus",
-      "Friar who worked on farms in the Philippine islands"
+      "Jesuit who converted poor fishers on the coast of India",
+      "Jesuit who tried to convert India's upper classes first",
+      "Friar who converted local leaders in the Philippines"
      ],
-     "why": "His clocks, calendars and maps impressed the scholar-gentry, but he won few converts.",
-     "lead": "A foreigner with a long beard used to pass my desk. Matteo Ricci. Who was he?",
-     "said": "Yes, the clocks! I still remember the first one ringing. I hid under my desk.",
+     "why": "His skill amazed the scholar-gentry, but he won few converts.",
+     "lead": "A foreigner used to pass my desk. Matteo Ricci. Who was he?",
+     "said": "Yes, the clocks! The first time one rang, I hid under my desk.",
      "ask": "Who was Matteo Ricci?"
     },
     {
      "term": "Scholar-gentry",
+     "page": "418",
      "wrong": [
-      "Rich merchants who ran the trade of the southern ports",
-      "Palace servants who chose who could see the emperor",
-      "Army officers who guarded the northern border"
+      "Merchants who grew rich on trade with Europe",
+      "Eunuchs who ran life inside the Forbidden City",
+      "Jesuits who fixed clocks at the Ming court"
      ],
-     "why": "Their sons studied for years to pass the state examinations and become officials.",
-     "lead": "I studied for years to join them, and I failed twice. The scholar-gentry. Who were they?",
-     "said": "Yes, them. My mother sold a field to pay for my books. I never told her my marks.",
+     "why": "They rose again under the Ming. Men took long, hard state exams to become officials.",
+     "lead": "I sat the exam to join them, days in one tiny room, and I failed twice. The scholar-gentry. Who were they?",
+     "said": "Yes, them. My mother was so proud when I went in. I never told her my marks.",
      "ask": "Who were the scholar-gentry?"
     }
    ]
@@ -138,33 +146,37 @@
    "questions": [
     {
      "term": "Deshima",
+     "page": "430",
      "wrong": [
-      "Capital city where the Tokugawa shoguns ruled",
-      "Port on the Malay peninsula that the Dutch captured",
-      "Dutch headquarters on the island of Java"
+      "Capital city where the daimyo spent half the year",
+      "Town on Java where the Dutch had their base",
+      "Port that the Dutch captured from the Portuguese"
      ],
-     "why": "When Japan closed itself off, Dutch traders were allowed to stay only on this one small island.",
-     "lead": "I crossed a little bridge to work each day. Deshima, we called it. What was it?",
-     "said": "Yes, the island. The Dutch could see our whole city from there, and never walk in it.",
+     "why": "Japan wanted to stop the spread of Christianity, so Dutch traders had to stay on this small island.",
+     "lead": "I went out to Deshima every day to speak for the traders. What was it?",
+     "said": "Yes, the island. I could go home at night. The Dutch had to stay.",
      "ask": "What was Deshima?"
     },
     {
      "cause": "Daimyo had to live half of each year at Edo",
-     "why": "Moving a whole household every year cost a fortune, and at Edo the lords were easy to watch.",
-     "lead": "The great lords marched past every year, always to Edo. What did that lead to?",
-     "said": "Yes, watched and poor. My lord sold his best horses to pay for one trip."
+     "page": "428",
+     "why": "At Edo the shogun could check on them, and moving a whole household every year cost a lot.",
+     "lead": "The great lords had to go to Edo, year after year. What did that lead to?",
+     "said": "Yes, watched, and poorer. I moved house once with three boxes, and that was bad enough."
     },
     {
      "cause": "Portuguese guns reached Japan",
-     "why": "Japan got firearms in the 1540s, and Nobunaga was one of the first leaders to use many of them.",
-     "lead": "My grandfather saw the first gun the Portuguese brought. What did those guns lead to?",
-     "said": "Yes, our own guns. He was a sword maker. He learned a new trade in one winter."
+     "page": "427, 429",
+     "why": "The first guns came in the 1540s. Nobunaga was one of the first samurai leaders to use many of them.",
+     "lead": "My grandfather saw one of the first guns the Portuguese brought. What did those guns lead to?",
+     "said": "Yes, our own guns. Grandfather made swords. He did not like the noise at all."
     },
     {
      "cause": "Japanese converts refused their overlords' orders",
-     "why": "The rulers feared that Christians would obey their church before their lords.",
+     "page": "430",
+     "why": "Hideyoshi feared that the new faith was a threat to the social order.",
      "lead": "My neighbors became Christians, and some would not obey their lord. What happened then?",
-     "said": "Yes, the priests had to go. My neighbors stopped singing after that. I missed it."
+     "said": "Yes, the priests were told to go. My neighbors stopped singing after that. I missed it."
     }
    ]
   }

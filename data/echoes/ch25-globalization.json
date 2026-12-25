@@ -22,42 +22,46 @@
    "questions": [
     {
      "cause": "Jet planes and satellites sped up travel and calls",
-     "why": "Workers, music, goods and news could now cross the world in hours or seconds.",
+     "page": "734",
+     "why": "Regular jet flights began in 1948, and satellites carried phone calls and television pictures.",
      "lead": "People paid me to write to sons far away. Then came jets and satellites. What did they lead to?",
      "said": "Yes, so close! They could hear their sons laugh. Nobody needed my pen, and I was glad."
     },
     {
      "term": "World Wide Web",
+     "page": "734",
      "wrong": [
-      "Group of satellites that carried phone calls",
-      "Cable under the sea that carried telegrams",
-      "Company that sold the first home computers"
+      "Body that ran the system of satellites",
+      "First satellite in space, sent up by the Soviet Union",
+      "Rule that let nations trade with fewer taxes"
      ],
-     "why": "It spread in the 1990s and made the Internet easy for ordinary people to use.",
-     "lead": "My nephew sat me at a glowing screen and typed three letters, all w. The World Wide Web. What is it?",
-     "said": "Yes, instant. My letters took two weeks. I used to say they were better for it.",
+     "why": "It came in 1990, and later social media let people send messages in an instant too.",
+     "lead": "My nephew sat me down at a screen. The World Wide Web, he said. What is it?",
+     "said": "Yes, instant. My letters took so long. I used to say they were better for it.",
      "ask": "What is the World Wide Web?"
     },
     {
      "term": "Intelsat",
+     "page": "734",
      "wrong": [
-      "Soviet satellite that was the first in space",
-      "Airline that flew workers to the Gulf",
-      "Agency that set the rules for world trade"
+      "Soviet satellite that went up in 1957",
+      "Regular jet route from London to Johannesburg",
+      "Television channel that played music for India"
      ],
-     "why": "By the mid 1960s it made calls and live television between continents much easier.",
-     "lead": "The dish on that roof listens to the sky. The man who put it up said Intelsat. What was that?",
+     "why": "By the mid 1960s it made phone calls between countries much easier.",
+     "lead": "My neighbor says our phone calls fly through the sky. Something called Intelsat. What was that?",
      "said": "Yes, up there. I always waved at the brightest one. It was probably a star.",
      "ask": "What was Intelsat?"
     },
     {
      "term": "Channel V",
+     "page": "732",
      "wrong": [
-      "State news channel shown only in Hindi",
-      "Film studio that made musicals for all India",
-      "Radio station for workers in the Gulf"
+      "Indian contest to choose a beauty queen",
+      "Indian firms that made computer software",
+      "Indian phone service for American companies"
      ],
-     "why": "Global media often changed to fit local taste, and mixed Indian music with songs from abroad.",
+     "why": "It gave people in Kerala new contact with the outside world.",
      "lead": "My granddaughter danced in front of the television all day. Channel V, she said. What was it?",
      "said": "Yes, that noise. I complained about it every day. I knew all the songs.",
      "ask": "What was Channel V?"
@@ -88,38 +92,42 @@
    "questions": [
     {
      "cause": "Wages were lower in Mexico",
-     "why": "Workers there earned about a tenth of U.S. pay, and the rules on pollution were looser.",
-     "lead": "I put doors on cars for twenty years. Then they said wages were lower in Mexico. What did that lead to?",
+     "page": "737",
+     "why": "Pay there was barely 10 percent of what workers earned in the United States.",
+     "lead": "I put doors on cars for years. Then they said wages were lower in Mexico. What did that lead to?",
      "said": "Yes, my job moved. I hope whoever got my locker liked the sticker on it."
     },
     {
      "cause": "Wages were lower and English was spoken in India",
-     "why": "Calls had become so cheap that someone in India could help a customer in the United States.",
-     "lead": "My daughter answered phones. Then the company looked at India. What did that lead to?",
+     "page": "737",
+     "why": "Better communications let companies divide their work among many countries.",
+     "lead": "My daughter answered phones for a company. Then the company looked at India. What did that lead to?",
      "said": "Yes, hers too. She called once to complain, and ended up talking for an hour."
     },
     {
      "term": "Multinational company",
+     "page": "736",
      "wrong": [
-      "Firm owned by the governments of several nations",
-      "Firm that sells only goods made at home",
-      "Firm that lends money to nations in debt"
+      "Agreement on free trade across North America",
+      "Body where many nations meet to keep the peace",
+      "Union of workers in one kind of factory"
      ],
-     "why": "One car could have parts from many countries, each made wherever it cost least.",
+     "why": "Such firms looked for cheap labor and weak rules on pollution. One car had parts from many lands.",
      "lead": "My boss's boss's boss lived across an ocean. A multinational company. What does that mean?",
      "said": "Yes, everywhere at once. I asked where the head office was. Nobody was sure.",
      "ask": "What is a multinational company?"
     },
     {
      "term": "Guest workers",
+     "page": "737",
      "wrong": [
-      "Tourists who took short jobs to pay for a trip",
-      "Managers sent abroad to run new factories",
-      "Students paid to study in the United States"
+      "Indians who answered phones for American firms",
+      "Mexicans who worked in U.S. factories near the border",
+      "People who marched against world trade in Seattle"
      ],
-     "why": "Europe needed workers in the 1950s and 1960s, and many who came for a while stayed for good.",
-     "lead": "A sailor here had an uncle building cars in Germany, far from home. A guest worker. What were they?",
-     "said": "Yes, guests. He said his uncle stayed for thirty years. That is a long visit.",
+     "why": "They began to come in the 1950s and 1960s. Travel was easier, and many visited home again.",
+     "lead": "A sailor here told me his uncle was a guest worker, far from home. What were they?",
+     "said": "Yes, guests. He said his uncle came home every summer with presents for everyone.",
      "ask": "Who were the guest workers?"
     }
    ]
@@ -147,36 +155,40 @@
    "questions": [
     {
      "cause": "China opened its economy after Mao's death",
-     "why": "From 1978 leaders allowed more private business and foreign trade, and exports grew fast.",
-     "lead": "My street was all bicycles. Then Mao died and the doors opened. What did that lead to?",
-     "said": "Yes, so fast! I fixed bicycles, then motorbikes. Then they paved over my shop."
+     "page": "734, 745",
+     "why": "From 1978 leaders welcomed contact with the world and encouraged private business.",
+     "lead": "My street was so quiet. Then China opened its doors. What did that lead to?",
+     "said": "Yes, so fast! They built a wide new road, right over my old shop."
     },
     {
      "cause": "China burned more and more coal",
-     "why": "Coal ran the new factories and power plants, and its gases trap heat around the whole world.",
-     "lead": "Every new factory burned coal. I wiped black dust off my tools each night. What did it lead to?",
+     "page": "745",
+     "why": "China became the largest coal-mining nation and put growth ahead of the environment.",
+     "lead": "I wiped black dust off my tools every night. China burned so much coal. What did it lead to?",
      "said": "Yes, for the whole world. I thought the dust was only my problem."
     },
     {
      "term": "Yellow Dragon",
+     "page": "745",
      "wrong": [
-      "Name for the walls around old Chinese cities",
-      "Name for the fast trains between Chinese cities",
-      "Name for the river that floods north China"
+      "Name for the fast growth of China's economy",
+      "Name for the coal mines of China",
+      "Name for the dirty water near Chinese factories"
      ],
-     "why": "Factories grew faster than the rules that were meant to keep the air clean.",
+     "why": "Leaders put growth ahead of the environment, and the water was badly polluted too.",
      "lead": "Some mornings I could not see across the street. We said the Yellow Dragon had come. What was it?",
      "said": "Yes, the bad air. My grandson drew the sun, and he made it brown.",
      "ask": "What was the Yellow Dragon?"
     },
     {
      "term": "One-child policy",
+     "page": "747",
      "wrong": [
-      "Chinese rule that sent one child per family to farms",
-      "Chinese rule that paid for one child's schooling",
-      "Chinese rule that let one child move to the city"
+      "Chinese rule that opened the nation to world trade",
+      "Chinese rule that allowed more private business",
+      "Chinese rule that put growth before clean air"
      ],
-     "why": "It slowed population growth, and it also left China with many old people and fewer young ones.",
+     "why": "It began in 1978 and lasted into the early 2000s. Birth rates were falling in many other lands too.",
      "lead": "I had five brothers. My son had none, because of the one-child policy. What was it?",
      "said": "Yes, just one. We spoiled him terribly. He had a very shiny bicycle.",
      "ask": "What was the one-child policy?"

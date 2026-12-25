@@ -20,33 +20,42 @@
    },
    "questions": [
     {
-     "cause": "Soviets said they would not interfere in the bloc",
-     "why": "For forty years people had feared Soviet tanks. Without them, the old leaders could not hold on.",
-     "lead": "I heard it on the radio. Moscow would not send the tanks this time. What did that lead to?",
-     "said": "Yes, one after another! I played all night on top of the Wall. My fingers were blue."
+     "term": "Glasnost",
+     "page": "885",
+     "wrong": [
+      "Gorbachev's plan to change how the economy worked",
+      "Loose union that replaced the Soviet Union",
+      "Soviet deal with America to limit missiles"
+     ],
+     "why": "It let people speak up, and Eastern Europe soon pushed for changes of its own.",
+     "lead": "There was a Russian word going around, even here. Glasnost. What was it?",
+     "said": "Yes, openness! I played what I liked that year, as loud as I liked.",
+     "ask": "What was glasnost?"
     },
     {
      "term": "Solidarity",
+     "page": "888",
      "wrong": [
-      "East German marches that began in the churches",
-      "Soviet plan to keep the Eastern bloc together",
-      "Czech writers who led their nation to freedom"
+      "East German government that fell in 1989",
+      "Soviet parliament that was given real power",
+      "Loose union of the former Soviet republics"
      ],
-     "why": "It was crushed in the early 1980s, but it lived on and won Poland's free vote in 1989.",
-     "lead": "A Polish friend wore a little red badge under his coat. Solidarity. What was it?",
-     "said": "Yes, workers and priests, together. He gave me the badge that night.",
+     "why": "It had begun ten years earlier, and it became the strongest political force in Poland.",
+     "lead": "A Polish friend wore a little badge under his coat. Solidarity. What was it?",
+     "said": "Yes, that one. He gave me the badge the night the Wall was opened.",
      "ask": "What was Solidarity?"
     },
     {
      "term": "Mikhail Gorbachev",
+     "page": "885",
      "wrong": [
-      "Polish labor leader who won the first free vote",
-      "East German leader who had the Wall built",
-      "Russian leader who announced the end of the USSR"
+      "Russian leader who stood up to the coup of 1991",
+      "Russian president who was named in 1999",
+      "American president who eased tensions with Moscow"
      ],
-     "why": "He came to power in 1985 and hoped that reform would save the Soviet system.",
-     "lead": "The crowd here shouted for Gorbachev, a Soviet leader! I never thought I would hear that. Who was he?",
-     "said": "Yes, Gorby! He wanted to fix his house. He opened the door, and we all ran out.",
+     "why": "He came to power in 1985 and replaced some of the old party leaders.",
+     "lead": "The whole street talked about one Soviet leader. Gorbachev. Who was he?",
+     "said": "Yes, him! I played him a tune, though he was much too far away to hear it.",
      "ask": "Who was Mikhail Gorbachev?"
     }
    ]
@@ -73,36 +82,40 @@
    "questions": [
     {
      "cause": "Gorbachev allowed openness and criticism",
-     "why": "Once people could speak, they also spoke about freedom for their own nations.",
-     "lead": "I swept up newspapers for forty years, and suddenly they were worth reading. What did openness lead to?",
+     "page": "887",
+     "why": "The economy was still doing badly, and many peoples wanted more freedom from Moscow.",
+     "lead": "I swept up newspapers for years, and suddenly they were worth reading. What did openness lead to?",
      "said": "Yes, everyone had something to say! I read every page before I swept it."
     },
     {
      "cause": "Military and police tried to seize power in Moscow",
-     "why": "The crowds stood up to the tanks, and afterward people looked to Yeltsin more than to Gorbachev.",
-     "lead": "In August 1991 there were tanks beside my flower beds. What came of it?",
-     "said": "Yes, we all went out. I told a tank driver to get off my grass. He did."
+     "page": "890",
+     "why": "The coup came in the summer of 1991. Yeltsin stood up to it and became the leading figure.",
+     "lead": "One summer the army and police tried to take over, right here in my city. What came of it?",
+     "said": "Yes, we all went out. I took my broom with me. I felt braver with it."
     },
     {
      "term": "Perestroika",
+     "page": "886",
      "wrong": [
-      "Gorbachev's openness and freedom to criticize",
-      "Stalin's five-year plans for heavy industry",
-      "Yeltsin's war against the rebels in Chechnya"
+      "Gorbachev's policy of openness and free speech",
+      "Gorbachev's deal with America to limit missiles",
+      "Gorbachev's new parliament with real power"
      ],
-     "why": "It moved too slowly to fill the shops, and shortages grew worse.",
+     "why": "Farmers could now lease land for 50 years, and foreign investment was welcome.",
      "lead": "There were two new words that everyone said. One was openness. The other was perestroika. What was it?",
-     "said": "Yes, the economy. The shop on my corner got a new sign. It did not get any sausages.",
+     "said": "Yes, the economy. The shop on my corner got a new sign. I still waited in line.",
      "ask": "What was perestroika?"
     },
     {
      "term": "Commonwealth",
+     "page": "890, 891",
      "wrong": [
       "Military alliance of the Soviets and Eastern Europe",
-      "Trade bloc that Eastern European nations joined",
-      "New parliament that Gorbachev gave real power"
+      "European group that shares one kind of money",
+      "Soviet parliament that got new powers in 1988"
      ],
-     "why": "Most of the republics were independent now, and they soon disagreed about money and the army.",
+     "why": "Its members soon disagreed about money and about who controlled the army.",
      "lead": "I went to bed in the Soviet Union and woke up in something else. A commonwealth. What was it?",
      "said": "Yes, a loose sort of thing. I still had to sweep the leaves. They were the same leaves.",
      "ask": "What was the Commonwealth?"
@@ -133,30 +146,33 @@
    "questions": [
     {
      "cause": "Rights groups abroad publicized abuses",
-     "why": "Governments that wanted aid and trade had to worry about what the world would say.",
-     "lead": "For years we could only whisper. Then groups in other countries printed our stories. What did that lead to?",
+     "page": "882",
+     "why": "Two activists said that without help from abroad, they would have been killed years before.",
+     "lead": "For years we could only whisper. Then groups in other countries told our story. What did that lead to?",
      "said": "Yes, harder to hide. Someone far away knew my brother's name. That mattered to me."
     },
     {
      "term": "Juan José Gerardi",
+     "page": "881",
      "wrong": [
-      "Guatemalan president whose land reform led to a coup",
-      "Salvadoran archbishop killed for defending the poor",
-      "Guatemalan general who ruled by force"
+      "Guatemalan rebel who signed the peace deal of 1996",
+      "Guatemalan president who was overthrown in a coup",
+      "Guatemalan activist who was saved by help from abroad"
      ],
-     "why": "His report in 1998 gathered the stories of thousands of people who suffered in the war.",
+     "why": "His report said the government had committed 90 percent of the abuses in the civil war.",
      "lead": "I sold candles to Bishop Gerardi. He wrote down what had happened to us. Who was he?",
      "said": "Yes, the bishop. I ran out of candles that week. I gave the last ones away.",
      "ask": "Who was Bishop Gerardi?"
     },
     {
      "term": "Americas Watch",
+     "page": "882",
      "wrong": [
-      "News agency that the Guatemalan army controlled",
-      "Trade group of coffee and banana sellers",
-      "Army school that trained Central American soldiers"
+      "Church commission that looked into the civil war",
+      "Army group that crushed protests in Guatemala",
+      "Peace deal that ended the war in Guatemala"
      ],
-     "why": "Its reports helped turn world opinion against governments that hurt their own people.",
+     "why": "Activists in Guatemala said that help from groups like this kept them alive.",
      "lead": "A woman with a notebook sat with me for a whole day. She came from Americas Watch. What was that?",
      "said": "Yes, that was it. She wrote every word. She asked me how to spell his name.",
      "ask": "What was Americas Watch?"

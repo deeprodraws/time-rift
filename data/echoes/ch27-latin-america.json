@@ -21,31 +21,35 @@
    "questions": [
     {
      "cause": "Arbenz moved to take unused estate land",
-     "why": "United Fruit was the biggest foreign company here, and it had friends in the U.S. government.",
+     "page": "796",
+     "why": "United Fruit was the biggest foreign company in Guatemala, and the plan was aimed at its land.",
      "lead": "President Arbenz wanted the company's empty land for people like me. What did that lead to?",
      "said": "Yes, they turned on him. I had already chosen my field. It had one good tree."
     },
     {
      "cause": "Guatemala lived on coffee and banana exports",
-     "why": "With only two main crops, a bad price far away could ruin a whole year.",
+     "page": "795",
+     "why": "Prices for coffee and bananas changed a lot, and the whole nation depended on them.",
      "lead": "Bananas and coffee, that was all we sold. What did that lead to?",
-     "said": "Yes, up and down. Someone in another country ate fewer bananas, and I ate less too."
+     "said": "Yes, up and down. When the price of bananas fell, so did my supper."
     },
     {
      "cause": "A CIA-helped force invaded Guatemala",
-     "why": "The new rulers were friendly to the company and gave the old owners their land.",
-     "lead": "Planes came over, and Arbenz was gone. What happened to the land?",
-     "said": "Yes, taken back. I had it for one summer. I still dream about that tree."
+     "page": "797",
+     "why": "The new government was friendly to the United States and made a deal with United Fruit.",
+     "lead": "An army came with American help, and Arbenz was gone. What happened to the land?",
+     "said": "Yes, taken back. I still dream about that one good tree."
     },
     {
      "term": "Banana republics",
+     "page": "806",
      "wrong": [
-      "Farm villages where the pickers shared the land",
-      "Islands where only fruit was grown for sale",
-      "New democracies that gave land to the poor"
+      "New governments that shared out land to the poor",
+      "Nations that turned to the Soviet Union for help",
+      "Guerrilla groups that fought against dictators"
      ],
-     "why": "Foreign companies and U.S. leaders often helped to keep such governments in power.",
-     "lead": "Foreigners had a name for countries like mine, and they laughed at it. Banana republics. What did it mean?",
+     "why": "Many were dictatorships, and their nations lived by selling tropical goods.",
+     "lead": "Foreigners had a name for countries like mine. Banana republics. What did it mean?",
      "said": "Yes. It was never a joke to us. I picked the bananas.",
      "ask": "What were banana republics?"
     }
@@ -74,38 +78,42 @@
    "questions": [
     {
      "cause": "Batista returned to power as a corrupt dictator",
-     "why": "He had once been a reformer. After 1952 people lost hope that voting could change things.",
-     "lead": "I voted, and then Batista took power anyway. What did that lead to?",
-     "said": "Yes, a young lawyer with a lot to say. He took my bus once. He talked the whole way."
+     "page": "797",
+     "why": "He had once been a reformer, but by 1952 little of that was left.",
+     "lead": "Batista was back, and he was worse than before. What did that lead to?",
+     "said": "Yes, Castro. My passengers whispered his name at every stop."
     },
     {
      "cause": "Cuba broke with the United States",
-     "why": "America had bought most of Cuba's sugar, so Cuba needed a new friend to buy it.",
-     "lead": "My bus came from America. So did the spare parts. Then we broke with them. What did that lead to?",
-     "said": "Yes, the Soviets. They sent a new bus. It was built for snow."
+     "page": "798",
+     "why": "The United States stopped trade with Cuba and backed an invasion by exiles in 1961.",
+     "lead": "My bus came from America, like so much here. Then we broke with them. What did that lead to?",
+     "said": "Yes, the Soviets. I kept that old bus running with wire and hope."
     },
     {
      "term": "Barbudos",
+     "page": "797, 798",
      "wrong": [
-      "Rich planters who left Cuba for Florida",
-      "Soldiers who guarded Batista's palace",
-      "Cuban exiles who landed to fight Castro"
+      "Cuban exiles who landed on the island in 1961",
+      "Soldiers who fought for the dictator Batista",
+      "Poor workers on Cuba's big sugar estates"
      ],
-     "why": "They fought from the mountains, and in January 1959 they rode into Havana.",
+     "why": "They gathered strength in the mountains, and in January 1959 they brought Batista down.",
      "lead": "My son went up to the mountains and came back with a beard. A barbudo! Who were they?",
      "said": "Yes, the bearded ones. His mother cried, and then she told him to shave.",
      "ask": "Who were the barbudos?"
     },
     {
      "term": "Che Guevara",
+     "page": "797, 798",
      "wrong": [
-      "Chilean president who died when the army took power",
-      "Guatemalan leader who gave land to peasants",
-      "Cuban lawyer who led the revolution and then the state"
+      "Cuban lawyer who led the revolution and then ruled",
+      "Socialist president of Chile who died in 1973",
+      "Elected leader of Guatemala who was overthrown"
      ],
-     "why": "He was a doctor, and he hoped to spread revolution across Latin America.",
-     "lead": "There was another one with Fidel, a doctor with a strange accent. Che, they called him. Who was he?",
-     "said": "Yes, the Argentine. My son kept his picture. Now I see it on shirts.",
+     "why": "He died in 1967 while trying to spread a revolution like the one in Cuba.",
+     "lead": "There was another one beside Fidel. Che, they called him. Who was he?",
+     "said": "Yes, the Argentine. My son kept his picture on the wall.",
      "ask": "Who was Che Guevara?"
     }
    ]
@@ -134,36 +142,40 @@
    "questions": [
     {
      "cause": "Allende pushed land and factory reforms",
-     "why": "Many owners and shopkeepers feared losing what they had, and the United States was against him too.",
+     "page": "790",
+     "why": "He wanted peaceful change, but land was being shared out and workers were taking over factories.",
      "lead": "My customers argued about Allende's reforms in every corner of the shop. What did they lead to?",
      "said": "Yes, half of them were afraid. They still bought books, but they stopped talking to each other."
     },
     {
      "cause": "The military seized power in Chile",
-     "why": "General Pinochet banned parties, and thousands were jailed, tortured or killed.",
-     "lead": "One September morning there were planes above the palace. The army took over. What did that lead to?",
+     "page": "790",
+     "why": "About 3,000 people were killed or disappeared, and more than 80,000 were arrested.",
+     "lead": "One September morning the army took the palace. What did that lead to?",
      "said": "Yes, all those years. I hid eleven books under my floor. I kept every one."
     },
     {
      "term": "Popular Unity",
+     "page": "790",
      "wrong": [
-      "Army group that seized power and closed the congress",
-      "Church group that helped poor families",
-      "Strike by truck owners that stopped all trade"
+      "Pinochet's army rule, which crushed all resistance",
+      "Business leaders' group, which feared the reforms",
+      "Church party's plan, which hoped for slow reforms"
      ],
-     "why": "It joined several left wing parties, and it won the election of 1970 by a small margin.",
+     "why": "Allende was elected in 1970, and his supporters felt that a new era had begun.",
      "lead": "There was singing in this street when Popular Unity won. What was it?",
      "said": "Yes, the songs! I am a terrible singer. I sang.",
      "ask": "What was Popular Unity?"
     },
     {
      "term": "Dirty war",
+     "page": "790, 793",
      "wrong": [
       "War between Argentina and Britain over some islands",
-      "Guerrilla war fought in the hills by peasants",
-      "Border fight between Chile and Argentina"
+      "Failed invasion of Cuba by exiles in 1961",
+      "Che Guevara's guerrilla fight in Bolivia"
      ],
-     "why": "In Argentina the army took thousands of people, and many families never learned what happened.",
+     "why": "In Argentina thousands of people disappeared while the army ruled.",
      "lead": "A friend in Argentina stopped writing to me. People there called it the dirty war. What was it?",
      "said": "Yes. I wrote to him every year on his birthday. I hope someone read them.",
      "ask": "What was the dirty war?"

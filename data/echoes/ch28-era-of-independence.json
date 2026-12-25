@@ -22,44 +22,48 @@
    "questions": [
     {
      "cause": "Green Revolution seeds needed fertilizer and water",
-     "why": "Farmers with money could buy what the new seeds needed. Poor farmers could not.",
-     "lead": "Farmers at my stall talked about new seeds. They needed so much water and fertilizer. What came of it?",
+     "page": "838",
+     "why": "Farmers with money could buy seeds and fertilizer. Poor farmers could not.",
+     "lead": "Farmers at my stall talked about new seeds that needed water and fertilizer. What came of it?",
      "said": "Yes, the rich ones did best. One bought tea for everybody. One had to stop coming."
     },
     {
      "term": "Nonaligned movement",
+     "page": "817, 837",
      "wrong": [
-      "Rich nations' plan to lend money to poor ones",
-      "New nations' plan to join the Soviet side together",
-      "Neighbors' promise to settle border fights with talks"
+      "Oil nations' plan to control their oil together",
+      "New nations' plan to join the Soviet side",
+      "Rich nations' plan to lend money to new ones"
      ],
-     "why": "Leaders like Nehru wanted aid and trade from both sides without joining either.",
-     "lead": "A Russian and an American both drank tea here once. Nehru was a friend to both. What was his idea?",
-     "said": "Yes, neither side. I served them the same tea, in the same cups.",
+     "why": "It began with the Bandung Conference. India took investment from both sides.",
+     "lead": "India was nonaligned, they said. I nodded, and poured the tea. What was that movement?",
+     "said": "Yes, neither side. I serve everyone the same tea, in the same cups.",
      "ask": "What was the nonaligned movement?"
     },
     {
      "term": "Congress Party",
+     "page": "837",
      "wrong": [
-      "Army group that pushed out the prime minister",
-      "Hindu party that wanted old religious customs made law",
-      "Workers' party that wanted all land shared out"
+      "Hindu party that came to power in Delhi in 1997",
+      "Sikh group that wanted a state of its own",
+      "Army officers who took power from a king"
      ],
-     "why": "It had led the freedom struggle, so most voters knew it and trusted it.",
-     "lead": "Every election they came to my stall, with folded hands. The Congress Party. Who were they?",
+     "why": "Nehru and his allies wanted social reform and democracy, and India has kept free elections.",
+     "lead": "Every election they came to my stall and shook my hand. The Congress Party. Who were they?",
      "said": "Yes, Nehru's people. They made many promises. They always paid for the tea.",
      "ask": "What was the Congress Party?"
     },
     {
      "term": "Bangladesh",
+     "page": "816, 830",
      "wrong": [
-      "Indian state where most people are Sikhs",
-      "Mountain land that India and Pakistan both claim",
-      "Island nation south of India"
+      "Land that both India and Pakistan claim",
+      "Island nation to the south of India",
+      "Indian state where Sikhs wanted to break away"
      ],
-     "why": "The two halves of Pakistan were far apart. In 1971 India helped the east win its war.",
-     "lead": "In 1971 many hungry families came over the border. Later they went home to Bangladesh. What was it?",
-     "said": "Yes, a new country. One little boy waved a flag he had drawn himself.",
+     "why": "It came out of a bloody civil war in Pakistan. India helped, and it became a nation in 1972.",
+     "lead": "A family at my stall was going home to Bangladesh. What is it?",
+     "said": "Yes, a new country. Their little boy waved a flag he had drawn himself.",
      "ask": "What is Bangladesh?"
     }
    ]
@@ -88,38 +92,42 @@
    "questions": [
     {
      "cause": "The shah favored foreign investors",
-     "why": "Small shops could not compete, and the merchants had long been close to the religious leaders.",
-     "lead": "I had a small shop in the bazaar. The shah gave all the good business to foreigners. What came of it?",
-     "said": "Yes, we shut our doors, every shop in the bazaar. I had never heard it so quiet."
+     "page": "839, 840",
+     "why": "Small merchants were angry, and they had long been close to the religious leaders.",
+     "lead": "I had a small shop in the bazaar. The shah favored foreigners with money. What came of it?",
+     "said": "Yes, we had all had enough. I locked my shop and went out with the others."
     },
     {
      "cause": "The shah neglected the army's rank and file",
-     "why": "Common soldiers were badly paid and treated, and many felt closer to the crowds than to the shah.",
-     "lead": "My nephew was a soldier with holes in his boots. The shah did not care. What did that lead to?",
-     "said": "Yes, he put his rifle down. An old woman gave him a flower."
+     "page": "840",
+     "why": "He had treated his officers well, but few common soldiers would defend him.",
+     "lead": "My nephew was a common soldier. The shah did not care about men like him. What did that lead to?",
+     "said": "Yes, he would not shoot. My sister cooked for him for a week."
     },
     {
      "term": "Mullah",
+     "page": "839",
      "wrong": [
-      "Title of the chief of the shah's secret police",
       "Title of a leading religious expert in Iran",
-      "Title of a rich landowner in the country"
+      "Title of a small merchant in the bazaar",
+      "Title of the ruler of Iran"
      ],
-     "why": "Mullahs guided daily life in every town, so they could spread the call against the shah.",
+     "why": "Mullahs guided the religious and personal lives of most people in Iran.",
      "lead": "The mullah of my street knew everybody. He knew who was sick and who was sad. What is a mullah?",
      "said": "Yes, the prayer leader. He also knew who had not paid me.",
      "ask": "What is a mullah?"
     },
     {
      "term": "Ayatollah Khomeini",
+     "page": "839, 840",
      "wrong": [
-      "Iraqi leader who attacked Iran for its oil lands",
-      "Minister who took Iran's oil back from the British",
-      "General who would not let his men fire on crowds"
+      "Ruler of Iran who favored foreign investors",
+      "Iraqi leader who took over Kuwait in 1990",
+      "Muslim leader who fought foreign rule in the Sudan"
      ],
-     "why": "Tapes of his sermons were passed from hand to hand, and in 1979 he came home to rule.",
-     "lead": "We passed a tape around the bazaar, hidden in a rolled carpet. It was Khomeini's voice. Who was he?",
-     "said": "Yes, that voice. I mended the carpet twice. The tape was always in it.",
+     "why": "He was in Paris when the crowds called for him. He came to power in 1979.",
+     "lead": "The crowds all called for one man, and he was not even in Iran. Khomeini. Who was he?",
+     "said": "Yes, him. I spoiled a carpet that week. I kept running outside to look.",
      "ask": "Who was Ayatollah Khomeini?"
     }
    ]
@@ -146,44 +154,48 @@
    "questions": [
     {
      "cause": "A world boycott and costly wars hurt South Africa",
-     "why": "With trade cut off and wars going badly, apartheid cost more than its leaders could pay.",
-     "lead": "Other countries stopped buying from South Africa, and there were wars on the border. What did that lead to?",
-     "said": "Yes, he walked out free! I left the washing in the tub and ran to see it on a television."
+     "page": "842",
+     "why": "The economy was weak, and the wars in Namibia and Angola seemed to have no end.",
+     "lead": "Other countries would not trade with South Africa, and the wars cost so much. What did that lead to?",
+     "said": "Yes, he walked out free! I left the washing in the tub."
     },
     {
      "term": "Homelands",
+     "page": "841, 842",
      "wrong": [
-      "Farms that white settlers took from the Zulu",
-      "Neat new towns built for workers near the mines",
-      "Wildlife parks where nobody was allowed to live"
+      "Prisons where black leaders were locked up",
+      "Neighbor lands where South Africa's army fought",
+      "Mining towns kept for white workers and their families"
      ],
-     "why": "Most of the people were given a small part of the land, and some of the worst of it.",
-     "lead": "They put me on a truck and said I was going to my homeland. I was born here! What were the homelands?",
-     "said": "Yes, dust and stones. They called it my home. I had never seen it.",
+     "why": "Most of the people would have been left with a small part of some of the poorest land.",
+     "lead": "They told me I belonged in a homeland. But my home was here! What were the homelands?",
+     "said": "Yes, poor and crowded. They called it mine, and I had never asked for it.",
      "ask": "What were the homelands?"
     },
     {
      "term": "Steve Biko",
+     "page": "842",
      "wrong": [
-      "ANC leader who was freed after 27 years in jail",
-      "Afrikaner leader who began to end apartheid",
-      "Bishop who spoke against apartheid in church"
+      "ANC leader who was freed from prison in 1990",
+      "White president who began to end apartheid",
+      "ANC leader who was sent to prison with Mandela"
      ],
-     "why": "He told young people to be proud of being black, and he died in 1977.",
-     "lead": "My son read Steve Biko under the blanket, with a candle. I was so afraid. Who was he?",
-     "said": "Yes, that young man. My son stood up straighter after he read him.",
+     "why": "The government crushed even peaceful protest and tried to turn black leaders against each other.",
+     "lead": "My son talked about Steve Biko at night, very quietly. I was so afraid. Who was he?",
+     "said": "Yes, that young man. My son stood up straighter when he said his name.",
      "ask": "Who was Steve Biko?"
     },
     {
      "term": "ANC",
+     "page": "842",
      "wrong": [
-      "White political party that wrote the apartheid laws in 1948",
-      "Police force that watched the black townships",
-      "Church group that sent food to the homelands"
+      "White party that lost the vote and gave up power in peace",
+      "Black Consciousness group that Steve Biko helped to lead",
+      "Police spies who tried to divide the black leaders"
      ],
-     "why": "It was banned for thirty years, and in 1994 it won with Nelson Mandela.",
-     "lead": "For thirty years we could not say those letters out loud. ANC. What was it?",
-     "said": "Yes, and I voted for it! I stood in line all day in my best shoes.",
+     "why": "In 1994 its leader, Nelson Mandela, became the first black president.",
+     "lead": "For years it was forbidden. ANC. What was it?",
+     "said": "Yes, and I voted for it! I wore my best shoes.",
      "ask": "What was the ANC?"
     }
    ]

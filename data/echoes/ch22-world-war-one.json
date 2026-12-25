@@ -22,38 +22,42 @@
    "questions": [
     {
      "cause": "Machine guns and artillery favored defense",
-     "why": "Soldiers in trenches could stop almost any attack, so neither side could break through.",
+     "page": "634",
+     "why": "Both sides dug into the ground for protection, and every attempt to break through failed for years.",
      "lead": "Each time they charged, the machine guns began, and then I went out with my stretcher. What did it lead to?",
-     "said": "Yes, stuck. A year of carrying men, and the line was where it started."
+     "said": "Yes, stuck. A year of carrying men, and the line had hardly moved."
     },
     {
      "cause": "Germany planned to strike France through Belgium",
-     "why": "Britain had promised to protect Belgium, which had stayed neutral.",
+     "page": "633",
+     "why": "Britain had promised long before to protect neutral Belgium.",
      "lead": "It began with the Germans marching through Belgium to reach France. What did that lead to?",
-     "said": "Yes, that brought us in. They told my mother we would be home by Christmas."
+     "said": "Yes, that brought us in. I told my mother it would be short. Everyone thought so."
     },
     {
      "term": "Eastern Front",
+     "page": "631, 640",
      "wrong": [
-      "Mountain line where Italy fought Austria",
-      "Desert line where Arab riders fought the Turks",
-      "Trench line that hardly moved in four years"
+      "Line of trenches in Belgium and northern France",
+      "British blockade that kept ships from Germany",
+      "Convoys that crossed the Atlantic to Britain"
      ],
-     "why": "The land there was wide open, so armies moved more. Russia lost huge numbers of men.",
-     "lead": "The papers said the war was not the same on the Eastern Front. I tried to picture it. What was it?",
-     "said": "Yes, moving armies. Imagine that. I knew every stone in my own trench by name.",
+     "why": "The fighting there covered much more land than the narrow strip of trenches in the west.",
+     "lead": "They said the war was not the same on the Eastern Front. I tried to picture it. What was it?",
+     "said": "Yes, moving armies. Imagine that. I knew every stone in my own trench.",
      "ask": "What was the Eastern Front?"
     },
     {
      "term": "Triple Entente",
+     "page": "631",
      "wrong": [
       "Alliance of Germany, Austria-Hungary and Italy",
-      "Alliance of Russia, Prussia and Austria",
-      "Alliance of Britain, France and the Ottomans"
+      "Alliance of Germany, Russia and Austria-Hungary",
+      "Alliance of Britain, France and Turkey"
      ],
-     "why": "The three drew together by 1907 because Germany's growing power worried them.",
+     "why": "Germany's growing power and its new navy brought them together.",
      "lead": "We were all on one side, somehow. There was a grand name for it. The Triple Entente. Who was in it?",
-     "said": "Yes, the three of us. I shared a pipe with a Frenchman once. Neither of us understood a word.",
+     "said": "Yes, the three of us. I shared my bread with a Frenchman once. Neither of us understood a word.",
      "ask": "What was the Triple Entente?"
     }
    ]
@@ -80,33 +84,37 @@
    "questions": [
     {
      "cause": "Men left factories to fight",
-     "why": "Armies took millions of men, and the factories could not stop, so women were hired.",
+     "page": "637, 639",
+     "why": "There was a great shortage of farm and factory workers, above all in Germany, Britain and America.",
      "lead": "The men left, and there was nobody at the machines. What did that lead to?",
-     "said": "Yes, us! I was fifty, and I learned to run a lathe. My boy would not have believed it."
+     "said": "Yes, us! I was fifty, and I learned to run a machine. My boy would not have believed it."
     },
     {
      "cause": "Germany resumed unrestricted submarine warfare",
-     "why": "German submarines sank ships without warning. In April 1917 President Wilson took America to war.",
-     "lead": "My brother was at sea. The submarines were sinking every ship again. What did that lead to?",
-     "said": "Yes, the Americans came. They were so tall, and so sure it would be quick."
+     "page": "640",
+     "why": "President Wilson had warned Germany about this. America entered the war in April 1917.",
+     "lead": "My brother was a sailor. Then the submarines began again. What did that lead to?",
+     "said": "Yes, the Americans came. I sat down on the stairs and cried."
     },
     {
      "term": "Total war",
+     "page": "637",
      "wrong": [
-      "War fought until every enemy soldier is caught",
-      "War fought on land, at sea and in the air",
-      "War fought by one great army against many"
+      "War that is short and quickly decided",
+      "War in trenches where neither side can win",
+      "War fought only in the colonies"
      ],
-     "why": "Governments ran factories, controlled the news and set rations, even far from the fighting.",
-     "lead": "The man from the ministry called it total war. I was only queueing for bread. What did he mean?",
+     "why": "Governments ran industry and controlled what people were told about the fighting.",
+     "lead": "They called it total war. I was only a mother at home. What did it mean?",
      "said": "Yes, all of us. I never saw the front, but the war sat at my table.",
      "ask": "What was total war?"
     },
     {
      "cause": "Germany built a navy to rival Britain",
-     "why": "Britain needed its navy for food, trade and empire, so it looked for friends against Germany.",
-     "lead": "Before the war it was all talk of ships. Germany had so many new ones. What did that lead to?",
-     "said": "Yes, new friends. I waved a little French flag at a parade. I still had it in 1917."
+     "page": "632",
+     "why": "Britain had long controlled the oceans, and the new German ships threatened that.",
+     "lead": "Before the war it was all talk of ships. Germany was building so many. What did that lead to?",
+     "said": "Yes, new friends. I bought a little French flag. I still have it somewhere."
     }
    ]
   }
@@ -133,42 +141,46 @@
    "questions": [
     {
      "cause": "Britain broke wartime promises to India",
-     "why": "India had sent soldiers and money, and hoped for self-rule. It got harsher laws.",
+     "page": "648",
+     "why": "British leaders had said that India would move toward self-government if it helped in the war.",
      "lead": "My brother fought for Britain. They promised us more freedom after the war. What did breaking that lead to?",
-     "said": "Yes, we stopped work, the whole mill. I had never heard it silent before."
+     "said": "Yes, we stopped work. I had never heard the mill silent before."
     },
     {
      "term": "Satyagraha",
+     "page": "648",
      "wrong": [
-      "Secret groups that attacked British officials",
-      "Revival of old Hindu festivals to win support",
-      "Demand for a separate state for Muslims"
+      "Hindu festivals turned into political meetings",
+      "Violent attacks planned by secret groups",
+      "Reforms that gave Indian lawmakers more power"
      ],
-     "why": "Crowds that would not hit back gave the British no excuse to use all their strength.",
+     "why": "It weakened British control and gave Britain few chances to use its stronger army.",
      "lead": "Gandhi had a word for what we did in the street. Satyagraha. What did it mean?",
      "said": "Yes, truth-force. I sat down in the road. My knees shook, but I sat.",
      "ask": "What was satyagraha?"
     },
     {
      "term": "Rowlatt Act",
+     "page": "648",
      "wrong": [
-      "Law that let educated Indians vote for councils",
-      "Law that put provinces under Indian ministers",
-      "Law that lent money to the Indian princes"
+      "Reform that gave more power to Indian lawmakers",
+      "Promise that India would govern itself after the war",
+      "Boycott of goods that were made in Britain"
      ],
-     "why": "It came in 1919, just when Indians expected more freedom, and Gandhi protested against it.",
+     "why": "It came in 1919, the same year as reforms that had raised people's hopes.",
      "lead": "One law made everybody angry, even my quiet father. The Rowlatt Act. What was it?",
-     "said": "Yes, that one. My newspaper came with half its page empty.",
+     "said": "Yes, that one. Father read the news to us, and his voice shook.",
      "ask": "What was the Rowlatt Act?"
     },
     {
      "term": "B. G. Tilak",
+     "page": "647",
      "wrong": [
-      "Leader who spun his own cloth and taught nonviolence",
-      "Poet from Bengal who wrote about India",
-      "Leader who asked for a separate Muslim state"
+      "Leader who taught nonviolence to all of India",
+      "British official who planned reforms for India",
+      "Moderate who wanted slow steps to self-rule"
      ],
-     "why": "His Hindu festivals drew big crowds, but they pushed away Muslims and others.",
+     "why": "He was the first with a true mass following, but he frightened Muslims and moderate Hindus.",
      "lead": "Before Gandhi, my father followed another man. B. G. Tilak. Who was he?",
      "said": "Yes, the festivals! Father carried me on his shoulders so I could see.",
      "ask": "Who was B. G. Tilak?"
