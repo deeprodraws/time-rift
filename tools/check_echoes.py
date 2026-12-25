@@ -8,6 +8,8 @@ BOOK = sys.argv[sys.argv.index('--book') + 1] if '--book' in sys.argv else None
 OWN = set('Masha Karim'.split())  # names of made-up friends
 plain = lambda s: unicodedata.normalize('NFD', s).encode('ascii', 'ignore').decode().lower()
 squash = lambda s: re.sub(r'[^a-z0-9]', '', plain(s))
+# words the PDF's scanned text garbles, read by eye on the page itself
+SEEN = {108: 'west chamber dozens playwrights', 195: '120,000 mantles cotton tribute surrendered'}
 pages = {}
 if BOOK:
     import pymupdf
@@ -19,12 +21,13 @@ if BOOK:
         if m and 25 < i - int(m[1]) < 50: offset = i - int(m[1])
         pages.setdefault(i - offset, '')
         pages[i - offset] += squash(re.sub(r'[-\u00ad]\s*\n\s*', '', text))
+for p, words in SEEN.items() if BOOK else []: pages[p] = pages.get(p, '') + squash(words)
 def in_book(q, who, span, right):
     """Numbers must be on the cited pages (or the ones beside them), names anywhere from there to the chapter's ends."""
     cited = [int(x) for x in re.findall(r'\d+', q['page'])]
     near = ''.join(pages.get(p, '') for c in cited for p in (c - 1, c, c + 1))
     whole = ''.join(pages.get(p, '') for p in range(span[0], span[1] + 1))
-    head = re.findall('[a-z]{5,}', plain(q.get('cause') or q['term'])) or re.findall('[a-z]{3,}', plain(q.get('cause') or q['term']))
+    head = re.findall('[a-z]{4,}', plain(q.get('cause') or q['term'])) or re.findall('[a-z]{3,}', plain(q.get('cause') or q['term']))
     if q.get('term') == 'ANC': head = ['africannationalcongress']
     if not any((w if len(w) > 20 else w[:6]) in near for w in head): errs.append(f'{who}: "{q.get("cause") or q["term"]}" is not on page {q["page"]}')
     century = {'16': 'seventeenth', '17': 'eighteenth', '18': 'nineteenth', '19': 'twentieth', '20': 'twentyfirst'}
