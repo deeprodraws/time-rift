@@ -6,6 +6,7 @@
 // so people walk behind them. Shadows fall to the lower right. Each place has
 // its own hour: Paris at the blue hour, Berlin at night under floodlights,
 // Moscow on a grey summer day, Guatemala in warm late light, New York at dusk.
+import { landAt, landColour } from './atlas.js';
 import { tex, sh, hash } from './art.js';
 import { TILE } from '../../core/tiles.js';
 import { W, H } from '../../config.js';
@@ -279,12 +280,12 @@ const LIFT = { c30_tree: 44, c30_palm: 56, c30_streettree: 36, c30_birch: 44, c3
 // ---------------------------------------------------------------- light
 // Every lamp, floodlight, candle, lit window and bulb gets a glow drawn
 // additively. How strong depends on the hour each place is shown at.
-const LIGHT = { summit: 0.75, berlin: 0.7, moscow: 0.35, guatemala: 0.6, newyork: 0.8 };
+const LIGHT = { summit: 0.75, berlin: 0.7, moscow: 0.35, guatemala: 0.6, newyork: 0.9 };
 // the dusk that the lights cut through: [colour, strength]
-const DUSK = { summit: [0x16244a, 0.08], berlin: [0x080c2a, 0.12], moscow: [0x283040, 0.05], guatemala: [0x3a1a24, 0.05], newyork: [0x2a183a, 0.08] };
+const DUSK = { summit: [0x16244a, 0.08], berlin: [0x080c2a, 0.12], moscow: [0x283040, 0.05], guatemala: [0x3a1a24, 0.05], newyork: [0x080a26, 0.16] };
 // Most of the night is a tint on the ground, walls and props only. People and the
 // hero keep their own colours, so nobody looks dark or see-through.
-export const NIGHT = { summit: 0xbcc2de, berlin: 0x8289b8, moscow: 0xe4e6ee, guatemala: 0xf4e8e0, newyork: 0xc6b6cc };
+export const NIGHT = { summit: 0xbcc2de, berlin: 0x8289b8, moscow: 0xe4e6ee, guatemala: 0xf4e8e0, newyork: 0x7c84b4 };
 
 // every light in an area: [x, y, radius, colour, flicker]
 function lightsFor(S, id, c) {
@@ -326,7 +327,7 @@ const GRADE = {
   berlin: ['#6a8ac0', 0.1, '#0a0a24', 0.16, 0.36],
   moscow: ['#d8e0e8', 0.1, '#2a3a3a', 0.12, 0.28],
   guatemala: ['#ffcf8a', 0.14, '#5a2a2a', 0.1, 0.28],
-  newyork: ['#ff9a5a', 0.14, '#1a1a3a', 0.14, 0.32],
+  newyork: ['#1c2a66', 0.2, '#0a0a24', 0.16, 0.38],
 };
 function fgTexture(S, id, c) {
   const key = 'c30_fg_' + id;
@@ -429,46 +430,25 @@ const SUN_X = 0.55, SUN_Y = 0.3;
 const SHADE = [24, 16, 48];   // shadow colour: deep blue purple, never grey
 
 // The floor map in the summit court: a rough world, with the four rift cities marked.
-const WORLD = [
-  '....................................',
-  '....######.....###..#########.......',
-  '..##########...##..##############...',
-  '..##########....##.###############..',
-  '...########....######.###########...',
-  '....######.....######..#########....',
-  '.....####......#######..######......',
-  '......###.......######...####.......',
-  '.......###.....#######....##.##.....',
-  '........####....#####......#..#.....',
-  '........#####...####........###.....',
-  '.........####...###.........#####...',
-  '.........###.....##..........####...',
-  '.........##......#...........##.....',
-  '.........#..........................',
-  '....................................',
-  '...........##########.......####....',
-  '....................................',
-];
-const CITIES = [[18, 2.6], [21.5, 2.4], [7.6, 7.4], [10.6, 3.6]];   // Berlin, Moscow, Guatemala City, New York
-
+const CITIES = [[13, 52], [38, 56], [-90, 15], [-74, 41]];   // Berlin, Moscow, Guatemala City, New York, as [longitude, latitude]
+// The floor map starts west of Africa, so that the big table stands on the Pacific and hides no more land than it must.
+const WEST = -27, NORTH = 82, SOUTH = -57;
 function paintWorldMap(R, A, E, G) {
   let x0 = 1e9, y0 = 1e9, x1 = -1, y1 = -1;
   G.forEach((row, ty) => row.forEach((ch, tx) => { if (ch === 'm') { x0 = Math.min(x0, tx); y0 = Math.min(y0, ty); x1 = Math.max(x1, tx); y1 = Math.max(y1, ty); } }));
   if (x1 < 0) return;
-  const px = x0 * T + 4, py = y0 * T + 4, w = (x1 - x0 + 1) * T - 8, h = (y1 - y0 + 1) * T - 8;
+  const px = x0 * T + 4, py = y0 * T + 4, w = (x1 - x0 + 1) * T - 8, h = (y1 - y0 + 1) * T - 8, C = 2, nx = w / C | 0, ny = h / C | 0;
   R('#c8a24a', px - 3, py - 3, w + 6, h + 6); R('#8a6a2a', px - 1, py - 1, w + 2, h + 2);   // a brass frame
-  const cw = w / WORLD[0].length, ch = h / WORLD.length;
-  for (let j = 0; j < WORLD.length; j++) for (let i = 0; i < WORLD[0].length; i++) {
-    const land = WORLD[j][i] === '#', x = px + i * cw, y = py + j * ch;
-    const base = land ? (j < 2 || j > 15 ? '#e8ecf0' : j > 7 && j < 12 && i < 20 ? '#4e9a4a' : '#8aa85a') : '#2a5a8a';
-    for (let q = 0; q < 2; q++) for (let p = 0; p < 2; p++) {   // each cell is four little stones
-      const c2 = sh(base, hash(i * 2 + p, j * 2 + q, 7) * 0.5 - 0.25);
-      R(c2, x + p * cw / 2, y + q * ch / 2, cw / 2 - 1, ch / 2 - 1); R(sh(c2, 0.6), x + p * cw / 2, y + q * ch / 2, cw / 2 - 1, 1);
-    }
+  const lon = i => WEST + (i + 0.5) / nx * 360, lat = j => NORTH - (j + 0.5) / ny * (NORTH - SOUTH);
+  const land = Array.from({ length: ny }, (_, j) => Array.from({ length: nx }, (_, i) => landAt(lon(i), lat(j)))), at = (i, j) => land[j] && land[j][(i + nx) % nx];
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {   // small square stones: green, sand and ice on blue
+    const n = hash(i, j, 7) * 0.3 - 0.15 + (hash(i >> 2, j >> 2, 9) - 0.5) * 0.16; let col;
+    if (at(i, j)) col = sh(landColour(lon(i), lat(j)), n + (!at(i, j - 1) || !at(i - 1, j) ? 0.4 : 0) - (!at(i, j + 1) || !at(i + 1, j) ? 0.3 : 0));
+    else { const near = at(i - 1, j) || at(i + 1, j) || at(i, j - 1) || at(i, j + 1), by = near || at(i - 2, j) || at(i + 2, j) || at(i, j - 2) || at(i, j + 2); col = sh(near ? '#4f93bc' : by ? '#35719f' : '#235486', n * 0.8 + (lon(i) % 30 < 360 / nx || Math.abs(lat(j)) < 1 ? 0.16 : 0)); }   // shallow water by the coasts, faint map lines
+    R(col, px + i * C, py + j * C, C, C);
   }
-  A('#ffffff', 0.08, px, py + h * 0.48, w, 1);   // the equator, inlaid in silver
-  for (const [ci, cj] of CITIES) {
-    const x = px + ci * cw, y = py + cj * ch;
+  for (const [lo, la] of CITIES) {
+    const x = px + ((lo - WEST + 360) % 360) / 360 * w, y = py + (NORTH - la) / (NORTH - SOUTH) * h;
     E('#b08aff', x, y, 4, 3, 0.35); R('#e8d8ff', x - 1, y - 1, 3, 3); R('#ffffff', x, y, 1, 1);
   }
 }
@@ -479,7 +459,7 @@ function paintGround(S, id, c) {
   const rows = S.world.areas[id].map, look = GROUND[id], raise = RAISE[id];
   const w = rows[0].length * T, h = rows.length * T;
   // which ground each tile really is (things stand on the ground to their left)
-  const G = rows.map(row => [...row].map((ch, tx) => { for (let k = tx - 1; !look[ch] && k >= 0; k--) ch = row[k]; return look[ch] ? ch : '.'; }));
+  const G = rows.map(row => [...row].map((ch, tx) => { for (let k = tx - 1; !look[ch] && k >= 0; k--) ch = row[k]; if (ch === 'm' && row.lastIndexOf('m') < tx) return '.'; return look[ch] ? ch : '.'; }));   // the floor map ends where its last stone lies
   const height = (tx, ty) => { const r = G[Math.max(0, Math.min(G.length - 1, ty))]; const v = raise[r[Math.max(0, Math.min(r.length - 1, tx))]]; return v === undefined ? 0 : v; };
   tex(S, key, w, h, ({ R, A, E, c: ctx }) => {
     rows.forEach((row, ty) => { for (let tx = 0; tx < row.length; tx++) paintTile(R, A, G[ty][tx], look, tx, ty, rows); });

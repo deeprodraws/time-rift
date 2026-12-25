@@ -75,14 +75,14 @@ const GRADE = {
 
 // things that shine: sprite -> [[dx, dy, radius, colour, strength]]
 const LIGHTS = {
-  c28_lamp: [[0, -45, 26, '#ffb050', 0.9], [0, 2, 30, '#ff9a3a', 0.8]],
+  c28_lamp: [[0, -45, 20, '#ffb860', 0.75], [0, 0, 62, '#ffa040', 0.6, 0.6]],
   c28_fire: [[0, -6, 58, '#ff8a3a', 1]],
   c28_cinema: [[0, -34, 70, '#ffd060', 0.7], [0, 4, 50, '#ff9a3a', 0.6]],
   c28_parliament: [[0, -24, 84, '#ffe0b0', 0.45]],
   c28_bungalow: [[0, -14, 40, '#ffc070', 0.5]],
   c28_booth: [[0, -14, 34, '#ffd890', 0.55]],
-  c28_hotel: [[0, -20, 64, '#ffe0a0', 0.5]],
-  c28_highrise: [[0, -16, 60, '#ffe0a0', 0.45]],
+  c28_hotel: [[0, -20, 64, '#ffd090', 0.3]],
+  c28_highrise: [[0, -10, 56, '#ffd090', 0.2]],
   c28_billboard: [[0, -56, 54, '#ff4a90', 0.55]],
   c28_ration: [[0, -12, 42, '#ffd070', 0.65]],
   c28_shack1: [[0, -8, 28, '#ff9a40', 0.55]],
@@ -528,23 +528,22 @@ function emissive(img, step = 1, strict = false) {
   return out;
 }
 
-function ring(ctx, x, y, r, col, a, steps = 7) {
-  // light in rings, the way pixel art paints it, brightest at the middle
-  for (let i = steps; i >= 1; i--) {
-    ctx.globalAlpha = a / steps; ctx.fillStyle = col;
-    ctx.beginPath(); ctx.arc(Math.round(x), Math.round(y), Math.max(1, Math.round(r * i / steps)), 0, 6.3); ctx.fill();
-  }
-  ctx.globalAlpha = 1;
+function ring(ctx, x, y, r, col, a, flat = 1) {
+  // one smooth pool of light: brightest in the middle, fading to nothing with no edge. flat < 1 lays it on the ground
+  const n = parseInt(col.length === 4 ? col.slice(1).replace(/./g, '$&$&') : col.slice(1), 16), rgb = `${n >> 16},${n >> 8 & 255},${n & 255}`;
+  const g = ctx.createRadialGradient(0, 0, 0, 0, 0, r);
+  for (let i = 0; i <= 10; i++) { const t = i / 10; g.addColorStop(t, `rgba(${rgb},${(a * (1 - t * t) ** 2).toFixed(4)})`); }
+  ctx.save(); ctx.translate(Math.round(x), Math.round(y)); ctx.scale(1, flat); ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.fillRect(-r, -r, r * 2, r * 2); ctx.restore();
 }
 
 function lightSources(S, c) {
   const L = [];
   for (const [k, x, y, o] of c.decor || []) {
-    if (o && o.flat) { if (LIGHTS[k]) for (const [dx, dy, r, col, a] of LIGHTS[k]) L.push([x * T + 8 + dx, y * T + 16 + dy, r, col, a]); continue; }
-    for (const [dx, dy, r, col, a] of LIGHTS[k] || []) L.push([x * T + 8 + dx, y * T + 16 + dy, r, col, a]);
+    if (o && o.flat) { if (LIGHTS[k]) for (const [dx, dy, ...l] of LIGHTS[k]) L.push([x * T + 8 + dx, y * T + 16 + dy, ...l]); continue; }
+    for (const [dx, dy, ...l] of LIGHTS[k] || []) L.push([x * T + 8 + dx, y * T + 16 + dy, ...l]);
   }
   for (const [kind, x, y] of c.moving || []) {
-    if (kind === 'neon') L.push([x * T + 8, y * T - 6, 30, '#ff3a90', 0.45]);
+    if (kind === 'neon') L.push([x * T + 8, y * T - 6, 30, '#ff3a90', 0.2]);
     if (kind === 'notes') L.push([x * T + 8, y * T, 30, '#ffd070', 0.3]);
   }
   for (const l of c.lights || []) L.push([l[0] * T + 8, l[1] * T + 8, l[2] || 40, l[3] || '#ffd890', l[4] || 0.7]);
@@ -572,11 +571,11 @@ function paintLight(S, id, c, walls) {
     if (!night) return;
     ctx.fillStyle = nightCol; ctx.globalAlpha = night; ctx.fillRect(0, 0, w, h); ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = 'destination-out';
-    for (const [x, y, r, , a] of lights) ring(ctx, x, y, r, '#000', Math.min(1, a * 1.05), 5);
+    for (const [x, y, r, , a, f] of lights) ring(ctx, x, y, r * 1.25, '#000000', Math.min(1, a), f);
     for (const [x, y] of glowPix) { ctx.globalAlpha = 0.95; ctx.fillStyle = '#000'; ctx.fillRect(x, y, 1, 1); }
     ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
     // the pool of light takes the lamp's colour (a thin tint, so the ground still shows)
-    for (const [x, y, r, col, a] of lights) ring(ctx, x, y, r * 0.95, col, a * 0.34, 5);
+    for (const [x, y, r, col, a, f] of lights) ring(ctx, x, y, r * 1.2, col, a * 0.26, f);
   }, true);
 
   tex(S, kg, w, h, ({ c: ctx, R }) => {
@@ -586,9 +585,9 @@ function paintLight(S, id, c, walls) {
       ctx.globalAlpha = 1;
     }
     ctx.globalCompositeOperation = 'lighter';
-    for (const [x, y, r, col, a] of lights) {
-      ring(ctx, x, y, r, col, a * (night ? 0.16 : 0.14), 5);
-      ring(ctx, x, y, r * 0.18, '#fff0c8', a * 0.22, 2);
+    for (const [x, y, r, col, a, f] of lights) {
+      ring(ctx, x, y, r * 1.25, col, a * (night ? 0.2 : 0.14), f);
+      if (!f) ring(ctx, x, y, r * 0.3, '#fff0c8', a * 0.24);
       // wet road and water mirror the light in a long streak downward
       const ty = Math.floor((y + r * 0.5) / T), ch = rows[ty] && rows[ty][Math.floor(x / T)];
       if (ch && GROUND[id][ch] && ['asphalt', 'water', 'ice'].includes(GROUND[id][ch][1])) {
@@ -694,7 +693,7 @@ function smallArt(S) {
   const t = (k, w, h, f, n) => tex(S, k, w, h, f, n);
   t('c28_puff', 20, 14, ({ E }) => { E('#6a6870', 10, 8, 9, 5.5, 0.8); E('#9a989e', 7, 6, 5, 4, 0.8); E('#c8c4c0', 6, 5, 2.5, 2, 0.7); }, true);
   t('c28_shade', 32, 10, ({ E }) => { E('#000000', 16, 5, 15, 4.5, 0.32); E('#000000', 16, 5, 10, 3, 0.25); }, true);
-  t('c28_halo', 64, 64, ({ c }) => ring(c, 32, 32, 30, '#ffffff', 0.9, 8), true);
+  t('c28_halo', 64, 64, ({ c }) => ring(c, 32, 32, 32, '#ffffff', 0.8), true);
   t('c28_leaf', 4, 3, ({ R }) => { R('#6a8a3a', 0, 1, 3, 1); R('#8aaa4a', 1, 0, 2, 2); }, true);
   t('c28_flake', 2, 2, ({ R }) => R('#ffffff', 0, 0, 2, 2), true);
   t('c28_spark', 2, 2, ({ R }) => { R('#ffd060', 0, 0, 2, 2); R('#fff4c0', 0, 0, 1, 1); }, true);
@@ -812,9 +811,9 @@ export function build(S, id, c) {
         onYoyo: () => { img.toggleFlipX(); ref.toggleFlipX(); }, onRepeat: () => { img.toggleFlipX(); ref.toggleFlipX(); } });
       tween({ targets: img, y: py + 2, angle: 2, duration: 1100 + x * 20, yoyo: true, repeat: -1, ease: 'Sine.easeInOut', onUpdate: () => { ref.y = img.y; } });
     } else if (kind === 'neon') {
-      const g = S.add.image(px, py - 22, 'c28_halo').setBlendMode(ADD).setTint(hash(x, y) < 0.5 ? 0xd02870 : 0x1890b0).setAlpha(0.3).setScale(0.9);
+      const g = S.add.image(px, py - 22, 'c28_halo').setBlendMode(ADD).setTint(hash(x, y) < 0.5 ? 0xd02870 : 0x1890b0).setAlpha(0.12).setScale(0.9);
       fx.push(g);
-      tween({ targets: g, alpha: { from: 0.32, to: 0.12 }, duration: 90, yoyo: true, repeat: -1, repeatDelay: 2400 + x * 97 });   // a flicker now and then
+      tween({ targets: g, alpha: { from: 0.13, to: 0.05 }, duration: 90, yoyo: true, repeat: -1, repeatDelay: 2400 + x * 97 });   // a flicker now and then
     } else if (kind === 'notes') for (let i = 0; i < 4; i++) {
       const nt = S.add.image(px, py - 20, 'c28_note').setAlpha(0);
       fx.push(nt);

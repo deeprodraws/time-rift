@@ -8,6 +8,7 @@
 //   signal red #c8413a  paper #efe6d2   and the light: lamp amber #ffd89a
 // Light comes from the top left. Things cast shadows to the lower right, have
 // lit and shaded faces and some texture. Ground and walls are in world.js.
+import { landAt, landColour } from './atlas.js';
 import { paintPeople } from '../../core/people.js';
 import { tex as facadeTex } from '../../core/paintkit.js';
 import { BUILDINGS } from './facades.js';
@@ -188,7 +189,7 @@ function paintSummit(T) {
     E(SHD, 60, 50, 54, 10, 0.3);
     E('#3a2a24', 56, 34, 54, 22); E('#6a4a36', 56, 32, 52, 20); E('#8a6448', 56, 30, 50, 18); E('#a87a58', 52, 27, 30, 8, 0.4);
     E('#1a3a6a', 56, 31, 40, 13); E('#245290', 56, 30, 38, 12);
-    for (const [x, y, rx, ry] of [[38, 27, 7, 4], [46, 33, 4, 5], [58, 26, 9, 4], [62, 33, 5, 4], [74, 30, 6, 5], [80, 36, 3, 2]]) { E('#4a8a4a', x, y, rx, ry); E('#6aaa5a', x - 1, y - 1, rx * 0.5, ry * 0.5); }
+    for (let y = 19; y < 42; y++) for (let x = 19; x < 94; x++) if (((x - 56) / 37) ** 2 + ((y - 30) / 11.4) ** 2 < 1) { const lon = -170 + (x - 19) / 75 * 345, lat = 80 - (y - 19) / 23 * 135; if (landAt(lon, lat)) R(landColour(lon, lat), x, y, 1, 1); }
     for (const [x, y] of [[40, 26], [60, 25], [76, 31], [48, 35]]) { R(LT, x, y - 3, 1, 3); E('#ffe8a8', x, y - 3, 1.4, 1.4); }
     for (let i = 0; i < 10; i++) { const a = Math.PI * (0.08 + i * 0.093), x = 56 - Math.cos(a) * 46, y = 32 + Math.sin(a) * 17;
       R('#2a2a34', x, y - 7, 1, 6); E('#4a4a58', x, y - 8, 1.5, 1.2); R(i % 3 ? PA : BR, x - 4, y - 2, 7, 3); R(SHD, x - 4, y + 1, 7, 1); }

@@ -950,8 +950,8 @@ function paintDepth(scene) {
 
   // soft lights, drawn with ADD so they brighten what lies under them
   const light = (key, col, size, k = 1) => T(key, size, size, ({ E }) => {
-    for (let r = size / 2 - 1; r > 1; r -= 2) E(col, size / 2, size / 2, r, r, 0.045 * k);
-    E(col, size / 2, size / 2, size / 10, size / 10, 0.2 * k);
+    for (let r = size / 2 - 1, n = r / 2; r > 1; r -= 2) E(col, size / 2, size / 2, r, r, 1.1 / n * (1 - r / (size / 2)) * k);   // thin at the rim, so no edge shows
+    E(col, size / 2, size / 2, size / 14, size / 14, 0.12 * k);
   }, true);
   light('c26_light_warm', '#ffc070', 112);
   light('c26_light_fire', '#ff8a3a', 128, 1.3);

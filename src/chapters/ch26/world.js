@@ -424,10 +424,11 @@ export function build(S, id, c) {
 
   // the colour grade, then the lights on top of it so they glow
   keep.push(S.add.image(0, 0, paintGrade(S, id)).setOrigin(0).setDepth(40));
-  const glow = (x, y, k, s) => { const g = S.add.image(x, y, k).setScale(s).setBlendMode('ADD'); S.topLayer.add(g); keep.push(g); return g; };
+  const dimmer = id === 'protest' ? 0.55 : id === 'wall' ? 0.75 : 1;   // the evening is not black, so its lamps are gentle
+  const glow = (x, y, k, s) => { const g = S.add.image(x, y, k).setScale(s).setBlendMode('ADD').setAlpha(dimmer); S.topLayer.add(g); keep.push(g); return g; };
   for (const [x, y, k, s, flick] of lightsFor(id, c)) {
     const g = glow(x, y, k, s);
-    if (flick) tween({ targets: g, alpha: { from: 1, to: 0.7 }, scale: { from: s, to: s * 0.9 }, duration: 160 + hash(x, y) * 120, yoyo: true, repeat: -1 });
+    if (flick) tween({ targets: g, alpha: { from: dimmer, to: dimmer * 0.7 }, scale: { from: s, to: s * 0.9 }, duration: 160 + hash(x, y) * 120, yoyo: true, repeat: -1 });
   }
   // searchlights sweep from the guard towers
   for (const [k, x, y] of c.decor || []) if (k === 'c26_tower') {
