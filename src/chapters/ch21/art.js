@@ -8,6 +8,8 @@
 // solid parts the way it does on the people. Each picture is painted once
 // into a texture. Nothing here costs anything per frame.
 import { paintPeople } from '../../core/people.js';
+import { tex as raise } from '../../core/paintkit.js';
+import { BUILDINGS } from './buildings.js';
 
 // ---------------------------------------------------------------- colour
 
@@ -988,6 +990,7 @@ Object.assign(CAST, {
 void INK;
 
 export function paintArt(scene) {
+  for (const k in BUILDINGS) raise(scene, k, ...BUILDINGS[k]);   // painted first, so the older pictures of the same name are skipped
   paintCrimea(scene);
   paintVillage(scene);
   paintPetersburg(scene);

@@ -57,6 +57,7 @@ Branch in brackets. Tick only when fixed and seen in a picture.
 ### [fix-ch16-art]
 - [x] 2 Ride the Monsoon minigame looks basic and low effort (Calicut)
 - [x] 4 Malacca water looks basic. Better water in all chapters
+- [x] Chapters 16 and 21: every building, ship, tent and engine redrawn (`src/chapters/ch16/buildings.js`, `src/chapters/ch21/buildings.js`), natural ground in chapter 21, and six signs moved clear of doors
 - [x] 5 Vasco da Gama's sprite is much smaller than everyone else
 - [x] 7 Chief examiner sprite does not match the portrait
 - [x] 8 Beijing flags cast no shadows, the whole map looks low effort

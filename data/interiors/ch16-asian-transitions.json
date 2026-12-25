@@ -45,7 +45,7 @@
     8,
     14
    ],
-   "key": "c16_kshop",
+   "key": "c16_kshopB",
    "name": "A Spice Shop",
    "room": "shop",
    "style": "timber",
@@ -64,7 +64,7 @@
     15,
     14
    ],
-   "key": "c16_kshop2",
+   "key": "c16_kshop2B",
    "name": "The Ivory Stall House",
    "room": "shop",
    "style": "earth",
@@ -84,7 +84,7 @@
     29,
     14
    ],
-   "key": "c16_kshop2",
+   "key": "c16_kshop2C",
    "name": "A Ship Pilot's Lodging",
    "room": "home",
    "style": "timber",
@@ -104,7 +104,7 @@
     36,
     14
    ],
-   "key": "c16_kshop",
+   "key": "c16_kshopC",
    "name": "A Headman's House",
    "room": "hall",
    "style": "timber",
@@ -206,7 +206,7 @@
     39,
     11
    ],
-   "key": "c16_stilt",
+   "key": "c16_stiltB",
    "name": "A Trader's Stilt House",
    "room": "home",
    "style": "timber",
@@ -266,7 +266,7 @@
     35,
     17
    ],
-   "key": "c16_stilt",
+   "key": "c16_stiltC",
    "name": "A Fisher's Stilt House",
    "room": "home",
    "style": "timber",
@@ -449,7 +449,7 @@
     36,
     7
    ],
-   "key": "c16_jhouse",
+   "key": "c16_jhouseB",
    "name": "A Merchant Family's House",
    "room": "home",
    "style": "japan",
@@ -469,7 +469,7 @@
     14,
     7
    ],
-   "key": "c16_pagoda",
+   "key": "c16_pagodaJ",
    "name": "The Buddhist Pagoda",
    "room": "temple",
    "style": "japan",

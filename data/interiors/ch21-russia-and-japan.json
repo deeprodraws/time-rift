@@ -45,7 +45,7 @@
     11,
     7
    ],
-   "key": "c21_tent_sn",
+   "key": "c21_tentB_sn",
    "name": "The Conscripts' Tent",
    "room": "guard",
    "style": "cloth",
@@ -64,7 +64,7 @@
     33,
     7
    ],
-   "key": "c21_tent_sn",
+   "key": "c21_tentC_sn",
    "name": "The Gunners' Tent",
    "room": "guard",
    "style": "cloth",
@@ -83,7 +83,7 @@
     38,
     7
    ],
-   "key": "c21_tent_sn",
+   "key": "c21_tentD_sn",
    "name": "The Supply Tent",
    "room": "store",
    "style": "cloth",
@@ -121,7 +121,7 @@
     30,
     8
    ],
-   "key": "c21_izba_sn",
+   "key": "c21_izbaB_sn",
    "name": "A Cottage Field Kitchen",
    "room": "shop",
    "style": "timber",
@@ -200,7 +200,7 @@
     13,
     9
    ],
-   "key": "c21_izba_sn",
+   "key": "c21_izbaB_sn",
    "name": "A Kulak's Izba",
    "room": "home",
    "style": "timber",
@@ -220,7 +220,7 @@
     5,
     22
    ],
-   "key": "c21_izba_sn",
+   "key": "c21_izbaC_sn",
    "name": "A Craft Izba",
    "room": "workshop",
    "style": "timber",
@@ -239,7 +239,7 @@
     33,
     22
    ],
-   "key": "c21_izba_sn",
+   "key": "c21_izbaD_sn",
    "name": "A Restless Family's Izba",
    "room": "home",
    "style": "timber",
@@ -258,7 +258,7 @@
     14,
     23
    ],
-   "key": "c21_izba_sn",
+   "key": "c21_izbaC_sn",
    "name": "A Grandmother's Izba",
    "room": "home",
    "style": "timber",
@@ -319,7 +319,7 @@
     24,
     9
    ],
-   "key": "c21_tenement_sn",
+   "key": "c21_tenementB_sn",
    "name": "A Student's Room",
    "room": "home",
    "style": "brick",
@@ -377,7 +377,7 @@
     14,
     21
    ],
-   "key": "c21_tenement_sn",
+   "key": "c21_tenementC_sn",
    "name": "A Marxist's Room",
    "room": "home",
    "style": "brick",
@@ -418,7 +418,7 @@
     36,
     8
    ],
-   "key": "c21_townhouse",
+   "key": "c21_townhouseB",
    "name": "A Samurai's House",
    "room": "home",
    "style": "japan",
@@ -438,7 +438,7 @@
     14,
     8
    ],
-   "key": "c21_townhouse",
+   "key": "c21_townhouseC",
    "name": "A Rice Merchant's House",
    "room": "shop",
    "style": "japan",
@@ -497,7 +497,7 @@
     35,
     12
    ],
-   "key": "c21_townhouse",
+   "key": "c21_townhouseD",
    "name": "A Townsman's House",
    "room": "home",
    "style": "japan",
@@ -558,7 +558,7 @@
     36,
     9
    ],
-   "key": "c21_townhouse",
+   "key": "c21_townhouseE",
    "name": "A Westernized Townhouse",
    "room": "home",
    "style": "japan",

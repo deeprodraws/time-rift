@@ -197,3 +197,4 @@ export const BUILDINGS = {
     const flag = (x, y, w) => b.fill(x, y, w, 10, 13, (X, Y, i, j) => { const k = j - Math.round(Math.sin(i / 3)); return tones(k < 4 ? '#d8762c' : k < 7 ? '#f4f0e4' : '#3a62a8')[2 + (Math.sin(i / 3) > 0 ? 1 : 0)]; }, (i, j) => { const s = Math.round(Math.sin(i / 3)); return j >= 1 + s && j < 9 + s; }); flag(45, 0, 16); flag(85, 0, 14); flag(123, 20, 20);
   }),
 };
+export { sail, mirror, cross };   // shared with chapter 16

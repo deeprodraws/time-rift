@@ -12,6 +12,7 @@
 import { TILE } from '../../core/tiles.js';
 import { rand } from '../../core/util.js';
 import { W, H } from '../../config.js';
+import { noise } from '../../core/land.js';
 
 const P = { snow: '#e6edf5', iron: '#2b333f', brick: '#a4462f', blossom: '#f2a7bf', indigo: '#26385e', light: '#ffc874', ink: '#14101c' };
 const SKY_H = 5 * TILE;
@@ -209,6 +210,37 @@ function layout(rows, place) {
   return { grid, props };
 }
 
+// One pass over the painted floor, so it never shows its tiles: paths and grass
+// eat into each other, the colour drifts slowly, and slush lies in loose patches.
+// Worked out once for each place and used for both frames of the water.
+const MOOD = {};
+function mood(W2, H2, at, place) {
+  const n = W2 * H2, from = new Int32Array(n).fill(-1), tone = new Uint8Array(n), lie = new Uint8Array(n), floor = '.,:_', paved = place.wall === 'granite' || place.wall === 'brick', slush = place.wall === 'brick';
+  for (let ty = SKY_H / TILE; ty < H2 / TILE; ty++) for (let tx = 0; tx < W2 / TILE; tx++) {
+    const ch = at(tx, ty); if (!floor.includes(ch)) continue;
+    let edge = false; if (!paved) for (let v = -1; v < 2; v++) for (let u = -1; u < 2; u++) { const q = at(tx + u, ty + v); if (q !== ch && floor.includes(q)) edge = true; }
+    for (let j = 0; j < 16; j++) for (let i = 0; i < 16; i++) {
+      const X = tx * 16 + i, Y = ty * 16 + j, o = Y * W2 + X; from[o] = o;
+      if (edge) {
+        const U = Math.round(X + (noise(X, Y, 11, 1) - 0.5) * 17 + (noise(X, Y, 4, 2) - 0.5) * 6), V = Math.round(Y + (noise(X, Y, 11, 3) - 0.5) * 17 + (noise(X, Y, 4, 4) - 0.5) * 6);
+        if (U >= 0 && V >= SKY_H && U < W2 && V < H2) { const to = at(U >> 4, V >> 4); if (to !== ch && floor.includes(to)) from[o] = V * W2 + U; }
+      }
+      const same = i % 2 ? o - 1 : j % 2 ? o - W2 : -1; tone[o] = same >= 0 ? tone[same] : Math.round(100 * (1 + (noise(X, Y, 64, 7) - 0.5) * 0.2 + (noise(X, Y, 23, 8) - 0.5) * 0.12));
+      if (slush && ch !== ',') { const l = noise(X, Y, 34, 9) * 0.62 + noise(X, Y, 9, 4) * 0.38; lie[o] = l > 0.65 ? 3 : l > 0.605 ? 2 : l > 0.58 ? 1 : 0; }
+    }
+  }
+  return { from, tone, lie };
+}
+const SLUSH = [null, [150, 164, 194], [204, 216, 234], [232, 239, 248]];
+function weather(c, W2, H2, at, place) {
+  const { from, tone, lie } = MOOD[place.far] || (MOOD[place.far] = mood(W2, H2, at, place)), img = c.getImageData(0, 0, W2, H2), d = img.data, src = d.slice();
+  for (let o = SKY_H * W2; o < from.length; o++) {
+    if (from[o] < 0) continue; const s = from[o] * 4, q = o * 4, col = SLUSH[lie[o]];
+    for (let i = 0; i < 3; i++) d[q + i] = col ? col[i] : src[s + i] * tone[o] / 100;
+  }
+  c.putImageData(img, 0, 0);
+}
+
 function paintGround(scene, key, grid, place, frame, stands) {
   if (scene.textures.exists(key)) return;
   const cols = grid[0].length, W2 = cols * TILE, H2 = grid.length * TILE, snow = !!place.snow;
@@ -216,7 +248,7 @@ function paintGround(scene, key, grid, place, frame, stands) {
   tex(scene, key, W2, H2, ({ R, E, c }) => {
     const dots = (x, y, tx, ty, base, n, k = 0.25) => { for (let i = 0; i < n; i++) R(sh(base, i % 2 ? k : -k), x + hash(tx, ty, i) * 15, y + hash(tx, ty, i + 31) * 15, 1 + (i % 3 === 0), 1); };
     grid.forEach((row, ty) => row.forEach((ch, tx) => {
-      const x = tx * TILE, y = ty * TILE, n = hash(tx, ty, 2), soft = hash(tx >> 2, ty >> 2, 5) - 0.5;
+      const x = tx * TILE, y = ty * TILE, n = hash(tx, ty, 2), soft = snow ? hash(tx, ty, 5) - 0.5 : 0;
       if (ch === '^') return;
       if (ch === '~') {
         const ice = place.wall === 'logs';
@@ -279,7 +311,6 @@ function paintGround(scene, key, grid, place, frame, stands) {
         } else {   // wet cobbles under slush
           R('#4c5062', x, y, 16, 16);
           for (let j = 0; j < 4; j++) for (let i = 0; i < 3; i++) { const cx = x + i * 6 + (j % 2) * 3 - 1, col = sh('#70768a', hash(tx * 3 + i, ty * 4 + j) - 0.5); R(col, cx, y + j * 4, 5, 3); R(sh(col, 0.3), cx + 1, y + j * 4, 3, 1); }
-          if (soft > 0.05 || n > 0.82) { E(P.snow, x + 4 + n * 8, y + 5 + soft * 8, 8, 4, 0.9); E('#b8c4dc', x + 8, y + 11, 6, 2, 0.8); }
         }
       } else if (snow) {
         const base = '#dbe4f0';
@@ -306,7 +337,6 @@ function paintGround(scene, key, grid, place, frame, stands) {
       } else {
         if (ch === ',') {   // packed earth with stone edging
           const base = sh('#d0a880', soft * 0.25); R(base, x, y, 16, 16); dots(x, y, tx, ty, base, 10);
-          for (const [dy, off] of [[-1, 0], [1, 13]]) if (at(tx, ty + dy) === '.') for (let i = 0; i < 16; i += 6) { R('#8a8290', x + i, y + off, 5, 3); R('#c8c2cc', x + i, y + off, 5, 1); }
         } else if (ch === ':') {
           const base = sh('#e0c49c', soft * 0.2); R(base, x, y, 16, 16); for (let j = 3; j < 16; j += 5) R(sh(base, -0.18), x, y + j + Math.sin(tx + j) * 1.5, 16, 1); dots(x, y, tx, ty, base, 6);
         } else {   // moss and grass under fallen blossom
@@ -316,6 +346,8 @@ function paintGround(scene, key, grid, place, frame, stands) {
         if (n > 0.6) for (let i = 0; i < 4; i++) R(i % 2 ? P.blossom : '#ffd6e2', x + hash(tx, ty, i + 90) * 14, y + hash(tx, ty, i + 95) * 14, 2, 1);
       }
     }));
+
+    weather(c, W2, H2, at, place);
 
     // walls and banks throw shade onto whatever lies below and to the right
     const shade = snow ? '#22386a' : '#2a1444';
@@ -384,7 +416,7 @@ function snowed(scene, key) {
 // ---------------------------------------------------------------- one area
 
 // where smoke rises, as [right of centre, below the picture's top]
-const SMOKE = { c21_izba: [14, 6], c21_factory: [-24, 2], c21_tenement: [10, 6], c21_manor: [30, 8], c21_loco: [22, 2], c21_mill: [24, 2], c21_steamer: [0, 4], c21_blackship: [0, 8], c21_station: [-20, 8] };
+const SMOKE = { c21_izba: [18, 2], c21_factory: [-24, 2], c21_tenement: [10, 6], c21_manor: [30, 8], c21_loco: [22, 2], c21_mill: [24, 2], c21_steamer: [0, 4], c21_blackship: [0, 12] };
 const GLOW = { c21_lamp: [0, 30, 0.8], c21_toro: [0, 21, 0.8], c21_izba: [0, 14, 0.7], c21_townhouse: [0, 18, 1], c21_station: [0, 20, 1.2], c21_tenement: [0, 24, 1] };
 const FLAGS = {
   crimea: [[19, 7], [26, 9], [13, 12], [31, 19]], village: [[31, 9], [17, 9]], petersburg: [[13, 12], [29, 10], [23, 19]],
@@ -465,8 +497,9 @@ export function buildScene(S, id, area) {
   for (const [k, x, y, opt] of area.c21.decor || []) {
     if (!S.textures.exists(k)) continue;
     const src = S.textures.get(k).getSourceImage(), cx = x * TILE + 8 + ((opt && opt.dx) || 0), foot = y * TILE + 16;
-    if (SMOKE[k]) smoke(cx + SMOKE[k][0], foot - src.height + SMOKE[k][1]);
-    if (GLOW[k]) glow(cx + GLOW[k][0], foot - GLOW[k][1], GLOW[k][2]);
+    const kind = k.replace(/[B-E]$/, '');   // c21_izbaB smokes like c21_izba
+    if (SMOKE[kind]) smoke(cx + SMOKE[kind][0], foot - src.height + SMOKE[kind][1]);
+    if (GLOW[kind]) glow(cx + GLOW[kind][0], foot - GLOW[kind][1], GLOW[kind][2]);
     if (k === 'c21_battery') {   // the guns fire now and then
       st.timers.push(S.time.addEvent({ delay: 3200 + (x % 3) * 900, loop: true, callback: () => {
         const p = S.add.image(cx, foot - 2, 'c21_puff').setScale(0.4);

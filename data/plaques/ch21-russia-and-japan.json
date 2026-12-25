@@ -20,7 +20,7 @@
   "tokyo": [
     {"at": [20, 9], "name": "The Diet", "text": ["The constitution of 1889 created this Japanese parliament.", "It could pass laws and budgets and give advice, but it did not control the government."]},
     {"at": [6, 9], "name": "Ministry of Industry", "text": ["Set up in 1870, this ministry guided Japan's economic policy and ran some industries itself."]},
-    {"at": [9, 19], "name": "Silk Factory", "text": ["Silk exports helped pay for the machines Japan bought abroad.", "Much of the work was done by poorly paid women."]},
+    {"at": [11, 19], "name": "Silk Factory", "text": ["Silk exports helped pay for the machines Japan bought abroad.", "Much of the work was done by poorly paid women."]},
     {"at": [36, 17], "name": "Steam Railway", "text": ["The government built railroads across Japan. Along with fast steamships, they linked the country and helped industry grow."]}
   ]
 }
