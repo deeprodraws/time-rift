@@ -80,6 +80,28 @@ export const weave = (p, joint) => (x, y, n) => {
   return step(p, 0.08 + t * 0.5 + n * 0.36 + (a % 5 === 1 ? 0.12 : 0), x, y);
 };
 export const earth = (p, o = {}) => (x, y, n, r, m) => r > 0.986 ? (o.chip || p[p.length - 1]) : r < 0.01 ? p[0] : step(p, 0.06 + n * 0.62 + m * 0.3, x, y);
+// dry packed dirt: rough and matte. Small clods lit from the top left, grit, and a few half-buried stones.
+// Big soft patches of light make dirt look polished, so n only nudges the tone and the lightest colour is kept for stones.
+// The pattern is worked out once for a square that repeats. Below 9 it is a colour number, from 10 up a tone.
+let clods = null;
+const clodMap = () => {
+  grainMaps(); clods = new Float32Array(N * N); const F = (x, y) => fine[((y % N + N) % N) * N + (x % N + N) % N];
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const cx = x >> 4, cy = Math.floor(y / 12), k = hash(cx, cy, 51), r = hash(x, y, 7); let c = -1;
+    if (k < 0.3) {
+      const w = 2 + (k * 97 % 1) * 2.4, u = x - cx * 16 - 5 - hash(cx, cy, 52) * 6, v = y - cy * 12 - 4 - hash(cx, cy, 53) * 4;
+      if ((u / w) ** 2 + (v / (w * 0.7)) ** 2 < 1) c = u + v * 1.4 < -0.6 ? 4 : v > w * 0.3 ? 1 : 3; else if (v > 0 && (u / (w + 0.8)) ** 2 + ((v - 1) / (w * 0.75)) ** 2 < 1) c = 0;
+    }
+    if (c < 0 && r > 0.985) c = 3; if (c < 0 && (r < 0.03 || F(x * 3 + 60, y * 4 + 17) < 0.24)) c = 1;
+    clods[y * N + x] = c >= 0 ? c : 10.5 + (F(x * 2 - 2, y * 3 - 2) - F(x * 2 + 2, y * 3 + 2)) * 1.15 + (r - 0.5) * 0.2;
+  }
+};
+export const dirt = p => (x, y, n) => {
+  if (!clods) clodMap(); const t = clods[(((y | 0) % N + N) % N) * N + ((x | 0) % N + N) % N];
+  return t < 9 ? p[t] : p[Math.max(1, Math.min(3, Math.floor((t - 10 + (n - 0.5) * 0.22) * 5)))];
+};
+// a cart rut: worn, broken and never quite straight. d is how far across the road, gap how far apart the ruts are
+export const rut = (d, x, y, gap = 18) => { const e = Math.abs(((d + (fineAt(x * 0.7, y * 0.2 + 40) - 0.5) * 9) % gap + gap) % gap - gap / 2); return e < 1.5 && fineAt(x * 1.3, y * 1.3 + 90) > 0.42; };
 export const grass = (p, o = {}) => (x, y, n, r, m) => {
   const g = hash(x, Math.floor(y / 3), 31), f = hash(x >> 1, y >> 1, 33);
   if (o.flowers && f > (o.rare || 0.985) && m > 0.5) return o.flowers[Math.floor(hash(x >> 1, y >> 1, 35) * o.flowers.length)];

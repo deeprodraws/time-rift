@@ -3,6 +3,8 @@
 
 import { sh, tileRoof, archWin } from './paintkit.js';
 import { hash, noise, leaves } from './land.js';
+import { build } from './facade.js';
+import { donkey } from './animals.js';
 import { PROPS, PEOPLE_AT_WORK, crate, barrel, sack } from './props.js';
 
 const OAK = '#8a5a34', DARK = '#4a2e1c', SHADE = '#1a0c2a', ROCK = '#a89a82';
@@ -130,7 +132,7 @@ Object.assign(PROPS, {
   PROPS['k_crow' + w] = [12, 9, p => { const { R, E } = p; E('#26242e', 5, 5, 3.5, 2); R('#26242e', 7, f ? 5 : 1, 3, 3); R('#5a5664', 7, f ? 5 : 1, 1, 1); R('#8a7a5a', 10, f ? 7 : 2, 1, 1); R('#26242e', 0, 4, 2, 2); R('#4a4450', 5, 7, 1, 1); }];
   PROPS['k_pig' + w] = [26, 16, p => { const { R, E } = p, c = '#5a4640'; p.cast(4, 14, 16, 2); for (const [x, d] of [[7, f], [9, -f], [16, -f], [18, f]]) R(sh(c, -0.8), x + d, 10, 2, 4); E(c, 12, 8, 7.5, 3.6); E(sh(c, 0.8), 11, 6, 5, 1.4); E(c, 19, 7, 3.4, 3); R('#a87a70', 22, 7, 2, 2); R(sh(c, -1), 18, 3, 2, 2); R('#18101a', 20, 6); R(c, 4, 5, 1, 2); }];
   PROPS['k_goat' + w] = [26, 22, p => { const { R, E } = p, c = '#c8a888'; p.cast(5, 20, 14, 2); for (const [x, d] of [[7, f], [9, -f], [16, -f], [18, f]]) { R(sh(c, -0.8), x + d, 13, 1, 7); R('#4a3a32', x + d, 19, 2, 1); } E(c, 12, 11, 7, 3); E(sh(c, 0.8), 11, 9.6, 5, 1.2); R(c, 17, 5, 3, 6); E(c, 20, 5, 2.6, 1.9); R('#6a5442', 18, 1, 1, 3); R('#6a5442', 16, 2, 2, 1); R('#18101a', 20, 4); R('#efe3cc', 21, 7, 1, 2); R(sh(c, -0.6), 4, 8, 2, 1); }];
-  PROPS['k_mule' + w] = [44, 34, p => { const { R, E } = p, c = '#8a6a50'; p.cast(8, 32, 26, 2); for (const [x, d] of [[11, f], [15, -f], [26, -f], [29, f]]) { R(sh(c, -0.8), x + d, 20, 2, 11); R('#3a2a22', x + d, 30, 2, 2); } E(c, 20, 17, 11, 4.4); E(sh(c, 0.7), 18, 15, 8, 1.8); for (let i = 0; i < 9; i++) R(c, 28 + i * 0.6, 16 - i, 5, 2); E(c, 37, 7, 4, 2.4); R(sh(c, -0.8), 39, 7, 2, 3); R(c, 33, 1, 1, 5); R(c, 35, 1, 1, 5); R('#18101a', 36, 6); R('#4a3226', 9, 15, 1, 9); sack(p, 13, 8); sack(p, 19, 9, '#b8583c'); R('#6a4a34', 12, 15, 15, 2); }];
+  PROPS['k_mule' + w] = [58, 47, p => build(p, b => { p.cast(10, 44, 34, 2); donkey(f > 0 ? 1 : 0, { walk: 1, coat: 'brown' })(b, 45); })];
 });
 
 const staff = (P, E) => { P('#7a5636', 1, 6, 1, 26, true); P('#a87c50', 1, 6, 1, 4, true); };
