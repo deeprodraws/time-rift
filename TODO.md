@@ -90,6 +90,7 @@ Branch in brackets. Tick only when fixed and seen in a picture.
 - [x] New front page: Today's Dive in the middle, Free Dive and The Deep Archive beside it, Enter the Rift below (2026-12-24). D to play
 - [x] Today's Dive only asks about chapters class has covered: CURRENT_CHAPTER in src/front.js, now 15
 - [x] Share button copies your score
+- [x] Deep Archive is online only, 2 to 4 friends, with a Host page and a Join page; solo play is The Descent (2026-12-25). A player who left can no longer win
 - [x] Front page opens first, the adventure loads behind it (2026-12-24): about 3 seconds on a slowed browser, was 15 to 18. src/core/stages.js; run tools/test_front.mjs after changing what the front page imports
 - [ ] Chapter 16 question ch16-ship-types has no Good Dig answer (tools/test_descent.mjs fails on it). Fix before opening chapter 16
 - [x] ElevenMusic credit moved to the sound screen (2026-12-24)

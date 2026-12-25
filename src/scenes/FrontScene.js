@@ -5,7 +5,7 @@
 import { sfx } from '../core/sfx.js';
 import { paintIsles } from '../core/menuart.js';
 import DescentScene, { GOOD, loadDives } from '../arena/DescentScene.js';
-import { DIVE, daySeed } from '../arena/descent.js';
+import { daySeed } from '../arena/descent.js';
 import { lightTex } from '../arena/fire.js';
 import { paintBooks } from '../arena/halllife.js';
 import { need, isReady, hurry } from '../core/stages.js';
@@ -62,9 +62,9 @@ export default class FrontScene extends DescentScene {
 
     this.card(12, 0xd9b25a, this.shaft.disc, 0.4, 'Free Dive', 'Solo', 'Pick your units.\nNew questions.');
     this.btn(22, 204, 104, 18, 'Pick units', () => this.showPicker(), { stroke: 0xd9b25a });
-    this.card(344, 0xb08aff, 'hall_book0_0', 2, 'The Deep Archive', '1 to 4 players', 'Take turns.\nDo not fall in.');
-    this.btn(350, 204, 48, 18, 'Play', () => this.archive('setup'), { stroke: 0xb08aff });
-    this.btn(402, 204, 60, 18, 'Join', () => this.archive('online'), { stroke: 0x7df0ff, color: '#7df0ff' });
+    this.card(344, 0xb08aff, 'hall_book0_0', 2, 'The Deep Archive', '2 to 4 friends', 'Take turns.\nDo not fall in.');
+    this.btn(350, 204, 54, 18, 'Host', () => this.archive('host'), { stroke: 0xb08aff });
+    this.btn(408, 204, 54, 18, 'Join', () => this.archive('join'), { stroke: 0x7df0ff, color: '#7df0ff' });
 
     // the way into the adventure
     const door = this.box(12, 236, 456, 28, 0xb08aff, 0x1c1038);
@@ -101,9 +101,8 @@ export default class FrontScene extends DescentScene {
     this.clearPage();
     this.dive = null;
     this.depthTo = 0;
-    this.plate(90, 8, 300, 46, 0.94);
-    this.say(240, 23, 'FREE DIVE', { ...MID, title: true, size: 16, color: '#7df0ff' });
-    this.say(240, 42, `${DIVE.questions} new questions. The rarer, the deeper.`, MID);
+    this.plate(130, 10, 220, 32, 0.94);
+    this.say(240, 26, 'FREE DIVE', { ...MID, title: true, size: 16, color: '#7df0ff' });
     this.freeDive(114);
     this.btn(180, 247, 120, 18, 'Main page', () => this.showStart());
   }

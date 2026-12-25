@@ -206,6 +206,17 @@ function loseLife(s, ctx, p, now, events, why) {
 }
 
 function remove(s, ctx, p, now, events) {
+  // Nobody wins by having left: the last one still here beats those who are gone.
+  const others = alive(s).filter(o => o !== p);
+  if (p.away === null && others.length && others.every(o => o.away !== null && now - o.away >= RULES.skipAway)) {
+    p.lives = 1;
+    others.forEach(o => { o.out = true; o.lives = 0; events.push({ type: 'out', seat: o.seat }); });
+    s.phase = 'over';
+    s.winner = p.seat;
+    s.deadline = null;
+    events.push({ type: 'over', winner: p.seat });
+    return;
+  }
   const theirs = s.seat === p.seat;
   p.out = true;
   p.lives = 0;

@@ -111,6 +111,15 @@ for (let i = 0; i < 4; i++) { g.right(); ok(g.s.seat !== holder, 'a player who i
 g.ready(); g.wait(RULES.dropAway);
 ok(g.s.players[holder].out, 'removed after a minute');
 
+// someone who left cannot win when the last player still here runs out of lives
+g = match('archive', 2);
+holder = g.s.seat;
+setConnected(g.s, ctx, holder, false, g.now);
+g.wait(RULES.skipAway);
+g.s.players[1 - holder].lives = 1;
+g.ready(); g.wait(RULES.turnFirst);
+ok(g.s.phase === 'over' && g.s.winner === 1 - holder && g.s.players[holder].out, 'the one who stayed wins');
+
 g = match('archive', 2);
 setConnected(g.s, ctx, g.s.seat, false, g.now);
 g.wait(5000);

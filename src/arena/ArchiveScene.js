@@ -1,7 +1,7 @@
-// The Knowledge Arena's hall. First you pick a game. Two are played here on one
-// computer, passing the keyboard round until one player has a life left:
-//   The Deep Archive    your own timer, a wrong answer costs a life
-// The third, The Descent (solo), is its own scene: arena/DescentScene.js.
+// The Knowledge Arena's hall. First you pick a game. The Deep Archive is played
+// here by 2 to 4 friends, each on their own computer (online.js): your own timer,
+// a wrong answer costs a life, until one player has a life left.
+// The Descent (solo) is its own scene: arena/DescentScene.js.
 // This file only draws and listens. Every decision is in arena/rules.js, so a
 // room host can run the same rules.
 //
@@ -18,12 +18,12 @@ import { fitCamera } from '../core/pixel.js';
 import { txt, button, floatText, burst } from '../core/ui.js';
 import { sfx } from '../core/sfx.js';
 import { music } from '../core/music.js';
-import { heroKey, myTone } from '../core/skin.js';
+import { heroKey } from '../core/skin.js';
 import { sheetFor, heroFrame, DIR_SOUTH } from '../core/heroanim.js';
-import { UNITS, chaptersFor, startedUnits } from './units.js';
+import { chaptersFor, startedUnits } from './units.js';
 import { rand } from '../core/util.js';
 import { addFire, lightTex } from './fire.js';
-import { makeContext, poolFor, startMatch, tick, submit, summary, RULES } from './rules.js';
+import { makeContext, tick, submit, summary, RULES } from './rules.js';
 import { paintArena, paintLip, paintFans, paintPillar, rowY, PIT, TORCHES, BRAZIERS, BRAZIER_Y } from './archiveart.js';
 import { makeHallLife, makeBeam } from './halllife.js';
 import { hallSfx } from './hallsfx.js';
@@ -31,15 +31,8 @@ import { paintDisc } from './descentart.js';
 import { makeAnswerField } from './field.js';
 import DescentScene from './DescentScene.js';
 import { online } from './online.js';
-import { makeTavernBits } from '../core/tavernart.js';
 
 const ORDER = ['descent', 'archive'];     // keys 1, 2
-const GAMES = {
-  archive: { title: 'THE DEEP ARCHIVE', rule: 'Name one that fits. No repeats. Last one wins.' }
-};
-
-const PARTNER = 'Archivist';
-const loses = name => name + (name === 'You' ? ' lose' : ' loses');
 const COLORS = ['#ff9a9a', '#9be79b', '#a9c8ff', '#ffe27a'];
 const TINT = [0xff9a9a, 0x9be79b, 0xa9c8ff, 0xffe27a];
 // pillar tops: full lives stand high, each lost life is a step down
@@ -55,7 +48,7 @@ export default class ArchiveScene extends Phaser.Scene {
   init(data) {
     this.cls = (data && data.cls) || 'knight';
     this.back = (data && data.back) || { scene: 'Hub', data: { cls: this.cls, at: STAIRS } };
-    this.open = data && data.open;       // 'setup' or 'online': skip the choice of game
+    this.open = data && data.open;       // 'host' or 'join': skip the choice of game
   }
 
   preload() {
@@ -76,13 +69,11 @@ export default class ArchiveScene extends Phaser.Scene {
     this.add.image(0, 0, paintLip(this)).setOrigin(0);
     for (const x of BRAZIERS) addFire(this, x, BRAZIER_Y, { size: 1.5, reach: 80 });
     this.page = this.add.container(0, 0);
-    this.humans = 2;
     this.units = new Set(startedUnits());
     this.match = null;
     this.mode = 'archive';
     this.picking = false;
     if (!this.scene.get('Descent')) this.scene.add('Descent', DescentScene);
-    makeTavernBits(this);             // for Archivist Ode, your practice partner
     this.input.keyboard.on('keydown-ESC', () => this.escape());
     ['ONE', 'TWO'].forEach((k, i) => this.input.keyboard.on('keydown-' + k, () => { if (this.picking) this.pick(ORDER[i]); }));
     this.net = null;
@@ -91,7 +82,7 @@ export default class ArchiveScene extends Phaser.Scene {
     hallSfx.ambience(true);
     music.play('story');
     this.cameras.main.fadeIn(400, 0, 0, 0);
-    if (this.open === 'online') this.showOnline(); else if (this.open) this.showSetup(); else this.showGames();
+    if (this.open === 'join') this.showJoin(); else if (this.open) this.showHost(); else this.showGames();
   }
 
   // ---------- the room ----------
@@ -177,7 +168,7 @@ export default class ArchiveScene extends Phaser.Scene {
     this.say(240, 48, 'Two games of what you know. Pick one.', { ox: 0.5, oy: 0.5, color: '#c9b8ff' });
     [
       ['descent', 'The Descent', 'Solo', '7 questions. The rarer your answer, the deeper you sink through time.', 0x7df0ff],
-      ['archive', 'The Deep Archive', '1 to 4 players', 'Take turns. A wrong answer drops your pillar.', 0xb08aff]
+      ['archive', 'The Deep Archive', '2 to 4 friends', 'Take turns. A wrong answer drops your pillar.', 0xb08aff]
     ].forEach(([id, name, who, what, color], i) => {
       const x = 97 + i * 147, y = 72, w = 138, h = 166, mid = x + w / 2;
       const card = this.add.rectangle(x, y, w, h, 0x120e1c, 0.94).setOrigin(0).setStrokeStyle(2, color).setInteractive({ useHandCursor: true });
@@ -201,55 +192,16 @@ export default class ArchiveScene extends Phaser.Scene {
     sfx.play('select');
     if (id === 'descent') { this.dropField(); this.scene.start('Descent', { cls: this.cls, back: { scene: 'Archive', data: { cls: this.cls, back: this.back } } }); return; }
     this.mode = id;
-    this.showSetup();
+    this.showHost();
   }
 
   backLabel() { return this.back.scene === 'Tavern' ? 'Back to tavern' : 'Back to Rift Island'; }
-
-  showSetup() {
-    this.netLeave();
-    this.clearPage();
-    this.match = null;
-    this.board(64, 18, 352, 56);
-    this.say(240, 37, GAMES[this.mode].title, { title: true, size: 12, ox: 0.5, oy: 0.5, color: '#ffd75e' });
-    this.say(240, 59, GAMES[this.mode].rule, { ox: 0.5, oy: 0.5, color: '#c9b8ff' });
-    this.shade(82, 178);
-
-    this.say(240, 94, 'Who is playing on this computer?', { ox: 0.5, oy: 0.5, color: '#ffd75e' });
-    [[1, 'Just me'], [2, '2 players'], [3, '3 players'], [4, '4 players']].forEach(([n, label], i) => {
-      const on = this.humans === n;
-      this.btn(56 + i * 93, 104, 88, 22, label, () => { this.humans = n; this.showSetup(); }, on ? { fill: 0x6a4a12, hover: 0x8a6418, stroke: 0xffd75e } : {});
-    });
-    this.say(240, 134, this.humans === 1 ? `You play against the ${PARTNER}, a practice partner.` : 'Take turns at the keyboard.', { ox: 0.5, oy: 0.5, color: '#c9b8ff' });
-
-    this.say(240, 150, 'Questions from these units:', { ox: 0.5, oy: 0.5, color: '#ffd75e' });
-    UNITS.forEach((u, i) => {
-      const on = this.units.has(u.n);
-      this.btn(62 + i * 40, 160, 36, 20, String(u.n), () => { on ? this.units.delete(u.n) : this.units.add(u.n); this.showSetup(); },
-        on ? { fill: 0x1f6b3a, hover: 0x2f8f52, stroke: 0x8fe88f } : { color: '#77748a', stroke: 0x55506a });
-    });
-    const count = this.units.size ? poolFor(this.ctx, this.chapters()).length : 0;
-    this.say(240, 192, count ? `${count} question${count === 1 ? '' : 's'} ready` : 'No questions yet. Turn on more units.', { ox: 0.5, oy: 0.5, color: count ? '#c9b8ff' : '#ff8a8a' });
-
-    if (count) this.btn(140, 204, 200, 26, 'ENTER THE ARENA', () => this.begin(), { fill: 0x1f6b3a, hover: 0x2f8f52, title: true });
-    this.btn(116, 236, 120, 18, this.gamesLabel(), () => this.games());
-    this.btn(244, 236, 120, 18, 'Play online', () => this.showOnline(), { fill: 0x2a3a7a, hover: 0x3a4e9a, stroke: 0x7df0ff });
-  }
 
   chapters() {
     return chaptersFor(this.units);
   }
 
   // ---------- the match ----------
-
-  begin() {
-    const names = this.humans === 1 ? ['You', PARTNER] : Array.from({ length: this.humans }, (_, i) => 'Player ' + (i + 1));
-    this.clock = 0;
-    this.partner = this.humans === 1 ? 1 : -1;
-    this.match = startMatch(this.ctx, { mode: this.mode, names, chapters: this.chapters(), now: 0, seed: 1 + Math.floor(Math.random() * 1e9) });
-    this.showTable();
-    this.hear([{ type: 'prompt' }]);
-  }
 
   showTable() {
     this.clearPage();
@@ -275,14 +227,13 @@ export default class ArchiveScene extends Phaser.Scene {
     });
 
     const seats = s.players.map((p, i) => {
-      const x = seatX(i, n), cls = CLASS_ORDER[((this.net ? 0 : CLASS_ORDER.indexOf(this.cls)) + i) % 4];
+      const x = seatX(i, n), cls = CLASS_ORDER[i % 4];
       const root = this.add.container(x, TOP);
       const pillar = this.add.image(0, -8, paintPillar(this)).setOrigin(0.5, 0);
       const ring = this.add.ellipse(0, 0, 50, 12).setStrokeStyle(2, TINT[i]);
-      const ode = i === this.partner;       // the real Archivist, from the tavern library
-      const key = ode ? 'tav_reader' : heroKey(this, cls, this.net ? this.net.tones[i] : i ? 0 : myTone()), sheet = ode ? null : sheetFor(this, key);
+      const key = heroKey(this, cls, this.net.tones[i]), sheet = sheetFor(this, key);
       const hero = this.add.image(0, 3, sheet || key, sheet ? heroFrame(DIR_SOUTH, 0) : undefined).setOrigin(0.5, 1);
-      hero.setScale(ode ? 1.35 : Math.min(2, 44 / hero.height));
+      hero.setScale(Math.min(2, 44 / hero.height));
       const name = txt(this, 0, 16, p.name, { ox: 0.5, oy: 0.5, color: COLORS[i] }).setStroke('#120a18', 3);
       const hearts = Array.from({ length: RULES.lives }, (_, k) => txt(this, (k - 1) * 13, 29, '\u2665', { ox: 0.5, oy: 0.5, color: '#ff5a6e' }).setStroke('#120a18', 3));
       const deep = txt(this, 0, 41, '', { size: 12, ox: 0.5, oy: 0.5, color: '#7df0ff' }).setStroke('#120a18', 3);
@@ -325,26 +276,6 @@ export default class ArchiveScene extends Phaser.Scene {
     this.hear(events);
   }
 
-  // ---------- the practice partner ----------
-
-  think() {
-    const s = this.match;
-    if (s.phase !== 'turn' || s.seat !== this.partner) return;
-    if (this.plan?.turn !== s.turn) {
-      // The longer the question runs, the likelier the Archivist's mind goes blank.
-      const blank = Math.random() < Math.min(0.65, 0.25 + 0.06 * s.used.length);
-      this.plan = { turn: s.turn, at: this.clock + rand(3000, 7500), blank };
-    }
-    if (this.clock < this.plan.at) return;
-    this.plan.at = Infinity;
-    const q = this.ctx.prompts[s.prompt], used = s.used.map(u => u.id);
-    const known = [...q.answers.common, ...q.answers.uncommon].filter(id => !used.includes(id));
-    const text = !this.plan.blank && Math.random() < 0.85 && known.length ? this.ctx.archive.entries[known[Math.floor(Math.random() * known.length)]].name : 'hmm';
-    this.hear(submit(s, this.ctx, { seat: this.partner, turn: s.turn, text }, this.clock));
-    // Once blank, the Archivist stays stuck: the clock catches them.
-    if (s.phase === 'turn' && s.turn === this.plan.turn && !this.plan.blank) this.plan.at = this.clock + rand(1200, 3000);
-  }
-
   // ---------- what just happened ----------
 
   hear(events) {
@@ -370,8 +301,8 @@ export default class ArchiveScene extends Phaser.Scene {
         for (const f of this.fans) f.up = 0;          // the crowd sits down hard
         this.drop(e.seat, e.lives);
         const why = e.why === 'burst' ? 'It burst!' : e.why === 'timeout' ? 'Out of time!' : 'Not in the archive.';
-        L.reason = `${why}\n${loses(who(e.seat))} a life.`;
-        word(`${why} ${loses(who(e.seat))} a life.`, '#ff8a8a');
+        L.reason = `${why}\n${who(e.seat)} loses a life.`;
+        word(`${why} ${who(e.seat)} loses a life.`, '#ff8a8a');
       } else if (e.type === 'heal') {
         sfx.play('heal');
         floatText(this, L.seats[e.seat].x + 56, 190, 'Life restored!', '#7df0ff');
@@ -382,14 +313,14 @@ export default class ArchiveScene extends Phaser.Scene {
           this.field.value = '';
           this.field.disabled = !this.mine(s.seat);
           this.field.placeholder = this.mine(s.seat) ? `${who(s.seat)}, type and press Enter`
-            : s.seat === this.partner ? `${PARTNER} is thinking...` : `${who(s.seat)} is answering...`;
+            : `${who(s.seat)} is answering...`;
           if (!this.field.disabled) this.field.focus();
         }
       } else if (e.type === 'prompt') {
         hallSfx.play('question');
         if (this.field) { this.field.value = ''; this.field.disabled = true; this.field.placeholder = 'A new question...'; }
       } else if (e.type === 'over') {
-        hallSfx.play((this.net ? !this.mine(s.winner) : this.partner >= 0 && s.winner === this.partner) ? 'lose' : 'win');
+        hallSfx.play(!this.mine(s.winner) ? 'lose' : 'win');
         this.cheer(4000);
         this.time.delayedCall(2600, () => this.showEnd());
       }
@@ -457,7 +388,7 @@ export default class ArchiveScene extends Phaser.Scene {
     this.clearPage();
     const winner = end.winner === null ? 'Nobody' : s.players[end.winner].name;
     this.board(64, 18, 352, 56);
-    this.say(240, 37, winner === 'You' ? 'YOU WIN!' : `${winner.toUpperCase()} WINS!`, { title: true, size: 12, ox: 0.5, oy: 0.5, color: '#ffd75e' });
+    this.say(240, 37, `${winner.toUpperCase()} WINS!`, { title: true, size: 12, ox: 0.5, oy: 0.5, color: '#ffd75e' });
     this.say(240, 59, `${s.log.length} answer${s.log.length === 1 ? '' : 's'} given in the arena`, { ox: 0.5, oy: 0.5, color: '#c9b8ff' });
     this.cheer(3000);
     this.shade(80, 182, 0.92);
@@ -474,14 +405,9 @@ export default class ArchiveScene extends Phaser.Scene {
       y += q.height + a.height + 4;
       if (y > 208) break;
     }
-    if (!this.net) {
-      this.btn(62, 236, 112, 20, 'Play again', () => this.begin(), { fill: 0x1f6b3a, hover: 0x2f8f52 });
-      this.btn(184, 236, 112, 20, 'Change players', () => this.showSetup());
-    } else {
-      if (!this.isGuest()) this.btn(62, 236, 112, 20, 'Play again', () => this.netStart(), { fill: 0x1f6b3a, hover: 0x2f8f52 });
-      else this.say(62, 240, 'Host picks next', { color: '#c9b8ff' });
-      this.btn(184, 236, 112, 20, 'Leave room', () => this.showSetup());
-    }
+    if (!this.isGuest()) this.btn(62, 236, 112, 20, 'Play again', () => this.netStart(), { fill: 0x1f6b3a, hover: 0x2f8f52 });
+    else this.say(62, 240, 'Host picks next', { color: '#c9b8ff' });
+    this.btn(184, 236, 112, 20, 'Leave room', () => this.showSetup());
     this.btn(306, 236, 112, 20, this.gamesLabel(), () => this.games());
   }
 
@@ -535,7 +461,6 @@ export default class ArchiveScene extends Phaser.Scene {
     if (s.phase !== 'over' && !this.isGuest()) {
       this.hear(tick(s, this.ctx, this.clock));
       if (this.net) this.netPulse();
-      else this.think();
     }
     if (this.live !== L) return;
     this.field.place();

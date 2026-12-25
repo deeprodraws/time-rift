@@ -8,6 +8,7 @@
 
 import { Room, MAX_PLAYERS } from '../net/Room.js';
 import { makeAnswerField } from './field.js';
+import { UNITS } from './units.js';
 import { startMatch, submit, tick, view, resume, setConnected } from './rules.js';
 import { sfx } from '../core/sfx.js';
 
@@ -17,39 +18,63 @@ const TITLES = { archive: 'The Deep Archive' };
 
 export const online = {
   // Is it this computer's turn to type for that seat?
-  mine(seat) { return this.net ? this.net.uids[seat] === this.net.room.uid : seat !== this.partner; },
+  mine(seat) { return !!this.net && this.net.uids[seat] === this.net.room.uid; },
 
   isGuest() { return !!this.net && !this.net.room.isHost; },
 
   // ---------- host or join ----------
 
-  showOnline(message = '') {
+  // Both pages: a title, your name, and a line for what went wrong.
+  showDoor(title, send, message) {
+    if (this.field) this.nameTyped = this.field.value;
     this.netLeave();
     this.clearPage();
     this.match = null;
-    this.board(64, 18, 352, 56);
-    this.say(240, 37, 'PLAY ONLINE', { title: true, size: 12, ox: 0.5, oy: 0.5, color: '#ffd75e' });
-    this.say(240, 59, 'Each player uses their own computer.', { ox: 0.5, oy: 0.5, color: '#c9b8ff' });
-    this.shade(82, 178);
+    this.board(64, 22, 352, 40);
+    this.say(240, 42, title, { title: true, size: 12, ox: 0.5, oy: 0.5, color: '#ffd75e' });
+    this.shade(74, 186);
 
-    let saved = '';
-    try { saved = localStorage.getItem(NAME_KEY) || ''; } catch (e) { /* private mode */ }
-    this.say(240, 94, 'Your name', { ox: 0.5, oy: 0.5, color: '#ffd75e' });
-    this.field = makeAnswerField(this, { y: 102, send: () => this.netHost(), escape: () => this.showSetup() });
-    Object.assign(this.field, { maxLength: 12, value: saved });
+    let name = this.nameTyped;
+    try { name ??= localStorage.getItem(NAME_KEY) || ''; } catch (e) { /* private mode */ }
+    this.say(240, 88, 'Your name', { ox: 0.5, oy: 0.5, color: '#ffd75e' });
+    this.field = makeAnswerField(this, { y: 97, send, escape: () => this.escape() });
+    Object.assign(this.field, { maxLength: 12, value: name || '' });
     this.field.setAttribute('aria-label', 'Your name');
-    this.btn(140, 124, 200, 22, 'HOST: ' + TITLES[this.mode], () => this.netHost(), { fill: 0x1f6b3a, hover: 0x2f8f52 });
+    this.netStatus = this.say(240, 218, message, { ox: 0.5, oy: 0.5, color: '#ff8a8a' });
+    this.btn(116, 234, 120, 18, this.gamesLabel(), () => this.games());
+  },
 
-    this.say(240, 164, 'Or type a room code to join', { ox: 0.5, oy: 0.5, color: '#ffd75e' });
-    this.codeField = makeAnswerField(this, { y: 172, send: () => this.netJoin(), escape: () => this.showSetup() });
+  showHost(message = '') {
+    this.joining = false;
+    this.showDoor('THE DEEP ARCHIVE', () => this.netHost(), message);
+    this.say(240, 134, 'Questions from these units:', { ox: 0.5, oy: 0.5, color: '#ffd75e' });
+    UNITS.forEach((u, i) => {
+      const on = this.units.has(u.n);
+      this.btn(62 + i * 40, 145, 36, 20, String(u.n), () => {
+        if (this.netBusy) return;                    // a room is being made
+        on ? this.units.delete(u.n) : this.units.add(u.n);
+        this.showHost();
+      }, on ? { fill: 0x1f6b3a, hover: 0x2f8f52, stroke: 0x8fe88f } : { color: '#77748a', stroke: 0x55506a });
+    });
+    if (this.units.size) this.btn(140, 180, 200, 26, 'MAKE A ROOM', () => this.netHost(), { fill: 0x1f6b3a, hover: 0x2f8f52, title: true });
+    else this.say(240, 193, 'Turn on a unit first.', { ox: 0.5, oy: 0.5, color: '#ff8a8a' });
+    this.btn(244, 234, 120, 18, 'Join a room', () => this.showJoin(), { fill: 0x2a3a7a, hover: 0x3a4e9a, stroke: 0x7df0ff });
+  },
+
+  showJoin(message = '') {
+    this.joining = true;
+    this.showDoor('JOIN A ROOM', () => this.codeField.focus(), message);
+    this.say(240, 134, 'Room code', { ox: 0.5, oy: 0.5, color: '#ffd75e' });
+    this.codeField = makeAnswerField(this, { y: 143, send: () => this.netJoin(), escape: () => this.escape() });
     Object.assign(this.codeField, { maxLength: 4 });
     this.codeField.style.textTransform = 'uppercase';
     this.codeField.setAttribute('aria-label', 'Room code');
-    this.btn(180, 194, 120, 22, 'JOIN', () => this.netJoin());
-
-    this.netStatus = this.say(240, 228, message, { ox: 0.5, oy: 0.5, color: '#ff8a8a' });
-    this.btn(180, 240, 120, 16, 'Back', () => this.showSetup());
+    this.btn(140, 180, 200, 26, 'JOIN', () => this.netJoin(), { fill: 0x1f6b3a, hover: 0x2f8f52, title: true });
+    this.btn(244, 234, 120, 18, 'Host a room', () => this.showHost(), { fill: 0x2a3a7a, hover: 0x3a4e9a, stroke: 0x7df0ff });
   },
+
+  // Back to the page this player came in by.
+  showSetup(message) { if (this.joining) this.showJoin(message); else this.showHost(message); },
 
   netName() {
     const name = this.field.value.trim().slice(0, 12);
@@ -60,7 +85,7 @@ export const online = {
 
   netHost() {
     const name = this.netName();
-    if (name) this.netConnect(() => Room.create({ id: 'arena-' + this.mode, title: TITLES[this.mode] }, name), 'Making a room...');
+    if (name && this.units.size) this.netConnect(() => Room.create({ id: 'arena-' + this.mode, title: TITLES[this.mode] }, name), 'Making a room...');
   },
 
   netJoin() {
@@ -92,12 +117,11 @@ export const online = {
 
   netEnter(room) {
     this.net = { room, uids: [], tones: [], g: 0, k: 0, said: 0, seen: {}, sent: 0 };
-    this.partner = -1;
     this.mode = room.meta.chapterId.split('-')[1];
     const { api } = room.fb;
     this.net.off = api.onValue(room.ref('state'), snap => { if (snap.exists()) this.netState(JSON.parse(snap.val())); });
     room.on('change', () => this.netChange());
-    room.on('closed', () => this.showOnline('The room closed.'));
+    room.on('closed', () => this.showSetup('The room closed.'));
     room.on('newhost', () => this.netTakeOver());
     // Browsers stop drawing a hidden tab, which would freeze everyone's match.
     // A hidden tab's timers can be slowed to one a second, so count real time.
@@ -177,7 +201,6 @@ export const online = {
     const net = this.net, room = net.room, seats = room.seats().slice(0, MAX_PLAYERS);
     const { api } = room.fb;
     if (seats.length < 2) { api.update(room.ref('meta'), { status: 'lobby' }); this.showRoom(); return; }
-    this.units.size || (this.units = new Set([1]));
     net.uids = seats.map(p => p.uid);
     net.tones = seats.map(p => p.tone || 0);
     net.g = Date.now();
