@@ -1275,7 +1275,47 @@
        30
       ]
      ]
-    }
+    },
+    "echoes": [
+     {
+      "id": "baker",
+      "at": [
+       35,
+       26
+      ],
+      "sprite": "c17_echo_baker",
+      "name": "A Paris baker",
+      "line": "The harvest failed and my shelves stood empty. I never knew hunger could help bring down a king.",
+      "questions": [
+       {
+        "cause": "Bad harvests hit France under Louis XVI",
+        "why": "The slump of 1787 and 1788 came just when the king was short of money and could not manage reform."
+       },
+       {
+        "term": "Declaration of Rights",
+        "wrong": [
+         "French law code giving equality to men but not women",
+         "Constitution giving all French men the vote",
+         "Colonial statement breaking away from a distant king"
+        ],
+        "why": "The new assembly issued it in 1789, and it named natural rights such as liberty, property and security."
+       },
+       {
+        "cause": "Peasants seized the manorial records",
+        "why": "Their revolt pushed the assembly to abolish manorialism, which ended the old claims of landlords."
+       },
+       {
+        "term": "Robespierre",
+        "wrong": [
+         "General who made himself ruler and wrote new law codes",
+         "King who called the old parliament to discuss taxes",
+         "Philosopher who wanted rule by the general will"
+        ],
+        "why": "He led the radicals, put down rival factions and was guillotined himself in 1794."
+       }
+      ]
+     }
+    ]
    },
    "mill": {
     "name": "A British mill town, 1830s",
@@ -1917,7 +1957,7 @@
      "E,,,,,,,,,,__E....._______.....E__,,,,,,,,,p",
      "E,,,,,,,,,,__EEEEEEE_____EEEEEEE__,,,,,,,,,p",
      "E..XXXXX...................................E",
-     "E..XXXXX...X.....................X......XXX.E",
+     "E..XXXXX...X.....................X......XXXE",
      "E................X.........X...............E",
      "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
     ],
@@ -2979,7 +3019,52 @@
        9
       ]
      ]
-    }
+    },
+    "echoes": [
+     {
+      "id": "marcher",
+      "at": [
+       14,
+       8
+      ],
+      "sprite": "c17_echo_marcher",
+      "name": "A suffrage marcher",
+      "line": "I marched in the rain so that my daughter could vote. Tell me, did she?",
+      "questions": [
+       {
+        "term": "Feminist movements",
+        "wrong": [
+         "Taught that women had a moral mission inside the home",
+         "Asked for welfare for working mothers but not the vote",
+         "Urged women to win factory jobs through revolution"
+        ],
+        "why": "By 1900 many middle-class women wanted a political voice and equal access to colleges and professions."
+       },
+       {
+        "term": "Mass leisure culture",
+        "wrong": [
+         "Village festivals, religious holidays and folk games",
+         "Private concerts, salons and hunts for the upper class",
+         "Literacy classes and training run by the state"
+        ],
+        "why": "Better wages and shorter hours gave ordinary people the time and money for fun."
+       },
+       {
+        "term": "Social question",
+        "wrong": [
+         "Debate over constitutions and the powers of kings",
+         "Debate over whether species change over time",
+         "Debate over which powers should hold colonies"
+        ],
+        "why": "After 1870 the needs of workers and women replaced constitutions as the main political issue."
+       },
+       {
+        "cause": "Factories poured out more goods than before",
+        "why": "Factories made so much that people had to be persuaded to want things they had never needed."
+       }
+      ]
+     }
+    ]
    },
    "sydney": {
     "name": "Sydney, 1901",
@@ -4054,7 +4139,52 @@
        28
       ]
      ]
-    }
+    },
+    "echoes": [
+     {
+      "id": "soldier",
+      "at": [
+       10,
+       8
+      ],
+      "sprite": "c17_echo_soldier",
+      "name": "A young soldier",
+      "line": "They hung flowers on our train. I told my mother it would all be over quickly.",
+      "questions": [
+       {
+        "cause": "A Serbian nationalist killed an archduke",
+        "why": "Austria vowed to punish Serbia, Russia defended Serbia, and Germany and Britain joined their allies."
+       },
+       {
+        "term": "Triple Entente",
+        "wrong": [
+         "Bloc of Germany, Austria-Hungary and Italy",
+         "Bloc of Britain, France and Italy",
+         "Bloc of Russia, France and Austria-Hungary"
+        ],
+        "why": "France wanted to escape isolation, and Britain worried about the growing German navy."
+       },
+       {
+        "term": "Balkan nationalism",
+        "wrong": [
+         "Push to unite the Balkans under Austrian rule",
+         "Ottoman drive to win back its lost Balkan lands",
+         "Agreement by Balkan states to share land peacefully"
+        ],
+        "why": "New Balkan nations grew up as Ottoman power declined, and Austria feared for its own southern Slavs."
+       },
+       {
+        "term": "Triple Alliance",
+        "wrong": [
+         "Bloc of Britain, Russia and France",
+         "Bloc of Germany, Austria-Hungary and Russia",
+         "Bloc of Germany, Italy and the Ottoman Empire"
+        ],
+        "why": "Germany dropped its tie with Russia after 1890, so by 1907 it stood with Austria-Hungary and Italy."
+       }
+      ]
+     }
+    ]
    }
   }
  }

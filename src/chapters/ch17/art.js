@@ -885,6 +885,10 @@ const ball = (P, E) => { E('#8a5a32', 1.5, 22, 2.4, 2.4); P('#d8c8a8', 1, 21, 1,
 const bag = P => { P('#5a3622', 0, 20, 4, 5); P('#e8b84a', 1, 22, 2, 1, true); P('#3a2418', 1, 19, 2, 1); };
 const pick = P => { P(WOOD, 21, 8, 1, 18); P('#8a94a0', 18, 8, 7, 1); P('#8a94a0', 18, 9, 1, 2); P('#8a94a0', 24, 9, 1, 2); };
 
+const loaves = P => { P('#d8a050', 20, 12, 3, 13); P('#f0c880', 20, 13, 1, 11, true); P('#8a5a2a', 21, 15, 2, 1, true); P('#8a5a2a', 21, 19, 2, 1, true); };
+const banner = P => { P(WOOD, 21, 2, 1, 24); P('#f4f1e8', 18, 2, 7, 6); P('#5a3a7a', 18, 2, 7, 1, true); P('#3f8a4a', 18, 7, 7, 1, true); };
+const rifleBloom = (P, E) => { P(WOOD, 21, 9, 2, 17); P('#8a94a0', 21, 5, 1, 6); E('#f4f1e8', 21, 4, 2, 2); P('#f08fb0', 21, 4, 1, 1, true); };
+
 const SUIT = '#2a2a3a', BLUEC = '#2f4a7a';
 export const CAST = {
   // Paris, 1789 to 1794
@@ -950,6 +954,10 @@ export const CAST = {
   c17_serb: { skin: 'tan', tunic: '#5a4a3a', legs: '#3a3a46', hat: 'cap', hatCol: '#22202e', moustache: '#22202e', item: 'book' },
   c17_maker: { skin: 'pale', tunic: '#3a3a46', legs: '#2a2a3a', hat: topHat(), collar: '#f4f1e8', vest: '#e8b84a', beard: '#5a3a22', item: cane, boots: '#22202e' },
   c17_oldman: { skin: 'pale', tunic: '#5a5a6a', legs: '#4a4458', hat: sideburns(), hair: '#e8e4dc', beard: '#e8e4dc', beard2: 1, item: 'staff' },
+  // the ghosts inside the echoes (core/echoes.js)
+  c17_echo_baker: { skin: 'fair', tunic: '#e8e0d0', legs: '#4a4458', hat: flatCap('#f4f1e8'), hair: '#5a3a22', collar: '#7a5a42', sash: '#7a5a42', item: loaves },
+  c17_echo_marcher: { skin: 'pale', robe: '#e8e4dc', hat: ladyHat('#4a4458', '#f4f1e8'), hair: '#5a3a22', sash: '#5a3a7a', collar: '#3f8a4a', item: banner },
+  c17_echo_soldier: { skin: 'pale', tunic: '#6a7a5a', legs: '#5a6a4a', hat: peakCap('#6a7a5a', '#4a5a3a'), hair: FAIRH, collar: '#4a5a3a', sash: '#3a2418', item: rifleBloom, boots: '#3a2418' },
 };
 // Walking figures that match the dialogue faces (sex, age, skin, headwear).
 Object.assign(CAST, {

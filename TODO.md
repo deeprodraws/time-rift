@@ -36,6 +36,12 @@ Ranking of all 81 areas: `docs/early-worlds-ranking.md`. Pictures: `tools/shots/
 - [ ] Try the new areas on a real Chromebook
 - How to add an area: describe it in the chapter's `worlds.js`. `src/core/worldkit.js` lists what a description may hold, `terrain.js` has the ground, `town.js` and `props.js` have the pictures and people
 
+## Echoes, the calm remake of the wisps (branch `echoes`, from `harder-questions`)
+
+- [x] Echo test in chapter 17: one each in Paris, London and the station, tested with test mode on and off (`src/core/echoes.js`, test: `tools/shots/echoes.mjs`)
+- [ ] D tries the three echoes and says whether they go into the other later chapters and replace the old wisps
+- When `echoes` meets `sfx`: both use E (echo and dash). The echo is built to take E first, so check that once after the merge
+
 ## D's play-test, chapters 16 and 17 (2026-12-17, build 9ef10a2)
 
 Branch in brackets. Tick only when fixed and seen in a picture.
