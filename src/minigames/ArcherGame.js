@@ -52,7 +52,7 @@ export class ArcherGame extends Minigame {
 
     const bottom = y0 + (picks.length - 1) * NOTE_GAP + NOTE_H;
     this.dist = Math.max(8, groundY - bottom);
-    this.T = (9000 + picks.length * 1500) * this.ctx.timeScale();
+    this.T = (12000 + picks.length * 2000) * this.ctx.timeScale();
     this.t = 0;
   }
 

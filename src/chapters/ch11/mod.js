@@ -19,7 +19,10 @@
 import { doorTarget } from '../../core/indoor.js';
 import { skipButton } from '../../core/testmode.js';
 import { paintArt } from './art.js';
+import { WORLDS } from './worlds.js';
+import { buildWorld, tickWorld, paintWorlds } from '../../core/worldkit.js';
 import { TILE } from '../../core/tiles.js';
+import { lamp } from '../../core/light.js';
 import { txt, burst, floatText, button } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
 import { rand } from '../../core/util.js';
@@ -46,7 +49,7 @@ const ty = y => y * TILE + 14;
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const flags = S => S.state.flags;
 
-export function boot(scene) { paintArt(scene); }
+export function boot(scene) { paintWorlds(scene, WORLDS); paintArt(scene); }
 
 // ---------------------------------------------------------------- set up
 
@@ -117,14 +120,15 @@ export function enterArea(S, id) {
   if (f.carrying && f.carryArea !== id) dropLoad(S);
 
   // Buildings and props, each with its own shading and cast shadow.
-  for (const [key, x, y, opt] of c.decor || []) {
+  const world = WORLDS[id], swap = (world && world.swap) || {};
+  for (const [key0, x, y, opt] of c.decor || []) {
+    if (((world && world.drop) || []).includes(key0 + '@' + x)) continue;
+    const key = swap[key0 + '@' + x] || swap[key0] || key0;
     const img = S.add.image(tx(x) + ((opt && opt.dx) || 0), y * TILE + 16, key).setOrigin(0.5, 1);
     S.layer.add(img);
     st.decor.push({ img, key, opt });
     if (key === 'c11_lamp' || key === 'c11_fire') {
-      const glow = S.add.image(tx(x), y * TILE + (key === 'c11_fire' ? 8 : -6), 'glow').setAlpha(0.6).setScale(0.8);
-      S.topLayer.add(glow);
-      S.tweens.add({ targets: glow, alpha: 0.35, duration: 700 + (x % 4) * 130, yoyo: true, repeat: -1 });
+      if (key === 'c11_fire') lamp(S, tx(x), y * TILE + 8, { r: 46, drop: 6 }); else lamp(S, tx(x), y * TILE - 6);
     }
   }
 
@@ -155,6 +159,8 @@ export function enterArea(S, id) {
   if (c.patrols) makePatrols(S);
   if (c.chaser) makeChaser(S);
   if (c.era && f[c.era.flag]) toEra(S, false);
+
+  st.scene = world ? buildWorld(S, world) : null;   // the painted place, see worlds.js
 
   // what you carry floats over your head
   st.carryImg = S.add.image(S.px, S.py - 30, 'c11_' + (f.carryItem || 'wool')).setVisible(!!f.carrying);
@@ -211,6 +217,7 @@ export function update(S, time, dt) {
   if (st.game) { st.game.tick(dt); return; }
   for (const t of st.tears) t.setTexture(Math.floor(time / 220) % 2 ? 'c11_tear2' : 'c11_tear');
 
+  if (st.scene) tickWorld(S, st.scene, time);
   const f = flags(S);
   if (st.carryImg && f.carrying) st.carryImg.setPosition(S.snap(S.px), S.snap(S.py - 30 + Math.sin(time / 200)));
   for (const p of st.pickups) if (p.img.visible && !p.taken && !p.pk.lit) p.img.setY(Math.round(p.y - (p.lit ? 0 : 1 + Math.sin(time / 260 + p.i))));

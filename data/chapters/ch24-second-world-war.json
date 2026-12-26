@@ -16,135 +16,183 @@
  "vocab": [
   {
    "term": "Manchukuo",
-   "definition": "Puppet state Japan set up in Manchuria in 1931"
+   "definition": "Japanese puppet state used to launch the invasion of China",
+   "kind": "place"
   },
   {
    "term": "Appeasement",
-   "definition": "Giving in to Hitler to avoid war, as at Munich"
+   "definition": "Giving in to Hitler to avoid war, as at Munich",
+   "kind": "idea"
   },
   {
    "term": "Munich conference",
-   "definition": "1938 meeting where Britain and France gave Hitler the Sudetenland"
+   "definition": "Meeting where Britain and France let Hitler take Czech land",
+   "kind": "event"
   },
   {
    "term": "Sudetenland",
-   "definition": "Border land of Czechoslovakia handed to Germany in 1938"
+   "definition": "German-speaking part of Czechoslovakia handed to Hitler",
+   "kind": "place"
   },
   {
    "term": "Nonaggression pact",
-   "definition": "1939 deal in which Hitler and Stalin agreed not to fight"
+   "definition": "Hitler and Stalin's deal not to fight and to split Poland",
+   "kind": "event"
   },
   {
    "term": "Blitzkrieg",
-   "definition": "Lightning war of tanks, troops and planes moving together"
+   "definition": "Lightning war of tanks, troops and planes moving together",
+   "kind": "idea"
   },
   {
    "term": "Vichy",
-   "definition": "Puppet French government in the south after 1940"
+   "definition": "Southern French city that housed a Nazi puppet regime",
+   "kind": "place"
   },
   {
    "term": "Winston Churchill",
-   "definition": "Britain's leader in its darkest hour"
+   "definition": "British wartime prime minister who rallied the nation",
+   "kind": "person"
   },
   {
    "term": "Battle of Britain",
-   "definition": "1940 German air offensive that Britain beat back"
+   "definition": "German air offensive on London that radar helped defeat",
+   "kind": "battle"
   },
   {
    "term": "Radar",
-   "definition": "Tracking of aircraft that helped win the Battle of Britain"
+   "definition": "Device for tracking aircraft that helped defend Britain",
+   "kind": "thing"
   },
   {
    "term": "Partisans",
-   "definition": "Irregular fighters who fought behind German lines"
+   "definition": "Irregular fighters who fought behind German lines",
+   "kind": "group"
   },
   {
    "term": "Stalingrad",
-   "definition": "City where a whole German army was destroyed in 1942-43"
+   "definition": "Failed Nazi siege that cost Germany a whole army",
+   "kind": "battle"
   },
   {
    "term": "Kursk",
-   "definition": "Huge 1943 battle with thousands of tanks on each side"
+   "definition": "Huge Eastern Front battle with thousands of tanks per side",
+   "kind": "battle"
   },
   {
    "term": "Wannsee Conference",
-   "definition": "1942 meeting that made genocide official Nazi policy"
+   "definition": "Nazi meeting that made genocide official policy",
+   "kind": "event"
   },
   {
    "term": "Holocaust",
-   "definition": "Nazi murder of at least 6 million Jews and millions more"
+   "definition": "Nazi murder of at least 6 million Jews and millions more",
+   "kind": "event"
   },
   {
    "term": "Pearl Harbor",
-   "definition": "American base Japan attacked in December 1941"
+   "definition": "American naval base in Hawaii that Japan attacked",
+   "kind": "place"
   },
   {
    "term": "Coral Sea",
-   "definition": "Pacific battle that ended in a standoff"
+   "definition": "Pacific naval battle that ended in a standoff",
+   "kind": "battle"
   },
   {
    "term": "Midway",
-   "definition": "Decisive American victory over a Japanese carrier force"
+   "definition": "Decisive American victory over a Japanese carrier force",
+   "kind": "battle"
   },
   {
    "term": "Yamamoto",
-   "definition": "Japanese admiral who planned the Pearl Harbor attack"
+   "definition": "Japanese admiral who planned the Pearl Harbor attack",
+   "kind": "person"
   },
   {
    "term": "Total war",
-   "definition": "War that drafts, rations and directs a whole society"
+   "definition": "War that drafts, rations and directs a whole society",
+   "kind": "idea"
   },
   {
    "term": "Yalta",
-   "definition": "1945 meeting that split Germany into four zones"
+   "definition": "Crimean meeting that split Germany into four zones",
+   "kind": "event"
   },
   {
    "term": "Potsdam",
-   "definition": "1945 meeting near Berlin that moved Poland west"
+   "definition": "Final meeting near Berlin that shifted Poland west",
+   "kind": "event"
   },
   {
    "term": "United Nations",
-   "definition": "World body to settle disputes, based in New York"
+   "definition": "World body to settle disputes, based in New York",
+   "kind": "group"
   },
   {
    "term": "Security Council",
-   "definition": "UN body where great powers can use a veto"
+   "definition": "UN body where great powers can use a veto",
+   "kind": "group"
   },
   {
    "term": "Atlantic Charter",
-   "definition": "1941 statement of the right to choose a government"
+   "definition": "U.S.-British pact backing the right to choose a government",
+   "kind": "event"
   },
   {
    "term": "Quit India",
-   "definition": "Mass campaign from 1942 to end British rule in India"
+   "definition": "Mass wartime campaign telling the British to leave",
+   "kind": "event"
   },
   {
    "term": "Muslim League",
-   "definition": "Party led by Jinnah that called for Pakistan"
+   "definition": "Party led by Jinnah that called for Pakistan",
+   "kind": "group"
   },
   {
    "term": "Partition",
-   "definition": "Split of British India into India and Pakistan in 1947"
+   "definition": "Split of British-ruled South Asia into two nations",
+   "kind": "event"
   },
   {
    "term": "Sukarno",
-   "definition": "Indonesian leader who declared independence in 1945"
+   "definition": "Indonesian leader who declared independence as Japan fell",
+   "kind": "person"
   },
   {
    "term": "Kwame Nkrumah",
-   "definition": "Led the Gold Coast to independence as Ghana"
+   "definition": "Radical Gold Coast leader who led Ghana to independence",
+   "kind": "person"
   },
   {
    "term": "Land and Freedom Army",
-   "definition": "Kenyan rebels the British called Mau Mau"
+   "definition": "Kenyan rebels the British called Mau Mau",
+   "kind": "group"
   },
   {
    "term": "FLN",
-   "definition": "Algerian movement that fought France for independence"
+   "definition": "Algerian movement that fought France for independence",
+   "kind": "group"
   },
   {
    "term": "Apartheid",
-   "definition": "South African system of racial separation from 1948"
+   "definition": "South African system of strict racial separation",
+   "kind": "idea"
+  },
+  {
+   "term": "Atomic bomb",
+   "definition": "Weapon that destroyed Hiroshima and Nagasaki",
+   "kind": "thing"
+  },
+  {
+   "term": "U-boat",
+   "definition": "German submarine that preyed on Atlantic shipping",
+   "kind": "thing"
+  },
+  {
+   "term": "Aircraft carrier",
+   "definition": "Warship type that Japan missed when it struck Hawaii",
+   "kind": "thing"
   }
  ],
  "timeline": [
@@ -286,47 +334,102 @@
  "causeEffect": [
   {
    "cause": "The Depression shook Germany",
-   "effect": "Hitler and the Nazis won power"
+   "effect": "Hitler and the Nazis won power",
+   "wrong": [
+    "Germany suffered hyperinflation",
+    "Germany signed the treaty at Versailles",
+    "Weimar leaders agreed to the armistice"
+   ]
   },
   {
    "cause": "Britain and France gave in at Munich",
-   "effect": "Hitler took the rest of Czechoslovakia"
+   "effect": "Hitler took the rest of Czechoslovakia",
+   "wrong": [
+    "Germany forced a union with Austria",
+    "German troops moved into the Rhineland",
+    "Germany began to rearm openly"
+   ]
   },
   {
    "cause": "Hitler and Stalin signed a pact",
-   "effect": "Germany invaded Poland and war began"
+   "effect": "Germany invaded Poland and war began",
+   "wrong": [
+    "Japan launched a full invasion of China",
+    "The Axis states signed the Tripartite Pact",
+    "Japanese troops sacked the city of Nanjing"
+   ]
   },
   {
    "cause": "Radar tracked German planes",
-   "effect": "Britain won the Battle of Britain"
+   "effect": "Britain won the Battle of Britain",
+   "wrong": [
+    "German bombers leveled the port of Rotterdam",
+    "German forces overran Norway and Denmark",
+    "France fell to the German blitzkrieg"
+   ]
   },
   {
    "cause": "Stalin moved factories past the Urals",
-   "effect": "Soviet industry escaped German bombs"
+   "effect": "Soviet industry escaped German bombs",
+   "wrong": [
+    "The German drive stalled outside Moscow",
+    "Many Ukrainians first leaned toward the Germans",
+    "Germany failed to reach the Baku oil fields"
+   ]
   },
   {
    "cause": "The Nazis treated Slavs brutally",
-   "effect": "Hundreds of thousands joined the partisans"
+   "effect": "Hundreds of thousands joined the partisans",
+   "wrong": [
+    "Stalin moved industry across the Urals",
+    "Russian forces retreated instead of surrendering",
+    "Kursk saw thousands of tanks on each side"
+   ]
   },
   {
    "cause": "America's carriers were at sea at Pearl Harbor",
-   "effect": "Japan failed to cripple the US Navy"
+   "effect": "Japan failed to cripple the U.S. Navy",
+   "wrong": [
+    "Japan captured Hong Kong, Malaya and Burma",
+    "Thailand stayed neutral and worked with Japan",
+    "Japan overran the Dutch East Indies"
+   ]
   },
   {
    "cause": "Britain refused India a promise of freedom",
-   "effect": "Congress began the Quit India movement"
+   "effect": "Congress began the Quit India movement",
+   "wrong": [
+    "The Muslim League backed the British war effort",
+    "Famine struck rural India in wartime",
+    "Churchill lost the first postwar election"
+   ]
   },
   {
    "cause": "Britain left India in a hurry",
-   "effect": "Partition violence and 10 million refugees"
+   "effect": "Hundreds of thousands died as millions fled",
+   "wrong": [
+    "A Labour government came to power in Britain",
+    "Inflation stirred unrest in Indian cities",
+    "Gandhi and Nehru were jailed during the war"
+   ]
   },
   {
    "cause": "Few settlers lived in French West Africa",
-   "effect": "Independence came by talks"
+   "effect": "Independence came by stages through talks",
+   "wrong": [
+    "The Belgians left the Congo in great haste",
+    "Ghana won freedom under Nkrumah",
+    "Free French forces fought Vichy troops in Africa"
+   ]
   },
   {
    "cause": "Over a million settlers lived in Algeria",
-   "effect": "Freedom came only after a long war"
+   "effect": "Freedom came only after a long war",
+   "wrong": [
+    "Kenyan rebels formed the Land and Freedom Army",
+    "The Afrikaners set up apartheid",
+    "The British jailed Kenyatta"
+   ]
   }
  ],
  "cutscenes": {

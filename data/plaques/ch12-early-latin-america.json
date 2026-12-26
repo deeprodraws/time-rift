@@ -2,27 +2,39 @@
   "cuzco": [
     {"at": [18, 10], "name": "Spanish Church", "text": ["The church was a pillar of Spanish rule in the Americas.", "Native communities were often forced to send workers to build churches and roads."]},
     {"at": [9, 12], "name": "House on Inca Stonework", "text": ["Spaniards built on top of Inca Cuzco. The captain Mancio Serra raised his fine home on an old Inca stone foundation."]},
-    {"at": [33, 22], "name": "Inca Stone Wall", "text": ["The Incas were masters of architecture, public buildings and roads.", "Cuzco was their capital until it fell to Francisco Pizarro's Spaniards in 1533."]}
+    {"at": [33, 22], "name": "Inca Stone Wall", "text": ["The Incas were masters of architecture, public buildings and roads.", "Cuzco was their capital until it fell to Francisco Pizarro's Spaniards in 1533."]},
+    {"at": [36, 16], "name": "The Mita", "text": ["The mita was a labor draft that the Spaniards adapted from older Andean ways.", "It sent thousands of workers to the mines and to other projects. They were paid, but there were many abuses."]},
+    {"at": [23, 20], "name": "A Mountain of Silver", "text": ["Potosi, in upper Peru, was the largest silver mine of all.", "It gave about 80 percent of all the silver from Peru."]},
+    {"at": [36, 19], "name": "A Great Uprising", "text": ["Tupac Amaru II said he was descended from the Incas. He led a revolt against bad government.", "It threw Peru into turmoil for almost three years."]}
   ],
   "mexico": [
     {"at": [31, 11], "name": "Ruined Aztec Temple", "text": ["A great temple on a huge pyramid stood at the heart of Tenochtitlan, the Aztec capital.", "The Spaniards under Cortes conquered the city."]},
     {"at": [24, 10], "name": "New City Rising", "text": ["Mexico City, the capital of New Spain, was built right on top of the ruins of Tenochtitlan."]},
-    {"at": [16, 10], "name": "Spanish Church", "text": ["Spaniards laid out their cities with a major church in the central plaza.", "Spreading Christianity was one of the goals of the conquest."]},
-    {"at": [8, 13], "name": "Canals and Canoes", "text": ["Tenochtitlan stood on an island in a large lake.", "Canoes crossed the lake all the time and entered the city through a maze of canals."]}
+    {"at": [19, 10], "name": "Spanish Church", "text": ["Spaniards laid out their cities with a major church in the central plaza.", "Spreading Christianity was one of the goals of the conquest."]},
+    {"at": [8, 13], "name": "Canals and Canoes", "text": ["Tenochtitlan stood on an island in a large lake.", "Canoes crossed the lake all the time and entered the city through a maze of canals."]},
+    {"at": [12, 12], "name": "A City on a Grid", "text": ["Most Spanish American cities were laid out like a checkerboard.", "The town hall, main church and governor's palace stood around a central plaza."]},
+    {"at": [24, 19], "name": "Two Languages, One Book", "text": ["Fray Bernardino de Sahagun became an expert in Nahuatl.", "He made an encyclopedia of Aztec culture in two languages."]}
   ],
   "havana": [
     {"at": [31, 15], "name": "Harbor Fortress", "text": ["Havana was a heavily fortified port. It sheltered the treasure ships and guarded Spain's lifeline to the Americas."]},
-    {"at": [16, 15], "name": "Treasure Galleon", "text": ["Galleons were large, heavily armed ships that carried the king's silver.", "Fleets met at Havana, then sailed home together to fend off pirates and rivals."]}
+    {"at": [16, 15], "name": "Treasure Galleon", "text": ["Galleons were large, heavily armed ships that carried the king's silver.", "Fleets met at Havana, then sailed home together to fend off pirates and rivals."]},
+    {"at": [22, 14], "name": "Silk from Manila", "text": ["Two great galleons a year sailed from Manila to Mexico with Chinese silk, porcelain and lacquer.", "The goods then went on to Spain with the silver fleet."]},
+    {"at": [10, 14], "name": "Two Fleets a Year", "text": ["Two fleets left Spain every year. They traded their goods for precious metals and met here in Havana before sailing home."]}
   ],
   "spain": [
     {"at": [6, 9], "name": "Board of Trade", "text": ["The Board of Trade in Seville controlled all trade with America.", "It registered ships and passengers, kept charts and collected taxes."]},
     {"at": [31, 10], "name": "Debate Hall at Valladolid", "text": ["In 1550 the king called a commission here to debate the treatment of Indians.", "Las Casas defended them against Sepulveda, who said they were born to serve."]},
-    {"at": [12, 19], "name": "Spanish Galleon", "text": ["Only Spaniards were allowed to trade with Spanish America.", "Big armed galleons carried American silver back across the Atlantic."]}
+    {"at": [12, 19], "name": "Spanish Galleon", "text": ["Only Spaniards were allowed to trade with Spanish America.", "Big armed galleons carried American silver back across the Atlantic."]},
+    {"at": [19, 13], "name": "The King's Fifth", "text": ["The crown took one-fifth of all the treasure."]},
+    {"at": [12, 13], "name": "The Merchant Guild", "text": ["A guild called the consulado controlled the goods shipped to America.", "With branches in Mexico City and Lima, it could keep prices high in the colonies."]},
+    {"at": [29, 15], "name": "From Conqueror to Friar", "text": ["Las Casas had once been a conquistador. He became a Dominican friar and spent much of his life trying to protect Indians from abuse."]}
   ],
   "brazil": [
-    {"at": [28, 7], "name": "Church Built with Gold", "text": ["Gold was struck in Minas Gerais in 1695 and set off a great rush.", "Local wealth from the mines paid for churches, which gave work to artists."]},
+    {"at": [31, 7], "name": "Church Built with Gold", "text": ["Gold was struck in Minas Gerais in 1695 and set off a great rush.", "Local wealth from the mines paid for churches, which gave work to artists."]},
     {"at": [31, 16], "name": "Coastal Mission Church", "text": ["Missionaries, above all the Jesuits, were very important in Brazil.", "Their ranches and sugar mills paid for churches and schools."]},
     {"at": [12, 20], "name": "Sugar Mill", "text": ["Brazil became the world's greatest sugar producer in the 1600s.", "The plantations depended more and more on enslaved Africans."]},
-    {"at": [40, 23], "name": "Stacked Dyewood", "text": ["Dyewood trees were at first almost the only thing in Brazil that interested Europeans.", "The crown let merchants cut and sell the wood."]}
+    {"at": [40, 23], "name": "Stacked Dyewood", "text": ["Dyewood trees were at first almost the only thing in Brazil that interested Europeans.", "The crown let merchants cut and sell the wood."]},
+    {"at": [18, 7], "name": "Rush to the Hills", "text": ["When gold was found, people left coastal towns and plantations and hurried inland to the gold washings."]},
+    {"at": [32, 20], "name": "The Sugar Coast", "text": ["Settlements ran along the coast around ports such as Salvador and Rio de Janeiro.", "They served about 150 sugar plantations, and that number doubled by 1630."]}
   ]
 }

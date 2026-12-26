@@ -1,23 +1,51 @@
 {
-  "mocha": [
-    {"at": [7, 13], "name": "Coffee Grove", "text": ["The coffee plant came from Ethiopia, across the Red Sea. One story says a Sufi mystic brought it to the port of Mocha.", "From there coffee spread through the Arab world. Europeans learned of it later."]}
-  ],
-  "baghdad": [
-    {"at": [25, 11], "name": "Caliph's Palace", "text": ["Abbasid caliphs spent heavily on palaces, mosques and court life.", "The costs fell on the peasants, who paid higher and higher taxes."]}
-  ],
-  "fields": [
-    {"at": [7, 6], "name": "Water Wheel", "text": ["This wheel lifts river water into canals. Irrigation had fed the Tigris and Euphrates valley for centuries.", "Late Abbasid disorder let many of these works fall apart."]},
-    {"at": [34, 20], "name": "Abandoned Farmhouse", "text": ["Heavy taxes and looting by officials led to whole villages being wrecked or left empty.", "Many peasants fled."]}
-  ],
-  "scholars": [
-    {"at": [20, 10], "name": "Hospital", "text": ["Muslim cities had some of the best hospitals in the world.", "Doctors and pharmacists had to study and pass a formal exam before they could practice."]}
-  ],
-  "delhi": [
-    {"at": [23, 13], "name": "Gate of the Delhi Fort", "text": ["Turkish armies from Afghanistan conquered the Ganges plains and set up a Muslim sultanate at Delhi.", "It reached from Sind to Bengal."]}
-  ],
-  "sea": [
-    {"at": [31, 31], "name": "Great Mosque of Demak", "text": ["Demak was a strong trading state on north Java. Islam spread from it to other ports.", "Its Great Mosque was the first in the region."]},
-    {"at": [43, 31], "name": "Shadow Puppet Screen", "text": ["Javanese shadow plays tell Indian epics from long before Islam.", "They stayed popular after people became Muslim. Old and new beliefs blended."]},
-    {"at": [52, 29], "name": "Split Temple Gate", "text": ["Before Islam, Hindu and Buddhist rulers held much of this region.", "In places such as central Java, Islam spread only slowly."]}
-  ]
+ "mocha": [
+  {"at": [7, 13], "name": "Coffee Grove", "text": ["The coffee plant came from Ethiopia, across the Red Sea. One story says a Sufi mystic brought it to the port of Mocha.", "From there coffee spread through the Arab world. Europeans learned of it later."]},
+  {"at": [24, 12], "name": "The Port of Mocha", "text": ["Ships from Arabia carried traders and holy men side by side.", "Coffee first grew in Ethiopia, across the water. Travelers like these spread the drink."]},
+  {"at": [15, 12], "name": "A Sufi's Drink", "text": ["Sufis were Muslims who looked for a personal closeness to God.", "They took their name from the wool robes they wore."]},
+  {"at": [8, 19], "name": "Always on the Road", "text": ["Many Sufis wandered from land to land. Some were known as healers, and some danced until they felt close to God.", "Others led bands of fighters."]},
+  {"at": [22, 22], "name": "Faith Travels with Trade", "text": ["Islam often reached new lands without an army. It came with merchants who were trusted and holy men who were admired."]}
+ ],
+ "baghdad": [
+  {"at": [25, 11], "name": "Caliph's Palace", "text": ["Abbasid caliphs spent heavily on palaces, mosques and court life.", "The costs fell on the peasants, who paid higher and higher taxes."]},
+  {"at": [12, 12], "name": "Soldiers over Caliphs", "text": ["The caliphs bought slave soldiers to guard them. The guards grew stronger than their masters.", "They killed caliphs who displeased them and picked the next ones."]},
+  {"at": [28, 16], "name": "New Capitals", "text": ["Some caliphs tried to escape the crowds and soldiers by building new capitals nearby.", "The palaces cost a fortune, and the people paid for them."]},
+  {"at": [16, 22], "name": "Why Bread Costs So Much", "text": ["When food prices went up, the city rioted. Soldiers often joined in, or started it."]},
+  {"at": [31, 23], "name": "Merchants of Every Faith", "text": ["Muslims, Jews and Christians all grew rich here by supplying the cities.", "They sold grain and barley, and luxuries such as cotton cloth, gems, citrus fruit and sugar."]},
+  {"at": [37, 13], "name": "Women in the City", "text": ["Over these centuries women lost much of their freedom. Rich women were kept at home behind the veil.", "Poorer women still worked: they farmed, wove cloth and rugs, and raised silkworms."]},
+  {"at": [18, 26], "name": "What Happened Next", "text": ["In 945 the Buyids of Persia took Baghdad and ruled as sultans, a title that means victorious. The Seljuk Turks followed in 1055.", "In 1258 the Mongols under Hulegu destroyed the caliphate for good."]}
+ ],
+ "fields": [
+  {"at": [7, 6], "name": "Water Wheel", "text": ["This wheel lifts river water into canals. Irrigation had fed the Tigris and Euphrates valley for centuries.", "Late Abbasid disorder let many of these works fall apart."]},
+  {"at": [34, 20], "name": "Abandoned Farmhouse", "text": ["Heavy taxes and looting by officials led to whole villages being wrecked or left empty.", "Many peasants fled."]},
+  {"at": [22, 14], "name": "Broken Canals", "text": ["This farmland lived on water led in from the Tigris and Euphrates. As the empire weakened, nobody kept the canals working."]},
+  {"at": [9, 16], "name": "Empty Villages", "text": ["Taxes kept rising while harvests fell. Many farmers ran away. Some became wanderers, and some became bandits."]}
+ ],
+ "scholars": [
+  {"at": [22, 9], "name": "Hospital", "text": ["Muslim cities had some of the best hospitals in the world.", "Doctors and pharmacists had to study and pass a formal exam before they could practice."]},
+  {"at": [7, 9], "name": "Al-Razi's Workshop", "text": ["Al-Razi sorted everything in nature into three groups: animal, vegetable and mineral.", "He trusted careful tests."]},
+  {"at": [14, 9], "name": "Paper and Books", "text": ["Muslims learned to make paper from the Chinese. More paper meant more books."]},
+  {"at": [31, 9], "name": "Two Ways to the Truth", "text": ["Some religious scholars feared that Greek ideas would weaken the faith.", "Al-Ghazali tried to bring the two together, using reason to support religion."]},
+  {"at": [41, 9], "name": "Numbers from India", "text": ["Scholars here borrowed number signs from India and passed them west. That is why Europeans call them Arabic numerals."]},
+  {"at": [6, 14], "name": "Poets of Persia", "text": ["At court, Persian became the language of poetry and high culture. Arabic stayed the language of religion, law and science.", "Omar Khayyam wrote verses still read today."]},
+  {"at": [41, 18], "name": "Measuring the World", "text": ["Al-Biruni worked out the weights of 18 important minerals.", "Astronomers improved their instruments and made fine star tables. Their maps were copied by Europeans."]},
+  {"at": [23, 16], "name": "A Game Goes West", "text": ["European crusaders came to fight, but they also learned. They took home chess, better ways to build forts, and Arabic numerals."]}
+ ],
+ "delhi": [
+  {"at": [23, 13], "name": "Gate of the Delhi Fort", "text": ["Turkish armies from Afghanistan conquered the Ganges plains and set up a Muslim sultanate at Delhi.", "It reached from Sind to Bengal."]},
+  {"at": [11, 22], "name": "Raiders from the Northwest", "text": ["Around the year 1000, Mahmud of Ghazni raided northern India again and again for its temple treasure.", "Later Muhammad of Ghur came to stay, and his general Aibak made Delhi a capital."]},
+  {"at": [20, 23], "name": "A Tomb for Everyone", "text": ["Sufi teachers welcomed people of low caste and helped them settle new land.", "Hindus and Muslims both came to pray at the tombs of the most loved Sufis."]},
+  {"at": [30, 24], "name": "Nandi the Bull", "text": ["Nandi is the bull of the Hindu god Shiva. Some early Muslim rulers in India kept his picture on their coins."]},
+  {"at": [28, 25], "name": "Leaves to Chew", "text": ["Muslim families in India picked up local habits. One was chewing pan, leaves with lime in them."]},
+  {"at": [38, 15], "name": "Who Ran the Sultanate", "text": ["The sultans were Muslim, but they could not rule alone.", "Hindus worked in their offices and marched in their armies."]}
+ ],
+ "sea": [
+  {"at": [31, 31], "name": "Great Mosque of Demak", "text": ["Demak was a strong trading state on north Java. Islam spread from it to other ports.", "Its Great Mosque was the first in the region."]},
+  {"at": [43, 31], "name": "Shadow Puppet Screen", "text": ["Javanese shadow plays tell Indian epics from long before Islam.", "They stayed popular after people became Muslim. Old and new beliefs blended."]},
+  {"at": [52, 29], "name": "Split Temple Gate", "text": ["Before Islam, Hindu and Buddhist rulers held much of this region.", "In places such as central Java, Islam spread only slowly."]},
+  {"at": [3, 17], "name": "After Shrivijaya", "text": ["For centuries a Buddhist trading empire, Shrivijaya, slowed the spread of Islam here. It fell in the 1200s.", "Small ports in northern Sumatra were the first to convert."]},
+  {"at": [13, 6], "name": "Malacca", "text": ["Malacca was a powerful trading city. From here Islam spread to Malaya, Sumatra and Java.", "Sharing one faith and one law made it easier to do business far from home."]},
+  {"at": [46, 10], "name": "Cloves and Nutmeg", "text": ["These islands grew spices that people wanted as far away as the Mediterranean.", "Merchant ships carried them west, and carried Islam east."]},
+  {"at": [6, 27], "name": "Women at the Market", "text": ["Women here kept a strong place in family and business. Many ran the local markets.", "In western Sumatra, property passed down through the mother's side."]}
+ ]
 }

@@ -25,6 +25,8 @@
 import { doorTarget } from '../../core/indoor.js';
 import { skipButton } from '../../core/testmode.js';
 import { paintArt } from './art.js';
+import { WORLDS } from './worlds.js';
+import { buildWorld, tickWorld, paintWorlds } from '../../core/worldkit.js';
 import { TILE } from '../../core/tiles.js';
 import { txt, burst, floatText, button } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
@@ -42,7 +44,7 @@ const ty = y => y * TILE + 14;
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const flags = S => S.state.flags;
 
-export function boot(scene) { paintArt(scene); }
+export function boot(scene) { paintWorlds(scene, WORLDS); paintArt(scene); }
 
 // ---------------------------------------------------------------- set up
 
@@ -114,7 +116,10 @@ export function enterArea(S, id) {
   const f = flags(S);
 
   // Buildings, ships and props, each with its own shading and cast shadow.
-  for (const [key, x, y, opt] of c.decor || []) {
+  const world = WORLDS[id], swap = (world && world.swap) || {};
+  for (const [key0, x, y, opt] of c.decor || []) {
+    if (((world && world.drop) || []).includes(key0 + '@' + x)) continue;
+    const key = swap[key0 + '@' + x] || swap[key0] || key0;
     const img = S.add.image(tx(x) + ((opt && opt.dx) || 0), y * TILE + 16, key).setOrigin(0.5, 1);
     S.layer.add(img);
     st.decor.push({ img, key, opt });
@@ -128,8 +133,10 @@ export function enterArea(S, id) {
     }
   }
 
+  st.scene = world ? buildWorld(S, world) : null;   // the painted place, see worlds.js
+
   // Sugar cane laid over the grass by the mill.
-  for (const [x, y, w, h] of c.cane || []) {
+  for (const [x, y, w, h] of world ? [] : c.cane || []) {   // the painted Brazil draws its own cane
     for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) {
       if ((S.rows[j] || '')[i] !== '.') continue;
       S.shadows.addAt(S.add.image(i * TILE, j * TILE, 'c12_cane').setOrigin(0), 0);
@@ -177,6 +184,7 @@ export function update(S, time, dt) {
   if (st.game && S.overlay !== st.game.root) st.game = null;   // closed some other way
   if (st.game) { st.game.tick(dt); return; }
   const f = flags(S);
+  if (st.scene) tickWorld(S, st.scene, time);
   if (st.silkImg && carryingSilk(f)) st.silkImg.setPosition(S.snap(S.px), S.snap(S.py - 30 + Math.sin(time / 200)));
   if (st.id === 'brazil') setHud(S, hudText(S));
   goalArrow(S, time);

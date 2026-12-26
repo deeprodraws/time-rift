@@ -1,11 +1,186 @@
 {
-  "florence": [
-    {"at": [20, 9], "name": "Marble Statue", "text": ["Michelangelo and other Renaissance artists used the styles of ancient Greece and Rome.", "They showed the human body in a realistic way."]}
-  ],
-  "france": [
-    {"at": [33, 22], "name": "Entertainment Stage", "text": ["Paid entertainers became a bigger part of popular free time.", "Circuses began in France in the 1670s and drew crowds who came to watch."]}
-  ],
-  "yorkshire": [
-    {"at": [12, 13], "name": "Hand Loom", "text": ["Rural families wove cloth at home for merchants who supplied materials and paid them.", "John Kay's flying shuttle of 1733 let one weaver work faster."]}
-  ]
+ "florence": [
+  {
+   "at": [
+    20,
+    9
+   ],
+   "name": "Marble Statue",
+   "text": [
+    "Michelangelo and other Renaissance artists used the styles of ancient Greece and Rome.",
+    "They showed the human body in a realistic way."
+   ]
+  },
+  {
+   "at": [
+    24,
+    8
+   ],
+   "name": "Marble Yard",
+   "text": [
+    "Kings wanted this style too. Francis I of France brought in Italian sculptors and architects to build his palaces."
+   ]
+  },
+  {
+   "at": [
+    22,
+    21
+   ],
+   "name": "Quiet Barges",
+   "text": [
+    "New trade routes across the Atlantic made Mediterranean ports less important.",
+    "That was a heavy blow to Italy's economy."
+   ]
+  }
+ ],
+ "france": [
+  {
+   "at": [
+    33,
+    22
+   ],
+   "name": "Entertainment Stage",
+   "text": [
+    "Paid entertainers became a bigger part of popular free time.",
+    "Circuses began in France in the 1670s and drew crowds who came to watch."
+   ]
+  },
+  {
+   "at": [
+    22,
+    10
+   ],
+   "name": "Palace Garden",
+   "text": [
+    "Versailles kept nobles busy with parties and ceremonies.",
+    "Busy nobles had less time to interfere with the king's government."
+   ]
+  },
+  {
+   "at": [
+    11,
+    13
+   ],
+   "name": "Coffeehouse Table",
+   "text": [
+    "In the 1700s, reading clubs and coffeehouses gave townspeople a place to argue about new ideas."
+   ]
+  }
+ ],
+ "yorkshire": [
+  {
+   "at": [
+    12,
+    13
+   ],
+   "name": "Hand Loom",
+   "text": [
+    "Rural families wove cloth at home for merchants who supplied materials and paid them.",
+    "John Kay's flying shuttle of 1733 let one weaver work faster."
+   ]
+  },
+  {
+   "at": [
+    11,
+    8
+   ],
+   "name": "Drained Field",
+   "text": [
+    "Farmers once left a third of their land empty each year so the soil could recover.",
+    "New crops that put nitrogen back in the soil, and better ways to drain swamps, let them use more of it."
+   ]
+  },
+  {
+   "at": [
+    32,
+    8
+   ],
+   "name": "Potato Patch",
+   "text": [
+    "Potatoes came from the Americas. Many Europeans would not eat them at first, because the Bible did not mention them.",
+    "From the late 1600s they spread to ordinary farms."
+   ]
+  },
+  {
+   "at": [
+    26,
+    17
+   ],
+   "name": "Cloth Frames",
+   "text": [
+    "Merchants handed out supplies and orders, and families did the work at home for pay.",
+    "Hundreds of thousands of people worked in this domestic system."
+   ]
+  }
+ ],
+ "wittenberg": [
+  {
+   "at": [
+    17,
+    9
+   ],
+   "name": "Pages Drying",
+   "text": [
+    "Printing with movable type came to Europe in the 1400s. It built on Chinese printing.",
+    "Books were soon made in much greater numbers, and religious ideas traveled with them."
+   ]
+  },
+  {
+   "at": [
+    31,
+    21
+   ],
+   "name": "Mine Cart",
+   "text": [
+    "Trade with Asia brought new know-how. Miners used better pulleys and pumps, and smiths learned to forge stronger iron."
+   ]
+  }
+ ],
+ "england": [
+  {
+   "at": [
+    11,
+    8
+   ],
+   "name": "Schoolhouse Door",
+   "text": [
+    "Around 1570 only about 20 percent of people in Durham could read. By 1630 it was 47 percent."
+   ]
+  },
+  {
+   "at": [
+    28,
+    10
+   ],
+   "name": "Pewter for Sale",
+   "text": [
+    "Some farm families once owned only a pan or two and slept on the floor.",
+    "By the late 1500s a well-off farmer might have pewter plates, feather beds and a dozen spoons."
+   ]
+  }
+ ],
+ "london": [
+  {
+   "at": [
+    34,
+    11
+   ],
+   "name": "Fresh Newsletters",
+   "text": [
+    "Newsletters were new in the late 1600s. They ran notices for lost and found things.",
+    "People no longer needed a cunning man with a magic stick to look for them."
+   ]
+  },
+  {
+   "at": [
+    8,
+    21
+   ],
+   "name": "Cargo from Far Away",
+   "text": [
+    "Sugar, coffee and tea came from Indonesia and the West Indies.",
+    "Ordinary people began to buy them for everyday use."
+   ]
+  }
+ ]
 }

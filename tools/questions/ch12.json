@@ -1,0 +1,287 @@
+{
+ "file": "ch12-early-latin-america.json",
+ "vocab": {
+  "Encomienda": {
+   "kind": "idea",
+   "definition": "Grant of Indian laborers and their tribute to a Spanish settler"
+  },
+  "Mita": {
+   "kind": "idea",
+   "definition": "Forced labor draft, used in Peru to send workers to the mines"
+  },
+  "Conquistadors": {
+   "kind": "group",
+   "definition": "Spanish soldiers who seized the Aztec and Inca empires"
+  },
+  "Hernan Cortes": {
+   "kind": "person",
+   "definition": "Spanish leader who brought 600 men to Mexico and took Tenochtitlan"
+  },
+  "Francisco Pizarro": {
+   "kind": "person",
+   "definition": "Spanish leader whose small force brought down the Inca Empire"
+  },
+  "Tenochtitlan": {
+   "kind": "place",
+   "definition": "Aztec island capital, replaced by Mexico City"
+  },
+  "New Spain": {
+   "kind": "place",
+   "definition": "Viceroyalty with Mexico at its core, ruled from Mexico City"
+  },
+  "Las Casas": {
+   "kind": "person",
+   "definition": "Dominican friar who argued that conquering the Indians was unjust"
+  },
+  "Sepulveda": {
+   "kind": "person",
+   "definition": "Scholar who said the conquest was just and some were born to serve"
+  },
+  "Potosi": {
+   "kind": "place",
+   "definition": "Silver mining town in upper Peru, now Bolivia"
+  },
+  "Huancavelica": {
+   "kind": "place",
+   "definition": "Mercury mountain in Peru, used to refine silver"
+  },
+  "Haciendas": {
+   "kind": "place",
+   "definition": "Large rural estates that grew food for the colonies"
+  },
+  "Board of Trade": {
+   "kind": "group",
+   "definition": "Seville office that controlled all commerce with America"
+  },
+  "Consulado": {
+   "kind": "group",
+   "definition": "Merchant guild of Seville that kept colonial prices high"
+  },
+  "Galleons": {
+   "kind": "thing",
+   "definition": "Big, heavily armed ships that carried the crown's silver"
+  },
+  "Treaty of Tordesillas": {
+   "kind": "event",
+   "definition": "Pact that split newly found lands between Castile and Portugal"
+  },
+  "Council of the Indies": {
+   "kind": "group",
+   "definition": "Body in Spain that issued laws for the colonies and advised the king"
+  },
+  "Viceroy": {
+   "kind": "title",
+   "definition": "Noble who ruled for the king from Mexico City or Lima"
+  },
+  "Audiencias": {
+   "kind": "group",
+   "definition": "Superior royal courts that ran judicial divisions"
+  },
+  "Captaincies": {
+   "kind": "place",
+   "definition": "Strips of Brazil's coast granted to minor Portuguese nobles"
+  },
+  "Paulistas": {
+   "kind": "group",
+   "definition": "Backwoodsmen from Sao Paulo who explored Brazil's interior"
+  },
+  "Minas Gerais": {
+   "kind": "place",
+   "definition": "Mountain region of Brazil where gold strikes set off a rush"
+  },
+  "Mestizos": {
+   "kind": "group",
+   "definition": "People of mixed European and Indian ancestry"
+  },
+  "Mulattos": {
+   "kind": "group",
+   "definition": "People of mixed European and African ancestry"
+  },
+  "Peninsulares": {
+   "kind": "group",
+   "definition": "People in the colonies who were born in Spain"
+  },
+  "Creoles": {
+   "kind": "group",
+   "definition": "Whites born in the New World who dominated local economies"
+  },
+  "Sociedad de castas": {
+   "kind": "idea",
+   "definition": "Social ranking by birth and color in Spanish America"
+  },
+  "Bourbon reforms": {
+   "kind": "idea",
+   "definition": "Charles III's changes to trade and rule in the colonies"
+  },
+  "Tupac Amaru II": {
+   "kind": "person",
+   "definition": "Mestizo who claimed Inca descent and led a great revolt in Peru"
+  },
+  "Sor Juana": {
+   "kind": "person",
+   "definition": "Mexican nun, poet and writer welcomed at the viceroy's court"
+  }
+ },
+ "add": [
+  {
+   "term": "Comunero Revolt",
+   "definition": "Uprising in New Granada over taxes, prices and tobacco controls",
+   "kind": "event"
+  },
+  {
+   "term": "Valladolid debate",
+   "definition": "Royal hearing where Las Casas argued against Sepulveda",
+   "kind": "event"
+  },
+  {
+   "term": "Tiradentes plot",
+   "definition": "Failed plan in Brazil's mining region to break from Portugal",
+   "kind": "event"
+  },
+  {
+   "term": "Intendants",
+   "definition": "Provincial governors on a French model, created by the Bourbons",
+   "kind": "title"
+  },
+  {
+   "term": "Governor general",
+   "definition": "Official the Portuguese king sent to rule Brazil from Salvador",
+   "kind": "title"
+  },
+  {
+   "term": "Encomendero",
+   "definition": "Spanish settler who was granted Indian workers and tribute",
+   "kind": "title"
+  }
+ ],
+ "causes": [
+  {
+   "cause": "Indians had no immunity to smallpox",
+   "effect": "Central Mexico's population fell below 2 million",
+   "wrong": [
+    "Native peoples learned to use Spanish law courts",
+    "The crown moved to end the encomienda system",
+    "More than 160,000 people came to live at Potosi"
+   ]
+  },
+  {
+   "cause": "The Aztecs' subjects resented their rule",
+   "effect": "Cortes won Indian allies against the Aztecs",
+   "wrong": [
+    "Moctezuma II was captured and killed",
+    "Cortes's men were forced to flee the capital",
+    "Mexico City was built on the site of Tenochtitlan"
+   ]
+  },
+  {
+   "cause": "The Inca Empire was weakened by civil war",
+   "effect": "Fewer than 200 Spaniards brought down the Inca Empire",
+   "wrong": [
+    "The Spanish built Lima close to the coast",
+    "Peru's population fell from 10 million to 1.5 million",
+    "Coronado searched the Southwest for cities of gold"
+   ]
+  },
+  {
+   "cause": "Spain needed workers for Potosi",
+   "effect": "A labor draft sent about 13,000 workers a year",
+   "wrong": [
+    "Mercury from Huancavelica was used to refine silver",
+    "Mine owners paid one fifth of their silver to the crown",
+    "Spanish law banned most enslavement of Indians"
+   ]
+  },
+  {
+   "cause": "Spain feared pirates and foreign rivals",
+   "effect": "Two fleets a year sailed in convoy via Havana",
+   "wrong": [
+    "Two galleons a year sailed from Manila to Mexico",
+    "A Board of Trade in Seville registered all ships",
+    "Spanish America made its own basic foods and cloth"
+   ]
+  },
+  {
+   "cause": "Only Spaniards could trade through Seville",
+   "effect": "Contraband with foreigners flourished",
+   "wrong": [
+    "Bankers kept lending money to the Spanish crown",
+    "Much of Spain's silver flowed out to pay for wars",
+    "Sheep raising led to small textile workshops"
+   ]
+  },
+  {
+   "cause": "American treasure flowed into Spain",
+   "effect": "Prices rose sharply in Spain and Western Europe",
+   "wrong": [
+    "The Jesuits were expelled from the Spanish empire",
+    "The English seized the Caribbean island of Jamaica",
+    "More than 70 universities were founded in Spanish America"
+   ]
+  },
+  {
+   "cause": "Sepulveda said some were born to serve",
+   "effect": "The king called a hearing at Valladolid on the conquest",
+   "wrong": [
+    "Sahagun wrote an encyclopedia of Aztec culture",
+    "Diego de Landa burned the ancient Maya books",
+    "The Inquisition set up offices in the major capitals"
+   ]
+  },
+  {
+   "cause": "Sugar mills cost a lot and needed labor",
+   "effect": "About 7,000 Africans a year were brought to Brazil",
+   "wrong": [
+    "Paulistas explored the interior seeking precious metals",
+    "The Dutch seized part of Northeastern Brazil",
+    "The Portuguese king set up a royal capital at Salvador"
+   ]
+  },
+  {
+   "cause": "Gold was found in Minas Gerais in 1695",
+   "effect": "A great gold rush pulled people inland",
+   "wrong": [
+    "Brazil became the world's leading sugar producer",
+    "The Dutch were driven out of Northeastern Brazil",
+    "Jesuits were expelled from the Portuguese empire"
+   ],
+   "newCause": "Gold was found in Minas Gerais"
+  },
+  {
+   "cause": "Minas Gerais was taxed heavily",
+   "effect": "Miners and officials plotted an uprising for independence",
+   "wrong": [
+    "Rio de Janeiro became the capital of the colony",
+    "Mining wealth paid for churches and the work of artists",
+    "Much Brazilian gold flowed to England for goods"
+   ]
+  },
+  {
+   "cause": "Creoles feared a social upheaval",
+   "effect": "The Tupac Amaru rebellion in Peru failed",
+   "wrong": [
+    "Militia units were led by Creoles with military rank",
+    "Galvez pushed Creoles out of the upper bureaucracy",
+    "The Jesuits were expelled from Spain's empire"
+   ]
+  },
+  {
+   "cause": "The Treaty of Tordesillas divided the world",
+   "effect": "Brazil fell within the Portuguese sphere",
+   "wrong": [
+    "The Habsburg kings of Spain also ruled Portugal",
+    "Cabral made landfall on the Brazilian shore",
+    "Merchants were licensed to cut dyewood in Brazil"
+   ]
+  },
+  {
+   "cause": "Livestock spread on emptied land",
+   "effect": "Cattle and sheep replaced Indian villages",
+   "wrong": [
+    "Spanish towns were laid out on a grid plan",
+    "Indian nobles stayed on as Spanish middlemen",
+    "Many Indians left their villages to work for wages"
+   ]
+  }
+ ],
+ "addCauses": []
+}

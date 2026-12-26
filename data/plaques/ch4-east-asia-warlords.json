@@ -2,16 +2,36 @@
   "dadu": [
     {"at": [8, 16], "name": "Observatory", "text": ["Persian astronomers brought better instruments to China for watching the sky.", "They corrected the Chinese calendar and made very accurate maps."]},
     {"at": [35, 27], "name": "Theater Stage", "text": ["Chinese drama stayed lively under Mongol rule.", "The Yuan period is remembered for its plays."]},
-    {"at": [43, 14], "name": "Examination Hall", "text": ["Chinese officials were once chosen by civil service exams based on Confucian learning.", "Kubilai Khan refused to bring the exams back."]}
+    {"at": [43, 14], "name": "Examination Hall", "text": ["Chinese officials were once chosen by civil service exams based on Confucian learning.", "Kubilai Khan refused to bring the exams back."]},
+    {"at": [10, 8], "name": "Tents in the Palace City", "text": ["Kubilai Khan lived in a palace and loved Chinese culture, but he did not give up Mongol ways.", "A camp of tents was still set up inside his imperial city."]},
+    {"at": [21, 30], "name": "Four Ranks", "text": ["Kubilai's laws ranked everyone. Mongols came first and their Muslim and nomad allies came second.", "The northern Chinese were third, and the peoples of the south were last."]},
+    {"at": [4, 27], "name": "Paper Money", "text": ["Merchants did well under the Yuan.", "The Mongols made travel easier and put more paper money into use, so trade boomed."]},
+    {"at": [33, 30], "name": "Marco Polo's Book", "text": ["Marco Polo's stories told Europe about Kubilai's rich cities and palaces.", "Later sailors such as Columbus hoped to reach these lands by sea."]}
+  ],
+  "fields": [
+    {"at": [6, 14], "name": "Chabi's Advice", "text": ["Some of Kubilai's advisors wanted to turn farmland near the capital into pasture for Mongol ponies.", "His wife Chabi, who respected Chinese ways, helped stop the plan."]},
+    {"at": [17, 18], "name": "Schools for Villages", "text": ["Kubilai and his advisors planned simple schools for village children.", "Before this, learning in China had mostly been for the elite."]}
   ],
   "country": [
     {"at": [28, 18], "name": "White Lotus Shrine", "text": ["The White Lotus Society was a secret religious group that wanted to overthrow the Mongol Yuan dynasty."]},
-    {"at": [40, 12], "name": "Chinese Junk", "text": ["Junks used magnetic compasses, watertight compartments and sternpost rudders, so they could sail the open sea."]}
+    {"at": [40, 12], "name": "Chinese Junk", "text": ["Junks used magnetic compasses, watertight compartments and sternpost rudders, so they could sail the open sea."]},
+    {"at": [25, 6], "name": "Why the Yuan Fell", "text": ["Later Yuan officials grew rich by cheating while farmers faced rising taxes and forced labor.", "By the 1350s, bandits and pirates were common and the government was too weak to stop them."]},
+    {"at": [4, 10], "name": "From Monk to Emperor", "text": ["Zhu Yuanzhang came from a poor peasant family and lived in a monastery during hungry times.", "He joined a rebel band, rose to lead it, and founded the Ming dynasty in 1368."]},
+    {"at": [26, 27], "name": "The Exams Return", "text": ["The first Ming emperor needed educated officials, so the civil service exams came back.", "They mattered more under the Ming and Qing than they ever had before."]},
+    {"at": [39, 23], "name": "Silk and Cotton", "text": ["The Hongwu emperor encouraged farm families to make silk and cotton cloth.", "Selling it brought in extra money."]}
   ],
   "fort": [
-    {"at": [38, 15], "name": "Great Buddha", "text": ["Under Japan's warlords, pure land Buddhism promised heaven to those who lived upright lives.", "Buddhist shrines and images became popular places for pilgrims."]}
+    {"at": [38, 15], "name": "Great Buddha", "text": ["Under Japan's warlords, pure land Buddhism promised heaven to those who lived upright lives.", "Buddhist shrines and images became popular places for pilgrims."]},
+    {"at": [26, 23], "name": "Little Kingdoms", "text": ["Lords called bushi ruled small lands from forts with wooden or earthen walls and ditches.", "They judged cases, ran public works and kept most of the taxes for themselves."]},
+    {"at": [20, 17], "name": "Battle by Duel", "text": ["Samurai battles often turned on duels between champions, with the time and place agreed ahead.", "There was a great deal of shouting and often few deaths."]},
+    {"at": [3, 20], "name": "Farmers Without Swords", "text": ["As warriors gained power, farmers lost freedom.", "They were not allowed to carry swords or ride horses."]},
+    {"at": [7, 10], "name": "Two Great Storms", "text": ["Kubilai Khan sent fleets against Japan in 1274 and again in 1281.", "Both times the samurai fought hard, and both times a typhoon wrecked the Mongol ships."]}
   ],
   "river": [
-    {"at": [26, 29], "name": "Buddhist Temple", "text": ["Buddhism stayed strong in Vietnam. The court supported temples and monks, and Buddhist teachings filled popular culture."]}
+    {"at": [26, 29], "name": "Buddhist Temple", "text": ["Buddhism stayed strong in Vietnam. The court supported temples and monks, and Buddhist teachings filled popular culture."]},
+    {"at": [22, 10], "name": "Wearing Down an Army", "text": ["The Vietnamese used ambushes and quick raids against the Mongols.", "Hunger, heat, rain and the long chase weakened the invaders. Then the main Vietnamese army struck."]},
+    {"at": [17, 8], "name": "Borrowed and Changed", "text": ["Vietnam borrowed much from China, from its style of government to its palaces with upturned roofs.", "But Vietnamese emperors were easier for their people to reach than China's were."]},
+    {"at": [48, 6], "name": "Village Leaders", "text": ["The Tran rulers could not afford officials in every village.", "Local leaders stayed in charge there, as they had even when China ruled."]},
+    {"at": [48, 28], "name": "The Chams", "text": ["The Chams were southern rivals of the Vietnamese, with a culture shaped by India.", "As Vietnam grew southward, most Chams were pushed into the highlands."]}
   ]
 }

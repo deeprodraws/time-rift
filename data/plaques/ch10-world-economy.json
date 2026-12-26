@@ -1,17 +1,29 @@
 {
   "harbor": [
-    {"at": [19, 19], "name": "Portuguese Caravel", "text": ["New mixes of sails let the caravel use winds from different directions.", "With the compass and better maps, it helped Europeans cross oceans."]}
+    {"at": [19, 19], "name": "Portuguese Caravel", "text": ["New mixes of sails let the caravel use winds from different directions.", "With the compass and better maps, it helped Europeans cross oceans."]},
+    {"at": [16, 19], "name": "Ship on the Slip", "text": ["European shipbuilders made deep, round hulls that could stand up to the rough Atlantic.", "With better hulls and sails, crews could sail far out in the middle of the ocean."]},
+    {"at": [32, 8], "name": "Ship Cannons", "text": ["Europeans learned from advances in China and the Middle East, then put cannons on their ships.", "The guns were not very accurate, but they could frighten people from far away."]},
+    {"at": [36, 19], "name": "The Way to India", "text": ["Prince Henry paid for a voyage down the west coast of Africa every year.", "Vasco da Gama reached India in 1498 with four ships and a Hindu pilot who joined in East Africa."]}
   ],
   "hispaniola": [
-    {"at": [22, 21], "name": "Spanish Flag", "text": ["Spain planted a colony on Hispaniola in 1493, a year after Columbus first arrived.", "It became the testing ground for how Spain would rule the Americas."]}
+    {"at": [22, 21], "name": "Spanish Flag", "text": ["Spain planted a colony on Hispaniola in 1493, a year after Columbus first arrived.", "It became the testing ground for how Spain would rule the Americas."]},
+    {"at": [9, 4], "name": "Corn Goes Abroad", "text": ["Corn and sweet potatoes from the Americas were soon grown in China and around the Mediterranean.", "The new crops helped many populations grow."]},
+    {"at": [28, 17], "name": "The Sheep Pen", "text": ["Europeans brought new animals to the Americas, such as horses, cattle and sheep.", "Sheep bit the plants down so low that wind and rain carried the bare soil away."]},
+    {"at": [12, 20], "name": "The Great Sickness", "text": ["Smallpox and measles came with the Europeans. People here had never faced them and had no protection.", "More than half of the native people of the Americas died. In the West Indies, whole islands lost everyone."]}
   ],
   "potosi": [
     {"at": [20, 7], "name": "Silver Mine of Potosi", "text": ["Potosi, in today's Bolivia, held an enormous vein of silver.", "Spain forced Native workers into the mines with the mita, a labor draft taken from the Inca."]},
-    {"at": [16, 10], "name": "Silver Ore", "text": ["Miners used mercury to pull silver out of the rock.", "American silver paid for Spain's armies and for Asian goods like Chinese silk."]}
+    {"at": [16, 10], "name": "Silver Ore", "text": ["Miners used mercury to pull silver out of the rock.", "American silver paid for Spain's armies and for Asian goods like Chinese silk."]},
+    {"at": [25, 7], "name": "The Red Mountain", "text": ["By 1600 about 150,000 miners worked at Potosi.", "More than a third of them were forced to come by the mita."]},
+    {"at": [32, 19], "name": "Where the Silver Went", "text": ["Silver from here paid for spices from India and silk and porcelain from China.", "Spain also shipped a lot of it to the Philippines to trade for Chinese goods."]}
   ],
   "macao": [
     {"at": [15, 20], "name": "Chinese Junk", "text": ["The Ming stopped their great ocean fleets in 1433.", "Chinese goods such as silk and porcelain still drew traders from around the world."]},
     {"at": [26, 20], "name": "Dutch Ship", "text": ["The Dutch built a trading empire in Asia with forts, trading posts and warships.", "They had more ships, and better armed ones, than the Portuguese."]},
-    {"at": [38, 12], "name": "Chinese Porcelain", "text": ["Europeans wanted fine Chinese porcelain so much that they still call it china.", "They paid for much of it with silver from the Americas."]}
+    {"at": [38, 12], "name": "Chinese Porcelain", "text": ["Europeans wanted fine Chinese porcelain so much that they still call it china.", "They paid for much of it with silver from the Americas."]},
+    {"at": [10, 8], "name": "A Rented Port", "text": ["The Portuguese traded with China from Macao, a port they held on a lease.", "In ports like this, Europeans met the local merchants who brought goods from inland."]},
+    {"at": [25, 8], "name": "Taxes in Silver", "text": ["The Ming asked people to pay their taxes in silver, in fewer and bigger payments.", "This change was called one whip of the lash."]},
+    {"at": [30, 8], "name": "Made to Order", "text": ["Chinese traders took orders for porcelain designs through their contacts in Indonesia.", "The pieces were then made in China and shipped out."]},
+    {"at": [33, 20], "name": "A Company with an Army", "text": ["The Dutch East India Company could raise its own army and acted almost like a government.", "For a time it ruled the island of Taiwan."]}
   ]
 }

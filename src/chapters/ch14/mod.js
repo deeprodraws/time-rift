@@ -17,6 +17,9 @@ import { doorTarget } from '../../core/indoor.js';
 import { skipButton } from '../../core/testmode.js';
 import { paintArt } from './art.js';
 import { TILE } from '../../core/tiles.js';
+import { lamp } from '../../core/light.js';
+import { WORLDS, snowCopies } from './worlds.js';
+import { buildWorld, tickWorld, paintWorlds } from '../../core/worldkit.js';
 import { txt, burst, floatText, button } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
 import { rand, shuffle } from '../../core/util.js';
@@ -32,7 +35,7 @@ const ty = y => y * TILE + 14;
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const flags = S => S.state.flags;
 
-export function boot(scene) { paintArt(scene); }
+export function boot(scene) { paintWorlds(scene, WORLDS); paintArt(scene); snowCopies(scene); }
 
 // ---------------------------------------------------------------- set up
 
@@ -106,18 +109,18 @@ export function enterArea(S, id) {
   const c = area.c14;
   Object.assign(st, { id, c, people: [], decor: [], fires: [], stations: [], followers: [], horse: null, game: null, dust: 0 });
   if (!c) { setHud(S, ''); return; }
-  const f = flags(S);
+  const f = flags(S), world = WORLDS[id], swap = (world && world.swap) || {};
 
   // Churches, palaces, tents and ships, each with its own shading and shadow.
-  for (const [key, x, y, opt] of c.decor || []) {
+  for (const [key0, x, y, opt] of c.decor || []) {
+    if (world && (world.drop || []).includes(key0 + '@' + x)) continue;
+    const key = swap[key0 + '@' + x] || swap[key0] || key0;
     const shown = opt && opt.swap && S.ok(opt.when) ? opt.swap : key;
     const img = S.add.image(tx(x) + ((opt && opt.dx) || 0), y * TILE + 16, shown).setOrigin(0.5, 1);
     S.layer.add(img);
     st.decor.push({ img, key, opt });
     if (key === 'c14_fire0') {
-      const glow = S.add.image(tx(x), y * TILE + 6, 'glow').setAlpha(0.7);
-      S.topLayer.add(glow);
-      S.tweens.add({ targets: glow, alpha: 0.4, scale: 0.9, duration: 420, yoyo: true, repeat: -1 });
+      lamp(S, tx(x), y * TILE + 6, { r: 52, drop: 8 });
       st.fires.push({ img, x });
     }
     if (key === 'c14_grass') {
@@ -161,6 +164,7 @@ export function enterArea(S, id) {
     st.horse = S.add.image(S.px, S.py, 'c14_horse').setOrigin(0.5, 1).setVisible(!!f.horse);
     S.layer.add(st.horse);
   }
+  st.scene = world ? buildWorld(S, world) : null;
 }
 
 function placeAt(n, x, y) {
@@ -240,6 +244,7 @@ export function update(S, time, dt) {
   const st = S.c14;
   if (!st || !st.c) return;
   depthSort(S);
+  if (st.scene) tickWorld(S, st.scene, time);
   if (st.game && S.overlay !== st.game.root) st.game = null;   // closed some other way
   if (st.game) { st.game.tick(dt, time); return; }
   if (st.doors !== S.doors) { st.doors = S.doors; S.refresh(); }   // an old save is brought up to date when the doors are placed

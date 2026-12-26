@@ -24,8 +24,12 @@ import { sfx } from '../../core/sfx.js';
 import { music } from '../../core/music.js';
 import { rand, pick, shuffle } from '../../core/util.js';
 import { doorTarget } from '../../core/indoor.js';
+import { lamp } from '../../core/light.js';
+import { cavePlan, flame, moveFlame, cutFlame } from './cavelight.js';
 import { ch1Tiles, paintCh1, TILE } from './tiles1.js';
 import { makeCreatures } from './art1.js';
+import { WORLDS } from './worlds.js';
+import { buildWorld, tickWorld, paintWorlds } from '../../core/worldkit.js';
 import { fireDrill, migration, canals, cuneiform } from './games1.js';
 
 // Chapter 1's recorded cutscene track (made with ElevenMusic). The old chiptune theme is the fallback.
@@ -73,30 +77,20 @@ function canvasTex(scene, key, w, h, draw) {
 function makeExtras(scene) {
   const R = (c, col, x, y, w, h) => { c.fillStyle = col; c.fillRect(x, y, w, h); };
   // Soft round lights, cut out of the cave's darkness (white = fully lit).
-  [['ch1_light_l', 64], ['ch1_light_m', 44], ['ch1_light_s', 28]].forEach(([key, r]) => canvasTex(scene, key, r * 2, r * 2, c => {
+  [['ch1_light_m', 56], ['ch1_light_s', 36]].forEach(([key, r]) => canvasTex(scene, key, r * 2, r * 2, c => {
     const g = c.createRadialGradient(r, r, 0, r, r, r);
-    g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.45, 'rgba(255,255,255,0.85)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+    g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.3, 'rgba(255,255,255,0.7)'); g.addColorStop(0.6, 'rgba(255,255,255,0.25)'); g.addColorStop(1, 'rgba(255,255,255,0)');
     c.fillStyle = g; c.fillRect(0, 0, r * 2, r * 2);
   }));
-  // Warm firelight, added on top of the map.
-  canvasTex(scene, 'ch1_warm', 48, 32, c => {
-    const g = c.createRadialGradient(24, 16, 0, 24, 16, 24);
-    g.addColorStop(0, 'rgba(255,170,80,0.55)'); g.addColorStop(0.5, 'rgba(255,120,40,0.2)'); g.addColorStop(1, 'rgba(255,90,20,0)');
-    c.fillStyle = g; c.fillRect(0, 0, 48, 32);
+  // Planting plots: tilled, sprouting, ripe, cut. Each is a small mound of darker soil in the field.
+  const bed = (c, w, y) => { R(c, '#3a241c', 1, y + 1, w - 2, 8); R(c, '#5a3a2c', 2, y, w - 4, 7); for (let i = 0; i < w - 6; i += 5) { R(c, '#7a5240', 3 + i, y + 1 + (i % 2), 3, 1); R(c, '#4a2e24', 4 + i, y + 4, 3, 1); } };
+  canvasTex(scene, 'ch1_plot0', 30, 10, c => { bed(c, 30, 0); [6, 14, 22].forEach(x => R(c, '#2a1814', x, 3, 3, 2)); });
+  canvasTex(scene, 'ch1_sprout', 30, 16, c => { bed(c, 30, 6); [4, 10, 16, 22].forEach((x, i) => { const y = 4 + (i % 2) * 2; R(c, '#3f7a3a', x + 1, y, 1, 6); R(c, '#8ac45a', x + 2, y - 2, 2, 3); R(c, '#6aa64a', x - 1, y, 2, 2); }); });
+  canvasTex(scene, 'ch1_wheat', 30, 26, c => {
+    bed(c, 30, 16);
+    for (let i = 0; i < 13; i++) { const x = 2 + i * 2, y = 2 + (i * 5) % 6; R(c, i % 2 ? '#8a7a38' : '#a8944a', x, y + 6, 1, 17 - y); R(c, '#c89030', x, y, 2, 7); R(c, '#f0c850', x, y, 1, 6); R(c, '#fff0a0', x, y - 1, 1, 2); }
   });
-  // Planting plots: tilled, sprouting, ripe, cut.
-  canvasTex(scene, 'ch1_plot0', 14, 8, c => { R(c, '#5a3a22', 1, 2, 12, 5); R(c, '#7a5232', 1, 2, 12, 1); R(c, '#3a2414', 2, 6, 10, 1); });
-  canvasTex(scene, 'ch1_sprout', 14, 10, c => {
-    R(c, '#5a3a22', 1, 4, 12, 5); R(c, '#7a5232', 1, 4, 12, 1);
-    [2, 6, 10].forEach(x => { R(c, '#3f7a3a', x, 2, 1, 3); R(c, '#6aa64a', x + 1, 1, 1, 2); R(c, '#6aa64a', x - 1, 3, 1, 1); });
-  });
-  canvasTex(scene, 'ch1_wheat', 14, 16, c => {
-    R(c, '#5a3a22', 1, 11, 12, 4);
-    [1, 4, 7, 10, 12].forEach((x, i) => {
-      R(c, '#a8884a', x, 5 + (i % 2), 1, 7); R(c, '#e8c050', x, 1 + (i % 2), 1, 4); R(c, '#f8e08a', x, 1 + (i % 2), 1, 1); R(c, '#c89a3a', x + 1, 3 + (i % 2), 1, 2);
-    });
-  });
-  canvasTex(scene, 'ch1_stubble', 14, 8, c => { R(c, '#5a3a22', 1, 2, 12, 5); [2, 5, 8, 11].forEach(x => R(c, '#c8a85a', x, 1, 1, 3)); });
+  canvasTex(scene, 'ch1_stubble', 30, 12, c => { bed(c, 30, 2); for (let i = 0; i < 9; i++) { R(c, '#d8b45a', 3 + i * 3, 1 + (i % 2), 1, 5); R(c, '#a88440', 4 + i * 3, 2 + (i % 2), 1, 4); } });
   // A crack of blue rift light, for the ways between ages.
   canvasTex(scene, 'ch1_rift', 12, 30, c => {
     const pts = [[6, 0], [4, 5], [7, 9], [4, 14], [8, 19], [5, 24], [6, 29]];
@@ -145,6 +139,9 @@ const GAMES = {
   }
 };
 
+// How far each flame lights the cave (map pixels): a fat lamp, your torch, and no torch at all.
+const LAMP_LIGHT = { up: 12, core: 46, reach: 132 }, TORCH_LIGHT = { up: 18, core: 84, reach: 176 }, NO_TORCH = { up: 10, core: 26, reach: 150, s: 0.8 };
+
 const LAMP_NOTE = 'Figure 1.2 shows prehistoric paintings of animals on the wall of a cave in Lascaux, France, from 15,000 to 10,000 BCE. They show how central the hunt was to the economy and beliefs of hunting and gathering peoples.';
 const PEN = { x0: 27, x1: 31, y0: 3, y1: 5 };   // inside the village goat pen, in tiles
 const RAIDS_NEEDED = 3;
@@ -158,6 +155,7 @@ export default class Ch1WorldScene extends WorldScene {
   create() {
     makeCreatures(this);
     makeExtras(this);
+    paintWorlds(this, WORLDS);
     this.mini = null;
     this.dark = null;
     this.raiders = [];
@@ -174,6 +172,12 @@ export default class Ch1WorldScene extends WorldScene {
   // ---------- tiles ----------
 
   tileSet() { return ch1Tiles; }
+
+  blankGround(id) {   // worlds.js paints the whole place, so the old tiles are not needed
+    if (!WORLDS[id]) return null;
+    canvasTex(this, 'c1_blank', 4, 4, () => {});
+    return 'c1_blank';
+  }
 
   paintArea(rows, area) {
     ['worldmap', 'worldmap_b', 'worldmap_top'].forEach(k => { if (this.textures.exists(k)) this.textures.remove(k); });
@@ -192,6 +196,8 @@ export default class Ch1WorldScene extends WorldScene {
     (this.raiders || []).forEach(r => { r.img.destroy(); r.sh.destroy(); });
     this.raiders = [];
     this.raidClock = 2500;
+    this.scenery = null;
+    this.c1turn = null;
     super.enterArea(id, pos, fromExit);
     const area = this.area;
     this.prowlers = [];
@@ -208,9 +214,9 @@ export default class Ch1WorldScene extends WorldScene {
         const x = tx * TILE + 8, y = ty * TILE + 14, eid = `${id}:${tx},${ty}`;
         if (ch === 'F') {
           const img = this.add.image(x, ty * TILE + 13, 'ch1_fire').setOrigin(0.5, 1);
-          const glow = this.add.image(x, ty * TILE + 8, 'ch1_warm').setBlendMode(Phaser.BlendModes.ADD).setScale(1.6);
-          this.layer.add(img); this.topLayer.add(glow);
-          this.fires.push({ img, glow, x, y });
+          const { halo: glow, pool } = lamp(this, x, ty * TILE + 6, { r: 54, drop: 8, flicker: false });
+          this.layer.add(img);
+          this.fires.push({ img, glow, pool, x, y });
         } else if (ch === 'p') {
           if (this.state.taken[eid]) continue;
           const img = this.add.image(x, y, 'ch1_prowler').setOrigin(0.5, 1);
@@ -219,10 +225,11 @@ export default class Ch1WorldScene extends WorldScene {
         } else if (ch === 'q') {
           const lit = !!this.state.taken[eid];
           const img = this.add.image(x, y + 1, lit ? 'ch1_sconce_1' : 'ch1_sconce').setOrigin(0.5, 1);
-          const glow = this.add.image(x, y - 10, 'ch1_warm').setBlendMode(Phaser.BlendModes.ADD).setVisible(lit);
-          this.layer.add(img); this.topLayer.add(glow);
+          const { halo: glow, pool } = lamp(this, x, y - 12, { r: 34, flicker: false });
+          glow.setVisible(lit); pool.setVisible(false);   // the light on the floor comes from cavelight.js
+          this.layer.add(img);
           this.solid.add(tx + ',' + ty);
-          this.lamps.push({ img, glow, x, y, eid, lit });
+          this.lamps.push({ img, glow, pool, x, y, eid, lit });
         } else if (ch === 'u') {
           const stage = this.state.taken[eid] || 0;   // 0 empty, 1 planted, 2 harvested
           const img = this.add.image(x, ty * TILE + 13, 'ch1_plot0').setOrigin(0.5, 1);
@@ -240,6 +247,8 @@ export default class Ch1WorldScene extends WorldScene {
         }
       }
     });
+
+    this.scenery = WORLDS[id] ? buildWorld(this, WORLDS[id]) : null;   // the painted place, see worlds.js
 
     // Rift cracks mark the ways between ages.
     Object.entries(area.exits || {}).forEach(([ch, def]) => {
@@ -264,6 +273,8 @@ export default class Ch1WorldScene extends WorldScene {
     this.layer.add(this.torch);
 
     // Light: dusk at the rock shelter, near dark in the cave.
+    this.cavePlan = area.dark ? cavePlan(this) : null;
+    this.torchLight = null;
     if (area.dusk) this.tintRect.setFillStyle(0x2a1440, 0.2);
     if (area.dark) this.tintRect.setFillStyle(0x000000, 0);
     this.syncCounts();
@@ -296,9 +307,10 @@ export default class Ch1WorldScene extends WorldScene {
   refresh() {
     super.refresh();
     const s = this.state;
+    if (this.c1turn) this.c1turn();
     if (!this.fires) return;
     const lit = !this.area.fireFlag || this.ok(this.area.fireFlag);
-    this.fires.forEach(f => { f.img.setVisible(lit); f.glow.setVisible(lit); });
+    this.fires.forEach(f => { f.img.setVisible(lit); f.glow.setVisible(lit); f.pool.setVisible(lit); });
     this.rifts.forEach(r => r.img.setAlpha(this.ok(r.def.if) ? 1 : 0.35));
     if (this.torch) this.torch.setVisible(!!s.flags.torch);
   }
@@ -419,6 +431,7 @@ export default class Ch1WorldScene extends WorldScene {
 
   update(time, delta) {
     super.update(time, delta);
+    if (this.scenery) tickWorld(this, this.scenery, time);
     const dt = Math.min(delta, 100);
     const s = this.state;
     const free = !this.busy();
@@ -427,9 +440,9 @@ export default class Ch1WorldScene extends WorldScene {
     for (const f of this.fires) {
       if (!f.img.visible) continue;
       f.img.setTexture(Math.floor(time / 140 + f.x) % 2 ? 'ch1_fire_1' : 'ch1_fire');
-      f.glow.setAlpha(0.75 + 0.25 * Math.sin(time / 90 + f.x));
+      f.glow.setAlpha(0.5 + 0.1 * Math.sin(time / 90 + f.x));
     }
-    for (const l of this.lamps) if (l.lit) l.glow.setAlpha(0.6 + 0.2 * Math.sin(time / 110 + l.x));
+    for (const l of this.lamps) if (l.lit) l.glow.setAlpha(0.48 + 0.1 * Math.sin(time / 110 + l.x));
 
     // The torch rides in your hand.
     if (this.torch.visible) {
@@ -744,9 +757,15 @@ export default class Ch1WorldScene extends WorldScene {
     rt.clear();
     rt.fill(0x07040c, 0.93);
     const hole = (key, x, y) => { const r = this.textures.get(key).getSourceImage().width / 2; rt.erase(key, Math.round(x - r), Math.round(y - r)); };
-    const flick = Math.sin(time / 90) * 1.5;
-    hole(this.state.flags.torch ? 'ch1_light_l' : 'ch1_light_s', this.sx(this.px) + flick, this.sy(this.py - 10));
-    for (const l of this.lamps) if (l.lit) { hole('ch1_light_m', this.sx(l.x), this.sy(l.y - 12)); hole('ch1_light_m', this.sx(l.x), this.sy(l.y - 22)); }
+    const mine = this.state.flags.torch ? TORCH_LIGHT : NO_TORCH;
+    if (!this.cavePlan) return;
+    if (!this.torchLight) this.torchLight = flame(this, this.cavePlan, 'ch1_torchlight', this.px, this.py - 2, mine);
+    moveFlame(this, this.torchLight, this.px, this.py - 2, mine);
+    cutFlame(this, rt, this.torchLight, time, 0);
+    for (const l of this.lamps) if (l.lit) {
+      if (!l.light) l.light = flame(this, this.cavePlan, 'ch1_lamplight_' + l.eid, l.x, l.y - 2, LAMP_LIGHT);
+      cutFlame(this, rt, l.light, time, l.x + l.y);
+    }
     if (this.gate && this.state.shards >= this.need) hole('ch1_light_m', this.sx(this.gate.x), this.sy(this.gate.y - 12));
     for (const r of this.rifts) if (this.ok(r.def.if)) hole('ch1_light_s', this.sx(r.img.x), this.sy(r.img.y - 14));
   }

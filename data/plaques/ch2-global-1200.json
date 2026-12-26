@@ -1,23 +1,412 @@
 {
   "zenj": [
-    {"at": [16, 9], "name": "Swahili Coast Mosque", "text": ["Ruling families in East African port towns were Muslim. They built mosques and palaces of cut stone and coral.", "Shared Islamic faith built the trust and law that helped merchants trade."]},
-    {"at": [9, 19], "name": "Dhow", "text": ["Small ships with triangle sails. They could sail against the wind and used the seasonal monsoon winds to cross the Indian Ocean.", "Dhows carried goods, Islam and Muslim culture from East Africa to Southeast Asia."]}
+    {
+      "at": [
+        16,
+        9
+      ],
+      "name": "Swahili Coast Mosque",
+      "text": [
+        "Ruling families in East African port towns were Muslim. They built mosques and palaces of cut stone and coral.",
+        "Shared Islamic faith built the trust and law that helped merchants trade."
+      ]
+    },
+    {
+      "at": [
+        9,
+        19
+      ],
+      "name": "Dhow",
+      "text": [
+        "Small ships with triangle sails. They could sail against the wind and used the seasonal monsoon winds to cross the Indian Ocean.",
+        "Dhows carried goods, Islam and Muslim culture from East Africa to Southeast Asia."
+      ]
+    },
+    {
+      "at": [
+        28,
+        8
+      ],
+      "name": "Rulers and the Law",
+      "text": [
+        "Rulers of the coast towns used Islamic ideas and law to show their right to rule.",
+        "Even so, most of the townspeople were not Muslim."
+      ]
+    },
+    {
+      "at": [
+        11,
+        16
+      ],
+      "name": "One Shared Language",
+      "text": [
+        "People in every town here spoke Swahili. The name means \"coastal\".",
+        "It mixes Arabic with Bantu, the most widespread language family in Africa south of the Sahara."
+      ]
+    },
+    {
+      "at": [
+        27,
+        17
+      ],
+      "name": "What the Coast Sold",
+      "text": [
+        "Gold, ivory and precious stones left from ports like this one. So did enslaved people from inland.",
+        "Ships brought back goods from all over the Indian Ocean."
+      ]
+    }
   ],
   "hangzhou": [
-    {"at": [25, 18], "name": "Chinese Trading Ship", "text": ["Chinese sailors used magnetic compasses and sternpost rudders, two key Chinese inventions.", "China's huge merchant class and its silk, tea and porcelain made it a center of world trade."]}
+    {
+      "at": [
+        25,
+        18
+      ],
+      "name": "Chinese Trading Ship",
+      "text": [
+        "Chinese sailors used magnetic compasses and sternpost rudders, two key Chinese inventions.",
+        "China's huge merchant class and its silk, tea and porcelain made it a center of world trade."
+      ]
+    },
+    {
+      "at": [
+        14,
+        8
+      ],
+      "name": "The Examination Hall",
+      "text": [
+        "To become an official you had to pass very hard exams and learn thousands of characters.",
+        "Most who passed came from scholar families. A few sons of merchants or farmers made it with help from local people."
+      ]
+    },
+    {
+      "at": [
+        10,
+        9
+      ],
+      "name": "Block Printing",
+      "text": [
+        "By the 1050s Chinese printers were pressing whole pages from carved blocks.",
+        "Paper, printing and moveable type were all invented in China."
+      ]
+    },
+    {
+      "at": [
+        2,
+        19
+      ],
+      "name": "Water at Work",
+      "text": [
+        "Song China was full of canals, bridges and water mills. Watered fields fed its huge cities."
+      ]
+    },
+    {
+      "at": [
+        7,
+        17
+      ],
+      "name": "Many Beliefs",
+      "text": [
+        "Officials followed Confucius. Daoists loved nature.",
+        "Buddhism was popular with merchants, artisans and peasants."
+      ]
+    },
+    {
+      "at": [
+        38,
+        13
+      ],
+      "name": "Why the Capital Moved",
+      "text": [
+        "Nomads called the Jurchens took the north of China. The Song court fled south to the Yangzi River.",
+        "The Song army was weak, partly because scholars were put in charge of soldiers."
+      ]
+    }
   ],
   "baghdad": [
-    {"at": [17, 8], "name": "Great Mosque", "text": ["Muslim architects designed soaring mosques that influenced building as far away as Europe.", "Baghdad was the center of the Abbasid Empire until the Mongols captured it in 1258."]}
+    {
+      "at": [
+        17,
+        8
+      ],
+      "name": "Great Mosque",
+      "text": [
+        "Muslim architects designed soaring mosques that influenced building as far away as Europe.",
+        "Baghdad was the center of the Abbasid Empire until the Mongols captured it in 1258."
+      ]
+    },
+    {
+      "at": [
+        10,
+        8
+      ],
+      "name": "A Model Hospital",
+      "text": [
+        "The hospitals of Baghdad and Cairo were copied by other cities."
+      ]
+    },
+    {
+      "at": [
+        5,
+        16
+      ],
+      "name": "Saving Old Books",
+      "text": [
+        "Muslim and Jewish scholars found old Greek writings and translated them.",
+        "Much of that learning would have been lost without them."
+      ]
+    },
+    {
+      "at": [
+        31,
+        9
+      ],
+      "name": "Watching the Stars",
+      "text": [
+        "Scholars here built tools to study the sky and drew better maps.",
+        "They tested ideas with experiments and sorted materials into groups."
+      ]
+    },
+    {
+      "at": [
+        15,
+        11
+      ],
+      "name": "Rugs and Tapestries",
+      "text": [
+        "Cloth, rugs and tapestries made in the Muslim world sold from Venice all the way to China."
+      ]
+    },
+    {
+      "at": [
+        22,
+        8
+      ],
+      "name": "Who Really Ruled?",
+      "text": [
+        "The caliph claimed to lead all Muslims, but others held the real power.",
+        "First came the Buyids from Persia. In 1055 the Seljuk Turks took over."
+      ]
+    }
   ],
   "sind": [
-    {"at": [6, 8], "name": "Hindu Temple", "text": ["Arab Muslims took Sind, but their early rulers treated Hindus as \"people of the book\" and made few attempts to force conversion."]},
-    {"at": [34, 8], "name": "Mosque of Sind", "text": ["Muslim rule in Sind began with early Arab conquests, then lost ground.", "Turkish armies from Afghanistan brought the region back under Muslim control."]}
+    {
+      "at": [
+        6,
+        8
+      ],
+      "name": "Hindu Temple",
+      "text": [
+        "Arab Muslims took Sind, but their early rulers treated Hindus as \"people of the book\" and made few attempts to force conversion."
+      ]
+    },
+    {
+      "at": [
+        34,
+        8
+      ],
+      "name": "Mosque of Sind",
+      "text": [
+        "Muslim rule in Sind began with early Arab conquests, then lost ground.",
+        "Turkish armies from Afghanistan brought the region back under Muslim control."
+      ]
+    },
+    {
+      "at": [
+        20,
+        8
+      ],
+      "name": "Numbers That Traveled",
+      "text": [
+        "The numbers you use in math class began in India.",
+        "Arabs learned them here, and Europeans later learned them from the Arabs."
+      ]
+    },
+    {
+      "at": [
+        28,
+        13
+      ],
+      "name": "Sharing Customs",
+      "text": [
+        "Muslims who settled in India took up Indian foods and clothes.",
+        "High-caste Hindus mostly kept apart from the newcomers."
+      ]
+    },
+    {
+      "at": [
+        15,
+        13
+      ],
+      "name": "Songs of Faith",
+      "text": [
+        "Holy poems were sung in the languages people spoke at home, so everyone could understand them."
+      ]
+    },
+    {
+      "at": [
+        24,
+        17
+      ],
+      "name": "Trade Went On",
+      "text": [
+        "The conquerors left the old trade networks alone and ruled through local leaders."
+      ]
+    },
+    {
+      "at": [
+        30,
+        12
+      ],
+      "name": "The Rajas",
+      "text": [
+        "Hindu princes called rajas did not join together against the Turkish armies.",
+        "The winners set up a kingdom ruled from Delhi."
+      ]
+    }
   ],
   "constantinople": [
-    {"at": [5, 12], "name": "Triple Walls", "text": ["Constantinople's massive triple walls turned back attackers for centuries, including Arab armies.", "The Byzantine navy also guarded the city with a flame weapon called Greek fire."]},
-    {"at": [19, 8], "name": "Hagia Sophia", "text": ["The great cathedral of Byzantine Christianity, famous for its huge dome and interior.", "Its design was copied in churches across southeastern Europe and Russia."]}
+    {
+      "at": [
+        5,
+        12
+      ],
+      "name": "Triple Walls",
+      "text": [
+        "Constantinople's massive triple walls turned back attackers for centuries, including Arab armies.",
+        "The Byzantine navy also guarded the city with a flame weapon called Greek fire."
+      ]
+    },
+    {
+      "at": [
+        19,
+        8
+      ],
+      "name": "Hagia Sophia",
+      "text": [
+        "The great cathedral of Byzantine Christianity, famous for its huge dome and interior.",
+        "Its design was copied in churches across southeastern Europe and Russia."
+      ]
+    },
+    {
+      "at": [
+        14,
+        9
+      ],
+      "name": "A Church Divided",
+      "text": [
+        "In 1054 the church of Rome and the church of Constantinople split.",
+        "Priests here could marry and read the Bible in Greek. Rome said no to both and used Latin."
+      ]
+    },
+    {
+      "at": [
+        29,
+        13
+      ],
+      "name": "Four Emperors",
+      "text": [
+        "This old statue shows four Roman emperors sharing secrets, each with a sword.",
+        "Raiders later carried it off to Venice, where it still stands."
+      ]
+    },
+    {
+      "at": [
+        27,
+        17
+      ],
+      "name": "Greek Fire",
+      "text": [
+        "Warships shot burning liquid at their enemies. It saved the city many times from the early 700s on."
+      ]
+    },
+    {
+      "at": [
+        32,
+        17
+      ],
+      "name": "Danger From Friends",
+      "text": [
+        "Venice was a trade rival. It helped pay for the Fourth Crusade and turned the crusaders against this city.",
+        "They robbed and burned Constantinople, which was a Christian city like their own."
+      ]
+    },
+    {
+      "at": [
+        41,
+        14
+      ],
+      "name": "Fine Silk",
+      "text": [
+        "Workshops here wove some of the finest silk in the world.",
+        "Traders carried goods between Europe, Russia, the Muslim lands and even China."
+      ]
+    }
   ],
   "mali": [
-    {"at": [16, 9], "name": "Great Mud Mosque", "text": ["West African mosques like those of Djenné were built of wood and beaten clay.", "Mosques were key buildings in the towns of the savanna, where Islam spread along trade routes."]}
+    {
+      "at": [
+        16,
+        9
+      ],
+      "name": "Great Mud Mosque",
+      "text": [
+        "West African mosques like those of Djenné were built of wood and beaten clay.",
+        "Mosques were key buildings in the towns of the savanna, where Islam spread along trade routes."
+      ]
+    },
+    {
+      "at": [
+        10,
+        9
+      ],
+      "name": "Ghana Came First",
+      "text": [
+        "Before Mali, the kingdom of Ghana ruled the trade across the Sahara.",
+        "Gold from the forests in the south was swapped for salt and dates from the north."
+      ]
+    },
+    {
+      "at": [
+        31,
+        20
+      ],
+      "name": "The Lion Prince",
+      "text": [
+        "Sundiata built the Mali empire in the 1200s. People called him the Lion Prince.",
+        "Griots kept his story alive in songs. They were storytellers who also gave kings advice."
+      ]
+    },
+    {
+      "at": [
+        10,
+        20
+      ],
+      "name": "Honored Blacksmiths",
+      "text": [
+        "Iron tools made farms and armies strong, so blacksmiths were deeply respected.",
+        "Fathers passed the craft on to their children."
+      ]
+    },
+    {
+      "at": [
+        22,
+        20
+      ],
+      "name": "Across the Sahara",
+      "text": [
+        "Camel caravans crossed the desert from oasis to oasis. Missing one could mean death."
+      ]
+    },
+    {
+      "at": [
+        38,
+        18
+      ],
+      "name": "A Safe Land",
+      "text": [
+        "The traveler Ibn Battuta wrote that Mali was safe and its people lived well."
+      ]
+    }
   ]
 }

@@ -16,107 +16,163 @@
  "vocab": [
   {
    "term": "Kubilai Khan",
-   "definition": "Grandson of Chinggis who conquered the Song and founded the Yuan dynasty"
+   "definition": "Grandson of Chinggis who conquered the Song and ruled China",
+   "kind": "person"
   },
   {
    "term": "Yuan dynasty",
-   "definition": "Mongol dynasty that ruled China from 1279 until 1368"
+   "definition": "Mongol house that ruled all of China for about nine decades",
+   "kind": "group"
   },
   {
    "term": "Dadu",
-   "definition": "Kubilai's capital in North China, on the site of present-day Beijing"
+   "definition": "Kubilai's capital in North China, on the site of present-day Beijing",
+   "kind": "place"
   },
   {
    "term": "Chabi",
-   "definition": "Kubilai's wife, who promoted Buddhism and advised him on politics"
+   "definition": "Kubilai's wife, who promoted Buddhism and advised him on politics",
+   "kind": "person"
   },
   {
    "term": "Censors bureau",
-   "definition": "Office of Mongol officials that closely watched Chinese bureaucrats"
+   "definition": "Office of Mongol officials who kept constant watch on Chinese staff",
+   "kind": "title"
   },
   {
    "term": "Scholar-gentry",
-   "definition": "Confucian-educated elite who resented Mongol rule and favored merchants"
+   "definition": "Confucian-educated elite who resented Mongol rule as barbarian",
+   "kind": "group"
   },
   {
    "term": "Civil service exams",
-   "definition": "Tests for government office that Kubilai refused to restore"
+   "definition": "Tests for government office that Kubilai refused to restore",
+   "kind": "idea"
   },
   {
    "term": "Marco Polo",
-   "definition": "Venetian who served Kubilai for 17 years and wrote of his empire"
+   "definition": "Venetian who served Kubilai for 17 years and wrote of his empire",
+   "kind": "person"
   },
   {
    "term": "West Chamber",
-   "definition": "Famous Chinese musical drama written during the Yuan era"
+   "definition": "Famous Chinese musical drama written during the Yuan era",
+   "kind": "work"
   },
   {
    "term": "White Lotus Society",
-   "definition": "Secret religious sect that worked to overthrow the Yuan dynasty"
+   "definition": "Secret religious sect that worked to overthrow the Yuan dynasty",
+   "kind": "group"
   },
   {
    "term": "Zhu Yuanzhang",
-   "definition": "Peasant-born rebel and former beggar monk who founded the Ming"
+   "definition": "Peasant-born rebel and former beggar monk who founded the Ming",
+   "kind": "person"
   },
   {
    "term": "Hongwu",
-   "definition": "Title of the first Ming emperor, who drove out Mongol influence"
+   "definition": "Title of the first Ming emperor, who drove out Mongol influence",
+   "kind": "title"
   },
   {
    "term": "Ming dynasty",
-   "definition": "Chinese dynasty that replaced the Yuan in 1368"
+   "definition": "Chinese ruling house that replaced the Yuan and restored the exams",
+   "kind": "group"
   },
   {
    "term": "Foot-binding",
-   "definition": "Painful practice of binding girls' feet that Mongol women refused"
+   "definition": "Painful practice of tightly wrapping girls' feet, refused by Mongol women",
+   "kind": "idea"
   },
   {
    "term": "Bushi",
-   "definition": "Japanese warrior lords who built forts and their own house governments"
+   "definition": "Japanese warrior lords who built forts and their own house governments",
+   "kind": "group"
   },
   {
    "term": "Samurai",
-   "definition": "Mounted Japanese warriors who served local lords"
+   "definition": "Mounted Japanese warriors who served local lords",
+   "kind": "group"
   },
   {
    "term": "Seppuku",
-   "definition": "Ritual suicide by a samurai to save honor after defeat or disgrace"
+   "definition": "Ritual suicide by a samurai to save honor after defeat or disgrace",
+   "kind": "idea"
   },
   {
    "term": "Bakufu",
-   "definition": "Military \"tent\" government set up by the Minamoto at Kamakura"
+   "definition": "Military \"tent\" government set up by the Minamoto at Kamakura",
+   "kind": "idea"
   },
   {
    "term": "Gempei Wars",
-   "definition": "Five-year war between the Taira and Minamoto houses in Japan"
+   "definition": "Five-year war between the Taira and Minamoto houses in Japan",
+   "kind": "event"
   },
   {
    "term": "Hojo",
-   "definition": "Japanese family that ruled as regents for the Kamakura shoguns"
+   "definition": "Japanese family that ruled as regents for the Kamakura shoguns",
+   "kind": "group"
   },
   {
    "term": "Ashikaga shogunate",
-   "definition": "Japanese military government that drove the emperor to Yoshino"
+   "definition": "Japanese military government that drove the emperor to Yoshino",
+   "kind": "group"
   },
   {
    "term": "Pure land sect",
-   "definition": "Popular form of Buddhism among Japanese peasants"
+   "definition": "Popular form of Buddhism among Japanese peasants",
+   "kind": "idea"
   },
   {
    "term": "Tran dynasty",
-   "definition": "Vietnamese dynasty that beat back three Mongol invasions"
+   "definition": "Vietnamese ruling house that beat back three Mongol invasions",
+   "kind": "group"
   },
   {
    "term": "Kamikaze",
-   "definition": "Typhoons, or \"divine winds,\" that wrecked the Mongol fleets off Japan"
+   "definition": "Typhoons, or \"divine winds,\" that wrecked the Mongol fleets off Japan",
+   "kind": "event"
   },
   {
    "term": "Chams",
-   "definition": "Indianized, Hindu-Buddhist people the Vietnamese pushed south"
+   "definition": "Indianized, Hindu-Buddhist people the Vietnamese pushed south",
+   "kind": "group"
   },
   {
    "term": "Khmers",
-   "definition": "People of the Mekong delta, next target of Vietnamese expansion"
+   "definition": "People of the Mekong delta, next target of Vietnamese expansion",
+   "kind": "group"
+  },
+  {
+   "term": "Shogun",
+   "definition": "Title taken by the military overlords of the bakufu",
+   "kind": "title"
+  },
+  {
+   "term": "Son of Heaven",
+   "definition": "Title Japanese emperors kept even as their power faded",
+   "kind": "title"
+  },
+  {
+   "term": "Kamakura",
+   "definition": "Minamoto capital on the Kanto plain, far east of the court",
+   "kind": "place"
+  },
+  {
+   "term": "Kyoto",
+   "definition": "City of shrines where Japan's emperors lived for centuries",
+   "kind": "place"
+  },
+  {
+   "term": "Yoshino",
+   "definition": "Mountain town where the emperor fled from the Ashikaga",
+   "kind": "place"
+  },
+  {
+   "term": "The Tale of Genji",
+   "definition": "Lady Murasaki's classic account of Japanese court life",
+   "kind": "work"
   }
  ],
  "timeline": [
@@ -270,83 +326,183 @@
  "causeEffect": [
   {
    "cause": "Kubilai refused to restore the civil service exams",
-   "effect": "Confucian scholars could not dominate politics"
+   "effect": "Confucian scholars could not dominate politics",
+   "wrong": [
+    "Merchants prospered and commerce boomed",
+    "Chinese scholars could not learn the Mongol script",
+    "Muslim doctors ran the imperial hospitals"
+   ]
   },
   {
    "cause": "Kubilai wanted Mongols kept apart from Chinese",
-   "effect": "Mongols were forbidden to marry ethnic Chinese"
+   "effect": "Mongols were forbidden to marry ethnic Chinese",
+   "wrong": [
+    "Kubilai adopted the Chinese calendar for his empire",
+    "Kubilai had his son taught by Confucian scholars",
+    "Kubilai moved from a tent into an imperial palace"
+   ]
   },
   {
    "cause": "Persian astronomers brought new instruments",
-   "effect": "The Chinese calendar was corrected"
+   "effect": "The Chinese calendar was corrected",
+   "wrong": [
+    "Muslim doctors ran the imperial hospitals",
+    "Muslims proposed new ways to collect taxes",
+    "Muslims designed Kubilai's imperial city"
+   ]
   },
   {
    "cause": "Chabi opposed turning farms into pasture",
-   "effect": "Croplands near the capital were saved"
+   "effect": "Croplands near the capital were saved",
+   "wrong": [
+    "Buddhist interests gained support at court",
+    "Mongol women refused to adopt foot-binding",
+    "Mongol women rode to the hunt with their husbands"
+   ]
   },
   {
    "cause": "Marco Polo wrote of Kubilai's wealthy empire",
-   "effect": "European navigators like Columbus sought a sea route to Asia"
+   "effect": "Navigators like Columbus sought a sea route to Asia",
+   "wrong": [
+    "Nestorian and Latin Christians came to Kubilai's court",
+    "The Polo family traveled in Asia for over two decades",
+    "Persian astronomers made the best maps China had seen"
+   ]
   },
   {
    "cause": "Mongol lords loved city entertainments",
-   "effect": "Musical dramas flourished and actors became celebrities"
+   "effect": "Musical dramas flourished and actors became celebrities",
+   "wrong": [
+    "Poetry and essay writing faded compared to the Song",
+    "Merchants prospered as the supply of paper money grew",
+    "Cities kept growing as they had under the Tang and Song"
+   ]
   },
   {
    "cause": "Corrupt officials took graft",
-   "effect": "Taxes and forced labor rose for the peasants"
+   "effect": "Taxes and forced labor rose for the peasants",
+   "wrong": [
+    "Song loyalists raised revolts in the south",
+    "Banditry and piracy spread across the land",
+    "Kubilai's successors neglected daily government work"
+   ]
   },
   {
-   "cause": "Famine spread in the 1350s",
-   "effect": "Local uprisings broke out across the empire"
+   "cause": "Famine spread across many regions late in Yuan rule",
+   "effect": "Local uprisings broke out across the empire",
+   "wrong": [
+    "Secret sects claimed magic powers to heal followers",
+    "Kubilai's expeditions to Japan were defeated",
+    "Muslim and Chinese officials grew rich through graft"
+   ]
   },
   {
    "cause": "Plague killed his parents and brothers",
-   "effect": "Zhu begged and lived in a Buddhist monastery"
+   "effect": "Zhu begged and lived in a Buddhist monastery",
+   "wrong": [
+    "Secret sects like the White Lotus plotted revolt",
+    "Banditry and piracy spread across China",
+    "The Mongols retreated into Central Asia"
+   ]
   },
   {
    "cause": "Rebel leaders quarreled and fought each other",
-   "effect": "Chaos reigned as the Yuan regime dissolved"
+   "effect": "Chaos reigned as the Yuan regime dissolved",
+   "wrong": [
+    "Mongol dress and names were dropped across China",
+    "Famine spread and sparked local uprisings",
+    "Zhu lived for a time in a Buddhist monastery"
+   ]
   },
   {
    "cause": "Hongwu wanted honest officials",
-   "effect": "Corrupt or incompetent officials were beaten in public"
+   "effect": "Corrupt or incompetent officials were beaten in public",
+   "wrong": [
+    "Hongwu sent rivals to the throne to country estates",
+    "Hongwu promoted dike building and irrigation",
+    "Hongwu promoted silk and cotton cloth making"
+   ]
   },
   {
    "cause": "Hongwu feared plots by consorts' families",
-   "effect": "Emperors' wives came only from humble families"
+   "effect": "Emperors' wives came only from humble families",
+   "wrong": [
+    "Hongwu promoted dike building and irrigation",
+    "Scholars of the Confucian classics regained top posts",
+    "Hongwu cut parts of Confucian writings from the exams"
+   ]
   },
   {
    "cause": "Hongwu made cleared land tax-free",
-   "effect": "Peasants brought new land under cultivation"
+   "effect": "Peasants brought new land under cultivation",
+   "wrong": [
+    "Hongwu promoted dike building and irrigation",
+    "Hongwu lowered forced labor demands on peasants",
+    "Hongwu promoted silk and cotton cloth making"
+   ]
   },
   {
    "cause": "Mongol leather armor was very thick",
-   "effect": "Japanese smiths refashioned their swords"
+   "effect": "Japanese smiths refashioned their swords",
+   "wrong": [
+    "Japan built a low wall along the coast of Kyushu",
+    "Hojo Tokimune became a patron of Zen Buddhism",
+    "Japan's regional lords banded together for a time"
+   ]
   },
   {
    "cause": "Yoritomo became deeply suspicious",
-   "effect": "His brother Yoshitsune was murdered or driven into exile"
+   "effect": "His brother Yoshitsune was murdered or driven into exile",
+   "wrong": [
+    "The Minamoto set up their capital at Kamakura",
+    "The Taira house faction was destroyed",
+    "Peasant farmlands were devastated in the Gempei Wars"
+   ]
   },
   {
    "cause": "The emperor refused to accept Ashikaga rule",
-   "effect": "The imperial court was driven to Yoshino"
+   "effect": "The imperial court was driven to Yoshino",
+   "wrong": [
+    "The Ashikaga overthrew the Kamakura regime",
+    "The Hojo manipulated the Minamoto shoguns",
+    "Japanese peasants were reduced to serfs"
+   ]
   },
   {
    "cause": "The Tran burned their ripening crops",
-   "effect": "The Mongol armies were weakened by hunger"
+   "effect": "The Mongol armies were weakened by hunger",
+   "wrong": [
+    "Tran emperors introduced exams for civil servants",
+    "Tran emperors built palaces like those in China",
+    "Champa also repelled a Mongol attack"
+   ]
   },
   {
    "cause": "Heat, rain and the chase exhausted the Mongols",
-   "effect": "Vietnamese regular armies routed them"
+   "effect": "Vietnamese regular armies routed them",
+   "wrong": [
+    "Champa also repelled a Mongol attack",
+    "The Vietnamese stopped paying tribute after a few years",
+    "Tran emperors claimed to be sons of heaven"
+   ]
   },
   {
    "cause": "The Tran wanted peace after defeating the Mongols",
-   "effect": "The Tran ruler became a vassal and sent tribute"
+   "effect": "The Tran ruler became a vassal and sent tribute",
+   "wrong": [
+    "Vietnamese armies routed the worn-out Mongols",
+    "Tran rulers stressed Confucian teachings",
+    "The Tran fought long wars against Champa"
+   ]
   },
   {
    "cause": "The Chams lacked firearms",
-   "effect": "The Vietnamese drove them into the highlands"
+   "effect": "The Vietnamese drove them into the highlands",
+   "wrong": [
+    "Champa became a nominal Mongol vassal",
+    "The Chams brought Hindu-Buddhist culture from India",
+    "Champa repelled an attack by the Mongols"
+   ]
   }
  ],
  "cutscenes": {

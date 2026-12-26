@@ -27,14 +27,14 @@ export const BALANCE = {
   playerMaxHp: 100,
   bossHp: 2000,                 // default; a chapter can override with boss.hp
   phaseAt: [0.66, 0.33],        // boss HP fractions where phase 2 and 3 begin
-  timeScale: [1, 0.82, 0.66],   // question timers are multiplied by this per phase
+  timeScale: [1, 0.9, 0.8],     // question timers are multiplied by this per phase (gentle, so reading still pays)
 
   damage: 12,                   // boss damage for one full correct answer
   healerDamage: 4,
   healAmount: 10,               // healer correct: everyone heals this much
   healerWrongDamage: 6,         // healer wrong: everyone loses this much
-  streakBonus: 0.05,            // +5% damage per streak step...
-  streakCap: 10,                // ...up to this many steps
+  streakBonus: 0.10,            // +10% damage per right answer in a row, so accuracy beats speed...
+  streakCap: 10,                // ...up to this many steps (double damage)
 
   comboGain: 6,
   comboLoss: 8,

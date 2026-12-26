@@ -21,6 +21,8 @@ import { currentStep } from '../../core/guide.js';
 import { doorTarget } from '../../core/indoor.js';
 import { skipButton } from '../../core/testmode.js';
 import { paintArt } from './art.js';
+import { WORLDS } from './worlds.js';
+import { buildWorld, tickWorld, paintWorlds } from '../../core/worldkit.js';
 import { TILE } from '../../core/tiles.js';
 import { txt, burst, floatText, button } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
@@ -34,7 +36,7 @@ const ty = y => y * TILE + 14;
 const flags = S => S.state.flags;
 const CHIEFS = ['c1', 'c2', 'c3', 'c4'];
 
-export function boot(scene) { paintArt(scene); }
+export function boot(scene) { paintWorlds(scene, WORLDS); paintArt(scene); }
 
 // ---------------------------------------------------------------- set up
 
@@ -122,7 +124,10 @@ export function enterArea(S, id) {
   const f = flags(S);
 
   // Buildings, ships and props, each with its own shading and cast shadow.
-  for (const [key, x, y, opt] of c.decor || []) {
+  const world = WORLDS[id], swap = (world && world.swap) || {};
+  for (const [key0, x, y, opt] of c.decor || []) {
+    if (((world && world.drop) || []).includes(key0 + '@' + x)) continue;
+    const key = swap[key0 + '@' + x + ',' + y] || swap[key0 + '@' + x] || swap[key0] || key0;
     const img = S.add.image(tx(x) + ((opt && opt.dx) || 0), y * TILE + 16, key).setOrigin(0.5, 1);
     S.layer.add(img);
     if (key === 'c13_ship' || key === 'c13_canoe') {
@@ -134,6 +139,8 @@ export function enterArea(S, id) {
       S.tweens.add({ targets: glow, alpha: 0.25, duration: 900, yoyo: true, repeat: -1 });
     }
   }
+
+  st.scene = world ? buildWorld(S, world) : null;   // the painted place, see worlds.js
 
   // People, made exactly like the ones WorldScene makes from the map.
   for (const def of c.people || []) {
@@ -191,6 +198,7 @@ export function update(S, time, dt) {
   if (st.game) { st.game.tick(dt); return; }
   if (st.doors !== S.doors) { st.doors = S.doors; S.refresh(); }   // the doors are placed a moment after the area is
   const f = flags(S);
+  if (st.scene) tickWorld(S, st.scene, time);
 
   // ghosts drift up and down
   for (const n of st.people) if (n.glow) {

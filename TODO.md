@@ -53,9 +53,9 @@ D reads this list on a live page (`C:\Users\mikic\TimeRiftTodo\Open to-do list.c
 - [ ] Add the repainted cutscenes for chapters 29 and 30
   - They were finished on Dec 16 but never made it into the game.
   - Details: `cutscenes-29` @ 17e3edb and `later-fixes` @ 47a6465. Both merge without conflicts.
-- [ ] Add the harder quiz questions
-  - Closer answer choices and longer timers, in every chapter. Needs a yes or no from you.
-  - Details: branch `question-quality`. Conflicts in `learn.js` and `WorldScene.js`.
+- [x] Add the harder quiz questions
+  - Four close answer choices and longer timers, in every chapter. D said yes.
+  - Details: branch `harder-questions`. It also brought in the repainted chapters 1 to 15 (`early-worlds`).
 - [ ] Try the courtroom minigame, then decide if it goes in
   - One case is built: the Valladolid debate of 1550.
   - Details: branch `courtroom`, dev page `tools/court`. Not browser-tested.

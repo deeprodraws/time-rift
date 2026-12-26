@@ -1,9 +1,8 @@
-// Healer - cause and effect. A cause is shown; pick its effect (click or 1-3).
+// Healer - cause and effect. A cause is shown; pick its effect (click or 1-4).
 // Correct heals the whole team, wrong damages everyone (handled by FightState).
 
 import { Minigame } from './Minigame.js';
 import { txt } from '../core/ui.js';
-import { shuffle } from '../core/util.js';
 
 export class HealerGame extends Minigame {
   nextRound() {
@@ -12,18 +11,18 @@ export class HealerGame extends Minigame {
     const b = this.box;
     const e = this.ctx.deck.next();
     this.entry = e;
-    const wrong = this.ctx.deck.distractors(e.id, 2, it => it.effect).map(d => d.it.effect);
-    this.opts = shuffle([e.it.effect, ...wrong]);
-    this.answer = this.opts.indexOf(e.it.effect);
+    const c = this.ctx.deck.choices(e.id, it => it.effect);
+    this.opts = c.options;
+    this.answer = c.answer;
 
     const prompt = txt(this.scene, b.x + 6, b.y + 2, 'CAUSE: ' + e.it.cause, { wrap: b.w - 12, color: '#ffd75e', spacing: -3 });
     if (prompt.height > 34) prompt.setFontSize(12);
     this.root.add(prompt);
     this.bar = this.timerBar(b.y + 36);
 
-    this.T = 12000 * this.ctx.timeScale();
+    this.T = 20000 * this.ctx.timeScale();   // room to read all four answers
     this.t = 0;
-    this.rows = this.makeRows(this.opts, b.y + 41, 40, i => this.pick(i));
+    this.rows = this.makeRows(this.opts, b.y + 41, Math.floor((b.h - 43) / this.opts.length), i => this.pick(i));
   }
 
   tick(dt) {
