@@ -44,7 +44,7 @@ const run = {
     if (!painted) { await addScenes(m.PAINTERS); painted = true; }
     await boot.lists();
     await boot.pictures(() => true);
-    await boot.paint(m.paintSteps(boot, boot.cache.json.get('npcs')));
+    await boot.paint(m.paintSteps(boot));
     await addScenes(m.SCENES);
     m.initProgress();
   }

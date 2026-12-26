@@ -470,6 +470,14 @@ const brim = (col, band) => (P, E, o, back, k) => { E(col, 11.5, 6, 5.4, 4, fals
 // a tall flat-topped fez
 const fez = (P, E, o, back, k) => { P('#b8312a', 8, 2, 8, 7); P(sh('#b8312a', 1), 8, 2, 2, 7, true); P(INK, 15, 3, 1, 4, true); k.locks(); };
 
+// Gandhi's homespun shawl: over one shoulder, the other arm bare, a plain fold line.
+const khadi = (P, E, o, back, { ra, skin, tone }) => {
+  P(skin, 17, 17 + ra, 4, 6); P(skin, 17, 16 + ra, 3, 1); P(skin, 14, 16, 3, 1, true); P(skin, 15, 17, 2, 1, true);
+  for (let i = 0; i < 7; i++) P(i % 2 ? '#c8c0cc' : '#e8b84a', back ? 9 + i : 14 - i, 16 + i, 1, 1, true);
+  [8, 15].forEach(x => P('#c8c0cc', x, 24, 1, 3, true)); P(tone(skin, -1), 9, 28, 2, 1, true);
+};
+const walkingStick = P => { P('#7a4a26', 21, 9, 1, 20); P('#a87040', 21, 9, 1, 4, true); };
+
 export const CAST = {
   // Sarajevo
   c22_editor: { skin: 'fair', tunic: '#5a4a3a', legs: '#3a3a52', hat: 'cap', hatCol: '#4a4458', moustache: '#5a3a22', collar: '#ffffff', item: 'scroll' },
@@ -502,7 +510,7 @@ export const CAST = {
   c22_senghor: { skin: 'dark', tunic: '#5a4a6a', legs: '#2a2a3a', hat: 'cap', hatCol: INK, collar: '#ffffff', item: 'book' },
   c22_herzlfan: { skin: 'fair', tunic: '#2a2a3a', legs: '#22202e', hat: brim(INK), beard: '#2a1c18', beard2: 1, collar: '#ffffff', item: 'scroll' },
   // Bombay
-  c22_gandhi: { skin: 'brown', robe: '#f4eedc', hat: 'bald', moustache: '#4a4a4a', sash: '#f4eedc', item: 'staff' },
+  c22_gandhi: { skin: 'brown', robe: '#f4eedc', hat: 'balding', hair: '#8a8490', moustache: '#8a8490', glasses: '#3a3040', cuff: '#f4eedc', wear: khadi, item: walkingStick, boots: '#a8704a' },
   c22_lawyer: { skin: 'tan', tunic: '#2a2a3a', legs: '#3a3a52', hat: 'cap', hatCol: '#f4eedc', collar: '#ffffff', moustache: '#2a1c18', item: 'book' },
   c22_spinner: { skin: 'brown', robe: '#d6732e', hat: 'longhair', collar: '#f4d03f', sash: '#2f6a5a' },
   c22_peasant: { skin: 'brown', tunic: '#c9b48a', legs: '#e8dcc0', hat: 'pagri', hatCol: '#c8262c', moustache: '#2a1c18', item: 'staff' },

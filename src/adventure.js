@@ -31,25 +31,8 @@ export { initProgress };
 
 // All the painting the adventure needs before it opens, a little per step, so it
 // can go on behind a dive without making it stutter.
-export function* paintSteps(scene, npcs) {
-  if (npcs) yield* characterSteps(scene, npcs);   // before any painted art, which skips keys that exist
+export function* paintSteps(scene) {
   yield* peopleSteps(scene);                      // first, so these win over the older 16x16 placeholders
   yield* placeholderSteps(scene);
 }
 
-// One picture holds every character, a row each, so hundreds cost one download.
-// A row that is missing or cut off is skipped and the chapter paints its own.
-function* characterSteps(scene, { w, h, keys }) {
-  if (!scene.textures.exists('npcSheet')) return;
-  const sheet = scene.textures.get('npcSheet').getSourceImage();
-  for (const [row, key] of keys.entries()) {
-    if ((row + 1) * h > sheet.height) return;
-    ['', '_w', '_u', '_uw'].forEach((suffix, col) => {
-      if (scene.textures.exists(key + suffix)) return;
-      const t = scene.textures.createCanvas(key + suffix, w, h);
-      t.getContext().drawImage(sheet, col * w, row * h, w, h, 0, 0, w, h);
-      t.refresh();
-    });
-    yield;
-  }
-}

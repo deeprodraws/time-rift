@@ -892,6 +892,28 @@ function tricorn(col = '#22202e', trim = GOLDC) {
     k.locks();
   };
 }
+// An officer's hat with the brim turned up at both ends and edged in gold.
+const cockedHat = (P, E, o, back, k) => {
+  E('#22202e', 11.5, 5, 5, 3.4, false, 8); P('#22202e', 2, 4, 4, 3); P('#22202e', 18, 4, 4, 3); P('#22202e', 4, 6, 16, 3);
+  P(GOLDC, 1, 3, 3, 1, true); P(GOLDC, 20, 3, 3, 1, true); P(GOLDC, 4, 4, 2, 1, true); P(GOLDC, 18, 4, 2, 1, true);
+  P(GOLDC, 6, 5, 2, 1, true); P(GOLDC, 16, 5, 2, 1, true); P(GOLDC, 8, 6, 8, 1, true);
+  k.locks(); P(k.hair, 5, 10, 2, 2); P(k.hair, 17, 10, 2, 2);
+  if (back) { P(k.hair, 11, 15, 2, 4); P('#22202e', 10, 15, 4, 1); }
+};
+// A leopard-skin band with white plumes over dark hair.
+const inkatha = (P, E, o, back, k) => {
+  E(k.hair, 11.5, 7, 6, 4.4, false, 9);
+  P('#d8962c', 6, 6, 12, 3); [[7, 7], [10, 6], [12, 8], [15, 7], [16, 6]].forEach(([x, y]) => P('#4a2814', x, y, 1, 1, true));
+  [[7, 1, 5], [11, -1, 7], [15, 1, 5]].forEach(([x, y, h]) => { P('#f4f1e8', x, y, 2, h); P('#22202e', x, y, 2, 1, true); });
+  k.locks();
+};
+// Cow-tail fringe on the chest, arms and shins, and a hide kilt.
+const cowtails = (P, E, o, back, { la, ra }) => {
+  P('#f4f1e8', 7, 16, 10, 2); [7, 9, 11, 13, 15].forEach(x => P('#f4f1e8', x, 18, 1, 2, true)); [8, 10, 12, 14, 16].forEach(x => P('#b8b0c0', x, 17, 1, 1, true));
+  P('#f4f1e8', 3, 19 + la, 4, 1, true); P('#f4f1e8', 17, 19 + ra, 4, 1, true);
+  P('#8a5a2a', 7, 22, 10, 4); P('#e8b84a', 7, 22, 10, 1, true); [8, 11, 14].forEach(x => P('#5a3418', x, 23, 1, 3, true));
+  P('#f4f1e8', 7, 27, 4, 1, true); P('#f4f1e8', 13, 27, 4, 1, true);
+};
 // A tall top hat of the 1800s.
 function topHat(col = '#22202e', band = '#7a2f3a') {
   return (P, E, o, back, k) => { P(col, 8, 0, 8, 8); P(band, 8, 6, 8, 1, true); P(col, 5, 8, 14, 2); k.locks(); };
@@ -926,7 +948,7 @@ export const CAST = {
   c18_noble: { skin: 'brown', robe: '#3a2a5a', vest: '#c9a23a', hat: 'cap', hatCol: '#22202e', moustache: '#2a1c18', sash: '#c8262c', trim: GOLDC, item: 'staff' },
   c18_messenger: { skin: 'brown', tunic: '#b8582a', legs: '#5a4630', hat: 'band', hatCol: GOLDC, hair: '#1a1018', item: 'scroll' },
   // Plassey, 1757
-  c18_clive: { skin: 'fair', tunic: '#b8242c', legs: '#f1ece0', hat: tricorn(), collar: '#ffffff', trim: GOLDC, sash: GOLDC, hair: '#e8e0d0', item: 'sword', boots: '#1a1018' },
+  c18_clive: { skin: 'fair', tunic: '#c8262c', legs: '#f1ece0', hat: cockedHat, collar: '#ffffff', baldric: [GOLDC, GOLDC], epaulettes: GOLDC, hair: '#c4c0cc', item: 'sword', boots: '#1a1018' },
   c18_sepoy: { skin: 'brown', tunic: '#b8242c', legs: '#f1ece0', hat: 'turban', hatCol: '#22304a', moustache: '#2a1c18', sash: '#f1ece0', item: 'musket' },
   c18_spy: { skin: 'brown', robe: '#4a4a52', hat: 'hood', hatCol: '#3a3a44', moustache: '#2a1c18', item: letter },
   c18_banker: { skin: 'brown', robe: '#f1ece0', vest: '#c98a3a', hat: 'pagri', hatCol: '#c8262c', moustache: '#2a1c18', sash: GOLDC, item: purse },
@@ -954,7 +976,7 @@ export const CAST = {
   c18_emperor: { skin: 'tan', robe: '#f1ece0', vest: '#c9a23a', hat: 'plume', hatCol: '#f1ece0', beard: '#f1ece0', beard2: 1, trim: GOLDC, item: 'staff' },
   c18_youngclerk: { skin: 'brown', tunic: '#22202e', legs: '#f1ece0', hat: 'cap', hatCol: '#22202e', collar: '#ffffff', hair: '#1a1018', item: 'book' },
   // Natal, 1879
-  c18_induna: { skin: 'dark', tunic: '#7a4a2a', legs: '#5a3a22', hat: headRing(), sash: '#f1ece0', collar: '#f1ece0', item: (P, E) => { shield(P, E); spear(P); } },
+  c18_induna: { skin: 'dark', tunic: '#9a6440', legs: '#9a6440', boots: '#7a4a30', hat: inkatha, hair: '#22202e', wear: cowtails, item: (P, E) => { shield(P, E); spear(P); } },
   c18_elder: { skin: 'dark', robe: '#8a5a32', hat: headRing('#c9c9c9', '#22202e'), beard: '#e0e0e0', sash: '#c8262c', item: 'staff' },
   c18_herder: { skin: 'dark', robe: '#b8582a', hat: 'band', hatCol: '#f1ece0', hair: '#1a1018', sash: '#f1ece0', item: crook },
   c18_redcoat: { skin: 'pale', tunic: '#b8242c', legs: '#22304a', hat: sunHelmet(), collar: '#f1ece0', moustache: '#8a5a32', sash: '#f1ece0', item: 'musket', boots: '#1a1018' },

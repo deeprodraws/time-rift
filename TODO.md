@@ -125,6 +125,8 @@ Branch in brackets. Tick only when fixed and seen in a picture.
 
 ## Questions to answer
 - [x] PixelLab people: 15 made and in the game 2026-12-14 (assets/people/npcs.png). More: unzip a PixelLab download and run `python tools/import_npcs.py <that folder>`. Trial used up, account page says 5 slower generations a day after that (2 per character)
+- [x] Remove the PixelLab sprites, except the heroes and the Dig Buddies
+  - Done 2026-12-26 on branch `no-pixellab`: 15 people in chapters 16 to 22, the Lantern Keeper and the unused Suleyman files. All drawn in code now.
 - [ ] After all 30 chapters: how many characters are in the game, and how many PixelLab credits to make a sprite for each
 
 ## Chores

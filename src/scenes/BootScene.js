@@ -44,20 +44,17 @@ export default class BootScene extends Phaser.Scene {
 
   // The adventure's lists.
   async lists() {
-    await this.fetch([['json', 'chapterIndex', 'data/chapters/index.json'], ['json', 'npcs', 'assets/people/npcs.json'], ['json', 'riftMap', 'assets/rift/rift.json'],
-      ['image', 'keeper', 'assets/people/keeper.png']]);     // PixelLab, the Codex's Lantern Keeper
+    await this.fetch([['json', 'chapterIndex', 'data/chapters/index.json'], ['json', 'riftMap', 'assets/rift/rift.json']]);
   }
 
-  // The manifest's pictures whose key passes the test, and with them all the characters' sheet.
+  // The manifest's pictures whose key passes the test.
   async pictures(test) {
     await this.fetch([MANIFEST]);
     const { images = {}, sheets = {} } = this.cache.json.get('manifest') || {};   // sheets: { key: { file, w, h } }
-    const npcs = this.cache.json.get('npcs');                                     // PixelLab characters, see tools/import_npcs.py
     const want = [
       ...Object.entries(images).map(([key, file]) => ['image', key, 'assets/' + file]),
       ...Object.entries(sheets).map(([key, s]) => ['spritesheet', key, 'assets/' + s.file, { frameWidth: s.w, frameHeight: s.h }])
     ];
-    if (npcs) want.push(['image', 'npcSheet', 'assets/people/npcs.png?v=' + npcs.v]);
     await this.fetch(want.filter(([, key]) => test(key)));
   }
 
