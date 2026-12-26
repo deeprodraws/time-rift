@@ -176,7 +176,7 @@ class IslandScene extends Phaser.Scene {
     }
     this.signs.filter(s => s.plaque).forEach(s => plaqueSprite(this, s.x, s.y, () => {
       if (this.overlay || this.dialog.active) return;
-      sfx.play('talk');
+      sfx.play('sign');
       this.dialog.say(s.lines.map(text => ({ name: s.name, text })));
     }));
 
@@ -383,7 +383,7 @@ class IslandScene extends Phaser.Scene {
     }
     const sign = this.signs.find(s => this.near(s, s.reach || 20));
     if (sign && sign.door) return this.enter(sign);
-    if (sign) { sfx.play('talk'); this.dialog.say((sign.board ? this.boardText() : sign.lines).map(text => ({ name: sign.name, text }))); }
+    if (sign) { sfx.play('sign'); this.dialog.say((sign.board ? this.boardText() : sign.lines).map(text => ({ name: sign.name, text }))); }
   }
 
   // Through a building's door. The Memory Tree opens the Codex and the
@@ -418,7 +418,7 @@ class IslandScene extends Phaser.Scene {
   usePortal(pt) {
     if (pt.p.home) return this.travel(pt, 'Hub', this.def.gate || 'unit' + this.def.unit);
     if (pt.p.locked) {
-      sfx.play('bad');
+      sfx.play('locked');
       this.dialog.say([{ name: 'Sealed gate', text: `The gate is cold and locked tight. Unit ${pt.p.unit}, ${UNITS[pt.p.unit - 1].name.replace('\n', ' ')}, is still on its way.` }]);
       return;
     }
@@ -448,7 +448,7 @@ class IslandScene extends Phaser.Scene {
 
   async enterPortal(pt) {
     if (!pt.meta) {
-      sfx.play('bad');
+      sfx.play('locked');
       this.dialog.say([{ name: 'Sealed rift', text: 'The gate is cold and locked tight. Some other era is still on its way.' }]);
     const step = list.length > 4 ? 20 : 25, hh = list.length > 4 ? 18 : 21;
       return;

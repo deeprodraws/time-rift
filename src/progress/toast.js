@@ -75,7 +75,7 @@ function draw(S, t, slot) {
     while (sub.width > BOX_W - 36 && parseInt(sub.style.fontSize, 10) > 9) sub.setFontSize(parseInt(sub.style.fontSize, 10) - 1);
     c.add(sub);
   }
-  sfx.play(t.kind === 'ach' ? 'phase' : 'pickup');
+  sfx.play(t.kind === 'ach' ? 'honor' : 'scroll');
   S.tweens.add({ targets: c, x, duration: 260, ease: 'Back.easeOut' });
   S.tweens.add({ targets: glow, alpha: 0.3, duration: 500, yoyo: true, repeat: 3 });
   const done = () => { showing = Math.max(0, showing - 1); pump(); };

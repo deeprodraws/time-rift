@@ -36,13 +36,20 @@ function rig(ac) {
   return r;
 }
 
+// Runs make() with every layer in it `k` times as loud. For sounds heard from a distance.
+let loud = 1;
+export function atLevel(k, make) {
+  loud = k;
+  try { make(); } finally { loud = 1; }
+}
+
 // A gain that swells to `vol` at `peak` seconds and is silent at `dur`,
 // wired to the mixer (and the echo, `wet` of it), panned from p0 to p1.
 function voice(ac, t, dur, vol, peak, o = {}) {
   const R = rig(ac);
   const g = ac.createGain();
   g.gain.setValueAtTime(0.0001, t);
-  g.gain.exponentialRampToValueAtTime(vol, t + Math.max(0.004, peak));
+  g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol * loud), t + Math.max(0.004, peak));
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   let end = g;
   if (ac.createStereoPanner && (o.p0 || o.p1)) {
@@ -257,3 +264,4 @@ export const TRANSITIONS = {
     sparkle(ac, t + 0.52, [1046, 1319, 1568, 2093], 0.08, 0.04);
   }
 };
+export { rig, voice, lfo, note, hit, whoosh, warp, sparkle, hissSource, glide };

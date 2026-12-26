@@ -38,9 +38,11 @@ function sheet(scene) {
   const body = scene.add.container(0, 0);
   root.add(body);
   let closed = false;
+  sfx.play('book');
   const close = () => {
     if (closed) return;
     closed = true;
+    sfx.play('bookClose');
     scene.input.keyboard.off('keydown', onKey);
     if (scene.overlay === root && scene.closeOverlay) scene.closeOverlay();
     else root.destroy(true);

@@ -38,6 +38,7 @@ const ADD_X = [312, 290, 268];
 const CHARGE_END = 176;                       // where a charge reaches the heroes
 const PHASE_TINT = [0xffffff, 0xffd0b0, 0xff9a8a];
 const PANEL = { w: 82, h: 78, slots: [[4, 104], [4, 188], [394, 104], [394, 188]] };
+const BLOW = { knight: 'sword', archer: 'arrow', mage: 'spell', healer: 'holy' };   // each hero's sound
 const SHOT = { knight: 0xff8a8a, archer: 0x8fe88f, mage: 0x9cc4ff, healer: 0xffe27a };
 
 export default class BattleScene extends Phaser.Scene {
@@ -222,7 +223,7 @@ export default class BattleScene extends Phaser.Scene {
     progressHook('battleAnswer', this, { ok: correct, term: entry.it && entry.it.term, chapter: this.cfg.chapter && this.cfg.chapter.id });
     this.session.send({ type: 'answer', correct, kind: this.kind, label: d.label, detail: d.detail, power });
     if (correct) {
-      sfx.play(this.myCls === 'healer' ? 'heal' : 'ok');
+      sfx.play('ok');   // your hero's own blow follows (heroAttack)
     } else {
       sfx.play('bad');
       // Leave the right answer highlighted for a moment, then dodge.
@@ -238,7 +239,7 @@ export default class BattleScene extends Phaser.Scene {
       phase: this.session.state.boss.phase,
       reveal,
       onHit: () => {
-        sfx.play('hit');
+        sfx.play('hurt');
         this.stage.shake(0.8, 120);
         this.session.send({ type: 'hit', dmg: B.bulletDamage });
       },
@@ -254,7 +255,7 @@ export default class BattleScene extends Phaser.Scene {
     if (this.pendingDodge) { this.pendingDodge.remove(); this.pendingDodge = null; }
     this.dodge.stop();
     this.minigame.pause();
-    sfx.play('alert');
+    sfx.play('strike');
     this.stage.flash(0xc9b8ff, 0.3, 200);
     const objs = [];
     const x0 = BOX.x + 6, w = BOX.w - 12;
@@ -337,7 +338,7 @@ export default class BattleScene extends Phaser.Scene {
         if (big) this.stage.punch(0.06, 220);
         this.tweens.add({ targets: this.boss, x: BOSS_X + (big ? 10 : 3), duration: 60, yoyo: true });
         floatText(this, m.x + Phaser.Math.Between(-24, 16), m.y - Phaser.Math.Between(4, 24), '-' + amount, big ? '#ffd75e' : '#ffffff');
-        sfx.play('hit');
+        sfx.play(big ? 'bossHurtBig' : 'bossHurt');
       });
     });
 
@@ -350,6 +351,7 @@ export default class BattleScene extends Phaser.Scene {
       const p = this.panels[playerId];
       this.flashPanel(playerId, 0xff6b6b);
       const h = this.heroes[playerId];
+      if (source !== 'bullet') sfx.play('hurt');
       if (h) { h.s.setTintFill(0xff6b6b); this.time.delayedCall(90, () => { if (h.s.active) h.s.clearTint(); }); }
       if (source !== 'bullet') floatText(this, p.x + PANEL.w - 16, p.y + 30, '-' + amount, '#ff8a8a');
     });
@@ -357,6 +359,7 @@ export default class BattleScene extends Phaser.Scene {
     s.on('playerDown', ({ playerId }) => {
       const p = this.panels[playerId];
       p.down.setVisible(true);
+      sfx.play('down');
       p.sprite.setAlpha(0.25);
       const h = this.heroes[playerId];
       if (h) { this.tweens.add({ targets: h.s, angle: -80, alpha: 0.45, duration: 300 }); this.stage.dust(h.x, h.y, 5); }
@@ -372,6 +375,7 @@ export default class BattleScene extends Phaser.Scene {
     s.on('playerRevive', ({ playerId }) => {
       const p = this.panels[playerId];
       p.down.setVisible(false);
+      sfx.play('revive');
       p.sprite.setAlpha(1);
       const h = this.heroes[playerId];
       if (h) { this.tweens.add({ targets: h.s, angle: 0, alpha: 1, duration: 250 }); this.stage.sparks(0x7dff9a).explode(8, h.x, h.y - 12); }
@@ -409,6 +413,7 @@ export default class BattleScene extends Phaser.Scene {
   heroAttack(id, big = false) {
     const h = this.heroes[id];
     if (!h || !h.s.active) return;
+    sfx.playAt(BLOW[h.cls], id === this.me ? 1 : 0.5);   // friends are quieter than you
     this.tweens.add({ targets: h.s, x: h.x + 7, duration: 80, yoyo: true, ease: 'Quad.easeOut' });
     const t = this.target();
     const sx = h.x + 8, sy = h.y - 16, color = SHOT[h.cls];
@@ -510,12 +515,13 @@ export default class BattleScene extends Phaser.Scene {
         break;
       case 'wardShift':
         this.tintWard(e.weak);
-        sfx.play('alert');
+        sfx.play('shield');
         if (this.mechView.shield) { this.stage.flash(CLASSES[e.weak].color, 0.18, 160); }
         break;
       case 'window': this.setWindow(e.open); break;
       case 'drain':
         this.setDrain(e.stacks);
+        sfx.play(e.pushed ? 'heal' : 'drain');
         if (e.pushed) Object.values(this.heroes).forEach(h => this.stage.sparks(0x7dff9a).explode(5, h.x, h.y - 10));
         break;
       case 'drainTick': this.stage.shake(0.5, 120); break;
@@ -554,7 +560,7 @@ export default class BattleScene extends Phaser.Scene {
     if (v.ring) v.ring.setVisible(open);
     this.restoreBossTint();
     this.bossGlow.setAlpha(open ? 0.55 : 0.15);
-    if (open && !quiet) { sfx.play('alert'); this.stage.flash(0xffd75e, 0.2, 150); this.tweens.add({ targets: this.boss, angle: -6, duration: 140, yoyo: true }); }
+    if (open && !quiet) { sfx.play('opening'); this.stage.flash(0xffd75e, 0.2, 150); this.tweens.add({ targets: this.boss, angle: -6, duration: 140, yoyo: true }); }
   }
 
   setDrain(stacks) {
@@ -584,7 +590,7 @@ export default class BattleScene extends Phaser.Scene {
     sfx.play('rumble');
     this.stage.shake(0.6, 300);
     let beat = 0;
-    v.timer = this.time.addEvent({ delay: 700, loop: true, callback: () => { sfx.play('drum'); this.stage.shake(0.3, 80); if (++beat % 3 === 0) v.foes.forEach(f => this.stage.dust(f.s.x + 8, FEET_Y, 2)); } });
+    v.timer = this.time.addEvent({ delay: 700, loop: true, callback: () => { sfx.play('drum'); sfx.play('march'); this.stage.shake(0.3, 80); if (++beat % 3 === 0) v.foes.forEach(f => this.stage.dust(f.s.x + 8, FEET_Y, 2)); } });
   }
 
   knockFoes(spark) {
@@ -650,6 +656,7 @@ export default class BattleScene extends Phaser.Scene {
     const f = this.mechView.foes[i];
     if (!f || !f.alive) return;
     f.alive = false;
+    sfx.play('foeDown');
     this.stage.impact(f.s.x, f.s.y - 10, 0xffd75e, 1);
     this.tweens.killTweensOf(f.s);
     this.tweens.add({ targets: f.s, angle: 80, alpha: 0, x: f.s.x + 14, duration: 420 });
@@ -740,7 +747,7 @@ export default class BattleScene extends Phaser.Scene {
   }
 
   playPhase(phase) {
-    sfx.play('phase');
+    sfx.play('bossPhase');
     sfx.play('rumble');
     music.setRate(1 + (phase - 1) * 0.08);
     this.phaseText.setText(`PHASE ${phase}/3`);

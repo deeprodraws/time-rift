@@ -114,5 +114,22 @@ Branch in brackets. Tick only when fixed and seen in a picture.
 - [ ] Download all ElevenMusic tracks, 5 per day (version A). Saved so far: Ch1, Ch2, Ch5 cutscenes, Ch2 Sailing, plus Bazaar Stroll, Bazaar Breeze, Sands of Home, Boss Blitzfire, Ch1 Shelter and Cave, Village and City, Boss, Ch2 Port Towns, Ch2 Boss (all in the game). Next: Ch3 Cutscene, Steppe and Silk Road, Khwarazm City, Rus in Winter, Boss
 - [ ] Chapters 16 to 24 tracks made 2026-12-14 (27 tracks, 3 each). Download them (5 per day) and wire into src/core/soundtrack.js. Chapters 25 to 30 still need generating (daily limit reached)
   - 2026-12-16: downloaded and in the game (branch `music`): TR Ch16 Cutscene A, Ch16 Ports A, Ch16 Boss A, Ch17 Cutscene A, Ch17 Cities B. Next, in chapter order: TR Ch17 Boss, then Ch18. D picks A or B before each download. Ch30 World Cities and Ch30 Boss were generated (not downloaded). Ch25 to 29 still need generating
+- [x] SFX: where every sound plays (places, footsteps, voices, cutscenes, bosses, menus), with stand-ins made in code (branch `sfx`, sound board at tools/sounds.html)
+- [x] SFX: ElevenMusic sounds in place of 136 of the 156 stand-ins, mostly from its public library (2026-12-24, names in assets/sfx/CREDITS.txt)
+- [x] SFX: review page that plays each sound with its real game moment and saves typed notes (tools/review.html, notes in tools/sfx_notes.json) (2026-12-24)
+- [x] SFX: D went through the review page (2026-12-25, notes kept in tools/sfx_notes_round1.json)
+- [x] SFX: first 40 fixes, 25 of them new ElevenMusic sounds (2026-12-25)
+- [x] SFX: D listened again (2026-12-25), 21 of 40 now good, notes in tools/sfx_notes_round2.json
+- [x] SFX: siren, steam, typing, radio and trumpets last as long as their cutscene picture
+- [ ] SFX: D listens again to the changed ones (review page, "Changed, listen again")
+- [ ] SFX: chapter 17 echoes (D asked 2026-12-25): make echoNear, echoSpeak, echoRemember, echoFade, echoKind on ElevenMusic, then wire them into src/core/echoes.js and answer() in WorldScene.js once branch `echoes` (837c69d) and `sfx` are together; also check that E talks to an echo before it dashes
+- [x] SFX: second 25 new ElevenMusic sounds (2026-12-26): gunshot, arrow, water, dirt, camel, radio, the 5 echo sounds, animals and others
+- [x] SFX: D's third round of notes (2026-12-26): jazz and typewriter removed, steam is one steady hiss, music drops under the siren
+- [ ] SFX: make the rest on ElevenMusic, 25 a day (names, lengths and prompts in tools/sfx_next.json)
+- [x] SFX: gulp (drinking) and anchorland (Rift Anchor landing) are still old beeps; make both on ElevenMusic
+- [x] SFX: make the last 20 on ElevenMusic (about 25 a day free): erase, oar, left, horse, camel, bicycle, scooter, rickshaw, getOff, pad, putt, down, parrot, mug, pour, volley, rift, exit, seal, snore. Lengths and prompts in tools/elevenmusic_sfx.json; save as "game NAME.wav", then tools/import_sfx.py
+- [x] SFX: D listens to the sound board and says which sounds to change
+- [ ] SFX: hear multiplayer join/leave, the Codex and getting on and off rides in the running game
+- [ ] SFX for the minigames and the Knowledge Arena (they keep their old sounds for now)
 - [ ] Restore the Chrome saves on localhost:8080 from the `__backup` key
 - [ ] Decide whether to keep tools/explore.js, harness.html, shot.html

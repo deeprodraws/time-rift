@@ -586,7 +586,7 @@ export default class TavernScene extends Phaser.Scene {
     if (this.seat && id === 'dance') { this.standUp(); }
     this.me.startEmote(id, now); this.emoteNo++;
     this.stillT = 0;
-    sfx.play(id === 'toast' ? 'pickup' : 'select');
+    sfx.play(id === 'toast' ? 'mug' : 'select');
     // people nearby join in
     const close = this.npcs.filter(n => !n.def.cat && this.near(n, 80));
     if (id === 'wave') close.slice(0, 3).forEach((n, i) => this.time.delayedCall(250 + i * 250, () => this.react(n, 'wave', pick(['Hi!', 'Hello there!', 'Oh, hi!', 'Hey!', 'Welcome!']))));
@@ -693,7 +693,7 @@ export default class TavernScene extends Phaser.Scene {
         this.closeOverlay();
         this.drink = dr.id;
         this.me.drink = true;
-        sfx.play('pickup');
+        sfx.play('pour');
         this.talkNpc = this.npcBy('bram');
         this.dialog.say([{ name: 'Bram the Barkeep', text: `One ${dr.name}. ${dr.line} Press 3 to make a toast.` }]);
       }, { fill: 0x3a2216, hover: 0x6a4430, stroke: 0xc79a2e, color: '#ffe8c0' }));
@@ -720,7 +720,7 @@ export default class TavernScene extends Phaser.Scene {
     this.leaving = true;
     music.setRate(1);
     if (this.peers) this.peers.destroy();
-    sfx.play('select');
+    sfx.play(scene === 'Hub' ? 'door' : 'exit');
     this.cameras.main.fadeOut(450, 0, 0, 0);
     this.cameras.main.once('camerafadeoutcomplete', () => this.scene.start(scene, data));
   }

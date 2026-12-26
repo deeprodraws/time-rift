@@ -101,13 +101,16 @@ export default class LobbyScene extends Phaser.Scene {
     if (this.busy || (this.stage !== 'name' && this.stage !== 'code')) return;
     if (ev.key === 'Backspace') {
       this.entry = this.entry.slice(0, -1);
+      sfx.play('erase');
     } else if (ev.key === 'Enter') {
       if (this.stage === 'name') this.confirmName();
       return;
     } else if (this.stage === 'name' && /^[A-Za-z0-9 ]$/.test(ev.key) && this.entry.length < NAME_MAX) {
       this.entry += ev.key;
+      sfx.play('type');
     } else if (this.stage === 'code' && /^[A-Za-z]$/.test(ev.key) && this.entry.length < 4) {
       this.entry += ev.key.toUpperCase();
+      sfx.play('type');
     } else {
       return;
     }
@@ -153,7 +156,12 @@ export default class LobbyScene extends Phaser.Scene {
   enterRoom(room) {
     if (!this.scene.isActive()) { room.leave(); return; }
     this.room = room;
-    room.on('change', () => { if (this.stage === 'room') this.drawRoom(); });
+    let here = 0;   // how many were in the room last time
+    room.on('change', () => {
+      const n = room.meta ? room.seats().length : here;
+      if (n !== here) sfx.play(n > here ? 'joined' : 'left');
+      here = n;
+      if (this.stage === 'room') this.drawRoom(); });
     room.on('closed', () => { this.room = null; sfx.play('exit'); this.scene.start('Menu'); });
     room.on('start', () => this.begin());
     // Already in the room when the host opens the world: go in automatically.

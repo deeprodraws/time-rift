@@ -19,6 +19,7 @@ import Ch3World, { Ch3Art } from './chapters/ch3/Ch3World.js';
 import ArchiveScene from './arena/ArchiveScene.js';
 import { music } from './core/music.js';
 import { sfx } from './core/sfx.js';
+import { installSoundscape } from './core/soundscape.js';
 import { testOn, testAllowed, toggleTest } from './core/testmode.js';
 import { rideTestButton } from './core/ridetest.js';
 
@@ -68,6 +69,7 @@ function start() {
   installScaling(game);
   installRelease(game);
   installReport(game);
+  installSoundscape(game);
   window.timeRift = game;   // handy in the dev console
 }
 

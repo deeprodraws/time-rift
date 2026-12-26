@@ -3,9 +3,11 @@
 
 import { W, H } from '../config.js';
 import { txt } from './ui.js';
+import { sfx } from './sfx.js';
 import { portraitKey, loadFaces, SIZE } from '../portraits/index.js';
 
 const CHARS_PER_MS = 0.05;
+const LETTERS_PER_SYLLABLE = 4;   // how often a speaker's voice is heard
 
 export class DialogBox {
   constructor(scene, o = {}) {
@@ -79,6 +81,8 @@ export class DialogBox {
     this.count += dt * CHARS_PER_MS;
     const n = Math.min(this.full.length, Math.floor(this.count));
     if (n !== this.shown) {
+      const said = Math.floor(n / LETTERS_PER_SYLLABLE) !== Math.floor(this.shown / LETTERS_PER_SYLLABLE);
+      if (said && /\w/.test(this.full[n - 1])) sfx.syllable(this.pages[this.i].name);
       this.shown = n;
       this.body.setText(this.full.slice(0, n));
       if (n >= this.full.length) this.more.setVisible(true);

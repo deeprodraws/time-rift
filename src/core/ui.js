@@ -58,6 +58,7 @@ export function button(scene, x, y, w, h, label, onClick, o = {}) {
     .on('pointerover', () => r.setFillStyle(o.hover ?? 0x3a2d6a))
     .on('pointerout', () => r.setFillStyle(fill))
     // o.sound: null when onClick plays its own (a transition), so two never stack.
+    .on('pointerover', () => sfx.playAt('hover', 1))
     .on('pointerdown', () => { sfx.play(o.sound === undefined ? 'select' : o.sound); onClick(); });
   c.rect = r;
   c.label = t;
