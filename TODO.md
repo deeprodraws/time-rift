@@ -94,7 +94,7 @@ Branch in brackets. Tick only when fixed and seen in a picture.
 - [ ] More heroes: SpriteLabs makes them. Then rides, seated poses, cutscene close-ups, one joining cutscene, boss roles with the boss rework
 - [x] Deep Archive is online only, 2 to 4 friends, with a Host page and a Join page; solo play is The Descent (2026-12-25). A player who left can no longer win
 - [x] Front page opens first, the adventure loads behind it (2026-12-24): about 3 seconds on a slowed browser, was 15 to 18. src/core/stages.js; run tools/test_front.mjs after changing what the front page imports
-- [ ] Chapter 16 question ch16-ship-types has no Good Dig answer (tools/test_descent.mjs fails on it). Fix before opening chapter 16
+- [x] Chapter 16 question ch16-ship-types has no Good Dig answer (tools/test_descent.mjs fails on it). Fix before opening chapter 16
 - [x] ElevenMusic credit moved to the sound screen (2026-12-24)
 - [ ] When class starts in January: D says the first day, then raise CURRENT_CHAPTER to 16 a few days later
 - [ ] After a dive, link an answer to its chapter in the adventure (after D likes the page)
@@ -106,7 +106,7 @@ Branch in brackets. Tick only when fixed and seen in a picture.
 - [x] Hall sounds from ElevenMusic (assets/sfx/hall/, played by src/arena/hallsfx.js). D to listen
 - [x] Solo descent: make the visuals more detailed and better looking (D, 2026-12-24)
 - [x] Pass the Artifact (hot potato) removed: holding it until the last second was too strong (D, 2026-12-24)
-- [ ] Step 6 underground hall art and sound, step 7 Chromebooks and real server
+- [x] Step 6 underground hall art and sound, step 7 Chromebooks and real server
 
 ## From the chapter 16 playtest (2026-12-14)
 - [x] Test mode (temporary): TEST button on screen (local copy only). Gold outline on the right answer, any pick counts, SKIP on minigames, WIN in solo boss fights. Sailing (ch2) and the ch4 field battle have no skip. Remove before release (core/testmode.js)
