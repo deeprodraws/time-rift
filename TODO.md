@@ -48,7 +48,7 @@ Ranking of all 81 areas: `docs/early-worlds-ranking.md`. Pictures: `tools/shots/
 - [x] Every echo question remade from the textbook only, each with its page number (check: `python tools/check_echoes.py --book Textbook.pdf`)
 - [x] Chapter 3 quiz line corrected: Batu came back in the winter of 1240 (p. 93)
 - [x] Older quiz lines in chapters 1 to 30 checked against the textbook: terms, dates, match-ups, causes and the learning mini-games. Two did not match and are fixed: the chapter 3 line above and "Irrigation" in chapter 1 (p. 3, 16)
-- [x] Signs, speech and boss lines in chapters 1 to 30 checked against the textbook. Made-up details in chapters 1, 4, 5, 7, 8, 10, 14, 26, 28, 29 and 30 are out. The chapter 1 and 5 water puzzles still show canals: the book only says irrigation
+- [x] Signs, speech and boss lines in chapters 1 to 30 checked against the textbook. Made-up details in chapters 1, 4, 5, 7, 8, 10, 14, 26, 28, 29 and 30 are out. The chapter 1 and 5 water puzzles keep their canals (D decided)
 - When a chapter is repainted: run `node tools/shots/echoes.mjs CHAPTER off AREA` once, it fails if an echo can no longer be reached on foot. Move it with "at" in the json
 - When `echoes` meets `sfx`: both use E (echo and dash). The echo is built to take E first, so check that once after the merge
 
