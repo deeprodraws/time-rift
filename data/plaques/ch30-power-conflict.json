@@ -37,7 +37,7 @@
     {"at": [33, 23], "name": "The Bus North", "text": ["Peace and voting did not end poverty or violence. Many people from Central America left to look for a safer life."]}
   ],
   "newyork": [
-    {"at": [17, 7], "name": "Wall of Names", "text": ["On September 11, 2001, attackers flew hijacked planes into the World Trade Center. Both towers fell.", "Another plane hit the Pentagon near Washington. People left photos, flowers and notes for those they lost."]},
+    {"at": [17, 7], "name": "Wall of Names", "text": ["On September 11, 2001, attackers flew hijacked planes into the World Trade Center. Both towers fell.", "Another plane hit the Pentagon near Washington. The attacks brought the fear of terrorism home to Americans."]},
     {"at": [27, 5], "name": "The Empty Ground", "text": ["The group behind the attacks was Al Qaeda. It had been sheltered in Afghanistan.", "The United States went to war there with wide support from other nations."]},
     {"at": [13, 7], "name": "The Firehouse", "text": ["After the attacks, terrorism became the main concern of American foreign policy."]},
     {"at": [22, 21], "name": "The Square", "text": ["In February 2003, millions of people around the world marched against a war in Iraq.", "The invasion went ahead. The claims about dangerous weapons turned out to be mostly wrong."]},

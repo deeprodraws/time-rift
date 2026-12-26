@@ -391,7 +391,7 @@ AREAS = {
             '<': {'to': 'cave', 'at': '>', 'travel': 'Back through the blue crack, into the painted dark of Lascaux.'},
             '>': {'to': 'city', 'at': '<', 'if': ['raid_done'], 'rift': True,
                   'locked': 'The village needs your help before you go. Ask around.',
-                  'travel': 'The rift leaps forward again. Bronze tools, wheeled carts, canals of river water. Welcome to Mesopotamia, around 3500 BCE.'}
+                  'travel': 'The rift leaps forward again. Bronze tools, wheeled carts, irrigated fields. Welcome to Mesopotamia, around 3500 BCE.'}
         },
         'props': {
             'e': {'sprite': 'ch1_granary', 'solid': True, 'alt': {'if': ['granary_full'], 'sprite': 'ch1_granary_1'}}

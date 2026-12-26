@@ -698,7 +698,7 @@ export default {
     hat: under(sombrero(['#2c2230', '#4c3c54', '#6c5a7c'], '#c8262c')),
     item: lift(0, B => { B.L(LEATHER[1], [[74, 92], [86, 70], [80, 56], [88, 46]], 3); hand(B, 75, 86, ROSY); }),
     moods: {
-      "The Cerro, the silver mou": 'happy',
+      "This is the silver mountai": 'happy',
       "We need every pair of han": 'angry',
       "Good loads. Take them to ": 'happy',
       "5 loads, I said. The mine": 'angry',

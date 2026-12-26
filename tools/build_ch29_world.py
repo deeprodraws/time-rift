@@ -461,7 +461,7 @@ COMMUNE = dict([
         'Communist women worked as teachers, nurses, truck drivers, laborers and soldiers. The law made them equal, but most still carried a double burden at work and home.', 'seen_driver', 'c29_leap'),
       T(["The communes are meant to build tractors. This is the only one we have."])),
     P('boy', 'Sparrow Chaser', 'c29_sparrowboy',
-      S(["We banged pots for days so the sparrows could never land, all to save the grain.",
+      S(["We were told to wipe out the sparrows, because they eat the seeds.",
          "Now the sparrows are gone, and the insects eat everything instead."], ['c29_com_met', '!seen_boy'],
         'A campaign to wipe out sparrows backfired. With the birds gone, insect pests multiplied and did far worse damage to the crops.', 'seen_boy', 'c29_leap'),
       T(["Nobody thought about the bugs."])),

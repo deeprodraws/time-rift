@@ -375,7 +375,7 @@ def potosi():
 
 POTOSI_PEOPLE = {
     'overseer': NPC('Mine Overseer', 'c10_overseer', [
-        T(['The Cerro, the silver mountain of Potosi. Inside runs an enormous vein of ore.',
+        T(['This is the silver mountain of Potosi. Inside runs an enormous vein of ore.',
            'We need every pair of hands. Take a torch and bring me 5 loads of ore. Mind your light. Relight it at the wall torches.'],
           ['!mine_start'], True, {'set': ['mine_start'], 'note': 'In the mid-sixteenth century the Spanish found an enormous vein of silver ore at Potosi, in Bolivia. Native American miners worked inside the mountain by torchlight.'}),
         T(['5 loads, I said. The mine is up the path, into the mountain.'], ['mine_start', 'ore<5']),
@@ -608,7 +608,7 @@ AREAS = {
                   'travel': 'Down to the coast, and across the Pacific with the silver...\n\nThrough the Philippines to Macao, on the coast of China.'}},
         c10={}),
     'mine': area(mine(), MINE_PEOPLE,
-        name='Inside the Cerro', sub='Working by torchlight', clouds=False, tint=[0x100818, 0.1],
+        name='Inside the Silver Mountain', sub='Working by torchlight', clouds=False, tint=[0x100818, 0.1],
         scrolls=['An engraving from 1590 shows the Potosi mine as a cut-away mountain, with Native American miners working inside by torchlight.'],
         items={'+': ORE},
         exits={'x': {'to': 'potosi', 'at': 'e'}},

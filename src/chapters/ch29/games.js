@@ -284,7 +284,7 @@ const LEAP = [
 ];
 const MONTHS = [
   { name: 'Spring', note: 'The commune leader wants steel from the backyard furnaces this year.', yield: 3 },
-  { name: 'Early summer', note: 'Brigades are banging pots to drive the sparrows away.', yield: 3 },
+  { name: 'Early summer', note: 'The campaign to wipe out the sparrows is under way.', yield: 3 },
   { name: 'Summer', note: 'With the sparrows gone, insects are eating the rice.', yield: 2, pests: true },
   { name: 'Late summer', note: 'Drought. The paddies are drying out.', yield: 1, drought: true },
   { name: 'Autumn', note: 'Harvest time, if anyone is left in the fields to bring it in.', yield: 3 },

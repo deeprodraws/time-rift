@@ -18,7 +18,7 @@
     {"at": [5, 8], "name": "Big Families", "text": ["Farm families often had seven or eight children, who helped with the work.", "Up to half of them died before they grew up."]}
   ],
   "city": [
-    {"at": [7, 10], "name": "Irrigation Canals", "text": ["Canals carry water to the fields so farmers can grow more food.", "Running big irrigation systems was one reason early governments formed."]},
+    {"at": [7, 10], "name": "Irrigation", "text": ["Irrigation waters the fields, but the villages must work together to share it.", "Running big irrigation systems was one reason early governments formed."]},
     {"at": [14, 18], "name": "City Wall", "text": ["As farming produced surplus worth taking, people had to think about defense.", "Organizing defense against invaders was another job that early governments took on."]},
     {"at": [31, 11], "name": "The Age of Bronze", "text": ["Bronze is a mix of copper and tin.", "Around 4000 BCE, people began using it for tools and weapons."]},
     {"at": [22, 11], "name": "Cities Need Trade", "text": ["A city cannot grow all its own food, so it depends on trade.", "Writing helped merchants do business with people far away."]},

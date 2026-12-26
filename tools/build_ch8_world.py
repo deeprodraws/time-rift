@@ -707,7 +707,7 @@ ROAD_PEOPLE = {
         T(['This tambo also feeds the workers on the wall up the hill. They are taking their turn, their mita.']),
     ]),
     'runner3': NPC('Relay Runner', 'c8_runner', [
-        T(['The rope bridge sways, but it holds. They rebuild it every year, the old people say.']),
+        T(['The rope bridge sways, but it holds. Do not look down. The river is at the bottom of the gorge.']),
     ]),
     'keeper4': NPC('Tambo Keeper', 'c8_tambokeeper2', [
         T(['The last tambo on this stretch. The message reaches the Inca\'s officers from here.'], ['!relay_done']),

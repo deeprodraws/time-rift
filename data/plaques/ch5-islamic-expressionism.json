@@ -16,9 +16,9 @@
   {"at": [18, 26], "name": "What Happened Next", "text": ["In 945 the Buyids of Persia took Baghdad and ruled as sultans, a title that means victorious. The Seljuk Turks followed in 1055.", "In 1258 the Mongols under Hulegu destroyed the caliphate for good."]}
  ],
  "fields": [
-  {"at": [7, 6], "name": "Water Wheel", "text": ["This wheel lifts river water into canals. Irrigation had fed the Tigris and Euphrates valley for centuries.", "Late Abbasid disorder let many of these works fall apart."]},
+  {"at": [7, 6], "name": "Irrigation Works", "text": ["Great irrigation works had fed the Tigris and Euphrates valley for centuries.", "Late Abbasid disorder let many of these works fall apart."]},
   {"at": [34, 20], "name": "Abandoned Farmhouse", "text": ["Heavy taxes and looting by officials led to whole villages being wrecked or left empty.", "Many peasants fled."]},
-  {"at": [22, 14], "name": "Broken Canals", "text": ["This farmland lived on water led in from the Tigris and Euphrates. As the empire weakened, nobody kept the canals working."]},
+  {"at": [22, 14], "name": "Dry Fields", "text": ["This farmland lived on water led in from the Tigris and Euphrates. As the empire weakened, the great irrigation works broke down."]},
   {"at": [9, 16], "name": "Empty Villages", "text": ["Taxes kept rising while harvests fell. Many farmers ran away. Some became wanderers, and some became bandits."]}
  ],
  "scholars": [

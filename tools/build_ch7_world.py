@@ -319,7 +319,7 @@ VILLAGE_PEOPLE = {
         T(['Iron for hoes, iron for spears. A village needs both.'])
     ]),
     'hunter': NPC('Hunter', 'c7_hunter', [
-        T(['The hoe and the bow. Those are the symbols of us common people of the savanna.', 'The hoe feeds the village. The bow guards it.'])
+        T(['We villagers are people of the hoe. Plows are rare in this sandy soil.', 'The bow and quiver belong to the free clans. They carry them as a sign of their status.'])
     ]),
     'mother': NPC('Mother', 'c7_mother', [
         T(['A man with two wives and many sons can work more land. Many families here have more than one wife.', 'More hands, more millet. That is how people see it.'])

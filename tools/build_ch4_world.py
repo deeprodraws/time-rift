@@ -717,7 +717,7 @@ RIVER_PEOPLE = {
         T(['The peasants love the monks more than the officials. The court gives money to our monasteries too.', 'Confucius rules the palace. Buddha rules the village.']),
     ]),
     'hilltrader': NPC('Hill Trader', 'c4_hilltrader', [
-        T(['Lowlanders do not climb into the highlands. Malaria up there. They trade with us at the edge of the forest instead.', 'Feathers, wood, honey, all from the forest. Rice and salt from the river.']),
+        T(['Lowlanders do not climb into the highlands. Malaria up there. They trade with us at the edge of the forest instead.', 'I sell forest products. You will not find those down by the river.']),
     ]),
     'cham': NPC('Cham Envoy', 'c4_cham', [
         T(['I come from Champa, to the south. We are a Hindu-Buddhist people. We also drove off the Mongols!',
