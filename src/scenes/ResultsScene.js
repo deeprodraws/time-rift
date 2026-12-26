@@ -23,6 +23,7 @@ export default class ResultsScene extends Phaser.Scene {
     progressHook('fightEnd', this, { summary: s, cfg: this.cfg });
     music.play('story');   // the victory screen has music too
     const won = s.result === 'won';
+    if (!s.table || !won) sfx.play(won ? 'victory' : 'defeat');   // an arena win is still playing its own tune
     const secs = Math.round(s.durationMs / 1000);
     const time = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`;
 

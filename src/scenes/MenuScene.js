@@ -238,7 +238,7 @@ export default class MenuScene extends Phaser.Scene {
     this.skiff.setFlipX(i < from);
     this.sel = i;
     try { localStorage.setItem(LAST, this.chapters[i].meta.id); } catch (e) { /* no storage */ }
-    sfx.play('talk');
+    sfx.play('oar');
     const ms = 260 + Math.min(8, dist) * 70;
     this.tweens.add({ targets: this.world, x: -i * SP, duration: ms, ease: 'Cubic.easeOut' });
     this.tweens.add({ targets: this.skiff, x: W / 2 + i * SP, duration: ms, ease: 'Cubic.easeOut' });
@@ -248,7 +248,7 @@ export default class MenuScene extends Phaser.Scene {
   play() {
     if (this.mode !== 'chapters' || !this.world) return;
     const c = this.chapters[this.sel];
-    sfx.play('ok');
+    sfx.play('begin');
     const rgb = [c.color >> 16, (c.color >> 8) & 255, c.color & 255];
     this.cameras.main.flash(250, rgb[0], rgb[1], rgb[2]);
     this.showClasses(c.meta);
@@ -343,7 +343,7 @@ export default class MenuScene extends Phaser.Scene {
         const skill = txt(this, x + cw / 2, y + 75, c.skill, { ox: 0.5, oy: 0.5, color: '#ffffff' });
         const desc = txt(this, x + cw / 2, y + 84, c.desc, { ox: 0.5, wrap: cw - 10, align: 'center', color: '#9c96c8', spacing: -3 });
         card.setInteractive({ useHandCursor: true })
-          .on('pointerover', () => { card.setFillStyle(0x2a2356); sprite.y = y + 28; })
+          .on('pointerover', () => { sfx.playAt('hover', 1); card.setFillStyle(0x2a2356); sprite.y = y + 28; })
           .on('pointerout', () => { card.setFillStyle(0x14102a); sprite.y = y + 30; })
           .on('pointerdown', () => {
             if (meta) this.begin(meta, id);   // startChapter makes the sound

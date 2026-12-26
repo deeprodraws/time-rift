@@ -40,7 +40,7 @@ export function plaqueSprite(S, x, y, onRead) {
 
 export function readPlaque(S, p) {
   if (S.busy() || S.leaving) return;
-  sfx.play('talk');
+  sfx.play('sign');
   S.dialog.say(p.text.map(text => ({ name: p.name, text })));
 }
 

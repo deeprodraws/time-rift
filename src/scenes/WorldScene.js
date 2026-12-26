@@ -189,7 +189,7 @@ export default class WorldScene extends Phaser.Scene {
     if (act.note && !s.notes.includes(act.note)) s.notes.push(act.note);
     const won = act.shards ? this.countShards(act) : 0;
     if (won) {
-      sfx.play('pickup');
+      sfx.play(s.shards >= this.need && s.shards - won < this.need ? 'riftStirs' : 'shard');
       burst(this, this.sx(this.px), this.sy(this.py - 10), 0x7df0ff, 12, 30);
       floatText(this, this.sx(this.px), this.sy(this.py - 22), `Time shard +${won}`, '#7df0ff');
     }
@@ -640,6 +640,7 @@ export default class WorldScene extends Phaser.Scene {
   enterGate() {
     if (this.state.shards < this.need) {
       const left = this.need - this.state.shards;
+      sfx.play('locked');
       this.dialog.say([{ name: 'The rift', text: `It is sealed. Find ${left} more time shard${left === 1 ? '' : 's'}.` }]);
       return;
     }
@@ -689,6 +690,7 @@ export default class WorldScene extends Phaser.Scene {
   }
 
   ask(q, onDone) {
+    sfx.play('question');
     const root = this.add.container(0, 0).setDepth(200);
     const x = 56, y = 28, w = W - 112;
     root.add(this.add.rectangle(0, 0, W, H, 0x000000, 0.55).setOrigin(0));
@@ -730,9 +732,11 @@ export default class WorldScene extends Phaser.Scene {
   }
 
   meetWisp(w) {
+    sfx.play('wisp');
     this.ask(this.makeQuestion('mixed'), ok => {
       if (!ok) { this.invuln = 2500; return; }   // the wisp stays; walk away or try again
       this.wisps.splice(this.wisps.indexOf(w), 1);
+      sfx.play('wispGone');
       burst(this, this.sx(w.x), this.sy(w.y - 6), 0xb06bff, 12, 30);
       w.img.destroy(); w.sh.destroy();
       this.state.taken[w.eid] = 1;
@@ -748,6 +752,7 @@ export default class WorldScene extends Phaser.Scene {
     root.add(this.add.rectangle(0, 0, W, H, 0x000000, 0.6).setOrigin(0).setInteractive());
     drawBoard(this, root, 40, 24, W - 80, H - 48, title);
     root.add(txt(this, W / 2, 38, title, { title: true, size: 8, ox: 0.5, oy: 0.5, color: '#ffd75e' }));
+    root.isGame = true;   // a chapter's minigame, unless the journal or the welcome card says otherwise
     this.overlay = root;
     return root;
   }
@@ -759,9 +764,10 @@ export default class WorldScene extends Phaser.Scene {
   }
 
   toggleJournal() {
-    if (this.overlay) { if (this.overlay.isJournal) this.closeOverlay(); return; }
+    if (this.overlay) { if (this.overlay.isJournal) { sfx.play('bookClose'); this.closeOverlay(); } return; }
     if (this.busy()) return;
     this.journalPage = 0;
+    sfx.play('book');
     this.drawJournal();
   }
 
@@ -779,6 +785,7 @@ export default class WorldScene extends Phaser.Scene {
     const root = this.panel(page >= questPages ? `JOURNAL: SCROLLS ${page - questPages + 1}/${notePages}`
       : questPages > 1 ? `JOURNAL: QUESTS ${page + 1}/${questPages}` : 'JOURNAL: QUESTS');
     root.isJournal = true;
+    root.isGame = false;
     const add = o => { root.add(o); return o; };
     if (page < questPages) {
       if (!quests.length) add(txt(this, 56, 60, 'No quests yet. Talk to people!', { color: '#9c96c8' }));
@@ -810,6 +817,7 @@ export default class WorldScene extends Phaser.Scene {
 
   askContinue() {
     const root = this.panel('WELCOME BACK');
+    root.isGame = false;
     root.add(txt(this, W / 2, 84, `Your journey is saved at ${this.area.name}.`, { ox: 0.5, oy: 0.5, color: '#f3ecdc', wrap: W - 100, align: 'center' }));
     root.add(txt(this, W / 2, 102, `Time shards ${Math.min(this.state.shards, this.need)}/${this.need}`, { ox: 0.5, oy: 0.5, color: '#7df0ff' }));
     root.add(button(this, W / 2 - 90, 126, 180, 26, 'CONTINUE', () => this.closeOverlay(), { fill: 0x1f6b3a, hover: 0x2f8f52 }));

@@ -98,6 +98,7 @@ export default class ArenaScene extends Phaser.Scene {
     sfx.play('boom');
     this.cameras.main.flash(350, 255, 240, 200);
     this.cameras.main.shake(400, 0.008);
+    sfx.play('bossPhase');
     this.script.nextPhase(this);
     this.demo();
   }
@@ -192,7 +193,7 @@ export default class ArenaScene extends Phaser.Scene {
     if (this.frozen || this.safeFor > 0 || this.dashFor > 0 || this.over) return;
     this.safeFor = 1200;
     this.hearts--;
-    sfx.play('hit');
+    sfx.play('hurt');
     this.cameras.main.shake(180, 0.009);
     this.drawHearts();
     if (this.hearts <= 0) this.end(false);
@@ -213,7 +214,7 @@ export default class ArenaScene extends Phaser.Scene {
     if (this.frozen || this.over || this.dashCool > 0) return;
     this.dashFor = DASH_MS;
     this.dashCool = DASH_COOL;
-    sfx.play('whoosh');
+    sfx.play('zip');
   }
 
   shoot() {
@@ -226,7 +227,7 @@ export default class ArenaScene extends Phaser.Scene {
     const to = near ? near.t : { x: from.x + this.face.x * REACH * 0.7, y: from.y + this.face.y * REACH * 0.7 };
     const shot = this.add.rectangle(from.x, from.y, 7, 3, SHOT[this.cls]).setStrokeStyle(1, 0x2a1420).setDepth(410);
     shot.rotation = Math.atan2(to.y - from.y, to.x - from.x);
-    sfx.play('select');
+    sfx.play('shot');
     this.tweens.add({
       targets: shot, x: to.x, y: to.y, duration: 140,
       onComplete: () => { shot.destroy(); if (near && !this.over && !this.frozen) { this.hits++; this.script.hit(this, near.t); } }
@@ -281,7 +282,7 @@ export default class ArenaScene extends Phaser.Scene {
       if (s.left > 0) {
         s.left -= dt;
         s.g.setAlpha(Math.floor(s.left / 90) % 2 ? 0.55 : 1);
-        if (s.left <= 0) { s.ball.setVisible(true); sfx.play('crack'); }
+        if (s.left <= 0) { s.ball.setVisible(true); sfx.play('cannon'); }
         return true;
       }
       s.fly -= dt;
@@ -289,6 +290,7 @@ export default class ArenaScene extends Phaser.Scene {
       s.ball.setPosition(s.fx + (s.x - s.fx) * k, s.fy + (s.y - s.fy) * k - Math.sin(k * Math.PI) * 26);
       if (s.fly > 0) return true;
       burst(this, s.x, s.y, 0xd8fbf4, 14, 24);
+      sfx.play('splash');
       s.ball.destroy(); s.g.destroy();
       if (Math.hypot(this.hero.x - s.x, (this.hero.y - s.y) * 1.7) < 17) this.hurt();
       return false;

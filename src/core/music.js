@@ -303,7 +303,7 @@ const ADVENTURE = 'assets/music/sands-of-home.mp3', BOSS = 'assets/music/boss-bl
 // written for the chapter's region; the fight has its own.
 const FILES = { story: ADVENTURE, caravan: ADVENTURE, world: ADVENTURE, bazaar: 'assets/music/bazaar-stroll.mp3', battle: BOSS };
 const FILE_VOLUME = 0.13;
-let tape = null, tapeName = null;
+let tape = null, tapeName = null, ducked = 1;
 
 function fade(a, to, ms, then) {
   const from = a.volume, t0 = performance.now();
@@ -333,7 +333,7 @@ function playTape(name) {
     });
     tape = a; tapeName = file;
     a.play().catch(() => {});      // before the first click this is refused; unlock() tries again
-    if (!muted) fade(a, FILE_VOLUME, 700);
+    if (!muted) fade(a, FILE_VOLUME * ducked, 700);
     return true;
   } catch (e) { return false; }
 }
@@ -373,10 +373,18 @@ export const music = {
   // For tests: what is playing right now.
   state() { return { wanted, file: tapeName, playing: !!tape && !tape.paused, seconds: tape ? tape.currentTime : 0, chiptune: !!cur }; },
   setRate(r) { rate = r; if (tape) tape.playbackRate = Math.min(1.25, r); },
+  // Quieter for a while, under a sound that would clash with it. 1 is back to normal.
+  duck(k) {
+    if (k === ducked) return;
+    ducked = k;
+    if (muted) return;
+    if (tape) fade(tape, FILE_VOLUME * k, 500);
+    if (master) master.gain.value = VOLUME * k;
+  },
   setMuted(m) {
     muted = m;
-    if (tape) { clearInterval(tape._fade); tape.volume = m ? 0 : FILE_VOLUME; }
-    if (master) master.gain.value = m ? 0 : VOLUME;
+    if (tape) { clearInterval(tape._fade); tape.volume = m ? 0 : FILE_VOLUME * ducked; }
+    if (master) master.gain.value = m ? 0 : VOLUME * ducked;
   },
   // Browsers only allow sound after a user gesture; main.js calls this on the first one.
   unlock() {
@@ -384,7 +392,7 @@ export const music = {
       if (!ctx) {
         ctx = new (window.AudioContext || window.webkitAudioContext)();
         master = ctx.createGain();
-        master.gain.value = muted ? 0 : VOLUME;
+        master.gain.value = muted ? 0 : VOLUME * ducked;
         master.connect(ctx.destination);
         noise = ctx.createBuffer(1, ctx.sampleRate * 0.2, ctx.sampleRate);
         const d = noise.getChannelData(0);

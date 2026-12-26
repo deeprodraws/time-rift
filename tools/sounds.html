@@ -1,0 +1,113 @@
+<!doctype html>
+<!-- The sound board: every sound effect and every place in the game, with a button each.
+     Serve the project folder and open /tools/sounds.html. checkSounds() measures them all. -->
+<meta charset="utf-8">
+<title>Time Rift sound board</title>
+<style>
+  body { background: #120e1c; color: #f3ecdc; font: 16px/1.5 Georgia, serif; margin: 0 auto; max-width: 1000px; padding: 16px 20px 90px; }
+  h1 { color: #ffd75e; margin: 0 0 4px; font-size: 26px; } h2 { color: #7df0ff; font-size: 18px; margin: 26px 0 8px; }
+  p { margin: 4px 0; } .row { display: flex; flex-wrap: wrap; gap: 6px; }
+  button { background: #2a2038; color: #f3ecdc; border: 1px solid #6d6796; border-radius: 5px; padding: 8px 11px; font: inherit; font-size: 15px; cursor: pointer; }
+  button:hover, button:focus-visible { border-color: #ffd75e; } button.on { background: #1f6b3a; border-color: #7ad65a; }
+  #bar { position: fixed; bottom: 0; left: 0; right: 0; background: #1b1430; border-top: 1px solid #6d6796; padding: 10px 20px; display: flex; gap: 14px; align-items: center; }
+</style>
+<h1>Time Rift sound board</h1>
+<p>Click a sound to hear it. Click a place to stand in it, and click it again to leave.</p>
+<div id="out"></div>
+<div id="bar"><button id="stop">Stop the place</button><span id="now">Nothing playing</span></div>
+<script type="module">
+import { sfx, schedule } from '../src/core/sfx.js';
+import { FOLEY, REMAKES } from '../src/core/foley.js';
+import { TRANSITIONS } from '../src/core/transitions.js';
+import { ambience, parse, BEDS } from '../src/core/ambience.js';
+import { PLACES } from '../src/core/soundscape.js';
+
+sfx.inGame = () => false;
+const out = document.getElementById('out'), nowEl = document.getElementById('now');
+const saved = localStorage.getItem('timeRiftSound');
+sfx.setMuted(false);
+if (saved === null) localStorage.removeItem('timeRiftSound'); else localStorage.setItem('timeRiftSound', saved);   // leave the game's own choice alone
+let on = null;
+const leave = () => { if (on) on.classList.remove('on'); on = null; ambience.stop(); nowEl.textContent = 'Nothing playing'; };
+document.getElementById('stop').onclick = leave;
+setInterval(() => ambience.tick((n, v) => sfx.playAt(n, v * 0.6)), 200);
+
+function group(title, items, make) {
+  const h = document.createElement('h2'), row = document.createElement('div');
+  h.textContent = title; row.className = 'row';
+  items.forEach(i => { const b = document.createElement('button'); make(b, i); row.append(b); });
+  out.append(h, row);
+}
+const one = (b, n) => { b.textContent = n; b.onclick = () => sfx.play(n); };
+const place = (b, [name, line]) => {
+  const recipe = (Array.isArray(line) ? line[0] : line).split('|')[0].trim();
+  b.textContent = name; b.title = recipe;
+  b.onclick = () => { const again = on === b; leave(); if (again) return; on = b; b.classList.add('on'); nowEl.textContent = name + ': ' + recipe; ambience.play(sfx.audio(), recipe); };
+};
+const F = Object.keys(FOLEY), cut = (a, b) => F.slice(F.indexOf(a), b ? F.indexOf(b) : undefined);
+group('Everyday sounds', Object.keys(REMAKES), one);
+group('Menus and books', cut('hover', 'question'), one);
+group('Finding things', cut('question', 'horse'), one);
+group('Rides and footsteps', cut('horse', 'sword'), one);
+group('Fights', cut('sword', 'chirp'), one);
+group('Portals and doors', Object.keys(TRANSITIONS), one);
+group('Heard in places', cut('chirp'), one);
+group('Chapter places', Object.entries(PLACES.AREAS), place);
+group('Islands and rooms', [...Object.entries(PLACES.ISLANDS), ...Object.entries(PLACES.ROOMS)], place);
+group('Cutscenes', Object.entries(PLACES.SHOTS), place);
+
+// Plays everything offline and measures it. Also looks for words that mean nothing and places without a sound.
+window.checkSounds = async () => {
+  const bad = [], loud = {};
+  const words = l => parse(l.split('|')[0]).map(w => w.name);
+  const has = n => FOLEY[n] || REMAKES[n] || TRANSITIONS[n];
+  for (const [set, lines] of Object.entries(PLACES)) for (const [k, v] of Object.entries(lines)) {
+    const [l, cues] = Array.isArray(v) ? v : [v];
+    words(l).forEach(w => { if (!BEDS[w] && !has(w)) bad.push(`${set} ${k}: unknown word ${w}`); });
+    (cues || []).forEach(([, n], i) => { if (!has(n)) bad.push(`${k}: unknown cue ${n}`); if (i && cues[i][0] < cues[i - 1][0]) bad.push(`${k}: cues out of order`); });
+  }
+  const index = await (await fetch('../data/chapters/index.json')).json();
+  await Promise.all(index.chapters.map(async m => {
+    const r = await fetch('../data/chapters/' + (m.file || m.id + '.json'));
+    if (!r.ok) { bad.push('no file for ' + m.id); return; }
+    const d = await r.json(), n = /^ch(\d+)/.exec(d.id || m.id)[1];
+    for (const [k, a] of Object.entries((d.world && d.world.areas) || {})) if (!PLACES.AREAS[n + ':' + k] && !a.indoor) bad.push(`no sound for ${n}:${k}`);
+    for (const s of Object.values(d.cutscenes || {}).flat()) if (s.anim ? !PLACES.SHOTS[s.anim] : !PLACES.BACKDROPS[s.bg]) bad.push(`no sound for shot ${s.anim || s.bg}`);
+  }));
+  const measure = async (secs, make) => {
+    const ac = new OfflineAudioContext(2, 22050 * secs, 22050);
+    make(ac);
+    const buf = await ac.startRendering();
+    let peak = 0, best = 0;
+    const d = buf.getChannelData(0), win = 2205;
+    for (let i = 0; i < d.length; i += win) { let e = 0; for (let j = i; j < Math.min(i + win, d.length); j++) { const v = Math.abs(d[j]); if (!(v <= 9)) return { peak: NaN, rms: NaN }; if (v > peak) peak = v; e += v * v; } best = Math.max(best, Math.sqrt(e / win)); }
+    return { peak: +peak.toFixed(3), rms: +best.toFixed(3) };
+  };
+  const names = [...Object.keys(REMAKES), ...F, ...Object.keys(TRANSITIONS)];
+  for (let i = 0; i < names.length; i += 8) await Promise.all(names.slice(i, i + 8).map(async n => {
+    try { loud[n] = await measure(2, ac => schedule(ac, n)); } catch (e) { bad.push(`${n}: ${e.message}`); return; }
+    const m = loud[n];
+    if (!(m.peak > 0.004)) bad.push(`${n} is silent`);
+    if (m.peak > 0.95) bad.push(`${n} is too loud: ${m.peak}`);
+  }));
+  for (const n of Object.keys(BEDS)) {
+    loud['bed ' + n] = await measure(4, ac => { BEDS[n]({ ac, out: ac.destination, nodes: [] }); });
+  }
+  return { bad, loud };
+};
+
+// How loud each recording must play to match its code version. Paste into tools/sfx_levels.json.
+window.matchClips = async () => {
+  const { CLIPS } = await import('../src/core/cliplist.js');
+  const { loud } = await checkSounds(), ac = new OfflineAudioContext(1, 1, 44100), res = {};
+  for (const n of Object.keys(CLIPS)) {
+    const b = await ac.decodeAudioData(await (await fetch(`../assets/sfx/game/${n}.mp3`)).arrayBuffer()), d = b.getChannelData(0);
+    let best = 0, sum = 0; const win = 4410;
+    for (let i = 0; i < d.length; i += win) { let e = 0; for (let j = i; j < Math.min(i + win, d.length); j++) e += d[j] * d[j]; best = Math.max(best, Math.sqrt(e / win)); sum += e; }
+    const bed = loud['bed ' + (n === 'riftBed' ? 'rift' : n)];
+    const want = n === 'blip' ? 0.03 : (BEDS[n] || n === 'riftBed') ? bed.rms : loud[n].rms;
+    res[n] = +Math.min(1, want / best).toFixed(3);
+  }
+  return res;
+};
+</script>

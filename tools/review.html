@@ -1,0 +1,188 @@
+<!doctype html>
+<!-- Sound review: every sound with the real game moment it belongs to, and a place to type notes.
+     Run tools/review_server.py so the notes are saved to tools/sfx_notes.json. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time Rift sound review</title>
+<style>
+  * { box-sizing: border-box; }
+  body { background: #120e1c; color: #f3ecdc; font: 16px/1.45 Georgia, serif; margin: 0; height: 100vh; display: grid; grid-template-columns: 290px minmax(0, 1fr); }
+  button, textarea, input, select { font: inherit; color: inherit; background: #2a2038; border: 1px solid #6d6796; border-radius: 6px; }
+  button { padding: 8px 13px; cursor: pointer; } button:hover { border-color: #ffd75e; }
+  :focus-visible { outline: 2px solid #ffd75e; outline-offset: 1px; }
+  #side { border-right: 1px solid #3a3352; display: flex; flex-direction: column; min-height: 0; }
+  #find { padding: 12px; display: grid; gap: 8px; border-bottom: 1px solid #3a3352; }
+  #find input, #find select { padding: 7px 9px; width: 100%; } #count { color: #b9b0d8; font-size: 14px; }
+  #list { overflow-y: auto; flex: 1; padding: 0 8px 20px; }
+  #list h2 { font-size: 14px; color: #7df0ff; margin: 16px 6px 4px; }
+  #list button { display: flex; gap: 8px; width: 100%; text-align: left; background: none; border-color: transparent; padding: 5px 7px; font-size: 15px; }
+  #list button:hover { background: #211a31; } #list button.on { background: #35294d; border-color: #ffd75e; }
+  #list i { font-style: normal; width: 14px; flex: none; text-align: center; } .good { color: #8ee07a; } .change { color: #ff9b8a; } .noted { color: #ffd75e; }
+  main { overflow-y: auto; padding: 14px 20px 24px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  #stage { position: relative; width: min(100%, calc((100vh - 330px) * 16 / 9)); min-width: min(100%, 420px); aspect-ratio: 16 / 9; margin: 0 auto; background: #000; border-radius: 8px; overflow: hidden; border: 3px solid #3a3352; }
+  #stage.heard { border-color: #ffd75e; }
+  iframe { width: 960px; height: 540px; border: 0; display: block; transform-origin: 0 0; }   /* the game at double size, scaled to fit */
+  #cover { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: #120e1ce6; } #cover[hidden] { display: none; }
+  #cover button { font-size: 20px; padding: 14px 24px; background: #1f6b3a; border-color: #7ad65a; }
+  #say { position: absolute; left: 10px; bottom: 10px; background: #120e1cdd; padding: 3px 10px; border-radius: 5px; font-size: 14px; pointer-events: none; } #say:empty { display: none; }
+  h1 { margin: 0; font-size: 23px; color: #ffd75e; } p { margin: 2px 0 0; } .dim { color: #b9b0d8; font-size: 14px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .push { margin-left: auto; }
+  .main { background: #1f6b3a; border-color: #7ad65a; } [aria-pressed=true].g { background: #1f6b3a; border-color: #8ee07a; } [aria-pressed=true].c { background: #7a2f28; border-color: #ff9b8a; }
+  label.tick { display: flex; gap: 7px; align-items: center; cursor: pointer; } label.tick input { width: 17px; height: 17px; accent-color: #ffd75e; }
+  textarea { width: 100%; min-height: 74px; padding: 9px 11px; resize: vertical; background: #1b1430; } textarea::placeholder { color: #a79dc9; }
+  @media (max-width: 760px) { body { grid-template-columns: 1fr; height: auto; } #side { height: 240px; border-right: 0; border-bottom: 1px solid #3a3352; } }
+</style>
+<div id="side">
+  <div id="find">
+    <input id="q" type="search" placeholder="Find a sound" aria-label="Find a sound">
+    <select id="show" aria-label="Which sounds to list"><option value="">All sounds</option><option value="fixed">Changed, listen again</option><option value="new">Not reviewed yet</option><option value="change">Marked to change</option><option value="noted">With a note</option><option value="code">Not from ElevenMusic yet</option></select>
+    <span id="count"></span>
+  </div>
+  <div id="list"></div>
+</div>
+<main>
+  <div id="stage"><iframe id="game" title="The game" allow="autoplay"></iframe><div id="say" role="status"></div><div id="cover"><button id="start" disabled>Loading the game...</button></div></div>
+  <div><h1 id="title">Sound review</h1><p id="see">Pick a sound on the left. The game shows the moment it belongs to, with the sound playing.</p><p class="dim" id="from"></p></div>
+  <div class="row"><button id="again" class="main">Play the moment</button><button id="alone">Just the sound</button>
+    <label class="tick"><input type="checkbox" id="only"> Hear only this sound</label>
+    <span class="push row"><button id="prev">Previous</button><button id="next">Next</button></span></div>
+  <div class="row"><button id="good" class="g" aria-pressed="false">Sounds good</button><button id="change" class="c" aria-pressed="false">Change it</button><span class="dim" id="saved" role="status"></span></div>
+  <textarea id="note" aria-label="Your note about this sound" placeholder="Your note about this sound, like: too long, too loud, sounds like a duck"></textarea>
+  <details><summary>Notes about the sounds in general</summary><textarea id="general" aria-label="General notes" placeholder="Anything that is not about one sound"></textarea></details>
+</main>
+<script type="module">
+const $ = id => document.getElementById(id), frame = $('game');
+const BACKUP = 'timeRiftSoundReview';
+let items = [], notes = {}, cur = null, mom = null, clips = {}, ready = false; let fixed = {};
+
+// ---------- the game ----------
+
+frame.src = '/index.html';
+frame.onload = async () => {
+  const w = frame.contentWindow, d = frame.contentDocument;
+  for (let i = 0; i < 400 && !(w.timeRift && w.timeRift.scene.isActive('Menu')); i++) await new Promise(r => setTimeout(r, 50));
+  const css = d.createElement('style');
+  css.textContent = 'body > button:not(#sound-btn), body > div[style*="top:132px"] { display: none !important; }';   // the test buttons
+  d.head.append(css);
+  const load = p => w.eval(`import('${p}')`);
+  const [m, foley, trans, amb, list] = await Promise.all(['/tools/moments.js', '/src/core/foley.js', '/src/core/transitions.js', '/src/core/ambience.js', '/src/core/cliplist.js'].map(load));
+  mom = m; clips = list.CLIPS;
+  const names = [...new Set([...Object.keys(foley.REMAKES), ...Object.keys(foley.FOLEY), ...Object.keys(trans.TRANSITIONS), ...Object.keys(amb.BEDS).filter(n => n !== 'rift'), 'riftBed', 'blip', 'gulp', 'anchorland', 'echoNear', 'echoSpeak', 'echoRemember', 'echoFade', 'echoKind'])].filter(n => !['page', 'hall', 'talk', 'jazz', 'typewriter'].includes(n));   // those are gone from the game
+  fixed = await (await fetch('/tools/sfx_fixed.json')).json();
+  items = mom.list(names);
+  const order = ['Menus and talking', 'Exploring', 'Portals and doors', 'Rides and footsteps', 'Fights', 'Cutscenes', 'Background, now and then', 'Background, always on', 'Not used yet'];
+  items.sort((a, b) => order.indexOf(a.group) - order.indexOf(b.group));
+  draw();
+  $('start').disabled = false; $('start').textContent = 'Start';
+  window.review = { items, mom, pick };   // for the checks
+};
+$('start').onclick = () => {
+  if (!ready) { frame.contentDocument.getElementById('sound-on').click(); ready = true; }
+  $('cover').hidden = true;
+  mom.setOnly($('only').checked);
+  pick(cur || items.find(i => i.name === location.hash.slice(1)) || items.find(i => !notes[i.name]) || items[0]);
+};
+
+new ResizeObserver(() => { frame.style.transform = `scale(${$('stage').clientWidth / 960})`; }).observe($('stage'));
+
+let glow = 0;
+function lit() {
+  $('stage').classList.add('heard'); $('say').textContent = 'Playing now';
+  clearTimeout(glow); glow = setTimeout(() => { $('stage').classList.remove('heard'); $('say').textContent = ''; }, 900);
+}
+async function play() {
+  if (!ready || !cur) return;
+  if (!cur.go) { $('say').textContent = 'No moment to show'; mom.solo(cur.name); return; }
+  const it = cur;
+  $('say').textContent = 'Getting there...';
+  try {
+    const heard = await mom.show(it, lit);
+    if (it === cur && heard === 0) setTimeout(() => { if (it === cur && !mom.heardCount()) $('say').textContent = ''; }, 4000);
+  } catch (e) { if (it === cur) $('say').textContent = 'Could not show this one: ' + e.message; console.error(it.name, e); }
+}
+
+// ---------- the list ----------
+
+const mark = n => { const x = notes[n]; return !x ? ['', ''] : x.verdict === 'good' ? ['good', '\u2713'] : x.verdict === 'change' ? ['change', '\u2717'] : ['noted', '\u270e']; };
+const visible = () => {
+  const q = $('q').value.trim().toLowerCase(), f = $('show').value;
+  return items.filter(i => (!q || (i.title + ' ' + i.name + ' ' + i.see).toLowerCase().includes(q)) &&
+    (!f || (f === 'fixed' ? i.name in fixed && !(notes[i.name] || {}).verdict : f === 'new' ? !(notes[i.name] || {}).verdict : f === 'change' ? (notes[i.name] || {}).verdict === 'change' : f === 'noted' ? ((notes[i.name] || {}).note || '').trim() : !(i.name in clips))));
+};
+function draw() {
+  const box = $('list'), at = box.scrollTop; box.textContent = '';
+  let group = '';
+  const l = visible();
+  for (const i of l) {
+    if (i.group !== group) { group = i.group; const h = document.createElement('h2'); h.textContent = group; box.append(h); }
+    const b = document.createElement('button'), m = document.createElement('i'), t = document.createElement('span'), [c, s] = mark(i.name);
+    m.className = c; m.textContent = s; t.textContent = i.title; b.append(m, t); b.dataset.name = i.name;
+    if (i === cur) { b.classList.add('on'); b.setAttribute('aria-current', 'true'); }
+    b.onclick = () => pick(i); box.append(b);
+  }
+  if (!l.length) { const p = document.createElement('p'); p.className = 'dim'; p.style.padding = '12px 6px'; p.textContent = 'No sounds match.'; box.append(p); }
+  box.scrollTop = at;
+  $('count').textContent = `${items.filter(i => (notes[i.name] || {}).verdict).length} of ${items.length} reviewed`;
+}
+function pick(i) {
+  flush();
+  cur = i; history.replaceState(null, '', '#' + i.name);
+  $('title').textContent = i.title; $('see').textContent = i.see + (fixed[i.name] ? ' CHANGED: ' + fixed[i.name].fix + (fixed[i.name].said ? ' You said: "' + fixed[i.name].said + '"' : '') : '');
+  $('from').textContent = (i.name in clips ? 'ElevenMusic recording' : ['gulp', 'anchorland'].includes(i.name) ? 'Still an old beep' : 'Still made by code, not ElevenMusic') + ' (' + i.name + ')';
+  $('again').disabled = !i.go;
+  fill(); draw();
+  const b = $('list').querySelector('.on'); if (b) b.scrollIntoView({ block: 'nearest' });
+  if (!ready) return;
+  play();
+}
+const step = d => { const l = visible(); if (!l.length) return; const k = l.indexOf(cur); pick(l[k < 0 ? 0 : (k + d + l.length) % l.length]); };
+
+// ---------- notes ----------
+
+function fill() {
+  const n = (cur && notes[cur.name]) || {};
+  $('note').value = n.note || '';
+  for (const v of ['good', 'change']) $(v).setAttribute('aria-pressed', n.verdict === v);
+}
+async function save(name) {
+  const n = notes[name] || { verdict: '', note: '' };
+  if (!n.verdict && !(n.note || '').trim()) delete notes[name];
+  n.unsaved = true; keep();
+  $('saved').textContent = 'Saving...';
+  try {
+    const r = await fetch('/save-note', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, verdict: n.verdict, note: n.note }), keepalive: true });
+    if (!r.ok) throw new Error(r.status);
+    delete n.unsaved; keep(); $('saved').textContent = 'Saved';
+  } catch (e) { $('saved').textContent = 'Not saved to the project. Kept in this browser for now.'; }
+}
+const keep = () => localStorage.setItem(BACKUP, JSON.stringify(notes));
+let timer = 0, waiting = null;
+const flush = () => { if (waiting) { clearTimeout(timer); const n = waiting; waiting = null; save(n); } };
+function typed(name, text) {
+  if (waiting && waiting !== name) flush();
+  notes[name] = { verdict: '', ...notes[name], note: text }; keep();
+  $('saved').textContent = ''; waiting = name; clearTimeout(timer); timer = setTimeout(() => { flush(); draw(); }, 500);
+}
+$('note').oninput = () => { if (cur) typed(cur.name, $('note').value); };
+$('general').oninput = () => typed('_general', $('general').value);
+for (const v of ['good', 'change']) $(v).onclick = () => {
+  if (!cur) return;
+  const n = notes[cur.name] = { note: '', ...notes[cur.name] };
+  n.verdict = n.verdict === v ? '' : v;
+  clearTimeout(timer); waiting = null; save(cur.name); fill(); draw();
+  if (n.verdict === 'change') $('note').focus();
+};
+addEventListener('pagehide', flush);
+
+$('again').onclick = play; $('alone').onclick = () => { if (ready && cur) { mom.solo(cur.name); lit(); } };
+$('only').onchange = () => { if (mom) mom.setOnly($('only').checked); };
+$('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
+$('q').oninput = $('show').onchange = draw;
+
+const kept = JSON.parse(localStorage.getItem(BACKUP) || '{}');
+try { const r = await fetch('/tools/sfx_notes.json'); if (r.ok) notes = await r.json(); } catch (e) { notes = {}; }
+for (const [n, v] of Object.entries(kept)) if (v.unsaved) { notes[n] = v; save(n); }   // typed while the server was off
+$('general').value = (notes._general || {}).note || '';
+if (items.length) draw();
+</script>

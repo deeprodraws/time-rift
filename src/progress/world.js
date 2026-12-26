@@ -254,7 +254,7 @@ class WorldProgress {
       if (meOn !== 1) return;
       E.findSecret(s.id, S);
       E.fire('duo', S);
-      sfx.play('phase');
+      sfx.play('secret');
       S.cameras.main.flash(260, 120, 240, 255);
       pair.forEach(o => burst(S, S.sx(o.x), S.sy(o.y - 8), 0x7df0ff, 14, 30));
       S.dialog.say([{ name: s.name, text: s.text }]);
@@ -279,7 +279,7 @@ class WorldProgress {
     } else if (it.kind === 'artifact') {
       this.items.splice(this.items.indexOf(it), 1);
       it.img.destroy(); it.sh.destroy();
-      sfx.play('pickup');
+      sfx.play('secret');
       burst(S, S.sx(it.x), S.sy(it.y - 6), 0xc98aff, 10, 24);
       E.findSecret(s.id, S);
       S.dialog.say([{ name: s.name, text: s.text }]);

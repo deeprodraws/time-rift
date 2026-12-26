@@ -112,7 +112,7 @@ export class Travel {
     if (r.sh) { r.sh.destroy(); r.sh = null; }
     this.riding = true;
     turnRide(r, this.dir.x || 1, 0);      // side on, its best look, until you move
-    if (!quiet) sfx.play('ok');
+    if (!quiet) sfx.play(kind);   // foley.js has a sound for each ride
     if (!this.found(kind)) {
       this.learn(kind);
       const info = RIDE_INFO[kind];
@@ -128,6 +128,7 @@ export class Travel {
     this.riding = false;
     sit(S.player, false); S.player.zy = undefined;
     if (S.through) sit(S.through, false);
+    sfx.play('getOff');
     S.playerSh.setScale(1);
     S.player.setPosition(S.snap(S.px), S.snap(S.py));
     this.park(S.px, S.py - 1);
@@ -148,7 +149,7 @@ export class Travel {
     }
     this.dashLeft = DASH_MS; this.wait = DASH_WAIT; this.ghostAt = 0;
     S.state.told = { ...S.state.told, dash: 1 };
-    sfx.play('whoosh');
+    sfx.play('zip');
   }
 
   onRoad() {

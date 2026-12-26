@@ -61,6 +61,14 @@ D reads this list on a live page (`C:\Users\mikic\TimeRiftTodo\Open to-do list.c
   - Details: branch `courtroom`, dev page `tools/court`. Not browser-tested.
 
 ## Still to build
+- [ ] Listen again to the changed sounds
+  - Open the review page and pick "Changed, listen again". Details: `tools/review.html`.
+- [ ] Make the remaining sound effects on ElevenMusic, about 25 a day
+  - Details: names, lengths and prompts in `tools/sfx_next.json`.
+- [ ] Add the chapter 17 echo sounds to the game
+  - Details: made already (echoNear, echoSpeak, echoRemember, echoFade, echoKind). Wire them into `src/core/echoes.js` and `answer()` in `WorldScene.js` once `echoes` is merged. Both use E, so check that too.
+- [ ] Sounds for the minigames and the Knowledge Arena
+- [ ] Hear multiplayer join and leave, the Codex, and getting on and off rides in the running game
 - [ ] Make the whole game run faster on Chromebooks
   - Measure every chapter, minigame, boss and cutscene, then fix the slowest first. Nothing should look different.
   - Already sped up: the cart race and the era jump. The mill town stutters are being fixed now.

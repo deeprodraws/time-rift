@@ -1,0 +1,650 @@
+{
+ "sea": [
+  "loop",
+  "Gentle ocean waves washing on a beach. Steady natural background ambience, realistic field recording, no music, no instruments, no melody"
+ ],
+ "page": [
+  0.5,
+  "One paper page turning in an old book. Single close dry sound effect, realistic, no music"
+ ],
+ "select": [
+  0.5,
+  "Short clean game sound effect, warm and gentle, no music: a tiny soft wooden click for choosing a menu item"
+ ],
+ "ok": [
+  1.0,
+  "Short clean game sound effect, warm and gentle, no music: two warm rising bell notes for a right answer"
+ ],
+ "bad": [
+  1.0,
+  "Short clean game sound effect, warm and gentle, no music: two soft low falling notes with a muffled bump for a wrong answer"
+ ],
+ "hit": [
+  0.5,
+  "A solid punch landing on a padded body. Single close dry sound effect, realistic, no music"
+ ],
+ "heal": [
+  1.0,
+  "Short clean game sound effect, warm and gentle, no music: a soft magical healing shimmer"
+ ],
+ "pulse": [
+  0.5,
+  "Short clean game sound effect, warm and gentle, no music: a low magical energy pulse"
+ ],
+ "phase": [
+  1.5,
+  "Short clean game sound effect, warm and gentle, no music: a deep dark magical power shift"
+ ],
+ "super": [
+  2.0,
+  "Short clean game sound effect, warm and gentle, no music: a big bright magical power charging up and bursting"
+ ],
+ "pickup": [
+  0.5,
+  "Short clean game sound effect, warm and gentle, no music: a small bright pluck for picking up an item"
+ ],
+ "talk": [
+  0.5,
+  "Short clean game sound effect, warm and gentle, no music: a short friendly wooden pop when a conversation opens"
+ ],
+ "boom": [
+  1.5,
+  "A deep heavy explosion boom. Single close dry sound effect, realistic, no music"
+ ],
+ "crack": [
+  1,
+  "One very loud rifle gunshot outdoors, explosive bang then a short echo rolling away. Not a drum, not footsteps. Realistic close recording, one single sound, no music, no other sounds."
+ ],
+ "rumble": [
+  2.0,
+  "A deep earthquake rumble. Single close dry sound effect, realistic, no music"
+ ],
+ "drum": [
+  1.0,
+  "One hit on a big deep taiko drum. Single close dry sound effect, realistic, no music"
+ ],
+ "whoosh": [
+  0.5,
+  "A quick soft whoosh of air. Single close dry sound effect, realistic, no music"
+ ],
+ "alert": [
+  0.5,
+  "Short clean game sound effect, warm and gentle, no music: two quick bright alert notes"
+ ],
+ "find": [
+  1.0,
+  "Short clean game sound effect, warm and gentle, no music: four quick rising bell notes for finding something"
+ ],
+ "tick": [
+  1,
+  "An old clock ticking slowly, four ticks. Realistic close recording, one single sound, no music, no other sounds."
+ ],
+ "hover": [
+  0.5,
+  "Short clean game sound effect, warm and gentle, no music: an extremely tiny soft tick for moving over a button"
+ ],
+ "back": [
+  0.5,
+  "Short clean game sound effect, warm and gentle, no music: a soft low wooden click for going back in a menu"
+ ],
+ "book": [
+  1.0,
+  "A heavy old book opening with a couple of pages turning. Single close dry sound effect, realistic, no music"
+ ],
+ "bookClose": [
+  0.5,
+  "A heavy old book shutting with a soft thud. Single close dry sound effect, realistic, no music"
+ ],
+ "type": [
+  0.5,
+  "One key press on an old typewriter. Single close dry sound effect, realistic, no music"
+ ],
+ "erase": [
+  0.5,
+  "A quick rub of an eraser on paper. Single close dry sound effect, realistic, no music"
+ ],
+ "click": [
+  0.5,
+  "A small mechanical switch click. Single close dry sound effect, realistic, no music"
+ ],
+ "oar": [
+  1,
+  "One gentle wooden oar stroke through calm water, soft and quiet. Realistic close recording, one single sound, no music, no other sounds."
+ ],
+ "begin": [
+  2.0,
+  "Short clean game sound effect, warm and gentle, no music: a warm magical opening shimmer when an adventure begins"
+ ],
+ "joined": [
+  0.5,
+  "Short clean game sound effect, warm and gentle, no music: two rising soft notes when a friend joins"
+ ],
+ "left": [
+  0.5,
+  "Short clean game sound effect, warm and gentle, no music: two falling soft notes when a friend leaves"
+ ],
+ "locked": [
+  0.5,
+  "A locked iron door handle rattling once. Single close dry sound effect, realistic, no music"
+ ],
+ "question": [
+  1.0,
+  "Short clean game sound effect, warm and gentle, no music: three curious soft marimba notes for a question appearing"
+ ],
+ "wisp": [
+  1,
+  "A tiny friendly magic sparkle floating by, soft and airy. Game sound effect, no music. No voice, no breath, no whisper."
+ ],
+ "wispGone": [
+  0.5,
+  "A tiny magic sparkle fading away, soft and gentle. Game sound effect, no music."
+ ],
+ "shard": [
+  1.5,
+  "Short clean game sound effect, no music: a magical glass crystal ringing as it is collected"
+ ],
+ "riftStirs": [
+  2.5,
+  "A crack in time waking up, low magical hum slowly rising with glassy shimmer. Game sound effect, no music. No voice, no creature."
+ ],
+ "sign": [
+  0.5,
+  "Two light knocks on a wooden board. Single close dry sound effect, realistic, no music"
+ ],
+ "secret": [
+  1.5,
+  "Short clean game sound effect, warm and gentle, no music: a mysterious sparkling bell run for finding a secret"
+ ],
+ "honor": [
+  2.0,
+  "Short triumphant brass fanfare with one cymbal, a game achievement"
+ ],
+ "zip": [
+  0.5,
+  "A fast quick swoosh, zipping past. Single close dry sound effect, realistic, no music"
+ ],
+ "horse": [
+  1.0,
+  "A horse snorting once. Single close dry sound effect, realistic, no music"
+ ],
+ "camel": [
+  1,
+  "A camel blowing air through its floppy lips, a short soft snort. No groan, no moan. Realistic close recording, one single sound, no music, no other sounds."
+ ],
+ "bicycle": [
+  0.5,
+  "An old bicycle bell ringing once, ding ding. Single close dry sound effect, realistic, no music"
+ ],
+ "scooter": [
+  1.5,
+  "A small old motor scooter engine starting up. Single close dry sound effect, realistic, no music"
+ ],
+ "rickshaw": [
+  1,
+  "A person climbing onto a wooden cart seat, short wood creak and a cloth rustle. Realistic close recording, one single sound, no music, no other sounds."
+ ],
+ "getOff": [
+  0.5,
+  "Two feet landing softly on the ground after a small jump. Single close dry sound effect, realistic, no music"
+ ],
+ "hoof": [
+  0.5,
+  "One horse hoof step on hard dirt. Single close dry sound effect, realistic, no music"
+ ],
+ "pad": [
+  0.5,
+  "One soft heavy camel footstep on sand. Single close dry sound effect, realistic, no music"
+ ],
+ "wheel": [
+  0.5,
+  "A bicycle freewheel clicking softly as it rolls. Realistic close recording, one single sound, no music, no other sounds."
+ ],
+ "putt": [
+  0.5,
+  "A small old motor scooter engine puttering, two quick putts. Realistic close recording, one single sound, no music, no other sounds."
+ ],
+ "stepDirt": [
+  0.5,
+  "One footstep on a dry dirt path, soft earthy crunch with a little gravel. Realistic close recording, one single sound, no music, no other sounds."
+ ],
+ "stepSand": [
+  0.5,
+  "One soft footstep on dry sand. Single close dry sound effect, realistic, no music"
+ ],
+ "stepStone": [
+  0.5,
+  "One footstep of a leather shoe on stone pavement. Single close dry sound effect, realistic, no music"
+ ],
+ "stepWood": [
+  0.5,
+  "One footstep on a wooden floor. Single close dry sound effect, realistic, no music"
+ ],
+ "stepSnow": [
+  0.5,
+  "One footstep crunching in fresh snow. Single close dry sound effect, realistic, no music"
+ ],
+ "stepWater": [
+  0.5,
+  "A foot wading through ankle-deep water, slosh and trickle. Realistic close recording, one single sound, no music, no other sounds."
+ ],
+ "stepSoft": [
+  0.5,
+  "One quiet footstep on a thick carpet. Single close dry sound effect, realistic, no music"
+ ],
+ "stepMetal": [
+  0.5,
+  "One single boot footstep on a metal plate floor, light clank. Realistic close recording, one single sound, no music, no other sounds."
+ ],
+ "sword": [
+  0.5,
+  "A sword slashing through the air. Single close dry sound effect, realistic, no music"
+ ],
+ "arrow": [
+  1,
+  "An arrow flying fast past the ear, sharp airy whizzing hiss. No drum, no thump, no tap. Realistic close recording, one single sound, no music, no other sounds."
+ ],
+ "spell": [
+  0.5,
+  "A quick magic bolt being cast. Single close dry sound effect, realistic, no music"
+ ],
+ "holy": [
+  1.0,
+  "Short clean game sound effect, warm and gentle, no music: a soft glowing magical light chime"
+ ],
+ "bossHurt": [
+  0.5,
+  "A heavy blow landing on a giant monster. Single close dry sound effect, realistic, no music"
+ ],
+ "bossHurtBig": [
+  1,
+  "A giant stone boss cracking, heavy rock crunch and falling pieces. Game sound effect, no music. No voice, no grunt."
+ ],
+ "bossPhase": [
+  2.0,
+  "A giant monster giving a long rising angry snarl. Single close dry sound effect, realistic, no music"
+ ],
+ "hurt": [
+  0.5,
+  "A dull thud of somebody being hit. Single close dry sound effect, realistic, no music"
+ ],
+ "down": [
+  1.5,
+  "A sad short falling tone, the hero falls down. Game sound effect, no music."
+ ],
+ "revive": [
+  1.5,
+  "Short clean game sound effect, warm and gentle, no music: a hopeful rising magical shimmer as a hero gets back up"
+ ],
+ "strike": [
+  1.0,
+  "A magical blade charging and striking. Single close dry sound effect, realistic, no music"
+ ],
+ "shield": [
+  0.5,
+  "A sword clanging off a metal shield. Single close dry sound effect, realistic, no music"
+ ],
+ "opening": [
+  0.5,
+  "Short clean game sound effect, warm and gentle, no music: a bright metallic ping showing a weak point"
+ ],
+ "foeDown": [
+  0.5,
+  "Somebody in light armor falling to the ground. Single close dry sound effect, realistic, no music"
+ ],
+ "march": [
+  1.0,
+  "Several soldiers marching two steps on dirt. Single close dry sound effect, realistic, no music"
+ ],
+ "drain": [
+  1.0,
+  "Life energy being drained away, a falling dark magical sound. Single close dry sound effect, realistic, no music"
+ ],
+ "shot": [
+  0.5,
+  "One light energy shot flying by. Single close dry sound effect, realistic, no music"
+ ],
+ "cannon": [
+  1.5,
+  "One old cannon firing. Single close dry sound effect, realistic, no music"
+ ],
+ "splash": [
+  1.0,
+  "One big splash in water. Single close dry sound effect, realistic, no music"
+ ],
+ "victory": [
+  3.5,
+  "Short joyful orchestral victory fanfare with brass, a game battle won"
+ ],
+ "defeat": [
+  3.0,
+  "Short gentle sad orchestral ending with low strings and a bell, a game battle lost"
+ ],
+ "blip": [
+  0.5,
+  "Short clean game sound effect, no music: one very short soft low wooden marimba-like blip, for text appearing"
+ ],
+ "chirp": [
+  0.5,
+  "A small bird chirping twice. Single close dry sound effect, realistic, no music"
+ ],
+ "songbird": [
+  1.5,
+  "A songbird singing one short phrase. Single close dry sound effect, realistic, no music"
+ ],
+ "parrot": [
+  1.0,
+  "A parrot squawking twice. Single close dry sound effect, realistic, no music"
+ ],
+ "gull": [
+  1.5,
+  "A real seagull calling three times by the sea. Realistic close recording, one single sound, no music, no other sounds."
+ ],
+ "crow": [
+  1.0,
+  "A crow cawing twice. Single close dry sound effect, realistic, no music"
+ ],
+ "eagle": [
+  1.5,
+  "A hawk screeching once, high above. Single close dry sound effect, realistic, no music"
+ ],
+ "owl": [
+  1.5,
+  "An owl hooting once. Single close dry sound effect, realistic, no music"
+ ],
+ "frog": [
+  0.5,
+  "A real frog croaking once, ribbit. Realistic close recording, one single sound, no music, no other sounds."
+ ],
+ "dog": [
+  0.5,
+  "A dog barking twice in the distance. Single close dry sound effect, realistic, no music"
+ ],
+ "goat": [
+  1.0,
+  "A goat bleating once. Single close dry sound effect, realistic, no music"
+ ],
+ "rooster": [
+  1.5,
+  "A rooster crowing once. Single close dry sound effect, realistic, no music"
+ ],
+ "elephant": [
+  1.5,
+  "A real elephant trumpeting once, friendly and far away. Realistic close recording, one single sound, no music, no other sounds."
+ ],
+ "hammer": [
+  1.5,
+  "A blacksmith hitting an anvil three times with a metal hammer, clang clang clang. Realistic close recording, one single sound, no music, no other sounds."
+ ],
+ "chop": [
+  1.0,
+  "An axe chopping wood twice. Single close dry sound effect, realistic, no music"
+ ],
+ "pick": [
+  1.5,
+  "A pickaxe striking rock twice in a mine. Single close dry sound effect, realistic, no music"
+ ],
+ "creak": [
+  1,
+  "An old wooden ship creaking once, slow wood groan. Realistic close recording, one single sound, no music, no other sounds."
+ ],
+ "sail": [
+  1,
+  "A big cloth sail flapping in the wind twice. Realistic close recording, one single sound, no music, no other sounds."
+ ],
+ "drip": [
+  0.5,
+  "One water drop falling in a cave. Single close dry sound effect, realistic, no music"
+ ],
+ "coins": [
+  0.5,
+  "A few coins clinking in a hand. Single close dry sound effect, realistic, no music"
+ ],
+ "mug": [
+  0.5,
+  "Two wooden mugs knocking together. Single close dry sound effect, realistic, no music"
+ ],
+ "pour": [
+  1.5,
+  "A drink being poured into a wooden cup. Realistic close recording, one single sound, no music, no other sounds."
+ ],
+ "churchbell": [
+  3.5,
+  "One toll of a big church bell. Single close dry sound effect, realistic, no music"
+ ],
+ "gong": [
+  3.5,
+  "A big Chinese gong hit once, shimmering metal ring fading out. Realistic close recording, one single sound, no music, no other sounds."
+ ],
+ "windchime": [
+  2,
+  "Small metal wind chimes tinkling randomly in a light breeze. Realistic close recording, one single sound, no music, no other sounds."
+ ],
+ "thunder": [
+  3.0,
+  "Thunder rolling in the distance. Single close dry sound effect, realistic, no music"
+ ],
+ "farGuns": [
+  2.5,
+  "Artillery booming far away, muffled. Single close dry sound effect, realistic, no music"
+ ],
+ "volley": [
+  1.5,
+  "A line of muskets firing one ragged volley. Single close dry sound effect, realistic, no music"
+ ],
+ "machinegun": [
+  1.5,
+  "A real machine gun firing one fast burst, heard from a distance. Realistic close recording, one single sound, no music, no other sounds."
+ ],
+ "crowdRoar": [
+  2.5,
+  "A big crowd of people cheering and clapping, no words, no chanting, no singing. Realistic recording, no music."
+ ],
+ "gallop": [
+  2,
+  "A real horse galloping past on dirt, fast hoofbeats. Realistic close recording, one single sound, no music, no other sounds."
+ ],
+ "steam": [
+  1.0,
+  "A steam engine letting out a hiss of steam. Single close dry sound effect, realistic, no music"
+ ],
+ "trainWhistle": [
+  2.0,
+  "An old steam train whistle blowing. Single close dry sound effect, realistic, no music"
+ ],
+ "shipHorn": [
+  2.5,
+  "A big steamship horn blowing once. Single close dry sound effect, realistic, no music"
+ ],
+ "carHorn": [
+  0.5,
+  "An old 1930s car horn honking twice. Single close dry sound effect, realistic, no music"
+ ],
+ "siren": [
+  4.0,
+  "An air raid siren rising and falling, far away. Single close dry sound effect, realistic, no music"
+ ],
+ "plane": [
+  3.5,
+  "A propeller plane flying past overhead. Single close dry sound effect, realistic, no music"
+ ],
+ "typewriter": [
+  1.5,
+  "A typewriter typing quickly, ending with the bell. Single close dry sound effect, realistic, no music"
+ ],
+ "beep": [
+  1,
+  "One small radio satellite beep, clean electronic beep, like Sputnik. Game sound effect, no music."
+ ],
+ "tuning": [
+  3,
+  "Turning the dial of an old radio, whistling tones sliding up and down between stations with short bits of muffled speech. Not only static. Realistic recording, no other sounds."
+ ],
+ "jazz": [
+  1.5,
+  "A tiny lazy muted trumpet jazz lick, heard from another room"
+ ],
+ "bubbles": [
+  1,
+  "A few single bubbles popping in a pot, bloop bloop. Realistic close recording, one single sound, no music, no other sounds."
+ ],
+ "crumble": [
+  2.5,
+  "A stone wall collapsing, rocks falling and rubble settling. Realistic close recording, one single sound, no music, no other sounds."
+ ],
+ "camera": [
+  0.5,
+  "An old camera shutter clicking. Single close dry sound effect, realistic, no music"
+ ],
+ "portal": [
+  1,
+  "Stepping through a soft magic portal: one deep warm whoosh passing by with a low gentle hum, smooth and round. No high notes, no bells, not sharp. Game sound effect, no music, no voice."
+ ],
+ "portalBack": [
+  1.5,
+  "Clean cinematic game sound effect, no music: a swirling magical portal setting someone down gently, air settling"
+ ],
+ "portalOpen": [
+  1.0,
+  "Clean cinematic game sound effect, no music: a magical gate opening with a short swell of air and a wavering hum"
+ ],
+ "rift": [
+  2.5,
+  "A magic tear in time crackling with strange deep energy, glassy shimmer. Game sound effect, no music."
+ ],
+ "boss": [
+  2.5,
+  "Clean cinematic game sound effect, no music: a giant boss appears, a rising rush then one huge dark impact"
+ ],
+ "door": [
+  1.0,
+  "An old wooden door unlatching and creaking open. Single close dry sound effect, realistic, no music"
+ ],
+ "doorClose": [
+  1.0,
+  "A heavy wooden door closing with a thud. Single close dry sound effect, realistic, no music"
+ ],
+ "exit": [
+  1,
+  "Quick soft footsteps out and a light wooden door closing. Realistic close recording, one single sound, no music, no other sounds."
+ ],
+ "eraWhoosh": [
+  1.5,
+  "A long soft rush of wind sweeping from one side to the other. Single close dry sound effect, realistic, no music"
+ ],
+ "riftpull": [
+  1.5,
+  "Being pulled into a magic time portal, deep swirling energy rising in pitch then a soft pop. Game sound effect, no music. No vacuum, no wind."
+ ],
+ "seal": [
+  2,
+  "A magic tear in time closing up, energy gathers then locks shut with a warm deep chime. Game sound effect, no music."
+ ],
+ "arrive": [
+  2.0,
+  "Clean cinematic game sound effect, no music: arriving in a new time, a soft breath of air opening into a warm shimmer"
+ ],
+ "wind": [
+  "loop",
+  "Light wind over open land. Steady natural background ambience, realistic field recording, no music, no instruments, no melody"
+ ],
+ "gale": [
+  "loop",
+  "Strong howling cold wind. Steady natural background ambience, realistic field recording, no music, no instruments, no melody"
+ ],
+ "leaves": [
+  "loop",
+  "Wind rustling through tree leaves, dry leafy sound, no water, no birds. Steady natural background ambience, realistic field recording, no music, no instruments, no melody"
+ ],
+ "river": [
+  "loop",
+  "A small river flowing over stones. Steady natural background ambience, realistic field recording, no music, no instruments, no melody"
+ ],
+ "rain": [
+  "loop",
+  "Steady rain falling outdoors. Steady natural background ambience, realistic field recording, no music, no instruments, no melody"
+ ],
+ "crowd": [
+  "loop",
+  "A busy old street market with many people talking at once, no clear words. Steady natural background ambience, realistic field recording, no music, no instruments, no melody"
+ ],
+ "fire": [
+  "loop",
+  "A small campfire crackling. Steady natural background ambience, realistic field recording, no music, no instruments, no melody"
+ ],
+ "crickets": [
+  "loop",
+  "Real crickets chirping at night in a field. Steady natural background ambience, realistic field recording, no music, no instruments, no melody"
+ ],
+ "cicadas": [
+  "loop",
+  "Cicadas buzzing in hot summer trees. Steady natural background ambience, realistic field recording, no music, no instruments, no melody"
+ ],
+ "machines": [
+  "loop",
+  "Factory machines clattering and pistons pumping in a steady rhythm. Steady natural background ambience, realistic field recording, no music, no instruments, no melody"
+ ],
+ "traffic": [
+  "loop",
+  "City street traffic, cars driving past, engines and tyres. Steady natural background ambience, realistic field recording, no music, no instruments, no melody"
+ ],
+ "engines": [
+  "loop",
+  "Propeller aeroplane engines droning steadily. Steady natural background ambience, realistic field recording, no music, no instruments, no melody"
+ ],
+ "hall": [
+  "loop",
+  "The quiet empty air inside a large stone hall. Steady natural background ambience, realistic field recording, no music, no instruments, no melody"
+ ],
+ "cave": [
+  "loop",
+  "Inside a quiet cave, soft echoing water drips and faint air. Steady natural background ambience, realistic field recording, no music, no instruments, no melody"
+ ],
+ "static": [
+  "loop",
+  "Old radio static hiss between stations. Steady natural background ambience, realistic field recording, no music, no instruments, no melody"
+ ],
+ "space": [
+  "loop",
+  "Soft warm magical shimmer in the air, very gentle and calm. Steady natural background ambience, realistic field recording, no music, no instruments, no melody"
+ ],
+ "riftBed": [
+  "loop",
+  "A deep unstable magical energy hum with swirling air. Steady natural background ambience, realistic field recording, no music, no instruments, no melody"
+ ],
+ "snore": [
+  "loop",
+  "A person snoring softly and slowly. Steady natural background ambience, realistic field recording, no music, no instruments, no melody"
+ ],
+ "stepGrass": [
+  0.5,
+  "A single soft footstep on grass, close, dry field recording, no music"
+ ],
+ "neigh": [
+  1.0,
+  "A short horse whinny, one quick neigh. Single close dry sound effect, realistic, no music"
+ ],
+ "gulp": [
+  0.5,
+  "A person taking one quick gulp of a drink. Realistic close recording, one single sound, no music, no other sounds."
+ ],
+ "echoNear": [
+  2,
+  "A very quiet airy shimmer, a faint friendly ghost nearby. Game sound effect, soft and quiet, a little sad but kind, never scary, no music, no voice."
+ ],
+ "echoSpeak": [
+  1,
+  "One soft small chime with a gentle breath of air, a faint memory waking. Game sound effect, soft and quiet, a little sad but kind, never scary, no music, no voice."
+ ],
+ "echoRemember": [
+  2.5,
+  "A warm gentle glowing swell, a lost memory coming back clear. Game sound effect, soft and quiet, a little sad but kind, never scary, no music, no voice."
+ ],
+ "echoFade": [
+  2,
+  "A soft falling sigh of light, sparkles drifting down and fading away. Game sound effect, soft and quiet, a little sad but kind, never scary, no music, no voice."
+ ],
+ "echoKind": [
+  1,
+  "Two soft low warm notes, a kind try again, not a buzzer. Game sound effect, soft and quiet, a little sad but kind, never scary, no music, no voice."
+ ]
+}
