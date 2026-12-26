@@ -457,7 +457,7 @@ def spain():
     # the road west to Lisbon and Brazil
     m.rect(26, 20, 15, 2, ','); m.rect(29, 22, 2, 6, ',')
     m.put(29, 27, '44')
-    m.who('board', 8, 10); m.who('lascasas', 30, 13); m.who('sepulveda', 36, 13)
+    m.who('board', 6, 10); m.who('lascasas', 30, 13); m.who('sepulveda', 36, 13)
     m.who('judge', 33, 12); m.who('granada', 15, 13); m.who('moncada', 22, 12)
     m.who('exile', 4, 13); m.who('woman', 35, 23); m.who('clerk', 12, 18)
     m.put(1, 2, '*'); m.put(40, 26, '*')

@@ -63,6 +63,9 @@ Branch in brackets. Tick only when fixed and seen in a picture.
 - [ ] Full walk-through of the merged game
 
 ## New requests
+- [x] Make some quests go inside buildings: chapters 16 to 30 (on `indoor-quests`, `34476ca`, not merged or pushed).
+- [x] Make some quests go inside buildings: chapters 1 to 15 (on `indoor-quests`, not merged or pushed).
+- [x] Make some quests go inside buildings
 - [ ] Push `merge-tavern` to GitHub (D, 2026-12-23). The Robespierre `cut` error fix (`3529f2e`) and the journal, Unit 9 islands and arena games merge (`1887444`) are only on this computer. So is the movement work (`40f76ea`): dash, faster roads, rides, Rift Anchors and the stutter fixes. D tested it and is happy with it.
 - [ ] Try the dash and rides on a Chromebook after the next play-test upload (D saw a little buffering on a laptop before `d6860dd`), and with a real second player.
 - [ ] Before release: remove the RIDES test button (`src/core/ridetest.js`, its hooks in `main.js` and `launch.js`) along with the TEST button.

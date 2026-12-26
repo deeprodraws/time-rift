@@ -85,6 +85,8 @@ export default class SailScene extends Phaser.Scene {
     this.state.atSea = 1;
     this.state.taken = this.state.taken || {};
     this.state.flags = this.state.flags || {};
+    // A save from before an indoor step was added has already done what follows it (as in core/doors.js).
+    for (const q of world.quests || []) for (const st of q.steps) if (st.after && this.state.flags[st.after]) this.state.flags[st.done] = 1;
     const s = this.state;
 
     // Where the dhow starts: back where you left it, at the harbour of the town you just left, or the start.
@@ -318,7 +320,7 @@ export default class SailScene extends Phaser.Scene {
 
   // The harbour to head for now: the town of the current quest step, or the caravan that leads there.
   nextPort() {
-    const step = currentStep(this), go = step && step.go;
+    const step = currentStep(this), go = step && (step.go || (step.door && { area: step.door[0] }));   // door: a step inside a house (core/indoor.js)
     if (!go) return null;
     const P = this.seaDef.ports, here = this.compAt(this.bx, this.by);
     const portFor = area => Object.keys(P).find(id => P[id].area === area && this.data8.ports[id]);

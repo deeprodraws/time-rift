@@ -17,6 +17,8 @@
 // launch.js imports this file (world.module) and calls boot. WorldScene calls
 // create, enterArea, update and act (an "act" is {mod: "..."} in the data).
 
+import { currentStep } from '../../core/guide.js';
+import { doorTarget } from '../../core/indoor.js';
 import { skipButton } from '../../core/testmode.js';
 import { paintArt } from './art.js';
 import { TILE } from '../../core/tiles.js';
@@ -46,10 +48,13 @@ export function create(S) {
   const proto = Object.getPrototypeOf(S);
   S.refresh = () => { proto.refresh.call(S); refresh(S); };
 
+  // The gold arrow points at the door of the house when the step happens indoors.
   // While chiefs walk behind you, the gold arrow also points at the golden stool.
   const g = S.guide, gr = g.refresh.bind(g);
   g.refresh = () => {
     gr();
+    const step = currentStep(S);
+    if (step && step.door) { pointAtDoor(S, g, step.door); return; }
     const s13 = S.c13;
     if (!s13 || !s13.c || !s13.c.stool) return;
     const f = flags(S);
@@ -58,6 +63,17 @@ export function create(S) {
     const waiting = g.targets.filter(t => t.npc && CHIEFS.includes(t.npc.def.follow) && !f['follow_' + t.npc.def.follow]);
     g.targets = waiting.concat([{ x: tx(x), y: ty(y), h: 40, name: 'Golden stool' }]);
   };
+}
+
+// In another area the arrow points to the ways out, like any other step.
+function pointAtDoor(S, g, [area, what]) {
+  if (area === S.state.area) {
+    const d = doorTarget(S, what);
+    g.targets = d ? [{ x: d.x, y: d.y, h: d.h, name: what.slice(5) }] : [];
+    return;
+  }
+  g.targets = Object.entries(S.area.exits || {}).flatMap(([ch, def]) =>
+    (S.exits[ch] || []).map(t => ({ x: t.x, y: t.y, h: 22, name: def.name || 'Way out' })));
 }
 
 function setHud(S, str) {
@@ -173,6 +189,7 @@ export function update(S, time, dt) {
   if (!st || !st.c) return;
   if (st.game && S.overlay !== st.game.root) { st.game.offs.forEach(off => off()); st.game = null; }   // closed some other way
   if (st.game) { st.game.tick(dt); return; }
+  if (st.doors !== S.doors) { st.doors = S.doors; S.refresh(); }   // the doors are placed a moment after the area is
   const f = flags(S);
 
   // ghosts drift up and down

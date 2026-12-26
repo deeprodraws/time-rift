@@ -22,6 +22,7 @@
 //   grid    {at:[x,y]}             where the city plan table stands (unused by code, a note)
 //   galleons true                  the harbor has ships that rock
 
+import { doorTarget } from '../../core/indoor.js';
 import { skipButton } from '../../core/testmode.js';
 import { paintArt } from './art.js';
 import { TILE } from '../../core/tiles.js';
@@ -542,6 +543,7 @@ const GOALS = {
 };
 
 const stepKey = s => [].concat(s.done)[0];
+const goalOf = s => s && (GOALS[stepKey(s)] || s.door);
 
 // The goal line and arrow follow the first unfinished step that happens in
 // the area you are in, else the first unfinished step anywhere.
@@ -553,10 +555,10 @@ function pickGoal(S) {
     const step = q.steps.find(x => !S.ok(x.done));
     if (step) steps.push(step);
   }
-  const here = steps.find(x => (GOALS[stepKey(x)] || [])[0] === st.id);
+  const here = steps.find(x => (goalOf(x) || [])[0] === st.id);
   // shards are everywhere: chase them only when nothing else is left
   const pick = here || steps.find(x => stepKey(x) !== 'shards>=15' && stepKey(x) !== 'never') || steps[0];
-  if (pick) { st.goal = GOALS[stepKey(pick)] || null; S.goalText = pick.text; }
+  if (pick) { st.goal = goalOf(pick) || null; S.goalText = pick.text; }
   else st.goal = S.state.shards >= S.need ? GOALS.never : GOALS['shards>=15'];
   if (st.goal === GOALS['shards>=15'] && S.state.shards >= S.need) st.goal = GOALS.never;
 }
@@ -604,6 +606,7 @@ export function goalTarget(S) {
     return { x: e.x, y: e.y, h: 6 };
   }
   if (what === 'gold') return near(S.items.filter(it => it.def.sprite === 'c12_gold' && it.img.visible && !S.state.taken[it.eid]).map(it => ({ x: it.x, y: it.y, h: 12 })));
+  if (String(what).startsWith('door:')) return doorTarget(S, what);
   if (what === 'gate') return S.gate ? { x: S.gate.x, y: S.gate.y, h: 40 } : null;
   const names = [].concat(what);
   return near(S.npcs.filter(n => names.includes(n.def.id) && n.img.visible && n.x > -900).map(n => ({ x: n.x, y: n.y, h: n.def.sprite === 'c12_serra_bed' ? 22 : 34 })));

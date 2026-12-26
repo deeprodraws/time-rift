@@ -6,6 +6,7 @@
 // Steps without "go" show no arrow, so chapters that do not use this are unchanged.
 import { W, H } from '../config.js';
 import { txt } from './ui.js';
+import { doorTarget } from './indoor.js';
 
 const TOP = 16, BOT = 15, PAD = 14;
 const HIGH = 46;   // the arrow stays below the HUD chips under the top bar
@@ -29,7 +30,7 @@ export class Guide {
 
   // Work out the possible targets again (after talking, after the step changes).
   refresh() {
-    const s = this.scene, step = currentStep(s), go = step && step.go;
+    const s = this.scene, step = currentStep(s), go = step && (step.go || (s.world.sea && step.door && { area: step.door[0], door: step.door[1] }));
     this.targets = [];
     if (!go) { this.auto(step); return; }
     const exits = () => Object.entries(s.area.exits || {}).forEach(([ch, def]) => (s.exits[ch] || []).forEach(t =>
@@ -41,6 +42,7 @@ export class Guide {
     }
     if (go.area !== s.state.area) { exits(); return; }
     if (go.npc === 'gate') { if (s.gate) this.targets = [{ x: s.gate.x, y: s.gate.y, h: 40, name: 'The rift' }]; return; }
+    if (go.door) { const d = doorTarget(s, go.door); this.targets = d ? [{ ...d, name: go.door.slice(5) }] : [{ door: go.door }]; return; }
     const keys = [].concat(go.npc || []).map(String);
     const list = s.npcs.filter(n => keys.includes(String(n.key)));
     const marked = list.filter(n => n.mark.visible);
@@ -92,7 +94,9 @@ export class Guide {
     const s = this.scene;
     const pos = t => t.npc ? { x: t.npc.img.x, y: t.npc.img.y } : t;
     let best = null, bd = Infinity;
+    if (this.targets[0] && this.targets[0].door) this.refresh();   // the doors were not ready yet
     for (const t of this.targets) {
+      if (t.door) continue;
       const p = pos(t), d = Math.hypot(p.x - s.px, p.y - s.py);
       if (d < bd) { bd = d; best = t; }
     }

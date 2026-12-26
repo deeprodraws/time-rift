@@ -1,5 +1,5 @@
-// Quest steps that happen inside buildings, chapters 17 to 30 (chapter 16's is
-// written straight into its data). Added to the loaded chapter at run time, so
+// Quest steps that happen inside buildings. Chapters 17 to 30 are below, 1 to 15
+// are in core/indoor_early, and chapter 16's is written straight into its data. Added to the loaded chapter at run time, so
 // rebuilding a chapter's json cannot lose them. The player is assumed to know
 // none of this history: every quest tells what it needs before it asks.
 //
@@ -13,10 +13,15 @@
 //            `person`: index of someone to hear instead of a floor thing.
 //   ask      { q, options, answer, wrong } asked once everything is done
 
-const Q = (ch, final, house, step, o) => ({ ch, final, house, step, flag: `in${ch}`, who: 0, ...o });
-const T = (art, name, look, more) => ({ art, name, look, ...more });
+import { Q, T } from './indoor_kit.js';
+import { QUESTS as G1 } from './indoor_early/g1.js';
+import { QUESTS as G2 } from './indoor_early/g2.js';
+import { QUESTS as G3 } from './indoor_early/g3.js';
+import { QUESTS as G4 } from './indoor_early/g4.js';
+import { QUESTS as G5 } from './indoor_early/g5.js';
 
 export const INDOOR = [
+  ...G1, ...G2, ...G3, ...G4, ...G5,   // chapters 1 to 15, in core/indoor_early
   Q(17, 'c17_factory_won', ['mill', "A Weaver's Row House"], "Search the old weaver's house", {
     remind: "Before you go, see what the machines did to a weaver. Their house is in the mill town.",
     intro: ['I wove cloth by hand, in this room, at my own pace. Then factory machines made cloth faster and cheaper.', 'Look around. See what that did to us.'],
@@ -187,13 +192,15 @@ export const INDOOR = [
 
 // Which talk field holds the flag, anywhere in the chapter.
 function peopleOf(world) {
-  return Object.values(world.areas).flatMap(a => Object.values(a).flatMap(v => (v && Array.isArray(v.people) ? v.people : [])));
+  return Object.values(world.areas).flatMap(a => [...Object.values(a.npcs || {}), ...Object.values(a).flatMap(v => (v && Array.isArray(v.people) ? v.people : []))]);
 }
 
 // Put this chapter's step into its quests and make the report wait for it.
-export function addIndoorStep(world) {
+// `ch` is the chapter's number: flag names repeat between chapters (coffee_done is in 5 and 11).
+export function addIndoorStep(world, ch) {
   for (const def of INDOOR) {
     if (world.indoorStep) return;
+    if (def.ch !== ch) continue;
     for (const q of world.quests || []) {
       const i = q.steps.findIndex(s => [].concat(s.done).includes(def.final));
       if (i < 0) continue;

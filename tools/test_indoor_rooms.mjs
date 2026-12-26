@@ -1,6 +1,6 @@
 // The indoor quests with real players: 2 or 4 whole copies of the game joined through
 // the game's own room code by a pretend Firebase (the harness of test_rooms.mjs).
-//   node tools/test_indoor_rooms.mjs <chapter 16-30> <pair|four|outside|midjoin|hostleave|reset|boss>
+//   node tools/test_indoor_rooms.mjs <chapter 1-30> <pair|four|outside|midjoin|hostleave|reset|boss>
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os';
 import { spawn, execSync } from 'node:child_process'; import { fileURLToPath } from 'node:url';
 const CH = +process.argv[2] || 17, SCEN = process.argv[3] || 'pair';
@@ -63,7 +63,7 @@ const base = `http://127.0.0.1:${server.address().port}`, port = 9900 + Math.flo
 const chrome = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', '--remote-debugging-port=' + port, '--user-data-dir=' + dir, '--window-size=980,720', '--mute-audio', 'about:blank'], { stdio: 'ignore' });
 let ws, id = 0, failed = 0; const wait = {}, errors = [];
 const send = (method, params = {}) => new Promise(r => { wait[++id] = r; ws.send(JSON.stringify({ id, method, params })); });
-const quit = async code => { try { ws.send(JSON.stringify({ id: ++id, method: 'Browser.close' })); } catch (e) { /* gone */ } await sleep(500); try { execSync(`taskkill /PID ${chrome.pid} /T /F`, { stdio: 'ignore' }); } catch (e) { /* closed itself */ } process.exit(code); };
+const quit = async code => { try { ws.send(JSON.stringify({ id: ++id, method: 'Browser.close' })); } catch (e) { /* gone */ } await sleep(500); try { execSync(`taskkill /PID ${chrome.pid} /T /F`, { stdio: 'ignore' }); } catch (e) { /* closed itself */ } await sleep(300); try { fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 }); } catch (e) { /* still locked */ } process.exit(code); };
 const began = Date.now(), at = () => ((Date.now() - began) / 1000).toFixed(0) + 's';
 setTimeout(() => { console.log('out of time'); quit(1); }, +(process.env.LIMIT || 170) * 1000);
 const ok = (c, msg, more = '') => { console.log(`${c ? 'ok  ' : 'FAIL'} ${msg}${c ? '' : ' ' + JSON.stringify(more)}`); if (!c) failed++; };
@@ -138,7 +138,7 @@ async function doThing(p, i) { const r = await start(p, i); if (r === 'no spot')
 const state = p => inside(p, `return { active: Q.active, left: Q.left, choice: !!Q.choice, dialog: I.dialog.active, text: I.dialog.active ? I.dialog.full : '', marks: Q.things.filter(t => t.mark.visible).length, faded: Q.things.filter(t => t.img && t.img.alpha < 1).length, hint: I.hint.text }`);
 const doneOn = (p, f, ms = 5000) => until(p, `S.state.flags.${f}`, ms);
 const leave = async p => { await clear(p); await inside(p, `I.leave(); await sl(700);`); };
-const reportOpen = p => inn(p, `const def = S.world.indoorStep ? S.world.indoorStep.def : { final: 'unify_won' }; const people = Object.values(S.world.areas).flatMap(a => Object.values(a).flatMap(v => (v && v.people) || [])); if (!S.world.indoorStep && S.state.flags.house_searched) S.state.flags.unify_played = 1; return people.some(x => (x.talk || []).some(t => t.do && (t.do.set || []).includes(def.final) && S.ok(t.if)))`);
+const reportOpen = p => inn(p, `const def = S.world.indoorStep ? S.world.indoorStep.def : { final: 'unify_won' }; const people = Object.values(S.world.areas).flatMap(a => [...Object.values(a.npcs || {}), ...Object.values(a).flatMap(v => (v && v.people) || [])]); if (!S.world.indoorStep && S.state.flags.house_searched) S.state.flags.unify_played = 1; return people.some(x => (x.talk || []).some(t => t.do && (t.do.set || []).includes(def.final) && S.ok(t.if)))`);
 
 try {
   await send('Page.enable'); await send('Runtime.enable');
@@ -245,7 +245,7 @@ try {
     ok(inFight.every(Boolean), 'the boss call pulls a friend out of the house', inFight);
     ok(await inn('p2', `return !window.timeRift.scene.isActive('Interior')`), 'and the house is closed');
   }
-  const bad = [...new Set(errors)].filter(e => !/S is not defined/.test(e));
+  const bad = [...new Set(errors)];
   ok(!bad.length, 'no errors', bad);
 } catch (e) { console.log('FAIL crashed: ' + e.message.slice(0, 500)); failed++; console.log([...new Set(errors)].slice(0, 4)); }
 console.log(`chapter ${CH} ${SCEN}: ${failed ? failed + ' failed' : 'all passed'} in ${at()}`);

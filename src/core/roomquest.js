@@ -8,6 +8,11 @@
 import { W, H } from '../config.js';
 import { txt } from './ui.js';
 import { sfx } from './sfx.js';
+import { ART as A1 } from './indoor_early/g1.js';
+import { ART as A2 } from './indoor_early/g2.js';
+import { ART as A3 } from './indoor_early/g3.js';
+import { ART as A4 } from './indoor_early/g4.js';
+import { ART as A5 } from './indoor_early/g5.js';
 
 const TILE = 16, REACH = 24;
 
@@ -33,6 +38,7 @@ const ART = {
   radio: R => { R('#24140c', 0, 2, 14, 10); R('#8a5a30', 1, 3, 12, 8); R('#2a2018', 2, 4, 6, 6); for (const x of [3, 5]) R('#a89878', x, 4, 1, 6); R('#f4d878', 9, 4, 3, 2); R('#2a2018', 9, 8, 1, 1); R('#2a2018', 11, 8, 1, 1); R('#8a8a94', 11, 0, 1, 2); },
   tool: R => { R('#6a4420', 2, 9, 2, 2); R('#8a5a30', 3, 7, 2, 2); R('#8a5a30', 5, 5, 2, 2); R('#8a5a30', 7, 3, 2, 2); R('#b8bcc8', 8, 1, 5, 3); R('#8a8a94', 11, 4, 2, 2); },
 };
+Object.assign(ART, A1, A2, A3, A4, A5);   // chapters 1 to 15
 
 function texture(scene, art) {
   const key = 'thing_' + art;

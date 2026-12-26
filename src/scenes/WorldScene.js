@@ -83,7 +83,7 @@ export default class WorldScene extends Phaser.Scene {
     const world = chapter.world;
     this.chapter = chapter;
     this.world = world;
-    addIndoorStep(world);    // quest steps inside buildings (core/indoor.js)
+    addIndoorStep(world, +(/^ch(\d+)/.exec(chapter.id || '') || [])[1]);    // quest steps inside buildings (core/indoor.js)
     this.need = world.shardsNeeded || 5;
     this.Z = world.zoom || 1.5;                 // how far the map is zoomed in
     this.VW = W / this.Z; this.VH = H / this.Z;

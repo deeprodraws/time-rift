@@ -82,7 +82,7 @@ export class Travel {
   learn(kind) { this.S.state.rides = { ...this.S.state.rides, [kind]: 1 }; }
 
   park(x, y) {
-    if (!this.ride) this.ride = makeRide(this.S, this.S.layer, this.kind, S.myCls, x, y);
+    if (!this.ride) this.ride = makeRide(this.S, this.S.layer, this.kind, this.S.myCls, x, y);
     if (this.ride.sh) this.ride.sh.destroy();
     this.ride.x = x; this.ride.y = y;
     this.ride.sh = this.S.shadow(x, y).setScale(1.6, 1.1);
