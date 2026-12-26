@@ -7,6 +7,8 @@ import { DialogBox } from '../core/dialog.js';
 import { paintMap, tilesFor } from '../core/tiles.js';
 import { dirOf, heroFrame, sheetFor } from '../core/heroanim.js';
 import { fitCamera, snap } from '../core/pixel.js';
+import { RoomQuest } from '../core/roomquest.js';
+import { indoorQuest } from '../core/indoor.js';
 
 const TILE = 16, Z = 2, SPEED = 70;
 
@@ -55,7 +57,7 @@ export default class InteriorScene extends Phaser.Scene {
     this.add.container(ox, oy).setScale(Z).setDepth(50).add(this.add.image(0, 0, 'interior_top').setOrigin(0));
 
     this.people = (room.people || []).slice(0, 2).map((def, i) => {
-      const [tx, ty] = spots[i + 1] || spots[1];
+      const [tx, ty] = def.at ? [flip ? rows[0].length - 1 - def.at[0] : def.at[0], def.at[1]] : spots[i + 1] || (i ? [spots[1][0] + (flip ? 3 : -3), spots[1][1]] : spots[1]);
       const x = tx * TILE + 8, y = ty * TILE + 14;
       const sh = this.add.image(x, y - 1, 'shadow').setAlpha(0.6);
       const img = this.add.image(x, y, this.textures.exists(def.sprite) ? def.sprite : 'healer').setOrigin(0.5, 1);
@@ -78,6 +80,9 @@ export default class InteriorScene extends Phaser.Scene {
     this.hint = txt(this, W / 2, H - 16, '', { ox: 0.5 }).setDepth(101);
 
     this.dialog = new DialogBox(this, { y: H - 92, h: 72, faceIn: true });
+    const world = this.scene.get(this.data_.from);
+    const quest = room.quest || (world.world && indoorQuest(world.world, world.state.area, room.name));
+    this.quest = quest ? new RoomQuest(this, world, quest, flip) : null;
     this.keys = this.input.keyboard.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT');
     this.input.keyboard.on('keydown-SPACE', () => this.talk());
     this.input.keyboard.on('keydown-ENTER', () => this.talk());
@@ -88,11 +93,16 @@ export default class InteriorScene extends Phaser.Scene {
   nearPerson() { return this.people.find(p => Math.hypot(p.x - this.px, p.y - this.py) < 26); }
 
   talk() {
-    if (this.dialog.active || this.dialog.justClosed || this.leaving) return;
+    if (this.dialog.active || this.dialog.justClosed || this.leaving || this.quest?.choice) return;
+    const thing = this.quest?.near(this.px, this.py);
+    if (thing) { sfx.play('talk'); this.quest.look(thing); return; }
     const p = this.nearPerson();
     if (!p) return;
     sfx.play('talk');
-    this.dialog.say(p.def.lines.map(text => ({ name: p.def.name, text })));
+    // Someone with a part in the quest says that while it is on.
+    const q = this.quest?.active && this.quest.def;
+    const lines = (q && (q.intro && p === this.people[q.who] ? q.intro : p.def.during)) || p.def.lines;
+    this.dialog.say(lines.map(text => ({ name: p.def.name, text })));
   }
 
   free(x, y) {
@@ -118,9 +128,10 @@ export default class InteriorScene extends Phaser.Scene {
     const dt = Math.min(delta, 50);
     this.dialog.update(dt);
     if (this.leaving) return;
+    this.quest?.refresh();
     const k = this.keys;
     let dx = 0, dy = 0;
-    if (!this.dialog.active) {
+    if (!this.dialog.active && !this.quest?.choice) {
       dx = (k.RIGHT.isDown || k.D.isDown ? 1 : 0) - (k.LEFT.isDown || k.A.isDown ? 1 : 0);
       dy = (k.DOWN.isDown || k.S.isDown ? 1 : 0) - (k.UP.isDown || k.W.isDown ? 1 : 0);
       const p = this.input.activePointer;
@@ -142,11 +153,12 @@ export default class InteriorScene extends Phaser.Scene {
     this.player.setPosition(x, y);
     this.sh.setPosition(x, y - 1);
     // Draw order by feet.
-    this.people.forEach(p => { this.layer.moveTo(p.img, this.layer.length - 1); if (p.y < this.py) this.layer.moveBelow(p.img, this.player); });
+    [...this.people, ...(this.quest?.things.filter(t => t.img) || [])].forEach(p => { this.layer.moveTo(p.img, this.layer.length - 1); if (p.y < this.py) this.layer.moveBelow(p.img, this.player); });
 
     const near = this.nearPerson();
-    this.hint.setText(near ? `SPACE: talk to ${near.def.name}` : 'Walk out of the door to leave');
-    if (near && this.input.activePointer.primaryDown && !dx && !dy) this.talk();
+    const thing = this.quest?.near(this.px, this.py);
+    this.hint.setText(thing ? thing.img ? `SPACE: look at ${thing.d.name.replace(/^A /, 'a ')}` : `SPACE: talk to ${this.people[thing.d.person].def.name}` : near ? `SPACE: talk to ${near.def.name}` : this.quest?.active ? `Left to do here: ${this.quest.left}` : 'Walk out of the door to leave');
+    if ((thing || near) && this.input.activePointer.primaryDown && !dx && !dy && !this.dialog.justClosed) this.talk();
     // Out through the door.
     if (dy > 0 && this.py > (this.rows.length - 1) * TILE + 8) this.leave();
   }

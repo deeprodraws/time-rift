@@ -35,6 +35,7 @@ import { LEARN } from '../../minigames/learn/ch3.js';
 import { dirOf, heroFrame, sheetFor, DIR_SOUTH } from '../../core/heroanim.js';
 import { PEOPLE } from '../../core/people.js';
 import { updateDoors } from '../../core/doors.js';
+import { doorTarget } from '../../core/indoor.js';
 import { updatePlaques, readPlaque, nearPlaque } from '../../core/plaques.js';
 import { CH3_TILES, CH3_PEOPLE, paintCh3Map, makeCh3Sprites } from './art.js';
 import { horseKey, horseFace, HORSE_FRAMES, HORSE_LIFT, RIDER_LEGS } from './horse.js';
@@ -879,15 +880,18 @@ export default class Ch3World extends WorldScene {
   }
 
   goalTargets(step) {
-    if (!step || !step.at) return [];
-    let chars = [].concat(step.at.ch || []);
-    if (step.at.area && step.at.area !== this.state.area) {
-      const ch = this.exitToward(step.at.area);
+    const at = step && (step.at || (step.door && { area: step.door[0], ch: step.door[1] }));   // door: a step inside a house (core/indoor.js)
+    if (!at) return [];
+    let chars = [].concat(at.ch || []);
+    if (at.area && at.area !== this.state.area) {
+      const ch = this.exitToward(at.area);
       chars = ch ? [ch] : [];
     }
     for (const c of chars) {
       const ch = typeof c === 'string' ? c : c.ch;
       if (typeof c !== 'string' && !this.ok(c.if)) continue;
+      const door = doorTarget(this, ch);
+      if (door) return [{ x: door.x, y: door.y - door.h }];
       const def = (this.area.npcs || {})[ch];
       let pts = [];
       if (def) pts = this.npcs.filter(n => n.def === def && this.visible(n)).map(n => ({ x: n.x, y: n.y - 26 }));

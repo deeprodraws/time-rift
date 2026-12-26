@@ -14,6 +14,7 @@
 // launch.js imports this file (world.module) and calls boot. WorldScene calls
 // create, enterArea, update and act (an "act" is {mod: "..."} in the data).
 
+import { doorTarget } from '../../core/indoor.js';
 import { skipButton } from '../../core/testmode.js';
 import { paintArt, panelArt } from './art.js';
 import { TILE } from '../../core/tiles.js';
@@ -333,7 +334,7 @@ function canoeTick(S, dt) {
     S.apply({ set: ['tribute_done'] });
     sfx.play('phase');
     floatText(S, S.sx(S.px), S.sy(S.py - 36), 'Tribute delivered to the palace storehouse!', '#7df0ff');
-    S.dialog.say([{ name: 'Storekeeper', text: 'Three bundles of mantles. Into the storehouse they go. Take the canoe back to the dock and tell the steward.' }]);
+    S.dialog.say([{ name: 'Storekeeper', text: 'Three bundles of mantles. Into the storehouse they go. Take the canoe back to the dock, then come and see it all on foot.' }]);
   }
   const b = at(cn.board);
   if (dist(me, b) > 30) st.canoe.away = true;
@@ -740,6 +741,7 @@ const GOALS = {
 };
 
 const stepKey = s => [].concat(s.done)[0];
+const goalOf = s => s && (GOALS[stepKey(s)] || s.door);   // a step inside a building brings its own door
 
 function pickGoal(S) {
   const st = S.c8;
@@ -749,8 +751,8 @@ function pickGoal(S) {
     const step = q.steps.find(x => !S.ok(x.done));
     if (step) steps.push(step);
   }
-  const pick = steps.find(x => (GOALS[stepKey(x)] || [])[0] === st.id) || steps[0];
-  if (pick) { st.goal = GOALS[stepKey(pick)] || null; S.goalText = goalLine(S, pick); }
+  const pick = steps.find(x => (goalOf(x) || [])[0] === st.id) || steps[0];
+  if (pick) { st.goal = goalOf(pick) || null; S.goalText = goalLine(S, pick); }
   else st.goal = S.state.shards >= S.need ? GOALS.never : GOALS['shards>=18'];
 }
 
@@ -762,6 +764,7 @@ function goalLine(S, step) {
   if (k === 'mantles>=3') return st.canoe ? `Paddle to the glowing landings: mantles ${Math.min(3, f.mantles || 0)}/3` : step.text + ': ask the steward for the canoe';
   if (k === 'tribute_done') return st.canoe ? 'Paddle to the blue glow by the palace storehouse' : step.text + ': ask the steward for the canoe';
   if (k === 'steward_paid' && st.canoe) return 'Paddle back to the dock, then report to the steward';
+  if (step.door && st.canoe) return 'Paddle back to the dock, then walk to the storehouse';
   return step.text;
 }
 
@@ -788,6 +791,7 @@ export function goalTarget(S) {
   const [area] = g;
   let what = g[1];
   if (typeof what === 'function') what = what(f, st);
+  if (st.canoe && String(what).startsWith('door:')) what = '@dock';   // land first, then walk there
   if (area && area !== st.id) {
     const ch = nextExit(S, st.id, area), spots = ch && S.exits[ch];
     if (!spots || !spots.length) return null;
@@ -806,6 +810,7 @@ export function goalTarget(S) {
   if (what === '@column') return near(st.columns.filter(o => !onSocket(S, o)).map(o => ({ x: tx(o.x), y: o.y * TILE + 16, h: 52 })));
   if (what === '@tambo') return st.relay ? { ...at(c.relay.tambos[st.relay.leg + 1]), h: 8 } : null;
   if (what === '@shard') return near((S.shards || []).filter(s => !S.state.taken[s.eid] && s.img.active !== false).map(s => ({ x: s.x, y: s.y, h: 14 })));
+  if (String(what).startsWith('door:')) return doorTarget(S, what);
   if (what === '@gate') return S.gate ? { x: S.gate.x, y: S.gate.y, h: 40 } : null;
   const names = [].concat(what);
   return near(S.npcs.filter(n => names.includes(n.def.id) && n.img.visible && n.x > -900).map(n => ({ x: n.x, y: n.y, h: 34 })));

@@ -17,6 +17,7 @@ import { txt, burst, floatText } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
 import { music } from '../../core/music.js';
 import { W, H } from '../../config.js';
+import { doorTarget } from '../../core/indoor.js';
 import { paintCh5Map, ch5Tiles, WATER } from './painter.js';
 import { makeCh5Art, BUILDINGS } from './art.js';
 
@@ -162,6 +163,7 @@ export default class Ch5Mod {
     if (st) {
       const list = Array.isArray(st.to) ? st.to : st.to ? [st.to] : [];
       to = list.find(t => !t.unless || !s.ok(t.unless)) || list[list.length - 1];
+      if (st.door) to = { area: st.door[0], door: st.door[1] };   // a step inside a house (core/indoor.js)
     } else to = s.state.shards >= s.need ? { area: 'baghdad', gate: true } : { shard: true };
     if (!to) return null;
     if (to.shard) {
@@ -192,6 +194,10 @@ export default class Ch5Mod {
     if (to.canal && this.canal) {
       const cs = this.canal.cells;
       return { x: cs.reduce((a, c) => a + c.x, 0) / cs.length, y: cs.reduce((a, c) => a + c.y, 0) / cs.length - 12 };
+    }
+    if (to.door) {
+      const d = doorTarget(s, to.door);
+      return d && { x: d.x, y: d.y - d.h };
     }
     if (to.gate && s.gate) return { x: s.gate.x, y: s.gate.y - 30 };
     if (to.at) return { x: to.at[0] * TILE + 8, y: to.at[1] * TILE - 4 };

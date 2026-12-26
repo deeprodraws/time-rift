@@ -742,6 +742,10 @@
      },
      {
       "text": "Find 3 carvings of the bird of God",
+      "done": "birds>=3"
+     },
+     {
+      "text": "Return to the spirit medium",
       "done": "birds_done"
      }
     ]
@@ -3181,7 +3185,7 @@
        ],
        "id": "medium",
        "at": [
-        24,
+        22,
         16
        ]
       },

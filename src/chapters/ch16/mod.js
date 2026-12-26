@@ -116,6 +116,7 @@ export function enterArea(S, id) {
   Object.assign(st, { id, c, people: [], decor: [], stations: [], carryImg: null, game: null });
   if (!c) { setHud(S, ''); return; }
   const f = flags(S);
+  if (f.unify_won && !f.house_searched) f.house_searched = 1;   // finished before the search was added
 
   // A load does not travel between times and places.
   if (f.carrying && f.carryArea !== id) dropLoad(S);
@@ -297,6 +298,7 @@ const GOALS = {
   mag_met: ['nagasaki', 'magistrate'],
   harbor_played: ['nagasaki', 'magistrate'],
   deshima_seen: ['nagasaki', 'dutch2'],
+  house_searched: ['nagasaki', 'door:33,25'],
   unify_played: ['nagasaki', 'veteran'],
   unify_won: ['nagasaki', 'magistrate'],
   'shards>=15': [null, 'shard'],
@@ -367,6 +369,10 @@ export function goalTarget(S) {
   if (what === 'station') {
     const open = st.stations.filter(s => s.id === STATION_FOR[f.carryItem]);
     return near(open.map(s => ({ x: s.x, y: s.y, h: 18 })));
+  }
+  if (String(what).startsWith('door:')) {   // a building you have to go into
+    const d = (S.doors || []).find(d => d.room.at.join(',') === what.slice(5));
+    return d ? { x: d.x, y: d.top + 16, h: 34 } : null;
   }
   if (what === 'gate') return S.gate ? { x: S.gate.x, y: S.gate.y, h: 40 } : null;
   const names = [].concat(what);

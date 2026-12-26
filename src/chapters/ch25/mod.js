@@ -13,6 +13,7 @@
 // Three co-op jobs use src/core/coop.js. Each has two pads that must be held
 // at the same time. With a friend, stand on both. Alone, the first pad stays
 // down for a while, long enough to run to the other one.
+import { doorTarget } from '../../core/indoor.js';
 import { skipButton } from '../../core/testmode.js';
 import { paintArt } from './art.js';
 import { TILE } from '../../core/tiles.js';
@@ -545,6 +546,7 @@ export const GOALS = {
 };
 
 const stepKey = s => [].concat(s.done)[0];
+const goalOf = s => s && (GOALS[stepKey(s)] || s.door);
 const COOP = k => k.startsWith('c25_coop_');
 
 // The goal line and arrow follow the first unfinished story step in the area
@@ -559,10 +561,10 @@ function pickGoal(S) {
     if (step) steps.push(step);
   }
   const story = steps.filter(x => !COOP(stepKey(x)));
-  const at = list => list.find(x => (GOALS[stepKey(x)] || [])[0] === st.id);
+  const at = list => list.find(x => (goalOf(x) || [])[0] === st.id);
   const here = at(story) || at(steps);
   const pick = here || story.find(x => stepKey(x) !== 'shards>=18' && stepKey(x) !== 'never') || story[0];
-  if (pick) { st.goal = GOALS[stepKey(pick)] || null; S.goalText = pick.text; }
+  if (pick) { st.goal = goalOf(pick) || null; S.goalText = pick.text; }
   else st.goal = S.state.shards >= S.need ? GOALS.never : GOALS['shards>=18'];
   if (st.goal === GOALS['shards>=18'] && S.state.shards >= S.need) st.goal = GOALS.never;
 }
@@ -618,6 +620,7 @@ export function goalTarget(S) {
     const open = st.plates.filter(p => p.job === job && job.m.get('h:' + p.def.role) !== step);
     return near((open.length ? open : st.plates.filter(p => p.job === job)).map(p => ({ x: p.x, y: p.y, h: 8 })));
   }
+  if (String(what).startsWith('door:')) return doorTarget(S, what);
   if (what === 'gate') return S.gate ? { x: S.gate.x, y: S.gate.y, h: 40 } : null;
   const names = [].concat(what);
   return near(S.npcs.filter(n => names.includes(n.def.id) && n.img.visible && n.x > -900).map(n => ({ x: n.x, y: n.y, h: 34 })));

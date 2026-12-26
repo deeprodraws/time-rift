@@ -467,7 +467,7 @@ def zimbabwe():
     for x, y in ((6, 19), (12, 25), (33, 21), (35, 17)): m.deco('c7_hut', x, y, half=1, up=1)
     m.deco('c7_stones', 13, 15)
     m.deco('c7_tree', 3, 13); m.deco('c7_tree', 37, 13); m.deco('c7_tree', 16, 8)
-    m.who('elder', 6, 24); m.who('mason', 14, 16); m.who('medium', 24, 16)
+    m.who('elder', 6, 24); m.who('mason', 14, 16); m.who('medium', 22, 16)
     m.who('king', 29, 17); m.who('kguard', 27, 18); m.who('sofala', 20, 24); m.who('herder', 28, 25)
     m.put(3, 25, 'q')
     m.put(37, 25, '*'); m.put(19, 3, '*')
@@ -609,7 +609,8 @@ QUESTS = [
     {'id': 'stone', 'title': 'The Stone Houses', 'start': 'musa_met', 'steps': [
         {'text': 'Step through the south tear to Zimbabwe', 'done': 'zim_met'},
         {'text': 'Stack a wall with no mortar', 'done': 'wall_done'},
-        {'text': 'Find 3 carvings of the bird of God', 'done': 'birds_done'}]},
+        {'text': 'Find 3 carvings of the bird of God', 'done': 'birds>=3'},
+        {'text': 'Return to the spirit medium', 'done': 'birds_done'}]},
     {'id': 'rift', 'title': 'Hot Ashes', 'start': 'epic_won', 'steps': [
         {'text': 'Collect 16 time shards', 'done': 'shards>=16'},
         {'text': "Enter the rift by the griot's tree", 'done': 'never'}]},

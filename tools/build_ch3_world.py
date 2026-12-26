@@ -413,7 +413,7 @@ def karakorum():
     rows = g.rows()
     npcs = {}
     g.set(26, 33, '@')
-    g.set(26, 10, 'y'); npcs['y'] = {
+    g.set(24, 10, 'y'); npcs['y'] = {
         'name': 'Chinggis Khan', 'sprite': 'chinggis', 'if': ['!east'], 'talk': [
             T('!adv_ask', [
                 'Welcome to Karakorum, my capital. Yes, the palace is a tent. Look at the gilded pillars and say something nice.',
@@ -479,7 +479,7 @@ def karakorum():
                    'Chinggis Khan is dead. It is 1227.',
                    'A kuriltai will meet here at Karakorum to choose the next khagan.'],
               {'set': ['kh_dead'], 'note': 'Chinggis Khan died in 1227. A kuriltai at Karakorum then chose his successor.'}, mark=True)]}
-    g.set(26, 10, 'y')
+    g.set(24, 10, 'y')
     g.set(23, 12, 'o'); npcs['o'] = {
         'name': 'Ogedei Khan', 'sprite': 'ogedei', 'if': ['kh_dead'], 'talk': [
             T('!ogedei', ['I am Ogedei, third son of Chinggis Khan. As my father wished, the kuriltai elected me khagan.',

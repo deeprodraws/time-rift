@@ -476,11 +476,12 @@ NAGASAKI_PEOPLE = {
           ['!mag_met'], True, {'set': ['mag_met'], 'note': 'By the 1640s only a few Dutch and Chinese ships could trade in Japan, and only at Nagasaki. The Dutch were confined to Deshima, a small island in Nagasaki Bay.'}),
         T(["You know how Japan was united, and why we shut out the foreigners. Good.",
            "Take this. And then go, before someone asks where you came from."],
-          ['unify_played', '!unify_won'], True,
+          ['unify_played', 'house_searched', '!unify_won'], True,
           {'set': ['unify_won'], 'shards': 1, 'note': 'Ieyasu banned Christianity in 1614. In 1616 foreign traders were confined to a few cities, and in the 1630s Japanese ships were forbidden to sail overseas.'}),
         T(["First, work the harbor gate for me. Send each ship where our law says it must go."],
           ['mag_met', '!harbor_played'], True, {'mod': 'game:harbor'}),
         T(["Visit Deshima, and the old samurai. Then come back."], ['mag_met', '!unify_played']),
+        T(["My inspector waits in the Dutch House, the southern building on Deshima. Help him search it."], ['unify_played', '!house_searched']),
         T(["Western books are banned here. Christian ideas must not come back in."]),
     ]),
     'dutch2': NPC("Dutch Merchant", 'c16_dutch2', [
@@ -494,7 +495,7 @@ NAGASAKI_PEOPLE = {
            "Put their deeds in order for me, and the closing of our ports too. Then I will know you listened."],
           ['deshima_seen', '!unify_played'], True, {'mod': 'game:unify'}),
         T(["Go to Deshima first and see the Dutch. Then come back to me."], ['mag_met', '!deshima_seen']),
-        T(["Well done. Tell the magistrate."], ['unify_played', '!unify_won']),
+        T(["Well done. Tell the magistrate."], ['unify_played', 'house_searched', '!unify_won']),
         T(["Nobunaga deposed the last Ashikaga shogun in 1573. Hideyoshi sent nearly 150,000 men to Korea, twice. Ieyasu outlived them all."]),
     ]),
     'gunsmith': NPC("Gunsmith", 'c16_gunsmith', [
@@ -616,6 +617,7 @@ QUESTS = [
         {'text': 'Go east and meet the magistrate', 'done': 'mag_met'},
         {'text': 'Mind the harbor gate', 'done': 'harbor_played'},
         {'text': 'Visit the Dutch on Deshima', 'done': 'deshima_seen'},
+        {'text': 'Search the Dutch House', 'done': 'house_searched'},
         {'text': 'Tell the old samurai his story', 'done': 'unify_played'},
         {'text': 'Report to the magistrate', 'done': 'unify_won'}]},
     {'id': 'rift', 'title': 'Follow the Ships', 'start': 'dagama_met', 'steps': [
@@ -770,7 +772,7 @@ def player_text():
     return out
 
 
-MOD_FLAGS = {'harbor_played', 'never', 'carrying', 'crates_done', 'clocks_done', 'zones_played', 'sail_played', 'exam_played', 'unify_played',
+MOD_FLAGS = {'house_searched', 'harbor_played', 'never', 'carrying', 'crates_done', 'clocks_done', 'zones_played', 'sail_played', 'exam_played', 'unify_played',
              'crates', 'clocks'}
 
 

@@ -70,7 +70,7 @@ D reads this list on a live page (`C:\Users\mikic\TimeRiftTodo\Open to-do list.c
   - Details: `data/arena/prompts.json`.
 - [ ] Make teamwork missions for chapters 16 and 18 to 22
   - Chapter 17 has its factory game. Each chapter gets its own kind, and D agrees to the idea first.
-- [ ] Make some quests go inside buildings
+- [x] Make some quests go inside buildings (chapters 1 to 30, merged from `indoor-quests`)
   - One or two per chapter, where going in gives you something you cannot get outside: search a room, hear two sides, see a home before and after, sneak something past an inspector, or start a minigame.
   - First step: one quest in chapter 16. If D likes it, do the rest of 16 to 30, then the earlier chapters.
   - The quest has to teach what it needs. D has not read chapters 16 to 30, so no step may count on knowing the history already.

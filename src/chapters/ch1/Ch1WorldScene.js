@@ -23,6 +23,7 @@ import { floatText, burst } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
 import { music } from '../../core/music.js';
 import { rand, pick, shuffle } from '../../core/util.js';
+import { doorTarget } from '../../core/indoor.js';
 import { ch1Tiles, paintCh1, TILE } from './tiles1.js';
 import { makeCreatures } from './art1.js';
 import { fireDrill, migration, canals, cuneiform } from './games1.js';
@@ -461,7 +462,8 @@ export default class Ch1WorldScene extends WorldScene {
     const here = this.state.area;
     const step = this.currentStep();
     let wants;
-    if (step) wants = (step.where || []).filter(w => this.ok(w.if) && !(w.until && this.ok(w.until)));
+    if (step && step.door) wants = [{ area: step.door[0], door: step.door[1] }];   // a step inside a house (core/indoor.js)
+    else if (step) wants = (step.where || []).filter(w => this.ok(w.if) && !(w.until && this.ok(w.until)));
     else if (this.state.shards >= this.need) {
       if (here === 'cave' && this.gate && Math.hypot(this.gate.x - this.px, this.gate.y - this.py) < 160) return { x: this.gate.x, y: this.gate.y, lift: 40 };
       wants = [{ area: 'city', exit: '}' }];
@@ -496,6 +498,7 @@ export default class Ch1WorldScene extends WorldScene {
   pointFor(w) {
     const near = arr => arr.reduce((b, o) => (!b || this.dist(o) < this.dist(b) ? o : b), null);
     let o = null, lift = 18;
+    if (w.door) { const d = doorTarget(this, w.door); return d ? { x: d.x, y: d.y, lift: d.h } : null; }
     if (w.npc) { o = this.npcs.find(n => n.def.name === w.npc); lift = 44; }
     else if (w.exit) return this.exitPoint(w.exit);
     else if (w.kind === 'lamp') o = near(this.lamps.filter(l => !l.lit));

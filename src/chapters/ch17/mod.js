@@ -21,6 +21,7 @@
 // create, enterArea, update and act (an "act" is {mod: "..."} in the data).
 
 export { overseer as arena } from './overseer.js';
+import { doorTarget } from '../../core/indoor.js';
 import { skipButton } from '../../core/testmode.js';
 import { paintArt, gameBackdrop, paintGround } from './art.js';
 import { dressPanel } from '../ch4/gamepanel.js';
@@ -425,6 +426,7 @@ const GOALS = {
 
 // "c17_coal_done" -> "coal_done", "c17_forces>=3" -> "forces>=3", "shards>=18" -> "shards"
 const stepKey = s => { const k = [].concat(s.done)[0].replace(P, ''); return k.startsWith('shards') ? 'shards' : k; };
+const goalOf = s => s && (GOALS[stepKey(s)] || s.door);
 
 // The goal line and arrow follow the first unfinished step that happens in
 // the area you are in, else the first unfinished step anywhere.
@@ -436,10 +438,10 @@ function pickGoal(S) {
     const step = q.steps.find(x => !S.ok(x.done));
     if (step) steps.push(step);
   }
-  const here = steps.find(x => (GOALS[stepKey(x)] || [])[0] === st.id);
+  const here = steps.find(x => (goalOf(x) || [])[0] === st.id);
   // shards are everywhere: chase them only when nothing else is left
   const pick = here || steps.find(x => stepKey(x) !== 'shards' && stepKey(x) !== 'never') || steps[0];
-  if (pick) { st.goal = GOALS[stepKey(pick)] || null; S.goalText = pick.text; }
+  if (pick) { st.goal = goalOf(pick) || null; S.goalText = pick.text; }
   else st.goal = S.state.shards >= S.need ? GOALS.never : GOALS.shards;
   if (st.goal === GOALS.shards && S.state.shards >= S.need) st.goal = GOALS.never;
 }
@@ -488,6 +490,7 @@ export function goalTarget(S) {
     const open = st.stations.filter(s => s.id === STATION_FOR[f[P + 'carryItem']]);
     return near(open.map(s => ({ x: s.x, y: s.y, h: 18 })));
   }
+  if (String(what).startsWith('door:')) return doorTarget(S, what);
   if (what === 'gate') return S.gate ? { x: S.gate.x, y: S.gate.y, h: 40 } : null;
   const names = [].concat(what);
   return near(S.npcs.filter(n => names.includes(n.def.id) && n.img.visible && n.x > -900).map(n => ({ x: n.x, y: n.y, h: 34 })));

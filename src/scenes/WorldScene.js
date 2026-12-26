@@ -17,6 +17,7 @@
 //
 // Started with the same config BattleScene takes, and hands it on with startCombo added.
 
+import { addIndoorStep } from '../core/indoor.js';
 import { testOn } from '../core/testmode.js';
 import { W, H } from '../config.js';
 import { fitCamera, snap } from '../core/pixel.js';
@@ -82,6 +83,7 @@ export default class WorldScene extends Phaser.Scene {
     const world = chapter.world;
     this.chapter = chapter;
     this.world = world;
+    addIndoorStep(world, +(/^ch(\d+)/.exec(chapter.id || '') || [])[1]);    // quest steps inside buildings (core/indoor.js)
     this.need = world.shardsNeeded || 5;
     this.Z = world.zoom || 1.5;                 // how far the map is zoomed in
     this.VW = W / this.Z; this.VH = H / this.Z;

@@ -13,6 +13,7 @@
 // launch.js imports this file (world.module) and calls boot. WorldScene calls
 // create, enterArea, update and act (an "act" is {mod: "..."} in the data).
 
+import { doorTarget } from '../../core/indoor.js';
 import { skipButton } from '../../core/testmode.js';
 import { paintArt } from './art.js';
 import { TILE } from '../../core/tiles.js';
@@ -914,6 +915,7 @@ const GOALS = {
 };
 
 const stepKey = s => [].concat(s.done)[0];
+const goalOf = s => GOALS[stepKey(s)] || s.door;   // a door: a step inside a house (core/indoor.js)
 
 // The goal line and arrow follow the first unfinished step that happens in
 // the area you are in, else the first unfinished step anywhere.
@@ -925,9 +927,9 @@ function pickGoal(S) {
     const step = q.steps.find(x => !S.ok(x.done));
     if (step) steps.push(step);
   }
-  const pick = steps.find(x => (GOALS[stepKey(x)] || [])[0] === st.id) || steps[0];
+  const pick = steps.find(x => (goalOf(x) || [])[0] === st.id) || steps[0];
   if (pick) {
-    st.goal = GOALS[stepKey(pick)] || null;
+    st.goal = goalOf(pick) || null;
     const say = st.goal && st.goal[2] && st.goal[0] === st.id && st.goal[2](flags(S), st);
     S.goalText = say || pick.text;
   }
@@ -975,6 +977,7 @@ export function goalTarget(S) {
   if (what === 'station') return near(st.stations.filter(s => held(f).includes(s.item)).map(s => ({ x: s.x, y: s.y, h: 18 })));
   if (what === 'ripple') return near(S.items.filter(it => it.def.sprite === 'c4_ripple' && it.img.visible).map(it => ({ x: it.x, y: it.y, h: 16 })));
   if (what === 'shard') return near((S.shards || []).filter(s => !S.state.taken[s.eid] && s.img.active !== false).map(s => ({ x: s.x, y: s.y, h: 14 })));
+  if (String(what).startsWith('door:')) return doorTarget(S, what);
   if (what === 'gate') return S.gate ? { x: S.gate.x, y: S.gate.y, h: 40 } : null;
   const names = [].concat(what);
   return near(S.npcs.filter(n => names.includes(n.def.id) && n.img.visible && n.x > -900).map(n => ({ x: n.x, y: n.y, h: 34 })));

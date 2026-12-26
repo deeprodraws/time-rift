@@ -541,7 +541,7 @@ def portugal():
     m.deco('c9_caravel', 5, 17, solid=False)
     m.put(5, 12, 'p'); m.put(5, 13, 'p')
     m.deco('c9_tower', 28, 6, half=3, up=3)          # Henry's school of navigation
-    m.who('henry', 28, 8); m.who('clerk', 32, 9)
+    m.who('henry', 26, 8); m.who('clerk', 32, 9)
     m.deco('c9_shipyard', 17, 21, half=3, up=2)
     m.deco('c9_hull', 23, 22, half=1, up=0)
     m.who('shipwright', 20, 23)

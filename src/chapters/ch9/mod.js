@@ -28,6 +28,7 @@
 // launch.js imports this file (world.module) and calls boot. WorldScene calls
 // create, enterArea, update and act (an "act" is {mod: "..."} in the data).
 
+import { doorTarget } from '../../core/indoor.js';
 import { skipButton } from '../../core/testmode.js';
 import { paintArt, paintFloor, panelArt } from './art.js';
 import { TILE } from '../../core/tiles.js';
@@ -747,6 +748,7 @@ const GOALS = {
 };
 
 const stepKey = s => [].concat(s.done)[0];
+const goalOf = s => s && (GOALS[stepKey(s)] || s.door);   // a step inside a building brings its own door
 
 // The goal line and arrow follow the first unfinished step that happens in
 // the area you are in, else the next place to visit for the chart.
@@ -760,11 +762,11 @@ function pickGoal(S) {
   }
   // The chart only fills as other places are finished, so it is the goal last.
   const real = steps.filter(x => stepKey(x) !== 'chart>=5');
-  const here = real.find(x => (GOALS[stepKey(x)] || [])[0] === st.id);
-  const away = real.find(x => (GOALS[stepKey(x)] || [])[0]);
+  const here = real.find(x => (goalOf(x) || [])[0] === st.id);
+  const away = real.find(x => (goalOf(x) || [])[0]);
   const pick = here || away || steps[0];
   if (pick) {
-    st.goal = GOALS[stepKey(pick)] || null;
+    st.goal = goalOf(pick) || null;
     S.goalText = pick.text;
     // with a load in your hands, the goal line says where it goes
     const f = flags(S), left = st.stations.filter(s => held(f).includes(s.item) && !f['got_' + s.id]);
@@ -827,6 +829,7 @@ export function goalTarget(S) {
     const spots = S.exits[order[0][1]], e = spots[Math.floor(spots.length / 2)];
     return { x: e.x, y: e.y, h: 6 };
   }
+  if (String(what).startsWith('door:')) return doorTarget(S, what);
   if (what === 'gate') return S.gate ? { x: S.gate.x, y: S.gate.y, h: 40 } : null;
   const names = [].concat(what);
   return near(S.npcs.filter(n => names.includes(n.def.id) && n.img.visible && n.x > -900).map(n => ({ x: n.x, y: n.y, h: 34 })));
