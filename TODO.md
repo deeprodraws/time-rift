@@ -19,7 +19,7 @@ D reads this list on a live page (`C:\Users\mikic\TimeRiftTodo\Open to-do list.c
   - Mainly the dash, the rides, the repainted early chapters and the cutscenes. Needs a new test link first.
   <!-- was: Try the new areas on a real Chromebook -->
   <!-- was: Try the dash and rides on a Chromebook after the next play-test upload -->
-- [ ] Publish the Firebase rules so players can see each other in the tavern
+- [x] Publish the Firebase rules so players can see each other in the tavern
   - Details: `firebase-rules.json`, tavern section.
 - [ ] Listen to all the boss and walking music on loop
   - Note any song with an obvious jump when it restarts, or that gets annoying.
@@ -30,16 +30,20 @@ D reads this list on a live page (`C:\Users\mikic\TimeRiftTodo\Open to-do list.c
   - Details: cast files in `src/portraits/cast`. Known shared faces: two Clerks in ch2, Old Soldier ch20, Serf Woman ch14, Palace Dancer ch15.
 
 ## Being worked on now
-- [ ] Make the worlds of chapters 1 to 15 look better
-  - The early chapter enhancer chat is doing this one chapter at a time.
+- [x] Make the worlds of chapters 1 to 15 look better
+  - All 15 are repainted (2026-12-25).
+  - Details: branch `early-worlds`, already inside `merge-questions`. Reaches the main game when `merge-questions` is merged.
   <!-- live: Next, one chapter at a time -->
   <!-- live: Chapters whose worlds still need to be redone -->
 - [ ] Rebuild the old minigames, one at a time
   - You test each one before the next. Chapter 1's Two Camps is the first and the model for the rest.
   - Details: branch `minigames`.
-- [ ] Finish the music for chapters 24 to 30
+- [ ] Finish the music for chapters 25 to 30
+  - Chapter 24 is done. So are 25 walking, 30 walking and the 30 boss.
   - You pick version A or B for each song. The free plan allows 5 downloads a day.
   - Details: branch `music-2`, `src/core/soundtrack.js`. Early chapters also have songs left to download, but 16 to 30 come first.
+  <!-- was: Finish the music for chapters 24 to 30 -->
+  <!-- was: Download and wire the rest of chapters 25 to 30 -->
 - [x] Add real sounds to the Knowledge Arena hall (done 2026-12-24 on branch arena-net)
   - Details: branch `arena-art`, `src/arena/hallsfx.js`. D said yes to ElevenMusic sounds on Dec 23.
   <!-- was: Hall sounds are made in code for now -->
@@ -54,6 +58,7 @@ D reads this list on a live page (`C:\Users\mikic\TimeRiftTodo\Open to-do list.c
   - They were finished on Dec 16 but never made it into the game.
   - Details: `cutscenes-29` @ 17e3edb and `later-fixes` @ 47a6465. Both merge without conflicts.
 - [x] Add the harder quiz questions
+  <!-- was: Harder quiz questions: put `harder-questions` into -->
   - Four close answer choices and longer timers, in every chapter. D said yes.
   - Details: branch `harder-questions`. It also brought in the repainted chapters 1 to 15 (`early-worlds`).
 - [ ] Try the courtroom minigame, then decide if it goes in
@@ -61,14 +66,10 @@ D reads this list on a live page (`C:\Users\mikic\TimeRiftTodo\Open to-do list.c
   - Details: branch `courtroom`, dev page `tools/court`. Not browser-tested.
 
 ## Still to build
-- [ ] Listen again to the changed sounds
-  - Open the review page and pick "Changed, listen again". Details: `tools/review.html`.
-- [ ] Make the remaining sound effects on ElevenMusic, about 25 a day
-  - Details: names, lengths and prompts in `tools/sfx_next.json`.
-- [ ] Add the chapter 17 echo sounds to the game
-  - Details: made already (echoNear, echoSpeak, echoRemember, echoFade, echoKind). Wire them into `src/core/echoes.js` and `answer()` in `WorldScene.js` once `echoes` is merged. Both use E, so check that too.
-- [ ] Sounds for the minigames and the Knowledge Arena
-- [ ] Hear multiplayer join and leave, the Codex, and getting on and off rides in the running game
+- [ ] Remove the PixelLab sprites, except the heroes and the Dig Buddies
+  - Found so far: 15 people in chapters 16 to 22 (such as Gandhi, Bismarck and Robespierre), the Codex's Lantern Keeper and probably Suleyman.
+  - Each one needs a sprite drawn in the game's own style in its place, so nobody goes missing.
+  - Details: `assets/people/npcs.png` and `npcs.json` (loaded in `BootScene.js`, made by `tools/import_npcs.py`), `keeper.png`, `suleyman.png`, `suleyman_u.png`. Keep every hero file and `buddies.png`. Check whether each key already has painted art underneath, since the PixelLab picture wins over it today.
 - [ ] Make the whole game run faster on Chromebooks
   - Measure every chapter, minigame, boss and cutscene, then fix the slowest first. Nothing should look different.
   - Already sped up: the cart race and the era jump. The mill town stutters are being fixed now.
@@ -76,6 +77,18 @@ D reads this list on a live page (`C:\Users\mikic\TimeRiftTodo\Open to-do list.c
 - [x] Write about 40 more questions for the Knowledge Arena (done 2026-12-24: 181 questions on branch arena-net)
   - It has 21, so they repeat quickly.
   - Details: `data/arena/prompts.json`.
+- [ ] Listen again to the changed sounds
+  <!-- was: SFX: D listens again to the changed ones -->
+- [ ] Make the remaining sound effects on ElevenMusic, about 25 a day
+  - Details: names, lengths and prompts in `tools/sfx_next.json` on branch `sfx`.
+  <!-- was: SFX: make the rest on ElevenMusic, 25 a day -->
+  <!-- was: SFX for everything in the game -->
+- [ ] Add the chapter 17 echo sounds to the game
+  <!-- was: SFX: chapter 17 echoes -->
+- [ ] Sounds for the minigames and the Knowledge Arena
+  <!-- was: SFX for the minigames and the Knowledge Arena -->
+- [ ] Hear multiplayer join and leave, the Codex, and getting on and off rides in the running game
+  <!-- was: SFX: hear multiplayer join/leave, the Codex -->
 - [ ] Make teamwork missions for chapters 16 and 18 to 22
   - Chapter 17 has its factory game. Each chapter gets its own kind, and D agrees to the idea first.
 - [x] Make some quests go inside buildings (chapters 1 to 30, merged from `indoor-quests`)
@@ -91,10 +104,10 @@ D reads this list on a live page (`C:\Users\mikic\TimeRiftTodo\Open to-do list.c
 - [ ] Put it on the live site, after D says yes
 
 ## Small or paused
-- [ ] Count the characters in the game and what PixelLab sprites for them would cost
 - [ ] Bring back your old saved games in Chrome
   - Details: localhost:8080, `__backup` key.
-- [ ] Fix the scripts that build chapters 4 and 6 to 10
+- [x] Fix the scripts that build chapters 4 and 6 to 10
+  - Done 2026-12-24, merge `b810878`. The notes below are from before the fix.
   - Players never see this.
   - Details: they do not match the chapter JSON, so do not rerun them. A fix is in `11e4534` on the old local `all-chapters`, but it was made with the rejected one-trip chores.
 - [ ] Decide whether to keep three old test tools
