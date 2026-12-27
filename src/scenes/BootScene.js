@@ -6,6 +6,8 @@ import { makePlaceholders } from '../core/textures.js';
 import { makePeople } from '../core/people.js';
 import { txt } from '../core/ui.js';
 import { W, H } from '../config.js';
+import { askedBoss } from '../bossfight/index.js';
+import { startChapter } from '../core/launch.js';
 
 export default class BootScene extends Phaser.Scene {
   constructor() { super('Boot'); }
@@ -32,6 +34,7 @@ export default class BootScene extends Phaser.Scene {
       makePeople(this);          // first, so these win over the older 16x16 placeholders
       makePlaceholders(this);
       if (window.TR_DEMO === 'codex') import('../progress/demo.js').then(m => m.startCodexDemo(this));
+      else if (askedBoss()) startChapter(this, this.cache.json.get('chapterIndex').chapters.find(c => c.id === askedBoss()), 'knight', { story: false });
       else this.scene.start('Menu');
       if (window.trLoaded) window.trLoaded();
     };
