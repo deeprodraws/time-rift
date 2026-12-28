@@ -30,6 +30,12 @@ D reads this list on a live page (`C:\Users\mikic\TimeRiftTodo\Open to-do list.c
   - Details: cast files in `src/portraits/cast`. Known shared faces: two Clerks in ch2, Old Soldier ch20, Serf Woman ch14, Palace Dancer ch15.
 
 ## Being worked on now
+- [ ] Make 6 new heroes for the Deep Archive
+  - Captain and Blacksmith are made but not downloaded. Miner, Scribe, Explorer and Inventor are left. Then all six go into the game with the four skin colors.
+  <!-- was: More heroes: SpriteLabs makes them. Then rides, seated poses -->
+- [ ] Finish the Break the Boss fights for all 30 chapters
+  - Chapters 1 to 8 and 15 are done. 9 to 12 are next. These replace the 15 older boss fights for chapters 16 to 30.
+  - Details: branch `break-the-boss` (babc46e). The older fights are on `arena-coop`. Test each one solo and in multiplayer.
 - [x] Make the worlds of chapters 1 to 15 look better
   - All 15 are repainted (2026-12-25).
   - Details: branch `early-worlds`, already inside `merge-questions`. Reaches the main game when `merge-questions` is merged.
@@ -49,10 +55,10 @@ D reads this list on a live page (`C:\Users\mikic\TimeRiftTodo\Open to-do list.c
   <!-- was: Hall sounds are made in code for now -->
 
 ## Finished work to add to the game
-- [ ] Add the 15 new boss fights for chapters 16 to 30
-  - They work for 1 to 4 players. They need a play-test first.
-  - Details: branch `arena-coop`, designs on `boss-designs`.
-- [ ] Add the new music for chapters 17 to 24
+- [x] Put all the finished work together into one game
+  - Done on Dec 28 as a test copy. It is not on the live site. Work that other chats have not saved yet still has to be added later.
+  - Details: branch `all-together`, not pushed. Holds `merge-tavern`, `origin/all-chapters`, `front-page`, `echoes`, `music-2`, `minigames` and `break-the-boss` (chapters 1 to 8 and 15).
+- [x] Add the new music for chapters 17 to 24
   - Details: branch `music-2`.
 - [x] Add the repainted cutscenes for chapters 29 and 30
   - They were finished on Dec 16 but never made it into the game.
@@ -66,13 +72,15 @@ D reads this list on a live page (`C:\Users\mikic\TimeRiftTodo\Open to-do list.c
   - Details: branch `courtroom`, dev page `tools/court`. Not browser-tested.
 
 ## Still to build
-- [ ] Remove the PixelLab sprites, except the heroes and the Dig Buddies
+- [ ] Give the new heroes riding and sitting poses, cutscene close-ups, a joining cutscene and boss fight roles
+  - Starts after the six heroes are in the game.
+- [x] Remove the PixelLab sprites, except the heroes and the Dig Buddies
   - Found so far: 15 people in chapters 16 to 22 (such as Gandhi, Bismarck and Robespierre), the Codex's Lantern Keeper and probably Suleyman.
   - Each one needs a sprite drawn in the game's own style in its place, so nobody goes missing.
   - Details: `assets/people/npcs.png` and `npcs.json` (loaded in `BootScene.js`, made by `tools/import_npcs.py`), `keeper.png`, `suleyman.png`, `suleyman_u.png`. Keep every hero file and `buddies.png`. Check whether each key already has painted art underneath, since the PixelLab picture wins over it today.
 - [ ] Make the whole game run faster on Chromebooks
   - Measure every chapter, minigame, boss and cutscene, then fix the slowest first. Nothing should look different.
-  - Already sped up: the cart race and the era jump. The mill town stutters are being fixed now.
+  - Already sped up: the cart race and the era jump. So are the maps in chapters 16 to 21, including the mill town. The rest has not been measured.
   - Details: usual causes so far are repainting a whole map at once and drawing hundreds of thin strips every frame. Bake still things into one picture. Target is a 4GB Chromebook.
 - [x] Write about 40 more questions for the Knowledge Arena (done 2026-12-24: 181 questions on branch arena-net)
   - It has 21, so they repeat quickly.
