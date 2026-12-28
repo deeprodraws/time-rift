@@ -46,6 +46,24 @@ export const LEARN = {
 
   // The old samurai at Nagasaki. Put each story in order.
   unify: {
+    party: 'castle',
+    // the castle only climbs the two Japan stories, so its results page skips Portugal
+    partyLearn: [
+      "Nobunaga, then Hideyoshi, then Ieyasu united Japan",
+      "Ieyasu became shogun in 1603, and his family ruled from Edo",
+      "Japan banned Christianity in 1614 and kept only Dutch and Chinese traders",
+    ],
+    // the story pages of Castle Climb, checked against textbook pages 427 to 430
+    teach: [
+      { h: 'Japan at war with itself', t: "It is about 1550. For many years, Japan's great warrior families have fought each other, and nobody wins. There is still a shogun, the general who should rule all of Japan. But he rules in name only.",
+        facts: [['Samurai', "Japan's warriors."], ['Daimyo', 'A lord who rules his own region.'], ['Ashikaga', 'The old family of shoguns, now weak.']] },
+      { h: 'Three men unite Japan', t: 'Three leaders, one after another, end the wars. Nobunaga starts it, with daring attacks and new guns. His best general, Hideyoshi, carries on. Last comes Ieyasu. His family, the Tokugawa, will rule from the city of Edo, now called Tokyo.',
+        facts: [['Nobunaga', 'Bold lord, among the first to use many guns.'], ['Hideyoshi', "A peasant's son who rose to the very top."], ['Ieyasu  (ee-YAH-soo)', 'Named shogun in 1603. His family stays in power.']] },
+      { h: 'Strangers from the sea', t: 'Meanwhile, sailors from Portugal are shipwrecked on Kyushu. More ships follow. They bring guns, clocks and priests, and many Japanese become Christians. The rulers start to worry. Will these people still obey us? Will Europe send an army next?',
+        facts: [['Kyushu', "The southernmost of Japan's main islands."], ['Missionary', 'Someone sent to spread a religion.']] },
+      { h: 'The doors close', t: "So, step by step, Japan's rulers shut the country. First they turn on the missionaries, then on the whole religion, then they keep Japan's own ships at home. In the end only a few Chinese and Dutch ships may come, to one single port.",
+        facts: [['Deshima', 'A tiny island in Nagasaki Bay, for the Dutch.']] },
+    ],
     mode: "order",
     goal: "Put each story in order",
     time: 9,
@@ -68,7 +86,7 @@ export const LEARN = {
       },
       {
         title: "Japan closes its doors",
-        after: "Japan stayed closed to the West for about two centuries.",
+        after: "Japan stayed closed to the West for nearly two and a half centuries.",
         steps: [
           // 2189: in 1543 shipwrecked Portuguese reached Kyushu
           { t: "Portuguese reach Kyushu", why: "Shipwrecked Portuguese sailors reached Kyushu in 1543." },

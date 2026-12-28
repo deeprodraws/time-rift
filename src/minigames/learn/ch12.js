@@ -5,6 +5,7 @@ export const LEARN = {
   // that fits the call: the Spanish fleet's cargo, Brazil's exports, or goods that stayed
   // in the Americas. Traps are true goods from the other two groups.
   convoy: {
+    party: 'fleet',
     mode: "lanes",
     scene: "sea",
     sprite: "ff_ship",
@@ -38,7 +39,7 @@ export const LEARN = {
           // p-19: at first only the dyewood trees in the forests drew interest
           { t: "Dyewood", why: "At first the only thing in Brazil that drew the Portuguese was dyewood." },
           // p-20: Brazil was the world's leading sugar producer for most of a century
-          { t: "Plantation sugar", why: "Brazil was the world's leading sugar producer, worked by enslaved Africans." },
+          { grim: true, t: "Plantation sugar", why: "Brazil was the world's leading sugar producer, worked by enslaved Africans." },
           // p-21: gold strikes in Minas Gerais started a gold rush
           { t: "Minas Gerais gold", why: "Gold strikes in Minas Gerais made Brazil the West's biggest gold source." },
           // p-21: the discovery of gold and later of diamonds

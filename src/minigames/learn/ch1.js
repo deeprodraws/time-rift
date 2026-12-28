@@ -5,7 +5,7 @@ export const LEARN = {
   // The Firekeeper in the Neolithic shelter. Section 1.2 asks how farming
   // societies differed from hunting and gathering ones, so sort by that.
   firedrill: {
-    mode: 'sort',
+    mode: 'sort', party: 'camps',
     goal: 'Hunter-gatherer life or farming life? Sort each one.',
     bins: ['Hunter-gatherers', 'Farming societies'],
     count: 10,
@@ -51,7 +51,7 @@ export const LEARN = {
   // The Scribe Teacher in the Sumerian city. Match each feature of early
   // civilization (section 1.3) to what it did.
   cuneiform: {
-    mode: 'match',
+    mode: 'match', party: 'carts',
     goal: 'Match each piece of civilization to what it did',
     left: 'Invention',
     right: 'What it brought',
@@ -89,7 +89,7 @@ export const LEARN = {
   // The Canal Overseer. Rebuild the chains that run from farming to
   // civilization, as section 1.2 and 1.3 tell them.
   canals: {
-    mode: 'order',
+    mode: 'order', party: 'canals',
     goal: 'Put each chain in order, cause first',
     rounds: 2,
     chains: [

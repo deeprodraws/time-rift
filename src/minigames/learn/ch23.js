@@ -57,7 +57,7 @@ export const LEARN = {
         ],
       },
       {
-        title: 'Stalin\'s revolution',
+        grim: true, title: 'Stalin\'s revolution',
         steps: [
           { t: 'Lenin dies', why: 'Lenin\'s death opened a struggle for leadership.' },
           { t: 'Stalin wins the struggle', why: 'Stalin beat Trotsky and took control of the party.' },

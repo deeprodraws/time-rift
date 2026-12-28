@@ -26,6 +26,7 @@ import { sfx } from '../core/sfx.js';
 import { shuffle, clamp } from '../core/util.js';
 import { laneScene, SCENE_LANES, SCENE_LANE_H } from '../fight/lanescene.js';
 import { progressHook } from '../progress/hooks.js';
+import { partyFor, playParty } from './party/index.js';
 
 const C = {
   ink: '#f3ecdc', gold: '#ffd75e', soft: '#c9b8ff', good: '#7ad65a', bad: '#ff8a8a', dim: '#9c96c8',
@@ -38,7 +39,11 @@ const L = 48, R = 432, MID = (L + R) / 2, TOP = 80, BOT = 214;
 // time to read a reason
 const readMs = s => clamp(1200 + String(s).length * 50, 3000, 7000);
 
-export function playLearn(S, root, spec, onEnd) {
+// Most kinds are played as an arcade game now (src/minigames/party/), alone or with
+// the friends in your room. The cards below stay as the slow version: it is offered
+// after a loss, and `card: true` in a spec keeps a quiz on cards.
+export function playLearn(S, root, spec, onEnd, o = {}) {
+  if (!o.cards && partyFor(spec)) return playParty(S, root, spec, onEnd, () => playLearn(S, root, spec, onEnd, { cards: true }));
   const E = {
     S, root, spec, over: false, hearts: spec.hearts || 3, score: 0, streak: 0, best: 0,
     mistakes: 0, right: 0, layer: null, keys: [], ticks: [], timers: [],

@@ -1,0 +1,20 @@
+// node starslook.mjs : staged pictures of Stars over Dadu: high up with a star, the fire dragon, a finished constellation, a wrong launch.
+import fs from 'node:fs';
+import { open, ev, sleep, done } from './play.mjs';
+const DIR = (process.env.SHOTS || process.env.TEMP + '/timerift-shots').replace(/\\/g, '/') + '/lf/';
+setTimeout(async () => { console.log('took too long'); await done(); }, 54000);
+process.on('unhandledRejection', async e => { console.log('failed:', String(e).slice(0, 600)); await done(); });
+await open(`http://127.0.0.1:8172/tools/party.html?ch=4&k=stars`);
+for (let i = 0; i < 200 && !(await ev(`return !!(window.__learn&&window.__learn.party)`)); i++) await sleep(150);
+await ev(`window.P=__learn.party;var G=window.G=timeRift;G.loop.sleep();const R0=G.scene.render;G.scene.render=()=>{};window.T=performance.now();window.adv=(sec)=>{for(let i=0;i<sec*60;i++){T+=1000/60;G.step(T,1000/60)}};window.grab=()=>{G.scene.render=R0;T+=1;G.step(T,1);G.scene.render=()=>{};return G.canvas.toDataURL('image/png')};
+window.put=(x,i)=>{const m=P.me,q=P.game.PLATS[i];Object.assign(m,{x,y:q.y,on:q,vx:0,vy:0,stun:0});P.game.move(P,m,0.001)};
+window.give=b=>{const m=P.me;if(m.carry!=null){m.carry=null}const c=Object.values(P.stars).find(c=>c.item.b===b&&(c.st==='rest'||c.st==='fall'));if(!c)return 0;m.carry=c.id;m.got=0;P.game.taken(P,c);return 1};P.lobbyAt=0;P.go();adv(9)`);
+const snap = async n => fs.writeFileSync(`${DIR}look_${n}.png`, Buffer.from((await ev(`return grab()`)).split(',')[1], 'base64'));
+await ev(`put(330,14);give(1)||give(0);adv(.9)`); await snap('1high');
+await ev(`P.figs[1].lit=6;P.me.carry!=null&&(P.stars[P.me.carry].item=P.facts.items.find(i=>i.b===1));P.game.act(P,P.me);adv(.3)`); await snap('2fly'); await ev(`adv(1.1)`); await snap('3alive');
+await ev(`put(110,13);give(1)||give(2);adv(.5);P.stars[P.me.carry].item=P.facts.items.find(i=>i.b===2);P.game.act(P,P.me);adv(.75)`); await snap('4wrong');
+await ev(`P.figs[0].alive=3;P.figs[2].alive=3;adv(.5)`); await snap('5alive');
+await ev(`const r=P.runs.find(r=>r.t>P.t);put(420,11);while(P.t<r.t-1)adv(.05);put(420,r.y<200?11:6);`); await snap('6warn');
+await ev(`const r=P.runs.find(r=>r.t>P.t);P.me.safe=999;while(P.t<r.t+1.7)adv(.05)`); await snap('7dragon');
+await ev(`put(320,1);P.me.x=245;P.me.y=286;adv(.7)`); await snap('8low');
+await ev(`P.camX`); await done();

@@ -52,12 +52,31 @@ export const LEARN = {
 
   // The schoolmaster in Calcutta. Match each name to what it was. (18.1.3 and 18.1.5)
   reform: {
+    party: 'elephants',
     mode: "match",
     goal: "Match each name to what it was",
     left: "Name",
     right: "What it was",
     count: 5,
     rounds: 2,
+    // before the Elephant Cup (18.1.2, 18.1.3 and 18.1.5)
+    teach: [
+      { h: "A company moves in",
+        t: "In the 1700s many different princes ruled India. The British East India Company came to trade, from three port towns. When the old Mughal Empire fell apart, the princes fought each other. The company joined in, and kept taking more land.",
+        facts: [["Presidencies", "The three areas Britain ruled directly"]] },
+      { h: "A battle won with gold",
+        t: "In 1757 the company fought the teenage ruler of rich Bengal, at a place called Plassey. It had under 3,000 men against almost 50,000. But it had secretly paid his top general not to help him.",
+        facts: [["Robert Clive", "He led the British side, and made the secret deals"], ["Sepoys", "Indian soldiers in the company's army"]] },
+      { h: "Who is in charge now?",
+        t: "The company now ruled Bengal. Its men, called nabobs, got rich by cheating. In 1770 a famine there killed up to a third of the people. Britain then made stricter rules for the company.",
+        facts: [["British Raj", "The name for British rule in India"], ["Princely States", "Princes kept the throne, watched by British agents"], ["Lord Cornwallis", "Fought cheating, but kept Indians out of power"]] },
+      { h: "Changing India",
+        t: "In the 1800s some British people wanted to remake India. Many looked down on its old learning. Later, Indians used ideas from British schools to demand freedom.",
+        facts: [["Thomas Macaulay", "Wanted schools that taught in English"], ["Utilitarians", "Followers of the thinkers Bentham and Mill"], ["Evangelicals", "Keen Christians who fought the slave trade"]] },
+      { h: "Ending a cruel custom",
+        t: "In some Hindu families of high rank, a widow was burned on her husband's funeral fire. Educated Indians and the British worked together to stop it, and it was outlawed in the 1830s.",
+        facts: [["Sati", "The burning of a widow at her husband's funeral"], ["Ram Mohan Roy", "An Indian leader who fought to end sati"]] },
+    ],
     pairs: [
       { a: "Robert Clive", b: "Victor at Plassey", why: "Robert Clive was the architect of the British victory at Plassey in 1757." },
       { a: "Sepoys", b: "Indian troops of the British", why: "Sepoys were Indian soldiers who served the British East India Company." },
@@ -66,8 +85,8 @@ export const LEARN = {
       { a: "Princely States", b: "Lands of allied princes", why: "In the Princely States, Indian rulers kept their thrones and British agents watched them." },
       { a: "Nabobs", b: "Got rich quick in India", why: "Nabobs went to India briefly and made fortunes through graft and exploitation." },
       { a: "Lord Cornwallis", b: "Reformer of the 1790s", why: "In the 1790s Lord Cornwallis cleaned up the courts and checked corruption." },
-      { a: "Sati", b: "Burning of a widow", why: "Sati was the burning of a Hindu widow on her husband's funeral pyre." },
-      { a: "Ram Mohan Roy", b: "Indian foe of sati", why: "Ram Mohan Roy, a Western-educated Indian leader, worked with the British to outlaw sati." },
+      { a: "Sati", b: "Burning of a widow", why: "Sati was the burning of a Hindu widow on her husband's funeral pyre.", solemn: true },
+      { a: "Ram Mohan Roy", b: "Indian foe of sati", why: "Ram Mohan Roy, a Western-educated Indian leader, worked with the British to outlaw sati.", solemn: true },
       { a: "Thomas Macaulay", b: "Pushed English schools", why: "Macaulay wanted English-language schools for the children of the Indian elite." },
       { a: "Utilitarians", b: "Followers of Bentham and Mill", why: "Utilitarians such as Jeremy Bentham and James Mill pushed British ways on India." },
       { a: "Evangelicals", b: "Led fight on slave trade", why: "Evangelicals led the struggle to end the slave trade and called for reform in India." },

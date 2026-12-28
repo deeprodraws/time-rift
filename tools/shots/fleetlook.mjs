@@ -1,0 +1,23 @@
+// node fleetlook.mjs [names] : staged pictures of Treasure Fleet: each harbor (new, and rich), a broadside, a wrong delivery, a waterspout, the islands.
+import fs from 'node:fs';
+import { open, ev, sleep, done } from './play.mjs';
+const DIR = (process.env.SHOTS || process.env.TEMP + '/timerift-shots').replace(/\\/g, '/') + '/lf/', want = (process.argv[2] || '').split(',').filter(Boolean);
+setTimeout(async () => { console.log('took too long'); await done(); }, 54000);
+process.on('unhandledRejection', async e => { console.log('failed:', String(e).slice(0, 600)); await done(); });
+await open(`http://127.0.0.1:8172/tools/party.html?ch=12&k=convoy`);
+for (let i = 0; i < 200 && !(await ev(`return !!(window.__learn&&window.__learn.party)`)); i++) await sleep(150);
+await ev(`window.P=__learn.party;var G=window.G=timeRift;G.loop.sleep();const R0=G.scene.render;G.scene.render=()=>{};window.T=performance.now();const D0=Date.now()-T;Date.now=()=>Math.round(D0+T);window.adv=(sec)=>{for(let i=0;i<sec*60;i++){T+=1000/60;G.step(T,1000/60)}};window.grab=()=>{G.scene.render=R0;T+=1;G.step(T,1);G.scene.render=()=>{};return G.canvas.toDataURL('image/png')};
+P.lobbyAt=0;P.go();P.players.slice(1).forEach(p=>{p.bot=true});P.game={...P.game,bot(){} };adv(4);
+window.put=(x,y,a,s=.0)=>{const m=P.me;Object.assign(m,{x,y,ang:a,sail:s,vx:0,vy:0,kx:0,ky:0,stun:0,cool:0,twirl:0,off:[0,0,0]});P.lead=[0,0];P.game.look0(P)};
+window.give=b=>{const m=P.me,c=Object.values(P.cargo).find(c=>c.item.b===b&&c.st==='float');if(!c)return 0;m.carry=c.id;m.got=0;P.game.taken(P,c);return 1}`);
+const snap = async n => { if (!want.length || want.some(w => n.startsWith(w))) fs.writeFileSync(`${DIR}look_${n}.png`, Buffer.from((await ev(`return grab()`)).split(',')[1], 'base64')); };
+await ev(`put(1040,300,-.3,.8);adv(.35)`); await snap('1spain');
+await ev(`put(1020,650,-.1,.8);adv(.35)`); await snap('2brazil');
+await ev(`put(340,470,2.9,.8);adv(.35)`); await snap('3port');
+await ev(`put(330,410,3,.6);const o=P.players[1];Object.assign(o,{x:395,y:480,ang:2.8,sail:.8,carry:null});P.game.act(P,P.me);adv(.32)`); await snap('4fire'); await ev(`adv(.25)`); await snap('5hit');
+await ev(`for(let i=0;i<8;i++)for(let k=0;k<3;k++)P.game.grow(P,k);put(1085,330,-.9,.6);give(0);adv(1.2)`); await snap('6spainrich');
+await ev(`put(1040,630,.2,.8);give(1);adv(1.4)`); await snap('7brazilrich');
+await ev(`put(360,440,3,.8);give(0);adv(1.55)`); await snap('8portwrong');
+await ev(`while(P.t<P.storms[0].t-2.4)adv(.1);const s=P.spouts.find(s=>s.s);put(s.x-140,s.y+20,.4,.3);adv(1.7)`); await snap('9warn'); await ev(`const s=P.spouts.find(s=>s.s);put(s.x-70,s.y+30,.4,.9);adv(1.1)`); await snap('9zspout');
+await ev(`put(610,560,-.6,1);adv(.6)`); await snap('b1'); await ev(`put(470,330,2,1);adv(.6)`); await snap('b2'); await ev(`put(820,640,.4,1);adv(.6)`); await snap('b3'); await ev(`put(150,90,.4,1);adv(.6)`); await snap('b4');
+await done();

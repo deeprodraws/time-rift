@@ -130,37 +130,53 @@ export const LEARN = {
 
   // The reporter in Panama. Match each name to what it was.
   uncle: {
+    party: 'bigdig',
     mode: "match",
     goal: "Match each name to what it was",
     left: "Name",
     right: "What it was",
     count: 5,
     rounds: 2,
+    // before the Big Dig (19.3, 19.3.3, 19.4.4 and 19.4.5)
+    teach: [
+      { h: "Hands off, Europe!",
+        t: "By the 1820s most of Latin America had broken free from Spain and Portugal. The United States warned Europe not to come back. Later it wanted land itself. After a war in the 1840s it took about half of Mexico.",
+        facts: [["Monroe Doctrine", "The U.S. warning to Europe in 1823"], ["Manifest destiny", "The U.S. belief that it should reach from coast to coast"]] },
+      { h: "The war of 1898",
+        t: "Cuba and Puerto Rico were Spain's last colonies in the Americas. Many Cubans had long fought to be free. In 1898 the United States went to war with Spain and occupied both islands. Cuba became independent in 1902, but under hard U.S. conditions.",
+        facts: [["Jose Marti", "A Cuban writer who had to live outside his country"], ["Puerto Rico", "The United States kept this island"]] },
+      { h: "One man runs Mexico",
+        t: "Porfirio Diaz ruled Mexico for 35 years. Foreign money built mines and railroads, and some people grew rich. Poor farmers paid the price, and people who spoke against him were arrested or driven out.",
+        facts: [["Rurales", "His police force in the countryside"], ["Cientificos", "His advisors, who wanted to run Mexico by science"]] },
+      { h: "A short cut for ships",
+        t: "The United States wanted a canal between two oceans, through Panama, which belonged to Colombia. Colombia held back. So the United States helped Panama break away, and got wide rights over the canal.",
+        facts: [["Theodore Roosevelt", "The U.S. president who pushed for the canal"], ["Jose Enrique Rodo", "A writer from Uruguay who criticized U.S. culture"]] },
+    ],
     pairs: [
       // 19.3: the Monroe Doctrine of 1823
-      { a: "Monroe Doctrine", b: "Europe, keep out (1823)", why: "In 1823 it called any new European colonizing in the Americas unfriendly." },
+      { a: "Monroe Doctrine", b: "Europe, keep out (1823)", why: "In 1823 the U.S. told Europe: no new colonies in the Americas." },
       // 19.3.3: manifest destiny
       { a: "Manifest destiny", b: "Rule from coast to coast", why: "Manifest destiny was the U.S. belief that it should rule from coast to coast." },
       // 19.4.5: war between Spain and the United States in 1898
-      { a: "Spanish-American War", b: "Fought over Cuba in 1898", why: "The war of 1898 centered on Cuba and Puerto Rico." },
+      { a: "Spanish-American War", b: "Fought over Cuba in 1898", why: "In 1898 the U.S. fought Spain over Cuba and Puerto Rico, and won." },
       // 19.4.5: the canal was opened to traffic in 1914
-      { a: "Panama Canal", b: "Opened in 1914", why: "The Panama Canal opened to traffic in 1914." },
+      { a: "Panama Canal", b: "Opened in 1914", why: "Opened in 1914, it joined the Atlantic and Pacific oceans for ships." },
       // 19.4.5: journalist and poet Jose Marti
-      { a: "Jose Marti", b: "Cuban poet in exile", why: "Jose Marti, a journalist and poet, kept up Cuba's struggle from exile." },
+      { a: "Jose Marti", b: "Cuban poet in exile", why: "Marti, a journalist and poet, worked from abroad to free Cuba from Spain." },
       // 19.4.5: Rodo's essay Ariel (1900)
-      { a: "Jose Enrique Rodo", b: "Wrote Ariel", why: "Rodo's essay Ariel set Hispanic spirit against U.S. materialism." },
+      { a: "Jose Enrique Rodo", b: "Wrote Ariel", why: "Rodo's essay Ariel said Latin America valued the spirit, and the U.S. money." },
       // 19.4.5: Theodore Roosevelt was a major force behind the canal
-      { a: "Theodore Roosevelt", b: "Force behind the canal", why: "President Theodore Roosevelt was a major force behind the canal." },
+      { a: "Theodore Roosevelt", b: "Force behind the canal", why: "Roosevelt was the U.S. president who pushed hard to get the canal built." },
       // 19.4.4: Diaz dominated politics for 35 years
-      { a: "Porfirio Diaz", b: "Ran Mexico for 35 years", why: "Porfirio Diaz dominated Mexican politics for 35 years." },
+      { a: "Porfirio Diaz", b: "Ran Mexico for 35 years", why: "Diaz was the strongman of Mexican politics for 35 years." },
       // 19.4.4: cientificos
-      { a: "Cientificos", b: "Advisors who loved science", why: "The cientificos were Diaz's advisors, shaped by positivist ideas." },
+      { a: "Cientificos", b: "Advisors who loved science", why: "These advisors of Diaz wanted to run Mexico's economy in a scientific way." },
       // 19.4.4: the Rurales, a national police force
       { a: "Rurales", b: "Police of the countryside", why: "The Rurales were the police force that kept order in rural Mexico." },
       // 19.4.5: Puerto Rico
-      { a: "Puerto Rico", b: "Annexed after 1898", why: "The United States annexed Puerto Rico after the war with Spain." },
+      { a: "Puerto Rico", b: "Annexed after 1898", why: "Annexed means taken over: the U.S. took Puerto Rico after the war with Spain." },
       // 19.4.5: Colombia proved reluctant
-      { a: "Colombia", b: "Lost Panama", why: "Panama split from Colombia with U.S. backing." },
+      { a: "Colombia", b: "Lost Panama", why: "Panama was part of Colombia until it broke away with U.S. help." },
     ],
     learn: [
       "The war of 1898 opened the Caribbean to direct U.S. involvement",

@@ -6,7 +6,7 @@ export const LEARN = {
   // The Persian astronomer at Dadu. Kubilai kept Mongols apart in some ways,
   // took up Chinese ways in others, and leaned on experts from Muslim lands.
   stars: {
-    mode: 'sort',
+    mode: 'sort', party: 'stars',
     goal: "Sort Kubilai's China: Mongol, Chinese or Muslim?",
     bins: ['Kept Mongols apart', 'Took up Chinese ways', 'From Muslim lands'],
     count: 10,

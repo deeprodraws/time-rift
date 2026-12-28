@@ -112,7 +112,7 @@ export const LEARN = {
         ],
       },
       {
-        title: "Europe's road to the Black Death",
+        grim: true, title: "Europe's road to the Black Death",
         steps: [
           // p-06: population outstripped food, no new farming techniques
           { t: "People outgrow their food", why: "Europe's population grew faster than its food supply, and farming did not improve." },
