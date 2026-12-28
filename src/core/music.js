@@ -5,6 +5,9 @@
 // TRACKS and call music.play('name').
 
 import { TRACKS as PLACE_TRACKS, trackFor } from './soundtrack.js';
+import { LOOP_ENDS } from './loopends.js';
+import { LOOP_POINTS } from './looppoints.js';
+import { LoopTape } from './looptape.js';
 
 const TRACKS = {
   // Title + cutscenes: slow plucked arpeggios in the Japanese "in" scale (D Eb G A Bb).
@@ -303,7 +306,39 @@ const ADVENTURE = 'assets/music/sands-of-home.mp3', BOSS = 'assets/music/boss-bl
 // written for the chapter's region; the fight has its own.
 const FILES = { story: ADVENTURE, caravan: ADVENTURE, world: ADVENTURE, bazaar: 'assets/music/bazaar-stroll.mp3', battle: BOSS };
 const FILE_VOLUME = 0.13;
-let tape = null, tapeName = null;
+let tape = null, tapeName = null, looper = null, ducked = 1;
+
+// Walking and boss recordings loop inside the song (see looptape.js). The rest
+// come round by how they end (see loopends.js). A quiet ending fades out
+// and starts over. A loud one finishes, rests, then starts over. A file with no
+// entry rests too.
+const FADE_OUT = 3, REST_MS = 2500;
+function restart(a) {
+  a._rest = 0; a._fading = false;
+  a.currentTime = 0;
+  a.volume = muted ? 0 : FILE_VOLUME * ducked;
+  a.play().catch(() => {});
+}
+function loopTick() {
+  const a = tape;
+  if (!a) return;
+  if (a._rest) { if (performance.now() >= a._rest) restart(a); return; }
+  const { fade: from, gap: end } = a._ends, t = a.currentTime;
+  if (from !== undefined) {
+    const k = (t - from) / FADE_OUT;
+    if (k >= 1 || a.ended) restart(a);
+    else if (k > 0) {
+      clearInterval(a._fade);
+      a._fading = true;
+      a.volume = muted ? 0 : FILE_VOLUME * ducked * (1 - k);
+    }
+  } else if (a.ended || (end !== undefined && t >= end)) {
+    a.pause();
+    a._rest = performance.now() + REST_MS;
+  }
+}
+// play() on a finished or resting track would cut the rest short.
+const resume = a => { if (a.paused && !a._rest && !a.ended) a.play().catch(() => {}); };
 
 function fade(a, to, ms, then) {
   const from = a.volume, t0 = performance.now();
@@ -322,18 +357,21 @@ function stopTape() {
 }
 function playTape(name) {
   const file = FILES[name];
-  if (tape && tapeName === file) { tape.playbackRate = 1; if (tape.paused) tape.play().catch(() => {}); return true; }
+  if (tape && tapeName === file) { tape.playbackRate = 1; resume(tape); return true; }
   stopTape();
   try {
-    const a = new Audio(file);
-    a.loop = true; a.preload = 'auto'; a.volume = 0;
+    const points = LOOP_POINTS[file];
+    const a = points ? new LoopTape(file, points, () => ctx) : new Audio(file);
+    a.preload = 'auto'; a.volume = 0;
+    if (!points) a._ends = LOOP_ENDS[file] || {};
+    if (!looper) looper = setInterval(loopTick, 100);
     a.addEventListener('error', () => {
       Object.keys(FILES).forEach(k => { if (FILES[k] === file) delete FILES[k]; });
       if (tape === a) { tape = null; tapeName = null; begin(); }
     });
     tape = a; tapeName = file;
     a.play().catch(() => {});      // before the first click this is refused; unlock() tries again
-    if (!muted) fade(a, FILE_VOLUME, 700);
+    if (!muted) fade(a, FILE_VOLUME * ducked, 700);
     return true;
   } catch (e) { return false; }
 }
@@ -350,7 +388,9 @@ function start(name) {
 }
 
 // Walking into another area does not call play(), so look again now and then.
+let borrowed = null;      // a minigame has put its own track on
 function follow() {
+  if (borrowed) return;
   const name = asked && trackFor(asked);
   if (name && name !== wanted) start(name);
 }
@@ -360,10 +400,16 @@ export const music = {
   // A chapter place with its own track (soundtrack.js) plays that instead of `name`.
   play(name) {
     asked = name;
-    start(trackFor(name) || name);
+    if (!borrowed) start(trackFor(name) || name);
     if (!watcher) watcher = setInterval(follow, 300);
   },
-  stop() { asked = null; wanted = null; cur = null; stopTape(); },
+  // A minigame plays its own track; borrow(null) gives the music back to the place around it.
+  borrow(name) {
+    if (borrowed === name) return;
+    borrowed = name;
+    if (name) start(name); else if (asked) start(trackFor(asked) || asked); else this.stop();
+  },
+  stop() { borrowed = null; asked = null; wanted = null; cur = null; stopTape(); },
   // Chapters register their own recorded tracks: music.addFiles({ ch2_sail: 'assets/music/ch2/ch2-sail.mp3' }, { ch2_sail: 'caravan' })
   // If a file fails to load, the name falls back to that chiptune track.
   addFiles(map, fallbacks = {}) {
@@ -371,12 +417,20 @@ export const music = {
     for (const k in map) if (!TRACKS[k]) TRACKS[k] = TRACKS[fallbacks[k] || 'world'];
   },
   // For tests: what is playing right now.
-  state() { return { wanted, file: tapeName, playing: !!tape && !tape.paused, seconds: tape ? tape.currentTime : 0, chiptune: !!cur }; },
+  state() { return { wanted, file: tapeName, playing: !!tape && !tape.paused, resting: !!(tape && tape._rest), seconds: tape ? tape.currentTime : 0, chiptune: !!cur }; },
   setRate(r) { rate = r; if (tape) tape.playbackRate = Math.min(1.25, r); },
+  // Quieter for a while, under a sound that would clash with it. 1 is back to normal.
+  duck(k) {
+    if (k === ducked) return;
+    ducked = k;
+    if (muted) return;
+    if (tape) fade(tape, FILE_VOLUME * k, 500);
+    if (master) master.gain.value = VOLUME * k;
+  },
   setMuted(m) {
     muted = m;
-    if (tape) { clearInterval(tape._fade); tape.volume = m ? 0 : FILE_VOLUME; }
-    if (master) master.gain.value = m ? 0 : VOLUME;
+    if (tape) { clearInterval(tape._fade); tape.volume = m ? 0 : FILE_VOLUME * ducked; if (tape._fading) loopTick(); }
+    if (master) master.gain.value = m ? 0 : VOLUME * ducked;
   },
   // Browsers only allow sound after a user gesture; main.js calls this on the first one.
   unlock() {
@@ -384,7 +438,7 @@ export const music = {
       if (!ctx) {
         ctx = new (window.AudioContext || window.webkitAudioContext)();
         master = ctx.createGain();
-        master.gain.value = muted ? 0 : VOLUME;
+        master.gain.value = muted ? 0 : VOLUME * ducked;
         master.connect(ctx.destination);
         noise = ctx.createBuffer(1, ctx.sampleRate * 0.2, ctx.sampleRate);
         const d = noise.getChannelData(0);
@@ -392,7 +446,7 @@ export const music = {
         begin();
       }
       if (ctx.state === 'suspended') ctx.resume();
-      if (tape && tape.paused) tape.play().catch(() => {});
+      if (tape) resume(tape);
     } catch (e) { /* audio is optional */ }
   }
 };

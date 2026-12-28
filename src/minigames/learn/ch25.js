@@ -56,6 +56,13 @@ export const LEARN = {
   },
 
   lanes: {
+    party: 'crane',
+    // Harbor Crane shows these pages first; the textbook tells it on pages 743 to 746
+    teach: [
+      { h: 'New factories of the world', t: 'For a long time most factory goods came from Europe, the United States and Japan. From the 1970s on, newer factory countries grew fast and sold their goods all over the world. Three of the biggest were China, India and Brazil.' },
+      { h: 'China opens its doors', t: 'For years China traded little with other countries. In 1978 its leaders decided to open up. Low pay and huge numbers of workers made its goods cheap, and its cities grew at great speed.', facts: [['The Yellow Dragon', 'a nickname for the dirty factory air over Chinese cities']] },
+      { h: 'India and Brazil', t: 'Each country found its own way to grow.', facts: [['India', 'made computer programs, and helped callers by phone in English'], ['Brazil', 'sold steel, and built its own computers instead of buying costly foreign ones']] },
+    ],
     mode: 'lanes',
     goal: 'Steer and catch only what fits the country called',
     rider: 'Trader',
@@ -65,31 +72,31 @@ export const LEARN = {
     speed: 60,
     cats: [
       { name: 'China', items: [
-        { t: 'Cheap toys', why: 'By the 1990s China made almost half the toys sold in the US.' },
-        { t: 'Cell phones', why: 'China moved into high-tech goods like cell phones.' },
-        { t: 'The Yellow Dragon', why: 'That was the name for the industrial smog over Chinese cities.' },
-        { t: 'Coal mines', why: 'China became the world\'s largest coal-mining nation.' },
-        { t: 'Half the world\'s concrete', why: 'China\'s building boom used about half the world\'s concrete.' },
+        { t: 'Cheap toys', why: 'By the 1990s almost half of the toys sold in the United States came from China.' },
+        { t: 'Cell phone factories', why: 'China began with simple goods like toys, then its factories learned to make cell phones too.' },
+        { t: 'The Yellow Dragon', why: 'People gave this name to the dirty factory air that choked China\'s cities.' },
+        { t: 'World\'s top coal miner', why: 'China came to dig more coal than any other country, to power its growth. Burning it dirties the air.' },
+        { t: 'Half the world\'s concrete', why: 'In 2003 China used half of all the concrete made in the world, for factories, homes and roads.' },
       ] },
       { name: 'India', items: [
-        { t: 'Software', why: 'India exported software after it opened its economy in 1992.' },
-        { t: 'Phone services', why: 'Sales and phone services for the English-speaking world ran from India.' },
-        { t: 'English skills', why: 'English and high-tech skills helped India into global services.' },
-        { t: '80 million middle class', why: 'India\'s middle class reached 80 million or more.' },
-        { t: 'Vegetarian burgers', why: 'The burger chain added vegetarian items in India.' },
+        { t: 'Software sold abroad', why: 'Software means computer programs. After 1992 India made them for companies all over the world.' },
+        { t: 'Phone help in English', why: 'Companies ran phone centers in India that sold things to English speakers everywhere and helped them.' },
+        { t: 'English skills', why: 'Many workers in India knew English and computers, so they could do service jobs for faraway countries.' },
+        { t: '80 million middle class', why: 'Middle class means neither rich nor poor. In India it grew to 80 million people or more by the early 2000s.' },
+        { t: 'Vegetarian burgers', why: 'A big American burger chain added meatless food to its menu in India to suit local customs.' },
       ] },
       { name: 'Brazil', items: [
-        { t: 'Navy computer research', why: 'Brazil\'s navy backed computer research from 1959.' },
-        { t: 'Its own computer model', why: 'By 1971 Brazil was ready to build its own computer model.' },
-        { t: 'Chips from Japan', why: 'Brazil\'s computer makers still imported microchips from Japan.' },
-        { t: 'Steel exports', why: 'Brazilian and Korean steel cut into American output by the late 1970s.' },
-        { t: 'Cars, TVs, fridges', why: 'By 1990 many Brazilians owned cars, TVs and fridges.' },
+        { t: 'Navy computer research', why: 'From 1959 Brazil\'s government paid for computer research together with its navy.' },
+        { t: 'Its own computer model', why: 'By 1971 Brazil was ready to build its own computer, so it would not depend on costly foreign ones.' },
+        { t: 'Computer chips from Japan', why: 'Brazil built its own computers, but still bought the tiny chips inside them from places like Japan.' },
+        { t: 'Steel for the US, 1970s', why: 'Steel from Brazil and South Korea took business away from American steel makers by the late 1970s.' },
+        { t: 'TVs and fridges by 1990', why: 'By 1990 more than half of Brazil\'s people had a TV, and even more had a fridge. About one in five had a car.' },
       ] },
     ],
     learn: [
       'China: cheap labor, huge exports and heavy pollution',
       'India: software and phone services in English',
-      'Brazil: a home-grown computer industry',
+      'Brazil: steel, and computers of its own',
     ],
   },
 };

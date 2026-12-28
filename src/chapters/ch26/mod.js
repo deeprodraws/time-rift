@@ -192,11 +192,12 @@ function depthSort(S) {
 // ---------------------------------------------------------------- minigames
 
 const OWNERS = { bloc: 'mapper', tariff: 'customs', rights: 'books', plan: 'eplanner', thaw: 'archivist', sputnik: 'engineer' };
-const TITLES = { bloc: 'Two camps', tariff: 'The Common Market', rights: 'Who stood for what?', plan: 'The state plan', thaw: 'Put the years in order', sputnik: 'Launch Sputnik' };
+const TITLES = { bloc: 'Save the City', tariff: 'The Common Market', rights: 'Who stood for what?', plan: 'The state plan', thaw: 'Put the years in order', sputnik: 'Launch Sputnik' };
 
 function minigame(S, kind) {
   const st = S.c26;
-  if (!LEARN[kind] && !GAMES[kind]) return;
+  const learn = LEARN[{ bloc: 'airlift' }[kind] || kind];       // the map game is Save the City now; saves still say bloc_played
+  if (!learn && !GAMES[kind]) return;
   const root = S.panel(TITLES[kind] || 'Test');
   skipButton(S, root, () => finish(true));
   // a painted scene inside the panel, above its plain fill and under its title
@@ -222,7 +223,7 @@ function minigame(S, kind) {
   };
   g.finish = finish;
   if (GAMES[kind]) playGame(S, root, kind, finish);
-  else playLearn(S, root, LEARN[kind], finish);
+  else playLearn(S, root, learn, finish);
 }
 
 // ---------------------------------------------------------------- the gold arrow

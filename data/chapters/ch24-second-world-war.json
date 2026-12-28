@@ -414,7 +414,7 @@
       "done": "c24_why>=3"
      },
      {
-      "text": "Keep the street dark",
+      "text": "Fly in the Battle of Britain",
       "done": "blackout_played"
      },
      {
@@ -1786,7 +1786,7 @@
         },
         {
          "lines": [
-          "Now you know how it came. Tonight you can help. Keep the street dark and get people to the shelter."
+          "Now you know how it came. Tonight you can help. A fighter plane is waiting. Stop the bombers and keep London standing until morning."
          ],
          "if": [
           "c24_why>=3",
@@ -1794,12 +1794,12 @@
          ],
          "mark": true,
          "do": {
-          "mod": "game:blackout"
+          "mod": "game:britain"
          }
         },
         {
          "lines": [
-          "Good work on the street. The radar hut and the searchlight need two sharp people. Find them by the hut."
+          "Good flying. London is still standing. The radar hut and the searchlight need two sharp people. Find them by the hut."
          ],
          "if": [
           "blackout_played",

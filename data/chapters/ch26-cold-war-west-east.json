@@ -388,7 +388,7 @@
       "done": "c26_ber>=3"
      },
      {
-      "text": "Sort the mapmaker's map",
+      "text": "Keep the whole city supplied",
       "done": "bloc_played"
      },
      {
@@ -3435,7 +3435,7 @@
         },
         {
          "lines": [
-          "You have heard how the lines were drawn. The mapmaker by the shops wants help with her map."
+          "You have heard how the lines were drawn. The mapmaker by the shops tracks what the whole city needs. See if you can keep it going."
          ],
          "if": [
           "c26_ber>=3",
@@ -3445,7 +3445,7 @@
         },
         {
          "lines": [
-          "Now the planes. One of you talks them down from the radio hut. The other unloads at the apron and runs crates to the depot."
+          "You know what the city needs. Now help with the planes right here. One of you talks them down from the radio hut. The other unloads at the apron and runs crates to the depot."
          ],
          "if": [
           "bloc_played",
@@ -3605,7 +3605,7 @@
        "talk": [
         {
          "lines": [
-          "My map of Europe is a mess. Sort each country to its side: the Western alliance or the Soviet bloc."
+          "Look at my map. Berlin sits in the middle of the Soviet zone, and the blockade cuts it off. Only planes get through. Coal or food? You choose what they bring."
          ],
          "if": [
           "c26_ber>=3",
@@ -3618,7 +3618,7 @@
         },
         {
          "lines": [
-          "Two alliances. NATO in 1949, and the Warsaw Pact to answer it."
+          "The planes kept the city going. Then Europe split into two alliances: NATO in 1949, and the Warsaw Pact to answer it."
          ],
          "if": [
           "bloc_played"

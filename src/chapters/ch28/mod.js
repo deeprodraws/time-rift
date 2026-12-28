@@ -396,11 +396,12 @@ function stations(S) {
 // ---------------------------------------------------------------- minigames
 
 const OWNERS = { india: 'clerk', budget: 'economist', ghana: 'sculptor', dam: 'dam', crowd: 'worker', africa: 'teacher2' };
-const TITLES = { india: 'India after 1947', budget: 'A new nation\'s budget', ghana: 'Building a nation', dam: 'The Aswan High Dam', crowd: 'Iran, 1978', africa: 'The long road to 1994' };
+const TITLES = { india: 'India after 1947', budget: 'Run the Country', ghana: 'Building a nation', dam: 'The Aswan High Dam', crowd: 'Iran, 1978', africa: 'The long road to 1994' };
 
 function minigame(S, kind) {
   const st = S.c28;
-  if (!LEARN[kind] && !GAMES[kind]) return;
+  const learn = LEARN[{ budget: 'lead' }[kind] || kind];       // the budget is Run the Country now; saves still say budget_played
+  if (!learn && !GAMES[kind]) return;
   const root = S.panel(TITLES[kind] || 'Test');
   skipButton(S, root, () => finish(true));
   // a painted scene inside the panel, above its plain fill and under its title
@@ -426,7 +427,7 @@ function minigame(S, kind) {
   };
   g.finish = finish;
   if (GAMES[kind]) playGame(S, root, kind, finish);
-  else playLearn(S, root, LEARN[kind], finish);
+  else playLearn(S, root, learn, finish);
 }
 
 // ---------------------------------------------------------------- the gold arrow

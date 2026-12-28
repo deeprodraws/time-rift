@@ -95,3 +95,36 @@ D had fun but could not learn with four players and so much going on. So:
 - No pop-up screens during play. Fact cards that stopped the game were tried and D found them annoying. The explanation is a strip on the screen, and the next question waits about two seconds. Real players come from the chapter, so the names are not new to them.
 - One thing to read at a time: the last explanation goes when the next question comes.
 - Small effects, one surprise a round, and rivals never bump a person on purpose.
+
+## The old minigames (D's decision, 2026-12-24)
+None of the old minigames stays as it is. Each one is remade as a new game, clearly reworked, or cut, and D approves every cut. Order: new games for chapters 28 to 30, then the courtroom mode, then one more new game per chapter with a short "rework or cut" list for the rest.
+
+## Second-round games: each with its own core (2026-12-25)
+After chapters 28 to 30 D found the answer-picking games "kind of old". D loved Run the Country, and wanted another try after losing. So:
+- Write the rules as plain logic first (`party/NAME-rules.js`) and let a test play many ways before drawing. Thinking ahead should win, acting too late should lose, and no blind habit should win well.
+- No question bar. History is in how the game works, and the last page tells what really happened.
+- `nation` (Run the Country, chapter 28) replaced the old budget game. Tests: `nationsim.mjs`, `nationlook.mjs`, `nationin.mjs`.
+- `city` (Save the City, the Berlin Airlift, key `airlift` in chapter 26) is a team game: nobody competes, and helpers fill in. Tests: `cityfast.mjs` (the real code without a browser, a few seconds), `city.mjs` (real keys), `citymp.mjs [lossy]` (two players).
+- A team game sets `team(p)` in its spec. The end page then has no places and no crown.
+- Shared things in a room without a referee: each player keeps notes with a version number, and the newest note about a thing counts. See the top of `party/city.js`.
+- Art comes first too (D, 2026-12-25): compare every new game's picture with the siege, stars and fleet games. One strong time of day, rim light, per-pixel ramps, mirrored ground, glowing windows, one big subject.
+- Main actions must be seen, not guessed: big labeled squares to walk onto, and the first choice comes before the clock starts. History text comes from the textbook only.
+- `city` is in Chapter 26 since 2026-12-27: the Mapmaker opens it in place of the old sorting game (flag `bloc_played`). Test: `PORT=8172 node cityin.mjs [won|lost]`.
+- `spy` (Find the Spy, the night camp before Plassey, chapter 18, `?ch=18&k=spy`) is about working out who it is: a report says where the spy was, and whoever a light showed elsewhere is cleared. In a room the players take turns as the spy. The rules and the shared story are in `party/spy-rules.js`. Tests: `spysim.mjs` (ways to play), `spy.mjs [smart|blind|idle]` (real keys), `spymp.mjs [lossy]` (two players), `spypage.mjs`. Not in the chapter yet: D tries it first.
+- `march` (The Long March, chapter 23, `?ch=23&k=march`) is a chase seen from the side, and the model for what D likes: speed, rivals, a world that rushes past, big moments (rafts, a falling bridge, an avalanche). The course is in `party/march-course.js`. The pursuers are at most LEAD behind you, each player has their own. Tests: `march.mjs [good|clumsy|walk]`, `marchmp.mjs [lossy]`, `cityload.mjs march`, `marchin.mjs [won|lost]`. In Chapter 23 since 2026-12-28 (the Long March Veteran, flag `march_played`). It teaches while you run: a fact on the plank, then a fork with two roads and two answers (`forks` in `learn/ch23.js`); passing needs 3 of 5 right. Every action game needs something like this.
+- Never store a value called `off`, `on` or `emit` on a Phaser object: it hides the engine's own function and leaving the game crashes. The shell uses the true time between frames (`rawDelta`), not Phaser's smoothed delta.
+- `britain` (Battle of Britain, chapter 24, `?ch=24&k=britain`): fly over London at night, shoot down bombers, and fly through the ring with the right answer (it doubles your guns). London belongs to everybody, points to each pilot. Raids, bombs and downed planes are worked out from notes in `party/britain-raids.js`, so lost messages do not matter. Tests: `britain.mjs [good|clumsy|idle]`, `britainmp.mjs [lossy|end]`, `cityload.mjs britain`. In chapter 24 since 2026-12-28: the air raid warden opens it; it took the place of the old blackout game and keeps the flag `blackout_played` (`britainin.mjs [won|lost]`). (Do not name a field on P `down`, `move`, `hit` or anything else the shell has as a method.)
+
+## Music
+A game's own id picks its track in `party/tunes.js`; a game without one keeps the music of the place. To add a track: encode it to `assets/music/minigames/mg-NAME.mp3` at about -15.4 LUFS (160k), name it in `FILES`, run `python tools/minigame_loops.py` (finds the loop, writes `tunepoints.js`), then `node tools/shots/tunes.mjs`. `music.borrow(name)` puts a track on and `borrow(null)` gives the music back to the place. The loop player (`looptape.js`, `looppoints.js`, `loopends.js`) and `music.js` came from branch `all-together`; only `borrow` was added here.
+
+## Art check (D, 2026-12-28)
+D missed the art of the first games ("those were awesome"), so the Battle of Britain was repainted twice in one day, and both were worse:
+- Repaint 1, more color and detail everywhere, chunky planes, bus and tea stand: "my eyes are literally burning".
+- Repaint 2, the same drawing darkened, one rival: "getting progressively worse. Looks so childish. Out of these ones the first one was the best, even if it was terrible".
+The first version came back for a while.
+Rules: do not repaint a whole game from one sentence. Show ONE still picture of a small part first and wait for D's eye. Numbers (`tools/busy.py`) can show that a screen is busy, never that it is good. Avoid toy shapes: big heads, fat planes, bright plain colors.
+
+**What worked (same day):** D named Stars over Dadu as the best art, got ONE still picture of London painted with the same light plan, and said "Yes, build it". The game's art is now built from that still (`tools/stills/london.js`, saved as a picture with `tools/shots/still.mjs`). The recipe: deep blue night, one huge low light behind the main landmark, thin moonlit edges, warm light only in a few windows, few dark colors, real proportions instead of toy shapes, planes worked out pixel by pixel. Do every new game this way: still picture first, D's yes, then build.
+
+Dropped: a steam train race for chapter 17. D on the picture: "that train looks stupid". Not to be built.

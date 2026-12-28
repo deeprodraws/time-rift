@@ -96,37 +96,57 @@ export const LEARN = {
 
   // Moscow: put the thaw and the hard years in order.
   thaw: {
+    party: 'orbit',
     mode: 'order',
     goal: 'Tap the events in the order they happened',
     rounds: 2,
     time: 8,
+    // tag: two words that explain a bare name.
+    // y: the year, checked in Stearns pp. 754-782. solemn: people died; the game goes quiet for these.
     chains: [
       { title: 'The Khrushchev years', steps: [
-        { t: 'Stalin dies', why: 'A ruling committee took over after Stalin died.' },
-        { t: 'Khrushchev attacks Stalin', why: 'His speech to the party congress came in 1956.' },
-        { t: 'Sputnik goes up', why: 'The first satellite flew in 1957, ahead of the Americans.' },
-        { t: 'The Berlin Wall', why: 'East Germany built the wall in 1961.' },
-        { t: 'Missiles leave Cuba', why: 'The Soviets backed down in 1962.' },
+        { t: 'Stalin dies', y: 1953, why: 'Stalin, the harsh ruler of the Soviet Union (Russia and its neighbors), died in 1953.' },
+        { t: 'Khrushchev attacks Stalin', y: 1956, why: 'In 1956 Khrushchev, the new Soviet leader, said in a speech that Stalin had been a tyrant.' },
+        { t: 'Sputnik goes up', y: 1957, why: 'In 1957 the Soviets sent up Sputnik, the first satellite ever, before the Americans had one.' },
+        { t: 'The Berlin Wall', y: 1961, why: 'In 1961 communist East Germany built a wall in Berlin to stop its people from leaving for the West.' },
+        { t: 'Missiles leave Cuba', y: 1962, why: 'The Soviets had put missiles in Cuba, near the United States. In 1962 they had to take them away.' },
       ] },
       { title: 'The eastern bloc', steps: [
-        { t: 'The Marshall Plan', why: 'The Soviets saw the 1947 plan as a U.S. power grab.' },
-        { t: 'Workers rise in East Germany', why: 'Tight controls caused an uprising in 1953.' },
-        { t: 'Hungary crushed', why: 'The Soviet army put down the Hungarian revolt in 1956.' },
-        { t: 'Czech reforms crushed', why: 'Soviet troops ended the reforms in Czechoslovakia in 1968.' },
-        { t: 'Solidarity in Poland', why: 'The Polish labor movement grew in the late 1970s.' },
+        { t: 'The Marshall Plan', tag: 'loans', y: 1947, why: 'In 1947 the United States offered loans to rebuild Europe. The Soviets saw it as a grab for power.' },
+        { t: 'Workers rise in East Germany', y: 1953, solemn: true, why: 'Communist rule in East Germany was very strict. In 1953 workers rose up, and Soviet troops stopped them.' },
+        { t: 'Hungary crushed', y: 1956, solemn: true, why: 'In 1956 Hungary tried to win more freedom from the Soviets. The Soviet army crushed it cruelly.' },
+        { t: 'Czech reforms crushed', y: 1968, solemn: true, why: 'In 1968 new leaders gave Czechoslovakia more freedom. The Soviet army came and threw them out.' },
+        { t: 'Solidarity in Poland', tag: 'a union', y: 1980, why: 'Unrest grew in Poland in the late 1970s. In 1980 workers there formed Solidarity, a free union.' },
       ] },
       { title: 'Western Europe changes', steps: [
-        { t: 'The Second Sex', why: 'Simone de Beauvoir\'s book came out in 1949.' },
-        { t: 'The Common Market', why: 'Six nations set it up in 1957.' },
-        { t: 'Algeria goes free', why: 'De Gaulle let Algeria go in 1962.' },
-        { t: 'Students rise in France', why: 'The French student uprising came in 1968.' },
-        { t: 'Thatcher takes office', why: 'She became Britain\'s prime minister in 1979.' },
+        { t: 'The Second Sex', tag: 'a book', y: 1949, why: 'In 1949 Simone de Beauvoir of France wrote this book. It helped start a new fight for women\'s rights.' },
+        { t: 'The Common Market', tag: 'for trade', y: 1957, why: 'In 1957 six countries, France and West Germany among them, agreed to trade as if they were one.' },
+        { t: 'Algeria goes free', y: 1962, solemn: true, why: 'France ruled Algeria, in Africa. After a long and bitter war, France let it go free in 1962.' },
+        { t: 'Students rise in France', y: 1968, why: 'In 1968 students in France protested for a fairer country. It almost became a revolution.' },
+        { t: 'Thatcher takes office', y: 1979, why: 'In 1979 Margaret Thatcher became leader of Britain. She cut what the state spent on helping people.' },
       ] },
     ],
+    teach: [
+      { h: 'Two giants', t: 'After the Second World War the United States and the Soviet Union became rivals. They never fought each other directly, so it was called the Cold War. They raced instead: for weapons, for friends, and for space.', facts: [['Soviet Union', 'Russia and its neighbors, under communist rule'], ['Stalin, then Khrushchev', 'its leaders']] },
+      { h: 'The eastern bloc', t: 'The Soviets controlled most of Eastern Europe. When people in East Germany, Hungary and Czechoslovakia asked for more freedom, Soviet soldiers stopped them by force.', facts: [['Bloc', 'a group of countries on one side'], ['Solidarity', 'a union of workers in Poland, free of the state']] },
+      { h: 'Changes in the West', t: 'Western Europe rebuilt itself, and old enemies became partners. Women asked for equal rights, students protested, and France lost its colony Algeria.', facts: [['Common Market', 'six countries that made trade between them easy'], ['Margaret Thatcher', 'leader of Britain from 1979']] },
+    ],
     learn: [
-      'Stalin\'s death in 1953 opened a slow thaw',
-      'Khrushchev attacked Stalin, launched Sputnik and backed down over Cuba',
-      'Revolts in East Germany, Hungary and Czechoslovakia were put down',
+      'Stalin died in 1953. After that, Soviet rule slowly became a little less harsh',
+      'Khrushchev spoke against Stalin, sent up Sputnik and took his missiles out of Cuba',
+      'Revolts in East Germany, Hungary and Czechoslovakia were put down by Soviet soldiers',
+    ],
+  },
+
+  // Save the City: the Berlin Airlift as a team game. The rules are in party/city-rules.js.
+  airlift: {
+    party: 'city',
+    mode: 'airlift',
+    goal: 'Keep Berlin warm and fed, together',
+    learn: [
+      'After World War II Germany and its capital, Berlin, were split among the winners. The city sat in the middle of the Soviet zone',
+      'When the West gave Germany a stable currency, the Soviet Union answered by blockading Berlin. The United States kept the city supplied with a massive airlift',
+      'Two separate Germanies, East and West, took shape, with a tense and heavily guarded border between them',
     ],
   },
 };

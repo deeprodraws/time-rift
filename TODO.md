@@ -113,3 +113,19 @@ Branch in brackets. Tick only when fixed and seen in a picture.
   - 2026-12-16: downloaded and in the game (branch `music`): TR Ch16 Cutscene A, Ch16 Ports A, Ch16 Boss A, Ch17 Cutscene A, Ch17 Cities B. Next, in chapter order: TR Ch17 Boss, then Ch18. D picks A or B before each download. Ch30 World Cities and Ch30 Boss were generated (not downloaded). Ch25 to 29 still need generating
 - [ ] Restore the Chrome saves on localhost:8080 from the `__backup` key
 - [ ] Decide whether to keep tools/explore.js, harness.html, shot.html
+
+## Minigames, second round (added 2026-12-27)
+- [x] Put Save the City into Chapter 26 in place of the map game (branch minigames)
+- [x] Build The Long March, an action game for chapter 23 (branch minigames)
+- [x] Put The Long March into Chapter 23
+- [x] Make The Long March teach and test (forks with two answers)
+- [x] Try the forks in The Long March
+- [x] Build the Battle of Britain, an action game for chapter 24 (branch minigames)
+- [x] Battle of Britain: two repaints tried, D liked neither, first version put back (branch minigames)
+- [x] Put the first five music tracks into their minigames (branch minigames)
+- [x] Battle of Britain: build the art from the London picture D approved (branch minigames)
+- [ ] Listen to the five new minigame tracks and say if any should change
+- [x] Try the Battle of Britain, then say if it goes into the chapter
+- [x] Put the Battle of Britain into Chapter 24 in place of the blackout game (branch minigames)
+- [x] Look at the steam train picture (chapter 17): D said no, not building it
+- [ ] Try Find the Spy (chapter 18), then say if it goes into the chapter

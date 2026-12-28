@@ -13,6 +13,7 @@
 //   pack / unpack          extra numbers to share about a player
 //   over(P)                true when the round is done
 //   picture(S, i)          a small picture for story page i (see teach.js)
+//   team(p)                everybody plays together: bots are helpers, nobody comes second. It gives the words under a player at the end
 //   goal                   { need, word } for the pass line; pl.pts counts toward it
 import { W, H, CLASS_ORDER, CLASSES, BOT_NAMES } from '../../config.js';
 import { txt, button } from '../../core/ui.js';
@@ -24,6 +25,7 @@ import { sheetFor, heroFrame, dirOf } from '../../core/heroanim.js';
 import { progressHook } from '../../progress/hooks.js';
 import { rng } from '../../fight/paint.js';
 import { study, mustStudy } from './teach.js';
+import { tuneOn, tuneOff } from './tunes.js';
 import { paintBackdrop, paintProps, plate, landOf } from './art.js';
 
 export const INK = '#2a1828', CREAM = '#fff4d8', GOLD = '#ffd75e', GOOD = '#a8ff9a', BAD = '#ff9a90';
@@ -43,6 +45,7 @@ export class Shell {
     // the facts were written for cards
     this.goal = game.solo || game.ownGoal || spec.mode === 'spot' ? game.line : (spec.goal || game.line).replace(/\bcard\b/, 'crate').replace(/^Tap the/, 'Jump the');
     this.facts = cheerful(spec);
+    tuneOn(this, game.id);
     paintProps(S);
     this.view = S.add.container(0, 0); root.add(this.view);
     const C = () => { const c = S.add.container(0, 0); return c; };
@@ -56,7 +59,8 @@ export class Shell {
     this.view.add(this.card = C());
 
     this.kd = e => this.down(e); this.ku = e => { this.keys[e.code] = false; };
-    this.up = (time, delta) => this.frame(Math.min(delta, 60) / 1000);
+    // the true time since the last frame: Phaser's smoothed delta runs slow on a busy computer, and one player would crawl
+    this.up = (time, delta) => this.frame(Math.min(S.game.loop.rawDelta || delta, 60) / 1000);
     S.input.keyboard.on('keydown', this.kd); S.input.keyboard.on('keyup', this.ku);
     S.events.on('update', this.up);
     root.once('destroy', () => this.stop());
@@ -70,6 +74,7 @@ export class Shell {
   stop() {
     if (this.dead) return;
     this.dead = true;
+    tuneOff(this);
     this.S.input.keyboard.off('keydown', this.kd); this.S.input.keyboard.off('keyup', this.ku);
     this.S.events.off('update', this.up);
     if (this.game.close) this.game.close(this);
@@ -176,7 +181,7 @@ export class Shell {
       const x = 240 + (i - (list.length - 1) / 2) * 78, key = heroKey(S, p.cls, p.tone), sheet = sheetFor(S, key);
       this.lobbyRow.add(S.add.image(x, 216, 'pt_shadow'));
       this.lobbyRow.add((sheet ? S.add.image(x, 217, sheet, heroFrame(2, 0)) : S.add.image(x, 217, key)).setOrigin(0.5, 1).setAlpha(p.bot ? 0.75 : 1));
-      const t = this.text(x, 225, p.bot ? p.name + ' (rival)' : p.name, 12, p.bot ? '#c9b8e8' : '#8df4ff'); t.setStroke('#120a18', 3);
+      const t = this.text(x, 225, p.bot ? p.name + (this.game.team ? ' (helper)' : ' (rival)') : p.name, 12, p.bot ? '#c9b8e8' : '#8df4ff'); t.setStroke('#120a18', 3);
       this.lobbyRow.add(t);
     });
   }
@@ -466,7 +471,7 @@ export class Shell {
     card.add(S.add.rectangle(0, 0, W, H, 0x120a20, 0.5).setOrigin(0));
     const order = this.players.filter(p => !p.gone).sort((a, b) => b.score - a.score);
     const place = order.indexOf(me) + 1, nth = ['', '1st', '2nd', '3rd', '4th'][place];
-    const title = this.game.solo ? (this.won ? 'You did it!' : 'So close') : !this.won ? 'Not this time' : place === 1 ? 'You won!' : `You came ${nth}`;
+    const title = this.game.solo || this.game.team ? (this.won ? 'You did it!' : 'So close') : !this.won ? 'Not this time' : place === 1 ? 'You won!' : `You came ${nth}`;
     const t = txt(S, 128, 22, title, { title: true, size: 16, color: place === 1 && this.won ? GOLD : CREAM, ox: 0.5, oy: 0.5 }).setStroke('#120a18', 6);
     if (t.width > 236) t.setFontSize(12);
     card.add(t);
@@ -475,18 +480,18 @@ export class Shell {
     for (let i = 0; i < 3; i++) { const st = S.add.star(104 + i * 24, 62, 5, 4, 9, i < stars ? 0xffd75e : 0x3a3058).setStrokeStyle(1, 0x120a18).setScale(0); card.add(st); this.tween({ targets: st, scale: 1, delay: 200 + i * 150, duration: 260, ease: 'Back.easeOut' }); }
     // the podium
     this.pod = [];
-    const spots = order.length === 1 ? [[128, 40]] : [[100, 52], [156, 38], [48, 28], [206, 18]];
+    const spots = order.length === 1 ? [[128, 40]] : this.game.team ? order.map((p, i) => [128 + (i - (order.length - 1) / 2) * 54, 40]) : [[100, 52], [156, 38], [48, 28], [206, 18]];
     order.forEach((p, i) => {
-      const [x, h] = spots[i], base = 236, col = [0xffd75e, 0xc8d0e0, 0xd8965a, 0x8a7ab0][i];
+      const [x, h] = spots[i], base = 236, col = [0xffd75e, 0xc8d0e0, 0xd8965a, 0x8a7ab0][this.game.team ? 0 : i];
       const g = S.add.container(0, 90); card.add(g);
       g.add(S.add.rectangle(x, base, 50, h + 2, 0x120a18).setOrigin(0.5, 1)); g.add(S.add.rectangle(x, base - 1, 48, h, col).setOrigin(0.5, 1)); g.add(S.add.rectangle(x, base - h - 1, 48, 3, 0xffffff, 0.45).setOrigin(0.5, 0));
-      if (order.length > 1) g.add(this.text(x, base - h / 2 - 1, String(i + 1), 16, INK));
+      if (order.length > 1 && !this.game.team) g.add(this.text(x, base - h / 2 - 1, String(i + 1), 16, INK));
       const key = heroKey(S, p.cls, p.tone), sheet = sheetFor(S, key), im = (sheet ? S.add.image(x, base - h + 1, sheet, heroFrame(2, 0)) : S.add.image(x, base - h + 1, key)).setOrigin(0.5, 1);
       g.add(im);
-      const n = this.text(x, 245, p.me ? 'You' : p.name, 12, p.me ? '#8df4ff' : CREAM), sc = this.text(x, 257, String(p.score), 13, GOLD); n.setStroke('#120a18', 3); sc.setStroke('#120a18', 3); g.add([n, sc]);
-      if (i === 0) g.add(S.add.image(x, base - h - 34, 'pt_crown'));
+      const n = this.text(x, 245, p.me ? 'You' : p.name, 12, p.me ? '#8df4ff' : CREAM), sc = this.text(x, 257, this.game.team ? this.game.team(p) : String(p.score), 13, GOLD); n.setStroke('#120a18', 3); sc.setStroke('#120a18', 3); g.add([n, sc]);
+      if (i === 0 && !this.game.team) g.add(S.add.image(x, base - h - 34, 'pt_crown'));
       this.tween({ targets: g, y: 0, delay: 120 * (order.length - i), duration: 420, ease: 'Back.easeOut' });
-      this.pod.push({ im, sheet, y: base - h + 1, happy: i === 0 });
+      this.pod.push({ im, sheet, y: base - h + 1, happy: this.game.team ? this.won : i === 0 });
     });
     // what to take away
     card.add(S.add.image(362, 119, plate(S, 214, 212, 'paper')));

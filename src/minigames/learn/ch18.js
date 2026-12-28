@@ -136,4 +136,15 @@ export const LEARN = {
       "Afterward the British stopped trying to reshape Indian society",
     ],
   },
+  // Find the Spy: the night camp before Plassey. The rules are in party/spy-rules.js.
+  spy: {
+    party: 'spy',
+    mode: 'spy',
+    goal: 'Find out who in the camp is paid by Clive',
+    learn: [
+      'Robert Clive had well-paid spies in the camp of Siraj ud-daula, the teenage ruler of Bengal',
+      'Bankers who were angry at the ruler gave Clive the money to buy his chief general',
+      'At Plassey in 1757 fewer than 3,000 British troops and Indian sepoys beat an army of nearly 50,000',
+    ],
+  },
 };

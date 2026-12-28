@@ -407,7 +407,7 @@
       "done": "c28_city>=3"
      },
      {
-      "text": "Balance a new nation's budget",
+      "text": "Run a new nation yourself",
       "done": "budget_played"
      },
      {
@@ -3658,7 +3658,7 @@
         },
         {
          "lines": [
-          "You heard them. The adviser by the bank tower is testing people with a budget, and the candidate needs a runner."
+          "You heard them. The adviser by the bank tower lets people try to run a country, and the candidate needs a runner."
          ],
          "if": [
           "c28_city>=3",
@@ -3828,8 +3828,8 @@
        "talk": [
         {
          "lines": [
-          "A new nation borrows to build. Then the lenders want to be paid back.",
-          "Try running the budget yourself. Food, schools, the army, the plans. Keep the people calm and the books in order."
+          "Everybody thinks they could run a new nation better. So try it. Take Ghana, in West Africa. It became free in 1957.",
+          "Nearly all its money comes from cocoa. Build what the people hope for, and see if you still lead in 1966."
          ],
          "if": [
           "c28_city>=3",
@@ -3842,7 +3842,7 @@
         },
         {
          "lines": [
-          "The World Bank and the IMF told governments to cut subsidies. Prices jumped, and riots followed."
+          "Not so easy, is it? One crop pays for everything, and the world sets its price. Many new nations had to borrow, and the lenders wanted to be paid back."
          ],
          "if": [
           "budget_played"

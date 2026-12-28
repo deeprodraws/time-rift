@@ -1,0 +1,17 @@
+// node britain.mjs [good|clumsy|idle] [rounds] : a robot runs the Battle of Britain with real keys, time stepped by hand. PICS=1 takes pictures.
+import { open, ev, shot, sleep, done } from './play.mjs';
+setTimeout(async () => { console.log('took too long'); await done(); }, (+process.env.LIMIT || 56) * 1000); for (const k of ['unhandledRejection', 'uncaughtException']) process.on(k, async e => { console.log('failed:', String(e).slice(0, 700)); await done(); });
+const way = process.argv[2] || 'good', N = +process.argv[3] || 1, pics = !!process.env.PICS;
+await open(`http://127.0.0.1:${process.env.PORT || 8172}/tools/party.html?ch=24&k=britain`); for (let i = 0; i < 200 && !(await ev(`return !!(window.__learn&&window.__learn.party)`)); i++) await sleep(150); if (!(await ev(`return !!(window.__learn&&window.__learn.party)`))) { console.log('the game did not load'); await done(); } await sleep(400); if (pics) await shot('bb_lobby'); if (process.env.PLANES) { await ev(`const S=__learn.party.S,c=S.add.container(0,0).setDepth(1e6);c.add(S.add.rectangle(240,135,480,270,0xe88ca0));let x=0,y=0;['bb_plane0','bb_plane1','bb_plane2','bb_plane3','bb_me','bb_bomber','bb_balloon','bb_f0','bb_f2','bb_f6'].forEach((k,i)=>{const im=S.add.image(x+4,y+4,k).setOrigin(0).setScale(2);c.add(im);x+=im.displayWidth+6;if(x>340){x=0;y+=84}});if(__learn.party.view.parentContainer)__learn.party.view.parentContainer.add(c)`); await sleep(300); await shot('bb_planes'); await done(); }
+await ev(`window.G=timeRift;window.R0=G.scene.render;window.held={};window.key=(c,d)=>window.dispatchEvent(new KeyboardEvent(d?'keydown':'keyup',{code:c,key:c,bubbles:true}));window.K=(c,d)=>{P.keys[c]=d};
+window.think=way=>{const p=P.me;if(P.phase!=='play'||P.t<0||way==='idle')return;const q=Object.create(p);q.skill=way==='good'?1.1:.6;q.bot=true;q.know=P.quiz.map((_,k)=>way==='good'||k%3!==1);q.over=window.over2||0;P.game.bot(P,q);window.over2=q.over;K('ArrowRight',q.ix>0);K('ArrowLeft',q.ix<0);K('ArrowUp',q.iy<0);K('ArrowDown',q.iy>0);K('Space',!!q.fire)};0`);
+for (let r = 0; r < N; r++) {
+  await ev(`window.P=__learn.party;over2=0;0`); for (let i = 0; i < 30 && !(await ev(`if(P.phase==='results'){P.again();window.P=__learn.party}P.phase==='lobby'&&P.askGo();return P.phase==='play'`)); i++) await sleep(150);
+  await ev(`G.loop.sleep();G.scene.render=()=>{};window.T=performance.now();0`); const want = [2, 7, 10.5, 15, 23, 40, 52, 66, 82, 90, 96]; let n = 0, res = null; const log = [];
+  for (let i = 0; i < 2000 && !res; i++) {
+    const a = await ev(`for(let i=0;i<12&&P.phase==='play';i++){think('${way}');T+=1000/60;G.step(T,1000/60)}const F=P.t;return {t:P.t,ph:P.phase,x:Math.round(P.me.x),all:'London hit '+P.hitsN+' | '+P.players.map(p=>'r'+p.right+'/k'+Object.keys(p.kills).length+'/s'+p.score).join(' ')}`);
+    if (pics && a.t > want[n]) { await ev(`G.scene.render=R0;for(let i=0;i<2;i++){T+=16;G.step(T,16)}0`); await sleep(60); await shot('bb_' + n++); await ev(`G.scene.render=()=>{};0`); }
+    if (a.ph !== 'play') { res = a; await ev(`for(let i=0;i<150;i++){T+=20;G.step(T,20)}0`); console.log(way, await ev(`return P.won?'PASSED':'not passed'`), Math.round(a.t) + ' s |', a.all); if (pics) { await ev(`G.scene.render=R0;for(let i=0;i<4;i++){T+=16;G.step(T,16)}0`); await sleep(60); await shot('bb_result'); } }
+  }
+  await ev(`G.scene.render=R0;G.loop.wake();0`); await sleep(300);
+} await done();

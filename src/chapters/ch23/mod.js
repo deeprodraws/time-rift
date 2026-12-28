@@ -424,7 +424,7 @@ function minigame(S, kind) {
     });
   };
   g.finish = finish;
-  if (GAMES[kind]) playGame(S, root, kind, finish);
+  if (GAMES[kind] && !(LEARN[kind] && LEARN[kind].party)) playGame(S, root, kind, finish);
   else playLearn(S, root, LEARN[kind], finish);
 }
 
