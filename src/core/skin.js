@@ -13,7 +13,13 @@ const SPRITE = {
   knight: { ffd1ac: 0, f89e7b: 1, ef857e: 1, '99444e': 2 },
   archer: { f7c896: 0, fba77a: 0, e19476: 1, d0764e: 1, cb8a68: 1, e67a5c: 1, e26b56: 2, '985643': 2 },
   mage: { fcd2b1: 0, f5bf9f: 0, efa387: 1, e49379: 1, ea7f67: 2 },
-  healer: { fac9a0: 0, edad79: 1, e59562: 1, e18a58: 1, d77e54: 1, a84c39: 2 }
+  healer: { fac9a0: 0, edad79: 1, e59562: 1, e18a58: 1, d77e54: 1, a84c39: 2 },
+  captain: { fbceb0: 0, f8b999: 0, fca58d: 1, f28f6c: 1, eb8262: 1, e57557: 1, dd6c4d: 1, f6a259: 1, ca4632: 2, cb5629: 2 },
+  blacksmith: { fce4c6: 0, fbcf9e: 0, fbc594: 0, f7b784: 0, f0a979: 0, ec976e: 1, e18062: 1, f69e55: 1, d97358: 2, '9f4f43': 2, a75542: 2 },
+  miner: { f7c19a: 0, f2b48f: 0, e38f70: 1, df7f65: 1, e79979: 1, f4846a: 1, ea765f: 1, d56c57: 2, c45946: 2 },
+  scribe: { f5c096: 0, f2b386: 0, e99e75: 1, f78a63: 1, e28860: 1, da7a55: 1, d16b4a: 1, cc6141: 2, bd5035: 2 },
+  explorer: { f9c2a2: 0, e08769: 1, df7c60: 1, f39770: 1, db7358: 1, c96d52: 2 },
+  inventor: { f4be8b: 0, e28b63: 1, d87c5a: 1, c46851: 2, b78157: 2 }
 };
 // The skin colours the cutscene painters use (cutscenes/heroes.js).
 const PAINTED = { '#eeb890': 0, '#c88a66': 1, '#dfa476': 0, '#ac7450': 1, '#f6c6a0': 0, '#d0906c': 1, '#f0bc92': 0,
@@ -99,11 +105,11 @@ export function heroKey(scene, cls, tone = 0) {
 
 // The 16x16 face used in menus and panels.
 export function faceKey(scene, cls, tone = 0) {
-  const t = valid(tone);
-  if (!t || !SPRITE[cls]) return cls;
-  const key = cls + '~' + t;
-  copy(scene, cls, key, cls, t);
-  return scene.textures.exists(key) ? key : cls;
+  const t = valid(tone), own = 'hero_' + cls + '_face', from = scene.textures.exists(own) ? own : cls;
+  if (!t || !SPRITE[cls]) return from;
+  const key = from + '~' + t;
+  copy(scene, from, key, cls, t);
+  return scene.textures.exists(key) ? key : from;
 }
 
 // Four squares to pick a tone, the chosen one outlined. Returns what it added.

@@ -22,7 +22,37 @@
     "hero_mage_w": "people/hero_mage_w.png",
     "hero_mage_u": "people/hero_mage_u.png",
     "hero_mage_uw": "people/hero_mage_uw.png",
-    "mage": "people/mage.png"
+    "mage": "people/mage.png",
+    "hero_blacksmith": "people/hero_blacksmith.png",
+    "hero_blacksmith_w": "people/hero_blacksmith_w.png",
+    "hero_blacksmith_u": "people/hero_blacksmith_u.png",
+    "hero_blacksmith_uw": "people/hero_blacksmith_uw.png",
+    "hero_blacksmith_face": "people/hero_blacksmith_face.png",
+    "hero_captain": "people/hero_captain.png",
+    "hero_captain_w": "people/hero_captain_w.png",
+    "hero_captain_u": "people/hero_captain_u.png",
+    "hero_captain_uw": "people/hero_captain_uw.png",
+    "hero_captain_face": "people/hero_captain_face.png",
+    "hero_explorer": "people/hero_explorer.png",
+    "hero_explorer_w": "people/hero_explorer_w.png",
+    "hero_explorer_u": "people/hero_explorer_u.png",
+    "hero_explorer_uw": "people/hero_explorer_uw.png",
+    "hero_explorer_face": "people/hero_explorer_face.png",
+    "hero_inventor": "people/hero_inventor.png",
+    "hero_inventor_w": "people/hero_inventor_w.png",
+    "hero_inventor_u": "people/hero_inventor_u.png",
+    "hero_inventor_uw": "people/hero_inventor_uw.png",
+    "hero_inventor_face": "people/hero_inventor_face.png",
+    "hero_miner": "people/hero_miner.png",
+    "hero_miner_w": "people/hero_miner_w.png",
+    "hero_miner_u": "people/hero_miner_u.png",
+    "hero_miner_uw": "people/hero_miner_uw.png",
+    "hero_miner_face": "people/hero_miner_face.png",
+    "hero_scribe": "people/hero_scribe.png",
+    "hero_scribe_w": "people/hero_scribe_w.png",
+    "hero_scribe_u": "people/hero_scribe_u.png",
+    "hero_scribe_uw": "people/hero_scribe_uw.png",
+    "hero_scribe_face": "people/hero_scribe_face.png"
   },
   "sheets": {
     "buddies": {
@@ -49,6 +79,36 @@
       "file": "people/hero_mage_8.png",
       "w": 32,
       "h": 31
+    },
+    "hero_blacksmith_8": {
+      "file": "people/hero_blacksmith_8.png",
+      "w": 32,
+      "h": 32
+    },
+    "hero_captain_8": {
+      "file": "people/hero_captain_8.png",
+      "w": 32,
+      "h": 32
+    },
+    "hero_explorer_8": {
+      "file": "people/hero_explorer_8.png",
+      "w": 32,
+      "h": 32
+    },
+    "hero_inventor_8": {
+      "file": "people/hero_inventor_8.png",
+      "w": 32,
+      "h": 32
+    },
+    "hero_miner_8": {
+      "file": "people/hero_miner_8.png",
+      "w": 32,
+      "h": 32
+    },
+    "hero_scribe_8": {
+      "file": "people/hero_scribe_8.png",
+      "w": 32,
+      "h": 32
     }
   }
 }

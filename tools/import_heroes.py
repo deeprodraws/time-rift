@@ -25,7 +25,11 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # export folder prefix -> class, and where the 16x16 portrait is cut from (left, top)
-HEROES = {'Heroic': ('knight', (7, 4)), 'Young_ranger': ('archer', (7, 2)), 'Young_wizard': ('mage', (9, 7)), 'Kind': ('healer', (7, 2))}
+HEROES = {'Heroic': ('knight', (7, 4)), 'Young_ranger': ('archer', (7, 2)), 'Young_wizard': ('mage', (9, 7)), 'Kind': ('healer', (7, 2)),
+          # the Deep Archive's own heroes, from art/heroes (their portrait is hero_<cls>_face)
+          'captain': ('captain', (6, 3)), 'blacksmith': ('blacksmith', (8, 1)), 'miner': ('miner', (7, 3)),
+          'scribe': ('scribe', (6, 4)), 'explorer': ('explorer', (8, 2)), 'inventor': ('inventor', (6, 3))}
+ARENA = ('captain', 'blacksmith', 'miner', 'scribe', 'explorer', 'inventor')
 DIRS = ['east', 'south-east', 'south', 'south-west', 'west', 'north-west', 'north', 'north-east']
 SIDE = {'east': 1, 'west': -1}   # side views take strides instead of lifting feet
 LEG = 4                          # rows at the bottom that count as legs and feet
@@ -116,8 +120,9 @@ def main(src):
             key = f'hero_{cls}{suffix}'
             im.save(os.path.join(out_dir, key + '.png'))
             images[key] = f'people/{key}.png'
-        rot['south'].crop((px, py, px + 16, py + 16)).save(os.path.join(out_dir, cls + '.png'))
-        images[cls] = f'people/{cls}.png'
+        face = f'hero_{cls}_face' if cls in ARENA else cls
+        rot['south'].crop((px, py, px + 16, py + 16)).save(os.path.join(out_dir, face + '.png'))
+        images[face] = f'people/{face}.png'
         print('imported', cls, f'{W}x{H} frames')
     json.dump(manifest, open(manifest_path, 'w', encoding='utf-8', newline='\n'), indent=2)
 

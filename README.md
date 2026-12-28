@@ -266,7 +266,7 @@ wash for the time of day, and close-up "cut-ins" for a speaker. The full list
 is at the top of `src/scenes/CutsceneScene.js`; the pieces live in
 `src/core/cine.js`. Old one-line shots still work.
 
-The four heroes are PixelLab sprites. `tools/import_heroes.py` turns the
+The heroes are PixelLab sprites (six of them, from `art/heroes`, are only in the Deep Archive: `src/arena/heroes.js`). `tools/import_heroes.py` turns the
 exported ZIPs into the game's frames and menu portraits.
 
 ## Use your own sprites

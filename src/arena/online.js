@@ -6,7 +6,7 @@
 // /rooms/{CODE}/players/{uid}/say, which only they can write, so nobody can
 // answer for someone else. The existing database rules already allow all of it.
 
-import { CLASSES, CLASS_ORDER } from '../config.js';
+import { HEROES, HERO_ORDER, heroOr } from './heroes.js';
 import { heroKey, faceKey, myTone, toneSquares } from '../core/skin.js';
 import { Room, ARENA_PLAYERS } from '../net/Room.js';
 import { makeAnswerField } from './field.js';
@@ -82,14 +82,14 @@ export const online = {
 
   // The hero picked last time, or the one this player came in with.
   myHero() {
-    let id = null;
-    try { id = localStorage.getItem(HERO_KEY); } catch (e) { /* private mode */ }
-    return CLASSES[id] ? id : CLASSES[this.cls] ? this.cls : CLASS_ORDER[0];
+    let id = this.hero;
+    try { id = localStorage.getItem(HERO_KEY) || id; } catch (e) { /* private mode */ }
+    return heroOr(id, heroOr(this.cls));
   },
 
   pickHero(id) {
     try { localStorage.setItem(HERO_KEY, id); } catch (e) { /* private mode */ }
-    this.cls = id;
+    this.hero = id;     // not this.cls: the adventure only knows its own four
     this.net.room.setClass(id);
   },
 
@@ -179,23 +179,24 @@ export const online = {
     for (let i = 0; i < ARENA_PLAYERS; i++) {
       const p = seats[i], x = 52 + Math.floor(i / 5) * 194, y = 84 + (i % 5) * 18;
       if (!p) { this.say(x + 22, y, 'open seat', { oy: 0.5, color: '#6d6796' }); continue; }
-      const face = this.add.image(x + 8, y, faceKey(this, CLASSES[p.cls] ? p.cls : CLASS_ORDER[0], p.tone));
+      const face = this.add.image(x + 8, y, faceKey(this, heroOr(p.cls), p.tone));
       this.page.add(face.setScale(16 / face.height));
       const tag = (p.uid === room.meta.hostId ? ' (host)' : '') + (p.uid === room.uid ? ' - you' : '');
       this.say(x + 22, y, p.name + tag, { oy: 0.5, color: COLORS[i] });
     }
 
     // Pick a hero. Two players may pick the same one.
-    const w = Math.min(64, Math.floor(272 / CLASS_ORDER.length));
-    CLASS_ORDER.forEach((id, i) => {
-      const x = 48 + i * w, on = me && me.cls === id;
-      this.btn(x, 172, w - 4, 52, '', () => this.pickHero(id), on ? { fill: 0x3a2d6a, stroke: 0xffffff } : { stroke: 0x55506a });
-      const art = this.add.image(x + (w - 4) / 2, 210, heroKey(this, id, myTone())).setOrigin(0.5, 1);
+    const mine = heroOr(me && me.cls), w = 38;
+    this.say(52, 180, 'Your hero:', { oy: 0.5, color: '#ffd75e' });
+    this.say(121, 180, HEROES[mine].name, { oy: 0.5, color: HEROES[mine].css });
+    this.say(308, 180, 'Skin', { oy: 0.5, color: '#ffd75e' });
+    this.page.add(toneSquares(this, 342, 180, 14, t => room.setTone(t)));
+    HERO_ORDER.forEach((id, i) => {
+      const x = 51 + i * w, on = id === mine;
+      this.btn(x, 191, w - 2, 36, '', () => this.pickHero(id), on ? { fill: 0x3a2d6a, stroke: 0xffffff } : { stroke: 0x55506a });
+      const art = this.add.image(x + (w - 2) / 2, 226, heroKey(this, id, myTone())).setOrigin(0.5, 1);
       this.page.add(art.setScale(Math.min(1, 34 / art.height)));
-      this.say(x + (w - 4) / 2, 216, CLASSES[id].name, { size: 12, ox: 0.5, oy: 0.5, color: on ? '#ffffff' : CLASSES[id].css });
     });
-    this.say(334, 182, 'Skin', { oy: 0.5, color: '#ffd75e' });
-    this.page.add(toneSquares(this, 334, 202, 16, t => room.setTone(t)));
 
     const ready = seats.length >= 2;
     this.btn(48, 234, 100, 22, 'Leave room', () => this.showSetup());
@@ -236,7 +237,7 @@ export const online = {
     if (seats.length < 2) { api.update(room.ref('meta'), { status: 'lobby' }); this.showRoom(); return; }
     net.uids = seats.map(p => p.uid);
     net.tones = seats.map(p => p.tone || 0);
-    net.heroes = seats.map(p => CLASSES[p.cls] ? p.cls : CLASS_ORDER[0]);
+    net.heroes = seats.map(p => heroOr(p.cls));
     net.g = Date.now();
     net.k = 0;
     net.seen = {};
