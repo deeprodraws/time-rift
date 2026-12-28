@@ -1,0 +1,787 @@
+{
+ "scooter": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:03"
+ },
+ "getOff": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:03"
+ },
+ "hoof": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:03"
+ },
+ "pad": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:03"
+ },
+ "stepGrass": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:05"
+ },
+ "stepSand": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:05"
+ },
+ "stepMetal": {
+  "verdict": "",
+  "note": "this one sounds like stone! With a \"splosh\" sound at the end of each step",
+  "at": "2026-12-25 09:09"
+ },
+ "heal": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:10"
+ },
+ "pulse": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:10"
+ },
+ "rumble": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:11"
+ },
+ "select": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:12"
+ },
+ "bad": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:13"
+ },
+ "hover": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:13"
+ },
+ "book": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:14"
+ },
+ "bookClose": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:14"
+ },
+ "type": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:14"
+ },
+ "erase": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:14"
+ },
+ "begin": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:15"
+ },
+ "joined": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:15"
+ },
+ "left": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:15"
+ },
+ "locked": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:15"
+ },
+ "question": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:15"
+ },
+ "sign": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:16"
+ },
+ "phase": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:17"
+ },
+ "alert": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:17"
+ },
+ "find": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:17"
+ },
+ "shard": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:18"
+ },
+ "secret": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:18"
+ },
+ "zip": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:18"
+ },
+ "mug": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:18"
+ },
+ "anchorland": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:20"
+ },
+ "portalBack": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:20"
+ },
+ "portalOpen": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:20"
+ },
+ "doorClose": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:21"
+ },
+ "eraWhoosh": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:21"
+ },
+ "holy": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:25"
+ },
+ "hurt": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:26"
+ },
+ "revive": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:26"
+ },
+ "strike": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:26"
+ },
+ "shield": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:26"
+ },
+ "cannon": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:27"
+ },
+ "victory": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:27"
+ },
+ "defeat": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:27"
+ },
+ "drum": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:27"
+ },
+ "march": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:28"
+ },
+ "eagle": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:28"
+ },
+ "neigh": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:28"
+ },
+ "chop": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:28"
+ },
+ "churchbell": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:29"
+ },
+ "volley": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:29"
+ },
+ "trainWhistle": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:31"
+ },
+ "shipHorn": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:31"
+ },
+ "plane": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:32"
+ },
+ "parrot": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:33"
+ },
+ "crow": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:33"
+ },
+ "owl": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:33"
+ },
+ "dog": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:34"
+ },
+ "pick": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:35"
+ },
+ "drip": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:35"
+ },
+ "coins": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:35"
+ },
+ "farGuns": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:35"
+ },
+ "carHorn": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:36"
+ },
+ "camera": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:36"
+ },
+ "wind": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:36"
+ },
+ "gale": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:36"
+ },
+ "sea": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:37"
+ },
+ "river": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:37"
+ },
+ "rain": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:37"
+ },
+ "crowd": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:37"
+ },
+ "fire": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:37"
+ },
+ "crickets": {
+  "verdict": "change",
+  "note": "does NOT sounds like crickets",
+  "at": "2026-12-25 09:37"
+ },
+ "riftBed": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:41"
+ },
+ "hit": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:41"
+ },
+ "back": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:41"
+ },
+ "click": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:41"
+ },
+ "error": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:42"
+ },
+ "snore": {
+  "verdict": "",
+  "note": "can't hear anything",
+  "at": "2026-12-25 09:42"
+ },
+ "scroll": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 10:02"
+ },
+ "honor": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 10:02"
+ },
+ "blip": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 10:03"
+ },
+ "pickup": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 10:03"
+ },
+ "boss": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 10:03"
+ },
+ "door": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 10:03"
+ },
+ "arrive": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 10:03"
+ },
+ "horse": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 10:03"
+ },
+ "bicycle": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 10:04"
+ },
+ "stepWood": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 10:04"
+ },
+ "stepSnow": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 10:05"
+ },
+ "stepSoft": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 10:05"
+ },
+ "boom": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 10:06"
+ },
+ "whoosh": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 10:07"
+ },
+ "sword": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 10:07"
+ },
+ "spell": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 10:08"
+ },
+ "bossHurt": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 10:08"
+ },
+ "bossPhase": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 10:08"
+ },
+ "splash": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 10:08"
+ },
+ "thunder": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 10:08"
+ },
+ "chirp": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 10:52"
+ },
+ "songbird": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 10:52"
+ },
+ "goat": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 10:52"
+ },
+ "rooster": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 10:52"
+ },
+ "explode": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 10:52"
+ },
+ "ok": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 10:58"
+ },
+ "stepStone": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 10:59"
+ },
+ "super": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 10:59"
+ },
+ "oar": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:10"
+ },
+ "wisp": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:10"
+ },
+ "wispGone": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:10"
+ },
+ "riftStirs": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:10"
+ },
+ "pour": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:10"
+ },
+ "riftpull": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:10"
+ },
+ "gulp": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:10"
+ },
+ "portal": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:10"
+ },
+ "exit": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:10"
+ },
+ "seal": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:11"
+ },
+ "camel": {
+  "verdict": "change",
+  "note": "still a groaning camel, scary",
+  "at": "2026-12-27 09:11"
+ },
+ "rickshaw": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:11"
+ },
+ "wheel": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:11"
+ },
+ "putt": {
+  "verdict": "change",
+  "note": "doesn't sound like a scooter, just a drum beat over and over again",
+  "at": "2026-12-27 09:12"
+ },
+ "stepDirt": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:12"
+ },
+ "stepWater": {
+  "verdict": "change",
+  "note": "there's a weird metallic value to it. The shallow water footsteps are good, but there's this computer-ish value to it at the end of each step",
+  "at": "2026-12-27 09:12"
+ },
+ "crack": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:13"
+ },
+ "arrow": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:13"
+ },
+ "bossHurtBig": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:13"
+ },
+ "down": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:13"
+ },
+ "elephant": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:13"
+ },
+ "sail": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:13"
+ },
+ "gong": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:13"
+ },
+ "crowdRoar": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:13"
+ },
+ "gallop": {
+  "verdict": "good",
+  "note": "make sure it plays through the whole part of the cutscene, since it's pretty short",
+  "at": "2026-12-27 09:14"
+ },
+ "steam": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:14"
+ },
+ "siren": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:14"
+ },
+ "beep": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:14"
+ },
+ "crumble": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:14"
+ },
+ "tuning": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:14"
+ },
+ "gull": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:14"
+ },
+ "frog": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:14"
+ },
+ "hammer": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:14"
+ },
+ "creak": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:14"
+ },
+ "windchime": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:14"
+ },
+ "machinegun": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:15"
+ },
+ "rift": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:15"
+ },
+ "leaves": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:15"
+ },
+ "cicadas": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:15"
+ },
+ "machines": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:15"
+ },
+ "traffic": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:15"
+ },
+ "engines": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:15"
+ },
+ "cave": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:15"
+ },
+ "static": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:15"
+ },
+ "space": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:16"
+ },
+ "bubbles": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:16"
+ },
+ "tick": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:16"
+ },
+ "echoNear": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:16"
+ },
+ "echoSpeak": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:16"
+ },
+ "echoRemember": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:16"
+ },
+ "echoFade": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:16"
+ },
+ "echoKind": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:16"
+ }
+}

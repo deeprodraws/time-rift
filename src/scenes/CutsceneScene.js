@@ -51,6 +51,7 @@ import { sfx } from '../core/sfx.js';
 import { sealRift } from '../fight/riftseal.js';
 import { stageFor } from '../core/anime.js';
 import { animShot } from '../cutscenes/index.js';
+import { rift } from '../core/riftwatch.js';
 
 const TOP = 18, BOTTOM = 196, CY = (TOP + BOTTOM) / 2;
 const DIM = 0xcfc8dc;
@@ -122,6 +123,7 @@ export default class CutsceneScene extends Phaser.Scene {
     this.props = {};
     this.stage.setScale(1).setPosition(0, 0);
     this.lineNo = 0; this.lineWho = '';
+    rift.begin();
     if (this.anim) { this.anim.stage.destroy(); this.anim = null; }
 
     const painter = shot.anim && animShot(shot.anim);
@@ -298,7 +300,7 @@ export default class CutsceneScene extends Phaser.Scene {
   beat(b) {
     if (this.finished) return;
     // Over a painted shot only the beats that touch the whole screen run. The rest act on actors and props.
-    if (this.anim && !['shake', 'flash', 'sfx'].includes(b.do)) { if (b.do === 'rift') sfx.play('rift'); return; }
+    if (this.anim && !['shake', 'flash', 'sfx'].includes(b.do)) return;   // (its tear is heard when it is painted: core/riftwatch.js)
     const A = this.who(b.who);
     const at = v => (typeof v === 'string' ? (this.act[v] ? [this.act[v].img.x, this.act[v].img.y - 30] : this.props[v] ? [this.props[v].x + (this.props[v].scaleX < 0 ? -18 : 18), this.props[v].y - 12] : [W / 2, CY]) : v);
     switch (b.do) {
@@ -478,6 +480,7 @@ export default class CutsceneScene extends Phaser.Scene {
     const a = this.anim;
     if (!a) return;
     const t = this.time.now - a.since;
+    rift.time(t);
     a.stage.beat(t);
     a.shot.tick(t, { talking: this.caption.active && this.caption.shown < (this.caption.full || '').length, line: this.lineNo, speaker: this.lineWho });
   }

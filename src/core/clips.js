@@ -7,7 +7,7 @@ import { CLIPS } from './cliplist.js';
 
 const IN = 0.1;           // a background loops from here, clear of the file's edge (its file runs on half a second further)
 const STEADY = new Set(['ok', 'bad', 'heal', 'find', 'secret', 'honor', 'victory', 'defeat', 'joined', 'left', 'question', 'begin', 'down', 'revive', 'churchbell', 'gong']);
-const SAME = { scroll: 'find', ok: 'find', portal: 'portalBack', error: 'bad', explode: 'boom', chirp: 'songbird' };   // two names, one recording
+const SAME = { scroll: 'find', ok: 'find', error: 'bad', explode: 'boom', chirp: 'songbird' };   // two names, one recording
 const got = {};           // name -> its sound, once loaded
 const asked = {};
 
@@ -37,9 +37,15 @@ export function playClip(ac, name, vol = 1, rate) {
   n.buffer = got[name];
   if (rate) n.playbackRate.value = rate;
   else if (!STEADY.has(name)) n.playbackRate.value = 0.95 + Math.random() * 0.1;   // no two footsteps alike
-  g.gain.value = CLIPS[name] * vol;
+  const long = Array.isArray(CLIPS[name]);
+  g.gain.value = (long ? CLIPS[name][0] : CLIPS[name]) * vol;
   n.connect(g).connect(ac.destination);
   n.start();
+  if (long) {   // a looping recording played once: a few seconds of it, then away
+    g.gain.setValueAtTime(g.gain.value, ac.currentTime + 1.8);
+    g.gain.linearRampToValueAtTime(0, ac.currentTime + 3);
+    n.stop(ac.currentTime + 3.1);
+  }
   return true;
 }
 
@@ -81,6 +87,13 @@ export function holdClip(ac, name, vol = 1) {
     }
     n.buffer = got[name];
     g.gain.value = loud;
+    if (Array.isArray(CLIPS[name])) {   // a looping recording: no gaps
+      n.loop = true; n.loopStart = IN; n.loopEnd = IN + CLIPS[name][1]; loop = n;
+      g.gain.setValueAtTime(0, ac.currentTime);
+      g.gain.linearRampToValueAtTime(loud, ac.currentTime + 0.15);
+      n.start(0, IN);
+      return;
+    }
     n.start();
     timer = setTimeout(next, Math.max(0.5, n.buffer.duration - (OVERLAP[name] || 0.2)) * 1000);
   };

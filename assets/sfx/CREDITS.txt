@@ -1,34 +1,26 @@
 win-short.mp3: full "Victory Fanfare Short" from OpenGameArt.org (https://opengameart.org/content/victory-fanfare-short), CC0 / public domain.
 
 game/*.mp3: from ElevenMusic (https://elevenmusic.io), trimmed by tools/import_sfx.py.
-Made for this game there: neigh, stepGrass, sea, select, bad, hit, victory, stepStone, stepWood, stepSnow, stepWater, stepSoft, sword, arrow, spell, boom, crack, splash, songbird, goat, rooster, camel, door, blip, ok, pickup, honor, super, portal, arrive, bossPhase, thunder.
+Made for this game there: neigh, stepGrass, sea, select, bad, hit, victory, stepStone, stepWood, stepSnow, stepWater, stepSoft, sword, arrow, spell, boom, crack, splash, songbird, goat, rooster, camel, door, blip, ok, pickup, honor, super, portal, arrive, bossPhase, thunder, static, cicadas, space, cave, machines, engines, traffic, leaves, bubbles, tick, bossHurtBig, beep, wheel, putt, windchime, sail, creak, crumble, down, exit, seal, rift, riftpull, riftStirs, gallop, crickets, stepMetal.
 From its public Sounds library, made by other ElevenMusic users (our name: theirs):
   alert: alert_digital_chime
   back: ui_wood_tap_cancel
-  beep: Fading Beacon
   begin: chimes_gentle_shimmer
   book: book_opening_heavy_pages
   bookClose: book_leather_close_soft
   boss: braam_sub_impact
   bossHurt: stone_fist_impact
-  bossHurtBig: monster_guttural_roar
-  bubbles: Bubbling Spring Loop
   camera: camera_shutter_click
   cannon: 155mm Thunderclap
   carHorn: car_horn_double_beep
-  cave: Cavern Breath
   chirp: birds_forest_chirps
   chop: axe_log_clean_split
   churchbell: bell_clock_tower_toll
-  cicadas: ambience_rainforest_post_rain
   click: foley_relay_switch_click
   coins: Coin Clink Loop
-  creak: ambience_boat_wooden_creaks
-  crickets: Tropical Night Chorus
   crow: crow_echoed_caws
   crowd: Market Rustle Loop
   crowdRoar: crowd_cheer_applause
-  crumble: foley_rubble_shatter
   defeat: bell_defeat_sting
   dog: Big Friendly Woof
   doorClose: Timber Thud Click
@@ -37,7 +29,6 @@ From its public Sounds library, made by other ElevenMusic users (our name: their
   drum: taiko_massive_flam_hit
   eagle: Piercing Hawkcall
   elephant: elephant_trumpet_distant
-  engines: foley_airplane_propeller_drone
   eraWhoosh: whoosh_empty_air
   farGuns: artillery_ww2_blast
   find: glockenspiel_success_chime
@@ -45,7 +36,6 @@ From its public Sounds library, made by other ElevenMusic users (our name: their
   foeDown: foley_body_fall_armor
   frog: frog_croak_ribbit
   gale: wind_open_plain_gusts
-  gallop: horse_gallop_dirt
   gong: chinese_gong_hit
   gull: seagull_triple_call
   hammer: anvil_triple_clang
@@ -55,10 +45,8 @@ From its public Sounds library, made by other ElevenMusic users (our name: their
   hover: ui_wood_tick
   hurt: impact_leather_armor_thud
   joined: ui_chime_confirm
-  leaves: Forest Stream Lull
   locked: foley_door_lock_open
   machinegun: machine_gun_burst_distant
-  machines: Factory Grind Loop
   march: marching_boots_cobblestone_stomp
   opening: parry_metal_clack_ping
   owl: Lone Owl Hoot
@@ -72,11 +60,8 @@ From its public Sounds library, made by other ElevenMusic users (our name: their
   rain: Quiet Forest Rain
   revive: chime_level_up_sparkle
   riftBed: Portal Threshold
-  riftStirs: glass_chime_ancient_whisper
-  riftpull: riser_reverse_sub_whoosh
   river: Stoneborn Brook Calm
   rumble: earthquake_ground_crack_swell
-  sail: Cape Flap Snap
   secret: chime_mystic_spirit_ui
   shard: glass_spirit_awaken
   shield: shield_parry_hit
@@ -84,29 +69,21 @@ From its public Sounds library, made by other ElevenMusic users (our name: their
   shot: laser_plasma_zap_shot
   sign: wood_knock_cottage_dry
   siren: siren_air_raid_wail
-  space: drone_spacecraft_cabin_hum
-  static: vinyl_clean_crackle_2
   steam: foley_steam_valve_hiss
   stepDirt: foley_footstep_dirt_gravel
-  stepMetal: Iron Step Loop
   stepSand: Desert Sandstep
   strike: sword_clash_burst
   talk: ui_cartoon_wood_pop
-  tick: pocket_watch_brass_tick
-  traffic: Urban Murmur Loop
   trainWhistle: Ironpath Whistle Loop
   tuning: radio_dial_tuning_sweep
   type: typewriter_chat_click
   whoosh: whoosh_hollow_air
   wind: ambience_rural_wind_breeze_2
-  windchime: Frostwind Chimes
   wisp: magic_sparkle_flutter
   wispGone: sparkle_magic_fade
   zip: whoosh_fast_air_swoosh
   crack: gunshot_rifle_outdoor
   arrow: arrow_flyby_whiz
-  stepWater: foley_water_footstep_slosh
-  camel: camel_soft_snort
   echoNear: foley_friendly_ghost_shimmer
   echoSpeak: chime_gentle_breath
   echoRemember: chime_memory_swell

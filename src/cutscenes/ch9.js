@@ -215,7 +215,7 @@ export function genoa(A) {
     hat: (c, s) => s(g => { poly(g, '#2c4c6c', curve([[52, 56], [56, 30], [84, 18], [118, 22], [132, 38], [124, 50], [96, 45], [68, 52]], true)); onto(g, () => { poly(g, '#1c2c50', curve([[40, 70], [56, 26], [78, 30], [70, 66]], true)); stroke(g, '#8cb0c8', curve([[90, 20], [118, 24], [129, 38]]), 3, 1); }); stroke(g, '#c8a040', curve([[55, 52], [86, 43], [124, 48]]), 3); })
   })(346, 66);
   const tear = { open: 0, f: 0 };
-  A.live((c, f) => { if (tear.open > 0) riftTear(c, f, 232, 78, tear.open); });
+  A.live((c, f) => { riftTear(c, f, 232, 78, tear.open); });
   const party = dropIn(A, [6, 62, 122, 182], { light: '#e8d0ff', ground: 218 });
   let since = null;
   return {

@@ -19,16 +19,6 @@
   "note": "",
   "at": "2026-12-25 09:03"
  },
- "wheel": {
-  "verdict": "change",
-  "note": "can't hear it, the bike barely moves before heading back to the british mill town. I clicked just the sound, and it sounds like a guitar??!!",
-  "at": "2026-12-25 09:08"
- },
- "putt": {
-  "verdict": "change",
-  "note": "can't hear it, the scooter barely moves before heading back to the british mill town. On it's own doesn't sound right either",
-  "at": "2026-12-25 09:07"
- },
  "stepGrass": {
   "verdict": "good",
   "note": "",
@@ -38,11 +28,6 @@
   "verdict": "good",
   "note": "",
   "at": "2026-12-25 09:05"
- },
- "stepMetal": {
-  "verdict": "",
-  "note": "this one sounds like stone! With a \"splosh\" sound at the end of each step",
-  "at": "2026-12-25 09:09"
  },
  "heal": {
   "verdict": "good",
@@ -144,11 +129,6 @@
   "note": "",
   "at": "2026-12-25 09:18"
  },
- "riftStirs": {
-  "verdict": "change",
-  "note": "sounds like a minecraft ghast bro.",
-  "at": "2026-12-25 09:18"
- },
  "secret": {
   "verdict": "good",
   "note": "",
@@ -163,11 +143,6 @@
   "verdict": "good",
   "note": "",
   "at": "2026-12-25 09:18"
- },
- "riftpull": {
-  "verdict": "change",
-  "note": "sounds like a vacuum cleaner",
-  "at": "2026-12-25 09:19"
  },
  "anchorland": {
   "verdict": "good",
@@ -189,39 +164,19 @@
   "note": "",
   "at": "2026-12-25 09:21"
  },
- "exit": {
-  "verdict": "change",
-  "note": "make it with elevenmusic",
-  "at": "2026-12-25 09:21"
- },
  "eraWhoosh": {
   "verdict": "good",
   "note": "",
   "at": "2026-12-25 09:21"
- },
- "seal": {
-  "verdict": "change",
-  "note": "use elevenmusic",
-  "at": "2026-12-25 09:22"
  },
  "holy": {
   "verdict": "good",
   "note": "",
   "at": "2026-12-25 09:25"
  },
- "bossHurtBig": {
-  "verdict": "change",
-  "note": "it sounds like a fat guy grunting. Terrible",
-  "at": "2026-12-25 09:26"
- },
  "hurt": {
   "verdict": "good",
   "note": "",
-  "at": "2026-12-25 09:26"
- },
- "down": {
-  "verdict": "change",
-  "note": "make it with eleven music",
   "at": "2026-12-25 09:26"
  },
  "revive": {
@@ -279,11 +234,6 @@
   "note": "",
   "at": "2026-12-25 09:28"
  },
- "sail": {
-  "verdict": "change",
-  "note": "sounds more like a drum",
-  "at": "2026-12-25 09:29"
- },
  "churchbell": {
   "verdict": "good",
   "note": "",
@@ -308,16 +258,6 @@
   "verdict": "good",
   "note": "",
   "at": "2026-12-25 09:32"
- },
- "beep": {
-  "verdict": "change",
-  "note": "sounds like the start of a music track, only a small beep at the end",
-  "at": "2026-12-25 09:32"
- },
- "crumble": {
-  "verdict": "change",
-  "note": "very short",
-  "at": "2026-12-25 09:33"
  },
  "parrot": {
   "verdict": "good",
@@ -344,11 +284,6 @@
   "note": "",
   "at": "2026-12-25 09:35"
  },
- "creak": {
-  "verdict": "change",
-  "note": "just white noise",
-  "at": "2026-12-25 09:35"
- },
  "drip": {
   "verdict": "good",
   "note": "",
@@ -357,11 +292,6 @@
  "coins": {
   "verdict": "good",
   "note": "",
-  "at": "2026-12-25 09:35"
- },
- "windchime": {
-  "verdict": "change",
-  "note": "sounds like a ringtone",
   "at": "2026-12-25 09:35"
  },
  "farGuns": {
@@ -379,11 +309,6 @@
   "note": "",
   "at": "2026-12-25 09:36"
  },
- "rift": {
-  "verdict": "change",
-  "note": "make it with elevenmusic",
-  "at": "2026-12-25 09:36"
- },
  "wind": {
   "verdict": "good",
   "note": "",
@@ -392,11 +317,6 @@
  "gale": {
   "verdict": "good",
   "note": "",
-  "at": "2026-12-25 09:36"
- },
- "leaves": {
-  "verdict": "change",
-  "note": "sounds like a flowing river with chirping birds",
   "at": "2026-12-25 09:36"
  },
  "sea": {
@@ -424,46 +344,6 @@
   "note": "",
   "at": "2026-12-25 09:37"
  },
- "crickets": {
-  "verdict": "change",
-  "note": "does NOT sounds like crickets",
-  "at": "2026-12-25 09:37"
- },
- "cicadas": {
-  "verdict": "",
-  "note": "sounds like white noise",
-  "at": "2026-12-25 09:38"
- },
- "machines": {
-  "verdict": "change",
-  "note": "sounds like the intro to a thriller trailer",
-  "at": "2026-12-25 09:38"
- },
- "traffic": {
-  "verdict": "change",
-  "note": "can't hear Anything",
-  "at": "2026-12-25 09:38"
- },
- "engines": {
-  "verdict": "change",
-  "note": "sounds like a horror movie hum",
-  "at": "2026-12-25 09:39"
- },
- "cave": {
-  "verdict": "change",
-  "note": "idk what you prompted for this. Did you want music? Because that's what it gave you",
-  "at": "2026-12-25 09:40"
- },
- "static": {
-  "verdict": "",
-  "note": "sounds like fire crackling",
-  "at": "2026-12-25 09:40"
- },
- "space": {
-  "verdict": "change",
-  "note": "sounds like white noise",
-  "at": "2026-12-25 09:40"
- },
  "riftBed": {
   "verdict": "good",
   "note": "",
@@ -472,11 +352,6 @@
  "hit": {
   "verdict": "good",
   "note": "",
-  "at": "2026-12-25 09:41"
- },
- "tick": {
-  "verdict": "change",
-  "note": "the clicking  is too fast, and it's too short",
   "at": "2026-12-25 09:41"
  },
  "back": {
@@ -492,16 +367,6 @@
  "error": {
   "verdict": "good",
   "note": "",
-  "at": "2026-12-25 09:42"
- },
- "bubbles": {
-  "verdict": "change",
-  "note": "sounds like flowing water",
-  "at": "2026-12-25 09:42"
- },
- "snore": {
-  "verdict": "",
-  "note": "can't hear anything",
   "at": "2026-12-25 09:42"
  },
  "scroll": {
@@ -634,11 +499,6 @@
   "note": "",
   "at": "2026-12-25 10:58"
  },
- "portal": {
-  "verdict": "change",
-  "note": "i don't like it though. Get a better one from elevenmusic.",
-  "at": "2026-12-25 10:59"
- },
  "stepStone": {
   "verdict": "good",
   "note": "",
@@ -648,5 +508,270 @@
   "verdict": "good",
   "note": "",
   "at": "2026-12-25 10:59"
+ },
+ "oar": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:10"
+ },
+ "wisp": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:10"
+ },
+ "wispGone": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:10"
+ },
+ "riftStirs": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:10"
+ },
+ "pour": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:10"
+ },
+ "riftpull": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:10"
+ },
+ "gulp": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:10"
+ },
+ "portal": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:10"
+ },
+ "exit": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:10"
+ },
+ "seal": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:11"
+ },
+ "rickshaw": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:11"
+ },
+ "wheel": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:11"
+ },
+ "stepDirt": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:12"
+ },
+ "crack": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:13"
+ },
+ "arrow": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:13"
+ },
+ "bossHurtBig": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:13"
+ },
+ "down": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:13"
+ },
+ "elephant": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:13"
+ },
+ "sail": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:13"
+ },
+ "gong": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:13"
+ },
+ "crowdRoar": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:13"
+ },
+ "steam": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:14"
+ },
+ "siren": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:14"
+ },
+ "beep": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:14"
+ },
+ "crumble": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:14"
+ },
+ "tuning": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:14"
+ },
+ "gull": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:14"
+ },
+ "frog": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:14"
+ },
+ "hammer": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:14"
+ },
+ "creak": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:14"
+ },
+ "windchime": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:14"
+ },
+ "machinegun": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:15"
+ },
+ "rift": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:15"
+ },
+ "leaves": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:15"
+ },
+ "cicadas": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:15"
+ },
+ "machines": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:15"
+ },
+ "traffic": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:15"
+ },
+ "engines": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:15"
+ },
+ "cave": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:15"
+ },
+ "static": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:15"
+ },
+ "space": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:16"
+ },
+ "bubbles": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:16"
+ },
+ "tick": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:16"
+ },
+ "echoNear": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:16"
+ },
+ "echoSpeak": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:16"
+ },
+ "echoRemember": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:16"
+ },
+ "echoFade": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:16"
+ },
+ "echoKind": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 09:16"
+ },
+ "camel": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 21:09"
+ },
+ "putt": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 21:09"
+ },
+ "stepWater": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 21:09"
+ },
+ "stepMetal": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 21:09"
+ },
+ "crickets": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-27 21:10"
  }
 }

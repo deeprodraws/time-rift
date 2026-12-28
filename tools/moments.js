@@ -2,6 +2,7 @@
 // This runs inside the game's own page: it opens the right scene, does the thing
 // that makes the sound, and tells the review page each time the sound is heard.
 import { sfx } from '/src/core/sfx.js';
+import { CLIPS } from '../src/core/cliplist.js';
 import { ambience, BEDS } from '/src/core/ambience.js';
 import { music } from '/src/core/music.js';
 import { PLACES } from '/src/core/soundscape.js';
@@ -48,7 +49,7 @@ ambience.play = (ac, recipe) => {
 
 let me = 0;   // the run this code belongs to; an older run stops at its next wait
 const wait = async ms => { const mine = me; await new Promise(r => setTimeout(r, ms)); if (mine !== st.run) throw new Error('stopped'); };
-const until = async (f, what, ms = 15000) => {
+const until = async (f, what, ms = 60000) => {
   const mine = me, t = Date.now();
   for (;;) {
     let ok = false;
@@ -382,7 +383,7 @@ const LABEL = { echoNear: 'Echo: one is nearby', echoSpeak: 'Echo: starts talkin
   farGuns: 'Guns far away', volley: 'Musket volley', machinegun: 'Machine gun', crowdRoar: 'Crowd cheering', gallop: 'Horses galloping', steam: 'Steam', trainWhistle: 'Train whistle', shipHorn: 'Ship horn', carHorn: 'Car horn', siren: 'Air raid siren',
   plane: 'Plane', typewriter: 'Typewriter', beep: 'Satellite beep', tuning: 'Tuning a radio', jazz: 'Jazz trumpet', crumble: 'Walls crumbling', camera: 'Camera', march: 'Soldiers marching', drum: 'Drum', rift: 'The rift tears open',
   wind: 'Wind', gale: 'Strong cold wind', leaves: 'Leaves', sea: 'Sea', river: 'River', rain: 'Rain', crowd: 'Crowd talking', fire: 'Fire', crickets: 'Crickets', cicadas: 'Cicadas', machines: 'Factory machines', traffic: 'City traffic', engines: 'Engines',
-  hall: 'Inside a big hall', cave: 'Inside a cave', static: 'Radio static', space: 'Magic hum of the island', riftBed: 'The rift during a fight', snore: 'Someone snoring',
+  hall: 'Inside a big hall', cave: 'Inside a cave', static: 'Radio static', space: 'Magic hum of the island', riftBed: 'The rift during a fight',
   tick: 'Clock tick', click: 'Switch click', error: 'Error', explode: 'Explosion', bubbles: 'Bubbles', back: 'Going back', cheer: 'Cheer'
 };
 const words = line => (Array.isArray(line) ? line[0] : line).split('|')[0].trim().split(/\s+/).map(w => { const [n, v] = [w.split('.')[0], w.includes('.') ? +('0.' + w.split('.')[1]) : 1]; return [n, v]; });
@@ -390,8 +391,13 @@ const chOf = k => +/(\d+)/.exec(k)[1];
 const nice = k => { const [n, a] = k.replace('ch', '').split(/[:/]/); return `chapter ${n}, ${a}`; };
 
 function fromTables(name) {
-  const cue = Object.entries(PLACES.SHOTS).find(([, v]) => (v[1] || []).some(c => c[1] === name));
-  if (cue && !isBed(name)) return ['cutscene', `In the cutscene from ${nice(cue[0])}.`, async () => { await cutscene(cue[0], true); }];
+  if (name === 'rift' || name === 'riftpull') return ['cutscene', name === 'rift' ? 'The rift opens in a cutscene.' : 'The rift closes in a cutscene.', async () => { await cutscene(name === 'rift' ? 'ch1/rift' : 'ch17/lastTrain', true); }];
+  const cued = (soon) => Object.entries(PLACES.SHOTS).find(([, v]) => (v[1] || []).some(c => c[1] === name && (!soon || !(c[2] && (c[2].line || c[2].from)))));
+  const cue = cued(true) || cued(false);
+  if (cue && !isBed(name)) return ['cutscene', `In the cutscene from ${nice(cue[0])}.`, async () => {
+    const s = await cutscene(cue[0], true), when = cue[1][1].find(c => c[1] === name)[2] || {}, line = when.line || when.from;
+    if (line) { await wait(1200); s.sayLine(s.shots[s.idx].lines, line); }   // on to the words it belongs to
+  }];
   const w = bedWord(name);
   const best = Object.entries(PLACES.AREAS).map(([k, l]) => [k, (words(l).find(x => x[0] === w) || [])[1]]).filter(x => x[1]).sort((a, b) => (chOf(b[0]) >= 6) - (chOf(a[0]) >= 6) || b[1] - a[1])[0];
   const again = async vol => { arm(); await wait(700); for (let i = 0; i < 3; i++) { sfx.playAt(name, vol * 0.6); await wait(3500); } };
@@ -444,7 +450,10 @@ export const heardCount = () => st.heard;
 export function solo(name) {   // only the sound, at full strength
   const was = st.armed, only = st.only, t = st.target;
   Object.assign(st, { armed: true, only: false, target: name });
-  if (name === 'blip') { let i = 0; const h = setInterval(() => { speak.call(sfx, 'Ada'); if (++i > 6) clearInterval(h); }, 90); } else sfx.play(name);
+  if (name === 'blip') { let i = 0; const h = setInterval(() => { speak.call(sfx, 'Ada'); if (++i > 6) clearInterval(h); }, 90); }
+  else if (name === 'tick') for (let i = 0; i < 4; i++) setTimeout(() => sfx.play(name), i * 1000);   // as the game does: one a second
+  else if (Array.isArray(CLIPS[name])) setTimeout(sfx.hold(name, 1), 6000);   // a long one: six seconds of it
+  else sfx.play(name);
   Object.assign(st, { armed: was, only, target: t });
 }
 export { isBed };

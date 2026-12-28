@@ -121,14 +121,25 @@ Branch in brackets. Tick only when fixed and seen in a picture.
 - [x] SFX: first 40 fixes, 25 of them new ElevenMusic sounds (2026-12-25)
 - [x] SFX: D listened again (2026-12-25), 21 of 40 now good, notes in tools/sfx_notes_round2.json
 - [x] SFX: siren, steam, typing, radio and trumpets last as long as their cutscene picture
-- [ ] SFX: D listens again to the changed ones (review page, "Changed, listen again")
+- [x] SFX: D listens again to the changed ones (review page, "Changed, listen again")
 - [ ] SFX: chapter 17 echoes (D asked 2026-12-25): make echoNear, echoSpeak, echoRemember, echoFade, echoKind on ElevenMusic, then wire them into src/core/echoes.js and answer() in WorldScene.js once branch `echoes` (837c69d) and `sfx` are together; also check that E talks to an echo before it dashes
 - [x] SFX: second 25 new ElevenMusic sounds (2026-12-26): gunshot, arrow, water, dirt, camel, radio, the 5 echo sounds, animals and others
 - [x] SFX: D's third round of notes (2026-12-26): jazz and typewriter removed, steam is one steady hiss, music drops under the siren
-- [ ] SFX: make the rest on ElevenMusic, 25 a day (names, lengths and prompts in tools/sfx_next.json)
+- [x] SFX: third 25 new ElevenMusic sounds (2026-12-27): new portal, rift sounds, falling, bells, sail, scooter, bike, clock tick, bubbles, background sounds
+- [x] SFX: make the rest on ElevenMusic, 25 a day (names, lengths and prompts in tools/sfx_next.json)
+- [x] SFX: D's fourth round (2026-12-27): 48 of 52 good; gallop now lasts the whole picture, metallic end cut off the water steps
+- [x] SFX: gallop (one long steady gallop, no gaps) and shallow water step (no computer tone) again on ElevenMusic
+- [x] SFX: camel (still a scary groan) and scooter engine (sounds like a drum; make it one steady engine while riding) again on ElevenMusic
+- [x] SFX: last 3 to make: crickets (came out silent), metal footsteps, snoring
 - [x] SFX: gulp (drinking) and anchorland (Rift Anchor landing) are still old beeps; make both on ElevenMusic
 - [x] SFX: make the last 20 on ElevenMusic (about 25 a day free): erase, oar, left, horse, camel, bicycle, scooter, rickshaw, getOff, pad, putt, down, parrot, mug, pour, volley, rift, exit, seal, snore. Lengths and prompts in tools/elevenmusic_sfx.json; save as "game NAME.wav", then tools/import_sfx.py
 - [x] SFX: D listens to the sound board and says which sounds to change
+- [x] SFX: D listens to the last 7 (gallop, water step, camel, scooter, crickets, metal step, snore) on the review page
+- [x] SFX: snoring taken out for good (D: never use it)
+- [x] SFX: cutscene sounds match the picture (2026-12-28): rift sounds follow the drawn rift, guns, lightning, horses and trains fire when they are drawn
+- [x] Chapter 3 Khwarazm cutscene crashed at its second line (2026-12-28)
+- [ ] SFX: commit the sounds made since Dec 26 and bring them into the joined copy (it still plays the old ding)
+- [ ] SFX: D listens to the new gallop (real horse, not a beat) on the review page
 - [ ] SFX: hear multiplayer join/leave, the Codex and getting on and off rides in the running game
 - [ ] SFX for the minigames and the Knowledge Arena (they keep their old sounds for now)
 - [ ] Restore the Chrome saves on localhost:8080 from the `__backup` key

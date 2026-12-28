@@ -169,7 +169,7 @@
  ],
  "camel": [
   1,
-  "A camel blowing air through its floppy lips, a short soft snort. No groan, no moan. Realistic close recording, one single sound, no music, no other sounds."
+  "One short friendly camel snort, a soft puff of air through the lips, cute and gentle. Not a groan, not a growl, not scary. Realistic close recording, one single sound, no music, no other sounds."
  ],
  "bicycle": [
   0.5,
@@ -200,8 +200,8 @@
   "A bicycle freewheel clicking softly as it rolls. Realistic close recording, one single sound, no music, no other sounds."
  ],
  "putt": [
-  0.5,
-  "A small old motor scooter engine puttering, two quick putts. Realistic close recording, one single sound, no music, no other sounds."
+  "loop",
+  "A small motor scooter driving along steadily, light buzzing two-stroke moped engine, smooth and continuous. Not a drum, no beat, no rhythm. Realistic field recording, no music, no instruments, no melody"
  ],
  "stepDirt": [
   0.5,
@@ -440,8 +440,8 @@
   "A big crowd of people cheering and clapping, no words, no chanting, no singing. Realistic recording, no music."
  ],
  "gallop": [
-  2,
-  "A real horse galloping past on dirt, fast hoofbeats. Realistic close recording, one single sound, no music, no other sounds."
+  "loop",
+  "A real horse galloping fast past on a grassy dirt field, heavy natural hooves thudding on soft earth, a little uneven like a real animal, with faint harness jingle and horse breathing. Outdoor documentary field recording. Not music, not a beat, not drums, no rhythm track, no voice. (10 s one-shot, evened out and looped by hand)"
  ],
  "steam": [
   1.0,
@@ -573,7 +573,7 @@
  ],
  "crickets": [
   "loop",
-  "Real crickets chirping at night in a field. Steady natural background ambience, realistic field recording, no music, no instruments, no melody"
+  "Crickets chirping loudly and clearly on a summer night, close up. Steady natural background ambience, realistic field recording, no music, no instruments, no melody"
  ],
  "cicadas": [
   "loop",
@@ -610,10 +610,6 @@
  "riftBed": [
   "loop",
   "A deep unstable magical energy hum with swirling air. Steady natural background ambience, realistic field recording, no music, no instruments, no melody"
- ],
- "snore": [
-  "loop",
-  "A person snoring softly and slowly. Steady natural background ambience, realistic field recording, no music, no instruments, no melody"
  ],
  "stepGrass": [
   0.5,
