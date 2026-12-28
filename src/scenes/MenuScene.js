@@ -22,6 +22,7 @@ import { txt, button, chapterHeading, titleParts } from '../core/ui.js';
 import { sfx } from '../core/sfx.js';
 import { music } from '../core/music.js';
 import { startChapter, HAS_ARENA } from '../core/launch.js';
+import { FRONT } from '../front.js';
 import { loadSave } from '../core/save.js';
 import { paintMenu, skylineWidth, streamColor, STREAM_Y, STREAM_H } from '../core/menuart.js';
 import { faceKey, toneSquares, myTone } from '../core/skin.js';
@@ -76,7 +77,6 @@ export default class MenuScene extends Phaser.Scene {
     const ghost = txt(this, W / 2 + 2, 22, 'TIME RIFT', { title: true, size: 24, ox: 0.5, oy: 0.5, color: '#7b3fe4' }).setDepth(4);
     this.tweens.add({ targets: [title, ghost], y: '+=2', duration: 1200, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
     txt(this, W / 2, 39, 'AP World History Boss Raid', { ox: 0.5, oy: 0.5, color: '#c9b8ff' }).setDepth(5);
-    txt(this, W - 4, 2, 'Music made with ElevenMusic', { ox: 1, size: 10, color: '#4f4a72' }).setDepth(5);
 
     this.page = this.add.container(0, 0);
     this.status = txt(this, W / 2, H - 10, '', { ox: 0.5, oy: 0.5, color: '#ff8a8a' }).setDepth(30);
@@ -139,6 +139,7 @@ export default class MenuScene extends Phaser.Scene {
       this.tweens.add({ targets: explore.rect, alpha: 0.75, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
       this.page.add(explore);
       this.page.add(button(this, 244, 252, 176, 15, 'JOIN A ROOM WITH A CODE', () => this.scene.start('Lobby', { role: 'join' }), { stroke: 0x7df0ff, color: '#7df0ff' }));
+      this.page.add(button(this, 6, 6, 84, 16, FRONT === 'arena' ? '< Main page' : 'Quiz games', () => this.scene.start('Front')));
       this.focus(true);
     });
   }

@@ -24,7 +24,8 @@ import { myTone } from '../core/skin.js';
 import { connect } from './firebase.js';
 
 const LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ';   // no I or O, they look like 1 and 0
-export const MAX_PLAYERS = 4;
+export const MAX_PLAYERS = 4;          // in a chapter
+export const ARENA_PLAYERS = 10;       // in the Knowledge Arena
 
 function randomCode() {
   let code = '';
@@ -51,7 +52,7 @@ export class Room extends Emitter {
   ref(path) { return this.fb.api.ref(this.fb.db, 'rooms/' + this.code + (path ? '/' + path : '')); }
   get isHost() { return !!this.meta && this.meta.hostId === this.uid; }
 
-  static async create(chapterMeta, name) {
+  static async create(chapterMeta, name, cls = CLASS_ORDER[0]) {
     const fb = await connect();
     const { api } = fb;
     for (let tries = 0; tries < 6; tries++) {
@@ -60,14 +61,15 @@ export class Room extends Emitter {
       room.meta = { hostId: fb.uid, chapterId: chapterMeta.id, chapterTitle: chapterMeta.title, status: 'lobby' };
       await api.set(room.ref('meta'), { ...room.meta, createdAt: api.serverTimestamp() });
       api.onDisconnect(room.ref()).remove();   // the room disappears if the host closes the tab
-      await room.sit(name, CLASS_ORDER[0]);
+      await room.sit(name, cls);
       room.listen();
       return room;
     }
     throw new Error('Could not find a free room code. Try again.');
   }
 
-  static async join(code, name) {
+  // wanted: 'arena' from the Knowledge Arena, nothing from the chapter lobby.
+  static async join(code, name, wanted, cls) {
     const fb = await connect();
     const { api } = fb;
     const room = new Room(fb, code.toUpperCase());
@@ -75,15 +77,17 @@ export class Room extends Emitter {
     if (!snap.exists() || !snap.val().meta) throw new Error('No room with code ' + room.code);
     const data = snap.val();
     const players = data.players || {};
+    const arena = String(data.meta.chapterId).startsWith('arena-');
+    if (arena !== (wanted === 'arena')) throw new Error(arena ? 'That code is for the Knowledge Arena' : 'That code is for a chapter room, not the Arena');
     room.meta = data.meta;
     room.players = players;
     if (!players[fb.uid]) {
       if (data.meta.status === 'fighting') throw new Error('That fight has already started');
-      if (Object.keys(players).length >= MAX_PLAYERS) throw new Error('That room is full');
+      if (Object.keys(players).length >= (arena ? ARENA_PLAYERS : MAX_PLAYERS)) throw new Error('That room is full');
     }
     const taken = Object.values(players).map(p => p.cls);
     api.onDisconnect(room.ref('players/' + fb.uid)).remove();
-    await room.sit(name, CLASS_ORDER.find(c => !taken.includes(c)) || CLASS_ORDER[0]);
+    await room.sit(name, cls || CLASS_ORDER.find(c => !taken.includes(c)) || CLASS_ORDER[0]);
     room.listen();
     return room;
   }

@@ -116,3 +116,5 @@ From its public Sounds library, made by other ElevenMusic users (our name: their
   pour: foley_pour_wooden_cup
   gulp: foley_drink_gulp
   rickshaw: foley_cart_seat_creak
+hall/*.mp3: made with ElevenMusic (https://elevenmusic.io, Sound tab, free plan, so the originals are in its public library), then trimmed. Used by src/arena/hallsfx.js.
+hall/reject.mp3 is re-cut from the same marimba sound as hall/vague.mp3: its two notes swapped and pitched up.

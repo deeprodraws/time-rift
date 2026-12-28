@@ -28,7 +28,7 @@ const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 
 (async () => {
   await new Promise(r => server.listen(0, '127.0.0.1', r));
-  const url = `http://127.0.0.1:${server.address().port}/index.html`;
+  const url = `http://127.0.0.1:${server.address().port}/index.html?menu`;
   const port = 9300 + Math.floor(Math.random() * 600);
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mapshot-'));
   const chrome = spawn(CHROME, ['--headless=new', '--remote-debugging-port=' + port, '--user-data-dir=' + dir, '--window-size=1600,900', '--mute-audio', 'about:blank'], { stdio: 'ignore' });

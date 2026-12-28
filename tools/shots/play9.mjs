@@ -2,7 +2,7 @@
 import { open, ev, shot, sleep, done } from './play.mjs';
 setTimeout(() => process.exit(1), 120000);
 const [island, x, y, name] = process.argv.slice(2);
-await open(`http://127.0.0.1:${process.env.PORT || 8099}/`);
+await open(`http://127.0.0.1:${process.env.PORT || 8099}/?menu`);
 for (let i = 0; i < 100 && !(await ev(`const b=document.getElementById('sound-off');if(!b)return false;b.click();return document.getElementById('sound-gate').classList.contains('hidden')`)); i++) await sleep(150);
 for (let i = 0; i < 400 && !(await ev(`return !!(window.timeRift&&timeRift.scene.isActive('Menu'))`)); i++) await sleep(200);
 await ev(`timeRift.scene.getScenes(true)[0].scene.start('${island}',{cls:'mage',from:'home'})`);

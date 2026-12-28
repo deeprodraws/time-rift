@@ -922,6 +922,13 @@ function cocked(col = NAVY) {
   return (P, E, o, back, k) => { E(col, 11.5, 4.5, 5, 3.5, false, 7); P(col, 3, 6, 18, 3); P('#e8b84a', 3, 8, 18, 1, true); P('#e8b84a', 11, 2, 2, 2, true); k.locks(); };
 }
 
+// Fukuzawa's black jacket with white family crests over grey pleated trousers.
+const haori = (P, E, o, back) => {
+  P('#74748a', 6, 23, 12, 5); [8, 10, 13, 15].forEach(x => P('#4a4a60', x, 23, 1, 5, true));
+  if (back) P('#f4f1e8', 11, 17, 2, 2, true); else { P('#f4f1e8', 8, 18, 1, 1, true); P('#f4f1e8', 15, 18, 1, 1, true); P('#f4f1e8', 11, 21, 2, 2, true); }
+};
+const sweptHair = (P, E, o, back, k) => { E(k.hair, 11.5, 7.2, 6, 5, false, 9); P('#6a6478', 8, 4, 3, 1, true); P('#6a6478', 12, 3, 3, 1, true); k.locks(); if (!back) { P(k.hair, 7, 10, 1, 2); P(k.hair, 12, 10, 4, 1); } };
+
 export const CAST = {
   // the Crimea
   c21_colonel: { skin: 'fair', tunic: ARMY, legs: '#2a2a3a', hat: peakCap(ARMY), moustache: '#5a4a3a', collar: '#c8262c', sash: GOLDC, trim: GOLDC, item: 'sword', boots: '#1a1418' },
@@ -969,7 +976,7 @@ export const CAST = {
   c21_american: { skin: 'fair', tunic: NAVY, legs: W_, hat: cocked(), moustache: '#8a5a32', beard: '#8a5a32', collar: GOLDC, sash: GOLDC, item: spyglass, boots: '#1a1418' },
   c21_boatman: { skin: 'tan', tunic: '#3a5a7a', legs: '#e8dcc0', hat: 'band', hatCol: '#f1ece0', hair: '#1a1018', item: oar },
   // Tokyo
-  c21_fukuzawa: { skin: 'pale', robe: '#3a3a44', vest: '#22202e', hat: 'topknot', hair: '#2a2a2a', collar: '#f1ece0', item: 'book' },
+  c21_fukuzawa: { skin: 'pale', robe: '#33303e', hat: sweptHair, hair: '#2a2630', collar: '#f1ece0', wear: haori, item: 'book' },
   c21_minister: { skin: 'pale', tunic: '#22202e', legs: '#3a3a44', hat: topHat(), moustache: '#1a1018', collar: '#ffffff', sash: GOLDC, item: ledger, boots: '#1a1418' },
   c21_silkgirl: { skin: 'pale', robe: '#5a7a9a', hat: 'scarf', hatCol: '#f1ece0', sash: '#c8262c', item: silkHank },
   c21_oldsam: { skin: 'tan', robe: '#5a5a5a', hat: 'topknot', hair: '#c9c9c9', beard: '#c9c9c9', sash: '#3a3a44', item: abacus },

@@ -21,7 +21,7 @@ const bar = s => document.getElementById('bar').textContent = s;
   const errs = [];
   try {
     const f = document.getElementById('f');
-    f.src = '/?t=' + Date.now();
+    f.src = '/?menu&t=' + Date.now();
     await new Promise(r => f.onload = r);
     const w = f.contentWindow;
     w.addEventListener('error', e => errs.push(e.message + ' @' + (e.filename || '').split('/').pop() + ':' + e.lineno));

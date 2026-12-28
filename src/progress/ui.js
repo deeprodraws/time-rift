@@ -14,6 +14,7 @@ import { PD, loadProgressData } from './data.js';
 import { progress } from './store.js';
 import * as E from './engine.js';
 import { BOOK, bookTex, emblemTex, sealTex, ribbonTex } from './art.js';
+import { keeperTex } from './keeper.js';
 
 const INK = '#3a2414', FADED = '#7a6440', RED = '#8e2a2a', BLUE = '#2f4f7a';
 const TYPE = { person: 'Person', event: 'Event', concept: 'Idea', artifact: 'Artifact', place: 'Place' };
@@ -289,7 +290,7 @@ function drawCodex(scene, opts) {
 // The Keeper breathes: everything above the feet rises one pixel and settles.
 // The whole picture stays underneath, so no gap opens at the seam.
 function keeper(scene, x, y) {
-  const all = () => scene.add.image(0, 0, 'keeper').setOrigin(0.5, 0).setScale(2);
+  const all = () => scene.add.image(0, 0, keeperTex(scene)).setOrigin(0.5, 0).setScale(2);
   const top = all();
   top.setCrop(0, 0, top.width, top.height - 7);
   const c = scene.add.container(x, y, [all(), top]);

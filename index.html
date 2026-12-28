@@ -29,6 +29,7 @@
     #sound-gate button:hover, #sound-gate button:focus { background: #3b2c73; border-color: #ffd66b; outline: none; }
     #sound-gate button:active { transform: translateY(3px); box-shadow: 0 2px 0 #120c26; }
     #sound-gate small { font-family: 'VT323', monospace; font-size: 20px; color: #6d6796; }
+    #sound-gate .credit { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center; }
 
     /* Speaker button, top left corner, to change it any time. */
     #sound-btn { position: fixed; top: 8px; left: 8px; z-index: 5; width: 34px; height: 34px; padding: 0;
@@ -46,6 +47,41 @@
     #loading .bar i { display: block; height: 100%; width: 8%; background: linear-gradient(#ffe48f, #e0a52e); transition: width .25s; }
     #loading span { font-family: 'VT323', monospace; font-size: 24px; color: #b9b0e6; }
   </style>
+  <!-- front page files, written by tools/test_front.mjs --write -->
+  <link rel="modulepreload" href="src/arena/DescentScene.js">
+  <link rel="modulepreload" href="src/arena/archiveart.js">
+  <link rel="modulepreload" href="src/arena/buddies.js">
+  <link rel="modulepreload" href="src/arena/descent.js">
+  <link rel="modulepreload" href="src/arena/descentages.js">
+  <link rel="modulepreload" href="src/arena/descentart.js">
+  <link rel="modulepreload" href="src/arena/field.js">
+  <link rel="modulepreload" href="src/arena/fire.js">
+  <link rel="modulepreload" href="src/arena/halllife.js">
+  <link rel="modulepreload" href="src/arena/match.js">
+  <link rel="modulepreload" href="src/arena/raster.js">
+  <link rel="modulepreload" href="src/arena/rules.js">
+  <link rel="modulepreload" href="src/arena/shaftjobs.js">
+  <link rel="modulepreload" href="src/arena/shaftpaint.js">
+  <link rel="modulepreload" href="src/arena/share.js">
+  <link rel="modulepreload" href="src/arena/units.js">
+  <link rel="modulepreload" href="src/build.js">
+  <link rel="modulepreload" href="src/config.js">
+  <link rel="modulepreload" href="src/core/menuart.js">
+  <link rel="modulepreload" href="src/core/music.js">
+  <link rel="modulepreload" href="src/core/pixel.js">
+  <link rel="modulepreload" href="src/core/report.js">
+  <link rel="modulepreload" href="src/core/sfx.js">
+  <link rel="modulepreload" href="src/core/soundtrack.js">
+  <link rel="modulepreload" href="src/core/stages.js">
+  <link rel="modulepreload" href="src/core/testmode.js">
+  <link rel="modulepreload" href="src/core/textguard.js">
+  <link rel="modulepreload" href="src/core/transitions.js">
+  <link rel="modulepreload" href="src/core/ui.js">
+  <link rel="modulepreload" href="src/core/util.js">
+  <link rel="modulepreload" href="src/front.js">
+  <link rel="modulepreload" href="src/scenes/BootScene.js">
+  <link rel="modulepreload" href="src/scenes/FrontScene.js">
+  <!-- end -->
 </head>
 <body>
   <div id="game"></div>
@@ -59,6 +95,7 @@
       <button id="sound-on" type="button">PLAY WITH SOUND</button>
     </div>
     <small>You can change this any time with the speaker button or the M key.</small>
+    <small class="credit">Music and sounds made with ElevenMusic</small>
   </div>
   <button id="sound-btn" type="button" title="Sound (M)" aria-label="Turn sound on"></button>
   <script src="vendor/phaser.min.js"></script>

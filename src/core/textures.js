@@ -363,14 +363,15 @@ function walkFrame(def) {
   return { rows, pal: def.pal };
 }
 
-export function makePlaceholders(scene) {
-  Object.keys(SPRITES).forEach(key => {
+export function* placeholderSteps(scene) {
+  for (const key of Object.keys(SPRITES)) {
     const def = SPRITES[key];
     if (!scene.textures.exists(key)) drawGrid(scene, key, def);
     if (def.rows.length === 16 && def.rows[0].length === 16 && key !== 'rubble' && !scene.textures.exists(key + '_w')) {
       drawGrid(scene, key + '_w', walkFrame(def));
     }
-  });
+    yield;
+  }
   if (!scene.textures.exists('boss')) drawBoss(scene, 'boss');
   if (!scene.textures.exists('gate')) drawGate(scene, 'gate');
 }

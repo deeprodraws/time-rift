@@ -1,6 +1,8 @@
 // The Descent: rules and question data.  node tools/test_descent.mjs
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { chaptersFor, coveredChapters, startedUnits } from '../src/arena/units.js';
+import { shareText } from '../src/arena/share.js';
 import { makeContext } from '../src/arena/rules.js';
 import { DIVE, TIERS, AGES, tierOf, startDive, tick, answer, next, missed, yearAt, yearText, daySeed } from '../src/arena/descent.js';
 
@@ -47,4 +49,16 @@ assert.equal(startDive(ctx, { chapters: [3], seed: 1 }).list.every(id => ctx.pro
 assert.equal(yearAt(0), 2026); assert.equal(yearAt(700), -10000); assert.equal(yearText(yearAt(700)), '10,000 BCE');
 for (let p = 1; p <= 700; p++) assert.ok(yearAt(p) <= yearAt(p - 1));
 assert.equal(AGES.length, 8); assert.equal(missed(ctx, 'japan', 'deshima').includes('Deshima'), false);
+// Today's Dive stays inside what class has covered, whatever the day and chapter
+for (let now = 2; now <= 30; now++) for (let day = 1; day <= 31; day++) {
+  const l = startDive(ctx, { chapters: coveredChapters(now), seed: daySeed(new Date(2027, 0, day)) }).list;
+  assert.equal(l.length, 7, 'chapter ' + now);
+  assert.ok(l.every(id => ctx.prompts[id].chapters.some(c => c <= now)));
+}
+assert.deepEqual(startedUnits(15), [1, 2, 3, 4, 5]); assert.deepEqual(startedUnits(16), [1, 2, 3, 4, 5, 6]);
+assert.deepEqual(chaptersFor([5, 6, 7], 16), [13, 14, 15, 16, 19, 20, 21]);
+
+// the text to share gives no answers away
+const shared = shareText({ points: 115, finds: [{ tier: 'treasure' }, { tier: 'clever' }, { tier: null }] }, { title: 'Free Dive', scope: 'Units 1', url: '' });
+assert.equal(shared, 'Time Rift: Free Dive\nI sank to 1878 with 115 of 700 points\n🟨🟧⬛\nUnits 1');
 console.log(all.length + ' questions. All passed');

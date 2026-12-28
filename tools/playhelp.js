@@ -20,7 +20,7 @@ export async function go(id, story = true) {
   const g = G(), so = document.getElementById('sound-off');
   keepAlive();
   if (so) so.click();
-  for (let i = 0; i < 80 && !g.scene.isActive('Menu'); i++) await sleep(200);
+  for (let i = 0; i < 80 && !g.scene.isActive('Menu'); i++) { if (g.scene.isActive('Front')) g.scene.getScene('Front').scene.start('Menu'); await sleep(200); }
   const meta = g.cache.json.get('chapterIndex').chapters.find(c => c.id === id);
   if (!meta) return 'no such chapter';
   localStorage.removeItem('timeRift.story.' + id);

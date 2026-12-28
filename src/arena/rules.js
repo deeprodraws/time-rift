@@ -9,7 +9,6 @@
 //   publish(view(s, now));                              // what everyone may see
 //
 // mode 'archive'  The Deep Archive: answer before your timer runs out
-// mode 'artifact' Pass the Artifact: one hidden fuse, hand it on by answering
 //
 // s.phase is 'reading' (new question on screen), 'turn' or 'over'. The state is
 // plain JSON, so a new host can carry on from it (see resume). tick and submit
@@ -21,13 +20,14 @@ import { makeArchive, judge, RARITIES, MAX_LENGTH } from './match.js';
 export const MAX_TYPED = MAX_LENGTH;
 
 export const RULES = {
-  minPlayers: 2, maxPlayers: 4, lives: 3,
+  minPlayers: 2, maxPlayers: 10, lives: 2, maxLives: 5,
   reading: 3000, cooldown: 500,
-  turnFirst: 20000, turnStep: 2000, turnLeast: 12000,   // Deep Archive
+  turnFirst: 20000, turnStep: 2000, turnLeast: 12000,
   laps: 2,                                              // then a new question
-  deepToHeal: 2,                                        // deep answers that win back a life
-  fuseLow: 25000, fuseHigh: 45000, fuseStep: 4000, fuseLeast: 15000, // Artifact (tuning kept from all-chapters)
-  handOver: 4000,                                       // least time for a new holder
+  crowd: 5,                                             // from this many players on, the quicker rules:
+  crowdFirst: 10000, crowdStep: 500, crowdLeast: 8000, crowdLaps: 1,
+  points: { common: 20, uncommon: 60, deep: 100 },      // rarer answers fill the heart meter faster
+  meter: 600,                                           // a full meter is an extra heart
   idleOut: 2,                                           // silent turns before removal
   skipAway: 10000, dropAway: 60000                      // lost connection
 };
@@ -42,15 +42,15 @@ export function poolFor(ctx, chapters) {
 }
 
 export function startMatch(ctx, { mode, names, chapters, now, seed = 1 }) {
-  if (mode !== 'archive' && mode !== 'artifact') throw new Error('unknown mode ' + mode);
-  if (names.length < RULES.minPlayers || names.length > RULES.maxPlayers) throw new Error('2 to 4 players');
+  if (mode !== 'archive') throw new Error('unknown mode ' + mode);
+  if (names.length < RULES.minPlayers || names.length > RULES.maxPlayers) throw new Error('2 to 10 players');
   const pool = poolFor(ctx, chapters);
   if (!pool.length) throw new Error('no questions for those chapters');
   const s = {
     mode, pool, asked: [], number: 0, seed: seed >>> 0 || 1,
-    players: names.map((name, seat) => ({ seat, name, lives: RULES.lives, out: false, idle: 0, deep: 0, away: null, lastTry: -RULES.cooldown })),
+    players: names.map((name, seat) => ({ seat, name, lives: RULES.lives, out: false, idle: 0, meter: 0, away: null, lastTry: -RULES.cooldown })),
     seat: 0, turn: 0, phase: 'reading', prompt: null, used: [], log: [], winner: null,
-    readEnd: 0, turnStart: 0, deadline: null, fuseEnd: null, fuseLength: null
+    readEnd: 0, turnStart: 0, deadline: null
   };
   s.seat = Math.floor(random(s) * names.length);
   nextPrompt(s, ctx, now, []);
@@ -67,16 +67,15 @@ export function tick(s, ctx, now) {
   if (s.phase !== 'turn') return events;
 
   const p = s.players[s.seat];
-  const late = s.mode === 'archive' ? now >= s.deadline : now >= s.fuseEnd;
+  const late = now >= s.deadline;
   if (p.away !== null && (late || now - Math.max(s.turnStart, p.away) >= RULES.skipAway)) {
     // Lost connection: the turn moves on and costs nothing.
     events.push({ type: 'skip', seat: p.seat });
     s.seat = nextSeat(s, p.seat, now);
-    if (s.mode === 'artifact' && late) s.fuseEnd = now + RULES.handOver;
     beginTurn(s, now, events);
   } else if (late) {
     p.idle++;
-    loseLife(s, ctx, p, now, events, s.mode === 'archive' ? 'timeout' : 'burst');
+    loseLife(s, ctx, p, now, events, 'timeout');
   }
   return events;
 }
@@ -93,9 +92,8 @@ export function submit(s, ctx, { seat, turn, text }, now) {
   const r = judge(ctx.archive, ctx.prompts[s.prompt], text, new Set(s.used.map(u => u.id)));
   if (r.status === 'used' || r.status === 'vague') {      // try again, free
     events.push({ type: r.status, seat });
-  } else if (r.status === 'no') {
+  } else if (r.status === 'no') {                         // the clock is the only danger
     events.push({ type: 'miss', seat });
-    if (s.mode === 'archive') loseLife(s, ctx, p, now, events, 'wrong');
   } else {
     accept(s, ctx, p, r, now, events);
   }
@@ -113,27 +111,14 @@ export function setConnected(s, ctx, seat, connected, now) {
 export function resume(s, now) {
   if (s.phase === 'over') return s;
   for (const p of s.players) if (p.away !== null) p.away = now;
-  if (s.mode === 'artifact') {
-    s.fuseLength = s.fuseLength || fuse(s);
-    s.fuseEnd = now + s.fuseLength;
-  }
   s.phase = 'reading';
   s.readEnd = now + RULES.reading;
   return s;
 }
 
-// How dangerous the artifact looks, 0 (calm) to 3 (about to burst).
-export function dangerOf(s, now) {
-  const left = s.phase === 'turn' ? (s.fuseEnd - now) / s.fuseLength : 1;
-  return left > 0.6 ? 0 : left > 0.35 ? 1 : left > 0.15 ? 2 : 3;
-}
-
-// What players are sent. The artifact's fuse stays with the host: they only
-// see how dangerous it looks.
+// What players are sent.
 export function view(s, now) {
-  const { fuseEnd, fuseLength, ...seen } = s;
-  if (s.mode === 'artifact') seen.danger = dangerOf(s, now);
-  return JSON.parse(JSON.stringify(seen));
+  return JSON.parse(JSON.stringify(s));
 }
 
 // For the end screen: the best answers given, and some nobody thought of.
@@ -165,10 +150,6 @@ function nextSeat(s, from, now) {
   return (here || order[0] || s.players[from]).seat;
 }
 
-function fuse(s) {
-  const long = RULES.fuseLow + random(s) * (RULES.fuseHigh - RULES.fuseLow);
-  return Math.max(RULES.fuseLeast, Math.round(long - RULES.fuseStep * (s.number - 1)));
-}
 
 // Easier questions first. A question only comes back once all have been asked.
 function nextPrompt(s, ctx, now, events) {
@@ -186,20 +167,21 @@ function nextPrompt(s, ctx, now, events) {
   s.phase = 'reading';
   s.readEnd = now + RULES.reading;
   s.deadline = null;
-  if (s.mode === 'artifact') { s.fuseLength = fuse(s); s.fuseEnd = null; }
   events.push({ type: 'prompt', prompt: s.prompt, number: s.number });
+}
+
+// Set by how many started, so the pace never slows down as players fall.
+const crowded = s => s.players.length >= RULES.crowd;
+function turnTime(s) {
+  const [first, step, least] = crowded(s) ? [RULES.crowdFirst, RULES.crowdStep, RULES.crowdLeast] : [RULES.turnFirst, RULES.turnStep, RULES.turnLeast];
+  return Math.max(least, first - step * (s.number - 1));
 }
 
 function beginTurn(s, now, events) {
   s.phase = 'turn';
   s.turn++;
   s.turnStart = now;
-  if (s.mode === 'archive') {
-    s.deadline = now + Math.max(RULES.turnLeast, RULES.turnFirst - RULES.turnStep * (s.number - 1));
-  } else {
-    // A fresh fuse starts now. A burning one always leaves a moment to answer.
-    s.fuseEnd = s.fuseEnd === null ? now + s.fuseLength : Math.max(s.fuseEnd, now + RULES.handOver);
-  }
+  s.deadline = now + turnTime(s);
   events.push({ type: 'turn', seat: s.seat, turn: s.turn });
 }
 
@@ -208,18 +190,16 @@ function accept(s, ctx, p, r, now, events) {
   s.used.push(answer);
   s.log.push({ ...answer, prompt: s.prompt });
   events.push({ type: 'accept', ...answer });
-  if (r.rarity === 'deep') {   // deep answers heal in both games (tested in test_rules.mjs)
-    p.deep = Math.min(RULES.deepToHeal, p.deep + 1);
-    if (p.deep === RULES.deepToHeal && p.lives < RULES.lives) {
-      p.lives++;
-      p.deep = 0;
-      events.push({ type: 'heal', seat: p.seat });
-    }
+  p.meter = Math.min(RULES.meter, p.meter + RULES.points[r.rarity]);
+  if (p.meter === RULES.meter && p.lives < RULES.maxLives) {
+    p.lives++;
+    p.meter = 0;
+    events.push({ type: 'heal', seat: p.seat, lives: p.lives });
   }
   s.seat = nextSeat(s, p.seat, now);
   const q = ctx.prompts[s.prompt];
   const spent = s.used.length >= RARITIES.reduce((n, k) => n + q.answers[k].length, 0);
-  const lapped = s.mode === 'archive' && s.used.length >= RULES.laps * alive(s).length;
+  const lapped = s.used.length >= (crowded(s) ? RULES.crowdLaps : RULES.laps) * alive(s).length;
   if (spent || lapped) nextPrompt(s, ctx, now, events);
   else beginTurn(s, now, events);
 }
@@ -228,12 +208,22 @@ function loseLife(s, ctx, p, now, events, why) {
   p.lives--;
   events.push({ type: 'hurt', seat: p.seat, why, lives: p.lives });
   if (p.lives <= 0 || p.idle >= RULES.idleOut) return remove(s, ctx, p, now, events);
-  // The Archive moves on a player. The one who held the artifact starts again.
-  s.seat = s.mode === 'archive' ? nextSeat(s, p.seat, now) : p.seat;
+  s.seat = nextSeat(s, p.seat, now);
   nextPrompt(s, ctx, now, events);
 }
 
 function remove(s, ctx, p, now, events) {
+  // Nobody wins by having left: the last one still here beats those who are gone.
+  const others = alive(s).filter(o => o !== p);
+  if (p.away === null && others.length && others.every(o => o.away !== null && now - o.away >= RULES.skipAway)) {
+    p.lives = 1;
+    others.forEach(o => { o.out = true; o.lives = 0; events.push({ type: 'out', seat: o.seat }); });
+    s.phase = 'over';
+    s.winner = p.seat;
+    s.deadline = null;
+    events.push({ type: 'over', winner: p.seat });
+    return;
+  }
   const theirs = s.seat === p.seat;
   p.out = true;
   p.lives = 0;
@@ -242,7 +232,7 @@ function remove(s, ctx, p, now, events) {
   if (left.length <= 1) {
     s.phase = 'over';
     s.winner = left.length ? left[0].seat : null;
-    s.deadline = s.fuseEnd = null;
+    s.deadline = null;
     events.push({ type: 'over', winner: s.winner });
   } else if (theirs) {
     s.seat = nextSeat(s, p.seat, now);

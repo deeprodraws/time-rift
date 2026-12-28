@@ -743,10 +743,10 @@ const WOOD = '#8a5230', W_ = '#f1ece0', INK = '#22202e';
 function topHat(col = INK, band = '#6a6a78') {
   return (P, E, o, back, k) => { P(col, 8, -1, 8, 9); P(sh(col, 1.4), 8, -1, 2, 8, true); P(band, 8, 6, 8, 1, true); P(col, 5, 8, 14, 2); k.locks(); };
 }
-function bicorne(col = INK, trim = GOLDC) {
+function bicorne(col = INK, trim = GOLDC, cockade = '#c8262c') {
   return (P, E, o, back, k) => {
     E(col, 11.5, 5, 8, 4.2, false, 8); P(col, 3, 7, 18, 2); P(trim, 4, 8, 16, 1, true);
-    if (!back) { P('#c8262c', 11, 3, 2, 2, true); P('#f4f1e8', 11, 2, 2, 1, true); }
+    if (!back) { P(cockade, 11, 3, 2, 2, true); P('#f4f1e8', 11, 2, 2, 1, true); }
     k.locks();
   };
 }
@@ -762,6 +762,16 @@ function boater(col = '#e8d8a0', band = '#22202e') {
 
 // things in the hand
 const crossItem = P => { P(GOLDC, 21, 12, 1, 8); P(GOLDC, 19, 14, 5, 1); };
+// The banner of Our Lady of Guadalupe that Hidalgo's followers carried.
+const guadalupe = P => {
+  P(WOOD, 21, 3, 1, 25); P(GOLDC, 20, 2, 3, 1, true); P('#2f5fb8', 18, 4, 7, 11);
+  P(GOLDC, 20, 5, 3, 1, true); P(GOLDC, 19, 6, 5, 6, true); P(GOLDC, 20, 12, 3, 1, true);
+  P('#2f9a8a', 20, 7, 3, 5, true); P('#eca97c', 21, 7, 1, 1, true); P('#d85a6a', 21, 9, 1, 3, true);
+};
+// Two rows of gold buttons down a general's coat.
+const buttons = (P, E, o, back) => { if (!back) [18, 20, 22].forEach(y => { P(GOLDC, 9, y, 1, 1, true); P(GOLDC, 14, y, 1, 1, true); }); };
+// Thick black hair parted at the side.
+const parted = (P, E, o, back, k) => { E(k.hair, 11.5, 7.3, 6, 4.8, false, 9); k.locks(); if (!back) { P('#6a5468', 9, 4, 1, 4, true); P(k.hair, 7, 10, 2, 1); P(k.hair, 14, 10, 3, 1); } };
 const letterItem = P => { P('#f4f1e8', 0, 19, 4, 3); P('#b8312a', 1, 20, 1, 1, true); };
 const hoe = P => { P(WOOD, 21, 8, 1, 16); P(IRON, 19, 8, 3, 2); };
 const basket = (P, E) => { E('#a8743a', 1.5, 21, 2.5, 2.5); P('#f4d27a', 0, 19, 4, 1, true); };
@@ -780,7 +790,7 @@ const crown = P => { P(GOLDC, 0, 19, 4, 3); P('#f4d27a', 0, 18, 1, 1); P('#f4d27
 
 export const CAST = {
   // Mexico, 1810
-  c19_hidalgo: { skin: 'tan', robe: '#22202e', hair: '#e8e4dc', collar: '#f4f1e8', sash: '#4a3a5a', item: crossItem },
+  c19_hidalgo: { skin: 'fair', robe: '#2a2632', hat: 'balding', hair: '#e8e4ec', collar: '#f4f1e8', item: guadalupe },
   c19_creole: { skin: 'fair', tunic: '#3a5a4a', legs: '#e8dcc0', hat: topHat('#3a2a22', GOLDC), collar: '#f4f1e8', trim: GOLDC, moustache: '#3a2a22', item: cane, boots: '#2a1c18' },
   c19_sailor: { skin: 'dark', tunic: '#f1ece0', legs: '#2f4a7a', hat: 'band', hatCol: '#b8312a', hair: '#1a1018', sash: '#b8312a', item: 'staff' },
   c19_student: { skin: 'fair', tunic: '#5a2a3a', legs: '#3a3a52', hair: '#5a3a22', collar: '#f4f1e8', item: 'book', boots: '#2a1c18' },
@@ -788,7 +798,7 @@ export const CAST = {
   c19_farmer: { skin: 'brown', tunic: '#f1ece0', legs: '#e8dcc0', hat: sombrero(), sash: '#b8312a', moustache: '#2a1c18', item: hoe },
   c19_townswoman: { skin: 'tan', robe: '#7a2f5a', hat: 'scarf', hatCol: '#2f5fa8', trim: '#e8b84a', item: basket },
   // The Andes, 1817
-  c19_sanmartin: { skin: 'fair', tunic: '#22305a', legs: '#f1ece0', hat: bicorne(INK, GOLDC), collar: '#b8312a', trim: GOLDC, sash: '#f4f1e8', hair: '#2a1c18', item: 'sword', boots: '#1a1018' },
+  c19_sanmartin: { skin: 'tan', tunic: '#263a78', legs: '#f1ece0', hat: bicorne(INK, GOLDC, '#5ab0e8'), collar: '#c8262c', wear: buttons, epaulettes: GOLDC, hair: '#2a1c18', item: 'sword', boots: '#1a1018' },
   c19_quarter: { skin: 'tan', tunic: '#5a4a3a', legs: '#3a3a52', hat: kepi('#22305a'), moustache: '#2a1c18', item: ledger, boots: '#2a1c18' },
   c19_scout: { skin: 'tan', tunic: '#7a3a2a', legs: '#3a3a52', hat: sombrero('#5a4636', '#c9a870'), vest: '#c9a870', moustache: '#2a1c18', item: spyglass, boots: '#2a1c18' },
   c19_porteno: { skin: 'fair', tunic: '#2a3a5a', legs: '#c9c0a8', hat: topHat(), collar: '#f4f1e8', moustache: '#5a3a22', item: ledger, boots: '#2a1c18' },
@@ -796,7 +806,7 @@ export const CAST = {
   c19_chilean: { skin: 'tan', tunic: '#2f5fa8', legs: '#f1ece0', hat: kepi('#22202e', '#f4f1e8'), collar: '#b8312a', moustache: '#2a1c18', item: 'musket', boots: '#2a1c18' },
   c19_brazilian: { skin: 'tan', tunic: '#2f6a4a', legs: '#e8dcc0', hat: boater(), collar: '#f4f1e8', moustache: '#2a1c18', item: 'scroll', boots: '#2a1c18' },
   // Mexico, 1867
-  c19_juarez: { skin: 'brown', tunic: '#1e1e26', legs: '#1e1e26', hair: '#1a1018', collar: '#ffffff', item: 'book', boots: '#1a1018' },
+  c19_juarez: { skin: 'brown', tunic: '#2a2836', legs: '#2a2836', hat: parted, hair: '#22181e', collar: '#ffffff', baldric: ['#2f8a4a', '#f4f1e8', '#c8262c'], item: 'book', boots: '#1a1018' },
   c19_envoy: { skin: 'pale', tunic: '#3a2a4a', legs: '#c9c0a8', hat: topHat('#22202e', '#7a2f6a'), collar: '#ffffff', trim: GOLDC, beard: '#c9a860', item: letterItem, boots: '#1a1018' },
   c19_lawyer: { skin: 'tan', tunic: '#3a3a52', legs: '#22202e', hair: '#2a1c18', collar: '#ffffff', moustache: '#2a1c18', item: 'scroll', boots: '#1a1018' },
   c19_priest: { skin: 'fair', robe: '#1e1e26', hat: 'cap', hatCol: '#1e1e26', collar: '#ffffff', sash: '#7a2f6a', hair: '#c9c9c9', item: crossItem },

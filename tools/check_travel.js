@@ -16,7 +16,7 @@ const server = http.createServer((q, res) => { const u = decodeURIComponent(new 
   fs.readFile(path.join(ROOT, u === '/' ? 'index.html' : u), (e, d) => { if (e) { res.writeHead(404); return res.end(); } res.writeHead(200, { 'content-type': TYPES[path.extname(u)] || 'text/html' }); res.end(d); }); });
 (async () => {
   await new Promise(r => server.listen(0, '127.0.0.1', r));
-  const url = `http://127.0.0.1:${server.address().port}/index.html`, port = 9300 + Math.floor(Math.random() * 600), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'travel-'));
+  const url = `http://127.0.0.1:${server.address().port}/index.html?menu`, port = 9300 + Math.floor(Math.random() * 600), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'travel-'));
   const chrome = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', '--remote-debugging-port=' + port, '--user-data-dir=' + dir, '--window-size=960,627', '--mute-audio', 'about:blank'], { stdio: 'ignore' });
   // chrome.kill() alone leaves the browser running on Windows, so ask it to close, then take the whole tree.
   let ask = null;

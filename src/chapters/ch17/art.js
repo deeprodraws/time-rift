@@ -874,6 +874,20 @@ function slouch(col = '#8a6a42') {
 function bun() {
   return (P, E, o, back, k) => { E(k.hair, 11.5, 6.5, 6, 4.6, false, 9); P(k.hair, 10, 0, 4, 3); P(k.hair, 6, 10, 1, 4); P(k.hair, 17, 10, 1, 4); };
 }
+// A powdered wig: rolled over the ears, tied behind with a black ribbon.
+const wig = (P, E, o, back, k) => {
+  E(k.hair, 11.5, 7.2, 5.8, 4, false, 9); P(k.hair, 5, 8, 2, 2); P(k.hair, 17, 8, 2, 2); P(k.hair, 5, 11, 2, 2); P(k.hair, 17, 11, 2, 2);
+  P(k.tone(k.hair, -2), 5, 10, 2, 1, true); P(k.tone(k.hair, -2), 17, 10, 2, 1, true);
+  if (back) { P(k.hair, 7, 8, 10, 7); P(INK, 9, 15, 6, 1); P(INK, 11, 14, 2, 3); P(k.hair, 11, 17, 2, 4); }
+};
+const cravat = (P, E, o, back) => { if (!back) { P('#ffffff', 10, 16, 4, 2, true); P('#ffffff', 11, 18, 2, 2, true); P('#c9c4d8', 11, 17, 1, 3, true); } };
+// Two rows of brass buttons and a high red collar.
+const uniform = (P, E, o, back) => {
+  P('#c8262c', 9, 16, 6, 1, true);
+  if (!back) [18, 20, 22].forEach(y => { P('#e8b84a', 9, y, 1, 1, true); P('#e8b84a', 14, y, 1, 1, true); });
+};
+// Bismarck's heavy moustache, drooping past the mouth.
+const walrus = P => { P('#8a8494', 9, 13, 6, 1, true); P('#b4aebc', 10, 13, 2, 1, true); P('#6e6878', 8, 14, 2, 1, true); P('#6e6878', 14, 14, 2, 1, true); };
 function sideburns() {
   return (P, E, o, back, k) => { E(k.hair, 11.5, 7.5, 6, 4.6, false, 9); P(k.hair, 6, 10, 2, 5); P(k.hair, 16, 10, 2, 5); };
 }
@@ -902,7 +916,7 @@ export const CAST = {
   c17_guard: { skin: 'fair', tunic: '#2f4a7a', legs: '#f1ece0', hat: bicorn('#22202e', '#f4f1e8'), collar: RED, moustache: HAIR, item: 'musket', boots: '#22202e' },
   c17_peasant: { skin: 'tan', tunic: '#8a7a52', legs: '#5a4630', hat: slouch('#6a5a3a'), beard: '#5a3a22', item: 'staff' },
   c17_artisan: { skin: 'fair', tunic: '#7a3a2e', legs: '#4a5a7a', hat: 'cap', hatCol: RED, moustache: HAIR, sash: '#e8e0d0', item: 'hammer' },
-  c17_robespierre: { skin: 'pale', tunic: '#4f7a5a', legs: '#e8dcc0', hat: sideburns(), hair: '#e8e4dc', collar: '#f4f1e8', vest: '#d8c89a', item: 'scroll', boots: '#22202e' },
+  c17_robespierre: { skin: 'pale', tunic: '#2f7a52', legs: '#e8dcc0', hat: wig, hair: '#c4c0cc', vest: '#e8dcc0', wear: cravat, glasses: '#3f7a5a', item: 'scroll', boots: '#22202e' },
   c17_soldier: { skin: 'fair', tunic: '#2f4a7a', legs: '#f1ece0', hat: bicorn(), collar: RED, sash: '#f4f1e8', item: 'musket', boots: '#22202e' },
   c17_american: { skin: 'fair', tunic: '#5a3a2a', legs: '#c9b48a', hat: bicorn('#3a2a22', '#f4f1e8'), collar: '#f4f1e8', hair: GREYH, item: 'book', boots: '#22202e' },
   // the mill town, 1830s
@@ -918,7 +932,7 @@ export const CAST = {
   c17_shearer: { skin: 'tan', tunic: '#4f6f80', legs: '#5a4630', hat: 'cap', hatCol: '#7a5a3a', moustache: '#22202e', sash: RED, item: 'hammer' },
   c17_farmer: { skin: 'tan', tunic: '#7a8a5a', legs: '#5a4630', hat: slouch('#c9a860'), beard: '#a8784a', item: 'staff' },
   // Berlin, the 1880s
-  c17_bismarck: { skin: 'fair', tunic: '#2a3a6a', legs: '#2a2a3a', hat: spikeHelm(), moustache: '#e8e4dc', collar: '#e8b84a', sash: '#f4f1e8', item: 'sword', boots: '#22202e' },
+  c17_bismarck: { skin: 'fair', tunic: '#2a3a6a', legs: '#2a2a3a', hat: 'balding', hair: '#8a8494', moustache: '#8a8494', wear: uniform, epaulettes: '#e8b84a', item: walrus, boots: '#22202e' },
   c17_liberal: { skin: 'fair', tunic: '#4a4458', legs: '#5a5a6a', hat: topHat('#3a3a46'), collar: '#f4f1e8', beard: '#5a3a22', item: paper, boots: '#22202e' },
   c17_junker: { skin: 'pale', tunic: '#5a2a2e', legs: '#e8e0d0', hat: spikeHelm('#22202e'), moustache: GREYH, collar: '#e8b84a', item: cane, boots: '#22202e' },
   c17_socialist: { skin: 'fair', tunic: '#5a4a3a', legs: '#3a3a52', hat: flatCap('#3a3a46'), beard: '#22202e', beard2: 1, sash: RED, item: flagOn(RED) },
@@ -927,7 +941,7 @@ export const CAST = {
   c17_official: { skin: 'pale', tunic: '#3a4a5a', legs: '#2a2a3a', hat: peakCap('#3a4a5a', '#e8b84a'), collar: '#f4f1e8', moustache: HAIR, item: 'book', boots: '#22202e' },
   c17_steel: { skin: 'tan', tunic: '#7a5a42', legs: '#3a3a46', hat: flatCap('#4a3a2e'), moustache: '#22202e', sash: '#3a2a22', item: 'hammer' },
   // London, 1908
-  c17_pankhurst: { skin: 'pale', robe: '#5a3a7a', hat: ladyHat('#3a2a4a', '#f4f1e8'), hair: '#5a3a22', collar: '#f4f1e8', sash: '#f4f1e8', item: paper },
+  c17_pankhurst: { skin: 'pale', robe: '#6a3f94', hat: ladyHat('#46286a', '#3f9a5a'), hair: '#7a4a2a', collar: '#f4f1e8', baldric: ['#f4f1e8', '#3f9a5a', '#f4f1e8'], item: paper },
   c17_organizer: { skin: 'fair', robe: '#f1ece0', hat: ladyHat('#2f6a5a', '#5a3a7a'), hair: FAIRH, sash: '#5a3a7a', collar: '#3f8a4a', item: paper },
   c17_teacher: { skin: 'fair', robe: '#3a4a5a', hat: bun(), hair: '#5a3a22', collar: '#f4f1e8', item: 'book' },
   c17_newsie: { skin: 'tan', tunic: '#6a5a4a', legs: '#4a4458', hat: flatCap('#5a5a4a'), hair: '#a8784a', item: paper },

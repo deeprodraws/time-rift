@@ -588,6 +588,20 @@ function feltHat(col, feather) {
     k.locks();
   };
 }
+// A samurai's shaved crown with the topknot folded over it.
+const chonmage = (P, E, o, back, k) => {
+  k.scalp(); P(k.hair, 6, 7, 2, 6); P(k.hair, 16, 7, 2, 6); P(k.hair, 10, 2, 3, 4);
+  if (back) { P(k.hair, 6, 8, 12, 6); P(k.hair, 10, 5, 3, 4); P('#f4f1e8', 10, 6, 3, 1, true); }
+};
+// Stiff shoulder wings over the robe, a crest on each, and pleated trousers.
+const kamishimo = (P, E, o, back, k) => {
+  P('#8fa8bc', 2, 16, 6, 2); P('#8fa8bc', 16, 16, 6, 2); P('#8fa8bc', 7, 18, 2, 4); P('#8fa8bc', 15, 18, 2, 4);
+  P('#f4f1e8', 5, 16, 1, 1, true); P('#f4f1e8', 18, 16, 1, 1, true);
+  P('#3e4a5e', 6, 23, 12, 5); [8, 11, 12, 15].forEach(x => P('#2a3244', x, 24, 1, 4, true));
+};
+const katana = P => { for (let i = 0; i < 6; i++) P('#a8303a', 17 + i, 21 + (i >> 1), 1, 2, true); P(GOLDC, 16, 20, 1, 3, true); P('#f4f1e8', 13, 20, 3, 1, true); P('#8a8494', 14, 20, 1, 1, true); };
+// One of the clocks Ricci brought to the Ming court.
+const clock = P => { P(GOLDC, 0, 18, 5, 7); P(GOLDC, 1, 17, 3, 1); P(GOLDC, 2, 16, 1, 1); P('#f4f1e8', 1, 19, 3, 4, true); P(INK, 2, 19, 1, 3, true); P(INK, 3, 21, 1, 1, true); };
 // A Ming official's black gauze cap with its two side wings.
 function mingCap(col = '#1e1e26') {
   return (P, E, o, back, k) => {
@@ -614,9 +628,7 @@ function scholarHat(col = '#22202e') {
 export const CAST = {
   // Calicut
   // Vasco da Gama: crimson doublet, gold chain, black plumed hat, long black beard (matches his portrait).
-  // (c16_dagama is overridden by the pre-made npcs sheet, which draws him small, so he has his own key.)
   c16_vasco: { skin: 'fair', tunic: '#8c1c28', legs: '#241c2c', hat: feltHat('#14101a', '#e8b84a'), beard: '#1a1018', beard2: 1, moustache: '#1a1018', collar: '#f4f1e8', sash: GOLDC, trim: GOLDC, item: 'sword', boots: '#2a1c18' },
-  c16_dagama: { skin: 'fair', tunic: '#1e2a4a', legs: '#2a2a3a', hat: feltHat('#22202e', '#b8312a'), beard: '#3a2a22', beard2: 1, collar: '#f4f1e8', trim: GOLDC, item: 'sword', boots: '#2a1c18' },
   c16_sailor: { skin: 'fair', tunic: '#8a6a4a', legs: '#4a4458', hat: 'cap', hatCol: '#b8312a', beard: '#5a3a22', item: 'staff' },
   c16_pilot: { skin: 'brown', robe: '#f1ece0', hat: 'turban', hatCol: '#2f5fa8', beard: '#2a1c18', beard2: 1, item: 'scroll' },
   c16_arab: { skin: 'tan', robe: '#e8dcc0', vest: '#7a2f3a', hat: 'turban', hatCol: W_, beard: '#2a1c18', beard2: 1, item: glass },
@@ -636,7 +648,7 @@ export const CAST = {
   c16_cinnamon: { skin: 'brown', tunic: '#e8dcc0', legs: '#2f6a5a', hair: '#1a1018', hat: 'topknot', moustache: '#2a1c18', item: cinnamonSticks },
   c16_english: { skin: 'pale', tunic: '#5a2a3a', legs: '#3a3a52', hat: feltHat('#3a2a22'), collar: '#ffffff', moustache: '#a8784a', item: cloth, boots: '#2a1c18' },
   // Beijing
-  c16_ricci: { skin: 'fair', robe: '#3a3a52', hat: scholarHat(), beard: '#3a2a22', beard2: 1, item: 'book' },
+  c16_ricci: { skin: 'fair', robe: '#2a5a6a', hat: feltHat('#1e2f38'), beard: '#7a4526', beard2: 1, collar: '#f4f1e8', sash: '#1e3f4a', item: clock },
   c16_eunuch: { skin: 'pale', robe: '#5a2a6a', vest: '#c8262c', hat: mingCap(), item: fan },
   c16_examiner: { skin: 'pale', robe: '#a8242a', hat: mingCap(), beard: '#3a3a3a', beard2: 1, collar: GOLDC, item: 'scroll' },
   c16_candidate: { skin: 'pale', robe: '#2f5fa8', hat: scholarHat('#1e1e26'), item: brush },
@@ -645,7 +657,7 @@ export const CAST = {
   c16_story: { skin: 'tan', robe: '#5a7a5a', hat: 'cap', hatCol: '#5a3a22', beard: '#d8d8d8', beard2: 1, item: fan },
   c16_official: { skin: 'pale', robe: '#2a3a6a', hat: mingCap(), moustache: '#2a1c18', collar: GOLDC, item: fan },
   // Nagasaki
-  c16_magistrate: { skin: 'pale', robe: '#2a2a3a', vest: '#7a6a5a', hat: 'eboshi', hatCol: '#1a1018', item: fan },
+  c16_magistrate: { skin: 'fair', robe: '#5f7f9a', hat: chonmage, hair: INK, collar: '#f4f1e8', wear: kamishimo, item: katana },
   c16_retainer: { skin: 'pale', tunic: '#3a4a6a', legs: '#5a5a6a', hat: 'topknot', hair: '#1a1018', sash: '#c8262c', item: 'sword' },
   c16_gunsmith: { skin: 'pale', tunic: '#5a4a3a', legs: '#3a3a52', hat: 'band', hatCol: '#f1ece0', hair: '#1a1018', item: 'musket' },
   c16_veteran: { skin: 'pale', tunic: '#5a3a3a', legs: '#3a3a52', armor: true, hat: 'topknot', hair: '#c9c9c9', beard: '#c9c9c9', item: 'staff' },

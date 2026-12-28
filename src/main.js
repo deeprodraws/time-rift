@@ -2,26 +2,17 @@ import './core/textguard.js';
 import { W, H } from './config.js';
 import { calcZoom, installScaling } from './core/pixel.js';
 import BootScene from './scenes/BootScene.js';
-import MenuScene from './scenes/MenuScene.js';
-import BattleScene from './scenes/BattleScene.js';
-import ArenaScene from './fight/arena.js';
-import ResultsScene from './scenes/ResultsScene.js';
-import CutsceneScene from './scenes/CutsceneScene.js';
-import WorldScene from './scenes/WorldScene.js';
-import InteriorScene from './scenes/InteriorScene.js';
-import LobbyScene from './scenes/LobbyScene.js';
-import HubScene, { Unit1Scene, Unit2Scene, Unit3Scene, Unit4Scene, Unit5Scene, Unit6Scene, Unit7Scene, Unit8Scene, Unit9Scene, Unit9bScene } from './scenes/HubScene.js';
-import TavernScene from './scenes/TavernScene.js';
-import Ch1WorldScene, { Ch1ArtScene } from './chapters/ch1/Ch1WorldScene.js';
-import SailScene from './chapters/ch2/SailScene.js';
-import C4FieldScene from './chapters/ch4/FieldScene.js';
-import Ch3World, { Ch3Art } from './chapters/ch3/Ch3World.js';
-import ArchiveScene from './arena/ArchiveScene.js';
+import FrontScene from './scenes/FrontScene.js';
 import { music } from './core/music.js';
 import { sfx } from './core/sfx.js';
 import { installSoundscape } from './core/soundscape.js';
 import { testOn, testAllowed, toggleTest } from './core/testmode.js';
-import { rideTestButton } from './core/ridetest.js';
+import { onReady } from './core/stages.js';
+import { startShaft } from './arena/shaftjobs.js';
+import { firstScene } from './front.js';
+
+// Start painting the front page's background while the rest is still arriving.
+if (!window.TR_DEMO && firstScene(location.search) === 'Front') startShaft();
 
 // A right click, a menu or switching window can swallow a key or button coming
 // back up, and the hero then walks on by himself. So the menu is blocked, and
@@ -46,12 +37,10 @@ function installRelease(game) {
   window.addEventListener('blur', release);
   document.addEventListener('visibilitychange', release);
 }
-import { initProgress } from './progress/index.js';
 import { installReport } from './core/report.js';
 
 function start() {
   window.trLoad && window.trLoad(40, 'Starting...');
-  initProgress();
   const z = calcZoom();
   const game = new Phaser.Game({
     type: Phaser.AUTO,
@@ -64,7 +53,7 @@ function start() {
     fps: { target: 60 },
     render: { antialias: false, powerPreference: 'high-performance' },
     banner: false,
-    scene: [BootScene, MenuScene, LobbyScene, HubScene, TavernScene, CutsceneScene, WorldScene, BattleScene, ArenaScene, ResultsScene, Ch1WorldScene, Ch1ArtScene, SailScene, C4FieldScene, Ch3World, Ch3Art, InteriorScene, Unit1Scene, Unit2Scene, Unit3Scene, Unit4Scene, Unit5Scene, Unit6Scene, Unit7Scene, Unit8Scene, Unit9Scene, Unit9bScene, ArchiveScene]
+    scene: [BootScene, FrontScene]      // the rest comes later, see core/stages.js
   });
   installScaling(game);
   installRelease(game);
@@ -138,7 +127,7 @@ if (testAllowed()) {
   t.addEventListener('click', () => { toggleTest(); show(); t.blur(); });
   show();
   document.body.appendChild(t);
-  rideTestButton(gateOpen);
+  onReady('adventure', () => import('./core/ridetest.js').then(m => m.rideTestButton(gateOpen)));
 }
 
 // Browsers only allow sound after a click or key press. M mutes everything.

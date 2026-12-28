@@ -147,8 +147,13 @@ function hat(P, E, o, back) {
   const c = o.hatCol || '#f1ece0', d = mix(c, 0.74);
   const hair = o.hair || o.beard || o.moustache || '#2a1c18';
   const locks = () => { P(hair, 6, 10, 1, 1); P(hair, 17, 10, 1, 1); };
+  const scalp = () => {   // bare skin shaded softly, since tone() turns a wide patch of it orange
+    const s = SKIN[o.skin] || SKIN.tan, lo = blend(s, '#a8402e', 0.22);
+    E(lo, 11.5, 8, 5.4, 5, true, 9); E(s, 10.9, 7.8, 4.8, 4.6, true, 9);
+    P(blend(s, '#ffffff', 0.45), 8, 5, 3, 1, true); P(blend(s, '#ffffff', 0.45), 8, 6, 1, 1, true);
+  };
   const folds = () => { P(d, 8, 3, 1, 3, true); P(d, 11, 5, 1, 4, true); P(d, 14, 3, 1, 4, true); P(d, 16, 6, 1, 2, true); };
-  if (typeof o.hat === 'function') { o.hat(P, E, o, back, { c, d, hair, mix, tone, locks }); return; }   // a chapter's own hat
+  if (typeof o.hat === 'function') { o.hat(P, E, o, back, { c, d, hair, mix, tone, locks, scalp }); return; }   // a chapter's own hat
   switch (o.hat) {
     case 'turban': E(c, 11.5, 5.5, 6.5, 4.5, false, 9); folds(); break;
     case 'kavuk':   // the sultan's great turban, with a jewel and an egret plume
@@ -198,6 +203,12 @@ function hat(P, E, o, back) {
       for (let i = 0; i < 7; i++) P('#d8b860', 11 - Math.floor(i * 1.5), 2 + i, 2 + Math.floor(i * 1.5) * 2, 1);
       P('#8a6a2c', 3, 9, 18, 1, true); P('#ecd48a', 8, 5, 3, 1, true); break;
     case 'bald': { const sk = SKIN[o.skin] || SKIN.tan; E(sk, 11.5, 8.5, 5, 4.5, false, 9); if (back) P(sk, 7, 10, 10, 6); break; }
+    case 'balding': { // a bare crown with hair left round the sides and back
+      scalp();
+      P(hair, 6, 8, 1, 5); P(hair, 17, 8, 1, 5); P(hair, 7, 8, 1, 3, true); P(hair, 16, 8, 1, 3, true);
+      if (back) P(hair, 6, 8, 12, 6);
+      break;
+    }
     case 'longhair': { // a court lady's hair, falling past the waist
       const h = o.hair || '#1e1a24';
       E(h, 11.5, 7, 6.2, 5.2, false, 10); P(h, 5, 9, 2, 15); P(h, 17, 9, 2, 15);
@@ -217,6 +228,9 @@ function hat(P, E, o, back) {
 // Three traits any person can add so the walking figure matches their face:
 // kid (lower head, shorter body), old (white at the temples and in the beard)
 // and tresses (a colour: long hair falling beside the face, under any hat).
+// And four for famous faces: glasses, epaulettes (a colour each), baldric (one to
+// three colours side by side, worn from shoulder to hip) and wear (a chapter's own
+// clothing, painted over the body and seen from behind too, unlike an item).
 const WHITE_HAIR = '#d6d2cc';
 function person(P, E, o, walk, back) {
   if (o.kid) {
@@ -262,6 +276,15 @@ function person(P, E, o, walk, back) {
     P(o.sash, 7, 22, 10, 2); if (!back) { P(tone(o.sash, 2), 11, 22, 2, 2, true); P(o.sash, 9, 24, 2, 2); }
   }
   if (o.collar && !back) { P(o.collar, 10, 16, 4, 1, true); P(o.collar, 11, 17, 2, 1, true); P(tone(o.collar, -1), 11, 18, 2, 1, true); }
+  if (o.wear) o.wear(P, E, o, back, { la, ra, tone, mix, skin });
+  if (o.baldric) for (let i = 0; i < 8; i++) o.baldric.forEach((c, j) => {
+    const x = 6 + i + j;
+    if (x > 6 && x < 17) P(c, back ? 23 - x : x, 16 + i, 1, 1, true);
+  });
+  if (o.epaulettes) {
+    const e = o.epaulettes, d = tone(e, -1);
+    P(e, 3, 16 + la, 4, 1, true); P(d, 3, 17 + la, 3, 1, true); P(e, 17, 16 + ra, 4, 1, true); P(d, 18, 17 + ra, 3, 1, true);
+  }
   // the dark lines that separate arm from body
   P(tone(sleeve, -2), 7, 17, 1, 5, true); P(tone(sleeve, -2), 16, 17, 1, 5, true);
   // head: ears, the dark line that frames the face, then the face itself
@@ -299,6 +322,10 @@ function person(P, E, o, walk, back) {
       P(lip, 11, 14, 2, 1, true);
       P(skinD, 8, 14, 1, 1, true); P(skinD, 15, 14, 1, 1, true);
     }
+  }
+  if (o.glasses && !back) {   // the brow is the top of each rim
+    const g = o.glasses, y = o.beard || o.moustache ? 11 : 12;
+    P(g, 8, y, 1, 1, true); P(g, 11, y, 2, 1, true); P(g, 15, y, 1, 1, true); P(g, 9, y + 1, 2, 1, true); P(g, 13, y + 1, 2, 1, true);
   }
   if (o.tresses) { P(o.tresses, 6, 10, 2, 9); P(o.tresses, 16, 10, 2, 9); if (back) P(o.tresses, 7, 10, 10, 9); }
   hat(P, E, o, back);
@@ -450,8 +477,9 @@ export function paintPeople(scene, table) {
   });
 }
 
-export function makePeople(scene) {
-  paintPeople(scene, PEOPLE);
+// The built-in cast, one person per step (adventure.js).
+export function* peopleSteps(scene) {
+  for (const key of Object.keys(PEOPLE)) { paintPeople(scene, { [key]: PEOPLE[key] }); yield; }
   // Soft shapes used for depth: ground shadows, drifting cloud shadows, a vignette.
   const blob = (key, w, h, a, col = '24,12,48') => canvas(scene, key, w, h, (P, c) => {
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {

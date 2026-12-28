@@ -154,7 +154,7 @@ def maker(name, sprite, key, first, again, note):
 
 
 CALICUT_PEOPLE = {
-    'dagama': NPC("Vasco da Gama", 'c16_dagama', [
+    'dagama': NPC("Vasco da Gama", 'c16_vasco', [
         T(["I am Vasco da Gama. Nearly five months at sea, round the Cape of Good Hope, and here we are. Calicut, on India's Malabar Coast.",
            "But the merchants sneer at what we brought. Cast-iron pots, coarse cloth, glass and coral beads. They want none of it.",
            "Go and see who makes the fine goods in this market. Three makers. Then tell me what we are up against."],

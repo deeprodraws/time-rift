@@ -1,508 +1,297 @@
 // The Descent's pictures: a shaft through eight buried ages, one cavern each,
 // from a modern city at the top to the first farmers at the bottom. Every age
 // is a far view and a near view (so they slide a little against each other)
-// with its own moving life. Original art, painted once onto canvases.
+// with its own moving life. What each age looks like is in descentages.js, the
+// painter is raster.js. Pictures are painted once, at double detail, and shown
+// at half size.
 
 import { W } from '../config.js';
-import { canvas } from './archiveart.js';
-import { addFire } from './fire.js';
+import { Pic, ramp, tone, hash, noise } from './raster.js';
+import { AGES_ART, GY } from './descentages.js';
+import { BAND } from './shaftpaint.js';
+import { startShaft, takeView, stillComing } from './shaftjobs.js';
+import { addFire, lightTex } from './fire.js';
+import { zoom } from '../core/pixel.js';
 
-export const BAND = 300;               // height of one age
-export const G = 262;                  // where its ground is
-const HOLE = [166, 314];               // the shaft through the ground
-const FAR = 24;                        // the far view hangs over by this much
+export { BAND };
+export const G = GY / 2;               // where its ground is
+const LAST = AGES_ART.length - 1;
 
-// [sky top, sky bottom, rock, rock light, rock dark, ground on top]
-const LOOK = [
-  ['#1c2350', '#e8845c', '#4a4458', '#6a6278', '#2a2536', '#7a7688'],
-  ['#2a1c24', '#b8683a', '#5a3428', '#7c4a36', '#321c18', '#8a6a50'],
-  ['#123a5c', '#7fd0d8', '#3e5a5c', '#5c7c78', '#203436', '#7aa860'],
-  ['#2a1a52', '#e89a6a', '#6a4a3e', '#8e6652', '#3c2824', '#c09a5a'],
-  ['#1a3848', '#b8d0a0', '#4c5a3c', '#6c7c50', '#2a3424', '#86a850'],
-  ['#161440', '#d88a4a', '#9a6a3a', '#c08c50', '#5c3c22', '#e6b86a'],
-  ['#2c4a86', '#f0d8b0', '#8a7c6c', '#b0a08a', '#544a42', '#98a860'],
-  ['#0c0814', '#3a1c1c', '#3c2c2c', '#584038', '#1e1416', '#6a4c38']
-];
-const LAST = LOOK.length - 1;
+// At an odd zoom half-size pixels fall between screen pixels, so soften those.
+const show = (scene, pic, key) => pic.texture(scene, key, zoom % 2 === 1);
 
-const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
-const mix = (a, b, t) => { const p = rgb(a), q = rgb(b); return `rgb(${p.map((v, i) => Math.round(v + (q[i] - v) * t)).join(',')})`; };
-const tri = (P, c, x, y, w, h) => { for (let i = 0; i < h; i++) { const k = Math.round((i + 1) / h * w / 2); P(c, x - k, y + i, k * 2, 1); } };
-const wheel = (P, c, x, y, r) => { for (let i = -r; i <= r; i++) { const k = Math.round(Math.sqrt(r * r - i * i)); P(c, x - k, y + i, k * 2, 1); } };
-// a puffy cloud: shaded base, bright top
-const cloud = (oval, low, high, x, y) => {
-  const puffs = [[0, 3, 10, 5], [12, -1, 12, 8], [26, -3, 13, 9], [40, 1, 11, 6], [51, 4, 8, 4]];
-  for (const [a, b, w, h] of puffs) oval(low, x + a, y + b + 2, w, h);
-  for (const [a, b, w, h] of puffs) oval(high, x + a - 1, y + b - 1, w - 2, h - 2);
-};
-const dome = (P, c, hi, x, y, r, tall = 1) => {
-  for (let i = 0; i < r * tall; i++) {
-    const t = i / (r * tall), k = Math.round(r * Math.sqrt(1 - t * t) * (1 + 0.12 * Math.sin(t * 3)));
-    P(c, x - k, y - i, k * 2, 1);
-    P(hi, x - k + 1, y - i, Math.max(1, Math.round(k * 0.4)), 1);
-  }
-};
-
-// ---------- the far views ----------
-
-const farViews = [
-  // today: a skyline at dusk
-  ({ P, pick, r, oval, glow }) => {
-    oval('#ffd9a0', 250, 196, 20, 20); glow(250, 196, 80, '255,190,120', 0.55);
-    for (const [c, lo, hi, step] of [['#5a4a78', 70, 130, 17], ['#3a3560', 40, 100, 23]]) for (let x = -4; x < W; x += step) {
-      const h = lo + r() * (hi - lo), w = step - 2;
-      P(c, x, 290 - h, w, h + 30);
-      if (r() < 0.4) P(c, x + w / 2, 290 - h - 12, 1, 12);
-      for (let y = 294 - h; y < 284; y += 5) for (let a = x + 2; a < x + w - 2; a += 4) if (r() < 0.42) P(pick(['#ffd98a', '#ffb86a', '#9fd0ff']), a, y, 2, 2);
-    }
-  },
-  // the age of steam: chimneys and a railway viaduct
-  ({ P, r, glow }) => {
-    glow(230, 190, 110, '255,150,80', 0.45);
-    for (let x = 6; x < W; x += 34) {
-      const h = 70 + r() * 50;
-      P('#5c3830', x, 290 - h, 9, h); P('#74483a', x, 290 - h, 3, h); P('#2e1a1a', x - 1, 290 - h, 11, 3);
-      P('#4a2c2c', x - 8, 252, 30, 60);
-      for (let k = 0; k < 3; k++) { tri(P, '#3c2424', x - 3 + k * 10, 244, 10, 8); P('#ffb050', x - 5 + k * 9, 258, 4, 5); }
-    }
-    P('#3a2220', 0, 212, W, 8); P('#7a4c3a', 0, 211, W, 2);
-    for (let x = 0; x < W; x += 30) {
-      P('#3a2220', x, 220, 8, 80); P('#5a3830', x, 220, 2, 80);
-      for (let i = 0; i < 8; i++) { P('#3a2220', x + 8, 220 + i, 11 - i, 1); P('#3a2220', x + 19 + i, 220 + i, 11 - i, 1); }
-    }
-  },
-  // the age of sail: open sea
-  ({ P, pick, r, oval, glow }) => {
-    glow(250, 170, 120, '255,250,220', 0.5);
-    for (let i = 0; i < 9; i++) { const x = r() * W, y = 70 + r() * 70; cloud(oval, '#a8d4dc', '#d8f0f0', x, y); }
-    for (let x = 0; x < W; x += 2) P('#3f7c8c', x, 186 - Math.max(0, 16 * Math.sin(x / 46)) - Math.max(0, 7 * Math.sin(x / 13 + 1)), 2, 30);
-    for (let y = 190; y < 324; y += 2) P(mix('#4fb0bc', '#12405e', Math.min(1, (y - 190) / 110)), 0, y, W, 2);
-    for (let i = 0; i < 240; i++) { const y = 192 + r() * 110; P(pick(['rgba(255,255,255,0.35)', 'rgba(160,240,240,0.35)', 'rgba(10,50,80,0.4)']), r() * W, y, 3 + (y - 190) / 8, 1); }
-  },
-  // the gunpowder empires: domes and minarets at sunset
-  ({ P, r, oval, glow }) => {
-    oval('#ffe0a8', 238, 190, 24, 24); glow(238, 190, 100, '255,180,120', 0.6);
-    for (let i = 0; i < 12; i++) P('rgba(255,180,140,0.25)', r() * W, 90 + r() * 80, 60 + r() * 60, 2);
-    for (const [x, s] of [[70, 1], [176, 0.7], [300, 0.8], [400, 1.1]]) {
-      dome(P, '#5a3a72', '#74508c', x, 250, 34 * s, 1.1); P('#5a3a72', x - 40 * s, 250, 80 * s, 70); P('#e8c070', x, 250 - 48 * s, 1, 10);
-      for (const k of [-1, 1]) {
-        const m = x + k * 48 * s;
-        dome(P, '#5a3a72', '#74508c', x + k * 34 * s, 254, 10 * s, 1.1);
-        P('#4c3064', m, 180, 5, 130); P('#74508c', m, 180, 1, 130); tri(P, '#4c3064', m + 2, 166, 7, 14); P('#74508c', m - 2, 204, 9, 3);
-      }
-    }
-  },
-  // the Mongol age: steppe and snowy mountains
-  ({ P, pick, r, glow }) => {
-    glow(300, 130, 90, '255,255,220', 0.4);
-    for (const [c, snow, base, amp, f] of [['#6c8c90', '#e8f2ee', 206, 66, 61], ['#547468', '#b8d0b8', 226, 40, 43]]) for (let x = 0; x < W; x += 2) {
-      const h = amp * Math.abs(Math.sin(x / f + 0.6)) + 9 * Math.abs(Math.sin(x / 9)) + 4 * Math.sin(x / 4);
-      P(c, x, base - h, 2, 120);
-      if (h > amp * 0.72) P(snow, x, base - h, 2, (h - amp * 0.72) * 0.7 + 2);
-    }
-    for (let x = 0; x < W; x += 2) P('#7c9c58', x, 228 + 7 * Math.sin(x / 50), 2, 100);
-    for (let i = 0; i < 420; i++) P(pick(['#94b468', '#688848', '#a8c078']), r() * W, 238 + r() * 70, 1 + r() * 4, 1);
-  },
-  // the age of caravans: dunes under the first stars
-  ({ P, pick, r, oval, glow }) => {
-    for (let i = 0; i < 130; i++) P(pick(['#ffffff', '#ffe8b0', '#b8c8ff']), r() * W, r() * 130, 1, 1);
-    oval('#fff2c8', 330, 80, 13, 13); oval('#2f1e46', 325, 77, 11, 11); glow(330, 80, 50, '255,240,200', 0.3);
-    for (const [c, hi, base, amp, f, o] of [['#9c5c3c', '#bc7448', 206, 24, 58, 0], ['#b8743e', '#dc9850', 226, 20, 44, 2], ['#cc8c4a', '#f0b868', 250, 15, 70, 4]]) for (let x = 0; x < W; x += 2) {
-      const y = base - amp * Math.sin(x / f + o), slope = Math.cos(x / f + o);
-      P(c, x, y, 2, 120);
-      if (slope > 0) P(hi, x, y, 2, 4 + 10 * slope); else P('rgba(70,30,20,0.18)', x, y, 2, 70);
-    }
-  },
-  // the classical age: temples on the hills
-  ({ P, r, oval, glow }) => {
-    glow(230, 110, 120, '255,255,230', 0.5);
-    for (let i = 0; i < 7; i++) { const x = r() * W, y = 60 + r() * 60; cloud(oval, '#b4bcd0', '#f0ece4', x, y); }
-    for (let x = 0; x < W; x += 2) { P('#9aa8bc', x, 214 - 24 * Math.abs(Math.sin(x / 70)), 2, 110); P('#8c9c70', x, 240 - 22 * Math.abs(Math.sin(x / 52 + 1.2)), 2, 90); }
-    for (const [x, y, s] of [[206, 186, 1], [80, 206, 0.8], [390, 204, 0.8]]) {
-      const w = 66 * s;
-      tri(P, '#d8ccb4', x, y, w + 6, 10); P('#f0e6d0', x - w / 2, y + 10, w, 4); P('#c0b298', x - w / 2, y + 36, w, 5);
-      for (let k = 0; k < 6; k++) { const a = x - w / 2 + 2 + k * (w - 6) / 5; P('#f0e6d0', a, y + 14, 3, 22); P('#b8aa90', a + 2, y + 14, 1, 22); }
-    }
-  },
-  // the first farmers: a cave with painted walls
-  ({ P, pick, r, glow }) => {
-    for (let i = 0; i < 420; i++) P(pick(['#241820', '#2e1e24', '#140c14', '#382428']), r() * W, r() * 324, 8 + r() * 22, 3 + r() * 5);
-    glow(240, 250, 170, '255,130,60', 0.4);
-    const beast = (x, y, s, c, horn) => {
-      P(c, x, y, 20 * s, 8 * s); P(c, x + 18 * s, y - 4 * s, 7 * s, 7 * s); P(c, x - 3 * s, y + s, 3 * s, s);
-      for (const k of [1, 5, 14, 18]) P(c, x + k * s, y + 8 * s, 2 * s, 7 * s);
-      if (horn) { P(c, x + 22 * s, y - 9 * s, s, 5 * s); P(c, x + 25 * s, y - 8 * s, s, 4 * s); }
-    };
-    beast(176, 120, 2, '#a8502c', true); beast(256, 156, 1, '#c87038', true); beast(290, 136, 1, '#8a3c24', false);
-    // hunters with bows
-    for (const [x, y] of [[196, 180], [214, 184], [268, 112], [284, 106]]) {
-      P('#d88848', x, y, 2, 7); P('#d88848', x - 1, y - 3, 3, 3); P('#d88848', x + 2, y + 2, 5, 1); P('#d88848', x + 6, y - 1, 1, 7);
-      P('#d88848', x - 1, y + 7, 1, 5); P('#d88848', x + 2, y + 7, 1, 5);
-    }
-    // hand prints
-    for (const [x, y] of [[166, 90], [306, 184]]) { P('#c86a44', x, y, 7, 7); for (let k = 0; k < 4; k++) P('#c86a44', x + k * 2, y - 5, 1, 5); P('#c86a44', x + 8, y + 1, 2, 2); }
-  }
-];
-
-// ---------- the near views: what stands on the two ledges ----------
-
-const nearViews = [
-  // today
-  ({ P, r }) => {
-    const block = (x, w, h, c, hi, win) => {
-      P('#14122a', x - 1, G - h - 1, w + 2, h + 1); P(c, x, G - h, w, h); P(hi, x, G - h, 3, h); P(hi, x, G - h, w, 2);
-      for (let y = G - h + 6; y < G - 12; y += 8) for (let a = x + 6; a < x + w - 5; a += 7) P(r() < 0.6 ? win : '#1c1c38', a, y, 4, 5);
-      P('#1c1c38', x + w / 2 - 4, G - 10, 8, 10); P('#ffe6a0', x + w / 2 - 3, G - 9, 6, 2);
-    };
-    block(34, 40, 148, '#3c4c7c', '#6478b0', '#ffdf90'); block(80, 46, 104, '#56406c', '#8064a0', '#9fe0ff'); block(130, 24, 66, '#3c5c68', '#5c8894', '#ffdf90');
-    block(328, 30, 82, '#6c4450', '#a06874', '#ffdf90'); block(364, 46, 162, '#344a6c', '#5874a4', '#b0e8ff'); block(414, 30, 118, '#4c4474', '#7064a4', '#ffcf80');
-    // masts, a dish and a neon sign
-    P('#8a8aa8', 53, 84, 2, 30); P('#c8c8e0', 378, 92, 14, 2); P('#c8c8e0', 384, 94, 2, 6); P('#c8c8e0', 380, 86, 10, 6); P('#7c7c9c', 383, 88, 4, 2);
-    P('#1a1430', 84, 172, 38, 18); P('#ff5aa0', 86, 174, 34, 14); P('#ffffff', 90, 178, 18, 2); P('#ffe070', 90, 183, 26, 2);
-    for (const x of [24, 158, 320, 452]) { P('#22222e', x, 238, 2, 24); P('#22222e', x - 5, 238, 7, 2); P('#fff0b0', x - 6, 240, 5, 2); P('rgba(255,240,170,0.16)', x - 12, 242, 16, 20); }
-    for (const [x, c] of [[4, '#d04848'], [450, '#48a0d0']]) { P('#14122a', x, 252, 22, 8); P(c, x + 1, 253, 20, 5); P(c, x + 5, 248, 11, 5); P('#b8e8ff', x + 6, 249, 9, 3); P('#101018', x + 3, 258, 4, 4); P('#101018', x + 15, 258, 4, 4); }
-  },
-  // the age of steam
-  ({ P }) => {
-    const brick = (x, y, w, h, c, d) => {
-      P('#1a0e10', x - 1, y - 1, w + 2, h + 1); P(c, x, y, w, h);
-      for (let b = y + 3, n = 0; b < y + h; b += 4, n++) { P(d, x, b, w, 1); for (let a = x + (n % 2) * 4; a < x + w; a += 8) P(d, a, b - 3, 1, 3); }
-    };
-    // a mill with a saw-tooth roof
-    brick(24, 176, 104, 86, '#984e38', '#743828');
-    for (let k = 0; k < 4; k++) {
-      tri(P, '#3c2a30', 37 + k * 26, 162, 26, 14); P('#ffd070', 34 + k * 26, 170, 8, 5);
-      P('#2a1818', 32 + k * 24, 190, 14, 22); P('#ffc860', 33 + k * 24, 191, 12, 20); P('#2a1818', 38 + k * 24, 191, 1, 20); P('#2a1818', 33 + k * 24, 200, 12, 1);
-    }
-    P('#2a1818', 62, 226, 30, 36); P('#ff9a40', 65, 229, 24, 33); P('#40241c', 76, 229, 2, 33);
-    brick(134, 112, 18, 150, '#a85a40', '#7c3c2c'); P('#341c1c', 131, 108, 24, 6);
-    // a station with a clock, and an engine at the platform
-    brick(330, 200, 60, 62, '#8a4a3c', '#683428'); tri(P, '#3c2a30', 360, 180, 72, 20); P('#f0e0b0', 354, 187, 12, 12); P('#402020', 359, 189, 1, 5); P('#402020', 360, 193, 4, 1);
-    for (const x of [338, 370]) { P('#2a1818', x, 212, 12, 16); P('#ffc860', x + 1, 213, 10, 14); P('#2a1818', x + 5, 213, 1, 14); }
-    P('#2a1818', 353, 238, 14, 24);
-    P('#20161a', 398, 226, 54, 22); P('#3c5a48', 400, 228, 50, 18); P('#5c8468', 400, 228, 50, 4); P('#20161a', 434, 206, 18, 24); P('#3c5a48', 436, 210, 14, 18); P('#ffd070', 439, 213, 8, 7);
-    P('#20161a', 404, 212, 8, 16); P('#c89a48', 402, 210, 12, 3); P('#c89a48', 420, 222, 8, 6);
-    for (const x of [409, 425, 441]) { wheel(P, '#1a1014', x, 253, 8); wheel(P, '#b04838', x, 253, 6); wheel(P, '#1a1014', x, 253, 4); P('#e0b060', x - 2, 251, 4, 4); }
-    for (const x of [12, 318]) { P('#181014', x, 224, 3, 38); P('#181014', x - 3, 216, 9, 9); P('#ffe090', x - 1, 218, 5, 5); }
-  },
-  // the age of sail
-  ({ P }) => {
-    // a lighthouse
-    for (let y = 120; y < G; y++) {
-      const k = 10 + (y - 120) / 16;
-      P(Math.floor((y - 120) / 22) % 2 ? '#c84848' : '#f4ecdc', 60 - k, y, k * 2, 1);
-      P('rgba(0,0,0,0.18)', 60 + k * 0.3, y, k * 0.7, 1); P('rgba(255,255,255,0.3)', 60 - k, y, 2, 1);
-    }
-    P('#28343c', 46, 117, 28, 4); P('#ffe890', 52, 103, 16, 14); P('#fffbe0', 56, 105, 8, 10); P('#28343c', 51, 103, 2, 14); P('#28343c', 67, 103, 2, 14); tri(P, '#983838', 60, 92, 24, 11); P('#28343c', 60, 86, 1, 7);
-    P('#28343c', 56, 247, 9, 15); P('#8a5a34', 57, 248, 7, 14);
-    // a timber harbour house
-    P('#2c2420', 93, 209, 60, 53); P('#e8dcc0', 95, 211, 56, 51);
-    for (const x of [95, 121, 148]) P('#6a4428', x, 211, 3, 51);
-    P('#6a4428', 95, 234, 56, 3);
-    for (let i = 0; i < 24; i++) P(i % 4 ? '#8a3c30' : '#6c2c26', 90 + i * 0.5, 210 - i, 66 - i, 1);
-    for (const x of [102, 130]) { P('#3a5a70', x, 217, 12, 12); P('#ffe090', x + 1, 218, 10, 10); P('#3a5a70', x + 5, 218, 1, 10); }
-    P('#5c3820', 116, 241, 13, 21);
-    // a ship at the quay on the other side
-    for (const [x, h] of [[350, 112], [386, 130], [420, 96]]) {
-      P('#4c2e1c', x, 228 - h, 3, h);
-      for (const [a, b, w] of [[12, 34, 26], [50, 40, 33]]) {
-        for (let i = 0; i < b; i++) { const k = w / 2 + 3 * Math.sin(i / b * 3.14); P('#f6eed8', x + 1 - k, 228 - h + a + i, k * 2, 1); P('#d4c6a4', x + 1 + k * 0.4, 228 - h + a + i, k * 0.6, 1); }
-        P('#4c2e1c', x - w / 2 - 2, 228 - h + a - 2, w + 7, 2);
-      }
-      P('#d04848', x + 3, 226 - h, 12, 5);
-    }
-    for (let i = 0; i < 34; i++) { P('#2c1a14', 322 + i * 0.7, 228 + i, 128 - i * 1.5, 1); P(i % 6 === 5 ? '#5a3420' : '#8a5630', 324 + i * 0.7, 228 + i, 124 - i * 1.5, 1); }
-    P('#e0b050', 324, 232, 122, 2);
-    for (let k = 0; k < 6; k++) { P('#241410', 340 + k * 16, 238, 7, 6); P('#686868', 342 + k * 16, 240, 3, 3); }
-    P('#8a5630', 426, 214, 24, 15); P('#e0b050', 426, 213, 24, 2); P('#ffe090', 431, 218, 5, 5); P('#ffe090', 440, 218, 5, 5);
-    for (const x of [156, 14, 25]) { P('#2c1a14', x - 1, 248, 11, 14); P('#a06a38', x, 249, 9, 13); P('#504848', x, 252, 9, 1); P('#504848', x, 258, 9, 1); }
-  },
-  // the gunpowder empires
-  ({ P, r }) => {
-    const pale = '#f0dcc0', shade = '#c4a68c', tile = '#3c8c9c', light = '#70c8cc', gold = '#f0c858';
-    // a great mosque
-    P('#30202c', 33, 198, 98, 64); P(pale, 35, 200, 94, 62); P(shade, 108, 200, 21, 62);
-    dome(P, '#30202c', '#30202c', 82, 200, 36, 1.1); dome(P, tile, light, 82, 200, 34, 1.1); P(gold, 81, 152, 2, 12); P(gold, 79, 150, 6, 2);
-    for (const x of [46, 118]) { dome(P, tile, light, x, 200, 11, 1.1); P(gold, x, 182, 1, 6); }
-    P(tile, 35, 204, 94, 3); P(gold, 35, 208, 94, 1);
-    for (const [x, w, h] of [[44, 14, 30], [71, 22, 44], [106, 14, 30]]) {
-      dome(P, shade, shade, x + w / 2, G - h + 8, w / 2 + 2, 1.2); P(shade, x - 2, G - h + 8, w + 4, h - 8);
-      dome(P, '#44304c', '#44304c', x + w / 2, G - h + 10, w / 2, 1.2); P('#44304c', x, G - h + 10, w, h - 10); P('#ffcf78', x + w / 2 - 2, G - 14, 4, 8);
-    }
-    for (const x of [18, 142]) {
-      P('#30202c', x - 1, 120, 12, 142); P(pale, x, 120, 10, 142); P(shade, x + 6, 120, 4, 142);
-      for (const y of [146, 186]) { P('#30202c', x - 4, y - 1, 18, 7); P(pale, x - 3, y, 16, 4); P(tile, x - 3, y + 4, 16, 1); }
-      tri(P, tile, x + 5, 98, 14, 22); P(gold, x + 4, 90, 2, 9);
-    }
-    // a fort with a cannon
-    P('#2c1c1c', 327, 187, 126, 75); P('#a8684c', 329, 189, 122, 73);
-    for (let y = 195, n = 0; y < G; y += 7, n++) for (let x = 329 + (n % 2) * 6; x < 448; x += 13) { const w = Math.min(12, 451 - x); P('#8a5040', x, y, w, 1); P('#8a5040', x, y, 1, 7); if (r() < 0.2 && w > 11) P('#c08060', x + 2, y + 2, 9, 4); }
-    for (let x = 329; x < 444; x += 14) { P('#2c1c1c', x - 1, 177, 11, 13); P('#a8684c', x, 179, 9, 11); P('#cc8c68', x, 179, 9, 2); }
-    dome(P, '#2c1c1c', '#2c1c1c', 390, 226, 16, 1.2); P('#2c1c1c', 374, 226, 32, 36); P('#6c4428', 377, 228, 26, 34);
-    for (let x = 380; x < 402; x += 6) P('#44281c', x, 226, 1, 36);
-    for (const y of [236, 250]) P('#e0b050', 377, y, 26, 2);
-    P('#44281c', 338, 246, 24, 6); P('#20202c', 324, 237, 32, 9); P('#60607c', 324, 238, 32, 2); P('#20202c', 320, 235, 6, 13);
-    wheel(P, '#44281c', 347, 254, 8); wheel(P, '#a87040', 347, 254, 5); wheel(P, '#44281c', 347, 254, 2);
-    for (const [x, y] of [[420, 256], [428, 256], [424, 250]]) { P('#20202c', x, y, 7, 6); P('#60607c', x + 1, y + 1, 2, 2); }
-  },
-  // the Mongol age
-  ({ P, pick, r }) => {
-    const ger = (x, w, h, band) => {
-      P('#2c2824', x - w / 2 - 1, G - h - 1, w + 2, h + 1); P('#f0e8d4', x - w / 2, G - h, w, h); P('#c8bca0', x + w / 4, G - h, w / 4, h);
-      for (let i = 0; i < h * 0.7; i++) { const k = w / 2 + 2 - i * (w / 2 - 5) / (h * 0.7); P('#fbf6e8', x - k, G - h - i, k * 2, 1); P('#d4c8ac', x + k * 0.4, G - h - i, k * 0.6, 1); }
-      P('#8a5a34', x - 4, G - h * 1.7 - 3, 8, 4); P(band, x - w / 2, G - h + 3, w, 4);
-      for (let a = x - w / 2 + 2; a < x + w / 2 - 2; a += 7) P('#f0c858', a, G - h + 4, 3, 2);
-      P('#6c2c24', x - 6, G - h + 8, 12, h - 8); P('#c8483c', x - 5, G - h + 9, 10, h - 9); P('#f0c858', x - 1, G - h + 11, 2, h - 13);
-    };
-    ger(58, 70, 34, '#3c74a8'); ger(126, 46, 24, '#b84838'); ger(422, 54, 28, '#b84838');
-    for (const [x, c] of [[14, '#3c74a8'], [98, '#c8483c'], [324, '#3c74a8']]) {
-      P('#4c3424', x, 176, 2, 86); P('#f0c858', x - 1, 172, 4, 5); P(c, x + 2, 180, 15, 24); P('#f0c858', x + 2, 180, 15, 2); P('#f0c858', x + 7, 188, 6, 6); P('#241c18', x - 2, 178, 2, 9); P('#241c18', x + 2, 204, 13, 1);
-    }
-    // a watchtower
-    for (const x of [344, 376]) P('#5c3c24', x, 150, 4, 112);
-    for (let y = 170; y < 250; y += 22) { P('#5c3c24', 344, y, 36, 3); for (let i = 0; i < 18; i++) P('#48301c', 347 + i * 1.6, y + 3 + i, 3, 2); }
-    P('#2c2018', 334, 136, 56, 18); P('#8a5c34', 336, 138, 52, 14); for (let x = 340; x < 388; x += 8) P('#6c4426', x, 138, 1, 14);
-    for (const x of [338, 384]) P('#5c3c24', x, 130, 2, 8);
-    tri(P, '#a84438', 362, 112, 66, 20);
-    for (let i = 0; i < 130; i++) P(pick(['#a0c060', '#688c3c', '#c0d478']), (r() < 0.5 ? 0 : 320) + r() * 160, G - 2 - r() * 4, 1, 5);
-  },
-  // the age of caravans
-  ({ P, r, oval }) => {
-    const house = (x, w, h, c) => {
-      P('#3c2418', x - 1, G - h - 1, w + 2, h + 1); P(c, x, G - h, w, h); P('rgba(60,20,10,0.25)', x + w * 0.65, G - h, w * 0.35, h); P('rgba(255,230,170,0.4)', x, G - h, w, 2);
-      for (let a = x + 4; a < x + w - 2; a += 9) P('#5c3820', a, G - h + 8, 3, 3);
-      for (let a = x; a < x + w - 3; a += 8) { P('#3c2418', a - 1, G - h - 6, 6, 6); P(c, a, G - h - 5, 4, 6); }
-    };
-    house(26, 46, 92, '#c48850'); house(66, 54, 62, '#d89c5c'); house(118, 36, 42, '#c08048');
-    for (const [x, y, w, h] of [[38, 190, 8, 13], [54, 190, 8, 13], [78, 216, 9, 13], [101, 216, 9, 13]]) { dome(P, '#4c2c1c', '#4c2c1c', x + w / 2, y + 2, w / 2, 1); P('#4c2c1c', x, y + 2, w, h - 2); P('#ffc860', x + 2, y + 4, w - 4, h - 6); }
-    for (const [x, w, h] of [[42, 12, 22], [88, 14, 26], [130, 12, 20]]) { dome(P, '#3c2418', '#3c2418', x + w / 2, G - h + 6, w / 2, 1.1); P('#3c2418', x, G - h + 6, w, h - 6); }
-    for (let i = 0; i < 26; i++) P(i % 8 < 4 ? '#b83c38' : '#f0dcb0', 118 + i * 1.6, 234, 2, 6);
-    P('#5c3820', 117, 238, 1, 24); P('#5c3820', 159, 238, 1, 24);
-    // palms round a pool, and a well
-    for (const [x, h, l] of [[346, 84, 3], [440, 100, -5], [398, 60, 2]]) {
-      for (let i = 0; i < h; i++) { const q = x + l * Math.sin(i / h * 2); P('#5c3820', q - 1, G - i, 6, 1); P(i % 5 ? '#946034' : '#70441f', q, G - i, 4, 1); }
-      const tx = x + l * 0.9 + 2, ty = G - h;
-      for (const [dx, dy] of [[-1, 0.2], [-0.9, -0.4], [-0.4, -0.8], [0.4, -0.8], [0.9, -0.4], [1, 0.2], [-0.7, 0.7], [0.7, 0.7]]) for (let i = 0; i < 24; i++) { const a = tx + dx * i, b = ty + dy * i * 0.7 + i * i * 0.025; P('#2c5c30', a, b, 2, 4); P('#58a048', a, b, 2, 2); }
-      for (const k of [-3, 1, 4]) P('#b86a28', tx + k, ty + 3, 3, 4);
-    }
-    oval('#2c5c68', 372, 260, 32, 5); oval('#78c8c8', 370, 260, 26, 3);
-    for (let i = 0; i < 30; i++) P('#4c8c40', 338 + r() * 66, G - 5 - r() * 4, 1, 8);
-    P('#3c2418', 408, 246, 22, 16); P('#c89c68', 410, 247, 18, 15); P('#a07848', 410, 252, 18, 1); P('#3c2418', 409, 228, 2, 20); P('#3c2418', 427, 228, 2, 20); P('#8a5430', 405, 226, 28, 3); P('#d8c090', 418, 229, 1, 14);
-  },
-  // the classical age
-  ({ P }) => {
-    const white = '#f4ead6', low = '#c4b498', gold = '#f0c858', line = '#4c4438';
-    // a temple on three steps
-    for (let i = 0; i < 3; i++) { const x = 26 - i * 4, w = 128 + i * 8; P(line, x - 1, 243 + i * 6, w + 2, 7); P(white, x, 244 + i * 6, w, 4); P(low, x, 248 + i * 6, w, 2); }
-    for (let k = 0; k < 6; k++) {
-      const x = 32 + k * 21;
-      if (k < 5) P('#40587c', x + 11, 168, 10, 76);
-      P(line, x - 1, 168, 13, 76); P(white, x, 168, 11, 76); P(low, x + 7, 168, 4, 76);
-      for (const a of [2, 5]) P('#dccdb0', x + a, 172, 1, 68);
-      P(white, x - 2, 164, 15, 5); P(white, x - 2, 240, 15, 4);
-    }
-    P(line, 25, 151, 130, 14); P(white, 26, 152, 128, 12); for (let x = 30; x < 150; x += 12) { P('#3c6ca8', x, 154, 7, 7); P(gold, x + 2, 156, 3, 3); }
-    tri(P, line, 90, 120, 140, 32); tri(P, white, 90, 123, 130, 28); tri(P, '#b85c44', 90, 129, 100, 20); P(gold, 86, 136, 8, 11); P(gold, 72, 142, 8, 6); P(gold, 100, 142, 8, 6); P(gold, 88, 113, 4, 8);
-    // a stepped tomb
-    for (let k = 0; k < 6; k++) {
-      const x = 350 + k * 9, y = G - (k + 1) * 18, w = 102 - k * 18;
-      P(line, x - 1, y - 1, w + 2, 19); P('#dcb478', x, y, w, 18); P('#f8dca4', x, y, w, 3); P('#b08850', x + w * 0.7, y + 3, w * 0.3, 15);
-      for (let a = x + 6; a < x + w - 8; a += 14) P('#b48c58', a, y + 9, 8, 1);
-    }
-    P('#4c3424', 392, 238, 16, 24); P('#241810', 395, 241, 10, 21);
-    // a seated lion
-    P(line, 317, 250, 32, 12); P(low, 318, 251, 30, 11); P('#dcb478', 324, 238, 20, 13); P('#b08850', 338, 240, 7, 11); P('#dcb478', 322, 238, 5, 13);
-    P('#b08850', 318, 224, 17, 17); P('#dcb478', 320, 228, 11, 11); P('#4c3424', 322, 231, 2, 2); P('#4c3424', 327, 231, 2, 2); P('#4c3424', 324, 235, 3, 2); P('#b08850', 345, 244, 5, 3);
-    for (const x of [8, 161, 456]) { P('#6a4c30', x, 240, 3, 22); for (let i = 0; i < 44; i++) { const k = 6 * Math.sin(i / 44 * 3.1); P(i % 3 ? '#4c7444' : '#6c9c58', x + 1 - k, 246 - i, k * 2 + 1, 1); } }
-  },
-  // the first farmers
-  ({ P, pick, r, oval }) => {
-    const hut = (x, w, h) => {
-      for (let i = 0; i < h; i++) { const t = i / h, k = w / 2 * Math.sqrt(1 - t * t * 0.95); P('#24140e', x - k - 1, G - 1 - i, k * 2 + 2, 1); P(i % 6 === 5 ? '#6c4420' : pick(['#b8803c', '#a87030', '#c89048']), x - k, G - 1 - i, k * 2, 1); P('rgba(30,10,10,0.35)', x + k * 0.3, G - 1 - i, k * 0.7, 1); }
-      P('#180c0c', x - 7, G - 22, 14, 22); P('#8c4420', x - 4, G - 12, 8, 12);
-    };
-    hut(54, 62, 54); hut(116, 44, 38);
-    for (let k = 0; k < 20; k++) { const x = 322 + k * 3.2, h = 20 + r() * 12; P('#8c6c24', x, G - h, 1, h); for (let i = 0; i < 5; i++) { P('#f0c850', x - 1, G - h - 8 + i * 2, 1, 2); P('#d8a438', x + 1, G - h - 7 + i * 2, 1, 2); } }
-    // standing stones with a lintel
-    for (const [x, h] of [[394, 78], [432, 78]]) { P('#140c10', x - 1, G - h - 1, 16, h + 1); P('#706070', x, G - h, 14, h); P('#948294', x, G - h, 4, h); P('#4c3c4c', x + 10, G - h, 4, h); for (let i = 0; i < 9; i++) P(pick(['#5c4c5c', '#a494a0']), x + r() * 11, G - 4 - r() * (h - 6), 3, 2); }
-    P('#140c10', 387, 170, 68, 15); P('#706070', 388, 171, 66, 13); P('#948294', 388, 171, 66, 4); P('#d8804c', 414, 178, 13, 2); P('#d8804c', 419, 175, 2, 7);
-    for (const x of [150, 163]) { oval('#24140e', x, G - 7, 8, 8); oval('#b4643c', x, G - 7, 6, 7); P('#b4643c', x - 3, G - 16, 6, 5); P('#24140e', x - 3, G - 17, 6, 1); P('#f0d0a0', x - 5, G - 9, 10, 1); P('#f0d0a0', x - 5, G - 6, 10, 1); }
-    for (let k = 0; k < 11; k++) { const x = 4 + (k * 47) % 474, h = 14 + r() * 28; for (let i = 0; i < h; i++) P(i % 5 ? '#443034' : '#5c4444', x - (h - i) / 6, i, (h - i) / 3 + 1, 1); }
-  }
-];
-
-// What lies buried in the rock under each age.
-const buried = [
-  (P, x, y) => { P('#c8c8d8', x, y, 7, 11); P('#303048', x + 1, y + 1, 5, 8); },
-  (P, x, y) => { for (const [a, b] of [[0, 3], [3, 0], [6, 3], [3, 6], [1, 1], [5, 1], [1, 5], [5, 5]]) P('#b08848', x + a, y + b, 3, 3); P('#3c2418', x + 3, y + 3, 3, 3); },
-  (P, x, y) => { P('#a0a8b0', x + 4, y, 2, 11); P('#a0a8b0', x + 2, y + 2, 6, 2); P('#a0a8b0', x, y + 7, 2, 3); P('#a0a8b0', x + 8, y + 7, 2, 3); P('#a0a8b0', x + 1, y + 10, 8, 2); },
-  (P, x, y) => { P('#f0c858', x + 1, y, 5, 7); P('#f0c858', x, y + 1, 7, 5); P('#fff0a0', x + 1, y + 1, 3, 3); P('#b08830', x + 5, y + 4, 2, 2); },
-  (P, x, y) => { P('#c89848', x, y + 4, 4, 2); P('#c89848', x + 4, y + 1, 2, 8); P('#c8c8d8', x + 6, y + 4, 11, 2); P('#f0f0f8', x + 6, y + 4, 11, 1); },
-  (P, x, y) => { P('#4c8c94', x + 2, y, 4, 3); P('#4c8c94', x, y + 3, 8, 7); P('#a8dce0', x + 1, y + 4, 2, 4); },
-  (P, x, y) => { P('#c87848', x + 1, y, 6, 3); P('#c87848', x, y + 3, 8, 6); P('#24140e', x, y + 5, 8, 1); },
-  (P, x, y) => { P('#e8dcc8', x, y + 2, 12, 2); P('#e8dcc8', x - 1, y, 3, 6); P('#e8dcc8', x + 11, y, 3, 6); }
-];
-
-function paintFar(scene, i) {
-  return canvas(scene, `descent_far${i}`, W, BAND + FAR, t => {
-    const [a, b, , , dark] = LOOK[i];
-    for (let y = 0; y < BAND + FAR; y += 3) t.P(mix(a, b, Math.min(1, y / 230)), 0, y, W, 3);
-    for (let n = 0; n < 500; n++) { const y = t.r() * 200; t.P(mix(a, b, Math.min(1, (y + 14) / 230)), t.r() * W, y, 4, 1); }
-    farViews[i](t);
-    for (let k = 0; k < 10; k++) t.P(`rgba(${rgb(dark).join(',')},0.1)`, 0, 0, W, 60 - k * 4);
-  });
+// One age's far or near view, from the background thread, or painted here and now.
+function view(scene, what, i) {
+  const key = `descent_${what}${i}`;
+  return scene.textures.exists(key) ? key : show(scene, takeView(what, i), key);
 }
 
-function paintNear(scene, i) {
-  return canvas(scene, `descent_near${i}`, W, BAND, t => {
-    const { P, r, pick } = t, [, , rock, hi, dark, top] = LOOK[i], last = i === LAST, below = LOOK[Math.min(i + 1, LAST)][2];
-    nearViews[i](t);
-    // the cave walls at both sides
-    for (let y = 0; y < G; y += 3) {
-      const k = Math.round(9 + 6 * Math.sin(y / 23 + i) + 4 * Math.sin(y / 7));
-      P(dark, 0, y, k + 3, 3); P(rock, 0, y, k, 3); P(hi, k - 3, y, 2, 3);
-      P(dark, W - k - 3, y, k + 3, 3); P(rock, W - k, y, k, 3); P(hi, W - k, y, 1, 3);
+// The stone disc the diver rides down on, `s` times the plain size.
+function disc(s, deep) {
+  const p = new Pic(64 * s, (deep ? 32 : 22) * s), cx = 32 * s, cy = 8 * s, rx = 30 * s, ry = 7 * s, thick = 6 * s;
+  const S = ramp('#17122e', '#5a5290', '#cfc6f6'), C = ramp('#1c5c9c', '#5ae0ff', '#f0ffff'), O = ramp('#5c3414', '#d8a03c', '#fff4a8');
+  if (deep) for (let y = 14 * s; y < 31 * s; y++) {     // the crystal that carries it
+    const k = (31 * s - y) * 0.52;
+    for (let x = Math.round(cx - k); x < cx + k; x++) p.px(tone(C, 0.5 + ((x - cx) / k > 0.3 ? 0.3 : (x - cx) / k < -0.4 ? -0.3 : 0) - (y - 14 * s) / (60 * s), x, y), x, y);
+  }
+  for (let y = 0; y < 22 * s; y++) for (let x = 0; x < p.w; x++) {
+    const u = (x + 0.5 - cx) / rx, v = (y + 0.5 - cy) / ry, q = Math.hypot(u, v), a = Math.atan2(v, u) / Math.PI * 8;
+    if (q < 1) {
+      const seam = Math.abs(a - Math.round(a)) < 0.07;
+      const lit = 0.56 - u * 0.12 - v * 0.14 + (noise(x / 3, y / 2) - 0.5) * 0.16;
+      p.px(q > 0.93 ? tone(O, 0.7 - v * 0.2, x, y) : q > 0.72 ? tone(S, seam ? 0.12 : lit + 0.08, x, y) : q > 0.6 ? tone(C, 0.62 + (hash(Math.floor(a * 3), 2) > 0.5 ? 0.24 : 0), x, y) : q > 0.55 ? S[1] : q < 0.16 ? C[7] : (Math.abs(a / 2 - Math.round(a / 2)) < 0.1 * q + 0.05 ? tone(C, 0.5, x, y) : tone(S, lit - 0.1, x, y)), x, y);
+    } else if (Math.abs(u) < 1) {
+      const low = cy + ry * Math.sqrt(1 - u * u), d = y - low, t = thick * (1 - u * u * 0.3);
+      if (d < 0 || d > t) continue;
+      const turn = Math.asin(u) * 6;
+      p.px(d < s ? tone(O, 0.42 - u * 0.2, x, y) : d > t - s ? S[0] : Math.abs(turn - Math.round(turn)) < 0.17 && d > 1.6 * s && d < t - 1.6 * s ? C[6] : tone(S, 0.4 - u * 0.2 - d / t * 0.22, x, y), x, y);
     }
-    // the ground, in layers, with the shaft through it
-    const edge = y => Math.round(5 * Math.sin((y - G) / 5 + i) + 3 * Math.sin((y - G) / 2));
-    const sides = y => (last ? [W / 2, W / 2] : [HOLE[0] + edge(y), HOLE[1] - edge(y)]);
-    for (let y = G; y < BAND; y++) {
-      const d = y - G, [l, e] = sides(y);
-      const c = d < 3 ? top : d < 12 ? rock : d < 22 ? dark : mix(rock, below, (d - 22) / 16);
-      P(c, 0, y, l, 1); P(c, e, y, W - e, 1);
-    }
-    for (let n = 0; n < 170; n++) {
-      const x = r() * W, y = G + 4 + r() * 32;
-      if (!last && x > HOLE[0] - 20 && x < HOLE[1] + 10) continue;
-      P(pick([hi, dark, rock, 'rgba(0,0,0,0.25)']), x, y, 2 + r() * 8, 1 + r() * 2);
-    }
-    if (!last) for (let y = G; y < BAND; y++) { const [l, e] = sides(y); P(hi, l - 3, y, 2, 1); P('#0a0612', l - 1, y, 1, 1); P('#0a0612', e, y, 1, 1); P(hi, e + 1, y, 1, 1); }
-    for (const x of [40, 118, 346, 430]) buried[i](P, Math.round(x + r() * 20), Math.round(G + 12 + r() * 10));
-  });
+  }
+  return p;
 }
-
-// The stone disc the diver rides down on.
 export function paintDisc(scene) {
-  return canvas(scene, 'descent_disc', 64, 22, ({ P, oval }) => {
-    oval('#140e24', 32, 11, 31, 10); oval('#3a3360', 32, 12, 29, 8); oval('#8d82c0', 32, 8, 29, 7); oval('#5c5288', 32, 8, 24, 5);
-    oval('#7df0ff', 32, 8, 17, 3.4); oval('#4a4274', 32, 8, 14, 2.4);
-    for (const [x, y] of [[8, 14], [20, 17], [41, 17], [53, 14]]) P('#7df0ff', x, y, 3, 2);
-  });
+  return scene.textures.exists('descent_disc') ? 'descent_disc' : disc(1).texture(scene, 'descent_disc');
+}
+function paintBigDisc(scene) {
+  return scene.textures.exists('descent_disc2') ? 'descent_disc2' : show(scene, disc(2, true).finish({ rim: '#d8f4ff', a: 0.4, line: '#0a0818' }), 'descent_disc2');
 }
 
-// ---------- little moving things ----------
+// ---------- little moving things, all at double detail ----------
 
-function rider(P, f) {
-  P('#4c2c1c', 3, 10, 13, 5); P('#4c2c1c', 14, 6, 3, 6); P('#4c2c1c', 16, 6, 4, 3); P('#241410', 13, 5, 2, 6); P('#241410', 0, 10, 4, 2);
-  for (const [a, b] of f ? [[2, 0], [6, 1], [11, 0], [15, 1]] : [[4, 1], [5, 0], [13, 1], [12, 0]]) P('#3c2014', a, 14 + b, 2, 5);
-  P('#3c74a8', 7, 4, 5, 7); P('#e0a878', 8, 1, 3, 3); P('#b84838', 7, 0, 5, 2); P('#f0c858', 7, 8, 5, 1);
+const WOOD = ramp('#24140e', '#74482a', '#c89858'), IRON = ramp('#14121c', '#484c60', '#b0b8cc');
+
+// Four strides of a walk: how far each leg swings.
+function legs(p, xs, y, len, c, f) {
+  xs.forEach(([x, far], k) => { const a = Math.sin((f / 4 + [0, 0.5, 0.25, 0.75][k]) * 6.283) * len * 0.42, up = Math.max(0, Math.cos((f / 4 + [0, 0.5, 0.25, 0.75][k]) * 6.283)) * 2; p.line(far ? c[2] : c[4], x, y, x + a * 0.4, y + len * 0.5, 2); p.line(far ? c[2] : c[4], x + a * 0.4, y + len * 0.5, x + a, y + len - up, 2); });
 }
-function camel(P, f) {
-  const c = '#5c3420';
-  P(c, 4, 8, 15, 6); P('#8c5430', 4, 8, 15, 2); P(c, 8, 4, 6, 5); P(c, 19, 5, 2, 7); P(c, 19, 3, 6, 3); P('#b83c38', 7, 6, 9, 5); P('#f0c858', 7, 8, 9, 1); P('#d8c090', 9, 0, 4, 5); P(c, 3, 9, 1, 5);
-  for (const [a, b] of f ? [[4, 0], [8, 1], [13, 0], [17, 1]] : [[5, 1], [6, 0], [15, 1], [15, 0]]) P(c, a, 14, 2, 8 - b);
+function rider(p, f) {
+  const H = ramp('#24120e', '#7c4828', '#d49858'), y = f % 2;
+  legs(p, [[10, 1], [30, 1], [8, 0], [32, 0]], 23 + y, 14, H, f);
+  p.slab([[5, 16 + y], [12, 13 + y], [30, 14 + y], [36, 6 + y], [42, 5 + y], [48, 11 + y], [45, 14 + y], [40, 12 + y], [36, 22 + y], [28, 26 + y], [8, 25 + y]], H, { v: 0.56 });
+  p.line('#1c1010', 5, 17 + y, -2 + y * 2, 24, 3); p.line('#1c1010', 31, 13 + y, 37, 4 + y, 2);
+  p.slab([[16, 14 + y], [17, 3 + y], [25, 3 + y], [27, 14 + y]], ramp('#142c4c', '#3c74b0', '#a0d0f0'), {}); p.rect('#c8483c', 16, 11 + y, 11, 2); p.rect('#e8b088', 19, -3 + y + 1, 5, 5); p.slab([[17, 1 + y], [20, -5 + y], [24, -5 + y], [27, 1 + y]], WOOD, {}); p.line('#e8b088', 25, 7 + y, 32, 10 + y, 2);
+}
+function camel(p, f) {
+  const C = ramp('#4c2618', '#b07444', '#ffcc8c');
+  legs(p, [[14, 1], [32, 1], [11, 0], [35, 0]], 28, 18, C, f);
+  p.slab([[7, 24], [10, 18], [16, 14], [20, 6], [26, 6], [30, 14], [38, 17], [42, 9], [42, 2], [50, 1], [54, 5], [52, 8], [47, 8], [46, 20], [40, 28], [32, 31], [12, 31]], C, { v: 0.55 });
+  p.slab([[12, 18], [19, 5], [27, 5], [33, 17], [32, 27], [13, 27]], ramp('#4c1420', '#b83c3c', '#ffa060'), {}); p.rect('#f8d060', 13, 25, 20, 2); p.wall(9, 16, 9, 9, WOOD, {}); p.wall(27, 16, 9, 9, WOOD, {}); p.px('#180c0c', 50, 4); p.line(C[2], 7, 20, 5, 29);
 }
 const sprites = {
-  plane: [30, 10, ({ P }) => { P('#e8ecf8', 2, 4, 25, 4); P('#e8ecf8', 0, 1, 4, 5); P('#b0bcd8', 10, 6, 8, 4); P('#5c88c0', 23, 4, 4, 2); P('#5c88c0', 6, 5, 14, 1); }],
-  train: [88, 20, ({ P }) => {
-    P('#201418', 64, 4, 22, 12); P('#944034', 65, 5, 20, 10); P('#201418', 64, 0, 9, 8); P('#ffd070', 66, 2, 5, 4); P('#201418', 78, 0, 4, 5); P('#e0b050', 85, 8, 3, 4);
-    for (const x of [0, 31]) { P('#201418', x, 2, 29, 14); P('#40604c', x + 1, 3, 27, 12); for (let k = 0; k < 4; k++) P('#ffd88a', x + 3 + k * 6, 5, 4, 5); P('#201418', x + 29, 12, 2, 2); }
-    for (const x of [3, 20, 34, 51, 66, 74, 81]) { P('#100a0c', x, 14, 5, 5); P('#a09088', x + 2, 16, 1, 1); }
+  plane: [76, 28, p => {
+    const M = ramp('#4c5478', '#d4dcf0', '#ffffff');
+    p.slab([[4, 14], [2, 2], [9, 2], [18, 11]], ramp('#1c3c78', '#3c78c8', '#a0d0ff'), {}); p.slab([[4, 12], [58, 10], [68, 13], [73, 17], [66, 20], [12, 19]], M, { v: 0.62, bot: -0.4 }); p.slab([[30, 17], [44, 17], [28, 27], [21, 27]], M, { v: 0.4 }); p.rect('#3c78c8', 12, 17, 54, 1);
+    for (let x = 18; x < 60; x += 4) p.rect('#2c3c60', x, 13, 2, 2); p.slab([[62, 12], [68, 13], [70, 15], [62, 15]], ramp('#1c2c50', '#406088', '#c0e0ff'), {}); p.wall(32, 20, 10, 4, M, { v: 0.4 });
   }],
-  ship: [46, 40, ({ P }) => {
-    for (const [x, h] of [[12, 22], [23, 28], [34, 20]]) { P('#3c2418', x, 30 - h, 1, h); P('#fbf4e0', x - 5, 32 - h, 11, h * 0.42); P('#fbf4e0', x - 5, 32 - h * 0.5, 11, h * 0.4); P('#d4c6a4', x + 3, 32 - h, 3, h * 0.42); P('#d4c6a4', x + 3, 32 - h * 0.5, 3, h * 0.4); }
-    for (let i = 0; i < 9; i++) P(i === 2 ? '#e0b050' : '#6c4028', 3 + i, 30 + i, 40 - i * 2, 1);
-    P('#d04848', 24, 1, 6, 3);
+  airship: [132, 52, p => {
+    const S = ramp('#4c2c2c', '#c89468', '#fff0c0');
+    for (let y = -17; y <= 17; y++) for (let x = -60; x <= 60; x++) { const q = (x / 60) ** 2 + (y / 17) ** 2; if (q < 1) p.px(tone(S, 0.5 - y / 17 * 0.42 + (Math.abs(((Math.asin(y / 17.1) * 4) % 1)) < 0.12 ? -0.12 : 0) - (x % 20 === 0 ? 0.1 : 0), x + 66, y + 20), x + 66, y + 20); }
+    p.slab([[2, 6], [16, 12], [16, 28], [2, 34]], ramp('#401818', '#a03c30', '#f08c58'), { m: (a, b) => (b % 7 === 0 ? -0.15 : 0) }); p.wall(56, 39, 28, 8, WOOD, { v: 0.6 }); for (let x = 59; x < 82; x += 5) p.rect('#ffd880', x, 41, 3, 3); for (const x of [58, 80]) p.line('#2c1c1c', x, 34, x, 40); p.oval(IRON[5], 52, 43, 1, 6);
   }],
-  riderA: [22, 20, ({ P }) => rider(P, 0)], riderB: [22, 20, ({ P }) => rider(P, 1)],
-  camelA: [26, 24, ({ P }) => camel(P, 0)], camelB: [26, 24, ({ P }) => camel(P, 1)],
-  bird: [9, 4, ({ P }) => { P('#2c2438', 0, 0, 3, 1); P('#2c2438', 2, 1, 2, 1); P('#2c2438', 4, 2, 1, 1); P('#2c2438', 5, 1, 2, 1); P('#2c2438', 6, 0, 3, 1); }],
-  gear: [42, 42, ({ P, oval, g }) => {
-    g.save(); g.translate(21, 21);
-    for (let k = 0; k < 10; k++) { g.rotate(Math.PI / 5); g.fillStyle = '#6c4a28'; g.fillRect(-3, -20, 6, 8); g.fillStyle = '#a87c40'; g.fillRect(-2, -19, 4, 6); }
-    g.restore();
-    oval('#6c4a28', 21, 21, 15, 15); oval('#a87c40', 21, 21, 13, 13); oval('#4c3018', 21, 21, 8, 8); P('#a87c40', 19, 10, 4, 22); P('#a87c40', 10, 19, 22, 4); oval('#d8ac60', 21, 21, 4, 4);
-  }]
+  train: [230, 44, p => {
+    const red = ramp('#300c10', '#a43c30', '#f49864'), green = ramp('#0c1c18', '#34644c', '#98cc98'), gold = '#f0c058';
+    for (const x of [2, 80]) { p.wall(x, 10, 74, 24, green, { v: 0.5 }); p.wall(x - 2, 6, 78, 5, WOOD, { v: 0.6 }); p.rect(gold, x, 27, 74, 1); for (let k = 0; k < 6; k++) p.window(x + 5 + k * 11, 14, 8, 9, { frame: '#1c1010', lit: '#ffd888', bars: 0, spill: 0 }); p.rect('#140c0e', x + 74, 30, 4, 3); }
+    p.wall(158, 16, 18, 18, red, {}); p.slab([[158, 16], [162, 11], [172, 11], [176, 16]], ramp('#08060a', '#24202c', '#5c5868'), {}); p.wall(178, 6, 16, 28, red, {}); p.wall(175, 3, 22, 4, WOOD, {}); p.window(182, 11, 8, 8, { frame: '#1c1010', lit: '#ffd070', bars: 0, spill: 0 });
+    for (let y = 0; y < 16; y++) for (let x = 194; x < 224; x++) p.px(tone(red, 0.76 - Math.abs(y - 5) / 14, x, y), x, 15 + y); p.cyl(216, 3, 9, 6, 13, IRON); p.rect(gold, 211, 2, 11, 2); p.dome(204, 16, 4, 6, ramp('#7c4414', '#e8a838', '#fff4a8'), {}); p.rect(gold, 200, 15, 1, 16); p.oval('#fff4c0', 225, 20, 2); p.slab([[218, 34], [224, 31], [229, 40], [218, 40]], IRON, {});
+    p.wall(0, 33, 224, 3, IRON, { v: 0.3 }); for (const x of [12, 26, 52, 66, 90, 104, 130, 144, 163, 172, 186, 199, 212]) { p.oval('#100a10', x, 38, 5); p.oval(IRON[5], x, 38, 3); p.oval(gold, x, 38, 1); }
+  }],
+  ship: [104, 92, p => {
+    const S = ramp('#8c7c78', '#f0e4c8', '#ffffff');
+    for (const [x, y, s] of [[26, 24, 1], [52, 10, 1.2], [78, 28, 0.9]]) { p.cyl(x, y - 6, 2, 3, 74 - y, WOOD); let at = y; for (const [w, h] of [[14, 12], [19, 16], [23, 17]]) { for (let j = 0; j < h * s * 0.92; j++) { const k = (w - 2 + j / h * 3) * s / 2 + Math.sin(j / h * 3) * 1.5; for (let i = Math.round(-k); i < k; i++) p.px(tone(S, 0.72 - i / k * 0.24 - j / h * 0.14, i, j), x + i + 2, at + j); } p.rect(WOOD[2], x - w * s / 2, at - 1, w * s + 3 | 0, 1); at += h * s; } for (let i = 0; i < 9; i++) p.rect('#d04840', x + i, y - 7 + (i > 4 ? 1 : 0), 1, 4); }
+    p.line(WOOD[4], 90, 66, 103, 56, 2); p.line('#3c2820', 78, 24, 103, 56); p.line('#3c2820', 52, 6, 78, 26); p.line('#3c2820', 26, 20, 6, 60);
+    p.slab([[4, 56], [20, 58], [20, 65], [94, 66], [88, 78], [80, 86], [18, 86], [8, 76]], WOOD, { v: 0.5, m: (a, b) => (b % 5 === 0 ? -0.12 : 0) }); p.rect('#f0c458', 20, 65, 73, 1); for (let x = 24; x < 84; x += 8) { p.rect('#160c0a', x, 71, 4, 4); } p.rect('#ffe090', 8, 62, 3, 4); p.rect('#ffe090', 14, 62, 3, 4);
+  }],
+  galley: [96, 60, p => {
+    const S = ramp('#7c3428', '#e08c54', '#fff0c0');
+    p.cyl(46, 2, 3, 3, 40, WOOD); for (let j = 0; j < 28; j++) { const k = 21 + Math.sin(j / 28 * 3.1) * 4; for (let i = Math.round(-k); i < k; i++) p.px(tone(S, (Math.floor((i + 40) / 8) & 1 ? 0.78 : 0.5) - i / 100, i, j), 48 + i, 6 + j); } p.rect(WOOD[3], 24, 4, 46, 2);
+    p.slab([[2, 28], [8, 26], [12, 40], [82, 41], [90, 36], [94, 43], [84, 50], [14, 50], [6, 42]], WOOD, { v: 0.55, m: (a, b) => (b % 5 === 0 ? -0.1 : 0) }); p.oval('#ffffff', 84, 44, 2); p.px('#1c1010', 85, 44); for (let x = 18; x < 78; x += 6) p.line(WOOD[6], x, 45, x - 5, 56); p.line('#c84838', 14, 42, 82, 43);
+  }],
+  puff: [40, 40, p => p.puffs([[14, 23, 11], [25, 24, 11], [20, 15, 12], [29, 16, 7]], ramp('#6c6470', '#c4b8b8', '#fff8ec'), { v: 0.5 })]
 };
+for (let f = 0; f < 4; f++) {
+  sprites['rider' + f] = [52, 42, p => rider({ __proto__: p, ...shift(p, 1, 6) }, f)];
+  sprites['camel' + f] = [58, 50, p => camel(p, f)];
+  sprites['bird' + f] = [20, 14, p => { const a = [-5, -2, 3, -1][f]; for (const s of [-1, 1]) { p.line('#281c30', 10, 7, 10 + s * 4, 7 + a * 0.6, 2); p.line('#403048', 10 + s * 4, 7 + a * 0.6, 10 + s * 9, 7 + a * (f === 2 ? 1 : 0.7)); } p.rect('#281c30', 9, 6, 3, 3); }];
+}
+// Draws a sprite a little to the right and down, for parts above its top edge.
+function shift(p, dx, dy) {
+  const go = {};
+  go.rect = (c, x, y, w, h, a) => p.rect(c, x + dx, y + dy, w, h, a);
+  go.px = (c, x, y, a) => p.px(c, x + dx, y + dy, a);
+  go.line = (c, x0, y0, x1, y1, w, a) => p.line(c, x0 + dx, y0 + dy, x1 + dx, y1 + dy, w, a);
+  go.slab = (pts, R, o) => p.slab(pts.map(([x, y]) => [x + dx, y + dy]), R, o);
+  return go;
+}
 
 // Builds the whole shaft. Move it with update(time, dt, top), where `top` is how
-// far down the top of the screen is.
+// far down the top of the screen is. The ages below are painted one at a time in
+// the next moments, so opening the game never waits for all of them.
 export function buildShaft(scene) {
-  for (const k in sprites) canvas(scene, 'descent_' + k, ...sprites[k]);
+  startShaft();
+  for (const k in sprites) {
+    const key = 'descent_' + k, [w, h, draw] = sprites[k];
+    if (scene.textures.exists(key)) continue;
+    const p = new Pic(w, h);
+    draw(p);
+    show(scene, k === 'puff' || k.startsWith('bird') ? p : p.finish({ L: 1, rim: '#ffe8c0', a: 0.35, line: '#140c14' }), key);
+  }
   const root = scene.add.container(0, 0), near = scene.add.container(0, 0), moves = [];
-  const far = LOOK.map((_, i) => {
-    const c = scene.add.container(0, i * BAND);
-    c.add(scene.add.image(0, 0, paintFar(scene, i)).setOrigin(0));
-    root.add(c);
-    return c;
-  });
-  LOOK.forEach((_, i) => near.add(scene.add.image(0, i * BAND, paintNear(scene, i)).setOrigin(0)));
+  const far = AGES_ART.map((_, i) => scene.add.container(0, i * BAND));
+  const life = AGES_ART.map(() => scene.add.container(0, 0));
+  root.add(far);
   root.add(near);
+  const done = new Set(), todo = [];
+  const paint = {
+    far: i => far[i].addAt(scene.add.image(0, 0, view(scene, 'far', i)).setOrigin(0).setScale(0.5), 0),
+    near: i => near.addAt(scene.add.image(0, i * BAND, view(scene, 'near', i)).setOrigin(0).setScale(0.5).setData('age', i), 0)
+  };
+  const need = (what, i) => { if (!done.has(what + i)) { done.add(what + i); paint[what](i); } };
+  AGES_ART.forEach((_, i) => todo.push(['far', i], ['near', i]));
+  need('far', 0); need('near', 0);
+  near.add(life);
+  // The other ages, one at a time and out of sight, as the background thread delivers them.
+  const queue = scene.time.addEvent({ delay: 90, loop: true, callback: () => {
+    while (todo.length && done.has(todo[0].join(''))) todo.shift();
+    if (!todo.length) queue.remove();
+    else if (scene.textures.exists('descent_' + todo[0].join('')) || !stillComing(...todo[0])) need(...todo.shift());
+  } });
 
-  const put = (c, key, x, y) => { const o = scene.add.image(x, y, 'descent_' + key); c.add(o); return o; };
-  const across = (age, keys, x, y, speed, span = 620) => {
-    const o = put(far[age], keys[0], x, y);
+  const put = (c, key, x, y) => { const o = scene.add.image(x, y, 'descent_' + key).setScale(0.5); c.add(o); return o; };
+  const walk = { rider: 100, camel: 210, bird: 130 };
+  const across = (age, key, x, y, speed, span = 640) => {
+    const step = walk[key], o = put(far[age], step ? key + 0 : key, x, y), ph = Math.floor(x * 7 + y) % 4;
     moves.push([age, (t, dt) => {
       o.x += speed * dt / 1000;
-      if (o.x > span - 70) o.x -= span;
-      if (keys[1]) o.setTexture('descent_' + keys[Math.floor(t / 150 + y) % 2]);
+      if (o.x > span - 80) o.x -= span; else if (o.x < -80) o.x += span;
+      if (step) o.setTexture(`descent_${key}${(Math.floor(t / step) + ph) % 4}`);
     }]);
+    if (speed < 0) o.setFlipX(true);
     return o;
   };
-  const smoke = (age, c, at, tint, rise) => {
-    for (let k = 0; k < 6; k++) {
-      const o = scene.add.circle(0, 0, 5, tint).setAlpha(0);
-      let life = k / 6, x = 0, y = 0;
-      c.add(o);
+  const smoke = (age, c, at, tint, rise, size = 1) => {
+    for (let k = 0; k < 7; k++) {
+      const o = put(c, 'puff', 0, 0).setTint(tint).setAlpha(0), turn = k * 1.7;
+      let born = k / 7, x = 0, y = 0;
       moves.push([age, (t, dt) => {
-        life += dt / 2600;
-        if (life >= 1) { life %= 1; [x, y] = at(); }
-        o.setPosition(x - life * 14, y - life * rise).setScale(0.4 + life * 1.5).setAlpha(x ? 0.5 * (1 - life) : 0);
+        born += dt / 3000;
+        if (born >= 1) { born %= 1; [x, y] = at(); }
+        o.setPosition(x - born * born * 26, y - born * rise).setScale((0.12 + born * 0.62) * size).setAngle(turn * 57 + born * 40).setAlpha(x ? 0.62 * (1 - born) * Math.min(1, born * 8) : 0);
       }]);
     }
   };
+  // a soft light that breathes or flickers
+  const shine = (age, c, x, y, w, h, tint, a, wild = 0.1, pace = 700) => {
+    const o = scene.add.image(x, y, lightTex(scene, 'light_white', '255,255,255')).setBlendMode(Phaser.BlendModes.ADD).setDisplaySize(w, h).setTint(tint);
+    c.add(o);
+    moves.push([age, t => o.setAlpha(a * (1 - wild + wild * Math.sin(t / pace + x) * Math.sin(t / pace / 2.7 + y)))]);
+    return o;
+  };
+  // dust, sparks, leaves or sand in the air
+  const drift = (age, n, tint, vx, vy, { size = 1, a = 0.7, glow = false } = {}) => {
+    for (let k = 0; k < n; k++) {
+      const o = scene.add.rectangle(0, 0, size, k % 3 ? size : size / 2, Array.isArray(tint) ? tint[k % tint.length] : tint), x0 = hash(k, age) * W, y0 = hash(k, age + 9) * 236, s = 0.6 + hash(k, 3) * 0.8;
+      if (glow) o.setBlendMode(Phaser.BlendModes.ADD);
+      life[age].add(o);
+      moves.push([age, t => {
+        const u = t / 1000 * s, x = x0 + u * vx + Math.sin(u * 1.3 + k) * 7, y = y0 + u * vy + Math.sin(u * 0.9 + k * 2) * 4;
+        o.setPosition(((x % W) + W) % W, age * BAND + 22 + (((y % 236) + 236) % 236)).setAlpha(a * (0.5 + 0.5 * Math.sin(u * 2 + k * 3)));
+      }]);
+    }
+  };
+  const at = (age, y) => age * BAND + y;
 
-  across(0, ['plane'], 40, 96, 26);
-  const beacon = scene.add.rectangle(54, 84, 6, 6, 0xff6060);
-  near.add(beacon);
-  moves.push([0, t => beacon.setAlpha(t % 1400 < 500 ? 1 : 0)]);
+  // the light of each sky, spilling a little over what stands in front of it
+  [[220, 0xff9058, 0.42], [215, 0xff8838, 0.4], [165, 0xfff0c0, 0.12], [204, 0xff9858, 0.42], [150, 0xf8f0c0, 0.1], [228, 0xff8048, 0.36], [150, 0xfff0c8, 0.12], [250, 0xff7830, 0.4]]
+    .forEach(([y, tint, a], i) => shine(i, life[i], 240, at(i, y), i === LAST ? 420 : 380, 230, tint, a, 0.12, i === LAST ? 260 : 1500));
 
-  for (const [x, y, s, v] of [[304, 92, 1, 0.4], [334, 70, 0.75, -0.53], [172, 112, 0.8, -0.5]]) {
-    const w = put(far[1], 'gear', x, y).setScale(s);
-    moves.push([1, (t, dt) => { w.rotation += v * dt / 1000; }]);
+  // today
+  const plane = across(0, 'plane', 60, 66, 22), blink = scene.add.rectangle(0, 0, 1.5, 1.5, 0xff5050);
+  far[0].add(blink);
+  moves.push([0, t => blink.setPosition(plane.x - 17, plane.y - 6).setAlpha(t % 1100 < 160 ? 1 : 0)]);
+  for (let k = 0; k < 16; k++) {
+    const car = scene.add.rectangle(k * 31, 242.5 + (k & 1), 2, 1, k & 1 ? 0xfff4c0 : 0xff5848), v = (k & 1 ? 1 : -1) * (17 + k % 5);
+    far[0].add(car);
+    moves.push([0, (t, dt) => { car.x = (car.x + v * dt / 1000 + W) % W; }]);
   }
-  const train = across(1, ['train'], 120, 203, 38, 760);
-  smoke(1, far[1], () => [train.x + 36, train.y - 12], 0xd8c8c0, 34);
-  smoke(1, near, () => [143, BAND + 106], 0xb0a098, 66);
+  for (const [x, y] of [[52, 66], [381, 39]]) shine(0, life[0], x, y, 22, 22, 0xff4040, 0.8, 1, 420);
+  shine(0, life[0], 83, 214, 44, 56, 0xff60b0, 0.35, 0.5, 90);
 
-  for (const [x, y, s, v] of [[200, 190, 1, 5], [290, 182, 0.6, 3]]) {
-    const o = across(2, ['ship'], x, y, v).setScale(s);
-    moves.push([2, t => { o.y = y + Math.sin(t / 700 + x) * 1.5; o.angle = Math.sin(t / 900 + x) * 2; }]);
+  // the age of steam
+  const ship1 = across(1, 'airship', 150, 72, 5, 660), bob = ship1.y;
+  moves.push([1, t => { ship1.y = bob + Math.sin(t / 1700) * 3; }]);
+  const train = across(1, 'train', 120, 206, 34, 780);
+  smoke(1, far[1], () => [train.x + 50, train.y - 12], 0xf0d0c0, 34, 0.8);
+  smoke(1, life[1], () => [142, at(1, 112)], 0xc8a898, 74, 1.3);
+  smoke(1, life[1], () => [408, at(1, 222)], 0xf0e0d8, 52, 0.9);
+  shine(1, life[1], 71, at(1, 250), 84, 62, 0xff7828, 0.6, 0.5, 110);
+  drift(1, 16, [0xffb050, 0xff7830], 3, -11, { a: 0.9, glow: true });
+
+  // the age of sail
+  for (const [x, y, s, v] of [[210, 224, 0.46, 5], [300, 236, 0.26, 3], [150, 238, 0.2, -2]]) {
+    const o = across(2, 'ship', x, y, v).setScale(s).setOrigin(0.5, 0.92);
+    moves.push([2, t => { o.y = y + Math.sin(t / 700 + x); o.angle = Math.sin(t / 900 + x) * 2; }]);
   }
   const beam = scene.add.graphics().setBlendMode(Phaser.BlendModes.ADD);
-  near.add(beam);
+  life[2].add(beam);
   moves.push([2, t => {
-    const k = Math.cos(t / 1500), y = 2 * BAND + 110;
+    const k = Math.cos(t / 1900), y = at(2, 102);
     beam.clear();
-    for (const s of [1, 0.6]) beam.fillStyle(0xfff0a0, 0.11).fillTriangle(60, y, 60 + k * 330, y - 26 * s, 60 + k * 330, y + 26 * s);
+    for (const s of [1, 0.65, 0.35]) beam.fillStyle(0xfff0a0, 0.07).fillTriangle(54, y, 54 + k * 460, y - 40 * s, 54 + k * 460, y + 40 * s);
   }]);
-  for (const [age, y] of [[2, 110], [3, 120], [6, 100]]) for (let k = 0; k < 4; k++) {
-    const o = across(age, ['bird'], 170 + k * 17, y + (k % 2) * 8, 12);
-    moves.push([age, t => { o.scaleY = 0.5 + 0.5 * Math.abs(Math.sin(t / 170 + k)); }]);
+  for (let k = 0; k < 22; k++) {
+    const o = scene.add.rectangle(170 + hash(k, 1) * 140, 246 + hash(k, 2) * 26, 3 + k % 4, 0.5, 0xffffff);
+    far[2].add(o);
+    moves.push([2, t => o.setAlpha(Math.max(0, Math.sin(t / 420 + k * 2.3)))]);
   }
 
-  for (let k = 0; k < 4; k++) across(4, ['riderA', 'riderB'], 170 + k * 31, 236 + (k % 2) * 5, 44);
-  for (let k = 0; k < 5; k++) across(5, ['camelA', 'camelB'], 170 + k * 32, 226, 9);
+  const flock = (age, y, n, v) => { for (let k = 0; k < n; k++) across(age, 'bird', 150 + Math.abs(k - (n >> 1)) * -9 + k * 2, y + (k - (n >> 1)) * 6, v); };
+  flock(2, 96, 5, 13); flock(3, 104, 7, 10); flock(6, 92, 5, 12); flock(4, 84, 3, 9);
 
-  for (const [x, age, size] of [[154, 4, 0.8], [140, 6, 0.8], [84, 7, 0.9], [308, 7, 1]]) addFire(scene, x, age * BAND + G, { size, reach: 60, into: near });
+  // the gunpowder empires, and the lamps of the fort
+  drift(3, 14, [0xffd890, 0xffb070], 5, -3, { a: 0.6 });
+  for (const x of [376, 416]) shine(3, life[3], x, at(3, 230), 46, 46, 0xff9030, 0.6, 0.5, 120);
+
+  // the Mongol age
+  for (let k = 0; k < 5; k++) across(4, 'rider', 150 + k * 34, 254 + (k % 2) * 5, 42);
+  smoke(4, life[4], () => [56, at(4, 200)], 0xf0f0e8, 58, 0.7);
+  drift(4, 16, [0xf4f4d8, 0xd8e890], 14, 2, { a: 0.7 });
+
+  // the age of caravans
+  for (let k = 0; k < 6; k++) across(5, 'camel', 120 + k * 33, 243 + Math.sin(k) * 1.5, 8);
+  drift(5, 24, [0xffd890, 0xf0a868], 26, 1, { a: 0.6 });
+  const star = scene.add.rectangle(0, 0, 22, 1, 0xffffff).setAngle(24).setOrigin(1, 0.5);
+  far[5].add(star);
+  moves.push([5, t => { const u = t % 7000 / 700; star.setPosition(90 + u * 190, 46 + u * 84).setAlpha(u < 1 ? 1 - u : 0); }]);
+  for (const x of [107, 158]) shine(5, life[5], x, at(5, 231), 50, 50, 0xffa030, 0.5, 0.4, 130);
+
+  // the classical age
+  const galley = across(6, 'galley', 190, 246, 4).setScale(0.42);
+  moves.push([6, t => { galley.y = 246 + Math.sin(t / 800); galley.angle = Math.sin(t / 1000) * 1.5; }]);
+  drift(6, 14, [0xf4d8e0, 0xf0f0c0], 9, 7, { a: 0.8 });
+  shine(6, life[6], 88, at(6, 212), 56, 84, 0xffa840, 0.35, 0.4, 160);
+
+  // the first farmers
+  drift(7, 30, [0xffa040, 0xff6820, 0xffd880], 2, -15, { a: 1, glow: true });
+  for (let k = 0; k < 5; k++) {                         // drops from the roof
+    const o = scene.add.rectangle(70 + k * 83, 0, 1, 3, 0xa8d8f0);
+    life[7].add(o);
+    moves.push([7, t => { const u = (t / 1000 + k * 1.9) % (4 + k * 0.7); o.setY(at(7, 34 + u * u * 200)).setAlpha(u < 1.05 ? 0.7 : 0); }]);
+  }
+
+  for (const [x, y, age, size] of [[9, 243, 6, 0.7], [162, 243, 6, 0.7], [152, G, 4, 0.8], [146, G, 7, 0.9], [302, G, 7, 0.9]]) addFire(scene, x, at(age, y), { size, reach: 60, into: life[age] });
 
   return {
-    root, disc: paintDisc(scene),
+    root, disc: paintBigDisc(scene),
     update(time, dt, top) {
       root.y = -Math.round(top);
       // far views drift a little, and only what can be seen is drawn or moved
       const seen = i => i * BAND - top > -BAND - 20 && i * BAND - top < 300;
-      far.forEach((c, i) => { c.y = i * BAND - 12 + Phaser.Math.Clamp((top - i * BAND) / 25, -12, 12); c.visible = seen(i); });
+      far.forEach((c, i) => {
+        c.y = i * BAND - 12 + Phaser.Math.Clamp((top - i * BAND) / 25, -12, 12);
+        life[i].visible = c.visible = seen(i);
+        if (c.visible) { need('far', i); need('near', i); }
+      });
+      for (const o of near.list) if (o.getData && o.data) o.visible = seen(o.getData('age'));
       for (const [age, move] of moves) if (seen(age)) move(time, dt);
     }
   };

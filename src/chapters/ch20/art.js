@@ -766,6 +766,14 @@ function pith(col = '#e8e2d0') {
 function qingHat(col = '#22262e') {
   return (P, E, o, back, k) => { under(E, k); E(col, 11.5, 6.5, 6.6, 3, false, 8); P('#c8262c', 8, 2, 8, 4); P(sh('#c8262c', 0.8), 8, 2, 2, 4, true); P(GOLDC, 11, 0, 2, 2, true); if (back) P(k.hair, 11, 10, 2, 9, true); k.locks(); };
 }
+// The sultan's white turban wound round a red cap, with a jewel and a plume.
+const sultanTurban = (P, E, o, back, k) => {
+  E('#c8262c', 11.5, 2.5, 4.5, 3); E('#f4f1e8', 11.5, 6, 7.4, 3.8, false, 9);
+  [[7, 5], [10, 7], [14, 5], [16, 7]].forEach(([x, y]) => P('#b8b4cc', x, y, 2, 1, true));
+  if (!back) { P(GOLDC, 10, 4, 4, 3, true); P('#d6432e', 11, 5, 2, 1, true); P('#f4f1e8', 9, 0, 1, 5, true); P('#f4f1e8', 8, -1, 1, 3, true); }
+};
+// A long string of red court beads.
+const beads = (P, E, o, back) => { if (!back) [[8, 16], [8, 17], [9, 18], [9, 19], [10, 20], [11, 21], [12, 21], [13, 20], [14, 19], [14, 18], [15, 17], [15, 16]].forEach(([x, y], i) => P(i % 5 === 0 ? '#f4d27a' : '#e0482e', x, y, 1, 1, true)); };
 // Short cropped hair: the young rebels cut their queues off.
 const crop = (P, E, o, back, k) => { E(k.hair, 11.5, 7.2, 6, 4.4, false, 9); k.locks(); };
 // The empress dowager's wide court headdress with flowers.
@@ -773,7 +781,7 @@ const courtHair = (P, E, o, back, k) => { E(k.hair, 11.5, 7.5, 6, 4, false, 9); 
 
 export const CAST = {
   // Istanbul, 1826
-  c20_mahmud: { skin: 'tan', robe: '#7a1e2a', vest: '#2a2a3a', hat: 'kavuk', hatCol: '#f4f1e8', beard: DARK, beard2: 1, sash: GOLDC, collar: GOLDC, item: 'sword' },
+  c20_mahmud: { skin: 'tan', robe: '#8a1e2a', vest: '#33303e', hat: sultanTurban, beard: DARK, beard2: 1, sash: GOLDC, trim: GOLDC, epaulettes: GOLDC, item: 'sword' },
   c20_advisor: { skin: 'fair', tunic: '#2a3a6a', legs: '#e8e2d0', hat: 'brim', hatCol: '#22202e', moustache: '#a8784a', collar: '#ffffff', item: 'scroll', boots: DARK },
   c20_agent: { skin: 'tan', robe: '#3a4a3a', hat: 'turban', hatCol: '#e8dcc0', moustache: DARK, sash: '#7a2f3a', item: 'scroll' },
   c20_janissary: { skin: 'tan', tunic: RED, legs: BLUE, hat: 'bork', hatCol: '#f4f1e8', moustache: DARK, sash: GOLDC, item: 'musket' },
@@ -812,7 +820,7 @@ export const CAST = {
   c20_sufi: { skin: 'brown', robe: '#6a7a5a', hat: 'cap', hatCol: '#f4f1e8', item: 'scroll' },
   c20_prisoner: { skin: 'tan', tunic: '#8a8a94', legs: '#5a5a6a', hat: fez('#8a2a2a'), moustache: DARK, item: ledger },
   // Canton, 1839
-  c20_lin: { skin: 'pale', robe: '#2a3a6a', hat: qingHat(), beard: DARK, beard2: 1, collar: GOLDC, item: 'scroll' },
+  c20_lin: { skin: 'pale', robe: '#2f4a8a', hat: qingHat(), beard: DARK, beard2: 1, trim: GOLDC, wear: beads, item: 'scroll' },
   c20_guard: { skin: 'tan', tunic: '#3a4a6a', legs: '#22202e', hat: 'kasa', hatCol: '#c9a860', hair: '#1a1018', item: 'staff' },
   c20_rpilot: { skin: 'tan', tunic: '#5a6a7a', legs: '#3a3a52', hat: 'kasa', hatCol: '#d8c08a', hair: '#1a1018', item: 'staff' },
   c20_comprador: { skin: 'pale', robe: '#7a5a2a', hat: 'cap', hatCol: '#22202e', moustache: DARK, sash: GOLDC, item: ledger },

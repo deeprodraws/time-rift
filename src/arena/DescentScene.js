@@ -16,15 +16,16 @@ import { fitCamera } from '../core/pixel.js';
 import { txt, button, floatText, burst } from '../core/ui.js';
 import { sfx } from '../core/sfx.js';
 import { music } from '../core/music.js';
-import { heroKey, myTone } from '../core/skin.js';
-import { sheetFor, heroFrame, DIR_SOUTH } from '../core/heroanim.js';
 import { rand } from '../core/util.js';
 import { makeContext, poolFor } from './rules.js';
 import { DIVE, TIERS, startDive, tick, answer, next, missed, yearAt, yearText, ageAt, daySeed } from './descent.js';
 import { buildShaft, BAND } from './descentart.js';
 import { lightTex } from './fire.js';
 import { makeAnswerField } from './field.js';
-import { UNITS, chaptersOf } from './units.js';
+import { UNITS, chaptersFor, coveredChapters, startedUnits } from './units.js';
+import { BUDDIES, SHEET, frameOf, daysOf, has, buddyOf, addDay } from './buddies.js';
+import { shareText, shareUrl, copyText } from './share.js';
+import { CURRENT_CHAPTER } from '../front.js';
 
 const SAVE = 'timeRift.descent';
 const DISC_Y = 150;                       // where the disc rides on the screen
@@ -32,14 +33,14 @@ const PER_POINT = BAND / 100;             // a hundred points is one age
 const REMEMBER = 35;                      // free dives avoid this many recent questions
 const tierOf = id => TIERS.find(t => t.id === id);
 const num = css => parseInt(css.slice(1), 16);
-const GOOD = { fill: 0x1f6b3a, hover: 0x2f8f52, stroke: 0x8fe88f };
+export const GOOD = { fill: 0x1f6b3a, hover: 0x2f8f52, stroke: 0x8fe88f };
 
-// { day, score, best, seen: [question ids] }
-function load() { try { return JSON.parse(localStorage.getItem(SAVE)) || {}; } catch { return {}; } }
+// { day, score, best, seen: [question ids], days: days Today's Dive was finished, buddy: id }
+export function loadDives() { try { return JSON.parse(localStorage.getItem(SAVE)) || {}; } catch { return {}; } }
 function store(v) { try { localStorage.setItem(SAVE, JSON.stringify(v)); } catch { /* private window: play on without saving */ } }
 
 export default class DescentScene extends Phaser.Scene {
-  constructor() { super('Descent'); }
+  constructor(key = 'Descent') { super(key); }
 
   init(data) {
     this.cls = (data && data.cls) || 'knight';
@@ -49,6 +50,7 @@ export default class DescentScene extends Phaser.Scene {
   preload() {
     this.load.json('arenaEntries', 'data/arena/entries.json');
     this.load.json('arenaPrompts', 'data/arena/prompts.json');
+    if (!this.textures.exists(SHEET.key)) this.load.spritesheet(SHEET.key, SHEET.file, { frameWidth: SHEET.size, frameHeight: SHEET.size });
   }
 
   create() {
@@ -56,16 +58,17 @@ export default class DescentScene extends Phaser.Scene {
     this.ctx = makeContext(this.cache.json.get('arenaEntries'), this.cache.json.get('arenaPrompts'));
     this.shaft = buildShaft(this);
     this.dive = this.live = null;
-    this.units = new Set(UNITS.map(u => u.n));
+    this.units = new Set(startedUnits());
     this.depth = this.depthTo = 0;        // in points: what is shown, and where it is going
     this.sureUntil = 0;
 
     this.trail = this.add.container(0, 0);
     this.glow = this.add.image(W / 2, DISC_Y + 2, lightTex(this, 'light_disc', '110,220,255')).setBlendMode(Phaser.BlendModes.ADD);
-    this.disc = this.add.image(W / 2, DISC_Y + 2, this.shaft.disc).setOrigin(0.5, 8 / 22);
-    const key = heroKey(this, this.cls, myTone()), sheet = sheetFor(this, key);
-    this.hero = this.add.image(W / 2, DISC_Y + 4, sheet || key, sheet ? heroFrame(DIR_SOUTH, 0) : undefined).setOrigin(0.5, 1);
-    this.hero.setScale(Math.min(2, 44 / this.hero.height));
+    this.disc = this.add.image(W / 2, DISC_Y + 2, this.shaft.disc).setOrigin(0.5, 0.25).setScale(0.5);
+    this.hop = { y: 0 };
+    this.hero = this.add.image(W / 2, DISC_Y + 4, SHEET.key).setOrigin(0.5, SHEET.feet).setInteractive({ useHandCursor: true })
+      .on('pointerdown', () => this.poke());
+    this.calm();
     this.motes = Array.from({ length: 22 }, () => {
       const m = this.add.rectangle(rand(176, 304), rand(0, H), 1, 2, 0x9be8ff);
       m.v = rand(4, 14); m.ph = rand(0, 6.28);
@@ -87,6 +90,8 @@ export default class DescentScene extends Phaser.Scene {
     this.dropField();
     this.page.removeAll(true);
     this.live = null;
+    this.resting = this.picking = false;
+    this.calm();
   }
 
   dropField() {
@@ -113,11 +118,111 @@ export default class DescentScene extends Phaser.Scene {
     return p;
   }
 
+  // ---------- the buddy on the disc ----------
+
+  calm() {
+    if (this.poseEnd) this.poseEnd.remove();
+    this.poseEnd = null;
+    if (this.glints) this.glints.remove();
+    this.glints = null;
+    this.buddy = buddyOf(loadDives());
+    this.hero.setFrame(frameOf(this.buddy)).setX(W / 2);
+  }
+
+  // Arms up and a few hops. Gold stays until the next question.
+  cheer(hops = 1, gold = false) {
+    this.calm();
+    this.hero.setFrame(frameOf(this.buddy, true, gold));
+    this.tweens.killTweensOf(this.hop);
+    this.hop.y = 0;
+    this.tweens.add({ targets: this.hop, y: -9, duration: 130, yoyo: true, repeat: hops - 1, ease: 'Quad.easeOut' });
+    if (gold) this.glints = this.time.addEvent({ delay: 170, loop: true, callback: () => this.glint() });
+    else this.poseEnd = this.time.delayedCall(500 + hops * 260, () => this.calm());
+  }
+
+  // A small white star on the golden buddy.
+  glint() {
+    const x = Math.round(W / 2 + rand(-22, 22)), y = Math.round(this.hero.y - rand(8, 56));
+    const bars = [[9, 1], [1, 9], [3, 3]].map(([w, h]) => this.add.rectangle(x, y, w, h, 0xfffbe0));
+    this.tweens.add({ targets: bars, scale: { from: 0.2, to: 1 }, duration: 150, yoyo: true, onComplete: () => bars.forEach(b => b.destroy()) });
+  }
+
+  shake() {
+    this.calm();
+    this.tweens.add({ targets: this.hero, x: { from: W / 2 - 3, to: W / 2 }, duration: 60, repeat: 3, yoyo: true, onComplete: () => this.hero.setX(W / 2) });
+  }
+
+  // Tapped: on the start page it opens the list, in a dive it does its trick.
+  poke() {
+    if (this.resting) { sfx.play('select'); this.showBuddies(); return; }
+    if (!this.live || this.dive.phase === 'found') return;
+    sfx.play('talk');
+    this.cheer(2);
+    this.time.delayedCall(30, () => { if (this.field && this.dive && this.dive.phase !== 'found') this.field.focus(); });
+  }
+
+  buddyButton() {
+    this.resting = true;
+    this.btn(284, 126, 50, 17, 'Buddies', () => this.showBuddies(), { stroke: 0x7df0ff });
+  }
+
+  showBuddies() {
+    this.clearPage();
+    this.picking = true;
+    this.dive = null;
+    this.depthTo = 0;
+    const saved = loadDives(), days = daysOf(saved);
+    this.plate(14, 5, 452, 236, 0.97);
+    this.say(24, 18, 'DIG BUDDIES', { title: true, size: 12, oy: 0.5, color: '#7df0ff' });
+    this.say(456, 18, `Daily dives finished: ${days}`, { ox: 1, oy: 0.5, color: '#ffd75e' });
+    BUDDIES.forEach((b, i) => {
+      const x = 22 + (i % 4) * 110, y = 31 + (i >> 2) * 104, open = has(saved, b), mine = b === this.buddy;
+      const cell = this.add.rectangle(x, y, 106, 100, mine ? 0x3a2f14 : 0x1e1830).setOrigin(0).setStrokeStyle(mine ? 2 : 1, mine ? 0xffd75e : open ? 0x7df0ff : 0x55506a);
+      const pic = this.add.image(x + 53, y + 70, SHEET.key, frameOf(b)).setOrigin(0.5, SHEET.feet);
+      if (!open) pic.setTintFill(0x4d4574);
+      this.page.add([cell, pic]);
+      this.say(x + 53, y + 78, b.name, { ox: 0.5, oy: 0.5, color: open ? '#ffffff' : '#8a86a0' });
+      this.say(x + 53, y + 91, mine ? 'Diving with you' : open ? 'Pick' : `${b.days} dives`, { ox: 0.5, oy: 0.5, color: mine ? '#ffd75e' : open ? '#9be79b' : '#c9b8ff' });
+      cell.setInteractive({ useHandCursor: open }).on('pointerdown', () => {
+        if (open) { this.pick(b); return; }
+        sfx.play('bad');
+        this.tweens.add({ targets: pic, x: { from: x + 50, to: x + 53 }, duration: 50, repeat: 2, yoyo: true, onComplete: () => pic.setX(x + 53) });
+      });
+      if (open) cell.on('pointerover', () => pic.setFrame(frameOf(b, true))).on('pointerout', () => pic.setFrame(frameOf(b)));
+    });
+    this.btn(180, 247, 120, 18, 'Done', () => this.showStart());
+  }
+
+  // Take this buddy along, and let it say hello on the disc.
+  pick(b) {
+    store({ ...loadDives(), buddy: b.id });
+    sfx.play('find');
+    this.showStart();
+    this.cheer(2);
+  }
+
+  // Over the results: today's dive brought a new buddy.
+  showNew(b) {
+    const back = this.add.rectangle(0, 0, W, H, 0x05030a, 0.75).setOrigin(0).setInteractive();
+    this.page.add(back);
+    this.plate(130, 44, 220, 176, 1);
+    this.say(240, 60, 'NEW BUDDY!', { title: true, size: 12, ox: 0.5, oy: 0.5, color: '#ffd75e' });
+    const glow = this.add.image(240, 130, lightTex(this, 'light_disc', '110,220,255')).setBlendMode(Phaser.BlendModes.ADD).setDisplaySize(170, 120);
+    const pic = this.add.image(240, 166, SHEET.key, frameOf(b, true)).setOrigin(0.5, SHEET.feet).setScale(0.2);
+    this.page.add([glow, pic]);
+    this.tweens.add({ targets: pic, scale: 1.5, duration: 420, ease: 'Back.easeOut' });
+    this.say(240, 180, b.name, { ox: 0.5, oy: 0.5, color: '#ffffff' });
+    this.btn(140, 194, 96, 18, 'Dive with it', () => this.pick(b), GOOD);
+    const later = this.btn(244, 194, 96, 18, 'Later', () => parts.forEach(o => o.destroy()));
+    const parts = this.page.list.slice(this.page.list.indexOf(back));
+    this.time.delayedCall(300, () => { if (later.active) sfx.play('treasure'); });
+  }
+
   showStart() {
     this.clearPage();
     this.dive = null;
     this.depthTo = 0;
-    const saved = load(), done = saved.day === daySeed();
+    const saved = loadDives(), done = saved.day === daySeed();
 
     this.plate(28, 8, 424, 62, 0.94);
     this.say(240, 24, 'THE DESCENT', { title: true, size: 16, ox: 0.5, oy: 0.5, color: '#7df0ff' });
@@ -126,35 +231,42 @@ export default class DescentScene extends Phaser.Scene {
 
     // Today's Dive
     this.plate(24, 170, 172, 70, 0.94);
-    this.say(110, 180, 'Same seven for everyone', { ox: 0.5, oy: 0.5, color: '#c9b8ff' });
+    this.say(110, 180, `Chapters 1 to ${CURRENT_CHAPTER}, same for all`, { ox: 0.5, oy: 0.5, color: '#c9b8ff' });
     this.btn(34, 190, 152, 24, "TODAY'S DIVE", () => this.begin(true), { ...GOOD, title: true });
     this.say(110, 226, done ? `Today: ${saved.score} of ${DIVE.perfect}` : 'Not played yet today', { ox: 0.5, oy: 0.5, color: done ? '#ffd75e' : '#9be79b' });
 
-    // Free Dive
-    this.plate(204, 170, 252, 70, 0.94);
-    this.say(330, 180, 'New questions from these units:', { ox: 0.5, oy: 0.5, color: '#c9b8ff' });
-    UNITS.forEach((u, i) => {
-      const on = this.units.has(u.n);
-      this.btn(213 + i * 26, 190, 23, 20, String(u.n), () => { on ? this.units.delete(u.n) : this.units.add(u.n); this.showStart(); },
-        on ? GOOD : { color: '#77748a', stroke: 0x55506a });
-    });
-    const enough = this.units.size && poolFor(this.ctx, this.chapters()).length >= DIVE.questions;
-    if (enough) this.btn(213, 215, 152, 21, 'FREE DIVE', () => this.begin(false), { ...GOOD, title: true });
-    else this.say(289, 226, 'Turn on more units', { ox: 0.5, oy: 0.5, color: '#ff8a8a' });
-    this.say(411, 226, saved.best ? `Best: ${saved.best}` : '', { ox: 0.5, oy: 0.5, color: '#ffd75e' });
-
+    this.buddyButton();
+    this.freeDive(204);
     this.btn(180, 247, 120, 18, 'Other games', () => this.leave());
   }
 
-  chapters() { return [...this.units].flatMap(chaptersOf); }
+  // The Free Dive panel, with its left edge at x.
+  freeDive(x) {
+    const saved = loadDives();
+    this.plate(x, 170, 252, 70, 0.94);
+    this.say(x + 126, 180, 'New questions from these units:', { ox: 0.5, oy: 0.5, color: '#c9b8ff' });
+    UNITS.forEach((u, i) => {
+      const on = this.units.has(u.n);
+      this.btn(x + 9 + i * 26, 190, 23, 20, String(u.n), () => { on ? this.units.delete(u.n) : this.units.add(u.n); this.repick(); },
+        on ? GOOD : { color: '#77748a', stroke: 0x55506a });
+    });
+    if (this.enough()) this.btn(x + 9, 215, 152, 21, 'FREE DIVE', () => this.begin(false), { ...GOOD, title: true });
+    else this.say(x + 85, 226, 'Turn on more units', { ox: 0.5, oy: 0.5, color: '#ff8a8a' });
+    this.say(x + 207, 226, saved.best ? `Best: ${saved.best}` : '', { ox: 0.5, oy: 0.5, color: '#ffd75e' });
+  }
+
+  enough() { return this.units.size > 0 && poolFor(this.ctx, this.chapters()).length >= DIVE.questions; }
+  chapters() { return chaptersFor(this.units); }
+  repick() { this.showStart(); }           // after a unit is switched
+  menuLabel() { return 'Dive menu'; }
 
   begin(today) {
-    const saved = load();
+    const saved = loadDives();
     this.today = today;
     this.clock = 0;
     this.depth = this.depthTo = 0;
     this.dive = today
-      ? startDive(this.ctx, { seed: daySeed(), now: 0 })
+      ? startDive(this.ctx, { chapters: coveredChapters(), seed: daySeed(), now: 0 })
       : startDive(this.ctx, { chapters: this.chapters(), seed: 1 + Math.floor(Math.random() * 1e9), now: 0, avoid: saved.seen || [] });
     if (!today) store({ ...saved, seen: [...this.dive.list, ...(saved.seen || []).filter(id => !this.dive.list.includes(id))].slice(0, REMEMBER) });
     this.showDive();
@@ -202,6 +314,7 @@ export default class DescentScene extends Phaser.Scene {
 
   ask() {
     const d = this.dive, L = this.live;
+    this.calm();
     L.card.removeAll(true);
     L.word.setText('');
     L.question.setText(this.ctx.prompts[d.list[d.index]].text);
@@ -228,7 +341,7 @@ export default class DescentScene extends Phaser.Scene {
       L.wordUntil = this.time.now + 2200;
       // keep the words when they only need finishing
       if (vague) this.field.setSelectionRange(text.length, text.length); else this.field.value = '';
-      if (!vague) this.tweens.add({ targets: this.hero, x: { from: W / 2 - 3, to: W / 2 }, duration: 60, repeat: 3, yoyo: true, onComplete: () => this.hero.setX(W / 2) });
+      if (!vague) this.shake();
       return;
     }
     this.found(r);
@@ -256,6 +369,7 @@ export default class DescentScene extends Phaser.Scene {
       line(190, f.name.length > 26 ? f.name : `${f.name}!`, { color: '#ffffff' });
       line(206, `${t.name.toUpperCase()}  +${t.points}`, { title: true, size: 8, color: t.color });
       line(219, t.note, { color: '#c9b8ff' });
+      if (rank >= 3) this.cheer(rank - 1, t.id === 'treasure'); else this.calm();
       burst(this, W / 2, DISC_Y - 20, num(t.color), 8 + rank * 8, 40 + rank * 14);
       if (rank >= 4) {
         const c = num(t.color);
@@ -266,8 +380,8 @@ export default class DescentScene extends Phaser.Scene {
       this.time.delayedCall(260, () => sfx.play('rumble'));
     } else {
       sfx.play('hit');
-      line(194, 'Out of time!', { color: '#ff8a8a' });
-      line(210, 'The disc stays where it is.', { color: '#c9b8ff' });
+      this.shake();
+      line(206, 'Out of time!', { color: '#ff8a8a' });
     }
     const names = missed(this.ctx, f.prompt, f.id);
     const also = line(235, (t ? 'Also hidden here: ' : 'You could have said: ') + names.join(', '), { color: '#ffe9a8' });
@@ -290,10 +404,11 @@ export default class DescentScene extends Phaser.Scene {
   // ---------- the end ----------
 
   showEnd() {
-    const d = this.dive, saved = load();
+    const d = this.dive, saved = loadDives();
     const first = this.today && saved.day !== daySeed();
     const record = d.points > (saved.best || 0);
-    store({ ...saved, best: Math.max(saved.best || 0, d.points), ...(first ? { day: daySeed(), score: d.points } : {}) });
+    const { days, won } = first ? addDay(saved) : {};
+    store({ ...saved, best: Math.max(saved.best || 0, d.points), ...(first ? { day: daySeed(), score: d.points, days } : {}) });
     this.depth = this.depthTo = d.points;
     this.clearPage();
     sfx.play(d.points ? 'win' : 'lose');
@@ -312,9 +427,18 @@ export default class DescentScene extends Phaser.Scene {
       this.say(400, y + 11, best, { ox: 1, color: '#ffe9a8' });
       this.say(456, y + 14, `+${f.points}`, { ox: 1, oy: 0.5, color: t ? t.color : '#8a86a0' });
     });
-    this.btn(62, 247, 112, 19, 'Free dive', () => { if (poolFor(this.ctx, this.chapters()).length >= DIVE.questions) this.begin(false); else this.showStart(); }, GOOD);
-    this.btn(184, 247, 112, 19, 'Dive menu', () => this.showStart());
-    this.btn(306, 247, 112, 19, 'Other games', () => this.leave());
+    const shareBtn = this.btn(62, 247, 112, 19, 'Share', async () => {
+      const day = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      const ok = await copyText(shareText(d, {
+        title: !this.today ? 'Free Dive' : `Today's Dive, ${day}${first ? '' : ' (another try)'}`,
+        scope: this.today ? `Chapters 1 to ${CURRENT_CHAPTER}` : `Units ${[...this.units].sort((a, b) => a - b).join(', ')}`,
+        url: shareUrl(location)
+      }));
+      if (shareBtn.active) shareBtn.label.setText(ok ? 'Copied! Paste it' : 'Could not copy');
+    }, GOOD);
+    this.btn(184, 247, 112, 19, 'Free dive', () => { this.enough() ? this.begin(false) : this.repick(); });
+    this.btn(306, 247, 112, 19, this.menuLabel(), () => this.showStart());
+    if (won) this.showNew(won);
   }
 
   // ---------- leaving ----------
@@ -327,7 +451,7 @@ export default class DescentScene extends Phaser.Scene {
       return;
     }
     this.sureUntil = 0;
-    if (this.dive) this.showStart(); else this.leave();
+    if (this.dive || this.picking) this.showStart(); else this.leave();
   }
 
   leave() {
@@ -348,7 +472,7 @@ export default class DescentScene extends Phaser.Scene {
 
     const bob = Math.round(Math.sin(time / 600) * 1.5);
     this.disc.y = DISC_Y + 2 + bob;
-    this.hero.y = DISC_Y + 4 + bob;
+    this.hero.y = DISC_Y + 4 + bob + Math.round(this.hop.y);
     this.glow.setPosition(W / 2, DISC_Y + 2 + bob).setDisplaySize(150, 70).setAlpha(0.55 + 0.15 * Math.sin(time / 260) + Math.min(0.3, speed / 200));
     for (const m of this.motes) {
       m.y -= (m.v + speed * PER_POINT * 1.4) * dt / 1000;
