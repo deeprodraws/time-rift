@@ -1,0 +1,36 @@
+{
+  "group_id": "6d23d8e1-4860-4f1d-b2b0-17aa95652548",
+  "states": [
+    {
+      "character": {
+        "id": "a732ea86-5b62-4329-8ec9-05724d4d504d",
+        "name": "Idle",
+        "prompt": "Heroic young explorer, chibi 16-bit JRPG style, giant oversized khaki backpack taller than the head with rolled-up white maps and a bedroll sticking out of the top, sand yellow khaki jacket and shorts, light blue neck scarf, short curly brown hair, no hat, dark brown boots, eager stance, vibrant colors, soft shading",
+        "size": {
+          "width": 32,
+          "height": 32
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-28T14:47:08.941729+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-28T14:53:03.122772"
+}

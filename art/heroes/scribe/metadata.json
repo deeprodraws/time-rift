@@ -1,0 +1,36 @@
+{
+  "group_id": "5250dde5-7557-4f51-b00f-2b46b55c495a",
+  "states": [
+    {
+      "character": {
+        "id": "e70ec0dd-1145-43c1-8b30-8d2bba48b1a6",
+        "name": "Idle",
+        "prompt": "Heroic young scribe, chibi 16-bit JRPG style with a big head, thick full black hair tied in a bun on top, big friendly eyes, wide crimson red robe with big sleeves and cream trim, holding one giant white feather quill pen upright like a staff, taller than the head, black shoes, brave stance, vibrant colors, soft shading",
+        "size": {
+          "width": 32,
+          "height": 32
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-28T14:49:34.495206+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-28T14:51:30.843008"
+}
