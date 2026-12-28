@@ -8,7 +8,7 @@ import DescentScene, { GOOD, loadDives } from '../arena/DescentScene.js';
 import { daySeed } from '../arena/descent.js';
 import { lightTex } from '../arena/fire.js';
 import { paintBooks } from '../arena/halllife.js';
-import { need, isReady, hurry } from '../core/stages.js';
+import { need } from '../core/stages.js';
 import { CURRENT_CHAPTER } from '../front.js';
 
 const MID = { ox: 0.5, oy: 0.5 };
@@ -32,7 +32,6 @@ export default class FrontScene extends DescentScene {
 
   clearPage() {
     super.clearPage();
-    hurry(false);
     this.home = false;
   }
 
@@ -112,32 +111,6 @@ export default class FrontScene extends DescentScene {
   archive(open) {
     this.enter('arena', 'Lighting the torches...', () =>
       this.scene.start('Archive', { cls: this.cls, open, back: { scene: 'Front', data: { cls: this.cls } } }));
-  }
-
-  // ---------- the parts that load after this page (core/stages.js) ----------
-
-  // Go somewhere, waiting for it to load if it has not yet.
-  enter(stage, words, go, tries = 1) {
-    if (isReady(stage)) { go(); return; }
-    this.clearPage();
-    this.plate(96, 178, 288, 50, 0.96);
-    const line = this.say(240, 192, words, { ...MID, color: '#ffd75e' });
-    const track = this.add.rectangle(140, 206, 200, 8, 0x140e24).setOrigin(0).setStrokeStyle(1, 0xd9b25a);
-    const glow = this.add.rectangle(141, 207, 40, 6, 0xffd75e).setOrigin(0);
-    this.page.add([track, glow]);
-    this.tweens.add({ targets: glow, x: 299, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
-    this.btn(180, 247, 120, 18, 'Main page', () => this.showStart());
-    hurry(true);
-    const here = () => line.active && this.sys.isActive();       // still on this page?
-    need(stage).then(() => { if (here()) go(); }, err => {
-      console.warn('[front]', err);
-      if (!here()) return;
-      hurry(false);
-      line.setText('That did not load. Is the internet on?').setColor('#ff8a8a');
-      track.destroy(); glow.destroy();
-      // Some browsers remember a file that failed, and only a fresh page asks for it again.
-      this.btn(180, 204, 120, 18, 'Try again', () => (tries > 1 ? location.reload() : this.enter(stage, words, go, tries + 1)), GOOD);
-    });
   }
 
   // ---------- small differences from a dive in the arena ----------

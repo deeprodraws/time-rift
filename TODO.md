@@ -98,7 +98,7 @@ D reads this list on a live page (`C:\Users\mikic\TimeRiftTodo\Open to-do list.c
 - [ ] When class starts in January, tell the front page chat the first day, so the daily dive can move up to chapter 16 a few days later
   - Details: raise `CURRENT_CHAPTER` in `src/front.js` to 16.
   <!-- was: When class starts in January -->
-- [ ] After a dive, link an answer to its chapter in the adventure, once D likes the front page
+- [x] After a dive, link an answer to its chapter in the adventure, once D likes the front page
   <!-- was: After a dive, link an answer to its chapter -->
 - [ ] Make separate music for the minigames
   <!-- was: Separate music for the minigames -->

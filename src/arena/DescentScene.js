@@ -18,12 +18,13 @@ import { sfx } from '../core/sfx.js';
 import { music } from '../core/music.js';
 import { rand } from '../core/util.js';
 import { makeContext, poolFor } from './rules.js';
-import { DIVE, TIERS, startDive, tick, answer, next, missed, yearAt, yearText, ageAt, daySeed } from './descent.js';
+import { DIVE, TIERS, startDive, tick, answer, next, missed, chapterOf, yearAt, yearText, ageAt, daySeed } from './descent.js';
 import { buildShaft, BAND } from './descentart.js';
 import { lightTex } from './fire.js';
 import { makeAnswerField } from './field.js';
 import { UNITS, chaptersFor, coveredChapters, startedUnits } from './units.js';
 import { BUDDIES, SHEET, frameOf, daysOf, has, buddyOf, addDay } from './buddies.js';
+import { need, isReady, hurry } from '../core/stages.js';
 import { shareText, shareUrl, copyText } from './share.js';
 import { CURRENT_CHAPTER } from '../front.js';
 
@@ -50,6 +51,7 @@ export default class DescentScene extends Phaser.Scene {
   preload() {
     this.load.json('arenaEntries', 'data/arena/entries.json');
     this.load.json('arenaPrompts', 'data/arena/prompts.json');
+    this.load.json('arenaChapters', 'data/arena/chapters.json');
     if (!this.textures.exists(SHEET.key)) this.load.spritesheet(SHEET.key, SHEET.file, { frameWidth: SHEET.size, frameHeight: SHEET.size });
   }
 
@@ -88,6 +90,7 @@ export default class DescentScene extends Phaser.Scene {
 
   clearPage() {
     this.dropField();
+    hurry(false);
     this.page.removeAll(true);
     this.live = null;
     this.resting = this.picking = false;
@@ -420,12 +423,16 @@ export default class DescentScene extends Phaser.Scene {
       const y = 43 + i * 28, t = f.tier && tierOf(f.tier);
       if (i % 2 === 0) this.page.add(this.add.rectangle(18, y, 444, 28, 0xffffff, 0.05).setOrigin(0));
       const q = this.say(24, y, this.ctx.prompts[f.prompt].text, { size: 13, color: '#c9b8ff' });
-      for (let size = 13; q.width > 400 && size > 10;) q.setFontSize(--size);
-      this.say(24, y + 11, t ? f.name : 'No answer', { color: t ? t.color : '#8a86a0' });
+      for (let size = 13; q.width > 382 && size > 10;) q.setFontSize(--size);
+      const mine = this.say(24, y + 11, t ? f.name : 'No answer', { color: t ? t.color : '#8a86a0' });
       const top = missed(this.ctx, f.prompt, f.id, 1)[0];
       const best = f.tier === 'treasure' ? 'You found the treasure!' : `Treasure: ${top}`;
-      this.say(400, y + 11, best, { ox: 1, color: '#ffe9a8' });
-      this.say(456, y + 14, `+${f.points}`, { ox: 1, oy: 0.5, color: t ? t.color : '#8a86a0' });
+      const right = this.say(376, y + 11, best, { ox: 1, color: '#ffe9a8' });
+      for (let size = 16; mine.width + right.width > 344 && size > 9;) { mine.setFontSize(--size); right.setFontSize(size); }
+      this.say(407, y + 11, `+${f.points}`, { ox: 1, color: t ? t.color : '#8a86a0' });
+      // to the chapter of your answer in the adventure, or of the treasure if you had none
+      const n = chapterOf(this.ctx, this.cache.json.get('arenaChapters'), f.prompt, f.id);
+      this.btn(412, y + 4, 50, 20, `Ch ${n} >`, () => this.toChapter(n), { stroke: 0xb08aff, color: '#e0c8ff', hover: 0x38206a, sound: null });
     });
     const shareBtn = this.btn(62, 247, 112, 19, 'Share', async () => {
       const day = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
@@ -439,6 +446,38 @@ export default class DescentScene extends Phaser.Scene {
     this.btn(184, 247, 112, 19, 'Free dive', () => { this.enough() ? this.begin(false) : this.repick(); });
     this.btn(306, 247, 112, 19, this.menuLabel(), () => this.showStart());
     if (won) this.showNew(won);
+  }
+
+  // The adventure opens with this chapter picked, ready to play.
+  toChapter(n) {
+    sfx.play('portal');
+    this.enter('adventure', `Opening the rift to chapter ${n}...`, () => this.scene.start('Menu', { chapter: n }));
+  }
+
+  // ---------- the parts that load after this page (core/stages.js) ----------
+
+  // Go somewhere, waiting for it to load if it has not yet.
+  enter(stage, words, go, tries = 1) {
+    if (isReady(stage)) { go(); return; }
+    this.clearPage();
+    this.plate(96, 178, 288, 50, 0.96);
+    const line = this.say(240, 192, words, { ox: 0.5, oy: 0.5, color: '#ffd75e' });
+    const track = this.add.rectangle(140, 206, 200, 8, 0x140e24).setOrigin(0).setStrokeStyle(1, 0xd9b25a);
+    const glow = this.add.rectangle(141, 207, 40, 6, 0xffd75e).setOrigin(0);
+    this.page.add([track, glow]);
+    this.tweens.add({ targets: glow, x: 299, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+    this.btn(180, 247, 120, 18, this.menuLabel(), () => this.showStart());
+    hurry(true);
+    const here = () => line.active && this.sys.isActive();       // still on this page?
+    need(stage).then(() => { if (here()) go(); }, err => {
+      console.warn('[dive]', err);
+      if (!here()) return;
+      hurry(false);
+      line.setText('That did not load. Is the internet on?').setColor('#ff8a8a');
+      track.destroy(); glow.destroy();
+      // Some browsers remember a file that failed, and only a fresh page asks for it again.
+      this.btn(180, 204, 120, 18, 'Try again', () => (tries > 1 ? location.reload() : this.enter(stage, words, go, tries + 1)), GOOD);
+    });
   }
 
   // ---------- leaving ----------

@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { chaptersFor, coveredChapters, startedUnits } from '../src/arena/units.js';
 import { shareText } from '../src/arena/share.js';
 import { makeContext } from '../src/arena/rules.js';
-import { DIVE, TIERS, AGES, tierOf, startDive, tick, answer, next, missed, yearAt, yearText, daySeed } from '../src/arena/descent.js';
+import { DIVE, TIERS, AGES, tierOf, startDive, tick, answer, next, missed, chapterOf, yearAt, yearText, daySeed } from '../src/arena/descent.js';
 
 const load = f => JSON.parse(readFileSync(new URL('../data/arena/' + f, import.meta.url), 'utf8'));
 const ctx = makeContext(load('entries.json'), load('prompts.json')), all = Object.values(ctx.prompts);
@@ -57,6 +57,14 @@ for (let now = 2; now <= 30; now++) for (let day = 1; day <= 31; day++) {
 }
 assert.deepEqual(startedUnits(15), [1, 2, 3, 4, 5]); assert.deepEqual(startedUnits(16), [1, 2, 3, 4, 5, 6]);
 assert.deepEqual(chaptersFor([5, 6, 7], 16), [13, 14, 15, 16, 19, 20, 21]);
+
+// every answer links to a chapter of the adventure
+const homes = load('chapters.json');
+for (const q of Object.values(ctx.prompts)) {
+  assert.ok(homes[q.id], q.id + ' has no chapters: run check_arena.py with the textbook');
+  for (const id of [null, ...Object.values(q.answers).flat()]) assert.ok(chapterOf(ctx, homes, q.id, id) >= 1 && chapterOf(ctx, homes, q.id, id) <= 30, q.id + ' ' + id);
+}
+assert.equal(chapterOf(ctx, homes, 'ch12-events', 'destruction-of-palmares'), 13);
 
 // the text to share gives no answers away
 const shared = shareText({ points: 115, finds: [{ tier: 'treasure' }, { tier: 'clever' }, { tier: null }] }, { title: 'Free Dive', scope: 'Units 1', url: '' });

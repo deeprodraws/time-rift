@@ -99,6 +99,13 @@ export function next(d, now) {
   d.deadline = now + DIVE.ready + DIVE.time;
 }
 
+// The textbook chapter an answer belongs to (the treasure's, when there was no answer).
+// chapters is data/arena/chapters.json: { question: [its usual chapter, { answer: another one }] }.
+export function chapterOf(ctx, chapters, prompt, id) {
+  const q = ctx.prompts[prompt], [usual, others] = (chapters && chapters[prompt]) || [q.chapters[0]];
+  return (others && others[id || q.treasure]) || usual;
+}
+
 // A few good answers nobody gave, rarest first: the treasure, then the relics.
 export function missed(ctx, prompt, given, n = 3) {
   const q = ctx.prompts[prompt];

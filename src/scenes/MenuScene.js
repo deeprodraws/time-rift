@@ -54,7 +54,11 @@ export function chapterList(index) {
 export default class MenuScene extends Phaser.Scene {
   constructor() { super('Menu'); }
 
-  init(data) { this.pickHero = !!(data && data.pickHero); }
+  // chapter: open with that chapter picked (a dive's results link here)
+  init(data) {
+    this.pickHero = !!(data && data.pickHero);
+    this.openAt = (data && data.chapter) || null;
+  }
 
   create() {
     fitCamera(this);
@@ -64,6 +68,8 @@ export default class MenuScene extends Phaser.Scene {
     music.play('story');
 
     this.chapters = chapterList(this.cache.json.get('chapterIndex'));
+    const open = this.openAt && this.chapters.find(c => c.num === this.openAt);
+    if (open) try { localStorage.setItem(LAST, open.meta.id); } catch (e) { /* no storage */ }
     this.worldW = W + Math.max(0, this.chapters.length - 1) * SP;
     if (this.registry.get('menuPaintedW') !== this.worldW) {
       paintMenu(this, this.worldW, PARALLAX);
