@@ -14,7 +14,7 @@ import { PD, loadProgressData } from './data.js';
 import { progress } from './store.js';
 import * as E from './engine.js';
 import { BOOK, bookTex, emblemTex, sealTex, ribbonTex } from './art.js';
-import { keeperTex } from './keeper.js';
+import { sleepingCat } from './cat.js';
 
 const INK = '#3a2414', FADED = '#7a6440', RED = '#8e2a2a', BLUE = '#2f4f7a';
 const TYPE = { person: 'Person', event: 'Event', concept: 'Idea', artifact: 'Artifact', place: 'Place' };
@@ -91,11 +91,11 @@ function pens(scene) {
   };
   const measure = (s, o) => { const t = ink(0, 0, s, o); const h = t.height; t.destroy(); return h; };
   // The tab above the book that shuts it.
-  const closeTab = (b, root) => {
-    const r = scene.add.image(TABX, 14, ribbonTex(scene, '#2a140a', false)).setOrigin(0);
+  const closeTab = (b, root, dy = 0) => {
+    const r = scene.add.image(TABX, 14 + dy, ribbonTex(scene, '#2a140a', false)).setOrigin(0);
     r.setInteractive({ useHandCursor: true }).on('pointerdown', () => root.close());
     b.add(r);
-    b.add(txt(scene, TABX + 9, 24, 'X', { title: true, size: 8, ox: 0.5, oy: 0.5, color: '#e8c070' }));
+    b.add(txt(scene, TABX + 9, 24 + dy, 'X', { title: true, size: 8, ox: 0.5, oy: 0.5, color: '#e8c070' }));
   };
   return { ink, clickable, paginate, measure, closeTab };
 }
@@ -176,7 +176,7 @@ function drawCodex(scene, opts) {
       b.add(ink(LX + LW - 10, y, count, { size: 14, ox: 1, color: FADED }));
       y += t.height + 3;
     });
-    b.add(clickable(ink(LX + LW / 2, bottom - 20, "Keeper's deeds (achievements) >", { size: 14, ox: 0.5, color: BLUE }),
+    b.add(clickable(ink(LX + LW / 2, bottom - 20, "Your deeds (achievements) >", { size: 14, ox: 0.5, color: BLUE }),
       () => { root.close(); scene.time.delayedCall(0, () => openAchievements(scene)); }));
 
     let ry = LY + 6;
@@ -285,47 +285,43 @@ function drawCodex(scene, opts) {
   draw();
 }
 
-// ---------- achievements: the Lantern Keeper reads your deeds ----------
+// ---------- achievements: your deeds, and the cat asleep on the book ----------
 
-// The Keeper breathes: everything above the feet rises one pixel and settles.
-// The whole picture stays underneath, so no gap opens at the seam.
-function keeper(scene, x, y) {
-  const all = () => scene.add.image(0, 0, keeperTex(scene)).setOrigin(0.5, 0).setScale(2);
-  const top = all();
-  top.setCrop(0, 0, top.width, top.height - 7);
-  const c = scene.add.container(x, y, [all(), top]);
-  let up = false;
-  const beat = scene.time.addEvent({ delay: 1100, loop: true, callback: () => { up = !up; top.y = up ? -2 : 0; } });
-  c.once('destroy', () => beat.remove());
-  return c;
-}
+// How far the book sits down the screen here, so the cat has room on top of it.
+const LOWER = 40;
 
-function keeperLines(got, all, latest) {
-  if (!got) return 'The tree is quiet, traveler. Do one brave thing and I will sing about it. Badly.';
-  const last = latest ? `Newest verse: "${latest.name}." I rhymed it with nothing.` : '';
-  if (got === all) return `All ${all} deeds! I have run out of verses and lantern oil. ${last}`;
-  return `${got} deed${got === 1 ? '' : 's'} to your name! The leaves will not stop talking about it. ${last}`;
-}
+const catLine = (got, all) => !got ? 'The cat is waiting.\nThe cat is not hopeful.'
+  : got === all ? 'The cat is impressed.\nThe cat will deny it.'
+    : 'The cat opened one eye\nfor this.';
 
 export function openAchievements(scene) {
   if (scene.overlay && scene.overlay.isProgress) return;
   ready(scene, () => {
     const root = sheet(scene);
     const { ink, clickable, paginate, measure, closeTab } = pens(scene);
-    const [LX, LY, LW, LH] = BOOK.left, [RX] = BOOK.right;
-    const bottom = LY + LH, st = { page: 0 };
+    const [LX, pageY, LW] = BOOK.left, [RX] = BOOK.right, LY = pageY + LOWER;
+    root.list[0].setAlpha(1).setFillStyle(0x07060b, 0.95);   // the cat needs a quiet, dark room
+    root.list[1].setY(LOWER);
+    root.add(sleepingCat(scene, LX + 6, BOOK.cover[1] + LOWER));
+    const bottom = H, st = { page: 0 };
     let pages = [[]];
     const descStyle = { size: 14, wrap: LW - 34, spacing: -3 };
     const draw = () => root.redraw(b => {
-      closeTab(b, root);
+      closeTab(b, root, LOWER);
       b.add(clickable(ink(LX + LW / 2, bottom - 18, '< Codex', { size: 14, ox: 0.5, color: BLUE }), () => { root.close(); scene.time.delayedCall(0, () => openCodex(scene)); }));
       const all = PD.achievements, mine = progress().ach;
       const got = all.filter(a => mine[a.id]);
       const latest = got.slice().sort((a, c) => mine[c.id] - mine[a.id])[0];
 
-      b.add(keeper(scene, LX + LW / 2, LY + 4));
-      b.add(ink(LX + LW / 2, LY + 126, 'Lantern Keeper', { ox: 0.5, color: RED }));
-      b.add(ink(LX + 14, LY + 146, keeperLines(got.length, all.length, latest), { size: 14, wrap: LW - 28, spacing: -2 }));
+      const mid0 = LX + LW / 2 + 8;
+      b.add(ink(mid0, LY + 40, latest ? 'Newest deed' : 'No deeds yet', { size: 14, ox: 0.5, color: FADED }));
+      if (latest) {
+        b.add(ink(mid0, LY + 55, latest.name, { ox: 0.5, color: RED }));
+        b.add(ink(mid0, LY + 74, latest.desc, { size: 14, ox: 0.5, align: 'center', wrap: LW - 60, spacing: -3 }));
+      }
+      const ry = LY + (latest ? 118 : 66);
+      b.add(scene.add.rectangle(mid0, ry, 90, 1, 0xb09868)); b.add(scene.add.rectangle(mid0, ry, 5, 5, 0x8e2a2a).setAngle(45));
+      b.add(ink(mid0, ry + 10, catLine(got.length, all.length), { size: 14, ox: 0.5, align: 'center', wrap: LW - 60, spacing: -2, color: FADED }));
 
       b.add(ink(RX + 12, LY + 6, `Deeds  ${got.length} of ${all.length}`, { color: RED }));
       const top = LY + 26;
