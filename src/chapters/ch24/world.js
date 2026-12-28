@@ -5,6 +5,7 @@
 // data (c24.walls), each a picture with a top and a front face, depth sorted so
 // people walk behind them. Shadows fall to the lower right. London is at night
 // in the blackout, so its searchlights are the brightest thing on screen.
+import { ground } from './yard.js';
 import { tex, sh, hash, fade } from './art.js';
 import { shadeGround, glowArt, lightMap, sunMap, vignette, castShadow, lightsOf, foregroundPlan, LIGHT, PARALLAX } from './light.js';
 import { TILE } from '../../core/tiles.js';
@@ -102,6 +103,7 @@ export function paintGround(S, id, c) {
         paintTile(R, A, look[ch] ? ch : Object.keys(look)[0], look, tx, ty, rows);
       }
     });
+    ground(id, R, A, E);   // brick, tracks, paths and beds
     // pools of lamp and fire light on the ground
     for (const [k, x, y] of c.decor || []) if (/lamppost|searchlight|tent|candles/.test(k)) for (let r = 34; r > 4; r -= 5) E('#ffe2a0', x * T + 8, y * T + 14, r * 1.4, r * 0.7, 0.06);
     for (const [k, x, y] of c.moving || []) if (k === 'fire') for (let r = 46; r > 4; r -= 6) E('#ff8a3a', x * T + 8, y * T + 12, r * 1.5, r * 0.8, 0.07);
@@ -227,6 +229,7 @@ export function build(S, id, c) {
   }
 
   const mapW = rows[0].length * T, mapH = rows.length * T;
+  glowArt(S);   // before the fires below, which use its glow picture
   for (const [kind, x, y, extra] of c.moving || []) {
     const px = x * T + 8, py = y * T + 16;
     if (kind === 'smoke') for (let i = 0; i < 3; i++) {
@@ -274,7 +277,6 @@ export function build(S, id, c) {
   const lm = S.add.image(0, 0, lightMap(S, id, c)).setOrigin(0); lm.zy = 3e6; S.layer.add(lm);
   const sun = sunMap(S, id);
   if (sun) { const s = S.add.image(0, 0, sun).setOrigin(0); s.zy = 3.1e6; if (s.setBlendMode) s.setBlendMode(1); S.layer.add(s); }
-  glowArt(S);
   lightsOf(S, id, c).forEach(([lx, ly, r, st, halo, hy], i) => {
     if (!halo) return;
     if (halo !== 'win') {   // a warm pool on the ground under the light

@@ -1,21 +1,53 @@
 {
   "sarajevo": [
-    {"at": [20, 8], "name": "Government Building", "text": ["Sarajevo was the capital of Bosnia, a province ruled by Austria.", "In July 1914 the heir to the Austrian throne and his wife were shot dead in this city."]}
+    {"at": [18, 8], "name": "Government Building", "text": ["Sarajevo was the capital of Bosnia, a province ruled by Austria.", "In July 1914 the heir to the Austrian throne and his wife were shot dead in this city."]},
+    {"at": [18, 14], "name": "The Archduke's Car", "text": ["Franz Ferdinand was next in line to rule Austria. He and his wife were shot dead while visiting this city.", "The gunman was Gavrilo Princip, a young Serb who wanted Bosnia free of Austria."]},
+    {"at": [12, 24], "name": "Newspaper Stack", "text": ["Austria sent its small neighbor Serbia a list of demands so harsh that Serbia could not accept them all.", "Germany had promised to back Austria whatever it did. People called that promise a blank check."]},
+    {"at": [26, 14], "name": "Taking Sides", "text": ["Russia stood by Serbia. Germany stood by Austria. France and Britain stood with Russia.", "So one shooting pulled in all the great powers of Europe."]},
+    {"at": [16, 22], "name": "Poster Board", "text": ["Many people were proud of their own country and eager to fight others. This warlike pride is called jingoism."]}
   ],
   "front": [
     {"at": [16, 14], "name": "Trenches", "text": ["Miles of trenches crossed France. Neither side could break through.", "Hundreds of thousands were killed or hurt to gain tiny pieces of land."]},
-    {"at": [20, 24], "name": "Field Gun", "text": ["Artillery and machine guns were so deadly that soldiers dug into the ground to survive them."]}
+    {"at": [20, 24], "name": "Field Gun", "text": ["Artillery and machine guns were so deadly that soldiers dug into the ground to survive them."]},
+    {"at": [5, 15], "name": "Rats and Lice", "text": ["Soldiers lived in these ditches for months. They shared them with rats and lice, in rain, mud and cold."]},
+    {"at": [30, 15], "name": "No Man's Land", "text": ["Barbed wire and machine guns made it almost certain death to cross the open ground between two trenches.", "Poison gas was used here too."]},
+    {"at": [13, 24], "name": "Army Kitchen", "text": ["In the battles of 1916 Germany lost about 850,000 men, France 700,000 and Britain more than 400,000.", "The front line hardly moved."]},
+    {"at": [26, 22], "name": "Soldiers from Africa", "text": ["France brought tens of thousands of soldiers from its colonies in North and West Africa to fight here."]},
+    {"at": [33, 22], "name": "From Across the Sea", "text": ["Canada, Australia and New Zealand sent troops to fight beside Britain."]}
   ],
   "home": [
-    {"at": [20, 7], "name": "Munitions Factory", "text": ["With so many men at war, women took factory jobs, including the very dangerous work of making weapons and shells."]}
+    {"at": [17, 7], "name": "Munitions Factory", "text": ["With so many men at war, women took factory jobs, including the very dangerous work of making weapons and shells."]},
+    {"at": [10, 13], "name": "Shell Benches", "text": ["Making shells was dangerous work. An explosion could kill a whole room of workers.", "Women earned better pay here than before, but many lost these jobs when the men came home."]},
+    {"at": [9, 19], "name": "Recruiting Posters", "text": ["Governments used posters and news to make people support the war. This is called propaganda.", "They also cut bad news out of papers and out of letters from soldiers."]},
+    {"at": [28, 22], "name": "War Trains", "text": ["Governments took over railways and factories, and they decided how much food each family could buy.", "A war that uses a whole country like this is called total war."]},
+    {"at": [32, 20], "name": "Votes for Women", "text": ["After women did so much of the war work, Britain, Germany and the United States gave them the vote."]},
+    {"at": [18, 26], "name": "Hungry Germany", "text": ["British warships stopped food from reaching Germany. By the end many people there were starving."]}
   ],
   "paris": [
-    {"at": [20, 7], "name": "Palace of Versailles", "text": ["The 1919 treaty with Germany was signed here. It created the League of Nations.", "The U.S. Congress later voted against joining the League."]}
+    {"at": [18, 7], "name": "Palace of Versailles", "text": ["The 1919 treaty with Germany was signed here. It created the League of Nations.", "The U.S. Congress later voted against joining the League."]},
+    {"at": [10, 8], "name": "Peace Table", "text": ["Wilson, the American president, said each people should choose its own government. This is self-determination.", "In practice he mostly meant the peoples of Europe."]},
+    {"at": [33, 8], "name": "Who Pays?", "text": ["Clemenceau of France wanted Germany to take the blame and pay a huge sum for the damage.", "Lloyd George of Britain stood between him and Wilson."]},
+    {"at": [4, 8], "name": "The German Visitors", "text": ["The German delegates had to come in by the door for servants and were kept standing for hours."]},
+    {"at": [28, 23], "name": "New Countries", "text": ["The peace talks put new countries on the map, such as Czechoslovakia and Yugoslavia. Poland came back too.", "Russia, now ruled by the Bolsheviks, was not invited."]},
+    {"at": [12, 24], "name": "Turned Away", "text": ["China asked for its land of Shandong back and was refused.", "Ho Chi Minh, a young man from Vietnam, asked to meet Wilson and was turned away."]},
+    {"at": [24, 17], "name": "A Small Request", "text": ["Japan asked for a line against racism in the treaty. The other powers dropped it."]}
   ],
   "bombay": [
-    {"at": [22, 8], "name": "British Colonial Building", "text": ["Britain ruled India. India gave soldiers and loans to the war and was led to expect steps toward self-government."]}
+    {"at": [21, 7], "name": "British Colonial Building", "text": ["Britain ruled India. India gave soldiers and loans to the war and was led to expect steps toward self-government."]},
+    {"at": [9, 18], "name": "Ships to the War", "text": ["Indian soldiers did much of the fighting for Britain in East Africa and the Middle East."]},
+    {"at": [21, 16], "name": "Truth Force", "text": ["Gandhi's way of protest was called satyagraha, or truth force. It used marches, strikes and boycotts, but no violence.", "He first used it in South Africa."]},
+    {"at": [34, 17], "name": "Homemade Cloth", "text": ["A boycott means refusing to buy something. Tilak asked Indians to stop buying British goods."]},
+    {"at": [18, 8], "name": "Broken Promise", "text": ["Britain hinted that India would rule itself after the war. In 1919 it offered small reforms.", "Then the Rowlatt Act took rights away, such as a free press."]},
+    {"at": [28, 25], "name": "War Loans", "text": ["Indian princes lent Britain money for the war. At home prices rose, pay fell and many went hungry."]},
+    {"at": [17, 14], "name": "Festival Ground", "text": ["Tilak turned Hindu festivals into big meetings where people talked about ruling themselves."]}
   ],
   "cairo": [
-    {"at": [32, 8], "name": "British Government House", "text": ["Britain ruled Egypt. In 1919 it would not let Egyptian leaders go to the peace talks, and huge protests spread across the country."]}
+    {"at": [31, 7], "name": "British Government House", "text": ["Britain ruled Egypt. In 1919 it would not let Egyptian leaders go to the peace talks, and huge protests spread across the country."]},
+    {"at": [4, 15], "name": "Village Fields", "text": ["Britain took charge of Egypt in 1882. Big landowners grew rich, while many villagers lost their land."]},
+    {"at": [8, 24], "name": "Dinshawai, 1906", "text": ["British officers shooting pigeons near this kind of village hit the wife of a prayer leader.", "A fight broke out. Four villagers were hanged for it."]},
+    {"at": [29, 13], "name": "Bread Prices", "text": ["During the war the army took men, animals and food. Bread, clothes and lamp oil cost far more than before."]},
+    {"at": [26, 15], "name": "The March of 1919", "text": ["Thousands of women marched for a free Egypt. Rich women in veils and working women both joined in."]},
+    {"at": [32, 14], "name": "Cotton Bales", "text": ["Cotton was in great demand during the war. New factory jobs opened, and many went to women."]},
+    {"at": [38, 13], "name": "The Effendi", "text": ["Teachers, clerks and writers in Western suits were called effendi. They led the call for a free Egypt."]}
   ]
 }

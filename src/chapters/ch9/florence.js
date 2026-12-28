@@ -4,11 +4,11 @@
 import { sh, archWin } from '../../core/paintkit.js';
 import { houseRow, tree } from '../../core/town.js';
 import { bank, masonry } from '../../core/height.js';
-import { land, pal, slab, weave, earth, grass, mix, inBox, hash } from '../../core/terrain.js';
+import { land, pal, slab, weave, dirt, earth, grass, mix, inBox, hash } from '../../core/terrain.js';
 
 const BRICK = pal('#b26a50', '#bb7458', '#c57f61', '#cd8a6b', '#d59676'), MARB = pal('#b4ac9c', '#c6bfae', '#d6d0c0', '#e6e1d2'), GREY = pal('#8a8078', '#9c9288', '#aea498', '#c0b6a8');
 const DUST = pal('#a88460', '#ba9670', '#cba882', '#dab994', '#e6c9a6'), LAWN = pal('#4c6a38', '#5c7c40', '#6e8e4a', '#82a056', '#98b264'), GRAVEL = pal('#c0a880', '#d0ba92', '#ddc9a4', '#e8d8b8');
-const brick = weave(BRICK, pal('#9e5a46')[0]), marble = slab(MARB, 24, 16, pal('#8e8678')[0]), grey = slab(GREY, 18, 11, pal('#665c5a')[0]), dust = earth(DUST), lawn = grass(LAWN, { flowers: pal('#f4ead0', '#e8a0a8') }), gravel = earth(GRAVEL);
+const brick = weave(BRICK, pal('#9e5a46')[0]), marble = slab(MARB, 24, 16, pal('#8e8678')[0]), grey = slab(GREY, 18, 11, pal('#665c5a')[0]), dust = dirt(DUST), lawn = grass(LAWN, { flowers: pal('#f4ead0', '#e8a0a8') }), gravel = earth(GRAVEL);
 const LINE = pal('#d8d0bc', '#ece6d6'), GARDEN = [208, 338, 464, 398];
 
 // the cathedral on its marble platform, the town below it, and the garden lowest of all

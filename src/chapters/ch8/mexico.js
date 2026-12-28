@@ -6,7 +6,7 @@
 //   gardens black mud beds, woven edges, marigolds, willows
 
 import { sh } from '../../core/paintkit.js';
-import { land, pal, slab, cobble, earth, grass, planks, water, furrow, mix, hash, noise, step, fineAt, zones, shoreMap, castersOf } from '../../core/terrain.js';
+import { land, pal, slab, cobble, dirt, grass, planks, water, furrow, mix, hash, noise, step, fineAt, zones, shoreMap, castersOf } from '../../core/terrain.js';
 import { masonry, bank } from '../../core/height.js';
 import { roadMap } from '../../core/land.js';
 import { FOLK, GOODS, willow, corn, reeds } from './folk.js';
@@ -27,7 +27,7 @@ function volcanoes(t, x0, x1, base, tones) {
 }
 // ------------------------------------------------------------ the marsh, 1325
 const MARSH = pal('#4a5a3c', '#566845', '#64774c', '#768856', '#8a9a64', '#a2ac76'), DAMP = pal('#5c5444', '#6e6450', '#82765e', '#968970'), MILK = pal('#2c5a68', '#38697a', '#48798a', '#5f8f9a', '#80aaae', '#bcd8d2');
-const mgrass = grass(MARSH, { flowers: pal('#e8e4c0', '#d8b8d0'), rare: 0.99 }), damp = earth(DAMP), still = water(MILK, { calm: 0.79 });
+const mgrass = grass(MARSH, { flowers: pal('#e8e4c0', '#d8b8d0'), rare: 0.99 }), damp = dirt(DAMP), still = water(MILK, { calm: 0.79 });
 const PEAT = bank(pal('#3c3a30', '#504a3c', '#665c48', '#7e7056', '#948668')), LASHED = pal('#b89a6c', '#8a6e4a', '#46382a');
 // the first huts stand on the dry ridge, the fields and the lake lie below
 const RIDGE = [
@@ -72,7 +72,7 @@ export const MARSHWORLD = {
 
 // ------------------------------------------------------------ Tula in ruins
 const DUST = pal('#a86a48', '#ba7a52', '#cb8d60', '#d8a072', '#e4b488'), PLASTER = pal('#b09a86', '#c2ad98', '#d2bfa8', '#e0d0ba'), COURT = pal('#94483a', '#a65644', '#b66450', '#c4765e'), SCRUB = pal('#8a7a48', '#a08e54', '#b4a264');
-const dust = earth(DUST, { chip: pal('#f0cfa8')[0] }), plaster = slab(PLASTER, 26, 18, pal('#8a7060')[0], { worn: 1 }), court = slab(COURT, 16, 16, pal('#743428')[0]), scrub = grass(SCRUB);
+const dust = dirt(DUST, { chip: pal('#f0cfa8')[0] }), plaster = slab(PLASTER, 26, 18, pal('#8a7060')[0], { worn: 1 }), court = slab(COURT, 16, 16, pal('#743428')[0]), scrub = grass(SCRUB);
 const REDROCK = bank(pal('#6a3430', '#84483a', '#9e5c46', '#b87456', '#d0906c')), ADOBE = masonry(pal('#6a3c34', '#a06a54', '#b47c62', '#c69074', '#d8a88a'), 14, 8), OLDSTEP = pal('#e0c4a4', '#b89478', '#6e463c');
 // the temple platform with its wide stair, two red mesas, and the scrub below the city
 const TRISE = [
@@ -117,7 +117,7 @@ export const TULA = {
 
 // ------------------------------------------------------------ Tenochtitlan
 const JADE = pal('#1c5a5e', '#246a6c', '#307c7a', '#42908a', '#5fa89c', '#b8e2d4'), LIME = pal('#bfb09a', '#d0c2ac', '#dfd3be', '#ece2d0'), SWEPT = pal('#a88058', '#ba9266', '#caa476', '#d8b688'), BED = pal('#456a38', '#558044', '#6a9650', '#86ac5e', '#a4c272');
-const jade = water(JADE), lime = slab(LIME, 20, 13, pal('#98886f')[0], { moss: pal('#8a9a60')[0] }), precinct = slab(pal('#cdbfa8', '#dacdb8', '#e6dbc8', '#f0e7d6'), 32, 32, pal('#b06a50')[0]), swept = earth(SWEPT), bed = grass(BED, { flowers: pal('#f0a030', '#e85a4a', '#f4ecd8'), rare: 0.94 }), trade = cobble(pal('#b09a7c', '#c0aa8a', '#cfba9a', '#dccaac'), pal('#8c765c')[0]);
+const jade = water(JADE), lime = slab(LIME, 20, 13, pal('#98886f')[0], { moss: pal('#8a9a60')[0] }), precinct = slab(pal('#cdbfa8', '#dacdb8', '#e6dbc8', '#f0e7d6'), 32, 32, pal('#b06a50')[0]), swept = dirt(SWEPT), bed = grass(BED, { flowers: pal('#f0a030', '#e85a4a', '#f4ecd8'), rare: 0.94 }), trade = cobble(pal('#b09a7c', '#c0aa8a', '#cfba9a', '#dccaac'), pal('#8c765c')[0]);
 function quayFace(S, wet) { const g = zones(S); return (x, y, h = 9) => { if (y < h || !wet.includes(g(x, y))) return -1; for (let k = 1; k <= h; k++) if (!wet.includes(g(x, y - k))) return k; return -1; }; }
 // the sacred precinct stands on its own platform
 const CRISE = [{ on: [[25, 13, 38, 21]], h: 1, look: masonry(pal('#8a7a66', '#c4b49c', '#d4c6b0', '#e2d6c2', '#eee4d2'), 13, 7), tread: pal('#f4ecdc', '#cfc0a8', '#8a7660'), steps: [[29, 34]] }];
@@ -171,7 +171,7 @@ export const CITY = {
 
 // ------------------------------------------------------------ the floating gardens
 const MUD = pal('#3c2c2a', '#4c3830', '#5e4638', '#725644'), SHADEWATER = pal('#1f4a46', '#285a52', '#336a5e', '#427c6a', '#5a937a', '#a8d0b0'), PATH = pal('#9a7a56', '#ac8c64', '#be9e74', '#ccb086');
-const mudrow = furrow(MUD, 8), glass = water(SHADEWATER, { calm: 0.77 }), trail = earth(PATH), GREENS = [pal('#4a7a3c', '#6a9e4c', '#94c060'), pal('#3a6a4a', '#548a58', '#7cb070'), pal('#7a8a3a', '#a0aa4c', '#c4c468')], FLOWERS = [pal('#f0962a', '#f8b840'), pal('#d8485a', '#f0889a'), pal('#e8c040', '#f8e078')];
+const mudrow = furrow(MUD, 8), glass = water(SHADEWATER, { calm: 0.77 }), trail = dirt(PATH), GREENS = [pal('#4a7a3c', '#6a9e4c', '#94c060'), pal('#3a6a4a', '#548a58', '#7cb070'), pal('#7a8a3a', '#a0aa4c', '#c4c468')], FLOWERS = [pal('#f0962a', '#f8b840'), pal('#d8485a', '#f0889a'), pal('#e8c040', '#f8e078')];
 const EXTRA = [[48, 354, 208, 380], [248, 354, 376, 380]];
 function gardenGround(S) {
   const at = zones(S, 'X*w@'), edge = shoreMap(S), wetAt = (x, y) => at(x, y) === '~' && !EXTRA.some(b => x >= b[0] && x < b[2] && y >= b[1] && y < b[3]);

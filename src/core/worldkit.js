@@ -21,6 +21,7 @@
 //   swap        {'picture@col': 'other picture'}   replaces a building set by the chapter data
 // "hide" is a story flag (or !flag) that takes the thing away.
 
+import { STRIDE } from './herd.js';
 import { tex } from './paintkit.js';
 import { PROPS, PEOPLE_AT_WORK } from './town.js';
 import { paintPeople } from './people.js';
@@ -37,7 +38,8 @@ export function paintWorlds(scene, worlds) {
     Object.keys(w.art || {}).forEach(k => want.add(k));   // its own pictures, painted first, may stand in for older ones
     for (const s of [...(w.set || []), ...(w.busy || []), ...(w.front || [])]) want.add(s[0]);
     (w.more || []).forEach(k => want.add(k));
-    for (const s of [...(w.walks || [])]) want.add(s.sprite);
+    const going = [...(w.walks || []).map(s => s.sprite), ...Object.values(w.sprites || {})]; going.forEach(k => want.add(k));
+    for (const k of going) if (STRIDE[k]) for (const n in STRIDE[k]) tex(scene, k + n, ...STRIDE[k][n]);   // animals on the move
     for (const s of [...(w.spins || []), ...(w.sways || [])]) want.add(s.key);
     for (const k of [...Object.values(w.tiles || {}).flat(), ...Object.values(w.swap || {}), ...(w.hens ? ['k_hen'] : [])]) want.add(k);
     for (const k of want) {

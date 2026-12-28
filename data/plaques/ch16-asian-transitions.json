@@ -7,21 +7,21 @@
   "malacca": [
     {"at": [13, 11], "name": "Portuguese Fortress", "text": ["The Portuguese stormed Malacca in 1511. It guarded the straits where Asian trade had to pass.", "The Dutch captured it in 1641."]},
     {"at": [10, 16], "name": "Trading Factory", "text": ["Here a factory means a warehouse.", "Spices and other goods were stored here until ships could carry them to Europe."]},
-    {"at": [23, 16], "name": "Portuguese Chapel", "text": ["Europeans also hoped to win converts in Asia. Catholic missionaries traveled with the trading empire."]},
+    {"at": [24, 16], "name": "Portuguese Chapel", "text": ["Europeans also hoped to win converts in Asia. Catholic missionaries traveled with the trading empire."]},
     {"at": [39, 20], "name": "Dutch Ship", "text": ["The Dutch built a trading empire with armed ships, forts and control of a few key products."]},
     {"at": [8, 20], "name": "Chinese-Style Junk", "text": ["Junks carried compasses and watertight compartments.", "Few Asian fleets except China's great war junks could stand up to Portuguese guns."]}
   ],
   "beijing": [
     {"at": [22, 9], "name": "Imperial Palace Gate", "text": ["The Ming emperor lived in the Forbidden City in Beijing.", "In time, court officials called eunuchs came to dominate life inside it."]},
-    {"at": [9, 21], "name": "Examination Cells", "text": ["Students took the civil service exams in small cells for several days.", "Passing could make a man an official and part of the elite."]},
-    {"at": [17, 24], "name": "Exam Watchtower", "text": ["Exam compounds were ringed by walls and watchtowers.", "From here the examiners watched thousands of candidates to stop cheating."]},
+    {"at": [11, 21], "name": "Examination Cells", "text": ["Students took the civil service exams in small cells for several days.", "Passing could make a man an official and part of the elite."]},
+    {"at": [19, 24], "name": "Exam Watchtower", "text": ["Exam compounds were ringed by walls and watchtowers.", "From here the examiners watched thousands of candidates to stop cheating."]},
     {"at": [36, 22], "name": "Jesuit Workshop", "text": ["Jesuits such as Matteo Ricci fixed clocks and corrected calendars at court.", "They used science to win the interest of China's elite for Christianity."]}
   ],
   "nagasaki": [
     {"at": [20, 8], "name": "Shogun's Office", "text": ["The Tokugawa shoguns ruled Japan from 1603.", "They shut the country off from most of the outside world for nearly two and a half centuries."]},
-    {"at": [14, 7], "name": "Buddhist Pagoda", "text": ["Buddhist orders once had warriors and resisted Nobunaga.", "He welcomed Christian missionaries as a counterforce and crushed that resistance."]},
-    {"at": [6, 12], "name": "Gunsmith's Forge", "text": ["Japanese got firearms from the Portuguese in the 1540s and soon made their own.", "The guns helped the leaders who reunified Japan."]},
+    {"at": [12, 7], "name": "Buddhist Pagoda", "text": ["Buddhist orders once had warriors and resisted Nobunaga.", "He welcomed Christian missionaries as a counterforce and crushed that resistance."]},
+    {"at": [4, 12], "name": "Gunsmith's Forge", "text": ["Japanese got firearms from the Portuguese in the 1540s and soon made their own.", "The guns helped the leaders who reunified Japan."]},
     {"at": [12, 17], "name": "Dutch and Chinese Ships", "text": ["After the closing of Japan, only Dutch and Chinese ships were allowed to enter, and only at Nagasaki."]},
-    {"at": [33, 25], "name": "Dutch House on Deshima", "text": ["Deshima was a small island in Nagasaki Bay.", "The Dutch were confined there. It was Japan's narrow window on Europe."]}
+    {"at": [35, 25], "name": "Dutch House on Deshima", "text": ["Deshima was a small island in Nagasaki Bay.", "The Dutch were confined there. It was Japan's narrow window on Europe."]}
   ]
 }

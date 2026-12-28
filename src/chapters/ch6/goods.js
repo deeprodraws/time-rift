@@ -1,6 +1,7 @@
 // Pictures and people of chapter 6: market stalls, wool and cogs for London, sheep and corn for England, spoils and a
 // galley for Constantinople, birches, furs and shaggy horses for Russia, the stone yard and vines for Amiens.
 import { sh } from '../../core/paintkit.js';
+import { herd } from '../../core/herd.js';
 import { hash, noise, step, leaves } from '../../core/land.js';
 import { tree } from '../../core/town.js';
 import { build, plain, round, wood, tones, ashlar, rubble } from '../../core/facade.js';
@@ -40,15 +41,6 @@ export const FOLK = {
 };
 
 const AUTUMN = ['#5e2f26', '#8c4426', '#b8642c', '#dc9038', '#f4c258'], AMBER = ['#5a4424', '#806228', '#aa8630', '#d0ac44', '#ecd272'], LEAF = ['#28482e', '#3a6438', '#548244', '#7aa452', '#a8c86c'], PINE = ['#1c3630', '#28493c', '#386048', '#517c56', '#7a9c6a'], MAY = ['#8a4a6a', '#b86a86', '#dc94a6', '#f2bec4', '#fff0ec'], GRAPE = ['#2f4a2c', '#44683a', '#648a46', '#8eae58', '#bcd078'];
-export const fourLegs = (p, o) => {   // a lean animal seen from the side, facing left. f moves its legs and head
-  const { R, E } = p, c = o.c, d = sh(c, -0.9), l = sh(c, 0.7), f = o.f, y = o.y, L = o.leg, x = o.x || 0; p.cast(x + 6, o.h - 2, o.len, 3);
-  for (const [k, q] of [[8, f ? 1 : 0], [o.len, f ? -1 : 0]]) { R(d, x + k + 2 - q, y + 4, 2, L); R(c, x + k + q, y + 5, 2, L); R('#2a2028', x + k + q, y + 4 + L, 2, 2); R('#2a2028', x + k + 2 - q, y + 3 + L, 2, 2); }
-  E(d, x + 8 + o.len / 2, y + 1, o.len / 2 + 2, o.fat + 0.8); E(c, x + 7.5 + o.len / 2, y, o.len / 2 + 2, o.fat); E(l, x + 6 + o.len / 2, y - o.fat * 0.5, o.len / 2 - 1, o.fat * 0.42);
-  if (o.wool) for (let i = 0; i < 26; i++) { const a = hash(i, 1, 3) * 6.28, r = Math.sqrt(hash(i, 2, 3)); E(hash(i, 3, 3) > 0.55 ? '#fffaf0' : '#d8ccb8', x + 8 + o.len / 2 + Math.cos(a) * r * o.len * 0.5, y + Math.sin(a) * r * o.fat, 1.6, 1.4); }
-};
-const sheep = f => p => { fourLegs(p, { c: '#e6dcc8', len: 11, y: 9, leg: 3, fat: 5, h: 20, f, wool: 1 }); const hy = f ? 9 : 6; p.E('#4a3e44', 4.5, hy + 2, 3, 2.6); p.R('#2a2028', 3, hy + 1, 1, 1); p.R('#6a5a60', 6, hy - 1, 3, 1); };
-const cow = f => p => { fourLegs(p, { c: '#9a5a3a', len: 21, y: 12, leg: 7, fat: 5.4, h: 28, f }); const { R, E } = p, hy = f ? 9 : 6; E('#ece0cc', 21, 11, 4, 3); E('#ece0cc', 13, 14, 2.6, 2); E('#8a4e32', 6.5, hy + 4, 4.4, 3.6); E('#ece0cc', 4, hy + 5, 2.4, 2.4); R('#2a2028', 5, hy + 2, 1, 1); R('#e8dcc0', 6, hy - 1, 1, 3); R('#e8dcc0', 9, hy - 1, 1, 3); R('#8a4e32', 31, 10, 1, 8); R('#4a2e24', 30, 17, 2, 3); };
-const horse = f => p => { fourLegs(p, { c: '#b08050', len: 21, y: 16, leg: 9, fat: 5.6, h: 34, f }); const { R, E } = p, hy = f ? 6 : 3; for (let i = 0; i < 9; i++) { R('#b08050', 7 + i * 0.4, hy + 3 + i, 6, 2); R('#3a2824', 12 + i * 0.4, hy + 1 + i, 3, 3); } E('#a87848', 6, hy + 4, 4, 3); E('#8a6040', 3, hy + 6, 2.4, 2); R('#2a2028', 6, hy + 3, 1, 1); R('#8a6040', 9, hy - 1, 2, 3); for (let i = 0; i < 12; i++) R('#3a2824', 31 + Math.sin(i / 4) * 1.2, 14 + i, 2, 1); R('#8a2f34', 15, 9, 10, 8); R('#e0b048', 15, 15, 10, 1); R('#5a3a28', 16, 8, 7, 3); };
 // a market booth 30 wide under a striped cloth. what: a list of colours laid out on the board, or a painter
 export const booth = (a, c, what) => [30, 36, p => build(p, b => {
   const F = 34; p.cast(3, 34, 24, 3); b.box(3, 9, 2, F - 9, 2, round('#7a5236')); b.box(25, 9, 2, F - 9, 2, round('#7a5236')); b.box(5, 12, 20, 10, -7, '#4a3238'); b.box(2, F - 13, 26, 3, 6, wood('#b08450', 7, false)); b.box(3, F - 10, 24, 9, 2, wood('#8a6040', 4)); what(b, F - 13);
@@ -83,7 +75,7 @@ export const GOODS = {
   q_wool: [36, 28, p => build(p, b => { p.cast(3, 26, 30, 3); for (const [x, y] of [[9, 20], [23, 20], [16, 11]]) { b.ball(x, y, 7, 6, y < 15 ? 3 : 0, '#e8dec8'); for (const i of [-3, 3]) b.box(x + i, y - 5, 1, 10, (y < 15 ? 3 : 0) + 0.8, '#8a7048'); } })],
   q_barrels: [38, 28, p => build(p, b => { p.cast(3, 26, 32, 3); barrel(b, 3, 15, 0); barrel(b, 13, 16, 2); barrel(b, 8, 6, 1); b.box(23, 15, 12, 11, 1, wood('#a87c4c', 4, false)); b.box(23, 15, 2, 11, 2, plain('#8a6038')); b.box(33, 15, 2, 11, 2, plain('#8a6038')); })],
   q_cart: [60, 38, p => { const { R, E } = p; p.cast(4, 35, 50, 3); for (let y = 0; y < 14; y++) for (let x = 0; x < 34; x++) if ((x - 17) ** 2 / 300 + (y - 14) ** 2 / 190 < 1) R(step(['#8a6a30', '#b08a3c', '#d0aa50', '#ecce78'], 0.75 - x / 60 + (hash(x, y, 3) - 0.5) * 0.7, x, y), 10 + x, 3 + y); R('#6a4632', 6, 17, 42, 7); R('#a87848', 6, 17, 42, 2); for (let x = 8; x < 46; x += 6) R('#c89a60', x, 12, 2, 11); R('#8a6040', 44, 21, 15, 2); for (const [x, r] of [[27, 8]]) { E('#3a2824', x, 28, r, r); E('#a87848', x, 28, r - 2, r - 2); E('#4a342c', x, 28, r - 3, r - 3); for (let a = 0; a < 6; a++) for (let k = 0; k < r - 2; k++) R('#c89a60', x + Math.cos(a * 1.047) * k, 28 + Math.sin(a * 1.047) * k); E('#5a3e2c', x, 28, 2, 2); } }],
-  q_sheep: [24, 20, sheep(0)], q_sheep_w: [24, 20, sheep(1)], q_cow: [38, 28, cow(0)], q_cow_w: [38, 28, cow(1)], q_horse: [38, 34, horse(0)], q_horse_w: [38, 34, horse(1)],
+  ...herd('q_sheep'), ...herd('q_cow'), ...herd('q_horse'),
   q_wheat: [18, 24, p => { const { R } = p; for (let i = 0; i < 13; i++) { const x = 1 + i * 1.25, h = 13 + hash(i, 1, 5) * 7; R(i % 3 ? '#b8923c' : '#8a7434', x, 24 - h, 1, h); R(i % 2 ? '#f0cc68' : '#dcae4c', x - 0.5, 23 - h, 2, 4); } }],
   q_sheaves: [40, 26, p => { const { R } = p; p.cast(3, 24, 34, 3); for (const [cx, k] of [[9, 0], [29, 1], [19, 2]]) for (let y = 0; y < 20; y++) { const w = 3 + Math.abs(y - 9) * 0.45; for (let i = -Math.round(w); i <= w; i++) R(y === 9 || y === 10 ? '#7a5230' : step(['#8a6a30', '#b8923c', '#dcb450', '#f4d880'], 0.6 - i / w * 0.3 + (hash(i, y >> 2, k) - 0.5) * 0.6, i, y), cx + i, 4 + y + (k === 2 ? 1 : 0)); } }],
   q_skeps: [44, 26, p => { const { R, E } = p; p.cast(2, 24, 38, 2); R('#6a4a34', 1, 18, 42, 3); R('#a87848', 1, 18, 42, 1); for (const x of [3, 38]) R('#6a4a34', x, 21, 3, 4); for (const x of [9, 22, 35]) { for (let y = 0; y < 13; y++) { const w = Math.sqrt(1 - ((13 - y) / 14) ** 2) * 6.4; for (let i = -Math.round(w); i < w; i++) R(y % 3 === 2 ? '#9a7434' : i < -1 ? '#ecca78' : i < 3 ? '#d0a550' : '#a87f3c', x + i, 5 + y); } E('#3a2824', x, 16, 1.6, 1.4); } R('#f8dc50', 15, 6); R('#f8dc50', 29, 4); R('#f8dc50', 28, 12); }],

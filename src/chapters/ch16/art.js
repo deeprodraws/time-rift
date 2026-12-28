@@ -6,6 +6,8 @@
 // some texture (stone courses, brick, tiles, planks). A dark outline goes
 // round the solid parts the way it does on the people.
 import { paintPeople } from '../../core/people.js';
+import { tex as raise } from '../../core/paintkit.js';
+import { BUILDINGS } from './buildings.js';
 
 // ---------------------------------------------------------------- palette
 // Monsoon sea light over spice ports. Five main colours and a light.
@@ -665,6 +667,7 @@ Object.assign(CAST, {
 });
 
 export function paintArt(scene) {
+  for (const k in BUILDINGS) raise(scene, k, ...BUILDINGS[k]);   // painted first, so the older pictures of the same name are skipped
   paintCalicut(scene);
   paintMalacca(scene);
   paintBeijing(scene);

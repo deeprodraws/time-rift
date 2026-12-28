@@ -34,17 +34,6 @@ export function prowler(P, f) {
 }
 
 // A goat, one of the first animals people domesticated. 18 x 16, facing right.
-export function goat(P, f) {
-  const coat = '#e8dcc8', shade = '#b8a890', dark = '#6e5e4e', horn = '#8a7a62';
-  P(coat, 3, 5, 10, 6); P(shade, 3, 9, 10, 2); P('#fff8ea', 4, 5, 7, 1);
-  P(coat, 1, 4, 3, 2);                                     // tail
-  P(coat, 12, 2, 4, 5); P(shade, 12, 6, 4, 1); P(coat, 15, 4, 2, 3);
-  P(horn, 12, 0, 1, 2); P(horn, 13, 0, 2, 1); P(dark, 15, 3, 1, 1); P(dark, 16, 6, 1, 1);
-  P(shade, 14, 7, 1, 2);                                   // beard
-  const legs = f ? [[4, 0], [6, 1], [10, 1], [12, 0]] : [[4, 1], [6, 0], [10, 0], [12, 1]];
-  legs.forEach(([x, lift]) => { P(shade, x, 11, 1, 4 - lift); P(dark, x, 15 - lift, 1, 1); });
-}
-
 // THE PAINTED BEAST, the boss. Figure 1.2 shows the animal paintings on the
 // cave wall at Lascaux. The rift has pulled one of them off the stone: a great
 // horned animal still drawn in red ochre and black outline, its body showing
@@ -154,7 +143,6 @@ export function seeds(P, f) {
 
 export const CREATURES = {
   ch1_prowler: { w: 28, h: 18, paint: prowler, frames: 2, oy: 0 },
-  ch1_goat: { w: 18, h: 16, paint: goat, frames: 2, oy: 0 },
   ch1_beast: { w: 64, h: 52, paint: beast, frames: 2, oy: 0 },
   ch1_torch: { w: 6, h: 12, paint: torch, frames: 2, oy: 0, plain: true },
   ch1_fire: { w: 16, h: 12, paint: fire, frames: 2, oy: 0, plain: true },

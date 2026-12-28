@@ -783,17 +783,17 @@
        6
       ],
       [
-       "c21_tent",
+       "c21_tentB",
        11,
        6
       ],
       [
-       "c21_tent",
+       "c21_tentC",
        33,
        6
       ],
       [
-       "c21_tent",
+       "c21_tentD",
        38,
        6
       ],
@@ -813,7 +813,7 @@
        7
       ],
       [
-       "c21_izba",
+       "c21_izbaB",
        30,
        7
       ],
@@ -1446,22 +1446,22 @@
        7
       ],
       [
-       "c21_izba",
+       "c21_izbaB",
        13,
        8
       ],
       [
-       "c21_izba",
+       "c21_izbaC",
        5,
        21
       ],
       [
-       "c21_izba",
+       "c21_izbaC",
        14,
        22
       ],
       [
-       "c21_izba",
+       "c21_izbaD",
        33,
        21
       ],
@@ -2112,7 +2112,7 @@
        8
       ],
       [
-       "c21_tenement",
+       "c21_tenementB",
        24,
        8
       ],
@@ -2160,7 +2160,7 @@
        20
       ],
       [
-       "c21_tenement",
+       "c21_tenementC",
        14,
        20
       ],
@@ -2800,12 +2800,12 @@
        7
       ],
       [
-       "c21_townhouse",
+       "c21_townhouseB",
        36,
        7
       ],
       [
-       "c21_townhouse",
+       "c21_townhouseC",
        14,
        7
       ],
@@ -2815,7 +2815,7 @@
        11
       ],
       [
-       "c21_townhouse",
+       "c21_townhouseD",
        35,
        11
       ],
@@ -3372,7 +3372,7 @@
        8
       ],
       [
-       "c21_townhouse",
+       "c21_townhouseE",
        36,
        8
       ],

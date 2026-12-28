@@ -250,3 +250,4 @@ export const BUILDINGS = {
 
 // shared with the other chapters that build in brick, tile and marble (chapter 5)
 export { build, make, line, sack, dark, glow, point, cusped, glazed, vine, marble, finial, bulb, smooth, arabesque, chhatri, merlons, niche, comb, planks2, awning, hang, cloth, heap, rug, pennon, wheel, wallRun, wallSide, relief, lit };
+export { cumba, timber, lead, canvas };   // shared with chapter 20

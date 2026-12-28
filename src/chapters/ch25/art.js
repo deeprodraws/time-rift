@@ -8,6 +8,8 @@
 // faces, a shadow band under the eaves and some texture. Ground and walls are
 // painted in world.js.
 import { paintPeople } from '../../core/people.js';
+import { tex as raise } from '../../core/paintkit.js';
+import { BUILDINGS } from './buildings.js';
 
 // ---------------------------------------------------------------- painter
 
@@ -569,6 +571,7 @@ Object.assign(CAST, {
 });
 
 export function paintArt(scene) {
+  for (const k in BUILDINGS) raise(scene, k, ...BUILDINGS[k]);   // the detailed buildings go first, so the older pictures of the same name are skipped
   paintKerala(scene);
   paintRest(scene);
   paintClutter(scene);

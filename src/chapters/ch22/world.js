@@ -199,16 +199,17 @@ function smallArt(S) {
 // colour wash and sky per area: [tint, alpha]
 const SKY = { sarajevo: [0x56606c, 0.14], front: [0x4a505a, 0.24], home: [0x5a3c2c, 0.2], paris: [0x9aa0a8, 0.13], bombay: [0x3c4c5c, 0.22], cairo: [0xb09a70, 0.14] };
 
-export function build(S, id, c) {
+// painted: the place has its own ground, buildings and people in worlds.js, so only the things that move are added.
+export function build(S, id, c, painted) {
   smallArt(S);
   const rows = S.world.areas[id].map;
   const keep = [];                       // screen things and tweens, removed on the next area
   const tween = cfg => { const t = S.tweens.add(cfg); keep.push({ destroy: () => t.remove() }); return t; };
   const flat = (img, z) => { img.zy = z; S.layer.add(img); return img; };
-  flat(S.add.image(0, 0, paintGround(S, id, c)).setOrigin(0), -5e8);
+  if (!painted) flat(S.add.image(0, 0, paintGround(S, id, c)).setOrigin(0), -5e8);
 
   (c.walls || []).forEach(([kind, x, y, ww, hh, door], i) => {
-    S.layer.add(S.add.image(x * T, (y + hh) * T, wallTexture(S, kind, ww, hh, (x + y) % 3, door)).setOrigin(0, 1));
+    if (!painted) S.layer.add(S.add.image(x * T, (y + hh) * T, wallTexture(S, kind, ww, hh, (x + y) % 3, door)).setOrigin(0, 1));
     if (kind === 'belt') for (let k = 0; k < ww / 4; k++) {   // crates ride the belts
       const box = S.add.image(x * T + 6, (y + hh) * T - 11, 'c22_beltbox').setOrigin(0.5, 1);
       box.zy = (y + hh) * T + 1; S.layer.add(box);
@@ -226,6 +227,7 @@ export function build(S, id, c) {
   }
 
   for (const [kind, x, y, extra] of c.moving || []) {
+    if (painted && !['flare', 'leaves'].includes(kind)) continue;
     const px = x * T + 8, py = y * T + 16;
     if (kind === 'smoke') for (let i = 0; i < 3; i++) {
       const p = S.add.image(px, py, 'c22_puff').setAlpha(0);
@@ -261,8 +263,8 @@ export function build(S, id, c) {
 
   // weather wash and a band of low sky
   const [tint, a] = SKY[id];
-  keep.push(S.add.rectangle(0, 16, W, H - 31, tint, a).setOrigin(0).setDepth(62));
-  for (let i = 0; i < 6; i++) keep.push(S.add.rectangle(0, 16 + i * 6, W, 6, tint, 0.3 - i * 0.045).setOrigin(0).setDepth(63));
+  keep.push(S.add.rectangle(0, 16, W, H - 31, tint, painted ? a * 0.35 : a).setOrigin(0).setDepth(62));
+  if (!painted) for (let i = 0; i < 6; i++) keep.push(S.add.rectangle(0, 16 + i * 6, W, 6, tint, 0.3 - i * 0.045).setOrigin(0).setDepth(63));
   if (S.gate) S.gate.img.setTexture('c22_glow').setScale(1);
   return keep;
 }

@@ -12,6 +12,8 @@
 // right, have lit and shaded faces, a shadow band under the eaves and some
 // texture. Ground and walls are painted in world.js.
 import { paintPeople } from '../../core/people.js';
+import { tex as fine } from '../../core/paintkit.js';
+import { BUILDINGS, DRAINED } from './buildings.js';
 
 // ---------------------------------------------------------------- painter
 
@@ -859,6 +861,11 @@ function paintClutter(T) {
 }
 
 export function paintArt(scene) {
+  for (const k in BUILDINGS) {   // the detailed buildings come first, so the older pictures of the same name are skipped
+    if (scene.textures.exists(k)) continue;
+    fine(scene, k, ...BUILDINGS[k]);
+    if (DRAINED.includes(k)) { const t = scene.textures.get(k), c = t.getSourceImage(); fade(c.getContext('2d'), c.width, c.height, 0.5); t.refresh(); }
+  }
   paintNewYork((k, w, h, f, n) => tex(scene, k, w, h, f, n));
   paintMexico((k, w, h, f, n) => tex(scene, k, w, h, f, n));
   paintRussia((k, w, h, f, n) => tex(scene, k, w, h, f, n));

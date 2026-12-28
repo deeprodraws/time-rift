@@ -1,30 +1,45 @@
 {
   "paris": [
-    {"at": [9, 13], "name": "The Bastille", "text": ["A crowd stormed this political prison on July 14, 1789.", "The attack became a symbol of the French Revolution."]},
-    {"at": [12, 24], "name": "Guillotine", "text": ["It was introduced to make executions more humane.", "It became a symbol of the revolution's bloodshed. King Louis XVI was beheaded on it."]}
+    {"at": [11, 13], "name": "The Bastille", "text": ["A crowd stormed this political prison on July 14, 1789.", "The attack became a symbol of the French Revolution."]},
+    {"at": [12, 24], "name": "Guillotine", "text": ["It was introduced to make executions more humane.", "It became a symbol of the revolution's bloodshed. King Louis XVI was beheaded on it."]},
+    {"at": [25, 9], "name": "Printing Press", "text": ["Writers of the Enlightenment wanted freedom of religion and freedom of the press.", "They spread their ideas to a growing public, and this helped shake the old order."]},
+    {"at": [10, 29], "name": "Potatoes", "text": ["Better food, thanks partly to the potato, meant fewer children died young.", "From about 1730 the population of Western Europe jumped. Many peasants were short of land."]},
+    {"at": [39, 22], "name": "Barricade", "text": ["Many people now felt loyal to the nation, which they believed they had helped to create.", "This feeling is called nationalism. The revolution even had its own national anthem."]}
   ],
   "mill": [
-    {"at": [11, 14], "name": "Textile Factory", "text": ["Steam power drew large numbers of workers into factories.", "There they could be closely disciplined and given specialized jobs, so they produced more."]},
+    {"at": [13, 14], "name": "Textile Factory", "text": ["Steam power drew large numbers of workers into factories.", "There they could be closely disciplined and given specialized jobs, so they produced more."]},
     {"at": [25, 14], "name": "Steam Engine", "text": ["James Watt's better steam engine of the 1770s could drive machines.", "Burning coal, it replaced much human and animal power."]},
-    {"at": [31, 29], "name": "Steam Locomotive", "text": ["Steam locomotives appeared in the 1820s.", "Railroads carried goods and resources quickly and spread industrialization."]}
+    {"at": [31, 29], "name": "Steam Locomotive", "text": ["Steam locomotives appeared in the 1820s.", "Railroads carried goods and resources quickly and spread industrialization."]},
+    {"at": [37, 30], "name": "Coal", "text": ["Britain was running short of wood to burn, but it had plenty of coal.", "The coal lay near rivers and the coast, so it was easy to move."]},
+    {"at": [14, 27], "name": "Workers' Rows", "text": ["Many people moved to factory cities, where poor areas were crowded and miserable at first.", "Children worked in the early factories. Later laws limited this and sent them to school."]},
+    {"at": [24, 17], "name": "Factory Goods", "text": ["Some workers attacked the new machines because they feared for their jobs.", "In Britain between 1810 and 1820 they were called Luddites, after a made up leader, Ned Ludd."]}
   ],
   "berlin": [
     {"at": [20, 13], "name": "German Government Building", "text": ["Germany became one nation in 1871.", "The new government had a national parliament, with a lower house elected by all men."]},
-    {"at": [5, 26], "name": "Workers' Meeting Hall", "text": ["Socialism won many industrial workers.", "Bismarck tried to draw them away with insurance for accidents, illness and old age."]},
-    {"at": [22, 27], "name": "Statue in Berlin", "text": ["This statue stands in the capital of a united Germany.", "Prussia built that nation through wars in the 1860s and 1870, led by Bismarck's strategy."]}
+    {"at": [7, 26], "name": "Workers' Meeting Hall", "text": ["Socialism won many industrial workers.", "Bismarck tried to draw them away with insurance for accidents, illness and old age."]},
+    {"at": [22, 27], "name": "Statue in Berlin", "text": ["This statue stands in the capital of a united Germany.", "Prussia built that nation through wars in the 1860s and 1870, led by Bismarck's strategy."]},
+    {"at": [8, 31], "name": "Steam Hammer", "text": ["After 1850 a new way to make steel, the Bessemer process, produced much more of it.", "Electric motors and oil engines came too. This is called the second Industrial Revolution."]},
+    {"at": [9, 13], "name": "Poster Pillar", "text": ["Factories made so many goods that people had to be talked into buying them.", "Advertisements spread everywhere to make people want new things."]}
   ],
   "london": [
-    {"at": [9, 13], "name": "Music Hall", "text": ["Music halls were part of a new mass leisure culture, along with newspapers, popular theater and team sports."]},
+    {"at": [11, 13], "name": "Music Hall", "text": ["Music halls were part of a new mass leisure culture, along with newspapers, popular theater and team sports."]},
     {"at": [22, 21], "name": "Trafalgar Square Column", "text": ["This column stands in Trafalgar Square, London.", "The suffrage leader Emmeline Pankhurst spoke to a meeting in this square in 1908."]},
-    {"at": [36, 21], "name": "Newspaper Stand", "text": ["Mass newspapers were a big part of the new leisure culture of industrial cities."]}
+    {"at": [36, 21], "name": "Newspaper Stand", "text": ["Mass newspapers were a big part of the new leisure culture of industrial cities."]},
+    {"at": [7, 24], "name": "Bicycles", "text": ["In the 1880s middle-class families rushed to buy bicycles. It was one of the first big buying crazes.", "Women began to wear less bulky clothes so they could ride."]},
+    {"at": [14, 22], "name": "Fountain", "text": ["Louis Pasteur found that germs cause disease, so cities became cleaner.", "For the first time, fewer people died in cities than were born there. Parks and museums made life better too."]},
+    {"at": [14, 31], "name": "Team Sports", "text": ["Factory workers slowly won more free time.", "Soccer, American football and baseball became hugely popular, and the modern Olympic Games began in 1896."]}
   ],
   "sydney": [
-    {"at": [9, 12], "name": "Government House", "text": ["Australia was a settler society shaped by European people and institutions.", "Its colonies gained self-government and formed one federal nation in 1901."]},
-    {"at": [31, 12], "name": "Wool Store", "text": ["Farm products and raw materials such as wool tied settler societies to Europe through trade."]},
-    {"at": [24, 26], "name": "Steamship", "text": ["Steamships and railroads let huge areas be settled quickly while staying in close contact with Europe."]}
+    {"at": [11, 12], "name": "Government House", "text": ["Australia was a settler society shaped by European people and institutions.", "Its colonies gained self-government and formed one federal nation in 1901."]},
+    {"at": [33, 12], "name": "Wool Store", "text": ["Farm products and raw materials such as wool tied settler societies to Europe through trade."]},
+    {"at": [24, 26], "name": "Steamship", "text": ["Steamships and railroads let huge areas be settled quickly while staying in close contact with Europe."]},
+    {"at": [3, 14], "name": "Sheep", "text": ["By 1840 many settlers in Australia raised sheep. British factories needed the wool.", "Gold was found in 1851, and many more people came."]},
+    {"at": [14, 18], "name": "Federation Arch", "text": ["Aboriginal people lived here by hunting and gathering before the British came in 1788.", "They could not stop settlers from taking over their land."]}
   ],
   "station": [
     {"at": [24, 13], "name": "Railway Station", "text": ["Railroads linked the cities of Europe and sped up industry.", "In 1914 they also carried armies toward war."]},
-    {"at": [23, 20], "name": "Steam Train", "text": ["Industry gave European armies new power to move and supply troops.", "By 1914 rival alliances and an arms race had pushed Europe toward war."]}
+    {"at": [23, 20], "name": "Steam Train", "text": ["Industry gave European armies new power to move and supply troops.", "By 1914 rival alliances and an arms race had pushed Europe toward war."]},
+    {"at": [19, 22], "name": "Luggage and Mail", "text": ["In 1874 countries agreed to accept each other's stamps.", "For the first time, a letter could easily cross borders. The world was becoming more connected."]},
+    {"at": [22, 31], "name": "Army Supplies", "text": ["Mass newspapers cheered on national pride and told bad stories about rival countries.", "Factory owners also earned a lot by selling ships and weapons to governments."]}
   ]
 }

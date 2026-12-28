@@ -12,6 +12,8 @@
 // right, have lit and shaded faces, a shadow band under the eaves and some
 // texture. Ground and walls are painted in world.js.
 import { paintPeople } from '../../core/people.js';
+import { tex as paintBuilding } from '../../core/paintkit.js';
+import { BUILDINGS } from './buildings.js';
 
 // ---------------------------------------------------------------- painter
 
@@ -996,6 +998,7 @@ Object.assign(CAST, {
 });
 
 export function paintArt(scene) {
+  for (const k in BUILDINGS) paintBuilding(scene, k, ...BUILDINGS[k]);   // painted first, so they stand in for the older pictures below
   const T = (k, w, h, f, n) => tex(scene, k, w, h, f, n);
   lampPost(T);
   paintDelhi(T);

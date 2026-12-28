@@ -1,5 +1,6 @@
 // Pictures and people of chapter 12 that no other chapter has: fitted Inca stone, highland plants, pack llamas,
 // tiled rows for the far side of Cuzco, Havana and Seville, orange trees, market cloths. Rainforest things come from chapter 13.
+import { herd } from '../../core/herd.js';
 import { sh } from '../../core/paintkit.js';
 import { hash, leaves } from '../../core/land.js';
 import { houseRow, tree } from '../../core/town.js';
@@ -41,7 +42,7 @@ export const GOODS = {
   l_agave: [34, 26, p => { p.cast(4, 24, 26, 2); for (let i = 0; i < 9; i++) { const a = -Math.PI * (0.06 + i / 8 * 0.88), l = 15 + (i % 2) * 3; for (let k = 0; k < l; k++) { const w = Math.max(1, 4 - Math.floor(k / l * 4)), x = 17 + Math.cos(a) * k, y = 23 + Math.sin(a) * k; p.R(i % 2 ? '#5a8a7a' : '#4a7468', x - (w >> 1), y, w, 2); p.R('#9ac0a4', x - (w >> 1), y, 1, 1); } } }],
   l_corn: [48, 30, p => { p.cast(2, 28, 42, 2); for (let i = 0; i < 8; i++) { const x = 4 + i * 5.5, h = 18 + hash(i, 1, 6) * 8; for (let y = 0; y < h; y++) p.R('#7a9a40', x, 28 - y, 2, 1); for (let k = 0; k < 4; k++) { const y = 26 - k * h / 5, d = k % 2 ? 1 : -1; for (let q = 0; q < 6; q++) p.R(q > 3 ? '#a8c864' : '#5f8438', x + d * q, y - q * 0.6 + (q > 3 ? (q - 3) : 0), 2, 1); } p.R('#e8c050', x, 28 - h - 2, 2, 4); p.R('#e8b840', x + 2, 16, 2, 5); } }],
   l_mat: [58, 30, p => { const { R, E } = p; p.cast(2, 27, 52, 3); for (let y = 8; y < 25; y++) for (let x = 2; x < 54; x++) R(['#a83a34', '#e8c450', '#3f7a8a', '#a83a34', '#7a2f4a', '#e8dcc0'][((x >> 1) + (y > 23 ? 1 : 0)) % 13 % 6], x, y); for (const [x, c] of [[10, '#d8b080'], [22, '#e8b840'], [34, '#b0503a'], [46, '#7aa04a']]) { E('#6a4a30', x, 16, 5.4, 4); E(c, x, 14, 4.6, 2.8); E(sh(c, 0.9), x - 1, 13, 2, 1); } }],
-  l_llama: [30, 30, llama(false)], l_llama_w: [30, 30, llama(true)],
+  ...herd('l_llama'),
   l_cypress: [22, 62, p => { p.cast(5, 60, 16, 2); p.R('#5a4434', 10, 54, 3, 7); for (let y = 2; y < 56; y++) { const w = Math.min(8.5, 1 + y * 0.32) * (y > 48 ? (58 - y) / 10 : 1); for (let i = -Math.round(w); i <= w; i++) p.R(sh('#3f5e40', -i / 7 + (hash(11 + i, y >> 1, 5) - 0.5) * 1.1), 11 + i, y); } }],
   l_olive: [50, 44, p => tree(p, 50, 44, [[16, 18, 13, 10], [33, 17, 13, 10], [24, 10, 12, 8]], OLIVE, { t: 6, bark: '#7a6a5a' })],
   l_orange: [36, 48, p => { tree(p, 36, 48, [[18, 15, 14, 13], [18, 22, 13, 9]], CITRUS, { t: 4, bark: '#7a5f48' }); for (const [x, y] of [[9, 14], [15, 8], [22, 12], [27, 19], [13, 23], [20, 26], [28, 9]]) { p.R('#d8702a', x, y, 3, 3); p.R('#f8b050', x, y, 1, 1); } }],

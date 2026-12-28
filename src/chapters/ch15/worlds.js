@@ -3,7 +3,7 @@
 //   Constantinople  three levels going down to the sea: the mosque terrace, the bazaar street, the harbour
 //   Isfahan         the shah's square, sunk between tiled arcades and the workshops
 //   Mughal India    the Taj Mahal on its marble terrace, with its pool, lawns and a game board big enough to walk on
-import { land, pal, slab, cobble, earth, grass, planks, water, mix, hash, noise, step, castersOf } from '../../core/terrain.js';
+import { land, pal, slab, cobble, dirt, rut, grass, planks, water, mix, hash, noise, step, castersOf } from '../../core/terrain.js';
 import { masonry, bank } from '../../core/height.js';
 import { soft, swell, wob, ridges, hills, scatter, tuft } from '../ch3/worlds.js';
 import { GOODS as STEPPE } from '../ch3/goods.js';
@@ -25,7 +25,7 @@ const at = (k, c0, r0, c1, r1, o) => [k, (c0 + c1 + 1) * 8, (r1 + 1) * 16, c0, r
 
 // ------------------------------------------------------------ Panipat
 const DUST = pal('#8c6a46', '#a88456', '#c29e6a', '#d8b884', '#ecd4a6'), STRAW = pal('#8a7638', '#a89048', '#c2aa5c', '#d8c47a', '#ece0a4'), CRACK = pal('#7c5a3e', '#a07c54', '#ba966a', '#ceae82', '#e2c89c'), PSKY = [pal('#a8a8b0', '#b8b4b4', '#c8c0b8'), pal('#a09a88', '#b0a890', '#c0b49a'), pal('#8a8a58', '#9e9a62', '#b2aa70')];
-const dust = earth(DUST), straw = grass(STRAW, { rare: 0.999 }), plain = earth(CRACK), BANK = bank(pal('#5c3e30', '#7a5640', '#977050', '#b48c64', '#cca87c'));
+const dust = dirt(DUST), straw = grass(STRAW, { rare: 0.999 }), plain = dirt(CRACK), BANK = bank(pal('#5c3e30', '#7a5640', '#977050', '#b48c64', '#cca87c'));
 const PRISE = [{ on: [[0, 0, 39, 20]], h: 1, look: BANK, rough: 4, tread: pal('#e0c294', '#b8925e', '#8a6844'), steps: [[5, 7], [18, 21], [32, 34]] }, { on: [[0, 0, 39, 9]], h: 1, look: BANK, rough: 3, tread: pal('#e0c294', '#b8925e', '#8a6844'), steps: [[6, 7], [18, 21], [31, 32]] }];
 function panipat(S) {
   grow(S, { t: ['y_tentA', 'y_tentB', 'y_tentC', 'y_tentD', { wide: 1 }], Z: ['y_bMug'], '"': ['y_bLodi'], K: ['m_rock'], edge: 1, not: ['3,21'] }, PANIPAT); const tall = casts(S, PANIPAT); if (S.textures.exists('c15_panipatland')) return 'c15_panipatland'; const W = S.map.width, sl = swell(W, S.map.height, 70, 5), R = ridges(W, 4, 4, 6, 31), road = soft(S, ',', 'd,');
@@ -33,7 +33,7 @@ function panipat(S) {
     at(x, y, n, r, m) {
       if (y < 18) return hills(R, PSKY, pal('#b8d0e0', '#fbe8c8'), x, y, n, 18); const s = sl(x, y);
       if (y > 340) { const c = Math.abs(noise(x, y, 15, 41) - 0.5) < 0.018, foot = Math.hypot((x % 46) - 23 + wob(y, x, 9), ((y % 31) - 15) * 1.5) < 5 && hash(Math.floor(x / 46), Math.floor(y / 31), 4) > 0.45; return c || foot ? CRACK[foot ? 1 : 0] : m + s > 0.74 ? straw(x, y, n * 0.8, r, m) : plain(x, y, n * 0.9 + 0.06 + s, r, m); }
-      const p = road(x, y) + wob(x, y, 0.34) + (n - 0.5) * 0.24, ring = Math.hypot((x - 312) / 1.7, y - 130) < 62 + n * 9; if (p > 0.5) { const e = (y > 220 && y < 260 ? Math.abs(y - 240) : Math.abs(x - 320)) % 13; return Math.abs(e - 6) < 1.2 && y > 215 ? DUST[1] : dust(x, y, n * 0.86 + 0.1 + s, r, m); }
+      const p = road(x, y) + wob(x, y, 0.34) + (n - 0.5) * 0.24, ring = Math.hypot((x - 312) / 1.7, y - 130) < 62 + n * 9; if (p > 0.5) { return y > 215 && (y > 220 && y < 260 ? rut(y - 240, x, y, 13) : rut(x - 320, y, x, 13)) ? DUST[r > 0.4 ? 1 : 0] : dust(x, y, n * 0.86 + 0.1 + s, r, m); }
       const g = m * 0.8 + s + n * 0.18 + (y < 160 ? 0.12 : 0) + Math.min(0, (Math.abs(x - 320) - 260) / 900); return g > 0.62 && !ring ? straw(x, y, n * 0.86 + 0.08, r, m) : dust(x, y, n * 0.82 + s + 0.05, r, m);
     },
     then(t) { scatter(80, 31, (x, y) => tuft(t, x, y, ['#8a7638', '#b89c4c', '#d8c070', '#f0e2a4']), [14, 26, 626, 462]); scatter(26, 33, (x, y) => { t.R('#7a5a40', x, y, 3, 2); t.R('#d8bc90', x, y, 2, 1); }, [20, 170, 620, 330]); },
@@ -85,7 +85,7 @@ const ISTANBUL = {
 
 // ------------------------------------------------------------ Isfahan
 const PAVE = pal('#a8845c', '#c09a6c', '#d4b080', '#e6c898', '#f6e0b8'), SOFTE = pal('#8c6a4a', '#a8845c', '#c09c70', '#d6b688', '#ead0a6'), LAWN = pal('#3e6236', '#567e44', '#76a054', '#9cc06c', '#d0dc94'), POOL = pal('#1a6a7a', '#23808e', '#2f9aa4', '#58b8b8', '#94d8cc', '#f0fcf4'), FSKYI = [pal('#b0a0a0', '#bcaea8', '#c8bcb0'), pal('#b4987c', '#c2a688', '#d0b698'), pal('#a08a60', '#b29a6c', '#c4ac7c')];
-const pave = slab(PAVE, 16, 10, pal('#967250')[0], { worn: 1 }), softe = earth(SOFTE), lawn = grass(LAWN, { flowers: pal('#ffffff', '#e8506a', '#f0a030'), rare: 0.955 }), pool = water(POOL), BRICKW = (x, t, H, n) => t > 2 && t < 7 ? ((x + (t & 1)) % 8 < 3 ? pal('#2f9ea4')[0] : pal('#e8cfa0')[0]) : masonry(pal('#7a5438', '#a07850', '#b88e60', '#cca474', '#e0bc8c'), 9, 4)(x, t, H, n);
+const pave = slab(PAVE, 16, 10, pal('#967250')[0], { worn: 1 }), softe = dirt(SOFTE), lawn = grass(LAWN, { flowers: pal('#ffffff', '#e8506a', '#f0a030'), rare: 0.955 }), pool = water(POOL), BRICKW = (x, t, H, n) => t > 2 && t < 7 ? ((x + (t & 1)) % 8 < 3 ? pal('#2f9ea4')[0] : pal('#e8cfa0')[0]) : masonry(pal('#7a5438', '#a07850', '#b88e60', '#cca474', '#e0bc8c'), 9, 4)(x, t, H, n);
 const SRISE = [{ on: [[0, 0, 41, 20]], h: 1, look: BRICKW, tread: pal('#f0d8ac', '#c09a6c', '#8a6848'), steps: [[2, 3], [8, 10], [19, 23], [31, 34], [38, 39]] }, { on: [[0, 0, 41, 9]], h: 1, look: BRICKW, tread: pal('#f0d8ac', '#c09a6c', '#8a6848'), steps: [[2, 3], [11, 13], [18, 24], [29, 31], [38, 39]] }];
 function isfahan(S) {
   grow(S, { C: ['y_cyp', 'y_cypB'], J: ['y_rose', 'y_roseB'], edge: 0 }, ISFAHAN); const tall = casts(S, ISFAHAN); if (S.textures.exists('c15_isfahanland')) return 'c15_isfahanland'; const W = S.map.width, sl = swell(W, S.map.height, 60, 5), sq = soft(S, 'fl', 'd,gfl'), gr = soft(S, 'gl', 'd,gfl'), R = ridges(W, 4, 4, 6, 13);
@@ -115,7 +115,7 @@ const ISFAHAN = {
 
 // ------------------------------------------------------------ Mughal India
 const GREEN = pal('#2e5c34', '#427a40', '#5e9a4e', '#86bc64', '#c0dc8c'), SAND = pal('#96603c', '#b07a4e', '#c89464', '#deb080', '#f0cca0'), REDP = pal('#8a3e2c', '#a24e38', '#b86046', '#cc785a', '#e09878'), WHITE = pal('#c8bcc8', '#dad0d6', '#eae2e2', '#f6f0ec', '#fffcf6'), JUMNA = pal('#2c5c68', '#38707a', '#4a8890', '#6aa6a4', '#a0cabc', '#f4faee'), PLW = pal('#1c5a70', '#246e84', '#2f8698', '#4ea4b0', '#8accc8', '#f4fcf8'), GSKY = [pal('#b0aebc', '#beb8c0', '#ccc4c4'), pal('#a0a89c', '#aeb4a4', '#bec0ae'), pal('#8a9a70', '#9cac7c', '#b0bc8c')];
-const green = grass(GREEN, { flowers: pal('#ffffff', '#f07a9a', '#f0b840'), rare: 0.975 }), sandy = earth(SAND), redp = slab(REDP, 14, 9, pal('#74322a')[0], { worn: 1 }), white = slab(WHITE, 16, 12, pal('#b4a8b8')[0], {}), jumna = water(JUMNA), plw = water(PLW);
+const green = grass(GREEN, { flowers: pal('#ffffff', '#f07a9a', '#f0b840'), rare: 0.975 }), sandy = dirt(SAND), redp = slab(REDP, 14, 9, pal('#74322a')[0], { worn: 1 }), white = slab(WHITE, 16, 12, pal('#b4a8b8')[0], {}), jumna = water(JUMNA), plw = water(PLW);
 const MRISE = [{ on: [[14, 0, 29, 10]], h: 1, look: (x, t, H, n) => t < 3 ? WHITE[4] : t > 11 ? REDP[t === 12 ? 4 : 1] : (x % 16 > 3 && x % 16 < 13 && t > 4) ? ((x % 16 < 5 || x % 16 > 11) ? WHITE[1] : pal('#b0a0b4')[0]) : WHITE[2], tread: pal('#fffaf4', '#dcd0d6', '#a898ac'), steps: [[17, 19], [25, 27]] }];
 // a flower bed: leafy clumps, with blooms of all sizes that drift from one color to the next
 const BLOOM = [pal('#c03a5c', '#f0708c', '#ffc0c8'), pal('#d0c0c0', '#fbf0e4', '#fff8c0'), pal('#d07a24', '#f6b03c', '#fff0a0'), pal('#8a5ab0', '#b88ad8', '#f0dcf8')];

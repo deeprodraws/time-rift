@@ -271,3 +271,4 @@ export const BUILDINGS = {
   b_frE: cruck(70, { wall: LIMEW('#ecd8ac', 29, 0.2), crucks: 1, door: '#4a6a8a', lit: 11, straw: '#c0a05c', peak: 0.16, more: (b, F, t) => { barrel(b, 40, F - 10, 7); barrel(b, 4, F - 10, 7); b.leaf(9, t - 2, 38, 6, '#7a4a8a'); } }),
 };
 export { banded, leadDome, ringWin };   // shared with chapter 2
+export { logWall, carved, plankDoor, boards, woodpile };   // shared with chapter 21

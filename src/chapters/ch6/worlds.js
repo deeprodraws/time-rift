@@ -4,7 +4,7 @@
 //   Constantinople  a rosy smoky evening, a marble terrace over the city, the sea wall with its water gates
 //   Russia          golden birches and dark firs, a log fort on the river bluff
 //   Amiens          pale spring sun, the cathedral on its terrace, vines on the slope below
-import { land, pal, slab, cobble, earth, grass, planks, water, mix, hash, noise, step, castersOf, stamp } from '../../core/terrain.js';
+import { land, pal, slab, cobble, dirt, earth, grass, planks, water, mix, hash, noise, step, castersOf, stamp } from '../../core/terrain.js';
 import { masonry, bank } from '../../core/height.js';
 import { roadMap } from '../../core/land.js';
 import { FOLK, NEW, pick } from './goods.js';
@@ -27,7 +27,7 @@ const edge = (x, W) => Math.min(x, W - 1 - x);
 
 // ------------------------------------------------------------ London
 const MUD = pal('#6a5248', '#806456', '#967a66', '#ac9078', '#c4aa8e'), STONES = pal('#76706e', '#8a8480', '#a09890', '#b6aca0', '#ccc2b2'), GREEN = pal('#465a36', '#5a703e', '#748848', '#92a058', '#b4b86c'), THAMES = pal('#34504e', '#42625c', '#54766a', '#6c8e7a', '#8eaa8e', '#dce4cc'), DOCK = pal('#4a3a34', '#6c5446', '#866a56', '#a08268', '#b89a7c');
-const mud = earth(MUD), lane = cobble(STONES, pal('#5e5654')[0], 5), green = grass(GREEN, { flowers: pal('#e8a04a', '#d8643a', '#f0dc9a'), rare: 0.975 }), thames = water(THAMES), dock = planks(DOCK, 6), flags = slab(STONES, 15, 9, pal('#5e5654')[0], { moss: pal('#6e7a50')[0] });
+const mud = dirt(MUD), lane = cobble(STONES, pal('#5e5654')[0], 5), green = grass(GREEN, { flowers: pal('#e8a04a', '#d8643a', '#f0dc9a'), rare: 0.975 }), thames = water(THAMES), dock = planks(DOCK, 6), flags = slab(STONES, 15, 9, pal('#5e5654')[0], { moss: pal('#6e7a50')[0] });
 const LFACE = masonry(pal('#5c5658', '#78706e', '#8e8680', '#a49a90', '#bcb0a2'), 12, 7), LTREAD = pal('#d8cebc', '#a0968a', '#5a5054'), LWALL = pal('#6a6466', '#8a8280', '#a29a94', '#b8b0a6', '#d0c8ba');
 const LRISE = [
   { on: [[0, 0, 45, 21]], h: 1, look: LFACE, tread: LTREAD, steps: [[4, 7], [13, 16], [20, 25], [31, 34], [39, 42]] },
@@ -76,7 +76,7 @@ const LONDON = {
 
 // ------------------------------------------------------------ England in Godric's day
 const MEAD = pal('#3e6a3a', '#528244', '#6c9c4c', '#8eb65a', '#b8d478'), LOAM = pal('#7a5a42', '#90704e', '#a8875e', '#bc9e72', '#d2b88c'), SEA = pal('#2c5a74', '#3a708a', '#4f8a9e', '#6ca6b0', '#98c6c4', '#f4fcf4'), CORN = pal('#8a6a30', '#b08a3c', '#cca64a', '#e4c464', '#f6e090'), SOD = pal('#5e4232', '#74523c', '#8c664a', '#a27c5a');
-const mead = grass(MEAD, { flowers: pal('#ffffff', '#f8e060', '#e890b0', '#a8b8f0'), rare: 0.965 }), loam = earth(LOAM), sea = water(SEA), ESTONE = pal('#8c8478', '#a0968a', '#b4aa9a', '#c8beac', '#dcd2be'), yard = cobble(ESTONE, pal('#7c6c58')[0], 5);
+const mead = grass(MEAD, { flowers: pal('#ffffff', '#f8e060', '#e890b0', '#a8b8f0'), rare: 0.965 }), loam = dirt(LOAM), sea = water(SEA), ESTONE = pal('#8c8478', '#a0968a', '#b4aa9a', '#c8beac', '#dcd2be'), yard = cobble(ESTONE, pal('#7c6c58')[0], 5);
 const EBANK = bank(pal('#5e4636', '#785a42', '#947254', '#ae8c68', '#c8a880')), ETREAD = pal('#e0cca0', '#a48660', '#5a4234');
 const ERISE = [{ on: [[0, 0, 39, 7], [32, 8, 39, 18]], h: 1, look: EBANK, rough: 4, tread: ETREAD, steps: [[4, 6], [9, 11], [34, 36]], side: [{ at: 'w', rows: [9, 10], w: 2 }] }];
 ERISE.sky = 20;
@@ -121,7 +121,7 @@ const ENGLAND = {
 
 // ------------------------------------------------------------ Constantinople
 const MARB = pal('#b8a0a0', '#ccb4ac', '#dec8ba', '#ecdaca', '#f8ecdc'), PAVE = pal('#8e7476', '#a48884', '#b89c92', '#ccb0a2', '#dec6b4'), DUSTY = pal('#9a7468', '#b08a78', '#c49e88', '#d6b49a', '#e6cab0'), BOS = pal('#2f4c78', '#3d6290', '#5580a8', '#7aa0ba', '#b8b8c4', '#fce8d8');
-const marble = slab(MARB, 18, 11, pal('#94787c')[0], { worn: 1 }), street = slab(PAVE, 14, 8, pal('#70565c')[0]), dusty = earth(DUSTY), bos = water(BOS), garden = grass(pal('#3e5a44', '#507050', '#6c8a58', '#8ea468', '#b4bc80'), { flowers: pal('#e85a7a', '#f8e0a0', '#ffffff'), rare: 0.96 });
+const marble = slab(MARB, 18, 11, pal('#94787c')[0], { worn: 1 }), street = slab(PAVE, 14, 8, pal('#70565c')[0]), dusty = dirt(DUSTY), bos = water(BOS), garden = grass(pal('#3e5a44', '#507050', '#6c8a58', '#8ea468', '#b4bc80'), { flowers: pal('#e85a7a', '#f8e0a0', '#ffffff'), rare: 0.96 });
 const CWALL = pal('#8a6e6c', '#a48882', '#bea298', '#d4baaa', '#ead4c0'), CRED = pal('#7a3e3a', '#944c42', '#ac5e4e', '#c0745e'), stoneC = masonry(CWALL, 11, 5), brickC = masonry(pal('#6e3634', '#8c463e', '#a45648', '#b86a56', '#ca8068'), 7, 3);
 const CFACE = (x, t, H, n) => (t % 12 < 5 ? brickC : stoneC)(x, t, H, n), CTREAD = pal('#fff0dc', '#cbb0a2', '#7a5c62');
 const CRISE = [
@@ -170,7 +170,7 @@ const CONSTANTINOPLE = {
 
 // ------------------------------------------------------------ Russia under the Tatars
 const TAIGA = pal('#5a5a36', '#70703e', '#8a864a', '#a89c58', '#c8b870'), RMUD = pal('#5e4a42', '#74594c', '#8c6e5a', '#a4866c', '#bea284'), RIVER = pal('#2c4860', '#395c74', '#4c7488', '#6890a0', '#94b4bc', '#e8f0f0'), RSAND = pal('#94806c', '#a8927a', '#bca68a', '#d0ba9c');
-const taiga = grass(TAIGA, { flowers: pal('#dc9038', '#c85a34', '#ecd272'), rare: 0.97 }), rmud = earth(RMUD), river = water(RIVER), shingle = earth(RSAND), moss = grass(pal('#465c44', '#58704a', '#6e8652', '#8a9c60', '#aab478'));
+const taiga = grass(TAIGA, { flowers: pal('#dc9038', '#c85a34', '#ecd272'), rare: 0.97 }), rmud = dirt(RMUD), river = water(RIVER), shingle = earth(RSAND), moss = grass(pal('#465c44', '#58704a', '#6e8652', '#8a9c60', '#aab478'));
 const RBANK = bank(pal('#4a3a3a', '#64504a', '#7e665a', '#9a806e', '#b89c86')), RTREAD = pal('#d0ac7c', '#946e4c', '#4c3630');
 const RRISE = [
   { on: [[0, 0, 39, 21]], h: 1, look: RBANK, rough: 4, tread: RTREAD, steps: [[3, 6], [19, 22], [31, 33]] },
@@ -213,7 +213,7 @@ const RUS = {
 
 // ------------------------------------------------------------ Amiens and the schools of Paris
 const PRE = pal('#4c7a4a', '#629450', '#80ae5c', '#a2c670', '#c8de90'), CHALK = pal('#b8a07c', '#ccb48e', '#dcc8a2', '#eadab8', '#f6ead0'), PARVIS = pal('#c4b494', '#d4c4a4', '#e2d4b6', '#eee2c8', '#f8f0dc');
-const pre = grass(PRE, { flowers: pal('#f4a8c0', '#ffffff', '#f8e070', '#a8a8f0'), rare: 0.96 }), chalk = earth(CHALK), parvis = slab(PARVIS, 16, 10, pal('#a89878')[0]), vineSoil = earth(pal('#8a6a50', '#a08060', '#b49674', '#c8ac8a'));
+const pre = grass(PRE, { flowers: pal('#f4a8c0', '#ffffff', '#f8e070', '#a8a8f0'), rare: 0.96 }), chalk = dirt(CHALK), parvis = slab(PARVIS, 16, 10, pal('#a89878')[0]), vineSoil = dirt(pal('#8a6a50', '#a08060', '#b49674', '#c8ac8a'));
 const FFACE = masonry(pal('#94826a', '#b09c80', '#c6b294', '#d8c6a8', '#ecdcc0'), 12, 7), FTREAD = pal('#fff6e0', '#d0bc98', '#847058'), FBANK = bank(pal('#6e5c44', '#8a7454', '#a68e68', '#c0a880', '#d8c49c'));
 const FRISE = [
   { on: [[0, 0, 35, 19]], h: 1, look: FBANK, rough: 3, tread: FTREAD, steps: [[6, 9], [17, 20], [28, 31]] },
