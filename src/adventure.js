@@ -5,6 +5,7 @@
 import MenuScene from './scenes/MenuScene.js';
 import BattleScene from './scenes/BattleScene.js';
 import ArenaScene from './fight/arena.js';
+import BossFightScene from './bossfight/BossFightScene.js';
 import ResultsScene from './scenes/ResultsScene.js';
 import CutsceneScene from './scenes/CutsceneScene.js';
 import WorldScene from './scenes/WorldScene.js';
@@ -21,7 +22,7 @@ import { peopleSteps } from './core/people.js';
 import { initProgress } from './progress/index.js';
 
 // In drawing order: a later scene is drawn over an earlier one.
-export const SCENES = [MenuScene, LobbyScene, HubScene, TavernScene, CutsceneScene, WorldScene, BattleScene, ArenaScene, ResultsScene, Ch1WorldScene, SailScene, C4FieldScene, Ch3World, InteriorScene, Unit1Scene, Unit2Scene, Unit3Scene, Unit4Scene, Unit5Scene, Unit6Scene, Unit7Scene, Unit8Scene, Unit9Scene, Unit9bScene];
+export const SCENES = [MenuScene, LobbyScene, HubScene, TavernScene, CutsceneScene, WorldScene, BattleScene, ArenaScene, BossFightScene, ResultsScene, Ch1WorldScene, SailScene, C4FieldScene, Ch3World, InteriorScene, Unit1Scene, Unit2Scene, Unit3Scene, Unit4Scene, Unit5Scene, Unit6Scene, Unit7Scene, Unit8Scene, Unit9Scene, Unit9bScene];
 
 // These paint their chapter's art once, as soon as they are added, and leave. They
 // go before all other painting, which skips what is there.

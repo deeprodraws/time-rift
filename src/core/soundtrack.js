@@ -133,7 +133,7 @@ export function trackFor(name) {
       const data = s.next && s.next.data;
       const chapter = data && (data.chapter || (data.cfg && data.cfg.chapter));
       if (chapter) return (CHAPTERS[chapter.id] || {}).story || name;
-    } else if (key === 'Battle' || key === 'Arena') {
+    } else if (key === 'Battle' || key === 'Arena' || key === 'BossFight') {
       const chapter = s.cfg && s.cfg.chapter;
       if (chapter) return (name === 'battle' && (CHAPTERS[chapter.id] || {}).boss) || name;
     } else if (s.chapter && s.chapter.world) {

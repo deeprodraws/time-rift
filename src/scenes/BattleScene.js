@@ -8,6 +8,7 @@
 // front of the boss, a spreading danger, or the boss opening up. Every so often
 // a History Strike asks the whole team one textbook question.
 
+import { hasBossFight } from '../bossfight/index.js';
 import { roomEmotes } from '../net/Emotes.js';
 import { testOn, skipButton } from '../core/testmode.js';
 import { W, H, BOX, CLASSES, BALANCE as B } from '../config.js';
@@ -50,6 +51,7 @@ export default class BattleScene extends Phaser.Scene {
   init(cfg) { this.cfg = cfg; }
 
   create() {
+    if (!this.cfg.review && hasBossFight(this.cfg.chapter.id)) { this.scene.start('BossFight', this.cfg); return; }
     // A chapter can bring its own boss arena. Rooms still use this screen.
     if (this.cfg.mode === 'local' && !this.cfg.review && this.cfg.chapter.code && this.cfg.chapter.code.arena) { this.scene.start('Arena', this.cfg); return; }
     fitCamera(this);

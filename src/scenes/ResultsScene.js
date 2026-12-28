@@ -90,7 +90,7 @@ export default class ResultsScene extends Phaser.Scene {
       const m = missed[start + i];
       if (!m) { line.setText(''); return; }
       const times = m.count > 1 ? `(x${m.count}) ` : '';
-      const sep = m.kind === 'causeEffect' ? ' -> ' : m.kind === 'timeline' ? ', ' : ' = ';
+      const sep = m.kind === 'causeEffect' ? ' -> ' : m.kind === 'timeline' ? ', ' : m.kind === 'boss' ? ' ' : ' = ';
       line.setText(truncate(`${times}${m.label}${sep}${m.detail}`, 130));
     });
   }

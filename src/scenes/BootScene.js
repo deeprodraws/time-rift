@@ -15,15 +15,16 @@ export default class BootScene extends Phaser.Scene {
     this.scene.setVisible(false);
     setLoader(this);
     const demo = window.TR_DEMO === 'codex', first = firstScene(location.search);
+    const boss = /[?&]boss=\d/.test(location.search);     // ?boss=3: straight to that chapter's fight, for testing
     const say = (pct, text) => window.trLoad && window.trLoad(pct, text);
     try {
-      if (demo || first !== 'Front') {
+      if (demo || boss || first !== 'Front') {
         hurry(true);
         say(60, 'Opening the rift...');
         await need('adventure');
         hurry(false);
         if (demo) (await import('../progress/demo.js')).startCodexDemo(this);
-        else this.scene.start(first);
+        else if (!(boss && await this.openBoss())) this.scene.start(first);
       } else {
         say(70, 'Loading pictures...');
         const data = ['entries', 'prompts'].map(n => ['json', 'arena' + n[0].toUpperCase() + n.slice(1), `data/arena/${n}.json`]);
@@ -38,6 +39,14 @@ export default class BootScene extends Phaser.Scene {
       return;
     }
     if (window.trLoaded) window.trLoaded();
+  }
+
+  // Imported here, because the front page must not pull in the fights.
+  async openBoss() {
+    const [{ askedBoss }, { startChapter }] = await Promise.all([import('../bossfight/index.js'), import('../core/launch.js')]);
+    const meta = this.cache.json.get('chapterIndex').chapters.find(c => c.id === askedBoss());
+    if (meta) await startChapter(this, meta, 'knight', { story: false });
+    return !!meta;
   }
 
   // ---------- files ----------
