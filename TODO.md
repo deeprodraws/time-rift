@@ -91,6 +91,7 @@ Branch in brackets. Tick only when fixed and seen in a picture.
 - [x] Today's Dive only asks about chapters class has covered: CURRENT_CHAPTER in src/front.js, now 15
 - [x] Share button copies your score
 - [x] Deep Archive holds 2 to 10 players, everyone picks a hero, Krillion's hearts and retry rules, faster turns from 5 players (2026-12-25)
+- [x] Make 6 new heroes for the Deep Archive
 - [ ] More heroes: SpriteLabs makes them. Then rides, seated poses, cutscene close-ups, one joining cutscene, boss roles with the boss rework
 - [x] Deep Archive is online only, 2 to 4 friends, with a Host page and a Join page; solo play is The Descent (2026-12-25). A player who left can no longer win
 - [x] Front page opens first, the adventure loads behind it (2026-12-24): about 3 seconds on a slowed browser, was 15 to 18. src/core/stages.js; run tools/test_front.mjs after changing what the front page imports
