@@ -104,7 +104,7 @@ D reads this list on a live page (`C:\Users\mikic\TimeRiftTodo\Open to-do list.c
   <!-- was: Separate music for the minigames -->
 - [ ] Listen to the new gallop sound on the review page
   <!-- was: SFX: D listens to the new gallop -->
-- [ ] Add the chapter 17 echo sounds to the game
+- [x] Add the chapter 17 echo sounds to the game
   <!-- was: SFX: chapter 17 echoes -->
 - [ ] Sounds for the minigames and the Knowledge Arena
   <!-- was: SFX for the minigames and the Knowledge Arena -->

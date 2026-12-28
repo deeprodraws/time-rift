@@ -728,7 +728,7 @@ export default class WorldScene extends Phaser.Scene {
     z.rows[z.q.answer].setFillStyle(0x1f6b3a);
     if (!ok) z.rows[i].setFillStyle(0x7a1f2a);
     if (z.q.reveal) z.q.reveal.forEach((str, k) => { const l = z.labels[k].setText(str); for (let fs = 14; l.height > z.rows[k].height - 2 && fs >= 10; fs -= 2) l.setFontSize(fs); });
-    sfx.play(ok ? 'ok' : z.q.soft ? 'talk' : 'bad');   // soft: an echo, which explains the answer itself
+    sfx.play(ok ? 'ok' : z.q.soft ? 'echoKind' : 'bad');   // soft: an echo, which explains the answer itself
     this.time.delayedCall(ok ? (z.q.reveal ? 1500 : 800) : z.q.soft ? 1300 : 2400, () => {
       z.root.destroy(true);
       this.quiz = null;

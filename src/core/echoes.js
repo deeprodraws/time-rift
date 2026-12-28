@@ -31,6 +31,7 @@ import { makeChoices } from '../data/choices.js';
 import { W } from '../config.js';
 
 const TILE = 16, REACH = 30;
+const HEAR = 76, AWAY = 150;   // you hear one from HEAR, and again only after you have been AWAY
 const COMBO = 12;   // the same as a wisp
 
 const eidOf = (area, def) => `echo:${area}:${def.id}`;
@@ -95,9 +96,16 @@ function updateEchoes(S, time) {
     if (e.ghost) { if (!e.solved) flicker(e.ghost, time); drawGhost(S, e); }
     if (!e.solved && S.state.taken[e.eid]) { e.solved = true; fadeGhost(S, e); }   // a teammate helped this one
   }
+  if (!S.busy()) S.echoes.forEach(o => listen(S, o));
   const e = S.busy() ? null : nearEcho(S);
   S.echoHint.setVisible(!!e);
   if (e) S.echoHint.setPosition(Math.round(S.sx(e.x)), Math.round(S.sy(e.y - 48)));
+}
+
+// A faint shimmer as you come close, once a visit.
+function listen(S, e) {
+  if (e.heard) e.heard = S.near(e, AWAY);
+  else if (!e.solved && S.near(e, HEAR)) { e.heard = true; sfx.play('echoNear'); }
 }
 
 // The echo you could help right now. People standing nearer come first.
@@ -127,7 +135,7 @@ function help(S, e) {
   if (e.solved || S.busy() || !S.near(e, REACH)) return;
   const q = question(S, e);
   if (!q) return;
-  sfx.play('talk');
+  sfx.play('echoSpeak');
   S.dialog.say([{ name: e.def.name, text: q.lead }], () => ask(S, e, q));
 }
 
@@ -166,7 +174,7 @@ function solve(S, e, q) {
   e.solved = true;
   S.state.taken[e.eid] = 1;
   S.apply({ charge: COMBO });   // also saves
-  sfx.play('heal');
+  sfx.play('echoRemember');
   burst(S, S.sx(e.x), S.sy(e.y - 14), 0xbfeaff, 10, 26);
   S.tweens.add({ targets: e.ghost.img, alpha: 1, duration: 900 });
   S.dialog.say([{ name: e.def.name, text: q.said }], () => {
@@ -176,6 +184,7 @@ function solve(S, e, q) {
 }
 
 function fadeGhost(S, e) {
+  if (S.near(e, AWAY)) sfx.play('echoFade');     // not when a teammate far away helped it
   S.tweens.add({ targets: e.ghost, y: e.y - 12, duration: 2200 });
   S.tweens.add({ targets: e.ghost.img, alpha: 0, duration: 2200, onComplete: () => removeGhost(e) });
 }
