@@ -1,0 +1,134 @@
+{
+ "harbor": [
+  {
+   "id": "cook",
+   "at": [
+    13,
+    4
+   ],
+   "look": {
+    "skin": "fair",
+    "tunic": "#f1ece0",
+    "legs": "#5a6a7a",
+    "hat": "scarf",
+    "hatCol": "#a83a2e",
+    "hair": "#3a2418",
+    "beard": "#3a2418",
+    "sash": "#a83a2e",
+    "item": "tray"
+   },
+   "name": "A ship's cook",
+   "asker": "The cook",
+   "questions": [
+    {
+     "cause": "Small oar ships could not cross oceans",
+     "page": "253",
+     "why": "The ships with oars came from the Mediterranean trade and could not go far into the oceans.",
+     "lead": "I first cooked on a small ship with oars. It was never meant for the ocean. What did the shipbuilders do?",
+     "said": "Yes, round and deep. At last my pots stayed where I put them. Mostly."
+    },
+    {
+     "cause": "Caravels mixed new combinations of sails",
+     "page": "254",
+     "why": "With such sails and better hulls, ships could cross the open ocean and leave the coast behind.",
+     "lead": "A caravel came in, and we all went down to stare at her sails. What could she do that we could not?",
+     "said": "Yes, almost any wind would do. I had always blamed the wind for being late to supper."
+    },
+    {
+     "cause": "Weary sailors refused to go on past the Cape",
+     "page": "254",
+     "why": "Portugal wanted its own way to the cloth and spices of India, but the crew had had enough.",
+     "lead": "We got around the bottom of Africa in 1488. We were so tired, and nobody wanted to go on. What happened?",
+     "said": "Yes, we went home. We were so close. I still wonder what India smells like."
+    }
+   ]
+  }
+ ],
+ "potosi": [
+  {
+   "id": "minecook",
+   "at": [
+    9,
+    9
+   ],
+   "look": {
+    "skin": "brown",
+    "robe": "#5a4a7a",
+    "hat": "brim",
+    "hatCol": "#6a4a3a",
+    "hair": "#1e1a24",
+    "tresses": "#1e1a24",
+    "trim": "#d8a03a",
+    "sash": "#a83a4a",
+    "collar": "#e8dcc0"
+   },
+   "name": "A miner's sister",
+   "asker": "The sister",
+   "questions": [
+    {
+     "cause": "The Spanish needed labor for Potosi",
+     "page": "252",
+     "why": "By 1600 there were 150,000 miners here, and more than a third of them had been drafted.",
+     "lead": "There was so much silver here, and never enough hands to dig it out. What did the Spanish do about that?",
+     "said": "Yes, the draft. They called my brother's name. I had packed his things before he said a word."
+    },
+    {
+     "cause": "The crown kept a fifth of colonial silver",
+     "page": "252",
+     "why": "That fifth was the main thing the crown gained from its colonies. Most silver went on to other lands.",
+     "lead": "The king of Spain never came to see us here, but one part in five was his. What did he do with it?",
+     "said": "Yes, armies and grand buildings. My roof leaked the whole time. I would have started there."
+    },
+    {
+     "cause": "Native Americans had no immunity to smallpox",
+     "page": "258",
+     "why": "They had never been exposed to diseases such as smallpox and measles from Africa and Eurasia.",
+     "lead": "My grandmother had many brothers and sisters. I never met even one. What had the new sickness done?",
+     "said": "Yes, more than half of us. She used to say their names before she slept. I know them all."
+    }
+   ]
+  }
+ ],
+ "macao": [
+  {
+   "id": "loader",
+   "at": [
+    16,
+    4
+   ],
+   "look": {
+    "skin": "fair",
+    "tunic": "#4a6a7a",
+    "legs": "#3a4458",
+    "hat": "kasa",
+    "hair": "#1e1a24",
+    "sash": "#c8b48a"
+   },
+   "name": "A dock worker",
+   "asker": "The dock worker",
+   "questions": [
+    {
+     "cause": "The Ming required taxes in silver",
+     "page": "252",
+     "why": "Each payment was worth more, so fewer were needed. People called it one whip of the lash.",
+     "lead": "I used to dread the tax collector's knock. Then we had to pay him in silver. What changed?",
+     "said": "Yes, he came less often. I almost missed him. No, I did not."
+    },
+    {
+     "cause": "American corn spread to China",
+     "page": "260",
+     "why": "The long rise began in the seventeenth century, and the new American crops played a key role.",
+     "lead": "Corn came to us from across the ocean. My mother did not trust it. What came of it in the end?",
+     "said": "Yes, more and more of us. My mother grew it for years. She never said she had been wrong."
+    },
+    {
+     "cause": "The Chinese government kept strong control",
+     "page": "264",
+     "why": "A coastal navy backed up the government, and only a limited trade was allowed at all.",
+     "lead": "The Europeans took ports in many lands. Our government would not let them. What came of that?",
+     "said": "Yes, all of it through this one little place. That is why my back hurts."
+    }
+   ]
+  }
+ ]
+}

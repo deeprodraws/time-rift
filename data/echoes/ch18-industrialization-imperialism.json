@@ -1,0 +1,185 @@
+{
+ "calcutta": [
+  {
+   "id": "clerk",
+   "at": [
+    2,
+    18
+   ],
+   "name": "A Bengali clerk",
+   "asker": "The clerk",
+   "look": {
+    "item": "book",
+    "skin": "tan",
+    "robe": "#f1ece0",
+    "hat": "none",
+    "hair": "#1e1a24",
+    "moustache": "#1e1a24",
+    "sash": "#c8b48a",
+    "collar": "#c8b48a"
+   },
+   "questions": [
+    {
+     "cause": "Nabobs cheated the Company and squeezed the peasants",
+     "page": "496",
+     "why": "In 1770 as many as a third of Bengal's people died. Parliament could not ignore that.",
+     "lead": "My grandmother told me about the nabobs, and how they cheated everyone. How did it end?",
+     "said": "Yes, the famine, and then new rules. She never forgave the nabobs."
+    },
+    {
+     "cause": "Evangelicals and Utilitarians pushed for reform",
+     "page": "498",
+     "why": "They wanted big changes in Indian society. Indian leaders such as Ram Mohan Roy also worked against sati.",
+     "lead": "I copied letters for the reformers, hundreds of letters. What did they lead to?",
+     "said": "Yes, I remember now. My sister was a widow. She lived to be very old."
+    },
+    {
+     "cause": "Western schools gave colonized elites a common language",
+     "page": "497",
+     "why": "Students from many groups came to share the same ideas, and later the same complaints, such as lower pay.",
+     "lead": "I learned English beside boys from many families. What did schools like that lead to?",
+     "said": "Yes, us! First they taught us to copy their letters. Then we wrote our own."
+    },
+    {
+     "term": "Lord Charles Cornwallis",
+     "page": "496",
+     "wrong": [
+      "Historian who pushed for English schools in India",
+      "Philosopher who backed the Utilitarian reformers",
+      "Indian leader who worked with the British to end sati"
+     ],
+     "why": "In the 1790s he cleaned up the courts and cut the power of local British officials.",
+     "lead": "My father was a clerk too, under Lord Cornwallis. I have the name but not the man. Who was he?",
+     "said": "Yes, the reformer. Father said his office had never been so honest.",
+     "ask": "Who was Lord Cornwallis?"
+    }
+   ]
+  }
+ ],
+ "delhi": [
+  {
+   "id": "cook",
+   "at": [
+    25,
+    24
+   ],
+   "name": "An army cook",
+   "asker": "The cook",
+   "look": {
+    "item": "tray",
+    "skin": "brown",
+    "tunic": "#e8dcc0",
+    "legs": "#8a7a5a",
+    "hat": "turban",
+    "hatCol": "#d8c8a0",
+    "beard": "#1e1a24",
+    "sash": "#7a3a2e"
+   },
+   "questions": [
+    {
+     "cause": "New rifle cartridges were greased with cow and pig fat",
+     "page": "499",
+     "why": "Cow fat was unclean to high-caste Hindus, and pig fat was hateful to Muslims.",
+     "lead": "I cooked for the regiment. One day they talked only about the new cartridges. What came of it?",
+     "said": "Yes, they rose. My pots were still on the fire."
+    },
+    {
+     "cause": "Sikh regiments refused to join the Great Rebellion",
+     "page": "499",
+     "why": "More troops came from Britain too, and the risings were scattered, with little planning between them.",
+     "lead": "We kept asking if the Sikh regiments would join us. They would not. What did that lead to?",
+     "said": "Yes, we lost. I set out bowls for everyone that night. Few came back."
+    },
+    {
+     "term": "Sepoys",
+     "page": "492, 493",
+     "wrong": [
+      "Indian princes who kept their thrones",
+      "British agents at the courts of Indian rulers",
+      "Company officials who got rich quickly in India"
+     ],
+     "why": "They wore uniforms and drilled the European way, and European officers commanded them.",
+     "lead": "I fed a thousand sepoys a day. I can still see them in line. Who were they?",
+     "said": "Yes, my boys. They always wanted more bread.",
+     "ask": "Who were the sepoys?"
+    },
+    {
+     "term": "Princely States",
+     "page": "494",
+     "wrong": [
+      "Lands in India that the British ruled directly",
+      "Lands on Java that the Dutch controlled from Batavia",
+      "Lands in Hawaii where missionary families farmed"
+     ],
+     "why": "The British were happy to leave these rulers on their thrones, as long as they obeyed.",
+     "lead": "I was born in one of the Princely States, before the army. What were they?",
+     "said": "Yes, that was home. We had our own prince, and a British gentleman who told him what to do.",
+     "ask": "What were the Princely States?"
+    }
+   ]
+  }
+ ],
+ "honolulu": [
+  {
+   "id": "farmer",
+   "at": [
+    29,
+    4
+   ],
+   "name": "A Hawaiian farmer",
+   "asker": "The farmer",
+   "look": {
+    "skin": "brown",
+    "tunic": "#c8b48a",
+    "legs": "#8a6a42",
+    "hat": "band",
+    "hatCol": "#5aa84a",
+    "hair": "#1e1a24",
+    "sash": "#5aa84a",
+    "boots": "#7a4a2e"
+   },
+   "questions": [
+    {
+     "cause": "Pacific islanders had no immunity to new diseases",
+     "page": "511",
+     "why": "The islands had been cut off for so long that these diseases were new to the people.",
+     "lead": "This valley was full of families when I was small. Then sickness came. What did it do?",
+     "said": "Yes. So many were gone. I kept the empty gardens weeded, in case they came home."
+    },
+    {
+     "cause": "Sugar planters wanted outright U.S. control of Hawaii",
+     "page": "514",
+     "why": "They thought their business needed American rule. Congress took over the islands in 1898.",
+     "lead": "Sugar grew right up to my fence. The planters wanted America to rule here. What did that lead to?",
+     "said": "Yes, our ruler lost the throne. We sang the old songs that night, very quietly."
+    },
+    {
+     "term": "Kamehameha",
+     "page": "513",
+     "wrong": [
+      "Hawaiian ruler who was deposed by the planters",
+      "British captain who was killed in Hawaii",
+      "Zulu leader whose army beat the British"
+     ],
+     "why": "British visits convinced him that some Western ways could help him unite the islands. He won by 1810.",
+     "lead": "My great-grandfather fought beside Kamehameha. I used to know all the stories. Who was he?",
+     "said": "Yes, one kingdom! Great-grandfather told that story every single night.",
+     "ask": "Who was Kamehameha?"
+    },
+    {
+     "term": "Captain James Cook",
+     "page": "513",
+     "wrong": [
+      "Missionary who bought land and grew sugar",
+      "American officer who posted troops in Honolulu",
+      "Prince who won a united Hawaiian kingdom"
+     ],
+     "why": "He came from 1777 to 1779. He was welcomed, but after some misunderstandings he was killed there.",
+     "lead": "The old people told me about Captain Cook and his ships. Who was he?",
+     "said": "Yes, him. After his ships, more always came.",
+     "ask": "Who was Captain Cook?"
+    }
+   ]
+  }
+ ]
+}

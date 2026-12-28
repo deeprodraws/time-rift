@@ -2165,7 +2165,7 @@
        "talk": [
         {
          "lines": [
-          "The Cerro, the silver mountain of Potosi. Inside runs an enormous vein of ore.",
+          "This is the silver mountain of Potosi. Inside runs an enormous vein of ore.",
           "We need every pair of hands. Take a torch and bring me 5 loads of ore. Mind your light. Relight it at the wall torches."
          ],
          "if": [
@@ -2444,7 +2444,7 @@
     }
    },
    "mine": {
-    "name": "Inside the Cerro",
+    "name": "Inside the Silver Mountain",
     "sub": "Working by torchlight",
     "clouds": false,
     "tint": [

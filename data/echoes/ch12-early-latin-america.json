@@ -1,0 +1,134 @@
+{
+ "havana": [
+  {
+   "id": "shipcarpenter",
+   "at": [
+    13,
+    4
+   ],
+   "look": {
+    "skin": "tan",
+    "tunic": "#e8dcc0",
+    "legs": "#5a6a8a",
+    "hat": "scarf",
+    "hatCol": "#3a5a8a",
+    "hair": "#1e1a24",
+    "moustache": "#1e1a24",
+    "sash": "#a83a2e",
+    "item": "hammer"
+   },
+   "name": "A ship's carpenter",
+   "asker": "The carpenter",
+   "questions": [
+    {
+     "cause": "Spain feared pirates and foreign rivals",
+     "page": "313",
+     "why": "The silver went on galleons, large ships with heavy guns, and the ports had strong forts.",
+     "lead": "The king's silver had to cross the sea, and pirates knew it. I mended his ships. What did Spain do?",
+     "said": "Yes, the fleets. They all met here. Everyone wanted a carpenter on the same day."
+    },
+    {
+     "cause": "Only Spaniards could trade through Seville",
+     "page": "313",
+     "why": "The merchant guild of Seville kept prices high, and Spain could not stop the secret trade.",
+     "lead": "We could buy only from Spain, and the prices were terrible. What did people in the colonies do?",
+     "said": "Yes, smuggling. I saw nothing. I saw it every week."
+    },
+    {
+     "cause": "American treasure flowed into Spain",
+     "page": "313",
+     "why": "Much of the wealth left Spain again to pay for wars, debts and goods made in other lands.",
+     "lead": "So much silver left from here that I thought Spain must be paradise. What did it do there?",
+     "said": "Yes, everything cost more. My cousin wrote to me from Spain and asked for money."
+    }
+   ]
+  }
+ ],
+ "brazil": [
+  {
+   "id": "canecutter",
+   "at": [
+    19,
+    16
+   ],
+   "look": {
+    "skin": "dark",
+    "tunic": "#c8b48a",
+    "legs": "#8a7a5a",
+    "hat": "none",
+    "hair": "#1e1a24",
+    "sash": "#6a5a4a",
+    "boots": "#5a3a2a"
+   },
+   "name": "An enslaved cane cutter",
+   "asker": "The cane cutter",
+   "questions": [
+    {
+     "cause": "Sugar mills cost a lot and needed labor",
+     "page": "318",
+     "why": "Cane had to be cut, pressed and heated right there in the field, and it was backbreaking work.",
+     "lead": "The cane never ended, and the mill always wanted more hands. I know what that led to. Please say it for me.",
+     "said": "Yes. Seven thousand, every year. I was one of them. Please remember that I was one."
+    },
+    {
+     "cause": "Gold was found in Minas Gerais",
+     "page": "319",
+     "why": "People left the coast and its plantations, and slaves were made to do the work in the mines.",
+     "lead": "In 1695 they found gold in the mountains, and nobody talked about anything else. What did that begin?",
+     "said": "Yes, the rush. They sent my friend to the mines. I asked every traveler about him."
+    },
+    {
+     "cause": "The Treaty of Tordesillas divided the world",
+     "page": "315",
+     "why": "In 1494 a line was drawn from north to south, and Portugal got the new lands east of it.",
+     "lead": "I asked why the masters here were Portuguese and not Spanish. A treaty, somebody said. What did it do?",
+     "said": "Yes, a line on a map. Nobody asked the people who lived under it."
+    }
+   ]
+  }
+ ],
+ "mexico": [
+  {
+   "id": "villager",
+   "at": [
+    39,
+    10
+   ],
+   "look": {
+    "skin": "brown",
+    "robe": "#f1ece0",
+    "hat": "none",
+    "hair": "#1e1a24",
+    "tresses": "#1e1a24",
+    "trim": "#a83a2e",
+    "sash": "#a83a2e",
+    "collar": "#d8a03a"
+   },
+   "name": "A village woman",
+   "asker": "The woman",
+   "questions": [
+    {
+     "cause": "The Aztecs' subjects resented their rule",
+     "page": "306",
+     "why": "The towns he defeated joined him against their overlords, and with them he reached the capital.",
+     "lead": "My town had to serve the Aztecs, and we hated it. Then Cortes came and beat us too. What came of that?",
+     "said": "Yes, we helped him. We thought nothing could be worse. I have had a long time to think about it."
+    },
+    {
+     "cause": "Indians had no immunity to smallpox",
+     "page": "310",
+     "why": "Influenza and measles came as well. War and destruction made all of it worse.",
+     "lead": "First my aunt was sick, and then our whole street. We had never seen this before. What did it do to us?",
+     "said": "Yes, so many. I walked through three villages. I kept saying hello, just in case."
+    },
+    {
+     "cause": "Livestock spread on emptied land",
+     "page": "310",
+     "why": "Cattle, sheep and horses multiplied on the new ranches while the number of people fell.",
+     "lead": "The land around us stood empty, and then animals came that I had no names for. What did they lead to?",
+     "said": "Yes, sheep where my street was. One of them looked at me as if I were the guest."
+    }
+   ]
+  }
+ ]
+}

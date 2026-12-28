@@ -309,7 +309,7 @@
   },
   {
    "term": "Irrigation",
-   "definition": "Canals and ditches that bring river water to farm fields",
+   "definition": "Farm water system that governments helped regulate",
    "kind": "thing"
   },
   {
@@ -1379,12 +1379,12 @@
      "RRRRRRRRRRRRRRRRRvvvvRRRvvvvRRRRRR",
      "RRRRRRRHRHRHRHRHRHvvvRRRvvvvRRRRRR",
      "RRRRRRvvvvvvqvvvvvvvvRRRvvqvRRRRRR",
-     "RRRRRRvvvvvvvvvwvvvvRRRRvvvvRRRRRR",
      "RRRRRRvvvvvvvvvvvvvvRRRRvvvvRRRRRR",
-     "RRRRRRvvqvRRRRRRRRRRRHRRHwvHRRHRRR",
+     "RRRRRRvvvvvvvvvvvvvvRRRRvvvvRRRRRR",
+     "RRRRRRvvqvRRRRRRRRRRRHRRHvvHRRHRRR",
      "RRRRRRvvvvRRRvvvvvvvvvvvvvvvvvvvRR",
      "RRRRRRvvvvRRRvKv*vvvvvvvvvvvvqvvRR",
-     "RvKKvqvvvvRRRvvvvvvvvvvwvvvKvvGvRR",
+     "RvKKvqvvvvRRRvvvvvvvvvvvvvvKvvGvRR",
      "Rvvv2vvvvRRRRRRRRRRRvvvvvvvvvvvvRR",
      "<vv@vvvvvRRRRRRRRRRRRRRRRRRRRRRRRR",
      "RvvvvvvvvRRRRRRRRRRRRRRRRRRRRRRRRR",
@@ -1541,7 +1541,7 @@
       ],
       "rift": true,
       "locked": "The village needs your help before you go. Ask around.",
-      "travel": "The rift leaps forward again. Bronze tools, wheeled carts, canals of river water. Welcome to Mesopotamia, around 3500 BCE."
+      "travel": "The rift leaps forward again. Bronze tools, wheeled carts, irrigated fields. Welcome to Mesopotamia, around 3500 BCE."
      }
     },
     "props": {
@@ -1806,9 +1806,9 @@
      "::::::::::::::::::::::::::::::::::",
      "....h.....h...E......Q._.^^^^^...*",
      "..*.h.....h...E.^^^^..._.#####^^^^",
-     "....h.....h.w.E.#D##..._.##D###D##",
+     "....h.....h...E.#D##..._.##D###D##",
      "....h.....h...E........_..........",
-     "....h..1..h...E.7..NN.._...5...w..",
+     "....h..1..h...E.7..NN.._...5......",
      "....h.....h...E......4._..........",
      ".hhhhhhhhhhhh.,______________3____",
      ".ggghgggg.hgg.,____@______________",
@@ -1816,7 +1816,7 @@
      "<ggghgggg.hgg.E.....J.._..........",
      "<ggghgggg.hgg.E.^^^^..._...^^^^...",
      ".ggghgggg.hgg.E.#D##..._...#D##.6.",
-     ".ggghgggg.hgg.E...2...._w.........",
+     ".ggghgggg.hgg.E...2...._..........",
      ".ggghgggg.hgg.E..Q....._.......Q..",
      ".ggghgggg.hgg.E.......*_..........",
      ".................................}",

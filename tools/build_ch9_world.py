@@ -133,7 +133,6 @@ def genoa():
     m.who('woolman', 16, 12); m.who('compassmaker', 28, 12); m.who('venetian', 36, 13)
     m.who('columbus', 25, 10)
     m.put(22, 14, '@')
-    m.put(12, 15, 'w'); m.put(34, 16, 'w')
     m.put(45, 13, 'x'); m.put(45, 14, 'x')           # the east road to Florence
     # tears in time along the west wall
     m.put(2, 11, 'u'); m.put(2, 14, '1'); m.put(2, 17, '2')
@@ -273,7 +272,6 @@ def fleet():
     m.who('ruler', 10, 18)
     m.put(2, 15, 'u')
     m.put(40, 24, '*'); m.put(3, 20, '*')
-    m.put(28, 18, 'w')
     return m
 
 
@@ -371,7 +369,6 @@ def plague():
     m.put(35, 22, 'h'); m.who('peasant', 34, 21)
     m.put(36, 25, 'u'); m.who('alwardi', 34, 25)
     m.put(37, 2, '*'); m.put(2, 25, '*')
-    m.put(24, 23, 'w')
     return m
 
 
@@ -466,7 +463,6 @@ def florence():
     m.who('traveler', 4, 12)
     for x, y in ((2, 2), (37, 2), (2, 23), (37, 23), (16, 22), (26, 22)): m.put(x, y, 'C')
     m.put(36, 10, '*'); m.put(15, 23, '*')
-    m.put(28, 12, 'w')
     m.put(4, 4, 'F')
     return m
 
@@ -552,7 +548,6 @@ def portugal():
     m.deco('c9_sugar', 25, 13, alt=('!azores', ''), solid=False)
     for x, y in ((34, 3), (38, 7), (37, 22), (30, 22), (39, 13)): m.put(x, y, 'C')
     m.put(38, 3, '*'); m.put(38, 20, '*')
-    m.put(30, 14, 'w')
     return m
 
 
@@ -646,7 +641,6 @@ def hawaii():
     m.put(2, 18, 'u'); m.who('maori', 4, 18)
     for x, y in ((12, 11), (27, 11), (16, 20)): m.put(x, y, 'Q')
     m.put(39, 11, '*'); m.put(36, 22, '*')
-    m.put(18, 22, 'w')
     return m
 
 

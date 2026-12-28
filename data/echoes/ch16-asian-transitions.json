@@ -1,0 +1,184 @@
+{
+ "calicut": [
+  {
+   "id": "porter",
+   "at": [
+    20,
+    22
+   ],
+   "name": "A Calicut porter",
+   "asker": "The porter",
+   "look": {
+    "skin": "brown",
+    "tunic": "#e8dcc0",
+    "legs": "#e8dcc0",
+    "hat": "pagri",
+    "hatCol": "#c8542e",
+    "moustache": "#1e1a24",
+    "sash": "#c8542e"
+   },
+   "questions": [
+    {
+     "cause": "Calicut's merchants sneered at Portuguese goods",
+     "page": "408, 411",
+     "why": "The Portuguese had brought little else that Asian merchants wanted.",
+     "lead": "I carried bales on this dock. The new captain showed his goods, and our merchants sneered. What came of it?",
+     "said": "Yes, his silver! I carried the goods down to his ship myself. He did not look happy."
+    },
+    {
+     "term": "Monsoon winds",
+     "page": "410",
+     "wrong": [
+      "Huge war fleets of Chinese junks",
+      "Portuguese ships that could sail against the wind",
+      "Towns and landmarks that sailors steered by"
+     ],
+     "why": "With the ships and tools sailors had, these winds decided the main trade routes in Asia.",
+     "lead": "My whole life turned on the winds. The monsoon winds. What were they?",
+     "said": "Yes, that is it. My mother always knew when the wind would turn. I never did.",
+     "ask": "What were the monsoon winds?"
+    },
+    {
+     "term": "Coasting",
+     "page": "410",
+     "wrong": [
+      "Crossing the open sea with the help of a compass",
+      "Raiding coastal towns to control the spice trade",
+      "Buying cloth in one port to sell it in another"
+     ],
+     "why": "Arab and Chinese ships could cross open water, but even they liked the known routes along the coast.",
+     "lead": "Many boats came here by coasting. I knew that word once. What did it mean?",
+     "said": "Yes, by the shore. My cousin sailed that way. He could name every town on the coast.",
+     "ask": "What was coasting?"
+    },
+    {
+     "cause": "Portuguese ships had better guns and sails",
+     "page": "412",
+     "why": "Apart from China's great war fleets, no Asian ships could stand up to them.",
+     "lead": "The strangers came back with more ships and more guns. What did that lead to? It is all smoke in my head.",
+     "said": "Yes, guns. I had never been afraid of a trading ship before."
+    }
+   ]
+  }
+ ],
+ "beijing": [
+  {
+   "id": "clerk",
+   "at": [
+    14,
+    5
+   ],
+   "name": "A palace clerk",
+   "asker": "The clerk",
+   "look": {
+    "item": "brush",
+    "skin": "fair",
+    "robe": "#3a5a78",
+    "hat": "cap",
+    "hatCol": "#22202e",
+    "hair": "#1e1a24",
+    "beard": "#1e1a24",
+    "collar": "#e4e8ee",
+    "sash": "#22202e"
+   },
+   "questions": [
+    {
+     "cause": "Everyone wanted China's silk, tea and porcelain",
+     "page": "418",
+     "why": "People across Asia and Europe wanted China's goods, so the trade ran in China's favor.",
+     "lead": "I kept the account books. Every page was silk, tea and porcelain going out. So what came in?",
+     "said": "Yes, silver! I counted it until my eyes hurt."
+    },
+    {
+     "cause": "Eunuchs cut weak Ming emperors off from the world",
+     "page": "424",
+     "why": "Officials stayed corrupt for decades, and that wore away the foundations of the empire.",
+     "lead": "The eunuchs ran the palace, and the emperor grew more and more alone. What did that lead to?",
+     "said": "Yes, decay. I copied neat reports all day, and I wondered if anyone read them."
+    },
+    {
+     "term": "Matteo Ricci",
+     "page": "423",
+     "wrong": [
+      "Jesuit who converted poor fishers on the coast of India",
+      "Jesuit who tried to convert India's upper classes first",
+      "Friar who converted local leaders in the Philippines"
+     ],
+     "why": "His skill amazed the scholar-gentry, but he won few converts.",
+     "lead": "A foreigner used to pass my desk. Matteo Ricci. Who was he?",
+     "said": "Yes, the clocks! The first time one rang, I hid under my desk.",
+     "ask": "Who was Matteo Ricci?"
+    },
+    {
+     "term": "Scholar-gentry",
+     "page": "418",
+     "wrong": [
+      "Merchants who grew rich on trade with Europe",
+      "Eunuchs who ran life inside the Forbidden City",
+      "Jesuits who fixed clocks at the Ming court"
+     ],
+     "why": "They rose again under the Ming. Men took long, hard state exams to become officials.",
+     "lead": "I sat the exam to join them, days in one tiny room, and I failed twice. The scholar-gentry. Who were they?",
+     "said": "Yes, them. My mother was so proud when I went in. I never told her my marks.",
+     "ask": "Who were the scholar-gentry?"
+    }
+   ]
+  }
+ ],
+ "nagasaki": [
+  {
+   "id": "interpreter",
+   "at": [
+    29,
+    9
+   ],
+   "name": "A Nagasaki interpreter",
+   "asker": "The interpreter",
+   "look": {
+    "item": "scroll",
+    "skin": "fair",
+    "robe": "#5a6a4a",
+    "hat": "topknot",
+    "hair": "#1e1a24",
+    "collar": "#e4e8ee",
+    "sash": "#8a3a2e"
+   },
+   "questions": [
+    {
+     "term": "Deshima",
+     "page": "430",
+     "wrong": [
+      "Capital city where the daimyo spent half the year",
+      "Town on Java where the Dutch had their base",
+      "Port that the Dutch captured from the Portuguese"
+     ],
+     "why": "Japan wanted to stop the spread of Christianity, so Dutch traders had to stay on this small island.",
+     "lead": "I went out to Deshima every day to speak for the traders. What was it?",
+     "said": "Yes, the island. I could go home at night. The Dutch had to stay.",
+     "ask": "What was Deshima?"
+    },
+    {
+     "cause": "Daimyo had to live half of each year at Edo",
+     "page": "428",
+     "why": "At Edo the shogun could check on them, and moving a whole household every year cost a lot.",
+     "lead": "The great lords had to go to Edo, year after year. What did that lead to?",
+     "said": "Yes, watched, and poorer. I moved house once with three boxes, and that was bad enough."
+    },
+    {
+     "cause": "Portuguese guns reached Japan",
+     "page": "427, 429",
+     "why": "The first guns came in the 1540s. Nobunaga was one of the first samurai leaders to use many of them.",
+     "lead": "My grandfather saw one of the first guns the Portuguese brought. What did those guns lead to?",
+     "said": "Yes, our own guns. Grandfather made swords. He did not like the noise at all."
+    },
+    {
+     "cause": "Japanese converts refused their overlords' orders",
+     "page": "430",
+     "why": "Hideyoshi feared that the new faith was a threat to the social order.",
+     "lead": "My neighbors became Christians, and some would not obey their lord. What happened then?",
+     "said": "Yes, the priests were told to go. My neighbors stopped singing after that. I missed it."
+    }
+   ]
+  }
+ ]
+}

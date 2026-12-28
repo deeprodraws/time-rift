@@ -6,6 +6,8 @@ The wording is our own.
 
     python tools/build_ch17_world.py        (-v also prints the maps)
 
+It then applies the harder questions in tools/questions/ch17.json by itself.
+
 The chapter brings its own art and gameplay in src/chapters/ch17/ (world.module).
 The "c17" block of each area is read only by that code:
   decor     [sprite, x, y, opt?]  big pictures (their footprint is marked X here)
@@ -14,6 +16,7 @@ The "c17" block of each area is read only by that code:
 """
 import json
 import re
+import subprocess
 import sys
 from collections import deque
 
@@ -339,7 +342,7 @@ def berlin():
     m.deco('townhouse', 5, 12, half=3, up=3); m.deco('meethall', 5, 25, half=3, up=3)
     m.deco('townhouse', 38, 12, half=3, up=3); m.deco('townhouse', 38, 25, half=3, up=3)
     m.deco('statue', 22, 26)
-    m.stack(9, 12); m.stack(34, 12); m.gear(5, 31); m.tower(39, 31)
+    m.stack(9, 12); m.stack(34, 12); m.gear(5, 31); m.tower(41, 31)
     m.each('lamp', (20, 20), (24, 20), (16, 16), (28, 16), (10, 14), (34, 14))
     m.each('tree', (16, 26), (28, 26), (11, 31), (17, 32), (27, 32), (33, 31))
     m.over = [(5, 16), (38, 16)]
@@ -1062,6 +1065,7 @@ def main():
         sys.exit(1)
     with open('data/chapters/' + OUT, 'w', encoding='utf-8', newline='\n') as f:
         json.dump(CHAPTER, f, ensure_ascii=False, indent=1)
+    subprocess.run([sys.executable, 'tools/apply_questions.py', 'ch17'], check=True)
     scrolls = sum(r.count('*') for a in AREAS.values() for r in a['map'])
     print(f'OK: wrote {OUT} ({len(VOCAB)} terms, {len(TIMELINE)} dates, {len(CAUSE)} causes, {scrolls} map shards)')
 

@@ -1,0 +1,204 @@
+{
+ "delhi": [
+  {
+   "id": "tea",
+   "at": [
+    21,
+    21
+   ],
+   "name": "A tea seller",
+   "asker": "The tea seller",
+   "look": {
+    "skin": "brown",
+    "tunic": "#e8e0d0",
+    "legs": "#d8c8a0",
+    "hat": "none",
+    "hair": "#1e1a24",
+    "moustache": "#1e1a24",
+    "vest": "#7a4a3a",
+    "sash": "#7a4a3a",
+    "item": "tray"
+   },
+   "questions": [
+    {
+     "cause": "Green Revolution seeds needed fertilizer and water",
+     "page": "838",
+     "why": "Farmers with money could buy seeds and fertilizer. Poor farmers could not.",
+     "lead": "Farmers at my stall talked about new seeds that needed water and fertilizer. What came of it?",
+     "said": "Yes, the rich ones did best. One bought tea for everybody. One had to stop coming."
+    },
+    {
+     "term": "Nonaligned movement",
+     "page": "817, 837",
+     "wrong": [
+      "Oil nations' plan to control their oil together",
+      "New nations' plan to join the Soviet side",
+      "Rich nations' plan to lend money to new ones"
+     ],
+     "why": "It began with the Bandung Conference. India took investment from both sides.",
+     "lead": "India was nonaligned, they said. I nodded, and poured the tea. What was that movement?",
+     "said": "Yes, neither side. I serve everyone the same tea, in the same cups.",
+     "ask": "What was the nonaligned movement?"
+    },
+    {
+     "term": "Congress Party",
+     "page": "837",
+     "wrong": [
+      "Hindu party that came to power in Delhi in 1997",
+      "Sikh group that wanted a state of its own",
+      "Army officers who took power from a king"
+     ],
+     "why": "Nehru and his allies wanted social reform and democracy, and India has kept free elections.",
+     "lead": "Every election they came to my stall and shook my hand. The Congress Party. Who were they?",
+     "said": "Yes, Nehru's people. They made many promises. They always paid for the tea.",
+     "ask": "What was the Congress Party?"
+    },
+    {
+     "term": "Bangladesh",
+     "page": "816, 830",
+     "wrong": [
+      "Land that both India and Pakistan claim",
+      "Island nation to the south of India",
+      "Indian state where Sikhs wanted to break away"
+     ],
+     "why": "It came out of a bloody civil war in Pakistan. India helped, and it became a nation in 1972.",
+     "lead": "A family at my stall was going home to Bangladesh. What is it?",
+     "said": "Yes, a new country. Their little boy waved a flag he had drawn himself.",
+     "ask": "What is Bangladesh?"
+    }
+   ]
+  }
+ ],
+ "tehran": [
+  {
+   "id": "weaver",
+   "at": [
+    36,
+    5
+   ],
+   "name": "A carpet mender",
+   "asker": "The carpet mender",
+   "look": {
+    "skin": "tan",
+    "robe": "#6a5a4a",
+    "hat": "cap",
+    "hatCol": "#3a3a44",
+    "hair": "#4a4a50",
+    "beard": "#8a8a90",
+    "collar": "#e8dcc0",
+    "sash": "#8a3a2e",
+    "old": true
+   },
+   "questions": [
+    {
+     "cause": "The shah favored foreign investors",
+     "page": "839, 840",
+     "why": "Small merchants were angry, and they had long been close to the religious leaders.",
+     "lead": "I had a small shop in the bazaar. The shah favored foreigners with money. What came of it?",
+     "said": "Yes, we had all had enough. I locked my shop and went out with the others."
+    },
+    {
+     "cause": "The shah neglected the army's rank and file",
+     "page": "840",
+     "why": "He had treated his officers well, but few common soldiers would defend him.",
+     "lead": "My nephew was a common soldier. The shah did not care about men like him. What did that lead to?",
+     "said": "Yes, he would not shoot. My sister cooked for him for a week."
+    },
+    {
+     "term": "Mullah",
+     "page": "839",
+     "wrong": [
+      "Title of a leading religious expert in Iran",
+      "Title of a small merchant in the bazaar",
+      "Title of the ruler of Iran"
+     ],
+     "why": "Mullahs guided the religious and personal lives of most people in Iran.",
+     "lead": "The mullah of my street knew everybody. He knew who was sick and who was sad. What is a mullah?",
+     "said": "Yes, the prayer leader. He also knew who had not paid me.",
+     "ask": "What is a mullah?"
+    },
+    {
+     "term": "Ayatollah Khomeini",
+     "page": "839, 840",
+     "wrong": [
+      "Ruler of Iran who favored foreign investors",
+      "Iraqi leader who took over Kuwait in 1990",
+      "Muslim leader who fought foreign rule in the Sudan"
+     ],
+     "why": "He was in Paris when the crowds called for him. He came to power in 1979.",
+     "lead": "The crowds all called for one man, and he was not even in Iran. Khomeini. Who was he?",
+     "said": "Yes, him. I spoiled a carpet that week. I kept running outside to look.",
+     "ask": "Who was Ayatollah Khomeini?"
+    }
+   ]
+  }
+ ],
+ "southafrica": [
+  {
+   "id": "washer",
+   "at": [
+    17,
+    4
+   ],
+   "name": "A washerwoman",
+   "asker": "The washerwoman",
+   "look": {
+    "skin": "dark",
+    "robe": "#4a7a8a",
+    "hat": "scarf",
+    "hatCol": "#d8a03a",
+    "hair": "#1e1a24",
+    "collar": "#f1ece0",
+    "trim": "#f1ece0"
+   },
+   "questions": [
+    {
+     "cause": "A world boycott and costly wars hurt South Africa",
+     "page": "842",
+     "why": "The economy was weak, and the wars in Namibia and Angola seemed to have no end.",
+     "lead": "Other countries would not trade with South Africa, and the wars cost so much. What did that lead to?",
+     "said": "Yes, he walked out free! I left the washing in the tub."
+    },
+    {
+     "term": "Homelands",
+     "page": "841, 842",
+     "wrong": [
+      "Prisons where black leaders were locked up",
+      "Neighbor lands where South Africa's army fought",
+      "Mining towns kept for white workers and their families"
+     ],
+     "why": "Most of the people would have been left with a small part of some of the poorest land.",
+     "lead": "They told me I belonged in a homeland. But my home was here! What were the homelands?",
+     "said": "Yes, poor and crowded. They called it mine, and I had never asked for it.",
+     "ask": "What were the homelands?"
+    },
+    {
+     "term": "Steve Biko",
+     "page": "842",
+     "wrong": [
+      "ANC leader who was freed from prison in 1990",
+      "White president who began to end apartheid",
+      "ANC leader who was sent to prison with Mandela"
+     ],
+     "why": "The government crushed even peaceful protest and tried to turn black leaders against each other.",
+     "lead": "My son talked about Steve Biko at night, very quietly. I was so afraid. Who was he?",
+     "said": "Yes, that young man. My son stood up straighter when he said his name.",
+     "ask": "Who was Steve Biko?"
+    },
+    {
+     "term": "ANC",
+     "page": "842",
+     "wrong": [
+      "White party that lost the vote and gave up power in peace",
+      "Black Consciousness group that Steve Biko helped to lead",
+      "Police spies who tried to divide the black leaders"
+     ],
+     "why": "In 1994 its leader, Nelson Mandela, became the first black president.",
+     "lead": "For years it was forbidden. ANC. What was it?",
+     "said": "Yes, and I voted for it! I wore my best shoes.",
+     "ask": "What was the ANC?"
+    }
+   ]
+  }
+ ]
+}

@@ -79,7 +79,7 @@
   },
   "Irrigation": {
    "kind": "thing",
-   "definition": "Canals and ditches that bring river water to farm fields"
+   "definition": "Farm water system that governments helped regulate"
   },
   "Potter's wheel": {
    "kind": "thing",

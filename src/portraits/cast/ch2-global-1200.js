@@ -328,7 +328,7 @@ export default {
       'Walk to the end of the p': 'happy',
       'Welcome aboard! Steer wi': 'happy',
       'Watch the wind arrow. Sa': 'worried',
-      'Rift wisps float on the ': 'worried'
+      'Sail into a harbor and p': 'happy'
     }
   },
   'Trader from the Interior': {

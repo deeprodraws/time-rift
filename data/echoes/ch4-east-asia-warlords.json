@@ -1,0 +1,136 @@
+{
+ "dadu": [
+  {
+   "id": "actor",
+   "at": [
+    30,
+    4
+   ],
+   "look": {
+    "skin": "fair",
+    "robe": "#a83a4a",
+    "hat": "topknot",
+    "hair": "#1e1a24",
+    "collar": "#f1ece0",
+    "sash": "#d8a03a",
+    "trim": "#d8a03a"
+   },
+   "name": "An actor",
+   "asker": "The actor",
+   "questions": [
+    {
+     "cause": "Mongol lords loved city entertainments",
+     "page": "108, 109",
+     "why": "Poetry and essays did badly under the Mongols, but the city shows did well with court, merchants and lords.",
+     "lead": "The scholars used to call actors mean people. They looked away when I passed. Then the Mongols came. What changed?",
+     "said": "Yes, me, famous! A stranger bowed to me in the street. I looked behind me to see who it was for."
+    },
+    {
+     "cause": "Kubilai refused to restore the civil service exams",
+     "page": "108",
+     "why": "Kubilai meant to do it. He favored Mongols and other foreigners as officials instead.",
+     "lead": "My neighbor studied for exams that never came. He watched my plays and sighed. What did the khan's choice do?",
+     "said": "Yes, they were shut out. He knew every old book by heart. I gave him a very small part."
+    },
+    {
+     "term": "West Chamber",
+     "wrong": [
+      "Palace hall where Kubilai received his foreign visitors",
+      "Office of Mongols who kept watch on Chinese officials",
+      "Secret religious sect that worked against the Yuan"
+     ],
+     "page": "108",
+     "why": "Dozens of major playwrights were at work under the Yuan, and this is perhaps their most famous piece.",
+     "lead": "One title keeps coming back to me, and I know that I loved it. The West Chamber. What was it?",
+     "said": "Yes, our play! I forgot my words in the middle of it. The audience knew them and helped me.",
+     "ask": "What was the West Chamber?"
+    }
+   ]
+  }
+ ],
+ "country": [
+  {
+   "id": "fieldhand",
+   "at": [
+    40,
+    7
+   ],
+   "look": {
+    "skin": "tan",
+    "tunic": "#8a7a5a",
+    "legs": "#6a5a4a",
+    "hat": "kasa",
+    "hair": "#1e1a24",
+    "sash": "#5a4a3a"
+   },
+   "name": "A field worker",
+   "asker": "The field worker",
+   "questions": [
+    {
+     "cause": "Corrupt officials took graft",
+     "page": "109, 110",
+     "why": "The peasants were greatly angered, and the scholars used that anger to call for an uprising.",
+     "lead": "The officials looked after the empire's money, and they looked after themselves first. What did that mean for us?",
+     "said": "Yes, more taxes and more work. They took my time, and then they taxed what was left of it."
+    },
+    {
+     "cause": "Rebel leaders quarreled and fought each other",
+     "page": "110",
+     "why": "Order came back only when Zhu Yuanzhang, a man from a poor peasant family, founded the Ming.",
+     "lead": "I joined the rebels. Then our leader fell out with another leader, and he with a third. What did that lead to?",
+     "said": "Yes, chaos. I changed sides twice in one month and never left my village."
+    },
+    {
+     "cause": "Hongwu made cleared land tax-free",
+     "page": "111",
+     "why": "Hongwu wanted peasants to own the land they worked, and he lowered their forced labor as well.",
+     "lead": "The new emperor had been poor, like us. He promised us empty land without tax. What did we do?",
+     "said": "Yes, we planted it. It was all stones. But they were my stones."
+    }
+   ]
+  }
+ ],
+ "river": [
+  {
+   "id": "villager",
+   "at": [
+    3,
+    24
+   ],
+   "look": {
+    "skin": "tan",
+    "tunic": "#5a4a3a",
+    "legs": "#3a3a44",
+    "hat": "kasa",
+    "hair": "#1e1a24",
+    "tresses": "#1e1a24",
+    "sash": "#8a7a5a"
+   },
+   "name": "A village farmer",
+   "asker": "The farmer",
+   "questions": [
+    {
+     "cause": "The Tran burned their ripening crops",
+     "page": "117",
+     "why": "The Vietnamese left their capital too. They would leave the invaders nothing to feed their troops.",
+     "lead": "The crops were almost ripe. Then our own soldiers set fire to them. I screamed at them. What came of it?",
+     "said": "Yes, they went hungry. So did we. I never told anyone that I cried over a field."
+    },
+    {
+     "cause": "Heat, rain and the chase exhausted the Mongols",
+     "page": "117",
+     "why": "Ambushes and hit-and-run attacks came first. The regular army waited until the enemy was worn out.",
+     "lead": "They chased us through the heat, and it never stopped raining. They looked so tired. What happened to them then?",
+     "said": "Yes, our army struck. I hid in a tree the whole time. I heard everything and saw only leaves."
+    },
+    {
+     "cause": "The Tran wanted peace after defeating the Mongols",
+     "page": "117",
+     "why": "He wanted to prevent more attacks. After a few years of payments the Vietnamese stopped.",
+     "lead": "We had won! But whole towns were gone, and people had no homes. What did our ruler do?",
+     "said": "Yes, tribute. We won, and we paid. I did not care. I wanted to sleep in one place."
+    }
+   ]
+  }
+ ]
+}

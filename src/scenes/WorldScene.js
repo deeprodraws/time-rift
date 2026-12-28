@@ -44,6 +44,7 @@ import { QuestionDeck } from '../data/QuestionDeck.js';
 import { makeChoices } from '../data/choices.js';
 import { WorldPeers } from '../net/WorldPeers.js';
 import { clamp, shuffle, rand, pick } from '../core/util.js';
+import { attachEchoes } from '../core/echoes.js';
 import { attachWorld, progressHook, openCodex } from '../progress/index.js';
 
 const SPEED = 78;
@@ -145,6 +146,7 @@ export default class WorldScene extends Phaser.Scene {
     // A chapter's own gameplay code as plain functions (world.module, for example src/chapters/ch4/mod.js).
     this.code = chapter.code || null;
     if (this.code && this.code.create) this.code.create(this);
+    attachEchoes(this);  // people who forgot part of their story (data/echoes)
     attachWorld(this);   // Codex and hidden discoveries (src/progress)
 
     // Playing in a multiplayer room: show the others and share the rift gate.
@@ -726,8 +728,8 @@ export default class WorldScene extends Phaser.Scene {
     z.rows[z.q.answer].setFillStyle(0x1f6b3a);
     if (!ok) z.rows[i].setFillStyle(0x7a1f2a);
     if (z.q.reveal) z.q.reveal.forEach((str, k) => { const l = z.labels[k].setText(str); for (let fs = 14; l.height > z.rows[k].height - 2 && fs >= 10; fs -= 2) l.setFontSize(fs); });
-    sfx.play(ok ? 'ok' : 'bad');
-    this.time.delayedCall(ok ? (z.q.reveal ? 1500 : 800) : 2400, () => {
+    sfx.play(ok ? 'ok' : z.q.soft ? 'talk' : 'bad');   // soft: an echo, which explains the answer itself
+    this.time.delayedCall(ok ? (z.q.reveal ? 1500 : 800) : z.q.soft ? 1300 : 2400, () => {
       z.root.destroy(true);
       this.quiz = null;
       z.onDone(ok);

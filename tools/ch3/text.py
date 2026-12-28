@@ -59,7 +59,7 @@ CAUSE = [
     ('Frozen earth and rivers gave the horses good footing',
      'The Mongols made the only successful winter invasions of Russia'),
     ('The spring thaw turned the ground to treacherous mud',
-     "Batu's armies pulled back from Russia until the next winter"),
+     "Batu's armies pulled back and returned in the winter of 1240"),
     ('Kiev threw the Mongol envoys from its walls',
      'The Mongols ruined Kiev and spared only Saint Sophia'),
     ('Alexander Nevsky agreed to submit to Mongol demands',

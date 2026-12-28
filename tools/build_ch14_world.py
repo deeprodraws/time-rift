@@ -192,7 +192,7 @@ MOSCOW_PEOPLE = {
         ['Good day! We came from England to trade.',
          'We bring manufactured goods. Russia pays us in furs and other raw materials.'],
         'During the reign of Ivan IV, British merchants traded with Russia, selling manufactured products for furs and raw materials. Western merchants soon set up outposts in Moscow.',
-        ['Sable, fox and squirrel. London will pay well for these.'])),
+        ['Fine furs, these. They will sell well back in England.'])),
     'guard': NPC('Kremlin Guard', 'c14_guard', [
         T(['The tsar sends envoys to the leading states of the West. Strange visitors come and go through this gate.']),
     ]),

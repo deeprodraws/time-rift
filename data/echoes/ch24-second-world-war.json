@@ -1,0 +1,172 @@
+{
+ "london": [
+  {
+   "id": "milkman",
+   "at": [
+    2,
+    9
+   ],
+   "name": "A London milkman",
+   "asker": "The milkman",
+   "look": {
+    "skin": "fair",
+    "tunic": "#f1ece0",
+    "legs": "#3a4a6a",
+    "hat": "cap",
+    "hatCol": "#3a4a6a",
+    "hair": "#6a4a2a",
+    "moustache": "#6a4a2a",
+    "sash": "#3a4a6a"
+   },
+   "questions": [
+    {
+     "cause": "Radar tracked German planes",
+     "page": "709",
+     "why": "Britain's air force was smaller, but radar showed where the German planes were.",
+     "lead": "My sister worked with radar, and she was not allowed to tell us. What did radar lead to?",
+     "said": "Yes, we held on! I delivered the milk every morning, even then."
+    },
+    {
+     "cause": "Hitler and Stalin signed a pact",
+     "page": "706",
+     "why": "The deal bought Hitler time. His armies moved into Poland on September 1, 1939.",
+     "lead": "I read it on a doorstep. Hitler and Stalin had made a deal! What did that pact lead to?",
+     "said": "Yes, the war. I put the bottles down very quietly that morning."
+    },
+    {
+     "cause": "Britain and France gave in at Munich",
+     "page": "703, 706",
+     "why": "The deal of 1938 failed quickly. The next year he occupied what was left.",
+     "lead": "My street was so glad after Munich. No war, they said. What did it lead to?",
+     "said": "Yes, he took it all. We had been so glad. I felt ashamed."
+    },
+    {
+     "term": "Winston Churchill",
+     "page": "705, 709",
+     "wrong": [
+      "British leader who was against rearming the nation",
+      "German general who was called the Desert Fox",
+      "British envoy sent to make a deal with India"
+     ],
+     "why": "He had warned that Hitler would bring war, but voters kept him out of power until it came.",
+     "lead": "The whole street talked about one man. Churchill. Who was he?",
+     "said": "Yes, him. I am not a brave man, but I was a little braver that year.",
+     "ask": "Who was Winston Churchill?"
+    }
+   ]
+  }
+ ],
+ "stalingrad": [
+  {
+   "id": "worker",
+   "at": [
+    33,
+    22
+   ],
+   "name": "A tank factory worker",
+   "asker": "The factory worker",
+   "look": {
+    "skin": "pale",
+    "tunic": "#5a6a7a",
+    "legs": "#4a5464",
+    "hat": "scarf",
+    "hatCol": "#a83a2e",
+    "hair": "#a87a42",
+    "sash": "#3a2418",
+    "item": "hammer"
+   },
+   "questions": [
+    {
+     "cause": "Stalin moved factories past the Urals",
+     "page": "709",
+     "why": "It kept the factories safe from capture too. Then winter stopped the German drive.",
+     "lead": "We moved my whole factory east, over the mountains. What did that lead to?",
+     "said": "Yes, out of reach. I counted every bolt twice when we got there."
+    },
+    {
+     "cause": "The Nazis treated Slavs brutally",
+     "page": "710",
+     "why": "They fought behind German lines. Many Ukrainians had first been ready to back the Germans.",
+     "lead": "A girl on my train had seen how the Nazis treated her village. What did such cruelty lead to?",
+     "said": "Yes, she went back to fight. She gave me her good coat. I kept it for her."
+    },
+    {
+     "term": "Blitzkrieg",
+     "page": "708",
+     "wrong": [
+      "Bombing cities to break the will of the people",
+      "Small groups that fight behind enemy lines",
+      "Landing troops from the sea on open beaches"
+     ],
+     "why": "It beat Poland in 1939 and then broke the French and British armies within days.",
+     "lead": "The Germans came so fast. There was a word for it. Blitzkrieg. What was it?",
+     "said": "Yes, lightning. But winter is slow, and so are we, and we did not give up.",
+     "ask": "What was blitzkrieg?"
+    },
+    {
+     "term": "Kursk",
+     "page": "710",
+     "wrong": [
+      "Failed German attack on a city in a bitter winter",
+      "Allied landing on the beaches of northern France",
+      "German air attack on London and other cities"
+     ],
+     "why": "Thousands of tanks were destroyed, and Germany was left further than ever from winning.",
+     "lead": "I wrote my name inside one of the tanks. They told me it went to Kursk. What was Kursk?",
+     "said": "Yes, thousands of tanks. One of them had my name in it.",
+     "ask": "What was Kursk?"
+    }
+   ]
+  }
+ ],
+ "delhi": [
+  {
+   "id": "guard",
+   "at": [
+    38,
+    22
+   ],
+   "name": "A train guard",
+   "asker": "The train guard",
+   "look": {
+    "skin": "brown",
+    "tunic": "#4a5a7a",
+    "legs": "#e8dcc0",
+    "hat": "turban",
+    "hatCol": "#f1ece0",
+    "hair": "#1e1a24",
+    "beard": "#1e1a24",
+    "sash": "#8a5a36"
+   },
+   "questions": [
+    {
+     "cause": "Britain left India in a hurry",
+     "page": "720",
+     "why": "Perhaps 10 million people left their homes in fear. Even trains were attacked.",
+     "lead": "The British left so fast, and my trains were full of frightened people. What did that lead to?",
+     "said": "Yes. I drank tea with men of every faith. After that summer, half their chairs were empty."
+    },
+    {
+     "cause": "Britain refused India a promise of freedom",
+     "page": "719",
+     "why": "Talks in early 1942 broke down. Then came mass arrests, and Gandhi and Nehru were locked up.",
+     "lead": "Britain wanted our help in the war, but it would not promise us freedom. What did that lead to?",
+     "said": "Yes, Quit India! I said those two words under my breath all day long."
+    },
+    {
+     "term": "Muslim League",
+     "page": "720",
+     "wrong": [
+      "Party led by Nehru that took power in India",
+      "Mass protest to make the British leave India",
+      "Communists who backed Britain against the Nazis"
+     ],
+     "why": "It backed Britain in the war and won its favor. Jinnah became the first president of Pakistan.",
+     "lead": "My friend Karim joined the Muslim League. We argued about it, and shared our lunch. What was it?",
+     "said": "Yes, Pakistan. Karim moved there. He waved until I could not see him.",
+     "ask": "What was the Muslim League?"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,186 @@
+{
+ "coast": [
+  {
+   "id": "picker",
+   "at": [
+    14,
+    5
+   ],
+   "name": "A banana picker",
+   "asker": "The banana picker",
+   "look": {
+    "skin": "brown",
+    "tunic": "#e8dcc0",
+    "legs": "#5a7a9a",
+    "hat": "brim",
+    "hatCol": "#d8b860",
+    "hair": "#1e1a24",
+    "sash": "#5a8a4a",
+    "boots": "#5a3a2a"
+   },
+   "questions": [
+    {
+     "cause": "Arbenz moved to take unused estate land",
+     "page": "796",
+     "why": "United Fruit was the biggest foreign company in Guatemala, and the plan was aimed at its land.",
+     "lead": "President Arbenz wanted the company's empty land for people like me. What did that lead to?",
+     "said": "Yes, they turned on him. I had already chosen my field. It had one good tree."
+    },
+    {
+     "cause": "Guatemala lived on coffee and banana exports",
+     "page": "795",
+     "why": "Prices for coffee and bananas changed a lot, and the whole nation depended on them.",
+     "lead": "Bananas and coffee, that was all we sold. What did that lead to?",
+     "said": "Yes, up and down. When the price of bananas fell, so did my supper."
+    },
+    {
+     "cause": "A CIA-helped force invaded Guatemala",
+     "page": "797",
+     "why": "The new government was friendly to the United States and made a deal with United Fruit.",
+     "lead": "An army came with American help, and Arbenz was gone. What happened to the land?",
+     "said": "Yes, taken back. I still dream about that one good tree."
+    },
+    {
+     "term": "Banana republics",
+     "page": "806",
+     "wrong": [
+      "New governments that shared out land to the poor",
+      "Nations that turned to the Soviet Union for help",
+      "Guerrilla groups that fought against dictators"
+     ],
+     "why": "Many were dictatorships, and their nations lived by selling tropical goods.",
+     "lead": "Foreigners had a name for countries like mine. Banana republics. What did it mean?",
+     "said": "Yes. It was never a joke to us. I picked the bananas.",
+     "ask": "What were banana republics?"
+    }
+   ]
+  }
+ ],
+ "cuba": [
+  {
+   "id": "driver",
+   "at": [
+    17,
+    4
+   ],
+   "name": "A Havana bus driver",
+   "asker": "The bus driver",
+   "look": {
+    "skin": "dark",
+    "tunic": "#a8c0d8",
+    "legs": "#4a5a7a",
+    "hat": "cap",
+    "hatCol": "#4a5a7a",
+    "hair": "#1e1a24",
+    "moustache": "#1e1a24",
+    "sash": "#3a2418"
+   },
+   "questions": [
+    {
+     "cause": "Batista returned to power as a corrupt dictator",
+     "page": "797",
+     "why": "He had once been a reformer, but by 1952 little of that was left.",
+     "lead": "Batista was back, and he was worse than before. What did that lead to?",
+     "said": "Yes, Castro. My passengers whispered his name at every stop."
+    },
+    {
+     "cause": "Cuba broke with the United States",
+     "page": "798",
+     "why": "The United States stopped trade with Cuba and backed an invasion by exiles in 1961.",
+     "lead": "My bus came from America, like so much here. Then we broke with them. What did that lead to?",
+     "said": "Yes, the Soviets. I kept that old bus running with wire and hope."
+    },
+    {
+     "term": "Barbudos",
+     "page": "797, 798",
+     "wrong": [
+      "Cuban exiles who landed on the island in 1961",
+      "Soldiers who fought for the dictator Batista",
+      "Poor workers on Cuba's big sugar estates"
+     ],
+     "why": "They gathered strength in the mountains, and in January 1959 they brought Batista down.",
+     "lead": "My son went up to the mountains and came back with a beard. A barbudo! Who were they?",
+     "said": "Yes, the bearded ones. His mother cried, and then she told him to shave.",
+     "ask": "Who were the barbudos?"
+    },
+    {
+     "term": "Che Guevara",
+     "page": "797, 798",
+     "wrong": [
+      "Cuban lawyer who led the revolution and then ruled",
+      "Socialist president of Chile who died in 1973",
+      "Elected leader of Guatemala who was overthrown"
+     ],
+     "why": "He died in 1967 while trying to spread a revolution like the one in Cuba.",
+     "lead": "There was another one beside Fidel. Che, they called him. Who was he?",
+     "said": "Yes, the Argentine. My son kept his picture on the wall.",
+     "ask": "Who was Che Guevara?"
+    }
+   ]
+  }
+ ],
+ "santiago": [
+  {
+   "id": "bookseller",
+   "at": [
+    28,
+    5
+   ],
+   "name": "A Santiago bookseller",
+   "asker": "The bookseller",
+   "look": {
+    "skin": "fair",
+    "tunic": "#6a4a3a",
+    "legs": "#4a4458",
+    "hat": "none",
+    "hair": "#6a6a70",
+    "beard": "#6a6a70",
+    "collar": "#f1ece0",
+    "sash": "#3a2a22",
+    "item": "book"
+   },
+   "questions": [
+    {
+     "cause": "Allende pushed land and factory reforms",
+     "page": "790",
+     "why": "He wanted peaceful change, but land was being shared out and workers were taking over factories.",
+     "lead": "My customers argued about Allende's reforms in every corner of the shop. What did they lead to?",
+     "said": "Yes, half of them were afraid. They still bought books, but they stopped talking to each other."
+    },
+    {
+     "cause": "The military seized power in Chile",
+     "page": "790",
+     "why": "About 3,000 people were killed or disappeared, and more than 80,000 were arrested.",
+     "lead": "One September morning the army took the palace. What did that lead to?",
+     "said": "Yes, all those years. I hid eleven books under my floor. I kept every one."
+    },
+    {
+     "term": "Popular Unity",
+     "page": "790",
+     "wrong": [
+      "Pinochet's army rule, which crushed all resistance",
+      "Business leaders' group, which feared the reforms",
+      "Church party's plan, which hoped for slow reforms"
+     ],
+     "why": "Allende was elected in 1970, and his supporters felt that a new era had begun.",
+     "lead": "There was singing in this street when Popular Unity won. What was it?",
+     "said": "Yes, the songs! I am a terrible singer. I sang.",
+     "ask": "What was Popular Unity?"
+    },
+    {
+     "term": "Dirty war",
+     "page": "790, 793",
+     "wrong": [
+      "War between Argentina and Britain over some islands",
+      "Failed invasion of Cuba by exiles in 1961",
+      "Che Guevara's guerrilla fight in Bolivia"
+     ],
+     "why": "In Argentina thousands of people disappeared while the army ruled.",
+     "lead": "A friend in Argentina stopped writing to me. People there called it the dirty war. What was it?",
+     "said": "Yes. I wrote to him every year on his birthday. I hope someone read them.",
+     "ask": "What was the dirty war?"
+    }
+   ]
+  }
+ ]
+}

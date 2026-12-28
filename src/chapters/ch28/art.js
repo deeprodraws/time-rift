@@ -824,7 +824,7 @@ function paintSmall(scene) {
   icon('c28_g_wages', p => { for (const [x, y] of [[6, 14], [11, 15], [16, 14], [8, 9], [14, 9], [11, 4]]) { p.E('#c8a030', x, y, 3.5, 2.5); p.E('#f0d070', x - 1, y - 1, 1.6, 1); } });
   icon('c28_g_wheat', p => { for (let x = 4; x < 20; x += 3) { p.L('#c8a040', x, 19, x + 1, 6); p.E('#e8c860', x + 1, 6, 1.4, 3); } });
   icon('c28_g_family', p => { for (const [x, h, c] of [[5, 9, '#3a5a8a'], [11, 11, '#a83a3a'], [16, 7, '#3a7a4a']]) { p.R(c, x - 2, 19 - h, 5, h); p.E('#c98a5e', x, 19 - h - 2, 2, 2); } });
-  icon('c28_g_snail', p => { p.E('#6a8a5a', 9, 15, 6, 2); p.E('#a87a4a', 10, 11, 5, 4.5); p.E('#7a5030', 10, 11, 2.5, 2.3); p.R('#6a8a5a', 3, 12, 1, 3); });
+  icon('c28_g_snail', p => { for (const [x, y] of [[4, 6], [11, 12], [6, 17]]) { p.L('#7a5030', x, y, x + 3, y - 3); p.L('#7a5030', x + 3, y - 3, x + 6, y); p.L('#7a5030', x + 6, y, x + 9, y - 3); p.E('#d89a6a', x, y, 1.6, 1.6); } });
 
   // boss bullets: the tools of a mapmaker who never visited the land he cut up
   T('c28_b_ink', 8, 11, p => { p.E('#1a1a3a', 4, 7, 3.5, 3.5); for (let j = 0; j < 5; j++) p.R('#1a1a3a', 4 - j * 0.5, 1 + j, j + 1, 1); p.R('#6a6aa8', 2, 6, 1, 2); });

@@ -1,0 +1,147 @@
+{
+ "panipat": [
+  {
+   "id": "elephantkeeper",
+   "at": [
+    37,
+    7
+   ],
+   "look": {
+    "skin": "brown",
+    "tunic": "#c8a45a",
+    "legs": "#e8dcc0",
+    "hat": "pagri",
+    "hatCol": "#a83a4a",
+    "moustache": "#1e1a24",
+    "sash": "#3a5a7a",
+    "boots": "#7a4a2e"
+   },
+   "name": "An elephant keeper",
+   "asker": "The elephant keeper",
+   "questions": [
+    {
+     "cause": "Babur's cannon roared and fired at Panipat",
+     "page": "378",
+     "why": "More than a thousand war elephants were meant to lead the charge and crush Babur's small army.",
+     "lead": "My elephant was gentle. She had never heard a cannon before. What did all that noise lead to?",
+     "said": "Yes, they ran, right over our own men. She was not a bad elephant. She was afraid."
+    },
+    {
+     "term": "Lodi sultans",
+     "wrong": [
+      "Rulers of Persia who gave shelter to Babur's son",
+      "Hindu princes who married into the Mughal royal family",
+      "Rulers of Samarkand who drove Babur from his home"
+     ],
+     "page": "378",
+     "why": "They had ruled an empire across North India for nearly a century before that one day in 1526.",
+     "lead": "I fed their elephants all my life, and now I cannot see their faces. The Lodi sultans. Who were they?",
+     "said": "Yes, my masters. We were ten men to every one of Babur's. I counted. It did not help.",
+     "ask": "Who were the Lodi sultans?"
+    },
+    {
+     "term": "Babur",
+     "wrong": [
+      "Lodi sultan who led the war elephants into battle",
+      "Safavid shah who took Tabriz with his cavalry",
+      "Ottoman sultan whose guns broke the city walls"
+     ],
+     "page": "378",
+     "why": "He traced his family back to Chinggis Khan and Timur, and he loved beauty as well as war.",
+     "lead": "After the battle there was a new name on everyone's lips. Babur. Who was he?",
+     "said": "Yes, the Tiger. He had lost his own home before he took ours. I nearly felt sorry for him.",
+     "ask": "Who was Babur?"
+    }
+   ]
+  }
+ ],
+ "istanbul": [
+  {
+   "id": "coffeeserver",
+   "at": [
+    30,
+    6
+   ],
+   "look": {
+    "skin": "fair",
+    "tunic": "#8a3a4a",
+    "legs": "#3a4a6a",
+    "hat": "turban",
+    "hatCol": "#f1ece0",
+    "moustache": "#3a2418",
+    "vest": "#3a5a4a",
+    "sash": "#d8a03a",
+    "item": "tray"
+   },
+   "name": "A coffeehouse server",
+   "asker": "The server",
+   "questions": [
+    {
+     "cause": "The Janissaries controlled the firearms",
+     "page": "383",
+     "why": "By the middle of the sixteenth century they also decided which prince would get the throne.",
+     "lead": "When Janissaries came into the coffeehouse, I served them first. They had the guns. What did that lead to?",
+     "said": "Yes, even sultans. One of them never paid for his coffee. I never mentioned it."
+    },
+    {
+     "cause": "Ottoman princes were kept inside the palace",
+     "page": "386",
+     "why": "They lived there almost like hostages, until one of them came to the throne.",
+     "lead": "Everyone came to our coffeehouse to talk, but never a prince. They were kept in the palace. What came of that?",
+     "said": "Yes, poor boys. They could have learned so much here. We had an opinion on everything."
+    },
+    {
+     "cause": "Mehmed II's siege cannon battered the walls",
+     "page": "382",
+     "why": "The troops ran in through the gaps in the walls and looted the city for three days.",
+     "lead": "My family tells one story every year, about the great guns that fired at these walls. How does it end?",
+     "said": "Yes, and so I live here. My aunt always cried at that part. She was not even there."
+    }
+   ]
+  }
+ ],
+ "mughal": [
+  {
+   "id": "washer",
+   "at": [
+    17,
+    4
+   ],
+   "look": {
+    "skin": "brown",
+    "robe": "#f1ece0",
+    "hat": "scarf",
+    "hatCol": "#d8843a",
+    "hair": "#1e1a24",
+    "trim": "#a83a4a",
+    "collar": "#a83a4a",
+    "sash": "#d8843a"
+   },
+   "name": "A cotton washer",
+   "asker": "The washer",
+   "questions": [
+    {
+     "cause": "Indian cotton was cheap and easy to wash",
+     "page": "400",
+     "why": "In time fine Indian cloth was in fashion at the English court as well.",
+     "lead": "I washed cotton by the river all my life. It came clean so easily. What did that mean for our cloth?",
+     "said": "Yes, people who worked, like me. Somewhere far away, somebody washed the same cloth again."
+    },
+    {
+     "cause": "Shah Jahan's wife Mumtaz Mahal died",
+     "page": "402",
+     "why": "The marble is inlaid with flowers cut from semiprecious stones, and both of them are buried there.",
+     "lead": "The emperor lost his wife. I lost my husband that same year. What did the emperor do?",
+     "said": "Yes, all that white marble. I planted one flower. I think they were both good."
+    },
+    {
+     "cause": "Akbar wanted cooperation with Hindus",
+     "page": "398",
+     "why": "He gave Hindus the highest posts, and he told Muslims to respect cows, which Hindus held sacred.",
+     "lead": "My family is Hindu, and my grandfather always spoke kindly of old Akbar. What had the emperor done?",
+     "said": "Yes, no more tax on our faith. My grandfather kept that first coin all his life."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,133 @@
+{
+ "wittenberg": [
+  {
+   "id": "candlemaker",
+   "at": [
+    14,
+    4
+   ],
+   "look": {
+    "skin": "fair",
+    "tunic": "#6a5a7a",
+    "legs": "#4a4458",
+    "hat": "cap",
+    "hatCol": "#3a3a44",
+    "hair": "#8a6a42",
+    "beard": "#8a6a42",
+    "sash": "#c8b48a"
+   },
+   "name": "A candle maker",
+   "asker": "The candle maker",
+   "questions": [
+    {
+     "cause": "A papal agent sold indulgences",
+     "page": "280",
+     "why": "Luther said that people could gain salvation only through faith, and that God could not be manipulated.",
+     "lead": "A man sold salvation for money. I nearly bought some for my father, who was dead. What did the sale lead to?",
+     "said": "Yes, the 95 theses. I kept my money. I still felt bad about my father."
+    },
+    {
+     "cause": "The printing press spread books in great numbers",
+     "page": "280, 283",
+     "why": "Gutenberg had brought movable type to Western Europe, and far more books and pamphlets appeared.",
+     "lead": "My son brought home a printed book. We had never owned one. What did all that printing lead to?",
+     "said": "Yes, ideas ran, and people learned to read. My son taught me my letters. I was slow."
+    },
+    {
+     "cause": "German princes wanted independence from the emperor",
+     "page": "280",
+     "why": "The Holy Roman emperor stayed Catholic, so turning Protestant was a way to break from him.",
+     "lead": "Our princes said it was all about faith. My wife told me to watch what they did next. What did they do?",
+     "said": "Yes, the church lands. My wife was right. She never let me forget it."
+    }
+   ]
+  }
+ ],
+ "england": [
+  {
+   "id": "washerwoman",
+   "at": [
+    2,
+    15
+   ],
+   "look": {
+    "skin": "pale",
+    "robe": "#6a7a8a",
+    "hat": "scarf",
+    "hatCol": "#f1ece0",
+    "hair": "#a87a42",
+    "collar": "#f1ece0",
+    "sash": "#4a4a54"
+   },
+   "name": "A poor farm woman",
+   "asker": "The woman",
+   "questions": [
+    {
+     "cause": "Rising food prices hit the poor",
+     "page": "284",
+     "why": "The number of people was growing too. Many became paid workers on other people's land.",
+     "lead": "Food cost more every year, and we had less. What did people like us have to do?",
+     "said": "Yes, our little field. My father shook the man's hand and then could not look at me."
+    },
+    {
+     "cause": "Communities resented the poor",
+     "page": "285",
+     "why": "Communities would not admit any blame for poverty. Between 60,000 and 100,000 people were killed.",
+     "lead": "People stopped looking at me when I asked for help. Then they began to whisper. What did that lead to?",
+     "said": "Yes, they said witch. It was my neighbor, not me. I said nothing. I still think of her."
+    },
+    {
+     "cause": "Protestants wanted people to read the Bible",
+     "page": "280, 283",
+     "why": "Luther had wanted it translated from Latin. Here in Durham the change took from 1570 to 1630.",
+     "lead": "The preachers said that ordinary people should read the Bible. I had never read a word. What came of it here?",
+     "said": "Yes, so many learned! I learned late. The first word I read was my own name."
+    }
+   ]
+  }
+ ],
+ "yorkshire": [
+  {
+   "id": "farmgirl",
+   "at": [
+    17,
+    6
+   ],
+   "look": {
+    "skin": "pale",
+    "robe": "#5a7aa0",
+    "hat": "cap",
+    "hatCol": "#f1ece0",
+    "hair": "#a8643a",
+    "tresses": "#a8643a",
+    "collar": "#f1ece0",
+    "sash": "#f1ece0"
+   },
+   "name": "A country girl",
+   "asker": "The girl",
+   "questions": [
+    {
+     "cause": "Farming needed fewer workers",
+     "page": "296",
+     "why": "Merchants gave out the supplies and orders, and hundreds of thousands of people did the work.",
+     "lead": "The farms grew more food, and still they had no work for me. What did country people do?",
+     "said": "Yes, we made cloth at home. There was thread on every chair. My father tripped over it every night."
+    },
+    {
+     "cause": "The potato spread among European peasants",
+     "page": "296, 297",
+     "why": "People had also blamed the potato for plagues. But peasants wanted better food and more security.",
+     "lead": "My grandmother would not touch a potato. It was not in the Bible, she said. What came of it anyway?",
+     "said": "Yes, more of us lived. I had nine cousins. My grandmother counted them and said nothing."
+    },
+    {
+     "cause": "Ordinary people bought sugar, coffee and cotton",
+     "page": "296",
+     "why": "Such goods showed how much the new colonies mattered to daily life, and even poor people had style.",
+     "lead": "I bought a cotton dress with my own money, and sugar for my tea. So did my friends. What were we starting?",
+     "said": "Yes, that was us! I only wanted to look nice on Sunday."
+    }
+   ]
+  }
+ ]
+}

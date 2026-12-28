@@ -100,7 +100,7 @@ def tenoch():
     m.deco('c8_dais', 26, 3, solid=True)
     m.who('cacao', 8, 6); m.who('feathers', 13, 6); m.who('cloth', 18, 6); m.who('pochteca', 23, 6)
     m.who('inspector', 5, 6); m.who('judge', 25, 4); m.who('chocolate', 11, 2)
-    m.put(21, 2, '*'); m.put(6, 9, 'w')
+    m.put(21, 2, '*')
 
     # the short causeway between the islands, with a bridge for canoes
     m.rect(16, 10, 2, 3, '_'); m.put(16, 11, 'vv')
@@ -153,7 +153,7 @@ def tenoch():
     m.who('steward', 31, 31)
     m.deco('c8_aviary', 40, 32, half=2, up=1)
     m.who('zookeeper', 37, 32)
-    m.put(9, 31, '*'); m.put(19, 32, 'w')
+    m.put(9, 31, '*')
     m.rect(27, 34, 2, 6, '_'); m.put(27, 37, 'vv')   # south causeway, bridged for canoes
     m.put(27, 39, 'xx')
     m.put(27, 31, '@')
@@ -348,7 +348,7 @@ def gardens():
     m.deco('c8_canoe_moored', 30, 22, solid=False)
     m.who('farmer', 23, 20); m.who('caner', 6, 5); m.who('weeder', 31, 8); m.who('mudder', 6, 14)
     m.who('nursery', 29, 17); m.who('official', 13, 11); m.who('seller', 21, 5); m.who('boy', 12, 17)
-    m.put(3, 20, '*'); m.put(29, 11, 'w')
+    m.put(3, 20, '*')
     return m
 
 
@@ -423,7 +423,7 @@ def marsh():
     m.who('neighbor', 18, 20); m.who('child', 8, 15)
     m.put(4, 24, 'u')
     m.put(2, 4, '2')
-    m.put(33, 10, '*'); m.put(4, 20, '*'); m.put(19, 17, 'w')
+    m.put(33, 10, '*'); m.put(4, 20, '*')
     return m
 
 
@@ -482,7 +482,7 @@ def tula():
     m.who('priest', 9, 9); m.who('trader', 31, 20); m.who('warrior', 6, 17); m.who('sculptor', 14, 19)
     m.who('lookout', 31, 5)
     for x, y in ((3, 4), (5, 3), (33, 9), (2, 21), (34, 22)): m.put(x, y, 'K')
-    m.put(28, 3, '*'); m.put(3, 13, '*'); m.put(22, 22, 'w')
+    m.put(28, 3, '*'); m.put(3, 13, '*')
     m.put(2, 23, 'u')
     return m
 
@@ -548,7 +548,7 @@ def cuzco():
     m.who('orejon', 32, 11); m.who('yana', 37, 11); m.who('queen', 15, 13); m.who('inca', 22, 13)
     m.who('quipu', 10, 23); m.who('curaca', 17, 22); m.who('son', 19, 22); m.who('colonist', 28, 21)
     m.who('ayllu', 25, 24); m.who('huaca', 36, 20)
-    m.put(4, 8, '*'); m.put(40, 25, '*'); m.put(14, 26, 'w')
+    m.put(4, 8, '*'); m.put(40, 25, '*')
     return m
 
 
@@ -664,7 +664,7 @@ def road():
     m.who('mason', 40, 7); m.who('mita', 44, 8); m.who('veteran', 31, 12); m.who('bridgekeeper', 26, 13)
     m.who('terracer', 14, 9)
     m.put(0, 10, 'x'); m.put(0, 11, 'x')
-    m.put(48, 3, '*'); m.put(6, 18, '*'); m.put(33, 6, 'w')
+    m.put(48, 3, '*'); m.put(6, 18, '*')
     global RELAY_LEGS
     RELAY_LEGS = [round(walk_dist(m, a, b) * 16 / 78 * 1.6 + 3) for a, b in zip(TAMBOS, TAMBOS[1:])]
     return m
@@ -707,7 +707,7 @@ ROAD_PEOPLE = {
         T(['This tambo also feeds the workers on the wall up the hill. They are taking their turn, their mita.']),
     ]),
     'runner3': NPC('Relay Runner', 'c8_runner', [
-        T(['The rope bridge sways, but it holds. They rebuild it every year, the old people say.']),
+        T(['The rope bridge sways, but it holds. Do not look down. The river is at the bottom of the gorge.']),
     ]),
     'keeper4': NPC('Tambo Keeper', 'c8_tambokeeper2', [
         T(['The last tambo on this stretch. The message reaches the Inca\'s officers from here.'], ['!relay_done']),

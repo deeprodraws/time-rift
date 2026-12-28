@@ -120,7 +120,7 @@ def wittenberg():
     m.put(26, 24, 'XVX'); m.put(26, 23, 'pp')
     m.put(0, 10, 'q'); m.put(0, 11, 'q')
     m.put(21, 13, '@')
-    m.put(2, 2, '*'); m.put(37, 20, '*'); m.put(12, 21, 'w')
+    m.put(2, 2, '*'); m.put(37, 20, '*')
     return m
 
 
@@ -225,7 +225,7 @@ def florence():
     m.put(20, 15, 'F')
     # the ambassadors from other states, by the river
     for i, (x, y) in enumerate(AMB_AT, 1): m.who(f'amb{i}', x + 1, y)
-    m.put(37, 2, '*'); m.put(2, 20, '*'); m.put(28, 21, 'w')
+    m.put(37, 2, '*'); m.put(2, 20, '*')
     return m
 
 
@@ -326,7 +326,7 @@ def england():
     # the civil war years (these people only appear after the ripple)
     m.who('leveler', 17, 11); m.who('agitator', 25, 11); m.who('soldier', 30, 11)
     m.who('apprentice', 9, 20); m.who('laborer', 31, 23); m.who('widow', 14, 23); m.who('pamphlet', 5, 11)
-    m.put(37, 2, '*'); m.put(2, 24, '*'); m.put(30, 24, 'w')
+    m.put(37, 2, '*'); m.put(2, 24, '*')
     m.put(23, 19, 'e')
     return m
 
@@ -445,7 +445,7 @@ def london():
     m.deco('c11_court', 35, 17, half=2, up=2)
     m.who('magistrate', 33, 19)
     m.put(34, 13, 'N'); m.who('manuals', 35, 13)
-    m.put(37, 2, '*'); m.put(2, 21, '*'); m.put(31, 21, 'w')
+    m.put(37, 2, '*'); m.put(2, 21, '*')
     return m
 
 
@@ -566,7 +566,7 @@ def france():
     # Paris in the 1770s
     m.who('debater', 7, 13); m.who('diderot', 2, 13); m.who('beaumere', 23, 12); m.who('mother', 13, 13)
     m.who('reader', 29, 13); m.who('grocer', 22, 20); m.who('acrobat', 31, 21); m.who('jurist', 36, 18)
-    m.put(37, 2, '*'); m.put(2, 21, '*'); m.put(11, 16, 'w')
+    m.put(37, 2, '*'); m.put(2, 21, '*')
     m.put(20, 21, 'e')
     return m
 
@@ -692,7 +692,7 @@ def yorkshire():
     m.who('preacher', 10, 23); m.who('couple2', 31, 24); m.who('maker', 24, 17)
     for x, y in ((3, 17), (16, 24), (35, 17), (37, 23), (23, 24)): m.put(x, y, 'T')
     m.put(1, 20, 'u')
-    m.put(37, 2, '*'); m.put(3, 25, '*'); m.put(33, 16, 'w')
+    m.put(37, 2, '*'); m.put(3, 25, '*')
     return m
 
 

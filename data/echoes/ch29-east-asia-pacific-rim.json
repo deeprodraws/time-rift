@@ -1,0 +1,191 @@
+{
+ "tokyo": [
+  {
+   "id": "noodles",
+   "at": [
+    2,
+    8
+   ],
+   "name": "A noodle seller",
+   "asker": "The noodle seller",
+   "look": {
+    "skin": "pale",
+    "tunic": "#4a5a7a",
+    "legs": "#4a5a7a",
+    "hat": "band",
+    "hatCol": "#f1ece0",
+    "hair": "#1e1a24",
+    "collar": "#f1ece0",
+    "sash": "#f1ece0",
+    "item": "tray"
+   },
+   "questions": [
+    {
+     "cause": "The occupation broke up big estates",
+     "page": "850",
+     "why": "The Americans wanted a more democratic Japan. The new owners soon became conservative voters.",
+     "lead": "My parents farmed a small field. Then the Americans broke up the big estates. What came of it?",
+     "said": "Yes, their own field. Father walked all around the edge of it, twice."
+    },
+    {
+     "term": "Occupation of Japan",
+     "page": "850, 851",
+     "wrong": [
+      "Rule by one party that kept power in Japan into the 1990s",
+      "War in Korea fought by American and other troops",
+      "Control of industry by huge business groups"
+     ],
+     "why": "It lasted until 1952. A new constitution put parliament in charge.",
+     "lead": "American soldiers ate my noodles with forks. The occupation. What was it?",
+     "said": "Yes, and I voted! I wore my good kimono, and I told nobody who I chose.",
+     "ask": "What was the occupation of Japan?"
+    },
+    {
+     "term": "Douglas MacArthur",
+     "page": "850, 852",
+     "wrong": [
+      "American president who sent troops to Korea",
+      "Chinese leader who won the war with the Nationalists",
+      "General who fought the French in Vietnam"
+     ],
+     "why": "He worked quickly to change Japan's government, and he later led troops in the Korean War.",
+     "lead": "Every day a car drove past with one man in the back. MacArthur. Who was he?",
+     "said": "Yes, the general. He never stopped for noodles. His loss.",
+     "ask": "Who was Douglas MacArthur?"
+    },
+    {
+     "term": "Zaibatsu",
+     "page": "850, 851",
+     "wrong": [
+      "Small farmers who got land from the big estates",
+      "Unions for the workers of one Japanese company",
+      "Huge firms in South Korea, such as Hyundai"
+     ],
+     "why": "The breakup had little effect, because big business soon came together again.",
+     "lead": "My brother worked for a zaibatsu. He was very proud, and very tired. What was it?",
+     "said": "Yes, one of those. They cut it into pieces. Then the pieces found each other again.",
+     "ask": "What were the zaibatsu?"
+    }
+   ]
+  }
+ ],
+ "commune": [
+  {
+   "id": "smith",
+   "at": [
+    34,
+    6
+   ],
+   "name": "A village blacksmith",
+   "asker": "The blacksmith",
+   "look": {
+    "skin": "tan",
+    "tunic": "#5a5a64",
+    "legs": "#4a4a54",
+    "hat": "band",
+    "hatCol": "#8a8a7a",
+    "hair": "#1e1a24",
+    "sash": "#3a2a22",
+    "item": "hammer"
+   },
+   "questions": [
+    {
+     "cause": "Villages cut trees to fuel backyard furnaces",
+     "page": "867",
+     "why": "China's forests were already thin, and bare soil washed away.",
+     "lead": "They told us to make steel, and we fed the trees to the fire. What did that lead to?",
+     "said": "Yes, the soil washed into the river. I am a smith, and I was ashamed of those furnaces."
+    },
+    {
+     "cause": "A campaign wiped out the sparrows",
+     "page": "867",
+     "why": "The birds had eaten seeds, but the insects did far more harm.",
+     "lead": "They told us to get rid of the sparrows, and we did. What did that lead to?",
+     "said": "Yes, the insects came. It was so quiet, and then all we could hear was chewing."
+    },
+    {
+     "cause": "The Great Leap failed and drought struck",
+     "page": "866",
+     "why": "It was the worst famine of the communist years in China.",
+     "lead": "The Great Leap failed, and then no rain came. What came of it?",
+     "said": "Yes. My wife gave me her bowl and said she had eaten. She had not."
+    },
+    {
+     "term": "Communes",
+     "page": "866",
+     "wrong": [
+      "Small furnaces where villagers made steel",
+      "Large steel plants built in the cities",
+      "Private plots where families grew their own food"
+     ],
+     "why": "Leaders controlled every part of the members' lives.",
+     "lead": "They put our whole village into a commune. What was it?",
+     "said": "Yes, brigades. A bell to wake, a bell to work. I had made the bell.",
+     "ask": "What were the communes?"
+    }
+   ]
+  }
+ ],
+ "vietnam": [
+  {
+   "id": "farmer",
+   "at": [
+    23,
+    22
+   ],
+   "name": "A rice farmer",
+   "asker": "The rice farmer",
+   "look": {
+    "skin": "tan",
+    "tunic": "#5a4a3a",
+    "legs": "#3a3a44",
+    "hat": "kasa",
+    "hair": "#1e1a24",
+    "sash": "#8a7a5a",
+    "boots": "#8a6a4a"
+   },
+   "questions": [
+    {
+     "cause": "The Viet Minh gave land and famine aid",
+     "page": "874",
+     "why": "The Viet Minh really did make the changes they had promised, and people trusted them.",
+     "lead": "In the terrible famine the Viet Minh helped my village. What did that lead to?",
+     "said": "Yes, we stood with them. You do not forget who fed you."
+    },
+    {
+     "cause": "The Viet Minh took Dien Bien Phu",
+     "page": "874",
+     "why": "The fortress fell in 1954. Elections for all of Vietnam were promised within two years.",
+     "lead": "My son fought at Dien Bien Phu, and we won. What did it lead to?",
+     "said": "Yes, the French left. And then my sister and I were in two different countries."
+    },
+    {
+     "term": "Vo Nguyen Giap",
+     "page": "874",
+     "wrong": [
+      "Emperor who won all of Vietnam in 1802",
+      "President of the south who was backed by the U.S.",
+      "Leader who declared Vietnam independent in Hanoi"
+     ],
+     "why": "His way of fighting made up for the better weapons of the French and the Japanese.",
+     "lead": "My son served under Giap. He said it as if I should know. Who was he?",
+     "said": "Yes, the general! My son stood a little taller when he said that name.",
+     "ask": "Who was Vo Nguyen Giap?"
+    },
+    {
+     "term": "Ngo Dinh Diem",
+     "page": "875",
+     "wrong": [
+      "Communist who declared Vietnam independent in Hanoi",
+      "General who beat the French at Dien Bien Phu",
+      "Emperor who made Hue the capital long ago"
+     ],
+     "why": "Communists could not run against him, and most Vietnamese never felt close to him.",
+     "lead": "My sister wrote to me from the south about a new president. Diem. Who was he?",
+     "said": "Yes, him. She wrote that she had not even been asked.",
+     "ask": "Who was Ngo Dinh Diem?"
+    }
+   ]
+  }
+ ]
+}

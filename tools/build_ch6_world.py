@@ -102,7 +102,7 @@ def london():
     m.who('officer', 11, 8); m.who('lord', 8, 8); m.who('commoner', 14, 8)
     m.who('clockmaker', 31, 8); m.who('wycliffe', 28, 8); m.who('chaucer', 25, 6)
     m.put(19, 4, 'G')
-    m.put(43, 2, '*'); m.put(12, 10, 'w')
+    m.put(43, 2, '*')
 
     # the market and the guildhall
     m.deco('c6_guildhall', 31, 14, half=3, up=2)
@@ -127,7 +127,7 @@ def london():
     m.deco('c6_crane', 32, 25, half=0, up=0)
     m.who('shipper', 19, 25); m.who('warden', 24, 24); m.who('sailor', 26, 23)
     m.put(22, 23, '@')
-    m.put(2, 24, '*'); m.put(44, 19, '*'); m.put(38, 24, 'w')
+    m.put(2, 24, '*'); m.put(44, 19, '*')
 
     # plague years (these people only appear after the ripple)
     m.who('digger', 38, 18); m.who('mother', 4, 18); m.who('worker', 25, 11); m.who('rioter', 17, 14)
@@ -313,7 +313,7 @@ def england():
         m.put(x, y, 'T' if (x + y) % 3 else 'P')
     m.deco('c6_hut', 35, 13, half=1, up=1); m.deco('c6_fire', 33, 15)
     m.who('hermit', 35, 15)
-    m.put(37, 2, '*'); m.put(2, 20, '*'); m.put(28, 6, 'w')
+    m.put(37, 2, '*'); m.put(2, 20, '*')
     return m
 
 
@@ -405,7 +405,7 @@ def constantinople():
     m.who('venetian', 33, 21); m.who('scholar', 8, 13)
     m.put(3, 24, 'XyX'); m.put(3, 23, 'xx')     # the Venetian galley home
     m.put(34, 24, 'XVX'); m.put(34, 23, 'pp')   # a ship north across the Black Sea
-    m.put(37, 2, '*'); m.put(2, 2, '*'); m.put(20, 16, 'w')
+    m.put(37, 2, '*'); m.put(2, 2, '*')
     return m
 
 
@@ -468,7 +468,7 @@ def rus():
     m.who('tatar', 35, 11); m.who('noble', 31, 14); m.who('peasant', 7, 17); m.who('trader', 21, 15); m.who('pole', 11, 19)
     for i, (x, y) in enumerate(((36, 6), (3, 18), (20, 21)), 1): m.who(f'trapper{i}', x, y)
     m.put(4, 24, 'XVX'); m.put(4, 23, 'xx')
-    m.put(2, 2, '*'); m.put(37, 21, '*'); m.put(18, 4, 'w')
+    m.put(2, 2, '*'); m.put(37, 21, '*')
     return m
 
 
@@ -550,7 +550,7 @@ def france():
     m.who('mason', 15, 11); m.who('aquinas', 6, 10); m.who('debater', 3, 10); m.who('student', 9, 10)
     m.who('christine', 23, 15); m.who('official', 30, 11); m.who('mercenary', 33, 14); m.who('painter', 20, 18)
     m.who('pilgrim', 12, 15)
-    m.put(2, 2, '*'); m.put(33, 23, '*'); m.put(10, 18, 'w')
+    m.put(2, 2, '*'); m.put(33, 23, '*')
     return m
 
 

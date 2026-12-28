@@ -109,12 +109,12 @@ export const LEARN = {
         ],
       },
       {
-        title: 'Why canals needed rulers',
+        title: 'Why irrigation needed rulers',
         steps: [
           // p-10: Tigris-Euphrates farmers build better irrigation
-          { t: 'Farmers dig irrigation canals', why: 'In the Tigris-Euphrates valley, farmers built more advanced irrigation systems.' },
+          { t: 'Farmers build better irrigation', why: 'In the Tigris-Euphrates valley, farmers built more advanced irrigation systems.' },
           // p-10: the systems need coordination among villages
-          { t: 'Villages must coordinate', why: 'Shared canals only worked if the villages cooperated.' },
+          { t: 'Villages must coordinate', why: 'Shared irrigation only worked if the villages cooperated.' },
           // p-10: clearer definitions of property rights
           { t: 'Property lines get defined', why: 'Irrigation also needed clearer rules about whose land was whose.' },
           // p-11: civilizations with rulers, courts and law codes appear

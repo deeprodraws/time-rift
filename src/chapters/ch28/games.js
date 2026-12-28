@@ -1,7 +1,7 @@
 // Chapter 28's own minigames. The action is the history:
 //   budget  sell a new nation's cocoa when the price is up, pay the state's
 //           bills, and fund roads, factories, a dam and a clinic
-//   dam     the Aswan High Dam: new fields, a booming population, snails in
+//   dam     the Aswan High Dam: new fields, a booming population, parasites in
 //           the still canals and delta soil without its silt
 //   crowd   Tehran, 1978: win over every group the shah has angered
 // Facts from Stearns, World Civilizations, ch 28, in our own words.
@@ -230,7 +230,7 @@ const DAM_MS = 60000;
 
 function dam(E) {
   const { S } = E;
-  E.intro = 'Click (or arrows and SPACE): plant new fields, harvest gold ones, and clear snails from the canals. Feed Egypt through the 1960s.';
+  E.intro = 'Click (or arrows and SPACE): plant new fields, harvest gold ones, and clear the parasites from the water. Feed Egypt through the 1960s.';
   // the lake behind the dam, the wall, the river and the fields of the valley
   E.box(MID, 76, 384, 18, 0x2a5a7a, 0.92);
   for (let x = L + 10; x < R; x += 22) E.box(x, 72 + (x % 3), 10, 1, 0x6aa0c0, 0.7);
@@ -274,7 +274,7 @@ function dam(E) {
       if (!s.on) return;
       s.on = false; s.img.setVisible(false);
       sfx.play('ok'); burst(S, s.x, s.y, 0x9ad0e8, 6, 12);
-      once('snail', 'The dam stopped the yearly flood. Still water let snails that carry blinding parasites spread.');
+      once('snail', 'The dam changed the flow of the Nile, and parasites that cause blindness spread.');
       return;
     }
     const t = tiles.find(k => k.row === row && k.col === col);
@@ -324,7 +324,7 @@ function dam(E) {
       if (free.length) { const t = free[Math.random() * free.length | 0]; t.state = 'new'; paint(t); }
       newLand = 2300;
     }
-    // snails in the still canals
+    // parasites in the water
     if ((snailT -= dt) <= 0) {
       const free = snails.filter(s => !s.on);
       if (free.length) { const s = free[Math.random() * free.length | 0]; s.on = true; s.t = 4500; s.img.setVisible(true); }
@@ -335,7 +335,7 @@ function dam(E) {
       s.img.y = CANY + 5 + Math.round(Math.sin(clock / 200 + s.col));
       if (s.t <= 0) {
         s.on = false; s.img.setVisible(false);
-        if (!E.bad('Snails spread, and with them the parasites that cause blindness.')) return;
+        if (!E.bad('The parasites that cause blindness are spreading.')) return;
       }
     }
     if (food <= 0) {

@@ -1,0 +1,185 @@
+{
+ "ruins": [
+  {
+   "id": "builder",
+   "at": [
+    32,
+    22
+   ],
+   "name": "A bridge builder",
+   "asker": "The bridge builder",
+   "look": {
+    "skin": "fair",
+    "tunic": "#6a6a5a",
+    "legs": "#4a4a44",
+    "hat": "cap",
+    "hatCol": "#4a4a44",
+    "hair": "#7a5a3a",
+    "sash": "#3a2418",
+    "item": "hammer"
+   },
+   "questions": [
+    {
+     "cause": "Bridges and rail lines lay in ruins",
+     "page": "756",
+     "why": "Many people in France and Germany were too poorly fed to work at full strength.",
+     "lead": "I built bridges all my life. After the war they lay in the river. What did that lead to?",
+     "said": "Yes, hunger. A cart of potatoes sat on the far bank. We could see it."
+    },
+    {
+     "cause": "The Marshall Plan lent money to rebuild",
+     "page": "757",
+     "why": "The United States also hoped that growth would weaken communists in France and Italy.",
+     "lead": "Then money came from America. The Marshall Plan. What did it lead to?",
+     "said": "Yes, we got back up. My first new bridge was ugly. I loved it."
+    },
+    {
+     "term": "Iron Curtain",
+     "page": "757",
+     "wrong": [
+      "Wall put up in 1961 to stop people leaving Berlin",
+      "Alliance of the Soviets and Eastern Europe",
+      "American plan to help the West rebuild"
+     ],
+     "why": "He used the words in 1946. On one side were free societies, on the other communist ones.",
+     "lead": "There was a name for the line I could not cross. The Iron Curtain. What was it?",
+     "said": "Yes, a line. My brother lived on the other side of it. I built bridges, but never that one.",
+     "ask": "What was the Iron Curtain?"
+    },
+    {
+     "term": "Welfare state",
+     "page": "760, 761",
+     "wrong": [
+      "Government run by experts in engineering",
+      "Government that controls the whole economy",
+      "Government that spends first on heavy industry"
+     ],
+     "why": "Most Western European nations set one up after World War II. It was useful, but it cost a lot.",
+     "lead": "When I was old a doctor saw me, and the state paid. A welfare state. What does that mean?",
+     "said": "Yes, a government that helps. She fixed my knee. It only clicks when it rains.",
+     "ask": "What is a welfare state?"
+    }
+   ]
+  }
+ ],
+ "wall": [
+  {
+   "id": "baker",
+   "at": [
+    38,
+    6
+   ],
+   "name": "An East Berlin baker",
+   "asker": "The baker",
+   "look": {
+    "skin": "fair",
+    "tunic": "#f1ece0",
+    "legs": "#5a5a64",
+    "hat": "cap",
+    "hatCol": "#f1ece0",
+    "hair": "#8a6a42",
+    "sash": "#8a7a6a",
+    "item": "tray"
+   },
+   "questions": [
+    {
+     "cause": "East Germans fled to the richer West",
+     "page": "776",
+     "why": "It went up in 1961. Fences and armed patrols kept people in along other borders too.",
+     "lead": "Every week another customer was gone, off to the West. What did that lead to?",
+     "said": "Yes, the Wall. My sister lived four streets away. Then she lived in another world."
+    },
+    {
+     "cause": "Planners put heavy industry first",
+     "page": "780",
+     "why": "Factories that made things for ordinary people got little money and stayed behind.",
+     "lead": "The plan always wanted more machines. I only wanted a good oven. What did plans like that lead to?",
+     "said": "Yes, the lines! I stood in one for an hour, and then they ran out."
+    },
+    {
+     "cause": "The Soviets blockaded Berlin",
+     "page": "758",
+     "why": "The Soviets were answering a Western plan for a stable German currency.",
+     "lead": "The Soviets cut off the city. Nothing came in. What did that lead to?",
+     "said": "Yes, the planes! I counted them while my dough was rising."
+    },
+    {
+     "cause": "NATO was formed",
+     "page": "758",
+     "why": "NATO began in 1949, and Europe was soon split into two rival camps.",
+     "lead": "The West made an alliance called NATO, and here everyone was nervous. What did that lead to?",
+     "said": "Yes, a club of our own. Nobody asked me if I wanted to join."
+    }
+   ]
+  }
+ ],
+ "moscow": [
+  {
+   "id": "watchman",
+   "at": [
+    13,
+    4
+   ],
+   "name": "A night watchman",
+   "asker": "The watchman",
+   "look": {
+    "skin": "pale",
+    "tunic": "#4a5464",
+    "legs": "#3a3a44",
+    "hat": "fur",
+    "hair": "#8a7a6a",
+    "moustache": "#8a7a6a",
+    "sash": "#3a2418",
+    "boots": "#2a1c18"
+   },
+   "questions": [
+    {
+     "term": "Sputnik",
+     "page": "782, 783",
+     "wrong": [
+      "First group flight in space, by two Soviet crews",
+      "First Soviet nuclear weapon, ready in 1949",
+      "First Soviet plan to farm new land in Siberia"
+     ],
+     "why": "It went up in 1957. Soviet science surprised the United States and worried it too.",
+     "lead": "I guarded this yard at night and looked at the sky. Everyone talked about Sputnik. What was it?",
+     "said": "Yes, ours, and first! I took off my hat to it.",
+     "ask": "What was Sputnik?"
+    },
+    {
+     "term": "De-Stalinization",
+     "page": "782",
+     "wrong": [
+      "Stalin's arrests and his forced labor camps",
+      "Khrushchev's plan to farm new land in Siberia",
+      "Soviet drive to build up heavy industry first"
+     ],
+     "why": "In 1956 Khrushchev blamed Stalin for holding too much power and for how he treated rivals.",
+     "lead": "Suddenly people dared to say bad things about Stalin. De-Stalinization. What was it?",
+     "said": "Yes, that was it. I looked over my shoulder anyway.",
+     "ask": "What was de-Stalinization?"
+    },
+    {
+     "cause": "Khrushchev's Siberian farm plan failed",
+     "page": "782",
+     "why": "The plan had cost a lot, and he had angered many people who were loyal to Stalin.",
+     "lead": "My daughter went to Siberia to farm the new land. The plan failed. What came of it?",
+     "said": "Yes, he was out. My daughter came home with a very good hat."
+    },
+    {
+     "term": "Socialist realism",
+     "page": "779",
+     "wrong": [
+      "Western styles that some Soviet artists took up",
+      "Jazz and rock music played by Soviet bands",
+      "Soviet books that spoke against the government"
+     ],
+     "why": "After World War II it spread to Eastern Europe, above all in public displays and monuments.",
+     "lead": "All the posters here had strong arms and big smiles. Socialist realism, they called it. What was it?",
+     "said": "Yes, that. They painted me once. They gave me more hair.",
+     "ask": "What was socialist realism?"
+    }
+   ]
+  }
+ ]
+}

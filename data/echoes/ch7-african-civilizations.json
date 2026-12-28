@@ -1,0 +1,146 @@
+{
+ "timbuktu": [
+  {
+   "id": "cameldriver",
+   "at": [
+    41,
+    5
+   ],
+   "look": {
+    "skin": "dark",
+    "tunic": "#3a5a7a",
+    "legs": "#e8dcc0",
+    "hat": "turban",
+    "hatCol": "#e8dcc0",
+    "hair": "#1e1a24",
+    "sash": "#a87a3a",
+    "boots": "#7a4a2e"
+   },
+   "name": "A caravan driver",
+   "asker": "The driver",
+   "questions": [
+    {
+     "cause": "Mansa Musa spent huge amounts of gold in Cairo",
+     "page": "166",
+     "why": "He spent and gave away so much on his pilgrimage that people still talked of it a dozen years later.",
+     "lead": "I walked behind the mansa's camels all the way to Cairo. He gave gold to everyone. What did that do there?",
+     "said": "Yes, gold got cheap. I had saved one small piece for years. I picked the wrong year."
+    },
+    {
+     "cause": "Sundiata stationed garrisons across the empire",
+     "page": "172",
+     "why": "Crime was severely punished, and travelers could trust that their goods were secure.",
+     "lead": "My grandfather told me that Sundiata put soldiers in the provinces. What did that do for people on the road?",
+     "said": "Yes, safe roads. I slept beside my goods and nobody touched them. My camel snored."
+    },
+    {
+     "term": "Juula",
+     "wrong": [
+      "Oral historians who advised the kings of the Mali Empire",
+      "Soldiers who guarded the provinces for Sundiata",
+      "Muslim scholars who taught at the Timbuktu university"
+     ],
+     "page": "171",
+     "why": "They worked all through the Mali Empire and in time spread across much of West Africa.",
+     "lead": "I met them in every town, and they were always in a hurry. The juula. Who were they?",
+     "said": "Yes, always partners. I asked to join them once. They looked at my camel and said no.",
+     "ask": "Who were the juula?"
+    }
+   ]
+  }
+ ],
+ "kilwa": [
+  {
+   "id": "porter",
+   "at": [
+    2,
+    11
+   ],
+   "look": {
+    "skin": "dark",
+    "tunic": "#e8dcc0",
+    "legs": "#c8b48a",
+    "hat": "cap",
+    "hatCol": "#f1ece0",
+    "hair": "#1e1a24",
+    "sash": "#a83a2e",
+    "boots": "#7a4a2e"
+   },
+   "name": "A harbor porter",
+   "asker": "The porter",
+   "questions": [
+    {
+     "cause": "Ships from India could reach Kilwa and get home in one monsoon",
+     "page": "177",
+     "why": "It was the farthest port south that still let a ship return in one season, and gold came from inland.",
+     "lead": "Every captain from India asked me when the wind would turn. What did that one wind mean for our town?",
+     "said": "Yes, Kilwa grew rich. I grew strong shoulders."
+    },
+    {
+     "cause": "China stopped sending its fleets to East Africa",
+     "page": "177",
+     "why": "The Chinese state had sent the great expeditions, and it ended them after 1431.",
+     "lead": "Great fleets came here from China for ivory and gold. Then one year they did not come. What changed for us?",
+     "said": "Yes, other ships brought the goods. But I kept looking for the big ones. I never saw them again."
+    },
+    {
+     "cause": "Swahili rulers claimed ancestors from Shiraz",
+     "page": "177",
+     "why": "The claim helped to show that they had a right to rule and that they followed the faith properly.",
+     "lead": "The rulers said that their family came from Shiraz, in Persia. Why say so? What did it do for them?",
+     "said": "Yes, it sounded grand. My family came from two streets away. Nobody ever asked."
+    }
+   ]
+  }
+ ],
+ "zimbabwe": [
+  {
+   "id": "goldcarrier",
+   "at": [
+    17,
+    10
+   ],
+   "look": {
+    "skin": "dark",
+    "tunic": "#a8743a",
+    "legs": "#6a4a32",
+    "hat": "band",
+    "hatCol": "#d8a03a",
+    "hair": "#1e1a24",
+    "sash": "#5a3a2a",
+    "boots": "#5a3a2a"
+   },
+   "name": "A gold carrier",
+   "asker": "The gold carrier",
+   "questions": [
+    {
+     "cause": "Great Zimbabwe controlled the gold fields",
+     "page": "182, 183",
+     "why": "The gold went to the Arab port of Sofala. Glass beads and porcelain came back to the city.",
+     "lead": "I carried gold toward the coast for our king. The land it came from was his. What did that give the kingdom?",
+     "said": "Yes, we were strong in trade. I carried all that gold, and I was paid in glass beads."
+    },
+    {
+     "cause": "Herders counted wealth in cattle",
+     "page": "183",
+     "why": "It is one possible reason for the decline. Rebellion and divisions also split the kingdom apart.",
+     "lead": "A rich man here showed you his cattle, and then he showed you again. What may have come of so many herds?",
+     "said": "Yes, the ground got tired. They were lovely cattle, though."
+    },
+    {
+     "term": "Mwene Mutapa",
+     "wrong": [
+      "Name of the eagle that linked this world and the spirits",
+      "Port on the coast where the kingdom sold its gold",
+      "Tower of cut stone at the center of the royal capital"
+     ],
+     "page": "182",
+     "why": "His kingdom expanded fast in the late fifteenth and sixteenth centuries, thanks to its gold.",
+     "lead": "I bow when I hear those two words, and I no longer know why. Mwene Mutapa. What did it mean?",
+     "said": "Yes, the king. The Portuguese could never say it right. We laughed, but very quietly.",
+     "ask": "What did Mwene Mutapa mean?"
+    }
+   ]
+  }
+ ]
+}

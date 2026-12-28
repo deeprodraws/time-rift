@@ -1,0 +1,199 @@
+{
+ "kerala": [
+  {
+   "id": "writer",
+   "at": [
+    2,
+    8
+   ],
+   "name": "A letter writer",
+   "asker": "The letter writer",
+   "look": {
+    "skin": "brown",
+    "tunic": "#f1ece0",
+    "legs": "#d8c8a0",
+    "hat": "none",
+    "hair": "#6a6a70",
+    "moustache": "#6a6a70",
+    "sash": "#5a8a5a",
+    "item": "scroll",
+    "old": true
+   },
+   "questions": [
+    {
+     "cause": "Jet planes and satellites sped up travel and calls",
+     "page": "734",
+     "why": "Regular jet flights began in 1948, and satellites carried phone calls and television pictures.",
+     "lead": "People paid me to write to sons far away. Then came jets and satellites. What did they lead to?",
+     "said": "Yes, so close! They could hear their sons laugh. Nobody needed my pen, and I was glad."
+    },
+    {
+     "term": "World Wide Web",
+     "page": "734",
+     "wrong": [
+      "Body that ran the system of satellites",
+      "First satellite in space, sent up by the Soviet Union",
+      "Rule that let nations trade with fewer taxes"
+     ],
+     "why": "It came in 1990, and later social media let people send messages in an instant too.",
+     "lead": "My nephew sat me down at a screen. The World Wide Web, he said. What is it?",
+     "said": "Yes, instant. My letters took so long. I used to say they were better for it.",
+     "ask": "What is the World Wide Web?"
+    },
+    {
+     "term": "Intelsat",
+     "page": "734",
+     "wrong": [
+      "Soviet satellite that went up in 1957",
+      "Regular jet route from London to Johannesburg",
+      "Television channel that played music for India"
+     ],
+     "why": "By the mid 1960s it made phone calls between countries much easier.",
+     "lead": "My neighbor says our phone calls fly through the sky. Something called Intelsat. What was that?",
+     "said": "Yes, up there. I always waved at the brightest one. It was probably a star.",
+     "ask": "What was Intelsat?"
+    },
+    {
+     "term": "Channel V",
+     "page": "732",
+     "wrong": [
+      "Indian contest to choose a beauty queen",
+      "Indian firms that made computer software",
+      "Indian phone service for American companies"
+     ],
+     "why": "It gave people in Kerala new contact with the outside world.",
+     "lead": "My granddaughter danced in front of the television all day. Channel V, she said. What was it?",
+     "said": "Yes, that noise. I complained about it every day. I knew all the songs.",
+     "ask": "What was Channel V?"
+    }
+   ]
+  }
+ ],
+ "port": [
+  {
+   "id": "carworker",
+   "at": [
+    38,
+    5
+   ],
+   "name": "A laid-off car worker",
+   "asker": "The car worker",
+   "look": {
+    "skin": "dark",
+    "tunic": "#4a6a9a",
+    "legs": "#3a4a6a",
+    "hat": "cap",
+    "hatCol": "#8a3a3a",
+    "hair": "#1e1a24",
+    "moustache": "#1e1a24",
+    "sash": "#3a2418",
+    "item": "hammer"
+   },
+   "questions": [
+    {
+     "cause": "Wages were lower in Mexico",
+     "page": "737",
+     "why": "Pay there was barely 10 percent of what workers earned in the United States.",
+     "lead": "I put doors on cars for years. Then they said wages were lower in Mexico. What did that lead to?",
+     "said": "Yes, my job moved. I hope whoever got my locker liked the sticker on it."
+    },
+    {
+     "cause": "Wages were lower and English was spoken in India",
+     "page": "737",
+     "why": "Better communications let companies divide their work among many countries.",
+     "lead": "My daughter answered phones for a company. Then the company looked at India. What did that lead to?",
+     "said": "Yes, hers too. She called once to complain, and ended up talking for an hour."
+    },
+    {
+     "term": "Multinational company",
+     "page": "736",
+     "wrong": [
+      "Agreement on free trade across North America",
+      "Body where many nations meet to keep the peace",
+      "Union of workers in one kind of factory"
+     ],
+     "why": "Such firms looked for cheap labor and weak rules on pollution. One car had parts from many lands.",
+     "lead": "My boss's boss's boss lived across an ocean. A multinational company. What does that mean?",
+     "said": "Yes, everywhere at once. I asked where the head office was. Nobody was sure.",
+     "ask": "What is a multinational company?"
+    },
+    {
+     "term": "Guest workers",
+     "page": "737",
+     "wrong": [
+      "Indians who answered phones for American firms",
+      "Mexicans who worked in U.S. factories near the border",
+      "People who marched against world trade in Seattle"
+     ],
+     "why": "They began to come in the 1950s and 1960s. Travel was easier, and many visited home again.",
+     "lead": "A sailor here told me his uncle was a guest worker, far from home. What were they?",
+     "said": "Yes, guests. He said his uncle came home every summer with presents for everyone.",
+     "ask": "Who were the guest workers?"
+    }
+   ]
+  }
+ ],
+ "rising": [
+  {
+   "id": "mender",
+   "at": [
+    32,
+    21
+   ],
+   "name": "A bicycle mender",
+   "asker": "The bicycle mender",
+   "look": {
+    "skin": "fair",
+    "tunic": "#4a5a7a",
+    "legs": "#4a5a7a",
+    "hat": "cap",
+    "hatCol": "#4a5a7a",
+    "hair": "#3a3a44",
+    "sash": "#3a3a44",
+    "item": "hammer"
+   },
+   "questions": [
+    {
+     "cause": "China opened its economy after Mao's death",
+     "page": "734, 745",
+     "why": "From 1978 leaders welcomed contact with the world and encouraged private business.",
+     "lead": "My street was so quiet. Then China opened its doors. What did that lead to?",
+     "said": "Yes, so fast! They built a wide new road, right over my old shop."
+    },
+    {
+     "cause": "China burned more and more coal",
+     "page": "745",
+     "why": "China became the largest coal-mining nation and put growth ahead of the environment.",
+     "lead": "I wiped black dust off my tools every night. China burned so much coal. What did it lead to?",
+     "said": "Yes, for the whole world. I thought the dust was only my problem."
+    },
+    {
+     "term": "Yellow Dragon",
+     "page": "745",
+     "wrong": [
+      "Name for the fast growth of China's economy",
+      "Name for the coal mines of China",
+      "Name for the dirty water near Chinese factories"
+     ],
+     "why": "Leaders put growth ahead of the environment, and the water was badly polluted too.",
+     "lead": "Some mornings I could not see across the street. We said the Yellow Dragon had come. What was it?",
+     "said": "Yes, the bad air. My grandson drew the sun, and he made it brown.",
+     "ask": "What was the Yellow Dragon?"
+    },
+    {
+     "term": "One-child policy",
+     "page": "747",
+     "wrong": [
+      "Chinese rule that opened the nation to world trade",
+      "Chinese rule that allowed more private business",
+      "Chinese rule that put growth before clean air"
+     ],
+     "why": "It began in 1978 and lasted into the early 2000s. Birth rates were falling in many other lands too.",
+     "lead": "I had five brothers. My son had none, because of the one-child policy. What was it?",
+     "said": "Yes, just one. We spoiled him terribly. He had a very shiny bicycle.",
+     "ask": "What was the one-child policy?"
+    }
+   ]
+  }
+ ]
+}

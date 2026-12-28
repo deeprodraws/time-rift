@@ -1,0 +1,174 @@
+{
+ "village": [
+  {
+   "id": "serf",
+   "at": [
+    32,
+    22
+   ],
+   "name": "A freed serf",
+   "asker": "The freed serf",
+   "look": {
+    "skin": "pale",
+    "tunic": "#8a6a4a",
+    "legs": "#5a4a3a",
+    "hat": "fur",
+    "hair": "#8a6a42",
+    "beard": "#8a6a42",
+    "sash": "#a83a2e",
+    "boots": "#c8b48a"
+   },
+   "questions": [
+    {
+     "cause": "Freed serfs had to pay for land they thought was theirs",
+     "page": "581",
+     "why": "The payments went to the nobles and made the peasants' life harder.",
+     "lead": "They said we were free! Then they told us we must pay for the land. What followed?",
+     "said": "Yes, we rose up. My father had plowed that field, and his father. Pay for it?"
+    },
+    {
+     "cause": "Russia needed a labor force that could move to new jobs",
+     "page": "581",
+     "why": "Russian leaders thought industry could not grow while serfs were tied down.",
+     "lead": "Russia needed workers who could move, and we serfs could not. What did that lead to?",
+     "said": "Yes, freedom. But my brother still had to stay until we paid for the land. He was furious."
+    },
+    {
+     "cause": "The West beat Russia with ships and guns in the Crimea",
+     "page": "580",
+     "why": "Their industry gave them better weapons, and ships to carry supplies a long way.",
+     "lead": "I was a soldier in the Crimea. Their guns were so much better than ours. What did losing lead to?",
+     "said": "Yes, even the tsar saw it. We had courage enough. We did not have the guns."
+    },
+    {
+     "term": "Alexander II",
+     "page": "580, 581",
+     "wrong": [
+      "Tsar who put down the Decembrist uprising",
+      "Tsar who took power away from the Duma",
+      "Tsar who stood up to Napoleon's pressure"
+     ],
+     "why": "The loss in the Crimea helped convince him. He ended serfdom in 1861.",
+     "lead": "My wife hung a picture of the tsar beside the stove. Alexander II. Why did we thank him?",
+     "said": "Yes, he freed us. We thanked him, and then we saw the bill.",
+     "ask": "Who was Alexander II?"
+    }
+   ]
+  }
+ ],
+ "petersburg": [
+  {
+   "id": "track",
+   "at": [
+    2,
+    24
+   ],
+   "name": "A track layer",
+   "asker": "The track layer",
+   "look": {
+    "item": "hammer",
+    "skin": "fair",
+    "tunic": "#4a5a6a",
+    "legs": "#3a3a44",
+    "hat": "cap",
+    "hatCol": "#3a3a44",
+    "hair": "#8a6a42",
+    "moustache": "#8a6a42",
+    "sash": "#3a2418"
+   },
+   "questions": [
+    {
+     "cause": "Russia built a huge railroad network",
+     "page": "582",
+     "why": "The railroads also carried grain to the West, and that money paid for Western machines.",
+     "lead": "I laid track until my hands were like leather. What did all those railroads lead to?",
+     "said": "Yes, iron and coal. I must have carried half of that iron myself."
+    },
+    {
+     "cause": "Witte invited Western investors to build factories",
+     "page": "583",
+     "why": "Witte thought foreign money was the only way to build industry quickly.",
+     "lead": "The boss of my works spoke no Russian. Witte had invited men like him. What did that lead to?",
+     "said": "Yes, foreign owned. We learned one word from him. Faster."
+    },
+    {
+     "cause": "Russia lost the war with Japan",
+     "page": "586",
+     "why": "Nobody had expected to lose. After the protests of 1905 the tsar had to create a parliament.",
+     "lead": "My son sailed off to fight Japan. We lost the war. What happened at home after that?",
+     "said": "Yes, everyone stopped work. I put down my hammer too."
+    },
+    {
+     "term": "Trans-Siberian railroad",
+     "page": "582, 596",
+     "wrong": [
+      "Railroads that the state built across Japan",
+      "Steamship line that a former samurai set up",
+      "Rail line that brought supplies to the Crimea"
+     ],
+     "why": "It opened Siberia to new development, and Japan worried about Russia's growing strength.",
+     "lead": "The longest job of my life was the Trans-Siberian railroad. Where did we build it? Where did it go?",
+     "said": "Yes, all the way to the ocean! I had never seen one. I took off my boots.",
+     "ask": "What was the Trans-Siberian railroad?"
+    }
+   ]
+  }
+ ],
+ "tokyo": [
+  {
+   "id": "docker",
+   "at": [
+    30,
+    23
+   ],
+   "name": "A dock worker",
+   "asker": "The dock worker",
+   "look": {
+    "skin": "fair",
+    "tunic": "#3a4a78",
+    "legs": "#3a4a78",
+    "hat": "band",
+    "hatCol": "#f1ece0",
+    "hair": "#1e1a24",
+    "sash": "#f1ece0",
+    "boots": "#c8b48a"
+   },
+   "questions": [
+    {
+     "cause": "Perry's fleet threatened to bombard Japan",
+     "page": "589, 590",
+     "why": "Perry came in 1853 and returned in 1854. Western navies were too strong for Japan to refuse.",
+     "lead": "I was a boy when Perry's ships came into the bay. What did they lead to?",
+     "said": "Yes, the ports opened. I ran to hide that day. Now I load their ships."
+    },
+    {
+     "cause": "Japan was poor in coal and other raw materials",
+     "page": "594, 596",
+     "why": "Goods sold abroad paid for coal and machines. The need for coal and oil also pushed Japan to expand.",
+     "lead": "I unload coal and machines, and I load silk. Japan had so little coal. What did that lead to?",
+     "said": "Yes, silk goes out and coal comes in. My back knows both of them."
+    },
+    {
+     "cause": "Samurai lost their stipends and grew poor",
+     "page": "592",
+     "why": "The government gave them bonds, and the bonds lost value. The last uprising came in 1877.",
+     "lead": "The man who worked beside me had been a samurai. They all lost their pay. What did it lead to?",
+     "said": "Yes, the last rising. He put down his load one day and went to join it."
+    },
+    {
+     "term": "Prefects",
+     "page": "591",
+     "wrong": [
+      "Regional lords who ruled under the shogun",
+      "Samurai who fought in the last uprising",
+      "Members of the new Japanese parliament"
+     ],
+     "why": "In 1871 the Meiji government put in these officials and chose each of them itself.",
+     "lead": "We had a lord when I was small. Then one day there were prefects instead. What were they?",
+     "said": "Yes, the new men. My mother bowed very low to the first one, just to be safe.",
+     "ask": "What were the prefects?"
+    }
+   ]
+  }
+ ]
+}

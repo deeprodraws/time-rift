@@ -1,0 +1,183 @@
+{
+ "berlin": [
+  {
+   "id": "fiddler",
+   "at": [
+    36,
+    4
+   ],
+   "name": "A street fiddler",
+   "asker": "The fiddler",
+   "look": {
+    "skin": "fair",
+    "tunic": "#5a4a6a",
+    "legs": "#3a4a6a",
+    "hat": "brim",
+    "hatCol": "#4a3a4a",
+    "hair": "#8a6a42",
+    "collar": "#a83a2e",
+    "sash": "#3a2a22"
+   },
+   "questions": [
+    {
+     "term": "Glasnost",
+     "page": "885",
+     "wrong": [
+      "Gorbachev's plan to change how the economy worked",
+      "Loose union that replaced the Soviet Union",
+      "Soviet deal with America to limit missiles"
+     ],
+     "why": "It let people speak up, and Eastern Europe soon pushed for changes of its own.",
+     "lead": "There was a Russian word going around, even here. Glasnost. What was it?",
+     "said": "Yes, openness! I played what I liked that year, as loud as I liked.",
+     "ask": "What was glasnost?"
+    },
+    {
+     "term": "Solidarity",
+     "page": "888",
+     "wrong": [
+      "East German government that fell in 1989",
+      "Soviet parliament that was given real power",
+      "Loose union of the former Soviet republics"
+     ],
+     "why": "It had begun ten years earlier, and it became the strongest political force in Poland.",
+     "lead": "A Polish friend wore a little badge under his coat. Solidarity. What was it?",
+     "said": "Yes, that one. He gave me the badge the night the Wall was opened.",
+     "ask": "What was Solidarity?"
+    },
+    {
+     "term": "Mikhail Gorbachev",
+     "page": "885",
+     "wrong": [
+      "Russian leader who stood up to the coup of 1991",
+      "Russian president who was named in 1999",
+      "American president who eased tensions with Moscow"
+     ],
+     "why": "He came to power in 1985 and replaced some of the old party leaders.",
+     "lead": "The whole street talked about one Soviet leader. Gorbachev. Who was he?",
+     "said": "Yes, him! I played him a tune, though he was much too far away to hear it.",
+     "ask": "Who was Mikhail Gorbachev?"
+    }
+   ]
+  }
+ ],
+ "moscow": [
+  {
+   "id": "sweeper",
+   "at": [
+    2,
+    20
+   ],
+   "name": "A park sweeper",
+   "asker": "The sweeper",
+   "look": {
+    "skin": "pale",
+    "robe": "#6a5a7a",
+    "hat": "scarf",
+    "hatCol": "#c87a4a",
+    "hair": "#a8a0a0",
+    "collar": "#e8dcc0",
+    "old": true
+   },
+   "questions": [
+    {
+     "cause": "Gorbachev allowed openness and criticism",
+     "page": "887",
+     "why": "The economy was still doing badly, and many peoples wanted more freedom from Moscow.",
+     "lead": "I swept up newspapers for years, and suddenly they were worth reading. What did openness lead to?",
+     "said": "Yes, everyone had something to say! I read every page before I swept it."
+    },
+    {
+     "cause": "Military and police tried to seize power in Moscow",
+     "page": "890",
+     "why": "The coup came in the summer of 1991. Yeltsin stood up to it and became the leading figure.",
+     "lead": "One summer the army and police tried to take over, right here in my city. What came of it?",
+     "said": "Yes, we all went out. I took my broom with me. I felt braver with it."
+    },
+    {
+     "term": "Perestroika",
+     "page": "886",
+     "wrong": [
+      "Gorbachev's policy of openness and free speech",
+      "Gorbachev's deal with America to limit missiles",
+      "Gorbachev's new parliament with real power"
+     ],
+     "why": "Farmers could now lease land for 50 years, and foreign investment was welcome.",
+     "lead": "There were two new words that everyone said. One was openness. The other was perestroika. What was it?",
+     "said": "Yes, the economy. The shop on my corner got a new sign. I still waited in line.",
+     "ask": "What was perestroika?"
+    },
+    {
+     "term": "Commonwealth",
+     "page": "890, 891",
+     "wrong": [
+      "Military alliance of the Soviets and Eastern Europe",
+      "European group that shares one kind of money",
+      "Soviet parliament that got new powers in 1988"
+     ],
+     "why": "Its members soon disagreed about money and about who controlled the army.",
+     "lead": "I went to bed in the Soviet Union and woke up in something else. A commonwealth. What was it?",
+     "said": "Yes, a loose sort of thing. I still had to sweep the leaves. They were the same leaves.",
+     "ask": "What was the Commonwealth?"
+    }
+   ]
+  }
+ ],
+ "guatemala": [
+  {
+   "id": "candles",
+   "at": [
+    32,
+    4
+   ],
+   "name": "A candle seller",
+   "asker": "The candle seller",
+   "look": {
+    "skin": "brown",
+    "robe": "#8a3a5a",
+    "hat": "scarf",
+    "hatCol": "#3a6a9a",
+    "hair": "#1e1a24",
+    "collar": "#d8a03a",
+    "trim": "#3a8a6a",
+    "sash": "#3a6a9a",
+    "item": "tray"
+   },
+   "questions": [
+    {
+     "cause": "Rights groups abroad publicized abuses",
+     "page": "882",
+     "why": "Two activists said that without help from abroad, they would have been killed years before.",
+     "lead": "For years we could only whisper. Then groups in other countries told our story. What did that lead to?",
+     "said": "Yes, harder to hide. Someone far away knew my brother's name. That mattered to me."
+    },
+    {
+     "term": "Juan José Gerardi",
+     "page": "881",
+     "wrong": [
+      "Guatemalan rebel who signed the peace deal of 1996",
+      "Guatemalan president who was overthrown in a coup",
+      "Guatemalan activist who was saved by help from abroad"
+     ],
+     "why": "His report said the government had committed 90 percent of the abuses in the civil war.",
+     "lead": "I sold candles to Bishop Gerardi. He wrote down what had happened to us. Who was he?",
+     "said": "Yes, the bishop. I ran out of candles that week. I gave the last ones away.",
+     "ask": "Who was Bishop Gerardi?"
+    },
+    {
+     "term": "Americas Watch",
+     "page": "882",
+     "wrong": [
+      "Church commission that looked into the civil war",
+      "Army group that crushed protests in Guatemala",
+      "Peace deal that ended the war in Guatemala"
+     ],
+     "why": "Activists in Guatemala said that help from groups like this kept them alive.",
+     "lead": "A woman with a notebook sat with me for a whole day. She came from Americas Watch. What was that?",
+     "said": "Yes, that was it. She wrote every word. She asked me how to spell his name.",
+     "ask": "What was Americas Watch?"
+    }
+   ]
+  }
+ ]
+}

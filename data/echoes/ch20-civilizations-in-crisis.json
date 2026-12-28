@@ -1,0 +1,164 @@
+{
+ "istanbul": [
+  {
+   "id": "coffee",
+   "at": [
+    31,
+    4
+   ],
+   "name": "A coffee seller",
+   "asker": "The coffee seller",
+   "look": {
+    "item": "tray",
+    "skin": "fair",
+    "tunic": "#8a3a4a",
+    "legs": "#3a4a6a",
+    "hat": "turban",
+    "hatCol": "#f1ece0",
+    "moustache": "#3a2418",
+    "vest": "#3a5a4a",
+    "sash": "#d8a03a"
+   },
+   "questions": [
+    {
+     "cause": "Selim III's new army threatened the Janissaries",
+     "page": "553",
+     "why": "They had long been the strongest force in the army. In 1807 they rose against him.",
+     "lead": "Janissaries sat in my shop and cursed Sultan Selim's new army. What did their anger lead to?",
+     "said": "Yes, they pulled him down. They did not pay me that day either."
+    },
+    {
+     "cause": "Mahmud II secretly built a professional army",
+     "page": "553",
+     "why": "European advisors helped him build it. In 1826 his agents stirred up a mutiny, and the new army was waiting.",
+     "lead": "People whispered that Sultan Mahmud had a secret army. What did it lead to?",
+     "said": "Yes, the new army was ready. In the morning my best customers were gone."
+    },
+    {
+     "cause": "Weak sultans let ministers and Janissaries fight for power",
+     "page": "551, 552",
+     "why": "Rival ministers, religious experts and army commanders fought each other, and nobody led the empire well.",
+     "lead": "My father sold coffee under weak sultans, when everyone fought for power. What did that lead to?",
+     "said": "Yes. Father said nobody was in charge, not even in his own shop."
+    },
+    {
+     "term": "Ayan",
+     "page": "552",
+     "wrong": [
+      "Religious experts who wanted to return to the past",
+      "European advisors who helped build a new army",
+      "Soldiers who rose up against Sultan Selim III"
+     ],
+     "why": "They worked with local officials to keep tax money, and the peasants were left poor.",
+     "lead": "Rich men came in from the country and never asked my price. The ayan. Who were they?",
+     "said": "Yes, the landowners. They tipped very well. Now I know whose money it was.",
+     "ask": "Who were the ayan?"
+    }
+   ]
+  }
+ ],
+ "cairo": [
+  {
+   "id": "digger",
+   "at": [
+    34,
+    4
+   ],
+   "name": "A canal digger",
+   "asker": "The digger",
+   "look": {
+    "skin": "brown",
+    "robe": "#7aa0b8",
+    "hat": "turban",
+    "hatCol": "#f1ece0",
+    "hair": "#1e1a24",
+    "beard": "#1e1a24",
+    "collar": "#f1ece0"
+   },
+   "questions": [
+    {
+     "term": "Suez Canal",
+     "page": "559",
+     "wrong": [
+      "Harbor at Alexandria that shipped cotton",
+      "River town that was the center of rule in Sudan",
+      "New works that watered the cotton fields"
+     ],
+     "why": "It was finished in 1869 and became a vital link between Europe and its empires in Asia.",
+     "lead": "I dug sand for years. They said it would change the world. The Suez Canal. What was it?",
+     "said": "Yes, two seas! I tasted the water on the day they met. Very salty.",
+     "ask": "What was the Suez Canal?"
+    },
+    {
+     "cause": "Egypt grew cotton in place of food crops",
+     "page": "559",
+     "why": "Landlords grew rich from cotton, while most of the peasants went hungry.",
+     "lead": "I came home from digging, and my family's bean field was all cotton. What did that lead to?",
+     "said": "Yes, one crop. And you cannot eat cotton."
+    },
+    {
+     "cause": "The khedives could not repay European bankers",
+     "page": "559, 560",
+     "why": "The khedives wasted a lot of money, and French and British bankers had bought up canal shares.",
+     "lead": "The khedive spent and spent, all on borrowed money. What did his debts lead to?",
+     "said": "Yes, the lenders moved in. I dug the canal, and strangers owned it."
+    },
+    {
+     "cause": "The khedive dismissed Egyptian officers to save money",
+     "page": "560",
+     "why": "Arabi was already angry that Turks held so many of the top posts. The revolt came in 1882.",
+     "lead": "My brother was an officer. The khedive sent him home to save money. What came of it?",
+     "said": "Yes, my brother marched with Arabi. He polished his boots the night before."
+    }
+   ]
+  }
+ ],
+ "canton": [
+  {
+   "id": "porter",
+   "at": [
+    40,
+    4
+   ],
+   "name": "A tea porter",
+   "asker": "The tea porter",
+   "look": {
+    "skin": "fair",
+    "tunic": "#4a6a8a",
+    "legs": "#3a4458",
+    "hat": "kasa",
+    "hair": "#1e1a24",
+    "sash": "#c8b48a"
+   },
+   "questions": [
+    {
+     "cause": "The British sold more and more opium in China",
+     "page": "567",
+     "why": "Before this, trade had run in China's favor. By 1839 nearly 40,000 chests of opium were coming in.",
+     "lead": "I carried tea out to the ships. Then the opium came in, more and more of it. What did that lead to?",
+     "said": "Yes, the silver went out. Those boxes were heavier than tea."
+    },
+    {
+     "cause": "Lin Zexu seized and destroyed the opium",
+     "page": "568",
+     "why": "European merchants were furious and demanded military action. War broke out in late 1839.",
+     "lead": "I watched Lin Zexu's men destroy the opium. I cheered. What did it lead to?",
+     "said": "Yes, war. From the hill I could see the British ships. I stopped cheering."
+    },
+    {
+     "term": "Compradors",
+     "page": "565",
+     "wrong": [
+      "European merchants who sold opium in China",
+      "Officials who took bribes at the state exams",
+      "Rebels who tried to overthrow the Qing dynasty"
+     ],
+     "why": "Overseas trade made them rich, and they became a link between China and the outside world.",
+     "lead": "The men who hired me were rich, and they never carried a thing. Compradors. Who were they?",
+     "said": "Yes, the rich ones. Mine did not even carry his own umbrella.",
+     "ask": "Who were the compradors?"
+    }
+   ]
+  }
+ ]
+}

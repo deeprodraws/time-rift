@@ -468,7 +468,7 @@ PROTEST = dict([
       T(["Everyone has a television now. The whole world watches the same news."])),
     P('green', 'Green Activist', 'c26_green',
       S(["In the 1970s some of us started the Greens. We are against growth that eats the land and poisons the rivers.",
-         "Our members in the West German parliament even refuse to wear suits and ties."], ['c26_pro_met', '!seen_green'],
+         "Our men in the West German parliament even refuse to wear coats and ties."], ['c26_pro_met', '!seen_green'],
         'In the 1970s environmental movements opposed unlimited growth. Green members of the West German parliament refused the usual coats and ties.', 'seen_green'),
       T(["Protect the forests, the rivers and the air."])),
     P('fan', 'Beatles Fan', 'c26_fan',
