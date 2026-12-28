@@ -172,7 +172,7 @@
       "hint": "Find a time shard that tells of the battle, or name the battle",
       "find": [
         {
-          "term": "Chaldiran"
+          "term": "Battle of Chaldiran"
         },
         {
           "term": "Isma'il"
@@ -196,7 +196,7 @@
       "hint": "Ask a galley captain in Constantinople about his fleet",
       "find": [
         {
-          "term": "Lepanto"
+          "term": "Battle of Lepanto"
         },
         {
           "flag": "captain_met"
