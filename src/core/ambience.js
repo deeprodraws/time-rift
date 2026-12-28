@@ -72,7 +72,6 @@ export const BEDS = {
   static: B => { air(B, 'highpass', 3000, 0.5, 0.02, [[6.1, 0.5], [0.4, 0.4]]); },
   space: B => { hum(B, 98, 0.05, 'triangle', 500, [[0.09, 0.6]]); hum(B, 147, 0.04, 'triangle', 500, [[0.13, 0.7]]); air(B, 'bandpass', 1900, 6, 0.012, [[0.07, 0.8]], [0.05, 700]); },
   rift: B => { hum(B, 73, 0.08, 'triangle', 500, [[3.1, 0.3]]); air(B, 'bandpass', 700, 4, 0.06, [[0.3, 0.5]], [0.21, 380]); },
-  snore: B => { air(B, 'bandpass', 240, 3, 0.05, [[0.27, 1]]); },
 };
 
 // Seconds between two of the same sound, from and to. Anything not here: 9 to 22.

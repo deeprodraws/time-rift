@@ -53,11 +53,11 @@ def cut(a, name, size):
 
 # Cut by hand instead: [start, length, fade out], in seconds of the downloaded file.
 CUTS = {
-    'boss': [7.65, 4.0, 2.4], 'steam': [4.2, 3.0, 1.6], 'typewriter': [2.4, 3.2, 0.2],
-    'jazz': [2.0, 3.4, 0.6], 'crumble': [0, 1.5, 0.4], 'whoosh': [0, 0.5, 0.15],
+    'boss': [7.65, 4.0, 2.4], 'tick': [0.075, 0.072, 0.03], 'steam': [4.2, 3.0, 1.6], 'typewriter': [2.4, 3.2, 0.2],
+    'jazz': [2.0, 3.4, 0.6], 'whoosh': [0, 0.5, 0.15],
 }
 # Made to measure from an exact description: already the right length, so only the silence in front goes.
-WHOLE = set('stepStone stepWood stepSnow stepWater stepSoft sword arrow spell boom crack splash songbird goat rooster camel door blip ok pickup honor super portal arrive bossPhase thunder stepDirt tuning echoNear echoSpeak echoRemember echoFade echoKind elephant gull frog hammer gallop gong machinegun crowdRoar oar pour gulp rickshaw wisp wispGone'.split())
+WHOLE = set('stepStone stepWood stepSnow stepWater stepSoft sword arrow spell boom crack splash songbird goat rooster camel door blip ok pickup honor super portal arrive bossPhase thunder stepDirt tuning echoNear echoSpeak echoRemember echoFade echoKind elephant gull frog hammer gallop gong machinegun crowdRoar oar pour gulp rickshaw wisp wispGone riftStirs riftpull rift seal exit down crumble creak sail windchime wheel beep bossHurtBig bubbles'.split())
 TWICE = {'siren': [3.6, 3.8]}      # start, length: played two times over, joined smoothly
 
 def by_hand(a, name):

@@ -249,7 +249,7 @@ function khwarazm(A) {
   });
   const hides = ['#b88c58', '#a07448', '#c89c68'], kits = [{ a: '#b83440', b: '#2c6c9c', c: '#c88c3c' }, { a: '#2c6c8c', b: '#c84c3c', c: '#5c8c4c' }, { a: '#8c3c70', b: '#d89c3c', c: '#2c6c9c' }];
   const beasts = [0, 1].map(i => ({ i, x: -12 + i * 92, im: A.image(camel(A, 'k' + i, 0, false, hides[i], kits[i]), 0, 98) }));
-  const fire = A.live((c, f) => {
+  A.live((c, f) => {
     if (burn < 0) return;
     const k = ease((now - burn) / 1500), thin = horde < 0 ? k : k * (1 - 0.75 * clamp((now - horde) / 1800));      // burning down by the time the riders come
     c.globalAlpha = 0.2 * k; oval(c, '#ffb050', 42, 206, 70, 34); c.globalAlpha = 1;
@@ -257,7 +257,6 @@ function khwarazm(A) {
     fire(c, f, 42, 213, { w: 50, h: 46 * k, seed: 1, sparks: 0, wind: 6 }); fire(c, f + 4, 36, 216, { w: 34, h: 24 * k, seed: 5, sparks: 0, wind: 4 });
     for (let i = 0; i < 18; i++) { const q = ((f * 0.9 + i * 7) % 34) / 34; rect(c, q < 0.5 ? '#ffe080' : '#ff8840', 20 + (i * 11) % 46 + Math.sin(f / 4 + i) * 5 + q * 26, 212 - q * 130, 1 + i % 2, 1 + i % 2); }
   });
-  void fire;
   const men = cast(A, person3, [{ who: 'sentry', x: 108, y: 216, dir: 1 }, { who: 'envoy', x: 180, y: 214, dir: 1 }, { who: 'captain', x: 258, y: 216, dir: -1, off: 4 }]);
   const lord = A.image(bust(A, 'c3_shah_00', true, c => paintShah(c, 0, 0)), 298, 42);
   for (let i = 0; i < HERO_FRAMES; i++) person3(A, 'envoy', -1, i, 0);

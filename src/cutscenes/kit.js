@@ -3,6 +3,7 @@
 // four heroes watching it. See core/anime.js for the brushes and ch16.js for a
 // finished chapter.
 
+import { rift } from '../core/riftwatch.js';
 import { W, H } from '../config.js';
 import { rect, poly, oval, stroke } from '../core/anime.js';
 import { hero, HERO_FRAMES, HERO_FOOT } from './heroes.js';
@@ -33,6 +34,7 @@ export function eyes(c, x1, x2, y, blink, o = {}) {
 
 // The tear in time, for painting inside an A.live layer. open runs 0..1.
 export function riftTear(c, f, cx, cy, open) {
+  rift.saw(open);
   if (open <= 0.02) return;
   const half = 44 * open, tall = 68 * (0.3 + 0.7 * Math.min(1, open * 1.4));
   const tear = k => {

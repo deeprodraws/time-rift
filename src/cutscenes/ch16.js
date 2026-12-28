@@ -2,6 +2,7 @@
 // pilot on deck, the great market of Calicut and the rift over the harbor.
 // Original art, painted in code. See src/core/anime.js for the kit.
 
+import { rift as riftWatch } from '../core/riftwatch.js';
 import { W, H } from '../config.js';
 import { rect, poly, oval, blob, curve, stroke, onto, rnd, wash } from '../core/anime.js';
 import { cloud, landing } from './smoke.js';
@@ -432,6 +433,7 @@ function rift(A) {
   let now = 0;
   A.live((c, f) => {
     const open = ease((now - 300) / 900);
+    riftWatch.saw(open);
     if (open <= 0) return;
     const half = 44 * open, tall = 68 * Math.min(1, open * 1.4);
     const tear = k => {
@@ -592,6 +594,7 @@ function seal(A) {
   let now = 0;
   A.live((c, f) => {
     const gone = ease((now - 1100) / 1500), open = 1 - gone;
+    riftWatch.saw(open);
     for (let i = 0; i < 6; i++) {     // Dutch ship lanterns far out, and the water they light
       const y = 172 + i * 6; rect(c, '#7090c0', 60 + Math.sin(f / 4 + i) * 6 + i * 3, y, 20 - i * 2, 1); rect(c, '#7090c0', 396 + Math.sin(f / 5 + i) * 6, y, 22 - i * 2, 1);
     }

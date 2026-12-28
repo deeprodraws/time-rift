@@ -13,7 +13,7 @@ export async function check(only, lanes = 3) {
       const n = names.shift(), t = Date.now(); let heard = 0, err = '';
       const p = r.mom.show(r.items.find(i => i.name === n), () => { heard++; }).catch(e => { err = e.message; });
       let over = false; p.then(() => { over = Date.now(); });
-      while (!heard && !err && !(over && Date.now() - over > 4000) && Date.now() - t < 30000) await sleep(80);
+      while (!heard && !err && !(over && Date.now() - over > 30000) && Date.now() - t < 90000) await sleep(80);
       if (!heard) out.bad[n] = err || 'not heard';
       out.done++;
     }

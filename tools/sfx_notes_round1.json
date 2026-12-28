@@ -1,0 +1,787 @@
+{
+ "rickshaw": {
+  "verdict": "change",
+  "note": "Doesn't sound right, get the getting in sound for this from elevenmusic\n",
+  "at": "2026-12-25 09:03"
+ },
+ "scooter": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:03"
+ },
+ "bicycle": {
+  "verdict": "change",
+  "note": "don't make it echo so much",
+  "at": "2026-12-25 09:23"
+ },
+ "camel": {
+  "verdict": "change",
+  "note": "not right, get it from eleven music",
+  "at": "2026-12-25 09:03"
+ },
+ "getOff": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:03"
+ },
+ "hoof": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:03"
+ },
+ "pad": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:03"
+ },
+ "wheel": {
+  "verdict": "change",
+  "note": "can't hear it, the bike barely moves before heading back to the british mill town. I clicked just the sound, and it sounds like a guitar??!!",
+  "at": "2026-12-25 09:08"
+ },
+ "putt": {
+  "verdict": "change",
+  "note": "can't hear it, the scooter barely moves before heading back to the british mill town. On it's own doesn't sound right either",
+  "at": "2026-12-25 09:07"
+ },
+ "stepGrass": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:05"
+ },
+ "stepDirt": {
+  "verdict": "",
+  "note": "can't hear it over the rain sounds",
+  "at": "2026-12-25 09:05"
+ },
+ "stepSand": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:05"
+ },
+ "stepStone": {
+  "verdict": "change",
+  "note": "doesn't sound like stone or pavement\n",
+  "at": "2026-12-25 09:06"
+ },
+ "stepWood": {
+  "verdict": "change",
+  "note": "sounds like an annoying knock more than footsteps",
+  "at": "2026-12-25 09:06"
+ },
+ "stepSnow": {
+  "verdict": "change",
+  "note": "too loud and annoying. Also in the preview it's playing when you're not even on the snow\n",
+  "at": "2026-12-25 09:08"
+ },
+ "stepWater": {
+  "verdict": "change",
+  "note": "does NOT sound like water",
+  "at": "2026-12-25 09:08"
+ },
+ "stepSoft": {
+  "verdict": "change",
+  "note": "sounds like grass, not carpet",
+  "at": "2026-12-25 09:09"
+ },
+ "stepMetal": {
+  "verdict": "",
+  "note": "this one sounds like stone! With a \"splosh\" sound at the end of each step",
+  "at": "2026-12-25 09:09"
+ },
+ "heal": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:10"
+ },
+ "pulse": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:10"
+ },
+ "super": {
+  "verdict": "change",
+  "note": "doesn't sound like a time break, doesn't match up",
+  "at": "2026-12-25 09:10"
+ },
+ "boom": {
+  "verdict": "change",
+  "note": "sounds nothing like an explosion. More like a drum",
+  "at": "2026-12-25 09:11"
+ },
+ "crack": {
+  "verdict": "change",
+  "note": "sounds nothing like a gunshot",
+  "at": "2026-12-25 09:11"
+ },
+ "rumble": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:11"
+ },
+ "select": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:12"
+ },
+ "ok": {
+  "verdict": "change",
+  "note": "weird, sounds like a high pitched bell ",
+  "at": "2026-12-25 09:13"
+ },
+ "bad": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:13"
+ },
+ "talk": {
+  "verdict": "change",
+  "note": "sounds like a mouth popping sound",
+  "at": "2026-12-25 09:13"
+ },
+ "hover": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:13"
+ },
+ "page": {
+  "verdict": "change",
+  "note": "we don't need SFX for this",
+  "at": "2026-12-25 09:14"
+ },
+ "book": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:14"
+ },
+ "bookClose": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:14"
+ },
+ "type": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:14"
+ },
+ "erase": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:14"
+ },
+ "oar": {
+  "verdict": "change",
+  "note": "too annoying",
+  "at": "2026-12-25 09:15"
+ },
+ "begin": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:15"
+ },
+ "joined": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:15"
+ },
+ "left": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:15"
+ },
+ "locked": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:15"
+ },
+ "question": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:15"
+ },
+ "scroll": {
+  "verdict": "change",
+  "note": "sounds like a page turning, not a new entry",
+  "at": "2026-12-25 09:16"
+ },
+ "sign": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:16"
+ },
+ "honor": {
+  "verdict": "change",
+  "note": "I only hear a drum thing, doesn't sound like achievement",
+  "at": "2026-12-25 09:16"
+ },
+ "blip": {
+  "verdict": "change",
+  "note": "this is SO annoying. Literally earrape",
+  "at": "2026-12-25 09:16"
+ },
+ "phase": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:17"
+ },
+ "pickup": {
+  "verdict": "change",
+  "note": "annoying ",
+  "at": "2026-12-25 09:17"
+ },
+ "alert": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:17"
+ },
+ "find": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:17"
+ },
+ "wisp": {
+  "verdict": "change",
+  "note": "sounds like an eerie, creepy breath saying \"hi\"",
+  "at": "2026-12-25 09:17"
+ },
+ "wispGone": {
+  "verdict": "change",
+  "note": "too goofy",
+  "at": "2026-12-25 09:18"
+ },
+ "shard": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:18"
+ },
+ "riftStirs": {
+  "verdict": "change",
+  "note": "sounds like a minecraft ghast bro.",
+  "at": "2026-12-25 09:18"
+ },
+ "secret": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:18"
+ },
+ "zip": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:18"
+ },
+ "mug": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:18"
+ },
+ "pour": {
+  "verdict": "change",
+  "note": "make it with elevenlabs",
+  "at": "2026-12-25 09:19"
+ },
+ "riftpull": {
+  "verdict": "change",
+  "note": "sounds like a vacuum cleaner",
+  "at": "2026-12-25 09:19"
+ },
+ "gulp": {
+  "verdict": "change",
+  "note": "get it from elevenlabs",
+  "at": "2026-12-25 09:19"
+ },
+ "anchorland": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:20"
+ },
+ "portal": {
+  "verdict": "change",
+  "note": "sounds like a gust of wind",
+  "at": "2026-12-25 09:20"
+ },
+ "portalBack": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:20"
+ },
+ "portalOpen": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:20"
+ },
+ "boss": {
+  "verdict": "change",
+  "note": "it should fade out at the end slower. It should take longer ",
+  "at": "2026-12-25 09:20"
+ },
+ "door": {
+  "verdict": "change",
+  "note": "The door creaks for too long, and the little clicks sounds like they're playing a beat",
+  "at": "2026-12-25 09:21"
+ },
+ "doorClose": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:21"
+ },
+ "exit": {
+  "verdict": "change",
+  "note": "make it with elevenmusic",
+  "at": "2026-12-25 09:21"
+ },
+ "eraWhoosh": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:21"
+ },
+ "seal": {
+  "verdict": "change",
+  "note": "use elevenmusic",
+  "at": "2026-12-25 09:22"
+ },
+ "arrive": {
+  "verdict": "change",
+  "note": "sounds like annoying bells jingling for a long time",
+  "at": "2026-12-25 09:22"
+ },
+ "horse": {
+  "verdict": "change",
+  "note": "the first part where the horse does that breath is good, keep just that part, remove the beats at the end.",
+  "at": "2026-12-25 09:23"
+ },
+ "whoosh": {
+  "verdict": "change",
+  "note": "make it a little louder",
+  "at": "2026-12-25 09:24"
+ },
+ "sword": {
+  "verdict": "change",
+  "note": "sounds like wind, not a slash",
+  "at": "2026-12-25 09:24"
+ },
+ "arrow": {
+  "verdict": "change",
+  "note": "sounds like an indian drum",
+  "at": "2026-12-25 09:24"
+ },
+ "spell": {
+  "verdict": "change",
+  "note": "sounds nothing like throwing a bolt",
+  "at": "2026-12-25 09:25"
+ },
+ "holy": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:25"
+ },
+ "bossHurt": {
+  "verdict": "change",
+  "note": "too loud",
+  "at": "2026-12-25 09:25"
+ },
+ "bossHurtBig": {
+  "verdict": "change",
+  "note": "it sounds like a fat guy grunting. Terrible",
+  "at": "2026-12-25 09:26"
+ },
+ "bossPhase": {
+  "verdict": "change",
+  "note": "that's just terrifying",
+  "at": "2026-12-25 09:26"
+ },
+ "hurt": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:26"
+ },
+ "down": {
+  "verdict": "change",
+  "note": "make it with eleven music",
+  "at": "2026-12-25 09:26"
+ },
+ "revive": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:26"
+ },
+ "strike": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:26"
+ },
+ "shield": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:26"
+ },
+ "cannon": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:27"
+ },
+ "splash": {
+  "verdict": "change",
+  "note": "doesn't sounds like a splash at all",
+  "at": "2026-12-25 09:27"
+ },
+ "victory": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:27"
+ },
+ "defeat": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:27"
+ },
+ "drum": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:27"
+ },
+ "march": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:28"
+ },
+ "eagle": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:28"
+ },
+ "neigh": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:28"
+ },
+ "elephant": {
+  "verdict": "change",
+  "note": "loud and scary. More like a siren than elephant",
+  "at": "2026-12-25 09:28"
+ },
+ "chop": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:28"
+ },
+ "sail": {
+  "verdict": "change",
+  "note": "sounds more like a drum",
+  "at": "2026-12-25 09:29"
+ },
+ "churchbell": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:29"
+ },
+ "gong": {
+  "verdict": "change",
+  "note": "doesn't sound like gong",
+  "at": "2026-12-25 09:29"
+ },
+ "thunder": {
+  "verdict": "change",
+  "note": "sounds like a boom more than thunder. very muffled",
+  "at": "2026-12-25 09:29"
+ },
+ "volley": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:29"
+ },
+ "crowdRoar": {
+  "verdict": "change",
+  "note": "they're saying Ole ole ole ole. ",
+  "at": "2026-12-25 09:30"
+ },
+ "gallop": {
+  "verdict": "change",
+  "note": "sounds artificial",
+  "at": "2026-12-25 09:31"
+ },
+ "steam": {
+  "verdict": "good",
+  "note": "good, but shouldn't it last longer?",
+  "at": "2026-12-25 09:31"
+ },
+ "trainWhistle": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:31"
+ },
+ "shipHorn": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:31"
+ },
+ "siren": {
+  "verdict": "good",
+  "note": "It's so short though? Don't sirens last longer? ",
+  "at": "2026-12-25 09:31"
+ },
+ "plane": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:32"
+ },
+ "typewriter": {
+  "verdict": "good",
+  "note": "Very short",
+  "at": "2026-12-25 09:32"
+ },
+ "beep": {
+  "verdict": "change",
+  "note": "sounds like the start of a music track, only a small beep at the end",
+  "at": "2026-12-25 09:32"
+ },
+ "tuning": {
+  "verdict": "good",
+  "note": "very short",
+  "at": "2026-12-25 09:32"
+ },
+ "jazz": {
+  "verdict": "good",
+  "note": "very short",
+  "at": "2026-12-25 09:32"
+ },
+ "crumble": {
+  "verdict": "change",
+  "note": "very short",
+  "at": "2026-12-25 09:33"
+ },
+ "chirp": {
+  "verdict": "change",
+  "note": "sounds robotic ",
+  "at": "2026-12-25 09:33"
+ },
+ "songbird": {
+  "verdict": "change",
+  "note": "that sounds NOTHING like a bird",
+  "at": "2026-12-25 09:33"
+ },
+ "parrot": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:33"
+ },
+ "gull": {
+  "verdict": "change",
+  "note": "sounds fake, like a recording",
+  "at": "2026-12-25 09:33"
+ },
+ "crow": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:33"
+ },
+ "owl": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:33"
+ },
+ "frog": {
+  "verdict": "change",
+  "note": "that sounds NOTHING like a frog",
+  "at": "2026-12-25 09:34"
+ },
+ "dog": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:34"
+ },
+ "goat": {
+  "verdict": "change",
+  "note": "that is NOT a goat",
+  "at": "2026-12-25 09:34"
+ },
+ "rooster": {
+  "verdict": "change",
+  "note": "that is NOT a rooster",
+  "at": "2026-12-25 09:34"
+ },
+ "hammer": {
+  "verdict": "change",
+  "note": "that's just white noise bro",
+  "at": "2026-12-25 09:34"
+ },
+ "pick": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:35"
+ },
+ "creak": {
+  "verdict": "change",
+  "note": "just white noise",
+  "at": "2026-12-25 09:35"
+ },
+ "drip": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:35"
+ },
+ "coins": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:35"
+ },
+ "windchime": {
+  "verdict": "change",
+  "note": "sounds like a ringtone",
+  "at": "2026-12-25 09:35"
+ },
+ "farGuns": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:35"
+ },
+ "machinegun": {
+  "verdict": "change",
+  "note": "sounds like a clock ticking",
+  "at": "2026-12-25 09:35"
+ },
+ "carHorn": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:36"
+ },
+ "camera": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:36"
+ },
+ "rift": {
+  "verdict": "change",
+  "note": "make it with elevenmusic",
+  "at": "2026-12-25 09:36"
+ },
+ "wind": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:36"
+ },
+ "gale": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:36"
+ },
+ "leaves": {
+  "verdict": "change",
+  "note": "sounds like a flowing river with chirping birds",
+  "at": "2026-12-25 09:36"
+ },
+ "sea": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:37"
+ },
+ "river": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:37"
+ },
+ "rain": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:37"
+ },
+ "crowd": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:37"
+ },
+ "fire": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:37"
+ },
+ "crickets": {
+  "verdict": "change",
+  "note": "does NOT sounds like crickets",
+  "at": "2026-12-25 09:37"
+ },
+ "cicadas": {
+  "verdict": "",
+  "note": "sounds like white noise",
+  "at": "2026-12-25 09:38"
+ },
+ "machines": {
+  "verdict": "change",
+  "note": "sounds like the intro to a thriller trailer",
+  "at": "2026-12-25 09:38"
+ },
+ "traffic": {
+  "verdict": "change",
+  "note": "can't hear Anything",
+  "at": "2026-12-25 09:38"
+ },
+ "engines": {
+  "verdict": "change",
+  "note": "sounds like a horror movie hum",
+  "at": "2026-12-25 09:39"
+ },
+ "hall": {
+  "verdict": "change",
+  "note": "should their be fire cracking? How do you even imitate hall sounds? remove this",
+  "at": "2026-12-25 09:39"
+ },
+ "cave": {
+  "verdict": "change",
+  "note": "idk what you prompted for this. Did you want music? Because that's what it gave you",
+  "at": "2026-12-25 09:40"
+ },
+ "static": {
+  "verdict": "",
+  "note": "sounds like fire crackling",
+  "at": "2026-12-25 09:40"
+ },
+ "space": {
+  "verdict": "change",
+  "note": "sounds like white noise",
+  "at": "2026-12-25 09:40"
+ },
+ "riftBed": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:41"
+ },
+ "hit": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:41"
+ },
+ "tick": {
+  "verdict": "change",
+  "note": "the clicking  is too fast, and it's too short",
+  "at": "2026-12-25 09:41"
+ },
+ "explode": {
+  "verdict": "change",
+  "note": "not an explosion",
+  "at": "2026-12-25 09:41"
+ },
+ "back": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:41"
+ },
+ "click": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:41"
+ },
+ "error": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-25 09:42"
+ },
+ "bubbles": {
+  "verdict": "change",
+  "note": "sounds like flowing water",
+  "at": "2026-12-25 09:42"
+ },
+ "snore": {
+  "verdict": "",
+  "note": "can't hear anything",
+  "at": "2026-12-25 09:42"
+ }
+}

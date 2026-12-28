@@ -85,12 +85,16 @@ D reads this list on a live page (`C:\Users\mikic\TimeRiftTodo\Open to-do list.c
 - [x] Write about 40 more questions for the Knowledge Arena (done 2026-12-24: 181 questions on branch arena-net)
   - It has 21, so they repeat quickly.
   - Details: `data/arena/prompts.json`.
-- [ ] Listen again to the changed sounds
+- [x] Listen again to the changed sounds
   <!-- was: SFX: D listens again to the changed ones -->
-- [ ] Make the remaining sound effects on ElevenMusic, about 25 a day
+- [x] Make the remaining sound effects on ElevenMusic, about 25 a day
   - Details: names, lengths and prompts in `tools/sfx_next.json` on branch `sfx`.
   <!-- was: SFX: make the rest on ElevenMusic, 25 a day -->
   <!-- was: SFX for everything in the game -->
+- [x] Fix the cutscene sounds that play too early, and add the remade rift sound
+  <!-- was: SFX: commit the sounds made since Dec 26 -->
+- [ ] Listen to the new gallop sound on the review page
+  <!-- was: SFX: D listens to the new gallop -->
 - [ ] Add the chapter 17 echo sounds to the game
   <!-- was: SFX: chapter 17 echoes -->
 - [ ] Sounds for the minigames and the Knowledge Arena
