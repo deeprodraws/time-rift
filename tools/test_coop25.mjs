@@ -6,6 +6,8 @@ globalThis.window = globalThis.window || { addEventListener() {} };
 globalThis.document = globalThis.document || { addEventListener() {}, createElement: () => ({ getContext: () => ({}) }) };
 globalThis.localStorage = globalThis.localStorage || { getItem: () => null, setItem() {} };
 globalThis.location = globalThis.location || { search: '', hostname: 'localhost', href: 'http://localhost/' };
+// The minigame art builds on Phaser classes as soon as it is imported.
+globalThis.Phaser = globalThis.Phaser || { GameObjects: new Proxy({}, { get: () => class {} }), Scene: class {} };
 import fs from 'node:fs';
 const { Emitter } = await import('../src/core/util.js');
 const M = await import('../src/chapters/ch25/mod.js');

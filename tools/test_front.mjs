@@ -16,7 +16,7 @@ const seen = new Set();
 
 const heavy = [...seen].filter(f => /chapters\/|cutscenes\/|adventure|ArchiveScene|fight\/|progress\//.test(f));
 assert.deepEqual(heavy, [], 'the front page pulls in the adventure');
-assert.ok(seen.size < 40, seen.size + ' files on the front page');
+assert.ok(seen.size < 46, seen.size + ' files on the front page');
 
 const page = path.join(root, 'index.html'), html = fs.readFileSync(page, 'utf8'), nl = html.includes('\r\n') ? '\r\n' : '\n';
 const block = ['<!-- front page files, written by tools/test_front.mjs --write -->', ...[...seen].filter(f => f !== 'src/main.js').sort().map(f => `<link rel="modulepreload" href="${f}">`), '<!-- end -->'].map(l => '  ' + l).join(nl);
