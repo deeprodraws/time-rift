@@ -54,7 +54,7 @@ D reads this list on a live page (`C:\Users\mikic\TimeRiftTodo\Open to-do list.c
   - Details: branch `arena-coop`, designs on `boss-designs`.
 - [ ] Add the new music for chapters 17 to 24
   - Details: branch `music-2`.
-- [ ] Add the repainted cutscenes for chapters 29 and 30
+- [x] Add the repainted cutscenes for chapters 29 and 30
   - They were finished on Dec 16 but never made it into the game.
   - Details: `cutscenes-29` @ 17e3edb and `later-fixes` @ 47a6465. Both merge without conflicts.
 - [x] Add the harder quiz questions
