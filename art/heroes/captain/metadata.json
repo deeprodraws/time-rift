@@ -1,0 +1,36 @@
+{
+  "group_id": "ba9b9bbe-b53b-44cb-8be4-168f9ef30561",
+  "states": [
+    {
+      "character": {
+        "id": "f2c08c30-765b-4d33-895a-5c06638393c9",
+        "name": "Idle",
+        "prompt": "Heroic young ship captain, chibi 16-bit JRPG style, navy blue long coat with gold buttons and trim, wide navy three-cornered hat with gold edge, holding a brass spyglass in one hand, white shirt, brown boots, confident stance, vibrant colors, soft shading",
+        "size": {
+          "width": 32,
+          "height": 32
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-26T13:14:15.607963+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-28T14:52:03.131525"
+}

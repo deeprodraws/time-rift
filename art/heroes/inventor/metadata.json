@@ -1,0 +1,36 @@
+{
+  "group_id": "dc16105e-62b1-4dbb-af94-b923a82aaed0",
+  "states": [
+    {
+      "character": {
+        "id": "33da04d4-2556-4339-a81e-597379cc3746",
+        "name": "Idle",
+        "prompt": "Heroic clever young inventor, chibi 16-bit JRPG style, big wild spiky white-blond hair sticking up, brass goggles pushed up on the forehead, bright teal long work coat with brass buttons, black gloves, holding a huge steel wrench in one hand, dark gray trousers, black boots, excited stance, vibrant colors, soft shading",
+        "size": {
+          "width": 32,
+          "height": 32
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-28T14:48:10.560622+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-28T14:53:18.265537"
+}

@@ -30,8 +30,8 @@ D reads this list on a live page (`C:\Users\mikic\TimeRiftTodo\Open to-do list.c
   - Details: cast files in `src/portraits/cast`. Known shared faces: two Clerks in ch2, Old Soldier ch20, Serf Woman ch14, Palace Dancer ch15.
 
 ## Being worked on now
-- [ ] Make 6 new heroes for the Deep Archive
-  - Captain and Blacksmith are made but not downloaded. Miner, Scribe, Explorer and Inventor are left. Then all six go into the game with the four skin colors.
+- [x] Make 6 new heroes for the Deep Archive
+  - All six are in the Deep Archive with the four skin colors (2026-12-28).
   <!-- was: More heroes: SpriteLabs makes them. Then rides, seated poses -->
 - [ ] Finish the Break the Boss fights for all 30 chapters
   - Chapters 1 to 8 and 15 are done. 9 to 12 are next. These replace the 15 older boss fights for chapters 16 to 30.

@@ -1,0 +1,36 @@
+{
+  "group_id": "927b4b0d-6dbf-4b4c-bbfc-cedb5f678fd5",
+  "states": [
+    {
+      "character": {
+        "id": "07303d5d-510a-4781-9815-945cfba9d51f",
+        "name": "Idle",
+        "prompt": "Heroic cheerful young miner, chibi 16-bit JRPG style, big bright yellow hard helmet with a glowing headlamp on the front, dark braided hair, gray overalls over a yellow shirt, holding a steel pickaxe in one hand, black boots, brave stance, vibrant colors, soft shading",
+        "size": {
+          "width": 32,
+          "height": 32
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-28T14:44:40.044144+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-28T14:52:47.586427"
+}
