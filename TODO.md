@@ -93,6 +93,15 @@ D reads this list on a live page (`C:\Users\mikic\TimeRiftTodo\Open to-do list.c
   <!-- was: SFX for everything in the game -->
 - [x] Fix the cutscene sounds that play too early, and add the remade rift sound
   <!-- was: SFX: commit the sounds made since Dec 26 -->
+- [ ] Try a few of the new echoes and say what feels off
+  <!-- was: D plays a few of the new ones and says what feels off -->
+- [ ] When class starts in January, tell the front page chat the first day, so the daily dive can move up to chapter 16 a few days later
+  - Details: raise `CURRENT_CHAPTER` in `src/front.js` to 16.
+  <!-- was: When class starts in January -->
+- [ ] After a dive, link an answer to its chapter in the adventure, once D likes the front page
+  <!-- was: After a dive, link an answer to its chapter -->
+- [ ] Make separate music for the minigames
+  <!-- was: Separate music for the minigames -->
 - [ ] Listen to the new gallop sound on the review page
   <!-- was: SFX: D listens to the new gallop -->
 - [ ] Add the chapter 17 echo sounds to the game
