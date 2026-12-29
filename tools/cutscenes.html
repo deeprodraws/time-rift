@@ -1,0 +1,145 @@
+<!doctype html>
+<!-- The cutscene review room. Plays any chapter's opening or ending exactly as
+     the game does, with a box for notes. Open tools/cutscenes.html on the local
+     copy of the game. Notes stay in this browser until you copy them. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<title>Time Rift cutscenes</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap">
+<style>
+  html, body { margin: 0; height: 100%; background: #0b0816; color: #e8e2ff; font: 19px/1.2 VT323, monospace; }
+  body { display: flex; }
+  aside { width: 250px; flex: none; overflow-y: auto; border-right: 2px solid #3d3663; padding: 10px; box-sizing: border-box; }
+  main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; gap: 10px; padding: 10px; }
+  h1 { font: 12px 'Press Start 2P', monospace; color: #ffd66b; margin: 2px 0 10px; }
+  .row { border: 1px solid #3d3663; padding: 6px 8px; margin-bottom: 6px; }
+  .row.on { border-color: #ffd66b; background: #1a1430; }
+  .row b { font-weight: normal; display: block; }
+  .tag { font-size: 16px; color: #9c96c8; }
+  .tag.new { color: #8fe88f; }
+  button { font: 18px VT323, monospace; color: #e8e2ff; background: #241e40; border: 1px solid #6d6796; padding: 2px 10px; cursor: pointer; margin: 4px 4px 0 0; }
+  button:hover, button:focus-visible { border-color: #ffd66b; }
+  #game { line-height: 0; width: min(960px, 100%); }
+  #game canvas { width: 100% !important; height: auto !important; image-rendering: pixelated; }
+  #notes { width: min(960px, 100%); display: none; }
+  textarea { width: 100%; height: 64px; box-sizing: border-box; font: 19px VT323, monospace; color: #f6e9c2; background: #1a1430; border: 2px solid #d9b25a; padding: 4px 6px; }
+  #all { width: 100%; }
+</style>
+</head>
+<body>
+<aside>
+  <h1>CUTSCENES</h1>
+  <div id="list">Loading...</div>
+  <button id="all" type="button">Copy all my notes</button>
+</aside>
+<main>
+  <div id="game"></div>
+  <div id="notes">
+    <label for="note" id="label">Your notes</label>
+    <textarea id="note" placeholder="What should change? Say the shot if you can."></textarea>
+    <button id="good" type="button"></button>
+  </div>
+</main>
+
+<script src="vendor/phaser.min.js"></script>
+<script type="module">
+import { W, H } from './src/config.js';
+import { zoom } from './src/core/pixel.js';
+import BootScene from './src/scenes/BootScene.js';
+import CutsceneScene from './src/scenes/CutsceneScene.js';
+import { music } from './src/core/music.js';
+import { sfx } from './src/core/sfx.js';
+
+const $ = id => document.getElementById(id);
+const store = (k, v) => (v === undefined ? localStorage.getItem('timeRift.review.' + k) || '' : localStorage.setItem('timeRift.review.' + k, v));
+
+// The boot scene always goes to "Menu" when it has loaded, so that name is ours.
+class Waiting extends Phaser.Scene {
+  constructor() { super('Menu'); }
+  create() {
+    this.cameras.main.setZoom(zoom).centerOn(W / 2, H / 2);
+    this.add.text(W / 2, H / 2, 'Pick a cutscene on the left', { fontFamily: 'VT323', fontSize: '16px', color: '#9c96c8' }).setOrigin(0.5);
+    music.stop && music.stop();
+  }
+}
+
+const z = zoom;     // the scenes zoom their cameras by this
+const game = new Phaser.Game({
+  type: Phaser.AUTO, parent: 'game', width: W * z, height: H * z, backgroundColor: '#0b0816', pixelArt: true,
+  scale: { mode: Phaser.Scale.NONE }, render: { antialias: false }, banner: false,
+  scene: [BootScene, Waiting, CutsceneScene]
+});
+window.timeRift = game;
+
+const index = await (await fetch('data/chapters/index.json', { cache: 'no-store' })).json();
+const chapters = [];
+for (const meta of index.chapters || []) {
+  const file = meta.file || `${meta.id}.json`;
+  const res = await fetch(file.includes('/') ? file : `data/chapters/${file}`, { cache: 'no-store' });
+  if (!res.ok) continue;
+  const data = await res.json();
+  if (data.cutscenes) chapters.push({ id: meta.id, title: data.title || meta.title, data });
+}
+const number = c => parseInt((c.title.match(/Chapter (\d+)/) || [])[1] || '99', 10);
+chapters.sort((a, b) => number(a) - number(b));
+
+let current = null;
+function play(chapter, part) {
+  current = chapter;
+  sfx.setMuted(false);
+  music.unlock();
+  for (const s of game.scene.getScenes(true)) game.scene.stop(s.scene.key);
+  game.scene.start('Cutscene', { shots: chapter.data.cutscenes[part], music: chapter.data.storyMusic, next: { key: 'Menu', data: {} } });
+  $('notes').style.display = 'block';
+  $('label').textContent = `Notes for ${chapter.title}`;
+  $('note').value = store(chapter.id);
+  draw();
+}
+
+function draw() {
+  $('list').textContent = '';
+  for (const c of chapters) {
+    const shots = Object.values(c.data.cutscenes).flat();
+    const animated = shots.filter(s => s.anim).length;
+    const row = document.createElement('div');
+    row.className = 'row' + (c === current ? ' on' : '');
+    const name = document.createElement('b');
+    name.textContent = c.title;
+    const tag = document.createElement('span');
+    tag.className = 'tag' + (animated === shots.length ? ' new' : '');
+    tag.textContent = (animated === shots.length ? 'animated' : animated ? 'partly animated' : 'still the old kind')
+      + (store(c.id + '.good') ? ' · you approved it' : store(c.id) ? ' · has notes' : '');
+    row.append(name, tag, document.createElement('br'));
+    for (const [part, label] of [['intro', 'Opening'], ['outro', 'Ending']]) {
+      if (!c.data.cutscenes[part]) continue;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = label;
+      b.onclick = () => { b.blur(); play(c, part); };
+      row.append(b);
+    }
+    $('list').append(row);
+  }
+  if (current) $('good').textContent = store(current.id + '.good') ? 'Approved. Undo' : 'Looks good';
+}
+
+// Typing a note must not skip or advance the cutscene behind it.
+$('note').addEventListener('keydown', ev => ev.stopPropagation());
+$('note').addEventListener('input', () => { store(current.id, $('note').value); });
+$('note').addEventListener('change', draw);
+$('good').onclick = () => { store(current.id + '.good', store(current.id + '.good') ? '' : '1'); draw(); };
+$('all').onclick = async () => {
+  const lines = chapters.map(c => {
+    const note = store(c.id), good = store(c.id + '.good');
+    return note || good ? `${c.title}: ${good ? 'APPROVED. ' : ''}${note}` : null;
+  }).filter(Boolean);
+  await navigator.clipboard.writeText(lines.join('\n') || 'No notes yet.');
+  $('all').textContent = 'Copied. Paste them to Claude';
+  setTimeout(() => { $('all').textContent = 'Copy all my notes'; }, 2500);
+};
+draw();
+</script>
+</body>
+</html>

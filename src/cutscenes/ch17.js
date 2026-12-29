@@ -7,6 +7,8 @@ import { W, H } from '../config.js';
 import { rect, poly, oval, blob, curve, stroke, onto, rnd, wash, mix } from '../core/anime.js';
 import { cloud, plume, billow, heap, landing } from './smoke.js';
 import { INK, ease, zoomTo, talkFace, eyes, riftTear, heroParty } from './kit.js';
+import { withReels, reel, beatOf } from './reel.js';
+import { riftOver } from './riftfilm.js';
 
 // ---------------------------------------------------------------- small pieces
 
@@ -400,7 +402,7 @@ function oldOrder(A) {
       let x = 214, y = 112, a = i / 9 * Math.PI * 2 + r();
       const full = [[x, y]];          // the whole crack is decided first, then uncovered
       for (let j = 0; j < 7; j++) { a += (r() - 0.5) * 0.9; x += Math.cos(a) * (9 + r() * 9); y += Math.sin(a) * (9 + r() * 9); full.push([x, y]); }
-      const reach = k * (3 + i % 4 + 1), n = Math.min(6, Math.floor(reach)), part = Math.min(1, reach - n);
+      const reach = k * (3 + i % 4 + 1), n = Math.min(full.length - 2, Math.floor(reach)), part = Math.min(1, reach - n);
       const pts = full.slice(0, n + 1), [p0, p1] = [full[n], full[n + 1]];
       pts.push([p0[0] + (p1[0] - p0[0]) * part, p0[1] + (p1[1] - p0[1]) * part]);
       stroke(c, '#4c3c5c', pts.map(([p, q]) => [p + 1, q + 1]), 2, 1);
@@ -1144,4 +1146,54 @@ function lastTrain(A) {
   };
 }
 
-export default { oldOrder, steam, departure, lastTrain };
+// ---------------------------------------------------------------- the opening, with Blender worlds
+// The worlds, crowds and light come from Blender (reel.js); every close-up person is the drawing from above.
+// The drawn oldOrder() and steam() stay as the backup if a sheet cannot load.
+
+function oldOrderFilm(A) {
+  const garden = reel(A, 'c17_garden'), salon = reel(A, 'c17_salon'), america = reel(A, 'c17_america'), revolt = reel(A, 'c17_revolt');
+  const worlds = [garden, salon, america, revolt], cam = A.scene.cameras.main;
+  const man = A.image(noble(A, [0, 0, 0]), 292, 76).setTint(0xfff0d8, 0xe8c8b8, 0xe0c0b0, 0xc8a4a8);           // window light from behind him, on the left
+  const soldier = A.image(patriot(A, [0, 0, 0]), -4, 80).setTint(0xb8c0dc, 0xffe0c0, 0x98a4c8, 0xd8b8b0);     // cold morning, the sun coming up on his right
+  const woman = A.image(citizen(A, [0, 0, 0]), 304, 80).setTint(0xffc8a0, 0xd89088, 0xe89c80, 0xa86878);      // torches in front of her
+  let was = -1, second = 0;
+  return {
+    tick(t, say) {
+      if (say.line > 0 && !second) second = t || 1;
+      const f = beatOf(t), g = beatOf(t - second), k = !second ? (f < garden.length ? 0 : 1) : g < america.length ? 2 : 3;
+      if (k !== was) {
+        if (k === 2) { cam.flash(260, 255, 236, 210); cam.shake(400, 0.006); }      // the pane gives way
+        if (k === 3) cam.flash(260, 255, 130, 80);
+        was = k; worlds.forEach((w, i) => w.setVisible(i === k));
+        man.setVisible(k === 1); soldier.setVisible(k === 2); woman.setVisible(k === 3);
+      }
+      const b = k === 0 ? f : k === 1 ? f - garden.length : k === 2 ? g : g - america.length, ms = b * 1000 / 12;
+      worlds[k].show(b);
+      if (k === 1) man.setTexture(noble(A, talkFace(t, false, 1))).setPosition(Math.round(292 + 60 * (1 - ease(ms / 2600))), Math.round(76 + Math.sin(t / 900) * 1.5 + (b === 14 || b === 21 ? 2 : 0)));      // he starts when the glass cracks
+      if (k === 2) soldier.setTexture(patriot(A, talkFace(t, false, 3))).setPosition(Math.round(-4 - 60 * (1 - ease(ms / 700))), Math.round(80 + Math.sin(t / 800)));
+      if (k === 3) woman.setTexture(citizen(A, talkFace(t, false, 2))).setPosition(Math.round(304 + 80 * (1 - ease(ms / 800))), Math.round(80 - Math.sin(t / 700) * 1.5));
+    }
+  };
+}
+
+function steamFilm(A) {
+  const mill = reel(A, 'c17_mill');
+  const man = A.image(engineer(A, [0, 0, 0]), 312, 80).setTint(0xffd0a0, 0xc89898, 0xf0a880, 0x906c80);      // the boiler's fire on his left
+  const rift = riftOver(A, 'c17_paris', 0xd8c4f0);
+  rift.back.setVisible(false);
+  let since = 0;
+  return {
+    tick(t, say) {
+      if (say.line > 0 && !since) { since = t || 1; mill.setVisible(false); man.setVisible(false); }
+      if (since) { rift.tick(t - since); return; }
+      mill.show(beatOf(t));
+      man.setTexture(engineer(A, talkFace(t, false, 2))).setPosition(Math.round(312 + 190 * (1 - ease((t - 900) / 1900))), Math.round(80 + Math.sin(t / 420)));      // he comes into view as the camera draws back
+    }
+  };
+}
+
+export default {
+  oldOrder: withReels(['c17_garden', 'c17_salon', 'c17_america', 'c17_revolt'], oldOrderFilm, oldOrder),
+  steam: withReels(['c17_mill', 'c17_paris', 'c16_sparks'], steamFilm, steam),
+  departure, lastTrain
+};

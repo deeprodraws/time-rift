@@ -6,6 +6,8 @@ import { W, H } from '../config.js';
 import { rect, poly, oval, blob, curve, stroke, onto, rnd, wash, mix } from '../core/anime.js';
 import { cloud, plume, fire, mist } from './smoke.js';
 import { INK, ease, zoomTo, talkFace, eyes, riftTear, heroParty } from './kit.js';
+import { withReels, reel, beatOf } from './reel.js';
+import { riftOver } from './riftfilm.js';
 
 // ---------------------------------------------------------------- shared pieces
 
@@ -626,9 +628,10 @@ function villager(c, x, y, h, kind, f = 0) {
 
 // Father Hidalgo with his arm raised, on a 220 x 200 canvas.
 function hidalgo(A, frame) {
-  const [talk, blink, sway] = frame;
-  return A.bake(`c19_hidalgo_${talk}${blink}${sway}`, 220, 200, c => {
+  const [talk, blink, sway, calm] = frame;      // calm: without the raised arm
+  return A.bake(`c19_hidalgo_${talk}${blink}${sway}${calm ? 'c' : ''}`, 220, 200, c => {
     const l = sway ? 3 : 0;
+    if (!calm) {
     // the raised arm, behind the shoulder
     blob(c, '#1c1828', [[78, 128], [50, 122], [30, 96 - l], [24, 68 - l], [46, 62 - l], [58, 92 - l], [92, 112]]);
     stroke(c, '#3c3854', curve([[34, 72 - l], [40, 100 - l], [66, 122]]), 3);
@@ -636,6 +639,7 @@ function hidalgo(A, frame) {
     blob(c, '#d89c78', [[26, 62 - l], [22, 48 - l], [28, 38 - l], [42, 36 - l], [48, 48 - l], [44, 60 - l]]);
     for (const [a, b, d, e] of [[26, 44, 18, 24], [32, 40, 29, 16], [39, 40, 41, 18], [44, 46, 52, 28], [24, 54, 12, 46]]) { stroke(c, '#d89c78', [[a, b - l], [d, e - l]], 7, 5); }
     stroke(c, '#b47c58', [[30, 56 - l], [40, 52 - l]], 2);
+    }
     const robe = curve([[40, 214], [50, 150], [70, 120], [92, 108], [128, 108], [154, 120], [176, 150], [188, 214]], true);
     poly(c, '#262236', robe);
     onto(c, () => {
@@ -1094,4 +1098,85 @@ function canal(A) {
   };
 }
 
-export default { hill, winds, dolores, docks, canal };
+// ---------------------------------------------------------------- the opening over its Blender pixel art (tools/blender_cutscene/rift/ch19.py)
+
+const slide = (from, to, k) => Math.round(from + (to - from) * k);
+// When the caption box came up: people walk in then, so it always hides their hands.
+const onCaption = () => { let at = 0; return (t, say) => { if (!at && (say.talking || t > 4000)) at = t; return at ? t - at : -1; }; };
+
+function hillFilm(A) {
+  const city = reel(A, 'c19_hillnear'), wall = reel(A, 'c19_hill').setVisible(false);
+  const man = A.image(maximilian(A, [0, 0, 0]), -190, 74).setTint(0xd8dcec, 0xf4ece8, 0xa8acc4, 0xc8c4d0);      // flat rain light
+  const watch = A.image(guard(A, [0, 0, 0]), 490, 76).setTint(0xf4ece8, 0xc8ccdc, 0xc0bccc, 0x9ca0bc);
+  const rain = A.live((c, f) => {
+    const r = rnd(91);
+    for (let i = 0; i < 80; i++) {
+      const x = (r() * 560 - f * 5 + 56000) % 560 - 40, y = (r() * 300 + f * (18 + (i % 3) * 5)) % 300 - 20;
+      stroke(c, i % 3 ? '#a4acc4' : '#dce4f0', [[x, y], [x - 3, y + 8 + (i % 3) * 3]], 1);
+    }
+  });
+  rain.setAlpha(0.6);
+  const up = onCaption();
+  let since = 0;
+  return {
+    tick(t, say) {
+      if (say.line > 0 && !since) { since = t || 1; city.setVisible(false); man.setVisible(false); watch.setVisible(false); wall.setVisible(true); }
+      if (since) { wall.show(beatOf(t - since)); return; }
+      city.show(beatOf(t));
+      const u = up(t, say), br = Math.sin(t / 900);
+      man.setTexture(maximilian(A, talkFace(t, false, 1))).setPosition(slide(-190, 6, ease(u / 900)), Math.round(74 + br));
+      watch.setTexture(guard(A, talkFace(t, false, 3))).setPosition(slide(490, 308, ease((u - 500) / 900)), Math.round(76 - br * 0.6));
+    }
+  };
+}
+
+function windsFilm(A) {
+  const ship = reel(A, 'c19_seanear'), quay = reel(A, 'c19_sea').setVisible(false), ranks = reel(A, 'c19_spainnear').setVisible(false), road = reel(A, 'c19_spain').setVisible(false);
+  const cam = A.scene.cameras.main, CUT = 2500;
+  const jack = A.image(sailor(A, [0, 0, 0]), -210, 78);
+  const youth = A.image(student(A, [0, 0, 0]), -190, 82).setTint(0xffd0a0, 0xd89090, 0xd08878, 0x9c6078);      // the red evening behind him
+  let since = 0;
+  return {
+    tick(t, say) {
+      if (say.line > 0 && !since) { since = t || 1; ship.setVisible(false); quay.setVisible(false); jack.setVisible(false); cam.flash(260, 255, 180, 130); }
+      const u = t - since, br = Math.sin(t / 800);
+      if (since) {
+        const wide = u >= CUT;
+        ranks.setVisible(!wide).show(beatOf(u)); road.setVisible(wide).show(beatOf(u));
+        youth.setTexture(student(A, talkFace(t, false, 2))).setPosition(slide(-190, 6, ease((u - CUT - 300) / 900)), Math.round(82 + br));
+        return;
+      }
+      ship.setVisible(t < CUT).show(beatOf(t)); quay.setVisible(t >= CUT).show(beatOf(t));
+      jack.setTexture(sailor(A, talkFace(t, false, 0))).setPosition(slide(-210, 4, ease((t - CUT - 200) / 900)), Math.round(78 + br));
+    }
+  };
+}
+
+function doloresFilm(A) {
+  const bell = reel(A, 'c19_dolnear'), plaza19 = reel(A, 'c19_dol').setVisible(false), CUT = 2500;
+  const priest = A.image(hidalgo(A, [0, 0, 0, 1]), -230, 76);
+  const birds = A.live((c, f) => {      // pigeons put to flight by the bell
+    for (let i = 0; i < 7; i++) {
+      const x = 170 + f * (3.2 + (i % 3) * 0.7) + i * 17, y = 120 - f * (1.1 + (i % 4) * 0.3) + (i % 3) * 14, up = Math.sin(f * 1.5 + i) * 4;
+      stroke(c, '#3c3c5c', [[x - 6, y - up], [x, y], [x + 6, y - up]], 2); rect(c, '#f4f0fc', x - 1, y - 1, 3, 2);
+    }
+  });
+  const rift = riftOver(A, 'c19_dolrift', 0xd0bcf0);
+  rift.back.setVisible(false);
+  let since = 0;
+  return {
+    tick(t, say) {
+      if (say.line > 0 && !since) { since = t || 1; for (const o of [bell, plaza19, priest, birds]) o.setVisible(false); }
+      if (since) { rift.tick(t - since); return; }
+      bell.setVisible(t < CUT).show(beatOf(t)); birds.setVisible(t < CUT); plaza19.setVisible(t >= CUT).show(beatOf(t));
+      priest.setTexture(hidalgo(A, [...talkFace(t, false, 0), 1])).setPosition(slide(-230, -26, ease((t - CUT - 200) / 900)), Math.round(76 + Math.sin(t / 700)));
+    }
+  };
+}
+
+export default {
+  hill: withReels(['c19_hillnear', 'c19_hill'], hillFilm, hill),
+  winds: withReels(['c19_seanear', 'c19_sea', 'c19_spainnear', 'c19_spain'], windsFilm, winds),
+  dolores: withReels(['c19_dolnear', 'c19_dol', 'c19_dolrift', 'c16_sparks'], doloresFilm, dolores),
+  docks, canal
+};

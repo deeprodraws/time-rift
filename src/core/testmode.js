@@ -12,6 +12,9 @@ const write = v => { try { localStorage.setItem(KEY, v); } catch (e) { /* privat
 const asked = new URLSearchParams(location.search).get('test');
 if (asked !== null) write(asked === '0' ? '0' : '1');
 
+// The showcase link (?easy) starts with test mode on, so a guest can skip minigames.
+if (asked === null && read() === null && /[?&]easy\b/.test(location.search)) write('1');
+
 export const testOn = () => read() === '1';
 export const testAllowed = () => ['localhost', '127.0.0.1'].includes(location.hostname) || read() !== null;
 export const toggleTest = () => write(testOn() ? '0' : '1');

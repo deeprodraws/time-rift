@@ -1,0 +1,36 @@
+// node record.mjs OUT old|new|harbor [seconds] [voyage|deck|market|rift|all] : draws the chapter 16 rift shot frame by frame (30 a second) and saves the pictures.
+// "new" (rift only) and "harbor" (rift and background) swap in their shot while serving; the game's own files are never changed. Always closes its browser and deletes the test folder.
+import { spawn } from 'child_process'; import http from 'http'; import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
+const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(HERE, '../../..'), [OUT_, V, SEC = '7.5', ANIM = 'rift'] = process.argv.slice(2), OUT = path.resolve(OUT_), dir = path.join(OUT, 'chrome_' + V + ANIM), PORT = { old: 9395, new: 9396, harbor: 9397 }[V] + ({ rift: 0, voyage: 10, deck: 20, market: 30 }[ANIM] ?? 40), SHOT = { new: { js: ['shot.js'], json: ['rift'] }, harbor: { js: ['shot_opening.js', 'shot_harbor.js'], json: ['opening', 'harbor'] } }[V];
+const exe = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(p => fs.existsSync(p)); fs.rmSync(path.join(OUT, V + (ANIM === 'rift' ? '' : '_' + ANIM)), { recursive: true, force: true }); fs.mkdirSync(path.join(OUT, V + (ANIM === 'rift' ? '' : '_' + ANIM)), { recursive: true });
+const TYPE = { js: 'text/javascript', html: 'text/html', json: 'application/json', css: 'text/css', png: 'image/png', mp3: 'audio/mpeg' };
+const swap = src => { for (const file of SHOT.js) { const add = fs.readFileSync(path.join(HERE, file), 'utf8').replace(/\r/g, ''); src = src.replace(/\r/g, ''); for (const [, name] of add.matchAll(/^function (voyage|deck|market|rift)\(A\) \{/gm)) { const a = src.indexOf(`function ${name}(A) {`), b = src.indexOf('\n}\n', a); if (a < 0 || b < 0) throw Error(name + '() not found'); src = src.slice(0, a) + src.slice(b + 3); } const at = src.indexOf('export default'); src = src.slice(0, at) + add + '\n' + src.slice(at); } return src; };
+const server = http.createServer((q, r) => {
+  const u = decodeURIComponent(q.url.split('?')[0]);
+  if (q.method === 'POST') { const b = []; q.on('data', d => b.push(d)).on('end', () => { fs.writeFileSync(path.join(OUT, V + (ANIM === 'rift' ? '' : '_' + ANIM), path.basename(u)), Buffer.from(Buffer.concat(b).toString().split(',')[1], 'base64')); r.end(); }); return; }
+  const f = path.join(ROOT, u); if (!f.startsWith(ROOT) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); }
+  r.writeHead(200, { 'Content-Type': TYPE[f.split('.').pop()] || 'application/octet-stream' }); if (SHOT && u === '/src/cutscenes/ch16.js') return r.end(swap(fs.readFileSync(f, 'utf8'))); fs.createReadStream(f).pipe(r);
+}).listen(0, '127.0.0.1');
+const wait = ms => new Promise(r => setTimeout(r, ms)); let chrome, ws, bad = [], fail = 0; const cap = setTimeout(() => { console.log('FAIL timed out'); chrome?.kill(); process.exit(1); }, +(process.env.CAP || 110) * 1000);
+try {
+  await wait(100); chrome = spawn(exe, ['--headless=new', '--mute-audio', '--disable-gpu', '--enable-unsafe-swiftshader', '--window-size=1300,900', '--remote-debugging-port=' + PORT, '--user-data-dir=' + dir, 'about:blank'], { stdio: 'ignore' });
+  let t; for (let i = 0; i < 60 && !t; i++) { await wait(250); try { t = (await (await fetch(`http://127.0.0.1:${PORT}/json`)).json()).find(x => x.type === 'page'); } catch {} }
+  ws = new WebSocket(t.webSocketDebuggerUrl); await new Promise(r => ws.onopen = r); let id = 0; const back = {};
+  ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id) back[m.id]?.(m); else if (m.method === 'Runtime.exceptionThrown') bad.push(m.params.exceptionDetails.exception?.description?.slice(0, 300)); };
+  const send = (method, params = {}) => new Promise(r => { back[++id] = r; ws.send(JSON.stringify({ id, method, params })); });
+  const ev = async x => { const r = await send('Runtime.evaluate', { expression: `(async()=>{${x}})()`, awaitPromise: true, returnByValue: true, userGesture: true }); if (r.result.exceptionDetails) throw new Error(r.result.exceptionDetails.exception?.description); return r.result.result.value; };
+  const seen = m => console.log('  page:', m); const old_ = ws.onmessage; ws.onmessage = e => { const m = JSON.parse(e.data); if (m.method === 'Runtime.exceptionThrown') seen(JSON.stringify(m.params.exceptionDetails).slice(0, 400)); if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') seen(JSON.stringify(m.params.args).slice(0, 300)); old_(e); };
+  await send('Runtime.enable'); await send('Page.navigate', { url: `http://127.0.0.1:${server.address().port}/tools/cutscenes.html` });
+  for (let i = 0; i < 100 && !(await ev("return !!(window.timeRift && timeRift.scene.isActive('Menu'))")); i++) await wait(200);
+  console.log(V, await ev(`
+    const g = timeRift, d = await (await fetch('data/chapters/ch16-asian-transitions.json')).json(), shots = d.cutscenes.intro.filter(s => ${ANIM === 'all'} || s.anim === 'ch16/${ANIM}').map(s => ({ ...s })); delete shots[0].cut;
+    await document.fonts.load('16px VT323'); if (${!!SHOT}) { const R = window.RIFT = {}; for (const j of ${JSON.stringify(SHOT ? SHOT.json : [])}) Object.assign(R, await (await fetch('tools/blender_cutscene/rift/' + j + '.json')).json()); for (const k in R) { const im = new Image(); im.src = 'tools/blender_cutscene/rift/' + k + '.png'; await im.decode(); g.textures.addSpriteSheet('blender_' + k, im, { frameWidth: R[k].w, frameHeight: R[k].h }); } }
+    g.scene.stop('Menu'); g.loop.stop(); let now = Date.now(); Date.now = () => now; let clock = g.loop.time || performance.now();
+    const step = () => { now += 1000 / 30; clock += 1000 / 30; g.step(clock, 1000 / 30); };
+    step(); let shown = 0; Object.defineProperty(g.scene.getScene('Cutscene').sys.time, 'now', { get: () => shown * 1000 / 30, set() {} }); g.scene.start('Cutscene', { shots, music: 'story', next: { key: 'Menu', data: {} } }); step(); 
+    let n = 0; const jobs = [], small = document.createElement('canvas'); small.width = 960; small.height = 540; const c = small.getContext('2d'); c.imageSmoothingEnabled = false;
+    for (; n < ${+SEC * 30}; n++) { shown = n; step(); { const q = g.scene.getScene('Cutscene'), c = q.caption, hold = { voyage: 9, deck: 6.5, market: 8, rift: 99 }[(shots[q.idx].anim || '').slice(5)]; if (c.active && c.shown >= (c.full || '').length && q.anim && q.time.now - q.anim.since > hold * 1000) { q.input.keyboard.emit('keydown-SPACE'); } } c.drawImage(g.canvas, 0, 0, 960, 540); jobs.push(fetch('/' + String(n).padStart(4, '0') + '.png', { method: 'POST', body: small.toDataURL() })); if (jobs.length > 8) await Promise.all(jobs.splice(0)); }
+    await Promise.all(jobs); return n + ' frames, canvas ' + g.canvas.width + 'x' + g.canvas.height;`));
+  await Promise.race([send('Browser.close'), wait(3000)]);
+} catch (e) { fail = 1; console.log('FAIL', e.message); }
+finally { clearTimeout(cap); if (bad.length) { fail = 1; console.log('errors:', bad.join(' | ')); } await wait(1200); chrome?.kill(); server.close(); for (let i = 0; i < 8 && fs.existsSync(dir); i++) { try { fs.rmSync(dir, { recursive: true, force: true }); } catch { await wait(700); } } if (fs.existsSync(dir)) console.log('test folder left:', dir); process.exit(fail); }

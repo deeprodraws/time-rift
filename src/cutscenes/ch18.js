@@ -7,6 +7,8 @@ import { rect, poly, oval, blob, curve, stroke, onto, outline, rnd, mix, wash } 
 import { cloud, plume, burst, landing } from './smoke.js';
 import { INK, ease, zoomTo, talkFace, eyes, riftTear, heroParty } from './kit.js';
 import { HERO_FOOT } from './heroes.js';
+import { withReels, reel, beatOf } from './reel.js';
+import { riftOver } from './riftfilm.js';
 
 const layerC = (A, name, paint, o = { outline: true }) => A.image(A.bake(name, W, H, paint, o));
 
@@ -1103,4 +1105,94 @@ function honolulu(A) {
   };
 }
 
-export default { isandlwana, companies, plassey, batavia, order, honolulu };
+// ---------------------------------------------------------------- the opening over Blender worlds (tools/blender_cutscene/rift/ch18.py)
+// The drawn shots above stay as the backup when a picture sheet does not load.
+
+const slide = (from, to, k) => Math.round(from + (to - from) * k);
+
+function isandlwanaFilm(A) {
+  const zulu = reel(A, 'c18_zulu'), london = reel(A, 'c18_london'), cam = A.scene.cameras.main;
+  const man = A.image(induna(A, [0, 0]), -2, 74).setTint(0xf0d8c0, 0xfff4e0, 0xc8a898, 0xf0d4b8);      // high sun on his right
+  const gent = A.image(reader(A, [0]), 284, 61).setTint(0xffe0b8, 0xc8a0a0, 0xe8b898, 0x906c80);        // the lamp on his left
+  london.setVisible(false); gent.setVisible(false);
+  let since = 0;
+  return {
+    tick(t, say) {
+      if (say.line > 0 && !since) { since = t || 1; zulu.setVisible(false); man.setVisible(false); london.setVisible(true); gent.setVisible(true); cam.flash(260, 255, 236, 200); }
+      if (since) {
+        const u = t - since;
+        london.show(beatOf(u));
+        gent.setTexture(reader(A, [talkFace(t, false, 3)[1]])).setPosition(slide(390, 284, ease(u / 1100)), Math.round(61 + Math.sin(t / 800)));
+        return;
+      }
+      zulu.show(beatOf(t));
+      man.setTexture(induna(A, talkFace(t, false, 1).slice(1))).setPosition(slide(-170, -2, ease((t - 1100) / 700)), Math.round(74 + Math.sin(t / 900)));      // he comes into view as the camera climbs the hill
+    }
+  };
+}
+
+function companiesFilm(A) {
+  const ships = reel(A, 'c18_tradenear'), world = reel(A, 'c18_trade').setVisible(false), CUT = 2500;      // the ships first, then the room they fill
+  const man = A.image(merchant(A, [0, 0]), 10, 72).setTint(0xd8a8a0, 0xffd0a8, 0xa07888, 0xe0a890);      // dawn through the arches
+  const guest = A.image(envoy(A, [0, 0, 0]), 490, 74).setTint(0xffd8b0, 0xd0a0a0, 0xe8b498, 0x987088);
+  const b = secondLine();
+  return {
+    tick(t, say) {
+      const since = b(t, say);
+      const room = t >= CUT || since >= 0;
+      ships.setVisible(!room).show(beatOf(t)); world.setVisible(room).show(beatOf(t)); man.setVisible(room);
+      man.setTexture(merchant(A, talkFace(t, false, 0).slice(1))).setPosition(slide(-180, 10, since >= 0 ? 1 : ease((t - CUT - 300) / 800)), Math.round(72 + Math.sin(t / 900)));      
+      guest.setTexture(envoy(A, talkFace(t, say.talking && since >= 0, 2))).setPosition(since < 0 ? 490 : slide(490, 300, ease(since / 1000)), Math.round(74 + Math.sin(t / 750)));
+    }
+  };
+}
+
+function plasseyFilm(A) {
+  const line = reel(A, 'c18_plasseynear'), field = reel(A, 'c18_plassey').setVisible(false), wheels = reel(A, 'c18_railsnear').setVisible(false), rails = reel(A, 'c18_rails'), CUT = 2500, cam = A.scene.cameras.main;
+  const officer = A.image(clive(A, [0, 0]), -16, 80).setTint(0xb8c0d4, 0xffe8c0, 0x8c94b0, 0xd8b8a0);      // storm light, a gap of sun ahead of him
+  const rain = A.live((c, f) => {
+    const r = rnd(51);
+    for (let i = 0; i < 70; i++) {
+      const x = (r() * 560 - f * 9 + 56000) % 560 - 40, y = (r() * 300 + f * (19 + (i % 3) * 5)) % 300 - 20;
+      stroke(c, i % 3 ? '#8ca0b4' : '#c0d0dc', [[x, y], [x - 4, y + 9 + (i % 3) * 3]], 1);
+    }
+  });
+  rain.setAlpha(0.55); rails.setVisible(false);
+  let since = 0;
+  return {
+    tick(t, say) {
+      if (say.line > 0 && !since) { since = t || 1; line.setVisible(false); field.setVisible(false); officer.setVisible(false); rain.setVisible(false); cam.flash(260, 255, 190, 130); }
+      if (since) { const u = t - since, wide = u >= CUT; wheels.setVisible(!wide).show(beatOf(u)); rails.setVisible(wide).show(beatOf(u)); return; }
+      line.setVisible(t < CUT).show(beatOf(t)); field.setVisible(t >= CUT).show(beatOf(t)); officer.setVisible(t >= CUT);
+      officer.setTexture(clive(A, talkFace(t, false, 1).slice(1))).setPosition(slide(-190, -16, ease((t - CUT - 200) / 800)), Math.round(80 + Math.sin(t / 900)));
+    }
+  };
+}
+
+function bataviaFilm(A) {
+  const town = reel(A, 'c18_batavia');
+  const left = A.image(official(A, [0, 0]), -8, 78).setTint(0xe0d4dc, 0xfff4dc, 0xb0a8c0, 0xe8d0c0);      // sun over the harbor behind them
+  const right = A.image(courtier(A, [0, 0]), 312, 80).setTint(0xfff0d4, 0xd8c8d0, 0xe8ccb8, 0xa898b0);
+  const rift = riftOver(A, 'c18_batrift', 0xd0bcf0);
+  rift.back.setVisible(false);
+  let since = 0, enter = 0;
+  return {
+    tick(t, say) {
+      if (!enter && (say.talking || t > 4000)) enter = t;      // they come in once the caption box is up, which hides their hands
+      if (say.line > 0 && !since) { since = t || 1; town.setVisible(false); left.setVisible(false); right.setVisible(false); }
+      if (since) { rift.tick(t - since); return; }
+      town.show(beatOf(t));
+      const k = enter ? ease((t - enter) / 900) : 0;
+      left.setTexture(official(A, talkFace(t, false, 0).slice(1))).setPosition(slide(-190, -8, k), Math.round(78 + Math.sin(t / 900)));
+      right.setTexture(courtier(A, talkFace(t, false, 2).slice(1))).setPosition(slide(490, 312, k), Math.round(80 + Math.sin(t / 800)));
+    }
+  };
+}
+
+export default {
+  isandlwana: withReels(['c18_zulu', 'c18_london'], isandlwanaFilm, isandlwana),
+  companies: withReels(['c18_tradenear', 'c18_trade'], companiesFilm, companies),
+  plassey: withReels(['c18_plasseynear', 'c18_plassey', 'c18_railsnear', 'c18_rails'], plasseyFilm, plassey),
+  batavia: withReels(['c18_batavia', 'c18_batrift', 'c16_sparks'], bataviaFilm, batavia),
+  order, honolulu
+};

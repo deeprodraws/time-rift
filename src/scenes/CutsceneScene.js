@@ -52,6 +52,7 @@ import { sealRift } from '../fight/riftseal.js';
 import { stageFor } from '../core/anime.js';
 import { animShot } from '../cutscenes/index.js';
 import { rift } from '../core/riftwatch.js';
+import { loadReels } from '../cutscenes/reel.js';
 
 const TOP = 18, BOTTOM = 196, CY = (TOP + BOTTOM) / 2;
 const DIM = 0xcfc8dc;
@@ -60,6 +61,8 @@ export default class CutsceneScene extends Phaser.Scene {
   constructor() { super('Cutscene'); }
 
   init(data) { this.shots = data.shots || []; this.next = data.next; this.track = data.music || 'story'; }
+
+  preload() { loadReels(this, this.shots.map(s => s.anim && animShot(s.anim))); }
 
   create() {
     fitCamera(this);

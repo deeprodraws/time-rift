@@ -6,6 +6,8 @@
 import { rect, poly, oval, blob, curve, stroke, onto, rnd, wash, mix } from '../core/anime.js';
 import { cloud, plume, burst, fire, dust } from './smoke.js';
 import { W, H, INK, ease, zoomTo, talkFace, eyes, riftTear, heroParty } from './kit.js';
+import { withReels, reel, beatOf } from './reel.js';
+import { riftOver } from './riftfilm.js';
 
 const clamp01 = k => k < 0 ? 0 : k > 1 ? 1 : k;
 const veil = (A, col) => A.add(A.scene.add.rectangle(0, 0, W, H, col, 1).setOrigin(0).setAlpha(0));
@@ -1008,4 +1010,82 @@ function garden(A) {
   };
 }
 
-export default { exam, window: window_, pyramids, gate, legacy, garden };
+// ---------------------------------------------------------------- the opening over Blender worlds (tools/blender_cutscene/rift/ch20.py)
+// The drawn shots above stay as the backup when a picture sheet does not load.
+
+const slide = (from, to, k) => Math.round(from + (to - from) * k);
+const CUT = 2600;      // each place is seen on its own first, then the person comes in
+
+// Someone comes in only once the caption box is up, because it hides their hands. Returns 0 to 1.
+function entrance() {
+  let from = 0;
+  return (t, say, after) => {
+    if (!from && t >= after && (say.talking || t > 4000)) from = t || 1;
+    return from ? ease((t - from) / 900) : 0;
+  };
+}
+
+function examFilm(A) {
+  const list = reel(A, 'c20_list'), cells = reel(A, 'c20_exam').setVisible(false), night = reel(A, 'c20_taiping').setVisible(false), cam = A.scene.cameras.main;
+  const man = A.image(candidate(A, [0, 0, 0], 0), 490, 74).setTint(0xffe0c0, 0xd0b0b8, 0xe8b8a0, 0xa088a0);      // the low sun is on the left
+  const come = entrance();
+  let since = 0;
+  return {
+    tick(t, say) {
+      if (say.line > 0 && !since) { since = t || 1; list.setVisible(false); cells.setVisible(false); man.setVisible(false); night.setVisible(true); cam.flash(260, 190, 205, 255); }
+      if (since) { night.show(beatOf(t - since)); return; }
+      const wide = t >= CUT;
+      list.setVisible(!wide).show(beatOf(t)); cells.setVisible(wide).show(beatOf(t)); man.setVisible(wide);
+      man.setTexture(candidate(A, [0, ...talkFace(t, false, 0).slice(1)], 0)).setPosition(slide(490, 286, come(t, say, CUT)), Math.round(74 + Math.sin(t / 1100)));
+    }
+  };
+}
+
+function windowFilm(A) {
+  const strait = reel(A, 'c20_windownear'), room = reel(A, 'c20_window').setVisible(false), yard = reel(A, 'c20_yard').setVisible(false), cam = A.scene.cameras.main;
+  const man = A.image(sultan(A, [0, 0, 0], 0), -190, 74).setTint(0xd0a8b0, 0xffdcb8, 0x9c80a0, 0xd8a898);      // sunset through the arch
+  const come = entrance();
+  let since = 0;
+  return {
+    tick(t, say) {
+      const face = set => sultan(A, [0, ...talkFace(t, false, 1).slice(1)], set), bob = Math.round(74 + Math.sin(t / 1000));
+      if (say.line > 0 && !since) { since = t || 1; strait.setVisible(false); room.setVisible(false); yard.setVisible(true); man.setTint(0xe8e0d8, 0xfffaf0, 0xc0b4b8, 0xe8d8c8); cam.flash(260, 255, 244, 214); }
+      if (since) { yard.show(beatOf(t - since)); man.setVisible(true).setTexture(face(1)).setPosition(slide(-190, 0, ease((t - since - 500) / 900)), bob); return; }
+      const wide = t >= CUT;
+      strait.setVisible(!wide).show(beatOf(t)); room.setVisible(wide).show(beatOf(t)); man.setVisible(wide);
+      man.setTexture(face(0)).setPosition(slide(-190, 14, come(t, say, CUT)), bob);
+    }
+  };
+}
+
+function pyramidsFilm(A) {
+  const charge = reel(A, 'c20_nilenear'), field = reel(A, 'c20_nile').setVisible(false);
+  const man = A.image(scholar(A, [0, 0, 0]), 490, 74).setTint(0xf0e4d8, 0xfffaf0, 0xc8b0a8, 0xe8d4c0);      // high sun on his right
+  const come = entrance();
+  return {
+    tick(t, say) {
+      const wide = t >= CUT;
+      charge.setVisible(!wide).show(beatOf(t)); field.setVisible(wide).show(beatOf(t)); man.setVisible(wide);
+      man.setTexture(scholar(A, [0, ...talkFace(t, false, 2).slice(1)])).setPosition(slide(490, 308, come(t, say, CUT)), Math.round(74 + Math.sin(t / 900)));
+    }
+  };
+}
+
+function gateFilm(A) {
+  const court = reel(A, 'c20_gate'), rift = riftOver(A, 'c20_gaterift', 0xe0c4ec), DUSK = 2300;      // the quiet court first, then the tear
+  rift.back.setVisible(false);
+  return {
+    tick(t) {
+      court.setVisible(t < DUSK).show(beatOf(t));
+      if (t >= DUSK) rift.tick(t - DUSK);
+    }
+  };
+}
+
+export default {
+  exam: withReels(['c20_list', 'c20_exam', 'c20_taiping'], examFilm, exam),
+  window: withReels(['c20_windownear', 'c20_window', 'c20_yard'], windowFilm, window_),
+  pyramids: withReels(['c20_nilenear', 'c20_nile'], pyramidsFilm, pyramids),
+  gate: withReels(['c20_gate', 'c20_gaterift', 'c16_sparks'], gateFilm, gate),
+  legacy, garden
+};

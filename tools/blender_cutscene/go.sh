@@ -1,0 +1,2 @@
+# bash go.sh SCENE OUT cuts|all step [first] : renders the cuts of one scene (15 frames per second)
+H="$(cd "$(dirname "$0")" && pwd -W)"; mkdir -p "$2"; L="$2/$1_$(echo $3|tr , -).log"; "/c/Program Files/Blender Foundation/Blender 5.3/blender.exe" -b --factory-startup -P "$H/$1.py" -- "$2" $3 $4 $5 > "$L" 2>&1; echo "$1: $(grep -c Saved "$L") saved. $(grep -E 'Error|line [0-9]|bursts' "$L" | tail -5 | cut -c1-220)"

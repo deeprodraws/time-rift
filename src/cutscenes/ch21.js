@@ -6,6 +6,8 @@
 import { rect, poly, oval, blob, curve, stroke, onto, outline, rnd, wash } from '../core/anime.js';
 import { cloud, plume, burst, fire } from './smoke.js';
 import { INK, W, H, ease, zoomTo, talkFace, eyes, riftTear, heroParty } from './kit.js';
+import { withReels, reel, beatOf } from './reel.js';
+import { riftOver } from './riftfilm.js';
 
 const clamp = k => k <= 0 ? 0 : k >= 1 ? 1 : k;
 
@@ -898,4 +900,75 @@ function docks(A) {
   };
 }
 
-export default { crimea, edobay, crossroads, war, docks };
+// ---------------------------------------------------------------- the opening over its Blender pixel art (tools/blender_cutscene/rift/ch21.py)
+
+const slide = (from, to, k) => Math.round(from + (to - from) * k);
+// Milliseconds since the caption box came up (-1 before): people walk in then, so it always hides their hands.
+const onCaption = () => { let at = 0; return (t, say) => { if (!at && (say.talking || t > 4000)) at = t; return at ? t - at : -1; }; };
+// Shows one picture of several and hides the rest.
+const only = (all, one, t) => { for (const r of all) r.setVisible(r === one); one.show(beatOf(t)); };
+
+function crimeaFilm(A) {
+  const fort = reel(A, 'c21_crimea'), fleet = reel(A, 'c21_crimeanear'), farm = reel(A, 'c21_serfs'), all = [fort, fleet, farm], CUT = 3400;
+  const man = A.image(colonel(A, [0, 0, 0]), 490, 72).setTint(0xe4e4ec, 0xfff0dc, 0xb4b8cc, 0xd4c8c4);      // grey light off the sea
+  const up = onCaption();
+  let since = 0;
+  return {
+    tick(t, say) {
+      if (say.line > 0 && !since) { since = t || 1; man.setVisible(false); }
+      if (since) { const u = t - since; only(all, u < CUT ? fleet : farm, u); return; }      // the ships and guns first, then the serfs
+      only(all, fort, t);
+      man.setTexture(colonel(A, talkFace(t, false, 1))).setPosition(slide(490, 296, ease(up(t, say) / 900)), Math.round(72 + Math.sin(t / 900)));
+    }
+  };
+}
+
+function edobayFilm(A) {
+  const ship = reel(A, 'c21_edobaynear'), shore = reel(A, 'c21_edobay'), all = [ship, shore], CUT = 2500;
+  const man = A.image(guard(A, 0), -160, 104).setVisible(false);
+  const boss = A.image(commodore(A, 0), W, 66).setVisible(false);
+  let since = 0;
+  return {
+    tick(t, say) {
+      if (say.line > 0 && !since) { since = t || 1; man.setVisible(false); boss.setVisible(true); }
+      if (since) {
+        only(all, ship, t);
+        boss.setTexture(commodore(A, talkFace(t, false, 3)[1])).setPosition(slide(W, W - 168, ease((t - since) / 450)), 66);
+        return;
+      }
+      only(all, t < CUT ? ship : shore, t);
+      man.setVisible(t >= CUT).setTexture(guard(A, talkFace(t, false, 0)[2])).setPosition(slide(-160, 10, ease((t - CUT - 200) / 900)), 104);
+    }
+  };
+}
+
+function crossroadsFilm(A) {
+  const russia = reel(A, 'c21_peters'), japan = reel(A, 'c21_edo'), all = [russia, japan], CUT = 3000;
+  const czar = A.image(tsar(A, 0), -190, 74).setTint(0xd8d4f4, 0xfff0ec, 0xa8a4d0, 0xd0c0dc);      // winter dusk
+  const lord = A.image(shogun(A, 0), 490, 74).setVisible(false);
+  const snow = A.live((c, f) => {
+    const r = rnd(17);
+    for (let i = 0; i < 90; i++) { const v = 1.2 + r() * 1.8, x = (r() * 520 + Math.sin(f / 14 + i) * 6 - f * 0.5 + 52000) % 520 - 20, y = (r() * 300 + f * v) % 300 - 15; rect(c, '#f4f4ff', x, y, i % 4 ? 1 : 2, i % 4 ? 1 : 2); }
+  });
+  const rift = riftOver(A, 'c21_crimrift', 0xd0bcf0), up = onCaption();
+  rift.back.setVisible(false);
+  let since = 0;
+  return {
+    tick(t, say) {
+      if (say.line > 0 && !since) { since = t || 1; for (const o of [russia, japan, czar, lord, snow]) o.setVisible(false); }
+      if (since) { rift.tick(t - since); return; }
+      const u = up(t, say), east = u >= CUT;      // the tsar's empire, then the shogun's islands
+      only(all, east ? japan : russia, t);
+      snow.setVisible(!east); czar.setVisible(!east); lord.setVisible(east);
+      czar.setTexture(tsar(A, talkFace(t, false, 1)[1])).setPosition(slide(-190, 2, ease(u / 900)), Math.round(74 + Math.sin(t / 900)));
+      lord.setTexture(shogun(A, talkFace(t, false, 4)[1])).setPosition(slide(-190, 0, ease((u - CUT) / 700)), Math.round(74 + Math.sin(t / 900 + 2)));
+    }
+  };
+}
+
+export default {
+  crimea: withReels(['c21_crimea', 'c21_crimeanear', 'c21_serfs'], crimeaFilm, crimea),
+  edobay: withReels(['c21_edobaynear', 'c21_edobay'], edobayFilm, edobay),
+  crossroads: withReels(['c21_peters', 'c21_edo', 'c21_crimrift', 'c16_sparks'], crossroadsFilm, crossroads),
+  war, docks
+};
