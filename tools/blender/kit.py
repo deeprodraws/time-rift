@@ -30,7 +30,7 @@ def lin(h):
 
 CHUNK = os.environ.get('CHUNK') == '1'     # flat-sided people and animals
 
-ROUND = set('fl skull socket spark cheek void nose nostril tooth bell band crown horn ring b h brow ear hat iris lid lip white neck head jaw eye'.split())     # these keep their true shape
+ROUND = set('fl disc boss skull socket spark cheek void nose nostril tooth bell band crown horn ring b h brow ear hat iris lid lip white neck head jaw eye'.split())     # these keep their true shape
 def mat(name, col, rough=.7, metal=0, col2=None, scale=8, bump=0, bscale=30, stretch=(1, 1, 1), emit=0):
     m = bpy.data.materials.new(name); m.use_nodes = True; t = m.node_tree; b = t.nodes['Principled BSDF']
     b.inputs['Base Color'].default_value = (*lin(col), 1); b.inputs['Roughness'].default_value = rough; b.inputs['Metallic'].default_value = metal
@@ -73,7 +73,7 @@ def loft(name, rows, m=None, seg=20, n=6, side=(0, 1, 0), pw=2.0, parent=None, s
     R = spline(rows, n); vs = []; fs = []; side = V(side)
     for i, r in enumerate(R):
         c = V(r[:3]); a, b = V(R[max(0, i - 1)][:3]), V(R[min(len(R) - 1, i + 1)][:3]); d = (b - a).normalized()
-        s = (side - d * side.dot(d)).normalized(); u = d.cross(s)
+        s = side - d * side.dot(d); s = (s if s.length > .02 else V((1, 0, 0)) - d * d.x).normalized(); u = d.cross(s)
         for k in range(seg):
             q = 2 * math.pi * (k + off) / seg; co, si = math.cos(q), math.sin(q); f = (abs(co) ** pw + abs(si) ** pw) ** (-1 / pw)
             vs.append(c + (u * co * r[3] + s * si * r[4]) * f * grow + u * co * .001)

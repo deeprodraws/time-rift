@@ -12,9 +12,14 @@
 //   sleeps: 1   the part joins the fight once that many others are broken
 //   sails: 2    it only attacks that many times, and each time costs it a crack
 //   guard: 'x'  hits on it make 1 crack less (never under 1) while part x stands
+//   mends: 'x'  when its attack lands, part x grows back a quarter ('all': every other part does)
+//   fever: 1    its attack cannot be blocked, so hits on it always make 2 cracks
 // or on the boss itself:
 //   rest: 3     every third round it has no attack
 //   order: 1    its parts attack in a fixed order, the order they are listed in
+//   flees: 1    the next attack comes from a part nobody hit this round
+//   swap: 'x'   part x guards the other two in turn, a different one each round
+//   crew: 1    its men guard one part each round, in turn; a broken part wastes their turn
 //
 // In a team everyone takes a turn at once, each on their own difficulty. The
 // boss is tougher. One player's block covers the team, but a wrong answer leaves
@@ -80,16 +85,22 @@ export class Fight {
       const ids = s.parts.map(p => p.id), at = ids.indexOf(s.last);
       s.glow = s.last = able.slice().sort((a, b) => (ids.indexOf(a.id) - at - 1 + ids.length) % ids.length - (ids.indexOf(b.id) - at - 1 + ids.length) % ids.length)[0].id;
     } else {
-      const from = other.length ? other : able;
+      const alone = d.flees && s.hit ? able.filter(p => !s.hit.includes(p.id)) : [], from = alone.length ? alone : other.length ? other : able;
       s.glow = from[Math.floor(this.rnd() * from.length)].id;
     }
     s.count = d.every;
   }
 
   // Who is guarding this part right now, if anyone.
-  guardOf(id) { const g = (this.def.parts.find(p => p.id === id) || {}).guard; return g && !this.part(g).broken ? g : null; }
+  guardOf(id) {
+    const x = this.def.swap;
+    if (this.def.crew) return id !== 'core' && this.state.parts[this.state.round % this.state.parts.length].id === id && !this.part(id).broken ? 'crew' : null;
+    if (x) return id !== x && id !== 'core' && !this.part(x).broken && this.state.parts.filter(p => p.id !== x)[this.state.round % 2].id === id ? x : null;
+    const g = (this.def.parts.find(p => p.id === id) || {}).guard; return g && !this.part(g).broken ? g : null;
+  }
+  fever(id) { return !!(this.def.parts.find(p => p.id === id) || {}).fever; }
   // How many cracks a right answer makes on this part.
-  cracks(id, scar) { return Math.max(1, (id === this.state.glow ? 1 : 2) - (this.guardOf(id) ? 1 : 0)) + (scar ? 1 : 0); }
+  cracks(id, scar) { return Math.max(1, (id === this.state.glow && !this.fever(id) ? 1 : 2) - (this.guardOf(id) ? 1 : 0)) + (scar ? 1 : 0); }
 
   scarOn(pid, id) { return this.state.players[pid].scars.find(c => c.part === id && this.state.round - c.round >= SCAR_WAIT); }
 
@@ -136,7 +147,7 @@ export class Fight {
       safe.add(t.pid);
       p.scars = p.scars.filter(c => !(c.part === a.part && c.n === a.n));
       if (down) { p.hearts = 1; ev.push({ t: 'rise', pid: t.pid, hearts: 1 }); return; }
-      if (a.part === s.glow && !blocker) blocker = t.pid;
+      if (a.part === s.glow && !blocker && !this.fever(a.part)) blocker = t.pid;
       if (a.part === 'core') {
         const dmg = a.scar ? 2 : 1;
         s.core.hp = Math.max(0, s.core.hp - dmg);
@@ -178,6 +189,12 @@ export class Fight {
         list.push({ pid, hearts: p.hearts });
       });
       if (list.length) ev.push({ t: 'hurt', part: s.glow, dmg, list });
+      const mends = list.length && s.glow !== 'core' && this.def.parts.find(p => p.id === s.glow).mends;
+      (mends ? s.parts.filter(p => mends === 'all' ? p.id !== s.glow : p.id === mends) : []).forEach(m => {
+        if (m.broken || m.hp >= s.hp) return;
+        m.hp = Math.min(s.hp, m.hp + Math.round(s.hp / PIPS));
+        ev.push({ t: 'mend', part: m.id, hp: m.hp });
+      });
     }
     const mover = s.glow && s.glow !== 'core' ? this.part(s.glow) : null;
     if (mover && mover.left && !gone && s.count <= 1) {
@@ -195,6 +212,7 @@ export class Fight {
     });
 
     if (Object.values(s.players).every(p => p.hearts <= 0)) { s.over = 'lost'; ev.push({ t: 'lost' }); return ev; }
+    s.hit = [...hitParts];
     if (!s.core && !this.open().length) { s.core = { hp: s.hp }; ev.push({ t: 'core' }); }
     this.nextRound();
     return ev;

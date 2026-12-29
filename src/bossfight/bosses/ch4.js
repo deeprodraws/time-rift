@@ -9,7 +9,7 @@ export default {
   won: 'The Khan\'s empire comes to an end.',
   lost: 'The Khan rules on. Try again!',
   parts: [
-    { id: 'fleet', name: 'The Fleet', gone: 'The fleet sinks!', topic: 'The attacks on Japan', attack: 'The fleet is about to sail', sails: 2,
+    { id: 'fleet', name: 'The Fleet', gone: 'The fleet sinks!', topic: 'Attacks on Japan', attack: 'The fleet is about to sail', sails: 2,
       storm: 'A typhoon smashes the fleet!', spent: 'A second typhoon! The fleet will not sail again.', qs: [
       { q: 'What wrecked the Mongol fleets off Japan?', a: 'Typhoons', w: ['Sea monsters', 'Icebergs', 'Submarines'], h: ['Japanese cannon', 'Pirates from Korea', 'Hidden rocks'], why: 'One struck in 1274, and another in 1281.', page: 104 },
       { q: 'What did Japan\'s leader do to Kubilai\'s messengers?', a: 'He had them beheaded', w: ['He gave them a boat', 'He married them', 'He taught them to paint'], h: ['He sent them home with gold', 'He signed a treaty', 'He kept them as advisors'], why: 'Hojo Tokimune refused to bow to Kubilai.', page: 104 },
@@ -19,7 +19,7 @@ export default {
       { q: 'How did Japan get ready for the second attack?', a: 'It built forts and a coast wall', w: ['It moved the island', 'It hid in caves', 'It asked Rome for help'], h: ['It built a bigger fleet', 'It attacked Korea and China first', 'It hired Mongol archers'], why: 'The samurai held those walls in 1281.', page: 104 },
       { q: 'What did fighting the Mongols do for Japan\'s lords?', a: 'It united them for a time', w: ['It made them all farmers', 'It made them move to China', 'It ended the samurai'], h: ['It split them for good', 'It put them under Korea', 'It gave them land in China'], why: 'They banded together instead of fighting each other.', page: 105 }
     ] },
-    { id: 'army', name: 'The Army', gone: 'The army marches home!', topic: 'The attacks on Vietnam', attack: 'The army is about to march', qs: [
+    { id: 'army', name: 'The Army', gone: 'The army marches home!', topic: 'Attacks on Vietnam', attack: 'The army is about to march', qs: [
       { q: 'How did Vietnam fight the huge Mongol army?', a: 'Ambushes and quick raids', w: ['A giant wooden horse', 'A chess match', 'Tanks'], h: ['One great sea battle', 'A long wall in the north', 'Hired Mongol riders'], why: 'This is called guerrilla warfare.', page: 117 },
       { q: 'What did the Vietnamese burn as they fell back?', a: 'Their own crops', w: ['Their shoes', 'Their maps of Rome', 'Their musical instruments'], h: ['Mongol ships', 'The Chinese capital', 'Their own temples'], why: 'The invaders could not feed their troops.', page: 117 },
       { q: 'What wore the Mongols down in Vietnam?', a: 'Hunger, heat and rain', w: ['Snow and ice', 'Wild penguins', 'Too much sleep'], h: ['Typhoons at sea', 'Plague and earthquakes', 'Cold mountain winds'], why: 'Then the regular Vietnamese army struck.', page: 117 },

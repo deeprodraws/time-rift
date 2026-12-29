@@ -2,12 +2,12 @@
 // night with a funeral bell in his hand and rats running at the horse's feet.
 // Modelled and lit in Blender, then made into pixels: tools/blender/plague.py, ch3_px.py.
 
-import { part, shared, strip, stripFrames, ball, outline, count } from '../artkit.js';
+import { part, chunky, shared, strip, stripFrames, ball, outline, count } from '../artkit.js';
 import { canvasTex } from '../../fight/paint.js';
 import B from './ch3boxes.js';
 
 const DIR = 'boss/ch3/', N = B.frames, NIGHT = '#0b1218';
-const piece = (scene, id, at, clip, rad) => part(scene, 'bb_' + id, B[id], at, strip(scene, 'bb3_' + id, B[id]), NIGHT, '#e0ffc0', clip, { n: count(B, id), raw: true, rad });
+const piece = (scene, id, at, clip, rad) => part(scene, 'bb_' + id, B[id], at, strip(scene, 'bb3_' + id, B[id]), NIGHT, '#e0ffc0', clip, { n: count(B, id), raw: true, rad, px: 2 });
 
 export default {
   files: Object.fromEntries(['back', 'rider', 'horse', 'bell', 'rats', 'mist', 'heart'].map(n => ['bb3_' + n, DIR + n + '.png'])),
@@ -23,8 +23,9 @@ export default {
       p.P('#0e1a18', [[7, 12], [15, 16], [8, 19]]); p.P('#0e1a18', [[27, 12], [19, 16], [26, 19]]); p.P('#0e1a18', [[10, 24], [24, 24], [17, 29]]);
       outline(p.c, 34, 34, NIGHT);
     });
+    chunky(scene, ['bb_ghost']);
   },
-  back: 'bb3_back', body: 'bb_plague_body', box: B.rider, shot: 'bb_ghost', loop: N, fps: [7, 7, 5], heart: 'bb3_heart', front: ['bb_plague_mist', B.mist, 11.5],
+  back: 'bb3_back', body: 'bb_plague_body', box: B.rider, shot: 'bb_ghost2', loop: N, fps: [7, 7, 5], heart: 'bb3_heart', front: ['bb_plague_mist', B.mist, 11.5],
   core: [340, 72],
   parts: { rat: ['bb_rats', B.rats, [212, 150], 'run', 12, [200, 132]], horse: ['bb_horse', B.horse, [306, 92], 'shatter', 10, [262, 78]], town: ['bb_bell', B.bell, [281, 58], 'fall', 11, [252, 50]] },
   // everything of one creature moves as one; then how each part attacks

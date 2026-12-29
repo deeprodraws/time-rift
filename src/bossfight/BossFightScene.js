@@ -192,6 +192,7 @@ export default class BossFightScene extends Phaser.Scene {
       if (!k.tag) return;
       const who = Object.keys(this.team.s.picks).filter(id => id !== this.me && this.team.s.picks[id] === this.choices[i].id).map(id => this.team.name(id));
       k.tag.setText(who.map(n => n.slice(0, who.length > 2 ? 3 : who.length > 1 ? 4 : 9)).join(' '));
+      if (k.note) k.note.setVisible(!who.length);
     });
   }
   showWait() {
@@ -340,7 +341,8 @@ export default class BossFightScene extends Phaser.Scene {
     this.step = 'pick';
     this.clear();
     const loading = this.def.every > 1, now = s.count <= 1, d = this.def.parts.find(p => p.id === s.glow);
-    this.say(!d ? (s.rest ? this.def.resting : `${this.def.name} has no move left. Strike!`) : !loading ? `${d.attack}! Block it, or hit another part.`
+    this.say(!d ? (s.rest ? this.def.resting : `${this.def.name} has no move left. Strike!`) : this.fight.fever(d.id) ? `${d.attack}! Nothing can block it.`
+      : !loading ? `${d.attack}! Block it, or hit another part.`
       : now ? `${d.attack}. It comes THIS round!`
         : `${d.attack}. It comes in ${s.count} rounds.`, now && loading ? '#ff9a6a' : '#ffffff');
     this.choices = this.fight.open();
@@ -348,11 +350,12 @@ export default class BossFightScene extends Phaser.Scene {
       const def = this.def.parts.find(x => x.id === p.id), lit = p.id === s.glow, scar = this.fight.scarOn(this.me, p.id);
       const card = this.card(i, def.name, def.topic, () => this.pick(p.id));
       const n = this.fight.cracks(p.id, scar), guard = this.fight.guardOf(p.id);
-      const what = lit && now ? (loading ? 'Stops it, ' : 'Blocks, ') : '';
+      const what = lit && now && !this.fight.fever(p.id) ? (loading ? 'Stops it, ' : 'Blocks, ') : '';
       const cracks = `${n} crack${n > 1 ? 's' : ''}`;
       card.c.add(txt(this, 8, 37, what + cracks, { color: lit && now ? '#9cf0b0' : '#ffffff' }));
-      if (guard && !scar) card.c.add(txt(this, 144, 37, 'guarded', { ox: 1, color: '#b8b4d8' }));
-      if (scar) card.c.add(txt(this, 144, 37, 'missed one', { ox: 1, color: '#ffb0e0' }));
+      // beside the health bar, so it can never run into the words above
+      card.note = txt(this, 147, 55, scar ? 'missed one' : guard ? 'guarded' : '', { ox: 1, color: scar ? '#ffb0e0' : '#b8b4d8' });
+      card.c.add(card.note);
       for (let k = 0; k < PIPS; k++) card.c.add(this.add.rectangle(8 + k * 16, 60, 13, 6, k < this.pipsOf(p.hp) ? 0xff8a6a : 0x3a3058).setOrigin(0).setStrokeStyle(1, 0x120a18));
       card.tag = txt(this, 147, 55, '', { ox: 1, color: '#9fe8ff' });
       card.c.add(card.tag);

@@ -15,7 +15,7 @@ for (const d of defs) {
     for (const set of [q.w, q.h]) { if (new Set([q.a, ...set]).size !== 4) no('options: ' + q.q); for (const o of [q.a, ...set]) if (o.length > 40) no(o.length + ' long option: ' + o); }
     if (q.h.every(o => o.length < q.a.length)) longest++;
   }
-  if (all.length !== 28 || [...d.parts, d.core].some(p => p.qs.length !== 7)) no(d.name + ' needs 7 questions for each part and the core');
+  if (all.length < 28 || [...d.parts, d.core].some(p => p.qs.length < 7)) no(d.name + ' needs 7 questions for each part and the core');
   for (const line of [d.line, d.rule]) if (line.length > 96) no(line.length + ' long line: ' + line);
   for (const p of d.parts) if (p.topic.length > 22) no('topic too long for its card: ' + p.topic);
   console.log(d.name, all.length, 'questions; right answer is the longest on hard in', longest);

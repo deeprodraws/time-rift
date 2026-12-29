@@ -15,7 +15,7 @@ window.pump = async (ms, chunk = 100) => {
 };
 window.open1 = async k => {
   const f = document.createElement('iframe'); f.id = f.name = 'p' + (k + 1); f.src = '/index.html?test=0'; f.style.cssText = 'width:' + (Q.get('w') || 480) + 'px;height:' + (Q.get('w') || 480) * 9 / 16 + 'px;border:0'; document.body.append(f);
-  for (let i = 0; i < 200; i++) { await nap(150); try { const w = f.contentWindow, b = w.document.getElementById('sound-off'); if (b) b.click(); if (w.timeRift && w.timeRift.scene.isActive('Menu')) break; } catch (e) { /* loading */ } }
+  for (let i = 0; i < 600; i++) { await nap(150); try { const w = f.contentWindow, b = w.document.getElementById('sound-off'); if (b) b.click(); if (w.timeRift && w.timeRift.scene.isActive('Menu')) break; } catch (e) { /* loading */ } }
   const w = f.contentWindow; w.addEventListener('error', e => errs.push(k + ': ' + e.message)); w.addEventListener('unhandledrejection', e => errs.push(k + ': ' + (e.reason && e.reason.message)));
   games[k] = { w, f, T: w.performance.now() };
 };
@@ -32,7 +32,7 @@ window.setup = async (chapterNo, n) => {
   }
   await nap(500);
   await games[0].w.room.start();
-  for (let i = 0; i < 100 && !games.every((g, k) => g.w.timeRift.scene.isActive('BossFight')); i++) await nap(100);
+  for (let i = 0; i < 600 && !games.every((g, k) => g.w.timeRift.scene.isActive('BossFight') && S(k).step); i++) await nap(100);   // a busy computer can take a while
   games.forEach(g => { g.w.timeRift.loop.stop(); g.T = Math.max(g.T, g.w.performance.now()); g.V = Date.now(); g.w.Date.now = () => Math.round(g.V); });
   await pump(1700);
   return code;

@@ -22,10 +22,10 @@ export function tube(p, fn, wd, col, steps = 80) {
 }
 export const bez = (a, b, c, d) => t => { const u = 1 - t; return [0, 1].map(i => u * u * u * a[i] + 3 * u * u * t * b[i] + 3 * u * t * t * c[i] + t * t * t * d[i]); };
 
-const reader = (c, w, h) => { const a = c.getImageData(0, 0, w, h).data; return (x, y) => x >= 0 && y >= 0 && x < w && y < h && a[(y * w + x) * 4 + 3] > 90; };
+const reader = (c, w, h, min = 90) => { const a = c.getImageData(0, 0, w, h).data; return (x, y) => x >= 0 && y >= 0 && x < w && y < h && a[(y * w + x) * 4 + 3] > min; };
 
-export function outline(c, w, h, col) {
-  const on = reader(c, w, h), add = [];
+export function outline(c, w, h, col, min) {
+  const on = reader(c, w, h, min), add = [];
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (!on(x, y) && (on(x - 1, y) || on(x + 1, y) || on(x, y - 1) || on(x, y + 1))) add.push([x, y]);
   c.fillStyle = col; add.forEach(([x, y]) => c.fillRect(x, y, 1, 1));
 }
@@ -85,6 +85,15 @@ export function bodyFrames(scene, key, box, paint, light, alpha = 0.6) {
 // round `at` kept inside `clip`, or with no clip the painter is told the stage
 // and draws the damage itself (paint(p, a, f, stage)).
 // `o.n` changes how many frames; `o.raw` leaves the painter's own edges alone.
+// Redraws small textures in 2 x 2 blocks, to sit with the bosses drawn in big pixels.
+export function chunky(scene, keys) {
+  for (const k of keys) {
+    const src = scene.textures.get(k).getSourceImage(), w = src.width, h = src.height, half = document.createElement('canvas');
+    half.width = w >> 1; half.height = h >> 1;
+    const x = half.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(src, 0, 0, w >> 1, h >> 1);
+    canvasTex(scene, k + '2', w, h, p => { p.c.imageSmoothingEnabled = false; p.c.drawImage(half, 0, 0, (w >> 1) * 2, (h >> 1) * 2); });
+  }
+}
 export function part(scene, key, box, at, paint, edge, light, clip, o = {}) {
   const [bx, by, w, h] = box, rad = o.rad || Math.min(w, h) * 0.3, N = o.n || FRAMES;
   for (let f = 0; f < N; f++) {
@@ -92,7 +101,7 @@ export function part(scene, key, box, at, paint, edge, light, clip, o = {}) {
     const whole = (n, lv) => {
       boxTex(scene, n, box, p => { paint(p, f / (N - 1), f, lv); p.c.setTransform(1, 0, 0, 1, 0, 0); if (o.raw) return; rim(p.c, w, h, light, 0.5); outline(p.c, w, h, edge); });
       const src = scene.textures.get(n).getSourceImage();
-      canvasTex(scene, n + '_e', w, h, p => { p.c.drawImage(src, 0, 0); outline(p.c, w, h, '#ffffff'); p.c.globalCompositeOperation = 'destination-out'; p.c.drawImage(src, 0, 0); p.c.globalCompositeOperation = 'source-over'; });
+      canvasTex(scene, n + '_e', w, h, p => { p.c.drawImage(src, 0, 0); outline(p.c, w, h, '#ffffff', o.raw ? 215 : 90); if (o.px === 2) outline(p.c, w, h, '#ffffff', 215); p.c.globalCompositeOperation = 'destination-out'; p.c.drawImage(src, 0, 0); p.c.globalCompositeOperation = 'source-over'; });
       return src;
     };
     const src = whole(name, 0);
@@ -105,12 +114,12 @@ export function part(scene, key, box, at, paint, edge, light, clip, o = {}) {
       for (let k = 0; k < lv * 2; k++) {
         let x = at[0] - bx + (r() - 0.5) * rad, y = at[1] - by + (r() - 0.5) * rad, a = k * 2.4 + r();
         for (let i = 0; i < rad * (0.8 + lv * 0.3); i++) {
-          p.R('#170c18', x - 1, y - 1, 3, 3); path.push([x, y]);
+          if (o.px === 2) p.R('#170c18', (((x + bx) >> 1) << 1) - bx, (((y + by) >> 1) << 1) - by, 4, 4); else p.R('#170c18', x - 1, y - 1, 3, 3); path.push([x, y]);
           if (i % 5 === 4) a += (r() - 0.5) * 2.2;
           x += Math.cos(a); y += Math.sin(a);
         }
       }
-      path.forEach(([x, y]) => p.R(lv > 2 ? '#ffd98a' : '#ff9a4a', x, y));
+      path.forEach(([x, y]) => { const c = lv > 2 ? '#ffd98a' : '#ff9a4a'; if (o.px === 2) p.R(c, (((x + bx) >> 1) << 1) - bx, (((y + by) >> 1) << 1) - by, 2, 2); else p.R(c, x, y); });
       p.c.globalCompositeOperation = 'source-over';
     });
   }
