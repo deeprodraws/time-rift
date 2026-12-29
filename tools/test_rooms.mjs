@@ -195,7 +195,7 @@ try {
     const waits = { p2: +(process.env.WHEN || 200), p3: 900, p4: 1700 }, rest = on.filter(p => p !== 'p1'), t0 = 1800;
     const jumps = rest.map(async p => { await sleep(t0 - waits[p]); await jump(p, await inn(p, `return S.state.area==='mill'?'berlin':'mill'`)); });
     await sleep(t0); await inn('p1', `S.state.shards=99; S.enterGate();`); await Promise.all(jumps);
-    const inFight = await all(async p => { for (let i = 0; i < 80; i++) { if (await inn(p, `return window.timeRift.scene.isActive('Battle')||window.timeRift.scene.isActive('Arena')`)) return true; await sleep(150); } return false; });
+    const inFight = await all(async p => { for (let i = 0; i < 80; i++) { if (await inn(p, `return window.timeRift.scene.isActive('BossFight')||window.timeRift.scene.isActive('Battle')||window.timeRift.scene.isActive('Arena')`)) return true; await sleep(150); } return false; });
     ok(inFight.every(Boolean), 'everyone reaches the boss fight, even mid-jump', inFight); await sleep(1500); await shot('boss.png');
   }
   const no = await ev('denied'); ok(!no.length, 'the server refused nothing', no.slice(0, 4));

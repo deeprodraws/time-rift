@@ -39,7 +39,22 @@ function installRelease(game) {
 }
 import { installReport } from './core/report.js';
 
+// Phaser goes through its whole list of waiting keys again for every new one, so
+// on a slow frame one press was heard several times ("YNKV" became "YNNK").
+// Each scene now hears each press once.
+function hearKeysOnce() {
+  const proto = Phaser.Input.Keyboard.KeyboardPlugin.prototype, update = proto.update;
+  proto.update = function () {
+    if (!this.isActive()) return;
+    const manager = this.manager, all = manager.queue, heard = this.heardKeys || (this.heardKeys = new WeakSet());
+    manager.queue = all.filter(ev => !heard.has(ev));
+    manager.queue.forEach(ev => heard.add(ev));
+    try { update.call(this); } finally { manager.queue = all; }
+  };
+}
+
 function start() {
+  hearKeysOnce();
   window.trLoad && window.trLoad(40, 'Starting...');
   const z = calcZoom();
   const game = new Phaser.Game({
