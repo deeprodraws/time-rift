@@ -229,8 +229,8 @@ function stations(S) {
 
 // ---------------------------------------------------------------- minigames
 
-const OWNERS = { sides: 'diplomat', trench: 'french', home: 'minister', peace: 'envoy', raj: 'lawyer', nile: 'zaghlul' };
-const TITLES = { sides: 'Two alliances', trench: 'Which does not belong?', home: 'Run the home front', peace: 'Who wanted what?', raj: 'India rises', nile: 'Three roads to freedom' };
+const OWNERS = { sides: 'diplomat', trench: 'french', home: 'minister', peace: 'envoy', raj: 'lawyer', nile: 'zaghlul', mapcut: 'arabofficer' };
+const TITLES = { sides: 'Two alliances', trench: 'Taxis of Paris', home: 'Run the home front', peace: 'Who wanted what?', raj: 'India rises', nile: 'Three roads to freedom', mapcut: 'The Map Cutters' };
 
 function minigame(S, kind) {
   const st = S.c22;
@@ -238,7 +238,7 @@ function minigame(S, kind) {
   const root = S.panel(TITLES[kind] || 'Test');
   skipButton(S, root, () => finish(true));
   // a painted scene inside the panel, above its plain fill and under its title
-  root.addAt(S.add.image(42, 26, 'c22_bg_' + kind).setOrigin(0), 2);
+  root.addAt(S.add.image(42, 26, 'c22_bg_' + (kind === 'mapcut' ? 'nile' : kind)).setOrigin(0), 2);
   const g = { kind, root, over: false };
   st.game = g;
   const finish = won => {
@@ -259,7 +259,9 @@ function minigame(S, kind) {
     });
   };
   g.finish = finish;
-  if (GAMES[kind]) playGame(S, root, kind, finish);
+  // The French runner's story is a party game now; the old one is kept but not used
+  if (kind === 'trench') playLearn(S, root, LEARN.taxi, finish);
+  else if (GAMES[kind]) playGame(S, root, kind, finish);
   else playLearn(S, root, LEARN[kind], finish);
 }
 
@@ -298,6 +300,8 @@ const GOALS = {
   'c22_griev>=3': ['cairo', unseen(['fellah', 'baker', 'journalist'])],
   nile_played: ['cairo', 'zaghlul'],
   c22_cairo_done: ['cairo', 'hamida'],
+  mapcut_played: ['cairo', 'arabofficer'],
+  mapcut_won: ['cairo', 'arabofficer'],
   'shards>=18': [null, 'shard'],
   never: ['cairo', 'gate'],
 };

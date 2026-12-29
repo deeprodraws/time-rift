@@ -1,0 +1,8 @@
+// node rickshawsim.mjs [rounds] [only ways with this in the name] : plays Monsoon Rickshaw without pictures. Knowing 80% should win about 3 in 4; habits should lose.
+import { newGame, step, robot, NEED, PLACES } from '../../src/minigames/party/rickshaw-rules.js';
+const N = +(process.argv[2] || 300), dice = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+for (const q of Object.values(PLACES)) for (const t of [...q.t, q.why]) if (t.length > 70) console.log('long', t.length, t);
+const ways = { 'knows all': { know: 1 }, 'knows 90%': { know: 0.9 }, 'knows 80%': { know: 0.8 }, '80%, bumpy': { know: 0.8, dodge: 0.5 }, '80%, slow': { know: 0.8, slow: 1 }, 'knows 70%': { know: 0.7 }, 'knows 50%': { know: 0.5 }, guesses: { guess: 1 }, 'mashes keys': { mash: 1 }, idle: { idle: 1 } };
+for (const k of Object.keys(ways).filter(q => !process.argv[3] || q.includes(process.argv[3]))) { const all = []; let R = 0, B = 0, T = 0, L = 0, stuck = 0;
+  for (let i = 0; i < N; i++) { const w = newGame(dice(i * 77 + 5)); w.rnd2 = dice(i * 31 + 9); while (!w.over && w.t < 500) step(w, 0.04, robot(w, ways[k])); if (!w.over) stuck++; all.push(w.load); R += w.right; B += w.bumps; T += w.t; L += w.late; }
+  all.sort((a, b) => a - b); const f = v => (v / N).toFixed(1); console.log(k.padEnd(12), 'wins', (all.filter(v => v >= NEED).length / N * 100).toFixed(0).padStart(3) + '%', ' score', `${all[N / 10 | 0]} / ${all[N / 2 | 0]} / ${all[N * 0.9 | 0]}`, ' right', f(R), 'late', f(L), 'bumps', f(B), 'secs', f(T), stuck ? 'STUCK ' + stuck : '', [16, 18, 20, 22, 24, 26].map(q => q + ':' + Math.round(all.filter(v => v >= q).length / N * 100)).join(' ')); }

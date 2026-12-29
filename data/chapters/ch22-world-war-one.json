@@ -403,7 +403,7 @@
       "done": "c22_supply_done"
      },
      {
-      "text": "Run messages for the French runner",
+      "text": "Drive a Paris taxi for the French runner",
       "done": "trench_played"
      },
      {
@@ -505,6 +505,14 @@
      {
       "text": "Return to Hamida",
       "done": "c22_cairo_done"
+     },
+     {
+      "text": "Cut the new map with the Arab officer",
+      "done": "mapcut_played"
+     },
+     {
+      "text": "Hear the Arab officer out",
+      "done": "mapcut_won"
      }
     ],
     "start": "c22_raj_done"
@@ -3554,7 +3562,7 @@
        "talk": [
         {
          "lines": [
-          "Three messages must cross the line. Run in the dark, freeze in the flare light, hide from shells."
+          "In September 1914, cab drivers from Paris rushed soldiers to the front. Take the wheel, and trust only the true news."
          ],
          "if": [
           "c22_supply_done",
@@ -3567,7 +3575,7 @@
         },
         {
          "lines": [
-          "Cab drivers from Paris once rushed soldiers to the front. Now we all just wait in the mud."
+          "What a drive! That was 1914. Now we all just wait in the mud."
          ],
          "if": [
           "trench_played"
@@ -9427,6 +9435,62 @@
        "at": [
         41,
         23
+       ]
+      },
+      {
+       "name": "Arab Officer",
+       "sprite": "c22_arabofficer",
+       "talk": [
+        {
+         "lines": [
+          "I went to Paris with Prince Feisal. Britain had promised us Arabs our own country if we fought the Ottomans.",
+          "In Paris I watched three leaders cut up the map. Step into my memory and see it."
+         ],
+         "if": [
+          "nile_played",
+          "!mapcut_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:mapcut"
+         }
+        },
+        {
+         "lines": [
+          "So now you have seen it. France took Syria. Britain took Iraq and Palestine.",
+          "They call these lands mandates. To us they are colonies, and a broken promise."
+         ],
+         "if": [
+          "mapcut_played",
+          "!mapcut_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "mapcut_won"
+          ],
+          "note": "Britain promised the Arabs independence for fighting the Ottomans. After the war Britain and France split the Arab lands between them as mandates instead.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "A line on a map is quick to draw. Our people will live with these lines for years."
+         ],
+         "if": [
+          "mapcut_won"
+         ]
+        },
+        {
+         "lines": [
+          "I am just back from Paris, and I am too angry to talk. Help the Egyptians first."
+         ]
+        }
+       ],
+       "id": "arabofficer",
+       "at": [
+        26,
+        16
        ]
       }
      ]

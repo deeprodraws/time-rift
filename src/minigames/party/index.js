@@ -35,6 +35,14 @@ import { city } from './city.js';
 import { spy } from './spy.js';
 import { march } from './march.js';
 import { britain } from './britain.js';
+import { tower } from './tower.js';
+import { rider } from './rider.js';
+import { taxi } from './taxi.js';
+import { wayang } from './wayang.js';
+import { live } from './live.js';
+import { fog } from './fog.js';
+import { mapcut } from './mapcut.js';
+import { rickshaw } from './rickshaw.js';
 import { txt, button } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
 import { W } from '../../config.js';
@@ -42,7 +50,7 @@ import { W } from '../../config.js';
 // One game at a time: only a chapter spec that names its game (party: 'camps') is
 // played this way. The rest stay on their cards until D has tried and liked each one.
 // barber (Peter's Beard Shop) is parked: D found it too goofy. No chapter names it.
-const GAMES = { spy, march, britain, camps, canals, carts, siege, stars, fleet, coffee, barber, snow, castle, airmail, elephants, bigdig, dragon, express, crane, orbit, futbol, canoe, homer, wall, nation, city, paper, mural, press };
+const GAMES = { tower, rider, taxi, wayang, live, fog, mapcut, rickshaw, spy, march, britain, camps, canals, carts, siege, stars, fleet, coffee, barber, snow, castle, airmail, elephants, bigdig, dragon, express, crane, orbit, futbol, canoe, homer, wall, nation, city, paper, mural, press };
 // First drafts, parked. The dev page tools/party.html?all=1 can still open them.
 const DRAFTS = { match: () => floor, spot: () => floor, order: () => dash, sort: () => haul, lanes: s => (s.scene ? null : slash) };
 export const partyFor = spec => {

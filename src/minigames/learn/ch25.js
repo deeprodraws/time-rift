@@ -1,6 +1,45 @@
 // Chapter 25 learning minigames. Facts from Stearns, World Civilizations, ch 25,
 // "Globalization and Industrial Growth", in our own words.
 export const LEARN = {
+  // Live from Space: which place each piece of the connected world belongs to. The clues are in party/live-rules.js (textbook PDF pages 771 to 790).
+  rickshaw: {
+    party: 'rickshaw', mode: 'rickshaw', goal: 'Drive people home through the storm',
+    teach: [
+      { h: 'The world comes to Kerala', t: 'Kerala is a state in southern India. By the early 2000s it was tied to the whole world. This is called globalization: trade, jobs, music and ideas crossing borders faster than ever.',
+        facts: [['Persian Gulf', 'Many people from Kerala worked there, far from home.'], ['World Wide Web', 'A network from the 1990s. It links people everywhere.']] },
+      { h: 'New sounds, new style', t: 'Kerala got music from many countries on TV. Young people also wanted new things to buy and wear, and they had their own word for it.',
+        facts: [['Channel V', 'Like MTV. It played Japanese, Filipino and Arab music.'], ['Chetu  (CHEH-too)', 'Slang for cool: jeans, cars, a new motorbike.']] },
+      { h: 'Jobs cross the sea', t: 'Companies moved work to places where pay was lower. American companies set up phone services in India, where many people spoke English.',
+        facts: [['Call center', 'A place where workers answer phones for a company.']] },
+      { h: 'Not everyone was happy', t: 'Some people felt that old ways were being lost, and that foreign companies did harm.',
+        facts: [['Cola plant', 'A Coca-Cola plant was accused of dirtying the water.'], ['Beauty contest', 'Kerala tried one with old costumes and a culture test. It failed.'], ['A film', 'A village girl goes to the city and is torn between two lives.']] },
+    ],
+    learn: [
+      'By the early 2000s Kerala was tied to the world: jobs in the Persian Gulf, foreign music on TV and new things to buy',
+      'Companies moved work to places with lower pay, like phone jobs from America to India',
+      'People argued about it. Some protested a Coca-Cola plant, and a beauty contest mixed with old customs failed',
+    ],
+  },
+  live: {
+    party: 'live', mode: 'live', goal: 'Catch each live show from the right place',
+    teach: [
+      { h: 'The world gets smaller', t: 'In 1957 the Soviet Union put the first satellite, Sputnik 1, into space. By the mid-1960s satellites were passing phone calls and TV pictures all around the Earth. People, goods and ideas began to cross borders faster than ever. That is called globalization.',
+        facts: [['Britain, 1961', 'Amnesty International starts, to defend human rights.'], ['Turkey, 1960s', 'Guest workers leave to find jobs in Europe.']] },
+      { h: 'Burgers, reggae and films', t: 'McDonald\'s went abroad in 1967, first to Canada and Puerto Rico. Japan came to love it most. But culture moved in every direction, not only out of America.',
+        facts: [['West Indies', 'Reggae music.'], ['India', 'Bollywood films.'], ['Japan', 'Pokemon games.'], ['Mexico', 'Comic books that beat US heroes.']] },
+      { h: 'Doors open, one by one', t: 'Being shut off held countries back. China opened to world trade in 1978, and the Soviet Union in 1985. In 1990 even Moscow got a McDonald\'s. Companies moved factories to places like Mexico, where pay was low.',
+        facts: [['North Korea', 'One of the few that stayed closed.']] },
+      { h: 'One planet, shared problems', t: 'Nations met about the environment in Sweden in 1972. In 1987 they met in Montreal, Canada, and saved the ozone layer. In 1997 they met in Kyoto, Japan, about global warming. And in 1999 crowds in Seattle, in the United States, marched against world trade.',
+        facts: [['Ozone layer', 'High air that blocks harmful sunlight.']] },
+    ],
+    learn: [
+      'Satellites, jets and the World Wide Web (1990) let people, goods and ideas cross the world fast',
+      'China opened up in 1978 and the Soviet Union in 1985, because being closed held them back',
+      'Culture flowed every way: burgers from America, but also reggae, Bollywood and Pokemon',
+      'Not everyone gained. Some workers were paid very little, and by 2008 only about a third of all people had the Internet',
+    ],
+  },
+
   halls: {
     mode: 'sort',
     goal: 'Which world body does each job belong to?',

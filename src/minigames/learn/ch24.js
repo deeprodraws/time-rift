@@ -1,6 +1,27 @@
 // Chapter 24 learning minigames. Facts from Stearns, World Civilizations, ch 24,
 // "A Second Global Conflict and the End of the European World Order".
 export const LEARN = {
+  // The Shadow Speaker: Indonesia between two empires. The story lines and reasons are in party/wayang-rules.js (textbook PDF pages 740 to 760).
+  wayang: {
+    party: 'wayang', mode: 'wayang', goal: 'Bring out the right shadow, and fool the officer',
+    teach: [
+      { h: 'Islands ruled from far away', t: 'Indonesia is a chain of islands in Southeast Asia. For centuries the Dutch, from a small country in Europe, ruled it. They took its riches and looked down on its people.',
+        facts: [['The Dutch', 'People of the Netherlands, in Europe.'], ['Java  (JAH-vuh)', 'Indonesia\'s most crowded island.']] },
+      { h: 'A new ruler in a few weeks', t: 'Late in 1941 Japan attacked, and in a few weeks the Dutch were beaten. Many fled. Others were marched to prison camps. People saw that their old rulers were not so strong. Japan said it had come as a fellow Asian, to set everyone free.',
+        facts: [['1942', 'Japan rules Indonesia.']] },
+      { h: 'Not free at all', t: 'The new ruler was even harsher. It needed food and oil for its war, and it forced people to work. It also used well known leaders to win over the crowds. One of them was Sukarno.',
+        facts: [['Romusha  (ROH-moo-shah)', 'The forced work for Japan.'], ['Sukarno  (soo-KAR-no)', 'A great speaker who wanted a free Indonesia.']] },
+      { h: 'The secret in the shadows', t: 'Officers followed Sukarno everywhere. So he filled his speeches with tales from the shadow puppet plays, and in them he mocked Japan as a cruel king. The crowd understood. The officers did not. Then submarines sank Japan\'s supply ships, and by 1945 it was losing. The Dutch hoped to come back.',
+        facts: [['Wayang  (WAH-yahng)', 'Indonesia\'s shadow puppet plays.']] },
+    ],
+    learn: [
+      'Japan beat the Dutch in Indonesia in a few weeks in 1942. That broke the idea that Europeans could not be beaten',
+      'Japan promised freedom, but it took food and oil and forced people to work',
+      'Sukarno used shadow puppet stories to stir up the crowds without his guards understanding',
+      'In 1945, with Japan beaten, he declared Indonesia free. The Dutch fought to get it back until 1949, and lost',
+    ],
+  },
+
   zones: {
     party: 'press',
     // The textbook says 1956 for Austria (page 717); most books say 1955. "Mid-1950s" is right for both.

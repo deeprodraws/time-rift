@@ -395,7 +395,7 @@ function stations(S) {
 // ---------------------------------------------------------------- minigames
 
 const OWNERS = { line: 'ford', demands: 'muralist', soviet: 'bolshevik', march: 'veteran', budget: 'mayor', poster: 'reporter' };
-const TITLES = { line: 'The assembly line', demands: 'Paint the mural', soviet: 'A revolution in order', march: 'The Long March', budget: 'Steer a country, 1931', poster: 'Fact or propaganda?' };
+const TITLES = { line: 'The Tallest Tower', demands: 'Paint the mural', soviet: 'A revolution in order', march: 'The Long March', budget: 'Steer a country, 1931', poster: 'Fact or propaganda?' };
 
 function minigame(S, kind) {
   const st = S.c23;
@@ -424,7 +424,9 @@ function minigame(S, kind) {
     });
   };
   g.finish = finish;
-  if (GAMES[kind] && !(LEARN[kind] && LEARN[kind].party)) playGame(S, root, kind, finish);
+  // The Ford worker's game is a party game now; the old one is kept but not used
+  if (kind === 'line') playLearn(S, root, LEARN.tower, finish);
+  else if (GAMES[kind] && !(LEARN[kind] && LEARN[kind].party)) playGame(S, root, kind, finish);
   else playLearn(S, root, LEARN[kind], finish);
 }
 

@@ -516,6 +516,7 @@ export const CAST = {
   c22_baker: { skin: 'tan', robe: '#c9a870', hat: fez, moustache: '#2a1c18', item: 'tray' },
   c22_journalist: { skin: 'tan', tunic: '#3a3a44', legs: '#2a2a3a', hat: fez, moustache: '#2a1c18', collar: '#ffffff', item: 'scroll' },
   c22_zaghlul: { skin: 'tan', tunic: '#22202e', legs: '#22202e', hat: fez, moustache: '#8a8a8a', collar: '#ffffff', sash: GOLDC, item: 'staff' },
+  c22_arabofficer: { skin: 'tan', robe: '#7a6a48', hat: 'hood', hatCol: '#f0e8d8', beard: '#2a1c18', sash: '#8a3a2a', item: 'scroll' },
   c22_anzac: { skin: 'tan', tunic: '#8a7a4a', legs: '#6a5a3a', hat: brim('#8a7040', '#3a5a2a'), item: 'musket', boots: '#2a1c18' },
   c22_turk: { skin: 'tan', tunic: '#6a6448', legs: '#4a4434', hat: fez, moustache: '#2a1c18', beard: '#4a4a4a', sash: '#3a2a22', item: 'staff' },
   c22_armenian: { skin: 'fair', robe: '#5a3a3a', hat: 'hood', hatCol: '#7a5a4a', sash: '#3a2a22' },

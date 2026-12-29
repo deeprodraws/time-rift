@@ -464,8 +464,8 @@ function stations(S) {
 
 // ---------------------------------------------------------------- minigames
 
-export const OWNERS = { relay: 'tech', halls: 'archivist', chain: 'dispatcher', order: 'writer', lanes: 'trader', valves: 'scientist' };
-export const TITLES = { relay: 'Link the world', halls: 'Three bodies, three jobs', chain: 'Route the containers', order: 'How it spread', lanes: 'Three rising giants', valves: 'Shut the right valves' };
+export const OWNERS = { relay: 'tech', halls: 'archivist', chain: 'dispatcher', order: 'writer', lanes: 'trader', valves: 'scientist', rickshaw: 'rickdriver' };
+export const TITLES = { relay: 'Link the world', halls: 'Three bodies, three jobs', chain: 'Route the containers', order: 'Live from Space', lanes: 'Three rising giants', valves: 'Shut the right valves', rickshaw: 'Monsoon Rickshaw' };
 
 function minigame(S, kind) {
   const st = S.c25;
@@ -494,7 +494,9 @@ function minigame(S, kind) {
     });
   };
   g.finish = finish;
-  if (GAMES[kind]) playGame(S, root, kind, finish);
+  // The history writer's game is a party game now; the old one is kept but not used
+  if (kind === 'order') playLearn(S, root, LEARN.live, finish);
+  else if (GAMES[kind]) playGame(S, root, kind, finish);
   else playLearn(S, root, LEARN[kind], finish);
 }
 
@@ -512,6 +514,8 @@ export const GOALS = {
   c25_tv_job: ['kerala', 'gulfworker'],
   c25_tv_done: ['kerala', load('courier')],
   c25_ker_done: ['kerala', 'gulfworker'],
+  rickshaw_played: ['kerala', 'rickdriver'],
+  rickshaw_won: ['kerala', 'rickdriver'],
   c25_hall_met: ['halls', 'delegate'],
   'c25_inst>=3': ['halls', unseen(['imf', 'bank', 'wto'])],
   halls_played: ['halls', 'archivist'],

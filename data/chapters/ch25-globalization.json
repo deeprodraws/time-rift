@@ -416,6 +416,14 @@
      {
       "text": "Report to the Gulf worker",
       "done": "c25_ker_done"
+     },
+     {
+      "text": "Drive for the rickshaw driver",
+      "done": "rickshaw_played"
+     },
+     {
+      "text": "Hear the rickshaw driver out",
+      "done": "rickshaw_won"
      }
     ]
    },
@@ -486,7 +494,7 @@
       "done": "c25_mix>=3"
      },
      {
-      "text": "Help the history writer",
+      "text": "Catch the live shows for the history writer",
       "done": "order_played"
      },
      {
@@ -1477,6 +1485,11 @@
        {
         "flat": true
        }
+      ],
+      [
+       "c25_rickshaw",
+       6,
+       13
       ]
      ],
      "moving": [
@@ -1887,6 +1900,62 @@
        "at": [
         23,
         5
+       ]
+      },
+      {
+       "name": "Rickshaw Driver",
+       "sprite": "c25_rickdriver",
+       "talk": [
+        {
+         "lines": [
+          "The monsoon is coming in, and everyone wants to get home before the storm. I have hurt my hand!",
+          "Will you drive for me tonight? Listen to each passenger and find the right place."
+         ],
+         "if": [
+          "c25_ker_done",
+          "!rickshaw_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:rickshaw"
+         }
+        },
+        {
+         "lines": [
+          "You got them home in the dark! My grandfather would not know this town any more.",
+          "Jobs in the Gulf, phones that ring from America, songs from Japan. The whole world drives down my street."
+         ],
+         "if": [
+          "rickshaw_played",
+          "!rickshaw_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "rickshaw_won"
+          ],
+          "note": "By the early 2000s Kerala was tied to the world by jobs abroad, foreign music on TV and new things to buy. People also argued about it, from a Coca-Cola plant to a beauty contest.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "Rain or no rain, somebody always needs a ride."
+         ],
+         "if": [
+          "rickshaw_won"
+         ]
+        },
+        {
+         "lines": [
+          "Look at that sky. A big storm is on its way. Help the Gulf worker first, then come and see me."
+         ]
+        }
+       ],
+       "id": "rickdriver",
+       "at": [
+        9,
+        13
        ]
       }
      ],
@@ -6144,7 +6213,7 @@
         },
         {
          "lines": [
-          "You see how far it spread. The writer by the shops is building a timeline."
+          "You see how far it spread. The writer by the shops is mapping how it all spread."
          ],
          "if": [
           "c25_mix>=3",
@@ -6313,7 +6382,7 @@
        "talk": [
         {
          "lines": [
-          "I am mapping how things spread. Put the events in the right order for me."
+          "I am mapping how things spread. Ride a TV satellite, and catch each live show from the right place."
          ],
          "if": [
           "c25_mix>=3",

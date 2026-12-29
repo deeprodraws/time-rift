@@ -564,7 +564,7 @@
       "done": "c24_roads>=3"
      },
      {
-      "text": "Sort the roads to freedom",
+      "text": "Fool the officers in the shadow play",
       "done": "roads_played"
      },
      {
@@ -8205,7 +8205,7 @@
        "talk": [
         {
          "lines": [
-          "Hear the four in the hall, then sort the roads. Where settlers held the land, freedom came hard."
+          "Now hear how Indonesia began its road. Under Japanese rule, Sukarno hid the truth in shadow puppet tales. Help him tell them."
          ],
          "if": [
           "c24_roads>=3",
@@ -8218,7 +8218,7 @@
         },
         {
          "lines": [
-          "Where few settlers lived, freedom mostly came by talks. Where many did, it came by war."
+          "Indonesia declared itself free in 1945, then fought the Dutch until 1949. In Africa, freedom mostly came by talks where few settlers lived, and by war where many did."
          ],
          "if": [
           "roads_played"

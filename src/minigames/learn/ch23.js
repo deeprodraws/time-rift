@@ -144,6 +144,27 @@ export const LEARN = {
       'The New Deal did not end the Depression but restored confidence',
     ],
   },
+  // The Tallest Tower: the boom and the crash. Headlines and reasons are in party/tower-rules.js (textbook PDF pages 701 to 703, 720 and 721).
+  tower: {
+    party: 'tower',
+    mode: 'tower',
+    goal: 'Climb the boom, and sell before you lose it all',
+    teach: [
+      { h: 'The boom', t: 'In the 1920s much of the United States was doing well. Companies grew, cars rolled off assembly lines, and jazz and films spread around the world. That growth was real. But four weak spots were hiding under it.',
+        facts: [['Assembly line', 'Each worker does one small job as the car moves past.']] },
+      { h: 'Weak spots 1 and 2', t: 'Farms around the world grew more than people could buy, so prices fell and farmers could not pay their debts. Europe had its own problem: it lived on American loans, and needed new ones to pay back the old ones.',
+        facts: [['Too much', 'Food, coffee, sugar and rubber.'], ['Loans', 'Germany even paid its war bill with them.']] },
+      { h: 'Weak spot 3', t: 'Countries tried to protect their own factories by taxing goods from abroad. Then everybody had fewer places to sell, and trade shrank.',
+        facts: [['Tariff  (TAIR-iff)', 'A tax on goods from another country.']] },
+      { h: 'Weak spot 4', t: 'People paid far more for stocks than they were worth, hoping the price would go even higher. Banks did it too. In October 1929 the prices crashed, many banks failed, and people lost their savings.',
+        facts: [['Stock', 'A small piece of a company that you can buy or sell.'], ['Speculation', 'Betting that a price will keep going up.']] },
+    ],
+    learn: [
+      'The boom of the 1920s stood on weak ground: too much food, too many loans, and taxes on trade',
+      'Stock prices were pushed far above their real worth. In October 1929 the New York stock market collapsed',
+      'Banks failed and people lost their savings. The Great Depression spread around the world',
+    ],
+  },
   // The Long March: a chase. The course is in party/march-course.js.
   march: {
     party: 'march',
