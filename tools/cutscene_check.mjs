@@ -33,7 +33,7 @@ try {
   const start = () => ev(`const l = await (await fetch('data/chapters/index.json')).json(), m = l.chapters.find(c => c.id === '${ID}'), L = await import('/src/core/launch.js'); for (const s of timeRift.scene.getScenes(true)) if (s.sys.settings.key !== 'Menu') timeRift.scene.stop(s.sys.settings.key); if (!timeRift.scene.isActive('Menu')) timeRift.scene.start('Menu'); await new Promise(r => setTimeout(r, 400)); localStorage.clear(); await L.startChapter(timeRift.scene.getScene('Menu'), m, 'mage')`);
   const left = `!${ON} && timeRift.scene.getScenes(true).length > 0`;
   if (MODE === 'play') {
-    await page('?test=0'); await ev("document.getElementById('sound-on').click()");
+    await page('?menu&test=0'); await ev("document.getElementById('sound-on').click()");
     for (const round of ['first time', 'second time']) {
       const t0 = Date.now(); await start(); ok(`${round}: starts`, await until(`${ON} && ${Q}.anim && ${Q}.anim.since !== null`) || console.log(await ev(`return JSON.stringify([timeRift.scene.getScenes(false).filter(s => s.sys.settings.status > 1 && s.sys.settings.status < 7).map(s => s.sys.settings.key + s.sys.settings.status), ${Q}.idx, ${Q}.load.state, ${Q}.load.totalToLoad, ${Q}.load.totalComplete, ${Q}.load.totalFailed])`)), `${Date.now() - t0} ms to the first picture, ${await ev('return ' + reels)} sheets`);
       const at = await ev(`return ${Q}.time.now - ${Q}.anim.since`); ok(`${round}: from the beginning`, at < 1500, `${Math.round(at)} ms in`);
@@ -45,7 +45,7 @@ try {
     missing = true; await start(); ok('art missing: the drawn version plays', await until(`${ON} && ${Q}.anim`) && await ev(`return ${reels}`) === 0); await wait(1200); ok('and its music', await ev("return !!(await import('/src/core/music.js')).music.state().wanted")); await key('ESC'); await until(left);
   } else if (MODE === 'slow') {
     for (missing of [false, true]) {
-      await page('?test=0'); await start(); await until(`${ON} && ${Q}.anim`); await send('Emulation.setCPUThrottlingRate', { rate: 6 }); const out = [];
+      await page('?menu&test=0'); await start(); await until(`${ON} && ${Q}.anim`); await send('Emulation.setCPUThrottlingRate', { rate: 6 }); const out = [];
       const n = await ev(`return ${Q}.shots.length`);
       for (let i = 0; i < n; i++) { if (i) { await ev(`${Q}.idx = ${i - 1}; ${Q}.caption.close(); ${Q}.nextShot()`); } await wait(700); out.push(await ev(`let n = 0; const g = timeRift, t0 = performance.now(), f = () => n++; g.events.on('postrender', f); await new Promise(r => setTimeout(r, 4000)); g.events.off('postrender', f); return Math.round(n / (performance.now() - t0) * 1000)`)); }
       await send('Emulation.setCPUThrottlingRate', { rate: 1 }); console.log(missing ? 'drawn backup:' : 'new art:     ', out.join(', '), 'frames a second');

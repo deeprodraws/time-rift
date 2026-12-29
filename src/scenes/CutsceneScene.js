@@ -494,6 +494,10 @@ export default class CutsceneScene extends Phaser.Scene {
     this.caption.update(delta);
     // The clock is stale while a scene is being created, so a shot counts from its first frame.
     if (this.anim && this.anim.since == null) this.anim.since = this.time.now;
+    // A long freeze (big pictures loading) must not skip the start of a shot.
+    const now = this.time.now;
+    if (this.anim && this.lastNow && now - this.lastNow > 600) this.anim.since = Math.min(now, this.anim.since + now - this.lastNow);
+    this.lastNow = now;
     this.animate();
     this.applyCam();
     // rim lights follow their actors through walks, hops, falls and fades

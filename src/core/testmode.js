@@ -25,6 +25,10 @@ export function skipButton(scene, root, fn, label = 'SKIP >>', x = 44, y = 28) {
   scene.time.delayedCall(0, () => {
     if (root && !root.scene) return;   // already closed
     const b = button(scene, x, y, 66, 12, label, fn, { size: 10 });
-    if (root) root.add(b); else b.setDepth(450);
+    if (!root) { b.setDepth(450); return; }
+    root.add(b);
+    // The arcade games paint over the panel later on, so keep the button on top.
+    const up = scene.time.addEvent({ delay: 250, loop: true, callback: () => { if (b.scene && root.scene && root.list[root.list.length - 1] !== b) root.bringToTop(b); } });
+    b.once('destroy', () => up.remove());
   });
 }
