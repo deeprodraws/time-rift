@@ -37,6 +37,44 @@ export const LEARN = {
     ],
   },
 
+  // Black Tide: the oil spill in the Gulf of Mexico, and the bigger problem behind it. (30.7) The rules are in party/oil-rules.js
+  oil: {
+    party: 'oil',
+    teach: [
+      { h: 'Oil in the sea', t: 'People drill for oil under the sea from huge platforms. We burn oil to run cars and factories. In the Gulf of Mexico, between the United States and Mexico, something went very wrong. Almost 5 million barrels of oil poured into the water. It was the biggest accident of its kind in history.',
+        facts: [['Barrel', 'How oil is measured. One barrel holds 42 gallons, about a bathtub full.'], ['Your job', 'Pull a floating rope around the oil before it reaches the beach.']] },
+      { h: 'The whole planet', t: 'Dirty air and oil spills hurt one place at a time. Global warming touches every place. Gases from burning fuel trap heat around the Earth, and cutting down tropical forests makes it worse. No country can fix that alone.',
+        facts: [['Global warming', 'The slow rise in temperature all over the Earth.'], ['The Paris pact, 2016', '196 nations promised to try to slow the warming.']] },
+    ],
+    mode: 'oil',
+    goal: 'Trap the oil before 5 patches reach the beach',
+    learn: [
+      'A spill in the Gulf of Mexico poured almost 5 million barrels of oil into the sea',
+      'Gases from burning fuel and the loss of tropical forests make the Earth warmer',
+      'In 2016, 196 nations signed a pact in Paris, but nobody could force them to keep it',
+    ],
+  },
+
+  // First Burger in Moscow: the last years of the Soviet Union. (30.1.2, 30.1.3, 30.1.5 and figure 30.3) The news and reasons are in party/moscow-rules.js
+  moscow: {
+    party: 'moscow',
+    teach: [
+      { h: 'The plan decides', t: 'The Soviet Union was a huge country led from Moscow. Planners there decided what every factory and shop should make. Shoppers did not get to choose. By the 1980s the army took nearly a third of the money, and good things to buy were hard to find.',
+        facts: [['The plan', 'Orders from the government about what to make.']] },
+      { h: 'Gorbachev opens the door', t: 'Mikhail Gorbachev became leader in 1985. At first the planners still ran the shops. Two Russian words tell what he changed. They sound alike, but they are not the same.',
+        facts: [['Glasnost  (GLAHZ-nost)', 'Openness. People could say what was wrong. The shops did not change.'], ['Perestroika  (pehr-uh-STROY-kuh)', 'Rebuilding. The plan got looser and private owners got more room.']] },
+      { h: 'Burgers, then trouble', t: 'In 1990 the first McDonald\'s opened in Moscow, with a line around the block. In August 1991 some army and police men tried to grab power and stop the changes. Huge crowds stood up, and they failed. By the end of 1991 the Soviet Union was gone.',
+        facts: [['Boris Yeltsin', 'Leader of Russia who stood up to the men who tried to grab power.']] },
+    ],
+    mode: 'moscow',
+    goal: 'Serve the right side: the plan or the people',
+    learn: [
+      'Glasnost let people speak openly. Perestroika loosened the planned economy',
+      'The first McDonald\'s in Moscow opened in 1990, with a line around the block',
+      'In August 1991 a power grab failed, and the Soviet Union ended that year',
+    ],
+  },
+
   // The voter in Guatemala City, 1998. (30.2 The Spread of Democracy)
   vote: {
     mode: 'sort',

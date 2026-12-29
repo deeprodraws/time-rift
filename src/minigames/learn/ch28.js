@@ -137,4 +137,24 @@ export const LEARN = {
       'In 1966 the army overthrew him. Such a takeover is called a coup',
     ],
   },
+
+  // Voting Day Flight: the end of apartheid. (28.3) The helicopter, the boxes and the places are not in the book
+  flight: {
+    party: 'flight',
+    teach: [
+      { h: 'South Africa, before 1994', t: 'A small group of white people ruled the country. Their laws kept Black and white people apart, and Black people could not vote.',
+        facts: [['Apartheid  (a-PAR-tide)', 'The name for those old laws. It means keeping people apart.']] },
+      { h: 'The old laws', t: 'Three things to know. The radio will remind you while you fly.',
+        facts: [['Pass', 'A paper Black people had to carry. No pass meant jail.'], ['Homelands', 'Poor areas where Black people were sent to live.'], ['The ANC', 'The party that fought these laws. It was forbidden.']] },
+      { h: 'Then it all changed', t: 'Nelson Mandela led the ANC and spent many years in prison. He was set free in 1990. In 1994 every adult could vote, and Mandela won.',
+        facts: [['Your job', 'If a place shouts an old law, give it no box. Everyone else gets one!']] },
+    ],
+    mode: 'flight',
+    goal: 'Bring ballot boxes to places where everyone may vote',
+    learn: [
+      'In 1994 all adults in South Africa could vote, and Nelson Mandela became the first Black president',
+      'Apartheid had split life by race, with passes, homelands and no vote for Black people',
+      'De Klerk set Mandela free in 1990 and helped to end apartheid',
+    ],
+  },
 };

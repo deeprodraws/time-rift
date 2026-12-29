@@ -149,4 +149,24 @@ export const LEARN = {
       'Two separate Germanies, East and West, took shape, with a tense and heavily guarded border between them',
     ],
   },
+
+  // Jump to Freedom: the Berlin Wall. (26.2, and 30.1 for 1989) The jumps, the net and what people shout are not in the book
+  berlin: {
+    party: 'berlin',
+    teach: [
+      { h: 'A city cut in two', t: 'After World War II Germany was split. The Soviet Union controlled the East. The United States and its friends stood behind the West. The city of Berlin was split too, so in Berlin the two sides were only a street apart.',
+        facts: [['East Berlin', 'Ruled by communists, with the Soviet Union behind them.'], ['West Berlin', 'Part of the West.']] },
+      { h: 'Why people left', t: 'In the East the shops had little to buy, and the rulers kept tight control over work and politics. So more and more people went over to West Berlin and stayed there.',
+        facts: [['Spot the guard', 'He says that life in the East is great and the border is open.']] },
+      { h: 'The wall', t: 'In 1961 the East built the Berlin Wall, to stop its own people from leaving. It stood until 1989, when East Germany threw out its communist government. In 1990 Germany was one country again.',
+        facts: [['In this game', 'People jump from a house on the border, and you catch them.']] },
+    ],
+    mode: 'berlin',
+    goal: 'Catch the people who jump, and stay away from guards',
+    learn: [
+      'The Berlin Wall was built in 1961 to stop people from leaving East Berlin for the West',
+      'They left because there was little to buy and the Soviets kept tight control of work and politics',
+      'The wall came down after 1989, and in 1990 Germany was one country again',
+    ],
+  },
 };

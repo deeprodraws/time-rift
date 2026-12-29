@@ -417,6 +417,14 @@
      {
       "text": "Report to Arbenz",
       "done": "c27_coast_done"
+     },
+     {
+      "text": "Ride at night with the flags",
+      "done": "midnight_played"
+     },
+     {
+      "text": "Hear the night rider out",
+      "done": "midnight_won"
      }
     ],
     "start": "c27_plaza_done"
@@ -444,6 +452,14 @@
      {
       "text": "Report to Castro",
       "done": "c27_cuba_done"
+     },
+     {
+      "text": "Sneak through Havana at night",
+      "done": "havana_played"
+     },
+     {
+      "text": "Hear the lookout out",
+      "done": "havana_won"
      }
     ],
     "start": "c27_coast_done"
@@ -3706,6 +3722,62 @@
         33,
         10
        ]
+      },
+      {
+       "name": "Night Rider",
+       "sprite": "c27_rider",
+       "talk": [
+        {
+         "lines": [
+          "President Arbenz wants to give unused land to poor farmers. Someone has to mark it, and the company's guards do not like that.",
+          "My horse is ready. Plant a flag where nobody farms, and do not let the guards catch you!"
+         ],
+         "if": [
+          "c27_coast_done",
+          "!midnight_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:midnight"
+         }
+        },
+        {
+         "lines": [
+          "You made it to the palace! But the big owners had powerful friends.",
+          "In 1954 an invasion helped by the CIA brought Arbenz down. The land went back."
+         ],
+         "if": [
+          "midnight_played",
+          "!midnight_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "midnight_won"
+          ],
+          "note": "Arbenz wanted to give unused land from big estates, including United Fruit's, to poor farmers. In 1954 an invasion helped by the CIA brought him down, and the land reform was undone.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "The horse remembers the way, even if everyone else forgets."
+         ],
+         "if": [
+          "midnight_won"
+         ]
+        },
+        {
+         "lines": [
+          "Too bright for riding. Help President Arbenz first, then come and see me."
+         ]
+        }
+       ],
+       "id": "rider",
+       "at": [
+        30,
+        12
+       ]
       }
      ]
     },
@@ -5542,6 +5614,62 @@
        "at": [
         26,
         25
+       ]
+      },
+      {
+       "name": "Rebel Lookout",
+       "sprite": "c27_cubadriver",
+       "talk": [
+        {
+         "lines": [
+          "Before we won, Batista's spies were on every corner of Havana. One wrong friend and you were in prison.",
+          "Let me take you back to that night. Find the real rebels, and walk past the spies."
+         ],
+         "if": [
+          "c27_cuba_done",
+          "!havana_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:havana"
+         }
+        },
+        {
+         "lines": [
+          "You found the right people! In January 1959 Batista fled, and the crowds cheered us in the streets.",
+          "Castro promised real votes. We are still waiting for them."
+         ],
+         "if": [
+          "havana_played",
+          "!havana_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "havana_won"
+          ],
+          "note": "In January 1959 Batista fled and the rebels took Havana. Then Castro broke his promise of real votes: he crushed resistance, silenced the press and leaned on the Soviet Union.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "Old habit. I still check who is behind me."
+         ],
+         "if": [
+          "havana_won"
+         ]
+        },
+        {
+         "lines": [
+          "Shh. Castro has work for you first. Come and see me after."
+         ]
+        }
+       ],
+       "id": "cubadriver",
+       "at": [
+        26,
+        14
        ]
       }
      ]

@@ -235,8 +235,8 @@ function stations(S) {
 
 // ---------------------------------------------------------------- minigames
 
-const OWNERS = { mural: 'muralist', market: 'coffee', radio: 'announcer', pendulum: 'priest', reform: 'arbenz', barbudos: 'che', regimes: 'reporter', culture: 'drummer' };
-const TITLES = { mural: 'Paint the mural', market: 'The coffee market', radio: 'Morning bulletins', pendulum: 'The pendulum swings', reform: 'Land reform', barbudos: 'From the hills to Havana', regimes: 'Who ruled how?', culture: 'Many voices' };
+const OWNERS = { mural: 'muralist', market: 'coffee', radio: 'announcer', pendulum: 'priest', reform: 'arbenz', barbudos: 'che', regimes: 'reporter', culture: 'drummer', midnight: 'rider', havana: 'cubadriver' };
+const TITLES = { mural: 'Paint the mural', market: 'The coffee market', radio: 'Morning bulletins', pendulum: 'The pendulum swings', reform: 'Land reform', barbudos: 'From the hills to Havana', regimes: 'Who ruled how?', culture: 'Many voices', midnight: 'The Midnight Ride', havana: 'Road to Havana' };
 
 function minigame(S, kind) {
   const st = S.c27;
@@ -244,7 +244,7 @@ function minigame(S, kind) {
   const root = S.panel(TITLES[kind] || 'Test');
   skipButton(S, root, () => finish(true));
   // a painted scene inside the panel, above its plain fill and under its title
-  root.addAt(S.add.image(42, 26, 'c27_bg_' + kind).setOrigin(0), 2);
+  if (S.textures.exists('c27_bg_' + kind)) root.addAt(S.add.image(42, 26, 'c27_bg_' + kind).setOrigin(0), 2);
   const g = { kind, root, over: false };
   st.game = g;
   const finish = won => {
@@ -288,11 +288,15 @@ const GOALS = {
   c27_stake_done: ['coast', load('stake', 'campesino')],
   reform_played: ['coast', 'arbenz'],
   c27_coast_done: ['coast', 'arbenz'],
+  midnight_played: ['coast', 'rider'],
+  midnight_won: ['coast', 'rider'],
   c27_cu_met: ['cuba', 'castro'],
   barbudos_played: ['cuba', 'che'],
   c27_poster_done: ['cuba', job('c27_poster_job', 'printer', 'c27_poster')],
   c27_class_done: ['cuba', job('c27_class_job', 'alfa', 'c27_class')],
   c27_cuba_done: ['cuba', 'castro'],
+  havana_played: ['cuba', 'cubadriver'],
+  havana_won: ['cuba', 'cubadriver'],
   c27_cl_met: ['santiago', 'allende'],
   'c27_fear>=3': ['santiago', unseen(['obrero', 'lady', 'soldier'])],
   radio_played: ['santiago', 'announcer'],

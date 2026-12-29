@@ -191,8 +191,8 @@ function depthSort(S) {
 
 // ---------------------------------------------------------------- minigames
 
-const OWNERS = { bloc: 'mapper', tariff: 'customs', rights: 'books', plan: 'eplanner', thaw: 'archivist', sputnik: 'engineer' };
-const TITLES = { bloc: 'Save the City', tariff: 'The Common Market', rights: 'Who stood for what?', plan: 'The state plan', thaw: 'Put the years in order', sputnik: 'Launch Sputnik' };
+const OWNERS = { bloc: 'mapper', tariff: 'customs', rights: 'books', plan: 'eplanner', thaw: 'archivist', sputnik: 'engineer', berlin: 'catcher' };
+const TITLES = { bloc: 'Save the City', tariff: 'The Common Market', rights: 'Who stood for what?', plan: 'The state plan', thaw: 'Put the years in order', sputnik: 'Launch Sputnik', berlin: 'Jump to Freedom' };
 
 function minigame(S, kind) {
   const st = S.c26;
@@ -256,6 +256,8 @@ const GOALS = {
   plan_played: ['wall', 'eplanner'],
   c26_queue_done: ['wall', mission('queue')],
   c26_wall_done: ['wall', 'teacher'],
+  berlin_played: ['wall', 'catcher'],
+  berlin_won: ['wall', 'catcher'],
   c26_mos_met: ['moscow', 'engineer'],
   'c26_mos>=3': ['moscow', unseen(['speech', 'writer', 'doctor'])],
   thaw_played: ['moscow', 'archivist'],

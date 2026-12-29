@@ -170,8 +170,8 @@ function depthSort(S) {
 
 // ---------------------------------------------------------------- minigames
 
-const OWNERS = { bloc: 'berliner', square: 'yeltsin', vote: 'voter', chains: 'visitor', dike: 'dutch', table: 'chair' };
-const TITLES = { bloc: 'Eastern Europe, 1989', square: 'Hold the square', vote: 'New democracies', chains: 'What led to what', dike: 'Hold back the sea', table: 'The summit table' };
+const OWNERS = { bloc: 'berliner', square: 'yeltsin', vote: 'voter', chains: 'visitor', dike: 'dutch', table: 'chair', moscow: 'manager', oil: 'captain' };
+const TITLES = { bloc: 'Eastern Europe, 1989', square: 'Hold the square', vote: 'New democracies', chains: 'What led to what', dike: 'Hold back the sea', table: 'The summit table', moscow: 'First Burger in Moscow', oil: 'Black Tide' };
 
 function minigame(S, kind) {
   const st = S.c30;
@@ -179,7 +179,7 @@ function minigame(S, kind) {
   const root = S.panel(TITLES[kind] || 'Test');
   skipButton(S, root, () => finish(true));
   // a painted scene inside the panel, above its plain fill and under its title
-  root.addAt(S.add.image(42, 26, 'c30_bg_' + kind).setOrigin(0), 2);
+  if (S.textures.exists('c30_bg_' + kind)) root.addAt(S.add.image(42, 26, 'c30_bg_' + kind).setOrigin(0), 2);
   const g = { kind, root, over: false };
   st.game = g;
   const finish = won => {
@@ -226,6 +226,8 @@ const GOALS = {
   c30_coup_job: ['moscow', 'gorbachev'],
   square_played: ['moscow', 'yeltsin'],
   c30_moscow_done: ['moscow', 'yeltsin'],
+  moscow_played: ['moscow', 'manager'],
+  moscow_won: ['moscow', 'manager'],
   c30_gt_met: ['guatemala', 'activist'],
   c30_report_done: ['guatemala', job('c30_report_job', 'activist', 'c30_report')],
   vote_played: ['guatemala', 'voter'],
@@ -235,6 +237,8 @@ const GOALS = {
   'c30_ny_voices>=3': ['newyork', unseen([['firefighter', 'fire'], ['veteran', 'vet'], ['protester', 'march'], ['banker', 'bank'], ['jobless', 'job']])],
   chains_played: ['newyork', f => (f.c30_ny_heard ? 'visitor' : 'neighbor')],
   c30_ny_done: ['newyork', 'neighbor'],
+  oil_played: ['newyork', 'captain'],
+  oil_won: ['newyork', 'captain'],
   dike_played: ['summit', 'dutch'],
   table_played: ['summit', 'chair'],
   c30_final: ['summit', 'chair'],

@@ -395,8 +395,8 @@ function stations(S) {
 
 // ---------------------------------------------------------------- minigames
 
-const OWNERS = { india: 'clerk', budget: 'economist', ghana: 'sculptor', dam: 'dam', crowd: 'worker', africa: 'teacher2' };
-const TITLES = { india: 'India after 1947', budget: 'Run the Country', ghana: 'Building a nation', dam: 'The Aswan High Dam', crowd: 'Iran, 1978', africa: 'The long road to 1994' };
+const OWNERS = { india: 'clerk', budget: 'economist', ghana: 'sculptor', dam: 'dam', crowd: 'worker', africa: 'teacher2', flight: 'pilot' };
+const TITLES = { india: 'India after 1947', budget: 'Run the Country', ghana: 'Building a nation', dam: 'The Aswan High Dam', crowd: 'Iran, 1978', africa: 'The long road to 1994', flight: 'Voting Day Flight' };
 
 function minigame(S, kind) {
   const st = S.c28;
@@ -405,7 +405,7 @@ function minigame(S, kind) {
   const root = S.panel(TITLES[kind] || 'Test');
   skipButton(S, root, () => finish(true));
   // a painted scene inside the panel, above its plain fill and under its title
-  root.addAt(S.add.image(42, 26, 'c28_bg_' + kind).setOrigin(0), 2);
+  if (S.textures.exists('c28_bg_' + kind)) root.addAt(S.add.image(42, 26, 'c28_bg_' + kind).setOrigin(0), 2);
   const g = { kind, root, over: false };
   st.game = g;
   const finish = won => {
@@ -469,6 +469,8 @@ const GOALS = {
   africa_played: ['southafrica', 'teacher2'],
   c28_coop_ballot_done: ['southafrica', coop('ballot', 'c28_ballot_job', 'pollofficer')],
   c28_sa_done: ['southafrica', 'elder'],
+  flight_played: ['southafrica', 'pilot'],
+  flight_won: ['southafrica', 'pilot'],
   'shards>=18': [null, 'shard'],
   never: ['southafrica', 'gate'],
 };

@@ -71,6 +71,36 @@ export const LEARN = {
     ],
   },
 
+  // Last Truck South: the Korean War. The front's path, dates and reasons are in party/korea-rules.js (textbook PDF pages 890 and 891).
+  korea: {
+    party: 'korea',
+    mode: 'korea',
+    goal: 'Get families away from the war',
+    learn: [
+      'In June 1950 North Korea attacked the South. U.S. and UN troops pushed it back, almost to China',
+      'China then sent in soldiers it called volunteers and forced the Americans back south',
+      'The war ended in 1953 near the old border, and Korea is still divided. Hundreds of thousands had to flee, often in winter, and many died',
+    ],
+  },
+
+  // The Last Sparrows: the Great Leap Forward (textbook PDF pages 903 and 904). The nets, the gongs and the valley are not in the book
+  sparrows: {
+    party: 'sparrows',
+    teach: [
+      { h: 'A plan to get rich fast', t: 'Mao Zedong led China. In the late 1950s he started a huge plan called the Great Leap Forward. Villages had to grow more food and make steel, all at once.',
+        facts: [['Mao Zedong  (mow dzuh-DONG)', 'The communist leader of China.'], ['Backyard furnace', 'A small oven where villagers melted steel at home.']] },
+      { h: 'The war on sparrows', t: 'Sparrows eat seeds. So people were told to get rid of every one. But sparrows also eat insects...',
+        facts: [['Your job', 'Keep your flock alive. You will need every bird at the last field.']] },
+    ],
+    mode: 'sparrows',
+    goal: 'Keep the flock alive, then save the rice from the insects',
+    learn: [
+      'China wiped out its sparrows for eating seeds, and then insects did far more damage',
+      'The Great Leap Forward pushed villages to make steel in backyard furnaces',
+      'The plan failed, the worst famine of communist China followed, and Mao lost his post as head of state',
+    ],
+  },
+
   people: {
     mode: 'match',
     goal: 'Match each person or place to what they did',

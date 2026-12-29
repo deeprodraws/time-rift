@@ -1038,6 +1038,7 @@ const beret = (col) => (P, E, o, back, k) => { E(col, 11.5, 6, 6.2, 2.6, false, 
 const flyer = (P, E, o, back, k) => { E('#6a4a32', 11.5, 7, 6, 4.6, false, 9); P('#6a4a32', 5, 9, 2, 6); P('#6a4a32', 17, 9, 2, 6); if (!back) { P('#8ab0c8', 8, 6, 3, 2, true); P('#8ab0c8', 13, 6, 3, 2, true); P('#3a3a42', 11, 6, 2, 1, true); } };
 
 export const CAST = {
+  c26_catcher: { skin: 'fair', tunic: '#3a3a4a', legs: '#2a2a34', hat: 'helmet', hatCol: '#a83a2a', collar: '#d8b058', sash: '#d8b058', boots: INK },
   // 1945, the ruined city
   c26_officer: { skin: 'fair', tunic: '#6a6a48', legs: '#5a5a3a', hat: peak('#6a6a48', '#8a4a3a'), moustache: '#5a3a22', item: 'scroll', boots: INK },
   c26_refugee: { skin: 'fair', robe: '#6a5a4a', top: '#7a6a5a', hat: 'scarf', hatCol: '#8a7a68', item: 'staff' },

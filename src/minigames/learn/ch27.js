@@ -112,6 +112,43 @@ export const LEARN = {
     ],
   },
 
+  // Road to Havana: the Cuban Revolution. (27.2.2) What the strangers say and the reasons are in party/havana-rules.js
+  midnight: {
+    party: 'midnight',
+    teach: [
+      { h: 'Who owned the land?', t: 'Guatemala is a small country south of Mexico. It lived from selling coffee and bananas. A few people owned most of the land, and most people were very poor.',
+        facts: [['United Fruit Company', 'A huge American fruit company. It owned land it did not even use.']] },
+      { h: 'A new president', t: 'In 1951 Jacobo Arbenz became president after a free election. He wanted to take unused land from the big estates. The big owners were furious.',
+        facts: [['Jacobo Arbenz  (AR-benz)', 'The president. He wanted a fairer Guatemala.'], ['Your job', 'Ride past the fields. If nobody farms one, press SPACE to flag it.']] },
+    ],
+    mode: 'midnight',
+    goal: 'Flag 6 fields that nobody farms, then race to the palace',
+    learn: [
+      'President Arbenz wanted to take unused land from large estates, including United Fruit\'s',
+      'The U.S. feared communism, and United Fruit pushed it to act against Arbenz',
+      'In 1954 an invasion helped by the CIA brought him down, and the land reform was undone',
+    ],
+  },
+
+  havana: {
+    party: 'havana',
+    teach: [
+      { h: 'An island with a dictator', t: 'Cuba is an island near the United States. It lived mostly from selling sugar, so it was in trouble whenever the price changed. Its ruler, Batista, had once promised reforms. In 1952 he came back as a dictator.',
+        facts: [['Fulgencio Batista  (bah-TEES-tah)', 'He broke his promises and ruled by force, with his army.'], ['Havana', 'The capital of Cuba.']] },
+      { h: 'A fight that failed', t: 'In 1953 a young lawyer named Fidel Castro attacked an army barracks with a few friends. They lost, and he went to prison. After that he went to Mexico and gathered a small force. In 1956 they landed in Cuba and hid in the mountains.',
+        facts: [['Fidel Castro', 'He promised real votes, a fairer life, and less need of other countries.'], ['Che Guevara  (gay-VAH-ra)', 'A fighter from Argentina who joined Castro in Mexico.']] },
+      { h: 'The road to Havana', t: 'By 1958 students, some workers and farm workers stood with the rebels. They won fight after fight against the army. In January 1959 Batista ran away, and crowds cheered the rebels in Havana.',
+        facts: [['Spot the spy', 'A real rebel gets this story right. A spy gets it wrong.']] },
+    ],
+    mode: 'havana',
+    goal: 'Take real rebels along and walk past the spies',
+    learn: [
+      'In January 1959 Batista fled and the rebels took Havana, with cheering crowds',
+      'Then Castro broke his promise of real votes: he crushed resistance, silenced the press and leaned on the Soviet Union',
+      'Castro lost his first fight in 1953, went to Mexico, and landed in Cuba in 1956',
+    ],
+  },
+
   // The reporter in Santiago. Who ruled how across Latin America. (27.1, 27.3)
   regimes: {
     party: 'futbol',

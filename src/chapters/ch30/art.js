@@ -579,6 +579,8 @@ const trayItem = (P) => { P('#b83a2a', 0, 20, 7, 2); P('#d89a4a', 1, 17, 4, 3); 
 
 const W_ = '#f4f2ec', GOLDC = '#f2b134';
 export const CAST = {
+  c30_captain: { skin: 'tan', tunic: '#e8882e', legs: '#2a3a5a', hat: 'cap', hatCol: '#22304a', beard: '#c8c4bc', old: true },
+  c30_manager: { skin: 'fair', tunic: '#c8382e', legs: '#2a2a34', hat: 'cap', hatCol: '#c8382e', collar: '#ffd24a', sash: '#ffd24a' },
   // Paris summit
   c30_chair: { skin: 'fair', tunic: '#2a3a5a', legs: '#2a2a34', hat: specs('#8a8a8a'), collar: '#ffffff', sash: BR, item: 'book' },
   c30_scientist: { skin: 'brown', tunic: '#f4f2ec', legs: '#3a4a6a', hat: specs('#2a1c18'), collar: '#4aa88a', item: 'scroll' },

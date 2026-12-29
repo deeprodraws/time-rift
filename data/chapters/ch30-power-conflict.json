@@ -430,6 +430,14 @@
      {
       "text": "Talk to Yeltsin",
       "done": "c30_moscow_done"
+     },
+     {
+      "text": "Work the first burger shop",
+      "done": "moscow_played"
+     },
+     {
+      "text": "Hear the burger manager out",
+      "done": "moscow_won"
      }
     ],
     "start": "c30_berlin_done"
@@ -480,6 +488,14 @@
      {
       "text": "Return to the New Yorker",
       "done": "c30_ny_done"
+     },
+     {
+      "text": "Fight the oil spill",
+      "done": "oil_played"
+     },
+     {
+      "text": "Hear the boat captain out",
+      "done": "oil_won"
      }
     ],
     "start": "c30_guate_done"
@@ -5994,6 +6010,62 @@
         3,
         15
        ]
+      },
+      {
+       "name": "Burger Manager",
+       "sprite": "c30_manager",
+       "talk": [
+        {
+         "lines": [
+          "Remember our first day in 1990? The line went all the way around the block! Nobody here had ever seen a burger shop.",
+          "Come and work a shift from those years, from the old plan to the very end of the Soviet Union."
+         ],
+         "if": [
+          "c30_moscow_done",
+          "!moscow_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:moscow"
+         }
+        },
+        {
+         "lines": [
+          "What a shift! When you started, the planners told every shop what to sell. Now the customers do.",
+          "A whole country changed while we were flipping burgers."
+         ],
+         "if": [
+          "moscow_played",
+          "!moscow_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "moscow_won"
+          ],
+          "note": "Glasnost let people speak openly, and perestroika loosened the planned economy. The first McDonald's in Moscow opened in 1990. In 1991 a power grab failed and the Soviet Union ended.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "Next! Oh, it is you. Always a pleasure."
+         ],
+         "if": [
+          "moscow_won"
+         ]
+        },
+        {
+         "lines": [
+          "We are too busy right now! Help out in the square first, then come and see me."
+         ]
+        }
+       ],
+       "id": "manager",
+       "at": [
+        15,
+        10
+       ]
       }
      ]
     },
@@ -9199,6 +9271,62 @@
        "at": [
         9,
         20
+       ]
+      },
+      {
+       "name": "Boat Captain",
+       "sprite": "c30_captain",
+       "talk": [
+        {
+         "lines": [
+          "I just came up from the Gulf of Mexico. An oil platform is burning there, and the oil is heading for the beach!",
+          "My boat has a long rope of floats. Will you come back with me and help?"
+         ],
+         "if": [
+          "c30_ny_done",
+          "!oil_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:oil"
+         }
+        },
+        {
+         "lines": [
+          "You saved the beach! But that was only one spill, in one place.",
+          "Burning all that oil warms the whole planet. That is why the countries are meeting in Paris."
+         ],
+         "if": [
+          "oil_played",
+          "!oil_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "oil_won"
+          ],
+          "note": "A spill in the Gulf of Mexico poured almost 5 million barrels of oil into the sea. But global warming became the bigger worry: gases from burning fuel and the loss of tropical forests heat the Earth.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "The pelicans say hello."
+         ],
+         "if": [
+          "oil_won"
+         ]
+        },
+        {
+         "lines": [
+          "Finish up with the New Yorker first. Then I need a hand with my boat."
+         ]
+        }
+       ],
+       "id": "captain",
+       "at": [
+        31,
+        9
        ]
       }
      ]

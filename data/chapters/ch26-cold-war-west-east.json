@@ -471,6 +471,14 @@
      {
       "text": "Return to the teacher",
       "done": "c26_wall_done"
+     },
+     {
+      "text": "Catch the people who jump",
+      "done": "berlin_played"
+     },
+     {
+      "text": "Hear the firefighter out",
+      "done": "berlin_won"
      }
     ],
     "start": "c26_pro_done"
@@ -8415,6 +8423,62 @@
        "at": [
         37,
         23
+       ]
+      },
+      {
+       "name": "Firefighter",
+       "sprite": "c26_catcher",
+       "talk": [
+        {
+         "lines": [
+          "When the wall went up, some houses stood right on the border. The front doors were closed off, so people jumped from the windows.",
+          "We ran along the street below with a blanket to catch them. Come back to 1961 with me and help."
+         ],
+         "if": [
+          "c26_wall_done",
+          "!berlin_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:berlin"
+         }
+        },
+        {
+         "lines": [
+          "You caught them! They left everything behind just to live on the other side of the street.",
+          "The wall stood for 28 years. People never stopped trying to cross it."
+         ],
+         "if": [
+          "berlin_played",
+          "!berlin_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "berlin_won"
+          ],
+          "note": "In 1961 the Berlin Wall cut one city in two. People left the East because there was little to buy and the rulers kept tight control over work and politics.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "I still look up at every open window."
+         ],
+         "if": [
+          "berlin_won"
+         ]
+        },
+        {
+         "lines": [
+          "The teacher is looking for someone to talk to. Help her first, then come and see me."
+         ]
+        }
+       ],
+       "id": "catcher",
+       "at": [
+        26,
+        24
        ]
       }
      ]

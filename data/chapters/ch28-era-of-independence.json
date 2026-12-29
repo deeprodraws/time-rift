@@ -521,6 +521,14 @@
      {
       "text": "Return to the grandmother",
       "done": "c28_sa_done"
+     },
+     {
+      "text": "Fly the ballots out",
+      "done": "flight_played"
+     },
+     {
+      "text": "Hear the pilot out",
+      "done": "flight_won"
      }
     ],
     "start": "c28_ir_done"
@@ -10584,6 +10592,62 @@
        "at": [
         40,
         20
+       ]
+      },
+      {
+       "name": "Bush Pilot",
+       "sprite": "c28_pilot",
+       "talk": [
+        {
+         "lines": [
+          "On voting day some villages were hours from any road. They had no ballot boxes, and people were already waiting in line!",
+          "Fly with me. Bring the boxes only to places where everyone may vote."
+         ],
+         "if": [
+          "c28_sa_done",
+          "!flight_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:flight"
+         }
+        },
+        {
+         "lines": [
+          "Every box arrived! People stood in line all day, and nobody went home.",
+          "For most of them it was the first vote of their lives."
+         ],
+         "if": [
+          "flight_played",
+          "!flight_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "flight_won"
+          ],
+          "note": "In 1994 every adult in South Africa could vote, and Nelson Mandela became the first Black president. Apartheid had split life by race and kept Black people from voting.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "Nothing looks better from the air than a long line of voters."
+         ],
+         "if": [
+          "flight_won"
+         ]
+        },
+        {
+         "lines": [
+          "The grandmother needs you first. Then come and see me about a flight."
+         ]
+        }
+       ],
+       "id": "pilot",
+       "at": [
+        33,
+        12
        ]
       }
      ]

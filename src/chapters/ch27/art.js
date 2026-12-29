@@ -575,6 +575,8 @@ const micItem = (P) => { P('#3a3a44', 21, 12, 2, 4); P('#8a8a96', 21, 16, 1, 8);
 const caneItem = (P) => { P('#8ab048', 21, 6, 1, 20); P('#5aa83a', 20, 5, 3, 2); P('#c8c8d0', 0, 20, 2, 7); };
 
 export const CAST = {
+  c27_cubadriver: { skin: 'brown', tunic: '#5a6a3a', legs: '#4a5230', hat: 'cap', hatCol: '#4a5a2e', sash: '#c8262c' },
+  c27_rider: { skin: 'tan', tunic: '#4a3a5a', legs: '#3a2e3a', hat: sombrero('#a8845a', '#5a3a2a'), moustache: '#2a1c18', sash: '#54a4e0' },
   // Mexico City
   c27_muralist: { skin: 'tan', tunic: '#5a7ab8', legs: '#3a4a7a', hat: sombrero('#e8d090', T_), moustache: '#2a1c18', sash: MA, item: brushItem },
   c27_painter: { skin: 'brown', tunic: '#e8e0d0', legs: '#5a7ab8', hat: 'cap', hatCol: T_, item: potItem },

@@ -924,6 +924,7 @@ const hardhat = col => (P, E, o, back, k) => { E(col, 11.5, 6.5, 6, 4, false, 9)
 const hairCut = col => (P, E, o, back, k) => { E(col, 11.5, 7.5, 5.8, 4, false, 9); if (!back) P(col, 7, 10, 2, 1); k.locks(); };
 
 export const CAST = {
+  c28_pilot: { skin: 'brown', tunic: '#7a5a3a', legs: '#4a4a3a', hat: 'cap', hatCol: '#5a3e28', collar: '#f0e4d0', item: 'scroll' },
   // India since 1947
   c28_aide: { skin: 'tan', robe: KHADI, hat: gcap, vest: '#5a6a3a', sash: '#e89a30', item: 'scroll' },
   c28_voter: { skin: 'brown', tunic: KHADI, legs: KHADI, hat: 'pagri', hatCol: '#e8a030', moustache: '#22202e', item: 'staff' },
