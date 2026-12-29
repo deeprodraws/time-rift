@@ -33,7 +33,7 @@ def sleeve(name, a, b, c, r, m, parent, seed=0):
         u = i / 14; p = a.lerp(b, u * 2) if u < .5 else b.lerp(c, u * 2 - 1); w = r * (1.12 - .42 * u) * (1 + (.13 if i % 2 else -.10) * rr.uniform(.5, 1.2)); rows.append(tuple(p) + (w, w * .88))
     return loft(name, rows, m, seg=14, n=2, pw=2.5, parent=parent)
 
-BASE = {'hulegu': 'timur', 'raider': 'seljuk'}
+BASE = {'hulegu': 'timur', 'raider': 'seljuk', 'prince': 'timur', 'spaniard': 'jurchen', 'cossack': 'jurchen', 'gaucho': 'jurchen', 'caudillo': 'timur'}
 def rider(kind, t, parent, A=None):
     A = A or act(0); own = kind
     K = {
@@ -41,10 +41,16 @@ def rider(kind, t, parent, A=None):
         'seljuk': dict(coat='#a79c8e', coat2='#877c72', horse=None, cloth='#7a2a26', cloth2='#541c20', metal='#8d8a86', trim='#b98a3c'),
         'timur': dict(coat='#26222c', coat2='#19161f', horse=None, cloth='#3a2440', cloth2='#26182e', metal='#7c7468', trim='#c08a34'),
         'hulegu': dict(coat='#c8c0b0', coat2='#a89e90', horse=None, cloth='#274a78', cloth2='#1a3050', metal='#8c6a3a', trim='#e0ac44'),
-        'raider': dict(coat='#7a5438', coat2='#5c3e2a', horse=None, cloth='#5c6a3c', cloth2='#3e4a2c', metal='#6c6458', trim='#a87a3c')}[kind]
-    M = dict(coat=mat('coat', K['coat'], .42, 0, K['coat2'], 3, .12, 60), dk=mat('dk', '#121016', .35), hair=mat('hair', {'jurchen': '#17110f', 'seljuk': '#4c4640', 'timur': '#0c0a10', 'hulegu': '#141016', 'raider': '#1a1210'}[kind], .5),
+        'raider': dict(coat='#7a5438', coat2='#5c3e2a', horse=None, cloth='#5c6a3c', cloth2='#3e4a2c', metal='#6c6458', trim='#a87a3c'),
+        'prince': dict(coat='#94887c', coat2='#6c6058', horse=None, cloth='#a8842c', cloth2='#7c6020', metal='#585c6c', trim='#d8b050'),
+        'spaniard': dict(coat='#8c5a38', coat2='#6c442a', horse=None, cloth='#a83428', cloth2='#7c241c', metal='#a4acb8', trim='#e0b048'),
+        'cossack': dict(coat='#8c7c74', coat2='#6c5c58', horse=None, cloth='#a83038', cloth2='#7c1c28', metal='#4c5874', trim='#e0b048'),
+        'gaucho': dict(coat='#a8784c', coat2='#805838', horse=None, cloth='#b84c3c', cloth2='#843430', metal='#b84c3c', trim='#f0d890'),
+        'caudillo': dict(coat='#4c9484', coat2='#347068', horse=None, cloth='#5ca894', cloth2='#3c7c70', metal='#4c9484', trim='#e8b850')}[kind]
+    M = dict(coat=mat('coat', K['coat'], .42, 0, K['coat2'], 3, .12, 60), dk=mat('dk', '#121016', .35), hair=mat('hair', {'jurchen': '#17110f', 'seljuk': '#4c4640', 'timur': '#0c0a10', 'hulegu': '#141016', 'raider': '#1a1210', 'prince': '#2c1a12', 'spaniard': '#1c1210', 'cossack': '#3c2418', 'gaucho': '#2c1a12', 'caudillo': '#2c5c58'}[kind], .5),
              cloth=mat('cloth', K['cloth'], .9, 0, K['cloth2'], 5, .5, 22), metal=mat('metal', K['metal'], .34, .85, '#3e3d44', 9, .25, 40), trim=mat('trim', K['trim'], .4, .7, '#5c3c22', 8), leather=mat('leather', '#5a3824', .6, 0, '#33201a', 7, .4, 40),
-             skin=mat('skin', '#b97c56', .6, 0, '#99603f', 6, .2, 30), fur=mat('fur', '#6b503c', 1, 0, '#38281f', 14, .9, 60), wood=mat('wood', '#6e4a2e', .6, 0, '#432c1e', 10, .2, 30, (1, 1, 1)), steel=mat('steel', '#c9ccd2', .18, 1), rag=mat('rag', {'jurchen': '#8f2f26', 'seljuk': '#93402a', 'timur': '#7a1c20', 'hulegu': '#a83028', 'raider': '#7a4a2c'}[kind], .9, 0, '#451216', 3, .5, 18))
+             skin=mat('skin', '#b97c56', .6, 0, '#99603f', 6, .2, 30), fur=mat('fur', '#6b503c', 1, 0, '#38281f', 14, .9, 60), wood=mat('wood', '#6e4a2e', .6, 0, '#432c1e', 10, .2, 30, (1, 1, 1)), steel=mat('steel', '#c9ccd2', .18, 1), rag=mat('rag', {'jurchen': '#8f2f26', 'seljuk': '#93402a', 'timur': '#7a1c20', 'hulegu': '#a83028', 'raider': '#7a4a2c', 'prince': '#8c2c30', 'spaniard': '#d8a840', 'cossack': '#e0b048', 'gaucho': '#e8c060', 'caudillo': '#3c8478'}[kind], .9, 0, '#451216', 3, .5, 18))
+    if own == 'caudillo': M['skin'] = mat('bskin', '#6cb8a0', .5, .3); M['leather'] = mat('bleather', '#3c7468', .5, .3); M['steel'] = mat('steel', '#d8f0e0', .3, .3); M['rag'] = mat('brag', '#3c8478', .7, .2); M['dk'] = mat('bdk', '#1c3c40', .6); M['hair'] = mat('hair', '#347068', .6)
     kind = BASE.get(kind, kind)
     h = H_.horse(t, M['coat'], M['dk'], M['hair'], parent); P = h['P']; HH = h['H']; Q = lambda x, y, z: V((P(x, z)[0], y, P(x, z)[1])); r = random.Random(5); two = 2 * math.pi
     # ---- tack: bridle, breast strap, saddle cloth with a ragged hem
@@ -94,7 +100,18 @@ def rider(kind, t, parent, A=None):
         for i in range(5 if own != 'hulegu' else 3): a = at(.112 - i * .006, s * (.006 + i * .012), -.062 - i * .004); tubeline('moust', [a, a + hs * s * .03 - hu * .035, a + hs * s * .035 - hu * .085 - look * .01], .010, M['hair'], parent, 5, 2)
     for i in range(16 if own != 'hulegu' else 0): q = -1.3 + 2.6 * i / 15; a = at(.085 * math.cos(q) + .01, .075 * math.sin(q), -.10); tubeline('beard', [a, a + look * .025 * math.cos(q) - hu * .06, a + V((.03, 0, 0)) - hu * (.10 + .07 * math.cos(q)) + hs * r.uniform(-.02, .02)], .018, M['hair'], parent, 5, 2)
     if own == 'hulegu': loft('beard', [tuple(at(.075, 0, -.085)) + (.03, .03), tuple(at(.085, 0, -.13)) + (.028, .028), tuple(at(.08, 0, -.20)) + (.006, .006)], M['hair'], seg=8, parent=parent)
-    if kind == 'jurchen' or own == 'raider':
+    if own == 'spaniard':      # a steel helmet with a comb and an upturned brim
+        loft('helm', [tuple(at(0, 0, .050)) + (.165, .130), tuple(at(0, 0, .072)) + (.162, .126), tuple(at(0, 0, .092)) + (.126, .106), tuple(at(0, 0, .165)) + (.112, .094), tuple(at(0, 0, .22)) + (.06, .05), tuple(at(0, 0, .235)) + (.01, .01)], M['metal'], seg=18, side=tuple(hs), parent=parent); tubeline('comb', [at(.125 * math.cos(a), 0, .09 + .185 * math.sin(a)) for a in [i * math.pi / 10 for i in range(11)]], .024, M['metal'], parent, 6, 1)
+        for q in (1, -1): loft('peak', [tuple(at(q * .12, 0, .06)) + (.03, .065), tuple(at(q * .18, 0, .09)) + (.018, .032), tuple(at(q * .22, 0, .13)) + (.004, .006)], M['metal'], seg=8, side=tuple(hs), parent=parent)
+        for i in range(7): tubeline('plume', [at(-.06, .07, .12), at(-.15, .08, .26 + i * .012), at(-.30, .08 + .02 * math.sin(two * t + i), .28 - i * .025), at(-.40, .08, .16 - i * .03)], .024, M['rag'], parent, 5, 3)
+    elif own == 'caudillo':      # a general's two-cornered hat, worn sideways, with a gold edge
+        gl = M['trim']; W = [(-.34, .02), (-.24, .05), (-.12, .09), (0, .11), (.12, .09), (.24, .05), (.34, .02)]; loft('bicorne', [tuple(at(q, 0, .06 + h + .05 * abs(q) / .34)) + (.02 + 1.05 * h, .02 + .85 * h) for q, h in W], M['metal'], seg=10, n=2, side=tuple(hs), parent=parent, smooth=False); tubeline('hatgold', [at(q, -.07 if abs(q) < .3 else 0, .085 + 2.0 * h + .05 * abs(q) / .34) for q, h in W], .022, gl, parent, 6, 2)
+    elif own in ('prince', 'gaucho'):      # a wide felt hat with a long feather
+        loft('hat', [tuple(at(0, 0, .052)) + (.245, .215), tuple(at(0, 0, .070)) + (.240, .210), tuple(at(0, 0, .080)) + (.118, .104), tuple(at(0, 0, .17)) + (.106, .092), tuple(at(0, 0, .195)) + (.07, .06)], M['dk'], seg=20, side=tuple(hs), parent=parent); tubeline('band', [at(.122 * math.cos(q), .106 * math.sin(q), .092) for q in [i * two / 18 for i in range(19)]], .016, M['trim'], parent, 6, 1)
+        for i in range(9): tubeline('plume', [at(.05, -.10, .10), at(-.08, -.14, .24 + i * .012), at(-.26, -.13 + .02 * math.sin(two * t + i), .26 - i * .02), at(-.42, -.10, .14 - i * .025)], .026, M['rag'], parent, 5, 3)
+    elif own == 'cossack':      # a tall round fur hat with a red cloth top, the face left clear
+        red = mat('hatred', '#c83440', .8); loft('furhat', [tuple(at(0, 0, .035)) + (.125, .105), tuple(at(0, 0, .06)) + (.155, .130), tuple(at(0, 0, .15)) + (.160, .134), tuple(at(-.01, 0, .23)) + (.140, .118)], mat('hatfur', '#4c3028', 1), seg=10, n=1, side=tuple(hs), parent=parent, smooth=False); loft('furtop', [tuple(at(-.01, 0, .225)) + (.128, .108), tuple(at(-.02, 0, .29)) + (.085, .070), tuple(at(-.03, 0, .31)) + (.02, .02)], red, seg=10, n=1, side=tuple(hs), parent=parent, smooth=False)
+    elif kind == 'jurchen' or own == 'raider':
         loft('cap', [tuple(at(0, 0, .055)) + (.128, .105), tuple(at(0, 0, .11)) + (.118, .098), tuple(at(.0, 0, .17)) + (.085, .07), tuple(at(-.01, 0, .24)) + (.03, .028), tuple(at(-.01, 0, .29)) + (.012, .012)], M['metal'], seg=8, n=2, side=tuple(hs), parent=parent, smooth=False)
         fr2 = random.Random(8)
         for i in range(170):

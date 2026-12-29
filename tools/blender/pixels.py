@@ -42,11 +42,11 @@ def sky():
     c[d < 13] = hexc('#fff3c4'); c[(d >= 13) & (d < 14.5)] = hexc('#ffdf8c'); r = np.random.default_rng(3)
     for _ in range(38): i, j = r.integers(20, 60), r.integers(0, 330); c[i, j] = c[i, j] * .5 + 110 if den[i, j] < .3 else c[i, j]
     return c
-s = sky(); rgb, al = load('land_0'); hzfade = np.exp(-((np.mgrid[0:H, 0:W][0] - 118) / 14.) ** 2)[..., None] * .34
-land = grade(rgb, 1.22, 1.1, .92, .5); land = land * (1 - hzfade) + np.array([236, 140, 98]) * hzfade; back = s * (1 - al[..., None]) + land * al[..., None]
-# dark at the very front so the words below sit on something
-yy = np.mgrid[0:H, 0:W][0]; back *= (1 - .45 * np.clip((yy - 146) / 22, 0, 1))[..., None]
-back = snap(back, palette(back, 72), 6); save(back, np.ones((H, W)), 'back')
+s = sky(); yy = np.mgrid[0:H, 0:W][0]; B = pix.Chunky('ch2', raw, N)
+def over(c):
+    al = load('land_0')[1]; hzfade = np.exp(-((yy - 118) / 14.) ** 2)[..., None] * .34
+    land = grade(c, 1.22, 1.1, .92); land = land * (1 - hzfade) + np.array([236, 140, 98]) * hzfade; return s * (1 - al[..., None]) + land * al[..., None]
+B.land(s, mist=0, far=0, n=40, after=B.full(over))
 
 # ---- the storm: one set of dust colours for every frame
 S = [load(f'storm_{f}') for f in range(N)]; 
@@ -57,7 +57,7 @@ def wind(c, a):
     y = np.mgrid[0:H, 0:W][0][..., None]; f = np.clip((y - 96) / 46, 0, 1) * .5; return c * (1 - f) + np.array([206, 138, 96.]) * f
 G = [wind(c, a) for c, a in S]
 # a torn, thinning edge instead of a cut one
-S = [(c, np.where(nd.gaussian_filter(a, .9) > .38 + bay * .28, 1., 0.)) for c, a in S]; pal = palette(np.concatenate([g[a > .5] for g, (_, a) in zip(G, S)]), 22); meta = {'frames': N}
+S = [(c, np.where(nd.gaussian_filter(a, .9) > .38 + bay * .28, 1., 0.)) for c, a in S]; pal = palette(np.concatenate([g[a > .5] for g, (_, a) in zip(G, S)]), 7); meta = {'frames': N}
 def NAMES(p): has = lambda f: os.path.exists(f'{sys.argv[1]}/{p}_{f}.png'); more = range(N, N + 8); return [f'{p}_{f if has(f) else 0}' for f in range(N)] + ([f'{p}_{f}' for f in more] if all(map(has, more)) else [])
 def strip(name, frames, pal, edge, dith=0, hard=.5):
     M = [a > hard for _, a in frames]; any_ = np.any(M, 0); ys, xs = np.where(any_); x0, x1, y0, y1 = max(0, xs.min() - 2), min(W, xs.max() + 3), max(0, ys.min() - 2), min(H, ys.max() + 3); w, h = x1 - x0, y1 - y0; sh = np.zeros((h, w * len(frames), 4)); meta.setdefault('all', {})[name] = len(frames)
@@ -68,11 +68,8 @@ def strip(name, frames, pal, edge, dith=0, hard=.5):
         if edge is not None: o = nd.binary_dilation(m) & ~m; q[o] = edge; A[o] = 1
         sh[:, i * w:(i + 1) * w] = np.dstack([q, A * 255])[y0:y1, x0:x1]
     Image.fromarray(sh.clip(0, 255).astype('uint8'), 'RGBA').save(f'{out}/{name}.png', optimize=True); meta[name] = [int(x0), int(y0), int(w), int(h)]
-strip('storm', [(g, a) for g, (_, a) in zip(G, S)], pal, None, 8)
-for p, lift in (('jurchen', .80), ('seljuk', 1.0), ('timur', .78)):
-    R = []
-    R = pix.chunk(sys.argv[1], NAMES(p), 1, .80, hi=lift, tint=(1.05, .98, .95))
-    strip(p, R, palette(np.concatenate([c[a > .5] for c, a in R]), 48), hexc('#1a1020'))
+strip('storm', [(g, a) for g, (_, a) in zip(G, S)], pal, None, 0)
+for p, lift in (('jurchen', .80), ('seljuk', 1.0), ('timur', .78)): B.big(p, 1, .80, '#1a1020', hi=lift, tint=(1.05, .98, .95), eyes=('eye', ['KK', 'KW'], dict(K='#140e14', W='#f4e8d0'), 2))
 # ---- dust at the riders' feet: see-through, thinned out in a dot pattern
 D = [load(f'dust_{f}') for f in range(N)]; pal = palette(np.concatenate([grade(c, 1.1, .95)[a > .15] for c, a in D]), 9); y0 = 112; sh = np.zeros((H - y0, W * N, 4))
 for i, (c, a) in enumerate(D):
@@ -84,4 +81,6 @@ r = np.random.default_rng(12)
 for b in range(5):
     q = b * 1.256 + .4; px, py = 0., 0.
     for k in range(30): q += r.normal(0, .32) if k % 3 else r.normal(0, .8); px += np.cos(q); py += np.sin(q); i, j = int(py + h / 2), int(px + h / 2); (0 < i < h - 1 and 0 < j < h - 1) and (c.__setitem__((slice(i, i + 1), slice(j, j + (2 if k < 14 else 1))), hexc('#ffffff')), a.__setitem__((slice(i, i + 1), slice(j, j + (2 if k < 14 else 1))), 1))
-save(c, np.clip(a, 0, 1), 'heart'); open('src/bossfight/bosses/ch2boxes.js', 'w', newline='\n').write('// Written by tools/blender/pixels.py: where each strip of frames goes, [x, y, w, h].\nexport default ' + json.dumps(meta) + ';\n'); print(meta)
+save(c, np.clip(a, 0, 1), 'heart'); im = Image.open(f'{out}/heart.png'); im.resize((h // 2, h // 2), 0).resize((h, h), 0).save(f'{out}/heart.png', optimize=True)
+for q in ('jurchen', 'seljuk', 'timur'): meta[q] = B.meta[q]; meta['all'][q] = B.meta['all'][q]
+B.meta = meta; B.blocky('storm', 'dust'); open('src/bossfight/bosses/ch2boxes.js', 'w', newline='\n').write('// Written by tools/blender/pixels.py: where each strip of frames goes, [x, y, w, h].\nexport default ' + json.dumps(meta) + ';\n'); print(meta)
