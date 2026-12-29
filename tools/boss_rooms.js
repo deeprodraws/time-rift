@@ -14,7 +14,7 @@ window.pump = async (ms, chunk = 100) => {
   }
 };
 window.open1 = async k => {
-  const f = document.createElement('iframe'); f.id = f.name = 'p' + (k + 1); f.src = '/index.html?test=0'; f.style.cssText = 'width:' + (Q.get('w') || 480) + 'px;height:' + (Q.get('w') || 480) * 9 / 16 + 'px;border:0'; document.body.append(f);
+  const f = document.createElement('iframe'); f.id = f.name = 'p' + (k + 1); f.src = '/index.html?test=0&menu'; f.style.cssText = 'width:' + (Q.get('w') || 480) + 'px;height:' + (Q.get('w') || 480) * 9 / 16 + 'px;border:0'; document.body.append(f);
   for (let i = 0; i < 600; i++) { await nap(150); try { const w = f.contentWindow, b = w.document.getElementById('sound-off'); if (b) b.click(); if (w.timeRift && w.timeRift.scene.isActive('Menu')) break; } catch (e) { /* loading */ } }
   const w = f.contentWindow; w.addEventListener('error', e => errs.push(k + ': ' + e.message)); w.addEventListener('unhandledrejection', e => errs.push(k + ': ' + (e.reason && e.reason.message)));
   games[k] = { w, f, T: w.performance.now() };

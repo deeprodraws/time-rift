@@ -33,9 +33,9 @@ D reads this list on a live page (`C:\Users\mikic\TimeRiftTodo\Open to-do list.c
 - [x] Make 6 new heroes for the Deep Archive
   - All six are in the Deep Archive with the four skin colors (2026-12-28).
   <!-- was: More heroes: SpriteLabs makes them. Then rides, seated poses -->
-- [ ] Finish the Break the Boss fights for all 30 chapters
-  - Chapters 1 to 8 and 15 are done. 9 to 12 are next. These replace the 15 older boss fights for chapters 16 to 30.
-  - Details: branch `break-the-boss` (babc46e). The older fights are on `arena-coop`. Test each one solo and in multiplayer.
+- [x] Finish the Break the Boss fights for all 30 chapters
+  - All 30 are built and in the joined game since Dec 29. D has not play-tested the newest ones yet. These replace the 15 older boss fights for chapters 16 to 30.
+  - Details: branch `break-the-boss` (4abaf0e), merged into `all-together`. The older fights are on `arena-coop`. Test each one solo and in multiplayer.
 - [x] Make the worlds of chapters 1 to 15 look better
   - All 15 are repainted (2026-12-25).
   - Details: branch `early-worlds`, already inside `merge-questions`. Reaches the main game when `merge-questions` is merged.
@@ -57,7 +57,7 @@ D reads this list on a live page (`C:\Users\mikic\TimeRiftTodo\Open to-do list.c
 ## Finished work to add to the game
 - [x] Put all the finished work together into one game
   - Done on Dec 28 as a test copy. It is not on the live site. Work that other chats have not saved yet still has to be added later.
-  - Details: branch `all-together`, not pushed. Holds `merge-tavern`, `origin/all-chapters`, `front-page`, `echoes`, `music-2`, `minigames` and `break-the-boss` (chapters 1 to 8 and 15).
+  - Details: branch `all-together`, not pushed. Holds `merge-tavern`, `origin/all-chapters`, `front-page`, `echoes`, `music-2`, `minigames` and `break-the-boss` (all 30 chapters).
 - [x] Add the new music for chapters 17 to 24
   - Details: branch `music-2`.
 - [x] Add the repainted cutscenes for chapters 29 and 30
