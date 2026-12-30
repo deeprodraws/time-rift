@@ -59,7 +59,23 @@ const REELS = {
   c21_edobay: { file: 'ch21/edobay.png', n: 24, intro: 0, w: 480, rate: 2 / 3 },
   c21_peters: { file: 'ch21/peters.png', n: 24, intro: 0, w: 480, rate: 2 / 3 },
   c21_edo: { file: 'ch21/edo.png', n: 24, intro: 0, w: 480, rate: 2 / 3 },
-  c21_crimrift: { file: 'ch21/crimrift.png', n: 51, intro: 35, w: 480, rate: 2 / 3 }
+  c21_crimrift: { file: 'ch21/crimrift.png', n: 51, intro: 35, w: 480, rate: 2 / 3 },
+  c22_fleet: { file: 'ch22/fleet.png', n: 24, intro: 0, w: 480, rate: 2 / 3 },
+  c22_sarajevo: { file: 'ch22/sarajevo.png', n: 54, intro: 30, w: 480, rate: 2 / 3 },
+  c22_sarajevonear: { file: 'ch22/sarajevonear.png', n: 48, intro: 24, w: 480, rate: 2 / 3 },
+  c22_depot: { file: 'ch22/depot.png', n: 24, intro: 0, w: 480, rate: 2 / 3 },
+  c22_march: { file: 'ch22/march.png', n: 24, intro: 0, w: 480, rate: 2 / 3 },
+  c22_trench: { file: 'ch22/trench.png', n: 24, intro: 0, w: 480, rate: 2 / 3 },
+  c22_front: { file: 'ch22/front.png', n: 24, intro: 0, w: 480, rate: 2 / 3 },
+  c22_frontrift: { file: 'ch22/frontrift.png', n: 51, intro: 35, w: 480, rate: 2 / 3 },
+  c23_avenue: { file: 'ch23/avenue.png', n: 24, intro: 0, w: 480, rate: 2 / 3 },
+  c23_club: { file: 'ch23/club.png', n: 24, intro: 0, w: 480, rate: 2 / 3 },
+  c23_beam: { file: 'ch23/beam.png', n: 24, intro: 0, w: 480, rate: 2 / 3 },
+  c23_mexico: { file: 'ch23/mexico.png', n: 24, intro: 0, w: 480, rate: 2 / 3 },
+  c23_russia: { file: 'ch23/russia.png', n: 24, intro: 0, w: 480, rate: 2 / 3 },
+  c23_china: { file: 'ch23/china.png', n: 24, intro: 0, w: 480, rate: 2 / 3 },
+  c23_ticker: { file: 'ch23/ticker.png', n: 24, intro: 0, w: 480, rate: 2 / 3 },
+  c23_cityrift: { file: 'ch23/cityrift.png', n: 51, intro: 35, w: 480, rate: 2 / 3 }
 };
 const texture = key => 'reel_' + key;
 

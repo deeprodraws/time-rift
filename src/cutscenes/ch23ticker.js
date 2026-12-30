@@ -149,7 +149,7 @@ function broker(A, blink, gasp, violet) {
 
 // A tiny 3 by 5 font for the numbers on the board.
 const FONT = ['111101101101111', '010110010010111', '111001111100111', '111001111001111', '101101111001001', '111100111001111', '111100111101111', '111001001001001', '111101111101111', '111101111001111'];
-function digits(c, v, x, y, col) {
+export function digits(c, v, x, y, col) {
   String(v).padStart(2, '0').split('').forEach((d, i) => {
     const g = FONT[+d];
     for (let k = 0; k < 15; k++) if (g[k] === '1') rect(c, col, x + i * 8 + (k % 3) * 2, y + Math.floor(k / 3) * 2 - 1, 2, 2);

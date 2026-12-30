@@ -7,6 +7,8 @@ import { rect, poly, oval, blob, curve, stroke, onto, rnd, wash } from '../core/
 import { cloud, plume, burst, fire, thread } from './smoke.js';
 import { INK, W, H, ease, zoomTo, talkFace, eyes, riftTear, heroParty } from './kit.js';
 import { head, glints } from './ch21.js';
+import { withReels, reel, beatOf } from './reel.js';
+import { riftOver } from './riftfilm.js';
 
 // ---------------------------------------------------------------- shared pieces
 
@@ -799,4 +801,70 @@ function nile(A) {
   };
 }
 
-export default { sarajevo, mobilize, trench, shaken, nile };
+// ---------------------------------------------------------------- the opening over its Blender pixel art (tools/blender_cutscene/rift/ch22.py)
+
+const slide = (from, to, k) => Math.round(from + (to - from) * k);
+// Milliseconds since the caption box came up (-1 before): people walk in then, so it always hides their hands.
+const onCaption = () => { let at = 0; return (t, say) => { if (!at && (say.talking || t > 4000)) at = t; return at ? t - at : -1; }; };
+// Shows one picture of several and hides the rest.
+const only = (all, one, t) => { for (const r of all) r.setVisible(r === one); one.show(beatOf(t)); };
+
+function sarajevoFilm(A) {
+  const fleet = reel(A, 'c22_fleet'), street = reel(A, 'c22_sarajevo'), shot = reel(A, 'c22_sarajevonear'), all = [fleet, street, shot], CUT = 4200, NEWS = 3600;
+  const boy = A.image(newsboy(A, [0, 0, 0], true), -190, 62).setVisible(false);
+  let since = 0;
+  return {
+    tick(t, say) {
+      if (say.line > 0 && !since) since = t || 1;
+      if (!since) { only(all, t < CUT ? fleet : street, t < CUT ? t : t - CUT); return; }      // the warships, then the car on the quay
+      const u = t - since;
+      only(all, shot, u);
+      boy.setVisible(u > NEWS).setTexture(newsboy(A, [0, ...talkFace(t, false, 2).slice(1)], true)).setPosition(slide(-190, 8, ease((u - NEWS) / 700)), 62);
+    }
+  };
+}
+
+function mobilizeFilm(A) {
+  const east = reel(A, 'c22_depot'), west = reel(A, 'c22_march'), all = [east, west], CUT = 5200;
+  const fritz = A.image(german(A, 0), 490, 68).setVisible(false), henri = A.image(french(A, 0), -190, 68).setVisible(false);
+  const up = onCaption();
+  return {
+    tick(t, say) {
+      const u = up(t, say), second = u >= CUT;      // one power mobilizes, then another
+      only(all, second ? west : east, t);
+      fritz.setVisible(u >= 0 && !second).setTexture(german(A, talkFace(t, false, 1)[1])).setPosition(slide(490, 304, ease(u / 900)), Math.round(70 + Math.sin(t / 900)));
+      henri.setVisible(second).setTexture(french(A, talkFace(t, false, 4)[1])).setPosition(slide(490, 304, ease((u - CUT - 300) / 900)), Math.round(70 + Math.sin(t / 900 + 2)));
+    }
+  };
+}
+
+function trenchFilm(A) {
+  const dug = reel(A, 'c22_trench'), field = reel(A, 'c22_front'), all = [dug, field], CUT = 4600;
+  const sarge = A.image(sergeant(A, 0), -190, 74).setVisible(false).setTint(0xd4dce0, 0xf4f0e4, 0xa4acb4, 0xc8c8c4);      // grey rain light
+  const west = A.image(tirailleur(A, 0), 490, 74).setVisible(false).setTint(0xfff0e0, 0xd8d0e8, 0xd4c0c8, 0xa8a4c8);      // evening
+  const rain = A.live((c, f) => {
+    const r = rnd(23);
+    for (let i = 0; i < 110; i++) { const v = 9 + r() * 5, x = (r() * 520 - f * 1.5 + 52000) % 520 - 20, y = (r() * 300 + f * v) % 300 - 15; rect(c, i % 3 ? 'rgba(200,212,220,.35)' : 'rgba(228,236,240,.55)', x, y, 1, i % 3 ? 5 : 8); }
+  });
+  const rift = riftOver(A, 'c22_frontrift', 0xd0bcf0), up = onCaption();
+  rift.back.setVisible(false);
+  let since = 0;
+  return {
+    tick(t, say) {
+      if (say.line > 0 && !since) { since = t || 1; for (const o of [dug, field, sarge, west, rain]) o.setVisible(false); }
+      if (since) { rift.tick(t - since); return; }
+      const u = up(t, say), out = u >= CUT;      // the trench in the rain, then the ground between the armies at dusk
+      only(all, out ? field : dug, t);
+      rain.setVisible(!out); sarge.setVisible(u >= 0 && !out); west.setVisible(out);
+      sarge.setTexture(sergeant(A, talkFace(t, false, 1)[1])).setPosition(slide(-190, -4, ease(u / 900)), Math.round(76 + Math.sin(t / 900)));
+      west.setTexture(tirailleur(A, talkFace(t, false, 4)[1])).setPosition(slide(490, 304, ease((u - CUT - 300) / 900)), Math.round(76 + Math.sin(t / 900 + 2)));
+    }
+  };
+}
+
+export default {
+  sarajevo: withReels(['c22_fleet', 'c22_sarajevo', 'c22_sarajevonear'], sarajevoFilm, sarajevo),
+  mobilize: withReels(['c22_depot', 'c22_march'], mobilizeFilm, mobilize),
+  trench: withReels(['c22_trench', 'c22_front', 'c22_frontrift', 'c16_sparks'], trenchFilm, trench),
+  shaken, nile
+};

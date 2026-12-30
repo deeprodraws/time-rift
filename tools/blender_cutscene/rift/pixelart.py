@@ -1,6 +1,9 @@
 # Render + object ids -> real pixel art. Nothing is shrunk: each pixel picks ONE object, then one of a few shades of that object's material.
 #   python pixelart.py RAW NAME OUT.png [grid height 135|270]          (method: chunk() in tools/blender/pix.py, branch break-the-boss)
 import sys, json, numpy as np, scipy.ndimage as nd; from PIL import Image
+try:      # Windows slows background programs down, up to 50 times: ask for normal speed (this program only)
+    import ctypes as _c; _k = _c.windll.kernel32; _k.GetCurrentProcess.restype = _c.c_void_p; _h = _c.c_void_p(_k.GetCurrentProcess()); _k.SetPriorityClass(_h, 0x20); _k.SetProcessInformation(_h, 4, _c.byref((_c.c_uint * 3)(1, 1, 0)), 12)
+except Exception: pass
 SOFT = ('gsm', 'tsm', 'tst', 'dust', 'lsm')      # smoke and dust: no inner lines
 def patches(c, r=2):      # flat areas with hard borders instead of soft fades
     q = []
@@ -12,13 +15,16 @@ def snap(c, P): return P[((c[..., None, :] - P) ** 2 * (2, 4, 3)).sum(-1).argmin
 def clean(q, times=2):      # a stray single pixel joins its neighbour
     for _ in range(times): k = q[..., 0] * 65536 + q[..., 1] * 256 + q[..., 2]; lone = (np.stack([np.roll(k, g, x) for x in (0, 1) for g in (1, -1)]) != k).all(0); lone[0] = 0; q = np.where(lone[..., None], np.roll(q, 1, 0), q)
     return q
+EYES = []      # ids of the material called `eye`: an eye is often a single pixel, so it gets extra votes and is never cleaned away
 def split(raw, name, H, sat, gam, lift):      # one frame: which object owns each pixel, and that object's own colour there
     im = np.asarray(Image.open(f'{raw}/{name}.png').convert('RGB'), float); I0 = np.asarray(Image.open(f'{raw}/{name}_id.png').convert('RGB')).astype(int); i = I0[..., 0] + 256 * I0[..., 1] + 65536 * I0[..., 2]; i[(i % 65536) == 0] = 0; W = H * 16 // 9; k = im.shape[0] // H
     g = im.mean(-1, keepdims=True); c = ((g + (im - g) * sat) / 255 * lift).clip(0, 1) ** gam * 255; cut = lambda z: z.reshape(H, k, W, k, *z.shape[2:]).swapaxes(1, 2).reshape(H, W, k * k, *z.shape[2:]); U, v = np.unique(i, return_inverse=True); size = np.bincount(v.ravel()).astype(float); v = v.reshape(i.shape)
-    B, C = cut(v), cut(c); score = np.stack([(B == B[..., [j]]).sum(-1) for j in range(k * k)], -1) * (1 + .9 * (size[B] < 60 * k * k)); I = np.take_along_axis(B, score.argmax(-1)[..., None], 2)[..., 0]; same = (B == I[..., None])[..., None]; col = (C * same).sum(2) / same.sum(2); l = col.mean(-1)      # small telling things get extra votes
+    B, C = cut(v), cut(c); score = np.stack([(B == B[..., [j]]).sum(-1) for j in range(k * k)], -1) * (1 + .9 * (size[B] < 60 * k * k)); I = np.take_along_axis(B, score.argmax(-1)[..., None], 2)[..., 0]
+    if EYES: ey = np.isin(U[B] % 65536, EYES); I = np.where(ey.sum(-1) >= 3, np.take_along_axis(B, ey.argmax(-1)[..., None], 2)[..., 0], I)
+    same = (B == I[..., None])[..., None]; col = (C * same).sum(2) / same.sum(2); l = col.mean(-1)      # small telling things get extra votes
     return U[I], col, np.where(size[I] > 40 * k * k, patches(l, 3), l)
 def strip(raw, names, H=270, steps=4, pop=1.42, big=14, sat=1.18, gam=.92, lift=1.05, sky=10, colours=72, fade=11, hold=7):      # all frames of a shot share one set of colours, so nothing flickers
-    F = [split(raw, n, H, sat, gam, lift) for n in names]; who = {int(k): v for k, v in json.load(open(f'{raw}/{names[-1]}_id.json')).items()}; W = H * 16 // 9
+    who = {int(k): v for k, v in json.load(open(f'{raw}/{names[-1]}_id.json')).items()}; EYES[:] = [k for k, v in who.items() if v[0] == 'eye']; F = [split(raw, n, H, sat, gam, lift) for n in names]; W = H * 16 // 9
     for t in range(1, len(F)): (I0, c0, l0), (I1, c1, l1) = F[t - 1:t + 1]; st = (I0 == I1) & (np.abs(c0 - c1).max(-1) < hold) & (np.abs(l0 - l1) < hold); c1[st] = c0[st]; l1[st] = l0[st]      # what does not really change, does not change at all
     I, col, lum = (np.stack(z) for z in zip(*F)); U, I = np.unique(I, return_inverse=True); I = I.reshape(lum.shape); q = np.zeros(col.shape)
     def key(u):
@@ -40,7 +46,7 @@ def strip(raw, names, H=270, steps=4, pop=1.42, big=14, sat=1.18, gam=.92, lift=
         cnt = np.bincount(I[f].ravel(), minlength=len(U)); bm = (cnt[I[f]] > big) & ~soft[f]; L = q[f].mean(-1); e = np.zeros((H, W), bool); x = q[f]; jf = J[f]
         for ax in (0, 1):
             for sg in (1, -1): s = lambda a: np.roll(a, sg, ax); e |= bm & (jf != s(jf)) & (s(issky[f]) | s(bm) & ((L < s(L)) | ((L == s(L)) & (sg > 0))))
-        e[0] = e[-1] = 0; e[:, 0] = e[:, -1] = 0; top = bm & (I[f] != np.roll(I[f], 2, 0)) & (I[f] == np.roll(I[f], 1, 0)) & ~e; top[:2] = 0; x[top] = np.minimum(255, x[top] * 1.12 + 8); x[e] = x[e] * near[f][e][:, None] + np.array([8, 4, 14]); out.append(clean(np.clip(x, 0, 255)))      # far things get softer lines
+        e[0] = e[-1] = 0; e[:, 0] = e[:, -1] = 0; top = bm & (I[f] != np.roll(I[f], 2, 0)) & (I[f] == np.roll(I[f], 1, 0)) & ~e; top[:2] = 0; x[top] = np.minimum(255, x[top] * 1.12 + 8); x[e] = x[e] * near[f][e][:, None] + np.array([8, 4, 14]); x = clean(np.clip(x, 0, 255)); x[np.isin(U[I[f]] % 65536, EYES)] = (36, 26, 36); out.append(x)      # far things get softer lines
     A = np.stack(out); P = palette(A.reshape(-1, 3)[::max(1, A.size // 3 // 300000)], colours).round(); u, v = np.unique(A.reshape(-1, 3).round().astype('uint8'), axis=0, return_inverse=True); ix = np.concatenate([((c[:, None].astype(float) - P) ** 2 * (2, 4, 3)).sum(-1).argmin(-1) for c in np.array_split(u, len(u) // 4000 + 1)])
     return ix[v.ravel()].reshape(A.shape[:3]).astype('uint8'), P.astype('uint8')
 OPT = dict(london=dict(gam=.82, lift=1.12), rails=dict(gam=.95), railsnear=dict(gam=.95), plassey=dict(gam=.85, lift=1.1), zulu=dict(gam=1.15, lift=1.0, sat=1.1), batrift=dict(steps=6, gam=.95), gaterift=dict(steps=6, gam=.95))

@@ -106,4 +106,23 @@ D approved the whole chapter 16 opening ("Beautiful. This is exactly what I want
 - A horse needs a neck and head thicker than real, or it reads as a deer at this size.
 - `cutscene_check.mjs` now gives each chapter its own port and folders. `CAP=1200` raises the time limit when the computer is busy.
 
+**Small people: use `rift/people.py`, not `Mini` (D on the first chapter 21 film: "why on earth are the women on the farm hitting that michael jackson lean").** `Mini` is one solid piece, so tipping it over looks like a dance move. `Folk` has hips, knees, elbows and a neck: say where the feet and hands go and the joints follow.
+- Ready jobs: `mow`, `rake`, `gather`, `bind`, `walk`, `seated`. Kinds: peasant, woman, soldier, samurai, boatman, coat, lady.
+- Someone who walks must really cover ground. A file where each takes the place of the one ahead repeats cleanly. Nobody walks or trots on the spot.
+- The material name `eye` is protected in `pixelart.py`, because a one-pixel eye was being cleaned away. Keep skin darker than a white shirt, and put a soft light on the side the faces look towards.
+- `rift.py` sets the processor. `ch21.py` switches to the graphics card when `nvidia-smi` shows it free (about 1.6 s a picture); copy that block.
+
+**Chapter 22 (`rift/ch22.py`), what it added:** it starts from the kit of `ch21.py`. New pieces to reuse: `front` (a town house on any street, with shop awnings), `Motor` (an open car of 1914 with four riders), `Dread` (a steel battleship with turrets and smoke), `bags` (sandbags), `barbed` (wire belts), `Pigeons` (peck, then burst up). In `people.py`: hats `spike`, `kepi`, `brodie`, `wide`, `fez`, `flat`; jobs `march`, `wave`, `dig`; `Crowd`, which makes a hundred people from six.
+- A marching file loops cleanly if every row moves forward two places per loop, and two spare rows start behind the camera.
+- A picture that plays once and then repeats (a car arriving, birds flying up) is one sheet: put the first repeating picture in `intro`.
+- White wall tops, handkerchiefs and smoke puffs land on faces or swallow them. Look for that first.
+- Shell holes must not overlap, or the water in them floats like a plate.
+- People working in a trench should be nearer than feels natural, and the drawn portrait covers the outer 170 pixels, so put the work on the other side (`level(..., cx=310)`).
+
+**Chapter 23 (`rift/ch23.py`), what it added:** it starts from the kit of `ch22.py` and borrows the horse and the Chinese roof of `ch20.py`. New pieces to reuse: `scraper` (a stepped New York tower with lit windows), `Sedan` (1920s car), `horn`, `bone`, `sax` (instruments), horsemen (`horse_mesh` with `Folk` riders). In `people.py`: kind `flapper`, hats `sombrero`, `cloche`, `band`; jobs `charleston`, `warm` (hands to a fire), `fist`. In `src/cutscenes/ch23.js`: `bust`, which makes a close-up person from colors plus two small painters.
+- Do not name anything `F0`, `F1`, `OUT` or `STEP` in a scene: the render loop uses those names.
+- Writing on banners must be real words. Blender text with a Windows font does it (`msyhbd.ttc` for Chinese).
+- Anything carried in a marching file repeats every row, so many flags in line turn into a wall. Use one file of small flags.
+- Turn a horn player sideways, or the horn reads as a ball on the face.
+
 **Still on the drawn version:** the endings of chapters 16 to 18, and both cutscenes of every other chapter.

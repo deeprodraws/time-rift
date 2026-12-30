@@ -19,6 +19,10 @@ import { sfx } from '../core/sfx.js';
 
 const PART_MAX = 650;   // the rules refuse entries of 800 letters or more
 
+// What is in your own arms is yours alone, never the group's.
+// (carrying, c18_carryItem, msg_carry, hold_rice, the ch8 relay you are running)
+const PERSONAL = /(^|_)carry(ing|Item|Area)?$|^hold_|^relay_on$/;
+
 const copy = s => ({ flags: { ...s.flags }, taken: { ...s.taken }, notes: [...(s.notes || [])], got: { ...(s.got || {}) }, charge: s.charge || 0 });
 const newId = () => Math.random().toString(36).slice(2, 10);
 
@@ -44,13 +48,14 @@ function diff(was, now) {
   const change = { f: {}, d: {}, t: {}, g: {}, n: [] };
   let any = false;
   for (const k in now.flags) {
+    if (PERSONAL.test(k)) continue;
     const a = was.flags[k], b = now.flags[k];
     if (a === b) continue;
     any = true;
     if (typeof b === 'number' && (a === undefined || typeof a === 'number')) change.d[k] = b - (a || 0);
     else change.f[k] = b;
   }
-  for (const k in was.flags) if (!(k in now.flags)) { change.f[k] = null; any = true; }
+  for (const k in was.flags) if (!(k in now.flags) && !PERSONAL.test(k)) { change.f[k] = null; any = true; }
   for (const k in now.taken) if (was.taken[k] !== now.taken[k]) { change.t[k] = now.taken[k]; any = true; }
   for (const k in now.got || {}) if (was.got[k] !== now.got[k]) { change.g[k] = now.got[k]; any = true; }
   for (const text of now.notes || []) if (!was.notes.includes(text)) { change.n.push(text); any = true; }
@@ -83,7 +88,9 @@ export class Progress {
     const s = this.scene.state;
     this.p.base = copy(s);
     const id = newId(), head = { u: this.room.uid, s: id };
-    const list = parts(head, { f: s.flags, t: s.taken, n: s.notes, g: s.got || {}, c: s.charge || 0 });
+    const f = { ...s.flags };
+    for (const k in f) if (PERSONAL.test(k)) delete f[k];
+    const list = parts(head, { f, t: s.taken, n: s.notes, g: s.got || {}, c: s.charge || 0 });
     if (!list.length) list.push({ ...head, i: newId() });
     Object.assign(list[0], { first: 1, total: s.shards }, reset ? { reset: 1 } : {});
     list.forEach(e => this.push(e));
