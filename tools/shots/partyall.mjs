@@ -1,11 +1,10 @@
 // node partyall.mjs from to : builds and plays 14 s of every party game in those chapters, then its result screen.
 import fs from 'node:fs';
-import { open, ev, sleep, done, errs } from './play.mjs';
+import { chapter, ev, sleep, done, errs } from './play.mjs';
 const DIR = (process.env.SHOTS || process.env.TEMP + '/timerift-shots').replace(/\\/g, '/') + '/lf/';
 setTimeout(async () => { console.log('took too long'); await done(); }, 100000);
 const [a, b] = process.argv.slice(2).map(Number);
-await open('http://127.0.0.1:8172/tools/party.html?ch=21&k=who');
-for (let i = 0; i < 250 && !(await ev(`return !!(window.__learn&&window.__learn.party)`)); i++) await sleep(150);
+await chapter('ch19-consolidation-of-latin-america');      // inside the real game (PORT picks the server)
 await ev(`window.G=timeRift;G.loop.sleep();window.R0=G.scene.render;G.scene.render=()=>{};window.T=performance.now();const D0=Date.now()-T;Date.now=()=>Math.round(D0+T);
 window.adv=n=>{for(let i=0;i<n;i++){T+=33;G.step(T,33)}};window.grab=()=>{G.scene.render=R0;T+=1;G.step(T,1);G.scene.render=()=>{};return G.canvas.toDataURL('image/png')};
 window.PL=(await import('/src/minigames/learn.js')).playLearn;window.PF=(await import('/src/minigames/party/index.js')).partyFor;s.closeOverlay()`);

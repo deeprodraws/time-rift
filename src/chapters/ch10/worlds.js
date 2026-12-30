@@ -99,7 +99,7 @@ function hispaniola(S) {
   });
 }
 const HISP = {
-  ground: hispaniola, folk: FOLK, more: ['k_palm', 'k_palmB', 't_tree'], art: pick('t_tree', 't_bush', 't_fern', 't_dugout', 't_pots', 't_mat', 'i_maize'),
+  ground: hispaniola, folk: FOLK, more: ['k_palm', 'k_palmB', 't_tree'], art: pick('t_tree', 't_bush', 't_fern', 't_front', 't_dugout', 't_pots', 't_mat', 'i_maize'),
   rise: IRISE, haze: [90, '#e4f4ec', 0.3], front: [['k_palm', 60, 510], ['k_palmB', 600, 508], ['t_front', 180, 506]],
   set: [
     ['k_palm', 216, 66], ['k_palmB', 488, 66], ['k_palm', 40, 82], ['k_palmB', 568, 98], ['k_palm', 584, 162], ['k_palmB', 40, 258],
