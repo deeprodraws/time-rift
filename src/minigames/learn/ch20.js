@@ -3,6 +3,25 @@
 // Heartlands, and Qing China). Each comment names the section it comes from.
 // The other three games of this chapter are in src/chapters/ch20/games.js.
 export const LEARN = {
+  // Rooftops of Canton. The rules, dates and reasons are in party/canton.js (textbook PDF pages 607 and 608).
+  canton: {
+    party: 'canton',
+    mode: 'canton',
+    goal: 'Grab the opium, leave honest trade',
+    // the story pages, checked against textbook PDF pages 607 and 608
+    teach: [
+      { h: 'Silver for tea', t: 'Britain wants tea, silk and porcelain from China. But China wants almost nothing Britain makes, so Britain has to pay in silver, more and more of it.',
+        facts: [['Porcelain', 'Fine, hard pottery from China, like cups and vases.'], ['Canton', 'A big port city in South China. The British ships wait here.']] },
+      { h: 'The deadly trade', t: 'British merchants find something that sells: opium, a strong drug grown in India. People cannot stop using it. Now China pays, and its silver sails away.',
+        facts: [['Lin Zexu', 'The honest official the emperor sends in the late 1830s to end the opium trade.'], ['Blockade', 'Closing a place off, so nothing gets in or out.']] },
+    ],
+    learn: [
+      'Britain bought tea, silk and porcelain with silver, then sold opium from India to get its silver back',
+      'In 1839 the official Lin Zexu had the opium in Canton seized and destroyed',
+      'Britain went to war for its opium trade. China lost, and Hong Kong became a British port',
+    ],
+  },
+
   // The khedive's treasurer in Cairo. Rule Egypt from Muhammad Ali to 1882. (20.2.1, 20.2.2)
   khedive: {
     mode: "decide",

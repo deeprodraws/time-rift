@@ -388,7 +388,9 @@ function start(name) {
 }
 
 // Walking into another area does not call play(), so look again now and then.
+let borrowed = null;      // a minigame has put its own track on
 function follow() {
+  if (borrowed) return;
   const name = asked && trackFor(asked);
   if (name && name !== wanted) start(name);
 }
@@ -398,10 +400,16 @@ export const music = {
   // A chapter place with its own track (soundtrack.js) plays that instead of `name`.
   play(name) {
     asked = name;
-    start(trackFor(name) || name);
+    if (!borrowed) start(trackFor(name) || name);
     if (!watcher) watcher = setInterval(follow, 300);
   },
-  stop() { asked = null; wanted = null; cur = null; stopTape(); },
+  // A minigame plays its own track; borrow(null) gives the music back to the place around it.
+  borrow(name) {
+    if (borrowed === name) return;
+    borrowed = name;
+    if (name) start(name); else if (asked) start(trackFor(asked) || asked); else this.stop();
+  },
+  stop() { borrowed = null; asked = null; wanted = null; cur = null; stopTape(); },
   // Chapters register their own recorded tracks: music.addFiles({ ch2_sail: 'assets/music/ch2/ch2-sail.mp3' }, { ch2_sail: 'caravan' })
   // If a file fails to load, the name falls back to that chiptune track.
   addFiles(map, fallbacks = {}) {

@@ -348,9 +348,11 @@ function stations(S) {
 
 // ---------------------------------------------------------------- minigames
 
-const OWNERS = { line: 'foreman', crowd: 'robespierre', factory: 'engineer', alliance: 'bismarck', spot: 'teacher', lanes: 'customs', sort: 'diplomat' };
+const OWNERS = { line: 'foreman', crowd: 'robespierre', factory: 'engineer', alliance: 'bismarck', spot: 'cyclist', lanes: 'customs', sort: 'diplomat' };
 const GAME_MUSIC = { line: 'battle', factory: 'battle', crowd: 'caravan', alliance: 'bazaar', spot: 'tavern', lanes: 'tavern', sort: 'tavern' };
-const TITLES = { line: 'The Factory Line', crowd: 'March on the Bastille', factory: 'The factory floor', alliance: "Bismarck's alliances", spot: 'The odd one out', lanes: 'The settler societies', sort: 'Two alliances' };
+// new games that took an old game's place. They keep its flags, so old saves count
+const NEW = { spot: 'bikes', crowd: 'bastille' };
+const TITLES = { line: 'The Factory Line', crowd: 'Storm the Bastille', factory: 'The factory floor', alliance: "Bismarck's alliances", spot: 'The Bicycle Craze', lanes: 'The settler societies', sort: 'Two alliances' };
 
 function minigame(S, kind) {
   const st = S.c17;
@@ -358,7 +360,7 @@ function minigame(S, kind) {
   const root = S.panel(TITLES[kind] || 'Test');
   skipButton(S, root, () => finish(true));
   dressPanel(S, root);            // a shaded panel with a header band
-  if (LEARN[kind]) gameBackdrop(S, root, kind);    // the painted place behind the game
+  if (LEARN[NEW[kind] || kind]) gameBackdrop(S, root, kind);    // the painted place behind the game
   const g = { kind, root, over: false };
   st.game = g;
   // each game has its own track from the existing set; the area's music returns afterwards
@@ -384,8 +386,8 @@ function minigame(S, kind) {
   };
   g.finish = finish;
   if (kind === 'line') playLine(S, root, finish);
-  else if (GAMES[kind]) playGame(S, root, kind, finish);
-  else playLearn(S, root, LEARN[kind], finish);
+  else if (GAMES[kind] && !NEW[kind]) playGame(S, root, kind, finish);
+  else playLearn(S, root, LEARN[NEW[kind] || kind], finish);
 }
 
 // ---------------------------------------------------------------- the gold arrow
@@ -413,8 +415,8 @@ const GOALS = {
   pank_met: ['london', 'pankhurst'],
   pet_done: ['london', carryTo('organizer')],
   pet_won: ['london', 'pankhurst'],
-  spot_played: ['london', 'teacher'],
-  spot_won: ['london', 'teacher'],
+  spot_played: ['london', 'cyclist'],
+  spot_won: ['london', 'cyclist'],
   fed_met: ['sydney', 'speaker'],
   wool_done: ['sydney', carryTo('grower')],
   wool_won: ['sydney', 'speaker'],

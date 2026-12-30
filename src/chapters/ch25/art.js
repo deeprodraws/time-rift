@@ -337,6 +337,15 @@ function paintKerala(scene) {
     p.block('#b8343a', 4, 8, 22, 7); p.R('#e86a5a', 5, 8, 18, 1); p.R('#2a2a2e', 9, 6, 9, 3);
     p.R('#6a6a72', 23, 1, 2, 9); p.R('#2a2a2e', 20, 1, 8, 2); p.R('#ffe8a0', 26, 5, 2, 2);
   });
+  // the rickshaw driver's own three-wheeler: black body, yellow cloth roof
+  T('c25_rickshaw', 58, 46, p => {
+    const poly = (col, q) => { for (let y = 0; y < 46; y++) { const xs = []; q.forEach(([ax, ay], i) => { const [bx, by] = q[(i + 1) % q.length]; if ((ay > y + 0.5) !== (by > y + 0.5)) xs.push(ax + (y + 0.5 - ay) / (by - ay) * (bx - ax)); }); xs.sort((a, b) => a - b); for (let i = 0; i + 1 < xs.length; i += 2) p.R(col, Math.round(xs[i]), y, Math.round(xs[i + 1]) - Math.round(xs[i]), 1); } };
+    poly('#1a1420', [[2, 8], [43, 7], [53, 25], [56, 32], [56, 39], [3, 40], [1, 34]]); poly('#3a3448', [[5, 11], [41, 10], [48, 24], [5, 24]]); poly('#6a8a8c', [[8, 13], [20, 13], [20, 22], [8, 22]]); poly('#8cb0ac', [[27, 13], [39, 13], [44, 22], [27, 22]]); p.R('#7a3438', 7, 22, 13, 5); p.R('#a84c48', 7, 22, 13, 1);
+    poly('#2a2634', [[3, 26], [16, 26], [21, 30], [31, 30], [35, 37], [38, 37], [43, 24], [51, 24], [55, 32], [55, 37], [4, 38], [2, 33]]); p.R('#4a4458', 4, 26, 12, 1); p.R('#e8b03a', 3, 32, 22, 2); p.R('#ffd870', 4, 32, 18, 1); p.R('#4a4458', 44, 25, 6, 1);
+    poly('#1a1420', [[1, 9], [5, 1], [38, 0], [46, 6], [46, 11], [1, 11]]); poly('#c8882c', [[2, 9], [5, 2], [38, 1], [45, 6], [45, 10], [2, 10]]); poly('#f0c048', [[4, 6], [6, 2], [38, 1], [43, 5], [43, 6]]); p.R('#ffe48c', 7, 2, 30, 1); for (let x = 9; x < 42; x += 8) p.R('#a8702a', x, 6, 1, 4);
+    p.R('#1a1420', 23, 10, 2, 21); p.R('#e8b03a', 3, 10, 1, 17); for (let i = 0; i < 15; i++) p.R('#c8d0d0', 44 + i * 0.5, 10 + i, 1, 1);
+    p.E('#1a1420', 12, 38, 6.5, 6.5); p.E('#1a1420', 48, 38, 6.5, 6.5); p.E('#5a5464', 12, 38, 4, 4); p.E('#5a5464', 48, 38, 4, 4); p.E('#b8b0b8', 12, 38, 2, 2); p.E('#b8b0b8', 48, 38, 2, 2); p.E('#1a1420', 54, 29, 3, 3); p.E('#ffe8a0', 54, 29, 2, 2);
+  });
   // two plastic chairs
   T('c25_chairs', 26, 18, p => { for (const [x, col] of [[1, '#3a7ac8'], [13, '#e8b030']]) { p.block(col, x, 2, 11, 8); p.block(sh(col, 0.4), x, 9, 11, 3); p.R(sh(col, -1), x + 1, 12, 1, 5); p.R(sh(col, -1), x + 9, 12, 1, 5); } });
   // a dugout canoe pulled up on the grass
@@ -491,6 +500,7 @@ export const CAST = {
   c25_tech: { skin: 'brown', tunic: '#2a4a6a', legs: '#3a3a44', hat: ballcap('#c83a34'), hair: '#1a1418', item: cable },
   c25_courier: { skin: 'brown', tunic: '#f4f1e8', legs: '#f4f1e8', hat: crop, hair: '#1a1418', moustache: '#1a1418', sash: '#c8a44a', item: sack },
   c25_organizer: { skin: 'brown', robe: '#6a3f86', top: '#f4f1e8', hat: bun, hair: '#1a1418', collar: GOLDC, item: clipboard },
+  c25_rickdriver: { skin: 'brown', tunic: '#b89048', legs: '#6a5a48', hat: crop, hair: '#1a1418', moustache: '#1a1418', collar: '#e8d8a8' },
   c25_dishman: { skin: 'dark', tunic: '#5a8a4a', legs: '#f4f1e8', hat: ballcap('#22202e'), hair: '#1a1418', moustache: '#1a1418', item: wrench },
   // the halls of world institutions
   c25_delegate: { skin: 'tan', tunic: '#2a3a5a', legs: '#2a3a5a', hat: crop, hair: '#4a4a4a', collar: '#ffffff', sash: '#6aa8e0', item: 'scroll' },

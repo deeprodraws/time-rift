@@ -1,7 +1,35 @@
 // Chapter 24 learning minigames. Facts from Stearns, World Civilizations, ch 24,
 // "A Second Global Conflict and the End of the European World Order".
 export const LEARN = {
+  // The Shadow Speaker: Indonesia between two empires. The story lines and reasons are in party/wayang-rules.js (textbook PDF pages 740 to 760).
+  wayang: {
+    party: 'wayang', mode: 'wayang', goal: 'Bring out the right shadow, and fool the officer',
+    teach: [
+      { h: 'Islands ruled from far away', t: 'Indonesia is a chain of islands in Southeast Asia. For centuries the Dutch, from a small country in Europe, ruled it. They took its riches and looked down on its people.',
+        facts: [['The Dutch', 'People of the Netherlands, in Europe.'], ['Java  (JAH-vuh)', 'Indonesia\'s most crowded island.']] },
+      { h: 'A new ruler in a few weeks', t: 'Late in 1941 Japan attacked, and in a few weeks the Dutch were beaten. Many fled. Others were marched to prison camps. People saw that their old rulers were not so strong. Japan said it had come as a fellow Asian, to set everyone free.',
+        facts: [['1942', 'Japan rules Indonesia.']] },
+      { h: 'Not free at all', t: 'The new ruler was even harsher. It needed food and oil for its war, and it forced people to work. It also used well known leaders to win over the crowds. One of them was Sukarno.',
+        facts: [['Romusha  (ROH-moo-shah)', 'The forced work for Japan.'], ['Sukarno  (soo-KAR-no)', 'A great speaker who wanted a free Indonesia.']] },
+      { h: 'The secret in the shadows', t: 'Officers followed Sukarno everywhere. So he filled his speeches with tales from the shadow puppet plays, and in them he mocked Japan as a cruel king. The crowd understood. The officers did not. Then submarines sank Japan\'s supply ships, and by 1945 it was losing. The Dutch hoped to come back.',
+        facts: [['Wayang  (WAH-yahng)', 'Indonesia\'s shadow puppet plays.']] },
+    ],
+    learn: [
+      'Japan beat the Dutch in Indonesia in a few weeks in 1942. That broke the idea that Europeans could not be beaten',
+      'Japan promised freedom, but it took food and oil and forced people to work',
+      'Sukarno used shadow puppet stories to stir up the crowds without his guards understanding',
+      'In 1945, with Japan beaten, he declared Indonesia free. The Dutch fought to get it back until 1949, and lost',
+    ],
+  },
+
   zones: {
+    party: 'press',
+    // The textbook says 1956 for Austria (page 717); most books say 1955. "Mid-1950s" is right for both.
+    teach: [
+      { h: 'Three leaders, one war', t: 'By 1943 the Second World War had raged for four years. Three big countries fought Germany together. People called them the Allies. Their leaders met to plan the end of the war.', facts: [['Roosevelt and Churchill', 'led the United States and Britain'], ['Stalin', 'ruled the Soviet Union (Russia and its neighbors)']] },
+      { h: 'Three meetings', t: 'They wanted a better peace than the angry one after the First World War.', facts: [['Tehran, 1943', 'in Iran: plan a landing in France'], ['Yalta, early 1945', 'by the Black Sea: get help against Japan'], ['Potsdam, July 1945', 'near Berlin: draw new borders']] },
+      { h: 'Friends no longer', t: 'Soviet armies now stood in Eastern Europe, and Stalin wanted to stay in charge there. Britain and the United States did not. This quarrel grew into the Cold War.', facts: [['Zone', 'a part of a country run by foreign soldiers'], ['Neutral', 'taking no side'], ['Veto', 'the right to say no and stop a plan']] },
+    ],
     mode: 'match',
     goal: 'Match each meeting or leader to what they wanted or agreed',
     left: 'Meeting or leader',
@@ -9,16 +37,16 @@ export const LEARN = {
     count: 5,
     rounds: 2,
     pairs: [
-      { a: 'Tehran, 1943', b: 'A new front in France', why: 'The Allies agreed to open a second front by landing in France.' },
-      { a: 'Yalta, 1945', b: 'Soviets to fight Japan', why: 'Stalin promised to join the Pacific war for gains in Manchuria and islands.' },
-      { a: 'Potsdam, 1945', b: 'Poland moved west', why: 'The Soviets took eastern Poland and Poland gained part of Germany.' },
-      { a: 'Franklin Roosevelt', b: 'A new United Nations', why: 'Roosevelt pushed for a new world body to keep the peace.' },
-      { a: 'Winston Churchill', b: 'A free Eastern Europe', why: 'Churchill feared Soviet rule over Poland and its neighbors.' },
-      { a: 'Joseph Stalin', b: 'Safe western borders', why: 'After huge losses, Stalin wanted friendly states on his border.' },
-      { a: 'Atlantic Charter, 1941', b: 'Choose your own rulers', why: 'Britain and the United States said all people may pick their government.' },
-      { a: 'Germany after the war', b: 'Four zones of occupation', why: 'The winners split Germany into zones, France got one too.' },
-      { a: 'Austria after the war', b: 'Divided, then neutral', why: 'Austria was divided, then united in 1956 on condition of neutrality.' },
-      { a: 'United Nations', b: 'Big powers hold a veto', why: 'The great powers on the Security Council could block any action.' },
+      { a: 'Tehran, 1943', b: 'A new front in France', why: 'The three leaders agreed to land armies in France, so that Germany had to fight on two sides at once.' },
+      { a: 'Yalta, 1945', b: 'Soviets to fight Japan', why: 'Stalin promised to join the war against Japan. In return he was promised land: Manchuria (north China) and northern islands of Japan.' },
+      { a: 'Potsdam, 1945', b: 'Poland moved west', why: 'The Soviet Union kept most of eastern Poland. To make up for it, Poland got a piece of eastern Germany.' },
+      { a: 'Franklin Roosevelt', b: 'A new United Nations', why: 'The U.S. President wanted a club of all countries that would settle quarrels by talking, not by war.' },
+      { a: 'Winston Churchill', b: 'A free Eastern Europe', why: 'Britain\'s leader feared that Stalin would control Poland and its neighbors. He wanted them free to vote.' },
+      { a: 'Joseph Stalin', b: 'Safe western borders', why: 'Germany had invaded and killed millions of Soviet people. The Soviet leader wanted friendly countries along his border.' },
+      { a: 'Atlantic Charter, 1941', b: 'Choose your own rulers', why: 'In this promise Britain and the United States said that all people may choose their own government.' },
+      { a: 'Germany after the war', b: 'Four zones of occupation', why: 'The winners cut Germany into four parts, run by the United States, Britain, the Soviet Union and France.' },
+      { a: 'Austria after the war', b: 'Divided, then neutral', why: 'The winners split Austria too. In the mid-1950s it became one free country, after it promised to take no side.' },
+      { a: 'United Nations', b: 'Big powers hold a veto', why: 'Five great powers sit in its Security Council for good. Each can say no and stop a decision: that is a veto.' },
     ],
     learn: [
       'Tehran planned the landings in France',
@@ -84,6 +112,24 @@ export const LEARN = {
       'Where few settlers lived, freedom mostly came by talks',
       'Where many settlers held the land, it came by war',
       'Ghana led the way to freedom in Africa in 1957',
+    ],
+  },
+  // The Battle of Britain: a night dogfight over London. The raids are in party/britain-raids.js.
+  britain: {
+    party: 'britain',
+    mode: 'britain',
+    goal: 'Keep London standing until morning',
+    asks: [
+      { head: 'London, 1940', fact: 'Nazi Germany sends its air force against Britain', ask: 'Who is bombing London?', yes: 'Nazi Germany', no: 'The Soviet Union' },
+      { head: 'The prime minister', fact: 'Winston Churchill leads Britain', ask: 'Who leads Britain?', yes: 'Winston Churchill', no: 'Franklin Roosevelt' },
+      { head: 'A new invention', fact: 'Radar tracks the German planes', ask: 'How can you see them coming?', yes: 'Radar', no: 'Spies in Berlin' },
+      { head: 'What Hitler wants', fact: 'He must win the sky before he can invade', ask: 'Why does Hitler need the sky?', yes: 'To invade Britain', no: 'To reach America' },
+      { head: 'The people of London', fact: 'The bombing seems to make them even braver', ask: 'What did bombing do to their spirit?', yes: 'Made it stronger', no: 'Broke it' },
+    ],
+    learn: [
+      'By 1940 Britain was the last Western democracy in Europe holding out against Nazi Germany',
+      'A smaller British air force won the Battle of Britain, helped by Winston Churchill\'s leadership, radar and the people\'s high spirits',
+      'Without control of the sky, Hitler had to give up his plan to invade Britain',
     ],
   },
 };

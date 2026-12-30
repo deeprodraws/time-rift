@@ -43,7 +43,7 @@ const readMs = s => clamp(1200 + String(s).length * 50, 3000, 7000);
 // the friends in your room. The cards below stay as the slow version: it is offered
 // after a loss, and `card: true` in a spec keeps a quiz on cards.
 export function playLearn(S, root, spec, onEnd, o = {}) {
-  if (!o.cards && partyFor(spec)) return playParty(S, root, spec, onEnd, () => playLearn(S, root, spec, onEnd, { cards: true }));
+  if (!o.cards && partyFor(spec)) return playParty(S, root, spec, onEnd, GAMES[spec.mode] && (() => playLearn(S, root, spec, onEnd, { cards: true })));      // the newest games have no card version
   const E = {
     S, root, spec, over: false, hearts: spec.hearts || 3, score: 0, streak: 0, best: 0,
     mistakes: 0, right: 0, layer: null, keys: [], ticks: [], timers: [],

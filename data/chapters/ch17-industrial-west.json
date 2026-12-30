@@ -601,11 +601,11 @@
       "done": "c17_pet_won"
      },
      {
-      "text": "Solve the schoolteacher's cards",
+      "text": "Ride to the seaside with the cyclist",
       "done": "c17_spot_played"
      },
      {
-      "text": "Talk to the schoolteacher",
+      "text": "Talk to the cyclist",
       "done": "c17_spot_won"
      }
     ],
@@ -655,7 +655,7 @@
       "done": "c17_fl_won"
      },
      {
-      "text": "Sort the diplomat's papers",
+      "text": "Hear the diplomat's warning",
       "done": "c17_sort_played"
      },
      {
@@ -1619,7 +1619,9 @@
        "talk": [
         {
          "lines": [
-          "One weaver at home makes one cloth at a time. A crew that splits the work does better. Care to try it, with your friends if you have any?"
+          "One weaver at home makes a whole cloth alone, at their own speed.",
+          "In my factory each worker does one small job, over and over, and the machine sets the pace.",
+          "It's strict, and it's the same all day. But far more cloth comes out."
          ],
          "if": [
           "c17_own_met",
@@ -1627,12 +1629,15 @@
          ],
          "mark": true,
          "do": {
-          "mod": "game:line"
-         }
+          "set": [
+           "c17_line_played"
+          ]
+         },
+         "more": true
         },
         {
          "lines": [
-          "See the difference? More cloth, but the same small job all day, and the machine sets the pace. Here, a shard for the crew."
+          "That's how factories changed work. Here, a shard for the crew."
          ],
          "if": [
           "c17_line_played",
@@ -1649,14 +1654,11 @@
         },
         {
          "lines": [
-          "Another shift? The record is waiting to be beaten."
+          "Back to work. The machine never waits."
          ],
          "if": [
           "c17_line_won"
-         ],
-         "do": {
-          "mod": "game:line"
-         }
+         ]
         },
         {
          "lines": [
@@ -2653,42 +2655,19 @@
        "talk": [
         {
          "lines": [
-          "Four cards, one does not belong. My pupils are very good at this. No pressure."
+          "Every child must go to school now. Nine in ten adults here and in America can read by 1900.",
+          "That is why the newspapers sell so well."
          ],
          "if": [
-          "c17_pet_won",
-          "!c17_spot_played"
-         ],
-         "mark": true,
-         "do": {
-          "mod": "game:spot"
-         }
-        },
-        {
-         "lines": [
-          "Full marks. Nine in ten adults here and in America can read by 1900. Take your prize.",
-          "East, across a great many waves, is Sydney."
-         ],
-         "if": [
-          "c17_spot_played",
-          "!c17_spot_won"
+          "!c17_met_teacher"
          ],
          "mark": true,
          "do": {
           "set": [
-           "c17_spot_won"
+           "c17_met_teacher"
           ],
-          "shards": 1,
           "note": "Compulsory schooling spread, and by 1900 90 to 95 percent of adults in Western Europe and the United States could read."
          }
-        },
-        {
-         "lines": [
-          "Help Mrs. Pankhurst first. Then we shall have a lesson."
-         ],
-         "if": [
-          "!c17_pet_won"
-         ]
         },
         {
          "lines": [
@@ -2753,6 +2732,45 @@
           ],
           "note": "The bicycle fad of the 1880s was the first of many consumer fads. It changed women's dress and courtship."
          }
+        },
+        {
+         "lines": [
+          "You helped Mrs. Pankhurst? Then you have earned some fun. Hop on!",
+          "My sweetheart and I rode to the sea in 1885, with my aunt right behind us. Ride it yourself. Grab what is new, and leave what is out of date."
+         ],
+         "if": [
+          "c17_pet_won",
+          "!c17_spot_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:spot"
+         }
+        },
+        {
+         "lines": [
+          "What a ride! My aunt is still angry with me. Take your prize.",
+          "East, across a great many waves, is Sydney."
+         ],
+         "if": [
+          "c17_spot_played",
+          "!c17_spot_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c17_spot_won"
+          ],
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "Help Mrs. Pankhurst first. Then we can ride to the sea."
+         ],
+         "if": [
+          "!c17_pet_won"
+         ]
         },
         {
          "lines": [
@@ -3788,7 +3806,10 @@
        "talk": [
         {
          "lines": [
-          "My papers are in a terrible muddle. Triple Alliance, Triple Entente or the Balkans? Sort them."
+          "Europe has split into two teams. Germany, Austria-Hungary and Italy are the Triple Alliance.",
+          "Britain, Russia and France are the Triple Entente. So Germany fears enemies to the east and to the west.",
+          "Germany is also building a large new navy, and that worries Britain.",
+          "And here are the Balkans, small nations freed from Ottoman rule. They fought two wars, in 1912 and 1913."
          ],
          "if": [
           "c17_fl_won",
@@ -3796,12 +3817,15 @@
          ],
          "mark": true,
          "do": {
-          "mod": "game:sort"
-         }
+          "set": [
+           "c17_sort_played"
+          ]
+         },
+         "more": true
         },
         {
          "lines": [
-          "Exactly right. Two teams of three, and one very dangerous corner of Europe.",
+          "Two teams of three, and one very dangerous corner of Europe.",
           "Here is my last shard. The rift opens on the platform when you have enough."
          ],
          "if": [

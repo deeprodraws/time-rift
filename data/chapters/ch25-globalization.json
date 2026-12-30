@@ -512,7 +512,7 @@
       "done": "c25_voices>=3"
      },
      {
-      "text": "Help the satellite engineer",
+      "text": "Talk to the satellite engineer",
       "done": "relay_played"
      },
      {
@@ -526,6 +526,14 @@
      {
       "text": "Report to the Gulf worker",
       "done": "c25_ker_done"
+     },
+     {
+      "text": "Drive for the rickshaw driver",
+      "done": "rickshaw_played"
+     },
+     {
+      "text": "Hear the rickshaw driver out",
+      "done": "rickshaw_won"
      }
     ]
    },
@@ -573,7 +581,7 @@
       "done": "c25_link>=3"
      },
      {
-      "text": "Route the containers",
+      "text": "Talk to the dock dispatcher",
       "done": "chain_played"
      },
      {
@@ -596,7 +604,7 @@
       "done": "c25_mix>=3"
      },
      {
-      "text": "Help the history writer",
+      "text": "Catch the live shows for the history writer",
       "done": "order_played"
      },
      {
@@ -1587,6 +1595,11 @@
        {
         "flat": true
        }
+      ],
+      [
+       "c25_rickshaw",
+       6,
+       13
       ]
      ],
      "moving": [
@@ -1653,7 +1666,7 @@
         },
         {
          "lines": [
-          "You heard them. Now the engineer by the old houses wants a hand with the dishes."
+          "You heard them. Now ask the engineer by the old houses how the world got so close."
          ],
          "if": [
           "c25_voices>=3",
@@ -1837,7 +1850,9 @@
        "talk": [
         {
          "lines": [
-          "Each new link made the world smaller. Lock onto each signal, then tell me which link came next."
+          "Each new link made the world smaller. First came the jet routes.",
+          "Next came satellites. A group called Intelsat runs them, for phone calls and TV all over the world.",
+          "After that came cell phones, and then the Web."
          ],
          "if": [
           "c25_voices>=3",
@@ -1845,7 +1860,9 @@
          ],
          "mark": true,
          "do": {
-          "mod": "game:relay"
+          "set": [
+           "relay_played"
+          ]
          }
         },
         {
@@ -1997,6 +2014,62 @@
        "at": [
         23,
         5
+       ]
+      },
+      {
+       "name": "Rickshaw Driver",
+       "sprite": "c25_rickdriver",
+       "talk": [
+        {
+         "lines": [
+          "The monsoon is coming in, and everyone wants to get home before the storm. I have hurt my hand!",
+          "Will you drive for me tonight? Listen to each passenger and find the right place."
+         ],
+         "if": [
+          "c25_ker_done",
+          "!rickshaw_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:rickshaw"
+         }
+        },
+        {
+         "lines": [
+          "You got them home in the dark! My grandfather would not know this town any more.",
+          "Jobs in the Gulf, phones that ring from America, songs from Japan. The whole world drives down my street."
+         ],
+         "if": [
+          "rickshaw_played",
+          "!rickshaw_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "rickshaw_won"
+          ],
+          "note": "By the early 2000s Kerala was tied to the world by jobs abroad, foreign music on TV and new things to buy. People also argued about it, from a Coca-Cola plant to a beauty contest.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "Rain or no rain, somebody always needs a ride."
+         ],
+         "if": [
+          "rickshaw_won"
+         ]
+        },
+        {
+         "lines": [
+          "Look at that sky. A big storm is on its way. Help the Gulf worker first, then come and see me."
+         ]
+        }
+       ],
+       "id": "rickdriver",
+       "at": [
+        9,
+        13
        ]
       }
      ],
@@ -4638,7 +4711,7 @@
         },
         {
          "lines": [
-          "You met the links in the chain. The dispatcher needs help routing containers."
+          "You met the links in the chain. The dispatcher can tell you what is in the containers."
          ],
          "if": [
           "c25_link>=3",
@@ -4648,7 +4721,7 @@
         },
         {
          "lines": [
-          "Every container to the right dock. By the 1980s our foreign work earned 25 to 40 percent of US company profits.",
+          "It pays well. By the 1980s, work abroad earned 25 to 40 percent of US company profits.",
           "Here, a bonus. It was in the petty cash box, glowing."
          ],
          "if": [
@@ -4798,7 +4871,9 @@
        "talk": [
         {
          "lines": [
-          "Containers are coming fast. Flip the switches and send each one to the right dock."
+          "Every container here shows why a company goes abroad.",
+          "Some companies want cheap workers and looser rules. Some want oil and minerals.",
+          "Money travels too. It goes wherever interest rates are better."
          ],
          "if": [
           "c25_link>=3",
@@ -4806,7 +4881,9 @@
          ],
          "mark": true,
          "do": {
-          "mod": "game:chain"
+          "set": [
+           "chain_played"
+          ]
          }
         },
         {
@@ -6254,7 +6331,7 @@
         },
         {
          "lines": [
-          "You see how far it spread. The writer by the shops is building a timeline."
+          "You see how far it spread. The writer by the shops is mapping how it all spread."
          ],
          "if": [
           "c25_mix>=3",
@@ -6423,7 +6500,7 @@
        "talk": [
         {
          "lines": [
-          "I am mapping how things spread. Put the events in the right order for me."
+          "I am mapping how things spread. Ride a TV satellite, and catch each live show from the right place."
          ],
          "if": [
           "c25_mix>=3",

@@ -1,0 +1,6 @@
+// Everything that moves in The Emperor's Rider on one sheet, to look at up close.
+import { canvasTex } from '../../src/fight/paint.js';
+import * as A from '../../src/minigames/party/rider-art.js';
+export const still = S => { const g = k => S.textures.get(k).getSourceImage(); A.paintLand(S); for (const k of A.KIND_KEYS) A.thing(S, k); for (let i = 0; i < 10; i++) A.heroRide(S, i); for (const i of [0, 2, 5, 7]) A.foeRide(S, i, false); A.foeRide(S, 4, true);
+  return canvasTex(S, 'still_ridersheet', 660, 560, ({ c, R }) => { R('#6a7c84', 0, 0, 660, 560); for (let i = 0; i < 10; i++) { const x = (i % 5) * 131, y = Math.floor(i / 5) * 118; c.drawImage(g('rider_h_' + i), x, y); R('#c89878', x + 4, y + 112, 122, 1); } [0, 2, 5, 7].forEach((f, i) => c.drawImage(g('rider_f_' + f), i * 131, 236)); c.drawImage(g('rider_c_4'), 524, 236);
+    A.KIND_KEYS.forEach((k, i) => c.drawImage(g('rider_t_' + k), (i % 10) * 66, 356 + Math.floor(i / 10) * 72)); for (let i = 0; i < 3; i++) c.drawImage(g('rider_cut_' + i), 480 + i * 60, 482); c.drawImage(g('rider_train'), 4, 520); c.drawImage(g('rider_t_toll_a'), 200, 500); c.drawImage(g('rider_t_toll_b'), 260, 494); c.drawImage(g('rider_tag'), 340, 520); }); };

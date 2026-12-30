@@ -2,6 +2,46 @@
 // ed., chapter 21 (Russia and Japan: Industrialization Outside the West), in
 // our own words.
 export const LEARN = {
+  // The Emperor's Rider: Japan takes the old order apart. Orders and reasons are in party/rider-rules.js (textbook PDF pages 631 to 635).
+  fog: {
+    party: 'fog', mode: 'fog', goal: 'Find the ship that carries the right answer',
+    teach: [
+      { h: 'Japan grows strong', t: 'After 1868 Japan built a modern army, and with help from Western advisors, a modern navy. In 1894 it fought China for power over Korea, the land between them, and by 1895 it had won. In 1902 Britain became its ally.',
+        facts: [['Liaodong  (lyow-DONG)', 'Land Japan won from China in 1895. Russia and others forced Japan to give it back.']] },
+      { h: 'Russia comes closer', t: 'Russia built a railway all the way from Europe to the Pacific Ocean, and began moving into Manchuria, in the north of China. Japan feared that Korea would be next.',
+        facts: [['Manchuria  (man-CHOOR-ee-uh)', 'The north of China.'], ['Trans-Siberian railway', 'It joined European Russia to the Pacific.']] },
+      { h: 'War breaks out in 1904', t: 'Japan attacked the Russian ships at Port Arthur, a harbor in China. Almost everyone thought Russia would win. But Japan had the better navy, and Russia was too far away to send help quickly.',
+        facts: [['Nicholas II', 'The last tsar, or emperor, of Russia.'], ['Baltic Sea', 'The sea in Europe the Russian fleet came from.']] },
+      { h: 'What the war changed', t: 'At Tsushima Strait the Russian fleet was crushed, and that ended the war. Angry Russians rose up in the Revolution of 1905, so the tsar had to allow a parliament. In 1910 Japan took over Korea.',
+        facts: [['Tsushima  (tsoo-SHEE-mah)', 'The water between Japan and Korea.'], ['The Duma  (DOO-mah)', 'Russia\'s new parliament.']] },
+    ],
+    learn: [
+      'Japan and Russia both wanted power in Manchuria and Korea. In 1904 they went to war over it',
+      'The Russian fleet had to come all the way from the Baltic Sea. Japan\'s better navy crushed it at Tsushima Strait, and that ended the war',
+      'Losing set off the Revolution of 1905 in Russia, and the tsar had to allow a parliament, the Duma. Japan took over Korea in 1910',
+    ],
+  },
+  rider: {
+    party: "rider",
+    mode: "rider",
+    goal: "Ride for the emperor, and cut down only what the new Japan has ended",
+    teach: [
+      { h: "The shogun falls", t: "For centuries a general called the shogun ran Japan. Lords ruled the regions under him, and samurai were their warriors. In 1868 the shogun lost power, and a new emperor took over.",
+        facts: [["Meiji  (MAY-jee)", "The new emperor's reign. It means Enlightened."], ["Shogun", "The general who used to rule. His flags and orders are over."]] },
+      { h: "One country, open for trade", t: "In 1871 the government took the regions away from the lords and sent its own officials. Then it cleared away the old rules that got in the way of buying and selling.",
+        facts: [["Guild", "A closed club of sellers. It chose who could sell. Ended."], ["Toll gate", "You had to pay to pass with goods. Ended."]] },
+      { h: "Modern ways, old heart", t: "Japan copied useful things from the West, like the calendar, the metric system and haircuts. It also built schools, post offices and railroads. But it kept its own beliefs.",
+        facts: [["Topknot", "The old samurai hairstyle. Western haircuts replaced it."], ["Shinto", "Japan's own religion. Its shrines stayed."]] },
+      { h: "The end of the samurai", t: "By 1876 the samurai were no longer a special class, and their pay had stopped. Some rose up in 1877. A new army stopped them.",
+        facts: [["The new army", "It drafted ordinary men, not only samurai."]] },
+    ],
+    learn: [
+      "For centuries a general called the shogun ran Japan, with lords under him and samurai as his warriors",
+      "In 1868 a new emperor took over. His reign is called Meiji, which means Enlightened. Officials soon replaced the lords",
+      "To grow strong, Japan freed its trade and copied Western ways. It kept its emperor, its Shinto faith and its family life",
+      "By 1876 the samurai had lost their rank and pay. Some rose up in 1877 and lost to a new army of drafted men",
+    ],
+  },
   // The staff officer in the Crimea. Three belong together, one does not.
   war: {
     mode: "spot",

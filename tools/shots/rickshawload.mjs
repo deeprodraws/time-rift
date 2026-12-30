@@ -1,0 +1,9 @@
+// node rickshawload.mjs [slowdown 4] : how long the art of Monsoon Rickshaw takes on a slow computer and one frame of play and of the ending
+import { open, ev, sleep, done, cmd } from './play.mjs';
+setTimeout(async () => { console.log('took too long'); await done(); }, 75000); process.on('unhandledRejection', async e => { console.log(String(e).slice(0, 300)); await done(); });
+await open('http://127.0.0.1:8172/tools/party.html?ch=1'); for (let i = 0; i < 100 && !(await ev('return !!(window.timeRift&&window.timeRift.scene.scenes.length&&window.__learn)')); i++) await sleep(150); await sleep(800);
+await ev(`window.A=await import('/src/minigames/party/rickshaw-art.js')`); await cmd('Emulation.setCPUThrottlingRate', { rate: +(process.argv[2] || 4) });
+console.log('art, slowed:', await ev(`const S=timeRift.scene.getScenes(true)[0],o=[],m=(n,f)=>{const a=performance.now();f();o.push(n+' '+Math.round(performance.now()-a)+' ms')};A.STEPS.forEach((f,i)=>m('step'+i,()=>f(S)));m('title',()=>A.titleTex(S));return o.join(', ')`));
+await cmd('Page.navigate', { url: 'http://127.0.0.1:8172/tools/party.html?ch=25&k=rickshaw' }); await sleep(1500);
+for (let i = 0; i < 100 && !(await ev('return !!(window.__learn&&window.__learn.party)').catch(() => 0)); i++) await sleep(200); await sleep(1500);
+console.log('frame, slowed:', await ev(`window.P=__learn.party;const R=await import('/src/minigames/party/rickshaw-rules.js'),G=timeRift;G.loop.sleep();G.scene.render=()=>{};let T=performance.now();P.lobbyAt=0;P.go();const st=(n,f)=>{for(let i=0;i<n;i++){T+=16.7;G.loop.rawDelta=f||16.7;G.step(T,16.7)}};st(260);let a=performance.now();st(200);const p=(performance.now()-a)/200;P.w.load=99;P.w.part='end';P.w.partT=0;P.lit=true;st(230);a=performance.now();st(200);return 'play '+p.toFixed(2)+' ms, ending '+((performance.now()-a)/200).toFixed(2)+' ms, phase '+P.phase+' war '+P.w.part`)); await done();

@@ -1,7 +1,5 @@
 // Chapter 28's own minigames. The action is the history:
-//   budget  sell a new nation's cocoa when the price is up, pay the state's
-//           bills, and fund roads, factories, a dam and a clinic
-//   dam     the Aswan High Dam: new fields, a booming population, parasites in
+//   dam     the Aswan High Dam: new fields, a booming population, snails in
 //           the still canals and delta soil without its silt
 //   crowd   Tehran, 1978: win over every group the shah has angered
 // Facts from Stearns, World Civilizations, ch 28, in our own words.
@@ -85,145 +83,7 @@ export function playGame(S, root, kind, onEnd) {
   return E;
 }
 
-// ---------------------------------------------------------------- 1. the budget
-
-const PROJECTS = [
-  { key: 'road', name: 'Road', cost: 22, why: 'A new road. Leaders planned roads on money from the good price years.' },
-  { key: 'clinic', name: 'Clinic', cost: 26, why: 'A clinic. Health care was one of the big promises of independence.' },
-  { key: 'factory', name: 'Factory', cost: 34, why: 'A factory. New nations hoped industry would carry their growing populations.' },
-  { key: 'dam', name: 'Dam', cost: 40, why: 'A dam. Big projects like this were the pride of the new states.' },
-];
-const YEAR_MS = 5200, YEARS = 12;
-
-function budget(E) {
-  const { S } = E;
-  E.intro = 'Press SPACE (or Sell) when the cocoa price is high. Click a project (or 1 to 4) to build it. Every year the state\'s bills are paid first.';
-  // the planning office: a chart on the wall, the warehouse, the projects board
-  E.box(MID, 106, 384, 58, 0x101418, 0.82);
-  E.add(S.add.rectangle(MID, 106, 384, 58).setStrokeStyle(1, 0x6a7a8a, 0.8));
-  for (let y = 84; y <= 128; y += 11) E.box(MID, y, 380, 1, 0x2a3440);
-  E.t(L + 4, 78, 'Cocoa price', 10, '#e0b040');
-  E.t(L + 4, 88, 'Factory goods', 10, '#9ab8d8');
-  const chart = E.add(S.add.graphics());
-  E.box(118, 160, 136, 34, 0x2a1e14, 0.85);
-  E.t(52, 145, 'Warehouse', 10, SOFT);
-  const sacks = [];
-  for (let i = 0; i < 6; i++) sacks.push(E.img(66 + i * 20, 176, 'c28_g_cocoa').setVisible(false));
-  const sell = E.button(196, 150, 54, 20, 'Sell', () => doSell());
-  const money = E.t(R - 4, 142, '', 13, GOLD, { ox: 1 });
-  const yearTxt = E.t(R - 4, 158, '', 11, SOFT, { ox: 1 });
-  const billTxt = E.t(R - 4, 172, '', 10, '#e0a090', { ox: 1 });
-  const cards = PROJECTS.map((p, i) => {
-    const x = 92 + i * 96, y = 202;
-    const bg = E.box(x, y, 88, 24, 0x1a1e26, 0.9).setStrokeStyle(1, 0x5a6470);
-    E.img(x - 30, y + 11, 'c28_g_' + p.key);
-    const t = E.t(x - 16, y - 9, `${i + 1}. ${p.name}`, 10, INK);
-    const c = E.t(x - 16, y + 1, '', 10, GOLD);
-    bg.setInteractive({ useHandCursor: true }).on('pointerdown', () => build(i));
-    return { p, bg, t, c, built: false };
-  });
-  let cash = 10, stock = 2, grow = 0, clock = 0, year = 1, built = 0, hist = [], made = [], said = {};
-  const trend = () => 8.2 - 3.8 * (year - 1) / (YEARS - 1);          // export prices slide over time
-  const goods = () => 1 + 0.06 * (year - 1);                          // what you buy costs more
-  let price = trend();
-  const bills = () => Math.round(9 + year * 0.6);
-  const cost = p => Math.round(p.cost * goods());
-  const once = (k, s, col) => { if (said[k]) return; said[k] = 1; E.say(s, col || SOFT); };
-  const show = () => {
-    money.setText(`Treasury ${cash}`);
-    yearTxt.setText(`Year ${Math.min(year, YEARS)} of ${YEARS}`);
-    billTxt.setText(`Bills each year ${bills()}`);
-    sacks.forEach((s, i) => s.setVisible(i < stock));
-    cards.forEach(c => {
-      c.c.setText(c.built ? 'Built' : `Cost ${cost(c.p)}`).setColor(c.built ? GOOD : cash >= cost(c.p) ? GOLD : '#8a8a90');
-      c.bg.setStrokeStyle(1, c.built ? 0x7ac05a : cash >= cost(c.p) ? 0xffe6a8 : 0x5a6470);
-    });
-  };
-  const draw = () => {
-    chart.clear();
-    const X = i => L + 6 + i * (372 / 59), Y = v => 128 - (v - 1) * 4;
-    chart.lineStyle(1, 0x9ab8d8, 0.9);
-    chart.beginPath();
-    made.forEach((v, i) => (i ? chart.lineTo(X(i), Y(v)) : chart.moveTo(X(i), Y(v))));
-    chart.strokePath();
-    chart.lineStyle(2, 0xe0b040, 1);
-    chart.beginPath();
-    hist.forEach((v, i) => (i ? chart.lineTo(X(i), Y(v)) : chart.moveTo(X(i), Y(v))));
-    chart.strokePath();
-    if (hist.length) chart.fillStyle(0xffe6a8, 1).fillCircle(X(hist.length - 1), Y(hist[hist.length - 1]), 2.5);
-  };
-  const doSell = () => {
-    if (E.over || !stock) return;
-    const got = Math.round(stock * price);
-    cash += got; stock = 0;
-    sfx.play('pickup');
-    burst(S, 196, 150, 0xe0b040, 8, 18);
-    if (price >= trend() + 1.5) E.good(`Sold high for ${got}. Planners counted on years like this one.`);
-    else if (price <= trend() - 1.5) E.say(`Sold low for only ${got}. Prices of crops like cocoa swing widely.`, BAD);
-    else E.say(`Sold for ${got}.`, SOFT);
-    show();
-  };
-  const build = i => {
-    const c = cards[i];
-    if (E.over || !c || c.built) return;
-    if (cash < cost(c.p)) { E.say('Not enough in the treasury yet. Sell when the price is high.', BAD); return; }
-    cash -= cost(c.p); c.built = true; built++;
-    sfx.play('phase');
-    burst(S, c.bg.x, c.bg.y, 0x7ac05a, 10, 22);
-    E.good(c.p.why);
-    show();
-    if (built >= PROJECTS.length) E.win();
-  };
-  E.key = code => {
-    if (code === 'Space' || code === 'Enter') doSell();
-    const m = /^Digit([1-4])$/.exec(code);
-    if (m) build(Number(m[1]) - 1);
-  };
-  E.tick = dt => {
-    clock += dt; grow += dt;
-    // the price: a slow slide plus the swings of the world market
-    const t = clock / 1000;
-    price = Math.max(1.5, trend() + 2.6 * Math.sin(t * 1.15) + 1.1 * Math.sin(t * 2.7 + 1));
-    if (grow > 900) {
-      grow = 0;
-      if (stock < 6) stock++;
-      else once('full', 'The warehouse is full. Crops sitting too long earn nothing.', SOFT);
-      hist.push(price); made.push(4 * goods());
-      if (hist.length > 60) { hist.shift(); made.shift(); }
-      draw(); show();
-    }
-    if (year >= 3) once('slide', 'Look at the lines. Crop prices fall over time, while factory goods cost more.');
-    if (clock >= year * YEAR_MS) {
-      year++;
-      cash -= bills();
-      floatText(R - 40, 186, `Officials, schools, public works: -${bills()}`);
-      if (cash < 0) {
-        cash = 0;
-        show();
-        if (!E.bad('A slump left too little to pay the bills. The country falls into debt.')) return;
-      } else once('bills', 'Little was left once officials were paid and schools and public works were funded.');
-      if (year > YEARS) {
-        E.hearts = 1;
-        E.bad('Twelve years are up with plans still unfinished, as in many new nations.');
-        return;
-      }
-      show();
-    }
-  };
-  const floatText = (x, y, s) => {
-    const t = E.t(x, y, s, 9, '#e0a090', { ox: 1 });
-    S.tweens.add({ targets: t, y: y - 10, alpha: 0, duration: 1400, onComplete: () => t.destroy() });
-  };
-  draw(); show();
-  // the robot: a good sale, then the next project
-  E.act = () => {
-    cash += 45; show();
-    const i = cards.findIndex(c => !c.built);
-    if (i >= 0) build(i);
-  };
-}
-
-// ---------------------------------------------------------------- 2. the Aswan High Dam
+// ---------------------------------------------------------------- 1. the Aswan High Dam
 
 const COLS = 7;
 const DAM_MS = 60000;
@@ -352,7 +212,7 @@ function dam(E) {
   E.act = () => { clock = Math.min(DAM_MS, clock + DAM_MS / 3); food = 20; };
 }
 
-// ---------------------------------------------------------------- 3. the crowd
+// ---------------------------------------------------------------- 2. the crowd
 
 const GROUPS = [
   { key: 'c28_irstudent', name: 'the middle classes', g: 'His rule is harsh and he jails anyone who objects.',
@@ -463,11 +323,6 @@ function crowd(E) {
 }
 
 export const GAMES = {
-  budget: {
-    goal: 'Fund all four projects in twelve years. Sell your cocoa when the price is high',
-    learn: ['New nations lived on two or three exports like cocoa, coffee or copper', 'Their prices swung widely and fell against factory goods', 'Plans made in good years left countries in debt when prices slumped'],
-    play: budget,
-  },
   dam: {
     goal: 'Feed Egypt through the 1960s with the new Aswan High Dam',
     learn: ['The Aswan Dam was the cornerstone of Nasser\'s plans', 'A booming population cancelled out the new farmland', 'Parasites spread and the delta lost its rich silt, so many called it a fiasco'],

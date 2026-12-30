@@ -241,7 +241,7 @@ function stations(S) {
 // ---------------------------------------------------------------- minigames
 
 const OWNERS = { rail: 'engineer', reel: 'minister', war: 'staff', tsar: 'zdoctor', who: 'striker', ships: 'boatman', meiji: 'oldsam', compare: 'fukuzawa' };
-const TITLES = { rail: 'Lay the line', reel: 'Silk for machines', war: 'The lost war', tsar: "The tsar's chair", who: 'Who is who?', ships: 'The black ships', meiji: 'The Meiji years', compare: 'Two roads to industry' };
+const TITLES = { rail: 'Lay the line', reel: 'Silk for machines', war: 'The lost war', tsar: "The tsar's chair", who: 'Who is who?', ships: 'The black ships', meiji: 'The Emperor\'s Rider', compare: 'Lights in the Fog' };
 
 function minigame(S, kind) {
   const st = S.c21;
@@ -272,7 +272,10 @@ function minigame(S, kind) {
     });
   };
   g.finish = finish;
-  if (GAMES[kind]) GAMES[kind](S, root, finish);
+  // The old samurai's ride is a party game now; the old one is kept but not used
+  if (kind === 'meiji') playLearn(S, root, LEARN.rider, finish);
+  else if (kind === 'compare') playLearn(S, root, LEARN.fog, finish);      // the old sorting cards are kept but not used
+  else if (GAMES[kind]) GAMES[kind](S, root, finish);
   else playLearn(S, root, LEARN[kind], finish);
 }
 

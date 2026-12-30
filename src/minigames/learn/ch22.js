@@ -1,6 +1,45 @@
 // Chapter 22 learning minigames. Facts from Stearns, World Civilizations, ch 22,
 // "Descent into the Abyss: World War I and the Crisis of the European Global Order".
 export const LEARN = {
+  // Taxis of Paris: how the war began, and how Paris was saved. The news and reasons are in party/taxi-rules.js (textbook PDF pages 672 to 675).
+  mapcut: {
+    party: 'mapcut', mode: 'mapcut', goal: 'Cut the new countries out of the old empires',
+    teach: [
+      { h: 'Three leaders in Paris', t: 'World War I ended in 1918. In 1919 the winners met in Paris to make peace. Three men had the most say: Wilson of the United States, Clemenceau of France and Lloyd George of Britain. Wilson said that people should choose their own rulers.',
+        facts: [['Germany', 'It was blamed for the war and had to pay. It had no say.'], ['Russia', 'It had a revolution, so nobody invited it.']] },
+      { h: 'New countries in Europe', t: 'Austria-Hungary, a big empire in the middle of Europe, was broken into pieces. Another land, lost for a long time, came back.',
+        facts: [['Poland', 'Back again, between Germany and Russia.'], ['Czechoslovakia  (chek-oh-slow-VAH-kee-uh)', 'Long and thin, north of Austria and Hungary.'], ['Yugoslavia  (yoo-go-SLAH-vee-uh)', 'By the sea. The war began here, in Sarajevo.']] },
+      { h: 'The end of the Ottomans', t: 'The Ottoman Empire had ruled much of the Middle East. It lost the war, and only its center was left. A soldier named Ataturk drove out a Greek army and made it a republic by 1923.',
+        facts: [['Turkey', 'What was left of the Ottoman Empire.'], ['Egypt', 'By the Nile. In 1919 crowds rose up against British rule.']] },
+      { h: 'A broken promise', t: 'Arabs had helped fight the Ottomans because Britain promised them freedom. After the war Britain and France split the Arab lands instead. They called them mandates, but they were really colonies.',
+        facts: [['Syria', 'Taken by France. Its old city is Damascus.'], ['Iraq', 'Taken by Britain. Its city is Baghdad.'], ['Palestine', 'Taken by Britain, which also promised Jews a homeland there.']] },
+    ],
+    learn: [
+      'In 1919 Wilson, Clemenceau and Lloyd George led the peace talks in Paris. Germany got the blame and had no say',
+      'Austria-Hungary was broken up. Czechoslovakia, Hungary and Yugoslavia were new, and Poland came back',
+      'Britain had promised the Arabs freedom. Instead Britain and France took Syria, Iraq and Palestine as mandates',
+    ],
+  },
+  taxi: {
+    party: 'taxi', mode: 'taxi', goal: 'Tell true news from false, and get the soldiers to the front',
+    teach: [
+      { h: 'A shot in Sarajevo', t: 'In June 1914 a young Serb shot Archduke Franz Ferdinand, who was next in line to rule the empire of Austria-Hungary. It happened in Sarajevo, a city that empire ruled. Austria-Hungary wanted to punish Serbia.',
+        facts: [['Sarajevo  (sah-rah-YAY-vo)', 'Where the archduke was shot.'], ['Gavrilo Princip  (PRIN-tsip)', 'The Serb who shot him.']] },
+      { h: 'Friends pull in friends', t: 'Germany promised to stand behind Austria-Hungary, whatever it did. Russia stood up for Serbia. So one murder turned into a war between two big teams.',
+        facts: [['Triple Entente  (on-TONT)', 'France, Britain and Russia.'], ['Central Powers', 'Germany and Austria-Hungary.'], ['Italy', 'Germany\'s partner on paper. It stayed out in 1914.']] },
+      { h: 'Germany rushes at France', t: 'Germany did not want to fight France and Russia at once. Its plan was to beat France first, fast, and then turn on slow Russia. The quick way in was through Belgium, which had taken no side.',
+        facts: [['Britain', 'Joined the war to defend Belgium.'], ['Japan', 'Was Britain\'s partner, so it joined too.']] },
+      { h: 'The plan goes wrong', t: 'The Belgians fought back and slowed the Germans down. Then Russia attacked sooner than anyone expected, so Germany had to send men east. The Germans near Paris were far from their trains, tired and short of food. Now it is September, and Paris needs every soldier. Even the taxis help.',
+        facts: [['The Marne  (MARN)', 'The river near Paris where France made its stand.']] },
+    ],
+    learn: [
+      'France, Britain and Russia were the Triple Entente. Germany and Austria-Hungary led the Central Powers',
+      'Germany tried to beat France first by going through Belgium, and that brought Britain into the war',
+      'Belgium fought back, Russia attacked early, and the German army grew tired far from its trains',
+      'At the Marne in September 1914 the Germans were stopped. Paris was saved, and both sides dug trenches',
+    ],
+  },
+
   sides: {
     mode: 'sort',
     goal: 'Which side of the war does each belong to?',
@@ -28,6 +67,17 @@ export const LEARN = {
   },
 
   peace: {
+    party: 'paper',
+    teach: [
+      { h: 'Everybody comes to Paris', t: 'In November 1918 the First World War ended. At least 10 million soldiers were dead. In 1919 the winners met in Paris to write the peace. Three men decided almost everything.',
+        facts: [['Clemenceau  (klem-on-SO)', 'Leader of France. Germany should pay.'], ['Lloyd George', 'Leader of Britain. He stood in the middle.'], ['Woodrow Wilson', 'U.S. president. Peoples should choose their rulers.']] },
+      { h: 'A peace without the losers', t: 'Germany had lost. Its men had no say in the treaty, the written peace. At the signing they even had to come in by the servants\' door.',
+        facts: [['Treaty of Versailles  (vair-SIGH)', 'The peace with Germany.'], ['Delegates', 'People sent to speak for their country.']] },
+      { h: 'Who was turned away', t: 'People from Asia and the Middle East came with great hopes. Wilson\'s words had sounded like freedom for all. But the winners kept their colonies, the lands they ruled far away, and even took more.',
+        facts: [['Ho Chi Minh  (hoh chee MIN)', 'Young, and later the leader of Vietnam.'], ['Shandong  (shahn-DOONG)', 'A part of China that Japan had taken.']] },
+      { h: 'A shaky peace', t: 'Wilson\'s great plan was a club of countries that would keep the peace. His own country never joined. Even in 1919, people who looked closely saw that this peace would not work.',
+        facts: [['League of Nations', 'The new club of countries.'], ['Bolsheviks  (BOWL-shuh-viks)', 'Communists who had taken power in Russia.']] },
+    ],
     mode: 'match',
     goal: 'Match each name to what they wanted or did in 1919',
     left: 'Name',
@@ -35,16 +85,16 @@ export const LEARN = {
     count: 5,
     rounds: 2,
     pairs: [
-      { a: 'Clemenceau', b: 'Huge German payments', why: 'The French premier pushed to make Germany pay heavily.' },
-      { a: 'Lloyd George', b: 'Tried to mediate', why: 'The British prime minister feared a weak Germany might turn communist.' },
-      { a: 'Woodrow Wilson', b: 'Self-determination', why: 'He called for it, but meant mainly white groups such as Poles.' },
-      { a: 'German delegates', b: 'Had no say at all', why: 'The treaty was dictated to them without negotiation.' },
-      { a: 'Japan', b: 'Antiracist clause', why: 'Japan proposed it, and the big three kept it out.' },
-      { a: 'Ho Chi Minh', b: 'Refused a hearing', why: 'The young Vietnamese leader was rudely turned away.' },
-      { a: 'China', b: 'Protection for Shandong', why: 'China\'s plea about Japan and Shandong was dismissed.' },
-      { a: 'Arabs', b: 'Promised independence', why: 'Britain and France divided the Arab lands anyway.' },
-      { a: 'U.S. Congress', b: 'Rejected the League', why: 'Congress voted down the League clauses.' },
-      { a: 'Russian Bolsheviks', b: 'Not even invited', why: 'The new Russian leaders were treated as outcasts.' },
+      { a: 'Clemenceau', b: 'Huge German payments', why: 'Clemenceau led France, which had lost so much in the war. He wanted Germany to take the blame and pay.' },
+      { a: 'Lloyd George', b: 'Tried to mediate', why: 'Lloyd George, the British prime minister, stood between Clemenceau and Wilson. He feared a broken Germany might turn communist.' },
+      { a: 'Woodrow Wilson', b: 'Self-determination', why: 'Wilson, the U.S. president, said peoples should choose their own rulers. But he meant white groups like the Poles, not Arabs or Vietnamese.' },
+      { a: 'German delegates', b: 'Had no say at all', why: 'The Germans could not help write the treaty, change it or say no. The winners simply told them what it said.' },
+      { a: 'Japan', b: 'Antiracist clause', why: 'Japan asked for a line in the treaty against racism. The leaders of the U.S., Britain and France kept it out.' },
+      { a: 'Ho Chi Minh', b: 'Refused a hearing', why: 'Vietnam belonged to France. Its later leader, Ho Chi Minh, asked to speak with President Wilson, and was rudely sent away.' },
+      { a: 'China', b: 'Protection for Shandong', why: 'Japan had taken Shandong, a part of China. China asked for help to get it safe again, and was told no.' },
+      { a: 'Arabs', b: 'Promised independence', why: 'Britain had promised the Arabs their own lands if they helped in the war. Then Britain and France divided those lands.' },
+      { a: 'U.S. Congress', b: 'Rejected the League', why: 'The League of Nations was a new club of countries to keep the peace. The lawmakers of the U.S. voted against it.' },
+      { a: 'Russian Bolsheviks', b: 'Not even invited', why: 'The Bolsheviks were communists who had just taken power in Russia. The other countries wanted nothing to do with them.' },
     ],
     learn: [
       'Germany could not negotiate the Treaty of Versailles',

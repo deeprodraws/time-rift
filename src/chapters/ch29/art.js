@@ -747,6 +747,8 @@ const wrench = (P) => { P('#8a94a0', 21, 14, 1, 10); P('#8a94a0', 20, 13, 3, 2);
 const mask = (P) => { P('#2a2a30', 20, 6, 4, 6); P('#ffb060', 21, 8, 2, 1, true); };
 
 export const CAST = {
+  c29_birdgirl: { skin: 'tan', tunic: '#b85a4a', legs: '#4a5a7a', hat: 'longhair', hair: '#1a1018', tresses: '#1a1018', kid: true },
+  c29_trucker: { skin: 'tan', tunic: '#5a6248', legs: '#4a4a3e', hat: 'cap', hatCol: '#4a5238', beard: '#b8b4b0', old: true },
   // Tokyo
   c29_clerk: { skin: 'tan', tunic: '#3a3e4a', legs: '#2a2c34', hat: 'bald', collar: '#ffffff', item: 'book' },
   c29_farmer: { skin: 'tan', tunic: '#7a6a52', legs: '#5a4630', hat: 'kasa', sash: '#3a2a22', item: 'staff' },

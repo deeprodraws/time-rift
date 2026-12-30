@@ -517,7 +517,7 @@
       "done": "c24_why>=3"
      },
      {
-      "text": "Keep the street dark",
+      "text": "Fly in the Battle of Britain",
       "done": "blackout_played"
      },
      {
@@ -570,7 +570,7 @@
       "done": "c24_pac>=3"
      },
      {
-      "text": "Find the enemy carriers",
+      "text": "Hear the commander's report",
       "done": "carrier_played"
      },
      {
@@ -667,7 +667,7 @@
       "done": "c24_roads>=3"
      },
      {
-      "text": "Sort the roads to freedom",
+      "text": "Fool the officers in the shadow play",
       "done": "roads_played"
      },
      {
@@ -1889,7 +1889,7 @@
         },
         {
          "lines": [
-          "Now you know how it came. Tonight you can help. Keep the street dark and get people to the shelter."
+          "Now you know how it came. Tonight you can help. A fighter plane is waiting. Stop the bombers and keep London standing until morning."
          ],
          "if": [
           "c24_why>=3",
@@ -1897,12 +1897,12 @@
          ],
          "mark": true,
          "do": {
-          "mod": "game:blackout"
+          "mod": "game:britain"
          }
         },
         {
          "lines": [
-          "Good work on the street. The radar hut and the searchlight need two sharp people. Find them by the hut."
+          "Good flying. London is still standing. The radar hut and the searchlight need two sharp people. Find them by the hut."
          ],
          "if": [
           "blackout_played",
@@ -3971,7 +3971,9 @@
         },
         {
          "lines": [
-          "Scout planes up. Their carriers are out there somewhere in this weather. Find them first."
+          "At Pearl Harbor, Japan missed our carriers, the ships that launch planes. They were out at sea.",
+          "We fought the Japanese fleet to a standoff in the Coral Sea. Nobody clearly won.",
+          "Then, off Midway Island, we beat their carriers for good. Now we have the upper hand in the air and at sea."
          ],
          "if": [
           "c24_pac>=3",
@@ -3979,8 +3981,11 @@
          ],
          "mark": true,
          "do": {
-          "mod": "game:carrier"
-         }
+          "set": [
+           "carrier_played"
+          ]
+         },
+         "more": true
         },
         {
          "lines": [
@@ -8538,7 +8543,7 @@
        "talk": [
         {
          "lines": [
-          "Hear the four in the hall, then sort the roads. Where settlers held the land, freedom came hard."
+          "Now hear how Indonesia began its road. Under Japanese rule, Sukarno hid the truth in shadow puppet tales. Help him tell them."
          ],
          "if": [
           "c24_roads>=3",
@@ -8551,7 +8556,7 @@
         },
         {
          "lines": [
-          "Where few settlers lived, freedom mostly came by talks. Where many did, it came by war."
+          "Indonesia declared itself free in 1945, then fought the Dutch until 1949. In Africa, freedom mostly came by talks where few settlers lived, and by war where many did."
          ],
          "if": [
           "roads_played"

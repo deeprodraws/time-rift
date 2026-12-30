@@ -2,6 +2,42 @@
 // (Stearns, World Civilizations, 8th ed., chapter 19, "The Consolidation of
 // Latin America, 1810-1920"). Each comment names the section it comes from.
 export const LEARN = {
+  // Over the Andes. What each stranger says, and why, is in party/andes.js (textbook PDF pages 559 to 562).
+  andes: {
+    party: 'andes',
+    mode: 'andes',
+    goal: 'Lead the army over the Andes to Chile',
+    teach: [
+      { h: 'Who rules us now?', t: "In 1808 France's ruler Napoleon put his own brother on Spain's throne. Many people in Spanish America began to ask: why should we obey Spain at all? They were tired of its taxes and its trade rules.",
+        facts: [['Junta', 'A group that takes over the government. Many said they ruled for the Spanish king, but really ruled for themselves.'], ['Creoles', 'People of Spanish descent who were born in America. Many leaders of independence were Creoles.']] },
+      { h: 'Over the mountains', t: 'By 1817 Argentina has broken away, but Spanish forces still hold Chile. General San Martín leads his army across the Andes, very high mountains, to help set Chile free.',
+        facts: [['Royalists', "People on the Spanish king's side. Some were officials, some were rich people who feared a revolt of the poor."], ['San Martín', 'The general from Argentina who helped free Chile, and later Peru.']] },
+    ],
+    learn: [
+      'San Martín led an army over the Andes and helped free Chile in 1817 and 1818',
+      'Some people wanted freedom from Spain. Others stayed loyal to the king, often because they feared losing what they had',
+      'By 1825 all of Spanish South America was independent',
+    ],
+  },
+
+  // Last Gaucho Ride. The year by year facts are in party/gaucho.js (textbook PDF pages 571 to 576 and 582).
+  gaucho: {
+    party: 'gaucho',
+    mode: 'gaucho',
+    goal: 'Rope the cattle, then beat the train',
+    teach: [
+      { h: 'Riders of the plains', t: "After breaking away from Spain, Argentina is mostly wide, open grassland. Gauchos ride there and work for the ranchers, who sell hides and salted meat overseas. In the 1830s a strongman named Rosas rules, and the gauchos are loyal to him.",
+        facts: [['Pampas', 'The flat, grassy plains around the city of Buenos Aires.'], ['Gaucho', 'A horseman of the pampas who looked after cattle.']] },
+      { h: 'Here comes the railroad', t: "Later presidents want Argentina to be more like Europe. President Sarmiento thinks the gaucho way of life holds the country back. By 1890, railroads and a flood of newcomers from Europe have filled the plains. The gauchos lose their place, and the native peoples are pushed far south.",
+        facts: [['Sarmiento', 'President from 1868 to 1874. He pushed for schools, railroads and newcomers.'], ['Telegraph', 'Sends messages along a wire in minutes.']] },
+    ],
+    learn: [
+      'Gauchos were the horsemen of the pampas. They worked for ranchers and backed strongmen like Rosas',
+      'President Sarmiento wanted railroads, schools and European newcomers, and saw gaucho life as "barbarism"',
+      'By 1890 railroads, farms and a flood of newcomers had ended the gauchos\' way of life',
+    ],
+  },
+
   // The liberal lawyer in Mexico, 1867. Send each idea to the side that held it.
   sides: {
     mode: "sort",

@@ -334,10 +334,10 @@ function stations(S) {
 // ---------------------------------------------------------------- minigames
 
 // Who runs each game, its title, and the painting behind it.
-const OWNERS = { java: 'mapmaker', plan: 'clive', reform: 'teacher', rising: 'scribe', veld: 'elder', kinds: 'mteacher' };
+const OWNERS = { java: 'mapmaker', plan: 'clive', reform: 'teacher', rising: 'scribe', veld: 'elder', kinds: 'mteacher', congo: 'boatman' };
 const TITLES = {
   java: 'How a company took an island', plan: 'Plassey: won before it began', reform: "The schoolmaster's lesson",
-  rising: 'The rising of 1857', veld: 'Hold the border of Zululand', kinds: 'The steamer and the two colonies',
+  rising: 'The rising of 1857', veld: 'Hold the border of Zululand', kinds: 'The steamer and the two colonies', congo: "The Rubber King's Secret",
 };
 const BACKDROPS = { java: 'c18_bg_java', reform: 'c18_bg_reform', rising: 'c18_bg_rising' };
 
@@ -405,6 +405,8 @@ const GOALS = {
   'c18_natal>=3': ['natal', unheard('redcoat', 'boer', 'engineer')],
   c18_veld_played: ['natal', 'elder'],
   c18_veld_won: ['natal', 'induna'],
+  c18_congo_played: ['natal', 'boatman'],
+  c18_congo_won: ['natal', 'boatman'],
   c18_planter_met: ['honolulu', 'planter'],
   c18_cane_done: ['honolulu', haul('worker')],
   c18_cane_won: ['honolulu', 'planter'],

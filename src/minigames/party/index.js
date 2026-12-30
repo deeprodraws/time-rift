@@ -21,6 +21,43 @@ import { elephants } from './elephants.js';
 import { bigdig } from './bigdig.js';
 import { dragon } from './dragon.js';
 import { express } from './express.js';
+import { paper } from './paper.js';
+import { mural } from './mural.js';
+import { press } from './press.js';
+import { crane } from './crane.js';
+import { orbit } from './orbit.js';
+import { futbol } from './futbol.js';
+import { canoe } from './canoe.js';
+import { homer } from './homer.js';
+import { wall } from './wall.js';
+import { nation } from './nation.js';
+import { city } from './city.js';
+import { spy } from './spy.js';
+import { march } from './march.js';
+import { britain } from './britain.js';
+import { harbor } from './harbor.js';
+import { tower } from './tower.js';
+import { rider } from './rider.js';
+import { taxi } from './taxi.js';
+import { wayang } from './wayang.js';
+import { live } from './live.js';
+import { fog } from './fog.js';
+import { mapcut } from './mapcut.js';
+import { rickshaw } from './rickshaw.js';
+import { korea } from './korea.js';
+import { sparrows } from './sparrows.js';
+import { midnight } from './midnight.js';
+import { moscow } from './moscow.js';
+import { oil } from './oil.js';
+import { havana } from './havana.js';
+import { berlin } from './berlin.js';
+import { flight } from './flight.js';
+import { canton } from './canton.js';
+import { andes } from './andes.js';
+import { bikes } from './bikes.js';
+import { gaucho } from './gaucho.js';
+import { congo } from './congo.js';
+import { bastille } from './bastille.js';
 import { txt, button } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
 import { W } from '../../config.js';
@@ -28,7 +65,7 @@ import { W } from '../../config.js';
 // One game at a time: only a chapter spec that names its game (party: 'camps') is
 // played this way. The rest stay on their cards until D has tried and liked each one.
 // barber (Peter's Beard Shop) is parked: D found it too goofy. No chapter names it.
-const GAMES = { camps, canals, carts, siege, stars, fleet, coffee, barber, snow, castle, airmail, elephants, bigdig, dragon, express };
+const GAMES = { tower, rider, taxi, wayang, live, fog, mapcut, rickshaw, canton, andes, bikes, congo, bastille, gaucho, korea, sparrows, midnight, moscow, oil, havana, berlin, flight, harbor, spy, march, britain, camps, canals, carts, siege, stars, fleet, coffee, barber, snow, castle, airmail, elephants, bigdig, dragon, express, crane, orbit, futbol, canoe, homer, wall, nation, city, paper, mural, press };
 // First drafts, parked. The dev page tools/party.html?all=1 can still open them.
 const DRAFTS = { match: () => floor, spot: () => floor, order: () => dash, sort: () => haul, lanes: s => (s.scene ? null : slash) };
 export const partyFor = spec => {

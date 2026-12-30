@@ -11,7 +11,7 @@
 //             sit the exam
 //   nagasaki  Japan closes its doors: work the harbor gate, visit Deshima and
 //             put the story of the three unifiers in order
-// The monsoon, monopoly and harbor games are this chapter's own (games.js); the
+// The monsoon and monopoly games are this chapter's own (games.js), and the harbor cannon is party/harbor.js; the
 // exam and the unifiers are learning templates (src/minigames/learn/ch16.js).
 // The look of each place is in scenery.js.
 //
@@ -243,7 +243,7 @@ function stations(S) {
 // ---------------------------------------------------------------- minigames
 
 const OWNERS = { zones: 'headman', sail: 'dutch', exam: 'examiner', unify: 'veteran', harbor: 'magistrate' };
-const TITLES = { zones: 'Ride the monsoon', sail: 'The spice monopoly', harbor: 'The harbor gate', exam: 'The Ming exam', unify: 'Japan united, Japan closed' };
+const TITLES = { zones: 'Ride the monsoon', sail: 'The spice monopoly', harbor: 'Last Ship to Nagasaki', exam: 'The Ming exam', unify: 'Japan united, Japan closed' };
 
 function minigame(S, kind) {
   const st = S.c16;
@@ -270,7 +270,7 @@ function minigame(S, kind) {
     });
   };
   g.finish = finish;
-  if (GAMES[kind]) playGame(S, root, kind, finish);
+  if (GAMES[kind] && !LEARN[kind]) playGame(S, root, kind, finish);
   else playLearn(S, root, LEARN[kind], finish);
 }
 

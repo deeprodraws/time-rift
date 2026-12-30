@@ -587,7 +587,7 @@
       "done": "la_news>=3"
      },
      {
-      "text": "Ring the bell for Hidalgo",
+      "text": "Hear the Creole's news",
       "done": "la_sparks_played"
      },
      {
@@ -952,7 +952,7 @@
         },
         {
          "lines": [
-          "So you have heard the news of the Atlantic world. The Creole by the fountain likes to test people on it. Go and see him."
+          "So you have heard the news of the Atlantic world. The Creole by the fountain can tell you what it means here."
          ],
          "if": [
           "la_news>=3",
@@ -1006,7 +1006,9 @@
         {
          "lines": [
           "We Creoles are whites born here in America. We have begun to question how Spain runs things.",
-          "You have heard the news from abroad? So has all of New Spain. Ring the Father's bell and see who answers."
+          "Revolutions in North America, France and Haiti gave us ideas.",
+          "Now, in 1810, Father Hidalgo is calling Indians and mestizos to rise. Mestizos have both Indian and Spanish family.",
+          "But many Creoles fear a rising of the poor. I think some of them will turn away from him."
          ],
          "if": [
           "la_news>=3",
@@ -1014,8 +1016,11 @@
          ],
          "mark": true,
          "do": {
-          "mod": "game:sparks"
-         }
+          "set": [
+           "la_sparks_played"
+          ]
+         },
+         "more": true
         },
         {
          "lines": [
@@ -1028,7 +1033,7 @@
         },
         {
          "lines": [
-          "The square is full. Go and speak with Father Hidalgo."
+          "Go and speak with Father Hidalgo."
          ],
          "if": [
           "la_sparks_played",
@@ -1535,7 +1540,7 @@
         {
          "lines": [
           "I carry word between the armies. Bolivar in the north, San Martin here, and in Brazil a prince named Pedro.",
-          "The general needs someone to lead a column over the pass. Watch the food, the men and their spirit."
+          "The general needs someone to lead a column over the pass. People on the road will offer you help. Some of them still serve the king."
          ],
          "if": [
           "la_packs_won",

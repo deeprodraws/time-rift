@@ -10,7 +10,7 @@
 //   cairo       1882: carry cotton to the Nile boat, then try to rule Egypt
 //   sudan       1898: hear three people of the Mahdist state, then find the
 //               odd one out
-//   canton      1839: carry opium chests to Lin Zexu's yard, then guard the river
+//   canton      1839: carry opium chests to Lin Zexu's yard, then run the roofs of Canton (party/canton.js)
 //   beijing     1900: hear three voices of the late Qing, then match the names
 // Three games are made for this chapter (games.js), three use the shared
 // learning templates (src/minigames/learn/ch20.js).
@@ -326,7 +326,7 @@ function stations(S) {
 const OWNERS = { kettles: 'agent', reforms: 'editor', khedive: 'treasurer', mahdi: 'judge', opium: 'rpilot', names: 'examiner' };
 const TITLES = {
   kettles: 'The secret army', reforms: 'The cracking palace', khedive: 'Rule Egypt',
-  mahdi: 'The Mahdist state', opium: 'The river watch', names: 'Names of the Qing',
+  mahdi: 'The Mahdist state', opium: 'Rooftops of Canton', names: 'Names of the Qing',
 };
 
 function minigame(S, kind) {
@@ -334,7 +334,7 @@ function minigame(S, kind) {
   if (!GAMES[kind] && !LEARN[kind]) return;
   const root = S.panel(TITLES[kind] || 'Test');
   skipButton(S, root, () => finish(true));
-  // a painted, darkened scene behind the cards (the river game paints its own)
+  // a painted, darkened scene behind the cards (Rooftops of Canton paints its own)
   const bg = gameBackdrop(S, kind);
   if (bg) root.add(S.add.image(42, 48, bg).setOrigin(0));
   const g = { kind, root, over: false };
@@ -357,7 +357,9 @@ function minigame(S, kind) {
     });
   };
   g.finish = finish;
-  if (GAMES[kind]) GAMES[kind](S, root, finish);
+  // Lin's night watch is a party game now; the old river game stays in games.js, not used
+  if (kind === 'opium') playLearn(S, root, LEARN.canton, finish);
+  else if (GAMES[kind]) GAMES[kind](S, root, finish);
   else playLearn(S, root, LEARN[kind], finish);
 }
 

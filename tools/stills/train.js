@@ -1,0 +1,61 @@
+// One still picture, not used by the game yet: the steam train race for chapter 17, painted with the same kind of light plan as
+// Stars over Dadu and London: dusk, one huge low sun behind the mills, thin warm edges, few dark colors. D judges it first.
+import { canvasTex, mixc, rng, LINE } from '../../src/fight/paint.js';
+const O = LINE, SUN = [150, 134], NIGHT = '#130d34', GREEN = ['#ffd8a4', '#7ca490', '#477468', '#2c5054', '#1d3344'], RED = ['#ffc898', '#c07060', '#8c4450', '#602e48', '#40213f'], BRASS = ['#fff0b8', '#f0b85c', '#b87840', '#74483c'], IRON = ['#d8b8b0', '#6c6488', '#464468', '#2e2c50', '#201c3c'], STONE = ['#f4c0a0', '#90708c', '#685478', '#4a3c64', '#322a50'];
+const tone = (q, t) => { for (let i = 0; i < t.length; i++) if (q < t[i]) return i; return t.length; };
+
+function sky({ R, E }) {
+  const C = ['#12143c', '#1c1c50', '#2c2766', '#453476', '#6a4483', '#955888', '#c07484', '#de9880', '#f2be8c'], r = rng(9), [mx, my] = SUN;
+  for (let y = 0; y < 270; y++) { const q = Math.min(7.99, y / 196 * 8), i = Math.floor(q); R(mixc(C[i], C[i + 1], Math.round((q - i) * 5) / 5), 0, y, 480, 1); }
+  for (let i = 0; i < 110; i++) R(['#5a60ac', '#8890dc', '#c8d0ff'][Math.floor(r() * 3)], r() * 480, r() * r() * 96); for (let i = 0; i < 7; i++) { const x = r() * 480, y = 5 + r() * 50; R('#ffffff', x, y); for (const [a, b] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) R('#7c88dc', x + a, y + b); }
+  for (let i = 8; i > 0; i--) E('#ffc488', mx, my, 50 + i * 10, 48 + i * 8, 0.03); E('#ffc484', mx, my, 50, 50); E('#ffd89c', mx, my - 2, 45, 45); E('#ffe8b8', mx - 3, my - 7, 35, 34);
+  for (const [x, y, w] of [[150, 112, 74], [118, 146, 64], [186, 155, 58], [300, 118, 88], [382, 96, 60], [40, 104, 56], [432, 140, 84], [260, 152, 60]]) { E('#8a5484', x, y + 1.5, w / 2, 3, 0.8); E('#f0a890', x - 4, y, w / 2.6, 1.5, 0.85); }
+}
+function smoke({ E }, x, y, n, lean, grow, C, sd) { const r = rng(sd), q = []; for (let i = 0; i < n; i++) { const t = i / n; q.push([x + t * lean + (r() - 0.5) * 6, y - t * 34 - Math.sqrt(t) * 14 + (r() - 0.5) * 5, (2.4 + t * grow + r() * 2) * (t > 0.55 ? 1 - (t - 0.55) * 1.75 : 1)]); if (t > 0.6) q[q.length - 1][1] += (r() - 0.5) * 12 * (t - 0.4); } for (const [k, dx, dy, m] of [[0, 0, 0, 1], [1, -0.7, -1.2, 0.8], [2, -1.4, -2.4, 0.5]]) for (const [a, b, c] of q) E(C[k], a + dx * c * 0.25, b + dy * c * 0.25, c * m, c * m * 0.78); }
+function mill(p, x, w, y, C, seed, lit) {
+  const { R, P } = p, r = rng(seed), saw = seed % 2; R(C[3], x, y, w, 90); R(C[0], x, y, w, 1); R(C[2], x, y + 1, 2, 80); if (saw) for (let q = x; q < x + w - 8; q += 11) { P(C[3], [[q, y], [q, y - 8], [q + 11, y]]); for (let k = 0; k < 11; k++) R(C[0], q + k, y - 8 + k * 0.73); } else { P(C[3], [[x - 1, y], [x + 5, y - 7], [x + w - 5, y - 7], [x + w + 1, y]]); R(C[0], x + 5, y - 8, w - 10, 1); }
+  for (let j = 0; j < 7; j++) for (let q = x + 4; q < x + w - 4; q += 6) { const on = r() < lit; R(on ? (j % 2 ? '#f0a860' : '#ffc478') : C[4], q, y + 5 + j * 8, 3, 4); if (on) R('#ffe4a8', q, y + 5 + j * 8, 1, 2); }
+}
+function stack(p, x, top, base, w, C) { const { R } = p; for (let y = top; y < base; y++) { const h = w / 2 + (y - top) * 0.018; for (let q = -Math.round(h); q < h; q++) { const s = q / h; R(C[s < -0.72 ? 0 : s < -0.3 ? 1 : s < 0.35 ? 2 : 3], x + q, y); } } R(C[4], x - w / 2 - 1, top, w + 2, 1); R(C[0], x - w / 2 - 1, top + 1, 2, 3); R(C[2], x - w / 2 + 1, top + 1, w, 3); R(C[4], x - w / 2, top + 4, w, 1); R(C[4], x - w / 2, top + 14, w, 1); }
+function town(p) {
+  const { R, E } = p, r = rng(4); for (const [c, rim, b, a] of [['#8c5888', '#c88894', 176, 8], ['#70497e', '#a86c8c', 186, 6]]) for (let x = 0; x < 480; x++) { const y = Math.round(b + a * Math.sin(x / 47 + b) + a * 0.5 * Math.sin(x / 19)); R(c, x, y, 1, 80); R(rim, x, y); }
+  const F = ['#e09c90', '#94607f', '#7c4f7c', '#684478', '#553a6c'], N = ['#f8b490', '#7c4c70', '#5f3c68', '#4a315e', '#38274f'];
+  for (const [x, t] of [[222, 128], [262, 138], [352, 126], [410, 134], [462, 130], [28, 134], [66, 142]]) { smoke(p, x, t - 2, 16, -34, 6, ['#74507f', '#9c6888', '#d8988c'], x); stack(p, x, t, 200, 5, F); }
+  for (const [x, w, y, s] of [[204, 34, 176, 2], [244, 40, 172, 3], [330, 44, 174, 5], [392, 36, 178, 4], [440, 46, 172, 7], [6, 44, 176, 6]]) mill(p, x, w, y, F, s, 0.3);
+  for (const [x, t] of [[300, 88], [318, 100], [438, 94]]) { smoke(p, x, t - 2, 26, -62, 11, ['#5c4076', '#8c5c84', '#e09c8c'], x + 1); stack(p, x, t, 214, 9, N); }
+  for (const [x, w, y, s] of [[270, 66, 168, 9], [346, 54, 180, 8], [408, 80, 166, 11], [-8, 50, 184, 13]]) mill(p, x, w, y, N, s, 0.5); for (let i = 0; i < 60; i++) { const x = r() * 480; if (x > 90 && x < 210) continue; E('#38274f', x, 214 + r() * 4, 9 + r() * 6, 7); }
+}
+function river({ R }) { const r = rng(3); for (let y = 206; y < 270; y++) R(mixc('#7c4c78', '#1e1a48', Math.min(1, (y - 206) / 46)), 0, y, 480, 1); for (let i = 0; i < 230; i++) { const y = 210 + r() * 58, d = (y - 206) / 60, on = r() < 0.55, x = on ? SUN[0] + (r() - 0.5) * (56 + d * 70) : r() * 480; R(on ? (r() > 0.5 ? '#ffd8a0' : '#f0a080') : '#9c6488', x, y, 3 + r() * 12, 1); } }
+// the stone bridge: the track runs along its top
+const DECK = 206;
+function viaduct(p) {
+  const { R, c } = p, r = rng(8), SP = 86, RX = 35, solid = (x, y) => { const u = ((x + 30) % SP + SP) % SP - SP / 2; if (y < DECK + 13) return true; return Math.abs(u) > RX || (y < 252 && ((u / RX) ** 2 + ((y - 252) / 34) ** 2) > 1); }; void c;
+  for (let y = DECK + 4; y < 270; y++) for (let x = 0; x < 480; x++) if (solid(x, y)) { const row = Math.floor((y - DECK) / 5), m = (x + (row % 2) * 5) % 10, u = ((x + 30) % SP + SP) % SP - SP / 2, edge = !solid(x + 1, y) || !solid(x, y + 1), left = !solid(x - 1, y); let i = (y - DECK) % 5 === 4 || m === 0 ? 4 : ((row * 7 + Math.floor((x + (row % 2) * 5) / 10) * 13) % 9) < 3 ? 2 : 3; if (left) i = 0; else if (edge) i = 4; else if (u > 34 && u < 37) i = Math.min(i, 2); R(STONE[i], x, y); if (y > 238) { c.globalAlpha = Math.min(0.5, (y - 238) / 50); R(NIGHT, x, y); c.globalAlpha = 1; } }
+  R(O, 0, DECK + 2, 480, 8); R(STONE[1], 0, DECK + 3, 480, 1); R(STONE[2], 0, DECK + 4, 480, 3); for (let x = 2; x < 480; x += 9) R(STONE[4], x, DECK + 6, 5, 2); R(STONE[0], 0, DECK + 3, 480, 1); R(O, 0, DECK, 480, 2); R('#ffd0a0', 0, DECK, 480, 1); void r;
+}
+function wheel({ R }, cx, cy, rad, n, turn, C) { for (let y = -rad; y <= rad; y++) for (let x = -rad; x <= rad; x++) { const d = Math.hypot(x, y); if (d > rad + 0.3) continue; const a = (Math.atan2(y, x) + turn + 6.283) % (6.283 / n), spoke = Math.min(a, 6.283 / n - a) * d < 0.8; let col = null; if (d > rad - 1) col = O; else if (d > rad - 2.6) col = y < 0 && x < 2 ? IRON[0] : IRON[1]; else if (d < rad * 0.2 + 1) col = C[1]; else if (spoke) col = x < 0 ? C[1] : C[2]; else col = '#1a1638'; R(col, cx + x, cy + y); } }
+// anything round and lying down: light on its upper edge, dark below, a little warm light from the fire at the very bottom
+const drum = ({ R }, x, y, w, h, C) => { R(O, x - 1, y - 1, w + 2, h + 2); for (let j = 0; j < h; j++) { const q = j / h; R(q < 0.07 ? C[0] : q < 0.26 ? C[1] : q < 0.6 ? C[2] : q < 0.86 ? C[3] : C[4], x, y + j, w, 1); } };
+function engine(p, x) {
+  const { R, E, P } = p, w = DECK; R(O, x + 2, w - 17, 112, 6); R(RED[2], x + 3, w - 16, 110, 4); R(RED[0], x + 3, w - 16, 110, 1); for (let q = x + 8; q < x + 110; q += 7) R(RED[3], q, w - 14, 1, 1);
+  drum(p, x + 34, w - 40, 62, 22, GREEN); for (const q of [44, 56, 68, 80]) { R(BRASS[0], x + q, w - 40, 2, 2); R(BRASS[1], x + q, w - 38, 2, 6); R(BRASS[2], x + q, w - 32, 2, 13); } drum(p, x + 95, w - 41, 15, 25, IRON); R(O, x + 110, w - 38, 3, 19); R(IRON[1], x + 110, w - 37, 2, 17); E(BRASS[1], x + 112, w - 29, 1.4, 2); for (const q of [98, 106]) for (let j = 0; j < 5; j++) R(IRON[0], x + q, w - 38 + j * 5);
+  // chimney with a flared top
+  for (let y = 0; y < 27; y++) { const h = y < 5 ? 7 - y * 0.5 : 3.6 + Math.max(0, y - 22) * 0.6; R(O, x + 103 - h - 1, w - 67 + y, h * 2 + 2, 1); for (let q = Math.ceil(-h); q < h; q++) { const s = q / h; R(y < 4 ? BRASS[s < -0.5 ? 0 : s < 0.1 ? 1 : s < 0.6 ? 2 : 3] : IRON[s < -0.6 ? 0 : s < -0.1 ? 1 : s < 0.5 ? 2 : 3], x + 103 + q, w - 67 + y); } } R(O, x + 96, w - 68, 14, 1);
+  // two brass domes, a whistle
+  for (const [q, a, h] of [[74, 7, 13], [50, 5, 9]]) { E(O, x + q, w - 41 - h * 0.5, a + 1, h * 0.72); R(O, x + q - a - 1, w - 46, a * 2 + 2, 6); for (let j = -h; j < 0; j++) { const e = j < -h * 0.5 ? Math.sqrt(Math.max(0, 1 - ((j + h * 0.5) / (h * 0.6)) ** 2)) * a : a; for (let i = Math.ceil(-e); i < e; i++) { const s = i / a; R(BRASS[s < -0.55 ? 0 : s < 0.1 ? 1 : s < 0.6 ? 2 : 3], x + q + i, w - 41 + j); } } } R(O, x + 38, w - 50, 3, 10); R(BRASS[1], x + 39, w - 49, 1, 9);
+  // the cab: open, with the fire's light inside
+  R(O, x + 5, w - 58, 31, 42); R('#2a1c3c', x + 6, w - 57, 29, 40); for (let i = 6; i > 0; i--) E('#ff9448', x + 30, w - 26, i * 3.4, i * 3.6, 0.11); R('#ffb860', x + 32, w - 30, 3, 8); R('#fff0b8', x + 33, w - 28, 2, 4); R(GREEN[2], x + 6, w - 32, 21, 15); R(GREEN[0], x + 6, w - 32, 21, 1); R(GREEN[1], x + 6, w - 31, 1, 14); R(BRASS[2], x + 9, w - 28, 15, 1); R(BRASS[2], x + 9, w - 21, 15, 1); for (const q of [6, 26, 33]) { R(GREEN[2], x + q, w - 57, 3, 26); R(GREEN[1], x + q, w - 57, 1, 26); } P(O, [[x + 1, w - 56], [x + 3, w - 62], [x + 38, w - 62], [x + 41, w - 56]]); R(IRON[2], x + 4, w - 60, 34, 3); R(IRON[0], x + 4, w - 61, 34, 1);
+  // wheels: one tall pair does the work
+  wheel(p, x + 46, w - 13, 13, 10, 0.2, RED); wheel(p, x + 74, w - 13, 13, 10, 0.5, RED); wheel(p, x + 98, w - 7, 7, 7, 0.1, RED); wheel(p, x + 18, w - 7, 7, 7, 0.4, RED); R(O, x + 44, w - 8, 52, 4); R(IRON[0], x + 45, w - 7, 50, 1); R(IRON[1], x + 45, w - 6, 50, 1); R(O, x + 88, w - 13, 16, 8); R(BRASS[1], x + 89, w - 12, 14, 2); R(BRASS[2], x + 89, w - 10, 14, 4);
+  P(O, [[x + 112, w - 14], [x + 126, w - 1], [x + 110, w - 1]]); for (let k = 0; k < 4; k++) P(RED[k ? 2 : 1], [[x + 112 + k, w - 12 + k], [x + 114 + k * 3, w - 2], [x + 112 + k * 3, w - 2]]); R(O, x + 109, w - 50, 8, 9); R(BRASS[1], x + 110, w - 49, 6, 7); R('#fffbe0', x + 114, w - 48, 3, 5); for (let q = 0; q < 86; q++) { p.c.globalAlpha = 0.24 * (1 - q / 86); R('#ffe8b0', x + 118 + q, w - 46 - q * 0.12, 1, 2 + q * 0.3); p.c.globalAlpha = 1; }
+}
+function tender(p, x) { const { R, E } = p, w = DECK; R(O, x, w - 37, 38, 26); R(GREEN[2], x + 1, w - 36, 36, 23); R(GREEN[0], x + 1, w - 36, 36, 1); R(GREEN[3], x + 1, w - 22, 36, 9); R(BRASS[2], x + 4, w - 32, 30, 1); R(BRASS[2], x + 4, w - 18, 30, 1); R(BRASS[2], x + 4, w - 32, 1, 15); R(BRASS[2], x + 33, w - 32, 1, 15); const r = rng(5); for (let i = 0; i < 22; i++) { const q = r(), a = x + 4 + q * 30, b = w - 37 - Math.sin(q * 3.14) * r() * 7; E(O, a, b, 3, 2.4); E('#38325c', a, b, 2, 1.6); R('#d09c98', a - 1, b - 1); } wheel(p, x + 9, w - 7, 7, 7, 0, RED); wheel(p, x + 28, w - 7, 7, 7, 0.3, RED); }
+function coach(p, x, C, sd) {
+  const { R, E } = p, w = DECK, L = 92, r = rng(sd); R(O, x, w - 45, L, 33); R(C[2], x + 1, w - 44, L - 2, 31); R(C[3], x + 1, w - 22, L - 2, 9); R(C[1], x + 1, w - 44, 1, 31); R(BRASS[2], x + 2, w - 23, L - 4, 1); R(O, x - 3, w - 50, L + 6, 6); R(IRON[2], x - 2, w - 49, L + 4, 4); R(IRON[0], x - 2, w - 49, L + 4, 1); for (let k = 0; k < 5; k++) R(IRON[3], x + 12 + k * 17, w - 52, 4, 3);
+  for (let k = 0; k < 6; k++) { const q = x + 6 + k * 14; R(O, q - 1, w - 41, 11, 16); for (let j = 0; j < 14; j++) R(mixc('#ffe4a0', '#e08c4c', j / 14), q, w - 40 + j, 9, 1); R('#8a4a38', q + 4, w - 40, 1, 14); if (r() < 0.6) { E('#5a3040', q + 5, w - 32, 2, 2.4); R('#5a3040', q + 2, w - 30, 6, 4); } } for (const q of [14, 24, 70, 80]) wheel(p, x + q, w - 6, 6, 6, q, RED); R(O, x + L, w - 14, 5, 3);
+}
+export const still = S => canvasTex(S, 'still_train', 480, 270, p => {
+  const { A, R, E } = p; sky(p); town(p); river(p); viaduct(p); const x = 318;
+  smoke(p, x + 102, DECK - 68, 60, -250, 15, ['#6a4a80', '#b07890', '#fcd4b0'], 21); for (const [a, b, c] of [[x + 92, DECK - 4, 7], [x + 84, DECK - 3, 5], [x + 60, DECK - 2, 4]]) E('#f0d0c0', a, b, c, c * 0.5, 0.55);
+  coach(p, x - 236, RED, 4); coach(p, x - 138, RED, 7); tender(p, x - 39); engine(p, x); void R; A(NIGHT, 0.12, 0, 262, 480, 8);
+});

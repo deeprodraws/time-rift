@@ -1,0 +1,8 @@
+// node taxibake.mjs [city road field dirt back things] : draws the sheets of Taxis of Paris and saves them in assets/minigames
+import fs from 'fs'; import { execFileSync } from 'child_process'; import { open, ev, done } from './play.mjs';
+process.on('uncaughtException', async e => { console.log('failed:', String(e).slice(0, 900)); await done(); }); process.on('unhandledRejection', async e => { console.log('failed:', String(e).slice(0, 900)); await done(); }); setTimeout(async () => { console.log('took too long'); await done(); }, 52000);
+const names = process.argv.slice(2); await open('http://127.0.0.1:8172/tools/todo-none.html');
+for (const n of names.length ? names : ['city', 'road', 'field', 'dirt', 'back', 'things']) { const t = Date.now(), got = await ev(`const m=await import('/tools/stills/taxibake.js?'+Date.now());return m.JOBS['${n}']()`), [url, map] = got.split('|'); fs.writeFileSync(`assets/minigames/taxi-${n}.png`, Buffer.from(url.split(',')[1], 'base64')); if (map) fs.writeFileSync('src/minigames/party/taxi-atlas.js', `// Made by tools/shots/taxibake.mjs: where each picture sits in assets/minigames/taxi-things.png [x, y, w, h, foot x, foot y]\nexport const ATLAS = ${map};\n`); console.log(n, Math.round(fs.statSync(`assets/minigames/taxi-${n}.png`).size / 1024) + ' KB', Date.now() - t, 'ms'); }
+// fewer colors in the two biggest files: a third of the size, and the eye sees no change
+for (const n of ['city', 'field']) if (!names.length || names.includes(n)) execFileSync('python', ['-c', `from PIL import Image\np='assets/minigames/taxi-${n}.png'\nImage.open(p).convert('RGBA').quantize(256,method=Image.Quantize.FASTOCTREE,dither=0).save(p,optimize=True)`]);
+await done();

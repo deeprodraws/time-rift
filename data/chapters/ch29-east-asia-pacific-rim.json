@@ -554,7 +554,7 @@
       "done": "c29_kor>=3"
      },
      {
-      "text": "Load the car ship evenly",
+      "text": "Hear the Hyundai foreman",
       "done": "launch_played"
      },
      {
@@ -564,6 +564,14 @@
      {
       "text": "Report to the foreman",
       "done": "c29_yard_done"
+     },
+     {
+      "text": "Drive the last truck south",
+      "done": "korea_played"
+     },
+     {
+      "text": "Hear the truck driver out",
+      "done": "korea_won"
      }
     ],
     "start": "c29_que_done"
@@ -581,7 +589,7 @@
       "done": "c29_leap>=3"
      },
      {
-      "text": "Run a year of the plan",
+      "text": "Hear the brigade leader",
       "done": "harvest_played"
      },
      {
@@ -591,6 +599,14 @@
      {
       "text": "Report to the brigade leader",
       "done": "c29_com_done"
+     },
+     {
+      "text": "Save the last sparrows",
+      "done": "sparrows_played"
+     },
+     {
+      "text": "Hear the girl with seeds out",
+      "done": "sparrows_won"
      }
     ],
     "start": "c29_yard_done"
@@ -608,7 +624,7 @@
       "done": "c29_cr>=3"
      },
      {
-      "text": "Order the Cultural Revolution",
+      "text": "Hear Yun Ruo's story",
       "done": "purge_played"
      },
      {
@@ -5275,7 +5291,9 @@
         },
         {
          "lines": [
-          "A fleet of cars ships out today, and we hold a ceremony for every one. Help load her, and keep her level."
+          "A fleet of cars ships out today, and we hold a ceremony for every one.",
+          "Hyundai builds ships and cars, and even housing and schools for its workers.",
+          "Huge firms like ours helped South Korea grow fast. We sell steel and cars around the world."
          ],
          "if": [
           "c29_kor>=3",
@@ -5283,8 +5301,11 @@
          ],
          "mark": true,
          "do": {
-          "mod": "game:launch"
-         }
+          "set": [
+           "launch_played"
+          ]
+         },
+         "more": true
         },
         {
          "lines": [
@@ -5577,6 +5598,62 @@
        "at": [
         33,
         12
+       ]
+      },
+      {
+       "name": "Old Truck Driver",
+       "sprite": "c29_trucker",
+       "talk": [
+        {
+         "lines": [
+          "Ships and cars! You would not believe this country in the winter of 1950. War, snow, and families walking south with everything they owned.",
+          "I drove one of the last trucks. Take the wheel, and pick up as many people as you can."
+         ],
+         "if": [
+          "c29_yard_done",
+          "!korea_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:korea"
+         }
+        },
+        {
+         "lines": [
+          "You got them out. Many people were not so lucky.",
+          "Look around now. The children from those trucks built these ships."
+         ],
+         "if": [
+          "korea_played",
+          "!korea_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "korea_won"
+          ],
+          "note": "North Korea attacked the South in 1950. The war ended in 1953 near the old border, and Korea is still divided. Hundreds of thousands of people had to flee, often in winter.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "The truck is gone. I kept the key."
+         ],
+         "if": [
+          "korea_won"
+         ]
+        },
+        {
+         "lines": [
+          "The foreman is waving at you. Help him first, then I have a story for you."
+         ]
+        }
+       ],
+       "id": "trucker",
+       "at": [
+        23,
+        10
        ]
       }
      ]
@@ -6922,7 +6999,10 @@
         },
         {
          "lines": [
-          "The plan wants grain and steel at once. You decide where the brigades work this year."
+          "They call it the Great Leap Forward. The commune must grow grain and make steel at the same time.",
+          "We make the steel in small backyard furnaces, and we cut down the trees to keep them burning.",
+          "They told us to kill the sparrows for eating seeds. Now insects are everywhere, eating the crops.",
+          "And the rain has stopped. I fear people will starve."
          ],
          "if": [
           "c29_leap>=3",
@@ -6930,8 +7010,11 @@
          ],
          "mark": true,
          "do": {
-          "mod": "game:harvest"
-         }
+          "set": [
+           "harvest_played"
+          ]
+         },
+         "more": true
         },
         {
          "lines": [
@@ -7224,6 +7307,62 @@
        "at": [
         37,
         21
+       ]
+      },
+      {
+       "name": "Girl with Seeds",
+       "sprite": "c29_birdgirl",
+       "talk": [
+        {
+         "lines": [
+          "Shh! A few sparrows are still hiding in the hills. Everyone is chasing them with pots and nets.",
+          "If they all die, who will eat the insects? Please help the flock get away!"
+         ],
+         "if": [
+          "c29_com_done",
+          "!sparrows_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:sparrows"
+         }
+        },
+        {
+         "lines": [
+          "They ate the bugs, and the rice is safe! I wish someone had listened to me.",
+          "In most places the birds were gone, and the insects ate everything."
+         ],
+         "if": [
+          "sparrows_played",
+          "!sparrows_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "sparrows_won"
+          ],
+          "note": "China wiped out its sparrows for eating seeds, and then insects did far more damage. The Great Leap Forward failed, and a terrible famine followed.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "I leave them a little rice every morning. Do not tell anyone."
+         ],
+         "if": [
+          "sparrows_won"
+         ]
+        },
+        {
+         "lines": [
+          "The brigade leader is watching us! Help him first, then come back."
+         ]
+        }
+       ],
+       "id": "birdgirl",
+       "at": [
+        32,
+        13
        ]
       }
      ]
@@ -8450,7 +8589,9 @@
         },
         {
          "lines": [
-          "Help me make sense of it. Put what happened in order."
+          "A few years ago Deng Xiaoping and others let farmers keep small plots of their own.",
+          "Mao thought they were bringing back capitalism. In late 1965 he turned on them.",
+          "His Red Guards, students with little red books, shame and beat his rivals. Professors are sent to work on farms."
          ],
          "if": [
           "c29_cr>=3",
@@ -8458,8 +8599,11 @@
          ],
          "mark": true,
          "do": {
-          "mod": "game:purge"
-         }
+          "set": [
+           "purge_played"
+          ]
+         },
+         "more": true
         },
         {
          "lines": [

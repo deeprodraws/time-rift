@@ -511,7 +511,7 @@
       "done": "c27_gt_met"
      },
      {
-      "text": "Run the coffee stall",
+      "text": "Hear the coffee seller",
       "done": "market_played"
      },
      {
@@ -519,12 +519,20 @@
       "done": "c27_stake_done"
      },
      {
-      "text": "Decide the reform with Arbenz",
+      "text": "Hear Arbenz's hardest choice",
       "done": "reform_played"
      },
      {
       "text": "Report to Arbenz",
       "done": "c27_coast_done"
+     },
+     {
+      "text": "Ride at night with the flags",
+      "done": "midnight_played"
+     },
+     {
+      "text": "Hear the night rider out",
+      "done": "midnight_won"
      }
     ],
     "start": "c27_plaza_done"
@@ -538,7 +546,7 @@
       "done": "c27_cu_met"
      },
      {
-      "text": "Order the rebels' story",
+      "text": "Hear Che's story",
       "done": "barbudos_played"
      },
      {
@@ -552,6 +560,14 @@
      {
       "text": "Report to Castro",
       "done": "c27_cuba_done"
+     },
+     {
+      "text": "Sneak through Havana at night",
+      "done": "havana_played"
+     },
+     {
+      "text": "Hear the lookout out",
+      "done": "havana_won"
      }
     ],
     "start": "c27_coast_done"
@@ -573,7 +589,7 @@
       "done": "radio_played"
      },
      {
-      "text": "Steer the swing with the priest",
+      "text": "Hear the parish priest",
       "done": "pendulum_played"
      },
      {
@@ -3514,7 +3530,10 @@
         },
         {
          "lines": [
-          "Now my hardest choice. Big estates leave land unused while families go hungry. Decide with me."
+          "Now my hardest choice. Big estates leave land unused while families go hungry.",
+          "So in 1953 I moved to take that unused land for farmers who have none.",
+          "Almost half a million acres belong to United Fruit, the biggest foreign company here.",
+          "United Fruit wants Washington to stop me, and Washington says I am helping communists."
          ],
          "if": [
           "c27_stake_done",
@@ -3522,12 +3541,15 @@
          ],
          "mark": true,
          "do": {
-          "mod": "game:reform"
-         }
+          "set": [
+           "reform_played"
+          ]
+         },
+         "more": true
         },
         {
          "lines": [
-          "We gave unused land to the people who work it. But news comes of an army gathering across the border.",
+          "Now news comes of an army gathering across the border.",
           "In 1954 it will invade with help from the CIA, and the reform will be turned back. Take this, and remember us."
          ],
          "if": [
@@ -3588,7 +3610,8 @@
         {
          "lines": [
           "One year coffee sells high and we eat. Next year the price falls far away, and we go hungry.",
-          "Run my stall for a season and you will see."
+          "Guatemala lives mostly on coffee and bananas, and buyers in other countries set the price.",
+          "People have a name for that: economic dependency. When their markets fall, we fall too."
          ],
          "if": [
           "c27_gt_met",
@@ -3596,12 +3619,14 @@
          ],
          "mark": true,
          "do": {
-          "mod": "game:market"
+          "set": [
+           "market_played"
+          ]
          }
         },
         {
          "lines": [
-          "You felt it. Prices made in other countries rule our lives."
+          "Prices made in other countries rule our lives."
          ],
          "if": [
           "market_played"
@@ -3813,6 +3838,62 @@
        "at": [
         33,
         10
+       ]
+      },
+      {
+       "name": "Night Rider",
+       "sprite": "c27_rider",
+       "talk": [
+        {
+         "lines": [
+          "President Arbenz wants to give unused land to poor farmers. Someone has to mark it, and the company's guards do not like that.",
+          "My horse is ready. Plant a flag where nobody farms, and do not let the guards catch you!"
+         ],
+         "if": [
+          "c27_coast_done",
+          "!midnight_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:midnight"
+         }
+        },
+        {
+         "lines": [
+          "You made it to the palace! But the big owners had powerful friends.",
+          "In 1954 an invasion helped by the CIA brought Arbenz down. The land went back."
+         ],
+         "if": [
+          "midnight_played",
+          "!midnight_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "midnight_won"
+          ],
+          "note": "Arbenz wanted to give unused land from big estates, including United Fruit's, to poor farmers. In 1954 an invasion helped by the CIA brought him down, and the land reform was undone.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "The horse remembers the way, even if everyone else forgets."
+         ],
+         "if": [
+          "midnight_won"
+         ]
+        },
+        {
+         "lines": [
+          "Too bright for riding. Help President Arbenz first, then come and see me."
+         ]
+        }
+       ],
+       "id": "rider",
+       "at": [
+        30,
+        12
        ]
       }
      ]
@@ -5358,7 +5439,10 @@
        "talk": [
         {
          "lines": [
-          "I am from Argentina. I met Fidel in exile in Mexico, and we came here to fight. Put our story in order."
+          "I am from Argentina. I met Fidel in exile in Mexico, after his attack on an army barracks failed.",
+          "We landed in Cuba with a small force, hid in the mountains and slowly grew stronger.",
+          "Then the dictator Batista fled. They call us the barbudos, the bearded ones, and Havana went wild with joy.",
+          "We took over foreign property, and the United States broke off relations. Now we lean on the Soviets."
          ],
          "if": [
           "c27_cu_met",
@@ -5366,7 +5450,9 @@
          ],
          "mark": true,
          "do": {
-          "mod": "game:barbudos"
+          "set": [
+           "barbudos_played"
+          ]
          }
         },
         {
@@ -5650,6 +5736,62 @@
        "at": [
         26,
         25
+       ]
+      },
+      {
+       "name": "Rebel Lookout",
+       "sprite": "c27_cubadriver",
+       "talk": [
+        {
+         "lines": [
+          "Before we won, Batista's spies were on every corner of Havana. One wrong friend and you were in prison.",
+          "Let me take you back to that night. Find the real rebels, and walk past the spies."
+         ],
+         "if": [
+          "c27_cuba_done",
+          "!havana_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:havana"
+         }
+        },
+        {
+         "lines": [
+          "You found the right people! In January 1959 Batista fled, and the crowds cheered us in the streets.",
+          "Castro promised real votes. We are still waiting for them."
+         ],
+         "if": [
+          "havana_played",
+          "!havana_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "havana_won"
+          ],
+          "note": "In January 1959 Batista fled and the rebels took Havana. Then Castro broke his promise of real votes: he crushed resistance, silenced the press and leaned on the Soviet Union.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "Old habit. I still check who is behind me."
+         ],
+         "if": [
+          "havana_won"
+         ]
+        },
+        {
+         "lines": [
+          "Shh. Castro has work for you first. Come and see me after."
+         ]
+        }
+       ],
+       "id": "cubadriver",
+       "at": [
+        26,
+        14
        ]
       }
      ]
@@ -7096,7 +7238,9 @@
         {
          "lines": [
           "Good morning, Chile. Every day you turn us on to hear if the coup has come in the night.",
-          "Help me pick the true bulletin, morning after morning."
+          "President Allende gives out land and takes over factories. That alarms conservatives and the middle class.",
+          "But he keeps to the constitution, and that frustrates people who want a revolution now.",
+          "Wait. Something is coming in..."
          ],
          "if": [
           "c27_fear>=3",
@@ -7104,8 +7248,11 @@
          ],
          "mark": true,
          "do": {
-          "mod": "game:radio"
-         }
+          "set": [
+           "radio_played"
+          ]
+         },
+         "more": true
         },
         {
          "lines": [
@@ -7134,7 +7281,9 @@
         {
          "lines": [
           "Some clergy now stand with the poor. We call it liberation theology: faith that works for social justice.",
-          "Across the region, countries swing between reform and order. Steer the swing with me."
+          "Our countries swing like a pendulum. When exports sell well, conservatives keep things as they are.",
+          "When prices crash, people demand change. Then generals took over in Brazil, Argentina and Peru.",
+          "Chile chose a socialist. Now the military rules here too."
          ],
          "if": [
           "radio_played",
@@ -7142,8 +7291,11 @@
          ],
          "mark": true,
          "do": {
-          "mod": "game:pendulum"
-         }
+          "set": [
+           "pendulum_played"
+          ]
+         },
+         "more": true
         },
         {
          "lines": [

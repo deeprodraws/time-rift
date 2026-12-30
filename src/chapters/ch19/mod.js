@@ -337,6 +337,9 @@ const TITLES = {
   exports: 'The export docks', story: 'From colony to republic', uncle: 'Uncle Sam goes south',
 };
 
+// The march over the pass is now the party game from minigames/party/andes.js. It keeps the old flags, so old saves still count.
+const NEW = { riders: 'andes' };
+
 function minigame(S, kind) {
   const st = S.c19;
   if ((!LEARN[kind] && !GAMES[kind]) || S.overlay) return;
@@ -362,8 +365,8 @@ function minigame(S, kind) {
     });
   };
   g.finish = finish;
-  if (GAMES[kind]) playGame(S, root, kind, finish);
-  else playLearn(S, root, LEARN[kind], finish);
+  if (GAMES[kind] && !NEW[kind]) playGame(S, root, kind, finish);
+  else playLearn(S, root, LEARN[NEW[kind] || kind], finish);
 }
 
 // ---------------------------------------------------------------- the gold arrow

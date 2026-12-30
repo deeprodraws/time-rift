@@ -1,0 +1,14 @@
+// plays The Last Sparrows hundreds of times without pictures: node tools/shots/sparrowsim.mjs [rounds] [ways]
+import * as F from '../../src/minigames/party/sparrows-rules.js';
+const N = +process.argv[2] || 100, WAYS = { best: [1, 4, 1], good80: [0.8, 10, 1], kid: [0.62, 16, 0.75], nodive: [0.8, 10, 0], steeronly: [0.5, 16, 0.4], wander: 'w', mash: 'm', idle: 'i' }, only = process.argv[3]?.split(',');
+const gs = () => Math.sqrt(-2 * Math.log(Math.random() + 1e-9)) * Math.cos(6.283 * Math.random());
+for (const [name, W] of Object.entries(WAYS)) { if (only && !only.includes(name)) continue; let A = { birds: 0, caught: 0, fled: 0, found: 0, rice: 0 }, w = [0, 0, 0, 0], at = 0;
+  for (let n = 0; n < N; n++) { const R = F.newRun(); let nxt = 0, ix = 0, iy = 0, pr = false, mind = new Map(), b0 = -1;
+    while (!F.over(R)) { pr = false; if (R.t >= nxt) { nxt = R.t + 0.12;
+      if (W === 'i') ix = iy = 0; else if (W === 'm') { ix = Math.floor(Math.random() * 3) - 1; iy = Math.floor(Math.random() * 3) - 1; pr = Math.random() < 0.5; nxt += 0.2; } else if (W === 'w') { ix = Math.floor(Math.random() * 3) - 1; iy = Math.floor(Math.random() * 3) - 1; nxt += 0.5; }
+      else { const [K, err, dv] = W, C = F.cam(R.t); let ty = 100, tx = C + 200; if (R.t < F.STOP - 2) { const net = R.nets.find(q => q.x > R.x - 75 && q.x < R.x + 175), s = R.lost.find(q => !q.got && q.x > R.x - 20 && q.x < R.x + 130 && (!net || net.x > q.x + 40)); if (net) { if (!mind.has(net)) mind.set(net, [Math.random() < K ? F.GAP[net.kind] : 75 + Math.random() * 110, gs() * err]); const m = mind.get(net); ty = m[0] + m[1]; } if (s && !(net && net.x < R.x + 90)) { if (!mind.has(s)) mind.set(s, Math.random() < K); if (mind.get(s)) { ty = s.y - 8; } } const g = R.gongs.find(g => g.r >= 0 && Math.abs(g.x - R.x) < 100); if (g && !net && Math.random() < K) ty = 90; }
+        else { const q = R.blobs.filter(q => q.x > C + 20 && q.x < C + 460).sort((a, b) => (b.eating - a.eating) || Math.abs(a.x - R.x) - Math.abs(b.x - R.x))[0]; if (q) { if (!mind.has(q)) mind.set(q, gs() * err); tx = q.x + mind.get(q) - 14; if (dv) { ty = q.y - 72; if (Math.abs(R.x - tx) < 16 && Math.abs(R.y - ty) < 26 && Math.random() < dv * 0.6) pr = true; } else ty = q.y; } }
+        ix = Math.abs(tx - R.x) > 8 ? Math.sign(tx - R.x) : 0; iy = Math.abs(ty - R.y) > 7 ? Math.sign(ty - R.y) : 0; } }
+      F.step(R, 1 / 60, ix, iy, pr); if (b0 < 0 && R.t > F.STOP) b0 = R.birds.length; }
+    at += Math.max(0, b0); if (!R.birds.length) R.rice = 0; for (const k of ['caught', 'fled', 'found', 'rice']) A[k] += R[k]; [40, 50, 60, 70].forEach((m, i) => { if (R.rice >= m) w[i]++; }); }
+  console.log(name.padEnd(10), 'birds at field', (at / N).toFixed(1), 'found', (A.found / N).toFixed(1), 'caught', (A.caught / N).toFixed(1), 'fled', (A.fled / N).toFixed(1), 'rice', (A.rice / N).toFixed(0), ' wins at 40/50/60/70:', w.map(v => Math.round(v / N * 100) + '%').join(' ')); }

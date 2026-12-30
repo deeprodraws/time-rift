@@ -5,7 +5,7 @@
 // tools/build_ch24_world.py) puts a "c24" block on each area. This module adds
 // what makes each place play differently:
 //   (ground, light and shade in world.js and light.js, games in games.js)
-//   london     1940: hear why Britain fights, run the blackout, then the
+//   london     1940: hear why Britain fights, fly in the Battle of Britain, then the
 //                    radar and searchlight co-op job
 //   stalingrad 1942: carry felt boots to the line, drive the factory train
 //                    east, then cross the tracks with the partisans (co-op)
@@ -284,8 +284,10 @@ function stations(S) {
 
 // ---------------------------------------------------------------- minigames
 
-const OWNERS = { blackout: 'warden', rail: 'engineer', carrier: 'admiral', zones: 'aide', quit: 'volunteer', roads: 'teacher' };
-const TITLES = { blackout: 'Blackout watch', rail: 'Factories east', carrier: 'Carrier hunt', zones: 'Who agreed what?', quit: 'Freedom and partition', roads: 'Two roads to freedom' };
+// The Battle of Britain took the place of the old blackout game but keeps its flag, so old saves still count.
+const FLAG = { britain: 'blackout_played' };
+const OWNERS = { britain: 'warden', rail: 'engineer', carrier: 'admiral', zones: 'aide', quit: 'volunteer', roads: 'teacher' };
+const TITLES = { britain: 'Battle of Britain', rail: 'Factories east', carrier: 'Carrier hunt', zones: 'Who agreed what?', quit: 'Freedom and partition', roads: 'The Shadow Speaker' };
 
 function minigame(S, kind) {
   const st = S.c24;
@@ -303,7 +305,7 @@ function minigame(S, kind) {
       st.game = null;
       S.closeOverlay();
       if (won) {
-        S.apply({ set: [kind + '_played'] });
+        S.apply({ set: [FLAG[kind] || kind + '_played'] });
         S.time.delayedCall(260, () => {
           const npc = S.npcs.find(n => n.def.id === OWNERS[kind] && S.near(n, 70));
           if (npc && !S.busy()) S.talk(npc);
@@ -314,7 +316,9 @@ function minigame(S, kind) {
     });
   };
   g.finish = finish;
-  if (GAMES[kind]) playGame(S, root, kind, finish);
+  // The teacher's game is a party game now; the old one is kept but not used
+  if (kind === 'roads') playLearn(S, root, LEARN.wayang, finish);
+  else if (GAMES[kind] && !(LEARN[kind] && LEARN[kind].party)) playGame(S, root, kind, finish);
   else playLearn(S, root, LEARN[kind], finish);
 }
 

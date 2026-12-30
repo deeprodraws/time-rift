@@ -1,0 +1,3 @@
+// The hero for the still of Over the Andes: tools/pixel/andes_still.py puts the picture together.
+import { canvasTex } from '../../src/fight/paint.js'; import { heroKey } from '../../src/core/skin.js'; import { sheetFor, heroFrame } from '../../src/core/heroanim.js';
+export const still = S => canvasTex(S, 'still_andes', 64, 64, ({ c }) => { const k = heroKey(S, 'knight', 0), sh = sheetFor(S, k), f = S.textures.getFrame(sh || k, sh ? heroFrame(0, 150) : undefined); c.drawImage(f.source.image, f.cutX, f.cutY, f.cutWidth, f.cutHeight, Math.round(32 - f.width / 2 + f.x), 60 - f.height + f.y, f.cutWidth, f.cutHeight); });

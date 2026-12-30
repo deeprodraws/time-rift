@@ -25,6 +25,7 @@
   import { calcZoom, installScaling, fitCamera } from './src/core/pixel.js';
   import { Emitter } from './src/core/util.js';
   import { sfx } from './src/core/sfx.js';
+  import { music } from './src/core/music.js';
   import BootScene from './src/scenes/BootScene.js';
   import { playLearn } from './src/minigames/learn.js';
   import { partyFor, watchInvites } from './src/minigames/party/index.js';
@@ -75,6 +76,8 @@
       }
     }
     await Promise.race([new Promise(r => setTimeout(r, 2500)), Promise.all([document.fonts.load('16px VT323'), document.fonts.load('8px "Press Start 2P"')]).catch(() => {})]);
+    // music needs a first click or key; with two players on one page only the left one plays it
+    if (!uid || uid === 'p0') for (const k of ['keydown', 'pointerdown']) addEventListener(k, () => music.unlock());
     addEventListener('keydown', () => { if (sfx.setMuted && !uid) sfx.setMuted(false); }, { once: true });
     const z = calcZoom(), game = new Phaser.Game({ type: Phaser.AUTO, parent: 'game', width: W * z, height: H * z, backgroundColor: '#0b0816', pixelArt: true, scale: { mode: Phaser.Scale.NONE }, render: { antialias: false }, banner: false, scene: [BootScene, Play] });
     installScaling(game); window.timeRift = game;

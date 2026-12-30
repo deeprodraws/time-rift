@@ -629,7 +629,7 @@
       "done": "tracts_won"
      },
      {
-      "text": "Prop up the cracking palace",
+      "text": "Hear the newspaper editor",
       "done": "reforms_played"
      },
      {
@@ -706,7 +706,7 @@
       "done": "chests_won"
      },
      {
-      "text": "Keep the river watch with the pilot",
+      "text": "Stop the smugglers on the roofs of Canton",
       "done": "opium_played"
      },
      {
@@ -1555,8 +1555,11 @@
        "talk": [
         {
          "lines": [
-          "Under Abdul Hamid I could not print freely. Now I can. So let me test you instead of the censor testing me.",
-          "Think of the empire as a cracking palace. When trouble strikes, which reform would you prop it with?"
+          "Think of our empire as a cracking palace. For years, reformers have tried to prop it up.",
+          "From 1839 to 1876 we had the Tanzimat reforms: new schools, a post and telegraph, railways and new laws.",
+          "They ended with a constitution, written rules for the government. Then Sultan Abdul Hamid cancelled it.",
+          "He kept building railways and a stronger army, but I could not print freely.",
+          "In 1908 the Young Turks brought the constitution back. Now I can print again."
          ],
          "if": [
           "tracts_won",
@@ -1564,12 +1567,15 @@
          ],
          "mark": true,
          "do": {
-          "mod": "game:reforms"
-         }
+          "set": [
+           "reforms_played"
+          ]
+         },
+         "more": true
         },
         {
          "lines": [
-          "It still stands. For now. Tell the officer."
+          "So the palace still stands. For now. Go and see the officer."
          ],
          "if": [
           "reforms_played",
@@ -3238,8 +3244,8 @@
        "talk": [
         {
          "lines": [
-          "I have steered every kind of ship past Canton. Come out on the water.",
-          "Stand watch for the commissioner. Seize the boats that carry opium. Tea, silk and porcelain may pass."
+          "From my boat I see men on the warehouse roofs at night, carrying loads to the ships and back.",
+          "Go up there for the commissioner. Grab the opium, and leave the honest trade alone."
          ],
          "if": [
           "chests_won",

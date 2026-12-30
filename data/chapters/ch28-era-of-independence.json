@@ -514,7 +514,7 @@
       "done": "c28_city>=3"
      },
      {
-      "text": "Balance a new nation's budget",
+      "text": "Run a new nation yourself",
       "done": "budget_played"
      },
      {
@@ -568,7 +568,7 @@
       "done": "c28_eg>=3"
      },
      {
-      "text": "Run the Aswan Dam",
+      "text": "Hear the dam engineer",
       "done": "dam_played"
      },
      {
@@ -618,7 +618,7 @@
       "done": "c28_sa>=3"
      },
      {
-      "text": "Order the long road",
+      "text": "Hear how South Africa got here",
       "done": "africa_played"
      },
      {
@@ -628,6 +628,14 @@
      {
       "text": "Return to the grandmother",
       "done": "c28_sa_done"
+     },
+     {
+      "text": "Fly the ballots out",
+      "done": "flight_played"
+     },
+     {
+      "text": "Hear the pilot out",
+      "done": "flight_won"
      }
     ],
     "start": "c28_ir_done"
@@ -3765,7 +3773,7 @@
         },
         {
          "lines": [
-          "You heard them. The adviser by the bank tower is testing people with a budget, and the candidate needs a runner."
+          "You heard them. The adviser by the bank tower lets people try to run a country, and the candidate needs a runner."
          ],
          "if": [
           "c28_city>=3",
@@ -3935,8 +3943,8 @@
        "talk": [
         {
          "lines": [
-          "A new nation borrows to build. Then the lenders want to be paid back.",
-          "Try running the budget yourself. Food, schools, the army, the plans. Keep the people calm and the books in order."
+          "Everybody thinks they could run a new nation better. So try it. Take Ghana, in West Africa. It became free in 1957.",
+          "Nearly all its money comes from cocoa. Build what the people hope for, and see if you still lead in 1966."
          ],
          "if": [
           "c28_city>=3",
@@ -3949,7 +3957,7 @@
         },
         {
          "lines": [
-          "The World Bank and the IMF told governments to cut subsidies. Prices jumped, and riots followed."
+          "Not so easy, is it? One crop pays for everything, and the world sets its price. Many new nations had to borrow, and the lenders wanted to be paid back."
          ],
          "if": [
           "budget_played"
@@ -7206,7 +7214,8 @@
         {
          "lines": [
           "The Aswan Dam is the heart of Nasser's plans. New fields and steady water, all year round.",
-          "Run the gates for a few seasons and see what the river does."
+          "But the river's yearly flood used to bring rich mud to the fields. Now the mud is stuck behind the dam.",
+          "Snails live in the still water, and they carry a parasite that can make people blind."
          ],
          "if": [
           "c28_eg>=3",
@@ -7214,7 +7223,9 @@
          ],
          "mark": true,
          "do": {
-          "mod": "game:dam"
+          "set": [
+           "dam_played"
+          ]
          }
         },
         {
@@ -10558,7 +10569,11 @@
        "talk": [
         {
          "lines": [
-          "My pupils ask how we got here. Help me put South Africa's long road in order, first step first."
+          "In 1948 the Nationalist Party won power. Black South Africans could not vote.",
+          "It made thousands of laws that split people by race, from schools to jobs to hospitals. That was apartheid.",
+          "The ANC, the African National Congress, was banned, and leaders like Nelson Mandela went to prison.",
+          "The world boycotted us, and the army's wars next door went nowhere. So F. W. de Klerk began to end apartheid.",
+          "He set Mandela free in 1990. Now, in 1994, every adult can vote for the first time."
          ],
          "if": [
           "c28_sa>=3",
@@ -10566,12 +10581,14 @@
          ],
          "mark": true,
          "do": {
-          "mod": "game:africa"
+          "set": [
+           "africa_played"
+          ]
          }
         },
         {
          "lines": [
-          "Remember the order. It took nearly a century."
+          "Remember that road. It took nearly a century."
          ],
          "if": [
           "africa_played"
@@ -10691,6 +10708,62 @@
        "at": [
         40,
         20
+       ]
+      },
+      {
+       "name": "Bush Pilot",
+       "sprite": "c28_pilot",
+       "talk": [
+        {
+         "lines": [
+          "On voting day some villages were hours from any road. They had no ballot boxes, and people were already waiting in line!",
+          "Fly with me. Bring the boxes only to places where everyone may vote."
+         ],
+         "if": [
+          "c28_sa_done",
+          "!flight_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:flight"
+         }
+        },
+        {
+         "lines": [
+          "Every box arrived! People stood in line all day, and nobody went home.",
+          "For most of them it was the first vote of their lives."
+         ],
+         "if": [
+          "flight_played",
+          "!flight_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "flight_won"
+          ],
+          "note": "In 1994 every adult in South Africa could vote, and Nelson Mandela became the first Black president. Apartheid had split life by race and kept Black people from voting.",
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "Nothing looks better from the air than a long line of voters."
+         ],
+         "if": [
+          "flight_won"
+         ]
+        },
+        {
+         "lines": [
+          "The grandmother needs you first. Then come and see me about a flight."
+         ]
+        }
+       ],
+       "id": "pilot",
+       "at": [
+        33,
+        12
        ]
       }
      ]

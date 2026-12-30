@@ -136,4 +136,32 @@ export const LEARN = {
       "Afterward the British stopped trying to reshape Indian society",
     ],
   },
+  // Find the Spy: the night camp before Plassey. The rules are in party/spy-rules.js.
+  spy: {
+    party: 'spy',
+    mode: 'spy',
+    goal: 'Find out who in the camp is paid by Clive',
+    learn: [
+      'Robert Clive had well-paid spies in the camp of Siraj ud-daula, the teenage ruler of Bengal',
+      'Bankers who were angry at the ruler gave Clive the money to buy his chief general',
+      'At Plassey in 1757 fewer than 3,000 British troops and Indian sepoys beat an army of nearly 50,000',
+    ],
+  },
+  // The Rubber King's Secret: 18.3.3 (PDF pages 547 and 548) and figure 18.5
+  congo: {
+    party: "congo",
+    mode: "congo",
+    goal: "Carry the truth past the king's guards",
+    teach: [
+      { h: "A king with his own colony", t: "The Congo is a huge land in the middle of Africa. After 1885, King Leopold of Belgium runs it as if he owns it. Factories in Europe want rubber, so his men force villagers to bring it in. Those who bring too little are whipped or killed. Women and children are locked up until the men deliver.",
+        facts: [["Quota", "The amount each village must bring in."], ["Hostage", "A person locked up to make somebody else obey."]] },
+      { h: "Who gets the money?", t: "The workers get little pay, or none. Most of the profit goes to Europeans. Even the new railroads are built mainly to move goods to ports, where ships take them to Europe. But when the truth got out, people around the world were furious. In 1906 Belgium took the Congo away from the king.",
+        facts: [["Raw materials", "Things like rubber that factories turn into goods."], ["Forced labor", "Making people work when they have not agreed to it."]] },
+    ],
+    learn: [
+      "King Leopold of Belgium ran the Congo as his own private land after 1885",
+      "Villagers who missed their quota were whipped or killed, and women and children were held hostage",
+      "People around the world protested, and in 1906 the Belgian government took the Congo away from the king",
+    ],
+  },
 };

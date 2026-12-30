@@ -1,0 +1,19 @@
+# The steam train of the boss fights (overseer.py), copied so the minigames can use it.
+from kit import *; from props import *
+N = 8
+def disc(p, c, q0, q1, y0, y1, m, n=24, name='disc'):      # a flat ring facing us
+    c = V(c); C = lambda a, q, y: c + V((q * math.cos(a), y, q * math.sin(a))); vs = [C(i * tau / n, q, y) for q, y in ((q0, y0), (q1, y0), (q1, y1), (q0, y1)) for i in range(n)]; return mesh(name, vs, [(k * n + i, k * n + (i + 1) % n, ((k + 1) % 4) * n + (i + 1) % n, ((k + 1) % 4) * n + i) for k in range(4) for i in range(n)], m, False, p)
+def spoked(p, c, q, a0, m, m2, n=8, t=.10):
+    c = V(c); disc(p, c, q - .13 * q - .04, q, -t, t, m); disc(p, c, .001, q * .18 + .03, -t * 1.4, t * 1.4, m2, 10); [tube('spoke', [c, c + V((q * .9 * math.cos(a), 0, q * .9 * math.sin(a)))], .035 + q * .02, m2, p, 6, 1) for a in [a0 + i * tau / n for i in range(n)]]
+
+def train(f, e, A):
+    # an early locomotive facing left, with a tall funnel, a brass dome and a wagon of coal
+    w = tau * f / N; g = mat('tg', '#2c8c5c', .6); g2 = mat('tg2', '#1c5c48', .7); iron = mat('ti', '#3c4058', .5, .3); brass = mat('tb', '#f0b850', .4, .3); red = mat('tr', '#d04840', .6); steel = mat('ts', '#c8d4e4', .3, .3); coal = mat('coal', '#2c2838', .9); wood = mat('tw', '#94603c', .9); lamp = mat('lamp', '#ffe8a0', .4, emit=1.6 + 2.5 * max(A.go, A.wind * .7)); r = random.Random(5); an = f / N * tau / 8 + 2.2 * A.go; bob = .02 * math.sin(w * 2) + .04 * A.wind
+    B = lambda x, q, z=1.18: (x, 0, z + bob, q, q); loft('tboil', [B(-1.75, .40), B(-1.70, .47), B(.45, .47)], g, seg=14, n=1, parent=e, smooth=False); disc(e, (0, 0, 0), .001, .01, 0, .01, iron); loft('tface', [B(-1.80, .36), B(-1.74, .42)], iron, seg=14, n=1, parent=e, smooth=False); [loft('tband', [B(x - .05, .50), B(x + .05, .50)], brass, seg=14, n=1, parent=e, smooth=False) for x in (-1.62, -.95, -.28, .36)]
+    F = lambda z, q: (-1.38, 0, z + bob, q, q); loft('funnel', [F(1.5, .17), F(2.45, .15), F(2.48, .20), F(2.72, .27), F(2.76, .24)], iron, seg=10, n=1, parent=e); loft('funb', [F(1.72, .20), F(1.80, .20)], brass, seg=10, n=1, parent=e); loft('tdome', [(-.55, 0, 1.6 + bob, .22, .22), (-.55, 0, 1.82 + bob, .21, .21), (-.55, 0, 1.94 + bob, .08, .08)], brass, seg=10, n=1, parent=e)
+    loft('lamp', [(-1.88, -.05, 1.70 + bob, .13, .13), (-1.70, -.05, 1.70 + bob, .13, .13)], lamp, seg=8, n=1, parent=e); box('cab', (.80, .10, 1.55 + bob), (.72, .85, 1.35), g2, e, bevel=.03); box('cabw', (.80, -.35, 1.85 + bob), (.42, .05, .42), iron, e); box('roof', (.80, 0, 2.28 + bob), (1.0, 1.15, .10), red, e, bevel=.03); box('frame', (-.35, 0, .72), (3.0, .75, .16), red, e); box('buf', (-1.90, 0, .72), (.12, 1.1, .24), red, e)
+    for s in (-1, 1): tube('bufr', [V((-1.95, s * .38, .72)), V((-2.12, s * .38, .72))], .09, steel, e, 8, 1)
+    for x, q in ((-1.35, .30), (-.55, .46), (.42, .46)): spoked(e, (x, -.46, q), q, an * (.46 / q), red, brass, 8, .06); disc(e, (x, .46, q), .001, q, -.06, .06, iron, 14)
+    P = V((.22 * math.cos(an * 2), -.58, .22 * math.sin(an * 2))); tube('rod', [V((-.55, 0, .46)) + P, V((.42, 0, .46)) + P], .045, steel, e, 6, 1); tube('rod', [V((-.55, 0, .46)) + P, V((-1.25, -.58, .62))], .04, steel, e, 6, 1); box('tcyl', (-1.35, -.52, .66), (.44, .22, .24), brass, e, bevel=.02)
+    # the coal wagon behind
+    box('wag', (2.15, 0, .95), (1.60, .95, .62), g2, e, bevel=.03); box('wagt', (2.15, -.49, 1.24), (1.66, .06, .10), brass, e); box('frame', (2.15, 0, .60), (1.75, .75, .14), red, e); [spoked(e, (x, -.46, .32), .32, an * 1.4, red, brass, 8, .06) for x in (1.62, 2.68)]; [crag((2.15 + r.uniform(-.65, .65), r.uniform(-.35, .35), 1.28 + r.uniform(0, .16)), r.uniform(.12, .2), coal, e, i, (1, 1, 1), 8, 'coal_') for i in range(20)]; tube('hook', [V((1.15, 0, .65)), V((1.40, 0, .65))], .05, iron, e, 6, 1)

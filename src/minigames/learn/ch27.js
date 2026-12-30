@@ -112,8 +112,56 @@ export const LEARN = {
     ],
   },
 
+  // Road to Havana: the Cuban Revolution. (27.2.2) What the strangers say and the reasons are in party/havana-rules.js
+  midnight: {
+    party: 'midnight',
+    teach: [
+      { h: 'Who owned the land?', t: 'Guatemala is a small country south of Mexico. It lived from selling coffee and bananas. A few people owned most of the land, and most people were very poor.',
+        facts: [['United Fruit Company', 'A huge American fruit company. It owned land it did not even use.']] },
+      { h: 'A new president', t: 'In 1951 Jacobo Arbenz became president after a free election. He wanted to take unused land from the big estates. The big owners were furious.',
+        facts: [['Jacobo Arbenz  (AR-benz)', 'The president. He wanted a fairer Guatemala.'], ['Your job', 'Ride past the fields. If nobody farms one, press SPACE to flag it.']] },
+    ],
+    mode: 'midnight',
+    goal: 'Flag 6 fields that nobody farms, then race to the palace',
+    learn: [
+      'President Arbenz wanted to take unused land from large estates, including United Fruit\'s',
+      'The U.S. feared communism, and United Fruit pushed it to act against Arbenz',
+      'In 1954 an invasion helped by the CIA brought him down, and the land reform was undone',
+    ],
+  },
+
+  havana: {
+    party: 'havana',
+    teach: [
+      { h: 'An island with a dictator', t: 'Cuba is an island near the United States. It lived mostly from selling sugar, so it was in trouble whenever the price changed. Its ruler, Batista, had once promised reforms. In 1952 he came back as a dictator.',
+        facts: [['Fulgencio Batista  (bah-TEES-tah)', 'He broke his promises and ruled by force, with his army.'], ['Havana', 'The capital of Cuba.']] },
+      { h: 'A fight that failed', t: 'In 1953 a young lawyer named Fidel Castro attacked an army barracks with a few friends. They lost, and he went to prison. After that he went to Mexico and gathered a small force. In 1956 they landed in Cuba and hid in the mountains.',
+        facts: [['Fidel Castro', 'He promised real votes, a fairer life, and less need of other countries.'], ['Che Guevara  (gay-VAH-ra)', 'A fighter from Argentina who joined Castro in Mexico.']] },
+      { h: 'The road to Havana', t: 'By 1958 students, some workers and farm workers stood with the rebels. They won fight after fight against the army. In January 1959 Batista ran away, and crowds cheered the rebels in Havana.',
+        facts: [['Spot the spy', 'A real rebel gets this story right. A spy gets it wrong.']] },
+    ],
+    mode: 'havana',
+    goal: 'Take real rebels along and walk past the spies',
+    learn: [
+      'In January 1959 Batista fled and the rebels took Havana, with cheering crowds',
+      'Then Castro broke his promise of real votes: he crushed resistance, silenced the press and leaned on the Soviet Union',
+      'Castro lost his first fight in 1953, went to Mexico, and landed in Cuba in 1956',
+    ],
+  },
+
   // The reporter in Santiago. Who ruled how across Latin America. (27.1, 27.3)
   regimes: {
+    party: 'futbol',
+    teach: [
+      { h: 'Hero of the people', t: 'Around 1945 many Latin Americans were poor and had little say. Some leaders promised to stand up for ordinary people against the rich. That is called populism. It brought workers into politics, but often one man held all the power.',
+        facts: [['Juan Peron  (hwahn peh-ROHN)', 'Ruled Argentina. Workers loved him.'], ['Getulio Vargas  (VAR-guhs)', 'Ruled Brazil.'], ['The PRI', 'The one party that ran Mexico.']] },
+      { h: 'Share the wealth', t: 'Others wanted socialism: the government takes over land and big businesses to share the wealth more equally. The United States feared this and tried to stop it.',
+        facts: [['Fidel Castro', 'Led the revolution in Cuba.'], ['Salvador Allende  (ah-YEN-day)', 'Elected president of Chile.'], ['The Sandinistas  (san-dih-NEES-tuhs)', 'Rebels in Nicaragua.']] },
+      { h: 'When soldiers ruled', t: 'From the 1960s armies took power in many countries. People who disagreed were put in prison, tortured or killed. Many were taken away and never seen again: "the disappeared". In Argentina their mothers stood up and asked where they were.',
+        facts: [['Augusto Pinochet  (pee-noh-CHET)', 'The general who ruled Chile.'], ['Argentina\'s generals', 'They ruled until 1983.']] },
+      { h: 'People vote again', t: 'In the 1980s the soldiers began to give power back, and people could vote. Around 2000 some countries chose leaders who promised to help the poor.',
+        facts: [['Hugo Chavez  (CHAH-vess)', 'President of Venezuela.'], ['Lula  (LOO-lah)', 'President of Brazil.']] },
+    ],
     mode: 'match',
     goal: 'Match each leader or group to how they ruled',
     left: 'Leader or group',
@@ -121,16 +169,16 @@ export const LEARN = {
     count: 5,
     rounds: 2,
     pairs: [
-      { a: 'Juan Peron', b: 'Populism and repression', why: 'Peron won Argentina\'s workers with populism, and crushed opponents.' },
-      { a: 'Getulio Vargas', b: 'State took over the oil', why: 'Back in power in Brazil, his populist nationalism took over petroleum.' },
-      { a: 'The PRI', b: 'One party ruled Mexico', why: 'The Party of the Institutionalized Revolution held Mexico for decades.' },
-      { a: 'Augusto Pinochet', b: 'Military rule in Chile', why: 'He led almost two decades of repression after the coup.' },
-      { a: 'Fidel Castro', b: 'Centralized socialism', why: 'He built a socialist economy and stifled the press.' },
-      { a: 'Salvador Allende', b: 'Socialism by the constitution', why: 'He pushed reforms but insisted on keeping to the constitution.' },
-      { a: 'Argentina\'s generals', b: 'Lost the Falklands war', why: 'They fought Britain to win support, lost and were discredited.' },
-      { a: 'The Sandinistas', b: 'Socialist revolution, Nicaragua', why: 'They carried out a socialist revolution in Nicaragua in the 1980s.' },
-      { a: 'Hugo Chavez', b: 'Rejected Washington\'s plans', why: 'Venezuela\'s populist leader turned away from U.S. economic plans.' },
-      { a: 'Lula', b: 'Workers Party president', why: 'Brazil\'s Lula led the PT and cut social inequality.' },
+      { a: 'Juan Peron', b: 'Populism and repression', why: 'He raised workers\' pay in Argentina and ruled as the hero of ordinary people: that is populism. But he crushed those who spoke against him.' },
+      { a: 'Getulio Vargas', b: 'State took over the oil', why: 'Vargas came back to power in Brazil in 1950. He called himself a servant of the people, and the government took over the oil business.' },
+      { a: 'The PRI', b: 'One party ruled Mexico', why: 'The PRI, or Party of the Institutionalized Revolution, is a political party. It controlled Mexico from the 1940s until it lost in 2000.' },
+      { a: 'Augusto Pinochet', b: 'Military rule in Chile', solemn: true, why: 'In 1973 Chile\'s army took power. Under General Pinochet about 3,000 people were killed or "disappeared", and over 80,000 were arrested.' },
+      { a: 'Fidel Castro', b: 'Centralized socialism', why: 'Castro led a revolution in Cuba in 1959. After that the government ran the farms and businesses itself, and silenced the newspapers.' },
+      { a: 'Salvador Allende', b: 'Socialism by the constitution', why: 'Chile elected Allende in 1970. He shared out land, but wanted peaceful change that obeyed the constitution, the country\'s highest law.' },
+      { a: 'Argentina\'s generals', b: 'Lost the Falklands war', solemn: true, why: 'The generals had thousands of people taken away and killed. In 1982 they fought Britain over the Falkland Islands, lost, and soon lost power.' },
+      { a: 'The Sandinistas', b: 'Socialist revolution, Nicaragua', why: 'This group is named after Augusto Sandino. In 1979 it won a revolution in Nicaragua, a small country, to make it socialist.' },
+      { a: 'Hugo Chavez', b: 'Rejected Washington\'s plans', why: 'Venezuela elected Chavez in 1998. "Washington" means the U.S. government: he said no to its plans for his country\'s economy.' },
+      { a: 'Lula', b: 'Workers Party president', why: 'Brazil elected Lula, from the working class, in 2002. Under his Workers Party the gap between rich and poor began to shrink.' },
     ],
     learn: [
       'Populists like Peron and Vargas brought workers into politics',

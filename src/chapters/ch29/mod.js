@@ -279,8 +279,8 @@ function stations(S) {
 
 // ---------------------------------------------------------------- minigames
 
-const OWNERS = { estate: 'clerk', rim: 'officer', launch: 'foreman', harvest: 'leader', purge: 'yun', people: 'giap' };
-const TITLES = { estate: 'Land to the tiller', rim: 'Around the Pacific Rim', launch: 'Load the car ship', harvest: 'A year of the plan', purge: 'The Cultural Revolution', people: 'Who led Vietnam?' };
+const OWNERS = { estate: 'clerk', rim: 'officer', launch: 'foreman', harvest: 'leader', purge: 'yun', people: 'giap', korea: 'trucker', sparrows: 'birdgirl' };
+const TITLES = { estate: 'Land to the tiller', rim: 'Around the Pacific Rim', launch: 'Load the car ship', harvest: 'A year of the plan', purge: 'The Cultural Revolution', people: 'Who led Vietnam?', korea: 'Last Truck South', sparrows: 'The Last Sparrows' };
 
 function minigame(S, kind) {
   const st = S.c29;
@@ -360,11 +360,15 @@ const GOALS = {
   launch_played: ['shipyard', 'foreman'],
   c29_crane_done: ['shipyard', ['plan', 'lift']],
   c29_yard_done: ['shipyard', 'foreman'],
+  korea_played: ['shipyard', 'trucker'],
+  korea_won: ['shipyard', 'trucker'],
   c29_com_met: ['commune', 'leader'],
   'c29_leap>=3': ['commune', unseen(['elder', 'driver', 'boy'])],
   harvest_played: ['commune', 'leader'],
   c29_water_done: ['commune', ['watch', 'gate']],
   c29_com_done: ['commune', 'leader'],
+  sparrows_played: ['commune', 'birdgirl'],
+  sparrows_won: ['commune', 'birdgirl'],
   c29_bei_met: ['beijing', 'yun'],
   'c29_cr>=3': ['beijing', unseen(['guard', 'prof', 'worker'])],
   purge_played: ['beijing', 'yun'],
