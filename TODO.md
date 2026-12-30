@@ -120,9 +120,12 @@ D reads this list on a live page (`C:\Users\mikic\TimeRiftTodo\Open to-do list.c
 
 ## Before release
 - [ ] Remove the TEST and RIDES buttons
+  - They are hidden on the v0 site, but adding ?test=1 to the address still turns them on.
   - Details: `src/core/testmode.js`, `src/core/ridetest.js` and their hooks in `main.js` and `launch.js`.
 - [ ] Play the whole game once from start to finish
-- [ ] Put it on the live site, after D says yes
+- [x] Put it on the live site, after D says yes
+  - Done Dec 29: version 0 is at https://playtimerift.web.app
+  - Details: branch `v0`, pushed. Update with `npx firebase-tools deploy --only hosting` from that worktree, then `tools/check_site.py`, `tools/check_all.mjs` and `tools/test_live.mjs`.
 
 ## Small or paused
 - [ ] Bring back your old saved games in Chrome
