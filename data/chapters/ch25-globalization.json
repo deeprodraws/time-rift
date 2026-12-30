@@ -402,7 +402,7 @@
       "done": "c25_voices>=3"
      },
      {
-      "text": "Help the satellite engineer",
+      "text": "Talk to the satellite engineer",
       "done": "relay_played"
      },
      {
@@ -471,7 +471,7 @@
       "done": "c25_link>=3"
      },
      {
-      "text": "Route the containers",
+      "text": "Talk to the dock dispatcher",
       "done": "chain_played"
      },
      {
@@ -1556,7 +1556,7 @@
         },
         {
          "lines": [
-          "You heard them. Now the engineer by the old houses wants a hand with the dishes."
+          "You heard them. Now ask the engineer by the old houses how the world got so close."
          ],
          "if": [
           "c25_voices>=3",
@@ -1740,7 +1740,9 @@
        "talk": [
         {
          "lines": [
-          "Each new link made the world smaller. Lock onto each signal, then tell me which link came next."
+          "Each new link made the world smaller. First came the jet routes.",
+          "Next came satellites. A group called Intelsat runs them, for phone calls and TV all over the world.",
+          "After that came cell phones, and then the Web."
          ],
          "if": [
           "c25_voices>=3",
@@ -1748,7 +1750,9 @@
          ],
          "mark": true,
          "do": {
-          "mod": "game:relay"
+          "set": [
+           "relay_played"
+          ]
          }
         },
         {
@@ -4597,7 +4601,7 @@
         },
         {
          "lines": [
-          "You met the links in the chain. The dispatcher needs help routing containers."
+          "You met the links in the chain. The dispatcher can tell you what is in the containers."
          ],
          "if": [
           "c25_link>=3",
@@ -4607,7 +4611,7 @@
         },
         {
          "lines": [
-          "Every container to the right dock. By the 1980s our foreign work earned 25 to 40 percent of US company profits.",
+          "It pays well. By the 1980s, work abroad earned 25 to 40 percent of US company profits.",
           "Here, a bonus. It was in the petty cash box, glowing."
          ],
          "if": [
@@ -4757,7 +4761,9 @@
        "talk": [
         {
          "lines": [
-          "Containers are coming fast. Flip the switches and send each one to the right dock."
+          "Every container here shows why a company goes abroad.",
+          "Some companies want cheap workers and looser rules. Some want oil and minerals.",
+          "Money travels too. It goes wherever interest rates are better."
          ],
          "if": [
           "c25_link>=3",
@@ -4765,7 +4771,9 @@
          ],
          "mark": true,
          "do": {
-          "mod": "game:chain"
+          "set": [
+           "chain_played"
+          ]
          }
         },
         {

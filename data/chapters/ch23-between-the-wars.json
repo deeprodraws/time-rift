@@ -520,7 +520,7 @@
       "done": "c23_hard>=3"
      },
      {
-      "text": "Steer a country through 1931",
+      "text": "Hear the worried mayor",
       "done": "budget_played"
      },
      {
@@ -8910,8 +8910,10 @@
        "talk": [
         {
          "lines": [
-          "It's 1931 and you're in charge of a country. Every choice moves jobs, trade and hope.",
-          "Some leaders raise tariffs and cut spending. Others try something new. What will you do?"
+          "It's 1931, and half my town wants to know what I'll do. Most governments are getting it wrong.",
+          "They raise tariffs, which are taxes on foreign goods. Then every country sells less.",
+          "They cut spending too, and that makes the slump deeper.",
+          "In Scandinavia they try the opposite. They spend money on jobs and on help for people out of work."
          ],
          "if": [
           "c23_hard>=3",
@@ -8919,7 +8921,9 @@
          ],
          "mark": true,
          "do": {
-          "mod": "game:budget"
+          "set": [
+           "budget_played"
+          ]
          }
         },
         {

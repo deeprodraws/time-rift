@@ -426,7 +426,7 @@
       "done": "c22_shell_done"
      },
      {
-      "text": "Take the censor's stamp",
+      "text": "See the man from the ministry",
       "done": "home_played"
      },
      {
@@ -499,7 +499,7 @@
       "done": "c22_griev>=3"
      },
      {
-      "text": "Help Sa'd Zaghlul",
+      "text": "Hear Sa'd Zaghlul",
       "done": "nile_played"
      },
      {
@@ -4857,7 +4857,7 @@
         },
         {
          "lines": [
-          "Well run. Better pay and hard skills give us confidence. Many of us will want the vote after this.",
+          "Better pay and hard skills give us confidence. Many of us will want the vote after this.",
           "Here, it was in the sweepings."
          ],
          "if": [
@@ -4884,7 +4884,7 @@
         },
         {
          "lines": [
-          "The man from the ministry wants a censor. Go and see him."
+          "The man from the ministry decides what we get to read. Go and see him."
          ],
          "if": [
           "c22_shell_done",
@@ -5042,7 +5042,9 @@
         {
          "lines": [
           "We ration food, run the railways and watch the news. The public must stay cheerful.",
-          "Take the censor's stamp. Decide what gets printed."
+          "So we read the newspapers and the soldiers' letters, and we cut out what people should not know.",
+          "We also spread stories of our brave country and the enemy's cruelty. That is propaganda.",
+          "In a total war, the government tries to control what people think, too."
          ],
          "if": [
           "c22_shell_done",
@@ -5050,12 +5052,14 @@
          ],
          "mark": true,
          "do": {
-          "mod": "game:home"
+          "set": [
+           "home_played"
+          ]
          }
         },
         {
          "lines": [
-          "Splendid. In Germany the generals hid so much that defeat came as a shock."
+          "In Germany the generals hid so much that defeat came as a shock."
          ],
          "if": [
           "home_played"
@@ -9168,7 +9172,7 @@
         },
         {
          "lines": [
-          "Sa'd Zaghlul is by the government house. He wants a sharp delegate."
+          "Sa'd Zaghlul is by the government house. He can tell you what we asked for."
          ],
          "if": [
           "c22_griev>=3",
@@ -9310,7 +9314,9 @@
         {
          "lines": [
           "We asked to send a delegation, a wafd, to the peace conference. Britain said no. The country rose.",
-          "Show me you know one nationalist road from another."
+          "Our party takes its name from that: the Wafd Party.",
+          "Others are rising too. In India, Gandhi leads huge protests without violence.",
+          "In Turkey, Mustafa Kemal is driving out the Greek armies. By 1923 he will have a republic."
          ],
          "if": [
           "c22_griev>=3",
@@ -9318,7 +9324,9 @@
          ],
          "mark": true,
          "do": {
-          "mod": "game:nile"
+          "set": [
+           "nile_played"
+          ]
          }
         },
         {

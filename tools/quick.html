@@ -1,0 +1,77 @@
+<!doctype html>
+<!-- Dev page: play any party game on its own, without the story. Not part of the game.
+     party.html                 pick a chapter and a game
+     party.html?ch=21&k=who     open one
+     party.html?ch=21&k=who&mp=2   two players side by side on one computer, no internet needed -->
+<html lang="en">
+<head>
+  <meta charset="utf-8"><base href="../"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Time Rift quick moments (dev)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <style>
+    html,body{margin:0;background:#0b0816;height:100%;color:#f3ecdc;font:20px VT323,monospace}
+    #game{height:100%;display:flex;align-items:center;justify-content:center}canvas{image-rendering:pixelated}
+    #list{max-width:900px;margin:0 auto;padding:24px;box-sizing:border-box}#list h1{font:18px "Press Start 2P";color:#ffd75e}
+    #list .r{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}#list b{width:110px;color:#c9b8ff;font-weight:400}
+    a{color:#fff;background:#2a1c3c;border:1px solid #6a4a9a;padding:3px 9px;text-decoration:none}a:hover{background:#4a3566}
+    a.two{padding:3px 6px;margin-left:-9px;color:#7df0ff}
+    .pair{display:flex;height:100%}.pair iframe{flex:1;border:0;border-right:2px solid #ffd75e;height:100%}
+  </style>
+</head>
+<body><div id="game"></div>
+<script src="vendor/phaser.min.js"></script>
+<script type="module">
+  import { W, H, CLASS_ORDER } from './src/config.js';
+  import { calcZoom, installScaling, fitCamera } from './src/core/pixel.js';
+  import { Emitter } from './src/core/util.js';
+  import { sfx } from './src/core/sfx.js';
+  import { music } from './src/core/music.js';
+  import BootScene from './src/scenes/BootScene.js';
+  import { playQuick } from './src/minigames/quick/index.js';
+
+  const q = new URLSearchParams(location.search), ch = q.get('ch'), k = q.get('k'), mp = +q.get('mp') || 0, uid = q.get('uid');
+  globalThis.partyDrafts = q.has('all');      // ?all=1 also lists the parked first drafts
+  const host = document.getElementById('game');
+
+  if (!ch) {
+    host.remove();
+    const box = document.createElement('div'); box.id = 'list'; document.body.append(box);
+    box.innerHTML = '<h1>Quick moments</h1>';
+    for (let n = 16; n <= 30; n++) {
+      let L; try { L = (await import(`./src/minigames/quick/ch${n}.js`)).QUICK; } catch (e) { continue; }
+      const r = document.createElement('div'); r.className = 'r';
+      r.innerHTML = `<b>Chapter ${n}</b>` + Object.keys(L).map(x => `<a href="tools/quick.html?ch=${n}&k=${x}">${L[x].title}</a>`).join('');
+      box.append(r);
+    }
+  } else {
+    let room = null;
+    if (uid) {
+      room = new Emitter(); Object.assign(room, { uid, migrating: false, players: {}, ref: p => p, fb: { api: { set: async (p, v) => parent.partyDb.set(p, v) } } });
+    }
+    class Play extends Phaser.Scene {
+      constructor() { super('Menu'); }
+      async create() {
+        fitCamera(this); window.s = this;
+        const L = (await import(`./src/minigames/quick/ch${ch}.js`)).QUICK;
+        this.myCls = uid ? CLASS_ORDER[+uid.slice(1)] : q.get('cls') || 'knight';
+        this.cfg = { chapter: { id: 'ch' + ch }, room };
+        this.panel = () => { const r = this.add.container(0, 0).setDepth(400); r.add(this.add.rectangle(0, 0, W, H, 0x1a1030).setOrigin(0)); return this.overlay = r; };
+        this.closeOverlay = () => { if (this.overlay) this.overlay.destroy(true); this.overlay = null; };
+        this.busy = () => !!this.overlay;
+        this.play = () => playQuick(this, this.panel(), L[k], won => { window.lastWon = won; this.closeOverlay(); if (!uid && parent === window && !window.robot) setTimeout(() => (location.href = 'tools/quick.html'), 300); });
+        if (room) {
+          parent.partyDb.join(uid, players => { room.players = players; room.emit('change'); });
+          if (uid === 'p0') { const go = () => Object.keys(room.players).length < mp ? setTimeout(go, 100) : this.play(); go(); }
+        } else this.play();
+      }
+    }
+    await Promise.race([new Promise(r => setTimeout(r, 2500)), Promise.all([document.fonts.load('16px VT323'), document.fonts.load('8px "Press Start 2P"')]).catch(() => {})]);
+    // music needs a first click or key; with two players on one page only the left one plays it
+    if (!uid || uid === 'p0') for (const k of ['keydown', 'pointerdown']) addEventListener(k, () => music.unlock());
+    addEventListener('keydown', () => { if (sfx.setMuted && !uid) sfx.setMuted(false); }, { once: true });
+    const z = calcZoom(), game = new Phaser.Game({ type: Phaser.AUTO, parent: 'game', width: W * z, height: H * z, backgroundColor: '#0b0816', pixelArt: true, scale: { mode: Phaser.Scale.NONE }, render: { antialias: false }, banner: false, scene: [BootScene, Play] });
+    installScaling(game); window.timeRift = game;
+  }
+</script>
+</body>
+</html>

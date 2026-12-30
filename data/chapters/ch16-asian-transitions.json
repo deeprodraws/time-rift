@@ -464,7 +464,7 @@
       "done": "mag_met"
      },
      {
-      "text": "Mind the harbor gate",
+      "text": "Guard the harbor with the cannon",
       "done": "harbor_played"
      },
      {
@@ -2289,7 +2289,7 @@
         },
         {
          "lines": [
-          "First, work the harbor gate for me. Send each ship where our law says it must go."
+          "First, take the harbor cannon. When a ship is banned, splash the water beside it until it turns around. Do not hit anyone."
          ],
          "if": [
           "mag_met",

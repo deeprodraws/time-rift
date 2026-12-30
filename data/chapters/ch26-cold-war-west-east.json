@@ -461,7 +461,7 @@
       "done": "c26_wall>=3"
      },
      {
-      "text": "Run the state plan",
+      "text": "Hear how the state plan works",
       "done": "plan_played"
      },
      {
@@ -500,7 +500,7 @@
       "done": "thaw_played"
      },
      {
-      "text": "Launch the rocket",
+      "text": "Watch the rocket launch",
       "done": "sputnik_played"
      },
      {
@@ -8231,7 +8231,9 @@
        "talk": [
         {
          "lines": [
-          "The plan says what the factories make. Help me sort the goods as they come down the belt."
+          "The plan says what the factories make. In Moscow, heavy industry, weapons and rockets come first.",
+          "Cars, new housing and things for the shops come last. Even a bathtub plug is hard to find.",
+          "Farms struggle too. On a collective farm there is little reason to work hard, so the Soviets buy grain from the West."
          ],
          "if": [
           "c26_wall>=3",
@@ -8239,7 +8241,9 @@
          ],
          "mark": true,
          "do": {
-          "mod": "game:plan"
+          "set": [
+           "plan_played"
+          ]
          }
         },
         {
@@ -9705,7 +9709,9 @@
         },
         {
          "lines": [
-          "Now my rocket. Fill the tanks and fire each stage at the right moment."
+          "Now my rocket. It's 1957, and nobody has ever put a satellite into space.",
+          "The Americans are working on one too. We mean to be first.",
+          "Quiet, everyone. Three, two, one..."
          ],
          "if": [
           "thaw_played",
@@ -9713,8 +9719,11 @@
          ],
          "mark": true,
          "do": {
-          "mod": "game:sputnik"
-         }
+          "set": [
+           "sputnik_played"
+          ]
+         },
+         "more": true
         },
         {
          "lines": [

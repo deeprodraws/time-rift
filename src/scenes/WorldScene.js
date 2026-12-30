@@ -579,7 +579,12 @@ export default class WorldScene extends Phaser.Scene {
       else if (then) then();
     };
     say(t.lines, () => {
-      if (!t.quiz) { this.apply(t.do); return; }
+      if (!t.quiz) {
+        this.apply(t.do);
+        // "more": they go straight on to the next thing they have to say
+        if (t.more) this.time.delayedCall(260, () => { if (!this.busy() && this.pickTalk(npc) !== t) this.talk(npc); });
+        return;
+      }
       // A test: every question must be right.
       let left = t.quiz.count || 1, wrong = 0;
       const next = () => this.ask(this.makeQuestion(t.quiz.kind, name), ok => {

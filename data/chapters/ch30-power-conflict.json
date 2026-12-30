@@ -424,7 +424,7 @@
       "done": "c30_coup_job"
      },
      {
-      "text": "Hold the square with Yeltsin",
+      "text": "Stand with Yeltsin",
       "done": "square_played"
      },
      {
@@ -482,7 +482,7 @@
       "done": "c30_ny_voices>=3"
      },
      {
-      "text": "Order what led to what",
+      "text": "Hear what led to what",
       "done": "chains_played"
      },
      {
@@ -505,7 +505,7 @@
     "title": "The Paris Pact",
     "steps": [
      {
-      "text": "Hold back the tide",
+      "text": "Hear the Dutch delegate",
       "done": "dike_played"
      },
      {
@@ -2107,8 +2107,9 @@
        "talk": [
         {
          "lines": [
-          "26 percent of the Netherlands lies below sea level. We test new ways to hold back tide surges.",
-          "Try it on my model. Build the basins before the storm comes."
+          "26 percent of the Netherlands lies below sea level. When the tide surges, it can flood us.",
+          "So we test protective basins, like the ones on my model. They catch the surge before it reaches the land.",
+          "Everywhere, melting ice is raising the sea. Islands and coasts are in danger."
          ],
          "if": [
           "c30_ny_done",
@@ -2116,7 +2117,9 @@
          ],
          "mark": true,
          "do": {
-          "mod": "game:dike"
+          "set": [
+           "dike_played"
+          ]
          }
         },
         {
@@ -5866,7 +5869,8 @@
         {
          "lines": [
           "Summer 1991. Military and police leaders are trying to seize power and undo the reforms.",
-          "The people are coming out to stand in their way. Help me hold this square!"
+          "But look around you. Huge crowds have come out to stand in their way.",
+          "People have had a taste of democracy since 1986. They will not give it back."
          ],
          "if": [
           "c30_coup_job",
@@ -5874,8 +5878,11 @@
          ],
          "mark": true,
          "do": {
-          "mod": "game:square"
-         }
+          "set": [
+           "square_played"
+          ]
+         },
+         "more": true
         },
         {
          "lines": [
@@ -9196,7 +9203,10 @@
        "talk": [
         {
          "lines": [
-          "So much happened so fast. Help me put it in order, what led to what?"
+          "On September 11, 2001, hijacked planes hit the towers here and the Pentagon. About 3,000 people died.",
+          "America began a War on Terror. First it toppled the rulers of Afghanistan, who had sheltered Al Qaeda.",
+          "In 2003 it invaded Iraq, though millions marched against that war. Bringing back order was very hard.",
+          "Then house prices crashed. Banks had gambled on them, and in 2008 the whole world fell into a recession."
          ],
          "if": [
           "c30_ny_heard",
@@ -9204,12 +9214,15 @@
          ],
          "mark": true,
          "do": {
-          "mod": "game:chains"
-         }
+          "set": [
+           "chains_played"
+          ]
+         },
+         "more": true
         },
         {
          "lines": [
-          "Thanks. The neighbor by the firehouse wanted to talk to you."
+          "The neighbor by the firehouse wanted to talk to you."
          ],
          "if": [
           "chains_played"

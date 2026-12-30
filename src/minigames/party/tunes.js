@@ -4,7 +4,8 @@ import { music } from '../../core/music.js';
 import { LOOP_POINTS } from '../../core/looppoints.js';
 import { TUNE_POINTS } from './tunepoints.js';
 
-const DIR = 'assets/music/minigames/', FILES = { march: 'mg-march', city: 'mg-airlift', nation: 'mg-lead', express: 'mg-who', crane: 'mg-lanes-ch25' };
+const DIR = 'assets/music/minigames/', FILES = { march: 'mg-march', city: 'mg-airlift', nation: 'mg-lead', express: 'mg-who', crane: 'mg-lanes-ch25',
+  orbit: 'mg-thaw', futbol: 'mg-regimes', paper: 'mg-peace', press: 'mg-zones', mural: 'mg-demands' };
 Object.assign(LOOP_POINTS, TUNE_POINTS);
 music.addFiles(Object.fromEntries(Object.entries(FILES).map(([id, f]) => ['mg_' + id, DIR + f + '.mp3'])));
 

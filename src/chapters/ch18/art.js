@@ -963,6 +963,7 @@ export const CAST = {
   c18_khoi: { skin: 'brown', tunic: '#c9b48a', legs: '#7a6a52', hat: slouch('#c9a860', '#7a5a3a'), hair: '#1a1018', item: crook },
   c18_prospector: { skin: 'pale', tunic: '#b8582a', legs: '#4a4458', hat: slouch('#5a4630', '#22202e'), beard: '#8a5a32', item: pick, boots: '#3a2a22' },
   c18_trader: { skin: 'fair', tunic: '#3a4a3a', legs: '#5a5a6a', hat: topHat('#3a2a22', '#c9a23a'), collar: '#ffffff', moustache: '#3a2a22', item: purse, boots: '#1a1018' },
+  c18_boatman: { skin: 'dark', tunic: '#e8dcc4', legs: '#4c5c6c', hat: 'band', hatCol: '#a03830', hair: '#1a1418', sash: '#a03830', item: 'staff' },
   // Honolulu, 1893
   c18_planter: { skin: 'pale', tunic: '#f1ece0', legs: '#f1ece0', hat: slouch('#e8dcc0', '#22202e'), collar: '#22202e', moustache: '#8a8a8a', beard: '#8a8a8a', item: 'staff', boots: '#5a3a22' },
   c18_worker: { skin: 'tan', tunic: '#3a4a6a', legs: '#5a5a6a', hat: 'kasa', hatCol: '#d8c08a', hair: '#1a1018', item: caneKnife },

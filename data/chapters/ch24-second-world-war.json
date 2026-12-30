@@ -467,7 +467,7 @@
       "done": "c24_pac>=3"
      },
      {
-      "text": "Find the enemy carriers",
+      "text": "Hear the commander's report",
       "done": "carrier_played"
      },
      {
@@ -3738,7 +3738,9 @@
         },
         {
          "lines": [
-          "Scout planes up. Their carriers are out there somewhere in this weather. Find them first."
+          "At Pearl Harbor, Japan missed our carriers, the ships that launch planes. They were out at sea.",
+          "We fought the Japanese fleet to a standoff in the Coral Sea. Nobody clearly won.",
+          "Then, off Midway Island, we beat their carriers for good. Now we have the upper hand in the air and at sea."
          ],
          "if": [
           "c24_pac>=3",
@@ -3746,8 +3748,11 @@
          ],
          "mark": true,
          "do": {
-          "mod": "game:carrier"
-         }
+          "set": [
+           "carrier_played"
+          ]
+         },
+         "more": true
         },
         {
          "lines": [

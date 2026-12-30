@@ -3,6 +3,42 @@
 // 1750-1900). Each comment names the section of that chapter the facts come from.
 // The wording is our own.
 export const LEARN = {
+  // The Bicycle Craze. What each thing is, and why it is new or old, is in party/bikes.js (textbook PDF pages 514 and 515, section 17.5.1).
+  // Storm the Bastille: 17.2.2, PDF pages 500 and 501
+  bastille: {
+    party: "bastille",
+    mode: "bastille",
+    goal: "Bring down the gate before dark",
+    teach: [
+      { h: "Why is Paris angry?", t: "France, 1789. Two bad harvests have left people hungry, and the king has run out of money. Nobles, the top families, hold on to their power. Peasants want to be free of their landlords. Shopkeepers and lawyers want a say, and writers argue that kings and the church need limits.",
+        facts: [["Peasants", "Poor farmers who worked for a landlord."], ["Middle class", "Business people and lawyers. Not noble, not poor."]] },
+      { h: "A parliament at last", t: "The king needs new taxes, so he calls a parliament that has not met for about 150 years. In the old way, each group gets one vote, so the nobles and the church can always win. People want one vote for each member. On July 14 a crowd attacks the Bastille, a prison. Soon it is the symbol of the revolution.",
+        facts: [["Parliament", "People who meet to decide on laws and taxes."], ["Napoleon", "A general who took power only years later."]] },
+    ],
+    learn: [
+      "Bad harvests, a king without money and nobles who would not share power led to the French Revolution in 1789",
+      "The middle class wanted one vote for each member of parliament, and peasants wanted freedom from landlords",
+      "On July 14, 1789, a crowd stormed the Bastille. Almost no prisoners were there, but it became the symbol of the revolution",
+    ],
+  },
+
+  bikes: {
+    party: "bikes",
+    mode: "bikes",
+    goal: "Ride to the seaside before your aunt catches you",
+    teach: [
+      { h: "Suddenly, everyone wants one", t: "By the 1880s, factories make more things than people need. So ads teach people to want them! The first big craze is the bicycle. It changes daily life too: women need lighter clothes to ride, and young couples can ride faster than the grown-ups sent to watch them.",
+        facts: [["Fad", "Something everybody suddenly wants. Bicycles were the first of many."], ["Chaperone", "A grown-up sent along to keep an eye on a young couple."]] },
+      { h: "Time for fun", t: "Pay is better and work hours are shorter, so ordinary people have some free time. They buy cheap papers full of crimes and sports, watch football, laugh at music hall shows and take trips to the sea. After 1900 they go to the movies too.",
+        facts: [["Mass leisure", "Fun made for huge crowds of ordinary people."], ["Music hall", "A theater with songs and comedy."]] },
+    ],
+    learn: [
+      "Factories made so many goods that ads had to teach people to want them. The bicycle craze of the 1880s was the first big fad",
+      "Shorter work hours and better pay gave ordinary people time for newspapers, sports, music halls and seaside trips",
+      "Movies became popular mass entertainment only after 1900",
+    ],
+  },
+
   // The schoolteacher in London. Four cards, one does not belong.
   spot: {
     mode: "spot",

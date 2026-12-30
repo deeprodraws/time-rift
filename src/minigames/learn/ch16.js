@@ -1,7 +1,7 @@
 // Chapter 16 learning minigames. Facts from D's textbook (Stearns ch 16, Asian Transitions in an
 // Age of Global Change), text at /mnt/project-files/time-rift/ch16/chapter16-text.txt.
 // Each comment gives the line number in that file.
-// The Calicut, Malacca and harbor games are the chapter's own (src/chapters/ch16/games.js).
+// The Calicut and Malacca games are the chapter's own (src/chapters/ch16/games.js).
 export const LEARN = {
   // The chief examiner in Beijing. Match each name of Ming China to what it was.
   exam: {
@@ -41,6 +41,25 @@ export const LEARN = {
       "Hongwu drove out the Mongols and began the Ming",
       "Zheng He's voyages stopped after 1433, and China turned inward",
       "Rebels toppled the Ming in 1644, and the Manchus ruled as the Qing",
+    ],
+  },
+
+  // Last Ship to Nagasaki: the harbor cannon. The bans, dates and reasons are in party/harbor.js (textbook PDF pages 468 to 470).
+  harbor: {
+    party: 'harbor',
+    mode: 'harbor',
+    goal: 'Turn back every banned ship',
+    // the story pages, checked against textbook PDF pages 468 to 470
+    teach: [
+      { h: 'Ships from far away', t: 'In 1543, sailors from Portugal reach Japan. Traders follow with silk, guns and clocks, and missionaries come to spread Christianity. Many Japanese become Christians.',
+        facts: [['Missionary', 'Someone sent to spread a religion.'], ['Nagasaki', 'A port city in Japan. You guard its harbor.']] },
+      { h: 'The rulers grow afraid', t: 'Some new Christians will not obey orders that go against their faith. And what if European soldiers follow the traders? So the rulers begin to shut ships out, one kind at a time.',
+        facts: [['Shogun', 'The general who rules Japan.'], ['Your job', 'Turn back each ship once it is banned.']] },
+    ],
+    learn: [
+      'From the late 1580s, Japan\'s rulers drove out the missionaries. Christianity was banned in 1614',
+      'In the 1630s Japanese ships could no longer trade or even sail overseas',
+      'By the 1640s only a few Dutch and Chinese ships could trade, only at Nagasaki. The Dutch had to stay on Deshima island',
     ],
   },
 

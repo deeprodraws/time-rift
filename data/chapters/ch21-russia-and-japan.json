@@ -432,7 +432,7 @@
       "done": "lessons>=3"
      },
      {
-      "text": "Find the staff officer's odd ones out",
+      "text": "Hear the staff officer's report",
       "done": "war_played"
      },
      {
@@ -745,7 +745,7 @@
         },
         {
          "lines": [
-          "Three men, one answer. Now see my staff officer. He will test what you know of the Russia that marched into this war."
+          "Three men, one answer. Now see my staff officer. He can tell you about the Russia that marched into this war."
          ],
          "if": [
           "lessons>=3",
@@ -797,7 +797,10 @@
        "talk": [
         {
          "lines": [
-          "I keep the army's maps and papers. Four things on each card, and one does not belong. Find the odd one out."
+          "Britain and France joined the Ottoman sultan against us.",
+          "They had better guns, ships to bring supplies, and the industry to make more of everything.",
+          "We are a farming country. Serfs, peasants tied to the land, do the work, and we have few big factories.",
+          "Tsar Nicholas gave us more secret police and tighter censorship. That does not win a war."
          ],
          "if": [
           "lessons>=3",
@@ -805,12 +808,15 @@
          ],
          "mark": true,
          "do": {
-          "mod": "game:war"
-         }
+          "set": [
+           "war_played"
+          ]
+         },
+         "more": true
         },
         {
          "lines": [
-          "Sharp eyes. The colonel will want to hear it."
+          "Go back to the colonel. He has thought about this too."
          ],
          "if": [
           "war_played",
@@ -2079,7 +2085,9 @@
         },
         {
          "lines": [
-          "Steam again! Now help me finish the line. Lay track across Siberia to the Pacific, then see how Japan lays hers. Beat the clock."
+          "Full steam! Now for the big one. The trans-Siberian railway will link Europe to the Pacific.",
+          "All that track needs iron and coal, so those industries are booming too.",
+          "Japan is building railways as well. There, too, the government takes the lead."
          ],
          "if": [
           "coal_done",
@@ -2087,13 +2095,15 @@
          ],
          "mark": true,
          "do": {
-          "mod": "game:rail"
-         }
+          "set": [
+           "rail_played"
+          ]
+         },
+         "more": true
         },
         {
          "lines": [
-          "Full steam! Railways need iron and coal, so those industries boomed too.",
-          "Trains also carry our grain west for sale. That pays for Western machines. Here, this was in the firebox."
+          "Trains also carry our grain west for sale, and that pays for Western machines. Here, this was in the firebox."
          ],
          "if": [
           "rail_played",
@@ -3401,7 +3411,8 @@
         },
         {
          "lines": [
-          "The bales are aboard, but the buyers want more. Sit at the reel. Keep the thread tight, not too tight. Silk buys our machines."
+          "The bales are aboard, but the buyers want more. Silk pays for the machines we buy from the West.",
+          "Look at the women working the reels. They are paid very little, and our new industry leans on them."
          ],
          "if": [
           "silk_done",
@@ -3409,13 +3420,15 @@
          ],
          "mark": true,
          "do": {
-          "mod": "game:reel"
-         }
+          "set": [
+           "reel_played"
+          ]
+         },
+         "more": true
         },
         {
          "lines": [
-          "Loaded. That silk will help pay for machines from the West.",
-          "We abolished the guilds and the road tariffs inside Japan, so there is one national market. Here, for your work."
+          "We also abolished the guilds and the road tariffs inside Japan, so there is one national market. Here, for your work."
          ],
          "if": [
           "reel_played",

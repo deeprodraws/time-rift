@@ -561,12 +561,27 @@
       "done": "c18_natal>=3"
      },
      {
-      "text": "Hold the border on the elder's map",
+      "text": "Hear the elder's story",
       "done": "c18_veld_played"
      },
      {
       "text": "Report to the commander",
       "done": "c18_veld_won"
+     }
+    ]
+   },
+   {
+    "id": "congo",
+    "title": "The Rubber King's Secret",
+    "start": "c18_veld_won",
+    "steps": [
+     {
+      "text": "Help the Congo boatman",
+      "done": "c18_congo_played"
+     },
+     {
+      "text": "Talk to the boatman again",
+      "done": "c18_congo_won"
      }
     ]
    },
@@ -588,7 +603,7 @@
       "done": "c18_cane_won"
      },
      {
-      "text": "Sail the mission teacher's steamer",
+      "text": "Listen to the mission teacher",
       "done": "c18_kinds_played"
      },
      {
@@ -2720,7 +2735,7 @@
         },
         {
          "lines": [
-          "Our elder keeps the memory of this land. Sit with him over his map and show how you would hold our border."
+          "Our elder keeps the memory of this land. Sit with him over his map and listen."
          ],
          "if": [
           "c18_natal>=3",
@@ -2773,8 +2788,10 @@
        "talk": [
         {
          "lines": [
-          "Zulu, Boer and British. Three peoples want this land. Do you know which is which?",
-          "Here is our land on a map. Red pushes from the coast, the wagons from inland. Show me how you would hold them back."
+          "Three peoples want this land: the Zulu, the Boers and the British.",
+          "Look at my map. The British push in from the coast, and the Boer wagons come from inland.",
+          "At Isandlwana the British split their army. Our warriors overran the camp they left behind.",
+          "It did not last. A larger army came, and soon it took our kingdom."
          ],
          "if": [
           "c18_natal>=3",
@@ -2782,12 +2799,15 @@
          ],
          "mark": true,
          "do": {
-          "mod": "game:veld"
-         }
+          "set": [
+           "c18_veld_played"
+          ]
+         },
+         "more": true
         },
         {
          "lines": [
-          "Well held. Go and tell the commander."
+          "Now you know our story. Go and see the commander."
          ],
          "if": [
           "c18_veld_played",
@@ -3080,6 +3100,62 @@
         38,
         12
        ]
+      },
+      {
+       "name": "Congo Boatman",
+       "sprite": "c18_boatman",
+       "talk": [
+        {
+         "lines": [
+          "You kept your word to the Zulu commander. Then I will trust you too. I come from the Congo, far to the north, and from some years ahead of now. The rift pulled me here.",
+          "King Leopold of Belgium runs my land as if he owns it. His men force us to bring him rubber, and he tells the world that we are happy.",
+          "I know the river. Help me carry the truth past his guards."
+         ],
+         "if": [
+          "c18_veld_won",
+          "!c18_congo_played"
+         ],
+         "mark": true,
+         "do": {
+          "mod": "game:congo"
+         }
+        },
+        {
+         "lines": [
+          "They read it. All over the world, they read it, and they were furious. In 1906 Belgium took the Congo away from the king.",
+          "Take this shard. East, across the ocean, is Honolulu."
+         ],
+         "if": [
+          "c18_congo_played",
+          "!c18_congo_won"
+         ],
+         "mark": true,
+         "do": {
+          "set": [
+           "c18_congo_won"
+          ],
+          "shards": 1
+         }
+        },
+        {
+         "lines": [
+          "The king had a secret, and now everybody knows it."
+         ],
+         "if": [
+          "c18_congo_won"
+         ]
+        },
+        {
+         "lines": [
+          "I have something to tell, but I must be careful. Finish your business with the Zulu commander first."
+         ]
+        }
+       ],
+       "id": "boatman",
+       "at": [
+        37,
+        17
+       ]
       }
      ]
     }
@@ -3305,8 +3381,10 @@
        "talk": [
         {
          "lines": [
-          "Class, the empires hold two kinds of colony. In one, a few Europeans rule many local people.",
-          "In the other, Europeans arrive in great numbers and stay for good. Take the steamer and land each party in the right kind of colony."
+          "Class, the empires hold two kinds of colony.",
+          "In places like India, Java and the Congo, a few Europeans rule huge numbers of local people. Those are tropical dependencies.",
+          "In Canada, Australia and New Zealand, many Europeans came to stay for good. Those are settlement colonies.",
+          "Steamships and the Suez Canal tie all of them closer to Europe."
          ],
          "if": [
           "c18_cane_won",
@@ -3314,12 +3392,15 @@
          ],
          "mark": true,
          "do": {
-          "mod": "game:kinds"
-         }
+          "set": [
+           "c18_kinds_played"
+          ]
+         },
+         "more": true
         },
         {
          "lines": [
-          "Top of the class. I keep this for my best pupil."
+          "You listened well. I keep this for my best pupil."
          ],
          "if": [
           "c18_kinds_played",
