@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "playtimerift",
     "public": ".",
     "ignore": [
       "firebase.json",
